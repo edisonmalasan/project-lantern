@@ -143,7 +143,7 @@ namespace Lantern.Rules
                 return answer;
 
             // Everything happens to a copy of the bag first. What leaves it may make room for what comes.
-            Bag after = Copy(bag);
+            Bag after = bag.Copy();
             var fromChests = new List<ItemCount>();
             foreach (ItemCount need in recipe.Needs)
                 fromChests.Add(new ItemCount(need.Kind, need.Count - UseFromBag(after, need.Kind, need.Count)));
@@ -167,6 +167,10 @@ namespace Lantern.Rules
             for (int place = 1; place < Bag.Places; place++)
                 if (after[place] != bag[place])
                     bag.Put(place, after[place], after.IsFavourite(place));
+            // What was made may have been put on.
+            foreach (Tool tool in new[] { Tool.Pick, Tool.Axe, Tool.Hammer })
+                if (after.Worn(tool) != bag.Worn(tool))
+                    bag.PutOn(after.Worn(tool));
             return answer;
         }
 
@@ -203,14 +207,6 @@ namespace Lantern.Rules
                         return true;
                     }
             return false;
-        }
-
-        private static Bag Copy(Bag bag)
-        {
-            var copy = new Bag();
-            for (int place = 1; place < Bag.Places; place++)
-                copy.Put(place, bag[place], bag.IsFavourite(place));
-            return copy;
         }
 
         private static int InBag(Bag bag, ItemKind kind) =>

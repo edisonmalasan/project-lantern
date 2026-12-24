@@ -31,7 +31,8 @@ namespace Lantern.Tests.Rules
         }
 
         private static IEnumerable<Kept> Of(Bag bag) =>
-            Enumerable.Range(0, Bag.Places).Select(place => new Kept(bag, bag[place], bag.IsFavourite(place)));
+            Enumerable.Range(0, Bag.Places).Select(place => new Kept(bag, bag[place], bag.IsFavourite(place)))
+                .Concat(new[] { Tool.Pick, Tool.Axe, Tool.Hammer }.Select(tool => new Kept(bag, bag.Worn(tool) == null ? default : new Stack(bag.Worn(tool), 1))));
 
         private static IEnumerable<Kept> Of(Chest chest) => Enumerable.Range(0, Chest.Places).Select(place => new Kept(chest, chest[place]));
 
@@ -179,7 +180,8 @@ namespace Lantern.Tests.Rules
             // What recipes ask for comes often, so that things really get made.
             ItemKind[] needed = Recipe.All.SelectMany(recipe => recipe.Needs).Select(need => need.Kind).ToArray();
             Thing[] weapons = { ItemKind.StrayHand, ItemKind.Springbow, new Thing(ItemKind.StrayHand, tuning: Tuning.Airy) };
-            Thing[] spawned = needed.Distinct().Select(kind => (Thing)kind).Concat(weapons).ToArray();
+            Thing[] tools = { ItemKind.ScrapPick, ItemKind.Axe, ItemKind.SnipperHammer, new Thing(ItemKind.BellPick, colour: 3) };
+            Thing[] spawned = needed.Distinct().Select(kind => (Thing)kind).Concat(weapons).Concat(tools).ToArray();
             // All that can ever exist here.
             Thing[] plain = spawned.Concat(Recipe.All.SelectMany(recipe => recipe.Makes).Select(made => (Thing)made.Kind))
                 .Distinct().ToArray();
@@ -239,7 +241,7 @@ namespace Lantern.Tests.Rules
                     case 1:
                         if (loose.Ids.Count() >= 100)
                             break;
-                        Thing thing = random.Next(5) == 0 ? AnyOf(weapons) : (Thing)AnyOf(needed);
+                        Thing thing = random.Next(5) == 0 ? AnyOf(random.Next(3) == 0 ? tools : weapons) : (Thing)AnyOf(needed);
                         var found = new Stack(thing, random.Next(1, Math.Min(40, Item.Of(thing.Kind).Largest) + 1));
                         loose.Add(found);
                         there[thing] += found.Count;
@@ -261,6 +263,12 @@ namespace Lantern.Tests.Rules
                             Did("marked", bag.Mark(from, seen, random.Next(3) == 0));
                         else if (random.Next(8) == 0)
                             bag.Sort();
+                        else if (random.Next(6) == 0)
+                        {
+                            int[] inBag = Enumerable.Range(1, Bag.Places - 1).Where(place => !bag[place].IsNothing && Item.Of(bag[place].Kind).Tool != Tool.None).ToArray();
+                            from = inBag.Length == 0 ? from : AnyOf(inBag);
+                            Did("put on", bag.Wear(from, Seen(Place.InBag(from))));
+                        }
                         else
                             Did("moved in the bag", random.Next(2) == 0 ? bag.Move(from, to, seen) : bag.MoveHalf(from, to, seen));
                         break;
@@ -345,7 +353,7 @@ namespace Lantern.Tests.Rules
             }
 
             string[] all = { "added to what is there", "half moved with a chest", "made", "marked", "marked a chest", "moved in the bag",
-                "moved with a chest", "out of a chest", "picked up", "put all in", "refused", "sent to the bag", "sent to the chest",
+                "moved with a chest", "out of a chest", "picked up", "put all in", "put on", "refused", "sent to the bag", "sent to the chest",
                 "took a chest away", "took all", "thrown", "upgraded", "used up" };
             string[] rare = all.Where(one => !done.TryGetValue(one, out int times) || times < 5).ToArray();
             Assert.IsEmpty(rare, "Each thing really happened. " + string.Join(", ", done.Select(one => $"{one.Key} {one.Value}")));

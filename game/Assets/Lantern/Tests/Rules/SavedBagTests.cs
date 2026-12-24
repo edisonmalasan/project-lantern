@@ -64,6 +64,49 @@ namespace Lantern.Tests.Rules
             opened.Unpack(Convert.FromBase64String(saved));
 
             AssertSame(Example(), opened);
+            Assert.AreEqual(((Thing)ItemKind.ScrapPick, (Thing)ItemKind.Axe), (opened.Worn(Tool.Pick), opened.Worn(Tool.Axe)), "What everybody had.");
+            Assert.IsNull(opened.Worn(Tool.Hammer));
+        }
+
+        [Test]
+        public void WornToolsComeBackToo()
+        {
+            Bag bag = Example(), opened = Bag.ToStartWith();
+            opened.Unpack(bag.Pack());
+            foreach (Tool tool in new[] { Tool.Pick, Tool.Axe, Tool.Hammer })
+                Assert.IsNull(opened.Worn(tool), "Nothing was worn.");
+
+            var red = new Thing(ItemKind.BellPick, colour: 3);
+            bag.Add(new Stack(red, 1));
+            bag.Add(new Stack(ItemKind.SnipperHammer, 1));
+            opened.Unpack(bag.Pack());
+            Assert.AreEqual((red, (Thing)ItemKind.SnipperHammer), (opened.Worn(Tool.Pick), opened.Worn(Tool.Hammer)));
+            Assert.IsNull(opened.Worn(Tool.Axe));
+            AssertSame(bag, opened);
+        }
+
+        // 'B', version 2, no places, how many tools, and each as a thing.
+        [TestCase("50", ExpectedResult = true)]
+        [TestCase("50 51 45", ExpectedResult = true)]
+        [TestCase("1", ExpectedResult = false, Description = "stone")]
+        [TestCase("50 50", ExpectedResult = false)]
+        [TestCase("50 47", ExpectedResult = false, Description = "two picks")]
+        [TestCase("51 50", ExpectedResult = false, Description = "not in order")]
+        public bool EachToolIsWornOnceInOrder(string kinds)
+        {
+            byte[] tools = kinds.Split(' ').SelectMany(kind => new byte[] { byte.Parse(kind), 0, 1, 0, 0, 0 }).ToArray();
+            byte[] Bytes(int count) => Closed(new byte[] { (byte)'B', 2, 0, (byte)count }.Concat(tools).ToArray());
+            AssertRefused(Bytes(tools.Length / 6 + 1), "one is missing");
+            AssertRefused(Bytes(tools.Length / 6 - 1), "one too many");
+            try
+            {
+                new Bag().Unpack(Bytes(tools.Length / 6));
+                return true;
+            }
+            catch (InvalidDataException)
+            {
+                return false;
+            }
         }
 
         [Test]
@@ -98,7 +141,8 @@ namespace Lantern.Tests.Rules
         }
 
         [TestCase(0, 'C', "not a bag")]
-        [TestCase(1, 2, "a newer format")]
+        [TestCase(1, 3, "a newer format")]
+        [TestCase(1, 2, "no word about tools")]
         [TestCase(1, 0, "format 0")]
         [TestCase(2, 0, "bytes left over")]
         [TestCase(2, 2, "a place is missing")]

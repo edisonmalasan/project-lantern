@@ -39,6 +39,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheAnswerSaysThatAPlatformCameOut()
+        {
+            world[Ground] = default(Block).Placed(BlockKind.Timber, BlockShape.Platform);
+            BlockAnswer placed = host.Decide(Wick, Place(6, BlockKind.Timber, BlockShape.Half), Player, Nobody);
+            Assert.AreEqual((Refusal.None, BlockKind.None, BlockShape.Full), (placed.Refusal, placed.CameOut, placed.CameOutShape));
+
+            BlockAnswer answer = host.Decide(Wick, Dig(7), Player, Nobody);
+            Assert.AreEqual((BlockKind.Timber, BlockShape.Platform), (answer.CameOut, answer.CameOutShape));
+        }
+
+        [Test]
         public void AYesToAPlacingPutsThePlayersOwnBlockThere()
         {
             BlockAnswer answer = host.Decide(Wick, Place(7, BlockKind.Timber, BlockShape.Half), Player, Nobody);

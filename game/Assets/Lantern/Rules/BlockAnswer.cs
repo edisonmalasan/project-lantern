@@ -15,6 +15,8 @@ namespace Lantern.Rules
         public readonly Block Truth;
         /// <summary>The Block that was dug out, for its sound and dust. None after a no or a placing.</summary>
         public readonly BlockKind CameOut;
+        /// <summary>Its shape, for a platform is another Item and sounds and falls apart in another way. Full if none.</summary>
+        public readonly BlockShape CameOutShape;
 
         private readonly IReadOnlyList<Drop> drops;
 
@@ -25,13 +27,14 @@ namespace Lantern.Rules
         public IReadOnlyList<Drop> Drops => drops ?? Array.Empty<Drop>();
 
         public BlockAnswer(int number, Spot spot, Refusal refusal, Block truth, BlockKind cameOut = BlockKind.None,
-            IReadOnlyList<Drop> drops = null)
+            IReadOnlyList<Drop> drops = null, BlockShape cameOutShape = BlockShape.Full)
         {
             Number = number;
             Spot = spot;
             Refusal = refusal;
             Truth = truth;
             CameOut = cameOut;
+            CameOutShape = cameOutShape;
             this.drops = drops;
         }
     }

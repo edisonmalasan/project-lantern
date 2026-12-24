@@ -165,8 +165,10 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i <= LooseItems.Most; i++)
                 weapons.Add(Of(Hand, 1));
             Assert.AreEqual(LooseItems.Most + 1, weapons.Ids.Count(), "A weapon is worth more than the limit.");
-            int block = weapons.Add(Of(Stone, 1));
+            int block = weapons.Add(Of(ItemKind.Platform, 1));
             Assert.IsFalse(weapons[block].IsNothing, "What you just dug is there, even if it is the only Block.");
+            weapons.Add(Of(Hand, 1));
+            Assert.IsTrue(weapons[block].IsNothing, "A platform is a Block too.");
         }
 
         [Test]

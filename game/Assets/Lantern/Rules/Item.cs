@@ -57,7 +57,18 @@ namespace Lantern.Rules
         RopeShot = 46,
         BellPick = 47,
         Popper = 48,
-        DinnerBell = 49
+        DinnerBell = 49,
+        ScrapPick = 50,
+        Axe = 51
+    }
+
+    /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
+    public enum Tool
+    {
+        None,
+        Pick,
+        Axe,
+        Hammer
     }
 
     /// <summary>The pages of the bag, in the order in which sorting puts them.</summary>
@@ -125,12 +136,14 @@ namespace Lantern.Rules
             new Item(ItemKind.LampPost, "Lamp post", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.PaperLantern, "Paper lantern", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.PearlLamp, "Pearl lamp", ItemGroup.Block, 2, Some, placesObject: true),
-            new Item(ItemKind.SnipperAxe, "Snipper axe", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.SnipperHammer, "Snipper hammer", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.SnipperAxe, "Snipper axe", ItemGroup.Other, 2, Some, tool: Tool.Axe, power: 2),
+            new Item(ItemKind.SnipperHammer, "Snipper hammer", ItemGroup.Other, 2, Some, tool: Tool.Hammer, power: 2),
             new Item(ItemKind.RopeShot, "Rope shot", ItemGroup.Other, 2, Many),
-            new Item(ItemKind.BellPick, "Bell pick", ItemGroup.Other, 3, Some),
+            new Item(ItemKind.BellPick, "Bell pick", ItemGroup.Other, 3, Some, tool: Tool.Pick, power: 3),
             new Item(ItemKind.Popper, "Popper", ItemGroup.Other, 2, Some, placesObject: true),
-            new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Some, placesObject: true)
+            new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.ScrapPick, "Scrap pick", ItemGroup.Other, 1, Some, tool: Tool.Pick, power: 1),
+            new Item(ItemKind.Axe, "Axe", ItemGroup.Other, 1, Some, tool: Tool.Axe, power: 1)
         };
 
         public readonly ItemKind Kind;
@@ -144,11 +157,20 @@ namespace Lantern.Rules
         /// <summary>The Block it places, which gives it back when dug. None if it is not a Block.</summary>
         public readonly BlockKind Block;
 
+        /// <summary>Platform if it places the Block only so and comes from no other shape. Else the player chooses.</summary>
+        public readonly BlockShape Shape;
+
         /// <summary>It is put down as a thing of its own, not as a Block: a lamp, a chest, a station.</summary>
         public readonly bool PlacesObject;
 
+        /// <summary>None if it is no tool.</summary>
+        public readonly Tool Tool;
+
+        /// <summary>Of a pick, the hardness it digs. Of any tool, more is better. 0 if it is none.</summary>
+        public readonly int Power;
+
         private Item(ItemKind kind, string name, ItemGroup group, int stage, int largest, BlockKind block = BlockKind.None,
-            bool placesObject = false)
+            bool placesObject = false, BlockShape shape = BlockShape.Full, Tool tool = Tool.None, int power = 0)
         {
             Kind = kind;
             Name = name;
@@ -157,6 +179,9 @@ namespace Lantern.Rules
             Largest = largest;
             Block = block;
             PlacesObject = placesObject;
+            Shape = shape;
+            Tool = tool;
+            Power = power;
         }
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>
@@ -165,14 +190,16 @@ namespace Lantern.Rules
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such item.");
 
         /// <summary>
-        /// What a Block gives when it is dug, whatever its shape and marks. Air and Frame give nothing.
+        /// What a Block gives when it is dug, whatever its shape and marks. Only a platform is another thing than its
+        /// Block. Air and Frame give nothing.
         /// Only the Host asks, after it has said yes to the dig.
         /// </summary>
         public static Stack Dug(Block block)
         {
             if (block.Kind != BlockKind.None)
                 foreach (Item item in all)
-                    if (item != null && item.Block == block.Kind)
+                    if (item != null && item.Block == block.Kind
+                        && (item.Shape == BlockShape.Platform) == (block.Shape == BlockShape.Platform))
                         return new Stack(item.Kind, 1);
             return default;
         }

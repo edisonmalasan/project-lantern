@@ -5,14 +5,16 @@ using System.Linq;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// How a bag is written down, for sending and for saving: the letter B, version 1, how many places are used, those
-    /// places, and a check number. Characters are saved this way. To change it, write version 2 and go on reading
-    /// version 1.
+    /// How a bag is written down, for sending and for saving: the letter B, version 2, how many places are used, those
+    /// places, how many tools are worn, those tools, and a check number. Characters are saved this way. Version 1 has
+    /// no tools: whoever had such a bag gets the first ones. To change it, write version 3 and go on reading both.
     /// </summary>
     internal static class PackedBag
     {
         private const byte Mark = (byte)'B', Version = 1;
         private const int CheckBytes = 4;
+
+        private static readonly Tool[] Tools = { Tool.Pick, Tool.Axe, Tool.Hammer };
 
         public static byte[] Write(Bag bag)
         {
@@ -29,6 +31,7 @@ namespace Lantern.Rules
                 writer.Write((ushort)bag[place].Count);
                 Write(writer, bag[place].Thing);
             }
+            Thing[] worn = Tools.Select(bag.Worn).Where(tool => tool != null).ToArray();
             writer.Write(CheckNumber(packed.ToArray(), (int)packed.Length));
             return packed.ToArray();
         }
@@ -59,8 +62,8 @@ namespace Lantern.Rules
                 if (reader.ReadByte() != Mark)
                     throw new InvalidDataException("This is not a bag.");
                 byte version = reader.ReadByte();
-                if (version != Version)
-                    throw new InvalidDataException($"This bag is written in version {version}. This game reads {Version}.");
+                if (version == 0 || version > Version)
+                    throw new InvalidDataException($"This bag is written in version {version}. This game reads up to {Version}.");
 
                 var bag = new Bag();
                 int last = 0;
@@ -81,6 +84,22 @@ namespace Lantern.Rules
             catch (Exception wrong) when (wrong is ArgumentException or EndOfStreamException)
             {
                 throw new InvalidDataException("This bag has something this game does not know: " + wrong.Message, wrong);
+            }
+        }
+
+        private static void ReadTools(BinaryReader reader, Bag bag)
+        {
+            Tool last = Tool.None;
+            for (int left = reader.ReadByte(); left > 0; left--)
+            {
+                int partsLeft = Thing.MostPartsInAll;
+                Thing thing = ReadThing(reader, ref partsLeft);
+                Tool tool = Item.Of(thing.Kind).Tool;
+                // Each once, in order. What is no tool is not worn.
+                if (tool <= last)
+                    throw new InvalidDataException($"This bag has {thing} worn after {last}.");
+                bag.PutOn(thing);
+                last = tool;
             }
         }
 

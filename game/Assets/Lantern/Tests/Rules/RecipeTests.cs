@@ -107,8 +107,8 @@ namespace Lantern.Tests.Rules
             foreach (Item item in Items())
             {
                 Assert.IsFalse(item.PlacesObject && item.Block != BlockKind.None, $"{item.Name} places one or the other.");
-                // Platform, brick and glass will be Blocks. There is no BlockKind for them yet.
-                if (item.Group == ItemGroup.Block && !new[] { "Platform", "Brick", "Glass" }.Contains(item.Name))
+                // Brick and glass will be Blocks. There is no BlockKind for them yet.
+                if (item.Group == ItemGroup.Block && !new[] { "Brick", "Glass" }.Contains(item.Name))
                     Assert.IsTrue(item.PlacesObject || item.Block != BlockKind.None, $"{item.Name} is something you place.");
             }
         }
