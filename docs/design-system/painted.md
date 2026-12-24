@@ -1,6 +1,6 @@
 # How a painted creature becomes game art
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **The first try works, two checks are open:** [the Hill Ram](test-hill-ram.md). What a whole land needs: [the Long Meadow](painted-meadow.md).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **The first try works,** and a part can be painted again later: [the Hill Ram](test-hill-ram.md). What a whole land needs: [the Long Meadow](painted-meadow.md).
 
 **My recommendation: mixed.** Creatures, bosses and far views painted. Players, warnings, signs and the display stay drawn as code. Ground and furniture stay for now. **Only if the Hill Ram passes its test.** If it fails, creatures are drawn as code from the same new ideas.
 
