@@ -118,8 +118,26 @@ new = '(cameraX + ClockMostAside *'
 [[break]]
 name = "the clock measures by half the World's width"
 file = "game/Assets/Lantern/Rules/ViewBehind.cs"
-old = '(cameraX - middle) / middle,'
-new = '(cameraX - middle) / 200,'
+old = '(cameraX - middle) / middle)'
+new = '(cameraX - middle) / 200)'
+
+[[break]]
+name = "the clock goes no further to the left, wherever the camera is"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'Math.Max(-1, Math.Min(1, (cameraX - middle) / middle))'
+new = 'Math.Max(-1, (cameraX - middle) / middle)'
+
+[[break]]
+name = "the clock goes no further to the right, wherever the camera is"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'Math.Max(-1, Math.Min(1, (cameraX - middle) / middle))'
+new = 'Math.Min(1, (cameraX - middle) / middle)'
+
+[[break]]
+name = "a World of odd width has its middle in the middle of a Block"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'middle = worldWidth / 2.0;'
+new = 'middle = worldWidth / 2;'
 
 [[break]]
 name = "the city fades out over 6 rows"
