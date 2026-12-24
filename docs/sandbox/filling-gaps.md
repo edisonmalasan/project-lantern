@@ -697,7 +697,32 @@ All three come only in their weather, so their special thing drops twice as ofte
 
 ### The seasons: bags, and one day more (row 93, step 8b)
 
-- **Season bags.** While one of the four Events runs, every Mob drops a small bag, 1 in 30, with Luck: *a pillow case, a paper cone, a mask box, a parcel*. In it: 1 of the season's 12 looks (8 in 20), one of its decorations (8 in 20), 5 dishes of the season (3 in 20), a joke (1 in 20: 1 coin, wrapped four times). All of it can also be made or bought, so nobody needs a bag.
+- **Season bags.** While one of the four Events runs, every Mob drops a small bag, 1 in 30, with Luck: *a pillow case, a paper cone, a mask box, a parcel*. In it: 1 of the season's 12 looks (8 in 20), one of its decorations (8 in 20), 5 dishes of the season (3 in 20), a joke (1 in 20: 1 coin, wrapped four times). All of it can also be made or bought, so nobody needs a bag: a look at the Sewing Table from 6 felt and 2 dyes, or from Hem for 35 Mobs' worth; a decoration at the Workbench from 10 timber, 2 felt and 1 dye, or from Peg for 10. Only while the season runs; what you have, you keep.
+- **The 20 dishes.** Each does **exactly what one of our eight does** ([cooking](crafting-and-home.md#cooking-let-go-when-the-pan-sings)), never more: a season gives no strength. One dish at a time, 10 minutes, two portions, three if the pan sings. You know the five recipes while the season runs; whoever has cooked one keeps it.
+
+| Dish | Made from | Works like |
+|---|---|---|
+| Pillow Buns | 2 glowbuds, 1 gale poppy | Poppy cake |
+| Egg in a Cup | 2 seeds, 1 lampcap | Fish on a stick |
+| Green Soup | 2 siltweed, 1 saltwort | Cellar stew |
+| Lemon Cake | 3 glowbuds, 1 rootfruit | Street toast |
+| Honey Tea | 2 glowbuds, 1 frost mint | Cinder soup |
+| Fruit Ice | 1 Ice Block, 2 rootfruit | Mint ice |
+| Picnic Pie | 2 rootfruit, 1 food fish, 1 saltwort | Root pie |
+| Cloudy Lemon | 2 glowbuds, 1 Ice Block | Street toast |
+| Cucumber Bread | 2 glowbuds, 1 siltweed | Fish on a stick |
+| Cherry Tart | 1 gale poppy, 2 rootfruit | Poppy cake |
+| Toffee Pear | 2 rootfruit, 1 cinderwort | Salt fish. For the first minute your mouth sticks, and you hum instead of calling |
+| Nut Loaf | 3 seeds, 1 lampcap | Cellar stew |
+| Lampcap Pie | 4 lampcaps, 1 saltwort | Root pie |
+| Wrong Cake | 2 lampcaps, 1 gale poppy | Any of the eight, another each time |
+| Baked Chestnuts | 2 seeds, 1 cinderwort | Cinder soup |
+| Spice Biscuits | 1 glowbud, 1 cinderwort | Street toast. Your footprints smell of it, and small animals come |
+| Thick Chocolate | 3 lampcaps, 1 cinderwort | Fish on a stick |
+| Baked Pudding | 2 lampcaps, 1 rootfruit | Salt fish |
+| Orange Slices | 1 rootfruit, 2 frost mint | Mint ice |
+| Leek Soup | 3 siltweed, 1 frost mint | Cellar stew |
+
 - **A season out of its time.** Reach wave 15 of The Fair Has Come, and *Wrong Faces* runs until the next Dim. Reach the 20th floor of Last Shopping Night, and *Warm Windows* does. The Host's switch in the World settings stays.
 
 ## 10. People, things and looks
@@ -821,7 +846,34 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 8 | **Cog** | cog brass, clock silver | Everything opens by itself, a bit late |
 | 8 | **Star** | star brass | The lamp has seven moons |
 
-**Price of a piece:** 1 to 4 of the material as in the lines we have, and 6 timber where it says so. 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
+**Price of a piece** (Game Designer, 2026-12-24). In one theme every piece costs the same, and some pieces need what makes them work, in every theme:
+
+| Theme | Each piece | Theme | Each piece |
+|---|---|---|---|
+| House, Movers', Library | 1 of their thing, 6 timber | Salt | 2 rock salt, 6 timber |
+| Pale | 1 bottled mist, 6 timber | Ship's | 6 wet planks, 1 snipper iron |
+| Toy | 2 tin buttons, 6 timber | Living wood | 4 living wood |
+| Wax | 4 candle wax | Roof | 4 roof slates, 1 vane feather |
+| Dance | 4 marble | Cog | 4 cog brass, 1 clock silver |
+| Lampcap | 2 cap skins, 6 timber | Star | 4 star brass |
+| Ice | 4 Ice Blocks, 1 felt | | |
+
+| Piece | Comes on top, in every theme but Timber | In plain **Timber** |
+|---|---|---|
+| Door, table, chair, bed, chest, platform | – | the six we have |
+| **Shelf, bench** | – | 6 timber |
+| **Desk** | – | 10 timber |
+| **Wardrobe** | – | 14 timber |
+| **Lamp** | 1 lamp | 1 lamp, 4 timber |
+| **Candle** | 1 candle wax | 2 candle wax, makes 2 |
+| **Clock** | 3 cogs, 1 glass | 8 timber, 3 cogs, 1 glass |
+| **Bath** | 2 lead pipes | 10 timber, 2 lead pipes |
+| **Sink** | 1 lead pipe | 4 timber, 1 lead pipe |
+| **Piano** | 6 springs, 2 felt | 14 timber, 6 springs, 2 felt |
+
+Platforms come four at a time. The ten in **bold** are the new ones, step 5. For the Programmer: one recipe for each theme and one list of what comes on top, not 256 recipes.
+
+ 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
 
 ## 11. The two questions
 
