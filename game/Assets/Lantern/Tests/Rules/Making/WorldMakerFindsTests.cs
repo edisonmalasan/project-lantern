@@ -266,6 +266,24 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // A Block in a mouth's Spot or right in front of it shuts it, so a new World must leave both free. And each
+        // looks away from its wall.
+        [Test]
+        public void EveryPipeMouthOfANewWorldIsOpenAndLooksAwayFromItsWall([Range(1, 100)] int seed)
+        {
+            Look(seed);
+
+            PipeMouth[] mouths = PipeMouths.GroupsIn(plan).SelectMany(group => group).ToArray();
+            CollectionAssert.AreEquivalent(All(FindKind.PipeMouth), mouths.Select(mouth => mouth.At).ToArray());
+            foreach (PipeMouth[] group in PipeMouths.GroupsIn(plan))
+                Assert.AreEqual(3, group.Length);
+            foreach (PipeMouth mouth in mouths)
+            {
+                Assert.IsFalse(PipeMouths.IsShut(world, mouth), $"at {mouth.At}, in front {mouth.Front}");
+                Assert.IsTrue(IsSolid(2 * mouth.At.X - mouth.Front.X, mouth.At.Y), $"no wall behind {mouth.At}");
+            }
+        }
+
         // The two drawings of the sheet, section 5.
         [Test]
         public void ANotchOneWideStaysSquareAndAWiderOneLosesACorner()

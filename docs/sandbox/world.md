@@ -327,14 +327,14 @@ Each player gets their own chest contents. What rarity a find has is the Game De
 Preparing the ground is part of the fun. Hiding in it must not win.
 
 1. **Each boss has a place**, stamped in by hand, with a frame that cannot be dug. Sizes and how each is set into a World: [boss places](events-and-places.md#3-boss-places).
-2. **Preparing counts:** platforms, hook posts, lamps and healing furniture stay.
-3. **Walls do not last:** any full block a player placed breaks when a boss attack touches it.
+2. **Preparing counts:** hook posts, lamps and furniture stay. Platforms help until an attack finds them.
+3. **Walls do not last:** any Block a player placed breaks when a boss's body touches it in an attack, platforms too.
 4. **Each boss has one attack that passes through blocks**, shown clearly first.
 5. **Its weak point asks for movement**, never just standing and hitting.
-6. **Leave, and it resets:** 40 blocks away, the fight ends and the boss heals.
+6. **Leave, and it resets:** the fight ends and the boss heals. In a place with walls: when nobody has stood in its frame for 3 seconds. In the open: 40 Blocks away.
 7. **A boss woken elsewhere** needs open space of 40 by 20, or the summon refuses and says why.
 
-**The Bell:** it hangs in a Belfry on the Roofline, about 28 wide and 13 high inside, like today's arena. Platforms built before the fight help you reach its Clapper: that is allowed. A wall in front of the Sweep shatters. A Slam breaks placed floor and makes a hole you must swing over. The Toll passes through everything, so you dash through its gap. Digging a trench does not save you: it heals if nobody stands in its frame.
+**The Bell:** it hangs in a Belfry on the Roofline, about 28 wide and 13 high inside, like today's arena. Platforms built before the fight help you reach its Clapper: that is allowed. A wall in front of the Sweep shatters. A Slam breaks the floor you laid, down to the hall's own. The Toll passes through everything, so you dash through its gap. A trench does not save you: nobody can dig the hall's floor, and it heals if nobody stands in its frame. [All of it in numbers](bosses-and-their-weapons.md#old-hush-among-blocks).
 
 ## 10. The first playable step
 

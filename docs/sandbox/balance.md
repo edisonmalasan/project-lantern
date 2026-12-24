@@ -168,7 +168,7 @@ So bonuses save one hit at most. That is right: gear should shorten a boss, not 
 | **Helpers that strike faster** | Lamplighter a fifth, Two Halves a third, Skipping Rope 8% each | A tenth, a fifth, 4% each | The same |
 | **Big Spark** | As long as 1.7 free casts, its hit gives 1 Light | As long as 2.5, gives none. Never costs less than 2 | Spark was 60% stronger than the others from the first evening. Now it is about 30%, and pays with the Light that would heal it |
 | **Quick Feet, Button Tin** | Nothing for a shooter's damage | Shoot a tenth faster; every tenth hit is a Clean Hit | Shot had the weakest best build |
-| **Open** | Only the Doorknocker had to wait 5 s | Whatever opens it, 5 s | The Rust flask could have held a boss Open for ever |
+| **Open** | Only the Doorknocker had to wait 5 s | Whatever gives *Open*, 5 s. A boss's own weak point is not meant | The Rust flask could have held a boss Open for ever |
 | **Bonuses** | Not said | Added, never multiplied | Everybody can work it out |
 
 **My doubt about four bonuses of 8%:** they stay. With the small ones they make 38%, and that is counted in all times above. A limit is not needed.
