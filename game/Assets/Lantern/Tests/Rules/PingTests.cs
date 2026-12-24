@@ -85,6 +85,11 @@ namespace Lantern.Tests.Rules
             Ask(At(24, 12));
             pings.Leave(1);
             Assert.IsEmpty(pings.All);
+            Ask(At(24, 12));
+            Ask(At(24, 12));
+            Ask(At(24, 12));
+            pings.Leave(1);
+            Assert.AreEqual(PingAnswer.Set, Ask(At(24, 12)), "Their count goes with them.");
         }
 
         [Test]
@@ -120,6 +125,8 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(PingAnswer.NotThere, Ask(At(-0.1f, 11)));
             Assert.AreEqual(PingAnswer.NotThere, Ask(At(5, -1)));
+            Assert.AreEqual(PingAnswer.NotThere, Ask(At(100.1f, 11)));
+            Assert.AreEqual(PingAnswer.NotThere, Ask(At(11, 60.1f)));
             Assert.AreEqual(PingAnswer.NotThere, Ask(At(float.NaN, 11)));
             Assert.AreEqual(PingAnswer.NotThere, Ask(At(11, float.PositiveInfinity)));
             Assert.AreEqual(PingAnswer.NotThere, Ask(At(25.5f, 10.5f, PingOn.Chest)), "No chest there.");
@@ -291,12 +298,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheStickTakesNothingBeyondThePicture()
+        {
+            sights.MobsThere.Clear();
+            sights.MobsThere[9] = new Body(35, 14, 1, 1);
+            Assert.AreEqual(PingOn.Place, Stick(3, 14.5f).On);
+        }
+
+        [Test]
         public void TheStickStopsAtTheEndOfTheWorld()
         {
             var corner = new Body(2, 58, 0.6f, 1.4f);
             PingRequest up = PingAim.Toward(world, objects, sights, new Picture(12.5f, 53), corner, 0, 1, PingWord.Here);
             Assert.AreEqual(59.5f, up.Y, 0.01f);
             Assert.AreEqual(PingAnswer.Set, pings.Ask(1, corner, up));
+            up = PingAim.Toward(world, objects, sights, new Picture(12.5f, 57), corner, 0, 1, PingWord.Here);
+            Assert.AreEqual(59.5f, up.Y, 0.01f, "A picture that shows past the end.");
         }
     }
 }

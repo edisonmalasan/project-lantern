@@ -153,6 +153,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItGoesRoundTheCornerWhenThatIsShorter()
+        {
+            FriendArrow arrow = Marks(new[] { new ScreenArea(200, 0, 600, 200) }, Friend(70, 75)).Arrows[0];
+            IsAt(60, 248, arrow);
+        }
+
+        [Test]
+        public void ThoseThatSlidToTheSamePlaceKeepTheOrderOfTheirTruePlaces()
+        {
+            EdgeMarks marks = Marks(KeptFree, Friend(60, 57, player: 1), Friend(60, 58, player: 2));
+            IsAt(60, 592, marks.Arrows[0]);
+            IsAt(60, 496, marks.Arrows[1]);
+        }
+
+        [Test]
+        public void TheyKeepThatOrderAtTheLowerEndOfAFreeStretchToo()
+        {
+            EdgeMarks marks = Marks(new[] { new ScreenArea(1500, 850, 372, 156) }, Friend(140, 36, player: 1), Friend(140, 35, player: 2));
+            IsAt(1860, 706, marks.Arrows[0]);
+            IsAt(1860, 802, marks.Arrows[1]);
+        }
+
+        [Test]
         public void TwoInTheSameDirectionStandBesideEachOther()
         {
             EdgeMarks marks = Marks(null, Friend(140, 50, player: 1), Friend(160, 50, player: 2));

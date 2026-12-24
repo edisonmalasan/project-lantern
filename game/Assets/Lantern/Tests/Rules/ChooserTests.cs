@@ -52,9 +52,9 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhereTheTimeIsTheSameOrUnknownTheNameAndThenTheNumberDecide()
         {
-            ChoiceList list = Choose(World(3, Now, "Salt Row"), World(2, Now, "Salt Row"), World(1, Now, "Lamp End"),
+            ChoiceList list = Choose(World(3, Now, "Salt Row"), World(2, Now, "Salt Row"), World(5, Now, "Lamp End"),
                 new SaveInfo(Id(9), SaveRefusal.Damaged), new SaveInfo(Id(8), SaveRefusal.Damaged));
-            CollectionAssert.AreEqual(new[] { Id(1), Id(2), Id(3), Id(8), Id(9) }, list.Rows.Select(row => row.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { Id(5), Id(2), Id(3), Id(8), Id(9) }, list.Rows.Select(row => row.Id).ToArray());
         }
 
         [Test]
@@ -88,6 +88,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0, Days(Now.AddHours(-12.1), 8));
             Assert.AreEqual(1, Days(Now.AddHours(-23), 0));
             Assert.AreEqual(30, Days(Now.AddDays(-30), 0));
+            Assert.AreEqual(1, Days(Now.AddHours(-2), 13), "Today is the next day already there.");
             Assert.AreEqual(0, Days(Now.AddDays(2), 0), "A clock that was wrong does not count backwards.");
         }
 
@@ -121,11 +122,22 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Now, held.SavedAt);
             Assert.AreEqual(SaveRefusal.OpenElsewhere, other.ListCharacters().Single().Refusal);
             Assert.IsNull(saves.ListWorlds().Single().Refusal, "Not for who has it open.");
+            Assert.AreEqual(SaveRefusal.OpenElsewhere, other.ListWorlds().Single().Refusal, "And it stays theirs.");
 
             saves.Close(harbour);
             Assert.IsNull(other.ListWorlds().Single().Refusal);
             saves.Save(harbour, Now);
             Assert.AreEqual(SaveRefusal.OpenElsewhere, other.ListWorlds().Single().Refusal);
+        }
+
+        [Test]
+        public void ADamagedOneStaysDamagedWhoeverHoldsIt()
+        {
+            var first = new PretendDisk();
+            string name = Id(2).ToString("N") + ".character";
+            first.Files[name] = new byte[] { 1, 2, 3 };
+            first.OtherProgram().Hold(name + ".lock");
+            Assert.AreEqual(SaveRefusal.Damaged, new Saves(first.OtherProgram()).ListCharacters().Single().Refusal);
         }
 
         [Test]
