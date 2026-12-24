@@ -517,7 +517,7 @@ The 8 lamps had names but no places. A proposal, so that the list is whole:
 
 ### A server of its own (row 10)
 
-**The Old Lamp Room:** a second small program that comes with the game, step 8b. It runs one World without a player and without a picture, on the PC of somebody you know. For free, and only for people who were invited.
+**The Old Lamp Room:** the same game started a second time, without a picture, step 8b ([how](technical-plan.md#11-the-server-program-the-old-lamp-room-step-8b)). It runs one World without a player, on the PC of somebody you know. For free, and only for people who were invited.
 
 - **It is a Host without a player.** All that the Host decides, it decides. The screens are in *screens* 6.
 - **Asleep when empty:** nobody inside for 60 seconds, and it saves and stops the World. The first who joins wakes it.
