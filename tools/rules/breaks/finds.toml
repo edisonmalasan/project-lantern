@@ -1,0 +1,392 @@
+# The finds and Rarity of ticket #51.
+
+[[break]]
+name = "a weapon of the sheets is Ticking"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'or ItemKind.LowNote or'
+new = 'or'
+
+[[break]]
+name = "each Rarity has its own frame"
+file = "game/Assets/Lantern/Rules/Rarity.cs"
+old = '"Chiming", RarityFrame.ThreeNotches'
+new = '"Chiming", RarityFrame.TwoNotches'
+
+[[break]]
+name = "there is no seventh Rarity"
+file = "game/Assets/Lantern/Rules/Rarity.cs"
+old = 'rarity <= Rarity.PastMidnight'
+new = 'rarity <= Rarity.PastMidnight + 1'
+
+[[break]]
+name = "a special thing is certain at twice the odds"
+file = "game/Assets/Lantern/Rules/Odds.cs"
+old = 'new Odds(1, b, 2 * b)'
+new = 'new Odds(1, b, 3 * b)'
+
+[[break]]
+name = "the second thing is 1 in 3"
+file = "game/Assets/Lantern/Rules/Odds.cs"
+old = 'SecondThing = new Odds(1, 3)'
+new = 'SecondThing = new Odds(1, 2)'
+
+[[break]]
+name = "a chance is never below 0"
+file = "game/Assets/Lantern/Rules/Odds.cs"
+old = 'if (a < 0)'
+new = 'if (a < -1)'
+
+[[break]]
+name = "the sure try comes without a draw"
+file = "game/Assets/Lantern/Rules/BadLuck.cs"
+old = 'missed + 1 >= odds.SureAt'
+new = 'missed >= odds.SureAt'
+
+[[break]]
+name = "the count starts again when it comes"
+file = "game/Assets/Lantern/Rules/BadLuck.cs"
+old = 'misses.Remove(counted);'
+new = 'misses[counted] = missed;'
+
+[[break]]
+name = "each miss is counted"
+file = "game/Assets/Lantern/Rules/BadLuck.cs"
+old = 'Math.Min(missed + 1, ushort.MaxValue)'
+new = '1'
+
+[[break]]
+name = "a thing got elsewhere ends its count"
+file = "game/Assets/Lantern/Rules/BadLuck.cs"
+old = 'public void Forget(Counter counter) => misses.Remove(counter);'
+new = 'public void Forget(Counter counter) { }'
+
+[[break]]
+name = "a count of 0 is refused"
+file = "game/Assets/Lantern/Rules/BadLuck.cs"
+old = ' || missed == 0)'
+new = ')'
+
+[[break]]
+name = "Luck helps the chance of a line"
+file = "game/Assets/Lantern/Rules/Loot.cs"
+old = 'line.Counter, rolls, luck))'
+new = 'line.Counter, rolls, 0))'
+
+[[break]]
+name = "Luck helps how many a line gives"
+file = "game/Assets/Lantern/Rules/Loot.cs"
+old = 'rolls.HowMany(line.Least, line.Most, luck)'
+new = 'rolls.HowMany(line.Least, line.Most, 0)'
+
+[[break]]
+name = "a line never gives less at most than at least"
+file = "game/Assets/Lantern/Rules/Loot.cs"
+old = 'if (most < least)'
+new = 'if (most < least - 100)'
+
+[[break]]
+name = "a row is chosen by its weight"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'while (at >= weights[which])'
+new = 'while (at > weights[which])'
+
+[[break]]
+name = "a weight is never below 0"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'weight >= 0 ? weight'
+new = 'weight >= -100 ? weight'
+
+[[break]]
+name = "the Under-streets are of stage 2"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '"Under-streets: Sunk Streets", 2,'
+new = '"Under-streets: Sunk Streets", 1,'
+
+[[break]]
+name = "the pot table is the sheet's"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'ItemKind.LampOil, 1, 2, 1, 30, 30, 20, 20'
+new = 'ItemKind.LampOil, 1, 2, 1, 30, 30, 20, 21'
+
+[[break]]
+name = "step 1 has no coins"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'if (step >= CoinsStep)'
+new = 'if (step >= 1)'
+
+[[break]]
+name = "pot coins are of the place's stage"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'PotCoinsLeast[place.Stage - 1], PotCoinsMost[place.Stage - 1]'
+new = 'PotCoinsLeast[0], PotCoinsMost[0]'
+
+[[break]]
+name = "Luck helps pot coins"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'PotCoinsMost[place.Stage - 1], luck)'
+new = 'PotCoinsMost[place.Stage - 1], 0)'
+
+[[break]]
+name = "a full lamp gets lamp oil instead"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'row.What == FindThing.Light && lightIsFull'
+new = 'row.What == FindThing.Light && !lightIsFull'
+
+[[break]]
+name = "Luck helps how many a pot holds"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'int many = rolls.HowMany(row.Least, row.Most, luck);'
+new = 'int many = rolls.HowMany(row.Least, row.Most, 0);'
+
+[[break]]
+name = "shots of stage 2 come on the Roofline"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'Math.Max(place.Stage, 2)'
+new = 'place.Stage'
+
+[[break]]
+name = "a friend within 20 Blocks shares"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'PotReach = 20;'
+new = 'PotReach = 21;'
+
+[[break]]
+name = "a later step is refused"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'step < 1 || step > LastStep'
+new = 'step < 1'
+
+[[break]]
+name = "a step before the first is refused"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'step < 1 || step > LastStep'
+new = 'step > LastStep'
+
+[[break]]
+name = "a place without Mobs has no chest"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'if (place.Materials.Count == 0)'
+new = 'if (place.Materials.Count < 0)'
+
+[[break]]
+name = "chests have coins from step 2"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'if (coins.Step <= step)'
+new = 'if (coins.Step <= 2)'
+
+[[break]]
+name = "chest coins are of the place's stage"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'coins.Least * M[place.Stage - 1], coins.Most * M[place.Stage - 1]'
+new = 'coins.Least * M[0], coins.Most * M[0]'
+
+[[break]]
+name = "Luck helps chest coins"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'coins.Most * M[place.Stage - 1], luck)'
+new = 'coins.Most * M[place.Stage - 1], 0)'
+
+[[break]]
+name = "the first World has fewer bars"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'firstWorld ? FindThing.FirstWorldMetal : FindThing.Metal'
+new = 'FindThing.Metal'
+
+[[break]]
+name = "other Worlds have no bars in step 1"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'if (metal.Step <= step)'
+new = 'if (metal.Step <= 2)'
+
+[[break]]
+name = "Luck helps bars"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'rolls.HowMany(metal.Least, metal.Most, luck)'
+new = 'rolls.HowMany(metal.Least, metal.Most, 0)'
+
+[[break]]
+name = "each material of the place comes"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'place.Materials[rolls.HowMany(0, place.Materials.Count - 1, 0)]'
+new = 'place.Materials[0]'
+
+[[break]]
+name = "Luck helps material"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'rolls.HowMany(material.Least, material.Most, luck)'
+new = 'rolls.HowMany(material.Least, material.Most, 0)'
+
+[[break]]
+name = "slot 4 has only the rows of the step"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'one.Slot == 4 && one.Step <= step'
+new = 'one.Slot == 4'
+
+[[break]]
+name = "Luck helps slot 4"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'loot.Things.Add(new Stack(kind, rolls.HowMany(row.Least, row.Most, luck)));'
+new = 'loot.Things.Add(new Stack(kind, rolls.HowMany(row.Least, row.Most, 0)));'
+
+[[break]]
+name = "Luck helps something special"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'Counter.ChestSpecial, rolls, luck)'
+new = 'Counter.ChestSpecial, rolls, 0)'
+
+[[break]]
+name = "something special is sure at the 5th"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'new Odds(1, 3, 5)'
+new = 'new Odds(1, 3, 6)'
+
+[[break]]
+name = "something special from a chest ends the count at its Mob"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'badLuck.Forget(Counter.Mob(special));'
+new = ';'
+
+[[break]]
+name = "bars come instead of something special"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'BarsInstead = 6,'
+new = 'BarsInstead = 5,'
+
+[[break]]
+name = "the first World has 2 bars instead"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'BarsInsteadInTheFirstWorld = 2;'
+new = 'BarsInsteadInTheFirstWorld = 3;'
+
+[[break]]
+name = "7 in 10 are Ticking"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '(Rarity.Ticking, 7), (Rarity.Chiming, 3)'
+new = '(Rarity.Ticking, 5), (Rarity.Chiming, 5)'
+
+[[break]]
+name = "never a thing you have"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = ' && !owns(one)).ToArray();'
+new = ').ToArray();'
+
+[[break]]
+name = "then the other Rarity"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '(drawn + other) % SpecialRarities.Count'
+new = 'drawn'
+
+[[break]]
+name = "each of a Rarity comes"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'picked = left[rolls.HowMany(0, left.Length - 1, 0)];'
+new = 'picked = left[0];'
+
+[[break]]
+name = "who has the fixed thing gets slots 1 to 4"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'if (owns(fixedThing))'
+new = 'if (owns(ItemKind.Stone))'
+
+[[break]]
+name = "a fixed chest has one roll of slot 4 too"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '''
+                SlotFour(loot, place, step, rolls, luck);
+            }
+'''
+new = '''
+            }
+'''
+
+[[break]]
+name = "a found chest is rolled once"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = 'if (chests.TryGetValue((character, chest), out Chest found))'
+new = 'if (chests.TryGetValue((character, chest), out Chest found) && roll == null)'
+
+[[break]]
+name = "coins are handed over"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = 'coins = loot.Coins;'
+new = 'coins = 0;'
+
+[[break]]
+name = "each character has their own chest"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = 'chests.ContainsKey((character, chest))'
+new = 'chests.Keys.Any(key => key.Item2 == chest)'
+
+[[break]]
+name = "what lies in another's chest is not yours"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = '''
+one.Key.Item1 == character
+            && '''
+new = ''
+
+[[break]]
+name = "each takes a heap once of their own"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = 'taken.Add((character, find))'
+new = 'taken.Add((Guid.Empty, find))'
+
+[[break]]
+name = "what was taken once is kept"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = 'writer.Write(taken.Count);'
+new = 'writer.Write(0); if (writer == null)'
+
+[[break]]
+name = "ten spare flames at most"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = 'Flames < Finds.MostFlames && '
+new = ''
+
+[[break]]
+name = "a flame is of its World"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = 'flames.Add((world, flame))'
+new = 'flames.Add((Guid.Empty, flame))'
+
+[[break]]
+name = "bad luck is kept with the flames"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = 'counts.Unpack(reader.ReadBytes(reader.ReadInt32()));'
+new = 'reader.ReadBytes(reader.ReadInt32());'
+
+[[break]]
+name = "more than ten flames are refused"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = 'if (many > Finds.MostFlames)'
+new = 'if (many > 200)'
+
+[[break]]
+name = "a damaged record is refused"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
+old = ' || BitConverter.ToUInt32(packed, length) != PackedBag.CheckNumber(packed, length)'
+new = ''
+
+[[break]]
+name = "another mark is refused"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
+old = 'reader.ReadByte() != (byte)mark'
+new = 'reader.ReadByte() == 0'
+
+[[break]]
+name = "another version is refused"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
+old = 'reader.ReadByte() != Version'
+new = 'reader.ReadByte() == 0'
+
+[[break]]
+name = "a record that ends too soon is refused as damaged"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
+old = 'wrong is ArgumentException or EndOfStreamException'
+new = 'wrong is ArgumentException'
+
+[[break]]
+name = "more than the record says is refused"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
+old = 'if (reader.BaseStream.Position != length)'
+new = 'if (reader.BaseStream.Position > length)'
