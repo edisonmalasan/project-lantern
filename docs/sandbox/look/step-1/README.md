@@ -13,9 +13,9 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
 | (d) Six Mobs | 30 | 54 |
-| (f) Weapons and tools in the hand | 31 | 48 |
+| (f) Weapons and tools in the hand | 32 | 49 |
 | (g) Small signs | 6 | 14 |
-| **All** | **212** | **739** |
+| **All** | **213** | **740** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -338,7 +338,7 @@ In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node chec
 
 ## (f) Weapons and tools in the hand
 
-For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **25 of 31 names PASS; the Big Spark with its edge, the open Grumpy Box, the Walking Kettle with its leg and the rope shot are drawn anew and with the Art Director, [again.png](again.png). Not in the game.**
+For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **All 31 names of the first list PASS.** New since then: `kettle-eyes`, two pale dots that shine by themselves, so that you find your Kettle in the dark. The game always shows them with it, also while it whistles.
 
 - **How a held thing lies:** as today's blade: it points to the right, 0,0 is the hand, the edge that hits first is below. The game puts it where the blade is now, and the figures' moves turn it. What stays upright (candle, door knocker) is only moved, not turned.
 - **`holds.json`** says how each thing is carried while nobody strikes, and which parts belong to it. The angles count as `weapon` does in `lantern-motion.js`: 0 down, 90 ahead, 180 up. Today's 58 would push the long ones into the ground.
@@ -382,6 +382,7 @@ For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-gro
 | `door-of-light` | The door it opens in its target | 0.5 x 1 | 80 x 160 | middle | 1 | own light | #54 |  |
 | `kettle` | Walking Kettle: usual, whistling | 1 x 1 | 160 x 160 | middle | 2 | lit | #56 |  |
 | `kettle-leg` | One leg | 0.3 x 0.45 | 48 x 72 | top | 1 | lit | #56 | 0,0 is the hip, 0.05 from the top |
+| `kettle-eyes` | Its two eyes, pale and round, so that you find your Helper in the dark | 0.5 x 0.4 | 80 x 64 | middle | 1 | own light | #56 | On the kettle, with the same 0,0 and the same turn |
 <!-- /hand -->
 
 ## (g) Small signs
@@ -391,8 +392,8 @@ For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-gro
 Made by [small.mjs](small.mjs), sheet `small`. All shine by themselves, so that they are the same in the dark.
 
 - **The shape says it, never the colour alone.** The third row of the picture has no colour.
-- **Pings have five pictures, not four:** a short press says "Here" and needs one too. The pin stands with its tip on what is meant. In a boss fight the game draws it half as large, and always behind warnings.
-- **Marks of the Rarities** are their frames with fewer and deeper parts, because here they are only 23 pixels wide: two gaps, three gaps, a cog, a star, and a ring with a mark on top. Still has none.
+- **Pings have five pictures, not four:** a short press says "Here" and needs one too. A round sign on a line as straight as a plumb line, whose small point stands on what is meant. Not the pin of a phone's map. In a boss fight the game draws it half as large, and always behind warnings.
+- **Marks of the Rarities** are their frames with fewer and deeper parts, because here they are only 23 pixels wide: two gaps and nothing in the middle, three gaps round a dot, a cog, a star, and a ring with a mark on top. Still has none.
 - **The arrow** has room for the friend's lamp from the health display, 0.3 high. The game turns the arrow, never the lamp.
 
 <!-- signs -->
@@ -420,6 +421,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six, group (g), and natural timber.
+**Art Director:** groups (a) to (f) and the Mobs of #52 have their PASS. Of group (g) `sign-burning`, `sign-open`, `thread-on-mob`, `friend-arrow` and four of the five Rarity marks have it. With them now, seen in [again.png](again.png): the pings, the mark of Ticking and `kettle-eyes`; and in [timber-group.png](timber-group.png) natural timber.
 
 **Next:** nothing. Every name on the list is drawn; what comes back is drawn again.
