@@ -201,6 +201,15 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 
 Ground is ink, 0.18, and the pale line on tops 0.91. **So the view is always lighter than the ground and darker than its lit edge.**
 
+**How strongly daylight lights what stands in front** (ground, back walls, things, Mobs). Full daylight is the painted colour, multiplied as amounts of light (linear) by these; where daylight fades under a roof or into the ground, it fades from there:
+
+| | Red | Green | Blue | The pale line on tops then is about |
+|---|---|---|---|---|
+| Bright | 0.79 | 0.86 | 0.92 | 0.87 |
+| Dim | 0.30 | 0.37 | 0.46 | 0.65 |
+
+Full lamp light leaves the painted colour as it is, so a lamp is a little brighter and warmer than day. The pale line must stay at least 0.15 lighter than the view right behind it. What shines by itself is never dimmed. Worked out, not yet seen in the game.
+
 ### Through a hole in a back wall
 
 - **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. Each arch is pointed above and below and grows out of the one under it, so they repeat **up and down** as well, every 16 Blocks, for any depth. They are placed from row G / 2, 40 in the first World.
