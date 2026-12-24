@@ -265,7 +265,7 @@ Each is words found on a plaque in some World. Once found, it is in the list and
 | 6 | Everybody Home | the early Residents are there at the start |
 | 7 | Already Turned | the World begins after the Turning Point |
 | 8 | Sick City | every turnable Spot starts with the World's evil, but 60 round the start |
-| 9 | Wound Too Tight | the same with the Hurry |
+| 9 | Turned Too Tight | the same with the Hurry |
 | 10 | Spotless | no starting patch of evil |
 | 11 | Restless Ground | creeping chances × 4 |
 | 12 | Two Libraries | a Locked Library near each edge |
@@ -280,10 +280,10 @@ Each is words found on a plaque in some World. Once found, it is in the list and
 | 21 | Pottery | pots × 3 |
 | 22 | Orchard Streets | trees × 3 |
 | 23 | Bare Streets | no trees; timber only from beams |
-| 24 | Rush Hour | Mob caps + 3 |
+| 24 | Crowded | Mob caps + 3 |
 | 25 | Nobody Out | no ordinary Mobs |
 | 26 | Golden Day | Gilded Mobs 1 in 20 |
-| 27 | Big Ones | every ordinary Mob is Winding |
+| 27 | Big Ones | every ordinary Mob is a Great one |
 | 28 | Hooks Everywhere | fixed hooks × 5 |
 | 29 | Frozen Street | surface ground is ice |
 | 30 | Springy | a long fall bounces you |

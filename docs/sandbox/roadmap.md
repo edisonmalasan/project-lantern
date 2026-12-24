@@ -23,7 +23,7 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | **5a Our city** | Machines, carts, towns, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | No boss: The Movers and The Parade | People show each other what they built |
 | **5b Wild nights** | Many more ways to fight and to get stronger, and five new nights to use them in | – | The Big Drip, Hold Still | You choose your evening: a raid, a play, a wild night |
 | **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble, then the Hurry | Overdue, Special Delivery, Going Down, Long Patience | The water drops |
-| **7a High wind** | The second half: harder, faster, stranger | Windy Roofs, Drifting Roofs, the three Works | Once Around, Brass Contrary, Cross Stitch, Stop Press, Wrong Number | The next metal, Forge 7 |
+| **7a High wind** | The second half: harder, faster, stranger | Windy Roofs, Drifting Roofs, the three Works | Once Around, Brass Contrary, Follow the Pattern, Stop Press, Wrong Number | The next metal, Forge 7 |
 | **7b The Glasshouse** | Something grows towards your lamp | Wild Glasshouse | Late Bloomer, The One That Got Away, Tall Goodnight | Spreading slows down for good |
 | **8a Midnight** | The deepest places, the best weapons and the ending | Heartworks, Foundry, Star Machine, the four towers, the Great Clock | The Two Who Went Up, All About Me, House Rules, The Keeper | The ending |
 | **8b After midnight** | Everything for those who stay | Mirror ballroom | Shall We?, All Hands, harder versions of every boss | Special seeds, secret seeds, the great nights |
@@ -40,9 +40,9 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 | 2 | – | Brush, roller, scraper | – |
 | 3 | The wind as a number, Spray, five traps, spreading before the Turning Point, the two halves of a World | – | The full bar for Events (its plain form, a face, a name and a count, comes in step 2 with the Night of Lost Things) |
 | 4 | – | – | – |
-| 5 | Towns, places of remembrance, six more traps | Threads, levers, pumps, lamps, coatings, decorating, the fishing number, small animals | Drip Night, The Long Dim, The Wrong Drum, One Lamp Too Many, Opening Night (A Comedy) |
+| 5 | Towns, places of remembrance, six more traps | Threads, levers, pumps, lamps, coatings, decorating, the fishing number, small animals | Drip Night, The Long Dim, Toy March, One Lamp Too Many, Opening Night (A Comedy) |
 | 6 | The great stripe, storms, falling lights, chalk and bellows | Fishing in wax | All Aboard |
-| 7a, 7b | The push of a gale | Any Block switched, gates, statues, sliding slopes, golf, kites, music boxes, long lamps | A Tragedy, Visiting Day |
+| 7a, 7b | The push of a gale | Any Block switched, gates, statues, sliding slopes, golf, kites, Tune Jars, home lamps | A Tragedy, Visiting Day |
 | 8a | The last traps, the Wind organ | Fishing in molten brass | The Quarters, The Inspection |
 | 8b | 9 special and 38 secret seeds | – | The Fair, Last Shopping Night, The Grand Opera, Snowed Under |
 

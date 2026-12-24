@@ -56,7 +56,7 @@ A circuit runs only while all of it is near a player. Asleep, it keeps its level
 | **Lever** | Changes each time it is used or struck | 5 |
 | **Push button** | For 1 second after a use | 5 |
 | **Walker plate** | While a player stands on it | 5 |
-| **Critter plate** | While a Mob or small animal stands on it | 7 |
+| **Paw plate** | While a Mob or small animal stands on it | 7 |
 | **Weight plate** | While anything rests on it: player, Mob, dropped item or Block | 7 |
 | **Shot plate** | For half a second after a shot or blade hits it | 7 |
 | **Trip thread** | For half a second after a player or Mob crosses it | 5 |
@@ -67,8 +67,8 @@ A circuit runs only while all of it is near a player. Asleep, it keeps its level
 | **Ticker** | For 2 ticks every ¼, ½, 1, 3 or 5 seconds (5, 10, 20, 60, 100 ticks). With no thread in, it always runs; otherwise only while lit, counting from 0 | 5 |
 | **Plunger** (detonator) | For 2 ticks when pushed. Every mine on it goes off after its own warning | 7 |
 | **Bell chest** (rigged) | For 1 second when its lid is opened. The World's ticking chests are its trap cousins | 5 |
-| **Gem lock** | While its gem is in. The one who put it in, or the Host, takes it out | 7 |
-| **Golf cup** | For 2 ticks when a ball drops in | 7 |
+| **Gem Keyhole** | While its gem is in. The one who put it in, or the Host, takes it out | 7 |
+| **Buttonhole** (the golf hole) | For 2 ticks when a ball drops in | 7 |
 
 **Choice:** plates and eyes never say which player, so no machine can pick on a friend.
 
@@ -90,10 +90,10 @@ The **shutter Block** stays, as the cheap first one (step 5). Clips: step 7.
 |---|---|---|
 | **Pump** | While lit, moves one full Block of liquid a second from intake to outlet. It stops if the outlet is full | 5 |
 | **Teleport lamps** | On the rise, carries the player who worked them to the pair, up to 30 away, as before | 5 |
-| **Long lamps** | On the rise, the same over **any distance**, when **both ends stand in a room of a Base**. Not while a boss is awake. **Choice:** a third way to travel far, only between homes | 7 |
+| **Home lamps** | On the rise, the same over **any distance**, when **both ends stand in a room of a Base**. Not while a boss is awake. **Choice:** a third way to travel far, only between homes | 7 |
 | **Traps** (every kind) | On the rise, gives its warning, then fires | 5 |
 | **Lamp** | Follows | 5 |
-| **Music box** | Follows | 7 |
+| **Tune Jar** | Follows | 7 |
 | **Wind machine** | Follows | 7 |
 
 ### Statues (step 7)
@@ -169,7 +169,7 @@ The **hammer** steps a Block round: full → half (bottom) → slope rising righ
 | Coating | Does |
 |---|---|
 | **Glowing** | Drawn at full brightness in the dark. **It gives no light**, so Mobs are not kept away |
-| **Negative** | The picture's light and dark swapped |
+| **Swapped** | The picture's light and dark swapped |
 | **Unseen** | Not drawn. Still solid, still held by the thread |
 
 **Finding unseen Blocks:** within 2 Spots of you they shimmer; your thread's aim outlines the one it would hold; dust and footsteps show on top; the **Finding glass** (worn) shows all on your screen; a **Finding lamp** (placed) shows all within 12 to everybody.
@@ -185,10 +185,10 @@ The **hammer** steps a Block round: full → half (bottom) → slope rising righ
 | **Litter bag** | Places natural bits (stones, weeds, broken boards, bones of clocks) of the Biome you choose. Not solid, one a Spot, taken off by one swing | 5 |
 | **Small things on top** | A table, shelf or **bar stack** (placed metal bars) holds one small thing a Spot: bottle, book, pot, candle, cup | 5 |
 | **Kite peg** | A post that flies a chosen kite in today's wind. A picture only | 7 |
-| **Silt ball** | Thrown; makes a silt Block where it lands. Not on players, not in another's room | 5 |
+| **Handful of silt** | Thrown; makes a silt Block where it lands. Not on players, not in another's room | 5 |
 | **Tall tonic** | A planted **tree seed** grows twice as high, where 20 Spots above are free | 7 |
-| **Music box** | Hold it 3 seconds where a tune plays: it keeps **that** tune, once. Placed and lit, it plays within 20 Blocks. Any tune of the game, a boss's after you beat it | 7 |
-| **Silent box** | A box that recorded silence: no music within 20 Blocks | 7 |
+| **Tune Jar** | Hold it 3 seconds where a tune plays: it keeps **that** tune, once. Placed and lit, it plays within 20 Blocks. Any tune of the game, a boss's after you beat it | 7 |
+| **Silent Jar** | A jar that recorded silence: no music within 20 Blocks | 7 |
 | **Master Thimble** (Accessory) | For big builders: reach +4, place twice as fast, see threads and unseen Blocks, pick a colour from the World. Joined from the smaller builder Accessories | 7 |
 
 ## 7. Golf and kites (step 7)
@@ -200,9 +200,9 @@ The **hammer** steps a Block round: full → half (bottom) → slope rising righ
 | **The ball** | A brass button. Set it on a **tee** |
 | **The stroke** | Your blade is the club. Aim for the angle; hold for strength, up to 1 second. Three clubs: **tapper** (rolls), **driver** (far, low), **lifter** (high) |
 | **The ball's path** | Worked out by the Host at 50 steps a second; a bounce keeps half the speed; silt stops it; sprung and polished slopes work on it |
-| **Cup and flag** | The ball must arrive slower than 8 to drop |
+| **Buttonhole and flag** | The ball must arrive slower than 8 to drop |
 | **Out** | Into liquid or out of the World: back where you struck, 1 stroke more |
-| **Course** | Up to 9 holes, numbered tees and cups; the builder sets each par |
+| **Course** | Up to 9 holes, numbered tees and buttonholes; the builder sets each par |
 | **Score** | Strokes against par. Each character keeps its best for each course |
 | **With friends** | In turns, or all at once; balls do not hit balls. Nobody's thread can touch a ball |
 | **Prizes** | From the **greenkeeper** (a Resident; the Writer names them): ball colours at par, flags, an Outfit, a trophy for 9 holes under par. Cosmetic only |
@@ -278,6 +278,6 @@ The **gardener's sickle** (step 7) cuts 3 in a row, plants each again from the h
 ## What I doubt
 
 - Sliding at 22 and switch clips both change the ground under a moving player: they need the digging trial's care.
-- Long lamps break "two ways to travel far". The Game Director may refuse them.
+- Home lamps break "two ways to travel far". The Game Director may refuse them.
 - Twelve kites, a greenkeeper, three night Mobs and about 25 animals are much art for small joys.
 - The fishing numbers are untried.

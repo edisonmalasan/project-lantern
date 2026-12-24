@@ -2,8 +2,6 @@
 
 Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2026-12-24 by the Writer (AI), after [decisions 30 and 33](../decisions.md) and section 7 of [QA's strict check](coverage-user-list.md). It adds to [our words](words-and-story.md) and [ores, crafting and home](crafting-and-home.md), whose rules for rooms, wishes and prices hold here. **On paper only: nothing is built or tried, and every number is a guess.** "Step" is when we build a thing, "stage" is how far the player is ([roadmap](roadmap.md)).
 
-**Names:** where section 9 proposes a better name for a thing in another sheet, this sheet still uses the old one, except for *home lamps* (long lamps).
-
 **The short version**
 
 - **31 Residents:** 17 we had and 14 new. Two more only pass through.
@@ -34,7 +32,7 @@ A line each. The step of each is new here. Everything else stands in [who comes,
 | 4 | **Pling** | Tuner. Changes Tunings | One wrong note | A silver spoon for a hand |
 | 4 | **Bob** | Fisher. Bait, and one odd fish a day | A wet boot | In a diving helmet with a fish in it |
 | 5 | **Click** | Switch-maker. Machines, threads, carts | A switch that does nothing | See-through, all wheels on show |
-| 5 | **Tam** | Small drummer, freed from [The Wrong Drum](more-bosses-and-events.md#the-wrong-drum). Machine parts, and joins two Accessories | A drumstick, and wants it back | Without the uniform, in striped pyjamas |
+| 5 | **Tam** | Small drummer, freed from [Toy March](more-bosses-and-events.md#toy-march). Machine parts, and joins two Accessories | A drumstick, and wants it back | Without the uniform, in striped pyjamas |
 | 5 | **Cue** | Stage manager. The theatre and its props | A bouquet | In the costume of a tree |
 | 6 | **Dab** | Mender. Heals, ends effects, potions | A roll of bandage | Patched together from ten cloths |
 | 6 | **Sill** | At the window. Warns of Events, maps, notebook prizes | A flowerpot | Their own shadow, cut from paper |
@@ -101,7 +99,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** cutting the last strip of the park.
 - **Says:** *"Lovely hole. Who dug it?"* · *"Keep off the grass. That is, off me."*
 - **Comes when:** a course of at least three holes stands in the World. The pieces for it are made at the Clock Bench; afterwards Turf sells them.
-- **Does:** clubs, balls, tees, cups and flags; kites, string and kite pegs; the [prizes for golf and flying](machines-and-building.md#7-golf-and-kites-step-7).
+- **Does:** clubs, balls, tees, buttonholes and flags; kites, string and kite pegs; the [prizes for golf and flying](machines-and-building.md#7-golf-and-kites-step-7).
 - **Likes:** the Lamp Streets · Giddy. **Throws:** a golf ball. Shouts *after* it. **Second look:** autumn.
 
 ### Giddy · step 7a · things to ride
@@ -239,7 +237,7 @@ Do the silly thing, and the animal is there, looking at you. But it does not com
 
 | Step | Stray | What you see | The funny thing to do | At home | The half sentence, and who says it |
 |---|---|---|---|---|---|
-| 5 | **Third Step** | A small stair on its own, one step high, very keen | Build exactly two steps in front of Peg's door, stand on the top one and jump | Trots to wherever you are about to jump up and is one step for you. **Pat:** creaks | *"There is no third step."* Peg |
+| 5 | **Extra Step** | A small stair on its own, one step high, very keen | Build exactly two steps in front of Peg's door, stand on the top one and jump | Trots to wherever you are about to jump up and is one step for you. **Pat:** creaks | *"There is no third step."* Peg |
 | 5 | **Plus One** | A tablecloth with somebody under it. Only the shoes show | Lay a table with one chair more than there are players in the World, a dish on it, and all sit down for 10 seconds | Sits down beside whoever eats alone. The dish is always a bit smaller afterwards. **Pat:** shakes your hand from below | *"We always lay for one more."* Crumb |
 | 6 | **Crooked** | A picture that is never straight | Hang up a picture and knock it with your blade five times until it hangs right | Walks along the walls when nobody looks. It shows the last silly fall of the day. **Pat:** hangs straight, for one second | *"It moved. I did not paint it moving."* Smudge |
 | 6 | **Snore** | A nightcap in an empty bed that goes up and down | Lie in a bed through a whole World Event, from the warning to the end | Sleeps in whichever bed nobody uses. Whoever sleeps in the same room gets a dream: a picture of a place not yet found. **Pat:** turns over | *"Some people sleep through anything."* Sill |
@@ -315,7 +313,7 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 | The Long Dim | Bob | *"Moon's blank tonight. Things that bite will climb out. Lovely."* |
 | Hold Still | Sill | *"Don't break three of those glass clocks. Or do. Then don't move."* |
 | Going Down | Click | *"Cut an old chain, get a present. Third one, get a lift."* |
-| The Wrong Drum | Hem | *"Tin soldiers were at my window. One of them hates marching."* |
+| Toy March | Hem | *"Tin soldiers were at my window. One of them hates marching."* |
 | One Lamp Too Many | Pling | *"A hundred lamps in one cave? They would start to talk."* |
 | Opening Night | Hem | *"Somebody snores in the prompter's box. In the Sunk Ballroom."* |
 | Special Delivery | Dot | *"A colleague waits in the Frost Yard. Ring. He walks slowly."* |
@@ -343,7 +341,7 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 | Going Down | *Ground floor. Mind the ground.* |
 | Special Delivery | *Signed for. The socks are for you.* |
 | Once Around | *You may get off now. Everybody may.* |
-| Cross Stitch | *The flower is finished. It is a very long flower.* |
+| Follow the Pattern | *The flower is finished. It is a very long flower.* |
 | Stop Press | *LANTERN WINS. See page two for the hole.* |
 | Wrong Number | *Thank you for calling. Please never call again.* |
 | Late Bloomer | *It flowered. That was all it wanted.* |
@@ -475,7 +473,7 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 | 74 | **Blown Home** | Travel 150 Blocks in a gale without touching the ground | – |
 | 75 | **Out of String** | Fly a kite for 10 minutes, all flights together | – |
 | 76 | → **The Next Metal** | Bring the forge to step 7 | – |
-| 77 | **Lane Four** | Bend a needle of Cross Stitch with a friend: one punched the hole, the other put the Block | a friend |
+| 77 | **Lane Four** | Bend a needle of Follow the Pattern with a friend: one punched the hole, the other put the Block | a friend |
 | 78 | **After You, Really** | Play a course of nine holes with a friend to the last ball | a friend |
 
 ### Step 7b: the Glasshouse
@@ -588,7 +586,7 @@ I decide none of these.
 
 1. **31 is many.** The user's list has 26. If some must go: Giddy (Turf could sell saddles), Smudge (Peg has paint) and Cork (Crumb sells Rope shots already). Everybody would still have every service.
 2. **Second looks** are 31 more drawings for one joke each. They are the first thing I would cut, or make as colours only.
-3. **Things done on purpose by accident.** Nobody finds *Third Step* without the half sentence. I cannot tell from paper whether the half sentences are too clear or too dark.
+3. **Things done on purpose by accident.** Nobody finds *Extra Step* without the half sentence. I cannot tell from paper whether the half sentences are too clear or too dark.
 4. **Same Hole** needs two PCs to agree on half a second. On a bad connection it may never count.
 5. **Several Firsts lean on bosses nobody has played,** such as eclipses and slabs. If the fight changes, the First must change with it.
 6. **The jokes are English.** *Oops, Shoo, Buttonhole* and *Put it by* need a translator who may invent.

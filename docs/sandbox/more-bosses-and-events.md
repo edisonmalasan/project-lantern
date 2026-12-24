@@ -60,7 +60,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Thread:** hanging still on a thread is standing still. And if a friend who stands still pulls you, **nobody moves, and you travel across the whole room for nothing.** That is the moment of this fight. Alone, a hook does it: reel yourself in, and it counts half.
 - **With friends:** it moves as much as the one who moves most. So somebody has to say "Stop!"
 - **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good (a Hush weapon, a spare part, oil). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
-- **A first win opens:** **clearing chalk** at Crumb's ([living World](living-world.md), section 3): throw it, and a patch of 5 × 5 sick ground is well again. And *Shutter*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
+- **A first win opens:** **clearing chalk** at Crumb's ([living World](living-world.md), section 3): throw it, and a patch of 5 × 5 sick ground is well again. And *Lens Cap*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
 - **Weapons:**
   - Steel, **Left Hanging:** every swing stays in the air for 3 seconds, where you made it. Mobs walk into it.
   - Shot, **Flash Pan:** a wide, short flash. Whatever was in the picture stands still for a moment, and the picture falls out for your wall.
@@ -117,7 +117,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Steel, **Ice Tongs:** grab a small Mob and carry it. Throw it, or hit the others with it.
   - Shot, **Fragile:** shoots a crate, and nobody knows what is inside. Hold to shake it, and you hear which of six it is.
   - Spark, **Cold Breath:** draws a line of ice Blocks in the air that last 8 seconds. A bridge, a wall, or a floor under somebody's feet.
-  - Flock, **Snow Shovellers:** two little men who clear the way in front of you and throw what they shovel.
+  - Flock, **Shovel Men:** two little men who clear the way in front of you and throw what they shovel.
 - **Friends will say:** "He's asleep on the bridge. Whose turn is it?"
 
 ### Once Around · stage 6, early · optional · 5,000 health · step 7 · cost: middle
@@ -139,7 +139,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **How it is woken:** put 5 tight springs (Humming Tops) into its ticket box and ride once around.
 - **A first win opens:** the **Carousel Swan**, the first animal that carries you through the air: it runs, takes off, and glides up to 40 Blocks. Not up, only far. And *Season Ticket*, an Accessory: you get on and off any ride without losing speed.
 - **Weapons:**
-  - Steel, **Merry-Go-Mace:** a pole with a small horse on it. The longer you turn on the spot, the wider the horse gallops.
+  - Steel, **Wild Horse:** a pole with a small horse on it. The longer you turn on the spot, the wider the horse gallops.
   - Shot, **Ring Toss:** throws brass rings that lie round a Mob. Every later ring slides down the same Mob and rings all the others.
   - Spark, **Barrel Organ:** hold, and it plays notes. It plays faster the faster you are moving.
   - Flock, **Wooden Herd:** three small animals run past from behind you, every few seconds, over everything in the way.
@@ -156,7 +156,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **They are not the old bosses in metal.** Each is a machine that does honest work, and you happen to stand in it.
 - **How they are woken:** each hall has a time clock at the door. **Stamp your card.** No thing needed, and it is free again after a loss.
 
-### Cross Stitch · stage 6 · main · 5,900 health · step 7 · cost: middle
+### Follow the Pattern · stage 6 · main · 5,900 health · step 7 · cost: middle
 
 - **What you see:** an embroidery machine as wide as the hall. Eight needles, each taller than you, hang in a row. Above them a great punched card creeps through a brass reader. It stitches a very long flower, and you are in its way.
 - **Its one idea: its attacks stand on the card, and you can dig holes in the card.** The card has eight lanes, one for each needle, and moves down one row at every beat. Where the row has a hole, that needle comes down. So everybody can read the next ten beats. And everybody can change them.
@@ -172,7 +172,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **With friends:** one reads aloud, one punches, two hit. Alone, a bent needle stays bent for longer.
 - **Works part:** a pattern card. **A first win opens:** the **punched card** for machines, a timer with eight lanes which you punch yourself.
 - **Weapons:**
-  - Steel, **Hem:** a needle as long as a lance. A stab leaves a thread in the Mob; the next stab in another Mob sews the two together.
+  - Steel, **Zip:** one half of a giant zip fastener, straight and flat, with square brass teeth along one edge and a slider with a big tag for a hilt. Every stab leaves a strip of teeth on the Mob. Stab another, and the slider runs across, *zzzip*, and closes the two together.
   - Shot, **Pattern Gun:** paint a shape of up to eight dots; every shot leaves in that shape.
   - Spark, **Patchwork:** throw squares of cloth on a wall. Where two different ones touch, the seam burns.
   - Flock, **Thimble Knights:** three thimbles on legs who stand in front of you, side by side, and let nothing small through.
@@ -196,9 +196,9 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Works part:** a stamp of type metal. **A first win opens:** the **hand press** for your Base: it prints any picture you took and any headline as a poster, and presses a Shaped Block out of 1 Block, a hundred at a time.
 - **Weapons:**
   - Steel, **Full Stop:** a black ball on a long handle. At the end of three blows comes the Full Stop: everything small in reach simply stops for a second.
-  - Shot, **Bad News:** folds newspapers and throws them. They unfold in the air and wrap themselves round a head.
+  - Shot, **Page One:** folds newspapers and throws them. They unfold in the air and wrap themselves round a head.
   - Spark, **Capital Letters:** type a letter, and it falls from above, as large as a door. Each letter falls differently: O rolls, I stabs, T lands and stays.
-  - Flock, **Paper Boy:** a small folded boy runs from Mob to Mob and shouts. Whoever has heard the news takes more from everybody.
+  - Flock, **Folded Boy:** a small folded boy runs from Mob to Mob and shouts. Whoever has heard the news takes more from everybody.
 - **Friends will say:** "Higher! No, only on MY side!"
 
 ### Wrong Number · stage 6 · main · 5,900 health · step 7 · cost: large
@@ -299,11 +299,11 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Building:** posts on the shore. Let the line run round one, and it brakes. Two or three in a row, and you have a plan. **Digging:** a channel leads it into shallow water, where it cannot dive.
 - **With friends:** all on one line, one behind the other. If the first lets go, the second has it.
 - **How it is woken:** fish at the Wave's Foot with a **Loose Minute**: a tiny bright thing that swims in the Cisterns' black water in the Dim, and is caught with a net or a bucket. There are always more.
-- **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Flying Fish*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little; and a tall tale for every Resident.
+- **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Good Leap*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little; and a tall tale for every Resident.
 - **Weapons:**
   - Steel, **Tail End:** a tail fin as a blade. Each blow pushes a wave ahead of it; three waves in a row stand up as one.
   - Shot, **Old Hooks:** shoots hooks on lines. When five are in, pull, and all come out together.
-  - Spark, **Whopper:** a fish of light. **Every time you tell it (throw it again without hitting anything else in between) it is bigger.** Up to house size.
+  - Spark, **Fish Story:** a fish of light. **Every time you tell it (throw it again without hitting anything else in between) it is bigger.** Up to house size.
   - Flock, **School's Out:** thirty tiny fish that swim through the air behind you, and become one large one for a second whenever you leap.
 - **Friends will say:** "It was THIS big."
 
@@ -332,7 +332,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Steel, **Slipper:** a blade on a dancing shoe. On the beat each kick goes further than the last; off the beat you begin again.
   - Shot, **Fan:** nine splinters in a fan. Close it, and they all come back to the handle.
   - Spark, **Three-Four Time:** marks one, two, three on the ground. Whoever stands on the wrong one at the wrong time is sorry.
-  - Flock, **Corps de Ballet:** four small dancers. They always hit together, in a row, and the row is as long as you have been unhurt.
+  - Flock, **Back Row:** four small dancers. They always hit together, in a row, and the row is as long as you have been unhurt.
 - **Friends will say:** "One two three, one two three, WALL."
 
 **Colour:** the rehearsal is white and thin, the real dance violet and thick, so nobody mistakes one for the other. Both have their own sound.
@@ -378,7 +378,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **How it is woken:** in this seed only. Light the memory lamps of all three in one Dim, 5 lamp oil each. In the seed no other thing waits for it but its own last page.
 - **It falls apart one by one,** in the order you choose, and each that is left gets one move of the ones that have gone.
 - **A first win opens:** the seed's own ending line in the notebook, a wall clock that shows this fight in small, and *Overtime*, an Accessory: the first blow that would make you fall comes a full minute later, and if you win in that minute, it never comes. Once a day.
-- **Weapon,** one for every Class, because it is a clock with four faces: **The Works.** You choose its form at the Night Desk, and may change it there: a great hand (Steel), a quiver of minutes (Shot), a striking bell (Spark), a small Old Hush who follows you, very proud (Flock).
+- **Weapon,** one for every Class, because it is a clock with four faces: **The Whole Clock.** You choose its form at the Night Desk, and may change it there: a great hand (Steel), a quiver of minutes (Shot), a striking bell (Spark), a small Old Hush who follows you, very proud (Flock).
 - **Friends will say:** nothing for a moment. Then: "Oh no. It's *all* of them."
 
 **Cost:** the bosses are there, but three at once on 8 GB must be measured. If it is too much, the fish become the two hands and nothing else, twelve instead of sixty.
@@ -420,10 +420,10 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **What comes** | Every Mob of the place, three times as many, in a hurry, and they knock on doors (they never get in). Small animals are cross for one night, and peck |
 | **Fishing** | **What bites climbs out.** Two that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff) and the **Bath Plug** (it pulls you down by its chain) |
 | **End** | The hand reaches the Bright: 80 Mobs, or time. It strikes, and everything goes home, a bit ashamed |
-| **Reward** | Two times the chance for rare things. From the fished ones: a rod for the late Biomes' fish, and the *Night Shift Badge* (you hurt more in the Dim) |
+| **Reward** | Two times the chance for rare things. From the fished ones: a rod for the late Biomes' fish, and the *Night Badge* (you hurt more in the Dim) |
 | **Alone** | Behind a good door you may sleep it out. Or fish from your own window |
 
-### The Wrong Drum
+### Toy March
 
 *The raid that frees a Resident.* From stage 3 · step 5 · cost: middle
 
@@ -468,7 +468,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 | Play | From | Acts | The star of the evening | You get |
 |---|---|---|---|---|
-| **A Comedy** | Old Hush beaten | 3 | **The Understudy** | Cue's first shelf: props to take home as helpers that stay in one place |
+| **A Comedy** | Old Hush beaten | 3 | **The Spare Part** | Cue's first shelf: props to take home as helpers that stay in one place |
 | **A Tragedy** | the Turning Point | 5 | **The Heavy** | The second shelf; props of a second size |
 | **The Grand Opera** | All About Me beaten | 7 | first both, then **The Diva** | The third shelf, four weapons' worth of stage things, a box seat for your Base |
 
@@ -593,7 +593,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 
 | Its job there | Ours, and where | Health | What you see, and its one idea | Drops |
 |---|---|---|---|---|
-| The defence, first star | **The Understudy** · A Comedy | 350 | A thin puppet in a costume three sizes too big. **It plays the part of whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Quick Change*: your Outfit's second set on one key |
+| The defence, first star | **The Spare Part** · A Comedy | 350 | A thin puppet in a costume three sizes too big. **It plays the part of whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Quick Change*: your Outfit's second set on one key |
 | The defence, second star | **The Heavy** · A Tragedy | 1,700 | A huge tenor in armour of tin foil. **He holds one long note that pushes everything away, and he can hit only while he breathes in.** So count his breath | *Deep Breath*: you hold on under water and against wind |
 | The defence, last star | **The Diva** · The Grand Opera | 5,000 | She flies above the stage on six ropes, throwing roses with thorns and one whole chandelier. **Every rope you cut takes a direction from her.** With none left she sings on the ground, much louder | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
 | The sea raid's flagship | **The Upright** · All Aboard | 2,000 | A piano as a warship, under full sail. **Its keys are the cannons, and it plays a tune:** left keys fire low and slow, right ones high and quick. Whoever knows the tune knows the salvo | *Grand Entrance* (Steel): a piano on a rope. You drop it. |
@@ -604,7 +604,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | Second great night, last | **The Manageress** · floor 20 | 5,100 | She sticks price labels on everything. **What has a label belongs to her:** a labelled Block turns against you, a labelled friend cannot hurt her. Pull the labels off each other, or stick one on her | *Everything Must Go* (Spark): labels things; when you say "Sale", all fly to one spot |
 | The late raid's machine | **The Long Ruler** · The Inspection | 5,000 | A folding rule as long as the street, flying, with a glass eye in the last joint. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also close. With you in it | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
 
-**Cost:** The Heavy, Test Your Strength, The Big Wheel, The Upright: small, one body with few moves. The Understudy, The Grand Wardrobe, Out of His Box, The Long Ruler: small to middle. The Diva and The Manageress: middle, almost bosses.
+**Cost:** The Heavy, Test Your Strength, The Big Wheel, The Upright: small, one body with few moves. The Spare Part, The Grand Wardrobe, Out of His Box, The Long Ruler: small to middle. The Diva and The Manageress: middle, almost bosses.
 
 ## 5. The order of everything
 
@@ -620,7 +620,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5 |
 | 3 | Night of Lost Things, then Lost Property | Old Hush | Luggage Ticket | 2 |
 | 3 | Hold Still, or Going Down | the evil of this World | Clearing chalk | 5, 6 |
-| 3 | The Wrong Drum | Old Hush, 140 health | Tam | 5 |
+| 3 | Toy March | Old Hush, 140 health | Tam | 5 |
 | 3 | **Neverback** | Old Hush | Machines, 4th Accessory slot | 3 |
 | 4 | **The Little Minute** | Old Hush | Skim, deep ground | 4 |
 | 4 | Special Delivery | nothing | Cold Box | 6 |
@@ -630,7 +630,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | 6 | Once Around | Long Patience | Riding through the air | 7 |
 | 6 to 8 | The One That Got Away | Long Patience | Things of the last stage | 7 |
 | 6 | **Brass Contrary** | Long Patience | Tailwind, the hardest ground | 7 |
-| 6 | **Cross Stitch, Stop Press, Wrong Number**, any order | Long Patience | With Brass Contrary: **Forge 7**. All three: the buds | 7 |
+| 6 | **Follow the Pattern, Stop Press, Wrong Number**, any order | Long Patience | With Brass Contrary: **Forge 7**. All three: the buds | 7 |
 | 6 | Tall Goodnight | Long Patience | A safe square | 7 |
 | 6 | Opening Night, A Tragedy | Long Patience | Larger props | 7 |
 | 7 | Visiting Day | one of the three Works | Half an hour | 7 |
@@ -657,7 +657,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 
 | Step | New bosses | New Events and mini bosses | My guess |
 |---|---|---|---|
-| 5 | The Big Drip, Hold Still | Drip Night, The Long Dim, The Wrong Drum, One Lamp Too Many, A Comedy with The Understudy | A full step now. It had no boss before |
+| 5 | The Big Drip, Hold Still | Drip Night, The Long Dim, Toy March, One Lamp Too Many, A Comedy with The Spare Part | A full step now. It had no boss before |
 | 6 | Going Down, Special Delivery | All Aboard with The Upright | Fits |
 | 7 | Once Around, the three Works, Late Bloomer, The One That Got Away | A Tragedy with The Heavy, Visiting Day | **Too large. Cut in two:** 7a up to Forge 7, 7b from Late Bloomer |
 | 8 | All About Me, Shall We?, House Rules, All Hands | The Fair, Last Shopping Night, The Inspection, The Quarters, The Grand Opera, Snowed Under, and seven mini bosses | **Too large. Cut in two:** 8a up to The Keeper, 8b the optional rest |
@@ -673,7 +673,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | Going Down | A shaft in the Crumble | 24 × 18 | The walls run past |
 | Special Delivery | None: he crosses the World on the surface | – | Loading ramp in the Frost Yard. The Host must walk him also where no player is |
 | Once Around | A ring street in the Hurry | 50 × 16 | The street runs past |
-| Cross Stitch | Works hall, under the Lamp Streets | 32 × 20 | 8 lanes of 4 |
+| Follow the Pattern | Works hall, under the Lamp Streets | 32 × 20 | 8 lanes of 4 |
 | Stop Press | Works hall, Deep Halls | 36 × 14 | Floor of type, 6 deep |
 | Wrong Number | Works hall, Roofline | 36 × 22 | 8 mouths of 3 × 3 |
 | Late Bloomer | Great hall of the Wild Glasshouse | 50 × 36 | 8 of soil below the floor |
@@ -703,7 +703,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Lift cable | Going Down | its weapons. Crumb swaps it 1 for 1 with silver plate | 6 |
 | Parcel string | Special Delivery | its weapons | 6 |
 | Fairground gilt | Once Around | its weapons | 7 |
-| Pattern card | Cross Stitch | Forge 7, its weapons, punched card | 7 |
+| Pattern card | Follow the Pattern | Forge 7, its weapons, punched card | 7 |
 | Type metal | Stop Press | Forge 7, its weapons, hand press, SALE sign | 7 |
 | Talking wire | Wrong Number | Forge 7, its weapons, pair of telephones | 7 |
 | Late petal | Late Bloomer | its weapons | 7 |
@@ -714,7 +714,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Mirror porcelain | Shall We? | its weapons | 8 |
 | Black enamel | House Rules | its weapons, Night Desk | 8 |
 | Quarters, four kinds: steel, shot, spark, flock | The Quarters | Quarter weapons, last gear | 8 |
-| Tin button | Tin soldiers, The Wrong Drum | Tin drum, toy furniture | 5 |
+| Tin button | Tin soldiers, Toy March | Tin drum, toy furniture | 5 |
 | Clap (money) | Opening Night | Cue's shelves | 5 |
 | Half ticket | Mobs of the Dim, after Late Bloomer | Poster | 8 |
 | Half an hour | Visiting Day | Hour (2) | 7 |

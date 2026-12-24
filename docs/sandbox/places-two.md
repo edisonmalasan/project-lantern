@@ -46,7 +46,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Hour tower | Flock | 1718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
 | Candle hall | The Big Drip | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
 | Dark Square | Tall Goodnight | 720 | 330 | 54 | 22 | Under | – | 50×18 | 0 | tunnel |
-| Stitch hall | Cross Stitch | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
+| Stitch hall | Follow the Pattern | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
 | Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
 | Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
 | Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
@@ -198,7 +198,7 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 
 | Fight | Risk | Rule |
 |---|---|---|
-| Cross Stitch | the thread is meant to be the way to the card | the card is **punched by tugging it with the thread**, however you got up there |
+| Follow the Pattern | the thread is meant to be the way to the card | the card is **punched by tugging it with the thread**, however you got up there |
 | Long Patience, replayed | the face at y 34 is a flight away | allowed; it is a replay with better gear |
 | Brass Contrary, open sky | climb over everything | its frame has a top, as every frame |
 | Two Who Went Up, All About Me | wings shorten dodges | allowed: wings fill only on ground or thread |

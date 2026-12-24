@@ -713,7 +713,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | **A normal hit costs** | Two flames, a heavy one three. One hit never takes more than 90%, as always |
 | **Boss health** | Half as much again |
 | **What one boss knows, the next has learned** | In the last third, each boss uses **one attack of the boss before it** in the line, in its own body, with that attack's own warning. Before that, two joined attacks from half of its health on |
-| **Mobs** | 1 in 8 is a Winding one. At most 5 attack at once |
+| **Mobs** | 1 in 8 is a Great one. At most 5 attack at once |
 | **Reviving** | Once for each player in a fight, and the Ghost must stay close for a second longer |
 | **Lamps** | Keep Mobs away from 8 Blocks, not 12 |
 | **Odds** | As in Very Hard. It gives nothing that makes you stronger |
@@ -728,7 +728,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | The Little Minute | Neverback: Shed | The Two Who Went Up | Late Bloomer: Pollen |
 | Long Patience | The Little Minute: Rain | All About Me | The Two: Tripwire |
 | Brass Contrary | Long Patience: Steam | House Rules | All About Me: Look at Me |
-| Cross Stitch, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
+| Follow the Pattern, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
 
 The others borrow from the boss of the same stage. Those pairs belong to the ticket.
 

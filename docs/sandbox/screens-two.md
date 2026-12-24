@@ -27,7 +27,7 @@ Sizes are for a screen of 1920 by 1080. "Step" is a step of [the roadmap](roadma
 
 ```
 +--------------------------------------------------------------------------------+
-| (lamp) Wick  (~)          (clock) The Wrong Drum   37 of 90      .-----------. |
+| (lamp) Wick  (~)          (clock) Toy March        37 of 90      .-----------. |
 | [5 flames 100/100, Light] [=======>--------------] wave -        | small map | |
 | (dial)(p)(p)(p)(p)(p)       a line of help for this Event        '-----------' |
 | [friend: lamp, 5 flames ]                                  6 min  Drop   > 12  |
@@ -87,7 +87,7 @@ Friends move down by 40, whether anything runs above them or not, so they never 
 
 | Kind | Events | The count says |
 |---|---|---|
-| **A number** | Night of Lost Things, Drip Night, The Wrong Drum, Visiting Day, The Inspection, Snowed Under | "37 of 90" |
+| **A number** | Night of Lost Things, Drip Night, Toy March, Visiting Day, The Inspection, Snowed Under | "37 of 90" |
 | **A number or something else** | All Aboard | "60 of 100 crew", and five small ships, whole or taken |
 | **Time** | Falling Hour, High Tide, One Lamp Too Many | "4:10 left" |
 | **Time, and what you lose** | The Movers | "2:30 to the Bright", and "3 things carried out" |
@@ -348,7 +348,7 @@ A set is a list of *which* things, never a copy and never a place of its own.
 
 **Tests for the Programmer:** change 1, 2, 1 with the same boots in both: worn all the time, one pair in all. Upgrade them in set 1, change to 2: the upgraded ones. Sell them: both sets show "Not with you". Change sets with a full bag: nothing falls to the ground, because each thing takes the place of the one that comes out.
 
-*Quick Change*, the prize of The Understudy, swaps only your looks: **F4**, or LB and D-pad down.
+*Quick Change*, the prize of The Spare Part, swaps only your looks: **F4**, or LB and D-pad down.
 
 ### Four vaults (steps 4, 6, 7b)
 
@@ -580,7 +580,7 @@ With **clips**, one box is enough. Blocks that may not have one get a small cros
    | plain [~~] [//] [..] [##] [||] [oo] [vv]  ... [ ]|
    | deep  [~~] [//] [..] [##] [||] [oo] [vv]  ... [ ]|
    |        25 White    26 Grey    27 Black           |
-   | coat  [Glowing]   [Negative]   [Unseen]  [none]  |
+   | coat  [Glowing]   [Swapped]    [Unseen]  [none]  |
    |                                                  |
    |  7 deep: Moss           you have used: 3, 7, 26  |
    +--------------------------------------------------+
@@ -610,7 +610,7 @@ Hold it: a fine grid lies over the World, every tenth line stronger, numbered fr
 
 - **One stroke:** club in your hand, stand at the ball. Aim with the mouse or the right stick; a dotted line shows the first 4 Blocks, no more. **Hold use:** the hand runs from 6 round to 12 in one second and stops there. **Let go:** strike. Swap: put it down again.
 - The camera follows the ball and comes back. Moving your feet brings it back at once.
-- **The score card** opens at every tee and cup with E: holes across, players down, a ring round a stroke under par, a square round one over. A shape, not a colour.
+- **The score card** opens at every tee and buttonhole with E: holes across, players down, a ring round a stroke under par, a square round one over. A shape, not a colour.
 - Taking turns: whose turn it is stands in words, and their lamp is raised. After 30 seconds the next may go first.
 - **Setting up a course:** use a tee, and its card asks for the course's name, hole and par, with plus and minus. No typing needed: it suggests *"Course at the Lamp Post"*.
 - A boss or Event takes the bar's place at once. The game of golf waits.
@@ -619,7 +619,7 @@ Hold it: a fine grid lies over the World, every tenth line stronger, numbered fr
 
 - **A sign's text:** at most 4 lines of 24 letters. With a controller Steam's keyboard opens. Without one there are 40 ready words with pictures ("Potions", "Do not dig", "Mind the drop") which can be put together.
 - **What friends typed can be switched off** in the settings: signs, chat and names of chests then show their picture only.
-- **Music box:** holding it shows the name of the tune and a ring for 3 seconds: "Keeping: Sunk Streets".
+- **Tune Jar:** holding it shows the name of the tune and a ring for 3 seconds: "Keeping: Sunk Streets".
 
 ## 5. Before the game, and the notebook
 
@@ -767,12 +767,12 @@ These screens have no World behind them, so they use the whole width. Somebody w
 
 | Pair or group | It says |
 |---|---|
-| Sick City, Wound Too Tight, Spotless: one of them | "The ground can be only one of these" |
+| Sick City, Turned Too Tight, Spotless: one of them | "The ground can be only one of these" |
 | Spotless with Both Troubles | "One wants no sick ground, the other both kinds" |
 | Wet Cellars with Dry City | "Wet or dry" |
 | Orchard Streets with Bare Streets | "Many trees or none" |
 | No Sky, Only Roofs, Upside Clock, One Roof: one of them | "Each begins in another place" |
-| Rush Hour, Golden Day, Big Ones with Nobody Out | "There would be nobody to change" |
+| Crowded, Golden Day, Big Ones with Nobody Out | "There would be nobody to change" |
 | No Sky or Only Roofs with Midnight Sharp | "Midnight Sharp already begins somewhere of its own" |
 | Far Homes with fewer than two Teams | "Needs two Teams. Choose them after you start" (allowed) |
 
@@ -1178,7 +1178,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 | Drawer for signs, notebook pages | 5 |
 | Mass wiring, thread switch, paint | 4 |
 | Four vaults, seven slots, Luck | 2 |
-| Music boxes | 4, last lines |
+| Tune Jars | 4, last lines |
 | Resource packs, mods; Free Build's switches | 5, end |
 
 **Is it ours?** Tabs, saved sets, seeds that mix and lists of friends belong to many games. The clock face for every Event, "next kind and other side" for whatever you hold, channels told apart as kinds of thread, Teams by lost things and three words for a server are our own. No layout was taken from another game.
