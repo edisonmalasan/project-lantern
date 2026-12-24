@@ -22,7 +22,7 @@ Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24,
 
 | # | Must be true | Now |
 |---|---|---|
-| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | In work |
+| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | Nine new sheets are in since 2026-12-24. The Game Designer closes what is left (`filling-gaps.md`), then QA checks the whole list again |
 | 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets, and its rules are being written and tested without Unity (#58, #41) |
 | 3 | Every ticket was reviewed by a role that did not write it, against the spec and our standards | Every ticket |
 | 4 | QA passed every step in the running game: 0 serious faults | Waits for Unity |
@@ -60,7 +60,7 @@ The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without
 
 - No Unity on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
 - Push after every small step: the PC can go down at any moment.
-- The PC has 8 GB of memory: at most four roles work at the same time, only while more than 1 GB is free, and only one Unity (then at most two roles beside it).
+- The PC has 8 GB of memory: a further role starts only while more than 1 GB is free, at most six at the same time, and only one Unity (then at most two roles beside it).
 - Nobody says "works" about something that has not run.
 - No test is loosened to make it pass.
 - **Never cut:** clear warnings, the thread, telling players apart, instant controls, hit sounds, the fast restart, saving.
