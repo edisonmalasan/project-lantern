@@ -37,7 +37,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### Waiting for the user's yes: the new head and hands
 
-**The user chose living flames** on 2026-12-24: no lantern or lamp, a cooler flame, and simple hands without fingers. The sketch: [new heads](concepts/heads/README.md). After the user's yes to it, the Art Director and the Artist make it (the Ghost too), and design.md, the design system and the words follow. The rules do not change.
+**The user chose living flames** on 2026-12-24: no lantern or lamp, a cooler flame, and simple hands without fingers. The sketch: [new heads](concepts/heads/README.md). Still open: a mask in front of the flame, or other hair (four versions drawn). After the user's yes, the Art Director and the Artist make it (the Ghost too), and design.md, the design system and the words follow. The rules do not change.
 
 ### Next, in this order
 
