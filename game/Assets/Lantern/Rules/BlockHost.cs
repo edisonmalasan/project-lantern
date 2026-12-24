@@ -11,6 +11,8 @@ namespace Lantern.Rules
     {
         private readonly World world;
         private readonly Predicate<Spot> isProtected;
+        private readonly WorldObjects objects;
+        private readonly LooseItems loose;
         // The last request of each player that was answered.
         private readonly Dictionary<int, int> answered = new Dictionary<int, int>();
 
@@ -18,13 +20,24 @@ namespace Lantern.Rules
         /// How far a player may be from where the Host sees them. What the Host sees is older, by the way the message
         /// took and by the smoothing of the picture.
         /// </summary>
-        private const float Behind = 3f;
+        internal const float Behind = 3f;
 
         /// <summary>isProtected names Spots that must stay as they are, such as those under a chest.</summary>
         public BlockHost(World world, Predicate<Spot> isProtected = null)
         {
             this.world = world;
             this.isProtected = isProtected;
+        }
+
+        /// <summary>
+        /// For the game: what stands in the World is protected as WorldObjects says, and what is dug out, or falls
+        /// because of it, becomes a loose Item in the same step.
+        /// </summary>
+        public BlockHost(World world, WorldObjects objects, LooseItems loose)
+            : this(world, (objects ?? throw new ArgumentNullException(nameof(objects))).IsProtected)
+        {
+            this.objects = objects;
+            this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
         }
 
         /// <summary>
@@ -42,7 +55,15 @@ namespace Lantern.Rules
                 return new BlockAnswer(request.Number, request.Spot, refusal, before);
 
             world[request.Spot] = request.IsDig ? before.Dug() : before.Placed(request.Kind, request.Shape);
-            return new BlockAnswer(request.Number, request.Spot, Refusal.None, world[request.Spot], before.Kind);
+            return new BlockAnswer(request.Number, request.Spot, Refusal.None, world[request.Spot], before.Kind,
+                null);
+        }
+
+        private List<Drop> DropsOf(Spot spot, Block dug)
+        {
+            var drops = new List<Drop> { new Drop(loose.Add(Item.Dug(dug)), spot) };
+            drops.AddRange(objects.LetGo(spot, loose));
+            return drops;
         }
 
         private Refusal Judge(int player, BlockRequest request, Body seen, IEnumerable<Body> others)

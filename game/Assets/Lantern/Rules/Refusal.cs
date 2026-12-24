@@ -1,6 +1,6 @@
 namespace Lantern.Rules
 {
-    /// <summary>Why a Block may not be dug or placed. The numbers are sent: never change one.</summary>
+    /// <summary>Why a Block or an object may not be dug, placed or taken away. The numbers are sent: never change one.</summary>
     public enum Refusal : byte
     {
         /// <summary>It may.</summary>
@@ -22,6 +22,10 @@ namespace Lantern.Rules
         /// <summary>Another Block is there now than the one the player saw.</summary>
         Changed = 9,
         /// <summary>This request, or a later one of the same player, was answered before.</summary>
-        AlreadyAnswered = 10
+        AlreadyAnswered = 10,
+        /// <summary>Only an empty chest can be taken away.</summary>
+        NotEmpty = 11,
+        /// <summary>What should be placed is not in that place of the bag.</summary>
+        NotInTheBag = 12
     }
 }

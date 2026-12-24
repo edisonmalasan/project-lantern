@@ -47,6 +47,19 @@ namespace Lantern.Rules
                 throw new ArgumentNullException(nameof(others));
             if (!ObjectType.IsKnown(kind) || ObjectType.Of(kind).Item == ItemKind.None)
                 return Refusal.CannotBePlaced;
+            ObjectType type = ObjectType.Of(kind);
+            Spot[] spots = WorldObject.SpotsOf(spot, type.Width, type.Height).ToArray();
+            if (!spots.Any(player.Reaches))
+                return Refusal.TooFar;
+            if (!spots.All(world.Contains))
+                return Refusal.Protected;
+            if (spots.Any(one => world[one].Kind != BlockKind.None || bySpot.ContainsKey(one)))
+                return Refusal.Taken;
+            if (!IsHeld(type, spot, type.Height))
+                return Refusal.NothingToHoldOn;
+            // It is shut at first. Everything else can be walked through.
+            if (kind == ObjectKind.Door && others.Append(player).Any(body => IsIn(body, spots)))
+                return Refusal.SomebodyThere;
             return Refusal.None;
         }
 
@@ -56,10 +69,30 @@ namespace Lantern.Rules
         /// </summary>
         public bool IsProtected(Spot spot)
         {
-            return false;
+            if (world[spot].Kind == BlockKind.None)
+                return bySpot.ContainsKey(spot);
+            return Beside(spot).Any(it => (it.IsOfTheWorld || it.Chest != null) && Carries(it, spot));
         }
 
         internal static bool IsIn(Body body, IEnumerable<Spot> spots) => spots.Any(spot => body.IsIn(spot, BlockShape.Full));
+
+        /// <summary>
+        /// Takes away what the World maker set to be used up: a tree that is felled, a pot that breaks. True only the
+        /// first time, so that it gives what it has once. Its ground is not protected any longer.
+        /// </summary>
+        public bool UseUp(Spot spot, ObjectKind seen)
+        {
+            WorldObject there = this[spot];
+            if (there == null || there.Kind != seen || !there.Type.IsUsedUp)
+                return false;
+            return true;
+        }
+
+        /// <summary>So far away may a station or a chest be, in Blocks, to be of use.</summary>
+        internal const float Near = 16f;
+
+        internal bool Reaches(Body player, WorldObject it, float distance) =>
+            it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
 
         internal void Remove(WorldObject it)
         {
@@ -68,15 +101,18 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// The Block at this Spot has gone. Takes away what a player had put there and what has lost its hold by it,
-        /// and gives it. A chest and what the World maker set stay, whatever happens to their ground.
+        /// The Block at this Spot has gone, however that came. What a player had put there and what has lost its hold
+        /// by it becomes a loose Item. A chest and what the World maker set stay, whatever happens to their ground.
         /// </summary>
-        internal List<WorldObject> LetGo(Spot spot)
+        public IReadOnlyList<Drop> LetGo(Spot spot, LooseItems loose) => Beside(spot)
+            .Where(it => !it.IsOfTheWorld && it.Chest == null && !IsHeld(it.Type, it.Spot, it.Height)).ToList()
+            .ConvertAll(it => Fall(it, loose));
+
+        /// <summary>Out of the World and among the loose Items, in one step.</summary>
+        internal Drop Fall(WorldObject it, LooseItems loose)
         {
-            List<WorldObject> falling = Beside(spot)
-                .Where(it => !it.IsOfTheWorld && it.Chest == null && !IsHeld(it.Type, it.Spot, it.Height)).ToList();
-            falling.ForEach(Remove);
-            return falling;
+            Remove(it);
+            return new Drop(loose.Add(new Stack(it.Thing, 1)), it.Spot);
         }
 
         /// <summary>Those that touch this Spot from a side, above or below, each once, without the one in it.</summary>
