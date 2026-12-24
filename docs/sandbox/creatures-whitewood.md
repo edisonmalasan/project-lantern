@@ -135,7 +135,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A whole small wood gets up on its roots, and under it hang a thousand icicles, in tune.*
 
-It stands near the frozen waterfall and is a wood like any other. You may well have walked through it twice.
+[The whole fight, with its numbers](boss-fights-whitewood.md). It stands near the frozen waterfall and is a wood like any other. You may well have walked through it twice.
 
 | | |
 |---|---|
@@ -155,7 +155,7 @@ It stands near the frozen waterfall and is a wood like any other. You may well h
 
 *A mountain that is moving house, and wherever it walks it snows.*
 
-The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the whole World in three days, his wounds never heal, he sleeps at night, he walks round what you built. **His old body, a giant with a wood on his back, is gone:** a wood that walks is the Ringing Wood now, and a hill with a tree is the Ram.
+[What changes in his fight, and what friends do](boss-fights-whitewood.md). For the rest it is [Special Delivery](more-bosses-and-events.md)'s: he crosses the whole World in three days, his wounds never heal, he sleeps at night, he walks round what you built. **His old body, a giant with a wood on his back, is gone:** a wood that walks is the Ringing Wood now, and a hill with a tree is the Ram.
 
 | | |
 |---|---|
