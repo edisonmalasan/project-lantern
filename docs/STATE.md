@@ -37,7 +37,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### In work, and first in line: variety as Terraria has it
 
-**The user's order of 2026-12-24:** no more one dark theme for everything. Every Biome is a land of its own with its own Mobs, boss and weapons. [The order, and who does what](sandbox/variety.md). The Game Designer leads and makes the big table; the user sees it, with one picture of several lands, before anything is drawn in number. Until then nobody designs, draws or builds new Mobs, bosses, weapons or Biomes from the older lists. Rules that every land needs (digging, saving, messages, falling, light, day and night) go on as planned.
+**The user's order of 2026-12-24:** no more one dark theme for everything. Every Biome is a land of its own with its own Mobs, boss and weapons. [The order, and who does what](sandbox/variety.md). The Game Designer leads. **The big table is drafted** ([19 lands, 172 Mobs, 27 bosses, every kind of weapon](sandbox/lands.md)) and was shown to the user on 2026-12-24 at 19:52 as [a page of pictures](concepts/lands/lands.html) (quick sketches by the Producer, not the look). **It waits for the user's yes.** The old line of bosses, the roadmap and step 2 change only after that. Until then nobody designs, draws or builds new Mobs, bosses, weapons or Biomes from the older lists. Rules that every land needs (digging, saving, messages, falling, light, day and night) go on as planned.
 
 ### In work: the new head and hands
 
