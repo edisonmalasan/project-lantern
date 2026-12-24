@@ -125,6 +125,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void APlatformHoldsNoThreadButCanBeDug()
+        {
+            var platform = new Block(BlockKind.Timber, BlockShape.Platform);
+
+            Assert.IsFalse(platform.HoldsThread);
+            Assert.IsNotNull(Digging.SecondsFor(platform, 1));
+        }
+
+        [Test]
         public void OnlyLooseGroundIsLoose()
         {
             BlockKind[] loose = Enum.GetValues(typeof(BlockKind)).Cast<BlockKind>()

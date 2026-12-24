@@ -1,0 +1,101 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// Makes a World from a seed, step by step: docs/sandbox/first-world-maker.md. The same seed gives the same World
+    /// on every PC: whole numbers only, own random numbers, and nothing that depends on the order of a hash table.
+    /// </summary>
+    public sealed partial class WorldMaker
+    {
+        /// <summary>A step found no room. The attempt is thrown away.</summary>
+        private sealed class NoRoom : Exception
+        {
+            public NoRoom(string forWhat) : base($"no room for {forWhat}") { }
+        }
+
+        private const int Tries = 200;
+
+        private readonly WorldRecipe recipe;
+        private readonly ulong seed;
+        private readonly int attempt;
+        private readonly World world;
+        private readonly WorldPlan plan;
+
+        private WorldMaker(ulong seed, int attempt, WorldRecipe recipe)
+        {
+            this.seed = seed;
+            this.attempt = attempt;
+            this.recipe = recipe;
+            world = new World(recipe.Width, recipe.Height);
+            plan = new WorldPlan { Seed = seed, Attempt = attempt };
+        }
+
+        public static MadeWorld Make(ulong seed, WorldRecipe recipe)
+        {
+            var failures = new List<string>();
+            for (int attempt = 0; attempt < recipe.Attempts; attempt++)
+            {
+                var maker = new WorldMaker(seed, attempt, recipe);
+                try
+                {
+                    maker.RunSteps();
+                    return new MadeWorld(maker.world, maker.plan, failures);
+                }
+                catch (NoRoom failure)
+                {
+                    failures.Add($"attempt {attempt}: {failure.Message}");
+                }
+            }
+            return new MadeWorld(null, null, failures);
+        }
+
+        // The number of a step names its row of random numbers. A new step gets a new number, never an old one.
+        // The places come first, though they are step 3: the ground must be flat under them.
+        private void RunSteps()
+        {
+            ChoosePlaces(ChanceOf(3));
+            LaySurface(ChanceOf(1));
+            FillGround(ChanceOf(2));
+        }
+
+        private Chance ChanceOf(int step) => new Chance(seed, attempt, step);
+
+        private static int Pick(Chance chance, Amount amount) => chance.Range(amount.Least, amount.Most);
+
+        /// <summary>Every order is equally likely.</summary>
+        private static void Shuffle<T>(Chance chance, List<T> things)
+        {
+            for (int i = things.Count - 1; i > 0; i--)
+            {
+                int other = chance.Range(0, i);
+                (things[i], things[other]) = (things[other], things[i]);
+            }
+        }
+
+        private bool IsReserved(Spot spot)
+        {
+            foreach (Area area in plan.Reserved)
+                if (area.Contains(spot))
+                    return true;
+            return false;
+        }
+    }
+
+    /// <summary>What came out. World and Plan are null if no attempt passed; then the player tries another seed.</summary>
+    public sealed class MadeWorld
+    {
+        public readonly World World;
+        public readonly WorldPlan Plan;
+        /// <summary>Why each earlier attempt was thrown away, for the log.</summary>
+        public readonly IReadOnlyList<string> Failures;
+
+        internal MadeWorld(World world, WorldPlan plan, IReadOnlyList<string> failures)
+        {
+            World = world;
+            Plan = plan;
+            Failures = failures;
+        }
+    }
+}

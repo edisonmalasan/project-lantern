@@ -78,6 +78,7 @@ namespace Lantern.Tests.Rules
                 Assert.Greater(Seed.FromText(text).Value, 1000ul, text);
             }
             Assert.AreNotEqual(Seed.FromText("Lantern"), Seed.FromText("lantern"));
+            Assert.AreNotEqual(Seed.FromText("\u00FC"), Seed.FromText("\u00F6"), "Letters outside English count too.");
         }
 
         [Test]
