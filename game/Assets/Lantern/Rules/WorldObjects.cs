@@ -199,15 +199,26 @@ namespace Lantern.Rules
         /// </summary>
         public void Unpack(Chunk chunk, byte[] packed)
         {
+            Replace(chunk, Read(chunk, packed));
+        }
+
+        /// <summary>The first half of Unpack: it may throw, and changes nothing.</summary>
+        internal List<WorldObject> Read(Chunk chunk, byte[] packed)
+        {
             List<WorldObject> read = PackedObjects.Read(chunk, packed);
-            List<WorldObject> before = In(chunk).ToList();
             var taken = new HashSet<Spot>();
             foreach (WorldObject it in read)
                 if (!it.Spots.All(spot => world.Contains(spot) && taken.Add(spot)))
                     throw new InvalidDataException($"There is no room for {it}.");
+            return read;
+        }
 
+        /// <summary>The second half, which never throws.</summary>
+        internal void Replace(Chunk chunk, List<WorldObject> read)
+        {
+            List<WorldObject> before = In(chunk).ToList();
             before.ForEach(Remove);
-            foreach (Spot spot in taken.Where(bySpot.ContainsKey))
+            foreach (Spot spot in read.SelectMany(it => it.Spots).Where(bySpot.ContainsKey))
                 Remove(bySpot[spot]);
             foreach (WorldObject it in read)
             {

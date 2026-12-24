@@ -12,6 +12,7 @@ namespace Lantern.Tests.Rules
         private static readonly Body Guest = At(140, 140);
 
         private World world;
+        private WorldObjects objects;
         private ChunkSender sender;
         private double now;
 
@@ -19,7 +20,8 @@ namespace Lantern.Tests.Rules
         public void AWideWorld()
         {
             world = new World(320, 320);
-            sender = new ChunkSender(world);
+            objects = new WorldObjects(world);
+            sender = new ChunkSender(world, objects);
             now = 0;
         }
 
@@ -86,7 +88,7 @@ namespace Lantern.Tests.Rules
         public void WhoLeavesAndJoinsAgainGetsEverythingAgain()
         {
             SendAll(Guest);
-            sender = new ChunkSender(world);
+            sender = new ChunkSender(world, objects);
 
             Assert.AreEqual(25, SendAll(Guest).Count);
         }
@@ -173,7 +175,7 @@ namespace Lantern.Tests.Rules
             var spot = new Spot(130, 100);
             world[spot] = new Block(BlockKind.ColdIronOre, BlockShape.Half);
             var copy = new World(320, 320);
-            copy.Unpack(Wait(guest));
+            copy.Unpack(BlocksOf(Wait(guest)));
 
             Assert.AreEqual(world[spot], copy[spot]);
         }
@@ -272,6 +274,49 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheObjectsAreSentAsTheyAreAtThatMoment()
+        {
+            SendTwoFullOnesAndReachAThird(out Body guest);
+            var pot = new WorldObject(ObjectKind.Pot, new Spot(130, 100));
+            objects.Put(pot);
+            Assert.IsNull(sender.Next(guest, now, out _));
+            objects.UseUp(pot.Spot, ObjectKind.Pot);
+            var chest = new WorldObject(ItemKind.Chest, new Spot(131, 100));
+            objects.Put(chest);
+            Assert.IsNull(sender.Next(guest, now, out _));
+            chest.Chest.Put(0, new Stack(ItemKind.Stone, 3));
+
+            byte[] packed = Wait(guest);
+
+            var chunk = new Chunk(4, 3);
+            Assert.AreEqual(chunk, ChunkOf(packed));
+            Assert.AreEqual(objects.Pack(chunk), packed.Skip(4 + BlocksOf(packed).Length).ToArray());
+        }
+
+        [Test]
+        public void AChunkWithMoreInItsChestsThanCanBeSavedUpGoesAndIsPaidBack()
+        {
+            for (int i = 0; i < 60; i++)
+            {
+                var it = new WorldObject(ItemKind.Chest, new Spot(128 + i % 32, 130 + i / 32));
+                for (int place = 0; place < Chest.Places; place++)
+                    it.Chest.Put(place, new Stack(new Thing(ItemKind.StrayHand, colour: (byte)place), 1));
+                objects.Put(it);
+            }
+            // So little is missing, and still it waits until all is saved up.
+            sender.Next(At(270, 40), now, out _);
+            Assert.IsNull(sender.Next(Guest, now, out _));
+
+            byte[] large = Wait(Guest);
+            Assert.AreEqual(new Chunk(4, 4), ChunkOf(large));
+            Assert.Greater(large.Length, 2 * Saved);
+
+            double back = (large.Length - Saved) / (double)ASecond;
+            Assert.IsNull(sender.Next(Guest, now + back - 0.01, out _));
+            Assert.IsNotNull(sender.Next(Guest, now + back + 0.1, out _));
+        }
+
+        [Test]
         public void AskingInVainMakesNoGarbage()
         {
             SendTwoFullOnesAndReachAThird(out Body guest);
@@ -344,7 +389,10 @@ namespace Lantern.Tests.Rules
             return chunks;
         }
 
-        private Chunk ChunkOf(byte[] packed) => new World(world.Width, world.Height).Unpack(packed);
+        private Chunk ChunkOf(byte[] packed) => new World(world.Width, world.Height).Unpack(BlocksOf(packed));
+
+        /// <summary>What comes is the length of the Blocks, the Blocks, and the objects.</summary>
+        private static byte[] BlocksOf(byte[] packed) => packed.Skip(4).Take(BitConverter.ToInt32(packed, 0)).ToArray();
 
         private static float DistanceTo(Body guest, Chunk chunk)
         {

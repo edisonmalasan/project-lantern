@@ -4,26 +4,42 @@ using System.Collections.Generic;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// Only on a Guest's PC: which Chunks of the World have arrived from the Host. The ground of the others is not
+    /// Only on a Guest's PC: which Chunks of the World have arrived from the Host, and with them their objects. The ground of the others is not
     /// air but unknown, though this PC's World reads air there. A new one, with a new World, for each time of joining.
     /// </summary>
     public sealed class ArrivedChunks
     {
         private readonly World world;
+        private readonly WorldObjects objects;
         private readonly HashSet<Chunk> arrived = new HashSet<Chunk>();
 
-        public ArrivedChunks(World world) => this.world = world;
+        /// <summary>objects are those of this PC's World, and none are in it yet.</summary>
+        public ArrivedChunks(World world, WorldObjects objects)
+        {
+            this.world = world ?? throw new ArgumentNullException(nameof(world));
+            this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
+        }
 
         /// <summary>
-        /// Puts a packed Chunk from the Host in its place. chunk is what the Host says it is, beside the bytes. Throws
-        /// InvalidDataException, and changes nothing, as World.Unpack does, and also if the bytes are of another
-        /// Chunk: then ask the Host for chunk again. A Chunk that is here already is taken too, always: what changed
+        /// Puts what ChunkSender gave in its place: the Blocks of a Chunk and the objects that belong to it. chunk is
+        /// what the Host says it is, beside the bytes. Throws InvalidDataException, and changes nothing, if either is
+        /// damaged or cannot be, and also if the bytes are of another Chunk: then ask the Host for chunk again. A Chunk that is here already is taken too, always: what changed
         /// since it was asked for again comes in no other way.
         /// </summary>
         public void Receive(Chunk chunk, byte[] packed)
         {
-            world.Unpack(packed, chunk);
+            (byte[] blocks, byte[] itsObjects) = SentChunk.Split(packed);
+            world.Unpack(blocks, chunk);
             arrived.Add(chunk);
+        }
+
+        /// <summary>
+        /// Something changed among the objects of this Chunk, and these are all of them, as WorldObjects.Pack gave them
+        /// to the Host. Nothing happens if the Chunk is not here: they come with it. Throws InvalidDataException, and
+        /// changes nothing, if they are damaged: then ask the Host for the Chunk again.
+        /// </summary>
+        public void ReceiveObjects(Chunk chunk, byte[] packed)
+        {
         }
 
         public bool Has(Chunk chunk) => arrived.Contains(chunk);

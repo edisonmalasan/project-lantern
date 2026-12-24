@@ -11,6 +11,8 @@ namespace Lantern.Rules
     /// later. Ask HasSent(spot) for each changed Spot at the moment it changes, and send it only if so: then no change
     /// arrives before its Chunk, a Guest without the Chunk gets the change inside it, and no older truth arrives after
     /// a newer one.
+    /// The same goes for objects. When one has come, gone or changed, or something in a chest, send
+    /// WorldObjects.Pack(chunk) of the Chunk it belongs to, Chunk.Of(its Spot), if HasSent says so.
     /// </summary>
     public sealed class ChunkSender
     {
@@ -19,8 +21,9 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The most that is saved up while nothing is sent, so that no burst follows a pause. A quarter of a second of
-        /// sending: whoever asks four times a second gets the whole rate. It must stay above the largest packed Chunk,
-        /// at most about 6,200 bytes now, or that Chunk would never go. In no second do more than 40,192 bytes leave.
+        /// sending: whoever asks four times a second gets the whole rate. The Blocks of a Chunk are at most about 6,200
+        /// bytes, but a room full of chests may be more than this. Such a Chunk goes as soon as all this is saved up, and
+        /// what it takes too much is paid back before the next one. But for those, no second has more than 40,192 bytes.
         /// </summary>
         private const int MostSaved = 8_192;
 
@@ -33,6 +36,7 @@ namespace Lantern.Rules
         private const int Around = 2;
 
         private readonly World world;
+        private readonly WorldObjects objects;
         // Never forgotten: the Guest's World is in memory whole anyway, and keeping a far Chunk true costs a few
         // changed Spots, sending it again a few thousand bytes.
         private readonly HashSet<Chunk> sent = new HashSet<Chunk>();
@@ -41,15 +45,21 @@ namespace Lantern.Rules
         // Bytes that may go now, and what the clock said at the last asking, which is no number before the first.
         private double saved = MostSaved, asked = double.NaN;
 
-        // The Chunk that did not fit, packed, so that it is not packed again each time it is asked for.
+        // The Chunk that did not fit, packed, so that it is not packed again each time it is asked for. Its objects are
+        // packed again when it goes, for they may have changed.
         private byte[] waiting;
+        private int waitingLength;
         private Chunk waitingChunk;
         private int waitingVersion;
 
-        public ChunkSender(World world) => this.world = world;
+        public ChunkSender(World world, WorldObjects objects)
+        {
+            this.world = world ?? throw new ArgumentNullException(nameof(world));
+            this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
+        }
 
         /// <summary>
-        /// The next Chunk for this Guest, packed, or null if there is none or it is too soon. Ask until it gives
+        /// The next Chunk for this Guest with its objects, for ArrivedChunks.Receive, or null if there is none or it is too soon. Ask until it gives
         /// null, now and then. now is the Host's clock in seconds. chunk says which one the bytes are: send it beside
         /// them, so that the Guest can name it even if they arrive damaged.
         /// </summary>
@@ -69,16 +79,18 @@ namespace Lantern.Rules
             if (chunk != waitingChunk || world.VersionOf(chunk) != waitingVersion)
             {
                 waiting = world.Pack(chunk);
+                waitingLength = SentChunk.Join(waiting, new WorldObjects(world).Pack(chunk)).Length;
                 waitingChunk = chunk;
                 waitingVersion = world.VersionOf(chunk);
             }
-            if (waiting.Length > saved)
+            if (waitingLength > saved)
                 return null;
-            saved -= waiting.Length;
+            byte[] joined = SentChunk.Join(waiting, new WorldObjects(world).Pack(chunk));
+            saved -= joined.Length;
             sent.Add(chunk);
-            // The bytes are the caller's now. Should the Chunk be asked for again, it is packed anew.
+            // Should the Chunk be asked for again, it is packed anew.
             waitingVersion = 0;
-            return waiting;
+            return joined;
         }
 
         /// <summary>
