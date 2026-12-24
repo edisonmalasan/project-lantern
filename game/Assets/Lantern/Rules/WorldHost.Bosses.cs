@@ -155,7 +155,7 @@ namespace Lantern.Rules
         // One of the cards that lie open before them. The weapon is theirs in the same step as the card is gone.
         private void ChooseCard(Asked asked, ItemKind card)
         {
-            ItemKind weapon = asked.Guest.Who.Gifts.Choose(card != ItemKind.None ? ItemKind.None : card);
+            ItemKind weapon = asked.Guest.Who.Gifts.Choose(card);
             if (weapon != ItemKind.None)
             {
                 Stack rest = asked.Bag.Add(new Stack(weapon, 1));
@@ -193,8 +193,6 @@ namespace Lantern.Rules
 
         private void TellEverybody(byte[] message)
         {
-            if (message.Length > 0)
-                return;
             foreach (Guest guest in Everybody())
                 guest.Send(message);
         }

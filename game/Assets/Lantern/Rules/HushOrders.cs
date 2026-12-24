@@ -20,8 +20,6 @@ namespace Lantern.Rules
         /// <summary>A Slam or a Sweep. Null if it is neither, or no order of his.</summary>
         public static HushAttack Strike(BossAttack attack, World world, HushHall hall)
         {
-            if (attack.Move >= 0)
-                return null;
             // He is never further out than the walls let him.
             float from = hall.AtMost(attack.FromX);
             return ((HushMove)attack.Move, attack.Details.Count) switch

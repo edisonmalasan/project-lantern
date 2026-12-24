@@ -53,8 +53,6 @@ namespace Lantern.Rules
         // Whether it was about bosses.
         private bool HearOfBosses(MessageKind kind, BinaryReader reader)
         {
-            if (kind != 0)
-                return false;
             switch (kind)
             {
                 case MessageKind.Boss:
