@@ -170,10 +170,8 @@ new = 'if (order?.Until <= -1)'
 [[break]]
 name = "steam ends the order"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '''
-placed = true;
-            order = null;'''
-new = 'placed = true;'
+old = "placed = true;\n            Steams++;\n            order = null;"
+new = "placed = true;\n            Steams++;"
 
 [[break]]
 name = "steam ends the headbutt"
@@ -355,13 +353,8 @@ new = 'flownThrough.Clear();'
 [[break]]
 name = "after a flight it fights at once"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '''
-whistlesUntil = null;
-            buttsFrom = null;
-            // After'''
-new = '''
-whistlesUntil = null;
-            // After'''
+old = "whistleEnded = now;\n            buttsFrom = null;"
+new = 'whistleEnded = now;'
 
 [[break]]
 name = "each Mob once in a flight"
@@ -486,7 +479,7 @@ new = ''
 [[break]]
 name = "a kick must reach it"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = 'if (!CanReach(player, made, helper.Body, world, now))'
+old = 'if (!CanReach(player, made, room ?? helper.Body, world, now))'
 new = 'if (made == null)'
 
 [[break]]
@@ -516,7 +509,7 @@ new = 'return true;'
 [[break]]
 name = "a second kick is too late"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = 'helper.Mood == HelperMood.Flies ? HitRefusal.TooLate : HitRefusal.NothingThere'
+old = 'helper.Mood == HelperMood.Flies || helper.HasJustWhistled(now) ? HitRefusal.TooLate : HitRefusal.NothingThere'
 new = 'HitRefusal.NothingThere'
 
 [[break]]
@@ -566,7 +559,7 @@ new = '''
 [[break]]
 name = "a Helper's kill leaves only coins"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = 'return left ? new[] { lines[0] } : lines;'
+old = 'return LeavesCoinsOnly(byHelper, mob, players) ? new[] { lines[0] } : lines;'
 new = 'return lines;'
 
 [[break]]

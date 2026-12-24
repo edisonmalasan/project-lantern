@@ -1,0 +1,94 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // The Helpers that walk (#56): the Host steps them and tells everybody, as it does with Mobs.
+    public sealed partial class WorldHost
+    {
+        // After a long pause of the game it goes on by no more than this, in seconds.
+        private const double LongestStep = 0.25;
+
+        // Where each was a moment ago, for the kicker sees it late. A new one, or one that turned to steam, begins anew.
+        private readonly Dictionary<int, (Helper Helper, byte Steams, Trail Trail)> helperTrails =
+            new Dictionary<int, (Helper, byte, Trail)>();
+
+        // Who has fallen is what the Host will know with falling (#47). Until then nobody has.
+        private static bool HasFallen(Guest guest) => false;
+
+        // What a Helper can go for and hit. None of them waits for a boss that sleeps.
+        private List<(HitTarget Target, Body Body)> WhatHelpersSee() =>
+            MobsThere.Ids.Select(mob => (HitTarget.Mob(mob), BodyOf(MobsThere[mob])))
+                .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
+                    .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value))).ToList();
+
+        private void StepHelpers(double passed)
+        {
+            double dt = Math.Min(passed, LongestStep);
+            foreach (Helper helper in Weapons.Helpers.All.ToArray())
+            {
+                if (dt <= 0 || !guests.TryGetValue(helper.Owner, out Guest guest) || !(guest.Seen is Body seen))
+                    continue;
+                List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
+                HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, HasFallen(guest)),
+                    near.Select(one => (one.Target.Enemy, one.Body)).ToList(), clock, dt);
+                RoomOf(helper);
+                foreach ((int enemy, int damage) in step.Hits)
+                {
+                    HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
+                    // An earlier hit may have beaten it.
+                    if (BodyOf(target, helper.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, helper.Body)))
+                        Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);
+                }
+            }
+        }
+
+        // All the room it was in a moment ago, up to where it is now.
+        private Body RoomOf(Helper helper)
+        {
+            if (!helperTrails.TryGetValue(helper.Owner, out var was) || was.Helper != helper || was.Steams != helper.Steams)
+                helperTrails[helper.Owner] = was = (helper, helper.Steams, new Trail());
+            was.Trail.Add(helper.Body, clock);
+            return was.Trail.Room();
+        }
+
+        // The whole list, for they are few. Where they only walked on, ten times a second is enough.
+        private void TellHelpers(Guest guest)
+        {
+            HelperState[] there = Weapons.Helpers.All.Where(helper => helper.IsOut).Select(HelperState.Of).ToArray();
+            HelperState[] told = guest.Helpers;
+            if (there.SequenceEqual(told))
+                return;
+            bool onlyWalked = there.Length == told.Length && there.Zip(told, (now, before) => now.DiffersOnlyInPlace(before)).All(same => same);
+            // The Host's own player has no line that could be too full.
+            if (onlyWalked && !guest.IsOfTheHost && clock < guest.HelpersNext)
+                return;
+            guest.Helpers = there;
+            guest.HelpersNext = clock + MobsEvery;
+            guest.Send(Messages.Write(MessageKind.Helpers, writer =>
+            {
+                writer.Write(clock);
+                writer.Write((byte)there.Length);
+                foreach (HelperState helper in there)
+                    Messages.Write(writer, helper);
+            }));
+        }
+
+        // ---- What they ask of one
+
+        // Everybody hears what came of it with the next Tick.
+        private void Order(Asked asked, int use, Spot spot) => IsRefused(asked, WeaponAsk.Order, use,
+            asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock));
+
+        private void Kick(Asked asked, int use, int owner)
+        {
+            Helper helper = Weapons.Helpers.Of(owner);
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : Weapons.Kick(asked.Player, use, owner, world, clock, helper?.IsOut == true ? RoomOf(helper) : (Body?)null);
+            // The blow of a pull-out took the lamp out of the ground.
+            if (!IsRefused(asked, WeaponAsk.Kick, use, refusal))
+                TellWhatStands();
+        }
+    }
+}

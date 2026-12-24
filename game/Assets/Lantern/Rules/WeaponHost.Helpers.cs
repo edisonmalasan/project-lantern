@@ -45,9 +45,10 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A player's PC says that a use hit the Helper of `owner`, their own or a friend's: it flies where they aimed.
-        /// The first kick counts.
+        /// The first kick counts. room is all the room it was in a moment ago, for the kicker sees it late; without one,
+        /// where it is now.
         /// </summary>
-        public HitRefusal Kick(int player, int use, int owner, World world, double now)
+        public HitRefusal Kick(int player, int use, int owner, World world, double now, Body? room = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -62,10 +63,10 @@ namespace Lantern.Rules
             bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
             if (shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
-            if (!CanReach(player, made, helper.Body, world, now))
+            if (!CanReach(player, made, room ?? helper.Body, world, now))
                 return HitRefusal.TooFar;
             if (helper.Mood != HelperMood.Whistles)
-                return helper.Mood == HelperMood.Flies ? HitRefusal.TooLate : HitRefusal.NothingThere;
+                return helper.Mood == HelperMood.Flies || helper.HasJustWhistled(now) ? HitRefusal.TooLate : HitRefusal.NothingThere;
             // A hit of a pull-out is its blow.
             if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
                 return HitRefusal.NothingThere;

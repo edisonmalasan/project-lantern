@@ -211,7 +211,7 @@ new = 'if (MobsThere[mob].Health == 0)'
 [[break]]
 name = "a Mob without health goes on"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));'
+old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);'
 new = ''
 
 [[break]]
@@ -385,8 +385,8 @@ new = '            EmptyHanded(thief);'
 
 [[break]]
 name = "a box waits for a boss that sleeps"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = ' && bosses[one.Key].Now.Phase == BossPhase.Fighting)'
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = '&& bosses[one.Key].Now.Phase == BossPhase.Fighting)'
 new = ')'
 
 [[break]]
@@ -696,8 +696,8 @@ new = 'Refusal.None'
 [[break]]
 name = "a Lucky Gulp gives its coins twice"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'Rolls, Luck, CoinsBehind(mob))'
-new = 'Rolls, Luck)'
+old = 'Rolls, Luck, CoinsBehind(mob), byHelper)'
+new = 'Rolls, Luck, 0, byHelper)'
 
 [[break]]
 name = "a no to a tune is told to all"

@@ -96,6 +96,47 @@ namespace Lantern.Rules
         Flies = 4
     }
 
+    /// <summary>All that a PC needs to draw one Helper. The Host says it.</summary>
+    public readonly struct HelperState
+    {
+        public readonly int Owner;
+        /// <summary>The weapon that calls its kind.</summary>
+        public readonly ItemKind Weapon;
+        /// <summary>The middle of its body.</summary>
+        public readonly float X, Y;
+        public readonly bool FacesLeft;
+        public readonly HelperMood Mood;
+        /// <summary>By the Host's clock, since when it is in this mood; 0 while it walks.</summary>
+        public readonly double Since;
+        /// <summary>
+        /// How often it has turned to steam, round and round. When this changes, do not slide it across: it is there.
+        /// </summary>
+        public readonly byte Steams;
+        /// <summary>Where it was sent, if it was.</summary>
+        public readonly Spot? SentTo;
+
+        public HelperState(int owner, ItemKind weapon, float x, float y, bool facesLeft, HelperMood mood, double since,
+            byte steams, Spot? sentTo)
+        {
+            Owner = owner;
+            Weapon = weapon;
+            X = x;
+            Y = y;
+            FacesLeft = facesLeft;
+            Mood = mood;
+            Since = since;
+            Steams = steams;
+            SentTo = sentTo;
+        }
+
+        public static HelperState Of(Helper helper) => new HelperState(helper.Owner, helper.Kind.Weapon, helper.X, helper.Y,
+            helper.FacesLeft, helper.Mood, helper.Since, helper.Steams, helper.SentTo);
+
+        /// <summary>Whether nothing but its place and the way it faces is different.</summary>
+        public bool DiffersOnlyInPlace(HelperState other) => Owner == other.Owner && Weapon == other.Weapon && Mood == other.Mood
+            && Since == other.Since && Steams == other.Steams && SentTo.Equals(other.SentTo);
+    }
+
     /// <summary>The player a Helper belongs to, as the Host sees them now.</summary>
     public readonly struct HelperOwner
     {
@@ -139,6 +180,7 @@ namespace Lantern.Rules
 
         // Less than this in the time it has is stuck. The longest step it takes at once. Near enough to a place.
         private const float GetsOn = 0.5f, There = 0.05f;
+        private const double NewsTakes = 0.5;
         private const double Longest = 0.02, Same = 1e-6;
 
         private float upSpeed;
@@ -157,6 +199,7 @@ namespace Lantern.Rules
         private bool hasButted;
 
         private double? whistlesUntil, fliesUntil;
+        private double whistleEnded = double.NegativeInfinity, satFrom;
         private float flightX, flightY;
         private readonly HashSet<int> flownThrough = new HashSet<int>();
 
@@ -185,6 +228,22 @@ namespace Lantern.Rules
             : buttsFrom != null ? HelperMood.Butts
             : HelperMood.Walks;
 
+        /// <summary>As HelperState has it.</summary>
+        public double Since =>
+            fliesUntil != null ? fliesUntil.Value - Kind.KickTime
+            : whistlesUntil != null ? whistlesUntil.Value - Kind.Whistle
+            : sits ? satFrom
+            : buttsFrom ?? 0;
+
+        public byte Steams { get; private set; }
+
+        public Spot? SentTo => order is { } sent ? new Spot((int)Math.Floor(sent.X), (int)Math.Floor(sent.Y)) : (Spot?)null;
+
+        /// <summary>
+        /// Whether it whistled so short a time ago that a friend's PC, to which the news is late, may still show it so.
+        /// </summary>
+        public bool HasJustWhistled(double now) => now - whistleEnded <= NewsTakes;
+
         /// <summary>Its player hit this Mob with the baton: that is what it goes for now.</summary>
         internal void Mark(int mob)
         {
@@ -210,6 +269,7 @@ namespace Lantern.Rules
             flightY = wayY * Kind.KickSpeed;
             fliesUntil = now + Kind.KickTime;
             whistlesUntil = null;
+            whistleEnded = now;
             buttsFrom = null;
             // After a flight the count is 0 again.
             hitCount = 0;
@@ -225,6 +285,8 @@ namespace Lantern.Rules
         {
             var hits = new List<(int, int)>();
             bool steamed = false;
+            if (owner.Fallen && !sits)
+                satFrom = now;
             sits = owner.Fallen;
             if (owner.Fallen)
             {
@@ -242,6 +304,7 @@ namespace Lantern.Rules
             // Nobody kicked it: it cools down, and fights again at once.
             if (whistlesUntil <= now + Same)
             {
+                whistleEnded = whistlesUntil.Value;
                 whistlesUntil = null;
                 hitCount = 0;
             }
@@ -529,6 +592,7 @@ namespace Lantern.Rules
             upSpeed = 0f;
             grounded = trots = false;
             placed = true;
+            Steams++;
             order = null;
             buttsFrom = null;
             fliesUntil = null;
