@@ -54,6 +54,82 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual((0, 0), (answer.Damage, answer.Light));
         }
 
+        // The first flame, then the second after the hold.
+        private void SecondFlame()
+        {
+            Use(Candle);
+            now += 0.5;
+            Use(Candle, 2);
+        }
+
+        private static World Wall(int x)
+        {
+            var world = new World(40, 40);
+            world[new Spot(x, 10)] = new Block(BlockKind.Stone);
+            return world;
+        }
+
+        private HitRefusal Stick(World world, int x, int use = 0) =>
+            host.Stick(Anna, use == 0 ? uses : use, world, new Spot(x, 10), CellSide.Left, now);
+
+        [Test]
+        public void TheSecondFlameSticksOnce()
+        {
+            SecondFlame();
+            now += 0.3;
+
+            Assert.AreEqual(HitRefusal.None, Stick(Wall(3), 3));
+            Assert.AreEqual(Anna, host.Flames.All.Single().Player);
+            Assert.AreEqual(HitRefusal.AlreadyHit, Stick(Wall(4), 4));
+            Is(HitRefusal.AlreadyHit, Hit(1f));
+        }
+
+        [Test]
+        public void AFlameThatHitSticksNowhere()
+        {
+            SecondFlame();
+            now += 0.3;
+            Is(HitRefusal.None, Hit(3f));
+
+            Assert.AreEqual(HitRefusal.AlreadyHit, Stick(Wall(3), 3));
+            CollectionAssert.IsEmpty(host.Flames.All);
+        }
+
+        [Test]
+        public void OnlyTheSecondFlameOfACandleSticks()
+        {
+            Use(Candle);
+            Assert.AreEqual(HitRefusal.UnknownUse, Stick(Wall(3), 3));
+            now += 1;
+            Use(Bow, 2);
+            Assert.AreEqual(HitRefusal.UnknownUse, Stick(Wall(3), 3));
+            Assert.AreEqual(HitRefusal.UnknownUse, Stick(Wall(3), 3, use: 99));
+            CollectionAssert.IsEmpty(host.Flames.All);
+        }
+
+        [Test]
+        public void AFlameSticksOnlyWhereItCanHaveFlownAndWhereThereIsABlock()
+        {
+            SecondFlame();
+            now += 1;
+
+            // It flies 7 Blocks to the right; 2.5 more are allowed.
+            Assert.AreEqual(HitRefusal.TooFar, Stick(Wall(11), 11));
+            Assert.AreEqual(HitRefusal.NothingThere, Stick(Wall(3), 4));
+            Assert.AreEqual(HitRefusal.None, Stick(Wall(9), 9));
+        }
+
+        [Test]
+        public void ARefusedUseSticksNothing()
+        {
+            Use(Candle);
+            now += 0.5;
+            Use(Candle, 2, x: 30f);
+
+            Assert.AreEqual(HitRefusal.TooFar, Stick(Wall(31), 31));
+            CollectionAssert.IsEmpty(host.Flames.All);
+        }
+
         [Test]
         public void OneUseHitsManyOnceEachAndGivesOneLight()
         {

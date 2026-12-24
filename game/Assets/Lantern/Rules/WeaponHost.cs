@@ -14,7 +14,9 @@ namespace Lantern.Rules
         AlreadyHit = 2,
         NotCarried = 3,
         TooOften = 4,
-        TooFar = 5
+        TooFar = 5,
+        /// <summary>A flame cannot stick there, as the Host sees the World.</summary>
+        NothingThere = 6
     }
 
     public readonly struct HitAnswer
@@ -132,6 +134,13 @@ namespace Lantern.Rules
             made.Struck.Add(enemy);
             return new HitAnswer(HitRefusal.None, power.Damage, light);
         }
+
+        /// <summary>The candle's stuck flames. Only Stick puts one there.</summary>
+        public StuckFlames Flames { get; } = new StuckFlames();
+
+        /// <summary>A player's PC says that the second flame of a use stuck to this side of this Block.</summary>
+        public HitRefusal Stick(int player, int use, World world, Spot spot, CellSide side, double now) =>
+            throw new NotImplementedException();
 
         /// <summary>The player has left. If they come back, their uses are counted from the start again.</summary>
         public void Forget(int player) => attackers.Remove(player);
