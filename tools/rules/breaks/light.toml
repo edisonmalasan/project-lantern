@@ -152,14 +152,20 @@ new = 'bool open = !block.CarriesFeet;'
 [[break]]
 name = "what glows takes what air takes"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = '|| shines > 0 ? Air : Solid'
+old = '|| glows > 0 ? Air : Solid'
 new = '? Air : Solid'
+
+[[break]]
+name = "Glass lets light through"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'block.Kind == BlockKind.Glass || '
+new = ''
 
 [[break]]
 name = "daylight is born only in open air"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'if (open && block.Wall'
-new = 'if (block.Wall'
+old = 'daylight = open && block.Wall'
+new = 'daylight = block.Wall'
 
 [[break]]
 name = "a back wall stops daylight being born"
@@ -178,12 +184,6 @@ name = "the row the caller names is kept"
 file = "game/Assets/Lantern/Rules/Light.cs"
 old = 'this.skyFrom = skyFrom;'
 new = ''
-
-[[break]]
-name = "daylight does not put out a glow"
-file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'shines = Math.Max(shines, sky);'
-new = 'shines = sky;'
 
 [[break]]
 name = "a kind that reaches 0 does not glow"
@@ -332,14 +332,14 @@ new = ')'
 [[break]]
 name = "outside the World is black"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'return world.Contains(spot) ? Math.Min(level[IndexOf(spot)], Full) : 0;'
-new = 'return Math.Min(level[IndexOf(spot)], Full);'
+old = 'return world.Contains(spot) ? Math.Min(layer.Level[IndexOf(spot)], Full) : 0;'
+new = 'return Math.Min(layer.Level[IndexOf(spot)], Full);'
 
 [[break]]
 name = "nothing reads brighter than full"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'Math.Min(level[IndexOf(spot)], Full)'
-new = 'level[IndexOf(spot)]'
+old = 'Math.Min(layer.Level[IndexOf(spot)], Full)'
+new = 'layer.Level[IndexOf(spot)]'
 
 # The sources
 
@@ -418,20 +418,20 @@ new = ''
 [[break]]
 name = "a change of what a Spot takes counts"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'takes == take[i] && '
-new = ''
+old = 'bool other = takes != take[i];'
+new = 'bool other = false;'
 
 [[break]]
 name = "a change of what a Spot shines counts"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = ' && shines == own[i]'
+old = ' && shines == layer.Own[i]'
 new = ''
 
 [[break]]
 name = "a Spot that did not change is not marked"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = '''                        if (takes == take[i] && shines == own[i])
-                            continue;
+old = '''            if (!takesOther && shines == layer.Own[i])
+                return;
 '''
 new = ''
 
@@ -444,19 +444,19 @@ new = ''
 [[break]]
 name = "what a changed Spot shines is remembered"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'own[i] = shines;'
+old = 'layer.Own[i] = shines;'
 new = ''
 
 [[break]]
 name = "a changed Spot is marked with what newly shines there"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'Mark(i, shines);'
-new = 'Mark(i, 0);'
+old = 'Mark(layer, i, shines);'
+new = 'Mark(layer, i, 0);'
 
 [[break]]
 name = "a new or changed source is marked"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'Mark(spot.Key, spot.Value);'
+old = 'Mark(lamps, spot.Key, spot.Value);'
 new = ';'
 
 [[break]]
@@ -468,13 +468,13 @@ new = ''
 [[break]]
 name = "a source that is gone is marked"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'Mark(spot.Key, 0);'
+old = 'Mark(lamps, spot.Key, 0);'
 new = ';'
 
 [[break]]
 name = "the old light at a changed Spot says how far to look"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'most = Math.Max(shines, level[i]);'
+old = 'most = Math.Max(shines, layer.Level[i]);'
 new = 'most = shines;'
 
 [[break]]
@@ -494,13 +494,13 @@ new = '(most - 1) / Air;'
 [[break]]
 name = "the part to work out starts empty (left and bottom)"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'fromX = fromY = int.MaxValue;'
+old = 'layer.FromX = layer.FromY = int.MaxValue;'
 new = ''
 
 [[break]]
 name = "the part to work out starts empty (right and top)"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'toX = toY = int.MinValue;'
+old = 'layer.ToX = layer.ToY = int.MinValue;'
 new = ''
 
 [[break]]
@@ -678,3 +678,103 @@ name = "in between it does not look less far"
 file = "game/Assets/Lantern/Rules/Light.cs"
 old = 'needed > margin;'
 new = 'needed != margin;'
+
+# Lamps and daylight apart
+
+[[break]]
+name = "lamps are not daylight"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''LampsAt(Spot spot) => At(lamps, spot)'''
+new = '''LampsAt(Spot spot) => Math.Max(At(lamps, spot), At(day, spot))'''
+
+[[break]]
+name = "daylight is not lamps"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''DaylightAt(Spot spot) => At(day, spot)'''
+new = '''DaylightAt(Spot spot) => Math.Max(At(lamps, spot), At(day, spot))'''
+
+[[break]]
+name = "for rules the lamps count"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Math.Max(LampsAt(spot), DaylightAt(spot))'''
+new = '''DaylightAt(spot)'''
+
+[[break]]
+name = "for rules the daylight counts"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Math.Max(LampsAt(spot), DaylightAt(spot))'''
+new = '''LampsAt(spot)'''
+
+[[break]]
+name = "the open sky is no brighter than full"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''OpenSky => Math.Min(sky, Full)'''
+new = '''OpenSky => sky'''
+
+[[break]]
+name = "a lamp shines among the lamps only"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''if (layer == lamps && x >= x0'''
+new = '''if (x >= x0'''
+
+[[break]]
+name = "a glow is counted among the lamps"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Change(lamps, i, glows, other);'''
+new = '''Change(lamps, i, 0, other);'''
+
+[[break]]
+name = "also at first"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''out lamps.Own[i], out day.Own[i]'''
+new = '''out day.Own[i], out lamps.Own[i]'''
+
+[[break]]
+name = "what is dug lets in lamplight"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Change(lamps, i, glows, other);'''
+new = '''Change(lamps, i, glows, false);'''
+
+[[break]]
+name = "what is dug lets in daylight"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Change(day, i, daylight, other);'''
+new = '''Change(day, i, daylight, false);'''
+
+[[break]]
+name = "the marked lamps are worked out"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''            WorkOutMarked(lamps);
+'''
+new = ''''''
+
+[[break]]
+name = "the marked daylight is worked out"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''            WorkOutMarked(day);
+'''
+new = ''''''
+
+[[break]]
+name = "what changed is told for lamps"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Math.Min(lamps.FromX, day.FromX), toX = Math.Max(lamps.ToX, day.ToX)'''
+new = '''day.FromX, toX = day.ToX'''
+
+[[break]]
+name = "what changed is told for daylight"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Math.Min(lamps.FromX, day.FromX), toX = Math.Max(lamps.ToX, day.ToX)'''
+new = '''lamps.FromX, toX = lamps.ToX'''
+
+[[break]]
+name = "up and down too, for lamps"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Math.Min(lamps.FromY, day.FromY), toY = Math.Max(lamps.ToY, day.ToY)'''
+new = '''day.FromY, toY = day.ToY'''
+
+[[break]]
+name = "up and down too, for daylight"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''Math.Min(lamps.FromY, day.FromY), toY = Math.Max(lamps.ToY, day.ToY)'''
+new = '''lamps.FromY, toY = lamps.ToY'''

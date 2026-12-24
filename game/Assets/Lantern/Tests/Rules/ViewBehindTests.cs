@@ -184,6 +184,12 @@ namespace Lantern.Tests.Rules
         [TestCase(2000, 0, 6)]
         [TestCase(2000, 1000, 0)]
         [TestCase(2000, 1500, -3)]
+        [TestCase(401, 0, 6)]
+        [TestCase(401, 200.5, 0)]
+        [TestCase(401, 401, -6)]
+        // Outside the World, for a moment.
+        [TestCase(400, -100, 6)]
+        [TestCase(400, 500, -6)]
         public void TheClockStandsOnTheSideOfTheMiddleOfTheWorld(int worldWidth, double cameraX, double fromTheMiddleOfTheScreen)
         {
             var view = new ViewBehind(worldWidth, Street, SkyFrom);
