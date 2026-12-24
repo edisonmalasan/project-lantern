@@ -292,6 +292,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | From step 7: any plate, eye, gate or 4 clips | 3 | 84 |
 | | The Spindle | 60 | 1,680 |
 | | From step 7a, **only in a World made before it:** Heart statue; Light statue | 40; 40 | 1,120; 1,120 |
+| | The same: a Mob statue, of an ordinary Mob whose notebook page is full | 40 | 1,120 |
 | **Nibble**, 5 | *Gentle hands*, once your notebook has 10 kinds of small animals | 40 | 360 |
 | | From step 7a, **only in a World made before it:** a Nest, of any small animal in your notebook | 10 | 280 |
 | **Bob**, 5 | 3 fish crumbs | 4 | 24 |
@@ -310,7 +311,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | **Thumb**, 7b | Gardener's sickle | 60 | 1,680 |
 | | 5 Tall tonic | 5 | 65 |
 
-**The statues** are sold only where the World's maker set none ([seeds](seeds.md#4-statues-step-7a)), and never more than a new Small World has: 8 Heart, 8 Light and 12 Nests for the whole World, one of each kind a Bright. The World counts what was sold. They sell back for a fifth, as everything. **Mob statues nobody sells.**
+**The statues** are sold only where the World's maker set none ([seeds](seeds.md#4-statues-step-7a)), and never more than a new Small World has: 8 Heart, 8 Light, 16 Mob statues and 12 Nests for the whole World, one of each kind a Bright. The World counts what was sold. They sell back for a fifth, as everything.
 
 **Turf's prizes** are for looks only and free, once for each player: 9 holes at par or under: a ball in a colour of your choice, a new one each time · 3 under par: a flag with your flame on it · 9 under par: the trophy. A kite flown 1, 3 and 10 minutes in all: a longer tail · a string in your colour (the ones marked A) · a kite for the wall that turns with the real wind.
 
