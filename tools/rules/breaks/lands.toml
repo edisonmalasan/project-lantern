@@ -451,6 +451,12 @@ old = 'area.Width * area.Height;'
 new = 'area.Width;'
 
 [[break]]
+name = "the size of a place is its height"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'area.Width * area.Height;'
+new = 'area.Height;'
+
+[[break]]
 name = "a Guest hears nothing of the lands"
 file = "game/Assets/Lantern/Rules/World.cs"
 old = '''

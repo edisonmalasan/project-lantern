@@ -296,6 +296,19 @@ namespace Lantern.Tests.Rules
             Is(Meadow, At(Below), "in whatever order");
         }
 
+        [Test]
+        public void TheSmallerOfTwoFixedPlacesHasFewerSpotsHoweverNarrowOrLowTheOtherIs()
+        {
+            var small = new Area(90, 30, 20, 20);
+            foreach (Area larger in new[] { new Area(95, 0, 10, 150), new Area(0, 35, 200, 10) })
+            {
+                AnEmptyWorld();
+                world.Fix(City, larger);
+                world.Fix(Meadow, small);
+                Is(Meadow, At(Below), larger.ToString());
+            }
+        }
+
         // ---- Evils
 
         /// <summary>A Block with this sickness, as a file would bring it.</summary>
