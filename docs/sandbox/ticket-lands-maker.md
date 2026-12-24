@@ -74,8 +74,8 @@ Their two chests are two of the 18 ordinary ones, not extra.
 **2b-3. The two side lands.** Ground, surface, walls, trees, plants, chambers cut in their ground, the ragged line.
 *True of every World:* 4 in 5 as above; no line steps sideways by more than 1 a row or strays over 8; no side chamber has a loose ceiling (the thread holds it); from the start the walker reaches both World edges and comes back **without digging;** **no Block that falls rests on air.**
 
-**2b-4. Landmarks, hall and tomb.**
-*True of every World:* each stands once, whole, overlapping nothing; from the start every one of the four is a round trip, the hall and tomb **with digging,** their doors passable without.
+**2b-4. Hall and tomb.** (The waterfall and the ribs are drawn pieces now, see [the places of the lands](ticket-lands-places.md); the fixed columns above no longer hold.)
+*True of every World:* each stands once, whole, overlapping nothing; from the start both are a round trip **with digging,** their doors passable without.
 
 **2b-5. The lands are lands.** The check the maker runs on itself.
 *True of every World:* at every standing Spot of the surface and of side chambers that lies **more than 32 columns inside a land** (and not in a fixed place), `LandTable.Real.At` says that land, and **400 counting Blocks** or more are in its window (the Meadow below ground: 200 meadow soil).
