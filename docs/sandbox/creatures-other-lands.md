@@ -283,7 +283,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 | Boss | What it is, how it changes, how it ends |
 |---|---|
-| **Long Patience** | **A giant, and everybody's favourite chair.** He has sat so long, grey and mossy as a rock, that there are gardens on his knees, a market on his arm, washing between his fingers. When he stands up, for the first time in nine hundred years, he does it so carefully that nothing falls. That is his weak side, and your way up. In the end he sits down again, and somebody brings him tea |
+| **Long Patience** | **A giant, and everybody's favourite chair.** He has sat so long, grey and mossy as a rock, that there are gardens on his knees, a market on his arm, washing between his fingers. He is the guardian of the Toad Court and has waited nine hundred years for somebody to say that he may stand up: the ring key says it. When he does, he does it so carefully that nothing falls. That is his weak side, and your way up. In the end he sits down again, and somebody brings him tea |
 
 **The row of kinds:** beast 1 · insect, spider 1 · fish, sea creature 1 · people 3 · elemental 1. *Afraid or in awe of:* Kept Dragonfly, Water Ox (awe). *Mainly a joke:* Tadpole Prince.
 
