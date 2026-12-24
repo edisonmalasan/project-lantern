@@ -486,6 +486,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *By hand:* **Carried Flame (wakes The Two Who Went Up)** (5 lamp oil, 2 pale springs).
 - *Workbench:* **White slag Blocks** → 20 (2 white slag, 20 stone); **Never-empty bucket (brass)** (1 bucket, 20 white slag, 4 clock silver).
 - *Later, step 7, Workbench:* **Long Popper** → 2 (1 thunder tin, 1 tight spring, 3 lamp oil).
+- *Later, step 7, Workbench:* **Ink lamp** (4 night ink, 1 lamp); **Night shelf** (2 night ink, 6 timber).
+- *Later, step 7, Forge 7:* **An upgrade without clock silver** (20 night ink, 1 vane brass).
 
 **Stage 8**
 
@@ -511,7 +513,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Seed | 1 | any ripe plant; Angry Gardener | Planter |
 | Silt | 1 | Sunk Streets | Glass |
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 2 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Springbow and 19 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Springbow and 20 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 1 more |
 | Fishing bait | 2 | Salvage Crane; sold | Bite potion |
@@ -586,13 +588,14 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Grease paint | 7 | Stand-in | Two Halves boots, Stage Outfit |
 | Pale spring | 7 | Latecomer | Two Halves coat, Time potion, Carried Flame |
 | Tail plate | 7 | Brass Contrary | Tail Feather |
-| Vane brass | 7 | Brass Contrary | Forge 7, A weapon or piece upgraded to stage 7, Vane pick and 1 more |
+| Vane brass | 7 | Brass Contrary | Forge 7, A weapon or piece upgraded to stage 7, Vane pick and 2 more |
 | White slag | 7 | Furnace Cook | Two Halves lamp cage, White slag Blocks, Never-empty bucket |
 | Frayed thread | 8 | The Two Who Went Up | Forge 8, A weapon or piece upgraded to stage 8, Five Minutes of Morning |
 | Knot | 8 | The Two Who Went Up | Good Knot |
 | Mainspring steel | 8 | The Keeper | Five Minutes of Morning, The Keeper's chair |
 | Old crank | 8 | The Keeper | Spare Crank |
 | Star gear | 8 | Star Machine | Dawn metal |
+| Night ink | 7 | The Locked Library's night shift, after Late Bloomer; step 7 | Ink lamp, An upgrade without clock silver, Night shelf |
 
 **What wakes a boss or a World Event** never comes only from finds, ground or that boss itself, so it cannot run out: see [the boss sheet](bosses-and-their-weapons.md#what-wakes-them-and-why-it-never-runs-out).
 

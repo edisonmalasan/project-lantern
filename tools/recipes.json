@@ -13,7 +13,7 @@
  ],
  "smallest_version": {"stage": 4, "step": 4},
  "sick_ground": {"Hush": ["Hush dust", "Hush glass"], "Crumble": ["Green bronze", "Patina", "Stiff hinge"]},
- "other_drops": ["Its stolen coins", "A letter", "Bottled gust", "A mask to wear", "Patina pot"],
+ "other_drops": ["Its stolen coins", "A letter", "Bottled gust", "A mask to wear", "Patina pot", "Homesick worm"],
  "wakes": [
   {"what": "Nobody Home", "stage": 1, "first": "stay in the empty house when the Dim falls", "again": {"Lamp oil": 5}},
   {"what": "Old Hush", "stage": 2, "first": "hit the Clapper", "again": {"Lamp oil": 5}},
@@ -161,7 +161,8 @@
   "Old cart part": {"stage": 3, "step": 6, "from": "find", "where": "old carts in the Salt Galleries", "pick": 0},
   "Falling light": {"stage": 3, "step": 6, "from": "event", "where": "night of falling lights", "pick": 0},
   "Quick drop": {"stage": 6, "step": 7, "from": "mob", "where": "any Mob in deep Hurry", "pick": 0},
-  "Slow drop": {"stage": 6, "step": 7, "from": "mob", "where": "any Mob in deep Hush or Crumble", "pick": 0}
+  "Slow drop": {"stage": 6, "step": 7, "from": "mob", "where": "any Mob in deep Hush or Crumble", "pick": 0},
+  "Night ink": {"stage": 7, "step": 7, "from": "mob", "where": "The Locked Library's night shift, after Late Bloomer", "pick": 0}
  },
  "recipes": [
   {"make": "Workbench", "count": 1, "at": "By hand", "stage": 1, "needs": {"Timber": 10}, "first_world": true},
@@ -348,6 +349,9 @@
   {"make": "Falling-light shot", "count": 50, "at": "Workbench", "stage": 6, "needs": {"Falling light": 1, "Glass": 1}},
   {"make": "Quick lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Quick drop": 4}},
   {"make": "Slow lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Slow drop": 4}},
-  {"make": "Long Popper", "count": 2, "at": "Workbench", "stage": 7, "needs": {"Thunder tin": 1, "Tight spring": 1, "Lamp oil": 3}}
+  {"make": "Long Popper", "count": 2, "at": "Workbench", "stage": 7, "needs": {"Thunder tin": 1, "Tight spring": 1, "Lamp oil": 3}},
+  {"make": "Ink lamp", "count": 1, "at": "Workbench", "stage": 7, "needs": {"Night ink": 4, "Lamp": 1}},
+  {"make": "An upgrade without clock silver", "count": 1, "at": "Forge 7", "stage": 7, "needs": {"Night ink": 20, "Vane brass": 1}},
+  {"make": "Night shelf", "count": 1, "at": "Workbench", "stage": 7, "needs": {"Night ink": 2, "Timber": 6}}
  ]
 }

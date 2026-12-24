@@ -269,7 +269,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **A first win opens:**
   - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
   - The **ring key**, which had grown into its heart: the door of the Star Machine.
-  - **The Locked Library's night shift:** the deep shelves open, with new Mobs and the things of stage 7.
+  - **The Locked Library's night shift:** the deep shelves open, with [four new Mobs](mob-numbers.md#step-7-high-wind-and-the-library-at-night) and the things of stage 7.
   - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still.
 - **Weapons:**
   - Steel, **Pruning Hour:** shears as long as you are. What you cut falls off and lies there as a weapon for once: a Mob's own claw, wheel, or umbrella.
@@ -410,6 +410,8 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 ## 3. The missing World Events
 
 The rules for all of [our World Events](events-and-places.md) hold here too: 60 seconds' warning, no placed Block broken, nothing taken, no Resident hurt, ignoring one costs nothing, never two at once, never during a boss.
+
+**Waves, Mobs, prices and prizes in numbers:** [Mobs in numbers](mob-numbers.md#3-new-ones-step-by-step).
 
 **New for all Events, old and new:**
 
@@ -610,6 +612,8 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 Sledges without anybody come down every roof, in rows, with snow figures on them that wear **lost hats** (yours too, if you ever lost one). They want one thing: to be let in where it is warm, and there they melt all over the floor. 80 of them. Their idea: **they are fast downhill and helpless uphill,** so the shape of your street decides the fight. Knock off the hat, and it is only snow. At the end the last sledge brings **Old Year**, a very tired guest with much luggage, a Resident who lives with you as long as the season lasts, or for ever if the World's settings say so. What Old Year sells is for looks only, as with all seasons.
 
 ## 4. Mini bosses
+
+Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-mini-bosses-in-numbers).
 
 **What a mini boss is:** one large Mob with a name and one idea, a third of its stage's boss health, no frame, no memory lamp. It comes with its Event or its place, again and again. If you leave, it goes. Everything has a warning, as with all Mobs.
 
