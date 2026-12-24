@@ -129,6 +129,15 @@ namespace Lantern.Rules
 
         private string WaysToFinds()
         {
+            var taken = new HashSet<Spot>();
+            foreach (Find find in plan.Finds)
+                foreach (Spot spot in SpotsOf(new Area(find.Spot.X, find.Spot.Y, 1, find.Size)))
+                {
+                    if (find.Kind != FindKind.StreetLamp && world[spot].IsSolid)
+                        return $"{find} is inside a Block";
+                    if (!taken.Add(spot))
+                        return $"{find} is where something else is";
+                }
             foreach (Find find in plan.Finds)
                 if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsAtHand(find))
                     return $"no way to {find} and back";

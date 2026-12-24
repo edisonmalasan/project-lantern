@@ -24,9 +24,12 @@ namespace Lantern.Rules
         // Somebody who stands on a Block or leans on it is not in it, though their numbers may say so by a hair.
         private const float Touch = 0.02f;
 
-        /// <summary>Whether a Block of this shape there would be inside this body. A slope counts as a full Block.</summary>
+        /// <summary>Whether a Block of this shape there would be inside this body. A slope counts as a full Block, and
+        /// everybody passes through a Platform.</summary>
         internal bool IsIn(Spot spot, BlockShape shape)
         {
+            if (shape == BlockShape.Platform)
+                return false;
             float top = spot.Y + (shape == BlockShape.Half ? 0.5f : 1f);
             return X + Width / 2f > spot.X + Touch && X - Width / 2f < spot.X + 1f - Touch
                 && Y + Height / 2f > spot.Y + Touch && Y - Height / 2f < top - Touch;

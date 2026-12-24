@@ -217,8 +217,8 @@ namespace Lantern.Rules
         private void Read(Spot spot, out int takes, out int shines)
         {
             Block block = world[spot];
-            // A Block takes the same whatever its shape. Switched off, it is see-through.
-            bool open = block.Kind == BlockKind.None || block.IsOff;
+            // A Block takes the same whatever its shape. A Platform or one that is switched off lets light through.
+            bool open = !block.IsSolid;
             shines = glow[(int)block.Kind];
             // What glows takes what air takes, or it would be in its own way.
             takes = open || shines > 0 ? Air : Solid;

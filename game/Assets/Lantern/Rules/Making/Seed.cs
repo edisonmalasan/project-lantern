@@ -8,10 +8,11 @@ namespace Lantern.Rules
     {
         /// <summary>
         /// The number behind what a player typed: digits are that number, any other text is mixed into one. Nothing
-        /// for empty text; then the game picks a number and shows it.
+        /// for empty text; spaces at the ends do not count. Then the game picks a number and shows it.
         /// </summary>
         public static ulong? FromText(string text)
         {
+            text = text?.Trim(' ');
             if (string.IsNullOrEmpty(text))
                 return null;
             return ulong.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out ulong number)

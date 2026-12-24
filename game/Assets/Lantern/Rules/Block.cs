@@ -85,7 +85,10 @@ namespace Lantern.Rules
         public bool IsPlaced => (Marks & PlacedBit) != 0;
 
         /// <summary>Nobody walks or falls into it. A Platform lets everybody through, except feet from above.</summary>
-        internal bool IsSolid => Kind != BlockKind.None && Shape != BlockShape.Platform;
+        internal bool IsSolid => CarriesFeet && Shape != BlockShape.Platform;
+
+        /// <summary>One can stand on it.</summary>
+        internal bool CarriesFeet => Kind != BlockKind.None && !IsOff;
 
         /// <summary>The Tether can take hold of it.</summary>
         public bool HoldsThread => !IsOff && Shape != BlockShape.Platform && Digging.GroundOf(Kind) >= Ground.Firm;
