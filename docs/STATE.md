@@ -30,7 +30,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` bd3bf14 | QA passed. Merge when run 51560821809 is counted and nothing is missed |
 | #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` 2aab3de | QA passed. Merge when run 51559135722 is counted and nothing is missed |
 | #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` c00d657 | QA passed, with one note to mend (what is owed must count as had). After #50 and #52 are in: Thefts, then QA for those two. File version 4 |
-| #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` 1d93122 | At QA; run 51561394850 to be counted |
+| #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` 1d93122 | QA passed. Merge when run 51561394850 is counted and nothing is missed |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | Being built |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Just started; #50 goes first |
 
