@@ -812,7 +812,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Vane feather | 5 | Windy Roofs | Storm Rooster, Toymaker cage, Spark and 2 more |
 | Brand iron | 6 | The Long Herd | Forge 6, A weapon or piece upgraded to stage 6, Five Minutes of Morning |
 | Hose rubber | 6 | Puddle Jack | Air Hose |
-| Snuff tin | 6 | Tall Goodnight | Night lamp |
+| Snuff tin | 3 | Tall Goodnight | Night lamp |
 | Storm cloth | 6 | Gale Coat | Storm Rooster, Wind machine, Wind organ and 2 more |
 | Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard and 5 more |
 | Quick drop | 6 | Any Mob in the Hurry below the Under-streets, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp, Hurry bottle |

@@ -90,6 +90,7 @@ Minutes. Main bosses in bold. "Health now" is for one player in Normal.
 | **Neverback** | 3 | 1,600 | 2,100 | 2.7 · 1.8 · 1.8 · 1.8 | 1.7 · 1.1 · 1.1 · 1.1 | 4.5 | 4.1 |
 | Hold Still | 3 | 1,600 | 2,100 | 2.7 · 1.8 · 1.8 · 1.8 | 1.7 · 1.1 · 1.1 · 1.1 | 4.5 | 4.1 |
 | Going Down | 3 | 1,600 | 2,100 | 2.7 · 1.8 · 1.8 · 1.8 | 1.7 · 1.1 · 1.1 · 1.1 | 4.5 | 4.1 |
+| Tall Goodnight | 3 | 5,900 | 2,100 | 2.7 · 1.8 · 1.8 · 1.8 | 1.7 · 1.1 · 1.1 · 1.1 | 4.5 | 4.1 |
 | **The Little Minute** | 4 | 2,500 | 3,200 | 3.0 · 2.0 · 2.0 · 2.0 | 1.9 · 1.2 · 1.2 · 1.2 | 4.9 | 4.4 |
 | Special Delivery | 4 | 3,500 | 4,000 | 3.7 · 2.5 · 2.5 · 2.5 | 2.3 · 1.5 · 1.5 · 1.5 | 6.2 | 5.5 |
 | Overdue | 5 | 3,800 | 4,900 | 3.1 · 2.1 · 2.1 · 2.1 | 1.9 · 1.2 · 1.2 · 1.2 | 5.2 | 4.7 |
@@ -99,7 +100,6 @@ Minutes. Main bosses in bold. "Health now" is for one player in Normal.
 | **Follow the Pattern** | 6 | 5,900 | 7,600 | 3.2 · 2.2 · 2.2 · 2.2 | 1.9 · 1.2 · 1.2 · 1.2 | 5.4 | 4.9 |
 | **Stop Press** | 6 | 5,900 | 7,600 | 3.2 · 2.2 · 2.2 · 2.2 | 1.9 · 1.2 · 1.2 · 1.2 | 5.4 | 4.9 |
 | **Wrong Number** | 6 | 5,900 | 7,600 | 3.2 · 2.2 · 2.2 · 2.2 | 1.9 · 1.2 · 1.2 · 1.2 | 5.4 | 4.9 |
-| Tall Goodnight | 6 | 5,900 | 7,600 | 3.2 · 2.2 · 2.2 · 2.2 | 1.9 · 1.2 · 1.2 · 1.2 | 5.4 | 4.9 |
 | **Late Bloomer** | 7 | 8,600 | 11,000 | 3.4 · 2.2 · 2.2 · 2.2 | 1.9 · 1.2 · 1.2 · 1.2 | 5.6 | 5.1 |
 | **The Two Who Went Up** | 7 | 8,600 | 11,000 | 3.4 · 2.2 · 2.2 · 2.2 | 1.9 · 1.2 · 1.2 · 1.2 | 5.6 | 5.1 |
 | The One That Got Away | 8 | 12,500 | 22,000 | 3.2 · 2.1 · 2.1 · 2.1 | 1.8 · 1.1 · 1.1 · 1.1 | 5.3 | 4.8 |
@@ -122,6 +122,7 @@ Mini bosses do not grow with friends. The Shrine Guard always has a third of its
 <!-- mini -->
 | Mini boss | Stage | Health before | Health now | Normal build, alone |
 |---|---|---|---|---|
+| The Hedgehog | 1 | – | 230 | 42 s |
 | Night Cart | 3 | 530 | 670 | 52 s |
 | Quick Study | 2 | – | 350 | 45 s |
 | The Heavy | 6 | 1,700 | 2,200 | 56 s |

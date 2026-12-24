@@ -16,7 +16,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Nobody's Tracks** | Tracks come running over the sand, and nobody is making them | night | walk | yes |
 | **Pantomime Camel** | Two robbers in one camel, and they do not agree | night | walk | yes |
 | **Dry Well** | At the bottom of the sand funnel water glitters. It is its eye | below | stays | later |
-| **Glassmaker** | A serpent swims through the sand so fast that the sand melts behind it | below | worm | later |
+| **Pane Maker** | A serpent swims through the sand so fast that the sand melts behind it | below | worm | later |
 | **Loose End** | A mummy that is only bandage, and a lizard at the wheel | below | walk | yes |
 | **Wall Picture** | The painting on the wall turns its head | below | climb | later |
 | **Which End?** | Two heads look out of two holes. One of them is its tail | below | mouth | later |
@@ -87,7 +87,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** *hurt,* it blinks, and all the hair stands up the wrong way: for 3 s the slope carries you **up.** *Beaten,* it closes, the sand runs together, and a day later there is real water in the hollow.
 - **For whoever looks closely:** no animal's track leads away from it.
 
-### Glassmaker
+### Pane Maker
 
 *(Was: Sand Eel.)*
 
@@ -225,7 +225,7 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3--2100-
 | Dune Jackal | 1, 2 | Only the tracks are left of it |
 | Bandit | 1, 3, 5; and near a picture of a real people | Two in a camel |
 | Funnel Digger | 1, 5: known from nature | Dry Well: the funnel is the animal |
-| Sand Eel | 1, 2 | Glassmaker: it melts its own way |
+| Sand Eel | 1, 2 | Pane Maker: it melts its own way |
 | Unwrapped One | 1: everybody's mummy | Bandage round nothing, lizard at the wheel (the Producer's idea) |
 | Tomb Lizard | 1, 2 | The wall painting |
 | Snake Pot | 1, 6 | Which End? |
@@ -239,7 +239,7 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3--2100-
 
 By [never one theme again](creatures.md#never-one-theme-again). The table over all lands: [kinds by land](creatures-other-lands.md#kinds-by-land).
 
-**Slime 1 (Sand Gulp) · bird 1 (Kind Shade) · beast 4 (Small Town, Nobody's Tracks, Which End?, Four-Hump) · people 1 (Pantomime Camel) · insect 1 (Dry Well) · serpent 1 (Glassmaker) · undead 2 (Loose End, Everybody's Bones) · thing 1 (Wall Picture) · elemental 1 (Dust Devil) · magical being 1 (Creased One).**
+**Slime 1 (Sand Gulp) · bird 1 (Kind Shade) · beast 4 (Small Town, Nobody's Tracks, Which End?, Four-Hump) · people 1 (Pantomime Camel) · insect 1 (Dry Well) · serpent 1 (Pane Maker) · undead 2 (Loose End, Everybody's Bones) · thing 1 (Wall Picture) · elemental 1 (Dust Devil) · magical being 1 (Creased One).**
 
 - **To be afraid or in awe of:** Dry Well, Kind Shade, Nobody's Tracks.
 - **Mainly a joke:** Pantomime Camel, Which End?.

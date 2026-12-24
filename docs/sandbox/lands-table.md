@@ -97,7 +97,7 @@ The World has a wind and now and then a rain, as before. **What you see and feel
 | **Leaf Deep** | a heap of leaves with a handle | *Copper Edge* |
 | **Picnic** | a nut, cracked and shut again | *Spiral* |
 | **Loose Fen** | a drowned box on a string | *Reed Breath* |
-| **Loud Range** | a drum | *Long String* |
+| **Loud Range** | a drum | *Harp Shot* |
 | **Lost Coat** | a pocket with a flap | *Sewn Together* |
 | **Lightning Fields** | a ball of storm glass | *Two Poles* |
 

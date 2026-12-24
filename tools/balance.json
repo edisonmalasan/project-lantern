@@ -72,6 +72,7 @@
   {"name": "Neverback", "stage": 3, "health": 2100, "main": true, "was": 1600},
   {"name": "Hold Still", "stage": 3, "health": 2100, "was": 1600},
   {"name": "Going Down", "stage": 3, "health": 2100, "was": 1600},
+  {"name": "Tall Goodnight", "stage": 3, "health": 2100, "was": 5900},
   {"name": "The Little Minute", "stage": 4, "health": 3200, "main": true, "was": 2500},
   {"name": "Special Delivery", "stage": 4, "health": 4000, "was": 3500},
   {"name": "Overdue", "stage": 5, "health": 4900, "was": 3800},
@@ -81,7 +82,6 @@
   {"name": "Follow the Pattern", "stage": 6, "health": 7600, "main": true, "was": 5900},
   {"name": "Stop Press", "stage": 6, "health": 7600, "main": true, "was": 5900},
   {"name": "Wrong Number", "stage": 6, "health": 7600, "main": true, "was": 5900},
-  {"name": "Tall Goodnight", "stage": 6, "health": 7600, "was": 5900},
   {"name": "Late Bloomer", "stage": 7, "health": 11000, "main": true, "was": 8600},
   {"name": "The Two Who Went Up", "stage": 7, "health": 11000, "main": true, "was": 8600},
   {"name": "The One That Got Away", "stage": 8, "health": 22000, "double": 50, "was": 12500},
@@ -92,6 +92,7 @@
   {"name": "All Hands", "stage": 8, "health": 19500, "was": 24000, "no_pair": true}
  ],
  "mini_bosses": [
+  {"name": "The Hedgehog", "stage": 1, "health": 230},
   {"name": "Night Cart", "stage": 3, "health": 670, "was": 530},
   {"name": "Quick Study", "stage": 2, "health": 350},
   {"name": "The Heavy", "stage": 6, "health": 2200, "was": 1700},

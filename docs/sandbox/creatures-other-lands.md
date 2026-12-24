@@ -213,7 +213,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 | Boss | What it is, how it changes, how it ends |
 |---|---|
-| **Sixty of Us** | Sixty small lights that have decided to be one large thing, and cannot agree on what: a whale, a boot, a hand, a chair. **You see them vote.** One is always in the wrong place, and the whale has a dot beside it. With fewer of them the shapes get simpler, down to a line and a point. In the end they each go home, to sixty different caves |
+| **Sixty of Us** | Sixty glowing fish, each no larger than a hand, that have decided to be one large thing, and cannot agree on what: a whale, a boot, a hand, a chair. **You see them vote.** One is always in the wrong place, and the whale has a dot beside it. With fewer of them the shapes get simpler, down to a line and a point. In the end they each go home, to sixty different caves |
 
 **The row of kinds:** beast 2 · insect, spider 1 · fish, sea creature 1 · plant, fungus 3 · giant 1. *Afraid or in awe of:* Lights Out, Hearsay, Old Cap (awe). *Mainly a joke:* Button Boys, Held Breath.
 
@@ -346,7 +346,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Its own move** | **Takes hold of the island you stand on, with all six feet, and lifts it.** It tips, higher, until you slide |
 | **Its fight** | *Hurts:* a foot that is put down, the head that comes to graze where you are. *Weak:* the knees, half way up. *Use:* the legs are ladders, the hair on them holds the thread. One hangs on to a leg, so that it stands on five and must wait |
 | **Changes, end** | Leg after leg it draws up, and hangs lower. In the end it lies in the air among the islands like another island, and lets you sleep there |
-| **Only it gives** | *Long String,* to wear: while you fall your thread reaches 4 farther |
+| **Only it gives** | *Knee Thread,* to wear: while you fall your thread reaches 4 farther |
 
 **Bosses.** The fights stay as designed; this is who they are now.
 
@@ -488,8 +488,8 @@ They have left the Sunk City and work in other lands. The fights stay as designe
 
 | Land | Mobs | Failed and replaced | Same name, deeper |
 |---|---|---|---|
-| The Whitewood | 11 | Snow Hare Rider → **Seven Coats**, Drift Ape → **Still Coming**, Snow Guard → **Warm-Hearted**, Snow Owl → **Nine Breaths**, Rolling Marmot → **The Snorer**, Under-Ice Pike → **Saw Pike**, Glass Beetle → **Summer Beetle** | Frost Gulp, Icicle Bat, Northern Light, Thaw Mammoth |
-| The Singing Dunes | 14 | Hungry Vulture → **Kind Shade**, Rake Scorpion → **Small Town**, Dune Jackal → **Nobody's Tracks**, Bandit → **Pantomime Camel**, Funnel Digger → **Dry Well**, Sand Eel → **Glassmaker**, Unwrapped One → **Loose End**, Tomb Lizard → **Wall Picture**, Snake Pot → **Which End?**, Golden Camel → **Four-Hump**, Lamp Spirit → **Creased One**, Bone Rider → **Everybody's Bones** | Sand Gulp, Dust Devil |
+| The Whitewood | 11 | Snow Hare Rider → **Seven Coats**, Drift Ape → **Still Coming**, Snow Guard → **Warm-Hearted**, Snow Owl → **Nine Breaths**, Rolling Marmot → **The Snorer**, Under-Ice Pike → **Saw Pike**, Glass Beetle → **Summer Beetle** | Frost Gulp, Umbrella Bat, Northern Light, Thaw Mammoth |
+| The Singing Dunes | 14 | Hungry Vulture → **Kind Shade**, Rake Scorpion → **Small Town**, Dune Jackal → **Nobody's Tracks**, Bandit → **Pantomime Camel**, Funnel Digger → **Dry Well**, Sand Eel → **Pane Maker**, Unwrapped One → **Loose End**, Tomb Lizard → **Wall Picture**, Snake Pot → **Which End?**, Golden Camel → **Four-Hump**, Lamp Spirit → **Creased One**, Bone Rider → **Everybody's Bones** | Sand Gulp, Dust Devil |
 | The Caverns | 15 | Pebble Bat → **Scatter Stone**, Old Miner → **Stone Beard**, Stone Worm → **Layer Worm**, Snapping Crayfish → **Geode Crab**, Glass Jelly → **Night Water**, Blind Fish → **All Ears**, Dripstone → **Nine Hundred Years**, Spitting Newt → **Glass Newt**, Shell Roller → **Loose Fossil**, Crowned Bat → **Slow Heart**, Bone Archer → **Bow of Himself**, Boulder Giant → **Holds the Roof**, Hermit Wizard → **Go Away** | Cave Gulp, The Lodger |
 | The Two Shores | 9 | Fiddler Crab → **Mostly Claw**, Bucket Gull → **Long Swallow**, Parasol Jelly → **Evening Grass**, Reef Shark → **Loose Reef**, Ink Squid → **Stage Fright**, Pebble Turtle → **Small Island**, Sea Raider → **Sea Raiders**, Lure Fish → **Nice and Warm** | Bone Sailor |
 | The Big Green | 13 | Snap Lily → **Second Taste**, Howler → **Three Arms**, Painted Fruit Bat → **Ripe Swarm**, Spotted Cat → **Forty Eyes**, Pod Popper → **Five in a Pod**, Dart Wasp → **Wild Rose**, Biting Fish → **Branch Fish**, Stone Tortoise → **Potter's Wheel**, Seed Spitter → **Pan Pipes**, Creeping Orchid → **Borrowed Legs**, Emperor Moth → **Old Friend** | Leaf Gulp, Lost Explorer |

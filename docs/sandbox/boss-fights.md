@@ -1,8 +1,27 @@
 # The boss fights of the first lands
 
-Written 2026-12-25 by the Game Designer (AI), because the user asked for more effort on bosses and mini bosses. Long Meadow, Whitewood, Singing Dunes, Caverns. **First guesses; nothing here is built or played.** How each looks stands in the sheets of the creatures; here is how you fight it. **So far only Great-Uncle Gulp:** he is built first, and the others follow when the Producer has seen him.
+Written 2026-12-25 by the Game Designer (AI), because the user asked for more effort on bosses and mini bosses. Long Meadow, Whitewood, Singing Dunes, Caverns. **First guesses; nothing here is built or played.** How each looks stands in the sheets of the creatures; here is how you fight it. Here are the table of all, the rules that are the same for all, and Great-Uncle Gulp, who is built first. **The others of the Meadow:** [the Hedgehog, Nobody Home, Tall Goodnight](boss-fights-meadow.md). The Whitewood, the Dunes and the Caverns follow, land by land.
 
 **The same for all:** first attack 1.5 s after the boss wakes, 1 s of rest after each, 0.8 s below half health, never the same attack three times in a row. *Open* is how long you can hit it safely afterwards. Health for 1, 2, 3 and 4 players: once, 1⅓, 2 and 2⅔ times.
+
+## All of them side by side
+
+**No two may share their main idea, and each needs something that only our game can do.** Those marked *later* still get their sheet; the idea stands.
+
+| Boss | Health | Its main idea, in one line | Only here |
+|---|---|---|---|
+| **The Hedgehog,** Meadow, mini, stage 1 | 230 | Your enemy is the wall round you, and the only door is in its side | A friend holds the gate with the thread; a post of Blocks props it up |
+| **Nobody Home,** Meadow | 700 | You are inside it, and beat it by moving in | **Building:** a lamp, a table, a chair |
+| **Great-Uncle Gulp,** Meadow | 1,050 | He takes the shape of the hole you dug | **Digging** gives your enemy his body |
+| **Tall Goodnight,** Meadow | 2,100 | Its health is your light: each flame you knock off lights a lamp | **Light;** and it wears a Ghost |
+| **The Ringing Wood,** Whitewood, mini, stage 2, *later* | 350 | It plays you a tune, and you play it back | **The Ghost** rings without being hurt |
+| **Slow Winter,** Whitewood, *later* | 4,000 | He crosses the World for three days and never heals: a journey, no arena | Pits and walls in his way, a **lamp** to warm his hands |
+| **Old Sandglass,** Dunes, mini, stage 2, *later* | 350 | It turns over, and down is up | The **thread** holds you to the ground, a roof catches you |
+| **Neverback,** Dunes, *later* | 2,100 | It can go only one way, and gets shorter as it unrolls | **Blocks** in its track are your brakes |
+| **The Mother Lode,** Caverns, mini, stage 3, *later* | 700 | It swims in rock, and you take the rock away | **Digging** is how you drain its sea |
+| **The Other Two,** Caverns, *later* | 11,000 | They do all that you do | They dig, build and hold **a thread** of their own |
+
+Two are about digging. In one the hole you make is a mould, in the other what you leave standing is all that counts.
 
 ### Great-Uncle Gulp · stage 2 · optional · 1,050 health
 
@@ -14,7 +33,7 @@ Written 2026-12-25 by the Game Designer (AI), because the user asked for more ef
 
 ## 1. His place
 
-**The village green,** 48 wide and 18 high, open sky, in the Long Meadow. Three soft layers: grass, soil 8 deep without a stone, then rock. The World maker sets it with the World.
+**The village green,** 48 wide and 18 high, open sky, in the Long Meadow, inside the [60 columns kept for it](lands-fit.md). The cottages stand outside the garden walls. The seed may mirror it. Three soft layers: grass, soil 8 deep without a stone, then rock. The World maker sets it with the World.
 
 | Where, columns | What | What for |
 |---|---|---|
@@ -34,7 +53,7 @@ Written 2026-12-25 by the Game Designer (AI), because the user asked for more ef
 |---|---|---|---|
 | **Flop** | He swells; the weathercock on his top turns and points to where | Falls 8 forward. Goes over a wall 3 high | Run under him to the other side, or away |
 | **Pips** | His cheek fills with apple pips and pebbles | Six in a row fall along the green | Stand between two |
-| **Pour** | He sinks and trembles; everything in him slides to one side | Runs along the ground as a wave, down into every hole and tunnel. **After 2 s he climbs out in the shape of the largest hole on his way** | Jump, or hang. Be behind the hole you want him in: he runs towards the nearest of you |
+| **Pour** | He sinks and trembles; everything in him slides to one side | Runs along the ground as a wave, down into every hole and tunnel. **After 2 s he climbs out in the shape of the nearest hole on his way** | Jump, or hang. Be behind the hole you want him in: he runs towards the nearest of you |
 | **Shape** | See below | One attack for each shape | |
 | **Slurp,** from half health | He opens up, right down to the grass. Hats and leaves fly in | Breathes in for 1.5 s. Whoever is drawn in is **inside him for 3 s** | Run; you are three times as fast. Or let him |
 
@@ -49,6 +68,8 @@ Written 2026-12-25 by the Game Designer (AI), because the user asked for more ef
 | Anything else | A hill, as before | Flop | – |
 
 **A Block in the hole is a notch.** The tower breaks at it and lies for 5 s, the ball limps, the pancake has a step.
+
+**The nearer hole wins, always.** One rule, from the first moment to the last. Smaller than 2 × 2 is no hole, he runs over it.
 
 ## 3. The village comes out
 
@@ -70,7 +91,7 @@ At three quarters, half and a quarter of his health a thing bulges out of his si
 **He stops waiting for your hole. He takes a bite out of the green,** 5 × 5, and his next *Pour* goes there: a ball, on his own terms. So now you dig against him:
 
 - spoil his hole: one Block in it, or two strokes at the edge, and it is another shape;
-- or have a better one ready: a hole of yours that lies nearer on his way wins.
+- or have one ready that is nearer to him.
 
 And from now on he *Slurps*.
 
@@ -135,14 +156,13 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 - **His body** is always a box, or three; the picture may bend, the box does not. The bulge is a Boss Part, 2 × 2, with a thread's target on it.
 - **Inside him** is a state of the player (time, who, which way out), like the Snare, and no other place. The Host decides it; leaving by Jump is decided on the player's own PC.
 - **Digging in a fight** goes through the same requests as always. His *Bite* and the whole ground afterwards are changes by the Host.
-- **Smallest version:** hill, tower and pancake, *Flop, Pour, Pips*, the hay cart and the tree. Then the ball, then *Slurp*, and the three little ones last.
+- **Smallest version:** hill, tower and pancake, *Flop, Pour, Pips*, the hay cart and the tree. Then the ball, then the three little ones. ***Slurp,* being swallowed, comes last of all,** and the fight must be whole without it: until then his half health is the bite alone.
 
-**Tests:** each line of the shapes' table at its edges (3 and 4 wide, 5 and 4 deep); two holes on the way, the larger one wins, and below half the nearer one; a hole with one Block in it; nobody inside when he dies (they stand on the grass); two players drawn in at the same moment, one goes in; a Guest at 150 ms who jumps out as he spits.
+**Tests:** each line of the shapes' table at its edges (3 and 4 wide, 5 and 4 deep); two holes on the way, the nearer one wins, above and below half; a dent of 1 × 2 on the way counts for nothing; a hole with one Block in it; nobody inside when he dies (they stand on the grass); two players drawn in at the same moment, one goes in; a Guest at 150 ms who jumps out as he spits.
 
 ## 10. What I doubt
 
 - **Is 20 s for one shape too long, or too short?** The first thing to try, in grey boxes.
-- **Digging under pressure** may be a chore for whoever does it. Then his place gets two half-dug holes from the start.
-- **Below half, "nearer wins"** where above it "larger wins" is one rule too many, perhaps. If players do not get it, nearer wins always.
+- **Digging under pressure** may be a chore for whoever does it. No half-dug holes for now: grey boxes decide. **We measure two things there:** the share of the fight in which somebody digs (I hope for a fifth to a third), and how often he stands in a shape the players wanted (I hope for more than half of his Pours, from the second fight on). Below that, his place gets two half-dug holes.
 - **The three little ones** may be the best shape for everybody and make the others idle. If so, a third of the health each becomes a half.
 - **The skin that bends** is new work in painting and code; the Art Director wants it tried first ([painted creatures](../design-system/painted.md)).

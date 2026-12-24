@@ -309,7 +309,7 @@ The page of sketches the user saw has the old names.
 | **Still Coming** | night | an avalanche | walk | Pushes two snowballs that grow as it walks. **A thrown one stays as a step** for 10 seconds | 12 |
 | **Warm-Hearted** | night | snowman and stove | walk | Throws coals from the stove in his belly. Patches himself from the snow round him: dig it away | new |
 | **Nine Breaths** | night | beast | dig | Nine small clouds of breath rise from the snow, and it is one animal. When all stop at once, it is under you | new |
-| **Icicle Bat** | below | animal and umbrella | fly | An icicle that drops and sticks. While it sticks it is a hook and a step | new |
+| **Umbrella Bat** | below | animal and umbrella | fly | An icicle that drops and sticks. While it sticks it is a hook and a step | new |
 | **The Snorer** | below | a sleeper in a snowball | roll | Rolls, grows, hops off walls. Stop it softly, or it wakes | 19 |
 | **Saw Pike** | below | fish | swim | Saws a circle round you through the ice | 11 |
 | **Summer Beetle** | rare | insect and glass case | climb | Carries last summer. Where it goes the ice thaws for a moment | new |
@@ -328,7 +328,7 @@ The page of sketches the user saw has the old names.
 | **Nobody's Tracks** | night | paw prints | walk | Three trails run at you and nobody is in them. The sand shows them only in the leap. **They cannot cross stone** | new |
 | **Pantomime Camel** | night | two people | walk | Two robbers in one camel throw a noose, and pull in two directions | new |
 | **Dry Well** | below | insect | root | Water glitters at the bottom of the sand funnel. It is its eye, and the funnel is its throat | new |
-| **Glassmaker** | below | serpent | worm | So hot that the sand melts behind it. Its glass arches carry you. Stone stops it | new |
+| **Pane Maker** | below | serpent | worm | So hot that the sand melts behind it. Its glass arches carry you. Stone stops it | new |
 | **Loose End** | below | bandage and lizard | walk | Bandage wound round nothing. **Pull its loose end with the thread** and it spins | new |
 | **Wall Picture** | below | a painting | climb | Follows you flat along the painted wall, and peels off to bite | new |
 | **Which End?** | below | beast | mouth | Two heads look out of two holes. One of them is its tail. The real one blinks | 3 |
@@ -671,12 +671,12 @@ Three for each, 2026-12-25. Rules only: no numbers, names not searched, no recip
 | | *Popped Button* | launcher, Shot | Hold, and the thread strains; let go, and the button flies, and bounces once more for each second you held |
 | | *Moth Holes* | minion, Flock | Little moths eat holes in what a Mob has for armour. A blow into a hole always counts as a clean hit |
 | **Lightning Fields** | *Two Poles* | sword, Steel | Its strokes carry rings and stripes by turns. Two Mobs with different marks fly together with a clap |
-| | *Iron Sand* | gun, Shot | Every grain you have shot lies there. Let go of the button, and all of them come back to you, through whoever stands between |
+| | *All Back* | gun, Shot | Every grain you have shot lies there. Let go of the button, and all of them come back to you, through whoever stands between |
 | | *Next One Here* | staff, Spark | You decide where the lightning goes: to the last piece of iron you set or shot. Three pieces, and it runs along all three |
 | **Loud Range** | *Downbeat* | heavy, Steel | Anywhere it has a beat of its own. A blow on every third beat reaches twice as far, and you hear and see it come |
-| | *Long String* | bow, Shot | You stretch a string from you to a wall, or to a friend. Whatever is shot through it, by anybody, leaves as three |
+| | *Harp Shot* | bow, Shot | You stretch a string from you to a wall, or to a friend. Whatever is shot through it, by anybody, leaves as three |
 | | *In Canon* | song, Spark | What you sing is sung once more a bar later, from where you stood. If a friend stands there, it comes out twice as loud |
-| **Loose Fen** | *Bog Oak* | heavy, Steel | Heavier the longer it is wet. Quite soaked, a blow drives the Mob into the ground up to its neck for 2 s |
+| **Loose Fen** | *Soaked Log* | heavy, Steel | Heavier the longer it is wet. Quite soaked, a blow drives the Mob into the ground up to its neck for 2 s |
 | | *Reed Breath* | darts, Shot | Shoots through water without a sound. From below the surface nobody knows where it came from, and does not turn to you |
 | | *False Light* | turret, Flock | A small light on the water. Small Mobs go after it, wherever you tow it with the thread |
 
@@ -727,7 +727,7 @@ Three for each, 2026-12-25. Rules only: no numbers, names not searched, no recip
 | Overdue | **Goes.** Put Together Wrong takes its place at the Library. Its idea (borrows your weapons) is free for an Event |
 | Long Patience | New body: stone. New place, later in the game |
 | Brass Contrary | New body: four winds with one tail. New name: Crosswind |
-| Tall Goodnight | New body: an owl. Much earlier |
+| Tall Goodnight | New body: an owl. Much earlier. [The fight](boss-fights-meadow.md) |
 | The Two Who Went Up | New body: two living people. New name: The Other Two. Optional now |
 | The Keeper | Stays the end. Grows from a clock keeper to a god |
 | The Big Drip | New body: Great-Uncle Gulp |
@@ -810,7 +810,7 @@ The Hush and the Crumble are gone as names of sick ground, and the Hurry is now 
 | **Climb** (walls and ceilings) | Summer Beetle, Glass Newt, spiders | middle |
 | **Swim** | pike, fish, shark | middle, needs water |
 | **Root** (sits, reaches out) | plants, tongue | small |
-| **Worm** (many parts through ground) | Glassmaker, Layer Worm, Last Bite | large |
+| **Worm** (many parts through ground) | Pane Maker, Layer Worm, Last Bite | large |
 
 **They share how they move, never how they look** (decision 69; the older rule of shared bodies is gone). One way of moving is written once, and the next creature that uses it is mostly a line of numbers. Outline, body, material, face and how it changes belong to each creature alone. Each land's sheet ends with a table that says which way of moving a creature uses and what it needs of its own. The one family that is meant to be seen is the Gulps.
 
@@ -822,12 +822,12 @@ The Hush and the Crumble are gone as names of sick ground, and the Hurry is now 
 | **Dig** | yes | Chimney Mole, Nine Breaths | Island Tick |
 | **Mouths** | yes | Which End? | Window Fish, Bundle |
 | **Hop** | new | all Gulps, Standing Puddle | Walking Belly, Pike Toad |
-| **Fly** and swoop | new | Dandelion Owlet, Cutlery Magpie, Icicle Bat, Kind Shade, Scatter Stone | Never Lands, Jaw Bird, Kept Dragonfly |
+| **Fly** and swoop | new | Dandelion Owlet, Cutlery Magpie, Umbrella Bat, Kind Shade, Scatter Stone | Never Lands, Jaw Bird, Kept Dragonfly |
 | **Climb** | new | Summer Beetle, Wall Picture, Nine Hundred Years, Glass Newt | Forty Eyes, The Index |
 | **Root:** stays, reaches out | new | Dry Well, Slow Heart, Go Away | Second Taste, Floor Tongue, Somebody Else's Tree |
 | **Roll** | new, small | The Snorer, Loose Fossil; the boss Neverback | Potter's Wheel |
 | **Swim** | new, needs water | Saw Pike, All Ears | Loose Reef, Nice and Warm |
-| **Worm** | new, large | Glassmaker, Layer Worm; the Mother Lode | Both Ends, Slag Serpent |
+| **Worm** | new, large | Pane Maker, Layer Worm; the Mother Lode | Both Ends, Slag Serpent |
 
 **Eyes that shine in the dark mean "this one attacks"** (the Art Director). Small harmless animals never have them. Four of those written anew attack without them, on purpose: Nine Breaths, Nobody's Tracks, Still Coming and Nine Hundred Years.
 
@@ -855,7 +855,7 @@ Also new: weather and day for each land, riding (already planned), and lands sid
 |---|---|---|---|---|
 | Seen from far | The mill | The Belfry | A frozen waterfall | The ribs of a giant |
 | Rule of the ground | none | pipes, silt | sliding | falling sand |
-| Mobs to begin with | Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Chimney Mole, Lucky Gulp | the six that are built | Frost Gulp, Seven Coats, Still Coming, Nine Breaths, Icicle Bat, Summer Beetle | Sand Gulp, Kind Shade, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump |
+| Mobs to begin with | Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Chimney Mole, Lucky Gulp | the six that are built | Frost Gulp, Seven Coats, Still Coming, Nine Breaths, Umbrella Bat, Summer Beetle | Sand Gulp, Kind Shade, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump |
 | Small animal | Hare, butterfly | Lamp sparrow | Penguin | Jerboa |
 | Weather | Rain | – | Snowfall | Sandstorm |
 | Weapon | Hedge Blade, Hazel Bow, Dandelion Clock, Conker | Street Lamp, Doorknocker, Low Note, Grumpy Box | Icicle, Snow Roller, Cold Nose | Thigh Bone, Camel Spit, Scorpion Tail |

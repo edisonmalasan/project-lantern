@@ -92,7 +92,7 @@ Every weapon stands in the first step that has its place, its Mob, its boss and 
 | 7 | 8 | Storm Rooster | Steel | Striking | 6 | Gale Coat in a Gale, or made |
 | 7 | 51 | The Other Way | Steel | Striking | 6 | Brass Contrary |
 | 7 | 18 | Longest Bow | Shot | Striking | 6 | Brass Contrary |
-| 7 | 28 | Tall Light | Spark | Striking | 6 | Tall Goodnight |
+| 7 | 28 | Tall Light | Spark | Striking | 6 | The lighthouse at the Shores |
 | 7 | 52 | Wind Road | Spark | Striking | 6 | Brass Contrary |
 | 7 | 37 | Kite Family | Flock | Chiming | 5 | Kite Warden |
 | 7 | 38 | Tiny Builders | Flock | Striking | 6 | A Resident's Quest |
@@ -213,7 +213,7 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 
 **The seventh is a [Line](gear-and-growing.md#lines-whips-that-mark),** in place of the baton: **Scorpion Tail,** 13 there.
 
-**Where they come from.** Icicle Bat, Still Coming, the pack of Nobody's Tracks and the Pantomime Camel drop theirs ([drops](first-lands-mobs.md)). Made at the Workbench: *Conker* from 1 chestnut, 6 brass bars and 1 thread wax (a chestnut falls from 1 in 5 of the Meadow's round trees when you fell them); *Cold Nose* from 10 white hide and 2 claws; *Scorpion Tail* from 8 bones and 4 striped skin. **These go into `tools/recipes.json` with the lands' other materials, in ticket 2j,** for none of those is in there yet.
+**Where they come from.** Umbrella Bat, Still Coming, the pack of Nobody's Tracks and the Pantomime Camel drop theirs ([drops](first-lands-mobs.md)). Made at the Workbench: *Conker* from 1 chestnut, 6 brass bars and 1 thread wax (a chestnut falls from 1 in 5 of the Meadow's round trees when you fell them); *Cold Nose* from 10 white hide and 2 claws; *Scorpion Tail* from 8 bones and 4 striped skin. **These go into `tools/recipes.json` with the lands' other materials, in ticket 2j,** for none of those is in there yet.
 
 ### Step 3
 
