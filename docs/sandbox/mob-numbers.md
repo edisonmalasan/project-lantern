@@ -88,6 +88,7 @@ By the Game Designer, 2026-12-24, for [#48](https://github.com/edisonmalasan/pro
 
 - **None but the Stilt Wheel is 2 high or more,** so all others follow you through a tunnel 2 high, which is what one swing digs. The Stilt Wheel needs 3.
 - **The Downpipe's body** is what looks out of the mouth. While it is in the pipes it has none: it cannot be hit and takes no room.
+- **The Downpipe, leaning out, can be hit 2 wide and 1 high, from the wall outwards:** the Spot of the mouth and the one in front of it, because its head is drawn in the second. That counts from the start of its warning to the end of its rest. The room it needs to come out stays 1 × 1, as in the table.
 - **The Button Thief, frozen as luggage,** can be hit only in its lower 0.9, as it is drawn. It keeps its room of 1.5, so it can always get up again.
 - **The Silt Diver's body is its helmet,** also in the burst: it goes up with it. The teeth round its collar and the spade hands cannot be hit.
 - **The Moth Lamp floats 0.1 above the ground,** so with its 1.9 it just fits through a tunnel 2 high.
@@ -122,7 +123,7 @@ For every Mob that comes by itself. Those of a World Event follow that Event's o
 - **The mouths of one chamber belong together,** three of them, on whichever side wall they stand. Not a distance: a chamber is 20 to 40 wide, so 12 Blocks would cut most groups in two, and a Downpipe with one mouth has no choice to make. The Plan knows the chambers.
 - **One Downpipe for each group.** It comes into the pipes through a mouth that is off every screen and not within 12 of a lit lamp, under the rules above. Then it may look out of any free mouth of its group, also beside a lamp.
 - **It chooses** the free mouth nearest to the player it is after, if they are within its 12 Blocks, but not the same one twice in a row, unless no other is free. From mouth to mouth it takes the straight distance at 5 a second, 0.5 s at least, and you hear it run.
-- **A Block in the Spot of a mouth shuts it.** With one mouth left it always comes out there. With none left it stays in: after 8 s it has lost interest, and after 30 s off every screen it is gone, as any Mob. In the pipes it counts as off the screen.
+- **A Block in the Spot of a mouth, or in the one right in front of it, shuts it.** What you can pass through, such as a Platform, does not. This is wanted: whoever builds before a pipe has found an answer to the Downpipe. But while it leans out, nobody can place a Block in either Spot, as with any Mob's body. With one mouth left it always comes out there. With none left it stays in: after 8 s it has lost interest, and after 30 s off every screen it is gone, as any Mob. In the pipes it counts as off the screen.
 
 ## 3. New ones, step by step
 
