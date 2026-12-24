@@ -424,6 +424,8 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 | Almost Midnight | Sill | *"The wave leaned. I check every day. Today it leaned."* |
 | Snowed Under | Dab | *"They only want to be warm. That's rather the problem."* |
 
+**Sixty of Us** is one of the four bosses of the first full game, so Bob has plain words too, if you ask again: *"Make a drowned watch, and throw it into the Lampcaps' lake."* It stays beside the way and never holds up Crumb's next tip.
+
 **Gone with their bosses, since 2026-12-25:** the rumours of Hold Still, Going Down, Special Delivery, Once Around and Overdue.
 
 ## 7. One line after each boss
@@ -452,6 +454,7 @@ On the screen, then gone. At most 12 words. **All of them stand here,** also tho
 | Tall Goodnight | *These lamps may stay up late.* |
 | Neverback | *The road lies still now. It goes all the way across.* |
 | Lost Property | *All items returned. Thank you for waiting.* |
+| Sixty of Us | *Sixty fish went home, to sixty caves. They voted on it.* |
 | Slow Winter | *He has put winter down. The socks are for you.* |
 | The One That Got Away | *Nobody will believe you.* |
 | The Other Two | *Two more lights in the window.* |
@@ -459,7 +462,7 @@ On the screen, then gone. At most 12 words. **All of them stand here,** also tho
 | Shall We? | *She has not danced so well in an hour.* |
 | All Hands | *It was one clock. It always was.* |
 
-**No line yet,** because the fight is not written: The Last Bite, The Raw Nerve, Put Together Wrong, The Long Herd, The Carried Queen, Sixty of Us, Gone Already, Crosswind, and the six bosses of our own lands. **Look again** at those of the three machines when they have their new bodies.
+**No line yet,** because the fight is not written: The Last Bite, The Raw Nerve, Put Together Wrong, The Long Herd, The Carried Queen, Gone Already, Crosswind, and the six bosses of our own lands. **Look again** at those of the three machines when they have their new bodies.
 
 ## 8. Firsts
 
