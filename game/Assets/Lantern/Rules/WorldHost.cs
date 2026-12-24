@@ -128,10 +128,10 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// Lets the Host's own player in, and gives the end through which they ask, as every Guest does. Null if that
-        /// character is here already.
+        /// Lets the Host's own player in, who stands there, and gives the end through which they ask, as every Guest does.
+        /// Null if that character is here already.
         /// </summary>
-        public WorldGuest JoinHere(int player, SavedCharacter character)
+        public WorldGuest JoinHere(int player, SavedCharacter character, Body there)
         {
             if (guests.ContainsKey(player))
                 throw new ArgumentException("Somebody has that number.", nameof(player));
@@ -141,6 +141,8 @@ namespace Lantern.Rules
             var guest = new Guest { IsOfTheHost = true, Who = character, Visit = visit, Stay = ++stays, Counted = clock };
             WorldGuest end = WorldGuest.OfTheHost(character, world, objects, guest.Stay, message => Hear(player, message));
             guest.Send = end.Hear;
+            // They have all the ground at once, so they may ask at once.
+            guest.See(there, clock);
             guests.Add(player, guest);
             TellLoose();
             foreach (int id in loose.Ids)

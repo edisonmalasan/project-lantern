@@ -226,8 +226,7 @@ namespace Lantern.Tests.Rules
         private Pc JoinedHere(int player, float x, SavedCharacter character)
         {
             var pc = new Pc { Player = player, Body = new Body(x, Ground + 0.4f, 0.8f, 0.8f), Character = character };
-            pc.Guest = host.JoinHere(player, character);
-            host.See(player, pc.Body);
+            pc.Guest = host.JoinHere(player, character, pc.Body);
             pcs.Add(pc);
             return pc;
         }
@@ -275,8 +274,8 @@ namespace Lantern.Tests.Rules
             Pc wick = JoinedHere(2, 163.5f, NewCharacter("Wick"));
             Assert.IsTrue(host.IsIn(2));
             Assert.IsTrue(visits.IsHere(wick.Character.Id));
-            Assert.Throws<ArgumentException>(() => host.JoinHere(2, NewCharacter("Reed")));
-            Assert.IsNull(host.JoinHere(3, new SavedCharacter(wick.Character.Id, "Wick", new Bag())));
+            Assert.Throws<ArgumentException>(() => host.JoinHere(2, NewCharacter("Reed"), wick.Body));
+            Assert.IsNull(host.JoinHere(3, new SavedCharacter(wick.Character.Id, "Wick", new Bag()), wick.Body));
             Assert.IsFalse(host.IsIn(3));
             Assert.Throws<InvalidOperationException>(() => wick.Guest.Join());
             host.CharacterChanged(2);
