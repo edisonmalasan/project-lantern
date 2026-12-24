@@ -1,7 +1,7 @@
 namespace Lantern.Rules
 {
     /// <summary>
-    /// The Bell's place, as today's BossArena to the nearest whole Block: = frame, - platform, o hook, . air.
+    /// The Bell's place, as today's BossArena to the nearest whole Block, but with all hooks in one row (decision 53): = frame, - platform, o hook, . air.
     /// The Bell is not a Block and hangs itself up.
     /// </summary>
     internal static class BelfryDrawing
@@ -19,8 +19,8 @@ namespace Lantern.Rules
             "==............................==",
             "==............................==",
             "==............................==",
-            "==.....o................o.....==",
-            "==.............o..............==",
+            "==............................==",
+            "==.....o.......o........o.....==",
             "==............................==",
             "==............................==",
             "......----............----......",
