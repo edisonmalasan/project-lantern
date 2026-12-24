@@ -472,9 +472,35 @@ For each chamber:
    - no cell of the box is the hook's cell or one of the 8 round it.
 3. List the allowed boxes, by `y` and then `x`. Take number range(0, count - 1).
 4. **No room:** make `w` one smaller and try again; at `w` = 5 make `h` one smaller and start from the drawn `w` again. If not even 5 × 3 fits, this chamber has no hole. **That is not a failed attempt:** a World never fails over a picture.
-5. **The torn edge.** The inner cells (not on the box's rim) lose their wall. The 4 corners keep it. Every other rim cell, going by `y` and then `x`, loses it when range(0, 2) is not 0 (2 in 3). So the edge has single cells missing and single teeth left, and it is never a rectangle.
+5. **The torn edge** ([below](#the-torn-edge)). It can be made for every box from 5 × 3 to 9 × 5, so it never fails and never asks for another box.
 
-The draws are taken in this order, chamber by chamber: `w`, `h`, the box, the rim.
+The draws are taken in this order, chamber by chamber: `w`, `h`, the box, then the edge's.
+
+### The torn edge
+
+**No straight side of a hole, seen from the hole, is longer than 2 Blocks,** on any of its four sides (the Art Director: longer shows the grid).
+
+The hole is built **column by column**, each column one unbroken run of cells without back wall. There is no wall left inside. For a column, `top` is how many cells of the box stay walled above it, `bottom` how many below. So it opens rows `y + bottom` to `y + h - 1 - top`.
+
+1. **The two end columns.** Draw range(0, 1) for the left one, then for the right one, whatever `h` is.
+   - `h` 3 or 4: `top` 1, `bottom` 1 (the draw is not used).
+   - `h` 5: draw 0 gives `top` 2, `bottom` 1; draw 1 gives `top` 1, `bottom` 2.
+2. **`top` of the other columns,** from the second to the one before last. For each draw range(0, 1), **always, used or not,** and then:
+   - if the two columns to its left have the same `top`, take the other number (1 minus theirs);
+   - else, in the last but one column only, if the draw equals the right end column's `top` and the left neighbour has that too, take 1 minus the draw;
+   - else take the draw.
+3. **`bottom` of the other columns:** the same, with `bottom`.
+
+So no three columns in a row have the same `top` or the same `bottom`, which keeps level sides at 2. An end column is 1 or 2 cells high, which keeps the upright ends at 2. Neighbouring columns always share a row, so the hole is one piece; its 4 corners are always walled; and it is exactly `w` wide and `h` high.
+
+**Tried** with a small script, **every possible draw for all 15 sizes, 261,888 holes:** the longest straight side was 2 in every size, none was in two pieces, none had a corner open or was smaller than its box.
+
+| Box | 5 × 3 | 9 × 3 | 5 × 4 | 9 × 4 | 5 × 5 | 9 × 5 |
+|---|---|---|---|---|---|---|
+| Different shapes | 16 | 729 | 16 | 729 | 98 | 4,580 |
+| Cells without wall | 7 to 9 | 15 to 19 | 12 to 14 | 24 to 28 | 15 to 17 | 29 to 35 |
+
+So 5 × 3 stays the smallest size.
 
 I tried the placing 20,000 times on made-up chambers, with ledges laid roughly as the maker lays them: about 1 in 11 had to shrink, none was left without a hole. **The maker itself has not run it.**
 
@@ -489,7 +515,7 @@ I tried the placing 20,000 times on made-up chambers, with ledges laid roughly a
 
 | No. | On | Question (yes passes) |
 |---|---|---|
-| C61 | full | In each large chamber: are all inside cells without back wall within one box of 9 × 5 or less, that box clear of the sides, floor, ceiling, ledges and hook as in step 34, its 4 corners walled and its inner cells open? And has a chamber without a hole truly no room for 5 × 3? |
+| C61 | full | In each large chamber with a hole: is the smallest box round its inside cells without back wall 5 to 9 wide and 3 to 5 high, clear of the sides, floor, ceiling, ledges and hook as in step 34? Is each of its columns one unbroken run, are the cells one piece with the box's 4 corners walled, and is **no straight side longer than 2 Blocks** (for each of the four directions: no 3 open cells in a line that all have wall on that same side)? And has a chamber without a hole truly no room for 5 × 3? |
 
 The number that `TheSameSeedGivesTheSameWorldForEver` expects changes, because walls are bytes of the World. No World drawn in section 5 has a large chamber.
 
