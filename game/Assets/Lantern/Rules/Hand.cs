@@ -66,6 +66,7 @@ namespace Lantern.Rules
         public const double Remember = 0.15;
         /// <summary>How long the candle is held after its first flame before a second is ready.</summary>
         public const double StickHold = 0.40;
+        /// <summary>How long attack is held after the press for the baton's order.</summary>
         public const double OrderHold = 0.30;
         /// <summary>The rest after a start that was broken off.</summary>
         public const double BrokenRest = 0.20;
@@ -104,6 +105,9 @@ namespace Lantern.Rules
         private bool pulling, waits;
         private double callAt = double.PositiveInfinity;
 
+        // The baton: when the finger will have stayed long enough for the order.
+        private double orderAt = double.PositiveInfinity;
+
         // The beat: the swings on it so far, the end of the last swing's rest, and the first press since it began.
         private int count;
         private double beatEnd = double.NegativeInfinity;
@@ -141,7 +145,7 @@ namespace Lantern.Rules
         {
             Run(at);
             held = sticky = false;
-            glowAt = callAt = double.PositiveInfinity;
+            glowAt = callAt = orderAt = double.PositiveInfinity;
             if (winding)
             {
                 if (clicks > 0)
@@ -163,11 +167,12 @@ namespace Lantern.Rules
             return Heard();
         }
 
-        /// <summary>A dash breaks a start off. During hit and rest it changes nothing.</summary>
+        /// <summary>A dash breaks a start off. During hit and rest it changes nothing but that no order follows.</summary>
         public IReadOnlyList<HandEvent> Dash(double at)
         {
             Run(at);
             BreakOff();
+            orderAt = double.PositiveInfinity;
             return Heard();
         }
 
@@ -246,6 +251,11 @@ namespace Lantern.Rules
                         waits = true;
                     }
                 }
+                else if (orderAt <= now + Same)
+                {
+                    Say(HandEventKind.Order, orderAt);
+                    orderAt = double.PositiveInfinity;
+                }
                 else if (busy && over && readyAt <= now + Same)
                 {
                     busy = false;
@@ -253,7 +263,7 @@ namespace Lantern.Rules
                     // A remembered press, or a held button: holding repeats a swing and winds a bow. The candle's
                     // holding is its trick.
                     if (remembered || held && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Once
-                        && weapon.Style != HandStyle.Lamp)
+                        && weapon.Style != HandStyle.Lamp && weapon.Style != HandStyle.Baton)
                         Begin(readyAt);
                 }
                 else if (!busy && callAt <= now + Same)
@@ -302,7 +312,7 @@ namespace Lantern.Rules
         private void PutOut()
         {
             sticky = glowing = false;
-            glowAt = callAt = double.PositiveInfinity;
+            glowAt = callAt = orderAt = double.PositiveInfinity;
         }
 
         private void Begin(double at)
@@ -332,6 +342,8 @@ namespace Lantern.Rules
             struck = over = remembered = false;
             judged = null;
             sticky = held;
+            if (weapon.Style == HandStyle.Baton && held)
+                orderAt = at + OrderHold;
             glowing = false;
             glowAt = double.PositiveInfinity;
             if (weapon.Style == HandStyle.Wound)

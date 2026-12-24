@@ -27,6 +27,7 @@ namespace Lantern.Rules
     {
         public readonly HitRefusal Refusal;
         public readonly int Damage, Light;
+        /// <summary>This hit was the third knock: the target is open now.</summary>
         public readonly bool Opens;
 
         public HitAnswer(HitRefusal refusal, int damage = 0, int light = 0, bool opens = false)
@@ -123,7 +124,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A player's PC says that a use hit. enemy is a number of the caller's choice, the same for a boss and its Boss
-        /// Part; target is where the Host has it.
+        /// Part; target is where the Host has it. boss: whether it is one, for how long a Doorknocker opens it.
         /// </summary>
         public HitAnswer Hit(int player, int use, int enemy, Body target, double now, bool boss = false)
         {
@@ -153,7 +154,10 @@ namespace Lantern.Rules
 
             int light = made.Struck.Count == 0 ? 1 : 0;
             made.Struck.Add(enemy);
-            return new HitAnswer(HitRefusal.None, power.Damage, light);
+            // Raised first: the knock that opens is not raised itself.
+            int damage = Doors.Raised(enemy, power.Damage, now);
+            bool opens = made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
+            return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
 
         /// <summary>The candle's stuck flames. Only Stick puts one there.</summary>
@@ -188,6 +192,7 @@ namespace Lantern.Rules
             attackers.Remove(player);
             ForgetStones(player);
             Lamps.Remove(player);
+            Boxes.Remove(player);
         }
 
         private Made Find(int player, int use) =>

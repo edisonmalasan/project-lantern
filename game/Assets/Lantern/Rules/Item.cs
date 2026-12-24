@@ -157,7 +157,12 @@ namespace Lantern.Rules
             // The Mobs' special things, all worn.
             new Item(ItemKind.FeltSoles, "Felt Soles", ItemGroup.Other, 1, Some),
             new Item(ItemKind.SecondKnot, "Second Knot", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some)
+            new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some),
+            // 58 to 60 are the Mobs' (PorchLight, ButtonMice, LamplighterCage), which come with their rules.
+            null,
+            null,
+            null,
+            new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -169,7 +174,7 @@ namespace Lantern.Rules
         public Rarity Rarity => Kind switch
         {
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
-                or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse => Rarity.Ticking,
+                or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker => Rarity.Ticking,
             _ => Rarity.Quiet
         };
 

@@ -96,8 +96,12 @@ namespace Lantern.Rules
         public static readonly Weapon StreetLamp = new Weapon(ItemKind.StreetLamp, HandStyle.Lamp, 0.24, 0.14, 0.46,
             new Power(35, 2.8f), new Power(52, 2.8f));
 
-        public static readonly Weapon GrumpyBox = new Weapon(ItemKind.GrumpyBox, HandStyle.Baton, 0, 0.10, 0.23, new Power(1, 1f));
-        public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0, 1, 1, new Power(1, 1f));
+        /// <summary>The numbers of its baton. The box's own are GrumpyBox's.</summary>
+        public static readonly Weapon GrumpyBox = new Weapon(ItemKind.GrumpyBox, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(10, 1.4f));
+
+        public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0.04, 0.08, 0.12,
+            new Power(9, 1.2f));
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
@@ -108,6 +112,8 @@ namespace Lantern.Rules
             ItemKind.NineSkips => NineSkips,
             ItemKind.LowNote => LowNote,
             ItemKind.StreetLamp => StreetLamp,
+            ItemKind.GrumpyBox => GrumpyBox,
+            ItemKind.Doorknocker => Doorknocker,
             _ => null
         };
 
