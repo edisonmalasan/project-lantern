@@ -96,6 +96,53 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AHopHurtsToo()
+        {
+            Pc reed = Joined(1);
+            int mob = Dummy(162);
+            Play(1);
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Hops, now, 160, Ground));
+            Play(0.3);
+            reed.Guest.BeHit(HurtBy.Mob(mob, reed.Guest.Mobs[mob]), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(100 - TrundlerHit, Life(1).Health);
+        }
+
+        [Test]
+        public void AHeavyHitTakesMore()
+        {
+            Mob diver = Mob.Of(MobKind.SiltDiver);
+            Assert.Greater(diver.HeavyHit, diver.Hit);
+            Pc reed = Joined(1);
+            int mob = Mobs.Add(new MobState(diver.Kind, 162, Ground + 0.6f, true));
+            Play(1);
+            Strike(reed, mob);
+            reed.Guest.BeHit(HurtBy.Mob(mob, reed.Guest.Mobs[mob], isHeavy: true), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(100 - diver.HeavyHit, Life(1).Health);
+        }
+
+        [Test]
+        public void WhatComesTooFastNeitherHurtsNorHeals([Values] bool heals)
+        {
+            Pc reed = Joined(1);
+            int mob = Dummy(162);
+            Play(1);
+            host.Hurt(1, 20);
+            Play(1.5);
+            HurtBy strike = Strike(reed, mob);
+            // Far more than anybody is hit.
+            for (int i = 0; i < 400; i++)
+                reed.Guest.BeHit(HurtBy.Host, now, reed.Body);
+            if (heals)
+                reed.Guest.Heal(reed.Body);
+            else
+                reed.Guest.BeHit(strike, now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual((80, false), (Life(1).Health, Life(1).HealsAt.HasValue));
+        }
+
+        [Test]
         public void AStrikeWhileNothingHurtsThemIsToldAsNoHurt()
         {
             Pc reed = Joined(1);

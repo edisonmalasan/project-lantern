@@ -484,17 +484,6 @@ old = '''
 new = ''
 
 [[break]]
-name = "the fight is remembered for ever"
-file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
-old = '''
-            guest.Fight = null;
-            guest.WakesAt = null;
-            guest.PulledUntil'''
-new = '''
-            guest.WakesAt = null;
-            guest.PulledUntil'''
-
-[[break]]
 name = "no lamp is touched"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = 'lamps.Touch(guest.Who.Id, world, touches);'

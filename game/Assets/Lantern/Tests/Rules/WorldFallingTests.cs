@@ -95,6 +95,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatIsNoLampBesideOneIsNotTouched()
+        {
+            LampAt(170);
+            objects.Put(new WorldObject(ObjectKind.Chair, new Spot(171, Ground)));
+            Pc reed = Joined(1);
+            WalkTo(reed, 171f);
+            CollectionAssert.AreEqual(new[] { new Spot(170, Ground) }, harbour.Lamps.Of(reed.Character.Id));
+        }
+
+        [Test]
+        public void JumpCountsATenthOfASecondEarly()
+        {
+            Pc reed = JoinedHere(1, 160.5f, With());
+            host.Hurt(1, 100);
+            Play(0.86);
+            reed.Guest.ToLamp(reed.Body);
+            Assert.AreEqual(LifeState.Waits, Life(1).State);
+            Play(0.08);
+            reed.Guest.ToLamp(reed.Body);
+            Assert.AreEqual(LifeState.Stands, Life(1).State);
+        }
+
+        [Test]
         public void ALampIsTouchedWithTheHeadToo()
         {
             truth[new Spot(165, Ground)] = new Block(BlockKind.Stone);
@@ -274,6 +297,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (1, 2) }, back);
             CollectionAssert.AreEqual(new[] { (1, MovedWhy.GotUp) }, moves);
             Assert.IsTrue(friend.Guest.Held.IsNothing);
+            Assert.IsFalse(friend.ToHost.Sent.Concat(third.ToHost.Sent).Any(message => message[0] == 39), "only their own PC answers");
             Assert.IsFalse(host.Hurt(1, 5), "nothing hurts them at once");
             foreach (Pc pc in pcs)
                 AssertTheSameLives(pc);
@@ -552,6 +576,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AGhostKeepsNoLidDown()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox)), friend = Joined(2, 164.5f);
+            PutBox(reed, new Spot(162, Ground));
+            Dummy(164);
+            var up = new List<bool>();
+            reed.Guest.BoxPunches += (owner, isUp, side) => up.Add(isUp);
+            host.See(2, new Body(162.5f, Ground + 1.4f, 0.8f, 0.8f));
+            Fight(4);
+            CollectionAssert.Contains(up, true, "somebody stands on it");
+            host.Hurt(2, 100);
+            Assert.AreEqual(LifeState.Ghost, Life(2).State);
+            Fight(0.3);
+            up.Clear();
+            Fight(3.5);
+            Assert.AreEqual(LifeState.Ghost, Life(2).State);
+            CollectionAssert.Contains(up, false);
+            CollectionAssert.DoesNotContain(up, true);
+        }
+
+        [Test]
         public void AGhostIsInNobodysWay()
         {
             Pc reed = Joined(1), friend = Joined(2, 163.5f, With(new Stack(ItemKind.Brick, 5)));
@@ -600,7 +645,9 @@ namespace Lantern.Tests.Rules
             PutBox(reed, new Spot(162, Ground));
             Plant(reed, new Spot(158, Ground));
             var again = new List<int>();
+            int times = 0;
             third.Guest.StartsAgain += again.AddRange;
+            third.Guest.StartsAgain += players => times++;
             AFightAllAround();
             bool sulks = false;
             reed.Guest.BoxPunches += (owner, up, side) => sulks = true;
@@ -640,7 +687,7 @@ namespace Lantern.Tests.Rules
             AssertAt(166.5f, reed.Body);
             host.StartAgain(new[] { 1 });
             Play(0.3);
-            Assert.AreEqual(2, again.Count, "nobody has fallen");
+            Assert.AreEqual((2, 1), (again.Count, times), "nobody has fallen");
         }
 
         // ---- Light along the thread
@@ -664,8 +711,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(moves > 0, friend.Guest.Lives[1].PassesAt.HasValue);
             Assert.AreEqual((has, friendHas), (Life(1).Light, Life(2).Light));
             double? arrives = Life(1).PassesAt;
+            int told = reed.ToGuest.Sent.Count(message => message[0] == 104);
             reed.Guest.PassLight(reed.Body);
             Play(0.2);
+            Assert.AreEqual(told + 1, reed.ToGuest.Sent.Count(message => message[0] == 104), "they hear how it truly is");
             Assert.AreEqual(arrives, Life(1).PassesAt, "it goes on as it began");
             Play(0.8);
             Assert.AreEqual((has - moves, friendHas + moves), (Life(1).Light, Life(2).Light));

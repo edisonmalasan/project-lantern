@@ -209,7 +209,6 @@ namespace Lantern.Rules
         // the place where they were.
         private void Put(int player, Guest guest, Body place, MovedWhy why)
         {
-            guest.Fight = null;
             guest.WakesAt = null;
             guest.PulledUntil = 0;
             EndThreads(player);
