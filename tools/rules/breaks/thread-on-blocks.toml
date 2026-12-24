@@ -1,0 +1,350 @@
+# The thread on Blocks, and the cast through cells that it and the shots use (#40). Left out on purpose, because no
+# answer changes with it: looking only at the cells near by; the facing of a side where the clear view refuses it
+# too; which of two exactly equal holds comes first.
+# How this works: tools/break_rules.py
+
+# The way through the cells
+
+[[break]]
+name = "a circle of no width is a hair wide"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'double reach = Math.Max(radius, Hair);'
+new = 'double reach = radius;'
+
+[[break]]
+name = "outside the World meets at once"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'if (!(ax >= 0 && ax <= world.Width && ay >= 0 && ay <= world.Height'
+new = 'if (!(ax >= -1000000 && ax <= 1000000 && ay >= -1000000 && ay <= 1000000'
+
+[[break]]
+name = "a Platform stops only when asked"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'block.Shape == BlockShape.Platform && !platformsStop'
+new = 'block.Shape == BlockShape.Platform && platformsStop'
+
+[[break]]
+name = "a Block switched off lets through"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'if (!block.CarriesFeet ||'
+new = 'if (block.Kind == BlockKind.None ||'
+
+[[break]]
+name = "the nearest cell is met, not the last looked at"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = '&& along < best)'
+new = ')'
+
+[[break]]
+name = "who is near enough before moving has met it"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'if (inside || nearest <= radius)'
+new = 'if (inside)'
+
+[[break]]
+name = "a corner is met too"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'if (under < 0)'
+new = 'if (under < double.MaxValue)'
+
+[[break]]
+name = "a corner names the side that faces the way"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'double towards = (dx * ey - dy * ex)'
+new = 'double towards = (dy * ex - dx * ey)'
+
+[[break]]
+name = "a half Block is half"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'BlockShape.Half => Half,'
+new = 'BlockShape.Half => Full,'
+
+[[break]]
+name = "a slope that rises right is that one"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'BlockShape.RisesRight => RisesRight,'
+new = 'BlockShape.RisesRight => RisesLeft,'
+
+[[break]]
+name = "a slope that rises left is that one"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'BlockShape.RisesLeft => RisesLeft,'
+new = 'BlockShape.RisesLeft => Full,'
+
+[[break]]
+name = "a ceiling that rises right is that one"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'BlockShape.CeilingRisesRight => CeilingRisesRight,'
+new = 'BlockShape.CeilingRisesRight => CeilingRisesLeft,'
+
+[[break]]
+name = "a ceiling that rises left is that one"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'BlockShape.CeilingRisesLeft => CeilingRisesLeft,'
+new = 'BlockShape.CeilingRisesLeft => Full,'
+
+[[break]]
+name = "a Platform is a board at the top of its Spot"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'new CellShape(new Side(CellSide.Bottom, 0, 1, 1, 1), new Side(CellSide.Top, 1, 1, 0, 1))'
+new = 'Box(1)'
+
+# Which Block
+
+[[break]]
+name = "only what holds a thread is taken"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '''                    if (!block.HoldsThread)
+                        continue;'''
+new = '''                    if (block.Kind == BlockKind.None)
+                        continue;'''
+
+[[break]]
+name = "the thread reaches 6"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '&& distance <= reach &&'
+new = '&& distance <= reach + 1 &&'
+
+[[break]]
+name = "only within the help of the aim"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '&& degrees <= look.Widest'
+new = '&& degrees <= look.Widest + 30'
+
+[[break]]
+name = "nearness counts in the score"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'float score = face.Degrees / look.Widest + tuning.NearnessWeight * face.Distance / tuning.Reach;'
+new = 'float score = face.Degrees / look.Widest;'
+
+[[break]]
+name = "the aim counts in the score"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'float score = face.Degrees / look.Widest + tuning.NearnessWeight * face.Distance / tuning.Reach;'
+new = 'float score = tuning.NearnessWeight * face.Distance / tuning.Reach;'
+
+[[break]]
+name = "what is chosen sticks"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'isHeld ? score - tuning.Stickiness : score'
+new = 'score'
+
+[[break]]
+name = "only what is in clear view is taken"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (!IsInView(world, x, y, face.Hold))'
+new = 'if (score < 0)'
+
+[[break]]
+name = "a Platform hides nothing"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '''CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: false);'''
+new = '''CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: true);'''
+
+[[break]]
+name = "a side met from behind is not seen"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '&& met.Side == hold.Side'
+new = ''
+
+[[break]]
+name = "another cell met on the way hides"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'met.Spot == hold.Spot &&'
+new = ''
+
+[[break]]
+name = "without the mouse, flat or downwards means forwards and up"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (Rough && !(aimY > 0))'
+new = 'if (Rough && aimX == 0 && aimY == 0)'
+
+[[break]]
+name = "standing still, the facing counts"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'facing < 0 ? -1 : 1;'
+new = '1;'
+
+[[break]]
+name = "steering left goes left"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'aimX < 0 ? -1 : facing'
+new = 'facing'
+
+[[break]]
+name = "without the mouse the help is wider"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'Widest = Rough ? tuning.LooseDegrees : tuning.HelpDegrees;'
+new = 'Widest = tuning.HelpDegrees;'
+
+[[break]]
+name = "a mouse with no direction is no mouse"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'Rough = !pointed || aimX == 0 && aimY == 0;'
+new = 'Rough = !pointed;'
+
+[[break]]
+name = "without the mouse the end is a Block above the middle"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'hold.Y >= look.Y + RoughlyAbove && side.ToX >= side.X'
+new = 'side.ToX >= side.X'
+
+[[break]]
+name = "without the mouse no side that faces up"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'hold.Y >= look.Y + RoughlyAbove && side.ToX >= side.X'
+new = 'hold.Y >= look.Y + RoughlyAbove'
+
+[[break]]
+name = "beyond the edge of the World there is nothing to hang from"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (!world.Contains(spot) || !world[spot].HoldsThread)'
+new = 'if (!world[spot].HoldsThread)'
+
+[[break]]
+name = "a tied thread lets go of what no longer holds"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (!world.Contains(spot) || !world[spot].HoldsThread)'
+new = 'if (!world.Contains(spot) || world[spot].Kind == BlockKind.None)'
+
+[[break]]
+name = "a hook wins unless the Block is clearly better"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'hook - tuning.HookMargin - ('
+new = 'hook - ('
+
+[[break]]
+name = "a chosen hook sticks"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '(hookIsChosen ? tuning.Stickiness : 0)'
+new = '0'
+
+[[break]]
+name = "a chosen Block sticks against a hook"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '(blockIsChosen ? tuning.Stickiness : 0)'
+new = '0'
+
+[[break]]
+name = "the reason is first that of what the aim runs into"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (ahead is CellHit met && world.Contains(met.Spot))'
+new = 'if (ahead is CellHit met && met.Along < 0)'
+
+[[break]]
+name = "what the aim meets out of reach is too far"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'distance > tuning.Reach ? ThreadRefusal.TooFar : ThreadRefusal.Covered;'
+new = 'ThreadRefusal.Covered;'
+
+[[break]]
+name = "what a rough aim never takes is no reason"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (MayTake(look, face.Hold, side))'
+new = 'if (side.Name == met.Side)'
+
+[[break]]
+name = "a reason is looked for twice as far as the reach"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'float far = 2 * tuning.Reach;'
+new = 'float far = tuning.Reach;'
+
+[[break]]
+name = "what is switched off or a Platform is no reason"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (!block.CarriesFeet || block.Shape == BlockShape.Platform)'
+new = 'if (block.Kind == BlockKind.None)'
+
+[[break]]
+name = "the reason is that of the Block nearest to the aim"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'face.Degrees > best.Degrees'
+new = 'face.Degrees < best.Degrees'
+
+[[break]]
+name = "loose ground is called loose"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'Ground.Loose ? ThreadRefusal.Loose : ThreadRefusal.DoesNotHold;'
+new = 'Ground.Loose ? ThreadRefusal.DoesNotHold : ThreadRefusal.DoesNotHold;'
+
+[[break]]
+name = "an aim that is no number takes nothing and refuses nothing"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (!float.IsFinite(look.AlongX + look.AlongY))'
+new = 'if (look.Widest < 0)'
+
+[[break]]
+name = "the choice leaves nothing for the collector"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'Area near = Around(world, x, y, tuning.Reach);'
+new = 'Area near = Around(world, x, y, tuning.Reach); GC.KeepAlive(new object());'
+
+[[break]]
+name = "asking about a hook needs the numbers"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '''            if (tuning == null)
+                throw new ArgumentNullException(nameof(tuning));
+            return hook'''
+new = 'return hook'
+
+[[break]]
+name = "a graze counts on the left of the way that goes right"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'ax - step * reach - (step > 0 ? 1 : 0)'
+new = 'ax - step * reach'
+
+[[break]]
+name = "a graze counts where a way to the left ends"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'toX + step * reach - (step < 0 ? 1 : 0)'
+new = 'toX + step * reach'
+
+[[break]]
+name = "a circle has a real radius"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'radius >= 0 && radius <= float.MaxValue'
+new = 'radius >= 0'
+
+# The Host
+
+[[break]]
+name = "a request is answered once"
+file = "game/Assets/Lantern/Rules/ThreadHost.cs"
+old = 'request.Number <= last'
+new = 'request.Number < last'
+
+[[break]]
+name = "who left is counted from the start again"
+file = "game/Assets/Lantern/Rules/ThreadHost.cs"
+old = 'answered.Remove(player)'
+new = 'answered.ContainsKey(player)'
+
+[[break]]
+name = "a late Guest has 3 Blocks of room"
+file = "game/Assets/Lantern/Rules/ThreadHost.cs"
+old = 'Behind = 3f;'
+new = 'Behind = 2f;'
+
+[[break]]
+name = "no more than 3 Blocks of room"
+file = "game/Assets/Lantern/Rules/ThreadHost.cs"
+old = 'Behind = 3f;'
+new = 'Behind = 30f;'
+
+[[break]]
+name = "the Host holds to the reach"
+file = "game/Assets/Lantern/Rules/ThreadHost.cs"
+old = '(tuning.Reach + Hair) * (tuning.Reach + Hair)'
+new = '(tuning.Reach + 1) * (tuning.Reach + 1)'
+
+[[break]]
+name = "the Host asks for clear view"
+file = "game/Assets/Lantern/Rules/ThreadHost.cs"
+old = 'ThreadAim.IsInView(world, request.FromX, request.FromY, hold) ?'
+new = 'request.Number > 0 ?'
+
+[[break]]
+name = "the Host says why it does not hold"
+file = "game/Assets/Lantern/Rules/ThreadHost.cs"
+old = 'return ThreadAim.Why(block);'
+new = 'return ThreadRefusal.DoesNotHold;'
