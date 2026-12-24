@@ -60,7 +60,8 @@ namespace Lantern.Rules
             IsWhole = expected == null || expected == Id;
         }
 
-        public static byte[] Write(Saved it, long number, DateTime now)
+        /// <summary>The whole file. body is what BodyOf gave for the moment that is saved.</summary>
+        public static byte[] Write(Saved it, byte[] body, long number, DateTime now)
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes, Encoding.UTF8);
@@ -70,18 +71,46 @@ namespace Lantern.Rules
             writer.Write(it.Id.ToByteArray());
             writer.Write(number);
             writer.Write(now.Ticks);
+            writer.Write(body);
+            writer.Write(CheckNumber(bytes.GetBuffer(), (int)bytes.Length));
+            return bytes.ToArray();
+        }
+
+        /// <summary>What comes after the first 38 bytes, as it is now.</summary>
+        public static byte[] BodyOf(Saved it)
+        {
+            if (it is SavedWorld world)
+            {
+                world.Packed.Renew();
+                return BodyOf(StartOf(world), world.Packed);
+            }
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
+            writer.Write(StartOf(it));
+            WritePart(writer, ((SavedCharacter)it).Bag.Pack());
+            return bytes.ToArray();
+        }
+
+        /// <summary>The same for a World whose Chunks are packed already. On any thread.</summary>
+        public static byte[] BodyOf(byte[] start, PackedWorld packed)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
+            writer.Write(start);
+            writer.Write((ushort)packed.World.Width);
+            writer.Write((ushort)packed.World.Height);
+            foreach (byte[] chunk in packed.Chunks)
+                WritePart(writer, chunk);
+            return bytes.ToArray();
+        }
+
+        /// <summary>Its name and the time played, as they are now.</summary>
+        public static byte[] StartOf(Saved it)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
             writer.Write(it.Name);
             writer.Write(it.SecondsPlayed);
-            if (it is SavedWorld { World: var world })
-            {
-                writer.Write((ushort)world.Width);
-                writer.Write((ushort)world.Height);
-                foreach (Chunk chunk in world.Chunks)
-                    WritePart(writer, world.Pack(chunk));
-            }
-            else
-                WritePart(writer, ((SavedCharacter)it).Bag.Pack());
-            writer.Write(CheckNumber(bytes.GetBuffer(), (int)bytes.Length));
             return bytes.ToArray();
         }
 
@@ -124,10 +153,15 @@ namespace Lantern.Rules
             }
 
             var world = new World(reader.ReadUInt16(), reader.ReadUInt16());
-            foreach (Chunk chunk in world.Chunks)
-                if (world.Unpack(ReadPart(reader)) != chunk)
-                    throw new InvalidDataException($"{chunk} is not where it should be.");
-            return new SavedWorld(Id, name, world, seconds);
+            var saved = new SavedWorld(Id, name, world, seconds);
+            for (int i = 0; i < world.ChunkCount; i++)
+            {
+                byte[] part = ReadPart(reader);
+                if (world.Unpack(part) != world.ChunkAt(i))
+                    throw new InvalidDataException($"{world.ChunkAt(i)} is not where it should be.");
+                saved.Packed.Remember(i, world.VersionAt(i), part);
+            }
+            return saved;
         }
 
         private static void WritePart(BinaryWriter writer, byte[] part)

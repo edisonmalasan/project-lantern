@@ -98,10 +98,28 @@ namespace Lantern.Rules
         {
             if (it == null)
                 throw new ArgumentNullException(nameof(it));
+            RefuseLocalTime(now);
+            RefuseVisitor(it);
+            if (it.IsBeingSaved)
+                throw new InvalidOperationException("A Saver is at work on it: ask that one.");
+            WriteDown(it, SaveFile.BodyOf(it), now);
+        }
+
+        internal static void RefuseLocalTime(DateTime now)
+        {
             if (now.Kind != DateTimeKind.Utc)
                 throw new ArgumentException("Files keep universal time: use DateTime.UtcNow.", nameof(now));
+        }
+
+        internal static void RefuseVisitor(Saved it)
+        {
             if (it is SavedCharacter { IsVisitor: true })
                 throw new SaveRefusedException(SaveRefusal.Visitor, "A Guest's character is saved on their own PC.");
+        }
+
+        /// <summary>Writes the moment that body holds. It does not look at the World or the bag, so any thread may call it.</summary>
+        internal void WriteDown(Saved it, byte[] body, DateTime now)
+        {
             SavedKind kind = SaveFile.KindOf(it);
             string name = NameOf(it.Id, kind);
 
@@ -120,7 +138,7 @@ namespace Lantern.Rules
                 KeepStart(name, found, found[best]);
             it.StartKept = true;
 
-            byte[] bytes = SaveFile.Write(it, ++it.Number, now);
+            byte[] bytes = SaveFile.Write(it, body, ++it.Number, now);
             disk.Write(name + New, bytes);
             if (!Same(bytes, disk.Read(name + New)))
                 throw new IOException("The disk did not keep what was written.");

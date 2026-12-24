@@ -16,8 +16,10 @@ namespace Lantern.Rules
         private const int Spots = Chunk.Size * Chunk.Size;
         private const int CheckBytes = 4;
 
-        public static byte[] Write(World world, Chunk chunk)
+        /// <summary>Of the World it needs only the size, so it may work on any thread.</summary>
+        public static byte[] Write(World world, int index, Block[] blocks)
         {
+            Chunk chunk = world.ChunkAt(index);
             using var packed = new MemoryStream();
             using (var writer = new BinaryWriter(packed, Encoding.UTF8, leaveOpen: true))
             {
@@ -32,7 +34,7 @@ namespace Lantern.Rules
             var plain = new byte[Spots * 6];
             for (int i = 0; i < Spots; i++)
             {
-                Block block = world[SpotAt(chunk, i)];
+                Block block = blocks[i];
                 plain[i] = (byte)block.Kind;
                 plain[i + Spots] = (byte)((ushort)block.Kind >> 8);
                 plain[i + Spots * 2] = (byte)block.Wall;
