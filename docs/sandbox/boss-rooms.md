@@ -89,7 +89,9 @@ Stage 1, before the Reel. **Fits, with two hooks on the beam** (the beam had no 
 .........cc......cc.........
 ```
 
-### The Big Drip
+### Great-Uncle Gulp
+
+**His first place is the village green now** ([his fight](boss-fights.md#1-his-place)). This hall is only for a Candle Works, should one come.
 
 **Inside:** 40 × 16 · **Hang:** yes, in 1.0 s
 
@@ -597,11 +599,12 @@ Works hall. **Fits if the eight mouths stand in one row on the floor,** 3 wide w
 
 **Inside:** 50 × 18 · **Hang:** yes, in 1.2 s
 
-The Dark Square. **Fits:** five lamps 10 apart, each with a hook at its head, and roof ledges. **Added: three low crates** to stand behind.
+The dark wood behind the Long Meadow ([the fight](boss-fights-meadow.md)). **Fits:** five lamps 10 apart, each with a hook at its head, and two boughs as ledges. **Added: three low stumps** to stand on and behind.
 
-- **Big Breath and Reach:** hang from a lamp you hold.
-- **Big Breath alone:** behind something solid. Lamp posts may be enough in Normal; in Hard "you have no lamp to hide behind", so the crates are there.
-- **Cone, Reach** (1 high), **borrowed Stamp:** step out, jump.
+- **Wingbeat and Claw:** hang from a lamp you hold.
+- **Wingbeat alone:** hold a lamp, or stand behind a stump. A wall of 2 Blocks shelters a lamp; there are 9 free columns between two of them to build in.
+- **Glide:** 2 to 5 above the ground, below the lamp heads. The boughs are above it.
+- **Hood, Claw** (1 high), **borrowed Gust:** step into the light, jump the stumps.
 
 | Thing | Columns | Rows |
 |---|---|---|
@@ -894,7 +897,7 @@ The same Great Clock, in its seed. **Fits:** Old Hush falls 6 wide, Neverback ru
 | Stop Press | The pair needs a pillar on the high side, and only players build pillars | The pair comes only when one stands there |
 | Wrong Number | "Two have no cord, never side by side" does not keep one within 18 | One without a cord in each half of the row |
 | Late Bloomer | After 1 s the new wood is 6 long: players further from the bud cannot get under it in time | The pair's answer is "under the new wood or a roof" |
-| The Big Drip | On Drip Night's open ground there is no hook for "hang, between two wicks" | There, the pair's answer is a jump, or it does not come |
+| Great-Uncle Gulp | On Drip Night's open ground there is no hook for "hang, between two wicks" | There, the pair's answer is a jump, or it does not come |
 | Brass Contrary | Behind the first post there is no shelter from one side | The side walls shelter like posts |
 | Neverback | A lap is now about 82 Blocks | Nothing, or set the number to 82 |
 

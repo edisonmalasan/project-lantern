@@ -44,7 +44,24 @@ The seed may mirror the whole line. **The start is in the Meadow,** not at colum
 | Our own, 250 or 268 each above Small | 220 (one) | 850 (three: 283 each) | 1,606 (six: 268 each) |
 | **Sum** | **2,000** | **3,500** | **5,000** |
 
-Medium has its three lands of our own and Large all six, each at least as wide as Small's one. Order for those: one or two between Big Green and the eastern Shore, then one between Library and evil, then between the evil and the Whitewood. **Never beside the Meadow:** nothing on the way to the ending may lie behind them except a Shore or the Library.
+Medium has its three lands of our own and Large all six, each at least as wide as Small's one. **Never beside the Meadow,** and nothing on the way to the ending behind them but a Shore or the Library: so they lie between a Shore and the Library, and between the Big Green and the other Shore.
+
+**The Large World, west to east** (the seed may mirror it and draws which own land lies where):
+
+| Columns | Land |
+|---|---|
+| 2–241 | Shore |
+| 242–1045 | three of our own (268 each) |
+| 1046–1285 | Locked Library |
+| 1286–1665 | evil |
+| 1666–2115 | Whitewood |
+| 2116–2915 | Long Meadow, start near 2516 |
+| 2916–3395 | Singing Dunes |
+| 3396–3995 | Big Green |
+| 3996–4797 | three of our own (267, 267, 268) |
+| 4798–4997 | Shore |
+
+The start lies near the middle of the World. From it to the evil is some 850 Blocks, to either sea about 2,300. Medium takes the same order, with two of its own on the west and one on the east.
 
 ### Depth
 
@@ -138,31 +155,9 @@ For the 800 × 240 World: columns 208 to 591, start 400, ground rows 186 to 196.
 
 No step between two columns is over 2, but at a bank, which has its ledge.
 
-### The stretches
+### The stretches and Gulp's pond
 
-The Meadow is cut into stretches of about a screen. **The places stand where the table says.** The seed draws the form of the ground in the stretches marked "drawn", the heights and the trees everywhere else, and no form lies twice side by side.
-
-| Columns | Stretch | What makes it its own | Seen from there |
-|---|---|---|---|
-| 208–235 | drawn: flat green or hill, turning into the next land | first trees of snow or sand | the other land |
-| 236–295 | The village green and Gulp's pond | below | the mill |
-| 296–343 | **the stall's plot** (311–340) and the way down at 298–301 | a wide bare field, a stile | the pond behind you |
-| 344–393 | drawn (344–359), then **the near way down** (360–385): a bank with the hole in it | a glowbud at the lip, a pot below | the start lamp |
-| 394–419 | Start | the lamp, two oaks, open sky | **the Belfry and the mill at once** |
-| 420–463 | **the crooked house** (440–459) on a lane | a fence, an overgrown garden | its one lit window |
-| 464–485 | drawn; at first try an oak grove | the first swings, a nest with a pot | the Belfry, large |
-| 486–525 | the Belfry | city stone breaking out of the grass around it | the way down |
-| 526–555 | **the mill hill,** up to row 196, the way down at 528–531 | the mill, its sails as moving hooks later | the whole Meadow |
-| 556–591 | **the dark wood** and the dead tree (step 3 wakes it), its ground drawn | trunks close together, little daylight | eyes, at night |
-
-**One stretch differs from the next** by four things, and each stretch must have at least three: its form, its tallest thing, one small animal or plant that is only there, and something to find (a pot, a chest, a burrow, a nest). So there is always the next thing to walk to.
-
-### Great-Uncle Gulp's pond
-
-- **Where:** columns 236 to 295, the village green, on the far side of the start from the Belfry: about 100 columns, ten seconds' walk, so a new player finds it in the first evening without stumbling into it in the first minute.
-- **The pond:** in the middle, a basin 16 wide and 3 deep with gentle sides; **the boss is the water** (14 wide, 9 high when it stands up), so no water rules are needed. Until then it is drawn as a picture in the basin, and you wade through it.
-- **The fight:** 60 columns of level ground, no tree in it, sky open. Three cottages at each end as walls to jump onto. Nothing of the maker's lies on the green that the fight could bury.
-- **Waking him:** three different things thrown in on one day ([his sheet](creatures-meadow.md#boss-great-uncle-gulp)).
+**Rewritten in [the ticket draft](ticket-meadow.md#the-layout):** the Belfry and the start stand still, five pieces change places, and there are 16 clearly different Meadows.
 
 ### Under the Meadow
 
@@ -181,7 +176,6 @@ Rows 177 to 185 are the Meadow's own: **burrows** 3 high that wind between three
 - The widths hold paper rooms. No land has been walked; 120 columns for the Library may feel like one building and no land.
 - No sheet gives sizes for most of the new bosses' rooms. I took 44 to 60 wide.
 - Moving the ground to 420 changes every row in [places-two](places-two.md), which the lands make me write anew in any case.
-- So much is fixed that only four stretches are drawn in the 800 World. Two seeds will look much alike there; a Small World's Meadow has room for more.
 
 ## For others
 

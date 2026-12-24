@@ -167,6 +167,7 @@ namespace Lantern.Rules
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
             TellAllThreads(guest);
+            TellAllBosses(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -193,6 +194,7 @@ namespace Lantern.Rules
                 return;
             EndThread(player, guest);
             EndThreadsOn(ThreadEnd.OnPlayer(player));
+            EndSnaresOn(player, SnareEnd.Over);
             int? thief = Thefts.ThiefOf(guest.Who.Id);
             visits.Leave(guest.Who.Id);
             EmptyHanded(thief);
@@ -223,7 +225,7 @@ namespace Lantern.Rules
                 TellCharacter(guest);
         }
 
-        /// <summary>Sends the Chunks whose turn it is, and what has changed of bags, loose Items and Mobs. Call it several times a second. now is the Host's clock in seconds.</summary>
+        /// <summary>Sends the Chunks whose turn it is, and what has changed of bags, loose Items, Mobs and bosses. Call it several times a second. now is the Host's clock in seconds.</summary>
         public void Tick(double now)
         {
             if (now > clock)
@@ -232,6 +234,7 @@ namespace Lantern.Rules
             TellLoose();
             EndThreadsOnWhatIsGone();
             TakeOldCoins();
+            TellBossesHealth();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
@@ -341,6 +344,7 @@ namespace Lantern.Rules
                 PackedRecord.WritePart(writer, character.Pack());
             }));
             TellAllThreads(guest);
+            TellAllBosses(guest);
             CameIn?.Invoke(player);
         }
 
@@ -535,6 +539,12 @@ namespace Lantern.Rules
                 }
                 case MessageKind.ShakeOff:
                     return ShakeOff;
+                case MessageKind.ChooseCard:
+                {
+                    // Throws for what this game does not know.
+                    ItemKind card = Item.Of((ItemKind)r.ReadUInt16()).Kind;
+                    return asked => ChooseCard(asked, card);
+                }
                 default:
                     throw new InvalidDataException("There is no such request.");
             }

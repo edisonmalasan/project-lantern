@@ -516,8 +516,8 @@ new = ')'
 [[break]]
 name = "the Doorknocker is Ticking"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = 'or ItemKind.SpareFuse or ItemKind.Doorknocker => Rarity.Ticking,'
-new = 'or ItemKind.SpareFuse => Rarity.Ticking,'
+old = 'or ItemKind.SpareFuse or ItemKind.Doorknocker'
+new = 'or ItemKind.SpareFuse'
 
 [[break]]
 name = "no tune from before it stood there"

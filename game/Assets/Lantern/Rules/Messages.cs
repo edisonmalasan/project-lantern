@@ -33,6 +33,7 @@ namespace Lantern.Rules
         LetGo = 20,
         Pull = 21,
         ShakeOff = 22,
+        ChooseCard = 23,
 
         // From the Host.
         Welcome = 64,
@@ -53,7 +54,13 @@ namespace Lantern.Rules
         Thread = 79,
         Pulled = 80,
         PullOver = 81,
-        // 82 to 88 and 23 are Old Hush's.
+        Boss = 82,
+        BossAttack = 83,
+        BossAttackOver = 84,
+        BossPartGone = 85,
+        Snared = 86,
+        SnareOver = 87,
+        BossLost = 88,
         Bee = 89,
         BeeOver = 90,
         Coin = 91,
@@ -89,7 +96,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 5;
+        public const ushort Version = 6;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -293,6 +300,61 @@ namespace Lantern.Rules
                 throw new InvalidDataException("That Mob cannot have swallowed that.");
             return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, ReadNumber(reader), ReadNumber(reader));
         }
+
+        public static void Write(BinaryWriter writer, BossState boss)
+        {
+            writer.Write((ushort)boss.Boss);
+            writer.Write((ushort)boss.Place.X);
+            writer.Write((ushort)boss.Place.Y);
+            writer.Write((ushort)boss.Place.Width);
+            writer.Write((ushort)boss.Place.Height);
+            writer.Write((byte)boss.Phase);
+            writer.Write(boss.Since);
+            writer.Write((byte)boss.Players);
+            writer.Write(boss.Health);
+            writer.Write(boss.PartHealth);
+        }
+
+        // What these are made of throws for what cannot be, which ReadAll knows.
+        public static BossState ReadBoss(BinaryReader reader) => new BossState(reader.ReadUInt16(),
+            new Area(reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16()),
+            (BossPhase)reader.ReadByte(), reader.ReadDouble(), reader.ReadByte(), reader.ReadInt32(), reader.ReadInt32());
+
+        public static void Write(BinaryWriter writer, BossAttack attack)
+        {
+            writer.Write(attack.Number);
+            writer.Write((byte)attack.Move);
+            writer.Write(attack.Target);
+            writer.Write(attack.Begins);
+            writer.Write(attack.FromX);
+            writer.Write((byte)attack.Details.Count);
+            foreach (float detail in attack.Details)
+                writer.Write(detail);
+        }
+
+        public static BossAttack ReadBossAttack(BinaryReader reader)
+        {
+            int number = reader.ReadInt32(), move = reader.ReadByte(), target = reader.ReadInt32();
+            double begins = reader.ReadDouble();
+            float fromX = reader.ReadSingle();
+            var details = new float[reader.ReadByte()];
+            for (int i = 0; i < details.Length; i++)
+                details[i] = reader.ReadSingle();
+            return new BossAttack(number, move, target, begins, fromX, details);
+        }
+
+        public static void Write(BinaryWriter writer, BossLoss loss)
+        {
+            writer.Write(loss.HitsLeft);
+            writer.Write(loss.HealthShareLeft);
+            writer.Write((byte)loss.Deed);
+            writer.Write(loss.Count);
+            writer.Write(loss.Helper);
+            writer.Write(loss.Helped);
+        }
+
+        public static BossLoss ReadBossLoss(BinaryReader reader) => new BossLoss(reader.ReadInt32(), reader.ReadSingle(),
+            reader.ReadByte(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
 
         public static Block ReadBlock(BinaryReader reader)
         {

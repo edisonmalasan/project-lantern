@@ -18,11 +18,11 @@ namespace Lantern.Tests.Rules
         [Test]
         public void HittingTheClapperBeginsItOnceForWhoStandsInHisPlace()
         {
-            Assert.AreEqual(HushPhase.Waiting, fight.Phase);
+            Assert.AreEqual(BossPhase.Waiting, fight.Phase);
 
             Assert.IsTrue(fight.Strike(new[] { At(1, Inside), At(2, Doorway), At(3, Outside), At(4, Inside, isDown: true) }));
 
-            Assert.AreEqual((HushPhase.Fighting, 2), (fight.Phase, fight.Players));
+            Assert.AreEqual((BossPhase.Fighting, 2), (fight.Phase, fight.Players));
             CollectionAssert.AreEqual(new[] { true, true, false, false }, Enumerable.Range(1, 4).Select(fight.IsIn));
             Assert.IsFalse(fight.Strike(new[] { At(1, Inside) }));
         }
@@ -31,7 +31,7 @@ namespace Lantern.Tests.Rules
         public void AHitFromOutsideWakesNobody()
         {
             Assert.IsFalse(fight.Strike(new[] { At(1, Outside) }));
-            Assert.AreEqual(HushPhase.Waiting, fight.Phase);
+            Assert.AreEqual(BossPhase.Waiting, fight.Phase);
         }
 
         // ---- Who fights
@@ -88,9 +88,9 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(HushNews.Leaving, fight.Look(10, new[] { At(1, Outside) }));
             Assert.AreEqual(HushNews.None, fight.Look(12.9, new[] { At(1, Outside) }));
-            Assert.AreEqual(HushPhase.Fighting, fight.Phase);
+            Assert.AreEqual(BossPhase.Fighting, fight.Phase);
             Assert.AreEqual(HushNews.Healed, fight.Look(13, new[] { At(1, Outside) }));
-            Assert.AreEqual(HushPhase.Waiting, fight.Phase);
+            Assert.AreEqual(BossPhase.Waiting, fight.Phase);
             Assert.IsTrue(fight.Strike(new[] { At(1, Inside) }));
         }
 
@@ -157,7 +157,7 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(HushNews.None, fight.Look(1, new[] { At(1, Inside, isDown: true), At(2, Inside), At(3, Outside) }));
             Assert.AreEqual(HushNews.Lost, fight.Look(2, new[] { At(1, Inside, isDown: true), At(2, Outside, isDown: true), At(3, Outside) }));
-            Assert.AreEqual(HushPhase.Lost, fight.Phase);
+            Assert.AreEqual(BossPhase.Lost, fight.Phase);
             CollectionAssert.AreEqual(new[] { true, true, false }, Enumerable.Range(1, 3).Select(fight.IsIn), "who wakes at his door");
         }
 
@@ -181,7 +181,7 @@ namespace Lantern.Tests.Rules
 
             Assert.IsTrue(fight.Strike(new[] { At(1, Inside) }));
 
-            Assert.AreEqual((HushPhase.Fighting, 1), (fight.Phase, fight.Players));
+            Assert.AreEqual((BossPhase.Fighting, 1), (fight.Phase, fight.Players));
             float way = HushPlace.Hall.Middle - Outside;
             Assert.Less(HushFight.AgainAfterLoss + way / 9 + 0.36f, 10);
         }
@@ -224,7 +224,7 @@ namespace Lantern.Tests.Rules
             fight.Look(1, new[] { At(1, Inside, isDown: true) });
 
             Assert.IsFalse(fight.Beat());
-            Assert.AreEqual(HushPhase.Lost, fight.Phase);
+            Assert.AreEqual(BossPhase.Lost, fight.Phase);
         }
 
         [Test]

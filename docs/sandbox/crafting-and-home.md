@@ -812,7 +812,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Vane feather | 5 | Windy Roofs | Storm Rooster, Toymaker cage, Spark and 2 more |
 | Brand iron | 6 | The Long Herd | Forge 6, A weapon or piece upgraded to stage 6, Five Minutes of Morning |
 | Hose rubber | 6 | Puddle Jack | Air Hose |
-| Snuff tin | 6 | Tall Goodnight | Night lamp |
+| Snuff tin | 3 | Tall Goodnight | Night lamp |
 | Storm cloth | 6 | Gale Coat | Storm Rooster, Wind machine, Wind organ and 2 more |
 | Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard and 5 more |
 | Quick drop | 6 | Any Mob in the Hurry below the Under-streets, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp, Hurry bottle |
@@ -846,7 +846,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Spark quarter | 8 | The Quarters, Third tower; step 8 | The Quarters cage, Spark, The Quarters coat, The Quarters boots and 3 more |
 | Flock quarter | 8 | The Quarters, Hour tower; step 8 | The Quarters cage, Flock, The Quarters coat, The Quarters boots and 4 more |
 | Golden snail | 2 | 1 small animal in 400 is golden; step 5 | Luck potion, large |
-| Great wick | 2 | The Big Drip; step 5 | Shape wick |
+| Great wick | 2 | Great-Uncle Gulp; step 5 | Shape wick |
 
 **What wakes a boss or a World Event** never comes only from finds, ground or that boss itself, so it cannot run out: see [the boss sheet](bosses-and-their-weapons.md#what-wakes-them-and-why-it-never-runs-out).
 

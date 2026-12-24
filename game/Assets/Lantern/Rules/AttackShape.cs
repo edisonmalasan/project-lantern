@@ -67,9 +67,9 @@ namespace Lantern.Rules
         /// <summary>How high it rises over its start, and how long a leap on level ground takes.</summary>
         public readonly float High, Takes;
 
-        public LeapShape(float far, float high, float takes) : base(far, far / takes, float.PositiveInfinity)
+        public LeapShape(float far, float high, float takes) : base(far, far / Above0(takes, nameof(takes)), float.PositiveInfinity)
         {
-            High = high;
+            High = Above0(high, nameof(high));
             Takes = takes;
         }
     }

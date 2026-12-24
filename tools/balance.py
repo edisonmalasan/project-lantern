@@ -143,7 +143,8 @@ def check(data):
         if after["health"] < before["health"]:
             faults.append(f"out of order: {after['name']} has less health than {before['name']}")
     for small in data["mini_bosses"]:
-        third = max(b["health"] for b in main if b["stage"] == small["stage"]) / 3
+        there = [b for b in data["bosses"] if b["stage"] == small["stage"]]  # stage 1 has no main boss
+        third = max(b["health"] for b in [b for b in there if b.get("main")] or there) / 3
         if not 0.8 * third <= small["health"] <= 1.1 * third:
             faults.append(f"not a third: {small['name']} has {small['health']}, a third of its stage's boss is {third:.0f}")
     return faults
@@ -195,7 +196,7 @@ def sheet_faults(data, sheets):
     for name in heads:
         if name not in [b["name"] for b in data["bosses"]]:
             faults.append(f"{name}: has a health in a sheet and is not in balance.json")
-    everything = "\n".join(sheets[n] for n in ("mobs.md", "more-bosses-and-events.md"))
+    everything = "\n".join(sheets[n] for n in ("mobs.md", "more-bosses-and-events.md", "boss-fights.md"))
     for small in data["mini_bosses"]:
         lines = [line for line in everything.splitlines() if line.startswith("|") and small["name"] in line.split("|", 3)[1] + line.split("|", 3)[2]]
         if not any(re.search(rf"(?<![\d,]){small['health']:,}(?![\d,])", line) for line in lines):

@@ -480,3 +480,15 @@ name = "nobody has more coins than a number holds"
 file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
 old = 'Owed.Sum(guest.Who.Coins, touched.Length)'
 new = 'guest.Who.Coins + touched.Length'
+
+[[break]]
+name = "a leap rises"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'High = Above0(high, nameof(high))'
+new = 'High = high'
+
+[[break]]
+name = "a leap takes time"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'far / Above0(takes, nameof(takes))'
+new = 'far / takes'

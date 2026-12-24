@@ -267,7 +267,7 @@ The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt:
 | **Drop, middle** | 5 | 2 | small | 20 | 26 | 0.6 | 1.2 | 3, hops | Hops 3 far. Leaves 2 Blocks | From above, on the wick: it goes out at once |
 | **Drop, large** | 5 | 2 | usual | 40 | 26 | 0.7 | 1.6 | 2, hops | Hops 4 far and spreads 3 wide: Stuck. Leaves 4 Blocks | Step aside, then the wick |
 
-**The size of The Big Drip:** 1,050 health with 40 to 80 Blocks of wax lying, a quarter less with fewer, a quarter more with more. At most 200 Blocks of wax lie at once; the oldest melt.
+**The size of Great-Uncle Gulp:** 1,050 health with 40 to 80 Blocks of wax lying, a quarter less with fewer, a quarter more with more. At most 200 Blocks of wax lie at once; the oldest melt.
 
 **The Long Dim.** The Mobs of the place keep their own numbers. A fishing line brings up one of these in 1 catch of 5. One at a time for each line.
 

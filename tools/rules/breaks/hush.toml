@@ -598,7 +598,7 @@ new = 'AgainAfterLoss = 4'
 name = "a fight begins twice"
 file = "game/Assets/Lantern/Rules/HushFight.cs"
 old = '''
-            if (Phase != HushPhase.Waiting)
+            if (Phase != BossPhase.Waiting)
                 return false;
             fighters'''
 new = '            fighters'
@@ -675,16 +675,16 @@ new = 'fullNow'
 name = "a lost fight is won"
 file = "game/Assets/Lantern/Rules/HushFight.cs"
 old = '''
-            if (Phase != HushPhase.Fighting)
+            if (Phase != BossPhase.Fighting)
                 return false;
-            Phase = HushPhase.Beaten'''
-new = '            Phase = HushPhase.Beaten'
+            Phase = BossPhase.Beaten'''
+new = '            Phase = BossPhase.Beaten'
 
 [[break]]
 name = "he wakes though he was not beaten"
 file = "game/Assets/Lantern/Rules/HushFight.cs"
 old = '''
-            if (Phase != HushPhase.Beaten)
+            if (Phase != BossPhase.Beaten)
                 return false;
 '''
 new = ''
