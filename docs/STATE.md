@@ -27,7 +27,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
 | #47 falling and getting up in a dug World | Gameplay Programmer | `docs/check-falling-merge` 3295955 (`feat/falling-rules` with next-playtest in it) | QA passed, rules green after the merge. Merge when list 51576165142 is counted (46 of 46 so far). File version 5. Brings the mends of the four entries of #51 that were not noticed, and of one in world-objects.toml |
-| #62 enough for four players | Gameplay Programmer | `feat/four-players` | Written; to QA when the rules are green |
+| #62 enough for four players | Gameplay Programmer | `feat/four-players` e909ce2 | QA passed, rules green. Merge after #47, when list 51581491274 is counted. Once #54 is in too: `WorldObjects.MayGrow` should use `IsFree`, so that nothing grows into a Grumpy Box |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge when its list 51571262160 (173 entries) is counted; the rules are green |
