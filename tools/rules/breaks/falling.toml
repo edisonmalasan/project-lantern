@@ -272,18 +272,6 @@ old = 'int furthest = Math.Max(Math.Max(to.X, world.Width - 1 - to.X), Math.Max(
 new = 'int furthest = 100;'
 
 [[break]]
-name = "Footing: the last in a ring"
-file = "game/Assets/Lantern/Rules/Footing.cs"
-old = 'if (away >= bestAway || x < 0'
-new = 'if (x < 0'
-
-[[break]]
-name = "Footing: only the corners of a ring"
-file = "game/Assets/Lantern/Rules/Footing.cs"
-old = 'x += isEdge || ring == 0 ? 1 : 2 * ring'
-new = 'x += ring == 0 ? 1 : 2 * ring'
-
-[[break]]
 name = "Footing: through a shut door"
 file = "game/Assets/Lantern/Rules/Footing.cs"
 old = '=> !IsShut(spot) && !world'
@@ -306,6 +294,36 @@ name = "Footing: everything is a shut door"
 file = "game/Assets/Lantern/Rules/Footing.cs"
 old = 'there.Kind == ObjectKind.Door && '
 new = ''
+
+[[break]]
+name = "Footing: the last in a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'away >= bestAway || !IsGood'
+new = '!IsGood'
+
+[[break]]
+name = "Footing: only the lower row of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.Y - ring, to.Y + ring }'
+new = 'new[] { to.Y - ring }'
+
+[[break]]
+name = "Footing: only the upper row of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.Y - ring, to.Y + ring }'
+new = 'new[] { to.Y + ring }'
+
+[[break]]
+name = "Footing: only the left column of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.X - ring, to.X + ring }'
+new = 'new[] { to.X - ring }'
+
+[[break]]
+name = "Footing: only the right column of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.X - ring, to.X + ring }'
+new = 'new[] { to.X + ring }'
 
 # Waking
 
@@ -587,16 +605,106 @@ old = 'DrawnAt = 30f'
 new = 'DrawnAt = 31f'
 
 [[break]]
-name = "GhostFloat: no place is a place across"
+name = "GhostFloat: no place to go to is one"
 file = "game/Assets/Lantern/Rules/GhostFloat.cs"
-old = '!float.IsFinite(toX) || '
+old = '!IsPlace(toX, toY) || '
 new = ''
 
 [[break]]
-name = "GhostFloat: no place is a place up"
+name = "GhostFloat: a friend at no place is at one"
 file = "game/Assets/Lantern/Rules/GhostFloat.cs"
-old = '!float.IsFinite(toY) || '
+old = ' || friend is Body one && !IsPlace(one.X, one.Y)'
 new = ''
+
+[[break]]
+name = "GhostFloat: no time is a time"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '!float.IsFinite(seconds) || '
+new = ''
+
+[[break]]
+name = "GhostFloat: time goes back"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = ' || seconds < 0'
+new = ''
+
+[[break]]
+name = "GhostFloat: only across counts"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float.IsFinite(x) && float.IsFinite(y)'
+new = 'float.IsFinite(x)'
+
+[[break]]
+name = "GhostFloat: only up counts"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float.IsFinite(x) && float.IsFinite(y)'
+new = 'float.IsFinite(y)'
+
+[[break]]
+name = "GhostFloat: far away is no place"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'double across = (double)toX - fromX, up = (double)toY - fromY, away = Math.Sqrt(across * across + up * up)'
+new = 'float across = toX - fromX, up = toY - fromY, away = MathF.Sqrt(across * across + up * up)'
+
+[[break]]
+name = "GhostFloat: a floor is a wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'ghost.Height / 2f - LittleInFrame'
+new = 'ghost.Height / 2f'
+
+[[break]]
+name = "GhostFloat: it stays a little in a wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float x = Beside(world, ghost.X, ghost.Width / 2f, ghost.Y, ghost.Height / 2f - LittleInFrame, across: true)'
+new = 'float x = ghost.X'
+
+[[break]]
+name = "GhostFloat: it stays a little in a floor"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float y = Beside(world, ghost.Y, ghost.Height / 2f, x, ghost.Width / 2f, across: false)'
+new = 'float y = ghost.Y'
+
+[[break]]
+name = "GhostFloat: it is put out at the left of any wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'return at + 1 + half;'
+new = 'return at - half;'
+
+[[break]]
+name = "GhostFloat: it is put out at the right of any wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '''                    return at - half;
+            return from;'''
+new = '''                    return at + 1 + half;
+            return from;'''
+
+[[break]]
+name = "GhostFloat: from deep in Frame it is put beside it"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '''            if (IsFrameAt(world, middle, side, sideHalf, across))
+                return from;
+'''
+new = ''
+
+[[break]]
+name = "GhostFloat: deep in Frame it goes on"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '''            if (IsFrameAt(world, Cell(front), side, sideHalf, across))
+                return from;
+'''
+new = ''
+
+[[break]]
+name = "GhostFloat: only its lower edge meets Frame"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'int last = Cell(side + sideHalf - Body.Touch)'
+new = 'int last = Cell(side - sideHalf + Body.Touch)'
+
+[[break]]
+name = "GhostFloat: only its upper edge meets Frame"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'int beside = Cell(side - sideHalf + Body.Touch)'
+new = 'int beside = last'
 
 [[break]]
 name = "GhostFloat: a friend does not matter"
@@ -631,20 +739,8 @@ new = ''
 [[break]]
 name = "GhostFloat: up from where it was across"
 file = "game/Assets/Lantern/Rules/GhostFloat.cs"
-old = 'ghost.Height / 2f, x, ghost'
-new = 'ghost.Height / 2f, ghost.X, ghost'
-
-[[break]]
-name = "GhostFloat: only its lower edge meets Frame"
-file = "game/Assets/Lantern/Rules/GhostFloat.cs"
-old = 'beside <= last'
-new = 'beside <= first'
-
-[[break]]
-name = "GhostFloat: only its upper edge meets Frame"
-file = "game/Assets/Lantern/Rules/GhostFloat.cs"
-old = 'int beside = first'
-new = 'int beside = last'
+old = 'y = Furthest(world, y, toY, ghost.Height / 2f, x,'
+new = 'y = Furthest(world, y, toY, ghost.Height / 2f, ghost.X,'
 
 [[break]]
 name = "GhostFloat: Frame is jumped over"

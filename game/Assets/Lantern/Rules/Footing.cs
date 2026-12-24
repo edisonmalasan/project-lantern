@@ -94,20 +94,27 @@ namespace Lantern.Rules
             long bestAway = long.MaxValue;
             int furthest = Math.Max(Math.Max(to.X, world.Width - 1 - to.X), Math.Max(to.Y, world.Height - 1 - to.Y));
             for (int ring = 0; ring <= furthest && (long)ring * ring < bestAway; ring++)
-                for (int y = Math.Max(0, to.Y - ring); y <= Math.Min(world.Height - 1, to.Y + ring); y++)
-                {
-                    bool isEdge = y == to.Y - ring || y == to.Y + ring;
-                    for (int x = to.X - ring; x <= to.X + ring; x += isEdge || ring == 0 ? 1 : 2 * ring)
-                    {
-                        var spot = new Spot(x, y);
-                        long across = x - to.X, up = y - to.Y, away = across * across + up * up;
-                        if (away >= bestAway || x < 0 || x >= world.Width || !IsGood(spot))
-                            continue;
-                        best = spot;
-                        bestAway = away;
-                    }
-                }
+            {
+                // Only what is in the World: in a long one, most of a ring is not.
+                int left = Math.Max(0, to.X - ring), right = Math.Min(world.Width - 1, to.X + ring);
+                foreach (int y in new[] { to.Y - ring, to.Y + ring })
+                    for (int x = left; x <= right && y >= 0 && y < world.Height; x++)
+                        Look(x, y);
+                int low = Math.Max(0, to.Y - ring + 1), high = Math.Min(world.Height - 1, to.Y + ring - 1);
+                foreach (int x in new[] { to.X - ring, to.X + ring })
+                    for (int y = low; y <= high && x >= 0 && x < world.Width; y++)
+                        Look(x, y);
+            }
             return best;
+
+            void Look(int x, int y)
+            {
+                long across = x - to.X, up = y - to.Y, away = across * across + up * up;
+                if (away >= bestAway || !IsGood(new Spot(x, y)))
+                    return;
+                best = new Spot(x, y);
+                bestAway = away;
+            }
         }
 
         /// <summary>One can reach through it.</summary>

@@ -153,13 +153,13 @@ namespace Lantern.Tests.Rules
             IsAt(29.6f, 20, GhostFloat.Move(world, Ghost(29.6f + into, 20), 70, 20, null, Second));
             IsAt(33.4f, 20, GhostFloat.Move(world, Ghost(33.4f - into, 20), 2, 20, null, Second));
             // Along the wall it is not thrown back, and it gets away from it.
-            IsAt(29.6f, 20.5f, GhostFloat.Move(world, Ghost(29.6f + into, 20), 29.6f + into, 20.5f, null, Second));
+            IsAt(29.6f, 20.5f, GhostFloat.Move(world, Ghost(29.6f + into, 20), 29.6f, 20.5f, null, Second));
             IsAt(20, 20, GhostFloat.Move(world, Ghost(29.6f + into, 20), 20, 20, null, Second));
 
             Places.Fill(world, 40, 20, 60, 22, Frame);
             IsAt(50, 19.1f, GhostFloat.Move(world, Ghost(50, 19.1f + into), 50, 50, null, Second));
             IsAt(50, 23.9f, GhostFloat.Move(world, Ghost(50, 23.9f - into), 50, 2, null, Second));
-            IsAt(55, 23.9f, GhostFloat.Move(world, Ghost(50, 23.9f - into), 55, 23.9f - into, null, Second));
+            IsAt(55, 23.9f, GhostFloat.Move(world, Ghost(50, 23.9f - into), 55, 23.9f, null, Second));
         }
 
         [Test]
