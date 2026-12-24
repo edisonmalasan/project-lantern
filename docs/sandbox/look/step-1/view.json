@@ -10,6 +10,47 @@
   ]
  },
  {
+  "name": "wave",
+  "follows": 0.97,
+  "wide": 60,
+  "high": 20,
+  "per": 24,
+  "below": 9,
+  "soft": 0.06,
+  "repeats": true
+ },
+ {
+  "name": "clock-tower",
+  "follows": null,
+  "wide": 10,
+  "high": 16,
+  "per": 64,
+  "below": 1.5,
+  "soft": 0.034,
+  "middle": 7.5
+ },
+ {
+  "name": "clock-hands",
+  "follows": null,
+  "wide": 2,
+  "high": 8,
+  "per": 64,
+  "below": 4,
+  "soft": 0.026,
+  "parts": [
+   {
+    "name": "minute",
+    "x": 0.5,
+    "y": 4
+   },
+   {
+    "name": "hour",
+    "x": 1.5,
+    "y": 4
+   }
+  ]
+ },
+ {
   "name": "city-far",
   "follows": 0.85,
   "wide": 40,
@@ -57,5 +98,27 @@
    4,
    256
   ]
+ },
+ {
+  "name": "cave-far",
+  "follows": 0.85,
+  "wide": 32,
+  "high": 16,
+  "per": 48,
+  "below": 0,
+  "soft": 0.036,
+  "repeats": "both",
+  "cave": true
+ },
+ {
+  "name": "cave-near",
+  "follows": 0.6,
+  "wide": 32,
+  "high": 16,
+  "per": 64,
+  "below": 0,
+  "soft": 0.028,
+  "repeats": "both",
+  "cave": true
  }
 ]

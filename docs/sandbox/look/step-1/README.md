@@ -296,18 +296,20 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 
 ## (e) The view behind the World
 
-By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node view.mjs` paints all of it and writes [view.json](view.json): how much each layer follows, how wide and high it is, how many pixels a Block has, and `below`, how many Blocks of the picture lie under the height of the street. `node check-view.mjs` measures the seams, level edges, lightness and reserved colours. The sheets: [view-day.png](view-day.png), the Bright, and [view-dim.png](view-dim.png), the Dim, on one whole screen.
+By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node view.mjs` paints all of it and writes [view.json](view.json): how much each layer follows, how wide and high it is, how many pixels a Block has, and `below`, how many Blocks of the picture lie under the height of the street. `node check-view.mjs` measures the seams, level edges, lightness and reserved colours. The sheets: [view-day.png](view-day.png), the Bright, and [view-dim.png](view-dim.png), the Dim, on one whole screen; [view-clock.png](view-clock.png), the clock behind a platform, high up; [view-cave.png](view-cave.png), the far cave through two torn holes.
+
+**Open with the Art Director:** in the Dim the clock's face keeps 0.36 of its light here. look.md says all of it, but then the pale line on tops (0.65) is no lighter than the face (`node check-view.mjs 1` shows it). Step 1 has only the Bright.
 
 | Picture | Shows | State |
 |---|---|---|
-| `view-sky` | A colour run, dark above | drawn |
-| `view-mist` | A soft strip, clear above, full below. The game lays it four times: 4.5, 4, 3.5 and 1.9 above the street, with a strength of 0.5, 0.45, 0.5 and 0.6 | drawn |
-| `view-city-far` | Thin pale towers | drawn |
-| `view-city` | Towers in groups, with low gaps between them for the clock and the wave | drawn |
-| `view-city-lights` | Its lit windows, alone. Never dimmed | drawn |
-| `view-roofs` | Houses close by: gables, steep roofs, turrets, chimneys | drawn |
-| `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave | next |
-| `view-cave-far`, `view-cave-near` | Old arches going down, seen through holes | after the Art Director's answer |
+| `view-sky` | A colour run, dark above | PASS |
+| `view-mist` | A soft strip, clear above, full below. The game lays it four times: 4.5, 4, 3.5 and 1.9 above the street, with a strength of 0.5, 0.45, 0.5 and 0.6 | PASS |
+| `view-city-far` | Thin pale towers | PASS |
+| `view-city` | Towers in groups, with low gaps between them for the clock and the wave | PASS |
+| `view-city-lights` | Its lit windows, alone. Never dimmed | PASS |
+| `view-roofs` | Houses close by: gables, steep roofs, turrets, chimneys | PASS |
+| `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | with the Art Director |
+| `view-cave-far`, `view-cave-near` | Old arches going down, seen through holes. They join themselves sideways and up and down, and are laid from row 40 | with the Art Director |
 
 ## Later, after the four groups
 
@@ -403,6 +405,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. With them now: the sky, the city, the roofs and the mist of group (e).
+**Art Director:** all four groups have their PASS. Of group (e) the sky, the city, the roofs and the mist have it too. With them now: the clock, the wave and the cave.
 
-**Next:** the clock, the wave and the cave of the view behind (#60), then the Mobs of #52, then what is held in the hand.
+**Next:** the Mobs of #52, then what is held in the hand.
