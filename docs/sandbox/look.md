@@ -72,6 +72,51 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 - The Verdigris is dark blue-green `#1f5a55` or darker, with a wet white shine and flaking edges. Reed is bright and clean, `#53c88f`. Never the same lightness.
 - Red, pink, violet and orange belong to dangers, on every kind of ground. The colour check covers each new drawing. In the three pictures: 0 pixels.
 
+### How bright a picture is shown
+
+**This is the only place that says it.** By the Art Director, 2026-12-24. For every picture in the layer *lit*. The words "painted colour" are not used any more: all starts from the pixel in the file.
+
+**On the screen = file x M,** for red, green and blue each, as amounts of light (linear), cut off at 1. The game already works in linear light, so its shader reads the file that way by itself.
+
+**M = the larger of these two:**
+
+- by day: `None + (Full x Day - None) x d x d`
+- by lamp: `None + (Full x Lamp - None) x l x l`
+
+| What it is | Full |
+|---|---|
+| Ground, and what a player built of Blocks | 1.25 |
+| Things and Mobs | 1.25 |
+| Back walls | 0.9 |
+
+| | Red | Green | Blue |
+|---|---|---|---|
+| Day, in the Bright | 0.79 | 0.86 | 0.92 |
+| Day, in the Dim | 0.30 | 0.37 | 0.46 |
+| Lamp | 1.21 | 0.97 | 0.73 |
+| None, for all that is not brown | 0.066 | 0.116 | 0.143 |
+| None, for brown things: silt, brass, timber, all furniture and plants, all Mobs, Items on the ground | 0.096 | 0.102 | 0.102 |
+
+- **d and l are how strong day and lamp light are at that place, 0 to 1,** smooth from Spot to Spot. `l` is what `Light` gives for the lamps alone, divided by `Light.Full`. `d` is what it gives for daylight alone, divided by what it gives under the open sky: 60 in the Bright, 40 in the Dim. So `d` is 1 under the open sky at any time, and the Dim is not counted twice.
+- **They must be two numbers.** `Light` as it is gives only the stronger of both, and then nobody can tell cool day from warm lamp. Two of them, one without lamps and one with daylight 0, would do it. How it is built is the Lead Programmer's choice.
+- **Every lamp and every player's light has the one Lamp colour** for now. A player's own colour is only in the soft glow round them.
+- **After that, and not part of M:** the soft shadow of the ground on a back wall (down to x 0.26 right at the ground), and the ground sinking into ink from half a Block inside. That ink is the same in any light.
+- **M is 1 for what shines by itself** (layer *own light*), for Lantern Spirits and for warnings: shown as in the file. The view behind has its own three numbers for the Dim, [below](#the-bright-and-the-dim).
+
+**One example to test against.** `look/step-1/ground-stone.png`, the pixel 400 from the left and 300 from the top, both counted from 0. In the file it is 75, 90, 97. As ground, not sunk into ink:
+
+| Light | On the screen, 0 to 255 |
+|---|---|
+| Lamp, full (l = 1, d = 0) | 92, 99, 93 |
+| Lamp, half (l = 0.5, d = 0) | 48, 56, 56 |
+| Open sky in the Bright (d = 1, l = 0) | 75, 93, 104 |
+| Open sky in the Dim (d = 1, l = 0) | 45, 61, 74 |
+| Nothing | 15, 28, 35 |
+
+A test may be off by 1. If the picture is repainted, work the example out again.
+
+**The sheets I passed were painted with other numbers. This formula counts.** They had light that fell off right beside each lamp: up to about 1.8 times the file at the lamp, less further away. What no light reaches is the same here as there. Seen by me on the test street in the Bright without lamps and in the Dim beside lamps; the PASSes stand. Not yet seen in the game.
+
 ### Warnings on every ground
 
 1. Dangers are drawn over ground, over back walls and **over the darkness**. A dark cave never dims one.
@@ -201,14 +246,7 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 
 Ground is ink, 0.18, and the pale line on tops 0.91. **So the view is always lighter than the ground and darker than its lit edge.**
 
-**How strongly daylight lights what stands in front** (ground, back walls, things, Mobs). Full daylight is the painted colour, multiplied as amounts of light (linear) by these; where daylight fades under a roof or into the ground, it fades from there:
-
-| | Red | Green | Blue | The pale line on tops then is about |
-|---|---|---|---|---|
-| Bright | 0.79 | 0.86 | 0.92 | 0.87 |
-| Dim | 0.30 | 0.37 | 0.46 | 0.65 |
-
-Full lamp light leaves the painted colour as it is, so a lamp is a little brighter and warmer than day. The pale line must stay at least 0.15 lighter than the view right behind it. What shines by itself is never dimmed. Worked out, not yet seen in the game.
+How strongly day lights what stands in front of the view: [How bright a picture is shown](#how-bright-a-picture-is-shown). The pale line must stay at least 0.15 lighter than the view right behind it.
 
 ### Through a hole in a back wall
 
