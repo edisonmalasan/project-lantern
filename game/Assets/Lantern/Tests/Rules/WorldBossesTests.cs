@@ -267,6 +267,7 @@ namespace Lantern.Tests.Rules
             host.SetBoss(Now.In(phase, now + 1));
             Play(0.3);
             CollectionAssert.AreEquivalent(new[] { (1, second), (2, second) }, over);
+            Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == 84), "it is said once");
             foreach (Pc pc in pcs)
                 Assert.IsEmpty(pc.Guest.Attacks);
             Assert.Throws<InvalidOperationException>(() => Slam());
