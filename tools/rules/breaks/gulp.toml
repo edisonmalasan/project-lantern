@@ -345,7 +345,7 @@ new = 'FromX, FromY);'
 [[break]]
 name = "the same act keeps its beginning"
 file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = 'bool goesOn = act == Act && since == Since;'
+old = 'bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;'
 new = 'bool goesOn = false;'
 
 [[break]]
@@ -437,3 +437,9 @@ name = "the Host counts the trail"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = 'MobDrops.Roll(it.Kind, it.Inside, trail,'
 new = 'MobDrops.Roll(it.Kind, it.Inside, 0,'
+
+[[break]]
+name = "another aim is another act, also in the same moment"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '&& aimX == AimX && aimY == AimY;'
+new = ';'

@@ -88,10 +88,10 @@ namespace Lantern.Rules
         public MobState At(float x, float y, bool facesRight) =>
             new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY);
 
-        /// <summary>It begins this act where it is now. With the same act and since it goes on with the one it is at.</summary>
+        /// <summary>It begins this act where it is now. With the same act, since and aim it goes on with the one it is at.</summary>
         public MobState Doing(MobAct act, double since, float aimX = 0, float aimY = 0)
         {
-            bool goesOn = act == Act && since == Since;
+            bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;
             return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, goesOn ? FromX : X, goesOn ? FromY : Y);
         }
 
