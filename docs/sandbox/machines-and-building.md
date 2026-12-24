@@ -217,10 +217,10 @@ Named and measured by the Writer on 2026-12-24, looked at by the Artist the same
 - **Danger** is how far the nearest danger colour is for most eyes, and which one. **Worst sight** is the same for the three kinds of colour blindness, the worst of them. Measured as in [`check-colours.mjs`](../design-system/tools/check-colours.mjs), against its four danger colours. There, less than 8 counts as the same colour.
 - **For most eyes all 27 are clear of every danger:** the nearest is 13 away. Any two of the 27 are at least 6 apart.
 - **A: anywhere** that paint or dye may go.
-- **B: only on things that stand still or that you wear.** For some colour-blind players these 11 look like a danger's colour. So: Blocks, walls, furniture, cage, coat, boots and what is on top. **Not** on a thread's end, Helpers, pets, rides, carts, kites or balls, because a small thing that moves is read by its colour first. A dye of this kind says so: *"Too close to a warning for this."*
+- **B: in its bright form only on things that stand still.** For some colour-blind players these 11 look like a danger's colour, and a small thing that moves is read by its colour first. So as paint: Blocks, walls, furniture. **As a dye** it is drawn [in its dark shade](#how-dark-a-coat-is-drawn), which is clear of every danger, and may go on everything but a thread's end. There it says: *"Too close to a warning for this."* Carts, kites and balls that are painted, not dyed, take only A.
 - **No warning trusts its colour alone:** each has a dark edge, a pale line and its own shape, and is drawn above paint.
 - **Shades count too.** Light and shadow change a colour. The Artist checks finished pictures, not only this table.
-- **A coat is always drawn darker than your flame** ([decision 48](../decisions.md)). The colour in this table is the one for Blocks; a coat has [its own shade of it](#how-dark-a-coat-is-drawn).
+- **A coat is always drawn darker than any flame** ([decision 62](../decisions.md)). The colour in this table is the one for Blocks; a coat has [its own shade of it](#how-dark-a-coat-is-drawn).
 - **The two dyes of step 4** (a proposal): the *Dye* made with siltweed is **Fern**, the *Dark green dye* made with patina is **Bottle Green**.
 
 #### How dark a coat is drawn
@@ -245,7 +245,7 @@ By the Artist, 2026-12-24. **On paper and in one picture, not yet in the game.**
 | To the thread, for all four kinds of sight | 38 | 8 |
 | Two flames to each other | 10 (gold and green) | 8 |
 
-**So as a coat, every one of the 27 is clear of the dangers,** also the 11 marked B. *A proposal:* use the same shade for everything you dye (cage, boots, Accessories, pet, ride, Helpers, thread's end). Then B counts only for paint, and the sentence "Too close to a warning for this" is not needed on a dye.
+**So as a coat, every one of the 27 is clear of the dangers,** also the 11 marked B. **So everything you dye has this same shade** (cage, boots, Accessories, pet, ride, Helpers), and any of the 27 may go there. **Only a thread's end keeps the bright colour,** because it must be seen in the dark: there B and Chalk stay forbidden ([decision 62](../decisions.md)).
 
 **Chalk was `#cbd4d8`.** For one kind of colour blindness it was 5 from the thread's cyan, which always means "you can use this"; now it is 8, a slightly warmer white. A white cannot get to 10, which is what we ask of players and dangers, without turning cream like Butter. So Chalk stays off a thread's end. The other 26 stay: Sky is the next closest to the thread, at 9.5.
 
