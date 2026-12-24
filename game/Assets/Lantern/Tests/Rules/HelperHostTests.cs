@@ -140,17 +140,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheBoxBatonAndOtherWeaponsMarkNothingForIt()
+        public void AnyFlockBatonMarksForItAndNoOtherWeapon()
         {
             Out();
             int use = Use(101, ItemKind.StrayHand);
             Assert.AreEqual(HitRefusal.None, host.Hit(Anna, use, Dummy, Seen(11.8f), 101.1).Refusal);
-            int box = Use(102, ItemKind.GrumpyBox);
-            Assert.AreEqual(HitRefusal.None, host.Hit(Anna, box, Dummy, Seen(11.8f), 102.1).Refusal);
 
             Kettle.Step(world, new HelperOwner(Seen(), false), new[] { (Dummy, Seen(22.5f)) }, 101.2, 0.1);
-
             Assert.AreEqual(9.5f, Kettle.X, 0.01f);
+
+            // The newest wish: it ends an order too.
+            Assert.AreEqual(HitRefusal.None, host.Order(Anna, Use(101.5), world, new Spot(5, 1), Seen(), 101.8));
+            int box = Use(102, ItemKind.GrumpyBox);
+            Assert.AreEqual(HitRefusal.None, host.Hit(Anna, box, Dummy, Seen(11.8f), 102.1).Refusal);
+            Kettle.Step(world, new HelperOwner(Seen(), false), new[] { (Dummy, Seen(22.5f)) }, 102.2, 0.1);
+
+            Assert.Greater(Kettle.X, 9.6f);
         }
 
         [Test]

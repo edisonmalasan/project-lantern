@@ -555,10 +555,14 @@ old = 'Helpers.Mark(player, enemy);'
 new = ''
 
 [[break]]
-name = "only its own baton marks"
+name = "any Flock baton marks, no other weapon"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'if (made.Blow.Weapon == Helpers.Of(player)?.Kind.Weapon)'
-new = 'if (weapon.Style == HandStyle.Baton)'
+old = '''
+if (weapon.Style == HandStyle.Baton)
+                Helpers.Mark'''
+new = '''
+if (made.Blow.Weapon == ItemKind.WalkingKettle)
+                Helpers.Mark'''
 
 [[break]]
 name = "who leaves takes their Helper"
