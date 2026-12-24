@@ -22,7 +22,7 @@ Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24,
 
 | # | Must be true | Now |
 |---|---|---|
-| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | **Checked by QA on 2026-12-24,** [line by line](sandbox/coverage-user-list.md): counted again the same day by the Assistant Producer: of 127 lines, at most 104 are covered, 18 partly, 0 missing, 5 are questions for the user. **At most,** because two of ten lines that had counted as covered did not hold, so the other 67 are being read again |
+| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | **Checked by QA on 2026-12-24,** [line by line](sandbox/coverage-user-list.md): since then the Assistant Producer has read every line again: of 127 lines, 85 are covered, 37 partly, 0 missing, 5 are questions for the user. What is partly there lacks a recipe, a source or a number, not a feature. Eleven of those gaps were answered after the count |
 | 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets, and its rules are being written and tested without Unity: digging, the bag and saving are done (#41, #44, #42); the World maker, light, crafting and joining late are being written (#46, #43, #45, #39) |
 | 3 | Every ticket was reviewed by a role that did not write it, against the spec and our standards | Every ticket |
 | 4 | QA passed every step in the running game: 0 serious faults | Waits for Unity |
@@ -40,7 +40,7 @@ While Unity cannot run, the team writes rules that can be checked without it, te
 
 ## A machine for Unity
 
-The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running, and again at 00:47 on 2026-12-24 during a long loop of rule tests. Such loops now run on GitHub's machines ([decision 42](decisions.md)). Any **one** of these is enough:
+The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running, again at 00:47 on 2026-12-24 during a long loop of rule tests, and a twelfth time at about 10:10 the same day with a few short ones. All rule tests now run on GitHub's machines only ([decision 56](decisions.md)). **The memory test comes first now.** Any **one** of these is enough:
 
 1. **This PC, repaired:** its memory tested or replaced ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash.
 2. **Unity's own cloud, Build Automation:** it runs the tests and makes the Windows build on Unity's machines. The price list seems to give about 200 free Windows minutes a month, enough for two or three full runs. **The user has agreed to it if it is free.** Checked on 2026-12-24: Unity answers that the free share is used up, although we never used it. Most likely the free plan must first be switched on for the account, which only the user can do (cloud.unity.com, Build Automation). If it asks for a card: stop. The steps after that are in [#15](https://github.com/edisonmalasan/project-lantern/issues/15).
@@ -59,7 +59,7 @@ The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without
 ## Rules
 
 - The repository is public. Nothing private in code, sheets, tickets or commits ([decision 44](decisions.md)).
-- No Unity on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
+- No Unity and no rule tests on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
 - Push after every small step: the PC can go down at any moment.
 - The PC has 8 GB of memory: a further role starts only while more than 1 GB is free, at most six at the same time, and only one Unity (then at most two roles beside it).
 - Nobody says "works" about something that has not run.

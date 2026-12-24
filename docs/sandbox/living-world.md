@@ -133,7 +133,7 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 
 | | Hush | Crumble | Hurry |
 |---|---|---|---|
-| Stone, silt, salt and salt crust, ice, frost stone, root soil, sand, shell sand | yes | yes | yes |
+| Stone, cobble, silt, salt and salt crust, ice, frost stone, root soil, sand, shell sand | yes | yes | yes |
 | Vines | yes | – | – |
 | Timber beams, brass ore | – | yes | yes |
 
