@@ -2,6 +2,7 @@
 
   python tools/break_rules.py tools/rules/breaks/bag.toml             all of the list
   python tools/break_rules.py tools/rules/breaks/bag.toml --part 2/6  every sixth of it, beginning with the second
+  python tools/break_rules.py --fits                                  only whether every change of every list still finds its text
 
 Long lists belong on GitHub's machines, which do this for every list in a push: see .github/workflows/breaks.yml.
 A list holds one [[break]] for each change:
@@ -29,6 +30,7 @@ import subprocess
 import sys
 import tomllib
 
+LISTS = "tools/rules/breaks"
 TESTS = "game/Assets/Lantern/Tests/Rules"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # In seconds. Far above what the tests take on a slow machine of GitHub (150): whatever takes longer counts as noticed.
@@ -76,19 +78,40 @@ def judge(said, does_not_count=()):
     return False, "NO RESULT: " + said.strip()[-300:].replace("\n", " ")
 
 
-def try_one(change, root, run, does_not_count):
+def misfit(change, root):
+    """Why this change cannot be made, or None."""
     path = root / change["file"]
     if not path.is_file():
-        return False, "NO SUCH FILE"
+        return "NO SUCH FILE"
+    found = path.read_text(encoding="utf-8").count(change["old"])
+    if found != 1:
+        return f"OLD TEXT FOUND {found} TIMES"
+    return "CHANGES NOTHING" if change["old"] == change["new"] else None
+
+
+def fits(root):
+    lists = sorted((root / LISTS).glob("*.toml"))
+    count = wrong = 0
+    for path in lists:
+        for change in tomllib.loads(path.read_text(encoding="utf-8"))["break"]:
+            count += 1
+            why = misfit(change, root)
+            if why:
+                wrong += 1
+                print(f"{path.stem}: {change['name']}: {why} in {change['file']}")
+    print(f"{count - wrong} of {count} changes in {len(lists)} lists find their text.")
+    return 1 if wrong or not count else 0
+
+
+def try_one(change, root, run, does_not_count):
+    why = misfit(change, root)
+    if why:
+        return False, why
+    path = root / change["file"]
     before = path.read_bytes()
     text = before.decode("utf-8")
     ends = "\r\n" if "\r\n" in text else "\n"
     text = text.replace("\r\n", "\n")
-    found = text.count(change["old"])
-    if found != 1:
-        return False, f"OLD TEXT FOUND {found} TIMES"
-    if change["old"] == change["new"]:
-        return False, "CHANGES NOTHING"
     try:
         path.write_bytes(text.replace(change["old"], change["new"]).replace("\n", ends).encode("utf-8"))
         return judge(run(), does_not_count)
@@ -98,9 +121,14 @@ def try_one(change, root, run, does_not_count):
 
 def main(arguments=None, root=ROOT, run=run_tests):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("list", type=pathlib.Path)
+    parser.add_argument("list", type=pathlib.Path, nargs="?")
+    parser.add_argument("--fits", action="store_true")
     parser.add_argument("--part", default="1/1")
     options = parser.parse_args(arguments)
+    if options.fits:
+        return fits(root)
+    if options.list is None:
+        parser.error("Which list?")
     part, parts = map(int, options.part.split("/"))
     the_list = tomllib.loads(options.list.read_text(encoding="utf-8"))
     # A name that is spelled wrong would let its test count after all.

@@ -88,7 +88,7 @@ No small event breaks a placed Block.
 | Old Hush | Hard ground, Reel, World Events | Events | Bases | The hour strikes; far lamps come on one by one |
 | Lost Property | A chest from anywhere | Nothing | All | Every dropped thing turns and waves |
 | Neverback | Carts, self-running machines | Machinery traps wake | Bases | Every wheel and pipe starts at once |
-| The Little Minute | Deep ground, Skim | Snappers in the pools | Bases | Fish swim in the fountains; stopped clocks tick |
+| The Little Minute | Deep ground, Skim | Snappers in the pools | Bases | The sixty fish go home, each to another cave: a small light in sixty dark pools |
 | Overdue | The Locked Library can be dug | The Library's deep shelves | Bases | Every drawer in the World slams |
 | **Long Patience** | **See below** | | | |
 | Brass Contrary | Shells can be cut, Tailwind | Gales | Indoors | Flags, smoke and hanging signs all move |
@@ -122,7 +122,7 @@ No small event breaks a placed Block.
 |---|---|---|---|
 | Nobody Home | A crooked house | 16 × 8 | One always, 30 to 60 blocks from the start |
 | Old Hush | Belfry | 28 × 13 | With the World, Roofline |
-| Neverback | Wheel pit, four stopped wheels | 30 × 16 | With the World, Wheelhouse |
+| Neverback | The Old Road, open Dunes | 60 × 18 | With the World, Singing Dunes |
 | The Little Minute | Flooded tank | 35 × 16 | With the World, Cisterns |
 | Lost Property | The stall | 30 × 14 of open air | On the night |
 | Overdue | Reading room | 24 × 42 | With the World, Locked Library |
@@ -132,7 +132,7 @@ No small event breaks a placed Block.
 | The Two Who Went Up | Tower room | 36 × 22 | With the World, Heartworks top |
 | The Keeper | The Great Clock | 40 × 24 | With the World |
 
-**What stands inside each room**, compared with the attacks: [boss rooms](boss-rooms.md). Where the two differ, that sheet wins (Neverback's pit is 11 high inside).
+**What stands inside each room**, compared with the attacks: [boss rooms](boss-rooms.md). Where the two differ, that sheet wins.
 
 ### The four new ones
 

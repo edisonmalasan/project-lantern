@@ -139,6 +139,7 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - What pots, chests and other finds give is in `Finds` (`docs/sandbox/finds.md`), and a test compares every row. Drops of every kind are rolled by `Loot` with the character's `BadLuck`, once for each player. `SavedWorld.Finds` holds each character's own contents of found chests.
 - With a `SavedCharacter` go the bag, `Coins`, `Finds` (bad luck, spare flames), `Gifts` (what bosses gave, and open cards) and `Owed`: what belongs to them but is not in the bag, because a thief holds it or there was no room. Whatever leaves the bag that way goes into `Owed` in the same step, never anywhere else, so that no crash loses or doubles it. The Host calls `TakeOwed()` when the bag has changed; it does nothing while a thief holds something of theirs. `Enter` and `Leave` do it by themselves. After any change of these the Host sends `character.Pack()`, and the Guest's PC calls `Follow`.
 - `WorldMaker` (`Rules/Making`) makes a World from a seed. Its numbers are in `WorldRecipe`, its random numbers come only from `Chance`, and a new step gets a new step number. `python tools/world.py SEED` draws a World as a PNG in the current folder. If a change is meant to change Worlds, put the new check numbers into `MadeWorldTests`.
+- `MeadowLayout.Draw(seed, attempt)` says which pieces and stretches the Long Meadow has and in which columns (`docs/sandbox/ticket-meadow.md`, slice 1); `Mirrored()` turns it round for a Belfry to the left. The World maker does not use it yet.
 - **For now, do not run the rule tests on this PC** ([decision 56](docs/decisions.md)): push, and GitHub runs them.
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
@@ -241,6 +242,13 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - The Host answers a `ThreadRequest` with `ThreadHost.Decide`, for its own player too.
 - A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
+
+### Great-Uncle Gulp
+
+`docs/sandbox/boss-fights.md`, ticket #74. The Host's, in `Lantern/Rules`; so far only which shape a hole gives him.
+
+- When his wave arrives, ask `UncleMould.Of` once and keep the answer: `Shape`, `HasNotch`, and in `Holes` where he climbs out. It reads the Blocks of that moment. Give it his green, the row of the grass, the first column the wave runs over and how many it runs.
+- The numbers of `UncleShape` will be sent: never change one.
 
 ### Find each other
 

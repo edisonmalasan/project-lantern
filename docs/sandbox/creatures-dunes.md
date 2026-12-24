@@ -169,7 +169,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A walking hourglass as high as a house; when it has run out it turns over, and you with it.*
 
-*(It was a toad with glasses on its back. Toads are the people of the Toad Court; the glass as the body is the Art Director's idea. **It is a living animal,** not a thing.)* It walks in a great circle through the open Dunes, and you see it from far away, flashing.
+*(It was a toad with glasses on its back. Toads are the people of the Toad Court; the glass as the body is the Art Director's idea. **It is a living animal,** not a thing.)* [The whole fight](boss-fights-dunes.md). It walks in a great circle through the open Dunes, and you see it from far away, flashing.
 
 | | |
 |---|---|
@@ -189,16 +189,16 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A whole buried road has rolled itself up and set off.*
 
-The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3--2100-health): it rolls round and round, one way only, up walls and over the ceiling, and you brake it with Blocks in its track. **The armadillo is gone:** it was an ordinary animal, only large.
+[The whole fight](boss-fights-dunes.md): it rolls through the open Dunes, one way only, out of one cliff and into the next, and you brake it with holes and Blocks. **It is the big, fast, frightening one among the bosses of the first lands.** **The armadillo is gone:** it was an ordinary animal, only large.
 
 | | |
 |---|---|
-| **Made of** | A paved road, wound up like a carpet, twelve high. On the outside worn paving stones with cart ruts and weeds in the cracks. **Milestones and signposts stick out like spines,** each still points somewhere |
+| **Made of** | A paved road, wound up like a carpet, twelve high as it rises. Then it pulls itself tight, until the road creaks: 6 high in the fight. On the outside worn paving stones with cart ruts and weeds in the cracks. **Milestones and signposts stick out like spines,** each still points somewhere |
 | **Outline** | A wheel with signposts. From the side you see the turns, like a snail's |
-| **Why never back** | A road leads away. It has never understood the other direction |
+| **Why never back** | One morning it ended at the border of the land. So it rolled itself up to look for the rest, and a road only knows forwards |
 | **Entrance** | You follow an old road through the dunes. It ends. Then the last stones lift, and it rolls up, from the far end towards you, with you on it |
 | **What moves** | Signs turn when it passes. Behind it dust and a little post coach that is trying to keep up |
-| **Shows its fight** | *Hurts:* the wheel itself, milestones it throws, the shake when it comes down from the ceiling. *Weak:* the middle of the turns, from the side, when it lies. *Use:* **the signposts show which way it will take:** all arms turn there first. Your Block in its track makes it stumble |
+| **Shows its fight** | *Hurts:* the wheel itself, milestones it throws, the blow when it comes down from the cliff. *Weak:* the middle of the turns, from the side, when it lies. *Use:* **the signposts show which way it will take:** all arms turn there first. A hole or a Block in its track throws it on its side |
 | **How it changes** | **It gets smaller because it unrolls.** At two thirds and at one third a stretch of road comes off and stays on the ground: on it you run a third faster. The wheel is smaller now, and quicker |
 | **With a friend** | One holds a signpost with the thread as it passes, and swings along; the other brakes it below |
 | **End** | The last turn unrolls. In the middle, on nothing but an old shell, a small armadillo is asleep. It looks up, leaves you the shell (*Great Shell,* the weapon you ride) and trots off, back, the way it came. **The road lies there, across the whole of the Dunes, right to the next land,** and stays: the fastest way in your World |

@@ -34,11 +34,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 ## 2. Open questions
 
-**Open**
-
-| # | The question | Whose |
-|---|---|---|
-| **Q17** | **After Old Hush, Crumb's tip points to Neverback,** who comes in step 3. It may point to Great-Uncle Gulp and into the two new lands now. What does Crumb say at the end of step 2? | Writer |
+**Open:** none.
 
 **Answered.** The rule stands in the linked sheet.
 
@@ -59,6 +55,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | Q20 | [The lands recipe](ticket-lands-maker.md): five lands in 800 × 240, in five slices |
 | Q21 | [Sand and rubble fall](ticket-lands-maker.md#ticket-2d-rules-sand-and-rubble-fall-q21) straight down, a column at a time. The Lead Programmer checks the messages and saving when 2d starts |
 | Q16 | An old World opens, and its time runs. Crumb, Peg, the crooked house and the lands do not come to it. New Worlds are only 800 × 240 |
+| Q17 | Crumb's words are written: [the way](people-and-firsts.md#the-way-to-the-ending), with Great-Uncle Gulp among [the rumours](people-and-firsts.md#rumours-everything-beside-the-way), and [the two signposts](words-step-1.md#the-signposts-at-the-borders-of-the-long-meadow-step-2) |
 | Q18 | Which recipes of stage 2 wait: [the table](crafting-and-home.md#6-everything-else-you-can-make) |
 | Q19 | One version of the saved file for each ticket that adds to it, its number given when it is merged |
 
@@ -86,7 +83,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2g** | Six of the Whitewood | Put a lamp down in the snow and step aside | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-whitewood); **climbing** (Summer Beetle) | After 2c for the Gulp |
 | **2h** | Six of the Dunes | Run after a flag, stand on three planks, lead a caravan to its water | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-singing-dunes) | The two walkers after #68 |
 | **2i** | Six of the Caverns | Nobody is safe under a round polished ring | 2c, 2f, 2g | [Their numbers](first-lands-mobs.md#the-caverns) | Stone Beard after #68 |
-| **2j** | What the lands give | Icicle, Snow Roller, Cold Nose, Thigh Bone, Camel Spit, Scorpion Tail and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | [Seven weapons](weapons-by-step.md#step-2), their materials and recipes | After 2g, 2h |
+| **2j** | What the lands give | Icicle, Snow Roller, Cold Nose, Thigh Bone, Camel Spit, Long Sting and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | [Seven weapons](weapons-by-step.md#step-2), their materials and recipes | After 2g, 2h |
 | **2k** | Great-Uncle Gulp | Dig the shape you want to fight | 2c, #41 | [His fight](boss-fights.md): which shape a hole gives, his attacks, what is pulled out of him, inside him | **Yes** |
 
 **Sky, music, the view behind and the weather of each land** hang on `LandShown` (#66) and need Unity; they come with 2b.

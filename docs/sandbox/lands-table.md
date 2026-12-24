@@ -50,7 +50,7 @@ The World has a wind and now and then a rain, as before. **What you see and feel
 | **Big Green** | rootfruit | **Leaping Tetra,** it takes the bait out of the air | 2 living wood | leaf hopper, drop strider |
 | **Bad Orchard** | – | in the cider: **Tipsy Roach,** it swims on its back | 2 mould silk | flake beetle, fruit snail |
 | **Throat** | – | **Pale Gulper,** with a lamp of its own in its belly | 2 pale jelly | tooth shrimp, blind mite |
-| **Hurry** | – | **Already Gone,** you catch it before it bites | 2 prism glass | spring flea, glass finch |
+| **Hurry** | – | **Too Early,** you catch it before it bites | 2 prism glass | spring flea, glass finch |
 | **Lampcaps** | lampcap | **Lamp Carp,** as before | 2 spores | cap snail, moon mite |
 | **Locked Library** | – | in the ink cellar: **Ink Eel,** as before | 2 ink | book louse, reading mouse |
 | **Toad Court** | siltweed | **Court Carp,** you ask for it, and give it back or say why | 2 green glaze | tadpole, pond skater |

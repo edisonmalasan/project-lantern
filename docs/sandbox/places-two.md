@@ -50,7 +50,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Ice hollow | Dab | 1290 | 330 | 10 | 6 | Under | – | 10×6 open | 0 | tunnel from the Sunk Streets; Dab lies in ice in it |
 | Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
 | Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
-| Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
+| Old Road | Neverback | outer half of the Dunes | surface | 72 | 22 | Singing Dunes | – | 60×18 open | 0 | an old road leads to it |
 | Tank | The Little Minute | 1400 | 190 | 39 | 20 | Deep | – | 35×16 | 0 | tunnel from the Cisterns |
 | Press hall | Stop Press | 660 | 150 | 40 | 24 | Deep | – | 36×14 | 6 | tunnel |
 | Tower room | The Two Who Went Up | 980 | 250 | 40 | 26 | Deep | – | 36×22 | 0 | up through the Heartworks |
@@ -252,7 +252,7 @@ Checked 2026-12-24 from [recipes.json](../../tools/recipes.json): forges 2 to 8,
 | Timber, stone, brass, cold iron, blue copper, singing nickel, clock silver ore | ground | steps 15 and 20 |
 | Magnet iron (Salvage Crane) | Wave's Foot | its ground, step 15 |
 | Cogs, springs (Stilt Wheel) | Wheelhouse | its ground |
-| Riveted plate (Tin Snapper), black water for the drowned watch | Cisterns, the Tank | ground, dry tanks (step 21) that the water version fills; the Tank is built with its boss |
+| Riveted plate (Tin Snapper), black water | Cisterns, the Tank | ground, dry tanks (step 21) that the water version fills; the Tank is built with its boss |
 | Kite cloth, long string (Kite Warden); the Windy rods | Windy Roofs, High Spray | the High Spray's ground, step 15; **today's sheets would not have laid it before step 7** |
 | Pale spring (Latecomer) | Heartworks | its ground |
 | Tight spring (Humming Top) | the Hurry | patches made during play, at the Turning Point |

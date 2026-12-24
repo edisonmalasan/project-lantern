@@ -151,7 +151,7 @@ The World sheet's quotas give about 16 veins, so 168 brass ore, and about 137 po
 
 So after the first hour there is still something to come back for: that is what gate 2 asks. **If a trial shows that Scrap or felt takes longest, give more; never make Mobs slower to find.**
 
-**The first ten minutes, step by step:** timber → workbench → a chest → Scrap from the first Trundler → Springbow → down into the dark → lampcaps → Pocket Candle. Something new about every two minutes.
+**The first ten minutes in step 1's small World** (from step 2 on: [the first two hours](first-two-hours.md)): timber → workbench → a chest → Scrap from the first Trundler → Springbow → down into the dark → lampcaps → Pocket Candle. Something new about every two minutes.
 
 ## 3. Rooms and Residents
 
@@ -194,7 +194,7 @@ By the Game Designer, 2026-12-24, for ticket 2C. First guesses, not played.
 4. **Only one knocks at a time** where you can hear it, so the sound always means one place.
 5. In a group, one waking counts for all. A Resident never dies: if one falls, they are back in their room at the next Bright.
 
-**The first knock is right under the place where you wake**, about 8 Blocks down: a minute of digging that teaches digging.
+**The first knock is right under the place where you wake**, about 8 Blocks down: a minute of digging that teaches digging. **It begins when the World is 4 minutes old** (240 s of its clock), not at once: [the first two hours](first-two-hours.md).
 
 ### Who comes, and when
 
@@ -647,7 +647,6 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Forge 4:* **Kitemaker lamp cage** (10 blue copper, 10 stamps); **Kitemaker coat** (10 blue copper, 10 paper wings); **Kitemaker boots** (10 blue copper, 40 riveted plates); **Clock-hand statue (you can climb it)** (10 hour metal, 4 blue copper); **An upgrade without bars (here to stage 4)** (4 hour metal, 1 bitten iron).
 - *Clock Bench:* **Good Catch** (3 catch teeth, 4 blue copper); **Teleport lamps (a pair)** (4 gems, 6 blue copper, 6 glass); **Great key (starts the Parade, never used up)** (8 cogs, 4 lead pipes).
 - *Workbench:* **See-through tank Blocks** → 10 (2 riveted plates, 10 stone); **Living wood furniture** (4 living wood); **Never-empty bucket (water)** (1 bucket, 8 water pearls); **Big Popper** → 2 (1 blue copper, 3 lamp oil); **Street cannon** (10 blue copper, 6 cogs, 6 riveted plates).
-- *By hand:* **Drowned watch (wakes The Little Minute)** (4 riveted plates, 2 cogs).
 - *Later, step 6, Sewing Table:* **Kite Blue dye** → 2 (1 thread wax, 1 blue copper ore); **Night Blue dye** → 2 (2 Kite Blue dyes, 1 oil).
 - *Later, step 7, Clock Bench:* **Float** → 2 (1 riveted plate, 1 cog).
 - *Later, step 7, Brewing Shelf:* **Tall tonic** → 5 (1 glass, 1 rootfruit, 2 siltweed).
@@ -774,7 +773,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 2 more |
 | Claim ticket | 3 | Night of Lost Things | Any Outfit piece at the stall, Jingle flask, Umbrella Stand |
 | Clapper leather | 3 | Old Hush | Soft Collar, Hand bell |
-| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 30 more |
+| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 29 more |
 | Cold iron ore | 3 | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porter | Cold iron |
 | Frost mint | 3 | Frost Yard | Bite potion, Heat potion, Mint ice and 5 more |
 | Gem | 3 | Glass Cave | House of Candles, Teleport lamps, Gem window and 7 more |
@@ -799,7 +798,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Hour metal | 4 | Fallen Clock Hand; a Falling Hour | Clock-hand statue, An upgrade without bars |
 | Living wood | 4 | Angry Gardener; Wild Glasshouse | Living wood furniture, Gardener's sickle, Garden boots |
 | Bitten iron | 4 | The evil's boss | Forge 4, A weapon or piece upgraded to stage 4, Five Minutes of Morning and 1 more |
-| Riveted plate | 4 | Tin Snapper | Kitemaker boots, See-through tank Blocks, Street cannon and 8 more |
+| Riveted plate | 4 | Tin Snapper | Kitemaker boots, See-through tank Blocks, Street cannon and 7 more |
 | Rootfruit | 4 | Wild Glasshouse | Heat potion, Root pie, Poppy cake and 10 more |
 | Water pearl | 4 | Cisterns | Weather Jar, Never-empty bucket, Kitemaker cage, Spark and 6 more |
 | Bright key | 5 | The Little Minute | Small Fry |

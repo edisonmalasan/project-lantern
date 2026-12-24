@@ -55,6 +55,8 @@ Stage 1, optional, step 2. **Its rules, three attacks and numbers stand:** [the 
 
 **The fight in one sentence:** you are inside your enemy, and you can beat it by moving in.
 
+**So that nobody misses it:** until it is beaten its chimney smokes in the last 3 minutes of each Bright, and in the Dim its window is lit.
+
 **At half its health it begins to believe you, and wants to play.** It is a dog. A new attack comes, *Fetch*: the door flies open, and it throws in something from the garden, a bench, a barrel, a hen house, a letter box. You see its shadow on the floor first.
 
 - **What it brings is furniture.** A bench counts as a chair, a barrel as a table. So nobody is stuck who came with an empty bag, and whoever only hit the stove so far finds out now that there is another way.
