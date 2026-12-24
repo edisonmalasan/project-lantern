@@ -299,6 +299,8 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | From step 7a, **only in a World made before it:** Heart statue; Light statue | 40; 40 | 1,120; 1,120 |
 | | The same: a Mob statue, of an ordinary Mob whose notebook page is full | 40 | 1,120 |
 | **Trim**, 5 | Any change of your looks that you keep, by [the list of what Trim does](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117) | 5 | 45 |
+| **Tam**, 5 | 5 loose parts of one kind: cogs, springs or oil; from step 6 magnet iron; from step 7 tight springs at 28 coins each. Finished machines are Click's | 5 | 45 |
+| | 1 wheel part | 3 | 27 |
 | **Nibble**, 5 | Jar; cage for a small animal | 1; 4 | 9; 36 |
 | | *Gentle hands*, once your notebook has 10 kinds of small animals | 40 | 360 |
 | | From step 7a, **only in a World made before it:** a Nest, of any small animal in your notebook | 10 | 280 |
@@ -308,7 +310,17 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | **Smudge**, 6 | Pot of paint for 30 Blocks, any of the 27 | 2 | 12 |
 | | 30 of a coating: Glowing, Swapped or Unseen | 4 | 76 |
 | | *Paint Thumb* | 40 | 760 |
-| **Oops**, 6 | From step 7: a plunger | 5 | 140 |
+| | Wallpaper for 30 Blocks of wall, in 12 patterns, any of the 27 colours | 2 | 38 |
+| | A picture of a Biome you have been to, 3 × 2 | 10 | 190 |
+| **Mizzen**, 6 | A piece of Ship's furniture | 10 | 190 |
+| | Ship's things, for looks: a steering wheel that turns, a bell, an anchor for the wall, a flag, a ship in a bottle | 10 | 190 |
+| **Sill**, 6 | A map to a chest nobody has opened | 10 | 190 |
+| | A map to a small Biome you have not been in | 15 | 285 |
+| | A map to a rare find, a spare flame or a spare wick you have not taken. One a day | 30 | 570 |
+| **Oops**, 6 | 3 Poppers; 2 Big Poppers | 2; 3 | 12; 39 |
+| | A popper mine: a Popper on its own plate | 3 | 18 |
+| | From step 7: a plunger | 5 | 140 |
+| | After Late Bloomer: 5 shells for the Street Cannon | 10 | 280 |
 | **Bellow**, 7a | 2 clearing bottles, or 2 of any sick ground | 5 | 140 |
 | | 20 clearing chalk | 15 | 420 |
 | | Wind machine; pair of home lamps | 30; 60 | 840; 1,680 |
@@ -316,16 +328,52 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | 3 balls; 3 tees | 1; 1 | 28; 28 |
 | | Buttonhole and flag; kite peg | 3; 3 | 84; 84 |
 | | One of Turf's four kites | 10 | 280 |
+| **Cork**, 7a | 100 special shots whose recipe you know, by the shot's stage | 20 | from 120 |
+| | Practice target: still; one that runs along 8 Blocks | 3; 10 | 84; 280 |
+| **Giddy**, 7a | Another colour for something you ride, or for a cart | 5 | 140 |
+| | Another saddle for it, in 6 kinds, for looks | 10 | 280 |
+| | The stable | 30 | 840 |
+| | *Folding Wheel*, if you have none | 60 | 540 |
 | **Thumb**, 7b | Gardener's sickle | 60 | 1,680 |
 | | 5 Tall tonic | 5 | 65 |
 | **Shoo**, 7b | *Paper Goose*, a kite | 10 | 280 |
+| | A colour or a small hat, for all your Helpers of one weapon | 5 | 140 |
+| | A prop from Cue's shelves that follows you | 15 | 420 |
+| | Goose whistle | 20 | 560 |
+| **Moss**, 7b | 20 lampcap soil | 2 | 56 |
+| | 5 spray spores | 5 | 140 |
+| | 4 cap cushions; a piece of Lampcap furniture | 3; 10 | 84; 280 |
+| | Swaps plants one for one, of the same stage, 20 a day | 0 | 0 |
 | **Jolly**, 7b | Hand bell | 20 | 560 |
 | | 5 paper hats; 10 handfuls of confetti | 2; 1 | 56; 28 |
 | | A string of 8 paper lanterns | 3 | 84 |
 | | A piece of party furniture | 10 | 280 |
 | | 3 fireworks in the shape of a boss | 5 | 140 |
+| **Presto**, 8a | Light potion | 5 | 200 |
+| | Plain crystal ring, for looks, in 7 stones | 10 | 400 |
+| | The hat | 20 | 800 |
+| | Lamp for Sharing | 30 | 1,200 |
 | **Auntie**, 8b | *Flat Teapot*, a kite | 10 | 400 |
+| | Family portrait, 4 × 3 | 10 | 400 |
 | **Old Year**, 8b | 5 wrapping paper | 2 | 80 |
+| | One of the 12 looks of any season, three on show, others every day | 35 | 1,400 |
+| | A decoration of any season | 5 | 200 |
+
+**One line for all weapons in a window** (Cork, Shoo, Presto): 60 Mobs' worth of the weapon's stage, as everywhere. **One line for all furniture:** 10 Mobs' worth a piece.
+
+**What the new things do,** all first guesses:
+
+| Thing | Rule |
+|---|---|
+| **Shell** (Oops) | Only the Street Cannon shoots it. Flies twice as far as anything else from it, clears 5 × 5 of natural ground up to hardness 5, and hits Mobs twice as hard as a Steel weapon of its stage. Never breaks what somebody built, pushes players and does not hurt them |
+| **Practice target** (Cork) | Hangs on a wall or stands. A hit rings, higher the nearer to the middle, and shows the distance. The running one needs 8 free Blocks and moves 4 a second. No drops, no Light |
+| **The stable** (Giddy) | A door 3 wide and 3 high for your Base. Use it: all you ride stands in a row, and you choose. Every player sees their own. It holds no more than your bag does, it is only a nicer way to choose |
+| **Goose whistle** (Shoo) | Aim and use: all your Helpers go to that Spot, at most 20 away, and fight there for 10 s or until you whistle again. Rest 3 s |
+| **A prop that follows** (Shoo) | A tree in a costume, a moon on a stick, a paper wave: walks 2 Blocks behind you. Looks only; takes the place of the pet on show |
+| **Lamp for Sharing** (Presto) | A lamp that holds 10 Light. Hold heal at it to put yours in, use it to take what you lack. Everybody may. It never fills by itself, and gives none while a boss is awake. One for each player in a World |
+| **The hat** (Presto) | Stands in a room. Once a day something else climbs out: a paper rabbit, a string of flags, a dove, a very long scarf. It goes back in after a minute |
+| **Family portrait** (Auntie) | Everybody who is in the World right now stands together, in their Outfits, with names below. It never changes. *The weapon of the same name is another thing: a word for the Writer* |
+| **Map** (Sill) | Marks the place on your map until you have been there. If there is none left, Sill says so and takes no coins |
 
 **The statues** are sold only where the World's maker set none ([seeds](seeds.md#4-statues-step-7a)), and never more than a new Small World has: 8 Heart, 8 Light, 16 Mob statues and 12 Nests for the whole World, one of each kind a Bright. The World counts what was sold. They sell back for a fifth, as everything.
 
