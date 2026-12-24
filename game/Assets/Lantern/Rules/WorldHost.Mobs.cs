@@ -87,7 +87,7 @@ namespace Lantern.Rules
             MobState thief = MobsThere[mob];
             if (!(OwnerOf(mob) is Guest owner))
                 return;
-            Spot feet = FeetOf(owner), its = InTheWorld(thief.X, thief.Y - Mob.Of(thief.Kind).Height / 2);
+            Spot feet = FeetOf(owner), its = InTheWorld(thief.X, thief.Y - Mob.Of(thief.Kind).Height / 2 + Body.Touch);
             bool isNear = owner.Seen is Body seen && MobSpawning.IsNear(seen, new Body(thief.X, thief.Y, 0, 0));
             Thefts.GiveUp(mob, isNear, loose, its, feet);
             IsGivenBack(mob, owner);

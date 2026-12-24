@@ -40,6 +40,8 @@ namespace Lantern.Rules
                 case MessageKind.MobGone:
                 {
                     (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.OutOfReach)));
+                    if (how == 0)
+                        throw new InvalidDataException("It is gone, and not why.");
                     if (mobs.Remove(id, out MobState last))
                         MobGone?.Invoke(id, last, how);
                     return true;
@@ -49,6 +51,8 @@ namespace Lantern.Rules
                     (int id, int coins, List<Stack> things) = Messages.ReadAll(reader, r =>
                     {
                         int mob = r.ReadInt32(), money = r.ReadInt32();
+                        if (money < 0)
+                            throw new InvalidDataException("Nobody gets less than nothing.");
                         var got = new List<Stack>();
                         for (int left = r.ReadByte(); left > 0; left--)
                         {

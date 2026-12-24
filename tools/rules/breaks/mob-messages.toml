@@ -421,3 +421,21 @@ old = '''
                     Got?.Invoke(id, coins, things);
 '''
 new = ''
+
+[[break]]
+name = "it may fall into the ground by a hair"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Mob.Of(thief.Kind).Height / 2 + Body.Touch'
+new = 'Mob.Of(thief.Kind).Height / 2'
+
+[[break]]
+name = "a Mob is gone for no reason"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'if (how == 0)'
+new = 'if (how < 0)'
+
+[[break]]
+name = "a Mob gives less than nothing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'if (money < 0)'
+new = 'if (money < -9)'

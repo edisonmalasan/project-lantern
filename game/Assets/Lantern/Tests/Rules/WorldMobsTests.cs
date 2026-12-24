@@ -312,7 +312,7 @@ namespace Lantern.Tests.Rules
         public void AThiefThatGivesUpNearByDropsItWhereItIs()
         {
             (Pc reed, int thief) = Robbed();
-            Mobs.Set(thief, Mobs[thief].At(180.5f, Ground + 0.75f, true).Doing(MobAct.Flees, now));
+            Mobs.Set(thief, Mobs[thief].At(180.5f, Ground + 0.7499f, true).Doing(MobAct.Flees, now));
             Play(0.3);
             Assert.IsTrue(reed.Guest.Mobs[thief].Carries, "whoever moves it need not know");
             host.MobGivesUp(thief);
@@ -420,6 +420,12 @@ namespace Lantern.Tests.Rules
                 bytes.CopyTo(wrong, at);
                 reed.Guest.Hear(wrong);
             }
+
+            // Gone for no reason, and coins that are taken.
+            reed.Guest.Hear(new byte[] { 77 }.Concat(BitConverter.GetBytes(id)).Append((byte)0).ToArray());
+            byte[] taken = about.First(message => message[0] == 78).ToArray();
+            BitConverter.GetBytes(-4).CopyTo(taken, 5);
+            reed.Guest.Hear(taken);
 
             Assert.AreEqual(before, reed.Guest.Mobs[id]);
             Assert.AreEqual((1, 0, 0), (reed.Guest.Mobs.Count, got, gone));
