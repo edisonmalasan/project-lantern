@@ -69,9 +69,24 @@ namespace Lantern.Rules
         public static readonly Weapon StrayHand = new Weapon(ItemKind.StrayHand, HandStyle.Swing, 0, 0.10, 0.23,
             new Power(10, 1.6f), new Power(10, 1.6f), new Power(10, 2.6f));
 
-        public static readonly Weapon Springbow = StrayHand, PocketCandle = StrayHand;
+        /// <summary>Its strengths are its three clicks. Start is the winding up to the third.</summary>
+        public static readonly Weapon Springbow = new Weapon(ItemKind.Springbow, HandStyle.Wound, 0.45, 0, 0.22,
+            new Power(4, 10f, 14f, 0.70f, 6f), new Power(8, 16f, 20f, 0.80f, 6f), new Power(12, 24f, 28f, 0.85f, 6f));
+
+        /// <summary>Its strengths are the thrown flame and the one that sticks. Both fly the same.</summary>
+        public static readonly Weapon PocketCandle = new Weapon(ItemKind.PocketCandle, HandStyle.Candle, 0.04, 0, 0.32,
+            new Power(8, 7f, 11f, 7f / 11f), new Power(8, 7f, 11f, 7f / 11f));
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
-        public static Weapon Find(ItemKind kind) => throw new NotImplementedException();
+        public static Weapon Find(ItemKind kind) => kind switch
+        {
+            ItemKind.StrayHand => StrayHand,
+            ItemKind.Springbow => Springbow,
+            ItemKind.PocketCandle => PocketCandle,
+            _ => null
+        };
+
+        /// <summary>The least time from one use to the next. A bow can be let go at its first click.</summary>
+        internal double Shortest => (Style == HandStyle.Wound ? Start / Strengths : Start + Hit) + Rest;
     }
 }

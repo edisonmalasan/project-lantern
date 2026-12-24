@@ -7,8 +7,20 @@ namespace Lantern.Rules
     {
         public readonly float X, Y, SpeedX, SpeedY, Falls;
 
-        public ShotPath(float x, float y, float dirX, float dirY, float speed, float falls) => throw new NotImplementedException();
+        /// <summary>The direction may have any length but none.</summary>
+        public ShotPath(float x, float y, float dirX, float dirY, float speed, float falls)
+        {
+            float length = (float)Math.Sqrt(dirX * dirX + dirY * dirY);
+            if (!(length > 0f) || float.IsInfinity(length))
+                throw new ArgumentException($"A shot goes some way, not ({dirX}, {dirY}).");
+            X = x;
+            Y = y;
+            SpeedX = dirX / length * speed;
+            SpeedY = dirY / length * speed;
+            Falls = falls;
+        }
 
-        public (float X, float Y) At(double seconds) => throw new NotImplementedException();
+        public (float X, float Y) At(double seconds) =>
+            ((float)(X + SpeedX * seconds), (float)(Y + SpeedY * seconds - Falls / 2.0 * seconds * seconds));
     }
 }

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -28,17 +30,203 @@ namespace Lantern.Rules
         }
     }
 
-    /// <summary>Only on the Host: what it says to a use and to a hit.</summary>
+    /// <summary>
+    /// Only on the Host: what it says to a use and to a hit (docs/sandbox/first-weapons.md, section 2, "Who decides
+    /// what"). The attacker's PC decides that it hit; the Host asks whether that can be, and takes the damage from its
+    /// own numbers.
+    /// </summary>
     public sealed class WeaponHost
     {
-        public const float Beyond = 0f, PlaceSlack = 0f, TargetRadius = 0f;
+        /// <summary>A hit may be this much further than the weapon reaches: the Host sees a late picture.</summary>
+        public const float Beyond = 2.5f;
+        /// <summary>A use may be said to come from this far from where the Host sees the player.</summary>
+        public const float PlaceSlack = 4f;
+        /// <summary>A shot counts as this wide for targets, so that a near miss counts.</summary>
+        public const float TargetRadius = 0.25f;
 
-        public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted) => throw new NotImplementedException();
+        // More uses in this time than the weapon allows, and these besides, are too many: late messages come in bunches.
+        private const double PaceWindow = 2;
+        private const int LateUses = 2;
+        // How long a use is remembered, how far ahead its time may be said to be, and how unsure that time is.
+        private const double Keep = 5, Ahead = 0.1, Unsure = 0.03;
+        private const double FlightStep = 0.01;
 
-        public void Stopped(int player, int use) => throw new NotImplementedException();
+        private sealed class Made
+        {
+            public Blow Blow;
+            public double Arrived;
+            public HitRefusal Refusal;
+            public bool Stopped;
+            public readonly HashSet<int> Struck = new HashSet<int>();
+        }
 
-        public HitAnswer Hit(int player, int use, int enemy, Body target, double now) => throw new NotImplementedException();
+        private sealed class Attacker
+        {
+            public int LastUse = int.MinValue;
+            public double Time = double.NegativeInfinity;
+            public readonly List<Made> Uses = new List<Made>();
+        }
 
-        public void Forget(int player) => throw new NotImplementedException();
+        private readonly Dictionary<int, Attacker> attackers = new Dictionary<int, Attacker>();
+
+        /// <summary>
+        /// A player's PC says that it used a weapon. bag is what that player carries, seen where the Host sees them.
+        /// accepted is the blow as far as it can be, to hand on to the others: only if the answer is None.
+        /// </summary>
+        public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted)
+        {
+            if (bag == null)
+                throw new ArgumentNullException(nameof(bag));
+            if (!attackers.TryGetValue(said.Player, out Attacker attacker))
+                attackers.Add(said.Player, attacker = new Attacker());
+            attacker.Uses.RemoveAll(one => one.Arrived <= now - Keep);
+
+            accepted = said;
+            // Messages of one player stay in order, and every use has a new number.
+            if (said.Use <= attacker.LastUse)
+                return HitRefusal.UnknownUse;
+            attacker.LastUse = said.Use;
+
+            HitRefusal refusal = Judge(attacker, said, bag, seen, now);
+            if (refusal == HitRefusal.None)
+            {
+                accepted = AsFarAsPossible(attacker, said, now);
+                attacker.Time = accepted.Time;
+            }
+            attacker.Uses.Add(new Made { Blow = accepted, Arrived = now, Refusal = refusal });
+            return refusal;
+        }
+
+        /// <summary>A dash or a knockback broke the start off: nothing of this use hits.</summary>
+        public void Stopped(int player, int use)
+        {
+            Made made = Find(player, use);
+            if (made != null)
+                made.Stopped = true;
+        }
+
+        /// <summary>
+        /// A player's PC says that a use hit. enemy is a number of the caller's choice, the same for a boss and its Boss
+        /// Part; target is where the Host has it.
+        /// </summary>
+        public HitAnswer Hit(int player, int use, int enemy, Body target, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return new HitAnswer(HitRefusal.UnknownUse);
+            if (made.Refusal != HitRefusal.None)
+                return new HitAnswer(made.Refusal);
+
+            Weapon weapon = Weapon.Find(made.Blow.Weapon);
+            bool shot = weapon.Style != HandStyle.Swing;
+            if (made.Struck.Contains(enemy) || shot && made.Struck.Count > 0)
+                return new HitAnswer(HitRefusal.AlreadyHit);
+
+            Power power = weapon.Of(made.Blow.Strength);
+            float distance = shot ? FromFlight(made.Blow, power, target, now) : Gap(target, made.Blow.X, made.Blow.Y);
+            float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
+            if (!(distance <= most))
+                return new HitAnswer(HitRefusal.TooFar);
+
+            int light = made.Struck.Count == 0 ? 1 : 0;
+            made.Struck.Add(enemy);
+            return new HitAnswer(HitRefusal.None, power.Damage, light);
+        }
+
+        /// <summary>The player has left. If they come back, their uses are counted from the start again.</summary>
+        public void Forget(int player) => attackers.Remove(player);
+
+        private Made Find(int player, int use) =>
+            attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
+
+        private static HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now)
+        {
+            Weapon held = Weapon.Find(said.Held);
+            bool hasAWay = float.IsFinite(said.DirX) && float.IsFinite(said.DirY) && (said.DirX != 0f || said.DirY != 0f);
+            if (held == null || Weapon.Find(said.Weapon) == null || !hasAWay)
+                return HitRefusal.UnknownUse;
+            if (!Carries(bag, said.Held, said.Weapon))
+                return HitRefusal.NotCarried;
+
+            // The pace goes by the weapon in the hand, whoever's blow it is.
+            int most = (int)Math.Ceiling(PaceWindow / held.Shortest - 1e-6) + LateUses;
+            if (attacker.Uses.Count(one => one.Refusal == HitRefusal.None && one.Blow.Held == said.Held
+                && one.Arrived > now - PaceWindow) >= most)
+                return HitRefusal.TooOften;
+            return seen.IsWithin(PlaceSlack, said.X, said.Y) ? HitRefusal.None : HitRefusal.TooFar;
+        }
+
+        // The weapon itself, or one that has the other among its parts.
+        private static bool Carries(Bag bag, ItemKind held, ItemKind weapon) => Enumerable.Range(0, Bag.Places)
+            .Select(place => bag[place].Thing)
+            .Any(thing => thing != null && thing.Kind == held && (weapon == held || thing.Parts.Any(part => part.Kind == weapon)));
+
+        // The strength, the time and the size, limited to what can be.
+        private static Blow AsFarAsPossible(Attacker attacker, Blow said, double now)
+        {
+            Weapon weapon = Weapon.Find(said.Weapon);
+            double told = double.IsNaN(said.Time) ? now : said.Time;
+            double time = Math.Max(Math.Max(attacker.Time, now - Keep), Math.Min(now + Ahead, told));
+            int strength = Math.Max(1, Math.Min(weapon.Strengths, said.Strength));
+            // Another weapon's blow asks for its strength outright: there was no hand whose doing could be checked.
+            if (said.Held == said.Weapon)
+                strength = Possible(attacker, weapon, strength, time);
+            // Nothing makes a blow larger than it is yet.
+            float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
+            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, said.DirX, said.DirY, time, strength, size);
+        }
+
+        private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)
+        {
+            // The last two uses of this weapon that counted, the newest first.
+            Blow[] before = attacker.Uses
+                .Where(one => one.Refusal == HitRefusal.None && one.Blow.Weapon == weapon.Kind && one.Blow.Held == weapon.Kind)
+                .Select(one => one.Blow).Reverse().Take(2).ToArray();
+
+            switch (weapon.Style)
+            {
+                case HandStyle.Wound:
+                    // No tighter than the winding since the rest after the last shot allows.
+                    if (before.Length == 0)
+                        return strength;
+                    double clicks = Math.Floor((time - before[0].Time - weapon.Rest + Unsure) / (weapon.Start / weapon.Strengths));
+                    return Math.Max(1, (int)Math.Min(strength, clicks));
+                case HandStyle.Candle:
+                    // A second flame only after a first one and the hold.
+                    bool ready = before.Length > 0 && before[0].Strength == 1 && time - before[0].Time >= Hand.StickHold - Unsure;
+                    return strength == 2 && !ready ? 1 : strength;
+                default:
+                    bool OnBeat(double gap) => gap >= weapon.Shortest - Unsure && gap <= weapon.Shortest + Hand.BeatLate + Unsure;
+                    bool third = before.Length == 2 && before[0].Strength < 3 && before[1].Strength < 3
+                        && OnBeat(time - before[0].Time) && OnBeat(before[0].Time - before[1].Time);
+                    return strength == 3 && !third ? 1 : strength;
+            }
+        }
+
+        // From the target to the nearest side of its box.
+        private static float Gap(Body box, float x, float y)
+        {
+            float across = Math.Max(Math.Abs(x - box.X) - box.Width / 2f, 0f);
+            float up = Math.Max(Math.Abs(y - box.Y) - box.Height / 2f, 0f);
+            return (float)Math.Sqrt(across * across + up * up);
+        }
+
+        // To the line of flight, as far along as the shot can have come by now.
+        private static float FromFlight(Blow blow, Power power, Body target, double now)
+        {
+            var path = new ShotPath(blow.X, blow.Y, blow.DirX, blow.DirY, power.Speed, power.Falls);
+            double end = Math.Min(power.Life, Math.Max(0, now - blow.Time) + Ahead);
+            float nearest = float.PositiveInfinity;
+            for (double time = 0; ; time = Math.Min(end, time + FlightStep))
+            {
+                (float x, float y) = path.At(time);
+                float gap = Gap(target, x, y);
+                if (float.IsNaN(gap))
+                    return gap;
+                nearest = Math.Min(nearest, gap);
+                if (time >= end)
+                    return nearest;
+            }
+        }
     }
 }
