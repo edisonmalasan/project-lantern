@@ -66,6 +66,8 @@ namespace Lantern.Tests.Rules
             fan.Passes(Hall(40, 20), 0.2);
             Assert.AreEqual(12, fan.At(0).X, 0.01);
             Assert.AreEqual(8, fan.At(0).Y, 0.01);
+            fan.Passes(Hall(40, 20), 1);
+            Assert.AreEqual(14, fan.At(0).X, 0.01, "It ends after its way, not after the whole step.");
         }
 
         private static MobAttack Rushing()
