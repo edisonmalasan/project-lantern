@@ -303,6 +303,9 @@ namespace Lantern.Tests.Rules
             // Its middle is a little to your left and below yours.
             sights.ThingsThere[4] = new Body(20.2f, 10.75f, 0.5f, 0.5f);
             Assert.AreEqual(PingOn.Thing, Stick(0, -1).On, "Toward it.");
+            world[new Spot(12, 10)] = world[new Spot(12, 11)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(PingOn.Thing, Stick(0, -1).On, "Toward it, it comes before the wall that way.");
+            world[new Spot(12, 10)] = world[new Spot(12, 11)] = default;
             Assert.AreEqual(PingOn.Mob, Stick(0.1f, 10).On);
             sights.MobsThere.Clear();
             objects = new WorldObjects(world);

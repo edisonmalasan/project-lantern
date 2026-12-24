@@ -2,72 +2,7 @@
 # How this works: tools/break_rules.py
 
 [[break]]
-name = "saves: the list says what is open elsewhere"
-file = "game/Assets/Lantern/Rules/Saves.cs"
-old = 'info.Refusal == null && disk.IsHeld('
-new = 'false && disk.IsHeld('
-
-[[break]]
-name = "saves: a damaged one stays damaged"
-file = "game/Assets/Lantern/Rules/Saves.cs"
-old = 'info.Refusal == null && disk.IsHeld('
-new = 'disk.IsHeld('
-
-[[break]]
-name = "saves: listing takes no lock"
-file = "game/Assets/Lantern/Rules/Saves.cs"
-old = 'disk.IsHeld(NameOf(id, kind) + Lock)'
-new = '!disk.Hold(NameOf(id, kind) + Lock)'
-
-[[break]]
-name = "Folder: a file that is not there"
-file = "game/Assets/Lantern/Rules/Folder.cs"
-old = '''            catch (FileNotFoundException)
-            {
-                return null;
-'''
-new = '''            catch (OverflowException)
-            {
-                return null;
-'''
-
-[[break]]
-name = "pings: what lies under you is not taken when the stick points away"
-file = "game/Assets/Lantern/Rules/Pings.cs"
-old = 'on != PingOn.Mob && along <= 0'
-new = 'false && along <= 0'
-
-[[break]]
 name = "pings: toward it, what lies under you is taken"
 file = "game/Assets/Lantern/Rules/Pings.cs"
 old = ' && (body.X - you.X) * dx + (body.Y - you.Y) * dy <= 0)'
 new = ')'
-
-[[break]]
-name = "pings: a Mob at you is taken wherever you point"
-file = "game/Assets/Lantern/Rules/Pings.cs"
-old = 'on != PingOn.Mob && along <= 0'
-new = 'along <= 0'
-
-[[break]]
-name = "pings: with nothing else, what lies under you"
-file = "game/Assets/Lantern/Rules/Pings.cs"
-old = '''if (behind.HasValue)
-                return behind.Value;'''
-new = ''
-
-[[break]]
-name = "pings: a wall that way beats what lies under you"
-file = "game/Assets/Lantern/Rules/Pings.cs"
-old = '''if (found.HasValue)
-                return found.Value;'''
-new = '''if (found.HasValue)
-                return found.Value;
-            if (behind.HasValue)
-                return behind.Value;'''
-
-[[break]]
-name = "spread: who has no room stays at their own place"
-file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
-old = 'if (start + k * apart <= to + Close)'
-new = 'if (true)'
