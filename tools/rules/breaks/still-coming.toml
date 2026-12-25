@@ -235,8 +235,14 @@ new = 'ToX, ToY, LiesY, At);'
 [[break]]
 name = "no ground within twenty"
 file = "game/Assets/Lantern/Rules/SnowBall.cs"
-old = 'y - half - top <= DeepestFall'
-new = 'y - half - top <= DeepestFall + 1'
+old = 'toY - half - top <= DeepestFall'
+new = 'toY - half - top <= DeepestFall + 1'
+
+[[break]]
+name = "twenty is from where its flight ends"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'toY - half - top <= DeepestFall'
+new = 'y - half - top <= DeepestFall'
 
 [[break]]
 name = "it falls to the first ground"

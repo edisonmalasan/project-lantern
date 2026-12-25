@@ -118,7 +118,7 @@ namespace Lantern.Rules
         {
             if (CellCast.First(world, x, y, toX, toY, WideOf(size) / 2, platformsStop: false) is CellHit hit)
                 (toX, toY) = (hit.X, hit.Y);
-            return new SnowBall(size, x, y, toX, toY, GroundUnder(world, size, toX, toY) ?? toY - DeepestFall, at);
+            return new SnowBall(size, x, y, toX, toY, GroundUnder(world, size, toX, toY, toY) ?? toY - DeepestFall, at);
         }
 
         /// <summary>
@@ -136,17 +136,18 @@ namespace Lantern.Rules
                 return other.Falls >= now ? other : this;
             }
             float y = MiddleAt(now).Y;
-            if (!(GroundUnder(world, Size, ToX, y) is float lies) || now >= Lies && lies != LiesY)
+            if (!(GroundUnder(world, Size, ToX, y, ToY) is float lies) || now >= Lies && lies != LiesY)
                 return null;
             return new SnowBall(Size, FromX, FromY, ToX, ToY, lies, At);
         }
 
-        // Where its middle is when it lies on the first thing under it that carries feet.
-        private static float? GroundUnder(World world, BallSize size, float x, float y)
+        // Where its middle is when it lies on the first thing under y that carries feet. toY: the end of its flight, from which it falls
+        // no further than DeepestFall.
+        private static float? GroundUnder(World world, BallSize size, float x, float y, float toY)
         {
             float half = WideOf(size) / 2;
             int left = (int)Math.Floor(x - half + Body.Touch), right = (int)Math.Floor(x + half - Body.Touch);
-            for (int top = (int)Math.Floor(y - half + Body.Touch); y - half - top <= DeepestFall; top--)
+            for (int top = (int)Math.Floor(y - half + Body.Touch); toY - half - top <= DeepestFall; top--)
                 for (int column = left; column <= right; column++)
                     if (world[new Spot(column, top - 1)].CarriesFeet)
                         return top + half;
