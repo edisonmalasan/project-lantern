@@ -35,13 +35,13 @@ namespace Lantern.Rules
     }
 
     /// <summary>This player's weapon grows back, by the Host's clock. At Until it is whole.</summary>
-    public readonly struct Regrowth
+    public readonly struct GrowingBack
     {
         public readonly int Player;
         public readonly ItemKind Weapon;
         public readonly double From, Until;
 
-        public Regrowth(int player, ItemKind weapon, double from, double until)
+        public GrowingBack(int player, ItemKind weapon, double from, double until)
         {
             Player = player;
             Weapon = weapon;
@@ -55,7 +55,7 @@ namespace Lantern.Rules
     {
         internal readonly List<HitCount> Counts = new List<HitCount>();
         internal readonly List<Splinter> Splinters = new List<Splinter>();
-        internal readonly List<Regrowth> Growing = new List<Regrowth>();
+        internal readonly List<GrowingBack> Growing = new List<GrowingBack>();
 
         internal bool IsEmpty => Counts.Count + Splinters.Count + Growing.Count == 0;
     }
@@ -126,12 +126,12 @@ namespace Lantern.Rules
         /// <summary>It broke off now. If it was short already, it was short all the time.</summary>
         public void Breaks(int player, ItemKind weapon, double now, double lasts)
         {
-            List<Regrowth> growing = Change(default).Growing;
+            List<GrowingBack> growing = Change(default).Growing;
             int before = growing.FindIndex(one => one.Player == player && one.Weapon == weapon);
             double from = before >= 0 && now < growing[before].Until ? growing[before].From : now;
             if (before >= 0)
                 growing.RemoveAt(before);
-            growing.Add(new Regrowth(player, weapon, from, now + lasts));
+            growing.Add(new GrowingBack(player, weapon, from, now + lasts));
         }
 
         /// <summary>This body is gone, or its fight is over. Another one with its number has nothing of it.</summary>

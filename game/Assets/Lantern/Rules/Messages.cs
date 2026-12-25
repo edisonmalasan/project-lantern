@@ -780,7 +780,7 @@ namespace Lantern.Rules
             foreach (Splinter one in marks.Splinters)
                 WriteLasting(writer, one.Maker, one.Weapon, one.From, one.Until);
             writer.Write((ushort)marks.Growing.Count);
-            foreach (Regrowth one in marks.Growing)
+            foreach (GrowingBack one in marks.Growing)
                 WriteLasting(writer, one.Player, one.Weapon, one.From, one.Until);
         }
 
@@ -803,7 +803,7 @@ namespace Lantern.Rules
             for (int left = reader.ReadUInt16(); left > 0; left--)
             {
                 (int player, ItemKind weapon, double from, double until) = ReadLastingOf(reader);
-                marks.Growing.Add(new Regrowth(player, weapon, from, until));
+                marks.Growing.Add(new GrowingBack(player, weapon, from, until));
             }
             return (body, marks);
         }

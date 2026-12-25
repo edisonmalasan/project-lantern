@@ -1,0 +1,523 @@
+# The Icicle, slice 1 of ticket 2j (#64). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "it breaks a hit later"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+BreaksAt = 4'''
+new = '''
+BreaksAt = 5'''
+
+[[break]]
+name = "four splinters fit"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+MostInOne = 3'''
+new = '''
+MostInOne = 4'''
+
+[[break]]
+name = "a splinter sticks longer"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+Sticks = 4'''
+new = '''
+Sticks = 5'''
+
+[[break]]
+name = "it grows back later on stone"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+Regrows = 2'''
+new = '''
+Regrows = 3'''
+
+[[break]]
+name = "it grows back later in the cold"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+RegrowsInTheCold = 1'''
+new = '''
+RegrowsInTheCold = 2'''
+
+[[break]]
+name = "driven in for less"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+DrivenIn = 16'''
+new = '''
+DrivenIn = 15'''
+
+[[break]]
+name = "a friend drives it in for less"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+DrivenInByAFriend = 24'''
+new = '''
+DrivenInByAFriend = 16'''
+
+[[break]]
+name = "a stump is as long as a whole one"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''
+new Power(9, 0.9f)'''
+new = '''
+new Power(9, 1.6f)'''
+
+[[break]]
+name = "on a thread only half round"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+swing.Thread.IsNothing ? ShotPath.Way(swing.DirX, swing.DirY) : (0f, 0f)'''
+new = '''
+ShotPath.Way(swing.DirX, swing.DirY)'''
+
+[[break]]
+name = "all round without a thread"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+swing.Thread.IsNothing ? ShotPath.Way(swing.DirX, swing.DirY) : (0f, 0f)'''
+new = '''
+(0f, 0f)'''
+
+[[break]]
+name = "it reaches any distance"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+x * x + y * y <= reach * reach + 1e-4f && '''
+new = '''
+'''
+
+[[break]]
+name = "it goes through walls"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+
+                && CellCast.First(world, swing.X, swing.Y, swing.X + x, swing.Y + y, 0f, platformsStop: false) == null'''
+new = '''
+'''
+
+[[break]]
+name = "a Platform hides what is behind it"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+platformsStop: false'''
+new = '''
+platformsStop: true'''
+
+[[break]]
+name = "only the nearest place counts"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+Sees(Math.Min(right, left + i * Look), Math.Min(top, bottom + j * Look))'''
+new = '''
+false'''
+
+[[break]]
+name = "a corner is not enough"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+Crosses(left, right, bottom, top, -way.Y, way.X) is float along && '''
+new = '''
+false && Crosses(left, right, bottom, top, -way.Y, way.X) is float along && '''
+
+[[break]]
+name = "counts of all bodies' weapons are one"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+marks.Counts.Find(one => one.Player == player && one.Weapon == weapon)'''
+new = '''
+marks.Counts.Find(one => one.Player == player)'''
+
+[[break]]
+name = "counts of all players are one"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+marks.Counts.Find(one => one.Player == player && one.Weapon == weapon)'''
+new = '''
+marks.Counts.Find(one => one.Weapon == weapon)'''
+
+[[break]]
+name = "every weapon is short with one"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+one.Player == player && one.Weapon == weapon && at >= one.From'''
+new = '''
+one.Player == player && at >= one.From'''
+
+[[break]]
+name = "a use before the break was with the stump"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+at >= one.From && at < one.Until'''
+new = '''
+at < one.Until'''
+
+[[break]]
+name = "at its last moment it is still short"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+at >= one.From && at < one.Until'''
+new = '''
+at >= one.From && at <= one.Until'''
+
+[[break]]
+name = "the newest goes when there are too many"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+there.RemoveAt(0)'''
+new = '''
+there.RemoveAt(there.Count - 1)'''
+
+[[break]]
+name = "at its last moment a splinter still sticks"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+if (now < one.Until)'''
+new = '''
+if (now <= one.Until)'''
+
+[[break]]
+name = "an old splinter is driven in"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+if (now < one.Until)'''
+new = '''
+if (true)'''
+
+[[break]]
+name = "a second break forgets the first"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+before >= 0 && now < growing[before].Until ? growing[before].From : now'''
+new = '''
+now'''
+
+[[break]]
+name = "a later break counts from the first"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+before >= 0 && now < growing[before].Until ? growing[before].From : now'''
+new = '''
+before >= 0 ? growing[before].From : now'''
+
+[[break]]
+name = "a second break lasts beside the first"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+growing.RemoveAt(before);'''
+new = '''
+{ }'''
+
+[[break]]
+name = "a body that is gone keeps its marks"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+if (on.Remove(body))'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a fall takes nobody's counts"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+Falls(int player) => Remove(marks => marks.Counts.RemoveAll(one => one.Player == player))'''
+new = '''
+Falls(int player) => Remove(marks => 0)'''
+
+[[break]]
+name = "a fall takes everybody's counts"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+Falls(int player) => Remove(marks => marks.Counts.RemoveAll(one => one.Player == player))'''
+new = '''
+Falls(int player) => Remove(marks => marks.Counts.RemoveAll(one => true))'''
+
+[[break]]
+name = "whoever leaves leaves their splinters"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+marks.Splinters.RemoveAll(one => one.Maker == player)'''
+new = '''
+0'''
+
+[[break]]
+name = "whoever leaves is still short"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+ + marks.Growing.RemoveAll(one => one.Player == player)'''
+new = '''
+'''
+
+[[break]]
+name = "old splinters stay"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+marks.Splinters.RemoveAll(one => now >= one.Until)'''
+new = '''
+0'''
+
+[[break]]
+name = "what has grown back stays in the list"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = '''
+
+            + marks.Growing.RemoveAll(one => now >= one.Until)'''
+new = '''
+'''
+
+[[break]]
+name = "other weapons count as well"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = '''
+blow.Weapon != ItemKind.Icicle || '''
+new = '''
+'''
+
+[[break]]
+name = "the fallen gain counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = '''
+ || !asked.Guest.Stands'''
+new = '''
+'''
+
+[[break]]
+name = "it never breaks"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = '''
+before + 1 >= Icicle.BreaksAt'''
+new = '''
+false'''
+
+[[break]]
+name = "the count goes on after the break"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = '''
+breaks ? 0 : before + 1'''
+new = '''
+before + 1'''
+
+[[break]]
+name = "it is short as long on snow"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = '''
+Slippery.IsInTheCold(world, Ice, asked.Seen) ? Icicle.RegrowsInTheCold : Icicle.Regrows'''
+new = '''
+Icicle.Regrows'''
+
+[[break]]
+name = "everywhere is snow"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = '''
+Slippery.IsInTheCold(world, Ice, asked.Seen) ? Icicle.RegrowsInTheCold : Icicle.Regrows'''
+new = '''
+Icicle.RegrowsInTheCold'''
+
+[[break]]
+name = "whoever comes later hears nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            TellAllMarks(guest);
+'''
+new = '''
+'''
+
+[[break]]
+name = "nothing is over"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = '''
+            Weapons.Marks.Passes(clock);
+'''
+new = '''
+'''
+
+[[break]]
+name = "clear ice is not cold"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = '''
+BlockKind.Ice or BlockKind.ClearIce or BlockKind.Snow'''
+new = '''
+BlockKind.Ice or BlockKind.Snow'''
+
+[[break]]
+name = "snow is not cold"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = '''
+BlockKind.Ice or BlockKind.ClearIce or BlockKind.Snow'''
+new = '''
+BlockKind.Ice or BlockKind.ClearIce'''
+
+[[break]]
+name = "a strip is not cold"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = '''
+ or BlockKind.Snow || HasStrip(strips, ground, at))'''
+new = '''
+ or BlockKind.Snow)'''
+
+[[break]]
+name = "a PC says whether it is whole"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+weapon.Kind == ItemKind.Icicle ? Icicle.StrengthAt(Marks, player, time) :'''
+new = '''
+weapon.Kind == ItemKind.Icicle ? strength :'''
+
+[[break]]
+name = "who leaves is not forgotten"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+            Marks.Forget(player);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the Host believes hits through walls"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room)'''
+new = '''
+false'''
+
+[[break]]
+name = "everybody drives it in as a friend"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend'''
+new = '''
+Icicle.DrivenInByAFriend'''
+
+[[break]]
+name = "a friend drives it in as its maker"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend'''
+new = '''
+Icicle.DrivenIn'''
+
+[[break]]
+name = "a blow that does nothing drives it in"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+if (damage > 0 && splinter is Splinter driven)'''
+new = '''
+if (splinter is Splinter driven)'''
+
+[[break]]
+name = "a splinter is never used up"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                Weapons.Marks.Spend(body, driven);
+'''
+new = '''
+                { }
+'''
+
+[[break]]
+name = "a blow that does nothing counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+if (damage > 0 && own is Blow counts)'''
+new = '''
+if (own is Blow counts)'''
+
+[[break]]
+name = "a weak back doubles the splinter"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                    damage = it.DamageFrom(damage, from, fromY);
+                    if (damage > 0)
+                        damage += drivenIn;
+'''
+new = '''
+                    damage = it.DamageFrom(damage + drivenIn, from, fromY);
+'''
+
+[[break]]
+name = "a boss is not told of the splinter"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+BossStruck(target, player, damage + drivenIn)'''
+new = '''
+BossStruck(target, player, damage)'''
+
+[[break]]
+name = "a boss is not told how much is driven in"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+DrivenIn = drivenIn;'''
+new = '''
+DrivenIn = 0;'''
+
+[[break]]
+name = "what was driven in is said for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                    DrivenIn = 0;
+'''
+new = '''
+'''
+
+[[break]]
+name = "the next Mob has its marks"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            Weapons.Marks.Gone(HitTarget.Mob(mob));
+'''
+new = '''
+'''
+
+[[break]]
+name = "the next fight has the marks of the last"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                Weapons.Marks.Gone(HitTarget.Boss(now.Boss));
+'''
+new = '''
+'''
+
+[[break]]
+name = "a part that comes again has its marks"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = '''
+            Weapons.Marks.Gone(HitTarget.BossPart(there.Now.Boss, part));
+'''
+new = '''
+'''
+
+[[break]]
+name = "a fall is not heard of"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            Weapons.Marks.Falls(player);
+'''
+new = '''
+'''
+
+[[break]]
+name = "nobody hears of marks"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            TellMarks();
+'''
+new = '''
+'''
+
+[[break]]
+name = "no hit is a count"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+if (count == 0)
+                    throw new InvalidDataException("No hit is no count.");'''
+new = '''
+'''
+
+[[break]]
+name = "any Item is a weapon here"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+Weapon.Find(weapon) != null ? weapon : throw new InvalidDataException("There is no such weapon.")'''
+new = '''
+weapon'''
