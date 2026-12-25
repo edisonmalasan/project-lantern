@@ -63,9 +63,10 @@ Planned on 2026-12-25 for [step 1](sandbox/roadmap.md#step-1-in-tickets) and [st
 2. **What it is made of tells you what it is.** A Mob sounds like its own body: wood, cloth, jelly, stone, shears. Cracked bronze is Old Hush's alone. Good news is a small clear glass note, and no Mob or Block has a clear note: digging glass only splinters. Your thread is a string, on D and A.
 3. **Every Mob warns in the same way:** its own voice, rising, and it stops the moment the attack begins. So you know *when* without knowing the Mob, and *which* once you do.
 4. **Never by ear alone.** Everything here also has something to see. What can only be heard is never needed.
-5. **When much happens at once, the warnings win.** Order: boss warning, Mob warning at you, you are hurt, a friend needs you, your own hits, all else. The lower ones get quieter for that moment. Of one kind at most 3 sound together, of all at most 24.
+5. **When much happens at once, the warnings win.** Order: boss warning, Mob warning at you, you are hurt, a friend needs you, your own hits, all else. The lower ones get quieter for that moment. Of one kind at most 3 sound together, of all at most 24. The four that warn by falling silent (below) are never turned down or cut off while they are near, or a louder sound would make a silence that is no warning.
 6. **Four knocks that must not be mixed up:** Crumb and Peg knock three times softly on wood, then pause. The Doorknocker is dry iron, twice. Stone Beard taps stone evenly and never pauses. The hanging Bell is one dull thud in cloth.
-7. **Small bells of ours stay small.** *Low Note, Bell Pull, Sleepy Bells* and *Under Glass* are fork, cord, sleepy tin and glass, all short. Only the winning hour rings out long and clean.
+7. **Four ticks that must not be mixed up:** the city's clock is far, low and slow. The Stray Hand is near, high and dry. *Ticking* is two of thin glass. `mob-near` is soft wood.
+8. **Small bells of ours stay small.** *Low Note, Bell Pull, Sleepy Bells* and *Under Glass* are fork, cord, sleepy tin and glass, all short. Only the winning hour rings out long and clean.
 
 ### How to read the table
 
@@ -137,13 +138,24 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `potion`, `eat` | It worked | near | 3 | A |
 | `gear-on`, `gear-off` | Something worn has changed | you | 2 | B |
 
-During a boss fight Rarities 4 to 6 play only their first stroke; the whole show comes after it. If several things drop at once, only the rarest is heard.
+If several things drop at once, only the rarest is heard.
+
+### Four rules for whoever builds this into the game
+
+From [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds). Each needs a test in `GameSoundTests`.
+
+| # | Rule | Why |
+|---|---|---|
+| 1 | **While a boss's warning sounds, digging, placing and picking up play 6 dB softer** (half as large), your own and your friends'. Down within 0.05 s, up again in 0.2 s. They never stop | At the worst moment digging covers half of one stroke of the Toll |
+| 2 | **At most 4 `pickup` sounds in any one second.** The rest are silent; the picture shows how many things came | 24 at once are 6 dB louder than one |
+| 3 | **In a boss fight only the first stroke of Rarities 4 to 6 plays.** The whole show comes when the fight is over | Midnight gets faster and faster, exactly as Snare does |
+| 4 | **After Old Hush the show waits 8 seconds** | His hour must die away first |
 
 ### You and your friends
 
 | File | It tells you | Who | Loud | When |
 |---|---|---|---|---|
-| `step-<group>-1..3` | What you walk on, one step in three sounding | near | 1 | A |
+| `step-hard-1..3`, `step-soft-1..3`, `step-snow-1..3` | What you walk on, one step in three sounding: *hard* is stone, ore, brick, timber, glass and ice; *soft* is soil and all loose ground but snow | near | 1 | A |
 | `jump`, `land`, `dash` | Your own body answers | near | 2 | A, *draft* |
 | `ice-slide` (loop) | You are sliding | you | 1 | B |
 | `tether-hold`, `tether-let-go` | The thread holds, or not. D up to A; back down | near | 3 | A, *draft* |
@@ -199,7 +211,7 @@ All *near*, start 2, hit 4 unless it says otherwise. Every weapon's files begin 
 
 ### Mobs
 
-Four sounds for each: **warning** (*near*, 5, as long as its warning), **strike** (4), **hit** (3) and **beaten** (4). *Hit* and *beaten* are shared by what it is made of: `mob-<cloth, wood, metal, jelly, stone, ice>-hit-1..2` and `-beaten`. So only the first two are listed. File: `<name>-warning`, `<name>-strike`.
+Four sounds for each: **warning** (*near*, 5, as long as its warning), **strike** (4), **hit** (3) and **beaten** (4). *Strike, hit* and *beaten* are shared by what it is made of: `mob-<cloth, wood, metal, jelly, stone, ice>-strike`, `-hit-1..2` and `-beaten`. Only a strike that travels or changes something has a file of its own. So the table has the warnings, `<name>-warning`, and what is special.
 
 | Mob | The warning you hear | When |
 |---|---|---|
@@ -287,9 +299,9 @@ One piece for each land, 48 to 64 seconds, built like *The Bell*: layers that st
 |---|---|---|---|
 | `land-meadow` | Sunny, 3/4, plucked and light. The two threads tune is easiest to know here | Bright, Dim, below, friend | B, first piece |
 | `land-city` | Slow ticking, wet echo, far lamps humming | ground, friend | A |
-| `land-whitewood` | Few notes, much air, glass and a high bowed line | Bright, Dim, below, friend | B |
+| `land-whitewood` | Few notes and much air: breath, as over the neck of a bottle. No bowed line, which would be a friend who is not there, and no clear glass, which is good news | Bright, Dim, below, friend | B |
 | `land-dunes` | A wide low hum that slides, a drum far away | Bright, Dim, below, friend | B |
-| `land-caverns` | Hardly music: long low notes, one drop at a time | ground, friend | B |
+| `land-caverns` | Hardly music: long low notes, far apart. No falling drops: *Nine Hundred Years* warns by its drop stopping | ground, friend | B |
 | `boss-uncle` | Heavy, merry, a round dance that gets quicker as he shrinks | hill, shape, half health, friend | B |
 | `boss-home` | A waltz in a house that sways; calmer with each piece of furniture | angry, calmer, friend | B |
 | `night-lost-things` | A tune with holes. Each pair closes one | odd, filled, friend | B |
@@ -297,7 +309,7 @@ One piece for each land, 48 to 64 seconds, built like *The Bell*: layers that st
 | File | It tells you | Who | Loud | When |
 |---|---|---|---|---|
 | `dim-begins`, `bright-begins` | Go home; or come out. The clock is wound, once down, once up | all | 4 | B |
-| `air-meadow`, `-city`, `-whitewood`, `-dunes`, `-caverns` (loops) | Where you are, with the music off: wind in grass, pipes, silence that creaks, singing sand, drops | you | 1 | A for the city, B |
+| `air-meadow`, `-city`, `-whitewood`, `-dunes`, `-caverns` (loops) | Where you are, with the music off: wind in grass, pipes, silence that creaks, singing sand, a slow draught through the rock (no drops) | you | 1 | A for the city, B |
 | `weather-rain`, `-snowfall`, `-sandstorm` (loops) | The weather of your land. They grow over some seconds | you | 2 | B |
 
 - **Friend layer:** plays while a friend is within a screen of you, in every land. It is idea 1, the whole game long.
@@ -306,9 +318,9 @@ One piece for each land, 48 to 64 seconds, built like *The Bell*: layers that st
 
 ### How much that is, and what I would leave out first
 
-About 400 effect files (counted roughly), most under half a second, and 26 layers of music. The effects are small. The music is about 250 MB if every layer is stereo, or half of that in mono.
+About 350 effect files (counted roughly), most under half a second, and 26 layers of music. The effects are small. The music is about 250 MB if every layer is stereo, or half of that in mono.
 
-If it is too much: first the friend layers of the Whitewood and the Dunes, then `strike` sounds of Mobs, then footsteps by group. **Never:** a warning, digging, the five Rarities, Crumb's knock.
+If it is too much: first footsteps, then the Dim layers of the Whitewood and the Dunes. **Never:** a warning, digging, the five Rarities, Crumb's knock, the friend layers.
 
 ### Open questions
 
