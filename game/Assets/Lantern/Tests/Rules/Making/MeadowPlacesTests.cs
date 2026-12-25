@@ -190,7 +190,7 @@ namespace Lantern.Tests.Rules
                         Assert.AreEqual(WallKind.Stone, made.World[spot].Wall, $"{of}: {spot}");
                         if (made.Objects[spot]?.Kind == ObjectKind.OldBed)
                             beds++;
-                        else
+                        else if (y > Flat + 1 || !(made.Objects[spot]?.Kind is ObjectKind.Pot or ObjectKind.ScrapHeap or ObjectKind.Chest))
                             Assert.IsNull(made.Objects[spot], $"{of}: {spot}");
                     }
                 Assert.AreEqual(2, beds, of);
@@ -232,7 +232,8 @@ namespace Lantern.Tests.Rules
         {
             foreach (Find find in made.Plan.Finds)
             {
-                if (find.Kind != FindKind.Pot && find.Kind != FindKind.Bed && find.Kind != FindKind.Tree)
+                // Below are the pots of the City.
+                if (find.Kind != FindKind.Pot && find.Kind != FindKind.Bed && find.Kind != FindKind.Tree || find.Spot.Y < Down)
                     continue;
                 Assert.That(find.Spot.X, Is.InRange(From, To), $"{of}: {find}");
                 Assert.IsTrue(made.IsAtHand(find.Spot), $"{of}: {find}");

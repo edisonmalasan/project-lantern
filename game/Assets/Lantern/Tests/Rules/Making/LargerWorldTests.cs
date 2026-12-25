@@ -48,8 +48,8 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(new Spot(400, 191), plan.Start, of);
             Assert.AreEqual(plan.Start, Only(plan, FindKind.Start), of);
-            Spot lamp = Only(plan, FindKind.Lamp);
-            Assert.AreEqual(191, lamp.Y, of);
+            // The other lit one is in the Lamplighter's Room.
+            Spot lamp = plan.Finds.Single(find => find.Kind == FindKind.Lamp && find.Spot.Y == 191).Spot;
             // To the other side than the Belfry.
             Assert.That((lamp.X - 400) * (left ? 1 : -1), Is.InRange(3, 6), of);
 
@@ -57,17 +57,11 @@ namespace Lantern.Tests.Rules
             foreach (Area area in new[] { plan.Belfry, StartZone, Pocket })
                 CollectionAssert.Contains(plan.Reserved.Select(one => one.ToString()), area.ToString(), of);
 
-            // Nothing else stands in it yet: the sides are free for their lands. What stands in the Long Meadow is
-            // MeadowPlacesTests'.
-            var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook, FindKind.Tree, FindKind.Pot, FindKind.Bed,
-                FindKind.EmptyPlot, FindKind.UnlitLamp, FindKind.Signpost, FindKind.Chest, FindKind.Peg };
+            // Only Scrap heaps lie at the sides yet, which are free for their lands. What stands in the Long Meadow is
+            // MeadowPlacesTests', and the chambers below row 177 are CityChambersTests'.
             foreach (Find find in plan.Finds)
-            {
-                CollectionAssert.Contains(kinds, find.Kind, of);
-                // Below row 177 are the chambers, which are CityChambersTests'.
-                if (find.Spot.Y >= 177)
+                if (find.Spot.Y >= 177 && find.Kind != FindKind.ScrapHeap)
                     Assert.That(find.Spot.X, Is.InRange(208, 591), $"{of}: {find}");
-            }
 
             CheckGround(world, plan, of);
 

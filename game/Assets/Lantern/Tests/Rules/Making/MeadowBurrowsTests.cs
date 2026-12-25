@@ -35,8 +35,8 @@ namespace Lantern.Tests.Rules
                 for (int i = 1; i < dens.Length; i++)
                     Assert.IsTrue(dens.Take(i).All(other => other.ColumnsFrom(dens[i]) >= 4), $"{of}: {dens[i]} is too near to another");
 
-                Find chest = plan.Finds.Single(find => find.Kind == FindKind.Chest);
-                Assert.IsTrue(dens.Any(den => den.Y == chest.Spot.Y && den.HasColumn(chest.Spot.X)), $"{of}: {chest}");
+                Assert.AreEqual(1, plan.Finds.Count(find => find.Kind == FindKind.Chest
+                    && dens.Any(den => den.Y == find.Spot.Y && den.HasColumn(find.Spot.X))), $"{of}: a chest in one of the dens");
 
                 // Three ways down, each open to the sky or under one platform, and each leads into a burrow.
                 int[][] shafts = parts.Select(part => MeadowGroundTests.ShaftOf(part).ToArray()).Where(shaft => shaft.Length > 0).ToArray();
