@@ -253,6 +253,7 @@ namespace Lantern.Tests.Rules
             Spot spot = Stands(kind, 162);
             Pc reed = Joined(1);
             Assert.IsTrue(HostsBag(reed).TakeOff(WearPlace.Of(Tool.Axe), ItemKind.Axe));
+            reed.Guest.Mark(1, true, reed.Body);
             Play(0.5);
             Assert.AreEqual(0, reed.Character.Bag.PowerOf(Tool.Axe));
             Refusal says = kind == ObjectKind.Tree ? Refusal.PickTooWeak : Refusal.None;
@@ -554,6 +555,7 @@ namespace Lantern.Tests.Rules
             Spot spot = Stands(ObjectKind.Chest, 162);
             Pc reed = Joined(1), friend = Joined(2, 163.5f);
             friend.Guest.OpenChest(spot, friend.Body);
+            reed.Guest.Mark(1, true, reed.Body);
             Play(0.5);
             byte[] before = HostsBag(reed).Pack(), theirs = friend.Guest.ChestAt(spot).Pack();
             byte[] stay = reed.ToHost.Sent.Last(message => message[0] >= 3);
