@@ -1,0 +1,64 @@
+# Recheck the changed proofs of Rooms (#90).
+
+[[break]]
+name = "a resident twice is read"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'resident <= last'
+new = 'resident < last'
+
+[[break]]
+name = "a new card leaves the old one open"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = '''
+        {
+            StopWatching(asked.Guest);
+'''
+new = '''
+        {
+'''
+
+[[break]]
+name = "a door is watched from where they are not"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = 'asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach)'
+new = '!objects.Reaches(asked.There, it, Body.Reach)'
+
+[[break]]
+name = "the Host keeps checking a room after its card is shut"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = '''
+            if (guest.Watch != null)
+                rooms.Stop(guest.Watch);'''
+new = ''
+
+[[break]]
+name = "everybody hears of every door"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = 'if (changed.Contains(guest.Watch))'
+new = 'if (guest.Watch != null)'
+
+[[break]]
+name = "the door shows a card though it is gone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'watched is Spot door && Objects[door]?.Kind == ObjectKind.Door ? doorSays : null'
+new = 'doorSays'
+
+[[break]]
+name = "unknown ground is asked about"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = '!IsIn || Ground != null && Ground.IsUnknown(spot) ? null'
+new = '!IsIn ? null'
+
+[[break]]
+name = "an answer to the card before is shown"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'if (door == watched)'
+new = 'if (watched != null)'
+
+[[break]]
+name = "a card that is shut still shows"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = '''
+            watched = null;
+            doorSays = null;'''
+new = '            doorSays = null;'
