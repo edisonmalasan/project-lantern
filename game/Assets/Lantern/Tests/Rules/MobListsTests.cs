@@ -64,7 +64,8 @@ namespace Lantern.Tests.Rules
             foreach (LandKind land in Enum.GetValues(typeof(LandKind)))
             {
                 MobList list = MobLists.Real.Of(land);
-                string name = land == LandKind.SunkCity ? "Sunk City" : land == LandKind.LongMeadow ? "Long Meadow" : land.ToString();
+                string name = land == LandKind.SunkCity ? "Sunk City" : land == LandKind.LongMeadow ? "Long Meadow"
+                    : land == LandKind.SingingDunes ? "Singing Dunes" : land.ToString();
                 // Those that are made: the Meadow has more on its sheet.
                 string[] made = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1).Select(kind => Mob.Of(kind).Name).ToArray();
                 string Said(string when) => string.Join(", ", (rows.SingleOrDefault(row => row[0] == name && row[1] == when)?[2] ?? "")
