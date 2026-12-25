@@ -1,0 +1,161 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+namespace Lantern.Rules
+{
+    // Crumb's shop, docs/sandbox/ticket-shop.md: what is said about it, and what of it a World keeps.
+
+    /// <summary>Which of the six things a player asks of a shop. The numbers are sent: never change one.</summary>
+    internal enum ShopWish : byte
+    {
+        Open = 1,
+        Buy = 2,
+        Sell = 3,
+        Swap = 4,
+        TakeBack = 5,
+        Close = 6
+    }
+
+    /// <summary>Why a shop is shut. None while it is open and before it ever was. The numbers are sent: never change one.</summary>
+    public enum ShopClosed : byte
+    {
+        None = 0,
+        /// <summary>The player shut it.</summary>
+        Chose = 1,
+        Hit = 2,
+        ResidentHit = 3,
+        SentHome = 4,
+        Fell = 5,
+        Away = 6
+    }
+
+    /// <summary>One row of "Just sold": what was sold, what was paid for all of it, and the number by which it is taken back.</summary>
+    public readonly struct SoldRow
+    {
+        public readonly int Number;
+        public readonly Stack Things;
+        public readonly int Coins;
+
+        public SoldRow(int number, Stack things, int coins)
+        {
+            Number = number;
+            Things = things;
+            Coins = coins;
+        }
+    }
+
+    /// <summary>What the Host last told a player about their shop. It is theirs alone.</summary>
+    public sealed class ShopNow
+    {
+        internal const int MostRows = 40;
+        internal const float KeptSeconds = 60;
+
+        public readonly bool IsOpen;
+        /// <summary>Whose shop it is, or was. None before the first.</summary>
+        public readonly ResidentKind With;
+        public readonly ShopClosed Why;
+        /// <summary>How many Rest potions they bought today in this World.</summary>
+        public readonly int PotionsToday;
+        public readonly IReadOnlyList<SoldRow> Rows;
+        /// <summary>While it is shut, how long the rows were still kept when this was said.</summary>
+        public readonly float SecondsLeft;
+
+        internal ShopNow(bool isOpen, ResidentKind with, ShopClosed why, int potionsToday, IReadOnlyList<SoldRow> rows, float secondsLeft)
+        {
+            IsOpen = isOpen;
+            With = with;
+            Why = why;
+            PotionsToday = potionsToday;
+            Rows = rows;
+            SecondsLeft = secondsLeft;
+        }
+
+        internal static readonly ShopNow Never = new ShopNow(false, ResidentKind.None, ShopClosed.None, 0, Array.Empty<SoldRow>(), 0);
+
+        internal void Write(BinaryWriter writer)
+        {
+            writer.Write(IsOpen);
+            writer.Write((byte)With);
+            writer.Write((byte)Why);
+            writer.Write((ushort)Math.Min(PotionsToday, ushort.MaxValue));
+            writer.Write((byte)Rows.Count);
+            foreach (SoldRow row in Rows)
+            {
+                writer.Write(row.Number);
+                writer.Write((ushort)row.Things.Count);
+                writer.Write(row.Coins);
+                PackedBag.Write(writer, row.Things.Thing);
+            }
+            writer.Write(SecondsLeft);
+        }
+
+        internal static ShopNow Read(BinaryReader reader)
+        {
+            bool isOpen = PackedRecord.ReadYesOrNo(reader);
+            var with = (ResidentKind)Messages.ReadUpTo(reader, (int)ResidentKind.Peg);
+            var why = (ShopClosed)Messages.ReadUpTo(reader, (int)ShopClosed.Away);
+            int potions = reader.ReadUInt16();
+            var rows = new SoldRow[Messages.ReadUpTo(reader, MostRows)];
+            for (int i = 0; i < rows.Length; i++)
+            {
+                int number = reader.ReadInt32(), count = reader.ReadUInt16(), coins = reader.ReadInt32();
+                if (coins < 0)
+                    throw new InvalidDataException("Nobody was paid less than nothing.");
+                rows[i] = new SoldRow(number, new Stack(Messages.ReadThing(reader), count), coins);
+            }
+            float left = Messages.ReadNumber(reader);
+            if (left < 0 || left > KeptSeconds)
+                throw new InvalidDataException("Nothing is kept so long.");
+            return new ShopNow(isOpen, with, why, potions, rows, left);
+        }
+    }
+
+    /// <summary>
+    /// How much of what has a limit each character bought in this World, and on which day: saved with the World, so
+    /// that the coins that the World keeps and the count are of the same moment. Only the last day of each counts.
+    /// </summary>
+    public sealed class WorldShop
+    {
+        private const char Mark = 'H';
+
+        private SortedDictionary<(Guid, ItemKind), (long Day, int Count)> bought =
+            new SortedDictionary<(Guid, ItemKind), (long, int)>();
+
+        /// <summary>How many this character bought on this day.</summary>
+        public int Bought(Guid character, ItemKind kind, long day) =>
+            bought.TryGetValue((character, kind), out (long Day, int Count) last) && last.Day == day ? last.Count : 0;
+
+        internal void Buys(Guid character, ItemKind kind, long day) =>
+            bought[(character, kind)] = (day, Bought(character, kind, day) + 1);
+
+        internal byte[] Pack() => PackedRecord.Write(Mark, writer =>
+        {
+            writer.Write(bought.Count);
+            foreach (KeyValuePair<(Guid Who, ItemKind Kind), (long Day, int Count)> one in bought)
+            {
+                writer.Write(one.Key.Who.ToByteArray());
+                writer.Write((ushort)one.Key.Kind);
+                writer.Write(one.Value.Day);
+                writer.Write(one.Value.Count);
+            }
+        });
+
+        internal void Unpack(byte[] packed) => bought = PackedRecord.Read(packed, Mark, reader =>
+        {
+            var read = new SortedDictionary<(Guid, ItemKind), (long, int)>();
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                Guid who = Messages.ReadId(reader);
+                ItemKind kind = Item.Of((ItemKind)reader.ReadUInt16()).Kind;
+                long day = reader.ReadInt64();
+                int count = reader.ReadInt32();
+                if (day < 0 || count < 1)
+                    throw new InvalidDataException("Nobody bought that.");
+                // Add refuses the same one twice.
+                read.Add((who, kind), (day, count));
+            }
+            return read;
+        });
+    }
+}

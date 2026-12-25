@@ -107,6 +107,11 @@ namespace Lantern.Rules
             public ThreadEnd Thread;
             // The door whose card they have open.
             public RoomWatch Watch;
+            // Their shop: never saved, and gone with them. CounterDay: of which day they were told last.
+            public bool ShopIsOpen;
+            public ResidentKind ShopWith;
+            public ShopClosed ShopWhy;
+            public long CounterDay;
             // The last that ended, and when.
             public ThreadEnd ThreadBefore;
             public double ThreadEnded;
@@ -187,7 +192,8 @@ namespace Lantern.Rules
         /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
             Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null,
-            WorldFinds finds = null, WorldPlan plan = null, Guid id = default, WorldRooms rooms = null, WorldResidents residents = null)
+            WorldFinds finds = null, WorldPlan plan = null, Guid id = default, WorldRooms rooms = null, WorldResidents residents = null,
+            WorldShop shop = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -201,6 +207,7 @@ namespace Lantern.Rules
             this.rooms = rooms ?? new WorldRooms(world, objects, new WorldClock());
             this.rooms.IsBossPlace = IsBossPlace;
             this.residents = residents ?? WorldResidents.From(plan, world, objects, this.rooms);
+            this.shop = shop ?? new WorldShop();
             objects.Removed += (it, kept) => checkPocket = true;
             objects.Added += it => checkWay = true;
             objects.Removed += (it, kept) => checkWay = true;
@@ -222,7 +229,7 @@ namespace Lantern.Rules
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
         public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
             : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
-                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents) { }
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents, saved.Shop) { }
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
@@ -279,6 +286,8 @@ namespace Lantern.Rules
             // They have all the ground at once, so they may ask at once.
             guest.See(there, clock);
             guests.Add(player, guest);
+            // Entering has settled what they were owed.
+            character.LearnBag();
             TellLoose();
             foreach (int id in loose.Ids)
                 if (loose.IsThereFor(id, player) && guest.Loose.Add(id))
@@ -434,6 +443,7 @@ namespace Lantern.Rules
             foreach ((int player, Guest guest) in Players())
             {
                 TellBag(guest);
+                TendCounter(guest);
                 TellMobs(guest);
                 TellBells(guest);
                 TellHelpers(guest);
@@ -531,6 +541,7 @@ namespace Lantern.Rules
             }
 
             guest.Who = character;
+            character.LearnBag();
             guest.Visit = visit;
             guest.Chunks = new ChunkSender(world, objects);
             guest.BagTold = character.Bag.Version;
@@ -569,14 +580,15 @@ namespace Lantern.Rules
         private void Decide(int player, Guest guest, MessageKind kind, BinaryReader reader)
         {
             // The whole message is read before anything is done, also before its number counts.
-            (ushort stay, int number, float x, float y, Action<Asked> does) = Messages.ReadAll(reader, r =>
-                (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(), ReadWish(kind, r)));
+            (ushort stay, int number, float x, float y, (Action<Asked> does, bool closes)) = Messages.ReadAll(reader, r =>
+                (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(),
+                    kind == MessageKind.Shop ? ReadShop(r) : (ReadWish(kind, r), false)));
             if (stay != guest.Stay || number <= guest.LastRequest)
                 return;
             guest.LastRequest = number;
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick = isBlock || kind == MessageKind.PickUp;
-            bool isFree = IsFree(kind);
+            bool isFree = IsFree(kind) || closes;
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
                 || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
@@ -587,11 +599,11 @@ namespace Lantern.Rules
             else if (!isTooFast && !isFree)
                 guest.Presses--;
             // Every request knows how to say no to one that comes too fast. Whoever has fallen gets the same no.
-            isTooFast |= !guest.Stands && !MayBeAskedFallen(kind);
+            isTooFast |= !guest.Stands && !MayBeAskedFallen(kind) && !closes;
             var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
-            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Hold && kind != MessageKind.Pull)
+            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
@@ -1190,6 +1202,7 @@ namespace Lantern.Rules
         private static void TellBag(Guest guest, Refusal refusal = Refusal.None)
         {
             bool gotWhatIsOwed = guest.Who.TakeOwed();
+            guest.Who.LearnBag();
             if (guest.IsOfTheHost)
                 return;
             if (gotWhatIsOwed)
@@ -1210,6 +1223,7 @@ namespace Lantern.Rules
         // All of it, in one piece: so nothing is in two places on their PC, or in none.
         private static void TellCharacter(Guest guest)
         {
+            guest.Who.LearnBag();
             if (guest.IsOfTheHost)
                 return;
             guest.BagTold = guest.Who.Bag.Version;

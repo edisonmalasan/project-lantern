@@ -101,6 +101,33 @@ namespace Lantern.Tests.Rules
             return bytes.Concat(BitConverter.GetBytes(number)).ToArray();
         }
 
+        // Written by version 11, by a GitHub run, before anything was bought or known. Never make them again.
+        private const string BeforeTheShopWorld = "TE5UTgELBQBODw4rXJ0+TZpXbx9qDCoRAQAAAAAAAAAAIHnER2PfCAtPbGQgSGFyYm91cgAAAAAAAAAADAAQAF8AAAABDAAQAAAAAABiQAKMWACSNAMWacZReUQIDMXwwebmUbGREwKI1DvKGg2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGy4hQAAs5oIVQAAAAAAAAAAAA4AAABGAQAAAAAAAAAAKMQDTAoAAABMAQAAAAB+IaoUCgAAAFcBAAAAAMVo/oAAAAAAAAAAAAAAAAgAAABWAQAAePAKZAAAAAAHAAAAUgEA1EU61wEAAAAAkArODg==",
+            BeforeTheShopCharacter = "TE5UTgILBQAdO4pcQnoLT48OPSybfkoiAQAAAAAAAAAAIHnER2PfCARXcmVuAAAAAAAAAAA+AAAAQgMDAQABAAcAAQAAAAIAAgAGAAEAAAAKAAMAFQABAAAAAwQAMgABAAAABQAzAAEAAAAGAFkAAQAAAOJt2s4AAAAAAAAAAAAAAAAAAAAAEwAAAEgBCAAAAE0BAABTofFvAEAIcxYKAAAARwEBTQAAKyPc/RYAAABTAQAAAAABAAAAAgAPAAEAAAB8DxZTKQAAAAAAAAHR+NE=";
+
+        [Test]
+        public void TheFilesFromBeforeTheShopStillOpen()
+        {
+            var world = new Guid("2b0e0f4e-9d5c-4d3e-9a57-6f1f6a0c2a11");
+            var who = new Guid("5c8a3b1d-7a42-4f0b-8f0e-3d2c9b7e4a22");
+            byte[] first = Convert.FromBase64String(BeforeTheShopWorld), second = Convert.FromBase64String(BeforeTheShopCharacter);
+            Assert.AreEqual((11, 11), (first[5], second[5]));
+            var saves = new Saves(new PretendDisk(new Dictionary<string, byte[]>
+            {
+                [world.ToString("N") + ".world"] = first,
+                [who.ToString("N") + ".character"] = second,
+            }));
+            Assert.AreEqual(0, saves.OpenWorld(world).It.Shop.Bought(who, ItemKind.RestPotion, 0));
+            SavedCharacter it = saves.OpenCharacter(who).It;
+            Assert.AreEqual(41, it.Coins);
+            // What is in the bag, on them, owed to them and what bosses gave.
+            CollectionAssert.AreEquivalent(new[]
+            {
+                ItemKind.StrayHand, ItemKind.Lamp, ItemKind.Felt, ItemKind.ScrapPick, ItemKind.Axe, ItemKind.Hammer,
+                ItemKind.Scrap, ItemKind.SoftLanding
+            }, it.Known);
+        }
+
         // What is in the files
 
         [Test]

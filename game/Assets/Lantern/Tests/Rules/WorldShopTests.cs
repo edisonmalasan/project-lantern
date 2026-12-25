@@ -1,0 +1,554 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    // Crumb's shop, slice 2 of docs/sandbox/ticket-shop.md: open, buy, sell, close. A test says where Crumb stands.
+    public sealed partial class WorldMessagesTests
+    {
+        private const byte AsksShop = 57, TellsCounter = 135, TellsCharacter = 74, TellsBag = 69, TellsAnswer = 71;
+        private const float CrumbAt = 163.5f;
+        private int forged;
+
+        // The players of these tests stand 3.0 Blocks to its left.
+        private void CrumbStands() => host.Counters = who =>
+            who == ResidentKind.Crumb ? new Body(CrumbAt, Ground + 0.4f, 1, 2) : (Body?)null;
+
+        private static SavedCharacter Customer(int coins, params Stack[] stacks)
+        {
+            SavedCharacter character = With(stacks);
+            character.Coins = coins;
+            return character;
+        }
+
+        // Every place of the bag but the tools' holds a brick, then these.
+        private static SavedCharacter FullBag(int coins, params Stack[] last)
+        {
+            var bag = Bag.ToStartWith();
+            for (int place = 1; place < Bag.Places; place++)
+                bag.Put(place, new Stack(ItemKind.Brick, 1));
+            for (int i = 0; i < last.Length; i++)
+                bag.Put(10 + i, last[i]);
+            return new SavedCharacter(Guid.NewGuid(), "Reed", bag) { Coins = coins };
+        }
+
+        private Pc AtCrumb(SavedCharacter character, int player = 1)
+        {
+            CrumbStands();
+            Pc pc = Joined(player, character: character);
+            Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.OpenShop(ResidentKind.Crumb, pc.Body)));
+            return pc;
+        }
+
+        private Refusal Asked(Pc pc, Refusal sent)
+        {
+            Assert.AreEqual(Refusal.None, sent, "nothing was sent");
+            Play(0.5);
+            return (Refusal)pc.ToGuest.Sent.Last(message => message[0] == TellsAnswer)[5];
+        }
+
+        private Refusal Buys(Pc pc, ItemKind kind = ItemKind.RestPotion) => Asked(pc, pc.Guest.Buy(kind, pc.Body));
+
+        private Refusal Sells(Pc pc, int place, int count) => Asked(pc, pc.Guest.Sell(place, count, pc.Body));
+
+        private int Coins(Pc pc) => host.WhoIs(pc.Player).Coins;
+
+        private static int Told(Pc pc, byte kind, int since = 0) => pc.ToGuest.Sent.Skip(since).Count(message => message[0] == kind);
+
+        private void AssertAsTold(Pc pc)
+        {
+            Assert.AreEqual(Coins(pc), pc.Character.Coins);
+            CollectionAssert.AreEqual(HostsBag(pc).Pack(), pc.Character.Bag.Pack());
+            CollectionAssert.AreEqual(host.WhoIs(pc.Player).Known, pc.Character.Known);
+        }
+
+        // What their PC would send, held back.
+        private byte[] Held(Pc pc, Refusal sent)
+        {
+            Assert.AreEqual(Refusal.None, sent);
+            byte[] message = pc.ToHost.Sent.Last();
+            pc.ToHost.Cut();
+            Assert.AreEqual(AsksShop, message[0]);
+            return message;
+        }
+
+        // The same with a number that was not used yet, and perhaps one thing changed.
+        private Refusal Forged(Pc pc, byte[] honest, Action<byte[]> change = null)
+        {
+            var copy = (byte[])honest.Clone();
+            Array.Copy(BitConverter.GetBytes(1000 + ++forged), 0, copy, 3, 4);
+            change?.Invoke(copy);
+            host.Hear(pc.Player, copy);
+            Play(0.5);
+            return (Refusal)pc.ToGuest.Sent.Last(message => message[0] == TellsAnswer)[5];
+        }
+
+        // ---- Buying
+
+        [TestCase(41, Refusal.None, 11, 1)]
+        [TestCase(30, Refusal.None, 0, 1)]
+        [TestCase(29, Refusal.TooFewCoins, 29, 0)]
+        public void ARestPotionIsBoughtForThirty(int coins, Refusal answer, int left, int potions)
+        {
+            Pc reed = AtCrumb(Customer(coins));
+            Assert.AreEqual(answer, Buys(reed));
+            Assert.AreEqual((left, potions), (Coins(reed), HostsBag(reed).CountOf(ItemKind.RestPotion)));
+            Assert.AreEqual(potions, reed.Guest.Counter.PotionsToday);
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void WithoutRoomNothingIsBoughtAndAStartedPileIsRoom()
+        {
+            Pc reed = AtCrumb(FullBag(30));
+            Assert.AreEqual(Refusal.NoRoom, Buys(reed));
+            Assert.AreEqual((30, 0, 0), (Coins(reed), reed.Guest.Counter.PotionsToday, host.WhoIs(1).Owed.Things.Count));
+            Pc wick = AtCrumb(FullBag(30, new Stack(ItemKind.RestPotion, 98)), 2);
+            Assert.AreEqual(Refusal.None, Buys(wick));
+            Assert.AreEqual((0, 99), (Coins(wick), HostsBag(wick).CountOf(ItemKind.RestPotion)));
+        }
+
+        [Test]
+        public void FivePotionsADayAndNoLimitForOil()
+        {
+            Pc reed = AtCrumb(Customer(330));
+            for (int i = 0; i < 5; i++)
+                Assert.AreEqual(Refusal.None, Buys(reed));
+            Assert.AreEqual(Refusal.SoldOut, Buys(reed));
+            Assert.AreEqual((180, 5, 5), (Coins(reed), HostsBag(reed).CountOf(ItemKind.RestPotion), reed.Guest.Counter.PotionsToday));
+            for (int i = 0; i < 7; i++)
+                Assert.AreEqual(Refusal.None, Buys(reed, ItemKind.LampOil));
+            Assert.AreEqual((152, 7), (Coins(reed), HostsBag(reed).CountOf(ItemKind.LampOil)));
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void SoldOutComesBeforeTooFewCoinsAndCoinsBeforeRoom()
+        {
+            Pc reed = AtCrumb(Customer(150));
+            for (int i = 0; i < 5; i++)
+                Assert.AreEqual(Refusal.None, Buys(reed));
+            Assert.AreEqual(Refusal.SoldOut, Buys(reed), "and no coins either");
+            Pc wick = AtCrumb(FullBag(29), 2);
+            Assert.AreEqual(Refusal.TooFewCoins, Buys(wick), "and no room either");
+        }
+
+        [Test]
+        public void NewPotionsComeWithTheBrightAndWhoLooksHearsIt()
+        {
+            harbour.Clock.Passes(1439);
+            Pc reed = AtCrumb(Customer(300));
+            for (int i = 0; i < 5; i++)
+                Assert.AreEqual(Refusal.None, Buys(reed));
+            int before = reed.ToGuest.Sent.Count;
+            Play(1);
+            Assert.AreEqual(0, Told(reed, TellsCounter, before), "that time passes sends nothing");
+            harbour.Clock.Passes(1);
+            Play(0.5);
+            Assert.AreEqual(1, Told(reed, TellsCounter, before));
+            Assert.AreEqual(0, reed.Guest.Counter.PotionsToday);
+            Assert.AreEqual(Refusal.None, Buys(reed));
+        }
+
+        [Test]
+        public void ANewDaySendsNothingToWhoHasShut()
+        {
+            Pc reed = AtCrumb(Customer(30));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.CloseShop(reed.Body)));
+            int before = reed.ToGuest.Sent.Count;
+            harbour.Clock.Passes(1440);
+            Play(1);
+            Assert.AreEqual(0, Told(reed, TellsCounter, before));
+        }
+
+        [Test]
+        public void LeavingAndComingBackGivesNoNewPotions()
+        {
+            Pc reed = AtCrumb(Customer(330));
+            for (int i = 0; i < 5; i++)
+                Assert.AreEqual(Refusal.None, Buys(reed));
+            Guid id = reed.Character.Id;
+            Leave(reed);
+            reed = Joined(1, character: new SavedCharacter(id, "Reed", new Bag()) { Coins = 100 });
+            Assert.AreEqual(Refusal.ShopShut, Buys(reed), "a shop does not outlast the connection");
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
+            Assert.AreEqual(5, reed.Guest.Counter.PotionsToday);
+            Assert.AreEqual(Refusal.SoldOut, Buys(reed));
+        }
+
+        [Test]
+        public void TheCountIsSavedWithTheWorldInTheSameMomentAsTheCoins()
+        {
+            Pc reed = AtCrumb(Customer(41));
+            Guid id = reed.Character.Id;
+            var disk = new PretendDisk();
+            var saves = new Saves(disk);
+            var when = new DateTime(2026, 12, 26, 20, 0, 0, DateTimeKind.Utc);
+            saves.Save(harbour, when);
+            int before = disk.AfterPowerCut.Count;
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            saves.Save(harbour, when.AddMinutes(1));
+
+            var found = new HashSet<(int, int, int)>();
+            foreach (Dictionary<string, byte[]> files in disk.AfterPowerCut.Skip(before - 1).Append(disk.Files))
+            {
+                SavedWorld opened = new Saves(new PretendDisk(new Dictionary<string, byte[]>(files))).OpenWorld(harbour.Id).It;
+                var back = new SavedCharacter(id, "Reed", new Bag());
+                opened.Visits.Enter(back, Guid.NewGuid());
+                found.Add((back.Coins, back.Bag.CountOf(ItemKind.RestPotion),
+                    opened.Shop.Bought(id, ItemKind.RestPotion, opened.Clock.Day)));
+            }
+            CollectionAssert.AreEquivalent(new[] { (41, 0, 0), (11, 1, 1) }, found);
+        }
+
+        [Test]
+        public void AnotherWorldHasItsOwnFive()
+        {
+            Pc reed = AtCrumb(Customer(300));
+            for (int i = 0; i < 5; i++)
+                Assert.AreEqual(Refusal.None, Buys(reed));
+            var other = new SavedWorld(Guid.NewGuid(), "Other", new World(64, 64));
+            Assert.AreEqual(0, other.Shop.Bought(reed.Character.Id, ItemKind.RestPotion, 0));
+            Assert.AreEqual(5, harbour.Shop.Bought(reed.Character.Id, ItemKind.RestPotion, 0));
+        }
+
+        [TestCase(ItemKind.RopeShot)]
+        [TestCase(ItemKind.Button)]
+        public void WhatCrumbDoesNotSellIsNotForSale(ItemKind kind)
+        {
+            Pc reed = AtCrumb(Customer(300));
+            Assert.AreEqual(Refusal.NotForSale, Buys(reed, kind));
+            Assert.AreEqual(300, Coins(reed));
+        }
+
+        [Test]
+        public void BuyAsksForTheWholeThing()
+        {
+            Pc reed = AtCrumb(Customer(300));
+            Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Buy(new Thing(ItemKind.RestPotion, 2), reed.Body)));
+            Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Buy(new Thing(ItemKind.LampOil, colour: 1), reed.Body)));
+            Assert.AreEqual(300, Coins(reed));
+        }
+
+        [Test]
+        public void AResidentSellsOnlyWhatIsTheirs()
+        {
+            host.Counters = who => new Body(CrumbAt, Ground + 0.4f, 1, 2);
+            Pc reed = Joined(1, character: Customer(300));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Peg, reed.Body)));
+            Assert.AreEqual(ResidentKind.Peg, reed.Guest.Counter.With);
+            Assert.AreEqual(Refusal.NotForSale, Buys(reed));
+        }
+
+        // ---- Selling
+
+        [TestCase(1, 44, 11)]
+        [TestCase(12, 77, 0)]
+        public void OneButtonOrTheWholePileIsSold(int count, int coins, int left)
+        {
+            Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, count));
+            Assert.AreEqual((coins, left), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
+            AssertAsTold(reed);
+        }
+
+        [TestCase(5)]
+        [TestCase(0)]
+        [TestCase(13)]
+        public void NoOtherNumberCanBeSold(int count)
+        {
+            Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 12)));
+            byte[] request = Held(reed, reed.Guest.Sell(10, 12, reed.Body));
+            Assert.AreEqual(Refusal.NotForSale, Forged(reed, request, bytes => bytes[bytes.Length - 2] = (byte)count));
+            Assert.AreEqual((41, 12), (Coins(reed), HostsBag(reed)[10].Count));
+            Assert.AreEqual(Refusal.None, Forged(reed, request), "the same request with all of them is good");
+        }
+
+        [Test]
+        public void IfAnotherThingLiesThereByNowNothingIsSoldAndTheBagComesAgain()
+        {
+            Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 12)));
+            HostsBag(reed).Put(10, new Stack(ItemKind.Felt, 12));
+            int before = reed.ToGuest.Sent.Count;
+            Assert.AreEqual(Refusal.Changed, Sells(reed, 10, 12));
+            Assert.AreEqual((41, 12), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Felt)));
+            Assert.AreEqual(1, Told(reed, TellsBag, before));
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void OnlyTheChosenPileIsSold()
+        {
+            var character = Customer(0, new Stack(ItemKind.Button, 12));
+            character.Bag.Put(9, new Stack(ItemKind.Button, 7));
+            Pc reed = AtCrumb(character);
+            Assert.AreEqual(Refusal.None, Sells(reed, 9, 7));
+            Assert.AreEqual((21, 12), (Coins(reed), HostsBag(reed)[10].Count));
+            Assert.IsTrue(HostsBag(reed)[9].IsNothing);
+        }
+
+        [Test]
+        public void AFavouriteIsNotTakenNorWhatCrumbDoesNotBuy()
+        {
+            var character = Customer(41, new Stack(ItemKind.Button, 12), new Stack(ItemKind.Stone, 5));
+            character.Bag.Mark(10, ItemKind.Button, true);
+            Pc reed = AtCrumb(character);
+            Assert.AreEqual(Refusal.NotForSale, Sells(reed, 10, 12));
+            Assert.AreEqual(Refusal.NotForSale, Sells(reed, 11, 5));
+            Assert.AreEqual((41, 12, 5), (Coins(reed), HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
+        }
+
+        [Test]
+        public void WhoHasNearlyTheMostCoinsGetsWhatStillFits()
+        {
+            Pc reed = AtCrumb(Customer(2_147_483_600, new Stack(ItemKind.StreetLamp, 1)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 1));
+            Assert.AreEqual(int.MaxValue, Coins(reed));
+            Assert.IsTrue(HostsBag(reed)[10].IsNothing);
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void WhatIsOwedTakesTheFreedPlaceAndTheCharacterIsSentOnce()
+        {
+            SavedCharacter character = FullBag(0, new Stack(ItemKind.Button, 12));
+            character.Owed.Add(new Stack(ItemKind.BedSpring, 1));
+            Pc reed = AtCrumb(character);
+            Assert.IsFalse(reed.Character.Known.Contains(ItemKind.BedSpring));
+            int before = reed.ToGuest.Sent.Count;
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 12));
+            Assert.AreEqual(ItemKind.BedSpring, HostsBag(reed)[10].Kind);
+            Assert.IsTrue(host.WhoIs(1).Owed.IsNothing);
+            Assert.IsTrue(reed.Character.Known.Contains(ItemKind.BedSpring));
+            Assert.AreEqual((1, 0), (Told(reed, TellsCharacter, before), Told(reed, TellsBag, before)));
+            AssertAsTold(reed);
+        }
+
+        // ---- Open and shut
+
+        [Test]
+        public void ThreeBlocksAwayIsNearEnoughAndNoFarther()
+        {
+            CrumbStands();
+            Pc reed = Joined(1, CrumbAt - 3.1f);
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
+            Assert.IsFalse(reed.Guest.Counter.IsOpen);
+            Pc wick = Joined(2, CrumbAt - 3);
+            Assert.AreEqual(Refusal.None, Asked(wick, wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body)));
+            Assert.AreEqual((true, ResidentKind.Crumb, ShopClosed.None),
+                (wick.Guest.Counter.IsOpen, wick.Guest.Counter.With, wick.Guest.Counter.Why));
+        }
+
+        [Test]
+        public void WhoOnlySaysThatTheyStandThereOpensNothing()
+        {
+            CrumbStands();
+            Pc reed = Joined(1, CrumbAt - 40);
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, new Body(CrumbAt, Ground + 0.4f, 0.8f, 0.8f))));
+        }
+
+        [Test]
+        public void NobodyOpensTheShopOfWhoIsNotThere()
+        {
+            Pc reed = Joined(1);
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)), "asleep");
+            CrumbStands();
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.OpenShop(ResidentKind.Peg, reed.Body)));
+        }
+
+        [Test]
+        public void NobodyShopsWhileTheyHeal()
+        {
+            CrumbStands();
+            Pc reed = Joined(1);
+            host.Hurt(1, 50, HurtFrom.NoArmourHelps);
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, reed.Guest.Heal(reed.Body));
+            Assert.AreEqual(Refusal.NotYet, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
+        }
+
+        [Test]
+        public void AShutShopSellsAndBuysNothing()
+        {
+            CrumbStands();
+            Pc reed = Joined(1, character: Customer(300, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.ShopShut, Buys(reed));
+            Assert.AreEqual(Refusal.ShopShut, Sells(reed, 10, 12));
+            Assert.AreEqual(Refusal.ShopShut, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
+            Assert.AreEqual(Refusal.ShopShut, Asked(reed, reed.Guest.TakeBack(new SoldRow(1, new Stack(ItemKind.Button, 1), 3), reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.CloseShop(reed.Body)), "letting go always works");
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.CloseShop(reed.Body)));
+            Assert.AreEqual((false, ShopClosed.Chose), (reed.Guest.Counter.IsOpen, reed.Guest.Counter.Why));
+            Assert.AreEqual(Refusal.ShopShut, Buys(reed));
+            Assert.AreEqual((300, 12), (Coins(reed), HostsBag(reed)[10].Count));
+        }
+
+        [Test]
+        public void SwappingAndTakingBackAreNotBuiltYet()
+        {
+            Pc reed = AtCrumb(Customer(300, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
+            Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.TakeBack(new SoldRow(1, new Stack(ItemKind.Button, 1), 3), reed.Body)));
+            Assert.AreEqual((300, 12), (Coins(reed), HostsBag(reed)[10].Count));
+        }
+
+        [Test]
+        public void WhoHasFallenOrHasNoPressLeftMayOnlyClose([Values] bool fallen)
+        {
+            Pc reed = AtCrumb(Customer(300)), wick = Joined(2, 158.5f);
+            byte[] buy = Held(reed, reed.Guest.Buy(ItemKind.LampOil, reed.Body));
+            byte[] close = Held(reed, reed.Guest.CloseShop(reed.Body));
+            if (fallen)
+            {
+                host.Hurt(1, 500, HurtFrom.NoArmourHelps);
+                Play(0.5);
+            }
+            else
+                for (int i = 0; i < 30; i++)
+                    reed.Guest.SortBag(reed.Body);
+            if (!fallen)
+                Play(0.1);
+            Assert.AreEqual(Refusal.TooFast, Forged(reed, buy));
+            if (!fallen)
+                for (int i = 0; i < 30; i++)
+                    reed.Guest.SortBag(reed.Body);
+            Play(fallen ? 0 : 0.1);
+            Assert.AreEqual(Refusal.None, Forged(reed, close));
+            Assert.AreEqual(300, Coins(reed));
+            Assert.IsFalse(reed.Guest.Counter.IsOpen);
+        }
+
+        // ---- What is said
+
+        [Test]
+        public void OnlyThatPlayerHearsAndTheCounterComesAfterTheCharacterAndBeforeTheAnswer()
+        {
+            Pc reed = AtCrumb(Customer(300)), wick = Joined(2, 158.5f);
+            int before = reed.ToGuest.Sent.Count;
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            byte[] kinds = reed.ToGuest.Sent.Skip(before).Select(message => message[0])
+                .Where(kind => kind == TellsCharacter || kind == TellsBag || kind == TellsCounter || kind == TellsAnswer).ToArray();
+            CollectionAssert.AreEqual(new[] { TellsCharacter, TellsCounter, TellsAnswer }, kinds);
+            Assert.AreEqual(0, Told(wick, TellsCounter));
+        }
+
+        [Test]
+        public void TheSameRequestTwiceOrLateCountsOnce()
+        {
+            Pc reed = AtCrumb(Customer(300, new Stack(ItemKind.Button, 12)));
+            byte[] early = Held(reed, reed.Guest.Sell(10, 1, reed.Body));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            host.Hear(1, early);
+            Play(0.5);
+            Assert.AreEqual((270, 12), (Coins(reed), HostsBag(reed)[10].Count), "a later one was answered before");
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 1));
+            byte[] sold = reed.ToHost.Sent.Last();
+            int before = reed.ToGuest.Sent.Count;
+            host.Hear(1, sold);
+            Play(0.5);
+            Assert.AreEqual((273, 11), (Coins(reed), HostsBag(reed)[10].Count));
+            Assert.AreEqual(0, Told(reed, TellsAnswer, before), "one answer");
+        }
+
+        [Test]
+        public void ForgedRequestsChangeNothing()
+        {
+            Pc cheat = AtCrumb(Customer(300, new Stack(ItemKind.Button, 12)));
+            byte[] sell = Held(cheat, cheat.Guest.Sell(10, 12, cheat.Body));
+            byte[] buy = Held(cheat, cheat.Guest.Buy(ItemKind.LampOil, cheat.Body));
+            byte[] open = Held(cheat, cheat.Guest.OpenShop(ResidentKind.Crumb, cheat.Body));
+            // A place that holds nothing, the tools', and one that is not there.
+            foreach (byte place in new byte[] { 0, 11, 48, 255 })
+                Assert.AreEqual(Refusal.Changed, Forged(cheat, sell, bytes => bytes[16] = place), place.ToString());
+            // Felt where the Buttons are.
+            Assert.AreEqual(Refusal.Changed, Forged(cheat, sell, bytes => bytes[17] = (byte)ItemKind.Felt));
+            Assert.AreEqual(Refusal.NotForSale, Forged(cheat, buy, bytes => bytes[16] = (byte)ItemKind.Button));
+            // These are no messages: a wish, a Resident and a kind that there are not.
+            int before = cheat.ToGuest.Sent.Count;
+            foreach (Action<byte[]> wrong in new Action<byte[]>[] { bytes => bytes[15] = 0, bytes => bytes[15] = 7, bytes => bytes[16] = 0, bytes => bytes[16] = 3 })
+                Forged(cheat, open, wrong);
+            Forged(cheat, buy, bytes => bytes[17] = 250);
+            host.Hear(1, sell.Append((byte)0).ToArray());
+            host.Hear(1, buy.Take(buy.Length - 1).ToArray());
+            Play(0.5);
+            Assert.AreEqual(0, Told(cheat, TellsAnswer, before));
+            Assert.AreEqual((300, 12, 0), (Coins(cheat), HostsBag(cheat)[10].Count, HostsBag(cheat).CountOf(ItemKind.LampOil)));
+            Assert.AreEqual(Refusal.None, Forged(cheat, sell));
+            Assert.AreEqual(336, Coins(cheat));
+        }
+
+        [Test]
+        public void TheGuestsPcReadsRowsAndTheSecondsThatAreLeft()
+        {
+            Pc reed = Joined(1);
+            byte[] buy = Held(reed, reed.Guest.Buy(ItemKind.LampOil, reed.Body));
+            byte[] oil = buy.Skip(16).ToArray();
+            byte[] Counter(float seconds) => new byte[] { TellsCounter, 0, 1, 2, 3, 0, 1 }
+                .Concat(BitConverter.GetBytes(7)).Concat(BitConverter.GetBytes((ushort)12)).Concat(BitConverter.GetBytes(48))
+                .Concat(oil).Concat(BitConverter.GetBytes(seconds)).ToArray();
+
+            byte[] good = Counter(42);
+            foreach (byte[] wrong in new[] { Counter(61), Counter(-1), Counter(float.NaN), good.Append((byte)0).ToArray(), good.Take(good.Length - 1).ToArray() })
+            {
+                reed.Guest.Hear(wrong);
+                Assert.AreEqual(ResidentKind.None, reed.Guest.Counter.With);
+            }
+            reed.Guest.Hear(good);
+            ShopNow now = reed.Guest.Counter;
+            Assert.AreEqual((false, ResidentKind.Crumb, ShopClosed.Hit, 3, 42f), (now.IsOpen, now.With, now.Why, now.PotionsToday, now.SecondsLeft));
+            SoldRow row = now.Rows.Single();
+            Assert.AreEqual((7, new Stack(ItemKind.LampOil, 12), 48), (row.Number, row.Things, row.Coins));
+        }
+
+        [Test]
+        public void TheHostsOwnPlayerShopsAsAGuestDoes()
+        {
+            CrumbStands();
+            SavedCharacter character = Customer(41, new Stack(ItemKind.Button, 12));
+            Pc wick = JoinedHere(1, 160.5f, character);
+            Assert.AreEqual(Refusal.None, wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body));
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            Assert.AreEqual(Refusal.None, wick.Guest.Buy(ItemKind.RestPotion, wick.Body));
+            Assert.AreEqual(Refusal.None, wick.Guest.Sell(10, 12, wick.Body));
+            Assert.AreEqual((47, 1, 1), (character.Coins, character.Bag.CountOf(ItemKind.RestPotion), wick.Guest.Counter.PotionsToday));
+            Assert.IsTrue(character.Known.Contains(ItemKind.RestPotion), "at once");
+            Assert.AreEqual(Refusal.None, wick.Guest.CloseShop(wick.Body));
+            Assert.IsFalse(wick.Guest.Counter.IsOpen);
+        }
+
+        // ---- What a character has held
+
+        [Test]
+        public void WhatHasBeenInTheBagIsKnownForGood([Values] bool isTheHosts)
+        {
+            SavedCharacter character = Customer(0, new Stack(ItemKind.BedSpring, 1));
+            Pc reed = isTheHosts ? JoinedHere(1, 160.5f, character) : Joined(1, character: character);
+            Play(0.5);
+            foreach (ItemKind kind in new[] { ItemKind.BedSpring, ItemKind.StrayHand, ItemKind.ScrapPick })
+                Assert.IsTrue(host.WhoIs(1).Known.Contains(kind), kind.ToString());
+            // Thrown away, and something else put there.
+            HostsBag(reed).Put(10, new Stack(ItemKind.Felt, 1));
+            Play(0.5);
+            Assert.IsTrue(reed.Character.Known.Contains(ItemKind.BedSpring));
+            Assert.IsTrue(reed.Character.Known.Contains(ItemKind.Felt), "from the bag alone");
+            Assert.IsTrue(host.WhoIs(1).Known.Contains(ItemKind.BedSpring));
+            Assert.IsFalse(reed.Character.Known.Contains(ItemKind.Button));
+        }
+
+        [Test]
+        public void ACharacterWhoComesBackKnowsWhatEitherCopyKnew()
+        {
+            Pc reed = Joined(1, character: Customer(0, new Stack(ItemKind.BedSpring, 1)));
+            Guid id = reed.Character.Id;
+            Leave(reed);
+            var other = new SavedCharacter(id, "Reed", Customer(0, new Stack(ItemKind.Felt, 1)).Bag);
+            reed = Joined(1, character: other);
+            Assert.IsTrue(reed.Character.Known.Contains(ItemKind.BedSpring));
+            Assert.IsTrue(host.WhoIs(1).Known.Contains(ItemKind.BedSpring));
+        }
+    }
+}

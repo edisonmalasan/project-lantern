@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -112,6 +113,9 @@ namespace Lantern.Rules
         /// <summary>Who lives in which room.</summary>
         public readonly WorldRooms Rooms;
 
+        /// <summary>What has been bought today in its shops.</summary>
+        public readonly WorldShop Shop = new WorldShop();
+
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
@@ -152,6 +156,40 @@ namespace Lantern.Rules
 
         /// <summary>What Thefts knows of the thief that holds something of theirs now, or null. All of it is in Owed too.</summary>
         internal object Stolen;
+
+        private const char KnownMark = 'K';
+
+        private SortedSet<ItemKind> known = new SortedSet<ItemKind>();
+
+        /// <summary>Every kind that has ever been in their bag, or on them. It is never taken back.</summary>
+        public IReadOnlyCollection<ItemKind> Known => known;
+
+        internal void Knows(ItemKind kind) => known.Add(kind);
+
+        /// <summary>All that is in the bag and on them now is known from here on.</summary>
+        internal void LearnBag()
+        {
+            for (int place = 0; place < Bag.Places; place++)
+                if (!Bag[place].IsNothing)
+                    known.Add(Bag[place].Kind);
+            foreach (KeyValuePair<WearPlace, Thing> worn in Bag.Gear)
+                known.Add(worn.Value.Kind);
+        }
+
+        internal byte[] PackKnown() => PackedRecord.Write(KnownMark, writer =>
+        {
+            writer.Write(known.Count);
+            foreach (ItemKind kind in known)
+                writer.Write((ushort)kind);
+        });
+
+        internal void UnpackKnown(byte[] packed) => known = PackedRecord.Read(packed, KnownMark, reader =>
+        {
+            var read = new SortedSet<ItemKind>();
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                read.Add(Item.Of((ItemKind)reader.ReadUInt16()).Kind);
+            return read;
+        });
 
         private int coins;
 
@@ -271,11 +309,12 @@ namespace Lantern.Rules
         public bool TakeOwed() => Stolen == null && !Owed.IsNothing && Owed.GiveTo(Bag, ref coins);
 
         /// <summary>What a player has learned is never taken back, whichever bag counts: the longer time played, and the
-        /// spare flames of both.</summary>
+        /// spare flames of both, and what either had held.</summary>
         internal void Learn(SavedCharacter other)
         {
             SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);
             Finds.Join(other.Finds);
+            known.UnionWith(other.known);
         }
 
         /// <summary>The character as bytes, for the Host of the World they are going to.</summary>
