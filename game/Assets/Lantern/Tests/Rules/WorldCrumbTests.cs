@@ -132,11 +132,11 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AGapInBothWallsNeedsAPlatformAtTheLowerFeet()
+        public void AGapInBothWallsNeedsAPlatformAtTheLowerFeet([Values] bool loose)
         {
             BakersShaft();
             foreach (int side in new[] { -1, 1 })
-                truth[ByBaker(side, 4)] = default;
+                truth[ByBaker(side, 4)] = loose ? new Block(BlockKind.Silt) : default;
             host.Tick(0.5);
             host.Tick(5);
             Assert.AreEqual(Baker, host.Crumb.Value.Feet);
@@ -204,7 +204,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheBakerGoesBackToTheGripWhenBothExitsClose([Values] bool wall)
+        public void TheBakerKeepsToTheHighestGripWhenBothExitsClose([Values] bool wall)
         {
             BakersShaft();
             host.Tick(0.5);
@@ -220,10 +220,102 @@ namespace Lantern.Tests.Rules
                 }
             }
             host.Tick(2.8);
-            Assert.AreEqual(ByBaker(0, 8), host.Crumb.Value.Next);
+            Assert.AreEqual(wall ? (Spot?)null : ByBaker(0, 8), host.Crumb.Value.Next);
             host.Tick(4);
-            Assert.AreEqual(ByBaker(0, 8), host.Crumb.Value.Feet);
+            Assert.AreEqual(ByBaker(0, wall ? 9 : 8), host.Crumb.Value.Feet);
             Assert.IsNull(host.Crumb.Value.Next);
+        }
+
+        [Test]
+        public void TheBakerClimbsOutOnAHillAboveTheStartAndWalksDownToTheLamp()
+        {
+            BakersShaft();
+            truth[ByBaker(0, 5)] = new Block(BlockKind.Stone);
+            for (int x = -7; x < 0; x++)
+                for (int y = 0; y <= 1; y++)
+                    truth[ByBaker(x, y)] = default;
+            for (int y = 2; y <= 8; y++)
+                truth[ByBaker(-7, y)] = default;
+            foreach (int x in new[] { -8, -6 })
+                for (int y = 9; y <= 10; y++)
+                    truth[ByBaker(x, y)] = new Block(BlockKind.Stone);
+            truth[ByBaker(-5, 9)] = new Block(BlockKind.Stone);
+            host.Tick(0.5);
+            host.Tick(5);
+            Assert.AreEqual(ByBaker(-7, 11), host.Crumb.Value.Feet);
+            host.Tick(6);
+            Assert.AreEqual(ByBaker(-3, 9), host.Crumb.Value.Feet);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+        }
+
+        [Test]
+        public void ALedgeBesideTheClimbDoesNotLureTheBakerOffTheWall()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            host.Tick(1.5);
+            for (int y = 4; y <= 5; y++)
+            {
+                truth[ByBaker(1, y)] = default;
+                host.Changed(ByBaker(1, y));
+            }
+            host.Tick(1.6);
+            Assert.AreEqual(ByBaker(0, 5), host.Crumb.Value.Next);
+            host.Tick(4);
+            Assert.AreEqual(ByBaker(-3, 9), host.Crumb.Value.Feet);
+        }
+
+        [Test]
+        public void TheBakerWalksOverABumpOnEitherSide([Values(-1, 1)] int side)
+        {
+            BakersShaft(4 * side);
+            truth[ByBaker(2 * side, 9)] = new Block(BlockKind.Stone);
+            host.Tick(0.5);
+            host.Tick(3.25);
+            Assert.AreEqual(ByBaker(2 * side, 10), host.Crumb.Value.Feet);
+            host.Tick(3.5);
+            Assert.AreEqual(ByBaker(3 * side, 9), host.Crumb.Value.Feet);
+        }
+
+        [Test]
+        public void TheBakerWalksOnLooseGround()
+        {
+            BakersShaft();
+            for (int x = -3; x < 0; x++)
+                truth[ByBaker(x, 8)] = new Block(BlockKind.Sand);
+            host.Tick(0.5);
+            host.Tick(3.5);
+            Assert.AreEqual(ByBaker(-3, 9), host.Crumb.Value.Feet);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+        }
+
+        [Test]
+        public void TheBakerLandsOnLooseGroundAndClimbsAgain()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            host.Tick(1.5);
+            truth[Baker] = new Block(BlockKind.Silt);
+            host.Changed(Baker);
+            void Walls(Block block)
+            {
+                foreach (int side in new[] { -1, 1 })
+                    for (int y = 1; y <= 4; y++)
+                    {
+                        truth[ByBaker(side, y)] = block;
+                        host.Changed(ByBaker(side, y));
+                    }
+            }
+            Walls(default);
+            host.Tick(1.6);
+            host.Tick(3);
+            Assert.AreEqual(ByBaker(0, 1), host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+            Walls(new Block(BlockKind.Stone));
+            host.Tick(4);
+            host.Tick(7);
+            Assert.AreEqual(ByBaker(-3, 9), host.Crumb.Value.Feet);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
         }
 
         [Test]
