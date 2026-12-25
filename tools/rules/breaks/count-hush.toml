@@ -1,0 +1,887 @@
+[[break]]
+name = "bell-pull: the cord goes as far as it can, pointer or not"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "Math.Max(0f, Math.Min(1f, blow.Size))"
+new = "1f"
+
+[[break]]
+name = "bell-pull: the cord goes through Blocks"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "far *= met.Along;"
+new = "far *= 1;"
+
+[[break]]
+name = "bell-pull: the cord hangs right at the Block"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "OffTheBlock = 0.05f"
+new = "OffTheBlock = 0f"
+
+[[break]]
+name = "bell-pull: a Platform stops the cord"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "platformsStop: false"
+new = "platformsStop: true"
+
+[[break]]
+name = "bell-pull: the cord goes through targets"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "far = Math.Min(far, Enters("
+new = "far = Math.Min(far, 100 + Enters("
+
+[[break]]
+name = "bell-pull: a plain pull has lamps too"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "blow.IsBig ? Near(objects, blow.X, blow.Y) : Array.Empty<PullLamp>()"
+new = "Near(objects, blow.X, blow.Y)"
+
+[[break]]
+name = "bell-pull: a big cord is as small as a plain one"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "blow.IsBig ? StrikeRound : CordRound"
+new = "CordRound"
+
+[[break]]
+name = "bell-pull: a plain cord is as large as a big one"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "blow.IsBig ? StrikeRound : CordRound"
+new = "StrikeRound"
+
+[[break]]
+name = "bell-pull: the furthest is not dark"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "MostLamps = 8"
+new = "MostLamps = 9"
+
+[[break]]
+name = "bell-pull: only seven lamps"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "MostLamps = 8"
+new = "MostLamps = 7"
+
+[[break]]
+name = "bell-pull: the first lamp and not the nearest is named"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "                best = away;\n                by ="
+new = "                by ="
+
+[[break]]
+name = "bell-pull: a lamp strikes through Blocks"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "return MobSight.IsClear(world, x, y, target.X, target.Y) || MobSight.IsClear(world, x, y, nearX, nearY)"
+new = "return true"
+
+[[break]]
+name = "bell-pull: the box is as wide as you like"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "Math.Abs(lamp.X - x) <= BoxWide / 2 + spare && "
+new = ""
+
+[[break]]
+name = "bell-pull: the box is as high as you like"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = " && Math.Abs(lamp.Y - y) <= BoxHigh / 2 + spare"
+new = ""
+
+[[break]]
+name = "bell-pull: a high lamp strikes from its foot"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "it.Spot.Y + it.Height - 1"
+new = "it.Spot.Y"
+
+[[break]]
+name = "bell-pull: a planted lamp strikes from its foot"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "new PullLamp(lamp.Foot, lamp.Top)"
+new = "new PullLamp(lamp.Foot, lamp.Foot)"
+
+[[break]]
+name = "bell-pull: planted lamps do not strike"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = ".Concat(objects.Lamps.All.Select(lamp => new PullLamp(lamp.Foot, lamp.Top)))"
+new = ""
+
+[[break]]
+name = "bell-pull: one player pulls together with themselves"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "Blow.Player == other.Blow.Player || "
+new = ""
+
+[[break]]
+name = "bell-pull: two pull together however far apart"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "!(Math.Abs(Blow.Time - other.Blow.Time) <= Apart + Same)"
+new = "false"
+
+[[break]]
+name = "bell-pull: all lamps of one flash, shared or not"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "Lamps.Where(lamp => other.Lamps.Any(one => one.Spot.Equals(lamp.Spot))).ToArray()"
+new = "Lamps.ToArray()"
+
+[[break]]
+name = "bell-pull: a wide target that misses the line stops it"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = "return from <= to ? from"
+new = "return true ? from"
+
+[[break]]
+name = "bell-pull: a third pull flashes as well"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "                pulls.Remove(one);\n"
+new = ""
+
+[[break]]
+name = "bell-pull: the flash is of who was heard last"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "blow.Time >= one.Blow.Time ? blow : one.Blow"
+new = "blow"
+
+[[break]]
+name = "bell-pull: the flash comes at once"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "second.Time + BellPull.FlashAfter"
+new = "second.Time"
+
+[[break]]
+name = "bell-pull: the flash comes again and again"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "            flashes.RemoveAll(flash => flash.At <= now);\n"
+new = ""
+
+[[break]]
+name = "bell-pull: the flash comes though its player left"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "            flashes.RemoveAll(flash => flash.Player == player);\n"
+new = ""
+
+[[break]]
+name = "bell-pull: a plain pull may name a lamp"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "(!blow.IsBig || objects == null)"
+new = "objects == null"
+
+[[break]]
+name = "bell-pull: a piece below nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "hit.Piece < 0 || "
+new = ""
+
+[[break]]
+name = "bell-pull: a pull hits one twice"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "made.Struck.Contains((0, enemy))"
+new = "false"
+
+[[break]]
+name = "bell-pull: the cord hits at any distance"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "!(FromCord(blow, target) <= BellPull.RoundOf(blow) + Beyond)"
+new = "false"
+
+[[break]]
+name = "bell-pull: the Host gives the cord nothing to spare"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "BellPull.RoundOf(blow) + Beyond"
+new = "BellPull.RoundOf(blow)"
+
+[[break]]
+name = "bell-pull: a lamp that is gone strikes"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "return new HitAnswer(HitRefusal.NothingThere);"
+new = "return new HitAnswer(HitRefusal.None, 65);"
+
+[[break]]
+name = "bell-pull: a lamp outside the box strikes"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "!BellPull.IsInBox(there[0], blow.X, blow.Y, Beyond)\n                    || "
+new = ""
+
+[[break]]
+name = "bell-pull: the Host gives the box nothing to spare"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "blow.X, blow.Y, Beyond)"
+new = "blow.X, blow.Y)"
+
+[[break]]
+name = "bell-pull: a lamp hits at any distance"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "\n                    || !(Gap(target, there[0].X, there[0].Y) <= BellPull.StrikeRound + Beyond)"
+new = ""
+
+[[break]]
+name = "bell-pull: the Host gives a lamp's target nothing to spare"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "BellPull.StrikeRound + Beyond"
+new = "BellPull.StrikeRound"
+
+[[break]]
+name = "bell-pull: every target gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "made.Struck.Count == 0 && !blow.IsBig"
+new = "!blow.IsBig"
+
+[[break]]
+name = "bell-pull: a Big Spark gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = "made.Struck.Count == 0 && !blow.IsBig"
+new = "made.Struck.Count == 0"
+
+[[break]]
+name = "bell-pull: a lamp that is gone flashes"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = "BellPull.Lit(objects).Where(lamp => flash.Lamps.Contains(lamp.Spot))"
+new = "flash.Lamps.Select(spot => new PullLamp(spot, spot))"
+
+[[break]]
+name = "bell-pull: every lamp flashes"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = ".Where(lamp => flash.Lamps.Contains(lamp.Spot))"
+new = ""
+
+[[break]]
+name = "bell-pull: a boss and his part flash as two"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = "struck.Contains(enemy) || "
+new = ""
+
+[[break]]
+name = "bell-pull: nobody hears that two pulled"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "                Weapons.Pulls(blow, world, objects, clock);"
+new = "                { }"
+
+[[break]]
+name = "bell-pull: a lamp's hit comes from its player"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "made.Blow.Weapon != ItemKind.BellPull || hit.Piece <= 0"
+new = "true"
+
+[[break]]
+name = "bell-pull: a tall lamp's hit comes from its foot"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "return (lamp.X, lamp.Y);"
+new = "return (lamp.X, spot.Y + 0.5f);"
+
+[[break]]
+name = "bell-pull: a cord kicks and lights all round its player"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "                case HandStyle.Pull:\n                    return FromCord(made.Blow, target) <= BellPull.RoundOf(made.Blow) + Beyond;\n"
+new = ""
+
+[[break]]
+name = "bell-pull: a cord bats all round its player"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "bool pull = weapon.Style == HandStyle.Pull;"
+new = "bool pull = false;"
+
+[[break]]
+name = "bell-pull: Old Hush does not give it"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = ", ItemKind.BellPull,"
+new = ","
+
+[[break]]
+name = "bell-pull: a big pull repeats"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = "held && !big && weapon.Style != HandStyle.Candle"
+new = "held && weapon.Style != HandStyle.Candle"
+
+[[break]]
+name = "bell-pull: the furthest lamps strike"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = ".OrderBy(lamp => (lamp.X - x)"
+new = ".OrderByDescending(lamp => (lamp.X - x)"
+
+[[break]]
+name = "bell-pull: a refused card of a door stays open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = "number == watchAsked && refusal != Refusal.None"
+new = "false"
+
+[[break]]
+name = "bell-pull: a no to the card before shuts this one"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = "number == watchAsked && refusal != Refusal.None"
+new = "refusal != Refusal.None"
+
+[[break]]
+name = "bell-pull: a card whose door is gone is still open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = "watched is Spot spot && Objects[spot]?.Kind == ObjectKind.Door"
+new = "watched != null"
+
+[[break]]
+name = "helpers: a shot must fly near"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "return FromFlight(made.Blow, power, target, now) <= power.Round + Beyond;"
+new = "return true;"
+
+[[break]]
+name = "loose-end: the new pot gets the wax"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing"
+new = "if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing"
+
+[[break]]
+name = "owlet: nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "act > MobAct.Drops && act"
+new = "act > MobAct.Sleeps && act"
+
+[[break]]
+name = "sand-gulp: its own jelly pushes it"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!ranApart && target.On"
+new = "target.On"
+
+[[break]]
+name = "under-glass: it is as narrow as every shot"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = ", round: 0.5f)"
+new = ")"
+
+[[break]]
+name = "under-glass: the numbers of the glass are not found"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.UnderGlass => UnderGlass,"
+new = "ItemKind.UnderGlass => null,"
+
+[[break]]
+name = "under-glass: it dies in the air"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "14f, 1.5f, 20f"
+new = "14f, 0.7f, 20f"
+
+[[break]]
+name = "under-glass: a shot is as wide for all targets"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = "target.Touches(X, Y, Power.Round)"
+new = "target.Touches(X, Y, WeaponHost.TargetRadius)"
+
+[[break]]
+name = "under-glass: it is Quiet"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = " or ItemKind.UnderGlass => Rarity"
+new = " => Rarity"
+
+[[break]]
+name = "under-glass: Old Hush does not give the glass"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = ", ItemKind.UnderGlass }"
+new = " }"
+
+[[break]]
+name = "under-glass: a ring reaches further"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "RingRound * RingRound &&"
+new = "RingRound * RingRound * 1.1f &&"
+
+[[break]]
+name = "under-glass: a ring goes through walls"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = " && MobSight.IsClear(world, fromX, fromY, toX, toY)"
+new = ""
+
+[[break]]
+name = "under-glass: how near is measured from the middle"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "low <= high ? ((low + high) / 2, (low + high) / 2)"
+new = "low <= high || low > high ? (from, to)"
+
+[[break]]
+name = "under-glass: it sinks through everything"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "if (block.CarriesFeet && top"
+new = "if (block.IsSolid && !block.CarriesFeet && top"
+
+[[break]]
+name = "under-glass: a half Block is whole"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "block.Shape == BlockShape.Half ? 0.5f : 1f"
+new = "1f"
+
+[[break]]
+name = "under-glass: it is lifted by what is over its feet"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = " && top <= feet + Body.Touch"
+new = ""
+
+[[break]]
+name = "under-glass: two jars on one"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "On(body) == null && !all"
+new = "!all"
+
+[[break]]
+name = "under-glass: two jars of one player"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = " && !all.Exists(jar => jar.Player == player)"
+new = ""
+
+[[break]]
+name = "under-glass: the next jar may come at once"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "now < last + UnderGlass.Again)"
+new = "now < last)"
+
+[[break]]
+name = "under-glass: a ring costs nothing"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "            jar.HitsLeft--;\n"
+new = ""
+
+[[break]]
+name = "under-glass: another hit during the fifth ring rings a sixth time"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "jar.HitsLeft == 0 || "
+new = ""
+
+[[break]]
+name = "under-glass: the fifth ring does not break it"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "            if (jar?.HitsLeft == 0)\n                Breaks(jar);\n"
+new = ""
+
+[[break]]
+name = "under-glass: it outlasts its player"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "jar.IsNobodys || now >= jar.Until;"
+new = "now >= jar.Until;"
+
+[[break]]
+name = "under-glass: it never ends by itself"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "jar.IsNobodys || now >= jar.Until;"
+new = "jar.IsNobodys;"
+
+[[break]]
+name = "under-glass: nobody remembers when it was over"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "            over[jar.On] = now;\n"
+new = ""
+
+[[break]]
+name = "under-glass: whoever leaves takes every jar"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "jar.IsNobodys |= jar.Player == player"
+new = "jar.IsNobodys = true"
+
+[[break]]
+name = "under-glass: a jar stays when its Mob is gone"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "            all.RemoveAll(jar => jar.On.Equals(body));\n"
+new = ""
+
+[[break]]
+name = "under-glass: a sleeping boss gets a hat"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "if (StillFights(body))\n"
+new = "if (true)\n"
+
+[[break]]
+name = "under-glass: a large one is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "!it.Line.IsSmall || it.Line.Moves"
+new = "it.Line.Moves"
+
+[[break]]
+name = "under-glass: one in its pipe is caught or plain"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = " || it.Line.Moves == MobMoves.Pipes"
+new = ")"
+
+[[break]]
+name = "under-glass: it catches whom something has just stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = " || !MobStops.MayStop(mob, clock))"
+new = ")"
+
+[[break]]
+name = "under-glass: nobody hears that it stops"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "            MobStops.Stops(mob, clock + UnderGlass.Sits);\n"
+new = ""
+
+[[break]]
+name = "under-glass: the Mob does not hear that it is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "            MobCaught?.Invoke(mob);\n"
+new = ""
+
+[[break]]
+name = "under-glass: the ring is asked for the target and not for its body"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "jars.Ring(body, clock)"
+new = "jars.Ring(target, clock)"
+
+[[break]]
+name = "under-glass: the place of a ring is where the wearer was not"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "if (there is Body at)"
+new = "if (there is Body at && MobsThere.Has(body.Number))"
+
+[[break]]
+name = "under-glass: the caught one takes the ring too"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "isWearer ? jar.Caught != null : "
+new = "!isWearer && "
+
+[[break]]
+name = "under-glass: the wearer takes no ring"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "isWearer ? jar.Caught != null : !"
+new = "isWearer || !"
+
+[[break]]
+name = "under-glass: a ring goes past a gate"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "!isWearer && target.On == HitOn.Mob && IsGuarded(target.Number, new Body(at.X, at.Y, 0, 0))"
+new = "false"
+
+[[break]]
+name = "under-glass: a ring hits the beaten"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "BodyOf(target, player) == null\n                    || "
+new = ""
+
+[[break]]
+name = "under-glass: an open door does nothing for a ring"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "Weapons.Doors.Raised(enemy, UnderGlass.RingDamage, clock)"
+new = "UnderGlass.RingDamage"
+
+[[break]]
+name = "under-glass: a ring comes from nowhere"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "isWearer ? (float?)null : at.X"
+new = "(float?)null"
+
+[[break]]
+name = "under-glass: a ring rings"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.RingDamage"
+new = "Hurt(target, player, Weapons.Doors.Raised(enemy, UnderGlass.RingDamage"
+
+[[break]]
+name = "under-glass: it hangs in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "UnderGlass.SinksTo(world, caught.Room, UnderGlass.Sinks * (float)passed)"
+new = "caught.Y"
+
+[[break]]
+name = "under-glass: it forgets how far it has sunk"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "                    jar.Caught = caught;\n"
+new = ""
+
+[[break]]
+name = "under-glass: the Host forgets how it is hurt"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "                    caught = caught.With(MobsThere[jar.On.Number].Health);\n"
+new = ""
+
+[[break]]
+name = "under-glass: the Host does not keep it"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "                    MobsThere.Set(jar.On.Number, caught);\n"
+new = ""
+
+[[break]]
+name = "under-glass: it is stopped again at once"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "            MobStops.Stops(mob, clock);\n            MobsThere.Set(mob, caught.With"
+new = "            MobStops.Gone(mob);\n            MobsThere.Set(mob, caught.With"
+
+[[break]]
+name = "under-glass: it is let go with its old health"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "caught.With(MobsThere[mob].Health).Doing(MobAct.Rests, clock)"
+new = "caught.Doing(MobAct.Rests, clock)"
+
+[[break]]
+name = "under-glass: nobody hears that it is free"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "            MobLetGo?.Invoke(mob);\n"
+new = ""
+
+[[break]]
+name = "under-glass: the jars are told at every step"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "            if (now.SequenceEqual(jarsTold))\n                return;\n"
+new = ""
+
+[[break]]
+name = "under-glass: the others hear of no jar"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            TellJars();\n"
+new = ""
+
+[[break]]
+name = "under-glass: who comes in hears of no jar"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            guest.Send(AboutJars());\n"
+new = ""
+
+[[break]]
+name = "under-glass: every weapon throws jars"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "is Blow glass && glass.Weapon == ItemKind.UnderGlass)"
+new = "is Blow)"
+
+[[break]]
+name = "under-glass: a jar outlives its Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            jars.Gone(HitTarget.Mob(mob));\n"
+new = ""
+
+[[break]]
+name = "under-glass: a jar outlives a boss's body"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = "            jars.Gone(body);\n"
+new = ""
+
+[[break]]
+name = "under-glass: the jars stay as they are"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            TendJars(passed);\n"
+new = ""
+
+[[break]]
+name = "under-glass: who leaves keeps their jar"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            jars.Forget(player);\n"
+new = ""
+
+[[break]]
+name = "under-glass: who starts again keeps their jar"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = "                jars.Forget(player);\n"
+new = ""
+
+[[break]]
+name = "under-glass: jelly pushes who is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = "IsCaught(mob) || "
+new = ""
+
+[[break]]
+name = "under-glass: a tap pulls it out of its jar"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = " || IsCaught(end.Id)"
+new = ""
+
+[[break]]
+name = "under-glass: a jar may have any number of hits"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ReadUpTo(reader, UnderGlass.Rings)"
+new = "reader.ReadByte()"
+
+[[break]]
+name = "under-glass: the acts between are taken"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "act > MobAct.Drops && act < MobAct.InJar"
+new = "false"
+
+[[break]]
+name = "under-glass: a jar is dragged through the air"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "2 * Body.Touch) < y - Body.Touch)"
+new = "2 * Body.Touch) < y - 1)"
+
+[[break]]
+name = "under-glass: a jar goes up any step"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "up > Step + Body.Touch || "
+new = ""
+
+[[break]]
+name = "under-glass: a jar goes up no step"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "private const float Step = 1,"
+new = "private const float Step = 0.7f,"
+
+[[break]]
+name = "under-glass: nobody looks for room over a step"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "up > 0 && (InTheWay"
+new = "false && (InTheWay"
+
+[[break]]
+name = "under-glass: it steps up and stays in the Block"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "                y += up;\n"
+new = ""
+
+[[break]]
+name = "under-glass: a half step is a whole one"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "!isDoor && world[spot].Shape == BlockShape.Half ? 0.5f : 1f"
+new = "1f"
+
+[[break]]
+name = "under-glass: a jar goes through a shut door"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = "if (!isDoor && !world"
+new = "if (!world"
+
+[[break]]
+name = "under-glass: a thread of any length holds a jar"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "caught.Room.IsWithin(UnderGlass.DragFar, there.X, there.Y) && "
+new = ""
+
+[[break]]
+name = "under-glass: a thread holds a jar through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = " && MobSight.IsClear(world, there.X, there.Y, caught.X, caught.Y)"
+new = ""
+
+[[break]]
+name = "under-glass: of two threads whoever came first into the World counts"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "if (!(jar.Dragger is int first && holders.Contains(first)))"
+new = "if (true)"
+
+[[break]]
+name = "under-glass: a jar follows whoever let go"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "jar.Dragger is int first && holders.Contains(first)"
+new = "jar.Dragger != null"
+
+[[break]]
+name = "under-glass: a jar comes all the way"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "Math.Abs(across) - UnderGlass.DragNear)"
+new = "Math.Abs(across))"
+
+[[break]]
+name = "under-glass: a jar is there at once"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "Math.Min(UnderGlass.DragSpeed * (float)passed, "
+new = "("
+
+[[break]]
+name = "under-glass: a jar runs into nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "                        BumpsIntoFriends(jar, caught.Room, side > 0);"
+new = "                        ;"
+
+[[break]]
+name = "under-glass: a jar runs into itself"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "target.Equals(jar.On) || "
+new = ""
+
+[[break]]
+name = "under-glass: it runs into whom it does not touch"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "!body.Overlaps(room.X - room.Width / 2, room.Y - room.Height / 2, room.X + room.Width / 2, room.Y + room.Height / 2)"
+new = "false"
+
+[[break]]
+name = "under-glass: it hits its friends at every step"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "                jar.Bumped[target.Number] = clock;\n"
+new = ""
+
+[[break]]
+name = "under-glass: it hits a friend only once"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = " && clock < last + UnderGlass.BumpEvery"
+new = ""
+
+[[break]]
+name = "under-glass: a gate does not stop a dragged jar"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0))"
+new = "false"
+
+[[break]]
+name = "under-glass: a dragged jar rings another"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null)"
+new = "Hurt(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X)"
+
+[[break]]
+name = "under-glass: the jar's thrower hurts whom a friend drags it into"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "int player = jar.Dragger.Value;"
+new = "int player = jar.Player;"
+
+[[break]]
+name = "under-glass: one in a jar is pushed"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "!IsCaught(target.Number)\n                    && "
+new = "true\n                    && "
+
+[[break]]
+name = "under-glass: a dragged jar pushes to the wrong side"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "side > 0);"
+new = "side < 0);"
+
+[[break]]
+name = "under-glass: a jar outlives the Loose End's shape"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "            jars.Gone(HitTarget.Mob(mob));\n"
+new = ""
+
+[[break]]
+name = "under-glass: the hook and the open bat are caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = " || it.Line.Moves == MobMoves.Hangs)"
+new = ")"
+
+[[break]]
+name = "under-glass: a spinning one is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp"
+new = "it.Act == MobAct.BuildsUp"
+
+[[break]]
+name = "under-glass: one that builds itself up is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp"
+new = "it.Act == MobAct.Spins"
+
+[[break]]
+name = "under-glass: the glass falls on the wound pot"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass"
+new = "if (Weapons.BlowOf(asked.Player, hit.Use) is Blow glass"
+
+[[break]]
+name = "under-glass: a ring misses the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "in WhatHelpersSee(at)"
+new = "in WhatHelpersSee()"
+
+[[break]]
+name = "under-glass: a dragged jar goes through the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "in WhatHelpersSee(room)"
+new = "in WhatHelpersSee()"
+
+[[break]]
+name = "under-glass: the lamps flash past the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = ".SelectMany(WithLegs)"
+new = ""
+
+[[break]]
+name = "weapons-2: a note reaches as far as its line"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody"
+new = "false ? 0f"
+
+[[break]]
+name = "weapons-2: a stone's hits are not a use's"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "HandStyle.Throw or HandStyle.Once or HandStyle.Pull"
+new = "HandStyle.Once or HandStyle.Pull"
+
+[[break]]
+name = "weapons-2: a note's hits are not a use's"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "HandStyle.Throw or HandStyle.Once or HandStyle.Pull"
+new = "HandStyle.Throw or HandStyle.Pull"
