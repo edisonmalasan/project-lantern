@@ -654,8 +654,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WhoeverDoesNotDigIsNeverBuried() =>
-            Assert.IsFalse(SiltDiver.IsBuried(truth, Mobs[Buried(MobKind.Trundler, BlockKind.Silt)]));
+        public void WhoeverDoesNotDigIsNeverBuried()
+        {
+            for (int x = 159; x <= 164; x++)
+                for (int y = Ground - 3; y <= Ground + 1; y++)
+                    truth[new Spot(x, y)] = new Block(BlockKind.Silt);
+            Assert.IsTrue(SiltDiver.IsBuried(truth, new MobState(MobKind.SiltDiver, 162, Ground - 0.5f, true)), "The same place for one that digs.");
+            Assert.IsFalse(SiltDiver.IsBuried(truth, new MobState(MobKind.Trundler, 162, Ground - 0.5f, true)));
+        }
 
         [Test]
         public void ADiggerHalfOutOfTheGroundIsHit()
