@@ -15,6 +15,8 @@ namespace Lantern.Rules
             /// <summary>Which places of the bag and of that chest it may change.</summary>
             public Func<Place, bool> Changes = place => false;
             public int? Recipe, Loose;
+            /// <summary>Where they take what is there for each player.</summary>
+            public Spot? Find;
             /// <summary>Where something is put on or taken off.</summary>
             public WearPlace? Worn;
 

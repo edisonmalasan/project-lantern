@@ -132,6 +132,43 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEquivalent(Two, gifts.Given);
         }
 
+        // ---- Four weapons, as Great-Uncle Gulp has
+
+        private static readonly ItemKind[] Four = { Knocker, Note, ItemKind.StreetLamp, ItemKind.GrumpyBox };
+
+        [Test]
+        public void OfFourTwoAreDrawnAndEveryTwoAsOften()
+        {
+            var seen = new List<string>();
+            for (int first = 0; first < 4; first++)
+                for (int second = 0; second < 3; second++)
+                {
+                    var draws = new Queue<int>(new[] { first, second });
+                    var gifts = new BossGifts();
+                    gifts.Offer(Four, Nothing, new Rolls(_ => draws.Dequeue()));
+                    CollectionAssert.AreEqual(Four.Where(gifts.Cards.Contains), gifts.Cards, "in their order");
+                    seen.Add(string.Join(" ", gifts.Cards));
+                }
+            CollectionAssert.AreEquivalent(new[] { 2, 2, 2, 2, 2, 2 }, seen.GroupBy(cards => cards).Select(same => same.Count()));
+            Assert.Throws<ArgumentNullException>(() => new BossGifts().Offer(Four, Nothing));
+        }
+
+        [Test]
+        public void FourWinsGiveAllFourAndTheFifthGivesMaterial([Range(0, 5)] int seed)
+        {
+            var random = new Random(seed);
+            var rolls = new Rolls(random.Next);
+            var gifts = new BossGifts();
+            for (int win = 0; win < 4; win++)
+            {
+                BossGift gift = gifts.Offer(Four, Nothing, rolls);
+                Assert.AreEqual((ItemKind.None, 0, Math.Min(2, 4 - win)), (gift.Settled, gift.Material, gifts.Cards.Count));
+                gifts.Choose(gifts.Cards.Last());
+            }
+            CollectionAssert.AreEquivalent(Four, gifts.Given);
+            Assert.AreEqual((8, 0), (gifts.Offer(Four, Nothing, rolls).Material, gifts.Cards.Count));
+        }
+
         private static bool Nothing(ItemKind weapon) => false;
 
         private static BossGifts Offered()

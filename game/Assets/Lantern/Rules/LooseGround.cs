@@ -37,6 +37,8 @@ namespace Lantern.Rules
         public static IReadOnlyList<FallingPiece> Above(World world, Spot emptied, WorldObjects objects = null,
             Predicate<Spot> isProtected = null)
         {
+            if (world == null)
+                throw new ArgumentNullException(nameof(world));
             var pieces = new List<FallingPiece>();
             if (!IsEmpty(world, emptied, objects))
                 return pieces;
@@ -61,8 +63,9 @@ namespace Lantern.Rules
             return pieces;
         }
 
-        // Outside the World is Frame, so nothing is empty there.
-        private static bool IsEmpty(World world, Spot spot, WorldObjects objects) =>
-            world[spot].Kind == BlockKind.None && (objects == null || objects.IsFree(spot));
+        // Outside the World is Frame, so nothing is empty there. A pipe mouth is: what lands in it shuts it.
+        internal static bool IsEmpty(World world, Spot spot, WorldObjects objects) =>
+            world[spot].Kind == BlockKind.None
+            && (objects == null || objects.IsFree(spot) || objects[spot]?.Kind == ObjectKind.PipeMouth);
     }
 }
