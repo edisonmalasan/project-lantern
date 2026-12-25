@@ -1,0 +1,296 @@
+# What grows in the Whitewood and the Singing Dunes, and how it comes back: #81, slice 3.
+
+[[break]]
+name = 'something grows there'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs'
+old = '''
+            PlantSideLands(ChanceOf(50));
+'''
+new = ''
+
+[[break]]
+name = 'each land its own tree'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'isWhitewood ? FindKind.Fir : FindKind.Cactus, columns'
+new = 'isWhitewood ? FindKind.Fir : FindKind.Fir, columns'
+
+[[break]]
+name = 'each land its own herb'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'isWhitewood ? FindKind.FrostMint : FindKind.Saltwort, columns'
+new = 'isWhitewood ? FindKind.Saltwort : FindKind.FrostMint, columns'
+
+[[break]]
+name = 'the drawn trees stand'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'if (drawn[x] != null && !HasWayDown(x)'
+new = 'if (drawn[x] != null && x < 0 && !HasWayDown(x)'
+
+[[break]]
+name = 'no drawn tree over a way down'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'if (drawn[x] != null && !HasWayDown(x)'
+new = 'if (drawn[x] != null'
+
+[[break]]
+name = 'a tree leaves a hook free'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'Math.Min(Pick(chance, height), FreeOver(x, drawn[x], height.Most))'
+new = 'Pick(chance, height)'
+
+[[break]]
+name = 'firs of every height'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'Math.Min(Pick(chance, height),'
+new = 'Math.Min(height.Least,'
+
+[[break]]
+name = 'a palm has its own height'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'tree == FindKind.Palm ? recipe.PalmHeight'
+new = 'tree == FindKind.Palm ? new Amount(1, 1)'
+
+[[break]]
+name = 'level to the left'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = ' && plan.Surface[x - 1] == plan.Surface[x]'
+new = ''
+
+[[break]]
+name = 'level to the right'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = ' && plan.Surface[x + 1] == plan.Surface[x]'
+new = ''
+
+[[break]]
+name = 'no tree on a boss ground'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = '!IsBossGround(drawn[x]) && '
+new = ''
+
+[[break]]
+name = "Neverback's run is one"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'drawn.Part.Kind == SideKind.NeverbackRun || '
+new = ''
+
+[[break]]
+name = "Old Sandglass's ground is one"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = '''
+drawn.Part.Kind == SideKind.SandglassGround
+'''
+new = '''
+drawn == null
+'''
+
+[[break]]
+name = 'the Ringing field is one'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'drawn.Part.Kind == SideKind.FrozenFall && drawn.I >= RingingField'
+new = 'drawn == null'
+
+[[break]]
+name = 'room for the whole tree'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'FreeOver(x, drawn[x], least) == least'
+new = 'FreeOver(x, drawn[x], least) > 0'
+
+[[break]]
+name = 'trees five apart'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'SideTreesApart = 5'
+new = 'SideTreesApart = 4'
+
+[[break]]
+name = 'trees as near as five'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'SideTreesApart = 5'
+new = 'SideTreesApart = 9'
+
+[[break]]
+name = 'no cactus near a hook'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = '''
+
+                    && !(kind == FindKind.Cactus && IsNearAHook(x)))'''
+new = ')'
+
+[[break]]
+name = 'near a hook counts upwards too'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'across * across + over * over <='
+new = 'across * across <='
+
+[[break]]
+name = 'each Spot of a cactus is as far'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'for (int up = 1; up <= recipe.CactusHeight; up++)'
+new = 'for (int up = 1; up <= 1; up++)'
+
+[[break]]
+name = 'herbs four apart'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'HerbsApart = 4'
+new = 'HerbsApart = 3'
+
+[[break]]
+name = 'half of the herbs near'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'Math.Min(count / 2, farther.Count)'
+new = 'Math.Min(count, farther.Count)'
+
+[[break]]
+name = 'no more than half of them near'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'Math.Min(count / 2, farther.Count)'
+new = '0'
+
+[[break]]
+name = 'where the nearer half begins'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'SideNearer = 105'
+new = 'SideNearer = 90'
+
+[[break]]
+name = 'only on its ground'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'ground == BlockKind.Snow || ground == BlockKind.FrozenSoil'
+new = 'ground != BlockKind.None'
+
+[[break]]
+name = 'saltwort only on its ground'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'ground == BlockKind.Sand || ground == BlockKind.PackedSand || ground == BlockKind.Sandstone'
+new = 'ground != BlockKind.None'
+
+[[break]]
+name = 'a herb has air'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = ' || FreeOver(x, drawn[x], 1) == 0'
+new = ''
+
+[[break]]
+name = 'the east land from its edge too'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'side.IsEast ? recipe.Width - 1 - i : i'
+new = 'side.IsEast ? recipe.Width - i : i'
+
+[[break]]
+name = 'a picture is not free for a tree'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = " || letter != '.' && TreeOf(letter) == null"
+new = ''
+
+[[break]]
+name = 'firs are counted'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = '[FindKind.Fir] = new Amount(12, 40)'
+new = '[FindKind.Fir] = new Amount(0, 40)'
+
+[[break]]
+name = 'cacti are counted'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = '[FindKind.Cactus] = new Amount(8, 40)'
+new = '[FindKind.Cactus] = new Amount(0, 40)'
+
+[[break]]
+name = 'palms are counted'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = '[FindKind.Palm] = new Amount(2, 2)'
+new = '[FindKind.Palm] = new Amount(0, 2)'
+
+[[break]]
+name = 'a cactus has a height'
+file = 'game/Assets/Lantern/Rules/ObjectType.cs'
+old = 'new ObjectType(ObjectKind.Cactus, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true)'
+new = 'new ObjectType(ObjectKind.Cactus, 1, 1, Hold.Ground, isUsedUp: true)'
+
+[[break]]
+name = 'frost mint has none'
+file = 'game/Assets/Lantern/Rules/ObjectType.cs'
+old = 'new ObjectType(ObjectKind.FrostMint, 1, 1, Hold.Ground, isUsedUp: true)'
+new = 'new ObjectType(ObjectKind.FrostMint, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true)'
+
+[[break]]
+name = 'saltwort can be picked'
+file = 'game/Assets/Lantern/Rules/ObjectType.cs'
+old = 'new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground, isUsedUp: true)'
+new = 'new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground)'
+
+[[break]]
+name = 'frost mint grows back'
+file = 'game/Assets/Lantern/Rules/Regrowth.cs'
+old = '(FindKind.FrostMint, ObjectKind.FrostMint), '
+new = ''
+
+[[break]]
+name = 'saltwort grows back'
+file = 'game/Assets/Lantern/Rules/Regrowth.cs'
+old = ', (FindKind.Saltwort, ObjectKind.Saltwort)'
+new = ''
+
+[[break]]
+name = 'a cactus grows back'
+file = 'game/Assets/Lantern/Rules/Regrowth.cs'
+old = 'if (higher.Length > 0)'
+new = 'if (higher.Length > 99)'
+
+[[break]]
+name = 'which cactus is by lot'
+file = 'game/Assets/Lantern/Rules/Regrowth.cs'
+old = 'higher[rolls.OneOf(Array.ConvertAll(higher, one => 1))]'
+new = 'higher[0]'
+
+[[break]]
+name = 'the grown cactus is told'
+file = 'game/Assets/Lantern/Rules/Regrowth.cs'
+old = '''
+                    objects.Replace(it);
+                    grown.Add(it);
+'''
+new = '''
+                    objects.Replace(it);
+'''
+
+[[break]]
+name = 'no higher than it was made'
+file = 'game/Assets/Lantern/Rules/WorldObjects.cs'
+old = 'there.Height >= cactus.Size'
+new = 'there.Height > cactus.Size'
+
+[[break]]
+name = 'one Spot at a time'
+file = 'game/Assets/Lantern/Rules/WorldObjects.cs'
+old = 'new WorldObject(ObjectKind.Cactus, cactus.Spot, there.Height + 1)'
+new = 'new WorldObject(ObjectKind.Cactus, cactus.Spot, cactus.Size)'
+
+[[break]]
+name = 'not into a Block'
+file = 'game/Assets/Lantern/Rules/WorldObjects.cs'
+old = 'return world[top].Kind == BlockKind.None && IsFree(top)'
+new = 'return IsFree(top)'
+
+[[break]]
+name = 'not into another thing'
+file = 'game/Assets/Lantern/Rules/WorldObjects.cs'
+old = 'return world[top].Kind == BlockKind.None && IsFree(top)'
+new = 'return world[top].Kind == BlockKind.None'
+
+[[break]]
+name = 'not into somebody'
+file = 'game/Assets/Lantern/Rules/WorldObjects.cs'
+old = ' && !standing.Any(body => IsIn(body, new[] { top }))'
+new = ''
+
+[[break]]
+name = 'only a cactus grows higher'
+file = 'game/Assets/Lantern/Rules/WorldObjects.cs'
+old = 'there.Kind != ObjectKind.Cactus || there.Height'
+new = 'there.Height'
+
+[[break]]
+name = 'no herb up on the cliffs of the run'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = ' || IsOnACliff(x, drawn[x]))'
+new = ')'

@@ -1,0 +1,353 @@
+# What stands in the Long Meadow: slice 3 of #72.
+
+[[break]]
+name = "the mill has its hooks"
+file = "game/Assets/Lantern/Rules/Making/MeadowDrawings.cs"
+old = '"o.w........w.o",'
+new = '"..w........w..",'
+
+[[break]]
+name = "the mill has its lowest floor"
+file = "game/Assets/Lantern/Rules/Making/MeadowDrawings.cs"
+old = '''
+            "..w------..w..",
+            "..............",'''
+new = '''
+            "..w........w..",
+            "..............",'''
+
+[[break]]
+name = "the dead tree has its branches"
+file = "game/Assets/Lantern/Rules/Making/MeadowDrawings.cs"
+old = '''
+            "....!!....",
+            "----!!....",
+            "....!!....",
+            "....!!..p.",'''
+new = '''
+            "....!!....",
+            "....!!....",
+            "....!!....",
+            "....!!..p.",'''
+
+[[break]]
+name = "the mill stands in the middle of its hill"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'MillFrom = 8,'
+new = 'MillFrom = 7,'
+
+[[break]]
+name = "the crooked house has four columns beside it"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'CrookedFrom = 4,'
+new = 'CrookedFrom = 3,'
+
+[[break]]
+name = "the dead tree stands in the middle of its wood"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'DeadTreeFrom = 10;'
+new = 'DeadTreeFrom = 11;'
+
+[[break]]
+name = "the mill stands on its hill, not in it"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'recipe.FlatRow + recipe.MillHigh + 1, MeadowDrawings.Mill'
+new = 'recipe.FlatRow + recipe.MillHigh, MeadowDrawings.Mill'
+
+[[break]]
+name = "the floor of the crooked house is level with the ground"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'recipe.FlatRow - 1, MeadowDrawings.CrookedHouse'
+new = 'recipe.FlatRow, MeadowDrawings.CrookedHouse'
+
+[[break]]
+name = "the mill is open below and has its back wall there"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'MeadowDrawings.Mill, new Amount(2, 11));'
+new = 'MeadowDrawings.Mill, new Amount(3, 10));'
+
+[[break]]
+name = "there is no back wall beside a roof"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'left >= 0 ? i >= left && i <= right : inside'
+new = 'inside'
+
+[[break]]
+name = "the dead tree has no back wall"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'StandingRow, MeadowDrawings.DeadTree, null);'
+new = 'StandingRow, MeadowDrawings.DeadTree, new Amount(0, 9));'
+
+[[break]]
+name = "a drawing is mirrored with its part"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'var spot = new Spot(ColumnOf(part, from + i), lowest + up);'
+new = 'var spot = new Spot(part.X + from + i, lowest + up);'
+
+[[break]]
+name = "a hook is drawn"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '''
+                    if (letter == 'o')
+                        Add(FindKind.Hook, spot);'''
+new = ''
+
+[[break]]
+name = "a pot is drawn"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '''
+                    if (letter == 'p')
+                        Add(FindKind.Pot, spot);'''
+new = ''
+
+[[break]]
+name = "a branch is a platform"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '''letter == '-' ? BlockShape.Platform : BlockShape.Full,'''
+new = 'BlockShape.Full,'
+
+[[break]]
+name = "a cottage is 2 from the ends of its stretch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'chance.Range(recipe.HouseFlat, part.Width - recipe.HouseFlat - width)'
+new = 'chance.Range(0, part.Width - width)'
+
+[[break]]
+name = "a cottage is 8 wide"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'HouseWidth = new Amount(8, 8),'
+new = 'HouseWidth = new Amount(7, 7),'
+
+[[break]]
+name = "a cottage is written down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'plan.Houses.Add(house);'
+new = ';'
+
+[[break]]
+name = "a cottage is a reserved place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'Reserve(house, isBuilt: true);'
+new = 'built.Add(house);'
+
+[[break]]
+name = "a cottage is built"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '            StampHouse(house);'
+new = '            ;'
+
+[[break]]
+name = "a cottage has two beds"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'recipe.BedsInAHouse, PlacesOn'
+new = '1, PlacesOn'
+
+[[break]]
+name = "nothing is cut in the pond piece"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'Reserve(new Area(part.X, down, part.Width, top - down + 1), isBuilt: false);'
+new = ';'
+
+[[break]]
+name = "nothing is cut below the pond either"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'Reserve(new Area(part.X, down, part.Width, top - down + 1), isBuilt: false);'
+new = 'Reserve(new Area(part.X, down + 1, part.Width, top - down), isBuilt: false);'
+
+[[break]]
+name = "no Mob has its room in the plot or the bed"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '            built.Add(AreaOf(part, 0, GreenFrom + BedWide + 1, recipe.FlatRow, 1));'
+new = ''
+
+[[break]]
+name = "no Mob has its room across a garden wall"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '''
+                built.Add(stones);
+'''
+new = ''
+
+[[break]]
+name = "below his green lies rock"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '                Change(spot, BlockKind.Stone);'
+new = ';'
+
+[[break]]
+name = "his green is soft for 8 rows"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'SoftDeep = 8,'
+new = 'SoftDeep = 7,'
+
+[[break]]
+name = "the garden walls are 2 high"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'WallHigh = 2,'
+new = 'WallHigh = 1,'
+
+[[break]]
+name = "there are two garden walls"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new[] { GreenFrom, GreenFrom + GreenWide - 1 })'
+new = 'new[] { GreenFrom })'
+
+[[break]]
+name = "there is a step out of the bed at the wall"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = '            LayPlatform(AreaOf(part, GreenFrom + 1, 1, recipe.FlatRow, 1));'
+new = ''
+
+[[break]]
+name = "the pond is 3 deep"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'BedDeep = 3,'
+new = 'BedDeep = 2,'
+
+[[break]]
+name = "the pond is 14 wide"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'BedWide = 14,'
+new = 'BedWide = 13,'
+
+[[break]]
+name = "the pond is dug"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'return IsInTheBed(i) ? -BedDeep : 0;'
+new = 'return 0;'
+
+[[break]]
+name = "the near lime stands in the pond"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'NearLime = 6,'
+new = 'NearLime = 7,'
+
+[[break]]
+name = "the far lime stands on the green"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'FarLime = 42,'
+new = 'FarLime = 41,'
+
+[[break]]
+name = "the hook of a lime is 6 up"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'HookUp = 6;'
+new = 'HookUp = 7;'
+
+[[break]]
+name = "the plot of the stall is kept"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'Reserve(StallPlotIn(part, recipe.FlatRow), isBuilt: false);'
+new = ';'
+
+[[break]]
+name = "the plot of the stall is 30 wide"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'StallWide = 30,'
+new = 'StallWide = 29,'
+
+[[break]]
+name = "the plot of the stall is kept 14 rows up"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'StallHigh = 14;'
+new = 'StallHigh = 13;'
+
+[[break]]
+name = "trees stand on both sides of the dead one"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new[] { 1, 22 })'
+new = 'new[] { 1 })'
+
+[[break]]
+name = "trees of the dark wood are not side by side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'second = chance.Range(first + 2, 4)'
+new = 'second = chance.Range(first + 1, 4)'
+
+[[break]]
+name = "trees of the dark wood are 6 to 8 high"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'DarkTreeHeight = new Amount(6, 8);'
+new = 'DarkTreeHeight = new Amount(4, 7);'
+
+[[break]]
+name = "the trees stand where the wood is mirrored"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new Spot(ColumnOf(part, from + tree), StandingRow)'
+new = 'new Spot(ColumnOf(part, from + tree + 1), StandingRow)'
+
+[[break]]
+name = "the plots and houses are mirrored with their part"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'part.Flipped ? part.Right - from - width + 1 : part.X + from, y'
+new = 'part.X + from, y'
+
+[[break]]
+name = "the plot is 8 wide"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.EmptyPlot, 8, 5,'
+new = 'ObjectKind.EmptyPlot, 7, 5,'
+
+[[break]]
+name = "the plot is kept as high as the cottage"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.EmptyPlot, 8, 5,'
+new = 'ObjectKind.EmptyPlot, 8, 4,'
+
+[[break]]
+name = "a signpost is 2 high"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.Signpost, 1, 2,'
+new = 'ObjectKind.Signpost, 1, 1,'
+
+[[break]]
+name = "an unlit lamp does not shine"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.UnlitLamp, 1, 1, Hold.Ground)'
+new = 'ObjectKind.UnlitLamp, 1, 1, Hold.Ground, shines: 12)'
+
+[[break]]
+name = "the plot begins one column in"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'PlotFrom = 1,'
+new = 'PlotFrom = 0,'
+
+[[break]]
+name = "his lamp stands beside the plot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'LampAt = 9;'
+new = 'LampAt = 0;'
+
+[[break]]
+name = "the plot is mirrored with its part"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new Spot(AreaOf(part, PlotFrom, ObjectType.Of(ObjectKind.EmptyPlot).Width, StandingRow, 1).X, StandingRow)'
+new = 'new Spot(ColumnOf(part, PlotFrom), StandingRow)'
+
+[[break]]
+name = "there is a signpost at both borders"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new[] { Meadow.Columns.Least, Meadow.Columns.Most })'
+new = 'new[] { Meadow.Columns.Least })'
+
+[[break]]
+name = "only an unlit lamp is lit"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (there?.Kind != ObjectKind.UnlitLamp)'
+new = 'if (there == null)'
+
+[[break]]
+name = "walking past lights a lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                    LightLamp(new Spot(x, y));
+'''
+new = ''
+
+[[break]]
+name = "everybody hears that a lamp is lit"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                return false;
+            TellObjects(Chunk.Of(spot));'''
+new = '                return false;'

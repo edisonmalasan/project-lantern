@@ -1,0 +1,98 @@
+# That every land of a larger World is that land wherever one stands: docs/sandbox/ticket-lands-maker.md, slice 2b-5.
+
+[[break]]
+name = "check C66 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'Ask("C66", LandsHold());'
+new = ';'
+
+[[break]]
+name = "the ends of the World are not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'isMeadow || isEast ? area.Columns.Least + recipe.LandHoldsFrom : area.Columns.Least'
+new = 'area.Columns.Least + recipe.LandHoldsFrom'
+
+[[break]]
+name = "nor the other end"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'isMeadow || !isEast ? area.Columns.Most - recipe.LandHoldsFrom : area.Columns.Most'
+new = 'area.Columns.Most - recipe.LandHoldsFrom'
+
+[[break]]
+name = "asked close to the next land too"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'public int LandHoldsFrom = 32;'
+new = 'public int LandHoldsFrom = 8;'
+
+[[break]]
+name = "the burrows of the Meadow are not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'isMeadow ? recipe.BurrowRows.Least : recipe.RoadRow'
+new = 'isMeadow ? recipe.FlatRow : recipe.RoadRow'
+
+[[break]]
+name = "the road is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'isMeadow ? recipe.BurrowRows.Least : recipe.RoadRow'
+new = 'recipe.BurrowRows.Least'
+
+[[break]]
+name = "the lands change sides"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'sides.Single(side => side.IsEast == isEast).Land == SideLand.Whitewood'
+new = 'sides.Single(side => side.IsEast != isEast).Land == SideLand.Whitewood'
+
+[[break]]
+name = "the Belfry is asked too"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'LandTable.WithoutCounting(world, spot) == null && '
+new = ''
+
+[[break]]
+name = "just enough will do"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '>= world.Width ? 10 : 11;'
+new = '>= world.Width ? 10 : 10;'
+
+[[break]]
+name = "a Block more than a tenth more"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'count * 10 >= lands[land].Needed * tenths'
+new = 'count * 10 > lands[land].Needed * tenths'
+
+[[break]]
+name = "the Meadow needs its soil on the surface too"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'lands[land].Line != LandLine.Meadow || !IsSurface(world, spot)'
+new = 'true'
+
+[[break]]
+name = "enough Blocks, whatever land it is"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'here == kind && (!isAsked'
+new = '(!isAsked'
+
+# QA's note on the chamber kinds: here, because that list is counted on its own branch.
+[[break]]
+name = "the rim of a dip is not asked for"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'new Area(inside.X + from, inside.Y - 1 - under, to - from + 1, under + 1)'
+new = 'new Area(inside.X + from + 1, inside.Y - 1 - under, to - from - 1, under + 1)'
+
+[[break]]
+name = "at the west end it needs a tenth more too"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'window.X < 0 || window.Right >= world.Width ? 10'
+new = 'window.Right >= world.Width ? 10'
+
+[[break]]
+name = "at the east end it needs a tenth more too"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'window.X < 0 || window.Right >= world.Width ? 10'
+new = 'window.X < 0 ? 10'
+
+[[break]]
+name = "a whole window counts as one at the end"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'window.X < 0 || window.Right >= world.Width ? 10'
+new = 'window.X <= 0 || window.Right >= world.Width - 1 ? 10'

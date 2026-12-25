@@ -339,7 +339,7 @@ new = "{ }"
 [[break]]
 name = "an object that goes tells nobody"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = "            Removed?.Invoke(it);\n"
+old = "            Removed?.Invoke(it, kept);\n"
 new = ""
 
 [[break]]
@@ -371,3 +371,39 @@ name = "a lamp needs no more room than a box"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = "what == LeftThing.Lamp ? StreetLamp.Spots : what"
 new = "what == LeftThing.Lamp ? 2 : what"
+
+[[break]]
+name = "what it kept stays in the air when it goes"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "foreach (Spot spot in kept)\n                    Emptied(new Spot(spot.X, spot.Y - 1), clock);"
+new = "{ }"
+
+[[break]]
+name = "the Block it kept is said and not the Spot under it"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "Emptied(new Spot(spot.X, spot.Y - 1), clock);"
+new = "Emptied(spot, clock);"
+
+[[break]]
+name = "whatever is beside an object falls when it goes"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ".Distinct().Where(Stays).ToArray();"
+new = ".Distinct().ToArray();"
+
+[[break]]
+name = "the Block it lay in stays in the air"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "Around(spot).Append(spot)"
+new = "Around(spot)"
+
+[[break]]
+name = "what a player's thing kept stays in the air"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "Keeps(block) || IsProtected(block);"
+new = "IsProtected(block);"
+
+[[break]]
+name = "what carried a thing on its side stays in the air"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "Keeps(block) || IsProtected(block);"
+new = "Keeps(block);"

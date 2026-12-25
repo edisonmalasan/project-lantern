@@ -48,10 +48,13 @@ namespace Lantern.Rules
             this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
             this.isKept = isKept ?? throw new ArgumentNullException(nameof(isKept));
             this.isLent = isLent ?? throw new ArgumentNullException(nameof(isLent));
-            objects.Removed += it =>
+            objects.Removed += (it, kept) =>
             {
                 foreach (Spot spot in it.Spots)
                     Emptied(spot, clock);
+                // They may have been undercut long ago, and only it held them.
+                foreach (Spot spot in kept)
+                    Emptied(new Spot(spot.X, spot.Y - 1), clock);
             };
         }
 

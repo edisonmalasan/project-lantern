@@ -31,8 +31,8 @@ new = 'block.Kind == BlockKind.None || block.Kind == BlockKind.Frame'
 [[break]]
 name = "rubble falls"
 file = "game/Assets/Lantern/Rules/BlockType.cs"
-old = 'falls: true'
-new = 'falls: false'
+old = 'ItemKind.Rubble, isNatural: true, falls: true'
+new = 'ItemKind.Rubble, isNatural: true, falls: false'
 
 [[break]]
 name = "a Block that is switched off stays"

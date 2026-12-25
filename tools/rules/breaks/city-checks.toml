@@ -1,0 +1,127 @@
+# What a larger World is asked before a player gets it: slice 2b-2e of #73.
+
+[[break]]
+name = "a larger World is asked"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'WorldCheck.Failures(maker.world, maker.plan, recipe);'
+new = 'recipe.Areas.Length > 0 ? Array.Empty<string>() : WorldCheck.Failures(maker.world, maker.plan, recipe);'
+
+[[break]]
+name = "the corners of its ceilings are cut"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            CutSlopes();'
+new = '            ;'
+
+[[break]]
+name = "it is asked its own questions too"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '                AskOfALargerWorld();'
+new = '                ;'
+
+[[break]]
+name = "the frames of the crooked house are no edge"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && !crookedHouse.Contains(spot)'
+new = ''
+
+[[break]]
+name = "lampcaps in each Cellar"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '? recipe.Cellars : 1'
+new = '? 1 : 1'
+
+[[break]]
+name = "nobody walks to Crumb"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'kind == FindKind.Crumb || kind == FindKind.Peg'
+new = 'kind == FindKind.Peg'
+
+[[break]]
+name = "nobody walks to Peg"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'kind == FindKind.Crumb || kind == FindKind.Peg'
+new = 'kind == FindKind.Crumb'
+
+[[break]]
+name = "a mirrored Belfry is one further"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '                wall--;'
+new = '                ;'
+
+[[break]]
+name = "a bank is 3 high"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = ', SteepestStep = 3,'
+new = ','
+
+[[break]]
+name = "the ground of the plot"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'spot.Y == recipe.FlatRow ? !world[spot].IsSolid || plan.Surface[spot.X] != recipe.FlatRow : world[spot].Kind != BlockKind.None'
+new = 'spot.Y > recipe.FlatRow && world[spot].Kind != BlockKind.None'
+
+[[break]]
+name = "the air over the plot"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'recipe.FlatRow : world[spot].Kind != BlockKind.None'
+new = 'recipe.FlatRow : false'
+
+[[break]]
+name = "nothing stands on the plot"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '.Any(stallPlot.Contains)'
+new = '.Any(spot => false)'
+
+[[break]]
+name = "the Blocks of the crooked house"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''world[spot].Kind != (drawn == '=' ? BlockKind.Frame : BlockKind.None) || isHook'''
+new = 'isHook'
+
+[[break]]
+name = "the doors of the crooked house"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'if (!walking.ReachesAndReturns(new Spot(door, recipe.FlatRow + 1)))'
+new = 'if (door < 0)'
+
+[[break]]
+name = "one Crumb"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'crumbs.Length != 1 || crumbs[0]'
+new = 'crumbs.Length == 0 || crumbs[0]'
+
+[[break]]
+name = "the walls of the pocket"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'BlockKind.None : !world[spot].IsSolid)'
+new = 'BlockKind.None : false)'
+
+[[break]]
+name = "one can dig to Crumb"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'digging.ReachesAndReturns(recipe.Crumb) ? null'
+new = 'digging != null ? null'
+
+[[break]]
+name = "one Peg"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'if (pegs.Length != 1)'
+new = 'if (pegs.Length > 1)'
+
+[[break]]
+name = "the cellar as drawn"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'if (world[spot].Kind != wanted || world[spot].IsSolid != (wanted != BlockKind.None))'
+new = 'if (wanted == BlockKind.Frame)'
+
+[[break]]
+name = "the way to Peg's door"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'if (!walking.ReachesAndReturns(new Spot(isLeft ? door - 1 : door + 1, peg.Y)))'
+new = 'if (door < 0)'
+
+[[break]]
+name = "enough for four"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'if (there < needed)'
+new = 'if (there < 0)'
