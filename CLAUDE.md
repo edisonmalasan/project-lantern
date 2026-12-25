@@ -224,6 +224,8 @@ Every PC has `WorldGuest.Residents`, even before the ground arrives. Use one `Re
 
 Use `WorldGuest.WakeAim(body)` for the cell to point at and `help.wake_thread`. Hold that object with `Hold` and release with `LetGo`. While `Held.IsWake`, show `help.wake` and draw the thread without moving either body. Never swing, attack along it or take a Reel flight. On `WakeNeedsLight`, show `refuse.no_light` for 1. On `BakerWoke`, show `resident.awake` with the rescuer and `crumb.wake`. Only the rescuer gets `BakerFollows` for `resident.follows`. A later join gets none of those lines.
 
+Draw the walking baker at `ResidentState.FeetAt(now)`, the middle of the feet in Blocks at Host time. Hide a fallen baker. On `WorldGuest.BakerWaits`, show `resident.waits` and `resident.waits.do`. Use `crumb.no_room` here. A late join gets the position and step without the arrival lines.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.

@@ -35,6 +35,22 @@ namespace Lantern.Rules
             Since = since;
         }
 
+        /// <summary>Middle of the feet in Blocks at Host time. A diagonal goes round its high corner.</summary>
+        public (float X, float Y) FeetAt(double now)
+        {
+            if (Next is not Spot to)
+                return (Feet.X + 0.5f, Feet.Y);
+            float part = (float)Math.Clamp((now - Since) / StepSeconds, 0, 1);
+            int dx = to.X - Feet.X, dy = to.Y - Feet.Y;
+            float across = part, rise = part;
+            if (dx != 0 && dy != 0)
+            {
+                float first = Math.Min(1, 2 * part), last = Math.Max(0, 2 * part - 1);
+                (across, rise) = dy > 0 ? (last, first) : (first, last);
+            }
+            return (Feet.X + 0.5f + dx * across, Feet.Y + dy * rise);
+        }
+
         internal void Write(BinaryWriter writer, bool step)
         {
             writer.Write((byte)Kind);
