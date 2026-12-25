@@ -39,6 +39,13 @@ namespace Lantern.Rules
         public const float RingRound = 3;
         /// <summary>Whom it catches in the air sinks so fast, in Blocks a second.</summary>
         public const float Sinks = 20;
+        /// <summary>A thread drags it so fast, until it is so near to who holds, and lets go when it is so far away.</summary>
+        public const float DragSpeed = 6, DragNear = 2, DragFar = 10;
+        /// <summary>What a dragged jar does to a Mob that it touches, and how often to the same one.</summary>
+        public const int BumpDamage = 10;
+        public const double BumpEvery = 1;
+        // Up a step of so much, and so far at once: less than any Mob is wide.
+        private const float Step = 1, DragPiece = 0.25f;
 
         /// <summary>
         /// Whether a ring from the one body reaches the other: so near, side to side, and nothing solid on the shortest way.
@@ -56,6 +63,47 @@ namespace Lantern.Rules
         {
             float low = Math.Max(from - size / 2, to - toSize / 2), high = Math.Min(from + size / 2, to + toSize / 2);
             return low <= high ? ((low + high) / 2, (low + high) / 2) : from < to ? (high, low) : (low, high);
+        }
+
+        /// <summary>
+        /// Where its middle is after it was dragged so far to a side, along the ground: up a step of 1, and over an edge no
+        /// further than until nothing carries it.
+        /// </summary>
+        internal static (float X, float Y) DragsTo(World world, WorldObjects objects, Body body, float by)
+        {
+            float x = body.X, y = body.Y;
+            for (float left = Math.Abs(by); left > 0; left -= DragPiece)
+            {
+                if (SinksTo(world, new Body(x, y, body.Width, body.Height), 2 * Body.Touch) < y - Body.Touch)
+                    break;
+                float next = x + Math.Sign(by) * Math.Min(left, DragPiece);
+                float up = Math.Max(0, InTheWay(world, objects, new Body(next, y, body.Width, body.Height)) - (y - body.Height / 2));
+                // Room over its head before it goes to the side, and there.
+                if (up > Step + Body.Touch || up > 0 && (InTheWay(world, objects, new Body(x, y + up, body.Width, body.Height)) > float.NegativeInfinity
+                    || InTheWay(world, objects, new Body(next, y + up, body.Width, body.Height)) > float.NegativeInfinity))
+                    break;
+                x = next;
+                y += up;
+            }
+            return (x, y);
+        }
+
+        // How high the highest solid thing goes that this body is in; without end below if it is in none.
+        private static float InTheWay(World world, WorldObjects objects, Body body)
+        {
+            float feet = body.Y - body.Height / 2, highest = float.NegativeInfinity;
+            for (int x = (int)Math.Floor(body.X - body.Width / 2 + Body.Touch); x < body.X + body.Width / 2 - Body.Touch; x++)
+                for (int y = (int)Math.Floor(feet + Body.Touch); y < body.Y + body.Height / 2 - Body.Touch; y++)
+                {
+                    var spot = new Spot(x, y);
+                    bool isDoor = objects.IsShutDoor(spot);
+                    if (!isDoor && !world[spot].IsSolid)
+                        continue;
+                    float top = y + (!isDoor && world[spot].Shape == BlockShape.Half ? 0.5f : 1f);
+                    if (top > feet + Body.Touch)
+                        highest = Math.Max(highest, top);
+                }
+            return highest;
         }
 
         /// <summary>How high its middle is after it has sunk so far, or less far if something carries it.</summary>
@@ -82,6 +130,10 @@ namespace Lantern.Rules
         public double Until;
         /// <summary>How the Host keeps a caught Mob; null for a hat.</summary>
         public MobState? Caught;
+        /// <summary>Whose thread drags it: the first that took hold.</summary>
+        public int? Dragger;
+        /// <summary>When it last ran into each Mob.</summary>
+        public readonly Dictionary<int, double> Bumped = new Dictionary<int, double>();
         /// <summary>Its player is gone.</summary>
         public bool IsNobodys;
 

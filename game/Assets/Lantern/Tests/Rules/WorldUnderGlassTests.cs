@@ -102,7 +102,7 @@ namespace Lantern.Tests.Rules
                 Assert.IsEmpty(pc.Guest.Jars);
         }
 
-        // From 5 over its place it needs a quarter of a second.
+        // Three over its place, at 20 a second.
         [TestCase("nothing", 0f)]
         [TestCase("half", 0.5f)]
         [TestCase("platform", 1f)]
@@ -433,6 +433,175 @@ namespace Lantern.Tests.Rules
             Fight(6);
             Shoot(reed, mob);
             Assert.AreEqual(1, pushes.Count, "free, it is pushed as always");
+        }
+
+        // ---- Dragging it
+
+        // Caught at 163, and dragged from there by the Host's own player.
+        private int CaughtAndHeldFrom(Pc pc, float x, float up = 0.4f)
+        {
+            int mob = Dummy(163);
+            Fight(0.5);
+            ThrowsAt(pc, mob);
+            StandsAt(pc, x, Ground + up);
+            Assert.AreEqual(Refusal.None, pc.Guest.Hold(ThreadEnd.OnMob(mob), pc.Body));
+            Assert.AreEqual(ThreadEnd.OnMob(mob), host.ThreadOf(pc.Player));
+            return mob;
+        }
+
+        [TestCase(156, 158)]
+        [TestCase(170, 168)]
+        public void AThreadDragsTheJar6ASecondUntilItIs2Away(float from, float to)
+        {
+            Pc friend = Joined(2, 158.5f), reed = Glazier();
+            int mob = CaughtAndHeldFrom(reed, from);
+            double since = Mobs[mob].Since;
+            Ticks(25);
+            Assert.AreEqual(163 + Math.Sign(from - 163) * 3, Mobs[mob].X, 0.01f);
+            Ticks(40);
+            Assert.AreEqual((MobAct.InJar, since, 21, 5), (Mobs[mob].Act, Mobs[mob].Since, Lost(mob), host.Jars.Single().HitsLeft));
+            Assert.AreEqual(to, Mobs[mob].X, 0.01f);
+            Assert.AreEqual(Ground + 0.6f, Mobs[mob].Y, 1e-3f);
+            Ticks(20);
+            AssertTheSameMobs(friend);
+            Fight(6);
+            Assert.AreEqual((1, MobAct.Rests), (fell.Count, Mobs[mob].Act));
+            Assert.AreEqual(to, Mobs[mob].X, 0.01f, "it is free where it was dragged to");
+        }
+
+        [Test]
+        public void ItGoesUpAStepOf1([Values] bool half)
+        {
+            Pc reed = Glazier();
+            for (int x = 150; x <= 160; x++)
+                truth[new Spot(x, Ground)] = new Block(BlockKind.Stone, half ? BlockShape.Half : BlockShape.Full);
+            int mob = CaughtAndHeldFrom(reed, 156, 5);
+            Ticks(60);
+            Assert.AreEqual(158, Mobs[mob].X, 0.01f);
+            Assert.AreEqual(Ground + 0.6f + (half ? 0.5f : 1), Mobs[mob].Y, 1e-3f);
+        }
+
+        // From high over the wall its holder sees it all the time.
+        [TestCase("two high")]
+        [TestCase("under a ceiling")]
+        [TestCase("door")]
+        public void NothingHigherAndNothingWithoutRoomIsAStep(string what)
+        {
+            Pc reed = Glazier();
+            if (what == "door")
+                objects.Put(new WorldObject(ObjectKind.Door, new Spot(160, Ground)));
+            else
+                Wall(160, Ground, what == "two high" ? Ground + 1 : Ground);
+            if (what == "under a ceiling")
+                Wall(159, Ground + 2, Ground + 2);
+            int mob = CaughtAndHeldFrom(reed, 159.5f, 9);
+            if (what == "under a ceiling")
+                Wall(160, Ground + 2, Ground + 2);
+            Ticks(20);
+            Assert.That(Mobs[mob].X, Is.InRange(161.77f, 161.93f));
+            Assert.AreEqual(Ground + 0.6f, Mobs[mob].Y, 1e-3f);
+        }
+
+        [Test]
+        public void ItFallsIntoAGapAndTheThreadLetsGoOfWhatItsHolderDoesNotSee()
+        {
+            Pc reed = Glazier();
+            for (int x = 158; x <= 161; x++)
+                Wall(x, Ground - 3, Ground - 1);
+            int mob = CaughtAndHeldFrom(reed, 156);
+            for (int x = 158; x <= 161; x++)
+                for (int y = Ground - 3; y < Ground; y++)
+                    truth[new Spot(x, y)] = default;
+            Ticks(60);
+            Assert.AreEqual(Ground - 3 + 0.6f, Mobs[mob].Y, 1e-3f);
+            Assert.That(Mobs[mob].X, Is.InRange(161f, 161.25f));
+            Assert.IsTrue(host.ThreadOf(1).IsNothing);
+            Assert.IsTrue(host.IsCaught(mob));
+        }
+
+        [TestCase(173.5f, false)]
+        [TestCase(172.5f, true)]
+        public void AThreadLongerThan10LetsGo(float x, bool holds)
+        {
+            Pc reed = Glazier();
+            int mob = CaughtAndHeldFrom(reed, x);
+            Ticks(1);
+            Assert.AreEqual(!holds, host.ThreadOf(1).IsNothing);
+            Assert.AreEqual(holds, Mobs[mob].X > 163.05f);
+        }
+
+        [Test]
+        public void OfTwoThreadsTheFirstCounts()
+        {
+            Pc reed = Glazier(), wick = Glazier(160.5f, 2);
+            int mob = CaughtAndHeldFrom(wick, 170);
+            Ticks(2);
+            StandsAt(reed, 156, Ground + 0.4f);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnMob(mob), reed.Body));
+            Ticks(20);
+            float there = Mobs[mob].X;
+            Assert.Greater(there, 165);
+            wick.Guest.LetGo(wick.Body);
+            Ticks(10);
+            Assert.Less(Mobs[mob].X, there - 1);
+        }
+
+        [Test]
+        public void AHatCannotBeDragged()
+        {
+            Pc reed = Glazier();
+            int ram = Ram(164.2f, facesRight: false);
+            Fight(0.5);
+            ThrowsAt(reed, ram);
+            StandsAt(reed, 158, Ground + 0.4f);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnMob(ram), reed.Body));
+            Ticks(20);
+            Assert.AreEqual((1, 164.2f), (host.Jars.Count, Mobs[ram].X));
+        }
+
+        [Test]
+        public void ItRunsIntoItsFriendsAndThatIsNoRing()
+        {
+            Pc reed = Glazier(), wick = Glazier(161, 2);
+            int friend = Dummy(160), warns = Dummy(159.5f), gate = Dummy(160), other = Dummy(163, up: 3);
+            host.IsGuarded = (mob, from) => mob == gate;
+            // The jar is Reed's, and Wick drags it.
+            int jar = Dummy(163);
+            Fight(0.5);
+            ThrowsAt(reed, jar);
+            Mobs.Set(warns, Mobs[warns].Doing(MobAct.Warns, now));
+            StandsAt(wick, 156, Ground + 0.4f);
+            var struck = new List<(int, int, int)>();
+            host.MobStruck += (mob, player, damage) => struck.Add((mob, player, damage));
+            Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnMob(jar), wick.Body));
+            Ticks(60);
+            Assert.AreEqual(158, Mobs[jar].X, 0.01f);
+            CollectionAssert.AreEqual(new[] { (friend, 2, 10), (warns, 2, 10) }, struck);
+            (int whom, MobPush push) = pushes.Single();
+            Assert.AreEqual((friend, 160f, false), (whom, push.FromX, push.Right));
+            Assert.AreEqual(158, push.ToX, 1e-3f);
+            Assert.AreEqual((5, 21, 0), (host.Jars.Single().HitsLeft, Lost(jar), Lost(other)));
+        }
+
+        [Test]
+        public void TheSameFriendIsHitOnceASecondAndAnotherJarDoesNotRing([Values] bool inAJar)
+        {
+            Pc reed = Glazier(), wick = Glazier(161, 2);
+            int friend = Dummy(163);
+            Fight(0.5);
+            if (inAJar)
+                ThrowsAt(wick, friend);
+            int before = Lost(friend), jar = CaughtAndHeldFrom(reed, 154);
+            for (int i = 0; i < 65; i++)
+            {
+                // It is always in the way.
+                if (!inAJar)
+                    Mobs.Set(friend, Mobs[friend].At(Mobs[jar].X, Mobs[jar].Y, true));
+                PlayATick();
+            }
+            Assert.AreEqual(156, Mobs[jar].X, 0.01f);
+            Assert.AreEqual((inAJar ? 10 : 20, inAJar ? 0 : 2), (Lost(friend) - before, pushes.Count));
+            Assert.IsTrue(host.Jars.All(one => one.HitsLeft == 5));
         }
 
         [Test]

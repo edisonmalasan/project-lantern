@@ -42,6 +42,10 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (float)UnderGlass.RingDamage, UnderGlass.RingRound },
                 Says("rings: ([0-9]+) damage to all others within ([0-9]+) in clear view"));
             CollectionAssert.AreEqual(new[] { (float)UnderGlass.Again }, Says("no jar catches the same Mob for ([0-9]+) s"));
+            CollectionAssert.AreEqual(new[] { UnderGlass.DragSpeed, UnderGlass.DragNear, UnderGlass.DragFar },
+                Says("the jar comes ([0-9]+) a second towards who holds, until ([0-9]+) away. .*Further than ([0-9]+) away"));
+            CollectionAssert.AreEqual(new[] { UnderGlass.BumpDamage, (float)UnderGlass.BumpEvery },
+                Says("whatever Mob it touches takes ([0-9]+) damage and an ordinary push, the same one once in ([0-9]+) s"));
             StringAssert.Contains("After the fifth the jar breaks", Sheet);
             Assert.AreEqual(5, UnderGlass.Rings);
             Assert.AreEqual(Rarity.Chiming, Item.Of(ItemKind.UnderGlass).Rarity);

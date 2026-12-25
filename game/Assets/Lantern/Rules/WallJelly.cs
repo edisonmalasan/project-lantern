@@ -86,6 +86,15 @@ namespace Lantern.Rules
             return new MobPush(it.X, FarthestX(world, objects, it, dirX > 0), dirX > 0, now);
         }
 
+        /// <summary>
+        /// A push by something else than the jelly: as far, and as little for a large one, one on a wall or in its attack. Null if
+        /// it is not pushed.
+        /// </summary>
+        public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now) =>
+            !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes
+                ? (MobPush?)null
+                : new MobPush(it.X, FarthestX(world, objects, it, right), right, now);
+
         /// <summary>Whether a wall takes hold of it now. Then it hangs as it is, until LetGo.</summary>
         public bool TryHang(World world, WorldObjects objects, int mob, MobState it, MobStops stops, double now)
         {

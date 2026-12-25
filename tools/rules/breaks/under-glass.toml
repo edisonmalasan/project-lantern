@@ -235,8 +235,8 @@ new = '(float?)null'
 [[break]]
 name = "a ring rings"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
-old = '                HurtAlone(target, player, Weapons'
-new = '                Hurt(target, player, Weapons'
+old = 'HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.RingDamage'
+new = 'Hurt(target, player, Weapons.Doors.Raised(enemy, UnderGlass.RingDamage'
 
 [[break]]
 name = "it hangs in the air"
@@ -392,3 +392,161 @@ name = "the acts between are taken"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = 'act > MobAct.Bare && act < MobAct.InJar'
 new = 'false'
+
+# ---- Dragging it by a thread
+
+[[break]]
+name = "a jar is dragged through the air"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = '2 * Body.Touch) < y - Body.Touch)'
+new = '2 * Body.Touch) < y - 1)'
+
+[[break]]
+name = "a jar goes up any step"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = 'up > Step + Body.Touch || '
+new = ''
+
+[[break]]
+name = "a jar goes up no step"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = 'private const float Step = 1,'
+new = 'private const float Step = 0.7f,'
+
+[[break]]
+name = "nobody looks for room over a step"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = 'up > 0 && (InTheWay'
+new = 'false && (InTheWay'
+
+[[break]]
+name = "it steps up and stays in the Block"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = '''
+                y += up;
+'''
+new = ''
+
+[[break]]
+name = "a half step is a whole one"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = '!isDoor && world[spot].Shape == BlockShape.Half ? 0.5f : 1f'
+new = '1f'
+
+[[break]]
+name = "a jar goes through a shut door"
+file = "game/Assets/Lantern/Rules/UnderGlass.cs"
+old = 'if (!isDoor && !world'
+new = 'if (!world'
+
+[[break]]
+name = "a thread of any length holds a jar"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'caught.Room.IsWithin(UnderGlass.DragFar, there.X, there.Y) && '
+new = ''
+
+[[break]]
+name = "a thread holds a jar through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = ' && MobSight.IsClear(world, there.X, there.Y, caught.X, caught.Y)'
+new = ''
+
+[[break]]
+name = "of two threads whoever came first into the World counts"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'if (!(jar.Dragger is int first && holders.Contains(first)))'
+new = 'if (true)'
+
+[[break]]
+name = "a jar follows whoever let go"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'jar.Dragger is int first && holders.Contains(first)'
+new = 'jar.Dragger != null'
+
+[[break]]
+name = "a jar comes all the way"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'Math.Abs(across) - UnderGlass.DragNear)'
+new = 'Math.Abs(across))'
+
+[[break]]
+name = "a jar is there at once"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'Math.Min(UnderGlass.DragSpeed * (float)passed, '
+new = '('
+
+[[break]]
+name = "a jar runs into nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = '                        BumpsIntoFriends(jar, caught.Room, side > 0);'
+new = '                        ;'
+
+[[break]]
+name = "a jar runs into itself"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'target.Equals(jar.On) || '
+new = ''
+
+[[break]]
+name = "it runs into whom it does not touch"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = '!body.Overlaps(room.X - room.Width / 2, room.Y - room.Height / 2, room.X + room.Width / 2, room.Y + room.Height / 2)'
+new = 'false'
+
+[[break]]
+name = "it hits its friends at every step"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = '''
+                jar.Bumped[target.Number] = clock;
+'''
+new = ''
+
+[[break]]
+name = "it hits a friend only once"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = ' && clock < last + UnderGlass.BumpEvery'
+new = ''
+
+[[break]]
+name = "a gate does not stop a dragged jar"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0))'
+new = 'false'
+
+[[break]]
+name = "a dragged jar rings another"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null)'
+new = 'Hurt(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X)'
+
+[[break]]
+name = "the jar's thrower hurts whom a friend drags it into"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'int player = jar.Dragger.Value;'
+new = 'int player = jar.Player;'
+
+[[break]]
+name = "one in a jar is pushed"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = '''
+!IsCaught(target.Number)
+                    && '''
+new = '''
+true
+                    && '''
+
+[[break]]
+name = "a dragged jar pushes to the wrong side"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'side > 0);'
+new = 'side < 0);'
+
+[[break]]
+name = "a dragged jar pushes whoever attacks"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+ || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes
+'''
+new = '''
+
+'''

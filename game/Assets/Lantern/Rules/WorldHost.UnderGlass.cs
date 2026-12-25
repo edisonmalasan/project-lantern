@@ -96,9 +96,54 @@ namespace Lantern.Rules
                 {
                     caught = caught.With(MobsThere[jar.On.Number].Health);
                     caught = caught.At(caught.X, UnderGlass.SinksTo(world, caught.Room, UnderGlass.Sinks * (float)passed), caught.FacesRight);
+                    float side = DraggedTo(jar, caught, passed);
+                    if (side != 0)
+                    {
+                        (float x, float y) = UnderGlass.DragsTo(world, objects, caught.Room, side);
+                        side = x - caught.X;
+                        caught = caught.At(x, y, caught.FacesRight);
+                    }
                     jar.Caught = caught;
                     MobsThere.Set(jar.On.Number, caught);
+                    if (side != 0)
+                        BumpsIntoFriends(jar, caught.Room, side > 0);
                 }
+            }
+        }
+
+        // How far to the right it is dragged now. A thread that is too long, or goes through a wall, lets go.
+        private float DraggedTo(GlassJar jar, MobState caught, double passed)
+        {
+            var thread = ThreadEnd.OnMob(jar.On.Number);
+            foreach (int player in HoldersOf(thread))
+                if (guests.TryGetValue(player, out Guest guest) && guest.Seen is Body there
+                    && !(caught.Room.IsWithin(UnderGlass.DragFar, there.X, there.Y) && MobSight.IsClear(world, there.X, there.Y, caught.X, caught.Y)))
+                    EndThread(player, guest);
+            IReadOnlyList<int> holders = HoldersOf(thread);
+            if (!(jar.Dragger is int first && holders.Contains(first)))
+                jar.Dragger = holders.Count > 0 ? holders[0] : (int?)null;
+            if (!(jar.Dragger is int dragger) || !(guests[dragger].Seen is Body holder))
+                return 0;
+            float across = holder.X - caught.X;
+            return Math.Sign(across) * Math.Min(UnderGlass.DragSpeed * (float)passed, Math.Max(0, Math.Abs(across) - UnderGlass.DragNear));
+        }
+
+        // It is no ring, whatever sits on whom it meets.
+        private void BumpsIntoFriends(GlassJar jar, Body room, bool right)
+        {
+            int player = jar.Dragger.Value;
+            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee())
+            {
+                if (target.On != HitOn.Mob || target.Equals(jar.On) || !MobsThere.Has(target.Number)
+                    || !body.Overlaps(room.X - room.Width / 2, room.Y - room.Height / 2, room.X + room.Width / 2, room.Y + room.Height / 2)
+                    || jar.Bumped.TryGetValue(target.Number, out double last) && clock < last + UnderGlass.BumpEvery
+                    || IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0)))
+                    continue;
+                jar.Bumped[target.Number] = clock;
+                HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null);
+                if (MobsThere.Has(target.Number) && !IsCaught(target.Number)
+                    && WallJelly.OrdinaryPush(world, objects, MobsThere[target.Number], right, clock) is MobPush push)
+                    MobPushed?.Invoke(target.Number, push);
             }
         }
 
