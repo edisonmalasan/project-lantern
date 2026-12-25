@@ -1,0 +1,26 @@
+[[break]]
+name = "a hit is on nothing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+if (on == 0)
+                throw new InvalidDataException("A hit is on something.");'''
+new = ''
+
+[[break]]
+name = "a hit is on what has no name"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, (int)HitOn.Roller)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "perhaps there is a Spot"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadSpotOrNone(BinaryReader reader) => PackedRecord.ReadYesOrNo(reader)'
+new = 'ReadSpotOrNone(BinaryReader reader) => reader.ReadByte() != 0'
+
+[[break]]
+name = 'a leap says no lie of who is a boss'
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''if (!target.IsBoss)
+                throw new InvalidDataException("That is no boss.");'''
+new = ''
