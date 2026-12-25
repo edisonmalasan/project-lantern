@@ -468,14 +468,14 @@ new = ''
 [[break]]
 name = "C16: ledges only"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = '.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1))'
+old = '.Concat(floor)'
 new = ''
 
 [[break]]
 name = "C16: floors only"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = 'chamber.Ledges.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1))'
-new = 'new[] { new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1) }'
+old = 'chamber.Ledges.SelectMany(SpotsOf).Concat(floor)'
+new = 'floor'
 
 [[break]]
 name = "C17: a hole made by a way is a fault"

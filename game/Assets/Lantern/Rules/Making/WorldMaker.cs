@@ -155,6 +155,8 @@ namespace Lantern.Rules
                     writer.Write(block.Marks);
                 }
             Plan.Write(writer);
+            if (Plan.HasKinds)
+                Plan.WriteKinds(writer);
             writer.Flush();
             return Seed.Mix(bytes.ToArray());
         }

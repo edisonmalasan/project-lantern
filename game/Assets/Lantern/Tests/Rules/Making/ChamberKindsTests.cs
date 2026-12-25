@@ -19,6 +19,7 @@ namespace Lantern.Tests.Rules
         {
             public string Name;
             public int Width, Height, Low;
+            public bool IsOnTheRoad;
             public string[] Rows;
             public char At(int column, int row) => Rows[Height + 2 - row][column];
             public override string ToString() => $"{Name} {Width} x {Height}";
@@ -39,11 +40,12 @@ namespace Lantern.Tests.Rules
         {
             var found = new List<Drawing>();
             foreach (Match match in Regex.Matches(Sheets.Read("docs/sandbox/ticket-chamber-kinds.md"),
-                "```chamber name=([a-z]+) w=([0-9]+) h=([0-9]+) low=(-?[0-9]+)[^\n]*\n([^`]*)```"))
+                "```chamber name=([a-z]+) w=([0-9]+) h=([0-9]+) low=(-?[0-9]+)([^\n]*)\n([^`]*)```"))
                 found.Add(new Drawing
                 {
                     Name = match.Groups[1].Value, Width = int.Parse(match.Groups[2].Value), Height = int.Parse(match.Groups[3].Value),
-                    Low = int.Parse(match.Groups[4].Value), Rows = match.Groups[5].Value.Trim().Split('\n')
+                    Low = int.Parse(match.Groups[4].Value), IsOnTheRoad = match.Groups[5].Value.Contains("road=yes"),
+                    Rows = match.Groups[6].Value.Trim().Split('\n')
                 });
             return found;
         }
@@ -55,6 +57,14 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(39, drawings.Count);
             CollectionAssert.AreEquivalent(Enum.GetValues(typeof(ChamberKind)).Cast<ChamberKind>().Where(kind => kind != ChamberKind.None),
                 drawings.Select(drawing => Names[drawing.Name]).Distinct());
+        }
+
+        // The first 6 by 8 without a ledge, beside the middle where a way may come down.
+        private static Area RoadRoomIn(Area inside, List<Area> ledges)
+        {
+            int middle = inside.X + inside.Width / 2;
+            return Enumerable.Range(inside.X, inside.Width - 5).Select(x => new Area(x, inside.Y, 6, 8))
+                .First(room => (room.Right < middle - 1 || room.X > middle + 2) && !ledges.Any(ledge => room.Contains(new Spot(ledge.X, ledge.Y))));
         }
 
         [Test]
@@ -83,7 +93,7 @@ namespace Lantern.Tests.Rules
                             ledges.Add(new Area(100 + column, 99 + row, 1, 1));
                 var things = new ChamberThings(kind, inside, ledges)
                 {
-                    Hook = hook, LeftWall = left, RightWall = right,
+                    Hook = hook, LeftWall = left, RightWall = right, RoadRoom = drawing.IsOnTheRoad ? RoadRoomIn(inside, ledges) : (Area?)null,
                     HasLeftNiche = kind == ChamberKind.FrozenStore, HasRightNiche = kind == ChamberKind.FrozenStore && drawing.Width >= ChamberThings.Wide
                 };
 

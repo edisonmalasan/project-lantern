@@ -128,6 +128,12 @@ namespace Lantern.Rules
         public int TwoLedgesFromWidth = 28, HookFromWidth = 30, HookRow = 5;
         public int CellarWidth = 24, CellarHeight = 8, RoomWidth = 10, RoomHeight = 6;
 
+        /// <summary>
+        /// Of the kinds of chambers: how thick the ice of a wide crevasse is, how many niches of clear ice the Whitewood has with
+        /// the one under the frozen fall, and how many pots a jar cellar has, a narrow one and a wide one.
+        /// </summary>
+        public Amount IceWallWidth = new Amount(4, 6), ClearNiches = new Amount(4, 6), JarsInACellar = new Amount(6, 9);
+
         // Ways
         public int TunnelHeight = 3, ShaftWidth = 4;
         /// <summary>So many rows under the upper row of chambers runs the way to the lower one.</summary>

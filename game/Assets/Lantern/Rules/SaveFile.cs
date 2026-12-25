@@ -156,9 +156,12 @@ namespace Lantern.Rules
             writer.Write(world.Visits.Pack());
             writer.Write((ushort)world.World.SkyFrom);
             world.Objects.WriteAll(writer);
-            // 1 is the way in which this Plan is written. Another way gets another number.
-            writer.Write((byte)(world.Plan == null ? 0 : 1));
+            // The way in which this Plan is written: 1, or 2 with the kinds of its chambers after it. Another way gets another number.
+            bool hasKinds = world.Plan != null && world.Plan.HasKinds;
+            writer.Write((byte)(world.Plan == null ? 0 : hasKinds ? 2 : 1));
             world.Plan?.Write(writer);
+            if (hasKinds)
+                world.Plan.WriteKinds(writer);
             WritePart(writer, world.Finds.Pack());
             WritePart(writer, world.Loose.Pack());
             WritePart(writer, world.Lamps.Pack());
@@ -268,10 +271,12 @@ namespace Lantern.Rules
             {
                 saved.Objects.ReadAll(reader);
                 byte plan = reader.ReadByte();
-                if (plan > 1)
+                if (plan > 2)
                     throw new InvalidDataException($"The Plan is written in a way this game does not know: {plan}.");
-                if (plan == 1)
+                if (plan == 1 || plan == 2)
                     saved.Plan = WorldPlan.Read(reader, width);
+                if (plan == 2)
+                    saved.Plan.ReadKinds(reader);
             }
             if (version >= 4)
             {

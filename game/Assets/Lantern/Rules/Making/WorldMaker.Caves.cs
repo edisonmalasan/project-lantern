@@ -8,6 +8,7 @@ namespace Lantern.Rules
     {
         private void CutChambers(Chance chance)
         {
+            bool isLarger = recipe.Areas.Length > 0;
             for (int row = 0; row < recipe.SlotRows.Length; row++)
                 for (int slot = 0; slot < recipe.SlotColumns; slot++)
                 {
@@ -29,23 +30,36 @@ namespace Lantern.Rules
                     Cut(inside);
                     if (isSmall)
                         plan.Reserved.Add(inside.Around(1));
-                    if (isCellar)
-                        AddCellarLedges(chamber);
-                    else if (!isRoom)
-                    {
-                        AddLedges(chance, chamber);
-                        for (int i = 0; isOnTheRoad && !HasRoomOverTheRoad(chamber); i++)
-                        {
-                            if (i == RoomTries)
-                                throw new NoRoom("the road through a chamber");
-                            chamber.Ledges.Clear();
-                            AddLedges(chance, chamber);
-                        }
-                        AddHook(chamber);
-                    }
-                    foreach (Area ledge in chamber.Ledges)
-                        LayPlatform(ledge);
+                    if (!isLarger)
+                        LayLedges(chance, chamber, row);
                 }
+            if (!isLarger)
+                return;
+            // A kind looks at the chambers beside it, and some kinds have ledges of their own.
+            ChooseKinds(ChanceOf(51));
+            foreach (Chamber chamber in plan.Chambers)
+                LayLedges(chance, chamber, recipe.SlotRowOf(chamber));
+        }
+
+        private void LayLedges(Chance chance, Chamber chamber, int row)
+        {
+            if (cellars.Contains((chamber.Slot, row)))
+                AddCellarLedges(chamber);
+            else if (room != (chamber.Slot, row))
+            {
+                bool isOnTheRoad = IsOnTheRoad(chamber.Slot, row);
+                AddLedgesOf(chance, chamber);
+                for (int i = 0; isOnTheRoad && !HasRoomOverTheRoad(chamber); i++)
+                {
+                    if (i == RoomTries)
+                        throw new NoRoom("the road through a chamber");
+                    chamber.Ledges.Clear();
+                    AddLedgesOf(chance, chamber);
+                }
+                AddHook(chamber);
+            }
+            foreach (Area ledge in chamber.Ledges)
+                LayPlatform(ledge);
         }
 
         // A wide chamber mostly has a ledge in the way, so it is asked often. That costs next to nothing.
@@ -56,22 +70,26 @@ namespace Lantern.Rules
             recipe.RoadRow > 0 && recipe.SlotRows[row].Contains(recipe.RoadRow) && !recipe.CitySlots.Contains(slot);
 
         // Not where a way from above may come down through the chamber, with its Platforms.
-        private bool HasRoomOverTheRoad(Chamber chamber)
+        private bool HasRoomOverTheRoad(Chamber chamber) => RoomOverTheRoad(chamber) != null;
+
+        private Area? RoomOverTheRoad(Chamber chamber)
         {
             var shaft = new Area(ShaftAround(chamber.Middle), chamber.Floor, recipe.ShaftWidth, recipe.RoadRoomHeight);
             for (int x = chamber.Inside.X; x + recipe.RoadRoomWidth - 1 <= chamber.Inside.Right; x++)
             {
                 var room = new Area(x, chamber.Floor, recipe.RoadRoomWidth, recipe.RoadRoomHeight);
                 if (room.ColumnsFrom(shaft) >= 0 && !chamber.Ledges.Exists(ledge => ledge.Y <= room.Top && room.ColumnsFrom(ledge) < 0))
-                    return true;
+                    return room;
             }
-            return false;
+            return null;
         }
 
         private void AddLedges(Chance chance, Chamber chamber)
         {
             Area inside = chamber.Inside;
-            int each = inside.Width >= recipe.TwoLedgesFromWidth ? 2 : 1;
+            // The long wall of a painted hall stays open.
+            int each = inside.Width >= recipe.TwoLedgesFromWidth && chamber.Kind != ChamberKind.PaintedHall ? 2 : 1;
+            bool hasPipes = chamber.Kind == ChamberKind.PipeWorks, wasLeft = false;
             for (int level = 1; level <= recipe.LedgeLevels; level++)
             {
                 // Who stands on it needs two free rows.
@@ -81,13 +99,17 @@ namespace Lantern.Rules
                 List<Area> below = chamber.Ledges.FindAll(ledge => ledge.Y == standing - 1 - recipe.LedgeStep);
                 // The lowest ones mostly touch a side wall, where a pipe mouth can be reached from them.
                 bool isLeft = chance.Range(0, 1) == 0;
+                // In the pipe works the second lies over the first, for mouths over the door.
+                if (hasPipes && level == 2)
+                    isLeft = wasLeft;
+                wasLeft = isLeft;
                 var row = new List<Area>();
                 // The first may stand in the only place that the second could have had. Then both are placed anew.
                 for (int i = 0; row.Count < each; i++)
                 {
                     if (i == Tries)
                         throw new NoRoom("a ledge");
-                    bool isAtWall = level == 1 && !chance.OneIn(8);
+                    bool isAtWall = level == 1 && !chance.OneIn(8) || hasPipes && level <= 2;
                     Area? ledge = PickLedge(chance, chamber, standing - 1, isAtWall, isLeft == (row.Count == 0), row, below);
                     if (ledge == null)
                         row.Clear();
@@ -128,7 +150,7 @@ namespace Lantern.Rules
 
         private void AddHook(Chamber chamber)
         {
-            if (chamber.Inside.Width < recipe.HookFromWidth)
+            if (chamber.Inside.Width < recipe.HookFromWidth && chamber.Kind != ChamberKind.ClockPit && chamber.Kind != ChamberKind.TallShaft)
                 return;
             var hook = new Spot(chamber.Middle, chamber.Floor + recipe.HookRow);
             while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)))

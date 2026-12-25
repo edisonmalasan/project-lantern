@@ -134,7 +134,7 @@ namespace Lantern.Rules
                 if (plan.StreamBeds.Exists(bed => bed.Y == floor.Y && floor.HasColumn(bed.X)))
                     continue;
                 int? x = PickColumn(chance, floor.X, floor.Right - width + 1,
-                    from => IsWhole(new Area(from, floor.Y - 1, width, 1))
+                    from => IsWhole(new Area(from, floor.Y - 1, width, 1)) && IsOpen(new Area(from, floor.Y, width, 1))
                         && !plan.SiltBeds.Exists(silt => silt.Top == floor.Y - 1 && silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0));
                 if (x != null)
                     return new Area(x.Value, floor.Y, width, 1);
@@ -146,6 +146,15 @@ namespace Lantern.Rules
         {
             foreach (Spot spot in SpotsOf(area))
                 if (!world[spot].IsSolid)
+                    return false;
+            return true;
+        }
+
+        // What a kind of chamber has on its floor holds no flat stones.
+        private bool IsOpen(Area area)
+        {
+            foreach (Spot spot in SpotsOf(area))
+                if (recipe.Areas.Length > 0 && world[spot].Kind != BlockKind.None)
                     return false;
             return true;
         }

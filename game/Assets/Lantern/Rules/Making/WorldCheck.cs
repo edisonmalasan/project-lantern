@@ -300,11 +300,28 @@ namespace Lantern.Rules
         private string WaysToFloorsAndLedges()
         {
             foreach (Chamber chamber in plan.Chambers)
-                foreach (Area floor in chamber.Ledges.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1)))
-                    foreach (Spot spot in SpotsOf(floor))
-                        if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))
-                            return $"no way to stand on {spot} and back";
+            {
+                IEnumerable<Spot> floor = Enumerable.Range(chamber.Inside.X, chamber.Inside.Width).Select(x => FloorOf(chamber, x));
+                foreach (Spot spot in chamber.Ledges.SelectMany(SpotsOf).Concat(floor))
+                    if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))
+                        return $"no way to stand on {spot} and back";
+            }
             return null;
+        }
+
+        // The Block one stands on in a column of a chamber: on top of what stands on its floor, or in a dip.
+        private Spot FloorOf(Chamber chamber, int x)
+        {
+            const int DeepestDip = 4;
+            int y = chamber.Floor - 1;
+            // Only a kind puts something there.
+            if (chamber.Kind == ChamberKind.None)
+                return new Spot(x, y);
+            while (y < chamber.Inside.Top && world[new Spot(x, y + 1)].IsSolid)
+                y++;
+            while (y > chamber.Floor - 1 - DeepestDip && !world[new Spot(x, y)].CarriesFeet)
+                y--;
+            return new Spot(x, y);
         }
 
         // Stone, or the firm ground of a side land. No ore, which somebody takes out.

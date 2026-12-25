@@ -32,11 +32,14 @@ namespace Lantern.Rules
             DigPegsCellar(ChanceOf(13));
             CutWays(ChanceOf(5));
             LayBurrowFloors();
+            FitOutChambers(ChanceOf(52), isInASideLand: false);
             Roughen(ChanceOf(6));
             StrewLooseGround(ChanceOf(8));
             LayOres(ChanceOf(9));
             LaySideLands(ChanceOf(48), ChanceOf(49));
             StampSidePieces();
+            ChooseNiches(ChanceOf(53));
+            FitOutChambers(ChanceOf(52), isInASideLand: true);
             PlantSideLands(ChanceOf(50));
             StrewFinds(ChanceOf(10));
             CutSlopes();

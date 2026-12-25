@@ -128,13 +128,26 @@ namespace Lantern.Rules
             Spread(chance, FindKind.Pot, 1, PlacesOn(new[] { row }));
 
             foreach (Chamber chamber in OpenChambers())
-                Spread(chance, FindKind.Pot, recipe.PotsInAChamber, PlacesIn(new[] { chamber }));
+                if (chamber.Kind == ChamberKind.JarCellar)
+                    FillJarCellar(chance, chamber);
+                else
+                    Spread(chance, FindKind.Pot, recipe.PotsInAChamber, PlacesIn(new[] { chamber }));
 
             List<Spot> places = PlacesIn(OpenChambers());
             foreach (Way way in plan.Ways)
                 if (!way.IsShaft)
                     places.AddRange(PlacesOn(new[] { way.Space }));
             Spread(chance, FindKind.Pot, wanted - (plan.Finds.Count - before), places);
+        }
+
+        // On its ledges first.
+        private void FillJarCellar(Chance chance, Chamber cellar)
+        {
+            int jars = cellar.Inside.Width < ChamberThings.Wide ? recipe.JarsInACellar.Least : recipe.JarsInACellar.Most;
+            List<Spot> onLedges = PlacesOn(cellar.Ledges.ConvertAll(ledge => new Area(ledge.X, ledge.Y + 1, ledge.Width, 1)));
+            int above = Math.Min(jars, onLedges.Count);
+            Spread(chance, FindKind.Pot, above, onLedges);
+            Spread(chance, FindKind.Pot, jars - above, PlacesOn(new[] { cellar.Inside }));
         }
 
         private bool IsFarFromFlames(Spot spot) =>
@@ -199,6 +212,10 @@ namespace Lantern.Rules
             var chambers = new List<Chamber>(OpenChambers());
             chambers.RemoveAll(IsInASideLand);
             Shuffle(chance, chambers);
+            // The pipe works before any other.
+            List<Chamber> works = chambers.FindAll(chamber => chamber.Kind == ChamberKind.PipeWorks);
+            chambers.RemoveAll(works.Contains);
+            chambers.InsertRange(0, works);
             int wanted = Pick(chance, recipe.PipeChambers), found = 0;
             foreach (Chamber chamber in chambers)
             {
@@ -216,6 +233,9 @@ namespace Lantern.Rules
                         if (world[wall].IsSolid && world[spot].Kind == BlockKind.None && !used.Contains(spot) && CanBeReachedFromBeside(spot))
                             mouths.Add(spot);
                     }
+                // In the pipe works over the doors.
+                if (chamber.Kind == ChamberKind.PipeWorks)
+                    mouths.RemoveAll(mouth => mouth.Y < chamber.Inside.Y + 3);
                 if (mouths.Count < recipe.PipesInAChamber)
                     continue;
                 Spread(chance, FindKind.PipeMouth, recipe.PipesInAChamber, mouths);

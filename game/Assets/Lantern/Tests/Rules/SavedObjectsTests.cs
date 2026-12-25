@@ -361,7 +361,7 @@ namespace Lantern.Tests.Rules
                 disk.Files[Name] = Changed(file, change);
                 Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id), what).Why, what);
             }
-            IsDamaged("another way of writing a Plan", bytes => bytes[at - 1] = 2);
+            IsDamaged("another way of writing a Plan", bytes => bytes[at - 1] = 3);
             IsDamaged("a Plan where it says none", bytes => bytes[at - 1] = 0);
             IsDamaged("one column less", bytes => BitConverter.GetBytes(made.World.Width - 1).CopyTo(bytes, at + 12));
             IsDamaged("more columns than fit in the memory", bytes => BitConverter.GetBytes(int.MaxValue).CopyTo(bytes, at + 12));
@@ -501,7 +501,7 @@ namespace Lantern.Tests.Rules
             foreach (Chunk outside in new[] { new Chunk(2, 0), new Chunk(0, 2) })
                 IsDamaged(Closed(start.Concat(End(1, outside))), $"{outside} is not in this World");
             // What follows this number is as it should be, so nothing else can be wrong.
-            disk.Files[Name] = Closed(start.Concat(End(1, Above).SkipLast(1 + NoFinds.Length)).Append((byte)2).Concat(NoFinds));
+            disk.Files[Name] = Closed(start.Concat(End(1, Above).SkipLast(1 + NoFinds.Length)).Append((byte)3).Concat(NoFinds));
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "a Plan of another kind");
 
             disk.Files[Name] = Closed(start.Concat(End(1, Above)));

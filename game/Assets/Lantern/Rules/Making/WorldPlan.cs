@@ -69,6 +69,8 @@ namespace Lantern.Rules
         public readonly bool IsUpper;
         /// <summary>The Lampcap Cellar or the Lamplighter's Room.</summary>
         public readonly bool IsSmallRoom;
+        /// <summary>None in the first World.</summary>
+        public ChamberKind Kind { get; internal set; }
         /// <summary>Rows of platforms. A player stands one row above.</summary>
         public readonly List<Area> Ledges = new List<Area>();
 
@@ -195,6 +197,25 @@ namespace Lantern.Rules
             }
             WriteSpot(GrumpyBoxChest);
             WriteSpot(LowNoteChest);
+        }
+
+        /// <summary>Whether its chambers have kinds, which come after everything else.</summary>
+        internal bool HasKinds => Chambers.Exists(chamber => chamber.Kind != ChamberKind.None);
+
+        internal void WriteKinds(BinaryWriter writer)
+        {
+            foreach (Chamber chamber in Chambers)
+                writer.Write((byte)chamber.Kind);
+        }
+
+        internal void ReadKinds(BinaryReader reader)
+        {
+            foreach (Chamber chamber in Chambers)
+            {
+                chamber.Kind = (ChamberKind)reader.ReadByte();
+                if (!Enum.IsDefined(typeof(ChamberKind), chamber.Kind))
+                    throw new InvalidDataException($"The Plan has a kind of chamber this game does not know: {chamber.Kind}.");
+            }
         }
 
         /// <summary>What Write wrote, of a World so many columns wide. Throws if it cannot be one.</summary>

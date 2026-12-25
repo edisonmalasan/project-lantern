@@ -68,7 +68,7 @@ The columns are the inside of the chamber; the side walls are not drawn. The flo
 
 ### Icicle hall
 
-The ceiling is ice. An icicle (ice, 1 wide) hangs in every 4th column, from column 3: 1 long up to 10 high, 2 long from 11. Umbrella Bats come here.
+The ceiling is ice. An icicle (ice, 1 wide) hangs in every 4th column, from column 3: 1 long up to 10 high, 2 long from 11. On the road none hangs in the free place. Umbrella Bats come here.
 
 ```chamber name=icicle w=20 h=8 low=-3 road=yes
 IIIIIIIIIIIIIIIIIIII
@@ -90,8 +90,8 @@ zzzzzzzzzzzzzzzzzzzz
 ```chamber name=icicle w=34 h=12 low=-3 road=yes
 IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-...I...I...I...I...............I..
-.......I.......................I..
+...I...I...I...I.......I...I...I..
+.......I...............I...I...I..
 ..................................
 -------...-------.................
 ..................................
@@ -168,7 +168,7 @@ zzzzzzzzzzzzzzzzzzzz
 nnnnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnnnnnnnnnnnn
+zzzzzzzzzzzzzzzzzzzz
 ```
 
 ```chamber name=snow w=34 h=12 low=-3
@@ -189,7 +189,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 ```
 
 ### Crevasse
@@ -344,8 +344,8 @@ uuuuuuuuuuuuuuuuuuuu
 ....................
 ....................
 UUUUUUUUUUUUUUUUUUUU
-UUUUUUUUUUUUUUUUUUUU
-UUUUUUUUUUUUUUUUUUUU
+uuuuuuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuuuuuu
 ```
 
 ```chamber name=jar w=34 h=12 low=-2 road=yes
@@ -364,8 +364,8 @@ uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
 ..................................
 ..................................
 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
-UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
-UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
 ```
 
 ### Well shaft
@@ -456,7 +456,7 @@ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 
 ### Pipe works
 
-Pipes along the back wall (picture). It takes **3 pipe mouths** before any other City chamber does, in air Spots at a side wall, 4 rows up or more.
+Pipes along the back wall (picture). It takes **3 pipe mouths** before any other City chamber does, in air Spots at a side wall, 4 rows up or more. Its ledges in rows 3 and 6 always touch a side wall, one over the other, so that a player can stand beside a mouth.
 
 ```chamber name=pipes w=20 h=8 low=-3
 bbbbbbbbbbbbbbbbbbbb
