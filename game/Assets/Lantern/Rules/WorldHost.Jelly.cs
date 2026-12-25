@@ -24,9 +24,12 @@ namespace Lantern.Rules
 
         private void JellyHits(int mob, Blow blow)
         {
-            if (jelly.Hit(world, objects, mob, MobsThere[mob], blow.DirX, blow.DirY, clock) is MobPush push)
-                MobPushed?.Invoke(mob, push);
+            if (!jelly.Hit(world, mob, MobsThere[mob], clock))
+                return;
+            // The wall first: whom it holds is not pushed, and can be as soon as it hangs no longer.
             TendJelly();
+            if (MobsThere.Has(mob) && jelly.Push(world, objects, mob, MobsThere[mob], blow.DirX, blow.DirY, clock) is MobPush push)
+                MobPushed?.Invoke(mob, push);
         }
 
         private void TendJelly()
