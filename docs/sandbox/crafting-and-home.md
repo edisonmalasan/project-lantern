@@ -38,7 +38,7 @@ A World has the Hush **or** the Crumble, so nothing may need the one you do not 
 | | Hush World | Crumble World |
 |---|---|---|
 | Main material | Hush glass (Hush Figure) | Green bronze (Scaler, Hinge Hound) |
-| What it makes, the same in both | Tuning bell, Glassblower lamp cage | The same, at the same amount |
+| What it makes, the same in both | Tuning bell, Glassblower brow plate | The same, at the same amount |
 | Second material | Hush dust | Patina, stiff hinge |
 | Only there, for fun | Hush trap: holds what steps on it | Weak floor: gives way under whoever stands on it. Trapdoors. A dark green dye |
 | Special thing | *Stopped Button*: stand still and Mobs forget you | *Loose Button*: fall and Mobs lose you |
