@@ -131,7 +131,7 @@ new = 'MayHold(asked, end)'
 [[break]]
 name = "an object keeps the Spot they named"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'end.To == ThreadTo.Object ? ThreadEnd.OnObject(objects[end.Spot].Spot) : end'
+old = 'end.To == ThreadTo.Object && objects[end.Spot] is WorldObject it ? ThreadEnd.OnObject(it.Spot) : end'
 new = 'end'
 
 [[break]]

@@ -98,9 +98,10 @@ namespace Lantern.Rules
         /// <summary>
         /// A player's PC says that it used a weapon. bag is what that player carries, seen where the Host sees them.
         /// accepted is the blow as far as it can be, to hand on to the others: only if the answer is None. light: how much
-        /// that player has. If a Big Spark is accepted, the caller takes BigSpark.Price of it.
+        /// that player has. If a Big Spark is accepted, the caller takes BigSpark.Price of it. thread: what they hang and hung from.
         /// </summary>
-        public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light = 0)
+        public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light = 0,
+            ThreadHistory thread = default)
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
@@ -120,7 +121,7 @@ namespace Lantern.Rules
                 refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)
             {
-                accepted = AsFarAsPossible(attacker, said, now);
+                accepted = AsFarAsPossible(attacker, said, now, thread);
                 attacker.Time = accepted.Time;
                 if (accepted.Weapon == ItemKind.NineSkips)
                     Throw(accepted);
@@ -239,8 +240,9 @@ namespace Lantern.Rules
                 Helpers.Mark(player, enemy);
                 Uncles.Mark(player, enemy);
             }
+            int own = weapon.Class == WeaponClass.Steel ? ThreadMoves.Steel(power.Damage, made.Blow) : power.Damage;
             // Raised first: the knock that opens is not raised itself.
-            int damage = Doors.Raised(enemy, power.Damage, now);
+            int damage = Doors.Raised(enemy, own, now);
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
             return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
@@ -346,7 +348,7 @@ namespace Lantern.Rules
             .Any(thing => thing != null && thing.Kind == held && (weapon == held || thing.Parts.Any(part => part.Kind == weapon)));
 
         // The strength, the time and the size, limited to what can be.
-        private Blow AsFarAsPossible(Attacker attacker, Blow said, double now)
+        private Blow AsFarAsPossible(Attacker attacker, Blow said, double now, ThreadHistory thread)
         {
             Weapon weapon = find(said.Weapon);
             double told = double.IsNaN(said.Time) ? now : said.Time;
@@ -359,8 +361,9 @@ namespace Lantern.Rules
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
-            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
-                said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : null);
+            var blow = new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
+                said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : null, said.Thread, said.MovesX, said.MovesY);
+            return ThreadMoves.Allowed(blow, weapon.Class, thread.IsLive(said.Thread, time), thread.IsLately(said.Thread, time));
         }
 
         private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)
@@ -407,7 +410,7 @@ namespace Lantern.Rules
             // As large as a big flame is, so much nearer it is to everything.
             if (blow.IsBig)
                 target = new Body(target.X, target.Y, target.Width + BigSpark.FlameWide, target.Height + BigSpark.FlameHigh);
-            var path = new ShotPath(blow.X, blow.Y, blow.DirX, blow.DirY, power.Speed, power.Falls);
+            var path = new ShotPath(blow, power);
             double end = Math.Min(power.Life, Math.Max(0, now - blow.Time) + Ahead);
             float nearest = float.PositiveInfinity;
             for (double time = 0; ; time = Math.Min(end, time + FlightStep))

@@ -71,13 +71,16 @@ namespace Lantern.Rules
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end);
             if (refusal == Refusal.None)
             {
-                // Of a wide or high object they may have named any Spot.
-                asked.Guest.Thread = end.To == ThreadTo.Object ? ThreadEnd.OnObject(objects[end.Spot].Spot) : end;
+                asked.Guest.Thread = AsItIsNamed(end);
                 asked.Guest.ThreadNumber = asked.Number;
                 TellThread(asked.Player, asked.Guest);
             }
             Finish(asked, refusal);
         }
+
+        // Of a wide or high object they may have named any Spot.
+        private ThreadEnd AsItIsNamed(ThreadEnd end) =>
+            end.To == ThreadTo.Object && objects[end.Spot] is WorldObject it ? ThreadEnd.OnObject(it.Spot) : end;
 
         private Refusal MayHold(Asked asked, ThreadEnd end)
         {
@@ -269,6 +272,8 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            guest.ThreadBefore = was;
+            guest.ThreadEnded = clock;
             guest.PassesAt = null;
             if (was.To == ThreadTo.Player && guests.TryGetValue(was.Id, out Guest friend))
                 friend.HeldAgainFrom = Math.Max(friend.HeldAgainFrom, clock + FreeSeconds);

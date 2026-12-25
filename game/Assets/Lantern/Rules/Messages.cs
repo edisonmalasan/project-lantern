@@ -576,6 +576,12 @@ namespace Lantern.Rules
             writer.Write(blow.Size);
             writer.Write(blow.FacesLeft);
             writer.Write(blow.IsBig);
+            Write(writer, blow.Thread);
+            if (!blow.Thread.IsNothing)
+            {
+                writer.Write(blow.MovesX);
+                writer.Write(blow.MovesY);
+            }
             writer.Write((byte)blow.Aims.Count);
             foreach (HitTarget aim in blow.Aims)
             {
@@ -597,10 +603,13 @@ namespace Lantern.Rules
             float size = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
             bool isBig = PackedRecord.ReadYesOrNo(reader);
+            ThreadEnd thread = ReadThreadEnd(reader);
+            // Whatever numbers these are: with a wrong one it is an ordinary use (ThreadMoves).
+            float movesX = thread.IsNothing ? 0 : reader.ReadSingle(), movesY = thread.IsNothing ? 0 : reader.ReadSingle();
             var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count)];
             for (int i = 0; i < aims.Length; i++)
                 aims[i] = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
-            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims);
+            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims, thread, movesX, movesY);
         }
 
         // Whoever makes a flight of it needs one that leads somewhere.

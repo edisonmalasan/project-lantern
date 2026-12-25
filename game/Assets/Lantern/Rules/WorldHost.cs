@@ -103,6 +103,9 @@ namespace Lantern.Rules
             public int SentTo;
             // What their thread is tied to, and by which request.
             public ThreadEnd Thread;
+            // The last that ended, and when.
+            public ThreadEnd ThreadBefore;
+            public double ThreadEnded;
             public int ThreadNumber;
             // From when on they may tie one again after a cut, from when on a thread may be tied to them, and until when
             // they are pulled at the longest.

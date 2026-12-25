@@ -99,7 +99,8 @@ namespace Lantern.Rules
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
-                : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light);
+                : Weapons.Use(said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), asked.Bag, asked.Seen, clock, out accepted,
+                    asked.Guest.Life.Light, new ThreadHistory(asked.Guest.Thread, asked.Guest.ThreadBefore, asked.Guest.ThreadEnded));
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>

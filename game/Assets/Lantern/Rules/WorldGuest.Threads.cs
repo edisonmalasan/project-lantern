@@ -24,6 +24,23 @@ namespace Lantern.Rules
         /// <summary>What this player's own thread is tied to. It is so at once, before the Host has said yes.</summary>
         public ThreadEnd Held { get; private set; }
 
+        // What Held was before.
+        private ThreadEnd heldBefore;
+
+        /// <summary>
+        /// This blow with what the player's thread adds to it (ThreadMoves), as the Host will most likely have it. Show that
+        /// one, and give it to Use. The speed is in Blocks a second; sinceLetGo: how long ago they let go, 0 while they hang.
+        /// </summary>
+        public Blow OnThread(Blow blow, float movesX, float movesY, double sinceLetGo = 0)
+        {
+            ThreadEnd end = Held.IsNothing ? heldBefore : Held;
+            bool isLive = !Held.IsNothing;
+            return Weapon.Find(blow.Weapon) is Weapon weapon
+                ? ThreadMoves.Allowed(blow.On(end, movesX, movesY), weapon.Class, isLive,
+                    isLive || !end.IsNothing && sinceLetGo <= ThreadMoves.Lately)
+                : blow;
+        }
+
         /// <summary>Held is nothing now, though the player did not let go.</summary>
         public event Action<ThreadLoss> ThreadLost;
 
@@ -84,6 +101,8 @@ namespace Lantern.Rules
 
         private void HoldNothing()
         {
+            if (!Held.IsNothing)
+                heldBefore = Held;
             Held = default;
             heldNumber = 0;
             wasCut = false;

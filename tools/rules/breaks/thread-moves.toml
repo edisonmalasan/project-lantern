@@ -1,0 +1,141 @@
+# What a thread adds to a weapon (slice 0 of ticket 2j, #64). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "Steel counts a thread that is gone"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''end.Equals(before) && at < ended);'''
+new = '''end.Equals(before) && at <= ended);'''
+
+[[break]]
+name = "Steel forgets a thread that ended while the use was on its way"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''(end.Equals(now) || end.Equals(before) && at < ended)'''
+new = '''end.Equals(now)'''
+
+[[break]]
+name = "three tenths are over at their last moment"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''at <= ended + ThreadMoves.Lately + 1e-6'''
+new = '''at < ended + ThreadMoves.Lately - 1e-6'''
+
+[[break]]
+name = "a shot takes it along for longer"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''Lately = 0.3;'''
+new = '''Lately = 0.32;'''
+
+[[break]]
+name = "any thread will do"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''!end.IsNothing && (end.Equals(now)'''
+new = '''!end.IsNothing && (!now.IsNothing'''
+
+[[break]]
+name = "Steel too counts just after letting go"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''of == WeaponClass.Steel ? isLive'''
+new = '''of == WeaponClass.Steel ? isLately'''
+
+[[break]]
+name = "a shot only while they hang"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''of == WeaponClass.Shot && isLately'''
+new = '''of == WeaponClass.Shot && isLive'''
+
+[[break]]
+name = "every weapon takes the speed"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''of == WeaponClass.Shot && isLately'''
+new = '''isLately'''
+
+[[break]]
+name = "a speed that is no number counts"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''!counts || !double.IsFinite(speed)'''
+new = '''!counts'''
+
+[[break]]
+name = "there is no fastest"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''speed > Fastest ? Fastest / speed : 1'''
+new = '''1'''
+
+[[break]]
+name = "Steel does twice as much at the fastest"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''speed / (2 * Fastest)'''
+new = '''speed / Fastest'''
+
+[[break]]
+name = "halves go down"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = ''' + 0.5 + 1e-4'''
+new = ''' + 0.4999'''
+
+[[break]]
+name = "the bow flies as fast as it likes"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''0.85f, 6f, 45f)'''
+new = '''0.85f, 6f)'''
+
+[[break]]
+name = "a stone flies as fast as it likes"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''0f, 40f, SkipStone.Fastest'''
+new = '''0f, 40f'''
+
+[[break]]
+name = "no swing throws a shot"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = '''if (blow.MovesX == 0 && blow.MovesY == 0)'''
+new = '''if (true)'''
+
+[[break]]
+name = "only across"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = '''(double)SpeedY + blow.MovesY'''
+new = '''(double)SpeedY'''
+
+[[break]]
+name = "a stone that drops never hops on"
+file = "game/Assets/Lantern/Rules/SkipStone.cs"
+old = '''Speed = Math.Max(power.Speed, (float)'''
+new = '''Speed = Math.Max(0, (float)'''
+
+[[break]]
+name = "a shot does more with the speed"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''weapon.Class == WeaponClass.Steel ? ThreadMoves'''
+new = '''weapon.Class != WeaponClass.Flock ? ThreadMoves'''
+
+[[break]]
+name = "the Host remembers no thread that ended"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            guest.ThreadBefore = was;
+'''
+new = ''''''
+
+[[break]]
+name = "the Host does not know when it ended"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''guest.ThreadEnded = clock;'''
+new = '''guest.ThreadEnded = double.PositiveInfinity;'''
+
+[[break]]
+name = "their PC forgets what they let go of"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''                heldBefore = Held;'''
+new = '''                heldBefore = default;'''
+
+[[break]]
+name = "their PC counts it for ever"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''sinceLetGo <= ThreadMoves.Lately'''
+new = '''sinceLetGo <= 9'''
+
+[[break]]
+name = "the others do not hear the speed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''reader.ReadSingle(), movesY = thread.IsNothing'''
+new = '''reader.ReadSingle() * 0, movesY = thread.IsNothing'''
