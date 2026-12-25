@@ -1,0 +1,417 @@
+# The Sand Gulp (#87): docs/sandbox/first-lands-mobs.md.
+
+[[break]]
+name = "one foot on stone is enough to run apart"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'under.CarriesFeet && Digging.GroundOf(under.Kind) != Ground.Loose'
+new = 'false'
+
+[[break]]
+name = "only its first foot counts"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = '''
+for (int x = at.X; x < at.X + mob.Columns; x++)
+            {'''
+new = '''
+for (int x = at.X; x < at.X + 1; x++)
+            {'''
+
+[[break]]
+name = "it runs apart in the air"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = '''
+            if (!MobWalking.CanStand(world, mob, at))
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "its flag always goes right"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = '(right ? 1 : -1), at.Y)'
+new = '1, at.Y)'
+
+[[break]]
+name = "its flag climbs nothing"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'at.Y + StepsUp'
+new = 'at.Y'
+
+[[break]]
+name = "its flag climbs through a roof"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'HasRoom(world, objects, mob, new Spot(at.X, next.Y)) && '
+new = ''
+
+[[break]]
+name = "its flag climbs onto stone"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = '''
+HasRoom(world, objects, mob, next) && StandsOnLoose(world, mob, next)
+                    ?'''
+new = '''
+HasRoom(world, objects, mob, next)
+                    ?'''
+
+[[break]]
+name = "its flag goes down one step only"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'StepsDown = 2'
+new = 'StepsDown = 1'
+
+[[break]]
+name = "its flag goes down three steps"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'StepsDown = 2'
+new = 'StepsDown = 3'
+
+[[break]]
+name = "its flag goes on over stone"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'return HasRoom(world, objects, mob, next) && StandsOnLoose(world, mob, next) ? next'
+new = 'return HasRoom(world, objects, mob, next) ? next'
+
+[[break]]
+name = "its flag goes through a door"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'if (objects.IsShutDoor(new Spot(x, y)))'
+new = 'if (false)'
+
+[[break]]
+name = "its flag never stops by itself"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'gone == SandGulp.FlagFar || '
+new = ''
+
+[[break]]
+name = "it says a wrong place where it comes up"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'for (int far = gone; far < SandGulp.FlagFar'
+new = 'for (int far = gone; far < 1'
+
+[[break]]
+name = "its flag floats over what was dug away"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = '''
+if (!MobWalking.CanStand(world, mob, at))
+                {'''
+new = '''
+if (false)
+                {'''
+
+[[break]]
+name = "it stops falling at once"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'IsOver = now >= fallsSince + falls.Seconds;'
+new = 'IsOver = true;'
+
+[[break]]
+name = "its flag jumps from column to column"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = '(float)Math.Max(0, along)'
+new = '0'
+
+[[break]]
+name = "the flag is slower"
+file = "game/Assets/Lantern/Rules/SandGulp.cs"
+old = 'FlagSpeed = 8'
+new = 'FlagSpeed = 7'
+
+[[break]]
+name = "every Mob runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'it.Kind != MobKind.SandGulp || '
+new = ''
+
+[[break]]
+name = "one that is beaten runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'it.Health == 0 || '
+new = ''
+
+[[break]]
+name = "one that is Stuck runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = ' || it.IsStuck(clock)'
+new = ''
+
+[[break]]
+name = "one on a wall runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'it.Act == MobAct.OnWall || '
+new = ''
+
+[[break]]
+name = "one in its leap runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'it.Act == MobAct.Strikes || '
+new = ''
+
+[[break]]
+name = "one in its hop runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = ' || it.Act == MobAct.Hops'
+new = ''
+
+[[break]]
+name = "after three seconds it can run apart while still building"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = ' || it.Act == MobAct.BuildsUp'
+new = ''
+
+[[break]]
+name = "it runs apart at every blow"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '''
+
+                || sands.TryGetValue(mob, out Sand last) && clock < last.Since + SandGulp.Again'''
+new = ''
+
+[[break]]
+name = "it runs apart on stone"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '''
+            if (!SandGulp.StandsOnLoose(world, it.Line, at))
+                return null;
+'''
+new = ''
+
+[[break]]
+name = "it runs towards the blow"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'x < it.X : it.FacesRight'
+new = 'x > it.X : it.FacesRight'
+
+[[break]]
+name = "hit from above it always goes left"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'from is float x && x != it.X ?'
+new = 'from is float x ?'
+
+[[break]]
+name = "with no way it is a flag all the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'if (end == at)'
+new = 'if (false)'
+
+[[break]]
+name = "its flag burns on"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'fires.Out(HitTarget.Mob(mob));'
+new = ''
+
+[[break]]
+name = "the first news shows a burning flag"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '.Under(it.Lasting.Burning(0, 0))'
+new = ''
+
+[[break]]
+name = "nobody hears that it runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '''
+            MobRunsApart?.Invoke(mob);
+'''
+new = ''
+
+[[break]]
+name = "one that was taken away builds itself up"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'if (sands.TryGetValue(mob, out Sand sand) && sand.BuildsSince != null)'
+new = 'if (true)'
+
+[[break]]
+name = "the second blow of the same tick also loses its push"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'return (damage, apart != null);'
+new = 'return (damage, apart != null || it.Act == MobAct.BuildsUp && it.Since == clock);'
+
+[[break]]
+name = "one that was taken away meanwhile is moved"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'if (sands.TryGetValue(mob, out Sand sand))'
+new = 'if (sands[mob] is Sand sand)'
+
+[[break]]
+name = "whoever moves it moves its flag"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = 'MobState it = sand.AsFlag.At('
+new = 'MobState it = MobsThere[mob].At('
+
+[[break]]
+name = "nobody hears that it builds itself up"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '''
+MobsThere.Set(mob, it.Doing(MobAct.BuildsUp, clock));
+            MobBuildsUp?.Invoke(mob);'''
+new = 'MobsThere.Set(mob, it.Doing(MobAct.BuildsUp, clock));'
+
+[[break]]
+name = "half built it does what it is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '''
+                MobsThere.Set(mob, MobsThere[mob].Doing(MobAct.BuildsUp, since));
+'''
+new = ''
+
+[[break]]
+name = "it goes on as if it still built"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '''
+            MobsThere.Set(mob, MobsThere[mob].Doing(MobAct.Goes, clock));
+'''
+new = ''
+
+[[break]]
+name = "nobody hears that it is whole"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '''
+            MobIsWhole?.Invoke(mob);
+'''
+new = ''
+
+[[break]]
+name = "its own jelly pushes it"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '!ranApart && '
+new = ''
+
+[[break]]
+name = "a wall holds it while it builds"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' || it.Act == MobAct.BuildsUp'
+new = ''
+
+[[break]]
+name = "a head sticks to its flag"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' && it.Act != MobAct.Flag'
+new = ''
+
+[[break]]
+name = "a burning blow lights its flag"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''
+
+                        && MobsThere[body.Number].Act != MobAct.Flag'''
+new = ''
+
+[[break]]
+name = "a thread holds its flag"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = ' && it.Act != MobAct.Flag'
+new = ''
+
+[[break]]
+name = "its flag can be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'mob.Act == MobAct.Flag || '
+new = ''
+
+[[break]]
+name = "nobody is told that it ran apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '                        TellItRunsApart(mob);'
+new = '                        { }'
+
+[[break]]
+name = "one that is gone is told of"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'else if (apart != null && MobsThere.Has(mob))'
+new = 'else if (apart != null)'
+
+[[break]]
+name = "one that is gone is not forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            sands.Remove(mob);
+'''
+new = ''
+
+[[break]]
+name = "nobody tends it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            TendSand();
+'''
+new = ''
+
+[[break]]
+name = "damage does not count double"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act == MobAct.BuildsUp ? SandGulp.Doubled : 1'
+new = '1'
+
+[[break]]
+name = "damage always counts double"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act == MobAct.BuildsUp ? SandGulp.Doubled : 1'
+new = 'SandGulp.Doubled'
+
+[[break]]
+name = "it drops one sand"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'mob.SecondCount, mob.SecondCount,'
+new = '1, 1,'
+
+[[break]]
+name = "every second thing is three"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'int secondCount = 1'
+new = 'int secondCount = 3'
+
+[[break]]
+name = "Bucket and Spade is Quiet"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = ' or ItemKind.BucketAndSpade'
+new = ''
+
+[[break]]
+name = "a Guest cannot read that it builds"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(int)MobAct.BuildsUp)'
+new = '(int)MobAct.Flag)'
+
+[[break]]
+name = "no chest of the Dunes has its Bucket and Spade"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'new[] { ItemKind.BucketAndSpade }'
+new = 'new[] { ItemKind.OneMoreCoat }'
+
+# The six older entries changed for the Sand Gulp (#87).
+
+[[break]]
+name = "a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.BuildsUp)'
+new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
+
+[[break]]
+name = "a weapon does not ask for a weak back"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
+new = 'fromBehind: false'
+
+[[break]]
+name = "a back is always on the left"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
+new = 'fromBehind: from < X'
+
+[[break]]
+name = "a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.BuildsUp)'
+new = '(MobAct)reader.ReadByte()'
+
+[[break]]
+name = "nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(int)MobAct.BuildsUp)'
+new = '(int)MobAct.Sleeps)'
+
+[[break]]
+name = "a hit takes no health"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobState struck = it.Taking(damage, clock);'
+new = 'MobState struck = it;'
