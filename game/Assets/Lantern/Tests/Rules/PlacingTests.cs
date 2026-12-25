@@ -31,7 +31,8 @@ namespace Lantern.Tests.Rules
         {
             foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
             {
-                bool isBuiltWith = kind != BlockKind.None && kind != BlockKind.Frame && kind != BlockKind.HouseTimber;
+                bool isBuiltWith = kind != BlockKind.None && kind != BlockKind.Frame && kind != BlockKind.HouseTimber
+                    && kind != BlockKind.PackedSand && kind != BlockKind.ClearIce;
                 Assert.AreEqual(isBuiltWith ? Refusal.None : Refusal.CannotBePlaced, Place(Floor(), OnTheFloor, kind), kind.ToString());
             }
         }

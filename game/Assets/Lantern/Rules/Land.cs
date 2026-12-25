@@ -16,7 +16,9 @@ namespace Lantern.Rules
         /// <summary>The old clockwork city. It is never counted: the World maker says where it is.</summary>
         SunkCity = 3,
         /// <summary>High over the ground.</summary>
-        OpenSky = 4
+        OpenSky = 4,
+        Whitewood = 5,
+        SingingDunes = 6
     }
 
     /// <summary>Which lands go before others when several reach their number.</summary>

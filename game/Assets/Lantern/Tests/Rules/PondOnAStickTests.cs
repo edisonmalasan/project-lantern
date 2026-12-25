@@ -89,7 +89,7 @@ namespace Lantern.Tests.Rules
             ["workbench"] = new object[] { ObjectKind.Workbench },
             ["bed"] = new object[] { ObjectKind.Bed },
             ["old bed"] = new object[] { ObjectKind.OldBed },
-            ["a tree"] = new object[] { ObjectKind.Tree, ObjectKind.AppleTree },
+            ["a tree"] = new object[] { ObjectKind.Tree, ObjectKind.AppleTree, ObjectKind.Fir, ObjectKind.Palm },
             ["silt"] = new object[] { BlockKind.Silt },
             ["later wax and jelly"] = new object[0],
             ["lamp"] = new object[] { ObjectKind.Lamp, ObjectKind.PearlLamp, ObjectKind.StreetLamp },
@@ -226,6 +226,17 @@ namespace Lantern.Tests.Rules
             Spot at = PondShape.FirstThing(world, objects, Blow()).Value;
 
             Assert.AreEqual((new Spot(31, 30), PondHead.Pond), (at, Takes(at)));
+        }
+
+        // 8 wide and 5 high, and almost all of it is only kept free.
+        [Test]
+        public void TheEmptyPlotHidesNothing()
+        {
+            objects.Put(new WorldObject(ObjectKind.EmptyPlot, new Spot(29, 30)));
+            Assert.IsNull(PondShape.FirstThing(world, objects, Blow()));
+            var ground = new Spot(30, 29);
+            Put(30, 29);
+            Assert.AreEqual((ground, PondHead.Heavy), (PondShape.FirstThing(world, objects, Blow(dirX: 0, dirY: -1)).Value, Takes(ground)));
         }
 
         [Test]

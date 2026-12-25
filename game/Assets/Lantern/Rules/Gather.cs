@@ -34,7 +34,12 @@ namespace Lantern.Rules
             new Gather(ObjectKind.FlatStone, GatherBy.Press, Finds.FlatStone),
             new Gather(ObjectKind.StreetLamp, GatherBy.Press, Finds.StreetLamp),
             // No thing: more health for good.
-            new Gather(ObjectKind.SpareFlame, GatherBy.Press)
+            new Gather(ObjectKind.SpareFlame, GatherBy.Press),
+            new Gather(ObjectKind.Fir, GatherBy.Axe, new Stack(ItemKind.Timber, 1), new LootLine(ItemKind.FirCone, 1, 2, Odds.Always)),
+            new Gather(ObjectKind.Palm, GatherBy.Axe, new Stack(ItemKind.Timber, 1)),
+            new Gather(ObjectKind.Cactus, GatherBy.Axe, new Stack(ItemKind.Cactus, 1)),
+            new Gather(ObjectKind.FrostMint, GatherBy.Press, new Stack(ItemKind.FrostMint, 1)),
+            new Gather(ObjectKind.Saltwort, GatherBy.Press, new Stack(ItemKind.Saltwort, 1))
         };
 
         public readonly ObjectKind Kind;

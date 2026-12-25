@@ -25,11 +25,12 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void NoKindGivesAnythingMoreAtItsFootYet()
+        public void OnlyAFirGivesSomethingMoreAtItsFoot()
         {
-            // So nothing can show yet that WorldHost says "all of it" only when it was cut at the foot. When this fails, take it
-            // out, fell such a tree through the Host in WorldGatheringTests, and add the planted mistake to gathering.toml.
-            Assert.IsEmpty(Gather.All.Where(line => line.AtFoot != null));
+            Gather fir = Gather.All.Single(line => line.AtFoot != null);
+            Assert.AreEqual(ObjectKind.Fir, fir.Kind);
+            Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 8), new Stack(ItemKind.FirCone, 1) }, fir.Falls(8, true, First, 0));
+            Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 8), new Stack(ItemKind.FirCone, 2) }, fir.Falls(8, true, Last, 0));
         }
 
         [Test]
@@ -45,9 +46,14 @@ namespace Lantern.Tests.Rules
                 [ObjectKind.OldBed] = (GatherBy.Press, new Stack(ItemKind.BedSpring, 1)),
                 [ObjectKind.FlatStone] = (GatherBy.Press, new Stack(ItemKind.FlatStone, 1)),
                 [ObjectKind.StreetLamp] = (GatherBy.Press, new Stack(ItemKind.StreetLamp, 1)),
-                [ObjectKind.SpareFlame] = (GatherBy.Press, default)
+                [ObjectKind.SpareFlame] = (GatherBy.Press, default),
+                [ObjectKind.Fir] = (GatherBy.Axe, new Stack(ItemKind.Timber, 1)),
+                [ObjectKind.Palm] = (GatherBy.Axe, new Stack(ItemKind.Timber, 1)),
+                [ObjectKind.Cactus] = (GatherBy.Axe, new Stack(ItemKind.Cactus, 1)),
+                [ObjectKind.FrostMint] = (GatherBy.Press, new Stack(ItemKind.FrostMint, 1)),
+                [ObjectKind.Saltwort] = (GatherBy.Press, new Stack(ItemKind.Saltwort, 1))
             };
-            foreach (Gather line in Gather.All.Where(line => gives.ContainsKey(line.Kind)))
+            foreach (Gather line in Gather.All)
                 Assert.AreEqual(gives[line.Kind], (line.By, line.Gives), line.Kind.ToString());
         }
 

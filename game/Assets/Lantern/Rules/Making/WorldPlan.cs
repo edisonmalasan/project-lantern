@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -25,10 +26,24 @@ namespace Lantern.Rules
         StreetLamp = 12,
         PipeMouth = 13,
         /// <summary>Where Crumb waits to be found, in the larger World.</summary>
-        Crumb = 14
+        Crumb = 14,
+        /// <summary>The plot of the cottage that Great-Uncle Gulp has swallowed: its lowest left Spot.</summary>
+        EmptyPlot = 15,
+        /// <summary>His lamp, which nobody has lit yet.</summary>
+        UnlitLamp = 16,
+        /// <summary>At a border of the Long Meadow.</summary>
+        Signpost = 17,
+        /// <summary>Where Peg waits to be found, in a cellar under the City.</summary>
+        Peg = 18,
+        /// <summary>In the Whitewood. It has a height, as a tree has one, and so have a palm and a cactus.</summary>
+        Fir = 19,
+        Palm = 20,
+        Cactus = 21,
+        FrostMint = 22,
+        Saltwort = 23
     }
 
-    /// <summary>One object and its Spot. For a tree that is its lowest one, and Size is how many it is high.</summary>
+    /// <summary>One object and its Spot. For a tree or a cactus that is its lowest one, and Size is how many it is high.</summary>
     public readonly struct Find
     {
         public readonly FindKind Kind;
@@ -49,11 +64,15 @@ namespace Lantern.Rules
     public sealed class Chamber
     {
         public readonly Area Inside;
-        /// <summary>Which column of slots, from the left, and which of the two rows.</summary>
+        /// <summary>Which column of slots, from the left, and whether it is in the upper half of the rows.</summary>
         public readonly int Slot;
         public readonly bool IsUpper;
         /// <summary>The Lampcap Cellar or the Lamplighter's Room.</summary>
         public readonly bool IsSmallRoom;
+        /// <summary>None in the first World.</summary>
+        public ChamberKind Kind { get; internal set; }
+        /// <summary>A drawn place that stands where a chamber would. Nothing is strewn in it.</summary>
+        public bool IsGreatPlace => Kind >= ChamberKind.IceHall;
         /// <summary>Rows of platforms. A player stands one row above.</summary>
         public readonly List<Area> Ledges = new List<Area>();
 
@@ -182,6 +201,25 @@ namespace Lantern.Rules
             WriteSpot(LowNoteChest);
         }
 
+        /// <summary>Whether its chambers have kinds, which come after everything else.</summary>
+        internal bool HasKinds => Chambers.Exists(chamber => chamber.Kind != ChamberKind.None);
+
+        internal void WriteKinds(BinaryWriter writer)
+        {
+            foreach (Chamber chamber in Chambers)
+                writer.Write((byte)chamber.Kind);
+        }
+
+        internal void ReadKinds(BinaryReader reader)
+        {
+            foreach (Chamber chamber in Chambers)
+            {
+                chamber.Kind = (ChamberKind)reader.ReadByte();
+                if (!Enum.IsDefined(typeof(ChamberKind), chamber.Kind))
+                    throw new InvalidDataException($"The Plan has a kind of chamber this game does not know: {chamber.Kind}.");
+            }
+        }
+
         /// <summary>What Write wrote, of a World so many columns wide. Throws if it cannot be one.</summary>
         internal static WorldPlan Read(BinaryReader reader, int columns)
         {
@@ -225,7 +263,7 @@ namespace Lantern.Rules
             for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 var kind = (FindKind)reader.ReadByte();
-                if (kind > FindKind.Crumb)
+                if (!Enum.IsDefined(typeof(FindKind), kind))
                     throw new InvalidDataException($"The Plan has a find this game does not know: {kind}.");
                 plan.Finds.Add(new Find(kind, ReadSpot(), reader.ReadInt32()));
             }

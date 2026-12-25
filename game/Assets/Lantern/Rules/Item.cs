@@ -98,7 +98,17 @@ namespace Lantern.Rules
         LamplighterBoots = 85,
         RestPotion = 86,
         SleepyBells = 87,
-        // 88 to 99 are given out: docs/STATE.md.
+        // 88 and 89 are the Item Programmer's.
+        Snow = 90,
+        FrozenSoil = 91,
+        Ice = 92,
+        Sand = 93,
+        Sandstone = 94,
+        CutSandstone = 95,
+        FirCone = 96,
+        Cactus = 97,
+        FrostMint = 98,
+        Saltwort = 99,
         DandelionDown = 100,
         RoundEyes = 101,
         // 102 to 109 are given out as well.
@@ -226,8 +236,18 @@ namespace Lantern.Rules
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
             new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
-            // Not here yet: 88 to 99.
-            null, null, null, null, null, null, null, null, null, null, null, null,
+            // 88 and 89 are not here yet.
+            null, null,
+            new Item(ItemKind.Snow, "Snow", ItemGroup.Block, 1, Many, BlockKind.Snow),
+            new Item(ItemKind.FrozenSoil, "Frozen soil", ItemGroup.Block, 1, Many, BlockKind.FrozenSoil),
+            new Item(ItemKind.Ice, "Ice", ItemGroup.Block, 1, Many, BlockKind.Ice),
+            new Item(ItemKind.Sand, "Sand", ItemGroup.Block, 1, Many, BlockKind.Sand),
+            new Item(ItemKind.Sandstone, "Raw sandstone", ItemGroup.Block, 1, Many, BlockKind.Sandstone),
+            new Item(ItemKind.CutSandstone, "Cut sandstone", ItemGroup.Block, 1, Many, BlockKind.CutSandstone),
+            new Item(ItemKind.FirCone, "Fir cone", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Cactus, "Cactus", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.FrostMint, "Frost mint", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.Saltwort, "Saltwort", ItemGroup.Material, 3, Many),
             new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
             new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some),
             // Not here yet: 102 to 109.
