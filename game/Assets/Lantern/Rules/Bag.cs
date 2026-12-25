@@ -166,6 +166,9 @@ namespace Lantern.Rules
             return stack;
         }
 
+        /// <summary>Whether at least one of these would fit in.</summary>
+        public bool HasRoomFor(Stack stack) => FreePlace(1, Places) >= 0 || Copy().Add(stack) != stack;
+
         private void WearIfBetter(ref Stack stack)
         {
             Item item = stack.IsNothing ? null : Item.Of(stack.Kind);

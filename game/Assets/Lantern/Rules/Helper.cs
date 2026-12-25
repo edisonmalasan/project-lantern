@@ -24,6 +24,9 @@ namespace Lantern.Rules
         public readonly double LeftAlone;
         /// <summary>It trots to this far behind you, and stands while it is this near.</summary>
         public readonly float TrotsBehind, StandsWithin;
+        /// <summary>So many bodies come at one call, for one helper key, and each trots this much further behind than the last.</summary>
+        public readonly int Many;
+        public readonly float Apart;
         /// <summary>How far from you it can be sent, how near to that Spot it fights, and for how long.</summary>
         public readonly float OrderFar, Guards;
         public readonly double OrderLasts;
@@ -40,10 +43,14 @@ namespace Lantern.Rules
         public readonly double KickTime;
         public readonly int KickDamage;
 
+        /// <summary>It fetches what lies about and carries things to friends, and bites something off (Mice).</summary>
+        public readonly bool Fetches;
+
         public HelperKind(ItemKind weapon, float width, float height, float speed, float jumpHeight, float sight,
             float leash, double stuckAfter, double leftAlone, float trotsBehind, float standsWithin, float orderFar,
             float guards, double orderLasts, double start, double hit, double rest, int damage, float reach,
-            int hitsToBoil = 0, double whistle = 0, float kickSpeed = 0, double kickTime = 0, int kickDamage = 0)
+            int hitsToBoil = 0, double whistle = 0, float kickSpeed = 0, double kickTime = 0, int kickDamage = 0,
+            int many = 1, float apart = 0, bool fetches = false)
         {
             Weapon = weapon;
             Width = width;
@@ -69,6 +76,9 @@ namespace Lantern.Rules
             KickSpeed = kickSpeed;
             KickTime = kickTime;
             KickDamage = kickDamage;
+            Many = many;
+            Apart = apart;
+            Fetches = fetches;
         }
 
         /// <summary>docs/sandbox/first-weapons.md, section 11.</summary>
@@ -79,8 +89,21 @@ namespace Lantern.Rules
             start: 0.30, hit: 0.10, rest: 0.60, damage: 9, reach: 0.8f,
             hitsToBoil: 5, whistle: 8, kickSpeed: 18f, kickTime: 0.8, kickDamage: 27);
 
+        /// <summary>docs/sandbox/weapons-by-step.md, "Button Mice, exactly". What is not said there is the Kettle's.</summary>
+        public static readonly HelperKind ButtonMice = new HelperKind(ItemKind.ButtonMice,
+            width: 0.5f, height: 0.5f, speed: 8f, jumpHeight: 3f,
+            sight: 10f, leash: 15f, stuckAfter: 1, leftAlone: 3, trotsBehind: 1f, standsWithin: 2.5f,
+            orderFar: 10f, guards: 4f, orderLasts: 10,
+            start: 0.20, hit: 0.10, rest: 0.70, damage: 4, reach: 0.5f,
+            many: 3, apart: 0.6f, fetches: true);
+
         /// <summary>The Helper that walks which this weapon calls, or null if it calls none.</summary>
-        public static HelperKind Find(ItemKind weapon) => weapon == ItemKind.WalkingKettle ? WalkingKettle : null;
+        public static HelperKind Find(ItemKind weapon) => weapon switch
+        {
+            ItemKind.WalkingKettle => WalkingKettle,
+            ItemKind.ButtonMice => ButtonMice,
+            _ => null
+        };
     }
 
     /// <summary>What a Helper is doing, as it is shown. The numbers are sent: never change one.</summary>
@@ -115,9 +138,13 @@ namespace Lantern.Rules
         public readonly byte Steams;
         /// <summary>Where it was sent, if it was.</summary>
         public readonly Spot? SentTo;
+        /// <summary>Which of its player's it is, from 0. Only the Button Mice are more than one.</summary>
+        public readonly byte Number;
+        /// <summary>What it has in its mouth; None if nothing.</summary>
+        public readonly ItemKind Carries;
 
         public HelperState(int owner, ItemKind weapon, float x, float y, bool facesLeft, HelperMood mood, double since,
-            byte steams, Spot? sentTo)
+            byte steams, Spot? sentTo, byte number = 0, ItemKind carries = ItemKind.None)
         {
             Owner = owner;
             Weapon = weapon;
@@ -128,14 +155,17 @@ namespace Lantern.Rules
             Since = since;
             Steams = steams;
             SentTo = sentTo;
+            Number = number;
+            Carries = carries;
         }
 
         public static HelperState Of(Helper helper) => new HelperState(helper.Owner, helper.Kind.Weapon, helper.X, helper.Y,
-            helper.FacesLeft, helper.Mood, helper.Since, helper.Steams, helper.SentTo);
+            helper.FacesLeft, helper.Mood, helper.Since, helper.Steams, helper.SentTo, (byte)helper.Number, helper.Carries);
 
         /// <summary>Whether nothing but its place and the way it faces is different.</summary>
         public bool DiffersOnlyInPlace(HelperState other) => Owner == other.Owner && Weapon == other.Weapon && Mood == other.Mood
-            && Since == other.Since && Steams == other.Steams && SentTo.Equals(other.SentTo);
+            && Since == other.Since && Steams == other.Steams && SentTo.Equals(other.SentTo) && Number == other.Number
+            && Carries == other.Carries;
     }
 
     /// <summary>The player a Helper belongs to, as the Host sees them now.</summary>
@@ -154,6 +184,26 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>Somewhere a Helper is to go besides its fights: to a thing, or with one.</summary>
+    public readonly struct HelperErrand
+    {
+        /// <summary>How near it must come to what it goes to.</summary>
+        public const float Near = 1;
+
+        public readonly Body To;
+        /// <summary>Before any Mob and any order. Else only when there is neither.</summary>
+        public readonly bool First;
+        /// <summary>Whom it goes to, if that is a friend: stuck on the way it steams to them, and it may leave its player behind.</summary>
+        public readonly HelperOwner? Friend;
+
+        public HelperErrand(Body to, bool first, HelperOwner? friend = null)
+        {
+            To = to;
+            First = first;
+            Friend = friend;
+        }
+    }
+
     /// <summary>What happened in one step of a Helper.</summary>
     public readonly struct HelperStep
     {
@@ -161,11 +211,15 @@ namespace Lantern.Rules
         public readonly bool Steamed;
         /// <summary>The Mobs it hit, and with how much, before an open target takes more.</summary>
         public readonly IReadOnlyList<(int Mob, int Damage)> Hits;
+        /// <summary>It is where its errand led, or it got stuck on that way.</summary>
+        public readonly bool Arrived, StuckOnErrand;
 
-        public HelperStep(bool steamed, IReadOnlyList<(int Mob, int Damage)> hits)
+        public HelperStep(bool steamed, IReadOnlyList<(int Mob, int Damage)> hits, bool arrived = false, bool stuckOnErrand = false)
         {
             Steamed = steamed;
             Hits = hits;
+            Arrived = arrived;
+            StuckOnErrand = stuckOnErrand;
         }
     }
 
@@ -204,16 +258,23 @@ namespace Lantern.Rules
         private float flightX, flightY;
         private readonly HashSet<int> flownThrough = new HashSet<int>();
 
-        private bool sits;
+        private bool sits, arrived, stuckOnErrand;
 
-        internal Helper(int owner, HelperKind kind)
+        internal Helper(int owner, HelperKind kind, int number = 0)
         {
             Owner = owner;
             Kind = kind;
+            Number = number;
         }
 
         public int Owner { get; }
         public HelperKind Kind { get; }
+        /// <summary>Which of its player's it is, from 0.</summary>
+        public int Number { get; }
+        /// <summary>The Mob it goes for or attacks, if any.</summary>
+        public int? Target { get; private set; }
+        /// <summary>What it has in its mouth, for the picture. The thing itself is in LooseItems.</summary>
+        public ItemKind Carries { get; internal set; }
         /// <summary>The middle of its body.</summary>
         public float X { get; private set; }
         public float Y { get; private set; }
@@ -280,10 +341,13 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Goes on by dt seconds, to the time now. mobs: all near by, where the Host has them, each with its number: the
-        /// same for a boss and its Boss Part.
+        /// same for a boss and its Boss Part. others: those of the same player, each of which it leaves its own Mob, if
+        /// there are enough.
         /// </summary>
-        public HelperStep Step(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt)
+        public HelperStep Step(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
+            HelperErrand? errand = null, IReadOnlyList<Helper> others = null)
         {
+            arrived = stuckOnErrand = false;
             var hits = new List<(int, int)>();
             bool steamed = false;
             if (owner.Fallen && !sits)
@@ -314,25 +378,26 @@ namespace Lantern.Rules
                 Fly(world, mobs, now, dt, hits);
             else if (owner.Fallen)
             {
+                Target = null;
                 // It waits where it is, for as long as it takes.
                 buttsFrom = null;
                 trots = false;
                 Walk(world, X, dt);
                 GotOn(now);
             }
-            else if (Away(owner.Body) > Kind.Leash)
+            else if (Away(owner.Body) > Kind.Leash && errand?.Friend == null)
             {
                 Steam(world, owner, now);
                 steamed = true;
             }
             else
-                steamed |= Act(world, owner, mobs, now, dt, hits);
-            return new HelperStep(steamed, hits);
+                steamed |= Act(world, owner, mobs, now, dt, hits, errand, others);
+            return new HelperStep(steamed, hits, arrived, stuckOnErrand);
         }
 
         // Fights, goes where it was sent, or trots along. True if it turned to steam.
         private bool Act(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
-            List<(int, int)> hits)
+            List<(int, int)> hits, HelperErrand? errand, IReadOnlyList<Helper> others)
         {
             if (marked is int gone && !(Find(mobs, gone) is Body still && Away(owner.Body, still.X, still.Y) <= Kind.Leash))
                 marked = null;
@@ -352,7 +417,12 @@ namespace Lantern.Rules
                 buttsFrom = null;
             }
 
-            (int Mob, Body Body)? target = whistlesUntil == null ? Choose(world, owner.Body, mobs, now) : null;
+            (int Mob, Body Body)? target = whistlesUntil == null && errand?.First != true
+                ? Choose(world, owner.Body, mobs, now, others)
+                : null;
+            Target = target?.Mob;
+            // What is in its mouth goes before all else, and what lies about after it.
+            bool isOnErrand = errand?.First == true || errand != null && target == null && order == null;
             float goal = X;
             bool wants = false;
             if (target is { } one)
@@ -370,6 +440,19 @@ namespace Lantern.Rules
                 goal = one.Body.X;
                 wants = true;
             }
+            else if (isOnErrand)
+            {
+                Body to = errand.Value.To;
+                if (WeaponHost.Gap(to, X, Y) <= HelperErrand.Near && CellCast.First(world, X, Y, to.X, to.Y, 0f, false) == null)
+                {
+                    arrived = true;
+                    Walk(world, X, dt);
+                    GotOn(now);
+                    return false;
+                }
+                goal = to.X;
+                wants = true;
+            }
             else if (order is { } sent)
             {
                 goal = sent.X;
@@ -377,7 +460,7 @@ namespace Lantern.Rules
             }
             else
             {
-                goal = owner.Body.X + (owner.FacesLeft ? 1 : -1) * Kind.TrotsBehind;
+                goal = owner.Body.X + (owner.FacesLeft ? 1 : -1) * (Kind.TrotsBehind + Number * Kind.Apart);
                 float away = Away(owner.Body);
                 if (away > Kind.StandsWithin)
                     trots = true;
@@ -393,7 +476,8 @@ namespace Lantern.Rules
             {
                 if (target is { } behind)
                     leftAlone[behind.Mob] = now + Kind.LeftAlone;
-                Steam(world, owner, now);
+                stuckOnErrand = isOnErrand;
+                Steam(world, isOnErrand && errand.Value.Friend is HelperOwner friend ? friend : owner, now);
                 return true;
             }
             return false;
@@ -406,8 +490,10 @@ namespace Lantern.Rules
             since = now;
         }
 
-        // Where it was sent, the Mob nearest to that Spot; else the marked one, or the nearest to you that you can see.
-        private (int Mob, Body Body)? Choose(World world, Body owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now)
+        // Where it was sent, the Mob nearest to that Spot; else the marked one, or the nearest to you that you can see. One
+        // that no other of the same player has comes before all that are taken; the marked one is for all of them.
+        private (int Mob, Body Body)? Choose(World world, Body owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now,
+            IReadOnlyList<Helper> others)
         {
             bool Leaves(int mob) => leftAlone.TryGetValue(mob, out double until) && now < until - Same;
 
@@ -415,16 +501,19 @@ namespace Lantern.Rules
                 return (wished, Find(mobs, wished).Value);
             (int Mob, Body Body)? nearest = null;
             float best = float.MaxValue;
+            bool nearestIsTaken = true;
             foreach ((int Mob, Body Body) mob in mobs)
             {
+                bool isTaken = others != null && others.Any(one => one != this && one.Target == mob.Mob);
                 float away = order is { } sent
                     ? Away(mob.Body, sent.X, sent.Y)
                     : Away(owner, mob.Body.X, mob.Body.Y);
-                if (away < best && away <= (order != null ? Kind.Guards : Kind.Sight) && !Leaves(mob.Mob)
+                if ((away < best && isTaken == nearestIsTaken || nearestIsTaken && !isTaken) && away <= (order != null ? Kind.Guards : Kind.Sight) && !Leaves(mob.Mob)
                     && (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false) == null))
                 {
                     best = away;
                     nearest = mob;
+                    nearestIsTaken = isTaken;
                 }
             }
             return nearest;
@@ -594,6 +683,7 @@ namespace Lantern.Rules
             grounded = trots = false;
             placed = true;
             Steams++;
+            Target = null;
             order = null;
             buttsFrom = null;
             fliesUntil = null;
@@ -602,8 +692,8 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// The Helpers that walk, one for a player at the most while a player has one helper key: the Host's list. They are
-    /// in no file.
+    /// The Helpers that walk, of one kind for a player at the most while a player has one helper key: the Host's list. They
+    /// are in no file.
     /// </summary>
     public sealed class Helpers
     {
@@ -616,20 +706,24 @@ namespace Lantern.Rules
         public BellsOut Bells { get; } = new BellsOut();
 
         /// <summary>Everybody who has a Helper of either kind out.</summary>
-        public IEnumerable<int> Owners => all.Select(one => one.Owner).Concat(Bells.All.Select(one => one.Owner));
+        public IEnumerable<int> Owners => all.Select(one => one.Owner).Distinct().Concat(Bells.All.Select(one => one.Owner));
 
+        /// <summary>This player's; the first, if they have several.</summary>
         public Helper Of(int owner) => all.Find(one => one.Owner == owner);
 
-        /// <summary>This player's Helper of this kind; one that was not out comes out at its next step.</summary>
+        /// <summary>All of this player's.</summary>
+        public IReadOnlyList<Helper> AllOf(int owner) => all.FindAll(one => one.Owner == owner);
+
+        /// <summary>This player's Helper of this kind, the first of several; what was not out comes out at its next step.</summary>
         public Helper Call(int owner, HelperKind kind)
         {
             Helper helper = Of(owner);
             if (helper?.Kind == kind)
                 return helper;
             Remove(owner);
-            helper = new Helper(owner, kind);
-            all.Add(helper);
-            return helper;
+            for (int number = 0; number < kind.Many; number++)
+                all.Add(new Helper(owner, kind, number));
+            return Of(owner);
         }
 
         /// <summary>This player's Sleepy Bells. If they were not out, they take the place of what was.</summary>
@@ -642,7 +736,8 @@ namespace Lantern.Rules
         /// <summary>This player hit this Mob with a baton.</summary>
         public void Mark(int owner, int mob)
         {
-            Of(owner)?.Mark(mob);
+            foreach (Helper helper in AllOf(owner))
+                helper.Mark(mob);
             Bells.Of(owner)?.Mark(mob);
         }
 

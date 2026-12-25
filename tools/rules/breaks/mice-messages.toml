@@ -1,0 +1,348 @@
+# The Button Mice between the PCs (2P): biting off, fetching, bringing, and that nothing is lost.
+
+[[break]]
+name = "the order is for all"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'foreach (Helper one in Helpers.AllOf(player))'
+new = 'foreach (Helper one in new[] { helper })'
+
+[[break]]
+name = "the number is sent"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'writer.Write(helper.Number);'
+new = 'writer.Write((byte)0);'
+
+[[break]]
+name = "no such number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, kind.Many - 1)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "a Kettle carries nothing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(!kind.Fetches || Item.Of(carries) == null)'
+new = 'Item.Of(carries) == null'
+
+[[break]]
+name = "nothing unknown is carried"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(!kind.Fetches || Item.Of(carries) == null)'
+new = '!kind.Fetches'
+
+[[break]]
+name = "what it carries is news of its own"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+
+            && Carries == other.Carries;'''
+new = ';'
+
+[[break]]
+name = "none is there twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = '.Distinct().Count() < read.Length'
+new = '.Distinct().Count() < 0'
+
+[[break]]
+name = "the first of them stands for all"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'all.Where(one => one.Number == 0)'
+new = 'all'
+
+[[break]]
+name = "the friend is sent"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+writer.Write(friend.HasValue);
+                if (friend is int whom)'''
+new = '''
+writer.Write(false);
+                if (false && friend is int whom)'''
+
+[[break]]
+name = "only mice unscrew"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'if (bites && target.On == HitOn.Mob)'
+new = 'if (target.On == HitOn.Mob)'
+
+[[break]]
+name = "what is unscrewed is there"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = '                loose.AddFor(owner, unscrewed, under);'
+new = '                { }'
+
+[[break]]
+name = "it is for them alone"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'loose.AddFor(owner, unscrewed, under)'
+new = 'loose.Add(unscrewed, under)'
+
+[[break]]
+name = "it lies under the Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'loose.AddFor(owner, unscrewed, under)'
+new = 'loose.AddFor(owner, unscrewed, default)'
+
+[[break]]
+name = "what became of an errand"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = '''
+                Follows(helper, guest, step);
+'''
+new = ''
+
+[[break]]
+name = "no Kettle fetches or steps with others"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null'
+new = 'null'
+
+[[break]]
+name = "nothing unscrewed where only coins are left"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = ' && !LeavesCoinsOnly(it, byHelper: true)'
+new = ''
+
+[[break]]
+name = "fallen, it lies there"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = ' && owner.Stands && !loose[one'
+new = ' && !loose[one'
+
+[[break]]
+name = "the mice gone, it lies there"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'bool isOut = Weapons.Helpers.All.Contains(one.Key);'
+new = 'bool isOut = true;'
+
+[[break]]
+name = "put down for their player"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'LayDown(one.Key, SpotOf(one.Key), one.Key.Owner);'
+new = 'LayDown(one.Key, SpotOf(one.Key), null);'
+
+[[break]]
+name = "it no longer carries"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''
+            loads.Remove(mouse);
+            mouse.Carries = ItemKind.None;
+        }
+
+        // Somebody'''
+new = '''
+            loads.Remove(mouse);
+        }
+
+        // Somebody'''
+
+[[break]]
+name = "left, what was theirs is for all"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''
+            loose.Forget(player);
+'''
+new = ''
+
+[[break]]
+name = "who leaves lets go of it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            ForgetLoads(player);
+'''
+new = ''
+
+[[break]]
+name = "a fallen friend gets nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'out Guest friend) && friend.Stands &&'
+new = 'out Guest friend) &&'
+
+[[break]]
+name = "a friend too far gets nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''
+
+                        && Mice.IsNear(seen, there, Mice.LostFar))'''
+new = ')'
+
+[[break]]
+name = "back once, not to and fro"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''
+                    load.To = null;
+                }'''
+new = '                }'
+
+[[break]]
+name = "a Mob comes before a new thing"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'mouse.Target != null || mouse.SentTo != null ||'
+new = 'mouse.SentTo != null ||'
+
+[[break]]
+name = "an order comes before a new thing"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'mouse.Target != null || mouse.SentTo != null ||'
+new = 'mouse.Target != null ||'
+
+[[break]]
+name = "so near to their player"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'Mice.IsNear(seen, Middle(loose.At(id)), Mice.FetchFar) &&'
+new = 'true &&'
+
+[[break]]
+name = "only what they may take"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'loose.MayPickUp(id, mouse.Owner, clock)'
+new = 'true'
+
+[[break]]
+name = "not what their player threw"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = ' && !loose.IsThrownBy(id, mouse.Owner)'
+new = ''
+
+[[break]]
+name = "left alone for a while"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = ' && !notFetched.ContainsKey((mouse.Owner, id))'
+new = ''
+
+[[break]]
+name = "only what has room"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = ' && owner.Who.Bag.HasRoomFor(loose[id])'
+new = ''
+
+[[break]]
+name = "no two run to the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'May(id) && !fetches.Any(one => one.Key != mouse && one.Key.Owner == mouse.Owner && one.Value == id)'
+new = 'May(id)'
+
+[[break]]
+name = "the thing moves with it"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '                    loose.MoveTo(load.Id, SpotOf(mouse));'
+new = '                    { }'
+
+[[break]]
+name = "no longer left alone after ten seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'notFetched.Where(one => clock >= one.Value)'
+new = 'notFetched.Where(one => false)'
+
+[[break]]
+name = "stuck, it is left alone for ten"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'clock + Mice.LeftAlone'
+new = 'clock + 2'
+
+[[break]]
+name = "it carries what it took"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''
+            loose.Carry(id);
+'''
+new = ''
+
+[[break]]
+name = "everybody sees what it carries"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''
+            mouse.Carries = loose[id].Kind;
+'''
+new = ''
+
+[[break]]
+name = "a full friend, and back"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''
+            else if (load.To != null)
+                load.To = null;
+            else
+'''
+new = '''
+            else
+'''
+
+[[break]]
+name = "their own bag is full, at their feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'LayDown(mouse, FeetOf(owner), mouse.Owner)'
+new = 'LayDown(mouse, SpotOf(mouse), mouse.Owner)'
+
+[[break]]
+name = "their own bag is full, for them alone"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'LayDown(mouse, FeetOf(owner), mouse.Owner)'
+new = 'LayDown(mouse, FeetOf(owner), null)'
+
+[[break]]
+name = "it goes into the right bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'Guest whom = load.To is int to ? guests[to] : owner;'
+new = 'Guest whom = owner;'
+
+[[break]]
+name = "nobody sends to themselves"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'if (friend == asked.Player || !asked.Guest.Stands'
+new = 'if (!asked.Guest.Stands'
+
+[[break]]
+name = "nobody sends to who has fallen"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'out Guest whom) || !whom.Stands'
+new = 'out Guest whom)'
+
+[[break]]
+name = "nobody sends too far"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = ' || !Mice.IsNear(asked.There, there, Mice.SendFar + SendSlack))'
+new = ')'
+
+[[break]]
+name = "only mice are sent"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'mouse.Kind.Fetches && mouse.IsOut && !loads'
+new = 'mouse.IsOut && !loads'
+
+[[break]]
+name = "one with a full mouth is not sent"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = ' && !loads.ContainsKey(mouse))'
+new = ')'
+
+[[break]]
+name = "a mouse takes what is thrown at a friend"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Helper mouse = id != 0 && friend is int to ? MouseTo(asked, to) : null;'
+new = 'Helper mouse = null;'
+
+[[break]]
+name = "what a mouse has does not fly"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (id != 0 && mouse == null)'
+new = 'if (id != 0)'
+
+[[break]]
+name = "what comes with a Chunk is only what is theirs"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'loose.IdsIn(chunk).Where(id => loose.IsThereFor(id, player))'
+new = 'loose.IdsIn(chunk)'
+
+[[break]]
+name = "who joins sees only what is theirs"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (loose.IsThereFor(id, player) && guest.Loose.Add(id))'
+new = 'if (guest.Loose.Add(id))'
+
+[[break]]
+name = "only they hear of what is theirs"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (loose.IsThereFor(id, player) && (guest'
+new = 'if (!loose[id].IsNothing && (guest'
