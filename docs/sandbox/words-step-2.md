@@ -393,7 +393,7 @@ A tree, a heap and an old bed stand there with their name from [Things in the Wo
 
 ### "What now?"
 
-The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); here they get their keys. The first is the hint, `.plain` comes when you ask again.
+The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); here they get their keys. The first is the hint, `.plain` comes when you ask again. They keep the rule of the tips, at most 12 words, so four of them are longer than 60 characters, the longest 69: **Crumb's balloon needs two lines.**
 
 | Key | Text | Until |
 |---|---|---|
