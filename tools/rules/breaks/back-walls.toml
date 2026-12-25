@@ -1,0 +1,177 @@
+# Back walls (#89), slice 1: the kinds, the hammer, daylight and Mobs. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a glass back wall is dark"
+file = "game/Assets/Lantern/Rules/WallType.cs"
+old = 'ItemKind.GlassWall, ItemKind.Glass, letsDaylightThrough: true)'
+new = 'ItemKind.GlassWall, ItemKind.Glass)'
+
+[[break]]
+name = "a stone back wall is a window"
+file = "game/Assets/Lantern/Rules/WallType.cs"
+old = 'ItemKind.StoneWall, ItemKind.Stone)'
+new = 'ItemKind.StoneWall, ItemKind.Stone, letsDaylightThrough: true)'
+
+[[break]]
+name = "a natural wall gives something"
+file = "game/Assets/Lantern/Rules/WallType.cs"
+old = 'new WallType(WallKind.Sandstone)'
+new = 'new WallType(WallKind.Sandstone, ItemKind.StoneWall)'
+
+[[break]]
+name = "brick walls are made from stone"
+file = "game/Assets/Lantern/Rules/WallType.cs"
+old = 'ItemKind.BrickWall, ItemKind.Brick)'
+new = 'ItemKind.BrickWall, ItemKind.Stone)'
+
+[[break]]
+name = "one Block makes three"
+file = "game/Assets/Lantern/Rules/WallType.cs"
+old = 'FromOneBlock = 4'
+new = 'FromOneBlock = 3'
+
+[[break]]
+name = "no wall is known"
+file = "game/Assets/Lantern/Rules/WallType.cs"
+old = '(int)kind < all.Length'
+new = '(int)kind <= all.Length'
+
+[[break]]
+name = "a kind too many comes over the connection"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = 'NewestWall = WallKind.BuiltGlass'
+new = 'NewestWall = WallKind.BuiltGlass + 1'
+
+[[break]]
+name = "the glass wall is not known"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = 'NewestWall = WallKind.BuiltGlass'
+new = 'NewestWall = WallKind.BuiltBrick'
+
+[[break]]
+name = "the item puts up another wall"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'Many, wall: WallKind.BuiltBrick'
+new = 'Many, wall: WallKind.BuiltStone'
+
+[[break]]
+name = "the first hammer is as good as the second"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'tool: Tool.Hammer, power: 1)'
+new = 'tool: Tool.Hammer, power: 2)'
+
+[[break]]
+name = "a new character has no hammer"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''
+            PutOn(ItemKind.Hammer);
+'''
+new = ''
+
+[[break]]
+name = "nobody gets the hammer late"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'kinds < WithHammers'
+new = 'false'
+
+[[break]]
+name = "at every opening"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'kinds < WithHammers'
+new = 'true'
+
+[[break]]
+name = "characters of the last game get none"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'WithHammers = 5'
+new = 'WithHammers = 4'
+
+[[break]]
+name = "what they wear does not count"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'bag.Gear.Select(one => one.Value)'
+new = 'new Thing[0]'
+
+[[break]]
+name = "what lies in the bag does not count"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Enumerable.Range(1, Bag.Places - 1)'
+new = 'Enumerable.Range(1, 0)'
+
+[[break]]
+name = "the last place does not count"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Enumerable.Range(1, Bag.Places - 1)'
+new = 'Enumerable.Range(1, Bag.Places - 2)'
+
+[[break]]
+name = "what is owed does not count"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'character.Owed.Things.Select(stack => stack.Thing)'
+new = 'new Thing[0]'
+
+[[break]]
+name = "the axe brings no hammer of its own"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'theirs.Contains(ItemKind.SnipperAxe) && !theirs'
+new = 'false && !theirs'
+
+[[break]]
+name = "a second Snipper hammer"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = ' && !theirs.Contains(ItemKind.SnipperHammer)'
+new = ''
+
+[[break]]
+name = "a second hammer"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'theirs.All(kind => Item.Of(kind).Tool != Tool.Hammer)'
+new = 'true'
+
+[[break]]
+name = "Mobs before a built wall"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'return !IsBeforeABuiltWall(world, mob);'
+new = 'return true;'
+
+[[break]]
+name = "natural walls keep Mobs off"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'WallType.Of(world[new Spot(x, y)].Wall).IsBuilt'
+new = 'world[new Spot(x, y)].Wall != WallKind.None'
+
+[[break]]
+name = "only its lowest row counts"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'y <= Cell(mob.Y + mob.Height / 2 - Body.Touch)'
+new = 'y <= Cell(mob.Y - mob.Height / 2 + Body.Touch)'
+
+[[break]]
+name = "only its left column counts"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'x <= Cell(mob.X + mob.Width / 2 - Body.Touch)'
+new = 'x <= Cell(mob.X - mob.Width / 2 + Body.Touch)'
+
+[[break]]
+name = "its foot touches the wall below"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'mob.Y - mob.Height / 2 + Body.Touch); y'
+new = 'mob.Y - mob.Height / 2); y'
+
+[[break]]
+name = "its head touches the wall above"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'mob.Y + mob.Height / 2 - Body.Touch)'
+new = 'mob.Y + mob.Height / 2)'
+
+[[break]]
+name = "its side touches the wall on the left"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'mob.X - mob.Width / 2 + Body.Touch); x'
+new = 'mob.X - mob.Width / 2); x'
+
+[[break]]
+name = "its side touches the wall on the right"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'mob.X + mob.Width / 2 - Body.Touch)'
+new = 'mob.X + mob.Width / 2)'

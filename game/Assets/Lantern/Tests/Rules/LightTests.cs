@@ -332,6 +332,32 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(60, light[new Spot(20, 25)]);
         }
 
+        // A room closed all round, whose back is of one kind: daylight comes in through it or not at all.
+        [TestCase(WallKind.None, 60)]
+        [TestCase(WallKind.Stone, 0)]
+        [TestCase(WallKind.FrozenSoil, 0)]
+        [TestCase(WallKind.Sandstone, 0)]
+        [TestCase(WallKind.BuiltStone, 0)]
+        [TestCase(WallKind.BuiltTimber, 0)]
+        [TestCase(WallKind.BuiltBrick, 0)]
+        [TestCase(WallKind.BuiltGlass, 60)]
+        public void DaylightComesInThroughAGlassBackWallAndThroughNoOther(WallKind wall, int above)
+        {
+            var world = new World(80, 60);
+            for (int y = 0; y < 60; y++)
+                for (int x = 0; x < 80; x++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            // The lowest row of open sky, and far away from it the row below.
+            Spot lowest = new Spot(20, 25), below = new Spot(60, 24);
+            foreach (Spot spot in new[] { lowest, below })
+                world[spot] = default(Block).Walled(wall);
+
+            var light = new Light(world, skyFrom: 25);
+            light.Update(new Spot(0, 0), 80, 60, new LightSource[0], Light.DaylightInTheBright);
+
+            Assert.AreEqual((above, 0), (light[lowest], light[below]));
+        }
+
         [Test]
         public void ABlockThatIsSwitchedOffUnderTheOpenSkyHasDaylightInIt()
         {

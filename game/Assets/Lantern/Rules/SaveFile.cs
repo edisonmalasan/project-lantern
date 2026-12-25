@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 
 namespace Lantern.Rules
@@ -34,6 +35,9 @@ namespace Lantern.Rules
         private const byte Version = 8;
         private const int HeadBytes = 40, CheckBytes = 4;
 
+        // The first number of Saves.KnownKinds with a hammer in it.
+        private const ushort WithHammers = 5;
+
         /// <summary>
         /// The first save is 1. Nobody saves this often, and it leaves room above: a number that ran over would lose
         /// to every older copy.
@@ -55,6 +59,7 @@ namespace Lantern.Rules
 
         private readonly SavedKind kind;
         private readonly byte version;
+        private readonly ushort kinds;
 
         /// <summary>Two files with the same key are the same.</summary>
         public (Guid, long, uint, int) Key => (Id, Number, BitConverter.ToUInt32(Bytes, Bytes.Length - CheckBytes), Bytes.Length);
@@ -76,7 +81,7 @@ namespace Lantern.Rules
             if (reader.ReadUInt32() != Mark || reader.ReadByte() != (byte)kind)
                 return;
             version = reader.ReadByte();
-            ushort kinds = reader.ReadUInt16();
+            kinds = reader.ReadUInt16();
             Id = new Guid(reader.ReadBytes(16));
             Number = reader.ReadInt64();
             long time = reader.ReadInt64();
@@ -236,6 +241,23 @@ namespace Lantern.Rules
             }
         }
 
+        /// <summary>
+        /// Everybody has a hammer, and whoever made the Snipper axe has its hammer too (decision 45). They are given once, to
+        /// characters from before there were hammers: at every opening, whoever puts theirs into a chest would get another.
+        /// It is put on and lies in no place, so that a full bag opens as well.
+        /// </summary>
+        private static void GiveHammer(SavedCharacter character)
+        {
+            Bag bag = character.Bag;
+            ItemKind[] theirs = bag.Gear.Select(one => one.Value)
+                .Concat(Enumerable.Range(1, Bag.Places - 1).Where(place => !bag[place].IsNothing).Select(place => bag[place].Thing))
+                .Concat(character.Owed.Things.Select(stack => stack.Thing)).Select(thing => thing.Kind).ToArray();
+            if (theirs.Contains(ItemKind.SnipperAxe) && !theirs.Contains(ItemKind.SnipperHammer))
+                bag.PutOn(ItemKind.SnipperHammer);
+            else if (theirs.All(kind => Item.Of(kind).Tool != Tool.Hammer))
+                bag.PutOn(ItemKind.Hammer);
+        }
+
         private Saved ReadRest(BinaryReader reader)
         {
             string name = reader.ReadString();
@@ -253,6 +275,8 @@ namespace Lantern.Rules
                     character.Owed.Unpack(ReadPart(reader));
                     character.Coins = reader.ReadInt32();
                 }
+                if (kinds < WithHammers)
+                    GiveHammer(character);
                 return character;
             }
 

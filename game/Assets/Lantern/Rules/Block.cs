@@ -52,7 +52,13 @@ namespace Lantern.Rules
         None = 0,
         Stone = 1,
         FrozenSoil = 2,
-        Sandstone = 3
+        Sandstone = 3,
+        // What players put up. What is true for each is in the table in WallType.
+        BuiltStone = 4,
+        BuiltTimber = 5,
+        BuiltBrick = 6,
+        /// <summary>A window: daylight comes in as if it were not there.</summary>
+        BuiltGlass = 7
     }
 
     /// <summary>Which part of its Spot a Block fills. The numbers are saved, as above.</summary>
@@ -85,7 +91,7 @@ namespace Lantern.Rules
     /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
     public readonly struct Block : IEquatable<Block>
     {
-        internal const WallKind NewestWall = WallKind.Sandstone;
+        internal const WallKind NewestWall = WallKind.BuiltGlass;
         internal const BlockShape NewestShape = BlockShape.Platform;
         internal const Sickness NewestSickness = Sickness.Hurry;
 

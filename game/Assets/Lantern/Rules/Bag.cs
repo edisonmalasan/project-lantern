@@ -32,8 +32,7 @@ namespace Lantern.Rules
         public bool IsFavourite(int place) => favourites[place];
 
         /// <summary>
-        /// What a new character has: Stray Hand, two lamps, and the Scrap pick and axe on. The first hammer comes later
-        /// (decision 45).
+        /// What a new character has: Stray Hand, two lamps, and the Scrap pick, the axe and the hammer on.
         /// </summary>
         public static Bag ToStartWith()
         {
@@ -122,11 +121,12 @@ namespace Lantern.Rules
             PutOn(new WearPlace(Item.Of(thing.Kind).Worn), thing);
         }
 
-        /// <summary>What everybody had before tools were things, and what a new character has.</summary>
+        /// <summary>What a new character has, and whoever comes from the time before tools were things.</summary>
         internal void PutOnTheFirstTools()
         {
             PutOn(ItemKind.ScrapPick);
             PutOn(ItemKind.Axe);
+            PutOn(ItemKind.Hammer);
         }
 
         /// <summary>For Crafting, which tries everything with a copy first.</summary>

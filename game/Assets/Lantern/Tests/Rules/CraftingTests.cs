@@ -211,15 +211,49 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheSnipperRecipeGivesTheAxeAlone()
+        public void TheSnipperRecipeGivesTheAxeAndTheHammerAndTheOldOnesGoIntoTheBag()
         {
+            // What is spent leaves two free places, one for each old tool.
             Bag bag = FullBagWith((9, ItemKind.SnipperIron, 6), (10, Bar, 4));
+            bag.Add(Of(ItemKind.Axe, 1));
+            bag.Add(Of(ItemKind.Hammer, 1));
 
             Assert.IsTrue(Crafting.Make(Number(ItemKind.SnipperAxe), bag, NoChests, Forge).Yes);
 
-            Assert.AreEqual((ItemKind.SnipperAxe, 0, 0, 0), (bag.Worn(Tool.Axe).Kind, bag.CountOf(ItemKind.SnipperHammer),
-                bag.CountOf(Bar), bag.CountOf(ItemKind.SnipperIron)));
-            Assert.IsNull(bag.Worn(Tool.Hammer));
+            Assert.AreEqual((ItemKind.SnipperAxe, ItemKind.SnipperHammer), (bag.Worn(Tool.Axe).Kind, bag.Worn(Tool.Hammer).Kind));
+            Assert.AreEqual((1, 1, 0, 0), (bag.CountOf(ItemKind.Axe), bag.CountOf(ItemKind.Hammer), bag.CountOf(Bar), bag.CountOf(ItemKind.SnipperIron)));
+            Assert.AreEqual((0, 0), (bag.CountOf(ItemKind.SnipperAxe), bag.CountOf(ItemKind.SnipperHammer)));
+        }
+
+        [TestCase(7, 4)]
+        [TestCase(6, 5)]
+        [TestCase(7, 5)]
+        public void WithRoomForOnlyOneOfTheOldToolsNothingIsMadeAndNothingChanges(int iron, int bars)
+        {
+            Bag bag = FullBagWith((9, ItemKind.SnipperIron, iron), (10, Bar, bars));
+            bag.Add(Of(ItemKind.Axe, 1));
+            bag.Add(Of(ItemKind.Hammer, 1));
+            var before = (Holds(bag), bag.Version, bag.Worn(Tool.Axe), bag.Worn(Tool.Hammer));
+
+            CraftAnswer answer = Crafting.Make(Number(ItemKind.SnipperAxe), bag, NoChests, Forge);
+
+            Assert.IsFalse(answer.Yes);
+            Assert.IsTrue(answer.NoRoom);
+            Assert.AreEqual(before, (Holds(bag), bag.Version, bag.Worn(Tool.Axe), bag.Worn(Tool.Hammer)));
+        }
+
+        [TestCase(ItemKind.Stone, ItemKind.StoneWall)]
+        [TestCase(ItemKind.Timber, ItemKind.TimberWall)]
+        [TestCase(ItemKind.Brick, ItemKind.BrickWall)]
+        [TestCase(ItemKind.Glass, ItemKind.GlassWall)]
+        public void OneBlockMakesFourBackWallsByHand(ItemKind block, ItemKind wall)
+        {
+            var bag = new Bag();
+            bag.Put(3, Of(block, 2));
+
+            Assert.IsTrue(Crafting.Make(Number(wall), bag, NoChests, Nothing).Yes);
+
+            Assert.AreEqual((1, 4), (bag.CountOf(block), bag.CountOf(wall)));
         }
 
         [Test]

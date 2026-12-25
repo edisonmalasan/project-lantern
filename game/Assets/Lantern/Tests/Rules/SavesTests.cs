@@ -816,7 +816,7 @@ namespace Lantern.Tests.Rules
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky",
             // What came after the last game with players: the first Armour (#76), the things of the meadow Mobs (#70), what Great-Uncle Gulp gives (#74), the places
-            // of the Long Meadow (#72), Peg (#73) and the ground and plants of the side lands (#81), what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85), and the Reel with Old Hush's memory lamp (#86).
+            // of the Long Meadow (#72), Peg (#73) and the ground and plants of the side lands (#81), what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85), the Reel with Old Hush's memory lamp (#86), and the built back walls with the first hammer (#89).
             "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999"
                 + " ColdIronOre:3:999 FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
                 + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999 ThreadWax:2:999"
@@ -828,13 +828,13 @@ namespace Lantern.Tests.Rules
                 + " Jelly:1:999 FlowerSeed:1:999 Honey:1:999 BouncingBoots:1:99 Glowbud:1:999 MeadowSoil:1:999"
                 + " MossWool:1:999 RootHorn:1:999 HardHead:1:99 PatchCloth:1:999 TurnipLantern:1:999 TurnipGrin:1:99 Velvet:1:999 DirtyFingernails:1:99 Acorn:1:999"
                 + " SoftLanding:2:99 PondOnAStick:2:99 StayThere:2:99 TenDrops:2:99 LittleUncle:2:99 Boat:2:99 AppleTree:2:99 LamplighterCoat:2:99"
-                + " LamplighterBoots:2:99 RestPotion:1:99 SleepyBells:2:99 Reel:2:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999"
-                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99; "
+                + " LamplighterBoots:2:99 RestPotion:1:99 SleepyBells:2:99 Reel:2:99 Hammer:1:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999"
+                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99 StoneWall:1:999 TimberWall:1:999 BrickWall:1:999 GlassWall:1:999; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding"
                 + " Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil Snow"
                 + " FrozenSoil Ice Sand Sandstone PackedSand CutSandstone ClearIce; "
-                + "WallKind None Stone FrozenSoil Sandstone; "
+                + "WallKind None Stone FrozenSoil Sandstone BuiltStone BuiltTimber BuiltBrick BuiltGlass; "
                 + "BlockShape Full RisesRight RisesLeft CeilingRisesRight CeilingRisesLeft Half Platform; "
                 + "Sickness None Hush Crumble Hurry; "
                 + "marks 15; "
@@ -1160,6 +1160,106 @@ namespace Lantern.Tests.Rules
             character.Bag.Put(3, default);
             Assert.AreEqual(Entered.AsKept, world.Visits.Enter(character, Guid.NewGuid()));
             Assert.AreEqual(new Stack(ItemKind.Stone, 12), character.Bag[3]);
+        }
+
+        // Characters from before there were hammers (decision 45)
+
+        private static readonly ItemKind[] Hammers = { ItemKind.Hammer, ItemKind.SnipperHammer };
+
+        /// <summary>The character as a file of a game that knew so many kinds has them, opened by this one.</summary>
+        private static SavedCharacter OpenedFrom(ushort kinds, Bag bag, params Stack[] owed)
+        {
+            var disk = new PretendDisk();
+            var character = new SavedCharacter(Id, "Wren", bag);
+            foreach (Stack stack in owed)
+                character.Owed.Add(stack);
+            new Saves(disk).Save(character, Evening);
+            disk.Files[Main] = AsNumber(disk.Files[Main], 1, bytes => BitConverter.GetBytes(kinds).CopyTo(bytes, KnownAt));
+            Opened<SavedCharacter> opened = new Saves(disk).OpenCharacter(Id);
+            Assert.AreEqual(OpenedAs.Fine, opened.As);
+            return opened.It;
+        }
+
+        private static Bag FullBag(params ItemKind[] worn)
+        {
+            var bag = new Bag();
+            for (int place = 1; place < Bag.Places; place++)
+                bag.Put(place, new Stack(ItemKind.Stone, 999));
+            foreach (ItemKind kind in worn)
+                Assert.IsTrue(bag.Add(new Stack(kind, 1)).IsNothing, "Nothing is worn yet, so it goes on.");
+            return bag;
+        }
+
+        private static ItemKind[] HammersOf(SavedCharacter who) => Hammers.Where(kind =>
+            who.Bag.CountOf(kind) > 0 || who.Bag.Worn(Tool.Hammer)?.Kind == kind || who.Owed.Things.Any(stack => stack.Kind == kind)).ToArray();
+
+        [Test]
+        public void AnOlderCharacterGetsTheHammerAlsoWithAFullBag([Values((ushort)1, (ushort)4)] ushort kinds)
+        {
+            SavedCharacter who = OpenedFrom(kinds, FullBag(ItemKind.ScrapPick, ItemKind.Axe));
+
+            Assert.AreEqual((Thing)ItemKind.Hammer, who.Bag.Worn(Tool.Hammer));
+            CollectionAssert.AreEqual(new[] { ItemKind.Hammer }, HammersOf(who));
+            Assert.AreEqual(((Thing)ItemKind.ScrapPick, (Thing)ItemKind.Axe), (who.Bag.Worn(Tool.Pick), who.Bag.Worn(Tool.Axe)));
+            for (int place = 1; place < Bag.Places; place++)
+                Assert.AreEqual(new Stack(ItemKind.Stone, 999), who.Bag[place], place.ToString());
+            Assert.IsTrue(who.Owed.IsNothing);
+        }
+
+        [Test]
+        public void AnOlderCharacterWithTheSnipperAxeGetsItsHammerWhereverTheAxeIs(
+            [Values("worn", "in the bag", "owed")] string where, [Values] bool hasTheFirstHammer)
+        {
+            Bag bag = FullBag(where == "worn" ? ItemKind.SnipperAxe : ItemKind.Axe);
+            if (hasTheFirstHammer)
+                bag.Add(new Stack(ItemKind.Hammer, 1));
+            var axe = new Stack(ItemKind.SnipperAxe, 1);
+            if (where == "in the bag")
+                bag.Put(Bag.Places - 1, axe);
+
+            SavedCharacter who = OpenedFrom(4, bag, where == "owed" ? new[] { axe } : new Stack[0]);
+
+            Assert.AreEqual((Thing)ItemKind.SnipperHammer, who.Bag.Worn(Tool.Hammer));
+            CollectionAssert.AreEqual(new[] { ItemKind.SnipperHammer }, HammersOf(who), "In place of the first one.");
+            for (int place = 1; place < Bag.Places - 1; place++)
+                Assert.AreEqual(new Stack(ItemKind.Stone, 999), who.Bag[place], place.ToString());
+            Assert.AreEqual(where == "in the bag" ? axe : new Stack(ItemKind.Stone, 999), who.Bag[Bag.Places - 1]);
+        }
+
+        [Test]
+        public void WhoeverHasAHammerGetsNoSecondOne([Values] bool isSnipper, [Values("worn", "in the bag", "owed")] string where)
+        {
+            ItemKind has = isSnipper ? ItemKind.SnipperHammer : ItemKind.Hammer;
+            Bag bag = FullBag(isSnipper ? ItemKind.SnipperAxe : ItemKind.Axe);
+            var hammer = new Stack(has, 1);
+            if (where == "worn")
+                bag.Add(hammer);
+            else if (where == "in the bag")
+                bag.Put(20, hammer);
+
+            SavedCharacter who = OpenedFrom(4, bag, where == "owed" ? new[] { hammer } : new Stack[0]);
+
+            CollectionAssert.AreEqual(new[] { has }, HammersOf(who));
+            Assert.AreEqual((where == "worn" ? (Thing)has : null, where == "in the bag" ? 1 : 0), (who.Bag.Worn(Tool.Hammer), who.Bag.CountOf(has)));
+        }
+
+        [Test]
+        public void WhoeverPutsTheirHammerIntoAChestGetsNoSecondOne([Values] bool isSnipper)
+        {
+            var bag = new Bag();
+            bag.Add(new Stack(isSnipper ? ItemKind.SnipperAxe : ItemKind.Axe, 1));
+            SavedCharacter who = OpenedFrom(4, bag);
+            Thing hammer = who.Bag.Worn(Tool.Hammer);
+            Assert.AreEqual(isSnipper ? ItemKind.SnipperHammer : ItemKind.Hammer, hammer.Kind);
+
+            var chest = new Chest();
+            Assert.IsTrue(who.Bag.TakeOff(WearPlace.Of(Tool.Hammer), hammer));
+            Assert.AreEqual(1, chest.PutAllIn(who.Bag));
+            SavedCharacter again = OpenedFrom(Saves.KnownKinds, who.Bag);
+
+            Assert.AreEqual(1, chest.CountOf(hammer.Kind));
+            Assert.IsNull(again.Bag.Worn(Tool.Hammer));
+            CollectionAssert.IsEmpty(HammersOf(again));
         }
 
         // Host and Guest

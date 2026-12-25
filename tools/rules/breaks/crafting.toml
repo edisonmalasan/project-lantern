@@ -31,23 +31,23 @@ old = 'new Recipe(Forge, 2, 2,'
 new = 'new Recipe(Forge, 2, 3,'
 
 [[break]]
-name = "nothing gives the hammer yet"
+name = "the Snipper hammer comes with the axe"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = 'Make(Forge, 2, ItemKind.SnipperAxe, 1,'
-new = 'Make(Forge, 2, ItemKind.SnipperHammer, 1,'
+old = '(ItemKind.SnipperAxe, 1), (ItemKind.SnipperHammer, 1)'
+new = '(ItemKind.SnipperAxe, 1)'
 
 [[break]]
 name = "no recipe of the sheet is left out"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
 old = ''',
-            Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)));'''
+            Make(Hand, 1, ItemKind.GlassWall, WallType.FromOneBlock, (ItemKind.Glass, 1)));'''
 new = ');'
 
 [[break]]
 name = "no recipe that the sheet does not have"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = 'Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)));'
-new = 'Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)), Make(Bench, 2, ItemKind.DinnerBell, 2, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
+old = 'Make(Hand, 1, ItemKind.GlassWall, WallType.FromOneBlock, (ItemKind.Glass, 1)));'
+new = 'Make(Hand, 1, ItemKind.GlassWall, WallType.FromOneBlock, (ItemKind.Glass, 1)), Make(Bench, 2, ItemKind.DinnerBell, 2, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
 
 [[break]]
 name = "the numbers of the recipes stay"

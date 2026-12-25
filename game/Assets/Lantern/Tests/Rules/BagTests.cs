@@ -49,8 +49,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((Of(Hand, 1), Of(ItemKind.Lamp, 2)), (bag[1], bag[2]));
             Assert.AreEqual(2, Enumerable.Range(0, Bag.Places).Count(place => !bag[place].IsNothing));
             Assert.AreEqual(((Thing)ItemKind.ScrapPick, (Thing)ItemKind.Axe), (bag.Worn(Tool.Pick), bag.Worn(Tool.Axe)));
-            Assert.IsNull(bag.Worn(Tool.Hammer), "decision 45");
-            Assert.AreEqual((1, 1, 0), (bag.PowerOf(Tool.Pick), bag.PowerOf(Tool.Axe), bag.PowerOf(Tool.Hammer)));
+            Assert.AreEqual((Thing)ItemKind.Hammer, bag.Worn(Tool.Hammer), "decision 45");
+            Assert.AreEqual((1, 1, 1), (bag.PowerOf(Tool.Pick), bag.PowerOf(Tool.Axe), bag.PowerOf(Tool.Hammer)));
         }
 
         [Test]
@@ -68,7 +68,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((Thing)ItemKind.Axe, bag.Worn(Tool.Axe), "another tool");
             Assert.AreNotEqual(before, bag.Version);
             Assert.IsTrue(bag.Add(Of(ItemKind.SnipperHammer, 1)).IsNothing);
-            Assert.AreEqual((Thing)ItemKind.SnipperHammer, bag.Worn(Tool.Hammer), "the first one of its sort");
+            Assert.AreEqual((Thing)ItemKind.SnipperHammer, bag.Worn(Tool.Hammer));
+            Assert.AreEqual(1, bag.CountOf(ItemKind.Hammer));
         }
 
         [Test]

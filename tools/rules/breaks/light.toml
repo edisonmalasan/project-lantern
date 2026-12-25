@@ -152,13 +152,13 @@ new = 'bool open = !block.CarriesFeet;'
 [[break]]
 name = "daylight is born only in open air"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'daylight = open && block.Wall'
-new = 'daylight = block.Wall'
+old = 'daylight = open && WallType'
+new = 'daylight = WallType'
 
 [[break]]
 name = "a back wall stops daylight being born"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = ' && block.Wall == WallKind.None'
+old = ' && WallType.Of(block.Wall).LetsDaylightThrough'
 new = ''
 
 [[break]]
