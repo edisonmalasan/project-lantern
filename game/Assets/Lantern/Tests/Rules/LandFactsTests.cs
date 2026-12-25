@@ -56,7 +56,7 @@ namespace Lantern.Tests.Rules
             byte[] facts = Sixth().PackFacts(), file = FileOf(Sixth());
 
             Assert.AreEqual(new byte[] { 40, 0, 35, 0, 12, 0, 17, 0, 2, 3, 3, 0, 2, 0, 30, 0, 9, 0, 2, 39, 0, 34, 0, 1, 0, 1, 0 }, facts);
-            Assert.AreEqual(facts.Skip(6), file.SkipLast(4).Skip(file.Length - 4 - (facts.Length - 6)));
+            Assert.AreEqual(facts.Skip(6), file.SkipLast(4 + SavedBossesTests.NoneYet.Length).TakeLast(facts.Length - 6));
         }
 
         [Test]
@@ -112,8 +112,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void DamagedFactsAreRefusedInAFileAndByAGuest()
         {
-            byte[] good = Lands(17, 1, Place(3, 0, 0, 40, 35)), start = FileOf(new World(40, 35)).SkipLast(4 + 3).ToArray(),
+            byte[] good = Lands(17, 1, Place(3, 0, 0, 40, 35)), start = FileOf(new World(40, 35)).SkipLast(4 + SavedBossesTests.NoneYet.Length + 3).ToArray(),
                 size = new World(40, 35).PackFacts().Take(6).ToArray();
+            // A file of version 6 ends with them.
+            start[5] = 6;
             Assert.AreEqual("40 x 35, 0, 17: SunkCity (0, 0) to (39, 34)", Text(Open(Closed(start.Concat(good)))), "This is how it is written.");
             Assert.AreEqual("40 x 35, 0, 17: SunkCity (0, 0) to (39, 34)", Text(World.FromFacts(size.Concat(good).ToArray())));
 
@@ -137,7 +139,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AnOlderWorldIsTheSunkCityAndItsGroundBeginsWhereItsSkyDoes()
         {
-            byte[] fifth = FileOf(Sixth()).SkipLast(4 + 3 + 2 * 9).ToArray();
+            byte[] fifth = FileOf(Sixth()).SkipLast(4 + SavedBossesTests.NoneYet.Length + 3 + 2 * 9).ToArray();
             fifth[5] = 5;
 
             World opened = Open(Closed(fifth));
@@ -148,7 +150,7 @@ namespace Lantern.Tests.Rules
         }
 
         // Written by version 6, by a GitHub run. Never make it again: it stands for what players already have.
-        private const string SixthWorld = "TE5UTgEGAwBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91cgAAAAAAAAAAKAAjAE0AAAABKAAjAAAAAABiGAWjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgA27EAAAaM6sYmUAAAABKAAjAAEAAABigAJGHAAqzYBDmnFUHhICo+GDPQQgocMwmn6wB8+gyT+weBqlR0NgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEABs+IQAAdFYR0lMAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F14AAAABKAAjAAEAAQBigAJGHAAqzYBDmpGQPC59o+KjITAaAgMfArD8O0qPhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAgANvxCAAAQ6CrRAAAMAAAAAAAADgAAAEYBAAAAAAAAAAAoxANMCgAAAEwBAAAAAH4hqhQKAAAAVwEAAAAAxWj+gBEAAgMDAAIAHgAJAAInACIAAQABAKPRHOI=";
+        internal const string SixthWorld = "TE5UTgEGAwBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91cgAAAAAAAAAAKAAjAE0AAAABKAAjAAAAAABiGAWjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgA27EAAAaM6sYmUAAAABKAAjAAEAAABigAJGHAAqzYBDmnFUHhICo+GDPQQgocMwmn6wB8+gyT+weBqlR0NgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEABs+IQAAdFYR0lMAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F14AAAABKAAjAAEAAQBigAJGHAAqzYBDmpGQPC59o+KjITAaAgMfArD8O0qPhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAgANvxCAAAQ6CrRAAAMAAAAAAAADgAAAEYBAAAAAAAAAAAoxANMCgAAAEwBAAAAAH4hqhQKAAAAVwEAAAAAxWj+gBEAAgMDAAIAHgAJAAInACIAAQABAKPRHOI=";
 
         [Test]
         public void AFileOfTheSixthVersionStillOpens()

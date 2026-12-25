@@ -28,7 +28,7 @@ namespace Lantern.Tests.Rules
                     world[new Spot(x, y)] = new Block(BlockKind.Silt, wall: WallKind.Stone);
             objects = new WorldObjects(world);
             loose = new LooseItems();
-            ground = new BossGround(world, objects, loose, Place);
+            ground = new BossGround(world, objects, loose);
         }
 
         private void Dig(int x, int fromY, int toY)
@@ -46,7 +46,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhenTheWorldIsClosedWhatLiesInAHoleComesUp()
         {
-            ground.Remember();
+            ground.Remember(Place);
             // A tunnel, and a hole that somebody has closed again.
             Dig(8, 7, 7);
             Dig(10, 8, 9);
@@ -64,7 +64,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhenTheWorldIsClosedOnlyWhatStandsInAHoleKeepsItOpen()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Dig(8, 9, 9);
             Dig(10, 9, 9);
             objects.Put(new WorldObject(ItemKind.Chest, new Spot(8, 9)));
@@ -77,7 +77,7 @@ namespace Lantern.Tests.Rules
         {
             Dig(6, 7, 9);
             Assert.IsTrue(ground.IsWhole);
-            ground.Remember();
+            ground.Remember(Place);
             Dig(8, 5, 9);
             Dig(6, 5, 6);
             Dig(9, 4, 4);
@@ -98,7 +98,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ItsLastColumnAndItsTopRowBelongToIt()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Dig(5, 9, 9);
             Dig(14, 9, 9);
             Put(7, 14);
@@ -110,7 +110,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatWasPlacedInTheFightFallsWhereItWas()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Put(7, 10);
             // Dug and built up again with something else.
             Dig(9, 9, 9);
@@ -136,7 +136,7 @@ namespace Lantern.Tests.Rules
             Put(7, 10);
             Put(8, 10);
             Put(9, 10);
-            ground.Remember();
+            ground.Remember(Place);
             Dig(8, 10, 10);
             Dig(9, 10, 10);
             Put(9, 10, BlockKind.Brick);
@@ -150,7 +150,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AHoleWaitsUntilNobodyIsInItAndTheOthersDoNot()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Dig(6, 6, 9);
             Dig(7, 6, 6);
             Dig(10, 6, 9);
@@ -167,7 +167,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AThingThatLiesInAHoleIsNotBuried()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Dig(6, 5, 9);
             Dig(7, 5, 9);
             int thing = loose.Add(new Stack(ItemKind.Honey, 1), new Spot(6, 7));
@@ -184,7 +184,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AChestThatStandsInAHoleKeepsItsPlace()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Dig(6, 8, 9);
             objects.Put(new WorldObject(ItemKind.Chest, new Spot(6, 8)));
 
@@ -197,7 +197,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AnObjectOnABlockThatGoesFallsToo()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Put(7, 10);
             objects.Put(new WorldObject(ItemKind.Lamp, new Spot(7, 11)));
 
@@ -212,7 +212,7 @@ namespace Lantern.Tests.Rules
         public void GroundIsLentUntilItHasGoneBack()
         {
             Assert.IsFalse(ground.IsLent(new Spot(6, 9)));
-            ground.Remember();
+            ground.Remember(Place);
             Assert.AreEqual((true, false), (ground.IsLent(new Spot(6, 9)), ground.IsLent(new Spot(4, 9))));
             Dig(6, 9, 9);
             Dig(8, 9, 9);
@@ -223,12 +223,12 @@ namespace Lantern.Tests.Rules
         [Test]
         public void IfItWakesBeforeAllIsWholeTheRestGoesBackAfterTheNextFight()
         {
-            ground.Remember();
+            ground.Remember(Place);
             Dig(6, 9, 9);
             Dig(8, 9, 9);
             ground.GoesBack(new[] { Standing(6, 9) });
             Dig(10, 9, 9);
-            ground.Remember();
+            ground.Remember(Place);
             Dig(12, 9, 9);
 
             ground.GoesBack(Nobody);
@@ -240,7 +240,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatIsOnlySickStays()
         {
-            ground.Remember();
+            ground.Remember(Place);
             world[new Spot(6, 9)] = world[new Spot(6, 9)].Turned(Sickness.Hush);
             Assert.IsEmpty(ground.GoesBack(Nobody).Blocks);
             Assert.AreEqual((Sickness.Hush, true), (world[new Spot(6, 9)].Sickness, ground.IsWhole));
