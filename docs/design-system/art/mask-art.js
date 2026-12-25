@@ -172,13 +172,15 @@
   const pose = (name, more) => ({ ...POSES[name], hands: ['open', 'grip'], ...more });
   const POSE = {
     idle: { ...POSES.idle, arms: [[-52, -100], [36, 66]], hands: ['pinch', 'grip'], turn: [-166, null] },
-    run: pose('run', { head: 6, flow: [0.62, 192] }),
+    // The open hand trails above the blade, with coat between the two.
+    run: pose('run', { arms: [[-90, -94], POSES.run.arms[1]], head: 6, flow: [0.62, 192] }),
     jump: pose('jump', { head: -6, flow: [0.3, 170] }),
     fall: pose('fall', { head: 7, eyes: 'wide', flow: [0.55, -98] }),
     dash: pose('dash', { head: 12, eyes: 'fierce', flow: [0.9, 186] }),
     attack: pose('attack', { head: 8, eyes: 'fierce', flow: [0.45, 200] }),
     downhit: pose('downhit', { head: 14, eyes: 'fierce', flow: [0.5, -104] }),
-    swing: pose('swing', { head: -8, hands: ['grip', 'grip'], flow: [0.5, 186] }),
+    // The raised fist is beside the face, never behind it: the thread begins there.
+    swing: pose('swing', { arms: [[96, 120], POSES.swing.arms[1]], head: -8, hands: ['grip', 'grip'], flow: [0.5, 186] }),
     heal: pose('heal', { head: 9, hands: ['open', 'open'], eyes: 'soft' }),
     hurt: pose('hurt', { head: -16, hands: ['open', 'grip'], eyes: 'hurt', duck: 0.6, flow: [0.3, -30] }),
     // In a gap 1 Block high: bent forward, the face in front, coat, weapon and fire behind.

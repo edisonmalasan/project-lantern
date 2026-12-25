@@ -43,7 +43,7 @@ I looked at it at game size on all six grounds. The players are seen on every on
 
 ### Sheet 2 is drawn, 2026-12-25
 
-Three pictures, 1920 x 1080. One command draws them again and prints every number below, in about 90 seconds: `node docs/design-system/tools/heads-sheet-2.mjs` (add `poses`, `states`, `twice` or `numbers` for one part). Sheet 1 still comes out byte for byte the same.
+Three pictures, 1920 x 1080. One command draws them again and prints every number below, in about two minutes: `node docs/design-system/tools/heads-sheet-2.mjs` (add `poses`, `states`, `twice` or `numbers` for one part). Sheet 1 still comes out byte for byte the same.
 
 - `pictures/heads-2-poses.png`: the nine other poses and the gap of 1 Block, all four, game size.
 - `pictures/heads-2-states.png`: 5, 3 and 1 flames; roofs of 2 and 1.5 Blocks; Ghosts and half revived, in the cave and on snow; changed flames; the plate; the hat; every mask with every flame as a black shape.
@@ -81,7 +81,7 @@ Three pictures, 1920 x 1080. One command draws them again and prints every numbe
 - **The plate** is at one height on all masks, because they share the brow and the temples. Its ends at the temples reach below the upper third of every mask, and on Reed's long mask the whole plate lies below it. By area it stays under a third everywhere. Question for the Art Director: is the rule meant by area?
 - **The hat** alone is 1.16 masks wide. With its feather it is 1.31, over the 1.2. Question for the Art Director: does what hangs at the temple count?
 - **Glim's 9.9 to a Toll** is unchanged from sheet 1. The rule of 12 names only Wick and the Snare.
-- **Your own thread begins at the hand**, and that can be up to 0.3 Blocks outside the hit box when bent forward, so perhaps inside a wall. Question for the Lead Programmer, before `Hand` exists: may the thread then begin at the edge of the hit box?
+- **Your own thread begins at the hand**, and that can be outside the hit box, up to 0.21 Blocks when bent forward (Reed) and 0.31 with an arm stretched forward, so perhaps inside a wall. **Answered by the Lead Programmer, 2026-12-25:** the thread's picture begins at the hand as long as nothing solid lies between the middle of the body and the hand. Otherwise it begins where that line leaves the hit box. This is the picture only, the same for your own and your friends' figures. The rules keep measuring from the middle of the body.
 - Everything here stands still. How the fire ducks, trails and comes up again is only seen when it moves.
 
 ## Sheet 2 verdict
@@ -111,6 +111,31 @@ I tried the angles in memory only. The Artist chooses the final ones. **For the 
 - **Glim.** Keep the blue. The minimum of 12 applies to Wick's gold against the Snare's orange. Glim's 9.9 against the Toll passes here. Check the blue tail crossing a violet Toll in motion before settling the parts.
 
 **Still open for the Lead Programmer.** A fully stretched hand can reach 0.71 Blocks from the centre, 0.31 beyond the box. Decide how to keep the hand and the start of the thread together at a wall. Keep `Hand` for your own thread, `Heart` for a friend's and the ember for a Ghost. No motion or Unity check yet.
+
+### Swing and run drawn again, 2026-12-25: waits for the second look
+
+Only the back arm of these two poses changed, in `POSE` of `art/mask-art.js`. The lamp poses are untouched, and the other two pictures come out byte for byte the same.
+
+- **Swing:** `arms[0] = [96, 120]`. The raised fist is in the open beside the face. With the suggested `[112, 126]` it still touched Tallow's mask.
+- **Run:** `arms[0] = [-90, -94]`. The open hand trails above the blade, and coat or air shows between the two. With the suggested `[-88, -60]` it still touched the blade on Wick, Tallow and Glim.
+
+Pixels of the back hand that are seen, counted as in the verdict but on plain ground. `heads-sheet-2.mjs numbers` now counts both hands in all poses.
+
+| Pose | Wick | Reed | Tallow | Glim |
+|---|---:|---:|---:|---:|
+| Swing | 84 | 88 | 80 | 87 |
+| Run | 87 | 92 | 73 | 69 |
+
+In all other poses the back hand shows at least 57 pixels, except in Heal (32 to 46), where the two hands lie together. The front hand shows at least 74 everywhere.
+
+Tip of the back hand from the middle of the body, forward / up, in Blocks (behind is negative):
+
+| Pose | Wick | Reed | Tallow | Glim |
+|---|---:|---:|---:|---:|
+| Swing | 0.21 / 1.17 | 0.19 / 1.29 | 0.23 / 1.06 | 0.21 / 1.19 |
+| Run | -0.33 / 0.61 | -0.31 / 0.74 | -0.34 / 0.49 | -0.32 / 0.63 |
+
+Both stay within the 0.4 of the hit box to the side. In the swing the hand is above the box, which ends at 0.8 over the feet; the figure itself is lifted by 0.48 there. Wick's fire is 12.3 from a Snare in this picture.
 
 ## After that: everything that still shows a lamp head
 
