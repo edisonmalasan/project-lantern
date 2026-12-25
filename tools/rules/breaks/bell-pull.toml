@@ -271,6 +271,12 @@ old = 'made.Blow.Weapon != ItemKind.BellPull || hit.Piece <= 0'
 new = 'true'
 
 [[break]]
+name = "a tall lamp's hit comes from its foot"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return (lamp.X, lamp.Y);'
+new = 'return (lamp.X, spot.Y + 0.5f);'
+
+[[break]]
 name = "a cord kicks and lights all round its player"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
 old = '''

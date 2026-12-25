@@ -14,6 +14,7 @@ namespace Lantern.Rules
                     continue;
                 // One that has been taken away since does not flash.
                 PullLamp[] lamps = BellPull.Lit(objects).Where(lamp => flash.Lamps.Contains(lamp.Spot)).ToArray();
+                // Nobody aimed it: like a Helper it passes over what those leave alone, and a boss that still waits.
                 // A boss and what is on him are one.
                 var struck = new HashSet<int>();
                 foreach ((HitTarget target, int enemy, Body _) in WhatHelpersSee())
