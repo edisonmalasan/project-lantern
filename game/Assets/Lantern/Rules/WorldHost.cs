@@ -190,21 +190,27 @@ namespace Lantern.Rules
 
         // How many messages are being sent just now, one inside the other, and who was lost meanwhile.
         private int telling;
-        private readonly List<int> lost = new List<int>();
+        private readonly Queue<int> lost = new Queue<int>();
 
         private Action<byte[]> Telling(Action<byte[]> send) => message =>
         {
             telling++;
-            send(message);
-            telling--;
+            try
+            {
+                send(message);
+            }
+            finally
+            {
+                telling--;
+            }
         };
 
+        // Until nobody is left: the others hear of it, and one of them may be lost over that. A number that stayed in here
+        // would throw out whoever has it next.
         private void LetGoOfTheLost()
         {
-            int[] gone = lost.ToArray();
-            lost.Clear();
-            foreach (int player in gone)
-                LetGo(player);
+            while (lost.Count > 0)
+                LetGo(lost.Dequeue());
         }
 
         /// <summary>
@@ -253,7 +259,7 @@ namespace Lantern.Rules
         public void Disconnect(int player)
         {
             if (telling > 0)
-                lost.Add(player);
+                lost.Enqueue(player);
             else
                 LetGo(player);
         }

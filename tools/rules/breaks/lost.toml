@@ -15,8 +15,14 @@ new = "guest.Send = end.Hear;"
 [[break]]
 name = "a message never ends"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = "            telling--;\n"
+old = "                telling--;\n"
 new = ""
+
+[[break]]
+name = "a message that fails never ends"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            finally\n            {\n                telling--;\n            }"
+new = "            catch (ArithmeticException)\n            {\n            }\n            telling--;"
 
 [[break]]
 name = "a message never begins"
@@ -43,7 +49,7 @@ old = "            LetGoOfTheLost();\n            if (guests.ContainsKey(player)
 new = "            if (guests.ContainsKey(player))"
 
 [[break]]
-name = "whoever was lost is lost again and again"
+name = "whoever is lost while another is let go waits in the list"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = "            lost.Clear();\n"
-new = ""
+old = "while (lost.Count > 0)"
+new = "for (int many = lost.Count; many > 0; many--)"

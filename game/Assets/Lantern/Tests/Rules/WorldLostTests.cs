@@ -82,6 +82,43 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoeverComesBackStaysAlsoWhenTheOldOneIsReportedLostTwice([Values] bool isTheHosts)
+        {
+            Pc lost = Joined(2), friend = Joined(3, 163.5f);
+            IsLostHearing(lost, TellsLife);
+            host.Hurt(2, 10);
+            IsGone(lost);
+            int again = 0;
+            friend.WhileTold = message =>
+            {
+                if (message[0] != TellsLifeGone)
+                    return;
+                again++;
+                host.Disconnect(2);
+            };
+            var character = new SavedCharacter(lost.Character.Id, "Reed", new Bag());
+            Pc back = isTheHosts ? JoinedHere(2, 160.5f, character) : Joined(2, character: character);
+            Play(0.5);
+            Assert.AreEqual(1, again, "only the old one went");
+            Assert.IsTrue(host.IsIn(2) && back.Guest.IsIn);
+            AssertTheSameLives(friend);
+        }
+
+        [Test]
+        public void AfterASendThatFailedWhoeverLeavesIsGoneAtOnce()
+        {
+            Pc lost = Joined(2);
+            Joined(3, 163.5f);
+            lost.WhileTold = _ => throw new InvalidOperationException("The line is closed.");
+            Assert.Throws<InvalidOperationException>(() => host.Hurt(2, 10));
+            // As when the World is closed: no Tick comes after it.
+            host.Disconnect(2);
+            host.Disconnect(3);
+            Assert.IsFalse(host.IsIn(2) || host.IsIn(3));
+            Assert.IsFalse(visits.IsHere(lost.Character.Id), "their bag is put away");
+        }
+
+        [Test]
         public void AlsoWhenTheHostsOwnPlayerSendsThemAwayOverWhatItHears()
         {
             Pc wick = JoinedHere(1, 158.5f, With()), owner = Joined(2, character: Armed(ItemKind.GrumpyBox)), friend = Joined(3, 170.5f);
