@@ -1,0 +1,156 @@
+# The ground of the Whitewood and the Singing Dunes (#73, slice 2b-3).
+
+[[break]]
+name = "which land lies on which side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'bool isWhitewood = side.Land == SideLand.Whitewood;'
+new = 'bool isWhitewood = !side.IsEast;'
+
+[[break]]
+name = "each side has its own columns"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'recipe.Areas[side.IsEast ? recipe.Areas.Length - 1 : 0]'
+new = 'recipe.Areas[0]'
+
+[[break]]
+name = "snow is on top"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'isWhitewood ? BlockKind.Snow : BlockKind.Sand'
+new = 'isWhitewood ? BlockKind.Ice : BlockKind.Sand'
+
+[[break]]
+name = "snow lies as deep as snow"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'isWhitewood ? recipe.SnowDeep : recipe.SandDeep'
+new = 'recipe.SandDeep'
+
+[[break]]
+name = "each land has its wall"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'isWhitewood ? WallKind.FrozenSoil : WallKind.Sandstone'
+new = 'WallKind.FrozenSoil'
+
+[[break]]
+name = "there is stone in it"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = '''                StrewPatches(patches, area, ground, BlockKind.Stone, recipe.SideStonePatches, recipe.StonePatchWidth);
+'''
+new = ''
+
+[[break]]
+name = "there is ice in the frozen soil"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = '''                if (isWhitewood)
+                    StrewPatches'''
+new = '''                if (!isWhitewood)
+                    StrewPatches'''
+
+[[break]]
+name = "reserved places stay"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'IsReserved(spot) || carrying'
+new = 'carrying'
+
+[[break]]
+name = "what stands on the grass keeps its soil"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = ' || carrying.Contains(spot))'
+new = ')'
+
+[[break]]
+name = "the border wanders"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'reach + chance.Range(-1, 1)'
+new = 'reach'
+
+[[break]]
+name = "by one a row"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'reach + chance.Range(-1, 1)'
+new = 'reach + 2 * chance.Range(-1, 1)'
+
+[[break]]
+name = "no further than eight outwards"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = '-recipe.BorderStrays), recipe.BorderStrays);'
+new = '-recipe.BorderStrays - 8), recipe.BorderStrays);'
+
+[[break]]
+name = "the Meadow comes in where the land draws back"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = '''                            Change(spot, Meadow.Ground);
+'''
+new = '''                            continue;
+'''
+
+[[break]]
+name = "only above the City the Meadow comes in"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'area.Columns.Contains(x) && y >= Meadow.Down && kind'
+new = 'area.Columns.Contains(x) && kind'
+
+[[break]]
+name = "the ragged line against the Caverns"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'if (y < under[x])'
+new = 'if (y < area.Down)'
+
+[[break]]
+name = "only natural stone turns"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'kind != (IsInTheMeadow(spot) ? Meadow.Ground : BlockKind.Stone)'
+new = 'kind == BlockKind.None'
+
+[[break]]
+name = "the top is only the top"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'y > plan.Surface[x] - deep[x]'
+new = 'y >= plan.Surface[x] - deep[x] - 6'
+
+[[break]]
+name = "no sand at a way"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = '(waysides.Contains(spot) || !world'
+new = '(!world'
+
+[[break]]
+name = "a border strays no further than eight"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'BorderStrays = 8'
+new = 'BorderStrays = 10'
+
+[[break]]
+name = "snow is three deep at least"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'SnowDeep = new Amount(3, 6)'
+new = 'SnowDeep = new Amount(1, 6)'
+
+[[break]]
+name = "sand is two deep at least"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'SandDeep = new Amount(2, 8)'
+new = 'SandDeep = new Amount(0, 8)'
+
+[[break]]
+name = "sand is eight deep at most"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'SandDeep = new Amount(2, 8)'
+new = 'SandDeep = new Amount(9, 12)'
+
+[[break]]
+name = "the lands end above the chambers of the Caverns"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'SideLandsUnder = new Amount(108, 116)'
+new = 'SideLandsUnder = new Amount(112, 120)'
+
+[[break]]
+name = "four in five count"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'SideStonePatches = new Amount(100, 140)'
+new = 'SideStonePatches = new Amount(400, 440)'
+
+[[break]]
+name = "a side land's roof is a roof"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'kind == BlockKind.Stone || kind == BlockKind.FrozenSoil || kind == BlockKind.Ice || kind == BlockKind.Sandstone'
+new = 'kind == BlockKind.Stone'

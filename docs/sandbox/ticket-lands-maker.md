@@ -76,6 +76,8 @@ Their two chests are two of the 18 ordinary ones, not extra.
 **2b-3. The two side lands.** Ground, surface, walls, trees, plants, chambers cut in their ground, the ragged line.
 *True of every World:* 4 in 5 as above; no line steps sideways by more than 1 a row or strays over 8; no side chamber has a loose ceiling (the thread holds it); from the start the walker reaches both World edges and comes back **without digging;** **no Block that falls rests on air.**
 
+**How 2b-3 is cut** (Producer): **a.** the ground, still level: snow on frozen soil with patches of ice, sand on raw sandstone, patches of stone in both, a wall of its own behind each, and the ragged lines against the Meadow, the City and the Caverns; **b.** the pieces that stand on it ([slices 2 and 3 of the places](ticket-lands-places.md)), with trees and plants once #81 has them; **c.** roads and ways down (slice 4 there). Decided in a: it is the last step before the finds and changes only the kind of a Block, so nothing that was cut or drawn before moves. On the grass the line is at column 208 and 592 exactly, and wanders below. What stands on the Meadow's grass keeps the soil under it, and a handmade place keeps its stone. **At a way there is sandstone where sand would lie,** so no fall ever shuts one, and no sand lies over air. A chamber's roof may be stone, frozen soil, ice or sandstone, never ore, snow or sand.
+
 **2b-4. Hall and tomb.** (The waterfall and the ribs are drawn pieces now, see [the places of the lands](ticket-lands-places.md); the fixed columns above no longer hold.)
 *True of every World:* each stands once, whole, overlapping nothing; from the start both are a round trip **with digging,** their doors passable without.
 
