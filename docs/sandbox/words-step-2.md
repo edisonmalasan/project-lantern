@@ -179,6 +179,98 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 
 **One thing to see to:** *Lamplighter brow plate* has 22 letters, exactly the limit. The later ones for one Class (*Two Halves brow plate, Steel*) are longer. Leave the Class out of the name; it stands on the card anyway.
 
+## 3. Mobs, plants and things in the World
+
+### Mobs
+
+The name is read in a ping. **The line is for the notebook of step 4,** as in step 1; nothing shows it before.
+
+| Key | Name | `.card` |
+|---|---|---|
+| `mob.gulp` | Gulp | It is what it ate. Look inside first, then hit. |
+| `mob.lucky_gulp` | Lucky Gulp | It runs away and loses coins. So do I, on market day. |
+| `mob.hill_ram` | Hill Ram | Walk round it. It is a hill until you come too near. |
+| `mob.crowcoat` | Crowcoat | Five crows in one coat. Look at it, and it stops acting. |
+| `mob.dandelion_owlet` | Dandelion Owlet | Hit it while it takes aim, and its face blows off. |
+| `mob.chimney_mole` | Chimney Mole | It hears you dig. Watch for the smoke in the grass. |
+| `mob.great_uncle_gulp` | Great-Uncle Gulp | He takes the shape of your hole. So dig a good one. |
+| `mob.frost_gulp` | Frost Gulp | It lands and slides on. Step towards it, not back. |
+| `mob.seven_coats` | Seven Coats | A very small general in seven coats. Jump over the lance. |
+| `mob.still_coming` | Still Coming | The further it walks, the bigger its snowballs. Meet it. |
+| `mob.nine_breaths` | Nine Breaths | It feels what is warm. Give it a lamp, and step away. |
+| `mob.umbrella_bat` | Umbrella Bat | Icicles drip. This one does not. Do not stand under it. |
+| `mob.summer_beetle` | Summer Beetle | Stand still with your light, and it gives you summer. |
+| `mob.sand_gulp` | Sand Gulp | Hit it, and it runs apart. Run after the little flag. |
+| `mob.kind_shade` | Kind Shade | It gives you shade when you are hurt. Do not stay long. |
+| `mob.nobodys_tracks` | Nobody's Tracks | Footprints and nobody in them. They do not like planks. |
+| `mob.pantomime_camel` | Pantomime Camel | Two actors in one camel. The back one kicks. |
+| `mob.loose_end` | Loose End | It is coming undone. Pull at the end and help. |
+| `mob.four_hump` | Four-Hump | It knows the way to water. Walk beside it, and be nice. |
+| `mob.cave_gulp` | Cave Gulp | It hangs from the ceiling by its neck. Cut the neck. |
+| `mob.nine_hundred_years` | Nine Hundred Years | It falls when somebody steps into its ring. Be quick. |
+| `mob.stone_beard` | Stone Beard | He digs to you through the rock. He was digging anyway. |
+| `mob.the_lodger` | The Lodger | It lives in a chest and is not at home to visitors. |
+| `mob.scatter_stone` | Scatter Stone | A rock with forty eyes. Walk out before the ring closes. |
+| `mob.geode_crab` | Geode Crab | Shut, it only rings. Offer it a thread, and it opens. |
+
+"So do I" is somebody's own voice. If the notebook is to have none, take *It runs away and loses coins. Pick up both.*
+
+### Things in the World
+
+**When is such a name read?** Today a ping on them says only [Here](words-step-1.md#13-friends). They get names so that the notebook, a later ping and other languages have one. What is also an item keeps the item's name: lampcap, glowbud, flat stone, cactus, frost mint, saltwort, boat, apple tree and all furniture.
+
+| Key | Name | Code (`ObjectKind`) |
+|---|---|---|
+| `object.tree` | Tree | Tree |
+| `object.fir` | Fir | Fir |
+| `object.palm` | Palm | Palm |
+| `object.scrap_heap` | Scrap heap | ScrapHeap |
+| `object.old_bed` | Old bed | OldBed |
+| `object.pot` | Pot | Pot |
+| `object.pipe_mouth` | Pipe mouth | PipeMouth |
+| `object.unlit_lamp` | Unlit lamp | UnlitLamp |
+| `object.signpost` | Signpost | Signpost |
+| `object.empty_plot` | Empty plot | EmptyPlot |
+| `object.memory_lamp` | Memory lamp | MemoryLamp |
+| `object.crumb` | Crumb | Crumb |
+| `object.peg` | Peg | Peg |
+
+*Start* is never seen and has no name.
+
+| Key | Text | When |
+|---|---|---|
+| `plot.note` | Back soon. | The note on the empty plot |
+| `refuse.plot` | Somebody lived here. They want to come back. | You dig or build on it |
+| `plot.back` | The cottage is back, and it has a free room. | After the first win over Great-Uncle Gulp |
+| `refuse.clear_ice` | No pick opens this. Something warm might. | You dig at clear ice |
+| `lamp.lit` | {name} lit an old lamp. | Somebody walked past an unlit lamp. For everybody |
+| `help.signpost` | Read it | Near a signpost |
+| `help.memory_lamp` | Touch it, and the Reel is yours | Near it, only if you lack the Reel |
+| `help.reel` | Tap to fly there | First time a hook is in reach, once you have the Reel |
+| `help.mint` | Take it. It grows again | First plant of these lands |
+| `help.slide` | You slide here. Jump early | First ice |
+
+### Places
+
+As in step 1: two seconds when you come in, never in a fight.
+
+| Key | Text |
+|---|---|
+| `place.long_meadow` | The Long Meadow |
+| `place.whitewood` | The Whitewood |
+| `place.singing_dunes` | The Singing Dunes |
+| `place.sunk_city` | The Sunk City |
+| `place.caverns` | The Caverns |
+
+**The Bright and the Dim** need no words: you see them. Only this, once for each character:
+
+| Key | Text | When |
+|---|---|---|
+| `clock.first_dim` | This is the Dim. Stay near a light. | The first one you see |
+| `clock.first_bright` | The Bright is back. So are you. | The first after it |
+| `clock.all_in_bed` | Everybody is in bed. The clock runs faster. | |
+| `clock.not_all_in_bed` | {number} of {need} are in bed. | Somebody lies down, others do not |
+
 ## 5. The weapons of the lands, and what is only on paper
 
 *Still to come.*
