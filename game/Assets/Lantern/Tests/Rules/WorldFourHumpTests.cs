@@ -37,5 +37,68 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Mobs.Has(id));
             Assert.IsFalse(turns.TryTake(24, 1));
         }
+
+        [TestCase(4, 0, true)]
+        [TestCase(5, 0, false)]
+        [TestCase(0, 3, true)]
+        [TestCase(0, 4, false)]
+        [TestCase(0, -3, true)]
+        [TestCase(0, -4, false)]
+        public void FourHumpNeedsASafeWayAcross(int gap, int step, bool crosses)
+        {
+            Dunes();
+            int id = Caravan();
+            for (int x = 163; x < 163 + gap; x++)
+                for (int y = Ground - 8; y < Ground; y++)
+                    truth[new Spot(x, y)] = default;
+            for (int x = 163; x < 178; x++)
+                for (int y = Math.Min(Ground, Ground + step); y < Math.Max(Ground, Ground + step); y++)
+                    truth[new Spot(x, y)] = step > 0 ? new Block(BlockKind.Stone) : default;
+            host.Tick(9.99);
+            Assert.AreEqual(crosses ? 180.48 : 160.5, Mobs[id].X, 0.001);
+            host.Tick(10);
+            Assert.AreEqual(crosses, Mobs.Has(id));
+        }
+
+        [Test]
+        public void FourHumpChecksItsBackUnderTheCeilingAndResetsOnProgress()
+        {
+            Dunes();
+            int id = Caravan();
+            truth[new Spot(163, Ground + 2)] = new Block(BlockKind.Stone);
+            var ceiling = new Spot(158, Ground + 5);
+            truth[ceiling] = new Block(BlockKind.Stone);
+            host.Tick(9);
+            Assert.AreEqual(160.5f, Mobs[id].X);
+            truth[ceiling] = default;
+            host.Tick(9.5);
+            Assert.AreEqual((161.5f, Ground + 4.75f), (Mobs[id].X, Mobs[id].Y));
+            truth[new Spot(164, Ground + 6)] = new Block(BlockKind.Stone);
+            host.Tick(19.49);
+            Assert.IsTrue(Mobs.Has(id));
+            host.Tick(19.5);
+            Assert.IsFalse(Mobs.Has(id));
+        }
+
+        [Test]
+        public void FourHumpCountsTwoFoesOnceAndTwoStopsTogether()
+        {
+            Dunes();
+            int id = Caravan();
+            int Foe(float x) => Mobs.Add(new MobState(MobKind.Trundler, x, Ground + 1, false));
+            int a = Foe(163), b = Foe(164);
+            host.Tick(11);
+            Assert.AreEqual(160.5f, Mobs[id].X);
+            host.MobTakenAway(a);
+            host.MobTakenAway(b);
+            host.Tick(12);
+            Assert.AreEqual(162.5f, Mobs[id].X);
+            Foe(164);
+            host.Tick(20.99);
+            Assert.IsTrue(Mobs.Has(id));
+            host.Tick(21);
+            Assert.IsFalse(Mobs.Has(id));
+            Assert.IsEmpty(loose.Ids);
+        }
     }
 }
