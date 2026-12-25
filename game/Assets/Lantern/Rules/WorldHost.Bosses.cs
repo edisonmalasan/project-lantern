@@ -102,11 +102,32 @@ namespace Lantern.Rules
         /// <summary>
         /// It wakes in open land: say so just before SetBoss says that it fights. When it does not fight any longer, all the
         /// ground of this place goes back to how it is now; until then natural ground gives nothing there.
+        /// swallows: what of these players have put there is gone during the fight, such as Uncle.Swallows.
         /// </summary>
-        public void BossFightsOn(int boss, Area ground)
+        public void BossFightsOn(int boss, Area ground, params ItemKind[] swallows)
+        {
+            BossGround its = GroundOf(boss);
+            its.Remember(ground);
+            foreach (Chunk chunk in its.Swallows(ground, swallows))
+                TellObjects(chunk);
+        }
+
+        /// <summary>
+        /// A boss is beaten and leaves this in the World: it stands there, or near by, when the ground under it is back. Say it
+        /// in the same step as WorldBosses.IsBeaten, or a save in between loses it.
+        /// </summary>
+        public void BossLeaves(int boss, ItemKind kind, Spot spot)
+        {
+            BossGround its = GroundOf(boss);
+            if (ObjectType.Of(kind) == null)
+                throw new ArgumentException($"{kind} does not stand in the World.", nameof(kind));
+            its.Leaves(kind, spot);
+        }
+
+        private BossGround GroundOf(int boss)
         {
             There(boss);
-            lasting.GroundOf(boss, world, objects, loose).Remember(ground);
+            return lasting.GroundOf(boss, world, objects, loose);
         }
 
         /// <summary>

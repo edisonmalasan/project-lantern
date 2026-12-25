@@ -1,0 +1,227 @@
+# The boat and the apple tree that Great-Uncle Gulp leaves, and what he swallows when he wakes again (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the ground is whole while something is still to stand there"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'before.Count == 0 && toStand.Count == 0'
+new = 'before.Count == 0'
+
+[[break]]
+name = "he swallows what the World set"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '!it.IsOfTheWorld && kinds'
+new = 'kinds'
+
+[[break]]
+name = "he swallows everything"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'kinds.Contains(it.Thing.Kind) && '
+new = ''
+
+[[break]]
+name = "he swallows it wherever it stands"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = ' && it.Spots.Any(place.Contains)'
+new = ''
+
+[[break]]
+name = "he swallows only what stands in his place with all of it"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'it.Spots.Any(place.Contains)'
+new = 'it.Spots.All(place.Contains)'
+
+[[break]]
+name = "what he swallowed is gone for good"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                Leaves(it.Thing.Kind, it.Spot);
+'''
+new = ''
+
+[[break]]
+name = "what he swallowed still stands there"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                objects.Remove(it);
+'''
+new = ''
+
+[[break]]
+name = "it stands there and is still to stand there"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                    toStand.Remove(one);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears that it stands again"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                    letGo.Add(Chunk.Of(stands));
+'''
+new = ''
+
+[[break]]
+name = "it does not wait for its ground"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (!HasGround(wanted) && !isClosing)'
+new = 'if (false)'
+
+[[break]]
+name = "it waits for its ground also when nobody plays here any longer"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (!HasGround(wanted) && !isClosing)'
+new = 'if (!HasGround(wanted))'
+
+[[break]]
+name = "it stands over a hole that has still to be filled"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'objects.IsHeldAt(type, at) && HasGround(at)'
+new = 'objects.IsHeldAt(type, at)'
+
+[[break]]
+name = "it stands in the air"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'objects.IsHeldAt(type, at) && HasGround(at)'
+new = 'HasGround(at)'
+
+[[break]]
+name = "it looks for no other place"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'i <= 2 * FarAside'
+new = 'i <= 0'
+
+[[break]]
+name = "it looks to one side only"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '(i % 2 == 0 ? -i / 2 : (i + 1) / 2)'
+new = 'i'
+
+[[break]]
+name = "the ground under it does not count"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'new Spot(at.X, at.Y - 1), type.Width, type.Height + 1'
+new = 'at, type.Width, type.Height'
+
+[[break]]
+name = "it stands on another object"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && IsFree(one) && !Lamps.Takes(one)'
+new = ' && !Lamps.Takes(one)'
+
+[[break]]
+name = "it stands in a Street Lamp"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && !Lamps.Takes(one) && !Boxes.Takes(one)'
+new = ' && !Boxes.Takes(one)'
+
+[[break]]
+name = "it stands in a Grumpy Box"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && !Lamps.Takes(one) && !Boxes.Takes(one)'
+new = ' && !Lamps.Takes(one)'
+
+[[break]]
+name = "it stands in a Block"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one) &&'
+new = 'world.Contains(one) && IsFree(one) &&'
+
+[[break]]
+name = "what is to stand again is not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            world.Bosses.WriteToStand(writer);
+'''
+new = '''            writer.Write((ushort)0);
+'''
+
+[[break]]
+name = "version 7 is read as version 8"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 8)'
+new = 'if (version >= 7)'
+
+[[break]]
+name = "a boss with nothing is written"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'grounds.Where(one => one.Value.ToStand.Count > 0).ToArray()'
+new = 'grounds.ToArray()'
+
+[[break]]
+name = "the same boss is read twice"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'if (ground.ToStand.Count > 0)'
+new = 'if (false)'
+
+[[break]]
+name = "a boss with nothing is read"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'if (ground.ToStand.Count == 0)'
+new = 'if (false)'
+
+[[break]]
+name = "what stands in no World is read"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'ObjectType.Of(kind) == null || !world.Contains(spot)'
+new = '!world.Contains(spot)'
+
+[[break]]
+name = "a place outside the World is read"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'ObjectType.Of(kind) == null || !world.Contains(spot)'
+new = 'ObjectType.Of(kind) == null'
+
+[[break]]
+name = "fed and still hungry is read"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = ' || read.IsFed && count > 0'
+new = ''
+
+[[break]]
+name = "nobody hears that he swallowed it"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''            foreach (Chunk chunk in its.Swallows(ground, swallows))
+                TellObjects(chunk);
+'''
+new = '''            its.Swallows(ground, swallows);
+'''
+
+[[break]]
+name = "a boss leaves what cannot stand"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''            if (ObjectType.Of(kind) == null)
+                throw new ArgumentException($"{kind} does not stand in the World.", nameof(kind));
+'''
+new = ''
+
+[[break]]
+name = "a boss leaves nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''            its.Leaves(kind, spot);
+'''
+new = ''
+
+[[break]]
+name = "the cart stays too"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '''all.Where(thing => thing.Kind != UncleThing.HayCart)
+'''
+new = '''all
+'''
+
+[[break]]
+name = "it stays as low as it had sunk"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'new Spot(thing.X, green.Floor)'
+new = 'new Spot(thing.X, thing.Feet)'
+
+[[break]]
+name = "he eats his own boat"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''
+
+            && !Uncle.Swallows.Contains(kind)'''
+new = ''
+
+[[break]]
+name = "the tree has no hook"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.AppleTree, holdsThread: true'
+new = 'ItemKind.AppleTree'

@@ -136,6 +136,12 @@ namespace Lantern.Rules
             world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld(ObjectType.Of(plant), spot, 1) && !standing.Any(body => IsIn(body, new[] { spot }));
 
+        /// <summary>For BossGround: whether there is room for such an object, and whether something holds it there.</summary>
+        internal bool HasRoomFor(ObjectType type, Spot spot) => WorldObject.SpotsOf(spot, type.Width, type.Height)
+            .All(one => world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one) && !Lamps.Takes(one) && !Boxes.Takes(one));
+
+        internal bool IsHeldAt(ObjectType type, Spot spot) => IsHeld(type, spot, type.Height);
+
         internal static bool IsIn(Body body, IEnumerable<Spot> spots) => spots.Any(spot => body.IsIn(spot, BlockShape.Full));
 
         /// <summary>

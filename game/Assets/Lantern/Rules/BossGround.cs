@@ -15,6 +15,10 @@ namespace Lantern.Rules
         private readonly LooseItems loose;
         // What has not gone back yet, as it was.
         private readonly Dictionary<Spot, Block> before;
+        // What the boss has swallowed or leaves behind, and where it is to stand after the fight.
+        private readonly List<(ItemKind Kind, Spot Spot)> toStand = new List<(ItemKind, Spot)>();
+        // If its place is taken by then, it stands as near by as it can, at most so many columns away.
+        private const int FarAside = 40;
 
         /// <summary>before: what waits already, from a file.</summary>
         public BossGround(World world, WorldObjects objects, LooseItems loose, Dictionary<Spot, Block> before = null)
@@ -26,7 +30,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>All of it has gone back.</summary>
-        public bool IsWhole => before.Count == 0;
+        public bool IsWhole => before.Count == 0 && toStand.Count == 0;
 
         /// <summary>
         /// Whether what is there now will go back. Until then natural ground gives nothing there, or it would be there twice.
@@ -49,11 +53,32 @@ namespace Lantern.Rules
                 }
         }
 
+        /// <summary>What does not stand in the World until the fight is over.</summary>
+        internal IReadOnlyList<(ItemKind Kind, Spot Spot)> ToStand => toStand;
+
+        /// <summary>This stands there after the fight, when all the ground under it is back.</summary>
+        public void Leaves(ItemKind kind, Spot spot) => toStand.Add((kind, spot));
+
+        /// <summary>
+        /// The boss wakes: what players have put there of these kinds is gone until the fight is over. Gives the Chunks of
+        /// what went.
+        /// </summary>
+        public IReadOnlyCollection<Chunk> Swallows(Area place, IReadOnlyCollection<ItemKind> kinds)
+        {
+            var gone = objects.All.Where(it => !it.IsOfTheWorld && kinds.Contains(it.Thing.Kind) && it.Spots.Any(place.Contains)).ToList();
+            foreach (WorldObject it in gone)
+            {
+                objects.Remove(it);
+                Leaves(it.Thing.Kind, it.Spot);
+            }
+            return gone.Select(it => Chunk.Of(it.Spot)).Distinct().ToList();
+        }
+
         /// <summary>
         /// The fight is over. Call it until all IsWhole. bodies: everybody near by; a hole waits while somebody is in it, and
         /// so does a Spot where a thing lies or stands, with those above it. What was placed since then falls as a thing.
-        /// Gives the Blocks that changed, and the Chunks in which an object lost its hold. isClosing: nobody plays here any
-        /// longer. Then only what stands in a hole keeps it open, and what lies there comes up.
+        /// Gives the Blocks that changed, and the Chunks in which an object lost its hold or stands again. isClosing: nobody
+        /// plays here any longer. Then only what stands in a hole keeps it open, and what lies there comes up.
         /// </summary>
         public (IReadOnlyList<Spot> Blocks, IReadOnlyCollection<Chunk> Objects) GoesBack(IEnumerable<Body> bodies, bool isClosing = false)
         {
@@ -94,7 +119,28 @@ namespace Lantern.Rules
                 before.Remove(spot);
                 changed.Add(spot);
             }
+            foreach ((ItemKind Kind, Spot Spot) one in toStand.ToList())
+                if (PlaceFor(ObjectType.Of(one.Kind), one.Spot, isClosing) is Spot stands)
+                {
+                    objects.Put(new WorldObject(new Thing(one.Kind), stands));
+                    toStand.Remove(one);
+                    letGo.Add(Chunk.Of(stands));
+                }
             return (changed.Distinct().ToList(), letGo);
+        }
+
+        // Its own place, or the nearest that is free, on the first ground from there down. Null: it waits, also for ground
+        // that has still to go back there, unless nobody plays here any longer.
+        private Spot? PlaceFor(ObjectType type, Spot wanted, bool isClosing)
+        {
+            bool HasGround(Spot at) => !WorldObject.SpotsOf(new Spot(at.X, at.Y - 1), type.Width, type.Height + 1).Any(before.ContainsKey);
+            if (!HasGround(wanted) && !isClosing)
+                return null;
+            for (int i = 0; i <= 2 * FarAside; i++)
+                for (var at = new Spot(wanted.X + (i % 2 == 0 ? -i / 2 : (i + 1) / 2), wanted.Y); objects.HasRoomFor(type, at); at = new Spot(at.X, at.Y - 1))
+                    if (objects.IsHeldAt(type, at) && HasGround(at))
+                        return at;
+            return null;
         }
 
         private HashSet<Spot> Waiting(HashSet<Spot> holes, List<Body> bodies)

@@ -65,8 +65,9 @@ namespace Lantern.Rules
             return bosses.IsBeaten(Uncle.Number);
         }
 
-        /// <summary>Not what nobody should lose: weapons, tools, what is worn, and pieces of bosses.</summary>
+        /// <summary>Not what nobody should lose: weapons, tools, what is worn, pieces of bosses, and his own boat and tree.</summary>
         public static bool Likes(ItemKind kind) => kind != ItemKind.BellBronze
+            && !Uncle.Swallows.Contains(kind)
             && Item.Of(kind).Group is ItemGroup.Block or ItemGroup.Material or ItemGroup.Potion;
 
         // On the green, not on the side of the wall, and on top of what somebody has built there.
