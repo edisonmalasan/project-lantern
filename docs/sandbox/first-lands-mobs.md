@@ -136,13 +136,15 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| **Climbs** | Along floor, wall and ceiling, round corners, at 3. Hurts nobody |
-| Sees you | Within 8 it walks away at 6 for 3 s, then looks round. You run 9 |
-| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case. One player is enough. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened as above. Further off nobody disturbs it once it is calm. Then the 3 s can begin again at once, as long as its 90 s last |
-| What you get | Each player within 10: a *summer gem*. And Bad Luck counts for nothing here, it is sure |
-| **Hit it** | The summer goes out: 3 glass, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you |
-| **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. Where the beetle passes, it melts, for good. So follow it |
-| Stays | 90 s, then into a crack |
+| **Climbs** | Along floor, wall and ceiling at 3, round inner and outer corners. It keeps its direction and turns round only where it cannot go on: the edge of the World, water, a gap too narrow. It never leaves its surface. If the Block it sits on goes, it drops to the next ground unhurt and is frightened. Hurts nobody |
+| **Frightened** | By everybody who stands and whom it sees within 8, moving or not. Of its two directions it takes the one away from the nearest and keeps it for 3 s, at 6. You run 9. **If it can get no further, it waits there** and does not turn back to you. Fallen players and Ghosts neither frighten nor calm it |
+| **Then it looks round** | It stands for 2 s, **and in these nobody frightens it,** near or moving: this is the time to get within 4 and stop. At their end: somebody within 4, it stays as long as all within 4 hold still; nobody within 4 but somebody within 8, it is frightened again; nobody, it goes on as before |
+| **Your light calms it** | One player within 4 who has held still for 3 s, counted from when they stopped, also during its 2 s: it comes. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened. Further off nobody disturbs it. Then all can begin again at once, as long as its 90 s last |
+| **It comes** | At 3, to the one within 4 who has held still longest. It stops 2 from them, or earlier where its next step would take it further from them. So it works from a ceiling too. Where it stops it opens its case after 2 s |
+| What you get | Each standing player within 10: a *summer gem*, a material, Quiet as all materials are. With a full bag it is owed. No coins, and Bad Luck counts for nothing here: it is sure. Then the beetle is gone |
+| **Hit it** | By any hit of a player, however weak: the summer goes out, 3 glass altogether lie there, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you; no *Grumpy Box* wakes for it or strikes it. Nothing else hurts it: no fire, no snowball, no other Mob. **A thread does not take it** and goes on to what is behind |
+| **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. **Every clear ice Spot that its body touched melts when it no longer touches it,** for good: behind it, so that it does not lose its own ground. So follow it |
+| Stays | 90 s from when it first sees somebody, then into a crack. If it is just coming or opening its case, it finishes that first |
 
 ## The Singing Dunes
 
@@ -151,12 +153,17 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Question | Answer |
 |---|---|
 | Calm, hops, leaps | As [the Gulp](meadow-mobs.md#gulp) |
-| **Hit, it runs apart** | If it stands on loose ground; once in 3 s. Its health stays as it is |
-| **The flag** | Travels through the sand at 8 for up to 1 s, away from whoever hit it, and stops where there is loose ground and room. It cannot be hit then |
-| **It builds itself up** | 0.8 s, tower by tower. Hits count double, and do not make it run apart again |
+| What it ate | Always a sandcastle, and nothing else. So no table, and always 40 health |
+| **Hit, it runs apart** | By every blow of a player or a Helper that takes health and does not beat it; not by fire, nor by a thread. Only on loose ground: **every Block that carries it is loose,** placed ones too. **Once in 3 s,** counted from the moment it runs apart. Its health stays as it is, and it is not pushed. Calm, it becomes cross as usual; in its warning the attack is gone |
+| **When it does not** | In the air: there it is pushed 3, as every Gulp. While it is *Stuck* or hangs on a wall. With one foot on stone |
+| **The flag** | Travels along the ground at 8 for up to 1 s, so at most 8 Blocks, straight away from where the blow came; from exactly above or below, the way it looks. Over steps of 1 up and 2 down. It stops before the first column where the ground is not loose or its body has no room. **No way at all: it builds itself up where it was, at once.** So drive it against a wall |
+| **While it is a flag** | Nothing hits it, shots go through, a thread on it ends, and fire on it goes out |
+| **It builds itself up** | 0.8 s, tower by tower. It attacks nobody. **All damage counts double,** Helpers' too, only fire does not, and it does not run apart again. It can be held and tapped, and goes on building meanwhile; nothing makes the 0.8 s longer |
+| Afterwards | No rest: if it is cross and somebody is near, its next warning may begin at once |
+| Its ground is dug away | The flag stops there, and it builds itself up where it lands. Half built, it falls and goes on building |
 | On stone | It cannot run apart, and is a poor Gulp |
 | Best answer | Run after the flag |
-| Drops | 1 to 3 jelly. 1 in 3: 3 sand. Special: *Bucket and Spade*, 1 in 10: loose ground gives twice as much |
+| Drops | 1 to 3 jelly. 1 in 3: 3 sand. Special: *Bucket and Spade*, 1 in 10, Ticking: loose ground gives twice as much |
 
 ### Kind Shade
 
