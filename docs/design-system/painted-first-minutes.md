@@ -2,6 +2,8 @@
 
 The [five choices](audition-verdict.md#paint-these-five-next) follow the [opening minutes](../sandbox/first-two-hours.md). The [words for the paintings](first-minutes-words.txt) include the references and revisions. Only the chosen PNG of each goes into Git LFS. The [Hill Ram](test-hill-ram.md) and [Meadow](painted-meadow.md) set the light, ink and brushwork.
 
+**All five paintings passed independent art review.** For assembly, see the [Gulp's guarding post](#1-ordinary-gulp), the [lamp frame](#2-lamp-at-the-start) and [Crumb](#4-crumb) under warm light, the [two Scrap states](#3-scrap-heap) and the [Workbench width](#5-workbench).
+
 ## How to read the measurements
 
 The World sizes come from the [Mob](../sandbox/meadow-mobs.md#gulp) and [object](../../game/Assets/Lantern/Rules/ObjectType.cs) rules. A picture can reach beyond its box. The foot is the bottom centre. Draw sizes below are in Blocks. Measure from the top left of a sheet, right and down, with the far edge of a cut excluded. Use [cut and alone](tools/painted.mjs) with six pixels of air. The gap is the shortest clear distance between the edges of occupied pixels at alpha ≥ 0.1. Ignore loose flecks when counting pieces. Check the whole cut with [colours](tools/hill-ram.mjs) before any tint, including the example if present. At alpha ≥ 0.5 every pixel must be at least 8 from each danger colour in OKLab × 100.
@@ -92,10 +94,14 @@ The Art Director confirmed the four cuts and the silhouette without the bun. The
 
 ## 5. Workbench
 
-[Sheet, try 1](first-workbench-1.png) · [Why the side view](audition-verdict.md#paint-these-five-next) · **Art Director review pending.**
+[Sheet, try 1](first-workbench-1.png) · [Why the side view](audition-verdict.md#paint-these-five-next) · **Art Director PASS at `fc566225`.**
 
-**2 × 1 Blocks in the World. 670 sheet pixels per Block.** The one connected piece measures 1,398 × 761 px, or 2.09 × 1.14 Blocks. Cut (70,149)–(1468,910). Place (769,910) midway under the two Blocks. Both shoes meet the same line. This fits the 2.1 × 1.3 drawing space in [the picture list](../sandbox/look/step-1/list.mjs).
+**2 × 1 Blocks in the World. Use 700 sheet pixels horizontally and 670 vertically per Block.** The one connected piece measures 1,398 × 761 px. It draws at 2.00 × 1.14 Blocks, about 154 × 87 screen pixels. Cut (70,149)–(1468,910). Place (769,910) midway under the two Blocks. Both shoes meet the same line. This fits the 2.1 × 1.3 drawing space in [the picture list](../sandbox/look/step-1/list.mjs).
 
 The 1536 × 1024 sheet has a 68 px outside margin and no loose pixels. No cut gap is needed for a single piece. Nearest is Snare at **10.37**, none within 8. The vice and saw stay fixed. Keep the open slot between the jaws and the open spaces above and below the stretcher.
 
-At 77 px per Block it draws about 161 × 87 px. The brass handle slants out on the left. On the right the saw hangs on the front board, teeth down, so the tools from audition picture 61 remain visible from grass level. In my stills on ground C the grip and teeth stayed clear. On the cutout at 16 quarter-pixel offsets, in daylight and at 65 levels of simulated Meadow lamp light, the nearest after eight-bit rounding was Snare at **8.91**.
+The first trial at a uniform 670 sheet pixels per Block drew about 161 × 87 px. The brass handle slants out on the left. On the right the saw hangs on the front board, teeth down, so the tools from audition picture 61 remain visible from grass level. In my stills on ground C the grip and teeth stayed clear. On the cutout at 16 quarter-pixel offsets, in daylight and at 65 levels of simulated Meadow lamp light, the nearest after eight-bit rounding was Snare at **8.91**.
+
+The Art Director confirmed the cut, colours and even feet. The jaws and handle on one side and the saw grip and teeth on the other distinguish this from a Table in both lights. The independent scan at the original scale reached 8.41 from Snare with the warm lamp at full strength included.
+
+**Use the narrower placement everywhere.** At the original 670 px per Block on both axes, two adjacent benches share six screen columns of their top boards. At 700 horizontally and 670 vertically, both the review and my snapped pair showed zero shared columns at half alpha. This leaves a bench the same size when its neighbour appears. The Art Director measured a minimum of 8.37 at this scale. No colour change needed.
