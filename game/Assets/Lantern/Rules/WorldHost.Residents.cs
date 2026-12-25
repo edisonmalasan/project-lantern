@@ -82,10 +82,7 @@ namespace Lantern.Rules
         {
             Spot inside = JustInside(door, right);
             // Both are needed for any room, and cost next to nothing.
-            if (objects[door]?.Kind != ObjectKind.Door || !ResidentWays.Stands(world, inside)
-                || !WallType.Of(world[inside].Wall).IsBuilt)
-                return null;
-            return rooms.Fit(door, right) is FoundRoom found && found.Has(inside) ? found : null;
+            return ResidentWays.Stands(world, inside) && WallType.Of(world[inside].Wall).IsBuilt ? rooms.Fit(door, right) : null;
         }
 
         // The fewest steps, then the lower column, then row, then the left side. A room is promised to one, by every door.

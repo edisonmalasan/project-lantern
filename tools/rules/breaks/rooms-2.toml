@@ -110,8 +110,11 @@ new = 'true'
 [[break]]
 name = "a card does not hear of bosses"
 file = "game/Assets/Lantern/Rules/WorldRooms.cs"
-old = 'public void AllChanged() => OutdateWatches();'
-new = 'public void AllChanged() { }'
+old = '''
+sides.Clear();
+            OutdateWatches();'''
+new = '''
+;'''
 
 [[break]]
 name = "a cut-off corner is still a home"

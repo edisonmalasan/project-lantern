@@ -435,7 +435,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentKind.Crumb, Card(170).WaitingResident);
             Reopen();
             Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Walker));
-            Assert.IsTrue(Walker.Dropping);
+            Assert.AreEqual(0x84, harbour.Residents.Pack()[2]);
             host.Tick(8);
             Assert.AreEqual((ResidentAct.Housed, At(171)), (Walker.Act, Walker.Feet));
         }
@@ -628,6 +628,17 @@ namespace Lantern.Tests.Rules
             AtTheLamp();
             host.Tick(0.1);
             Assert.AreEqual((ResidentAct.Waiting, 0), (Walker.Act, harbour.Rooms.Looks));
+        }
+
+        [Test]
+        public void MoveInNeverTakesOneSideOfADoorForTheOther()
+        {
+            // A built wall on the open side too, so that it is looked at.
+            House(170);
+            truth[At(169)] = default(Block).Walled(WallKind.BuiltBrick);
+            AtTheLamp();
+            host.Tick(0.1);
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Walker));
         }
 
         [Test]
