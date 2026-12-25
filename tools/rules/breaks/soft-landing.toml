@@ -188,7 +188,7 @@ name = "any number is a time"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = '''ReadSpot(reader), ReadTime(reader));
 
-        public static void Write(BinaryWriter writer, MobState mob)'''
+        public static void Write(BinaryWriter writer, SnowBall ball)'''
 new = '''ReadSpot(reader), reader.ReadDouble());
 
-        public static void Write(BinaryWriter writer, MobState mob)'''
+        public static void Write(BinaryWriter writer, SnowBall ball)'''

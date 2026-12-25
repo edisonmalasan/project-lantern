@@ -123,7 +123,9 @@ namespace Lantern.Rules
         BossFires = 122,
         FlameLeaps = 123,
         LandedSoft = 124,
-        Uncles = 125
+        Uncles = 125,
+        Rolled = 126,
+        Ball = 127
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -155,7 +157,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 29;
+        public const ushort Version = 30;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -374,6 +376,25 @@ namespace Lantern.Rules
 
         public static JellyCushion ReadCushion(BinaryReader reader) =>
             new JellyCushion(ReadNumber(reader), ReadNumber(reader), ReadSpot(reader), ReadTime(reader));
+
+        public static void Write(BinaryWriter writer, SnowBall ball)
+        {
+            writer.Write((byte)ball.Size);
+            writer.Write(ball.FromX);
+            writer.Write(ball.FromY);
+            writer.Write(ball.ToX);
+            writer.Write(ball.ToY);
+            writer.Write(ball.LiesY);
+            writer.Write(ball.At);
+        }
+
+        public static SnowBall ReadBall(BinaryReader reader)
+        {
+            var size = (BallSize)ReadUpTo(reader, (int)BallSize.Large);
+            if (size == BallSize.None)
+                throw new InvalidDataException("That is no ball.");
+            return new SnowBall(size, ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
+        }
 
         public static void Write(BinaryWriter writer, MobState mob)
         {
@@ -721,7 +742,7 @@ namespace Lantern.Rules
 
         public static HurtBy ReadHurtBy(BinaryReader reader)
         {
-            byte of = ReadUpTo(reader, (int)HurtOf.Host);
+            byte of = ReadUpTo(reader, (int)HurtOf.Ball);
             return of > 0 ? new HurtBy((HurtOf)of, reader.ReadInt32(), ReadTime(reader), reader.ReadByte())
                 : throw new InvalidDataException("Something hurts.");
         }
