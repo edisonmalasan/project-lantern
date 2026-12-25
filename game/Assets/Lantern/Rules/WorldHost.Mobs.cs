@@ -44,11 +44,16 @@ namespace Lantern.Rules
                 return;
             bool coinsOnly = LeavesCoinsOnly(it, byHelper);
             GiveBack(mob);
-            foreach (int player in takingPart.Distinct().ToList())
+            var participants = takingPart.Distinct().ToList();
+            bool last = LastTrack(mob, participants, out var earlier);
+            foreach (int player in participants.Concat(earlier))
             {
                 if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
                     continue;
-                Loot loot = MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player), coinsOnly);
+                Loot loot = earlier.Contains(player) ? new Loot()
+                    : MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player), coinsOnly);
+                if (last && !coinsOnly)
+                    MobDrops.AddPackReward(loot, guest.Who.Finds.BadLuck, rolls, luck(player));
                 Takes(guest, loot);
                 guest.Send(Messages.Write(MessageKind.Got, writer =>
                 {
@@ -164,6 +169,7 @@ namespace Lantern.Rules
         private void Remove(int mob, MobEnd how)
         {
             MobsThere.Remove(mob);
+            tracks.Remove(mob);
             mobPulledAt.Remove(mob);
             spunAt.Remove(mob);
             oaks.Remove(mob);

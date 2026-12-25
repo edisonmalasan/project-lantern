@@ -10,6 +10,14 @@ namespace Lantern.Rules
     /// </summary>
     public static class MobDrops
     {
+        internal static void AddPackReward(Loot loot, BadLuck badLuck, Rolls rolls, int luck)
+        {
+            Mob line = Mob.Of(MobKind.NobodysTracks);
+            loot.Things.Add(new Stack(line.Material, 2));
+            if (badLuck.Happens(Odds.OfSpecial(Item.Of(line.Special).Rarity), Counter.Mob(line.Special), rolls, luck))
+                loot.Things.Add(new Stack(line.Special, 1));
+        }
+
         /// <summary>Coins, its material, its second thing if it has them, and its special thing, in this order.</summary>
         public static IReadOnlyList<LootLine> LinesOf(MobKind kind)
         {

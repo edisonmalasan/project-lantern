@@ -6,6 +6,14 @@ namespace Lantern.Rules
 {
     public sealed partial class WorldHost
     {
+        private sealed class TrackPack
+        {
+            public int Beaten;
+            public readonly HashSet<Guid> Participants = new HashSet<Guid>();
+        }
+
+        private readonly Dictionary<int, TrackPack> tracks = new Dictionary<int, TrackPack>();
+
         // Check all three before giving any of them a number. Each takes one place under every nearby cap.
         public IReadOnlyList<int> TryTracks(IReadOnlyList<Spot> places, IReadOnlyList<PlayerThere> players,
             IEnumerable<Spot> lamps)
@@ -29,7 +37,27 @@ namespace Lantern.Rules
                 bodies.Add(body);
                 pack.Add(new MobState(line.Kind, body.X, body.Y, true).Doing(MobAct.Hidden, clock));
             }
-            return pack.Select(MobsThere.Add).ToArray();
+            var family = new TrackPack();
+            int[] ids = pack.Select(MobsThere.Add).ToArray();
+            foreach (int id in ids)
+                tracks.Add(id, family);
+            return ids;
+        }
+
+        // Count defeats, not departures. A new Guest can take an old number but never their reward.
+        private bool LastTrack(int mob, IEnumerable<int> players, out List<int> earlier)
+        {
+            earlier = new List<int>();
+            if (!tracks.TryGetValue(mob, out TrackPack pack))
+                return false;
+            foreach (int player in players)
+                if (WhoIs(player) is SavedCharacter who)
+                    pack.Participants.Add(who.Id);
+            if (++pack.Beaten != 3)
+                return false;
+            earlier.AddRange(guests.Keys.Where(id => WhoIs(id) is SavedCharacter who && pack.Participants.Contains(who.Id))
+                .Except(players).OrderBy(id => id));
+            return true;
         }
     }
 }
