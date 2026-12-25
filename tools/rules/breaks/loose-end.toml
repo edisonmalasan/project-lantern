@@ -31,10 +31,10 @@ old = "Math.Clamp(player.Y,"
 new = "Math.Clamp(mob.Y,"
 
 [[break]]
-name = "a wall on the left is one Block nearer"
+name = "the arm skips the first Block on the left"
 file = "game/Assets/Lantern/Rules/Arm.cs"
 old = "(int)Math.Ceiling(from) - 1"
-new = "(int)Math.Ceiling(from)"
+new = "(int)Math.Ceiling(from) - 2"
 
 [[break]]
 name = "it passes through a Block at its top"
@@ -397,10 +397,10 @@ old = "=> hops.Put(at);"
 new = "{ }"
 
 [[break]]
-name = "it forgets where it is in the air"
+name = "the pot stays at takeoff height through the hop"
 file = "game/Assets/Lantern/Rules/WoundPot.cs"
 old = "it.At(here.X, here.Y, it.FacesRight)"
-new = "it.At(here.X, it.Y, it.FacesRight)"
+new = "it.At(here.X, it.FromY, it.FacesRight)"
 
 [[break]]
 name = "it forgets to let go of the old aim"
@@ -449,6 +449,18 @@ name = "nobody hears of the landing"
 file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
 old = "PotLanded?.Invoke(id, mob);"
 new = "{ }"
+
+[[break]]
+name = "the pot needs three rows of air to hop"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = "mob.Rows >= 2 || "
+new = ""
+
+[[break]]
+name = "the pot can climb a step of two"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = "JumpUp = mob.Hop.Step"
+new = "JumpUp = JumpUp"
 
 [[break]]
 name = "a hop on the level goes three far"
