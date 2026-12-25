@@ -346,6 +346,7 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `refuse.sold_out.do` | There are new ones in the next Bright. | Under it |
 | `refuse.sell_ground` | Crumb has enough ground already. | Stone, soil, snow, sand |
 | `refuse.sell_boss` | This is a piece of a boss. Keep it. | |
+| `refuse.sell_little` | This is worth less than a coin. | First tools, hammers, a hook, a Platform |
 | `refuse.sell_quest` | Somebody is waiting for this. | A thing of a Quest: the bun |
 | `refuse.sell_nothing` | You have nothing that Crumb would take. | Sell is empty |
 | `refuse.swap_three` | It takes 3 of the same kind. | A pile of 1 or 2, or Swap is empty |
