@@ -19,8 +19,20 @@ new = ""
 [[break]]
 name = "a board underfoot gives no landing"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = " || Board(world[Below(at)])"
-new = ""
+old = "world[Below(at)].CarriesFeet"
+new = "world[Below(at)].IsSolid"
+
+[[break]]
+name = "the baker cannot stand on loose ground"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "world[Below(at)].CarriesFeet"
+new = "(world[Below(at)].HoldsThread || Board(world[Below(at)]))"
+
+[[break]]
+name = "a loose wall gives a grip"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "world[Beside(at, side)].HoldsThread"
+new = "world[Beside(at, side)].IsSolid"
 
 [[break]]
 name = "one clear Spot is tall enough"
@@ -31,8 +43,8 @@ new = ""
 [[break]]
 name = "a climb goes on in thin air"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = "return Grip(world, from) && (to.Y != exitRow"
-new = "return (to.Y != exitRow"
+old = "return Grip(world, from) && (Grip(world, to)"
+new = "return (Grip(world, to)"
 
 [[break]]
 name = "the last rise needs a grip at the top"
@@ -62,6 +74,18 @@ new = "return (Stands(world, from) || Grip(world, from)) && Stands(world, to)"
 name = "no diagonal step up to the left"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
 old = "Visit(-1, 1);"
+new = ""
+
+[[break]]
+name = "no diagonal step up to the right"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Visit(1, 1);"
+new = ""
+
+[[break]]
+name = "no diagonal step down to the right"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Visit(1, -1);"
 new = ""
 
 [[break]]
@@ -125,21 +149,27 @@ old = ", IsOfTheWorld: true"
 new = ""
 
 [[break]]
-name = "a newly sealed lip is a ladder"
+name = "a ledge beside the climb is taken for the lip"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = "if (from.Y == exitRow && !Stands(world, from) && Lip(world, from))"
-new = "if (false)"
+old = "!Grip(world, at) && Clear(world, Below(at))"
+new = "Clear(world, Below(at))"
 
 [[break]]
-name = "new walls at the lip prevent retreat"
+name = "the baker hangs in the air when both exits close"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = " && (at.Y != exitRow || !Lip(world, at))"
-new = ""
+old = "return Beside(at, 1);\n            return Below(at);"
+new = "return Beside(at, 1);\n            return null;"
+
+[[break]]
+name = "new walls at the lip give no grip"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (Stands(world, at) || Grip(world, at))\n                return null;"
+new = "if (Stands(world, at)) return null;"
 
 [[break]]
 name = "a saved lip takes a tunnel before a clear bank"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = "if (at == feet && MustExit(world, at, exitRow))"
+old = "if (at == feet && MustExit(world, at))"
 new = "if (false)"
 
 [[break]]
@@ -157,8 +187,8 @@ new = "Clear(world, at) && (wasDropping"
 [[break]]
 name = "a drop passes the first landing"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = "if (Stands(world, at))\n                return null;"
-new = "if (false) return null;"
+old = "if (Stands(world, at) || Grip(world, at))"
+new = "if (Grip(world, at))"
 
 [[break]]
 name = "a drop through the bottom never counts as a fall"

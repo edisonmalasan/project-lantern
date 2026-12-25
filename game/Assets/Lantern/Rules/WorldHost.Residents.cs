@@ -47,7 +47,7 @@ namespace Lantern.Rules
 
         private Stack<Spot> WayToLamp(Spot at)
         {
-            var ways = new ResidentWays(world, at, plan.Start.Y);
+            var ways = new ResidentWays(world, at);
             Spot? goal = ResidentWays.ByLamp(plan, objects,
                 spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
             return goal is Spot to ? ways.To(to) : null;
@@ -66,7 +66,7 @@ namespace Lantern.Rules
             bool first = true;
             while (true)
             {
-                if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek(), plan.Start.Y))
+                if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek()))
                 {
                     checkWay = false;
                     dropping = ResidentWays.Drops(world, at, dropping);
@@ -83,7 +83,7 @@ namespace Lantern.Rules
                 if (wayHome != null)
                     step = wayHome.Peek();
                 else if (ResidentWays.Clear(world, at))
-                    step = ResidentWays.DownOrOff(world, at, plan.Start.Y, dropping);
+                    step = ResidentWays.DownOrOff(world, at, dropping);
                 else
                     step = ResidentWays.Escape(world, at);
                 if (step?.Y < 0 || step == null && !ResidentWays.Clear(world, at))

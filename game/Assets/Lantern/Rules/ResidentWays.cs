@@ -13,35 +13,32 @@ namespace Lantern.Rules
 
         private static bool Board(Block it) => it.Shape == BlockShape.Platform && it.CarriesFeet;
         internal static bool Clear(World world, Spot at) => !world[at].IsSolid && !world[new Spot(at.X, at.Y + 1)].IsSolid;
-        internal static bool Stands(World world, Spot at) => at.Y > 0 && Clear(world, at)
-            && (world[Below(at)].HoldsThread || Board(world[Below(at)]));
+        internal static bool Stands(World world, Spot at) => at.Y > 0 && Clear(world, at) && world[Below(at)].CarriesFeet;
 
+        // Loose ground carries feet, but gives no hold.
         private static bool Bank(World world, Spot at, int side) =>
             world.Contains(Beside(at, side)) && world[Beside(at, side)].HoldsThread;
 
         internal static bool Grip(World world, Spot at) =>
             Bank(world, at, -1) || Bank(world, at, 1) || Board(world[at]);
 
+        // Above the last grip. Walls built here make it one more row of the shaft.
         internal static bool Lip(World world, Spot at) =>
-            Clear(world, Below(at)) && Grip(world, Below(at));
+            !Grip(world, at) && Clear(world, Below(at)) && Grip(world, Below(at));
 
         // A broken climb can wait on a grip. Once falling, a wall is no landing.
         internal static bool Drops(World world, Spot at, bool wasDropping) =>
             Clear(world, at) && !Stands(world, at) && (wasDropping || !Grip(world, at) && !Lip(world, at));
 
-        private static bool MustExit(World world, Spot at, int? exitRow) =>
-            !Stands(world, at) && Lip(world, at) && (at.Y == exitRow || !Grip(world, at))
-                && (Stands(world, Beside(at, -1)) || Stands(world, Beside(at, 1)));
+        private static bool MustExit(World world, Spot at) =>
+            !Stands(world, at) && Lip(world, at) && (Stands(world, Beside(at, -1)) || Stands(world, Beside(at, 1)));
 
         // Without a full route take the bank if possible, otherwise go back down to the grip.
-        internal static Spot? DownOrOff(World world, Spot at, int exitRow, bool dropping)
+        internal static Spot? DownOrOff(World world, Spot at, bool dropping)
         {
             if (dropping)
                 return at.Y == 0 || Clear(world, Below(at)) ? Below(at) : (Spot?)null;
-            if (Stands(world, at))
-                return null;
-            // Closing the exits may itself add two grips. At the lip, retreat one row even then.
-            if (Grip(world, at) && (at.Y != exitRow || !Lip(world, at)))
+            if (Stands(world, at) || Grip(world, at))
                 return null;
             if (Stands(world, Beside(at, -1)))
                 return Beside(at, -1);
@@ -59,7 +56,7 @@ namespace Lantern.Rules
             return null;
         }
 
-        internal static bool CanStep(World world, Spot from, Spot to, int? exitRow)
+        internal static bool CanStep(World world, Spot from, Spot to)
         {
             if (!Clear(world, to))
                 return false;
@@ -67,10 +64,8 @@ namespace Lantern.Rules
             {
                 if (from.Y > to.Y)
                     return Grip(world, to);
-                if (from.Y == exitRow && !Stands(world, from) && Lip(world, from))
-                    return false;
                 // A last rise without a new grip needs somewhere to step off.
-                return Grip(world, from) && (to.Y != exitRow && Grip(world, to) || Stands(world, to)
+                return Grip(world, from) && (Grip(world, to) || Stands(world, to)
                     || Stands(world, Beside(to, -1)) || Stands(world, Beside(to, 1)));
             }
             if (from.Y == to.Y)
@@ -81,7 +76,7 @@ namespace Lantern.Rules
             return Stands(world, from) && Stands(world, to) && Clear(world, corner);
         }
 
-        internal ResidentWays(World world, Spot feet, int? exitRow = null)
+        internal ResidentWays(World world, Spot feet)
         {
             var queue = new Queue<Spot>();
             reached.Add(feet, (feet, 0));
@@ -92,7 +87,7 @@ namespace Lantern.Rules
                 void Visit(int dx, int dy)
                 {
                     var to = new Spot(at.X + dx, at.Y + dy);
-                    if (reached.ContainsKey(to) || !CanStep(world, at, to, exitRow))
+                    if (reached.ContainsKey(to) || !CanStep(world, at, to))
                         return;
                     reached.Add(to, (at, reached[at].Steps + 1));
                     queue.Enqueue(to);
@@ -101,7 +96,7 @@ namespace Lantern.Rules
                 Visit(1, 0);
                 // On reopening at the lip, take a bank first. The search has already visited the lip,
                 // so it cannot send the baker straight back from that bank to the shaft.
-                if (at == feet && MustExit(world, at, exitRow))
+                if (at == feet && MustExit(world, at))
                     continue;
                 Visit(0, 1);
                 Visit(0, -1);
