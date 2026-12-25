@@ -302,7 +302,7 @@ new = 'x, y, Radius, true);'
 [[break]]
 name = "a swing is no shot"
 file = "game/Assets/Lantern/Rules/Shot.cs"
-old = 'weapon == null || weapon.Style != HandStyle.Wound && weapon.Style != HandStyle.Candle'
+old = 'weapon == null || !weapon.Shoots'
 new = 'weapon == null'
 
 [[break]]

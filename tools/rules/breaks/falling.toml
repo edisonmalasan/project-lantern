@@ -279,13 +279,13 @@ new = '!IsShut(spot)'
 
 [[break]]
 name = "Footing: an open door is shut"
-file = "game/Assets/Lantern/Rules/Footing.cs"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = ' && !there.IsOpen'
 new = ''
 
 [[break]]
 name = "Footing: everything is a shut door"
-file = "game/Assets/Lantern/Rules/Footing.cs"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = 'there.Kind == ObjectKind.Door && '
 new = ''
 

@@ -366,6 +366,7 @@ namespace Lantern.Rules
             TakeOldCoins();
             FollowTargets();
             TendWhatStands();
+            TendJelly();
             StepHelpers(passed);
             TellWhatStands();
             PlayBoxes();

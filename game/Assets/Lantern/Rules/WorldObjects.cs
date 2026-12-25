@@ -23,6 +23,9 @@ namespace Lantern.Rules
         /// <summary>For a Street Lamp and a Grumpy Box: nothing stands there, neither of this list nor one of them.</summary>
         public bool IsFree(Spot spot) => this[spot] == null && !Lamps.Takes(spot) && !Boxes.Takes(spot);
 
+        /// <summary>Whether a door there is shut: nobody gets through.</summary>
+        public bool IsShutDoor(Spot spot) => this[spot] is WorldObject there && there.Kind == ObjectKind.Door && !there.IsOpen;
+
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
         /// <summary>
