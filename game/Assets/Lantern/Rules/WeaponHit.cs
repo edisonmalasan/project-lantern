@@ -17,26 +17,35 @@ namespace Lantern.Rules
         /// <summary>The Mob's number, or the boss's; of a Snare the number of the boss whose it is.</summary>
         public readonly int Number;
 
-        internal HitTarget(HitOn on, int number)
+        /// <summary>
+        /// Of a Boss Part: which one, if the boss has several (BossPart.Number). 0 is the one that BossState.PartHealth is of.
+        /// </summary>
+        public readonly byte Part;
+
+        internal HitTarget(HitOn on, int number, byte part = 0)
         {
             On = on;
             Number = number;
+            Part = part;
         }
 
         public static HitTarget Mob(int mob) => new HitTarget(HitOn.Mob, mob);
         public static HitTarget Boss(int boss) => new HitTarget(HitOn.Boss, boss);
-        public static HitTarget BossPart(int boss) => new HitTarget(HitOn.BossPart, boss);
+        public static HitTarget BossPart(int boss, byte part = 0) => new HitTarget(HitOn.BossPart, boss, part);
         public static HitTarget Snare(int boss) => new HitTarget(HitOn.Snare, boss);
 
         public bool IsBoss => On == HitOn.Boss || On == HitOn.BossPart;
 
         /// <summary>
-        /// The number WeaponHost knows it by. A boss and its Boss Part have the same, so one blow hurts one of the two. Mobs
-        /// are counted from 1, and bosses up to 65535.
+        /// The number WeaponHost knows it by. A boss and its Boss Part have the same, so one blow hurts one of the two. One of
+        /// several parts has its own, unless WorldHost.EnemyOf knows better. Mobs are counted from 1, and bosses up to 65535.
         /// </summary>
-        internal int Enemy => On == HitOn.Mob ? Number : On == HitOn.Snare ? -100_000 - Number : -1 - Number;
+        internal int Enemy => On == HitOn.Mob ? Number
+            : On == HitOn.Snare ? -100_000 - Number
+            : Part > 0 ? -1_000_000 - Number * 256 - Part
+            : -1 - Number;
 
-        public override string ToString() => $"{On} {Number}";
+        public override string ToString() => Part > 0 ? $"{On} {Part} of {Number}" : $"{On} {Number}";
     }
 
     /// <summary>
