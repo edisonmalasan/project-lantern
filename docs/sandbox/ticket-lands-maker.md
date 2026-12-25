@@ -104,7 +104,7 @@ Q21 was the Lead Programmer's; the Producer asked me. **Lead Programmer: the mes
 | **Speed** | Gathers to 16 Blocks a second (guess) |
 | **How much** | One column moves as **one piece, 16 Blocks at most;** the rest follows 0.5 s later. **32 pieces** in the air in the whole World; more wait in turn |
 | **Landing** | On the first thing that holds. An object counts as ground, nothing is broken by it. Loose items there move up on top |
-| **In the way** | A player or Mob in the column is hurt once, never to their last health, and **pushed out to the nearest space,** never buried. How much: Game Designer |
+| **In the way** | A player in the column is pushed to the nearest space and loses up to 10 health once per piece, leaving at least 1. **Lift a Mob onto the landed column** without damage. Keep its horizontal position if the whole body fits. Under a low roof use the nearest clear space it fits in, left on a tie. If trapped, leave the obstructing Blocks as loose items instead. Never bury it or award a kill. Test a pair of Mobs under one piece, a low roof and a sealed pocket, including when saving |
 
 **The World while it falls:** the Blocks leave their Spots when the piece starts and are written at the bottom when it lands. **A save never holds one in the air:** the Host lands them all before it copies the World.
 

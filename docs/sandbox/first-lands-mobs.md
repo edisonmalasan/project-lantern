@@ -209,12 +209,17 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| The warning | One arm unwinds from the shoulder, its end glows: 0.6 s |
-| The arm | 4 far, 1 high, at your height. Stops at a Block |
-| **The loose end** | Trails 1.5 behind it. **Tap the thread on it: it is not pulled, it spins** for 1.5 s, loses 10 health and hurts nobody. Once in 3 s |
-| Hurt | At half its health only one arm is left, and its rest is 2.0 s |
-| **The lizard** | Beaten the first time, it runs off with the end and winds up the nearest pot or pillar within 8: 1 × 1.5, 10 health, only hops towards you and pushes. Nothing near: it shrugs, and that is the end |
-| Drops | 1 to 3 bandage. 1 in 3: a pot's find. Special: *Shopping List*, 1 in 10: shows three things of this land you have not met |
+| The warning | At the start of the 0.6 s the shoulder unwinds. Show the whole reach. Fix the side (right on a tie) and aim level at the player's middle, keeping the whole arm within the mummy's height. Its centre is 0.5 to 1.4 above the feet |
+| The arm | From its front, 4 far, 1 high, in 0.2 s. Solid Blocks and shut doors stop it. Platforms let it through. New cover can shorten the blow, digging cannot lengthen the warning. Each player once for 26 on the way out. No return hit |
+| Hurt | At 20 health or less one arm is left. The next rest takes 2 s instead of 1.4. Finish the current action once. The lizard peeps out but has no separate hit or bonus |
+| **The loose end** | Tap the tip, a square of side 0.5 centred 1.5 behind the back and 0.5 above the feet. If the line from the body to its centre is blocked, there is no tip to take. You need a clear line and the usual 6 to its centre. Hold or tap the body as usual |
+| **The spin** | A tap on the tip cancels the warning, ends Stuck and frees it from a wall. It spins in place for 1.5 s, can fall and be hit, cannot attack or be pulled. Then it can warn at once. Exactly 10 health lost at the start, credited to the tapper, even the last 10. No weapon effects. Once in 3 s from the start for everybody together, separate from body pulls. A tap during the strike or while waiting costs nothing and does nothing |
+| **The lizard** | First defeat, even by fire or a spin. At once borrow the nearest pot's shape within 8 straight from the middle of its feet to the pot's bottom centre, with support and room for 1 ? 1.5. Ties left then lower. **The pot stays, with its find.** Pillars count the same when they exist. No fit means the lizard shrugs and the fight ends here |
+| **One last hop** | Same Mob number and participants, 10 fresh health. End the old threads, effects, timers and spin. No loose end. It sees 10 and hops towards you like a Gulp, up to 2 across and 1.5 high, 0.5 s in the air on level ground and 0.3 s on the ground. The Host shows the landing as it sets off |
+| Push | Only on arrival at that landing, each standing player touching its side or overlapping it moves 1 away on their own PC, up to a wall. Exactly centred goes the way it faces. No damage, separate warning or extra wait. A pull that interrupts a hop gives no landing push |
+| Drops | Only at final defeat, once per participant. 6 coins and 1 to 3 bandage. 1 in 3 gives a stage 2 Dunes pot's find, oil for Light. Special: *Shopping List*, 1 in 10, Ticking, stage 2. Later it shows three things of this land you have not met |
+
+**Test together.** Dig out the warned wall, then step beyond its old face. No hit. Two taps at once take 10 altogether. A last tap beside a pot exactly 8 away starts the new body. A friend finishes it. Both get one roll and can still break the original pot.
 
 ### Four-Hump
 
