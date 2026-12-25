@@ -625,23 +625,9 @@ You hold a thing and touch the water. A small card asks. **Nothing ever happens 
 
 [Who sells what](crafting-and-home.md#who-sells-what-steps-2-to-4). The [first sketch](screens-and-controls.md#a-residents-shop) shows later things: Tunings, "happy, 10% less", the Washing Line.
 
-**E on Crumb** opens a short list, like the list of a thing:
+**E on Crumb** opens [the balloon with its list](#ask-crumb-step-2-ticket-2i). "Shop" is its first line. It works the same wherever Crumb is, also at the first lamp without a room.
 
-```
-   +----------------------------------------------+
-   |  (Crumb)  "Fresh today.                      |
-   |           I can't promise which today."      |
-   |                                              |
-   |  > Shop                                      |
-   |    What is this for?                         |
-   |    What now?                                 |
-   |    Carry the bun to Peg                      |
-   +----------------------------------------------+
-```
-
-The last line stands there only while there is such an errand. B or Escape is "bye". It works the same wherever Crumb is, also at the first lamp without a room.
-
-**It follows ticket 2H** (`ticket-shop.md`). Where I would change the ticket, it says so at the end; until then the ticket counts.
+**It follows [ticket 2H](ticket-shop.md),** which has taken over the five changes I asked for.
 
 **Shop: three tabs, one job each.** LT and RT (Z and X) turn them.
 
@@ -653,8 +639,8 @@ The last line stands there only while there is such an errand. B or Escape is "b
 |   Rest potion            30   |  (its card)                  |
 |                               |                              |
 | Just sold            1-6 of 14|  3 coins each, 36 for all    |
-| > Button, 12             36   |  Same price, until you close |
-|   Paper wing              3   |  the shop.                   |
+| > Button, 12             36   |  Same price, until a minute  |
+|   Paper wing              3   |  after the shop closes.      |
 |   Stray Hand             16   |                              |
 |   Felt, 40               80   |  [Buy]   36 coins            |
 |   Lead pipe, 4           12   |                              |
@@ -676,7 +662,7 @@ The last line stands there only while there is such an errand. B or Escape is "b
 | | In place of [Buy] | What helps |
 |---|---|---|
 | Too few coins | *"12 coins short"* | Sell something else; the row waits |
-| No room for all of it | *"Your bag is full."* | Sell something else, a whole pile; the row waits |
+| No room for all of it | *"No room for all 12."* | Sell something else, a whole pile, or close, throw something away and come back within the minute |
 | Both | The coins first, as the Host looks | |
 
 ```
@@ -740,15 +726,15 @@ The first that is true, in this order:
 ```
 
 - **First what you give,** then A or right to the other side, then what you get. Left goes back to the first side. **B always closes,** here as in every screen.
-- **Left is one row for each place in your bag,** not for each kind, because all three must come from one place. So Button can stand there twice. A place with fewer than 3 is pale: *"It takes 3 of the same kind."* A favourite is pale too, with its own line. Boss's pieces, Blocks and things of a Quest are not in the list.
+- **Left is one row for each place in your bag,** not for each kind, because all three must come from one place. So Button can stand there twice. A place with fewer than 3 is pale: *"It takes 3 from one pile."* A favourite is pale too, with its own line. Boss's pieces, Blocks and things of a Quest are not in the list.
 - **Right are materials of the same stage or lower that you have held once,** without the one you give. Under them, always in view, the others are only counted: *"And 5 you do not know yet."* If you know none, that line stands alone and there is no [Swap].
 - **A swaps once.** Held, it waits half a second and then goes on, because a swap is final; the "times" count down. No room: *"Your bag is full."* in place of [Swap].
 
 **A held button never leaves its row.** When the pile is gone, or the row, nothing more happens until you let go. So nobody sells or swaps the next thing by holding too long.
 
-**When a hit shuts the shop**
+**When the shop shuts**
 
-It shuts when a hit takes health from you or from Crumb, when you fall, and when you are more than 5 Blocks away, pushed or on foot. The setting "a hit closes the screen" does not change that. At a hit or a fall the help line says for 5 seconds *"The shop closed, because somebody was hit."*
+It shuts when you close it, when a hit takes health from you or from Crumb, when one of you falls, and when you are more than 5 Blocks away, pushed or on foot. The setting "a hit closes the screen" does not change that. At a hit or a fall the help line says for 5 seconds *"The shop closed, because somebody was hit."*
 
 If "Just sold" has rows, one line stays at the lower right, lowest among the picked-up things:
 
@@ -759,8 +745,8 @@ If "Just sold" has rows, one line stays at the lower right, lowest among the pic
 
 - **The ring runs empty and the number counts the seconds down from 60.** So it is a shape and a number, never colour alone. It does not blink and makes no sound: you are in a fight.
 - **For you only,** and only if there is something to take back.
-- **Open the shop again in time,** and it is on the tab where you were, with the same rows; the line goes. A second hit meanwhile does not begin the 60 seconds anew.
-- At 0 the line goes without a word. It goes at once when Crumb falls, because nobody can open that shop before the next Bright.
+- **Open the shop again in time,** and it is on the tab where you were, with the same rows; the line goes. A hit while it is shut does not begin the 60 seconds anew; closing it again does.
+- At 0 the line goes without a word. It stays when Crumb falls: the next Bright may be a second away.
 - **A button that was down when the shop shut does nothing until you press it again.** Otherwise A would jump and X strike.
 
 **With a controller, all of it**
@@ -790,25 +776,75 @@ If "Just sold" has rows, one line stays at the lower right, lowest among the pic
 | Too few coins | The price stays readable, and in place of [Buy]: *"12 coins short"* |
 | No Rest potion left today | *"No more for you today."*, and under it *"There are new ones in the next Bright."* If the Bright comes while you look, [Buy] is back |
 | Your bag is full | *"Your bag is full."* Nothing is paid |
-| Nothing to sell, nothing to swap | *"You have nothing that Crumb would take."* · *"It takes 3 of the same kind."* |
+| Nothing to sell, nothing to swap | *"You have nothing that Crumb would take."* · *"It takes 3 from one pile."* |
 | The Host has not answered yet | The button stays pressed in, and nothing else can be bought, sold or swapped so long |
 | The Host says it has changed | The list is drawn anew, without words; nothing was paid |
-
-**What I would change in the ticket**
-
-1. **Keep "Just sold" for 60 seconds however the shop closes, also by choice.** B is one press and closes everything, so today one slip makes every sale final. And whoever has a full bag must close the shop to throw something away, which loses the very row they wanted. One rule instead of two; nobody can gain by it, because the price is the same.
-2. **`Counter` must say how long the 60 seconds still last.** It has no such number now, and a Guest's PC cannot draw the ring without it.
-3. **"It takes 3 of the same kind." is wrong for 2 and 2 Buttons in two places:** they have 4. Better: *"It takes 3 from one pile."*
-4. **"Your bag is full." is wrong when only a part of a row would fit.** Better a line of its own, such as *"No room for all 12."*
-5. **More than 5 Blocks away should count on foot too,** not only when pushed: with a keyboard you can walk while the shop is open. Drawn so.
 
 **Peg's shop** is the same page with one tab, Buy: Door 12, Timber furniture 40 each, and **Pot of paint 12**. A on the pot opens the 15 colours above, each with its pattern and how much you have. Peg buys nothing: *"Peg only sells. Crumb takes everything."*
 
 **What is not there before step 3:** a price that says why it is lower. In step 2 every price is the plain one.
 
+### Ask Crumb (step 2, ticket 2I)
+
+The rules are in [ticket 2I](ticket-ask-crumb.md), the words in [the words of step 2](words-step-2.md#what-you-can-ask). **Wireframes, not paintings:** figures, land and letters stand in for the real ones. Of the look they show only what [decision 74](../decisions.md) asks of a screen: one deep field, thin dark lines, a pale rule that fades out, one small mark on the chosen row.
+
+| | |
+|---|---|
+| ![The balloon at 1920 × 1080](look/ask-crumb/balloon-1920.png) | 1920 × 1080, keyboard, with the longest line Crumb has: 69 letters |
+| ![The balloon at 1280 × 720](look/ask-crumb/balloon-1280.png) | The same at 1280 × 720, controller. Everything is two thirds as large, the letters 20 |
+| ![The card at 1920 × 1080](look/ask-crumb/card-1920.png) | "What is this for?", for a Button |
+
+`node docs/sandbox/look/ask-crumb/make.mjs` draws and measures them.
+
+**Asking**
+
+| | Keyboard and mouse | Controller |
+|---|---|---|
+| Begin, within 3 Blocks of Crumb | E | Tap D-pad up |
+| Choose a line | Up, Down, or point at it | Left stick or D-pad |
+| Ask it; ask it again | Enter or click | A |
+| Close, from anywhere | Escape, Tab or E | B |
+
+- **One balloon, with what Crumb says on top and what you can ask below.** It opens with one of Crumb's greetings. The answer takes the greeting's place, and the frame stays on "What now?", so pressing again is asking again.
+- **One press, one answer.** Holding goes on to nothing. The words are there at once and stay until you ask or close; no clock takes them away.
+- **The small rings on the row** say how many answers there are, and the full one which you hear. Without them nobody would know that asking again brings something else.
+- The errand's line stands there only while there is one.
+- **If Crumb stands at a lamp,** E is the lamp's as long as touching it would do something, then Crumb's. The help line names which.
+
+**The balloon**
+
+- 684 wide, letters 30, lines of 38. The rows are 46 high.
+- **Two lines are enough for every line of Crumb's,** also a third longer in Segoe UI and Arial. In the broad Verdana and a third longer it can be three. Then the upper edge goes up; **the rows never move** under your finger. The real typeface has still to be measured.
+- Its middle is over Crumb, its lower edge 90 above the cap, so that the open bag over a friend beside Crumb stays in view. It keeps clear of the friends' rows, the bar and the screen's edge. With no room above, it stands beside Crumb, on the side away from you.
+- **It stays still on the screen while you read.** Only its tail follows Crumb.
+- Warnings of attacks are drawn over it, as over everything.
+
+**"What is this for?"**
+
+- The balloon goes, and the right half opens: your bag on top, the card of the thing in the frame below. Moving the frame changes the card at once, because this PC works it out alone.
+- **A goes into the card,** to the first underlined name; from there the arrows go from name to name. A on a name opens its card, with "Back" as its first line. A Mob's name is not underlined: it opens nothing.
+- Each row has room for two lines of names, *It comes from* for four. Then *"and 4 more"*: choose it, and the whole card takes the place of the bag, with "Back" on top.
+- *"No idea. But I'd keep it."* stands under the thing's name, over the four rows.
+- What you wear is not in the bag; take it off to ask. The tools in place 1 are pale for the same reason. An empty place shows no card.
+- **B closes everything.** Talking to Crumb again begins anew.
+
+**It closes** when you close it, when you are more than 5 Blocks away, when a hit takes health from you, and when you or Crumb falls. Without a word, and nothing runs on: nothing can be lost here. A button that was down does nothing until you press it again. **The game never waits:** with the keyboard you can go on walking with A and D.
+
+**Up to four at once**
+
+- Everybody has their own balloon on their own screen and is at their own place in the talk. Nobody waits, and nothing is sent for it.
+- You see that a friend is asking by the small open bag over their head, not what they hear.
+- Crumb turns to nobody. A hit on one closes only theirs.
+
+**What the ticket still needs for this**
+
+1. **A line for the help line at Crumb.** There is none for talking to somebody. I suggest `help.talk`, "Talk to {resident}".
+2. **`CrumbTalk` must say how many answers there are now and which one this is,** not only the key of the next. Otherwise there are no rings.
+3. **Crumb may walk off while you read,** because `Shops.IsBusy` is only for the shop. After 5 Blocks the balloon closes in the middle of a sentence. It is rare, only when a room has just become ready. Better: Crumb waits until nobody is within 3 Blocks, 10 seconds at most. The Host can see that by itself, without a message.
+
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 
-In step 2 you ask Crumb: choose the line, then a thing from your bag. The rows whose rules are not built yet are left out until they are.
+How it is in step 2: [Ask Crumb](#ask-crumb-step-2-ticket-2i), with four rows and Crumb's words. The drawing here shows step 5a.
 
 One card for every thing in the game, from any list, also from a chest or the notebook.
 
@@ -1697,7 +1733,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 3. two places on the display (section 1) overlap;
 4. a sketch is wider or longer than its screen has room for at letters of 27.
 
-**Result on 2026-12-25:** 81 jobs, 565 buttons in 12 situations, 15 places, 42 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
+**Result on 2026-12-25:** 81 jobs, 565 buttons in 12 situations, 15 places, 41 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
 
 `python tools/screens_check_test.py` breaks each of these in a copy, 16 ways, and checks that it is found.
 
@@ -1778,7 +1814,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 - **Artist and Art Director:** what a character may choose in step 4 (its questions stand there); the face at 24; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
 - **Writer, for step 1 (#55):** three lines for hours, `played.less` "less than an hour", `played.one` "one hour", `played.many` "{number} hours", used by `who.line` and `where.line` in place of "{hours} hours"; a `who.line` without health and Light; `load.character_in_use` "This character is already open in another game."; `friend.arrow` in two lines, the name and "{number} Blocks", with a `.one`.
 - **Open from the screens of step 2,** each with what I took meanwhile:
-  - *Game Designer:* do Sell and Swap need a stack of 3 of *one* kind? Taken: yes. May a swap be taken back? Taken: no, only sales. Is "Just sold" kept for a minute after a hit? Taken: yes. **Five changes to ticket 2H** stand at the end of [Crumb's shop](#crumbs-shop-as-step-2-has-it).
+  - *Game Designer:* do Sell and Swap need a stack of 3 of *one* kind? Taken: yes. May a swap be taken back? Taken: no, only sales. Is "Just sold" kept for a minute after a hit? Taken: yes. *Now decided in [ticket 2H](ticket-shop.md): kept for a minute however the shop closes.*
   - *Game Designer:* a room with a gap: is what stands inside still counted? Taken: yes, up to the gap.
   - *Writer:* all sentences of these five screens are now those of `words-step-2.md`; its keys are the ones to use.
   - *Gameplay Programmer (2C):* on the back, holding use fills a **box**, not a line, and Z chooses among four walls, so the wall that is asked for need not be the Block in the hand. The Host takes loose walls first, then one Block for four.
