@@ -33,6 +33,15 @@ namespace Lantern.Rules
             _ => BeforeTheSlope(world)
         }, StuckFlames.LightBlocks);
 
+        /// <summary>Its middle, a little off its side, so that it sees past its own Block.</summary>
+        public (float X, float Y) Middle(World world)
+        {
+            CellSide side = Side;
+            CellShape.Side edge = Array.Find(CellShape.Of(world[Spot].Shape).Sides, one => one.Name == side);
+            double across = edge.ToX - edge.X, up = edge.ToY - edge.Y, off = 0.25 / Math.Sqrt(across * across + up * up);
+            return ((float)(Spot.X + (edge.X + edge.ToX) / 2 + up * off), (float)(Spot.Y + (edge.Y + edge.ToY) / 2 - across * off));
+        }
+
         // A slope is solid for light, so what shone from its own Spot would be nearly gone at once. Its face looks up
         // or down, and to one side; if both of those Spots are solid, it shines from its own after all.
         private Spot BeforeTheSlope(World world)
@@ -62,6 +71,16 @@ namespace Lantern.Rules
 
         /// <summary>The next to go out comes first.</summary>
         public IReadOnlyList<StuckFlame> All => flames;
+
+        /// <summary>The one on this side of this Block, if there is one.</summary>
+        public StuckFlame? Of(Spot spot, CellSide side)
+        {
+            int there = flames.FindIndex(one => one.Spot == spot && one.Side == side);
+            return there >= 0 ? flames[there] : (StuckFlame?)null;
+        }
+
+        /// <summary>It has leapt.</summary>
+        public void Remove(Spot spot, CellSide side) => flames.RemoveAll(one => one.Spot == spot && one.Side == side);
 
         /// <summary>
         /// A flame meets this side of this Block. False if nothing can stick there. A side that has one already keeps it,

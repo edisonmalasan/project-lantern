@@ -1,0 +1,39 @@
+namespace Lantern.Rules
+{
+    // The candle's stuck flames that are hit, and what sets on fire (#82).
+    public sealed partial class WeaponHost
+    {
+        /// <summary>
+        /// A player's PC says that a use hit the flame on this side of this Block, anybody's. If the answer is None, it may leap.
+        /// </summary>
+        public HitRefusal HitFlame(int player, int use, World world, Spot spot, CellSide side, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            // The flame that sticks makes the one that is there burn as if new: Stick.
+            if (made.Blow.Weapon == ItemKind.PocketCandle && made.Blow.Strength == 2)
+                return HitRefusal.UnknownUse;
+            if (!(Flames.Of(spot, side) is StuckFlame flame) || !world.Contains(spot))
+                return HitRefusal.NothingThere;
+            bool shot = Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;
+            if (made.Flames.Contains((spot, side)) || shot && (made.Struck.Count > 0 || made.Stuck))
+                return HitRefusal.AlreadyHit;
+            (float x, float y) = flame.Middle(world);
+            if (!CanReach(player, made, new Body(x, y, 2 * Shot.Radius, 2 * Shot.Radius), world, now))
+                return HitRefusal.TooFar;
+            // A hit of a pull-out is its blow.
+            if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
+                return HitRefusal.NothingThere;
+            made.Flames.Add((spot, side));
+            made.Stuck |= shot;
+            return HitRefusal.None;
+        }
+
+        /// <summary>How whom this use hit burns, if they do.</summary>
+        public Burn? BurnOf(int player, int use) =>
+            Find(player, use) is Made made && made.Blow.IsBig ? find(made.Blow.Weapon).Big.Burns : null;
+    }
+}

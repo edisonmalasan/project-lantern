@@ -56,6 +56,8 @@ namespace Lantern.Rules
         UseUp = 43,
         HoldLamp = 44,
         StopShot = 45,
+        // 46 to 48 are given out, to #80 and #83.
+        HitFlame = 49,
 
         // From the Host.
         Welcome = 64,
@@ -109,7 +111,10 @@ namespace Lantern.Rules
         Worn = 114,
         PorchLights = 115,
         MothsFly = 116,
-        ShotStopped = 117
+        ShotStopped = 117,
+        // 118 to 121 are given out, to #80 and #83.
+        BossFires = 122,
+        FlameLeaps = 123
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -141,7 +146,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 16;
+        public const ushort Version = 17;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -340,6 +345,7 @@ namespace Lantern.Rules
             writer.Write((byte)mob.Inside);
             writer.Write(mob.FromX);
             writer.Write(mob.FromY);
+            Write(writer, mob.Lasting);
         }
 
         public static MobState ReadMob(BinaryReader reader)
@@ -356,8 +362,42 @@ namespace Lantern.Rules
             var inside = (Swallowed)ReadUpTo(reader, (int)Swallowed.WishingWell);
             if (!GulpInside.MayBeIn(kind, inside))
                 throw new InvalidDataException("That Mob cannot have swallowed that.");
-            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, ReadNumber(reader), ReadNumber(reader));
+            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, ReadNumber(reader), ReadNumber(reader), ReadLasting(reader));
         }
+
+        public static void Write(BinaryWriter writer, Lasting lasting)
+        {
+            writer.Write(lasting.BurnsUntil);
+            writer.Write(lasting.BurnsBy);
+        }
+
+        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32());
+
+        public static void Write(BinaryWriter writer, BossFire fire)
+        {
+            Write(writer, fire.Target);
+            Write(writer, fire.Lasting);
+        }
+
+        public static BossFire ReadBossFire(BinaryReader reader)
+        {
+            HitTarget target = ReadTarget(reader);
+            if (!target.IsBoss)
+                throw new InvalidDataException("That is no boss.");
+            return new BossFire(target, ReadLasting(reader));
+        }
+
+        public static void Write(BinaryWriter writer, LeapingFlame flame)
+        {
+            writer.Write(flame.X);
+            writer.Write(flame.Y);
+            Write(writer, flame.Target);
+            writer.Write(flame.Player);
+            writer.Write(flame.At);
+        }
+
+        public static LeapingFlame ReadLeap(BinaryReader reader) => new LeapingFlame(ReadNumber(reader), ReadNumber(reader),
+            ReadTarget(reader), reader.ReadInt32(), ReadTime(reader));
 
         public static void Write(BinaryWriter writer, BossState boss)
         {

@@ -237,6 +237,8 @@ namespace Lantern.Rules
             if (target.On != HitOn.Snare)
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
+            if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+                SetAlight(target, asked.Player, burn);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -344,6 +346,7 @@ namespace Lantern.Rules
             trails.Remove((HitOn.Mob, mob, 0));
             TakingPart.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
+            fires.Out(HitTarget.Mob(mob));
         }
 
         // ---- What stands
@@ -402,6 +405,7 @@ namespace Lantern.Rules
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
             guest.Send(AboutPorchLights());
+            guest.Send(AboutBossFires());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));

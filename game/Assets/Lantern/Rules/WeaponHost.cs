@@ -77,6 +77,8 @@ namespace Lantern.Rules
             public bool Stopped, Stuck, Planted, Pulled;
             // Which piece of it has hit whom.
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
+            // The stuck flames it has asked to leap.
+            public readonly HashSet<(Spot, CellSide)> Flames = new HashSet<(Spot, CellSide)>();
             // Of a note, one for each direction it runs in.
             public NoteLine[] Lines;
         }

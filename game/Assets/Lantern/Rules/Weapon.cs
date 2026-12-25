@@ -84,9 +84,12 @@ namespace Lantern.Rules
 
         public readonly double Start, Hit, Rest;
         public readonly Power Power;
+        /// <summary>Whom it hits burns so, if at all.</summary>
+        public readonly Burn? Burns;
 
-        public BigSpark(double start, double hit, double rest, Power power)
+        public BigSpark(double start, double hit, double rest, Power power, Burn? burns = null)
         {
+            Burns = burns;
             Start = start;
             Hit = hit;
             Rest = rest;
@@ -178,7 +181,7 @@ namespace Lantern.Rules
         /// <summary>Its strengths are the thrown flame and the one that sticks. Both fly the same.</summary>
         public static readonly Weapon PocketCandle = new Weapon(ItemKind.PocketCandle, HandStyle.Candle, 0.04, 0, 0.32,
             new Power(8, 7f, 11f, 7f / 11f), new Power(8, 7f, 11f, 7f / 11f))
-            .With(new BigSpark(0.30, 0, 0.60, new Power(40, 12f, 14f, 12f / 14f)));
+            .With(new BigSpark(0.30, 0, 0.60, new Power(40, 12f, 14f, 12f / 14f), Burn.Candle));
 
         /// <summary>Speed and what it falls are the stone's; what each skip adds is SkipStone's.</summary>
         public static readonly Weapon NineSkips = new Weapon(ItemKind.NineSkips, HandStyle.Throw, 0.08, 0, 0.58,
