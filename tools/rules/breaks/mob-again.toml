@@ -1,0 +1,6 @@
+[[break]]
+name = "where it was told to be is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'MobState it = guest.Mobs[mob] = MobsThere[mob];'
+new = 'MobState it = MobsThere[mob];'
+
