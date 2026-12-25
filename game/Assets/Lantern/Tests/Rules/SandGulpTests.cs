@@ -79,10 +79,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OfAllOthersButTheFrostGulpTheSecondThingIsOne()
+        public void OnlySandGulpFrostGulpAndCamelGiveSeveralOfTheSecondThing()
         {
             foreach (MobKind kind in Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None && kind != MobKind.SandGulp
-                && kind != MobKind.FrostGulp))
+                && kind != MobKind.FrostGulp && kind != MobKind.PantomimeCamel))
                 Assert.AreEqual(1, Mob.Of(kind).SecondCount, $"{kind}");
         }
     }

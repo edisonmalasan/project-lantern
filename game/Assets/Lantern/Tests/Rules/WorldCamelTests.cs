@@ -588,5 +588,23 @@ namespace Lantern.Tests.Rules
             CamelSteps(turns, 15);
             Assert.AreEqual((MobAct.Blind, MobForm.Front), (Mobs[front].Act, reed.Guest.Mobs[front].Form));
         }
+
+        [Test]
+        public void PinningTheCamelFrontDuringAWarningCancelsItsTurnAndKeepsItOnTheWall()
+        {
+            Pc reed = Joined(1, 159, Armed());
+            var (front, back) = SplitAtForty(reed);
+            host.MobTakenAway(back);
+            Pc shot = Shooter(158, 2);
+            Wall(161);
+            Mobs.Set(front, Mobs[front].At(160.5f, Ground + 0.95f, false).Doing(MobAct.Goes, now));
+            var turns = new AttackTurns();
+            host.StepCamels(turns);
+            Assert.IsTrue(turns.Has(front));
+            Shoot(shot, front);
+            Assert.AreEqual(MobAct.OnWall, Mobs[front].Act);
+            host.StepCamels(turns);
+            Assert.AreEqual((MobAct.OnWall, false), (Mobs[front].Act, turns.Has(front)));
+        }
     }
 }
