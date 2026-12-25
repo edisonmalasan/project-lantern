@@ -320,6 +320,7 @@ namespace Lantern.Rules
             FollowTargets();
             TendWhatStands();
             StepHelpers(passed);
+            StepBells(passed);
             StepMoths();
             TellWhatStands();
             PlayBoxes();
@@ -331,6 +332,7 @@ namespace Lantern.Rules
             {
                 TellBag(guest);
                 TellMobs(guest);
+                TellBells(guest);
                 TellHelpers(guest);
                 TellCoins(guest);
                 TellMoths(guest);

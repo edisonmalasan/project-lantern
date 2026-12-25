@@ -270,7 +270,8 @@ namespace Lantern.Rules
         private static (float X, float Y, bool Floats) PlaceOf(World world, Body owner, float aside)
         {
             float x = owner.X + aside, head = owner.Y + owner.Height / 2f;
-            CellHit? ceiling = CellCast.First(world, x, head, x, head + Ceiling + CellCast.Hair, 0f, platformsStop: false);
+            // From a little lower, or a ceiling that the head touches would be rock around it.
+            CellHit? ceiling = CellCast.First(world, x, head - 2 * CellCast.Hair, x, head + Ceiling + CellCast.Hair, 0f, platformsStop: false);
             return ceiling is CellHit met && met.Along > 0 && world.Contains(met.Spot)
                 ? (x, met.Y - Radius, false)
                 : (x, head + FloatsAbove, true);

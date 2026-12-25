@@ -252,3 +252,15 @@ name = "in clear view"
 file = "game/Assets/Lantern/Rules/SleepyBells.cs"
 old = '                    || CellCast.First(world, bell.X, bell.Y, body.X, body.Y, 0f, platformsStop: false) != null)'
 new = '                    )'
+
+[[break]]
+name = "a ceiling that the head touches is one"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'head - 2 * CellCast.Hair'
+new = 'head'
+
+[[break]]
+name = "it says where the bell was"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'FloatingDamage : Damage, bell.X, bell.Y)'
+new = 'FloatingDamage : Damage, bell.FromX, bell.FromY)'

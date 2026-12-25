@@ -376,6 +376,7 @@ namespace Lantern.Rules
         // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
         private void TellAllThatStands(Guest guest)
         {
+            TellBells(guest);
             TellHelpers(guest);
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());

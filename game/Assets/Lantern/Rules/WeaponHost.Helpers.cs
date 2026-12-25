@@ -15,7 +15,7 @@ namespace Lantern.Rules
         private void CallHelper(Blow blow)
         {
             HelperKind walks = HelperKind.Find(blow.Weapon);
-            if (blow.Held != blow.Weapon || walks == null)
+            if (blow.Held != blow.Weapon || walks == null && blow.Weapon != ItemKind.SleepyBells)
                 return;
             Boxes.Remove(blow.Player);
             if (walks == null)
