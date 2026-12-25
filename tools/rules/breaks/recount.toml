@@ -1,0 +1,1631 @@
+[[break]]
+name = "along: a wide one is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "it.Line.IsSmall && it.HoldsThread"
+new = "it.HoldsThread"
+
+[[break]]
+name = "along: one that no thread holds is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "it.Line.IsSmall && it.HoldsThread"
+new = "it.Line.IsSmall"
+
+[[break]]
+name = "along: a bat is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = " && WallJelly.CanBeStopped(world, it)"
+new = ""
+
+[[break]]
+name = "along: it asks nobody whether it may be stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = " && MobStops.MayStop(mob, clock)"
+new = " && !taken.ContainsKey(mob)"
+
+[[break]]
+name = "along: one in its attack is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "it.Act is MobAct.Goes or MobAct.Warns"
+new = "it.Act is MobAct.Goes or MobAct.Strikes or MobAct.Slides or MobAct.Warns"
+
+[[break]]
+name = "along: one that warns is not taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "it.Act is MobAct.Goes or MobAct.Warns"
+new = "it.Act is MobAct.Goes"
+
+[[break]]
+name = "along: whoever is down takes one along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = " || !guest.Stands || "
+new = " || "
+
+[[break]]
+name = "along: a time that is over takes one along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "!(until > clock) || "
+new = ""
+
+[[break]]
+name = "along: taking along is no stop"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "MobStops.Stops(mob, until);"
+new = "MobStops.Gone(mob);"
+
+[[break]]
+name = "along: nobody hears that it is taken"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "MobTaken?.Invoke(mob);"
+new = "{ }"
+
+[[break]]
+name = "along: anybody moves it"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = " || !one.By.Equals(by))"
+new = ")"
+
+[[break]]
+name = "along: a taker of another kind is the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "(Kind, Player, Number) == (other.Kind, other.Player, other.Number)"
+new = "(Player, Number) == (other.Player, other.Number)"
+
+[[break]]
+name = "along: two balls are the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "(Kind, Player, Number) == (other.Kind, other.Player, other.Number)"
+new = "(Kind, Player) == (other.Kind, other.Player)"
+
+[[break]]
+name = "along: it jumps over what is in the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "AlongPiece = 0.5f"
+new = "AlongPiece = 500f"
+
+[[break]]
+name = "along: it goes through Blocks"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "!FreeAir.HasRoom(world, body)"
+new = "false"
+
+[[break]]
+name = "along: it goes through a shut door"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "if (objects.IsShutDoor(new Spot(x, y)))"
+new = "if (false)"
+
+[[break]]
+name = "along: in front of a wall it is kept"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "            if (!isFree)\n                LetGoOfTaken(mob);"
+new = ""
+
+[[break]]
+name = "along: let go sooner it is protected as if it had not been"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "MobStops.Stops(mob, clock);"
+new = "{ }"
+
+[[break]]
+name = "along: it does not rest when it is let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = ".Doing(MobAct.Rests, clock)"
+new = ".Doing(MobAct.Goes, clock)"
+
+[[break]]
+name = "along: nobody hears that it is let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "MobLetGo?.Invoke(mob);"
+new = "{ }"
+
+[[break]]
+name = "along: whoever falls lets go what others have"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "taken.Where(one => one.Value.By.Player == player)"
+new = "taken"
+
+[[break]]
+name = "along: it is kept for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "clock >= one.Until"
+new = "false"
+
+[[break]]
+name = "along: it goes its own way"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "                else\n                    KeepTaken(mob);"
+new = ""
+
+[[break]]
+name = "along: on the way it gets its health back"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = "taken[mob].Now.With(MobsThere[mob].Health)"
+new = "taken[mob].Now"
+
+[[break]]
+name = "along: a fall does not let it go"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "            LetGoOfTakenBy(player);"
+new = ""
+
+[[break]]
+name = "along: whoever leaves keeps it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            LetGoOfTakenBy(player);"
+new = ""
+
+[[break]]
+name = "along: a thread does not pull it away"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "                    LetGoOfTaken(end.Id);"
+new = ""
+
+[[break]]
+name = "along: jelly pushes it on the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = "taken.ContainsKey(mob) || "
+new = ""
+
+[[break]]
+name = "along: a beaten one is still taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            taken.Remove(mob);"
+new = ""
+
+[[break]]
+name = "big-spark: its moths kick nobody"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "made.Blow.IsBig && weapon.Style == HandStyle.Hang || ThreadSpark"
+new = "ThreadSpark"
+
+[[break]]
+name = "boss-parts: the weapons do not hear whose bulge it is"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ", EnemyOf(target), end);"
+new = ", null, end);"
+
+[[break]]
+name = "boss-parts: no message may have a thread on a part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)ThreadTo.Helper) switch"
+new = "(int)ThreadTo.Lamp) switch"
+
+[[break]]
+name = "frost-gulp: in the air it is slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "if (Math.Abs(feet - row) > 2 * Body.Touch)"
+new = "if (false)"
+
+[[break]]
+name = "frost-gulp: Thumb Skates do nothing"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "!hasThumbSkates && "
+new = ""
+
+[[break]]
+name = "frost-gulp: Blocks of ice are not slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = ".Kind == BlockKind.Ice ||"
+new = ".Kind == BlockKind.Snow ||"
+
+[[break]]
+name = "frost-gulp: a strip is slippery on every row"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "strip.Row == ground.Y + 1 && "
+new = ""
+
+[[break]]
+name = "frost-gulp: a lost Spot is slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = " && strip.IsIn(ground.X)"
+new = ""
+
+[[break]]
+name = "helpers: steam ends the flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "fliesUntil = null;\n            comesFrom = null;"
+new = "comesFrom = null;"
+
+[[break]]
+name = "helpers: a new flight hits them again"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "            hitCount = 0;\n            flownThrough.Clear();"
+new = "            hitCount = 0;"
+
+[[break]]
+name = "helpers: a fall ends the order, also in flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "// An order ends when you fall, also one it is flying away from. So does a call.\n                order = null;"
+new = ""
+
+[[break]]
+name = "hush-messages: the Host's own player does not see him"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            TellAllBosses(guest);\n            TellAllTaken(guest);\n            TellAllBalls(guest);\n            TellAllRollers(guest);\n            TellAllIce(guest);\n            ComesToLife(guest);\n            CameIn?.Invoke(player);\n            return end;"
+new = "            TellAllTaken(guest);\n            TellAllBalls(guest);\n            TellAllRollers(guest);\n            TellAllIce(guest);\n            ComesToLife(guest);\n            CameIn?.Invoke(player);\n            return end;"
+
+[[break]]
+name = "hush-messages: a Guest who comes in does not see him"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            TellAllBosses(guest);\n            TellAllTaken(guest);\n            TellAllBalls(guest);\n            TellAllRollers(guest);\n            TellAllIce(guest);\n            ComesToLife(guest);\n            CameIn?.Invoke(player);\n        }"
+new = "            TellAllTaken(guest);\n            TellAllBalls(guest);\n            TellAllRollers(guest);\n            TellAllIce(guest);\n            ComesToLife(guest);\n            CameIn?.Invoke(player);\n        }"
+
+[[break]]
+name = "icicle: it breaks a hit later"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "BreaksAt = 4"
+new = "BreaksAt = 5"
+
+[[break]]
+name = "icicle: four splinters fit"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "MostInOne = 3"
+new = "MostInOne = 4"
+
+[[break]]
+name = "icicle: a splinter sticks longer"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "Sticks = 4"
+new = "Sticks = 5"
+
+[[break]]
+name = "icicle: it grows back later on stone"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "Regrows = 2"
+new = "Regrows = 3"
+
+[[break]]
+name = "icicle: it grows back later in the cold"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "RegrowsInTheCold = 1"
+new = "RegrowsInTheCold = 2"
+
+[[break]]
+name = "icicle: driven in for less"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "DrivenIn = 16"
+new = "DrivenIn = 15"
+
+[[break]]
+name = "icicle: a friend drives it in for less"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "DrivenInByAFriend = 24"
+new = "DrivenInByAFriend = 16"
+
+[[break]]
+name = "icicle: a stump is as long as a whole one"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(9, 0.9f)"
+new = "new Power(9, 1.6f)"
+
+[[break]]
+name = "icicle: on a thread only half round"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "swing.Thread.IsNothing ? ShotPath.Way(swing.DirX, swing.DirY) : (0f, 0f)"
+new = "ShotPath.Way(swing.DirX, swing.DirY)"
+
+[[break]]
+name = "icicle: all round without a thread"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "swing.Thread.IsNothing ? ShotPath.Way(swing.DirX, swing.DirY) : (0f, 0f)"
+new = "(0f, 0f)"
+
+[[break]]
+name = "icicle: it reaches any distance"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "x * x + y * y <= reach * reach + 1e-4f && "
+new = ""
+
+[[break]]
+name = "icicle: it goes through walls"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "\n                && CellCast.First(world, swing.X, swing.Y, swing.X + x, swing.Y + y, 0f, platformsStop: false) == null"
+new = ""
+
+[[break]]
+name = "icicle: a Platform hides what is behind it"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "platformsStop: false"
+new = "platformsStop: true"
+
+[[break]]
+name = "icicle: only the nearest place counts"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "Sees(Math.Min(right, left + i * Look), Math.Min(top, bottom + j * Look))"
+new = "false"
+
+[[break]]
+name = "icicle: a corner is not enough"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = "Crosses(left, right, bottom, top, -way.Y, way.X) is float along && "
+new = "false && Crosses(left, right, bottom, top, -way.Y, way.X) is float along && "
+
+[[break]]
+name = "icicle: counts of all bodies' weapons are one"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "marks.Counts.Find(one => one.Player == player && one.Weapon == weapon)"
+new = "marks.Counts.Find(one => one.Player == player)"
+
+[[break]]
+name = "icicle: counts of all players are one"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "marks.Counts.Find(one => one.Player == player && one.Weapon == weapon)"
+new = "marks.Counts.Find(one => one.Weapon == weapon)"
+
+[[break]]
+name = "icicle: every weapon is short with one"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "one.Player == player && one.Weapon == weapon && at >= one.From"
+new = "one.Player == player && at >= one.From"
+
+[[break]]
+name = "icicle: a use before the break was with the stump"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "at >= one.From && at < one.Until"
+new = "at < one.Until"
+
+[[break]]
+name = "icicle: at its last moment it is still short"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "at >= one.From && at < one.Until"
+new = "at >= one.From && at <= one.Until"
+
+[[break]]
+name = "icicle: the newest goes when there are too many"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "there.RemoveAt(0)"
+new = "there.RemoveAt(there.Count - 1)"
+
+[[break]]
+name = "icicle: at its last moment a splinter still sticks"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "if (now < one.Until)"
+new = "if (now <= one.Until)"
+
+[[break]]
+name = "icicle: an old splinter is driven in"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "if (now < one.Until)"
+new = "if (true)"
+
+[[break]]
+name = "icicle: a second break forgets the first"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "before >= 0 && now < growing[before].Until ? growing[before].From : now"
+new = "now"
+
+[[break]]
+name = "icicle: a later break counts from the first"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "before >= 0 && now < growing[before].Until ? growing[before].From : now"
+new = "before >= 0 ? growing[before].From : now"
+
+[[break]]
+name = "icicle: a second break lasts beside the first"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "growing.RemoveAt(before);"
+new = "{ }"
+
+[[break]]
+name = "icicle: a body that is gone keeps its marks"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "if (on.Remove(body))"
+new = "if (false)"
+
+[[break]]
+name = "icicle: a fall takes nobody's counts"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "Falls(int player) => Remove(marks => marks.Counts.RemoveAll(one => one.Player == player))"
+new = "Falls(int player) => Remove(marks => 0)"
+
+[[break]]
+name = "icicle: a fall takes everybody's counts"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "Falls(int player) => Remove(marks => marks.Counts.RemoveAll(one => one.Player == player))"
+new = "Falls(int player) => Remove(marks => marks.Counts.RemoveAll(one => true))"
+
+[[break]]
+name = "icicle: whoever leaves leaves their splinters"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "marks.Splinters.RemoveAll(one => one.Maker == player)"
+new = "0"
+
+[[break]]
+name = "icicle: whoever leaves is still short"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = " + marks.Growing.RemoveAll(one => one.Player == player)"
+new = ""
+
+[[break]]
+name = "icicle: old splinters stay"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "marks.Splinters.RemoveAll(one => now >= one.Until)"
+new = "0"
+
+[[break]]
+name = "icicle: what has grown back stays in the list"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "\n            + marks.Growing.RemoveAll(one => now >= one.Until)"
+new = ""
+
+[[break]]
+name = "icicle: other weapons count as well"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "blow.Weapon != ItemKind.Icicle || "
+new = ""
+
+[[break]]
+name = "icicle: the fallen gain counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = " || !asked.Guest.Stands"
+new = ""
+
+[[break]]
+name = "icicle: it never breaks"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "before + 1 >= Icicle.BreaksAt"
+new = "false"
+
+[[break]]
+name = "icicle: the count goes on after the break"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "breaks ? 0 : before + 1"
+new = "before + 1"
+
+[[break]]
+name = "icicle: it is short as long on snow"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "Slippery.IsInTheCold(world, Ice, asked.Seen) ? Icicle.RegrowsInTheCold : Icicle.Regrows"
+new = "Icicle.Regrows"
+
+[[break]]
+name = "icicle: everywhere is snow"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "Slippery.IsInTheCold(world, Ice, asked.Seen) ? Icicle.RegrowsInTheCold : Icicle.Regrows"
+new = "Icicle.RegrowsInTheCold"
+
+[[break]]
+name = "icicle: whoever comes later hears nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            TellAllMarks(guest);\n"
+new = ""
+
+[[break]]
+name = "icicle: nothing is over"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "            Weapons.Marks.Passes(clock);\n"
+new = ""
+
+[[break]]
+name = "icicle: clear ice is not cold"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "BlockKind.Ice or BlockKind.ClearIce or BlockKind.Snow"
+new = "BlockKind.Ice or BlockKind.Snow"
+
+[[break]]
+name = "icicle: snow is not cold"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "BlockKind.Ice or BlockKind.ClearIce or BlockKind.Snow"
+new = "BlockKind.Ice or BlockKind.ClearIce"
+
+[[break]]
+name = "icicle: a strip is not cold"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = " or BlockKind.Snow || HasStrip(strips, ground, at))"
+new = " or BlockKind.Snow)"
+
+[[break]]
+name = "icicle: a PC says whether it is whole"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "weapon.Kind == ItemKind.Icicle ? Icicle.StrengthAt(Marks, player, time) :"
+new = "weapon.Kind == ItemKind.Icicle ? strength :"
+
+[[break]]
+name = "icicle: who leaves is not forgotten"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "            Marks.Forget(player);\n"
+new = ""
+
+[[break]]
+name = "icicle: the Host believes hits through walls"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room)"
+new = "false"
+
+[[break]]
+name = "icicle: everybody drives it in as a friend"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend"
+new = "Icicle.DrivenInByAFriend"
+
+[[break]]
+name = "icicle: a friend drives it in as its maker"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend"
+new = "Icicle.DrivenIn"
+
+[[break]]
+name = "icicle: a blow that does nothing drives it in"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (damage > 0 && splinter is Splinter driven)"
+new = "if (splinter is Splinter driven)"
+
+[[break]]
+name = "icicle: a splinter is never used up"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "                Weapons.Marks.Spend(body, driven);\n"
+new = "                { }\n"
+
+[[break]]
+name = "icicle: a blow that does nothing counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (damage > 0 && own is Blow counts)"
+new = "if (own is Blow counts)"
+
+[[break]]
+name = "icicle: a weak back doubles the splinter"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "                    damage = it.DamageFrom(damage, from, fromY);\n                    if (damage > 0)\n                        damage += drivenIn;\n"
+new = "                    damage = it.DamageFrom(damage + drivenIn, from, fromY);\n"
+
+[[break]]
+name = "icicle: a boss is not told of the splinter"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "BossStruck(target, player, damage + drivenIn)"
+new = "BossStruck(target, player, damage)"
+
+[[break]]
+name = "icicle: a boss is not told how much is driven in"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "DrivenIn = drivenIn;"
+new = "DrivenIn = 0;"
+
+[[break]]
+name = "icicle: what was driven in is said for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "                    DrivenIn = 0;\n"
+new = ""
+
+[[break]]
+name = "icicle: the next Mob has its marks"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            Weapons.Marks.Gone(HitTarget.Mob(mob));\n"
+new = ""
+
+[[break]]
+name = "icicle: the next fight has the marks of the last"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "                Weapons.Marks.Gone(HitTarget.Boss(now.Boss));\n"
+new = ""
+
+[[break]]
+name = "icicle: a part that comes again has its marks"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "            Weapons.Marks.Gone(HitTarget.BossPart(there.Now.Boss, part));\n"
+new = ""
+
+[[break]]
+name = "icicle: a fall is not heard of"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "            Weapons.Marks.Falls(player);\n"
+new = ""
+
+[[break]]
+name = "icicle: nobody hears of marks"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            TellMarks();\n"
+new = ""
+
+[[break]]
+name = "icicle: no hit is a count"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "if (count == 0)\n                    throw new InvalidDataException(\"No hit is no count.\");"
+new = ""
+
+[[break]]
+name = "icicle: any Item is a weapon here"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Weapon.Find(weapon) != null ? weapon : throw new InvalidDataException(\"There is no such weapon.\")"
+new = "weapon"
+
+[[break]]
+name = "meadow-three: a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Along)"
+new = "(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)"
+
+[[break]]
+name = "messages: nobody hears that a Guest came in"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            }));\n            TellAllThatStands(guest);\n            TellAllThreads(guest);\n            TellAllBosses(guest);\n            TellAllTaken(guest);\n            TellAllBalls(guest);\n            TellAllRollers(guest);\n            TellAllIce(guest);\n            ComesToLife(guest);\n            CameIn?.Invoke(player);\n"
+new = "            }));\n            TellAllThatStands(guest);\n            TellAllThreads(guest);\n            TellAllBosses(guest);\n            TellAllTaken(guest);\n            TellAllBalls(guest);\n            TellAllRollers(guest);\n            TellAllIce(guest);\n            ComesToLife(guest);\n"
+
+[[break]]
+name = "mob-messages: a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Along)"
+new = "(MobAct)reader.ReadByte()"
+
+[[break]]
+name = "owlet: nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.Along)"
+new = "(int)MobAct.Sleeps)"
+
+[[break]]
+name = "pond-stick: the Host believes the head that a PC names"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ": attacker.Pond.StrengthAt(time);"
+new = ": strength;"
+
+[[break]]
+name = "snow-roller: a ball does not grow"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "GrowsBy = 0.125f"
+new = "GrowsBy = 0f"
+
+[[break]]
+name = "snow-roller: it grows once more"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "Steps = 8"
+new = "Steps = 9"
+
+[[break]]
+name = "snow-roller: on Snow it goes no further"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "? FarOnSnow"
+new = "? FarAcross"
+
+[[break]]
+name = "snow-roller: a thread counts for nothing"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = " + blow.MovesX))"
+new = " + 0))"
+
+[[break]]
+name = "snow-roller: a thread makes it as fast as it likes"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "Math.Max(-Fastest, Math.Min(Fastest, way * Weapon.SnowRoller.Of(1).Speed + blow.MovesX))"
+new = "way * Weapon.SnowRoller.Of(1).Speed + blow.MovesX"
+
+[[break]]
+name = "snow-roller: aimed straight up it always goes to the right"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "blow.FacesLeft ? -1 : 1"
+new = "1"
+
+[[break]]
+name = "snow-roller: with no speed it hurts whoever stands there"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "if (Speed == 0 || !(from <= to))"
+new = "if (!(from <= to))"
+
+[[break]]
+name = "snow-roller: falling it hurts"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "if (!falls && body.Touches"
+new = "if (body.Touches"
+
+[[break]]
+name = "snow-roller: lying there it hurts"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "to = Math.Min(to, Lies);\n            if (Speed"
+new = "if (Speed"
+
+[[break]]
+name = "snow-roller: it falls from any height"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "if (feet - row > 1 + Body.Touch || "
+new = "if ("
+
+[[break]]
+name = "snow-roller: on a half Block it starts in it"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "feet = ++top;"
+new = "feet = top;"
+
+[[break]]
+name = "snow-roller: it falls down no step"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "if (!IsCarried(world, first, last, row - 1) || "
+new = "if (true || "
+
+[[break]]
+name = "snow-roller: at a gap it lies over nothing"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "Ends(rolled - 2 * Body.Touch, Steps)"
+new = "Ends(rolled, Steps)"
+
+[[break]]
+name = "snow-roller: it grows where there is no room"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "larger > wide && !HasRoom(world, objects, left, right, row, larger)"
+new = "false"
+
+[[break]]
+name = "snow-roller: where it could not grow it has grown"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "return Ends(grows, grown);"
+new = "return Ends(grows, Steps);"
+
+[[break]]
+name = "snow-roller: it rolls through walls"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "!HasRoom(world, objects, last + 1, last + 1, row, wide)"
+new = "false"
+
+[[break]]
+name = "snow-roller: it rolls through a shut door"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = " || objects.IsShutDoor(SpotAt(column, y))"
+new = ""
+
+[[break]]
+name = "snow-roller: its way back is not made anew"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "return Same(GoesOn(world, objects, rolled, StepsAt(now) - StartSteps, drops));"
+new = "return this;"
+
+[[break]]
+name = "snow-roller: every step it is another ball"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = " ? this : other;"
+new = " ? other : other;"
+
+[[break]]
+name = "snow-roller: Snow that is gone behind it stops it sooner"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "goesFor > 0 ? goesFor"
+new = "false ? goesFor"
+
+[[break]]
+name = "snow-roller: with others on it it forgets how far it goes"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "{ goesFor = goesFor }"
+new = "{ }"
+
+[[break]]
+name = "snow-roller: it lies there for ever"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "if (now >= Until)\n                return null;"
+new = ""
+
+[[break]]
+name = "snow-roller: without ground it lies in the air"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "(int)Math.Round(feet)) ? this : null;"
+new = "(int)Math.Round(feet)) ? this : this;"
+
+[[break]]
+name = "snow-roller: it carries nobody"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "if (now < Lies || now >= Until)"
+new = "if (true)"
+
+[[break]]
+name = "snow-roller: it carries before it lies"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "if (now < Lies || now >= Until)"
+new = "if (now >= Until)"
+
+[[break]]
+name = "snow-roller: sent on it is small again"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "StepsAt(now), Steps, 0,"
+new = "0, Steps, 0,"
+
+[[break]]
+name = "snow-roller: sent on it always goes to the right"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "right ? speed : -speed"
+new = "speed"
+
+[[break]]
+name = "snow-roller: whom it takes along is inside it"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = "Way * (WideAt(now) + line.Width) / 2"
+new = "0"
+
+[[break]]
+name = "snow-roller: one it hit it hits again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = "if (run.Struck.Contains(enemy))"
+new = "if (false)"
+
+[[break]]
+name = "snow-roller: every hit of it gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = "run.Struck.Count == 0 ? 1 : 0"
+new = "1"
+
+[[break]]
+name = "snow-roller: it hits at any distance"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = "!(RollGap(ball, target, time - Look, time + Ahead) <= Beyond)"
+new = "false"
+
+[[break]]
+name = "snow-roller: it hits long after"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = "if (!(now - time <= Late) || Math.Min(time, now + Ahead) > ball.Lies + Ahead)"
+new = "if (false)"
+
+[[break]]
+name = "snow-roller: a broken off ball is still known"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "            rolls.Remove((player, use));"
+new = ""
+
+[[break]]
+name = "snow-roller: one use sends a ball on again and again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = "made.SentOn.Contains(ball) || "
+new = ""
+
+[[break]]
+name = "snow-roller: a ball is sent on from anywhere"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = "if (!CanReach(player, made, room, world, now))"
+new = "if (false)"
+
+[[break]]
+name = "snow-roller: nobody hears that there is no ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "                TellEverybody(AboutRoller(number, blow.Player, blow.Use));\n                return;"
+new = "                return;"
+
+[[break]]
+name = "snow-roller: four of one player lie there"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "theirs.Count >= RollerBall.MostOfOne"
+new = "theirs.Count > RollerBall.MostOfOne"
+
+[[break]]
+name = "snow-roller: the oldest of anybody goes"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = ".Where(one => one.Value.Ball.Maker == blow.Player).Select"
+new = ".Select"
+
+[[break]]
+name = "snow-roller: a rolling one is sent on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "clock < one.Ball.Lies || clock >= one.Ball.Until"
+new = "clock >= one.Ball.Until"
+
+[[break]]
+name = "snow-roller: a ball sends itself on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "one.Ball.Maker == asked.Player && one.Ball.Use == hit.Use"
+new = "false"
+
+[[break]]
+name = "snow-roller: it always rolls away to the right"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = ": from < x, clock)"
+new = ": true, clock)"
+
+[[break]]
+name = "snow-roller: whoever sends it on has not helped"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "if (next.Maker != asked.Player)"
+new = "if (false)"
+
+[[break]]
+name = "snow-roller: sent on it hurts nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "if (now.Run > 0)"
+new = "if (false)"
+
+[[break]]
+name = "snow-roller: sent on it hits one in every step"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "                one.Struck.Add(enemy);"
+new = ""
+
+[[break]]
+name = "snow-roller: a small one takes Mobs along"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "!ball.IsFullAt(Math.Min(at, clock)) || "
+new = ""
+
+[[break]]
+name = "snow-roller: it keeps them as long as it rolls"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "Math.Min(ball.Lies, clock + RollerBall.TakesFor)"
+new = "ball.Lies"
+
+[[break]]
+name = "snow-roller: whom it takes along stays behind"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "                    (float x, float y) = one.Ball.RiderAt(MobsThere[mob].Line, clock);\n                    CarriesTo(mob, one.Taker, x, y);\n"
+new = ""
+
+[[break]]
+name = "snow-roller: nobody hears whom it takes along"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "if (riders.SequenceEqual(one.Ball.Riders))"
+new = "if (true)"
+
+[[break]]
+name = "snow-roller: a ball stays when its maker starts again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = "                RemoveRollersOf(player);"
+new = ""
+
+[[break]]
+name = "snow-roller: whoever leaves leaves theirs"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            RemoveRollersOf(player);"
+new = ""
+
+[[break]]
+name = "snow-roller: broken off it rolls all the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            RemoveRollerOf(asked.Player, use);"
+new = ""
+
+[[break]]
+name = "snow-roller: whoever comes later knows none"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "            foreach (KeyValuePair<int, Rolling> one in rollers)\n                guest.Send(AboutRoller(one.Key, one.Value.Ball.Maker, one.Value.Ball.Use));"
+new = ""
+
+[[break]]
+name = "snow-roller: nobody steps them"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            StepRollers();"
+new = ""
+
+[[break]]
+name = "snow-roller: a Guest keeps what is gone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Roller.cs"
+old = "                rollers.Remove(number);"
+new = ""
+
+[[break]]
+name = "snow-roller: Snow beside it counts"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "world[ground].Kind == BlockKind.Snow;"
+new = "(world[ground].Kind == BlockKind.Snow || world[new Spot(ground.X + 1, ground.Y)].Kind == BlockKind.Snow);"
+
+[[break]]
+name = "snow-roller: Ice counts as Snow"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "world[ground].Kind == BlockKind.Snow;"
+new = "world[ground].Kind is BlockKind.Snow or BlockKind.Ice;"
+
+[[break]]
+name = "snow-roller: it is Steel"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot"
+new = "HandStyle.Shoot => WeaponClass.Shot"
+
+[[break]]
+name = "stay-there: its hit is a swing's"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw or HandStyle.Roll =>"
+new = "HandStyle.Candle or HandStyle.Hang or HandStyle.Throw or HandStyle.Roll =>"
+
+[[break]]
+name = "thread-messages: an object keeps the Spot they named"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "end.To == ThreadTo.Object && objects[end.Spot] is WorldObject it ? ThreadEnd.OnObject(it.Spot) : end"
+new = "end"
+
+[[break]]
+name = "thread-messages: a thread stays on a hook that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "ThreadTo.Object => objects[end.Spot] is WorldObject it && it.Type.HoldsThread"
+new = "ThreadTo.Object => true"
+
+[[break]]
+name = "thread-messages: a Block can be pulled"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end :"
+new = "!end.IsNothing ? end :"
+
+[[break]]
+name = "thread-messages: nothing can be pulled"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end :"
+new = "end.To != ThreadTo.Block ? end :"
+
+[[break]]
+name = "thread-messages: there is one more thing to hold"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ReadUpTo(reader, (int)ThreadTo.Helper)"
+new = "ReadUpTo(reader, 99)"
+
+[[break]]
+name = "thread-moves: Steel counts a thread that is gone"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "end.Equals(before) && at < ended);"
+new = "end.Equals(before) && at <= ended);"
+
+[[break]]
+name = "thread-moves: Steel forgets a thread that ended while the use was on its way"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "(end.Equals(now) || end.Equals(before) && at < ended)"
+new = "end.Equals(now)"
+
+[[break]]
+name = "thread-moves: three tenths are over at their last moment"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "at <= ended + ThreadMoves.Lately + 1e-6"
+new = "at < ended + ThreadMoves.Lately - 1e-6"
+
+[[break]]
+name = "thread-moves: a shot takes it along for longer"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "Lately = 0.3;"
+new = "Lately = 0.32;"
+
+[[break]]
+name = "thread-moves: any thread will do"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "!end.IsNothing && (end.Equals(now)"
+new = "!end.IsNothing && (!now.IsNothing"
+
+[[break]]
+name = "thread-moves: Steel too counts just after letting go"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "of == WeaponClass.Steel ? isLive"
+new = "of == WeaponClass.Steel ? isLately"
+
+[[break]]
+name = "thread-moves: a shot only while they hang"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "of == WeaponClass.Shot && isLately"
+new = "of == WeaponClass.Shot && isLive"
+
+[[break]]
+name = "thread-moves: every weapon takes the speed"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "of == WeaponClass.Shot && isLately"
+new = "isLately"
+
+[[break]]
+name = "thread-moves: a speed that is no number counts"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "!counts || !double.IsFinite(speed)"
+new = "!counts"
+
+[[break]]
+name = "thread-moves: there is no fastest"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "speed > Fastest ? Fastest / speed : 1"
+new = "1"
+
+[[break]]
+name = "thread-moves: Steel does twice as much at the fastest"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "speed / (2 * Fastest)"
+new = "speed / Fastest"
+
+[[break]]
+name = "thread-moves: halves go down"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = " + 0.5 + 1e-4"
+new = " + 0.4999"
+
+[[break]]
+name = "thread-moves: the bow flies as fast as it likes"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "0.85f, 6f, 45f)"
+new = "0.85f, 6f)"
+
+[[break]]
+name = "thread-moves: a stone flies as fast as it likes"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "0f, 40f, SkipStone.Fastest"
+new = "0f, 40f"
+
+[[break]]
+name = "thread-moves: no swing throws a shot"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = "if (blow.MovesX == 0 && blow.MovesY == 0)"
+new = "if (true)"
+
+[[break]]
+name = "thread-moves: only across"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = "(double)SpeedY + blow.MovesY"
+new = "(double)SpeedY"
+
+[[break]]
+name = "thread-moves: a stone that drops never hops on"
+file = "game/Assets/Lantern/Rules/SkipStone.cs"
+old = "Speed = Math.Max(power.Speed, (float)"
+new = "Speed = Math.Max(0, (float)"
+
+[[break]]
+name = "thread-moves: a shot does more with the speed"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "weapon.Class == WeaponClass.Steel ? ThreadMoves"
+new = "weapon.Class != WeaponClass.Flock ? ThreadMoves"
+
+[[break]]
+name = "thread-moves: the Host remembers no thread that ended"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "            guest.ThreadBefore = was;\n"
+new = ""
+
+[[break]]
+name = "thread-moves: the Host does not know when it ended"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "guest.ThreadEnded = clock;"
+new = "guest.ThreadEnded = double.PositiveInfinity;"
+
+[[break]]
+name = "thread-moves: their PC forgets what they let go of"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "                heldBefore = Held;"
+new = "                heldBefore = default;"
+
+[[break]]
+name = "thread-moves: their PC counts it for ever"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "sinceLetGo <= ThreadMoves.Lately"
+new = "sinceLetGo <= 9"
+
+[[break]]
+name = "thread-moves: the others do not hear the speed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "reader.ReadSingle(), movesY = thread.IsNothing"
+new = "reader.ReadSingle() * 0, movesY = thread.IsNothing"
+
+[[break]]
+name = "thread-moves: a call is slower"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "Calls = 18;"
+new = "Calls = 16;"
+
+[[break]]
+name = "thread-moves: a call reaches further"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "CallsFrom = 6,"
+new = "CallsFrom = 6.1f,"
+
+[[break]]
+name = "thread-moves: it hears a call while it boils or sits"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "!placed || Mood != HelperMood.Walks && Mood != HelperMood.Butts"
+new = "!placed || comesFrom != null"
+
+[[break]]
+name = "thread-moves: it hears a call before it is out"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "!placed || Mood"
+new = "false || Mood"
+
+[[break]]
+name = "thread-moves: it goes back to its order after a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "            buttsFrom = null;\n            order = null;\n            Target = null;\n            flown"
+new = "            buttsFrom = null;\n            Target = null;\n            flown"
+
+[[break]]
+name = "thread-moves: a second call hits nobody again"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "            Target = null;\n            flownThrough.Clear();"
+new = "            Target = null;"
+
+[[break]]
+name = "thread-moves: a fall does not end a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "                order = null;\n                comesFrom = null;\n"
+new = "                order = null;\n"
+
+[[break]]
+name = "thread-moves: steam does not end a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "            fliesUntil = null;\n            comesFrom = null;"
+new = "            fliesUntil = null;"
+
+[[break]]
+name = "thread-moves: on a call it hits as when it is kicked"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "Through(mobs, hits, Kind.Damage);"
+new = "Through(mobs, hits, Kind.KickDamage);"
+
+[[break]]
+name = "thread-moves: it comes through shut doors"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "isShut != null && isShut("
+new = "false && isShut("
+
+[[break]]
+name = "thread-moves: it bounces along a wall on its way"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "isOver = !Across(world, across * part);\n"
+new = "isOver = !Across(world, across * part) && false;\n"
+
+[[break]]
+name = "thread-moves: it flies into its player"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "                isOver |= Touches(owner);\n"
+new = "                isOver |= away <= most;\n"
+
+[[break]]
+name = "thread-moves: a called mouse bites things off"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "Fetches && !step.Comes"
+new = "Fetches"
+
+[[break]]
+name = "thread-moves: a Helper can be held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "                case ThreadTo.Helper:\n                    return Refusal.HoldsNoThread;"
+new = "                case ThreadTo.Helper:\n                    return Refusal.None;"
+
+[[break]]
+name = "thread-moves: anybody calls it"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "end.Id != asked.Player || HelperAt"
+new = "HelperAt"
+
+[[break]]
+name = "thread-moves: the Host calls it from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "IsWithin(ThreadMoves.CallsFrom + MobBehind + Hair,"
+new = "IsWithin(99,"
+
+[[break]]
+name = "thread-moves: the Host allows nothing for the delay"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "ThreadMoves.CallsFrom + MobBehind + Hair"
+new = "ThreadMoves.CallsFrom + Hair"
+
+[[break]]
+name = "thread-moves: their PC holds a Helper"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "end.To == ThreadTo.Helper)\n                return Refusal.HoldsNoThread;"
+new = "false)\n                return Refusal.HoldsNoThread;"
+
+[[break]]
+name = "thread-moves: their PC calls through a wall"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "CellCast.First(World, player.X, player.Y, helper.X, helper.Y, 0, platformsStop: false) != null"
+new = "false"
+
+[[break]]
+name = "thread-moves: their PC calls a friend's"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "end.Id != Player || !helpersOut"
+new = "!helpersOut"
+
+[[break]]
+name = "thread-moves: every mouse is the first"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "one.Number == end.Part);"
+new = "one.Number == 0);"
+
+[[break]]
+name = "thread-moves: a light runs slower"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "Speed = 22;"
+new = "Speed = 20;"
+
+[[break]]
+name = "thread-moves: a light needs a better aim"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "Along = 20;"
+new = "Along = 19;"
+
+[[break]]
+name = "thread-moves: a flame leaps further from a hook"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "FromHook = 3,"
+new = "FromHook = 3.5f,"
+
+[[break]]
+name = "thread-moves: a flame leaps no further from a friend"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "FromFriend = 5;"
+new = "FromFriend = 3;"
+
+[[break]]
+name = "thread-moves: a note strikes further round"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "Round = 1.5f;"
+new = "Round = 2;"
+
+[[break]]
+name = "thread-moves: a flame is stopped by its own hook"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "Before = 0.1f;"
+new = "Before = 0;"
+
+[[break]]
+name = "thread-moves: a Big Spark runs along the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "!blow.IsBig && Weapon"
+new = "Weapon"
+
+[[break]]
+name = "thread-moves: a note does not run along the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = " || style == HandStyle.Once)"
+new = ")"
+
+[[break]]
+name = "thread-moves: no aim is the wrong aim"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "wayX == 0f && wayY == 0f || (double)"
+new = "(double)"
+
+[[break]]
+name = "thread-moves: it runs to where they stand"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "if (toX == 0f && toY == 0f)"
+new = "if (false)"
+
+[[break]]
+name = "thread-moves: the note strikes a boss and his part"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = ".GroupBy(one => one.Target.Enemy)"
+new = ".GroupBy(one => one.Target)"
+
+[[break]]
+name = "thread-moves: of a boss and his part as near the note strikes the boss"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "Away(one.Body)).ThenBy(one => one.Target.On == HitOn.BossPart ? 0 : 1)\n                    .GroupBy"
+new = "Away(one.Body)).ThenBy(one => one.Target.On == HitOn.BossPart ? 1 : 0)\n                    .GroupBy"
+
+[[break]]
+name = "thread-moves: a flame leaps from a Mob that it is tied to"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "IsOnABody(blow.Thread) && !hasLetGo"
+new = "false"
+
+[[break]]
+name = "thread-moves: a flame hits the Mob though they let go"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "IsOnABody(blow.Thread) && !hasLetGo"
+new = "IsOnABody(blow.Thread)"
+
+[[break]]
+name = "thread-moves: from a friend whom they let go it still leaps five"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "ThreadTo.Player && !hasLetGo"
+new = "ThreadTo.Player"
+
+[[break]]
+name = "thread-moves: a flame leaps to a snare"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "one.Target.On != HitOn.Snare && "
+new = ""
+
+[[break]]
+name = "thread-moves: a flame leaps through Blocks"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "platformsStop: false) == null)"
+new = "platformsStop: false) is var _)"
+
+[[break]]
+name = "thread-moves: a flame leaps to anybody near"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = ".OrderBy(one => Away(one.Body)).ThenBy(one => one.Target.On == HitOn.BossPart ? 0 : 1).Select"
+new = ".Select"
+
+[[break]]
+name = "thread-moves: any part of the boss is the one on the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = " && target.Part == end.Part"
+new = ""
+
+[[break]]
+name = "thread-moves: any boss is the one on the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "target.On == HitOn.BossPart && target.Number == end.Id"
+new = "target.On == HitOn.BossPart"
+
+[[break]]
+name = "thread-moves: a Spark runs along a thread that they let go"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "isLive && ThreadSpark"
+new = "ThreadSpark"
+
+[[break]]
+name = "thread-moves: every Spark runs along the thread"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "isLive && ThreadSpark.MayRun(said)"
+new = "isLive"
+
+[[break]]
+name = "thread-moves: what struck there needs the end again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "            if (made.Struck.Count > 0)\n                return made.End;\n"
+new = ""
+
+[[break]]
+name = "thread-moves: a hook must stay to the end"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "return made.End ??= now;"
+new = "return now;"
+
+[[break]]
+name = "thread-moves: a light goes on though they and its friend are gone"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "return now == null ? null : made.End ?? now;"
+new = "return made.End ?? now;"
+
+[[break]]
+name = "thread-moves: let go it still goes after the Mob"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "made.End ?? now;"
+new = "now;"
+
+[[break]]
+name = "thread-moves: let go it still may hit only the Mob"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "                    made.HasLetGo = true;\n"
+new = ""
+
+[[break]]
+name = "thread-moves: a flame hits many at its end"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = " || isFlame && made.Struck.Count > 0"
+new = ""
+
+[[break]]
+name = "thread-moves: a note strikes the same again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "made.Struck.Contains((0, enemy)) || "
+new = ""
+
+[[break]]
+name = "thread-moves: a broken-off light hits"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "made.Stopped || "
+new = ""
+
+[[break]]
+name = "thread-moves: a light hits long after"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "made.Arrived <= now - Keep || "
+new = ""
+
+[[break]]
+name = "thread-moves: a light has pieces"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = " || hit.Piece != 0"
+new = ""
+
+[[break]]
+name = "thread-moves: the Host lets a flame leap from the Mob on the thread"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "!isFlame || !ThreadSpark.IsOnABody(thread) || made.HasLetGo || ThreadSpark.IsTiedTo(thread, hit.Target)"
+new = "true"
+
+[[break]]
+name = "thread-moves: the Host forgets how far a friend carries it"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "thread.To == ThreadTo.Player ? ThreadSpark.FromFriend : "
+new = ""
+
+[[break]]
+name = "thread-moves: the Host lets a note strike as far as a flame leaps"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "!isFlame ? ThreadSpark.Round : "
+new = ""
+
+[[break]]
+name = "thread-moves: a light is there at once"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "Gap(there, made.Blow.X, made.Blow.Y) <= ran + Beyond && "
+new = ""
+
+[[break]]
+name = "thread-moves: a light hits from anywhere"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = " && Gap(target, there.X, there.Y) <= reach + Beyond"
+new = ""
+
+[[break]]
+name = "thread-moves: each hit of a note gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = "made.Struck.Count == 0 ? 1 : 0"
+new = "1"
+
+[[break]]
+name = "thread-moves: a flame on a thread sticks"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = " || ThreadSpark.Runs(made.Blow))"
+new = ")"
+
+[[break]]
+name = "thread-moves: a light on a thread bats"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "ThreadSpark.Runs(made.Blow) || "
+new = ""
+
+[[break]]
+name = "thread-moves: a light on a thread sets a flame leaping"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = " || ThreadSpark.Runs(made.Blow))"
+new = ")"
+
+[[break]]
+name = "thread-moves: a hook is not kept with the use"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            Weapons.EndOf(asked.Player, accepted.Use, WhereIs);\n"
+new = ""
+
+[[break]]
+name = "thread-moves: to the Mob on the thread it comes from within"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = " && !ThreadSpark.IsTiedTo(Weapons.BlowOf(asked.Player, hit.Use).Value.Thread, target)"
+new = ""
+
+[[break]]
+name = "thread-moves: nobody hears that they let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "            Weapons.ThreadEnded(player, was, WhereIs(was));\n"
+new = ""
+
+[[break]]
+name = "thread-moves: a light goes where they face"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "blow.Towards(endX - blow.X, endY - blow.Y).On(Held, 0, 0)"
+new = "blow.On(Held, 0, 0)"
+
+[[break]]
+name = "thread-moves: a light runs whatever the aim"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY)"
+new = ""
+
+[[break]]
+name = "thread-moves: their PC takes a Spark for a shot"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " && weapon.Class != WeaponClass.Spark"
+new = ""
+
+[[break]]
+name = "thread-moves: what leaps comes from the player"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "? (there.X, there.Y)"
+new = "? (asked.Seen.X, asked.Seen.Y)"
+
+[[break]]
+name = "weapon-messages: a break-off is told though it was none"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (!Weapons.Stopped(asked.Player, use))\n                return;"
+new = "Weapons.Stopped(asked.Player, use);"
+
+[[break]]
+name = "weapons-2: a stone bats no stone"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "weapon.Style is HandStyle.Throw or HandStyle.Roll || ThreadSpark"
+new = "weapon.Style is HandStyle.Roll || ThreadSpark"
+
+[[break]]
+name = "weapons-2: a stone's hits are not a use's"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Roll"
+new = "weapon.Style is HandStyle.Once or HandStyle.Roll"
+
+[[break]]
+name = "weapons-2: a note's hits are not a use's"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Roll"
+new = "weapon.Style is HandStyle.Throw or HandStyle.Roll"
+
+[[break]]
+name = "weapons-2: who leaves takes their lamp"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "ForgetRolls(player);\n            Lamps.Remove(player);"
+new = "ForgetRolls(player);"
+
+[[break]]
+name = "weapons-2: old stones go without a throw"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "ClearStones(now);\n            ClearRolls(now);"
+new = "ClearRolls(now);"
+
+[[break]]
+name = "weapons-3: a swing hits an open target harder"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "int damage = Doors.Raised(enemy, own, now);"
+new = "int damage = own;"
