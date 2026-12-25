@@ -9,7 +9,7 @@ Kept by the Assistant Producer for [the goal](goal.md) and for issue #13.
 
 ## Steps 1 and 2: which tickets are merged, and what each still waits for
 
-Looked through on 2026-12-25, 17:55, for #38 to #90. **"Merged" means the rules without Unity.** Nothing of it has run in the game, so nearly every ticket stays open for the same reason: its Unity part. That is said here once and not in thirty comments.
+Looked through on 2026-12-25, 19:10, for #38 to #90. **"Merged" means the rules without Unity.** Nothing of it has run in the game, so nearly every ticket stays open for the same reason: its Unity part. That is said here once and not in thirty comments.
 
 | Ticket | Rules | What is left |
 |---|---|---|
@@ -24,14 +24,15 @@ Looked through on 2026-12-25, 17:55, for #38 to #90. **"Merged" means the rules 
 | #74 Great-Uncle Gulp | his fight, his gifts and all four weapons are merged (`Messages.Version` 28) | Three small weapon pieces listed on #74 and Unity |
 | #75 falling sand and rubble | slices 1 and 2 merged | Slice 3, the message for the picture. Then Unity |
 | **#80 Old Hush's three weapons** | **only the *Sleepy Bells* are merged** | ***Bell Pull* and *Under Glass* are not written, on no branch, nor are the new cards he offers.** The ticket stays open |
-| #85 the Whitewood's Mobs | Seven Coats and Still Coming (`Messages.Version` 30) are merged | Nine Breaths on `merge/breaths` (QA PASS, waiting on run `51765208990`); Summer Beetle stacked next; rest of #85. Then Unity |
-| #86 the Reel | written (`feat/reel`, `4ce7fb46`), green, QA PASS | Count (`51760239082`) and merge. Then Unity |
-| #87 the Singing Dunes' Mobs | in work (Loose End; Sand Gulp joining with merged lands) | Finish slices, count and merge. Then Unity |
-| [#89](https://github.com/edisonmalasan/project-lantern/issues/89) back walls and the hammer (2C) | open (`ready-for-agent`, QA-reviewed) | Can start now ([spec](sandbox/ticket-back-walls.md)) |
+| #85 the Whitewood's Mobs | Seven Coats, Still Coming (`v30`), Nine Breaths (`v31`) and Summer Beetle (`v32`) merged; clear-ice thawing counted (`count/ice` `51769976561`: 9 of 9 noticed) | Frost Gulp (`count/frost` `51775102082` queued) and Umbrella Bat (`feat/whitewood-bat-groups`, rules green) in Item Programmer review. Then Unity |
+| #86 the Reel | **merged and closed** (`b8567501`, `Messages.Version` 33, with `feat/brow-plate` `a0cf8226`) | Unity (flight and pictures) |
+| #87 the Singing Dunes' Mobs | in work: Sand Gulp and Loose End (`check/loose-end-all` `51772137995` running); Nobody's Tracks (`feat/nobodys-tracks` `8c7e0571`, rules green) in Lead Programmer review | Kind Shade and remaining Dunes Mobs (paused on `codex_2`). Then Unity |
+| [#88](https://github.com/edisonmalasan/project-lantern/issues/88) faces saved and sent (step 1) | in work (`feat/faces`, rules running `51774883597`) | Review, count and merge. Then Unity |
+| [#89](https://github.com/edisonmalasan/project-lantern/issues/89) back walls and the hammer (2C) | in work (`feat/back-walls-2`, rules green `51774862053`; `check/walls-older` `51771448520` 7 of 7 noticed; `feat/back-walls` `51771422096` running) | Review, finish count and merge ([spec](sandbox/ticket-back-walls.md)). Then Unity |
 | [#90](https://github.com/edisonmalasan/project-lantern/issues/90) a room that counts (2F) | open (`ready-for-agent`, QA-reviewed) | After #89 ([spec](sandbox/ticket-rooms.md)) |
 | #36, #57 | – | Unity only |
 
-**Closed on 2026-12-25,** because they are for rules only and say themselves that Unity is no part of them: #70 (Hill Ram, Crowcoat, Chimney Mole), #73 (five lands side by side, `50bbb6a1`), #77 (Rest potion), #78 (Porch Light), #79 (Big Spark), #82 (Burning), #83 (taking from the World), #84 (Button Mice, `93f5f04f`). **Their pictures, sounds and keys are still to be made** and have no ticket of their own; they are to be opened when the Unity work is cut into tickets.
+**Closed on 2026-12-25,** because they are for rules only and say themselves that Unity is no part of them: #70 (Hill Ram, Crowcoat, Chimney Mole), #73 (five lands side by side, `50bbb6a1`), #77 (Rest potion), #78 (Porch Light), #79 (Big Spark), #82 (Burning), #83 (taking from the World), #84 (Button Mice, `93f5f04f`), #86 (the Reel, `b8567501`). **Their pictures, sounds and keys are still to be made** and have no ticket of their own; they are to be opened when the Unity work is cut into tickets.
 
 ## The first run in Unity
 

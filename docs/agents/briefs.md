@@ -14,7 +14,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## Artist and Animator — after sheet 2
 
-Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-verdict) is merged (merged in `366c91f2`). Paths below start in `docs/design-system/`. Push each step separately. The Art Director reviews the pictures and the Lead Programmer reviews the exported parts.
+**Visual style hold ([decision 74](../decisions.md)):** read [style.md](../design-system/style.md) before drawing or exporting anything. **Do not paint, repaint or assemble in the old glossy style before the user approves the single trial (`art/meadow-style-trial`, `873ee2f1`).** Under [the reuse verdict](../design-system/style.md#verdict-on-existing-art), masks' parts and the HUD are **Script** changes (vary outer ink, drop metal bevels, unite fire tongues around one core, give coat folds one joined dark and hands one light plane, simplify smoke, quiet heavy HUD borders). Only the wireframe review of `docs/screens-step-2` (`c1e2abf9`, **Stays**) is unaffected.
+
+Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-verdict) is merged (`366c91f2`) and the user approves the trial look. Paths below start in `docs/design-system/`. Push each step separately. The Art Director reviews the pictures and the Lead Programmer reviews the exported parts.
 
 1. **Show motion first.** Use `art/mask-art.js`, `art/lantern-art.js`, `art/lantern-motion.js` and `tools/moving.mjs` for a short `pictures/heads-moves.png` at 77 pixels per Block, scale 0.8. Run into a swing and release, facing both ways. Keep the open hand clear of the blade and the raised fist clear of the mask. Show Reed passing under 2, 1.5 and 1 Block, fire ducking fast and rising slowly, Glim crossing a Toll, a hit, the last flame and a Ghost reviving eyes last. Get the Art Director's look before cutting parts.
 2. **Export all four.** In `art/lantern-rig.js` and `tools/build-parts.mjs` replace the lamp parts with separate tongues and outlines, mask, five eye pairs, three hand shapes and the Ghost's smoke and ember. Run `node tools/build-parts.mjs wick reed tallow glim`. Check each PNG and JSON, `motion.json` and new `.meta` files in `game/Assets/Lantern/Resources/Figures`. Record sheet sizes and peak simultaneous parts for the Lead. Show four tongues and the cheaper three without sparks or glow. Show `Hand`, `Heart` and the ember. Only if solid ground cuts the line from body centre to hand does the drawn thread start where that line leaves the box.
@@ -25,9 +27,8 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ### After the masks' parts (in this order)
 
-1. **Review `docs/screens-step-2` (`c1e2abf9`):** check the character-making masks and room for pictures (door icons, umbrella, 15 colour patches, 4 back walls).
-2. **Put the painted Long Meadow together:** all 14 paintings are now merged into `next-playtest` ([painted-meadow.md](../design-system/painted-meadow.md)). Cut out the parts and assemble the landscape. Smooth the slight kink at the middle oak join, mix the front yellow flower 15% toward its own luminance before lighting (7.79 under simulated warm lamp without it; 8.35 / min 8.10 across all six flowers with it), and check final lighting, movement, swinging and scrolling (the Unity pass waits until Unity can run).
-3. **Opening five paintings (`art/first-minutes`, once merged — Gulp, start lamp, Scrap heap, Crumb, Workbench):** apply the lamp and Crumb colour adjustments before scaling, use the tucked bun offer until Crumb has room, fit the Workbench to 154 × 87 px at 77 px/Block so neighbours do not overlap, and check which side guards during the Gulp's turn.
+1. **Review `docs/screens-step-2` (`c1e2abf9`):** check the character-making masks and room for pictures (door icons, umbrella, 15 colour patches, 4 back walls). Wireframes got **Stays** in [style.md](../design-system/style.md), so this review does not wait for the trial verdict.
+2. **Painted Long Meadow and opening five (only after the user approves the trial look):** all 14 Meadow paintings ([painted-meadow.md](../design-system/painted-meadow.md)) and all 5 opening paintings (`88532db7`, [painted-first-minutes.md](../design-system/painted-first-minutes.md)) are merged as layout/cut references, **not** as the final style. Follow [the reuse table in style.md](../design-system/style.md#verdict-on-existing-art): 2 Meadow sheets (master, oak leaves) and 2 opening sheets (Ordinary Gulp, Crumb) need **Repaint**; the rest are changed by **Script** (preserving measured cuts, pivots, the 154 × 87 px Workbench fit, Crumb's tucked bun offer, the Gulp's turn guard check, and the warm-lamp danger-colour checks).
 
 ## 3. Sound Composer: the first sounds of steps 1 and 2
 
@@ -77,7 +78,7 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 6. Writer Designer: the words of step 2
 
-**Status:** done on `docs/words-step-2` (`0e65132a`, all five parts pushed). Waits for Game Designer review and merge.
+**Status:** working now on applying the Game Designer's 11-line review ([review-words-step-2.md](../sandbox/review-words-step-2.md)) to `docs/words-step-2`. The brow-plate code rename (`feat/brow-plate`) is already merged (`a0cf8226`).
 
 **Branch:** `docs/words-step-2`. **Reviewed by** the Game Designer. New names went to Marketing.
 
@@ -98,7 +99,9 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 7. Game Designer: the ticket of 2j, remaining "exactly" of 2h, and the balance of stage 2
 
-**Branch:** `docs/dunes-and-weapons`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
+**Status:** working now on `docs/design-step-2b` (2h "exactly", S5, `words-step-2` review and #89/#90 answers are already merged; finishing 2j and stage 2 balance).
+
+**Branch:** `docs/design-step-2b`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
 
 **Goal:** a ticket for 2j that a programmer can build without asking you, any missing "exactly" lines for the later Dunes Mobs of [#87](https://github.com/edisonmalasan/project-lantern/issues/87) (2h is already open and in work on Sand Gulp and Loose End), and the open design questions settled.
 
