@@ -402,7 +402,7 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 `docs/sandbox/ticket-nobody-home.md`, boss 3 (#93). In `Lantern/Rules`; so far slice 2L-1: the house, the shutters, what comes back, outside. No stove, health or attack yet, so his `BossState` has health 0. The game does not use it yet.
 
 - The Host drives him by itself (`WorldHost.NobodyHome.cs`): nobody calls `SetBoss` for him. `NobodyHouse.Find` knows the house by the two hooks and the frame in the saved Plan.
-- Each PC moves only its own player, with `new NobodyHouse(state.Place)`: `OutOfTheDoorway` in every step, `LetIn` with the way they walk. Also for the picture: `ShowsHomeIn`, `View`, `Smokes` and `IsLit`. All its moves are still to be wired up.
+- Each PC moves only its own player, with `new NobodyHouse(state.Place)`: `OutOfTheDoorway` in every step, `LetIn` with the way they walk and whether they stand. Also for the picture: `ShowsHomeIn`, `View`, `Smokes` and `IsLit`. All its moves are still to be wired up.
 - Whoever lets Mobs appear asks `WorldHost.KeepsMobsOut` beside `MobSpawning.MayAppear`.
 
 ### Find each other

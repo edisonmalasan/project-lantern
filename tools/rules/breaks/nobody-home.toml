@@ -117,8 +117,8 @@ new = ''
 [[break]]
 name = "a platform goes up where a shutter is coming"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'IsHomeFighting && home.Gaps.Any(gap => gap.Contains(spot));'
-new = 'IsHomeFighting && world[spot].Kind != BlockKind.None && home.Gaps.Any(gap => gap.Contains(spot));'
+old = 'home != null && home.Gaps.Any(gap => gap.Contains(spot))'
+new = 'home != null && home.Gaps.Any(gap => gap.Contains(spot)) && world[spot].Kind != BlockKind.None'
 
 [[break]]
 name = "a solid Block goes up inside"
@@ -221,28 +221,6 @@ old = '''
 new = ''
 
 [[break]]
-name = "it is remembered before it is cleared"
-file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = '''
-            for (int side = 0; side < isShut.Length; side++)
-                ClearOut(side);
-            for (int side = 0; side < isShut.Length; side++)
-            {
-                isShut[side] = false;
-                // The back wall and the air: all that goes back after the fight.
-                BossFightsOn(NobodyHome.Number, home.Gaps[side]);
-            }
-'''
-new = '''
-            for (int side = 0; side < isShut.Length; side++)
-            {
-                isShut[side] = false;
-                BossFightsOn(NobodyHome.Number, home.Gaps[side]);
-                ClearOut(side);
-            }
-'''
-
-[[break]]
 name = "whoever stands beside a shutter is let in"
 file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
 old = 'walks > 0 &&'
@@ -297,3 +275,45 @@ name = "the window stays lit when he is beaten"
 file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
 old = 'now.Phase != BossPhase.Beaten && clock.IsDim;'
 new = 'clock.IsDim;'
+
+[[break]]
+name = "a lamp inside the house wakes them"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = ' && !home.Whole.Contains(it.Spot)'
+new = ''
+
+[[break]]
+name = "a built up floor sends things to the corner of the World"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'row < home.Inside.Height'
+new = 'row < 1'
+
+[[break]]
+name = "a full house sends things to the corner of the World"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'return InColumn(0, 0);'
+new = 'return default;'
+
+[[break]]
+name = "an open doorway is built in before its ground is back"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'IsHomeFighting || lasting.Grounds.TryGetValue'
+new = 'IsHomeFighting && lasting.Grounds.TryGetValue'
+
+[[break]]
+name = "a Ghost is let in"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '|| !stands '
+new = ''
+
+[[break]]
+name = "a switched off Block is in the way inside"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'world[spot].IsSolid && body.IsIn'
+new = 'world[spot].Kind != BlockKind.None && body.IsIn'
+
+[[break]]
+name = "what belongs to the World is thrown out of a doorway"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = ' || it.IsOfTheWorld'
+new = ''

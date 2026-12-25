@@ -79,11 +79,11 @@ namespace Lantern.Rules
         /// <summary>
         /// For each PC and its own player: somebody outside who walks against a shutter while the house fights comes in.
         /// walks: the way they are walking, above 0 to the right, below 0 to the left, 0 if they are not: whoever only
-        /// stands beside it stays out. Where they go, or null. Once inside, they are in the fight.
+        /// stands beside it stays out, and so does a Ghost. Where they go, or null. Once inside, they are in the fight.
         /// </summary>
         public Body? LetIn(World world, BossState now, Body own, int walks, bool stands)
         {
-            if (now.Phase != BossPhase.Fighting || !(own.Y - own.Height / 2f < Inside.Y + DoorHigh && own.Y + own.Height / 2f > Inside.Y))
+            if (now.Phase != BossPhase.Fighting || !stands || !(own.Y - own.Height / 2f < Inside.Y + DoorHigh && own.Y + own.Height / 2f > Inside.Y))
                 return null;
             bool fromTheLeft = walks > 0 && own.X < Whole.X && own.X + own.Width / 2f >= Whole.X - Against;
             bool fromTheRight = walks < 0 && own.X > Whole.Right + 1 && own.X - own.Width / 2f <= Whole.Right + 1 + Against;
@@ -141,7 +141,7 @@ namespace Lantern.Rules
                 for (int y = (int)(body.Y - body.Height / 2f); y <= (int)(body.Y + body.Height / 2f); y++)
                 {
                     var spot = new Spot(x, y);
-                    if (world.Contains(spot) && world[spot].Kind != BlockKind.None && body.IsIn(spot, world[spot].Shape))
+                    if (world.Contains(spot) && world[spot].IsSolid && body.IsIn(spot, world[spot].Shape))
                         return false;
                 }
             return true;

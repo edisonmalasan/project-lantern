@@ -79,12 +79,13 @@ namespace Lantern.Rules
             }
         }
 
-        // The lit lamp that is nearest to the house. No bed: null if there is no lamp at all, and each wakes at their own.
+        // The lit lamp that is nearest to the house, and outside it: whoever woke inside would be shut in again at once.
+        // No bed: null if there is no such lamp, and each wakes at their own.
         private Spot? LampNearHome()
         {
             float x = home.Whole.X + home.Whole.Width / 2f, y = home.Inside.Y;
             float Far(Spot at) => (at.X - x) * (at.X - x) + (at.Y - y) * (at.Y - y);
-            return objects.All.Where(it => it.Kind != ObjectKind.Bed && LastLamps.Counts(world, it))
+            return objects.All.Where(it => it.Kind != ObjectKind.Bed && !home.Whole.Contains(it.Spot) && LastLamps.Counts(world, it))
                 .OrderBy(it => Far(it.Spot)).Select(it => (Spot?)it.Spot).FirstOrDefault();
         }
 
@@ -108,7 +109,7 @@ namespace Lantern.Rules
                         TellObjects(Chunk.Of(drop.Spot));
                     }
                 }
-                if (!(objects[spot] is WorldObject it))
+                if (!(objects[spot] is WorldObject it) || it.IsOfTheWorld)
                     continue;
                 for (int place = 0; it.Chest != null && place < Chest.Places; place++)
                     if (!it.Chest[place].IsNothing)
@@ -131,10 +132,17 @@ namespace Lantern.Rules
                     yield return new Spot(x, y);
         }
 
-        // The nearest free Spot of the floor inside, from that doorway.
-        private Spot FloorInside(int side) => Enumerable.Range(0, home.Inside.Width)
-            .Select(i => new Spot(side == 0 ? home.Inside.X + i : home.Inside.Right - i, home.Inside.Y))
-            .FirstOrDefault(spot => world[spot].Kind == BlockKind.None || world[spot].Shape == BlockShape.Platform);
+        // The nearest free Spot inside, from that doorway: on the floor, or on the lowest row above that has room. If
+        // somebody has filled it all, the floor beside the doorway.
+        private Spot FloorInside(int side)
+        {
+            Spot InColumn(int i, int row) => new Spot(side == 0 ? home.Inside.X + i : home.Inside.Right - i, home.Inside.Y + row);
+            for (int row = 0; row < home.Inside.Height; row++)
+                for (int i = 0; i < home.Inside.Width; i++)
+                    if (!world[InColumn(i, row)].IsSolid)
+                        return InColumn(i, row);
+            return InColumn(0, 0);
+        }
 
         // Whatever lies where the shutter comes down is moved in front of it, onto the floor inside, and not buried.
         private void MoveOutOfTheWay(int side)
@@ -165,7 +173,9 @@ namespace Lantern.Rules
             }
         }
 
-        // The doorways, from the closing step on. After the fight the shutter itself is in the way until its ground is back.
-        private bool IsKeptByHome(Spot spot) => IsHomeFighting && home.Gaps.Any(gap => gap.Contains(spot));
+        // The doorways, from the closing step on, and after the fight until their ground is back: what was built there
+        // before that would be torn down again, also in a doorway that never shut.
+        private bool IsKeptByHome(Spot spot) => home != null && home.Gaps.Any(gap => gap.Contains(spot))
+            && (IsHomeFighting || lasting.Grounds.TryGetValue(NobodyHome.Number, out BossGround ground) && ground.IsLent(spot));
     }
 }
