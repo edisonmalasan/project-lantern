@@ -133,6 +133,72 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheLowerOpeningWorksForHalfASecondButTwoShortHoldsNeverAddUp()
+        {
+            StoppedBaker();
+            truth[new Spot(162, Ground + 1)] = new Block(BlockKind.Stone);
+            Pc wick = JoinedHere(1, 160.5f, With());
+            ThreadEnd end = ThreadEnd.OnObject(Baker);
+            wick.Guest.Hold(end, wick.Body);
+            host.Tick(0.49);
+            wick.Guest.LetGo(wick.Body);
+            Assert.AreEqual(3, Life(1).Light);
+            host.Tick(1);
+            wick.Guest.Hold(end, wick.Body);
+            host.Tick(1.49);
+            Assert.AreEqual(ResidentAct.Stopped, host.Crumb.Value.Act);
+            host.Tick(1.50);
+            wick.Guest.LetGo(wick.Body);
+            Assert.AreEqual(2, Life(1).Light);
+            Assert.AreEqual(ResidentAct.ToLamp, host.Crumb.Value.Act);
+        }
+
+        [TestCase("hit")]
+        [TestCase("heal")]
+        [TestCase("wall")]
+        [TestCase("far")]
+        [TestCase("dark")]
+        [TestCase("ghost")]
+        [TestCase("cut")]
+        public void AnInterruptedWakeNeedsANewHold(string why)
+        {
+            StoppedBaker();
+            Pc wick = JoinedHere(1, 160.5f, With());
+            JoinedHere(2, 161, With());
+            if (why == "heal")
+                host.Hurt(1, 30, HurtFrom.Boss);
+            wick.Guest.Hold(ThreadEnd.OnObject(Baker), wick.Body);
+            host.Tick(0.4);
+            Assert.IsFalse(wick.Guest.Held.IsNothing);
+            switch (why)
+            {
+                case "hit": host.Hurt(1, 5, HurtFrom.Boss); break;
+                case "heal": wick.Guest.Heal(wick.Body); wick.Guest.StopHeal(wick.Body); break;
+                case "wall":
+                    for (int y = Ground; y <= Ground + 1; y++)
+                        truth[new Spot(162, y)] = new Block(BlockKind.Stone);
+                    break;
+                case "far": StandsAt(wick, 156, Ground + 1); break;
+                case "dark": host.GiveLight(1, -3); break;
+                case "ghost": host.Hurt(1, 100, HurtFrom.NoArmourHelps); break;
+                case "cut": host.CutThread(1); break;
+            }
+            host.Tick(0.45);
+            Assert.IsTrue(wick.Guest.Held.IsNothing);
+            if (why == "dark")
+                host.GiveLight(1, 3);
+            if (why == "ghost")
+            {
+                Assert.AreEqual(LifeState.Ghost, Life(1).State);
+                wick.Guest.Hold(ThreadEnd.OnObject(Baker), wick.Body);
+            }
+            int light = Life(1).Light;
+            host.Tick(1);
+            Assert.AreEqual(light, Life(1).Light);
+            Assert.AreEqual(ResidentAct.Stopped, host.Crumb.Value.Act);
+        }
+
+        [Test]
         public void AWorldWithNoFindHasNoBakerOrKnock()
         {
             Pc reed = Joined(1);
