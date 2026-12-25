@@ -48,20 +48,8 @@ namespace Lantern.Rules
                 }
                 case MessageKind.Got:
                 {
-                    (int id, int coins, List<Stack> things) = Messages.ReadAll(reader, r =>
-                    {
-                        int mob = r.ReadInt32(), money = r.ReadInt32();
-                        if (money < 0)
-                            throw new InvalidDataException("Nobody gets less than nothing.");
-                        var got = new List<Stack>();
-                        for (int left = r.ReadByte(); left > 0; left--)
-                        {
-                            int count = r.ReadUInt16();
-                            got.Add(new Stack(Messages.ReadThing(r), count));
-                        }
-                        return (mob, money, got);
-                    });
-                    Got?.Invoke(id, coins, things);
+                    (int id, Loot loot) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadLoot(r)));
+                    Got?.Invoke(id, loot.Coins, loot.Things);
                     return true;
                 }
                 default:

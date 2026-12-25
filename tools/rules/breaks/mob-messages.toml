@@ -141,23 +141,30 @@ new = 'takingPart.ToList()'
 name = "no coins from a Mob"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
-                guest.Who.Coins += loot.Coins;
+            guest.Who.Coins += loot.Coins;
 '''
 new = ''
 
 [[break]]
 name = "what has no room is lost"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = '                        guest.Who.Owed.Add(rest);'
-new = '                        guest.MobsNext = 0;'
+old = '                    guest.Who.Owed.Add(rest);'
+new = '                    guest.MobsNext = 0;'
 
 [[break]]
 name = "nobody hears what they got"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
-                TellCharacter(guest);
-                guest.Send(Messages.Write(MessageKind.Got'''
-new = '                guest.Send(Messages.Write(MessageKind.Got'
+            }
+            TellCharacter(guest);
+        }
+
+        /// <summary>It was off every screen for too long.'''
+new = '''
+            }
+        }
+
+        /// <summary>It was off every screen for too long.'''
 
 [[break]]
 name = "bad luck does not count for a Mob"
@@ -375,7 +382,7 @@ new = '(MobKind)reader.ReadByte()'
 [[break]]
 name = "a Guest takes an act that is none"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.Thing)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.OnWall)'
 new = '(MobAct)reader.ReadByte()'
 
 [[break]]
@@ -418,7 +425,7 @@ new = '                        last.With(0);'
 name = "a Guest does not say what they got"
 file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
 old = '''
-                    Got?.Invoke(id, coins, things);
+                    Got?.Invoke(id, loot.Coins, loot.Things);
 '''
 new = ''
 
@@ -436,6 +443,6 @@ new = 'if (how < 0)'
 
 [[break]]
 name = "a Mob gives less than nothing"
-file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
-old = 'if (money < 0)'
-new = 'if (money < -9)'
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (loot.Coins < 0)'
+new = 'if (loot.Coins < -9)'

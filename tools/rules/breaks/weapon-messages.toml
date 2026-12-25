@@ -738,7 +738,11 @@ name = "a thread is on a lamp that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
                 foreach (PlantedLamp lamp in gone)
+                {
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
                 TellEverybody(AboutLamps());'''
 new = '''
                 TellEverybody(AboutLamps());

@@ -170,6 +170,10 @@ namespace Lantern.Tests.Rules
         [TestCase(ItemKind.Axe)]
         [TestCase(ItemKind.BouncingBoots)]
         [TestCase(ItemKind.BellBronze)]
+        [TestCase(ItemKind.SoftLanding)]
+        [TestCase(ItemKind.LittleUncle)]
+        [TestCase(ItemKind.Boat)]
+        [TestCase(ItemKind.AppleTree)]
         public void HeSpitsOutWhatNobodyShouldLose(ItemKind kind)
         {
             int thing = Throw(kind, InThePond);

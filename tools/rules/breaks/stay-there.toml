@@ -1,0 +1,346 @@
+# Stay There, the first of Great-Uncle Gulp's weapons (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "holding does not repeat it"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '&& weapon.Style != HandStyle.Lamp && weapon.Style != HandStyle.Baton)'
+new = '&& weapon.Style != HandStyle.Lamp && weapon.Style != HandStyle.Baton && weapon.Style != HandStyle.Shoot)'
+
+[[break]]
+name = "it shoots nothing"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;'
+new = 'HandStyle.Candle or HandStyle.Hang;'
+
+[[break]]
+name = "its hit is a swing's"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw =>'
+new = 'HandStyle.Candle or HandStyle.Hang or HandStyle.Throw =>'
+
+[[break]]
+name = "it falls on its way"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'new Power(12, 12f, 20f, 12f / 20f)'
+new = 'new Power(12, 12f, 20f, 12f / 20f, 6f)'
+
+[[break]]
+name = "a Mob may be stopped again at once"
+file = "game/Assets/Lantern/Rules/MobStops.cs"
+old = 'now >= last + Free'
+new = 'now >= last'
+
+[[break]]
+name = "a stop is remembered for a Mob that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '            MobStops.Gone(mob);'
+new = ''
+
+[[break]]
+name = "a wide one is small"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'Width <= 2 && Height <= 2'
+new = 'Height <= 2'
+
+[[break]]
+name = "what is as large as small may be is not small"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'Width <= 2 && Height <= 2'
+new = 'Width <= 2 && Height <= 1.8f'
+
+[[break]]
+name = "a push is at its end at once"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'FromX + (ToX - FromX) * (float)Math.Max(0, Math.Min(1, (now - Since) / Lasts))'
+new = 'ToX'
+
+[[break]]
+name = "a push goes on and on"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'Math.Max(0, Math.Min(1, (now - Since) / Lasts))'
+new = 'Math.Max(0, (now - Since) / Lasts)'
+
+[[break]]
+name = "a push is never over"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'now >= Since + Lasts'
+new = 'now >= Since + 9 * Lasts'
+
+[[break]]
+name = "a push is over too soon"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'now >= Since + Lasts'
+new = 'now >= Since'
+
+[[break]]
+name = "a wall holds it long after the hit"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'Sticks = 0.5;'
+new = 'Sticks = 0.6;'
+
+[[break]]
+name = "a wall holds it only shortly after the hit"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'Sticks = 0.5;'
+new = 'Sticks = 0.4;'
+
+[[break]]
+name = "it hangs longer"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'Hangs = 2;'
+new = 'Hangs = 2.1;'
+
+[[break]]
+name = "it hangs again and again"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'now < jelly.HungAt + Again || '
+new = ''
+
+[[break]]
+name = "it is pushed at each hit"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' || now < jelly.PushedAt + PushEvery'
+new = ''
+
+[[break]]
+name = "it is pushed again too late"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'PushEvery = 2;'
+new = 'PushEvery = 3;'
+
+[[break]]
+name = "a steep shot pushes"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'Steepest = 70;'
+new = 'Steepest = 80;'
+
+[[break]]
+name = "only a flat shot pushes"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'Steepest = 70;'
+new = 'Steepest = 60;'
+
+[[break]]
+name = "a shot straight down pushes"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'Math.Abs(dirY) > Math.Abs(dirX)'
+new = 'dirY > Math.Abs(dirX)'
+
+[[break]]
+name = "one that warns is pushed"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'it.Act == MobAct.Warns || '
+new = ''
+
+[[break]]
+name = "one that strikes is pushed"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' || it.Act == MobAct.Strikes'
+new = ''
+
+[[break]]
+name = "every push goes to the right"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'FarthestX(world, objects, it, dirX > 0), dirX > 0, now)'
+new = 'FarthestX(world, objects, it, true), true, now)'
+
+[[break]]
+name = "another stop does not count"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' || !stops.MayStop(mob, now)'
+new = ''
+
+[[break]]
+name = "a wall holds what is in the ground by then"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '|| !CanBeMoved(world, it) || '
+new = '|| '
+
+[[break]]
+name = "it needs no wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' || !IsAtAWall(world, objects, it))'
+new = ')'
+
+[[break]]
+name = "it hangs though its wall is gone"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' || !IsAtAWall(world, objects, hanging)'
+new = ''
+
+[[break]]
+name = "after it falls others may stop it at once"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '            stops.Stops(mob, now);'
+new = '            stops.Stops(mob, now - 3);'
+
+[[break]]
+name = "a large one is pushed"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'mob.IsSmall && '
+new = ''
+
+[[break]]
+name = "one in its pipe is pushed"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'mob.Moves != MobMoves.Pipes && '
+new = ''
+
+[[break]]
+name = "a wall holds what nobody sees"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'it.Act != MobAct.Hidden && '
+new = ''
+
+[[break]]
+name = "a wall holds a thing of the landscape"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'it.Act != MobAct.Thing'
+new = 'true'
+
+[[break]]
+name = "a digger hangs in the ground"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+                && !SiltDiver.IsBuried(world, it);'''
+new = ';'
+
+[[break]]
+name = "a wall holds it from a little way off"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '(mob.Columns - mob.Width) / 2 + Body.Touch'
+new = '(mob.Columns - mob.Width) / 2 + 0.1f'
+
+[[break]]
+name = "one that stands in its Spots is at no wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '(mob.Columns - mob.Width) / 2 + Body.Touch'
+new = 'Body.Touch'
+
+[[break]]
+name = "a wall at its feet holds it"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '(int)Math.Floor(it.Y);'
+new = '(int)Math.Floor(it.Y - mob.Height / 2 + Body.Touch);'
+
+[[break]]
+name = "no wall on the right holds it"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'right - (it.X + half) <= gap && '
+new = 'false && '
+
+[[break]]
+name = "no wall on the left holds it"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'it.X - half - left <= gap && '
+new = 'false && '
+
+[[break]]
+name = "half a Block is a wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' && world[spot].Shape == BlockShape.Full'
+new = ''
+
+[[break]]
+name = "a shut door is no wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'BlockShape.Full || objects.IsShutDoor(spot)'
+new = 'BlockShape.Full'
+
+[[break]]
+name = "a push goes through a wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'world[new Spot(x, y)].IsSolid || '
+new = ''
+
+[[break]]
+name = "a push goes through a shut door"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = ' || objects.IsShutDoor(new Spot(x, y))'
+new = ''
+
+[[break]]
+name = "a push ends with its middle at the wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '(right ? x : x + 1) - way * mob.Width / 2'
+new = '(right ? x : x + 1)'
+
+[[break]]
+name = "a push looks only at its feet"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'y <= high'
+new = 'y <= low'
+
+[[break]]
+name = "a push goes one Block"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'PushFar = 2;'
+new = 'PushFar = 1;'
+
+[[break]]
+name = "every weapon has the jelly"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                && blow.Weapon == ItemKind.StayThere)'''
+new = ')'
+
+[[break]]
+name = "it is pushed before the wall holds it"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = '''            TendJelly();
+            if (MobsThere'''
+new = '            if (MobsThere'
+
+[[break]]
+name = "one that hangs is pushed"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'jelly.Hanging != null || it.Act'
+new = 'it.Act'
+
+[[break]]
+name = "one that was taken away is pushed"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobsThere.Has(mob) && jelly.Push'
+new = 'jelly.Push'
+
+[[break]]
+name = "whoever moves it moves it off the wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobsThere.Set(mob, hanging.With(MobsThere[mob].Health));'
+new = 'hanging.With(1);'
+
+[[break]]
+name = "it takes no damage while it hangs"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobsThere.Set(mob, hanging.With(MobsThere[mob].Health));'
+new = 'MobsThere.Set(mob, hanging);'
+
+[[break]]
+name = "it has its health back when it falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'hanging.With(MobsThere[mob].Health).Doing('
+new = 'hanging.Doing('
+
+[[break]]
+name = "it goes on with its attack when it falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobAct.Rests, clock'
+new = 'MobAct.Strikes, clock'
+
+[[break]]
+name = "nobody hears that it hangs"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobHangs?.Invoke(mob);'
+new = ''
+
+[[break]]
+name = "nobody hears that it falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobLetGo?.Invoke(mob);'
+new = ''
+
+[[break]]
+name = "a thread does not pull it off"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '                    LetGoOfWall(end.Id);'
+new = ''

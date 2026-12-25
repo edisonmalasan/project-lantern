@@ -169,12 +169,17 @@ namespace Lantern.Rules
         {
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
             if (!IsRefused(asked, WeaponAsk.Leave, use, refusal))
                 TellWhatStands();
         }
+
+        // A box needs the Spot over its lid too.
+        private static IEnumerable<Spot> RoomFor(LeftThing what, Spot foot) =>
+            WorldObject.SpotsOf(foot, 1, what == LeftThing.Lamp ? StreetLamp.Spots : 2);
 
         private void PullOut(Asked asked, int use)
         {
@@ -239,6 +244,9 @@ namespace Lantern.Rules
             // The blow may burst the bulge that says whose it is.
             HitTarget burns = WhatBurns(target);
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
+            if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+                && blow.Weapon == ItemKind.StayThere)
+                JellyHits(target.Number, blow);
             if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(burns, asked.Player, burn);
             if (answer.Light > 0)
@@ -347,6 +355,8 @@ namespace Lantern.Rules
         {
             trails.Remove((HitOn.Mob, mob, 0));
             TakingPart.Gone(mob);
+            jelly.Gone(mob);
+            MobStops.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 
@@ -364,9 +374,9 @@ namespace Lantern.Rules
                 if (WhoIs(box.Owner) is SavedCharacter owner)
                     Weapons.CheckBox(box.Owner, owner.Bag);
             Weapons.Flames.Prune(world, clock);
-            foreach (Helper helper in Weapons.Helpers.All.ToArray())
-                if (WhoIs(helper.Owner) is SavedCharacter owner)
-                    Weapons.CheckHelper(helper.Owner, owner.Bag);
+            foreach (int player in Weapons.Helpers.Owners.ToArray())
+                if (WhoIs(player) is SavedCharacter owner)
+                    Weapons.CheckHelper(player, owner.Bag);
             TendPorchLights();
         }
 
@@ -380,12 +390,18 @@ namespace Lantern.Rules
                 lampsTold = lamps;
                 // First, so that no PC has a thread on a lamp that it does not know.
                 foreach (PlantedLamp lamp in gone)
+                {
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
                 TellEverybody(AboutLamps());
             }
             (int, Spot)[] boxes = Weapons.Boxes.All.Select(box => (box.Owner, box.Cell)).ToArray();
             if (!boxes.SequenceEqual(boxesTold))
             {
+                foreach ((int, Spot Cell) box in boxesTold.Except(boxes))
+                    falls.Emptied(box.Cell, clock);
                 boxesTold = boxes;
                 TellEverybody(AboutBoxes());
             }
@@ -401,6 +417,7 @@ namespace Lantern.Rules
         // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
         private void TellAllThatStands(Guest guest)
         {
+            TellBells(guest);
             TellHelpers(guest);
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());

@@ -122,6 +122,6 @@ namespace Lantern.Rules
 
         private bool IsUnknown(Spot spot) => isUnknown != null && isUnknown(spot);
 
-        private bool IsShut(Spot spot) => objects[spot] is WorldObject there && there.Kind == ObjectKind.Door && !there.IsOpen;
+        private bool IsShut(Spot spot) => objects.IsShutDoor(spot);
     }
 }

@@ -310,14 +310,18 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.Protected, Dig(5, 0).Refusal);
 
             Assert.IsFalse(objects.UseUp(new Spot(5, 1), ObjectKind.Pot), "not what the player saw");
-            Assert.IsTrue(objects.UseUp(new Spot(5, 3), ObjectKind.Tree));
+            Assert.IsTrue(objects.UseUp(new Spot(5, 3), ObjectKind.Tree, out int down));
+            Assert.AreEqual((1, 2), (down, objects[new Spot(5, 1)].Height), "what is below the cut stays");
+            Assert.AreEqual(Refusal.Protected, Dig(5, 0).Refusal);
+            Assert.IsTrue(objects.UseUp(new Spot(5, 1), ObjectKind.Tree, out down));
+            Assert.AreEqual(2, down);
             Assert.IsFalse(objects.UseUp(new Spot(5, 1), ObjectKind.Tree));
             Assert.IsNull(objects[new Spot(5, 2)]);
             Assert.AreEqual(Refusal.None, Dig(5, 0).Refusal);
         }
 
         [Test]
-        public void WhatStaysForGoodIsNotUsedUp([Values(ObjectKind.Start, ObjectKind.Hook, ObjectKind.Chest, ObjectKind.PipeMouth, ObjectKind.StreetLamp, ObjectKind.Lamp)] ObjectKind kind)
+        public void WhatStaysForGoodIsNotUsedUp([Values(ObjectKind.Start, ObjectKind.Hook, ObjectKind.Chest, ObjectKind.PipeMouth, ObjectKind.StreetLamp, ObjectKind.Lamp, ObjectKind.SpareFlame)] ObjectKind kind)
         {
             objects.Put(new WorldObject(kind, new Spot(5, 1)));
             Assert.IsFalse(objects.UseUp(new Spot(5, 1), kind));
