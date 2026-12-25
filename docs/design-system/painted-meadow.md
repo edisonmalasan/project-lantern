@@ -222,6 +222,10 @@ Try 2, 1536 × 1024. Four fans of stems above four crowns, paired by column. Lea
 
 Try 2, 1254 × 1254. A filling for 16 × 16 Blocks. The first and third tries have a strong diagonal grain. The second has rounder stones and the most even light, from 50.1 to 50.6 across 36 fields. Some moss still slants up to the right. After `closed` in [meadow-ground.mjs](tools/meadow-ground.mjs) overlaps 94 pixels, three repeats show no straight seam or conspicuous landmark. Mean lightness steps across the horizontal and vertical wraps are 0.35 and 0.42, against 0.37 and 0.40 inside. The colour check is the same before and after closing. The nearest danger is Slam at 20.70. No pixel is within 8.
 
+**Art Director PASS.** Keep the 94 pixel overlap. Map the closed 1160 pixel square across 16 × 16 Blocks, fixed in the World. At 77 pixels per Block the reviewer saw a slight slant in the moss but no seam or obvious landmark across three repeats.
+
 ### 5. [Small things in the earth](meadow-in-earth.png)
 
 Try 1, 1536 × 1024. Four worn pebbles, four branching roots, three crumbs and one old boot. Set the roots just under the drawn turf. Try 12% scale at 77 pixels per Block, with smaller crumbs. Keep the boot still and partly buried in the same shade as the soil. The broken toe and folded top should reward a second look without promising an item to pick up. The narrowest gap is 70 pixels. The nearest danger is Slam at 9.49. No pixel is within 8.
+
+**Art Director PASS.** All twelve cut cleanly. At 77 pixels per Block on ground c, use 12% for the stones, roots and boot, and 7.5% for the crumbs. Replace the outlined details. Tuck the cut tops of the roots under the turf. Give everything the depth shading of the soil. The 39 × 21 pixel boot reads well at 85% opacity with about 4 pixels of sole buried unevenly. Keep it rare, still and fixed in the World.
