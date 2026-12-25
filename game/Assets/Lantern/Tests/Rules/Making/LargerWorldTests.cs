@@ -95,15 +95,18 @@ namespace Lantern.Tests.Rules
                 if (plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot) || cut.Contains(spot))
                     continue;
                 Block block = world[spot];
+                // Loose ground and ores in the stone are CityGroundTests'.
+                BlockKind kind = block.Kind == BlockKind.Silt || block.Kind == BlockKind.Rubble || block.Kind == BlockKind.BrassOre ? BlockKind.Stone
+                    : block.Kind == BlockKind.ColdIronOre ? BlockKind.HardStone : block.Kind;
                 bool isEdge = spot.X < 2 || spot.X >= 798 || spot.Y < 2;
                 bool fits = isEdge ? block.Kind == BlockKind.Frame
                     : spot.Y > 190 ? block.Kind == BlockKind.None && block.Wall == WallKind.None
                     : block.Wall == WallKind.Stone && (spot.Equals(Crumb) || spot.Equals(Above) ? block.Kind == BlockKind.None
                         : Pocket.Contains(spot) ? block.Kind == BlockKind.MeadowSoil
                         // The hard band is 30 to 38, column by column.
-                        : spot.Y <= 30 ? block.Kind == BlockKind.HardStone
-                        : spot.Y > 38 ? block.Kind == BlockKind.Stone
-                        : block.Kind == BlockKind.HardStone || block.Kind == BlockKind.Stone);
+                        : spot.Y <= 30 ? kind == BlockKind.HardStone
+                        : spot.Y > 38 ? kind == BlockKind.Stone
+                        : kind == BlockKind.HardStone || kind == BlockKind.Stone);
                 if (!fits || block.Shape != BlockShape.Full)
                 {
                     wrong = $"{of}: {block.Kind}, wall {block.Wall}, {block.Shape} at {spot}";
