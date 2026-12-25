@@ -295,9 +295,7 @@ namespace Lantern.Rules
         // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
         private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
-            : RoomOf(mob);
-
-        private static Body RoomOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
+            : mob.Struck;
 
         // Gives the damage that it did. from: the column it came from, for a Mob with a weak back. byHelper: not a hit of
         // the player's own, which the drops care about.
@@ -308,8 +306,12 @@ namespace Lantern.Rules
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = Mob.Of(it.Kind).DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
-                    MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));
+                    damage = it.Line.DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
+                    MobState left = it.With(Math.Max(0, it.Health - damage));
+                    // With another attack it ends what it was at: the general stands up, and the lance is gone.
+                    if (left.Line.Attack != it.Line.Attack)
+                        left = left.Doing(MobAct.Goes, clock);
+                    MobsThere.Change(mob, left);
                     TakingPart.Hit(mob, player);
                     MobStruck?.Invoke(mob, player, damage);
                     if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)

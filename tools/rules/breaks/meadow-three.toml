@@ -483,8 +483,8 @@ new = ''
 [[break]]
 name = "the Turnip Grin is Chiming"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = 'ItemKind.TurnipGrin => Rarity.Chiming,'
-new = 'ItemKind.TurnipGrin => Rarity.Ticking,'
+old = 'ItemKind.TurnipGrin or ItemKind.OneMoreCoat => Rarity.Chiming,'
+new = 'ItemKind.OneMoreCoat => Rarity.Chiming,'
 
 [[break]]
 name = "the Fingernails are Ticking"

@@ -183,7 +183,7 @@ new = 'it.Health - damage'
 [[break]]
 name = "a hit takes no health"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));'
+old = 'MobsThere.Change(mob, left);'
 new = ''
 
 [[break]]

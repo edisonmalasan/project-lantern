@@ -175,8 +175,8 @@ new = 'gone += 0;'
 [[break]]
 name = "to the left it looks left"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = ': (int)Math.Ceiling(nose - CellCast.Hair) - 1;'
-new = ': (int)Math.Floor(nose + CellCast.Hair);'
+old = 'int ahead = way > 0 ? (int)Math.Floor(nose + CellCast.Hair) : (int)Math.Ceiling(nose - CellCast.Hair) - 1;'
+new = 'int ahead = way > 0 ? (int)Math.Floor(nose + CellCast.Hair) : (int)Math.Floor(nose + CellCast.Hair);'
 
 [[break]]
 name = "a long step is taken Block by Block"
@@ -193,7 +193,7 @@ new = 'gone += 0;'
 [[break]]
 name = "it falls in the middle of the gap"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'RunTo(middle);'
+old = 'RunTo(world, middle);'
 new = ';'
 
 [[break]]
@@ -229,8 +229,8 @@ new = 'y < lowest + 1'
 [[break]]
 name = "each player once"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'Meets(body) && hurt.Add(player);'
-new = 'Meets(body);'
+old = 'Meets(body)) && hurt.Add(player);'
+new = 'Meets(body));'
 
 [[break]]
 name = "hurts along the way it came, rightwards"

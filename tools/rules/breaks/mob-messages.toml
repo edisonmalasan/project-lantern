@@ -400,13 +400,13 @@ new = '!double.IsNaN(read) ? read : throw new InvalidDataException("That is no t
 [[break]]
 name = "a Guest does not hear where a Mob is"
 file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
-old = 'before.At(x, y, facesRight).With(health)'
+old = 'before.With(health).At(x, y, facesRight)'
 new = 'before.With(health)'
 
 [[break]]
 name = "a Guest does not hear how a Mob is hurt"
 file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
-old = 'before.At(x, y, facesRight).With(health)'
+old = 'before.With(health).At(x, y, facesRight)'
 new = 'before.At(x, y, facesRight)'
 
 [[break]]

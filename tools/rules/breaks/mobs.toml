@@ -465,8 +465,8 @@ new = 'LootLine.Coins(mob.Coins, mob.Coins + 1)'
 [[break]]
 name = "1 to 3 of its material"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = 'Mob.LeastMaterial, Mob.MostMaterial'
-new = 'Mob.LeastMaterial, Mob.LeastMaterial'
+old = 'mob.MaterialFrom, mob.MaterialTo'
+new = 'mob.MaterialFrom, mob.MaterialFrom'
 
 [[break]]
 name = "the second thing 1 time in 3"

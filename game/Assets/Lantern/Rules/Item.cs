@@ -97,7 +97,10 @@ namespace Lantern.Rules
         LamplighterCoat = 84,
         LamplighterBoots = 85,
         RestPotion = 86,
-        SleepyBells = 87
+        SleepyBells = 87,
+        // 88 to 109 are given out: docs/STATE.md.
+        Fur = 110,
+        OneMoreCoat = 111
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -218,7 +221,12 @@ namespace Lantern.Rules
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
-            new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
+            // Not here yet: 88 to 109.
+            null, null, null, null, null, null, null, null, null, null, null,
+            null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.Fur, "Fur", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.OneMoreCoat, "One More Coat", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -235,7 +243,7 @@ namespace Lantern.Rules
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
                 or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
-            ItemKind.TurnipGrin => Rarity.Chiming,
+            ItemKind.TurnipGrin or ItemKind.OneMoreCoat => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

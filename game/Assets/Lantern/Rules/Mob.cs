@@ -21,7 +21,9 @@ namespace Lantern.Rules
         LuckyGulp = 28,
         HillRam = 29,
         Crowcoat = 30,
-        ChimneyMole = 31
+        ChimneyMole = 31,
+        // 32 is given out.
+        SevenCoats = 34
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -95,6 +97,33 @@ namespace Lantern.Rules
         public readonly int ChimneyUnder;
         /// <summary>So long a thread can keep it above the ground after a burst (DragOut).</summary>
         public readonly float KeptUpFor;
+        /// <summary>
+        /// Until its turn to attack comes it stays between so near and so far from its player: MobWalking.Keep. 0 if it
+        /// comes straight at them.
+        /// </summary>
+        public readonly float KeepsFrom, KeepsTo;
+        /// <summary>
+        /// What of it can be hit while it rests, on the ground in the middle of its room (MobState.Struck); 0 if all of
+        /// it can.
+        /// </summary>
+        public readonly float RestsWide, RestsHigh;
+        /// <summary>How much of its material it drops.</summary>
+        public readonly int MaterialFrom, MaterialTo;
+
+        // What it is from so much health down, the lowest first.
+        private readonly (int From, Mob Line)[] later;
+
+        /// <summary>
+        /// Its numbers with so much health left. Most are the same to the end; one that has another shape from some health
+        /// down has another line then, of the same kind. MobState.Line is the one to ask for a Mob that is there.
+        /// </summary>
+        public Mob At(int health)
+        {
+            foreach ((int from, Mob line) in later)
+                if (health <= from)
+                    return line;
+            return this;
+        }
 
         /// <summary>It digs in meadow soil too, which is firm ground.</summary>
         public readonly bool DigsSoil;
@@ -158,8 +187,17 @@ namespace Lantern.Rules
             float attackSpeed = 0, float shotWidth = 0, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
             float lift = 0, bool dark = false, bool holdsThread = true, HopShape hop = null, float above = 0,
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
-            int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false)
+            int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
+            float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
+            params (int From, Mob Line)[] later)
         {
+            KeepsFrom = keepsFrom;
+            KeepsTo = keepsTo;
+            RestsWide = restsWide;
+            RestsHigh = restsHigh;
+            MaterialFrom = materialFrom;
+            MaterialTo = materialTo;
+            this.later = later;
             Above = above;
             WeakBack = weakBack;
             StampsFor = stamps;
@@ -255,8 +293,26 @@ namespace Lantern.Rules
                 attack: new BurstShape(wide: 2, high: 3, lasts: Burst.LastsFor, sparesBuilt: true),
                 sight: 6, threadSight: 0, coins: 4, material: ItemKind.Velvet, second: ItemKind.BrassOre,
                 special: ItemKind.DirtyFingernails, moves: MobMoves.Digs, heavyHit: 40,
-                notBefore: WorldClock.BrightLasts, dazzled: 1, chimneyUnder: 2, keptUp: 3, digsSoil: true)
+                notBefore: WorldClock.BrightLasts, dazzled: 1, chimneyUnder: 2, keptUp: 3, digsSoil: true),
+            SevenCoatsLine()
         };
+
+        // Lower after four of its coats, and under the last one the general on foot.
+        private static Mob SevenCoatsLine()
+        {
+            var lance = new RushShape(far: 10, speed: 12, ahead: 1.5f, high: 1);
+            Mob Drift(float height, params (int From, Mob Line)[] later) => new Mob(MobKind.SevenCoats, "Seven Coats",
+                stage: 2, health: 80, hits: 8, hit: 26, width: 3, height: height, speed: 3, warning: 0.7f, rest: 2.5f,
+                restAfterWall: 3.5f, attack: lance, sight: 14, threadSight: 0, coins: 6, material: ItemKind.Fur,
+                second: ItemKind.Button, special: ItemKind.OneMoreCoat, keepsFrom: 8, keepsTo: 12, restsWide: 1.2f,
+                restsHigh: 1.2f, materialFrom: 2, materialTo: 4, later: later);
+            var general = new Mob(MobKind.SevenCoats, "Seven Coats", stage: 2, health: 80, hits: 8, hit: 13, width: 0.7f,
+                height: 0.7f, speed: 5, warning: 0.6f, rest: 1, restAfterWall: 1,
+                attack: new SwingShape(far: 1.5f, lasts: 0.2f), sight: 14, threadSight: 0, coins: 6,
+                material: ItemKind.Fur, second: ItemKind.Button, special: ItemKind.OneMoreCoat, materialFrom: 2,
+                materialTo: 4);
+            return Drift(1.9f, (10, general), (40, Drift(1.4f)));
+        }
 
         private static readonly Dictionary<MobKind, Mob> ByKind = All.ToDictionary(mob => mob.Kind);
 

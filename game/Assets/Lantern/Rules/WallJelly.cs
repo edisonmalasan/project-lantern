@@ -117,7 +117,7 @@ namespace Lantern.Rules
         // Nothing moves a large one, nor one in its pipe or in the ground.
         private static bool CanBeMoved(World world, MobState it)
         {
-            Mob mob = Mob.Of(it.Kind);
+            Mob mob = it.Line;
             return mob.IsSmall && mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing
                 && !SiltDiver.IsBuried(world, it);
         }
@@ -126,7 +126,7 @@ namespace Lantern.Rules
         // narrower than those is at the wall too when nothing but that gap is between them.
         private static bool IsAtAWall(World world, WorldObjects objects, MobState it)
         {
-            Mob mob = Mob.Of(it.Kind);
+            Mob mob = it.Line;
             float half = mob.Width / 2, gap = (mob.Columns - mob.Width) / 2 + Body.Touch;
             int row = (int)Math.Floor(it.Y);
             int right = (int)Math.Ceiling(it.X + half - Body.Touch), left = (int)Math.Floor(it.X - half + Body.Touch);
@@ -139,7 +139,7 @@ namespace Lantern.Rules
 
         private static float FarthestX(World world, WorldObjects objects, MobState it, bool right)
         {
-            Mob mob = Mob.Of(it.Kind);
+            Mob mob = it.Line;
             int way = right ? 1 : -1;
             float nose = it.X + way * mob.Width / 2, end = nose + way * PushFar;
             int low = (int)Math.Floor(it.Y - mob.Height / 2 + Body.Touch), high = (int)Math.Ceiling(it.Y + mob.Height / 2 - Body.Touch) - 1;

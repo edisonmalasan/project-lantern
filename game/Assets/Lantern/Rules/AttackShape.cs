@@ -63,7 +63,19 @@ namespace Lantern.Rules
     /// <summary>A run along the ground that cannot stop: Rush.</summary>
     public sealed class RushShape : AttackShape
     {
+        /// <summary>
+        /// Only what it holds out before it hurts, so far ahead of its body and so high, its middle at half the height
+        /// of the body: a lance. 0 if the body itself hurts.
+        /// </summary>
+        public readonly float Ahead, High;
+
         public RushShape(float far, float speed) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) { }
+
+        public RushShape(float far, float speed, float ahead, float high) : this(far, speed)
+        {
+            Ahead = Above0(ahead, nameof(ahead));
+            High = Above0(high, nameof(high));
+        }
     }
 
     /// <summary>A swing to one side: Swing.</summary>
