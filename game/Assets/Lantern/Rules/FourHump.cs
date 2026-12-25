@@ -23,7 +23,7 @@ namespace Lantern.Rules
             direction = Math.Sign(water.X - start.X);
         }
 
-        public Result Walk(World world, double passed, MobState it, Func<Body, bool> threatened, out MobState next)
+        public Result Walk(World world, ref double passed, MobState it, Func<Body, bool> threatened, out MobState next)
         {
             next = it;
             while (passed > 1e-9)

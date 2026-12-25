@@ -288,6 +288,7 @@ namespace Lantern.Rules
             TellAllBalls(guest);
             TellAllRollers(guest);
             TellAllIce(guest);
+            TellAllPersonal(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
@@ -425,6 +426,7 @@ namespace Lantern.Rules
             PlayBoxes();
             LetThemLive();
             LetThemGetUp();
+            ExpirePersonal(passed);
             StepCaravans(passed);
             TellBossesHealth();
             TellWorn();
@@ -547,6 +549,7 @@ namespace Lantern.Rules
             TellAllBalls(guest);
             TellAllRollers(guest);
             TellAllIce(guest);
+            TellAllPersonal(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }
@@ -724,6 +727,13 @@ namespace Lantern.Rules
                     Spot spot = Messages.ReadSpot(r);
                     var saw = (ObjectKind)r.ReadByte();
                     return asked => Gather(asked, spot, saw);
+                }
+                case MessageKind.UsePersonal:
+                {
+                    Guid key = Messages.ReadId(r);
+                    byte slot = r.ReadByte();
+                    Thing saw = slot == byte.MaxValue ? null : Messages.ReadSeen(r);
+                    return asked => UsePersonal(asked, key, slot, saw);
                 }
                 case MessageKind.OpenChest:
                 {

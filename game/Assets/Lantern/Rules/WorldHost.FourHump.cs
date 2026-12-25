@@ -82,13 +82,14 @@ namespace Lantern.Rules
                 {
                     double encounter = trip.Encounter;
                     double until = end + 1e-8 >= encounter ? encounter : end;
-                    FourHump.Result result = trip.Walk(world, until - trip.Elapsed, MobsThere[id], Threatened, out MobState next);
+                    double left = until - trip.Elapsed;
+                    FourHump.Result result = trip.Walk(world, ref left, MobsThere[id], Threatened, out MobState next);
                     trip.Elapsed = until;
                     MobsThere.Set(id, next);
                     if (result == FourHump.Result.Dune)
                         IntoADune(id);
                     else if (result == FourHump.Result.Water)
-                        MobTakenAway(id);
+                        AtWater(id, next, trip.Destination, end - until + left);
                     else if (until == encounter)
                         TryEncounter(next, trip.Time);
                     if (result != FourHump.Result.Walking)
