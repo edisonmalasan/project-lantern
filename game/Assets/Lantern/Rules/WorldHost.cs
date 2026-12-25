@@ -107,6 +107,9 @@ namespace Lantern.Rules
             public ThreadEnd Thread;
             // The door whose card they have open.
             public RoomWatch Watch;
+            // The last that ended, and when.
+            public ThreadEnd ThreadBefore;
+            public double ThreadEnded;
             public int ThreadNumber;
             // From when on they may tie one again after a cut, from when on a thread may be tied to them, and until when
             // they are pulled at the longest.
@@ -281,6 +284,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
@@ -327,6 +331,8 @@ namespace Lantern.Rules
             leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
             ForgetLoads(player);
+            LetGoOfTakenBy(player);
+            RemoveRollersOf(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -397,6 +403,7 @@ namespace Lantern.Rules
             TendJelly();
             TendSand();
             TendSpins();
+            TendTaken();
             TendJars(passed);
             StepHelpers(passed);
             StepUncles();
@@ -405,8 +412,10 @@ namespace Lantern.Rules
             FlashLamps();
             StepLeaps();
             StepBalls();
+            StepRollers();
             StepIce();
             StepFires();
+            TellMarks();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -530,6 +539,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);

@@ -23,7 +23,9 @@ Messages.Write(writer, said);
 [[break]]
 name = "a break-off is told though it was none"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (Weapons.Stopped(asked.Player, use))'
+old = '''
+if (!Weapons.Stopped(asked.Player, use))
+                return;'''
 new = 'Weapons.Stopped(asked.Player, use);'
 
 [[break]]

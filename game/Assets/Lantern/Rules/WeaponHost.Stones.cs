@@ -64,8 +64,8 @@ namespace Lantern.Rules
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
             Weapon weapon = find(made.Blow.Weapon);
-            // A stone bats no stone, and moths that seek a target bat none.
-            if (weapon.Style == HandStyle.Throw || made.Blow.IsBig && weapon.Style == HandStyle.Hang)
+            // A stone bats no stone, nor does a ball, and moths that seek a target bat none, nor does what runs along a thread.
+            if (weapon.Style is HandStyle.Throw or HandStyle.Roll || ThreadSpark.Runs(made.Blow) || made.Blow.IsBig && weapon.Style == HandStyle.Hang)
                 return HitRefusal.UnknownUse;
             if (one.Batted.Contains((player, use)))
                 return HitRefusal.AlreadyHit;

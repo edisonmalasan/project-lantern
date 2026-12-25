@@ -91,7 +91,7 @@ namespace Lantern.Rules
         /// it is not pushed.
         /// </summary>
         public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now) =>
-            !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides
+            !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along
                 ? (MobPush?)null
                 : new MobPush(it.X, FarthestX(world, objects, it, right), right, now);
 

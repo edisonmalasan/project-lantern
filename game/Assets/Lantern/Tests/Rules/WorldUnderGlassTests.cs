@@ -786,7 +786,7 @@ namespace Lantern.Tests.Rules
             JarState jar = reed.Guest.Jars.Single();
             byte[] told = reed.ToGuest.Sent.Last(message => message[0] == JarsMessage);
             // The number of the list, how many, what it is on, its number, its player.
-            foreach ((int at, byte value) in new[] { (2, (byte)HitOn.Snare), (2, (byte)0), (12, (byte)6) })
+            foreach ((int at, byte value) in new[] { (2, (byte)HitOn.Snare), (2, (byte)HitOn.Roller), (2, (byte)0), (12, (byte)6) })
             {
                 var wrong = (byte[])told.Clone();
                 wrong[at] = value;
@@ -798,7 +798,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(jar, reed.Guest.Jars.Single());
             // No Mob does what has no name.
             byte[] act = reed.ToGuest.Sent.Last(message => message[0] == 75 && message[ActOfAMob] == (byte)MobAct.InJar);
-            foreach (byte none in new byte[] { 20, 23, 25 })
+            foreach (byte none in new byte[] { 20, 23, 26 })
             {
                 var wrong = (byte[])act.Clone();
                 wrong[ActOfAMob] = none;

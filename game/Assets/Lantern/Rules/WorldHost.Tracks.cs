@@ -111,7 +111,7 @@ namespace Lantern.Rules
                         chosen = id;
                         break;
                     }
-            if (pack.Attacker != 0 || chosen != 0 || waiting && ground || pack.Members.Any(id => MobsThere[id].Act is MobAct.Rests or MobAct.InJar))
+            if (pack.Attacker != 0 || chosen != 0 || waiting && ground || pack.Members.Any(id => MobsThere[id].Act is MobAct.Rests or MobAct.InJar or MobAct.Along))
                 pack.BlockedSince = null;
             else if (WaitForGround(pack))
                 return;

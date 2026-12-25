@@ -21,6 +21,13 @@ namespace Lantern.Rules
         /// <summary>Its player threw their Light: this is the weapon's Big Spark.</summary>
         public readonly bool IsBig;
 
+        /// <summary>
+        /// What the player hung from, or had just let go of, and how fast they moved, in Blocks a second. Nothing and 0 for an
+        /// ordinary use. The player's PC asks WorldGuest.OnThread for it.
+        /// </summary>
+        public readonly ThreadEnd Thread;
+        public readonly float MovesX, MovesY;
+
         private readonly IReadOnlyList<HitTarget> aims;
 
         /// <summary>
@@ -30,8 +37,12 @@ namespace Lantern.Rules
         public IReadOnlyList<HitTarget> Aims => aims ?? Array.Empty<HitTarget>();
 
         public Blow(int player, int use, ItemKind held, ItemKind weapon, float x, float y, float dirX, float dirY, double time,
-            int strength = 1, float size = 1f, bool facesLeft = false, bool isBig = false, IReadOnlyList<HitTarget> aims = null)
+            int strength = 1, float size = 1f, bool facesLeft = false, bool isBig = false, IReadOnlyList<HitTarget> aims = null,
+            ThreadEnd thread = default, float movesX = 0f, float movesY = 0f)
         {
+            Thread = thread;
+            MovesX = movesX;
+            MovesY = movesY;
             IsBig = isBig;
             this.aims = aims;
             FacesLeft = facesLeft;
@@ -48,9 +59,14 @@ namespace Lantern.Rules
             Size = size;
         }
 
-        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, aims);
+        internal Blow By(int player) =>
+            new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, aims, Thread, MovesX, MovesY);
+
+        /// <summary>The same made on this thread, with this speed.</summary>
+        internal Blow On(ThreadEnd thread, float movesX, float movesY) =>
+            new Blow(Player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, aims, thread, movesX, movesY);
 
         internal Blow Towards(float dirX, float dirY) =>
-            new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig, aims);
+            new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig, aims, Thread, MovesX, MovesY);
     }
 }

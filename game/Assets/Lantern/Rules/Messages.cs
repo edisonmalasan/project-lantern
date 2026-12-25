@@ -133,6 +133,8 @@ namespace Lantern.Rules
         Ice = 128,
         Face = 130,
         DoorReport = 131,
+        Marks = 132,
+        Roller = 133,
         Jars = 134
     }
 
@@ -165,7 +167,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 40;
+        public const ushort Version = 41;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -327,13 +329,13 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
                 writer.Write(end.Id);
-            if (end.To == ThreadTo.BossPart)
+            if (end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
                 writer.Write(end.Part);
         }
 
-        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.LooseEnd) switch
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Helper) switch
         {
             ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
@@ -342,16 +344,17 @@ namespace Lantern.Rules
             ThreadTo.LooseEnd => ThreadEnd.OnLooseEnd(reader.ReadInt32()),
             ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
             ThreadTo.BossPart => ThreadEnd.OnBossPart(reader.ReadInt32(), reader.ReadByte()),
+            ThreadTo.Helper => ThreadEnd.OnHelper(reader.ReadInt32(), reader.ReadByte()),
             _ => default
         };
 
-        /// <summary>Only a friend or a Mob can be pulled.</summary>
+        /// <summary>Only a friend, a Mob or a Helper can be pulled.</summary>
         public static ThreadEnd ReadPulled(BinaryReader reader, bool tap = false)
         {
             ThreadEnd end = ReadThreadEnd(reader);
             if (tap && end.To == ThreadTo.LooseEnd)
                 return end;
-            return end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end : throw new InvalidDataException("That cannot be pulled.");
+            return end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end : throw new InvalidDataException("That cannot be pulled.");
         }
 
         /// <summary>A number that is one.</summary>
@@ -413,6 +416,46 @@ namespace Lantern.Rules
             return new SnowBall(size, ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
         }
 
+        public static void Write(BinaryWriter writer, RollerBall ball)
+        {
+            writer.Write((ushort)ball.Run);
+            writer.Write(ball.At);
+            writer.Write(ball.FromX);
+            writer.Write(ball.FromFeet);
+            writer.Write((ushort)ball.Row);
+            writer.Write(ball.Speed);
+            writer.Write((byte)ball.StartSteps);
+            writer.Write((byte)ball.MostSteps);
+            writer.Write(ball.Far);
+            writer.Write((byte)ball.Drops.Count);
+            foreach (double drop in ball.Drops)
+                writer.Write(drop);
+            writer.Write((byte)ball.Riders.Count);
+            foreach (int mob in ball.Riders)
+                writer.Write(mob);
+        }
+
+        public static RollerBall ReadRoller(BinaryReader reader, int number, int maker, int use)
+        {
+            int run = reader.ReadUInt16();
+            double at = ReadTime(reader);
+            float x = ReadNumber(reader), feet = ReadNumber(reader);
+            int row = reader.ReadUInt16();
+            float speed = ReadNumber(reader);
+            int startSteps = ReadUpTo(reader, RollerBall.Steps), mostSteps = reader.ReadByte();
+            double far = ReadTime(reader);
+            var drops = new double[reader.ReadByte()];
+            for (int i = 0; i < drops.Length; i++)
+                drops[i] = ReadTime(reader);
+            var riders = new int[reader.ReadByte()];
+            for (int i = 0; i < riders.Length; i++)
+                riders[i] = reader.ReadInt32();
+            if (!(Math.Abs(speed) <= RollerBall.Fastest) || !(far >= 0 && far <= RollerBall.FarOnSnow) || !(feet >= row && feet <= row + 2)
+                || !Array.TrueForAll(drops, drop => drop >= 0 && drop <= RollerBall.FarOnSnow))
+                throw new InvalidDataException("No ball rolls like that.");
+            return new RollerBall(number, maker, use, run, at, x, feet, row, speed, startSteps, mostSteps, far, drops, riders);
+        }
+
         public static void Write(BinaryWriter writer, IceStrip strip)
         {
             writer.Write((ushort)strip.Row);
@@ -455,7 +498,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.InJar);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Along);
             if (act > MobAct.Drops && act < MobAct.InJar)
                 throw new InvalidDataException("No Mob does that.");
             double since = ReadTime(reader);
@@ -502,7 +545,7 @@ namespace Lantern.Rules
         public static JarState ReadJar(BinaryReader reader)
         {
             HitTarget on = ReadTarget(reader);
-            if (on.On == HitOn.Snare)
+            if (on.On == HitOn.Snare || on.On == HitOn.Roller)
                 throw new InvalidDataException("No jar sits on that.");
             return new JarState(on, reader.ReadInt32(), ReadUpTo(reader, UnderGlass.Rings), ReadTime(reader));
         }
@@ -610,6 +653,12 @@ namespace Lantern.Rules
             writer.Write(blow.Size);
             writer.Write(blow.FacesLeft);
             writer.Write(blow.IsBig);
+            Write(writer, blow.Thread);
+            if (!blow.Thread.IsNothing)
+            {
+                writer.Write(blow.MovesX);
+                writer.Write(blow.MovesY);
+            }
             writer.Write((byte)blow.Aims.Count);
             foreach (HitTarget aim in blow.Aims)
             {
@@ -631,10 +680,13 @@ namespace Lantern.Rules
             float size = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
             bool isBig = PackedRecord.ReadYesOrNo(reader);
+            ThreadEnd thread = ReadThreadEnd(reader);
+            // Whatever numbers these are: with a wrong one it is an ordinary use (ThreadMoves).
+            float movesX = thread.IsNothing ? 0 : reader.ReadSingle(), movesY = thread.IsNothing ? 0 : reader.ReadSingle();
             var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count)];
             for (int i = 0; i < aims.Length; i++)
                 aims[i] = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
-            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims);
+            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims, thread, movesX, movesY);
         }
 
         // Whoever makes a flight of it needs one that leads somewhere.
@@ -710,7 +762,7 @@ namespace Lantern.Rules
                 throw new InvalidDataException("That weapon calls no Helper.");
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
-            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Flies);
+            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Comes);
             double since = ReadTime(reader);
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
@@ -778,11 +830,73 @@ namespace Lantern.Rules
 
         public static HitTarget ReadTarget(BinaryReader reader)
         {
-            byte on = ReadUpTo(reader, (int)HitOn.Snare);
+            byte on = ReadUpTo(reader, (int)HitOn.Roller);
             if (on == 0)
                 throw new InvalidDataException("A hit is on something.");
             int number = reader.ReadInt32();
             return new HitTarget((HitOn)on, number, on == (byte)HitOn.BossPart || on == (byte)HitOn.Mob ? reader.ReadByte() : (byte)0);
+        }
+
+        /// <summary>The body may be nobody.</summary>
+        public static void WriteMarks(BinaryWriter writer, HitTarget body, MarksOn marks)
+        {
+            writer.Write(!body.IsNobody);
+            if (!body.IsNobody)
+                Write(writer, body);
+            writer.Write((ushort)marks.Counts.Count);
+            foreach (HitCount one in marks.Counts)
+            {
+                writer.Write(one.Player);
+                writer.Write((ushort)one.Weapon);
+                writer.Write((byte)one.Count);
+            }
+            writer.Write((ushort)marks.Splinters.Count);
+            foreach (Splinter one in marks.Splinters)
+                WriteLasting(writer, one.Maker, one.Weapon, one.From, one.Until);
+            writer.Write((ushort)marks.Growing.Count);
+            foreach (GrowingBack one in marks.Growing)
+                WriteLasting(writer, one.Player, one.Weapon, one.From, one.Until);
+        }
+
+        public static (HitTarget Body, MarksOn Marks) ReadMarks(BinaryReader reader)
+        {
+            HitTarget body = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
+            var marks = new MarksOn();
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                (int player, ItemKind weapon, byte count) = (reader.ReadInt32(), ReadWeapon(reader), reader.ReadByte());
+                if (count == 0)
+                    throw new InvalidDataException("No hit is no count.");
+                marks.Counts.Add(new HitCount(player, weapon, count));
+            }
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                (int maker, ItemKind weapon, double from, double until) = ReadLastingOf(reader);
+                marks.Splinters.Add(new Splinter(maker, weapon, from, until));
+            }
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                (int player, ItemKind weapon, double from, double until) = ReadLastingOf(reader);
+                marks.Growing.Add(new GrowingBack(player, weapon, from, until));
+            }
+            return (body, marks);
+        }
+
+        private static void WriteLasting(BinaryWriter writer, int player, ItemKind weapon, double from, double until)
+        {
+            writer.Write(player);
+            writer.Write((ushort)weapon);
+            writer.Write(from);
+            writer.Write(until);
+        }
+
+        private static (int, ItemKind, double, double) ReadLastingOf(BinaryReader reader) =>
+            (reader.ReadInt32(), ReadWeapon(reader), ReadTime(reader), ReadTime(reader));
+
+        private static ItemKind ReadWeapon(BinaryReader reader)
+        {
+            var weapon = (ItemKind)reader.ReadUInt16();
+            return Weapon.Find(weapon) != null ? weapon : throw new InvalidDataException("There is no such weapon.");
         }
 
         public static void Write(BinaryWriter writer, HurtBy by)

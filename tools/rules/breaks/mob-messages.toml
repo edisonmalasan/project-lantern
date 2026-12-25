@@ -382,7 +382,7 @@ new = '(MobKind)reader.ReadByte()'
 [[break]]
 name = "a Guest takes an act that is none"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.InJar)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Along)'
 new = '(MobAct)reader.ReadByte()'
 
 [[break]]

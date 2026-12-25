@@ -21,6 +21,20 @@ namespace Lantern.Rules
         }
 
         /// <summary>
+        /// The way of this blow's shot, with the speed that its player had on a thread. All of it together is no faster than
+        /// Power.Fastest.
+        /// </summary>
+        internal ShotPath(Blow blow, Power power) : this(blow.X, blow.Y, blow.DirX, blow.DirY, power.Speed, power.Falls)
+        {
+            if (blow.MovesX == 0 && blow.MovesY == 0)
+                return;
+            double x = (double)SpeedX + blow.MovesX, y = (double)SpeedY + blow.MovesY, speed = Math.Sqrt(x * x + y * y);
+            double part = speed > power.Fastest ? power.Fastest / speed : 1;
+            SpeedX = (float)(x * part);
+            SpeedY = (float)(y * part);
+        }
+
+        /// <summary>
         /// The same direction with length 1, or (0, 0) if this is none. In double, where the square of any float is
         /// neither nothing nor endless.
         /// </summary>

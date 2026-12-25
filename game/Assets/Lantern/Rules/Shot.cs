@@ -24,7 +24,7 @@ namespace Lantern.Rules
         {
             Blow = blow;
             Power = power;
-            Path = new ShotPath(blow.X, blow.Y, blow.DirX, blow.DirY, power.Speed, power.Falls);
+            Path = new ShotPath(blow, power);
             X = blow.X;
             Y = blow.Y;
         }

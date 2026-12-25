@@ -75,10 +75,15 @@ namespace Lantern.Rules
             public double Arrived;
             public HitRefusal Refusal;
             public bool Stopped, Stuck, Planted, Pulled;
+            // Where the thread ends that it runs along, once that is settled, and whether they let go of it meanwhile.
+            public Body? End;
+            public bool HasLetGo;
             // Which piece of it has hit whom.
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.
             public readonly HashSet<(Spot, CellSide)> Flames = new HashSet<(Spot, CellSide)>();
+            // The balls that it has sent on.
+            public readonly HashSet<int> SentOn = new HashSet<int>();
             // Of a note, one for each direction it runs in.
             public NoteLine[] Lines;
             // How many of its pieces that follow somebody have hit this one.
@@ -98,13 +103,15 @@ namespace Lantern.Rules
         /// <summary>
         /// A player's PC says that it used a weapon. bag is what that player carries, seen where the Host sees them.
         /// accepted is the blow as far as it can be, to hand on to the others: only if the answer is None. light: how much
-        /// that player has. If a Big Spark is accepted, the caller takes BigSpark.Price of it.
+        /// that player has. If a Big Spark is accepted, the caller takes BigSpark.Price of it. thread: what they hang and hung from.
         /// </summary>
-        public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light = 0)
+        public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light = 0,
+            ThreadHistory thread = default)
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
             ClearStones(now);
+            ClearRolls(now);
             if (!attackers.TryGetValue(said.Player, out Attacker attacker))
                 attackers.Add(said.Player, attacker = new Attacker());
             attacker.Uses.RemoveAll(one => one.Arrived <= now - Keep);
@@ -120,7 +127,7 @@ namespace Lantern.Rules
                 refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)
             {
-                accepted = AsFarAsPossible(attacker, said, now);
+                accepted = AsFarAsPossible(attacker, said, now, thread);
                 attacker.Time = accepted.Time;
                 if (accepted.Weapon == ItemKind.NineSkips)
                     Throw(accepted);
@@ -146,15 +153,16 @@ namespace Lantern.Rules
                 stones.Remove((player, use));
             }
             made.Stopped = true;
+            rolls.Remove((player, use));
             return true;
         }
 
         /// <summary>
         /// A player's PC tells of a hit, of whatever kind. target is where the Host has what it is on. The answer is that
         /// of the rule for this kind of attack. known: the number it goes by here, if that is not the target's own: a bulge has
-        /// that of the body it is in. objects: for the lamps of a Bell Pull.
+        /// that of the body it is in. objects: for the lamps of a Bell Pull. end: EndOf this use.
         /// </summary>
-        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null, WorldObjects objects = null)
+        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null, WorldObjects objects = null, Body? end = null)
         {
             int enemy = known ?? hit.Target.Enemy;
             if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) != null)
@@ -162,7 +170,11 @@ namespace Lantern.Rules
             // Only a stone can be turned, or be somebody else's.
             if (hit.Player != player || hit.Flight != 0)
                 return new HitAnswer(HitRefusal.UnknownUse);
+            if (hit.Piece == 0 && RollOf(player, hit.Use) != null)
+                return HitRoll(player, hit.Use, enemy, target, hit.Time, now);
             Made made = Find(player, hit.Use);
+            if (made != null && ThreadSpark.Runs(made.Blow))
+                return HitAlong(made, hit, enemy, target, end, now);
             HandStyle? style = made == null ? null : find(made.Blow.Weapon)?.Style;
             if (style == HandStyle.Pull)
                 return HitPull(player, hit, enemy, target, world, objects, now);
@@ -223,7 +235,7 @@ namespace Lantern.Rules
             // The moths of a Big Spark hit by the Host's word alone.
             bool big = made.Blow.IsBig;
             if (piece < 0 || piece >= (big ? 1 : weapon.Pieces) || big && weapon.Style == HandStyle.Hang
-                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull))
+                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull or HandStyle.Roll))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
             AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
@@ -252,11 +264,15 @@ namespace Lantern.Rules
                 Helpers.Mark(player, enemy);
                 Uncles.Mark(player, enemy);
             }
+            int own = weapon.Class == WeaponClass.Steel ? ThreadMoves.Steel(power.Damage, made.Blow) : power.Damage;
             // Raised first: the knock that opens is not raised itself.
-            int damage = Doors.Raised(enemy, power.Damage, now);
+            int damage = Doors.Raised(enemy, own, now);
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
             return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
+
+        /// <summary>What hits have left for later ones: counts, splinters and what grows back. Call Gone when a body is.</summary>
+        public HitMarks Marks { get; } = new HitMarks();
 
         /// <summary>The candle's stuck flames. Only Stick puts one there.</summary>
         public StuckFlames Flames { get; } = new StuckFlames();
@@ -269,8 +285,8 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
-            // Only the second flame sticks.
-            if (made.Blow.Weapon != ItemKind.PocketCandle || made.Blow.Strength != 2)
+            // Only the second flame sticks, and none that runs along a thread.
+            if (made.Blow.Weapon != ItemKind.PocketCandle || made.Blow.Strength != 2 || ThreadSpark.Runs(made.Blow))
                 return HitRefusal.UnknownUse;
             if (made.Stuck || made.Struck.Count > 0)
                 return HitRefusal.AlreadyHit;
@@ -291,12 +307,14 @@ namespace Lantern.Rules
         {
             attackers.Remove(player);
             ForgetStones(player);
+            ForgetRolls(player);
             Lamps.Remove(player);
             Boxes.Remove(player);
             Helpers.Remove(player);
             Uncles.Forget(player);
             ForgetPorchLight(player);
             ForgetPulls(player);
+            Marks.Forget(player);
         }
 
         /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>
@@ -360,7 +378,7 @@ namespace Lantern.Rules
             .Any(thing => thing != null && thing.Kind == held && (weapon == held || thing.Parts.Any(part => part.Kind == weapon)));
 
         // The strength, the time and the size, limited to what can be.
-        private Blow AsFarAsPossible(Attacker attacker, Blow said, double now)
+        private Blow AsFarAsPossible(Attacker attacker, Blow said, double now, ThreadHistory thread)
         {
             Weapon weapon = find(said.Weapon);
             double told = double.IsNaN(said.Time) ? now : said.Time;
@@ -369,15 +387,16 @@ namespace Lantern.Rules
             int strength = said.IsBig ? 1 : Math.Max(1, Math.Min(weapon.Strengths, said.Strength));
             // Another weapon's blow asks for its strength outright: there was no hand whose doing could be checked.
             if (said.Held == said.Weapon)
-                strength = Possible(attacker, weapon, strength, time);
+                strength = Possible(attacker, said.Player, weapon, strength, time);
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
-            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
-                said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : null);
+            var blow = new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
+                said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : null, said.Thread, said.MovesX, said.MovesY);
+            return ThreadMoves.Allowed(blow, weapon.Class, thread.IsLive(said.Thread, time), thread.IsLately(said.Thread, time));
         }
 
-        private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)
+        private int Possible(Attacker attacker, int player, Weapon weapon, int strength, double time)
         {
             // The last two uses of this weapon that counted, the newest first.
             Blow[] before = attacker.Uses
@@ -398,7 +417,7 @@ namespace Lantern.Rules
                     return strength == 2 && !ready ? 1 : strength;
                 case HandStyle.Chop:
                     // Whatever they say: the Host has seen what it hit.
-                    return attacker.Pond.StrengthAt(time);
+                    return weapon.Kind == ItemKind.Icicle ? Icicle.StrengthAt(Marks, player, time) : attacker.Pond.StrengthAt(time);
                 default:
                     bool OnBeat(double gap) => gap >= weapon.Shortest - Unsure && gap <= weapon.Shortest + Hand.BeatLate + Unsure;
                     bool third = before.Length == 2 && before[0].Strength < 3 && before[1].Strength < 3
@@ -421,7 +440,7 @@ namespace Lantern.Rules
             // As large as a big flame is, so much nearer it is to everything.
             if (blow.IsBig)
                 target = new Body(target.X, target.Y, target.Width + BigSpark.FlameWide, target.Height + BigSpark.FlameHigh);
-            var path = new ShotPath(blow.X, blow.Y, blow.DirX, blow.DirY, power.Speed, power.Falls);
+            var path = new ShotPath(blow, power);
             double end = Math.Min(power.Life, Math.Max(0, now - blow.Time) + Ahead);
             float nearest = float.PositiveInfinity;
             for (double time = 0; ; time = Math.Min(end, time + FlightStep))

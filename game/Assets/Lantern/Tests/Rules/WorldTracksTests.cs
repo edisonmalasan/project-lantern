@@ -329,8 +329,9 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(Mobs.Ids);
         }
 
-        [Test]
-        public void TracksDoNotLeaveWhileOneOfThemSitsInAJar()
+        [TestCase(MobAct.InJar)]
+        [TestCase(MobAct.Along)]
+        public void TracksDoNotLeaveWhileOneOfThemIsHeld(MobAct held)
         {
             Dunes();
             var pack = Tracks(Joined(1));
@@ -340,7 +341,7 @@ namespace Lantern.Tests.Rules
                 truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Timber);
             host.StepTracks(players, turns);
             Play(7.96);
-            Mobs.Set(pack[0], Mobs[pack[0]].Doing(MobAct.InJar, now));
+            Mobs.Set(pack[0], Mobs[pack[0]].Doing(held, now));
             Play(0.08);
             host.StepTracks(players, turns);
             CollectionAssert.IsSubsetOf(pack, Mobs.Ids.ToArray());

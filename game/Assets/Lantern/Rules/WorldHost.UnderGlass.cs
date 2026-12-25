@@ -58,13 +58,13 @@ namespace Lantern.Rules
         }
 
         // Each hit on whoever has a jar, by anybody, hurts it and rings. A ring rings nothing.
-        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
+        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null, int drivenIn = 0)
         {
             HitTarget body = WhatBurns(target);
             GlassJar jar = jars.Ring(body, clock);
             // Before the blow, for that may beat it.
             Body? there = jar == null ? null : BodyOf(body, player) ?? BodyOf(target, player);
-            var done = HurtAlone(target, player, damage, from, byHelper, fromY);
+            var done = HurtAlone(target, player, damage, from, byHelper, fromY, drivenIn);
             if (there is Body at)
                 RingOut(jar, at, player, byHelper);
             if (jar?.HitsLeft == 0)

@@ -65,8 +65,8 @@ new = 'grounded: false, MobSlides'
 [[break]]
 name = "clear ice gives a hold"
 file = "game/Assets/Lantern/Rules/IceStrip.cs"
-old = 'BlockKind.Ice or BlockKind.ClearIce)'
-new = 'BlockKind.Ice)'
+old = 'BlockKind.Ice or BlockKind.ClearIce ||'
+new = 'BlockKind.Ice ||'
 
 [[break]]
 name = "a Mob stops at once on a Gulp's strip"

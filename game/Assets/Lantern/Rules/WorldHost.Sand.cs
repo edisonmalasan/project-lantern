@@ -41,7 +41,7 @@ namespace Lantern.Rules
         private MobState? RunsApart(int mob, MobState it, int damage, float? from)
         {
             if (it.Kind != MobKind.SandGulp || damage <= 0 || it.Health == 0 || it.IsStuck(clock)
-                || IsCaught(mob) || it.Act == MobAct.OnWall || it.Act == MobAct.Strikes || it.Act == MobAct.Hops || it.Act == MobAct.BuildsUp
+                || IsCaught(mob) || taken.ContainsKey(mob) || it.Act == MobAct.OnWall || it.Act == MobAct.Strikes || it.Act == MobAct.Hops || it.Act == MobAct.BuildsUp
                 || sands.TryGetValue(mob, out Sand last) && clock < last.Since + SandGulp.Again)
                 return null;
             Spot at = MobWalking.PlaceOf(it.Line, it.Room);
