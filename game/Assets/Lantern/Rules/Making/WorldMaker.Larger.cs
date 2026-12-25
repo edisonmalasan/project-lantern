@@ -17,6 +17,7 @@ namespace Lantern.Rules
             StampMeadow();
             StampMeadowPlaces(ChanceOf(43));
             StrewStonePatches(ChanceOf(41));
+            DigBurrows(ChanceOf(45));
             FindMobStretches();
             SetCrumb();
             plan.Finds.Add(new Find(FindKind.Start, plan.Start));

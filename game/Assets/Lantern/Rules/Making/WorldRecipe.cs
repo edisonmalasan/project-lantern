@@ -143,6 +143,12 @@ namespace Lantern.Rules
         /// </summary>
         public Amount MeadowTreeHeight = new Amount(5, 8), MeadowTreesApart = new Amount(3, 4), OaksApart = new Amount(7, 9);
         public int TreeCells = 177;
+        /// <summary>
+        /// Under the Meadow: the rows in which one stands in a burrow, how many columns it is level before it goes one up or
+        /// down, and its dens.
+        /// </summary>
+        public Amount BurrowRows = new Amount(178, 181), BurrowLevel = new Amount(3, 8), Dens = new Amount(3, 4);
+        public int DenWidth = 8, DenHeight = 5, DensApart = 4;
         public int TreesApart = 4, TreeFromStart = 3;
         public int BedsInAHouse = 2, PotsInAHouse = 2, PotsInAChamber = 2, ChestsApart = 30, FlameFromStart = 80;
         public int GlowbudsAtLamp = 4, GlowbudFromLamp = 12;
