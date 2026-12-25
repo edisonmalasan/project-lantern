@@ -1,0 +1,28 @@
+# The three entries of stay-there that came with the last fix (#74), counted once.
+
+[[break]]
+name = "it is pushed before the wall holds it"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = '''            TendJelly();
+            if (MobsThere'''
+new = '            if (MobsThere'
+
+[[break]]
+name = "one that hangs is pushed"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'jelly.Hanging != null || it.Act'
+new = 'it.Act'
+
+[[break]]
+name = "one that was taken away is pushed"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobsThere.Has(mob) && jelly.Push'
+new = 'jelly.Push'
+
+
+
+[[break]]
+name = "gulp: an act begins where the Mob is"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'goesOn ? FromX : X, goesOn ? FromY : Y, StuckUntil);'
+new = 'FromX, FromY, StuckUntil);'
