@@ -1,0 +1,15 @@
+[[break]]
+name = 'digging: QA 13: protected before air'
+file = 'game/Assets/Lantern/Rules/Digging.cs'
+old = '''
+            : GroundOf(world[spot].Kind) == Ground.Shell || isProtected != null && isProtected(spot) ? Refusal.Protected
+            : world[spot].Kind == BlockKind.None ? Refusal.NothingThere'''
+new = '''
+            : world[spot].Kind == BlockKind.None ? Refusal.NothingThere
+            : GroundOf(world[spot].Kind) == Ground.Shell || isProtected != null && isProtected(spot) ? Refusal.Protected'''
+
+[[break]]
+name = 'loose-ground: rubble falls'
+file = 'game/Assets/Lantern/Rules/BlockType.cs'
+old = 'ItemKind.Rubble, isNatural: true, falls: true'
+new = 'ItemKind.Rubble, isNatural: true, falls: false'
