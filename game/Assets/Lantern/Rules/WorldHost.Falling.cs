@@ -43,6 +43,7 @@ namespace Lantern.Rules
             {
                 GoToLamp(player, guests[player]);
                 guests[player].WakesAt = lamp;
+                guests[player].Life.WaitsNoMore();
                 Weapons.StartAgain(player);
             }
             TellWhatStands();

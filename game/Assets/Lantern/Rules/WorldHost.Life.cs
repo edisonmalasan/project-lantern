@@ -222,7 +222,7 @@ namespace Lantern.Rules
         }
 
         private static LifeNow NowOf(Guest guest) => new LifeNow(guest.Life.State, guest.Life.Health, guest.Life.Most, guest.Life.Light,
-            guest.Life.Since, guest.Life.HealsAt, guest.PassesAt, guest.Rescue);
+            guest.Life.Since, guest.Life.HealsAt, guest.PassesAt, guest.Rescue, guest.Life.DrinksAgainAt);
 
         private static byte[] AboutLife(int player, Guest guest) => Messages.Write(MessageKind.Life, writer =>
         {

@@ -53,7 +53,8 @@ namespace Lantern.Rules
         Order = 40,
         Kick = 41,
         TakeOff = 42,
-        // 43 to 46 are given out, to #77, #78 and #80.
+        UseUp = 43,
+        // 44 to 46 are given out, to #78 and #80.
         Gather = 47,
         OpenChest = 48,
 
@@ -142,7 +143,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 13;
+        public const ushort Version = 14;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -593,6 +594,7 @@ namespace Lantern.Rules
                 writer.Write(rescue.At);
                 writer.Write(rescue.Takes);
             }
+            Write(writer, life.DrinksAgainAt);
         }
 
         private static void Write(BinaryWriter writer, double? time)
@@ -613,7 +615,7 @@ namespace Lantern.Rules
             Rescue? rescue = PackedRecord.ReadYesOrNo(reader)
                 ? new Rescue(reader.ReadInt32(), reader.ReadDouble(), reader.ReadDouble())
                 : (Rescue?)null;
-            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue);
+            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue, ReadTimeOrNone(reader));
         }
 
         public static void Write(BinaryWriter writer, Body body)

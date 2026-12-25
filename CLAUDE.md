@@ -171,6 +171,13 @@ The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips a
 - `Armour` has the points of each piece and stage, and what a hit leaves. Say where a hurt comes from with `HurtFrom`, and `NoArmourHelps` where Armour does not count.
 - With the whole *Lamplighter's* set a heal near a player's lit lamp costs less. Its price is fixed when it begins; ask `WorldGuest.HealCosts` before showing it.
 
+### What is used up
+
+Also in `Lantern/Rules`, and not in the game yet (#77).
+
+- A Guest's PC asks with `WorldGuest.UseUp(place, player)`, for whatever is used up by hand. The Host does what it does and takes one away in the same step. A new one is a line in `UsedUp`; only a new kind of effect needs code, in `WorldHost.UsedUp.cs`.
+- The button for a potion: `UsedUp.BestHealing(bag)` says which place. `LifeNow.DrinksAgainAt` says until when none works. That wait belongs to the character while the World is open, also after leaving; only `StartAgain` ends it early.
+
 ### Objects in the World
 
 Everything that stands in a World and is no Block is a `WorldObject` in its `WorldObjects`: what the World maker set and what players put down. What is true for each kind is in the table in `ObjectType.cs`. The game does not show them yet.
