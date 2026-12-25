@@ -633,3 +633,9 @@ name = "a jar may sit on a ball"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
 new = 'if (on.On == HitOn.Snare)'
+
+[[break]]
+name = "the Bell Pull is Steel"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark'
+new = 'HandStyle.Scatter => WeaponClass.Spark'

@@ -410,5 +410,27 @@ namespace Lantern.Tests.Rules
             Fight(1.2);
             CollectionAssert.AreEqual(new[] { bird }, struck);
         }
+
+        [Test]
+        public void NoLampOfABellPullSendsItOn()
+        {
+            Pc wick = JoinedHere(9, 160.5f, Armed(ItemKind.SnowRoller, ItemKind.BellPull));
+            LampAt(178);
+            Fight(0.5);
+            Swing(wick, ItemKind.SnowRoller);
+            Fight(2.1);
+            int number = host.Rollers.Single().Number;
+            // It lies at 176.5.
+            wick.Body = new Body(175.4f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(9, wick.Body);
+            Fight(0.3);
+            var answers = AnswersOf(wick);
+            BellPull pull = Pulls(wick);
+            Hit(wick, pull.Blow, HitTarget.Roller(number), 1 + Ground * truth.Width + 178);
+            wick.Guest.SendHits(now, wick.Body);
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { HitRefusal.UnknownUse }, Whys(answers));
+            Assert.AreEqual(0, host.Rollers.Single().Run);
+        }
     }
 }

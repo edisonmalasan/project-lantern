@@ -464,7 +464,7 @@ namespace Lantern.Tests.Rules
             byte[] sent = reed.ToGuest.Sent.Last(message => message[0] == AboutMarks && message[1] == 1);
             byte[] grows = reed.ToGuest.Sent.Last(message => message[0] == AboutMarks && message[1] == 0);
             // One count of 7 bytes, one splinter of 22, and nothing grows. Then the one that grows, on no body.
-            Assert.AreEqual((7 + 2 + 7 + 2 + 22 + 2, 2 + 2 + 2 + 2 + 22), (sent.Length, grows.Length));
+            Assert.AreEqual((8 + 2 + 7 + 2 + 22 + 2, 2 + 2 + 2 + 2 + 22), (sent.Length, grows.Length));
             foreach (byte[] message in new[] { sent, grows })
                 for (int length = 1; length <= message.Length + 1; length++)
                     if (length != message.Length)
@@ -472,8 +472,8 @@ namespace Lantern.Tests.Rules
             // Not yes or no, on nothing, no weapon, no hit, no weapon, and no times.
             foreach ((int at, byte[] wrong) in new[]
             {
-                (1, new byte[] { 2 }), (2, new byte[] { 0 }), (13, BitConverter.GetBytes((ushort)ItemKind.Stone)), (15, new byte[] { 0 }),
-                (22, new byte[] { 0, 0 }), (24, BitConverter.GetBytes(double.NaN)), (32, BitConverter.GetBytes(double.NaN))
+                (1, new byte[] { 2 }), (2, new byte[] { 0 }), (14, BitConverter.GetBytes((ushort)ItemKind.Stone)), (16, new byte[] { 0 }),
+                (23, new byte[] { 0, 0 }), (25, BitConverter.GetBytes(double.NaN)), (33, BitConverter.GetBytes(double.NaN))
             })
             {
                 var message = (byte[])sent.Clone();

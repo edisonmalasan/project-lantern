@@ -57,6 +57,9 @@ namespace Lantern.Rules
             (float x, float feet, _) = one.Ball.PlaceAt(clock);
             float wide = one.Ball.WideAt(clock);
             Blow? blow = Weapons.BlowOf(asked.Player, hit.Use);
+            // The cord of a Bell Pull sends it on, its lamps do not.
+            if (hit.Piece != 0 && blow?.Weapon == ItemKind.BellPull)
+                return new HitAnswer(HitRefusal.UnknownUse);
             float from = Weapons.CameFrom(asked.Player, hit, world, objects)?.X ?? x;
             RollerBall next = one.Ball.SentOn(world, objects, from == x ? blow?.FacesLeft != true : from < x, clock);
             // Somebody has built in it.

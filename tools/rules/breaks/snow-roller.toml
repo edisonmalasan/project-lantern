@@ -358,3 +358,9 @@ name = "a ball sent on rolls between the legs of a Kind Shade"
 file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
 old = 'in WhatHelpersSee(new Body(hereX, hereFeet + hereWide / 2, hereWide, hereWide))'
 new = 'in WhatHelpersSee()'
+
+[[break]]
+name = "a lamp says which way a ball rolls on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'if (hit.Piece != 0 && blow?.Weapon == ItemKind.BellPull)'
+new = 'if (false)'
