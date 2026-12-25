@@ -1,0 +1,406 @@
+# Little Uncle as a hill and as a guard, and between the PCs (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "he is there at once"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'SinksFor = 0.5'
+new = 'SinksFor = 0.4'
+
+[[break]]
+name = "his flop starts faster"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Start = 0.3, Hit'
+new = 'Start = 0.2, Hit'
+
+[[break]]
+name = "he hits harder"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Damage = 12;'
+new = 'Damage = 13;'
+
+[[break]]
+name = "he reaches further"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Reach = 1.6f'
+new = 'Reach = 1.8f'
+
+[[break]]
+name = "the guard has more health"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'GuardHealth = 90'
+new = 'GuardHealth = 100'
+
+[[break]]
+name = "he may be left further behind"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Leash = 60f'
+new = 'Leash = 70f'
+
+[[break]]
+name = "Mobs see the guard from further off"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'SeenFrom = 8f'
+new = 'SeenFrom = 9f'
+
+[[break]]
+name = "a player further off counts"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'PlayerNear = 3f'
+new = 'PlayerNear = 4f'
+
+[[break]]
+name = "a hit counts for longer"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'HitLately = 3;'
+new = 'HitLately = 4;'
+
+[[break]]
+name = "a hole for a ball gives a guard"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Hole.Shape == LittleShape.Guard ? LittleShape.Guard : LittleShape.Hill;'
+new = 'Hole.Shape != LittleShape.Hill ? LittleShape.Guard : LittleShape.Hill;'
+
+[[break]]
+name = "he is pointed at from beside him"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Math.Abs(x - uncle.X) <= uncle.Width / 2f'
+new = 'Math.Abs(x - uncle.X) <= uncle.Width'
+
+[[break]]
+name = "he is pointed at from above him"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Math.Abs(y - uncle.Y) <= uncle.Height / 2f'
+new = 'Math.Abs(y - uncle.Y) <= uncle.Height'
+
+[[break]]
+name = "another shape comes at once"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'if (Shape != shape || Body.Y'
+new = 'if (Body.Y'
+
+[[break]]
+name = "he flows down without sinking"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'if (Shape != shape || Body.Y < y - LittleHole.Hair)'
+new = 'if (Shape != shape)'
+
+[[break]]
+name = "every change of the hole disturbs him"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Body.Y < y - LittleHole.Hair)'
+new = 'Hole.Deep > 0)'
+
+[[break]]
+name = "the flop goes on while he sinks"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '''
+                sinksFrom = now;
+                flopsFrom = null;'''
+new = '                sinksFrom = now;'
+
+[[break]]
+name = "his player can be any way off"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '> Leash * Leash)'
+new = '< 0)'
+
+[[break]]
+name = "he does not wait for a fallen player"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'waitsFrom = hasFallen ? waitsFrom ?? now : (double?)null;'
+new = 'waitsFrom = null;'
+
+[[break]]
+name = "he waits since just now"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'hasFallen ? waitsFrom ?? now'
+new = 'hasFallen ? now'
+
+[[break]]
+name = "the old flop goes on when his player is up"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '''
+            {
+                flopsFrom = null;
+                return (true, null);'''
+new = '''
+            {
+                return (true, null);'''
+
+[[break]]
+name = "he looks the other way"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'FacesLeft = target.Body.X < Body.X;'
+new = 'FacesLeft = target.Body.X > Body.X;'
+
+[[break]]
+name = "he hits only in one moment"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'hasFlopped = now >= flopsFrom + Start + Hit - Same;'
+new = 'hasFlopped = true;'
+
+[[break]]
+name = "he hits as long as the flop lasts"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'hasFlopped = now >= flopsFrom + Start + Hit - Same;'
+new = ''
+
+[[break]]
+name = "he hits again in one flop"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '''
+                    hasFlopped = true;
+                    return at;'''
+new = '                    return at;'
+
+[[break]]
+name = "he hits whoever is there"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'if (one.Mob == at && InReach'
+new = 'if (InReach'
+
+[[break]]
+name = "he hits one that is far off"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'if (one.Mob == at && InReach(world, one.Body))'
+new = 'if (one.Mob == at)'
+
+[[break]]
+name = "the mark does not matter"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'if (one.Mob == marked)'
+new = 'if (false)'
+
+[[break]]
+name = "he takes the first and not the nearest"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Away(one.Body) < Away(nearest.Value.Body)'
+new = 'false'
+
+[[break]]
+name = "he hits through a wall"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Away(mob) <= Reach && MobSight.IsClear(world, Body.X, Body.Y, mob.X, mob.Y)'
+new = 'Away(mob) <= Reach'
+
+[[break]]
+name = "Mobs go for a hill too"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Shape == LittleShape.Guard && Mood != LittleMood.Sinks;'
+new = 'Mood != LittleMood.Sinks;'
+
+[[break]]
+name = "the guard is there while he comes up"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Shape == LittleShape.Guard && Mood != LittleMood.Sinks;'
+new = 'Shape == LittleShape.Guard;'
+
+[[break]]
+name = "Mobs see him through a wall"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '!MobSight.Sees(world, mob.X, mob.Y, Body, SeenFrom)'
+new = '!Body.IsWithin(SeenFrom, mob.X, mob.Y)'
+
+[[break]]
+name = "a hit does not turn the Mob away"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'now < hit + HitLately || '
+new = ''
+
+[[break]]
+name = "a near player does not turn the Mob away"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = ' || body.IsWithin(PlayerNear, mob.X, mob.Y)'
+new = ''
+
+[[break]]
+name = "less than nothing heals him"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'Math.Max(0, damage)'
+new = 'damage'
+
+[[break]]
+name = "he is poured twice a second"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'PourEvery = 1,'
+new = 'PourEvery = 0.5,'
+
+[[break]]
+name = "a beaten guard is back sooner"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'BackAfter = 5;'
+new = 'BackAfter = 4;'
+
+[[break]]
+name = "a player has two of him"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '''
+            Remove(owner);
+            all.Add('''
+new = '            all.Add('
+
+[[break]]
+name = "he stays where he cannot"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '''
+            if (!stays)
+                all.Remove(uncle);'''
+new = ''
+
+[[break]]
+name = "a beaten guard stays"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '''
+                all.Remove(uncle);
+                notBefore'''
+new = '                notBefore'
+
+[[break]]
+name = "he hangs in the air"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = '''
+IsFree(world, from.X, row - 1))
+                row--;
+            while (!IsFree(world, from.X, row) && row <='''
+new = '''
+false)
+                row--;
+            while (!IsFree(world, from.X, row) && row <='''
+
+[[break]]
+name = "he stays in the Block"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'while (!IsFree(world, from.X, row) && row <= from.Y + MostDeep)'
+new = 'while (false)'
+
+[[break]]
+name = "any baton pours him"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = 'made.Blow.Weapon != ItemKind.LittleUncle || made.Blow.Held != ItemKind.LittleUncle || made.Planted'
+new = 'made.Planted'
+
+[[break]]
+name = "one swing pours him twice"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = ' || made.Planted'
+new = ''
+
+[[break]]
+name = "he never comes back when pointed at"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = 'LittleUncle.IsAt(there.Body, spot.X + 0.5f, spot.Y + 0.5f)'
+new = 'false'
+
+[[break]]
+name = "he is poured any way off"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = 'if (!seen.IsWithin(LittleHole.Within + OrderSlack, spot.X + 0.5f, spot.Y + 0.5f))'
+new = 'if (false)'
+
+[[break]]
+name = "he is poured into the air"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = 'if (!LittleHole.CanPour(world, seen, spot, OrderSlack))'
+new = 'if (false)'
+
+[[break]]
+name = "the box stays"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = 'Boxes.Remove(player);'
+new = ''
+
+[[break]]
+name = "the Kettle stays"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = 'Helpers.Remove(player);'
+new = ''
+
+[[break]]
+name = "he stays when his baton is given away"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = '!Carries(bag, ItemKind.LittleUncle, ItemKind.LittleUncle) && Uncles.Remove(player)'
+new = 'false'
+
+[[break]]
+name = "the Kettle does not send him back"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'Uncles.Remove(blow.Player);'
+new = ''
+
+[[break]]
+name = "the box does not send him back"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'Uncles.Remove(player);'
+new = ''
+
+[[break]]
+name = "the baton does not mark for him"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Uncles.Mark(player, enemy);'
+new = ''
+
+[[break]]
+name = "he stays when his player leaves"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Uncles.Forget(player);'
+new = ''
+
+[[break]]
+name = "the Host does not step him"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'StepUncles();'
+new = ''
+
+[[break]]
+name = "a gate does not stop him"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'if (!(target.On == HitOn.Mob && IsGuarded(target.Number, uncle.Body)))'
+new = ''
+
+[[break]]
+name = "his hits are his player's own"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'uncle.Body.X, byHelper: true)'
+new = 'uncle.Body.X)'
+
+[[break]]
+name = "a thief goes for him"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'it.Kind == MobKind.ButtonThief'
+new = 'false'
+
+[[break]]
+name = "nobody is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'TellEverybody(AboutUncles());'
+new = ''
+
+[[break]]
+name = "who comes later is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '            guest.Send(AboutUncles());'
+new = ''
+
+[[break]]
+name = "nobody remembers the player's own hits"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'ownHits[(mob, player)] = clock;'
+new = ''
+
+[[break]]
+name = "a shape that is not there yet is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, (int)LittleShape.Guard)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "more health than there is is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, LittleUncle.GuardHealth)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "who is gone stays in the list"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'uncles.Clear();'
+new = ''

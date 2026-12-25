@@ -40,8 +40,8 @@ namespace Lantern.Rules
             MobState it = MobsThere[mob];
             if (it.Kind == MobKind.ButtonThief)
                 return Array.Empty<LittleUncle>();
-            var players = Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => (guest.Seen.Value,
-                ownHits.TryGetValue((mob, guest.Player), out double at) ? at : double.NegativeInfinity)).ToList();
+            var players = guests.Where(one => one.Value.Stands && one.Value.Seen.HasValue).Select(one => (one.Value.Seen.Value,
+                ownHits.TryGetValue((mob, one.Key), out double at) ? at : double.NegativeInfinity)).ToList();
             return Weapons.Uncles.All.Where(uncle => uncle.Draws(world, RoomOf(it), players, clock)).ToList();
         }
 

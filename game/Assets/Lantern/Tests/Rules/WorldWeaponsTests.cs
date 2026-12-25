@@ -1489,7 +1489,7 @@ namespace Lantern.Tests.Rules
             Bad(27, 32, 2);
             Bad(27, 33, never);
             Bad(28, 0, 0);
-            Bad(28, 0, 4);
+            Bad(28, 0, 5);
             Bad(28, 9, (byte)(CellSide.Slope + 1));
             Bad(31, 4, never);
             // A list whose length is right and whose count is not.
