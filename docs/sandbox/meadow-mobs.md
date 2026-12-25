@@ -115,7 +115,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | Under a roof | It does not come in. A Block in its curve: it bumps into it and sits on the ground for 2.5 s |
 | **After it** | It flutters for 1.5 s, 2 above the ground, out of breath: that is when you hit it |
 | **Hit or blown on during its warning** | Its seeds fly off, and the swoop with them. It sits on the ground for 2.5 s; after 6 s it has all its seeds again. Until then it hurries off on foot and cannot swoop |
-| Best answer | A step towards it: it passes over you |
+| Best answer | Keep running, either way, while it warns: it aims at where you were. Still standing when it dives: dash away. **Best of all, hit it during its warning** |
 | How many | One swoops at a time at each player |
 | Drops | 1 to 3 **dandelion down** (arrows, quilts). Special: *Round Eyes*, 1 in 10: you see Mobs in the dark from a third further away |
 
