@@ -269,20 +269,6 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
-        /// <summary>Puts on the tool that lies there.</summary>
-        public Refusal Wear(int bagPlace, Body player)
-        {
-            Thing thing = Seen(bagPlace);
-            if (!IsIn || thing == null)
-                return Refusal.Changed;
-            Ask(MessageKind.Wear, player, writer =>
-            {
-                writer.Write((byte)bagPlace);
-                PackedBag.Write(writer, thing);
-            }, Moving.InBag(bagPlace));
-            return Refusal.None;
-        }
-
         public Refusal SortBag(Body player)
         {
             if (!IsIn)
@@ -444,7 +430,7 @@ namespace Lantern.Rules
                 character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));
             else if (kind == MessageKind.Character)
                 Follow(Messages.ReadRest(reader));
-            else if (!HearOfMobs(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
+            else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
                 && !HearOfWeapons(kind, reader) && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader))
                 HearOfBosses(kind, reader);
         }

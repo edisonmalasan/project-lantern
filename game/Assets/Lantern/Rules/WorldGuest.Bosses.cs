@@ -11,6 +11,7 @@ namespace Lantern.Rules
         private readonly Dictionary<int, BossState> bosses = new Dictionary<int, BossState>();
         private readonly Dictionary<int, BossAttack> attacks = new Dictionary<int, BossAttack>();
         private readonly Dictionary<int, BossSnare> snares = new Dictionary<int, BossSnare>();
+        private readonly Dictionary<int, IReadOnlyList<BossPart>> bossParts = new Dictionary<int, IReadOnlyList<BossPart>>();
 
         /// <summary>All bosses by their numbers.</summary>
         public IReadOnlyDictionary<int, BossState> Bosses => bosses;
@@ -20,6 +21,12 @@ namespace Lantern.Rules
 
         /// <summary>Who is held fast by which boss.</summary>
         public IReadOnlyDictionary<int, BossSnare> Snares => snares;
+
+        /// <summary>
+        /// All the parts of a boss that has several, while it fights. Look for what is new or gone by their numbers.
+        /// </summary>
+        public IReadOnlyList<BossPart> PartsOf(int boss) =>
+            bossParts.TryGetValue(boss, out IReadOnlyList<BossPart> parts) ? parts : Array.Empty<BossPart>();
 
         /// <summary>
         /// This boss attacks. Make the attack now, before any Block changes. An older one is over. Not said while the ground
@@ -76,6 +83,15 @@ namespace Lantern.Rules
                 {
                     BossState state = Messages.ReadAll(reader, Messages.ReadBoss);
                     bosses[state.Boss] = state;
+                    if (state.Phase != BossPhase.Fighting)
+                        bossParts.Remove(state.Boss);
+                    return true;
+                }
+                case MessageKind.BossParts:
+                {
+                    (int boss, BossPart[] parts) = Messages.ReadAll(reader, r => (r.ReadUInt16(), Messages.ReadBossParts(r)));
+                    if (bosses.TryGetValue(boss, out BossState fights) && fights.Phase == BossPhase.Fighting)
+                        bossParts[boss] = parts;
                     return true;
                 }
                 case MessageKind.BossAttack:

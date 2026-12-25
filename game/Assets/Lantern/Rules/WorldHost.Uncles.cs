@@ -20,12 +20,12 @@ namespace Lantern.Rules
             {
                 if (!guests.TryGetValue(uncle.Owner, out Guest guest) || !(guest.Seen is Body seen))
                     continue;
-                List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
                 int? struck = Weapons.Uncles.Step(uncle, world, seen, !guest.Stands,
-                    near.Select(one => (one.Target.Enemy, one.Body)).ToList(), clock);
+                    near.Select(one => (one.Enemy, one.Body)).ToList(), clock);
                 if (!(struck is int enemy))
                     continue;
-                HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
+                HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                 if (!(target.On == HitOn.Mob && IsGuarded(target.Number, uncle.Body)))
                     Hurt(target, uncle.Owner, Weapons.HelperHit(enemy, LittleUncle.Damage, clock).Damage, uncle.Body.X, byHelper: true);
             }

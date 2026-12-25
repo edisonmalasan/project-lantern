@@ -268,8 +268,26 @@ new = ''
 [[break]]
 name = "nobody hears that a boss is stuck"
 file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
-old = 'BossSticks?.Invoke(target.Number, until);'
+old = 'BossSticks?.Invoke(target.Number, target.Part, until);'
 new = '{ }'
+
+[[break]]
+name = "nobody hears which body of a boss is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'target.Number, target.Part, until'
+new = 'target.Number, 0, until'
+
+[[break]]
+name = "a bulge is stuck instead of the body it is in"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitTarget body = BodyWith(target);'
+new = 'HitTarget body = target;'
+
+[[break]]
+name = "a bulge that the blow burst is asked too late for its body"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HoldFast(body);'
+new = 'HoldFast(BodyWith(target));'
 
 [[break]]
 name = "a pull stops one that was not stuck"

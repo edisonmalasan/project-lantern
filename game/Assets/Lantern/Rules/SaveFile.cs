@@ -25,12 +25,13 @@ namespace Lantern.Rules
     /// Version 6 has, in a World, its lowest ground and its fixed places. Older ones are the Sunk City everywhere.
     /// Version 7 has, in a World, the time of its clock, what lasts of its bosses, and the ground where a boss fought that has
     /// not gone back yet. Older ones begin with their first Bright, and nobody was beaten there.
+    /// Version 8 has, in a World, what a boss has swallowed or left there, which stands again after the fight.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 7;
+        private const byte Version = 8;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         /// <summary>
@@ -166,6 +167,7 @@ namespace Lantern.Rules
             writer.Write(world.Clock.Time);
             WritePart(writer, world.Bosses.Pack());
             world.Bosses.WriteGrounds(writer);
+            world.Bosses.WriteToStand(writer);
             return bytes.ToArray();
         }
 
@@ -296,6 +298,8 @@ namespace Lantern.Rules
                 saved.Bosses.Unpack(ReadPart(reader));
                 saved.Bosses.ReadGrounds(reader, world, saved.Objects, saved.Loose);
             }
+            if (version >= 8)
+                saved.Bosses.ReadToStand(reader, world, saved.Objects, saved.Loose);
             return saved;
         }
 

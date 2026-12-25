@@ -15,6 +15,17 @@ namespace Lantern.Rules
         Host = 4
     }
 
+    /// <summary>Against what Armour is asked to help.</summary>
+    public enum HurtFrom
+    {
+        /// <summary>A Mob, or something small like a bee.</summary>
+        Mob,
+        /// <summary>A boss, whatever it does: also its Snare, and being swallowed.</summary>
+        Boss,
+        /// <summary>Nothing that Armour helps against.</summary>
+        NoArmourHelps
+    }
+
     /// <summary>
     /// By what a player was hurt: a kind, a number and which of its attacks. So a new Mob or boss changes nothing here.
     /// Each hurts a player once.
