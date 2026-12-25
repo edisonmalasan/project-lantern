@@ -13,6 +13,7 @@ namespace Lantern.Rules
     /// <summary>The last completed step. A step in progress is sent but never saved.</summary>
     public readonly struct ResidentState
     {
+        public const double StepSeconds = 0.25;
         public readonly ResidentKind Kind;
         public readonly ResidentAct Act;
         public readonly Spot Feet;

@@ -6,6 +6,8 @@ namespace Lantern.Rules
     {
         private readonly WorldResidents residents;
         private bool checkPocket;
+        private bool checkWay = true;
+        private Stack<Spot> wayHome;
         // Acceptance order decides ties, even when two holds begin on the same tick.
         private readonly List<(int Player, int Number, double Due)> waking = new List<(int, int, double)>();
 
@@ -42,6 +44,41 @@ namespace Lantern.Rules
         }
 
         private void SaveResidents() => ResidentChanged?.Invoke();
+
+        private void WalkHome()
+        {
+            if (Crumb is not ResidentState it || it.Act != ResidentAct.ToLamp)
+                return;
+            Spot at = it.Feet;
+            double since = it.Next.HasValue ? it.Since : clock;
+            if (checkWay || it.Next is Spot next && !ResidentWays.CanStep(world, at, next))
+            {
+                checkWay = false;
+                var ways = new ResidentWays(world, at);
+                Spot? goal = ResidentWays.ByLamp(plan, objects,
+                    spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
+                wayHome = goal is Spot to ? ways.To(to) : null;
+                if (wayHome == null || wayHome.Count == 0 || wayHome.Peek() != it.Next)
+                    since = clock;
+            }
+
+            // A slow tick may finish several steps. No half-step becomes a saved footing.
+            while (wayHome != null && wayHome.Count != 0 && clock >= since + ResidentState.StepSeconds)
+            {
+                at = wayHome.Pop();
+                since += ResidentState.StepSeconds;
+            }
+            bool arrived = wayHome != null && wayHome.Count == 0;
+            Spot? step = wayHome != null && !arrived ? wayHome.Peek() : (Spot?)null;
+            if (!arrived && at == it.Feet && step == it.Next)
+                return;
+            var now = new ResidentState(it.Kind, arrived ? ResidentAct.Waiting : ResidentAct.ToLamp, at,
+                next: step, since: step.HasValue ? since : 0);
+            residents.Set(now);
+            TellEverybody(AboutResident(now));
+            if (arrived)
+                SaveResidents();
+        }
 
         private Refusal MayWake(Guest guest, Body from, Spot feet)
         {
