@@ -163,7 +163,7 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 
 **Changed here:** all sheets but those below.
 
-**For the Item Programmer, all in one step,** because [the check](../../tools/recipe_check.py) and the rule tests compare them. I tried the three files marked * on a copy: 0 problems.
+**For the Item Programmer, all in one step,** because [the check](../../tools/recipe_check.py) and the rule tests compare them. I tried the three files marked * on a copy. **One number changes with it:** at White slag, *and 3 more* becomes *and 2 more*, because its two brow plates then share a name. With that, 0 problems; without it, 1.
 
 | Where | What |
 |---|---|
