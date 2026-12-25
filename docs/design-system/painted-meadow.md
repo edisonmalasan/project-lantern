@@ -209,3 +209,7 @@ The [cutout checks above](#the-far-view-and-the-oak) apply to the plants and bur
 ### 6. [Flowers and high grass](meadow-flowers.png)
 
 Try 1, 1536 × 1024. Twelve separate stalks. Each flower has a front view and a turned one, in white, pale blue and pale yellow. The second row has three seed heads and three blades. Plant the flowers at y = 371 and the grass near y = 952, hiding the cut ends in the drawn turf. Bend each from its own foot. The narrowest gap is 44 pixels. The nearest danger is Snare at 8.21. No pixel is within 8.
+
+### 7. [Hazel and bushes](meadow-hazel.png)
+
+Try 2, 1536 × 1024. Four fans of stems above four crowns, paired by column. Leave the foot of each fan in the turf and hang the leaves over the forks. The second fan reaches up to the right and the fourth to the left. Try 1 had a twig highlight only 7.06 from Snare. Cooler wood cleared it. Use `alone` for a stray pixel. The narrowest gap is 46 pixels. The nearest danger is Snare at 10.23. No pixel is within 8.

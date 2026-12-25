@@ -187,3 +187,27 @@ First row SIX small round open wildflowers. Left to right, two ivory white #fffd
 Second row SIX stalks of high meadow grass, one per space, rising to different heights. Three tall slim arcing green stems topped by one pale wheat-coloured seed head each, each head made of a few tightly packed pale straw kernels. Then three different long graceful arching grass blades, one slender green blade per space, no seed heads on the last three. Bending left or right, never touching. Up to 385 pixels tall. Strong enough at the base to cut out and sway.
 
 Luminous yellow green upper surfaces, rich cool forest green shadows. Fine variable dark green outline, a little blue-black at turns as in image 1. Soft neutral sunlight from upper left. No visible roots, grass patches, tufts, ground, soil, other scenery, shadows on the magenta, glow, people, animals, lettering, frame or guides. No red, pink, violet or bright orange in the plants.
+
+Try 1  meadow-hazel-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+A single 1536 x 1024 landscape cutout sheet. Make four little hazel bushes for the Long Meadow, each in two parts. EXACTLY EIGHT disconnected silhouettes. Four bare stem fans in the top row, then four completely separate crowns of green leaves in the bottom row. Every silhouette entirely inside the page with AT LEAST 80 pixels of solid #ff00ff magenta between neighbours and 60 all around. Use a perfectly flat key magenta background as in image 2. Four evenly spaced columns, no visible lines.
+
+Study the little green shrub just to the left of the big tree roots in image 1. This is a close shrub growing at foot level in a side-view game. Borrow the overlapping, hand-painted brush strokes and dark uneven blue-black edges from both pictures. A hazel is a dense fan of many thin upright stems that spring together at ground level. No tree trunks.
+
+TOP ROW, stems ONLY. Four bare, fine branching sprays of wood, each made of five to nine slender, slightly bowed, forked twigs that JOIN firmly together at ONE compact foot, with open spaces between the tips. First a rounded spreading fan, second tall and narrow leaning a little right, third a short wide fan, fourth an uneven spray with its highest point on the left. Muted grey-brown twig wood #6b5b47 with pale grey-biscuit highlights, shadowed edges. Thin but sturdy. No leaves on any stem. No roots or ground.
+BOTTOM ROW, leaves ONLY. Four full, connected bushy clumps of hazel leaves, no stems or wood in sight. Each sized to hang on the matching fan above, a little broader than its spread. One rounded bush, one upright with an uneven tip, one broad low mound and one full lopsided shape. Recognisable generous, overlapping, pointed oval hazel leaves working outwards in bunches, yellow-green lit crests #b6c94f, fresh leafy greens, deep cool green undersides. Fine dark contour. Avoid isolated single leaves or stray marks. No nuts or flowers.
+
+Soft neutral noon sunlight from upper left. No red, pink, violet or bright orange on the artwork. No earth, grass, cast shadow on the key, glow, objects, figures, animals, writing, grid or frame. Each brown part must be entirely separate from each green part.
+
+Try 2  meadow-hazel-2.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-hazel-1.png
+
+Use the third image as the exact silhouette and layout guide. Repaint that same landscape 1536 x 1024 game sprite sheet of eight separated parts. Keep the four leafy bushes across the bottom just as they are. Keep the four open fans of twigs in the upper row, including their many forks. Each fan joins at the foot as a single piece, with all its tips inside the frame. Keep or increase the generous spacing. At least 65 pixels of clear chroma background between every silhouette, including all the little tips. All eight pieces separate, completely surrounded by perfectly FLAT BRIGHT MAGENTA #ff00ff. No ground or shadows on the background.
+
+The correction to make is the colour of the four bare twig fans. Make the wood much cooler and MUCH less saturated, nearly grey. Use only very muted grey taupe #756f63, charcoal shadows #353530, and mushroom-grey highlights #a09784. Ink the outer contour in very dark blue-black #0b111b. Absolutely no golden, orange or rusty edges to twigs, no violet on the outlines. Keep the warm meadow greens in the four separate leafy tops at the bottom and the crisp pointed leaf shapes. The first image is the meadow these bushes grow in, the second is an example of our brushwork. Light is soft and neutral from upper left. No red, pink, violet or bright orange in any painted parts. No nuts, berries, flowers, other scenery, characters, words, frames or guides.
