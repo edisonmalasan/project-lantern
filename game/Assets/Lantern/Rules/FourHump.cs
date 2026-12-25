@@ -65,12 +65,18 @@ namespace Lantern.Rules
             int nose = x + 2 * direction;
             // Do not start out over a gap until there is a landing within four empty columns.
             int landing = nose;
-            while (Floor(landing) == null)
+            int? bank;
+            while ((bank = Floor(landing)) == null)
             {
                 landing += direction;
                 if (Math.Abs(landing - nose) > 4)
                     return false;
             }
+            // A floor alone is no landing. The nose must fit under the roof even before a step down.
+            if (landing != nose)
+                for (int y = bank.Value; y < Math.Max(feet.Y, bank.Value) + 4; y++)
+                    if (world[new Spot(landing, y)].IsSolid)
+                        return false;
             int? highest = null;
             for (int i = x - 2; i <= x + 2; i++)
                 if (Floor(i) is int y && (!highest.HasValue || y > highest))
