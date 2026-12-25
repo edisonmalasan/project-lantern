@@ -344,6 +344,8 @@ namespace Lantern.Rules
                         SummerGoesOut(mob);
                     else if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
+                    else if (MobsThere.Has(mob) && SplitCamel(mob))
+                        return (damage, false, true);
                     else if (it.Kind == MobKind.KindShade && MobsThere.Has(mob) && WaitingShade(mob))
                         MobTakenAway(mob);
                     else if (apart != null && MobsThere.Has(mob))

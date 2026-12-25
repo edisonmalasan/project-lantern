@@ -6,6 +6,30 @@ namespace Lantern.Rules
 {
     public sealed partial class WorldHost
     {
+        // Retire the old number. A late blow, pull or effect on it cannot reach either half.
+        private bool SplitCamel(int id)
+        {
+            MobState it = MobsThere[id];
+            if (it.Kind != MobKind.PantomimeCamel || it.Form != MobForm.Whole || it.Health <= 0 || it.Health > it.Line.Health / 2)
+                return false;
+
+            fires.Out(HitTarget.Mob(id));
+            Remove(id, MobEnd.TakenAway);
+            AddHalf(MobForm.Front, it.FacesRight, (it.Health + 1) / 2);
+            if (it.Health > 1)
+                AddHalf(MobForm.Back, !it.FacesRight, it.Health / 2);
+            return true;
+
+            void AddHalf(MobForm form, bool right, int health)
+            {
+                Mob line = it.Line.InForm(form);
+                float x = it.X + (right ? 1 : -1) * (it.Line.Width - line.Width) / 2;
+                float y = it.Y - (it.Line.Height - line.Height) / 2;
+                var half = new MobState(it.Kind, x, y, right).InForm(form).With(health);
+                MobsThere.Add(half.Doing(MobAct.Rests, clock));
+            }
+        }
+
         private sealed class CamelTurn
         {
             public double Last, Steps;

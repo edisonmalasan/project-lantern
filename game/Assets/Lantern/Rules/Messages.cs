@@ -437,6 +437,7 @@ namespace Lantern.Rules
             writer.Write(mob.FromX);
             writer.Write(mob.FromY);
             Write(writer, mob.Lasting);
+            writer.Write((byte)mob.Form);
         }
 
         public static MobState ReadMob(BinaryReader reader)
@@ -453,7 +454,11 @@ namespace Lantern.Rules
             var inside = (Swallowed)ReadUpTo(reader, (int)Swallowed.WishingWell);
             if (!GulpInside.MayBeIn(kind, inside))
                 throw new InvalidDataException("That Mob cannot have swallowed that.");
-            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, ReadNumber(reader), ReadNumber(reader), ReadLasting(reader));
+            float fromX = ReadNumber(reader), fromY = ReadNumber(reader);
+            Lasting lasting = ReadLasting(reader);
+            MobForm form = (MobForm)reader.ReadByte();
+            Mob.Of(kind).InForm(form);
+            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, form, fromX, fromY, lasting);
         }
 
         public static void Write(BinaryWriter writer, Lasting lasting)
