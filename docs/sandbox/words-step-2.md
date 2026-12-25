@@ -581,6 +581,31 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 |---|---|---|
 | `refuse.protected.stall` | Not while the stall is here. | Protected: the stall's place, until dawn |
 
+### The Lost Postman
+
+For [ticket 2T](ticket-postman.md). He has two kinds of letters, and they must not sound the same: **the letter** is the one that lies there and wants to go to its door, and it never comes into a bag. **The map letter** is a thing in the bag.
+
+| Key | Name | `.card` | `.trick` | `.more` |
+|---|---|---|---|---|
+| `mob.lost_postman` | Lost Postman | He has lost the doors. Hit a letter back, or deliver one. | | |
+| `item.stamp` | Stamp | From a Lost Postman. It has come a long way. | | |
+| `item.map_letter` | Map letter | Read it. It marks the nearest chest you have not opened. | | |
+| `item.returned_post` | Returned Post | Stiff white letters, thrown flat like cards. | A hit writes an address. For 5 seconds your shots find it. | Your friends' shots find it too, even round corners. |
+
+| Key | Text | When |
+|---|---|---|
+| `help.letter_take` | Take it. Its door is near | Near a letter that lies there, with the button |
+| `help.letter_door` | Bring the letter to its door | You carry it: the first 5 seconds, without a button |
+| `letter.thanks` | The right door! At last. Thank you. | He says it as he bows. For all who get the gift, 5 seconds |
+| `letter.back` | He has his letter back. | For whoever carried it: time over, its door is gone, or somebody hit him |
+| `help.letter_read` | Read the map | The map letter is in your hand |
+| `letter.named` | It shows a chest. Follow the mark. | You have read it, 5 seconds |
+| `refuse.letter_named` | Find the marked chest first. | NotNeeded, and one is marked. The letter stays |
+| `refuse.letter_none` | No chest left. Try another World. | NotNeeded, and none is marked. The letter stays |
+
+- **All eight fit in one line in the place of the help line** (676 wide, 560 beside a button), in Segoe UI, Arial and Verdana, also a third longer.
+- **The stamp's card promises nothing:** no recipe of step 2 takes one. The card of *Returned Post* does not say where it comes from, for from step 3 on it also hangs at the stall.
+
 ### Nobody Home
 
 For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, what lies on the floor, the open stove, the shadow of what falls in.
@@ -760,7 +785,6 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | What | Waits for |
 |---|---|
 | The stall's goods beyond The Other Boot, and that weapon's words | 2R, 2S |
-| The Lost Postman, his letters and *Returned Post* | 2T |
 | Hammer shapes | 2D |
 | What a Mob's card in the notebook shows beside its line | Step 4 |
 | Making a character: eyes, brow, metal, coat | Step 4 |
