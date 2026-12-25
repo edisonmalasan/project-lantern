@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -35,6 +36,12 @@ namespace Lantern.Rules
         /// </summary>
         public const float Near = 4, StopsAt = 2, StillWithin = 0.5f;
 
+        /// <summary>
+        /// Less than this from it is touched. Round an outer corner it hangs a tenth of a Block off, and must not melt that; in
+        /// a way one Block high there are two tenths over it.
+        /// </summary>
+        public const float Touch = 0.15f;
+
         private static Mob Its => Mob.Of(MobKind.SummerBeetle);
 
         private sealed class Stillness
@@ -51,6 +58,7 @@ namespace Lantern.Rules
         private float goalX, goalY;
         // The place it comes from. Until it is at At, it is between the two and can turn round.
         private Climb came;
+        private HashSet<Spot> touched = new HashSet<Spot>();
 
         public SummerBeetle(Climb at) => At = came = at;
 
@@ -128,6 +136,26 @@ namespace Lantern.Rules
                 Begin(BeetlePhase.Gone);
             return false;
         }
+
+        /// <summary>
+        /// The clear ice that it has touched and no longer does: WorldHost.Melt. Call it in every step after Passes, with the
+        /// same body.
+        /// </summary>
+        public IReadOnlyList<Spot> Melts(World world, Body body)
+        {
+            var touches = new HashSet<Spot>();
+            // Gone, it touches nothing.
+            if (Phase != BeetlePhase.Gone)
+                for (int x = Cell(body.X - body.Width / 2 - Touch); x <= Cell(body.X + body.Width / 2 + Touch); x++)
+                    for (int y = Cell(body.Y - body.Height / 2 - Touch); y <= Cell(body.Y + body.Height / 2 + Touch); y++)
+                        if (world[new Spot(x, y)].Kind == BlockKind.ClearIce)
+                            touches.Add(new Spot(x, y));
+            Spot[] left = touched.Where(spot => !touches.Contains(spot) && world[spot].Kind == BlockKind.ClearIce).ToArray();
+            touched = touches;
+            return left;
+        }
+
+        private static int Cell(float at) => (int)Math.Floor(at);
 
         /// <summary>Its next step: ask when it has come to At. It stays where it is while it stands.</summary>
         public Climb Next(World world)

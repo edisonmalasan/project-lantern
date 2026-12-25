@@ -1,0 +1,397 @@
+# The Frost Gulp: its warmth, its leap and slide, its ice, and rushes that end on ice (#85).
+
+[[break]]
+name = "a lamp further off is warm"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "WarmWithin = 3"
+new = "WarmWithin = 3.3f"
+
+[[break]]
+name = "they warm it sooner"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "WarmsAfter = 1;"
+new = "WarmsAfter = 0.8;"
+
+[[break]]
+name = "whoever goes slowly holds still"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "StillWithin = 0.5f"
+new = "StillWithin = 0.8f"
+
+[[break]]
+name = "a fallen player warms it"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "players.Where(one => !one.HasFallen).ToArray()"
+new = "players.ToArray()"
+
+[[break]]
+name = "whoever fell does not begin again"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "                still.Remove(gone);"
+new = "                _ = gone;"
+
+[[break]]
+name = "a player far off warms it"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = " && IsWithin(WarmWithin, gulp, one.Body.X, one.Body.Y)"
+new = ""
+
+[[break]]
+name = "soft it leaps as far"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "new LeapShape(far: 3,"
+new = "new LeapShape(far: 4,"
+
+[[break]]
+name = "it begins as if it were hard"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "IsWarm ? Soft : Hard, gulp, player"
+new = "Hard, gulp, player"
+
+[[break]]
+name = "its warmth is not locked"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "leapsSoft ? MobAct.Strikes : MobAct.Slides"
+new = "IsWarm ? MobAct.Strikes : MobAct.Slides"
+
+[[break]]
+name = "soft it is aimed as if it were hard"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "Leap.Target(world, leapsSoft ? Soft : Hard,"
+new = "Leap.Target(world, Hard,"
+
+[[break]]
+name = "straight up it always slides to the right"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "player.X == gulp.X ? gulp.FacesRight : player.X > gulp.X"
+new = "player.X >= gulp.X"
+
+[[break]]
+name = "its skater always leans"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "leapsSoft ? gulp.X : gulp.X + (leapsRight ? 1 : -1)"
+new = "gulp.X + (leapsRight ? 1 : -1)"
+
+[[break]]
+name = "it does not turn to them in its warning"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "gulp.At(gulp.X, gulp.Y, leapsRight).Doing(MobAct.Warns"
+new = "gulp.Doing(MobAct.Warns"
+
+[[break]]
+name = "it follows whoever is behind it by now"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "float x = leapsRight ? Math.Max(gulp.X, player.X) : Math.Min(gulp.X, player.X);"
+new = "float x = player.X;"
+
+[[break]]
+name = "it slides once for each frame that it leapt in"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "hadLanded ? seconds : leap.Left"
+new = "seconds"
+
+[[break]]
+name = "soft it slides too"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "if (!slides || !leap.IsOver)"
+new = "if (!leap.IsOver)"
+
+[[break]]
+name = "its slide hurts nobody"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = " || Slide != null && Slide.Meets(body)"
+new = ""
+
+[[break]]
+name = "its leap hurts nobody"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "(leap.Meets(body) || Slide != null && Slide.Meets(body))"
+new = "(Slide != null && Slide.Meets(body))"
+
+[[break]]
+name = "both parts hurt"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = " && hurt.Add(player);"
+new = ";"
+
+[[break]]
+name = "it is over when it is down"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "slides ? Slide != null && Slide.IsOver : leap.IsOver"
+new = "leap.IsOver"
+
+[[break]]
+name = "it slides as fast all along"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "Far * part * (2 - part)"
+new = "Far * part"
+
+[[break]]
+name = "it slides longer"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "Takes = 1;"
+new = "Takes = 1.2;"
+
+[[break]]
+name = "it hurts for longer"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "HurtsFor = 2;"
+new = "HurtsFor = 2.5f;"
+
+[[break]]
+name = "it hurts all along"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "if (before < HurtsFor && gone > before)"
+new = "if (gone > before)"
+
+[[break]]
+name = "a long frame hurts further"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "starts + way * Math.Min(gone, HurtsFor)"
+new = "starts + way * gone"
+
+[[break]]
+name = "it hurts when it is over"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "            swept = null;\n"
+new = ""
+
+[[break]]
+name = "it slides through what is solid"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "!IsFree(world, ahead) || "
+new = ""
+
+[[break]]
+name = "it slides over an edge"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = " || !world[new Spot(ahead, Row - 1)].CarriesFeet"
+new = ""
+
+[[break]]
+name = "a Platform does not carry it"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = ".CarriesFeet"
+new = ".IsSolid"
+
+[[break]]
+name = "it starts again when the way is free"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "                    IsOver = true;\n"
+new = ""
+
+[[break]]
+name = "its ice begins under its middle"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = "starts + way * width / 2, to = front"
+new = "starts, to = front"
+
+[[break]]
+name = "it lies longer"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "LiesFor = 20"
+new = "LiesFor = 21"
+
+[[break]]
+name = "its ice comes back with the ground"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "byte lost = Lost;"
+new = "byte lost = 0;"
+
+[[break]]
+name = "it hangs where its ground was"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "!world[new Spot(column, Row - 1)].CarriesFeet || "
+new = ""
+
+[[break]]
+name = "it lies under what is built on it"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = " || world[new Spot(column, Row)].Kind != BlockKind.None"
+new = ""
+
+[[break]]
+name = "a strip with nothing left stays"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "isThere |= IsIn(column);"
+new = "isThere = true;"
+
+[[break]]
+name = "ice where it did not get away"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "right - left > CellCast.Hair ?"
+new = "true ?"
+
+[[break]]
+name = "in the air it is slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = " || Math.Abs(feet - row) > 2 * Body.Touch"
+new = ""
+
+[[break]]
+name = "Thumb Skates do nothing"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "hasThumbSkates || "
+new = ""
+
+[[break]]
+name = "what is furthest from the middle counts"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "away >= nearest || "
+new = ""
+
+[[break]]
+name = "air counts as ground"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "away >= nearest || !world[new Spot(column, row - 1)].CarriesFeet"
+new = "away >= nearest"
+
+[[break]]
+name = "Blocks of ice are not slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = ".Kind == BlockKind.Ice)"
+new = ".Kind == BlockKind.Snow)"
+
+[[break]]
+name = "a strip is slippery on every row"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "strip.Row == row && "
+new = ""
+
+[[break]]
+name = "a lost Spot is slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = " && strip.IsIn(under)"
+new = ""
+
+[[break]]
+name = "the whole first Block of a strip is slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = " && at >= strip.Left - CellCast.Hair"
+new = ""
+
+[[break]]
+name = "the whole last Block of a strip is slippery"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = " && at <= strip.Right + CellCast.Hair"
+new = ""
+
+[[break]]
+name = "four strips"
+file = "game/Assets/Lantern/Rules/WorldHost.Ice.cs"
+old = "MostStrips = 3"
+new = "MostStrips = 4"
+
+[[break]]
+name = "the newest goes"
+file = "game/Assets/Lantern/Rules/WorldHost.Ice.cs"
+old = "RemoveIce(its[0]);"
+new = "RemoveIce(its[its.Count - 1]);"
+
+[[break]]
+name = "the strips of all Gulps count together"
+file = "game/Assets/Lantern/Rules/WorldHost.Ice.cs"
+old = "ice.Where(one => one.Value.Mob == mob)"
+new = "ice"
+
+[[break]]
+name = "nobody hears of new ice"
+file = "game/Assets/Lantern/Rules/WorldHost.Ice.cs"
+old = "            ice.Add(++lastIce, (mob, strip));\n            TellEverybody(AboutIce(lastIce));"
+new = "            ice.Add(++lastIce, (mob, strip));"
+
+[[break]]
+name = "nobody hears of a Spot that lost its ice"
+file = "game/Assets/Lantern/Rules/WorldHost.Ice.cs"
+old = "                    ice[number] = (mob, strip);\n                    TellEverybody(AboutIce(number));"
+new = "                    ice[number] = (mob, strip);"
+
+[[break]]
+name = "nobody hears that ice is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Ice.cs"
+old = "            ice.Remove(number);\n            TellEverybody(AboutIce(number));"
+new = "            ice.Remove(number);"
+
+[[break]]
+name = "whoever comes later hears of no ice"
+file = "game/Assets/Lantern/Rules/WorldHost.Ice.cs"
+old = "                guest.Send(AboutIce(number));"
+new = "                _ = number;"
+
+[[break]]
+name = "its slide is no danger"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = " || it.Act == MobAct.Slides"
+new = ""
+
+[[break]]
+name = "a strip the wrong way round is believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "right > left && right - left <= Slide.Far"
+new = "right - left <= Slide.Far"
+
+[[break]]
+name = "a strip too long is believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = " && right - left <= Slide.Far + CellCast.Hair"
+new = ""
+
+[[break]]
+name = "one ice"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "secondCount: 2)"
+new = "secondCount: 1)"
+
+[[break]]
+name = "a warning of ice where the rush does not get to"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = "== RushEnd.Far && Slippery"
+new = "!= RushEnd.None && Slippery"
+
+[[break]]
+name = "it slides though nobody was warned"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = "!endsOnIce || !Slippery"
+new = "!Slippery"
+
+[[break]]
+name = "it slides though the ice is gone"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = "!endsOnIce || !Slippery.IsUnder(world, strips ?? Array.Empty<IceStrip>(), Body)"
+new = "!endsOnIce"
+
+[[break]]
+name = "it slides more slowly after a long frame"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = "seconds = Math.Max(0, seconds - far / shape.Speed);"
+new = "seconds = 0;"
+
+[[break]]
+name = "the slide of a rush hurts nobody"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = "Runs(world, hurting, hurts: true)"
+new = "Runs(world, hurting, hurts: false)"
+
+[[break]]
+name = "the slide of a rush hurts all along"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = "on - hurting, hurts: false"
+new = "on - hurting, hurts: true"
+
+[[break]]
+name = "it stops before the slide is over"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = "slides >= Slide.Takes"
+new = "slides >= 0.7"
+
+[[break]]
+name = "Stay There pushes it in its slide"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = " || it.Act == MobAct.Slides"
+new = ""
+
+[[break]]
+name = "a slide that goes nowhere hurts"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = " && gone > before"
+new = ""

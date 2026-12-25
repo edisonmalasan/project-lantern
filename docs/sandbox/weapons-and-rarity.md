@@ -1,6 +1,6 @@
 # Weapons, rarity, armour and drops
 
-**Gear and growing wins where they differ** ([the sheet](gear-and-growing.md), 2026-12-24): a cage for each Class at every stage, up to seven Accessory slots, joining in several steps, Luck, Lines, and the kinds of weapons that this sheet left out.
+**Gear and growing wins where they differ** ([the sheet](gear-and-growing.md), 2026-12-24): a brow plate for each Class at every stage, up to seven Accessory slots, joining in several steps, Luck, Lines, and the kinds of weapons that this sheet left out.
 
 Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decision 15](../decisions.md). Paper only: nothing here is built or played. Names are the Writer's, from [words and story](words-and-story.md). Places, weather and times of day follow [the World sheet](world.md) (#20). Numbers marked "calculated" come from a small script; the rest are first guesses to tune by playing.
 
@@ -421,7 +421,7 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 
 ### Armour
 
-- **Three pieces:** lamp cage, coat, boots. Each adds armour. Your flame's colour never changes, because it says who you are.
+- **Three pieces:** brow plate, coat, boots. Each adds armour. Your flame's colour never changes, because it says who you are.
 - **What armour does:** damage taken = hit × 100 ÷ (100 + armour). More always helps, and nobody ever becomes safe.
 - **A floor under every hit:** Armour never brings a hit of an ordinary Mob below 5% of your full health, nor one of a boss below 10%. A hit that is smaller anyway stays as it is. Rounding: to the nearest, halves up; the floor always up. Old places get easy, never meaningless.
 - **Full set:** one rule that changes how you play. Never "more damage" and nothing else.
@@ -456,7 +456,7 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 
 Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 
-| Set | Lamp cage | Coat | Boots |
+| Set | Brow plate | Coat | Boots |
 |---|---|---|---|
 | Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Moth Lamp) | Snipper iron (Wick Snipper) |
 | Boiler Suit | Cogs (Stilt Wheel) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |

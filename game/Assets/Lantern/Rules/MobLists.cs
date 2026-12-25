@@ -19,7 +19,8 @@ namespace Lantern.Rules
     public enum Weather
     {
         None,
-        SootFog
+        SootFog,
+        Snowfall
     }
 
     /// <summary>One line of a list: this Mob, as often as its share says against the other shares.</summary>
@@ -90,6 +91,14 @@ namespace Lantern.Rules
                 Night = new MobShare[] { (MobKind.Gulp, 30), (MobKind.Crowcoat, 35), (MobKind.DandelionOwlet, 35) },
                 Below = new MobShare[] { (MobKind.ChimneyMole, 60), (MobKind.Gulp, 40) },
                 Rare = new[] { (MobKind.LuckyGulp, new[] { MobTime.Day, MobTime.Night, MobTime.Below }) }
+            },
+            [LandKind.Whitewood] = new MobList
+            {
+                Day = new MobShare[] { (MobKind.FrostGulp, 60), (MobKind.SevenCoats, 40) },
+                Night = new MobShare[] { (MobKind.FrostGulp, 30), (MobKind.StillComing, 40), (MobKind.NineBreaths, 30) },
+                Below = new MobShare[] { (MobKind.UmbrellaBat, 60), (MobKind.FrostGulp, 40) },
+                InWeather = new (Weather, MobShare)[] { (Weather.Snowfall, (MobKind.NineBreaths, 20)) },
+                Rare = new[] { (MobKind.SummerBeetle, new[] { MobTime.Below }) }
             }
         }, new Dictionary<Sickness, MobList>());
 

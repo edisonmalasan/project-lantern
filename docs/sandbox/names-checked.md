@@ -47,7 +47,7 @@ One name must mean one thing: a player will say it aloud to a friend. The first 
 | Name | Is both | Keeps it | The other becomes |
 |---|---|---|---|
 | **Lights Out** | A World Event · a fish of the Lampcaps | The Event | **One by One:** the lights go out one after another |
-| **Held Breath** | An Accessory · a plant of the Lampcaps | The Accessory | **Full Cheeks** |
+| **Held Breath** | An Accessory · a plant of the Lampcaps | The Accessory, since then renamed *Midair Pause* (not searched yet) | **Full Cheeks** |
 | **Both Ends** | A First · a worm of the Bad Orchard | The First | **Two Minds:** its two heads never agree |
 | **Nibble** | A Resident · a Mob of the Picnic (The Nibble) | The Resident | **Bite by Bite:** the bites are all you see |
 | **Bundle** | What you drop when you fall · a spider of the Webs | What you drop | **Grey Parcel** |

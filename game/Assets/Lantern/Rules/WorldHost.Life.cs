@@ -154,7 +154,7 @@ namespace Lantern.Rules
         private void MobStrikes(int mob)
         {
             MobState it = MobsThere[mob];
-            if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
+            if (it.Act == MobAct.Strikes || it.Act == MobAct.Slides || it.Act == MobAct.Hops)
                 dangers[HurtBy.Mob(mob, it)] = (it.Line, null, clock, 0);
         }
 

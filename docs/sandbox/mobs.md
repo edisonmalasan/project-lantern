@@ -124,7 +124,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 - **Answer:** step off the spot, or hang from a Firm Block above it.
 - **Its own idea:** **it follows the sound of digging,** even when it sees you. Dig to call it where you want it.
 - **With a friend:** one digs as bait; the other hooks its helmet with the thread as it surfaces and drags it out.
-- **Special:** Lamplighter lamp cage (its helmet).
+- **Special:** Lamplighter brow plate (its helmet).
 
 ### ★ 5. Moth Lamp · stage 2, dark · 40 (3) · 26
 
@@ -268,7 +268,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 - **Answer:** swing over; hit the open furnace door after a pour.
 - **Its own idea:** **spilled brass cools into Firm Blocks.** Make it pour you a bridge or a wall.
 - **With a friend:** one stands where the bridge should end.
-- **Special:** Two Halves lamp cage (its furnace grate).
+- **Special:** Two Halves brow plate (its furnace grate).
 
 ### The Crumble pair
 
@@ -290,7 +290,7 @@ Only in a World whose evil is the Crumble. Stage 2 to 5, with that stage's healt
 - **Drops:** green bronze; often a stiff hinge (trapdoor Blocks).
 - **Special:** Squeaky Pup, a small hinge dog that follows you and clanks its ears before a weak floor.
 
-**Green bronze, not bell bronze:** bell bronze is Old Hush's own, and opens the next metal. From a stage 2 Mob it would let you walk past the boss. Green bronze does what Hush glass does: tuning bells and the Glassblower lamp cage.
+**Green bronze, not bell bronze:** bell bronze is Old Hush's own, and opens the next metal. From a stage 2 Mob it would let you walk past the boss. Green bronze does what Hush glass does: tuning bells and the Glassblower brow plate.
 
 ### The Salt Rake and three Mobs of the weather
 
@@ -337,13 +337,13 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 1 | Trundler ★ | Scrap: first weapons, lamps | Felt: beds, rugs, Outfits | Felt Soles, Ticking |
 | 2 | Wick Snipper ★ | Snipper iron: better axe and hammer, Lamplighter boots | Thread wax: dyes, Rope shots | Second Knot, Ticking |
 | 3 | Downpipe ★ | Lead pipe: lamp posts, pumps, Boiler Suit coat | Water shot: from step 4 on. Until then a second lead pipe | Spare Fuse, Ticking |
-| 4 | Silt Diver ★ | Silt pearl: Lamplighter lamp cage, pearl lamps | Air potion: for water. Until there is any, a second silt pearl | Lamplighter lamp cage, Ticking |
+| 4 | Silt Diver ★ | Silt pearl: Lamplighter brow plate, pearl lamps | Air potion: for water. Until there is any, a second silt pearl | Lamplighter brow plate, Ticking |
 | 5 | Moth Lamp ★ | Paper wing: paper lanterns, two coats | Lamp oil: lamps, waking a beaten boss again | Porch Light, Ticking |
-| 6 | Button Thief ★ | Button: beds, Toymaker lamp cage | Its stolen coins | Button Mice, Ticking |
-| 7 | Lost Postman | Stamp: Kitemaker lamp cage, notice boards, the Games Post | A letter: a map to a chest | Returned Post, Chiming |
+| 6 | Button Thief ★ | Button: beds, Toymaker brow plate | Its stolen coins | Button Mice, Ticking |
+| 7 | Lost Postman | Stamp: Kitemaker brow plate, notice boards, the Games Post | A letter: a map to a chest | Returned Post, Chiming |
 | 8 | Salvage Crane | Magnet iron: a magnet that pulls drops to you, Steady potion, the drill | Fishing bait | Ear Trumpet, Ticking |
 | 9 | Oiler | Oil: Boiler Suit boots, pumps | Slick shot | Boiler Suit boots, Chiming |
-| 10 | Stilt Wheel | Cog: machines, Boiler Suit lamp cage | Spring: tickers, spring traps | Folding Wheel (something to ride), Striking |
+| 10 | Stilt Wheel | Cog: machines, Boiler Suit brow plate | Spring: tickers, spring traps | Folding Wheel (something to ride), Striking |
 | 11 | Tin Snapper | Riveted plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
 | 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks: Frost shots, Mint ice | Porter's Grips (Accessory), Ticking |
 | 13 | Angry Gardener | Living wood: furniture | Seeds | Living Coat (Armour without a set), Chiming |
@@ -351,14 +351,14 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 15 | Gale Coat | Storm cloth: wind machines, Storm Rooster | Bottled gust | Storm Rooster, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
 | 16 | Latecomer | Pale spring: Two Halves coat, the Carried Flame | Time potion | One Second Late, Midnight |
 | 17 | Stand-in | Grease paint: Two Halves boots, the Stage Outfit | A mask to wear | Your Double, Midnight |
-| 18 | Hush Figure | Hush glass: tuning bells, Glassblower lamp cage | Hush dust: Hush traps | Stopped Button (Accessory), Ticking |
+| 18 | Hush Figure | Hush glass: tuning bells, Glassblower brow plate | Hush dust: Hush traps | Stopped Button (Accessory), Ticking |
 | 19 | Humming Top | Tight spring: thunder tin, springboards, Toymaker coat | Music box: Singing Tower | Toymaker coat, Chiming |
-| 20 | Furnace Cook | White slag: white slag Blocks, Two Halves lamp cage | Heat potion | Two Halves lamp cage, Striking |
-| 21 | Scaler | Green bronze: tuning bells, Glassblower lamp cage | Patina pot: a dye, weak floors to build | Loose Button (Accessory), Ticking |
-| 22 | Hinge Hound | Green bronze: tuning bells, Glassblower lamp cage | Stiff hinge: trapdoors | Squeaky Pup (a pet), Chiming |
+| 20 | Furnace Cook | White slag: white slag Blocks, Two Halves brow plate | Heat potion | Two Halves brow plate, Striking |
+| 21 | Scaler | Green bronze: tuning bells, Glassblower brow plate | Patina pot: a dye, weak floors to build | Loose Button (Accessory), Ticking |
+| 22 | Hinge Hound | Green bronze: tuning bells, Glassblower brow plate | Stiff hinge: trapdoors | Squeaky Pup (a pet), Chiming |
 | 23 | Salt Rake | Salt crystal: Salt fish | Felt: beds, rugs, Outfits | Long Teeth (Accessory, trade), Ticking |
 | 24 | Puddle Jack | Hose rubber: Air Hose, Puddle Boots | Siltweed: potions | Puddle Boots (Accessory, moving), Ticking |
-| 25 | Loose Laundry | Felt: beds, rugs, Outfits | Button: beds, Toymaker lamp cage | Big Shirt (Outfit), Chiming |
+| 25 | Loose Laundry | Felt: beds, rugs, Outfits | Button: beds, Toymaker brow plate | Big Shirt (Outfit), Chiming |
 | 26 | Grit Whirl | Salt crystal: Salt fish | Gem: House of Candles, Gem Lamps | Dust Goggles (Accessory, light), Chiming |
 
 **After the Turning Point,** any Mob beaten in sick ground below the Under-streets leaves one thing more, 1 in 8: a **quick drop** in the Hurry, a **slow drop** in the Hush or the Crumble (step 7a).

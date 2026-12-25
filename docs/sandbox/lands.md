@@ -990,8 +990,12 @@ A share is a weight. Only its size against the others in the list counts, so a l
 | Long Meadow | night | Gulp 30, Crowcoat 35, Dandelion Owlet 35 |
 | Long Meadow | below | Chimney Mole 60, Gulp 40 |
 | Long Meadow | rare | Lucky Gulp: day, night, below |
+| Whitewood | day | Frost Gulp 60, Seven Coats 40 |
+| Whitewood | night | Frost Gulp 30, Still Coming 40, Nine Breaths 30 |
+| Whitewood | below | Umbrella Bat 60, Frost Gulp 40 |
+| Whitewood | rare | Summer Beetle: below |
 
-**The lists of the Whitewood, the Dunes and the Caverns** are ready in [their sheet](first-lands-mobs.md#which-come-and-how-often) and move here with their Mobs.
+**The lists of the Dunes and the Caverns** are ready in [their sheet](first-lands-mobs.md#which-come-and-how-often) and move here with their Mobs.
 
 **No Chimney Mole before the World's first Dim** (clock under 900 s): if one is drawn earlier, that try fails, as when there is no loose ground. A heavy hit out of the ground is no greeting ([why](first-two-hours.md)).
 
@@ -1003,6 +1007,7 @@ The Sunk City has no rare one of its own yet. Its lists for day and night are fo
 |---|---|---|
 | Long Meadow | rain | Standing Puddle 40 |
 | Sunk City | Soot fog | Moth Lamp 25 |
+| Whitewood | Snowfall | Nine Breaths 20 |
 
 So a Soot fog brings Moth Lamps by day too, and twice as many at night.
 

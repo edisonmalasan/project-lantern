@@ -47,7 +47,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void OnlyWhatHopsHasTheNumbersOfAHop()
         {
-            CollectionAssert.AreEqual(new[] { MobKind.Gulp, MobKind.LuckyGulp, MobKind.SandGulp }, Hoppers);
+            CollectionAssert.AreEqual(new[] { MobKind.Gulp, MobKind.LuckyGulp, MobKind.FrostGulp, MobKind.SandGulp }, Hoppers);
             foreach (MobKind kind in Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1))
             {
                 Assert.AreEqual(Hoppers.Contains(kind), Mob.Of(kind).Hop != null, kind.ToString());

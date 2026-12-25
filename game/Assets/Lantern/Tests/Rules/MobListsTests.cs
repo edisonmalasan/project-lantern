@@ -81,6 +81,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new[] { "Sunk City", "Soot fog", "Moth Lamp 25" }, fog);
             Assert.AreEqual((Weather.SootFog, "Moth Lamp 25"),
                 MobLists.Real.Of(LandKind.SunkCity).InWeather.Select(one => (one.Weather, Name(one.Joins))).Single());
+            string[] snow = Sheets.Table(sheet, "**Weather** joins").Single(row => row[1] == "Snowfall");
+            Assert.AreEqual(new[] { "Whitewood", "Snowfall", "Nine Breaths 20" }, snow);
+            Assert.AreEqual((Weather.Snowfall, "Nine Breaths 20"),
+                MobLists.Real.Of(LandKind.Whitewood).InWeather.Select(one => (one.Weather, Name(one.Joins))).Single());
+            Assert.AreEqual("Frost Gulp 60, Seven Coats 40; Frost Gulp 30, Still Coming 40, Nine Breaths 30; Umbrella Bat 60, Frost Gulp 40", string.Join("; ",
+                new[] { MobLists.Real.Of(LandKind.Whitewood) }.SelectMany(list => new[] { list.Day, list.Night, list.Below }).Select(list => string.Join(", ", list.Select(Name)))));
             StringAssert.Contains($"**1 in {MobLists.RareOdds}** a rare one", sheet);
         }
 
@@ -116,6 +122,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(gulps.Append(MobKind.HillRam), Come(meadow, MobTime.Day));
             CollectionAssert.AreEquivalent(gulps.Append(MobKind.Crowcoat).Append(MobKind.DandelionOwlet), Come(meadow, MobTime.Night));
             Assert.AreEqual(gulps.Append(MobKind.ChimneyMole), Come(meadow, MobTime.Below));
+        }
+
+        [Test]
+        public void InTheWhitewoodComeItsOwn()
+        {
+            var wood = new LandHere(LandKind.Whitewood);
+            MobKind[] day = { MobKind.FrostGulp, MobKind.SevenCoats }, night = { MobKind.FrostGulp, MobKind.StillComing, MobKind.NineBreaths };
+            Assert.AreEqual(day, Come(wood, MobTime.Day));
+            Assert.AreEqual(day.Append(MobKind.NineBreaths), Come(wood, MobTime.Day, Weather.Snowfall));
+            Assert.AreEqual(night, Come(wood, MobTime.Night));
+            MobKind[] below = { MobKind.FrostGulp, MobKind.UmbrellaBat, MobKind.SummerBeetle };
+            Assert.AreEqual(below, Come(wood, MobTime.Below));
+            Assert.AreEqual(below, Come(wood, MobTime.Below, Weather.Snowfall), "No snow falls there.");
         }
 
         [Test]

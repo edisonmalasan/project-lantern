@@ -167,8 +167,8 @@ new = 'if (true)'
 [[break]]
 name = "a leap hurts a player once"
 file = "game/Assets/Lantern/Rules/Leap.cs"
-old = 'return hurt.Add(player);'
-new = 'return true;'
+old = '=> Meets(body) && hurt.Add(player);'
+new = '=> Meets(body);'
 
 [[break]]
 name = "after it has landed it hurts nobody"

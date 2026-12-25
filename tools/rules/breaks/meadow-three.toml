@@ -489,8 +489,8 @@ new = 'ItemKind.OneMoreCoat or ItemKind.SnowRoller'
 [[break]]
 name = "the Fingernails are Ticking"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,'
-new = ' or ItemKind.RoundEyes => Rarity.Ticking,'
+old = ' or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,'
+new = ' or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,'
 
 [[break]]
 name = "the way of a big Mob asks for two rows only"

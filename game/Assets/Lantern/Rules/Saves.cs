@@ -139,9 +139,9 @@ namespace Lantern.Rules
         /// game with either.
         /// 4: meadow soil, and Crumb of the larger World (#73).
         /// 5 is shared by all that came after the last game with players: the first Armour (#76), the things of the meadow Mobs
-        /// (#70), what Great-Uncle Gulp gives (#74), the places of the Long Meadow (#72), Peg (#73), the ground of the side lands (#81)
-        /// what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85) and
-        /// those of the Singing Dunes (#87).
+        /// (#70), what Great-Uncle Gulp gives (#74), the places of the Long Meadow (#72), Peg (#73), the ground of the side lands (#81),
+        /// what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85), the Reel with
+        /// Old Hush's memory lamp (#86), and the things of the Singing Dunes (#87).
         /// </summary>
         public const ushort KnownKinds = 5;
 

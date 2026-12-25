@@ -302,7 +302,7 @@ Do the silly thing, and the animal is there, looking at you. But it does not com
 |---|---|---|---|---|---|
 | 5 | **Doormat** | A shaggy mat with a wet nose and a tail. It says WELCOME, more or less | Walk in and out of the same door 10 times within a minute | Runs to whichever door will open next and lies down in front of it. Your friends always know where you come in. **Pat:** beats dust out of itself | *"May be stepped on. Likes it."* |
 | 6 | **Tea Cosy** | A knitted, round, warm thing with two ears and slits for eyes | Leave a Stove burning with nothing on it for a whole Bright | Sits on the warmest thing in the house. A dish left under it stays fresh, so it never has to be thrown away. **Pat:** sings like a kettle | *"Owns the house. You may stay."* |
-| 7a | **Hatbox** | A round box that hops. The lid goes up and down like two long ears | Put on five different hats or lamp cages within a minute, in front of a mirror | Every day there is another hat in it, to borrow until the Dim. **Pat:** sneezes, and hats fly | *"Contains one hat. Or does it?"* |
+| 7a | **Hatbox** | A round box that hops. The lid goes up and down like two long ears | Put on five different hats or brow plates within a minute, in front of a mirror | Every day there is another hat in it, to borrow until the Dim. **Pat:** sneezes, and hats fly | *"Contains one hat. Or does it?"* |
 
 ### Eight strays
 

@@ -98,7 +98,9 @@ namespace Lantern.Rules
         LamplighterBoots = 85,
         RestPotion = 86,
         SleepyBells = 87,
-        // 88 and 89 are the Item Programmer's.
+        /// <summary>Never in a bag: a character has it or not, SavedCharacter.HasReel.</summary>
+        Reel = 88,
+        // 89 is the Item Programmer's.
         Snow = 90,
         FrozenSoil = 91,
         Ice = 92,
@@ -119,7 +121,9 @@ namespace Lantern.Rules
         Claw = 114,
         HoldYourBreath = 115,
         SummerGem = 116,
-        // 117 to 119 are given out as well.
+        ThumbSkates = 117,
+        Icicle = 118,
+        // 119 is given out as well.
         BucketAndSpade = 120,
         Bandage = 121,
         ShoppingList = 122,
@@ -224,7 +228,7 @@ namespace Lantern.Rules
             new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some),
             new Item(ItemKind.PorchLight, "Porch Light", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.ButtonMice, "Button Mice", ItemGroup.Weapon, 2, Some),
-            new Item(ItemKind.LamplighterCage, "Lamplighter lamp cage", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.LamplighterCage, "Lamplighter brow plate", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.Jelly, "Jelly", ItemGroup.Material, 1, Many),
             new Item(ItemKind.FlowerSeed, "Flower seed", ItemGroup.Material, 1, Many),
@@ -252,8 +256,9 @@ namespace Lantern.Rules
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
             new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
-            // 88 and 89 are not here yet.
-            null, null,
+            new Item(ItemKind.Reel, "Reel", ItemGroup.Other, 2, Some),
+            // 89 is not here yet.
+            null,
             new Item(ItemKind.Snow, "Snow", ItemGroup.Block, 1, Many, BlockKind.Snow),
             new Item(ItemKind.FrozenSoil, "Frozen soil", ItemGroup.Block, 1, Many, BlockKind.FrozenSoil),
             new Item(ItemKind.Ice, "Ice", ItemGroup.Block, 1, Many, BlockKind.Ice),
@@ -275,8 +280,10 @@ namespace Lantern.Rules
             new Item(ItemKind.Claw, "Claw", ItemGroup.Material, 2, Many),
             new Item(ItemKind.HoldYourBreath, "Hold Your Breath", ItemGroup.Other, 2, Some),
             new Item(ItemKind.SummerGem, "Summer gem", ItemGroup.Material, 2, Many),
-            // Not here yet: 117 to 119.
-            null, null, null,
+            new Item(ItemKind.ThumbSkates, "Thumb Skates", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.Icicle, "Icicle", ItemGroup.Weapon, 2, Some),
+            // Not here yet: 119.
+            null,
             new Item(ItemKind.BucketAndSpade, "Bucket and Spade", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Bandage, "Bandage", ItemGroup.Material, 2, Many),
             new Item(ItemKind.ShoppingList, "Shopping List", ItemGroup.Other, 2, Some),
@@ -306,9 +313,9 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
-                or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
+                or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
-                or ItemKind.HoldYourBreath or ItemKind.ThighBone or ItemKind.WoodenHead or ItemKind.CamelSpit => Rarity.Chiming,
+                or ItemKind.HoldYourBreath or ItemKind.Icicle or ItemKind.ThighBone or ItemKind.WoodenHead or ItemKind.CamelSpit => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

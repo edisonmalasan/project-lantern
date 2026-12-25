@@ -79,7 +79,7 @@ namespace Lantern.Rules
         {
             Jelly jelly = all[mob];
             // Its warning shows where the attack will be.
-            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || now < jelly.PushedAt + PushEvery
+            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides || now < jelly.PushedAt + PushEvery
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
                 return null;
             jelly.PushedAt = now;
@@ -118,16 +118,20 @@ namespace Lantern.Rules
         // Nothing moves a large one.
         private static bool CanBeMoved(World world, MobState it)
         {
+            // An Umbrella Bat moves itself, and may be the hook that somebody swings from.
             Mob mob = it.Line;
-            return mob.IsSmall && CanBeStopped(world, it);
+            return mob.IsSmall && mob.Moves != MobMoves.Hangs && CanBeStopped(world, it);
         }
 
-        /// <summary>Nothing holds one in its pipe or in the ground, nor what is no Mob at this moment.</summary>
+        /// <summary>
+        /// Nothing holds one in its pipe or in the ground, nor what is no Mob at this moment, nor an Umbrella Bat but in its
+        /// flight.
+        /// </summary>
         public static bool CanBeStopped(World world, MobState it)
         {
             Mob mob = it.Line;
             return mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing && it.Act != MobAct.Flag
-                && !SiltDiver.IsBuried(world, it);
+                && (mob.Moves != MobMoves.Hangs || it.Act == MobAct.Flies) && !SiltDiver.IsBuried(world, it);
         }
 
         // A whole Block or a shut door beside its middle. A Mob stands in the middle of its Spots, so one that is
