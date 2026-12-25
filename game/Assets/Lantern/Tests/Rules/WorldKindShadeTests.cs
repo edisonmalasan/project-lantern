@@ -356,5 +356,17 @@ namespace Lantern.Tests.Rules
             ShadeSteps(new AttackTurns(), 60);
             Assert.AreEqual((MobAct.Goes, 142f), (Mobs[bird].Act, Mobs[bird].X));
         }
+
+        [Test]
+        public void TheKettleCanButtAStandingKindShadeOnTheLeg()
+        {
+            Pc reed = Owner();
+            CallKettle(reed);
+            int bird = Bird(163);
+            Mobs.Set(bird, Mobs[bird].Doing(MobAct.Warns, now));
+            for (double end = now + 4; now < end && Mobs[bird].Health == 80;)
+                PlayATick();
+            Assert.Less(Mobs[bird].Health, 80);
+        }
     }
 }
