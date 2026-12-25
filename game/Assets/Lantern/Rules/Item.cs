@@ -78,7 +78,8 @@ namespace Lantern.Rules
         MeadowSoil = 67,
         // 68 to 83 are given out, to #70 and #74.
         LamplighterCoat = 84,
-        LamplighterBoots = 85
+        LamplighterBoots = 85,
+        RestPotion = 86
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -183,7 +184,8 @@ namespace Lantern.Rules
             // 68 to 83 are not here yet.
             null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
+            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some)
         };
 
         public readonly ItemKind Kind;

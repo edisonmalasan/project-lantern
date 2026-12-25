@@ -58,7 +58,7 @@ namespace Lantern.Tests.Rules
         public void EverybodyHearsWhoAteAndItHelpsNobodyWhoHasFallen([Values] bool isTheHosts)
         {
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, With()) : Joined(1), friend = Joined(2, 163.5f);
-            host.Hurt(1, 15);
+            host.Hurt(1, 15, HurtFrom.NoArmourHelps);
             Assert.AreEqual(Uncle.AppleHeals, host.GiveHealth(1, Uncle.AppleHeals));
             if (isTheHosts)
                 Assert.AreEqual(95, reed.Guest.Lives[1].Health, "at once");
@@ -69,7 +69,7 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             Assert.AreEqual((100, 100), (friend.Guest.Lives[1].Health, friend.Guest.Lives[2].Health));
             Play(1);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.NoArmourHelps);
             Assert.AreEqual(0, host.GiveHealth(1, 10));
             Play(0.3);
             Assert.AreEqual((LifeState.Ghost, 0), (friend.Guest.Lives[1].State, friend.Guest.Lives[1].Health));
@@ -512,7 +512,7 @@ namespace Lantern.Tests.Rules
             {
                 (life, 5, new byte[] { 0 }), (life, 5, new byte[] { 4 }), (life, 6, new byte[] { 101, 0 }), (life, 8, new byte[] { 0, 0 }),
                 (life, 10, new byte[] { 10 }), (life, 11, BitConverter.GetBytes(double.NaN)), (life, 19, new byte[] { 2 }),
-                (life, 20, new byte[] { 2 }), (life, 21, new byte[] { 2 }), (hurt, 1, new byte[] { 0 }), (hurt, 1, new byte[] { 5 }),
+                (life, 20, new byte[] { 2 }), (life, 21, new byte[] { 2 }), (life, 22, new byte[] { 2 }), (hurt, 1, new byte[] { 0 }), (hurt, 1, new byte[] { 5 }),
                 (hurt, 6, BitConverter.GetBytes(double.NaN)), (hurt, 15, BitConverter.GetBytes(-1))
             })
             {

@@ -97,9 +97,11 @@ namespace Lantern.Rules
         public readonly double? PassesAt;
         /// <summary>Who brings this Ghost back at the moment.</summary>
         public readonly Rescue? Rescue;
+        /// <summary>From when on a healing potion works again. Null if they never drank one, or need not wait.</summary>
+        public readonly double? DrinksAgainAt;
 
         public LifeNow(LifeState state, int health, int most, int light, double since, double? healsAt,
-            double? passesAt = null, Rescue? rescue = null)
+            double? passesAt = null, Rescue? rescue = null, double? drinksAgainAt = null)
         {
             if (state < LifeState.Stands || state > LifeState.Waits)
                 throw new ArgumentOutOfRangeException(nameof(state), state, "Nobody is like that.");
@@ -115,6 +117,7 @@ namespace Lantern.Rules
             HealsAt = healsAt;
             PassesAt = passesAt;
             Rescue = rescue;
+            DrinksAgainAt = drinksAgainAt;
         }
     }
 }

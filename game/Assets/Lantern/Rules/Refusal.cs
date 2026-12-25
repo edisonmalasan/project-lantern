@@ -34,6 +34,10 @@ namespace Lantern.Rules
         /// <summary>The bag is full.</summary>
         NoRoom = 15,
         /// <summary>No thread can be tied to it: loose ground, a Platform, something in the way, or a friend who hangs from them.</summary>
-        HoldsNoThread = 16
+        HoldsNoThread = 16,
+        /// <summary>It is not used up by hand, such as a Block or a weapon.</summary>
+        CannotBeUsedUp = 17,
+        /// <summary>It would do nothing now, such as a potion at full health.</summary>
+        NotNeeded = 18
     }
 }

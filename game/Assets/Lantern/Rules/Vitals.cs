@@ -176,6 +176,11 @@ namespace Lantern.Rules
             return eaten;
         }
 
+        public double? DrinksAgainAt { get; private set; }
+        public bool MustWait(double now) => false;
+        public int Drink(int percent, double now) => 0;
+        public void WaitsNoMore() { }
+
         /// <summary>A spare flame was found: full health is more now, and they have what is new of it.</summary>
         public void Grow(int most)
         {
