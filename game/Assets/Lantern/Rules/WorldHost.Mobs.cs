@@ -182,7 +182,7 @@ namespace Lantern.Rules
         private void MobActs(int mob)
         {
             MobStrikes(mob);
-            if (!CanBeHeld(mob))
+            if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)
                 EndThreadsOn(ThreadEnd.OnMob(mob));
             foreach (Guest guest in Everybody())
                 if (guest.Mobs.ContainsKey(mob))

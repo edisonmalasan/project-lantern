@@ -27,7 +27,7 @@ namespace Lantern.Rules
         SevenCoats = 34,
         StillComing = 35,
         NineBreaths = 36,
-        // 37 is given out.
+        UmbrellaBat = 37,
         SummerBeetle = 38
     }
 
@@ -46,7 +46,9 @@ namespace Lantern.Rules
         /// <summary>In circles over a player (Circling). It waits on something that carries it.</summary>
         Flies,
         /// <summary>Along floor, wall and ceiling.</summary>
-        Climbs
+        Climbs,
+        /// <summary>It hangs from a ceiling, falls, and flies up again: UmbrellaBat.</summary>
+        Hangs
     }
 
     /// <summary>
@@ -88,6 +90,11 @@ namespace Lantern.Rules
         public readonly bool IsOfTheDark;
         /// <summary>A thread can be tied to it, while it is neither in the ground nor in a pipe.</summary>
         public readonly bool HoldsThread;
+
+        /// <summary>It is a hook while it rests, and else no thread takes it: MobState.HoldsThread. No tap pulls it.</summary>
+        public readonly bool IsHook;
+        /// <summary>Its numbers while it Flies, open; null if it always has one shape. MobState.Line is the one to ask.</summary>
+        public readonly Mob Open;
 
         /// <summary>
         /// What it carries over its body, which is not hit but needs room: the Hill Ram's oak.
@@ -219,7 +226,7 @@ namespace Lantern.Rules
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
             CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1, int weakTop = 1, bool leftAlone = false,
-            int secondMany = 1, params (int From, Mob Line)[] later)
+            int secondMany = 1, bool hook = false, Mob open = null, params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
             KeepsTo = keepsTo;
@@ -231,6 +238,8 @@ namespace Lantern.Rules
             WeakTop = weakTop;
             IsLeftAlone = leftAlone;
             SecondMany = secondMany;
+            IsHook = hook;
+            Open = open;
             this.later = later;
             Circle = circle;
             MostAtOnce = mostAtOnce;
@@ -356,6 +365,7 @@ namespace Lantern.Rules
                 special: ItemKind.HoldYourBreath, moves: MobMoves.Digs, heavyHit: 52, mostNearOne: 1, materialFrom: 2,
                 materialTo: 4, weakTop: 2),
             // Any hit ends it, whatever its health: MobState.DamageFrom. What it gives is in its case: WorldHost.CaseOpens.
+            UmbrellaBatLine(),
             new Mob(MobKind.SummerBeetle, "Summer Beetle", stage: 2, health: 20, hits: 2, hit: 0, width: 1, height: 0.8f,
                 speed: 3, warning: 0, rest: 0, restAfterWall: 0, sight: 8, threadSight: 0, coins: 0,
                 material: ItemKind.SummerGem, second: ItemKind.None, special: ItemKind.None, moves: MobMoves.Climbs,
@@ -377,6 +387,17 @@ namespace Lantern.Rules
                 material: ItemKind.Fur, second: ItemKind.Button, special: ItemKind.OneMoreCoat, materialFrom: 2,
                 materialTo: 4);
             return Drift(1.9f, (10, general), (40, Drift(1.4f)));
+        }
+
+        // Shut it hangs, falls and sticks; open it flies.
+        private static Mob UmbrellaBatLine()
+        {
+            var fall = new FallShape(aside: 1.5f, down: 12, speed: 20);
+            Mob Bat(float width, float height, Mob open = null) => new Mob(MobKind.UmbrellaBat, "Umbrella Bat", stage: 2,
+                health: 20, hits: 2, hit: 26, width: width, height: height, speed: 6, warning: 0.6f, rest: 2, restAfterWall: 2,
+                attack: fall, sight: 12, threadSight: 0, coins: 6, material: ItemKind.Ice, second: ItemKind.None,
+                special: ItemKind.Icicle, moves: MobMoves.Hangs, materialFrom: 1, materialTo: 1, hook: true, open: open);
+            return Bat(0.6f, 1.2f, Bat(1.6f, 0.8f));
         }
 
         private static readonly Dictionary<MobKind, Mob> ByKind = All.ToDictionary(mob => mob.Kind);

@@ -46,12 +46,12 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Plunge.MayBegin(world, Shape, high, Player(20.5f, 0.9f)));
         }
 
-        [TestCase(BlockShape.Full)]
-        [TestCase(BlockShape.Platform)]
-        public void NotWhereSomethingWouldCatchIt(BlockShape shape)
+        [TestCase(BlockShape.Full, false)]
+        [TestCase(BlockShape.Platform, true)]
+        public void NotThroughWhatIsSolid(BlockShape shape, bool begins)
         {
             Put(20, 5, shape);
-            Assert.IsFalse(MayBegin(Player(20.5f)));
+            Assert.AreEqual(begins, MayBegin(Player(20.5f)));
             Assert.IsTrue(MayBegin(Player(20.5f, 6)), "They stand on it.");
         }
 

@@ -32,16 +32,15 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// Whether a Mob that hangs here begins its warning because of this player: under it, not too far to one side, along a
-        /// free line, and with nothing between them that would catch it.
+        /// Whether a Mob that hangs here begins its warning because of this player: under it, not too far to one side and along a
+        /// free line. How far down is from its point to their middle. A Platform between them hides nobody, but catches it.
         /// </summary>
         public static bool MayBegin(World world, FallShape shape, Body mob, Body player)
         {
             float point = mob.Y - mob.Height / 2;
             return Math.Abs(player.X - mob.X) <= shape.Aside
                 && player.Y < point && point - player.Y <= shape.Far
-                && MobSight.IsClear(world, mob.X, mob.Y, player.X, player.Y)
-                && LandsAt(world, mob, player.Y) == null;
+                && MobSight.IsClear(world, mob.X, mob.Y, player.X, player.Y);
         }
 
         /// <summary>The row in which its feet come down, if that is over so low; null if it falls further.</summary>
