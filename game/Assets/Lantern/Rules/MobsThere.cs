@@ -137,6 +137,16 @@ namespace Lantern.Rules
         public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,
             FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);
 
+        /// <summary>
+        /// Hurt by so much, whatever hurt it. If it has another attack from there on, what it was at is over: the general
+        /// stands up at once, and the lance is gone.
+        /// </summary>
+        internal MobState Taking(int damage, double now)
+        {
+            MobState left = With(Math.Max(0, Health - damage));
+            return left.Line.Attack == Line.Attack ? left : left.Doing(MobAct.Goes, now);
+        }
+
         internal MobState Holding(bool carries) =>
             new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, FromX, FromY, Lasting);
 

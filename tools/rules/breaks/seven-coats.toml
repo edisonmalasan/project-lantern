@@ -162,15 +162,15 @@ new = ': mob.Room;'
 
 [[break]]
 name = "the general stands up at once"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (left.Line.Attack != it.Line.Attack)'
-new = 'if (false)'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'return left.Line.Attack == Line.Attack ? left : left.Doing(MobAct.Goes, now);'
+new = 'return left;'
 
 [[break]]
 name = "a lower drift goes on"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (left.Line.Attack != it.Line.Attack)'
-new = 'if (left.Line != it.Line)'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'return left.Line.Attack == Line.Attack ? left : left.Doing(MobAct.Goes, now);'
+new = 'return left.Line == Line ? left : left.Doing(MobAct.Goes, now);'
 
 [[break]]
 name = "the general hits less hard"
@@ -183,3 +183,39 @@ name = "a guest lowers it once"
 file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
 old = 'before.With(health).At(x, y, facesRight)'
 new = 'before.At(x, y, facesRight).With(health)'
+
+[[break]]
+name = "burnt down the general stands up too"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'it.Taking(damage, clock)'
+new = 'it.With(Math.Max(0, it.Health - damage))'
+
+[[break]]
+name = "the general can be moved"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+Mob mob = it.Line;
+            return mob.IsSmall'''
+new = '''
+Mob mob = Mob.Of(it.Kind);
+            return mob.IsSmall'''
+
+[[break]]
+name = "the general is as wide as it is at a wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+Mob mob = it.Line;
+            float half'''
+new = '''
+Mob mob = Mob.Of(it.Kind);
+            float half'''
+
+[[break]]
+name = "the general is as wide as it is in a push"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+Mob mob = it.Line;
+            int way'''
+new = '''
+Mob mob = Mob.Of(it.Kind);
+            int way'''
