@@ -6,12 +6,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import break_rules
 
 PASSED = "Passed!  - Failed:     0, Passed:     9\nexit 0"
 FAILED = "  Failed SortingWorks [3 ms]\n  Failed Refused(1,\"a [b]\") [1 ms]\n  Failed Refused(2) [< 1 ms]\nFailed!  - Failed: 3\nexit 1"
+ENDLESS = break_rules.rules.BEGIN + break_rules.STOPPED
 
 
 class Breaks(unittest.TestCase):
@@ -32,9 +34,10 @@ class Breaks(unittest.TestCase):
         path = self.root / "list.toml"
         path.write_text(top + "\n".join(f"[[break]]\nname = \"{n}\"\nfile = \"Rule.cs\"\nold = '''{a}'''\nnew = '''{b}'''"
                                   for n, a, b in changes), encoding="utf-8")
-        left, held = [first, *answers], []
+        left, held, self.limits = [first, *answers], [], []
 
-        def run():
+        def run(limit):
+            self.limits.append(limit)
             held.append(self.rule.read_bytes().decode())
             return left.pop(0)
         said, before = io.StringIO(), self.rule.read_bytes()
@@ -89,8 +92,29 @@ class Breaks(unittest.TestCase):
         self.assertEqual(1, self.run_list(("a", "full", "full"))[0])
 
     def test_a_run_that_crashes_or_never_ends_is_noticed(self):
-        self.assertEqual(0, self.run_list(("a", "full", "x"), answers=(None,))[0])
+        self.assertEqual(0, self.run_list(("a", "full", "x"), answers=(ENDLESS,))[0])
         self.assertEqual(0, self.run_list(("a", "full", "x"), answers=("Test host process crashed : Stack overflow.\nexit 1",))[0])
+
+    def test_what_failed_before_a_run_was_stopped_is_named(self):
+        some = break_rules.rules.BEGIN + "\n  Failed SortingWorks [3 ms]" + break_rules.STOPPED
+        self.assertIn("| a | SortingWorks |", self.run_list(("a", "full", "x"), answers=(some,))[1])
+        said = self.run_list(("a", "full", "x"), answers=(some,), top='does_not_count = ["SortingWorks"]\n')[1]
+        self.assertIn("| a | the tests never end |", said)
+
+    def test_a_run_that_was_stopped_before_its_tests_began_shows_nothing(self):
+        code, said, _ = self.run_list(("a", "full", "x"), answers=("Waiting for: another agent" + break_rules.STOPPED,))
+        self.assertEqual(1, code)
+        self.assertIn("| a | **NO RESULT: Waiting for: another agent", said)
+
+    def test_with_a_change_they_get_three_times_as_long_as_without(self):
+        for took, limit in (10, 480), (400, 1200):
+            with unittest.mock.patch("break_rules.time.monotonic", side_effect=[1000, 1000 + took]):
+                self.run_list(("a", "full", "x"))
+            self.assertEqual([break_rules.UNCHANGED, limit], self.limits)
+
+    def test_tests_that_take_too_long_without_a_change_are_no_ground_to_count_on(self):
+        code, _, held = self.run_list(("a", "full", "x"), first=ENDLESS)
+        self.assertEqual((2, 1), (code, len(held)))
 
     def test_nothing_is_tried_if_the_tests_fail_already(self):
         code, _, held = self.run_list(("a", "full", "x"), first=FAILED)
