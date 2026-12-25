@@ -180,6 +180,8 @@ namespace Lantern.Tests.Rules
             Colours(both.Switched(true).Switched(false), 27, 13);
             Colours(both.Shaped(BlockShape.Platform), 27, 13);
             Colours(default(Block).Painted(27).WallPainted(13), 0, 0);
+            Assert.Throws<ArgumentOutOfRangeException>(() => bare.Painted(28));
+            Assert.Throws<ArgumentOutOfRangeException>(() => bare.WallPainted(28));
             Assert.AreEqual(bare, both.WallPainted(0).Painted(0));
             var world = new World(1, 1);
             var at = new Spot(0, 0);

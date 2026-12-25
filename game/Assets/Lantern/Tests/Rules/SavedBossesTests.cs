@@ -447,6 +447,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TwoSpotsInAnOlderFightUseSixBytesEachForTheBlock()
+        {
+            Dig(saved, 8, 9);
+            Dig(saved, 9, 9);
+            byte[] start = FileOf(saved).SkipLast(4 + 2 + 2 + NoRooms.Length).ToArray();
+            start[5] = 11;
+            byte[] rows = Ground(Uncle.Number, 2, Was(8, 9).Take(10).ToArray(),
+                Was(9, 9, (int)BlockKind.Glass, (int)WallKind.FrozenSoil).Take(10).ToArray());
+            SavedWorld opened = Open(Closed(start.Concat(Two(1)).Concat(rows).Concat(Two(0)).Concat(NoRooms)));
+            HostOf(opened);
+            Assert.AreEqual(new Block(BlockKind.Silt, wall: WallKind.Stone), opened.World[new Spot(8, 9)]);
+            Assert.AreEqual(new Block(BlockKind.Glass, wall: WallKind.FrozenSoil), opened.World[new Spot(9, 9)]);
+        }
+
+        [Test]
         public void ACrashRestoresThePaintOfBothSurfacesUnderTheBoss()
         {
             var at = new Spot(8, 9);
