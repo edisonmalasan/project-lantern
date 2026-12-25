@@ -57,9 +57,13 @@ namespace Lantern.Tests.Rules
             foreach (Area area in new[] { plan.Belfry, StartZone, Pocket })
                 CollectionAssert.Contains(plan.Reserved.Select(one => one.ToString()), area.ToString(), of);
 
-            // What stands in the Long Meadow is MeadowPlacesTests', what stands at the sides is SidePiecesTests', and the
+            // What stands in the Long Meadow is MeadowPlacesTests', what stands at the sides is SidePiecesTests' and SidePlantsTests', and the
             // chambers below row 177 are CityChambersTests'.
-            var atTheSides = new[] { FindKind.ScrapHeap, FindKind.Hook, FindKind.Pot, FindKind.Chest };
+            var atTheSides = new[]
+            {
+                FindKind.ScrapHeap, FindKind.Hook, FindKind.Pot, FindKind.Chest,
+                FindKind.Fir, FindKind.Palm, FindKind.Cactus, FindKind.FrostMint, FindKind.Saltwort
+            };
             foreach (Find find in plan.Finds)
                 if (find.Spot.Y >= 177 && !atTheSides.Contains(find.Kind))
                     Assert.That(find.Spot.X, Is.InRange(208, 591), $"{of}: {find}");

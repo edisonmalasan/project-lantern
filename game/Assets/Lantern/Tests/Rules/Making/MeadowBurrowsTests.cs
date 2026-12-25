@@ -75,8 +75,8 @@ namespace Lantern.Tests.Rules
                         // they meet it is a burrow like any other.
                         if (stair > 181 || floor < stair)
                             stairs.Add(x);
-                        // One walks down them, also where a burrow has taken the ground away.
-                        if (floor < stair)
+                        // One walks down them, also where a burrow has taken the ground away. The last step is one down to its floor.
+                        if (floor < stair - 1)
                             Assert.AreNotEqual(BlockKind.None, world[new Spot(x, stair - 1)].Kind, $"{of}: a hole in the stairs at {x}");
                         meets |= stair <= 181 && floor != stair;
                     }
