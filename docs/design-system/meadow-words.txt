@@ -73,3 +73,104 @@ SECOND ROW. Four parallel uphill slopes / / / / . Precisely 45 degrees upwards t
 THIRD ROW. Four separate horizontal corner pieces. Two pieces bending down around their LEFT corner only, then two bending down around their RIGHT corner only. Let a small cascade spill over each corner, the opposite tip trailing off thinly. Vary the length of the cascades.
 
 Grass only on perfectly uniform #ff00ff. No dirt, flowers, roots, ground, creatures, people, lettering, visible boxes, marks, shadows, glow, pale rim or black. No red, pink, violet or bright orange in the painted grass.
+
+Try 1  meadow-clouds-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint exactly FIVE separate white summer clouds for a 2D side-view game on one landscape 1536 x 1024 opaque cutout sheet. Repaint only the clouds at the very top of image 1, using its colours and drifting shapes. Image 2 guides the hand of the painter, with opaque tapered brush strokes. The flat background of the sheet must be pure solid key magenta #ff00ff like image 2, right up against each cloud. Leave 80 pixels or more of clear magenta between every silhouette and at least 55 all around the sheet. No sky colour between shapes. No grid.
+
+Two broad clouds in the first row, one long cloud alone in the middle row, two smaller different clouds in the bottom row. One high wind-built billow with a little tail to the left, one with a lowered shoulder and a high rounded right side. The long one stretches in a low bank of broken unequal humps. A short plump rising curl and a low wind-combed wisp finish the sheet. Five different clean connected silhouettes, airy and broad, each much wider than tall. All cloud edges are whole, soft with the marks of the brush but crisp against the key, no detached flecks, no wisps fading into magenta.
+
+Light and quiet, a few large soft interlocking planes of warm milk white on top #fffaf0 and very pale sky blue #d7e8f1 below. A breeze sweeps the strokes up to the right. Soft neutral noon light from upper left. No outlines or hard interior lines. No red, pink, violet or bright orange in the paint, no reflected magenta. No scenery, birds, creatures, people, shadows on the backdrop, lettering, frame or UI.
+
+Try 1  meadow-far-hills-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+A cutout sheet of exactly FOUR far distant hills, a different single hill on each of four separate rows. Landscape 1536 x 1024. Repaint only the very farthest, pale misty green hill behind the windmill in the centre of image 1. Borrow the soft hand-painted strokes from both references but work in big, exceedingly quiet shapes, as if seeing the hills through miles of summer air. Use the exact simple low rolling country silhouette in the reference. No mountains.
+
+Each row contains ONE very wide, low, filled, soft grassy dome in side view with a perfectly horizontal flat cut across its bottom. Four whole, distinct shapes, each about 1300 pixels wide by 145 pixels high, never touching. A low rounded summit left of centre with a long tail to the right. A broad high rounded shoulder well to the right. A very shallow rise with a long, nearly level crown. A higher softly rounded hill with a gentle dip in its long descending shoulder. The sky-facing edges must be clean and continuous. No outlines. Fill the inside to the straight base with an even pale hazy mist green #bdd9c9, only faint shifts of cool mint #b8d6c8 and warm greenish light #cde1c9. A few very broad soft strokes following the slope. Soft neutral light from upper left. No strong highlights or deep shadows. Do not fade the bases to white or magenta.
+
+Pure flat magenta #ff00ff key background like image 2. Broad rows of empty pink at least 80 pixels high between the hills, margin of 55 or more all around. No background scenery, overlapping ridges, trees, grass blades, hedges, houses, fields, paths, rocks, snow, clouds, sky or sun. No cast shadows, people, animals, writing, interface, frame or grid. No red, pink, violet or bright orange in any hill.
+
+Try 1  meadow-middle-hills-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint the four middle-distance meadow hills of a side-scrolling game on a single 1536 x 1024 landscape cutout sheet. FOUR horizontal rows with one individual long low hill in each. Study the softly lit, pale yellow-green grassy hill directly UNDER the little windmill in image 1, between the hedge and the pale far hills. Paint that same meadow alone, in four different profiles. Use the opaque hand of the two references but with broad sweeping low-contrast strokes that curve along the rolls of land. Clean quiet silhouettes. No outlines. Soft neutral noon light from upper left.
+
+Each hill is one unbroken grassy slope seen in elevation, about 1340 pixels across by 160 high. A flat straight bottom edge. Let the two ends of each hill come right down to that line to make low tapered points. First row, a broad round summit just right of centre, gently level for a mill to stand on. Second row, steep shoulder on the far left, curving down into a long tail. Third row, low broad near-level hill with the rise on the far right. Last row, a slightly taller curving crest just left of centre with a short shoulder. Paint four different summer fields of soft apple green about #b7d38a with broad curved patches of pale straw-green light #d5df95 over cooler gentle sage-green #aaca8e. Hint at great soft light and shade shapes on the slopes. No rows, lines or stripes in the field, no individual plants or small detail. Colour fills each hill right down to its base.
+
+Each entire hill isolated on flat solid magenta #ff00ff as in image 2. A full 80 pixels of clear magenta between each row and 55 round the outside. No shadows on the key. No other layers, overlapping hills, sky, clouds, trees, windmill, cottages, rocks, fences, paths, grass blades, flowers, figures, creatures, writing, frame or guides. No red, pink, violet or bright orange in the painting.
+
+Try 1  meadow-trees-hedges-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+One landscape cutout sheet for a 2D side view game, 1536 x 1024. Paint exactly EIGHT separate small distant tree and hedgerow shapes in three rows. Use ONLY the pale, indistinct line of green trees in the MIDDLE DISTANCE of image 1, as seen at far left behind the ram and on the slope under the mill. Completely omit the big detailed foreground oak. Use the soft confident opaque brush of both images, with greatly simplified broad shapes seen through warm summer haze.
+
+TOP ROW, four individual broadleaf trees, evenly distributed, each about 265 pixels wide. One short with a spreading lopsided canopy, one upright egg-shaped, one with two joined crowns and a forked trunk, one small and round leaning left. Low pale green trunks meet the base, unbroken silhouettes.
+MIDDLE ROW, two separate long low continuous runs of country hedge about 585 pixels wide each. One with a taller end and low spreading end, one dipping in the middle with bushy rounded shoulders at either side.
+BOTTOM ROW, two more separate hedges. In one a single small tree rises at the left out of a very low hedge, in the other a close pair of distant trees interrupts a short bushy hedge to the right. Upper edges softly scalloped in big irregular round groups of leaves. Each hedge fills to a level cut underneath so it can tuck behind a hill.
+
+Everything is soft and pale, with a little more colour than the distant hills. Tight range of greyed sage greens, roughly #91b78a, lit side #b5ce88, shaded side #80ab8a, trunks subdued grey green. Large broad dabs, almost silhouettes. No dark outlines, no dark accents or black anywhere. No individual leaves, flecks or tangles of twigs. Soft neutral noon light from upper left. No detail that draws the eye.
+
+Perfectly flat pure key magenta #ff00ff all around every object like the backdrop in image 2. Generous 90 pixel magenta gaps between silhouettes in every direction, outer margin 60 pixels. No contact shadows or glow. No land, hills, sky, grass, flowers, foreground, people, animals, lettering, grids or frames. No red, pink, violet or bright orange in the artwork.
+
+Try 1  meadow-mill-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint a game art cutout sheet with exactly TWO separate objects on pure flat magenta #ff00ff. Landscape 1536 x 1024. Take ONLY the tiny white meadow windmill on the centre hill in image 1 and separate it into its fixed building on the left and its complete, detached rotating cross of four sails on the right. Preserve that little mill's character, pale sunlit colours and scale of detail. This is a distant landmark drawn large to be cut out, painted with the hand of the attached pictures. Leave very generous uniform magenta all around, at least 120 pixels between the two objects. Complete, uncut silhouettes.
+
+LEFT, one simple tapered white plaster mill tower viewed nearly from the front. About 400 pixels wide and 660 tall from flat foot to roof tip. A little of its shaded right side shows. Sloping pale blue-grey cap roof like the master, a small round spindle socket high on the front just under the roof peak, two small windows one above the other with a single little doorway at the foot. Silhouette narrows towards roof. No sails, wings, sticks or arms attached. No grass, hill or base.
+
+RIGHT, at the same scale, a single isolated X shaped rotor of four identical warm white canvas windmill sails joined to one round hub. Its shaft faces directly towards the viewer. Perfectly square-on, balanced like a wheel, fourfold rotational symmetry, arms at 45, 135, 225 and 315 degrees. Each blade extends about 395 pixels from centre, equally spaced. A thin muted blue-grey wooden spar along the same clockwise edge of each canvas panel. Simple broad flat ivory sailcloth at the outer end, tapering towards the hub. A small circular hub at the exact intersection. Only this one rotor on the right. No tower behind it. No cast shadow.
+
+Soft neutral light from the upper left, large quiet brush strokes, subdued warm ivory #fff9e6 and pale chalk, cool hazy blue-green shadows #c1d8d7, muted blue-grey #89a6a9 in roof and openings. Keep it airy, low contrast and legible at thumbnail size, no dark outlines, no black, no tiny details, no bricks or lattice. No scenery, ground, people, creatures, frames, lettering or UI. No red, pink, violet or bright orange in the art, no glow, no magenta reflection.
+
+Try 1  meadow-oak-wood-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint a modular sprite sheet of the old oak's bare wood for a 2D side-view game. Landscape 1536 x 1024. Closely match the twisting carved tree on the RIGHT LEDGE in image 1. Its thick strands of bark flow around one another like a braid, never straight boards. Echo the hand-painted tapered strokes and uneven dark blue-black silhouette outline of the small tree growing on image 2. Give the oak weight, rich grain and a strong curve to each piece. Deep umber bark #6d4f37, muted honey tan on raised ridges #bc9864, deep cool brown creases. Soft neutral noon light from upper left. Clear, crisp and solid. No red, pink, violet or bright orange on the wood.
+
+Exactly SEVEN different disconnected bare wooden parts arranged for cutting. The joining ends of trunk pieces must be alike in width, approximately 160 pixels, seen perfectly from the side. At a join the bark runs right to a flat horizontal cut. NO visible top ring or saw cut on the inserts. This is one tree broken down into pieces for different heights. No assembled tree.
+
+TOP ROW, four separate upright pieces with ample air between. At left a flared stump of living oak, spreading into four gnarled tapering roots at ground level, ending in a straight neck on top. Second a short chunky trunk extension with a slight S bend and flowing grain, flat at both ends. Third a second trunk extension bending the other way, with a knot, flat at both ends. Fourth a wide Y-shaped crotch for the crown, with a straight base, two upturned forks, short and thick.
+MIDDLE ROW, two separate medium length boughs. One bends upward and left, one rises to the right. Each branches again into two or three thinnish pointed ends to carry leaves later. Heavy at the attachment, interwoven and tapering.
+BOTTOM ROW, one magnificent very long bare limb alone, running nearly the whole width of the page from a thick base at the RIGHT to a narrow fork in mid-air at the LEFT. Just like the long horizontal oak limb in image 1. A strong sinuous rise and dip, a long uninterrupted middle span with clear air below it for a hook, a couple of small sharp twigs at the very tip. Do not draw the hook.
+
+Flat uniform pure magenta #ff00ff background. Broad gutters of at least 85 pixels of empty magenta between all pieces, at least 55 around the sheet. Each tip entirely inside. Wood alone, absolutely no leaves, acorns, moss, grass, soil, rocks, nest, animals, people, lettering, grid, frame, shadow on the backdrop or glow.
+
+Try 2  meadow-oak-wood-2.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-oak-wood-1.png
+
+Image 3 is the layout and shape master. Make a COLOUR CORRECTION of the SEVEN pieces of oak wood in image 3. Preserve the exact same seven silhouettes, twist of the grain, scale, spacing, height, orientation and opaque flat #ff00ff cutout background. Crop nothing. Keep the existing empty gaps at least 50 pixels between pieces, a little extra space between rows if needed. Landscape 1536 x 1024. The first two references are the game's meadow and creature, for the hand of the brush and the light from upper left. Do not put their scenery or characters into this sheet.
+
+The previous bark is too orange and hot. This is a weathered English oak with much quieter, more neutral taupe-brown wood. Very strongly reduce saturation on ALL of the wood, especially ALL upper lit edges, ridges and highlights. Use cool smoked walnut #67594b, mushroom brown #837463, light greyish biscuit #b4a58a for the raised twists, shadow #443c35 and a dark blue-black silhouette line #101720, without violet. Soft neutral noon light from the upper left. Keep the range of values, flowing carved ridges and crisp dark edges, but almost no chroma. No golden glints, amber, orange, red, pink or violet anywhere on the actual wood. Leave the background pure solid key magenta #ff00ff as bright and saturated as before.
+
+The seven on the sheet must remain the rooted stump, two separate curving trunk inserts with straight horizontal joins, a Y fork, two separate medium boughs, and one very long bare leftward bough alone along the bottom. Nothing added. No leaves, ground, people, hook, lettering, grid, drop shadows or frame.
+
+Try 1  meadow-oak-leaves-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint only the summer foliage of the big old oak at the far RIGHT of image 1, as SIX SEPARATE overlapping-canopy parts for a side-view 2D game. Landscape 1536 x 1024 cutout sheet. Two columns and three rows. A very generous 100 pixels or more of pure saturated magenta #ff00ff key between each of the six separate silhouettes. All around the outside at least 60 pixels of key. Every piece complete, nothing overlapping on the sheet. No scenery. No other marks.
+
+Look closely at the identifiable clumps of leaves that crown the branches of the big oak in image 1. Repaint those, one connected mass in each space. The same painter's layered, tapered curved strokes as image 2. Each soft-edged rounded handful of growth sweeps out from inside the clump like an open fan. Large interlocking lobes of oak leaves above and the suggestion of individual drooping leaves along the shadowed lower edge. Soft neutral midday light from the upper left, lush light yellow-green #b9d54e on high points graduating to fresh leaf green #78ae48 then deep summer green #345f3b underneath. Fine uneven dark forest-green silhouette line with touches of blue-black underneath, no white rim. Rich and distinct, clear at small scale, no miniature speckles.
+
+Vary shape, rhythm and light deliberately to piece together one low, broad irregular crown. Top row, a high lit crown with its tallest lobe to the left, then a very wide low arch of leaves with a little tail to the right. Middle row, a clump sloping down to a hanging group at far left, then a forked clump with two uneven summits and a dip. Bottom row, a small deep green half-shaded tuft with a few longer hanging lobes, then a wide shadowy underside clump with one pale green shoulder. Keep all six wider than tall. The last pair live beneath the others in the shade. Avoid identical repeating domes.
+
+Leaves alone, no brown, no visible branches, twigs, trunks, acorns, flowers, grass, floor, roots, people, animals, words, grids or frame. No cast shadows on key, no glow. No red, pink, violet or bright orange in the leaves.
