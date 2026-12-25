@@ -180,4 +180,10 @@ Try 1, 1536 × 1024. Four meadow slopes with broad patches of summer light. Set 
 
 ### 13. [Trees and hedges from afar](meadow-trees-hedges.png)
 
-Try 1, 1536 × 1024. Four trees, two runs of hedge and two hedges broken by trees. Tuck their bases behind the rise. Both groups in the last row have trees at the left, so mirror one when they are neighbours. Mean lightness is 73.5 on solid pixels. The narrowest gap is 54 pixels. The nearest danger is Snare at 12.72. No pixel is within 8.
+Try 1, 1536 × 1024. Four trees, two runs of hedge and two hedges broken by trees. Tuck their bases behind the rise. Mean lightness is 73.5 on solid pixels. The narrowest gap is 54 pixels. The nearest danger is Snare at 12.72. No pixel is within 8.
+
+**Art Director PASS.** Keep both bottom groups facing as painted. The left halves of their crowns are 3.2 to 4.5 lightness points brighter. Mirroring reverses the sunlight. Separate the groups with a plain hedge, or put a single tree at the right end of one.
+
+### 14. [The mill](meadow-mill.png)
+
+Try 1, 1536 × 1024. Two pieces. On the original sheet, place the hub at (1076, 498) over the socket at (366, 353). Coordinates start at the upper left. The four tips reach 390 to 394 pixels from the hub. Even pointing down, the longest clears the ground by over 60 pixels if the hill covers the rounded foot up to y = 810. Keep both pieces at the same scale. The narrowest gap is 186 pixels. The nearest danger is Toll at 9.02. No pixel is within 8.

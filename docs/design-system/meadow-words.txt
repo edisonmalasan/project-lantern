@@ -121,3 +121,16 @@ BOTTOM ROW, two more separate hedges. In one a single small tree rises at the le
 Everything is soft and pale, with a little more colour than the distant hills. Tight range of greyed sage greens, roughly #91b78a, lit side #b5ce88, shaded side #80ab8a, trunks subdued grey green. Large broad dabs, almost silhouettes. No dark outlines, no dark accents or black anywhere. No individual leaves, flecks or tangles of twigs. Soft neutral noon light from upper left. No detail that draws the eye.
 
 Perfectly flat pure key magenta #ff00ff all around every object like the backdrop in image 2. Generous 90 pixel magenta gaps between silhouettes in every direction, outer margin 60 pixels. No contact shadows or glow. No land, hills, sky, grass, flowers, foreground, people, animals, lettering, grids or frames. No red, pink, violet or bright orange in the artwork.
+
+Try 1  meadow-mill-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint a game art cutout sheet with exactly TWO separate objects on pure flat magenta #ff00ff. Landscape 1536 x 1024. Take ONLY the tiny white meadow windmill on the centre hill in image 1 and separate it into its fixed building on the left and its complete, detached rotating cross of four sails on the right. Preserve that little mill's character, pale sunlit colours and scale of detail. This is a distant landmark drawn large to be cut out, painted with the hand of the attached pictures. Leave very generous uniform magenta all around, at least 120 pixels between the two objects. Complete, uncut silhouettes.
+
+LEFT, one simple tapered white plaster mill tower viewed nearly from the front. About 400 pixels wide and 660 tall from flat foot to roof tip. A little of its shaded right side shows. Sloping pale blue-grey cap roof like the master, a small round spindle socket high on the front just under the roof peak, two small windows one above the other with a single little doorway at the foot. Silhouette narrows towards roof. No sails, wings, sticks or arms attached. No grass, hill or base.
+
+RIGHT, at the same scale, a single isolated X shaped rotor of four identical warm white canvas windmill sails joined to one round hub. Its shaft faces directly towards the viewer. Perfectly square-on, balanced like a wheel, fourfold rotational symmetry, arms at 45, 135, 225 and 315 degrees. Each blade extends about 395 pixels from centre, equally spaced. A thin muted blue-grey wooden spar along the same clockwise edge of each canvas panel. Simple broad flat ivory sailcloth at the outer end, tapering towards the hub. A small circular hub at the exact intersection. Only this one rotor on the right. No tower behind it. No cast shadow.
+
+Soft neutral light from the upper left, large quiet brush strokes, subdued warm ivory #fff9e6 and pale chalk, cool hazy blue-green shadows #c1d8d7, muted blue-grey #89a6a9 in roof and openings. Keep it airy, low contrast and legible at thumbnail size, no dark outlines, no black, no tiny details, no bricks or lattice. No scenery, ground, people, creatures, frames, lettering or UI. No red, pink, violet or bright orange in the art, no glow, no magenta reflection.
