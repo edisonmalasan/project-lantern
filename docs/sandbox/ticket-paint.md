@@ -113,7 +113,7 @@ In this order, all in one step:
 
 1. Fallen, or too fast: `TooFast`. All else that stops `Place` for a player stops this too.
 2. No scraper in the bag for colour 0, no brush or roller for any other: `NotInTheBag`. **The message does not say which tool,** the Host looks. The paint itself is looked at in point 6.
-3. One of the Spots lies in a Chunk that was not sent to this Guest (`HasSent`): `Changed` for the whole stroke. An honest PC asks that only when the World was just shown anew.
+3. One of the Spots lies in a Chunk that was not sent to this Guest (`HasSent`): `Changed` for the whole stroke. An honest PC asks that only when the World was just shown anew. **Only for Guests:** for the Host's own player `Guest.Has` is always false, and nothing was ever sent.
 4. Too far from where the Host sees them (`BlockHost.Behind`): `TooFar`.
 5. Each Spot by itself, from below and from the left: in reach, takes paint on that side, has another colour. What fails is left out; nothing else fails with it. **If nothing is left because every Spot is kept or lent: `Protected`.** A Guest's PC may not know of such a place, and has its line from this answer.
 6. For each that is left, one from the pot. **When the paint is used up, the rest is left out.** Is there none at all, `NotInTheBag`.
@@ -128,7 +128,7 @@ In this order, all in one step:
 | Only favourites, rest 4, a stroke of 9 | 4 are painted, then the rest is 0 |
 | Scraping | Needs no paint and gives none |
 
-- An unknown colour, a side that is neither, a window without a bit or larger than 11, bits set beyond its end, a bit for a Spot outside the World: the message is refused as damaged, as every other.
+- An unknown colour, a side that is neither, a window without a bit or larger than 11, bits set beyond its end, a bit for a Spot outside the World: the message is refused as damaged, as every other. That is looked at while it is read (`ReadWish`), before its number counts.
 - A colour that nobody sells yet is only a pot that nobody has: `NotInTheBag`.
 
 ## 5. The pot and the tools
@@ -276,7 +276,7 @@ Write the failing example first.
 |---|---|---|
 | **2K-1 · Two bytes** | #89 merged | The whole table of [section 2](#2-what-becomes-of-it). Paint 27 is read, 28 and any coating are not. A Chunk of version 1 opens bare, one of 2 comes back equal, one of 3 is refused. File of the version before: World and character open. Save it untouched, whole and only what changed: every Chunk is version 2. The 27 rests come back from the character's file, from a visitor in the World and from the Host's message. Files, ground and messages have their whole new shape. A fight broken off by a crash over a painted floor: the floor comes back painted. No number in `MadeWorldTests` changes. A real World without paint grows by less than 40 bytes a Chunk |
 | **2K-2 · The rules** | 1 | What takes paint, by a table over every `BlockKind`, `WallKind` and shape. Distance 5.0 yes, 5.01 no. Roller on a floor's edge: 6 walls, no floor. One pot and 31 Spots: 30, the lowest row first. 30 of the same colour: nothing taken. Scraper with no pot. A favourite stays shut |
-| **2K-3 · Host and Guests** | 2 | The tables of sections 6 and 9. A stroke of 81 Spots is one request and one `Painted`. No loose ground and no room looks again after a stroke. A forged window, colour or side is refused. 16 presses in a second after the saved ones: `TooFast` in the stroke's own answer, and the Guest's picture is right again. A Spot in a Chunk that was not sent: `Changed`, without one byte of what is there. Join, leave and come back with 17 left in a pot |
+| **2K-3 · Host and Guests** | 2 | The tables of sections 6 and 9. A stroke of 81 Spots is one request and one `Painted`. No loose ground and no room looks again after a stroke. A forged window, colour or side is refused. 16 presses in a second after the saved ones: `TooFast` in the stroke's own answer, and the Guest's picture is right again. A stroke across two Chunks, one of them not sent: `Changed`, nothing is painted on either side, and not one byte of what is there. The same stroke by the Host's own player: painted. Join, leave and come back with 17 left in a pot |
 | **2K-4 · Pot and tools** | 2; [2J](ticket-peg.md#slices) 3, and 5 for the reward for the door | First pot from the shop, from the door, from the ground: three tools, once. Full bag: tools owed, later in the bag. Brush thrown away, next pot: a brush, no second roller. Brush, roller and scraper each say `for.paint_pot` as where they come from. Crumb takes no tool. With 2J slice 6 together |
 
 **Plant** (for `tools/rules/breaks`), at least these:
