@@ -122,7 +122,9 @@ namespace Lantern.Rules
         // 117 to 119 are given out as well.
         BucketAndSpade = 120,
         Bandage = 121,
-        ShoppingList = 122
+        ShoppingList = 122,
+        Bone = 127,
+        ThighBone = 128
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -271,7 +273,11 @@ namespace Lantern.Rules
             null, null, null,
             new Item(ItemKind.BucketAndSpade, "Bucket and Spade", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Bandage, "Bandage", ItemGroup.Material, 2, Many),
-            new Item(ItemKind.ShoppingList, "Shopping List", ItemGroup.Other, 2, Some)
+            new Item(ItemKind.ShoppingList, "Shopping List", ItemGroup.Other, 2, Some),
+            // 123 to 126 are the back walls.
+            null, null, null, null,
+            new Item(ItemKind.Bone, "Bone", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.ThighBone, "Thigh Bone", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -289,7 +295,7 @@ namespace Lantern.Rules
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
                 or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
-                or ItemKind.HoldYourBreath => Rarity.Chiming,
+                or ItemKind.HoldYourBreath or ItemKind.ThighBone => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

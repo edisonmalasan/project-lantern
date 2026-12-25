@@ -375,5 +375,5 @@ new = '(int)MobAct.Flag)'
 [[break]]
 name = "no chest of the Dunes has its Bucket and Spade"
 file = "game/Assets/Lantern/Rules/Finds.cs"
-old = 'new[] { ItemKind.BucketAndSpade, ItemKind.ShoppingList }'
-new = 'new[] { ItemKind.ShoppingList }'
+old = 'new[] { ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThighBone }'
+new = 'new[] { ItemKind.ShoppingList, ItemKind.ThighBone }'

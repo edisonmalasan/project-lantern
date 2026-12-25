@@ -25,6 +25,9 @@ namespace Lantern.Rules
                 lines.Add(new LootLine(mob.Material, mob.MaterialFrom, mob.MaterialTo, Odds.Always));
             if (mob.Second != ItemKind.None)
                 lines.Add(new LootLine(mob.Second, mob.SecondCount, mob.SecondCount, Odds.SecondThing));
+            // The pack rolls its special only at the third defeat.
+            if (kind == MobKind.NobodysTracks)
+                return lines;
             // For whoever caught it: surely, and nobody's bad luck counts.
             if (kind == MobKind.LuckyGulp)
                 lines.Add(new LootLine(mob.Special, 1, 1, Odds.Always));

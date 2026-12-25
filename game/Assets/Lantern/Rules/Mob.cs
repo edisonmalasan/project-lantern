@@ -29,6 +29,7 @@ namespace Lantern.Rules
         // 37 is given out.
         SummerBeetle = 38,
         SandGulp = 39,
+        NobodysTracks = 41,
         LooseEnd = 43
     }
 
@@ -361,6 +362,10 @@ namespace Lantern.Rules
                 sight: 10, threadSight: 0, coins: 6, material: ItemKind.Jelly, second: ItemKind.Sand, secondCount: 3,
                 special: ItemKind.BucketAndSpade, moves: MobMoves.Hops,
                 hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f)),
+            new Mob(MobKind.NobodysTracks, "Nobody's Tracks", stage: 2, health: 20, hits: 2, hit: 26, width: 1.2f, height: 1,
+                speed: 7, warning: 0.6f, rest: 1, restAfterWall: 1, sight: 16, threadSight: 0, coins: 6,
+                material: ItemKind.Bone, materialFrom: 1, materialTo: 1, second: ItemKind.None, special: ItemKind.ThighBone,
+                attack: new LeapShape(far: 5, high: 2, takes: 5f / 12)),
             LooseEndLine()
         };
 
