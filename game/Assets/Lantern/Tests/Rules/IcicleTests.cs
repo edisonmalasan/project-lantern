@@ -174,8 +174,8 @@ namespace Lantern.Tests.Rules
             marks.Breaks(1, ItemKind.Icicle, 10, 2);
             Assert.AreEqual("1221", Strengths(9.99, 10, 11.99, 12));
             Assert.AreEqual((1, false), (Icicle.StrengthAt(marks, 2, 11), marks.IsGrowing(1, ItemKind.Doorknocker, 11)));
-            marks.Breaks(1, ItemKind.Icicle, 11, 1);
-            Assert.AreEqual("1221", Strengths(9.99, 10.5, 11.99, 12), "on snow, the second");
+            marks.Breaks(1, ItemKind.Icicle, 10.5, 1);
+            Assert.AreEqual("1221", Strengths(9.99, 10.2, 11.49, 11.5), "on snow, the second is over before the first would be");
             marks.Breaks(1, ItemKind.Icicle, 11, 2);
             Assert.AreEqual("1221", Strengths(9.99, 10.5, 12.99, 13), "on stone");
             marks.Breaks(1, ItemKind.Icicle, 14, 2);
