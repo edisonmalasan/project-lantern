@@ -38,7 +38,7 @@ namespace Lantern.Tests.Rules
                 AssertTheSameMobs(pc);
         }
 
-        // A big flame takes 40, and then the fire 1 each second.
+        // A big flame takes 40, and then the fire 1 after 1 s, one after 1.5 s and one after 2 s.
         [TestCase(MobAct.Strikes)]
         [TestCase(MobAct.Rests)]
         public void FireThatTakesTheLastCoatEndsWhatItWasAtToo(MobAct act)
@@ -51,7 +51,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(12, Mobs[coats].Health);
             Mobs.Set(coats, Mobs[coats].Doing(act, now, 150, Ground));
             HurtBy by = HurtBy.Mob(coats, Mobs[coats]);
-            Fight(2.2);
+            Fight(1.4);
 
             Assert.AreEqual((10, MobAct.Goes), (Mobs[coats].Health, Mobs[coats].Act));
             Assert.AreEqual(Ground + 0.35f, Mobs[coats].Y, 0.001f);
