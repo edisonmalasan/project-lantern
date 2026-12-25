@@ -1,0 +1,293 @@
+[[break]]
+name = "paint costs nine even with only six walls"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (!player.Reaches(spot) || !Takes(block, side))\n                    continue;"
+new = "if (!player.Reaches(spot) || !Takes(block, side))\n                {\n                    if (colour != 0) who.PaintPots.Spend(who.Bag, colour);\n                    continue;\n                }"
+
+[[break]]
+name = "painting the same colour costs again"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (was == colour)"
+new = "if (was == colour && colour == 0)"
+
+[[break]]
+name = "a wall behind a full Block takes paint"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "block.Shape != BlockShape.Full"
+new = "block.Shape == BlockShape.Full"
+
+[[break]]
+name = "a new pot opens with one drop left"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "if (this[colour] > 0)"
+new = "if (this[colour] > 1)"
+
+[[break]]
+name = "scraping gives a drop back"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "changed.Add(spot);"
+new = "if (colour == 0) who.PaintPots[was]++;\n                changed.Add(spot);"
+
+[[break]]
+name = "a switched off Block hides its wall"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "block.IsOff || "
+new = ""
+
+[[break]]
+name = "a glass Block hides its wall"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = " || BlockType.Of(block.Kind).LetsLightThrough"
+new = " || block.Kind == BlockKind.None"
+
+[[break]]
+name = "a sick Block takes paint"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = " && block.Sickness == Sickness.None"
+new = ""
+
+[[break]]
+name = "bare air can be painted"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "Ground.Air, null, letsLightThrough: true) { TakesPaint = false }"
+new = "Ground.Air, null, letsLightThrough: true)"
+
+[[break]]
+name = "the frame can be painted"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "Head = PondHead.Heavy, TakesPaint = false"
+new = "Head = PondHead.Heavy"
+
+[[break]]
+name = "clear ice takes front paint"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'j', Ground.Shell, null, letsLightThrough: true) { TakesPaint = false }"
+new = "'j', Ground.Shell, null, letsLightThrough: true)"
+
+[[break]]
+name = "a missing wall can be painted"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "block.Wall != WallKind.None"
+new = "true"
+
+[[break]]
+name = "the roller only paints its centre"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "ItemKind.PaintRoller => 1"
+new = "ItemKind.PaintRoller => 0"
+
+[[break]]
+name = "a scraper takes nine"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "ItemKind.Brush or ItemKind.Scraper => 0"
+new = "ItemKind.Brush => 0, ItemKind.Scraper => 1"
+
+[[break]]
+name = "a brush paints nine"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "ItemKind.Brush or ItemKind.Scraper => 0"
+new = "ItemKind.Brush => 1, ItemKind.Scraper => 0"
+
+[[break]]
+name = "a stroke starts on the wall behind glass"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "first.Kind == BlockKind.None"
+new = "BlockType.Of(first.Kind).LetsLightThrough"
+
+[[break]]
+name = "a distant Spot gets paint"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "!player.Reaches(spot) || "
+new = ""
+
+[[break]]
+name = "no check on a kept place"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "isKept?.Invoke(spot) == true || "
+new = ""
+
+[[break]]
+name = "a lent place gets paint"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = " || isLent?.Invoke(spot) == true"
+new = ""
+
+[[break]]
+name = "the empty plot can be painted"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = " || objects.IsWallProtected(spot)"
+new = ""
+
+[[break]]
+name = "a chest stops a brush"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "objects.IsWallProtected(spot)"
+new = "objects.IsWallProtected(spot) || objects.IsProtected(spot)"
+
+[[break]]
+name = "the edge can be painted"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "!WallPlacing.IsInside(world, spot) || "
+new = ""
+
+[[break]]
+name = "a patch entirely protected says yes"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "allProtected ? Refusal.Protected : Refusal.None"
+new = "Refusal.None"
+
+[[break]]
+name = "the top row goes first"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "spots.OrderBy(at => at.Y)"
+new = "spots.OrderByDescending(at => at.Y)"
+
+[[break]]
+name = "each row starts on the right"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "ThenBy(at => at.X)"
+new = "ThenByDescending(at => at.X)"
+
+[[break]]
+name = "one Spot too far spoils the stroke"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (!player.Reaches(spot) || !Takes(block, side))"
+new = "if (!player.Reaches(spot)) break;\n                if (!Takes(block, side))"
+
+[[break]]
+name = "colour 28 gets as far as the bag"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (colour > Block.LastColour)"
+new = "if (colour > 28)"
+
+[[break]]
+name = "an unknown side counts as back"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (side > PaintSide.Wall)"
+new = "if ((int)side > 2)"
+
+[[break]]
+name = "a brush is enough to scrape"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "bag.CountOf(ItemKind.Scraper) > 0"
+new = "bag.CountOf(ItemKind.Scraper) > 0 || bag.CountOf(ItemKind.Brush) > 0"
+
+[[break]]
+name = "a roller needs a brush"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = " || bag.CountOf(ItemKind.PaintRoller) > 0"
+new = ""
+
+[[break]]
+name = "a brush needs a roller"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "bag.CountOf(ItemKind.Brush) > 0 || "
+new = ""
+
+[[break]]
+name = "the scraper is not needed"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "bag.CountOf(ItemKind.Scraper) > 0"
+new = "true"
+
+[[break]]
+name = "overlapping strokes spend twice"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (was == colour)"
+new = "if (was == colour && changed.Count == 0)"
+
+[[break]]
+name = "no paint is a successful empty stroke"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "changed.Count == 0 ? Refusal.NotInTheBag : Refusal.None"
+new = "Refusal.None"
+
+[[break]]
+name = "a half painted stroke says no"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "changed.Count == 0 ? Refusal.NotInTheBag : Refusal.None"
+new = "Refusal.NotInTheBag"
+
+[[break]]
+name = "the wrong side is painted"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "side == PaintSide.Block ? block.Painted(colour) : block.WallPainted(colour)"
+new = "side == PaintSide.Wall ? block.Painted(colour) : block.WallPainted(colour)"
+
+[[break]]
+name = "scraping costs paint"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "colour != 0 && !who.PaintPots.Spend"
+new = "!who.PaintPots.Spend"
+
+[[break]]
+name = "a non-pot of the right colour pays"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "pile.Kind == ItemKind.PaintPot"
+new = "!pile.IsNothing"
+
+[[break]]
+name = "a pot of any colour pays"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "pile.Thing.Colour == colour && "
+new = ""
+
+[[break]]
+name = "the first place in the bag is skipped"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "int place = 1; place < Bag.Places; place++"
+new = "int place = 2; place < Bag.Places; place++"
+
+[[break]]
+name = "the last place in the bag is skipped"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "place < Bag.Places; place++"
+new = "place < Bag.Places - 1; place++"
+
+[[break]]
+name = "the whole pile is opened at once"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "bag.Take(place, pile.Thing, 1)"
+new = "bag.Take(place, pile.Thing, pile.Count)"
+
+[[break]]
+name = "a favourite pot is opened"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "!bag.Take(place, pile.Thing, 1).IsNothing"
+new = "bag.Use(place, pile.Thing)"
+
+[[break]]
+name = "the open pot lasts for ever"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "this[colour]--;"
+new = "this[colour] -= 0;"
+
+[[break]]
+name = "a new pot pays for only 29 Spots"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "this[colour] = Full - 1;"
+new = "this[colour] = Full - 2;"
+
+[[break]]
+name = "a pile of pots is as large as a pile of earth"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "\"Pot of paint\", ItemGroup.Other, 2, Some"
+new = "\"Pot of paint\", ItemGroup.Other, 2, Many"
+
+[[break]]
+name = "Paintbrush stacks up to 99"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "\"Paintbrush\", ItemGroup.Other, 2, 1"
+new = "\"Paintbrush\", ItemGroup.Other, 2, Some"
+
+[[break]]
+name = "Paint roller stacks up to 99"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "\"Paint roller\", ItemGroup.Other, 2, 1"
+new = "\"Paint roller\", ItemGroup.Other, 2, Some"
+
+[[break]]
+name = "Scraper stacks up to 99"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "\"Scraper\", ItemGroup.Other, 2, 1"
+new = "\"Scraper\", ItemGroup.Other, 2, Some"

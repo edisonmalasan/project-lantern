@@ -86,17 +86,17 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ABrushReachesFiveButNotFiveAndAHundredth()
         {
-            bag.Put(1, new Stack(ItemKind.Brush, 1));
-            bag.Put(2, Pots(27));
+            bag.Put(1, Pots(27));
+            bag.Put(2, new Stack(ItemKind.Brush, 1));
             var far = new Spot(15, 10);
             world[far] = Stone;
             var one = new[] { far };
             Assert.IsEmpty(painting.Apply(who, new Body(10.49f, 10.5f, 1, 2), one, PaintSide.Block, 27).Changed);
             Assert.AreEqual(Stone, world[far]);
-            Assert.AreEqual(Pots(27), bag[2]);
+            Assert.AreEqual(Pots(27), bag[1]);
             CollectionAssert.AreEqual(one, painting.Apply(who, Here, one, PaintSide.Block, 27).Changed);
             Assert.AreEqual(Stone.Painted(27), world[far]);
-            Assert.IsTrue(bag[2].IsNothing);
+            Assert.IsTrue(bag[1].IsNothing);
             Assert.AreEqual(29, who.PaintPots[27]);
         }
 
