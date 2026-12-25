@@ -14,8 +14,14 @@ namespace Lantern.Rules
         /// <summary>Ask the World's Saver for a save. Never save a thread or a half-finished step.</summary>
         public event System.Action ResidentChanged;
 
-        private static byte[] AboutResident(ResidentState it) =>
-            Messages.Write(MessageKind.Resident, writer => it.Write(writer, step: true));
+        // Only the change that wakes them names a rescuer. A join carries the state alone.
+        private static byte[] AboutResident(ResidentState it, int? rescuer = null) =>
+            Messages.Write(MessageKind.Resident, writer =>
+            {
+                it.Write(writer, step: true);
+                if (rescuer.HasValue)
+                    writer.Write(rescuer.Value);
+            });
 
         private void TellResidents(Guest guest)
         {
@@ -47,6 +53,12 @@ namespace Lantern.Rules
             return WakeThread.Aim(world, from, feet).HasValue ? Refusal.None : Refusal.HoldsNoThread;
         }
 
+        private void StopWaking(int player, Guest guest)
+        {
+            if (guest.Thread.IsWake)
+                EndThread(player, guest);
+        }
+
         private void TendWakeThreads()
         {
             if (waking.Count == 0)
@@ -72,7 +84,7 @@ namespace Lantern.Rules
                 EndThreadsOn(ThreadEnd.OnObject(feet));
                 TellLives();
                 TellObjects(Chunk.Of(feet));
-                TellEverybody(AboutResident(awake));
+                TellEverybody(AboutResident(awake, hold.Player));
                 SaveResidents();
                 return;
             }

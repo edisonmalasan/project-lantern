@@ -41,6 +41,9 @@ namespace Lantern.Rules
         {
             if (!IsIn || end.IsNothing)
                 return Refusal.NothingThere;
+            end = WakeEnd(end);
+            if (end.IsWake && WakeAim(player) == null)
+                return Refusal.HoldsNoThread;
             // First, for the Host's own player has the answer before Ask is over.
             Held = end;
             heldNumber = NextNumber();
@@ -91,8 +94,11 @@ namespace Lantern.Rules
 
         private void Lose(ThreadLoss why)
         {
+            bool dark = Held.IsWake && LightLeft == 0;
             HoldNothing();
             ThreadLost?.Invoke(why);
+            if (dark)
+                WakeNeedsLight?.Invoke();
         }
 
         private void HearAnswer(int number, Refusal refusal)
@@ -118,6 +124,7 @@ namespace Lantern.Rules
                     bool isHeld = player == Player && IsHeld(number);
                     if (!end.IsNothing)
                     {
+                        end = WakeEnd(end);
                         threads[player] = end;
                         // The Host names an object by its lowest Spot, whichever they named.
                         if (isHeld)

@@ -10,10 +10,43 @@ namespace Lantern.Rules
         /// <summary>All Residents, even beyond the Chunks that have arrived.</summary>
         public IReadOnlyDictionary<ResidentKind, ResidentState> Residents => residents;
 
+        /// <summary>Once for everybody present (resident.awake and crumb.wake), with the rescuer's number.</summary>
+        public event System.Action<int> BakerWoke;
+        /// <summary>Only for the rescuer (resident.follows).</summary>
+        public event System.Action BakerFollows;
+        /// <summary>Show refuse.no_light for one Light. A fresh hold is needed.</summary>
+        public event System.Action WakeNeedsLight;
+
+        /// <summary>The cell to point at for help.wake_thread. While Held.IsWake, show help.wake instead.</summary>
+        public Spot? WakeAim(Body from) =>
+            residents.TryGetValue(ResidentKind.Crumb, out ResidentState it) && it.Act == ResidentAct.Stopped
+                && Objects[it.Feet]?.Kind == ObjectKind.Crumb ? WakeThread.Aim(World, from, it.Feet, Ground) : null;
+
+        private ThreadEnd WakeEnd(ThreadEnd end)
+        {
+            if (end.To == ThreadTo.Object && residents.TryGetValue(ResidentKind.Crumb, out ResidentState it)
+                && it.Act == ResidentAct.Stopped && it.Feet.X == end.Spot.X
+                && (it.Feet.Y == end.Spot.Y || it.Feet.Y + 1 == end.Spot.Y))
+                return ThreadEnd.Waking(it.Feet);
+            return end;
+        }
+
         private void HearResident(BinaryReader reader)
         {
-            ResidentState it = Messages.ReadAll(reader, r => ResidentState.Read(r, World, step: true));
+            (ResidentState it, int? rescuer) = Messages.ReadAll(reader, r =>
+            {
+                ResidentState state = ResidentState.Read(r, World, step: true);
+                int? by = state.Act == ResidentAct.ToLamp && !state.Next.HasValue && r.BaseStream.Position < r.BaseStream.Length
+                    ? r.ReadInt32() : (int?)null;
+                return (state, by);
+            });
             residents[it.Kind] = it;
+            if (rescuer is int winner)
+            {
+                BakerWoke?.Invoke(winner);
+                if (Player == winner)
+                    BakerFollows?.Invoke();
+            }
         }
     }
 }

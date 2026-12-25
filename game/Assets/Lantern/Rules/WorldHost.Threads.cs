@@ -311,6 +311,8 @@ namespace Lantern.Rules
         // For whoever comes in while others swing.
         private void TellAllThreads(Guest guest)
         {
+            // Identify wake threads before their object Chunks arrive.
+            TellResidents(guest);
             foreach (KeyValuePair<int, Guest> one in guests.ToList())
                 if (!one.Value.Thread.IsNothing)
                     guest.Send(AboutThread(one.Key, one.Value, false));

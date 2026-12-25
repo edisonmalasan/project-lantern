@@ -199,6 +199,97 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OnlyTheHeadShowsButTheThreadStillNamesTheFeetAndNeverFlies()
+        {
+            StoppedBaker();
+            truth[new Spot(162, Ground)] = new Block(BlockKind.Stone);
+            Pc reed = Joined(1);
+            StandsAt(reed, 160.5f, Ground + 1.5f);
+            var head = new Spot(163, Ground + 1);
+            Assert.AreEqual(head, reed.Guest.WakeAim(reed.Body));
+            reed.Guest.Hold(ThreadEnd.OnObject(head), reed.Body);
+            Assert.AreEqual(Baker, reed.Guest.Held.Spot);
+            Assert.IsTrue(reed.Guest.Held.IsWake);
+            Play(0.3);
+            Assert.IsTrue(host.ThreadOf(1).IsWake);
+            Assert.IsTrue(reed.Guest.Held.IsWake);
+            Assert.IsFalse(new ReelTurns().MayFly(reed.Guest.Held));
+            Assert.IsNull(Reel.To(truth, reed.Guest.Held, 163.5f, Ground + 1.5f, reed.Body, now));
+            Play(0.6);
+            Assert.AreEqual(2, Life(1).Light);
+        }
+
+        [Test]
+        public void TheNearestVisibleCellWinsWithLowerFirstOnATie()
+        {
+            StoppedBaker();
+            Pc wick = JoinedHere(1, 160.5f, With());
+            Spot? Aim(float x, float y) => wick.Guest.WakeAim(new Body(x, Ground + y, 1, 2));
+            Assert.AreEqual(Baker, Aim(160, 1));
+            Assert.AreEqual(new Spot(163, Ground + 1), Aim(160, 1.01f));
+            Assert.AreEqual(Baker, Aim(157.5f, 0.5f));
+            Assert.IsNull(Aim(157.49f, 0.5f));
+            truth[new Spot(162, Ground)] = new Block(BlockKind.Stone);
+            truth[new Spot(162, Ground + 1)] = new Block(BlockKind.Stone);
+            Assert.IsNull(Aim(160, 1));
+            Assert.AreEqual(Refusal.HoldsNoThread, wick.Guest.Hold(ThreadEnd.OnObject(Baker), wick.Body));
+            Assert.IsTrue(wick.Guest.Held.IsNothing);
+        }
+
+        [Test]
+        public void OnlyTheFirstToHoldPaysAndOnlyThoseThereHearWhoWokeTheBaker()
+        {
+            StoppedBaker();
+            Pc wick = JoinedHere(1, 160, With()), reed = JoinedHere(2, 161, With());
+            int saves = 0, follows = 0;
+            host.ResidentChanged += () => saves++;
+            var heard = new System.Collections.Generic.List<int>();
+            wick.Guest.BakerWoke += heard.Add;
+            reed.Guest.BakerWoke += heard.Add;
+            wick.Guest.BakerFollows += () => Assert.Fail("only the rescuer");
+            reed.Guest.BakerFollows += () => follows++;
+            ThreadEnd end = ThreadEnd.OnObject(Baker);
+            reed.Guest.Hold(end, reed.Body);
+            wick.Guest.Hold(end, wick.Body);
+            Pc third = JoinedHere(3, 160, With());
+            Assert.IsTrue(third.Guest.Threads[1].IsWake);
+            Assert.AreEqual(ResidentAct.Stopped, third.Guest.Residents[ResidentKind.Crumb].Act);
+            host.Tick(0.5);
+            wick.Guest.Hold(end, wick.Body);
+            host.Tick(1);
+            Assert.AreEqual((3, 2, 1, 1), (Life(1).Light, Life(2).Light, saves, follows));
+            Assert.AreEqual(new[] { 2, 2 }, heard);
+            Assert.IsEmpty(third.Guest.Threads);
+            Pc late = Connect(4);
+            late.Guest.BakerWoke += _ => Assert.Fail("late join");
+            late.Guest.Join();
+            Play(3);
+            Assert.AreEqual(ResidentAct.ToLamp, late.Guest.Residents[ResidentKind.Crumb].Act);
+            Assert.IsNull(late.Guest.Objects[Baker]);
+        }
+
+        [Test]
+        public void NoLightMeansOneRefusalAndNoAutomaticRetry()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            host.GiveLight(1, -3);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body);
+            Play(0.4);
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Assert.AreEqual(1, tips);
+            host.GiveLight(1, 1);
+            Play(1);
+            Assert.AreEqual(ResidentAct.Stopped, host.Crumb.Value.Act);
+            reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body);
+            Play(1);
+            Assert.AreEqual((1, 0), (tips, Life(1).Light));
+            Assert.AreEqual(ResidentAct.ToLamp, host.Crumb.Value.Act);
+        }
+
+        [Test]
         public void AWorldWithNoFindHasNoBakerOrKnock()
         {
             Pc reed = Joined(1);
