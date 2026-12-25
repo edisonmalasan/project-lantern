@@ -1,0 +1,638 @@
+# Felling, picking, breaking, searching, spare flames, found chests and what grows again (#83). How this works: tools/break_rules.py
+# Left out, because nothing can show them yet; a test says when: that a worn thing is not found again, and that all of a
+# tree falls only when it is cut at the foot.
+
+[[break]]
+name = "a tree gives as many Timber as came down"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+Gives.Count * down'''
+new = '''
+Gives.Count'''
+
+[[break]]
+name = "the foot gives more only when all comes down"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+if (isAll && AtFoot'''
+new = '''
+if (AtFoot'''
+
+[[break]]
+name = "what stands at the foot comes by its chance"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+ && rolls.Happens(more.Odds.A, more.Odds.B, luck)'''
+new = '''
+'''
+
+[[break]]
+name = "a cut takes 1.5 seconds"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+1.5 / axe'''
+new = '''
+1.4 / axe'''
+
+[[break]]
+name = "a better axe is quicker"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+1.5 / axe'''
+new = '''
+1.5'''
+
+[[break]]
+name = "without an axe there is no cut"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+axe > 0 ?'''
+new = '''
+axe >= 0 ?'''
+
+[[break]]
+name = "what lies in a Block is dug out first"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+ || world[spot].Kind != BlockKind.None'''
+new = '''
+'''
+
+[[break]]
+name = "nothing is taken from too far"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+if (!player.Reaches(spot))'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "another kind than was seen is not taken"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+if (there.Kind != seen)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "only a tree needs an axe"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+Of(there.Kind).By == GatherBy.Axe && '''
+new = '''
+'''
+
+[[break]]
+name = "a tree needs an axe"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+Of(there.Kind).By == GatherBy.Axe && '''
+new = '''
+false && '''
+
+[[break]]
+name = "an old bed is there to search"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+            new Gather(ObjectKind.OldBed, GatherBy.Press, Finds.OldBed),
+'''
+new = '''
+'''
+
+[[break]]
+name = "a glowbud gives a glowbud"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = '''
+GatherBy.Press, new Stack(ItemKind.Glowbud, 1)'''
+new = '''
+GatherBy.Press, new Stack(ItemKind.Lampcap, 1)'''
+
+[[break]]
+name = "below the cut the tree stays"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''
+if (stays > 0)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "only what is above the cut counts"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''
+down = there.Height - stays;'''
+new = '''
+down = there.Height;'''
+
+[[break]]
+name = "a place far from the last one is not believed"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+asked.IsFarFromThere ? Refusal.TooFar : Rules.Gather'''
+new = '''
+Rules.Gather'''
+
+[[break]]
+name = "nobody cuts too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+if (takes > asked.Guest.Digging)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a cut uses up the time"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+asked.Guest.Digging -= takes;'''
+new = '''
+'''
+
+[[break]]
+name = "an honest cutter is never refused"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+CutsCount = 0.5'''
+new = '''
+CutsCount = 1.5'''
+
+[[break]]
+name = "two times as fast is the most"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+CutsCount = 0.5'''
+new = '''
+CutsCount = 0.1'''
+
+[[break]]
+name = "what is there for each stays for the others"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+else if (ObjectType.Of(saw).IsForEach)'''
+new = '''
+else if (false)'''
+
+[[break]]
+name = "a spare flame is taken once"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+if (theirs.HasTaken(id, spot))'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "ten flames are the most"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+if (!theirs.TakeFlame(id, spot))'''
+new = '''
+if (!theirs.TakeFlame(id, spot) && false)'''
+
+[[break]]
+name = "a flame gives more health"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+                guest.Life.Grow(theirs.Health);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a flame fills the health"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+                guest.Life.AddHealth(guest.Life.Most);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a heap is taken once"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+else if (finds.TakeOnce(guest.Who.Id, spot))'''
+new = '''
+else if (finds.TakeOnce(guest.Who.Id, spot) || true)'''
+
+[[break]]
+name = "what was taken is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+            TellTaken(guest, new[] { spot });
+'''
+new = '''
+'''
+
+[[break]]
+name = "a felled tree is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+            TellObjects(Chunk.Of(foot));
+'''
+new = '''
+'''
+
+[[break]]
+name = "a tree is told where its foot is"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+TellObjects(Chunk.Of(foot));'''
+new = '''
+TellObjects(Chunk.Of(spot));'''
+
+[[break]]
+name = "it lies where it was cut"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+loose.Add(stack, spot);'''
+new = '''
+loose.Add(stack, foot);'''
+
+[[break]]
+name = "friends far away get nothing from a pot"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+ && !(guest.Seen is Body there && Finds.SharesAPot(pot, there))'''
+new = '''
+ && false'''
+
+[[break]]
+name = "friends near a pot get theirs"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+if (guest != asked.Guest && !(guest.Seen is Body there && Finds.SharesAPot(pot, there)))'''
+new = '''
+if (guest != asked.Guest)'''
+
+[[break]]
+name = "no Light for somebody who has fallen"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+!guest.Stands || '''
+new = '''
+'''
+
+[[break]]
+name = "no Light for a full lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+ || guest.Life.Light == Vitals.MostLight'''
+new = '''
+'''
+
+[[break]]
+name = "what is found goes into the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+            Takes(guest, loot);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the Light of a pot is given"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+            GiveLight(player, loot.Light);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the Light is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+writer.Write((byte)loot.Light);'''
+new = '''
+writer.Write((byte)0);'''
+
+[[break]]
+name = "a chest that a player put down is not opened so"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+!objects[spot].IsOfTheWorld'''
+new = '''
+false'''
+
+[[break]]
+name = "a chest that is opened again says nothing was found"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+if (isNew)'''
+new = '''
+if (true)'''
+
+[[break]]
+name = "the coins of a chest are given"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+if (isNew)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "an opened chest is shown"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+                TellFoundChest(guest, spot, chest);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the first World is told by its size"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+world.Width == WorldRecipe.First.Width && world.Height == WorldRecipe.First.Height'''
+new = '''
+false'''
+
+[[break]]
+name = "a special thing in the bag is not found again"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+who.Has(kind) || '''
+new = '''
+'''
+
+[[break]]
+name = "a special thing in a found chest is not found again"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+finds.Holds(who.Id, kind)
+                || '''
+new = '''
+'''
+
+[[break]]
+name = "a special thing in their own chest is not found again"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+
+                || objects.All.Any(it => it.PlacedBy == who.Id && it.Chest.CountOf(kind) > 0)'''
+new = '''
+'''
+
+[[break]]
+name = "a friend's chest does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+it.PlacedBy == who.Id && it.Chest'''
+new = '''
+it.Chest'''
+
+[[break]]
+name = "the chest of the Grumpy Box has it"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+chest == plan.GrumpyBoxChest'''
+new = '''
+false'''
+
+[[break]]
+name = "the chest of the Low Note has it"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+chest == plan.LowNoteChest'''
+new = '''
+false'''
+
+[[break]]
+name = "everybody has their own contents"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+!it.IsOfTheWorld ? it.Chest'''
+new = '''
+true ? it.Chest'''
+
+[[break]]
+name = "a chest is opened before it is used"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+finds.HasOpened(guest.Who.Id, it.Spot) ? finds.Open'''
+new = '''
+true ? finds.Open'''
+
+[[break]]
+name = "whoever comes in hears which heaps they searched"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+finds.TakenBy(guest.Who.Id).Concat(guest.Who.Finds.TakenIn(id))'''
+new = '''
+guest.Who.Finds.TakenIn(id)'''
+
+[[break]]
+name = "whoever comes in hears which flames they took"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+.Concat(guest.Who.Finds.TakenIn(id))'''
+new = '''
+'''
+
+[[break]]
+name = "a flame of another World is not taken here"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = '''
+flames.Where(one => one.Item1 == world)'''
+new = '''
+flames'''
+
+[[break]]
+name = "a friend's heap is not taken"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = '''
+taken.Where(one => one.Item1 == character)'''
+new = '''
+taken'''
+
+[[break]]
+name = "plants grow"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+            foreach (Chunk chunk in regrowth.Continue(Math.Min(passed, 1), OthersThan(null), Rolls)'''
+new = '''
+            foreach (Chunk chunk in regrowth.Continue(0, OthersThan(null), Rolls)'''
+
+[[break]]
+name = "a PC that slept grows no garden"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+Math.Min(passed, 1)'''
+new = '''
+passed'''
+
+[[break]]
+name = "what grew is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+.Distinct())
+                TellObjects(chunk);'''
+new = '''
+.Distinct())
+                chunk.GetHashCode();'''
+
+[[break]]
+name = "what changed in a found chest is told to its player"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+TellFoundChest(asked.Guest, spot, chest);'''
+new = '''
+;'''
+
+[[break]]
+name = "the finds are those of the World"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+this.finds = finds ?? new WorldFinds();'''
+new = '''
+this.finds = new WorldFinds();'''
+
+[[break]]
+name = "the Plan is that of the World"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+saved.Finds, saved.Plan, saved.Id'''
+new = '''
+saved.Finds, null, saved.Id'''
+
+[[break]]
+name = "the World has its own id"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+saved.Plan, saved.Id)'''
+new = '''
+saved.Plan)'''
+
+[[break]]
+name = "the surface of the Sunk City is the Roofline"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '''
+land == LandKind.SunkCity && LandTable.IsSurface(world, spot)'''
+new = '''
+false'''
+
+[[break]]
+name = "only the Sunk City has the Roofline"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '''
+land == LandKind.SunkCity && LandTable'''
+new = '''
+LandTable'''
+
+[[break]]
+name = "a land has its own row"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '''
+Lands.Where(one => one.Land == land)'''
+new = '''
+Lands.Where(one => false)'''
+
+[[break]]
+name = "a Guest does not ask twice for theirs"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+if (HasTaken(spot))'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a Guest with ten flames is told at once"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+if (kind == ObjectKind.SpareFlame && character.Finds.Flames >= Finds.MostFlames)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "what is cut is gone at once"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+                Objects.UseUp(spot, kind);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the Host's own player has the true objects"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+if (moves == null && Ground != null)'''
+new = '''
+if (moves == null)'''
+
+[[break]]
+name = "what waits is shown as taken"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+if (one.Find == spot)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "what the Host told is shown as taken"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+return taken.Contains(spot);'''
+new = '''
+return false;'''
+
+[[break]]
+name = "only a chest of the World is opened so"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+it?.Chest == null || !it.IsOfTheWorld)
+                return Refusal'''
+new = '''
+it?.Chest == null)
+                return Refusal'''
+
+[[break]]
+name = "news does not bring back what is asked for"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+            asTheHostSaid[chunk] = Objects.Pack(chunk);
+            ShowGathered(chunk);'''
+new = '''
+            asTheHostSaid[chunk] = Objects.Pack(chunk);'''
+
+[[break]]
+name = "news is remembered"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+            asTheHostSaid[chunk] = Objects.Pack(chunk);
+            ShowGathered(chunk);'''
+new = '''
+            ShowGathered(chunk);'''
+
+[[break]]
+name = "what was refused stands again"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+            Objects.Unpack(one.Chunk, asTheHostSaid[one.Chunk]);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a no leaves the others that wait"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+if (!ShowGathered(one.Chunk))'''
+new = '''
+if (true)'''
+
+[[break]]
+name = "an open chest stays the same chest"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+there.Become(chest);'''
+new = '''
+foundChests[spot] = chest;'''
+
+[[break]]
+name = "what was found is said"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gathering.cs"
+old = '''
+                    Found?.Invoke(spot, loot);
+'''
+new = '''
+'''
