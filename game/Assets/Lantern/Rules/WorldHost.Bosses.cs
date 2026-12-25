@@ -25,7 +25,6 @@ namespace Lantern.Rules
             public BossSnare? Snare;
             public Body[] Fills = { };
             public Area[] Keeps = { };
-            public BossGround Ground;
             public BossPart[] Parts = { }, PartsTold = { };
             public double PartsToldNext;
             // By their numbers, those that can be hit.
@@ -35,6 +34,8 @@ namespace Lantern.Rules
         }
 
         private readonly Dictionary<int, BossThere> bosses = new Dictionary<int, BossThere>();
+        // SavedWorld.Bosses.
+        private readonly WorldBosses lasting;
         private int lastAttack;
         private double groundNext;
 
@@ -109,9 +110,8 @@ namespace Lantern.Rules
         /// </summary>
         public void BossFightsOn(int boss, Area ground)
         {
-            BossThere there = There(boss);
-            there.Ground ??= new BossGround(world, objects, loose, ground);
-            there.Ground.Remember();
+            There(boss);
+            lasting.GroundOf(boss, world, objects, loose).Remember(ground);
         }
 
         /// <summary>
@@ -120,8 +120,8 @@ namespace Lantern.Rules
         /// </summary>
         public void GroundGoesBackNow()
         {
-            foreach (BossThere there in bosses.Values)
-                GoesBack(there, new Body[0], isClosing: true);
+            foreach (BossGround ground in lasting.Grounds.Values)
+                GoesBack(ground, new Body[0], isClosing: true);
         }
 
         /// <summary>
@@ -191,15 +191,15 @@ namespace Lantern.Rules
             if (clock < groundNext)
                 return;
             groundNext = clock + GroundEvery;
-            foreach (BossThere there in bosses.Values.Where(there => there.Now.Phase != BossPhase.Fighting))
-                GoesBack(there, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));
+            foreach (KeyValuePair<int, BossGround> one in lasting.Grounds.Where(one => BossNow(one.Key)?.Phase != BossPhase.Fighting))
+                GoesBack(one.Value, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));
         }
 
-        private void GoesBack(BossThere there, IEnumerable<Body> bodies, bool isClosing = false)
+        private void GoesBack(BossGround ground, IEnumerable<Body> bodies, bool isClosing = false)
         {
-            if (there.Ground == null || there.Ground.IsWhole)
+            if (ground.IsWhole)
                 return;
-            (IReadOnlyList<Spot> changed, IReadOnlyCollection<Chunk> letGo) = there.Ground.GoesBack(bodies, isClosing);
+            (IReadOnlyList<Spot> changed, IReadOnlyCollection<Chunk> letGo) = ground.GoesBack(bodies, isClosing);
             foreach (Spot spot in changed)
                 TellChanged(spot, null);
             foreach (Chunk chunk in letGo)
@@ -208,7 +208,7 @@ namespace Lantern.Rules
 
         private bool IsKept(Spot spot) => bosses.Values.Any(there => there.Now.Phase != BossPhase.Fighting && there.Keeps.Any(place => place.Contains(spot)));
 
-        private bool IsLent(Spot spot) => bosses.Values.Any(there => there.Ground != null && there.Ground.IsLent(spot));
+        private bool IsLent(Spot spot) => lasting.Grounds.Values.Any(ground => ground.IsLent(spot));
 
         private BossThere There(int boss) =>
             bosses.TryGetValue(boss, out BossThere there) ? there : throw new InvalidOperationException("There is no such boss.");

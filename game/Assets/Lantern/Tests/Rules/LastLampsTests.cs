@@ -129,7 +129,7 @@ namespace Lantern.Tests.Rules
         public void AnOlderWorldOpensAndNobodyTouchedALamp()
         {
             SavedWorld world = Fifth();
-            byte[] file = FileOf(world), fourth = file.Take(file.Length - 4 - 3 - 4 - world.Lamps.Pack().Length).ToArray();
+            byte[] file = FileOf(world), fourth = file.Take(file.Length - 4 - SavedBossesTests.NoneYet.Length - 3 - 4 - world.Lamps.Pack().Length).ToArray();
             fourth[5] = 4;
 
             Assert.IsEmpty(Open(Closed(fourth)).Lamps.Of(Wren));

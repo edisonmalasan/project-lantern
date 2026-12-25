@@ -188,8 +188,8 @@ new = 'bosses.Values.Any(there => there.Keeps'
 [[break]]
 name = "the ground goes back in the fight"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'bosses.Values.Where(there => there.Now.Phase != BossPhase.Fighting)'
-new = 'bosses.Values'
+old = 'lasting.Grounds.Where(one => BossNow(one.Key)?.Phase != BossPhase.Fighting)'
+new = 'lasting.Grounds'
 
 [[break]]
 name = "a Mob is buried"
@@ -200,8 +200,8 @@ new = '.Select(guest => guest.Seen.Value));'
 [[break]]
 name = "a player is buried"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'GoesBack(there, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));'
-new = 'GoesBack(there, Mobs);'
+old = 'GoesBack(one.Value, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));'
+new = 'GoesBack(one.Value, Mobs);'
 
 [[break]]
 name = "the ground goes back for the Host alone"
@@ -228,7 +228,7 @@ new = '? there : new BossThere()'
 [[break]]
 name = "he remembers nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = '''            there.Ground.Remember();
+old = '''            lasting.GroundOf(boss, world, objects, loose).Remember(ground);
 '''
 new = ''
 
@@ -259,5 +259,5 @@ new = 'world.Contains(open) && world[open].IsSolid'
 [[break]]
 name = "the Host does not say that it closes"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'there.Ground.GoesBack(bodies, isClosing)'
-new = 'there.Ground.GoesBack(bodies)'
+old = ' ground.GoesBack(bodies, isClosing)'
+new = ' ground.GoesBack(bodies)'
