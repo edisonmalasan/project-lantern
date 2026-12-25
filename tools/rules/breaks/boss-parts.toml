@@ -1,0 +1,343 @@
+# A boss with several parts (#74): what everybody hears of them, which one a hit is on, and a thread on one.
+
+[[break]]
+name = "the parts are told at once"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = ".Contains(false))\n                TellParts(there);"
+new = ".Contains(false))\n                there.PartsToldNext = 0;"
+
+[[break]]
+name = "only a longer or shorter list is told at once"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "now.Length != there.PartsTold.Length || now.Zip(there.PartsTold, (part, told) => part.IsOnlyHurtSince(told)).Contains(false)"
+new = "now.Length != there.PartsTold.Length"
+
+[[break]]
+name = "a shorter list waits"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "now.Length != there.PartsTold.Length || "
+new = ""
+
+[[break]]
+name = "their health is told too often"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "clock >= there.PartsToldNext && "
+new = ""
+
+[[break]]
+name = "their health is told though it is the same"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = " && !there.Parts.SequenceEqual(there.PartsTold)"
+new = ""
+
+[[break]]
+name = "their health alone is never told"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "TellPartsHealth();"
+new = ";"
+
+[[break]]
+name = "what is told is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "there.PartsTold = there.Parts;"
+new = ""
+
+[[break]]
+name = "no pause after they were told"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "there.PartsToldNext = clock + BossHealthEvery;"
+new = ""
+
+[[break]]
+name = "a part that breaks waits"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "(Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X, told.Y, told.Health == 0)"
+new = "(Kind, Number, X, Y) == (told.Kind, told.Number, told.X, told.Y)"
+
+[[break]]
+name = "another kind waits"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "(Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X,"
+new = "(Number, X, Y, Health == 0) == (told.Number, told.X,"
+
+[[break]]
+name = "another part waits"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "(Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X,"
+new = "(Kind, X, Y, Health == 0) == (told.Kind, told.X,"
+
+[[break]]
+name = "one that lies elsewhere waits"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "(Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X, told.Y,"
+new = "(Kind, Number, Y, Health == 0) == (told.Kind, told.Number, told.Y,"
+
+[[break]]
+name = "one that lies higher waits"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "(Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X, told.Y,"
+new = "(Kind, Number, X, Health == 0) == (told.Kind, told.Number, told.X,"
+
+[[break]]
+name = "who comes in hears of no parts"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "guest.Send(AboutParts(one.Value));"
+new = ";"
+
+[[break]]
+name = "the parts outlive the fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "                ForgetParts(there);\n"
+new = ""
+
+[[break]]
+name = "they outlive it on a Guest's PC"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "bossParts.Remove(state.Boss);"
+new = ";"
+
+[[break]]
+name = "a Guest hears of parts of a boss that sleeps"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = " && fights.Phase == BossPhase.Fighting)"
+new = ")"
+
+[[break]]
+name = "a sleeping boss has parts"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "BossPart[] now = BossPart.Checked(parts);\n            BossThere there = Fighting(boss);"
+new = "BossPart[] now = BossPart.Checked(parts);\n            BossThere there = There(boss);"
+
+[[break]]
+name = "a part with no number"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "if (number == 0)"
+new = "if (number == 0 && kind == 99)"
+
+[[break]]
+name = "a part with less than no health"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "if (health < 0)"
+new = "if (health < -2_147_483_000)"
+
+[[break]]
+name = "a part at no x"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "!float.IsFinite(x) || "
+new = ""
+
+[[break]]
+name = "a part at no y"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = " || !float.IsFinite(y)"
+new = ""
+
+[[break]]
+name = "seventeen parts"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "all.Length > Most"
+new = "all.Length > 2 * Most"
+
+[[break]]
+name = "fifteen parts at most"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "all.Length > Most"
+new = "all.Length >= Most"
+
+[[break]]
+name = "two parts with one number"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = " || all.Select(part => part.Number).Distinct().Count() < all.Length"
+new = ""
+
+[[break]]
+name = "a part that nobody made"
+file = "game/Assets/Lantern/Rules/BossPart.cs"
+old = "all.Any(part => part.Number == 0) || "
+new = ""
+
+[[break]]
+name = "a hit does not say which part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(target.Part);"
+new = "writer.Write((byte)1);"
+
+[[break]]
+name = "the Host does not hear which part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "reader.ReadByte() : (byte)0);"
+new = "(byte)(reader.ReadByte() / 255) : (byte)0);"
+
+[[break]]
+name = "any part may be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "BodyOfPart(HitTarget target) => PartAt(target.Number, target.Part)?.Body;"
+new = "BodyOfPart(HitTarget target) => (PartAt(target.Number, target.Part) ?? PartAt(target.Number, 2))?.Body;"
+
+[[break]]
+name = "one swing hurts one little one"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "EnemyOf(HitTarget target) => BodyWith(target).Enemy;"
+new = "EnemyOf(HitTarget target) => BodyWith(target.Part > 0 ? HitTarget.BossPart(target.Number, 1) : target).Enemy;"
+
+[[break]]
+name = "one swing hurts the bulge and its body"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "=> BodyWith(target).Enemy;"
+new = "=> target.Enemy;"
+
+[[break]]
+name = "the weapons do not hear whose bulge it is"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ", EnemyOf(target));"
+new = ");"
+
+[[break]]
+name = "a part has the number of the boss"
+file = "game/Assets/Lantern/Rules/WeaponHit.cs"
+old = "Part > 0 ? -1_000_000 - Number * 256 - Part"
+new = "Part > 99 ? -1_000_000 - Number * 256 - Part"
+
+[[break]]
+name = "a part is hit only where it is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "FollowParts();"
+new = ";"
+
+[[break]]
+name = "all parts were in the same places"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "var key = (target.On, target.Number, target.Part);"
+new = "var key = (target.On, target.Number, (byte)0);"
+
+[[break]]
+name = "what cannot be hit is hit"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "LosePart(there, (byte)part);\n                return;"
+new = "return;"
+
+[[break]]
+name = "a part that is gone is hit"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "            LosePart(there, part);"
+new = ""
+
+[[break]]
+name = "the next with its number was where it was"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "            Follow(HitTarget.BossPart(there.Now.Boss, part), null);\n"
+new = ""
+
+[[break]]
+name = "the next with its number is open"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "Weapons.Doors.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);"
+new = ";"
+
+[[break]]
+name = "one can see a part that is not there"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "if (there.Parts.All(one => one.Number != part))"
+new = "if (part > 200)"
+
+[[break]]
+name = "Helpers see no little ones"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "\n                .Concat(BodiesOfBosses())\n"
+new = "\n"
+
+[[break]]
+name = "Helpers go for a bulge"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = ".Where(part => part.Value.Of == null)"
+new = ""
+
+[[break]]
+name = "a Kettle's hit is on something else"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "near.Find(one => one.Enemy == enemy)"
+new = "near.Find(one => one.Target.Number == enemy)"
+
+[[break]]
+name = "a fist's hit is on something else"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "near.Find(one => one.Enemy == enemy)"
+new = "near.Find(one => one.Target.Number == enemy)"
+
+[[break]]
+name = "a thread on a part does not say which"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(end.Part);"
+new = "writer.Write((byte)1);"
+
+[[break]]
+name = "no message may have a thread on a part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)ThreadTo.BossPart) switch"
+new = "(int)ThreadTo.Lamp) switch"
+
+[[break]]
+name = "threads on all parts are the same"
+file = "game/Assets/Lantern/Rules/ThreadEnd.cs"
+old = " && Part == other.Part;"
+new = ";"
+
+[[break]]
+name = "any part holds a thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "!part.HoldsThread ? Refusal.HoldsNoThread\n            : "
+new = ""
+
+[[break]]
+name = "a part is held from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "asked.There.IsWithin(threadTuning.Reach + MobBehind, part.Body.X, part.Body.Y) ? Refusal.None\n            : Refusal.TooFar;"
+new = "Refusal.None;"
+
+[[break]]
+name = "a part is held only from where it is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "threadTuning.Reach + MobBehind, part.Body.X"
+new = "threadTuning.Reach, part.Body.X"
+
+[[break]]
+name = "it holds no thread any longer, but the threads stay"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "if (!holdsThread)\n                EndThreadsOn(ThreadEnd.OnBossPart(boss, (byte)part));"
+new = ""
+
+[[break]]
+name = "every step ends all threads on it"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "if (!holdsThread)\n                EndThreadsOn"
+new = "if (part > 0)\n                EndThreadsOn"
+
+[[break]]
+name = "the threads stay on a part that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "EndThreadsOn(ThreadEnd.OnBossPart(there.Now.Boss, part));"
+new = ";"
+
+[[break]]
+name = "the bulge opens in place of the body"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "TellOpened(BodyWith(target));"
+new = "TellOpened(target);"
+
+[[break]]
+name = "a bulge out of himself is part of nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "of == 0 ? HitTarget.Boss(target.Number)"
+new = "of == 99 ? HitTarget.Boss(target.Number)"
+
+[[break]]
+name = "all boxes see what the first one saw"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {\n                // Anew for each: the fist before may have changed what is there.\n                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();"
+new = "List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();\n            foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {"
+
+[[break]]
+name = "a fist looks anew whose part it is"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "near.Find(one => one.Enemy == enemy)"
+new = "near.Find(one => EnemyOf(one.Target) == enemy)"

@@ -164,7 +164,7 @@ namespace Lantern.Tests.Rules
                     Swing(reed, ItemKind.WalkingKettle);
                     break;
                 case 4:
-                    host.Hurt(reed.Player, 100);
+                    host.Hurt(reed.Player, 100, HurtFrom.NoArmourHelps);
                     host.StartAgain(new[] { reed.Player });
                     break;
                 default:
@@ -197,7 +197,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Pourer();
             Joined(2, 180.5f);
             Pour(reed, UnclesPlace);
-            host.Hurt(reed.Player, 100);
+            host.Hurt(reed.Player, 100, HurtFrom.NoArmourHelps);
             Assert.AreEqual(LifeState.Ghost, Life(reed.Player).State);
             int dummy = Dummy(164);
             Fight(2);

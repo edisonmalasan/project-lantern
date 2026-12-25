@@ -407,7 +407,7 @@ new = 'it.Spot'
 [[break]]
 name = "a buried Street Lamp shines"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = ' && world[top].Kind == BlockKind.None'
+old = ' && world[Top(it)].Kind == BlockKind.None'
 new = ''
 
 [[break]]

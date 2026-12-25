@@ -37,7 +37,7 @@ namespace Lantern.Rules
             }
         }
 
-        private readonly Dictionary<(HitOn, int), Trail> trails = new Dictionary<(HitOn, int), Trail>();
+        private readonly Dictionary<(HitOn, int, byte), Trail> trails = new Dictionary<(HitOn, int, byte), Trail>();
         // Where each boss and its Boss Part can be hit now.
         private readonly Dictionary<int, (Body? Body, Body? Part)> bossBodies = new Dictionary<int, (Body?, Body?)>();
 
@@ -74,7 +74,7 @@ namespace Lantern.Rules
         public event Action<int, int, int> MobStruck;
 
         /// <summary>
-        /// This player struck a boss or its Boss Part, with so much damage. The boss's own code decides what that does, says so
+        /// This player struck a boss or a Boss Part (which one is in the target), with so much damage. The boss's own code decides what that does, says so
         /// with SetBoss, and gives back the damage it took, for the number on the screen. It also hears of what wakes it.
         /// </summary>
         public Func<HitTarget, int, int, int> BossStruck { get; set; } = (target, player, damage) => 0;
@@ -218,11 +218,11 @@ namespace Lantern.Rules
             (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world) : ((float, float)?)null;
             if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
-            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock);
+            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target));
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (answer.Opens)
-                TellOpened(target);
+                TellOpened(BodyWith(target));
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
@@ -243,7 +243,7 @@ namespace Lantern.Rules
         {
             if (!(BodyOf(target, attacker) is Body body))
                 return null;
-            if (!trails.TryGetValue((target.On, target.Number), out Trail trail))
+            if (!trails.TryGetValue((target.On, target.Number, target.Part), out Trail trail))
                 return body;
             trail.Add(body, clock);
             return trail.Room();
@@ -260,6 +260,8 @@ namespace Lantern.Rules
                     return SnareOf(target.Number) is BossSnare snare && !Boss.IsLeftByJumping(target.Number) && snare.Player != attacker && guests.TryGetValue(snare.Player, out Guest friend)
                         ? friend.Seen
                         : null;
+                case HitOn.BossPart when target.Part > 0:
+                    return BodyOfPart(target);
                 default:
                     if (!bossBodies.TryGetValue(target.Number, out (Body? Body, Body? Part) there) || !(BossNow(target.Number) is BossState boss)
                         || boss.Phase == BossPhase.Lost || boss.Phase == BossPhase.Beaten)
@@ -314,11 +316,12 @@ namespace Lantern.Rules
                 Follow(HitTarget.Boss(one.Key), one.Value.Body);
                 Follow(HitTarget.BossPart(one.Key), one.Value.Part);
             }
+            FollowParts();
         }
 
         private void Follow(HitTarget target, Body? body)
         {
-            var key = (target.On, target.Number);
+            var key = (target.On, target.Number, target.Part);
             if (!(body is Body there))
                 trails.Remove(key);
             else if (trails.TryGetValue(key, out Trail trail))
@@ -333,7 +336,7 @@ namespace Lantern.Rules
         // The Mob is no longer there.
         private void ForgetTarget(int mob)
         {
-            trails.Remove((HitOn.Mob, mob));
+            trails.Remove((HitOn.Mob, mob, 0));
             TakingPart.Gone(mob);
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
                 ownHits.Remove(hit);
@@ -425,16 +428,17 @@ namespace Lantern.Rules
         {
             if (Weapons.Boxes.All.Count == 0)
                 return;
-            List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
             foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())
             {
+                // Anew for each: the fist before may have changed what is there.
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
                 // Whoever steps on a lid says so from their own PC.
                 if (box.TuneFrom == null && near.Any(one => box.Wakes(world, one.Body, 0)) && box.Start(clock))
                     TellEverybody(AboutTune(box));
                 if (!box.FiresBy(clock))
                     continue;
                 Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => guest.Seen.Value),
-                    near.Select(one => (one.Target.Enemy, one.Body)).ToList());
+                    near.Select(one => (one.Enemy, one.Body)).ToList());
                 TellEverybody(Messages.Write(MessageKind.Punch, writer =>
                 {
                     writer.Write(box.Owner);
@@ -445,7 +449,7 @@ namespace Lantern.Rules
                 var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);
                 foreach (int enemy in punch.Mobs)
                 {
-                    HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
+                    HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
                         Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true);
