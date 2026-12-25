@@ -156,9 +156,7 @@ namespace Lantern.Rules
                 // They wait for a Ghost where they are.
                 (float X, float Y, bool Floats)? place = stands ? PlaceOf(world, owner, bell.Aside) : ((float, float, bool)?)null;
                 if (!placed && place is { } first)
-                    Hang(bell, first.X, first.Y, now - dt);
-                if (place is { } known && IsUp(bell))
-                    bell.Floats = known.Floats;
+                    HangAt(bell, first, now - dt);
                 for (int i = 1; i <= steps; i++)
                     Go(world, bell, place, enemies, now - dt + i * step, step, hits);
             }
@@ -202,7 +200,7 @@ namespace Lantern.Rules
                 HangAt(bell, there, now);
                 return;
             }
-            if (bell.Mood == BellMood.Hangs && (far > Follows || far > Thin && IsInABlock(world, bell)))
+            if (bell.Mood == BellMood.Hangs && (far > Follows || far > Thin && IsInABlock(world, bell) || HasAnotherCeiling(world, bell, there)))
             {
                 bell.Mood = BellMood.Glides;
                 bell.Since = now;
@@ -293,6 +291,12 @@ namespace Lantern.Rules
                 ? (x, met.Y - Radius, false)
                 : (x, head + FloatsAbove, true);
         }
+
+        // Its own was dug away, or it floats and now there is one over it. What is over its player alone changes nothing: it
+        // stays where it is for a small step.
+        private static bool HasAnotherCeiling(World world, Bell bell, (float X, float Y, bool Floats) place) => bell.Floats
+            ? !place.Floats && Math.Abs(place.X - bell.X) <= Thin
+            : CellCast.First(world, bell.X, bell.Y, bell.X, bell.Y + Radius + Thin, 0f, platformsStop: false) == null;
 
         private static bool IsInABlock(World world, Bell bell) => CellCast.First(world, bell.X, bell.Y, bell.X, bell.Y, 0f, false) != null;
 

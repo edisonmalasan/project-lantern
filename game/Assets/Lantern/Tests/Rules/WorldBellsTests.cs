@@ -94,6 +94,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheHostsOwnPlayerSeesEveryStepOfAGlide()
+        {
+            Pc wick = Ringer(isTheHosts: true);
+            CallBells(wick);
+            Move(wick, 172.5f);
+            var columns = new HashSet<float>();
+            Fight(0.8, () =>
+            {
+                AssertTheSameBells(wick);
+                columns.Add(wick.Guest.Bells[wick.Player][0].X);
+            });
+            Assert.Greater(columns.Count, 30, "and not ten a second");
+        }
+
+        [Test]
         public void WhatABellDoesIsToldAtOnceAndNotWithTheNextOfTheTen([Values(10f, 10.7f, 11.3f)] float far)
         {
             Pc reed = Ringer(), friend = Joined(2, 163.5f);
@@ -351,18 +366,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WhoeverRingsAFriendsBellsHasHelpedAndSharesInWhatTheyBeat([Values] bool rings)
+        public void WhoeverRingsAFriendsBellsHasHelpedAndSharesInWhatTheyBeat([Values] bool rings, [Values] bool isRefused)
         {
             Pc reed = Ringer(), friend = Joined(2, 170.5f);
             CallBells(reed);
             var owners = GotBy(reed);
             var friends = GotBy(friend);
             Swings(friend, 162.9f);
+            if (isRefused)
+                // Their own PC does not know yet, and asks.
+                host.EndThreads(friend.Player);
             if (rings)
-                friend.Guest.RingBells(friend.Body, now);
+                Assert.IsTrue(friend.Guest.RingBells(friend.Body, now));
             Dummy(160.5f, health: SleepyBells.Damage);
             Fight(1.5);
-            Assert.AreEqual((1, rings ? 1 : 0), (owners.Count, friends.Count));
+            Assert.AreEqual((1, rings && !isRefused ? 1 : 0), (owners.Count, friends.Count));
         }
 
         // ---- What cannot be

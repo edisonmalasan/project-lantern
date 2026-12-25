@@ -18,6 +18,8 @@ namespace Lantern.Tests.Rules
         private Body anna;
         private double now;
         private readonly List<(int Enemy, Body Body)> enemies = new List<(int, Body)>();
+        // Of each hit: from which column the bell fell, and in which it hit.
+        private readonly List<(float From, float At)> columns = new List<(float, float)>();
         private readonly List<(int Enemy, int Damage, double At)> hits = new List<(int, int, double)>();
 
         // The feet of everybody are on row 1. A ceiling over all of it, so many Blocks above Anna's head, if any.
@@ -31,6 +33,7 @@ namespace Lantern.Tests.Rules
             bells = new WeaponHost().Bells.Call(Anna);
             enemies.Clear();
             hits.Clear();
+            columns.Clear();
             now = 100;
         }
 
@@ -48,6 +51,7 @@ namespace Lantern.Tests.Rules
                 foreach (BellHit hit in bells.Step(world, anna, stands, enemies.ToArray(), now, dt))
                 {
                     hits.Add((hit.Enemy, hit.Damage, now));
+                    columns.Add((hit.FromX, hit.X));
                     Assert.IsTrue(bells.Bells.Any(bell => bell.Mood == BellMood.Returns && (bell.X, bell.Y).Equals((hit.X, hit.Y))), "it says where the bell was");
                 }
                 everyTick?.Invoke();
@@ -236,6 +240,71 @@ namespace Lantern.Tests.Rules
                 }
             });
             Assert.Greater(there, 0);
+        }
+
+        // A ceiling over the columns before this one, and none from there on.
+        private void Roof(int until)
+        {
+            Hall(null);
+            for (int x = 0; x < until; x++)
+                world[new Spot(x, 6)] = new Block(BlockKind.Stone);
+        }
+
+        [Test]
+        public void ItIsAsHappyAsWhereItHangsAndNotAsWhereItsPlayerStands([Values] bool floats)
+        {
+            Roof(31);
+            anna = Small(floats ? 31.5f : 30.5f);
+            Play(Tick);
+            Assert.AreEqual(floats, bells.Bells[0].Floats);
+            float was = bells.Bells[0].X;
+            // One step to the other side of the edge: it stays.
+            anna = Small(floats ? 30.5f : 31.5f);
+            Play(1);
+            Assert.AreEqual((BellMood.Hangs, was, floats), (Moods[0], bells.Bells[0].X, bells.Bells[0].Floats));
+            OneBelow(was);
+            Play(0.3, () => Assert.AreEqual(floats, bells.Bells[0].Floats));
+            Assert.AreEqual(BellMood.Wakes, Moods[0]);
+            Play(0.7);
+            Assert.AreEqual((Mob, floats ? SleepyBells.FloatingDamage : SleepyBells.Damage), (hits[0].Enemy, hits[0].Damage));
+        }
+
+        [Test]
+        public void OneThatHasWokenFallsAsHappyAsItHung([Values] bool floats)
+        {
+            Roof(35);
+            anna = Small(floats ? 45.5f : 25.5f);
+            Play(Tick);
+            OneBelow(anna.X);
+            Play(0.1);
+            Assert.AreEqual(BellMood.Wakes, Moods[0]);
+            anna = Small(floats ? 25.5f : 45.5f);
+            Play(0.6);
+            Assert.AreEqual(floats ? SleepyBells.FloatingDamage : SleepyBells.Damage, hits[0].Damage);
+        }
+
+        [Test]
+        public void WhereItsOwnCeilingIsDugAwayItLooksForAnotherHoweverNear([Values] bool another)
+        {
+            Play(Tick);
+            world[new Spot(30, 6)] = default;
+            if (another)
+                world[new Spot(30, 7)] = new Block(BlockKind.Stone);
+            Play(0.5);
+            Assert.AreEqual((BellMood.Hangs, !another), (Moods[0], bells.Bells[0].Floats));
+            Assert.AreEqual(another ? 7 - SleepyBells.Radius : 1.8f + SleepyBells.FloatsAbove, bells.Bells[0].Y, 0.01f);
+        }
+
+        [Test]
+        public void OneThatFloatsHangsUnderTheBlockThatIsPutOverIt()
+        {
+            Hall(null);
+            Play(Tick);
+            world[new Spot(30, 6)] = new Block(BlockKind.Stone);
+            Play(0.5);
+            Assert.AreEqual((BellMood.Hangs, false), (Moods[0], bells.Bells[0].Floats));
+            Assert.AreEqual(6 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+            Assert.IsTrue(bells.Bells[1].Floats);
         }
 
         [Test]
@@ -432,6 +501,22 @@ namespace Lantern.Tests.Rules
             world[new Spot(30, 2)] = default;
             Play(1);
             Assert.AreEqual(1, hits.Count);
+        }
+
+        [Test]
+        public void ABlockToTheSideHidesWhoeverStandsBehindIt()
+        {
+            OnlyTheMiddleOne();
+            // Nothing is under the bell. The straight line to the Mob goes through this Block.
+            world[new Spot(31, 3)] = new Block(BlockKind.Stone);
+            enemies.Add((Mob, Small(31.5f)));
+            Play(3, () => Assert.AreEqual(BellMood.Hangs, Moods[0]));
+            world[new Spot(31, 3)] = default;
+            Play(1);
+            Assert.AreEqual(1, hits.Count);
+            // It bent towards it on the way, and says where it came from.
+            Assert.AreEqual(30.5f, columns[0].From);
+            Assert.Greater(columns[0].At, 30.8f);
         }
 
         [Test]

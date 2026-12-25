@@ -113,8 +113,8 @@ new = '(far > 0 || far > Thin'
 [[break]]
 name = "one in a Block looks for another place"
 file = "game/Assets/Lantern/Rules/SleepyBells.cs"
-old = ' || far > Thin && IsInABlock(world, bell))'
-new = ')'
+old = ' || far > Thin && IsInABlock(world, bell) ||'
+new = ' ||'
 
 [[break]]
 name = "it glides at its speed"
@@ -288,3 +288,39 @@ name = "a weak back asks where it fell from"
 file = "game/Assets/Lantern/Rules/SleepyBells.cs"
 old = 'bell.X, bell.Y, bell.FromX));'
 new = 'bell.X, bell.Y, bell.X));'
+
+[[break]]
+name = "one that floats hangs under a new ceiling over it"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+? !place.Floats && Math.Abs(place.X - bell.X) <= Thin'''
+new = '''
+? false'''
+
+[[break]]
+name = "what is over its player alone does not move one that floats"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+ && Math.Abs(place.X - bell.X) <= Thin'''
+new = '''
+'''
+
+[[break]]
+name = "where its own ceiling is gone it looks for another"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+bell.X, bell.Y + Radius + Thin, 0f, platformsStop: false) == null;'''
+new = '''
+bell.X, bell.Y + Radius + Thin, 0f, platformsStop: false) == null && false;'''
+
+[[break]]
+name = "a bell is as happy as where it hangs"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+                for (int i = 1; i <= steps; i++)
+                    Go('''
+new = '''
+                if (place is { } known && IsUp(bell))
+                    bell.Floats = known.Floats;
+                for (int i = 1; i <= steps; i++)
+                    Go('''
