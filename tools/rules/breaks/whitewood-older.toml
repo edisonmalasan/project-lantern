@@ -1,0 +1,49 @@
+# Older planted mistakes that this branch changed: counted again.
+
+[[break]]
+name = "a bell hits"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0), hit.FromX, fromAbove: true);'
+new = ';'
+
+[[break]]
+name = "a Helper's hit counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);"
+new = ";"
+
+[[break]]
+name = "a kill of the Kettle is a Helper's"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "fromX, byHelper: true, fromAbove"
+new = "fromX, byHelper: false, fromAbove"
+
+[[break]]
+name = "the Turnip Grin is Chiming"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller'
+new = 'ItemKind.OneMoreCoat or ItemKind.SnowRoller'
+
+[[break]]
+name = "a back is where the attacker is now, not where the blow began"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'answer.Damage, from?.X, fromY'
+new = 'answer.Damage, asked.Seen.X, fromY'
+
+[[break]]
+name = "it bursts under nobody who has fallen"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '!player.HasFallen && BurstsAt('
+new = 'player.Id >= 0 && BurstsAt('
+
+[[break]]
+name = "it bursts only from loose ground"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'return IsIn(world, digger, at);'
+new = 'return true;'
+
+[[break]]
+name = "it bursts within one across"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '((BurstShape)digger.Attack).Wide / 2f'
+new = '((BurstShape)digger.Attack).Wide / 2f + 1'
