@@ -1,0 +1,254 @@
+# The Sleepy Bells under their ceiling, without messages (#80). See tools/break_rules.py.
+
+[[break]]
+name = "a ring counts once in three seconds"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '!placed || now < rungAt + RingsEvery - Same'
+new = '!placed'
+
+[[break]]
+name = "whoever is too far off rings none"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '&& WeaponHost.Gap(swinger, bell.X, bell.Y) <= RingNear'
+new = '&& WeaponHost.Gap(swinger, bell.X, bell.Y) <= 2 * RingNear'
+
+[[break]]
+name = "only one that hangs can be rung"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '!Array.Exists(bells, bell => IsUp(bell) && '
+new = '!Array.Exists(bells, bell => '
+
+[[break]]
+name = "a ring lets go of those that hang alone"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+                if (IsUp(bell))
+                {
+                    bell.WokeAt'''
+new = '''
+                {
+                    bell.WokeAt'''
+
+[[break]]
+name = "a rung one waits two seconds too"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+                    bell.WokeAt = now;
+                    bell.Target = null;'''
+new = '                    bell.Target = null;'
+
+[[break]]
+name = "a rung one takes who is there now"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+                    bell.Target = null;
+                    Drop'''
+new = '                    Drop'
+
+[[break]]
+name = "rung they bend further"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'Drop(bell, BendsRung, now);'
+new = 'Drop(bell, Bends, now);'
+
+[[break]]
+name = "they wait for a Ghost"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'stands ? PlaceOf(world, owner, bell.Aside) : ((float, float, bool)?)null'
+new = 'PlaceOf(world, owner, bell.Aside)'
+
+[[break]]
+name = "a long step is many short ones"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '(int)Math.Ceiling(dt / Longest - Same)'
+new = '1'
+
+[[break]]
+name = "it hangs again after its time"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+if (now >= bell.Since + HangsAgain - Same)
+'''
+new = '''
+if (now >= bell.Since + HangsAgain / 2)
+'''
+
+[[break]]
+name = "it hangs again where it hung"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'Hang(bell, bell.FromX, bell.FromY, now);'
+new = 'Hang(bell, bell.X, bell.Y, now);'
+
+[[break]]
+name = "none lets go over a Ghost"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+                if (bell.Mood == BellMood.Wakes)
+                    Hang(bell, bell.X, bell.Y, now);
+                return;'''
+new = '                return;'
+
+[[break]]
+name = "it wakes before it falls"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'if (now >= bell.Since + Wakes - Same)'
+new = 'if (now >= bell.Since)'
+
+[[break]]
+name = "awake it bends no further than it sees"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+Drop(bell, Bends, now);
+                return;'''
+new = '''
+Drop(bell, BendsRung, now);
+                return;'''
+
+[[break]]
+name = "a small step moves none"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '(far > Follows || far > Thin'
+new = '(far > 0 || far > Thin'
+
+[[break]]
+name = "one in a Block looks for another place"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = ' || far > Thin && IsInABlock(world, bell))'
+new = ')'
+
+[[break]]
+name = "it glides at its speed"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '(float)(GlideSpeed * dt)'
+new = '(float)(2 * GlideSpeed * dt)'
+
+[[break]]
+name = "none wakes while it glides"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+                }
+                return;
+            }
+            if (now >= bell.WokeAt'''
+new = '''
+                }
+            }
+            if (now >= bell.WokeAt'''
+
+[[break]]
+name = "two seconds from one waking to the next"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'now >= bell.WokeAt + WakesEvery - Same && Choose'
+new = 'Choose'
+
+[[break]]
+name = "it bends after its target"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'toX += (wanted - bell.X)'
+new = 'toX += 0 * (wanted - bell.X)'
+
+[[break]]
+name = "it bends no further than it may"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'Math.Max(bell.FromX - bell.Bend, Math.Min(bell.FromX + bell.Bend, body.X))'
+new = 'body.X'
+
+[[break]]
+name = "a Block stops it"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'met != null || block != null || '
+new = 'met != null || '
+
+[[break]]
+name = "it falls through Platforms"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'toX, toY, Thin, platformsStop: false)'
+new = 'toX, toY, Thin, platformsStop: true)'
+
+[[break]]
+name = "the first it meets"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '!(met?.Top >= body.Y + body.Height / 2f)'
+new = '!(met?.Top < body.Y + body.Height / 2f)'
+
+[[break]]
+name = "one that floats does less"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'bell.Floats ? FloatingDamage : Damage'
+new = 'Damage'
+
+[[break]]
+name = "a ceiling twelve up at the most"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'head + Ceiling + CellCast.Hair'
+new = 'head + 2 * Ceiling'
+
+[[break]]
+name = "a Platform is no ceiling"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'CellCast.Hair, 0f, platformsStop: false)'
+new = 'CellCast.Hair, 0f, platformsStop: true)'
+
+[[break]]
+name = "in the rock there is no ceiling"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'met.Along > 0 && world.Contains'
+new = 'world.Contains'
+
+[[break]]
+name = "the top of the World is no ceiling"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'met.Along > 0 && world.Contains(met.Spot)'
+new = 'met.Along > 0'
+
+[[break]]
+name = "it hangs under the ceiling"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'met.Y - Radius, false'
+new = 'met.Y, false'
+
+[[break]]
+name = "it floats three over the head"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'head + FloatsAbove, true'
+new = 'head, true'
+
+[[break]]
+name = "the one its player hit first"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'enemy == marked ? -1 : across'
+new = 'across'
+
+[[break]]
+name = "no further to the side than it sees"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'Math.Abs(across) > bend || down'
+new = 'down'
+
+[[break]]
+name = "only what is below it"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '|| down <= 0 ||'
+new = '||'
+
+[[break]]
+name = "nobody under the first Block"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '|| body.Y < floor ||'
+new = '||'
+
+[[break]]
+name = "the nearest"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '''
+|| away >= best
+'''
+new = '''
+|| nearest != null
+'''
+
+[[break]]
+name = "in clear view"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '                    || CellCast.First(world, bell.X, bell.Y, body.X, body.Y, 0f, platformsStop: false) != null)'
+new = '                    )'

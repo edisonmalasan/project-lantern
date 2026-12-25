@@ -263,8 +263,8 @@ namespace Lantern.Tests.Rules
         public void HoweverLongAStepIsItDoesTheSame([Values(0.01, 0.05, 0.25)] double step)
         {
             OneBelow();
-            Play(10.2, step: step);
-            Assert.AreEqual(5, hits.Count);
+            Play(20.2, step: step);
+            Assert.AreEqual(10, hits.Count);
         }
 
         [Test]
@@ -356,6 +356,28 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NobodyBelowTheFirstBlockUnderItIsSeenThoughItCouldSeePast()
+        {
+            OnlyTheMiddleOne();
+            world[new Spot(30, 2)] = new Block(BlockKind.Stone);
+            enemies.Add((Mob, Small(31.9f)));
+            Play(1);
+            Assert.AreEqual(BellMood.Hangs, Moods[0]);
+            world[new Spot(30, 2)] = default;
+            Play(1);
+            Assert.AreEqual(1, hits.Count);
+        }
+
+        [Test]
+        public void WhatIsAboveItIsLeftAlone()
+        {
+            Hall(null);
+            enemies.Add((Mob, Small(30.5f, 8)));
+            Play(1);
+            Assert.AreEqual(BellMood.Hangs, Moods[0]);
+        }
+
+        [Test]
         public void ItFallsThroughPlatforms()
         {
             for (int x = 0; x < 80; x++)
@@ -373,6 +395,15 @@ namespace Lantern.Tests.Rules
             bells.Mark(Mob);
             Play(1);
             Assert.AreEqual((Other, 1), (hits[0].Enemy, hits.Count), "it was meant for the one below");
+        }
+
+        [Test]
+        public void OfTwoItTouchesInOneStepItHitsTheUpperOne([Values(0.01, 0.0125, 0.015, 0.02)] double step, [Values] bool first)
+        {
+            enemies.Add((first ? Other : Mob, Small(30.5f, first ? 1.42f : 1.4f)));
+            enemies.Add((first ? Mob : Other, Small(30.5f, first ? 1.4f : 1.42f)));
+            Play(1, step: step);
+            Assert.AreEqual(Other, hits.Single().Enemy);
         }
 
         [Test]
@@ -417,6 +448,17 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(30.5f, bells.Bells[0].X);
             Play(3);
             Assert.AreEqual(50.5f, bells.Bells[0].X);
+        }
+
+        [Test]
+        public void OneThatHasWokenDoesNotLetGoOnceTheyHaveFallen()
+        {
+            OneBelow();
+            Play(0.2);
+            Assert.AreEqual(BellMood.Wakes, Moods[0]);
+            Play(1, stands: false);
+            Assert.AreEqual(BellMood.Hangs, Moods[0]);
+            CollectionAssert.IsEmpty(hits);
         }
 
         [Test]
@@ -483,6 +525,31 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(2, hits.Count);
             // Waking 0.4 s and falling 0.18 s after those 2.
             Assert.AreEqual(rung + 2.58, hits[1].At, 0.06);
+        }
+
+        [Test]
+        public void OneThatFallsAlreadyFallsOnWhenTheOthersAreRung()
+        {
+            OneBelow();
+            Play(0.5);
+            double since = bells.Bells[0].Since;
+            Assert.AreEqual(BellMood.Falls, Moods[0]);
+            Assert.IsTrue(bells.Ring(new Body(28.5f, 5.7f, 0.2f, 0.8f), now));
+            Assert.AreEqual((BellMood.Falls, since), (Moods[0], bells.Bells[0].Since));
+            CollectionAssert.AreEqual(new[] { BellMood.Falls, BellMood.Falls }, Moods.Skip(1));
+        }
+
+        [Test]
+        public void ARungOneTakesWhoeverIsThereNow()
+        {
+            OnlyTheMiddleOne();
+            OneBelow();
+            Play(0.1);
+            Assert.AreEqual(BellMood.Wakes, Moods[0]);
+            enemies[0] = (Other, Small(31.9f));
+            bells.Ring(Swinger(0.1f), now);
+            Play(0.4);
+            Assert.AreEqual(Other, hits.Single().Enemy);
         }
 
         [Test]
