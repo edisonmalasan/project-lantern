@@ -10,10 +10,11 @@ namespace Lantern.Rules
         private const double BossStuckFor = StuckFor / 2;
 
         /// <summary>
-        /// Until then this boss is Stuck: it does not go, hop or fly on, but it can attack. Its own code sees to it. A Mob's
-        /// is in MobState.StuckUntil.
+        /// Until then this body of a boss is Stuck: it does not go, hop or fly on, but it can attack. The boss's own code sees
+        /// to it. The second is the number of its BossPart, 0 for the boss himself; never a bulge, but the body it is in.
+        /// A Mob's is in MobState.StuckUntil.
         /// </summary>
-        public event Action<int, double> BossSticks;
+        public event Action<int, byte, double> BossSticks;
 
         private void HoldFast(HitTarget target)
         {
@@ -24,7 +25,7 @@ namespace Lantern.Rules
             double until = clock + (target.IsBoss ? BossStuckFor : StuckFor);
             MobStops.Stops(enemy, until);
             if (target.IsBoss)
-                BossSticks?.Invoke(target.Number, until);
+                BossSticks?.Invoke(target.Number, target.Part, until);
             else
                 MobsThere.Change(enemy, MobsThere[enemy].Stuck(until));
         }
