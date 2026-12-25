@@ -171,5 +171,95 @@ namespace Lantern.Tests.Rules
             CamelSteps(turns, 1);
             Assert.AreEqual((MobAct.Rests, false), (Mobs[id].Act, turns.Has(id)));
         }
+
+        [Test]
+        public void OnlyTheCaptiveCanDashOutAndAnOldCamelCatchCannotComeBack()
+        {
+            Pc reed = Joined(1, 165), friend = Joined(2, 169);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            byte[] start = reed.ToGuest.Sent.Last(m => m[0] == 129);
+            reed.Guest.StepNoose(reed.Body, now, Tick, true);
+            byte[] dash = reed.ToHost.Sent.Last(m => m[0] == 56);
+            reed.ToHost.Cut();
+            reed.Guest.Hear(start);
+            Assert.IsNull(reed.Guest.CaughtBy(id));
+            var wrong = (byte[])dash.Clone();
+            BitConverter.GetBytes((ushort)2).CopyTo(wrong, 1);
+            host.Hear(2, wrong);
+            Assert.AreEqual(MobAct.Tight, Mobs[id].Act);
+            host.Hear(1, dash);
+            Assert.AreEqual(MobAct.Rests, Mobs[id].Act);
+            CamelSteps(turns, 80);
+            Assert.AreEqual(MobAct.Goes, Mobs[id].Act);
+            CamelSteps(turns, 58);
+            Assert.AreEqual(1, reed.Guest.CaughtBy(id));
+            BitConverter.GetBytes(1000).CopyTo(dash, 3);
+            host.Hear(1, dash);
+            Assert.AreEqual(MobAct.Tight, Mobs[id].Act);
+            host.Hurt(1, 200, HurtFrom.NoArmourHelps);
+            Assert.AreEqual((MobAct.Rests, false), (Mobs[id].Act, turns.Has(id)));
+            Play(0.4);
+            Assert.IsNull(friend.Guest.CaughtBy(id));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void AWallAcrossATightCamelRopeOrDepartureLetsGo(bool wall)
+        {
+            Pc reed = Joined(1, 165);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            Assert.AreEqual(1, reed.Guest.CaughtBy(id));
+            if (wall)
+            {
+                Wall(163);
+                CamelSteps(turns, 1);
+            }
+            else
+                Leave(reed);
+            Assert.AreEqual((MobAct.Rests, false), (Mobs[id].Act, turns.Has(id)));
+        }
+
+        [Test]
+        public void ACamelCanOnlyWarnInSightAndTheTurnEndsIfItIsMoved()
+        {
+            Pc reed = Joined(1, 165);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            Wall(163);
+            host.StepCamels(turns);
+            Assert.IsFalse(turns.Has(id));
+            Move(reed, 153);
+            host.StepCamels(turns);
+            Assert.IsFalse(turns.Has(id));
+            Move(reed, 155);
+            host.StepCamels(turns);
+            Assert.AreEqual((MobAct.Warns, false), (Mobs[id].Act, Mobs[id].FacesRight));
+            Mobs.Set(id, Mobs[id].At(161, Mobs[id].Y, false));
+            CamelSteps(turns, 1);
+            Assert.AreEqual((MobAct.Rests, false), (Mobs[id].Act, turns.Has(id)));
+        }
+
+        [Test]
+        public void CamelKicksEndAtCoverAndTheRopeIsThinnerThanTheLoop()
+        {
+            int id = CamelAt();
+            MobState it = Mobs[id].At(160, Ground + 0.95f, true).Doing(MobAct.Tight, 1);
+            Wall(162);
+            Assert.AreEqual(0.8f, Camel.Kick(it, truth, objects, true).Width, 0.0001);
+            Assert.AreEqual(2, Camel.Kick(it, truth, objects, false).Width);
+            Assert.AreEqual(1.4f, Camel.Kick(it, truth, objects, false).Height);
+            var friend = new Body(165, Ground + 1.5f, 1, 1);
+            HitTarget? At(float y) => Camel.Touches(id, it, new Body(163, Ground + y, 0.1f, 0.1f), friend);
+            Assert.IsNull(At(1.71f));
+            Assert.AreEqual(Camel.Rope, At(1.69f).Value.Part);
+            Assert.AreEqual(Camel.Buttons, Camel.Touches(id, it, new Body(160.24f, Ground + 1, 0.01f, 1)).Value.Part);
+            Assert.AreEqual(0, Camel.Touches(id, it, new Body(160.26f, Ground + 1, 0.01f, 1)).Value.Part);
+        }
     }
 }
