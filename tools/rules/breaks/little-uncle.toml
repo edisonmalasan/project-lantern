@@ -329,7 +329,7 @@ new = ''
 name = "the baton does not mark for him"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = 'Uncles.Mark(player, enemy);'
-new = ''
+new = '{ }'
 
 [[break]]
 name = "he stays when his player leaves"
