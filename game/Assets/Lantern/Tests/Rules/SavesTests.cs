@@ -1257,7 +1257,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, chest.PutAllIn(who.Bag));
             SavedCharacter again = OpenedFrom(Saves.KnownKinds, who.Bag);
 
-            Assert.AreEqual(1, chest.CountOf(hammer.Kind));
+            Assert.AreEqual(1, Enumerable.Range(0, Chest.Places).Count(place => chest[place].Kind == hammer.Kind));
             Assert.IsNull(again.Bag.Worn(Tool.Hammer));
             CollectionAssert.IsEmpty(HammersOf(again));
         }
