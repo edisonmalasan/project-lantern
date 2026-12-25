@@ -9,6 +9,14 @@
   {"stage": 7, "weapon": 78, "health": 270, "armour": 85, "hit": 100, "mob": 390},
   {"stage": 8, "weapon": 110, "health": 300, "armour": 100, "hit": 120, "mob": 550}
  ],
+ "dunes": {
+  "Sand Gulp": ["usual", 1], "Kind Shade": ["large", 2], "Nobody's Tracks": ["small", 1],
+  "Pantomime Camel": ["large", 1], "Loose End": ["usual", 1], "Four-Hump": ["harmless", 0]
+ },
+ "land_weapons": {
+  "Conker": "Steel", "Icicle": "Steel", "Thigh Bone": "Steel", "Snow Roller": "Shot",
+  "Camel Spit": "Spark", "Cold Nose": "Helper", "Long Sting": "Line"
+ },
  "classes": {
   "Steel": {"strength": 100, "lands": 16},
   "Shot": {"strength": 60, "lands": 27},
