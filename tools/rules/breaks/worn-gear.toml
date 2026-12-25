@@ -1,0 +1,132 @@
+# Places to wear things, the first Armour, and how it is written down (#76, slice b). How this works: tools/break_rules.py
+
+[[break]]
+name = "a set needs boots"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = ' && set == Of(WearKind.Boots)'
+new = ''
+
+[[break]]
+name = "a set needs a coat"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'set == Of(WearKind.Coat) && '
+new = ''
+
+[[break]]
+name = "a tool goes into no other place"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'isTool ? wanted.HasValue : '
+new = '!isTool && '
+
+[[break]]
+name = "the place they ask for counts"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'wanted ?? new WearPlace(item.Worn)'
+new = 'new WearPlace(item.Worn)'
+
+[[break]]
+name = "only what they saw is taken off"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'seen == null || Worn(where) != seen || '
+new = 'Worn(where) == null || '
+
+[[break]]
+name = "what is taken off needs room"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = ' || !Lay(new Stack(seen, 1)).IsNothing'
+new = ''
+
+[[break]]
+name = "what is taken off is worn no longer"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            gear.Remove(where);
+'''
+new = ''
+
+[[break]]
+name = "taking off is sent"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            gear.Remove(where);
+            Version++;
+'''
+new = '''            gear.Remove(where);
+'''
+
+[[break]]
+name = "an opened bag brings its gear"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            gear = read.gear;
+'''
+new = ''
+
+[[break]]
+name = "one place of each kind"
+file = "game/Assets/Lantern/Rules/WearPlace.cs"
+old = ' && Number == 0'
+new = ''
+
+[[break]]
+name = "only places we know"
+file = "game/Assets/Lantern/Rules/WearPlace.cs"
+old = '&& Kind <= WearKind.Boots '
+new = ''
+
+[[break]]
+name = "only what belongs there"
+file = "game/Assets/Lantern/Rules/WearPlace.cs"
+old = ' && Item.Of(thing.Kind).Worn == Kind'
+new = ''
+
+[[break]]
+name = "only an open place"
+file = "game/Assets/Lantern/Rules/WearPlace.cs"
+old = 'IsOpen && Item'
+new = 'Item'
+
+[[break]]
+name = "old bags have no gear"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (version >= 3)'
+new = 'if (version >= 2)'
+
+[[break]]
+name = "each place once, in order"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (where.CompareTo(last) <= 0)'
+new = 'if (where.CompareTo(last) < 0)'
+
+[[break]]
+name = "places in order"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (where.CompareTo(last) <= 0)'
+new = 'if (where.CompareTo(last) == 0)'
+
+[[break]]
+name = "a coat has its own Armour"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'WearKind.Coat => coat['
+new = 'WearKind.Coat => cageOrBoots['
+
+[[break]]
+name = "a cage of stage 2 has 3"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = '{ 0, 1, 3, 6,'
+new = '{ 0, 1, 2, 6,'
+
+[[break]]
+name = "a coat of stage 8 has 40"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = '28, 35, 40 }'
+new = '28, 35, 39 }'
+
+[[break]]
+name = "boots are Armour"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'WearKind.Cage or WearKind.Boots =>'
+new = 'WearKind.Cage =>'
+
+[[break]]
+name = "the cage costs 20 pearls"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = '(ItemKind.SiltPearl, 20)'
+new = '(ItemKind.SiltPearl, 10)'

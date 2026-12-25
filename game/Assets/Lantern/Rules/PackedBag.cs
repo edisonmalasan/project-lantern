@@ -92,6 +92,8 @@ namespace Lantern.Rules
                     bag.PutOnTheFirstTools();
                 else
                     ReadTools(reader, bag);
+                if (version >= 3)
+                    ReadGear(reader, bag);
                 if (reader.BaseStream.Position != length)
                     throw new InvalidDataException("This bag has more in it than it says.");
                 return bag;

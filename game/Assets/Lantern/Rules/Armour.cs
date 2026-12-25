@@ -26,7 +26,7 @@ namespace Lantern.Rules
         public static int Of(Thing piece) => piece == null ? 0 : Item.Of(piece.Kind).Worn switch
         {
             WearKind.Cage or WearKind.Boots => cageOrBoots[piece.Stage],
-            WearKind.Coat => 0 * coat[piece.Stage],
+            WearKind.Coat => coat[piece.Stage],
             _ => 0
         };
 

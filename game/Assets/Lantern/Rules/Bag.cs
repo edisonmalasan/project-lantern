@@ -83,7 +83,7 @@ namespace Lantern.Rules
             Item item = Item.Of(seen.Kind);
             WearPlace where = wanted ?? new WearPlace(item.Worn);
             bool isTool = item.Tool != Tool.None;
-            if (!isTool || wanted.HasValue)
+            if (isTool ? wanted.HasValue : !where.Fits(seen))
                 return false;
             Thing old = isTool ? Worn(item.Tool) : Worn(where);
             if (old == seen)
@@ -106,7 +106,11 @@ namespace Lantern.Rules
         /// <summary>Takes off what they saw there, into the bag. False if it is another by now, or there is no room.</summary>
         public bool TakeOff(WearPlace where, Thing seen)
         {
-            return false;
+            if (seen == null || Worn(where) != seen || !Lay(new Stack(seen, 1)).IsNothing)
+                return false;
+            gear.Remove(where);
+            Version++;
+            return true;
         }
 
         /// <summary>For a bag that is being opened. Throws if it cannot be worn there.</summary>
