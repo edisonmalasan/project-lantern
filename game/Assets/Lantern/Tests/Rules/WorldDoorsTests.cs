@@ -111,6 +111,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ADoorInTheOpenSaysOnEveryPcThatThereIsTooMuchBehindIt()
+        {
+            objects.Put(new WorldObject(ItemKind.Door, RoomDoor));
+            Pc reed = Joined(1), wick = JoinedHere(2, 159.5f, NewCharacter("Wick"));
+            Opens(reed);
+            Opens(wick);
+            Assert.AreEqual((true, true), (reed.Guest.DoorSays.TooLarge, wick.Guest.DoorSays.TooLarge));
+            Assert.AreEqual(All(harbour.Rooms.ReportFor(RoomDoor, 160)), All(reed.Guest.DoorSays));
+        }
+
+        [Test]
         public void WhoMovesInIsToldToWhoLooks()
         {
             ARoomRoundThem();
@@ -157,6 +168,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ClosingACardIgnoresALateReportAndStopsCheckingTheRoom()
+        {
+            ARoomRoundThem();
+            Pc reed = Joined(1);
+            Opens(reed);
+            // Refreshing the same card must not leave the first watch behind either.
+            Opens(reed);
+            byte[] late = reed.ToGuest.Sent.Last(message => message[0] == 131);
+            reed.Guest.StopWatching(reed.Body);
+            reed.Guest.Hear(late);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
+            Assert.IsNull(reed.Guest.DoorSays);
+            Play(1);
+            int looks = harbour.Rooms.Looks;
+            Becomes(FarWall, default);
+            Play(1);
+            Assert.AreEqual(looks, harbour.Rooms.Looks);
+        }
+
+        [Test]
         public void ANewCardShutsTheOneBefore()
         {
             ARoomRoundThem();
@@ -166,13 +197,18 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1, 162.2f);
             Opens(reed);
             Assert.AreEqual(RoomDoor, reed.Guest.DoorSays.Door);
+            byte[] late = reed.ToGuest.Sent.Last(message => message[0] == 131);
             // Both are asked for at once: the answer to the first is for a card that is not open any longer.
             reed.Guest.WatchDoor(RoomDoor, reed.Body);
             Opens(reed, second);
+            reed.Guest.Hear(late);
             Assert.AreEqual(second, reed.Guest.DoorSays.Door);
+            Pc wick = Joined(2, 159.5f);
+            Opens(wick);
             int told = CardsTold(reed);
             Becomes(new Spot(RoomX + 1, Ground + 3), default);
             Play(1);
+            Assert.AreEqual(2, CardsTold(wick), "The first room changed, so its watcher heard again.");
             Assert.AreEqual((second, told), (reed.Guest.DoorSays.Door, CardsTold(reed)), "The hole is behind the first door only.");
         }
 
@@ -198,6 +234,8 @@ namespace Lantern.Tests.Rules
             Opens(reed);
             Assert.IsNotNull(reed.Guest.DoorSays);
             Assert.AreEqual(Refusal.None, reed.Guest.TakeObject(RoomDoor, reed.Body));
+            if (isTheHosts)
+                Assert.IsNull(reed.Guest.DoorSays, "the object is gone before the next report");
             Play(1);
             Assert.AreEqual((false, (RoomReport)null), (reed.Guest.IsDoorWatched, reed.Guest.DoorSays));
             // Another one in the same place is another door.
@@ -227,6 +265,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ADoorsUpperCellWaitsForItsOwnChunk()
+        {
+            var bottom = new Spot(162, 159);
+            var top = new Spot(162, 160);
+            objects.Put(new WorldObject(ItemKind.Door, bottom));
+            Pc near = Joined(1), far = Joined(2, 10);
+            // Objects travel with their feet. Only that first Chunk has arrived.
+            Chunk first = Chunk.Of(bottom);
+            far.Guest.Hear(near.ToGuest.Sent.First(message => message[0] == 66
+                && System.BitConverter.ToUInt16(message, 1) == first.X && System.BitConverter.ToUInt16(message, 3) == first.Y));
+            Assert.IsTrue(far.Guest.Ground.IsUnknown(top));
+            Assert.AreEqual(ObjectKind.Door, far.Guest.Objects[top].Kind);
+            Assert.AreEqual(Refusal.NothingThere, far.Guest.WatchDoor(top, far.Body));
+        }
+
+        [Test]
         public void ADoorThatIsFarOrNoneIsNotLookedAt()
         {
             ARoomRoundThem();
@@ -239,7 +293,10 @@ namespace Lantern.Tests.Rules
             Body near = reed.Body;
             host.See(1, reed.Body = new Body(170, near.Y, 0.8f, 0.8f));
             Assert.AreEqual(Refusal.None, reed.Guest.WatchDoor(RoomDoor, reed.Body));
+            Play(2);
+            Assert.AreEqual(Refusal.None, reed.Guest.WatchDoor(RoomDoor, near));
             Play(1);
+            Assert.AreEqual(0, CardsTold(reed), "A distant player cannot claim to stand beside the door.");
             host.See(1, reed.Body = near);
             Play(2);
             Assert.AreEqual((0, (RoomReport)null), (CardsTold(reed), reed.Guest.DoorSays));

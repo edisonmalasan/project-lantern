@@ -50,12 +50,12 @@ asked.There.X);
 new = 'asked.There.X);'
 
 [[break]]
-name = "who shuts a card is told on"
+name = "the Host keeps checking a room after its card is shut"
 file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
 old = '''
-                rooms.Stop(guest.Watch);
-            guest.Watch = null;'''
-new = '                rooms.Stop(guest.Watch);'
+            if (guest.Watch != null)
+                rooms.Stop(guest.Watch);'''
+new = ''
 
 [[break]]
 name = "everybody hears of every door"
