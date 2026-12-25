@@ -103,6 +103,8 @@ namespace Lantern.Rules
         /// <summary>To kick a Helper that whistles.</summary>
         Kick = 8,
         /// <summary>To hang the Porch Light or click it off.</summary>
-        HoldLamp = 9
+        HoldLamp = 9,
+        /// <summary>To hit a stuck flame.</summary>
+        HitFlame = 10
     }
 }
