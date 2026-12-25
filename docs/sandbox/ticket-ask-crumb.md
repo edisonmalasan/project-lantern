@@ -153,7 +153,7 @@ One conversation is from opening Crumb's list to closing it. The player's own PC
 
 The Guests do not know enough: a Forge 2 may stand in a Chunk they never got. So the Host works out the line and the rumours and says them.
 
-- **`Advice`, a message from the Host to everybody, number from the Producer:** one byte for the line, one byte for how many rumours, and one for each. To whoever comes in, and to all when something of it changes. The Host looks once a second (W); that is soon enough, and cheap.
+- **`Advice` = 137, a message from the Host to everybody:** one byte for the line, one byte for how many rumours, and one for each. To whoever comes in, and to all when something of it changes. The Host looks once a second (W); that is soon enough, and cheap.
 - **No request.** Asking changes nothing.
 - The numbers of `AdviceLine` and `Rumour` are sent and `AdviceLine` is saved too: never change one, add new ones at the end. **The order in which Crumb tells them is the table's, not the numbers'.**
 - `Messages.Version` goes up once: the Producer gives the number at the merge.
@@ -330,5 +330,4 @@ The letter box and Dot's notice board · the notebook · asking about any thing 
 
 ## For the Producer
 
-1. **One number:** the Host's message `Advice`. No request.
-2. **2H and 2I both add to the character's file.** If 2H is not merged when slice 2 is ready, one `SaveFile` version could serve both, but only if they are merged together.
+**2H and 2I both add to the character's file.** If 2H is not merged when slice 2 is ready, one `SaveFile` version could serve both, but only if they are merged together.
