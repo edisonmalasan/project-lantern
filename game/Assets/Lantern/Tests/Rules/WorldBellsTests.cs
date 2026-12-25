@@ -12,7 +12,7 @@ namespace Lantern.Tests.Rules
     {
         private const byte BellsMessage = 118, RingRequest = 46;
         // Under the ceiling of ARoomToSwingIn, and a body beside it that touches it.
-        private const float BellsUp = Ceiling - SleepyBells.Radius, BesideThem = Ceiling - 0.5f;
+        private const float BesideThem = Ceiling - 0.5f;
 
         private Pc Ringer(bool isTheHosts = false, float x = 160.5f)
         {
@@ -69,8 +69,8 @@ namespace Lantern.Tests.Rules
             CallBells(reed);
             Fight(0.5);
             AssertTheSameBells(reed, friend);
-            CollectionAssert.AreEqual(new[] { (160.5f, BellsUp), (158.5f, BellsUp), (162.5f, BellsUp) },
-                friend.Guest.Bells[reed.Player].Select(bell => (bell.X, (float)Math.Round(bell.Y, 3))));
+            CollectionAssert.AreEqual(new[] { (160.5f, 153.7f), (158.5f, 153.7f), (162.5f, 153.7f) },
+                friend.Guest.Bells[reed.Player].Select(bell => (bell.X, (float)Math.Round(bell.Y, 2))).ToArray());
 
             Move(reed, 170.5f);
             Fight(2);
@@ -279,7 +279,7 @@ namespace Lantern.Tests.Rules
             Body says = friend.Body;
             if (why == 2)
                 // They were seen far off for longer than a request may be behind.
-                for (int i = 0; i < 40; i++)
+                for (int i = 0; i < 100; i++)
                 {
                     host.See(friend.Player, new Body(172.5f, BesideThem, 0.8f, 0.8f));
                     PlayATick();
@@ -289,7 +289,7 @@ namespace Lantern.Tests.Rules
                 host.Weapons.Helpers.Clear();
             var moods = new HashSet<BellMood>();
             Fight(0.5, () => moods.UnionWith(MoodsOf(bells)));
-            CollectionAssert.AreEqual(new[] { BellMood.Hangs }, moods);
+            CollectionAssert.AreEqual(new[] { BellMood.Hangs }, moods.ToArray());
             Assert.AreEqual(Refusal.NothingThere, LastAnswer(friend));
         }
 

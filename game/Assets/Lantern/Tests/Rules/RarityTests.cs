@@ -59,6 +59,11 @@ namespace Lantern.Tests.Rules
                 if (special.Success && !weapons.ContainsKey(special.Groups[1].Value))
                     weapons.Add(special.Groups[1].Value, Named(special.Groups[2].Value));
             }
+            // And the table of all weapons: "| 2 | 43 | Sleepy Bells | Flock | Ticking | 2 |".
+            foreach (Match row in Regex.Matches(Sheets.Read("docs/sandbox/weapons-by-step.md"),
+                @"^\| \d+ \| \d+ \| ([^|*]+?) \| \w+ \| (Ticking|Chiming|Striking|Midnight) \| \d+ \|", RegexOptions.Multiline))
+                if (!weapons.ContainsKey(row.Groups[1].Value))
+                    weapons.Add(row.Groups[1].Value, Named(row.Groups[2].Value));
             // The Meadow's sheet says it in a sentence.
             Match boots = Regex.Match(Sheets.Read("docs/sandbox/meadow-mobs.md"), @"(Bouncing Boots) are (\w+), stage 1");
             weapons.Add(boots.Groups[1].Value, Named(boots.Groups[2].Value));
