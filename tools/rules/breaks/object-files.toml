@@ -457,9 +457,7 @@ new = '''        }
 [[break]]
 name = "a stone is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '''            if (!where.Fits(seen))
-                return false;
-'''
+old = ' && where.Fits(seen)'
 new = ''
 
 [[break]]
@@ -475,8 +473,8 @@ new = '''            if (seen == null)
 [[break]]
 name = "they change into the same"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'if (old == seen)'
-new = 'if (false)'
+old = ' && Worn(where) != seen'
+new = ''
 
 [[break]]
 name = "the old one takes over the mark"

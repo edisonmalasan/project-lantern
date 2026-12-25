@@ -19,8 +19,8 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// One thing that can be made, and what it takes. These are the recipes of the first World and the first of step 2; a test holds them to
-    /// tools/recipes.json, so change both together.
+    /// One thing that can be made, and what it takes. These are the recipes of the first World and the first of
+    /// step 2; a test holds them to tools/recipes.json, so change both together.
     /// </summary>
     public sealed class Recipe
     {

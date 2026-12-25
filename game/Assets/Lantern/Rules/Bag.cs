@@ -79,11 +79,9 @@ namespace Lantern.Rules
             if (!Holds(place, seen))
                 return false;
             WearPlace where = wanted ?? new WearPlace(Item.Of(seen.Kind).Worn);
-            if (!where.Fits(seen))
+            if (!MayWear(place, seen, where))
                 return false;
             Thing old = Worn(where);
-            if (old == seen)
-                return false;
             Stack rest = stacks[place].With(stacks[place].Count - 1);
             if (rest.IsNothing)
                 Set(place, old == null ? default : new Stack(old, 1), false);
@@ -95,6 +93,9 @@ namespace Lantern.Rules
             Version++;
             return true;
         }
+
+        /// <summary>Whether it is there, belongs there and is not worn there yet. Then only a full bag can be in the way.</summary>
+        internal bool MayWear(int place, Thing seen, WearPlace where) => Holds(place, seen) && where.Fits(seen) && Worn(where) != seen;
 
         /// <summary>Takes off what they saw there, into the bag. False if it is another by now, or there is no room.</summary>
         public bool TakeOff(WearPlace where, Thing seen)

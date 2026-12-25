@@ -613,7 +613,7 @@ namespace Lantern.Rules
                     int place = r.ReadByte();
                     Thing saw = Messages.ReadThing(r);
                     WearPlace where = Messages.ReadWearPlace(r);
-                    return asked => UseBag(asked, asked.Bag.Wear(place, saw, where));
+                    return asked => Wear(asked, place, saw, where);
                 }
                 case MessageKind.TakeOff:
                 {

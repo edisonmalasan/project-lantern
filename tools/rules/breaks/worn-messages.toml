@@ -42,8 +42,8 @@ new = 'Refusal.NoRoom'
 [[break]]
 name = "the Host puts it where they ask"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'asked.Bag.Wear(place, saw, where)'
-new = 'asked.Bag.Wear(place, saw)'
+old = 'Wear(asked, place, saw, where)'
+new = 'UseBag(asked, asked.Bag.Wear(place, saw))'
 
 [[break]]
 name = "a Ghost may take off"
@@ -142,3 +142,33 @@ old = '''Thing thing = character.Bag.Worn(where);
             if (!IsIn || thing == null)'''
 new = '''Thing thing = character.Bag.Worn(where);
             if (thing == null)'''
+
+[[break]]
+name = "nothing more is told of whoever is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'if (IsHere(guest))'
+new = 'if (true)'
+
+[[break]]
+name = "nothing more is told to a newcomer who is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'if (!IsHere(guest))'
+new = 'if (false)'
+
+[[break]]
+name = "a newcomer hears nothing more of whoever is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'if (!IsHere(one.Value))'
+new = 'if (false)'
+
+[[break]]
+name = "no room for the old piece is the reason"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'may ? Refusal.NoRoom : Refusal.Changed'
+new = 'Refusal.Changed'
+
+[[break]]
+name = "no room is the reason only if it could be worn"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'may ? Refusal.NoRoom : Refusal.Changed'
+new = 'Refusal.NoRoom'
