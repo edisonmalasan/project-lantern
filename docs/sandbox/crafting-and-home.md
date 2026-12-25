@@ -528,7 +528,14 @@ Every dish also gives 5% more health. **The fun:** ten minutes at the stove feed
 | Taut potion | 2 gale poppies, 1 moth thread | Swing faster: a tenth more speed on the thread |
 | Time potion | 1 pale spring, 2 cinderwort | Your other potion and dish last twice as long |
 
-**Rest potion:** gives back 30% of your health at once, then none works for 60 seconds. So Light stays the main way to heal, and somebody without Light still has one chance.
+**Rest potion:** gives back 30% of your health at once, then none works for 60 seconds. So Light stays the main way to heal, and somebody without Light still has one chance. **Exactly** (Game Designer, 2026-12-25, for #76):
+
+- **30% of your full health,** to the nearest, halves up, never above full. At full health it is refused and stays in the bag.
+- **It works at once,** without holding anything: while you run, hang on a thread or are snared, and in the middle of a blow, which goes on. Not as a Ghost, not when you have fallen, and not in the pause menu.
+- **A heal with Light goes on,** and both count. Only if the potion fills your health does the heal end, and then it costs nothing.
+- **The 60 seconds belong to all healing potions together,** also the strong one. They run on when you fall, wake, or leave and come back while the World is open. They are over when the World closes, and when a boss's fight starts anew because everybody had fallen: each try begins the same for all.
+- **Two ways to drink:** tap R (D-pad down) for the best healing potion in the bag, wherever it lies, or take it in your hand from the quick bar and press attack. While you must wait, R shows the seconds left and uses nothing up.
+- 99 fit in one place.
 
 ### Fishing: your thread is the line
 
