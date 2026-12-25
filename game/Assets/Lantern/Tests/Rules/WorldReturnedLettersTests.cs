@@ -366,6 +366,34 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(35, Mobs[id].Health);
         }
 
+        [TestCase(2.8, 66)]
+        [TestCase(3.1, 100)]
+        public void APostmanLetterKeepsItsFullHitWindowWhenHeWalksAway(double delay, int health)
+        {
+            Pc reed = Joined(1);
+            int id = ThrowLetters(0.2);
+            HurtBy hit = HurtBy.Letter(id, reed.Guest.Mobs[id], 1);
+            Mobs.Set(id, Mobs[id].Doing(MobAct.Goes, now));
+            Play(0.7);
+            double touched = now;
+            Play(delay);
+            reed.Guest.BeHit(hit, touched, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(health, Life(1).Health);
+        }
+
+        [Test]
+        public void APostmanLetterCannotBeBattedAfterItsFlightEvenWithClockSlack()
+        {
+            Pc reed = JoinedHere(1, 160.5f, Armed());
+            int id = ThrowLetters(1.04);
+            Blow blow = Swing(reed);
+            double after = Mobs[id].Since + 1.12;
+            reed.Guest.ReturnLetter(HurtBy.Mob(id, reed.Guest.Mobs[id]), blow, 2, after, reed.Body);
+            Play(1);
+            Assert.AreEqual(70, Mobs[id].Health);
+        }
+
         [Test]
         public void APostmanLetterTravelsTwentyBlocksASecondBackToHim()
         {
