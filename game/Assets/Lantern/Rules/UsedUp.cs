@@ -1,15 +1,33 @@
 namespace Lantern.Rules
 {
-    // A stand-in: the tests come first (#77).
+    /// <summary>
+    /// What is used up out of the bag by hand, such as a potion, and what that does. A new one is a line here; asking the
+    /// Host and taking it out of the bag is the same for all: WorldGuest.UseUp.
+    /// </summary>
     public static class UsedUp
     {
-        public static int HealsPercent(ItemKind kind) => 0;
-        public static bool Is(ItemKind kind) => false;
-        public static int? BestHealing(Bag bag) => null;
-    }
+        /// <summary>How much of full health it gives back at once, in hundredths. 0 if it is no healing potion.</summary>
+        public static int HealsPercent(ItemKind kind) => kind switch
+        {
+            ItemKind.RestPotion => 30,
+            _ => 0
+        };
 
-    public sealed partial class WorldGuest
-    {
-        public Refusal UseUp(int bagPlace, Body player) => Refusal.Changed;
+        /// <summary>Whether it is used up by hand at all.</summary>
+        public static bool Is(ItemKind kind) => HealsPercent(kind) > 0;
+
+        /// <summary>Where the best healing potion lies, for the button that drinks it. The first of several. Null if there is none.</summary>
+        public static int? BestHealing(Bag bag)
+        {
+            int? best = null;
+            int most = 0;
+            for (int place = 0; place < Bag.Places; place++)
+                if (HealsPercent(bag[place].Kind) > most)
+                {
+                    best = place;
+                    most = HealsPercent(bag[place].Kind);
+                }
+            return best;
+        }
     }
 }

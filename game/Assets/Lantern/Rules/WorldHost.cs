@@ -621,6 +621,12 @@ namespace Lantern.Rules
                     Thing saw = Messages.ReadThing(r);
                     return asked => TakeOff(asked, where, saw);
                 }
+                case MessageKind.UseUp:
+                {
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => UseUp(asked, place, saw);
+                }
                 case MessageKind.SortBag:
                     return asked =>
                     {

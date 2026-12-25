@@ -53,6 +53,7 @@ namespace Lantern.Rules
         Order = 40,
         Kick = 41,
         TakeOff = 42,
+        UseUp = 43,
 
         // From the Host.
         Welcome = 64,
@@ -135,7 +136,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 10;
+        public const ushort Version = 11;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -532,6 +533,7 @@ namespace Lantern.Rules
                 writer.Write(rescue.At);
                 writer.Write(rescue.Takes);
             }
+            Write(writer, life.DrinksAgainAt);
         }
 
         private static void Write(BinaryWriter writer, double? time)
@@ -552,7 +554,7 @@ namespace Lantern.Rules
             Rescue? rescue = PackedRecord.ReadYesOrNo(reader)
                 ? new Rescue(reader.ReadInt32(), reader.ReadDouble(), reader.ReadDouble())
                 : (Rescue?)null;
-            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue);
+            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue, ReadTimeOrNone(reader));
         }
 
         public static void Write(BinaryWriter writer, Body body)

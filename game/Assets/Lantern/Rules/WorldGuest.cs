@@ -421,7 +421,7 @@ namespace Lantern.Rules
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
             {
-                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.HoldsNoThread)));
+                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NotNeeded)));
                 HearAnswer(number, (Refusal)refusal);
             }
             else if (kind == MessageKind.Loose)
