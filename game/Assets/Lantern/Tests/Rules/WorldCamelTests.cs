@@ -92,5 +92,84 @@ namespace Lantern.Tests.Rules
             CamelSteps(turns, 1);
             Assert.AreEqual((MobAct.Rests, false, 74, 74, 100), (Mobs[id].Act, turns.Has(id), Life(1).Health, Life(2).Health, Life(3).Health));
         }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AThreadTapOnTheCamelHeadByEitherPlayerBlindsItWithoutAnotherRest(bool captive)
+        {
+            Pc reed = Joined(1, 165), friend = Joined(2, 169);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            Move(friend, 160);
+            Pc who = captive ? reed : friend;
+            Assert.AreEqual(1, who.Guest.CaughtBy(id));
+            Assert.AreEqual(Refusal.NothingThere, who.Guest.Hold(ThreadEnd.OnCamelHead(id), who.Body));
+            Assert.AreEqual(Refusal.None, who.Guest.Pull(ThreadEnd.OnCamelHead(id), who.Body));
+            CamelSteps(turns, 18);
+            Assert.AreEqual((MobAct.Blind, false, 80), (Mobs[id].Act, turns.Has(id), Mobs[id].Health));
+            Assert.IsNull(reed.Guest.CaughtBy(id));
+            double start = Mobs[id].Since;
+            while (now + Tick < start + 3 - 0.0001)
+                CamelSteps(turns, 1);
+            Assert.AreEqual(MobAct.Blind, Mobs[id].Act);
+            CamelSteps(turns, 1);
+            Assert.AreEqual(MobAct.Goes, Mobs[id].Act);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void ABlowAcrossTheCamelRopeCutsItAndAButtonHitAlsoHurts(bool buttons)
+        {
+            Pc reed = Joined(1, 165, Armed()), friend = Joined(2, 169, Armed());
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            Move(friend, buttons ? 159 : 163);
+            Assert.AreEqual(1, friend.Guest.CaughtBy(id));
+            HitTarget where = Camel.Touches(id, Mobs[id], new Body(buttons ? 160 : 163, Ground + 1, 0.5f, 1), reed.Body).Value;
+            Assert.AreEqual(buttons ? 1 : 2, where.Part);
+            Hit(reed, Swing(reed), HitTarget.Mob(id, Camel.Rope));
+            Fight(0.24, () => host.StepCamels(turns));
+            Assert.AreEqual(MobAct.Tight, Mobs[id].Act, "they cannot cut their own rope");
+            Hit(friend, Swing(friend), where);
+            Fight(0.5, () => host.StepCamels(turns));
+            Assert.AreEqual((MobAct.Rests, false, buttons ? 70 : 80, 100), (Mobs[id].Act, turns.Has(id), Mobs[id].Health, Life(1).Health));
+            Assert.IsNull(reed.Guest.CaughtBy(id));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CamelMissesAtNewCoverOrTheWarnedDistance(bool block)
+        {
+            Pc reed = Joined(1, 165);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            if (block)
+                truth[new Spot(163, Ground + 1)] = new Block(BlockKind.Stone);
+            else
+                Move(reed, 166);
+            CamelSteps(turns, 55);
+            Assert.AreEqual((MobAct.Rests, false), (Mobs[id].Act, turns.Has(id)));
+        }
+
+        [Test]
+        public void TheCamelLosesItsTurnEvenIfTheCaughtPlayerNeverAnswers()
+        {
+            Joined(1, 165);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 55);
+            double since = Mobs[id].Since;
+            while (now + Tick < since + 1.2 - 0.0001)
+                CamelSteps(turns, 1);
+            Assert.AreEqual(MobAct.Tight, Mobs[id].Act);
+            CamelSteps(turns, 1);
+            Assert.AreEqual((MobAct.Rests, false), (Mobs[id].Act, turns.Has(id)));
+        }
     }
 }

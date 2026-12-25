@@ -236,5 +236,29 @@ namespace Lantern.Rules
                 StopCamel(id);
             Finish(asked, caught ? Refusal.None : Refusal.NothingThere);
         }
+
+        // Validate the actual line, not its bounding rectangle. A cut spends the blow without lighting or hurting anyone.
+        private HitAnswer CutNoose(Asked asked, WeaponHit hit)
+        {
+            int id = hit.Target.Number;
+            if (!camels.TryGetValue(id, out CamelTurn turn) || turn.Caught == null || turn.Player == asked.Player
+                || !(guests[turn.Player].Seen is Body body) || hit.Time < turn.Caught)
+                return new HitAnswer(HitRefusal.NothingThere);
+            var mouth = Camel.Mouth(MobsThere[id]);
+            float dx = body.X - mouth.X, dy = body.Y - mouth.Y;
+            int count = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(dx * dx + dy * dy) / 0.15));
+            for (int i = 0; i <= count; i++)
+            {
+                var knot = new Body(mouth.X + dx * i / count, mouth.Y + dy * i / count, 0.3f, 0.3f);
+                HitAnswer answer = Weapons.Hit(asked.Player, hit, knot, world, clock, EnemyOf(hit.Target));
+                if (answer.Refusal == HitRefusal.TooFar)
+                    continue;
+                if (answer.Refusal != HitRefusal.None)
+                    return answer;
+                StopCamel(id);
+                return new HitAnswer(HitRefusal.None);
+            }
+            return new HitAnswer(HitRefusal.TooFar);
+        }
     }
 }

@@ -232,6 +232,9 @@ namespace Lantern.Rules
         private HitAnswer Strike(Asked asked, WeaponHit hit)
         {
             HitTarget target = hit.Target;
+            if (target.On == HitOn.Mob && target.Part == Camel.Rope && MobsThere.Has(target.Number)
+                && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
+                return CutNoose(asked, hit);
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
@@ -248,6 +251,8 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
+            if (target.On == HitOn.Mob && target.Part == Camel.Buttons && MobsThere[target.Number].Act == MobAct.Tight)
+                StopCamel(target.Number);
             (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y);
             if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
@@ -284,6 +289,8 @@ namespace Lantern.Rules
             switch (target.On)
             {
                 case HitOn.Mob:
+                    if (target.Part == Camel.Buttons && MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
+                        return Camel.Stripe(MobsThere[target.Number]);
                     if (target.Part != 0)
                         return MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.KindShade
                             ? KindShade.Part(MobsThere[target.Number], target.Part) : null;
