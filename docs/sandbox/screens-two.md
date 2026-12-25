@@ -988,7 +988,7 @@ It slides there in 0.5 seconds when the door shuts, and follows you again when t
 7. **"Sit down" stands there and does nothing.** Both limits, once for each player and once for each chair, are the Host's, and the ticket tells them to nobody. *Proposal:* the order for the calm names the player and the chair; every PC remembers them until the fight ends.
 8. **"Make room" does not say where.** *Proposal:* the outline. A PC knows the house's place and that it is won, so it can also see by itself whether its own player is in the way.
 9. **By what does a Guest's PC learn that the house has sat down?** `home.yours` is for everybody, once, not on opening, but the ticket names no message for that moment. The Lead should say which one carries it.
-10. **With a full bag** the nails are owed, and no line says so. *Proposal:* the same line as for a Quest's reward. **It must be shorter than I proposed for Peg:** "It comes when your bag has room." takes two lines there, and after three lines of reward there is room for one. "Bag full. More later." fits in one line in all three fonts; only in Verdana and a third longer it takes two.
+10. **With a full bag** the nails are owed, and no line says so. *Proposal:* the same line as for a Quest's reward, `quest.reward_owed`. **It should be shorter:** the Writer's "No room yet. It waits for you." takes two lines at the lower right in Segoe UI and Verdana, and after three lines of reward there is room for one. "Bag full. More later." fits in one in all three fonts; only in Verdana and a third longer it takes two.
 
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 
