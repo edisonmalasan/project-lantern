@@ -170,6 +170,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(10, 9), JellyCushion.Under(world, At(10), 0)?.On);
             world[new Spot(10, 10)] = default(Block).Placed(BlockKind.Timber, BlockShape.Half);
             Assert.AreEqual((new Spot(10, 10), 10.5f), (JellyCushion.Under(world, At(10.5f), 0)?.On, JellyCushion.Under(world, At(10.5f), 0)?.Feet));
+
+            // Low on a slope: half a Block under their feet is the Platform, but they stand on the slope.
+            world[new Spot(10, 10)] = default(Block).Placed(BlockKind.Timber, BlockShape.RisesRight);
+            Assert.AreEqual(new Spot(10, 10), JellyCushion.Under(world, At(10.3f), 0)?.On);
         }
     }
 }

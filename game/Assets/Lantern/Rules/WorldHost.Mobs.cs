@@ -48,27 +48,27 @@ namespace Lantern.Rules
                 if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
                     continue;
                 Loot loot = MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player), coinsOnly);
-                guest.Who.Coins += loot.Coins;
-                foreach (Stack stack in loot.Things)
-                {
-                    Stack rest = guest.Who.Bag.Add(stack);
-                    if (!rest.IsNothing)
-                        guest.Who.Owed.Add(rest);
-                }
-                TellCharacter(guest);
+                Takes(guest, loot);
                 guest.Send(Messages.Write(MessageKind.Got, writer =>
                 {
                     writer.Write(mob);
-                    writer.Write(loot.Coins);
-                    writer.Write((byte)loot.Things.Count);
-                    foreach (Stack stack in loot.Things)
-                    {
-                        writer.Write((ushort)stack.Count);
-                        PackedBag.Write(writer, stack.Thing);
-                    }
+                    Messages.Write(writer, loot);
                 }));
             }
             Remove(mob, MobEnd.Beaten);
+        }
+
+        // All of it is theirs in this step: in their bag, or owed if there is no room.
+        private static void Takes(Guest guest, Loot loot)
+        {
+            guest.Who.Coins += loot.Coins;
+            foreach (Stack stack in loot.Things)
+            {
+                Stack rest = guest.Who.Bag.Add(stack);
+                if (!rest.IsNothing)
+                    guest.Who.Owed.Add(rest);
+            }
+            TellCharacter(guest);
         }
 
         /// <summary>It was off every screen for too long. What it had stolen goes back.</summary>

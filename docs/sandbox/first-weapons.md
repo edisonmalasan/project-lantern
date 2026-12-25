@@ -36,6 +36,34 @@ Written 2026-12-23 by the Game Designer (AI) for step 1 of [the roadmap](roadmap
 7. **Each hit gives 1 Light,** once for each use, however many it hit. **A Helper's own hits give none** (new rule): otherwise the Kettle would heal you while you do nothing. Your baton does.
 8. **A down hit from any Steel weapon bounces you,** as the blade does today, once for each swing.
 
+### The Big Spark, exactly
+
+By the Game Designer, 2026-12-25, for [#79](https://github.com/edisonmalasan/project-lantern/issues/79). First guesses, not played. For every Spark weapon; what it does is in the weapon's own lines.
+
+| | |
+|---|---|
+| **How it begins** | Attack is **pressed while Heal is held**; both in the same picture counts. Heal pressed after attack does nothing. Each press casts once, holding repeats nothing and does no trick. At full health it works too |
+| **Pressed early** | A press in the last 0.15 s of a rest is remembered, and is a Big Spark if Heal was held at that press |
+| **Where you may cast** | **Wherever you may attack**, no other rule: so not as a Ghost, not snared or held fast. Inside Great-Uncle Gulp you may, and it counts double there like every blow |
+| **The heal** | A heal that was running ends at the press and costs nothing. **No new heal begins until Heal is let go and pressed again,** or what is left of your Light would go into one. Attack pressed again meanwhile casts again |
+| **Passing Light to a friend** on the thread | The same: the passing ends and takes nothing |
+| **The price** | 3 Light. *Long Light* and *Reading Lamp* make it cheaper, never below 2. *Lamplighter* does not: it is for heals |
+| **When it is taken** | **When it leaves your hand,** at the end of the start. A dash or a knockback before that breaks it off with the usual rest of 0.20 s, and takes nothing. The heal has ended all the same |
+| **Too little Light,** at the press | A dry puff, no rest, nothing taken, and a heal that is running **goes on**. If the Light is gone only when it should leave: the puff then, and a rest of 0.20 s |
+| **Its hits** | Give no Light. They hold your picture 0.08 s, as a heavy hit |
+| **How long** | Start 0.30. Start, hit and rest together are 2.5 plain uses, unless the weapon says otherwise |
+| **Who decides** | `Use` leaves with the cast, not with the press, and says that it is a Big Spark. Your PC shows the Light gone at once; the Host works out the price itself, takes it once for each use number, and refuses the cast without enough |
+
+| Weapon | Start | Hit | Rest | What it does |
+|---|---|---|---|---|
+| **Pocket Candle** | 0.30 | flies | 0.60 | One flame, 14 a second, 12 Blocks. It **hits** what is within a box 0.8 wide and 1.4 high round its middle, and **stops** only when its middle, as thick as a small flame, meets a Block: so it fits through a tunnel. Through Mobs and Platforms. 40 damage, each target once, a boss and its Boss Part as one. It does not stick at the end |
+| **Low Note** | 0.30 | 0.20 | 0.60 | All four directions at once, each line by the rules of a plain one: **60** where a plain one does 26, **30** where it does 13, and as long, 5 and 3. A boss behind a Block takes half. A target on two lines is hit once, by the stronger. All four listen, 10 Blocks far |
+| **Porch Light** | 0.30 | fly | **0.70** | Eight moths from your hand, 7 damage each, 0.08 s apart, by [the rules of the rush](weapons-by-step.md#porch-light-exactly) with your hand as the lamp, also with a friend on your thread. **Nobody to fly to:** straight on where you aimed, 8 Blocks, and each hits the first target it meets. A lamp that hangs stays and keeps its moths |
+
+**Burning is a ticket of its own,** with the leap of the stuck flames: everybody has to see who burns. Until then the candle's 40 stay 40.
+
+**Tests:** 3 Light, attack while Heal is held: 0 Light, one cast, no heal. 2 Light: a puff, still 2, and the heal goes on if it could. Heal kept held after a cast with 3 Light left: no heal begins. Knocked back 0.29 s after the press: nothing taken. A late, doubled or lost message: taken once. Never below 0. The flame through a tunnel 1 high.
+
 ### What the thread does, by Class
 
 | Class | On every weapon of the Class | Needs |
@@ -167,7 +195,7 @@ The first Spark weapon. It fights **and** lights the caves you dig, so it is the
 | **Trick: stick** | Keep holding for 0.40 s after the first flame and the candle glows. Let go: a second flame leaves at once, where you aim **at that moment**, and **sticks to the first Block it meets**. Then the rest of 0.32 begins. A dash does not end the glow; a knockback does, and no second flame flies. If it meets a Mob first, it hits as usual |
 | **The stuck flame** | A light 5 Blocks round. Three for each player; a fourth puts out the oldest. Goes out after 120 s, or when its Block is dug. **One for each side of a Block:** a flame that meets one already there renews its 120 s and uses up none of your three; a friend's stays the friend's. Flames fly through Platforms and stick to slopes and half Blocks |
 | **Hit it later** | Any hit by any player: it leaps at 16 a second to the nearest Mob within 8 Blocks in clear view, for 8 damage and **Burning** (6 more over 4 s). No Mob near: it only flickers and stays |
-| **Big Spark** | Hold Heal and press attack: 3 Light, start 0.30, 40 damage and Burning, 14 a second, 12 Blocks. As big as you are. It goes through Mobs and stops at Blocks. Rest 0.60. It gives no Light by its own hit. **The heal that was starting ends, and costs nothing** |
+| **Big Spark** | Hold Heal and press attack: 3 Light, start 0.30, 40 damage and Burning, 14 a second, 12 Blocks. As big as you are. It goes through Mobs and stops at Blocks. Rest 0.60. It gives no Light by its own hit. **The heal that was starting ends, and costs nothing.** [Exactly](#the-big-spark-exactly) |
 | **Thread** | A flame runs to the other end. A hook: it leaps on to a Mob within 3 Blocks. A Mob: it hits. **A friend: it leaps from them to the nearest Mob within 5 Blocks,** so a friend beside the boss is your longer arm |
 | **Friend, 150 ms later** | The flame as a shot. The stuck flame appears for you at once, for friends when the Host has said yes. If two hit it together, the first to reach the Host has it |
 | **Blocks** | The Host keeps the list of stuck flames by cell and side. Each PC treats them as lamps when it works out the light, so **light itself is still never sent** |
@@ -273,7 +301,7 @@ The only weapon that is better **because** there are Blocks. Version 1 needs Blo
 | **Look** | A tuning fork as long as your arm in dark steel; along the line dust jumps from the ground, and that is all you see |
 | **Own tests** | A dummy behind 1, 3 and 5 Blocks is hit, behind 6 not. Half strength through air, and against Old Hush through a wall; full strength when he lies on the open floor. The same cave outline on both sides. Never longer than 1 ms for one strike |
 | **Version 1** | The four lines, dust, the answer of hollow places |
-| **Version 2** | Listening further by holding; the thread; a Big Spark (3 Light, all four directions at once, 60) |
+| **Version 2** | Listening further by holding; the thread; a Big Spark (3 Light, all four directions at once, 60; [exactly](#the-big-spark-exactly)) |
 
 **In detail.** By the Game Designer, 2026-12-24, for [#53](https://github.com/edisonmalasan/project-lantern/issues/53). First guesses.
 

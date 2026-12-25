@@ -9,7 +9,7 @@ namespace Lantern.Tests.Rules
     // Little Uncle between the PCs (#74): the Host has him, everybody sees him. What he does is LittleUncleTests' matter.
     public sealed partial class WorldMessagesTests
     {
-        private const byte UnclesMessage = 116;
+        private const byte UnclesMessage = 125;
 
         private static readonly Spot UnclesPlace = new Spot(162, Ground), Shaft = new Spot(163, Ground - 3);
 

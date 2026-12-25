@@ -4,7 +4,7 @@ By the Game Designer, 2026-12-25, for [#74](https://github.com/edisonmalasan/pro
 
 All four are Ticking, stage 2, and are built in this order.
 
-**A small Mob,** for every weapon that says so: its body is **at most 2 wide and 2 high**, and it is neither a boss, a Boss Part nor a mini boss. That needs no mark, only its numbers. Today every Mob we have is small. **What cannot be moved is not moved:** a Downpipe in its pipe and a Silt Diver in the ground take the damage and nothing else.
+**A small Mob,** for every weapon that says so: its body is **at most 2 wide and 2 high**, and it is neither a boss, a Boss Part nor a mini boss. That needs no mark, only its numbers. Of the Mobs of the Sunk City and the Meadow only the Hill Ram (2.4 wide) is large, and that is meant: it runs over whatever is in its way. **What cannot be moved is not moved:** a Downpipe in its pipe and a Silt Diver in the ground take the damage and nothing else.
 
 **Stopping a Mob** always obeys [the rule for all](weapons-and-rarity.md): after any stop, nothing stops it again for 3 s, whoever does it.
 
@@ -17,7 +17,7 @@ Shot. *Say it to a Mob beside a wall.*
 | **Use** | A press shoots, holding repeats, twice a second. There is no trick on hold |
 | **Flight** | Straight, 20 a second, no fall, 0.6 s, so 12 Blocks. Through Platforms. It hits one target and is gone; at a Block it is a splash. At most 8 of one player in the air. From a thread it takes your speed, as every shot |
 | **Hit** | 12 damage and 1 Light, on everything. Small Mobs are pushed too |
-| **The push** | **Only sideways:** 2 Blocks to the side the shot flew to, within 0.2 s. It stops at a wall; over an edge the Mob falls. A shot steeper than 70 degrees pushes nobody. The same Mob **once in 2 s**, whoever shot, or a slow one would never reach you. A Mob in the middle of its attack is not pushed, and its attack goes on |
+| **The push** | **Only sideways:** 2 Blocks to the side the shot flew to, within 0.2 s. It stops at a wall; over an edge the Mob falls. A shot steeper than 70 degrees pushes nobody. The same Mob **once in 2 s**, whoever shot, or a slow one would never reach you. A Mob in the middle of its attack is not pushed, **from the beginning of its warning,** so that it strikes where the warning shows; its attack goes on. It can be stuck to a wall in both |
 | **A wall** | The side of a whole Block, natural or built, or a shut door, that touches the Mob **at the height of its middle.** Not: floor, ceiling, slopes, half Blocks, Platforms, furniture |
 | **When it sticks** | The Mob touches a wall at any moment from the hit until 0.5 s after it, also if it stood there before, was not pushed, or **ran into it by itself.** So a Trundler that rushes past you can be stuck at the end of its rush |
 | **Hanging** | 2 s, exactly where it touched, also in the air. It does not move, fall or attack; what it had begun, warning or attack, is over; touching it does nothing. It takes damage as always, and no push moves it |
@@ -39,10 +39,10 @@ Spark. *One throw for a whole crowd, weak against one.*
 | **Use** | A press throws after 0.2 s, holding repeats: a throw every 1.66 s |
 | **Who gets one** | At the throw your PC looks for targets **within 8 Blocks of your middle, in the half you aim at** (90 degrees to each side), with a clear way. The nearest gets the first drop, the next the second. When all have one, it begins again at the nearest. **At most 6 for one target.** Boss Parts and a boss are targets of their own |
 | **What is left over** | Flies straight on, in a fan of 60 degrees round your aim, 8 Blocks far. With one target that is 4 drops, with none all ten. They too hit whoever comes in their way, but never a seventh on one target |
-| **Flight** | All leave at once in that fan and **bend towards their target**, 14 a second, for at most 0.9 s. A drop follows only its own target. If that is gone, the drop flies straight on and goes out. A Block ends it; Platforms do not |
+| **Flight** | All leave at once in that fan and **bend towards their target**, 14 a second, for at most 0.9 s. A drop follows only its own target. If that is gone, the drop flies straight on and goes out. **A drop with a target that touches a Block** takes the straight way to its target from there, and goes out only if that is blocked too: otherwise the lowest ones would splash at the feet of whoever stands on the ground. A drop without a target ends at the first Block. Platforms stop none |
 | **Hit** | 5 damage for each drop. **1 Light for each throw** that hits anything, as always. No push |
 | **On a thread** | While you hang on a thread, **one more drop lights every 0.3 s, up to 5 more.** They circle round your hand and all go with the next throw: 15 at most. The rest does not get shorter. They stay when you let go; a knockback, a fall, or another weapon in your hand puts them out. This takes the place of [what Spark does on a thread](first-weapons.md#what-the-thread-does-by-class): these drops do not run along it |
-| **Big Spark** | 3 Light, start 0.3, rest 1.46: the same throw, 25 damage for each drop. It gives no Light |
+| **Big Spark** | 3 Light, start 0.3, rest 1.46: the same throw, **11** damage for each drop. It gives no Light. Not five times a free one, because it takes no longer than one. [How it begins](first-weapons.md#the-big-spark-exactly) |
 | **Who decides** | The thrower's PC picks the targets and says them **once, in the `Use`:** for each drop its target or none, in order. Friends' PCs only draw. The Host checks each hit: at most 6 on one target, never more drops than it knows of (10, and 1 for each 0.3 s on a thread since the last throw), target at most 8 and 2.5 Blocks from the place of the throw, and 2.5 more for a Mob that ran |
 | **Look, sound** | Ten round bright drops, pale with your colour at the edge. Ten notes going up, each hit one of them |
 
@@ -109,7 +109,7 @@ If there is no room for his shape above the mouth, he is a little hill in the ho
 | **Little hill** | 1.2 × 1. Stays there and flops at the nearest Mob within 1.6: start 0.3, hit 0.2, rest 0.5, 12 damage. So he is never useless |
 | **Guard** | 1 wide, 3 high, **standing on the mouth.** Flops at Mobs like the hill. **Mobs within 8 Blocks who see him go for him,** unless a player is within 3 Blocks of them or has hit them in the last 3 s. He has **90 health;** each hit takes what it would take from a player without Armour. At 0 he runs back into the baton, and can be poured again after 5 s. Each new pouring gives him all his health. Bosses and thieves do not care about him, and a boss's attack does nothing to him |
 | **Bridge** | Lies across the mouth, as wide as the hole there, level with its edges. **For players he is a Platform:** you walk on him, jump up through him and drop through him with down. **Mobs fall through:** he only knows family. He hits nobody. No thread holds on him, and nobody can build in his Spots |
-| **Ball** | 1.5 large. Rolls off at once, away from you, 8 a second; up steps of 1, down any. Turns round at a wall and 10 Blocks from the mouth. 12 damage and an ordinary push to each Mob, the same one once in 1 s. After 6 s he lies for 3 s, then rolls towards the nearest Mob within 10 Blocks. He does not fall into holes, he hops over them |
+| **Ball** | 1.5 large. Rolls off at once, away from you, 8 a second; up steps of 1, down any. Turns round at a wall and 10 Blocks from the mouth. 12 damage and an ordinary push to each Mob, the same one once in 1 s. After 6 s he lies for 3 s, then rolls towards the nearest Mob within 10 Blocks. He does not fall into holes, he hops over them. **Waits for the first playtest,** below |
 
 - **The hole changes** (somebody digs or builds in it or at its edge): he measures again. The same shape: nothing happens, and a guard keeps the health he has. Another: he sinks together for 0.5 s and is the other. With nothing under him he flows down and measures there.
 - **He stays** when you hold something else, fall or walk away, up to 60 Blocks. While you are fallen, hill and guard stand still and the ball lies; a bridge stays a bridge. **He goes** as [every Helper](first-weapons.md#11-walking-kettle) does: no longer carried, his key given away, you leave, a restart, the World closes. He is not saved.
@@ -120,11 +120,18 @@ If there is no room for his shape above the mouth, he is a little hill in the ho
 
 **Tests:** each line of the table at its edges: 2 × 2 a ball, 2 × 3 a guard, 3 × 3 a ball, 3 × 2 and 3 × 4 a bridge, 6 × 1 a bridge, 7 × 3 a hill, 1 × 2 a hill. A hole whose left edge is lower: he rises only to that edge. A shaft 20 deep and 4 wide: he lies 12 above its floor. Somebody digs the edge under a bridge while a friend stands on it: the friend falls, nobody is stuck. Four hits of 26: the guard is gone. Host and Guest on the bridge over the bad connection.
 
-**Version 1:** little hill and guard. **Then** the bridge, because it needs a floor that is no Block. **Then** the ball.
+**The ball, exactly,** for whoever builds it:
+
+- **A hole or a drop:** if the ground goes down by 2 or more and, at most 6 Blocks further on, comes back to between 1 lower and 1 higher, it is a hole, and he hops across. Otherwise it is a drop, and he rolls down. His own hole counts too.
+- **The push** is that of *Stay There*: only small Mobs, 2 Blocks to the side, away from him, in 0.2 s, the same one once in 2 s, none during its attack.
+- **After lying for 3 s** he goes on lying until a Mob he sees comes within 10 Blocks. Then he rolls for another 6 s.
+- **10 Blocks from the mouth** he turns, also when he rolls towards a Mob. If his hole changes while he is away, he measures again when he lies.
+
+**Version 1:** little hill and guard. **Then** the bridge, because it needs a floor that is no Block. **The ball only after the first playtest with the three:** three shapes already show the joke, and until then a hole for a ball gives a little hill.
 
 ## What I doubt
 
-- **Little Uncle is four Helpers in one.** If it gets too much: hill, guard and bridge. The ball is the one to leave out, and then a hole for a ball gives a hill.
+- **Little Uncle is four Helpers in one.** So hill, guard and bridge come first, and the ball waits until somebody has played them.
 - **The guard** is our first Helper that draws Mobs away. If players only ever hide behind him, he gets 60 health.
 - **Six drops on one target** make the crowd weapon almost good enough against one. If nobody ever has a crowd, the number is wrong and not the idea.
 - **Taking a shape costs a swing.** If people do not bother, 45 becomes 50.
