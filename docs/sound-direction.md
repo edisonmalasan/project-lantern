@@ -357,3 +357,50 @@ Not about sound; it stands here until the Producer takes it to the user. `design
 > **I recommend yes.** You reach the bottom of the World, you run for your life, and when the Herd stops, all the time it held back bursts out: you feel why the World changes. Long Patience stays in the game as a later boss, a giant you climb. If you say no, he has to move back to the middle, and the order of the bosses and metals after him must be planned again.
 
 **If the answer is yes, one thing is still open:** in the first plan the sea also dropped at that moment, because Long Patience let go of the sea gate. He now sits in the Toad Court, so nothing explains it. My proposal is to keep the falling water, because everybody sees it at once wherever they stand, and to give it a new reason: the Herd ran round the fires that drive the city's great pumps, and when it stops, the pumps start. The Game Designer and the Writer should check that before `design.md`, `words-and-story.md` and `events-and-places.md` are changed.
+
+### The Game Director's verdict on the first sounds
+
+2026-12-25, on 44ea5e00 and [its measurements](sounds/README.md). **Read and measured, not heard.** A PASS means: right by the rules and the numbers. It does not mean good; only the user can say that, so none of this goes into the game before they have answered.
+
+I measured two things that the page does not say:
+
+- **How alike two materials are:** how far apart two sounds are over all thirds of an octave from 100 Hz to 13 kHz, in dB (each sound's total made equal, nothing counted below -35, then the root of the mean square). Three takes of one sound are 2 to 3 dB apart, two materials mostly 12 to 14. **I ask for 7 dB between any two groups.** It hears no rhythm and no ringing, so it is a warning sign, not a verdict of its own.
+- **The Bell's warnings only while they sound.** Snare and Toll are beeps with silence between them, and the 76% and 81% count that silence too. Counted are the moments less than 20 dB below the warning's loudest, over six different starts of the digging.
+
+| Group | Verdict | What must change |
+|---|---|---|
+| **1 Digging** | **PASS for stone, ore, timber, glass and `dig-refused`. RETURN for brick, soil and loose** | Mends 1 and 2 |
+| **2 Placing** | **PASS, but for brick** | Mend 1 |
+| **3 Rarities** | **PASS, all five** | Nothing in the files; two rules for the game, below |
+| **4 Picking up, crafting, refused** | **PASS, all three** | Nothing in the files; one rule for a heap |
+
+**Mend 1: brick and loose ground.** Not soil and timber but these two are the closest: 4.5 dB apart when hit, 3.8 when they break, 5.9 when placed. Both are mostly hiss above 2000 Hz. Give brick more clay and less hiss, with fewer and larger pieces when it breaks. **Aim: 7 dB or more from loose ground, and no nearer than 7 to ore.**
+
+**Mend 2: soil and timber.** Their hits are 9.3 dB apart, which is enough, but when they break it is 6.4, and soil's hit has 76% below 500 Hz because of the drum inside it. Soil is a thud of earth, not a drum. **Aim: at most 50% below 500 Hz in `dig-soil-hit`, and 7 dB from timber in both.** That also helps the Bell: soil and timber cover him most.
+
+**Stone and ore may stay close** (5.9 dB dug, 7.9 placed). Ore is stone with metal in it, and the ring says so: 0.09 s against 0.04. If the user cannot hear ore, the ring gets longer, to 0.15 s. **Placed stone, ore and brick:** ore and brick are 8.8 dB apart, which is enough. You see what you place, so this matters less than in digging.
+
+**Rarities 5 and 6 are not like Old Hush.** They are 16 to 17 dB away from his Toll and his hour, further than most materials from each other, and no stroke rings for more than half a second, against almost 8 for his hour. Two rules for the game keep it so:
+
+1. **In a boss fight only the first stroke plays** (already in the plan). Now there is a second reason: Midnight's strokes come faster and faster, exactly as Snare's beeps do.
+2. **After Old Hush the show waits 8 seconds,** until his hour has died away.
+
+**The Bell's warnings: clear enough, and digging gives way all the same.** While they sound, all four are on top in 95 to 100% of the moments on average. The worst start gives Toll 84%, over timber; that is one of his three strokes half covered. **So while a boss's warning sounds, digging, placing and picking up, your own and your friends', play 6 dB softer:** down within 0.05 s, up again in 0.2 s. With that and the music's own dip the worst start is 95% or more. Digging does not stop: whoever digs in a fight still hears that they do.
+
+**Picking up is short and soft enough by its numbers:** 0.11 s, no sharp start, 7 dB softer than the Block that breaks before it. **But a heap is not:** 24 at once are 6 dB louder than one, and last over two seconds. **At most 4 pips sound in any one second;** the rest are silent, and the picture shows how many things came.
+
+**Only the user's ears can decide, and all of it stays open:**
+
+- Whether it is pleasant, above all stone and the pip for a whole evening.
+- Whether each Block sounds like what it is, and whether the rub before a placed Block feels late.
+- Whether each Rarity is more exciting than the last, and whether *Crafting* feels like a reward.
+- Whether the two refusals differ, and whether neither scolds. In sound alone `dig-refused` is the nearest of all to his Toll (9.3 dB); it is dead after 0.11 s, so I leave it.
+- Whether it all sounds like one game, beside its pictures.
+
+**Next for the Sound Composer, in this order:**
+
+1. The two mends, new files 1 and 2 for the user, and the likeness in dB as a table in the measurements.
+2. In the plan above: my five mends in the lines for the Whitewood and the Caverns, footsteps in three kinds, and the new order of what to leave out. They still stand there in the old form.
+3. **The next group: the first six Mobs,** Trundler, Wick Snipper, Downpipe, Silt Diver, Moth Lamp and Button Thief: their warnings, `downpipe-runs`, `button-thief-runs`, and the shared `hit` and `beaten` of what they are made of. With them the Stray Hand, because you will hear the two together. This comes first because a warning is the one kind of sound that can make a fight fair or unfair, and it does not hang on the user's taste as much as the others.
+
+**Aims for that group:** each warning ends within 0.02 s of the time in the Mob's sheet. While it sounds it is on top in 90% of its moments, over stone being dug and the Stray Hand. Any two of the six, and each of them and the Bell's four, are 7 dB apart or have a clearly different rhythm. No warning speeds up like Snare or strikes three times like Toll. The Silt Diver's silence begins with its short sign.
