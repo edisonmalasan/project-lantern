@@ -285,8 +285,8 @@ namespace Lantern.Rules
                     it.Chest.Put(place, default);
                 }
             it.Chest?.TakeAway();
+            // Nobody has to be told: what comes here now takes its place on every PC (WorldObjects.Unpack).
             objects.Fall(it, loose);
-            TellObjects(Chunk.Of(it.Spot));
         }
 
         private BossThere There(int boss) =>
