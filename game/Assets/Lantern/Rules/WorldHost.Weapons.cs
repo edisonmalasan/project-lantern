@@ -248,7 +248,7 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
-            (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X);
+            (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y);
             if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
@@ -306,15 +306,17 @@ namespace Lantern.Rules
             : mob.Struck;
 
         // Only the blow that made it run apart loses its push, even if two arrive in the same tick.
-        // from: the column it came from, for a weak back. byHelper: the drops care whose hit it was.
-        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
+        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
+        // and fromY how high, for one that is weak from above. byHelper: not a hit of
+        // the player's own, which the drops care about.
+        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
         {
             switch (target.On)
             {
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = it.DamageFrom(damage, from);
+                    damage = it.DamageFrom(damage, from, fromY);
                     MobState struck = it.Taking(damage, clock);
                     MobState? apart = RunsApart(mob, struck, damage, from);
                     MobsThere.Change(mob, apart ?? struck);
@@ -322,7 +324,9 @@ namespace Lantern.Rules
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
                     MobStruck?.Invoke(mob, player, damage);
-                    if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
+                    if (it.Kind == MobKind.SummerBeetle && MobsThere.Has(mob))
+                        SummerGoesOut(mob);
+                    else if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
                     else if (apart != null && MobsThere.Has(mob))
                         TellItRunsApart(mob);

@@ -51,8 +51,6 @@ namespace Lantern.Tests.Rules
             foreach (MobKind kind in Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1))
             {
                 Assert.AreEqual(Hoppers.Contains(kind), Mob.Of(kind).Hop != null, kind.ToString());
-                if (Hoppers.Contains(kind))
-                    Assert.LessOrEqual(Mob.Of(kind).Height, 1f, "Hop is only for bodies so high.");
             }
         }
 

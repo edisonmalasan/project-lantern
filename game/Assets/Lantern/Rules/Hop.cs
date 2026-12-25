@@ -6,13 +6,16 @@ namespace Lantern.Rules
     public sealed class HopShape
     {
         public readonly int Far;
+        /// <summary>Highest step it can climb, in whole Blocks.</summary>
+        public readonly int Step;
         public readonly float High;
         /// <summary>In seconds. In the air: a hop on level ground with nothing over it.</summary>
         public readonly float Air, Ground;
 
-        public HopShape(int far, float high, float air, float ground)
+        public HopShape(int far, float high, float air, float ground, int step = MobWalking.JumpUp)
         {
             Far = far;
+            Step = step;
             High = high;
             Air = air;
             Ground = ground;
@@ -50,7 +53,7 @@ namespace Lantern.Rules
 
     /// <summary>
     /// One hop from place to place. It is worked out from the Blocks and the two places alone, so every PC draws the
-    /// same. It goes the way MobWalking found free: up, across and down. For a body no more than 1 high.
+    /// same. It goes the way MobWalking found free: up, across and down.
     /// </summary>
     public sealed class Hop
     {
@@ -106,9 +109,10 @@ namespace Lantern.Rules
             return new Hop(world, its, PlaceOf(mob.FromX, mob.FromY), PlaceOf(mob.AimX, mob.AimY));
         }
 
-        // Two rows are free all along, as the Walker asks for; the body is one of them. Then the way down is free too: it would stand higher else.
+        // Walker needs at least two rows. HasRoom already checks both for a body like the wound pot.
         private static bool IsFree(World world, Mob mob, Spot from, Spot to, int over) =>
-            MobWalking.HasRoom(world, mob, from, to.X, over) && MobWalking.HasRoom(world, mob, from, to.X, over + 1);
+            MobWalking.HasRoom(world, mob, from, to.X, over)
+            && (mob.Rows >= 2 || MobWalking.HasRoom(world, mob, from, to.X, over + 1));
 
         /// <summary>The body, so many seconds after the hop began.</summary>
         public Body At(double since)

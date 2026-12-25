@@ -14,7 +14,7 @@ Lantern Spirits are small people in dark metal masks with a living flame burning
 
 ## Our own, not a copy
 
-From *Hollow Knight: Silksong* we take only the quality: quick, exact, drawn by hand, every movement finished. The moods are our own and differ from land to land. **What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
+**The user's order of 2026-12-25 ([decision 74](../decisions.md)): everything we draw has the visual style of *Hollow Knight: Silksong*.** That means how it is drawn: line, shapes, shading, colour, depth, light and movement. **What** is drawn stays our own, and moods differ from land to land. The style sheet that says it exactly is being written by the Art Director (`style.md`); until it has passed, no new painting is begun. **What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
 
 If a drawing would make someone name another game or a cartoon before ours, change it. So the blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points.
 
@@ -146,6 +146,8 @@ What can hurt is drawn as big as its hit box. The game may hurt a little less th
 Anything you can stand on has a lit top edge in `edge`. If it has none, you cannot stand on it.
 
 ## The display and menus
+
+[Wick's workshop, all 64 pictures](audition-verdict.md) lists the 14 icons the Artist can use now, how to keep them clear of danger colours and what to paint next for the Long Meadow.
 
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.

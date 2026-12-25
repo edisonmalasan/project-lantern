@@ -40,7 +40,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Said(@"It hurts for ([\d.]+) s"), Burst.LastsFor, 0.001);
             Assert.AreEqual(Said(@"(\d+) wide and \d+ high from the top"), SiltDiver.BurstWide);
             Assert.AreEqual(Said(@"wide and (\d+) high from the top"), Mob.Of(MobKind.SiltDiver).AttackFar);
-            Assert.AreEqual(Said(@"within (\d+) across of its own"), SiltDiver.BurstsAcross);
+            Assert.AreEqual(Said(@"within (\d+) across of its own"), SiltDiver.BurstWide / 2);
             Assert.AreEqual(Said(@"for its rest of ([\d.]+) s"), Mob.Of(MobKind.SiltDiver).Rest);
             Assert.AreEqual(Said(@"the heavy hit,\*\* (\d+) in stage 2"), Mob.Of(MobKind.SiltDiver).HeavyHit);
         }

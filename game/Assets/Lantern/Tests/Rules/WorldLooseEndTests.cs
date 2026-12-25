@@ -263,6 +263,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void StayThereBeatsTheTenHealthPotBeforeTheWallCanHoldIt()
+        {
+            Pc reed = Shooter(162);
+            Wall(164);
+            int mob = Mobs.Add(new MobState(MobKind.LooseEnd, 163.5f, Ground + 0.75f, true)
+                .Doing(MobAct.WoundPot, now).With(Mob.WoundPot.Health));
+            Fight(0.5);
+            Shoot(reed, mob);
+            Assert.IsFalse(Mobs.Has(mob));
+            Assert.IsEmpty(hung);
+            Assert.IsEmpty(pushes);
+        }
+
+        [Test]
         public void TheJellyOfTheLastBlowDoesNotPushTheNewBody()
         {
             Pc reed = Shooter(162);

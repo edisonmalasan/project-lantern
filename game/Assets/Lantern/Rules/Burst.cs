@@ -33,6 +33,13 @@ namespace Lantern.Rules
                     high[x]++;
         }
 
+        /// <summary>That of a Mob that digs: from the middle of its Spots, if the burst is less wide than it is long.</summary>
+        public static Burst Of(World world, Mob digger, Spot at)
+        {
+            var shape = (BurstShape)digger.Attack;
+            return new Burst(world, new Spot(at.X + (digger.Columns - shape.Wide) / 2, at.Y), shape);
+        }
+
         private bool IsOpen(Block block) => !block.IsSolid && !(shape.SparesBuilt && block.IsPlaced);
 
         public bool IsOver => age >= shape.LastsFor;
@@ -43,6 +50,13 @@ namespace Lantern.Rules
                 if (high[x] > 0 && body.Overlaps(bed.X + x, bed.Y + 1, bed.X + x + 1, bed.Y + 1 + high[x]))
                     return true;
             return false;
+        }
+
+        /// <summary>Whether it goes through this Spot: for what stands there.</summary>
+        public bool Covers(Spot spot)
+        {
+            int column = spot.X - bed.X, up = spot.Y - bed.Y - 1;
+            return column >= 0 && column < high.Length && up >= 0 && up < high[column];
         }
 
         /// <summary>True once for each player it hurts.</summary>

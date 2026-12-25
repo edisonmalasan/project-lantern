@@ -1,20 +1,4 @@
-[[break]]
-name = "no message may have a thread on a part"
-file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "(int)ThreadTo.LooseEnd) switch"
-new = "(int)ThreadTo.Lamp) switch"
-
-[[break]]
-name = "it hurts from where it was"
-file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = "clock), leap.FromX).NewBody"
-new = "clock), leap.X).NewBody"
-
-[[break]]
-name = "coins only leaves out what was swallowed"
-file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = "if (coinsOnly)"
-new = "if (false)"
+# Loose End (#87), docs/sandbox/first-lands-mobs.md.
 
 [[break]]
 name = "it always unwinds to the right"
@@ -47,10 +31,10 @@ old = "Math.Clamp(player.Y,"
 new = "Math.Clamp(mob.Y,"
 
 [[break]]
-name = "a wall on the left is one Block nearer"
+name = "the arm skips the first Block on the left"
 file = "game/Assets/Lantern/Rules/Arm.cs"
 old = "(int)Math.Ceiling(from) - 1"
-new = "(int)Math.Ceiling(from)"
+new = "(int)Math.Ceiling(from) - 2"
 
 [[break]]
 name = "it passes through a Block at its top"
@@ -413,10 +397,10 @@ old = "=> hops.Put(at);"
 new = "{ }"
 
 [[break]]
-name = "it forgets where it is in the air"
+name = "the pot stays at takeoff height through the hop"
 file = "game/Assets/Lantern/Rules/WoundPot.cs"
 old = "it.At(here.X, here.Y, it.FacesRight)"
-new = "it.At(here.X, it.Y, it.FacesRight)"
+new = "it.At(here.X, it.FromY, it.FacesRight)"
 
 [[break]]
 name = "it forgets to let go of the old aim"
@@ -467,6 +451,18 @@ old = "PotLanded?.Invoke(id, mob);"
 new = "{ }"
 
 [[break]]
+name = "the pot needs three rows of air to hop"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = "mob.Rows >= 2 || "
+new = ""
+
+[[break]]
+name = "the pot can climb a step of two"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = "JumpUp = mob.Hop.Step"
+new = "JumpUp = JumpUp"
+
+[[break]]
 name = "a hop on the level goes three far"
 file = "game/Assets/Lantern/Rules/MobWalking.cs"
 old = "FarOnlyOverGaps = mob.Hop.Far <= gaps"
@@ -507,6 +503,24 @@ name = "the List has no rarity"
 file = "game/Assets/Lantern/Rules/Item.cs"
 old = " or ItemKind.ShoppingList"
 new = ""
+
+[[break]]
+name = "no message may have a thread on a part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)ThreadTo.LooseEnd) switch"
+new = "(int)ThreadTo.Lamp) switch"
+
+[[break]]
+name = "it hurts from where it was"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "clock), leap.FromX).NewBody"
+new = "clock), leap.X).NewBody"
+
+[[break]]
+name = "coins only leaves out what was swallowed"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "if (coinsOnly)"
+new = "if (false)"
 
 [[break]]
 name = "a Guest is told of a thing"
