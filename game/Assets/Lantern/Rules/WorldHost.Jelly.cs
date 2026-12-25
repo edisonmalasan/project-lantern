@@ -24,7 +24,7 @@ namespace Lantern.Rules
 
         private void JellyHits(int mob, Blow blow)
         {
-            if (!jelly.Hit(world, mob, MobsThere[mob], clock))
+            if (HasJustRunApart(mob) || !jelly.Hit(world, mob, MobsThere[mob], clock))
                 return;
             // The wall first: whom it holds is not pushed, and can be as soon as it hangs no longer.
             TendJelly();

@@ -305,7 +305,7 @@ new = ';'
 [[break]]
 name = "nobody is told of the last act"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(int)MobAct.Bare)'
+old = '(int)MobAct.BuildsUp)'
 new = '(int)MobAct.Sleeps)'
 
 [[break]]

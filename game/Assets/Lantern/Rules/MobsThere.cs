@@ -32,7 +32,14 @@ namespace Lantern.Rules
         /// <summary>It waits with its eyes shut.</summary>
         Sleeps = 11,
         /// <summary>It sits on the ground, and what it flew and attacked with is blown off (OwletMind).</summary>
-        Bare = 12
+        Bare = 12,
+        /// <summary>
+        /// Only a flag of it is there, on its way to its aim, where it comes up (SandGulp): nothing hits it, and no thread
+        /// takes it.
+        /// </summary>
+        Flag = 13,
+        /// <summary>It builds itself up and does nothing else, and all damage counts double (SandGulp).</summary>
+        BuildsUp = 14
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>
@@ -129,6 +136,12 @@ namespace Lantern.Rules
                     : Room;
             }
         }
+
+        /// <summary>
+        /// What a hit of so much takes from it. from: the column it came from, for a weak back; null if there is none.
+        /// </summary>
+        public int DamageFrom(int damage, float? from) => (Act == MobAct.BuildsUp ? SandGulp.Doubled : 1)
+            * Line.DamageFrom(damage, fromBehind: FacesRight ? from < X : from > X);
 
         /// <summary>If that makes it lower, its feet stay where they are.</summary>
         public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,

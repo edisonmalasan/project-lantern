@@ -23,7 +23,8 @@ namespace Lantern.Rules
         Crowcoat = 30,
         ChimneyMole = 31,
         DandelionOwlet = 32,
-        SevenCoats = 34
+        SevenCoats = 34,
+        SandGulp = 39
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -117,6 +118,8 @@ namespace Lantern.Rules
         public readonly float RestsWide, RestsHigh;
         /// <summary>How much of its material it drops.</summary>
         public readonly int MaterialFrom, MaterialTo;
+        /// <summary>How much of its second thing, when it drops it.</summary>
+        public readonly int SecondCount;
 
         // What it is from so much health down, the lowest first.
         private readonly (int From, Mob Line)[] later;
@@ -197,7 +200,7 @@ namespace Lantern.Rules
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
-            CircleShape circle = null, int mostAtOnce = 0, params (int From, Mob Line)[] later)
+            int secondCount = 1, CircleShape circle = null, int mostAtOnce = 0, params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
             KeepsTo = keepsTo;
@@ -205,6 +208,7 @@ namespace Lantern.Rules
             RestsHigh = restsHigh;
             MaterialFrom = materialFrom;
             MaterialTo = materialTo;
+            SecondCount = secondCount;
             this.later = later;
             Circle = circle;
             MostAtOnce = mostAtOnce;
@@ -310,7 +314,13 @@ namespace Lantern.Rules
                 attack: new SwoopShape(far: 14, speed: 14, wide: 1), sight: 14, threadSight: 0, coins: 4,
                 material: ItemKind.DandelionDown, second: ItemKind.None, special: ItemKind.RoundEyes, moves: MobMoves.Flies,
                 dark: true, circle: new CircleShape(over: 5, aside: 4, upAndDown: 1), mostAtOnce: 1),
-            SevenCoatsLine()
+            SevenCoatsLine(),
+            // It has always eaten a sandcastle, so GulpInside has nothing for it. Hit, it runs apart: SandGulp.
+            new Mob(MobKind.SandGulp, "Sand Gulp", stage: 2, health: 40, hits: 4, hit: 26, width: 1.2f, height: 1, speed: 2.5f,
+                warning: 0.6f, rest: 1.2f, restAfterWall: 1.2f, attack: new LeapShape(far: 5, high: 3, takes: 0.7f),
+                sight: 10, threadSight: 0, coins: 6, material: ItemKind.Jelly, second: ItemKind.Sand, secondCount: 3,
+                special: ItemKind.BucketAndSpade, moves: MobMoves.Hops,
+                hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f))
         };
 
         // Lower after four of its coats, and under the last one the general on foot.

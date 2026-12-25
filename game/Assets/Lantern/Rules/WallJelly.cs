@@ -91,7 +91,7 @@ namespace Lantern.Rules
         {
             Jelly jelly = all[mob];
             if (jelly.Hanging != null || !IsFresh(jelly, now) || now < jelly.HungAt + Again || !stops.MayStop(mob, now)
-                || !CanBeMoved(world, it) || !IsAtAWall(world, objects, it))
+                || it.Act == MobAct.BuildsUp || !CanBeMoved(world, it) || !IsAtAWall(world, objects, it))
                 return false;
             jelly.HungAt = now;
             jelly.Hanging = it.Doing(MobAct.OnWall, now);
@@ -125,7 +125,7 @@ namespace Lantern.Rules
         public static bool CanBeStopped(World world, MobState it)
         {
             Mob mob = it.Line;
-            return mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing
+            return mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing && it.Act != MobAct.Flag
                 && !SiltDiver.IsBuried(world, it);
         }
 

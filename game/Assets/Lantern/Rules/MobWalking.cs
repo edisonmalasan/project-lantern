@@ -118,7 +118,7 @@ namespace Lantern.Rules
         private static float Square(Body a, Body b) => (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y);
 
         // Where nothing carries it, it falls first, and that is where it goes next.
-        private static Spot WhereItLands(World world, Mob mob, Spot from)
+        internal static Spot WhereItLands(World world, Mob mob, Spot from)
         {
             while (!IsCarried(world, mob, from) && HasRoom(world, mob, new Spot(from.X, from.Y - 1)))
                 from = new Spot(from.X, from.Y - 1);

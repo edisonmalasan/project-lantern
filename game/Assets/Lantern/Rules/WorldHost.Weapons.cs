@@ -300,8 +300,8 @@ namespace Lantern.Rules
             }
         }
 
-        // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
-        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
             : mob.Struck;
 
@@ -314,14 +314,18 @@ namespace Lantern.Rules
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = it.Line.DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
-                    MobsThere.Change(mob, it.Taking(damage, clock));
+                    damage = it.DamageFrom(damage, from);
+                    MobState struck = it.Taking(damage, clock);
+                    MobState? apart = RunsApart(mob, struck, damage, from);
+                    MobsThere.Change(mob, apart ?? struck);
                     TakingPart.Hit(mob, player);
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
                     MobStruck?.Invoke(mob, player, damage);
                     if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
+                    else if (apart != null && MobsThere.Has(mob))
+                        TellItRunsApart(mob);
                     return damage;
                 case HitOn.Snare:
                     if (++bosses[target.Number].SnareHits >= HitsToFree)
@@ -366,6 +370,7 @@ namespace Lantern.Rules
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
                 ownHits.Remove(hit);
             jelly.Gone(mob);
+            sands.Remove(mob);
             MobStops.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }

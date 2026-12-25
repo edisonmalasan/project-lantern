@@ -19,7 +19,7 @@ namespace Lantern.Tests.Rules
                     "LamplighterCoat=84", "LamplighterBoots=85", "RestPotion=86", "SleepyBells=87",
                     "Snow=90", "FrozenSoil=91", "Ice=92", "Sand=93", "Sandstone=94", "CutSandstone=95",
                     "FirCone=96", "Cactus=97", "FrostMint=98", "Saltwort=99", "DandelionDown=100", "RoundEyes=101",
-                    "Fur=110", "OneMoreCoat=111" },
+                    "Fur=110", "OneMoreCoat=111", "BucketAndSpade=120" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 

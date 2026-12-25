@@ -45,7 +45,8 @@ namespace Lantern.Rules
             switch (body.On)
             {
                 case HitOn.Mob:
-                    return MobsThere.Has(body.Number) && MobsThere[body.Number].Health > 0 && MobsThere[body.Number].Act != MobAct.Thing;
+                    return MobsThere.Has(body.Number) && MobsThere[body.Number].Health > 0 && MobsThere[body.Number].Act != MobAct.Thing
+                        && MobsThere[body.Number].Act != MobAct.Flag;
                 case HitOn.Snare:
                     return false;
                 default:
