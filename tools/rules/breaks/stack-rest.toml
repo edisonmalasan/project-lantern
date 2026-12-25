@@ -1,0 +1,17 @@
+[[break]]
+name = 'big-spark: the others hear that it is one'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.FacesLeft, said.IsBig, '
+new = 'said.FacesLeft, false, '
+
+[[break]]
+name = "weapons-2: a lamp swing hits everything it touches"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'bool shot = attack.Kind == AttackKind.Flies, '
+new = 'bool shot = weapon.Style != HandStyle.Swing, '
+
+[[break]]
+name = "a drop can hurt two"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'follows && made.Struck.Any(one => one.Piece == piece)'
+new = 'false'
