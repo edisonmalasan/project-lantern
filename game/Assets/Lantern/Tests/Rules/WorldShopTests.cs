@@ -76,12 +76,17 @@ namespace Lantern.Tests.Rules
         }
 
         // The same with a number that was not used yet, and perhaps one thing changed.
-        private Refusal Forged(Pc pc, byte[] honest, Action<byte[]> change = null)
+        private void Arrives(Pc pc, byte[] honest, Action<byte[]> change = null)
         {
             var copy = (byte[])honest.Clone();
             Array.Copy(BitConverter.GetBytes(1000 + ++forged), 0, copy, 3, 4);
             change?.Invoke(copy);
             host.Hear(pc.Player, copy);
+        }
+
+        private Refusal Forged(Pc pc, byte[] honest, Action<byte[]> change = null)
+        {
+            Arrives(pc, honest, change);
             Play(0.5);
             return (Refusal)pc.ToGuest.Sent.Last(message => message[0] == TellsAnswer)[5];
         }
@@ -272,10 +277,8 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 12)));
             HostsBag(reed).Put(10, new Stack(ItemKind.Felt, 12));
-            int before = reed.ToGuest.Sent.Count;
             Assert.AreEqual(Refusal.Changed, Sells(reed, 10, 12));
             Assert.AreEqual((41, 12), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Felt)));
-            Assert.AreEqual(1, Told(reed, TellsBag, before));
             AssertAsTold(reed);
         }
 
@@ -407,16 +410,20 @@ namespace Lantern.Tests.Rules
                 host.Hurt(1, 500, HurtFrom.NoArmourHelps);
                 Play(0.5);
             }
-            else
-                for (int i = 0; i < 30; i++)
-                    reed.Guest.SortBag(reed.Body);
-            if (!fallen)
-                Play(0.1);
+
+            // Every press there is, at once and not over the line, which may hold one back.
+            reed.Guest.SortBag(reed.Body);
+            byte[] sort = reed.ToHost.Sent.Last();
+            reed.ToHost.Cut();
+            void SpendAll()
+            {
+                for (int i = 0; !fallen && i < 40; i++)
+                    Arrives(reed, sort);
+            }
+
+            SpendAll();
             Assert.AreEqual(Refusal.TooFast, Forged(reed, buy));
-            if (!fallen)
-                for (int i = 0; i < 30; i++)
-                    reed.Guest.SortBag(reed.Body);
-            Play(fallen ? 0 : 0.1);
+            SpendAll();
             Assert.AreEqual(Refusal.None, Forged(reed, close));
             Assert.AreEqual(300, Coins(reed));
             Assert.IsFalse(reed.Guest.Counter.IsOpen);
@@ -464,9 +471,11 @@ namespace Lantern.Tests.Rules
             // A place that holds nothing, the tools', and one that is not there.
             foreach (byte place in new byte[] { 0, 11, 48, 255 })
                 Assert.AreEqual(Refusal.Changed, Forged(cheat, sell, bytes => bytes[16] = place), place.ToString());
-            // Felt where the Buttons are.
+            // Felt where the Buttons are. They hear how their bag is, although nothing changed.
+            int told = cheat.ToGuest.Sent.Count;
             Assert.AreEqual(Refusal.Changed, Forged(cheat, sell, bytes => bytes[17] = (byte)ItemKind.Felt));
-            Assert.AreEqual(Refusal.NotForSale, Forged(cheat, buy, bytes => bytes[16] = (byte)ItemKind.Button));
+            Assert.AreEqual(1, Told(cheat, TellsBag, told));
+            Assert.AreEqual(Refusal.NotForSale, Forged(cheat, buy, bytes => { bytes[16] = (byte)ItemKind.Button; bytes[18] = 2; }));
             // These are no messages: a wish, a Resident and a kind that there are not.
             int before = cheat.ToGuest.Sent.Count;
             foreach (Action<byte[]> wrong in new Action<byte[]>[] { bytes => bytes[15] = 0, bytes => bytes[15] = 7, bytes => bytes[16] = 0, bytes => bytes[16] = 3 })

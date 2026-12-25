@@ -22,6 +22,16 @@ namespace Lantern.Tests.Rules
         private static SavedWorld Open(byte[] bytes) =>
             new Saves(new PretendDisk(new Dictionary<string, byte[]> { [Name] = bytes })).OpenWorld(Id).It;
 
+        // How a World's file ends when nothing was bought in it: behind the Residents.
+        private static byte[] NothingBought
+        {
+            get
+            {
+                byte[] shop = new WorldShop().Pack();
+                return BitConverter.GetBytes(shop.Length).Concat(shop).ToArray();
+            }
+        }
+
         private static byte[] Closed(byte[] bytes)
         {
             uint number = 2166136261;
@@ -52,7 +62,7 @@ namespace Lantern.Tests.Rules
                 saved.Rooms.Unpack(Closed(new byte[] { (byte)'R', 1, 1, (byte)ResidentKind.Crumb }
                     .Concat(BitConverter.GetBytes(at.X)).Concat(BitConverter.GetBytes(at.Y))
                     .Concat(BitConverter.GetBytes(0L)).ToArray()));
-            byte[] old = FileOf(saved).SkipLast(4 + 4 + saved.Residents.Pack().Length).ToArray();
+            byte[] old = FileOf(saved).SkipLast(4 + 4 + saved.Residents.Pack().Length + NothingBought.Length).ToArray();
             old[5] = 10;
             return Open(Closed(old));
         }
@@ -327,7 +337,7 @@ namespace Lantern.Tests.Rules
             byte[] awake = FileOf(saved);
             byte[] WithAct(int act)
             {
-                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(4).ToArray();
+                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(4 + NothingBought.Length).ToArray();
                 int start = file.Length - saved.Residents.Pack().Length;
                 file[start + 2] = (byte)act;
                 if (act == 0x84)
@@ -335,7 +345,7 @@ namespace Lantern.Tests.Rules
                 if (act == 0x86)
                     file = file.Concat(new byte[8]).ToArray();
                 BitConverter.GetBytes(file.Length - start).CopyTo(file, start - 4);
-                return Closed(file);
+                return Closed(file.Concat(NothingBought).ToArray());
             }
 
             foreach (int act in new[] { 0, 9, 127, 0x80, 0x81, 0x83, 0x85, 0x86, 0x87, 0x88, 0x89, 0xff })
@@ -382,7 +392,7 @@ namespace Lantern.Tests.Rules
         public void ASecondBakerOrARecordInTheWrongPlaceIsDamage()
         {
             SavedWorld saved = Older(true);
-            byte[] file = FileOf(saved).SkipLast(4).ToArray();
+            byte[] file = FileOf(saved).SkipLast(4 + NothingBought.Length).ToArray();
             int start = file.Length - saved.Residents.Pack().Length;
             byte[] twice = file.Concat(file.Skip(start + 1)).ToArray();
             twice[start] = 2;
@@ -392,7 +402,7 @@ namespace Lantern.Tests.Rules
             {
                 byte[] bad = (byte[])file.Clone();
                 bad[start + change.Item1] = (byte)change.Item2;
-                Assert.Throws<SaveRefusedException>(() => Open(Closed(bad)), change.ToString());
+                Assert.Throws<SaveRefusedException>(() => Open(Closed(bad.Concat(NothingBought).ToArray())), change.ToString());
             }
             saved.Objects.Put(new WorldObject(ObjectKind.Crumb, new Spot(9, 2)));
             Assert.Throws<SaveRefusedException>(() => Open(FileOf(saved)));

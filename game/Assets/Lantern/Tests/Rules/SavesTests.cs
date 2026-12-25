@@ -91,7 +91,8 @@ namespace Lantern.Tests.Rules
 
         /// <summary>What versions 4 to 10 added, with nothing in it: to a World, and to a character.</summary>
         private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray(),
-            NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 3]).ToArray();
+            NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 3])
+                .Concat(Part(new SavedCharacter(Guid.Empty, "Wren", new Bag()).PackKnown())).ToArray();
 
         private static byte[] Closed(byte[] bytes)
         {
