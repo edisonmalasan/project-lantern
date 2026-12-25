@@ -127,7 +127,7 @@ Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that con
 ### Test the rules without Unity
 
 ```powershell
-python tools/rules.py              # all of them, about 15 seconds
+python tools/rules.py              # all of them
 python tools/rules.py WorldTests   # only those whose name contains this
 ```
 
@@ -143,7 +143,7 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - `MeadowLayout.Draw(seed, attempt)` says which pieces and stretches the Long Meadow has and in which columns (`docs/sandbox/ticket-meadow.md`, slice 1); `Mirrored()` turns it round for a Belfry to the left.
 - **For now, do not run the rule tests on this PC,** not even a few ([decision 56](docs/decisions.md)): push, and GitHub runs them. Only a few, in about two minutes: `gh workflow run rules.yml --ref <branch> -f only=WorldTests`.
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
-- To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`), push it, and check with `python tools/break_rules.py --fits`. When QA has passed the branch, start it: `gh workflow run breaks.yml --ref <branch> -f list=<name>`, at most three at a time. A push alone starts nothing. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
+- To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`), push it, and check with `python tools/break_rules.py --fits`. When QA has passed the branch, start it: `gh workflow run breaks.yml --ref <branch> -f list=<name>`, at most three at a time. A push alone starts nothing. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Never count on this PC: the time a run waits for its turn would count as the tests' own. On GitHub the tests run in four parts at once (`rules.py --together`), and the log names the slowest classes; put a new slow class into `SLOW` in `tools/rules.py`. "The tests never end" now means: more than three times as long as without the mistake, and at least 480 seconds. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
 ### Weapons
