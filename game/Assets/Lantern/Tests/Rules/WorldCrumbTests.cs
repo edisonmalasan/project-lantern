@@ -249,6 +249,50 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBakerWaitsOnceForEveryoneThereAndNeverForALaterJoin()
+        {
+            Pc wick = BakersShaft();
+            int here = 0, visiting = 0, late = 0;
+            wick.Guest.BakerWaits += () => here++;
+            Play(1);
+            Pc reed = Connect(2);
+            reed.Guest.BakerWaits += () => visiting++;
+            reed.Guest.Join();
+            Play(1);
+            ResidentState climbing = reed.Guest.Residents[ResidentKind.Crumb];
+            Assert.AreEqual(ResidentAct.ToLamp, climbing.Act);
+            Assert.AreEqual(new Spot(climbing.Feet.X, climbing.Feet.Y + 1), climbing.Next);
+            Assert.AreEqual(0, here + visiting);
+            Play(3);
+            Assert.AreEqual(ByBaker(-3, 9), reed.Guest.Residents[ResidentKind.Crumb].Feet);
+            int sent = reed.ToGuest.Sent.Count(message => message[0] == 136);
+            Pc third = Connect(3);
+            third.Guest.BakerWaits += () => late++;
+            third.Guest.Join();
+            Play(3);
+            Assert.AreEqual(ResidentAct.Waiting, third.Guest.Residents[ResidentKind.Crumb].Act);
+            Assert.AreEqual((1, 1, 0), (here, visiting, late));
+            Assert.AreEqual(sent, reed.ToGuest.Sent.Count(message => message[0] == 136));
+        }
+
+        [Test]
+        public void TheBakersFeetTakeTheHighCornerOfEachDiagonal()
+        {
+            var bank = ByBaker(-1, 1);
+            var up = new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, Baker, next: bank, since: 10);
+            var down = new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, bank, next: Baker, since: 12);
+            Assert.AreEqual((163.5f, (float)Ground), up.FeetAt(9));
+            Assert.AreEqual((163.5f, Ground + 0.5f), up.FeetAt(10.0625));
+            Assert.AreEqual((163f, Ground + 1f), up.FeetAt(10.1875));
+            Assert.AreEqual((163f, Ground + 1f), down.FeetAt(12.0625));
+            Assert.AreEqual((163.5f, Ground + 0.5f), down.FeetAt(12.1875));
+            Assert.AreEqual((163.5f, (float)Ground), down.FeetAt(15));
+            var rise = new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, Baker, next: ByBaker(0, 1), since: 2);
+            Assert.AreEqual((163.5f, Ground + 0.5f), rise.FeetAt(2.125));
+            Assert.AreEqual((163.5f, (float)Ground), new ResidentState(ResidentKind.Crumb, ResidentAct.Waiting, Baker).FeetAt(2));
+        }
+
+        [Test]
         public void AGuestHearsOfCrumbBeforeTheGroundArrives()
         {
             StoppedBaker();

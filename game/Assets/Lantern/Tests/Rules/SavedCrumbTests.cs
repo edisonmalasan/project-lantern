@@ -151,6 +151,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void SevenDigsInALargerWorldBringTheBakerToItsFirstLamp([Values(1, 2, 3, 4)] int seed)
+        {
+            var saved = new SavedWorld(Id, "Crumb", WorldMaker.Make((ulong)seed, WorldRecipe.Larger));
+            var host = new WorldHost(saved);
+            Spot lamp = saved.Plan.Finds.Single(one => one.Kind == FindKind.Lamp && one.Spot.Y == 191).Spot;
+            for (int y = 184; y <= 190; y++)
+            {
+                var cut = new Spot(400, y);
+                saved.World[cut] = default;
+                host.Changed(cut);
+            }
+            var body = new Body(400.5f, 183, 1, 2);
+            host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
+                .Hold(ThreadEnd.OnObject(new Spot(400, 182)), body);
+            host.Tick(0.5);
+            host.Tick(2.75);
+            Assert.AreEqual(saved.Plan.Start, host.Crumb.Value.Feet);
+            host.Tick(5);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+            Assert.AreEqual(new Spot(lamp.X + Math.Sign(400 - lamp.X), 191), host.Crumb.Value.Feet);
+        }
+
+        [Test]
         public void TheBakerReopensAtTheLipThenAtTheStartOfEachDiagonal()
         {
             SavedWorld saved = Older(true);
