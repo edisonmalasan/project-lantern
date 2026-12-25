@@ -109,5 +109,20 @@ namespace Lantern.Tests.Rules
             world[new Spot(right ? 7 : 9, 5)] = new Block(BlockKind.Stone);
             Assert.IsNull(LooseEnd.Tip(world, it));
         }
+
+        [Test]
+        public void AShortHopClearsTwoMissingBlocksButNotThree()
+        {
+            var world = new World(20, 12);
+            for (int x = 0; x < world.Width; x++)
+                world[new Spot(x, 0)] = new Block(BlockKind.Stone);
+            Spot from = new Spot(4, 1);
+            Spot Next() => MobWalking.Way(world, Mob.WoundPot, from, new Body(12.5f, 1.5f, 1, 1)).Next;
+            Assert.AreEqual(new Spot(6, 1), Next());
+            world[new Spot(5, 0)] = world[new Spot(6, 0)] = default;
+            Assert.AreEqual(new Spot(7, 1), Next());
+            world[new Spot(7, 0)] = default;
+            Assert.AreEqual(from, Next());
+        }
     }
 }

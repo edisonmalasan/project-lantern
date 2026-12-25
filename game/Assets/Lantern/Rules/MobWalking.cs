@@ -158,7 +158,11 @@ namespace Lantern.Rules
                 int gaps = JumpOver + 1 - mob.Columns;
                 gait = new Walker.Gait
                 {
-                    JumpUp = JumpUp, JumpAcross = 1, DashAcross = Math.Max(mob.Hop.Far, gaps + 1), GapsAcross = gaps, FarthestFirst = true
+                    // A narrow hopper may need an extra column to clear a gap. On level ground
+                    // it still stops at its usual distance.
+                    JumpUp = JumpUp, JumpAcross = mob.Hop.Far <= gaps ? mob.Hop.Far : 1,
+                    FarOnlyOverGaps = mob.Hop.Far <= gaps, DashAcross = Math.Max(mob.Hop.Far, gaps + 1),
+                    GapsAcross = gaps, FarthestFirst = true
                 };
             }
             // Never less than two, also for one that is 1 high: a hop needs the room above it (Hop).

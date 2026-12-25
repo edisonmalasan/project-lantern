@@ -212,5 +212,62 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0, WoundPot.Push(there, target));
             Assert.AreEqual(0, WoundPot.Push(there, new Body(there.X, there.Y + 3, 1, 1)));
         }
+
+        [Test]
+        public void TheTapEndsWaxButHoldingTheBodyDoesNotSpinIt()
+        {
+            Pc reed = Sticky();
+            int mob = Mummy(163);
+            Fight(0.5);
+            StickTo(reed, HitTarget.Mob(mob));
+            Assert.IsTrue(Mobs[mob].IsStuck(now));
+            ThreadEnd tip = ThreadEnd.OnLooseEnd(mob);
+            Assert.AreEqual(Refusal.NothingThere, reed.Guest.Hold(tip, reed.Body));
+            reed.Guest.Hold(ThreadEnd.OnMob(mob), reed.Body);
+            Assert.AreEqual(MobAct.Goes, Mobs[mob].Act);
+            reed.Guest.Pull(tip, reed.Body);
+            Assert.AreEqual((MobAct.Spins, false), (Mobs[mob].Act, Mobs[mob].IsStuck(now)));
+            host.MobTakenAway(mob);
+            Play(2);
+            Assert.IsFalse(Mobs.Has(mob));
+        }
+
+        [Test]
+        public void ASpinningMummyLetsGoOfTheWall()
+        {
+            Pc reed = Shooter(162);
+            int mob = Mummy();
+            Wall(164);
+            Fight(0.5);
+            Shoot(reed, mob);
+            Assert.AreEqual(MobAct.OnWall, Mobs[mob].Act);
+            reed.Guest.Pull(ThreadEnd.OnLooseEnd(mob), reed.Body);
+            Ticks(4);
+            Assert.AreEqual((1, MobAct.Spins), (fell.Count, Mobs[mob].Act));
+            Fight(1.6);
+            Assert.AreEqual(MobAct.Goes, Mobs[mob].Act);
+        }
+
+        [Test]
+        public void TheWaxOfTheLastBlowDoesNotHoldTheNewBody()
+        {
+            Pc reed = Sticky();
+            int mob = Mummy(163, 1);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(166, Ground)));
+            Fight(0.5);
+            StickTo(reed, HitTarget.Mob(mob));
+            Assert.AreEqual((MobAct.WoundPot, false), (Mobs[mob].Act, Mobs[mob].IsStuck(now)));
+        }
+
+        [Test]
+        public void TheJellyOfTheLastBlowDoesNotPushTheNewBody()
+        {
+            Pc reed = Shooter(162);
+            int mob = Mummy(health: 1);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(166, Ground)));
+            Fight(0.5);
+            Shoot(reed, mob);
+            Assert.AreEqual((MobAct.WoundPot, 0), (Mobs[mob].Act, pushes.Count));
+        }
     }
 }
