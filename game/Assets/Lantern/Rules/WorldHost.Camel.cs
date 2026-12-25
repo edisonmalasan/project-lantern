@@ -136,10 +136,47 @@ namespace Lantern.Rules
                         }
                         break;
                     case MobAct.Goes:
-                        SeekCamel(id, it, turn, turns, elapsed);
+                        if (it.Form == MobForm.Back)
+                            RunBack(id, it, turn, turns, elapsed);
+                        else
+                            SeekCamel(id, it, turn, turns, elapsed);
                         break;
                 }
             }
+        }
+
+        private void RunBack(int id, MobState it, CamelTurn turn, AttackTurns turns, double elapsed)
+        {
+            foreach (int player in InKick(it))
+                if (turns.TryTake(id, player))
+                {
+                    turn.Turns = turns;
+                    turn.Player = player;
+                    MobsThere.Set(id, it.Doing(MobAct.Kicks, clock));
+                    return;
+                }
+            if (it.IsStuck(clock))
+                return;
+
+            // Test the leading foot, including when the split left it between columns.
+            int row = (int)Math.Round(it.Y - it.Line.Height / 2);
+            float left = (float)elapsed * it.Line.Speed;
+            while (left > 0)
+            {
+                float step = Math.Min(left, 0.25f);
+                int way = it.FacesRight ? 1 : -1;
+                float next = it.X + way * step;
+                int column = (int)Math.Floor(next + way * (it.Line.Width / 2 - CellCast.Hair));
+                var at = new Spot(column, row);
+                if (!MobWalking.CanStand(world, it.Line, at) || !CamelFits(it.Line, at))
+                {
+                    it = it.At(it.X, it.Y, !it.FacesRight);
+                    break;
+                }
+                it = it.At(next, it.Y, it.FacesRight);
+                left -= step;
+            }
+            MobsThere.Set(id, it);
         }
 
         private void SeekCamel(int id, MobState it, CamelTurn turn, AttackTurns turns, double elapsed)
@@ -236,7 +273,7 @@ namespace Lantern.Rules
             }
             if (age < Camel.TightFor && !body.IsWithin(Camel.Stop + CellCast.Hair, mouth.X, mouth.Y))
                 return;
-            if (InKick(it).Any())
+            if (it.Form != MobForm.Front && InKick(it).Any())
             {
                 EndNoose(id, turn);
                 MobsThere.Set(id, it.Doing(MobAct.Kicks, clock));

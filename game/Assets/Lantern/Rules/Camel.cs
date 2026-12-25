@@ -21,7 +21,7 @@ namespace Lantern.Rules
         {
             bool Meets(Body part) => blow.Overlaps(part.X - part.Width / 2, part.Y - part.Height / 2,
                 part.X + part.Width / 2, part.Y + part.Height / 2);
-            if (Meets(Stripe(it)))
+            if (it.Form != MobForm.Back && Meets(Stripe(it)))
                 return HitTarget.Mob(id, Buttons);
             if (it.Act == MobAct.Tight && friend is Body caught
                 && First(blow, Mouth(it), (caught.X, caught.Y), 0.15f) <= 1)
@@ -116,7 +116,7 @@ namespace Lantern.Rules
         {
             float foot = it.Y - it.Line.Height / 2;
             int way = right ? 1 : -1;
-            float edge = it.X + way * it.Line.Width / 2, reach = 2;
+            float edge = it.X + way * it.Line.Width / 2, reach = it.Form == MobForm.Back ? 1.5f : 2;
             for (int x = right ? (int)Math.Floor(edge) : (int)Math.Ceiling(edge) - 1; ; x += way)
             {
                 float far = right ? x - edge : edge - x - 1;

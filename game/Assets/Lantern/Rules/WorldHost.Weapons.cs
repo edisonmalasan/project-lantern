@@ -290,7 +290,7 @@ namespace Lantern.Rules
             {
                 case HitOn.Mob:
                     if (target.Part == Camel.Buttons && MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
-                        return Camel.Stripe(MobsThere[target.Number]);
+                        return MobsThere[target.Number].Form == MobForm.Back ? (Body?)null : Camel.Stripe(MobsThere[target.Number]);
                     if (target.Part != 0)
                         return MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.KindShade
                             ? KindShade.Part(MobsThere[target.Number], target.Part) : null;
