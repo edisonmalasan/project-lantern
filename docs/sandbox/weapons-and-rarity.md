@@ -683,7 +683,7 @@ Added on 2026-12-23 after QA's [coverage check](coverage.md). Paper only, first 
 | **Safe after a hit** | You cannot be hurt for **1 second**, as today. One exception: if something heavier hits you in that second, you lose **the difference**. So nobody can step on a small trap to walk through a boss's Slam |
 | **Mobs and bosses** | **Never safe.** Each swing or shot counts once for each target, whoever else is hitting. Four players and all their helpers never take hits from each other |
 | **Weapons that hit many times** | The weapon says how often: at most 5 times a second for one target, if it touches all the time (hose, flame, light). Shots that fly one by one count one by one. Shots that split share their strength |
-| **Stopping a Mob** | Whatever makes a Mob stand still, wait or skip its attack: afterwards **nothing can stop it again for 3 seconds**, whoever does it. Each weapon's own longer time holds as well. So four friends cannot freeze a fight |
+| **Stopping a Mob** | Whatever makes a Mob stand still, wait or skip its attack: afterwards **nothing can stop it again for 3 seconds**, whoever does it. Each weapon's own longer time holds as well. So four friends cannot freeze a fight. **"A small Mob"** is always one at most 2 wide and 2 high that is neither a boss nor a mini boss |
 | **Being pushed** | A hit pushes you, as today. Holding a thread, you swing instead of flying off. *Stubborn* and *Soft Collar* make it less. **Nothing removes it completely**, because then standing still would be an answer |
 | **Bosses** | Are never pushed |
 | **Armour that is pierced, or lowers damage by percent** | **Left out on purpose.** One Armour number that everybody understands is enough. What "opens" a Mob is the effect Open, below |
