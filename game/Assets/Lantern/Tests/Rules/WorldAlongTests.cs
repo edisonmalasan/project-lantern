@@ -58,6 +58,7 @@ namespace Lantern.Tests.Rules
             int mob = Dummy(163);
             double from = now;
             Assert.IsTrue(host.TakeAlong(mob, Ball, from + 2));
+            Assert.IsFalse(host.MobStops.MayStop(mob, now), "nothing else stops it on the way");
             Assert.IsTrue(host.CarriesTo(mob, Ball, 165, Ground + 2));
             while (fell.Count == 0 && now < from + 3)
                 PlayATick();
@@ -140,6 +141,31 @@ namespace Lantern.Tests.Rules
             int mob = Mobs.Add(New(kind, 163, Ground + 6, true));
             bool may = line.Width <= 2 && line.Height <= 2 && line.HoldsThread && line.Moves != MobMoves.Hangs && line.Moves != MobMoves.Pipes;
             Assert.AreEqual(may, host.MayTakeAlong(mob, 1));
+        }
+
+        // While it rests a thread holds it, as a hook.
+        [Test]
+        public void AnUmbrellaBatThatSticksIsNotTakenAlong()
+        {
+            Taking();
+            int bat = UmbrellaBat(MobAct.Rests);
+            Assert.IsTrue(Mobs[bat].HoldsThread && Mobs[bat].Line.IsSmall, "nothing else forbids it");
+            Assert.IsFalse(host.TakeAlong(bat, Ball, now + 2));
+            Assert.AreEqual((0, MobAct.Rests), (takenAlong.Count, Mobs[bat].Act));
+        }
+
+        [TestCase(MobKind.ChimneyMole, BlockKind.MeadowSoil)]
+        [TestCase(MobKind.SiltDiver, BlockKind.Silt)]
+        public void ADiggerIsTakenAlongOnlyWhenItLooksOut(MobKind kind, BlockKind ground)
+        {
+            for (int x = 164; x <= 168; x++)
+                for (int y = Ground - 3; y < Ground; y++)
+                    truth[new Spot(x, y)] = new Block(ground);
+            Taking();
+            int mob = Mobs.Add(New(kind, 166, Ground - 0.5f, true));
+            Assert.IsFalse(host.TakeAlong(mob, Ball, now + 2), "in the ground");
+            Mobs.Set(mob, Mobs[mob].At(166, Ground, true));
+            Assert.IsTrue(host.TakeAlong(mob, Ball, now + 2), "half out of it");
         }
 
         [Test]
