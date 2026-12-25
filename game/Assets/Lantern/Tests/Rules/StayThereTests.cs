@@ -64,5 +64,20 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(17f, shot.X, 0.001f);
             Assert.AreEqual(10f, shot.Y, 0.001f);
         }
+
+        [Test]
+        public void OneShotHitsOneMobAndNotTheNextBehindIt()
+        {
+            var host = new WeaponHost();
+            var bag = new Bag();
+            bag.Put(1, new Stack(Gun.Kind, 1));
+            var hand = new Body(5, 10, 0.8f, 0.8f);
+            Assert.AreEqual(HitRefusal.None, host.Use(new Blow(1, 1, Gun.Kind, Gun.Kind, 5, 10, 1, 0, 100, 1), bag, hand, 100, out _));
+
+            double there = 100 + 3 / Gun.Of(1).Speed;
+            HitAnswer first = host.Hit(1, 1, 7, new Body(8, 10, 0.8f, 0.8f), there);
+            Assert.AreEqual((HitRefusal.None, Gun.Of(1).Damage), (first.Refusal, first.Damage));
+            Assert.AreEqual(HitRefusal.AlreadyHit, host.Hit(1, 1, 8, new Body(8.5f, 10, 0.8f, 0.8f), there + 0.02).Refusal);
+        }
     }
 }
