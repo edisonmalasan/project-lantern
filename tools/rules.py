@@ -25,9 +25,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS = ROOT / "tools/rules/tests/RulesTests.csproj"
 SPACE = "{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}"
 PARTS = 4  # as many as GitHub's machines have cores
+MOST_MEMORY = 12 * 1024 ** 3  # in bytes, for all parts. GitHub's machines have 16 GB, and the tests need about 3.
 # The slowest classes, slowest first, so that no two of the slowest share a part.
 SLOW = ["CityChambersTests", "CityFindsTests", "MeadowBurrowsTests", "LargerWorldTests", "ChambersOfKindsTests", "CityChecksTests",
         "GreatPlacesTests", "MeadowPlacesTests", "WorldMessagesTests", "MadeWorldTests", "CraftingRandomTests"]
+# Tests with a narrow limit of time. Beside others they fail by chance, and then every planted mistake looks noticed. So
+# they run after the parts, alone.
+ALONE = ["LowNoteTests.AStrikeAndItsListeningTakeLessThan1Ms"]
 # Printed when it is this run's turn and all is built. break_rules.py waits for it.
 BEGIN = "The tests begin."
 # No tests found would otherwise count as a pass.
@@ -43,9 +47,10 @@ def dotnet():
 
 def part_filter(part, parts, names):
     """Which tests are in a part. Each part leaves out what is in those before it, and the last takes all the rest:
-    so every test is in exactly one, also one whose class is not in `names`."""
+    so every test is in exactly one, also one whose class is not in `names`. Only those of ALONE are in none."""
     mine = [f"FullyQualifiedName~.{name}." for name in names[part - 1::parts]]
-    before = [f"FullyQualifiedName!~.{name}." for one in range(1, part) for name in names[one - 1::parts]]
+    before = [f"FullyQualifiedName!~.{name}" for name in ALONE]
+    before += [f"FullyQualifiedName!~.{name}." for one in range(1, part) for name in names[one - 1::parts]]
     return "&".join(before + ([f"({'|'.join(mine)})"] if part < parts else []))
 
 
@@ -73,6 +78,8 @@ def slowest(results, many=8):
 
 def together(command, settings):
     """Runs the parts side by side. What they print comes line by line, as it happens."""
+    # A planted mistake may make a loop that takes memory for ever. Then its test fails, and not the whole machine.
+    settings = {**settings, "DOTNET_GCHeapHardLimit": hex(MOST_MEMORY // PARTS)}
     results = pathlib.Path(tempfile.mkdtemp())
     runs = [subprocess.Popen(command + ["--logger", f"trx;LogFileName={results / f'{part}.trx'}",
                                         "--filter", part_filter(part, PARTS, classes()), *AT_LEAST_ONE],
@@ -89,6 +96,8 @@ def together(command, settings):
     for reader in readers:
         reader.join()
     codes = [run.wait() for run in runs]
+    alone = "|".join(f"FullyQualifiedName~.{name}" for name in ALONE)
+    codes.append(subprocess.run(command + ["--filter", alone, *AT_LEAST_ONE], env=settings).returncode)
     if len(files := sorted(results.glob("*.trx"))) == PARTS:
         print("The slowest:", *slowest(files), sep="\n", flush=True)
     # A part that was killed has a code below 0.

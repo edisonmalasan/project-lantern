@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace Lantern.Rules
 {
     /// <summary>
@@ -18,10 +21,19 @@ namespace Lantern.Rules
         /// <summary>Its player threw their Light: this is the weapon's Big Spark.</summary>
         public readonly bool IsBig;
 
+        private readonly IReadOnlyList<HitTarget> aims;
+
+        /// <summary>
+        /// For each piece whom it follows, chosen once by the attacker's PC; the target that is nobody (HitTarget.IsNobody)
+        /// where it flies straight on. Empty for a weapon that follows nobody.
+        /// </summary>
+        public IReadOnlyList<HitTarget> Aims => aims ?? Array.Empty<HitTarget>();
+
         public Blow(int player, int use, ItemKind held, ItemKind weapon, float x, float y, float dirX, float dirY, double time,
-            int strength = 1, float size = 1f, bool facesLeft = false, bool isBig = false)
+            int strength = 1, float size = 1f, bool facesLeft = false, bool isBig = false, IReadOnlyList<HitTarget> aims = null)
         {
             IsBig = isBig;
+            this.aims = aims;
             FacesLeft = facesLeft;
             Player = player;
             Use = use;
@@ -36,9 +48,9 @@ namespace Lantern.Rules
             Size = size;
         }
 
-        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig);
+        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, aims);
 
         internal Blow Towards(float dirX, float dirY) =>
-            new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig);
+            new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig, aims);
     }
 }

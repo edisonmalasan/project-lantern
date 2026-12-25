@@ -804,8 +804,8 @@ namespace Lantern.Tests.Rules
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
             var kinds = reed.ToGuest.Sent.GroupBy(message => message[0]).Select(some => some.Last()).ToList();
-            Assert.AreEqual(13, kinds.Count,
-                "Welcome, a Chunk, a changed Spot, an answer, the bag, what lies loose, how they are, what they wear, the lamps, boxes and flames that stand, the Porch Lights, and the bosses that burn");
+            Assert.AreEqual(14, kinds.Count,
+                "Welcome, a Chunk, a changed Spot, an answer, the bag, what lies loose, how they are, what they wear, the lamps, boxes, flames and Little Uncles that stand, the Porch Lights, and the bosses that burn");
 
             foreach (byte[] message in kinds)
                 for (int length = 0; length < message.Length; length++)

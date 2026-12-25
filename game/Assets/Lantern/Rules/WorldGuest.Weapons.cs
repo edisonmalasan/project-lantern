@@ -17,6 +17,11 @@ namespace Lantern.Rules
         private readonly List<WeaponHit> hits = new List<WeaponHit>();
         private double hitsAgainFrom = double.NegativeInfinity;
 
+        private readonly Dictionary<int, LittleState> uncles = new Dictionary<int, LittleState>();
+
+        /// <summary>The Little Uncles who are out, by their player.</summary>
+        public IReadOnlyDictionary<int, LittleState> Uncles => uncles;
+
         private readonly Dictionary<int, HelperState> helpers = new Dictionary<int, HelperState>();
         private HelperState[] helpersOut = Array.Empty<HelperState>();
 
@@ -193,6 +198,20 @@ namespace Lantern.Rules
                 });
         }
 
+        /// <summary>
+        /// This swing of a Pond on a Stick hit nobody, and this is PondShape.FirstThing of it. If the Host refuses
+        /// (WeaponAsk.Shape), call PondShape.Lose.
+        /// </summary>
+        public void TakeShape(int use, Spot spot, Body player)
+        {
+            if (IsIn)
+                Ask(MessageKind.TakeShape, player, writer =>
+                {
+                    writer.Write(use);
+                    Messages.Write(writer, spot);
+                });
+        }
+
         /// <summary>This use of this player hit the Helper of that player while it whistled.</summary>
         public void Kick(int use, int owner, Body player)
         {
@@ -234,7 +253,7 @@ namespace Lantern.Rules
                 case MessageKind.WeaponRefused:
                 {
                     (WeaponAsk what, int number, HitRefusal why) = Messages.ReadAll(reader, r =>
-                        ((WeaponAsk)Messages.ReadUpTo(r, (int)WeaponAsk.HitFlame), r.ReadInt32(), Messages.ReadHitRefusal(r)));
+                        ((WeaponAsk)Messages.ReadUpTo(r, (int)WeaponAsk.Shape), r.ReadInt32(), Messages.ReadHitRefusal(r)));
                     if (what == 0 || why == HitRefusal.None)
                         throw new InvalidDataException("They say no, and not to what or why.");
                     if (what == WeaponAsk.Tune && Ground != null)
@@ -261,6 +280,20 @@ namespace Lantern.Rules
                     helpersOut = all;
                     foreach (HelperState one in all.Where(one => one.Number == 0))
                         helpers[one.Owner] = one;
+                    return true;
+                }
+                case MessageKind.Uncles:
+                {
+                    LittleState[] all = Messages.ReadAll(reader, r =>
+                    {
+                        var read = new LittleState[r.ReadByte()];
+                        for (int i = 0; i < read.Length; i++)
+                            read[i] = Messages.ReadUncle(r);
+                        return read;
+                    });
+                    uncles.Clear();
+                    foreach (LittleState one in all)
+                        uncles[one.Owner] = one;
                     return true;
                 }
                 case MessageKind.Lamps:

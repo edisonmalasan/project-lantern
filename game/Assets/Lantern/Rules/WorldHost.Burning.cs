@@ -30,7 +30,7 @@ namespace Lantern.Rules
             HitTarget body = WhatBurns(target);
             fires.Out(body);
             if (body.On == HitOn.Mob && MobsThere.Has(body.Number))
-                MobsThere.Change(body.Number, MobsThere[body.Number].Under(default));
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(0, 0)));
         }
 
         // A bulge is the body it is in, and a boss burns as a whole, whichever of him was hit.
@@ -49,8 +49,7 @@ namespace Lantern.Rules
                 case HitOn.Snare:
                     return false;
                 default:
-                    return bosses.TryGetValue(body.Number, out BossThere there) && there.Now.Phase == BossPhase.Fighting
-                        && (body.Part == 0 || there.Parts.Any(part => part.Number == body.Part));
+                    return StillFights(body);
             }
         }
 
@@ -59,11 +58,12 @@ namespace Lantern.Rules
         {
             if (!CanBurn(body))
                 return;
-            // Whoever is Stuck burns twice as well: that belongs here, as soon as anybody can be.
+            if (IsStuck(body))
+                burn = burn.OnTheStuck;
             if (body.IsBoss)
                 burn = burn.OnABoss;
             if (fires.Light(body, player, burn, clock) && body.On == HitOn.Mob)
-                MobsThere.Change(body.Number, MobsThere[body.Number].Under(new Lasting(clock + burn.Lasts, player)));
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(clock + burn.Lasts, player)));
         }
 
         private void StepFires()

@@ -729,6 +729,16 @@ By the Game Designer, 2026-12-25, for [#82](https://github.com/edisonmalasan/pro
 - **Water** puts it out: whoever is in water stops burning at once. That comes with water itself, in step 4a, and does not wait for *Wet*.
 - **On players:** nothing in steps 1 and 2 sets a player on fire. The first is the Oil barrel, in step 5. That part is built with it, with a tenth of your full health over the time.
 
+**The leap of a stuck flame, exactly** ([Pocket Candle](first-weapons.md#5-pocket-candle)):
+
+- **What makes it leap:** every use of a player that touches it: blow, shot, note, stone, Big Spark. A swing through three makes all three leap. One use asks each flame once; if it only flickers, that use is done with it. **Not:** Helpers, the Porch Light's moths, and the candle's own sticking flame, which renews it.
+- **What touched it:** an ordinary shot is used up if the flame leaps. What goes through Mobs anyway, and a stone, flies on. If the flame only flickers, nothing changes for the shot.
+- **Where to:** the nearest enemy within 8 in clear view, a fighting boss and his bodies too. It follows that one at 16 a second and hits the first enemy it touches. It is lost at a Block, when its target is gone, and after 12 Blocks.
+- **What it does:** 8 damage and Burning, 6 over 4 s; a boss 3 over 2 s. *Open* raises the 8, never the Burning. **It gives no Light.**
+- **Whose it is:** who stuck it there: damage, Burning and the win are theirs, also when they have fallen. Who hit it has helped them, so both share in the drops. If the one who stuck it has left, it is the hitter's.
+- **A boss with a Boss Part:** whichever is hit, the boss himself burns. A body of its own, such as each of Great-Uncle Gulp's three, burns by itself.
+- ***Stuck* burns twice as well:** 12 over 4 s in place of 6, for every fire. What counts is whether the target is Stuck **at the moment it is lit.**
+
 ### Special shots
 
 A special shot changes **what a shot does**, never how hard it hits by itself.
