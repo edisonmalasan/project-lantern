@@ -132,6 +132,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | **Comes to noise** | To the last Block that anybody dug, within 15, through anything. **The Silt Diver's rule**, with its times |
 | The warning | The chimney stops and sinks away, and a small heap rises: 0.8 s |
 | The burst | 3 up and 2 wide, for 0.3 s. It is a heavy hit, 40 |
+| **Weapons** | None reaches it while its whole body is in the ground, warning or not, and no Grumpy Box wakes for it. Drag it out, dig it out, or hit it after its burst. So it is for the Silt Diver too |
 | **The thread on its chimney** | It can be taken **also under the ground,** wherever the chimney shows. **A tap** drags it out from there too, straight up through the soil, without a burst and without harm; the rest is as for [every Mob that digs](mob-numbers.md#the-thread-on-a-mob): it lies there for 3 s, and only after its next burst can it be dragged out anew |
 | **Holding the chimney** | Under the ground it goes at half speed and no deeper; its warning ends the thread, because the chimney sinks away. After a burst it cannot dive while you hold it, for 3 s at most |
 | **In your light** | It sits on top, blinded, 1 s longer than the usual 1.8 |

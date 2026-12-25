@@ -364,3 +364,15 @@ name = "a moth of a tap is a shot"
 file = "game/Assets/Lantern/Rules/Weapon.cs"
 old = 'Style == HandStyle.Wound || Style == HandStyle.Candle || Style == HandStyle.Hang;'
 new = 'Style == HandStyle.Wound || Style == HandStyle.Candle;'
+
+[[break]]
+name = "a moth of a rush in the back of a Hill Ram hurts more"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'Hurt(target, rush.Owner, answer.Damage, x);'
+new = 'Hurt(target, rush.Owner, answer.Damage, null);'
+
+[[break]]
+name = "it counts where the moth came from, not where its player is"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'Hurt(target, rush.Owner, answer.Damage, x);'
+new = 'Hurt(target, rush.Owner, answer.Damage, owner.Seen?.X);'

@@ -164,6 +164,35 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AButtInTheBackOfAHillRamHurtsItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Owner();
+            CallKettle(reed);
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(damage);
+            Ram(162.2f, facesRight: fromBehind);
+            Fight(3);
+            Assert.That(struck.Count, Is.InRange(2, 4));
+            CollectionAssert.AreEqual(new[] { fromBehind ? 14 : 9 }, struck.Distinct());
+        }
+
+        [TestCase(MobAct.Thing)]
+        [TestCase(MobAct.Hidden)]
+        public void TheKettleGoesForNoThingOfTheLandscapeAndForNothingHidden(MobAct act)
+        {
+            Pc reed = Owner();
+            Helper kettle = CallKettle(reed);
+            int mob = Dummy(162.2f);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now));
+            bool butted = false;
+            Fight(2, () => butted |= kettle.Mood == HelperMood.Butts);
+            Assert.AreEqual((false, 60_000), (butted, Mobs[mob].Health));
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Goes, now));
+            Fight(2);
+            Assert.Less(Mobs[mob].Health, 60_000);
+        }
+
+        [Test]
         public void WhoeverJoinsLaterSeesTheKettleThatStands([Values] bool isTheHosts)
         {
             Pc reed = Owner();
