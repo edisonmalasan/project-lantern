@@ -49,7 +49,7 @@ namespace Lantern.Tests.Rules
         {
             // Their PC has it with the ground.
             Wall(162);
-            Pc reed = Owner(), friend = Joined(2, 163.5f);
+            Pc reed = Owner(), friend = Joined(2, 163.5f, Armed(ItemKind.WalkingKettle));
             Helper kettle = CallKettle(reed);
             Fight(1);
             ThreadEnd itself = ThreadEnd.OnHelper(1);
@@ -65,6 +65,8 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
             Assert.AreEqual(Refusal.None, LastAnswer(reed));
 
+            // The friend's is out too, and near enough: only whose it is keeps it from coming.
+            CallKettle(friend);
             // What no honest PC asks for. The end is the last six bytes: what, whose, and which.
             void Forged(int from, byte value, Refusal why)
             {
