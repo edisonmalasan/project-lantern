@@ -212,7 +212,8 @@ namespace Lantern.Tests.Rules
         public void OneThatFallsOnAnotherComesToLieOnIt()
         {
             In(Hall(3, 24));
-            world[At(1, 20)] = world[At(1, 10)] = new Block(BlockKind.Rubble);
+            world[At(1, 20)] = default(Block).Placed(BlockKind.Rubble);
+            world[At(1, 10)] = new Block(BlockKind.Rubble);
             world[At(1, 19)] = world[At(1, 9)] = new Block(BlockKind.Stone);
             Dig(1, 19);
             // The upper one catches up with it while both fall.
@@ -222,6 +223,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(("", 2), (Rubble(1), falls.InAir));
             Until(4);
             Assert.AreEqual("1 2", Rubble(1));
+            Assert.AreEqual((false, true), (world[At(1, 1)].IsPlaced, world[At(1, 2)].IsPlaced), "never through it");
         }
 
         [Test]
