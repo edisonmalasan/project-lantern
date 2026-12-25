@@ -1,0 +1,73 @@
+# What Armour leaves of a hit (#76, slice a). How this works: tools/break_rules.py
+
+[[break]]
+name = "a Mob's hit costs a twentieth"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'LeastOfAMob = 5'
+new = 'LeastOfAMob = 4'
+
+[[break]]
+name = "a boss's hit costs a tenth"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'LeastOfABoss = 10'
+new = 'LeastOfABoss = 9'
+
+[[break]]
+name = "a boss has its own least"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'isBoss ? LeastOfABoss : LeastOfAMob'
+new = 'isBoss ? LeastOfAMob : LeastOfAMob'
+
+[[break]]
+name = "nobody wears less than nothing"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'if (armour < 0)'
+new = 'if (armour < -1)'
+
+[[break]]
+name = "nobody has no health"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'if (fullHealth <= 0)'
+new = 'if (fullHealth < 0)'
+
+[[break]]
+name = "a hit below nothing is nothing"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = '                return 0;'
+new = '                return hit;'
+
+[[break]]
+name = "Armour is counted on top of a hundred"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = '100L + armour'
+new = '110L + armour'
+
+[[break]]
+name = "halves are rounded up"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = '(200L * hit + parts)'
+new = '(200L * hit + parts - 1)'
+
+[[break]]
+name = "a large hit does not overflow"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = '200L * hit'
+new = '200 * hit'
+
+[[break]]
+name = "the least is rounded up"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = ' + 99) / 100'
+new = ') / 100'
+
+[[break]]
+name = "there is a least"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'Math.Max(left, least)'
+new = 'left'
+
+[[break]]
+name = "Armour never makes a hit worse"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'Math.Min(hit, Math.Max(left, least))'
+new = 'Math.Max(left, least)'

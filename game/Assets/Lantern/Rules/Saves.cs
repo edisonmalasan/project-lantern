@@ -138,10 +138,10 @@ namespace Lantern.Rules
         /// 3 is shared: the Doorknocker (#54) and the lands of fixed places (#66) both made it 3, and no player had had a
         /// game with either.
         /// 4: meadow soil, and Crumb of the larger World (#73).
-        /// 5: the empty plot, the unlit lamp and the signposts of the Long Meadow (#72).
-        /// 6: Peg (#73).
+        /// 5 is shared by all that came after the last game with players: the first Armour (#76), the things of the meadow Mobs
+        /// (#70), the places of the Long Meadow (#72), Peg (#73) and the ground of the side lands (#81).
         /// </summary>
-        public const ushort KnownKinds = 6;
+        public const ushort KnownKinds = 5;
 
         /// <summary>
         /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.

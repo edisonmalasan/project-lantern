@@ -29,6 +29,9 @@ namespace Lantern.Rules
 
         public WorldClock(double time = 0) => Time = Checked(time, nameof(time));
 
+        /// <summary>For a World that is opened. Throws as the constructor does.</summary>
+        internal void StartAt(double time) => Time = Checked(time, nameof(time));
+
         public void Passes(double seconds) => Time += Checked(seconds, nameof(seconds));
 
         /// <summary>Whole days gone by since the start.</summary>

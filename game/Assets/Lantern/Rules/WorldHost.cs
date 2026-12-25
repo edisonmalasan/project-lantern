@@ -75,6 +75,9 @@ namespace Lantern.Rules
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
             public Vitals Life;
             public LifeNow LifeTold;
+            // What everybody was told that they wear, and the Version of their bag at that time.
+            public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
+            public int? WornVersion;
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
             // How often the Host hurt them by itself.
             public int HurtsByHost;
@@ -160,20 +163,28 @@ namespace Lantern.Rules
         private ushort stays;
         private double clock;
 
+        /// <summary>
+        /// bosses: SavedWorld.Bosses. Whoever opens a saved World must give it. Without it nothing that a boss leaves is saved,
+        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps.
+        /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
-            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null)
+            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
             this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             this.lamps = lamps ?? new LastLamps();
+            lasting = bosses ?? new WorldBosses(new WorldClock());
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
             Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
+            // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
+            // first save.
+            GroundGoesBackNow();
         }
 
         /// <summary>
@@ -307,6 +318,7 @@ namespace Lantern.Rules
             LetThemLive();
             LetThemGetUp();
             TellBossesHealth();
+            TellWorn();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
@@ -465,6 +477,7 @@ namespace Lantern.Rules
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
+            TellWorn();
             TellLoose();
         }
 
@@ -475,7 +488,8 @@ namespace Lantern.Rules
         // A Ghost may tidy its bag and choose a card. What it shot before it fell still hits.
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
             || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
-            || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.SortBag;
+            || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.TakeOff
+            || kind == MessageKind.SortBag;
 
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
@@ -606,7 +620,14 @@ namespace Lantern.Rules
                 {
                     int place = r.ReadByte();
                     Thing saw = Messages.ReadThing(r);
-                    return asked => UseBag(asked, asked.Bag.Wear(place, saw));
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    return asked => Wear(asked, place, saw, where);
+                }
+                case MessageKind.TakeOff:
+                {
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => TakeOff(asked, where, saw);
                 }
                 case MessageKind.SortBag:
                     return asked =>

@@ -66,7 +66,7 @@ namespace Lantern.Tests.Rules
             foreach (float x in new[] { 170.5f, 165.5f, 170.5f, 160.5f })
                 WalkTo(reed, x);
             host.GiveLight(1, -2);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Assert.AreEqual(LifeState.Waits, Life(1).State);
             Play(2.9);
             Assert.AreEqual(LifeState.Waits, Life(1).State);
@@ -78,7 +78,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (1, 171.5f, MovedWhy.Woke) }, onTheHost);
             AssertTheSameLives(friend);
             AssertTheSameLives(reed);
-            Assert.IsFalse(host.Hurt(1, 5), "nothing hurts them at once");
+            Assert.IsFalse(host.Hurt(1, 5, HurtFrom.Boss), "nothing hurts them at once");
         }
 
         [Test]
@@ -154,7 +154,7 @@ namespace Lantern.Tests.Rules
         public void JumpCountsATenthOfASecondEarly()
         {
             Pc reed = JoinedHere(1, 160.5f, With());
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.86);
             reed.Guest.ToLamp(reed.Body);
             Assert.AreEqual(LifeState.Waits, Life(1).State);
@@ -183,7 +183,7 @@ namespace Lantern.Tests.Rules
             LampAt(165);
             Pc reed = Joined(1);
             Joined(2, 162.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             WalkTo(reed, 165.5f);
             Assert.AreEqual(LifeState.Ghost, Life(1).State);
             Assert.IsEmpty(harbour.Lamps.Of(reed.Character.Id));
@@ -198,7 +198,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.ToLamp(reed.Body);
             Play(0.3);
             Assert.IsEmpty(moves, "they stand");
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.5);
             reed.Guest.ToLamp(reed.Body);
             Play(0.3);
@@ -222,7 +222,7 @@ namespace Lantern.Tests.Rules
             bool? hadGround = null;
             reed.Guest.Moved += (player, place, why) => hadGround = reed.Guest.Ground.Has(place);
             Body old = reed.Body;
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             for (int i = 0; i < 200 && Life(1).State != LifeState.Stands; i++)
                 PlayATick();
             // They have not heard of it yet. Their own movement still says the old place, and they dig there.
@@ -258,7 +258,7 @@ namespace Lantern.Tests.Rules
         {
             LampAt(20);
             Pc reed = Joined(1);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             for (int i = 0; i < 200 && Life(1).State != LifeState.Stands; i++)
                 PlayATick();
             Body old = reed.Body;
@@ -279,7 +279,7 @@ namespace Lantern.Tests.Rules
             // The next order has a number of its own: an old answer that comes late does not count for it.
             truth[new Spot(161, Ground - 1)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
             Play(2.2);
-            Assert.IsTrue(host.Hurt(1, 100));
+            Assert.IsTrue(host.Hurt(1, 100, HurtFrom.Boss));
             for (int i = 0; i < 200 && Life(1).State != LifeState.Stands; i++)
                 PlayATick();
             Assert.AreEqual(LifeState.Stands, Life(1).State);
@@ -322,7 +322,7 @@ namespace Lantern.Tests.Rules
             host.BroughtBack += (player, by) => back.Add((player, by));
             var moves = MovesOn(third);
             host.GiveLight(1, 1);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.7);
             if (onThread)
                 Assert.AreEqual(Refusal.None, friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body));
@@ -344,7 +344,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (1, MovedWhy.GotUp) }, moves);
             Assert.IsTrue(friend.Guest.Held.IsNothing);
             Assert.IsFalse(friend.ToHost.Sent.Concat(third.ToHost.Sent).Any(message => message[0] == 39), "only their own PC answers");
-            Assert.IsFalse(host.Hurt(1, 5), "nothing hurts them at once");
+            Assert.IsFalse(host.Hurt(1, 5, HurtFrom.Boss), "nothing hurts them at once");
             foreach (Pc pc in pcs)
                 AssertTheSameLives(pc);
         }
@@ -354,7 +354,7 @@ namespace Lantern.Tests.Rules
         {
             Joined(1);
             Pc friend = Joined(2, 161.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(1.25);
             friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body);
             Play(0.3);
@@ -371,7 +371,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), friend = Joined(2, 161.5f);
             int mob = Dummy(168);
             Play(1);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(2);
             WalkTo(friend, 163.5f);
             Play(0.3);
@@ -382,7 +382,7 @@ namespace Lantern.Tests.Rules
             if (byAMob)
                 friend.Guest.BeHit(Strike(friend, mob), now, friend.Body);
             else
-                host.Hurt(2, 5);
+                host.Hurt(2, 5, HurtFrom.Boss);
             Play(1);
             Assert.AreEqual(LifeState.Ghost, Life(1).State, "and again");
             Assert.Less(Life(1).Rescue.Value.DoneAt(now), 0.6);
@@ -396,13 +396,13 @@ namespace Lantern.Tests.Rules
             LampAt(165);
             Joined(1);
             Pc friend = Joined(2, 161.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(2.4);
             Assert.AreEqual(2, Life(1).Rescue.Value.By);
             if (leaves)
                 Leave(friend);
             else
-                host.Hurt(2, 100);
+                host.Hurt(2, 100, HurtFrom.Boss);
             Play(0.3);
             Assert.AreEqual(LifeState.Waits, Life(1).State);
             Assert.IsNull(Life(1).Rescue);
@@ -415,7 +415,7 @@ namespace Lantern.Tests.Rules
         {
             Joined(1);
             Pc friend = Joined(2, 161.5f), third = Joined(3, 159.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(1);
             Assert.AreEqual(2, Life(1).Rescue.Value.By);
             WalkTo(friend, 165.5f);
@@ -440,7 +440,7 @@ namespace Lantern.Tests.Rules
             host.See(2, friend.Body);
             reed.Body = new Body(180.5f, Ground + 1, 0.8f, 0.8f);
             host.See(1, reed.Body);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(3);
             AssertStands(1, 40, 3);
             AssertAt(167.5f, reed.Body);
@@ -452,7 +452,7 @@ namespace Lantern.Tests.Rules
         public void WhoeverWaitsForTheirLampIsHeldByNobody([Values] bool isPulled)
         {
             Pc reed = Joined(1), friend = Joined(2, 163.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(1);
             friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body);
             Play(0.3);
@@ -480,7 +480,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), friend = Joined(2, 163.5f);
             if (inAFight)
                 AFightAllAround();
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(1);
             reed.Guest.ToLamp(reed.Body);
             Play(0.3);
@@ -510,7 +510,7 @@ namespace Lantern.Tests.Rules
             LampAt(165);
             Joined(1);
             Pc friend = Joined(2, 163.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             WalkTo(friend, 220f);
             Assert.AreEqual(LifeState.Ghost, Life(1).State);
             WalkTo(friend, 221f);
@@ -527,7 +527,7 @@ namespace Lantern.Tests.Rules
             harbour.Lamps.Touch(wick.Character.Id, truth, other);
             foreach (int player in new[] { 2, 1, 3 })
             {
-                host.Hurt(player, 100);
+                host.Hurt(player, 100, HurtFrom.Boss);
                 Play(0.04);
             }
             Assert.IsTrue(new[] { 1, 2, 3 }.All(player => Life(player).State == LifeState.Waits));
@@ -554,7 +554,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.Shove(reed.Body);
             Play(0.3);
             Assert.IsEmpty(shoves, "they stand");
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.3);
             reed.Guest.Shove(reed.Body);
             Play(5.5);
@@ -577,7 +577,7 @@ namespace Lantern.Tests.Rules
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, who) : Joined(1, character: who), friend = Joined(2, 163.5f);
             int lies = loose.Add(new Stack(ItemKind.Button, 1), new Spot(160, Ground));
             Play(1);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.5);
             int blows = 0, refused = 0;
             friend.Guest.WeaponUsed += blow => blows++;
@@ -614,7 +614,7 @@ namespace Lantern.Tests.Rules
             Fight(1);
             Blow blow = Swing(reed);
             Fight(0.2);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Hit(reed, blow, HitTarget.Mob(mob));
             Fight(0.5);
             Assert.Less(Mobs[mob].Health, 60_000);
@@ -632,7 +632,7 @@ namespace Lantern.Tests.Rules
             host.See(2, new Body(162.5f, Ground + 1.4f, 0.8f, 0.8f));
             Fight(4);
             CollectionAssert.Contains(up, true, "somebody stands on it");
-            host.Hurt(2, 100);
+            host.Hurt(2, 100, HurtFrom.Boss);
             Assert.AreEqual(LifeState.Ghost, Life(2).State);
             Fight(0.3);
             up.Clear();
@@ -650,7 +650,7 @@ namespace Lantern.Tests.Rules
             friend.Guest.Place(10, spot, BlockShape.Full, friend.Body, Nobody);
             Play(0.5);
             Assert.AreEqual(BlockKind.None, truth[spot].Kind, "they stand there");
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             friend.Guest.Place(10, spot, BlockShape.Full, friend.Body, Nobody);
             Play(0.5);
             Assert.AreNotEqual(BlockKind.None, truth[spot].Kind);
@@ -665,7 +665,7 @@ namespace Lantern.Tests.Rules
             LampAt(165);
             SavedCharacter who = With();
             Pc reed = JoinedHere(1, 160.5f, who), friend = Joined(2, 163.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.5);
             pcs.Remove(reed);
             host.Disconnect(1);
@@ -703,7 +703,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(sulks);
             host.MobTakenAway(mob);
             foreach (int player in new[] { 1, 2 })
-                host.Hurt(player, 100);
+                host.Hurt(player, 100, HurtFrom.Boss);
             Assert.AreEqual((LifeState.Ghost, LifeState.Waits), (Life(1).State, Life(2).State));
             host.SetBoss(Now.In(BossPhase.Lost, now));
             host.StartAgain(new[] { 1, 2, 3, 9 }, new Spot(150, Ground));
@@ -728,7 +728,7 @@ namespace Lantern.Tests.Rules
             host.SetBoss(Now.In(BossPhase.Waiting, now));
             WalkTo(third, 300.5f);
             WalkTo(friend, 300.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(3.4);
             AssertAt(166.5f, reed.Body);
             host.StartAgain(new[] { 1 });
@@ -787,8 +787,8 @@ namespace Lantern.Tests.Rules
                 case 0: reed.Guest.StopPassing(reed.Body); break;
                 case 1: reed.Guest.LetGo(reed.Body); break;
                 case 2: friend.Guest.ShakeOff(friend.Body); break;
-                case 3: host.Hurt(1, 100); break;
-                case 4: host.Hurt(2, 100); break;
+                case 3: host.Hurt(1, 100, HurtFrom.Boss); break;
+                case 4: host.Hurt(2, 100, HurtFrom.Boss); break;
             }
             Play(0.3);
             Assert.IsNull(friend.Guest.Lives[1].PassesAt);
@@ -811,12 +811,12 @@ namespace Lantern.Tests.Rules
             friend.Guest.PassLight(friend.Body);
             Play(0.3);
             byte[] passing = reed.ToGuest.Sent.Last(message => message[0] == 104);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.3);
             byte[] rescue = friend.ToGuest.Sent.Last(message => message[0] == 104);
             reed.Guest.Shove(reed.Body);
             Play(0.3);
-            host.Hurt(2, 100);
+            host.Hurt(2, 100, HurtFrom.Boss);
             host.StartAgain(new[] { 1, 2 });
             Play(4);
             byte[] Last(byte kind) => friend.ToGuest.Sent.Last(message => message[0] == kind);
@@ -889,7 +889,7 @@ namespace Lantern.Tests.Rules
                     Pc other = pcs[random.Next(pcs.Count)];
                     switch (random.Next(300))
                     {
-                        case 0: host.Hurt(pc.Player, 30 + random.Next(80)); break;
+                        case 0: host.Hurt(pc.Player, 30 + random.Next(80), HurtFrom.Boss); break;
                         case 2: pc.Guest.Heal(pc.Body); break;
                         case 3: pc.Body = new Body(145.5f + random.Next(30), Ground + 0.4f, 0.8f, 0.8f); break;
                         // To a friend, and they stay there for a while.

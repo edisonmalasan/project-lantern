@@ -21,8 +21,8 @@ new = 'ChangeLasts = 20;'
 [[break]]
 name = "clock: a clock begins at the time it is made with"
 file = "game/Assets/Lantern/Rules/WorldClock.cs"
-old = 'Time = Checked(time, nameof(time))'
-new = 'Time = 0'
+old = 'WorldClock(double time = 0) => Time = Checked(time, nameof(time))'
+new = 'WorldClock(double time = 0) => Time = 0'
 
 [[break]]
 name = "clock: time passes"

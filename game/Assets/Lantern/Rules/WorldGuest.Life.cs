@@ -40,6 +40,9 @@ namespace Lantern.Rules
                 Ask(MessageKind.Heal, player, writer => writer.Write(hurtsByHost));
         }
 
+        /// <summary>What a heal costs this player if it begins here and now. This PC shows it before the Host has answered.</summary>
+        public int HealCosts(Body player) => IsIn ? Armour.HealCosts(character.Bag, Objects, player) : Vitals.HealCosts;
+
         /// <summary>They let go of it before it was done.</summary>
         public void StopHeal(Body player)
         {
@@ -59,7 +62,12 @@ namespace Lantern.Rules
                     return true;
                 }
                 case MessageKind.LifeGone:
-                    lives.Remove(Messages.ReadAll(reader, r => r.ReadInt32()));
+                    int gone = Messages.ReadAll(reader, r => r.ReadInt32());
+                    lives.Remove(gone);
+                    worn.Remove(gone);
+                    return true;
+                case MessageKind.Worn:
+                    HearOfWorn(reader);
                     return true;
                 case MessageKind.Hurt:
                 {

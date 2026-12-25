@@ -258,7 +258,7 @@ new = 'saved -= waiting.Length;'
 [[break]]
 name = "files say version 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 6;'
+old = 'Version = 7;'
 new = 'Version = 3;'
 
 [[break]]
@@ -457,20 +457,20 @@ new = '''        }
 [[break]]
 name = "a stone is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)'
-new = 'if (!Holds(place, seen))'
+old = ' && where.Fits(seen)'
+new = ''
 
 [[break]]
 name = "one that is not there is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)'
-new = 'if (seen == null || Item.Of(seen.Kind).Tool == Tool.None)'
+old = '=> Holds(place, seen) && where.Fits'
+new = '=> where.Fits'
 
 [[break]]
 name = "they change into the same"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'if (old == seen)'
-new = 'if (false)'
+old = ' && Worn(where) != seen'
+new = ''
 
 [[break]]
 name = "the old one takes over the mark"
@@ -487,24 +487,24 @@ new = 'else if (false)'
 [[break]]
 name = "a change of tools is not sent"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '''            worn[tool] = seen;
+old = '''            gear[where] = seen;
             Version++;
 '''
-new = '''            worn[tool] = seen;
+new = '''            gear[where] = seen;
 '''
 
 [[break]]
 name = "an opened bag keeps its old tools"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '''            worn = read.worn;
+old = '''            gear = read.gear;
 '''
 new = ''
 
 [[break]]
 name = "trying puts it on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'worn = (Thing[])worn.Clone()'
-new = 'worn = worn'
+old = 'gear = new SortedDictionary<WearPlace, Thing>(gear)'
+new = 'gear = gear'
 
 [[break]]
 name = "what is made is not put on"
@@ -550,8 +550,8 @@ new = 'if (tool == last)'
 [[break]]
 name = "a hammer is not written"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = '{ Tool.Pick, Tool.Axe, Tool.Hammer };'
-new = '{ Tool.Pick, Tool.Axe };'
+old = 'foreach (KeyValuePair<WearPlace, Thing> one in bag.Gear)'
+new = 'foreach (KeyValuePair<WearPlace, Thing> one in bag.Gear.Take(2))'
 
 [[break]]
 name = "a bag of the next version"
