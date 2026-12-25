@@ -29,9 +29,11 @@ namespace Lantern.Rules
             high = new int[shape.Wide];
             int far = (int)shape.Far;
             for (int x = 0; x < high.Length; x++)
-                while (high[x] < far && !world[new Spot(at.X + x, at.Y + 1 + high[x])].IsSolid)
+                while (high[x] < far && IsOpen(world[new Spot(at.X + x, at.Y + 1 + high[x])]))
                     high[x]++;
         }
+
+        private bool IsOpen(Block block) => !block.IsSolid && !(shape.SparesBuilt && block.IsPlaced);
 
         public bool IsOver => age >= shape.LastsFor;
 
