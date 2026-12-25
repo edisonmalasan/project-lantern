@@ -539,7 +539,10 @@ namespace Lantern.Tests.Rules
         {
             byte[] now = FileOf(Tenth());
             Assert.IsNotEmpty(TenthWorld, "Write this down: " + Convert.ToBase64String(now));
-            Assert.AreEqual(BodyOf(now), BodyOf(FileOf(Open(Convert.FromBase64String(TenthWorld)))));
+            // Opened too: a door that fell where a wall is now moves out of it then.
+            SavedWorld opened = Open(Convert.FromBase64String(TenthWorld));
+            Assert.AreEqual(BodyOf(FileOf(Open(now))), BodyOf(FileOf(opened)));
+            Assert.AreEqual(((Spot?)First, (Spot?)new Spot(X + Wide + 1, Y)), (opened.Rooms.HomeOf(ResidentKind.Peg), opened.Rooms.HomeOf(ResidentKind.Crumb)));
         }
 
         private static byte[] Record(char mark, int count, params byte[][] homes) =>
