@@ -1,0 +1,257 @@
+[[break]]
+name = "the baker cannot grip the bank on the left"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Bank(world, at, -1) || "
+new = ""
+
+[[break]]
+name = "the baker cannot grip the bank on the right"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Bank(world, at, 1) || "
+new = ""
+
+[[break]]
+name = "a board at the feet gives no grip"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = " || Board(world[at])"
+new = ""
+
+[[break]]
+name = "a board underfoot gives no landing"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = " || Board(world[Below(at)])"
+new = ""
+
+[[break]]
+name = "one clear cell is tall enough"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = " && !world[new Spot(at.X, at.Y + 1)].IsSolid"
+new = ""
+
+[[break]]
+name = "a climb goes on in thin air"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "return Grip(world, from) && (to.Y != exitRow"
+new = "return (to.Y != exitRow"
+
+[[break]]
+name = "the last rise needs a grip at the top"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Grip(world, to) || Stands(world, to)\n                    || Stands(world, Beside(to, -1)) || Stands(world, Beside(to, 1))"
+new = "Grip(world, to) || Stands(world, to)"
+
+[[break]]
+name = "the baker overlooks the grip below the lip"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Clear(world, Below(at)) && Grip(world, Below(at));"
+new = "false;"
+
+[[break]]
+name = "a diagonal cuts through the ceiling"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = " && Clear(world, corner)"
+new = ""
+
+[[break]]
+name = "the baker slants straight onto the bank"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "return Stands(world, from) && Stands(world, to)"
+new = "return (Stands(world, from) || Grip(world, from)) && Stands(world, to)"
+
+[[break]]
+name = "no diagonal step up to the left"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Visit(-1, 1);"
+new = ""
+
+[[break]]
+name = "no diagonal step down to the left"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Visit(-1, -1);"
+new = ""
+
+[[break]]
+name = "a new block leaves no way out"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (Clear(world, to))"
+new = "if (false)"
+
+[[break]]
+name = "a complete way is optional"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue"
+new = "spot => ResidentWays.Stands(world, spot)"
+
+[[break]]
+name = "the baker aims beyond the first lamp"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "aim = Beside(find.Spot, Math.Sign(away));"
+new = "aim = Beside(find.Spot, -Math.Sign(away));"
+
+[[break]]
+name = "the far side of the lamp never comes second"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (canStand(other))"
+new = "if (false)"
+
+[[break]]
+name = "a place seven columns away counts"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "d <= 6"
+new = "d <= 7"
+
+[[break]]
+name = "a place six columns away is too far"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "d <= 6"
+new = "d < 6"
+
+[[break]]
+name = "the start with no lamp is skipped"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "int d = 0;"
+new = "int d = 1;"
+
+[[break]]
+name = "the higher column wins a tie"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (canStand(Beside(aim, -d)))"
+new = "if (canStand(Beside(aim, d))) return Beside(aim, d);\n                if (canStand(Beside(aim, -d)))"
+
+[[break]]
+name = "the baker takes a replacement lamp for the original"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = ", IsOfTheWorld: true"
+new = ""
+
+[[break]]
+name = "a newly sealed lip is a ladder"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (from.Y == exitRow && !Stands(world, from) && Lip(world, from))"
+new = "if (false)"
+
+[[break]]
+name = "new walls at the lip prevent retreat"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = " && (at.Y != exitRow || !Lip(world, at))"
+new = ""
+
+[[break]]
+name = "a drop passes the first landing"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (Stands(world, at))\n                return null;"
+new = "if (false) return null;"
+
+[[break]]
+name = "a drop through the bottom never counts as a fall"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "at.Y == 0 || Clear(world, Below(at))"
+new = "Clear(world, Below(at))"
+
+[[break]]
+name = "a quarter second is too soon"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "clock < since + ResidentState.StepSeconds"
+new = "clock <= since + ResidentState.StepSeconds"
+
+[[break]]
+name = "a step starts over when furniture changes"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (first && step == it.Next)"
+new = "if (first && !it.Next.HasValue)"
+
+[[break]]
+name = "a blocked route never notices a dig"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "checkPocket = true;\n            checkWay = true;"
+new = "checkPocket = true;"
+
+[[break]]
+name = "taking a lamp cannot change the route"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "objects.Removed += (it, kept) => checkWay = true;"
+new = ""
+
+[[break]]
+name = "the baker never leaves a waiting place"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " && it.Act != ResidentAct.Waiting"
+new = ""
+
+[[break]]
+name = "no Guest sees the walk"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellEverybody(AboutResident(now));"
+new = ""
+
+[[break]]
+name = "nobody saves on arrival"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (now.Act != ResidentAct.ToLamp)"
+new = "if (now.Act == ResidentAct.Fallen)"
+
+[[break]]
+name = "nobody saves on a fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (now.Act != ResidentAct.ToLamp)"
+new = "if (now.Act == ResidentAct.Waiting)"
+
+[[break]]
+name = "falling starts another walk"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "new ResidentState(it.Kind, ResidentAct.Fallen, at"
+new = "new ResidentState(it.Kind, ResidentAct.ToLamp, at"
+
+[[break]]
+name = "a buried baker disappears without a fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " || step == null && !ResidentWays.Clear(world, at)"
+new = ""
+
+[[break]]
+name = "steps take twice as long"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "StepSeconds = 0.25"
+new = "StepSeconds = 0.5"
+
+[[break]]
+name = "a diagonal is drawn through the corner"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "if (dx != 0 && dy != 0)"
+new = "if (false)"
+
+[[break]]
+name = "a diagonal goes round the low corner"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "dy > 0 ? (last, first)"
+new = "dy < 0 ? (last, first)"
+
+[[break]]
+name = "straight steps finish halfway"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "float across = part, rise = part;"
+new = "float across = part, rise = 2 * part;"
+
+[[break]]
+name = "a late picture carries on past the destination"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Math.Clamp((now - Since) / StepSeconds, 0, 1)"
+new = "((now - Since) / StepSeconds)"
+
+[[break]]
+name = "the arrival is silent"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "BakerWaits?.Invoke();"
+new = "_ = arrived;"
+
+[[break]]
+name = "a later Guest hears the arrival too"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "if (arrived)"
+new = "if (it.Act == ResidentAct.Waiting)"
+
+[[break]]
+name = "a fall always dates from the first day"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "fellOn: rooms.Day"
+new = "fellOn: 0"

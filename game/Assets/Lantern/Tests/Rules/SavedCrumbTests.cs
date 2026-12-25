@@ -174,6 +174,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBakersFallKeepsTheWorldDayEvenAfterClosing()
+        {
+            SavedWorld saved = Older(true);
+            saved.Clock.Passes(2 * WorldClock.DayLasts);
+            var host = new WorldHost(saved);
+            var body = new Body(5.5f, 3, 1, 2);
+            host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
+                .Hold(ThreadEnd.OnObject(Pocket), body);
+            host.Tick(0.5);
+            for (int x = 4; x <= 6; x++)
+                saved.World[new Spot(x, 3)] = new Block(BlockKind.Stone);
+            host.Changed(new Spot(5, 3));
+            host.Tick(1);
+            ResidentState it = Open(FileOf(saved)).Residents.Crumb.Value;
+            Assert.AreEqual(ResidentAct.Fallen, it.Act);
+            Assert.AreEqual(2, it.FellOn);
+        }
+
+        [Test]
         public void TheBakerReopensAtTheLipThenAtTheStartOfEachDiagonal()
         {
             SavedWorld saved = Older(true);

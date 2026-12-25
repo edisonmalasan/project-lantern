@@ -91,6 +91,35 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBakerTakesANewDetourEvenThoughThePlugStays()
+        {
+            BakersShaft();
+            Spot plug = ByBaker(0, 5);
+            truth[plug] = new Block(BlockKind.Stone);
+            host.Tick(0.5);
+            Assert.IsNull(host.Crumb.Value.Next);
+            for (int x = -7; x < 0; x++)
+                for (int y = 0; y <= 1; y++)
+                {
+                    truth[ByBaker(x, y)] = default;
+                    host.Changed(ByBaker(x, y));
+                }
+            host.Tick(1);
+            Assert.IsNull(host.Crumb.Value.Next);
+            for (int y = 2; y <= 8; y++)
+            {
+                truth[ByBaker(-7, y)] = default;
+                host.Changed(ByBaker(-7, y));
+            }
+            host.Tick(2);
+            Assert.AreEqual(ByBaker(-1, 0), host.Crumb.Value.Next);
+            host.Tick(7);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+            Assert.AreEqual(ByBaker(-3, 9), host.Crumb.Value.Feet);
+            Assert.AreEqual(BlockKind.Stone, truth[plug].Kind);
+        }
+
+        [Test]
         public void AGripAboveTheBakerDoesNotAllowAFirstRiseInAir()
         {
             BakersShaft();
