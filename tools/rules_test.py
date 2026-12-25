@@ -31,6 +31,15 @@ class Parts(unittest.TestCase):
             for one in filters:
                 self.assertGreater(sum(holds(one, test) for test in tests), len(tests) // parts - 2)
 
+    def test_what_runs_alone_is_in_no_part_and_is_there(self):
+        source = "\n".join(file.read_text(encoding="utf-8") for file in (rules.ROOT / "game/Assets/Lantern/Tests/Rules").rglob("*Tests.cs"))
+        for name in rules.ALONE:
+            a_class, test = name.split(".")
+            self.assertIn(f"class {a_class}", source)
+            self.assertIn(f"void {test}(", source, "Has it another name now?")
+            for part in range(1, rules.PARTS + 1):
+                self.assertFalse(holds(rules.part_filter(part, rules.PARTS, rules.classes()), f"Lantern.Tests.Rules.{name}"))
+
     def test_a_name_within_another_is_not_taken_for_it(self):
         first, second = (rules.part_filter(part, 2, ["ChestTests", "BigChestTests"]) for part in (1, 2))
         self.assertFalse(holds(first, "Lantern.Tests.Rules.BigChestTests.ATest"))

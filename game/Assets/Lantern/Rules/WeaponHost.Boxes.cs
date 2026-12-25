@@ -33,6 +33,7 @@ namespace Lantern.Rules
                 return HitRefusal.NothingThere;
             made.Planted = true;
             Helpers.Remove(player);
+            Uncles.Remove(player);
             return HitRefusal.None;
         }
 
