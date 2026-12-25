@@ -554,6 +554,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatTheyStopOfAFanIsGoneAndTheNextOneStillHurts()
+        {
+            // The whole fan leaves inside of them.
+            var body = new Body(10.5f, 5.5f, 0.8f, 0.8f);
+            var fan = new MothFan(10.5f, 5.5f, 14.5f, 5.5f);
+            CollectionAssert.AreEqual(new int?[] { 0, 1, 2 }, Enumerable.Range(0, 3).Select(i => fan.Stops(Ben, body)));
+            Assert.IsTrue(fan.Hurts(Ben, body), "the fourth");
+            CollectionAssert.AreEqual(new[] { false, false, false, false, true }, Enumerable.Range(0, 5).Select(fan.IsFlying));
+            Assert.IsNull(fan.Stops(Ben, body), "the fifth passes through them");
+            Assert.IsNull(fan.Stops(Anna, Small(20)), "it is not there");
+            foreach (int none in new[] { -1, 5 })
+                fan.TakeOut(none);
+            Assert.IsTrue(fan.IsFlying(4));
+            fan.TakeOut(4);
+            Assert.IsTrue(fan.IsOver);
+        }
+
+        [Test]
         public void TheRestOfARushThatHasStoppedThreeBeginsNoSecondSwarm()
         {
             Come(3);

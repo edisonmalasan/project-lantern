@@ -258,7 +258,8 @@ namespace Lantern.Rules
                         waits = true;
                     }
                 }
-                else if (orderAt <= now + Same)
+                // What is due first is said first: the rest of the Porch Light ends before its hold.
+                else if (orderAt <= now + Same && !(busy && over && readyAt < orderAt))
                 {
                     Say(HandEventKind.Order, orderAt);
                     orderAt = double.PositiveInfinity;
