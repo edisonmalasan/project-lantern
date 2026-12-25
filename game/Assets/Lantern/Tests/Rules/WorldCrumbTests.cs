@@ -163,7 +163,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheBakerGoesBackToTheGripWhenBothExitsClose()
+        public void TheBakerGoesBackToTheGripWhenBothExitsClose([Values] bool wall)
         {
             BakersShaft();
             host.Tick(0.5);
@@ -172,6 +172,11 @@ namespace Lantern.Tests.Rules
             {
                 truth[ByBaker(side, 10)] = new Block(BlockKind.Stone);
                 host.Changed(ByBaker(side, 10));
+                if (wall)
+                {
+                    truth[ByBaker(side, 9)] = new Block(BlockKind.Stone);
+                    host.Changed(ByBaker(side, 9));
+                }
             }
             host.Tick(2.8);
             Assert.AreEqual(ByBaker(0, 8), host.Crumb.Value.Next);
@@ -246,6 +251,63 @@ namespace Lantern.Tests.Rules
             host.Tick(since + 0.25);
             Assert.AreEqual(from, host.Crumb.Value.Feet);
             Assert.AreNotEqual(to, host.Crumb.Value.Next);
+        }
+
+        [Test]
+        public void TheBakersLastChoiceIsAtMostSixColumnsFromTheAim([Values(6, 7)] int distance)
+        {
+            BakersShaft();
+            int first = -3 + distance;
+            for (int x = -9; x < first; x++)
+                truth[ByBaker(x, 8)] = default;
+            host.Tick(0.5);
+            host.Tick(5);
+            Assert.AreEqual(distance == 6 ? ByBaker(first, 9) : Baker, host.Crumb.Value.Feet);
+        }
+
+        [Test]
+        public void TheBakerWalksThroughFurnitureWithoutChangingItOrLosingTime()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            var door = new WorldObject(ItemKind.Door, ByBaker(-1, 9));
+            objects.Put(door);
+            objects.Put(new WorldObject(ItemKind.Chair, ByBaker(-2, 9)));
+            host.Tick(0.7);
+            host.Tick(0.75);
+            Assert.AreEqual(ByBaker(0, 1), host.Crumb.Value.Feet);
+            host.Tick(3.5);
+            Assert.AreEqual(ByBaker(-3, 9), host.Crumb.Value.Feet);
+            Assert.AreSame(door, objects[door.Spot]);
+            Assert.AreEqual(ObjectKind.Chair, objects[ByBaker(-2, 9)].Kind);
+        }
+
+        [Test]
+        public void ReplacingTheFirstLampWithAPlayersLampStillSendsTheBakerToTheStart()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            Spot lamp = ByBaker(-4, 9);
+            Chunk chunk = Chunk.Of(lamp);
+            objects.Unpack(chunk, new WorldObjects(truth).Pack(chunk));
+            objects.Put(new WorldObject(ItemKind.Lamp, lamp));
+            host.Tick(0.75);
+            host.Tick(4);
+            Assert.AreEqual(ByBaker(-1, 9), host.Crumb.Value.Feet);
+        }
+
+        [Test]
+        public void TheBakerCanStillStepOutOfANewBlock()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            truth[Baker] = new Block(BlockKind.Stone);
+            host.Changed(Baker);
+            host.Tick(0.6);
+            host.Tick(0.75);
+            Assert.AreEqual(ByBaker(0, 1), host.Crumb.Value.Feet);
+            host.Tick(4);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
         }
 
         [Test]
