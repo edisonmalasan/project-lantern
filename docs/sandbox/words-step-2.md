@@ -323,7 +323,7 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `shop.sell_one` | Sell 1 | |
 | `shop.sell_all` | Sell all {number} | |
 | `shop.just_sold` | Just sold | Over what you can buy back |
-| `shop.just_sold.card` | Same price, until you close the shop. | A sale can be taken back. If a hit closed the shop, it is still there for a minute |
+| `shop.just_sold.card` | Same price, until a minute after the shop closes. | A sale can be taken back, however the shop closed |
 | `shop.today` | {number} of 5 are still here for you today | Rest potion |
 | `shop.sold` | Sold: {item} | In the corner |
 | `shop.bought` | Bought: {item} | In the corner |
@@ -346,9 +346,11 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `refuse.sold_out.do` | There are new ones in the next Bright. | Under it |
 | `refuse.sell_ground` | Crumb has enough ground already. | Stone, soil, snow, sand |
 | `refuse.sell_boss` | This is a piece of a boss. Keep it. | |
+| `refuse.no_room_all` | No room for all {number}. | Taking back: only some of it would fit |
+| `refuse.sell_little` | This is worth less than a coin. | First tools, hammers, a hook, a Platform |
 | `refuse.sell_quest` | Somebody is waiting for this. | A thing of a Quest: the bun |
 | `refuse.sell_nothing` | You have nothing that Crumb would take. | Sell is empty |
-| `refuse.swap_three` | It takes 3 of the same kind. | A pile of 1 or 2, or Swap is empty |
+| `refuse.swap_three` | It takes 3 from one pile. | A pile of 1 or 2, or Swap is empty |
 | `refuse.peg_buys_nothing` | Peg only sells. Crumb takes everything. | You offer Peg something |
 | `refuse.shop_hit` | The shop closed, because somebody was hit. | You or the Resident |
 
@@ -360,23 +362,55 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 |---|---|---|
 | `for.have` | You have {number} | |
 | `for.bag` | In your bag: {number} | |
-| `for.chest` | In a chest: {number} | One line for each chest |
+| `for.chest` | In chests near you: {number} | All within 16 Blocks together: chests have no names yet |
 | `for.make` | You make from it | Row 1 |
 | `for.swap` | You can swap it for | Row 2 |
 | `for.wanted` | Somebody wants it | Row 3 |
-| `for.wakes` | It wakes | Row 4 |
-| `for.from` | It comes from | Row 5 |
+| `for.wakes` | It wakes | Not in step 2 |
+| `for.from` | It comes from | Row 4 in step 2 |
 | `for.nothing` | nothing | A row without an answer |
 | `for.nobody` | nobody | The same, row 3 |
 | `for.more` | and {number} more | |
-| `for.often` | {mob}, often | Row 5: always or 1 in 3 |
-| `for.rare` | {mob}, with luck | Row 5: rarer |
+| `for.stronger` | a stronger weapon | Row 1: what brass bars also do |
+| `for.crumb_sells` | Crumb sells it: {number} coins | From here on: where it comes from |
+| `for.made` | {station}: you make it | *Workbench: you make it* |
+| `for.wild` | It lies or grows there. Look around. | Flat stone, lampcap, plants |
+| `for.dig` | The ground. Dig for it. | |
+| `for.often` | {mob}, often | Always, or 1 in 3 |
+| `for.beaten` | {mob}, when beaten | A boss |
+| `for.pots` | Pots | |
+| `for.chests` | Chests you find | |
+| `for.rare` | {mob}, with luck | Rarer than 1 in 3 |
+| `for.start` | You had it from the start. | First tools, the first lamps |
 | `for.crumb_pays` | Crumb: {number} coins each | Row 3 |
 | `for.crumb_pays.one` | Crumb: 1 coin each | |
 | `for.unknown` | And {number} things you do not know yet. | |
 | `for.unknown.one` | And one thing you do not know yet. | |
 | `for.choose` | Which thing? | You asked Crumb: now choose from your bag |
-| `crumb.for_nothing` | *"No idea. But I'd buy it."* | All five rows are empty |
+| `crumb.for_nothing` | *"No idea. But I'd keep it."* | No row names anything. Crumb would not buy it either |
+
+A tree, a heap and an old bed stand there with their name from [Things in the World](#things-in-the-world). Which line comes when: [ticket 2I](ticket-ask-crumb.md).
+
+### "What now?"
+
+The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); here they get their keys. The first is the hint, `.plain` comes when you ask again. They keep the rule of the tips, at most 12 words, so four of them are longer than 60 characters, the longest 69: **Crumb's balloon needs two lines.**
+
+| Key | Text | Until |
+|---|---|---|
+| `now.room` | *"I could bake, if I had a roof. I'm not hinting."* | Crumb has a room |
+| `now.room.plain` | *"Walls, back walls, a door, light, table, chair. Then I move in."* | |
+| `now.forge_2` | *"Dig down far enough, and the earth turns to brass. Truly."* | A Forge 2 stands |
+| `now.forge_2.plain` | *"Bring brass from the Sunk City below. Build a Forge 2."* | |
+| `now.old_hush` | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | Old Hush is beaten |
+| `now.old_hush.plain` | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* | |
+| `now.old_hush.help` | *"It leans before it falls. Bread does that too."* | Only after three lost fights |
+| `now.ringing_wood` | *"There's a small wood in the snow. It rings. There's no wind."* | Somebody was there |
+| `now.ringing_wood.plain` | *"Look for the ringing wood beside the frozen fall."* | |
+| `now.sandglass` | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | Somebody was there |
+| `now.sandglass.plain` | *"Look for the flash in the Dunes, near the Meadow."* | |
+| `now.all_told` | *"I've told you all I know. Now you tell me something."* | The next step is built |
+| `now.all_told.plain` | *"Go where you have not been yet. Most of it is below."* | |
+| `rumour.great_uncle_gulp` | *"The village pond likes being fed. Three courses a day, all different."* | He is beaten. Told once a Forge 2 stands |
 
 ### What the door tells you
 
@@ -487,6 +521,8 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `night.lost_things` | The Night of Lost Things | Its name |
 | `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds |
 | `night.start_right` | Bring twins together. The stall stands to the right. | |
+| `night.no_stall_left` | The stall to the left cannot open tonight. | Its place is not free: `night-stall.md`, on `docs/places-step-2` |
+| `night.no_stall_right` | The stall to the right cannot open tonight. | |
 | `night.pairs` | {number} of {need} pairs | |
 | `night.pairs_all` | All {need} pairs, and {number} more | |
 | `night.tickets` | Tickets {number} | Your own |
@@ -498,6 +534,14 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `refuse.tickets` | {number} tickets short | |
 | `refuse.tickets.one` | 1 ticket short | |
 | `shop.soon` | soon | Under what hangs there pale |
+
+**Why the stall cannot open.** Under `night.no_stall_left` or `_right`, for the same 10 seconds: the first of these that is true, with its second line. The night comes in a later Dim, and the place is looked at again then. So no line promises that it opens the very next time: there may be a second reason.
+
+| Key | Text | `.do` | When, in this order |
+|---|---|---|---|
+| `night.wait_floor` | There are holes in its ground. | Fill them with whole Blocks, flat as before. | A floor cell is missing, loose or not full |
+| `night.wait_air` | Something is standing in its place. | Clear the place, up to 14 Blocks high. | A Block or an object is in the way |
+| `night.wait_built` | Something is built too near. | Leave 10 Blocks free on every side. | 10 Blocks away or less |
 
 ### Making a character: the mask, not the lamp
 
@@ -618,7 +662,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 **Nobody has searched these.** I would leave most of them so: they are plain words for plain things.
 
 - **Plain words:** all Blocks and back walls; the materials that are not named above (jelly, honey, fur, claw, bone, sacking and so on); tree, pot, scrap heap, signpost and the other things of the World; the things of the *Lamplighter* set.
-- **To be searched:** *Midair Pause* (step 7b; Marketing does it). **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
+- ***Midair Pause*** (step 7b) is searched, and free. **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
 
 **Marketing has searched since:** *Wait For It*, *Brow Plate*, *Reel*, *Crumb*, *Peg*, *Boat* and *Apple Tree*. [All may stay](names-checked.md#step-2-names-marketing-2026-12-25).
 
@@ -627,7 +671,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | These two | Decided |
 |---|---|
 | *Patience* (to wear, step 2) and *Long Patience* (a boss) | The thing is now *Wait For It*. The key stays `item.patience` |
-| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | The first stays. The later one is now *Midair Pause,* **a working name until Marketing has searched it** |
+| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | The first stays. The later one is now *Midair Pause.* Marketing searched it on 2026-12-25: it is free |
 | *Hard Head* and *Wooden Head* (both step 2) | Both stay |
 
 ## 7. What is still open
