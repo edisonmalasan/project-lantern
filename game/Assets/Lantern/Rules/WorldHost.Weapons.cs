@@ -244,8 +244,8 @@ namespace Lantern.Rules
                 TellOpened(BodyWith(target));
             if (target.On != HitOn.Snare)
                 asked.Guest.HitLast = (EnemyOf(target), clock);
-            // Asked before the blow, for a bulge may be gone after it.
-            HitTarget body = BodyWith(target);
+            // Asked before the blow, for that may burst the bulge that says whose it is.
+            HitTarget body = WhatBurns(target);
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
@@ -253,6 +253,8 @@ namespace Lantern.Rules
             if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
+            if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+                SetAlight(body, asked.Player, burn);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -427,6 +429,7 @@ namespace Lantern.Rules
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
             guest.Send(AboutPorchLights());
+            guest.Send(AboutBossFires());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));

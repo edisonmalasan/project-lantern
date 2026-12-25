@@ -273,13 +273,13 @@ new = ''
 [[break]]
 name = "the next fight remembers when a boss was stopped"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'MobStops.Gone(HitTarget.Boss(now.Boss).Enemy);'
+old = 'ForgetStop(HitTarget.Boss(now.Boss));'
 new = ''
 
 [[break]]
 name = "a new body of a boss is thought to be the old one"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = 'MobStops.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);'
+old = 'ForgetStop(HitTarget.BossPart(there.Now.Boss, part));'
 new = ''
 
 [[break]]
@@ -304,7 +304,7 @@ new = 'target.Number, 0, until'
 [[break]]
 name = "a bulge is stuck instead of the body it is in"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'HitTarget body = BodyWith(target);'
+old = 'HitTarget body = WhatBurns(target);'
 new = 'HitTarget body = target;'
 
 [[break]]
@@ -336,23 +336,77 @@ new = ''
 [[break]]
 name = "whoever moves a Mob frees it"
 file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = '.Stuck(all[id].StuckUntil)'
-new = ''
+old = '.Under(all[id].Lasting)'
+new = '.Under(all[id].Lasting.Stuck(0))'
 
 [[break]]
 name = "that it is stuck is told late"
-file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = ' && StuckUntil == before.StuckUntil'
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = ' && StuckUntil == other.StuckUntil'
 new = ''
 
 [[break]]
 name = "it is stuck a moment too long"
-file = "game/Assets/Lantern/Rules/MobsThere.cs"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
 old = 'now < StuckUntil'
 new = 'now <= StuckUntil'
 
 [[break]]
 name = "nobody is told that it is stuck"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'writer.Write(mob.StuckUntil);'
+old = 'writer.Write(lasting.StuckUntil);'
 new = 'writer.Write(0.0);'
+
+[[break]]
+name = "whoever is stuck burns like any other"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'burn = burn.OnTheStuck;'
+new = '{ }'
+
+[[break]]
+name = "everybody burns twice as well"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'if (IsStuck(body))'
+new = 'if (true)'
+
+[[break]]
+name = "whoever is stuck burns twice as long"
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'new Burn(Damage * 2, Lasts)'
+new = 'new Burn(Damage * 2, Lasts * 2)'
+
+[[break]]
+name = "a boss that is stuck burns like any other"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'bossesStuck[enemy] = until;'
+new = ''
+
+[[break]]
+name = "a boss once stuck burns twice as well for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = ' && clock < until'
+new = ''
+
+[[break]]
+name = "in the next fight he burns as if he were still stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'bossesStuck.Remove(body.Enemy);'
+new = ''
+
+[[break]]
+name = "fire frees whoever is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '.Lasting.Burning(clock + burn.Lasts, player)'
+new = '.Lasting.Stuck(0).Burning(clock + burn.Lasts, player)'
+
+[[break]]
+name = "water frees whoever is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '.Lasting.Burning(0, 0)'
+new = '.Lasting.Stuck(0).Burning(0, 0)'
+
+[[break]]
+name = "wax puts the fire out"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = 'new Lasting(BurnsUntil, BurnsBy, until)'
+new = 'new Lasting(0, 0, until)'

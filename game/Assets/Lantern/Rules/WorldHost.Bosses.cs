@@ -65,7 +65,8 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
-                MobStops.Gone(HitTarget.Boss(now.Boss).Enemy);
+                ForgetStop(HitTarget.Boss(now.Boss));
+                fires.Out(HitTarget.Boss(now.Boss));
                 ForgetParts(there);
             }
             if (!now.IsOnlyHurtSince(there.Told))
