@@ -322,6 +322,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((false, true, true, false), (ball.Carries(stands, 101.99), ball.Carries(stands, 102), ball.Carries(stands, 106.99), ball.Carries(stands, 107)));
             Assert.IsFalse(ball.Carries(new Body(27.7f, 2.9f, 0.8f, 0.8f), 103), "beside it");
             Assert.IsFalse(ball.Carries(new Body(26.5f, 2.6f, 0.8f, 0.8f), 103), "in it");
+
+            Put(10, 0, kind: BlockKind.Snow);
+            ball = Throw();
+            Assert.IsTrue(ball.IsFullAt(102.5));
+            Assert.IsFalse(ball.Carries(new Body(30.5f, 2.9f, 0.8f, 0.8f), 102.5), "as large as it gets, and still rolling");
+            Assert.IsTrue(ball.Carries(new Body(34.5f, 2.9f, 0.8f, 0.8f), 103));
         }
 
         [Test]

@@ -348,6 +348,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, host.Weapons.Marks.SplintersIn(him).Count, "a blow that does nothing drives nothing in");
             isGuarded = false;
             Stabs(wick, part, 1);
+            Assert.AreEqual(0, host.DrivenIn, "only while he hears of that blow");
             Stabs(wick, him, 1);
             CollectionAssert.AreEqual(new[] { (9, 0), (9, 0), (9, 0), (9, 0), (25, 16), (25, 16), (9, 0) }, bossBlows);
             Assert.AreEqual((2, 0), (host.Weapons.Marks.CountOf(him, 9, ItemKind.Icicle), host.DrivenIn));
@@ -495,6 +496,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((4, 1), (Mobs[mob].Health, In(mob).Count));
             Stabs(wick, HitTarget.Mob(mob));
             Assert.AreEqual((MobAct.WoundPot, 0, 0), (Mobs[mob].Act, In(mob).Count, CountOf(mob, 9)));
+        }
+
+        [Test]
+        public void AndNoneOfTheHitsBeforeCountOnIt()
+        {
+            Pc wick = Wick();
+            int mob = Mummy(162.5f, health: 36);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(165, Ground)));
+            Fight(0.1);
+            Stabs(wick, HitTarget.Mob(mob), 3);
+            Assert.AreEqual((9, 3), (Mobs[mob].Health, CountOf(mob, 9)));
+            Stabs(wick, HitTarget.Mob(mob));
+            Assert.AreEqual((MobAct.WoundPot, 0), (Mobs[mob].Act, CountOf(mob, 9)));
         }
     }
 }
