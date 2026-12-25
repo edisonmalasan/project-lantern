@@ -273,3 +273,51 @@ name = "a fall always dates from the first day"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
 old = "fellOn: rooms.Day"
 new = "fellOn: 0"
+
+[[break]]
+name = "the World file forgets a drop"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "!step && Dropping ? DropBit : 0"
+new = "0"
+
+[[break]]
+name = "a saved drop is read as a climb"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "next, since, dropping);"
+new = "next, since, false);"
+
+[[break]]
+name = "the Host forgets the drop at the next tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "bool dropping = it.Dropping;"
+new = "bool dropping = false;"
+
+[[break]]
+name = "the drop bit goes over the line"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "!step && Dropping"
+new = "Dropping"
+
+[[break]]
+name = "the Guest reads a saved drop bit"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "step || act != ResidentAct.ToLamp"
+new = "act != ResidentAct.ToLamp"
+
+[[break]]
+name = "every saved act may drop"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "step || act != ResidentAct.ToLamp && act != ResidentAct.ToRoom"
+new = "step"
+
+[[break]]
+name = "a saved walk to a room cannot drop"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "step || act != ResidentAct.ToLamp && act != ResidentAct.ToRoom"
+new = "step || act != ResidentAct.ToLamp"
+
+[[break]]
+name = "a ninth saved act is known"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "act > ResidentAct.RestorePending"
+new = "(byte)act > 9"

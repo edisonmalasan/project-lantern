@@ -7,7 +7,6 @@ namespace Lantern.Rules
         private readonly WorldResidents residents;
         private bool checkPocket;
         private bool checkWay = true;
-        private bool dropping;
         private Stack<Spot> wayHome;
         // Acceptance order decides ties, even when two holds begin on the same tick.
         private readonly List<(int Player, int Number, double Due)> waking = new List<(int, int, double)>();
@@ -62,6 +61,7 @@ namespace Lantern.Rules
                 return;
 
             Spot at = it.Feet;
+            bool dropping = it.Dropping;
             double since = clock;
             bool first = true;
             while (true)
@@ -97,8 +97,9 @@ namespace Lantern.Rules
                     since = it.Since;
                 if (step == null || clock < since + ResidentState.StepSeconds)
                 {
-                    if (at != it.Feet || step != it.Next || it.Act != ResidentAct.ToLamp)
-                        TellBaker(new ResidentState(it.Kind, ResidentAct.ToLamp, at, next: step, since: step.HasValue ? since : 0));
+                    if (at != it.Feet || step != it.Next || dropping != it.Dropping || it.Act != ResidentAct.ToLamp)
+                        TellBaker(new ResidentState(it.Kind, ResidentAct.ToLamp, at, next: step,
+                            since: step.HasValue ? since : 0, dropping: dropping));
                     return;
                 }
                 first = false;
