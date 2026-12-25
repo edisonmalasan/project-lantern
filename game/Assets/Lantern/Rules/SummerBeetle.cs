@@ -49,8 +49,10 @@ namespace Lantern.Rules
         private double there, since;
         private int comesTo;
         private float goalX, goalY;
+        // The place it comes from. Until it is at At, it is between the two and can turn round.
+        private Climb came;
 
-        public SummerBeetle(Climb at) => At = at;
+        public SummerBeetle(Climb at) => At = came = at;
 
         /// <summary>The place it is at, or is on its way to.</summary>
         public Climb At { get; private set; }
@@ -93,7 +95,7 @@ namespace Lantern.Rules
                 Climb ground = MobClimbing.Falls(world, Its, At);
                 if (ground.At != At.At)
                 {
-                    At = ground;
+                    At = came = ground;
                     Flee(world, body, seen);
                 }
             }
@@ -125,7 +127,7 @@ namespace Lantern.Rules
                 }
             }
             else
-                ComesTo(body, near);
+                ComesTo(world, body, near);
 
             if (there >= StaysFor && Phase != BeetlePhase.Comes && Phase != BeetlePhase.Opens)
                 Begin(BeetlePhase.Gone);
@@ -135,6 +137,7 @@ namespace Lantern.Rules
         /// <summary>Its next step: ask when it has come to At. It stays where it is while it stands.</summary>
         public Climb Next(World world)
         {
+            Climb here = At;
             switch (Phase)
             {
                 case BeetlePhase.Goes:
@@ -153,6 +156,7 @@ namespace Lantern.Rules
                         At = nearer;
                     break;
             }
+            came = here;
             return At;
         }
 
@@ -171,23 +175,38 @@ namespace Lantern.Rules
             if (seen.Length == 0)
                 return;
             Body from = seen.OrderBy(one => Square(body, one)).First().Body;
-            At = MobClimbing.Away(world, Its, At, from.X, from.Y);
+            if (MobClimbing.Away(world, Its, At, from.X, from.Y).Forwards != At.Forwards)
+                TurnRound(world);
+        }
+
+        // Also between two places, so that it never goes on towards whom it flees, or away from whom it comes to.
+        private void TurnRound(World world)
+        {
+            Climb back = MobClimbing.Turned(world, Its, came);
+            came = MobClimbing.Turned(world, Its, At);
+            // Somebody may have built there meanwhile.
+            At = MobClimbing.CanStay(world, Its, back) ? back : came;
         }
 
         // To the one who has held still longest, and once it is on its way to them for as long as they are near.
-        private void ComesTo(Body body, SeenPlayer[] near)
+        private void ComesTo(World world, Body body, SeenPlayer[] near)
         {
             SeenPlayer longest = near.OrderByDescending(one => Phase == BeetlePhase.Comes && one.Id == comesTo)
                 .ThenByDescending(one => still[one.Id].For).First();
             if (still[longest.Id].For < CalmAfter)
                 return;
+            bool isAnother = Phase != BeetlePhase.Comes || comesTo != longest.Id;
             comesTo = longest.Id;
             goalX = longest.Body.X;
             goalY = longest.Body.Y;
             if (Square(body, longest) <= StopsAt * StopsAt)
                 Begin(BeetlePhase.Opens);
-            else if (Phase != BeetlePhase.Comes)
+            else if (isAnother)
+            {
                 Begin(BeetlePhase.Comes);
+                if (MobClimbing.IsNearer(Its, came, At, goalX, goalY))
+                    TurnRound(world);
+            }
         }
 
         private HashSet<int> WhoMoved(double seconds, SeenPlayer[] seen)

@@ -84,7 +84,7 @@ new = 'Square(mob, back, x, y) < Square(mob, on, x, y)'
 [[break]]
 name = "nearer is nearer"
 file = "game/Assets/Lantern/Rules/MobClimbing.cs"
-old = 'if (Square(mob, next, x, y) < Square(mob, nearest, x, y))'
+old = 'if (IsNearer(mob, next, nearest, x, y))'
 new = 'if (next.At != from.At)'
 
 [[break]]
@@ -193,7 +193,7 @@ new = ''
 name = "its Block gone, it falls"
 file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
 old = '''
-                    At = ground;
+                    At = came = ground;
 '''
 new = ''
 
@@ -201,7 +201,7 @@ new = ''
 name = "its Block gone, it is frightened"
 file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
 old = '''
-                    At = ground;
+                    At = came = ground;
                     Flee(world, body, seen);'''
 new = '                    At = ground;'
 
@@ -327,7 +327,8 @@ new = 'seen.OrderByDescending(one'
 name = "it flees the way that leads away"
 file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
 old = '''
-            At = MobClimbing.Away(world, Its, At, from.X, from.Y);
+            if (MobClimbing.Away(world, Its, At, from.X, from.Y).Forwards != At.Forwards)
+                TurnRound(world);
 '''
 new = ''
 
@@ -436,4 +437,30 @@ new = 'mob.Material, 1, 2, Odds.Always'
 name = "it gives nothing but its gem"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
 old = 'if (kind == MobKind.SummerBeetle)'
+new = 'if (false)'
+
+[[break]]
+name = "between two places it can turn round"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '            Climb back = MobClimbing.Turned(world, Its, came);'
+new = '            Climb back = MobClimbing.Turned(world, Its, At);'
+
+[[break]]
+name = "it knows where it comes from"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+            came = here;
+'''
+new = ''
+
+[[break]]
+name = "it does not turn back into a Block"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'MobClimbing.CanStay(world, Its, back) ? back : came'
+new = 'back'
+
+[[break]]
+name = "it turns to whom it comes to"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (MobClimbing.IsNearer(Its, came, At, goalX, goalY))'
 new = 'if (false)'

@@ -362,6 +362,54 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(isOpen);
         }
 
+        // ---- Between two places
+
+        [Test]
+        public void ItNeverGoesOnTowardsWhomItFlees([Range(0, 9)] int sooner)
+        {
+            Begin(Hall(80), new Climb(new Spot(40, 1)));
+            Play(0.3 + sooner * 0.04);
+            Someone(x + 6);
+            for (float far = 6; it.Phase != BeetlePhase.Looks; far = players[1].Body.X - x)
+            {
+                Step();
+                Assert.GreaterOrEqual(players[1].Body.X - x, far - 0.001f);
+            }
+        }
+
+        [Test]
+        public void ItNeverGoesAwayFromWhomItComesTo([Range(0, 9)] int sooner, [Values(-3.9f, 3.9f)] float from)
+        {
+            Begin(Hall(80), new Climb(new Spot(20, 1)));
+            Play(0.3 + sooner * 0.04);
+            Someone(x - 6);
+            Until(BeetlePhase.Looks);
+            players.Clear();
+            Someone(x + from);
+            Until(BeetlePhase.Comes);
+            while (it.Phase == BeetlePhase.Comes)
+            {
+                float far = Math.Abs(players[1].Body.X - x);
+                Step();
+                Assert.LessOrEqual(Math.Abs(players[1].Body.X - x), far + 0.001f);
+            }
+            Until(BeetlePhase.Gone);
+            Assert.IsTrue(isOpen);
+        }
+
+        [Test]
+        public void ItDoesNotTurnBackIntoABlock()
+        {
+            Begin(Hall(80), new Climb(new Spot(40, 1)));
+            it.Next(world);
+            Assert.AreEqual(41, it.At.At.X);
+            world[new Spot(40, 1)] = new Block(BlockKind.Stone);
+            Someone(x + 7);
+            x += 1;
+            Step();
+            Assert.AreEqual((BeetlePhase.Flees, new Spot(41, 1), false), (it.Phase, it.At.At, it.At.Forwards));
+        }
+
         // ---- Its time
 
         [Test]

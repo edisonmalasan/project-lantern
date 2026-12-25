@@ -131,11 +131,18 @@ namespace Lantern.Rules
             foreach (Climb way in new[] { from, Turned(world, mob, from) })
             {
                 Climb next = Next(world, mob, way);
-                if (Square(mob, next, x, y) < Square(mob, nearest, x, y))
+                if (IsNearer(mob, next, nearest, x, y))
                     nearest = next;
             }
             return nearest;
         }
+
+        /// <summary>Whether this place is nearer to there than the other one.</summary>
+        public static bool IsNearer(Mob mob, Climb climb, Climb other, float x, float y) => Square(mob, climb, x, y) < Square(mob, other, x, y);
+
+        /// <summary>Whether it still has room and a hold there.</summary>
+        public static bool CanStay(World world, Mob mob, Climb climb) =>
+            MobWalking.HasRoom(world, mob, climb.At) && Grip(world, mob, climb) != null;
 
         /// <summary>Where one that has lost its hold comes to lie: straight down, on the next ground.</summary>
         public static Climb Falls(World world, Mob mob, Climb from)
