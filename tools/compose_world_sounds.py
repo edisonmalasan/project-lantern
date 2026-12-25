@@ -19,7 +19,7 @@ from compose_audio import (RATE, band, clock, drum, glass, layered, loudness, no
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = ("stone", "ore", "timber", "brick", "soil", "loose", "glass")
-LISTEN_LOUDER = 11  # dB. Everything in a listening file but the fight is raised by this, so small sounds need no volume knob.
+LISTEN_LOUDER = 10  # dB. Everything in a listening file but the fight is raised by this, so small sounds need no volume knob.
 MAX_PEAK = -1.5
 
 # --- What things are made of ---

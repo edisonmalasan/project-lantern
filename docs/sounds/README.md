@@ -3,14 +3,14 @@
 For the user. **Nobody of the team can hear, so nothing here is called good.** What we could measure is below; the rest is for your ears.
 
 - Click a file, then the download button, and play it with headphones once and with your speakers once. Set the volume so that the first file is pleasant, then leave it.
-- Everything here is 11 dB louder than planned for the game, so that you hear the small sounds well. Only the part *In the fight* is as loud as in the game, so it begins a little softer.
+- Everything here is 10 dB louder than planned for the game, so that you hear the small sounds well. Only the part *In the fight* is as loud as in the game, so it begins a little softer.
 - None of them is in the game yet. Each answer can still change everything.
 - Everything is made by our own code from plain waves and noise. No recordings, nothing from another game.
 
 ## 1. Digging
 
 <!-- made: digging -->
-`1-digging.wav`: 30.1 s, peak -1.0 dB, -22.3 LUFS.
+`1-digging.wav`: 30.1 s, peak -2.0 dB, -22.7 LUFS.
 
 | At second | You hear |
 |---|---|
