@@ -67,7 +67,7 @@ namespace Lantern.Tests.Rules
                 new[] { (float)weapon.Start, (float)weapon.Hit, (float)weapon.Rest, weapon.Of(1).Damage, weapon.Of(1).Reach, BellPull.CordRound });
             CollectionAssert.AreEqual(Says("([0-9]+) Blocks at most.*There the cord hangs: ([0-9]+) damage to all within ([0-9.]+) in clear view"),
                 new[] { weapon.Of(1).Reach, weapon.Of(1).Damage, BellPull.CordRound });
-            CollectionAssert.AreEqual(Says("([0-9]+) Light, start ([0-9.]+), hit ([0-9.]+), rest ([0-9.]+)"),
+            CollectionAssert.AreEqual(Says("([0-9]+) Light, start ([0-9.]+), hit ([0-9.]+), rest ([0-9]+\\.[0-9]+)"),
                 new[] { BigSpark.Costs, (float)weapon.Big.Start, (float)weapon.Big.Hit, (float)weapon.Big.Rest });
             CollectionAssert.AreEqual(Says("the ([0-9]+) lit lamps nearest to you in a box ([0-9]+) wide and ([0-9]+) high"),
                 new[] { BellPull.MostLamps, BellPull.BoxWide, BellPull.BoxHigh });
