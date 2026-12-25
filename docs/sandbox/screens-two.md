@@ -27,10 +27,10 @@ Sizes are for a screen of 1920 by 1080. A wider screen shows the same picture wi
 
 ```
 +--------------------------------------------------------------------------------+
-| (lamp) Wick  (~)          (clock) Toy March        37 of 90      .-----------. |
+| (face) Wick  (~)          (clock) Toy March        37 of 90      .-----------. |
 | [5 flames 100/100, Light] [=======>--------------] wave -        | small map | |
 | (dial)(p)(p)(p)(p)(p)       a line of help for this Event        '-----------' |
-| [friend: lamp, 5 flames ]                                  6 min  Drop   > 12  |
+| [friend: face, 5 flames ]                                  6 min  Drop   > 12  |
 | [friend                 ]                                  84 deep  +210  9/s  |
 | [friend                 ]                                  Head count 3        |
 | (Wick) wants to come                                                           |
@@ -69,7 +69,7 @@ Friends move down by 40, whether anything runs above them or not, so they never 
 
 ### Arrows to friends, and pings at the edge (step 1)
 
-For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). An arrow is a disc of 72 with the friend's lamp in it, a point on its rim, and two lines of words: the name, and "84 Blocks". A ping looks the same but has a double ring, and its word stands where the name stands.
+For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). An arrow is a disc of 72 with the friend's [face](#the-face-how-the-game-shows-who-somebody-is) in it, a point on its rim, and two lines of words: the name, and "84 Blocks". A ping looks the same but has a double ring, and its word stands where the name stands.
 
 ```
  left edge            right edge              top edge        bottom edge
@@ -92,7 +92,7 @@ For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). An arrow 
 | **Sliding** | Along the edge, the shorter way; both the same: right or down. If an edge is full, on round the nearest corner |
 | **Several one way** | Each keeps its own, in their order, spread about their true places. Middles are at least **96** apart at the left and right edge, and **252** at the top and bottom, where the words lie side by side. Exactly the same direction: the order of the friends' rows |
 | **Too full** | Friends are placed first, then pings, the newest first. A ping without room is left out, a friend never |
-| **Low, and a Ghost** | When it droops: [the Game Designer's rules](modes-and-together.md#arrows-and-pings-in-detail), two flames or fewer. A Ghost's shows an ember instead, and does not droop |
+| **Low, and a Ghost** | When it droops: [the Game Designer's rules](modes-and-together.md#arrows-and-pings-in-detail), two flames or fewer. A Ghost's is the mask with its fire out and one ember, and does not droop |
 | **During a boss** | The same size: letters never go below 27. Only a ping's ring *in* the picture is half as big, for whoever is in the boss's place |
 
 **There is room for all.** Three friends and four pings are seven marks. Beside everything step 1 can show at once, 15 fit; beside everything of step 4, bar, map and typed lines together, still 8. Reckoned, not seen.
@@ -137,7 +137,7 @@ For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). An arrow 
 
 ### The dial of your set power (step 5b)
 
-- It hangs under your lamp and is there only while you wear a full set with a power.
+- It hangs under your face and is there only while you wear a full set with a power.
 - **Running:** a ring that fills, with the seconds in it: "12". **Ready:** the ring is full, a small bell stands in it, and it rings once, softly. So it is told by shape, number and sound.
 - *Half of Me*, which you press twice, shows two paper halves while the second press is open.
 - Pressed too early: the dial shakes, nothing else.
@@ -179,7 +179,7 @@ The first sheet allowed three lines. A joined watch shows twelve instruments, so
 | Toolbox Lid | float: "40" · dial: "55 a second" · whistle: "brass" |
 
 - **Which ones show** is chosen in the bag, by the list on each instrument. The Good Watch has one switch for each of its four lines.
-- They go when a boss wakes and stay in an Event. A friend's instruments within 40 Blocks show in your free lines, with their lamp in front.
+- They go when a boss wakes and stay in an Event. A friend's instruments within 40 Blocks show in your free lines, with their face in front.
 
 ### What runs out while you move (steps 4 to 8)
 
@@ -193,19 +193,19 @@ Air, wings, a flying ride, a shape and a held breath all end, and you must feel 
 The user's list has four portrait styles. **Ours change how you see your own health**, with the same place and the same truth in each. Friends' rows follow.
 
 ```
-  LAMP (the standard)     WHOLE                PLAIN            GONE
+  FACE (the standard)     WHOLE                PLAIN            GONE
   .--.  Wick              .--.   Wick          Wick             (nothing, until
   |oo|  ) ) ) ) (         /##\  ) ) ) ) (      Health  84 / 100  you are hurt or
   '--'  o o o  o o o      /  \  o o o  o o o   Light    6 /   9  hold Heal, then
-                                                                 LAMP for 3 s)
+                                                                 FACE for 3 s)
 ```
 
 | Style | What it is | For whom |
 |---|---|---|
-| **Lamp** | Your lamp with its flame and eyes, five flames, beads. As today | Everybody |
+| **Face** | Your mask with its flame and eyes, five flames, beads | Everybody |
 | **Whole** | Your small figure from the side, in what you wear. It ducks, shivers and drips with you | Those who love their Outfit |
 | **Plain** | No picture. Two lines with large numbers and two bars with five and three notches | Those who find pictures tiring, and small screens |
-| **Gone** | Empty. It comes when you are hurt, below two flames, or while you hold Heal | Those who want only the World. Your own flame still sinks in your lamp, so the truth is never gone |
+| **Gone** | Empty. It comes when you are hurt, below two flames, or while you hold Heal | Those who want only the World. Your own flame still sinks behind your mask, so the truth is never gone |
 
 ### Switches for what moves and shines (step 4)
 
@@ -223,7 +223,7 @@ The user's list has four portrait styles. **Ours change how you see your own hea
 | Numbers for damage | all, **mine**, Clean Hits, none |
 | Good things that run | **all**, about to end, none |
 | Help lines | **on**, only new ones, off |
-| Way of showing yourself | **Lamp**, Whole, Plain, Gone |
+| Way of showing yourself | **Face**, Whole, Plain, Gone |
 
 "Quiet picture", one switch on top, sets shake off, flashes none, sparks half, background still. It is asked once, at the first start, together with the size of letters: *"Is this easy to read?"*
 
@@ -252,12 +252,12 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
 
 | Case | What happens |
 |---|---|
-| It fits one place (cage, coat, boots, pet, Reel ...) | It goes there at once. What was there comes into the bag, into the place that has just become free, so a full bag never matters |
+| It fits one place (brow plate, coat, boots, pet, Reel ...) | It goes there at once. What was there comes into the bag, into the place that has just become free, so a full bag never matters |
 | An Accessory, and a place is free | Into the first free one |
 | An Accessory, and none is free, or two of its kind are worn | The Gear page opens with the question *"Swap which one?"*, and only those that may go can be chosen. B leaves all as it was |
 | Special shots, tools, and all that goes with you (pet, light, ride, cart, Reel) | The same line with the word that fits: **Load**, **Use this one**, **Take along** |
 
-**Wear for looks** (step 3 for cage, coat and boots, step 4 for Accessories) stands under it, and only if the thing can be seen on you. A thing that is only for looks has this line alone, at the top. **For a worn thing** the list begins with **Take off**; for a loaded shot with **Unload**, for what goes with you with **Put away**. All words with their keys: [the words of the later steps](words-later.md#6-the-bag-and-the-gear-page-steps-1-to-5a).
+**Wear for looks** (step 3 for brow plate, coat and boots, step 4 for Accessories) stands under it, and only if the thing can be seen on you. A thing that is only for looks has this line alone, at the top. **For a worn thing** the list begins with **Take off**; for a loaded shot with **Unload**, for what goes with you with **Put away**. All words with their keys: [the words of the later steps](words-later.md#6-the-bag-and-the-gear-page-steps-1-to-5a).
 
 **This changes the first sheet:** X now sends a thing to the other side (hold X: half of it), and RT is free for turning tabs. Favourite moves into the list. With a mouse, sending is **Ctrl** and click. It was Shift and click, but Shift also dashes, and you can dash while the bag is open.
 
@@ -308,7 +308,7 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 |          [Worn]   Looks   Strength                           |
 |--------------------------------------------------------------|
 | Armour              Tools                                    |
-| [Cage][Coat][Boot]  [Pick][Axe ][Hamr]          (o)          |
+| [Brow][Coat][Boot]  [Pick][Axe ][Hamr]          (o)          |
 |                                                /|#|\         |
 | With you                                        |#|          |
 | [Glov][Bulb][Whel][Padd][Hush]                  / \          |
@@ -354,7 +354,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 | **1** | One leaf without tabs: Tools |
 | With Rope, the first special shot ([version 2 of the Springbow](first-weapons.md)) | The Shots row. Not shown before |
 | **2** | The same leaf, with **Armour** above, the line of the set, and "Armour 7: a hit of 34 costs you 32" |
-| **3** | Three Accessories, and the tabs: Looks for cage, coat and boots, Strength takes the Armour line |
+| **3** | Three Accessories, and the tabs: Looks for brow plate, coat and boots, Strength takes the Armour line |
 | **4** | Pet, looks of the Accessories, two colours, the three sets |
 | **5a** | Light, ride, cart, Reel |
 | **6 and later** | More Accessories, all colours |
@@ -366,7 +366,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 | <  Bag   [ GEAR ]   Craft >                                  |
 |--------------------------------------------------------------|
 | Armour              Tools                                    |
-| [Cage][Coat][    ]  [Pick][Axe ][Hamr]          (o)          |
+| [Brow][Coat][    ]  [Pick][Axe ][Hamr]          (o)          |
 |                                                /|#|\         |
 |                                                 |#|          |
 |                                                 / \          |
@@ -403,7 +403,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 | [Scrf][Wtch][ -- ][Rain][    ][ -- ][ -- ]                   |
 |   27   =            =                                        |
 |--------------------------------------------------------------|
-| CAGE    you wear: Boiler cage                                |
+| BROW    you wear: Boiler plate                               |
 | > Seen     Cake hat                            [Change]      |
 |   Colour   2 Biscuit                           [Change]      |
 |                              [How friends see you, small]    |
@@ -414,7 +414,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
   - *Nothing* leaves the looks thing where it is, only hidden.
   - *What you wear* puts it back into the bag. If the bag is full it says so, and nothing changes.
 - A pet and a light have only two answers: their own name and *Nothing*. A ride and a cart are always seen.
-- **What cannot be hidden:** your lamp's shape and your flame's colour, because they say who you are; and whatever carries you, while it carries you (wings, paper steps), because friends must see why you fly.
+- **What cannot be hidden:** the outline of your mask, your eyes, your flame and its colour, because they say who you are; and whatever carries you, while it carries you (wings, paper steps), because friends must see why you fly.
 - **Colour:** choose the thing, then the pot. Each pot has a name, a number and a small pattern, and you try it on before one is used up. There are no pots in red, pink, violet or orange, and the thread itself keeps its own cold colour: only its end piece can be dyed.
 - A looks place opens together with its Accessory place and does nothing but look.
 
@@ -448,7 +448,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 
 Not while a boss is awake, nor within 5 seconds of a hit; the *Library Card* allows one change in a boss's fight. Then it says "Not yet. Something has just hit you.", as elsewhere.
 
-**A set holds:** cage, coat, boots, Accessories, the kinds in the four places for special shots, and looks and colours of all these. **Not:** tools, pet, small light, what you ride, cart, Reel.
+**A set holds:** brow plate, coat, boots, Accessories, the kinds in the four places for special shots, and looks and colours of all these. **Not:** tools, pet, small light, what you ride, cart, Reel.
 
 **"Wear in every set"** is a line in the list of a worn thing (Y or Q). It writes the thing into the same place of all three sets, and its corner shows **"all"** instead of 1, 2 or 3. If another set wears it already in another place, it stays there. If another set has two of its kind already, that set is left as it is and named: *"Set 2 has two of this kind already."*
 
@@ -600,7 +600,7 @@ One card for every thing in the game, from any list, also from a chest or the no
 |  COG                        you have 6: bag 2, chest PARTS 4 |
 |--------------------------------------------------------------|
 |  You make from it    Clock Bench, Lever, Ticker, Pin organ   |
-|                      Boiler Suit cage, Toymaker boots  + 8   |
+|                      Boiler Suit brow, Toymaker boots  + 8   |
 |  It swaps into       nothing                                 |
 |  Somebody wants it   Click buys it: 4 coins each             |
 |  It wakes            nothing                                 |
@@ -739,7 +739,7 @@ Hold it: a fine grid lies over the World, every tenth line stronger, numbered fr
 - **One stroke:** club in your hand, stand at the ball. Aim with the mouse or the right stick; a dotted line shows the first 4 Blocks, no more. **Hold use:** the hand runs from 6 round to 12 in one second and stops there. **Let go:** strike. Swap: put it down again.
 - The camera follows the ball and comes back. Moving your feet brings it back at once.
 - **The score card** opens at every tee and buttonhole with E: holes across, players down, a ring round a stroke under par, a square round one over. A shape, not a colour.
-- Taking turns: whose turn it is stands in words, and their lamp is raised. After 30 seconds the next may go first.
+- Taking turns: whose turn it is stands in words, and their face is raised. After 30 seconds the next may go first.
 - **Setting up a course:** use a tee, and its card asks for the course's name, hole and par, with plus and minus. No typing needed: it suggests *"Course at the Lamp Post"*.
 - A boss or Event takes the bar's place at once. The game of golf waits.
 
@@ -753,59 +753,138 @@ Hold it: a fine grid lies over the World, every tenth line stronger, numbered fr
 
 These screens have no World behind them, so they use the whole width. Somebody who has played before still needs only two presses: the last character and the last World are already chosen.
 
-### Making a character (step 1: four lamps; step 4: the rest)
+### Making a character (step 1: mask, flame, colour; step 4: the rest)
+
+Written anew on 2026-12-25 for [the masks and flames](../design-system/README.md#the-players-mask-flame-and-hands) ([decision 73](../decisions.md)). **Nobody wears a lamp on their shoulders any more:** you are a dark mask with a living fire behind it.
+
+**Step 1**
 
 ```
 +--------------------------------------------------------------------------------+
-|  WHO ARE YOU?                                          [ Surprise me ]         |
+|  WHO ARE YOU?                                            [ Surprise me ]       |
 |--------------------------------------------------------------------------------|
-|  > Lamp       <  3 of 8  Wide       >     |                                    |
-|    Flame      <  2 of 4  Green      >     |          (you, large,              |
-|    Its shape  <  1 of 6  Candle     >     |           running, jumping,        |
-|    Eyes       <  5 of 8  Half moons >     |           swinging in turn)        |
-|    On top     <  2 of 8  Ring       >     |                                    |
-|    Coat       <  4 of 8  Raincoat   >     |   (as small as in   (as a plain    |
-|    Metal      <  1 of 8  Brass      >     |    the game)         dark shape)   |
-|    Glass      <  1 of 3  Clear      >     |                                    |
-|    Colours    < 13 of 13 As my flame>     |                                    |
-|    Pattern    <  1 of 4  Plain      >     |                                    |
-|    Your notes <  1 of 6  (plays)    >     |                                    |
-|    Name       [ Moss________ ]            |                                    |
-|                                           |                                    |
-|    How you play   < Ordinary >            |   You can change all but how you   |
-|                                           |   play later, at a mirror.         |
+|  > Mask       <  2 of 4  Long       >    |                                     |
+|    Flame      <  4 of 4  Comet      >    |          (you, large,               |
+|    Colour     <  2 of 4  Green      >    |           running, jumping,         |
+|                                          |           swinging in turn)         |
+|    Name       < Moss                >    |                                     |
+|                                          |                                     |
+|                                          |   (as small as in   (as a plain     |
+|    Only for looks. Hits and jumps are    |    the game)         dark shape)    |
+|    the same for everybody.               |                                     |
 |--------------------------------------------------------------------------------|
-|  [ Done ]                                                     [ Back ]         |
+|  [ Done ]                                                      [ Back ]        |
 +--------------------------------------------------------------------------------+
 ```
 
-- **Asked first:** the lamp. "Surprise me" is always there, and "Done" is allowed at once: a name is suggested (*Moss, Fern, Tinder, Pip...*).
-- **Controller:** up and down choose the row, left and right the kind. A on "Done". Nothing needs typing.
-- The three pictures show what others will really see: you large, you at true size, you as a dark shape.
+**Step 4**
+
+```
++--------------------------------------------------------------------------------+
+|  WHO ARE YOU?                                            [ Surprise me ]       |
+|--------------------------------------------------------------------------------|
+|  > Mask         <  2 of 4  Long       >  |                                     |
+|    Flame        <  4 of 4  Comet      >  |          (you, large,               |
+|    Colour       <  2 of 4  Green      >  |           running, jumping,         |
+|    Eyes         <  1 of 4  Drops      >  |           swinging in turn)         |
+|    On the brow  <  3 of 8  Ribbon     >  |                                     |
+|    Metal        <  1 of 8  As my flame>  |                                     |
+|    Coat         <  4 of 8  Raincoat   >  |   (as small as in   (as a plain     |
+|    Its colour   < 13 of 13 As my flame>  |    the game)         dark shape)    |
+|    Pattern      <  1 of 4  Plain      >  |                                     |
+|    Your notes   <  1 of 6  (plays)    >  |                                     |
+|    Name         < Moss                >  |                                     |
+|                                          |   You can change all but how you    |
+|    How you play < Ordinary            >  |   play later, at a mirror.          |
+|--------------------------------------------------------------------------------|
+|  [ Done ]                                                      [ Back ]        |
++--------------------------------------------------------------------------------+
+```
+
+- **It opens with somebody already made by chance,** with a name. So "Done" works at once, and nobody stands in front of an empty page.
+- **Asked first:** the mask, because it also decides how tall you look. "Surprise me" draws all rows anew except a name you typed yourself.
+- **Mask and flame are chosen freely:** each of the 4 masks goes with each of the 4 flames.
+- **Keyboard:** up and down choose the row, left and right the kind, Enter on "Done". **Mouse:** click the two arrows. **Controller:** stick or D-pad, and A.
+- **The name needs no typing:** left and right go through the names we suggest. Enter or A opens it for typing, with Steam's keyboard on a controller. If there is none, the suggested names are the way.
+- The three pictures show what others will really see: you large, you at true size, you as a dark shape. **Once in each round the large one stands there at the last flame,** so you know what "hurt" will look like on you.
 - The game never asks for he or she. Every text uses your name.
+
+| If something is missing | What stands there |
+|---|---|
+| No name | "Done" is grey, and beside the row: *"Type a name first, or take this one."* A new suggestion stands in the row |
+| A name you already use | *"You already have a character with this name."* It may stay |
+| No character yet | [Play] opens this page at once, with *"You have no character yet. Make one. It takes a minute."* under the title. "Back" goes to the start screen |
 
 **What may be chosen**
 
-| What | The choices | Why these |
-|---|---|---|
-| **Lamp** (8) | **Round** ship's lamp (Wick) · **Tall** street lamp (Reed) · **Wide** storm lamp (Tallow) · **Hood** with the lamp in front (Glim) · *Box*, a square railway lamp · *Jar*, a jam jar on a wire · *Paper*, a folded paper lamp that sways · *Shade*, a bedside lamp with a fringe | Each is a clear black shape. The first four are drawn. No bell: the boss is one |
-| **Flame** (4) | Gold · green · candle white · blue | See below: there is no room for a fifth |
-| **Its shape** (6) | Candle · leaf · round · curl · crown · restless | All equally tall at full health, because a low flame means "hurt". None with two tongues: that is Burning |
-| **Eyes** (8) | Drops (today) · dots · lines · half moons · wide · one large, one small · squares · rings, like glasses | No mouths: the flame is the face |
-| **On top** (8) | Nothing · ring · pennant · knob · feather · bow · weathercock · paper boat | Our "hair". It swings when you turn |
-| **Coat** (8) | Cloak (today) · short jacket · apron · raincoat · dungarees · shawl · postman's coat · patched blanket | It starts in your flame's colour. More dyes come with Hem |
-| **Lamp metal** (8) | Brass · iron · tin · copper · white enamel · black enamel · moss green · slate blue | Darker than any flame, never a danger colour |
-| **Glass** (3) | Clear · frosted · ribbed | Gem cuts are found later |
-| **Colours** (13) | 12 plain ones of the paint list, and "like my flame" (standard). One row for the coat; press E there for what is on top | Everything that is not your light is free ([why](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117)) |
-| **Pattern** (4) | Plain · stripes · dots · checks | 8 more from Hem |
-| **Your notes** (6) | Six short tunes of three notes | They sound with your ping, so friends know you by ear |
+| What | The choices | Step | Why these |
+|---|---|---|---|
+| **Mask** (4) | *Round* (Wick) · *Long* (Reed) · *Wheel* (Tallow) · *Half* (Glim) | 1 | Four outlines you can tell apart in black. Body and coat have the height that belongs to the mask. **The box that can be hit is the same for all** |
+| **Flame** (4) | *Wild* (Wick) · *Spire* (Reed) · *Mane* (Tallow) · *Comet* (Glim) | 1 | How high it burns is your health, so each shrinks to 45% |
+| **Colour** (4) | Gold · green · candle white · blue | 1 | Of fire, hands and the edge of the mask. There is no room for a fifth, see below |
+| **Name** | up to 16 letters | 1 | |
+| **Eyes** (4) | *Drops* (today) · *Round* · *Tall* · *Odd*, one large and one small | 4 | **Only at rest.** All are nearly white, at least 5 pixels high and 3 wide, at the same place. When you strike, are hurt, heal or are startled, everybody has the same four shapes as now, because eyes tell a friend how you are |
+| **On the brow** (8) | Nothing · *at one temple:* feather, ribbon, pennant, paper boat, button · *on the brow, in front of the fire:* thimble, weathercock | 4 | The two on the brow keep to the hat's size: 1.2 masks wide, 0.25 Blocks high. The others hang and swing from one temple, never in a pair |
+| **Metal of the mask** (8) | As my flame (standard, today's drawing) · brass · iron · tin · copper · black enamel · moss green · slate blue | 4 | All as dark as a coat (0.48 at most). The bright edge stays in your flame's colour |
+| **Coat** (8) | Cloak (today) · short jacket · apron · raincoat · dungarees · shawl · postman's coat · patched blanket | 4 | Each is cut for four heights |
+| **Its colour** (13) | 12 plain ones of the paint list, and "As my flame" (standard) | 4 | Everything that is not your light is free ([why](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117)). What is on the brow takes the same colour; change it alone at the mirror |
+| **Pattern** (4) | Plain · stripes · dots · checks | 4 | On the coat. 8 more from Hem |
+| **Your notes** (6) | Six short tunes of three notes | 4 | They sound with your ping, so friends know you by ear |
 
-8 × 4 × 6 × 8 × 8 × 8 × 6 are about 590,000 different ones, from 48 drawings and tunes, before any metal, glass, colour or pattern.
+**How many different ones**
+
+| | Sum | Figures |
+|---|---|---|
+| **Step 1** | 4 masks × 4 flames × 4 colours | **64**, 16 of them different as a black shape |
+| **Step 4,** what you see from far | × 4 eyes × 8 on the brow × 8 coats | **16,384** |
+| **Step 4,** all | × 8 metals × 13 coat colours × 4 patterns | about **6.8 million** |
+
+Step 1 needs nothing new drawn. Step 4 needs 3 pairs of eyes, 7 things for the brow and 7 coats.
+
+**What became of every old row**
+
+| Old row | Now |
+|---|---|
+| Lamp (8) | **Mask (4).** The four new lamps (box, jar, paper, shade) are gone |
+| Flame (4 colours) | **Colour (4),** the same four |
+| Its shape (6: candle, leaf, round, curl, crown, restless) | **Flame (4),** as drawn |
+| Eyes (8) | **4, only at rest.** Gone: *lines* (lower than 5 pixels), *half moons* (now everybody's "soft" eyes while healing), *rings, like glasses* (a dark middle, and a Ghost has dark eyes), *wide* (everybody's startled eyes). *Dots* became Round, *squares* became Tall |
+| On top (8) | **On the brow (8).** Gone: the *ring* and the *knob* of a lamp; for them thimble and button. The *bow* is a ribbon at one temple, because two loops on top would be a pair of horns |
+| Coat (8) | The same |
+| Lamp metal (8) | **Metal of the mask (8).** White enamel is gone: a mask is never pale. New: "As my flame" |
+| Glass (3) | **Gone.** There is no glass, and nothing worn may change the flame |
+| Colours, Pattern, Your notes, Name | The same |
+
+**With Armour or a hat on:** a brow plate or a hat takes the place of the thimble and the weathercock. What hangs at the temple stays, also with a plate; a hat with something of its own at the temple hides it. Shown or hidden is chosen in Gear, [Looks](#gear-in-three-leaves-step-3-grows-to-8b).
 
 **Why only four flame colours.** I measured 11 more with the usual sums for the three kinds of colour blindness (Machado's tables, distance in OKLab × 100). Between today's four the smallest distance is 10. Ten of the eleven fall below that beside a danger, the thread or another flame: lime 2 beside gold, grass green 1 beside a Slam's red, silver 6 beside green, ice blue 2 beside the thread. The last, a dark blue, is only a darker Glim. **So four players have four colours, and more variety comes from shapes.**
 
-- **No two in one World have the same colour.** If a friend already has yours, you read *"Reed has green too. For this visit you are:"* with the free ones. Your own character does not change.
-- *For the Artist:* 24 lamp cages (Armour) times 8 lamps would be 192 drawings. I suggest a cage is a frame **around** the lamp, fitted by three sizes, so that the lamp's own outline stays. That also keeps the rule that your lamp says who you are.
+- **No two in one World have the same colour.** If a friend already has yours, you read *"Reed has this colour too. Take another for now."* with the free ones; one is chosen already. Your own character does not change. The same mask and flame as a friend are allowed: the colour and the name tell you apart.
+
+### The face: how the game shows who somebody is
+
+**A player's sign is their face: their mask with its flame, as one filled shape in their colour,** with the two eyes left open. It stands everywhere a lamp stood before: your own display, friends' rows, the arrow at the edge, pings, the map, "Wick wants to come", the lists of characters and of games, and golf.
+
+- **It is never alone:** the name stands beside it, wherever there is room for one. On the map the name comes when you choose it.
+- **It shows how they are, by shape:** the flame has the height of their health, as on the figure. A Ghost's is the mask with its fire out, dark eyes and one ember.
+- **Clear at 24 pixels,** the smallest place it has (on the map). There only outline and eyes are left, which is enough: 16 outlines in 4 colours.
+- What somebody wears is not on it, so it never changes under a hat. Only *Whole* (the way of showing yourself, step 4) shows Outfits.
+- In the lists of step 1 the flame is always full: health is not saved yet.
+
+**Questions, each with what I took meanwhile**
+
+| For | Question | Taken |
+|---|---|---|
+| **Artist** | Do *Round* and *Odd* differ enough from the "wide" eyes at game size? | Yes. If not, *Odd* goes first |
+| **Artist** | 7 coats, each cut for four heights, are up to 28 drawings. All in step 4? | All listed. If it is too much: raincoat, dungarees and patched blanket in step 4, the others with Hem |
+| **Artist** | The filled face at 24 pixels for all 16, also at the last flame | One drawing for each, no simpler second one |
+| **Game Designer** | [Found metals](filling-gaps.md#where-the-found-metals-and-glasses-come-from): star brass, clock silver, sea glass, salt | They stay as metals of the mask, darkened by the coats' rule |
+| **Game Designer** | Found glasses (four gem cuts): there is no glass any more. What does Trim cut from 3 gems? | A small cut stone at one temple, "On the brow". It does not shine |
+| **Game Designer** | The 8 found lamps, and Trim "changes your lamp shape" ([people](people-and-firsts.md)) | Found *things for the brow* in the same places. No found masks: the four outlines say who you are |
+| **Game Designer** | The found things on top: *Small Planets* go round you, *Icicles* hang in a row, a *Cuckoo* sits high | They keep to the hat's size or hang at one temple. The Artist says which cannot |
+| **Game Designer, Writer** | Armour's "lamp cage" (`LamplighterCage` in the code) | On the screens it is a **brow plate** from now on |
+| **Lead Programmer** | Mask, flame shape and colour are neither saved with a character nor sent to friends yet | Three small numbers with the character, one more each for the rows of step 4, new kinds only at the end |
+| **Writer** | Mask names and flame names above; "On the brow", "Metal", "Its colour" | Used as they stand. `lamp.*` and `who.lamp` go; `flame.*` stays for the colours |
 
 ### Choosing a character and a World in step 1
 
@@ -1008,7 +1087,7 @@ For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). The [firs
 
 ```
 +--------------------------------------------------------------------------------+
-| [Reed: lamp, 5 flames   ]        (the boss's or Event's bar)     .-----------. |
+| [Reed: face, 5 flames   ]        (the boss's or Event's bar)     .-----------. |
 | [Tallow                 ]                                        | small map | |
 |                                                                  '-----------' |
 |                                                                                |
@@ -1022,7 +1101,7 @@ For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). The [firs
 ```
 
 - **You see what your friend sees:** their place, their darkness, nothing more. No bag, no aim, no map of yours beyond theirs.
-- **You can** go from friend to friend, look around a little (half a screen; it comes back when you let go), ping, use the four words and gestures, type, open the map. A watcher's ping has an eye beside the lamp. The Host can switch watchers' pings off.
+- **You can** go from friend to friend, look around a little (half a screen; it comes back when you let go), ping, use the four words and gestures, type, open the map. A watcher's ping has an eye beside the face. The Host can switch watchers' pings off.
 - **You cannot** touch anything, and you count for nothing: no boss gets more health because of you.
 - Friends see a small eye with a number under their row, so nobody is watched without knowing.
 - If your friend travels or falls, the picture fades and follows. If they leave, it goes to the next.
@@ -1054,7 +1133,7 @@ It is the page "Together" in the pause menu.
 - **Four Teams with four things: Key, Hat, Boot, Teacup.** White pictures, never colours, because the colour is already the person. The picture stands beside the name, on the arrow, on the map, and small on the back of the coat.
 - Everybody starts in the same Team, so nothing changes for people who never open this page.
 - **It begins** when all in two Teams have said yes: *"In 10 seconds Key and Hat may fight."* **It ends** at once for everybody when one says no, but not within 5 seconds of a hit.
-- Your Team's arrows, lamps and pins are seen by your Team only, while it runs. Otherwise by all, as always.
+- Your Team's arrows, faces and pins are seen by your Team only, while it runs. Otherwise by all, as always.
 - The rules of a duel hold (who was hit has the last word, 5 to 25 for a hit, nothing is lost).
 - The setting must be on in that World (section 5). *Far Homes* gives each Team its own lamp.
 - Accepted by the Producer on 2026-12-24, because everybody says yes first.
@@ -1065,7 +1144,7 @@ It is the page "Together" in the pause menu.
 
 ```
 +--------------------------------------------------------------------------------+
-|  JOIN       [ FRIENDS ]     Servers     Same network           as: Moss (lamp) |
+|  JOIN       [ FRIENDS ]     Servers     Same network           as: Moss (face) |
 |--------------------------------------------------------------------------------|
 |  > Reed        Crooked Chimney      Normal      2 of 4     good     [Join]     |
 |    Tallow      Salt Row             Hard        4 of 4     --       full       |
@@ -1084,7 +1163,7 @@ It is the page "Together" in the pause menu.
 - **The Host decides who sees their game**, in "Together": *Friends may join* (standard) · *Only whom I invite* · *Nobody*. The World's name can be hidden: then only "Reed is playing".
 
 ```
-|  JOIN         Friends     [ SERVERS ]     Same network         as: Moss (lamp) |
+|  JOIN         Friends     [ SERVERS ]     Same network         as: Moss (face) |
 |--------------------------------------------------------------------------------|
 |  > * The Old Lamp Room      kept by Reed       Normal   1 of 4  good  [Join]   |
 |      Tuesday World          kept by Tallow     Hard     asleep        [Join]   |
@@ -1311,7 +1390,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 
 | Step | From this sheet |
 |---|---|
-| 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four lamps; "nobody has two colours"; plain World chooser |
+| 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four masks, four flames, four colours; "nobody has two colours"; plain World chooser |
 | 2 | **Armour on the Gear page**, "Wear", paint card, "What is this for?" with Crumb, back walls with X |
 | 3 | Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
 | 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
@@ -1340,9 +1419,9 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 - **Game Director:** Teams outside the ring with a yes from everybody.
 - **Game Designer:** One Wick and Empty Hands together? Change 6, 7, 8. **"Spring" in the gear sheet:** the recipes know a *bed spring*, a *tight spring* and a *pale spring*, but no plain one. Without the right name "What is this for?" cannot answer.
 - **Level Designer:** both answered: use lays threads, and one of the five seed pairs cannot join.
-- **Artist and Art Director:** four more lamps, six flame shapes, eight eyes, tops and coats; cages that fit round every lamp; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
+- **Artist and Art Director:** what a character may choose in step 4 (its questions stand there); the face at 24; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
 - **Writer, for step 1 (#55):** three lines for hours, `played.less` "less than an hour", `played.one` "one hour", `played.many` "{number} hours", used by `who.line` and `where.line` in place of "{hours} hours"; a `who.line` without health and Light; `load.character_in_use` "This character is already open in another game."; `friend.arrow` in two lines, the name and "{number} Blocks", with a `.one`.
-- **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Lamp, Whole, Plain, Gone*; *Next, Strength, Looks*.
+- **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Face, Whole, Plain, Gone*; *Next, Strength, Looks*.
 - **Sound Designer:** six tunes of three notes, the dial's bell, an hour of the Event bar.
 - **QA:** the program and its test go into the usual checks. The table below says where each of your rows is answered.
 

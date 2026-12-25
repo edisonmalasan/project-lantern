@@ -114,7 +114,7 @@ The line shows pale outlines and "14 of 60" before you let go. Too few Blocks: i
 - **A press does nothing unless the right stick is pointing somewhere.** That is how you say *where* anyway. The ping goes to the first thing that way: a Mob, a chest, a Block.
 - **Holding shows the four words after a quarter of a second.** Without a choice by the right stick, letting go does nothing. The left stick still walks all the time.
 - G has no such danger. While you hold it, the pointer stays where it was and jumps back afterwards.
-- A new ping replaces your last one. It shows your lamp and the word, in white, and is drawn **behind** every warning. During a boss fight it is half as big. A Ghost can ping too.
+- A new ping replaces your last one. It shows your face ([your mask with its flame](screens-two.md#the-face-how-the-game-shows-who-somebody-is)) and the word, and is drawn **behind** every warning. During a boss fight it is half as big. A Ghost can ping too.
 
 The right stick would be a worse place: with a tool in the hand it already opens build mode, so one press would mean two things.
 
@@ -134,9 +134,9 @@ Both were decided this way (decision 18). Holding to repeat an attack is in sect
 
 ```
 +--------------------------------------------------------------------------------+
-| [you: lamp, name (~)(*) ]        The Bell                        .-----------. |
+| [you: face, name (~)(*) ]        The Bell                        .-----------. |
 | [5 flames 100/100, Light]   <============------>                 | small map | |
-| [friend: lamp, 5 flames ]                                        '-----------' |
+| [friend: face, 5 flames ]                                        '-----------' |
 | [friend                 ]                                    Midnight in 6 min |
 | [friend                 ]                                             Depth 84 |
 | (Wick) wants to come                                                           |
@@ -156,7 +156,7 @@ Both were decided this way (decision 18). Holding to repeat an attack is in sect
 | Always | Where (pixels from left, top) | Notes |
 |---|---|---|
 | Your health and Light | 48 to 494, 48 to 176 | **Still five flames, each a fifth of your health**, whether that is 100 or 300. A normal hit costs one flame at every stage, so the picture always means the same. The number stands beside it. Light grows to 15 beads in groups of three |
-| Friends | 48 to 364, 200 to 408 | Two players: as today. Three or four: one short row each, with lamp, name and flames. At most one lasting effect, the newest, so you see whom to help |
+| Friends | 48 to 364, 200 to 408 | Two players: as today. Three or four: one short row each, with face, name and flames. At most one lasting effect, the newest, so you see whom to help |
 | Quick bar and potion count | 48 to 598, 1014 to 1070 | Eight places. The one in your hand is raised and has a bright rim. **A Shot weapon carries its special shot on its corner:** picture and number, "34". Nothing there means plain shots, which are free. In a boss's place this strip lies over the floor |
 
 | Only when needed | When | Gone when |
@@ -166,7 +166,7 @@ Both were decided this way (decision 18). Holding to repeat an attack is in sect
 | Boss bar | A boss is awake | It ends |
 | Small map, top right | You explore | A boss is awake, or you switch it off |
 | Picked-up things, right | You pick something up. Same things add up; four lines at most | 2 seconds later. During a boss fight they wait until it ends |
-| Arrow to a friend, screen edge | They are out of view. Shows their lamp, name and how far | They are in view |
+| Arrow to a friend, screen edge | They are out of view. Shows their face, name and how far | They are in view |
 | A Mob's small health bar | It was hurt | 3 seconds later |
 | Numbers for damage | Your own hits only, six at most. Fast hits are added up. Setting: all, Clean Hits only, none | Under a second later |
 | Lasting effects on you | Three at most, 36 wide, in your health display right of your name (370 to 490, 54 to 90) | The ring round each has run out |
@@ -194,7 +194,7 @@ Gentle, a Steady Hand and Armour all make hits that cost less than a flame.
 2. By my sums nothing above overlaps, boss bar included. The longest help line starts at 610, right of the quick bar.
 3. In a boss fight the small map, pocket instruments and picked-up things go away by themselves. Nobody can ask you a question then.
 4. The display never uses red, pink, violet or orange. Not for low health, not for "cannot".
-5. Friends get no numbers, no bars over their heads and no names while they are in view: their lamp says who they are.
+5. Friends get no numbers, no bars over their heads and no names while they are in view: their mask and flame say who they are.
 
 6. Arrows and pings at the screen's edge slide aside for everything on the display ([how](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1)).
 
@@ -210,7 +210,7 @@ Gentle, a Steady Hand and Armour all make hits that cost less than a flame.
 | With keyboard and mouse you can still walk, jump and dash. With a controller the left stick is needed for the screen, but **one press of B closes everything** and never also dashes | You can always get away |
 | **A hit closes the screen** (can be switched off) | Nobody dies behind a list |
 | A Mob within 10 Blocks: the screen's edge lights up and a soft tick sounds | Warning before the hit, for eyes and ears |
-| Friends see a small open bag over your lamp | They know to look after you |
+| Friends see a small open bag over your head | They know to look after you |
 | **An item you move stays in its place until you put it down.** "Picked up" is only a mark | A hit, a lost connection or a crash can never lose it |
 | Two friends in one chest: the Host decides each move. Too late means "Already taken", and nothing changes | No doubles, no losses |
 | In a boss fight the bag opens, but gear cannot be changed | As the weapons sheet says |
@@ -340,7 +340,7 @@ It fills the whole screen, because you cannot read half a map. It closes when yo
 
 **Going to a friend:** stand at a lit lamp and open the map. The friends are listed below it, and LB and RB (or a click) go from one to the next, wherever they are. Then X, or a click, on "Throw a Long Thread" (A sets a pin). If it cannot be done, the line says why: "Not at a lit lamp: costs 1 Spool", "Reed is fighting a boss", "Again in 40 seconds".
 
-**Being asked:** "Wick wants to come", with their lamp, under your friends' rows. It is small, makes one soft sound, stops nothing and takes no button away.
+**Being asked:** "Wick wants to come", with their face, under your friends' rows. It is small, makes one soft sound, stops nothing and takes no button away.
 
 - **To say yes, hold G** (left stick) as for the four words. While a question waits, the first word reads **Yes** instead of *Come*. Another word, or nothing for 15 seconds, means not now. Wick reads only "Not now", without a reason.
 - **Please not the Tether button**, as the modes sheet says. You press it every few seconds, so you would say yes by accident on your next swing.
@@ -373,9 +373,9 @@ The price says why it is so. "20 coins short" is written out. What you sold can 
 ```
    PLAY, then:  1. WHO ARE YOU?                 2. WHERE TO?
  +---------------------------------+   +-------------------------------------+
- | (lamp) Wick                     |   | > Crooked Chimney       Small       |
+ | (face) Wick                     |   | > Crooked Chimney       Small       |
  |  Health 140   Light 9   12 h    |   |   Normal   9 h   last played today  |
- | (lamp) Moss                     |   |   Beaten: Old Hush, Neverback       |
+ | (face) Moss                     |   |   Beaten: Old Hush, Neverback       |
  |  Health 100   Light 9   1 h     |   |   Lamps lit: 14                     |
  | [ + New character ]             |   |   Salt Row              Medium      |
  +---------------------------------+   | [ + New World ]                     |
@@ -386,7 +386,7 @@ The price says why it is so. "20 coins short" is written out. What you sold can 
 
 - What the lists show in step 1, and in which order: [the second sheet](screens-two.md#choosing-a-character-and-a-world-in-step-1).
 - Somebody who played before presses A twice: the last character and the last World are already chosen.
-- New character: lamp shape, flame colour, name. If a friend in the World looks the same, the later one picks a free look for this visit.
+- New character: mask, flame, colour, name ([drawn here](screens-two.md#making-a-character-step-1-mask-flame-colour-step-4-the-rest)). If a friend in the World has the same colour, the later one takes a free one for this visit.
 - New World: name, size, difficulty, seed. Each choice has one sentence on what it changes.
 - A character with One Wick has a small ring round its name. Free Build characters and Worlds have a frame of their own, and are listed apart.
 - Deleting: hold for 2 seconds, and it stays in "Recently deleted" for 30 days.
@@ -443,7 +443,7 @@ Under the list: "The Host can change this later, whenever no boss is awake." For
 | **A Steady Hand** | A switch in the settings, under "Help for me": "Hits cost me half. Only you see this. You lose no reward." It works in Gentle and Normal, and at once. In Hard and Very Hard it is still shown and says "Not in this World". The game never suggests it on screen, where friends might be watching |
 | Text size | Never smaller than 24, body 28. A setting makes all text 125% or 150%; lists then show fewer rows, never smaller ones |
 | Contrast | Light words on a dark plate, everywhere. A setting makes plates solid |
-| Colour is never the only sign | Rarity by shape and number, players by lamp and name, "can" and "cannot" by frame and words, lost health by a cracked flame |
+| Colour is never the only sign | Rarity by shape and number, players by face and name, "can" and "cannot" by frame and words, lost health by a cracked flame |
 | Sound is never the only sign, either | Each important sound has something to see |
 | Hold or press once | A choice for each: Tether, heal, dig and place, the ring, build mode, the four words. With "press once" for the Tether, a tap can no longer mean "pull my friend", so pulling gets its own button |
 | Every button can be changed | Two for each action, on both devices. A clash is shown and can be swapped. Confirm, back and the menu can never be lost. "Back to standard" is always there |
