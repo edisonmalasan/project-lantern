@@ -122,7 +122,7 @@ namespace Lantern.Tests.Rules
         {
             RollerBall ball = Throw(40.5f, dirX: dir, moves: moves);
             Assert.AreEqual((speed, 16.0), (ball.Speed, ball.Far));
-            Assert.AreEqual(100 + 16 / System.Math.Abs(speed), ball.Lies, 1e-6);
+            Assert.AreEqual(100 + 16.0 / System.Math.Abs(speed), ball.Lies, 1e-6);
         }
 
         [Test]
