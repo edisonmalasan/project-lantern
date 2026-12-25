@@ -287,9 +287,10 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 |          [Worn]   Looks   Strength                           |
 |--------------------------------------------------------------|
 |  [Cage ]        (o)          [Pick  ]    To ride [Wheel ]    |
-|  [Coat ]       /|#|\         [Axe   ]    Pet     [Glove ]    |
-|  [Boots]        |#|          [Hammer]    Special shot        |
-|                 / \                      [Rope 34 ]          |
+|  [Coat ]       /|#|\         [Axe   ]    Cart    [Padded]    |
+|  [Boots]        |#|          [Hammer]    Reel    [Hush's]    |
+|                 / \                      Pet     [Glove ]    |
+|  Shots [Rope 34][Frost 8][     ][     ]  Light   [Bulb  ]    |
 |--------------------------------------------------------------|
 |  Accessories: 5 of 7                                         |
 |  [Soles][Watch][Pin  ][Rain ][     ][ -- ][ -- ]             |
@@ -300,6 +301,12 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 |  the card of the chosen thing                                |
 +--------------------------------------------------------------+
 ```
+
+**Every place there is, with its rules,** stands in one table: [the gear sheet](gear-and-growing.md#every-place-a-player-has). This page only draws it.
+
+- **Places appear when they can first be used:** To ride, Cart, Reel and Light with step 5a. Until then the right column is Pet alone.
+- **The four shots** are used from left to right. The one in use has the bright rim; Z goes on.
+- **An empty Reel place shows Old Hush's own,** pale, because that is what you fly with. An empty Cart place shows the hand trolley in the same way. Neither can be taken out.
 
 **Seven slots**
 
@@ -316,9 +323,13 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 |  Cage    seen [Cake hat ]   (eye) shown     colour [ 7 Mint] |
 |  Coat    seen [ = worn  ]   (eye) shown     colour [ 6 Fern] |
 |  Boots   seen [ nothing ]   (-)   hidden    colour [  --   ] |
-|  On you       [Scarf    ]   (eye) shown     colour [27 Soot] |
+|  On you 1     [Scarf    ]   (eye) shown     colour [27 Soot] |
+|  On you 2     [ = worn  ]   (-)   hidden    colour [  --   ] |
+|  (one line for each open Accessory place)                    |
 |  Pet          [Dust Cat ]   (eye) shown     colour [ moving] |
+|  Light        [Bulb     ]   (eye) shown     colour [  --   ] |
 |  To ride      [Wheel    ]                   colour [25 Chalk]|
+|  Cart         [Padded   ]                   colour [  --   ] |
 |  Thread's end [Hook     ]                   colour [ 9 Sky ] |
 |  Helpers      [all      ]                   colour [  --   ] |
 |--------------------------------------------------------------|
@@ -328,7 +339,7 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 - **Shown or hidden** is an open eye or a dash, with the word. "Hidden" boots leave your bare feet; a hidden Accessory still works.
 - **What cannot be hidden:** your lamp's shape and your flame's colour, because they say who you are; and whatever carries you, while it carries you (wings, paper steps), because friends must see why you fly.
 - **Colour:** choose the thing, then the pot. Each pot has a name, a number and a small pattern, and you try it on before one is used up. There are no pots in red, pink, violet or orange, and the thread itself keeps its own cold colour: only its end piece can be dyed.
-- "On you" lists only Accessories that can be seen. It is one line each.
+- **"On you" is the looks place beside each Accessory,** in the same order. "= worn" shows the Accessory itself; put anything else there and that is seen instead. It does nothing there. The leaf scrolls.
 
 **Strength**
 
@@ -360,7 +371,9 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 
 Not while a boss is awake, nor within 5 seconds of a hit; the *Library Card* allows one change in a boss's fight. Then it says "Not now: something just hit you".
 
-**A set holds:** cage, coat, boots, Accessories, special shot, looks and colours of what is worn. **Not:** tools, pet, what you ride.
+**A set holds:** cage, coat, boots, Accessories, the kinds in the four places for special shots, and looks and colours of all these. **Not:** tools, pet, small light, what you ride, cart, Reel.
+
+**An Accessory with the favourite mark stays on in all three sets,** in its place. Its corner shows the star instead of 1, 2 or 3.
 
 **What happens when a thing is in two sets**
 
@@ -538,7 +551,7 @@ One card for every thing in the game, from any list, also from a chest or the no
 | Scraper | Colour, coating, both | – | Block or back wall |
 | Litter bag | The next bit of this Biome | Biomes and bits | – |
 | Golf club (no build mode needed) | Tapper, driver, lifter | The three with their arc | – |
-| A Shot weapon | The next special shot you carry | All you carry, with numbers | – |
+| A Shot weapon | The next of your four places for special shots, then plain shots | The four, plain shots, and what else lies in the bag, with numbers | – |
 | *Small Change*, *Bottle Rocket* | Coin, Popper | The same | – |
 
 The key says "kind" on its help line, for instance "[Z] Next colour".

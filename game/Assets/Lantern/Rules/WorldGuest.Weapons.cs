@@ -16,6 +16,17 @@ namespace Lantern.Rules
         private readonly List<WeaponHit> hits = new List<WeaponHit>();
         private double hitsAgainFrom = double.NegativeInfinity;
 
+        private readonly Dictionary<int, HelperState> helpers = new Dictionary<int, HelperState>();
+
+        /// <summary>
+        /// The Helpers that walk, by their player. Where they are comes ten times a second while they move, and all else at
+        /// once.
+        /// </summary>
+        public IReadOnlyDictionary<int, HelperState> Helpers => helpers;
+
+        /// <summary>The Host's clock when it said this.</summary>
+        public double HelpersAt { get; private set; }
+
         /// <summary>The candle's flames that are stuck to Blocks. The lamps and boxes that stand are in Objects.</summary>
         public StuckFlames Flames { get; private set; } = new StuckFlames();
 
@@ -159,6 +170,28 @@ namespace Lantern.Rules
             return HitRefusal.None;
         }
 
+        /// <summary>The baton of this use was held: it sends this player's Helper to this Spot.</summary>
+        public void Order(int use, Spot spot, Body player)
+        {
+            if (IsIn)
+                Ask(MessageKind.Order, player, writer =>
+                {
+                    writer.Write(use);
+                    Messages.Write(writer, spot);
+                });
+        }
+
+        /// <summary>This use of this player hit the Helper of that player while it whistled.</summary>
+        public void Kick(int use, int owner, Body player)
+        {
+            if (IsIn)
+                Ask(MessageKind.Kick, player, writer =>
+                {
+                    writer.Write(use);
+                    writer.Write(owner);
+                });
+        }
+
         // Whether it was about weapons.
         private bool HearOfWeapons(MessageKind kind, BinaryReader reader)
         {
@@ -189,12 +222,28 @@ namespace Lantern.Rules
                 case MessageKind.WeaponRefused:
                 {
                     (WeaponAsk what, int number, HitRefusal why) = Messages.ReadAll(reader, r =>
-                        ((WeaponAsk)Messages.ReadUpTo(r, (int)WeaponAsk.Tune), r.ReadInt32(), Messages.ReadHitRefusal(r)));
+                        ((WeaponAsk)Messages.ReadUpTo(r, (int)WeaponAsk.Kick), r.ReadInt32(), Messages.ReadHitRefusal(r)));
                     if (what == 0 || why == HitRefusal.None)
                         throw new InvalidDataException("They say no, and not to what or why.");
                     if (what == WeaponAsk.Tune && Ground != null)
                         Objects.Boxes.Of(number)?.Silence();
                     WeaponRefused?.Invoke(what, number, why);
+                    return true;
+                }
+                case MessageKind.Helpers:
+                {
+                    (double at, HelperState[] all) = Messages.ReadAll(reader, r =>
+                    {
+                        double clock = Messages.ReadTime(r);
+                        var read = new HelperState[r.ReadByte()];
+                        for (int i = 0; i < read.Length; i++)
+                            read[i] = Messages.ReadHelper(r);
+                        return (clock, read);
+                    });
+                    HelpersAt = at;
+                    helpers.Clear();
+                    foreach (HelperState one in all)
+                        helpers[one.Owner] = one;
                     return true;
                 }
                 case MessageKind.Lamps:

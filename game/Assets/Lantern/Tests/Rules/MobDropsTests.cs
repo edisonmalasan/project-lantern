@@ -140,6 +140,18 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Odds.OfSpecial(Rarity.Ticking), MobDrops.LinesOf(MobKind.ButtonThief)[2].Odds);
         }
 
+        [Test]
+        public void CoinsOnlyIsTheCoinsLessTheTrailAndNothingThatWasSwallowed()
+        {
+            Loot Roll(MobKind kind, Swallowed inside, int trail) =>
+                MobDrops.Roll(kind, inside, trail, new BadLuck(), new Rolls(n => 0), 0, coinsOnly: true);
+
+            Loot lucky = Roll(MobKind.LuckyGulp, Swallowed.WishingWell, 3);
+            Assert.AreEqual((Mob.Of(MobKind.LuckyGulp).Coins - 3, 0), (lucky.Coins, lucky.Things.Count));
+            Loot gulp = Roll(MobKind.Gulp, Swallowed.Beehive, 0);
+            Assert.AreEqual((Mob.Of(MobKind.Gulp).Coins, 0), (gulp.Coins, gulp.Things.Count));
+        }
+
         private static bool Has(Loot loot, ItemKind item) => loot.Things.Any(stack => stack.Kind == item);
     }
 }
