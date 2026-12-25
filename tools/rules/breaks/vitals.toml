@@ -159,13 +159,13 @@ new = '{ }'
 [[break]]
 name = "a heal begins anew when asked for again"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
-old = 'if (healsAt.HasValue || !CanHeal)'
-new = 'if (!CanHeal)'
+old = 'if (healsAt.HasValue || !CanHeal(costs))'
+new = 'if (!CanHeal(costs))'
 
 [[break]]
 name = "one heals without Light"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
-old = 'State == LifeState.Stands && Light >= HealCosts &&'
+old = 'State == LifeState.Stands && Light >= costs &&'
 new = 'State == LifeState.Stands &&'
 
 [[break]]
@@ -177,8 +177,8 @@ new = ';'
 [[break]]
 name = "a fallen one heals"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
-old = 'CanHeal => State == LifeState.Stands && '
-new = 'CanHeal => '
+old = 'CanHeal(int costs) => State == LifeState.Stands && '
+new = 'CanHeal(int costs) => '
 
 [[break]]
 name = "letting go does not end a heal"
@@ -251,7 +251,7 @@ new = 'if (true)'
 [[break]]
 name = "a heal costs nothing"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
-old = 'Light -= HealCosts;'
+old = 'Light -= price;'
 new = ''
 
 [[break]]
@@ -285,8 +285,8 @@ new = 'if (false)'
 [[break]]
 name = "one begins without Light"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
-old = ' = HealCosts;'
-new = ' = 0;'
+old = 'private set; } = HealCosts;'
+new = 'private set; } = 0;'
 
 [[break]]
 name = "food gives more than they may have"

@@ -161,6 +161,16 @@ The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips a
 - Walking Kettle, the first Helper that walks (`Helper`, its numbers in `HelperKind`; a later one is mostly another of those): `Use` calls it out, and `WorldHost.Tick` steps it, so call `See(player, body, facesLeft)`. Every PC has `WorldGuest.Helpers` (place, mood, since when by the Host's clock, `Steams`: do not slide it across when that changes); a Guest's PC asks with `Order` when the baton was held and `Kick` when a use hit a whistling one, and whoever kicks a friend's has helped them. While its player has fallen it sits; `StartAgain` takes it away, and when the World closes call `Helpers.Clear`. What a Helper or a box's fist beats leaves coins only if everybody near stood still (`MobDrops.LeavesCoinsOnly`). Its picture is still to be written.
 - A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
 
+### What is worn, and Armour
+
+`docs/sandbox/gear-and-growing.md`. All in `Lantern/Rules`; the game does not use it yet.
+
+- Everything worn, tools too, lies in one list of the bag: `Bag.Gear`, by `WearPlace` (a `WearKind` and a number). A new kind of thing to wear is a number at the end of `WearKind` and the item's `Item.Worn`: no code of its own. The numbers are saved and sent: never change one.
+- `Wear` changes places with what was worn, also in a full bag; `TakeOff` needs room. A Guest's PC asks with `WorldGuest.Wear` and `TakeOff`, a Ghost too.
+- To draw somebody, read `WorldGuest.WornBy(player)`: the Host tells everybody each change (`MessageKind.Worn`), and never the rest of a bag.
+- `Armour` has the points of each piece and stage, and what a hit leaves. Say where a hurt comes from with `HurtFrom`, and `NoArmourHelps` where Armour does not count.
+- With the whole *Lamplighter's* set a heal near a player's lit lamp costs less. Its price is fixed when it begins; ask `WorldGuest.HealCosts` before showing it.
+
 ### Objects in the World
 
 Everything that stands in a World and is no Block is a `WorldObject` in its `WorldObjects`: what the World maker set and what players put down. What is true for each kind is in the table in `ObjectType.cs`. The game does not show them yet.

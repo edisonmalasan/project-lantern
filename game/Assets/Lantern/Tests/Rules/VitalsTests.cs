@@ -150,6 +150,43 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheFixedPriceOfAHealIsPaidWhenItIsDone()
+        {
+            Vitals one = With(20, light: 2);
+            Assert.IsFalse(one.StartHeal(1), "it costs three");
+            Assert.IsTrue(one.StartHeal(1, 2));
+            Assert.IsTrue(one.Tend(1.8));
+            Assert.AreEqual((40, 0), (one.Health, one.Light));
+
+            // The one before is nearly done, and costs what it cost.
+            one.AddLight(5);
+            Assert.IsTrue(one.StartHeal(3, 2));
+            Assert.IsTrue(one.StartHeal(3.75, 3));
+            Assert.AreEqual((60, 3), (one.Health, one.Light));
+            Assert.IsTrue(one.Tend(4.6));
+            Assert.AreEqual((80, 0), (one.Health, one.Light));
+
+            // A second try does not change the price of the first.
+            one.AddLight(5);
+            Assert.IsTrue(one.StartHeal(6, 2));
+            Assert.IsFalse(one.StartHeal(6.2, 3));
+            one.Tend(6.8);
+            Assert.AreEqual((100, 3), (one.Health, one.Light));
+        }
+
+        [Test]
+        public void WhoeverHasTooLittleLightLeftForThePriceIsNotHealed([Values(2, 3)] int costs)
+        {
+            Vitals one = With(20, light: 3);
+            Assert.IsTrue(one.StartHeal(1, costs));
+            one.AddLight(-(4 - costs));
+            Assert.IsTrue(one.Tend(1.8));
+            Assert.AreEqual((20, costs - 1), (one.Health, one.Light));
+            foreach (int wrong in new[] { 0, -1, 10 })
+                Assert.Throws<ArgumentOutOfRangeException>(() => one.StartHeal(5, wrong));
+        }
+
+        [Test]
         public void AHealIsAFifthOfFullHealthAndNeverMoreThanFull()
         {
             Vitals strong = With(50, light: 3, most: 300);

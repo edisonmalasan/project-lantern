@@ -75,6 +75,9 @@ namespace Lantern.Rules
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
             public Vitals Life;
             public LifeNow LifeTold;
+            // What everybody was told that they wear, and the Version of their bag at that time.
+            public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
+            public int? WornVersion;
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
             // How often the Host hurt them by itself.
             public int HurtsByHost;
@@ -315,6 +318,7 @@ namespace Lantern.Rules
             LetThemLive();
             LetThemGetUp();
             TellBossesHealth();
+            TellWorn();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
@@ -473,6 +477,7 @@ namespace Lantern.Rules
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
+            TellWorn();
             TellLoose();
         }
 
@@ -483,7 +488,8 @@ namespace Lantern.Rules
         // A Ghost may tidy its bag and choose a card. What it shot before it fell still hits.
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
             || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
-            || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.SortBag;
+            || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.TakeOff
+            || kind == MessageKind.SortBag;
 
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
@@ -614,7 +620,14 @@ namespace Lantern.Rules
                 {
                     int place = r.ReadByte();
                     Thing saw = Messages.ReadThing(r);
-                    return asked => UseBag(asked, asked.Bag.Wear(place, saw));
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    return asked => Wear(asked, place, saw, where);
+                }
+                case MessageKind.TakeOff:
+                {
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => TakeOff(asked, where, saw);
                 }
                 case MessageKind.SortBag:
                     return asked =>
