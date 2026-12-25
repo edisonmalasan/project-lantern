@@ -19,7 +19,11 @@ from compose_audio import (RATE, band, clock, drum, glass, layered, loudness, no
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = ("stone", "ore", "timber", "brick", "soil", "loose", "glass")
-LISTEN_LOUDER = 10  # dB. Everything in a listening file but the fight is raised by this, so small sounds need no volume knob.
+# dB. Everything in a listening file but its fight is raised by this, so small sounds need no volume knob. Warnings are loud already.
+LISTEN_LOUDER, LISTEN_LOUDER_MOBS = 10, 6
+# These two have very little above 10 kHz (the run prints how much), so they are written with half as many numbers: all five stay under 10 MB.
+HALF_RATE = ("3-rarities", "4-things")
+HALF_RATE_HOLDS = 10000  # Hz
 MAX_PEAK = -1.5
 
 # --- What things are made of ---
@@ -189,6 +193,131 @@ def things():
     return out
 
 
+# --- The first six Mobs, and the Stray Hand ---
+
+# Seconds from the first sign to the attack, as in the Mobs' sheet and in Rules/Mob.cs.
+WARNS = {"trundler": 0.6, "wick-snipper": 0.5, "downpipe": 0.7, "silt-diver": 0.8, "moth-lamp": 0.6, "button-thief": 0.8}
+MADE_OF = {"trundler": "wood", "wick-snipper": "metal", "downpipe": "metal", "silt-diver": "metal", "moth-lamp": "cloth", "button-thief": "cloth"}
+
+
+def upto(sound, power=0.7, start=0.35):
+    """It grows, and is cut off when the attack begins."""
+    line = start + (1 - start) * np.linspace(0, 1, len(sound)) ** power
+    return shape(sound * line, 0.012, 0.012)
+
+
+def bubble(f, seconds, rise=1.6):
+    """Air through water: a small tone that slides up as the bubble gets away."""
+    t = clock(seconds)
+    turn = 2 * np.pi * np.cumsum(f * rise ** (t / seconds)) / RATE
+    return shape(np.sin(turn) * np.exp(-t * 2.2 / seconds), 0.004, seconds * 0.4)
+
+
+def round_and_round(seconds, *parts):
+    """A loop: what rings past the end goes on at its start."""
+    out = np.zeros(len(clock(seconds)))
+    for at, sound, level in parts:
+        np.add.at(out, (int(at * RATE) + np.arange(len(sound))) % len(out), sound * level)
+    return out
+
+
+def creak(seconds):
+    """Wood that sticks and slips, too fast to count; its note climbs as the cart leans back."""
+    t = clock(seconds)
+    slips = np.cumsum(62 + 34 * (t / seconds)) / RATE
+    push = np.diff(np.floor(slips), prepend=0) * (1 + 0.4 * noise(len(t), 5001))
+    ring = modes(0.05, (395, .8, 75), (720, .7, 85), (1160, .4, 110))
+    out = np.fft.irfft(np.fft.rfft(push, 2 * len(t)) * np.fft.rfft(ring, 2 * len(t)))[: len(t)]
+    return upto(band(out, 130, 6000, 2))
+
+
+def rasp(seconds):
+    """Two blades opening: a file's teeth on steel, brighter and brighter."""
+    t = clock(seconds)
+    teeth = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * 74 * t)) ** 3
+    low, high = band(noise(len(t), 5010), 3300, 5200), band(noise(len(t), 5011), 5200, 8800)
+    steel = sum(np.sin(2 * np.pi * f * t) for f in (4130, 5570, 7240)) * 0.12
+    x = t / seconds
+    return upto((low * (1 - 0.6 * x) + high * (0.3 + 0.9 * x) + steel) * teeth, 0.6, 0.7)
+
+
+def gurgle(seconds):
+    """Water coming up a pipe: bubbles at an even pace, each a little higher, in a hollow tube."""
+    out = np.zeros(len(clock(seconds)))
+    for i, at in enumerate(np.arange(0, seconds - 0.03, 0.082)):
+        x = at / seconds
+        sound = bubble(210 + 190 * x + (26 if i % 2 else -18), 0.1, 1.5)
+        start = int(at * RATE)
+        out[start:start + len(sound)] += sound[: len(out) - start]
+    t = clock(seconds)
+    return upto(out + 0.35 * band(noise(len(t), 5020), 180, 520, 2) * (0.6 + 0.4 * np.sin(2 * np.pi * 12.2 * t)), 0.8, 0.5)
+
+
+def rustle(seconds):
+    """Paper: crackles close together, with no beat in them."""
+    t = clock(seconds)
+    rng = np.random.default_rng(5030)
+    line = np.interp(t, np.linspace(0, seconds, 34), rng.uniform(0.35, 1, 34))
+    return upto(1.2 * band(noise(len(t), 5031), 1300, 3000, 3) * line + 1.1 * crumbs(seconds, 5032, 46, 1300, 2900, 0.007, 1.0)[: len(t)], 0.6, 0.7)
+
+
+def giggle(seconds):
+    """Hee-hee-hee-hee-hee behind a sack: five, evenly, each a little higher."""
+    out = np.zeros(len(clock(seconds)))
+    for i in range(5):
+        t = clock(0.13)
+        f = 560 * 1.045 ** i * (1 + 0.10 * np.exp(-t * 30) - 0.5 * t)
+        turn = 2 * np.pi * np.cumsum(f) / RATE
+        voice = sum(level * np.sin(k * turn) for k, level in ((1, 1.0), (2, 0.55), (3, 0.12), (4, 0.2), (5, 0.16)))
+        breath = 0.25 * band(noise(len(t), 5040 + i), 900, 2600, 2)
+        start = int((0.012 + i * (seconds - 0.145) / 4) * RATE)
+        sound = shape(voice + breath, 0.014, 0.05)
+        out[start:start + len(sound)] += sound[: len(out) - start] * (0.7 + 0.075 * i)
+    return shape(out, 0.005, 0.005)
+
+
+def mobs():
+    out = {}
+    for name, sound in (("trundler", creak(0.6)), ("wick-snipper", rasp(0.5)), ("downpipe", gurgle(0.7)),
+                        ("moth-lamp", rustle(0.6)), ("button-thief", giggle(0.8))):
+        out[f"{name}-warning"] = even(sound, -23, -6)
+    # The Silt Diver warns by falling silent. One last large bubble says that the silence has begun.
+    sign = layered(0.17, (0, bubble(400, 0.16, 1.6), 0.9), (0, bubble(890, 0.07, 1.6), 0.35))
+    out["silt-diver-warning"] = np.concatenate([even(sign, -25, -6), np.zeros(int(round(0.8 * RATE)) - len(sign))])
+
+    rng = np.random.default_rng(5050)
+    out["silt-diver-bubbles"] = even(round_and_round(1.6, *[(at + rng.uniform(-0.03, 0.03), bubble(rng.uniform(520, 1150), rng.uniform(0.05, 0.09)), rng.uniform(0.4, 1))
+                                                            for at in np.arange(0.05, 1.6, 0.11)]), -31, -12)
+    clang = modes(0.12, (410, .7, 45), (655, .5, 55), (1130, .3, 70))
+    out["downpipe-runs"] = even(round_and_round(0.9, *[(i * 0.15 + (0.02 if i % 2 else 0), clang, (1, .6, .8, .55, .9, .6)[i]) for i in range(6)],
+                                                *[(i * 0.15 + 0.05, bubble(300, 0.07), 0.35) for i in range(6)]), -31, -12)
+    foot, button = modes(0.05, (980, .6, 120), (1530, .4, 140)), modes(0.05, (2900, .5, 130), (4300, .3, 150))
+    out["button-thief-runs"] = even(round_and_round(0.8, *[(i * 0.1, foot, 0.8 if i % 2 else 0.6) for i in range(8)],
+                                                    *[(i * 0.2 + 0.055, button, 0.35) for i in range(4)],
+                                                    *[(i * 0.2, dust(0.07, 5060 + i, 300, 1200, 50), 0.4) for i in range(4)]), -31, -12)
+
+    hits = {
+        "wood": lambda b, seed: layered(0.18, (0, modes(0.17, (335 * b, .8, 36), (560 * b, .5, 46), (905 * b, .35, 62)), 0.8), (0, dust(0.05, seed, 500, 3200, 100), 0.45)),
+        "metal": lambda b, seed: layered(0.24, (0, modes(0.23, (690 * b, .6, 24), (1130 * b, .5, 30), (1870 * b, .3, 36), (3050 * b, .15, 50)), 0.7),
+                                         (0, dust(0.03, seed, 1500, 6000, 150), 0.4)),
+        "cloth": lambda b, seed: layered(0.17, (0, drum(210 * b, 120, 0.12, 0, seed), 0.45), (0, dust(0.14, seed, 300, 1700, 34), 1.0)),
+    }
+    parts = {
+        "wood": [(0.06, crumbs(0.4, 5100, 12, 350, 2000, 0.024), 0.8), (0.16, modes(0.2, (240, .8, 28), (415, .5, 36)), 0.5)],
+        "metal": [(at, modes(0.2, (590 * k, .6, 26), (980 * k, .4, 32), (1610 * k, .3, 40)), level) for at, k, level in ((0.09, 0.9, 0.6), (0.2, 1.12, 0.4), (0.27, 0.97, 0.25))],
+        "cloth": [(0.05, shape(dust(0.45, 5102, 350, 2200, 7), 0.05, 0.25), 0.7), (0.22, drum(150, 85, 0.14, 0, 5103), 0.3)],
+    }
+    for i, (kind, hit) in enumerate(hits.items()):
+        out |= {f"mob-{kind}-hit-{take + 1}": even(hit(b, 5110 + 10 * i + take), -31, -12) for take, b in enumerate((1.0, 1.06))}
+        out[f"mob-{kind}-beaten"] = even(layered(0.6, (0, hit(0.9, 5140 + i), 0.9), *parts[kind]), -27, -9)
+
+    dry = layered(0.05, (0, modes(0.045, (3350, .5, 190), (5050, .25, 230)), 0.7), (0, dust(0.012, 5200, 4500, 11000, 350), 0.3))
+    out["stray-hand-tick"] = even(dry, -41, -16)
+    out["stray-hand-third"] = even(layered(0.42, (0, dry, 0.5), (0.045, modes(0.09, (1010, .7, 75), (1660, .4, 95)), 0.8),
+                                           (0.05, modes(0.36, (2210, .35, 13), (3470, .25, 17), (5230, .12, 24)), 0.3)), -31, -9)
+    return out
+
+
 # --- What is heard, second by second ---
 
 class Listening:
@@ -298,6 +427,53 @@ def hear_things(sounds):
     return hear, hear.mix(sounds, hear.now)
 
 
+def stray_hand(hear, start, beats):
+    """Swings on the beat: a hit three times a second, a tick when the next may come, and the third is the strong one."""
+    for i in range(beats):
+        third = i % 3 == 2
+        hear.events.append((start + i * 0.34, f"blade-hit-{i % 3 + 1}", 0))
+        hear.events.append((start + i * 0.34 + (0 if third else 0.33), "stray-hand-third" if third else "stray-hand-tick", 0))
+
+
+HITS = ("blade-hit-1", "blade-hit-2", "blade-hit-3")
+
+
+def hear_mobs(sounds):
+    sounds = sounds | digging() | {name: from_game("Effects", name) for name in HITS}
+    told = {"trundler": "a creak as it leans back", "wick-snipper": "a rasp as it opens", "downpipe": "it runs in its pipe, stops, and gurgles",
+            "silt-diver": "bubbles, one last large one, **then silence: that is the warning**", "moth-lamp": "paper rustles",
+            "button-thief": "a giggle behind you; then it runs"}
+    hear = Listening()
+    hear.now = 0.3
+    for name, what in told.items():
+        start, at, kind = hear.now, hear.now, MADE_OF[name]
+        before = {"downpipe": "downpipe-runs", "silt-diver": "silt-diver-bubbles"}.get(name)
+        if before:
+            hear.events.append((at, before, 0))
+            at += len(sounds[before]) / RATE + (0.1 if name == "downpipe" else 0)
+        hear.events.append((at, f"{name}-warning", 0))
+        at += WARNS[name]
+        if name == "button-thief":
+            hear.events += [(at, "button-thief-runs", 0), (at + 0.8, "button-thief-runs", 0)]
+            at += 1.6
+        hear.events += [(at + 0.35, f"mob-{kind}-hit-1", 0), (at + 0.7, f"mob-{kind}-hit-2", 0), (at + 1.05, f"mob-{kind}-beaten", 0)]
+        title = name.replace("-", " ").title()
+        hear.lines.append((start, f"**{title}:** {what}. Then two hits on it, and it is beaten ({kind})"))
+        hear.now = at + 2.0
+    order = ("moth-lamp", "trundler", "button-thief", "wick-snipper", "silt-diver", "downpipe")
+    hear.part("**Guess:** the six warnings without their names, in another order", [f"{name}-warning" for name in order], 1.0, 0.2)
+    start = hear.now
+    stray_hand(hear, start, 6)
+    hear.part("**Stray Hand,** six swings on the beat: a soft tick when you may strike again, and every third is the strong one", [None] * 6, 0.34, 0.6)
+    start = hear.now
+    stray_hand(hear, start, 18)
+    hear.as_in_game_from = start
+    hear.part("**All at once,** as loud as in the game: stone is dug, the Stray Hand strikes, and the six warn: Trundler, Wick Snipper, Downpipe, "
+              "Silt Diver, Moth Lamp, Button Thief", (swings("stone") * 3)[:18], 1 / 3, 0.4)
+    hear.events += [(start + 0.3 + 0.97 * i, f"{name}-warning", 0) for i, name in enumerate(WARNS)]
+    return hear, hear.mix(sounds, hear.now)
+
+
 # --- Measuring, because nobody of us hears ---
 
 BANDS = ((0, 500), (500, 2000), (2000, 5000), (5000, RATE / 2))
@@ -326,6 +502,9 @@ def rings(sound):
     return (np.nonzero(level > level.max() / 10)[0][-1] + 1) * 0.005
 
 
+LOOPS = ("silt-diver-bubbles", "downpipe-runs", "button-thief-runs")
+
+
 def faults(name, sound):
     found = []
     if peak_db(sound) > -0.5:
@@ -337,7 +516,7 @@ def faults(name, sound):
         found.append("jumps at an end")
     if abs(np.mean(sound)) > 0.003:
         found.append("not centred")
-    return [f"{name}: {f}" for f in found]
+    return [f"{name}: {f}" for f in found if not (name in LOOPS and "silence" in f)]
 
 
 def thirds(sound):
@@ -353,7 +532,7 @@ def unlike(some, others):
     return np.mean([np.sqrt(np.mean((thirds(a) - thirds(b)) ** 2)) for a in some for b in others])
 
 
-def stands_out(warning, other):
+def stands_out(warning, other, only_while_it_sounds=False):
     """Share of the warning's moments (46 ms) in which some third of an octave of it is 6 dB above everything else."""
     size, edges = 2048, 100 * 2 ** (np.arange(0, 22) / 3)
     freq = np.fft.rfftfreq(size, 1 / RATE)
@@ -363,7 +542,9 @@ def stands_out(warning, other):
         power = np.abs(np.fft.rfft(frames)) ** 2
         return np.array([power[:, (freq >= a) & (freq < b)].sum(axis=1) for a, b in zip(edges, edges[1:])]) + 1e-9
 
-    return 100 * np.mean((bands(warning) > 4 * bands(other)).any(axis=0))
+    own = bands(warning)
+    counts = own.sum(axis=0) > (own.sum(axis=0).max() / 100 if only_while_it_sounds else 0)
+    return 100 * np.mean((own > 4 * bands(other)).any(axis=0)[counts])
 
 
 def warnings_over(sounds, trains):
@@ -395,6 +576,31 @@ def likeness(sounds, families):
 LIKENESS = {"digging": (("a blow", "dig-{}-hit"), ("a Block breaks", "dig-{}-break")), "placing": (("placing", "place-{}"),)}
 
 
+def mob_warnings(sounds):
+    """The Game Director's three aims: they end in time, they are heard, and no two are alike."""
+    busy = sounds | digging() | {name: from_game("Effects", name) for name in HITS}
+    text = ["", "**The warnings,** counted only while they sound (less than 20 dB under their loudest moment), over stone being dug and the "
+            "Stray Hand together, from twelve different moments of both. On top means 6 dB in some third of an octave.", "",
+            "| Warning | Attack in the sheet, s | Sound ends, s | On top, mean | On top, worst |", "|---|---|---|---|---|"]
+    for name, due in WARNS.items():
+        warning = sounds[f"{name}-warning"]
+        shares = []
+        for i in range(12):
+            hear = Listening()
+            hear.part("", swings("stone"), 1 / 3)
+            stray_hand(hear, 0, 6)
+            first = int((0.09 * i) * RATE)
+            other = hear.mix(busy, 2.2)[first:first + len(warning)]
+            shares.append(stands_out(warning, other, True))
+        ends = np.nonzero(np.abs(warning) > np.abs(warning).max() / 10)[0][-1] / RATE
+        said = f"{ends:.2f}, then silence to {len(warning) / RATE:.2f}" if name == "silt-diver" else f"{ends:.2f}"
+        text.append(f"| `{name}-warning` | {due:.2f} | {said} | {np.mean(shares):.0f}% | {min(shares):.0f}% |")
+    every = {name: sounds[f"{name}-warning"] for name in WARNS} | {name[5:-8].title() + " (Bell)": from_game("Effects", name) for name in WARNINGS}
+    text += ["", "**How far apart the warnings are, in dB:**", "", "| | " + " | ".join(WARNS) + " |", "|---" * (len(WARNS) + 1) + "|"]
+    text += [f"| **{a}** | " + " | ".join("–" if a == b else f"{unlike([every[a]], [every[b]]):.1f}" for b in WARNS) + " |" for a in every]
+    return text
+
+
 def measured(sounds):
     table = ["| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |",
              "|---|---|---|---|---|---|---|---|---|---|"]
@@ -417,7 +623,18 @@ KINDS = {"digging": ("1-digging", digging, hear_digging, {g: (swings(g), 1 / 3) 
          "rarities": ("3-rarities", rarities, hear_rarities,
                       {"ticking": (["rarity-2-ticking"], 0.7), "chiming": (["rarity-3-chiming"], 1.3)}),
          "things": ("4-things", things, hear_things, {"a heap": ([f"pickup-{i}" for i in (1, 2, 3, 4)], 0.09),
-                                                       "crafting": (["craft-done"], 1.0), "refused": (["refused"], 0.5)})}
+                                                       "crafting": (["craft-done"], 1.0), "refused": (["refused"], 0.5)}),
+         "mobs": ("5-mobs", mobs, hear_mobs, None)}
+
+
+def save_half(path, sound):
+    """At 22,050 numbers a second. What such a file cannot hold is taken out first, or it would come back as a false tone."""
+    small = band(sound, 0, HALF_RATE_HOLDS, 12)[::2]
+    with wave.open(str(path), "wb") as file:
+        file.setnchannels(1)
+        file.setsampwidth(2)
+        file.setframerate(RATE // 2)
+        file.writeframes((np.clip(small, -1, 1) * 32767).round().astype("<i2").tobytes())
 
 
 def main():
@@ -432,16 +649,22 @@ def main():
 
     hear, mix = listen(sounds)
     raised = len(mix) if hear.as_in_game_from is None else int(hear.as_in_game_from * RATE)
-    mix[:raised] = scale(mix[:raised], LISTEN_LOUDER)
+    mix[:raised] = scale(mix[:raised], LISTEN_LOUDER_MOBS if kind == "mobs" else LISTEN_LOUDER)
     if peak_db(mix) > MAX_PEAK:
         problems.append(f"{file}: too loud, {peak_db(mix):.1f} dB. Lower LISTEN_LOUDER, so that all files stay alike")
     mix = shape(mix, 0.005, 0.05)
     problems += faults(file, mix)
-    save(ROOT / "docs/sounds" / f"{file}.wav", mix)
+    if file in HALF_RATE:
+        lost = 100 * energy(mix)[1][energy(mix)[0] >= HALF_RATE_HOLDS].sum() / energy(mix)[1].sum()
+        print(f"Above {HALF_RATE_HOLDS} Hz, left out of the file: {lost:.4f}% of the energy")
+        save_half(ROOT / "docs/sounds" / f"{file}.wav", mix)
+    else:
+        save(ROOT / "docs/sounds" / f"{file}.wav", mix)
 
     text = [f"`{file}.wav`: {len(mix) / RATE:.1f} s, peak {peak_db(mix):.1f} dB, {loudness(mix):.1f} LUFS.", "",
             "| At second | You hear |", "|---|---|", *(f"| {at:.1f} | {what} |" for at, what in hear.lines), "",
-            "**Measured** (takes of one sound are averaged, the peak is the highest):", "", *measured(sounds), *likeness(sounds, LIKENESS.get(kind, ()))]
+            "**Measured** (takes of one sound are averaged, the peak is the highest):", "", *measured(sounds), *likeness(sounds, LIKENESS.get(kind, ())),
+            *(mob_warnings(sounds) if kind == "mobs" else ())]
     if trains:
         text += ["", "**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere "
                      "(6 dB, in some third of an octave).", "",
