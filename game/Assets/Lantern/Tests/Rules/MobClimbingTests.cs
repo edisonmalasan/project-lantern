@@ -146,6 +146,39 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Climb(new Spot(5, 4)), MobClimbing.Falls(world, Beetle, under));
         }
 
+        // The rest of its floor, wall or ceiling is still there on both sides of the hole.
+        [Test]
+        public void WithTheBlockItSitsOnItLosesItsHold([Values] ClimbsOn on, [Values] bool forwards)
+        {
+            var hole = on switch
+            {
+                ClimbsOn.Floor => new Spot(5, 4),
+                ClimbsOn.RightWall => new Spot(6, 5),
+                ClimbsOn.Ceiling => new Spot(5, 6),
+                _ => new Spot(4, 5)
+            };
+            bool isWall = on == ClimbsOn.RightWall || on == ClimbsOn.LeftWall;
+            var world = new World(12, 12);
+            for (int i = -2; i <= 2; i++)
+                world[new Spot(hole.X + (isWall ? 0 : i), hole.Y + (isWall ? i : 0))] = new Block(BlockKind.Stone);
+            var it = new Climb(new Spot(5, 5), on, forwards);
+            Assert.AreEqual(on, MobClimbing.Grip(world, Beetle, it));
+            world[hole] = default;
+            Assert.IsNull(MobClimbing.Grip(world, Beetle, it));
+        }
+
+        [Test]
+        public void RoundAnOuterCornerItHangsOnThatAlone()
+        {
+            World world = Island();
+            Climb corner = MobClimbing.Next(world, Beetle, new Climb(new Spot(6, 7)));
+            Assert.AreEqual(new Climb(new Spot(7, 7), ClimbsOn.LeftWall, true, onCorner: true), corner);
+            Assert.AreEqual(ClimbsOn.LeftWall, MobClimbing.Grip(world, Beetle, corner));
+            Assert.IsNull(MobClimbing.Grip(world, Beetle, new Climb(corner.At, ClimbsOn.LeftWall)), "it did not come round it");
+            world[new Spot(6, 6)] = default;
+            Assert.IsNull(MobClimbing.Grip(world, Beetle, corner));
+        }
+
         [Test]
         public void ItHoldsOnToWhatIsLeft()
         {

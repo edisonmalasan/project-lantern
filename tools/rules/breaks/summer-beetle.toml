@@ -31,9 +31,15 @@ old = 'for (int i = 0; i < 4; i++, on = Turn(on, 1))'
 new = 'for (int i = 0; i < 1; i++, on = Turn(on, 1))'
 
 [[break]]
+name = "only round a corner that alone holds it"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'if (climb.OnCorner)'
+new = 'if (true)'
+
+[[break]]
 name = "at a corner something holds it"
 file = "game/Assets/Lantern/Rules/MobClimbing.cs"
-old = 'if (MobWalking.HasRoom(world, mob, to) && Holds(world, mob, to, on))'
+old = 'if (MobWalking.HasRoom(world, mob, to) && Holds(world, mob, to, climb.On))'
 new = 'if (false)'
 
 [[break]]
@@ -45,8 +51,8 @@ new = 'false ? from'
 [[break]]
 name = "round an edge it goes along the next side"
 file = "game/Assets/Lantern/Rules/MobClimbing.cs"
-old = 'new Climb(to, Turn(on, -turn), from.Forwards)'
-new = 'new Climb(to, on, from.Forwards)'
+old = 'new Climb(to, Turn(on, -turn), from.Forwards, onCorner: true)'
+new = 'new Climb(to, on, from.Forwards, onCorner: true)'
 
 [[break]]
 name = "against a wall it goes along that"
@@ -66,14 +72,14 @@ new = ''
 [[break]]
 name = "at a corner it turns back along the side it came from"
 file = "game/Assets/Lantern/Rules/MobClimbing.cs"
-old = 'Holds(world, mob, climb.At, climb.On) ? climb.On : Turn(climb.On, climb.Forwards ? 1 : -1)'
-new = 'climb.On'
+old = 'Turn(on, climb.Forwards ? 1 : -1), !climb.Forwards, onCorner: true)'
+new = 'on, !climb.Forwards, onCorner: true)'
 
 [[break]]
 name = "turned it goes the other way"
 file = "game/Assets/Lantern/Rules/MobClimbing.cs"
-old = 'climb.Forwards ? 1 : -1), !climb.Forwards)'
-new = 'climb.Forwards ? 1 : -1), climb.Forwards)'
+old = 'grip ?? climb.On, !climb.Forwards)'
+new = 'grip ?? climb.On, climb.Forwards)'
 
 [[break]]
 name = "away is further off"
@@ -193,7 +199,7 @@ new = ''
 name = "its Block gone, it falls"
 file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
 old = '''
-                    At = came = ground;
+            At = came = ground;
 '''
 new = ''
 
@@ -201,9 +207,47 @@ new = ''
 name = "its Block gone, it is frightened"
 file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
 old = '''
-                    At = came = ground;
-                    Flee(world, body, seen);'''
-new = '                    At = ground;'
+            if (Falls(world))
+                Flee(world, body, seen);
+'''
+new = '''
+            if (Falls(world))
+                since = 0;
+'''
+
+[[break]]
+name = "on Frame it does not fall for ever"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+            if (ground.At == At.At)
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "it does not go into what was built in its way"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (!MobWalking.HasRoom(world, Its, At.At))'
+new = 'if (false)'
+
+[[break]]
+name = "the one it came to gone, it waits"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                if (Phase == BeetlePhase.Comes)
+                    Begin(BeetlePhase.Waits);
+'''
+new = ''
+
+[[break]]
+name = "whoever it lost sight of begins again"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                still.Remove(id);
+'''
+new = '''
+                still.ContainsKey(id);
+'''
 
 [[break]]
 name = "at the end of its look nobody near"
@@ -412,7 +456,7 @@ new = ''
 [[break]]
 name = "a hit gives no gem"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (it.Kind == MobKind.SummerBeetle)'
+old = 'if (it.Kind == MobKind.SummerBeetle && MobsThere.Has(mob))'
 new = 'if (false)'
 
 [[break]]

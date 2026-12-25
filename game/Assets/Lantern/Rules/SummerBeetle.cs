@@ -90,15 +90,10 @@ namespace Lantern.Rules
             since += seconds;
             HashSet<int> moved = WhoMoved(seconds, seen);
 
-            if (MobClimbing.Grip(world, Its, At) == null)
-            {
-                Climb ground = MobClimbing.Falls(world, Its, At);
-                if (ground.At != At.At)
-                {
-                    At = came = ground;
-                    Flee(world, body, seen);
-                }
-            }
+            if (!MobWalking.HasRoom(world, Its, At.At))
+                TurnsBack(world);
+            if (Falls(world))
+                Flee(world, body, seen);
             else if (Phase == BeetlePhase.Goes || Phase == BeetlePhase.Looks && since >= LooksFor && near.Length == 0)
                 GoesOn(world, body, seen);
             else if (Phase == BeetlePhase.Flees)
@@ -160,6 +155,25 @@ namespace Lantern.Rules
             return At;
         }
 
+        // Somebody built where it was going. From where it came it finds another way, which may be up what they built.
+        private void TurnsBack(World world)
+        {
+            if (MobClimbing.CanStay(world, Its, came))
+                (At, came) = (came, MobClimbing.Turned(world, Its, At));
+        }
+
+        // Whether it lost its hold and falls. On Frame, which holds nobody, it lies and does all the rest as anywhere.
+        private bool Falls(World world)
+        {
+            if (MobClimbing.Grip(world, Its, At) != null)
+                return false;
+            Climb ground = MobClimbing.Falls(world, Its, At);
+            if (ground.At == At.At)
+                return false;
+            At = came = ground;
+            return true;
+        }
+
         // Nobody is near it any longer.
         private void GoesOn(World world, Body body, SeenPlayer[] seen)
         {
@@ -194,7 +208,12 @@ namespace Lantern.Rules
             SeenPlayer longest = near.OrderByDescending(one => Phase == BeetlePhase.Comes && one.Id == comesTo)
                 .ThenByDescending(one => still[one.Id].For).First();
             if (still[longest.Id].For < CalmAfter)
+            {
+                // The one it was coming to is gone, and it waits for the next.
+                if (Phase == BeetlePhase.Comes)
+                    Begin(BeetlePhase.Waits);
                 return;
+            }
             bool isAnother = Phase != BeetlePhase.Comes || comesTo != longest.Id;
             comesTo = longest.Id;
             goalX = longest.Body.X;
@@ -212,6 +231,9 @@ namespace Lantern.Rules
         private HashSet<int> WhoMoved(double seconds, SeenPlayer[] seen)
         {
             var moved = new HashSet<int>();
+            // Whoever it lost sight of begins again.
+            foreach (int id in still.Keys.Where(id => seen.All(one => one.Id != id)).ToArray())
+                still.Remove(id);
             foreach (SeenPlayer one in seen)
             {
                 if (still.TryGetValue(one.Id, out Stillness it))

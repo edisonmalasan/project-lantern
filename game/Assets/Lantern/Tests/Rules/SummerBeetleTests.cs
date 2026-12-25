@@ -202,6 +202,50 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((new Spot(20, 1), BeetlePhase.Flees), (it.At.At, it.Phase));
         }
 
+        [Test]
+        public void ItFallsAlsoIfItsCeilingGoesOnBesideTheHole([Values] bool forwards, [Values] bool isLeftThere, [Values] bool isRightThere)
+        {
+            World hall = Hall(40);
+            for (int column = isLeftThere ? 15 : 20; column <= (isRightThere ? 25 : 20); column++)
+                hall[new Spot(column, 9)] = new Block(BlockKind.Stone);
+            Begin(hall, new Climb(new Spot(20, 8), ClimbsOn.Ceiling, forwards));
+            world[new Spot(20, 9)] = default;
+            Step();
+            Assert.AreEqual((new Spot(20, 1), BeetlePhase.Flees), (it.At.At, it.Phase));
+        }
+
+        [Test]
+        public void OnFrameItLiesAndDoesAllTheRest()
+        {
+            World hall = Hall(40);
+            for (int column = 0; column < 40; column++)
+                hall[new Spot(column, 0)] = new Block(BlockKind.Frame);
+            hall[new Spot(20, 9)] = new Block(BlockKind.Stone);
+            Begin(hall, new Climb(new Spot(20, 8), ClimbsOn.Ceiling));
+            world[new Spot(20, 9)] = default;
+            Assert.AreEqual(3, Until(BeetlePhase.Looks), 0.1);
+            Assert.AreEqual(20.5f, x, 0.001f);
+            Assert.AreEqual(1.4f, y, 0.001f);
+            Someone(x + 3);
+            Until(BeetlePhase.Gone);
+            Assert.IsTrue(isOpen);
+        }
+
+        [Test]
+        public void ItDoesNotGoIntoABlockPutInItsWay()
+        {
+            Begin(Hall(80), new Climb(new Spot(40, 1)));
+            it.Next(world);
+            Assert.AreEqual(new Spot(41, 1), it.At.At);
+            x += 0.2f;
+            world[new Spot(41, 1)] = new Block(BlockKind.Stone);
+            Step();
+            Assert.AreEqual(new Climb(new Spot(40, 1)), it.At);
+            Play(0.35);
+            Assert.AreEqual(40.5f, x, 0.001f);
+            Assert.Greater(y, 2, "up what they built");
+        }
+
         // ---- Looking round
 
         [Test]
@@ -346,6 +390,52 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void IfWhoeverItComesToIsGoneTheNextOneMustHoldStillAsLong()
+        {
+            LooksRound();
+            Someone(x + 3.9f);
+            Play(2);
+            Someone(x - 3.5f, id: 2);
+            Until(BeetlePhase.Comes);
+            players.Remove(1);
+            Step();
+            Assert.AreEqual(BeetlePhase.Waits, it.Phase);
+            Assert.AreEqual(2, Until(BeetlePhase.Comes), 0.1);
+            Until(BeetlePhase.Opens);
+            Assert.AreEqual(2, x - players[2].Body.X, 0.1f);
+        }
+
+        [TestCase(3.5f)]
+        [TestCase(2.9f)]
+        public void WhoeverItLostSightOfBeginsAgainAndHasNotMoved(float backAt)
+        {
+            LooksRound();
+            float stands = x;
+            Someone(stands + 3.5f);
+            Play(2.4);
+            Someone(stands - 3, id: 2);
+            Play(0.1);
+            players.Remove(1);
+            Play(1);
+            Someone(stands + backAt);
+            Play(0.7);
+            Assert.AreEqual(BeetlePhase.Waits, it.Phase);
+            Until(BeetlePhase.Opens);
+            Assert.Less(x, stands, "to the other one");
+        }
+
+        [Test]
+        public void OnItsWayToOneItDoesNotTurnToAnotherWhoWasStillLonger()
+        {
+            LooksRound();
+            Someone(x + 5, id: 2);
+            Play(0.5);
+            Someone(x + 3.9f);
+            Until(BeetlePhase.Opens);
+            Assert.That(players[1].Body.X - x, Is.InRange(1.9f, 2f));
+        }
+
+        [Test]
         public void OnACeilingItOpensWhereItsNextStepWouldLeadAway()
         {
             World hall = Hall(80);
@@ -405,7 +495,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(41, it.At.At.X);
             world[new Spot(40, 1)] = new Block(BlockKind.Stone);
             Someone(x + 7);
-            x += 0.5f;
+            x += 0.6f;
             Step();
             Assert.AreEqual((BeetlePhase.Flees, new Spot(41, 1), false), (it.Phase, it.At.At, it.At.Forwards));
         }

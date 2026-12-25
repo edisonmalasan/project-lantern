@@ -468,7 +468,7 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
 
             Assert.IsFalse(Mobs.Has(beetle));
-            Assert.AreEqual(HitRefusal.None, answers.Single().Answer.Refusal);
+            Assert.AreEqual((HitRefusal.None, 20), (answers.Single().Answer.Refusal, answers.Single().Answer.Damage), "all that it has");
             foreach (Pc pc in new[] { reed, wick })
             {
                 LooseThing glass = pc.Guest.Loose.Values.Single();

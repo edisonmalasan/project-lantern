@@ -321,7 +321,7 @@ namespace Lantern.Rules
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
                     MobStruck?.Invoke(mob, player, damage);
-                    if (it.Kind == MobKind.SummerBeetle)
+                    if (it.Kind == MobKind.SummerBeetle && MobsThere.Has(mob))
                         SummerGoesOut(mob);
                     else if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);

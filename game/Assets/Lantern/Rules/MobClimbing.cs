@@ -19,18 +19,21 @@ namespace Lantern.Rules
         public readonly ClimbsOn On;
         /// <summary>To the right on a floor, up a right wall, to the left on a ceiling and down a left wall; or the other way.</summary>
         public readonly bool Forwards;
+        /// <summary>It is going round an outer corner, and until its next step holds on to that alone.</summary>
+        public readonly bool OnCorner;
 
-        public Climb(Spot at, ClimbsOn on = ClimbsOn.Floor, bool forwards = true)
+        public Climb(Spot at, ClimbsOn on = ClimbsOn.Floor, bool forwards = true, bool onCorner = false)
         {
             At = at;
             On = on;
             Forwards = forwards;
+            OnCorner = onCorner;
         }
 
-        public bool Equals(Climb other) => At == other.At && On == other.On && Forwards == other.Forwards;
+        public bool Equals(Climb other) => At == other.At && On == other.On && Forwards == other.Forwards && OnCorner == other.OnCorner;
         public override bool Equals(object other) => other is Climb climb && Equals(climb);
-        public override int GetHashCode() => HashCode.Combine(At, On, Forwards);
-        public override string ToString() => $"{At} {On} {(Forwards ? "forwards" : "backwards")}";
+        public override int GetHashCode() => HashCode.Combine(At, On, Forwards, OnCorner);
+        public override string ToString() => $"{At} {On} {(Forwards ? "forwards" : "backwards")}{(OnCorner ? " on a corner" : "")}";
     }
 
     /// <summary>
@@ -63,20 +66,22 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// What it holds on to: what it did, if that is still there, or another that is. At an outer corner that is what its
-        /// next step goes along. Null if nothing holds it: then it Falls.
+        /// What it holds on to: what it did, if that is still there, or another side that something is right beside. At an
+        /// outer corner that is what its next step goes along. Null if nothing holds it, also if there is more of its surface
+        /// further on: then it Falls.
         /// </summary>
         public static ClimbsOn? Grip(World world, Mob mob, Climb climb)
         {
+            if (climb.OnCorner)
+            {
+                Spot to = Ahead(climb.At, climb.On, climb.Forwards);
+                if (MobWalking.HasRoom(world, mob, to) && Holds(world, mob, to, climb.On))
+                    return climb.On;
+            }
             ClimbsOn on = climb.On;
             for (int i = 0; i < 4; i++, on = Turn(on, 1))
-            {
                 if (Holds(world, mob, climb.At, on))
                     return on;
-                Spot to = Ahead(climb.At, on, climb.Forwards);
-                if (MobWalking.HasRoom(world, mob, to) && Holds(world, mob, to, on))
-                    return on;
-            }
             return null;
         }
 
@@ -93,7 +98,7 @@ namespace Lantern.Rules
                     return Holds(world, mob, to, on) ? new Climb(to, on, from.Forwards)
                         : IsBeside(world, mob, to, on, block => block.IsSolid) ? from
                         // Past an edge it holds on to the corner alone, and goes round it with the next step.
-                        : new Climb(to, Turn(on, -turn), from.Forwards);
+                        : new Climb(to, Turn(on, -turn), from.Forwards, onCorner: true);
                 // What is in its way it goes along next.
                 on = Turn(on, turn);
                 if (!Holds(world, mob, from.At, on))
@@ -103,9 +108,14 @@ namespace Lantern.Rules
         }
 
         /// <summary>The same place, the other way.</summary>
-        public static Climb Turned(World world, Mob mob, Climb climb) =>
-            // At an outer corner it goes back along the side that it came from.
-            new Climb(climb.At, Holds(world, mob, climb.At, climb.On) ? climb.On : Turn(climb.On, climb.Forwards ? 1 : -1), !climb.Forwards);
+        public static Climb Turned(World world, Mob mob, Climb climb)
+        {
+            ClimbsOn? grip = Grip(world, mob, climb);
+            if (grip is ClimbsOn on && !Holds(world, mob, climb.At, on))
+                // At an outer corner it goes back along the side that it came from.
+                return new Climb(climb.At, Turn(on, climb.Forwards ? 1 : -1), !climb.Forwards, onCorner: true);
+            return new Climb(climb.At, grip ?? climb.On, !climb.Forwards);
+        }
 
         // So many steps each way it looks to find out which one leads away.
         private const int LooksAhead = 4;
