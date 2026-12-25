@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the drawings of docs/sandbox/ticket-side-drawings.md. No Unity.
+"""Checks the drawings of docs/sandbox/ticket-side-drawings.md and ticket-chamber-kinds.md. No Unity.
 
 A drawing is a ```side name=... width=... low=... fence. Rows are counted from 190; `low` is the last row drawn,
 and everything below it is ground. Options:
@@ -12,7 +12,8 @@ and everything below it is ground. Options:
 import pathlib, re, sys
 
 SHEET = pathlib.Path(__file__).resolve().parents[2] / "docs/sandbox/ticket-side-drawings.md"
-SOLID = set("nzIjaAuUEwt#")
+CHAMBERS = SHEET.with_name("ticket-chamber-kinds.md")
+SOLID = set("nzIjaAuUEwt#br")
 NATURAL = set("nzIjaAu#")
 SAND = "a"
 WIDTHS = {"stair": 36, "fall": 64, "lake": 36, "firs": 28, "field": 22, "drifts": 22, "crevasse": 22, "ruin": 22,
@@ -42,8 +43,8 @@ class Drawing:
     def carries(self, x, y):
         return self.solid(x, y) or self.at(x, y) == "-"
 
-    def walk(self, start):
-        """Every Spot a walker without the thread stands on: one column over, at most 3 up, any way down."""
+    def walk(self, start, across=1):
+        """Every Spot a walker without the thread stands on: at most `across` columns over, at most 3 up, any way down."""
         seen, todo = {start}, [start]
         while todo:
             x, y = todo.pop()
@@ -51,17 +52,18 @@ class Drawing:
                 if self.solid(x, y + up) or self.solid(x, y + up + 1):
                     break
                 for side in (-1, 0, 1):
-                    to = x + side
-                    if not 0 <= to < self.width or self.solid(to, y + up) or self.solid(to, y + up + 1):
-                        continue
-                    row = y + up
-                    while True:
-                        if self.carries(to, row - 1) and (to, row) not in seen:
-                            seen.add((to, row))
-                            todo.append((to, row))
-                        if self.solid(to, row - 1):
+                    for far in range(1, across + 1 if side else 2):
+                        to = x + side * far
+                        if not 0 <= to < self.width or self.solid(to, y + up) or self.solid(to, y + up + 1):
                             break
-                        row -= 1
+                        row = y + up
+                        while True:
+                            if self.carries(to, row - 1) and (to, row) not in seen:
+                                seen.add((to, row))
+                                todo.append((to, row))
+                            if self.solid(to, row - 1):
+                                break
+                            row -= 1
         return seen
 
 
@@ -141,6 +143,64 @@ def check(d):
     return faults
 
 
+def check_chamber(d):
+    width, height = int(d.options["w"]), int(d.options["h"])
+    if d.width != width or any(len(row) != width for row in d.rows) or d.high != height + 2:
+        return ["the size is wrong"]
+    if not (20 <= width <= 40 and 8 <= height <= 14):
+        return ["no chamber has this size"]
+    faults = []
+    middle = range(width // 2 - 1, width // 2 + 3)
+    for x in range(width):
+        for y in range(1, height + 1):
+            if d.solid(x, y) and (x in middle or (y <= 3 and not 2 <= x < width - 2)):
+                faults.append(f"something solid in the way in at {(x, y)}")
+        if not (d.solid(x, height + 1) and d.solid(x, height + 2)):
+            faults.append(f"no ceiling over column {x}")
+        for y in range(d.low, height + 1):
+            what = d.at(x, y)
+            if what == "a" and (y > 0 or not d.solid(x, y - 1)):
+                faults.append(f"sand over air or in a way at {(x, y)}")
+            if what == "r" and (not d.solid(x, y - 1) or x in middle or not 2 <= x < width - 2):
+                faults.append(f"rubble over air or at a way at {(x, y)}")
+            if what in "pH" and not d.carries(x, y - 1):
+                faults.append(f"{what} at {(x, y)} stands on nothing")
+            if what == "M" and (x not in (0, width - 1) or y < 4):
+                faults.append(f"a pipe mouth away from a side wall at {(x, y)}")
+    left, right = (0, 1), (width - 1, 1)
+    for start, goal in ((left, right), (right, left)):
+        reached = d.walk(start, 4)
+        if goal not in reached:
+            faults.append(f"no walk from column {start[0]} to column {goal[0]}")
+    reached = d.walk(left, 4)
+    for y in (3, 6, 9):
+        runs = re.finditer("-+", "".join(d.at(x, y) if d.at(x, y) != "o" else "." for x in range(width)))
+        for run in runs:
+            spots = [(x, y + 1) for x in range(*run.span()) if (x, y + 1) in reached]
+            if not spots:
+                faults.append(f"the ledge at {(run.start(), y)} cannot be reached")
+            elif left not in d.walk(spots[0], 4):
+                faults.append(f"no way back from the ledge at {(run.start(), y)}")
+    if d.options.get("road") == "yes":
+        if not all(d.solid(x, 0) for x in range(width)):
+            faults.append("the road's floor has a gap")
+        if not any(all(d.at(x + i, y) in ".!" for i in range(6) for y in range(1, 9))
+                   and not set(range(x, x + 6)) & set(middle) for x in range(width - 5)):
+            faults.append("no free place of 6 by 8 for the road")
+    if d.options.get("mirrored") == "yes":
+        pair = middle[0] + middle[-1]  # the column of a Spot and of its mirror add up to this
+        if any(d.at(x, y) != d.at(pair - x, y)
+               for x in range(middle[0]) if pair - x < width for y in range(1, height + 1)):
+            faults.append("the two sides are not mirrored")
+    return faults
+
+
+def chambers(text):
+    found = re.findall(r"```chamber (.+?)\r?\n(.*?)```", text, re.S)
+    return [Drawing(header + f" width={dict(word.split('=') for word in header.split())['w']}", body.split(), [])
+            for header, body in found]
+
+
 def drawings(text):
     pattern = r"```side (.+?)\r?\n(.*?)```\s*Surface, column 0 first: `([^`]*)`"
     return [Drawing(header, body.split(), [int(n) for n in line.split()])
@@ -150,9 +210,11 @@ def drawings(text):
 def main():
     found = drawings(SHEET.read_text(encoding="utf-8"))
     faults = [f"{d.name}: {fault}" for d in found for fault in check(d)]
+    rooms = chambers(CHAMBERS.read_text(encoding="utf-8"))
+    faults += [f"{d.name} {d.options['w']}x{d.options['h']}: {fault}" for d in rooms for fault in check_chamber(d)]
     print("\n".join(faults[:40]))
-    print(f"{len(found)} drawings, {len(faults)} faults")
-    return 1 if faults or not found else 0
+    print(f"{len(found)} drawings, {len(rooms)} chambers, {len(faults)} faults")
+    return 1 if faults or not found or not rooms else 0
 
 
 if __name__ == "__main__":
