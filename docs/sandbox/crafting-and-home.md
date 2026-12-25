@@ -427,7 +427,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 | Who | What you do | Done when | You get |
 |---|---|---|---|
 | **Crumb** | Hand on the bun: carry it to Peg | Peg has it. If it is cold (after 5 minutes), Crumb gives you another | 2 Rest potions, 10 M |
-| **Peg** | Hang the door | A door stands in the frame that Peg marks in Peg's own room | 3 pots of paint, 10 M |
+| **Peg** | Hang the door | Any door stands in the frame that Peg marks in Peg's own room | 3 pots of paint, 10 M |
 | **Dot** | Deliver the last letter | You stand at the door it names, 150 Blocks or more away, in another Biome | Notice board, 10 M |
 | **Hem** | The second sleeve | 6 felt and 1 thread wax brought | One Outfit piece of your choice |
 | **Pling** | The rest of the song | You strike five glass chimes in the Belfry in the order Pling hums them. A wrong one starts again | One change of Tuning, free |

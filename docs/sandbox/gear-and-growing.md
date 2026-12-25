@@ -499,7 +499,7 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Night Light* | light | Drinks a Light potion by itself when you want a Big Spark and have too little | 3 Light potions, 4 singing nickel | 6 |
 | *Third Step* | moving | A second paper step in the same jump, 1.5 high | Late Bloomer's hall, in the crown | 7 |
 | **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
-| *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Every Moth Loft, 1 in 8, certain at the 16th | 7 |
+| *Midair Pause* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Every Moth Loft, 1 in 8, certain at the 16th | 7 |
 | *Bent Farthing, Soot Feather* | finding | section 1 | – | 5, 7 |
 | *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's 4th Quest, Bob's 8th | 5 |
 | *Gentle hands* | trade | Your swings and shots never hurt a small animal | Nibble, once your notebook has 10 kinds of them, 40 Mobs' worth | 5 |
@@ -931,7 +931,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | 5 | Places for a small light, to ride, a cart and a Reel, three Reels, two small lights · Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
 | 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours · second row more in the bag · Dangling Reel, Lost Firefly, *How to Hold a Broom* |
 | 7a | Rude Reel, Two-Hop Reel · Thunder pick, first drill, Shovel Gloves · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
-| 7b | Halfway Reel, *How to Hold Two Brooms* · 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
+| 7b | Halfway Reel, *How to Hold Two Brooms* · 6th slot, Paper Stairs, Midair Pause · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
 | 8a | Slice Bigger Than You, Tea Tray Moon · Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
 | 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · Hardest |
 

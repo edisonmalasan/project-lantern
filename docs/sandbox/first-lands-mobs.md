@@ -252,7 +252,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | After it | Lies for 1.5 s, walks to the nearest wall at 1.5, climbs home at 2. All the time it can be hit and does nothing |
 | Nobody comes | It never leaves by itself |
 | Best answer | Step in and out. Then it is yours |
-| Drops | 1 to 3 dripstone. Special: *Patience*, 1 in 25 (to wear: the first hit after 5 s of standing still counts double) |
+| Drops | 1 to 3 dripstone. Special: *Wait For It*, 1 in 25 (to wear: the first hit after 5 s of standing still counts double) |
 
 ### Stone Beard
 
