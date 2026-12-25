@@ -329,6 +329,19 @@ namespace Lantern.Tests.Rules
             Assert.Less(eight.Looked, 4 * one.Looked);
         }
 
+        [TestCase(16.5f)]
+        [TestCase(16.7f)]
+        public void TheSearchEndsAtTheTargetWhereverItStandsInItsSpot(float x)
+        {
+            for (int y = 0; y < 2; y++)
+                world[new Spot(13, y)] = new Block(BlockKind.Stone);
+            enemies.Add((Far, Small(x, 1.5f)));
+            MothRush rush = Rush(1, MothTarget.Enemy(Far), Lamp(y: 1.5f));
+            Fly(rush);
+            Assert.AreEqual(1, arrived.Count);
+            Assert.That(rush.Looked, Is.InRange(1, 2500), "a few steps from which it does not see the target, and never all the air");
+        }
+
         [Test]
         public void AHoleThatIsDugLetsThemIn()
         {
@@ -345,6 +358,29 @@ namespace Lantern.Tests.Rules
             }
             Assert.AreEqual(1, arrived.Count);
             Assert.That(arrived[0].At, Is.InRange(102.1, 102.8));
+        }
+
+        [Test]
+        public void OneThatWaitsSetsOutAtOnceWhenItsTargetIsElsewhere([Range(1.0, 1.25, 0.05)] double after)
+        {
+            foreach ((int x, int y) in new[] { (14, 4), (15, 4), (16, 4), (14, 5), (16, 5), (14, 6), (15, 6), (16, 6) })
+                world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            for (int x = 9; x < 16; x++)
+                world[new Spot(x, 10)] = new Block(BlockKind.Stone);
+            enemies.Add((Near, Small(15.5f)));
+            MothRush rush = Rush(1, MothTarget.Enemy(Near));
+            void FlyFor(double seconds)
+            {
+                for (double end = now + seconds; now < end - 0.005;)
+                    rush.Step(world, () => enemies, player => null, (target, x, y) => { }, now += 0.01);
+            }
+            FlyFor(after);
+            FlyingMoth waits = rush.Flying.Single();
+            Assert.AreEqual((13.5f, 5.5f), (waits.X, waits.Y));
+            enemies[0] = (Near, Small(12.5f, 12.5f));
+            FlyFor(0.05);
+            FlyingMoth flies = rush.Flying.Single();
+            Assert.AreNotEqual((waits.X, waits.Y), (flies.X, flies.Y));
         }
 
         [Test]

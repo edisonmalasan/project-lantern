@@ -160,6 +160,9 @@ namespace Lantern.Rules
         private const float Radius = 0.1f;
         // The longest piece of its way that a moth flies before it looks again.
         private const float Piece = 0.25f;
+        // A way that was found is good for so long. The others come the same way a moment later, and one that can get no
+        // nearer looks again only then.
+        private const double WayLasts = 0.25;
 
         private sealed class Moth
         {
@@ -171,6 +174,8 @@ namespace Lantern.Rules
         }
 
         private readonly Moth[] moths;
+        // From this Spot to that one: the next Spot on the way, and until when that is good.
+        private readonly Dictionary<(Spot From, Spot To), (Spot Next, double Until)> ways = new Dictionary<(Spot, Spot), (Spot, double)>();
         private readonly int firstId;
         private double clock;
 
@@ -257,15 +262,7 @@ namespace Lantern.Rules
                 if (!IsFree(world, moth, goal))
                 {
                     if (!(moth.Next is Spot next && HasRoom(world, next)))
-                    {
-                        moth.Next = next = FreeWay.Towards(new Spot((int)Math.Floor(moth.X), (int)Math.Floor(moth.Y)),
-                            spot =>
-                            {
-                                Looked++;
-                                return HasRoom(world, spot);
-                            },
-                            spot => (spot.X + 0.5f - goal.X) * (spot.X + 0.5f - goal.X) + (spot.Y + 0.5f - goal.Y) * (spot.Y + 0.5f - goal.Y), 0);
-                    }
+                        moth.Next = next = NextTo(world, SpotAt(moth.X, moth.Y), goal);
                     toX = next.X + 0.5f;
                     toY = next.Y + 0.5f;
                 }
@@ -290,6 +287,25 @@ namespace Lantern.Rules
             }
             return true;
         }
+
+        private Spot NextTo(World world, Spot from, Body goal)
+        {
+            Spot to = SpotAt(goal.X, goal.Y);
+            if (ways.TryGetValue((from, to), out (Spot Next, double Until) way) && clock < way.Until && HasRoom(world, way.Next))
+                return way.Next;
+            Spot next = FreeWay.Towards(from,
+                spot =>
+                {
+                    Looked++;
+                    return HasRoom(world, spot);
+                },
+                // Its own Spot is the end of the search.
+                spot => spot == to ? 0 : (spot.X + 0.5f - goal.X) * (spot.X + 0.5f - goal.X) + (spot.Y + 0.5f - goal.Y) * (spot.Y + 0.5f - goal.Y), 0);
+            ways[(from, to)] = (next, clock + WayLasts);
+            return next;
+        }
+
+        private static Spot SpotAt(float x, float y) => new Spot((int)Math.Floor(x), (int)Math.Floor(y));
 
         private static bool IsFree(World world, Moth moth, Body goal) =>
             CellCast.First(world, moth.X, moth.Y, goal.X, goal.Y, Radius, platformsStop: false) == null;

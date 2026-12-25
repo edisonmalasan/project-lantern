@@ -42,6 +42,7 @@ namespace Lantern.Rules
 
         private void StopShot(Asked asked, HurtBy by, byte shot)
         {
+            // Whether it flew at them is not looked at: whoever lies about that only helps a friend, 3 times for each swarm.
             bool stops = !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player) && Weapons.Swarms.Stop(asked.Player, clock);
             if (stops)
             {

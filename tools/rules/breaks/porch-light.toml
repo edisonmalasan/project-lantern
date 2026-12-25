@@ -322,3 +322,33 @@ old = '''
             Swarms.Remove(player);
 '''
 new = ''
+
+[[break]]
+name = "the others take the way that was found"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '&& clock < way.Until && HasRoom'
+new = '&& clock < 0 && HasRoom'
+
+[[break]]
+name = "a way that was found is not good for ever"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '&& clock < way.Until && HasRoom'
+new = '&& HasRoom'
+
+[[break]]
+name = "a way leads to one place"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Spot to = SpotAt(goal.X, goal.Y);'
+new = 'Spot to = default;'
+
+[[break]]
+name = "the search ends where the target is"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'spot == to ? 0 : (spot.X'
+new = '(spot.X'
+
+[[break]]
+name = "no moth of whoever has left does anything"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'if (!guests.TryGetValue(rush.Owner, out Guest owner) || target.On'
+new = 'guests.TryGetValue(rush.Owner, out Guest owner); if (target.On'
