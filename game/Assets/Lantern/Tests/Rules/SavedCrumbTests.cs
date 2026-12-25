@@ -278,6 +278,39 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ReopeningBesideTheSameWallDistinguishesADropFromABrokenClimb([Values] bool dropping)
+        {
+            SavedWorld saved = ShaftToLamp();
+            WorldHost host = WakeInPocket(saved);
+            host.Tick(dropping ? 1.5 : 0.75);
+            foreach (int x in new[] { 4, 6 })
+                for (int y = 4; y <= 6; y++)
+                {
+                    var at = new Spot(x, y);
+                    saved.World[at] = y == 4 ? new Block(BlockKind.Silt) : default;
+                    host.Changed(at);
+                }
+            host.Tick(1.625);
+            host.Tick(2.375);
+            var beside = new Spot(5, 3);
+            Spot? next = dropping ? Pocket : (Spot?)null;
+            Assert.AreEqual(beside, host.Crumb.Value.Feet);
+            Assert.AreEqual(next, host.Crumb.Value.Next);
+            host.Tick(2.5);
+            saved = Open(FileOf(saved));
+            Assert.IsNull(saved.Residents.Crumb.Value.Next);
+            host = new WorldHost(saved);
+            host.Tick(10);
+            Assert.AreEqual(beside, host.Crumb.Value.Feet);
+            Assert.AreEqual(next, host.Crumb.Value.Next);
+            host.Tick(10.249);
+            Assert.AreEqual(beside, host.Crumb.Value.Feet);
+            host.Tick(10.25);
+            Assert.AreEqual(dropping ? Pocket : beside, host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+        }
+
+        [Test]
         public void TheBakerReopensAtTheLipThenAtTheStartOfEachDiagonal()
         {
             SavedWorld saved = ShaftToLamp();
