@@ -307,6 +307,9 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `ask.what_now` | What now? | Crumb |
 | `ask.bun` | Carry the bun to Peg | Crumb, until Peg has it |
 | `ask.door` | Where does your door go? | Peg, until it hangs |
+| `help.talk` | Talk to {resident} | Help line: near a Resident who is awake, exactly while the list would open |
+| `help.choose` | Choose | Help line, while the list is open |
+| `help.close` | Close | The same. Not `menu.back`: it closes everything |
 
 ### The shop
 
