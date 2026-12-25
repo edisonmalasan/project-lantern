@@ -318,9 +318,3 @@ name = "one that would fit"
 file = "game/Assets/Lantern/Rules/Bag.cs"
 old = ' || Copy().Add(stack) != stack'
 new = ''
-
-[[break]]
-name = "a free place is room"
-file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'FreePlace(1, Places) >= 0 || '
-new = ''

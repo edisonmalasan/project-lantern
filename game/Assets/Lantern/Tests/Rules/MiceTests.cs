@@ -230,7 +230,8 @@ namespace Lantern.Tests.Rules
         public void ItReachesNothingThroughABlock()
         {
             Wall(35, 8);
-            errands[mice[0]] = new HelperErrand(new Body(36.2f, 1.5f, 0, 0), first: false);
+            // In the wall, 0.75 from where the mouse stands before it.
+            errands[mice[0]] = new HelperErrand(new Body(35.5f, 1.5f, 0, 0), first: false);
             bool arrived = false, stuck = false;
             Run(3, () =>
             {
@@ -281,6 +282,7 @@ namespace Lantern.Tests.Rules
             var friends = new[] { (2, At(36.5f)), (3, At(38.5f)), (4, At(46f)) };
             Assert.AreEqual(2, Mice.FriendAt(owner, 36.5f, 1.4f, friends));
             Assert.AreEqual(3, Mice.FriendAt(owner, 37.8f, 1.4f, friends), "the nearer of two");
+            Assert.AreEqual(3, Mice.FriendAt(owner, 37.8f, 1.4f, Enumerable.Reverse(friends)), "in whatever order");
             Assert.AreEqual(3, Mice.FriendAt(owner, 39.8f, 1.4f, friends), "0.9 beside them");
             Assert.IsNull(Mice.FriendAt(owner, 40.1f, 1.4f, friends), "1.2 beside them");
             Assert.IsNull(Mice.FriendAt(owner, 46f, 1.4f, friends), "15.5 away");
@@ -298,6 +300,7 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(Mice.FriendToward(owner, 1, 0, new[] { At20(2, 180, 10) }), "behind them");
             Assert.IsNull(Mice.FriendToward(owner, 1, 0, new[] { At20(2, 0, 15.2f) }), "too far");
             Assert.AreEqual(3, Mice.FriendToward(owner, 1, 0, new[] { At20(2, 12, 5), At20(3, -6, 12) }));
+            Assert.AreEqual(3, Mice.FriendToward(owner, 1, 0, new[] { At20(3, -6, 12), At20(2, 12, 5) }), "in whatever order");
             Assert.IsNull(Mice.FriendToward(owner, 0, 0, new[] { At20(2, 0, 5) }), "the stick is let go");
         }
 

@@ -1060,7 +1060,7 @@ old = 'loose.IsThereFor(id, player) && (guest.IsOfTheHost || guest.Has(chunk))'
 new = 'loose.IsThereFor(id, player)'
 
 [[break]]
-name = "the Host does not hear what loose.IsThereFor(id, player) loose"
+name = "the Host does not hear what lies loose"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = 'loose.IsThereFor(id, player) && (guest.IsOfTheHost || guest.Has(chunk))'
 new = 'loose.IsThereFor(id, player) && guest.Has(chunk)'

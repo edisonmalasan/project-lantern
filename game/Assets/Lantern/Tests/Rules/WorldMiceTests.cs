@@ -106,6 +106,46 @@ namespace Lantern.Tests.Rules
             CollectionAssert.IsEmpty(host.Weapons.Helpers.All, "only their own swing calls them");
         }
 
+        [Test]
+        public void WhatOneTakesOrGivesIsToldAtOnceAndNotWithTheNextOfTheTen()
+        {
+            Pc reed = MouseKeeper(), friend = Joined(2, 163.5f);
+            IReadOnlyList<Helper> mice = CallMice(reed);
+            Fight(1);
+            for (int x = 164; x < 170; x++)
+                loose.Add(new Stack(ItemKind.Brick, 1), OnGround(x));
+            ItemKind[] carried = mice.Select(mouse => mouse.Carries).ToArray();
+            int told = Told(friend), soon = 0;
+            double toldAt = 0;
+            Fight(5, () =>
+            {
+                ItemKind[] before = carried;
+                carried = mice.Select(mouse => mouse.Carries).ToArray();
+                bool isTold = Told(friend) > told;
+                if (!carried.SequenceEqual(before))
+                {
+                    Assert.IsTrue(isTold);
+                    if (now - toldAt < 0.09)
+                        soon++;
+                }
+                if (isTold)
+                    toldAt = now;
+                told = Told(friend);
+            });
+            Assert.Greater(soon, 0, "at least once right after they were told where the mice are");
+            Assert.AreEqual(6, HostsBag(reed).CountOf(ItemKind.Brick));
+        }
+
+        [Test]
+        public void EachTakesAnotherMobIfThereAreEnough()
+        {
+            Pc reed = MouseKeeper();
+            IReadOnlyList<Helper> mice = CallMice(reed);
+            int[] dummies = { Dummy(162.5f), Dummy(164.5f), Dummy(166.5f) };
+            Fight(2);
+            CollectionAssert.AreEquivalent(dummies.Select(one => (int?)one), mice.Select(mouse => mouse.Target));
+        }
+
         // ---- The bites
 
         [Test]
@@ -166,6 +206,19 @@ namespace Lantern.Tests.Rules
             Dummy(reed.Body.X + 1.7f);
             Fight(6);
             Assert.AreEqual(isStill ? 0 : 1, InAll(Screw));
+        }
+
+        [Test]
+        public void AKettleUnscrewsNothing()
+        {
+            Pc reed = Owner();
+            CallKettle(reed);
+            Dummy(162.2f);
+            int butts = 0;
+            host.MobStruck += (mob, player, damage) => butts++;
+            Fight(30);
+            Assert.GreaterOrEqual(butts, 8);
+            Assert.AreEqual(0, InAll(Screw));
         }
 
         [Test]
@@ -288,6 +341,33 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OneThatFightsOrWasSentKeepsNothingFromTheOthers([Values] bool wasSent)
+        {
+            Pc reed = MouseKeeper();
+            IReadOnlyList<Helper> mice = CallMice(reed);
+            // The first alone, which is always asked first. A Mob 12 away they see only if it is marked, and an order,
+            // which lasts ten seconds, makes the other two forget the mark.
+            if (!wasSent)
+            {
+                host.Weapons.Helpers.Mark(reed.Player, Dummy(172.5f));
+                mice[1].Order(OnGround(161), now);
+                mice[2].Order(OnGround(161), now);
+                Fight(10.5);
+            }
+            else
+            {
+                mice[0].Order(OnGround(169), now);
+                Fight(2);
+            }
+            Assert.AreEqual((wasSent, !wasSent), (mice[0].SentTo != null, mice[0].Target != null));
+            Assert.IsTrue(mice.Skip(1).All(mouse => mouse.SentTo == null && mouse.Target == null));
+            loose.Add(new Stack(ItemKind.Brick, 1), OnGround(168));
+            Fight(4, () => Assert.AreEqual(ItemKind.None, mice[0].Carries));
+            Assert.AreEqual(1, HostsBag(reed).CountOf(ItemKind.Brick));
+            Assert.AreEqual((wasSent, !wasSent), (mice[0].SentTo != null, mice[0].Target != null), "it still has that to do");
+        }
+
+        [Test]
         public void WhatTheyCannotReachTheyLeaveAloneForTenSeconds()
         {
             Pc reed = MouseKeeper();
@@ -388,6 +468,33 @@ namespace Lantern.Tests.Rules
             AssertTheSameThings();
             Fight(1);
             AssertTheSameMice();
+        }
+
+        [Test]
+        public void WhatLayThereForOneWhoLeavesIsForEverybody()
+        {
+            Pc reed = Joined(1), friend = Joined(2, 163.5f);
+            int id = loose.AddFor(reed.Player, new Stack(Screw, 1), OnGround(166));
+            Fight(0.3);
+            Assert.AreEqual((true, false), (reed.Guest.Loose.ContainsKey(id), friend.Guest.Loose.ContainsKey(id)));
+            Leave(reed);
+            Fight(0.3);
+            Assert.IsTrue(friend.Guest.Loose.ContainsKey(id));
+            AssertTheSameThings();
+        }
+
+        [Test]
+        public void WhoeverComesLaterSeesNothingThatIsCarriedOrForAnother([Values] bool isTheHosts)
+        {
+            Pc reed = Joined(1);
+            int lies = loose.Add(new Stack(ItemKind.Brick, 1), OnGround(165));
+            int theirs = loose.AddFor(reed.Player, new Stack(Screw, 1), OnGround(166));
+            int carried = loose.Add(new Stack(ItemKind.Brick, 2), OnGround(167));
+            loose.Carry(carried);
+            Fight(0.3);
+            Pc friend = isTheHosts ? JoinedHere(3, 163.5f, With()) : Joined(2, 163.5f);
+            CollectionAssert.AreEqual(new[] { lies }, friend.Guest.Loose.Keys);
+            CollectionAssert.AreEquivalent(new[] { lies, theirs }, reed.Guest.Loose.Keys);
         }
 
         // ---- Bringing

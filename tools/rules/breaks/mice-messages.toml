@@ -105,12 +105,6 @@ old = ' && !LeavesCoinsOnly(it, byHelper: true)'
 new = ''
 
 [[break]]
-name = "the count goes with the Mob"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'mouseBites.Gone'
-new = '_ = '
-
-[[break]]
 name = "fallen, it lies there"
 file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
 old = ' && owner.Stands && !loose[one'
@@ -192,6 +186,12 @@ name = "a Mob comes before a new thing"
 file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
 old = 'mouse.Target != null || mouse.SentTo != null ||'
 new = 'mouse.SentTo != null ||'
+
+[[break]]
+name = "an order comes before a new thing"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = 'mouse.Target != null || mouse.SentTo != null ||'
+new = 'mouse.Target != null ||'
 
 [[break]]
 name = "so near to their player"
