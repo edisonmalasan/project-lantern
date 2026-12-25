@@ -40,7 +40,7 @@ namespace Lantern.Tests.Rules
         private int SandGulpAt(float x = 163, bool facesRight = true, float feet = Ground) =>
             Mobs.Add(new MobState(MobKind.SandGulp, x, feet + 0.5f, facesRight).With(60_000));
 
-        private void Strike(Pc pc, int mob, ItemKind weapon = ItemKind.StrayHand) =>
+        private void HitWith(Pc pc, int mob, ItemKind weapon = ItemKind.StrayHand) =>
             Shoot(pc, mob, dirX: Mobs[mob].X < pc.Body.X ? -1 : 1, weapon: weapon);
 
         // It stands on loose ground, and every way is stone.
@@ -61,7 +61,7 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
             double from = now;
 
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
 
             CollectionAssert.AreEqual(new[] { ("apart", gulp, from) }, sand);
             Assert.AreEqual((MobAct.Flag, from, 171f, Ground + 0.5f, 60_000 - 10),
@@ -105,7 +105,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker(striker);
             int gulp = SandGulpAt(facesRight: facesRight);
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(end, Mobs[gulp].AimX);
             Ticks(52);
             Assert.AreEqual((MobAct.BuildsUp, end, facesRight), (Mobs[gulp].Act, Mobs[gulp].X, Mobs[gulp].FacesRight));
@@ -146,7 +146,7 @@ namespace Lantern.Tests.Rules
             int gulp = SandGulpAt();
             Fight(0.5);
             double from = now;
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual((end, Ground + up + 0.5f), (Mobs[gulp].AimX, Mobs[gulp].AimY), "it says so at once");
             Ticks(52);
             Assert.AreEqual((MobAct.BuildsUp, end, Ground + up + 0.5f), (Mobs[gulp].Act, Mobs[gulp].X, Mobs[gulp].Y));
@@ -160,7 +160,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker(314);
             int gulp = SandGulpAt(316);
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Ticks(52);
             Assert.AreEqual((MobAct.BuildsUp, 319f), (Mobs[gulp].Act, Mobs[gulp].X));
         }
@@ -180,7 +180,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker();
             int gulp = SandGulpAt();
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(runs ? MobAct.Flag : MobAct.Goes, Mobs[gulp].Act);
             Assert.AreEqual(60_000 - 10, Mobs[gulp].Health);
         }
@@ -193,7 +193,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker();
             int gulp = SandGulpAt();
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(MobAct.Flag, Mobs[gulp].Act);
         }
 
@@ -210,14 +210,14 @@ namespace Lantern.Tests.Rules
             int gulp = SandGulpAt();
             Mobs.Set(gulp, Mobs[gulp].Doing(act, now, 164, Ground));
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(runs ? MobAct.Flag : act, Mobs[gulp].Act);
             if (runs)
                 return;
             CollectionAssert.IsEmpty(sand);
             Mobs.Set(gulp, Mobs[gulp].Doing(MobAct.Goes, now));
             Fight(1);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(MobAct.Flag, Mobs[gulp].Act, "that one did not count");
         }
 
@@ -228,7 +228,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker();
             int gulp = SandGulpAt(feet: Ground + 0.3f);
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual((MobAct.Goes, 60_000 - 10), (Mobs[gulp].Act, Mobs[gulp].Health));
         }
 
@@ -242,10 +242,10 @@ namespace Lantern.Tests.Rules
             StickTo(wick, HitTarget.Mob(gulp));
             Assert.IsTrue(Mobs[gulp].IsStuck(now), "on stone");
             Floor(162, 190);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(MobAct.Goes, Mobs[gulp].Act);
             Fight(3.1);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(MobAct.Flag, Mobs[gulp].Act);
         }
 
@@ -267,15 +267,15 @@ namespace Lantern.Tests.Rules
             int gulp = SandGulpWithNoWay();
             Fight(0.5);
             double from = now;
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             CollectionAssert.AreEqual(new[] { ("apart", gulp, from), ("builds", gulp, from) }, sand);
             Assert.AreEqual((MobAct.BuildsUp, from, 163f), (Mobs[gulp].Act, Mobs[gulp].Since, Mobs[gulp].X));
             while (now < from + 2.94)
                 PlayATick();
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual((MobAct.Goes, 60_000 - 20, 3), (Mobs[gulp].Act, Mobs[gulp].Health, sand.Count));
             Fight(0.6);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual((MobAct.BuildsUp, now), (Mobs[gulp].Act, Mobs[gulp].Since), "3 s after it ran apart, not after the last blow");
         }
 
@@ -287,7 +287,7 @@ namespace Lantern.Tests.Rules
             int gulp = SandGulpAt();
             Mobs.Set(gulp, Mobs[gulp].With(10));
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.IsFalse(Mobs.Has(gulp));
             CollectionAssert.IsEmpty(sand);
         }
@@ -299,7 +299,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker();
             int gulp = Gulp(163);
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual(MobAct.Goes, Mobs[gulp].Act);
             CollectionAssert.IsEmpty(sand);
         }
@@ -312,12 +312,12 @@ namespace Lantern.Tests.Rules
             int gulp = SandGulpAt();
             Fight(0.5);
             Holds(reed, ThreadEnd.OnMob(gulp));
-            Strike(wick, gulp);
+            HitWith(wick, gulp);
             Assert.IsTrue(host.ThreadOf(reed.Player).IsNothing);
             Fight(0.1);
             HoldsNot(reed, ThreadEnd.OnMob(gulp), Refusal.NothingThere);
             Assert.AreEqual(MobAct.Flag, Mobs[gulp].Act);
-            Strike(wick, gulp);
+            HitWith(wick, gulp);
             Assert.AreEqual(60_000 - 10, Mobs[gulp].Health);
             Fight(0.3);
             double up = Mobs[gulp].Since;
@@ -335,13 +335,13 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker(), wick = Striker(160.8f, 2);
             int gulp = SandGulpWithNoWay();
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Ticks(20);
-            Strike(wick, gulp);
+            HitWith(wick, gulp);
             CollectionAssert.AreEqual(new[] { 10, 20 }, struck);
             Assert.AreEqual((60_000 - 30, 2), (Mobs[gulp].Health, sand.Count));
             Fight(0.8);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             CollectionAssert.AreEqual(new[] { 10, 20, 10 }, struck, "whole again");
         }
 
@@ -373,7 +373,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(Mobs[gulp].Lasting.Burns(now), "in the air");
             Mobs.Set(gulp, Mobs[gulp].Doing(MobAct.Goes, now));
             Fight(0.6);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Assert.AreEqual((MobAct.Flag, false), (Mobs[gulp].Act, Mobs[gulp].Lasting.Burns(now)));
             Fight(0.6);
             SetsAlight(reed, HitTarget.Mob(other));
@@ -396,7 +396,7 @@ namespace Lantern.Tests.Rules
             Mobs.Set(gulp, Mobs[gulp].Doing(MobAct.Goes, now));
             Fight(1.2);
             Assert.AreEqual((1, 0), (burnt.Count, sand.Count));
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Fight(0.6);
             Assert.AreEqual((MobAct.BuildsUp, true), (Mobs[gulp].Act, burnt.Count > 1));
             Assert.That(burnt.Select(one => one.Damage), Is.All.EqualTo(1));
@@ -409,7 +409,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Striker();
             int gulp = SandGulpAt();
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Ticks(14);
             // Its flag is in 164 and 165, and a little further.
             Floor(160, 175, Ground - 4, BlockKind.Stone);
@@ -428,7 +428,7 @@ namespace Lantern.Tests.Rules
             int gulp = SandGulpWithNoWay();
             Fight(0.5);
             double from = now;
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Ticks(10);
             for (int i = 0; i < 28; i++)
             {
@@ -480,7 +480,7 @@ namespace Lantern.Tests.Rules
             else
                 host.MobRunsApart += mob => host.MobTakenAway(mob);
             Fight(0.5);
-            Strike(reed, gulp);
+            HitWith(reed, gulp);
             Fight(1);
             CollectionAssert.AreEqual(when == "struck" ? new string[0] : new[] { "apart" }, SandDid);
         }
@@ -493,11 +493,11 @@ namespace Lantern.Tests.Rules
             int first = SandGulpAt(), other = SandGulpAt(), third = SandGulpAt();
             Fight(0.5);
             host.MobBuildsUp += mob => host.MobTakenAway(other);
-            Strike(reed, first);
-            Strike(wick, other);
+            HitWith(reed, first);
+            HitWith(wick, other);
             Ticks(20);
             Assert.AreEqual((MobAct.Flag, MobAct.Flag), (Mobs[first].Act, Mobs[other].Act));
-            Strike(reed, third);
+            HitWith(reed, third);
             host.MobTakenAway(third);
             Fight(3);
             Assert.AreEqual((MobAct.Goes, false, false), (Mobs[first].Act, Mobs.Has(other), Mobs.Has(third)));

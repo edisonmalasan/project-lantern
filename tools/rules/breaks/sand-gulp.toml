@@ -363,3 +363,9 @@ name = "a Guest cannot read that it builds"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = '(int)MobAct.BuildsUp)'
 new = '(int)MobAct.Flag)'
+
+[[break]]
+name = "no chest of the Dunes has its Bucket and Spade"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'new[] { ItemKind.BucketAndSpade }'
+new = 'new[] { ItemKind.OneMoreCoat }'
