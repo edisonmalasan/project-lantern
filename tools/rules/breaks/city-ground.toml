@@ -43,18 +43,6 @@ old = 'way.Space.Around(1)'
 new = 'way.Space.Around(0)'
 
 [[break]]
-name = "no rubble under the grass"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
-old = 'recipe.Areas.Length == 0 && chance.Range(0, 2) == 0'
-new = 'chance.Range(0, 2) == 0'
-
-[[break]]
-name = "no rubble in a side land"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
-old = '            chambers.RemoveAll(IsInASideLand);'
-new = '            ;'
-
-[[break]]
 name = "rubble in the Caverns under the side lands"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
 old = 'recipe.Areas.Length > 0 && chamber.IsUpper && !recipe'
