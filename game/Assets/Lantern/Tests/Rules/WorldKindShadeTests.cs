@@ -1,4 +1,3 @@
-using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -209,7 +208,8 @@ namespace Lantern.Tests.Rules
             ShadeSteps(turns, 300);
             Assert.AreEqual(32, Life(3).Health);
             Assert.IsTrue(Mobs.Has(bird));
-            Leave(pcs.Single(pc => pc.Player == 3));
+            host.Disconnect(3);
+            pcs.RemoveAll(pc => pc.Player == 3);
             ShadeSteps(turns, 5);
             JoinedHere(4, 160, new SavedCharacter(back.Id, "Reed", Bag.ToStartWith()));
             ShadeSteps(turns, 60);

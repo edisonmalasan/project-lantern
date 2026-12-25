@@ -42,6 +42,8 @@ namespace Lantern.Rules
             }
         }
 
+        private bool WaitingShade(int id) => !shades.TryGetValue(id, out ShadeVisit visit) || !visit.Landed && MobsThere[id].Act != MobAct.Flies;
+
         private Guest CallsShade(MobState bird)
         {
             Guest best = null;
@@ -50,7 +52,8 @@ namespace Lantern.Rules
             foreach (var pair in guests)
             {
                 Guest guest = pair.Value;
-                if (!guest.Stands || shadeAgain.TryGetValue(guest.Who.Id, out double until) && clock < until || !(guest.Seen is Body body) || !KindShade.Calls(world, bird, body, guest.Life))
+                if (!guest.Stands || shadeAgain.TryGetValue(guest.Who.Id, out double until) && clock + ShadeEpsilon < until
+                    || !(guest.Seen is Body body) || !KindShade.Calls(world, bird, body, guest.Life))
                     continue;
                 float square = (body.X - bird.X) * (body.X - bird.X) + (body.Y - bird.Y) * (body.Y - bird.Y);
                 if (square < distance || square == distance && pair.Key < number)
@@ -70,7 +73,7 @@ namespace Lantern.Rules
             if (visit.Coming == null && target == null)
                 return;
             visit.Coming ??= clock;
-            if (clock >= visit.Coming.Value + 8)
+            if (clock + ShadeEpsilon >= visit.Coming.Value + 8)
             {
                 MobTakenAway(id);
                 return;
@@ -87,7 +90,7 @@ namespace Lantern.Rules
             Spot at = MobWalking.PlaceOf(line, it.Room);
             if (!it.IsStuck(clock))
                 visit.Steps += elapsed * KindShade.Flight;
-            while (at != to && visit.Steps >= 1)
+            while (at != to && visit.Steps + ShadeEpsilon >= 1)
             {
                 visit.Steps--;
                 Spot next = FreeWay.Towards(at, p => KindShade.Fits(world, objects, p),
@@ -192,6 +195,8 @@ namespace Lantern.Rules
                 }
                 return;
             }
+            if (!nearest.HasValue)
+                FollowShade(id, it, visit, elapsed);
             visit.Under = nearest == null ? 0 : visit.Under + elapsed;
             if (nearest.HasValue && visit.Under + ShadeEpsilon >= 3 && turns.TryTake(id, nearest.Value))
             {
@@ -199,6 +204,37 @@ namespace Lantern.Rules
                 visit.Under = 0;
                 MobsThere.Set(id, it.Doing(MobAct.Warns, clock, it.X, it.Y - it.Line.Height / 2));
             }
+        }
+
+        private void FollowShade(int id, MobState it, ShadeVisit visit, double elapsed)
+        {
+            if (it.IsStuck(clock))
+                return;
+            visit.Steps += elapsed * it.Line.Speed;
+            if (visit.Steps + ShadeEpsilon < 1)
+                return;
+            Guest target = guests.Values.FirstOrDefault(g => g.Stands && g.Who.Id == visit.CalledBy);
+            if (!(target?.Seen is Body body))
+            {
+                visit.Steps = 0;
+                return;
+            }
+            while (visit.Steps + ShadeEpsilon >= 1)
+            {
+                visit.Steps--;
+                Spot from = MobWalking.PlaceOf(it.Line, it.Room);
+                Spot next = MobWalking.Way(world, it.Line, from, body).Next;
+                if (next == from || !KindShade.Fits(world, objects, next))
+                {
+                    visit.Steps = 0;
+                    break;
+                }
+                Body here = it.Line.BodyAt(next);
+                it = it.At(here.X, here.Y, here.X >= it.X);
+                if (KindShade.Covers(world, it, body))
+                    break;
+            }
+            MobsThere.Set(id, it);
         }
     }
 }

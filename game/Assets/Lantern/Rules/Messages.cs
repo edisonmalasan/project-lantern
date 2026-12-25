@@ -424,7 +424,7 @@ namespace Lantern.Rules
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
             var act = (MobAct)ReadUpTo(reader, (int)MobAct.Flies);
-            if ((int)act == 17)
+            if (!Enum.IsDefined(typeof(MobAct), act))
                 throw new InvalidDataException("Unknown Mob act.");
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
