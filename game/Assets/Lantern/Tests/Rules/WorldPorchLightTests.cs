@@ -91,6 +91,30 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhenTheirPlayerLeavesAtTheFirstThatArrivesTheOthersDoNothing()
+        {
+            Pc reed = Keeper(), friend = Joined(2, 158.5f);
+            int mob = Dummy(166), struck = 0;
+            host.MobStruck += (which, player, damage) =>
+            {
+                if (++struck == 1)
+                    Leave(reed);
+            };
+            HangsAndClicks(reed, 3);
+            for (double end = now + 1; host.Weapons.Rushes.Count == 0 && now < end;)
+                PlayATick();
+            Assert.AreEqual(1, host.Weapons.Rushes.Count);
+            // So long a step that all three are there within it.
+            now += 1;
+            host.Tick(now);
+            Fight(1);
+            Assert.AreEqual((1, 60_000 - 5), (struck, Mobs[mob].Health));
+            Assert.IsEmpty(host.Weapons.Rushes);
+            Assert.AreEqual(60_000 - 5, friend.Guest.Mobs[mob].Health);
+            AssertTheSameLamps(friend);
+        }
+
+        [Test]
         public void MothsAreToldTenTimesASecondAndNothingOnceTheyAreGone()
         {
             Pc reed = Keeper(), friend = Joined(2, 158.5f);

@@ -177,6 +177,8 @@ namespace Lantern.Rules
         public int Owner { get; }
         /// <summary>The newer a rush, the larger its number: that of its first moth.</summary>
         public int Number => firstId;
+        /// <summary>How many Spots it has looked at to find its way: what it costs the Host.</summary>
+        public int Looked { get; private set; }
         /// <summary>Its one Light has been given.</summary>
         internal bool HasGivenLight { get; set; }
 
@@ -245,7 +247,7 @@ namespace Lantern.Rules
         }
 
         // True if it arrives on this part of its way.
-        private static bool Fly(World world, Moth moth, Body goal, float way)
+        private bool Fly(World world, Moth moth, Body goal, float way)
         {
             while (!goal.Touches(moth.X, moth.Y, Radius))
             {
@@ -257,7 +259,11 @@ namespace Lantern.Rules
                     if (!(moth.Next is Spot next && HasRoom(world, next)))
                     {
                         moth.Next = next = FreeWay.Towards(new Spot((int)Math.Floor(moth.X), (int)Math.Floor(moth.Y)),
-                            spot => HasRoom(world, spot),
+                            spot =>
+                            {
+                                Looked++;
+                                return HasRoom(world, spot);
+                            },
                             spot => (spot.X + 0.5f - goal.X) * (spot.X + 0.5f - goal.X) + (spot.Y + 0.5f - goal.Y) * (spot.Y + 0.5f - goal.Y), 0);
                     }
                     toX = next.X + 0.5f;

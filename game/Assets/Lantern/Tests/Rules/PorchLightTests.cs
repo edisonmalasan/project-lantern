@@ -303,6 +303,51 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheWayToOneShutInCostsTheHostLittle()
+        {
+            foreach ((int x, int y) in new[] { (14, 4), (15, 4), (16, 4), (14, 5), (16, 5), (14, 6), (15, 6), (16, 6) })
+                world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            enemies.Add((Near, Small(15.5f)));
+            MothRush rush = Rush(8, MothTarget.Enemy(Near));
+            Fly(rush, step: 1.0 / 60);
+            CollectionAssert.IsEmpty(arrived);
+            // One look at all the open air is 1,400 Spots: here about four of them a second, for all moths together.
+            Assert.That(rush.Looked, Is.InRange(1, 40_000));
+        }
+
+        [Test]
+        public void TheWayRoundAWallIsLookedForOnceForAllOfThem()
+        {
+            for (int y = 0; y < 9; y++)
+                world[new Spot(13, y)] = new Block(BlockKind.Stone);
+            enemies.Add((Far, Small(16.5f, 1.5f)));
+            MothRush one = Rush(1, MothTarget.Enemy(Far), Lamp(y: 1.5f)), eight = Rush(8, MothTarget.Enemy(Far), Lamp(y: 1.5f));
+            Fly(one, step: 1.0 / 60);
+            now = 100;
+            Fly(eight, step: 1.0 / 60);
+            Assert.AreEqual(9, arrived.Count);
+            Assert.Less(eight.Looked, 4 * one.Looked);
+        }
+
+        [Test]
+        public void AHoleThatIsDugLetsThemIn()
+        {
+            foreach ((int x, int y) in new[] { (14, 4), (15, 4), (16, 4), (14, 5), (16, 5), (14, 6), (15, 6), (16, 6) })
+                world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            enemies.Add((Near, Small(15.5f)));
+            MothRush rush = Rush(1, MothTarget.Enemy(Near));
+            // The side away from the lamp.
+            for (; !rush.IsOver && now < 104; now += 0.05)
+            {
+                if (now > 102)
+                    world[new Spot(16, 5)] = default;
+                rush.Step(world, () => enemies, player => null, (target, x, y) => arrived.Add((target, now)), now);
+            }
+            Assert.AreEqual(1, arrived.Count);
+            Assert.That(arrived[0].At, Is.InRange(102.1, 102.8));
+        }
+
+        [Test]
         public void TheyPassThroughPlatforms()
         {
             for (int x = 0; x < 60; x++)
