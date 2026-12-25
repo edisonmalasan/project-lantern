@@ -2,7 +2,7 @@
 
 You go into a lit house in the evening, and the door shuts. Hit its stove, or move in. When it sits down, it is yours.
 
-Written 2026-12-25 by the Game Director (AI) for [step 2](step-2.md), row 2L. Revised 2026-12-26 after the Lead's reading. **Rules only, tests first.** Nothing here has been played. **GD** marks decisions made here for the first test.
+Written 2026-12-25 by the Game Director (AI) for [step 2](step-2.md), row 2L. Revised 2026-12-26 after the Lead's reading; the revision was checked against `merge/four-hump` by a reviewer: buildable. **Rules only, tests first.** Nothing here has been played. **GD** marks decisions made here for the first test.
 
 **Sources.** Use [the crooked house](crooked-house.md) for the room, clocks and house after the win, [the numbers](bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers) for attacks, [Fetch and the chair](boss-fights-meadow.md#nobody-home-what-was-missing) for the second half, [the idea](bosses-and-their-weapons.md#nobody-home--stage-1--the-early-surprise--700-health) for the two ways to win and [the pair of hooks](boss-rooms.md#nobody-home) for the ceiling.
 
@@ -130,7 +130,7 @@ The rules are [those five](crooked-house.md#when-the-door-shuts). Exactly:
 
 **What a Gust tips.** Check when the moving front reaches the middle c of a thing. At the start of a slide let L be the set's actual left edge. The front starts at L + 4 going right or L going left. Time to contact is (c − L − 4) / 10 s going right or (L − c) / 10 going left. At the first departure from either end check things already under the set at time 0. A lamp in column 8 (c = 8.5) tips at 0.45 s from the left end.
 
-**GD · Resuming a slide.** Keep the direction and the actual left edge L at the interruption. The next Gust warns only the remaining sweep for 0.8 s, then moves at 10 until L is 16 or 0. Check only centres strictly ahead of the stopped front. A guard behind it must never have to guard twice. Resolve contact at the stop instant before freezing. Interrupting the warning leaves the whole remaining trip. Reverse only after arriving at the end.
+**GD · Resuming a slide.** Keep the direction and the actual left edge L at the interruption. The next Gust warns only the remaining sweep for 0.8 s, then moves at 10 until L is 16 or 0. Check only centres strictly ahead of the stopped front. A guard behind it must never have to guard twice. Resolve contact at the stop instant before freezing. Interrupting during the warning or at the very instant the slide starts (t ≤ 0) counts as interrupting the warning: resolve no contact and leave the whole remaining trip, so that what stands under the set at time 0 is never checked twice (Producer, 2026-12-26). Reverse only after arriving at the end.
 
 - In that moment somebody must have their feet within 2 Blocks of the middle of its lower edge, straight, height included. A Ghost counts, with the lower edge of its body.
 - Nobody there: it lies until the Gust ends, and if it was its turn, its 10 s begin again then. It keeps its turn. What has counted stays counted.
