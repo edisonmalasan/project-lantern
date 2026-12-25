@@ -23,7 +23,7 @@ old = " || Board(world[Below(at)])"
 new = ""
 
 [[break]]
-name = "one clear cell is tall enough"
+name = "one clear Spot is tall enough"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
 old = " && !world[new Spot(at.X, at.Y + 1)].IsSolid"
 new = ""
@@ -135,6 +135,24 @@ name = "new walls at the lip prevent retreat"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
 old = " && (at.Y != exitRow || !Lip(world, at))"
 new = ""
+
+[[break]]
+name = "a saved lip takes a tunnel before a clear bank"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (at == feet && MustExit(world, at, exitRow))"
+new = "if (false)"
+
+[[break]]
+name = "a drop ends at another wall grip"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "wasDropping || "
+new = ""
+
+[[break]]
+name = "a drop carries on past a Platform"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Clear(world, at) && !Stands(world, at) && (wasDropping"
+new = "Clear(world, at) && (wasDropping"
 
 [[break]]
 name = "a drop passes the first landing"
