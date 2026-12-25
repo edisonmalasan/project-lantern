@@ -111,7 +111,7 @@ new = 'if (pegs.Length > 1)'
 [[break]]
 name = "the cellar as drawn"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
-old = 'if (world[spot].Kind != wanted)'
+old = 'if (world[spot].Kind != wanted || world[spot].IsSolid != (wanted != BlockKind.None))'
 new = 'if (wanted == BlockKind.Frame)'
 
 [[break]]

@@ -82,7 +82,8 @@ namespace Lantern.Rules
             {
                 BlockKind wanted = cellar.Around(-1).Contains(spot) ? BlockKind.None
                     : spot.X == door && (spot.Y == peg.Y || spot.Y == peg.Y + 1) ? BlockKind.Timber : BlockKind.Stone;
-                if (world[spot].Kind != wanted)
+                // The door is of whole Blocks: nobody comes through a Platform by jumping.
+                if (world[spot].Kind != wanted || world[spot].IsSolid != (wanted != BlockKind.None))
                     return $"Peg's cellar is not as drawn at {spot}";
             }
             if (!walking.ReachesAndReturns(new Spot(isLeft ? door - 1 : door + 1, peg.Y)))

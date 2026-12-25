@@ -11,6 +11,8 @@ namespace Lantern.Rules
         private int[] drawnFrom;
         // Columns in which nothing is strewn: under a roof, and the grounds of the bosses.
         private bool[] isKeptBare;
+        // Columns with something drawn above their ground that is no picture and no hook.
+        private bool[] isCovered;
 
         private bool IsDrawn(Spot spot) => drawnFrom != null && drawnFrom[spot.X] > 0 && spot.Y >= drawnFrom[spot.X];
 
@@ -30,14 +32,15 @@ namespace Lantern.Rules
         {
             drawnFrom = new int[recipe.Width];
             isKeptBare = new bool[recipe.Width];
+            isCovered = new bool[recipe.Width];
             foreach ((_, SidePart part, SideDrawing drawing, int x, int i) in DrawnColumns(sides))
             {
                 plan.Surface[x] = recipe.FlatRow + drawing.SurfaceAt(i);
                 drawnFrom[x] = recipe.FlatRow + drawing.Low;
-                isKeptBare[x] = part.Kind == SideKind.WhiteStair || part.Kind == SideKind.FrozenFall || part.Kind == SideKind.NeverbackRun
-                    || part.Kind == SideKind.SandglassGround;
                 for (int rise = drawing.SurfaceAt(i) + 1; rise <= drawing.High; rise++)
-                    isKeptBare[x] |= ".!o".IndexOf(drawing.At(i, rise)) < 0;
+                    isCovered[x] |= ".!o".IndexOf(drawing.At(i, rise)) < 0;
+                isKeptBare[x] = isCovered[x] || part.Kind == SideKind.WhiteStair || part.Kind == SideKind.FrozenFall
+                    || part.Kind == SideKind.NeverbackRun || part.Kind == SideKind.SandglassGround;
             }
         }
 

@@ -132,6 +132,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void SevenStretchesForMobsFailC20()
+        {
+            plan.MobStretches.RemoveRange(7, plan.MobStretches.Count - 7);
+            AssertFails("C20", "7 stretches");
+        }
+
+        [Test]
         public void NoPegOrOneBehindAnOpenDoorOrOutOfReachFailsC64()
         {
             Spot peg = Only(FindKind.Peg);
@@ -143,6 +150,9 @@ namespace Lantern.Tests.Rules
             AssertFails("C64", "as drawn");
             for (int up = 0; up <= 1; up++)
                 Put(new Spot(door, peg.Y + up), BlockKind.Timber);
+            world[new Spot(door, peg.Y + 1)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            AssertFails("C64", "as drawn");
+            Put(new Spot(door, peg.Y + 1), BlockKind.Timber);
             Put(new Spot(cellar.X + 5, cellar.Top), BlockKind.None);
             AssertFails("C64", "as drawn");
             Put(new Spot(cellar.X + 5, cellar.Top), BlockKind.Stone);

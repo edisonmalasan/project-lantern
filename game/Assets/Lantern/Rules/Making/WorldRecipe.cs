@@ -26,6 +26,7 @@ namespace Lantern.Rules
             BelfryFromStart = new Amount(90, 90),
             SlotColumns = 16, FirstSlot = 16,
             SlotRows = new[] { new Amount(48, 68), new Amount(84, 104), new Amount(120, 140), new Amount(156, 174) },
+            MobStretches = 8,
             Cellars = 3, CitySlots = new Amount(4, 11), PegSlots = new[] { 4, 5, 10, 11 }, PegRow = 143,
             Crossings = new Amount(6, 10), RoadRow = 120,
             // The sides are filled with stone first. Which land each of them is, the seed says later: WorldMaker.SideLands.

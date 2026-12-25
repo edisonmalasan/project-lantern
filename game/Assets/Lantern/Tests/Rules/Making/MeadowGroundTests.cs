@@ -150,8 +150,10 @@ namespace Lantern.Tests.Rules
                     : part.Kind == MeadowKind.MillHill ? Enumerable.Range(8, 14)
                     : part.Kind == MeadowKind.Pond ? Enumerable.Range(1, 24).Append(57)
                     : Enumerable.Empty<int>()).Select(i => ColumnOf(part, i)));
-            Assert.GreaterOrEqual(plan.MobStretches.Count, 4, of);
-            foreach (Area stretch in plan.MobStretches)
+            // Those of the side lands are SidePiecesTests'.
+            List<Area> stretches = plan.MobStretches.FindAll(stretch => stretch.Right >= From && stretch.X <= To);
+            Assert.GreaterOrEqual(stretches.Count, 4, of);
+            foreach (Area stretch in stretches)
             {
                 Assert.That(stretch.Width, Is.InRange(12, 20), $"{of}: {stretch}");
                 Assert.IsTrue(stretch.X >= From && stretch.Right <= To, $"{of}: {stretch}");

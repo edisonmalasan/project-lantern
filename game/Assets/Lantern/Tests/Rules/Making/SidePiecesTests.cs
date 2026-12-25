@@ -171,6 +171,32 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void MobsHaveRoomInBothLandsOnLevelGroundUnderOpenSkyAndNotOverAWayDown()
+        {
+            foreach (var land in Pieces.GroupBy(piece => (piece.Made, piece.Land)))
+            {
+                WorldPlan plan = land.Key.Made.Plan;
+                string of = $"seed {plan.Seed}, {land.Key.Land}";
+                Dictionary<int, char[]> above = land.SelectMany(piece => Enumerable.Range(0, piece.Part.Width).Select(i => (piece.SpotOf(i, 0).X,
+                        Over: Enumerable.Range(piece.Drawn.Surface[i] + 1, piece.Drawn.High - piece.Drawn.Surface[i]).Select(rise => piece.Drawn.At(i, rise)).ToArray())))
+                    .ToDictionary(column => column.X, column => column.Over);
+                Area[] stretches = plan.MobStretches.Where(stretch => above.ContainsKey(stretch.X)).ToArray();
+                // Neverback's run has room for five, the field beside the fall for three.
+                Assert.GreaterOrEqual(stretches.Length, land.Key.Land == SideLand.SingingDunes ? 5 : 3, of);
+                foreach (Area stretch in stretches)
+                {
+                    Assert.That(stretch.Width, Is.InRange(12, 20), $"{of}: {stretch}");
+                    for (int x = stretch.X; x <= stretch.Right; x++)
+                    {
+                        Assert.AreEqual(stretch.Y, plan.Surface[x], $"{of}: {stretch}, column {x}");
+                        Assert.IsTrue(above.ContainsKey(x) && above[x].All(letter => ".!o".Contains(letter)), $"{of}: {stretch}, column {x}");
+                        Assert.IsFalse(plan.Entrances.Any(entrance => entrance.HasColumn(x)), $"{of}: {stretch}, column {x}");
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void WhatIsDrawnInItIsThereAndNothingElseButHeaps()
         {
             var withMoreHeaps = new HashSet<SideKind>();

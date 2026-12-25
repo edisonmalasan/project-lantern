@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -94,13 +95,22 @@ namespace Lantern.Rules
             }
         }
 
-        // The flat runs of the Meadow, away from the start and from everything built: room for Mobs. A long one
-        // holds several stretches.
+        // The flat runs of the Meadow, away from the start and from everything built, and those of the side lands under open
+        // sky: room for Mobs. A boss's ground is one like any other until the boss comes.
         private void FindMobStretches()
         {
-            Amount columns = Meadow.Columns;
-            bool Fits(int x) => Math.Abs(x - recipe.StartColumn) >= recipe.MobStretchFromStart
-                && !built.Exists(area => area.HasColumn(x));
+            FindMobStretches(Meadow.Columns, x => Math.Abs(x - recipe.StartColumn) >= recipe.MobStretchFromStart
+                && !built.Exists(area => area.HasColumn(x)));
+            foreach (SideLayout side in sides)
+                FindMobStretches(new Amount(side.Parts[0].X, side.Parts[side.Parts.Count - 1].Right), x => !isCovered[x]
+                    && !side.Shafts.Any(shaft => x >= shaft && x < shaft + recipe.ShaftWidth));
+            if (plan.MobStretches.Count < recipe.MobStretches)
+                throw new NoRoom("a flat stretch for Mobs");
+        }
+
+        // A long run holds several stretches.
+        private void FindMobStretches(Amount columns, Func<int, bool> Fits)
+        {
             for (int x = columns.Least; x <= columns.Most; x++)
             {
                 if (!Fits(x))
@@ -116,8 +126,6 @@ namespace Lantern.Rules
                 }
                 x = right;
             }
-            if (plan.MobStretches.Count < recipe.MobStretches)
-                throw new NoRoom("a flat stretch for Mobs");
         }
     }
 }

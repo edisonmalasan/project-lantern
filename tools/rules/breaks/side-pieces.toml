@@ -1,0 +1,291 @@
+# The drawn pieces of the Whitewood and the Singing Dunes: slices 2 and 3 of docs/sandbox/ticket-lands-places.md, #73.
+
+[[break]]
+name = 'the pieces are set'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs'
+old = '''
+            StampSidePieces();
+'''
+new = ''
+
+[[break]]
+name = 'the ground follows the drawings'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs'
+old = '''
+            LaySideSurface();
+'''
+new = '''
+            LaySideSurface();
+            for (int x = 14; x < 200; x++)
+                plan.Surface[x] = recipe.FlatRow;
+'''
+
+[[break]]
+name = 'a mirrored piece is mirrored'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'part.Flipped ? part.Right - i : part.X + i'
+new = 'part.X + i'
+
+[[break]]
+name = 'a boat is no ground'
+file = 'game/Assets/Lantern/Rules/Making/SideDrawing.cs'
+old = 'Natural = "nzIjaAu#"'
+new = 'Natural = "nzIjaAu#w"'
+
+[[break]]
+name = 'rock is ground'
+file = 'game/Assets/Lantern/Rules/Making/SideDrawing.cs'
+old = 'Natural = "nzIjaAu#"'
+new = 'Natural = "nzIjaAu"'
+
+[[break]]
+name = 'the stair and the tower change places'
+file = 'game/Assets/Lantern/Rules/Making/SideDrawing.cs'
+old = 'SideKind.WhiteStair => SideDrawings.Stair'
+new = 'SideKind.WhiteStair => SideDrawings.Lake'
+
+[[break]]
+name = 'the ruin has its own drawing'
+file = 'game/Assets/Lantern/Rules/Making/SideDrawing.cs'
+old = 'SideForm.Ruin => SideDrawings.Ruin'
+new = 'SideForm.Ruin => SideDrawings.Hare'
+
+[[break]]
+name = 'a Block of the sheet is another in the code'
+file = 'game/Assets/Lantern/Rules/Making/SideDrawings.cs'
+old = '"nnnnnnnnnjjjjjnn'
+new = '"nnnnnnnnnnjjjjnn'
+
+[[break]]
+name = 'nothing is strewn on the stair'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = '''
+part.Kind == SideKind.WhiteStair || part.Kind == SideKind.FrozenFall
+                    || part.Kind == SideKind.NeverbackRun'''
+new = 'part.Kind == SideKind.FrozenFall || part.Kind == SideKind.NeverbackRun'
+
+[[break]]
+name = 'nothing is strewn on the Ringing field'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = '''
+part.Kind == SideKind.WhiteStair || part.Kind == SideKind.FrozenFall
+                    || part.Kind == SideKind.NeverbackRun'''
+new = 'part.Kind == SideKind.WhiteStair || part.Kind == SideKind.NeverbackRun'
+
+[[break]]
+name = "nothing is strewn on Neverback's run"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = '''
+part.Kind == SideKind.WhiteStair || part.Kind == SideKind.FrozenFall
+                    || part.Kind == SideKind.NeverbackRun'''
+new = 'part.Kind == SideKind.WhiteStair || part.Kind == SideKind.FrozenFall'
+
+[[break]]
+name = "nothing is strewn on Old Sandglass's ground"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = ' || part.Kind == SideKind.SandglassGround;'
+new = ';'
+
+[[break]]
+name = 'no heap under a roof'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'isKeptBare[x] = isCovered[x] || part.Kind'
+new = 'isKeptBare[x] = part.Kind'
+
+[[break]]
+name = 'no room for Mobs under a roof'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = '                    isCovered[x] |= ".!o".IndexOf(drawing.At(i, rise)) < 0;'
+new = '                    ;'
+
+[[break]]
+name = 'no room for Mobs over a way down'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs'
+old = '''
+x => !isCovered[x]
+                    && !side.Shafts.Any(shaft => x >= shaft && x < shaft + recipe.ShaftWidth)'''
+new = 'x => !isCovered[x]'
+
+[[break]]
+name = 'room for Mobs in the side lands'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs'
+old = 'foreach (SideLayout side in sides)'
+new = 'foreach (SideLayout side in new SideLayout[0])'
+
+[[break]]
+name = 'as many stretches as the sheet asks'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = '''
+            MobStretches = 8,
+'''
+new = ''
+
+[[break]]
+name = "Peg's door is of whole Blocks"
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs'
+old = ' || world[spot].IsSolid != (wanted != BlockKind.None))'
+new = ')'
+
+[[break]]
+name = 'a way down goes through a piece'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'if (isWayDown && rise <= 0)'
+new = 'if (isWayDown && rise < 0)'
+
+[[break]]
+name = 'no sand at the wall of a way down'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'if (BlockType.Of(kind).Falls && waysides.Contains(spot))'
+new = 'if (false)'
+
+[[break]]
+name = "the Whitewood's own wall"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'land == SideLand.Whitewood ? WallKind.FrozenSoil : WallKind.Sandstone'
+new = 'WallKind.Sandstone'
+
+[[break]]
+name = 'a wall behind the top Block too'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'rise <= drawing.SurfaceAt(i) ? own'
+new = 'rise < drawing.SurfaceAt(i) ? own'
+
+[[break]]
+name = 'a house has a back wall'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = ': !IsIndoors(part, drawing, i, rise) ? WallKind.None'
+new = ': rise > 0 ? WallKind.None'
+
+[[break]]
+name = "the tower's back wall is its land's"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = ': part.Kind == SideKind.LeaningTower ? own : WallKind.Stone)'
+new = ': WallKind.Stone)'
+
+[[break]]
+name = 'a doorway has a back wall too'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = '''
+for (; rise <= drawing.High; rise++)
+            {
+                int first'''
+new = '''
+for (int only = 0; only < 1; only++)
+            {
+                int first'''
+
+[[break]]
+name = 'only as wide as what is built'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'return i >= first && i <= last;'
+new = 'return i >= first;'
+
+[[break]]
+name = 'not beside what is built'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'return i >= first && i <= last;'
+new = 'return i <= last;'
+
+[[break]]
+name = 'the boat has no back wall'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = 'if (part.Kind != SideKind.WhiteStair && part.Kind'
+new = 'if (part.Kind != SideKind.FrozenLake && part.Kind != SideKind.WhiteStair && part.Kind'
+
+[[break]]
+name = 'the ruin has one'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = ' && part.Form != SideForm.Ruin)'
+new = ')'
+
+[[break]]
+name = 'a Platform is one'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = "letter == '-' ? BlockShape.Platform : BlockShape.Full"
+new = 'BlockShape.Full'
+
+[[break]]
+name = 'packed sand holds its shape'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = "'A' => BlockKind.PackedSand"
+new = "'A' => BlockKind.Sand"
+
+[[break]]
+name = 'the niche is of clear ice'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = "'j' => BlockKind.ClearIce"
+new = "'j' => BlockKind.Ice"
+
+[[break]]
+name = "the hut's chest is there"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = "'c' => FindKind.Chest"
+new = "'c' => FindKind.Pot"
+
+[[break]]
+name = 'hooks are there'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs'
+old = '''
+'o' => FindKind.Hook,
+'''
+new = ''
+
+[[break]]
+name = 'no snow from above under a drawing'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs'
+old = 'drawnFrom[x] == 0 && y >'
+new = 'y >'
+
+[[break]]
+name = 'no ore where a piece comes'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs'
+old = ' && !IsDrawn(spot);'
+new = ';'
+
+[[break]]
+name = 'nothing is strewn where it is kept bare'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs'
+old = ' && !isKeptBare[x]);'
+new = ');'
+
+[[break]]
+name = 'drawn heaps count too'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs'
+old = '- plan.Finds.FindAll(find => find.Kind == FindKind.ScrapHeap).Count, open)'
+new = '- recipe.HeapsNear, open)'
+
+[[break]]
+name = 'C01 knows the frame under the run'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = ' && !drawnFrame.Contains(spot))'
+new = ')'
+
+[[break]]
+name = 'C01 knows only that frame'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = "if (drawing.At(i, rise) == 'E')"
+new = 'if (rise < 0)'
+
+[[break]]
+name = 'C05 lets a pot lie under clear ice'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = ' && !IsUnderClearIce(find))'
+new = ')'
+
+[[break]]
+name = 'C05: under clear ice, not any Block'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = 'return world[over].Kind == BlockKind.ClearIce && walking'
+new = 'return walking'
+
+[[break]]
+name = 'C05: one must get to the ice'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = 'BlockKind.ClearIce && walking.ReachesAndReturns(new Spot(over.X, over.Y + 1));'
+new = 'BlockKind.ClearIce;'
+
+[[break]]
+name = 'C10 holds a piece to its drawing'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = '? plan.Surface[x] != drawn'
+new = '? drawn < 0'
