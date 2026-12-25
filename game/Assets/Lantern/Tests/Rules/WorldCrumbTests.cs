@@ -309,6 +309,50 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ARefusalForAnotherReasonNeverAsksForLight([Values] bool ghost)
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc reed = Joined(1);
+            host.GiveLight(1, -3);
+            if (ghost)
+            {
+                JoinedHere(2, 161, With());
+                host.Hurt(1, 100, HurtFrom.NoArmourHelps);
+                Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            }
+            else
+            {
+                Holds(reed, OnCeiling);
+                host.CutThread(1);
+            }
+            Play(0.3);
+            Assert.AreEqual(0, reed.Guest.LightLeft);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
+            Play(0.4);
+            Assert.AreEqual(ghost ? Refusal.TooFast : Refusal.NotYet, LastAnswer(reed));
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Assert.AreEqual(0, tips);
+        }
+
+        [Test]
+        public void LosingTheLastLightDuringAWakeEndsTheThreadWithOneHint()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            host.GiveLight(1, -3);
+            Play(1);
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Assert.AreEqual(ResidentAct.Stopped, host.Crumb.Value.Act);
+            Assert.AreEqual(1, tips);
+        }
+
+        [Test]
         public void AQuickReleaseStillExplainsTheMissingLightOnceAndLeavesANewerHoldAlone([Values] bool again)
         {
             StoppedBaker();
