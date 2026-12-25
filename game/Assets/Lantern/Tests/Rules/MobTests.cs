@@ -14,9 +14,9 @@ namespace Lantern.Tests.Rules
     public sealed class MobTests
     {
         private static readonly MobKind[] First = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
-        // The six of docs/sandbox/mobs.md. Those of the Meadow have a sheet of their own: GulpTests.
+        // The first seven of docs/sandbox/mobs.md. Those of the Meadow have a sheet of their own: GulpTests.
         private static readonly MobKind[] Kinds = First
-            .Concat(new[] { MobKind.SiltDiver, MobKind.MothLamp, MobKind.ButtonThief }).ToArray();
+            .Concat(new[] { MobKind.SiltDiver, MobKind.MothLamp, MobKind.ButtonThief, (MobKind)7 }).ToArray();
 
         [Test]
         public void TheNumbersOfTheMobsNeverChange()
@@ -24,13 +24,13 @@ namespace Lantern.Tests.Rules
             MobKind[] all = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None).ToArray();
             CollectionAssert.AreEqual(new[]
             {
-                "Trundler=1", "WickSnipper=2", "Downpipe=3", "SiltDiver=4", "MothLamp=5", "ButtonThief=6", "Gulp=27", "LuckyGulp=28", "HillRam=29", "Crowcoat=30", "ChimneyMole=31", "DandelionOwlet=32",
+                "Trundler=1", "WickSnipper=2", "Downpipe=3", "SiltDiver=4", "MothLamp=5", "ButtonThief=6", "LostPostman=7", "Gulp=27", "LuckyGulp=28", "HillRam=29", "Crowcoat=30", "ChimneyMole=31", "DandelionOwlet=32",
                 "FrostGulp=33", "SevenCoats=34", "StillComing=35", "NineBreaths=36", "UmbrellaBat=37", "SummerBeetle=38", "SandGulp=39", "KindShade=40", "NobodysTracks=41", "PantomimeCamel=42", "LooseEnd=43"
             }, all.Select(kind => $"{kind}={(int)kind}"));
             foreach (MobKind kind in all)
                 Assert.AreEqual(kind, Mob.Of(kind).Kind);
             Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of(MobKind.None));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of((MobKind)7));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of((MobKind)8));
             Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of((MobKind)26));
         }
 
@@ -174,7 +174,7 @@ namespace Lantern.Tests.Rules
         public void TheyGetAboutInFourWays()
         {
             CollectionAssert.AreEqual(
-                new[] { MobMoves.Walks, MobMoves.Walks, MobMoves.Pipes, MobMoves.Digs, MobMoves.Floats, MobMoves.Walks },
+                new[] { MobMoves.Walks, MobMoves.Walks, MobMoves.Pipes, MobMoves.Digs, MobMoves.Floats, MobMoves.Walks, MobMoves.Walks },
                 Kinds.Select(kind => Mob.Of(kind).Moves));
             Assert.IsTrue(Kinds.All(kind => Mob.Of(kind).Walks == (Mob.Of(kind).Moves == MobMoves.Walks)));
         }
