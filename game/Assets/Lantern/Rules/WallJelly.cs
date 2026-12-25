@@ -91,7 +91,8 @@ namespace Lantern.Rules
         {
             Jelly jelly = all[mob];
             if (jelly.Hanging != null || !IsFresh(jelly, now) || now < jelly.HungAt + Again || !stops.MayStop(mob, now)
-                || it.Act == MobAct.BuildsUp || !CanBeMoved(world, it) || !IsAtAWall(world, objects, it))
+                || it.Act == MobAct.BuildsUp || it.Act == MobAct.Spins || it.Act == MobAct.WoundPot
+                || !CanBeMoved(world, it) || !IsAtAWall(world, objects, it))
                 return false;
             jelly.HungAt = now;
             jelly.Hanging = it.Doing(MobAct.OnWall, now);

@@ -159,6 +159,7 @@ namespace Lantern.Rules
         {
             MobsThere.Remove(mob);
             mobPulledAt.Remove(mob);
+            spunAt.Remove(mob);
             oaks.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
             ForgetTarget(mob);

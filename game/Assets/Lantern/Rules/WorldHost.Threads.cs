@@ -104,6 +104,8 @@ namespace Lantern.Rules
                         : MayReachHook(asked, it.ThreadX, it.ThreadY);
                 case ThreadTo.Lamp:
                     return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere;
+                case ThreadTo.LooseEnd:
+                    return Refusal.HoldsNoThread;
                 case ThreadTo.Mob:
                     return MayReachMob(asked, end.Id);
                 case ThreadTo.BossPart:
@@ -182,7 +184,9 @@ namespace Lantern.Rules
             Guest friend = end.To == ThreadTo.Player && refusal == Refusal.None ? guests[end.Id] : null;
             // It also is their letting go, whatever is said to the pull.
             EndThread(asked.Player, asked.Guest);
-            if (refusal == Refusal.None)
+            if (refusal == Refusal.None && end.To == ThreadTo.LooseEnd)
+                Spin(end.Id, asked.Player);
+            else if (refusal == Refusal.None)
             {
                 if (friend != null)
                 {
@@ -220,9 +224,12 @@ namespace Lantern.Rules
                 return Refusal.TooFar;
             if (end.To == ThreadTo.Player)
                 return MayReachFriend(asked, end.Id);
+            if (end.To == ThreadTo.LooseEnd)
+                return MaySpin(asked, end.Id);
             Refusal refusal = MayReachMob(asked, end.Id);
             // In its attack a pull does nothing to it, and does not count.
             return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes
+                || MobsThere[end.Id].Act == MobAct.Spins
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }
 

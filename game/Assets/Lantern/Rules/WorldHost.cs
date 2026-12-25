@@ -382,6 +382,7 @@ namespace Lantern.Rules
             TendWhatStands();
             TendJelly();
             TendSand();
+            TendSpins();
             StepHelpers(passed);
             StepUncles();
             StepBells(passed);

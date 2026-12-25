@@ -95,5 +95,19 @@ namespace Lantern.Tests.Rules
             world[new Spot(10, 6)] = new Block(BlockKind.Stone);
             Assert.AreEqual(1, Unwind(world, objects, 10, 9).Warned);
         }
+
+        [TestCase(true, 6.5f)]
+        [TestCase(false, 10.5f)]
+        public void TheTipIsBehindItsBack(bool right, float expected)
+        {
+            var world = new World(20, 12);
+            var it = new MobState(MobKind.LooseEnd, 8.5f, 5.95f, right);
+            Body tip = LooseEnd.Tip(world, it).Value;
+            Assert.AreEqual(expected, tip.X);
+            Assert.AreEqual(5.5f, tip.Y, 0.001);
+            Assert.IsNull(LooseEnd.Tip(world, it.Doing(MobAct.WoundPot, 1)));
+            world[new Spot(right ? 7 : 9, 5)] = new Block(BlockKind.Stone);
+            Assert.IsNull(LooseEnd.Tip(world, it));
+        }
     }
 }
