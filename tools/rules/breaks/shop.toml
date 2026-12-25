@@ -270,8 +270,16 @@ new = '? last.Count'
 [[break]]
 name = "everybody shares one count"
 file = "game/Assets/Lantern/Rules/Shop.cs"
-old = 'bought.TryGetValue((character, kind), out'
-new = 'bought.TryGetValue((Guid.Empty, kind), out'
+old = """
+            bought.TryGetValue((character, kind), out (long Day, int Count) last) && last.Day == day ? last.Count : 0;
+
+        internal void Buys(Guid character, ItemKind kind, long day) =>
+            bought[(character, kind)]"""
+new = """
+            bought.TryGetValue((Guid.Empty, kind), out (long Day, int Count) last) && last.Day == day ? last.Count : 0;
+
+        internal void Buys(Guid character, ItemKind kind, long day) =>
+            bought[(Guid.Empty, kind)]"""
 
 [[break]]
 name = "any seconds are read"

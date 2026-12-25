@@ -536,7 +536,7 @@ namespace Lantern.Tests.Rules
         {
             SavedCharacter character = Customer(0, new Stack(ItemKind.BedSpring, 1));
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, character) : Joined(1, character: character);
-            Play(0.5);
+            // At once: no Play here, because the next tick would learn it as well.
             foreach (ItemKind kind in new[] { ItemKind.BedSpring, ItemKind.StrayHand, ItemKind.ScrapPick })
                 Assert.IsTrue(host.WhoIs(1).Known.Contains(kind), kind.ToString());
             // Thrown away, and something else put there.
