@@ -250,7 +250,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheBakerDropsPastALowerGripUntilStanding([Values] bool shortTicks)
         {
-            BakersShaft();
+            Pc wick = BakersShaft();
             host.Tick(0.5);
             host.Tick(1.5);
             Assert.AreEqual(ByBaker(0, 4), host.Crumb.Value.Feet);
@@ -263,6 +263,7 @@ namespace Lantern.Tests.Rules
                 }
             host.Tick(1.625);
             Assert.AreEqual(ByBaker(0, 3), host.Crumb.Value.Next);
+            Assert.AreEqual(ByBaker(0, 3), wick.Guest.Residents[ResidentKind.Crumb].Next);
             if (shortTicks)
                 for (int i = 1; i < 8; i++)
                     host.Tick(1.625 + i * 0.125);
@@ -433,6 +434,20 @@ namespace Lantern.Tests.Rules
             Pc wick = JoinedHere(2, 164, With());
             Assert.AreEqual(ResidentAct.Stopped, wick.Guest.Residents[ResidentKind.Crumb].Act);
             Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == 136));
+        }
+
+        [Test]
+        public void TheGuestRefusesTheSavedDropBitOnTheWire()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            byte[] message = (byte[])reed.ToGuest.Sent.Single(m => m[0] == 136).Clone();
+            message[2] = 0x82;
+            reed.Guest.Hear(message);
+            Assert.AreEqual(ResidentAct.Stopped, reed.Guest.Residents[ResidentKind.Crumb].Act);
+            message[2] = 2;
+            reed.Guest.Hear(message);
+            Assert.AreEqual(ResidentAct.ToLamp, reed.Guest.Residents[ResidentKind.Crumb].Act);
         }
 
         [Test]

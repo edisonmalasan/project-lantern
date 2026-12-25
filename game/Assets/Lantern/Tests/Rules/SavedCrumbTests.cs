@@ -277,14 +277,16 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
         }
 
-        [Test]
-        public void ReopeningBesideTheSameWallDistinguishesADropFromABrokenClimb([Values] bool dropping)
+        [TestCase(true, true)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        public void ReopeningBesideTheSameWallDistinguishesADropFromABrokenClimb(bool dropping, bool grip)
         {
             SavedWorld saved = ShaftToLamp();
             WorldHost host = WakeInPocket(saved);
             host.Tick(dropping ? 1.5 : 0.75);
             foreach (int x in new[] { 4, 6 })
-                for (int y = 4; y <= 6; y++)
+                for (int y = grip ? 4 : 2; y <= 6; y++)
                 {
                     var at = new Spot(x, y);
                     saved.World[at] = y == 4 ? new Block(BlockKind.Silt) : default;
@@ -297,8 +299,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(beside, host.Crumb.Value.Feet);
             Assert.AreEqual(next, host.Crumb.Value.Next);
             host.Tick(2.5);
+            Assert.AreEqual(dropping ? 0x82 : 2, saved.Residents.Pack()[2]);
             saved = Open(FileOf(saved));
             Assert.IsNull(saved.Residents.Crumb.Value.Next);
+            Assert.AreEqual(0, saved.Residents.Crumb.Value.Since);
+            Assert.AreEqual(ResidentAct.ToLamp, saved.Residents.Crumb.Value.Act);
             host = new WorldHost(saved);
             host.Tick(10);
             Assert.AreEqual(beside, host.Crumb.Value.Feet);
@@ -308,6 +313,38 @@ namespace Lantern.Tests.Rules
             host.Tick(10.25);
             Assert.AreEqual(dropping ? Pocket : beside, host.Crumb.Value.Feet);
             Assert.IsNull(host.Crumb.Value.Next);
+            Assert.AreEqual(2, saved.Residents.Pack()[2]);
+        }
+
+        [Test]
+        public void OnlyTheTwoWalksCanCarryADropInAFile()
+        {
+            SavedWorld saved = Older(true);
+            byte[] stopped = FileOf(saved);
+            WakeInPocket(saved);
+            byte[] awake = FileOf(saved);
+            byte[] WithAct(int act)
+            {
+                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(4).ToArray();
+                int start = file.Length - saved.Residents.Pack().Length;
+                file[start + 2] = (byte)act;
+                if (act == 0x84)
+                    file = file.Concat(new byte[] { 4, 0, 2, 0, 1 }).ToArray();
+                if (act == 0x86)
+                    file = file.Concat(new byte[8]).ToArray();
+                BitConverter.GetBytes(file.Length - start).CopyTo(file, start - 4);
+                return Closed(file);
+            }
+
+            foreach (int act in new[] { 0, 9, 127, 0x80, 0x81, 0x83, 0x85, 0x86, 0x87, 0x88, 0x89, 0xff })
+                Assert.Throws<SaveRefusedException>(() => Open(WithAct(act)), act.ToString());
+            SavedWorld room = Open(WithAct(0x84));
+            ResidentState it = room.Residents.Crumb.Value;
+            Assert.AreEqual(ResidentAct.ToRoom, it.Act);
+            Assert.AreEqual(new Spot(4, 2), it.Door);
+            Assert.IsTrue(it.Right);
+            Assert.IsNull(it.Next);
+            Assert.AreEqual(0x84, room.Residents.Pack()[2]);
         }
 
         [Test]
