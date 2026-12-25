@@ -1,0 +1,41 @@
+[[break]]
+name = "under-glass: a jar may sit on a Snare"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
+new = 'if (on.On == HitOn.Roller)'
+
+[[break]]
+name = "under-glass: a jar may sit on a ball"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
+new = 'if (on.On == HitOn.Snare)'
+
+[[break]]
+name = "snow-roller: a small one takes Mobs along"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '!ball.IsFullAt(Math.Min(at, clock)) || '
+new = ''
+
+[[break]]
+name = "crumb: the restored figure waits for a new visit"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "residents.Restore(world, objects);"
+new = ""
+
+[[break]]
+name = "crumb: restoration needs no save"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellEverybody(AboutResident(Crumb.Value));\n            SaveResidents();"
+new = "TellEverybody(AboutResident(Crumb.Value));"
+
+[[break]]
+name = "crumb: head outside the World"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = " || feet.Y + 1 >= world.Height"
+new = ""
+
+[[break]]
+name = "crumb-wake: the rescuers keep holding the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "EndThreadsOn(ThreadEnd.OnObject(feet));"
+new = ""
