@@ -16,7 +16,7 @@ namespace Lantern.Tests.Rules
             bag.Put(10, new Stack(ItemKind.Felt, 3));
             var character = new SavedCharacter(who, "Wren", bag) { Coins = 41 };
             character.Owed.Add(new Stack(ItemKind.Scrap, 2));
-            character.Gifts.GivesOnce(ItemKind.SoftLanding);
+            character.Gifts.Unpack(new BossGifts(new[] { ItemKind.SoftLanding }, new ItemKind[0]).Pack());
             var saved = new SavedWorld(world, "Old Harbour", new World(12, 16));
             var disk = new PretendDisk();
             var saves = new Saves(disk);
