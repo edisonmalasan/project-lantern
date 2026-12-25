@@ -77,7 +77,8 @@ namespace Lantern.Rules
                 gone = Math.Min(to, gone + (way > 0 ? ahead + 1 - front : front - ahead));
             }
             IsOver |= since >= Takes;
-            if (before < HurtsFor)
+            // Where it could not move at all, only the leap hurts.
+            if (before < HurtsFor && gone > before)
                 swept = (starts + way * before, starts + way * Math.Min(gone, HurtsFor));
         }
 

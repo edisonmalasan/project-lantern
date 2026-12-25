@@ -651,6 +651,7 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             bool[] Ices() => Enumerable.Range(162, 4).Select(x => IsOnIce(reed, x + 0.5f, feet)).ToArray();
             CollectionAssert.AreEqual(new[] { true, true, true, true }, Ices());
+            Assert.IsFalse(onPlatform && IsOnIce(reed, 162.5f), "The ground under it has none.");
 
             var spot = new Spot(163, isDug ? feet - 1 : feet);
             Block before = truth[spot];
@@ -662,7 +663,8 @@ namespace Lantern.Tests.Rules
             AssertTheSameIce(162);
             CollectionAssert.AreEqual(new[] { true, false, true, true }, Ices());
 
-            for (int x = 162; x < 166; x++)
+            // The Spot that has lost its ice is free, and holds no strip there.
+            foreach (int x in new[] { 162, 164, 165 })
                 truth[new Spot(x, feet)] = new Block(BlockKind.Timber);
             Play(0.3);
             AssertTheSameIce();

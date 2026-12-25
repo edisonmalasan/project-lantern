@@ -150,7 +150,9 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(it.IsWarm);
             it.Passes(0.02, new Body(Here + 0.5f, 1.5f, 1.2f, 1), new[] { Seen(23.2f) }, NoLamps);
             Assert.IsTrue(it.IsWarm);
-            // Whoever gets up begins again.
+            // Whoever gets up begins again, also where they stood.
+            Passes(1.1, Seen(20.5f));
+            Assert.IsTrue(it.IsWarm);
             Passes(0.1, Seen(20.5f, fallen: true));
             Passes(1, Seen(20.5f));
             Assert.IsFalse(it.IsWarm);
@@ -278,6 +280,9 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(leap.IsOver);
             Assert.IsNull(leap.Slide);
             Assert.AreEqual(22, leap.Body.X, 0.01f);
+            Assert.IsTrue(leap.TryHit(1, Someone(22)));
+            Assert.IsFalse(leap.TryHit(1, Someone(22)), "Once.");
+            Assert.IsFalse(leap.TryHit(2, Someone(25)));
         }
 
         // It comes down on 23, and hurts up to 25.6 then.
