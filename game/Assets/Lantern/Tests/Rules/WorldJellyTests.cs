@@ -199,7 +199,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhomAWallHoldsAtOnceIsNotPushedAndCanBeAsSoonAsItHangsNoLonger()
         {
-            Wall(164);
+            Wall(164, Ground, Ground);
             Pc reed = Shooter();
             int mob = Dummy(163.2f);
             Fight(0.5);
