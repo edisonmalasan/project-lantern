@@ -18,7 +18,7 @@ namespace Lantern.Rules
     /// <summary>
     /// One rush along the ground, the Host's (mob-numbers.md, "How far a walking Mob jumps"): straight on, jumping over
     /// nothing. It steps up 1 and down 1 as when it walks, rolls over a gap narrower than itself and stops at what is
-    /// solid. It reads the World as it is at every call. When it is over, tell the Mob's MobAttack how long it rests.
+    /// solid. On ice it goes further. It reads the World as it is at every call. When it is over, tell the Mob's MobAttack how long it rests.
     /// </summary>
     public sealed class Rush
     {
@@ -57,8 +57,8 @@ namespace Lantern.Rules
             swept.Clear();
             if (IsOver)
                 return End;
-            float left = (float)Math.Min(shape.Speed * seconds, shape.Far - gone);
-            while (left > 0)
+            float left = (float)(shape.Speed * seconds);
+            while (left > 0 && shape.Far - gone > CellCast.Hair)
             {
                 float nose = x + way * width / 2;
                 // The column its nose is in or comes to: also one that it leans into by a hair, or that was just filled.
@@ -74,14 +74,18 @@ namespace Lantern.Rules
                     // 1 down is a step, which it runs down. With nothing there either, it falls.
                     if (!IsCarried(world, middle, row - 1))
                     {
+                        step = Math.Min(step, shape.Far - gone);
                         gone += step / 2;
-                        RunTo(middle);
+                        RunTo(x + way * step / 2);
                         return End = RushEnd.Gap;
                     }
                     row--;
                 }
+                // On ice each Block takes less of what it has left.
+                float further = Ice.IsUnder(world, new Body(middle, row + height / 2, width, height)) ? Ice.RushGoes : 1;
+                step = Math.Min(step, (shape.Far - gone) * further);
                 RunTo(x + way * step);
-                gone += step;
+                gone += step / further;
                 left -= step;
             }
             if (gone >= shape.Far - CellCast.Hair)

@@ -203,14 +203,14 @@ new = 'if (false)'
 [[break]]
 name = "an edge stops the step"
 file = "game/Assets/Lantern/Rules/Stride.cs"
-old = 'else if (grounded && !HasGround(world, column, bottom))'
+old = 'else if (grounded && GroundIn(world, column, bottom) == null)'
 new = 'else if (false)'
 
 [[break]]
 name = "in the air there is no edge"
 file = "game/Assets/Lantern/Rules/Stride.cs"
-old = 'else if (grounded && !HasGround'
-new = 'else if (!HasGround'
+old = 'else if (grounded && GroundIn'
+new = 'else if (GroundIn'
 
 [[break]]
 name = "it stops 0.1 before the edge"
@@ -236,8 +236,8 @@ new = ''
 [[break]]
 name = "a ramp down is no edge"
 file = "game/Assets/Lantern/Rules/Stride.cs"
-old = 'return below.CarriesFeet && (below.Shape == BlockShape.RisesRight || below.Shape == BlockShape.RisesLeft);'
-new = 'return false;'
+old = 'return below.CarriesFeet && (below.Shape == BlockShape.RisesRight || below.Shape == BlockShape.RisesLeft) ? below.Kind : (BlockKind?)null;'
+new = 'return null;'
 
 [[break]]
 name = "a use takes time"

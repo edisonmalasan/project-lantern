@@ -147,8 +147,8 @@ new = '12 * seconds'
 [[break]]
 name = "a rush goes no further than its shape"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'Math.Min(shape.Speed * seconds, shape.Far - gone)'
-new = '(shape.Speed * seconds)'
+old = 'while (left > 0 && shape.Far - gone > CellCast.Hair)'
+new = 'while (left > 0 && gone < 1000)'
 
 [[break]]
 name = "at its end it is over"
@@ -193,7 +193,7 @@ new = 'gone += 0;'
 [[break]]
 name = "it falls in the middle of the gap"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'RunTo(middle);'
+old = 'RunTo(x + way * step / 2);'
 new = ';'
 
 [[break]]

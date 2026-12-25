@@ -243,6 +243,15 @@ After the ending, a fifth face sometimes shows a true moon: the rarest night, wh
 - The glint is the one of the *Finder's potion*, only nearer. With both, the potion's 20 Blocks count, and its glints on the [edge of the screen](#what-a-screen-is-in-blocks).
 - One World Event in a Dim: on the Blank *The Long Dim* is rolled first, then the Night of Lost Things.
 
+### Ice
+
+By the Producer for [#81](https://github.com/edisonmalasan/project-lantern/issues/81), 2026-12-25; first guesses, not played. **You slide and keep your speed.** Snow does not slide, so you see where you will.
+
+- **It is ice that does it,** in whatever land it lies, also as a slope, and clear ice too. You slide while there is nothing but ice under your feet: with one foot on grass you have a hold. In the air nothing changes.
+- **A player** has **25 %** of the usual speeding up and **6 %** of the usual slowing down. So a run (9) takes 0.4 s to come to, you turn round in 0.8 s, and whoever lets go slides for 1.4 s and 6 Blocks.
+- **Whoever is faster than a run** (from the thread, a dash) and pushes on the same way loses nothing until the ice ends.
+- **A Mob on its feet** slides on for **1** Block after it stops, never over an edge. **A rush** goes **1.5** times as far, counted only for the Blocks that are ice.
+
 ### Loose ground
 
 **Salt and rubble fall** when undercut; silt and snow hold their shape. A trickle of dust warns for half a second. Falling ground hurts (never the last of your health) and **does not bury you**: it pushes you out to the nearest space. Nothing falls inside a Base.
