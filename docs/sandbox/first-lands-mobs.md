@@ -95,11 +95,12 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Walks | Straight to you, never stands still, up and over as [every Mob on feet](mob-numbers.md#how-far-a-walking-mob-jumps): steps of 1, jumps of 2. No calm |
 | **Its balls grow with its way** | Counted from the last throw: **up to 5 Blocks** 0.6 wide, 13 damage; **up to 15** 1 wide, 26; **more** 1.6 wide, heavy 52. What counts is every Block across that it goes on its feet, to and fro too; not in the air, and not sliding on ice. **A drop of 2 or more breaks the balls, and it begins again at 0.** So go to it early, or bring it to a cliff |
 | The warning | It leans back, the balls glow: 0.8 s, for the largest 1.0 s |
-| When | You are within 9 with a free line |
-| **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand |
-| **Empty** | 2 s in which it stands and is puzzled. Blows on its hollow front count double |
-| **A thrown ball** | Lies there for 10 s, and you can stand on it. At most 2, no Block, never saved |
-| Drops | 2 to 4 timber. 1 in 3: a thing it took along (door, sign, fence). Special: *Snow Roller*, 1 in 25 |
+| When | You are within 9, and the way to its aim is free **for a ball of that size.** Otherwise it walks on. Both balls have the size it has when the warning begins |
+| **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand; out of sight, to where it last saw you. When the second has left, its way counts from 0. Stopped in the warning, it throws nothing and keeps its balls; stopped between the two, the second does not come and it begins again at 0 |
+| **The flight** | Straight at 10, from the middle of its front to your middle, **but never lower than half a ball above your feet,** or the larger ones would meet the ground on the way. It hurts all along, each player once for each ball, and flies on through them. It ends at its aim, at the first solid Block or after 10 Blocks |
+| **Empty** | 2 s in which it stands and is puzzled. Blows on its hollow front count double, only in these 2 s. It does not turn round meanwhile |
+| **A thrown ball** | After its flight it falls straight down and hurts nobody any more. It lies on the first thing that carries feet, a Platform too, but not on another ball: two may lie in one place. **From then on 10 s.** It is a step as wide as high (0.6, 1 or 1.6) that works like a Platform: you stand on it and walk through it, and Mobs do not notice it. Gone early when the ground under it goes, and at once if there is none within 20. At most 2 for each Still Coming: when a third leaves the hand, the oldest goes. They outlast it when it is beaten. No Block, never saved |
+| Drops | 2 to 4 timber. 1 in 3: a thing it took along: a door; sign and fence too, once they are things you can carry. Special: *Snow Roller*, 1 in 25 |
 
 ### Nine Breaths
 
