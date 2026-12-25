@@ -525,6 +525,14 @@ namespace Lantern.Tests.Rules
             Assert.AreSame(seen, reed.Guest.ChestAt(spot), "somebody has it open");
             Assert.IsTrue(seen[0].IsNothing);
 
+            // Opened again, it has nothing new to say.
+            Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == TellsFound));
+            Assert.AreEqual(Refusal.None, reed.Guest.OpenChest(spot, reed.Body));
+            Play(1);
+            Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == TellsFound), "no second find");
+            Assert.AreEqual(coins, host.WhoIs(1).Coins);
+
             friend.Guest.OpenChest(spot, friend.Body);
             Play(1);
             CollectionAssert.AreNotEqual(whole, friend.Guest.ChestAt(spot).Pack());
@@ -538,6 +546,7 @@ namespace Lantern.Tests.Rules
             Play(1);
             CollectionAssert.AreEqual(left, again.Guest.ChestAt(spot).Pack());
             Assert.AreEqual(coins, host.WhoIs(1).Coins, "the coins came once");
+            Assert.IsFalse(again.ToGuest.Sent.Any(message => message[0] == TellsFound), "nor a find");
             AssertTheSame(again);
         }
 
