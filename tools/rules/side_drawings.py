@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the drawings of docs/sandbox/ticket-side-drawings.md and ticket-chamber-kinds.md. No Unity.
+"""Checks the drawings of docs/sandbox/ticket-side-drawings.md, ticket-chamber-kinds.md and ticket-great-places.md. No Unity.
 
 A drawing is a ```side name=... width=... low=... fence. Rows are counted from 190; `low` is the last row drawn,
 and everything below it is ground. Options:
@@ -15,6 +15,7 @@ import pathlib, re, sys
 
 SHEET = pathlib.Path(__file__).resolve().parents[2] / "docs/sandbox/ticket-side-drawings.md"
 CHAMBERS = SHEET.with_name("ticket-chamber-kinds.md")
+PLACES = SHEET.with_name("ticket-great-places.md")
 CODE = SHEET.parents[2] / "game/Assets/Lantern/Rules/Making/SideDrawings.cs"
 SOLID = set("nzIjaAuUEwt#br")
 NATURAL = set("nzIjaAu#")
@@ -204,6 +205,35 @@ def chambers(text):
             for header, body in found]
 
 
+def check_place(d):
+    """A great place: every way in reaches every other and every chest, and back."""
+    if any(len(row) != d.width for row in d.rows):
+        return ["the width is wrong"]
+    faults = []
+    ins = [tuple(map(int, pair.split(","))) for pair in d.options["doors"].split(";")]
+    cells = [(x, y) for x in range(d.width) for y in range(d.low, d.high + 1)]
+    goals = ins + [(x, y) for x, y in cells if d.at(x, y) == "c"]
+    for start in ins:
+        reached = d.walk(start, 4)
+        for goal in goals:
+            if goal not in reached:
+                faults.append(f"no walk from {start} to {goal}")
+            elif start not in d.walk(goal, 4):
+                faults.append(f"no way back from {goal} to {start}")
+    for x, y in cells:
+        if d.at(x, y) in "ar" and not d.solid(x, y - 1):
+            faults.append(f"loose ground over air at {(x, y)}")
+        if d.at(x, y) in "cp" and not d.carries(x, y - 1):
+            faults.append(f"{d.at(x, y)} at {(x, y)} stands on nothing")
+    return faults
+
+
+def places(text):
+    found = re.findall(r"```place (.+?)\r?\n(.*?)```", text, re.S)
+    return [Drawing(header + f" width={dict(word.split('=') for word in header.split())['w']}", body.split(), [])
+            for header, body in found]
+
+
 def drawings(text):
     pattern = r"```side (.+?)\r?\n(.*?)```\s*Surface, column 0 first: `([^`]*)`"
     return [Drawing(header, body.split(), [int(n) for n in line.split()])
@@ -226,8 +256,10 @@ def main():
     faults = [f"{d.name}: {fault}" for d in found for fault in check(d)]
     rooms = chambers(CHAMBERS.read_text(encoding="utf-8"))
     faults += [f"{d.name} {d.options['w']}x{d.options['h']}: {fault}" for d in rooms for fault in check_chamber(d)]
+    great = places(PLACES.read_text(encoding="utf-8"))
+    faults += [f"{d.name}: {fault}" for d in great for fault in check_place(d)]
     print("\n".join(faults[:40]))
-    print(f"{len(found)} drawings, {len(rooms)} chambers, {len(faults)} faults")
+    print(f"{len(found)} drawings, {len(rooms)} chambers, {len(great)} great places, {len(faults)} faults")
     if "--code" in sys.argv and not faults:
         write_code(found)
     return 1 if faults or not found or not rooms else 0
