@@ -61,6 +61,7 @@ namespace Lantern.Rules
         OpenChest = 48,
         HitFlame = 49,
         Cushion = 50,
+        TakeShape = 51,
 
         // From the Host.
         Welcome = 64,
@@ -122,7 +123,7 @@ namespace Lantern.Rules
         BossFires = 122,
         FlameLeaps = 123,
         LandedSoft = 124,
-        // 125 is Little Uncle's.
+        Uncles = 125,
         Rolled = 126,
         Ball = 127
     }
@@ -156,7 +157,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 20;
+        public const ushort Version = 28;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -419,7 +420,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.OnWall);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Bare);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();
@@ -434,9 +435,10 @@ namespace Lantern.Rules
         {
             writer.Write(lasting.BurnsUntil);
             writer.Write(lasting.BurnsBy);
+            writer.Write(lasting.StuckUntil);
         }
 
-        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32());
+        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32(), ReadTime(reader));
 
         public static void Write(BinaryWriter writer, BossFire fire)
         {
@@ -555,6 +557,13 @@ namespace Lantern.Rules
             writer.Write(blow.Size);
             writer.Write(blow.FacesLeft);
             writer.Write(blow.IsBig);
+            writer.Write((byte)blow.Aims.Count);
+            foreach (HitTarget aim in blow.Aims)
+            {
+                writer.Write(!aim.IsNobody);
+                if (!aim.IsNobody)
+                    Write(writer, aim);
+            }
         }
 
         public static Blow ReadBlow(BinaryReader reader, int player)
@@ -566,8 +575,13 @@ namespace Lantern.Rules
             (float dirX, float dirY) = ReadWay(reader);
             double time = ReadTime(reader);
             int strength = reader.ReadByte();
-            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, ReadNumber(reader), PackedRecord.ReadYesOrNo(reader),
-                PackedRecord.ReadYesOrNo(reader));
+            float size = ReadNumber(reader);
+            bool facesLeft = PackedRecord.ReadYesOrNo(reader);
+            bool isBig = PackedRecord.ReadYesOrNo(reader);
+            var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count)];
+            for (int i = 0; i < aims.Length; i++)
+                aims[i] = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
+            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims);
         }
 
         // Whoever makes a flight of it needs one that leads somewhere.
@@ -645,6 +659,33 @@ namespace Lantern.Rules
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
             return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo);
+        }
+
+        public static void Write(BinaryWriter writer, LittleState uncle)
+        {
+            writer.Write(uncle.Owner);
+            writer.Write((byte)uncle.Shape);
+            Write(writer, uncle.From);
+            writer.Write((byte)uncle.Wide);
+            writer.Write(uncle.X);
+            writer.Write(uncle.Y);
+            writer.Write(uncle.FacesLeft);
+            writer.Write((byte)uncle.Mood);
+            writer.Write(uncle.Since);
+            writer.Write((byte)uncle.Health);
+        }
+
+        public static LittleState ReadUncle(BinaryReader reader)
+        {
+            int owner = reader.ReadInt32();
+            var shape = (LittleShape)ReadUpTo(reader, (int)LittleShape.Bridge);
+            Spot from = ReadSpot(reader);
+            int wide = ReadUpTo(reader, LittleHole.MostWide);
+            float x = ReadNumber(reader), y = ReadNumber(reader);
+            bool facesLeft = PackedRecord.ReadYesOrNo(reader);
+            var mood = (LittleMood)ReadUpTo(reader, (int)LittleMood.Waits);
+            double since = ReadTime(reader);
+            return new LittleState(owner, shape, from, wide, x, y, facesLeft, mood, since, ReadUpTo(reader, LittleUncle.GuardHealth));
         }
 
         /// <summary>All of a bat but its player.</summary>

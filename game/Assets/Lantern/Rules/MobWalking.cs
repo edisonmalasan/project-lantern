@@ -54,7 +54,7 @@ namespace Lantern.Rules
         /// </summary>
         public static MobWay Way(World world, Mob mob, Spot from, Body player)
         {
-            if (!mob.Walks && mob.Hop == null)
+            if (!mob.GoesOnGround)
                 throw new ArgumentException("It neither walks nor hops.", nameof(mob));
             if (!world.Contains(from))
                 return new MobWay(false, from);
@@ -70,7 +70,7 @@ namespace Lantern.Rules
         /// </summary>
         public static MobWay Away(World world, Mob mob, Spot from, IReadOnlyList<Body> players)
         {
-            if (!mob.Walks && mob.Hop == null)
+            if (!mob.GoesOnGround)
                 throw new ArgumentException("It neither walks nor hops.", nameof(mob));
             if (!world.Contains(from) || players.Count == 0)
                 return new MobWay(false, from);

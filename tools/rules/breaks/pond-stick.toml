@@ -1,0 +1,412 @@
+# Pond on a Stick, the third of Great-Uncle Gulp's weapons (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a shape lasts 11 seconds"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'Lasts = 10;'
+new = 'Lasts = 11;'
+
+[[break]]
+name = "a shape counts from an earlier swing"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'from = struck;'
+new = 'from = struck - 1;'
+
+[[break]]
+name = "a shape is never over"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'time < from + Lasts ? head : PondHead.Pond'
+new = 'head'
+
+[[break]]
+name = "a refused shape stays"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'public void Lose() => head = PondHead.Pond;'
+new = 'public void Lose() { }'
+
+[[break]]
+name = "a plank finds things no further away"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'Weapon.PondOnAStick.Of(swing.Strength).Reach * swing.Size'
+new = 'Weapon.PondOnAStick.Of(1).Reach * swing.Size'
+
+[[break]]
+name = "up and down are taken for the side"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'Math.Abs(swing.DirY) > Math.Abs(swing.DirX)'
+new = 'false'
+
+[[break]]
+name = "left and down are taken for right and up"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = '(upright ? swing.DirY : swing.DirX) < 0 ? -1 : 1'
+new = '1'
+
+[[break]]
+name = "it reaches as far as the far side of a cell"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = '(way > 0 ? 0 : 1)'
+new = '(way > 0 ? 1 : 0)'
+
+[[break]]
+name = "the cell of the player is left out"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'for (int i = 0; i == 0 ||'
+new = 'for (int i = 1; i == 1 ||'
+
+[[break]]
+name = "a Platform goes before the lantern in it"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'if (!block.IsSolid && objects[spot]'
+new = 'if (!block.CarriesFeet && objects[spot]'
+
+[[break]]
+name = "a lamp in the stone is found"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = '!block.IsSolid && objects[spot] is'
+new = 'objects[spot] is'
+
+[[break]]
+name = "the place where players appear is a thing"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = ' && there.Kind != ObjectKind.Start'
+new = ''
+
+[[break]]
+name = "no Block is found"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = 'block.CarriesFeet ? BlockType.Of(block.Kind).Head : (PondHead?)null'
+new = '(PondHead?)null'
+
+[[break]]
+name = "Stone makes a pond"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.Stone, isNatural: true) { Head = PondHead.Heavy }'
+new = 'ItemKind.Stone, isNatural: true)'
+
+[[break]]
+name = "Silt is heavy"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'PondHead.Sticky'
+new = 'PondHead.Heavy'
+
+[[break]]
+name = "house timber makes a pond"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform) { Head = PondHead.Plank }'''
+new = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+
+[[break]]
+name = "a tree makes a pond"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true) { Head = PondHead.Round }'
+new = 'new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true)'
+
+[[break]]
+name = "a chest makes a pond"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.Chest) { Head = PondHead.Plank }'
+new = 'ItemKind.Chest)'
+
+[[break]]
+name = "a glowbud makes a pond"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.Glowbud, 1, 1, Hold.Ground, isUsedUp: true) { Head = PondHead.Shining }'
+new = 'new ObjectType(ObjectKind.Glowbud, 1, 1, Hold.Ground, isUsedUp: true)'
+
+[[break]]
+name = "a heavy head hurts no more"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'new Power(45, 2.2f)'
+new = 'new Power(36, 2.2f)'
+
+[[break]]
+name = "a plank reaches no further"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'new Power(36, 3f)'
+new = 'new Power(36, 2.2f)'
+
+[[break]]
+name = "it is swung as fast as a blade"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Chop, 0.3, 0.16, 0.54'
+new = 'HandStyle.Chop, 0.3, 0.16, 0.24'
+
+[[break]]
+name = "the game does not find it"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''            ItemKind.PondOnAStick => PondOnAStick,
+'''
+new = ''
+
+[[break]]
+name = "the Host believes the head that a PC names"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return attacker.Pond.StrengthAt(time);'
+new = 'return strength;'
+
+[[break]]
+name = "a shape is taken with a Mob in the swing"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''if (made.Struck.Count > 0)
+                return HitRefusal.AlreadyHit;
+            var cell'''
+new = 'var cell'
+
+[[break]]
+name = "any weapon takes a shape"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ' || made.Blow.Weapon != ItemKind.PondOnAStick)'
+new = ')'
+
+[[break]]
+name = "a swing of long ago takes a shape"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Stopped || made.Arrived <= now - Keep || made.Blow.Weapon != ItemKind.PondOnAStick'
+new = 'made.Stopped || made.Blow.Weapon != ItemKind.PondOnAStick'
+
+[[break]]
+name = "a swing broken off takes a shape"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Stopped || made.Arrived <= now - Keep || made.Blow.Weapon != ItemKind.PondOnAStick'
+new = 'made.Arrived <= now - Keep || made.Blow.Weapon != ItemKind.PondOnAStick'
+
+[[break]]
+name = "a refused swing takes a shape"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''return made.Refusal;
+            if (made.Struck.Count > 0)'''
+new = '''return HitRefusal.None;
+            if (made.Struck.Count > 0)'''
+
+[[break]]
+name = "things far off are taken"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'if (Gap(cell, made.Blow.X, made.Blow.Y) > Weapon.PondOnAStick'
+new = 'if (false && Gap(cell, made.Blow.X, made.Blow.Y) > Weapon.PondOnAStick'
+
+[[break]]
+name = "things a little off are not taken"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''Of(made.Blow.Strength).Reach + Beyond)
+                return HitRefusal.TooFar;
+            // Their PC'''
+new = '''Of(made.Blow.Strength).Reach)
+                return HitRefusal.TooFar;
+            // Their PC'''
+
+[[break]]
+name = "where nothing is the old shape stays"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'attackers[player].Pond.Take(PondShape.HeadOf(world, objects, spot) ?? PondHead.Pond, made.Blow.Time);'
+new = '''if (PondShape.HeadOf(world, objects, spot) is PondHead head)
+                attackers[player].Pond.Take(head, made.Blow.Time);'''
+
+[[break]]
+name = "a shape counts from when the Host hears of it"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '?? PondHead.Pond, made.Blow.Time)'
+new = '?? PondHead.Pond, now)'
+
+[[break]]
+name = "no refused shape is told"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = '(int)WeaponAsk.Shape)'
+new = '(int)WeaponAsk.Kick)'
+
+[[break]]
+name = "a shape may be asked for as often as one likes"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'asked.IsTooFast ? HitRefusal.TooOften : Weapons.TakeShape('
+new = 'Weapons.TakeShape('
+
+[[break]]
+name = "any head sticks"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+
+                && swing.Strength == PondShape.StrengthOf(PondHead.Sticky)'''
+new = ''
+
+[[break]]
+name = "a sticky head does not stick"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'swing.Strength == PondShape.StrengthOf(PondHead.Sticky)'
+new = 'false'
+
+[[break]]
+name = "a Mob is stuck for 4 seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'StuckFor = 3;'
+new = 'StuckFor = 4;'
+
+[[break]]
+name = "a boss is stuck as long as a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'StuckFor / 2;'
+new = 'StuckFor;'
+
+[[break]]
+name = "a Mob is stuck again at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = '!MobStops.MayStop(enemy, clock) || '
+new = ''
+
+[[break]]
+name = "one in its pipe is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = ' || !WallJelly.CanBeStopped(world, MobsThere[enemy])'
+new = ''
+
+[[break]]
+name = "a boss that the blow beat is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'there.Now.Phase == BossPhase.Fighting && '
+new = ''
+
+[[break]]
+name = "a body of a boss that the blow beat is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = ' && (body.Part == 0 || there.Parts.Any(part => part.Number == body.Part))'
+new = ''
+
+[[break]]
+name = "the next fight remembers when a boss was stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'ForgetStop(HitTarget.Boss(now.Boss));'
+new = ''
+
+[[break]]
+name = "a new body of a boss is thought to be the old one"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = 'ForgetStop(HitTarget.BossPart(there.Now.Boss, part));'
+new = ''
+
+[[break]]
+name = "nobody remembers that it was stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = '''            MobStops.Stops(enemy, until);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears that a boss is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'BossSticks?.Invoke(target.Number, target.Part, until);'
+new = '{ }'
+
+[[break]]
+name = "nobody hears which body of a boss is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'target.Number, target.Part, until'
+new = 'target.Number, 0, until'
+
+[[break]]
+name = "a bulge is stuck instead of the body it is in"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitTarget body = WhatBurns(target);'
+new = 'HitTarget body = target;'
+
+[[break]]
+name = "a bulge that the blow burst is asked too late for its body"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HoldFast(body);'
+new = 'HoldFast(BodyWith(target));'
+
+[[break]]
+name = "a pull stops one that was not stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'if (!MobsThere[mob].IsStuck(clock))'
+new = 'if (false)'
+
+[[break]]
+name = "after a pull the old time counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = '''            MobStops.Stops(mob, clock);
+'''
+new = ''
+
+[[break]]
+name = "a pull does not free it"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''                    ComeLoose(end.Id);
+'''
+new = ''
+
+[[break]]
+name = "whoever moves a Mob frees it"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '.Under(all[id].Lasting)'
+new = '.Under(all[id].Lasting.Stuck(0))'
+
+[[break]]
+name = "that it is stuck is told late"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = ' && StuckUntil == other.StuckUntil'
+new = ''
+
+[[break]]
+name = "it is stuck a moment too long"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = 'now < StuckUntil'
+new = 'now <= StuckUntil'
+
+[[break]]
+name = "nobody is told that it is stuck"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'writer.Write(lasting.StuckUntil);'
+new = 'writer.Write(0.0);'
+
+[[break]]
+name = "whoever is stuck burns like any other"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'burn = burn.OnTheStuck;'
+new = '{ }'
+
+[[break]]
+name = "everybody burns twice as well"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'if (IsStuck(body))'
+new = 'if (true)'
+
+[[break]]
+name = "whoever is stuck burns twice as long"
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'new Burn(Damage * 2, Lasts)'
+new = 'new Burn(Damage * 2, Lasts * 2)'
+
+[[break]]
+name = "a boss that is stuck burns like any other"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'bossesStuck[enemy] = until;'
+new = ''
+
+[[break]]
+name = "a boss once stuck burns twice as well for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = ' && clock < until'
+new = ''
+
+[[break]]
+name = "in the next fight he burns as if he were still stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'bossesStuck.Remove(body.Enemy);'
+new = ''
+
+[[break]]
+name = "fire frees whoever is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '.Lasting.Burning(clock + burn.Lasts, player)'
+new = '.Lasting.Stuck(0).Burning(clock + burn.Lasts, player)'
+
+[[break]]
+name = "water frees whoever is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '.Lasting.Burning(0, 0)'
+new = '.Lasting.Stuck(0).Burning(0, 0)'
+
+[[break]]
+name = "wax puts the fire out"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = 'new Lasting(BurnsUntil, BurnsBy, until)'
+new = 'new Lasting(0, 0, until)'

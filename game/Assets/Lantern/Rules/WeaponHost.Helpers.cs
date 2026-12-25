@@ -18,6 +18,7 @@ namespace Lantern.Rules
             if (blow.Held != blow.Weapon || walks == null && blow.Weapon != ItemKind.SleepyBells)
                 return;
             Boxes.Remove(blow.Player);
+            Uncles.Remove(blow.Player);
             if (walks == null)
                 Helpers.CallBells(blow.Player);
             else
