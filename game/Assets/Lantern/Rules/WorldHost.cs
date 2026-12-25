@@ -62,6 +62,10 @@ namespace Lantern.Rules
             // The Helpers they were told of last, and when they may hear again where those are.
             public HelperState[] Helpers = Array.Empty<HelperState>();
             public double HelpersNext;
+            // The enemy they hit last themselves, and when. How many moths they were shown, and when they may hear again.
+            public (int Enemy, double At)? HitLast;
+            public int MothsTold;
+            public double MothsNext;
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
@@ -368,6 +372,7 @@ namespace Lantern.Rules
             TendWhatStands();
             TendJelly();
             StepHelpers(passed);
+            StepMoths();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -380,6 +385,7 @@ namespace Lantern.Rules
                 TellMobs(guest);
                 TellHelpers(guest);
                 TellCoins(guest);
+                TellMoths(guest);
                 // Saver and Saves say so to the character that entered.
                 if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
                 {
@@ -515,7 +521,7 @@ namespace Lantern.Rules
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
-            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
+            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
                 || kind == MessageKind.Order || kind == MessageKind.Kick;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
@@ -806,6 +812,17 @@ namespace Lantern.Rules
                     int use = r.ReadInt32();
                     Spot spot = Messages.ReadSpot(r);
                     return asked => Order(asked, use, spot);
+                }
+                case MessageKind.HoldLamp:
+                {
+                    int use = r.ReadInt32();
+                    return asked => HoldLamp(asked, use);
+                }
+                case MessageKind.StopShot:
+                {
+                    HurtBy by = Messages.ReadHurtBy(r);
+                    byte shot = r.ReadByte();
+                    return asked => StopShot(asked, by, shot);
                 }
                 case MessageKind.Kick:
                 {

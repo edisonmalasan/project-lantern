@@ -253,6 +253,7 @@ namespace Lantern.Rules
             Lamps.Remove(player);
             Boxes.Remove(player);
             Helpers.Remove(player);
+            ForgetPorchLight(player);
         }
 
         /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>

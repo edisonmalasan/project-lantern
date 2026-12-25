@@ -222,7 +222,7 @@ namespace Lantern.Rules
                 case MessageKind.WeaponRefused:
                 {
                     (WeaponAsk what, int number, HitRefusal why) = Messages.ReadAll(reader, r =>
-                        ((WeaponAsk)Messages.ReadUpTo(r, (int)WeaponAsk.Kick), r.ReadInt32(), Messages.ReadHitRefusal(r)));
+                        ((WeaponAsk)Messages.ReadUpTo(r, (int)WeaponAsk.HoldLamp), r.ReadInt32(), Messages.ReadHitRefusal(r)));
                     if (what == 0 || why == HitRefusal.None)
                         throw new InvalidDataException("They say no, and not to what or why.");
                     if (what == WeaponAsk.Tune && Ground != null)

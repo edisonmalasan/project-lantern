@@ -19,6 +19,8 @@ namespace Lantern.Rules
         Lamp,
         /// <summary>A light swing at the press; held on, it gives the order to the Helper.</summary>
         Baton,
+        /// <summary>A tap sends a shot; held on after it, it says so once: the lamp is hung or clicked off.</summary>
+        Hang,
         /// <summary>A press shoots; holding repeats.</summary>
         Shoot
     }
@@ -96,7 +98,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Whether its blow is a Shot. What is thrown, such as the stone, flies by its own rules.</summary>
-        public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot;
+        public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;
 
         /// <summary>How many strengths it has: the beat of the Stray Hand, the clicks of the bow.</summary>
         public int Strengths => powers.Length;
@@ -123,7 +125,7 @@ namespace Lantern.Rules
         /// <summary>The first is what Style says, with the strength of the blow.</summary>
         public AttackPiece Piece(int number, int strength) => number > 0 ? further[number - 1] : new AttackPiece(Style switch
         {
-            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Throw => AttackKind.Flies,
+            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw => AttackKind.Flies,
             HandStyle.Once => AttackKind.Runs,
             _ => AttackKind.Reaches
         }, Of(strength));
@@ -162,6 +164,10 @@ namespace Lantern.Rules
         public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0.04, 0.08, 0.12,
             new Power(9, 1.2f));
 
+        /// <summary>The numbers of the moth of a tap. The lamp's own are PorchLight's.</summary>
+        public static readonly Weapon PorchLight = new Weapon(ItemKind.PorchLight, HandStyle.Hang, 0.04, 0, 0.36,
+            new Power(11, 8f, 11f, 8f / 11f));
+
         /// <summary>One jelly at a press; held, one after the other.</summary>
         public static readonly Weapon StayThere = new Weapon(ItemKind.StayThere, HandStyle.Shoot, 0.08, 0, 0.42,
             new Power(12, 12f, 20f, 12f / 20f));
@@ -178,6 +184,7 @@ namespace Lantern.Rules
             ItemKind.GrumpyBox => GrumpyBox,
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
+            ItemKind.PorchLight => PorchLight,
             ItemKind.StayThere => StayThere,
             _ => null
         };

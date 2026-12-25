@@ -84,6 +84,7 @@ namespace Lantern.Rules
             {
                 case HandStyle.Wound:
                 case HandStyle.Candle:
+                case HandStyle.Hang:
                 case HandStyle.Shoot:
                     return FromFlight(made.Blow, power, target, now) <= TargetRadius + Beyond;
                 case HandStyle.Once:

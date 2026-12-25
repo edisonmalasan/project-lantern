@@ -1,0 +1,378 @@
+# The Porch Light's lamp, its moths and the swarm round a friend, without messages (#78). See tools/break_rules.py.
+
+[[break]]
+name = "holding hangs it"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'orderAt = blowAt + StickHold'
+new = 'orderAt = double.PositiveInfinity'
+
+[[break]]
+name = "only a finger that stayed hangs it"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'if (weapon.Style == HandStyle.Hang && sticky)'
+new = 'if (weapon.Style == HandStyle.Hang)'
+
+[[break]]
+name = "holding it sends no second moth"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+ && weapon.Style != HandStyle.Hang
+'''
+new = '''
+
+'''
+
+[[break]]
+name = "what is due first is said first"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = ' && !(busy && over && readyAt < orderAt)'
+new = ''
+
+[[break]]
+name = "its moth is a shot"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Shoot or HandStyle.Hang or'
+new = 'HandStyle.Shoot or'
+
+[[break]]
+name = "eight moths at most"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Math.Min(PorchLight.MostMoths, Math.Floor((now - Since) / PorchLight.GathersEvery + 1e-6))'
+new = 'Math.Floor((now - Since) / PorchLight.GathersEvery + 1e-6)'
+
+[[break]]
+name = "never fewer than none"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Math.Max(0, Math.Min(PorchLight.MostMoths'
+new = 'Math.Max(-9, Math.Min(PorchLight.MostMoths'
+
+[[break]]
+name = "a friend must be near"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'friend is { } them && them.Body.IsWithin(FriendNear, lamp.X, lamp.Y)'
+new = 'friend is { } them'
+
+[[break]]
+name = "the one hit last must be near"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = ' && WeaponHost.Gap(body, lamp.X, lamp.Y) <= HitNear'
+new = ''
+
+[[break]]
+name = "the one hit last comes before the nearest"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'if (hitLast is int last && Find'
+new = 'if (hitLast is int last && last < 0 && Find'
+
+[[break]]
+name = "any other must be nearer"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'away > EnemyNear || '
+new = ''
+
+[[break]]
+name = "the nearest is taken"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'away >= best || '
+new = ''
+
+[[break]]
+name = "any other must be in clear view"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = ' || !MobSight.IsClear(world, x, y, body.X, body.Y)'
+new = ''
+
+[[break]]
+name = "one lamp for each player"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+            Remove(lamp.Player);
+            all.Add(lamp);'''
+new = '            all.Add(lamp);'
+
+[[break]]
+name = "one after the other"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Leaves = now + i * PorchLight.RushApart'
+new = 'Leaves = now'
+
+[[break]]
+name = "only those that have left are shown"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = ' && moths[i].Leaves <= clock'
+new = ''
+
+[[break]]
+name = "the target gone, they take the next"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+                    if (other == null)
+'''
+new = '''
+                    if (other != null || other == null)
+'''
+
+[[break]]
+name = "lost after three seconds"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'else if (clock >= ends)'
+new = 'else if (clock >= ends + 9)'
+
+[[break]]
+name = "no further than three seconds"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Math.Min(clock, ends) - Math.Max(from, moth.Leaves)'
+new = 'clock - Math.Max(from, moth.Leaves)'
+
+[[break]]
+name = "it flies from when it leaves"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Math.Max(from, moth.Leaves);'
+new = 'from;'
+
+[[break]]
+name = "one that arrives is gone"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+                    moth.IsOver = true;
+                    arrives('''
+new = '                    arrives('
+
+[[break]]
+name = "who is there is asked again"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+                    there = enemies();
+'''
+new = ''
+
+[[break]]
+name = "they look for a way round"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'if (!IsFree(world, moth, goal))'
+new = 'if (goal.X < -99)'
+
+[[break]]
+name = "they fly straight where they can"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'if (!IsFree(world, moth, goal))'
+new = 'if (goal.X > -99)'
+
+[[break]]
+name = "they pass through Platforms"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = ' || world[spot].Shape == BlockShape.Platform);'
+new = ');'
+
+[[break]]
+name = "a newer rush takes the place"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'there.Rush < rush || '
+new = ''
+
+[[break]]
+name = "a late one of the old is not counted"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+            if (there.Rush == rush)
+                there.Arrived++;'''
+new = '            there.Arrived++;'
+
+[[break]]
+name = "three are stopped at most"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Math.Min(PorchLight.MostStopped, Arrived) - Stopped'
+new = 'Arrived - Stopped'
+
+[[break]]
+name = "no more than came"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Math.Min(PorchLight.MostStopped, Arrived) - Stopped'
+new = 'PorchLight.MostStopped - Stopped'
+
+[[break]]
+name = "after ten seconds they are gone"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'if (now < one.Until && one.Stops > 0)'
+new = 'if (one.Stops > 0)'
+
+[[break]]
+name = "after the third they are gone"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'if (now < one.Until && one.Stops > 0)'
+new = 'if (now < one.Until)'
+
+[[break]]
+name = "news of a stop may be late"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'now < one.Until + NewsTakes'
+new = 'now < one.Until'
+
+[[break]]
+name = "news of a stop may not be later"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'one.Stops > 0 && now < one.Until + NewsTakes'
+new = 'one.Stops > 0'
+
+[[break]]
+name = "only its own weapon hangs it"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'made.Blow.Weapon != ItemKind.PorchLight || '
+new = ''
+
+[[break]]
+name = "each moth holds once"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = ' || made.Planted)'
+new = ')'
+
+[[break]]
+name = "a use that did not count hangs nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+'''
+new = ''
+
+[[break]]
+name = "a use broken off or old hangs nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'made == null || made.Stopped || made.Arrived <= now - Keep'
+new = 'made == null'
+
+[[break]]
+name = "coming to its player it keeps its moths"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'new HungLamp(player, x, y, lamp.Since)'
+new = 'new HungLamp(player, x, y, now)'
+
+[[break]]
+name = "clicked off it is gone"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+                HungLamps.Remove(player);
+                int moths'''
+new = '                int moths'
+
+[[break]]
+name = "without a moth there is no rush"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+                if (moths > 0)
+'''
+new = ''
+
+[[break]]
+name = "every moth has its number"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+                nextMoth += moths;
+'''
+new = ''
+
+[[break]]
+name = "one Light for the rush"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+            rush.HasGivenLight = true;
+'''
+new = ''
+
+[[break]]
+name = "it goes out when they do not stand"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'stands && seen is Body'
+new = 'seen is Body'
+
+[[break]]
+name = "it goes out far away"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = ' && there.IsWithin(PorchLight.Within, lamp.X, lamp.Y)'
+new = ''
+
+[[break]]
+name = "it goes out without the weapon"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+
+                && Carries(bag, ItemKind.PorchLight, ItemKind.PorchLight))'''
+new = ')'
+
+[[break]]
+name = "whoever leaves takes the lamp along"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+            HungLamps.Remove(player);
+            rushes.RemoveAll'''
+new = '            rushes.RemoveAll'
+
+[[break]]
+name = "whoever leaves takes their moths along"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+            rushes.RemoveAll(rush => rush.Owner == player);
+'''
+new = ''
+
+[[break]]
+name = "no swarm stays round whoever left"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = '''
+            Swarms.Remove(player);
+'''
+new = ''
+
+[[break]]
+name = "the others take the way that was found"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '&& clock < way.Until && HasRoom'
+new = '&& clock < 0 && HasRoom'
+
+[[break]]
+name = "a way that was found is not good for ever"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '&& clock < way.Until && HasRoom'
+new = '&& HasRoom'
+
+[[break]]
+name = "a way leads to one place"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'Spot to = SpotAt(goal.X, goal.Y);'
+new = 'Spot to = default;'
+
+[[break]]
+name = "the search ends where the target is"
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'spot == to ? 0 : (spot.X'
+new = '(spot.X'
+
+[[break]]
+name = "no moth of whoever has left does anything"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'if (!guests.TryGetValue(rush.Owner, out Guest owner) || target.On'
+new = 'guests.TryGetValue(rush.Owner, out Guest owner); if (target.On'
+
+[[break]]
+name = "only the weapon in the hand hangs it"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'made.Blow.Weapon != ItemKind.PorchLight || made.Blow.Held != ItemKind.PorchLight || made.Planted'
+new = 'made.Blow.Weapon != ItemKind.PorchLight || made.Planted'
+
+[[break]]
+name = "a moth of a tap is a shot"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Shoot or HandStyle.Hang;'
+new = 'HandStyle.Shoot;'
+
+[[break]]
+name = "a moth of a rush in the back of a Hill Ram hurts more"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'Hurt(target, rush.Owner, answer.Damage, x);'
+new = 'Hurt(target, rush.Owner, answer.Damage, null);'
+
+[[break]]
+name = "it counts where the moth came from, not where its player is"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'Hurt(target, rush.Owner, answer.Damage, x);'
+new = 'Hurt(target, rush.Owner, answer.Damage, owner.Seen?.X);'
