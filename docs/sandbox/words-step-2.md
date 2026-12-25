@@ -159,7 +159,7 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 | `wear.coat` | Coat | |
 | `wear.boots` | Boots | |
 
-**Two others, if the Producer wants one:** *Brow guard*, just as clear, but it sounds like a soldier. *Visor*, shorter, but a visor covers the eyes, and ours must stay clear.
+**Decided by the Producer on 2026-12-25.** The UI/UX Designer's sheets have the same name.
 
 **Changed here:** all sheets but those below.
 
@@ -167,11 +167,11 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 
 | Where | What |
 |---|---|
-| `tools/recipes.json` * | 35 recipes: *lamp cage* and *cage* become *brow plate*. **Not** *Cage for a small animal* |
-| `crafting-and-home.md` *, section 6 | The same names in the recipes and in the table of materials, 31 lines |
-| `mobs.md` *, section 5 | The table of drops, 9 lines |
-| `Item.cs` | The name "Lamplighter lamp cage" |
-| `RecipeTests.cs` | "Lamplighter lamp cage", twice |
+| `tools/recipes.json` * | 35 recipes: *lamp cage*, or only *cage* before a Class, becomes *brow plate*. **Not** *Cage for a small animal*. Lines 243, 246, 249, 252, 255, 258, 499, 502 to 525, 528, 531, 534, 537 |
+| `crafting-and-home.md` *, section 6 | The same names in the recipes and in the table of materials, 31 lines: 592, 597, 607, 610, 621, 639, 654, 661, 663, 677, 682, 694, 703, 710, 720, 734, 758, 763, 766, 775, 785, 791, 799, 812, 820, 830, 834 (White slag), 852 to 855 |
+| `mobs.md` *, section 5 | The table of drops, 9 lines: 340, 342, 343, 346, 354, 356, 357, 358, 361 |
+| `Item.cs` | The name "Lamplighter lamp cage", line 201 (211 on `merge/lands`) |
+| `RecipeTests.cs`, the tests | "Lamplighter lamp cage", twice: lines 21 and 126 |
 
 **What may stay as it is:** `ItemKind.LamplighterCage` and `WearKind.Cage`. No player reads them, and tests hold them. New names for them are the Lead Programmer's choice; their numbers never change.
 
@@ -273,7 +273,7 @@ As in step 1: two seconds when you come in, never in a fight.
 
 ## 4. Crumb, Peg and a room for them
 
-The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there differs from one here, this one wins. Crumb and Peg are *they*.
+The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there differs from one here, this one wins; [the list](#the-screens-sentences-one-by-one) says which. Crumb and Peg are *they*.
 
 ### Somebody is knocking
 
@@ -315,7 +315,7 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `ask.shop` | Shop | |
 | `ask.what_for` | What is this for? | Crumb |
 | `ask.what_now` | What now? | Crumb |
-| `ask.bun` | I can carry the bun. | Crumb, until Peg has it |
+| `ask.bun` | Carry the bun to Peg | Crumb, until Peg has it |
 | `ask.door` | Where does your door go? | Peg, until it hangs |
 
 ### The shop
@@ -333,13 +333,14 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `shop.sell_one` | Sell 1 | |
 | `shop.sell_all` | Sell all {number} | |
 | `shop.just_sold` | Just sold | Over what you can buy back |
-| `shop.just_sold.card` | Same price, until you close the shop. | |
+| `shop.just_sold.card` | Same price, until you close the shop. | A sale can be taken back. If a hit closed the shop, it is still there for a minute |
 | `shop.today` | {number} of 5 are still here for you today | Rest potion |
 | `shop.sold` | Sold: {item} | In the corner |
 | `shop.bought` | Bought: {item} | In the corner |
 | `swap.give` | You give 3 of | Left side |
 | `swap.get` | You get 1 of | Right side |
 | `swap.line` | 3 × {item} for 1 × {get} | "×", so that no word needs a plural |
+| `swap.final` | A swap cannot be taken back. | Under both sides, always |
 | `swap.enough` | enough for {number} times | |
 | `swap.enough.one` | enough for once | |
 | `swap.unknown` | And {number} you do not know yet. | |
@@ -417,6 +418,7 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 | `room.too_large` | More than 400 inside, or open somewhere far off. | Too large, no gap found |
 | `room.too_small` | Too small: {number} inside. It needs 30. | |
 | `room.too_low` | Too low. It needs 3 Blocks up to the ceiling. | |
+| `room.no_door` | A door is missing. | |
 | `room.no_light` | A light is missing. Any kind will do. | |
 | `room.no_table` | A table is missing. Any kind will do. | |
 | `room.no_chair` | A chair is missing. Any kind will do. | |
@@ -439,6 +441,8 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 | `build.back` | Back | On the build strip |
 | `build.front` | Front | On the build strip |
 | `build.more` | {number} more | How many you can still put up |
+| `wall.daylight` | daylight comes through | Under the glass one |
+| `wall.none_of` | none | Under a kind you have nothing for |
 | `help.wall_back` | Work on the back | First time a Block with a back wall is in your hand |
 | `refuse.wall_block` | A Block stands in front of it. | |
 | `refuse.wall_there` | Take the old wall down first. | |
@@ -450,6 +454,7 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 | `paint.brush` | Brush | |
 | `paint.roller` | Roller | |
 | `paint.scraper` | Scraper | |
+| `paint.sells` | {colour}: Peg sells it, {number} coins. | A colour you have no pot of |
 | `paint.enough` | {colour}: enough for {number} Blocks | |
 | `paint.none_of` | No {colour}. Peg sells it. | |
 | `paint.none` | No paint. Peg sells it. | |
@@ -485,6 +490,175 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `quest.reward` | From {resident}: {item}, {number} | One line for each thing |
 | `quest.reward_coins` | From {resident}: {number} coins | |
 
+### The Night of Lost Things, on the plain bar
+
+| Key | Text | When |
+|---|---|---|
+| `night.lost_things` | The Night of Lost Things | Its name |
+| `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds |
+| `night.start_right` | Bring twins together. The stall stands to the right. | |
+| `night.pairs` | {number} of {need} pairs | |
+| `night.pairs_all` | All {need} pairs, and {number} more | |
+| `night.tickets` | Tickets {number} | Your own |
+| `night.cross` | It is cross. Beat it, and it calms down. | Once a night |
+| `night.dawn` | Everything wanders home. {number} pairs. | 5 seconds |
+| `night.dawn.one` | Everything wanders home. One pair. | |
+| `night.dawn.none` | Everything wanders home. | No pair at all |
+| `shop.tickets` | {number} tickets | A price at the stall |
+| `refuse.tickets` | {number} tickets short | |
+| `refuse.tickets.one` | 1 ticket short | |
+| `shop.soon` | soon | Under what hangs there pale |
+
+### Making a character: the mask, not the lamp
+
+These take the place of the `who.lamp` row and of `lamp.round`, `lamp.tall`, `lamp.wide` and `lamp.hood` in [step 1](words-step-1.md#11-who-are-you-and-where-to). `lamp.mine` stays: that is a real lamp. **`flame.` stays the colour,** because it is written so already; the shape of the fire is `fire.`
+
+| Key | Text | Key | Text |
+|---|---|---|---|
+| `who.mask` | Mask | `who.fire` | Flame |
+| `mask.round` | Round | `fire.wild` | Wild |
+| `mask.long` | Long | `fire.spire` | Spire |
+| `mask.wheel` | Wheel | `fire.mane` | Mane |
+| `mask.half` | Half | `fire.comet` | Comet |
+| `who.colour` | Colour | `who.of` | {number} of {need} |
+
+| Key | Text |
+|---|---|
+| `who.looks_only` | Only for looks. Hits and jumps are the same for everybody. |
+
+### The screens' sentences, one by one
+
+Against [the UI/UX Designer's sheet](screens-two.md) as it stands on `docs/screens-step-2`, commit b10d0f56. **PASS:** taken over as it is, or shorter with the same sense. **RETURN:** please put my sentence into the drawing.
+
+| Screen | Result | What to change, and why |
+|---|---|---|
+| Event bar | **PASS** | – |
+| Making a character | **PASS** | All rows, all names, the line under them |
+| Paint | **PASS** | *No paint left* is now *No paint*, so that "left" is only a side |
+| "What is this for?" | **PASS** | – |
+| Crumb's shop: the greeting | **RETURN** | *"Mind the third step."* is Peg's line. Crumb: *"Fresh today. I can't promise which today."* |
+| Crumb's shop: "4 of 5 left for you today" | **RETURN** | *4 of 5 are still here for you today*: "left", as above |
+| Crumb's shop: "Crumb has enough stone." | **RETURN** | *Crumb has enough ground already.* It is also said of sand and snow |
+| Crumb's shop: "You need this for a Quest." | **RETURN** | *Somebody is waiting for this.* It says why |
+| Crumb's shop: "A favourite.", "No place in your bag." | **RETURN** | The sentences of step 1, `refuse.favourite` and `refuse.bag_full` |
+| Crumb's shop: "It takes 3.", "You need 3 of the same material." | **RETURN** | One sentence for both: *It takes 3 of the same kind.* |
+| Crumb's shop: Swap | **RETURN** | New line `swap.final`, because a swap cannot be taken back |
+| The door: headings in capitals | **RETURN** | As written here. Whoever draws may show them large; the text itself has no capitals |
+| The door: "6 left, 3 up" | **RETURN** | *6 to the left, 3 up.* "6 left" also means "6 remain" |
+| The door: "Too large, or open somewhere far off. A room has 400 at most." | **RETURN** | *More than 400 inside, or open somewhere far off.* The old one has 63 characters |
+| The door: "Crumb stays. But something is open: 6 left." | **RETURN** | Two lines: `room.lives_open`, then `room.gap` |
+| The door: "A light and a chair are missing." | **RETURN** | *Two things are missing: Light, Chair.* Other languages cannot build the first one from pieces |
+| The door: sick ground | **RETURN** | *Sick ground is only 7 Blocks away. It needs 12.* Without the side; not in step 2 anyway |
+| Back walls: "32 left" | **RETURN** | *32 more* |
+| Back walls: "A Block stands before it." | **RETURN** | *in front of it*: "before" is also a time |
+| Back walls: "It needs a Block or a wall beside it." | **RETURN** | *a back wall*: walls are Blocks to a player |
+| Back walls: "This cannot be changed." | **RETURN** | *This has to stay.* The sentence of step 1, `refuse.protected` |
+| Back walls: the rest | **PASS** | *No glass left* is *You have nothing to make this wall from* |
+
 ## 5. The weapons of the lands, and what is only on paper
 
-*Still to come.*
+These have no `ItemKind` yet (but for the Snow Roller). The words wait for [ticket 2j](step-2.md) and need no change then, unless a rule changes.
+
+### The seven weapons
+
+| Key | Name | `.card` | `.trick` | `.thread` |
+|---|---|---|---|---|
+| `item.conker` | Conker | A chestnut on a string. It has beaten all the others. | Hold to swing it round you. Let go, and it flies. | Let the string wind round a post, and it goes on alone. |
+| `item.icicle` | Icicle | Cold and quick. It breaks, and that is the good part. | Every fourth hit leaves a splinter. Hit that, or a friend. | A friend's blow drives it in deepest. |
+| `item.thigh_bone` | Thigh Bone | Flies out and comes back. Somebody may want to play. | Every third time a small Mob brings it back. Hit it then. | From a boss it comes back by itself. |
+| `item.snow_roller` | Snow Roller | Rolls a ball of snow. The further, the bigger. | It lies there as a step. A blow sends it on. | A friend can hit your ball too. |
+| `item.camel_spit` | Camel Spit | It is what it says. It has no manners. | The third one goes in the eyes. | Leave it alone too long, and it spits at a friend. |
+| `item.cold_nose` | Cold Nose | A white animal. In the snow you see only its nose. | Stand still, and it hides. Its next bite is twice as hard. | It brings back what fell into a hole. |
+| `item.long_sting` | Long Sting | A whip with a sting. It also reaches behind a Mob. | Your helpers go for whom it stung. | When that one falls, the sting jumps to the next. |
+
+**These have no Tether move yet,** so the last column holds a third line, not `.thread`: its key is `.more`. The whip's mark, *+15%*, stands on the card as a number.
+
+### Materials
+
+| Key | Name | `.card` |
+|---|---|---|
+| `item.chestnut` | Chestnut | From a round tree of the Long Meadow. Mind your head. |
+| `item.ice` | Piece of ice | From a Frost Gulp or an Umbrella Bat. It does not melt. |
+| `item.bone` | Bone | From Nobody's Tracks. So there was somebody after all. |
+| `item.long_bone` | Long bone | From a Kind Shade. It held up the shade. |
+| `item.striped_skin` | Striped skin | From a Kind Shade. It looks like a good umbrella. |
+| `item.sacking` | Sacking | From a Pantomime Camel. It smells of two actors. |
+| `item.bandage` | Bandage | From a Loose End. There is always more of it. |
+| `item.dripstone` | Dripstone | It took nine hundred years. You took a minute. |
+| `item.leather` | Leather | From a Scatter Stone. It was a purse once. |
+| `item.crystal` | Crystal | From a Geode Crab. It rings when you tap it. |
+| `item.gem` | Gem | From a Geode Crab, with luck. It catches every light. |
+
+*Piece of ice,* because the Block is already called *Ice*, and both can lie in one bag.
+
+### Things to wear and to use
+
+| Key | Name | `.card` |
+|---|---|---|
+| `item.thumb_skates` | Thumb Skates | On ice you turn as easily as on grass. |
+| `item.parasol_hat` | Parasol Hat | Heat does not hurt you. Hold up, and you fall slower. |
+| `item.shopping_list` | Shopping List | Shows three things of this land that you have not met. |
+| `item.wooden_head` | Wooden Head | Half of a camel, and now a hat. The front half. |
+| `item.miners_bird` | Miner's Bird | A small light that flies to ore within 8 Blocks. |
+| `item.patience` | Patience | Stand still for 5 seconds: your next hit counts double. |
+| `item.good_pick_hand` | Good Pick Hand | Every tenth Block you dig falls at one stroke. |
+| `item.one_real_pebble` | One Real Pebble | Throw it, and it comes back. The others were not real. |
+| `item.bookends` | Bookends | A lamp in two halves. Put something between them. |
+| `item.big_spoon` | Big Spoon | Digs loose ground, three Blocks at a time. |
+
+## 6. Which names nobody has searched
+
+**Searched on 2026-12-25 and found nowhere,** in 26 game wikis, in the text of Terraria's wiki and among the names of games on Steam. *Zenith* went through as a test each time and was found. [What that cannot show](names-checked.md).
+
+- **Names of this sheet:** Brow Plate, Brow Guard, Umbrella Bat, Loose End (as a whole name), Bouncing Boots, Hard Head, Turnip Grin, Round Eyes, One More Coat, Felt Soles, Second Knot, Spare Fuse, Bucket and Spade, Thumb Skates, Parasol Hat, Wooden Head, Shopping List, Miner's Bird, Good Pick Hand, One Real Pebble, Big Spoon, Memory Lamp, Rest Potion.
+- **Materials:** Summer Gem, Moss Wool, Root Horn, Patch Cloth, Turnip Lantern, Dandelion Down, Frost Mint, Saltwort, Striped Skin, White Hide, Long Bone.
+- **Quests:** Hand on the Bun, Hang the Door.
+
+**Found, and what I think**
+
+| Name | Who has it | How strong |
+|---|---|---|
+| Hold Your Breath | A game on Steam; a small game in WarioWare | Stays: an everyday phrase, and ours is a thing to wear |
+| Soft Landing | World of Warcraft | Stays: an everyday phrase |
+| Patience | Three others, among them World of Warcraft and Final Fantasy | Stays: an ordinary word |
+| Bookends, Dripstone | One wiki each | Stay: ordinary words |
+| Visor (not taken) | Several games | – |
+
+The Mobs, the bosses and the weapons were searched before: [the names that were checked](names-checked.md).
+
+**Nobody has searched these.** I would leave most of them so: they are plain words for plain things.
+
+- **Plain words:** all Blocks and back walls; the materials that are not named above (jelly, honey, fur, claw, bone, sacking and so on); tree, pot, scrap heap, signpost and the other things of the World; the things of the *Lamplighter* set.
+- **To be searched, if Marketing uses them:** the *Reel* as the name of our hook, *Crumb* and *Peg* as names of people, *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
+
+**Too close to each other in our own sheets.** Not wrong, but a player may mix them up. The Game Designer's choice:
+
+| These two | My advice |
+|---|---|
+| *Patience* (to wear, step 2) and *Long Patience* (a boss) | Call the thing *Wait For It* |
+| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | Rename the later one |
+| *Hard Head* and *Wooden Head* (both step 2) | Leave: one is worn by a miner, one by a camel, and the pictures differ |
+
+*Wait For It* is not searched.
+
+## 7. What is still open
+
+**Words that are missing, because the thing is not settled yet**
+
+| What | Waits for |
+|---|---|
+| The stall's goods beyond The Other Boot, and that weapon's words | 2R, 2S |
+| The Lost Postman, his letters and *Returned Post* | 2T |
+| Nobody Home: the line when the house comes alive, when it sits down, and House furniture | 2L |
+| Each piece of Timber furniture and Peg's doors, if they become items of their own | 2J |
+| Hammer shapes | 2D |
+| What a Mob's card in the notebook shows beside its line | Step 4 |
+| Making a character: eyes, brow, metal, coat | Step 4 |
+
+**Where the sheets left something open, and what I wrote**
+
+1. **Which door Peg takes.** I wrote *any door will do*. If it has to be a Timber door, only `quest.door.where` changes.
+2. **"Since the third Bright".** I wrote *since Bright 3*, because a number needs no list of words. Somebody must save the day on which a Resident moved in.
+3. **The seven weapons of the lands have no Tether move** in [their table](weapons-by-step.md#step-2): see section 5. The Game Designer's.
+4. **The notebook's voice.** Is it nobody's, or does somebody write it? One line, the Lucky Gulp's, depends on it.
+5. **Names over 22 letters** for later brow plates of one Class: [section 2](#2-the-brow-plate-which-was-the-lamp-cage).
