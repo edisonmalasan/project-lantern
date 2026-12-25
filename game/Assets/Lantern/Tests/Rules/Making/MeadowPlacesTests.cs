@@ -266,6 +266,9 @@ namespace Lantern.Tests.Rules
             {
                 Assert.AreEqual(made.Plan.Surface[hook.X] + 7, hook.Y, $"{of}: {hook}");
                 Assert.IsTrue(made.Walk.ReachesAndReturns(new Spot(hook.X, hook.Y - 6)), $"{of}: under {hook}");
+                // Nothing is between the ground and the hook, so the thread takes it from there.
+                for (int y = hook.Y - 6; y <= hook.Y; y++)
+                    Assert.AreEqual(BlockKind.None, made.World[new Spot(hook.X, y)].Kind, $"{of}: under {hook}, row {y}");
                 Assert.IsTrue(hook.X > grove.X && hook.X < grove.Right, $"{of}: {hook}");
             }
             for (int i = 1; i < hooks.Length; i++)
@@ -306,7 +309,10 @@ namespace Lantern.Tests.Rules
                 for (int up = 0; up < tree.Size; up++)
                     Assert.AreEqual(BlockKind.None, made.World[new Spot(tree.Spot.X, tree.Spot.Y + up)].Kind, at);
                 // Those of the dark wood have their own rule.
-                if (i > 0 && !(tree.Spot.X >= wood.X && tree.Spot.X <= wood.Right))
+                bool isInWood = wood.X <= tree.Spot.X && tree.Spot.X <= wood.Right;
+                if (!isInWood)
+                    Assert.That(tree.Size, Is.InRange(5, 8), at);
+                if (i > 0 && !(isInWood && trees[i - 1].Spot.X >= wood.X))
                     Assert.GreaterOrEqual(tree.Spot.X - trees[i - 1].Spot.X, 3, at);
                 Assert.IsFalse(made.Plan.Finds.Any(find => find.Kind == FindKind.Hook && find.Spot.Y == Flat + 7
                     && Math.Abs(find.Spot.X - tree.Spot.X) < 2 && !(find.Spot.X >= wood.X && find.Spot.X <= wood.Right)), $"{at}: at the foot of an oak");

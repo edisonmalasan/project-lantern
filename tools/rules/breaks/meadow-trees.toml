@@ -101,3 +101,15 @@ name = "a tree keeps away from those of the dark wood"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
 old = 'Math.Abs(find.Spot.X - x) < recipe.MeadowTreesApart.Least)'
 new = 'false)'
+
+[[break]]
+name = "a tree is 5 high at the least"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'MeadowTreeHeight = new Amount(5, 8)'
+new = 'MeadowTreeHeight = new Amount(4, 8)'
+
+[[break]]
+name = "a tree is 8 high at the most"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'MeadowTreeHeight = new Amount(5, 8)'
+new = 'MeadowTreeHeight = new Amount(5, 9)'
