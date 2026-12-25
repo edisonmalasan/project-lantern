@@ -1,4 +1,4 @@
-# A boss with several parts (#74): what everybody hears of them, and which one a hit is on.
+# A boss with several parts (#74): what everybody hears of them, which one a hit is on, and a thread on one.
 
 [[break]]
 name = "the parts are told at once"
@@ -171,19 +171,19 @@ new = "(byte)(reader.ReadByte() / 255) : (byte)0);"
 [[break]]
 name = "any part may be hit"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "there.PartBodies.TryGetValue(target.Part, out PartThere part)\n                ? part.Body"
-new = "there.PartBodies.Values.FirstOrDefault() is PartThere part\n                ? part.Body"
+old = "BodyOfPart(HitTarget target) => PartAt(target.Number, target.Part)?.Body;"
+new = "BodyOfPart(HitTarget target) => (PartAt(target.Number, target.Part) ?? PartAt(target.Number, 2))?.Body;"
 
 [[break]]
 name = "one swing hurts one little one"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "(byte)(of ?? target.Part)"
-new = "(byte)(of ?? 1)"
+old = "?.Of ?? target.Part)"
+new = "?.Of ?? 1)"
 
 [[break]]
 name = "one swing hurts the bulge and its body"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "(byte)(of ?? target.Part)"
+old = "(byte)(PartAt(target.Number, target.Part)?.Of ?? target.Part)"
 new = "target.Part"
 
 [[break]]
@@ -213,14 +213,14 @@ new = "var key = (target.On, target.Number, (byte)0);"
 [[break]]
 name = "what cannot be hit is hit"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "there.PartBodies.Remove(part);\n                return;"
+old = "LosePart(there, (byte)part);\n                return;"
 new = "return;"
 
 [[break]]
 name = "a part that is gone is hit"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "            Follow(target, null);\n            there.PartBodies.Remove(part);"
-new = "            Follow(target, null);"
+old = "            LosePart(there, part);"
+new = ""
 
 [[break]]
 name = "the next with its number was where it was"
@@ -263,3 +263,57 @@ name = "a fist's hit is on something else"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = "near.Find(one => EnemyOf(one.Target) == enemy)"
 new = "near.Find(one => one.Target.Number == enemy)"
+
+[[break]]
+name = "a thread on a part does not say which"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(end.Part);"
+new = "writer.Write((byte)1);"
+
+[[break]]
+name = "no message may have a thread on a part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)ThreadTo.BossPart) switch"
+new = "(int)ThreadTo.Lamp) switch"
+
+[[break]]
+name = "threads on all parts are the same"
+file = "game/Assets/Lantern/Rules/ThreadEnd.cs"
+old = " && Part == other.Part;"
+new = ";"
+
+[[break]]
+name = "any part holds a thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "!part.HoldsThread ? Refusal.HoldsNoThread\n            : "
+new = ""
+
+[[break]]
+name = "a part is held from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "asked.There.IsWithin(threadTuning.Reach + MobBehind, part.Body.X, part.Body.Y) ? Refusal.None\n            : Refusal.TooFar;"
+new = "Refusal.None;"
+
+[[break]]
+name = "a part is held only from where it is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "threadTuning.Reach + MobBehind, part.Body.X"
+new = "threadTuning.Reach, part.Body.X"
+
+[[break]]
+name = "it holds no thread any longer, but the threads stay"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "if (!holdsThread)\n                EndThreadsOn(ThreadEnd.OnBossPart(boss, (byte)part));"
+new = ""
+
+[[break]]
+name = "every step ends all threads on it"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "if (!holdsThread)\n                EndThreadsOn"
+new = "if (part > 0)\n                EndThreadsOn"
+
+[[break]]
+name = "the threads stay on a part that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "EndThreadsOn(ThreadEnd.OnBossPart(there.Now.Boss, part));"
+new = ";"

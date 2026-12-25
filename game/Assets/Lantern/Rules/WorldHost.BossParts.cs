@@ -12,6 +12,7 @@ namespace Lantern.Rules
         {
             public Body Body;
             public int? Of;
+            public bool HoldsThread;
         }
 
         /// <summary>The parts of this boss as they were set last.</summary>
@@ -39,38 +40,43 @@ namespace Lantern.Rules
         /// Where the Host has this part of the boss now. Null for what cannot be hit. Call it as often as it moves, for a part
         /// that was set. partOf: a blow is on it or on that one, never on both, as with a bulge and the body it is in; 0 is the
         /// boss himself. Without it, it is a body of its own: one swing through two of those hurts each.
+        /// holdsThread: a thread takes hold of it: count them with HoldersOf(ThreadEnd.OnBossPart). All let go when the part is
+        /// gone, is nowhere, or no longer holds one.
         /// </summary>
-        public void SeeBossPart(int boss, int part, Body? body, int? partOf = null)
+        public void SeeBossPart(int boss, int part, Body? body, int? partOf = null, bool holdsThread = false)
         {
             BossThere there = Fighting(boss);
             if (there.Parts.All(one => one.Number != part))
                 throw new InvalidOperationException("The boss has no such part.");
             if (!(body is Body at))
             {
-                there.PartBodies.Remove(part);
+                LosePart(there, (byte)part);
                 return;
             }
             if (!there.PartBodies.TryGetValue(part, out PartThere seen))
                 there.PartBodies.Add(part, seen = new PartThere());
             seen.Body = at;
             seen.Of = partOf;
+            seen.HoldsThread = holdsThread;
+            if (!holdsThread)
+                EndThreadsOn(ThreadEnd.OnBossPart(boss, (byte)part));
         }
 
-        private Body? BodyOfPart(HitTarget target) =>
-            bosses.TryGetValue(target.Number, out BossThere there) && there.PartBodies.TryGetValue(target.Part, out PartThere part)
-                ? part.Body
-                : (Body?)null;
+        // Nothing can be done to it now.
+        private void LosePart(BossThere there, byte part)
+        {
+            there.PartBodies.Remove(part);
+            EndThreadsOn(ThreadEnd.OnBossPart(there.Now.Boss, part));
+        }
+
+        private PartThere PartAt(int boss, byte part) =>
+            bosses.TryGetValue(boss, out BossThere there) && there.PartBodies.TryGetValue(part, out PartThere at) ? at : null;
+
+        private Body? BodyOfPart(HitTarget target) => PartAt(target.Number, target.Part)?.Body;
 
         // The number the weapons know a target by. One blow hurts only one of those that have the same.
-        private int EnemyOf(HitTarget target)
-        {
-            if (target.Part == 0)
-                return target.Enemy;
-            int? of = bosses.TryGetValue(target.Number, out BossThere there) && there.PartBodies.TryGetValue(target.Part, out PartThere part)
-                ? part.Of
-                : null;
-            return HitTarget.BossPart(target.Number, (byte)(of ?? target.Part)).Enemy;
-        }
+        private int EnemyOf(HitTarget target) => target.Part == 0 ? target.Enemy
+            : HitTarget.BossPart(target.Number, (byte)(PartAt(target.Number, target.Part)?.Of ?? target.Part)).Enemy;
 
         // What of a boss is a body of its own.
         private IEnumerable<(HitTarget Target, Body Body)> BodiesOfBosses() =>
@@ -90,7 +96,7 @@ namespace Lantern.Rules
             HitTarget target = HitTarget.BossPart(there.Now.Boss, part);
             Weapons.Doors.Gone(target.Enemy);
             Follow(target, null);
-            there.PartBodies.Remove(part);
+            LosePart(there, part);
         }
 
         // It does not fight any longer. Every PC knows by itself that they are gone then.

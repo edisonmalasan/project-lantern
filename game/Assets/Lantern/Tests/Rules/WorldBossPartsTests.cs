@@ -288,6 +288,105 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (OnPart(1), weapon == ItemKind.WalkingKettle ? 9 : GrumpyBox.Damage) }, struck);
         }
 
+        // ---- A thread on the bulge
+
+        private static readonly ThreadEnd OnBulge = ThreadEnd.OnBossPart(Uncle.Number, 4);
+
+        private void Bulges(float x = 164, bool holdsThread = true) =>
+            host.SeeBossPart(Uncle.Number, 4, new Body(x, Ground + 1, 2, 2), 1, holdsThread);
+
+        [Test]
+        public void ThreadsHoldTheBulgeAndTheHostCountsThem([Values] bool isTheHosts)
+        {
+            Pc reed = isTheHosts ? JoinedHere(9, 160.5f, With()) : Joined(1), friend = Joined(2, 163.5f);
+            ThreeLittleOnes();
+            SetParts(Part(1), Part(2), Part(3), Part(4, 0, kind: 2), Part(5, 0, kind: 2));
+            Bulges();
+            host.SeeBossPart(Uncle.Number, 5, new Body(164, Ground + 1, 2, 2), 1, true);
+            Play(1);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(OnBulge, reed.Body));
+            Play(0.5);
+            CollectionAssert.AreEqual(new[] { reed.Player }, host.HoldersOf(OnBulge));
+            friend.Guest.Hold(OnBulge, friend.Body);
+            for (int step = 0; step < 25; step++)
+            {
+                Bulges(164 + step / 25f);
+                PlayATick();
+            }
+            CollectionAssert.AreEquivalent(new[] { reed.Player, 2 }, host.HoldersOf(OnBulge), "also while it moves");
+            CollectionAssert.IsEmpty(host.HoldersOf(ThreadEnd.OnBossPart(Uncle.Number, 5)));
+            foreach (Pc pc in pcs)
+                Assert.AreEqual((OnBulge, OnBulge), (pc.Guest.Threads[reed.Player], pc.Guest.Threads[2]), $"player {pc.Player}");
+            AssertHolds(Joined(3), reed.Player);
+
+            reed.Guest.LetGo(reed.Body);
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { 2 }, host.HoldersOf(OnBulge));
+            // A tap does nothing to it, and is no letting go.
+            Assert.AreEqual(Refusal.NothingThere, friend.Guest.Pull(OnBulge, friend.Body));
+            Assert.AreEqual(OnBulge, friend.Guest.Held);
+
+            void AssertHolds(Pc pc, int player) => Assert.AreEqual(OnBulge, pc.Guest.Threads[player], "who comes in later sees it");
+        }
+
+        [Test]
+        public void AllLetGoOfTheBulgeWhenItIsGone([Range(1, 4)] int how)
+        {
+            Pc reed = Joined(1), friend = JoinedHere(2, 163.5f, With());
+            ThreeLittleOnes();
+            SetParts(Part(1), Part(2), Part(3), Part(4, 0, kind: 2));
+            Bulges();
+            Play(1);
+            var lost = new List<ThreadLoss>();
+            foreach (Pc pc in pcs)
+            {
+                pc.Guest.ThreadLost += lost.Add;
+                pc.Guest.Hold(OnBulge, pc.Body);
+            }
+            Play(0.5);
+            Assert.AreEqual(2, host.HoldersOf(OnBulge).Count);
+            switch (how)
+            {
+                case 1:
+                    SetParts(Part(1), Part(2), Part(3));
+                    break;
+                case 2:
+                    host.SeeBossPart(Uncle.Number, 4, null);
+                    break;
+                case 3:
+                    Bulges(holdsThread: false);
+                    break;
+                default:
+                    host.SetBoss(host.BossNow(Uncle.Number).Value.In(BossPhase.Beaten, now));
+                    break;
+            }
+            CollectionAssert.IsEmpty(host.HoldersOf(OnBulge));
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { ThreadLoss.Ended, ThreadLoss.Ended }, lost);
+            foreach (Pc pc in pcs)
+                Assert.AreEqual((0, true), (pc.Guest.Threads.Count, pc.Guest.Held.IsNothing));
+        }
+
+        [Test]
+        public void AThreadHoldsOnlyWhatHoldsOneAndIsInReach()
+        {
+            Pc reed = Joined(1);
+            ThreeLittleOnes();
+            SetParts(Part(1), Part(2), Part(3), Part(4, 0, kind: 2));
+            float reach = new ThreadTuning().Reach;
+            HoldsNot(reed, OnBulge, Refusal.NothingThere);
+            HoldsNot(reed, ThreadEnd.OnBossPart(Uncle.Number, 1), Refusal.HoldsNoThread);
+            HoldsNot(reed, ThreadEnd.OnBossPart(Uncle.Number, 9), Refusal.NothingThere);
+            HoldsNot(reed, ThreadEnd.OnBossPart(7, 4), Refusal.NothingThere);
+            Bulges(160.5f + reach + 4.3f);
+            HoldsNot(reed, OnBulge, Refusal.TooFar);
+            // Their PC may have seen it a little nearer.
+            Bulges(160.5f + reach + 3.7f);
+            reed.Guest.Hold(OnBulge, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(OnBulge, host.ThreadOf(1));
+        }
+
         // ---- What cannot be
 
         [Test]

@@ -255,17 +255,20 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart)
                 writer.Write(end.Id);
+            if (end.To == ThreadTo.BossPart)
+                writer.Write(end.Part);
         }
 
-        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Lamp) switch
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.BossPart) switch
         {
             ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
             ThreadTo.Player => ThreadEnd.OnPlayer(reader.ReadInt32()),
             ThreadTo.Mob => ThreadEnd.OnMob(reader.ReadInt32()),
             ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
+            ThreadTo.BossPart => ThreadEnd.OnBossPart(reader.ReadInt32(), reader.ReadByte()),
             _ => default
         };
 
