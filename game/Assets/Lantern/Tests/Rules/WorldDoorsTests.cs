@@ -405,13 +405,18 @@ namespace Lantern.Tests.Rules
             Refused("401 Spots", (1, 0x91), (2, 1));
             Refused("higher than it is large", (3, 31));
             Refused("sick 13 away", (5, 13));
-            Refused("a gap, perhaps", (6, 2));
             Refused("somebody unknown lives there", (8, 3), (9, 1));
             Refused("somebody since never", (8, 1));
             Refused("nobody since a while", (9, 1));
             Refused("before the World began", (8, 1), (16, 0x80));
             Refused("nobody, since before the World began", (16, 0x80));
             Refused("somebody unknown waits", (17, 3));
+            // A gap, perhaps: neither yes nor no, and then its Spot, as after a yes.
+            var perhaps = (byte[])good.Clone();
+            perhaps[start] = 0;
+            perhaps[start + 6] = 2;
+            reed.Guest.Hear(perhaps.Take(start + 7).Concat(new byte[4]).Concat(perhaps.Skip(start + 7)).ToArray());
+            Assert.AreEqual(says, All(reed.Guest.DoorSays), "a gap, perhaps");
             reed.Guest.Hear(good.Append((byte)0).ToArray());
             reed.Guest.Hear(good.SkipLast(1).ToArray());
             Assert.AreEqual(says, All(reed.Guest.DoorSays));

@@ -100,6 +100,12 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(1, reed.Guest.Residents.Count);
                 Assert.AreEqual(Baker, reed.Guest.Residents[ResidentKind.Crumb].Feet);
             }
+            // In the top row there is no room for the head.
+            byte[] top = (byte[])first.Clone();
+            top[3] = 42;
+            System.BitConverter.GetBytes((ushort)(truth.Height - 1)).CopyTo(top, 5);
+            reed.Guest.Hear(top);
+            Assert.AreEqual(Baker, reed.Guest.Residents[ResidentKind.Crumb].Feet);
         }
 
         [Test]
@@ -295,6 +301,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(third.Guest.Threads[1].IsWake);
             Assert.AreEqual(ResidentAct.Stopped, third.Guest.Residents[ResidentKind.Crumb].Act);
             host.Tick(0.5);
+            Assert.IsEmpty(third.Guest.Threads, "every hold ends with the wake, not at the next tick");
             wick.Guest.Hold(end, wick.Body);
             host.Tick(1);
             Assert.AreEqual((3, 2, 1, 1), (Life(1).Light, Life(2).Light, saves, follows));

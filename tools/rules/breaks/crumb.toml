@@ -195,8 +195,8 @@ new = ""
 [[break]]
 name = "restoration needs no save"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "ResidentChanged?.Invoke();"
-new = ""
+old = "TellEverybody(AboutResident(Crumb.Value));\n            SaveResidents();"
+new = "TellEverybody(AboutResident(Crumb.Value));"
 
 [[break]]
 name = "the next dig does not try again"
