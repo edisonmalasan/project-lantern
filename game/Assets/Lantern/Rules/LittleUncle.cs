@@ -251,6 +251,10 @@ namespace Lantern.Rules
 
         public LittleUncle Of(int owner) => all.Find(one => one.Owner == owner);
 
+        /// <summary>Whether this player's is in this Spot: pouring him there calls him back.</summary>
+        public bool IsAt(int owner, Spot spot) =>
+            Of(owner) is { } there && LittleUncle.IsAt(there.Body, spot.X + 0.5f, spot.Y + 0.5f);
+
         /// <summary>
         /// Pours this player's into a Spot that LittleHole.CanPour, wherever he was. False if it is too soon.
         /// </summary>

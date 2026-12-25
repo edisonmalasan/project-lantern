@@ -22,7 +22,7 @@ namespace Lantern.Rules
             // Only his own baton pours him, and each swing once.
             if (made.Blow.Weapon != ItemKind.LittleUncle || made.Blow.Held != ItemKind.LittleUncle || made.Planted)
                 return HitRefusal.UnknownUse;
-            if (Uncles.Of(player) is { } there && LittleUncle.IsAt(there.Body, spot.X + 0.5f, spot.Y + 0.5f))
+            if (Uncles.IsAt(player, spot))
                 Uncles.Remove(player);
             else
             {

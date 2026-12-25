@@ -286,12 +286,12 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(objects[spot]);
         }
 
-        // The bridge lies in the row under the grass. A lamp takes three Spots, a box needs two, and a second Little Uncle one.
+        // The bridge lies in the row under the grass. A lamp takes three Spots, a box needs two, and a second Little Uncle would lie in the same place.
         [TestCase(LeftThing.Lamp, 2, false)]
         [TestCase(LeftThing.Lamp, 3, false)]
         [TestCase(LeftThing.Box, 2, false)]
         [TestCase(LeftThing.Box, 3, true)]
-        [TestCase(LeftThing.Uncle, 2, true)]
+        [TestCase(LeftThing.Uncle, 2, false)]
         public void OnTheGroundOfTheHoleStandsOnlyWhatFitsUnderTheBridge(LeftThing what, int deep, bool fits)
         {
             int floor = Ground - deep;
@@ -321,6 +321,49 @@ namespace Lantern.Tests.Rules
                     : what == LeftThing.Box ? objects.Boxes.Of(2) != null
                     : UncleOf(friend) != null;
             }
+        }
+
+        [Test]
+        public void OnesOwnBridgeIsNotInTheWayWhenHeIsPouredAnewUnderIt()
+        {
+            for (int x = 162; x < 166; x++)
+                for (int y = Ground - 3; y < Ground; y++)
+                    truth[new Spot(x, y)] = default;
+            Pc reed = Pourer(true);
+            Pour(reed, new Spot(163, Ground - 3));
+            Fight(1);
+            Pour(reed, new Spot(164, Ground - 3));
+            Assert.AreEqual((LittleShape.Bridge, new Spot(164, Ground - 3)), (UncleOf(reed).Shape, UncleOf(reed).Hole.From));
+        }
+
+        // Two holes become one, 6 wide, and both lie across it.
+        [Test]
+        public void OneIsCalledBackAlsoWhereAnothersBridgeLies()
+        {
+            foreach (int x in new[] { 161, 162, 164, 165, 166 })
+                truth[new Spot(x, Ground - 1)] = default;
+            Pc reed = Pourer(true), friend = JoinedHere(2, 160.5f, Armed(ItemKind.LittleUncle));
+            Pour(friend, new Spot(162, Ground - 1));
+            Pour(reed, new Spot(165, Ground - 1));
+            Fight(0.6);
+            Assert.AreEqual((LittleShape.Hill, LittleShape.Bridge), (UncleOf(friend).Shape, UncleOf(reed).Shape));
+            truth[new Spot(163, Ground - 1)] = default;
+            Fight(0.6);
+            Assert.AreEqual((LittleShape.Bridge, UncleOf(friend).Body), (UncleOf(friend).Shape, UncleOf(reed).Body));
+
+            Pour(reed, new Spot(165, Ground - 1));
+            Assert.IsNull(UncleOf(reed));
+            Pour(friend, new Spot(162, Ground - 1));
+            Assert.IsNull(UncleOf(friend));
+        }
+
+        [Test]
+        public void OutsideTheWorldNobodyIsPoured()
+        {
+            Pc reed = Pourer(true);
+            Pour(reed, new Spot(int.MaxValue, int.MaxValue));
+            Pour(reed, new Spot(int.MinValue, 0));
+            Assert.IsNull(UncleOf(reed));
         }
 
         [Test]

@@ -54,6 +54,16 @@ namespace Lantern.Rules
         // Nobody builds in a bridge. except: a player whose own does not count.
         private bool IsBridged(Spot spot, int? except = null) => Weapons.Uncles.All.Any(uncle => uncle.Owner != except && uncle.Bridges(spot));
 
+        // Another's uncle, who would lie across the same hole, meets it too. Who calls his own back puts nothing there.
+        private bool MeetsABridge(int player, LeftThing what, Spot spot)
+        {
+            if (what != LeftThing.Uncle)
+                return RoomFor(what, spot).Any(one => IsBridged(one));
+            // Two mouths are the same or have no Spot in common, so one Spot says it.
+            return !Weapons.Uncles.IsAt(player, spot) && world.Contains(spot)
+                && IsBridged(LittleHole.Measure(world, spot).Mouth, player);
+        }
+
         private void TellUncles()
         {
             LittleState[] there = Weapons.Uncles.All.Select(LittleState.Of).ToArray();

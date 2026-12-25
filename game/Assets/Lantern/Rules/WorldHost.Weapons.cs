@@ -155,7 +155,7 @@ namespace Lantern.Rules
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
                 : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
-                : what != LeftThing.Flame && RoomFor(what, spot).Any(one => IsBridged(one, what == LeftThing.Uncle ? asked.Player : (int?)null)) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && MeetsABridge(asked.Player, what, spot) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : what == LeftThing.Uncle ? Weapons.Pour(asked.Player, use, world, spot, asked.Seen, clock)

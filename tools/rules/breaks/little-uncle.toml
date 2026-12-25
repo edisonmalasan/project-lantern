@@ -288,7 +288,7 @@ new = ''
 [[break]]
 name = "he never comes back when pointed at"
 file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
-old = 'LittleUncle.IsAt(there.Body, spot.X + 0.5f, spot.Y + 0.5f)'
+old = 'Uncles.IsAt(player, spot)'
 new = 'false'
 
 [[break]]
@@ -467,8 +467,8 @@ new = '.Any(one => false))'
 
 [[break]]
 name = "a box goes into the bridge"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'RoomFor(what, spot).Any(one => IsBridged(one, what == LeftThing.Uncle ? asked.Player : (int?)null))'
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'RoomFor(what, spot).Any(one => IsBridged(one))'
 new = 'false'
 
 [[break]]
@@ -496,13 +496,25 @@ old = 'what == LeftThing.Box ? 2 : 1)'
 new = 'what == LeftThing.Box ? 3 : 1)'
 
 [[break]]
-name = "Little Uncle needs as much room as a box"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'what == LeftThing.Box ? 2 : 1)'
-new = '2)'
+name = "two bridges are poured into one place"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'IsBridged(LittleHole.Measure(world, spot).Mouth, player)'
+new = 'false'
 
 [[break]]
-name = "nobody calls his own bridge back"
+name = "only where he is poured counts, not where he lies"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'LittleHole.Measure(world, spot).Mouth'
+new = 'spot'
+
+[[break]]
+name = "nobody calls his uncle back from under another bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = '!Weapons.Uncles.IsAt(player, spot) && '
+new = ''
+
+[[break]]
+name = "his own old bridge is in the way of the new one"
 file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
 old = 'uncle.Owner != except'
 new = 'true'
