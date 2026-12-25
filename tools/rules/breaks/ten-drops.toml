@@ -104,14 +104,15 @@ new = 'drop.Gone = wall != null;'
 [[break]]
 name = "a Block does not end them"
 file = "game/Assets/Lantern/Rules/TenDrops.cs"
-old = 'CellHit? wall = CellCast.First(world, drop.X, drop.Y, toX, toY, Shot.Radius, false);'
-new = 'CellHit? wall = null;'
+old = '''
+            CellCast.First(world, drop.X, drop.Y, drop.X + drop.WayX * far, drop.Y + drop.WayY * far, Shot.Radius, false);'''
+new = ' null;'
 
 [[break]]
 name = "a Platform ends them"
 file = "game/Assets/Lantern/Rules/TenDrops.cs"
-old = 'toX, toY, Shot.Radius, false)'
-new = 'toX, toY, Shot.Radius, true)'
+old = 'drop.Y + drop.WayY * far, Shot.Radius, false)'
+new = 'drop.Y + drop.WayY * far, Shot.Radius, true)'
 
 [[break]]
 name = "every hit is told as the first piece"
@@ -225,3 +226,15 @@ name = "a throw may name more than ten"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = 'ReadUpTo(reader, TenDrops.Count)'
 new = 'reader.ReadByte()'
+
+[[break]]
+name = "the lowest of the fan are lost on the ground"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'wall != null && own >= 0'
+new = 'false'
+
+[[break]]
+name = "a drop flies a step too far"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '(float)Math.Min(step, drop.Until - (age - step))'
+new = '(float)step'

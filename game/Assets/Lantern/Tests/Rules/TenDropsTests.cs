@@ -200,6 +200,21 @@ namespace Lantern.Tests.Rules
                 Assert.That(drops.Drops.Select(one => one.X), Is.All.InRange(32.5f, 33f));
         }
 
+        // Whoever stands has the ground just under the hand, and the fan goes 30 degrees down.
+        [TestCase(31.5f)]
+        [TestCase(33f)]
+        [TestCase(38f)]
+        public void FromTheGroundNoneIsLostAtTheThrowersFeet(float x)
+        {
+            for (int at = 0; at < 60; at++)
+                world[new Spot(at, 29)] = new Block(BlockKind.Stone);
+            const float hand = 30.4f;
+            var mob = (HitTarget.Mob(1), new Body(x, 30.6f, 1.6f, 1.2f));
+            var drops = new DropThrow(new Blow(1, 1, Drops, Drops, X, hand, 1, 0, Thrown, aims: Enumerable.Repeat(HitTarget.Mob(1), 6).ToArray()));
+
+            Assert.AreEqual(6, Fly(drops, mob).Count);
+        }
+
         [Test]
         public void WhoLeansOnTheBlockIsStillHit()
         {
