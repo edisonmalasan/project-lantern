@@ -11,7 +11,21 @@ namespace Lantern.Tests.Rules
     {
         private const int Flat = 190, From = 208, To = 591, Down = 177;
 
-        internal static MadeWorld Make(int seed) => WorldMaker.Make((ulong)seed, WorldRecipe.Larger);
+        private static readonly Dictionary<int, MadeWorld> Kept = new Dictionary<int, MadeWorld>();
+
+        // Many tests look at the same hundred Worlds, so each is made once. To look at only: whoever changes one makes their own.
+        internal static MadeWorld Make(int seed)
+        {
+            lock (Kept)
+            {
+                if (Kept.TryGetValue(seed, out MadeWorld kept))
+                    return kept;
+                MadeWorld made = WorldMaker.Make((ulong)seed, WorldRecipe.Larger);
+                if (seed <= 100)
+                    Kept.Add(seed, made);
+                return made;
+            }
+        }
 
         internal static MeadowLayout LayoutOf(WorldPlan plan)
         {

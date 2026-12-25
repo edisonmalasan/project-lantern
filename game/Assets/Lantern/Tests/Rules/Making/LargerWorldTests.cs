@@ -101,7 +101,9 @@ namespace Lantern.Tests.Rules
                         : spot.Y <= 30 ? kind == BlockKind.HardStone
                         : spot.Y > 38 ? kind == BlockKind.Stone
                         : kind == BlockKind.HardStone || kind == BlockKind.Stone);
-                if (!fits || block.Shape != BlockShape.Full)
+                // A corner of a ceiling may be cut: CityChecksTests.
+                bool isCorner = block.Shape == BlockShape.CeilingRisesLeft || block.Shape == BlockShape.CeilingRisesRight;
+                if (!fits || block.Shape != BlockShape.Full && !isCorner)
                 {
                     wrong = $"{of}: {block.Kind}, wall {block.Wall}, {block.Shape} at {spot}";
                     break;
