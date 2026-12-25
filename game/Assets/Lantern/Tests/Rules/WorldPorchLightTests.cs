@@ -561,6 +561,10 @@ namespace Lantern.Tests.Rules
                     case 7:
                         if (Mobs.Has(moth))
                             Mobs.Set(moth, Mobs[moth].Doing(MobAct.Strikes, now, 160, Ground));
+                        // It flies at whoever has moths round them.
+                        Fight(0.3);
+                        foreach (Pc one in here.Where(one => one.Guest.StopsLeft(now) > 0 && one.Guest.Mobs.ContainsKey(moth)))
+                            one.Guest.StopShot(HurtBy.Mob(moth, one.Guest.Mobs[moth]), random.Next(5), now, one.Body);
                         break;
                     case 8:
                         HitsWithAMoth(pc, HitTarget.Mob(Mobs.Ids.ElementAt(random.Next(Mobs.Ids.Count()))));
