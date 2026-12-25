@@ -619,6 +619,16 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(165, host.Ice.Single().Right, 0.01f);
         }
 
+        // Its front is in the middle of a column whose ground is sound: only that it did not get away says that there is none.
+        [Test]
+        public void StoppedAsItComesDownItLeavesNone()
+        {
+            Pc reed = Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161.9f, 0));
+            Play(0.3);
+            Assert.AreEqual((0, 0), (host.Ice.Count(), reed.Guest.Ice.Count));
+        }
+
         [Test]
         public void AFourthStripReplacesTheFirstOfTheSameGulp()
         {
