@@ -1490,8 +1490,6 @@ namespace Lantern.Tests.Rules
             Bad(24, 37, 2);
             Bad(26, 0, 0);
             Bad(26, 0, 33);
-            Bad(26, 17, 0);
-            Bad(26, 17, (byte)(HitOn.Roller + 1));
             Bad(26, 23, never);
             foreach (int at in new[] { 16, 20, 24, 28 })
                 Bad(27, at, nan);
@@ -1502,6 +1500,9 @@ namespace Lantern.Tests.Rules
             Bad(28, 0, 5);
             Bad(28, 9, (byte)(CellSide.Slope + 1));
             Bad(31, 4, never);
+            // On nothing, and on what has no name: they have no part, the byte after the number of a Mob.
+            foreach (byte on in new byte[] { 0, (byte)(HitOn.Roller + 1) })
+                host.Hear(1, good[26].Take(32).Append(on).Concat(good[26].Skip(33).Take(4)).Concat(good[26].Skip(38)).ToArray());
             // A list whose length is right and whose count is not.
             host.Hear(1, good[26].Take(15).Append((byte)0).ToArray());
             host.Hear(1, good[26].Take(15).Append((byte)33).Concat(Enumerable.Range(0, 33).SelectMany(i => good[26].Skip(16))).ToArray());
