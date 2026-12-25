@@ -165,7 +165,7 @@ namespace Lantern.Tests.Rules
             Dig(saved, 8, 9);
             byte[] sixth = FileOf(saved);
             // How many have something to stand there. Of the ground: how many bosses, which, how many Spots, and one of 10 bytes.
-            sixth = sixth.SkipLast(4 + NoRooms.Length + 2 + 2 + 2 + 4 + 10 + 4 + saved.Bosses.Pack().Length + 8).ToArray();
+            sixth = sixth.SkipLast(4 + NoRooms.Length + 2 + 2 + 2 + 4 + 12 + 4 + saved.Bosses.Pack().Length + 8).ToArray();
             sixth[5] = 6;
 
             foreach (SavedWorld opened in new[] { Open(Closed(sixth)), Open(Convert.FromBase64String(LandFactsTests.SixthWorld)) })
@@ -251,8 +251,10 @@ namespace Lantern.Tests.Rules
         private static byte[] Ground(int boss, int count, params byte[][] spots) =>
             Two(boss).Concat(BitConverter.GetBytes(count)).Concat(spots.SelectMany(spot => spot)).ToArray();
 
-        private static byte[] Was(int x, int y, int kind = (int)BlockKind.Silt, int wall = 1, int shape = 0, int marks = 0) =>
-            Two(x).Concat(Two(y)).Concat(Two(kind)).Concat(Two(wall)).Append((byte)shape).Append((byte)marks).ToArray();
+        private static byte[] Was(int x, int y, int kind = (int)BlockKind.Silt, int wall = 1, int shape = 0, int marks = 0,
+            byte paint = 0, byte wallPaint = 0) =>
+            Two(x).Concat(Two(y)).Concat(Two(kind)).Concat(Two(wall)).Append((byte)shape).Append((byte)marks)
+                .Append(paint).Append(wallPaint).ToArray();
 
         [Test]
         public void ADamagedHourAndDamagedGroundAreRefused()
@@ -261,7 +263,7 @@ namespace Lantern.Tests.Rules
             byte[] start = FileOf(saved).SkipLast(4 + NoneYet.Length).ToArray(), nobody = Part(new WorldBosses(new WorldClock()).Pack()).ToArray();
             byte[] With(double time, int count, params byte[][] grounds) =>
                 Closed(start.Concat(BitConverter.GetBytes(time)).Concat(nobody).Concat(Two(count)).Concat(grounds.SelectMany(ground => ground)).Concat(Two(0)).Concat(NoRooms));
-            byte[] good = With(77.5, 2, Ground(Uncle.Number, 1, Was(8, 9)), Ground(Newer, 1, Was(8, 9, (int)BlockKind.Brick, 0, 1, 11)));
+            byte[] good = With(77.5, 2, Ground(Uncle.Number, 1, Was(8, 9, paint: 27, wallPaint: 13)), Ground(Newer, 1, Was(8, 9, (int)BlockKind.Brick, 0, 1, 11)));
             Assert.AreEqual(BodyOf(good), BodyOf(Open(good)), "This is how it is written.");
             Assert.AreEqual(77.5, Open(good).Clock.Time);
 
@@ -282,6 +284,8 @@ namespace Lantern.Tests.Rules
             Damaged(With(0, 1, Ground(2, 1, Was(8, 9, wall: 60000))), "an unknown wall");
             Damaged(With(0, 1, Ground(2, 1, Was(8, 9, shape: 200))), "an unknown shape");
             Damaged(With(0, 1, Ground(2, 1, Was(8, 9, marks: 16))), "an unknown mark");
+            Damaged(With(0, 1, Ground(2, 1, Was(8, 9, paint: 28))), "unknown front colour");
+            Damaged(With(0, 1, Ground(2, 1, Was(8, 9, wallPaint: 32))), "a coating on the wall");
 
             byte[] forged = With(0, 1, Ground(2, int.MaxValue));
             long before = GC.GetAllocatedBytesForCurrentThread();
@@ -440,6 +444,19 @@ namespace Lantern.Tests.Rules
             HostOf(opened);
 
             Assert.AreEqual((BlockKind.None, 1), (At(opened, 12, 10), opened.Loose.Ids.Count()));
+        }
+
+        [Test]
+        public void ACrashRestoresThePaintOfBothSurfacesUnderTheBoss()
+        {
+            var at = new Spot(8, 9);
+            Block before = saved.World[at].Painted(27).WallPainted(14);
+            saved.World[at] = before;
+            Fight(HostOf(saved), Uncle.Number, Place);
+            saved.World[at] = default;
+            SavedWorld opened = Open(FileOf(saved));
+            HostOf(opened);
+            Assert.AreEqual(before, opened.World[at]);
         }
 
         [Test]
