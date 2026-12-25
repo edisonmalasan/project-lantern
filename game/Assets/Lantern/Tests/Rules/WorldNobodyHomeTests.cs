@@ -423,13 +423,15 @@ namespace Lantern.Tests.Rules
             BossState heard = wick.Guest.Bosses[NobodyHome.Number];
             var theirs = new NobodyHouse(heard.Place);
 
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(away), walks), "not yet there");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), 0), "only beside it");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), -walks), "walking off");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against, 4), walks), "above the door");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, Quiet, InHouse(against), walks), "no fight");
-            Body? to = theirs.LetIn(wick.Guest.World, heard, InHouse(against), walks);
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(away), walks, true), "not yet there");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), 0, true), "only beside it");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), -walks, true), "walking off");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against, 4), walks, true), "above the door");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, Quiet, InHouse(against), walks, true), "no fight");
+            Body? to = theirs.LetIn(wick.Guest.World, heard, InHouse(against), walks, true);
             Assert.AreEqual((InHouse(inside).X, InHouse(inside).Y), Where(to));
+
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), walks, false), "a Ghost");
 
             Stand(wick, inside);
             Play(0.5);
@@ -484,6 +486,129 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((false, false), Signs(WorldClock.DayLasts, Quiet));
             Assert.AreEqual((false, false), Signs(WorldClock.BrightLasts - 1, beaten));
             Assert.AreEqual((false, false), Signs(WorldClock.BrightLasts + 1, beaten));
+        }
+
+        [Test]
+        public void TheyNeverWakeAtALampInsideTheHouse()
+        {
+            OpenTheCrookedHouse();
+            var outside = new WorldObject(ObjectKind.Lamp, At(-4, 0));
+            objects.Put(outside);
+            truth[At(-4, -1)] = new Block(BlockKind.Stone);
+            Pc reed = Comes(1, 9);
+            // Put down in the fight, and nearer to the middle than any other.
+            truth[At(10, 0)] = new Block(BlockKind.None);
+            objects.Put(new WorldObject(ObjectKind.Lamp, At(10, 0)));
+
+            host.Hurt(1, 1000, HurtFrom.Boss);
+            Play(4);
+
+            Assert.Less(System.Math.Abs(reed.Body.X - outside.Spot.X), 3);
+            AssertShut(0, false);
+        }
+
+        [Test]
+        public void WhatADoorwayGivesBackStaysInTheHouseThoughItsFloorIsBuiltUp([Values] bool isAllFull)
+        {
+            OpenTheCrookedHouse(isDim: false);
+            var chest = new WorldObject(ItemKind.Chest, At(0, 0));
+            objects.Put(chest);
+            chest.Chest.Put(0, new Stack(ItemKind.Brick, 7));
+            foreach (Spot spot in from x in Enumerable.Range(2, 16) from y in Enumerable.Range(0, isAllFull ? 8 : 1) select At(x, y))
+                truth[spot] = new Block(BlockKind.Stone);
+            Comes(1, 9);
+            pcs.Single().Body = InHouse(9, 1);
+            host.See(1, pcs.Single().Body);
+
+            TheDimBegins();
+            Play(0.2);
+
+            Assert.IsTrue(IsFighting);
+            Assert.IsNotEmpty(loose.Ids);
+            foreach (int id in loose.Ids)
+                Assert.IsTrue(house.Inside.Contains(loose.At(id)), $"{loose[id].Kind} lies at {loose.At(id)}");
+            if (!isAllFull)
+                Assert.IsTrue(loose.Ids.All(id => loose.At(id).Y == house.Inside.Y + 1), "on the next row up");
+        }
+
+        [Test]
+        public void NothingIsBuiltInADoorwayUntilItsGroundIsBack()
+        {
+            OpenTheCrookedHouse(isDim: false);
+            Spot free = At(1, 2);
+            truth[free] = new Block(BlockKind.None);
+            // Holds the left doorway open.
+            Comes(2, 1.5f);
+            Comes(1, 9);
+            Pc builder = JoinedHere(9, house.Whole.X - 2, With(new Stack(ItemKind.Brick, 9), new Stack(ItemKind.StoneWall, 9)));
+            TheDimBegins();
+            Play(1);
+            AssertShut(0, false);
+            AssertShut(1, true);
+
+            host.Hurt(1, 1000, HurtFrom.Boss);
+            for (int tick = 0; Home.Phase != BossPhase.Lost; tick++)
+            {
+                Assert.Less(tick, 100);
+                PlayATick();
+            }
+            builder.Guest.PlaceWall(free, WallKind.BuiltStone, builder.Body);
+            builder.Guest.Place(10, free, BlockShape.Full, builder.Body, Nobody);
+
+            Assert.AreEqual((BlockKind.None, WallKind.None), (truth[free].Kind, truth[free].Wall));
+
+            Play(1);
+            builder.Guest.PlaceWall(free, WallKind.BuiltStone, builder.Body);
+            Play(1);
+            Assert.AreEqual(WallKind.BuiltStone, truth[free].Wall, "and then they may");
+        }
+
+        [Test]
+        public void ASwitchedOffBlockIsNoObstacleForWhoeverIsMovedInside()
+        {
+            OpenTheCrookedHouse();
+            var state = new BossState(NobodyHome.Number, house.Whole, BossPhase.Fighting, 0, 1, 0, 0);
+            truth[At(2, 0)] = new Block(BlockKind.Brick).Switched(true);
+
+            Assert.AreEqual((InHouse(2.5f).X, InHouse(2.5f).Y), Where(house.OutOfTheDoorway(truth, state, InHouse(1.5f))));
+        }
+
+        [Test]
+        public void WhatBelongsToTheWorldStaysInADoorway()
+        {
+            OpenTheCrookedHouse(isDim: false);
+            var its = new WorldObject(ObjectKind.Lamp, At(1, 0));
+            objects.Put(its);
+            Comes(1, 9);
+
+            TheDimBegins();
+            Play(0.2);
+
+            Assert.IsTrue(IsFighting);
+            Assert.AreSame(its, objects[At(1, 0)]);
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
+        public void AHouseThatWasWonAndTurnedStaysQuietThoughItsFrameIsRebuilt()
+        {
+            OpenTheCrookedHouse();
+            foreach (Spot spot in from x in Enumerable.Range(house.Whole.X, house.Whole.Width)
+                                  from y in Enumerable.Range(house.Whole.Y, house.Whole.Height)
+                                  select new Spot(x, y))
+                if (truth[spot].Kind == BlockKind.Frame)
+                    truth[spot] = truth[spot].Dug().Placed(BlockKind.Brick);
+            harbour.Bosses.IsBeaten(NobodyHome.Number);
+            harbour.Bosses.HasLeft(NobodyHome.Number);
+            Use(Reopened(harbour));
+            TheDimBegins();
+
+            Comes(1, 9);
+            Play(1);
+
+            Assert.AreEqual(BossPhase.Beaten, Home.Phase);
+            AssertShut(0, false);
+            AssertShut(1, false);
         }
 
         [Test]

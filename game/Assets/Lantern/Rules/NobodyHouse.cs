@@ -81,7 +81,7 @@ namespace Lantern.Rules
         /// walks: the way they are walking, above 0 to the right, below 0 to the left, 0 if they are not: whoever only
         /// stands beside it stays out. Where they go, or null. Once inside, they are in the fight.
         /// </summary>
-        public Body? LetIn(World world, BossState now, Body own, int walks)
+        public Body? LetIn(World world, BossState now, Body own, int walks, bool stands)
         {
             if (now.Phase != BossPhase.Fighting || !(own.Y - own.Height / 2f < Inside.Y + DoorHigh && own.Y + own.Height / 2f > Inside.Y))
                 return null;
