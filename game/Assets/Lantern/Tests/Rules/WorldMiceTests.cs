@@ -382,7 +382,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((new Stack(ItemKind.Brick, 6), false), (loose[id], loose.IsCarried(id)));
             Assert.AreEqual(was, loose.At(id).X + 0.5f, 4f, "where the mouse was");
             Assert.AreEqual(end == 2, loose.IsThereFor(id, friend.Player));
-            Assert.AreEqual(end != 2, loose.IsThereFor(id, 1));
+            Assert.IsTrue(loose.IsThereFor(id, 1), "for its player, and once they have left for everybody");
             if (end != 2)
                 Assert.AreEqual(7, InAll(ItemKind.Brick));
             AssertTheSameThings();
@@ -557,8 +557,8 @@ namespace Lantern.Tests.Rules
             CallMice(reed);
             Fight(3);
             byte[] list = friend.ToGuest.Sent.Last(message => message[0] == HelpersMessage);
-            // Kind, clock, how many; then for each 36 bytes as of a Kettle, its number and what it carries.
-            const int First = 10, Each = 39, Number = 36, Carries = 37;
+            // Kind, clock, how many; then for each 26 bytes as of a Kettle, its number and what it carries.
+            const int First = 10, Each = 29, Number = 26, Carries = 27;
             Assert.AreEqual(First + 3 * Each, list.Length);
             HelperState[] before = friend.Guest.HelpersOut.ToArray();
             double at = friend.Guest.HelpersAt;

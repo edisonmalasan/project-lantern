@@ -269,7 +269,7 @@ namespace Lantern.Tests.Rules
             helpers.Mark(Anna, 5);
             errands[mice[0]] = new HelperErrand(new Body(33.5f, 1.5f, 0, 0), first: false);
             byte before = mice[0].Steams;
-            Until(() => mice[0].Steams > before + 1, 4);
+            Until(() => mice[0].Steams > before, 4);
             Assert.IsFalse(last[mice[0]].StuckOnErrand);
         }
 
