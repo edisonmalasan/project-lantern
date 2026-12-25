@@ -153,9 +153,9 @@ namespace Lantern.Rules
         public float? Carries(Body player, float steers)
         {
             bool isAbove = player.Y - player.Height / 2 > top;
-            // Its middle over the middle of the Block is far enough.
+            // Its middle over the middle of the Block is far enough. After a hook they always are.
             bool isOver = towards * (player.X - (X + towards * (player.Width / 2 + 0.5f))) >= 0;
-            return towards != 0 && isAbove && !isOver && steers * towards >= 0 ? towards * Reel.OverTheEdge : (float?)null;
+            return isAbove && !isOver && steers * towards >= 0 ? towards * Reel.OverTheEdge : (float?)null;
         }
     }
 

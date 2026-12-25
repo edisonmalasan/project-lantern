@@ -172,8 +172,8 @@ new = 'Math.Min(Reel.HopAcross, across)'
 [[break]]
 name = "carried through the wall"
 file = "game/Assets/Lantern/Rules/Reel.cs"
-old = 'towards != 0 && isAbove && !isOver'
-new = 'towards != 0 && !isOver'
+old = 'return isAbove && !isOver'
+new = 'return !isOver'
 
 [[break]]
 name = "carried on and on"
@@ -190,8 +190,8 @@ new = ''
 [[break]]
 name = "a hook carries them too"
 file = "game/Assets/Lantern/Rules/Reel.cs"
-old = 'towards != 0 && isAbove'
-new = 'isAbove'
+old = '(player.Width / 2 + 0.5f))) >= 0;'
+new = '(player.Width / 2 + 0.5f))) > 0;'
 
 [[break]]
 name = "Blocks one after the other"

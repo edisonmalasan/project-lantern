@@ -245,6 +245,10 @@ namespace Lantern.Tests.Rules
             ReelFlight right = Flight(Block(), CellSide.Right, Player(15, 4));
             Assert.AreEqual(-3f, right.Carries(Player(11.4f, 6.5f), 0));
             Assert.IsNull(right.Carries(Player(10.49f, 6.5f), 0));
+            // A half Block is only half as high.
+            ReelFlight half = Flight(Block(BlockShape.Half), CellSide.Left, Player(6, 4));
+            Assert.IsNull(half.Carries(Player(9.6f, 5.89f), 0));
+            Assert.AreEqual(3f, half.Carries(Player(9.6f, 5.91f), 0));
         }
 
         [Test]
