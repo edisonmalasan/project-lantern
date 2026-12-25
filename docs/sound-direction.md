@@ -1,4 +1,4 @@
-**Draft: the user has not heard it yet.** The playtest build uses the pieces marked below.
+**Draft: the user has not heard it yet.** The playtest build uses the pieces marked below. New on 2026-12-25: [the sounds of steps 1 and 2](#the-sounds-of-steps-1-and-2), a plan.
 
 # How the game sounds
 
@@ -50,3 +50,273 @@ It writes 48 WAV files to `audio-drafts/`, which Git ignores. Start with the thr
 - **Who hears what:** warnings, hurt, revived and the hour strike play on every screen. Blade hits and clinks play for the attacker, and the Tether chime for the friend it takes hold of.
 - **A new effect:** add it to `GameEffect` and `EffectFiles`, and its file to `GAME_FILES`.
 - **Tests:** `SoundFileTests`, `GameSoundTests`, `PlayerSoundTests` and `TetherSoundTests`. They count sounds and look at volumes. Only ears can say whether it sounds good.
+
+## The sounds of steps 1 and 2
+
+Planned on 2026-12-25 for [step 1](sandbox/roadmap.md#step-1-in-tickets) and [step 2](sandbox/step-2.md). **On paper: nothing below is made unless its line says so, and nobody has heard any of it.** The Game Director reads it against the five ideas.
+
+### What had to be settled first
+
+1. **The five ideas stay. The clock now belongs to the city.** The World is five lands, not one clockwork theme ([decision 68](decisions.md)). So every land plays the *two threads* tune in its own way, but only the Sunk City ticks. In the other lands the clock is heard at two moments: when the Dim begins and when the Bright begins.
+2. **What it is made of tells you what it is.** A Mob sounds like its own body: wood, cloth, jelly, stone, shears. Cracked bronze is Old Hush's alone. Good news is a small clear glass note, and no Mob or Block has a clear note: digging glass only splinters. Your thread is a string, on D and A.
+3. **Every Mob warns in the same way:** its own voice, rising, and it stops the moment the attack begins. So you know *when* without knowing the Mob, and *which* once you do.
+4. **Never by ear alone.** Everything here also has something to see. What can only be heard is never needed.
+5. **When much happens at once, the warnings win.** Order: boss warning, Mob warning at you, you are hurt, a friend needs you, your own hits, all else. The lower ones get quieter for that moment. Of one kind at most 3 sound together, of all at most 24.
+6. **Four knocks that must not be mixed up:** Crumb and Peg knock three times softly on wood, then pause. The Doorknocker is dry iron, twice. Stone Beard taps stone evenly and never pauses. The hanging Bell is one dull thud in cloth.
+7. **Small bells of ours stay small.** *Low Note, Bell Pull, Sleepy Bells* and *Under Glass* are fork, cord, sleepy tin and glass, all short. Only the winning hour rings out long and clean.
+
+### How to read the table
+
+**Loud** is the highest peak a file gets, before the player's own setting. Final loudness is set by measuring, because a long note sounds louder than a short one with the same peak.
+
+| Loud | Peak | For |
+|---|---|---|
+| 1 | -22 dB | Under everything: feet, air |
+| 2 | -16 dB | Small and frequent: digging, picking up |
+| 3 | -12 dB | What you do on purpose |
+| 4 | -9 dB | What you did that counts |
+| 5 | -6 dB | A Mob's warning, news for you |
+| 6 | -4 dB | A boss's danger, you are hurt |
+
+**Who:** *you* = only your PC. *Near* = you, and friends within a screen, at half volume. *All* = everybody in the World, equally loud.
+
+**When:** **1 to 4** are the first sounds, in the order of the brief. **A** comes next, with step 1. **B** comes with step 2. *Has* = in the game today. *Draft* = made on 2026-12-23, not in the game.
+
+`-1..3` means three files that take turns. Each is also played up to 4% higher or lower, so that nothing rattles.
+
+### Digging and placing
+
+The Blocks sort into seven groups by what they are made of. A new Block only names its group.
+
+| Group | Blocks | How it sounds |
+|---|---|---|
+| `stone` | Stone, hard stone, sandstone, cut sandstone, Frame | Dry crack, middle high |
+| `ore` | Brass ore, cold iron ore | The crack, with a short ring of metal |
+| `timber` | Timber, house timber, platforms, trees | Hollow knock |
+| `brick` | Brick | Clay clack, higher and shorter than stone |
+| `soil` | Meadow soil, frozen soil | Dull thud with roots; no ring |
+| `loose` | Rubble, silt, sand, packed sand, snow | Only a hiss and crumble |
+| `glass` | Glass, ice, clear ice | High, thin, splinters |
+
+| File | It tells you | Who | Loud | When |
+|---|---|---|---|---|
+| `dig-<group>-hit-1..3` | Your blow landed, and on what | near | 2 | **1** |
+| `dig-<group>-break-1..3` | The Block is out | near | 3 | **1** |
+| `dig-refused` | Your pick is too weak, or this may not be dug. A dead clank that does not ring, the same for every group | you | 3 | **1** |
+| `place-<group>-1..3` | It stands | near | 2 | **2** |
+| `place-refused` | Not here. The softer brother of `dig-refused` | you | 3 | **2** |
+| `loose-trickle` | Ground above is about to come down: half a second of dust | near | 4 | A |
+| `loose-lands-1..3` | It has landed | near | 3 | A |
+| `tree-cut-1..2`, `tree-falls` | The axe works; the tree comes down | near | 2, 4 | A |
+| `hammer-shape` | The Block has another shape now | near | 2 | B |
+| `wall-down`, `wall-up` | A back wall is gone, or stands. As placing, but further away | near | 2 | B |
+| `paint-1..2`, `paint-scrape` | Colour is on, or off | near | 1 | B |
+
+### Things, bag and crafting
+
+| File | It tells you | Who | Loud | When |
+|---|---|---|---|---|
+| `rarity-2-ticking` | Tick, tick | you, and whoever sees it drop | 3 | **3** |
+| `rarity-3-chiming` | One glass chime | the same | 4 | **3** |
+| `rarity-4-striking` | Four quick strokes | all | 4 | **3** |
+| `rarity-5-midnight` | Twelve strokes, faster and faster | all | 5 | **3** |
+| `rarity-6-past-midnight` | Twelve strokes, silence, one more | all | 5 | **3** |
+| *none* for Quiet | Silence is right: it just lies there | – | – | – |
+| `pickup-1..4` | It is in your bag. Four pitches in turn, very short | you | 2 | **4** |
+| `craft-done` | It is made. Latch, then a small warm D and A | near | 3 | **4** |
+| `refused` | Not now: something is missing, the bag is full, "Already taken". Two felt taps going down | you | 3 | **4** |
+| `coin-1..3`, `coins-many` | Coins, and how many | you | 2 | B |
+| `chest-open`, `chest-shut` | A chest, by its lid | near | 3 | A |
+| `pot-breaks-1..3` | A pot is open | near | 3 | A |
+| `heap-search`, `plant-picked` | You took something from a heap, bed or plant | near | 2 | A |
+| `spare-flame` | You have more health for good | near | 5 | A |
+| `door-open`, `door-shut`, `lamp-on`, `lamp-off` | What it says | near | 2 | A |
+| `lamp-touched` | You will wake here from now on. D and A on glass | you | 4 | A |
+| `popper-fuse`, `popper-bang` | Get away; then the hole | near | 5 | A |
+| `dinner-bell` | Mobs are coming because somebody rang. A hand bell of tin, no bronze | all | 4 | A |
+| `potion`, `eat` | It worked | near | 3 | A |
+| `gear-on`, `gear-off` | Something worn has changed | you | 2 | B |
+
+During a boss fight Rarities 4 to 6 play only their first stroke; the whole show comes after it. If several things drop at once, only the rarest is heard.
+
+### You and your friends
+
+| File | It tells you | Who | Loud | When |
+|---|---|---|---|---|
+| `step-<group>-1..3` | What you walk on, one step in three sounding | near | 1 | A |
+| `jump`, `land`, `dash` | Your own body answers | near | 2 | A, *draft* |
+| `ice-slide` (loop) | You are sliding | you | 1 | B |
+| `tether-hold`, `tether-let-go` | The thread holds, or not. D up to A; back down | near | 3 | A, *draft* |
+| `tether-refused` | Not a Firm Block | you | 2 | A |
+| `tether-friend` | A friend has hold of you | the friend held | 5 | *Has* |
+| `reel-fly` | You fly to the hook. A string wound up fast | near | 3 | B |
+| `hurt` | You, or a friend, lost health | near | 6 | *Has* |
+| `heal`, `light-passed` | Healing; a friend's Light arrives | near | 3 | A, *draft* |
+| `ghost-fall`, `ghost-revived` | A friend is down; is back | all | 5 | A *draft*; *has* |
+| `clean-hit` | You dodged well, and this hit was half as strong again. A clear *ting* on A | you | 4 | A |
+| `burning` (loop), `stuck`, `cactus` | What is happening to whoever you see it on | near | 2 | B |
+| `ping`, `ping-danger` | A friend points at something | all | 4 | A |
+| `friend-asks`, `friend-comes`, `friend-leaves` | Somebody wants in, is here, is gone. One soft sound each | all | 3 | A |
+| `mob-near` | A Mob is within 10 Blocks while your bag is open. A soft wooden tick, not the glass one of Ticking | you | 4 | A |
+| `menu-move`, `menu-choose`, `menu-back` | Buttons | you | 1, 2 | A, *draft* |
+
+### Weapons
+
+All *near*, start 2, hit 4 unless it says otherwise. Every weapon's files begin with its name.
+
+| Weapon | Files | It tells you | When |
+|---|---|---|---|
+| Stray Hand | `stray-hand-tick`, `-third`; hits are today's `blade-hit-1..3` | The beat: a soft tick when you may strike again; the third is the strong one | A, first of all weapons |
+| Springbow | `springbow-draw-1..3`, `-shot` | Three clicks, each higher: how far it is drawn. Then *boing* | A |
+| Pocket Candle | `pocket-candle-puff`, `-sticks` | A flame flies; it holds | A |
+| Street Lamp | `street-lamp-rise`, `-lands` | The scrape is the time you must wait. The blow is felt in the floor | A |
+| Nine Skips | `nine-skips-1..9`, `-bat` | Nine steps of a scale: you hear the count | A |
+| Low Note | `low-note`, `-answer-small`, `-answer-large` | How big the hollow behind the rock is: lower is bigger | A |
+| Grumpy Box | `grumpy-box-winds`, `-clack`, `-sulks` | When it will throw. The tune ends exactly there | A |
+| Doorknocker | `doorknocker-1..3`, `-open-hit` | The third opens it; hollow while it is open | A |
+| Walking Kettle | `kettle-steps`, `-tink`, `-whistle` | The whistle: kick it now. Wobbles, so it is no warning | A |
+| Big Spark | `big-spark` with one start, one hit | A low breath of fire: you paid Light. For all Spark weapons | A |
+| All Spark weapons | `spark-empty` | Not enough Light. A dry puff | A |
+| Sleepy Bells | `sleepy-bells-yawn`, `-clonk` | One is waking; it lands | B |
+| Bell Pull | `bell-pull-cord`, `-lamps` | The lamps strike with you | B |
+| Under Glass | `under-glass-shuts`, `-ring-1..5`, `-breaks` | How many of the five hits are gone: each ring is higher | B |
+| Porch Light | `porch-light-moth`, `-hangs`, `-click` | How it is held; the click sends them all | B |
+| Button Mice | `button-mice-bite`, `-found` | Two buttons clap; the eighth bite found something | B |
+| The Other Boot | `other-boot-kick`, `-drops-small`, `-drops-large` | A rude thud, then silence for 0.6 s, then how well you waited | B |
+| Returned Post | `returned-post-throw`, `-turns` | The letter has found whom it wants | B |
+| Conker | `conker-round`, `-winds` | It goes round; it has caught a post and goes on alone | B |
+| Icicle | `icicle-hit`, `-snaps`, `-driven` | The fourth hit stuck; now somebody must drive it in | B |
+| Snow Roller | `snow-roller` (loop) | Lower as it grows | B |
+| Cold Nose | `cold-nose-bite`, `-brings` | It has something for you | B |
+| Thigh Bone | `thigh-bone-flies`, `-caught` | Coming back, or a Mob is bringing it | B |
+| Camel Spit | `camel-spit`, `-blind` | The third one hit the eyes | B |
+| Long Sting | `long-sting` | A whip's crack: your Helpers go there | B |
+| Stay There | `stay-there-pock`, `-lets-go` | It sticks; the long *shlupp* says that it falls | B |
+| Ten Drops | `ten-drops-1..10` | Ten notes going up, each a hit | B |
+| Pond on a Stick | `pond-plop` | It took a shape. Its hit is the group's `break` sound | B |
+| Little Uncle | `little-uncle-hup` | He is up | B |
+| Soft Landing | `soft-landing` | The cushion caught you | B |
+
+### Mobs
+
+Four sounds for each: **warning** (*near*, 5, as long as its warning), **strike** (4), **hit** (3) and **beaten** (4). *Hit* and *beaten* are shared by what it is made of: `mob-<cloth, wood, metal, jelly, stone, ice>-hit-1..2` and `-beaten`. So only the first two are listed. File: `<name>-warning`, `<name>-strike`.
+
+| Mob | The warning you hear | When |
+|---|---|---|
+| Trundler | A creak, leaning back | A |
+| Wick Snipper | A rasp, opening | A |
+| Downpipe | A gurgle, rising. And `downpipe-runs`: which mouth it goes to | A |
+| Silt Diver | Bubbles, **then they stop** | A |
+| Moth Lamp | Paper rustles | A |
+| Button Thief | A giggle. And `button-thief-runs` | A |
+| Gulp, Frost Gulp, Sand Gulp, Cave Gulp | One squeak in four materials: wet, glassy, gritty, deep. Four files, one idea | B |
+| Lucky Gulp | None, it only runs: a few falling coins | B |
+| Gulp's bees | A buzz that comes nearer | B |
+| Hill Ram | Scratching, a snort. And `hill-ram-stamps`: leave, or it gets cross | B |
+| Crowcoat | Feathers rustle, straw creaks | B |
+| Dandelion Owlet | *Hoo* | B |
+| Chimney Mole | The chimney scrapes and sinks. And `chimney-mole-comes` | B |
+| Seven Coats | Snow creaks, a lance is lowered | B |
+| Still Coming | Snow pressed into a ball; the large one longer and lower | B |
+| Nine Breaths | It snores all the time, louder when near. **The snoring stops** | B |
+| Umbrella Bat | A thin icy trembling | B |
+| Summer Beetle | No attack. A warm hum when it trusts you | B |
+| Kind Shade | A long beak clatters | B |
+| Nobody's Tracks | Quick puffs in the sand, then a hiss upwards | B |
+| Pantomime Camel | The wooden mouth claps open; a rope creaks | B |
+| Loose End | Cloth unwinds | B |
+| Four-Hump | No attack. Slow bells of clay: come along | B |
+| Nine Hundred Years | Dripping all the time. **The drop stops**, dust trickles | B |
+| Stone Beard | It taps, louder when near. The tapping stops, the pick lifts | B |
+| The Lodger | None. Furniture rattles, a door bell | B |
+| Scatter Stone | Many small stones click open | B |
+| Geode Crab | Crystals creak apart | B |
+| Cross Boot, Cross Umbrella | Leather and lace; a snap | B |
+| Lost Postman | Paper crackles as the arm winds | B |
+
+**Four warn by falling silent:** Silt Diver, Nine Breaths, Nine Hundred Years and Stone Beard. That is the strongest warning in the plan and the easiest to miss in a loud moment, so each also gets a short quiet sign when the silence begins.
+
+### Bosses
+
+Everything here is heard by *all who are in the fight*. Warnings and landings are 6, the rest 5.
+
+| Boss | Files | It tells you | When |
+|---|---|---|---|
+| **Old Hush** | `bell-slam-*`, `bell-sweep-warning`, `bell-toll-*`, `bell-snare-warning`, `moment-hour-strike` | As in idea 4 | *Has* |
+| | `bell-toll-rim` | A Toll without his Clapper: the rim hits the frame, the same cracked sound | A |
+| | `bell-clapper-breaks`, `bell-weak-point`, `everyone-down` | The next part begins; hold here; start again | A, *draft* |
+| **Great-Uncle Gulp** | `uncle-eats`, `uncle-wakes` | He has had one of three things; now it starts | B |
+| | `uncle-flop-warning`, `-lands` | He swells: a deep breath in, and the weathercock creaks | B |
+| | `uncle-pips-warning`, `-pip-1..6` | Pebbles rattle in his cheek; six fall | B |
+| | `uncle-pour-warning`, `-pour` | He trembles, then runs like a river. The one that must be known at once | B |
+| | `uncle-rises-tower`, `-pancake`, `-ball`, `-three` | Which shape your hole gave him | B |
+| | `uncle-topple-warning`, `-clap-warning`, `-roll-warning` | One for each shape, each ending as he falls | B |
+| | `uncle-slurp-warning`, `-slurp`, `-inside` (loop), `-spits` | Run. If you are in him, everything else is dull | B |
+| | `uncle-bulge`, `uncle-pull` (loop), `uncle-pops-out` | Hold the thread there; nearly; out | B |
+| | `uncle-beaten` | A cork, a cow, and the two threads | B |
+| **Nobody Home** | `home-door-shuts`, `home-stands-up` | You are in it | B |
+| | `home-slam-warning`, `-lands` | Plates rattle, walls stretch: be in the air | B |
+| | `home-gust-warning`, `-gust` | The lamp chain creaks to one side: that side | B |
+| | `home-cough-warning`, `-cough` | The stove door trembles | B |
+| | `home-calmer-1..3` | A lamp, a table, a chair has stood long enough. Each one is a part of the last chord | B |
+| | `home-sits-down` | It is yours. The full chord | B |
+
+Boss warnings must be told apart while Mobs and digging go on. I will check it by measuring, as I did with the Bell's.
+
+### The home, Residents and the night
+
+| File | It tells you | Who | Loud | When |
+|---|---|---|---|---|
+| `knock-crumb`, `knock-peg` | Dig here. Three soft knocks, a pause, louder when nearer, from the side where they are | you, by your place | 4 | B |
+| `resident-wakes` | They speak on from the middle of a word | near | 4 | B |
+| `crumb-talks-1..4`, `peg-talks-1..4` | Who is speaking. No words: a few notes, warm for Crumb, dry wood for Peg | you | 3 | B |
+| `room-counts`, `room-draught` | Somebody can live here; there is a gap | near | 4, 2 | B |
+| `resident-moves-in` | Somebody lives with you. Both threads, four bars | all | 4 | B |
+| `shop-sold`, `shop-bought` | Done. Refusal is `refused` | you | 3 | B |
+| `quest-done` | A Resident's wish is fulfilled | near | 4 | B |
+| `night-begins` | It is the Night of Lost Things. An odd little tune with a gap where its other half belongs | all | 5 | B |
+| `night-pair` | Twins together: the gap is filled | near | 4 | B |
+| `night-cross` | One has turned cross | near | 5 | B |
+| `night-ticket`, `night-ends` | A ticket; dawn | you; all | 3, 4 | B |
+
+### Music of the lands and the sky
+
+One piece for each land, 48 to 64 seconds, built like *The Bell*: layers that start together, and only their loudness changes. Going from one land to the next is one second, as the picture does it.
+
+| Piece | How it sounds | Layers | When |
+|---|---|---|---|
+| `land-meadow` | Sunny, 3/4, plucked and light. The two threads tune is easiest to know here | Bright, Dim, below, friend | B, first piece |
+| `land-city` | Slow ticking, wet echo, far lamps humming | ground, friend | A |
+| `land-whitewood` | Few notes, much air, glass and a high bowed line | Bright, Dim, below, friend | B |
+| `land-dunes` | A wide low hum that slides, a drum far away | Bright, Dim, below, friend | B |
+| `land-caverns` | Hardly music: long low notes, one drop at a time | ground, friend | B |
+| `boss-uncle` | Heavy, merry, a round dance that gets quicker as he shrinks | hill, shape, half health, friend | B |
+| `boss-home` | A waltz in a house that sways; calmer with each piece of furniture | angry, calmer, friend | B |
+| `night-lost-things` | A tune with holes. Each pair closes one | odd, filled, friend | B |
+
+| File | It tells you | Who | Loud | When |
+|---|---|---|---|---|
+| `dim-begins`, `bright-begins` | Go home; or come out. The clock is wound, once down, once up | all | 4 | B |
+| `air-meadow`, `-city`, `-whitewood`, `-dunes`, `-caverns` (loops) | Where you are, with the music off: wind in grass, pipes, silence that creaks, singing sand, drops | you | 1 | A for the city, B |
+| `weather-rain`, `-snowfall`, `-sandstorm` (loops) | The weather of your land. They grow over some seconds | you | 2 | B |
+
+- **Friend layer:** plays while a friend is within a screen of you, in every land. It is idea 1, the whole game long.
+- **Music also needs silence.** After 3 or 4 rounds a land's piece fades for one or two minutes and only the air is left. People will play this for hours.
+- **A boss's music** starts with the first hit or attack and ends before its last sound.
+
+### How much that is, and what I would leave out first
+
+About 400 effect files (counted roughly), most under half a second, and 26 layers of music. The effects are small. The music is about 250 MB if every layer is stereo, or half of that in mono.
+
+If it is too much: first the friend layers of the Whitewood and the Dunes, then `strike` sounds of Mobs, then footsteps by group. **Never:** a warning, digging, the five Rarities, Crumb's knock.
+
+### Open questions
+
+| # | Question | Who | Until then I assume |
+|---|---|---|---|
+| S1 | The clock ticks only in the Sunk City, and elsewhere only at the change of Bright and Dim. Is idea 2 still itself? | Game Director | Yes |
+| S2 | A friend's layer in every land, or only in fights and at home? | Game Director | In every land |
+| S3 | Does music in Git LFS have a limit we should keep to? | Lead Programmer | Mono for all layers but the first |
+| S4 | Which PC knows that a Block was refused, and at once? `dig-refused` must sound with the blow, not 150 ms later | Lead Programmer | The digger's PC |
+| S5 | Do the fights of the four small bosses (the Hedgehog, the Ringing Wood, Old Sandglass, the Mother Lode) come in step 2? Three have their place there, but [step 2](sandbox/step-2.md) names no ticket for a fight | Game Designer | No, so they have no line here |
+| S6 | Everything above, by ear | The user | Nothing is called good |
