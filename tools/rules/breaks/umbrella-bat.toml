@@ -289,3 +289,51 @@ name = 'no Seven Coats comes'
 file = 'game/Assets/Lantern/Rules/MobLists.cs'
 old = ', (MobKind.SevenCoats, 40)'
 new = ''
+
+[[break]]
+name = 'it always comes with two'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'int left = 1 + pick(2)'
+new = 'int left = 2'
+
+[[break]]
+name = 'it may come with none'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'int left = 1 + pick(2)'
+new = 'int left = pick(2)'
+
+[[break]]
+name = 'two that come with it may touch'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'with.All(other => Math.Abs(other.X - spot.X) >= Apart)'
+new = 'with.All(other => other.X != spot.X)'
+
+[[break]]
+name = 'one that comes with it may touch it'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'if (Math.Abs(x - at.X) >= Apart)'
+new = 'if (x != at.X)'
+
+[[break]]
+name = 'those that come with it do not count'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'there.Add(HangsAt(next));'
+new = ''
+
+[[break]]
+name = 'the first does not count'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'new List<Body>(mobs) { HangsAt(at) }'
+new = 'new List<Body>(mobs)'
+
+[[break]]
+name = 'all of them hang at one height'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'GroupOver = 2'
+new = 'GroupOver = 0'
+
+[[break]]
+name = 'one hangs too much higher'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'GroupOver = 2'
+new = 'GroupOver = 3'

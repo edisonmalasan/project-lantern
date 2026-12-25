@@ -30,6 +30,11 @@ namespace Lantern.Rules
         public const float Finds = 12;
         /// <summary>Without one it flies so high over where it opened, and so far to each side.</summary>
         public const int SeeksOver = 4, SeeksAside = 4;
+        /// <summary>
+        /// Those that come together hang so many columns from the first at the most, so much higher or lower, and so many
+        /// from each other at the least: open, one is 1.6 wide.
+        /// </summary>
+        public const int GroupAside = 5, GroupOver = 2, Apart = 2;
 
         private static Mob Its => Mob.Of(MobKind.UmbrellaBat);
         private static Mob Open => Its.Open;
@@ -102,6 +107,38 @@ namespace Lantern.Rules
 
         /// <summary>Its body there: right under the ceiling.</summary>
         public static Body HangsAt(Spot at) => new Body(at.X + 0.5f, at.Y + Its.Rows - Its.Height / 2, Its.Width, Its.Height);
+
+        /// <summary>
+        /// They hang two or three together. One comes at this Spot, as MobSpawning.MayAppear said: the Spots of those that come
+        /// with it, none if there is no room for more. mobs and lamps as there, without the one at this Spot. pick gives a whole
+        /// number from 0 to under the one it is told, as Random.Next does.
+        /// </summary>
+        public static IReadOnlyList<Spot> ComeWith(World world, Spot at, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs,
+            IReadOnlyCollection<Spot> lamps, Func<int, int> pick)
+        {
+            var there = new List<Body>(mobs) { HangsAt(at) };
+            var with = new List<Spot>();
+            for (int left = 1 + pick(2); left > 0; left--)
+            {
+                List<Spot> free = SpotsBeside(at).Where(spot => with.All(other => Math.Abs(other.X - spot.X) >= Apart)
+                    && MobSpawning.MayAppear(world, Its, spot, players, there, lamps)).ToList();
+                if (free.Count == 0)
+                    break;
+                Spot next = free[pick(free.Count)];
+                with.Add(next);
+                there.Add(HangsAt(next));
+            }
+            return with;
+        }
+
+        // The ceiling need not be level.
+        private static IEnumerable<Spot> SpotsBeside(Spot at)
+        {
+            for (int x = at.X - GroupAside; x <= at.X + GroupAside; x++)
+                for (int y = at.Y - GroupOver; y <= at.Y + GroupOver; y++)
+                    if (Math.Abs(x - at.X) >= Apart)
+                        yield return new Spot(x, y);
+        }
 
         private static bool IsHeld(World world, Spot at)
         {

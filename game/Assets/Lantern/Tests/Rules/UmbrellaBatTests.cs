@@ -179,6 +179,57 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(UmbrellaBat.CanHang(world, Perch));
         }
 
+        // Everybody who comes with the one at the perch. Each pick is the first there is, or the last.
+        private IReadOnlyList<Spot> ComeWith(bool last, Body[] mobs = null, Spot[] lamps = null) => UmbrellaBat.ComeWith(world, Perch,
+            new[] { new PlayerThere(Someone(38).Body, MobPlace.DimOrUnderground) }, mobs ?? new Body[0], lamps ?? new Spot[0],
+            under => last ? under - 1 : 0);
+
+        [Test]
+        public void TwoOrThreeComeTogether()
+        {
+            CollectionAssert.AreEqual(new[] { new Spot(15, Perch.Y) }, ComeWith(false));
+            // The player's screen begins too near to the right of it, so the last is still left of column 22.
+            IReadOnlyList<Spot> two = ComeWith(true);
+            Assert.AreEqual(2, two.Count);
+            int[] columns = two.Select(spot => spot.X).Append(Perch.X).OrderBy(x => x).ToArray();
+            Assert.GreaterOrEqual(columns[1] - columns[0], UmbrellaBat.Apart);
+            Assert.GreaterOrEqual(columns[2] - columns[1], UmbrellaBat.Apart);
+        }
+
+        [Test]
+        public void EachOfThemHangsAsOneAloneWould()
+        {
+            // The ceiling is one higher in column 16, three higher in column 15, and clear ice in column 17.
+            Dig(15, Ceiling);
+            Put(15, Ceiling + 3);
+            Dig(16, Ceiling);
+            Put(16, Ceiling + 1);
+            Put(17, Ceiling, BlockKind.ClearIce);
+            CollectionAssert.AreEqual(new[] { new Spot(16, Perch.Y + 1) }, ComeWith(false));
+            for (int x = 10; x <= 40; x++)
+                if (x != Perch.X)
+                    Dig(x, Ceiling);
+            Dig(16, Ceiling + 1);
+            CollectionAssert.IsEmpty(ComeWith(true));
+        }
+
+        [Test]
+        public void OnlyAsManyComeAsThereIsRoomFor()
+        {
+            // In the dark there are five near one player at the most.
+            Body Mob(int x) => new Body(x, 6, 1, 1);
+            Assert.AreEqual(2, ComeWith(true, new[] { Mob(50), Mob(52) }).Count);
+            Assert.AreEqual(1, ComeWith(true, new[] { Mob(50), Mob(52), Mob(54) }).Count);
+            CollectionAssert.IsEmpty(ComeWith(true, new[] { Mob(50), Mob(52), Mob(54), Mob(56) }));
+        }
+
+        [Test]
+        public void NoneOfThemComesNearALitLamp()
+        {
+            // It keeps 12 off: columns 15 and 16 are too near to this one, and column 17 is not.
+            CollectionAssert.AreEqual(new[] { new Spot(17, Perch.Y) }, ComeWith(false, lamps: new[] { new Spot(5, Perch.Y - 3) }));
+        }
+
         [Test]
         public void ThereItMayAppear()
         {
