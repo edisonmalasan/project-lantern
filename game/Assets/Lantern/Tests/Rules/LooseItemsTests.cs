@@ -451,5 +451,85 @@ namespace Lantern.Tests.Rules
             }
             Assert.IsTrue(done.All(times => times > 20), "Each thing really happened: " + string.Join(" ", done));
         }
+
+        // ---- For one alone, and carried
+
+        [Test]
+        public void WhatIsForOnePlayerIsThereForNobodyElseUntilTheyLeave()
+        {
+            var loose = new LooseItems();
+            loose.TakeChanged();
+            int id = loose.AddFor(Wick, Of(Stone, 3), Here);
+            Assert.AreEqual((true, false), (loose.IsThereFor(id, Wick), loose.IsThereFor(id, Reed)));
+            Assert.AreEqual(0, loose.PickUp(id, new Bag(), Reed, 0));
+            loose.TakeChanged();
+            loose.Forget(Reed);
+            CollectionAssert.IsEmpty(loose.TakeChanged());
+            Assert.IsFalse(loose.IsThereFor(id, Reed));
+            loose.Forget(Wick);
+            CollectionAssert.AreEqual(new[] { id }, loose.TakeChanged(), "the others hear of it");
+            Assert.AreEqual(3, loose.PickUp(id, new Bag(), Reed, 0));
+        }
+
+        [Test]
+        public void WhatIsCarriedStaysInTheListAndIsThereForNobody()
+        {
+            var loose = new LooseItems();
+            int id = loose.Add(Of(Stone, 3), Here);
+            loose.TakeChanged();
+            Assert.AreEqual(0, loose.Bring(id, new Bag()), "nobody carries it");
+            loose.Carry(id);
+            CollectionAssert.AreEqual(new[] { id }, loose.TakeChanged());
+            Assert.AreEqual((true, false, false), (loose.IsCarried(id), loose.IsThereFor(id, Wick), loose.MayPickUp(id, Wick, 100)));
+            Assert.AreEqual(0, loose.PickUp(id, new Bag(), Wick, 100));
+            Assert.AreEqual(Of(Stone, 3), loose[id]);
+
+            var bag = new Bag();
+            for (int place = 1; place < Bag.Places; place++)
+                bag.Put(place, Of(Stone, place == 1 ? 998 : 999));
+            Assert.AreEqual(1, loose.Bring(id, bag));
+            Assert.AreEqual((Of(Stone, 2), true), (loose[id], loose.IsCarried(id)));
+            loose.PutDown(id, There, Reed);
+            Assert.AreEqual((There, false, true, false), (loose.At(id), loose.IsCarried(id), loose.IsThereFor(id, Reed), loose.IsThereFor(id, Wick)));
+            loose.PutDown(id, Here, null);
+            Assert.AreEqual((There, false), (loose.At(id), loose.IsThereFor(id, Wick)), "nobody has it now");
+
+            loose.Carry(id);
+            loose.PutDown(id, Here, null);
+            Assert.AreEqual((Here, true), (loose.At(id), loose.IsThereFor(id, Wick)));
+            loose.Carry(id);
+            Assert.AreEqual(2, loose.Bring(id, new Bag()));
+            CollectionAssert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
+        public void WhatIsCarriedOrForAnotherJoinsNothingAndIsNoLongerThrown()
+        {
+            var loose = new LooseItems();
+            int one = loose.Add(Of(Stone, 1), Here), hers = loose.AddFor(Wick, Of(Stone, 1), Here), more = loose.AddFor(Wick, Of(Stone, 1), Here),
+                thrown = loose.Throw(BagWith(Stone, 1), 1, Stone, 1, Reed, 0, Here);
+            Assert.IsFalse(loose.Join(one, hers, 100));
+            Assert.IsFalse(loose.Join(hers, one, 100));
+            Assert.IsTrue(loose.Join(hers, more, 100));
+            Assert.AreEqual((true, true, false), (loose.IsThrown(thrown), loose.IsThrownBy(thrown, Reed), loose.IsThrownBy(thrown, Wick)));
+            loose.Carry(thrown);
+            Assert.IsFalse(loose.IsThrown(thrown), "a pond eats nothing out of a mouth");
+            Assert.IsFalse(loose.Join(one, thrown, 100));
+            Assert.IsFalse(loose.Join(thrown, one, 100));
+            loose.PutDown(thrown, Here, null);
+            Assert.IsFalse(loose.IsThrownBy(thrown, Reed));
+            Assert.IsTrue(loose.Join(one, thrown, 100));
+        }
+
+        [Test]
+        public void TheOldestBlockStaysWhileItIsCarried()
+        {
+            var loose = new LooseItems();
+            int carried = loose.Add(Of(Stone, 1), Here), second = loose.Add(Of(Stone, 2), Here);
+            loose.Carry(carried);
+            for (int i = 0; i < LooseItems.Most - 1; i++)
+                loose.Add(Of(Stone, 1), Here);
+            Assert.AreEqual((Of(Stone, 1), true), (loose[carried], loose[second].IsNothing));
+        }
     }
 }

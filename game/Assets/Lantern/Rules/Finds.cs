@@ -129,7 +129,7 @@ namespace Lantern.Rules
                 new[] { ItemKind.BouncingBoots, ItemKind.HardHead, ItemKind.RoundEyes, ItemKind.DirtyFingernails, ItemKind.TurnipGrin })),
             (LandKind.Caverns, new FindPlace("Caverns, in the World of step 2", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly })),
             (LandKind.Whitewood, new FindPlace("Whitewood", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly, ItemKind.Fur },
-                new[] { ItemKind.OneMoreCoat })),
+                new[] { ItemKind.OneMoreCoat, ItemKind.SnowRoller })),
             (LandKind.SingingDunes, new FindPlace("Singing Dunes", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly }))
         };
 

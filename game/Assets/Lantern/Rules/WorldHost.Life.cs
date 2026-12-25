@@ -13,9 +13,10 @@ namespace Lantern.Rules
         // Of each character that was here since the World was opened: leaving is no way to heal. In no file.
         private readonly Dictionary<Guid, Vitals> lives = new Dictionary<Guid, Vitals>();
 
-        // The attacks that can have hurt somebody a moment ago: what a Mob's takes, the only one a bee is after, and when it
-        // was last under way.
-        private readonly Dictionary<HurtBy, (Mob Mob, int? Only, double Last)> dangers = new Dictionary<HurtBy, (Mob, int?, double)>();
+        // The attacks that can have hurt somebody a moment ago: whose, the only one a bee is after, when it was last under way,
+        // and what a ball takes.
+        private readonly Dictionary<HurtBy, (Mob Mob, int? Only, double Last, int Takes)> dangers =
+            new Dictionary<HurtBy, (Mob, int?, double, int)>();
 
         /// <summary>What this hit of a boss takes. The boss's own code says so.</summary>
         public Func<HurtBy, int> BossHurts { get; set; } = by => 0;
@@ -120,13 +121,14 @@ namespace Lantern.Rules
         private int DamageOf(HurtBy by, int player)
         {
             KeepDangers();
-            if (!dangers.TryGetValue(by.Whole, out (Mob Mob, int? Only, double Last) danger) || (danger.Only ?? player) != player)
+            if (!dangers.TryGetValue(by.Whole, out (Mob Mob, int? Only, double Last, int Takes) danger) || (danger.Only ?? player) != player)
                 return 0;
             return by.Of switch
             {
                 HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0 ? danger.Mob.Hit : 0,
                 HurtOf.Boss => BossHurts(by),
                 HurtOf.Bee => Bee.Hurt,
+                HurtOf.Ball => by.Part == 0 ? danger.Takes : 0,
                 _ => 0
             };
         }
@@ -152,7 +154,7 @@ namespace Lantern.Rules
         {
             MobState it = MobsThere[mob];
             if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
-                dangers[HurtBy.Mob(mob, it)] = (it.Line, null, clock);
+                dangers[HurtBy.Mob(mob, it)] = (it.Line, null, clock, 0);
         }
 
         private void KeepDangers()
@@ -161,9 +163,12 @@ namespace Lantern.Rules
                 MobStrikes(mob);
             foreach (KeyValuePair<int, BossThere> one in bosses)
                 if (one.Value.Attack is BossAttack attack)
-                    dangers[HurtBy.Boss(one.Key, attack.Number)] = (null, null, clock);
+                    dangers[HurtBy.Boss(one.Key, attack.Number)] = (null, null, clock, 0);
             foreach (KeyValuePair<int, Bee> one in beesOut)
-                dangers[HurtBy.Bee(one.Key)] = (null, one.Value.Player, clock);
+                dangers[HurtBy.Bee(one.Key)] = (null, one.Value.Player, clock, 0);
+            foreach (KeyValuePair<int, (int Mob, float AimX, float AimY, SnowBall Ball)> one in balls)
+                if (clock < one.Value.Ball.Falls)
+                    BallHurts(one.Key, one.Value.Ball);
             foreach (HurtBy old in dangers.Where(one => one.Value.Last < clock - HurtsBehind).Select(one => one.Key).ToList())
                 dangers.Remove(old);
         }

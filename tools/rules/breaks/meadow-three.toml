@@ -109,7 +109,7 @@ new = 'if (ram.Kind == MobKind.None)'
 [[break]]
 name = "acorns lie at its feet"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y - Mob.Of(ram.Kind).Height / 2 + Body.Touch)'
+old = 'new Stack(ItemKind.Acorn, acorns), FeetOf(ram)'
 new = 'new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y + 2)'
 
 [[break]]
@@ -483,8 +483,8 @@ new = ''
 [[break]]
 name = "the Turnip Grin is Chiming"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = 'ItemKind.TurnipGrin or ItemKind.OneMoreCoat => Rarity.Chiming,'
-new = 'ItemKind.OneMoreCoat => Rarity.Chiming,'
+old = 'ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller => Rarity.Chiming,'
+new = 'ItemKind.OneMoreCoat or ItemKind.SnowRoller => Rarity.Chiming,'
 
 [[break]]
 name = "the Fingernails are Ticking"
@@ -552,15 +552,15 @@ new = 'mostNearOne: 2'
 
 [[break]]
 name = "a weapon does not ask for a weak back"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'fromBehind: it.FacesRight ? from < it.X : from > it.X'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
 new = 'fromBehind: false'
 
 [[break]]
 name = "a back is always on the left"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'fromBehind: it.FacesRight ? from < it.X : from > it.X'
-new = 'fromBehind: from < it.X'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
+new = 'fromBehind: from < X'
 
 [[break]]
 name = "a back is where the attacker is now, not where the blow began"
@@ -633,8 +633,8 @@ new = 'digger.Height / 2 + Body.Touch'
 [[break]]
 name = "a butt does not say where it came from"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = 'damage, helper.Body, helper.Body.X)'
-new = 'damage, helper.Body, null)'
+old = 'damage, helper.Body, helper.Body.X, helper'
+new = 'damage, helper.Body, null, helper'
 
 [[break]]
 name = "the Kettle goes for what cannot be hit"

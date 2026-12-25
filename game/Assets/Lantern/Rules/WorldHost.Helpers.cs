@@ -27,26 +27,42 @@ namespace Lantern.Rules
         private void StepHelpers(double passed)
         {
             double dt = Math.Min(passed, LongestStep);
+            TendLoads();
             foreach (Helper helper in Weapons.Helpers.All.ToArray())
             {
                 if (dt <= 0 || !guests.TryGetValue(helper.Owner, out Guest guest) || !(guest.Seen is Body seen))
                     continue;
                 List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
                 HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, !guest.Stands),
-                    near.Select(one => (one.Enemy, one.Body)).ToList(), clock, dt);
-                RoomOf(helper);
+                    near.Select(one => (one.Enemy, one.Body)).ToList(), clock, dt, ErrandOf(helper, guest, seen),
+                    helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null);
+                Follows(helper, guest, step);
+                // Only what can be kicked.
+                if (helper.Kind.HitsToBoil > 0)
+                    RoomOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)
-                    HelperHits(near, enemy, helper.Owner, damage, helper.Body, helper.Body.X);
+                    HelperHits(near, enemy, helper.Owner, damage, helper.Body, helper.Body.X, helper.Kind.Fetches);
             }
         }
 
-        // from: where it is now, for a gate. fromX: the column it came from, for a weak back.
-        private void HelperHits(List<(HitTarget Target, int Enemy, Body Body)> near, int enemy, int owner, int damage, Body from, float? fromX)
+        // from: where it is now, for a gate. fromX: the column it came from, for a weak back. bites: it is a mouse's.
+        private void HelperHits(List<(HitTarget Target, int Enemy, Body Body)> near, int enemy, int owner, int damage, Body from, float? fromX,
+            bool bites = false)
         {
             HitTarget target = near.Find(one => one.Enemy == enemy).Target;
             // An earlier hit may have beaten it.
-            if (BodyOf(target, owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
-                Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true);
+            if (BodyOf(target, owner) == null || target.On == HitOn.Mob && IsGuarded(target.Number, from))
+                return;
+            Stack unscrewed = default;
+            Spot under = default;
+            if (bites && target.On == HitOn.Mob)
+            {
+                unscrewed = UnscrewedBy(guests[owner], target.Number);
+                under = FeetOf(MobsThere[target.Number]);
+            }
+            Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true);
+            if (!unscrewed.IsNothing)
+                loose.AddFor(owner, unscrewed, under);
         }
 
         // All the room it was in a moment ago, up to where it is now.

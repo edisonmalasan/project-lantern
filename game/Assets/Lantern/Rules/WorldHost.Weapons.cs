@@ -314,7 +314,7 @@ namespace Lantern.Rules
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = it.Line.DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
+                    damage = it.DamageFrom(damage, from);
                     MobsThere.Change(mob, it.Taking(damage, clock));
                     TakingPart.Hit(mob, player);
                     if (!byHelper)
@@ -367,6 +367,7 @@ namespace Lantern.Rules
                 ownHits.Remove(hit);
             jelly.Gone(mob);
             MobStops.Gone(mob);
+            mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 

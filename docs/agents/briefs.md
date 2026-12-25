@@ -36,6 +36,15 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Done when** the pictures are in `docs/design-system/pictures/heads-2*.png`, one command draws them again, and `new-heads.md` says what was measured and where a rule was not met.
 
+### The two poses that came back
+
+The sheet is drawn; the Art Director returned two poses and passed the rest. **Go on from `art/masks-verdict-2`** (44c44f3b), which has your sheet and the verdict, "Sheet 2 verdict" in `new-heads.md`. Push to `art/masks-sheet-2`.
+
+1. **Swing, first.** The raised fist is hidden behind the mask on all four. Try `arms[0] = [112, 126]` in the mask pose. The eyes stay clear.
+2. **Run.** The open hand needs an outline of its own, above the blade and apart from the other fist. Try `arms[0] = [-88, -60]`.
+
+Both are suggestions: judge by eye at game size. Leave the shared lamp poses alone. Draw `heads-2-poses.png` again, the other two pictures only if they change, and update the hand measurements. Then back to the Art Director.
+
 ## 3. Sound Composer: the sound plan of steps 1 and 2, and the first sounds
 
 **Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on the plan and on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
@@ -158,3 +167,14 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 **Form:** rooms drawn as text in the sheets, as in `boss-rooms.md`, each with a table of what stands where. No World can be made here, for that needs `dotnet`.
 
 **Done when** 2 to 4 are exact enough to become tests, and each open question has an owner.
+
+## Artist and Animator — after sheet 2
+
+Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-verdict) is merged. Paths below start in `docs/design-system/`. Push each step separately. The Art Director reviews the pictures and the Lead Programmer reviews the exported parts.
+
+1. **Show motion first.** Use `art/mask-art.js`, `art/lantern-art.js`, `art/lantern-motion.js` and `tools/moving.mjs` for a short `pictures/heads-moves.png` at 77 pixels per Block, scale 0.8. Run into a swing and release, facing both ways. Keep the open hand clear of the blade and the raised fist clear of the mask. Show Reed passing under 2, 1.5 and 1 Block, fire ducking fast and rising slowly, Glim crossing a Toll, a hit, the last flame and a Ghost reviving eyes last. Get the Art Director's look before cutting parts.
+2. **Export all four.** In `art/lantern-rig.js` and `tools/build-parts.mjs` replace the lamp parts with separate tongues and outlines, mask, five eye pairs, three hand shapes and the Ghost's smoke and ember. Run `node tools/build-parts.mjs wick reed tallow glim`. Check each PNG and JSON, `motion.json` and new `.meta` files in `game/Assets/Lantern/Resources/Figures`. Record sheet sizes and peak simultaneous parts for the Lead. Show four tongues and the cheaper three without sparks or glow. Show `Hand`, `Heart` and the ember. Only if solid ground cuts the line from body centre to hand does the drawn thread start where that line leaves the box.
+3. **Health and signs.** Update `art/hud.js` and `playerHud` in `art/world-art.js`. Run `node tools/build-hud.mjs` for `Resources/Hud`. Keep the `lamp-*` and `lamp-out-*` names and the five cradles. Show all four badges alive and as Ghosts at 84 × 112 in `pictures/hud.png`. In `docs/sandbox/look/step-1/show.mjs` check the upright mask and flame as one shape at 24 pixels inside `friend-arrow`.
+4. **Replace the old drawings.** Follow [the component and picture list](../design-system/new-heads.md#after-that-everything-that-still-shows-a-lamp-head). Update `art/stage.js` and the affected `components/*/preview.html` and `README.md` files. Run `node tools/build.mjs` then `node tools/build-pictures.mjs`. Include `four.png` in the rebuild. Leave `game-*`, `look.mjs`, `check-csharp.mjs` and C# to the Lead when the game can read the new parts.
+
+**Done when** the moving picture and rebuilt drawings pass at game size, `node tools/check-colours.mjs` passes and `new-heads.md` records the commands, counts, eye sizes (at least 5 × 3), roof clearances, hand visibility through the swing and nearest danger colours (Wick to Snare at least 12). Hand off the branch for the Lead's comparison before the new parts replace the old ones in play.

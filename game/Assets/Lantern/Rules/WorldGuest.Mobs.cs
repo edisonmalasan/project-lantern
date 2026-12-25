@@ -43,6 +43,7 @@ namespace Lantern.Rules
                     (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.OutOfReach)));
                     if (how == 0)
                         throw new InvalidDataException("It is gone, and not why.");
+                    rolled.Remove(id);
                     if (mobs.Remove(id, out MobState last))
                         MobGone?.Invoke(id, last, how);
                     return true;

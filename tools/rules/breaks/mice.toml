@@ -1,0 +1,320 @@
+# The Button Mice by themselves (2P): how three run, and what lies loose for one player or in a mouth.
+
+[[break]]
+name = "three come"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'number < kind.Many;'
+new = 'number < 1;'
+
+[[break]]
+name = "each trots behind the other"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'Number * Kind.Apart'
+new = '0 * Kind.Apart'
+
+[[break]]
+name = "each takes another Mob"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'bool isTaken = others != null &&'
+new = 'bool isTaken = false && others != null &&'
+
+[[break]]
+name = "a free Mob comes before a nearer one that is taken"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'nearestIsTaken && !isTaken)'
+new = 'false)'
+
+[[break]]
+name = "it does not count itself"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'one != this && one.Target'
+new = 'one.Target'
+
+[[break]]
+name = "the mark is for all"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+foreach (Helper helper in AllOf(owner))
+                helper.Mark(mob);'''
+new = 'Of(owner)?.Mark(mob);'
+
+[[break]]
+name = "what is in its mouth goes before a Mob"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '&& errand?.First != true'
+new = '&& true'
+
+[[break]]
+name = "what is in its mouth goes before an order"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'errand?.First == true || errand != null'
+new = 'errand != null'
+
+[[break]]
+name = "a Mob comes before a thing"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'errand != null && target == null && order == null'
+new = 'errand != null && order == null'
+
+[[break]]
+name = "an order comes before a thing"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'errand != null && target == null && order == null'
+new = 'errand != null && target == null'
+
+[[break]]
+name = "it reaches nothing through a Block"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '<= HelperErrand.Near && CellCast.First(world, X, Y, to.X, to.Y, 0f, false) == null'
+new = '<= HelperErrand.Near'
+
+[[break]]
+name = "so near is there"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '<= HelperErrand.Near &&'
+new = '<= 2 * HelperErrand.Near &&'
+
+[[break]]
+name = "stuck on an errand is said"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'stuckOnErrand = isOnErrand;'
+new = 'stuckOnErrand = false;'
+
+[[break]]
+name = "stuck behind a Mob is no errand"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'stuckOnErrand = isOnErrand;'
+new = 'stuckOnErrand = true;'
+
+[[break]]
+name = "it steams to the friend"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'isOnErrand && errand.Value.Friend is HelperOwner friend ? friend : owner'
+new = 'owner'
+
+[[break]]
+name = "no leash on the way to a friend"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = ' && errand?.Friend == null)'
+new = ')'
+
+[[break]]
+name = "whoever has three is there once"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'all.Select(one => one.Owner).Distinct()'
+new = 'all.Select(one => one.Owner)'
+
+[[break]]
+name = "all three go"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'all.RemoveAll(one => one.Owner == owner) > 0 |'
+new = 'all.Remove(Of(owner)) |'
+
+[[break]]
+name = "the friend next to the mouse"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'float best = PointNear;'
+new = 'float best = 0.5f;'
+
+[[break]]
+name = "the mouse beside nobody"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'float best = PointNear;'
+new = 'float best = 2;'
+
+[[break]]
+name = "the nearer friend"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = '                if (gap > best ||'
+new = '                if (gap > PointNear ||'
+
+[[break]]
+name = "too far for the mouse"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'nearest != null && gap == best || !IsNear(player, body, SendFar)'
+new = 'nearest != null && gap == best'
+
+[[break]]
+name = "so near to the stick"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'double best = PointWithin;'
+new = 'double best = 18;'
+
+[[break]]
+name = "so far from the stick"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'double best = PointWithin;'
+new = 'double best = 22;'
+
+[[break]]
+name = "the friend nearest to the stick"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'if (off > best ||'
+new = 'if (off > PointWithin ||'
+
+[[break]]
+name = "too far for the stick"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'nearest != null && off == best || !IsNear(player, body, SendFar)'
+new = 'nearest != null && off == best'
+
+[[break]]
+name = "a stick let go points at nobody"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = '''
+                return null;
+            int? nearest = null;
+            double best'''
+new = '''
+                wayX = 1;
+            int? nearest = null;
+            double best'''
+
+[[break]]
+name = "only the eighth"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'before + 1 == Mice.BitesToUnscrew'
+new = '(before + 1) % Mice.BitesToUnscrew == 0'
+
+[[break]]
+name = "each character by itself"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'bites[character] = before + 1;'
+new = 'foreach (Guid one in new List<Guid>(bites.Keys) { character }) bites[one] = before + 1;'
+
+[[break]]
+name = "a Mob that is gone is forgotten"
+file = "game/Assets/Lantern/Rules/Mice.cs"
+old = 'public void Gone(int mob) => all.Remove(mob);'
+new = 'public void Gone(int mob) { }'
+
+[[break]]
+name = "nobody takes what is carried or for another"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'loose) && IsThereFor(loose, player) && (loose.Thrower'
+new = 'loose) && (loose.Thrower'
+
+[[break]]
+name = "what is carried lies there for nobody"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '!loose.IsCarried && (loose.For ?? player) == player'
+new = '(loose.For ?? player) == player'
+
+[[break]]
+name = "for one alone"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '!loose.IsCarried && (loose.For ?? player) == player'
+new = '!loose.IsCarried'
+
+[[break]]
+name = "what is carried is not thrown"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'loose.Thrower != null && !loose.IsCarried'
+new = 'loose.Thrower != null'
+
+[[break]]
+name = "taking it is news"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+            loose.IsCarried = true;
+            Remember(id);'''
+new = '            loose.IsCarried = true;'
+
+[[break]]
+name = "only what is carried is brought"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'IsCarried(id) ? Pour(id, bag) : 0'
+new = 'Pour(id, bag)'
+
+[[break]]
+name = "only what is carried is put down"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+            if (!IsCarried(id))
+                return;
+'''
+new = '''
+            if (this[id].IsNothing)
+                return;
+'''
+
+[[break]]
+name = "put down, nobody carries it"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+            loose.IsCarried = false;
+'''
+new = ''
+
+[[break]]
+name = "put down there"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+            loose.IsCarried = false;
+            loose.Spot = spot;
+'''
+new = '''
+            loose.IsCarried = false;
+'''
+
+[[break]]
+name = "put down for whom"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+            loose.For = player;
+'''
+new = ''
+
+[[break]]
+name = "put down, nobody threw it"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+            loose.Thrower = null;
+            Remember(id);'''
+new = '            Remember(id);'
+
+[[break]]
+name = "whoever leaves leaves it to all"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+                one.Value.For = null;
+'''
+new = ''
+
+[[break]]
+name = "what is another's stays theirs"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'all.Where(one => one.Value.For == player)'
+new = 'all.Where(one => one.Value.For != null)'
+
+[[break]]
+name = "leaving is news"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''
+                one.Value.For = null;
+                Remember(one.Key);'''
+new = '                one.Value.For = null;'
+
+[[break]]
+name = "what is carried joins nothing"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '|| from.IsCarried || onto.IsCarried ||'
+new = '||'
+
+[[break]]
+name = "what is for one joins only the same"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' || from.For != onto.For)'
+new = ')'
+
+[[break]]
+name = "what is carried is never cleared away"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' && !one.Value.IsCarried && IsBlock'
+new = ' && IsBlock'
+
+[[break]]
+name = "one that would fit"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = ' || Copy().Add(stack) != stack'
+new = ''
