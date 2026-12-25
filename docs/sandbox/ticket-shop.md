@@ -132,6 +132,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | You close it: Back, or another page | closes | kept for 60 seconds |
 | A hit takes health from you | closes | kept for 60 seconds |
 | A hit takes health from the Resident, or the Resident falls | closes for everybody | kept for 60 seconds, for each |
+| A boss wakes and the Resident is put home, out of his place ([2G](ticket-crumb.md#a-home-for-one)) | closes for everybody | kept for 60 seconds, for each |
 | You fall | closes | kept for 60 seconds |
 | You are more than 5 Blocks away: on foot, pushed or pulled (W) | closes | kept for 60 seconds |
 | Your connection breaks, you leave, or the World closes | closes | **gone at once** (W) |
