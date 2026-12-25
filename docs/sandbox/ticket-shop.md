@@ -70,7 +70,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | **6** | Chest, RestPotion |
 | **5** | Workbench, PracticeDummy, LampPost |
 | **4** | Table, BellPick |
-| **3** | SnipperIron, LeadPipe, SiltPearl, PaperWing, Button, ThreadWax, Fur, WhiteHide, Claw, SummerGem, Bandage, ColdIronOre, FrostMint, Saltwort, Door |
+| **3** | SnipperIron, LeadPipe, SiltPearl, PaperWing, Button, ThreadWax, Fur, WhiteHide, Claw, SummerGem, Bandage, ColdIronOre, FrostMint, Saltwort, Door, PaintPot (every colour) |
 | **2** | FlatStone, CandleWax, BedSpring, LampOil, Scrap, Felt, Jelly, FlowerSeed, Honey, MossWool, RootHorn, PatchCloth, TurnipLantern, Velvet, Acorn, DandelionDown, Lampcap, Glowbud, BrassOre, BrassBar, FirCone, Cactus, Chair, PaperLantern |
 | **1** | Timber, Lamp |
 
@@ -91,7 +91,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | `Quest` | Things of a Quest: from 2J on the bun, warm or cold | `refuse.sell_quest` |
 | `Boss` | BellBronze, Doorknocker, SleepyBells, PondOnAStick, StayThere, TenDrops, LittleUncle, SoftLanding, Boat, AppleTree, Reel. **Not Jelly:** ordinary Gulps drop it too | `refuse.sell_boss` |
 | `Ground` | Stone, Rubble, Silt, HardStone, MeadowSoil, Snow, FrozenSoil, Ice, Sand, Sandstone, CutSandstone | `refuse.sell_ground` |
-| `TooLittle` (W) | ScrapPick, Axe, every hammer, and what comes to less than one coin: Platform, Glass, Brick, Hook, RopeShot, Popper, the four back walls | `refuse.sell_little`, new |
+| `TooLittle` (W) | ScrapPick, Axe, every hammer, Brush, PaintRoller, Scraper, and what comes to less than one coin: Platform, Glass, Brick, Hook, RopeShot, Popper, the four back walls | `refuse.sell_little`, new |
 
 - **Every hammer pays nothing, also the Snipper hammer.** Ticket 2C gives a hammer to a character who has none when their file is opened. If hammers could be sold, everybody could sell one, leave, come back and sell the next.
 - **A weapon made stronger** pays half of what the step cost on top: 8 coins for stage 2 (8 brass bars). A found one pays by its own stage. No other stage can be reached in step 2; for a higher one a test must ask for a line here (W).
