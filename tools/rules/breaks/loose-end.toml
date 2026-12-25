@@ -387,7 +387,7 @@ new = "ThreadTo.LooseEnd => ThreadEnd.OnMob"
 [[break]]
 name = "the pot never arrives"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "(int)MobAct.WoundPot)"
+old = "(int)MobAct.Flies)"
 new = "(int)MobAct.Spins)"
 
 [[break]]

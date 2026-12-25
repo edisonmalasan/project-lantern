@@ -15,7 +15,7 @@ namespace Lantern.Tests.Rules
             Mob mob = Mob.Of((MobKind)40);
             CollectionAssert.AreEqual(row, new[] { $"{(int)mob.Kind}", mob.Name, "day", "walk, fly",
                 $"{mob.Health} ({mob.Hits})", $"heavy {mob.Hit}",
-                FormattableString.Invariant($"{mob.Width} × {mob.Height}"), $"{mob.Speed}; flying 7",
+                FormattableString.Invariant($"{mob.Width} × {mob.Height}"), $"{mob.Speed}; flying {KindShade.Flight}",
                 FormattableString.Invariant($"{mob.Warning}"), FormattableString.Invariant($"{mob.Rest:0.0}, head down"),
                 $"who is hurt, {mob.Sight}", "Beak straight down, 1 wide" });
             Assert.AreEqual((2, true, 1), (mob.Stage, mob.Walks, mob.MostNearOne));

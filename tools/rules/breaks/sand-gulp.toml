@@ -369,7 +369,7 @@ new = ''
 [[break]]
 name = "a Guest cannot read that it builds"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(int)MobAct.WoundPot)'
+old = '(int)MobAct.Flies)'
 new = '(int)MobAct.Flag)'
 
 [[break]]

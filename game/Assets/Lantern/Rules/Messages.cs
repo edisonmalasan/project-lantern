@@ -423,7 +423,9 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.WoundPot);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Flies);
+            if ((int)act == 17)
+                throw new InvalidDataException("Unknown Mob act.");
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();
