@@ -27,6 +27,7 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 1. **Review `docs/screens-step-2` (`c1e2abf9`):** check the character-making masks and room for pictures (door icons, umbrella, 15 colour patches, 4 back walls).
 2. **Put the painted Long Meadow together:** all 14 paintings are now merged into `next-playtest` ([painted-meadow.md](../design-system/painted-meadow.md)). Cut out the parts and assemble the landscape. Smooth the slight kink at the middle oak join, mix the front yellow flower 15% toward its own luminance before lighting (7.79 under simulated warm lamp without it; 8.35 / min 8.10 across all six flowers with it), and check final lighting, movement, swinging and scrolling (the Unity pass waits until Unity can run).
+3. **Opening five paintings (`art/first-minutes`, once merged — Gulp, start lamp, Scrap heap, Crumb, Workbench):** apply the lamp and Crumb colour adjustments before scaling, use the tucked bun offer until Crumb has room, fit the Workbench to 154 × 87 px at 77 px/Block so neighbours do not overlap, and check which side guards during the Gulp's turn.
 
 ## 3. Sound Composer: the first sounds of steps 1 and 2
 
