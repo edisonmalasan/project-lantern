@@ -1,0 +1,139 @@
+# Lost Postman, 2T-1 (#96).
+
+[[break]]
+name = "he starts too near for a jump"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'keepsFrom: 9, keepsTo: 11'
+new = 'keepsFrom: 5, keepsTo: 11'
+
+[[break]]
+name = "he waits twelve Blocks away"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'keepsFrom: 9, keepsTo: 11'
+new = 'keepsFrom: 9, keepsTo: 12'
+
+[[break]]
+name = "he warns for too little time"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 4, warning: 0.6f, rest: 1.6f'
+new = 'speed: 4, warning: 0.4f, rest: 1.6f'
+
+[[break]]
+name = "he rests for only one second"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'warning: 0.6f, rest: 1.6f, restAfterWall: 1.6f'
+new = 'warning: 0.6f, rest: 1f, restAfterWall: 1.6f'
+
+[[break]]
+name = "a hit takes half as much"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'health: 70, hits: 4, hit: 34, width: 1,'
+new = 'health: 70, hits: 4, hit: 17, width: 1,'
+
+[[break]]
+name = "he sends two letters"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'shots: 3, degrees: 30, speed: 11'
+new = 'shots: 2, degrees: 30, speed: 11'
+
+[[break]]
+name = "the gap is too narrow at nine"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'degrees: 30, speed: 11, far: 12'
+new = 'degrees: 26, speed: 11, far: 12'
+
+[[break]]
+name = "the gap opens already at eight"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'degrees: 30, speed: 11, far: 12'
+new = 'degrees: 36, speed: 11, far: 12'
+
+[[break]]
+name = "the letters are too large for the Porch Light"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 11, far: 12, across: 0.4f'
+new = 'speed: 11, far: 12, across: 1f'
+
+[[break]]
+name = "the letters fly too slowly"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 11, far: 12, across: 0.4f'
+new = 'speed: 9, far: 12, across: 0.4f'
+
+[[break]]
+name = "a letter cannot reach eleven"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 11, far: 12, across: 0.4f'
+new = 'speed: 11, far: 10, across: 0.4f'
+
+[[break]]
+name = "one coin short"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'coins: 9, material: ItemKind.Stamp'
+new = 'coins: 8, material: ItemKind.Stamp'
+
+[[break]]
+name = "he leaves a button instead of a stamp"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'material: ItemKind.Stamp'
+new = 'material: ItemKind.Button'
+
+[[break]]
+name = "no map letter"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'second: ItemKind.MapLetter'
+new = 'second: ItemKind.None'
+
+[[break]]
+name = "the wrong bag drops"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'special: ItemKind.ReturnedPost'
+new = 'special: ItemKind.ButtonMice'
+
+[[break]]
+name = "Crumb can swap the map letter as a material"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Map letter", ItemGroup.Potion'
+new = '"Map letter", ItemGroup.Material'
+
+[[break]]
+name = "the map letters stack to 999"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Map letter", ItemGroup.Potion, 3, Some'
+new = '"Map letter", ItemGroup.Potion, 3, Many'
+
+[[break]]
+name = "Returned Post is Quiet"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = ' or ItemKind.ReturnedPost => Rarity.Chiming'
+new = ' => Rarity.Chiming'
+
+[[break]]
+name = "the fan names the middle letter for every hit"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shot = i;'
+new = 'shot = 1;'
+
+[[break]]
+name = "the first letter is a heavy blow"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'FirstLetter = 2'
+new = 'FirstLetter = 1'
+
+[[break]]
+name = "a Moth Lamp can name a letter"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'it.Kind != MobKind.LostPostman'
+new = 'it.Kind == MobKind.None'
+
+[[break]]
+name = "a fourth letter can be named"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'shot >= ((FanShape)it.Line.Attack).Shots'
+new = 'shot > ((FanShape)it.Line.Attack).Shots'
+
+[[break]]
+name = "a negative shot can be named"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'shot < 0 || shot >='
+new = 'shot >='
