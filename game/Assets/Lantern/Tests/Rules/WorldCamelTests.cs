@@ -625,12 +625,14 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i < 80 && Mobs[front].Act != MobAct.Tight; i++)
                 CamelSteps(turns, 1);
             Assert.AreEqual((MobAct.Tight, true), (Mobs[front].Act, turns.Has(front)));
-            double since = Mobs[front].Since;
+            CamelSteps(turns, 10);
+            Assert.AreEqual((MobAct.Tight, 1), (Mobs[front].Act, reed.Guest.CaughtBy(front)));
             Move(shot, 158);
             Shoot(shot, front);
             Assert.AreEqual((MobAct.OnWall, false), (Mobs[front].Act, turns.Has(front)));
             if (after == "dash")
-                host.Hear(1, new byte[] { 56, 0x60, 0xEA }.Concat(BitConverter.GetBytes(front)).Concat(BitConverter.GetBytes(since)).ToArray());
+                // Their PC does not know of the wall yet.
+                reed.Guest.StepNoose(reed.Body, now, Tick, dash: true);
             else if (after == "tap")
                 shot.Guest.Pull(ThreadEnd.OnCamelHead(front), shot.Body);
             else if (after == "fall")
