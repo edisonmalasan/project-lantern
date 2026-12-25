@@ -13,19 +13,14 @@ namespace Lantern.Tests.Rules
 
         private IReadOnlyList<BossPart> Parts => host.PartsOf(NobodyHome.Number);
 
-        private BossPart Door => Parts.Single(part => part.Kind == (byte)NobodyPart.Door);
+        private HitTarget Stove => HitTarget.BossPart(NobodyHome.Number, Parts.Single().Number);
 
-        private bool IsStoveOpen() => Parts.Any(part => part.Kind == (byte)NobodyPart.Door);
-
-        private HitTarget Stove => HitTarget.BossPart(NobodyHome.Number, Door.Number);
-
-        private ThreadEnd OnTheStove => ThreadEnd.OnBossPart(NobodyHome.Number, Door.Number);
+        private ThreadEnd OnTheStove => ThreadEnd.OnBossPart(NobodyHome.Number, Parts.Single().Number);
 
         // Somebody with a blade stands by the stove of a house that has shut.
         private Pc ByHisStove(int player = 1, params ItemKind[] weapons)
         {
             OpenTheCrookedHouse();
-            host.Rolls = new Rolls(n => 0);
             Pc pc = Comes(player, 9, Armed(weapons));
             Stand(pc, ByTheStove);
             Play(0.2);
@@ -48,7 +43,7 @@ namespace Lantern.Tests.Rules
             return now;
         }
 
-        private void WaitForTheOpenStove() => WaitFor(IsStoveOpen);
+        private void WaitForTheOpenStove() => WaitFor(() => Parts.Count == 1);
 
         [Test]
         public void HisHealthIsForHowManyFightHim([Values(1, 2, 3, 4)] int players)
@@ -85,7 +80,7 @@ namespace Lantern.Tests.Rules
             var answers = AnswersOf(reed);
             int won = 0;
             host.LightWon += (player, much) => won += much;
-            Assert.IsFalse(IsStoveOpen());
+            Assert.IsEmpty(Parts);
 
             Blow blow = Swing(reed);
             Hit(reed, blow, HitTarget.BossPart(NobodyHome.Number, 1));
@@ -104,7 +99,7 @@ namespace Lantern.Tests.Rules
             int won = 0;
             host.LightWon += (player, much) => won += much;
             WaitForTheOpenStove();
-            Assert.IsTrue(IsStoveOpen());
+            Assert.AreEqual((byte)NobodyPart.Door, Parts.Single().Kind);
 
             Hit(reed, Swing(reed), Stove);
             Fight(0.5);
@@ -125,16 +120,16 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Boss.FirstAttack, first.Begins - shut, 0.05);
             Assert.IsNotNull(NobodyOrders.Strike(first, new NobodyHouse(reed.Guest.Bosses[NobodyHome.Number].Place)));
 
-            double opened = WhenTrue(IsStoveOpen);
+            double opened = WhenTrue(() => Parts.Count == 1);
             Assert.AreEqual(1.15, opened - first.Begins, 0.05, "when the attack is over");
-            byte number = Door.Number;
-            double closed = WhenTrue(() => !IsStoveOpen());
+            byte number = Parts.Single().Number;
+            double closed = WhenTrue(() => Parts.Count == 0);
             Assert.AreEqual(1.2, closed - opened, 0.05);
             WaitFor(() => reed.Guest.Attacks[NobodyHome.Number].Number != first.Number);
             Assert.AreEqual(Boss.Rest, reed.Guest.Attacks[NobodyHome.Number].Begins - closed, 0.05);
 
             WaitForTheOpenStove();
-            Assert.AreNotEqual(number, Door.Number, "a number of its own for each opening");
+            Assert.AreNotEqual(number, Parts.Single().Number, "a number of its own for each opening");
         }
 
         [Test]
@@ -144,7 +139,7 @@ namespace Lantern.Tests.Rules
             host.SetBoss(Home.With(349, 0));
             WaitForTheOpenStove();
             int before = reed.Guest.Attacks[NobodyHome.Number].Number;
-            double closed = WhenTrue(() => !IsStoveOpen());
+            double closed = WhenTrue(() => Parts.Count == 0);
 
             WaitFor(() => reed.Guest.Attacks[NobodyHome.Number].Number != before);
 
@@ -162,7 +157,7 @@ namespace Lantern.Tests.Rules
                 Play(0.2);
             }
             // Not one that was open already while the friend came in.
-            WaitFor(() => !IsStoveOpen());
+            WaitFor(() => Parts.Count == 0);
             WaitForTheOpenStove();
             double opened = now;
             foreach (Pc pc in all)
@@ -171,7 +166,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(holders, host.HoldersOf(OnTheStove).Count);
             ThreadEnd held = OnTheStove;
 
-            double closed = WhenTrue(() => !IsStoveOpen());
+            double closed = WhenTrue(() => Parts.Count == 0);
 
             Assert.AreEqual(1.2 + 2, closed - opened, 0.05);
             Assert.IsEmpty(host.HoldersOf(held), "all let go when it shuts");
@@ -188,10 +183,10 @@ namespace Lantern.Tests.Rules
             double opened = now;
             reed.Guest.Hold(OnTheStove, reed.Body);
             Fight(1.7);
-            Assert.IsTrue(IsStoveOpen());
+            Assert.AreEqual(1, Parts.Count);
 
             reed.Guest.LetGo(reed.Body);
-            double closed = WhenTrue(() => !IsStoveOpen());
+            double closed = WhenTrue(() => Parts.Count == 0);
 
             Assert.AreEqual(1.7, closed - opened, 0.2);
         }
@@ -206,7 +201,7 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
             reed.Guest.LetGo(reed.Body);
 
-            Assert.AreEqual(1.2, WhenTrue(() => !IsStoveOpen()) - opened, 0.05);
+            Assert.AreEqual(1.2, WhenTrue(() => Parts.Count == 0) - opened, 0.05);
         }
 
         [Test]
@@ -218,9 +213,9 @@ namespace Lantern.Tests.Rules
             Pc wick = Connect(2, house.Whole.X - 6);
             Stand(wick, -6);
             wick.Guest.Join();
-            WaitFor(() => wick.Guest.IsIn && wick.Guest.PartsOf(NobodyHome.Number).Any(part => part.Kind == (byte)NobodyPart.Door), 40);
+            WaitFor(() => wick.Guest.IsIn && wick.Guest.PartsOf(NobodyHome.Number).Count == 1, 40);
 
-            Assert.AreEqual(Door.Number, wick.Guest.PartsOf(NobodyHome.Number).Single(part => part.Kind == (byte)NobodyPart.Door).Number);
+            Assert.AreEqual(Parts.Single().Number, wick.Guest.PartsOf(NobodyHome.Number).Single().Number);
         }
 
         [Test]
@@ -243,7 +238,6 @@ namespace Lantern.Tests.Rules
         public void APlacedPlatformBreaksAndFallsAsAThing()
         {
             OpenTheCrookedHouse();
-            host.Rolls = new Rolls(n => 0);
             Pc reed = Comes(1, 9, With(new Stack(ItemKind.Platform, 9), new Stack(ItemKind.Table, 1)));
             var low = At(11, 0);
             var high = At(8, 1);
@@ -317,7 +311,7 @@ namespace Lantern.Tests.Rules
             Play(0.2);
 
             Assert.AreEqual((BossPhase.Fighting, 700), (Home.Phase, Home.Health));
-            Assert.IsFalse(IsStoveOpen());
+            Assert.IsEmpty(Parts);
         }
 
         [Test]

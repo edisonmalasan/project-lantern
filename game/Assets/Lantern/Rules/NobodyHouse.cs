@@ -12,11 +12,11 @@ namespace Lantern.Rules
         /// <summary>So long it waits with nobody inside until it is whole again.</summary>
         public const float HealsAfter = 3;
 
-        /// <summary>His health for one player, and what a Slam and a Gust take.</summary>
-        public const int Health = 700, SlamDamage = 40, GustDamage = 20;
+        /// <summary>His health for one player, and what a Slam takes.</summary>
+        public const int Health = 700, SlamDamage = 40;
 
-        /// <summary>So long his stove stands open after each attack, and so much longer for a thread, in seconds.</summary>
-        public const float OpenAfterSlam = 1.2f, OpenAfterGust = 0.8f, HeldOpen = 2;
+        /// <summary>So long his stove stands open after a Slam, and so much longer for a thread, in seconds.</summary>
+        public const float OpenAfterSlam = 1.2f, HeldOpen = 2;
     }
 
     /// <summary>
@@ -59,32 +59,6 @@ namespace Lantern.Rules
 
         /// <summary>The little door of the stove, at column 5 on the floor.</summary>
         public Body Stove => new Body(Whole.X + 5.5f, Inside.Y + 0.5f, 1, 1);
-
-        /// <summary>The set of chairs and table that slides: so wide and high, and its left edge never further right.</summary>
-        public const int SetWide = 4, SetHigh = 2, SetFurthest = 16;
-
-        /// <summary>
-        /// The column of the set's left edge while it rests, from the boss's parts. While a Gust is on, it is where it
-        /// started: then ask NobodyGust.LeftAt. 0 while there is no fight.
-        /// </summary>
-        public float SetLeft(IReadOnlyList<BossPart> parts)
-        {
-            foreach (BossPart part in parts)
-                if (part.Kind == (byte)NobodyPart.Set)
-                    return part.X - SetWide / 2f - Whole.X;
-            return 0;
-        }
-
-        /// <summary>The whole set with its left edge in this column. The shutters hide what of it is outside the room.</summary>
-        public Body Set(float left) => new Body(Whole.X + left + SetWide / 2f, Inside.Y + SetHigh / 2f, SetWide, SetHigh);
-
-        /// <summary>Whether somebody stands on the set there. It is a Platform: from above it holds them.</summary>
-        public bool SetCarries(float left, Body stands)
-        {
-            float from = Math.Max(Whole.X + left, Inside.X), to = Math.Min(Whole.X + left + SetWide, Inside.Right + 1);
-            return Math.Abs(stands.Y - stands.Height / 2f - (Inside.Y + SetHigh)) <= Against
-                && stands.X + stands.Width / 2f > from && stands.X - stands.Width / 2f < to;
-        }
 
         /// <summary>The two doorways, the left one first: where the shutters come down.</summary>
         public IReadOnlyList<Area> Gaps { get; }
