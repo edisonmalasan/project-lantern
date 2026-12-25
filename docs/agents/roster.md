@@ -10,28 +10,34 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [The te
 4. Whoever ends a piece of work pushes it and tells the Assistant Producer and the Producer: branch, commit, what is left open. Somebody else reviews it.
 5. No Unity and no `dotnet` on this PC. Every push of sheets or pictures only carries `[skip ci]`.
 
-## Working now (2026-12-25, 15:50)
+6. **Before a line goes out, its brief is read:** [briefs.md](briefs.md) has lines 2 to 8, each ready to be sent.
 
-| Role | On |
-|---|---|
-| Producer | Merging, approvals, this queue |
-| Lead Programmer | #85: Nine Breaths and Seven Coats through their counts, then climbing and the Summer Beetle |
-| Gameplay Programmer | #74's last count; sand that floats after its plant is gone, on `feat/lands-in` (#73, #81) |
-| Item Programmer | #84, the Button Mice: its count |
-| QA Tester | Reviews |
+## Working now (2026-12-25, 16:05)
+
+| Role | On | Then |
+|---|---|---|
+| Producer | Merging, approvals | |
+| Lead Programmer | #85: Still Coming and Nine Breaths through their counts, then the Summer Beetle, whose numbers are written | The rest of #85 |
+| Gameplay Programmer | #74's last four branches; sand that floats after its plant is gone (#73, #75) | **2C, back walls and the hammer** (below) |
+| Item Programmer | #84, the Button Mice: its count | #86, the Reel. Then *Bell Pull* and *Under Glass*, the missing two thirds of #80 |
+| QA Tester | Reviews | |
+
+**For the programmers, open and blocked by nothing:** of the home nobody has begun back walls and the hammer (2C) or a room that counts (2F), and all of Crumb, the shop, Peg and paint wait for those two. "Somebody moves in with you" is half of what step 2 promises. Neither has a ticket on GitHub yet.
 
 ## The queue, first line first
 
 | # | Role | Work | Blocked by | Reviewed by |
 |---|---|---|---|---|
-| 1 | Assistant Producer | Takes over this sheet. Reads the running counts, closes tickets that are merged, brings [team.md](team.md) and [step-2.md](../sandbox/step-2.md) up to date | – | Producer |
-| 2 | Artist and Animator | [Sheet 2 of the new heads](../design-system/new-heads.md#sheet-2-after-the-users-look): nine poses, health, Ghosts, two masks with changed flames | – ([decision 73](../decisions.md)) | Art Director |
-| 3 | Sound Composer | The sound plan of steps 1 and 2, then the first sounds: digging and placing for each kind of Block, the five Rarities, picking up, crafting | – | Game Director |
-| 4 | UI/UX Designer | Making a character with 4 masks and 4 flame shapes instead of lamps and glasses; then the screens of step 2: the door that shows what a room is missing, Crumb's shop, paint | – (decision 73) | Artist, Writer |
-| 5 | Designer | The 11 paintings of the Long Meadow, the far view first, one at a time | – ([decision 72](../decisions.md)) | Art Director |
-| 6 | Writer Designer | The words of step 2: the new Items, Mobs and plants with their cards, Crumb's shop, the first two Quests, a new name for the "lamp cage" | – | Game Designer |
-| 7 | Level Designer | The places of step 2 that nobody has drawn: the crooked house of Nobody Home as Blocks, Crumb's cellar, the open place of the Night of Lost Things | – | Game Designer |
-| 8 | Game Designer | The tickets of 2h (the Dunes' six) and 2j (seven weapons), exact enough to build; the balance of stage 2 in `balance.json` | – | QA, Lead Programmer |
-| 9 | Art Director | The verdict on sheet 2 and on each painting; which of the Designer's 64 items fit the look | 2, 5 | – |
-| 10 | Game Director | Listens to the first sounds; a word on which boss changes the World | 3 | – |
-| 11 | Marketing | Nothing to do. Next: the names of step 2 when the Writer has them (6) | 6 | – |
+| 1 | Assistant Producer | Keeps this sheet and the briefs, reads finished counts | – | Producer |
+| 2 | Artist and Animator | [Sheet 2 of the new heads](briefs.md#2-artist-and-animator-sheet-2-of-the-new-heads) | – ([decision 73](../decisions.md)) | Art Director |
+| 3 | Sound Composer | [The sound plan of steps 1 and 2, then the first sounds](briefs.md#3-sound-composer-the-sound-plan-of-steps-1-and-2-and-the-first-sounds): digging and placing, five of the six Rarities (Quiet is silent), picking up, crafting | – | Game Director, on paper. **Only the user can hear them** |
+| 4 | UI/UX Designer | Making a character with 4 masks and 4 flame shapes; then the screens of step 2: the door, Crumb's shop, paint ([brief](briefs.md#4-uiux-designer-making-a-character-with-masks-then-the-screens-of-step-2)) | – (decision 73) | Artist, Writer |
+| 5 | Designer | [The 11 paintings of the Long Meadow](briefs.md#5-designer-the-paintings-of-the-long-meadow), the far view first, one at a time | – ([decision 72](../decisions.md)) | Art Director |
+| 6 | Writer Designer | [The words of step 2](briefs.md#6-writer-designer-the-words-of-step-2), with a new name for the "lamp cage" | – | Game Designer |
+| 7 | Game Designer | [The tickets of 2h and 2j, and the balance of stage 2](briefs.md#7-game-designer-the-tickets-of-2h-and-2j-and-the-balance-of-stage-2) | – | QA, Lead Programmer |
+| 8 | Level Designer | [A look at what was built, and the crooked house before and after](briefs.md#8-level-designer-a-look-at-what-was-built-and-the-crooked-house-before-and-after). The three places first asked for here are built already, on `feat/lands-in` | – | Game Designer |
+| 9 | Art Director | The verdict on sheet 2 and on each painting. Then which of the Designer's 64 items fit the look: they are in the Designer's own worktree, folder `art-audition/inventory`, in no branch | 2, 5 | – |
+| 10 | Game Director | Reads the sound plan against the five ideas of `sound-direction.md`; a word on which boss changes the World (the user decides) | 3 for the plan | – |
+| 11 | Marketing | Nothing to do. Next: the names of step 2 when the Writer has them | 6 | – |
+
+The Game Designer went before the Level Designer: 2h is the next work for a programmer in the lands, and the Level Designer's was smaller than thought.
