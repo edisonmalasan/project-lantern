@@ -21,6 +21,7 @@ namespace Lantern.Tests.Rules
         private float x, y;
         private double clock;
         private bool isOpen;
+        private readonly List<Spot> melted = new List<Spot>();
         private readonly Dictionary<int, SeenPlayer> players = new Dictionary<int, SeenPlayer>();
 
         private void Begin(World where, Climb at)
@@ -30,6 +31,7 @@ namespace Lantern.Tests.Rules
             Body body = MobClimbing.BodyAt(Its, at);
             (x, y, clock, isOpen) = (body.X, body.Y, 0, false);
             players.Clear();
+            melted.Clear();
         }
 
         private void Someone(float atX, float atY = 1.4f, int id = 1, bool fallen = false) =>
@@ -38,7 +40,14 @@ namespace Lantern.Tests.Rules
         private void Step()
         {
             clock += Tick;
-            isOpen |= it.Passes(world, Tick, new Body(x, y, Its.Width, Its.Height), players.Values);
+            var body = new Body(x, y, Its.Width, Its.Height);
+            isOpen |= it.Passes(world, Tick, body, players.Values);
+            foreach (Spot spot in it.Melts(world, body))
+            {
+                Assert.AreEqual(BlockKind.ClearIce, world[spot].Kind);
+                world[spot] = world[spot].Dug();
+                melted.Add(spot);
+            }
             float left = it.Speed * (float)Tick;
             for (int i = 0; i < 3 && left > 0; i++)
             {
@@ -498,6 +507,84 @@ namespace Lantern.Tests.Rules
             x += 0.6f;
             Step();
             Assert.AreEqual((BeetlePhase.Flees, new Spot(41, 1), false), (it.Phase, it.At.At, it.At.Forwards));
+        }
+
+        // ---- Clear ice
+
+        // Two rows of ground, and clear ice in some of it.
+        private static World Ground(params (int X, int Y)[] ice)
+        {
+            World hall = Hall(80);
+            for (int column = 0; column < 80; column++)
+                hall[new Spot(column, 1)] = new Block(BlockKind.Stone);
+            foreach ((int column, int row) in ice)
+                hall[new Spot(column, row)] = new Block(BlockKind.ClearIce);
+            return hall;
+        }
+
+        [Test]
+        public void ClearIceMeltsBehindItAndOnlyWhatItTouched()
+        {
+            Begin(Ground((22, 1), (23, 1), (22, 0), (26, 4)), new Climb(new Spot(20, 2)));
+            var at = new List<float>();
+            while (x < 27)
+            {
+                int before = melted.Count;
+                Step();
+                for (int i = before; i < melted.Count; i++)
+                    at.Add(x - Its.Width / 2);
+            }
+            CollectionAssert.AreEqual(new[] { new Spot(22, 1), new Spot(23, 1) }, melted);
+            Assert.That(at[0], Is.InRange(23f, 23.3f), "as soon as it is past it");
+            Assert.That(at[1], Is.InRange(24f, 24.3f));
+            Assert.AreEqual(BeetlePhase.Goes, it.Phase, "it never lost its hold");
+        }
+
+        [Test]
+        public void ItNeverMeltsItsOwnGroundAway([Values] bool forwards)
+        {
+            var air = new World(20, 20);
+            for (int column = 8; column < 12; column++)
+                for (int row = 8; row < 11; row++)
+                    air[new Spot(column, row)] = new Block(BlockKind.ClearIce);
+            Begin(air, new Climb(new Spot(9, 11), ClimbsOn.Floor, forwards));
+            for (double end = clock + 60; clock < end;)
+            {
+                Step();
+                Assert.AreEqual(BeetlePhase.Goes, it.Phase, $"{it.At} after {clock} s");
+            }
+            Assert.GreaterOrEqual(melted.Count, 8);
+            Assert.Less(melted.Count, 12);
+        }
+
+        [Test]
+        public void WhereItStandsTheIceStaysUntilItIsGone()
+        {
+            Begin(Ground(Enumerable.Range(0, 80).Select(column => (column, 1)).ToArray()), new Climb(new Spot(20, 2)));
+            Someone(x - 6, 2.4f);
+            Until(BeetlePhase.Looks);
+            players.Clear();
+            Someone(x + 1.5f, 2.4f);
+            Until(BeetlePhase.Opens);
+            var under = new Spot((int)Math.Floor(x), 1);
+            Assert.AreEqual(BlockKind.ClearIce, world[under].Kind);
+            Until(BeetlePhase.Gone);
+            Assert.IsTrue(isOpen);
+            Assert.AreEqual(BlockKind.None, world[under].Kind);
+            int many = melted.Count;
+            Play(1);
+            Assert.AreEqual(many, melted.Count, "once");
+        }
+
+        [Test]
+        public void ClearIceThatIsGoneAlreadyDoesNotMelt()
+        {
+            Begin(Ground((21, 1)), new Climb(new Spot(20, 2)));
+            Step();
+            Play(0.2);
+            world[new Spot(21, 1)] = new Block(BlockKind.Stone);
+            Play(2);
+            Assert.IsEmpty(melted);
         }
 
         // ---- Its time

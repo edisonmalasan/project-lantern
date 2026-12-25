@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -10,6 +11,11 @@ namespace Lantern.Rules
 
         /// <summary>How much glass is left of one that was hit, for all together.</summary>
         public const int CaseGlass = 3;
+
+        /// <summary>SummerBeetle.Melts says which. Nothing comes out of clear ice, and what a player had put on it falls.</summary>
+        public void Melt(IEnumerable<Spot> spots)
+        {
+        }
 
         /// <summary>SummerBeetle.Passes says that its case is open. With that it is gone.</summary>
         public void CaseOpens(int mob)

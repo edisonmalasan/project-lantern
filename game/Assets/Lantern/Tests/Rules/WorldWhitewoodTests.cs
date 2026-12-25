@@ -466,6 +466,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ClearIceMeltsForEverybodyAndWhatStoodOnItFalls()
+        {
+            Spot ice = new Spot(162, Ground - 1), stone = new Spot(163, Ground - 1), on = new Spot(162, Ground);
+            truth[ice] = new Block(BlockKind.ClearIce, wall: WallKind.Stone);
+            objects.Put(new WorldObject(new Thing(ItemKind.Chair), on));
+            Pc reed = Joined(1), wick = JoinedHere(2, 158.5f, With());
+            host.Melt(new[] { ice, stone });
+            Play(0.5);
+
+            Assert.AreEqual((new Block(BlockKind.None, wall: WallKind.Stone), true), (truth[ice], truth[stone].IsSolid));
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                Assert.AreEqual(truth[ice], pc.Guest.World[ice]);
+                Assert.IsNull(pc.Guest.Objects[on]);
+                Assert.AreEqual(new Stack(ItemKind.Chair, 1), pc.Guest.Loose.Values.Single().Stack);
+                AssertTheSame(pc);
+            }
+        }
+
+        [Test]
         public void AnyHitPutsItsSummerOutAndLeavesThreeGlass()
         {
             Pc reed = Joined(1, character: Armed()), wick = JoinedHere(2, 158.5f, With());

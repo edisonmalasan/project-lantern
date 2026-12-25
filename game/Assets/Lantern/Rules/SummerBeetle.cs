@@ -129,6 +129,12 @@ namespace Lantern.Rules
             return false;
         }
 
+        /// <summary>
+        /// The clear ice that it has touched and no longer does: WorldHost.Melt. Call it in every step after Passes, with the
+        /// same body.
+        /// </summary>
+        public IReadOnlyList<Spot> Melts(World world, Body body) => new Spot[0];
+
         /// <summary>Its next step: ask when it has come to At. It stays where it is while it stands.</summary>
         public Climb Next(World world)
         {
