@@ -443,8 +443,8 @@ new = ''
 [[break]]
 name = "his Slam takes nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '=> NobodyHome.SlamDamage,'
-new = '=> 0,'
+old = '? NobodyHome.SlamDamage : 0,'
+new = '? 0 : 0,'
 
 [[break]]
 name = "joining gives no more health"
@@ -535,3 +535,17 @@ name = "the Slam goes on hurting"
 file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
 old = 'time >= Warning && time <= Length'
 new = 'time >= Warning'
+
+[[break]]
+name = "a part of the Slam hurts again"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Part == 0 ? NobodyHome.SlamDamage : 0'
+new = 'NobodyHome.SlamDamage'
+
+[[break]]
+name = "the ground under a chest breaks"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+if (objects.IsProtected(spot))
+                return;'''
+new = ''

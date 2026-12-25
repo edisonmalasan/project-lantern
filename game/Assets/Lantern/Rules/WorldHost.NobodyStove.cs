@@ -62,9 +62,12 @@ namespace Lantern.Rules
             OpensTheStove(NobodyHome.OpenAfterSlam);
         }
 
-        // What a player placed there falls as a thing, and what stood on it with it.
+        // What a player placed there falls as a thing, and what stood on it with it. What carries a chest stays, as under a
+        // spade: a chest does not fall.
         private void Shatter(Spot spot)
         {
+            if (objects.IsProtected(spot))
+                return;
             Block block = world[spot];
             loose.Add(Item.Dug(block), spot);
             world[spot] = block.Dug();
