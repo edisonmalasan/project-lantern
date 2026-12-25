@@ -1,0 +1,114 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>
+    /// The kinds of chambers: docs/sandbox/ticket-chamber-kinds.md. What a kind adds is held to every drawing of the sheet, which
+    /// is read here from the sheet itself.
+    /// </summary>
+    public sealed class ChamberKindsTests
+    {
+        // One drawing of the sheet, its highest row first.
+        public sealed class Drawing
+        {
+            public string Name;
+            public int Width, Height, Low;
+            public string[] Rows;
+            public char At(int column, int row) => Rows[Height + 2 - row][column];
+            public override string ToString() => $"{Name} {Width} x {Height}";
+        }
+
+        private static readonly Dictionary<string, ChamberKind> Names = new Dictionary<string, ChamberKind>
+        {
+            ["icicle"] = ChamberKind.IcicleHall, ["store"] = ChamberKind.FrozenStore, ["snow"] = ChamberKind.SnowCellar,
+            ["crevasse"] = ChamberKind.Crevasse, ["funnel"] = ChamberKind.SandFunnel, ["painted"] = ChamberKind.PaintedHall,
+            ["jar"] = ChamberKind.JarCellar, ["well"] = ChamberKind.WellShaft, ["street"] = ChamberKind.Street,
+            ["pipes"] = ChamberKind.PipeWorks, ["workshop"] = ChamberKind.Workshop, ["storehouse"] = ChamberKind.StoreHouse,
+            ["potrun"] = ChamberKind.PotRun, ["clock"] = ChamberKind.ClockPit, ["dripstone"] = ChamberKind.Dripstone,
+            ["drylake"] = ChamberKind.DryLake, ["oldmine"] = ChamberKind.OldMine, ["grotto"] = ChamberKind.GemGrotto,
+            ["shaft"] = ChamberKind.TallShaft, ["rubble"] = ChamberKind.RubbleSlope
+        };
+
+        private static List<Drawing> Drawings()
+        {
+            var found = new List<Drawing>();
+            foreach (Match match in Regex.Matches(Sheets.Read("docs/sandbox/ticket-chamber-kinds.md"),
+                "```chamber name=([a-z]+) w=([0-9]+) h=([0-9]+) low=(-?[0-9]+)[^\n]*\n([^`]*)```"))
+                found.Add(new Drawing
+                {
+                    Name = match.Groups[1].Value, Width = int.Parse(match.Groups[2].Value), Height = int.Parse(match.Groups[3].Value),
+                    Low = int.Parse(match.Groups[4].Value), Rows = match.Groups[5].Value.Trim().Split('\n')
+                });
+            return found;
+        }
+
+        [Test]
+        public void EveryKindHasADrawing()
+        {
+            List<Drawing> drawings = Drawings();
+            Assert.AreEqual(39, drawings.Count);
+            CollectionAssert.AreEquivalent(Enum.GetValues(typeof(ChamberKind)).Cast<ChamberKind>().Where(kind => kind != ChamberKind.None),
+                drawings.Select(drawing => Names[drawing.Name]).Distinct());
+        }
+
+        [Test]
+        public void WhatAKindAddsIsWhatTheSheetDraws()
+        {
+            var faults = new StringBuilder();
+            foreach (Drawing drawing in Drawings())
+            {
+                ChamberKind kind = Names[drawing.Name];
+                var inside = new Area(100, 100, drawing.Width, drawing.Height);
+                int left = 0, right = 0;
+                if (kind == ChamberKind.Crevasse)
+                {
+                    while (drawing.At(left, drawing.Height) == 'I')
+                        left++;
+                    while (drawing.At(drawing.Width - 1 - right, drawing.Height) == 'I')
+                        right++;
+                }
+                var ledges = new List<Area>();
+                Spot? hook = null;
+                for (int row = 1; row <= drawing.Height; row++)
+                    for (int column = left; column < drawing.Width - right; column++)
+                        if (drawing.At(column, row) == 'o')
+                            hook = new Spot(100 + column, 99 + row);
+                        else if (drawing.At(column, row) == '-')
+                            ledges.Add(new Area(100 + column, 99 + row, 1, 1));
+                var things = new ChamberThings(kind, inside, ledges)
+                {
+                    Hook = hook, LeftWall = left, RightWall = right,
+                    HasLeftNiche = kind == ChamberKind.FrozenStore, HasRightNiche = kind == ChamberKind.FrozenStore && drawing.Width >= ChamberThings.Wide
+                };
+
+                var made = things.All().ToDictionary(thing => thing.Spot, thing => thing.Letter);
+                char ground = drawing.At(0, drawing.Height + 2) == 'I' ? 'z' : drawing.At(0, drawing.Height + 2);
+                for (int row = drawing.Height + 2; row >= drawing.Low; row--)
+                {
+                    var drawn = new StringBuilder();
+                    var got = new StringBuilder();
+                    for (int column = 0; column < drawing.Width; column++)
+                    {
+                        char wanted = drawing.At(column, row);
+                        // Pictures, the hook, ledges, and what is strewn later.
+                        if (wanted == '!' || wanted == 'o' || wanted == 'M' || wanted == 'H' || wanted == 'p' && (kind == ChamberKind.JarCellar || kind == ChamberKind.PotRun)
+                            || wanted == '-' && ledges.Any(ledge => ledge.Contains(new Spot(100 + column, 99 + row))))
+                            wanted = '.';
+                        bool isGround = row <= 0 || row > drawing.Height;
+                        drawn.Append(wanted);
+                        got.Append(made.TryGetValue(new Spot(100 + column, 99 + row), out char letter) ? letter : isGround ? ground : '.');
+                    }
+                    if (drawn.ToString() != got.ToString())
+                        faults.Append($"{drawing}, row {row}:\n  drawn {drawn}\n  made  {got}\n");
+                }
+            }
+            Assert.IsEmpty(faults.ToString());
+        }
+    }
+}
