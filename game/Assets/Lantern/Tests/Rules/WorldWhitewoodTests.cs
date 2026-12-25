@@ -349,7 +349,7 @@ namespace Lantern.Tests.Rules
         // A tap sends it by hand from the middle of its player. Those that find their target by themselves never count double.
         [TestCase(0.5f, false, 11)]
         [TestCase(-0.15f, false, 22)]
-        [TestCase(-0.15f, true, 20)]
+        [TestCase(0.5f, true, 20)]
         public void AMothOfThePorchLightIsAShotOnlyIfItWasSentByHand(float up, bool rush, int damage)
         {
             Pc reed = Keeper();
@@ -357,6 +357,9 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
             if (rush)
             {
+                // The lamp hangs over it.
+                reed.Body = new Body(reed.Body.X, Ground + 2.4f, 0.8f, 0.8f);
+                host.See(reed.Player, reed.Body);
                 HangsAndClicks(reed, 4);
                 Fight(2);
             }
