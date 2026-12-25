@@ -235,9 +235,10 @@ namespace Lantern.Rules
             made.Struck.Add((piece, enemy));
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
+            {
                 Helpers.Mark(player, enemy);
-            if (weapon.Style is HandStyle.Baton)
                 Uncles.Mark(player, enemy);
+            }
             // Raised first: the knock that opens is not raised itself.
             int damage = Doors.Raised(enemy, power.Damage, now);
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);

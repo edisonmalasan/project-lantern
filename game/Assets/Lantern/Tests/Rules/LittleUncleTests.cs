@@ -160,6 +160,13 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (Near, 80) }, For(1.4, (Far, At(22.4f)), (Near, At(21.8f))));
         }
 
+        [Test]
+        public void WhoComesNearWhenTheOneHeFlopsAtHasGoneIsNotHit()
+        {
+            Pour();
+            CollectionAssert.IsEmpty(For(1.4, () => new[] { (Far, At(22.4f)), (Near, Now < Began + 0.7 ? At(21.8f) : At(30)) }));
+        }
+
         // ---- The guard
 
         [Test]
@@ -336,6 +343,8 @@ namespace Lantern.Tests.Rules
             For(0.5);
             Assert.AreEqual(LittleMood.Stands, Uncle.Mood);
             Dig(Left, Grass - 2, 1, 1);
+            For(Step);
+            Assert.AreEqual((LittleShape.Guard, LittleMood.Sinks, Now), (Uncle.Shape, Uncle.Mood, Uncle.Since), "higher up, but another");
             For(0.6);
             Assert.AreEqual((LittleShape.Guard, LittleMood.Stands, 64), (Uncle.Shape, Uncle.Mood, Uncle.Health));
         }
@@ -402,6 +411,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Began + 0.72, Uncle.Since, 1e-6);
             hasFallen = false;
             Assert.AreEqual(1, For(0.4, (Near, At(22))).Count, "he starts a new flop");
+        }
+
+        [Test]
+        public void WhenHisPlayerIsSoonUpAgainTheOldFlopIsOver()
+        {
+            Pour();
+            For(0.6, (Near, At(22)));
+            Assert.AreEqual(LittleMood.Flops, Uncle.Mood);
+            hasFallen = true;
+            For(0.1, (Near, At(22)));
+            hasFallen = false;
+            // The old one would hit at 0.80. The new one begins at 0.72.
+            CollectionAssert.AreEqual(new[] { (Near, 102) }, For(0.5, (Near, At(22))));
         }
 
         // ---- Whom the guard draws

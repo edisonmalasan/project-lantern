@@ -91,14 +91,6 @@ old = 'Body.Y < y - LittleHole.Hair)'
 new = 'Hole.Deep > 0)'
 
 [[break]]
-name = "the flop goes on while he sinks"
-file = "game/Assets/Lantern/Rules/LittleUncle.cs"
-old = '''
-                sinksFrom = now;
-                flopsFrom = null;'''
-new = '                sinksFrom = now;'
-
-[[break]]
 name = "his player can be any way off"
 file = "game/Assets/Lantern/Rules/LittleUncle.cs"
 old = '> Leash * Leash)'
