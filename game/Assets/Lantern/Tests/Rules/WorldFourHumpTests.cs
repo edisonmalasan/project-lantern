@@ -561,7 +561,7 @@ namespace Lantern.Tests.Rules
                 if (made.Plan.Attempt != 0)
                     continue;
                 int ground = made.World.Height - 1;
-                while (!made.World[new Spot(start, ground - 1)].IsSolid)
+                while (made.World[new Spot(start, ground - 1)].Kind == BlockKind.None)
                     ground--;
                 for (int x = start - 4; x <= start + 4; x++)
                     for (int y = ground - 6; y < ground + 8; y++)
