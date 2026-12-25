@@ -1,0 +1,333 @@
+# Flying, and the Dandelion Owlet (#71). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "it begins from low over somebody"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'mob.Y - player.Y >= LeastOver && '
+new = ''
+
+[[break]]
+name = "it begins right over somebody"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = '&& Math.Abs(mob.X - player.X) >= LeastAside'
+new = ''
+
+[[break]]
+name = "it begins through a roof"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = '''
+
+            && MobSight.IsClear(world, mob.X, mob.Y, player.X, player.Y);'''
+new = ';'
+
+[[break]]
+name = "it aims as far as anybody is"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = '(Math.Max(mob.X - shape.Far, Math.Min(mob.X + shape.Far, player.X)), player.Y)'
+new = '(player.X, player.Y)'
+
+[[break]]
+name = "it is fast where its curve is steep"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'up = 4 * (fromY - aimY) * (2 * there - 1)'
+new = 'up = 0'
+
+[[break]]
+name = "it is as steep as at the beginning of a step"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'Share(along + Share(along) / 2)'
+new = 'Share(along)'
+
+[[break]]
+name = "time that is left over is lost"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'left += seconds;'
+new = 'left = seconds;'
+
+[[break]]
+name = "it flies through Blocks"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'if (!FreeAir.HasRoom(world, next))'
+new = 'if (false)'
+
+[[break]]
+name = "it does not say that it bumped"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'IsOver = HasBumped = true;'
+new = 'IsOver = true;'
+
+[[break]]
+name = "it is in the Block that stops it"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = '''
+                    IsOver = HasBumped = true;
+'''
+new = '''
+                    IsOver = HasBumped = true;
+                    Body = next;
+'''
+
+[[break]]
+name = "it hurts only where it is at the end of a picture"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = '                danger.Add(next);'
+new = '''
+                danger.Clear();
+                danger.Add(next);'''
+
+[[break]]
+name = "it hurts again and again"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'return hurt.Add(player);'
+new = 'return true;'
+
+[[break]]
+name = "it is as wide as its body"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'one.X - shape.Wide / 2, one.Y - one.Height / 2, one.X + shape.Wide / 2,'
+new = 'one.X - one.Width / 2, one.Y - one.Height / 2, one.X + one.Width / 2,'
+
+[[break]]
+name = "what it hit before still hurts"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = '''
+            danger.Clear();
+'''
+new = ''
+
+[[break]]
+name = "a Guest's swoop begins where the Mob is now"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'new Body(mob.FromX, mob.FromY,'
+new = 'new Body(mob.X, mob.Y,'
+
+[[break]]
+name = "only what is under its middle carries it"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = '''
+for (int x = first; x <= last; x++)
+                    if (world[new Spot(x, row - 1)]'''
+new = '''
+for (int x = (int)Math.Floor(body.X); x <= (int)Math.Floor(body.X); x++)
+                    if (world[new Spot(x, row - 1)]'''
+
+[[break]]
+name = "it rises to rest"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'Math.Min(feet, row + over)'
+new = '(row + over)'
+
+[[break]]
+name = "it sinks however deep it is"
+file = "game/Assets/Lantern/Rules/Swoop.cs"
+old = 'row >= feet - MobSpawning.NearUp;'
+new = 'row >= 0;'
+
+[[break]]
+name = "it circles faster than it flies"
+file = "game/Assets/Lantern/Rules/Circling.cs"
+old = 'mob.Speed / mob.Circle.Aside'
+new = 'mob.Speed'
+
+[[break]]
+name = "its circle is a line"
+file = "game/Assets/Lantern/Rules/Circling.cs"
+old = ' + mob.Circle.UpAndDown * (float)Math.Sin(turned)'
+new = ''
+
+[[break]]
+name = "its circle is not over them"
+file = "game/Assets/Lantern/Rules/Circling.cs"
+old = 'player.Y + mob.Circle.Over +'
+new = 'player.Y +'
+
+[[break]]
+name = "anything circles"
+file = "game/Assets/Lantern/Rules/Circling.cs"
+old = 'mob.Circle == null'
+new = 'false'
+
+[[break]]
+name = "it stops a Spot short of its circle"
+file = "game/Assets/Lantern/Rules/Circling.cs"
+old = 'There = 0.75f'
+new = 'There = 2f'
+
+[[break]]
+name = "it never wakes for anybody"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '''
+            if (seesSomebody)
+                IsAsleep = false;
+'''
+new = ''
+
+[[break]]
+name = "a hit does not wake it"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '''
+            IsAsleep = false;
+            if (attack.Phase'''
+new = '            if (attack.Phase'
+
+[[break]]
+name = "a hit at any time blows its seeds off"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = 'if (attack.Phase != AttackPhase.Warning)'
+new = 'if (false)'
+
+[[break]]
+name = "a hit does not end its warning"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '''
+            attack.Stun(SitsFor);
+'''
+new = ''
+
+[[break]]
+name = "its seeds stay on"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '''
+            bare = SeedsBackAfter;
+'''
+new = ''
+
+[[break]]
+name = "its seeds never come back"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '''
+            bare -= seconds;
+'''
+new = ''
+
+[[break]]
+name = "without its seeds it flutters"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '''
+            IsDown = true;
+'''
+new = ''
+
+[[break]]
+name = "after a bump it flutters"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = 'IsDown = swoop.HasBumped;'
+new = 'IsDown = false;'
+
+[[break]]
+name = "a bump costs no more than a swoop"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = 'swoop.HasBumped ? SitsFor : Mob.Of'
+new = 'false ? SitsFor : Mob.Of'
+
+[[break]]
+name = "it rests on the ground"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = 'IsDown ? 0 : FluttersOver'
+new = '0'
+
+[[break]]
+name = "it flies without its seeds"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '!IsAsleep && HasSeeds && attack.Phase'
+new = '!IsAsleep && attack.Phase'
+
+[[break]]
+name = "it flies in its sleep"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '!IsAsleep && HasSeeds && attack.Phase'
+new = 'HasSeeds && attack.Phase'
+
+[[break]]
+name = "it flies on while it attacks"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = 'HasSeeds && attack.Phase == AttackPhase.Ready;'
+new = 'HasSeeds;'
+
+[[break]]
+name = "nobody sees that it sleeps"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = '''
+IsAsleep ? MobAct.Sleeps
+            : '''
+new = ''
+
+[[break]]
+name = "it hurries off before it has sat"
+file = "game/Assets/Lantern/Rules/OwletMind.cs"
+old = 'attack.Phase == AttackPhase.Rest ? MobAct.Bare : MobAct.Flees'
+new = 'MobAct.Flees'
+
+[[break]]
+name = "several swoop at once"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = ' || most > 0 && alike >= most'
+new = ''
+
+[[break]]
+name = "of every kind only one attacks"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = 'most > 0 && alike >= most'
+new = 'alike >= 1'
+
+[[break]]
+name = "one Owlet for all players"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = '''
+                if (other.Player == player)
+                {
+                    taken++;
+                    if (other.Kind == kind)
+                        alike++;
+                }'''
+new = '''
+                {
+                    if (other.Player == player)
+                        taken++;
+                    if (other.Kind == kind)
+                        alike++;
+                }'''
+
+[[break]]
+name = "it comes in the air"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobMoves.Walks or MobMoves.Hops or MobMoves.Flies =>'
+new = '''
+MobMoves.Flies => MobFloating.HasRoom(world, mob, at),
+                MobMoves.Walks or MobMoves.Hops =>'''
+
+[[break]]
+name = "it does not walk"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = ' || Moves == MobMoves.Flies;'
+new = ';'
+
+[[break]]
+name = "nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(int)MobAct.Bare)'
+new = '(int)MobAct.Sleeps)'
+
+[[break]]
+name = "it comes on the lit surface"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = '                dark: true, circle:'
+new = '                dark: false, circle:'
+
+[[break]]
+name = "it does not come at all"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = ', (MobKind.DandelionOwlet, 35)'
+new = ''
+
+[[break]]
+name = "a swoop is over at once"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'SwoopShape(float far, float speed, float wide) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity)'
+new = 'SwoopShape(float far, float speed, float wide) : base(far, Above0(speed, nameof(speed)), 0)'
+
+[[break]]
+name = "Round Eyes are Quiet"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = ' or ItemKind.RoundEyes => Rarity.Ticking,'
+new = ' => Rarity.Ticking,'
