@@ -1,0 +1,221 @@
+# Seven Coats (#85). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "comes when too far"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'if (Square(player, here) > mob.KeepsTo * mob.KeepsTo)'
+new = 'if (false)'
+
+[[break]]
+name = "stands between"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'if (Square(player, here) > mob.KeepsTo * mob.KeepsTo)'
+new = 'if (true)'
+
+[[break]]
+name = "goes away when too near"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'if (Square(one, here) < mob.KeepsFrom * mob.KeepsFrom)'
+new = 'if (false)'
+
+[[break]]
+name = "stands at just so far"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'if (Square(one, here) < mob.KeepsFrom * mob.KeepsFrom)'
+new = 'if (Square(one, here) < (mob.KeepsFrom + 0.1f) * (mob.KeepsFrom + 0.1f))'
+
+[[break]]
+name = "falls before it stands"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'return new MobWay(true, world.Contains(from) ? WhereItLands(world, mob, from) : from);'
+new = 'return new MobWay(true, from);'
+
+[[break]]
+name = "only the lance hurts"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'shape.Ahead > 0 ? LanceMeets(body) : Meets(body)'
+new = 'Meets(body)'
+
+[[break]]
+name = "others hurt with their body"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'shape.Ahead > 0 ? LanceMeets(body) : Meets(body)'
+new = 'LanceMeets(body)'
+
+[[break]]
+name = "the lance begins at the nose"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'float nose = from + way * width / 2, low'
+new = 'float nose = from, low'
+
+[[break]]
+name = "the lance is before the nose"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'tip = nose + way * shape.Ahead;'
+new = 'tip = nose;'
+
+[[break]]
+name = "the lance is at half the height"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'low = on + (height - shape.High) / 2;'
+new = 'low = on;'
+
+[[break]]
+name = "the lance is so high"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'Math.Max(nose, tip), low + shape.High)'
+new = 'Math.Max(nose, tip), on + height)'
+
+[[break]]
+name = "a wall stops the lance"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '''
+return way > 0 ? column : column + 1;
+            return tip;'''
+new = '''
+return tip;
+            return tip;'''
+
+[[break]]
+name = "a roof does not stop the lance"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'y < low + shape.High; y++'
+new = 'y <= low + shape.High + 1; y++'
+
+[[break]]
+name = "it runs on lower"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'public void Becomes(Mob line) => height = line.Height;'
+new = 'public void Becomes(Mob line) { }'
+
+[[break]]
+name = "another shape from some health down"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'if (health <= from)'
+new = 'if (false)'
+
+[[break]]
+name = "from just so much health"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'if (health <= from)'
+new = 'if (health < from)'
+
+[[break]]
+name = "its material is its own number"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'mob.MaterialFrom, mob.MaterialTo, Odds.Always'
+new = 'Mob.LeastMaterial, Mob.MostMaterial, Odds.Always'
+
+[[break]]
+name = "coats for each eighth"
+file = "game/Assets/Lantern/Rules/SevenCoats.cs"
+old = '(health + eighth - 1) / eighth - 1'
+new = 'health / eighth - 1'
+
+[[break]]
+name = "no fewer than no coats"
+file = "game/Assets/Lantern/Rules/SevenCoats.cs"
+old = 'Math.Max(0, (health + eighth - 1) / eighth - 1)'
+new = '(health + eighth - 1) / eighth - 1'
+
+[[break]]
+name = "its feet stay"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,'
+new = 'Y,'
+
+[[break]]
+name = "only the rider while it rests"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act == MobAct.Rests && line.RestsWide > 0'
+new = 'false'
+
+[[break]]
+name = "all of it while it does not rest"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act == MobAct.Rests && line.RestsWide > 0'
+new = 'line.RestsWide > 0'
+
+[[break]]
+name = "others rest as they are"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act == MobAct.Rests && line.RestsWide > 0'
+new = 'Act == MobAct.Rests'
+
+[[break]]
+name = "the rider sits on the ground"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'new Body(X, Y - (line.Height - line.RestsHigh) / 2, line.RestsWide'
+new = 'new Body(X, Y, line.RestsWide'
+
+[[break]]
+name = "its room is that of its line"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'public Mob Line => Mob.Of(Kind).At(Health);'
+new = 'public Mob Line => Mob.Of(Kind);'
+
+[[break]]
+name = "the host hits what can be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ': mob.Struck;'
+new = ': mob.Room;'
+
+[[break]]
+name = "the general stands up at once"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'return left.Line.Attack == Line.Attack ? left : left.Doing(MobAct.Goes, now);'
+new = 'return left;'
+
+[[break]]
+name = "a lower drift goes on"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'return left.Line.Attack == Line.Attack ? left : left.Doing(MobAct.Goes, now);'
+new = 'return left.Line == Line ? left : left.Doing(MobAct.Goes, now);'
+
+[[break]]
+name = "the general hits less hard"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '(it.Line, null, clock, 0)'
+new = '(Mob.Of(it.Kind), null, clock, 0)'
+
+[[break]]
+name = "a guest lowers it once"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'before.With(health).At(x, y, facesRight)'
+new = 'before.At(x, y, facesRight).With(health)'
+
+[[break]]
+name = "burnt down the general stands up too"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'it.Taking(damage, clock)'
+new = 'it.With(Math.Max(0, it.Health - damage))'
+
+[[break]]
+name = "the general can be moved"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+Mob mob = it.Line;
+            return mob.IsSmall'''
+new = '''
+Mob mob = Mob.Of(it.Kind);
+            return mob.IsSmall'''
+
+[[break]]
+name = "the general is as wide as it is at a wall"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+Mob mob = it.Line;
+            float half'''
+new = '''
+Mob mob = Mob.Of(it.Kind);
+            float half'''
+
+[[break]]
+name = "the general is as wide as it is in a push"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+Mob mob = it.Line;
+            int way'''
+new = '''
+Mob mob = Mob.Of(it.Kind);
+            int way'''

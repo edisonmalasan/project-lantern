@@ -24,7 +24,8 @@ namespace Lantern.Tests.Rules
             MobKind[] all = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None).ToArray();
             CollectionAssert.AreEqual(new[]
             {
-                "Trundler=1", "WickSnipper=2", "Downpipe=3", "SiltDiver=4", "MothLamp=5", "ButtonThief=6", "Gulp=27", "LuckyGulp=28", "HillRam=29", "Crowcoat=30", "ChimneyMole=31", "DandelionOwlet=32"
+                "Trundler=1", "WickSnipper=2", "Downpipe=3", "SiltDiver=4", "MothLamp=5", "ButtonThief=6", "Gulp=27", "LuckyGulp=28", "HillRam=29", "Crowcoat=30", "ChimneyMole=31", "DandelionOwlet=32",
+                "SevenCoats=34", "StillComing=35", "NineBreaths=36"
             }, all.Select(kind => $"{kind}={(int)kind}"));
             foreach (MobKind kind in all)
                 Assert.AreEqual(kind, Mob.Of(kind).Kind);

@@ -45,8 +45,25 @@ namespace Lantern.Rules
         Boat = 28,
         /// <summary>His too, with a hook at its top. It is never felled, and has no apples any more.</summary>
         AppleTree = 29,
+        /// <summary>
+        /// Where a cottage stood before Great-Uncle Gulp swallowed it: a doorstep, a chimney and a note, all in one, and
+        /// nothing solid. While it is there nobody digs or builds on the whole plot.
+        /// </summary>
+        EmptyPlot = 30,
+        /// <summary>A lamp of the World maker's that nobody has lit yet. Whoever walks past makes a Lamp of it.</summary>
+        UnlitLamp = 31,
+        /// <summary>At a border of the Long Meadow. It says what lies behind it.</summary>
+        Signpost = 32,
+        /// <summary>Peg the carpenter, waiting behind the door that fell until they are found.</summary>
+        Peg = 33,
+        Fir = 34,
+        Palm = 35,
+        /// <summary>It grows again by itself, Spot by Spot from below.</summary>
+        Cactus = 36,
+        FrostMint = 37,
+        Saltwort = 38,
         /// <summary>Old Hush's, in his hall once he was beaten there. It gives the Reel, and nobody wakes at it.</summary>
-        MemoryLamp = 30
+        MemoryLamp = 39
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -73,7 +90,7 @@ namespace Lantern.Rules
             null,
             new ObjectType(ObjectKind.Start, 1, 2, Hold.Ground),
             // As high as the World maker made it.
-            new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true) { Head = PondHead.Round },
+            new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true) { Head = PondHead.Round },
             new ObjectType(ObjectKind.ScrapHeap, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.Glowbud, 1, 1, Hold.Ground, isUsedUp: true) { Head = PondHead.Shining },
             new ObjectType(ObjectKind.OldBed, 1, 1, Hold.Ground, isForEach: true) { Head = PondHead.Springy },
@@ -101,13 +118,26 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground),
             new ObjectType(ObjectKind.Boat, Uncle.BoatWide, Uncle.BoatHigh, Hold.Ground, ItemKind.Boat),
             new ObjectType(ObjectKind.AppleTree, Uncle.TreeWide, Uncle.TreeHook + 1, Hold.Ground, ItemKind.AppleTree, holdsThread: true) { Head = PondHead.Round },
+            // As wide as the cottage that comes there, and as high as it is above the ground.
+            new ObjectType(ObjectKind.EmptyPlot, 8, 5, Hold.Ground),
+            new ObjectType(ObjectKind.UnlitLamp, 1, 1, Hold.Ground),
+            new ObjectType(ObjectKind.Signpost, 1, 2, Hold.Ground),
+            new ObjectType(ObjectKind.Peg, 1, 2, Hold.Ground),
+            new ObjectType(ObjectKind.Fir, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true) { Head = PondHead.Round },
+            new ObjectType(ObjectKind.Palm, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true) { Head = PondHead.Round },
+            new ObjectType(ObjectKind.Cactus, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true),
+            new ObjectType(ObjectKind.FrostMint, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining }
         };
 
         public readonly ObjectKind Kind;
 
-        /// <summary>In Blocks. A tree has a height of its own.</summary>
+        /// <summary>In Blocks. The Height counts only if not each one IsAsHighAsMade.</summary>
         public readonly int Width, Height;
+
+        /// <summary>A tree or a cactus: each one has a height of its own.</summary>
+        public readonly bool IsAsHighAsMade;
         public readonly Hold Hold;
 
         /// <summary>The Item a player places it from and gets back. None if only the World maker sets it.</summary>
@@ -135,7 +165,8 @@ namespace Lantern.Rules
         public PondHead Head { get; private set; }
 
         private ObjectType(ObjectKind kind, int width, int height, Hold hold, ItemKind item = ItemKind.None,
-            bool isStation = false, bool isUsedUp = false, int shines = 0, bool isForEach = false, bool holdsThread = false)
+            bool isStation = false, bool isUsedUp = false, int shines = 0, bool isForEach = false, bool holdsThread = false,
+            bool isAsHighAsMade = false)
         {
             Kind = kind;
             Width = width;
@@ -147,6 +178,7 @@ namespace Lantern.Rules
             Shines = shines;
             IsForEach = isForEach;
             HoldsThread = holdsThread;
+            IsAsHighAsMade = isAsHighAsMade;
         }
 
         internal static bool IsKnown(ObjectKind kind) => kind != ObjectKind.None && (int)kind < all.Length;

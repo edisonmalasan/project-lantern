@@ -127,7 +127,10 @@ namespace Lantern.Rules
             (LandKind.LongMeadow, new FindPlace("Long Meadow", 1, PotColumn.Roofline,
                 new[] { ItemKind.Jelly, ItemKind.MossWool, ItemKind.PatchCloth, ItemKind.DandelionDown, ItemKind.Velvet },
                 new[] { ItemKind.BouncingBoots, ItemKind.HardHead, ItemKind.RoundEyes, ItemKind.DirtyFingernails, ItemKind.TurnipGrin })),
-            (LandKind.Caverns, new FindPlace("Caverns, in the World of step 2", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly }))
+            (LandKind.Caverns, new FindPlace("Caverns, in the World of step 2", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly })),
+            (LandKind.Whitewood, new FindPlace("Whitewood", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly, ItemKind.Fur, ItemKind.WhiteHide },
+                new[] { ItemKind.OneMoreCoat, ItemKind.SnowRoller, ItemKind.HoldYourBreath })),
+            (LandKind.SingingDunes, new FindPlace("Singing Dunes", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly }))
         };
 
         /// <summary>Which place a pot or a chest at this Spot has now. An evil on top of its land changes nothing.</summary>

@@ -267,12 +267,13 @@ namespace Lantern.Rules
             guests.Add(player, guest);
             TellLoose();
             foreach (int id in loose.Ids)
-                if (guest.Loose.Add(id))
+                if (loose.IsThereFor(id, player) && guest.Loose.Add(id))
                     guest.Send(About(id));
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
@@ -315,6 +316,7 @@ namespace Lantern.Rules
             fires.Forget(player);
             leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
+            ForgetLoads(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -388,6 +390,7 @@ namespace Lantern.Rules
             StepBells(passed);
             StepMoths();
             StepLeaps();
+            StepBalls();
             StepFires();
             TellWhatStands();
             PlayBoxes();
@@ -395,7 +398,7 @@ namespace Lantern.Rules
             LetThemGetUp();
             TellBossesHealth();
             TellWorn();
-            foreach (Guest guest in Everybody())
+            foreach ((int player, Guest guest) in Players())
             {
                 TellBag(guest);
                 TellMobs(guest);
@@ -417,7 +420,7 @@ namespace Lantern.Rules
                             Messages.Write(writer, chunk);
                             writer.Write(packed);
                         }));
-                        foreach (int id in loose.IdsIn(chunk))
+                        foreach (int id in loose.IdsIn(chunk).Where(id => loose.IsThereFor(id, player)))
                         {
                             guest.Loose.Add(id);
                             guest.Send(About(id));
@@ -510,6 +513,7 @@ namespace Lantern.Rules
             TellAllThreads(guest);
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }
@@ -750,7 +754,8 @@ namespace Lantern.Rules
                     float toX = r.ReadSingle(), toY = r.ReadSingle();
                     if (!float.IsFinite(toX) || !float.IsFinite(toY))
                         throw new InvalidDataException("Nobody throws there.");
-                    return asked => Throw(asked, place, saw, count, toX, toY);
+                    int? friend = PackedRecord.ReadYesOrNo(r) ? r.ReadInt32() : (int?)null;
+                    return asked => Throw(asked, place, saw, count, toX, toY, friend);
                 }
                 case MessageKind.PickUp:
                 {
@@ -1013,7 +1018,7 @@ namespace Lantern.Rules
 
         // ---- What lies loose
 
-        private void Throw(Asked asked, int place, Thing saw, int count, float toX, float toY)
+        private void Throw(Asked asked, int place, Thing saw, int count, float toX, float toY, int? friend)
         {
             if (asked.IsFarFromThere)
             {
@@ -1022,8 +1027,12 @@ namespace Lantern.Rules
             }
             var from = new Spot(Math.Max(0, Math.Min(world.Width - 1, (int)asked.There.X)), Math.Max(0, Math.Min(world.Height - 1, (int)asked.There.Y)));
             int id = loose.Throw(asked.Bag, place, saw, count, asked.Player, clock, from);
+            // One of their mice brings it. If none can, it flies as always.
+            Helper mouse = id != 0 && friend is int to ? MouseTo(asked, to) : null;
+            if (mouse != null)
+                Takes(mouse, id, friend);
             Finish(asked, id == 0 ? Refusal.Changed : Refusal.None);
-            if (id != 0)
+            if (id != 0 && mouse == null)
                 Thrown?.Invoke(asked.Player, id, toX, toY);
         }
 
@@ -1031,7 +1040,7 @@ namespace Lantern.Rules
         private void PickUp(Asked asked, int id)
         {
             Refusal refusal = Refusal.None;
-            if (loose[id].IsNothing)
+            if (!loose.IsThereFor(id, asked.Player))
                 refusal = Refusal.NothingThere;
             else if (asked.IsFarFromThere || !asked.There.Reaches(loose.At(id)))
                 refusal = Refusal.TooFar;
@@ -1042,20 +1051,19 @@ namespace Lantern.Rules
             Finish(asked, refusal);
         }
 
-        // Everybody hears of what lies in a Chunk they have. What has gone from there is gone for them: into a bag, or
+        // Everybody hears of what lies in a Chunk they have, for them or for all. What has gone from there is gone for them: into a bag, or
         // into a Chunk with which it will come again.
         private void TellLoose()
         {
             IReadOnlyList<int> changed = loose.TakeChanged();
             if (changed.Count == 0)
                 return;
-            List<Guest> everybody = Everybody();
+            List<(int, Guest)> everybody = Players();
             foreach (int id in changed)
             {
-                bool lies = !loose[id].IsNothing;
-                Chunk chunk = lies ? Chunk.Of(loose.At(id)) : default;
-                foreach (Guest guest in everybody)
-                    if (lies && (guest.IsOfTheHost || guest.Has(chunk)))
+                Chunk chunk = loose[id].IsNothing ? default : Chunk.Of(loose.At(id));
+                foreach ((int player, Guest guest) in everybody)
+                    if (loose.IsThereFor(id, player) && (guest.IsOfTheHost || guest.Has(chunk)))
                     {
                         guest.Loose.Add(id);
                         guest.Send(About(id));
@@ -1173,5 +1181,9 @@ namespace Lantern.Rules
 
         // A list of its own, for somebody may be lost while it is sent to them.
         private List<Guest> Everybody() => guests.Values.Where(guest => guest.Who != null).ToList();
+
+        // The same with their numbers.
+        private List<(int Player, Guest Guest)> Players() =>
+            guests.Where(one => one.Value.Who != null).Select(one => (one.Key, one.Value)).ToList();
     }
 }

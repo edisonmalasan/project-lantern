@@ -1,0 +1,441 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    // What everybody hears of the creatures of the Whitewood (#85).
+    public sealed partial class WorldMessagesTests
+    {
+        // On its feet, with so much health left.
+        private int Coats(float x, int health, MobAct act)
+        {
+            int id = Mobs.Add(new MobState(MobKind.SevenCoats, x, Ground + 0.95f, false).With(health));
+            Mobs.Set(id, Mobs[id].Doing(act, now, 150, Ground));
+            return id;
+        }
+
+        [TestCase(80, 0.95f, MobAct.Strikes, MobAct.Strikes)]
+        [TestCase(50, 0.7f, MobAct.Strikes, MobAct.Strikes)]
+        [TestCase(20, 0.35f, MobAct.Goes, MobAct.Strikes)]
+        [TestCase(20, 0.35f, MobAct.Goes, MobAct.Rests)]
+        [TestCase(50, 0.7f, MobAct.Rests, MobAct.Rests)]
+        public void ABlowMakesItLowerAndTheLastCoatEndsWhatItWasAt(int health, float up, MobAct after, MobAct before)
+        {
+            Pc reed = Joined(1, character: Armed()), wick = JoinedHere(2, 158.5f, With());
+            int coats = Coats(162.5f, health, before);
+            Fight(1);
+            double struck = now;
+            Hit(reed, Swing(reed), HitTarget.Mob(coats));
+            Fight(0.5);
+
+            Assert.AreEqual((health - 10, after), (Mobs[coats].Health, Mobs[coats].Act));
+            Assert.AreEqual(Ground + up, Mobs[coats].Y, 0.001f);
+            if (after != before)
+                Assert.That(Mobs[coats].Since, Is.InRange(struck, now), "It stands up at once.");
+            foreach (Pc pc in new[] { reed, wick })
+                AssertTheSameMobs(pc);
+        }
+
+        // A big flame takes 40, and then the fire 1 after 1 s, one after 1.5 s and one after 2 s.
+        [TestCase(MobAct.Strikes)]
+        [TestCase(MobAct.Rests)]
+        public void FireThatTakesTheLastCoatEndsWhatItWasAtToo(MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.PocketCandle));
+            int coats = Coats(162.5f, 52, MobAct.Goes);
+            Fight(0.3);
+            SetsAlight(reed, HitTarget.Mob(coats));
+            Fight(0.3);
+            Assert.AreEqual(12, Mobs[coats].Health);
+            Mobs.Set(coats, Mobs[coats].Doing(act, now, 150, Ground));
+            HurtBy by = HurtBy.Mob(coats, Mobs[coats]);
+            Fight(1.4);
+
+            Assert.AreEqual((10, MobAct.Goes), (Mobs[coats].Health, Mobs[coats].Act));
+            Assert.AreEqual(Ground + 0.35f, Mobs[coats].Y, 0.001f);
+            AssertTheSameMobs(reed);
+            reed.Guest.BeHit(by, now, reed.Body);
+            Fight(0.3);
+            Assert.AreEqual(act == MobAct.Strikes ? 100 - 26 : 100, Life(1).Health, "What the lance did before still counts as the lance's.");
+        }
+
+        // The shot takes 12: before it is a drift that nothing moves, and after it the general, 0.7 wide.
+        [Test]
+        public void AJellyHoldsTheGeneralOnAWall()
+        {
+            Wall(164);
+            Pc reed = Shooter();
+            int coats = Coats(163.5f, 20, MobAct.Goes);
+            Fight(0.5);
+            Shoot(reed, coats);
+            Assert.AreEqual((8, MobAct.OnWall), (Mobs[coats].Health, Mobs[coats].Act));
+            Assert.AreEqual(coats, hung.Single().Mob);
+        }
+
+        [Test]
+        public void AJellyPushesTheGeneralAsFarAsItHasRoom()
+        {
+            Wall(165);
+            Pc reed = Shooter();
+            int coats = Coats(163.5f, 20, MobAct.Goes);
+            Fight(0.5);
+            Shoot(reed, coats);
+            Assert.AreEqual((8, MobAct.Goes), (Mobs[coats].Health, Mobs[coats].Act));
+            Assert.AreEqual(coats, pushes.Single().Mob);
+            Assert.AreEqual(165 - 0.35f, pushes.Single().Push.ToX, 0.03f);
+        }
+
+        // 5 off: the side of the drift is near enough, and the rider in its middle is not.
+        [TestCase(MobAct.Goes, HitRefusal.None)]
+        [TestCase(MobAct.Rests, HitRefusal.TooFar)]
+        public void TheHeapCannotBeHitWhileItLiesThere(MobAct act, HitRefusal expected)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int coats = Coats(165.5f, 80, act);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(coats));
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { expected }, Whys(answers));
+        }
+
+        [TestCase(80, 26)]
+        [TestCase(10, 13)]
+        public void TheGeneralHitsLessHardThanTheLance(int health, int damage)
+        {
+            Pc reed = Joined(1);
+            int coats = Coats(162.5f, health, MobAct.Goes);
+            Play(1);
+            HurtBy by = Strike(reed, coats);
+            reed.Guest.BeHit(by, now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(100 - damage, Life(1).Health);
+        }
+
+        // ---- Still Coming
+
+        // To the right of everybody, and looks at them.
+        private int StillComing(float x = 168.5f) => Mobs.Add(new MobState(MobKind.StillComing, x, Ground + 0.95f, false));
+
+        private int ThrowsABall(int mob, BallSize size, Body at)
+        {
+            (float x, float y) = RollingBalls.Aim(size, at);
+            return host.ThrowBall(mob, size, x, y);
+        }
+
+        private void AssertTheSameBalls(int expected)
+        {
+            Assert.AreEqual(expected, host.Balls.Count());
+            foreach (Pc pc in pcs)
+                CollectionAssert.AreEqual(host.Balls, pc.Guest.Balls.OrderBy(one => one.Key).Select(one => one.Value), $"player {pc.Player}");
+        }
+
+        [TestCase(BallSize.Small, 13)]
+        [TestCase(BallSize.Middle, 26)]
+        [TestCase(BallSize.Large, 52)]
+        public void AThrownBallHurtsEachOnce(BallSize size, int damage)
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 162.5f, With());
+            int ball = ThrowsABall(StillComing(), size, reed.Body);
+            Play(0.3);
+            AssertTheSameBalls(1);
+            Assert.AreEqual((167.5f, Ground + 0.95f), (reed.Guest.Balls[ball].FromX, reed.Guest.Balls[ball].FromY));
+            foreach (Pc pc in new[] { reed, wick })
+                pc.Guest.BeHit(HurtBy.Ball(ball), now, pc.Body);
+            Play(1.5);
+            Assert.AreEqual((100 - damage, 100 - damage), (Life(1).Health, Life(2).Health));
+            reed.Guest.BeHit(HurtBy.Ball(ball), now, reed.Body);
+            reed.Guest.BeHit(HurtBy.Ball(ball + 1), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(100 - damage, Life(1).Health);
+        }
+
+        // Its flight is over in the moment in which it begins.
+        [Test]
+        public void ABallHurtsWhoeverStandsRightInFrontOfIt()
+        {
+            Pc reed = Joined(1);
+            int mob = StillComing(reed.Body.X + 1);
+            (float x, float y) = RollingBalls.Front(Mobs[mob].Room, false);
+            int ball = host.ThrowBall(mob, BallSize.Middle, x, y);
+            Assert.AreEqual(now, host.Balls.Single().Falls, 0.001);
+            Play(0.1);
+            reed.Guest.BeHit(HurtBy.Ball(ball), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(74, Life(1).Health);
+        }
+
+        [Test]
+        public void ABallHasNoPartsThatHurtOnceMore()
+        {
+            Pc reed = Joined(1);
+            int mob = StillComing(), next = ThrowsABall(mob, BallSize.Small, reed.Body) + 1;
+            // There is no such ball yet: only to have such a message.
+            reed.Guest.BeHit(HurtBy.Ball(next), now, reed.Body);
+            Play(0.3);
+            byte[] sent = reed.ToHost.Sent.Last(message => message[0] == 32);
+            Assert.AreEqual(next, ThrowsABall(mob, BallSize.Small, reed.Body));
+            Play(0.3);
+            int LifeAfter(byte part, int number)
+            {
+                byte[] forged = (byte[])sent.Clone();
+                BitConverter.GetBytes(number).CopyTo(forged, 3);
+                // Its last bytes: the part, and when it struck.
+                forged[forged.Length - 9] = part;
+                BitConverter.GetBytes(now).CopyTo(forged, forged.Length - 8);
+                host.Hear(1, forged);
+                Play(0.2);
+                return Life(1).Health;
+            }
+            Assert.AreEqual(100, LifeAfter(1, 1000));
+            Assert.AreEqual(87, LifeAfter(0, 1001), "the ball itself does");
+        }
+
+        [Test]
+        public void ADamagedMessageAboutBallsChangesNothing()
+        {
+            Pc reed = Joined(1);
+            int mob = StillComing();
+            host.MobRolls(mob, BallSize.Middle);
+            int number = ThrowsABall(mob, BallSize.Small, reed.Body);
+            Play(0.3);
+            byte[] size = reed.ToGuest.Sent.Last(message => message[0] == 126), ball = reed.ToGuest.Sent.Last(message => message[0] == 127);
+            SnowBall there = reed.Guest.Balls[number];
+            Assert.AreEqual((6, 35), (size.Length, ball.Length));
+            foreach (byte[] message in new[] { size, ball })
+                for (int length = 1; length <= message.Length + 1; length++)
+                    if (length != message.Length)
+                        reed.Guest.Hear(message.Concat(new byte[1]).Take(length).ToArray());
+            // Too large; no yes or no, no ball, too large, and no numbers or time.
+            byte[] none = BitConverter.GetBytes(float.NaN);
+            foreach ((byte[] of, int at, byte[] wrong) in new[]
+            {
+                (size, 5, new byte[] { 4 }), (ball, 5, new byte[] { 2 }), (ball, 6, new byte[] { 0 }), (ball, 6, new byte[] { 4 }),
+                (ball, 7, none), (ball, 11, none), (ball, 15, none), (ball, 19, none), (ball, 23, none),
+                (ball, 27, BitConverter.GetBytes(double.NaN))
+            })
+            {
+                var message = (byte[])of.Clone();
+                Array.Copy(wrong, 0, message, at, wrong.Length);
+                reed.Guest.Hear(message);
+            }
+            Assert.AreEqual(BallSize.Middle, reed.Guest.Rolled[mob]);
+            Assert.AreEqual(there, reed.Guest.Balls.Single().Value);
+        }
+
+        [Test]
+        public void ABallThatLiesThereHurtsNobody()
+        {
+            Pc reed = Joined(1);
+            int ball = ThrowsABall(StillComing(), BallSize.Middle, reed.Body);
+            Play(5);
+            reed.Guest.BeHit(HurtBy.Ball(ball), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(100, Life(1).Health);
+        }
+
+        [Test]
+        public void ItLiesForAllAlsoForWhoeverComesLaterAndIsGoneForAll()
+        {
+            Pc reed = Joined(1);
+            int mob = StillComing();
+            ThrowsABall(mob, BallSize.Middle, reed.Body);
+            Play(1);
+            JoinedHere(2, 162.5f, With());
+            Joined(3, 164.5f);
+            AssertTheSameBalls(1);
+            // It is beaten, and its ball lies out its time.
+            host.MobTakenAway(mob);
+            Play(1);
+            AssertTheSameBalls(1);
+            Play(6);
+            AssertTheSameBalls(0);
+        }
+
+        [Test]
+        public void AThirdBallTakesTheOldestOfTheSameMobAway()
+        {
+            Pc reed = Joined(1);
+            JoinedHere(2, 162.5f, With());
+            int mob = StillComing(), other = StillComing(172);
+            int others = ThrowsABall(other, BallSize.Small, reed.Body);
+            var its = Enumerable.Range(0, 3).Select(i => ThrowsABall(mob, BallSize.Small, reed.Body)).ToArray();
+            Play(0.3);
+            AssertTheSameBalls(3);
+            CollectionAssert.AreEquivalent(new[] { others, its[1], its[2] }, reed.Guest.Balls.Keys);
+        }
+
+        [Test]
+        public void WhatIsDugAndBuiltChangesItForAll()
+        {
+            Pc reed = Joined(1);
+            JoinedHere(2, 158.5f, With());
+            int ball = ThrowsABall(StillComing(), BallSize.Small, reed.Body);
+            Play(0.2);
+            for (int y = Ground; y < Ground + 3; y++)
+                truth[new Spot(163, y)] = new Block(BlockKind.Stone);
+            Play(0.3);
+            AssertTheSameBalls(1);
+            Assert.AreEqual(164.3f, reed.Guest.Balls[ball].ToX, 0.01f, "It ends at the new wall.");
+            Play(1);
+            truth[new Spot(164, Ground - 1)] = default;
+            Play(0.3);
+            AssertTheSameBalls(0);
+        }
+
+        [Test]
+        public void EverybodyNearSeesHowLargeItsBallsAre()
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 162.5f, With());
+            int mob = StillComing();
+            Play(0.3);
+            Assert.IsFalse(reed.Guest.Rolled.ContainsKey(mob));
+            foreach (BallSize size in new[] { BallSize.Small, BallSize.Large, BallSize.None, BallSize.Middle })
+            {
+                host.MobRolls(mob, size);
+                Play(0.3);
+                Assert.AreEqual((size, size), (reed.Guest.Rolled[mob], wick.Guest.Rolled[mob]));
+            }
+            int sent = reed.ToGuest.Sent.Count(message => message[0] == 126);
+            host.MobRolls(mob, BallSize.Middle);
+            Play(0.3);
+            Assert.AreEqual(sent, reed.ToGuest.Sent.Count(message => message[0] == 126), "Nothing new.");
+            Pc late = Joined(3, 164.5f);
+            Assert.AreEqual(BallSize.Middle, late.Guest.Rolled[mob]);
+
+            host.MobTakenAway(mob);
+            Play(0.3);
+            foreach (Pc pc in pcs)
+                Assert.IsEmpty(pc.Guest.Rolled);
+            Assert.Throws<ArgumentException>(() => host.MobRolls(mob, BallSize.Small));
+        }
+
+        [Test]
+        public void ItCannotThrowWhatItHasNot() =>
+            Assert.Throws<ArgumentOutOfRangeException>(() => host.ThrowBall(StillComing(), BallSize.None, 160, Ground));
+
+        [TestCase(false, 20)]
+        [TestCase(true, 10)]
+        public void ABlowOnItsHollowFrontCountsDouble(bool facesAway, int damage)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mob = StillComing(162.5f);
+            Mobs.Set(mob, Mobs[mob].At(162.5f, Mobs[mob].Y, facesAway).Doing(MobAct.Rests, now));
+            Fight(0.5);
+            Hit(reed, Swing(reed), HitTarget.Mob(mob));
+            Fight(0.5);
+            Assert.AreEqual(80 - damage, Mobs[mob].Health);
+        }
+
+        // ---- Nine Breaths
+
+        // On top, with its middle in the middle of six Spots.
+        private int NineBreathsAt(float x, float y, MobAct act, int health = 80)
+        {
+            int id = Mobs.Add(new MobState(MobKind.NineBreaths, x, y, false).With(health));
+            Mobs.Set(id, Mobs[id].Doing(act, now));
+            return id;
+        }
+
+        // Low enough that whoever swings is over it.
+        [TestCase(0.5f, MobAct.Rests, 10)]
+        [TestCase(-0.3f, MobAct.Rests, 20)]
+        [TestCase(-0.3f, MobAct.Strikes, 10)]
+        public void ABlowFromOverNineBreathsCountsDouble(float up, MobAct act, int damage)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mob = NineBreathsAt(163, Ground + up, act);
+            Fight(0.5);
+            Hit(reed, Swing(reed), HitTarget.Mob(mob));
+            Fight(0.5);
+            Assert.AreEqual(80 - damage, Mobs[mob].Health);
+        }
+
+        // A tap sends it by hand from the middle of its player. Those that find their target by themselves never count double.
+        [TestCase(0.5f, false, 11)]
+        [TestCase(-0.15f, false, 22)]
+        [TestCase(0.5f, true, 20)]
+        public void AMothOfThePorchLightIsAShotOnlyIfItWasSentByHand(float up, bool rush, int damage)
+        {
+            Pc reed = Keeper();
+            int mob = NineBreathsAt(165, Ground + up, MobAct.Rests, health: 60_000);
+            Fight(0.5);
+            if (rush)
+            {
+                // The lamp hangs over it.
+                reed.Body = new Body(reed.Body.X, Ground + 2.4f, 0.8f, 0.8f);
+                host.See(reed.Player, reed.Body);
+                HangsAndClicks(reed, 4);
+                Fight(2);
+            }
+            else
+            {
+                HitsWithAMoth(reed, HitTarget.Mob(mob));
+                Fight(0.5);
+            }
+            Assert.AreEqual(60_000 - damage, Mobs[mob].Health);
+        }
+
+        [Test]
+        public void ABellFallsOnItFromAbove()
+        {
+            Pc reed = Ringer();
+            CallBells(reed);
+            int mob = NineBreathsAt(163, Ground + 0.5f, MobAct.Rests, health: 60_000);
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(damage);
+            Fight(4);
+            Assert.IsNotEmpty(struck);
+            CollectionAssert.AreEqual(Enumerable.Repeat(2 * SleepyBells.Damage, struck.Count), struck);
+        }
+
+        // Four wide from 162 on, three high.
+        private Burst BurstHere() => Burst.Of(truth, Mob.Of(MobKind.NineBreaths), new Spot(161, Ground - 1));
+
+        [Test]
+        public void ItsBurstThrowsDownWhatSomebodyPutThereAndLeavesTheWorldsLamps()
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 158.5f, With());
+            WorldObject put = new WorldObject(new Thing(ItemKind.Lamp), new Spot(162, Ground)), beside = new WorldObject(new Thing(ItemKind.Lamp), new Spot(161, Ground)),
+                its = new WorldObject(ObjectKind.Lamp, new Spot(165, Ground)), mushroom = new WorldObject(ObjectKind.Lampcap, new Spot(164, Ground));
+            foreach (WorldObject it in new[] { put, beside, its, mushroom })
+                objects.Put(it);
+            host.ObjectsChanged(Chunk.Of(put.Spot));
+            Play(0.3);
+            CollectionAssert.AreEquivalent(new[] { (162.5f, false), (161.5f, false), (165.5f, true) }, host.WarmLamps.Select(lamp => (lamp.X, lamp.OfTheWorld.HasValue)));
+            Assert.AreEqual(Ground + 0.5f, host.WarmLamps.First().Y);
+
+            CollectionAssert.AreEqual(new[] { its.Spot }, host.BurstsAtLamps(BurstHere()));
+            Play(0.3);
+            Assert.AreEqual((ItemKind.Lamp, put.Spot), (loose[loose.Ids.Single()].Kind, loose.At(loose.Ids.Single())));
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                AssertTheSame(pc);
+                CollectionAssert.AreEqual(new[] { false, true, true, true }, new[] { put, beside, its, mushroom }.Select(it => pc.Guest.Objects[it.Spot] != null));
+            }
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void APlantedAndAHungLampGoBackToTheirPlayer(bool isInTheBurst)
+        {
+            float x = isInTheBurst ? 163.5f : 167.5f;
+            Pc reed = Keeper(x: x), friend = Joined(2, 158.5f, Armed(ItemKind.StreetLamp));
+            Assert.IsTrue(host.Weapons.Lamps.Stand(truth, 2, new Spot((int)x + 1, Ground), objects));
+            HoldsLamp(reed);
+            Fight(0.5);
+            CollectionAssert.AreEquivalent(new[] { (x + 1, Ground + StreetLamp.Spots / 2f), (x, Ground + 0.4f) }, host.WarmLamps.Select(lamp => (lamp.X, lamp.Y)));
+
+            Assert.IsEmpty(host.BurstsAtLamps(BurstHere()));
+            Fight(0.3);
+            int left = isInTheBurst ? 0 : 1;
+            Assert.AreEqual((left, left), (host.Weapons.Lamps.All.Count, host.Weapons.HungLamps.All.Count));
+            foreach (Pc pc in new[] { reed, friend })
+                Assert.AreEqual((left, left), (pc.Guest.Objects.Lamps.All.Count, pc.Guest.HungLamps.Count));
+            Assert.IsEmpty(loose.Ids);
+        }
+    }
+}

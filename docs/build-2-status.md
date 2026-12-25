@@ -9,7 +9,7 @@ Kept by the Assistant Producer for [the goal](goal.md) and for issue #13.
 
 ## Steps 1 and 2: which tickets are merged, and what each still waits for
 
-Looked through on 2026-12-25, 16:00, for #38 to #86. **"Merged" means the rules without Unity.** Nothing of it has run in the game, so nearly every ticket stays open for the same reason: its Unity part. That is said here once and not in thirty comments.
+Looked through on 2026-12-25, 17:55, for #38 to #90. **"Merged" means the rules without Unity.** Nothing of it has run in the game, so nearly every ticket stays open for the same reason: its Unity part. That is said here once and not in thirty comments.
 
 | Ticket | Rules | What is left |
 |---|---|---|
@@ -20,15 +20,18 @@ Looked through on 2026-12-25, 16:00, for #38 to #86. **"Merged" means the rules 
 | #61, #63 what Host and Guest tell each other | merged | Unity: a real connection |
 | #66 lands, #67 the Bright and the Dim, #68 attacks for any Mob, #69 the Gulp | merged | Unity |
 | #71 the Dandelion Owlet | merged on 2026-12-25, 15:45 | Unity |
-| #74 Great-Uncle Gulp | his fight, his gifts, *Soft Landing* and *Stay There* are merged | Four branches with his last weapons wait for their merge. Then Unity |
+| #72, #81 the Meadow and side-land Blocks/plants | merged (`50bbb6a1`, with #73 closed) | Unity (ice sliding, pictures, sounds) |
+| #74 Great-Uncle Gulp | his fight, his gifts and all four weapons are merged (`Messages.Version` 28) | Three small weapon pieces listed on #74 and Unity |
 | #75 falling sand and rubble | slices 1 and 2 merged | Slice 3, the message for the picture. Then Unity |
-| #72, #73, #81 the lands in the World | first slices merged | One stack, `feat/lands-in`: the count, then the merge. Then Unity |
 | **#80 Old Hush's three weapons** | **only the *Sleepy Bells* are merged** | ***Bell Pull* and *Under Glass* are not written, on no branch, nor are the new cards he offers.** The ticket stays open |
-| #84 the Button Mice, #85 the Whitewood's Mobs | on their branches | Count and merge |
-| #86 the Reel | not begun | Its numbers are written ("exactly") |
+| #85 the Whitewood's Mobs | Seven Coats and Still Coming (`Messages.Version` 30) are merged | Nine Breaths on `merge/breaths` (QA PASS, waiting on run `51765208990`); Summer Beetle stacked next; rest of #85. Then Unity |
+| #86 the Reel | written (`feat/reel`, `4ce7fb46`), green, QA PASS | Count (`51760239082`) and merge. Then Unity |
+| #87 the Singing Dunes' Mobs | in work (Loose End; Sand Gulp joining with merged lands) | Finish slices, count and merge. Then Unity |
+| [#89](https://github.com/edisonmalasan/project-lantern/issues/89) back walls and the hammer (2C) | open (`ready-for-agent`, QA-reviewed) | Can start now ([spec](sandbox/ticket-back-walls.md)) |
+| [#90](https://github.com/edisonmalasan/project-lantern/issues/90) a room that counts (2F) | open (`ready-for-agent`, QA-reviewed) | After #89 ([spec](sandbox/ticket-rooms.md)) |
 | #36, #57 | – | Unity only |
 
-**Closed on 2026-12-25,** because they are for rules only and say themselves that Unity is no part of them: #70 (Hill Ram, Crowcoat, Chimney Mole), #77 (Rest potion), #78 (Porch Light), #79 (Big Spark), #82 (Burning), #83 (taking from the World). **Their pictures, sounds and keys are still to be made** and have no ticket of their own; they are to be opened when the Unity work is cut into tickets.
+**Closed on 2026-12-25,** because they are for rules only and say themselves that Unity is no part of them: #70 (Hill Ram, Crowcoat, Chimney Mole), #73 (five lands side by side, `50bbb6a1`), #77 (Rest potion), #78 (Porch Light), #79 (Big Spark), #82 (Burning), #83 (taking from the World), #84 (Button Mice, `93f5f04f`). **Their pictures, sounds and keys are still to be made** and have no ticket of their own; they are to be opened when the Unity work is cut into tickets.
 
 ## The first run in Unity
 

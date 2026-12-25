@@ -366,14 +366,14 @@ new = ''
 [[break]]
 name = "C10: any height"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = '!recipe.SurfaceRows.Contains(plan.Surface[x]) || '
-new = ''
+old = '!recipe.SurfaceRows.Contains(plan.Surface[x])'
+new = 'false'
 
 [[break]]
 name = "C10: any step"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = ' || x > 0 && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep'
-new = ''
+old = 'Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep'
+new = 'false'
 
 [[break]]
 name = "C11: not flat"
@@ -426,7 +426,7 @@ new = ''
 [[break]]
 name = "C15: any number"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = 'if (OpenChambers.Count() != wanted)'
+old = 'if (there != wanted)'
 new = 'if (false)'
 
 [[break]]
@@ -456,26 +456,26 @@ new = ''
 [[break]]
 name = "C15: too low"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = '|| inside.Y < rows.Least '
+old = '|| row < 0 '
 new = ''
 
 [[break]]
 name = "C15: too high"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = ' || inside.Top > rows.Most'
+old = ' || inside.Top > recipe.SlotRows[row].Most'
 new = ''
 
 [[break]]
 name = "C16: ledges only"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = '.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1))'
+old = '.Concat(floor)'
 new = ''
 
 [[break]]
 name = "C16: floors only"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = 'chamber.Ledges.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1))'
-new = 'new[] { new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1) }'
+old = 'chamber.Ledges.Where(ledge => !IsAnIsland(chamber, ledge)).SelectMany(SpotsOf).Concat(floor)'
+new = 'floor'
 
 [[break]]
 name = "C17: a hole made by a way is a fault"

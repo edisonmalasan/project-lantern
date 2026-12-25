@@ -401,15 +401,15 @@ new = 'TouchedBy'
 [[break]]
 name = "any lamp gives it"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
-old = 'TouchedBy(seen).All(it => it.Kind != ObjectKind.MemoryLamp)'
-new = '!TouchedBy(seen).Any()'
+old = 'objects[spot]?.Kind != ObjectKind.MemoryLamp'
+new = 'objects[spot] == null'
 
 [[break]]
 name = "from anywhere"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = '''
 
-                || TouchedBy(seen).All(it => it.Kind != ObjectKind.MemoryLamp)'''
+                || TouchedBy(seen).All(spot => objects[spot]?.Kind != ObjectKind.MemoryLamp)'''
 new = ''
 
 [[break]]

@@ -1,0 +1,161 @@
+# The ways down into the side lands and the road below them: slice 4 of docs/sandbox/ticket-lands-places.md, #73.
+
+[[break]]
+name = 'the row of the road'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'RoadRow = 120,'
+new = 'RoadRow = 121,'
+
+[[break]]
+name = 'the road is six high'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'RoadHeight = 6'
+new = 'RoadHeight = 5'
+
+[[break]]
+name = 'the room over the road is six wide'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'RoadRoomWidth = 6'
+new = 'RoadRoomWidth = 5'
+
+[[break]]
+name = 'the room over the road is eight high'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'RoadRoomHeight = 8'
+new = 'RoadRoomHeight = 5'
+
+[[break]]
+name = 'the side lands have ways down'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs'
+old = 'foreach (int shaft in side.Shafts)'
+new = 'foreach (int shaft in new int[0])'
+
+[[break]]
+name = 'the ways down are where the pieces meet'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs'
+old = 'new Area(shaft, recipe.FlatRow'
+new = 'new Area(shaft + 1, recipe.FlatRow'
+
+[[break]]
+name = 'the pieces are those of this attempt'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs'
+old = 'sides = SideLayout.Draw(seed, attempt);'
+new = 'sides = SideLayout.Draw(seed + 1, attempt);'
+
+[[break]]
+name = 'the chambers of the road stand on its level'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'isOnTheRoad ? new Amount(recipe.RoadRow, recipe.RoadRow + height - 1) : recipe.SlotRows[row]'
+new = 'recipe.SlotRows[row]'
+
+[[break]]
+name = "the City's chambers do not"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = '&& !recipe.CitySlots.Contains(slot);'
+new = '&& slot >= 0;'
+
+[[break]]
+name = 'a chamber of the road keeps a free place'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'isOnTheRoad && !HasRoomOverTheRoad(chamber)'
+new = 'false'
+
+[[break]]
+name = 'a shaft from above may take the place'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'room.ColumnsFrom(shaft) >= 0 && '
+new = ''
+
+[[break]]
+name = 'a ledge shares no column with the free place'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'room.ColumnsFrom(ledge) < 0'
+new = 'room.ColumnsFrom(ledge) < -1'
+
+[[break]]
+name = 'the road goes on into the City in the west'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'if (IsOnTheRoad(slot, row) || IsOnTheRoad(slot + 1, row))'
+new = 'if (IsOnTheRoad(slot, row) && IsOnTheRoad(slot + 1, row) || IsOnTheRoad(slot + 1, row))'
+
+[[break]]
+name = 'the road goes on into the City in the east'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'if (IsOnTheRoad(slot, row) || IsOnTheRoad(slot + 1, row))'
+new = 'if (IsOnTheRoad(slot, row))'
+
+[[break]]
+name = 'the road is found right below a way down'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = '                        slots.Insert(0, slot);'
+new = '                        slots.Add(slot);'
+
+[[break]]
+name = 'only under the highest row'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'if (recipe.RoadRow > 0 && row == recipe.SlotRows.Length - 1)'
+new = 'if (recipe.RoadRow > 0 && row == recipe.SlotRows.Length - 2)'
+
+[[break]]
+name = 'the road is level between two of its chambers'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = '''
+CutTunnel(from, to, recipe.RoadRow, recipe.RoadHeight);
+                return;'''
+new = '''
+CutTunnel(from, to, recipe.RoadRow, recipe.TunnelHeight);
+                return;'''
+
+[[break]]
+name = "the stair stands beside the City's chamber in the west"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'isCityRight ? to - recipe.ShaftWidth : from + 1'
+new = 'isCityRight ? to - recipe.ShaftWidth - 1 : from + 1'
+
+[[break]]
+name = "the stair stands beside the City's chamber in the east"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'isCityRight ? to - recipe.ShaftWidth : from + 1'
+new = 'isCityRight ? to - recipe.ShaftWidth : from + 2'
+
+[[break]]
+name = 'the road is as high in the west up to the stair'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'CutTunnel(from, shaft + recipe.ShaftWidth - 1, recipe.RoadRow, recipe.RoadHeight);'
+new = 'CutTunnel(from, shaft + recipe.ShaftWidth - 1, recipe.RoadRow, recipe.TunnelHeight);'
+
+[[break]]
+name = 'the road is as high in the east from the stair'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'CutTunnel(shaft, to, recipe.RoadRow, recipe.RoadHeight);'
+new = 'CutTunnel(shaft, to, recipe.RoadRow, recipe.TunnelHeight);'
+
+[[break]]
+name = 'a stair climbs into the City'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = '            CutShaft(shaft, recipe.RoadRow, city - 1);'
+new = '            ;'
+
+[[break]]
+name = "the stair leads into the City's chamber"
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = '            CutTunnel(isCityRight ? shaft : from, isCityRight ? to : shaft + recipe.ShaftWidth - 1, city, recipe.TunnelHeight);'
+new = '            ;'
+
+[[break]]
+name = 'each way from the highest row has a slot of its own'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'slots.Remove(slot);'
+new = ''
+
+[[break]]
+name = 'the City is on the side where it is'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'bool isCityRight = recipe.CitySlots.Contains(right.Slot);'
+new = 'bool isCityRight = !recipe.CitySlots.Contains(right.Slot);'
+
+[[break]]
+name = 'a way down keeps its floor'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'recipe.Areas.Length > 0 && x <= entrance.Right; x++)'
+new = 'false; x++)'

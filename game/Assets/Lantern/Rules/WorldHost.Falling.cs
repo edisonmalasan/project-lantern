@@ -235,33 +235,47 @@ namespace Lantern.Rules
         {
             IReadOnlyList<Spot> touched = lamps.Of(guest.Who.Id);
             WorldObject touches = null;
-            foreach (WorldObject it in TouchedBy(seen))
-                if (LastLamps.Counts(world, it))
+            foreach (Spot spot in TouchedBy(seen))
+            {
+                LightLamp(spot);
+                if (objects[spot] is WorldObject it && LastLamps.Counts(world, it))
                 {
                     if (touched.Count > 0 && touched[0] == it.Spot)
                         return;
                     touches = it;
                 }
+            }
             if (touches != null)
                 lamps.Touch(guest.Who.Id, world, touches);
+        }
+
+        /// <summary>
+        /// For the boss whose door it is at: his lamp lights itself after a lost fight, and then all can wake there. False
+        /// if no unlit lamp is there.
+        /// </summary>
+        public bool LightLamp(Spot spot)
+        {
+            if (!objects.LightUp(spot))
+                return false;
+            TellObjects(Chunk.Of(spot));
+            return true;
         }
 
         // Old Hush's memory lamp gives the Reel, as he does. Not while he fights.
         private void TouchMemory(Guest guest, Body seen)
         {
             if (guest.Who.HasReel || BossNow(Hush.Number)?.Phase == BossPhase.Fighting
-                || TouchedBy(seen).All(it => it.Kind != ObjectKind.MemoryLamp))
+                || TouchedBy(seen).All(spot => objects[spot]?.Kind != ObjectKind.MemoryLamp))
                 return;
             guest.Who.Gifts.GivesOnce(ItemKind.Reel);
             TellCharacter(guest);
         }
 
-        private IEnumerable<WorldObject> TouchedBy(Body seen)
+        private IEnumerable<Spot> TouchedBy(Body seen)
         {
             for (int y = Cell(seen.Y - seen.Height / 2 + Body.Touch); y <= Cell(seen.Y + seen.Height / 2 - Body.Touch); y++)
                 for (int x = Cell(seen.X - seen.Width / 2 + Body.Touch); x <= Cell(seen.X + seen.Width / 2 - Body.Touch); x++)
-                    if (objects[new Spot(x, y)] is WorldObject it)
-                        yield return it;
+                    yield return new Spot(x, y);
         }
 
         private static int Cell(float place) => (int)Math.Floor(place);

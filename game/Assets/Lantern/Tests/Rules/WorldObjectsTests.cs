@@ -216,7 +216,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WhatTheWorldSetProtectsWhatCarriesIt([Values(ObjectKind.Tree, ObjectKind.Pot, ObjectKind.Lamp, ObjectKind.Start, ObjectKind.Chest)] ObjectKind kind)
+        public void WhatTheWorldSetProtectsWhatCarriesIt([Values(ObjectKind.Tree, ObjectKind.Pot, ObjectKind.Lamp, ObjectKind.Start, ObjectKind.Chest, ObjectKind.UnlitLamp)] ObjectKind kind)
         {
             Draw(".#.", ".#.", "#.#", "###");
             objects.Put(new WorldObject(kind, new Spot(1, 1)));
@@ -227,6 +227,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NobodyDigsOrBuildsOnTheEmptyPlot()
+        {
+            string air = new string('.', 10);
+            Draw(air, air, air, air, air, air, air, new string('#', 10));
+            objects.Put(new WorldObject(ObjectKind.EmptyPlot, new Spot(1, 1)));
+            for (int x = 0; x < 10; x++)
+                for (int y = 0; y < 8; y++)
+                {
+                    bool isPlot = x >= 1 && x <= 8 && y <= 5;
+                    Assert.AreEqual(isPlot, objects.IsProtected(new Spot(x, y)), $"{x}, {y}");
+                    if (y > 0)
+                        Assert.AreEqual(!isPlot, objects.IsFree(new Spot(x, y)), $"{x}, {y}");
+                }
+            Assert.AreEqual(Refusal.Taken, MayPlace(ObjectKind.Chest, 4, 1));
+            Assert.AreEqual(Refusal.None, MayPlace(ObjectKind.Chest, 9, 1));
+        }
+
+        [Test]
         public void ATreeIsAsHighAsItWasMade()
         {
             Draw("...", "...", "...", "...", "###");
@@ -234,7 +252,11 @@ namespace Lantern.Tests.Rules
 
             Assert.IsNotNull(objects[new Spot(1, 3)]);
             Assert.IsNull(objects[new Spot(1, 4)]);
-            Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(ObjectKind.Pot, default, 2));
+            foreach (ObjectKind kind in Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Skip(1))
+                if (kind == ObjectKind.Tree || kind == ObjectKind.Fir || kind == ObjectKind.Palm || kind == ObjectKind.Cactus)
+                    Assert.AreEqual(5, new WorldObject(kind, default, 5).Height, kind.ToString());
+                else
+                    Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(kind, default, 2), kind.ToString());
             Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(ObjectKind.Tree, default, 0));
             Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(ObjectKind.Tree, default, 33));
         }

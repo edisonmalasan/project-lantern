@@ -248,7 +248,7 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
-            int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
+            int damage = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y);
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
@@ -303,21 +303,20 @@ namespace Lantern.Rules
         // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
         private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
-            : RoomOf(mob);
+            : mob.Struck;
 
-        private static Body RoomOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
-
-        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back. byHelper: not a hit of
+        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
+        // and fromY how high, for one that is weak from above. byHelper: not a hit of
         // the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
+        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
         {
             switch (target.On)
             {
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = Mob.Of(it.Kind).DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
-                    MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));
+                    damage = it.DamageFrom(damage, from, fromY);
+                    MobsThere.Change(mob, it.Taking(damage, clock));
                     TakingPart.Hit(mob, player);
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
@@ -369,6 +368,7 @@ namespace Lantern.Rules
                 ownHits.Remove(hit);
             jelly.Gone(mob);
             MobStops.Gone(mob);
+            mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 

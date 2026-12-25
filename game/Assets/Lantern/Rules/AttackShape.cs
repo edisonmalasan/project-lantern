@@ -63,7 +63,19 @@ namespace Lantern.Rules
     /// <summary>A run along the ground that cannot stop: Rush.</summary>
     public sealed class RushShape : AttackShape
     {
+        /// <summary>
+        /// Only what it holds out before it hurts, so far ahead of its body and so high, its middle at half the height
+        /// of the body: a lance. 0 if the body itself hurts.
+        /// </summary>
+        public readonly float Ahead, High;
+
         public RushShape(float far, float speed) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) { }
+
+        public RushShape(float far, float speed, float ahead, float high) : this(far, speed)
+        {
+            Ahead = Above0(ahead, nameof(ahead));
+            High = Above0(high, nameof(high));
+        }
     }
 
     /// <summary>A swing to one side: Swing.</summary>
@@ -80,6 +92,13 @@ namespace Lantern.Rules
         /// <summary>far: to each side.</summary>
         public SwoopShape(float far, float speed, float wide) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) =>
             Wide = Above0(wide, nameof(wide));
+    }
+
+    /// <summary>Two things thrown one after the other: RollingBalls says when, and SnowBall how each flies.</summary>
+    public sealed class ThrowShape : AttackShape
+    {
+        /// <summary>Its danger lasts from the first throw to the second.</summary>
+        public ThrowShape(float far, float speed, float between) : base(far, Above0(speed, nameof(speed)), Above0(between, nameof(between))) { }
     }
 
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>

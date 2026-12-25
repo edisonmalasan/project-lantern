@@ -70,6 +70,15 @@ namespace Lantern.Rules
             FindKind.StreetLamp => ObjectKind.StreetLamp,
             FindKind.PipeMouth => ObjectKind.PipeMouth,
             FindKind.Crumb => ObjectKind.Crumb,
+            FindKind.EmptyPlot => ObjectKind.EmptyPlot,
+            FindKind.UnlitLamp => ObjectKind.UnlitLamp,
+            FindKind.Signpost => ObjectKind.Signpost,
+            FindKind.Peg => ObjectKind.Peg,
+            FindKind.Fir => ObjectKind.Fir,
+            FindKind.Palm => ObjectKind.Palm,
+            FindKind.Cactus => ObjectKind.Cactus,
+            FindKind.FrostMint => ObjectKind.FrostMint,
+            FindKind.Saltwort => ObjectKind.Saltwort,
             _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
         };
 
@@ -139,6 +148,30 @@ namespace Lantern.Rules
             world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld(ObjectType.Of(plant), spot, 1) && !standing.Any(body => IsIn(body, new[] { spot }));
 
+        /// <summary>
+        /// For Regrowth: the cactus as it is once it has one Spot more, which may be its first. Null if it is as high as it
+        /// was made, or if something is in the way.
+        /// </summary>
+        internal WorldObject NextOf(Find cactus, IEnumerable<Body> standing)
+        {
+            WorldObject there = this[cactus.Spot];
+            if (there == null)
+                return MayGrow(ObjectKind.Cactus, cactus.Spot, standing) ? new WorldObject(ObjectKind.Cactus, cactus.Spot) : null;
+            if (there.Kind != ObjectKind.Cactus || there.Height >= cactus.Size)
+                return null;
+            Spot top = Up(cactus.Spot, there.Height);
+            return world[top].Kind == BlockKind.None && IsFree(top) && !standing.Any(body => IsIn(body, new[] { top }))
+                ? new WorldObject(ObjectKind.Cactus, cactus.Spot, there.Height + 1) : null;
+        }
+
+        /// <summary>In place of what stands at its lowest Spot, if anything does.</summary>
+        internal void Replace(WorldObject it)
+        {
+            if (this[it.Spot] is WorldObject before)
+                Remove(before);
+            Put(it);
+        }
+
         /// <summary>For BossGround: whether there is room for such an object, and whether something holds it there.</summary>
         internal bool HasRoomFor(ObjectType type, Spot spot) => WorldObject.SpotsOf(spot, type.Width, type.Height)
             .All(one => world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one));
@@ -166,6 +199,17 @@ namespace Lantern.Rules
             down = there.Height - stays;
             if (stays > 0)
                 Put(new WorldObject(there.Kind, there.Spot, stays));
+            return true;
+        }
+
+        /// <summary>Makes a lit Lamp of an unlit one. False if there is none.</summary>
+        internal bool LightUp(Spot spot)
+        {
+            WorldObject there = this[spot];
+            if (there?.Kind != ObjectKind.UnlitLamp)
+                return false;
+            Remove(there);
+            Put(new WorldObject(ObjectKind.Lamp, spot));
             return true;
         }
 
@@ -203,6 +247,9 @@ namespace Lantern.Rules
                 && player.IsWithin(distance, it.Spot.X + it.Type.Width / 2f, it.Spot.Y + it.Height / 2f))
             || Lamps.All.Any(lamp => player.IsWithin(distance, lamp.Foot.X + 0.5f, lamp.Foot.Y + StreetLamp.Spots / 2f));
 
+        /// <summary>The lit lamps that somebody put down or the World maker set. A Lampcap is a mushroom.</summary>
+        internal IEnumerable<WorldObject> LitLamps => All.Where(it => it.Kind != ObjectKind.Lampcap && IsLit(it));
+
         private bool IsLit(WorldObject it) => it.Type.Shines > 0 && world[Top(it)].Kind == BlockKind.None;
 
         private static Spot Top(WorldObject it) => Up(it.Spot, it.Height - 1);
@@ -210,14 +257,15 @@ namespace Lantern.Rules
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
 
-        /// <summary>For LooseFalls: an object is gone, and its Spots are free.</summary>
-        internal event Action<WorldObject> Removed;
+        /// <summary>For LooseFalls: an object is gone, and its Spots are free. With the Spots at it that stayed while it stood.</summary>
+        internal event Action<WorldObject, IReadOnlyList<Spot>> Removed;
 
         internal void Remove(WorldObject it)
         {
+            Spot[] kept = it.Spots.SelectMany(spot => Around(spot).Append(spot)).Distinct().Where(Stays).ToArray();
             foreach (Spot spot in it.Spots)
                 bySpot.Remove(spot);
-            Removed?.Invoke(it);
+            Removed?.Invoke(it, kept);
         }
 
         /// <summary>
@@ -364,6 +412,9 @@ namespace Lantern.Rules
                 && (on.Type.Hold is Hold.Ground or Hold.GroundAndAbove
                     || on.Type.Hold == Hold.Anything && !HasWall(on.Spot));
         }
+
+        // All that holds loose ground.
+        private bool Stays(Spot block) => Keeps(block) || IsProtected(block);
 
         private bool HasWall(Spot spot) => world[spot].Wall != WallKind.None;
         private bool IsGround(Spot spot) => world[spot].CarriesFeet;

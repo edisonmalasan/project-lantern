@@ -1,0 +1,713 @@
+# The great places, which a World has once each: docs/sandbox/ticket-great-places.md. The ice hall, the tomb, the Great Cave,
+# the Old Mine and the room of the Mother Lode.
+
+[[break]]
+name = "check C67 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+Ask("C67", GreatPlacesAsDrawn());'''
+new = '''
+;'''
+
+[[break]]
+name = "C67: one of each"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+if (found.Count != parts)'''
+new = '''
+if (found.Count < parts)'''
+
+[[break]]
+name = "C67: either way round"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+ && !IsAsDrawn(GreatPlace.Of(found, isFlipped: true, recipe.SlotColumns)))'''
+new = '''
+)'''
+
+[[break]]
+name = "C67: every Platform"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform'''
+new = '''
+!isPlatform'''
+
+[[break]]
+name = "C67: every Block"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+!isPlatform && world[spot].Kind != WorldMaker.KindOf(letter)'''
+new = '''
+false'''
+
+[[break]]
+name = "C67: what lies in it"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+                if (WorldMaker.FindOf(letter) is FindKind find && !plan.Finds.Exists(one => one.Kind == find && one.Spot == spot))
+                    return false;
+'''
+new = '''
+'''
+
+[[break]]
+name = "C67: ways may go in"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+                if (plan.Ways.Exists(way => way.Space.Contains(spot)))
+                    continue;
+                bool isPlatform'''
+new = '''
+                bool isPlatform'''
+
+[[break]]
+name = "C15 asks a great place for its size"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+                if (chamber.IsGreatPlace)
+                    continue;
+'''
+new = '''
+'''
+
+[[break]]
+name = "C17 asks a great place for its roof"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+plan.Chambers.Where(chamber => !chamber.IsGreatPlace)'''
+new = '''
+plan.Chambers'''
+
+[[break]]
+name = "the hall and the tomb change drawings"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+ChamberKind.IceHall => PlaceDrawings.Hall'''
+new = '''
+ChamberKind.IceHall => PlaceDrawings.Tomb'''
+
+[[break]]
+name = "the walls of the hall are no inside"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+Inside(2, floor, Drawing.Width - 4, 10)'''
+new = '''
+Inside(0, floor, Drawing.Width, 10)'''
+
+[[break]]
+name = "the hall is 10 high"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+Drawing.Width - 4, 10)'''
+new = '''
+Drawing.Width - 4, 3)'''
+
+[[break]]
+name = "one row too high"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+: i), floor - 1 + row)'''
+new = '''
+: i), floor + row)'''
+
+[[break]]
+name = "never flipped"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+isFlipped ? Drawing.Width - 1 - i : i'''
+new = '''
+i'''
+
+[[break]]
+name = "a run of Platforms is one ledge"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+if (beside < 0)'''
+new = '''
+if (true)'''
+
+[[break]]
+name = "a hall at the end of the World"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+isHall ? 1 : 0, recipe.SlotColumns - (isHall ? 2 : 1)'''
+new = '''
+0, recipe.SlotColumns - 1'''
+
+[[break]]
+name = "in the City"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+one => !recipe.CitySlots.Contains(one)
+                    && one >'''
+new = '''
+one =>
+                    one >='''
+
+[[break]]
+name = "on the other side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+one > recipe.CitySlots.Most == side.IsEast'''
+new = '''
+one > recipe.CitySlots.Most != side.IsEast'''
+
+[[break]]
+name = "under a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ && !plan.Entrances.Exists(entrance => SlotOf(entrance.X) == one));'''
+new = '''
+);'''
+
+[[break]]
+name = "always the first slot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+PickColumn(chance, least, most, fits) ??'''
+new = '''
+Enumerable.Range(least, most - least + 1).Cast<int?>().FirstOrDefault(one => fits(one.Value)) ??'''
+
+[[break]]
+name = "always at the left margin"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+int left = chance.Range(SlotStart(slot) + recipe.SlotMargin,'''
+new = '''
+int left = System.Math.Min(SlotStart(slot) + recipe.SlotMargin,'''
+
+[[break]]
+name = "its ledges are laid"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+                LayPlatform(ledge);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a way in stays open"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+letter == '-' || plan.Ways.Exists(way => way.Space.Contains(spot))'''
+new = '''
+letter == '-''''
+
+[[break]]
+name = "its Platforms stay"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+letter == '-' || plan'''
+new = '''
+plan'''
+
+[[break]]
+name = "its air is dug"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+world[spot] = world[spot].Dug();'''
+new = '''
+;'''
+
+[[break]]
+name = "its Blocks are laid"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+Change(spot, kind);'''
+new = '''
+;'''
+
+[[break]]
+name = "its chest and its pots"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+Add(find, spot);'''
+new = '''
+;'''
+
+[[break]]
+name = "the wall behind is of its land"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+                    world[spot] = world[spot].Walled(place.Kind == ChamberKind.IceHall ? WallKind.FrozenSoil : WallKind.Sandstone);
+'''
+new = '''
+'''
+
+[[break]]
+name = "no ore where it comes"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+ && !IsInAGreatPlace(spot);'''
+new = '''
+;'''
+
+[[break]]
+name = "nothing is strewn in it"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+ && !chamber.IsGreatPlace && (isUpper'''
+new = '''
+ && (isUpper'''
+
+[[break]]
+name = "no ledges but the drawn ones"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+else if (!chamber.IsGreatPlace && room'''
+new = '''
+else if (room'''
+
+[[break]]
+name = "its step is run"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '''
+            StampGreatPlaces();
+'''
+new = '''
+'''
+
+[[break]]
+name = "the hall as high as the sheet says"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+HallRows = new Amount(156, 165)'''
+new = '''
+HallRows = new Amount(156, 157)'''
+
+[[break]]
+name = "the tomb too"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+TombRows = new Amount(156, 161)'''
+new = '''
+TombRows = new Amount(156, 157)'''
+
+[[break]]
+name = "twenty chests"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+UpperChests = 3,'''
+new = '''
+UpperChests = 5,'''
+
+[[break]]
+name = "a Block of the sheet is another in the code"
+file = "game/Assets/Lantern/Rules/Making/PlaceDrawings.cs"
+old = '''
+"............----........................",'''
+new = '''
+"............----u.......................",'''
+
+[[break]]
+name = "its ledges are in the plan"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+.Ledges.Add(ledge);'''
+new = '''
+.Ledges.Contains(ledge);'''
+
+[[break]]
+name = "the middle of the left half"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+LeftWidth = 41'''
+new = '''
+LeftWidth = 43'''
+
+[[break]]
+name = "the middle of the right half"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+RightWidth = 43;'''
+new = '''
+RightWidth = 41;'''
+
+[[break]]
+name = "a landing under the left way in"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+if (leftFloor != null)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a landing under the right way in"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+if (rightFloor != null)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a landing as wide as the sheet says"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+LandingWidth = 8;'''
+new = '''
+LandingWidth = 6;'''
+
+[[break]]
+name = "one stands on the landing at the floor beside it"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+new Area(left, leftFloor.Value - 1,'''
+new = '''
+new Area(left, leftFloor.Value,'''
+
+[[break]]
+name = "the check knows that a cave at the left edge has no landing there"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+isCave && first.Slot > 0 ?'''
+new = '''
+isCave ?'''
+
+[[break]]
+name = "the check knows that a cave at the right edge has no landing there"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+isCave && parts[1].Slot < slotColumns - 1 ?'''
+new = '''
+isCave ?'''
+
+[[break]]
+name = "the cave is not in the City"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+!recipe.CitySlots.Contains(one) && !recipe.CitySlots.Contains(one + 1) && room'''
+new = '''
+room'''
+
+[[break]]
+name = "the cave does not take the Lamplighter's Room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ && room.Slot != one && room.Slot != one + 1);'''
+new = '''
+);'''
+
+[[break]]
+name = "the cave takes the next row too"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+                taken.Add((slot, 1));
+'''
+new = '''
+'''
+
+[[break]]
+name = "the mine is not in the cave"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+!taken.Contains((one, 0)) && !taken.Contains((one + 1, 0)) && room'''
+new = '''
+room'''
+
+[[break]]
+name = "the mine does not take the Lamplighter's Room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ && room != (one, 0) && room != (one + 1, 0));'''
+new = '''
+);'''
+
+[[break]]
+name = "the mine takes two"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+            taken.Add((mineSlot + 1, 0));
+'''
+new = '''
+'''
+
+[[break]]
+name = "the mine as high as the sheet says"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+MineRows = new Amount(48, 61);'''
+new = '''
+MineRows = new Amount(48, 50);'''
+
+[[break]]
+name = "the lift goes through what is drawn"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+!mine.Cells().Any(cell => lift.HasColumn(cell.Spot.X) && "wopH".IndexOf(cell.Letter) >= 0)'''
+new = '''
+true'''
+
+[[break]]
+name = "the lift does not go to the Lamplighter's Room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+if (room != (slot, 1) && '''
+new = '''
+if ('''
+
+[[break]]
+name = "either half has the lift"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ways[chance.Range(0, ways.Count - 1)]'''
+new = '''
+ways[0]'''
+
+[[break]]
+name = "there is a lift"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+            CutShaft(LiftIn(liftSlot).X, floor, ChamberAt((liftSlot, 1)).Floor - 1);
+'''
+new = '''
+'''
+
+[[break]]
+name = "no crossing besides the lift"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+slot == liftSlot || '''
+new = '''
+'''
+
+[[break]]
+name = "no crossing inside the cave"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+(slot == liftSlot || AreOneGreatPlace(ChamberAt((slot, row)), ChamberAt((slot, row - 1))))'''
+new = '''
+slot == liftSlot'''
+
+[[break]]
+name = "no tunnel inside a great place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+else if (!AreOneGreatPlace(ChamberAt((slot, row)), ChamberAt((slot + 1, row))))'''
+new = '''
+else'''
+
+[[break]]
+name = "a crossing goes on down to the floor of the cave"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+lower.Kind == ChamberKind.GreatCave ? recipe.SlotRows[0].Least : lower.Floor'''
+new = '''
+lower.Floor'''
+
+[[break]]
+name = "no chamber where a great place is"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+                    if (taken.Contains((slot, row)))
+                        continue;
+'''
+new = '''
+'''
+
+[[break]]
+name = "the lode is not under the lift"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+slot != liftSlot && '''
+new = '''
+'''
+
+[[break]]
+name = "the lode is not under the cave"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ && slot != caveSlot && slot != caveSlot + 1'''
+new = '''
+'''
+
+[[break]]
+name = "the lode is not under the Lamplighter's Room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ && room != (slot, 0));'''
+new = '''
+);'''
+
+[[break]]
+name = "the lode either way round"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+bool isLodeFlipped = chance.OneIn(2);'''
+new = '''
+bool isLodeFlipped = false;'''
+
+[[break]]
+name = "the shaft of a flipped lode"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+Width - ShaftFrom - recipe.ShaftWidth : ShaftFrom'''
+new = '''
+Width - ShaftFrom : ShaftFrom'''
+
+[[break]]
+name = "there is a way down to the lode"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+            CutShaft(shaft, recipe.LodeRow, ChamberAt((over, 0)).Floor - 1);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the lode lies in rows 8 to 31"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+LodeRow = 15;'''
+new = '''
+LodeRow = 16;'''
+
+[[break]]
+name = "no cold iron where the lode comes"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+BlockKind.HardStone && !IsInAGreatPlace(spot));'''
+new = '''
+BlockKind.HardStone);'''
+
+[[break]]
+name = "the deep places are cut"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '''
+            AddDeepPlaces(ChanceOf(55));
+'''
+new = '''
+'''
+
+[[break]]
+name = "the wall behind the deep ones is stone"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+if (place.Kind == ChamberKind.IceHall || place.Kind == ChamberKind.Tomb)
+'''
+new = '''
+if (true)
+'''
+
+[[break]]
+name = "only the hall and the tomb are upper ones"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+isUpper: place.Kind == ChamberKind.IceHall || place.Kind == ChamberKind.Tomb,'''
+new = '''
+isUpper: true,'''
+
+[[break]]
+name = "C01: the frame of the lode"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+if (letter == 'E')
+                            drawnFrame.Add(spot);'''
+new = '''
+if (true)
+                            drawnFrame.Add(spot);'''
+
+[[break]]
+name = "C14: the brass of the lode comes on top"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+ && !lode.Contains(spot));'''
+new = '''
+);'''
+
+[[break]]
+name = "C15: the lode takes the place of none"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+chamber => chamber.Kind != ChamberKind.MotherLode);'''
+new = '''
+chamber => true);'''
+
+[[break]]
+name = "C16: the upper chambers of the cave have no floor"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+chamber.Kind == ChamberKind.GreatCave && recipe.SlotRowOf(chamber) > 0 ? 0 : chamber.Inside.Width'''
+new = '''
+chamber.Inside.Width'''
+
+[[break]]
+name = "C16: the islands of the cave are asked for"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+Where(ledge => !IsAnIsland(chamber, ledge)).SelectMany(SpotsOf)'''
+new = '''
+SelectMany(SpotsOf)'''
+
+[[break]]
+name = "C16: the stair at the left wall of the cave is left out"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+ledge.X - cave.Min(one => one.Inside.X) >= StairWidth && '''
+new = '''
+'''
+
+[[break]]
+name = "C16: the stair at the right wall of the cave is left out"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+ && cave.Max(one => one.Inside.Right) - ledge.Right >= StairWidth'''
+new = '''
+'''
+
+[[break]]
+name = "C16: the cave begins at its right half"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+cave.Min(one => one.Inside.X)'''
+new = '''
+cave.Max(one => one.Inside.X)'''
+
+[[break]]
+name = "C16: the cave ends with its left half"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+cave.Max(one => one.Inside.Right)'''
+new = '''
+cave.Min(one => one.Inside.Right)'''
+
+[[break]]
+name = "the brass of the lode is left out"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs"
+old = '''
+            'v' => BlockKind.BrassOre,
+'''
+new = '''
+'''
+
+[[break]]
+name = "a stream bed with something on it ends the attempt"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '''
+Math.Min(CountOf(chance, FindKind.FlatStone), inBeds.Count)'''
+new = '''
+CountOf(chance, FindKind.FlatStone)'''
+
+[[break]]
+name = "the chambers over the mine stand anywhere"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+isLarger && !isSmall && IsOverTheMine(slot, row)'''
+new = '''
+false'''
+
+[[break]]
+name = "no chamber has a second bed of silt"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+if (isLarger && plan.SiltBeds.Count < recipe.SiltBeds.Least)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a second bed of silt may lie in the first"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+other.ColumnsFrom(BedAt(from)) < 0)'''
+new = '''
+other.ColumnsFrom(BedAt(from)) < -99)'''

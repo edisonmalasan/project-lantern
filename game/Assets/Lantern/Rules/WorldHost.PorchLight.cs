@@ -70,7 +70,7 @@ namespace Lantern.Rules
             if (by.Of == HurtOf.Bee)
                 return beesOut.TryGetValue(by.Number, out Bee bee) && bee.Player == player && shot == 0;
             KeepDangers();
-            return by.Of == HurtOf.Mob && by.Part == 0 && dangers.TryGetValue(by, out (Mob Mob, int? Only, double Last) danger)
+            return by.Of == HurtOf.Mob && by.Part == 0 && dangers.TryGetValue(by, out (Mob Mob, int? Only, double Last, int Takes) danger)
                 && danger.Mob.Attack is FanShape fan && fan.Across <= PorchLight.SmallAcross && shot < fan.Shots;
         }
 

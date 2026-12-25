@@ -500,12 +500,8 @@ new = ''
 [[break]]
 name = "anything is a lamp"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
-old = '''
-                if (LastLamps.Counts(world, it))
-'''
-new = '''
-                if (true)
-'''
+old = 'is WorldObject it && LastLamps.Counts(world, it)'
+new = 'is WorldObject it'
 
 [[break]]
 name = "only the feet touch"

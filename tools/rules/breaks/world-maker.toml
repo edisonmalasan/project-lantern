@@ -115,8 +115,8 @@ new = 'if (slot >= 0)'
 [[break]]
 name = "cellar and room in one column"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
-old = 'roomSlot = slots[1]'
-new = 'roomSlot = slots[0]'
+old = 'room = (slots[1], 0);'
+new = 'room = (slots[0], 0);'
 
 [[break]]
 name = "no flat beside the Belfry"
@@ -235,8 +235,8 @@ new = 'if (x >= 0)'
 [[break]]
 name = "crossing through a small room"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
-old = 'if (slot != cellarSlot && slot != roomSlot)'
-new = 'if (slot >= 0)'
+old = 'if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom'
+new = 'if (slot >= 0'
 
 [[break]]
 name = "entrance not joined on the left"
@@ -337,7 +337,7 @@ new = 'if (patch.Count > 0)'
 [[break]]
 name = "streams over silt"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
-old = '!plan.SiltBeds.Exists(silt => silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0)'
+old = '!plan.SiltBeds.Exists(silt => silt.Top == floor.Y - 1 && silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0)'
 new = 'from > 0'
 
 [[break]]
@@ -577,8 +577,8 @@ new = ''
 [[break]]
 name = "that glowbud is one too many"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'recipe.GlowbudsAtLamp - 1, open'
-new = 'recipe.GlowbudsAtLamp, open'
+old = 'recipe.GlowbudsAtLamp - 1, meadowGrass'
+new = 'recipe.GlowbudsAtLamp, meadowGrass'
 
 [[break]]
 name = "no first pots in the houses"
@@ -619,14 +619,14 @@ new = 'wanted'
 [[break]]
 name = "no chest under the near entrance"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'PlacesIn(new[] { ChamberAt(SlotOf(plan.Entrances[0].X), true) })'
+old = 'PlacesIn(new[] { ChamberUnder(plan.Entrances[0]) })'
 new = 'PlacesWithoutChest(true)'
 
 [[break]]
 name = "one upper chest less, one lower more"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'new[] { true, true, false, false }'
-new = 'new[] { true, false, false, false }'
+old = 'isUpper: i < recipe.UpperChests'
+new = 'isUpper: i < recipe.UpperChests - 1'
 
 [[break]]
 name = "two chests in a chamber"

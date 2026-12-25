@@ -265,6 +265,10 @@ namespace Lantern.Tests.Rules
                     left.AddRange(new[] { new Stack(ItemKind.Stone, 1), new Stack(ItemKind.Lamp, 1) });
                     break;
             }
+            foreach (WorldObject it in objects.All)
+                host.ObjectsChanged(Chunk.Of(it.Spot));
+            Play(0.3);
+            AssertTheSame(reed);
             HushIsBeaten();
             Assert.AreEqual((ObjectKind.MemoryLamp, BlockKind.None, 1), (objects[Hall.Memory].Kind, truth[Hall.Memory].Kind, objects.All.Count()));
             Assert.IsTrue(open == null || open.IsEmpty && open.IsGone, "Whoever has it open sees that it is gone.");

@@ -15,20 +15,20 @@ new = ""
 [[break]]
 name = "a Helper's hit counts"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true);"
+old = "Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);"
 new = ";"
 
 [[break]]
 name = "a gate stops it"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = " && !(target.On == HitOn.Mob && IsGuarded(target.Number, from))"
+old = " || target.On == HitOn.Mob && IsGuarded(target.Number, from)"
 new = ""
 
 [[break]]
 name = "it looks again before each hit"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "BodyOf(target, owner) != null && "
-new = ""
+old = 'BodyOf(target, owner) == null || target'
+new = 'target'
 
 [[break]]
 name = "it goes with the bag"
@@ -39,8 +39,8 @@ new = ";"
 [[break]]
 name = "a kill of the Kettle is a Helper's"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = ".Damage, fromX, byHelper: true);"
-new = ".Damage, fromX);"
+old = "fromX, byHelper: true, fromAbove"
+new = "fromX, byHelper: false, fromAbove"
 
 [[break]]
 name = "a fist of the box is a Helper's"
