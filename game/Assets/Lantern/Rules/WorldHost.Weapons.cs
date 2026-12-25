@@ -353,6 +353,7 @@ namespace Lantern.Rules
             TakingPart.Gone(mob);
             jelly.Gone(mob);
             MobStops.Gone(mob);
+            mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 

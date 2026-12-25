@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -17,12 +18,16 @@ namespace Lantern.Rules
         private double hitsAgainFrom = double.NegativeInfinity;
 
         private readonly Dictionary<int, HelperState> helpers = new Dictionary<int, HelperState>();
+        private HelperState[] helpersOut = Array.Empty<HelperState>();
 
         /// <summary>
         /// The Helpers that walk, by their player. Where they are comes ten times a second while they move, and all else at
         /// once.
         /// </summary>
         public IReadOnlyDictionary<int, HelperState> Helpers => helpers;
+
+        /// <summary>All that are out, to draw them: of Button Mice each of the three, while Helpers has only the first.</summary>
+        public IReadOnlyList<HelperState> HelpersOut => helpersOut;
 
         /// <summary>The Host's clock when it said this.</summary>
         public double HelpersAt { get; private set; }
@@ -247,11 +252,14 @@ namespace Lantern.Rules
                         var read = new HelperState[r.ReadByte()];
                         for (int i = 0; i < read.Length; i++)
                             read[i] = Messages.ReadHelper(r);
+                        if (read.Select(one => (one.Owner, one.Number)).Distinct().Count() < read.Length)
+                            throw new InvalidDataException("One of them is there twice.");
                         return (clock, read);
                     });
                     HelpersAt = at;
                     helpers.Clear();
-                    foreach (HelperState one in all)
+                    helpersOut = all;
+                    foreach (HelperState one in all.Where(one => one.Number == 0))
                         helpers[one.Owner] = one;
                     return true;
                 }

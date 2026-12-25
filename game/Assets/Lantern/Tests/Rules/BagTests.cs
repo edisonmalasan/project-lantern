@@ -244,6 +244,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ThereIsRoomIfOneWouldFitAndAskingChangesNothing()
+        {
+            Bag bag = Full();
+            byte[] before = bag.Pack();
+            Assert.IsFalse(bag.HasRoomFor(Of(Stone, 1)));
+            Assert.IsFalse(bag.HasRoomFor(Of(Silt, 1)));
+            bag.Put(5, Of(Stone, 998));
+            Assert.IsTrue(bag.HasRoomFor(Of(Stone, 7)), "one of the seven");
+            Assert.IsFalse(bag.HasRoomFor(Of(Silt, 1)));
+            bag.Put(5, Of(Stone, 999));
+            CollectionAssert.AreEqual(before, bag.Pack());
+            bag.Put(5, default);
+            Assert.IsTrue(bag.HasRoomFor(Of(Silt, 1)));
+        }
+
+        [Test]
         public void WeaponsThatAreTheSameShareAPlaceUpTo99()
         {
             Bag bag = With((1, Hand, 98));
