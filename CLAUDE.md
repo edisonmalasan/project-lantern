@@ -288,6 +288,17 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
 
+### The Reel
+
+`docs/sandbox/world.md`, "The Reel (step 2)". In `Lantern/Rules`; the flight itself, its picture and its sounds are still to be written.
+
+- Only on the owner's PC, and only if `SavedCharacter.HasReel`: ask it where the flight begins. No message of its own: the Host hears what the thread holds, as for a swing. Never look into `BossGifts.Given` for it.
+- Let go of the Tether: if `Reel.IsTap(heldFor)` and `ReelTurns.MayFly(end)`, `Reel.To` gives the flight, or null: then the tap does what it does without the Reel. Then `ReelTurns.Flies`. Not while healing, fallen or snared.
+- In every step `Moves` is the speed; slide along what is in the way. Over when `IsThere` or `IsTimeUp`, or by a jump, a dash, a hit: ask `Hop(why, across)`. After the hop at a wall ask `Carries` in every step until they land.
+- Keep one `ReelTurns` for the player: `Swings` when they hold on to something, `Lands` when they stand, are put somewhere or fall.
+- **Who gets it:** everybody in `WorldHost.GivePrize(Hush.Prize, ...)`, at every win; and whoever touches Old Hush's memory lamp (`ObjectKind.MemoryLamp`), which the Host sees by itself. At each win say `WorldBosses.IsBeaten`, then `WorldHost.HushLeavesHisLamp(hall)` in the same step. A World in which he was beaten before gets the lamp when it is opened.
+- A new weapon of Old Hush is one more in `Hush.Prize`; a test asks for it as soon as its Item is there. What a boss gives that is in no bag is `BossPrize.Remembered`.
+
 ### Great-Uncle Gulp
 
 `docs/sandbox/boss-fights.md`, ticket #74. The Host's, in `Lantern/Rules`; so far which shape a hole gives him, his attacks as shapes, when he does what to whom, what is pulled out of him, his place, how he is woken, how he goes about and how he swallows somebody; not yet his gifts, and that the World remembers him.

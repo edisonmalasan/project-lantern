@@ -207,6 +207,8 @@ namespace Lantern.Tests.Rules
             HushFights();
             HushIsBeaten();
             WalkTo(reed, Hall.Memory.X - 0.5f);
+            Play(0.3);
+            AssertHaveReel();
             WalkTo(reed, Hall.Memory.X);
             Play(0.3);
             AssertHaveReel(1);
@@ -233,6 +235,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1, 150.5f), wick = JoinedHere(2, 152.5f, With());
             HushFights();
             var left = new List<Stack>();
+            Chest open = null;
             Spot lies = Hall.Memory;
             switch (what)
             {
@@ -251,6 +254,7 @@ namespace Lantern.Tests.Rules
                     chest.Chest.Put(0, new Stack(ItemKind.Felt, 9));
                     chest.Chest.Put(Chest.Places - 1, new Stack(ItemKind.Brick, 5));
                     objects.Put(chest);
+                    open = chest.Chest;
                     left.AddRange(new[] { new Stack(ItemKind.Felt, 9), new Stack(ItemKind.Brick, 5), new Stack(ItemKind.Chest, 1) });
                     break;
                 default:
@@ -263,6 +267,7 @@ namespace Lantern.Tests.Rules
             }
             HushIsBeaten();
             Assert.AreEqual((ObjectKind.MemoryLamp, BlockKind.None, 1), (objects[Hall.Memory].Kind, truth[Hall.Memory].Kind, objects.All.Count()));
+            Assert.IsTrue(open == null || open.IsEmpty && open.IsGone, "Whoever has it open sees that it is gone.");
             CollectionAssert.AreEquivalent(left, loose.Ids.Select(id => loose[id]));
             Assert.IsTrue(loose.Ids.All(id => loose.At(id) == (what == 4 && loose[id].Kind == ItemKind.Lamp ? new Spot(lies.X, lies.Y + 1) : lies)));
             AssertTheSame(reed);
@@ -279,7 +284,7 @@ namespace Lantern.Tests.Rules
             Spot memory = new HushHall(made.Plan.Belfry).Memory;
             new WorldHost(saved);
             Assert.IsNull(saved.Objects[memory], "Nobody has beaten him.");
-            Assert.IsTrue(made.World[memory].Kind == BlockKind.None && made.World[new Spot(memory.X, memory.Y - 1)].IsSolid, "It stands on his floor.");
+            Assert.IsTrue(made.World[memory].Kind == BlockKind.None && made.World[new Spot(memory.X, memory.Y - 1)].Kind != BlockKind.None, "It stands on his floor.");
             saved.Bosses.IsBeaten(Hush.Number);
 
             SavedWorld opened = Reopened(saved);
