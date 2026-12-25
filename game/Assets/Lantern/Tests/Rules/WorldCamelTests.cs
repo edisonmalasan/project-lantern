@@ -378,5 +378,55 @@ namespace Lantern.Tests.Rules
                 }
             }
         }
+
+        private (int Front, int Back) SplitAtForty(Pc player)
+        {
+            int id = CamelAt();
+            Mobs.Set(id, Mobs[id].With(50));
+            Hit(player, Swing(player), HitTarget.Mob(id));
+            Fight(0.4);
+            Assert.AreEqual(2, Mobs.Ids.Count());
+            return (Mobs.Ids.Single(i => Mobs[i].Form == MobForm.Front), Mobs.Ids.Single(i => Mobs[i].Form == MobForm.Back));
+        }
+
+        [Test]
+        public void BothCamelHalvesTogetherTakeOnePlaceEvenWhenTheyRunApart()
+        {
+            Dunes();
+            Pc reed = Joined(1, 159, Armed());
+            var (front, back) = SplitAtForty(reed);
+            Dummy(155);
+            Assert.AreEqual(3, Tracks(reed).Count, "two places taken, three still free");
+            foreach (int trail in Mobs.Ids.Where(i => Mobs[i].Kind == MobKind.NobodysTracks).ToArray())
+                host.MobTakenAway(trail);
+            Mobs.Set(front, Mobs[front].At(70, Mobs[front].Y, false));
+            Dummy(156);
+            Assert.IsEmpty(Tracks(reed), "the back alone still takes one nearby place");
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void OneCamelRewardAcrossBothHalvesAndTheOriginalBody(bool frontFirst)
+        {
+            Pc reed = Joined(1, 159, Armed()), wick = Joined(2), gold = Joined(3);
+            var (front, back) = SplitAtForty(reed);
+            int first = frontFirst ? front : back, last = frontFirst ? back : front;
+            var lucky = new Rolls(n => 0);
+            host.MobBeaten(first, new[] { 2 }, lucky, player => 0);
+            Play(0.3);
+            Assert.AreEqual((0, 0), (reed.Character.Coins, wick.Character.Coins));
+            Leave(wick);
+            Pc stranger = Joined(2), returned = Joined(4, character: new SavedCharacter(wick.Character.Id, "Reed", Bag.ToStartWith()));
+            host.MobBeaten(last, new[] { 3, 3 }, lucky, player => 0);
+            Play(0.4);
+            Assert.AreEqual(0, stranger.Character.Coins);
+            foreach (Pc pc in new[] { reed, returned, gold })
+            {
+                Assert.AreEqual(6, pc.Character.Coins);
+                Assert.AreEqual(2, pc.Character.Bag.CountOf(ItemKind.Sacking));
+                Assert.AreEqual(1, pc.Character.Bag.CountOf(ItemKind.WoodenHead));
+                Assert.AreEqual(1, pc.Character.Bag.CountOf(ItemKind.CamelSpit));
+            }
+        }
     }
 }
