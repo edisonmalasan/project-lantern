@@ -248,6 +248,31 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBakerDropsPastALowerGripUntilStanding([Values] bool shortTicks)
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            host.Tick(1.5);
+            Assert.AreEqual(ByBaker(0, 4), host.Crumb.Value.Feet);
+            foreach (int side in new[] { -1, 1 })
+                for (int y = 2; y <= 4; y++)
+                {
+                    Spot at = ByBaker(side, y);
+                    truth[at] = y == 2 ? new Block(BlockKind.Silt) : default;
+                    host.Changed(at);
+                }
+            host.Tick(1.625);
+            Assert.AreEqual(ByBaker(0, 3), host.Crumb.Value.Next);
+            if (shortTicks)
+                for (int i = 1; i < 8; i++)
+                    host.Tick(1.625 + i * 0.125);
+            host.Tick(2.625);
+            Assert.AreEqual(Baker, host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+            Assert.AreEqual(ResidentAct.ToLamp, host.Crumb.Value.Act);
+        }
+
+        [Test]
         public void TheBakerFallsOnlyWhenBuriedOrLostBelowTheWorld([Values] bool buried)
         {
             Pc wick = BakersShaft();

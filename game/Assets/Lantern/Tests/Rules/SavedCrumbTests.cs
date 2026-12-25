@@ -173,16 +173,22 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(lamp.X + Math.Sign(400 - lamp.X), 191), host.Crumb.Value.Feet);
         }
 
-        [Test]
-        public void TheBakersFallKeepsTheWorldDayEvenAfterClosing()
+        private static WorldHost WakeInPocket(SavedWorld saved)
         {
-            SavedWorld saved = Older(true);
-            saved.Clock.Passes(2 * WorldClock.DayLasts);
             var host = new WorldHost(saved);
             var body = new Body(5.5f, 3, 1, 2);
             host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
                 .Hold(ThreadEnd.OnObject(Pocket), body);
             host.Tick(0.5);
+            return host;
+        }
+
+        [Test]
+        public void TheBakersFallKeepsTheWorldDayEvenAfterClosing()
+        {
+            SavedWorld saved = Older(true);
+            saved.Clock.Passes(2 * WorldClock.DayLasts);
+            WorldHost host = WakeInPocket(saved);
             for (int x = 4; x <= 6; x++)
                 saved.World[new Spot(x, 3)] = new Block(BlockKind.Stone);
             host.Changed(new Spot(5, 3));
@@ -192,23 +198,49 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(2, it.FellOn);
         }
 
-        [Test]
-        public void TheBakerReopensAtTheLipThenAtTheStartOfEachDiagonal()
+        private static SavedWorld ShaftToLamp()
         {
             SavedWorld saved = Older(true);
             for (int x = 0; x < 12; x++)
                 if (x != 5)
                     for (int y = 2; y <= 10; y++)
                         saved.World[new Spot(x, y)] = new Block(BlockKind.Stone);
-            saved.World[new Spot(3, 11)] = new Block(BlockKind.Stone);
             var lamp = new Spot(1, 11);
             saved.Plan.Finds.Add(new Find(FindKind.Lamp, lamp));
             saved.Objects.Put(new WorldObject(ObjectKind.Lamp, lamp));
-            var host = new WorldHost(saved);
-            var body = new Body(5.5f, 3, 1, 2);
-            host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
-                .Hold(ThreadEnd.OnObject(Pocket), body);
-            host.Tick(0.5);
+            return saved;
+        }
+
+        [Test]
+        public void TheBakerReopensAtTheLipAndTakesTheBankBeforeATunnelToTheLamp()
+        {
+            SavedWorld saved = ShaftToLamp();
+            WorldHost host = WakeInPocket(saved);
+            host.Tick(2.75);
+            Assert.AreEqual(saved.Plan.Start, host.Crumb.Value.Feet);
+            saved.World[new Spot(4, 12)] = new Block(BlockKind.Stone);
+            for (int y = 8; y <= 9; y++)
+                saved.World[new Spot(4, y)] = default;
+            for (int y = 8; y <= 10; y++)
+                saved.World[new Spot(3, y)] = default;
+            host = new WorldHost(Open(FileOf(saved)));
+            host.Tick(1);
+            var bank = new Spot(6, 11);
+            Assert.AreEqual(bank, host.Crumb.Value.Next);
+            host.Tick(1.25);
+            Assert.AreEqual(bank, host.Crumb.Value.Feet);
+            host.Tick(10);
+            Assert.AreEqual(bank, host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+        }
+
+        [Test]
+        public void TheBakerReopensAtTheLipThenAtTheStartOfEachDiagonal()
+        {
+            SavedWorld saved = ShaftToLamp();
+            saved.World[new Spot(3, 11)] = new Block(BlockKind.Stone);
+            WorldHost host = WakeInPocket(saved);
             host.Tick(2.875);
             void Reopen(Spot at, Spot next)
             {
