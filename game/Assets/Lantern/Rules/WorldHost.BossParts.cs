@@ -11,7 +11,7 @@ namespace Lantern.Rules
         private sealed class PartThere
         {
             public Body Body;
-            public int? Of;
+            public byte? Of;
             public bool HoldsThread;
         }
 
@@ -43,7 +43,7 @@ namespace Lantern.Rules
         /// holdsThread: a thread takes hold of it: count them with HoldersOf(ThreadEnd.OnBossPart). All let go when the part is
         /// gone, is nowhere, or no longer holds one.
         /// </summary>
-        public void SeeBossPart(int boss, int part, Body? body, int? partOf = null, bool holdsThread = false)
+        public void SeeBossPart(int boss, int part, Body? body, byte? partOf = null, bool holdsThread = false)
         {
             BossThere there = Fighting(boss);
             if (there.Parts.All(one => one.Number != part))
@@ -66,6 +66,7 @@ namespace Lantern.Rules
         private void LosePart(BossThere there, byte part)
         {
             there.PartBodies.Remove(part);
+            Follow(HitTarget.BossPart(there.Now.Boss, part), null);
             EndThreadsOn(ThreadEnd.OnBossPart(there.Now.Boss, part));
         }
 
@@ -75,8 +76,12 @@ namespace Lantern.Rules
         private Body? BodyOfPart(HitTarget target) => PartAt(target.Number, target.Part)?.Body;
 
         // The number the weapons know a target by. One blow hurts only one of those that have the same.
-        private int EnemyOf(HitTarget target) => target.Part == 0 ? target.Enemy
-            : HitTarget.BossPart(target.Number, (byte)(PartAt(target.Number, target.Part)?.Of ?? target.Part)).Enemy;
+        private int EnemyOf(HitTarget target) => BodyWith(target).Enemy;
+
+        // The body that this part is in, or the target itself.
+        private HitTarget BodyWith(HitTarget target) => target.Part == 0 || !(PartAt(target.Number, target.Part)?.Of is byte of) ? target
+            : of == 0 ? HitTarget.Boss(target.Number)
+            : HitTarget.BossPart(target.Number, of);
 
         // What of a boss is a body of its own.
         private IEnumerable<(HitTarget Target, Body Body)> BodiesOfBosses() =>
@@ -93,9 +98,7 @@ namespace Lantern.Rules
 
         private void ForgetPart(BossThere there, byte part)
         {
-            HitTarget target = HitTarget.BossPart(there.Now.Boss, part);
-            Weapons.Doors.Gone(target.Enemy);
-            Follow(target, null);
+            Weapons.Doors.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);
             LosePart(there, part);
         }
 

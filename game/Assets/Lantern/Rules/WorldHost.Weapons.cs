@@ -215,7 +215,7 @@ namespace Lantern.Rules
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (answer.Opens)
-                TellOpened(target);
+                TellOpened(BodyWith(target));
             int damage = Hurt(target, asked.Player, answer.Damage);
             if (answer.Light > 0)
             {
@@ -401,16 +401,17 @@ namespace Lantern.Rules
         {
             if (Weapons.Boxes.All.Count == 0)
                 return;
-            List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
             foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())
             {
+                // Anew for each: the fist before may have changed what is there.
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
                 // Whoever steps on a lid says so from their own PC.
                 if (box.TuneFrom == null && near.Any(one => box.Wakes(world, one.Body, 0)) && box.Start(clock))
                     TellEverybody(AboutTune(box));
                 if (!box.FiresBy(clock))
                     continue;
                 Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => guest.Seen.Value),
-                    near.Select(one => (EnemyOf(one.Target), one.Body)).ToList());
+                    near.Select(one => (one.Enemy, one.Body)).ToList());
                 TellEverybody(Messages.Write(MessageKind.Punch, writer =>
                 {
                     writer.Write(box.Owner);
@@ -421,7 +422,7 @@ namespace Lantern.Rules
                 var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);
                 foreach (int enemy in punch.Mobs)
                 {
-                    HitTarget target = near.Find(one => EnemyOf(one.Target) == enemy).Target;
+                    HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
                         Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, byHelper: true);

@@ -224,6 +224,15 @@ namespace Lantern.Tests.Rules
             Fight(0.3);
             Expect(HitRefusal.TooFar);
 
+            // It hid, and came out elsewhere at the same moment.
+            host.SeeBossPart(Uncle.Number, 1, LittleAt(162));
+            Fight(0.1);
+            host.SeeBossPart(Uncle.Number, 1, null);
+            host.SeeBossPart(Uncle.Number, 1, LittleAt(180));
+            Hit(reed, Swing(reed), OnPart(1));
+            Fight(0.3);
+            Expect(HitRefusal.TooFar);
+
             void Expect(params HitRefusal[] expected)
             {
                 CollectionAssert.AreEqual(expected, Whys(answers));
@@ -232,7 +241,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void KnocksOpenTheLittleOneTheyAreOnAlsoThroughItsBulge()
+        public void KnocksOpenTheLittleOneTheyAreOnAlsoThroughItsBulge([Values(1, 4)] int last)
         {
             Pc reed = Joined(1, character: Armed(ItemKind.Doorknocker)), wick = JoinedHere(2, 163.5f, Armed(ItemKind.Doorknocker));
             host.BossStruck = (target, player, damage) => damage;
@@ -246,8 +255,8 @@ namespace Lantern.Tests.Rules
             Hit(wick, Swing(wick, ItemKind.Doorknocker), OnPart(1));
             Hit(reed, Swing(reed, ItemKind.Doorknocker), OnPart(4));
             Fight(0.3);
-            Hit(wick, Swing(wick, ItemKind.Doorknocker), OnPart(1));
-            CollectionAssert.AreEqual(new[] { OnPart(1) }, opened);
+            Hit(wick, Swing(wick, ItemKind.Doorknocker), OnPart(last));
+            CollectionAssert.AreEqual(new[] { OnPart(1) }, opened, "never the bulge: it is soon gone");
             Blow swing = Swing(wick, ItemKind.Doorknocker);
             Hit(wick, swing, OnPart(1));
             Hit(wick, swing, OnPart(2));
@@ -286,6 +295,80 @@ namespace Lantern.Tests.Rules
             for (double end = now + 6; struck.Count == 0 && now < end;)
                 Fight(Tick);
             CollectionAssert.AreEqual(new[] { (OnPart(1), weapon == ItemKind.WalkingKettle ? 9 : GrumpyBox.Damage) }, struck);
+        }
+
+        [Test]
+        public void ABulgeOutOfHimselfOpensHim()
+        {
+            Pc wick = JoinedHere(2, 163.5f, Armed(ItemKind.Doorknocker));
+            HeFights();
+            SetParts(Part(5, 0, kind: 2));
+            host.SeeBoss(Uncle.Number, LittleAt(162), null);
+            host.SeeBossPart(Uncle.Number, 5, new Body(162, Ground + 1, 1, 1), 0);
+            Fight(1);
+            var opened = new List<HitTarget>();
+            wick.Guest.Opened += (target, until) => opened.Add(target);
+            for (int knock = 0; knock < 3; knock++)
+            {
+                Hit(wick, Swing(wick, ItemKind.Doorknocker), OnPart(5));
+                Fight(0.6);
+            }
+            CollectionAssert.AreEqual(new[] { HitTarget.Boss(Uncle.Number) }, opened);
+        }
+
+        [Test]
+        public void ABoxDoesNotPlayForWhatTheFistOfAnotherHasJustTakenAway()
+        {
+            Pc reed = Joined(1, 160.5f, Armed(ItemKind.GrumpyBox)), friend = Joined(2, 168.5f, Armed(ItemKind.GrumpyBox));
+            int struck = 0, tunes = 0;
+            host.BossStruck = (target, player, damage) =>
+            {
+                struck++;
+                SetParts();
+                return damage;
+            };
+            HeFights();
+            PutBox(reed, new Spot(162, Ground));
+            PutBox(friend, new Spot(166, Ground));
+            reed.Guest.TunePlays += (owner, from) => tunes += owner == 2 ? 1 : 0;
+            SetParts(Part(1));
+            Stands(163.7f);
+            GrumpyBox first = objects.Boxes.Of(1);
+            for (double end = now + 3; struck == 0 && now < end;)
+            {
+                // Beside the second box only in the tick in which the first one strikes.
+                if (first.TuneFrom + GrumpyBox.Tune <= now + Tick)
+                    Stands(164.9f);
+                PlayATick();
+            }
+            Assert.AreEqual(1, struck);
+            Fight(1);
+            Assert.AreEqual(0, tunes);
+            Assert.IsNull(objects.Boxes.Of(2).TuneFrom);
+
+            void Stands(float x) => host.SeeBossPart(Uncle.Number, 1, new Body(x, Ground + 0.5f, 1, 1));
+        }
+
+        [Test]
+        public void OneFistHurtsTwoLittleOnesAlsoIfTheFirstHitChangesWhatTheOtherIs()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
+            HeFights();
+            PutBox(reed, new Spot(162, Ground));
+            var there = new Body(163.7f, Ground + 0.5f, 1, 1);
+            var struck = new List<HitTarget>();
+            host.BossStruck = (target, player, damage) =>
+            {
+                struck.Add(target);
+                host.SeeBossPart(Uncle.Number, 3 - target.Part, there, target.Part);
+                return damage;
+            };
+            SetParts(Part(1), Part(2));
+            host.SeeBossPart(Uncle.Number, 1, there);
+            host.SeeBossPart(Uncle.Number, 2, there);
+            for (double end = now + 3; struck.Count == 0 && now < end;)
+                Fight(Tick);
+            CollectionAssert.AreEquivalent(new[] { OnPart(1), OnPart(2) }, struck);
         }
 
         // ---- A thread on the bulge

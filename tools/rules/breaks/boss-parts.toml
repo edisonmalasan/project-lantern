@@ -177,14 +177,14 @@ new = "BodyOfPart(HitTarget target) => (PartAt(target.Number, target.Part) ?? Pa
 [[break]]
 name = "one swing hurts one little one"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "?.Of ?? target.Part)"
-new = "?.Of ?? 1)"
+old = "EnemyOf(HitTarget target) => BodyWith(target).Enemy;"
+new = "EnemyOf(HitTarget target) => BodyWith(target.Part > 0 ? HitTarget.BossPart(target.Number, 1) : target).Enemy;"
 
 [[break]]
 name = "one swing hurts the bulge and its body"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "(byte)(PartAt(target.Number, target.Part)?.Of ?? target.Part)"
-new = "target.Part"
+old = "=> BodyWith(target).Enemy;"
+new = "=> target.Enemy;"
 
 [[break]]
 name = "the weapons do not hear whose bulge it is"
@@ -225,13 +225,13 @@ new = ""
 [[break]]
 name = "the next with its number was where it was"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "            Follow(target, null);\n"
+old = "            Follow(HitTarget.BossPart(there.Now.Boss, part), null);\n"
 new = ""
 
 [[break]]
 name = "the next with its number is open"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
-old = "Weapons.Doors.Gone(target.Enemy);"
+old = "Weapons.Doors.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);"
 new = ";"
 
 [[break]]
@@ -243,8 +243,8 @@ new = "if (part > 200)"
 [[break]]
 name = "Helpers see no little ones"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "\n                .Concat(BodiesOfBosses()).ToList();"
-new = ".ToList();"
+old = "\n                .Concat(BodiesOfBosses())\n"
+new = "\n"
 
 [[break]]
 name = "Helpers go for a bulge"
@@ -255,13 +255,13 @@ new = ""
 [[break]]
 name = "a Kettle's hit is on something else"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "near.Find(one => EnemyOf(one.Target) == enemy)"
+old = "near.Find(one => one.Enemy == enemy)"
 new = "near.Find(one => one.Target.Number == enemy)"
 
 [[break]]
 name = "a fist's hit is on something else"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "near.Find(one => EnemyOf(one.Target) == enemy)"
+old = "near.Find(one => one.Enemy == enemy)"
 new = "near.Find(one => one.Target.Number == enemy)"
 
 [[break]]
@@ -317,3 +317,27 @@ name = "the threads stay on a part that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
 old = "EndThreadsOn(ThreadEnd.OnBossPart(there.Now.Boss, part));"
 new = ";"
+
+[[break]]
+name = "the bulge opens in place of the body"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "TellOpened(BodyWith(target));"
+new = "TellOpened(target);"
+
+[[break]]
+name = "a bulge out of himself is part of nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "of == 0 ? HitTarget.Boss(target.Number)"
+new = "of == 99 ? HitTarget.Boss(target.Number)"
+
+[[break]]
+name = "all boxes see what the first one saw"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {\n                // Anew for each: the fist before may have changed what is there.\n                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();"
+new = "List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();\n            foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {"
+
+[[break]]
+name = "a fist looks anew whose part it is"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "near.Find(one => one.Enemy == enemy)"
+new = "near.Find(one => EnemyOf(one.Target) == enemy)"

@@ -89,7 +89,7 @@ name = "a door that opens is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
 if (answer.Opens)
-                TellOpened(target);'''
+                TellOpened(BodyWith(target));'''
 new = ''
 
 [[break]]
