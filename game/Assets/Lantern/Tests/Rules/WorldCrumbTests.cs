@@ -25,6 +25,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == 136));
             Assert.Less(reed.ToGuest.Sent.FindIndex(message => message[0] == 136),
                 reed.ToGuest.Sent.FindIndex(message => message[0] == 66));
+            Assert.AreEqual((byte)1, reed.ToGuest.Sent.Single(message => message[0] == 136)[1]);
             Assert.AreEqual(Baker, reed.Guest.Residents[ResidentKind.Crumb].Feet);
             Pc wick = JoinedHere(2, 164, With());
             Assert.AreEqual(ResidentAct.Stopped, wick.Guest.Residents[ResidentKind.Crumb].Act);
@@ -39,6 +40,7 @@ namespace Lantern.Tests.Rules
             var ear = new ResidentListener();
             var start = new Body(163.5f, Ground + 10, 1, 2);
             ResidentKnock? Hear(double time) => ear.Listen(reed.Guest.Residents.Values, start, time);
+            Assert.IsNull(Hear(236));
             Assert.IsNull(Hear(239.99));
             ResidentKnock first = Hear(240).Value;
             Assert.AreEqual((ResidentKind.Crumb, 0f, -1f, true), (first.Kind, first.X, first.Y, first.First));
@@ -79,6 +81,37 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(Refusal.None, reed.Guest.Gather(Baker, reed.Body));
             Assert.AreEqual(ObjectKind.Crumb, objects[Baker].Kind);
             Assert.IsFalse(objects.IsProtected(new Spot(162, Ground - 1)));
+        }
+
+        [Test]
+        public void BadNewsOfTheBakerChangesNothing()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1, 163);
+            byte[] first = reed.ToGuest.Sent.Single(message => message[0] == 136);
+            Assert.AreEqual(8, first.Length);
+            foreach (var change in new[] { (1, 2), (2, 0), (2, 9), (4, 2), (6, 2), (7, 2) })
+            {
+                byte[] bad = (byte[])first.Clone();
+                bad[3] = 42;
+                bad[change.Item1] = (byte)change.Item2;
+                reed.Guest.Hear(bad);
+                Assert.AreEqual(1, reed.Guest.Residents.Count);
+                Assert.AreEqual(Baker, reed.Guest.Residents[ResidentKind.Crumb].Feet);
+            }
+        }
+
+        [Test]
+        public void FallingRubbleStopsAboveTheBaker()
+        {
+            StoppedBaker();
+            Pile(163, Ground + 4, 1);
+            truth[new Spot(163, Ground + 3)] = new Block(BlockKind.Stone);
+            Pc reed = Joined(1, 163);
+            Undercut(163, Ground + 3);
+            Play(3);
+            Assert.AreEqual($"{Ground + 2}", RubbleIn(truth, 163));
+            Assert.AreEqual(ObjectKind.Crumb, reed.Guest.Objects[Baker].Kind);
         }
 
         [Test]

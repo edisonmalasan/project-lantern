@@ -104,14 +104,15 @@ namespace Lantern.Tests.Rules
             Assert.Throws<SaveRefusedException>(() => Open(FileOf(saved)));
         }
 
-        private const string FirstBaker = "";
+        // First file with the Resident section, from GitHub run 51795277107.
+        private const string FirstBaker = "TE5UTgEMBQCSysVx8agsS4MQaZzP2SigAgAAAAAAAAAAYA+afmLfCAVDcnVtYgAAAAAAAAAADAAQAGIAAAABDAAQAAAAAABiQAKMWAATEsAizYiknWFUHjMEBnv4YLp4VGQkhQBy+hxlj4bAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIADa8QgAA0SYjNQAAAAABAAAAAAAAAA0AAABPAQEAGwUCAgD0V0jwAQAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAsAAAABAAAAAQAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAOBQAAAAIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAA4AAABGAQAAAAAAAAAAKMQDTAoAAABMAQAAAAB+IaoUCgAAAFcBAAAAAMVo/oAAAAAAAAAAAAAAAAgAAABWAQAAePAKZAAAAAAHAAAAUgEA1EU61wcAAAABAQEFAAIAp/QoGw==";
 
         [Test]
         public void TheFirstFileWithTheBakerStillOpens()
         {
-            byte[] now = FileOf(Older(true));
-            Assert.IsNotEmpty(FirstBaker, "Write this down: " + Convert.ToBase64String(now));
-            Assert.AreEqual(Pocket, Open(Convert.FromBase64String(FirstBaker)).Residents.Crumb.Value.Feet);
+            SavedWorld saved = Open(Convert.FromBase64String(FirstBaker));
+            Assert.AreEqual(Pocket, saved.Residents.Crumb.Value.Feet);
+            Assert.AreEqual(FileOf(Older(true)).Skip(40).SkipLast(4), FileOf(saved).Skip(40).SkipLast(4));
         }
     }
 }

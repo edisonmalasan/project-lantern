@@ -51,7 +51,7 @@ namespace Lantern.Rules
             WorldObject[] figures = objects.All.Where(it => it.Kind == ObjectKind.Crumb).Take(2).ToArray();
             if (figures.Length > 1)
                 throw new InvalidDataException("Two bakers.");
-            return figures.SingleOrDefault();
+            return figures.FirstOrDefault();
         }
 
         // A legacy pocket may have been built over. Only on loading or when a change opens a place.

@@ -29,6 +29,7 @@ namespace Lantern.Rules
     /// Version 8 has, in a World, what a boss has swallowed or left there, which stands again after the fight.
     /// Version 9 has, in a character, their face. Older ones have the first of each: Wick's.
     /// Version 10 has, in a World, who lives in which room. Nobody does in older ones.
+    /// ResidentVersion appends the Residents and their last completed steps. Older Worlds use the Plan and objects.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
