@@ -3,8 +3,8 @@
 [[break]]
 name = "a fallen one is hurt by the Host"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '|| !guest.Life.Hurt(damage, clock))'
-new = '|| !guest.Life.Hurt(damage, clock) && damage < 0)'
+old = 'if (!guest.Life.Hurt(damage, clock))'
+new = 'if (!guest.Life.Hurt(damage, clock) && damage < 0)'
 
 [[break]]
 name = "a hurt by the Host is not counted"
@@ -1027,8 +1027,8 @@ new = '                        { }'
 [[break]]
 name = "whoever left still has health"
 file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
-old = 'lives.Remove(Messages.ReadAll(reader, r => r.ReadInt32()));'
-new = 'Messages.ReadAll(reader, r => r.ReadInt32());'
+old = '                    lives.Remove(gone);'
+new = ''
 
 [[break]]
 name = "a bee hurts whoever says so"

@@ -85,7 +85,10 @@ namespace Lantern.Rules
         TurnipGrin = 73,
         Velvet = 74,
         DirtyFingernails = 75,
-        Acorn = 76
+        Acorn = 76,
+        // 77 to 83 are given out, to #74.
+        LamplighterCoat = 84,
+        LamplighterBoots = 85
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -195,7 +198,11 @@ namespace Lantern.Rules
             new Item(ItemKind.TurnipGrin, "Turnip Grin", ItemGroup.Other, 1, Some),
             new Item(ItemKind.Velvet, "Velvet", ItemGroup.Material, 1, Many),
             new Item(ItemKind.DirtyFingernails, "Dirty Fingernails", ItemGroup.Other, 1, Some),
-            new Item(ItemKind.Acorn, "Acorn", ItemGroup.Material, 1, Many)
+            new Item(ItemKind.Acorn, "Acorn", ItemGroup.Material, 1, Many),
+            // 77 to 83 are not here yet.
+            null, null, null, null, null, null, null,
+            new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -212,6 +219,15 @@ namespace Lantern.Rules
                 or ItemKind.BouncingBoots or ItemKind.HardHead or ItemKind.DirtyFingernails => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
+        };
+
+        /// <summary>The kind of place in which it is worn. None if it is not.</summary>
+        public WearKind Worn => Kind switch
+        {
+            ItemKind.LamplighterCage => WearKind.Cage,
+            ItemKind.LamplighterCoat => WearKind.Coat,
+            ItemKind.LamplighterBoots => WearKind.Boots,
+            _ => WearPlace.Of(Tool).Kind
         };
 
         /// <summary>How many fit in one place.</summary>
