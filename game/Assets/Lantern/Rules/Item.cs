@@ -86,12 +86,14 @@ namespace Lantern.Rules
         Velvet = 74,
         DirtyFingernails = 75,
         Acorn = 76,
-        // What Great-Uncle Gulp gives: what is worn, and his four weapons. 82 and 83 are kept for his boat and his tree.
+        // What Great-Uncle Gulp gives: what is worn, and his four weapons. And what stays in the World after his first defeat there.
         SoftLanding = 77,
         PondOnAStick = 78,
         StayThere = 79,
         TenDrops = 80,
         LittleUncle = 81,
+        Boat = 82,
+        AppleTree = 83,
         LamplighterCoat = 84,
         LamplighterBoots = 85
     }
@@ -209,8 +211,8 @@ namespace Lantern.Rules
             new Item(ItemKind.StayThere, "Stay There", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.TenDrops, "Ten Drops", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.LittleUncle, "Little Uncle", ItemGroup.Weapon, 2, Some),
-            // 82 and 83 are not here yet.
-            null, null,
+            new Item(ItemKind.Boat, "Boat", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.AppleTree, "Apple tree", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
         };

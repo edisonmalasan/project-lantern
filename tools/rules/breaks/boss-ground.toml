@@ -228,7 +228,7 @@ new = '? there : new BossThere()'
 [[break]]
 name = "he remembers nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = '''            lasting.GroundOf(boss, world, objects, loose).Remember(ground);
+old = '''            its.Remember(ground);
 '''
 new = ''
 
