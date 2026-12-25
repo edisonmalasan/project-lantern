@@ -368,7 +368,8 @@ namespace Lantern.Rules
         public static readonly Mob WoundPot = new Mob(MobKind.LooseEnd, "Loose End", stage: 2, health: 10, hits: 1,
             hit: 0, width: 1, height: 1.5f, speed: 2.5f, warning: 0, rest: 0, restAfterWall: 0,
             sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage, second: ItemKind.None,
-            special: ItemKind.ShoppingList, moves: MobMoves.Hops, hop: Of(MobKind.Gulp).Hop);
+            special: ItemKind.ShoppingList, moves: MobMoves.Hops,
+            hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f, step: 1));
 
         public static Mob Of(MobKind kind) => ByKind.TryGetValue(kind, out Mob mob)
             ? mob
