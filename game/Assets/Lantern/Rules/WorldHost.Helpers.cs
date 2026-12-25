@@ -16,7 +16,7 @@ namespace Lantern.Rules
 
         // What a Helper can go for and hit. None of them waits for a boss that sleeps.
         private List<(HitTarget Target, int Enemy, Body Body)> WhatHelpersSee() =>
-            MobsThere.Ids.Select(mob => (Target: HitTarget.Mob(mob), Body: BodyOf(MobsThere[mob])))
+            MobsThere.Ids.Where(mob => !MobsThere[mob].Line.IsLeftAlone).Select(mob => (Target: HitTarget.Mob(mob), Body: BodyOf(MobsThere[mob])))
                 .Where(one => one.Body.HasValue).Select(one => (one.Target, one.Body.Value))
                 .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
                     .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value)))

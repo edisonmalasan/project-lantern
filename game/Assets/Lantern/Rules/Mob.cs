@@ -25,7 +25,9 @@ namespace Lantern.Rules
         DandelionOwlet = 32,
         SevenCoats = 34,
         StillComing = 35,
-        NineBreaths = 36
+        NineBreaths = 36,
+        // 37 is given out.
+        SummerBeetle = 38
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -41,7 +43,9 @@ namespace Lantern.Rules
         /// <summary>In hops along the ground, never on feet.</summary>
         Hops,
         /// <summary>In circles over a player (Circling). It waits on something that carries it.</summary>
-        Flies
+        Flies,
+        /// <summary>Along floor, wall and ceiling.</summary>
+        Climbs
     }
 
     /// <summary>
@@ -141,6 +145,11 @@ namespace Lantern.Rules
             return this;
         }
 
+        /// <summary>
+        /// It hurts nobody, and what fights by itself leaves it alone: Helpers, moths, bells, boxes and fire that leaps.
+        /// </summary>
+        public readonly bool IsLeftAlone;
+
         /// <summary>It digs in meadow soil too, which is firm ground.</summary>
         public readonly bool DigsSoil;
 
@@ -205,7 +214,7 @@ namespace Lantern.Rules
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
-            CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1, int weakTop = 1,
+            CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1, int weakTop = 1, bool leftAlone = false,
             params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
@@ -216,6 +225,7 @@ namespace Lantern.Rules
             MaterialTo = materialTo;
             HollowFront = hollowFront;
             WeakTop = weakTop;
+            IsLeftAlone = leftAlone;
             this.later = later;
             Circle = circle;
             MostAtOnce = mostAtOnce;
@@ -333,7 +343,12 @@ namespace Lantern.Rules
                 attack: new BurstShape(wide: 4, high: 3, lasts: Burst.LastsFor, sparesBuilt: true),
                 sight: 16, threadSight: 0, coins: 6, material: ItemKind.WhiteHide, second: ItemKind.Claw,
                 special: ItemKind.HoldYourBreath, moves: MobMoves.Digs, heavyHit: 52, mostNearOne: 1, materialFrom: 2,
-                materialTo: 4, weakTop: 2)
+                materialTo: 4, weakTop: 2),
+            // Any hit ends it, whatever its health: MobState.DamageFrom. What it gives is in its case: WorldHost.CaseOpens.
+            new Mob(MobKind.SummerBeetle, "Summer Beetle", stage: 2, health: 20, hits: 2, hit: 0, width: 1, height: 0.8f,
+                speed: 3, warning: 0, rest: 0, restAfterWall: 0, sight: 8, threadSight: 0, coins: 0,
+                material: ItemKind.SummerGem, second: ItemKind.None, special: ItemKind.None, moves: MobMoves.Climbs,
+                holdsThread: false, leftAlone: true)
         };
 
         // Lower after four of its coats, and under the last one the general on foot.

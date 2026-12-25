@@ -117,7 +117,8 @@ namespace Lantern.Rules
         SnowRoller = 112,
         WhiteHide = 113,
         Claw = 114,
-        HoldYourBreath = 115
+        HoldYourBreath = 115,
+        SummerGem = 116
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -260,7 +261,8 @@ namespace Lantern.Rules
             new Item(ItemKind.SnowRoller, "Snow Roller", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.WhiteHide, "White hide", ItemGroup.Material, 2, Many),
             new Item(ItemKind.Claw, "Claw", ItemGroup.Material, 2, Many),
-            new Item(ItemKind.HoldYourBreath, "Hold Your Breath", ItemGroup.Other, 2, Some)
+            new Item(ItemKind.HoldYourBreath, "Hold Your Breath", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.SummerGem, "Summer gem", ItemGroup.Material, 2, Many)
         };
 
         public readonly ItemKind Kind;
