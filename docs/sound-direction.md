@@ -314,9 +314,46 @@ If it is too much: first the friend layers of the Whitewood and the Dunes, then 
 
 | # | Question | Who | Until then I assume |
 |---|---|---|---|
-| S1 | The clock ticks only in the Sunk City, and elsewhere only at the change of Bright and Dim. Is idea 2 still itself? | Game Director | Yes |
-| S2 | A friend's layer in every land, or only in fights and at home? | Game Director | In every land |
+| S1 | The clock ticks only in the Sunk City, and elsewhere only at the change of Bright and Dim. Is idea 2 still itself? | Game Director | **Answered: yes.** [Why](#the-game-directors-verdict) |
+| S2 | A friend's layer in every land, or only in fights and at home? | Game Director | **Answered: yes, in every land.** [Why](#the-game-directors-verdict) |
 | S3 | Does music in Git LFS have a limit we should keep to? | Lead Programmer | Mono for all layers but the first |
 | S4 | Which PC knows that a Block was refused, and at once? `dig-refused` must sound with the blow, not 150 ms later | Lead Programmer | The digger's PC |
 | S5 | Do the fights of the four small bosses (the Hedgehog, the Ringing Wood, Old Sandglass, the Mother Lode) come in step 2? Three have their place there, but [step 2](sandbox/step-2.md) names no ticket for a fight | Game Designer | No, so they have no line here |
 | S6 | Everything above, by ear | The user | Nothing is called good |
+
+### The Game Director's verdict
+
+2026-12-25. Read on paper against the five ideas, [the design](design.md) and the lands; nothing was heard.
+
+**S1: yes.** One great clock stands behind every land ([decision 65](decisions.md)), so hearing it wound twice a day keeps the World one place, while a ticking meadow would be the one dark theme again. Two things may still tick outside the city: a thing with a clock inside it, such as [Nobody Home](sandbox/creatures-meadow.md) behind its wallpaper, and the single tick when you light a dead street lamp, which the design promises in the first minute and which has no line here yet.
+
+**S2: yes, in every land.** "Somebody is with me" is what this game is about, and most of an evening is spent digging, not fighting. As in the Bell's music, the layer goes when that friend falls and returns when they are up; it stays some seconds after they leave the screen, so that it does not flicker, and two or three friends are still one layer.
+
+**The plan as a whole: PASS.** It sounds like one game, because the two threads run through all of it and everything sounds like what it is made of. Each land differs, apart from mends 1 and 2. Digging, placing and picking up can be made now. **Each mend below comes before the sounds it names.**
+
+| # | Mend | Why |
+|---|---|---|
+| 1 | **Caverns:** no falling drops in `land-caverns` or `air-caverns` | *Nine Hundred Years* warns by its drop stopping. Other drops would hide that |
+| 2 | **Whitewood:** neither a bowed line nor clear glass notes. Perhaps breath, as over a bottle | The bowed string is your friend, so alone you would hear somebody who is not there. A clear glass note is good news |
+| 3 | **The four that warn by silence** are never turned down or cut off by rule 5 while they are near | Otherwise a louder sound makes a silence that is no warning |
+| 4 | **Rarities 5 and 6:** short, dry strokes, not a bell that rings on. After Old Hush the show waits until his hour has died away | Idea 5: only the winning hour is whole and deep |
+| 5 | **Four ticks** must be told apart as surely as the four knocks: the city's clock (far, low, slow), the Stray Hand (near, high, dry), Ticking, and `mob-near` | All four can sound in the city within one minute, and two of them ask you to act |
+
+**Nobody will notice these, so do not make them:**
+
+- `place-refused`: play `refused`. `dig-refused` stays, because it tells you something about the ground.
+- `wall-down`, `wall-up`: play the group's own sounds, quieter. `paint-scrape`: play `paint-1`.
+- Footsteps in seven groups, at the lowest loudness: three are enough, *hard, soft, snow*.
+- A `strike` of its own for each Mob: share it by material, like `hit`. The warning's end already says "now". Only a strike that travels or changes something keeps its own.
+
+**What to leave out first, changed:** footsteps, then the Dim layers of the Whitewood and the Dunes. **The friend layers join the "never" list,** because they are idea 1.
+
+### A question for the user: which boss changes the World?
+
+Not about sound; it stands here until the Producer takes it to the user. `design.md` is unchanged.
+
+> Halfway through the game one boss changes your whole World: new Mobs, new metals, new danger. Our first plan gave this to **Long Patience**, the giant who sits still. Since the World became many lands, the newer pages give it to **the Long Herd**: a wall of burning cattle that chases you through the hottest, deepest land. **May the Long Herd be the one?**
+>
+> **I recommend yes.** You reach the bottom of the World, you run for your life, and when the Herd stops, all the time it held back bursts out: you feel why the World changes. Long Patience stays in the game as a later boss, a giant you climb. If you say no, he has to move back to the middle, and the order of the bosses and metals after him must be planned again.
+
+**If the answer is yes, one thing is still open:** in the first plan the sea also dropped at that moment, because Long Patience let go of the sea gate. He now sits in the Toad Court, so nothing explains it. My proposal is to keep the falling water, because everybody sees it at once wherever they stand, and to give it a new reason: the Herd ran round the fires that drive the city's great pumps, and when it stops, the pumps start. The Game Designer and the Writer should check that before `design.md`, `words-and-story.md` and `events-and-places.md` are changed.
