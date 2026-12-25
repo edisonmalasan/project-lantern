@@ -110,7 +110,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 - **Anybody may carry it.** You can throw it to a friend like any other thing, and the 300 seconds go with it. A Button Mouse may carry it too.
 - **A chest does not take it,** warm or cold: `refuse.bun_chest`. It would be forgotten there.
 - **After it is cold, Crumb gives a new one** to whoever asks, with `quest.bun.cold`. In the same step the old one is gone, wherever it is: in a bag, on the ground, on a mouse. So there are never two.
-- **It never leaves the World.** When its carrier leaves or their connection breaks, it is taken from the bag, and Crumb has a new one at once. When the World is closed, the same. Whoever comes in with a bun in the bag, after a crash, loses it on entering.
+- **It never leaves the World.** When its carrier leaves or their connection breaks, it is taken from the bag, and Crumb has a new one at once. When the World is closed, the same. Whoever comes in with a bun in the bag, after a crash, loses it on entering: take it out **after** the visit and the character are brought together, or an old copy brings it back.
 - It cannot be sold, swapped, worn or used up, and has a pile of 1. It is no material, so a Button Thief does not take it, and it does not fall with you ([modes](modes-and-together.md#what-you-lose-and-how-it-comes-back)).
 - **The 300 seconds are the Host's clock** (`now` in `Tick`), as the 60 in 2H, not the World's, which runs faster while all lie in bed.
 - **Everybody can see who carries it:** the Host says so, or that it lies on the ground ([section 9](#9-who-decides-and-what-is-sent)).
@@ -125,7 +125,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 | Step | Rule |
 |---|---|
-| Peg marks the frame | When they have moved in: **the Spot of the door through which they came.** On every PC a chalk mark shows there. `help.door_frame` stands in the help line **only while no door is in the frame** and you are within reach of it |
+| Peg marks the frame | When they have moved in: **the Spot of the door through which they came.** The Host notes it when Peg is given the room, and saves it ([section 10](#10-what-is-saved)). On every PC a chalk mark shows there. `help.door_frame` stands in the help line **only while no door is in the frame** and you are within reach of it |
 | Peg takes it down | When a player asks about the door (`ask.door`) while Peg is in the room. It lies as a thing on the floor at the frame, on Peg's side. Never by itself, and never while nobody asked |
 | What to do | Hang one. The same one, one from Peg's shop, one you made: **any door** |
 | Done | When a player puts a `Door` on the marked Spot, after it was marked |
@@ -135,6 +135,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 - At the lamp the answer to `ask.door` is `peg.no_room`.
 - **Nobody has to ask first.** Whoever takes the marked door down and hangs one without having heard of it has done it.
 - **While the door is off,** the room is open. Peg stays, as 2F says for a room in repair.
+- **The mark stays through repairs and falls,** also when its door is off and another door still leads into the room. When the Quest is done, it is gone.
 - **Peg moves to another room:** the mark goes there. If the wall over or under the frame is gone, a door does not hold there (`Refusal` as always), and the mark waits until it is mended.
 - A door that already stands there, or that is only opened and shut, does not count.
 - Peg says `quest.door.done`, all others read `quest.door.all`. Everybody gets the reward.
@@ -166,7 +167,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 | **The Quests' state** = 139 | Host to all | The bun: not yet, to be had, out and warm with the seconds left, out and cold, done. **While it is out: which player carries it, or that it lies on the ground.** As long as Peg sleeps, also on which side they are and how deep. The door: not yet, marked with its Spot, done. **With a change to "done", for each player what they got:** the colours of the three pots, and whether something went into `Owed` |
 
 - **The request** is answered once, as every one. In this order: healing `NotYet` · too far, asleep or gone `TooFar` · somebody carries the warm bun, it is cold when handed over, or the Quest is done, or 3 while Peg is not in their room: `Changed`, and the state is sent again · no room `NoRoom`. A fallen player gets `TooFast`. No new `Refusal`.
-- **The state** goes out when something of it changes, and to whoever comes in, with the welcome. **Seconds left, not a time of day:** the PC counts down by itself. Nothing is sent because time passes.
+- **The state** goes out when something of it changes, and to whoever comes in, **after `ComesToLife`** and not in the welcome itself: only then does the PC know the players, and can check that the carrier is one of them. **Seconds left, not a time of day:** the PC counts down by itself. Nothing is sent because time passes.
 - **Who carries it** is sent again only when that changes: taken, thrown, picked up, or fetched by a mouse. Not at every step of the way.
 - **What you got** is in your own copy only. Whoever comes in later gets none. The colours are said even if all three pots are in `Owed`: no PC could work them out, for the lot is the Host's.
 - **Who did it** goes with the change to "done", so that all others can read the name. Whoever comes in later gets no such line.
@@ -179,12 +180,14 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 | What | Where |
 |---|---|
 | Peg: act, last step, door, day of the fall | In the World, in the part of the Residents from 2G |
-| Whether each Quest is done | In the **World** |
+| Whether each Quest is done | In the **World**, in a new part for the Quests |
+| The Spot of the marked door | In the same part, from slice 1 on: set when Peg is given a room, replaced with a new room, gone when the Quest is done. It cannot be worked out later: 2F saves only the room's anchor and day, and a Resident's door is saved only on the way |
 | Coins, potions, pots, what is owed | With the character, as today |
-| The bun, its seconds, who carries it, the mark, the 10 seconds, the 4 seconds | **Never.** The mark follows from Peg's room |
+| The bun, its seconds, who carries it, the 10 seconds, the 4 seconds | **Never** |
 
 - **Both parts come into the file in slice 1, under one new version of `SaveFile`** (number from the Producer), and one file of the version before stays in `SavesTests`. "Done" and the reward are saved in the same moment.
-- **`feat/crumb` writes only Crumb:** `WorldResidents` has one field, its first byte is read as yes or no, and `ResidentState.Read` refuses every other kind. **If that byte is read as "how many" and the records as a list before 2G is merged, Peg needs no change there.** Otherwise slice 1 changes it under its own version.
+- **The bun is taken out of every copy that goes to the disk,** warm or cold: things on the ground (`LooseItems`) with what a mouse carries, the visits, and every character. The copies that go over the network keep it. Cleaning only the bag misses the ground and the mouse.
+- **`WorldResidents` already keeps a sorted list with a count** (`merge/crumb`). Slice 1 lets `ResidentState.Read` take Peg too. A file from before 2J has no Peg in the list: take them from the Plan and their object, as `From` does for Crumb. Today `Open` compares only Crumb with the World; do the same for Peg.
 - An older World with a Peg: neither Quest is done.
 
 ### 11. New Items
@@ -247,7 +250,7 @@ Each can be tested, reviewed and merged alone.
 
 Residents as a list, the protected figure, the version of file and messages with the whole shape of both Quests.
 
-**First of all,** for seeds 1 to 100 of `WorldRecipe.Larger`: take out the two Timber Blocks, let Peg walk, and they stand at the lamp. Say how many steps the longest way has.
+**First of all,** for seeds 1 to 100 of `WorldRecipe.Larger`: take out the two Timber Blocks, let Peg walk, and they stand at the lamp. Say how many steps the longest way has. **Nobody has proved this way yet, so nothing else of this ticket begins before the test is green.**
 
 | Before | What happens | Then |
 |---|---|---|
@@ -263,6 +266,9 @@ Residents as a list, the protected figure, the version of file and messages with
 | Peg is on the way | save, open | goes on from the last whole step |
 | Peg is on the way | B joins | sees Peg where they are, and no line of the waking |
 | two hold the thread on Peg | both finish in the same `Tick` | one pays, one Peg |
+| A holds Crumb, B and C hold Peg | B's 0.5 s are over | Peg wakes; C's thread is gone, **A's stays,** and wakes Crumb |
+| B carries the bun (set by hand) | D joins | D gets the lives first, then the Quests' state, and takes B as the carrier |
+| a room with two doors is given to Peg | save, open | the same door is noted |
 | a file of 2G with Crumb housed and Peg's object | open | Crumb at home, Peg stopped |
 | a World without a Peg in its Plan | open | no Peg, no error |
 | a file with two Pegs, or a Peg outside the World | open | refused as damaged |
@@ -341,6 +347,8 @@ Residents as a list, the protected figure, the version of file and messages with
 | A has it | A falls and goes to the lamp | A has it still, the time runs |
 | A has it | A's connection breaks | the bun is gone, Crumb has one at once |
 | A has it | the Host saves, crashes, opens; A comes in | A has none, Crumb has one |
+| it lies on the ground · a mouse carries it, each time warm and cold | save, open | it is nowhere; whoever asks Crumb gets one, and there is one |
+| A has it, and only the visit or only the character was saved with it by an older copy | A comes in | A has none |
 | all lie in bed, the World runs faster | 60 s of the Host's clock pass | 240 s left |
 | three players, one is a Ghost | done | each has 2 Rest potions and 60 coins more |
 | B's bag is full | done | 60 coins; the potions are in `Owed`, and come when a place is free. B's PC is told that something is owed, A's that nothing is |
@@ -367,6 +375,7 @@ Residents as a list, the protected figure, the version of file and messages with
 | marked | hang a door elsewhere | nothing |
 | the crooked house, two doors | hang the other one | nothing: only the marked one counts |
 | the door is off | save, open, hang one | done |
+| a room with two doors, the marked one is off | save, open | the mark is where it was; hanging a door at the other place does nothing, at the mark it is done |
 | the door is off, a Block over the frame is gone | hang one | refused; after mending it works |
 | Peg moves to another room | | the mark is there |
 | B joins while it is marked | | B sees the mark |
