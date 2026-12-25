@@ -166,3 +166,9 @@ name = "a wall is answered like a press"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = ' || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick'
 new = ', isQuick'
+
+[[break]]
+name = "a Guest's PC does not know what needs the wall"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'NextNumber, Objects);'
+new = 'NextNumber);'

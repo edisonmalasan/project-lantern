@@ -461,7 +461,7 @@ namespace Lantern.Rules
             World = there;
             Objects = new WorldObjects(there);
             Ground = new ArrivedChunks(there, Objects);
-            guess = new BlockGuess(there, spot => Ground.IsUnknown(spot) || Objects.IsProtected(spot), NextNumber);
+            guess = new BlockGuess(there, spot => Ground.IsUnknown(spot) || Objects.IsProtected(spot), NextNumber, Objects);
         }
 
         // What another version of the game may say behind this is not looked at. A reason that this one does not know
