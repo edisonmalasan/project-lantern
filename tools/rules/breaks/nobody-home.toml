@@ -356,8 +356,8 @@ new = 'holdsThread: false'
 
 [[break]]
 name = "every opening has the same number"
-file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
-old = 'lastStove % byte.MaxValue + 1'
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'last % byte.MaxValue + 1'
 new = '1'
 
 [[break]]
@@ -709,7 +709,7 @@ new = 'own.X'
 [[break]]
 name = "the rider is left behind"
 file = "game/Assets/Lantern/Rules/NobodyGust.cs"
-old = 'own = InTheRoom(own, own.X + left - from);'
+old = 'own = At(own, BeforeABlock(own, InTheRoom(own, own.X + left - from)));'
 new = '{ }'
 
 [[break]]
@@ -729,3 +729,39 @@ name = "the set holds under the shutter"
 file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
 old = 'Math.Max(Whole.X + left, Inside.X)'
 new = 'Whole.X + left'
+
+[[break]]
+name = "a carried body goes into a Block"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'float reached = BeforeABlock(own, ahead);'
+new = 'float reached = ahead;'
+
+[[break]]
+name = "a rider goes into a Block"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'BeforeABlock(own, InTheRoom(own, own.X + left - from))'
+new = 'InTheRoom(own, own.X + left - from)'
+
+[[break]]
+name = "who a Block stops stays carried"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'isCarried = reached == ahead;'
+new = ''
+
+[[break]]
+name = "a Platform stops the Gust carrying"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'if (!world[spot].IsSolid)'
+new = 'if (!world[spot].CarriesFeet)'
+
+[[break]]
+name = "unknown ground is open to the Gust"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'isUnknown?.Invoke(spot) != true'
+new = 'isUnknown == null || true'
+
+[[break]]
+name = "the stove takes the number of the set"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'while (last == taken);'
+new = 'while (false);'

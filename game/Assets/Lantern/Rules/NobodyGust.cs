@@ -62,6 +62,8 @@ namespace Lantern.Rules
     {
         private readonly NobodyHouse house;
         private readonly NobodyGust gust;
+        private readonly World world;
+        private readonly Func<Spot, bool> isUnknown;
         private bool isHit, isCarried;
 
         /// <summary>world: what this PC knows of the ground. isUnknown is ArrivedChunks.IsUnknown on a Guest's PC, and null on
@@ -70,6 +72,8 @@ namespace Lantern.Rules
         {
             this.house = house;
             this.gust = gust;
+            this.world = world;
+            this.isUnknown = isUnknown;
         }
 
         /// <summary>
@@ -88,21 +92,60 @@ namespace Lantern.Rules
             if (!jumps && house.SetCarries(from - house.Whole.X, own))
             {
                 if (left != from)
-                    own = InTheRoom(own, own.X + left - from);
+                    own = At(own, BeforeABlock(own, InTheRoom(own, own.X + left - from)));
             }
             else if (!isHit)
                 foreach (DangerStrip strip in gust.Hurting(to))
                     if (strip.Meets(own))
                         hits = isHit = isCarried = true;
             if (isCarried)
-                own = InTheRoom(own, gust.ToTheRight
+            {
+                float ahead = InTheRoom(own, gust.ToTheRight
                     ? Math.Max(own.X, left + NobodyHouse.SetWide + own.Width / 2f)
                     : Math.Min(own.X, left - own.Width / 2f));
+                float reached = BeforeABlock(own, ahead);
+                // A Block stops them short of the front: they are let go, and the set slides on.
+                isCarried = reached == ahead;
+                own = At(own, reached);
+            }
             return (own, hits);
         }
 
-        private Body InTheRoom(Body body, float x) => new Body(
-            Math.Max(house.Inside.X + body.Width / 2f, Math.Min(house.Inside.Right + 1 - body.Width / 2f, x)), body.Y, body.Width,
-            body.Height);
+        private float InTheRoom(Body body, float x) =>
+            Math.Max(house.Inside.X + body.Width / 2f, Math.Min(house.Inside.Right + 1 - body.Width / 2f, x));
+
+        private static Body At(Body body, float x) => new Body(x, body.Y, body.Width, body.Height);
+
+        // How far towards x this body gets before a solid Block is in its way. The Gust breaks nothing, so what was built
+        // in the room stands.
+        private float BeforeABlock(Body body, float x)
+        {
+            int way = Math.Sign(x - body.X);
+            float half = way * body.Width / 2f, edge = body.X + half;
+            int bottom = (int)Math.Floor(body.Y - body.Height / 2f), top = (int)Math.Floor(body.Y + body.Height / 2f);
+            // Column by column from the body's own edge: the first face that it would cross.
+            for (int face = way > 0 ? (int)Math.Ceiling(edge - Body.Touch) : (int)Math.Floor(edge + Body.Touch);
+                way != 0 && way * (x + half - face) > Body.Touch; face += way)
+                for (int row = bottom; row <= top; row++)
+                {
+                    var spot = new Spot(way > 0 ? face : face - 1, row);
+                    if (IsInTheWay(body, spot))
+                        return face - half;
+                }
+            return x;
+        }
+
+        private bool IsInTheWay(Body body, Spot spot)
+        {
+            BlockShape shape = BlockShape.Full;
+            if (isUnknown?.Invoke(spot) != true)
+            {
+                if (!world[spot].IsSolid)
+                    return false;
+                shape = world[spot].Shape;
+            }
+            // Only its height is in question here.
+            return new Body(spot.X + 0.5f, body.Y, body.Width, body.Height).IsIn(spot, shape);
+        }
     }
 }
