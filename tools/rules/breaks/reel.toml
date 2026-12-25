@@ -538,16 +538,3 @@ old = '''
                     it.Chest.Put(place, default);
 '''
 new = ''
-
-[[break]]
-name = "nobody hears that the table is gone"
-file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = '''
-            TellObjects(Chunk.Of(it.Spot));
-        }
-
-        private BossThere There(int boss)'''
-new = '''
-        }
-
-        private BossThere There(int boss)'''
