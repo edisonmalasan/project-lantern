@@ -632,8 +632,8 @@ namespace Lantern.Tests.Rules
         [TestCase(false, 5f, ExpectedResult = 0, Description = "no set")]
         public int WithTheSetAHealNearALampCostsTwo(bool isDressed, float away)
         {
-            Pc reed = Joined(1, character: isDressed ? Dressed() : With()), friend = Joined(2, 163.5f);
             objects.Put(new WorldObject(ItemKind.Lamp, new Spot((int)(160.5f + away), Ground)));
+            Pc reed = Joined(1, character: isDressed ? Dressed() : With()), friend = Joined(2, 163.5f);
             host.Hurt(1, 50, HurtFrom.NoArmourHelps);
             Play(1.5);
             int health = Life(1).Health, costs = reed.Guest.HealCosts(reed.Body);

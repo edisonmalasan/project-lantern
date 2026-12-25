@@ -355,7 +355,7 @@ namespace Lantern.Tests.Rules
                 + WornBy(bag).Count(stack => stack.Thing == thing);
 
         private static IEnumerable<Stack> WornBy(Bag bag) =>
-            new[] { Tool.Pick, Tool.Axe, Tool.Hammer }.Where(tool => bag.Worn(tool) != null).Select(tool => new Stack(bag.Worn(tool), 1));
+            bag.Gear.Select(worn => new Stack(worn.Value, 1));
 
         /// <summary>
         /// Four players do anything at all, with wrong numbers too, and after each step every item is counted.

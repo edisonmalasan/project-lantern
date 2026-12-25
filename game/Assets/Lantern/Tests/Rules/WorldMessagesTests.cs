@@ -996,9 +996,8 @@ namespace Lantern.Tests.Rules
         {
             for (int place = 0; place < Bag.Places; place++)
                 Count(all, bag[place].Kind, bag[place].Count);
-            foreach (Tool tool in new[] { Tool.Pick, Tool.Axe, Tool.Hammer })
-                if (bag.Worn(tool) != null)
-                    Count(all, bag.Worn(tool).Kind, 1);
+            foreach (Thing worn in bag.Gear.Select(one => one.Value))
+                Count(all, worn.Kind, 1);
         }
 
         private static Refusal AskForSomething(Pc pc, Random random)
