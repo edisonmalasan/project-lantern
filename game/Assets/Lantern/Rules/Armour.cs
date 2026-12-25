@@ -17,7 +17,16 @@ namespace Lantern.Rules
         /// </summary>
         public static int Leaves(int hit, int armour, int fullHealth, bool isBoss)
         {
-            return hit;
+            if (armour < 0)
+                throw new ArgumentOutOfRangeException(nameof(armour), armour, "Nobody wears less than nothing.");
+            if (fullHealth <= 0)
+                throw new ArgumentOutOfRangeException(nameof(fullHealth), fullHealth, "Nobody has no health when they are whole.");
+            if (hit <= 0)
+                return 0;
+            long parts = 100L + armour;
+            long left = (200L * hit + parts) / (2 * parts);
+            long least = ((long)fullHealth * (isBoss ? LeastOfABoss : LeastOfAMob) + 99) / 100;
+            return (int)Math.Min(hit, Math.Max(left, least));
         }
     }
 }
