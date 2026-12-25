@@ -136,7 +136,7 @@ namespace Lantern.Rules
                 if (!guest.Stands || !(guest.Seen is Body body) || !KindShade.Covers(world, it, body))
                     continue;
                 Guid who = guest.Who.Id;
-                if (shadeAgain.TryGetValue(who, out double until) && clock < until)
+                if (shadeAgain.TryGetValue(who, out double until) && until > clock + ShadeEpsilon)
                     continue;
                 visit.Guests.TryGetValue(who, out var time);
                 time.Seconds += elapsed;

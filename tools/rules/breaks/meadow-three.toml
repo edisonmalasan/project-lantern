@@ -639,5 +639,5 @@ new = 'damage, helper.Body, null, helper'
 [[break]]
 name = "the Kettle goes for what cannot be hit"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = 'Body: BodyOf(MobsThere[mob])))'
-new = 'Body: (Body?)RoomOf(MobsThere[mob])))'
+old = 'Body? body = BodyOf(it);'
+new = 'Body? body = it.Room;'
