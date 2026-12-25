@@ -161,6 +161,21 @@ namespace Lantern.Rules
             return true;
         }
 
+        /// <summary>
+        /// They throw this much of their Light, for a Big Spark. A heal under way ends and costs nothing. False, and nothing
+        /// changes, if they have too little or do not stand.
+        /// </summary>
+        public bool Throw(int light)
+        {
+            if (light < 0)
+                throw new ArgumentOutOfRangeException(nameof(light), light, "Nobody throws less than nothing.");
+            if (State != LifeState.Stands || Light < light)
+                return false;
+            healsAt = null;
+            Light -= light;
+            return true;
+        }
+
         /// <summary>Gives Light, or takes it with a number below 0. How much it was.</summary>
         public int AddLight(int many)
         {

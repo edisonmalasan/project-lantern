@@ -163,6 +163,8 @@ namespace Lantern.Rules
         // A way that was found is good for so long. The others come the same way a moment later, and one that can get no
         // nearer looks again only then.
         private const double WayLasts = 0.25;
+        // One that flies straight on looks for a target this often on its way.
+        private const float StraightPiece = 0.1f;
 
         private sealed class Moth
         {
@@ -171,12 +173,16 @@ namespace Lantern.Rules
             public MothTarget Target;
             public Spot? Next;
             public bool IsOver;
+            // How far it has flown straight on.
+            public float Flown;
         }
 
         private readonly Moth[] moths;
         // From this Spot to that one: the next Spot on the way, and until when that is good.
         private readonly Dictionary<(Spot From, Spot To), (Spot Next, double Until)> ways = new Dictionary<(Spot, Spot), (Spot, double)>();
         private readonly int firstId;
+        // Where to, if they seek nobody.
+        private readonly (float X, float Y)? straight;
         private double clock;
 
         public int Owner { get; }
@@ -184,17 +190,34 @@ namespace Lantern.Rules
         public int Number => firstId;
         /// <summary>How many Spots it has looked at to find its way: what it costs the Host.</summary>
         public int Looked { get; private set; }
+        /// <summary>A Big Spark, which gives no Light.</summary>
+        public bool IsBig { get; }
+        /// <summary>What each of them does.</summary>
+        public int Damage { get; }
         /// <summary>Its one Light has been given.</summary>
         internal bool HasGivenLight { get; set; }
 
         public MothRush(HungLamp lamp, int moths, MothTarget target, double now, int firstId = 0)
+            : this(lamp.Player, lamp.X, lamp.Y, moths, target, now, firstId) => Damage = PorchLight.RushDamage;
+
+        /// <summary>The Big Spark of this blow. target: null if there is nobody to fly to; then they fly on where it was aimed.</summary>
+        public MothRush(Blow blow, MothTarget? target, double now, int firstId = 0)
+            : this(blow.Player, blow.X, blow.Y, PorchLight.MostMoths, target ?? default, now, firstId)
         {
-            Owner = lamp.Player;
+            IsBig = true;
+            Damage = Weapon.PorchLight.Of(blow).Damage;
+            if (target == null)
+                straight = ShotPath.Way(blow.DirX, blow.DirY);
+        }
+
+        private MothRush(int owner, float x, float y, int moths, MothTarget target, double now, int firstId)
+        {
+            Owner = owner;
             this.firstId = firstId;
             clock = now;
             this.moths = new Moth[moths];
             for (int i = 0; i < moths; i++)
-                this.moths[i] = new Moth { X = lamp.X, Y = lamp.Y, Target = target, Leaves = now + i * PorchLight.RushApart };
+                this.moths[i] = new Moth { X = x, Y = y, Target = target, Leaves = now + i * PorchLight.RushApart };
         }
 
         public bool IsOver => Array.TrueForAll(moths, moth => moth.IsOver);
@@ -225,6 +248,16 @@ namespace Lantern.Rules
             {
                 if (moth.IsOver)
                     continue;
+                if (straight is { } way)
+                {
+                    double flies = clock - Math.Max(from, moth.Leaves);
+                    if (flies >= 0 && FlyOn(world, moth, way, there, (float)(flies * PorchLight.RushSpeed)) is int met)
+                    {
+                        arrives(MothTarget.Enemy(met), moth.X, moth.Y);
+                        there = enemies();
+                    }
+                    continue;
+                }
                 Body? goal = moth.Target.IsFriend ? friend(moth.Target.Number) : PorchLight.Find(there, moth.Target.Number);
                 if (goal == null)
                 {
@@ -248,6 +281,38 @@ namespace Lantern.Rules
                 }
                 else if (clock >= ends)
                     moth.IsOver = true;
+            }
+        }
+
+        // Straight on, to the first target it meets, a Block, or the end of its way. Whom it met.
+        private int? FlyOn(World world, Moth moth, (float X, float Y) way, IReadOnlyList<(int Enemy, Body Body)> enemies, float far)
+        {
+            while (true)
+            {
+                foreach ((int enemy, Body body) in enemies)
+                    if (body.Touches(moth.X, moth.Y, Radius))
+                    {
+                        moth.IsOver = true;
+                        return enemy;
+                    }
+                float left = Weapon.PorchLight.Big.Power.Reach - moth.Flown, go = Math.Min(StraightPiece, Math.Min(far, left));
+                // A sum of broken numbers may be a hair short.
+                moth.IsOver |= left <= 1e-4f;
+                if (moth.IsOver || go <= 0)
+                    return null;
+                float x = moth.X + way.X * go, y = moth.Y + way.Y * go;
+                // What stands in a doorway before the Block is still met.
+                if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false) is CellHit hit)
+                {
+                    moth.Flown = Weapon.PorchLight.Big.Power.Reach;
+                    moth.X = hit.X;
+                    moth.Y = hit.Y;
+                    continue;
+                }
+                moth.Flown += go;
+                far -= go;
+                moth.X = x;
+                moth.Y = y;
             }
         }
 

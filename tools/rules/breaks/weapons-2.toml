@@ -163,10 +163,8 @@ new = '_ = 0;'
 [[break]]
 name = "a stone bats no stone"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = '''
-if (weapon.Style == HandStyle.Throw)
-                return HitRefusal.UnknownUse;'''
-new = ''
+old = 'weapon.Style == HandStyle.Throw || made.Blow.IsBig'
+new = 'made.Blow.IsBig'
 
 [[break]]
 name = "a refused use bats nothing"
@@ -349,8 +347,8 @@ new = ': 0f) + Through + 1f;'
 [[break]]
 name = "half strength through air"
 file = "game/Assets/Lantern/Rules/LowNote.cs"
-old = 'int damage = InAir;'
-new = 'int damage = 26;'
+old = 'blow.IsBig ? BigInAir : InAir;'
+new = 'blow.IsBig ? BigInAir : 26;'
 
 [[break]]
 name = "3 Blocks through air"
@@ -469,8 +467,8 @@ new = 'middle = new Spot(middle.X, middle.Y);'
 [[break]]
 name = "only a note is told as one"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'if (find(made.Blow.Weapon).Style != HandStyle.Once)'
-new = 'if (false)'
+old = 'find(made.Blow.Weapon).Style != HandStyle.Once || way < 0'
+new = 'way < 0'
 
 [[break]]
 name = "a note hits each once"
@@ -483,14 +481,14 @@ new = ''
 [[break]]
 name = "a note's hit too far"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'if (!(FromLine(made.Blow, line, target) <= Beyond))'
+old = 'if (!(FromLine(ways[way], line, target) <= Beyond))'
 new = 'if (false)'
 
 [[break]]
 name = "one Light for a note"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'int light = made.Struck.Count == 0 ? 1 : 0;'
-new = 'int light = 1;'
+old = 'made.Struck.Count == 0 && !made.Blow.IsBig ? 1 : 0;'
+new = 'made.Blow.IsBig ? 0 : 1;'
 
 [[break]]
 name = "holding strikes one note"
@@ -563,8 +561,8 @@ sticky = glowing = false;
 [[break]]
 name = "a far lamp is not swung"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'if (weapon.Style == HandStyle.Lamp && Lamp == LampAt.Far)'
-new = 'if (weapon.Style == HandStyle.Lamp && Lamp == (LampAt)9)'
+old = 'if (!big && weapon.Style == HandStyle.Lamp && Lamp == LampAt.Far)'
+new = 'if (!big && weapon.Style == HandStyle.Lamp && Lamp == (LampAt)9)'
 
 [[break]]
 name = "the pull-out starts sooner"

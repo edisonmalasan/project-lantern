@@ -15,10 +15,13 @@ namespace Lantern.Rules
         public readonly int Strength;
         /// <summary>Which way the player faced. It matters only where the direction is straight up or down.</summary>
         public readonly bool FacesLeft;
+        /// <summary>Its player threw their Light: this is the weapon's Big Spark.</summary>
+        public readonly bool IsBig;
 
         public Blow(int player, int use, ItemKind held, ItemKind weapon, float x, float y, float dirX, float dirY, double time,
-            int strength = 1, float size = 1f, bool facesLeft = false)
+            int strength = 1, float size = 1f, bool facesLeft = false, bool isBig = false)
         {
+            IsBig = isBig;
             FacesLeft = facesLeft;
             Player = player;
             Use = use;
@@ -33,6 +36,9 @@ namespace Lantern.Rules
             Size = size;
         }
 
-        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft);
+        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig);
+
+        internal Blow Towards(float dirX, float dirY) =>
+            new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig);
     }
 }

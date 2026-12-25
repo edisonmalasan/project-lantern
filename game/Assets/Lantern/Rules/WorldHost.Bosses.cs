@@ -245,6 +245,10 @@ namespace Lantern.Rules
 
         private bool IsSnared(int player) => bosses.Values.Any(there => there.Snare?.Player == player);
 
+        // Snared, and not just inside Great-Uncle Gulp: there they may do what they like.
+        private bool IsHeldFast(int player) =>
+            bosses.Any(one => one.Value.Snare?.Player == player && !Boss.IsLeftByJumping(one.Key));
+
         private void EndSnaresOn(int player, SnareEnd how, int? by = null)
         {
             foreach (int boss in bosses.Where(one => one.Value.Snare?.Player == player).Select(one => one.Key).ToList())

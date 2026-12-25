@@ -346,14 +346,14 @@ new = ''
 [[break]]
 name = "passing is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'guest.Life.HealsAt, guest.PassesAt, guest.Rescue, guest.Life.DrinksAgainAt)'
-new = 'guest.Life.HealsAt, null, guest.Rescue, guest.Life.DrinksAgainAt)'
+old = 'guest.Life.HealsAt, guest.PassesAt, guest.Rescue, guest.Life.DrinksAgainAt, guest.LastCast)'
+new = 'guest.Life.HealsAt, null, guest.Rescue, guest.Life.DrinksAgainAt, guest.LastCast)'
 
 [[break]]
 name = "a rescue is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'guest.PassesAt, guest.Rescue, guest.Life.DrinksAgainAt)'
-new = 'guest.PassesAt, null, guest.Life.DrinksAgainAt)'
+old = 'guest.PassesAt, guest.Rescue, guest.Life.DrinksAgainAt, guest.LastCast)'
+new = 'guest.PassesAt, null, guest.Life.DrinksAgainAt, guest.LastCast)'
 
 [[break]]
 name = "a hit wins no Light"

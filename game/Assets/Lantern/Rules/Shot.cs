@@ -39,6 +39,13 @@ namespace Lantern.Rules
         /// <summary>The cell that stopped it, if one did.</summary>
         public CellHit? Stuck { get; private set; }
         public bool Gone => Stuck.HasValue || Age >= Power.Life;
+        /// <summary>A big flame goes on through what it hits, each target once.</summary>
+        public bool GoesThrough => Blow.IsBig;
+
+        /// <summary>Whether it is on this target now. A big flame is as large as a player.</summary>
+        public bool Strikes(Body target) => Blow.IsBig
+            ? target.Overlaps(X - BigSpark.FlameWide / 2, Y - BigSpark.FlameHigh / 2, X + BigSpark.FlameWide / 2, Y + BigSpark.FlameHigh / 2)
+            : target.Touches(X, Y, WeaponHost.TargetRadius);
 
         /// <summary>Takes it on until it has flown this long; never back.</summary>
         public void FlyTo(World world, double age)
@@ -67,9 +74,10 @@ namespace Lantern.Rules
         private static Power PowerOf(Blow blow)
         {
             Weapon weapon = Weapon.Find(blow.Weapon);
-            if (weapon?.Shoots != true)
+            // The moths of a Big Spark are the Host's to fly.
+            if (weapon?.Shoots != true || blow.IsBig && weapon.Style == HandStyle.Hang)
                 throw new ArgumentException($"{blow.Weapon} shoots nothing.");
-            return weapon.Of(blow.Strength);
+            return weapon.Of(blow);
         }
     }
 
