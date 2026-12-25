@@ -58,7 +58,7 @@ jobs:
       - name: Tests of the game's rules
         env:
           LANTERN_MEASURED: ${{ runner.temp }}/measured.txt
-        run: python3 tools/rules.py
+        run: python3 tools/rules.py --together
       - name: What the tests measured
         if: always()
         run: cat "$RUNNER_TEMP/measured.txt" || echo "Nothing was measured."
@@ -69,7 +69,7 @@ jobs:
         if: always()
         run: |
           status=0
-          for check in recipe_check recipe_check_test screens_check screens_check_test places_check places_check_test rooms_check rooms_check_test balance balance_test names_check_test finds_check finds_check_test break_rules_test world_test; do
+          for check in recipe_check recipe_check_test screens_check screens_check_test places_check places_check_test rooms_check rooms_check_test balance balance_test names_check_test finds_check finds_check_test break_rules_test rules_test world_test; do
             echo "== $check"
             python3 "tools/$check.py" || status=1
           done
@@ -86,4 +86,4 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Tests of the game's rules, on Windows
-        run: python tools/rules.py
+        run: python tools/rules.py --together
