@@ -67,7 +67,7 @@ The Art Director confirmed the cuts, colour and placement beside Reed. The other
 
 ## 4. Crumb
 
-[Sheet, try 2](first-crumb-2.png) · [Baker](../sandbox/people-and-firsts.md) · [Pocket](../sandbox/first-world-maker.md) · **Art Director review pending.**
+[Sheet, try 2](first-crumb-2.png) · [Baker](../sandbox/people-and-firsts.md) · [Pocket](../sandbox/first-world-maker.md) · **Art Director PASS at `edb5b35e`.**
 
 **1 × 2 Blocks in the World. 520 sheet pixels per Block.** The folded body is 0.77 wide and 1.33 high. With the knocking hand it reaches 0.96 wide. Start with the pocket centred at the foot (870,862) on the middle figure.
 
@@ -85,6 +85,10 @@ The 1536 × 1024 sheet has four pieces, a 135.99 px gap and 48 px outside margin
 In the 77 × 154 px pocket I tried the forearm at −30°, −12°, 7° and 44° from the painted angle, clockwise positive. At 7° the figure covers 74 × 103 px with two clear pixels left and one right. Keep the [three knocks and pause](../sandbox/crafting-and-home.md#somebody-is-knocking-how-they-arrive) inside that width. At 42° the bun fits with its bottom centre 100 sheet pixels right and 41 down from the elbow. Only once the side is open can Crumb reach out at 13° with the bun 131 right and 4 up. That pose needs another four screen pixels on the right.
 
 The 7° knock and 42° offer both stayed 9.11 from Snare at the closest, rounded to eight bits in daylight and 65 levels of simulated Meadow lamp light at one position. Check again as the hand moves.
+
+The Art Director confirmed the four cuts and the silhouette without the bun. The elbow stayed joined and the figure fitted at every degree from −30° to 44°. Keep the two bun positions above. At fractional screen positions under strong warm light the offered bun reached 6.82 from Snare and the neck joint 7.85.
+
+**Before scaling**, apply the lamp's linear RGB rule to warm pixels (R > G > B), keeping alpha. Mix 15% towards their own luminance on the body and forearm and 25% on the bun. With this adjustment the nearest was 8.54 in the Art Director's check at 77 px per Block across 16 subpixel offsets and 66 lighting combinations, including the knock arc and both bun positions. Leave the source painting as it is.
 
 ## 5. Workbench
 
