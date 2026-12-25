@@ -64,8 +64,8 @@ namespace Lantern.Rules
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
             Weapon weapon = find(made.Blow.Weapon);
-            // A stone bats no stone.
-            if (weapon.Style == HandStyle.Throw)
+            // A stone bats no stone, and moths that seek a target bat none.
+            if (weapon.Style == HandStyle.Throw || made.Blow.IsBig && weapon.Style == HandStyle.Hang)
                 return HitRefusal.UnknownUse;
             if (one.Batted.Contains((player, use)))
                 return HitRefusal.AlreadyHit;
@@ -86,7 +86,7 @@ namespace Lantern.Rules
 
             // The batter's weapon can get there, and the batter's PC means the same stone's place.
             var there = new Body(state.X, state.Y, 2 * Shot.Radius, 2 * Shot.Radius);
-            Power power = weapon.Of(made.Blow.Strength);
+            Power power = weapon.Of(made.Blow);
             bool shot = weapon.Shoots;
             float distance = shot ? FromFlight(made.Blow, power, there, now) : Gap(there, made.Blow.X, made.Blow.Y);
             // A note reaches as far as its line, a swing as far as its arm.
@@ -152,25 +152,31 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, damage, now), light);
         }
 
-        /// <summary>A player's PC says that a note of theirs struck. The strength is the Host's own, from its Blocks.</summary>
-        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now)
+        /// <summary>
+        /// A player's PC says that a note of theirs struck. The strength is the Host's own, from its Blocks. way: by which of
+        /// the four lines of a Big Spark, LowNote.Ways.
+        /// </summary>
+        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now, int way = 0)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
                 return new HitAnswer(HitRefusal.UnknownUse);
             if (made.Refusal != HitRefusal.None)
                 return new HitAnswer(made.Refusal);
-            if (find(made.Blow.Weapon).Style != HandStyle.Once)
+            Blow[] ways = made.Blow.IsBig ? LowNote.Ways(made.Blow) : new[] { made.Blow };
+            if (find(made.Blow.Weapon).Style != HandStyle.Once || way < 0 || way >= ways.Length)
                 return new HitAnswer(HitRefusal.UnknownUse);
+            // On however many lines it is.
             if (made.Struck.Contains((0, enemy)))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
             // Worked out once for a use, however many hits are told of it: it is a long look at the Blocks.
-            NoteLine line = made.Line ??= LowNote.Strike(world, made.Blow);
-            if (!(FromLine(made.Blow, line, target) <= Beyond))
+            made.Lines ??= new NoteLine[ways.Length];
+            NoteLine line = made.Lines[way] ??= LowNote.Strike(world, ways[way]);
+            if (!(FromLine(ways[way], line, target) <= Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
 
-            int light = made.Struck.Count == 0 ? 1 : 0;
+            int light = made.Struck.Count == 0 && !made.Blow.IsBig ? 1 : 0;
             made.Struck.Add((0, enemy));
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, line.DamageOn(world, target, boss), now), light);
         }

@@ -18,6 +18,8 @@ namespace Lantern.Rules
         public readonly int Strength;
         /// <summary>Which way the player faced. It matters only where the direction is straight up or down.</summary>
         public readonly bool FacesLeft;
+        /// <summary>Its player threw their Light: this is the weapon's Big Spark.</summary>
+        public readonly bool IsBig;
 
         private readonly IReadOnlyList<HitTarget> aims;
 
@@ -28,8 +30,9 @@ namespace Lantern.Rules
         public IReadOnlyList<HitTarget> Aims => aims ?? Array.Empty<HitTarget>();
 
         public Blow(int player, int use, ItemKind held, ItemKind weapon, float x, float y, float dirX, float dirY, double time,
-            int strength = 1, float size = 1f, bool facesLeft = false, IReadOnlyList<HitTarget> aims = null)
+            int strength = 1, float size = 1f, bool facesLeft = false, bool isBig = false, IReadOnlyList<HitTarget> aims = null)
         {
+            IsBig = isBig;
             this.aims = aims;
             FacesLeft = facesLeft;
             Player = player;
@@ -45,6 +48,9 @@ namespace Lantern.Rules
             Size = size;
         }
 
-        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, aims);
+        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, aims);
+
+        internal Blow Towards(float dirX, float dirY) =>
+            new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig, aims);
     }
 }
