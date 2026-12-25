@@ -174,6 +174,28 @@ namespace Lantern.Tests.Rules
                 }
         }
 
+        // Where the way to the next chamber runs right under one, it has a Platform for a floor. Rare, so it is looked for.
+        [Test]
+        public void AWayDownKeepsItsFloorOverAnotherWay()
+        {
+            int over = 0;
+            for (int seed = 1; seed <= 100; seed++)
+            {
+                MadeWorld made = MeadowGroundTests.Make(seed);
+                foreach (Area entrance in made.Plan.Entrances)
+                {
+                    int floor = made.Plan.Chambers.Single(chamber => chamber.Slot == SlotOf(entrance.X) && chamber.Floor >= 156).Floor;
+                    for (int x = entrance.X; x <= entrance.Right; x++)
+                    {
+                        var under = new Spot(x, floor - 1);
+                        Assert.AreNotEqual(BlockKind.None, made.World[under].Kind, $"seed {seed}: {entrance}, nothing at {under}");
+                        over += made.Plan.Ways.Any(way => !way.IsShaft && way.Space.Contains(under)) ? 1 : 0;
+                    }
+                }
+            }
+            Assert.Greater(over, 0);
+        }
+
         [Test]
         public void ByTheRoadOneWalksFromEachOfItsChambersIntoTheCityAndBack()
         {
