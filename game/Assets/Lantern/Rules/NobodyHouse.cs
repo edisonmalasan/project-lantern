@@ -110,7 +110,7 @@ namespace Lantern.Rules
         /// go: the nearest clear floor inside. Null: they stay where they are. The Host waits for each doorway to be clear
         /// before its shutter comes down.
         /// </summary>
-        public Body? OutOfTheDoorway(World world, BossState now, Body own)
+        public Body? OutOfTheDoorway(World world, WorldObjects objects, BossState now, Body own, Func<Spot, bool> isUnknown = null)
         {
             if (now.Phase != BossPhase.Fighting)
                 return null;
@@ -125,7 +125,8 @@ namespace Lantern.Rules
         /// walks: the way they are walking, above 0 to the right, below 0 to the left, 0 if they are not: whoever only
         /// stands beside it stays out, and so does a Ghost. Where they go, or null. Once inside, they are in the fight.
         /// </summary>
-        public Body? LetIn(World world, BossState now, Body own, int walks, bool stands)
+        public Body? LetIn(World world, WorldObjects objects, BossState now, Body own, int walks, bool stands,
+            Func<Spot, bool> isUnknown = null)
         {
             if (now.Phase != BossPhase.Fighting || !stands || !(own.Y - own.Height / 2f < Inside.Y + DoorHigh && own.Y + own.Height / 2f > Inside.Y))
                 return null;

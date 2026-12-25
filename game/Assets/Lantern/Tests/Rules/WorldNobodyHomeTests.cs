@@ -215,14 +215,149 @@ namespace Lantern.Tests.Rules
             // A Guest's PC has only the state.
             var theirs = new NobodyHouse(fighting.Place);
 
-            Assert.IsNull(theirs.OutOfTheDoorway(truth, waiting, InHouse(inTheDoor)));
-            Assert.IsNull(theirs.OutOfTheDoorway(truth, fighting, InHouse(beside)));
-            Assert.AreEqual((InHouse(beside).X, InHouse(beside).Y), Where(theirs.OutOfTheDoorway(truth, fighting, InHouse(inTheDoor, 1))));
+            Assert.IsNull(theirs.OutOfTheDoorway(truth, objects, waiting, InHouse(inTheDoor)));
+            Assert.IsNull(theirs.OutOfTheDoorway(truth, objects, fighting, InHouse(beside)));
+            Assert.AreEqual((InHouse(beside).X, InHouse(beside).Y), Where(theirs.OutOfTheDoorway(truth, objects, fighting, InHouse(inTheDoor, 1))));
             truth[At(side == 0 ? 2 : 17, 0)] = new Block(BlockKind.Brick);
-            Assert.AreEqual((InHouse(further).X, InHouse(further).Y), Where(theirs.OutOfTheDoorway(truth, fighting, InHouse(inTheDoor))));
+            Assert.AreEqual((InHouse(further).X, InHouse(further).Y), Where(theirs.OutOfTheDoorway(truth, objects, fighting, InHouse(inTheDoor))));
         }
 
         private static (float, float) Where(Body? body) => (body.Value.X, body.Value.Y);
+
+        private BossState Fighting => new BossState(NobodyHome.Number, house.Whole, BossPhase.Fighting, 0, 1, 0, 0);
+
+        // Where somebody is moved to from the doorway of that side; walking against its shutter ends in the same place.
+        private Body? Lands(int side, float tall = 0.8f, System.Func<Spot, bool> isUnknown = null)
+        {
+            Body Own(float column) => new Body(house.Whole.X + column, house.Inside.Y + tall / 2f, 0.8f, tall);
+            Body? moved = house.OutOfTheDoorway(truth, objects, Fighting, Own(side == 0 ? 1.5f : 18.5f), isUnknown);
+            Body? let = house.LetIn(truth, objects, Fighting, Own(side == 0 ? -0.4f : 20.4f), side == 0 ? 1 : -1, true, isUnknown);
+            Assert.AreEqual(moved.HasValue ? Where(moved) : ((float, float)?)null, let.HasValue ? Where(let) : ((float, float)?)null);
+            return moved;
+        }
+
+        // Where a body of that height stands in this column, on the floor or so far above it.
+        private (float, float) On(float column, int row = 0, float tall = 0.8f) =>
+            (house.Whole.X + column, house.Inside.Y + row + tall / 2f);
+
+        private void Fill(int rows)
+        {
+            foreach (Spot spot in from x in Enumerable.Range(2, 16) from y in Enumerable.Range(0, rows) select At(x, y))
+                truth[spot] = new Block(BlockKind.Stone);
+        }
+
+        [Test]
+        public void NobodyLandsInAShutDoor([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            objects.Put(new WorldObject(ObjectKind.Door, At(side == 0 ? 2 : 17, 0)));
+            Assert.AreEqual(On(side == 0 ? 3.5f : 16.5f), Where(Lands(side)));
+        }
+
+        [Test]
+        public void NobodyLandsWithTheirHeadInABlock([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            truth[At(side == 0 ? 2 : 17, 1)] = new Block(BlockKind.Brick);
+            Assert.AreEqual(On(side == 0 ? 3.5f : 16.5f, 0, 1.4f), Where(Lands(side, 1.4f)));
+        }
+
+        [Test]
+        public void WithTheFloorBuiltUpTheyLandOnTopOfIt([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            Fill(2);
+            Assert.AreEqual(On(side == 0 ? 2.5f : 17.5f, 2), Where(Lands(side)));
+        }
+
+        [Test]
+        public void InAFullRoomTheyWaitUntilAPlaceIsFree([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            Fill(8);
+            Assert.IsNull(Lands(side));
+            truth[At(9, 5)] = default;
+            Assert.AreEqual(On(9.5f, 5), Where(Lands(side)));
+        }
+
+        [Test]
+        public void NobodyIsPutWithTheirHeadAboveTheRoom()
+        {
+            OpenTheCrookedHouse();
+            Fill(8);
+            truth[At(9, 7)] = default;
+            truth[At(9, 8)] = default;
+            Assert.IsNull(Lands(0, 1.4f));
+            Assert.AreEqual(On(9.5f, 7), Where(Lands(0)));
+        }
+
+        [Test]
+        public void NobodyIsPutOverAHole([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            truth[At(side == 0 ? 2 : 17, -1)] = default;
+            Assert.AreEqual(On(side == 0 ? 3.5f : 16.5f), Where(Lands(side)));
+        }
+
+        [Test]
+        public void AGuestLandsOnlyInGroundThatHasArrived([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            int left = house.Whole.X + 10;
+            // Only the right half has arrived, or only the left.
+            Assert.AreEqual(On(side == 0 ? 10.5f : 17.5f), Where(Lands(side, isUnknown: spot => spot.X < left)));
+            Assert.AreEqual(On(side == 0 ? 2.5f : 9.5f), Where(Lands(side, isUnknown: spot => spot.X >= left)));
+            Assert.IsNull(Lands(side, isUnknown: spot => true));
+            // What lies under them too.
+            Assert.IsNull(Lands(side, isUnknown: spot => spot.Y < house.Inside.Y));
+        }
+
+        [Test]
+        public void WhoeverComesBackInAFightWakesOutsideThoughTheirLampIsInside()
+        {
+            OpenTheCrookedHouse();
+            var inside = new WorldObject(ObjectKind.Lamp, At(10, 0));
+            SavedCharacter who = With();
+            objects.Put(inside);
+            harbour.Lamps.Touch(who.Id, truth, inside);
+            Comes(1, 9);
+            Pc wick = Comes(2, 12, who);
+            Assert.AreEqual(2, Home.Players);
+
+            host.Hurt(2, 1000, HurtFrom.Boss);
+            Play(0.5);
+            Leave(wick);
+            Play(1);
+            wick = Comes(2, -3, new SavedCharacter(who.Id, "Reed", Bag.ToStartWith()));
+            Play(4);
+
+            Assert.AreEqual(LifeState.Stands, Life(2).State);
+            Assert.IsFalse(house.Whole.Contains(FeetSpot(wick.Body)), $"woke at {wick.Body.X}, {wick.Body.Y}");
+            Assert.AreEqual(2, Home.Players);
+            CollectionAssert.Contains(harbour.Lamps.Of(who.Id), inside.Spot, "not forgotten");
+
+            Stand(wick, 12);
+            Play(0.5);
+            Assert.AreEqual((true, 2), (IsFighting, Home.Players));
+        }
+
+        [Test]
+        public void AfterTheFightALampInsideCountsAgain()
+        {
+            OpenTheCrookedHouse(isDim: false);
+            var inside = new WorldObject(ObjectKind.Lamp, At(10, 0));
+            objects.Put(inside);
+            SavedCharacter who = With();
+            harbour.Lamps.Touch(who.Id, truth, inside);
+            Pc reed = Comes(1, -3, who);
+
+            host.Hurt(1, 1000, HurtFrom.Boss);
+            Play(4);
+
+            Assert.IsTrue(house.Whole.Contains(FeetSpot(reed.Body)), $"woke at {reed.Body.X}, {reed.Body.Y}");
+        }
+
+        private static Spot FeetSpot(Body body) => new Spot((int)body.X, (int)(body.Y - body.Height / 2f + 0.1f));
 
         [Test]
         public void FurnitureAndPlatformsGoUpInsideButNoSolidBlock()
@@ -423,15 +558,15 @@ namespace Lantern.Tests.Rules
             BossState heard = wick.Guest.Bosses[NobodyHome.Number];
             var theirs = new NobodyHouse(heard.Place);
 
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(away), walks, true), "not yet there");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), 0, true), "only beside it");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), -walks, true), "walking off");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against, 4), walks, true), "above the door");
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, Quiet, InHouse(against), walks, true), "no fight");
-            Body? to = theirs.LetIn(wick.Guest.World, heard, InHouse(against), walks, true);
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, wick.Guest.Objects, heard, InHouse(away), walks, true), "not yet there");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, wick.Guest.Objects, heard, InHouse(against), 0, true), "only beside it");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, wick.Guest.Objects, heard, InHouse(against), -walks, true), "walking off");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, wick.Guest.Objects, heard, InHouse(against, 4), walks, true), "above the door");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, wick.Guest.Objects, Quiet, InHouse(against), walks, true), "no fight");
+            Body? to = theirs.LetIn(wick.Guest.World, wick.Guest.Objects, heard, InHouse(against), walks, true);
             Assert.AreEqual((InHouse(inside).X, InHouse(inside).Y), Where(to));
 
-            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), walks, false), "a Ghost");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, wick.Guest.Objects, heard, InHouse(against), walks, false), "a Ghost");
 
             Stand(wick, inside);
             Play(0.5);
@@ -573,7 +708,7 @@ namespace Lantern.Tests.Rules
             var state = new BossState(NobodyHome.Number, house.Whole, BossPhase.Fighting, 0, 1, 0, 0);
             truth[At(2, 0)] = new Block(BlockKind.Brick).Switched(true);
 
-            Assert.AreEqual((InHouse(2.5f).X, InHouse(2.5f).Y), Where(house.OutOfTheDoorway(truth, state, InHouse(1.5f))));
+            Assert.AreEqual((InHouse(2.5f).X, InHouse(2.5f).Y), Where(house.OutOfTheDoorway(truth, objects, state, InHouse(1.5f))));
         }
 
         [Test]

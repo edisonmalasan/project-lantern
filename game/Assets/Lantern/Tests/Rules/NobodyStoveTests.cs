@@ -36,6 +36,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheNumbersOfHimAndHisPartsStay()
+        {
+            Assert.AreEqual(3, NobodyHome.Number);
+            Assert.AreEqual((1, 2), ((int)NobodyPart.Door, (int)NobodyPart.Set));
+        }
+
+        [Test]
         public void AThousandChoicesKeepEveryRuleOfTheOrder([Values(1, 2, 3)] int seed)
         {
             var chosen = Choices(seed, 1000, All);
