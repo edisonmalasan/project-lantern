@@ -79,7 +79,7 @@ old = 'ItemKind.Hammer, ItemKind.SnipperHammer,'
 new = 'ItemKind.Hammer); table.Add(ItemKind.SnipperHammer, new Paid(13)); Refuse(NoSale.TooLittle,'
 
 [[break]]
-name = "a hook brings a coin, more than the bar it is made of"
+name = "a hook can be sold, for more than the bar it is made of"
 file = "game/Assets/Lantern/Rules/Prices.cs"
 old = 'ItemKind.Glass, ItemKind.Brick, ItemKind.Hook,'
 new = 'ItemKind.Glass, ItemKind.Brick); table.Add(ItemKind.Hook, new Paid(2)); Refuse(NoSale.TooLittle,'
@@ -143,3 +143,9 @@ name = "a boss's piece is swapped"
 file = "game/Assets/Lantern/Rules/Prices.cs"
 old = ' && pays[kind].Why != NoSale.Boss'
 new = ''
+
+[[break]]
+name = "a Tuning changes what is paid"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'Paid paid = pays[thing.Kind];'
+new = 'Paid paid = thing.Tuning == Tuning.None ? pays[thing.Kind] : new Paid(1);'
