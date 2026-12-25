@@ -255,5 +255,44 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { door }, painting.Apply(who, Here, new[] { door }, PaintSide.Wall, 1).Changed);
             Assert.AreEqual(28, who.PaintPots[1]);
         }
+
+        [Test]
+        public void AThingOfTheRightColourIsNotAPot()
+        {
+            bag.Put(1, new Stack(ItemKind.Brush, 1));
+            bag.Put(2, new Stack(new Thing(ItemKind.Timber, colour: 7), 1));
+            bag.Put(3, Pots(8));
+            var one = new[] { Centre };
+            int before = bag.Version;
+            Assert.AreEqual(Refusal.NotInTheBag, painting.Apply(who, Here, one, PaintSide.Block, 7).Refusal);
+            Assert.AreEqual(Refusal.NotInTheBag, painting.Apply(who, Here, one, PaintSide.Block, 13).Refusal);
+            Assert.AreEqual(Stone, world[Centre]);
+            Assert.AreEqual(before, bag.Version);
+            bag.Put(Bag.Places - 1, Pots(7));
+            Assert.AreEqual(Refusal.None, painting.Apply(who, Here, one, PaintSide.Block, 7).Refusal);
+            Assert.IsTrue(bag[Bag.Places - 1].IsNothing);
+            Assert.AreEqual(29, who.PaintPots[7]);
+        }
+
+        [Test]
+        public void NeitherBadNumbersNorMissingSurfacesUsePaint()
+        {
+            bag.Put(1, new Stack(ItemKind.Brush, 1));
+            bag.Put(2, Pots(1));
+            var one = new[] { Centre };
+            int before = bag.Version;
+            var unknown = (PaintSide)2;
+            Assert.Throws<ArgumentOutOfRangeException>(() => Painting.Takes(Stone, unknown));
+            Assert.Throws<ArgumentOutOfRangeException>(() => painting.Apply(who, Here, one, unknown, 1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => painting.Apply(who, Here, one, PaintSide.Block, 28));
+            foreach (Block block in new[] { default(Block), Stone.Turned(Sickness.Hush), new Block(BlockKind.Frame) })
+            {
+                world[Centre] = block;
+                Assert.IsEmpty(painting.Apply(who, Here, one, PaintSide.Block, 1).Changed);
+                Assert.IsEmpty(painting.Apply(who, Here, one, PaintSide.Wall, 1).Changed);
+                Assert.AreEqual(block, world[Centre]);
+            }
+            Assert.AreEqual(before, bag.Version);
+        }
     }
 }
