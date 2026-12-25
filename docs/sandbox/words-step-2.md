@@ -517,6 +517,19 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `quest.reward` | From {resident}: {item}, {number} | One line for each thing |
 | `quest.reward_coins` | From {resident}: {number} coins | |
 
+### Peg moves in
+
+New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
+
+| Key | Text | When |
+|---|---|---|
+| `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend has the warm bun |
+| `quest.bun.all` | {name} brought Peg the bun. | For all others |
+| `quest.door.all` | {name} hung Peg's door. | For all others |
+| `refuse.bun_chest` | In there it would only be forgotten. | You put the bun into a chest, warm or cold |
+| `for.peg_sells` | Peg sells it: {number} coins | "What is this for?": where it comes from, after `for.crumb_sells` |
+| `for.quest_bun` | Crumb gives it to you, for Peg. | The same, for the bun, warm or cold |
+
 ### The Night of Lost Things, on the plain bar
 
 | Key | Text | When |
@@ -692,7 +705,6 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | The stall's goods beyond The Other Boot, and that weapon's words | 2R, 2S |
 | The Lost Postman, his letters and *Returned Post* | 2T |
 | Nobody Home: the line when the house comes alive, when it sits down, and House furniture | 2L |
-| Each piece of Timber furniture and Peg's doors, if they become items of their own | 2J |
 | Hammer shapes | 2D |
 | What a Mob's card in the notebook shows beside its line | Step 4 |
 | Making a character: eyes, brow, metal, coat | Step 4 |
