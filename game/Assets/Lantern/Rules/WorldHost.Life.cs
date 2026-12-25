@@ -152,7 +152,7 @@ namespace Lantern.Rules
         {
             MobState it = MobsThere[mob];
             if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
-                dangers[HurtBy.Mob(mob, it)] = (Mob.Of(it.Kind), null, clock);
+                dangers[HurtBy.Mob(mob, it)] = (it.Line, null, clock);
         }
 
         private void KeepDangers()

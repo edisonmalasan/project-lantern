@@ -99,6 +99,22 @@ namespace Lantern.Rules
             return new MobWay(next != from, next);
         }
 
+        /// <summary>
+        /// What a walking Mob does next while it waits for its turn to attack (Mob.KeepsFrom): away from whoever is too
+        /// near, after its own player if they are too far off, and between that it stands. One that keeps no distance just
+        /// goes its Way. player is the one it is after, players are all it runs from.
+        /// </summary>
+        public static MobWay Keep(World world, Mob mob, Spot from, Body player, IReadOnlyList<Body> players)
+        {
+            Body here = mob.BodyAt(from);
+            foreach (Body one in players)
+                if (Square(one, here) < mob.KeepsFrom * mob.KeepsFrom)
+                    return Away(world, mob, from, players);
+            if (Square(player, here) > mob.KeepsTo * mob.KeepsTo)
+                return Way(world, mob, from, player);
+            return new MobWay(true, world.Contains(from) ? WhereItLands(world, mob, from) : from);
+        }
+
         private static float Square(Body a, Body b) => (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y);
 
         // Where nothing carries it, it falls first, and that is where it goes next.

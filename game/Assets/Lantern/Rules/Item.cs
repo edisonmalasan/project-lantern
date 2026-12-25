@@ -110,7 +110,10 @@ namespace Lantern.Rules
         FrostMint = 98,
         Saltwort = 99,
         DandelionDown = 100,
-        RoundEyes = 101
+        RoundEyes = 101,
+        // 102 to 109 are given out as well.
+        Fur = 110,
+        OneMoreCoat = 111
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -245,7 +248,11 @@ namespace Lantern.Rules
             new Item(ItemKind.FrostMint, "Frost mint", ItemGroup.Material, 3, Many),
             new Item(ItemKind.Saltwort, "Saltwort", ItemGroup.Material, 3, Many),
             new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
-            new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some)
+            new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some),
+            // Not here yet: 102 to 109.
+            null, null, null, null, null, null, null, null,
+            new Item(ItemKind.Fur, "Fur", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.OneMoreCoat, "One More Coat", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -262,7 +269,7 @@ namespace Lantern.Rules
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
                 or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
-            ItemKind.TurnipGrin => Rarity.Chiming,
+            ItemKind.TurnipGrin or ItemKind.OneMoreCoat => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

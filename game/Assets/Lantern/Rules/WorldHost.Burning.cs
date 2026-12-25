@@ -84,7 +84,7 @@ namespace Lantern.Rules
         private void Burns(int mob, int? owner, int damage)
         {
             MobState it = MobsThere[mob];
-            MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));
+            MobsThere.Change(mob, it.Taking(damage, clock));
             if (owner is int player)
                 TakingPart.Hit(mob, player);
             MobBurnt?.Invoke(mob, owner, damage);

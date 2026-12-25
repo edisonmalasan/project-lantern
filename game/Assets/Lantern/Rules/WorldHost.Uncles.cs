@@ -42,7 +42,7 @@ namespace Lantern.Rules
                 return Array.Empty<LittleUncle>();
             var players = guests.Where(one => one.Value.Stands && one.Value.Seen.HasValue).Select(one => (one.Value.Seen.Value,
                 ownHits.TryGetValue((mob, one.Key), out double at) ? at : double.NegativeInfinity)).ToList();
-            return Weapons.Uncles.All.Where(uncle => uncle.Draws(world, RoomOf(it), players, clock)).ToList();
+            return Weapons.Uncles.All.Where(uncle => uncle.Draws(world, it.Room, players, clock)).ToList();
         }
 
         /// <summary>

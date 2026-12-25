@@ -176,14 +176,14 @@ new = 'boss.PartHealth > 0 ?'
 
 [[break]]
 name = "health goes below none"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'Math.Max(0, it.Health - damage)'
-new = 'it.Health - damage'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Math.Max(0, Health - damage)'
+new = 'Health - damage'
 
 [[break]]
 name = "a hit takes no health"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));'
+old = 'MobsThere.Change(mob, it.Taking(damage, clock));'
 new = ''
 
 [[break]]
