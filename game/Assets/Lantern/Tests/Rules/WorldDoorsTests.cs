@@ -157,6 +157,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ClosingACardIgnoresALateReportAndStopsCheckingTheRoom()
+        {
+            ARoomRoundThem();
+            Pc reed = Joined(1);
+            Opens(reed);
+            byte[] late = reed.ToGuest.Sent.Single(message => message[0] == 131);
+            reed.Guest.StopWatching(reed.Body);
+            reed.Guest.Hear(late);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
+            Assert.IsNull(reed.Guest.DoorSays);
+            Play(1);
+            int looks = harbour.Rooms.Looks;
+            Becomes(FarWall, default);
+            Play(1);
+            Assert.AreEqual(looks, harbour.Rooms.Looks);
+        }
+
+        [Test]
         public void ANewCardShutsTheOneBefore()
         {
             ARoomRoundThem();
