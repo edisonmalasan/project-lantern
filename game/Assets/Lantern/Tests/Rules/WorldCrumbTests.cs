@@ -108,6 +108,100 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBakerTakesEitherBankOfAWideShaft([Values(-1, 1)] int side)
+        {
+            BakersShaft(4 * side);
+            for (int y = 0; y < 9; y++)
+                truth[ByBaker(-side, y)] = default;
+            host.Tick(0.5);
+            host.Tick(3.5);
+            Assert.AreEqual(ByBaker(3 * side, 9), host.Crumb.Value.Feet);
+        }
+
+        [Test]
+        public void TheBakerTriesBeyondTheLampBeforeNearerGround()
+        {
+            BakersShaft();
+            truth[ByBaker(-3, 9)] = new Block(BlockKind.Stone);
+            host.Tick(0.5);
+            host.Tick(5);
+            Assert.AreEqual(ByBaker(-5, 9), host.Crumb.Value.Feet);
+        }
+
+        [Test]
+        public void TakingTheLampSendsTheBakerToTheStartOrTheLowerBank([Values] bool floor)
+        {
+            BakersShaft(4);
+            host.Tick(0.5);
+            host.Tick(3.5);
+            Assert.AreEqual(ByBaker(3, 9), host.Crumb.Value.Feet);
+            if (floor)
+            {
+                truth[ByBaker(0, 8)] = new Block(BlockKind.Stone, BlockShape.Platform);
+                host.Changed(ByBaker(0, 8));
+            }
+            Chunk chunk = Chunk.Of(ByBaker(4, 9));
+            objects.Unpack(chunk, new WorldObjects(truth).Pack(chunk));
+            host.Tick(4);
+            host.Tick(6);
+            Assert.AreEqual(ByBaker(floor ? 0 : -1, 9), host.Crumb.Value.Feet);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+        }
+
+        [Test]
+        public void TheBakerNeverArrivesOnALedgeTwoBelowTheLamp()
+        {
+            BakersShaft();
+            for (int x = -9; x <= 9; x++)
+                for (int y = 7; y <= 8; y++)
+                    truth[ByBaker(x, y)] = default;
+            host.Tick(0.5);
+            host.Tick(10);
+            Assert.AreEqual(ResidentAct.ToLamp, host.Crumb.Value.Act);
+            Assert.AreEqual(Baker, host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+        }
+
+        [Test]
+        public void TheBakerGoesBackToTheGripWhenBothExitsClose()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            host.Tick(2.75);
+            foreach (int side in new[] { -1, 1 })
+            {
+                truth[ByBaker(side, 10)] = new Block(BlockKind.Stone);
+                host.Changed(ByBaker(side, 10));
+            }
+            host.Tick(2.8);
+            Assert.AreEqual(ByBaker(0, 8), host.Crumb.Value.Next);
+            host.Tick(4);
+            Assert.AreEqual(ByBaker(0, 8), host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+        }
+
+        [Test]
+        public void TheBakerDropsToTheFirstLandingWhenTheGripGoes()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            host.Tick(1.5);
+            Assert.AreEqual(ByBaker(0, 4), host.Crumb.Value.Feet);
+            for (int y = 1; y <= 4; y++)
+                foreach (int side in new[] { -1, 1 })
+                {
+                    truth[ByBaker(side, y)] = default;
+                    host.Changed(ByBaker(side, y));
+                }
+            truth[ByBaker(0, 1)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            host.Changed(ByBaker(0, 1));
+            host.Tick(1.6);
+            host.Tick(2.1);
+            Assert.AreEqual(ByBaker(0, 2), host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+        }
+
+        [Test]
         public void AGuestHearsOfCrumbBeforeTheGroundArrives()
         {
             StoppedBaker();
