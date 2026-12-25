@@ -192,8 +192,12 @@ Try 1, 1536 × 1024. Two pieces. On the original sheet, place the hub at (1076, 
 
 ### 8. [Oak, wood](meadow-oak-wood.png)
 
-Try 2, 1536 × 1024. A rooted stump, two inserts, a fork, two boughs and the bare hook limb. Try 1 came within 6.09 of Snare. The cooler bark keeps the twists and clears the limit. At y = 87 the three necks are 124 to 126 pixels wide. At y = 323 the bottoms of the inserts and fork are 140 to 149 wide. Overlap the joins and remove the horizontal ink there when cutting. The hollow at x = 600 on the long limb has clear air below y = 900 for the hook. Coordinates are on the original sheet. The narrowest gap is 49 pixels. The nearest danger is Snare at 13.76. No pixel is within 8.
+Try 2, 1536 × 1024. A rooted stump, two inserts, a fork, two boughs and the bare hook limb. Try 1 came within 6.09 of Snare. The cooler bark keeps the twists and clears the limit. At y = 87 the three necks are 124 to 126 pixels wide. At y = 323 the bottoms of the inserts and fork are 140 to 149 wide. Overlap the joins and remove the horizontal ink there when cutting. The hollow at x = 600 on the long limb has clear air from y = 902 down for the hook. Coordinates are on the original sheet. The narrowest gap is 49 pixels. The nearest danger is Snare at 13.76. No pixel is within 8.
+
+**Art Director PASS.** In the still, the selected hook sits 6 Blocks above the ground. At 76.8 pixels per Block its centre lies 46 screen pixels below that point on the branch. One scale for all four trunk pieces leaves steps. Align y = 315 of each upper piece with y = 87 of the one below. Fade the upper piece out from y = 298 to 323. At vertical scale 0.75 the horizontal scales from roots through plain insert, knotted insert and fork were 0.75, 0.635, 0.52 and 0.48. Smooth the small kink at the middle join when cutting. Other heights and swinging still need a check.
 
 ### 9. [Oak, leaves](meadow-oak-leaves.png)
 
 Try 1, 1536 × 1024. Six separate clumps. Put the two in the bottom row under the larger lit crowns. The forked clump in the middle row leaves a dip for a second tier. Keep the long hook branch bare and let the other boughs end under the leaves. Use `alone` to drop a single stray pixel. The narrowest gap is 52 pixels. The nearest danger is Snare at 16.27. No pixel is within 8.
+
+**Art Director PASS.** The two lower shadows work under the lit crowns. Keep the ends of the boughs covered as the leaves sway. The spare pixel is at (1332, 581). Movement still needs a check.
