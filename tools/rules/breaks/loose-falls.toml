@@ -1,0 +1,343 @@
+# Loose ground in its turns on the Host (#75, slice 2).
+
+[[break]]
+name = "a pipe mouth is full"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = "|| objects[spot]?.Kind == ObjectKind.PipeMouth"
+new = "|| false"
+
+[[break]]
+name = "no World, and it does not say so"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = "throw new ArgumentNullException(nameof(world));"
+new = "return new FallingPiece[0];"
+
+[[break]]
+name = "it falls at once"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "Warning = 0.5"
+new = "Warning = 0.1"
+
+[[break]]
+name = "it waits too long"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "Warning = 0.5"
+new = "Warning = 0.7"
+
+[[break]]
+name = "thirty-three in the air"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "MostInAir = 32"
+new = "MostInAir = 33"
+
+[[break]]
+name = "it falls too fast in the end"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "Speed = 16, Gathers = 32"
+new = "Speed = 24, Gathers = 32"
+
+[[break]]
+name = "it gathers too slowly"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "Speed = 16, Gathers = 32"
+new = "Speed = 16, Gathers = 16"
+
+[[break]]
+name = "it does not gather"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "seconds < gathered ? Gathers / 2 * seconds * seconds : "
+new = "false ? 0 : "
+
+[[break]]
+name = "the gathering costs no time"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "(seconds - gathered / 2)"
+new = "seconds"
+
+[[break]]
+name = "an object that goes says nothing"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "foreach (Spot spot in it.Spots)\n                    Emptied(spot, clock);"
+new = "{ }"
+
+[[break]]
+name = "an object that goes says it for its lowest Spot only"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "foreach (Spot spot in it.Spots)\n                    Emptied(spot, clock);"
+new = "Emptied(it.Spot, clock);"
+
+[[break]]
+name = "what falls is in the way of every column"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "piece.From.X == spot.X && spot.Y >= piece.Row - 1"
+new = "spot.Y >= piece.Row - 1"
+
+[[break]]
+name = "the Spot it is falling into is free"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "spot.Y >= piece.Row - 1"
+new = "spot.Y >= piece.Row"
+
+[[break]]
+name = "its room is one too low"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "spot.Y >= piece.Row - 1"
+new = "spot.Y >= piece.Row - 2"
+
+[[break]]
+name = "the highest Spot of its room is free"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "spot.Y < piece.Over"
+new = "spot.Y < piece.Over - 1"
+
+[[break]]
+name = "its room is one too high"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "spot.Y < piece.Over"
+new = "spot.Y <= piece.Over"
+
+[[break]]
+name = "a Spot said twice waits twice"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "!waiting.Exists(one => one.Spot == spot) && "
+new = ""
+
+[[break]]
+name = "it waits where nothing falls"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = " && Over(spot) != null"
+new = ""
+
+[[break]]
+name = "before a save it only does what is due"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "(atOnce || waiting[0].At <= clock)"
+new = "waiting[0].At <= clock"
+
+[[break]]
+name = "before a save only one turn"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "while (!IsStill)\n                Turn"
+new = "if (!IsStill)\n                Turn"
+
+[[break]]
+name = "a Spot is told twice"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "(changed.Distinct().ToList(), letGo)"
+new = "(changed, letGo)"
+
+[[break]]
+name = "what has landed is still in the air"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "                    inAir.Remove(piece);\n"
+new = ""
+
+[[break]]
+name = "they all fall at once"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "inAir.Count < MostInAir && (atOnce"
+new = "(atOnce"
+
+[[break]]
+name = "whoever waited longest goes last"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "Spot spot = waiting[0].Spot;\n                waiting.RemoveAt(0);"
+new = "Spot spot = waiting[waiting.Count - 1].Spot;\n                waiting.RemoveAt(waiting.Count - 1);"
+
+[[break]]
+name = "kept ground falls"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "isKept(spot) || isLent(spot) || objects"
+new = "isLent(spot) || objects"
+
+[[break]]
+name = "lent ground falls"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "isKept(spot) || isLent(spot) || objects"
+new = "isKept(spot) || objects"
+
+[[break]]
+name = "what carries a thing of the World maker's falls"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "|| objects.IsProtected(spot)).First"
+new = ").First"
+
+[[break]]
+name = "the Blocks stay in the World while they fall"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "world[spot] = world[spot].Dug();"
+new = "{ }"
+
+[[break]]
+name = "nobody hears that they left"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "            changed.AddRange(spots);\n"
+new = ""
+
+[[break]]
+name = "what hung on it stays in the air"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "letGo.UnionWith(objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)));"
+new = "{ }"
+
+[[break]]
+name = "nobody hears of what hung on it"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "letGo.UnionWith(objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)));"
+new = "objects.LetGo(spot, loose);"
+
+[[break]]
+name = "the rest of a long column stays"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "            Emptied(spots[spots.Length - 1], clock);\n"
+new = ""
+
+[[break]]
+name = "it falls through one that falls"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "!inAir.Exists(other => other.From.X == piece.From.X && other.Over == piece.Row)"
+new = "true"
+
+[[break]]
+name = "one in another column holds it"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "other.From.X == piece.From.X && other.Over"
+new = "other.Over"
+
+[[break]]
+name = "it goes on down in one step"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "if (piece.From.Y - piece.Row >= rows)"
+new = "if (false)"
+
+[[break]]
+name = "it is one row ahead"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "piece.From.Y - piece.Row >= rows"
+new = "piece.From.Y - piece.Row > rows"
+
+[[break]]
+name = "it takes the place of what came into its room"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "landed < piece.Blocks.Count && LooseGround.IsEmpty(world, spot, objects);"
+new = "landed < piece.Blocks.Count;"
+
+[[break]]
+name = "on lent ground it is natural"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "isLent(spot) ? world[spot].Placed(block.Kind, block.Shape) : "
+new = ""
+
+[[break]]
+name = "the wall goes where it lands"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "block.Walled(world[spot].Wall)"
+new = "block"
+
+[[break]]
+name = "nobody hears that it landed"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "            changed.AddRange(filled);\n"
+new = ""
+
+[[break]]
+name = "a thing lies in the ground"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "loose.MoveTo(id, spot);"
+new = "{ }"
+
+[[break]]
+name = "every thing comes up"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "loose.Ids.Where(id => filled.Contains(loose.At(id))).ToList()"
+new = "loose.Ids.ToList()"
+
+[[break]]
+name = "what has no room is lost"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "loose.Add(Item.Dug(block), spot);"
+new = "{ }"
+
+[[break]]
+name = "what has no room lies in the ground"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "while (world.Contains(spot) && world[spot].IsSolid)"
+new = "while (false)"
+
+[[break]]
+name = "the Host does not step it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            Tell(falls.Step(clock));\n"
+new = ""
+
+[[break]]
+name = "a changed Spot is not looked at"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            falls.Emptied(spot, clock);\n"
+new = ""
+
+[[break]]
+name = "a Block goes into what falls"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "Refusal.TooFast : IsTaken(spot) ? Refusal.Protected : MayUse"
+new = "Refusal.TooFast : IsKept(spot) ? Refusal.Protected : MayUse"
+
+[[break]]
+name = "an object goes into what falls"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ".Any(IsTaken))"
+new = ".Any(IsKept))"
+
+[[break]]
+name = "a boss's ground does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "loose, IsKept, IsLent);"
+new = "loose, spot => false, IsLent);"
+
+[[break]]
+name = "lent ground does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "loose, IsKept, IsLent);"
+new = "loose, IsKept, spot => false);"
+
+[[break]]
+name = "nobody hears which Blocks fell"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseGround.cs"
+old = "TellChanged(spot, null);"
+new = "{ }"
+
+[[break]]
+name = "nobody hears of objects that let go"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseGround.cs"
+old = "TellObjects(chunk);"
+new = "{ }"
+
+[[break]]
+name = "before a save nothing lands"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseGround.cs"
+old = "Tell(falls.LandNow(clock))"
+new = "Tell(falls.Step(clock))"
+
+[[break]]
+name = "a Street Lamp that goes says nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "falls.Emptied(lamp.Top, clock);"
+new = "{ }"
+
+[[break]]
+name = "a Street Lamp says it for its foot"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "falls.Emptied(lamp.Top, clock);"
+new = "falls.Emptied(lamp.Foot, clock);"
+
+[[break]]
+name = "a Grumpy Box that goes says nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "falls.Emptied(box.Cell, clock);"
+new = "{ }"
+
+[[break]]
+name = "an object that goes tells nobody"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "            Removed?.Invoke(it);\n"
+new = ""

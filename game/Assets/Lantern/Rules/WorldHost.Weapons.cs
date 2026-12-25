@@ -355,12 +355,18 @@ namespace Lantern.Rules
                 lampsTold = lamps;
                 // First, so that no PC has a thread on a lamp that it does not know.
                 foreach (PlantedLamp lamp in gone)
+                {
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
                 TellEverybody(AboutLamps());
             }
             (int, Spot)[] boxes = Weapons.Boxes.All.Select(box => (box.Owner, box.Cell)).ToArray();
             if (!boxes.SequenceEqual(boxesTold))
             {
+                foreach ((int, Spot Cell) box in boxesTold.Except(boxes))
+                    falls.Emptied(box.Cell, clock);
                 boxesTold = boxes;
                 TellEverybody(AboutBoxes());
             }
