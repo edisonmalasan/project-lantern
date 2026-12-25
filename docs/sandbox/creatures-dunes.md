@@ -102,9 +102,9 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 *(Was: Unwrapped One.)*
 
 - **Made of** one single endless bandage, wound into a figure **round nothing at all,** with a full dark outline, or cream on sand is lost. Through the gaps you see the wall behind it. In the head sits a small, very serious lizard and holds two ends like reins. **Outline:** a stooping figure with a flying tail of cloth, and holes in it.
-- **Shows its fight:** *hurts:* an arm that unwinds and shoots out, 4 far. *Weak:* the lizard, when the head opens. *Use:* **the loose end that drags behind it.** Take it with the thread and pull, and it spins like a top and gets thinner.
+- **Shows its fight:** *hurts:* an arm that unwinds and shoots out, 4 far. *Weak:* the cloth unwinds when you [tap its tip](first-lands-mobs.md#loose-end). The lizard has no separate weak spot. *Use:* **the loose end that drags behind it.** Take it with the thread and pull, and it spins like a top and gets thinner.
 - **By itself** it comes undone somewhere all the time and the lizard tucks it in.
-- **Changes:** *hurt,* first an arm is missing, then the belly. *Unwound,* the lizard runs off with the end in its mouth, **and winds up something else:** a pillar, a jar, another Mob, for a moment you. *Beaten,* it sits in a heap of cloth, and shrugs.
+- **Changes:** *hurt,* first an arm is missing, then the belly. *Unwound,* the lizard runs off with the end in its mouth, **and winds up something else:** a pot in step 2, a pillar later. The original stays where it was. *Beaten,* it sits in a heap of cloth, and shrugs.
 - **Joke:** wound in at the back is somebody's shopping list.
 
 ### Wall Picture

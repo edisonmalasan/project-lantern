@@ -12,35 +12,39 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [The te
 
 6. **Before a line goes out, its brief is read:** [briefs.md](briefs.md) has lines 2 to 8, each ready to be sent.
 
-## Working now (2026-12-25, 17:25)
+## Working now (2026-12-25, 17:55)
 
 | Role | On | Then |
 |---|---|---|
-| Producer | Merging, approvals, pending design and art decisions | |
-| Gameplay Programmer | [#87](https://github.com/edisonmalasan/project-lantern/issues/87), the creatures of the Singing Dunes (`feat/sand-gulp`, Sand Gulp; `check/gulp-older` queued, 51762222281). #74's rules are merged (`Messages.Version` 28) | The rest of #87, or **2C, back walls and the hammer** (below) |
-| Designer | [The 11 paintings of the Long Meadow](briefs.md#5-designer-the-paintings-of-the-long-meadow) (`art/meadow-paintings`; 3 of 11 PASSED: clouds `9cf3b70b`, far hills `07f4f344`, middle hills `1c0981a9`) | Mill, oak, flowers, stone |
-| Writer Designer | [The words of step 2](briefs.md#6-writer-designer-the-words-of-step-2) (`docs/words-step-2`, `fe41deb5`: items and brow plate done) | Parts 3–5, and review `docs/screens-step-2` (sentences in quotes) |
+| Producer | Merging, approvals, stacking Summer Beetle on Nine Breaths (`merge/breaths`, QA PASS, waiting on rules run `51765208990`). Side lands (`#73` closed, `#81`) and all 14 Long Meadow paintings are merged | Start the post-18:00 order as slots and memory allow |
+| Gameplay Programmer | [#87](https://github.com/edisonmalasan/project-lantern/issues/87), Singing Dunes (Loose End, then joining Sand Gulp with the merged lands) | Rest of `#87`, or [#89](https://github.com/edisonmalasan/project-lantern/issues/89) (2C) |
+| Art Director | Reviewing the Designer's 64 audition items (`art/audition-inventory`, `ab0d492b`) and choosing what to paint next | Artist's motion proof (`art/masks-parts`) |
+| Marketing | Checking the new step 2 names (`docs/words-step-2`, `0e65132a`, section 6) | Sleeps until next batch of names |
 
-*Sleeping while GitHub counts:* **Lead Programmer** (#85: Still Coming merged as `Messages.Version` 30; Nine Breaths counting on `51760242916`; Summer Beetle green & QA PASS, waits to be counted; questions S3 and S4 of the sound plan open) and **Item Programmer** (#84 Button Mice merged as `Messages.Version` 29 and closed; #86 the Reel queued on `51760239082`; then *Bell Pull* and *Under Glass*, the missing two thirds of #80). *Paused on API limit (17:13):* **Game Designer**.
+**After 18:00 (when the other Claude account resets), start in this order** (each brief checked after the lands merge):
+1. **Lead Programmer** (`#85`: Summer Beetle + `ClearIce` thawing now that the lands are merged, Frost Gulp, Umbrella Bat; S3 & S4 of sound plan)
+2. **Item Programmer** (`#86` the Reel merge → `#80` *Bell Pull*, *Under Glass* and Old Hush's new cards → brow-plate rename from `docs/words-step-2` → [#89](https://github.com/edisonmalasan/project-lantern/issues/89) 2C)
+3. **Artist and Animator** ([masks' parts first, then `docs/screens-step-2` review and putting the 14 merged Long Meadow paintings together](briefs.md#artist-and-animator--after-sheet-2))
+4. **Game Designer** ([2j seven weapons + remaining 2h "exactly" + stage 2 balance + `docs/words-step-2` review + 10 small questions on #89/#90 + S5](briefs.md#7-game-designer-the-ticket-of-2j-remaining-exactly-of-2h-and-the-balance-of-stage-2))
+5. **Sound Composer** ([part 2, the first sounds, following the five mends and four cuts](briefs.md#3-sound-composer-the-first-sounds-of-steps-1-and-2))
+6. **Level Designer** ([look at merged `ticket-lands-places.md`, crooked house before/after, Crumb's way home, Night of Lost Things](briefs.md#8-level-designer-a-look-at-what-was-built-and-the-crooked-house-before-and-after))
 
-**Memory check (17:22):** 659 MB free of 7598 MB (below the 1 GB floor), so nobody new starts until memory rises above 1 GB.
-
-**For the programmers, open and blocked by nothing:** of the home nobody has begun back walls and the hammer (2C) or a room that counts (2F), and all of Crumb, the shop, Peg and paint wait for those two. "Somebody moves in with you" is half of what step 2 promises. Neither has a ticket on GitHub yet.
+**For the programmers, open and blocked by nothing:** the two home tickets are QA-reviewed and open on GitHub — **[#89](https://github.com/edisonmalasan/project-lantern/issues/89)** (2C, back walls and the hammer, [spec](../sandbox/ticket-back-walls.md), can start now) and **[#90](https://github.com/edisonmalasan/project-lantern/issues/90)** (2F, a room that counts, [spec](../sandbox/ticket-rooms.md), after `#89`). Crumb, the shop, Peg and paint all wait for those two.
 
 ## The queue, first line first
 
 | # | Role | Work | Blocked by | Reviewed by |
 |---|---|---|---|---|
 | 1 | Assistant Producer | Keeps this sheet and the briefs, reads finished counts | – | Producer |
-| 2 | Artist and Animator | **Sheet 2 PASSED and merged** (`366c91f2`). **Can start:** [after sheet 2](briefs.md#artist-and-animator--after-sheet-2) (`art/masks-parts`, motion proof first), and **review** UI/UX's `docs/screens-step-2` (`b10d0f56`: masks, room for pictures) | – | Art Director (pictures), Lead Programmer (parts) |
-| 3 | Sound Composer | **Sound plan PASSED and merged** (`3bdb920f`), with five mends and four cuts (`docs/sound-direction.md`). **Can start:** part 2 of [the brief, the first sounds](briefs.md#3-sound-composer-the-sound-plan-of-steps-1-and-2-and-the-first-sounds) — digging, placing and picking up can begin now; each mend comes before the sounds it names | – | Game Director, on paper. **Only the user can hear them** |
-| 4 | UI/UX Designer | **Brief 4 is done** (`docs/screens-step-2`, `b10d0f56`, 0 faults in `screens_check.py`). Waits for review by Artist and Writer, and the Producer's five short design decisions and merge | Artist, Writer, Producer | Artist, Writer |
-| 5 | Designer | **Working now** on [the 11 paintings of the Long Meadow](briefs.md#5-designer-the-paintings-of-the-long-meadow) (`art/meadow-paintings`; 3 of 11 PASSED: clouds `9cf3b70b`, far hills `07f4f344`, middle hills `1c0981a9`). Also pushed the 64 audition items on `art/audition-inventory` (`66ef4e95`) | – ([decision 72](../decisions.md)) | Art Director |
-| 6 | Writer Designer | **Working now** on [the words of step 2](briefs.md#6-writer-designer-the-words-of-step-2) (`docs/words-step-2`, `fe41deb5`: items and brow plate done). Next: parts 3–5, and review `docs/screens-step-2` (every sentence in quotes) | – | Game Designer |
-| 7 | Game Designer | [The tickets of 2h and 2j, and the balance of stage 2](briefs.md#7-game-designer-the-tickets-of-2h-and-2j-and-the-balance-of-stage-2) *(paused on API limit at 17:13)*. Also open: question S5 of the sound plan; four small questions from `docs/screens-step-2` (Sell/Swap stacks, swap take-back, "Just sold" after hit, room with gap) and found lamp metals/glasses in `filling-gaps.md`; if the user picks the Long Herd, why the sea drops (with Writer) | API limit | QA, Lead Programmer |
-| 8 | Level Designer | **Can start:** [a look at what was built, and the crooked house before and after](briefs.md#8-level-designer-a-look-at-what-was-built-and-the-crooked-house-before-and-after). The three places first asked for here are built already, on `feat/lands-in` | – | Game Designer |
-| 9 | Art Director | Sheet 2 **PASS** merged (`366c91f2`), and **PASS** on 3 of 11 Meadow paintings (clouds `9cf3b70b`, far hills `07f4f344`, middle hills `1c0981a9`). **Can start:** review the Designer's 64 audition items (`art/audition-inventory`, `66ef4e95`), then each next Meadow painting and the Artist's motion proof (`art/masks-parts`) | – (audition ready; next paintings on 5, motion proof on 2) | – |
-| 10 | Game Director | Sound plan **PASS** merged (`3bdb920f`, five mends; Long Herd / Long Patience question written for the user). **Nothing in hand** — sleeps until the first sounds or another design question comes up | 3 (first sounds) | – |
-| 11 | Marketing | Nothing to do. Next: the names of step 2 when the Writer has them | 6 | – |
+| 2 | Artist and Animator | **Sheet 2 PASSED and merged** (`366c91f2`). **After 18:00 (#3):** [masks' parts first (`art/masks-parts`, motion proof first), then review `docs/screens-step-2` (`c1e2abf9`), then assemble the 14 merged Long Meadow paintings](briefs.md#artist-and-animator--after-sheet-2) (smooth middle oak join; 15% luminance mix on front yellow flower) | 18:00 limit | Art Director (pictures), Lead Programmer (parts) |
+| 3 | Sound Composer | **Sound plan PASSED and merged** (`3bdb920f`, five mends, four cuts). **After 18:00 (#5):** [part 2, the first sounds](briefs.md#3-sound-composer-the-first-sounds-of-steps-1-and-2) — digging, placing and picking up now; each mend before the sounds it names | 18:00 limit | Game Director, on paper. **Only the user can hear them** |
+| 4 | UI/UX Designer | **Done with Writer's sentences** on `docs/screens-step-2` (`c1e2abf9`, 0 faults in `screens_check.py`). Producer said yes to all five design points. Waits only for the Artist's look at the masks and room for pictures | Artist (review) | Artist |
+| 5 | Designer | **All 14 Long Meadow paintings PASSED and merged.** Sleeps until the Art Director picks what to paint next from the audition (`art/audition-inventory`, `ab0d492b`) | Art Director | Art Director |
+| 6 | Writer Designer | **Brief 6 is done** (`docs/words-step-2`, `0e65132a`, all five parts). Waits for Game Designer review and merge | Game Designer | Game Designer |
+| 7 | Game Designer | **After 18:00 (#4):** [2j seven weapons, remaining 2h "exactly", stage 2 balance, `docs/words-step-2` review, S5, and the 10 small questions on #89 and #90](briefs.md#7-game-designer-the-ticket-of-2j-remaining-exactly-of-2h-and-the-balance-of-stage-2) | 18:00 limit | QA, Lead Programmer |
+| 8 | Level Designer | **After 18:00 (#6):** [a look at what was merged in `next-playtest`, and the crooked house before and after](briefs.md#8-level-designer-a-look-at-what-was-built-and-the-crooked-house-before-and-after) | 18:00 limit | Game Designer |
+| 9 | Art Director | **Working now:** reviewing the Designer's 64 audition items (`art/audition-inventory`, `ab0d492b`) and choosing what to paint next. Sheet 2 and all 14 Meadow paintings are merged | – | – |
+| 10 | Game Director | Sound plan **PASS** merged (`3bdb920f`). **Nothing in hand** — sleeps until the first sounds or another design question comes up | 3 (first sounds) | – |
+| 11 | Marketing | **Working now:** checking the new names of step 2 (`docs/words-step-2`, `0e65132a`, section 6) | – | – |
 
 The Game Designer went before the Level Designer: 2h is the next work for a programmer in the lands, and the Level Designer's was smaller than thought.

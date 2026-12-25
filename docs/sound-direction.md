@@ -318,7 +318,7 @@ If it is too much: first the friend layers of the Whitewood and the Dunes, then 
 | S2 | A friend's layer in every land, or only in fights and at home? | Game Director | **Answered: yes, in every land.** [Why](#the-game-directors-verdict) |
 | S3 | Does music in Git LFS have a limit we should keep to? | Lead Programmer | Mono for all layers but the first |
 | S4 | Which PC knows that a Block was refused, and at once? `dig-refused` must sound with the blow, not 150 ms later | Lead Programmer | The digger's PC |
-| S5 | Do the fights of the four small bosses (the Hedgehog, the Ringing Wood, Old Sandglass, the Mother Lode) come in step 2? Three have their place there, but [step 2](sandbox/step-2.md) names no ticket for a fight | Game Designer | No, so they have no line here |
+| S5 | Do the fights of the four small bosses (the Hedgehog, the Ringing Wood, Old Sandglass, the Mother Lode) come in step 2? Three have their place there, but [step 2](sandbox/step-2.md) names no ticket for a fight | Game Designer | **Answered. No fights in step 2.** Keep the sounds of the places. The four fights and their warnings go with their own tickets from step 3 |
 | S6 | Everything above, by ear | The user | Nothing is called good |
 
 ### The Game Director's verdict

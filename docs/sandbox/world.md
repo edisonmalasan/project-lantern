@@ -57,14 +57,15 @@ By the Game Designer, 2026-12-24, for ticket 2N. First guesses, not played. The 
 | The floor (only with mouse or right stick) | You fly there and land |
 | A friend, a Ghost, a Mob, one of your Helpers | The same as without the Reel |
 
+- **Slopes and half Blocks:** what you can stand on is floor, also a slope and the top of a half Block. A slope of a ceiling is underside.
 - **Reach 6,** as the thread. **Speed 18,** so 0.33 s for the whole way. After 0.5 s it ends, wherever you are.
 - **The hop:** it sets your upward speed to 13 a second and never adds to the speed of the flight; sideways at most 8. Your air dash is back.
 - **Over the edge:** after the side of a Block, the hop carries you gently over the edge, 3 a second towards it once your feet are above it, unless you hold away. So you land on the top Block without touching the stick.
 - **Ends early:** jump gives the hop at once, dash a dash. A hit, a friend's pull, falling, the pause menu or the target going away end it without a hop. A corner in the way does not: you slide along it, also when you fly straight up under an edge.
 - **Not while** healing, fallen or snared.
-- **No hovering and no endless climbing:** only one flight to a Block until you have landed, or taken a hook, a lamp post or a Street Lamp. The same hook, lamp post or Street Lamp not twice in a row, until you have landed or taken something else. Holding to swing is always allowed, as without the Reel. So a high wall without a hook still needs a landing on the way, and digging shafts keeps its use.
+- **No hovering and no endless climbing:** only one flight to a Block until you have landed, or taken a hook, a lamp post or a Street Lamp. The same hook, lamp post or Street Lamp not twice in a row, until you have landed or taken something else. **Taken** means flown to or held to swing; holding on to a Block, a friend or a Mob frees nothing. So swinging from the hook you last flew to frees a Block, but not that hook. **A flight that ended early is used up all the same.** Hook, Block, hook, Block near one hook is allowed: whoever has a hook can stay up by swinging anyway. Holding to swing is always allowed, as without the Reel. So a high wall without a hook still needs a landing on the way, and digging shafts keeps its use.
 - **It costs nothing,** takes no slot and is yours for good, in every World.
-- **You get it** from Old Hush, everybody who took part, on the first win. Whoever has not got it, also from a win in step 1, touches the memory lamp of a beaten Old Hush.
+- **You get it** from Old Hush: at every win, everybody who took part and has not got it. Or by touching [his memory lamp](bosses-and-their-weapons.md#old-hush-among-blocks) in a World where he is beaten.
 - **Your own PC moves you,** as in a swing, and tells the Host only what you hold.
 - **If hands tap by mistake too often,** or climbing walls makes digging shafts pointless, **take the Blocks away first** and keep hooks, lamp posts and Street Lamps.
 

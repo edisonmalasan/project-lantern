@@ -36,7 +36,7 @@ By the Game Designer, 2026-12-25. First guesses, not played. **They are rows lik
 | Long Meadow | 1 | Roofline | Jelly · moss wool · patch cloth · dandelion down · velvet | *Bouncing Boots* · *Hard Head* · *Round Eyes* · *Dirty Fingernails* | *Turnip Grin* |
 | Whitewood | 2 | Under-streets | Jelly · fur · white hide · ice | *Thumb Skates* | *One More Coat* · *Snow Roller* · *Hold Your Breath* · *Icicle* |
 | Singing Dunes | 2 | Under-streets | Jelly · striped skin · bone · sacking · bandage | *Bucket and Spade* · *Parasol Hat* · *Shopping List* | *Thigh Bone* · *Wooden Head* · *Camel Spit* |
-| Caverns, in the World of step 2 | 2 | Under-streets | Jelly · dripstone · crystal | *Good Pick Hand* · *One Real Pebble* · *Bookends* | *Miner's Bird* · *Patience* |
+| Caverns, in the World of step 2 | 2 | Under-streets | Jelly · dripstone · crystal | *Good Pick Hand* · *One Real Pebble* · *Bookends* | *Miner's Bird* · *Wait For It* |
 <!-- /land places -->
 
 - **Which place a find has:** the land of its Spot, by [the counting of the lands](lands.md#which-land-a-place-is), when a pot is broken or a chest is opened for the first time by that player. So houses, dens, the ice hall and the tomb have the land they stand in. An evil on top changes nothing here.
@@ -192,7 +192,7 @@ By the Game Designer, 2026-12-24, first guesses. Places of a later step that are
 | *Butter Dish* | Candle Works, from its Wax Dippers; the carrier's chest of the Salt Galleries | 6 |
 | *Door Hook* | Bank Vault, from its Strongbox Walkers; the grating box of a Great Pipe. Every Small World has a Great Pipe (step 3), so this is for those who opened its box before step 6 | 6 |
 | *Folding Wings* | Drifting Roofs, roof box | 7a |
-| *Held Breath* | Moth Loft | 7b |
+| *Midair Pause* | Moth Loft | 7b |
 | The looks *Tiny Umbrella*, then *Ticket Coat* | Old Tramway, chests | 5a |
 
 | Rule | |
