@@ -303,6 +303,7 @@ namespace Lantern.Rules
             if (!guests.TryGetValue(player, out Guest guest))
                 return;
             guests.Remove(player);
+            LeaveCamels(player);
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
@@ -565,7 +566,7 @@ namespace Lantern.Rules
         }
 
         // Whoever lets go must always be able to.
-        private static bool IsFree(MessageKind kind) => kind == MessageKind.LetGo || kind == MessageKind.ShakeOff
+        private static bool IsFree(MessageKind kind) => kind == MessageKind.LetGo || kind == MessageKind.ShakeOff || kind == MessageKind.EscapeNoose
             || kind == MessageKind.BreakOff || kind == MessageKind.StopHeal || kind == MessageKind.StopPassing || kind == MessageKind.Here;
 
         // A Ghost may tidy its bag and choose a card. What it shot before it fell still hits.
@@ -775,6 +776,12 @@ namespace Lantern.Rules
                 {
                     ThreadEnd end = Messages.ReadPulled(r, tap: true);
                     return asked => Pull(asked, end);
+                }
+                case MessageKind.EscapeNoose:
+                {
+                    int id = r.ReadInt32();
+                    double since = Messages.ReadTime(r);
+                    return asked => EscapeNoose(asked, id, since);
                 }
                 case MessageKind.ShakeOff:
                     return ShakeOff;

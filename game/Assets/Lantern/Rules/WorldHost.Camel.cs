@@ -1,0 +1,240 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    public sealed partial class WorldHost
+    {
+        private sealed class CamelTurn
+        {
+            public double Last, Steps;
+            public AttackTurns Turns;
+            public int Player;
+            public double? Caught;
+            public float Along;
+        }
+
+        private readonly Dictionary<int, CamelTurn> camels = new Dictionary<int, CamelTurn>();
+        private const double CamelEpsilon = 0.000001;
+
+        /// <summary>After Tick. One turn from the open mouth until the kick or escape.</summary>
+        public void StepCamels(AttackTurns turns)
+        {
+            foreach (int id in MobsThere.Ids.Where(id => MobsThere[id].Kind == MobKind.PantomimeCamel).ToArray())
+            {
+                if (!MobsThere.Has(id))
+                    continue;
+                if (!camels.TryGetValue(id, out CamelTurn turn))
+                    camels[id] = turn = new CamelTurn { Last = clock };
+                double elapsed = clock - turn.Last;
+                turn.Last = clock;
+                MobState it = MobsThere[id];
+                if (turn.Turns != null && (!turn.Turns.Has(id) || it.X != it.FromX || it.Y != it.FromY
+                    || it.Act != MobAct.Warns && it.Act != MobAct.Noose && it.Act != MobAct.Tight && it.Act != MobAct.Kicks))
+                {
+                    StopCamel(id);
+                    continue;
+                }
+                double age = clock - it.Since + CamelEpsilon;
+                switch (it.Act)
+                {
+                    case MobAct.Blind:
+                    case MobAct.Rests:
+                        if (age >= (it.Act == MobAct.Blind ? Camel.BlindFor : it.Line.Rest))
+                            MobsThere.Set(id, it.Doing(MobAct.Goes, clock));
+                        break;
+                    case MobAct.Warns:
+                        if (age >= it.Line.Warning)
+                        {
+                            turn.Along = 0;
+                            it = it.Doing(MobAct.Noose, it.Since + it.Line.Warning, it.AimX, it.AimY);
+                            MobsThere.Set(id, it);
+                            CastNoose(id, it, turn);
+                        }
+                        break;
+                    case MobAct.Noose:
+                        CastNoose(id, it, turn);
+                        break;
+                    case MobAct.Tight:
+                        DrawIn(id, it, turn, age);
+                        break;
+                    case MobAct.Kicks:
+                        if (age >= Camel.KickAfter)
+                        {
+                            int[] hit = InKick(it).ToArray();
+                            StopCamel(id);
+                            foreach (int player in hit)
+                                Hurt(player, it.Line.Hit, HurtFrom.Mob);
+                        }
+                        break;
+                    case MobAct.Goes:
+                        SeekCamel(id, it, turn, turns, elapsed);
+                        break;
+                }
+            }
+        }
+
+        private void SeekCamel(int id, MobState it, CamelTurn turn, AttackTurns turns, double elapsed)
+        {
+            Body? nearest = null;
+            foreach (var pair in guests.Where(p => p.Value.Stands && p.Value.Seen.HasValue)
+                .OrderBy(p => WeaponHost.Gap(p.Value.Seen.Value, it.X, it.Y)).ThenBy(p => p.Key))
+            {
+                Body body = pair.Value.Seen.Value;
+                if (!body.IsWithin(it.Line.Sight, it.X, it.Y))
+                    continue;
+                MobState facing = it.At(it.X, it.Y, body.X >= it.X);
+                var mouth = Camel.Mouth(facing);
+                if (Camel.Blocked(world, objects, mouth, (body.X, body.Y), 0) <= 1)
+                    continue;
+                nearest ??= body;
+                if (!body.IsWithin(Camel.Range, mouth.X, mouth.Y) || !turns.TryTake(id, pair.Key))
+                    continue;
+                turn.Turns = turns;
+                turn.Player = pair.Key;
+                turn.Steps = 0;
+                MobsThere.Set(id, facing.Doing(MobAct.Warns, clock, body.X, body.Y));
+                return;
+            }
+            if (!(nearest is Body target) || it.IsStuck(clock))
+                return;
+            turn.Steps += elapsed * it.Line.Speed;
+            while (turn.Steps + CamelEpsilon >= 1)
+            {
+                turn.Steps--;
+                Spot from = MobWalking.PlaceOf(it.Line, it.Room);
+                Spot next = MobWalking.Way(world, it.Line, from, target).Next;
+                if (next == from || !CamelFits(it.Line, next))
+                {
+                    turn.Steps = 0;
+                    break;
+                }
+                Body at = it.Line.BodyAt(next);
+                it = it.At(at.X, at.Y, at.X >= it.X);
+            }
+            MobsThere.Set(id, it);
+        }
+
+        private bool CamelFits(Mob line, Spot at)
+        {
+            for (int x = 0; x < line.Columns; x++)
+                for (int y = 0; y < line.Rows; y++)
+                    if (objects.IsShutDoor(new Spot(at.X + x, at.Y + y)))
+                        return false;
+            return true;
+        }
+
+        private void CastNoose(int id, MobState it, CamelTurn turn)
+        {
+            var mouth = Camel.Mouth(it);
+            float dx = it.AimX - mouth.X, dy = it.AimY - mouth.Y;
+            float length = (float)Math.Sqrt(dx * dx + dy * dy);
+            float end = length == 0 ? 1 : Math.Min(1, (float)(clock - it.Since) * Camel.Flight / length);
+            var from = (mouth.X + turn.Along * dx, mouth.Y + turn.Along * dy);
+            var to = (mouth.X + end * dx, mouth.Y + end * dy);
+            float first = Camel.Blocked(world, objects, from, to, 0.25f);
+            int? caught = null;
+            foreach (var pair in guests)
+                if (pair.Value.Stands && pair.Value.Seen is Body seen)
+                {
+                    float at = Camel.First(seen, from, to, 0.25f);
+                    if (at < first || at == first && pair.Key < caught)
+                    {
+                        caught = pair.Key;
+                        first = at;
+                    }
+                }
+            turn.Along = end;
+            if (caught is int player)
+            {
+                turn.Player = player;
+                turn.Caught = clock;
+                Body body = guests[player].Seen.Value;
+                MobsThere.Set(id, it.Doing(MobAct.Tight, clock, body.X, body.Y));
+            }
+            else if (first <= 1 || end >= 1)
+                StopCamel(id);
+        }
+
+        private void DrawIn(int id, MobState it, CamelTurn turn, double age)
+        {
+            var mouth = Camel.Mouth(it);
+            if (!guests.TryGetValue(turn.Player, out Guest guest) || !guest.Stands || !(guest.Seen is Body body)
+                || !body.IsWithin(it.Line.Sight, mouth.X, mouth.Y)
+                || Camel.Blocked(world, objects, mouth, (body.X, body.Y), 0) <= 1)
+            {
+                StopCamel(id);
+                return;
+            }
+            if (age < Camel.TightFor && !body.IsWithin(Camel.Stop + CellCast.Hair, mouth.X, mouth.Y))
+                return;
+            if (InKick(it).Any())
+            {
+                EndNoose(id, turn);
+                MobsThere.Set(id, it.Doing(MobAct.Kicks, clock));
+            }
+            else
+                StopCamel(id);
+        }
+
+        private IEnumerable<int> InKick(MobState it)
+        {
+            Body left = Camel.Kick(it, world, objects, false), right = Camel.Kick(it, world, objects, true);
+            foreach (var pair in guests)
+                if (pair.Value.Stands && pair.Value.Seen is Body body && (Hits(left, body) || Hits(right, body)))
+                    yield return pair.Key;
+
+            static bool Hits(Body strip, Body player) => strip.Width > 0 && player.Overlaps(strip.X - strip.Width / 2,
+                strip.Y - strip.Height / 2, strip.X + strip.Width / 2, strip.Y + strip.Height / 2);
+        }
+
+        private void StopCamel(int id, MobAct next = MobAct.Rests)
+        {
+            ReleaseCamel(id);
+            MobsThere.Set(id, MobsThere[id].Doing(next, clock));
+        }
+
+        private void ReleaseCamel(int id)
+        {
+            if (!camels.TryGetValue(id, out CamelTurn turn))
+                return;
+            EndNoose(id, turn);
+            turn.Turns?.Give(id);
+            turn.Turns = null;
+        }
+
+        private void EndNoose(int id, CamelTurn turn)
+        {
+            if (turn.Caught is not double since)
+                return;
+            turn.Caught = null;
+            foreach (Guest guest in Everybody())
+                if (guest.Mobs.ContainsKey(id))
+                    TellNoose(guest, id, turn.Player, since, false);
+        }
+
+        private static void TellNoose(Guest guest, int id, int player, double since, bool start) =>
+            guest.Send(Messages.Write(MessageKind.Noose, writer =>
+            {
+                writer.Write(id);
+                writer.Write(player);
+                writer.Write(since);
+                writer.Write(start);
+            }));
+
+        private void LeaveCamels(int player)
+        {
+            foreach (var pair in camels.Where(p => p.Value.Turns != null && p.Value.Player == player).ToArray())
+                StopCamel(pair.Key);
+        }
+
+        private void EscapeNoose(Asked asked, int id, double since)
+        {
+            bool caught = camels.TryGetValue(id, out CamelTurn turn) && turn.Player == asked.Player && turn.Caught == since;
+            if (caught)
+                StopCamel(id);
+            Finish(asked, caught ? Refusal.None : Refusal.NothingThere);
+        }
+    }
+}
