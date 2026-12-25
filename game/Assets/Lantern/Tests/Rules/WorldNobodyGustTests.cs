@@ -76,7 +76,7 @@ namespace Lantern.Tests.Rules
             var all = new List<Pc> { reed, Comes(2, 8), Comes(3, 11), Comes(4, 14) };
             BossAttack gust = NextGust(all[3]);
             var before = all.Select(pc => Life(pc.Player).Health).ToList();
-            var rides = all.Select(pc => new GustRide(house, (NobodyGust)NobodyOrders.Strike(AttackOn(pc), house), truth)).ToList();
+            var rides = all.Select(pc => new GustRide(house, (NobodyGust)NobodyOrders.Strike(AttackOn(pc), house), truth, objects)).ToList();
             float since = (float)(now - gust.Begins);
 
             while (since < 3)

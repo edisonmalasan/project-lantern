@@ -68,7 +68,7 @@ namespace Lantern.Rules
 
         /// <summary>world: what this PC knows of the ground. isUnknown is ArrivedChunks.IsUnknown on a Guest's PC, and null on
         /// the Host's.</summary>
-        public GustRide(NobodyHouse house, NobodyGust gust, World world, Func<Spot, bool> isUnknown = null)
+        public GustRide(NobodyHouse house, NobodyGust gust, World world, WorldObjects objects, Func<Spot, bool> isUnknown = null)
         {
             this.house = house;
             this.gust = gust;

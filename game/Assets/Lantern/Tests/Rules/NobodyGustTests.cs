@@ -22,9 +22,11 @@ namespace Lantern.Tests.Rules
 
         // One PC's own player through a whole Gust. What it does in a step is done to the body before the set moves them.
         private static (Body End, int Hits, List<Body> Way) Stands(NobodyGust gust, Body own, System.Func<float, Body, (Body, bool)> does = null,
-            bool stands = true, World world = null, System.Func<Spot, bool> isUnknown = null)
+            bool stands = true, World world = null, System.Func<Spot, bool> isUnknown = null,
+            WorldObjects objects = null)
         {
-            var ride = new GustRide(House, gust, world ?? new World(100, 40), isUnknown);
+            world ??= new World(100, 40);
+            var ride = new GustRide(House, gust, world, objects ?? new WorldObjects(world), isUnknown);
             var way = new List<Body>();
             int hits = 0;
             for (float since = 0, time = Step; since < gust.Length + 0.2f; since = time, time += Step)
@@ -228,6 +230,42 @@ namespace Lantern.Tests.Rules
         {
             var (end, _, _) = Stands(Gust(true), At(9), isUnknown: spot => spot.Equals(Cell(12, 0)));
             Assert.AreEqual(11.6f, Column(end));
+        }
+
+        private static (World, WorldObjects) WithADoor(int column, int row)
+        {
+            var world = new World(100, 40);
+            var objects = new WorldObjects(world);
+            objects.Put(new WorldObject(ObjectKind.Door, Cell(column, row)));
+            return (world, objects);
+        }
+
+        [Test]
+        public void AShutDoorStopsACarriedPlayer([Values] bool toTheRight)
+        {
+            var (world, objects) = WithADoor(toTheRight ? 12 : 5, 0);
+            var (end, hits, _) = Stands(Gust(toTheRight), At(9), world: world, objects: objects);
+            Assert.AreEqual((1, toTheRight ? 11.6f : 6.4f), (hits, Column(end)));
+        }
+
+        [Test]
+        public void AShutDoorStopsARider()
+        {
+            var (world, objects) = WithADoor(10, 1);
+            var (end, hits, _) = Stands(Gust(true), At(3, 2), world: world, objects: objects);
+            Assert.AreEqual((0, 9.6f), (hits, Column(end)));
+        }
+
+        [Test]
+        public void AnOpenDoorStopsNobody()
+        {
+            var (world, objects) = WithADoor(12, 0);
+            Body beside = At(11);
+            new ObjectHost(objects, new LooseItems()).Decide(1, ObjectRequest.UseDoor(1, Cell(12, 0), beside.X, beside.Y, true), beside,
+                new Body[0], Bag.ToStartWith(), System.Guid.Empty);
+            Assert.IsFalse(objects.IsShutDoor(Cell(12, 0)), "it is open");
+            var (end, _, _) = Stands(Gust(true), At(9), world: world, objects: objects);
+            Assert.AreEqual(17.6f, Column(end));
         }
 
         [Test]
