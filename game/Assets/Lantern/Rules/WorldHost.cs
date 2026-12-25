@@ -160,6 +160,10 @@ namespace Lantern.Rules
         private ushort stays;
         private double clock;
 
+        /// <summary>
+        /// bosses: SavedWorld.Bosses. Whoever opens a saved World must give it. Without it nothing that a boss leaves is saved,
+        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps.
+        /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
             Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null)
         {

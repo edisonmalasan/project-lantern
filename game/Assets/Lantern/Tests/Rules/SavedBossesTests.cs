@@ -343,6 +343,45 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(before, Blocks(again));
         }
 
+        // The Saver copies one Chunk after the other. The place lies in two of them.
+        [Test]
+        public void WhatIsDugWhileTheFightIsSavedIsNotInTheFileInAnyPartOfIt()
+        {
+            byte[][] before = Blocks(saved);
+            var disk = new PretendDisk();
+            var wren = new SavedCharacter(Guid.NewGuid(), "Wren", new Bag());
+            saved.Visits.Enter(wren, Guid.NewGuid());
+            var saver = new Saver(new Saves(disk), wren, saved);
+            WorldHost host = HostOf(saved);
+            Fight(host, Uncle.Number, new Area(28, 5, 10, 10));
+            foreach (int x in new[] { 31, 35 })
+            {
+                Dig(saved, x, 9);
+                Put(saved, x, 10, BlockKind.Brick);
+            }
+            Saving saving = saver.Ask();
+            saver.Continue(Evening, 1);
+            Assert.Greater(saver.ChunksLeft, 0, "It is still being saved.");
+            foreach (int x in new[] { 30, 36 })
+            {
+                Dig(saved, x, 9);
+                Put(saved, x, 10, BlockKind.Glass);
+            }
+            Put(saved, 35, 9);
+            // And it is over before the file is written.
+            host.SetBoss(host.BossNow(Uncle.Number).Value.In(BossPhase.Beaten, 1));
+            host.GroundGoesBackNow();
+            Assert.AreEqual(before, Blocks(saved));
+            saver.Finish(Evening);
+            Assert.IsTrue(saving.IsOver);
+
+            SavedWorld opened = Open(disk.Files[Name]);
+            Assert.AreEqual((BlockKind.None, BlockKind.None, BlockKind.Silt, BlockKind.Silt), (At(opened, 31, 9), At(opened, 35, 9), At(opened, 30, 9), At(opened, 36, 9)));
+            HostOf(opened);
+            Assert.AreEqual(before, Blocks(opened));
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Brick, 1), new Stack(ItemKind.Brick, 1) }, opened.Loose.Ids.Select(id => opened.Loose[id]));
+        }
+
         [Test]
         public void ItIsTheSameHoweverOftenItIsSavedBeforeAnybodyPlays()
         {
