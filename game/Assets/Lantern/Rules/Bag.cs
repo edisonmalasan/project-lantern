@@ -76,7 +76,7 @@ namespace Lantern.Rules
         /// </summary>
         public bool Wear(int place, Thing seen, WearPlace? wanted = null)
         {
-            if (!Holds(place, seen))
+            if (seen == null)
                 return false;
             WearPlace where = wanted ?? new WearPlace(Item.Of(seen.Kind).Worn);
             if (!MayWear(place, seen, where))

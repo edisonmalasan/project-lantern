@@ -463,12 +463,8 @@ new = ''
 [[break]]
 name = "one that is not there is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '''            if (!Holds(place, seen))
-                return false;
-            WearPlace where'''
-new = '''            if (seen == null)
-                return false;
-            WearPlace where'''
+old = '=> Holds(place, seen) && where.Fits'
+new = '=> where.Fits'
 
 [[break]]
 name = "they change into the same"
