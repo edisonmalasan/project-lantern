@@ -73,6 +73,36 @@ namespace Lantern.Tests.Rules
             new SeenPlayer(id, new Body(x, Ground + 0.5f, 0.8f, 1), 1, 1, false, true, false);
 
         [Test]
+        public void TracksAimAgainAtLaunchAndGiveBackTheTurnOnLanding()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            int first = pack[0];
+            var turns = new AttackTurns();
+            void Step(float x)
+            {
+                PlayATick();
+                host.StepTracks(new[] { TrackPlayer(1, x) }, turns);
+            }
+            Step(174);
+            for (int i = 0; i < 34 && Mobs[first].Act == MobAct.Warns; i++)
+                Step(173);
+            Assert.AreEqual((MobAct.Strikes, 173f), (Mobs[first].Act, Mobs[first].AimX));
+            Assert.IsTrue(turns.Has(first));
+            for (int i = 0; i < 10; i++)
+                Step(170);
+            Assert.AreEqual(175.6f, Mobs[first].X, 0.01);
+            Assert.AreEqual(Ground + 2.5f, Mobs[first].Y, 0.01);
+            for (int i = 0; i < 11; i++)
+                Step(170);
+            Assert.AreEqual((MobAct.Rests, 173f), (Mobs[first].Act, Mobs[first].X));
+            Assert.IsFalse(turns.Has(first));
+            for (int i = 0; i < 51; i++)
+                Step(170);
+            Assert.AreEqual(MobAct.Hidden, Mobs[first].Act);
+        }
+
+        [Test]
         public void TheLastTwoTracksBeatenTogetherPayEveryoneWhoHelpedOnlyOnce()
         {
             Dunes();
