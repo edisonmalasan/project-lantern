@@ -163,6 +163,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void PaintBelongsToEachSurfaceAndOnlyThatSurface()
+        {
+            Block bare = new Block(BlockKind.Glass, wall: WallKind.BuiltStone);
+            Block both = bare.Painted(27).WallPainted(13);
+            void Colours(Block block, int front, int back) =>
+                Assert.AreEqual((front, back), ((int)block.Paint, (int)block.WallPaint));
+            Colours(both, 27, 13);
+            Colours(both.Dug(), 0, 13);
+            Colours(both.Dug().Placed(BlockKind.Ice), 0, 13);
+            Colours(both.Walled(WallKind.None), 27, 0);
+            Colours(both.Walled(WallKind.BuiltGlass), 27, 0);
+            Colours(both.Turned(Sickness.Hush), 0, 13);
+            Colours(both.Turned(Sickness.Hush).Turned(Sickness.None), 0, 13);
+            Colours(both.Switched(true), 27, 13);
+            Colours(both.Switched(true).Switched(false), 27, 13);
+            Colours(both.Shaped(BlockShape.Platform), 27, 13);
+            Colours(default(Block).Painted(27).WallPainted(13), 0, 0);
+            Assert.AreEqual(bare, both.WallPainted(0).Painted(0));
+            var world = new World(1, 1);
+            var at = new Spot(0, 0);
+            foreach (Block block in new[] { bare, bare.Painted(27), both, both.Painted(3), both.Painted(3).WallPainted(4) })
+            {
+                int before = world.VersionOf(Chunk.Of(at));
+                world[at] = block;
+                Assert.AreNotEqual(before, world.VersionOf(Chunk.Of(at)));
+                Colours(world[at], block.Paint, block.WallPaint);
+            }
+        }
+
+        [Test]
         public void ReadersHearOfEachMark()
         {
             var world = new World(400, 120);
@@ -347,6 +377,11 @@ namespace Lantern.Tests.Rules
             Refused(3, 200, "a far wall");
             Refused(4, (int)Last<BlockShape>() + 1, "the next shape");
             Refused(5, 16, "the next mark");
+            foreach (int colour in new[] { 28, 32, 64, 128, 255 })
+            {
+                Refused(6, colour, "Block paint");
+                Refused(7, colour, "wall paint");
+            }
 
             AssertSame(new World(100, 100), world);
             Assert.IsTrue(world.Chunks.All(chunk => world.VersionOf(chunk) == 1));
@@ -359,7 +394,7 @@ namespace Lantern.Tests.Rules
             var world = new World(100, 100);
 
             AssertRefused(world, Forged(good, head: head => head[0] = 0), "format 0");
-            AssertRefused(world, Forged(good, head: head => head[0] = 2), "format 2");
+            AssertRefused(world, Forged(good, head: head => head[0] = 3), "format 3");
             AssertRefused(world, Forged(good, head: head => head[5] = 4), "right of the World");
             AssertRefused(world, Forged(good, head: head => head[7] = 4), "above the World");
             AssertSame(new World(100, 100), world);
@@ -371,8 +406,10 @@ namespace Lantern.Tests.Rules
             byte[] good = Cave(100, 100).Pack(new Chunk(1, 1));
             var world = new World(100, 100);
 
-            AssertRefused(world, Forged(good, length: Spots * 6 - 1), "one byte too few");
-            AssertRefused(world, Forged(good, length: Spots * 6 + 1), "one byte too many");
+            foreach (byte version in new byte[] { 1, 2 })
+                foreach (int difference in new[] { -1, 1 })
+                    AssertRefused(world, Forged(good, head: h => h[0] = version,
+                        length: Spots * (version == 1 ? 6 : 8) + difference), "one byte off");
             AssertRefused(world, Forged(good, length: 0), "none");
             AssertSame(new World(100, 100), world);
         }
@@ -397,7 +434,7 @@ namespace Lantern.Tests.Rules
         /// <summary>
         /// A packed Chunk opened, changed and closed again with a right check number, as another game could make it.
         /// </summary>
-        private static byte[] Forged(byte[] packed, Action<byte[]> head = null, Action<byte[]> blocks = null, int length = Spots * 6)
+        private static byte[] Forged(byte[] packed, Action<byte[]> head = null, Action<byte[]> blocks = null, int length = Spots * 8)
         {
             byte[] first = packed.Take(HeadBytes).ToArray();
             head?.Invoke(first);
@@ -472,7 +509,22 @@ namespace Lantern.Tests.Rules
                 rows[i + 7 * Spots] = 13;
             }, length: 8 * Spots);
             world.Unpack(painted);
+            Assert.AreEqual((27, 13), ((int)world[spot].Paint, (int)world[spot].WallPaint));
             Assert.AreEqual(painted, world.Pack(new Chunk(0, 0)));
+        }
+
+        [Test]
+        public void BarePaintAddsLessThanFortyBytesPerChunk()
+        {
+            World world = WorldMaker.Make(1, WorldRecipe.Larger).World;
+            int extra = 0;
+            foreach (Chunk chunk in world.Chunks)
+            {
+                byte[] packed = world.Pack(chunk);
+                byte[] old = Forged(packed, head: h => h[0] = 1, length: Spots * 6);
+                extra += packed.Length - old.Length;
+            }
+            Assert.Less(extra, 40 * world.Chunks.Count());
         }
 
         [Test]
@@ -494,14 +546,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheBiggestWorldTakesSixBytesForEachBlock()
+        public void TheBiggestWorldTakesEightBytesForEachSpot()
         {
             long before = GC.GetTotalMemory(true);
             var world = new World(5000, 1200);
             double megabytes = (GC.GetTotalMemory(true) - before) / 1e6;
             GC.KeepAlive(world);
 
-            Assert.AreEqual(36.0, megabytes, 1.0, "6 million Blocks.");
+            Assert.AreEqual(48.0, megabytes, 1.0, "6 million Spots.");
         }
 
         [Test]
