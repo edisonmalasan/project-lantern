@@ -257,7 +257,7 @@ namespace Lantern.Tests.Rules
         private static void CheckGrove(Made made, MeadowPart grove)
         {
             string of = made.At(grove, 0, 0);
-            Spot[] hooks = made.Plan.Finds.Where(find => find.Kind == FindKind.Hook && find.Spot.X >= grove.X && find.Spot.X <= grove.Right)
+            Spot[] hooks = made.Plan.Finds.Where(find => find.Kind == FindKind.Hook && find.Spot.Y > Flat && find.Spot.X >= grove.X && find.Spot.X <= grove.Right)
                 .Select(find => find.Spot).OrderBy(spot => spot.X).ToArray();
             Assert.GreaterOrEqual(hooks.Length, 3, of);
             // As many as there is room for.

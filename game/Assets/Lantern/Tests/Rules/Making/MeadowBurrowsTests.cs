@@ -48,7 +48,10 @@ namespace Lantern.Tests.Rules
                     foreach (int x in shaft)
                     {
                         Assert.AreEqual(isNear ? BlockKind.None : BlockKind.Timber, world[new Spot(x, Flat)].Kind, $"{of}: over the way down at {x}");
-                        Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, FloorAt(world, plan, x))), $"{of}: down at {x}");
+                        // It goes on down to the City. Platforms lie across it where the burrow comes by.
+                        Assert.IsTrue(Enumerable.Range(Lowest, 4).Any(y => world[new Spot(x, y - 1)].Shape == BlockShape.Platform
+                            && new[] { shaft[0] - 1, shaft[3] + 1 }.Any(side => Math.Abs(FloorAt(world, plan, side) - y) <= 1)
+                            && walk.ReachesAndReturns(new Spot(x, y))), $"{of}: down at {x}");
                     }
                 }
 
@@ -64,7 +67,7 @@ namespace Lantern.Tests.Rules
                     for (int down = 0; down <= Flat - Lowest; down++)
                         stairs.Add(MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down));
                 }
-                CheckRoofs(world, plan, new HashSet<int>(stairs.Concat(shafts.SelectMany(shaft => shaft))), dens, of);
+                CheckRoofs(world, plan, new HashSet<int>(stairs.Concat(shafts.SelectMany(shaft => shaft))), x => shafts.Any(shaft => shaft.Contains(x)), dens, of);
                 floors += Enumerable.Range(From, To - From + 1).Select(x => FloorAt(world, plan, x)).Where(floor => floor > 0).Distinct().Count();
             }
             Assert.AreEqual(2, counts.Count, "three dens and four");
@@ -74,13 +77,13 @@ namespace Lantern.Tests.Rules
         }
 
         // Nobody goes through it. A Platform lets everybody through.
-        private static bool IsWhole(World world, Spot spot) =>
+        internal static bool IsWhole(World world, Spot spot) =>
             world[spot].Kind != BlockKind.None && world[spot].Shape != BlockShape.Platform;
 
         // The lowest air of a column, or 0 if its ground is whole.
         private static int FloorAt(World world, WorldPlan plan, int x)
         {
-            for (int y = 160; y <= plan.Surface[x]; y++)
+            for (int y = Lowest; y <= plan.Surface[x]; y++)
                 if (!IsWhole(world, new Spot(x, y)))
                     return y;
             return 0;
@@ -100,14 +103,15 @@ namespace Lantern.Tests.Rules
                 && area.Y <= den.Top && area.Top >= den.Y), of);
         }
 
-        private static void CheckRoofs(World world, WorldPlan plan, HashSet<int> open, Area[] dens, string of)
+        private static void CheckRoofs(World world, WorldPlan plan, HashSet<int> open, Predicate<int> isWayDown, Area[] dens, string of)
         {
             for (int x = From; x <= To; x++)
             {
                 // Crumb's pocket is LargerWorldTests'.
                 if (x == 400)
                     continue;
-                for (int y = 160; y < Lowest; y++)
+                // Below are the chambers.
+                for (int y = 175; y < Lowest && !isWayDown(x); y++)
                     Assert.IsTrue(IsWhole(world, new Spot(x, y)), $"{of}: cut too deep at {x}, {y}");
                 int floor = FloorAt(world, plan, x);
                 if (floor == 0)

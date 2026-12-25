@@ -64,7 +64,9 @@ namespace Lantern.Tests.Rules
             foreach (Find find in plan.Finds)
             {
                 CollectionAssert.Contains(kinds, find.Kind, of);
-                Assert.That(find.Spot.X, Is.InRange(208, 591), $"{of}: {find}");
+                // Below row 177 are the chambers, which are CityChambersTests'.
+                if (find.Spot.Y >= 177)
+                    Assert.That(find.Spot.X, Is.InRange(208, 591), $"{of}: {find}");
             }
 
             CheckGround(world, plan, of);
@@ -80,12 +82,15 @@ namespace Lantern.Tests.Rules
         {
             Assert.IsTrue(Enumerable.Range(0, 800).All(x => x >= 208 && x <= 591 || plan.Surface[x] == 190), of);
             Assert.IsTrue(plan.LayerBorder.All(row => row >= 157 && row <= 163), of);
+            // Chambers with a notch here and there in their side walls, and the ways between them.
+            var cut = new HashSet<Spot>(plan.Chambers.SelectMany(chamber => SpotsOf(chamber.Inside.Around(1, 0)))
+                .Concat(plan.Ways.SelectMany(way => SpotsOf(way.Space))));
             string wrong = null;
             foreach (Spot spot in SpotsOf(new Area(0, 0, 800, 240)))
             {
                 // The ground of the Meadow is MeadowGroundTests', but for Crumb's pocket.
                 bool isMeadow = spot.X >= 208 && spot.X <= 591 && spot.Y >= 177;
-                if (plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot))
+                if (plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot) || cut.Contains(spot))
                     continue;
                 Block block = world[spot];
                 bool isEdge = spot.X < 2 || spot.X >= 798 || spot.Y < 2;
