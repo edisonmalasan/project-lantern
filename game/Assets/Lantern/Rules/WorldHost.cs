@@ -726,6 +726,11 @@ namespace Lantern.Rules
                     int use = r.ReadInt32(), owner = r.ReadInt32();
                     return asked => Kick(asked, use, owner);
                 }
+                case MessageKind.Cushion:
+                {
+                    JellyCushion cushion = Messages.ReadCushion(r);
+                    return asked => LandSoft(asked, cushion);
+                }
                 default:
                     throw new InvalidDataException("There is no such request.");
             }

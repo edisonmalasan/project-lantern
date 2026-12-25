@@ -52,6 +52,8 @@ namespace Lantern.Rules
         Here = 39,
         Order = 40,
         Kick = 41,
+        // 42 is TakeOff, of what is worn (#76).
+        Cushion = 43,
 
         // From the Host.
         Welcome = 64,
@@ -100,7 +102,9 @@ namespace Lantern.Rules
         Moved = 107,
         Shoved = 108,
         StartsAgain = 109,
-        Helpers = 112
+        Helpers = 112,
+        // 113 is BossParts, 114 is Worn.
+        LandedSoft = 115
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -132,7 +136,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 10;
+        public const ushort Version = 11;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -303,6 +307,17 @@ namespace Lantern.Rules
 
         public static BeeState ReadBee(BinaryReader reader) => new BeeState(reader.ReadInt32(), reader.ReadInt32(),
             ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader), PackedRecord.ReadYesOrNo(reader));
+
+        public static void Write(BinaryWriter writer, JellyCushion cushion)
+        {
+            writer.Write(cushion.X);
+            writer.Write(cushion.Feet);
+            Write(writer, cushion.On);
+            writer.Write(cushion.Since);
+        }
+
+        public static JellyCushion ReadCushion(BinaryReader reader) =>
+            new JellyCushion(ReadNumber(reader), ReadNumber(reader), ReadSpot(reader), ReadTime(reader));
 
         public static void Write(BinaryWriter writer, MobState mob)
         {
