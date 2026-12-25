@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -33,6 +34,62 @@ namespace Lantern.Tests.Rules
                 touched |= fan.Hurts(1, player);
             }
             Assert.AreEqual(hit, touched);
+        }
+
+        private int Postman() => Mobs.Add(new MobState((MobKind)7, 170.5f, Ground + 0.9f, true));
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(5)]
+        [TestCase(255)]
+        public void OnlyAPostmansLetterCanReportHisHit(int part)
+        {
+            Pc reed = Joined(1);
+            int id = Postman();
+            Play(0.5);
+            reed.Guest.BeHit(Strike(reed, id), now, reed.Body);
+            byte[] bad = reed.ToHost.Sent.Last(), good = (byte[])bad.Clone();
+            reed.ToHost.Cut();
+            const int where = 15 + 1 + 4 + 8; // request header, kind, Mob number and time of throw
+            bad[where] = (byte)part;
+            good[where] = 2;
+            BitConverter.GetBytes(BitConverter.ToInt32(bad, 3) + 1).CopyTo(good, 3);
+            host.Hear(1, bad);
+            Assert.AreEqual(100, Life(1).Health);
+            host.Hear(1, good);
+            Assert.AreEqual(66, Life(1).Health, "the first letter can still hit");
+        }
+
+        [Test]
+        public void ThePorchLightStopsOnePostmansLetter()
+        {
+            (Pc reed, Pc friend, Pc _) = Circled(2);
+            int id = Postman();
+            Play(0.5);
+            HurtBy by = Strike(friend, id);
+            var fan = new MothFan(170, Ground + 1, 160, Ground + 1, (FanShape)Mobs[id].Line.Attack);
+            reed.Guest.ShotStopped += (what, shot) =>
+            {
+                if (what.Equals(by))
+                    fan.TakeOut(shot);
+            };
+            Assert.IsTrue(friend.Guest.StopShot(by, 2, now, friend.Body));
+            Fight(0.5);
+            Assert.AreEqual(1, friend.Guest.StopsLeft(now));
+            Assert.AreEqual((true, true, false), (fan.IsFlying(0), fan.IsFlying(1), fan.IsFlying(2)));
+            Assert.AreEqual(100, Life(2).Health);
+        }
+
+        [Test]
+        public void ThePostmansThreeDropsHaveTheirOwnPlacesInTheBag()
+        {
+            Mob mob = Mob.Of((MobKind)7);
+            Assert.AreEqual(((ItemKind)143, (ItemKind)144, (ItemKind)145), (mob.Material, mob.Second, mob.Special));
+            Assert.AreEqual((1, 3, 1), (mob.MaterialFrom, mob.MaterialTo, mob.SecondCount));
+            Assert.AreEqual(ItemGroup.Material, Item.Of(mob.Material).Group);
+            Assert.AreEqual(ItemGroup.Potion, Item.Of(mob.Second).Group);
+            Assert.AreEqual(ItemGroup.Weapon, Item.Of(mob.Special).Group);
+            Assert.AreEqual(Rarity.Chiming, Item.Of(mob.Special).Rarity);
         }
     }
 }
