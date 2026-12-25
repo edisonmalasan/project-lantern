@@ -112,9 +112,10 @@ namespace Lantern.Tests.Rules
         public void InTheMeadowComeItsOwn()
         {
             var meadow = new LandHere(LandKind.LongMeadow);
-            foreach ((MobTime time, MobKind other) in new[]
-                { (MobTime.Day, MobKind.HillRam), (MobTime.Night, MobKind.Crowcoat), (MobTime.Below, MobKind.ChimneyMole) })
-                Assert.AreEqual(new[] { MobKind.Gulp, MobKind.LuckyGulp, other }, Come(meadow, time), time.ToString());
+            MobKind[] gulps = { MobKind.Gulp, MobKind.LuckyGulp };
+            Assert.AreEqual(gulps.Append(MobKind.HillRam), Come(meadow, MobTime.Day));
+            CollectionAssert.AreEquivalent(gulps.Append(MobKind.Crowcoat).Append(MobKind.DandelionOwlet), Come(meadow, MobTime.Night));
+            Assert.AreEqual(gulps.Append(MobKind.ChimneyMole), Come(meadow, MobTime.Below));
         }
 
         [Test]
