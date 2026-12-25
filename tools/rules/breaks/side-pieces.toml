@@ -269,7 +269,19 @@ new = 'if (rise < 0)'
 [[break]]
 name = 'C05 lets a pot lie under clear ice'
 file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
-old = ' && !IsUnderClearIce(find))'
+old = ' && !IsUnderClearIce(find)'
+new = ''
+
+[[break]]
+name = 'C05 lets the pot in the niche be for two'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = ' && !onlyForTwo.Contains(find.Spot))'
+new = ')'
+
+[[break]]
+name = 'C05: for two is only the one in the niche'
+file = 'game/Assets/Lantern/Rules/Making/WorldCheck.cs'
+old = " && part.Kind == SideKind.LeaningTower)"
 new = ')'
 
 [[break]]

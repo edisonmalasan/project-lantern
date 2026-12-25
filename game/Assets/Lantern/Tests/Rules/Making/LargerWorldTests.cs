@@ -175,6 +175,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ObjectKind.Crumb, opened.Objects[Crumb]?.Kind);
             Assert.AreSame(opened.Objects[Crumb], opened.Objects[Above], "Crumb is two high.");
             Assert.IsTrue(opened.Objects.IsProtected(new Spot(400, 181)), "Nobody digs the ground from under Crumb.");
+            // Everything that lies or grows in it, firs and cacti too.
+            CollectionAssert.AreEqual(made.Plan.Finds.Select(find => find.ToString()), opened.Plan.Finds.Select(find => find.ToString()));
         }
     }
 }

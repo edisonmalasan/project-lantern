@@ -70,7 +70,7 @@ namespace Lantern.Rules
             for (int i = 0; i < columns.Length; i++)
             {
                 int x = columns[i];
-                if (i - last < recipe.HerbsApart || !Grows(kind, x) || FreeOver(x, drawn[x], 1) == 0)
+                if (i - last < recipe.HerbsApart || !Grows(kind, x) || FreeOver(x, drawn[x], 1) == 0 || IsOnACliff(x, drawn[x]))
                     continue;
                 (recipe.SideGrows.Least + i >= recipe.SideNearer ? nearer : farther).Add(OnTheGround(x));
                 last = i;
@@ -124,6 +124,10 @@ namespace Lantern.Rules
         private static bool IsBossGround(DrawnColumn drawn) => drawn != null
             && (drawn.Part.Kind == SideKind.NeverbackRun || drawn.Part.Kind == SideKind.SandglassGround
                 || drawn.Part.Kind == SideKind.FrozenFall && drawn.I >= RingingField);
+
+        // Nobody gets up on those at the ends of Neverback's run.
+        private bool IsOnACliff(int x, DrawnColumn drawn) =>
+            drawn != null && drawn.Part.Kind == SideKind.NeverbackRun && plan.Surface[x] > recipe.FlatRow;
 
         private static FindKind? TreeOf(char letter) => letter switch
         {

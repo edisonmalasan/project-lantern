@@ -48,14 +48,8 @@ new = '''                if (!isWhitewood)
 [[break]]
 name = "reserved places stay"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
-old = 'IsReserved(spot) || carrying'
-new = 'carrying'
-
-[[break]]
-name = "what stands on the grass keeps its soil"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
-old = ' || carrying.Contains(spot))'
-new = ')'
+old = 'if (y > plan.Surface[x] || IsReserved(spot))'
+new = 'if (y > plan.Surface[x])'
 
 [[break]]
 name = "the border wanders"

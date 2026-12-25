@@ -505,6 +505,6 @@ What grows and what it gives is in [the lands table](lands-table.md#what-grows-i
 
 The maker takes all that the rule allows, or at least 12 firs and 8 cacti. **Worst World: 12 firs and 10 cacti,** if it fills from left to right. So a maker that picks by lot must not stop short: fill left to right, or draw again until the number is reached.
 
-**Frost mint and saltwort** (16 to 20 each): any surface Spot of their ground with air over it, level or not, boss grounds too; at least 4 columns apart; not on a way down. Half in columns 105 to 207 (in the west land; mirrored in the east), half in 14 to 104. There is room for 8 in each half in every World.
+**Frost mint and saltwort** (16 to 20 each): any surface Spot of their ground with air over it, level or not, boss grounds too, but not up on the cliffs at the ends of Neverback's run, where nobody gets; at least 4 columns apart; not on a way down. Half in columns 105 to 207 (in the west land; mirrored in the east), half in 14 to 104. There is room for 8 in each half in every World.
 
 **A cactus pricks, and in a flat world it stands in the only way.** It is 3 high and a jump is 3, so whether one gets over it unhurt needs play.

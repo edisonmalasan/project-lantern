@@ -13,17 +13,13 @@ namespace Lantern.Rules
 
         private void LaySideLands(Chance lines, Chance patches)
         {
-            // What stands on the Meadow's grass keeps its soil.
-            var carrying = new HashSet<Spot>();
-            foreach (Find find in plan.Finds)
-                carrying.Add(new Spot(find.Spot.X, find.Spot.Y - 1));
             int[] under = WavyLine(lines, recipe.SideLandsUnder);
             foreach (SideLayout side in sides)
             {
                 bool isWhitewood = side.Land == SideLand.Whitewood;
                 LandArea area = recipe.Areas[side.IsEast ? recipe.Areas.Length - 1 : 0];
                 BlockKind ground = isWhitewood ? BlockKind.FrozenSoil : BlockKind.Sandstone;
-                LayGround(lines, side.IsEast, area, under, carrying, ground, isWhitewood ? BlockKind.Snow : BlockKind.Sand,
+                LayGround(lines, side.IsEast, area, under, ground, isWhitewood ? BlockKind.Snow : BlockKind.Sand,
                     isWhitewood ? recipe.SnowDeep : recipe.SandDeep, isWhitewood ? WallKind.FrozenSoil : WallKind.Sandstone);
                 StrewPatches(patches, area, ground, BlockKind.Stone, recipe.SideStonePatches, recipe.StonePatchWidth);
                 if (isWhitewood)
@@ -31,7 +27,7 @@ namespace Lantern.Rules
             }
         }
 
-        private void LayGround(Chance chance, bool isEast, LandArea area, int[] under, HashSet<Spot> carrying, BlockKind ground, BlockKind top,
+        private void LayGround(Chance chance, bool isEast, LandArea area, int[] under, BlockKind ground, BlockKind top,
             Amount topDeep, WallKind wall)
         {
             int[] deep = WavyLine(chance, topDeep);
@@ -44,7 +40,7 @@ namespace Lantern.Rules
                 for (int x = least; x <= most; x++)
                 {
                     var spot = new Spot(x, y);
-                    if (y > plan.Surface[x] || IsReserved(spot) || carrying.Contains(spot))
+                    if (y > plan.Surface[x] || IsReserved(spot))
                         continue;
                     BlockKind kind = world[spot].Kind;
                     if ((x - border) * inwards > reach)

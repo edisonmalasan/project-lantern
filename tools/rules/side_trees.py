@@ -45,7 +45,8 @@ def prepared(drawing, turned, swapped, grounds, tall, cactus, memo={}):
             free = lambda high: all(cells.get(top + up, ".") == "." for up in range(1, high + 1))
             pricked = cactus and any((x - hx) ** 2 + (top + up - hy) ** 2 <= 9 for hx, hy in hooks for up in (1, 2, 3))
             drawn = ("C" if cactus else "F") in cells.values()
-            found.append((top, may_tree and good and free(tall) and not pricked, good and free(1), drawn))
+            on_a_cliff = drawing.name == "run" and top > 0  # nobody gets up there
+            found.append((top, may_tree and good and free(tall) and not pricked, good and free(1) and not on_a_cliff, drawn))
         memo[key] = found
     return memo[key]
 

@@ -112,7 +112,7 @@ namespace Lantern.Tests.Rules
                 for (int seed = 1; seed <= Seeds; seed++)
                 {
                     MadeWorld made = MeadowGroundTests.Make(seed);
-                    Assert.IsNotNull(made.World, $"seed {seed}");
+                    Assert.IsNotNull(made.World, $"seed {seed}: {string.Join("; ", made.Failures)}");
                     foreach (SideLayout side in SideLayout.Draw(made.Plan.Seed, made.Plan.Attempt))
                         all.AddRange(side.Parts.Select(part => new Piece { Made = made, Land = side.Land, Part = part, Drawn = Drawings[NameOf(part)] }));
                 }
@@ -264,6 +264,39 @@ namespace Lantern.Tests.Rules
             foreach (Piece piece in Pieces)
                 foreach (Find chest in piece.Finds.Where(find => find.Kind == FindKind.Chest))
                     Assert.IsTrue(IsAtHand(piece.Made, chest.Spot), $"{piece.Of}: {chest}");
+        }
+
+        [Test]
+        public void ThePotInTheTowersNicheIsForTwoWhoHangOneFromTheOther()
+        {
+            foreach (Piece piece in Pieces.Where(piece => piece.Part.Kind == SideKind.LeaningTower))
+            {
+                Spot pot = piece.SpotOf(22, 13), hook = piece.SpotOf(21, 24);
+                Assert.IsTrue(piece.Finds.Any(find => find.Kind == FindKind.Pot && find.Spot == pot), piece.Of);
+                Assert.IsFalse(IsAtHand(piece.Made, pot), piece.Of);
+                Assert.IsTrue(piece.Finds.Any(find => find.Kind == FindKind.Hook && find.Spot == hook), piece.Of);
+                // Open air from the hook down to the niche.
+                for (int i = 20; i <= 22; i++)
+                    for (int rise = 13; rise <= 24; rise++)
+                        Assert.AreEqual(BlockKind.None, piece.At(i, rise).Kind, $"{piece.Of}: {i}, {rise}");
+            }
+        }
+
+        [Test]
+        public void AnyOtherPotThatNobodyReachesFailsC05()
+        {
+            // Never one that another test looks at: it is broken.
+            MadeWorld made = WorldMaker.Make(1, WorldRecipe.Larger);
+            SidePart ribs = SideLayout.Draw(made.Plan.Seed, made.Plan.Attempt).SelectMany(side => side.Parts).Single(part => part.Kind == SideKind.Ribs);
+            var pot = new Spot(ribs.X + 4, Flat + 1);
+            if (ribs.Flipped)
+                pot = new Spot(ribs.Right - 4, Flat + 1);
+            Assert.IsTrue(made.Plan.Finds.Any(find => find.Kind == FindKind.Pot && find.Spot == pot));
+            for (int x = pot.X - 2; x <= pot.X + 2; x++)
+                for (int y = pot.Y; y <= pot.Y + 2; y++)
+                    if (new Spot(x, y) != pot)
+                        made.World[new Spot(x, y)] = new Block(BlockKind.CutSandstone);
+            Assert.IsTrue(WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Larger).Any(line => line.StartsWith("C05:", StringComparison.Ordinal)));
         }
 
         [Test]

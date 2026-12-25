@@ -27,7 +27,7 @@ namespace Lantern.Tests.Rules
                 for (int seed = 1; seed <= Seeds; seed++)
                 {
                     MadeWorld made = MeadowGroundTests.Make(seed);
-                    Assert.IsNotNull(made.World, $"seed {seed}");
+                    Assert.IsNotNull(made.World, $"seed {seed}: {string.Join("; ", made.Failures)}");
                     worlds.Add(made);
                 }
                 return worlds;
@@ -161,18 +161,59 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OneGoesOutOnTopAndComesHomeUnderneath()
+        public void FromEachWayDownOneWalksToTheRoadAndBack()
         {
             foreach (MadeWorld made in Worlds)
-            {
-                Walk walk = new Walker(made.World, made.Plan.Finds).From(made.Plan.Start, digs: false);
+                foreach (Area entrance in made.Plan.Entrances.Skip(3))
+                {
+                    // Nothing but the slot's own columns, so that no other way helps.
+                    int slot = SlotOf(entrance.X);
+                    var here = new Area(16 + slot * 48, Road - 1, 48, made.World.Height - Road);
+                    Chamber chamber = OnTheRoad(made, slot);
+                    CheckOnFoot(made, here, new Spot(entrance.X, entrance.Top + 1), new Spot(chamber.Inside.X, Road));
+                }
+        }
+
+        [Test]
+        public void ByTheRoadOneWalksFromEachOfItsChambersIntoTheCityAndBack()
+        {
+            foreach (MadeWorld made in Worlds)
                 foreach (int[] side in Sides)
-                    foreach (int slot in side)
-                    {
-                        Chamber chamber = OnTheRoad(made, slot);
-                        Assert.IsTrue(walk.ReachesAndReturns(new Spot(chamber.Inside.X, chamber.Floor)), $"seed {made.Plan.Seed}: slot {slot}");
-                    }
+                {
+                    // Only the rows of the road and its chambers: not the ways above it and below it.
+                    Area first = OnTheRoad(made, side[0]).Inside, city = OnTheRoad(made, side[4]).Inside;
+                    int left = Math.Min(first.X, city.X), right = Math.Max(first.Right, city.Right);
+                    var here = new Area(left, Road - 1, right - left + 1, 151 - Road);
+                    foreach (int slot in side.Take(4))
+                        CheckOnFoot(made, here, new Spot(OnTheRoad(made, slot).Inside.X, Road), new Spot(city.X, city.Y));
+                }
+        }
+
+        private static void CheckOnFoot(MadeWorld made, Area here, Spot from, Spot to)
+        {
+            string at = $"seed {made.Plan.Seed}: from {from} to {to}";
+            Assert.IsTrue(Walker.IsStanding(made.World, from), $"{at}: nobody stands at the start");
+            Assert.IsTrue(OnFoot(made.World, here, from).Contains(to), at);
+            Assert.IsTrue(OnFoot(made.World, here, to).Contains(from), $"{at}, back");
+        }
+
+        // Where somebody comes who only walks, jumps up three and lets themselves down, one column at a time: without a pick,
+        // a thread or a leap.
+        private static HashSet<Spot> OnFoot(World world, Area here, Spot from)
+        {
+            var reached = new HashSet<Spot> { from };
+            var next = new Queue<Spot>(reached);
+            while (next.Count > 0)
+            {
+                Spot at = next.Dequeue();
+                for (int up = 0; up <= 3 && !MeadowBurrowsTests.IsWhole(world, new Spot(at.X, at.Y + up + 1)); up++)
+                    for (int x = at.X - 1; x <= at.X + 1; x++)
+                        if (here.HasColumn(x) && !MeadowBurrowsTests.IsWhole(world, new Spot(x, at.Y + up + 1)))
+                            for (int y = at.Y + up; y > here.Y && !MeadowBurrowsTests.IsWhole(world, new Spot(x, y)); y--)
+                                if (Walker.IsStanding(world, new Spot(x, y)) && here.Contains(new Spot(x, y)) && reached.Add(new Spot(x, y)))
+                                    next.Enqueue(new Spot(x, y));
             }
+            return reached;
         }
     }
 }

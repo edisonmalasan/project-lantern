@@ -126,7 +126,7 @@ new = 'return BlockKind.Stone;'
 [[break]]
 name = "a saved Plan with Crumb is opened"
 file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
-old = 'if (kind > FindKind.Peg)'
+old = 'if (!Enum.IsDefined(typeof(FindKind), kind))'
 new = 'if (kind > FindKind.PipeMouth)'
 
 [[break]]

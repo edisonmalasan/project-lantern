@@ -61,7 +61,7 @@ old = '''
 if (Array.Exists(columns, waysIn.Contains)
                 || '''
 new = '''
-if (('''
+if ('''
 
 [[break]]
 name = "stairs only where a burrow is"

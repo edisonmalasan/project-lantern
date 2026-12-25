@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -239,7 +240,7 @@ namespace Lantern.Rules
             for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 var kind = (FindKind)reader.ReadByte();
-                if (kind > FindKind.Peg)
+                if (!Enum.IsDefined(typeof(FindKind), kind))
                     throw new InvalidDataException($"The Plan has a find this game does not know: {kind}.");
                 plan.Finds.Add(new Find(kind, ReadSpot(), reader.ReadInt32()));
             }

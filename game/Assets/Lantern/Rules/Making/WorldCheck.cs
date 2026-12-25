@@ -18,6 +18,8 @@ namespace Lantern.Rules
         // Of the drawn pieces of the side lands: the row of the ground in each of their columns, and where their frame is.
         private readonly Dictionary<int, int> drawnSurface = new Dictionary<int, int>();
         private readonly HashSet<Spot> drawnFrame = new HashSet<Spot>();
+        // The pot in the Leaning Tower's niche: two friends reach it, one hanging from the other.
+        private readonly HashSet<Spot> onlyForTwo = new HashSet<Spot>();
 
         /// <summary>One line for each check that failed, beginning with its number. Empty for a good World.</summary>
         public static IReadOnlyList<string> Failures(World world, WorldPlan plan, WorldRecipe recipe)
@@ -39,12 +41,16 @@ namespace Lantern.Rules
             {
                 stallPlot = WorldMaker.StallPlotIn(PartOf(MeadowKind.StallPlot), recipe.FlatRow);
                 crookedHouse = WorldMaker.CrookedHouseIn(PartOf(MeadowKind.CrookedHouse), recipe.FlatRow);
-                foreach ((_, _, SideDrawing drawing, int x, int i) in WorldMaker.DrawnColumns(SideLayout.Draw(plan.Seed, plan.Attempt)))
+                foreach ((_, SidePart part, SideDrawing drawing, int x, int i) in WorldMaker.DrawnColumns(SideLayout.Draw(plan.Seed, plan.Attempt)))
                 {
                     drawnSurface.Add(x, recipe.FlatRow + drawing.SurfaceAt(i));
                     for (int rise = drawing.Low; rise <= drawing.High; rise++)
+                    {
                         if (drawing.At(i, rise) == 'E')
                             drawnFrame.Add(new Spot(x, recipe.FlatRow + rise));
+                        if (drawing.At(i, rise) == 'p' && part.Kind == SideKind.LeaningTower)
+                            onlyForTwo.Add(new Spot(x, recipe.FlatRow + rise));
+                    }
                 }
             }
         }
@@ -161,7 +167,7 @@ namespace Lantern.Rules
                         return $"{find} is where something else is";
                 }
             foreach (Find find in plan.Finds)
-                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsHidden(find.Kind) && !IsAtHand(find) && !IsUnderClearIce(find))
+                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsHidden(find.Kind) && !IsAtHand(find) && !IsUnderClearIce(find) && !onlyForTwo.Contains(find.Spot))
                     return $"no way to {find} and back";
             return null;
         }

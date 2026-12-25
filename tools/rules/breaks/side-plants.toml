@@ -294,3 +294,9 @@ name = 'only a cactus grows higher'
 file = 'game/Assets/Lantern/Rules/WorldObjects.cs'
 old = 'there.Kind != ObjectKind.Cactus || there.Height'
 new = 'there.Height'
+
+[[break]]
+name = 'no herb up on the cliffs of the run'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = ' || IsOnACliff(x, drawn[x]))'
+new = ')'

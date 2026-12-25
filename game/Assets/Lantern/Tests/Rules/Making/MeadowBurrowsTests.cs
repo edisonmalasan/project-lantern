@@ -65,6 +65,9 @@ namespace Lantern.Tests.Rules
                     open++;
                     Assert.IsTrue(walk.ReachesAndReturns(new Spot(face, Flat)), $"{of}: into {bank}");
                     bool meets = false;
+                    int[] own = Enumerable.Range(0, Flat - Lowest + 1).Select(down => MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down)).ToArray();
+                    Assert.IsFalse(shafts.Any(shaft => shaft.Any(x => own.Contains(x - 1) || own.Contains(x) || own.Contains(x + 1))),
+                        $"{of}: the stairs of {bank} meet a way down");
                     for (int down = 0; down <= Flat - Lowest; down++)
                     {
                         int x = MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down), stair = Flat - down, floor = FloorAt(world, plan, x);
@@ -72,6 +75,9 @@ namespace Lantern.Tests.Rules
                         // they meet it is a burrow like any other.
                         if (stair > 181 || floor < stair)
                             stairs.Add(x);
+                        // One walks down them, also where a burrow has taken the ground away.
+                        if (floor < stair)
+                            Assert.AreNotEqual(BlockKind.None, world[new Spot(x, stair - 1)].Kind, $"{of}: a hole in the stairs at {x}");
                         meets |= stair <= 181 && floor != stair;
                     }
                     // They end in a burrow, not in the ground.
@@ -79,6 +85,8 @@ namespace Lantern.Tests.Rules
                         $"{of}: the stairs of {bank} end nowhere");
                 }
                 stairs.UnionWith(shafts.SelectMany(shaft => shaft));
+                foreach (Area den in dens)
+                    Assert.IsFalse(stairs.Any(x => den.Around(1).HasColumn(x)), $"{of}: {den} lies under a way in");
                 CheckRoofs(world, plan, walk, stairs, x => shafts.Any(shaft => shaft.Contains(x)), dens, of);
                 // Of the burrows alone, without the stairs and Crumb's pocket.
                 floors += Enumerable.Range(From, To - From + 1).Where(x => x != 400 && !stairs.Contains(x))

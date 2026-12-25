@@ -141,3 +141,21 @@ name = "the stair leads into the City's chamber"
 file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
 old = '            CutTunnel(isCityRight ? shaft : from, isCityRight ? to : shaft + recipe.ShaftWidth - 1, city, recipe.TunnelHeight);'
 new = '            ;'
+
+[[break]]
+name = 'each way from the highest row has a slot of its own'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'slots.Remove(slot);'
+new = ''
+
+[[break]]
+name = 'the City is on the side where it is'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'bool isCityRight = recipe.CitySlots.Contains(right.Slot);'
+new = 'bool isCityRight = !recipe.CitySlots.Contains(right.Slot);'
+
+[[break]]
+name = 'a way down keeps its floor'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs'
+old = 'recipe.Areas.Length > 0 && x <= entrance.Right; x++)'
+new = 'false; x++)'

@@ -176,6 +176,10 @@ namespace Lantern.Rules
                     CutTunnel(entrance.X, inside.X - 1, chamber.Floor);
                 else if (entrance.Right > inside.Right)
                     CutTunnel(inside.Right + 1, entrance.Right, chamber.Floor);
+                // Its lowest Platform is one jump over its floor, which the way to the next chamber may have taken away.
+                for (int x = entrance.X; recipe.Areas.Length > 0 && x <= entrance.Right; x++)
+                    if (world[new Spot(x, chamber.Floor - 1)].Kind == BlockKind.None)
+                        LayPlatform(new Area(x, chamber.Floor - 1, 1, 1));
             }
         }
 
