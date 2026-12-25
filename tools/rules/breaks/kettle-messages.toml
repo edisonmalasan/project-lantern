@@ -63,8 +63,8 @@ new = "luck(player));"
 [[break]]
 name = "coins only leaves out what was swallowed"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = "kind != MobKind.Gulp || coinsOnly)"
-new = "kind != MobKind.Gulp)"
+old = "if (coinsOnly)"
+new = "if (false)"
 
 [[break]]
 name = "coins only is coins"

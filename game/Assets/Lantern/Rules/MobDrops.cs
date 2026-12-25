@@ -24,7 +24,7 @@ namespace Lantern.Rules
             if (mob.Material != ItemKind.None)
                 lines.Add(new LootLine(mob.Material, mob.MaterialFrom, mob.MaterialTo, Odds.Always));
             if (mob.Second != ItemKind.None)
-                lines.Add(new LootLine(mob.Second, 1, 1, Odds.SecondThing));
+                lines.Add(new LootLine(mob.Second, mob.SecondCount, mob.SecondCount, Odds.SecondThing));
             // For whoever caught it: surely, and nobody's bad luck counts.
             if (kind == MobKind.LuckyGulp)
                 lines.Add(new LootLine(mob.Special, 1, 1, Odds.Always));
@@ -62,17 +62,25 @@ namespace Lantern.Rules
             Loot loot = Loot.Roll(coinsOnly ? new[] { lines[0] } : lines, badLuck, rolls, luck);
             if (kind == MobKind.LuckyGulp)
                 loot.Coins = Math.Max(0, loot.Coins - trail);
-            if (kind != MobKind.Gulp || coinsOnly)
+            if (coinsOnly)
                 return loot;
-            if (inside == Swallowed.LostThing)
+            if (kind == MobKind.LooseEnd && badLuck.Happens(Odds.SecondThing, null, rolls, luck))
+                AddPot(Finds.Lands.Single(one => one.Land == LandKind.SingingDunes).Place, 2);
+            if (kind == MobKind.Gulp)
             {
-                Loot pot = Finds.Pot(Finds.Roofline, 1, lightIsFull: true, rolls, luck);
+                if (inside == Swallowed.LostThing)
+                    AddPot(Finds.Roofline, 1);
+                else
+                    loot.Things.Add(GulpInside.Of(inside).Gives);
+            }
+            return loot;
+
+            void AddPot(FindPlace place, int step)
+            {
+                Loot pot = Finds.Pot(place, step, lightIsFull: true, rolls, luck);
                 loot.Coins += pot.Coins;
                 loot.Things.AddRange(pot.Things);
             }
-            else
-                loot.Things.Add(GulpInside.Of(inside).Gives);
-            return loot;
         }
     }
 }

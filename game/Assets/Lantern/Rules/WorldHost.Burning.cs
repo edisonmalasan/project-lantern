@@ -45,7 +45,8 @@ namespace Lantern.Rules
             switch (body.On)
             {
                 case HitOn.Mob:
-                    return MobsThere.Has(body.Number) && MobsThere[body.Number].Health > 0 && MobsThere[body.Number].Act != MobAct.Thing;
+                    return MobsThere.Has(body.Number) && MobsThere[body.Number].Health > 0 && MobsThere[body.Number].Act != MobAct.Thing
+                        && MobsThere[body.Number].Act != MobAct.Flag;
                 case HitOn.Snare:
                     return false;
                 default:
@@ -135,7 +136,8 @@ namespace Lantern.Rules
             if (target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0)))
                 return;
             HitTarget burns = WhatBurns(target);
-            Hurt(target, leap.Player, Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock), leap.FromX);
+            if (Hurt(target, leap.Player, Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock), leap.FromX).NewBody)
+                return;
             SetAlight(burns, leap.Player, Burn.Candle);
         }
 

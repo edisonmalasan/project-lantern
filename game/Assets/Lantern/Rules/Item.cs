@@ -120,7 +120,11 @@ namespace Lantern.Rules
         WhiteHide = 113,
         Claw = 114,
         HoldYourBreath = 115,
-        SummerGem = 116
+        SummerGem = 116,
+        // 117 to 119 are given out as well.
+        BucketAndSpade = 120,
+        Bandage = 121,
+        ShoppingList = 122
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -265,7 +269,12 @@ namespace Lantern.Rules
             new Item(ItemKind.WhiteHide, "White hide", ItemGroup.Material, 2, Many),
             new Item(ItemKind.Claw, "Claw", ItemGroup.Material, 2, Many),
             new Item(ItemKind.HoldYourBreath, "Hold Your Breath", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.SummerGem, "Summer gem", ItemGroup.Material, 2, Many)
+            new Item(ItemKind.SummerGem, "Summer gem", ItemGroup.Material, 2, Many),
+            // Not here yet: 117 to 119.
+            null, null, null,
+            new Item(ItemKind.BucketAndSpade, "Bucket and Spade", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.Bandage, "Bandage", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.ShoppingList, "Shopping List", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -281,7 +290,7 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
-                or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
+                or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
                 or ItemKind.HoldYourBreath => Rarity.Chiming,
             _ => Rarity.Quiet

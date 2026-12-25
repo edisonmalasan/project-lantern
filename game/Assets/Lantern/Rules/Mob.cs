@@ -27,7 +27,9 @@ namespace Lantern.Rules
         StillComing = 35,
         NineBreaths = 36,
         // 37 is given out.
-        SummerBeetle = 38
+        SummerBeetle = 38,
+        SandGulp = 39,
+        LooseEnd = 43
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -129,6 +131,8 @@ namespace Lantern.Rules
         public readonly float RestsWide, RestsHigh;
         /// <summary>How much of its material it drops.</summary>
         public readonly int MaterialFrom, MaterialTo;
+        /// <summary>How much of its second thing, when it drops it.</summary>
+        public readonly int SecondCount;
 
         // What it is from so much health down, the lowest first.
         private readonly (int From, Mob Line)[] later;
@@ -214,7 +218,8 @@ namespace Lantern.Rules
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
-            CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1, int weakTop = 1, bool leftAlone = false,
+            int secondCount = 1, CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1,
+            int weakTop = 1, bool leftAlone = false,
             params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
@@ -224,6 +229,7 @@ namespace Lantern.Rules
             MaterialFrom = materialFrom;
             MaterialTo = materialTo;
             HollowFront = hollowFront;
+            SecondCount = secondCount;
             WeakTop = weakTop;
             IsLeftAlone = leftAlone;
             this.later = later;
@@ -348,8 +354,25 @@ namespace Lantern.Rules
             new Mob(MobKind.SummerBeetle, "Summer Beetle", stage: 2, health: 20, hits: 2, hit: 0, width: 1, height: 0.8f,
                 speed: 3, warning: 0, rest: 0, restAfterWall: 0, sight: 8, threadSight: 0, coins: 0,
                 material: ItemKind.SummerGem, second: ItemKind.None, special: ItemKind.None, moves: MobMoves.Climbs,
-                holdsThread: false, leftAlone: true)
+                holdsThread: false, leftAlone: true),
+            // It has always eaten a sandcastle, so GulpInside has nothing for it. Hit, it runs apart: SandGulp.
+            new Mob(MobKind.SandGulp, "Sand Gulp", stage: 2, health: 40, hits: 4, hit: 26, width: 1.2f, height: 1, speed: 2.5f,
+                warning: 0.6f, rest: 1.2f, restAfterWall: 1.2f, attack: new LeapShape(far: 5, high: 3, takes: 0.7f),
+                sight: 10, threadSight: 0, coins: 6, material: ItemKind.Jelly, second: ItemKind.Sand, secondCount: 3,
+                special: ItemKind.BucketAndSpade, moves: MobMoves.Hops,
+                hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f)),
+            LooseEndLine()
         };
+
+        private static Mob LooseEndLine()
+        {
+            var arm = new ArmShape(far: 4, high: 1, lasts: 0.2f);
+            Mob WithArms(float rest, params (int From, Mob Line)[] later) => new Mob(MobKind.LooseEnd, "Loose End",
+                stage: 2, health: 40, hits: 4, hit: 26, width: 1, height: 1.9f, speed: 4, warning: 0.6f, rest: rest,
+                restAfterWall: rest, attack: arm, sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage,
+                second: ItemKind.None, special: ItemKind.ShoppingList, later: later);
+            return WithArms(1.4f, (20, WithArms(2)));
+        }
 
         // Lower after four of its coats, and under the last one the general on foot.
         private static Mob SevenCoatsLine()
@@ -369,6 +392,13 @@ namespace Lantern.Rules
         }
 
         private static readonly Dictionary<MobKind, Mob> ByKind = All.ToDictionary(mob => mob.Kind);
+
+        // Its health alone cannot tell this body from the last ten health of the mummy.
+        public static readonly Mob WoundPot = new Mob(MobKind.LooseEnd, "Loose End", stage: 2, health: 10, hits: 1,
+            hit: 0, width: 1, height: 1.5f, speed: 2.5f, warning: 0, rest: 0, restAfterWall: 0,
+            sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage, second: ItemKind.None,
+            special: ItemKind.ShoppingList, moves: MobMoves.Hops,
+            hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f, step: 1));
 
         public static Mob Of(MobKind kind) => ByKind.TryGetValue(kind, out Mob mob)
             ? mob
