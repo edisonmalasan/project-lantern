@@ -126,6 +126,8 @@ Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that con
 
 ### Test the rules without Unity
 
+**Not on the development PC for now** (decision 56, it crashes): push, and GitHub's `rules` run says whether it compiles and passes. This covers every command that starts `dotnet` or Unity, also `tools/check.py --only compile`.
+
 ```powershell
 python tools/rules.py              # all of them
 python tools/rules.py WorldTests   # only those whose name contains this
@@ -324,6 +326,8 @@ Arrows to friends, pings, and the lists of characters and Worlds, so far without
 - `Chooser.Rows` makes the rows of either list from what `Saves` lists. It gives numbers and reasons, never words. Make it once when the screen opens; pressing Play looks again.
 
 ### Check without Unity
+
+**Not on the development PC for now** (decision 56, it crashes): push, and GitHub's `rules` run says whether it compiles and passes. This covers every command that starts `dotnet` or Unity, also `tools/check.py --only compile`.
 
 ```powershell
 python tools/check.py --library PATH   # PATH: a game/Library folder Unity made; leave it out if this copy has one
