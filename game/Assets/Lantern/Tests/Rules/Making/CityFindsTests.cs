@@ -63,6 +63,9 @@ namespace Lantern.Tests.Rules
                 foreach (FindKind kind in Strewn)
                     foreach (Spot spot in made.All(kind))
                     {
+                        // Those on the pieces of the side lands are SidePiecesTests': one of them is only for two.
+                        if (kind == FindKind.Pot && spot.Y > 190 && (spot.X < 208 || spot.X > 591))
+                            continue;
                         // One lies in a niche of clear ice: SidePiecesTests.
                         Assert.IsTrue(made.IsAtHand(spot) || kind == FindKind.Pot && made.World[new Spot(spot.X, spot.Y - 1)].Kind == BlockKind.ClearIce, $"{made.Of}: no way to {kind} at {spot} and back");
                         Assert.AreEqual(BlockKind.None, made.World[spot].Kind, $"{made.Of}: {kind} at {spot}");

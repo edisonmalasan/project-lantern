@@ -235,6 +235,9 @@ namespace Lantern.Tests.Rules
                 // Below are the pots of the City.
                 if (find.Kind != FindKind.Pot && find.Kind != FindKind.Bed && find.Kind != FindKind.Tree || find.Spot.Y < Down)
                     continue;
+                // The pieces of the side lands have pots too: SidePiecesTests.
+                if (find.Kind == FindKind.Pot && (find.Spot.X < From || find.Spot.X > To))
+                    continue;
                 Assert.That(find.Spot.X, Is.InRange(From, To), $"{of}: {find}");
                 Assert.IsTrue(made.IsAtHand(find.Spot), $"{of}: {find}");
             }
