@@ -477,7 +477,7 @@ namespace Lantern.Tests.Rules
             Pc reed = AmongEverything();
             List<byte[]> requests = OneOfEach(reed);
             reed.ToHost.Cut();
-            Assert.AreEqual(16, requests.Select(request => request[0]).Distinct().Count());
+            Assert.AreEqual(17, requests.Select(request => request[0]).Distinct().Count());
             foreach (byte[] request in requests)
             {
                 byte[] bag = HostsBag(reed).Pack();
