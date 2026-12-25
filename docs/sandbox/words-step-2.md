@@ -531,6 +531,9 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `night.dawn.one` | Everything wanders home. One pair. | |
 | `night.dawn.none` | Everything wanders home. | No pair at all |
 | `shop.tickets` | {number} tickets | A price at the stall |
+| `refuse.tickets` | {number} tickets short | |
+| `refuse.tickets.one` | 1 ticket short | |
+| `shop.soon` | soon | Under what hangs there pale |
 
 **Why the stall cannot open.** Under `night.no_stall_left` or `_right`, for the same 10 seconds: the first of these that is true, with its second line. The night comes in a later Dim, and the place is looked at again then. So no line promises that it opens the very next time: there may be a second reason.
 
@@ -539,10 +542,6 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `night.wait_floor` | There are holes in its ground. | Fill them with whole Blocks, flat as before. | A floor cell is missing, loose or not full |
 | `night.wait_air` | Something is standing in its place. | Clear the place, up to 14 Blocks high. | A Block or an object is in the way |
 | `night.wait_built` | Something is built too near. | Leave 10 Blocks free on every side. | 10 Blocks away or less |
-| `night.wait_home` | Somebody's home is too near. | A home must be 40 Blocks away. | Less than 40, also while it is being mended |
-| `refuse.tickets` | {number} tickets short | |
-| `refuse.tickets.one` | 1 ticket short | |
-| `shop.soon` | soon | Under what hangs there pale |
 
 ### Making a character: the mask, not the lamp
 
