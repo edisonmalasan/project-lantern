@@ -1,0 +1,29 @@
+[[break]]
+name = 'mob-attacks: a rush goes no further than its shape'
+file = 'game/Assets/Lantern/Rules/Rush.cs'
+old = 'while (left > 0 && shape.Far - gone > CellCast.Hair)'
+new = 'while (left > 0 && gone < 1000)'
+
+[[break]]
+name = 'mob-attacks: it falls in the middle of the gap'
+file = 'game/Assets/Lantern/Rules/Rush.cs'
+old = 'RunTo(x + way * step / 2);'
+new = ';'
+
+[[break]]
+name = 'weapons: an edge stops the step'
+file = 'game/Assets/Lantern/Rules/Stride.cs'
+old = 'else if (grounded && GroundIn(world, column, bottom) == null)'
+new = 'else if (false)'
+
+[[break]]
+name = 'weapons: in the air there is no edge'
+file = 'game/Assets/Lantern/Rules/Stride.cs'
+old = 'else if (grounded && GroundIn'
+new = 'else if (GroundIn'
+
+[[break]]
+name = 'weapons: a ramp down is no edge'
+file = 'game/Assets/Lantern/Rules/Stride.cs'
+old = 'return below.CarriesFeet && (below.Shape == BlockShape.RisesRight || below.Shape == BlockShape.RisesLeft) ? below.Kind : (BlockKind?)null;'
+new = 'return null;'
