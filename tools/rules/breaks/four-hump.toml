@@ -1,0 +1,336 @@
+[[break]]
+name = "Four-Hump holds the thread"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "special: ItemKind.None, holdsThread: false, leftAlone: true)\n"
+new = "special: ItemKind.None, holdsThread: true, leftAlone: true)\n"
+
+[[break]]
+name = "Helpers hunt Four-Hump"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "special: ItemKind.None, holdsThread: false, leftAlone: true)\n"
+new = "special: ItemKind.None, holdsThread: false, leftAlone: false)\n"
+
+[[break]]
+name = "Four-Hump takes damage"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "\"Four-Hump\", stage: 2, health: 0"
+new = "\"Four-Hump\", stage: 2, health: 1"
+
+[[break]]
+name = "the day shares change"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "(MobKind.SandGulp, 70)"
+new = "(MobKind.SandGulp, 60)"
+
+[[break]]
+name = "the Camel comes too often"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "(MobKind.PantomimeCamel, 35)"
+new = "(MobKind.PantomimeCamel, 45)"
+
+[[break]]
+name = "Loose End is rarer below"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "(MobKind.LooseEnd, 70)"
+new = "(MobKind.LooseEnd, 50)"
+
+[[break]]
+name = "the sandstorm calls the wrong Mob"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "Weather.Sandstorm, (MobKind.NobodysTracks"
+new = "Weather.Sandstorm, (MobKind.SandGulp"
+
+[[break]]
+name = "Four-Hump comes at night"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "MobKind.FourHump, new[] { MobTime.Day }"
+new = "MobKind.FourHump, new[] { MobTime.Night }"
+
+[[break]]
+name = "a trip starts at night"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "time.IsDim || "
+new = ""
+
+[[break]]
+name = "a trip starts without a landing"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "!(FourHump.Water(world, objects, plan, centre) is Spot water)"
+new = "!((FourHump.Water(world, objects, plan, centre) ?? (Spot?)centre) is Spot water)"
+
+[[break]]
+name = "allow encounters beside a lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "ForSpawn, lit, alike"
+new = "ForSpawn, Array.Empty<Spot>(), alike"
+
+[[break]]
+name = "ignore nearby enemies"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "<= 9"
+new = "< 0"
+
+[[break]]
+name = "a failed trip stays on the list"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "MobTakenAway(id);"
+new = ""
+
+[[break]]
+name = "first encounter is late"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "Elapsed < 15 ? 15"
+new = "Elapsed < 16 ? 16"
+
+[[break]]
+name = "second encounter is late"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "Elapsed < 35 ? 35"
+new = "Elapsed < 36 ? 36"
+
+[[break]]
+name = "terrain allows an extra second"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "blocked >= 10"
+new = "blocked >= 11"
+
+[[break]]
+name = "progress never resets the terrain clock"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "blocked = 0;"
+new = ""
+
+[[break]]
+name = "enemy stops expire separately"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "blocked = 0;"
+new = "blocked = frightened = 0;"
+
+[[break]]
+name = "enemies stop the trip early"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "frightened >= 20"
+new = "frightened >= 19"
+
+[[break]]
+name = "three steps up are too many"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "feet.Y + 3; y"
+new = "feet.Y + 2; y"
+
+[[break]]
+name = "a step down of four is safe"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "feet.Y - 3; y"
+new = "feet.Y - 4; y"
+
+[[break]]
+name = "a gap of five is safe"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "landing - nose) > 4"
+new = "landing - nose) > 5"
+
+[[break]]
+name = "a gap of four is too wide"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "landing - nose) > 4"
+new = "landing - nose) > 3"
+
+[[break]]
+name = "the tail rises through a ceiling"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "Math.Min(feet.X, x) - 2"
+new = "Math.Min(feet.X, x) - 1"
+
+[[break]]
+name = "always walk to the right"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "right.Count >= left.Count"
+new = "right.Count >= 0"
+
+[[break]]
+name = "prefer the higher column in a tie"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "away - 110), x"
+new = "away - 110), -x"
+
+[[break]]
+name = "skip a landing exactly one hundred columns away"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "away < 100"
+new = "away <= 100"
+
+[[break]]
+name = "water on stone"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "!floor.CarriesFeet || floor.Kind != BlockKind.Sand && floor.Kind != BlockKind.PackedSand"
+new = "!floor.CarriesFeet"
+
+[[break]]
+name = "a roof blocks only after stepping out"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "if (landing != nose)"
+new = "if (false)"
+
+[[break]]
+name = "a player can strike the caravan without ending the trip"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "IntoADune(target.Number);"
+new = ""
+
+[[break]]
+name = "fallen friends receive chests"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "!guest.Stands || "
+new = ""
+
+[[break]]
+name = "twelve Blocks is too far"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "body.IsWithin(12,"
+new = "body.IsWithin(11.99f,"
+
+[[break]]
+name = "too far away still earns a chest"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "body.IsWithin(12,"
+new = "body.IsWithin(12.2f,"
+
+[[break]]
+name = "rejoining reveals every chest"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "if (pair.Value.Owner == guest.Who.Id)"
+new = "if (true)"
+
+[[break]]
+name = "a stranger can open by address"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = " || entry.Owner != guest.Who.Id"
+new = ""
+
+[[break]]
+name = "open a chest from afar"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = " || !asked.There.Reaches(entry.At)"
+new = ""
+
+[[break]]
+name = "an opened chest gives money twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "entry.Coins = 0;"
+new = ""
+
+[[break]]
+name = "a chest loses the coins"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "new Loot { Coins = coins }"
+new = "new Loot()"
+
+[[break]]
+name = "a full bag empties the chest"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "refusal = Refusal.Changed;"
+new = "entry.Contents = new Chest();"
+
+[[break]]
+name = "a chest lasts past the deadline"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "if (entry.Left > 1e-8)"
+new = "if (entry.Left >= 0)"
+
+[[break]]
+name = "the remainder of a long tick is free"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "personal.All[key].Left -= since;"
+new = ""
+
+[[break]]
+name = "no news on expiry"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "TellPersonal(guest, pair.Key, entry.At, PersonalNews.Gone);"
+new = "continue;"
+
+[[break]]
+name = "the old open chest stays on screen"
+file = "game/Assets/Lantern/Rules/WorldGuest.Personal.cs"
+old = "if (openedPersonal.Remove(key, out Chest old))"
+new = "if (openedPersonal.TryGetValue(key, out Chest old))"
+
+[[break]]
+name = "a second look shows the first contents"
+file = "game/Assets/Lantern/Rules/WorldGuest.Personal.cs"
+old = "there.Become(chest);"
+new = "return;"
+
+[[break]]
+name = "a reward lasts a second less"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "double Left = 300"
+new = "double Left = 299"
+
+[[break]]
+name = "the saved contents refill"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "entry.Contents.Pack()"
+new = "new Chest().Pack()"
+
+[[break]]
+name = "restore all five minutes"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "Left = seconds"
+new = "Left = 300"
+
+[[break]]
+name = "the money is forgotten on reopening"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "writer.Write(entry.Coins);"
+new = "writer.Write(0);"
+
+[[break]]
+name = "read an empty address"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "key == Guid.Empty || "
+new = ""
+
+[[break]]
+name = "read a missing owner"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "owner == Guid.Empty || "
+new = ""
+
+[[break]]
+name = "read a chest outside the World"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = " || !world.Contains(at)"
+new = ""
+
+[[break]]
+name = "reload at zero seconds"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "seconds > 0"
+new = "seconds >= 0"
+
+[[break]]
+name = "reload after more than five minutes"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "seconds <= 300"
+new = "seconds <= 301"
+
+[[break]]
+name = "the clock may be NaN"
+file = "game/Assets/Lantern/Rules/PersonalChests.cs"
+old = "!(seconds > 0 && seconds <= 300)"
+new = "seconds <= 0 || seconds > 300"
+
+[[break]]
+name = "forget the personal chests on save"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "world.Personal.Write(writer);"
+new = "writer.Write(0);"
+
+[[break]]
+name = "read personal chests from the previous version"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "version >= PersonalVersion"
+new = "version >= ResidentVersion"
+
