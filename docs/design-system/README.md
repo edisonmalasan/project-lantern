@@ -147,6 +147,8 @@ Anything you can stand on has a lit top edge in `edge`. If it has none, you cann
 
 ## The display and menus
 
+[Wick's workshop, all 64 pictures](audition-verdict.md) lists the 14 icons the Artist can use now, how to keep them clear of danger colours and what to paint next for the Long Meadow.
+
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.
 - No boxes round menu lines. A small flame lights beside the chosen one.
