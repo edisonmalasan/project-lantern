@@ -116,16 +116,16 @@ Add five new entries at the **end** of `ItemKind` (exact numbers taken at merge 
 
 ---
 
-## Questions for the Game Designer (with smallest sensible answers to build on)
+## Game Designer decisions (2026-12-25)
 
 1. **Favourites when placing back walls:** Do `WallBag.Available` and `WallBag.Take` skip favourite stacks for loose walls and Blocks alike?
-   - *Build on meanwhile:* yes — skip favourite stacks for both loose walls and Blocks (matching `Crafting.cs`).
+   - **Decided.** yes — skip favourite stacks for both loose walls and Blocks (matching `Crafting.cs`).
 2. **Order of bag slots when consuming loose walls vs Blocks:** Which stack is consumed first if a player holds two non-favourite stacks?
-   - *Build on meanwhile:* lowest slot number first (the same order `Crafting.UseFromBag` uses), non-favourite loose walls before non-favourite Blocks.
+   - **Decided.** lowest slot number first (the same order `Crafting.UseFromBag` uses), non-favourite loose walls before non-favourite Blocks.
 3. **Does digging-speed bonus (`faster`, e.g. Miner's potion) speed up the hammer, and can a hammer break a back wall behind a Platform?**
-   - *Build on meanwhile:* no digging-speed bonus on the hammer in step 2 (only power 1 = 3/s, power 2 = 6/s); a Platform is a Block (`Kind == BlockKind.Timber`), so it counts as "a Block stands in front of it" and blocks wall placing/breaking until removed.
+   - **Decided.** no digging-speed bonus on the hammer in step 2 (only power 1 = 3/s, power 2 = 6/s); a Platform is a Block (`Kind == BlockKind.Timber`), so it counts as "a Block stands in front of it" and blocks wall placing/breaking until removed.
 4. **Upgrading to `SnipperHammer` when the bag is full:** When crafting the Snipper axe+hammer recipe with a full bag, `Bag.Add` today tries to move the replaced tool (`Hammer`) into the bag and fails if full. Should the free base `Hammer` simply be discarded when replaced by `SnipperHammer`?
-   - *Build on meanwhile:* keep `Bag.Add`'s existing rule when crafting (needs 1 free slot if the old tools stay, or free slots opened by consumed `SnipperIron`/`BrassBar`), and replace in-place only during older-save migration so old saves never fail to open.
+   - **Decided.** apply the usual bag rules after spending the ingredients. Keep both displaced tools. If either fails to fit, refuse the whole craft and leave the bag and gear unchanged. Test with two displaced tools and space for only one. Only the older-save upgrade may replace the free hammer in place.
 
 ---
 

@@ -318,6 +318,8 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 
 **What Crumb pays for one:** a Mob's or a found material half an M, ore, bars and plants a third, ground nothing. In stage 2 that is 3 and 2 coins. Everything else a fifth of its price. Boss pieces, hour metal and things of a Quest cannot be sold.
 
+**Crumb's counter, step 2.** Sell one or the whole pile. Only a swap needs three of one material, all from the chosen pile. A swap is final. Each player can buy back their own sales as whole piles for exactly what Crumb paid until they close the shop. If a hit on either of them closes it, keep that player's list for 60 seconds to reopen it. Close it by choice and the list goes away at once.
+
 **Can coins leave anybody stuck in step 2? No.** Nothing that you need to go on is only for sale: doors, furniture and lamp oil can all be made or found, and Mobs drop coins without end. Only paint, the Rest potion and the Washing Line cost coins and nothing else. The dearest, the Washing Line, is 60 Mobs' worth, about 12 minutes of mixed play by the guess above.
 
 ### Who sells what, steps 5 to 8
