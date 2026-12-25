@@ -31,6 +31,8 @@ import sys
 import time
 import tomllib
 
+import rules
+
 LISTS = "tools/rules/breaks"
 TESTS = "game/Assets/Lantern/Tests/Rules"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -72,7 +74,8 @@ def judge(said, does_not_count=()):
     failed = counted
     if failed:
         return True, ", ".join(failed[:3]) + (f" and {len(failed) - 3} more" if len(failed) > 3 else "")
-    if said.endswith(STOPPED):
+    # It may have waited for its turn all the time, or for a download. That says nothing about the change.
+    if said.endswith(STOPPED) and rules.BEGIN in said:
         return True, "the tests never end"
     if "Test host process crashed" in said:
         return True, "the test run crashes"

@@ -28,6 +28,8 @@ PARTS = 4  # as many as GitHub's machines have cores
 # The slowest classes, slowest first, so that no two of the slowest share a part.
 SLOW = ["CityChambersTests", "CityFindsTests", "MeadowBurrowsTests", "LargerWorldTests", "ChambersOfKindsTests", "CityChecksTests",
         "GreatPlacesTests", "MeadowPlacesTests", "WorldMessagesTests", "MadeWorldTests", "CraftingRandomTests"]
+# Printed when it is this run's turn and all is built. break_rules.py waits for it.
+BEGIN = "The tests begin."
 # No tests found would otherwise count as a pass.
 AT_LEAST_ONE = ["--", "RunConfiguration.TreatNoTestsAsError=true"]
 
@@ -70,12 +72,9 @@ def slowest(results, many=8):
 
 
 def together(command, settings):
-    """Builds once and then runs the parts side by side. What they print comes line by line, as it happens."""
-    code = subprocess.run([dotnet(), "build", str(TESTS), "--nologo", "--verbosity", "quiet"], env=settings).returncode
-    if code:
-        return code
+    """Runs the parts side by side. What they print comes line by line, as it happens."""
     results = pathlib.Path(tempfile.mkdtemp())
-    runs = [subprocess.Popen(command + ["--no-build", "--logger", f"trx;LogFileName={results / f'{part}.trx'}",
+    runs = [subprocess.Popen(command + ["--logger", f"trx;LogFileName={results / f'{part}.trx'}",
                                         "--filter", part_filter(part, PARTS, classes()), *AT_LEAST_ONE],
                              env=settings, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             for part in range(1, PARTS + 1)]
@@ -99,12 +98,16 @@ def together(command, settings):
 def main():
     if len(sys.argv) > 2 or sys.argv[1:2] in (["-h"], ["--help"]):
         sys.exit(__doc__)
-    command = [dotnet(), "test", str(TESTS), "--nologo", "--verbosity", "quiet",
+    command = [dotnet(), "test", str(TESTS), "--nologo", "--verbosity", "quiet", "--no-build",
                "--logger", "console;verbosity=minimal"]
     settings = {**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_CLI_UI_LANGUAGE": "en",
                 # Otherwise helper programs stay in memory after the run, on a PC with 8 GB.
                 "MSBUILDDISABLENODEREUSE": "1", "UseSharedCompilation": "false"}
     with turns.mine("tests of the rules " + "".join(sys.argv[1:2])):
+        code = subprocess.run([dotnet(), "build", str(TESTS), "--nologo", "--verbosity", "quiet"], env=settings).returncode
+        if code:
+            sys.exit(code)
+        print(BEGIN, flush=True)
         if sys.argv[1:] == ["--together"]:
             code = together(command, settings)
         else:
