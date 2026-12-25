@@ -48,6 +48,9 @@ namespace Lantern.Rules
 
         public bool HasTaken(Guid character, Spot find) => taken.Contains((character, find));
 
+        /// <summary>All that this character took once.</summary>
+        internal IEnumerable<Spot> TakenBy(Guid character) => taken.Where(one => one.Item1 == character).Select(one => one.Item2);
+
         /// <summary>Whether everything was found at a Spot of this World.</summary>
         internal bool AreIn(World world) => chests.Keys.Concat(taken).All(one => world.Contains(one.Item2));
 

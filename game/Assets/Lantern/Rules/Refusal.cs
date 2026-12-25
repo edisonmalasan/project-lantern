@@ -34,6 +34,11 @@ namespace Lantern.Rules
         /// <summary>The bag is full.</summary>
         NoRoom = 15,
         /// <summary>No thread can be tied to it: loose ground, a Platform, something in the way, or a friend who hangs from them.</summary>
-        HoldsNoThread = 16
+        HoldsNoThread = 16,
+        // 17 and 18 are given out, to #77.
+        /// <summary>This character took theirs here before. It is there for the others.</summary>
+        TakenAlready = 19,
+        /// <summary>This character has as many spare flames as anybody can use.</summary>
+        HasEnough = 20
     }
 }
