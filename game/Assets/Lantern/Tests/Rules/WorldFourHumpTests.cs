@@ -144,6 +144,38 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobKind.SandGulp, Mobs[Mobs.Ids.Single(other => other != id)].Kind);
         }
 
+        [Test]
+        public void FourHumpSavesOnlyWhatIsLeftUntilTheOriginalDeadline()
+        {
+            CaravanRoad();
+            var body = new Body(270, Ground + 1, 1, 2);
+            var wick = NewCharacter("Wick");
+            WorldGuest here = host.JoinHere(1, wick, body);
+            Assert.Greater(Caravan(), 0);
+            host.Tick(75); // 55 to arrive, then 20 of the 300.
+            Guid key = here.PersonalChests.Keys.Single();
+            here.OpenPersonal(key, body);
+            Chest chest = here.PersonalChest(key);
+            Assert.IsFalse(chest[0].IsNothing);
+            here.TakePersonal(key, 0, body);
+            Assert.IsTrue(chest[0].IsNothing);
+            int coins = wick.Coins;
+            byte[] remaining = chest.Pack();
+            host.Disconnect(1);
+            SavedWorld saved = Reopened(harbour);
+            var again = new WorldHost(saved);
+            again.Rolls = new Rolls(n => throw new AssertionException("No new roll"));
+            WorldGuest back = again.JoinHere(3, wick, body);
+            Assert.AreEqual(key, back.PersonalChests.Keys.Single());
+            again.Tick(279.99);
+            back.OpenPersonal(key, body);
+            CollectionAssert.AreEqual(remaining, back.PersonalChest(key).Pack());
+            Assert.AreEqual(coins, wick.Coins);
+            again.Tick(280);
+            Assert.IsEmpty(back.PersonalChests);
+            Assert.IsNull(back.PersonalChest(key));
+        }
+
         private void AtWater(Pc pc, float x)
         {
             host.See(pc.Player, pc.Body = new Body(x, Ground + 1.75f, 0.8f, 0.8f));

@@ -81,7 +81,7 @@ namespace Lantern.Rules
                         Give(asked.Player, guest, entry.At, new Loot { Coins = coins });
                     }
                 }
-                else if (slot >= Chest.Places || saw == null || !entry.Contents.Send(asked.Bag, Place.InChest(slot), saw))
+                else if (slot >= Chest.Places || saw == null || !entry.Contents.Send(asked.Bag, Lantern.Rules.Place.InChest(slot), saw))
                     refusal = Refusal.Changed;
                 TellPersonal(guest, key, entry.At, PersonalNews.Open, entry.Contents);
             }
