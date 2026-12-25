@@ -29,6 +29,7 @@ namespace Lantern.Rules
         private readonly World world;
         private readonly WorldObjects objects;
         private readonly WorldClock clock;
+        internal long Day => clock.Day;
         private readonly List<RoomWatch> watches = new List<RoomWatch>();
         private SortedDictionary<ResidentKind, Home> homes = new SortedDictionary<ResidentKind, Home>();
 

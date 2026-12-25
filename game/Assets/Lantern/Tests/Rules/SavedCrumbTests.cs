@@ -195,6 +195,190 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void SevenDigsInALargerWorldBringTheBakerToItsFirstLamp([Values(1, 2, 3, 4)] int seed)
+        {
+            var saved = new SavedWorld(Id, "Crumb", WorldMaker.Make((ulong)seed, WorldRecipe.Larger));
+            var host = new WorldHost(saved);
+            Spot lamp = saved.Plan.Finds.Single(one => one.Kind == FindKind.Lamp && one.Spot.Y == 191).Spot;
+            for (int y = 184; y <= 190; y++)
+            {
+                var cut = new Spot(400, y);
+                saved.World[cut] = default;
+                host.Changed(cut);
+            }
+            var body = new Body(400.5f, 183, 1, 2);
+            host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
+                .Hold(ThreadEnd.OnObject(new Spot(400, 182)), body);
+            host.Tick(0.5);
+            host.Tick(2.75);
+            Assert.AreEqual(saved.Plan.Start, host.Crumb.Value.Feet);
+            host.Tick(5);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+            Assert.AreEqual(new Spot(lamp.X + Math.Sign(400 - lamp.X), 191), host.Crumb.Value.Feet);
+        }
+
+        private static WorldHost WakeInPocket(SavedWorld saved)
+        {
+            var host = new WorldHost(saved);
+            var body = new Body(5.5f, 3, 1, 2);
+            host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
+                .Hold(ThreadEnd.OnObject(Pocket), body);
+            host.Tick(0.5);
+            return host;
+        }
+
+        [Test]
+        public void TheBakersFallKeepsTheWorldDayEvenAfterClosing()
+        {
+            SavedWorld saved = Older(true);
+            saved.Clock.Passes(2 * WorldClock.DayLasts);
+            WorldHost host = WakeInPocket(saved);
+            for (int x = 4; x <= 6; x++)
+                saved.World[new Spot(x, 3)] = new Block(BlockKind.Stone);
+            host.Changed(new Spot(5, 3));
+            host.Tick(1);
+            ResidentState it = Open(FileOf(saved)).Residents.Crumb.Value;
+            Assert.AreEqual(ResidentAct.Fallen, it.Act);
+            Assert.AreEqual(2, it.FellOn);
+        }
+
+        private static SavedWorld ShaftToLamp()
+        {
+            SavedWorld saved = Older(true);
+            for (int x = 0; x < 12; x++)
+                if (x != 5)
+                    for (int y = 2; y <= 10; y++)
+                        saved.World[new Spot(x, y)] = new Block(BlockKind.Stone);
+            var lamp = new Spot(1, 11);
+            saved.Plan.Finds.Add(new Find(FindKind.Lamp, lamp));
+            saved.Objects.Put(new WorldObject(ObjectKind.Lamp, lamp));
+            return saved;
+        }
+
+        [Test]
+        public void TheBakerReopensAtTheLipAndTakesTheBankBeforeATunnelToTheLamp()
+        {
+            SavedWorld saved = ShaftToLamp();
+            WorldHost host = WakeInPocket(saved);
+            host.Tick(2.75);
+            Assert.AreEqual(saved.Plan.Start, host.Crumb.Value.Feet);
+            saved.World[new Spot(4, 12)] = new Block(BlockKind.Stone);
+            for (int y = 8; y <= 9; y++)
+                saved.World[new Spot(4, y)] = default;
+            for (int y = 8; y <= 10; y++)
+                saved.World[new Spot(3, y)] = default;
+            host = new WorldHost(Open(FileOf(saved)));
+            host.Tick(1);
+            var bank = new Spot(6, 11);
+            Assert.AreEqual(bank, host.Crumb.Value.Next);
+            host.Tick(1.25);
+            Assert.AreEqual(bank, host.Crumb.Value.Feet);
+            host.Tick(10);
+            Assert.AreEqual(bank, host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+        }
+
+        [TestCase(true, true)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        public void ReopeningBesideTheSameWallDistinguishesADropFromABrokenClimb(bool dropping, bool grip)
+        {
+            SavedWorld saved = ShaftToLamp();
+            WorldHost host = WakeInPocket(saved);
+            host.Tick(dropping ? 1.5 : 0.75);
+            foreach (int x in new[] { 4, 6 })
+                for (int y = grip ? 4 : 2; y <= 6; y++)
+                {
+                    var at = new Spot(x, y);
+                    saved.World[at] = y == 4 ? new Block(BlockKind.Silt) : default;
+                    host.Changed(at);
+                }
+            host.Tick(1.625);
+            host.Tick(2.375);
+            var beside = new Spot(5, 3);
+            Spot? next = dropping ? Pocket : (Spot?)null;
+            Assert.AreEqual(beside, host.Crumb.Value.Feet);
+            Assert.AreEqual(next, host.Crumb.Value.Next);
+            host.Tick(2.5);
+            Assert.AreEqual(dropping ? 0x82 : 2, saved.Residents.Pack()[2]);
+            saved = Open(FileOf(saved));
+            Assert.IsNull(saved.Residents.Crumb.Value.Next);
+            Assert.AreEqual(0, saved.Residents.Crumb.Value.Since);
+            Assert.AreEqual(ResidentAct.ToLamp, saved.Residents.Crumb.Value.Act);
+            host = new WorldHost(saved);
+            host.Tick(10);
+            Assert.AreEqual(beside, host.Crumb.Value.Feet);
+            Assert.AreEqual(next, host.Crumb.Value.Next);
+            host.Tick(10.249);
+            Assert.AreEqual(beside, host.Crumb.Value.Feet);
+            host.Tick(10.25);
+            Assert.AreEqual(dropping ? Pocket : beside, host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+            Assert.AreEqual(2, saved.Residents.Pack()[2]);
+        }
+
+        [Test]
+        public void OnlyTheTwoWalksCanCarryADropInAFile()
+        {
+            SavedWorld saved = Older(true);
+            byte[] stopped = FileOf(saved);
+            WakeInPocket(saved);
+            byte[] awake = FileOf(saved);
+            byte[] WithAct(int act)
+            {
+                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(4).ToArray();
+                int start = file.Length - saved.Residents.Pack().Length;
+                file[start + 2] = (byte)act;
+                if (act == 0x84)
+                    file = file.Concat(new byte[] { 4, 0, 2, 0, 1 }).ToArray();
+                if (act == 0x86)
+                    file = file.Concat(new byte[8]).ToArray();
+                BitConverter.GetBytes(file.Length - start).CopyTo(file, start - 4);
+                return Closed(file);
+            }
+
+            foreach (int act in new[] { 0, 9, 127, 0x80, 0x81, 0x83, 0x85, 0x86, 0x87, 0x88, 0x89, 0xff })
+                Assert.Throws<SaveRefusedException>(() => Open(WithAct(act)), act.ToString());
+            SavedWorld room = Open(WithAct(0x84));
+            ResidentState it = room.Residents.Crumb.Value;
+            Assert.AreEqual(ResidentAct.ToRoom, it.Act);
+            Assert.AreEqual(new Spot(4, 2), it.Door);
+            Assert.IsTrue(it.Right);
+            Assert.IsNull(it.Next);
+            Assert.AreEqual(0x84, room.Residents.Pack()[2]);
+        }
+
+        [Test]
+        public void TheBakerReopensAtTheLipThenAtTheStartOfEachDiagonal()
+        {
+            SavedWorld saved = ShaftToLamp();
+            saved.World[new Spot(3, 11)] = new Block(BlockKind.Stone);
+            WorldHost host = WakeInPocket(saved);
+            host.Tick(2.875);
+            void Reopen(Spot at, Spot next)
+            {
+                Assert.AreEqual(at, host.Crumb.Value.Feet);
+                Assert.AreEqual(next, host.Crumb.Value.Next);
+                saved = Open(FileOf(saved));
+                Assert.AreEqual(at, saved.Residents.Crumb.Value.Feet);
+                Assert.IsNull(saved.Residents.Crumb.Value.Next);
+                host = new WorldHost(saved);
+                host.Tick(10);
+                Assert.AreEqual(10, host.Crumb.Value.Since);
+                Assert.AreEqual(next, host.Crumb.Value.Next);
+                host.Tick(10.249);
+                Assert.AreEqual(at, host.Crumb.Value.Feet);
+                host.Tick(10.375);
+                Assert.AreEqual(next, host.Crumb.Value.Feet);
+            }
+            Reopen(new Spot(5, 11), new Spot(4, 11));
+            Reopen(new Spot(4, 11), new Spot(3, 12));
+            Reopen(new Spot(3, 12), new Spot(2, 11));
+            Assert.AreEqual(ResidentAct.Waiting, Open(FileOf(saved)).Residents.Crumb.Value.Act);
+        }
+
+        [Test]
         public void ASecondBakerOrARecordInTheWrongPlaceIsDamage()
         {
             SavedWorld saved = Older(true);

@@ -14,6 +14,8 @@ namespace Lantern.Rules
         public event System.Action<int> BakerWoke;
         /// <summary>Only for the rescuer (resident.follows).</summary>
         public event System.Action BakerFollows;
+        /// <summary>Once on arrival for those present (resident.waits, resident.waits.do and crumb.no_room).</summary>
+        public event System.Action BakerWaits;
         /// <summary>Show refuse.no_light for one Light. A fresh hold is needed.</summary>
         public event System.Action WakeNeedsLight;
 
@@ -41,7 +43,11 @@ namespace Lantern.Rules
                     ? r.ReadInt32() : (int?)null;
                 return (state, by);
             });
+            bool arrived = it.Act == ResidentAct.Waiting && residents.TryGetValue(it.Kind, out ResidentState was)
+                && was.Act == ResidentAct.ToLamp;
             residents[it.Kind] = it;
+            if (arrived)
+                BakerWaits?.Invoke();
             if (rescuer is int winner)
             {
                 BakerWoke?.Invoke(winner);
