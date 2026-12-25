@@ -1,0 +1,19 @@
+# Two more checks after the review of Nobody's Tracks (#87).
+
+[[break]]
+name = "the fire still takes health from the prints"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "fires.Out(HitTarget.Mob(id));"
+new = ""
+
+[[break]]
+name = "the pack remembers the connection number instead of the character"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = '''pack.Participants.Add(who.Id);
+            if (++pack.Beaten != 3)
+                return false;
+            earlier.AddRange(guests.Keys.Where(id => WhoIs(id) is SavedCharacter who && pack.Participants.Contains(who.Id))'''
+new = '''pack.Participants.Add(new Guid(player, 0, 0, new byte[8]));
+            if (++pack.Beaten != 3)
+                return false;
+            earlier.AddRange(guests.Keys.Where(id => WhoIs(id) is SavedCharacter who && pack.Participants.Contains(new Guid(id, 0, 0, new byte[8])))'''
