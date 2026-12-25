@@ -239,6 +239,14 @@ namespace Lantern.Rules
         /// <summary>Whether such a thing is theirs, in the bag or owed. For BossGifts.Offer.</summary>
         public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Owed.Things.Any(stack => stack.Kind == kind);
 
+        /// <summary>This is theirs from now on: into the bag, and what has no room there is owed to them.</summary>
+        internal void Receives(Stack stack)
+        {
+            Stack rest = Bag.Add(stack);
+            if (!rest.IsNothing)
+                Owed.Add(rest);
+        }
+
         /// <summary>
         /// Puts into the bag what they are owed, as far as there is room. The Host asks this when somebody has come in and
         /// when their bag has changed. Nothing moves while a thief holds something of theirs. True if something moved.

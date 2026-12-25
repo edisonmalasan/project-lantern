@@ -196,7 +196,7 @@ namespace Lantern.Tests.Rules
             }
 
             byte[] backup = disk.Files[Main + ".bak"];
-            disk.Files[Main + ".bak"] = FromVersion(backup, 8);
+            disk.Files[Main + ".bak"] = FromVersion(backup, 9);
             Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
 
             foreach (string name in disk.Files.Keys.ToArray())
@@ -692,7 +692,7 @@ namespace Lantern.Tests.Rules
                 var saves = new Saves(disk);
                 SavedCharacter mine = saves.OpenCharacter(Id).It;
                 // Something is behind what this version knows, as rule 6 says.
-                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 8, 1, 2, 3);
+                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 9, 1, 2, 3);
                 int steps = disk.Steps.Count;
 
                 Refused(SaveRefusal.NewerGame, () => saves.OpenCharacter(Id), ending);
@@ -815,7 +815,7 @@ namespace Lantern.Tests.Rules
                 + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky",
-            // The first Armour, and places to wear it; and the things of the three meadow Mobs.
+            // The first Armour, and places to wear it; and the things of the three meadow Mobs; and what Great-Uncle Gulp gives.
             "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999 ColdIronOre:3:999"
                 + " FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
                 + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999"
@@ -825,7 +825,7 @@ namespace Lantern.Tests.Rules
                 + " Hook:2:99 LampPost:2:99 PaperLantern:2:99 PearlLamp:2:99 SnipperAxe:2:99"
                 + " SnipperHammer:2:99 RopeShot:2:999 BellPick:3:99 Popper:2:99 DinnerBell:2:99 ScrapPick:1:99 Axe:1:99 StreetLamp:2:99 LowNote:2:99 GrumpyBox:2:99 FeltSoles:1:99 SecondKnot:2:99 SpareFuse:2:99 PorchLight:2:99 ButtonMice:2:99 LamplighterCage:2:99 Doorknocker:2:99"
                 + " Jelly:1:999 FlowerSeed:1:999 Honey:1:999 BouncingBoots:1:99 Glowbud:1:999 MeadowSoil:1:999"
-                + " MossWool:1:999 RootHorn:1:999 HardHead:1:99 PatchCloth:1:999 TurnipLantern:1:999 TurnipGrin:1:99 Velvet:1:999 DirtyFingernails:1:99 Acorn:1:999 LamplighterCoat:2:99 LamplighterBoots:2:99 RestPotion:1:99 SleepyBells:2:99; "
+                + " MossWool:1:999 RootHorn:1:999 HardHead:1:99 PatchCloth:1:999 TurnipLantern:1:999 TurnipGrin:1:99 Velvet:1:999 DirtyFingernails:1:99 Acorn:1:999 SoftLanding:2:99 PondOnAStick:2:99 StayThere:2:99 TenDrops:2:99 LittleUncle:2:99 Boat:2:99 AppleTree:2:99 LamplighterCoat:2:99 LamplighterBoots:2:99 RestPotion:1:99 SleepyBells:2:99; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil; "
                 + "WallKind None Stone; "
@@ -838,7 +838,7 @@ namespace Lantern.Tests.Rules
                 + "name 32; "
                 + "World 40000000; "
                 + "ObjectKind None Start Tree ScrapHeap Glowbud OldBed Lampcap FlatStone Pot SpareFlame StreetLamp PipeMouth"
-                + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb; "
+                + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb Boat AppleTree; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky; "
                 + "WearKind None Cage Coat Boots Pick Axe Hammer",
