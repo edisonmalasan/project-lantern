@@ -70,7 +70,7 @@ Four more come from step 5 on, for new kinds of things: [gear and growing](gear-
 | **Brewing Shelf** | Potions |
 | **Clock Bench** | Machines, Accessories from Boss Parts, and joining two Accessories into one for 4 bars, without coins. (Tam does it for coins, without bars) |
 
-They take from every chest within 16 Blocks. The later ones stand well together, so a workshop becomes a room you enjoy building.
+They take from every chest within 16 Blocks **that a player put down.** A found chest does not count: it is something you empty, not a store. The later ones stand well together, so a workshop becomes a room you enjoy building.
 
 **Changed from the Writer's list of ten:** the Smelter, Glass Oven, Tuning Stand and Dawn Forge are not separate. One forge that grows does their work, and "Dawn Forge" is the name of its last step. Fewer things to carry, place and draw.
 
