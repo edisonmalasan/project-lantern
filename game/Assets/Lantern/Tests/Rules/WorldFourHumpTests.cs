@@ -7,7 +7,7 @@ namespace Lantern.Tests.Rules
 {
     public sealed partial class WorldMessagesTests
     {
-        private void Dunes(int left = 0, int right = 319)
+        private void CaravanRoad(int left = 1, int right = 319)
         {
             truth.LowestGround = Ground - 4;
             for (int x = left; x <= right; x++)
@@ -23,7 +23,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void FourHumpWalksAHundredInFiftyWithoutAnAttackTurn()
         {
-            Dunes(120, 262);
+            CaravanRoad(120, 262);
             var turns = new AttackTurns();
             for (int i = 1; i <= 3; i++)
                 Assert.IsTrue(turns.TryTake(20 + i, 1));
@@ -46,7 +46,7 @@ namespace Lantern.Tests.Rules
         [TestCase(0, -4, false)]
         public void FourHumpNeedsASafeWayAcross(int gap, int step, bool crosses)
         {
-            Dunes();
+            CaravanRoad();
             int id = Caravan();
             for (int x = 163; x < 163 + gap; x++)
                 for (int y = Ground - 8; y < Ground; y++)
@@ -63,7 +63,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void FourHumpChecksItsBackUnderTheCeilingAndResetsOnProgress()
         {
-            Dunes();
+            CaravanRoad();
             int id = Caravan();
             truth[new Spot(163, Ground + 2)] = new Block(BlockKind.Stone);
             var ceiling = new Spot(158, Ground + 5);
@@ -83,7 +83,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void FourHumpCountsTwoFoesOnceAndTwoStopsTogether()
         {
-            Dunes();
+            CaravanRoad();
             int id = Caravan();
             int Foe(float x) => Mobs.Add(new MobState(MobKind.Trundler, x, Ground + 1, false));
             int a = Foe(163), b = Foe(164);
