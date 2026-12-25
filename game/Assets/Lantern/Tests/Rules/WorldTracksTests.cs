@@ -42,6 +42,42 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheLastTwoTracksBeatenTogetherPayEveryoneWhoHelpedOnlyOnce()
+        {
+            Dunes();
+            Pc reed = Joined(1);
+            var pack = Tracks(reed);
+            Pc wick = Joined(2);
+            var lucky = new Rolls(n => 0);
+            host.MobBeaten(pack[0], new[] { 1, 2 }, lucky, player => 0);
+            Play(0.5);
+            Assert.AreEqual(1, wick.Character.Bag.CountOf(ItemKind.Bone));
+            Assert.AreEqual(0, wick.Character.Bag.CountOf(ItemKind.ThighBone));
+            host.MobBeaten(pack[1], new[] { 1 }, lucky, player => 0);
+            host.MobBeaten(pack[2], new[] { 1 }, lucky, player => 0);
+            Play(0.5);
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                Assert.AreEqual(pc == reed ? 5 : 3, pc.Character.Bag.CountOf(ItemKind.Bone));
+                Assert.AreEqual(1, pc.Character.Bag.CountOf(ItemKind.ThighBone));
+            }
+        }
+
+        [Test]
+        public void ATrackLeavingAliveIsNotAThirdDefeat()
+        {
+            Dunes();
+            Pc reed = Joined(1);
+            var pack = Tracks(reed);
+            host.MobTakenAway(pack[0]);
+            foreach (int id in pack.Skip(1))
+                host.MobBeaten(id, new[] { 1 }, new Rolls(n => 0), player => 0);
+            Play(0.5);
+            Assert.AreEqual(2, reed.Character.Bag.CountOf(ItemKind.Bone));
+            Assert.AreEqual(0, reed.Character.Bag.CountOf(ItemKind.ThighBone));
+        }
+
+        [Test]
         public void EvenWhenThereAreTwoPlacesLeftUnderTheCapNoTracksCome()
         {
             Dunes();
