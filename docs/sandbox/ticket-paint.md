@@ -29,7 +29,7 @@ Read on `next-playtest` at 137103bb; back walls and rooms on `merge/rooms`, whic
 | A pot with a colour | `Thing.Colour`, one byte, saved and sent already | Item 139 comes with 2J or with this, whichever is first |
 | What has no room in the bag | `Owed` | For the three tools |
 
-**From the Producer:** the three tools as Items, the numbers of three messages, `Messages.Version`, the version of `SaveFile`, `Saves.KnownKinds`. This ticket takes none.
+**From the Producer:** Items 140 Brush, 141 the paint Roller (`PaintRoller` in code: the Snow Roller has the short name), 142 Scraper. Request 60 `Paint`; from the Host 140 its answer, 141 `Painted`. `Messages.Version`, the version of `SaveFile` and `Saves.KnownKinds` are given at the merge.
 
 ## 1. What paint is
 
@@ -271,11 +271,13 @@ Write the failing example first.
 
 ## Still open
 
+Questions 1 and 6 are settled by the Producer (2026-12-25): furniture takes paint with the coatings in 5a; the numbers stand under "What is there already".
+
 | # | Question | Who | What I would do |
 |---|---|---|---|
-| 1 | [The sheet](machines-and-building.md#paint-step-2-coatings-step-5) lets paint go on furniture too, step 2 says Blocks and walls. When? | Producer | With the coatings in 5a. A `Thing` has a colour already, so it needs no new bytes for a Spot |
+| 1 (settled) | [The sheet](machines-and-building.md#paint-step-2-coatings-step-5) lets paint go on furniture too, step 2 says Blocks and walls. When? | Producer | With the coatings in 5a. A `Thing` has a colour already, so it needs no new bytes for a Spot |
 | 2 | Scraper: one Spot, or 3 × 3? | whoever plays first | One. If going back to bare is a chore: 3 × 3 |
 | 3 | The look in section 10: strength at most 10, dull walls, plants left alone | Art Director | A picture of one room in six of the colours, by day and by lamp light |
 | 4 | The missing lines | Writer | – |
 | 5 | Three tools are three places in the bag. Too many? | UI/UX, after the first play | Leave it: each is picked by its number in the quick bar, and nobody has to carry them |
-| 6 | Numbers for Items, messages and versions | Producer | At the merge |
+| 6 (settled) | Numbers for Items, messages and versions | Producer | At the merge |
