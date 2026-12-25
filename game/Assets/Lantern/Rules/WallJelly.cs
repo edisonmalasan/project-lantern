@@ -63,14 +63,21 @@ namespace Lantern.Rules
         /// <summary>How this one hangs; null if it does not.</summary>
         public MobState? HangingOf(int mob) => all.TryGetValue(mob, out Jelly jelly) ? jelly.Hanging : null;
 
-        /// <summary>The jelly has hit it. Gives the push, if there is one.</summary>
-        public MobPush? Hit(World world, WorldObjects objects, int mob, MobState it, float dirX, float dirY, double now)
+        /// <summary>The jelly has hit it: from now on a wall may take hold of it. False for one that nothing moves.</summary>
+        public bool Hit(World world, int mob, MobState it, double now)
         {
             if (!CanBeMoved(world, it))
-                return null;
+                return false;
             if (!all.TryGetValue(mob, out Jelly jelly))
                 all.Add(mob, jelly = new Jelly());
             jelly.HitAt = now;
+            return true;
+        }
+
+        /// <summary>The push of that hit, if there is one. Ask it after TryHang: one that hangs is not pushed.</summary>
+        public MobPush? Push(World world, WorldObjects objects, int mob, MobState it, float dirX, float dirY, double now)
+        {
+            Jelly jelly = all[mob];
             // Its warning shows where the attack will be.
             if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || now < jelly.PushedAt + PushEvery
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))

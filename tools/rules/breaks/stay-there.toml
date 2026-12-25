@@ -285,6 +285,25 @@ old = '''
 new = ')'
 
 [[break]]
+name = "it is pushed before the wall holds it"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = '''            TendJelly();
+            if (MobsThere'''
+new = '            if (MobsThere'
+
+[[break]]
+name = "one that hangs is pushed"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = 'jelly.Hanging != null || it.Act'
+new = 'it.Act'
+
+[[break]]
+name = "one that was taken away is pushed"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'MobsThere.Has(mob) && jelly.Push'
+new = 'jelly.Push'
+
+[[break]]
 name = "whoever moves it moves it off the wall"
 file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
 old = 'MobsThere.Set(mob, hanging.With(MobsThere[mob].Health));'

@@ -197,6 +197,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhomAWallHoldsAtOnceIsNotPushedAndCanBeAsSoonAsItHangsNoLonger()
+        {
+            Wall(164);
+            Pc reed = Shooter();
+            int mob = Dummy(163.2f);
+            Fight(0.5);
+            Shoot(reed, mob);
+            Fight(0.5);
+            Shoot(reed, mob);
+            Assert.AreEqual((1, 0), (hung.Count, pushes.Count));
+
+            truth[new Spot(164, Ground)] = truth[new Spot(164, Ground)].Dug();
+            Fight(0.5);
+            Assert.AreEqual(1, fell.Count);
+            Shoot(reed, mob);
+            Assert.AreEqual((1, 1), (hung.Count, pushes.Count));
+            Assert.AreEqual((163.2f, 165.2f), (pushes[0].Push.FromX, (float)Math.Round(pushes[0].Push.ToX, 3)));
+        }
+
+        [Test]
+        public void WhoHearsThatItHangsMayTakeItAway()
+        {
+            Wall(164);
+            Pc reed = Shooter();
+            int mob = Dummy(163.2f);
+            host.MobHangs += one => host.MobTakenAway(one);
+            Fight(0.5);
+            Shoot(reed, mob);
+            Assert.AreEqual((1, 0, false), (hung.Count, pushes.Count, Mobs.Has(mob)));
+        }
+
+        [Test]
         public void AfterAnotherStopNoWallHoldsItFor3Seconds()
         {
             Wall(164);
