@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -321,6 +322,261 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(back.Guest.PersonalChests);
             Assert.IsNull(back.Guest.PersonalChest(mine));
             Assert.AreEqual(Refusal.NothingThere, back.Guest.OpenPersonal(mine, back.Body));
+        }
+
+        // Three Blocks or less from its body while it walks, and above ground unless said otherwise.
+        [TestCase(MobKind.SummerBeetle, MobAct.Rests, 0.6f, TestName = "FourHumpWalksPast(left alone)")]
+        [TestCase(MobKind.Trundler, MobAct.Thing, 0.6f, TestName = "FourHumpWalksPast(a thing)")]
+        [TestCase(MobKind.Trundler, MobAct.InJar, 0.6f, TestName = "FourHumpWalksPast(in a jar)")]
+        [TestCase(MobKind.SandGulp, MobAct.Flag, 0.6f, TestName = "FourHumpWalksPast(a flag)")]
+        [TestCase(MobKind.NobodysTracks, MobAct.Hidden, 0.6f, TestName = "FourHumpWalksPast(hidden)")]
+        [TestCase(MobKind.SiltDiver, MobAct.Rests, -0.5f, TestName = "FourHumpWalksPast(buried)")]
+        [TestCase(MobKind.LooseEnd, MobAct.WoundPot, 0.6f, TestName = "FourHumpWalksPast(a wound pot)")]
+        [TestCase(MobKind.Trundler, MobAct.OnWall, 0.6f, TestName = "FourHumpWalksPast(on a wall)")]
+        [TestCase(MobKind.Trundler, MobAct.Along, 0.6f, TestName = "FourHumpWalksPast(taken along)")]
+        public void FourHumpIsNotStoppedByWhatNobodySeesOrHurtsNobody(MobKind kind, MobAct act, float up)
+        {
+            CaravanRoad();
+            for (int x = 161; x <= 165; x++)
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Silt);
+            int id = Caravan();
+            Mobs.Add(new MobState(kind, 163, Ground + up, false).Doing(act, 0));
+            host.Tick(1);
+            Assert.AreEqual(162.5f, Mobs[id].X);
+        }
+
+        [Test]
+        public void FourHumpStopsForASandGulpFromTheMomentItComesOutBesideIt()
+        {
+            CaravanRoad();
+            int id = Caravan();
+            int gulp = Mobs.Add(new MobState(MobKind.SandGulp, 164, Ground + 0.5f, false).Doing(MobAct.Flag, 0));
+            host.Tick(1);
+            Assert.AreEqual(162.5f, Mobs[id].X);
+            Mobs.Set(gulp, Mobs[gulp].Doing(MobAct.Rests, 1));
+            host.Tick(2);
+            Assert.AreEqual(162.5f, Mobs[id].X);
+        }
+
+        [TestCase(ItemKind.StayThere)]
+        [TestCase(ItemKind.UnderGlass)]
+        public void FourHumpIsADuneAtADirectHitThatDoesNothingElseToIt(ItemKind weapon)
+        {
+            CaravanRoad();
+            Pc reed = JoinedHere(1, 158, Armed(weapon));
+            int id = Caravan();
+            var done = new List<string>();
+            host.MobPushed += (mob, push) => done.Add("pushed");
+            host.MobHangs += mob => done.Add("hung");
+            host.MobCaught += mob => done.Add("caught");
+            MobAct? gone = null;
+            reed.Guest.MobGone += (number, last, how) =>
+            {
+                if (number == id)
+                    gone = last.Act;
+            };
+            Fight(0.3);
+            Shoot(reed, id, weapon: weapon);
+            Fight(0.5);
+            Assert.IsFalse(Mobs.Has(id));
+            Assert.AreEqual(MobAct.Thing, gone);
+            CollectionAssert.IsEmpty(done);
+            Assert.IsEmpty(host.Jars);
+        }
+
+        [Test]
+        public void FourHumpIsLeftAloneByAHelper()
+        {
+            CaravanRoad();
+            Pc reed = Attacker(true, 160.5f, ItemKind.WalkingKettle);
+            int id = Caravan();
+            Helper kettle = CallKettle(reed);
+            bool butted = false;
+            Fight(4, () => butted |= kettle.Mood == HelperMood.Butts);
+            Assert.IsFalse(butted);
+            Assert.IsTrue(Mobs.Has(id));
+        }
+
+        [Test]
+        public void FourHumpIsLeftAloneByAJarsRing()
+        {
+            CaravanRoad();
+            Pc reed = JoinedHere(1, 155, Armed(ItemKind.UnderGlass));
+            int id = Caravan();
+            int jarred = Dummy(157), other = Dummy(156);
+            Fight(0.5);
+            ThrowsAt(reed, jarred);
+            Fight(0.5);
+            int before = Mobs[other].Health;
+            Strikes(reed, jarred);
+            Fight(0.5);
+            Assert.AreEqual(4, before - Mobs[other].Health, "it rang");
+            Assert.IsTrue(Mobs.Has(id));
+        }
+
+        [Test]
+        public void FourHumpIsLeftAloneByTheBumpOfADraggedJar()
+        {
+            CaravanRoad();
+            Pc reed = JoinedHere(1, 161, Armed(ItemKind.UnderGlass));
+            CaughtAndHeldFrom(reed, 156);
+            int other = Dummy(160), id = Caravan();
+            Ticks(40);
+            Assert.AreEqual(10, Lost(other), "it bumped");
+            Assert.IsTrue(Mobs.Has(id));
+        }
+
+        [Test]
+        public void FourHumpIsLeftAloneByLeapingFire()
+        {
+            CaravanRoad();
+            Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle));
+            HasStuck(reed);
+            int id = Caravan(), leapt = 0;
+            reed.Guest.FlameLeaps += flame => leapt++;
+            HitsTheFlame(reed);
+            Fight(1);
+            Assert.AreEqual((0, 1), (leapt, reed.Guest.Flames.All.Count));
+            Assert.IsTrue(Mobs.Has(id));
+        }
+
+        [Test]
+        public void FourHumpWakesNoGrumpyBox()
+        {
+            CaravanRoad();
+            Pc reed = Joined(1, 161, Armed(ItemKind.GrumpyBox));
+            truth[new Spot(163, Ground - 1)] = new Block(BlockKind.Stone); // A box does not stand on sand.
+            PutBox(reed, new Spot(163, Ground));
+            int id = Caravan();
+            Fight(3);
+            Assert.IsNull(objects.Boxes.Of(reed.Player).TuneFrom);
+            Assert.IsTrue(Mobs.Has(id));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void FourHumpTakesOneMobPlaceAndTheRarePlaceUntilItIsGone(bool arrives)
+        {
+            CaravanRoad(120, 262);
+            var player = new PlayerThere(new Body(arrives ? 255 : 165, Ground + 1, 1, 2), MobPlace.LitSurface);
+            bool Room() => MobSpawning.HasRoom(0, new[] { player }, host.ForSpawn(player.Body));
+            MobKind Drawn() => MobLists.Real.Draw(new LandHere(LandKind.SingingDunes), MobTime.Day, Weather.None, 0,
+                Mobs.Ids.Select(one => Mobs[one].Kind), new Rolls(n => 0), harbour.Clock.Time);
+            int id = Caravan();
+            // High in the air, where they stop nobody.
+            Dummy(player.Body.X, up: 10);
+            Dummy(player.Body.X + 1, up: 10);
+            if (!arrives)
+                for (int y = Ground; y < Ground + 9; y++)
+                    truth[new Spot(163, y)] = new Block(BlockKind.Stone);
+            double end = arrives ? 50 : 10;
+            host.Tick(end - 0.01);
+            Assert.IsFalse(Room());
+            Assert.AreNotEqual(MobKind.FourHump, Drawn());
+            host.Tick(end);
+            Assert.IsFalse(Mobs.Has(id));
+            Assert.IsTrue(Room());
+            Assert.AreEqual(MobKind.FourHump, Drawn());
+        }
+
+        [Test]
+        public void FourHumpsChestIsNotReachedByWhoOnlySaysTheyAreNear()
+        {
+            SafeRoad();
+            Pc reed = Joined(1, 270);
+            Assert.Greater(Caravan(), 0);
+            Play(55.5);
+            Guid mine = reed.Guest.PersonalChests.Keys.Single();
+            Body near = reed.Body;
+            SavedCharacter who = host.WhoIs(1);
+            void Stands(float x)
+            {
+                host.See(1, new Body(x, near.Y, near.Width, near.Height));
+                Play(2); // Longer than the Host remembers where somebody was.
+            }
+            Stands(230);
+            int coins = who.Coins;
+            Assert.AreEqual(Refusal.None, reed.Guest.OpenPersonal(mine, near));
+            Play(0.5);
+            Assert.AreEqual(Refusal.TooFar, AnswerTo(reed));
+            Assert.IsNull(reed.Guest.PersonalChest(mine));
+            Assert.AreEqual(coins, who.Coins);
+            Stands(270);
+            reed.Guest.OpenPersonal(mine, near);
+            Play(0.5);
+            Stands(230);
+            byte[] chest = reed.Guest.PersonalChest(mine).Pack(), bag = who.Bag.Pack();
+            reed.Guest.TakePersonal(mine, 0, near);
+            Play(0.5);
+            Assert.AreEqual(Refusal.TooFar, AnswerTo(reed));
+            CollectionAssert.AreEqual(bag, who.Bag.Pack());
+            Stands(270);
+            reed.Guest.OpenPersonal(mine, near);
+            Play(0.5);
+            CollectionAssert.AreEqual(chest, reed.Guest.PersonalChest(mine).Pack());
+        }
+
+        [Test]
+        public void FourHumpsChestKeepsWhatDoesNotFitOfAPile()
+        {
+            SafeRoad();
+            host.Rolls = new Rolls(n => n - 1);
+            Pc reed = Joined(1, 270);
+            Assert.Greater(Caravan(), 0);
+            Play(55.5);
+            Guid mine = reed.Guest.PersonalChests.Keys.Single();
+            reed.Guest.OpenPersonal(mine, reed.Body);
+            Play(0.5);
+            Chest chest = reed.Guest.PersonalChest(mine);
+            int slot = Enumerable.Range(0, Chest.Places).First(i => chest[i].Count > 1);
+            Stack pile = chest[slot];
+            Bag bag = host.WhoIs(1).Bag;
+            for (int place = 1; place < Bag.Places; place++)
+                bag.Put(place, new Stack(ItemKind.Brick, 1));
+            int largest = Item.Of(pile.Kind).Largest;
+            bag.Put(10, new Stack(pile.Thing, largest - 1));
+            for (int again = 0; again < 2; again++)
+            {
+                reed.Guest.TakePersonal(mine, slot, reed.Body);
+                Play(0.5);
+                Assert.AreEqual(new Stack(pile.Thing, pile.Count - 1), chest[slot]);
+                Assert.AreEqual(largest, bag.CountOf(pile.Kind));
+                Assert.AreEqual(Bag.Places - 2, bag.CountOf(ItemKind.Brick));
+            }
+        }
+
+        // The World maker's own Singing Dunes: west of the Meadow, or mirrored east of it.
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FourHumpPrefersTheBasinOfOldSandglass(bool isEast)
+        {
+            for (ulong seed = 1; seed < 500; seed++)
+            {
+                SidePart part = SideLayout.Draw(seed).SelectMany(side => side.Parts).Single(one => one.Kind == SideKind.SandglassGround);
+                // So far out that the basin lies 111 to 120 columns away, and plain sand beside it nearer to 110.
+                int start = part.Flipped ? part.Right + 105 : part.X - 105;
+                if (part.Flipped != isEast || start < 25 || start > 774)
+                    continue;
+                MadeWorld made = WorldMaker.Make(seed, WorldRecipe.Larger);
+                if (made.Plan.Attempt != 0)
+                    continue;
+                int ground = made.World.Height - 1;
+                while (made.World[new Spot(start, ground - 1)].Kind == BlockKind.None)
+                    ground--;
+                for (int x = start - 4; x <= start + 4; x++)
+                    for (int y = ground - 6; y < ground + 8; y++)
+                        made.World[new Spot(x, y)] = y < ground ? new Block(BlockKind.Sand) : default;
+                var saved = new SavedWorld(Guid.NewGuid(), "Larger", made);
+                var larger = new WorldHost(saved);
+                int id = larger.TryFourHump(new Spot(start - 2, ground),
+                    new[] { new PlayerThere(new Body(start - 20, ground + 1, 1, 2), MobPlace.LitSurface) },
+                    Array.Empty<Spot>(), saved.Clock);
+                Assert.Greater(id, 0, $"seed {seed}");
+                int column = (int)larger.MobsThere[id].AimX;
+                Assert.That(part.Flipped ? part.Right - column : column - part.X, Is.InRange(6, 15), $"seed {seed}");
+                return;
+            }
+            Assert.Fail("No seed has Old Sandglass there.");
         }
     }
 }
