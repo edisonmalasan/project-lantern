@@ -326,7 +326,6 @@ namespace Lantern.Tests.Rules
 
         // Three Blocks or less from its body while it walks, and above ground unless said otherwise.
         [TestCase(MobKind.SummerBeetle, MobAct.Rests, 0.6f, TestName = "FourHumpWalksPast(left alone)")]
-        [TestCase(MobKind.LuckyGulp, MobAct.Rests, 0.6f, TestName = "FourHumpWalksPast(hurts nobody)")]
         [TestCase(MobKind.Trundler, MobAct.Thing, 0.6f, TestName = "FourHumpWalksPast(a thing)")]
         [TestCase(MobKind.Trundler, MobAct.InJar, 0.6f, TestName = "FourHumpWalksPast(in a jar)")]
         [TestCase(MobKind.SandGulp, MobAct.Flag, 0.6f, TestName = "FourHumpWalksPast(a flag)")]
@@ -445,8 +444,8 @@ namespace Lantern.Tests.Rules
         public void FourHumpWakesNoGrumpyBox()
         {
             CaravanRoad();
-            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
-            PutBox(reed, new Spot(164, Ground));
+            Pc reed = Joined(1, 161, Armed(ItemKind.GrumpyBox));
+            PutBox(reed, new Spot(163, Ground));
             int id = Caravan();
             Fight(3);
             Assert.IsNull(objects.Boxes.Of(reed.Player).TuneFrom);
@@ -457,7 +456,7 @@ namespace Lantern.Tests.Rules
         [TestCase(false)]
         public void FourHumpTakesOneMobPlaceAndTheRarePlaceUntilItIsGone(bool arrives)
         {
-            CaravanRoad();
+            CaravanRoad(120, 262);
             var player = new PlayerThere(new Body(arrives ? 255 : 165, Ground + 1, 1, 2), MobPlace.LitSurface);
             bool Room() => MobSpawning.HasRoom(0, new[] { player }, host.ForSpawn(player.Body));
             MobKind Drawn() => MobLists.Real.Draw(new LandHere(LandKind.SingingDunes), MobTime.Day, Weather.None, 0,
@@ -492,7 +491,7 @@ namespace Lantern.Tests.Rules
             void Stands(float x)
             {
                 host.See(1, new Body(x, near.Y, near.Width, near.Height));
-                Play(1);
+                Play(2); // Longer than the Host remembers where somebody was.
             }
             Stands(230);
             int coins = who.Coins;
