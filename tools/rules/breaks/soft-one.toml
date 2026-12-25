@@ -1,0 +1,7 @@
+# The one entry of soft-landing that no test had noticed (#74), counted again.
+
+[[break]]
+name = "nobody lands low on a slope"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'new[] { feet + Body.Touch, feet - 0.5f }'
+new = 'new[] { feet - 0.5f }'
