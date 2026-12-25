@@ -58,7 +58,7 @@ const shuts = css + house(at(4.8, 0, WICK) + at(8, 0, REED)) + always(['Reed']) 
 const moving = css + house(glow(10, 2, .9) + lamp(8) + table(9) + chair(11) + at(10.9, 0, WICK) + at(6.6, 0, REED) + ghost(12.4, 1.8, TALLOW) + at(16, 2, GLIM), { set: 14 }) + always(three) + bar(.62, [true, false, false]) + said('home.likes_light') + help('D-pad up', say('help.sit'), true);
 const shadow = c => box(c, 0, 2, 2, 'fill="none" stroke="#d8475a" stroke-width="5" stroke-dasharray="14 8"') + box(c, 0, 2, .16, 'fill="#d8475a"') + box(c, 6, 2, 2, thing);
 const fetch = css + house(lamp(8) + shadow(12) + `<path d="M${X(9.8)} ${Y(1)}L${X(5.9)} ${Y(.5)}" stroke="#63e2ff" stroke-width="5"/>` + at(9.8, 0, WICK) + at(6.7, 0, REED), { set: null, open: true }) + always(['Reed']) + bar(.34, [true, false, false]);
-const outside = css + house(at(15.2, 0, REED) + at(7, 0, TALLOW) + `<g transform="translate(${X(20.7) - X(0)} 0)">${player(X(0), Y(0), WICK)}</g><path d="M${X(20.2)} ${Y(1.9)}h-60m20 -14l-20 14l20 14" stroke="#efe8d8" stroke-width="5" fill="none"/>`) + always(['Reed', 'Tallow']) + `<div class="at help pad">Keep walking to go in</div>`;
+const outside = css + house(at(15.2, 0, REED) + at(7, 0, TALLOW) + `<g transform="translate(${X(20.7) - X(0)} 0)">${player(X(0), Y(0), WICK)}</g><path d="M${X(20.2)} ${Y(1.9)}h-60m20 -14l-20 14l20 14" stroke="#efe8d8" stroke-width="5" fill="none"/>`) + always(['Reed', 'Tallow']) + `<div class="at help pad">${say('help.home_in')}</div>`;
 const mark = (door, lintel) => [box(door, 0, 1, 2, DASH), box(lintel, 2, 2, 1, DASH)].join('');
 const DASH = 'fill="none" stroke="#efe8d8" stroke-width="4" stroke-dasharray="18 9"';
 const won = css + house(lamp(8) + table(9) + chair(11) + mark(1, 0) + mark(18, 18) + at(18.5, 0, WICK) + at(13, 0, REED), { shut: false, set: null }) + always(['Reed']) + said('home.wait') + run('+ ' + 12 + ' ' + say('item.house_nail'), 1) + run('+ 1 ' + say('item.latchkey'), 0);
@@ -67,9 +67,9 @@ const lines = ['start', 'likes_light', 'likes_table', 'likes_chair', 'tipped', '
 const places = [
   ['Line under the bar', 816, lines],
   ['Name beside the three signs', 660, [say('home.name')]],
-  ['Help line, no button', 676, ['Keep walking to go in', say('refuse.home'), say('refuse.protected.wall')]],
+  ['Help line, no button', 676, [say('help.home_in'), say('refuse.home'), say('refuse.protected.wall')]],
   ['Help line beside its button', 560, [say('help.sit')]],
-  ['Lower right', 348, ['+ 12 ' + say('item.house_nail'), '+ 1 ' + say('item.latchkey'), 'Bag full. More later.']],
+  ['Lower right', 348, ['+ 12 ' + say('item.house_nail'), '+ 1 ' + say('item.latchkey'), say('quest.reward_owed')]],
 ];
 const measure = page(`<pre id="out"></pre><script>
 const out=[];
