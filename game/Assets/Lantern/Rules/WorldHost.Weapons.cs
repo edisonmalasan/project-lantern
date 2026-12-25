@@ -489,7 +489,8 @@ namespace Lantern.Rules
             foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())
             {
                 // Anew for each: the fist before may have changed what is there.
-                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
+                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee(from);
                 // Whoever steps on a lid says so from their own PC.
                 if (box.TuneFrom == null && near.Any(one => box.Wakes(world, one.Body, 0)) && box.Start(clock))
                     TellEverybody(AboutTune(box));
@@ -504,7 +505,6 @@ namespace Lantern.Rules
                     writer.Write(punch.Up);
                     writer.Write((sbyte)punch.Side);
                 }));
-                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);
                 foreach (int enemy in punch.Mobs)
                 {
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;
