@@ -1,0 +1,517 @@
+# Pantomime Camel (#87) and every changed entry from older lists since 34a482c5.
+
+[[break]]
+name = "no message may have a thread on a part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)ThreadTo.CamelHead) switch"
+new = "(int)ThreadTo.Lamp) switch"
+
+[[break]]
+name = "it drops just one button"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "second: ItemKind.Button, secondCount: 3"
+new = "second: ItemKind.Button, secondCount: 1"
+
+[[break]]
+name = "the second special is forgotten"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "otherSpecial: ItemKind.CamelSpit"
+new = "otherSpecial: ItemKind.None"
+
+[[break]]
+name = "the spit uses the hat's counter"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "Counter.Mob(mob.OtherSpecial)"
+new = "Counter.Mob(mob.Special)"
+
+[[break]]
+name = "no sacking in Dunes chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.Bone, ItemKind.Sacking, ItemKind.Bandage"
+new = "ItemKind.Bone, ItemKind.Bandage"
+
+[[break]]
+name = "no Camel Spit in Dunes chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.WoodenHead, ItemKind.CamelSpit }"
+new = "ItemKind.WoodenHead }"
+
+[[break]]
+name = "the Wooden Head has the wrong odds"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = " or ItemKind.WoodenHead or ItemKind.CamelSpit"
+new = " or ItemKind.CamelSpit"
+
+[[break]]
+name = "a thread can catch it from too far away"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "Range = 5,"
+new = "Range = 6,"
+
+[[break]]
+name = "the loop flies twice as fast"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "Flight = 14"
+new = "Flight = 28"
+
+[[break]]
+name = "it pulls too slowly"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "Pull = 5"
+new = "Pull = 4"
+
+[[break]]
+name = "it pulls up to the mouth itself"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "Stop = 0.5f"
+new = "Stop = 0"
+
+[[break]]
+name = "a lost player keeps it busy"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "TightFor = 1.2"
+new = "TightFor = 2"
+
+[[break]]
+name = "it lifts its hoof too briefly"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "KickAfter = 0.6"
+new = "KickAfter = 0.5"
+
+[[break]]
+name = "the head grows back early"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "BlindFor = 3"
+new = "BlindFor = 2"
+
+[[break]]
+name = "the stripe of buttons is twice as wide"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "new Body(it.X, it.Y, 0.5f, it.Line.Height)"
+new = "new Body(it.X, it.Y, 1, it.Line.Height)"
+
+[[break]]
+name = "the rope is as thick as the loop"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "(caught.X, caught.Y), 0.15f)"
+new = "(caught.X, caught.Y), 0.25f)"
+
+[[break]]
+name = "a hoof goes through the wall"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "reach = Math.Max(0, far);"
+new = "reach = 2;"
+
+[[break]]
+name = "a kick is too low"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "foot + 0.7f, reach, 1.4f"
+new = "foot + 0.7f, reach, 1.3f"
+
+[[break]]
+name = "it looks the other way"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "body.X >= it.X);"
+new = "body.X < it.X);"
+
+[[break]]
+name = "it warns through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (Camel.Blocked(world, objects, mouth, (body.X, body.Y), 0) <= 1)"
+new = "if (Camel.Blocked(world, objects, mouth, (body.X, body.Y), 0) < 0)"
+
+[[break]]
+name = "the warning is shorter than the sheet"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "age >= it.Line.Warning"
+new = "age + 0.1 >= it.Line.Warning"
+
+[[break]]
+name = "it keeps attacking after a push"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.X != it.FromX || "
+new = ""
+
+[[break]]
+name = "it catches only the one warned"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "float at = Camel.First(seen, from, to, 0.25f);"
+new = "float at = pair.Key == turn.Player ? Camel.First(seen, from, to, 0.25f) : float.PositiveInfinity;"
+
+[[break]]
+name = "the flying noose ignores a new wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "float first = Camel.Blocked(world, objects, from, to, 0.25f);"
+new = "float first = float.PositiveInfinity;"
+
+[[break]]
+name = "a miss does not end at the warned distance"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = " || end >= 1"
+new = ""
+
+[[break]]
+name = "a blocked rope remains tight"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = " || Camel.Blocked(world, objects, mouth, (body.X, body.Y), 0) <= 1"
+new = ""
+
+[[break]]
+name = "it holds on after the last half Block"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "!body.IsWithin(Camel.Stop + CellCast.Hair, mouth.X, mouth.Y)"
+new = "true"
+
+[[break]]
+name = "the hoof behind is safe"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "Hits(left, body) || "
+new = ""
+
+[[break]]
+name = "the hoof before is safe"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = " || Hits(right, body)"
+new = ""
+
+[[break]]
+name = "a kick does no damage"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "Hurt(player, it.Line.Hit, HurtFrom.Mob);"
+new = "Hurt(player, 0, HurtFrom.Mob);"
+
+[[break]]
+name = "no turn is given back"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "turn.Turns?.Give(id);"
+new = ""
+
+[[break]]
+name = "a friend may dash for the captive"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "turn.Player == asked.Player && turn.Caught == since"
+new = "turn.Caught == since"
+
+[[break]]
+name = "an old escape ends another catch"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = " && turn.Caught == since"
+new = ""
+
+[[break]]
+name = "the captive cuts the rope alone"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = " || turn.Player == asked.Player"
+new = ""
+
+[[break]]
+name = "a blow from a friend leaves the rope tight"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (answer.Refusal != HitRefusal.None)"
+new = "if (answer.Refusal == HitRefusal.None)"
+
+[[break]]
+name = "nobody hears who was caught"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "TellNoose(guest, mob, turn.Player, since, true);"
+new = "TellNoose(guest, mob, turn.Player, since, false);"
+
+[[break]]
+name = "a fall leaves the player tied"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "LeaveCamels(player);"
+new = ""
+
+[[break]]
+name = "the rope stays after departure"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "LeaveCamels(player);"
+new = ""
+
+[[break]]
+name = "a late message pulls again"
+file = "game/Assets/Lantern/Rules/WorldGuest.Noose.cs"
+old = "ended < since"
+new = "ended <= since"
+
+[[break]]
+name = "a friend is pulled as well"
+file = "game/Assets/Lantern/Rules/WorldGuest.Noose.cs"
+old = "pair.Value.Player != Player"
+new = "pair.Value.Player == -1"
+
+[[break]]
+name = "a dash waits for the Host"
+file = "game/Assets/Lantern/Rules/WorldGuest.Noose.cs"
+old = "LetOut(id, since);\n                Ask"
+new = "Ask"
+
+[[break]]
+name = "the owner never reports a dash"
+file = "game/Assets/Lantern/Rules/WorldGuest.Noose.cs"
+old = "writer.Write(since);"
+new = "writer.Write(since + 1);"
+
+[[break]]
+name = "pulling off the head only sends it to rest"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "StopCamel(end.Id, MobAct.Blind);"
+new = "StopCamel(end.Id);"
+
+[[break]]
+name = "the head can be held"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " || end.To == ThreadTo.CamelHead"
+new = ""
+
+[[break]]
+name = "the head cannot be tapped"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " && end.To != ThreadTo.CamelHead"
+new = ""
+
+[[break]]
+name = "a tap names the whole Camel"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ThreadTo.CamelHead => ThreadEnd.OnCamelHead"
+new = "ThreadTo.CamelHead => ThreadEnd.OnMob"
+
+[[break]]
+name = "nobody knows of the missing head"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.Blind)"
+new = "(int)MobAct.Kicks)"
+
+[[break]]
+name = "a button hit does not release the player"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "StopCamel(target.Number);"
+new = "ReleaseCamel(target.Number);"
+
+[[break]]
+name = "the loop goes through shut doors"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "if (objects.IsShutDoor(new Spot(x, y)))"
+new = "if (objects.IsShutDoor(new Spot(x, y)) && radius > 5)"
+
+[[break]]
+name = "only the middle of the player stops at cover"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "high + body.Height - CellCast.Hair"
+new = "high - CellCast.Hair"
+
+[[break]]
+name = "the front loses the odd point"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "(it.Health + 1) / 2"
+new = "it.Health / 2"
+
+[[break]]
+name = "forty still holds together"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Health > it.Line.Health / 2"
+new = "it.Health >= it.Line.Health / 2"
+
+[[break]]
+name = "it splits one point early"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Health > it.Line.Health / 2"
+new = "it.Health > it.Line.Health / 2 + 1"
+
+[[break]]
+name = "one point leaves a lifeless back"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (it.Health > 1)"
+new = "if (it.Health > 0)"
+
+[[break]]
+name = "the front comes off on the wrong side"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "MobForm.Front, it.FacesRight,"
+new = "MobForm.Front, !it.FacesRight,"
+
+[[break]]
+name = "the back has as many points as the front"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "!it.FacesRight, it.Health / 2"
+new = "!it.FacesRight, (it.Health + 1) / 2"
+
+[[break]]
+name = "both halves stand in the middle"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "(it.Line.Width - line.Width) / 2"
+new = "0"
+
+[[break]]
+name = "the back hangs above the floor"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Y - (it.Line.Height - line.Height) / 2"
+new = "it.Y"
+
+[[break]]
+name = "the halves go at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "half.Doing(MobAct.Rests, clock)"
+new = "half.Doing(MobAct.Goes, clock)"
+
+[[break]]
+name = "the halves take two places"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "|| counted.Add(fight)"
+new = "|| fight != null"
+
+[[break]]
+name = "only the front uses a place"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (MobSpawning.IsNear(player, body)"
+new = "if (MobsThere[id].Form != MobForm.Back && MobSpawning.IsNear(player, body)"
+
+[[break]]
+name = "the original hitter loses their share"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "RememberCamel(fight, TakingPart.Of(id, clock));"
+new = ""
+
+[[break]]
+name = "the first half pays already"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (--fight.Left != 0)"
+new = "if (--fight.Left < 0)"
+
+[[break]]
+name = "only the last hitter gets a share"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "RememberCamel(fight, players);"
+new = "fight.Characters.Clear(); RememberCamel(fight, players);"
+
+[[break]]
+name = "the front kicks after pulling"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Form != MobForm.Front && InKick(it).Any()"
+new = "InKick(it).Any()"
+
+[[break]]
+name = "the back also casts"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (it.Form == MobForm.Back)"
+new = "if (it.Form == MobForm.Whole && it.Line.Width == 1)"
+
+[[break]]
+name = "the back ignores the edge"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "!MobWalking.CanStand(world, it.Line, at)"
+new = "!MobWalking.HasRoom(world, it.Line, at)"
+
+[[break]]
+name = "the back runs into a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "!MobWalking.CanStand(world, it.Line, at)"
+new = "!world[new Spot(column, row - 1)].CarriesFeet"
+
+[[break]]
+name = "the back stops instead of turning"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.At(it.X, it.Y, !it.FacesRight)"
+new = "it.At(it.X, it.Y, it.FacesRight)"
+
+[[break]]
+name = "the back keeps its buttons"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "it.Form != MobForm.Back && Meets(Stripe(it))"
+new = "Meets(Stripe(it))"
+
+[[break]]
+name = "the back kicks two away"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "reach = it.Form == MobForm.Back ? 1.5f : 2"
+new = "reach = 2"
+
+[[break]]
+name = "the Host accepts invented buttons"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "MobsThere[target.Number].Form == MobForm.Back ? (Body?)null : "
+new = ""
+
+[[break]]
+name = "a fire cannot split the Camel"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "SplitCamel(mob);"
+new = "{ }"
+
+[[break]]
+name = "the halves look whole to a Guest"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write((byte)mob.Form);"
+new = "writer.Write((byte)0);"
+
+[[break]]
+name = "a Guest accepts a form of another kind"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Mob.Of(kind).InForm(form);"
+new = ""
+
+[[break]]
+name = "the front walks at the old speed"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "speed: front ? 5 : 6"
+new = "speed: front ? 3 : 6"
+
+[[break]]
+name = "the back falls behind"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "speed: front ? 5 : 6"
+new = "speed: front ? 5 : 5"
+
+[[break]]
+name = "the pot never arrives"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.Blind)"
+new = "(int)MobAct.Spins)"
+
+[[break]]
+name = "there are no bandages in Dunes chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.Sacking, ItemKind.Bandage"
+new = "ItemKind.Sacking"
+
+[[break]]
+name = "a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Blind)"
+new = "(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)"
+
+[[break]]
+name = "a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Blind)"
+new = "(MobAct)reader.ReadByte()"
+
+[[break]]
+name = "nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.Blind)"
+new = "(int)MobAct.Sleeps)"
+
+[[break]]
+name = "a Guest cannot read that it builds"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.Blind)"
+new = "(int)MobAct.Flag)"
+
+[[break]]
+name = "no chest of the Dunes has its Bucket and Spade"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "new[] { ItemKind.BucketAndSpade, ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone, ItemKind.WoodenHead, ItemKind.CamelSpit }"
+new = "new[] { ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone, ItemKind.WoodenHead, ItemKind.CamelSpit }"
+
+[[break]]
+name = "there is one more thing to hold"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ReadUpTo(reader, (int)ThreadTo.CamelHead)"
+new = "ReadUpTo(reader, 99)"
+
+[[break]]
+name = "no bone in the chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.Bone, ItemKind.Sacking"
+new = "ItemKind.Sacking"
