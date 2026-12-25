@@ -157,6 +157,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TracksCannotCrossThreePlanksEvenWhenBothEndsAreLoose()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(1, 173) };
+            for (int x = 174; x <= 176; x++)
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Timber);
+            host.StepTracks(players, turns);
+            Assert.IsTrue(pack.All(id => Mobs[id].Act == MobAct.Hidden));
+            truth[new Spot(176, Ground - 1)] = new Block(BlockKind.Snow);
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Warns, Mobs[pack[0]].Act);
+        }
+
+        [Test]
+        public void TracksFallWhenUndercutAndWaitOnFirmGround()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            int first = pack[0];
+            for (int x = 177; x <= 178; x++)
+                truth[new Spot(x, Ground - 1)] = default;
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(1, 175) };
+            Play(0.5);
+            host.StepTracks(players, turns);
+            Assert.AreEqual((178f, Ground - 0.5f, MobAct.Hidden), (Mobs[first].X, Mobs[first].Y, Mobs[first].Act));
+            Assert.AreEqual(pack[1], pack.Single(turns.Has));
+        }
+
+        [Test]
         public void TracksLeaveAfterEightSecondsWithNoLooseApproach()
         {
             Dunes();
