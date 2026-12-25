@@ -247,7 +247,7 @@ namespace Lantern.Rules
             {
                 Body body = line.BodyAt(at);
                 if (!SandGulp.StandsOnLoose(world, line, at)
-                    || !MobSpawning.MayComeAt(world, body, players, bodies, lit)
+                    || !MobSpawning.MayComeAt(world, body, players, near => ForSpawn(near).Concat(bodies.Skip(there.Count)), lit)
                     || bodies.Any(other => other.Overlaps(body.X - line.Width / 2, at.Y, body.X + line.Width / 2, at.Y + line.Height))
                     || players.Any(player => MobSpawning.IsNear(player.Body, body)
                         && there.Any(it => it.Kind == line.Kind && MobSpawning.IsNear(player.Body, it.Room))))

@@ -6,6 +6,46 @@ namespace Lantern.Rules
 {
     public sealed partial class WorldHost
     {
+        private sealed class CamelFight
+        {
+            public readonly HashSet<Guid> Characters = new HashSet<Guid>();
+            public int Left;
+        }
+
+        private readonly Dictionary<int, CamelFight> halves = new Dictionary<int, CamelFight>();
+
+        // A cap belongs to one player. If either body is near them, it takes one place.
+        public IEnumerable<Body> ForSpawn(Body player)
+        {
+            var counted = new HashSet<CamelFight>();
+            foreach (int id in MobsThere.Ids)
+            {
+                Body body = MobsThere[id].Room;
+                if (MobSpawning.IsNear(player, body) && (!halves.TryGetValue(id, out CamelFight fight) || counted.Add(fight)))
+                    yield return body;
+            }
+        }
+
+        private void RememberCamel(CamelFight fight, IEnumerable<int> players)
+        {
+            foreach (int player in players)
+                if (WhoIs(player) is SavedCharacter who)
+                    fight.Characters.Add(who.Id);
+        }
+
+        // Count defeats only. If either half went away alive, the fight cannot pay out.
+        private bool LastHalf(int id, List<int> players)
+        {
+            if (!halves.TryGetValue(id, out CamelFight fight))
+                return true;
+            RememberCamel(fight, players);
+            if (--fight.Left != 0)
+                return false;
+            players.Clear();
+            players.AddRange(guests.Keys.Where(i => WhoIs(i) is SavedCharacter who && fight.Characters.Contains(who.Id)).OrderBy(i => i));
+            return true;
+        }
+
         // Retire the old number. A late blow, pull or effect on it cannot reach either half.
         private bool SplitCamel(int id)
         {
@@ -13,6 +53,8 @@ namespace Lantern.Rules
             if (it.Kind != MobKind.PantomimeCamel || it.Form != MobForm.Whole || it.Health <= 0 || it.Health > it.Line.Health / 2)
                 return false;
 
+            var fight = new CamelFight();
+            RememberCamel(fight, TakingPart.Of(id, clock));
             fires.Out(HitTarget.Mob(id));
             Remove(id, MobEnd.TakenAway);
             AddHalf(MobForm.Front, it.FacesRight, (it.Health + 1) / 2);
@@ -26,7 +68,8 @@ namespace Lantern.Rules
                 float x = it.X + (right ? 1 : -1) * (it.Line.Width - line.Width) / 2;
                 float y = it.Y - (it.Line.Height - line.Height) / 2;
                 var half = new MobState(it.Kind, x, y, right).InForm(form).With(health);
-                MobsThere.Add(half.Doing(MobAct.Rests, clock));
+                halves.Add(MobsThere.Add(half.Doing(MobAct.Rests, clock)), fight);
+                fight.Left++;
             }
         }
 
