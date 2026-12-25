@@ -10,6 +10,9 @@ namespace Lantern.Rules
         public const int Count = 10;
         /// <summary>No more of one throw for the same target.</summary>
         public const int MostOnOne = 6;
+        // A Mob has one allowance shared by every hit box. A boss and a Boss Part have one each.
+        internal static HitTarget CountAs(HitTarget target) => target.On == HitOn.Mob ? HitTarget.Mob(target.Number) : target;
+
         /// <summary>They leave in a fan so wide round the aim.</summary>
         public const double FanDegrees = 60;
 
@@ -23,7 +26,7 @@ namespace Lantern.Rules
                 .Where(one => one.Away <= Weapon.TenDrops.Of(1).Reach
                     && (one.Body.X - x) * dirX + (one.Body.Y - y) * dirY >= 0
                     && CellCast.First(world, x, y, one.Body.X, one.Body.Y, Shot.Radius, false) == null)
-                .OrderBy(one => one.Away).Select(one => one.Target).ToArray();
+                .OrderBy(one => one.Away).GroupBy(one => CountAs(one.Target)).Select(group => group.First().Target).ToArray();
             var aims = new HitTarget[Count];
             for (int drop = 0; drop < Count && drop < near.Length * MostOnOne; drop++)
                 aims[drop] = near[drop % near.Length];
@@ -133,10 +136,11 @@ namespace Lantern.Rules
             {
                 (HitTarget target, Body body) = seen[i];
                 // One that follows somebody goes past the others.
-                landed.TryGetValue(target, out int count);
+                HitTarget whole = TenDrops.CountAs(target);
+                landed.TryGetValue(whole, out int count);
                 if (own >= 0 && i != own || count >= TenDrops.MostOnOne || !body.Touches(drop.X, drop.Y, WeaponHost.TargetRadius))
                     continue;
-                landed[target] = count + 1;
+                landed[whole] = count + 1;
                 drop.Gone = true;
                 return target;
             }

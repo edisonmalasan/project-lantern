@@ -1492,7 +1492,7 @@ namespace Lantern.Tests.Rules
             Bad(26, 0, 33);
             Bad(26, 14, 0);
             Bad(26, 14, 5);
-            Bad(26, 19, never);
+            Bad(26, 20, never);
             foreach (int at in new[] { 16, 20, 24, 28 })
                 Bad(27, at, nan);
             Bad(27, 24, new byte[8]);
@@ -1568,7 +1568,7 @@ namespace Lantern.Tests.Rules
             }
             foreach ((byte kind, int place, byte wrong) in new (byte, int, byte)[]
             {
-                (97, 1, 0), (97, 1, 12), (97, 6, 0), (97, 6, 12), (103, 13, 2), (103, 14, 2), (103, 14, 0xFE), (101, 1, 0), (101, 1, 5), (96, 28, 12)
+                (97, 1, 0), (97, 1, 12), (97, 6, 0), (97, 6, 12), (103, 13, 2), (103, 14, 2), (103, 14, 0xFE), (101, 1, 0), (101, 1, 5), (96, 29, 12)
             })
             {
                 var message = (byte[])all[kind].Clone();

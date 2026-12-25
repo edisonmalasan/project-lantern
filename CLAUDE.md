@@ -268,6 +268,13 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `WorldHost` does its running apart by itself, at each hit. Whoever moves the Mobs listens to `MobRunsApart` (end its attack and its hop; at `MobStruck` do not push one that is a `MobAct.Flag` or `BuildsUp`), `MobBuildsUp` (its `Hopping` goes on from where it is now; move it only if it falls, is pushed or pulled) and `MobIsWhole` (no rest: its next warning may begin at once).
 - While it is a `Flag` nothing hits it, and the shots of every PC fly through. Its `AimX` and `AimY` say where it comes up. Its picture is still to be written.
 
+### Kind Shade
+
+The bird and the Parasol Hat in `docs/sandbox/first-lands-mobs.md` (#87) are rules only. For the day draw use the ordinary spawning checks, with other birds as `alike`. After each Host tick call `StepShades` with the shared `AttackTurns`. The Host looks at the players it sees, flies to a landing (`Flies`), walks, heals, warns and deals the one beak hit. Nobody sends a second hit for it.
+
+- Draw the full `KindShade.Beak` while it warns. The head is down during `Rests`. For hits use `KindShade.Part` (0 head, 1 left leg, 2 right leg) and `KindShade.Touches` once per blow. The skin stops nothing. Only the Host doubles the damage.
+- On the owner's PC use `ParasolHat.FallLimit` for the maximum downward speed. Until step 3 the bag counts, even a favourite. Heat and the movement wiring come later.
+
 ### Nobody's Tracks
 
 The pack in `docs/sandbox/first-lands-mobs.md`, for the Host. The game does not use it yet.
