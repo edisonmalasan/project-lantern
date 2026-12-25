@@ -29,7 +29,7 @@ Read on `next-playtest` at `24cd3f6d` and `merge/lands-2` at `90487e97`. The sec
 | Who sees it | `TellAllRollers` and the ordinary weapon messages | `Used` goes to the others. The owner and a late Guest need the Host's shadow too. |
 | Who gets one | `TakingPart.Of`, `Loot.Roll`, `BadLuck`, `WorldHost.Takes` | `MobBeaten` normally removes a Mob. A cross twin must still be there after it calms. |
 
-**Numbers from the Producer.** One Item (`OtherBoot`), one Host message (`Boot` below), and the versions at merge (`Messages.Version`, `Saves.KnownKinds`, file version if needed). No new request, Mob, Mob act, refusal, counter kind or Block. 62 is a design row only. [2R](night-stall.md) owns the Cross Boot, the tickets, the buy request and the stall.
+**Numbers from the Producer.** Item **146** (`OtherBoot`), Host message **145** (`Boot` below), and the versions at merge (`Messages.Version`, `Saves.KnownKinds`, file version if needed). No new request, Mob, Mob act, refusal, counter kind or Block. 62 is a design row only. [2R](night-stall.md) owns the Cross Boot, the tickets, the buy request and the stall.
 
 ## 1. The kick
 
@@ -164,6 +164,6 @@ The whole ticket follows **#49 and 2R**, as in [the plan](step-2.md). The Lead r
 
 ## Before building and first play
 
-- **Producer** assigns the numbers above. **Lead** checks the Host clock at the 0.60 s boundary and the shared push limit with the joined lands code. **Writer** supplies the Item name and card, the stall source for Crumb and any missing refusal in [the words](words-step-2.md).
+- **Lead** checks the Host clock at the 0.60 s boundary and the shared push limit with the joined lands code. **Writer** supplies the Item name and card, the stall source for Crumb and any missing refusal in [the words](words-step-2.md).
 - **QA** checks whether a quarter Block keeps a small target in reach, how often latency breaks a held run, and whether starting again at release wins too easily. Record kicks, hits and time separately.
 - Leave Unity, sound, art, the two friend tricks and changes to the approved design out of this ticket.
