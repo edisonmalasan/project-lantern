@@ -1,16 +1,16 @@
 # Ticket 2J: Peg moves in
 
-Written 2026-12-25 by the Writer (AI), for the Producer. **Not reviewed yet, and nothing of it was played.** Part of [step 2](step-2.md). Rules only: engine-free, tests first, nothing runs in Unity yet.
+Written 2026-12-25 by the Writer (AI), for the Producer. **The Game Director has settled its eight questions; nothing of it was played.** Part of [step 2](step-2.md). Rules only: engine-free, tests first, nothing runs in Unity yet.
 
 **It adds only what is Peg's.** Knocking, waking, walking and rooms are [2G](ticket-crumb.md), the shop is [2H](ticket-shop.md), the talk is [2I](ticket-ask-crumb.md). Where nothing is said here, Peg does what Crumb does there.
 
 **Sources:** [who comes](crafting-and-home.md#who-comes-and-when), [prices](crafting-and-home.md#who-sells-what-steps-2-to-4) and [first Quests](crafting-and-home.md#quests-steps-2-to-4); [Peg's cellar](first-world-maker.md#pegs-cellar); [the words](words-step-2.md#the-two-first-quests); Peg's shop at the end of [Crumb's shop](screens-two.md#crumbs-shop-as-step-2-has-it); [rooms](ticket-rooms.md). The code was read on `next-playtest` 5c129920 and `feat/crumb` 3701db6a (2G in work).
 
-**Q1 to Q8 are open.** The Game Director answers them [below](#open-for-the-game-director). So that the slices can be read and tested, the rules are written with my suggestion, and each such place says which question it hangs on. **(W)** marks small things of mine that no sheet says.
+**Q1 to Q8** are [settled below](#settled-by-the-game-director), and the rules are written with the answers. **(W)** marks small things of mine that no sheet says.
 
 ## What you can do afterwards
 
-Hear a second knock deep under the City. Dig through the door that fell, give 1 Light, and Peg goes home. Buy a door, a table, a chair. Carry Crumb's bun to Peg before it is cold, and hang Peg's door. Everybody who plays along is paid.
+Take a warm bun from Crumb and run. Hear a second knock deep under the City. Dig through the door that fell, give 1 Light, hand over the bun, and Peg goes home. Buy a door, a table, a chair, and hang Peg's door. Everybody who plays along is paid.
 
 ## Exact rules
 
@@ -27,7 +27,7 @@ Hear a second knock deep under the City. Dig through the door that fell, give 1 
 - **The stopped figure is protected as Crumb's is:** its two Spots and the ground under it. The rest of the cellar can be dug.
 - **Peg does not wait for Crumb.** Whoever finds Peg first wakes Peg first.
 - They say `peg.wake`. Everybody reads `resident.awake`, the rescuer `resident.follows`.
-- **An older World has no Peg** ([Q16 in step 2](step-2.md)): no knock, no bun, no door. A World whose Plan has a Peg and whose file is from before this ticket: they are where the object stands.
+- **An older World has no Peg** ([Q16 in step 2](step-2.md)): no knock, no bun, no door, and no `ask.bun` in Crumb's list. A World whose Plan has a Peg and whose file is from before this ticket: they are where the object stands.
 
 ### 2. The way home
 
@@ -54,7 +54,7 @@ Opening, distances and closing are those of [2I, section 9](ticket-ask-crumb.md#
 | Peg's list | When |
 |---|---|
 | `ask.shop` | Always |
-| `ask.door` | From waking until the door hangs |
+| `ask.door` | From waking until the door hangs. In their room the first press takes the door down ([section 7](#7-the-door)) |
 
 - "What is this for?" and "What now?" stay Crumb's.
 - **Two Residents in reach (W):** the nearer one is meant, and of two equally near the first in `ResidentKind`. With a warm bun in your bag it is Peg.
@@ -69,9 +69,9 @@ The page of 2H with one tab, Buy. No limit for a day.
 | Door | `Door` | 1 | 12 | 3 M |
 | Table | `Table` | 1 | 40 | 10 M |
 | Chair | `Chair` | 1 | 40 | 10 M |
-| Chest (Q6) | `Chest` | 1 | 40 | 10 M |
-| Bed (Q6) | `Bed` | 2 | 60 | 10 M |
-| Pot of paint (Q7) | new | – | 12 | 2 M. [Slice 6](#slice-6-the-pot-in-the-shop) |
+| Chest | `Chest` | 1 | 40 | 10 M |
+| Bed | `Bed` | 2 | 60 | 10 M |
+| Pot of paint | 139 | – | 12 | 2 M. [Slice 6](#slice-6-the-pot-in-the-shop) |
 
 One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its own; a pot has none and goes by the step in which Peg comes ([which stage counts](crafting-and-home.md#who-sells-what-steps-2-to-4)).
 
@@ -93,14 +93,16 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 | Step | Rule |
 |---|---|
-| It is there to ask for | When Crumb is awake and Peg is awake, until Peg has it: `ask.bun` in Crumb's list |
+| It is there to ask for | From the moment Crumb is awake until Peg has it, **also while Peg still sleeps:** `ask.bun` in Crumb's list. Only in a World with a Peg |
+| Where to | While Peg has not been woken, Crumb adds on which side of the first lamp Peg is and that it is far down, behind a door that fell. Left or right by Peg's column, in a mirrored World too |
 | You take it | Within 3 Blocks of Crumb, as for the shop. One Item, **Bun**, comes into your bag. No room: `NoRoom`, and nothing begins |
+| Peg still sleeps | Wake them first (2G). The press after that hands it over, if it is still warm |
 | It is warm | For **300 seconds** ([the Quest](crafting-and-home.md#quests-steps-2-to-4)). At exactly 300.0 it is still warm |
 | It is cold | The same Item in the same place becomes **Cold bun** |
 | You hand it over | Within 3 Blocks of Peg, middle to middle, both awake and standing, you do not heal. The bun is gone, the Quest is done |
 | Peg is on the way (W) | They take it there too, and walk on. They also take it at the lamp and in their room |
 
-**The rules in between hang on Q2:**
+**The rules in between:**
 
 - **One bun for the whole World.** While it is warm, Crumb gives no second one. Whoever asks and has it hears `quest.bun.where`, anybody else `quest.bun.out`.
 - **Anybody may carry it.** You can throw it to a friend like any other thing, and the 300 seconds go with it. A Button Mouse may carry it too.
@@ -108,7 +110,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 - **After it is cold, Crumb gives a new one** to whoever asks, with `quest.bun.cold`. In the same step the old one is gone, wherever it is: in a bag, on the ground, on a mouse. So there are never two.
 - **It never leaves the World.** When its carrier leaves or their connection breaks, it is taken from the bag, and Crumb has a new one at once. When the World is closed, the same. Whoever comes in with a bun in the bag, after a crash, loses it on entering.
 - It cannot be sold, swapped, worn or used up, and has a pile of 1. It is no material, so a Button Thief does not take it, and it does not fall with you ([modes](modes-and-together.md#what-you-lose-and-how-it-comes-back)).
-- **The 300 seconds are the Host's clock** (`now` in `Tick`), as the 60 in 2H, not the World's, which runs faster while all lie in bed (Q3).
+- **The 300 seconds are the Host's clock** (`now` in `Tick`), as the 60 in 2H, not the World's, which runs faster while all lie in bed.
 
 **When it is done:** Peg says `quest.bun.done`, all others read `quest.bun.all`. Crumb says `quest.bun.thanks` once, the next time you talk to them. Every player gets [the reward](#8-the-reward).
 
@@ -116,16 +118,19 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 *Peg was hanging a door. It hung them.*
 
-**The sheet says:** any door stands in the frame that Peg marks in Peg's own room. **But a room without a door is no room,** so Peg never moves in where a door is still missing. Which frame does Peg mark? That is Q5. Written here with my suggestion:
+**The sheet says:** any door stands in the frame that Peg marks in Peg's own room. **But a room without a door is no room,** so Peg never moves in where a door is still missing. So Peg takes one down:
 
 | Step | Rule |
 |---|---|
 | Peg marks the frame | When they have moved in: **the Spot of the door through which they came.** On every PC a chalk mark shows there, and near it `help.door_frame` |
-| What to do | Take that door down and hang one. The same one, one from Peg's shop, one you made: **any door** |
+| Peg takes it down | When a player asks about the door (`ask.door`) while Peg is in the room. It lies as a thing on the floor at the frame, on Peg's side. Never by itself, and never while nobody asked |
+| What to do | Hang one. The same one, one from Peg's shop, one you made: **any door** |
 | Done | When a player puts a `Door` on the marked Spot, after it was marked |
 
-- Peg says `quest.door.ask` at the first talk in their room, `quest.door.where` when asked again. At the lamp the answer to `ask.door` is `peg.no_room`.
-- **Nobody has to ask first.** Whoever hangs the door without having heard of it has done it.
+- Peg says `quest.door.ask` as they take it down, `quest.door.where` when asked again.
+- **In one step on the Host:** the door goes and the thing is there, as when a player takes a door down. If the marked door is off already, only the line comes.
+- At the lamp the answer to `ask.door` is `peg.no_room`.
+- **Nobody has to ask first.** Whoever takes the marked door down and hangs one without having heard of it has done it.
 - **While the door is off,** the room is open. Peg stays, as 2F says for a room in repair.
 - **Peg moves to another room:** the mark goes there. If the wall over or under the frame is gone, a door does not hold there (`Refusal` as always), and the mark waits until it is mended.
 - A door that already stands there, or that is only opened and shut, does not count.
@@ -136,10 +141,10 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 | Quest | Things | Coins |
 |---|---|---:|
 | Hand on the bun | 2 Rest potions | 60 |
-| Hang the door | 3 pots of paint (Q4: which colours) | 60 |
+| Hang the door | 3 pots of paint: three different ones of the 12 plain colours, by lot, for each player their own. Luck changes nothing | 60 |
 
 - **60 coins are 10 M.** Coins have no stage, so one M counts by the step in which the Resident comes: 6 in step 2.
-- **Who gets it (Q1):** every player who is in the World at that moment, the fallen too. Each gets all of it, and reads `quest.reward` for each thing and `quest.reward_coins`. Each Quest is done once in a World, for good. Whoever comes later gets nothing.
+- **Who gets it:** every player who is in the World at that moment, the fallen too. Each gets all of it, and reads `quest.reward` for each thing and `quest.reward_coins`. Each Quest is done once in a World, for good. Whoever comes later gets nothing.
 - **No room in the bag:** what does not fit goes into `Owed` in the same step, and comes when there is room. Nothing is lost.
 - The two potions do not count for the five that Crumb sells you in a day.
 - `TellCharacter` once for each, after things and coins.
@@ -152,10 +157,10 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 |---|---|---|
 | `Resident` = 136 | Host to all | As in 2G, now for Peg too |
 | `Shop`, `Counter` | as in 2H | The Resident is in it already |
-| **A Quest request** (number from the Producer) | Guest to Host | One byte: 1 take the bun, 2 hand it over. Never change these numbers |
-| **The Quests' state** (number from the Producer) | Host to all | The bun: not yet, to be had, out and warm with the seconds left, out and cold, done. The door: not yet, marked with its Spot, done |
+| **A Quest request** = 59 | Guest to Host | One byte: 1 take the bun, 2 hand it over, 3 ask about the door in Peg's room. Never change these numbers |
+| **The Quests' state** = 139 | Host to all | The bun: not yet, to be had, out and warm with the seconds left, out and cold, done. The door: not yet, marked with its Spot, done |
 
-- **The request** is answered once, as every one. In this order: healing `NotYet` · too far, asleep or gone `TooFar` · the bun is out, cold in the meantime, or done `Changed`, and the state is sent again · no room `NoRoom`. A fallen player gets `TooFast`. No new `Refusal`.
+- **The request** is answered once, as every one. In this order: healing `NotYet` · too far, asleep or gone `TooFar` · the bun is out, cold in the meantime, or done, or 3 while Peg is not in their room: `Changed`, and the state is sent again · no room `NoRoom`. A fallen player gets `TooFast`. No new `Refusal`.
 - **The state** goes out when something of it changes, and to whoever comes in, with the welcome. **Seconds left, not a time of day:** the PC counts down by itself. Nothing is sent because time passes.
 - **Who did it** goes with the change to "done", so that all others can read the name. Whoever comes in later gets no such line.
 - **A Guest who joins in the middle** has: Peg where they are, with the step they are taking; the bun and its seconds; the mark; what is done. No line of the past is repeated.
@@ -177,13 +182,13 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 ### 11. New Items
 
-**All numbers from the Producer.** Raise `Saves.KnownKinds` as the failing test says.
+**Numbers from the Producer:** Bun **137**, Cold bun **138**, Pot of paint **139**. Raise `Saves.KnownKinds` as the failing test says.
 
 | Item | Group | Pile | Crumb pays | "It comes from" (2I) |
 |---|---|---:|---|---|
 | Bun | not a material | 1 | `Quest` | Crumb, own line: `for.quest_bun` |
 | Cold bun | the same | 1 | `Quest` | the same |
-| Pot of paint, with one of 15 colours (Q7) | not a material | 99 | 3, a fifth of 12 | Peg sells it: `for.peg_sells` |
+| Pot of paint, with one of 15 colours | not a material | 99 | 3, a fifth of 12 | Peg sells it: `for.peg_sells` |
 
 Door, table, chair, chest and bed get `for.peg_sells` on their cards too. 2I's test for "every Item has a source" would fail without these lines.
 
@@ -199,7 +204,7 @@ All stand in [the words of step 2](words-step-2.md#somebody-is-knocking).
 | The bun | all `quest.bun*`, `item.bun*`, `help.bun`, `refuse.sell_quest` |
 | The door | all `quest.door*`, `help.door_frame` |
 | The reward | `quest.reward`, `quest.reward_coins` |
-| **New,** in [Peg's own table](words-step-2.md#peg-moves-in) | `quest.bun.out`, `quest.bun.all`, `quest.door.all`, `refuse.bun_chest`, `for.peg_sells`, `for.quest_bun` |
+| **New,** in [Peg's own table](words-step-2.md#peg-moves-in) | **still to be written:** where Peg is, left and right; `quest.bun.out`, `quest.bun.all`, `quest.door.all`, `refuse.bun_chest`, `for.peg_sells`, `for.quest_bun` |
 
 ## Slices
 
@@ -275,7 +280,10 @@ Residents as a list, the protected figure, the version of file and messages with
 
 | Before | What happens | Then |
 |---|---|---|
-| Crumb awake, Peg sleeps | look at Crumb's list | no `ask.bun`; the request: `Changed` |
+| Crumb awake, Peg sleeps | A asks | A has the bun, and Crumb says the side; also in a mirrored World |
+| A has it, taken 200 s ago, Peg sleeps | A wakes Peg and hands it over | done, 1 Light less, Peg walks |
+| the same, 300.1 s ago | | Peg is awake, the bun is cold |
+| a World without a Peg | look at Crumb's list | no `ask.bun`; the request: `Changed` |
 | Peg awake, Crumb sleeps | | no bun |
 | both awake | A asks | A has the bun; all PCs: 300 s left |
 | the same, A's bag is full | A asks | `NoRoom`, Crumb still has it |
@@ -306,6 +314,10 @@ Residents as a list, the protected figure, the version of file and messages with
 |---|---|---|
 | Peg waits at the lamp | | no mark |
 | Peg moves in through the left door | | the mark is on it, on every PC |
+| marked, nobody asked | an hour passes | the door hangs |
+| marked | A asks about the door | it lies at the frame as one thing; the room is open, Peg stays |
+| the same | A and B ask in the same `Tick` | one door lies there, never two |
+| Peg waits at the lamp | ask, also with a request 3 | `peg.no_room`; `Changed` |
 | marked | open and shut it | nothing |
 | marked | take it down, hang the same one | done |
 | marked | hang a door elsewhere | nothing |
@@ -328,17 +340,25 @@ Together with 2K, **because nothing sells before it can be used.** 12 coins, 15 
 
 Painting (2K) · the Washing Line (later) · the list of great works and the Quest for the Tiny Builders ([later](crafting-and-home.md#who-comes-and-when)) · lower prices for a happy Resident (step 3) · House furniture (2L) · a list of Quests on the screen (step 3, with Dot) · how the chalk mark and the bun look.
 
-## Open, for the Game Director
+## Settled by the Game Director
 
-| | The question | Why it is open | My suggestion, as written above |
+2026-12-25, read as a player would meet it; nothing played. None of it goes against [the design](../design.md). The rules above are written with these answers.
+
+| | The question | Answer | Why |
 |---|---|---|---|
-| **Q1** | Who gets the reward? | [The home sheet](crafting-and-home.md#quests-steps-2-to-4): every player who helped. [The Glossary](../../GLOSSARY.md): every player present. Helping cannot be measured with one bun | Everybody who is in the World |
-| **Q2** | May there be several buns, and may it be handed on, put in a chest, taken out of the World? | No sheet says it | One for the World, may be thrown, not in a chest, never leaves the World |
-| **Q3** | Which clock counts the 5 minutes, and are they enough or too many? **When both wait at the first lamp, Crumb and Peg stand 2 Blocks apart, and the Quest takes three seconds** | The sheet gives only the 5 minutes. Peg says "Nobody ever got here hot before" | The Host's clock. Leave it easy the first time: whoever runs to Peg in the City has the run |
-| **Q4** | Which 3 colours are the pots of the reward? | The sheet says only "3 pots of paint" | Three different ones of the 12 plain, by lot, for each player their own |
-| **Q5** | Which frame does Peg mark? | A room must have a door before Peg moves in, so no frame is empty | The door they came in by: take it down, hang one. *Or* a second opening that you must break into a wall: more to do, but not every room has such a wall, and it can let Mobs in |
-| **Q6** | Which furniture, and does a bed cost 40 or 60? | The screen: "Timber furniture 40 each". The price sheet: 40, 60 or 90 by its stage, and a bed is stage 2. No sheet lists the pieces that Peg has | Table, chair and chest 40, bed 60 |
-| **Q7** | Does the pot of paint come with Peg or with 2K? | Row 2J names doors and furniture, the sheets name paint as well, and the reward needs it | The Item with slice 5, the shop's row with 2K |
-| **Q8** | Does Peg take the bun on the way home? | "Carry it to Peg" | Yes: it is the only time that the Quest is a run |
+| **Q1** | Who gets the reward? | **Everybody who is in the World,** the fallen too, all of it | The Glossary says "every player present". Nobody has to stand in the right place while a friend runs |
+| **Q2** | One bun or several? | **One, as suggested:** it may be thrown, goes into no chest, never leaves the World | Throwing it from friend to friend is the fun of it with four |
+| **Q3** | The clock, and is it too easy? | The Host's clock and 5 minutes: yes. **But the bun is there from the moment Crumb is awake, also while Peg still sleeps.** Crumb says on which side Peg is | See below. This is the one real change |
+| **Q4** | Which pots? | **As suggested:** three different ones of the 12 plain, by lot, for each player their own. Luck changes nothing | Friends have something to swap |
+| **Q5** | Which frame? | **The door they came in by. When you ask Peg about the door, Peg takes it down,** and it lies there for you. Then the frame is empty | See below |
+| **Q6** | Which furniture? | **As suggested:** table, chair and chest 40, bed 60 | It follows the price sheet; more pieces come later |
+| **Q7** | When does the pot come? | **As suggested:** the Item with slice 5, the shop's row with 2K | Nothing is sold before it can be used |
+| **Q8** | On the way home? | **As suggested:** yes | Whoever stands there with a warm bun should never hear "not now" |
 
-**For the Producer:** numbers for three Items, one request, one message, `Messages.Version` and the `SaveFile`; the two points for 2H ([section 5](#5-pegs-shop)) and the one for `feat/crumb` ([section 10](#10-what-is-saved)) cost little now and more later.
+**Q3, why.** As it was, the bun came only when both were awake. Then both stand at the lamp or live side by side, and a run against the clock takes three seconds. That is a present, no Quest, and "Nobody ever got here hot before" would be a joke at the player's cost. Now the way leads **down:** into the City, through the fallen door, wake Peg, hand it over while it steams. The first bun will often go cold, for you do not know the way yet. The second one is the run, and that is just what Crumb says: "Run this time." It also tells you that there is a Peg, before any knock does. Whoever wakes Peg first still has the easy way. It costs nobody anything: no time limit, and a new bun at once.
+
+**Q5, why.** Taking down a door that you have just hung, only to hang it again, is a chore. When the carpenter lifts it off its hinges and looks at you, it is a scene, and one act is left for you. It happens only when a player who stands there asks, so nobody comes home to an open house. A second opening is out: not every room has the wall for it.
+
+**To look at in play:** does anybody find the way with the first bun, and is it annoying or funny when it goes cold? If annoying, 7 minutes before anything else.
+
+**For the Producer:** `Messages.Version` and the number of the `SaveFile` come at the merge. The two points for 2H ([section 5](#5-pegs-shop)) and the one for `feat/crumb` ([section 10](#10-what-is-saved)) cost little now and more later.

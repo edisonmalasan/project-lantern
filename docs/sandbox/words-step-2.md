@@ -498,7 +498,7 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | Key | Text | When |
 |---|---|---|
 | `quest.bun` | Hand on the bun | Its name |
-| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, once Peg is awake |
+| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then a line of the Writer's follows: on which side, and how deep ([2J](ticket-peg.md#6-the-bun)) |
 | `quest.bun.where` | *"It's for Peg. Quick, while it's hot."* | Asked again |
 | `item.bun` | Bun | |
 | `item.bun.card` | For Peg. It stays warm for 5 minutes. | |
