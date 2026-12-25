@@ -35,7 +35,8 @@ namespace Lantern.Rules
                 case MessageKind.MobsMoved:
                     foreach ((int id, float x, float y, bool facesRight, int health) in Messages.ReadAll(reader, ReadMoved))
                         if (mobs.TryGetValue(id, out MobState before))
-                            mobs[id] = before.At(x, y, facesRight).With(health);
+                            // Its health first: that may make it lower, and the Host has said where it is then.
+                            mobs[id] = before.With(health).At(x, y, facesRight);
                     return true;
                 case MessageKind.MobGone:
                 {

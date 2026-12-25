@@ -109,8 +109,40 @@ namespace Lantern.Rules
             return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting);
         }
 
-        public MobState With(int health) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);
+        /// <summary>
+        /// Its numbers now. Ask here for how large, fast and strong it is, and not Mob.Of: some have another shape from
+        /// some health down.
+        /// </summary>
+        public Mob Line => Mob.Of(Kind).At(Health);
+
+        /// <summary>The room it takes up.</summary>
+        public Body Room => new Body(X, Y, Line.Width, Line.Height);
+
+        /// <summary>What of it can be hit: its room, or less while it rests (Mob.RestsWide).</summary>
+        public Body Struck
+        {
+            get
+            {
+                Mob line = Line;
+                return Act == MobAct.Rests && line.RestsWide > 0
+                    ? new Body(X, Y - (line.Height - line.RestsHigh) / 2, line.RestsWide, line.RestsHigh)
+                    : Room;
+            }
+        }
+
+        /// <summary>If that makes it lower, its feet stay where they are.</summary>
+        public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,
+            FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);
+
+        /// <summary>
+        /// Hurt by so much, whatever hurt it. If it has another attack from there on, what it was at is over: the general
+        /// stands up at once, and the lance is gone.
+        /// </summary>
+        internal MobState Taking(int damage, double now)
+        {
+            MobState left = With(Math.Max(0, Health - damage));
+            return left.Line.Attack == Line.Attack ? left : left.Doing(MobAct.Goes, now);
+        }
 
         internal MobState Holding(bool carries) =>
             new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, FromX, FromY, Lasting);
