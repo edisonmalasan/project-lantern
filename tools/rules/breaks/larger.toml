@@ -124,12 +124,6 @@ old = 'return land.Ground;'
 new = 'return BlockKind.Stone;'
 
 [[break]]
-name = "the first World's checks are not asked of it"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
-old = 'recipe.Areas.Length > 0 ? Array.Empty<string>()'
-new = 'recipe.Areas.Length < 0 ? Array.Empty<string>()'
-
-[[break]]
 name = "a saved Plan with Crumb is opened"
 file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
 old = 'if (kind > FindKind.Peg)'

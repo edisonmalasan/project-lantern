@@ -237,7 +237,7 @@ new = 'HookUp = 7;'
 [[break]]
 name = "the plot of the stall is kept"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
-old = 'Reserve(AreaOf(part, StallFrom, StallWide, recipe.FlatRow, StallHigh + 1), isBuilt: false);'
+old = 'Reserve(StallPlotIn(part, recipe.FlatRow), isBuilt: false);'
 new = ';'
 
 [[break]]

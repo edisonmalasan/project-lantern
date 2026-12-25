@@ -125,7 +125,7 @@ namespace Lantern.Tests.Rules
                     Put(new Spot(x, y), BlockKind.Frame);
             for (int x = 397; x <= 403; x++)
                 Put(new Spot(x, 179), BlockKind.Frame);
-            AssertFails("C63", "dig");
+            AssertFails("C63", "dig to");
             plan.Finds.Add(new Find(FindKind.Crumb, new Spot(crumb.X, crumb.Y + 1)));
             AssertFails("C63", "2");
             Remove(FindKind.Crumb);

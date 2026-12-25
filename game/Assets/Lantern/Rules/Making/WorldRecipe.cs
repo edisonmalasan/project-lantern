@@ -19,7 +19,8 @@ namespace Lantern.Rules
         public static WorldRecipe Larger => new WorldRecipe
         {
             Width = 800, Height = 240,
-            SurfaceRows = new Amount(186, 196), FlatRow = 190,
+            // The faces of a bank and the edges of the pond are 3 high.
+            SurfaceRows = new Amount(186, 196), FlatRow = 190, SteepestStep = 3,
             StartColumn = 400, StartFlat = new Amount(380, 419),
             LayerBorderRows = new Amount(157, 163), HardBandRows = new Amount(30, 38),
             BelfryFromStart = new Amount(90, 90),

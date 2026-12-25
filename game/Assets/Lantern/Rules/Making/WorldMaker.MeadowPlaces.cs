@@ -21,6 +21,12 @@ namespace Lantern.Rules
         private static Area AreaOf(MeadowPart part, int from, int width, int y, int height) =>
             new Area(part.Flipped ? part.Right - from - width + 1 : part.X + from, y, width, height);
 
+        /// <summary>The ground of the plot, and what stays empty above it.</summary>
+        internal static Area StallPlotIn(MeadowPart part, int flatRow) => AreaOf(part, StallFrom, StallWide, flatRow, StallHigh + 1);
+
+        internal static Area CrookedHouseIn(MeadowPart part, int flatRow) =>
+            AreaOf(part, CrookedFrom, MeadowDrawings.CrookedHouse[0].Length, flatRow - 1, MeadowDrawings.CrookedHouse.Length);
+
         private void Reserve(Area area, bool isBuilt)
         {
             plan.Reserved.Add(area);
@@ -37,7 +43,7 @@ namespace Lantern.Rules
                 else if (part.Kind == MeadowKind.Pond)
                     LayPondGreen(part);
                 else if (part.Kind == MeadowKind.StallPlot)
-                    Reserve(AreaOf(part, StallFrom, StallWide, recipe.FlatRow, StallHigh + 1), isBuilt: false);
+                    Reserve(StallPlotIn(part, recipe.FlatRow), isBuilt: false);
                 else if (part.Kind == MeadowKind.CrookedHouse)
                     Stamp(part, CrookedFrom, recipe.FlatRow - 1, MeadowDrawings.CrookedHouse, new Amount(0, MeadowDrawings.CrookedHouse[0].Length - 1));
                 else if (part.Kind == MeadowKind.MillHill)

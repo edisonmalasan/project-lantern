@@ -1,0 +1,111 @@
+using System;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // What only a larger World is asked: docs/sandbox/first-world-maker.md, section 11, checks C25 and C62 to C65.
+    public sealed partial class WorldCheck
+    {
+        // Of the larger World, else empty.
+        private readonly Area stallPlot, crookedHouse;
+
+        private bool IsLarger => recipe.Areas.Length > 0;
+
+        private MeadowPart PartOf(MeadowKind kind)
+        {
+            MeadowLayout layout = MeadowLayout.Draw(plan.Seed, plan.Attempt);
+            if (plan.Belfry.X < plan.Start.X)
+                layout = layout.Mirrored();
+            return layout.Parts.Single(part => part.Kind == kind);
+        }
+
+        private void AskOfALargerWorld()
+        {
+            Ask("C25", StallPlot());
+            Ask("C62", CrookedHouse());
+            Ask("C63", WayToCrumb());
+            Ask("C64", WayToPeg());
+            Ask("C65", EnoughForFour());
+        }
+
+        private string StallPlot()
+        {
+            foreach (Spot spot in SpotsOf(stallPlot))
+                if (spot.Y == recipe.FlatRow ? !world[spot].IsSolid || plan.Surface[spot.X] != recipe.FlatRow : world[spot].Kind != BlockKind.None)
+                    return $"the plot of the stall is not free at {spot}";
+            foreach (Find find in plan.Finds)
+                if (SpotsOf(new Area(find.Spot.X, find.Spot.Y, 1, find.Size)).Any(stallPlot.Contains))
+                    return $"{find} is on the plot of the stall";
+            return null;
+        }
+
+        private string CrookedHouse()
+        {
+            string[] drawing = MeadowDrawings.CrookedHouse;
+            foreach (Spot spot in SpotsOf(crookedHouse))
+            {
+                char drawn = drawing[crookedHouse.Top - spot.Y][spot.X - crookedHouse.X];
+                bool isHook = FindsOf(FindKind.Hook).Any(hook => hook.Spot == spot);
+                if (world[spot].Kind != (drawn == '=' ? BlockKind.Frame : BlockKind.None) || isHook != (drawn == 'o'))
+                    return $"the crooked house is not as drawn at {spot}";
+            }
+            foreach (int door in new[] { crookedHouse.X, crookedHouse.Right })
+                if (!walking.ReachesAndReturns(new Spot(door, recipe.FlatRow + 1)))
+                    return $"no way through the door of the crooked house at column {door}";
+            return null;
+        }
+
+        private string WayToCrumb()
+        {
+            Find[] crumbs = FindsOf(FindKind.Crumb).ToArray();
+            if (crumbs.Length != 1 || crumbs[0].Spot != recipe.Crumb)
+                return $"{crumbs.Length} of Crumb, or in a wrong place";
+            var room = new Area(recipe.Crumb.X, recipe.Crumb.Y, 1, 2);
+            foreach (Spot spot in SpotsOf(recipe.CrumbPocket))
+                if (room.Contains(spot) ? world[spot].Kind != BlockKind.None : !world[spot].IsSolid)
+                    return $"Crumb's pocket is wrong at {spot}";
+            if (walking.Reaches(recipe.Crumb))
+                return "Crumb can be reached without digging";
+            return digging.ReachesAndReturns(recipe.Crumb) ? null : "nobody can dig to Crumb and back";
+        }
+
+        // Stone all round, two of timber for the door, and air inside.
+        private string WayToPeg()
+        {
+            Find[] pegs = FindsOf(FindKind.Peg).ToArray();
+            if (pegs.Length != 1)
+                return $"{pegs.Length} of Peg";
+            Spot peg = pegs[0].Spot;
+            Area cellar = plan.Reserved.Find(place => place.Contains(peg));
+            bool isLeft = At(cellar.X, peg.Y) == BlockKind.Timber;
+            int door = isLeft ? cellar.X : cellar.Right;
+            foreach (Spot spot in SpotsOf(cellar))
+            {
+                BlockKind wanted = cellar.Around(-1).Contains(spot) ? BlockKind.None
+                    : spot.X == door && (spot.Y == peg.Y || spot.Y == peg.Y + 1) ? BlockKind.Timber : BlockKind.Stone;
+                if (world[spot].Kind != wanted)
+                    return $"Peg's cellar is not as drawn at {spot}";
+            }
+            if (!walking.ReachesAndReturns(new Spot(isLeft ? door - 1 : door + 1, peg.Y)))
+                return "no way to Peg's door and back";
+            if (walking.Reaches(peg))
+                return "Peg can be reached without digging";
+            return digging.ReachesAndReturns(peg) ? null : "nobody can dig to Peg and back";
+        }
+
+        /// <summary>What everything takes that four players make: "Enough for four players" in the sheet.</summary>
+        private string EnoughForFour()
+        {
+            foreach ((int there, int needed, string what) in new[]
+            {
+                (Spots.Count(spot => world[spot].Kind == BlockKind.BrassOre), 510, "brass ore"),
+                (FindsOf(FindKind.Tree).Sum(tree => tree.Size), recipe.TreeCells, "timber"),
+                (FindsOf(FindKind.Lampcap).Count(), 65, "lampcaps"), (FindsOf(FindKind.Bed).Count(), 6, "beds"),
+                (FindsOf(FindKind.FlatStone).Count(), 30, "flat stones")
+            })
+                if (there < needed)
+                    return $"{there} {what} is not enough for four";
+            return null;
+        }
+    }
+}

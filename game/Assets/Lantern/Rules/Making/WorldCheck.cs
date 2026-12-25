@@ -8,7 +8,7 @@ namespace Lantern.Rules
     /// Asks of a finished World whether it can be played: docs/sandbox/first-world-maker.md, section 3, checks C01 to
     /// C21. C22 to C24 are about many Worlds, and belong to the tests and to tools/world.py.
     /// </summary>
-    public sealed class WorldCheck
+    public sealed partial class WorldCheck
     {
         private readonly World world;
         private readonly WorldPlan plan;
@@ -32,6 +32,11 @@ namespace Lantern.Rules
             var walker = new Walker(world, plan.Finds);
             walking = walker.From(plan.Start, digs: false);
             digging = walker.From(plan.Start, digs: true);
+            if (IsLarger)
+            {
+                stallPlot = WorldMaker.StallPlotIn(PartOf(MeadowKind.StallPlot), recipe.FlatRow);
+                crookedHouse = WorldMaker.CrookedHouseIn(PartOf(MeadowKind.CrookedHouse), recipe.FlatRow);
+            }
         }
 
         private void AskAll()
@@ -59,6 +64,8 @@ namespace Lantern.Rules
             Ask("C19", EntranceNear());
             Ask("C20", RoomForMobs());
             Ask("C21", CutCorners());
+            if (IsLarger)
+                AskOfALargerWorld();
         }
 
         private void Ask(string number, string fault)
@@ -91,7 +98,7 @@ namespace Lantern.Rules
                 bool isFrame = world[spot].Kind == BlockKind.Frame;
                 if (isEdge && !isFrame)
                     return $"the edge is open at {spot}";
-                if (!isEdge && isFrame && !plan.Belfry.Contains(spot))
+                if (!isEdge && isFrame && !plan.Belfry.Contains(spot) && !crookedHouse.Contains(spot))
                     return $"a frame at {spot}, where none belongs";
             }
             return null;
@@ -109,8 +116,13 @@ namespace Lantern.Rules
         {
             foreach (KeyValuePair<FindKind, Amount> wanted in recipe.Finds)
             {
+                // Of a larger World's trees only the timber counts: C65.
+                if (IsLarger && wanted.Key == FindKind.Tree)
+                    continue;
                 int count = FindsOf(wanted.Key).Count();
-                if (!wanted.Value.Contains(count))
+                // So many lampcaps in each Cellar.
+                int times = wanted.Key == FindKind.Lampcap ? recipe.Cellars : 1;
+                if (count < wanted.Value.Least * times || count > wanted.Value.Most * times)
                     return $"{count} of {wanted.Key}, not {wanted.Value}";
             }
             return null;
@@ -139,10 +151,13 @@ namespace Lantern.Rules
                         return $"{find} is where something else is";
                 }
             foreach (Find find in plan.Finds)
-                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsAtHand(find))
+                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsHidden(find.Kind) && !IsAtHand(find))
                     return $"no way to {find} and back";
             return null;
         }
+
+        // C63 and C64 ask for the way to these.
+        private static bool IsHidden(FindKind kind) => kind == FindKind.Crumb || kind == FindKind.Peg;
 
         /// <summary>The walker stands at most one column away, in the same row or the one below, and comes home again.</summary>
         private bool IsAtHand(Find find)
@@ -211,6 +226,9 @@ namespace Lantern.Rules
                     return $"the Belfry is not as drawn at {spot}";
             }
             int wall = belfry.X > plan.Start.X ? belfry.X - plan.Start.X : plan.Start.X - belfry.Right;
+            // Mirrored in an even width it stands one further from the start.
+            if (IsLarger && belfry.X < plan.Start.X)
+                wall--;
             return belfry.Y == recipe.FlatRow - 1 && recipe.BelfryFromStart.Contains(wall) ? null : $"the Belfry stands {wall} from the start";
         }
 
