@@ -15,6 +15,12 @@ namespace Lantern.Rules
         /// <summary>SummerBeetle.Melts says which. Nothing comes out of clear ice, and what a player had put on it falls.</summary>
         public void Melt(IEnumerable<Spot> spots)
         {
+            foreach (Spot spot in spots.Where(one => world[one].Kind == BlockKind.ClearIce).ToList())
+            {
+                world[spot] = world[spot].Dug();
+                Chunk[] letGo = objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)).Distinct().ToArray();
+                Tell((new[] { spot }, letGo));
+            }
         }
 
         /// <summary>SummerBeetle.Passes says that its case is open. With that it is gone.</summary>

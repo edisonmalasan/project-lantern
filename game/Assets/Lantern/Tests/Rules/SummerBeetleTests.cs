@@ -525,7 +525,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ClearIceMeltsBehindItAndOnlyWhatItTouched()
         {
-            Begin(Ground((22, 1), (23, 1), (22, 0), (26, 4)), new Climb(new Spot(20, 2)));
+            Begin(Ground((22, 1), (23, 1), (22, 0), (24, 3)), new Climb(new Spot(20, 2)));
             var at = new List<float>();
             while (x < 27)
             {
