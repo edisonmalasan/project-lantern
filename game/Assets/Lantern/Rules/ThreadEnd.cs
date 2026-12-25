@@ -16,7 +16,8 @@ namespace Lantern.Rules
         /// <summary>One of several parts of a boss, such as what bulges out of him.</summary>
         BossPart = 6,
         /// <summary>The tip of a trailing bandage, for a tap only.</summary>
-        LooseEnd = 7
+        LooseEnd = 7,
+        CamelHead = 8
     }
 
     /// <summary>The other end of a player's thread, so that every PC finds the same one.</summary>
@@ -48,6 +49,8 @@ namespace Lantern.Rules
         public static ThreadEnd OnPlayer(int player) => new ThreadEnd(ThreadTo.Player, default, default, player);
 
         public static ThreadEnd OnMob(int mob) => new ThreadEnd(ThreadTo.Mob, default, default, mob);
+
+        public static ThreadEnd OnCamelHead(int mob) => new ThreadEnd(ThreadTo.CamelHead, default, default, mob);
 
         public static ThreadEnd OnLooseEnd(int mob) => new ThreadEnd(ThreadTo.LooseEnd, default, default, mob);
 

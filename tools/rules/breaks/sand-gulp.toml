@@ -369,11 +369,11 @@ new = ''
 [[break]]
 name = "a Guest cannot read that it builds"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(int)MobAct.Drops)'
+old = '(int)MobAct.Blind)'
 new = '(int)MobAct.Flag)'
 
 [[break]]
 name = "no chest of the Dunes has its Bucket and Spade"
 file = "game/Assets/Lantern/Rules/Finds.cs"
-old = 'new[] { ItemKind.BucketAndSpade, ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone }'
-new = 'new[] { ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone }'
+old = 'new[] { ItemKind.BucketAndSpade, ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone, ItemKind.WoodenHead, ItemKind.CamelSpit }'
+new = 'new[] { ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone, ItemKind.WoodenHead, ItemKind.CamelSpit }'

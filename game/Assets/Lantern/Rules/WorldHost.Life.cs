@@ -98,6 +98,7 @@ namespace Lantern.Rules
                 return;
             guest.Fight = guest.Seen is Body there ? FightAt(there) : null;
             guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
+            LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);
             Fell?.Invoke(player);

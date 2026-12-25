@@ -267,8 +267,8 @@ new = "if (last && coinsOnly)"
 [[break]]
 name = "no bone in the chests"
 file = "game/Assets/Lantern/Rules/Finds.cs"
-old = "ItemKind.Bone, ItemKind.Bandage"
-new = "ItemKind.Bandage"
+old = "ItemKind.Bone, ItemKind.Sacking"
+new = "ItemKind.Sacking"
 
 [[break]]
 name = "no Thigh Bone in the chests"

@@ -39,7 +39,7 @@ namespace Lantern.Rules
         /// <summary>The thread took hold of this, after ThreadAim or a hook's rules chose it. An older one ends.</summary>
         public Refusal Hold(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.IsNothing || end.To == ThreadTo.LooseEnd)
+            if (!IsIn || end.IsNothing || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead)
                 return Refusal.NothingThere;
             // First, for the Host's own player has the answer before Ask is over.
             Held = end;
@@ -60,7 +60,7 @@ namespace Lantern.Rules
         /// <summary>In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees.</summary>
         public Refusal Pull(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd)
+            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.CamelHead)
                 return Refusal.NothingThere;
             HoldNothing();
             Ask(MessageKind.Pull, player, writer => Messages.Write(writer, end));

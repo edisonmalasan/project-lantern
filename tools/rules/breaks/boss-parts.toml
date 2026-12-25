@@ -273,7 +273,7 @@ new = "writer.Write((byte)1);"
 [[break]]
 name = "no message may have a thread on a part"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "(int)ThreadTo.LooseEnd) switch"
+old = "(int)ThreadTo.CamelHead) switch"
 new = "(int)ThreadTo.Lamp) switch"
 
 [[break]]

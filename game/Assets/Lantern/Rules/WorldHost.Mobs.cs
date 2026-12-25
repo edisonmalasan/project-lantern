@@ -169,6 +169,8 @@ namespace Lantern.Rules
 
         private void Remove(int mob, MobEnd how)
         {
+            ReleaseCamel(mob);
+            camels.Remove(mob);
             MobsThere.Remove(mob);
             if (tracks.Remove(mob, out TrackPack pack))
                 pack.Gone(mob, clock);
@@ -211,6 +213,8 @@ namespace Lantern.Rules
                 writer.Write(mob);
                 Messages.Write(writer, it);
             }));
+            if (it.Act == MobAct.Tight && camels.TryGetValue(mob, out CamelTurn turn) && turn.Caught is double since)
+                TellNoose(guest, mob, turn.Player, since, true);
         }
 
         private void TellMobs(Guest guest)
