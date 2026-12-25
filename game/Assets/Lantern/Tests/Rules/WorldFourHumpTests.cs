@@ -238,6 +238,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void FourHumpChoosesTheLongerDesertWhenBothSidesHaveWater()
+        {
+            CaravanRoad(0, 280);
+            // Both sides offer a landing at 110. More of the Dunes lie west of column 160.
+            int id = Caravan();
+            Assert.Greater(id, 0);
+            Assert.AreEqual(50.5f, Mobs[id].AimX);
+            host.MobTakenAway(id);
+
+            // Keep the longer desert, but take away its landings. The east one must be usable.
+            for (int x = 40; x <= 60; x++)
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Stone);
+            id = Caravan();
+            Assert.Greater(id, 0);
+            Assert.AreEqual(270.5f, Mobs[id].AimX);
+        }
+
+        [Test]
         public void FourHumpPrefersMoreDesertAndNeedsADaylightStartAndAClearLanding()
         {
             CaravanRoad(0, 235);
@@ -545,36 +563,45 @@ namespace Lantern.Tests.Rules
             }
         }
 
-        // The World maker's own Singing Dunes: west of the Meadow, or mirrored east of it.
+        // The World maker can flip the drawing independently of which side has the Dunes.
         [TestCase(false)]
         [TestCase(true)]
-        public void FourHumpPrefersTheBasinOfOldSandglass(bool isEast)
+        public void FourHumpPrefersTheBasinOfOldSandglass(bool flipped)
         {
             for (ulong seed = 1; seed < 500; seed++)
             {
-                SidePart part = SideLayout.Draw(seed).SelectMany(side => side.Parts).Single(one => one.Kind == SideKind.SandglassGround);
-                // So far out that the basin lies 111 to 120 columns away, and plain sand beside it nearer to 110.
-                int start = part.Flipped ? part.Right + 105 : part.X - 105;
-                if (part.Flipped != isEast || start < 25 || start > 774)
+                SideLayout dunes = SideLayout.Draw(seed).Single(side => side.Land == SideLand.SingingDunes);
+                SidePart part = dunes.Parts.Single(one => one.Kind == SideKind.SandglassGround);
+                // The plain sand at offset 2 is exactly 110 away. The basin starts four columns farther on.
+                int start = part.Flipped ? part.Right + 108 : part.X - 108;
+                if (part.Flipped != flipped || dunes.IsEast != flipped || start < 25 || start > 774)
                     continue;
                 MadeWorld made = WorldMaker.Make(seed, WorldRecipe.Larger);
                 if (made.Plan.Attempt != 0)
                     continue;
-                int ground = made.World.Height - 1;
-                while (made.World[new Spot(start, ground - 1)].Kind == BlockKind.None)
-                    ground--;
-                for (int x = start - 4; x <= start + 4; x++)
-                    for (int y = ground - 6; y < ground + 8; y++)
-                        made.World[new Spot(x, y)] = y < ground ? new Block(BlockKind.Sand) : default;
-                var saved = new SavedWorld(Guid.NewGuid(), "Larger", made);
-                var larger = new WorldHost(saved);
-                int id = larger.TryFourHump(new Spot(start - 2, ground),
-                    new[] { new PlayerThere(new Body(start - 20, ground + 1, 1, 2), MobPlace.LitSurface) },
-                    Array.Empty<Spot>(), saved.Clock);
-                Assert.Greater(id, 0, $"seed {seed}");
-                int column = (int)larger.MobsThere[id].AimX;
-                Assert.That(part.Flipped ? part.Right - column : column - part.X, Is.InRange(6, 15), $"seed {seed}");
+                int ground = WorldRecipe.Larger.FlatRow + 1;
+                int plain = flipped ? part.Right - 2 : part.X + 2;
+                foreach (int centre in new[] { start, plain })
+                    for (int x = centre - 2; x <= centre + 2; x++)
+                        for (int y = ground - 6; y < made.World.Height; y++)
+                            made.World[new Spot(x, y)] = y < ground ? new Block(BlockKind.Sand) : default;
+
+                // Without a Plan, the very same ground must offer a better landing by distance alone.
+                Assert.AreEqual(plain, Aim(new SavedWorld(Guid.NewGuid(), "Sand", made.World)), $"seed {seed}");
+                int column = Aim(new SavedWorld(Guid.NewGuid(), "Larger", made));
+                Assert.That(flipped ? part.Right - column : column - part.X, Is.InRange(6, 15), $"seed {seed}");
                 return;
+
+                int Aim(SavedWorld saved)
+                {
+                    var larger = new WorldHost(saved);
+                    int player = start + (flipped ? -20 : 20);
+                    int id = larger.TryFourHump(new Spot(start - 2, ground),
+                        new[] { new PlayerThere(new Body(player, ground + 1, 1, 2), MobPlace.LitSurface) },
+                        Array.Empty<Spot>(), saved.Clock);
+                    Assert.Greater(id, 0, $"seed {seed}");
+                    return (int)larger.MobsThere[id].AimX;
+                }
             }
             Assert.Fail("No seed has Old Sandglass there.");
         }
