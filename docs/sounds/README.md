@@ -111,3 +111,89 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 2. Do stone, ore and brick still sound different, and does it matter to you?
 3. In *Building fast:* pleasant, or a rattle?
 4. Is the rub before the knock good, or does placing then feel late? The knock comes 0.045 s after the press.
+
+## 3. Rarities
+
+<!-- made: rarities -->
+`3-rarities.wav`: 29.8 s, peak -2.1 dB, -21.3 LUFS.
+
+| At second | You hear |
+|---|---|
+| 0.3 | **Ticking** |
+| 1.7 | **Chiming** |
+| 3.9 | **Striking** |
+| 5.8 | **Midnight** |
+| 9.2 | **Past Midnight**: the silence before the last stroke belongs to it |
+| 13.5 | **While digging:** stone all the time, and Ticking, Chiming and Striking drop |
+| 19.0 | **To compare,** as loud as in the game: a ring of the Bell's Toll |
+| 20.8 | and the hour he strikes once, when he is beaten |
+
+**Measured** (takes of one sound are averaged, the peak is the highest):
+
+| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| `rarity-2-ticking` | 0.50 | 0.34 | -17.7 | -36.0 | 1760 | 0% | 94% | 4% | 2% |
+| `rarity-3-chiming` | 1.30 | 0.52 | -15.6 | -32.0 | 1175 | 0% | 96% | 4% | 0% |
+| `rarity-4-striking` | 0.95 | 0.65 | -19.8 | -32.0 | 1713 | 0% | 96% | 4% | 0% |
+| `rarity-5-midnight` | 2.54 | 2.27 | -12.9 | -30.0 | 1180 | 0% | 96% | 4% | 0% |
+| `rarity-6-past-midnight` | 3.42 | 3.08 | -12.1 | -30.0 | 888 | 0% | 73% | 26% | 1% |
+
+**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
+
+| Warning | Over the fight's music alone | With this too, in the worst case |
+|---|---|---|
+| `bell-slam-warning` | 100% | 100% (chiming) |
+| `bell-sweep-warning` | 100% | 100% (chiming) |
+| `bell-toll-warning` | 92% | 92% (chiming) |
+| `bell-snare-warning` | 86% | 83% (chiming) |
+<!-- end: rarities -->
+
+**What we saw in the numbers:** all five lie far above the Bell: their middle is at about 900 to 1800 Hz, that of his Toll at 294 Hz and of his hour at 147 Hz. The strokes of Midnight and Past Midnight are dry, each over before the next begins, but for the last fast ones of Midnight. His hour rings for almost 8 seconds; no stroke of ours rings for more than about half a second.
+
+**Questions for your ears:**
+
+1. Is each more exciting than the one before? Would you run to look at Striking?
+2. Can you tell Midnight from Past Midnight before the last stroke?
+3. Do they sound dry and small enough that the Bell's hour at the end stays something special?
+4. Thin and glassy, or thin and annoying?
+
+## 4. Picking up, crafting, and "not now"
+
+<!-- made: things -->
+`4-things.wav`: 18.3 s, peak -2.0 dB, -25.4 LUFS.
+
+| At second | You hear |
+|---|---|
+| 0.3 | **Picking up:** one each time, four pitches in turn |
+| 2.7 | **A whole heap at once:** 24 things |
+| 5.6 | **Digging with it,** as you will hear it most: stone, and each Block jumps into your bag |
+| 10.4 | **Crafting:** done, twice |
+| 13.2 | **Refused:** something is missing, or the bag is full. Twice |
+| 15.1 | **The two refusals side by side:** the pick cannot do it, not now, and again |
+
+**Measured** (takes of one sound are averaged, the peak is the highest):
+
+| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| `pickup` (×4) | 0.11 | 0.06 | -21.1 | -41.0 | 684 | 0% | 98% | 1% | 0% |
+| `craft-done` | 0.95 | 0.65 | -19.7 | -33.0 | 434 | 95% | 5% | 0% | 0% |
+| `refused` | 0.30 | 0.20 | -17.6 | -34.0 | 343 | 98% | 2% | 0% | 0% |
+
+**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
+
+| Warning | Over the fight's music alone | With this too, in the worst case |
+|---|---|---|
+| `bell-slam-warning` | 100% | 100% (a heap) |
+| `bell-sweep-warning` | 100% | 100% (a heap) |
+| `bell-toll-warning` | 92% | 89% (a heap) |
+| `bell-snare-warning` | 86% | 83% (a heap) |
+<!-- end: things -->
+
+**What we saw in the numbers:** picking up is the softest and shortest sound of all four files and has nothing sharp in it. The refusal is felt, two taps going down; the pick's refusal is metal and one clank.
+
+**Questions for your ears:**
+
+1. *A whole heap at once* and *Digging with it:* would this tire you in an evening? This is the question that matters most here.
+2. Does *Crafting* sound like "done"? Should it be more of a reward?
+3. Do the two refusals differ, and is neither of them a scolding?
+4. Over all four files: do they sound like one game, beside its ink, haze and quiet light?

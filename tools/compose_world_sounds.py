@@ -145,6 +145,50 @@ def placing():
             for g, group in enumerate(GROUPS) for take, b in enumerate(BENDS)}
 
 
+def stroke(name, seconds, die, thin=1.0):
+    """One stroke on thin glass. A high die makes it dry: over before the next one."""
+    f, t = pitch(name), clock(seconds)
+    out = (np.sin(2 * np.pi * f * t) * np.exp(-t * die) + 0.3 * thin * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * die * 2.2)
+           + 0.12 * thin * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * die * 4))
+    return shape(out / 1.3, 0.002, seconds * 0.4)
+
+
+def rarities():
+    """Quiet has no sound. Midnight and Past Midnight are short and dry: only Old Hush's last hour may ring on."""
+    twelve = np.concatenate([[0], np.cumsum(np.geomspace(0.36, 0.075, 11))])
+    even_twelve = np.arange(12) * 0.17
+    end = even_twelve[-1] + 0.95
+    return {
+        "rarity-2-ticking": even(layered(0.5, *[(at, stroke("A6", 0.09, 70), 0.6) for at in (0, 0.3)],
+                                         *[(at, dust(0.015, 3000 + i, 5000, 12000, 300), 0.25) for i, at in enumerate((0, 0.3))]), -36, -12),
+        "rarity-3-chiming": even(layered(1.3, (0, stroke("D6", 1.25, 4.2), 0.6), (0.004, stroke("A6", 1.0, 6), 0.35)), -32, -9),
+        "rarity-4-striking": even(layered(0.95, *[(i * 0.13, stroke("D6", 0.2, 24), 0.6) for i in range(3)],
+                                          (0.39, stroke("A6", 0.5, 9), 0.6)), -32, -9),
+        "rarity-5-midnight": even(layered(twelve[-1] + 0.5, *[(at, stroke("D6", 0.22, 24), 0.35 + 0.025 * i) for i, at in enumerate(twelve[:-1])],
+                                          *[(at, stroke("A6", 0.16, 32), 0.1 + 0.02 * i) for i, at in enumerate(twelve[:-1])],
+                                          (twelve[-1], stroke("A6", 0.45, 10), 0.65)), -30, -6),
+        "rarity-6-past-midnight": even(layered(end + 0.6, *[(at, stroke("A5", 0.17, 30), 0.6 - 0.025 * i) for i, at in enumerate(even_twelve)],
+                                               *[(at, stroke("E7", 0.1, 50), 0.16) for at in even_twelve],
+                                               (end, stroke("D7", 0.55, 9), 0.5), (end, stroke("A6", 0.55, 9), 0.4)), -30, -6),
+    }
+
+
+def things():
+    """Picking up is heard hundreds of times: a soft wooden pip, no glass, no sharp start."""
+    def pip(name, seconds, die, level=0.25):
+        f, t = pitch(name), clock(seconds)
+        return shape((np.sin(2 * np.pi * f * t) + level * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t * 90)) * np.exp(-t * die), 0.005, seconds * 0.4)
+
+    out = {f"pickup-{i + 1}": even(layered(0.11, (0, pip(name, 0.1, 42), 0.6), (0, dust(0.05, 4000 + i, 400, 2200, 90), 0.15)), -41, -16)
+           for i, name in enumerate(("D5", "F5", "E5", "G5"))}
+    latch = modes(0.07, (1240, .5, 110), (1980, .4, 130), (3260, .2, 170))
+    out["craft-done"] = even(layered(0.95, (0, latch, 0.45), (0.09, latch, 0.6), (0.09, dust(0.05, 4100, 900, 4500, 110), 0.3),
+                                     (0.2, pip("D4", 0.7, 7), 0.6), (0.2, pip("D5", 0.5, 10), 0.18), (0.31, pip("A4", 0.62, 7), 0.6)), -33, -12)
+    out["refused"] = even(layered(0.3, *[(at, layered(0.13, (0, pip(name, 0.12, 40, 0), 0.7), (0, dust(0.06, 4200 + i, 180, 900, 70), 0.5)), level)
+                                         for i, (at, name, level) in enumerate(((0, "A4", 0.8), (0.13, "E4", 0.9)))]), -34, -12)
+    return out
+
+
 # --- What is heard, second by second ---
 
 class Listening:
@@ -217,6 +261,40 @@ def hear_placing(sounds):
                for what in (f"dig-{group}-hit", f"dig-{group}-break", f"place-{group}")], 0.4, 0.6)
     wall = [f"place-{group}-{i % 3 + 1}" for i, group in enumerate(["timber"] * 9 + ["stone"] * 6 + ["glass"] * 3)]
     hear.part("**Building fast:** nine timber, six stone, three glass", wall, 0.16, 0.6)
+    return hear, hear.mix(sounds, hear.now)
+
+
+def hear_rarities(sounds):
+    names = list(sounds)
+    said = ("**Ticking**", "**Chiming**", "**Striking**", "**Midnight**", "**Past Midnight**: the silence before the last stroke belongs to it")
+    hear = Listening()
+    hear.now = 0.3
+    for name, what in zip(names, said):
+        hear.part(what, [name], len(sounds[name]) / RATE, 0.9)
+    digs = digging()
+    start = hear.now
+    hear.part("**While digging:** stone all the time, and Ticking, Chiming and Striking drop", (swings("stone") * 3)[:14], 1 / 3, 0.8)
+    hear.events += [(start + 0.8, names[0], 0), (start + 2.1, names[1], 0), (start + 3.6, names[2], 0)]
+    sounds = sounds | digs | {"toll": from_game("Effects", "bell-toll-ring"), "hour": from_game("Effects", "moment-hour-strike")}
+    hear.as_in_game_from = hear.now
+    hear.part("**To compare,** as loud as in the game: a ring of the Bell's Toll", ["toll"], 1.4, 0.4)
+    hear.part("and the hour he strikes once, when he is beaten", ["hour"], len(sounds["hour"]) / RATE, 0.2)
+    return hear, hear.mix(sounds, hear.now)
+
+
+def hear_things(sounds):
+    sounds = sounds | digging()
+    hear = Listening()
+    hear.now = 0.3
+    four = [f"pickup-{i}" for i in (1, 2, 3, 4)]
+    hear.part("**Picking up:** one each time, four pitches in turn", four, 0.45, 0.6)
+    hear.part("**A whole heap at once:** 24 things", four * 6, 0.09, 0.7)
+    hear.part("**Digging with it,** as you will hear it most: stone, and each Block jumps into your bag", swings("stone") * 2, 1 / 3, 0.8)
+    for i in range(6):
+        hear.events.append((hear.now - 0.8 - 4 + i * 2 / 3 + 1 / 3 + 0.28, four[i % 4], 0))
+    hear.part("**Crafting:** done, twice", ["craft-done"] * 2, 1.2, 0.4)
+    hear.part("**Refused:** something is missing, or the bag is full. Twice", ["refused"] * 2, 0.8, 0.3)
+    hear.part("**The two refusals side by side:** the pick cannot do it, not now, and again", ["dig-refused", "refused"] * 2, 0.7, 0.4)
     return hear, hear.mix(sounds, hear.now)
 
 
@@ -308,7 +386,11 @@ def measured(sounds):
 
 
 KINDS = {"digging": ("1-digging", digging, hear_digging, {g: (swings(g), 1 / 3) for g in GROUPS}),
-         "placing": ("2-placing", placing, hear_placing, {g: ([f"place-{g}-{i}" for i in (1, 2, 3)], 0.16) for g in GROUPS})}
+         "placing": ("2-placing", placing, hear_placing, {g: ([f"place-{g}-{i}" for i in (1, 2, 3)], 0.16) for g in GROUPS}),
+         "rarities": ("3-rarities", rarities, hear_rarities,
+                      {"ticking": (["rarity-2-ticking"], 0.7), "chiming": (["rarity-3-chiming"], 1.3)}),
+         "things": ("4-things", things, hear_things, {"a heap": ([f"pickup-{i}" for i in (1, 2, 3, 4)], 0.09),
+                                                       "crafting": (["craft-done"], 1.0), "refused": (["refused"], 0.5)})}
 
 
 def main():

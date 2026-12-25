@@ -40,6 +40,8 @@ python tools/compose_audio.py --game   # and the files the game uses, to Resourc
 
 It writes 48 WAV files to `audio-drafts/`, which Git ignores. Start with the three in `listen/`. Everything is made from plain waves and noise by code that Claude wrote: no samples and no bought assets. Steam asks for AI-made sound to be declared.
 
+**The first sounds of the World** (digging, placing, Rarities, picking up and crafting) come from a script of their own, one group at a time: `python tools/compose_world_sounds.py digging`, then `placing`, `rarities`, `things`. Each writes its sounds to `audio-drafts/world/` and one file for the user's ears to [docs/sounds](sounds/README.md), with what is heard when and all measurements. None is in the game yet.
+
 ## In the game
 
 `Runtime/GameSound.cs` plays everything. One sits in each scene: `StartScreen` and `GameSceneStart` add it. It only watches what this PC already knows, so nothing is sent online.
@@ -104,13 +106,11 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `dig-<group>-break-1..3` | The Block is out | near | 3 | **1** |
 | `dig-refused` | Your pick is too weak, or this may not be dug. A dead clank that does not ring, the same for every group | you | 3 | **1** |
 | `place-<group>-1..3` | It stands | near | 2 | **2** |
-| `place-refused` | Not here. The softer brother of `dig-refused` | you | 3 | **2** |
 | `loose-trickle` | Ground above is about to come down: half a second of dust | near | 4 | A |
 | `loose-lands-1..3` | It has landed | near | 3 | A |
 | `tree-cut-1..2`, `tree-falls` | The axe works; the tree comes down | near | 2, 4 | A |
 | `hammer-shape` | The Block has another shape now | near | 2 | B |
-| `wall-down`, `wall-up` | A back wall is gone, or stands. As placing, but further away | near | 2 | B |
-| `paint-1..2`, `paint-scrape` | Colour is on, or off | near | 1 | B |
+| `paint-1..2` | Colour is on, or off | near | 1 | B |
 
 ### Things, bag and crafting
 
@@ -119,12 +119,12 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `rarity-2-ticking` | Tick, tick | you, and whoever sees it drop | 3 | **3** |
 | `rarity-3-chiming` | One glass chime | the same | 4 | **3** |
 | `rarity-4-striking` | Four quick strokes | all | 4 | **3** |
-| `rarity-5-midnight` | Twelve strokes, faster and faster | all | 5 | **3** |
-| `rarity-6-past-midnight` | Twelve strokes, silence, one more | all | 5 | **3** |
+| `rarity-5-midnight` | Twelve short, dry strokes, faster and faster | all | 5 | **3** |
+| `rarity-6-past-midnight` | Twelve short, dry strokes, silence, one more | all | 5 | **3** |
 | *none* for Quiet | Silence is right: it just lies there | – | – | – |
 | `pickup-1..4` | It is in your bag. Four pitches in turn, very short | you | 2 | **4** |
 | `craft-done` | It is made. Latch, then a small warm D and A | near | 3 | **4** |
-| `refused` | Not now: something is missing, the bag is full, "Already taken". Two felt taps going down | you | 3 | **4** |
+| `refused` | Not now: something is missing, the bag is full, this cannot stand here, "Already taken". Two felt taps going down | you | 3 | **4** |
 | `coin-1..3`, `coins-many` | Coins, and how many | you | 2 | B |
 | `chest-open`, `chest-shut` | A chest, by its lid | near | 3 | A |
 | `pot-breaks-1..3` | A pot is open | near | 3 | A |
