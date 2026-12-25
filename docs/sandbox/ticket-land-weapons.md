@@ -36,6 +36,12 @@ Suggested order after slice 0. Each slice includes its source, hand, Host, two G
 
 Recall straight to the owner's moving centre. Sweep the Helper's body for ordinary attack damage once per enemy, no bite effects or Light. Stop at owner or first cover and resume ordinary behaviour. A mouse keeps its load and errand. If the owner falls, stop there at once and apply the usual fall rules, including dropping the load for the owner.
 
+**Settled while building slice 0 (Lead Programmer, 2026-12-25).**
+
+- The second flame of the Pocket Candle runs along the thread too, and then it does not stick.
+- A light on a thread bats no stone, kicks no Kettle and sets no stuck flame leaping.
+- The player's PC alone checks the 20°.
+
 ### Rules shared by the seven
 
 - Use the [weapon table](weapons-by-step.md#step-2) for timings, the ordinary buffer, interruption and Steel down-hit bounce. Blocks, seconds and speeds per second. Hand and distances use body centres unless specified. Aim at release for throws, otherwise after start. Sweep between steps against body boxes. Solid Blocks and shut doors stop first, Platforms support feet and balls. Resolve simultaneous uses in Host order, equally near targets by lower number. Timers exclude the end instant.
