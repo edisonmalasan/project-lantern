@@ -59,8 +59,8 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 | Branch | What | Versions | Tests and QA | What it still waits for |
 |---|---|---|---|---|
-| `merge/camel-2` | Bell Pull, Under Glass; ice for players, thread moves, Icicle, Snow Roller; the Pantomime Camel | `Messages.Version` 40, 41, 42 | QA PASS on f7af7115; full run 51843223972 green | `count-lands-2` 51825489682 (parts 6 to 8; parts 1, 3 and 4 missed one each, tests mended); `recount-seven` 51842612327; `recount-forged` on `count/recount-forged` (4 entries, starts when a place is free). `camel` is clean (91 of 91) |
-| `merge/crumb-2` 60b234ed | Crumb knocks and wakes | 43, World file 11 | QA PASS; full run 51843228005 green | `recount-seven` (what `crumb-all` 51826108487 missed; the tests are mended) |
+| `merge/camel-2` | Bell Pull, Under Glass; ice for players, thread moves, Icicle, Snow Roller; the Pantomime Camel | `Messages.Version` 40, 41, 42 | QA PASS on f7af7115; full run 51843223972 green | `count-lands-2` 51825489682 (parts 6 to 8; parts 1, 3 and 4 missed one each, tests mended and counted clean); `recount-forged` 51845070927 (4 entries). `recount-seven` 51842612327 is clean (7 of 7); `camel` is clean (91 of 91) |
+| `merge/crumb-2` 60b234ed | Crumb knocks and wakes | 43, World file 11 | QA PASS; full run 51843228005 green; counted clean (`crumb-all` 51826108487, what it missed in `recount-seven`) | `merge/camel-2` |
 | `merge/crumb-home` 0a81c933 | Crumb's walk home (2G-3): `merge/crumb-2` with `feat/crumb-home` 8528c7cb | none | QA PASS, counted clean (59 of 59); full run 51844460810 | that run |
 | `merge/four-hump` 62d21e26 | Four-Hump, the personal chests | 44, World file 12 | QA PASS on the mend; green before Crumb's walk home was joined (51843232724); full run 51844464674 | that run; `four-hump-all` 51842072686 (87 entries) |
 | `feat/nobody-home` 36c79d8b | Nobody Home, slices 1 and 2 | none yet | slice 1 QA PASS; slice 2 green (51841935481), QA: FAIL (a forged part hurts again, a chest hangs in the air, one planted mistake unnoticed), being mended | the slices up to 8; list `nobody-home` (82 entries) |
