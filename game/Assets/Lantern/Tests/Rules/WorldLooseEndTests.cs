@@ -80,5 +80,65 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Mobs.Has(mob));
             Assert.Greater(reed.Character.Bag.CountOf(ItemKind.Bandage), 0);
         }
+
+        [Test]
+        public void TheWoundPotKeepsTheFightButNotTheThreadAndDropsOnlyOnce()
+        {
+            Pc reed = Joined(1, 160.5f), wick = Striker(162, 2);
+            int mob = Mummy(health: 10);
+            var pot = new Spot(164, Ground);
+            objects.Put(new WorldObject(ObjectKind.Pot, pot));
+            int paid = 0;
+            reed.Guest.Got += (id, coins, things) => paid++;
+            Play(0.3);
+            wick.Guest.Hold(ThreadEnd.OnMob(mob), wick.Body);
+            Assert.AreEqual(ThreadEnd.OnMob(mob), host.ThreadOf(2));
+            reed.Guest.Pull(ThreadEnd.OnLooseEnd(mob), reed.Body);
+            Play(0.5);
+            Assert.IsTrue(Mobs.Has(mob));
+            Assert.AreEqual((MobAct.WoundPot, 10, 164.5f, Ground + 0.75f),
+                (Mobs[mob].Act, Mobs[mob].Health, Mobs[mob].X, Mobs[mob].Y));
+            Assert.AreEqual((1f, 1.5f, MobMoves.Hops, 0), (Mobs[mob].Room.Width, Mobs[mob].Room.Height, Mobs[mob].Line.Moves, Mobs[mob].Line.Hit));
+            Assert.IsTrue(host.ThreadOf(2).IsNothing);
+            Assert.AreEqual(0, paid);
+            AssertTheSameMobs(reed);
+            Assert.AreEqual(1.5f, reed.Guest.Mobs[mob].Room.Height);
+            reed.Guest.Pull(ThreadEnd.OnLooseEnd(mob), reed.Body);
+            Play(0.3);
+            Assert.AreEqual(Refusal.NothingThere, LastAnswer(reed));
+            HitWith(wick, mob);
+            Fight(0.4);
+            Assert.IsFalse(Mobs.Has(mob));
+            Assert.AreEqual(1, paid);
+            Assert.Greater(wick.Character.Bag.CountOf(ItemKind.Bandage), 0);
+            Assert.AreEqual(ObjectKind.Pot, objects[pot].Kind);
+        }
+
+        [TestCase(8, true)]
+        [TestCase(9, false)]
+        public void AHorizontalPotEightAwayIsInReachOfTheWinding(int away, bool found)
+        {
+            Pc reed = Striker();
+            int mob = Mummy(health: 10);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(163 + away, Ground)));
+            Fight(0.5);
+            HitWith(reed, mob);
+            Assert.AreEqual(found, Mobs.Has(mob));
+            if (found)
+                Assert.AreEqual(MobAct.WoundPot, Mobs[mob].Act);
+        }
+
+        [Test]
+        public void TheWoundPotNeedsRoomAndTiesGoLeft()
+        {
+            Pc reed = Striker();
+            int mob = Mummy(health: 10);
+            foreach (int x in new[] { 166, 160, 164 })
+                objects.Put(new WorldObject(ObjectKind.Pot, new Spot(x, Ground)));
+            truth[new Spot(164, Ground + 1)] = new Block(BlockKind.Stone);
+            Fight(0.5);
+            HitWith(reed, mob);
+            Assert.AreEqual(160.5f, Mobs[mob].X);
+        }
     }
 }
