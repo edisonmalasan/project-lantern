@@ -271,15 +271,28 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AShotIsUsedUpByItAndABigFlameIsNot([Values] bool big)
+        public void AShotIsUsedUpWhenItLeapsAndABigFlameIsNot([Values] bool big)
         {
             World world = Flat();
             WeaponHost host = Kindled(world, CellSide.Left, CellSide.Top);
             Assert.AreEqual(HitRefusal.None, Use(host, ItemKind.PocketCandle, 1, big: big));
             Assert.AreEqual(HitRefusal.None, host.HitFlame(Anna, 1, world, Wall, CellSide.Left, 100.2));
+            host.UseUp(Anna, 1);
             HitRefusal then = big ? HitRefusal.None : HitRefusal.AlreadyHit;
             Assert.AreEqual(then, host.HitFlame(Anna, 1, world, Wall, CellSide.Top, 100.2));
             Assert.AreEqual(then, host.Hit(Anna, 1, 7, Small(12.5f), 100.2).Refusal);
+        }
+
+        [Test]
+        public void AShotAtAFlameThatOnlyFlickersGoesOn()
+        {
+            World world = Flat();
+            WeaponHost host = Kindled(world, CellSide.Left, CellSide.Top);
+            Use(host, ItemKind.PocketCandle, 1);
+            Assert.AreEqual(HitRefusal.None, host.HitFlame(Anna, 1, world, Wall, CellSide.Left, 100.2));
+            Assert.AreEqual(HitRefusal.AlreadyHit, host.HitFlame(Anna, 1, world, Wall, CellSide.Left, 100.2));
+            Assert.AreEqual(HitRefusal.None, host.HitFlame(Anna, 1, world, Wall, CellSide.Top, 100.2));
+            Assert.AreEqual(HitRefusal.None, host.Hit(Anna, 1, 7, Small(12.5f), 100.2).Refusal);
         }
 
         [Test]

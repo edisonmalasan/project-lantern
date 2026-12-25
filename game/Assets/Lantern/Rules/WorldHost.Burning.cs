@@ -110,6 +110,7 @@ namespace Lantern.Rules
             // As whoever kicks a friend's Kettle.
             if (player != asked.Player)
                 TakingPart.Helped(asked.Player, player, clock);
+            Weapons.UseUp(asked.Player, use);
             Weapons.Flames.Remove(spot, side);
             leaps.Add(new FlameLeap(player, x, y, enemy, clock));
             var leaping = new LeapingFlame(x, y, there.Find(one => one.Enemy == enemy).Target, player, clock);

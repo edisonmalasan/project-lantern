@@ -242,14 +242,14 @@ new = ''
 [[break]]
 name = 'a shot is used up'
 file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
-old = 'made.Stuck |= shot;'
-new = ''
+old = 'made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;'
+new = '{ }'
 
 [[break]]
 name = 'a big flame goes on'
 file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
-old = ' && !made.Blow.IsBig;'
-new = ';'
+old = 'bool shot = Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;'
+new = 'bool shot = Weapon.Find(made.Blow.Weapon).Shoots;'
 
 [[break]]
 name = 'too far'
@@ -523,3 +523,21 @@ file = "game/Assets/Lantern/Rules/Messages.cs"
 old = '''if (!target.IsBoss)
                 throw new InvalidDataException("That is no boss.");'''
 new = ''
+
+[[break]]
+name = 'a big flame is not used up'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;'
+new = 'made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots;'
+
+[[break]]
+name = 'a leap uses the shot up'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'Weapons.UseUp(asked.Player, use);'
+new = ''
+
+[[break]]
+name = 'a flicker does not'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Flames.Add((spot, side));'
+new = 'made.Flames.Add((spot, side)); made.Stuck |= shot;'

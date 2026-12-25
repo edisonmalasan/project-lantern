@@ -359,6 +359,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AShotEndsAtAFlameOnlyIfThatLeaps([Values] bool leaps)
+        {
+            Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle));
+            HasStuck(reed);
+            int mob = leaps ? Dummy(158) : 0;
+            var refused = AnswersOf(reed);
+            Blow shot = Swing(reed, ItemKind.PocketCandle);
+            Fight(0.1);
+            reed.Guest.HitFlame(shot.Use, Post, CellSide.Left, reed.Body);
+            Fight(0.1);
+            int near = Dummy(162.3f);
+            Hit(reed, shot, HitTarget.Mob(near));
+            Fight(0.2);
+            CollectionAssert.AreEqual(new[] { leaps ? HitRefusal.AlreadyHit : HitRefusal.None }, Whys(refused));
+            Assert.AreEqual(leaps ? 0 : 1, host.Weapons.Flames.All.Count);
+        }
+
+        [Test]
         public void ItLeapsAtNobodyBehindABlockAndAGateStopsIt()
         {
             Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle));

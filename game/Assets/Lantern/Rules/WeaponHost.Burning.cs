@@ -4,7 +4,8 @@ namespace Lantern.Rules
     public sealed partial class WeaponHost
     {
         /// <summary>
-        /// A player's PC says that a use hit the flame on this side of this Block, anybody's. If the answer is None, it may leap.
+        /// A player's PC says that a use hit the flame on this side of this Block, anybody's. If the answer is None, it may leap;
+        /// if it does, say UseUp.
         /// </summary>
         public HitRefusal HitFlame(int player, int use, World world, Spot spot, CellSide side, double now)
         {
@@ -28,8 +29,14 @@ namespace Lantern.Rules
             if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
                 return HitRefusal.NothingThere;
             made.Flames.Add((spot, side));
-            made.Stuck |= shot;
             return HitRefusal.None;
+        }
+
+        /// <summary>The flame that this use hit has leapt: an ordinary shot ends there. Anything else goes on.</summary>
+        public void UseUp(int player, int use)
+        {
+            if (Find(player, use) is Made made)
+                made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;
         }
 
         /// <summary>How whom this use hit burns, if they do.</summary>
