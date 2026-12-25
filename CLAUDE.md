@@ -216,6 +216,14 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - Loose ground (`BlockType.Falls`, so far Rubble): when a Spot becomes empty, `LooseGround.Above` gives the pieces that come down, without changing the World. `LooseFalls` takes the turns on the Host: half a second of dust, then the piece leaves the World, falls, and is written where it lands. `WorldHost` steps it and hears of every Spot that becomes empty through `Changed`; objects say so by themselves when they go. Call `WorldHost.LooseGroundLandsNow` before **every** save, or what is in the air is lost. Not written yet: the picture's message, and what happens to somebody in the way.
 - A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
 
+### Crumb the baker
+
+Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. When `WorldHost.ResidentChanged` fires, ask the Saver to save.
+
+Every PC has `WorldGuest.Residents`, even before the ground arrives. Use one `ResidentListener` per listener. Call `Listen` with the Residents' values, listener body and World clock time even when muted. Lean the flame along the returned direction, play the knock at its gain if audible and show `help.knock` on `First`. A stopped figure is the object at its feet. Draw nobody for a pending return or restoration.
+
+Use `WorldGuest.WakeAim(body)` for the cell to point at and `help.wake_thread`. Hold that object with `Hold` and release with `LetGo`. While `Held.IsWake`, show `help.wake` and draw the thread without moving either body. Never swing, attack along it or take a Reel flight. On `WakeNeedsLight`, show `refuse.no_light` for 1. On `BakerWoke`, show `resident.awake` with the rescuer and `crumb.wake`. Only the rescuer gets `BakerFollows` for `resident.follows`. A later join gets none of those lines.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.

@@ -137,7 +137,8 @@ namespace Lantern.Rules
         DoorReport = 131,
         Marks = 132,
         Roller = 133,
-        Jars = 134
+        Jars = 134,
+        Resident = 136
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -169,7 +170,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 42;
+        public const ushort Version = 43;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

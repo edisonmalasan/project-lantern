@@ -38,6 +38,7 @@ namespace Lantern.Rules
             // A heal that they began before they heard of it does not count.
             guest.HurtsByHost++;
             StopsHelping(player);
+            StopWaking(player, guest);
             TellHurt(guest, HurtBy.Host, damage);
             FallsWithoutHealth(player, guest);
             TellLives();
@@ -74,7 +75,10 @@ namespace Lantern.Rules
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
+            {
                 StopsHelping(asked.Player);
+                StopWaking(asked.Player, asked.Guest);
+            }
             // It is over, also if nothing hurts them yet. It stings only whom it is after, and nobody who has fallen.
             if (by.Of == HurtOf.Bee && !asked.IsTooFast && life.State == LifeState.Stands
                 && beesOut.TryGetValue(by.Number, out Bee bee) && bee.Player == asked.Player)
@@ -139,7 +143,10 @@ namespace Lantern.Rules
         private void Heal(Asked asked, int hurtsHeard)
         {
             if (!asked.IsTooFast && hurtsHeard == asked.Guest.HurtsByHost && asked.Guest.Life.StartHeal(clock, Armour.HealCosts(asked.Bag, objects, asked.Seen)))
+            {
+                StopWaking(asked.Player, asked.Guest);
                 TellLives();
+            }
             else
                 // Their PC shows one already.
                 asked.Guest.Send(AboutLife(asked.Player, asked.Guest));
