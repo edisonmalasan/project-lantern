@@ -59,7 +59,8 @@ namespace Lantern.Tests.Rules
 
             // Nothing else stands in it yet: the sides are free for their lands. What stands in the Long Meadow is
             // MeadowPlacesTests'.
-            var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook, FindKind.Tree, FindKind.Pot, FindKind.Bed };
+            var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook, FindKind.Tree, FindKind.Pot, FindKind.Bed,
+                FindKind.EmptyPlot, FindKind.UnlitLamp, FindKind.Signpost };
             foreach (Find find in plan.Finds)
             {
                 CollectionAssert.Contains(kinds, find.Kind, of);

@@ -77,6 +77,7 @@ namespace Lantern.Tests.Rules
                 CheckCottages(made);
                 CheckStallPlot(made);
                 CheckCrookedDoors(made);
+                CheckSignposts(made);
                 CheckFinds(made, $"seed {seed}");
             }
         }
@@ -145,7 +146,16 @@ namespace Lantern.Tests.Rules
                     Assert.AreEqual(green == 1 && row == Flat ? BlockShape.Platform : BlockShape.Full, block.Shape, at);
                     // Two old lime trees, each a hook 6 above whoever stands on the grass.
                     bool isHook = (green == 6 || green == 42) && row == Flat + 7;
-                    Assert.AreEqual(isHook ? ObjectKind.Hook : (ObjectKind?)null, made.Objects[spot]?.Kind, at);
+                    bool isPlot = i >= Plot && i < Plot + 8, isSign = (x == From || x == To) && row > Flat && row <= Flat + 2;
+                    ObjectKind? there = isHook ? ObjectKind.Hook
+                        // The whole plot is one object, as high as the cottage that comes there. His lamp stands beside it.
+                        : isPlot && row > Flat && row <= Flat + 5 ? ObjectKind.EmptyPlot
+                        : i == Plot + 8 && row == Flat + 1 ? ObjectKind.UnlitLamp
+                        : isSign ? ObjectKind.Signpost : (ObjectKind?)null;
+                    Assert.AreEqual(there, made.Objects[spot]?.Kind, at);
+                    // Nobody digs or builds there.
+                    if (isPlot && row >= Flat && row <= Flat + 5)
+                        Assert.IsTrue(made.Objects.IsProtected(spot), at);
                 }
                 // Whoever is in the bed can walk out, to both sides.
                 if (isBed)
@@ -207,6 +217,15 @@ namespace Lantern.Tests.Rules
             MeadowPart house = made.Only(MeadowKind.CrookedHouse);
             foreach (int i in new[] { 3, 4, 14, 23, 24 })
                 Assert.IsTrue(made.Walk.ReachesAndReturns(made.SpotOf(house, i, Flat + 1)), made.At(house, i, Flat + 1));
+        }
+
+        // One in the outermost column at each border, and one walks past it.
+        private static void CheckSignposts(Made made)
+        {
+            CollectionAssert.AreEquivalent(new[] { new Spot(From, Flat + 1), new Spot(To, Flat + 1) },
+                made.Plan.Finds.Where(find => find.Kind == FindKind.Signpost).Select(find => find.Spot));
+            foreach (int x in new[] { From - 1, From, From + 1, To - 1, To, To + 1 })
+                Assert.IsTrue(made.Walk.ReachesAndReturns(new Spot(x, made.Plan.Surface[x] + 1)), made.At(made.Parts[0], x, Flat + 1));
         }
 
         private static void CheckFinds(Made made, string of)

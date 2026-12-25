@@ -216,7 +216,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WhatTheWorldSetProtectsWhatCarriesIt([Values(ObjectKind.Tree, ObjectKind.Pot, ObjectKind.Lamp, ObjectKind.Start, ObjectKind.Chest)] ObjectKind kind)
+        public void WhatTheWorldSetProtectsWhatCarriesIt([Values(ObjectKind.Tree, ObjectKind.Pot, ObjectKind.Lamp, ObjectKind.Start, ObjectKind.Chest, ObjectKind.UnlitLamp)] ObjectKind kind)
         {
             Draw(".#.", ".#.", "#.#", "###");
             objects.Put(new WorldObject(kind, new Spot(1, 1)));
@@ -224,6 +224,24 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(objects.IsProtected(new Spot(1, 0)));
             Assert.IsFalse(objects.IsProtected(new Spot(0, 1)), "at its side");
             Assert.IsFalse(objects.IsProtected(new Spot(1, kind == ObjectKind.Start ? 3 : 2)), "over it");
+        }
+
+        [Test]
+        public void NobodyDigsOrBuildsOnTheEmptyPlot()
+        {
+            string air = new string('.', 10);
+            Draw(air, air, air, air, air, air, air, new string('#', 10));
+            objects.Put(new WorldObject(ObjectKind.EmptyPlot, new Spot(1, 1)));
+            for (int x = 0; x < 10; x++)
+                for (int y = 0; y < 8; y++)
+                {
+                    bool isPlot = x >= 1 && x <= 8 && y <= 5;
+                    Assert.AreEqual(isPlot, objects.IsProtected(new Spot(x, y)), $"{x}, {y}");
+                    if (y > 0)
+                        Assert.AreEqual(!isPlot, objects.IsFree(new Spot(x, y)), $"{x}, {y}");
+                }
+            Assert.AreEqual(Refusal.Taken, MayPlace(ObjectKind.Chest, 4, 1));
+            Assert.AreEqual(Refusal.None, MayPlace(ObjectKind.Chest, 9, 1));
         }
 
         [Test]

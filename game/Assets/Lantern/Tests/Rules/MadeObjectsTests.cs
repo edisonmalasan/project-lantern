@@ -43,7 +43,7 @@ namespace Lantern.Tests.Rules
             {
                 var plan = new WorldPlan();
                 plan.Finds.Add(new Find(kind, new Spot(1, 1)));
-                Assert.AreEqual(1, WorldObjects.Of(new World(4, 4), plan).All.Count(), kind.ToString());
+                Assert.AreEqual(1, WorldObjects.Of(new World(9, 6), plan).All.Count(), kind.ToString());
             }
             var broken = new WorldPlan();
             broken.Finds.Add(new Find((FindKind)99, new Spot(1, 1)));
@@ -57,7 +57,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(
                 "None=0 Start=1 Tree=2 ScrapHeap=3 Glowbud=4 OldBed=5 Lampcap=6 FlatStone=7 Pot=8 SpareFlame=9 StreetLamp=10 PipeMouth=11 "
                 + "Chest=12 Lamp=13 Hook=14 Workbench=15 Forge2=16 Door=17 Table=18 Chair=19 Bed=20 PracticeDummy=21 LampPost=22 "
-                + "PaperLantern=23 PearlLamp=24 DinnerBell=25 Popper=26 Crumb=27",
+                + "PaperLantern=23 PearlLamp=24 DinnerBell=25 Popper=26 Crumb=27 EmptyPlot=28 UnlitLamp=29 Signpost=30",
                 string.Join(" ", Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Select(kind => $"{kind}={(int)kind}")));
         }
 

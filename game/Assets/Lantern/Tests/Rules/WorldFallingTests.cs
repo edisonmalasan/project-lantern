@@ -104,6 +104,52 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { new Spot(170, Ground) }, harbour.Lamps.Of(reed.Character.Id));
         }
 
+        private ObjectKind? KindOn(Pc pc, int x) => pc.Guest.Objects[new Spot(x, Ground)]?.Kind;
+
+        [Test]
+        public void WhoeverWalksPastLightsAnUnlitLampForEverybodyAndWakesThere()
+        {
+            objects.Put(new WorldObject(ObjectKind.UnlitLamp, new Spot(170, Ground)));
+            Pc reed = Joined(1), friend = Joined(2, 162.5f);
+            Play(0.5);
+            Assert.AreEqual(ObjectKind.UnlitLamp, KindOn(friend, 170));
+            WalkTo(reed, 168.5f);
+            Assert.AreEqual(ObjectKind.UnlitLamp, objects[new Spot(170, Ground)].Kind, "beside it is not enough");
+            WalkTo(reed, 170.5f);
+            Play(0.2);
+            Assert.AreEqual((ObjectKind.Lamp, true), (objects[new Spot(170, Ground)].Kind, objects[new Spot(170, Ground)].IsOfTheWorld));
+            Assert.AreEqual((ObjectKind.Lamp, ObjectKind.Lamp), (KindOn(reed, 170), KindOn(friend, 170)));
+            CollectionAssert.AreEqual(new[] { new Spot(170, Ground) }, harbour.Lamps.Of(reed.Character.Id));
+            Assert.IsEmpty(harbour.Lamps.Of(friend.Character.Id));
+        }
+
+        [Test]
+        public void AGhostLightsNoLamp()
+        {
+            objects.Put(new WorldObject(ObjectKind.UnlitLamp, new Spot(165, Ground)));
+            Pc reed = Joined(1);
+            Joined(2, 162.5f);
+            host.Hurt(1, 100);
+            WalkTo(reed, 165.5f);
+            Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            Assert.AreEqual(ObjectKind.UnlitLamp, objects[new Spot(165, Ground)].Kind);
+        }
+
+        [Test]
+        public void ALampLightsItselfWhenTheHostSaysSoAndOnlyOnce()
+        {
+            objects.Put(new WorldObject(ObjectKind.UnlitLamp, new Spot(170, Ground)));
+            LampAt(172);
+            Pc reed = Joined(1);
+            Play(0.5);
+            Assert.IsTrue(host.LightLamp(new Spot(170, Ground)));
+            Play(0.2);
+            Assert.AreEqual(ObjectKind.Lamp, KindOn(reed, 170));
+            Assert.IsEmpty(harbour.Lamps.Of(reed.Character.Id), "nobody touched it");
+            foreach (int x in new[] { 170, 171, 172 })
+                Assert.IsFalse(host.LightLamp(new Spot(x, Ground)), $"at {x}");
+        }
+
         [Test]
         public void JumpCountsATenthOfASecondEarly()
         {
