@@ -1,0 +1,159 @@
+# Crumb's prices (#94): what is sold, what Crumb pays and why not, and what may be swapped.
+
+[[break]]
+name = "lamp oil costs less"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'ItemKind.LampOil, 4)'
+new = 'ItemKind.LampOil, 3)'
+
+[[break]]
+name = "a Rest potion costs less"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'ItemKind.RestPotion, 30,'
+new = 'ItemKind.RestPotion, 29,'
+
+[[break]]
+name = "one more potion a day"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'perDay: 5'
+new = 'perDay: 6'
+
+[[break]]
+name = "rope shots are sold already"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'ItemKind.LampOil, 4),'
+new = 'ItemKind.LampOil, 4), new Offer(ResidentKind.Crumb, ItemKind.RopeShot, 15),'
+
+[[break]]
+name = "everybody sells what Crumb sells"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'offer.Seller == seller && '
+new = ''
+
+[[break]]
+name = "a price does not look at the stage"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'offer.Thing == thing)'
+new = 'offer.Thing.Kind == thing.Kind)'
+
+[[break]]
+name = "a favourite is taken"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'if (favourite)'
+new = 'if (favourite && thing.Stage > 8)'
+
+[[break]]
+name = "a boss's piece is named before the mark"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'if (favourite)'
+new = 'if (favourite && pays[thing.Kind].Why != NoSale.Boss)'
+
+[[break]]
+name = "a new Item's line is missing"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'ItemKind.StripedSkin, ItemKind.Sacking }'
+new = 'ItemKind.StripedSkin }'
+
+[[break]]
+name = "a material pays a coin less"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''ItemKind.ThreadWax, ItemKind.Fur,'''
+new = '''ItemKind.ThreadWax }), (2, new[] { ItemKind.Fur,'''
+
+[[break]]
+name = "a boss's piece can be sold"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass);'
+new = 'ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull); table.Add(ItemKind.UnderGlass, new Paid(72));'
+
+[[break]]
+name = "ground is only too little"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'Refuse(NoSale.Ground,'
+new = 'Refuse(NoSale.TooLittle,'
+
+[[break]]
+name = "a hammer can be sold"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'ItemKind.Hammer, ItemKind.SnipperHammer,'
+new = 'ItemKind.Hammer); table.Add(ItemKind.SnipperHammer, new Paid(13)); Refuse(NoSale.TooLittle,'
+
+[[break]]
+name = "a hook can be sold, for more than the bar it is made of"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'ItemKind.Glass, ItemKind.Brick, ItemKind.Hook,'
+new = 'ItemKind.Glass, ItemKind.Brick); table.Add(ItemKind.Hook, new Paid(2)); Refuse(NoSale.TooLittle,'
+
+[[break]]
+name = "a stronger weapon pays no more"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'Stronger = 8;'
+new = 'Stronger = 0;'
+
+[[break]]
+name = "a stronger weapon pays the whole step"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'Stronger = 8;'
+new = 'Stronger = 16;'
+
+[[break]]
+name = "whatever has a higher stage pays as a stronger weapon"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'item.Group == ItemGroup.Weapon && '
+new = ''
+
+[[break]]
+name = "a favourite is swapped"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '!favourite && '
+new = ''
+
+[[break]]
+name = "anything is given in a swap"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'IsSwapped(give.Kind) && '
+new = ''
+
+[[break]]
+name = "anything is had in a swap"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'IsSwapped(get.Kind) && '
+new = ''
+
+[[break]]
+name = "a thing is swapped for its own kind"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'give.Kind != get.Kind && '
+new = ''
+
+[[break]]
+name = "a swap goes up a stage"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'get.Stage <= give.Stage'
+new = 'get.Stage <= give.Stage + 1'
+
+[[break]]
+name = "a swap goes only down a stage"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'get.Stage <= give.Stage'
+new = 'get.Stage < give.Stage'
+
+[[break]]
+name = "a boss's piece is swapped"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = ' && pays[kind].Why != NoSale.Boss'
+new = ''
+
+[[break]]
+name = "a Tuning changes what is paid"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'Paid paid = pays[thing.Kind];'
+new = 'Paid paid = thing.Tuning == Tuning.None ? pays[thing.Kind] : new Paid(1);'
+
+[[break]]
+name = "what Crumb does not take is taken stronger"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''
+if (paid.Why != NoSale.None)
+                return paid;'''
+new = ''
