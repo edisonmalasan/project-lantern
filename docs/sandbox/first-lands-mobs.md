@@ -185,6 +185,14 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Nobody in the shade | It follows at 4. After 8 s without anybody it gives up |
 | Drops | 2 to 4 striped skin. 1 in 3: a long bone. Special: *Parasol Hat*, 1 in 10: no harm from heat, and you fall slower while you hold up |
 
+#### Kind Shade, exactly
+
+- **Visit.** The Host picks the nearest standing player strictly below half health, within 24 straight, visible with sky clear above. Break ties by player number. A lamp or a Ghost never calls it. Land on the nearest free footing beside them within 3 across, left on a tie. No room in 8 s, or struck while waiting far off, fly away. Once it lands, getting well does not send it away.
+- **Under the wing.** Count a standing player's centre up to 3 either side, between the ground and the top of the bird, with a clear line to the middle. Shade stops heat. The Host gives 2 after each whole second inside, up to six payments per character per visit, never over full health. Outside pauses that player's clock. Changing sides or rejoining cannot reset it. A new visit starts only on a new landing. On departure wait 30 s before this bird or its replacement can visit the same players.
+- **Fold.** Three continuous seconds with someone under it, even if the players swap. Empty shade resets that timer. Take one attack turn against the nearest inside before warning, wait at 3 if refused. Freeze the bird and show the central 1 × 4 column. At 0.9 s the beak hits each standing player still overlapping it once for 52, down to the first solid Block. No tracking. Return the turn. An interrupted warning does not count as a strike. The head stays down for 2 s, then count anew. After the third rest, or 8 s continuously empty, depart. No loot on departure.
+- **Body.** Two legs 0.3 wide along the outside edges up to 2 high. Centred head 1 × 1, flush with the top when up, the ground when down. One blow takes its best hit only. Double only on the lowered head. Skin never stops a shot.
+- **Test.** 60 of 120 cannot call it, 59 can. Two friends at opposite edges get 12 each over six seconds. One returning after a full visit gets no more that visit. Step out of the centre during the warning. A swing across leg and low head for 10 takes 20 in all.
+
 ### Nobody's Tracks
 
 | Question | Answer |
@@ -198,6 +206,14 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Best answer | Lay three Blocks and stand on them. Or wait for the leap, step aside, hit |
 | Drops | Each 1 bone. The last of the pack 2 more. Special: *Thigh Bone*, 1 in 25, once for a pack |
 
+#### Nobody's Tracks, exactly
+
+- **One pack.** The Host reserves three legal spawn Spots together under the usual cap. A fourth trail is only a drawing. One shared target, nearest visible standing player within 16, ties by player number. Once in pursuit, one takes the side they face, two the other side, aiming for 6 and 8 across. Run to those places along loose ground, never teleport through the player. Use the Sand Gulp's all-feet rule, including placed ground. The prints themselves are harmless.
+- **One turn.** Rotate in Mob number order, skipping blocked trails. The chosen trail closes to within 5 at speed 7. Only one pack member may warn or leap, even for different targets. Take one ordinary attack turn at the start of the warning. If refused stay prints. Require room, clear arc and loose footing under both the player and landing at warning start and launch. A target standing on firm ground is safe. No longer legal at launch means no leap and a normal rest. Three adjacent firm Blocks stop the approach. Eight continuous seconds without a legal approach ends pursuit without loot.
+- **Leap.** Fix the landing at launch under the target, up to 5 across. Travel at 12 horizontally with apex 2 on level ground, minimum duration 0.2 s for a short hop. Solid ground cuts it short. One hit of 26 per player during flight, none through cover. Give back the turn on landing or cancellation. A body can be pulled by the ordinary rules. Finish the 1 s rest where it lands. Going back to prints ends threads and fire. Ground gone under prints means fall to loose ground or wait harmlessly on firm ground until a route opens or pursuit ends.
+- **Last one.** Wait at 10 between attempts. No new warning until 6 s after becoming the last or its previous warning, whichever is later. Then close like the others. Each defeat pays 6 coins and 1 bone to each participant in that defeat. The third defeat adds 2 bones and one special roll per pack participant. Keep the union of participants. Leaving alive never counts as a defeat.
+- **Test.** Two free spawn places give zero trails. Two players on opposite sides see only one warning. Place three planks during it. Kill the last two in one step and see five bones and one chance in all for a player who fought all three.
+
 ### Pantomime Camel
 
 | Question | Answer |
@@ -208,8 +224,16 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | **The kick** | Whoever is within 2 behind or before it when the pull ends: hoof up, 0.6 s, 26. So you always have time to dash |
 | **Pull back** | Tap the thread on its head while the rope is tight: the head comes off, it sees nothing for 3 s |
 | **It splits at half its health** | The front: 1 × 1.9, speed 5, noose without a kick. The back: 1 × 1.4, runs 6 to and fro and turns at every wall; kicks who comes within 1.5. Each has half of what is left |
-| Best answer | Stay at its side: neither end reaches you there |
+| Best answer | Stay between the two pairs of boots, or dash through the pull |
 | Drops | 2 to 4 sacking. 1 in 3: 3 buttons. Special: *Wooden Head* (a hat), 1 in 25; *Camel Spit*, 1 in 25 |
+
+#### Pantomime Camel, exactly
+
+- **One turn** from first warning through kick. Stand still and face a visible standing player within 5 of the mouth (front edge, 1.5 above ground). Warn along the line to their middle now. The loop is 0.5 across. First standing player on that line, once. Stop at the first solid Block, shut door or warned distance. Miss, interrupted warning or escape goes straight to rest. No kick on escape.
+- **Tight.** The Host names the captured player and sends the start and end. Their PC pulls towards the mouth, stopping at 0.5 from it, an obstacle or 1.2 s. No passage through walls. A blocked rope breaks. The player can aim, attack and dash throughout. Jump alone does nothing. Any direct blow on the central 0.5-wide vertical stripe of buttons breaks the pull and hits normally. A friend's blow or shot across the rope (within 0.15) breaks it without hurting the captive. A tap by either player on the head (front 0.8 square level with the mouth) instead releases them and leaves the Camel blind and idle 3 s. No extra rest then.
+- **Kick.** On normal release warn on both sides if anyone is in reach. The body width itself is safe. Mark the two strips from the outside edges, 2 far and 1.4 high, cut short by cover. After 0.6 s hit each overlapping player once, then rest. A dash on the player's own PC ends their pull immediately. Late pull messages cannot restart an ended catch. Release on fall, departure, defeat or split. Return the turn on every exit.
+- **Split once** after damage at 1 to 40 health. End rope, pending attacks, threads and effects. Keep the front on its old side, the back opposite, feet level in the old footprint. Front keeps the odd point. At 1 only the front remains. No split at zero. One encounter for cap and rewards, two target numbers and separate attack turns. Each half starts with the 1.6 s rest. Front still has buttons and a removable head. Back runs at 6, reverses at edges or walls and warns for 0.6 s within 1.5, kicking both sides out to 1.5. Pay 6 coins and the listed drops once per participant across both halves, only at final defeat. Roll the hat and weapon independently.
+- **Test at 150 ms round trip and 2% loss.** Dash midway through the pull, cut it with a friend, and tap the head in separate runs. Each frees before any kick. Split during a pull at 39 to get 20 and 19. A late join sees both. A fatal 41-to-zero blow gives one payout and no halves.
 
 ### Loose End
 
@@ -236,6 +260,15 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | **What disturbs it** | It cannot be hurt. A Mob within 3 of it stops it for as long as it is there. After 20 s in all, it lies down and is a dune. Two Mobs of the list come on the way, after 15 and after 35 s |
 | A player hits it | All lamps out, a dune, at once |
 | Something in its way | It walks over steps of 3 and gaps of 4. What is higher it waits before, 10 s, then it is a dune |
+
+#### Four-Hump, exactly
+
+- **Rare daylight draw.** Use the usual 1 in 100 rare draw with Luck, never the ordinary day weights. It uses one nearby Mob place and the rare place. Never request an `AttackTurns` turn, choose it as prey, attach a thread, or give it health, contact damage, coins or a defeat. Its four lights belong only to its picture.
+- **Destination.** At spawn choose a clear surface landing 100 to 120 columns from its centre in the Dunes. Prefer the side with more Dunes, right on a tie, then the other. Prefer the oasis in Old Sandglass's ground, otherwise a clear stretch of sand. Closest to 110 then lower column wins. The water is a picture on arrival, no liquid or terrain edit. No legal destination means a failed spawn. The Host fixes the place once. It can finish after dark.
+- **Walk.** Check the entire body, including clearance over steps up or down at most 3 and across a gap of up to 4 with a safe far side. Never dig. Count 10 s continuously blocked by terrain, reset on progress. Count enemy stops separately, cumulatively for 20 s, even while terrain also blocks it. Count a hostile Mob within 3 of the body once per instant however many are near. At 15 and 35 elapsed seconds from setting off try one ordinary Dunes day draw each, obeying all caps and placement rules, no retries or rare draws.
+- **Failure.** A direct player weapon hit ends the trip even at zero damage. Ignore Helpers, traps, incidental fire and other Mobs' attacks. A failed trip turns only this creature into a dune picture. No Blocks, no loot. Remove it from the lists. Failure wins a tie with arrival.
+- **Arrival.** The Host records every standing character within 12 straight of its centre once, rolls each an ordinary chest of the arrival land and keeps the personal contents for 300 s. Open by the usual chest reach, take only, no shared deposits or crafting. Reopening or reconnecting reveals only that character's remainder. A full bag leaves the item in the chest. Save the remainder and time with the World, never roll on load. Late arrivals cannot claim one. Release the Mob and rare place on arrival. No duplicate reward when several friends open together.
+- **Test.** With three attack turns taken, it walks 100 level Blocks in 50 s without disturbing them. Gaps 4 and 5, steps 3 and 4. Enemy stops of 11 and 9 end the trip. A player at 12 gets one chest, at 12.1 none. Save after one take and reopen. No refill, no access at 300 s.
 
 ## The Caverns
 

@@ -115,6 +115,8 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 **That is 29 pieces of work and one of play** (2X). The largest are 2b, 2G, 2L and 2R. If one takes too long, split it.
 
+**Four mini bosses (sound S5).** Step 2 reserves the places the World maker needs. The Hedgehog, the Ringing Wood, Old Sandglass and the Mother Lode get their fights from step 3. Before a fight is built, no wake prompt, attack sound, fight reward or progress check for it. Crumb can still point out a landmark after Old Hush.
+
 **If step 2 takes too long, cut in this order:** Under Glass, 2P, 2T, 2k, then two Mobs of the Caverns (Scatter Stone and Geode Crab). **What is cut moves to step 3 and is never dropped. Never cut** 2a, 2b, 2c, 2g or 2h: the lands are what the user asked for. Nor 2A, 2C, 2F or 2G: without them nobody lives in a room you built. Nor 2N: the Reel is our grappling hook.
 
 **Play 2B and 2H together:** coins are worth little before there is a shop. What a chest may hold as "something special" grows with 2O and 2P: [that list](finds.md#something-special).
