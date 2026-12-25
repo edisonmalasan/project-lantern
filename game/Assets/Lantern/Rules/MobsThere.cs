@@ -122,7 +122,10 @@ namespace Lantern.Rules
         /// Its numbers now. Ask here for how large, fast and strong it is, and not Mob.Of: some have another shape from
         /// some health down.
         /// </summary>
-        public Mob Line => Mob.Of(Kind).At(Health);
+        public Mob Line => LineAt(Health);
+
+        private Mob LineAt(int health) => Kind == MobKind.LooseEnd && Act == MobAct.WoundPot
+            ? Mob.WoundPot : Mob.Of(Kind).At(health);
 
         /// <summary>The room it takes up.</summary>
         public Body Room => new Body(X, Y, Line.Width, Line.Height);
@@ -146,7 +149,7 @@ namespace Lantern.Rules
             * Line.DamageFrom(damage, fromBehind: FacesRight ? from < X : from > X);
 
         /// <summary>If that makes it lower, its feet stay where they are.</summary>
-        public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,
+        public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - LineAt(health).Height) / 2,
             FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);
 
         /// <summary>

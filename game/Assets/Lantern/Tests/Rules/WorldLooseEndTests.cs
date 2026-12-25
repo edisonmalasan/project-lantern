@@ -84,7 +84,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheWoundPotKeepsTheFightButNotTheThreadAndDropsOnlyOnce()
         {
-            Pc reed = Joined(1, 160.5f), wick = Striker(162, 2);
+            Pc reed = Joined(1, 160.5f), wick = Striker(163, 2);
             int mob = Mummy(health: 10);
             var pot = new Spot(164, Ground);
             objects.Put(new WorldObject(ObjectKind.Pot, pot));
@@ -118,7 +118,7 @@ namespace Lantern.Tests.Rules
         [TestCase(9, false)]
         public void AHorizontalPotEightAwayIsInReachOfTheWinding(int away, bool found)
         {
-            Pc reed = Striker();
+            Pc reed = Striker(162);
             int mob = Mummy(health: 10);
             objects.Put(new WorldObject(ObjectKind.Pot, new Spot(163 + away, Ground)));
             Fight(0.5);
@@ -131,7 +131,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheWoundPotNeedsRoomAndTiesGoLeft()
         {
-            Pc reed = Striker();
+            Pc reed = Striker(162);
             int mob = Mummy(health: 10);
             foreach (int x in new[] { 166, 160, 164 })
                 objects.Put(new WorldObject(ObjectKind.Pot, new Spot(x, Ground)));

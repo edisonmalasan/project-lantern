@@ -38,6 +38,25 @@ namespace Lantern.Rules
             MobsThere.Change(mob, hurt.Doing(MobAct.Spins, clock));
         }
 
+        // The fight and its participants stay. All effects on the old body end.
+        private bool WindUp(int mob, MobState it)
+        {
+            if (!(LooseEnd.WindsUp(world, objects, it.Room) is Spot at))
+                return false;
+            EndThreadsOn(ThreadEnd.OnMob(mob));
+            spunAt.Remove(mob);
+            mobPulledAt.Remove(mob);
+            jelly.Gone(mob);
+            MobStops.Gone(mob);
+            fires.Out(HitTarget.Mob(mob));
+            Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
+            Follow(HitTarget.Mob(mob), null);
+            Body body = Mob.WoundPot.BodyAt(at);
+            var pot = new MobState(it.Kind, body.X, body.Y, it.FacesRight).Doing(MobAct.WoundPot, clock);
+            MobsThere.Change(mob, pot.With(Mob.WoundPot.Health));
+            return true;
+        }
+
         private void TendSpins()
         {
             foreach (int mob in spunAt.Keys.ToList())

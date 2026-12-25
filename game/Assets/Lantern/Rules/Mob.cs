@@ -354,6 +354,12 @@ namespace Lantern.Rules
 
         private static readonly Dictionary<MobKind, Mob> ByKind = All.ToDictionary(mob => mob.Kind);
 
+        // Its health alone cannot tell this body from the last ten health of the mummy.
+        public static readonly Mob WoundPot = new Mob(MobKind.LooseEnd, "Loose End", stage: 2, health: 10, hits: 1,
+            hit: 0, width: 1, height: 1.5f, speed: 2.5f, warning: 0, rest: 0, restAfterWall: 0,
+            sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage, second: ItemKind.None,
+            special: ItemKind.ShoppingList, moves: MobMoves.Hops, hop: Of(MobKind.Gulp).Hop);
+
         public static Mob Of(MobKind kind) => ByKind.TryGetValue(kind, out Mob mob)
             ? mob
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such Mob.");

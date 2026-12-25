@@ -121,7 +121,7 @@ new = '(health + eighth - 1) / eighth - 1'
 [[break]]
 name = "its feet stay"
 file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = 'Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,'
+old = 'Y - (Line.Height - LineAt(health).Height) / 2,'
 new = 'Y,'
 
 [[break]]
@@ -151,8 +151,8 @@ new = 'new Body(X, Y, line.RestsWide'
 [[break]]
 name = "its room is that of its line"
 file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = 'public Mob Line => Mob.Of(Kind).At(Health);'
-new = 'public Mob Line => Mob.Of(Kind);'
+old = '? Mob.WoundPot : Mob.Of(Kind).At(health);'
+new = '? Mob.WoundPot : Mob.Of(Kind);'
 
 [[break]]
 name = "the host hits what can be hit"
