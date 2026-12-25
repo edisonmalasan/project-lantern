@@ -163,8 +163,8 @@ new = '_ = 0;'
 [[break]]
 name = "a stone bats no stone"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'weapon.Style == HandStyle.Throw || made.Blow.IsBig'
-new = 'made.Blow.IsBig'
+old = 'weapon.Style == HandStyle.Throw || ThreadSpark'
+new = 'ThreadSpark'
 
 [[break]]
 name = "a refused use bats nothing"

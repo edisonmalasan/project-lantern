@@ -110,6 +110,8 @@ namespace Lantern.Rules
             }));
             if (accepted.IsBig)
                 ThrowLight(asked, accepted);
+            // A hook is kept with the use from now on.
+            Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
         }
 
         // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
@@ -236,11 +238,14 @@ namespace Lantern.Rules
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
-            // below.
-            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world) : ((float, float)?)null;
+            // below. What leaps or rings at the end of a thread comes from there, but to whom is tied to it along the thread.
+            Body? end = hit.Player == asked.Player ? Weapons.EndOf(asked.Player, hit.Use, WhereIs) : null;
+            (float X, float Y)? from = target.On != HitOn.Mob ? ((float, float)?)null
+                : end is Body there && !ThreadSpark.IsTiedTo(Weapons.BlowOf(asked.Player, hit.Use).Value.Thread, target) ? (there.X, there.Y)
+                : Weapons.CameFrom(asked.Player, hit, world);
             if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
-            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target));
+            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (answer.Opens)

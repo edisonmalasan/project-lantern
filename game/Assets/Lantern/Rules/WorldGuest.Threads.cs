@@ -35,11 +35,19 @@ namespace Lantern.Rules
         {
             ThreadEnd end = Held.IsNothing ? heldBefore : Held;
             bool isLive = !Held.IsNothing;
-            return Weapon.Find(blow.Weapon) is Weapon weapon
+            return Weapon.Find(blow.Weapon) is Weapon weapon && weapon.Class != WeaponClass.Spark
                 ? ThreadMoves.Allowed(blow.On(end, movesX, movesY), weapon.Class, isLive,
                     isLive || !end.IsNothing && sinceLetGo <= ThreadMoves.Lately)
                 : blow;
         }
+
+        /// <summary>
+        /// The same for a Spark, whose light runs along the thread. The end: where this PC draws it. aim: where the mouse or the
+        /// right stick points, 0 and 0 for neither. If ThreadSpark.Runs then says yes, let it run by ThreadSpark.Part.
+        /// </summary>
+        public Blow AlongThread(Blow blow, float endX, float endY, float aimX = 0, float aimY = 0) =>
+            Held.IsNothing || !ThreadSpark.MayRun(blow) || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY) ? blow
+            : blow.Towards(endX - blow.X, endY - blow.Y).On(Held, 0, 0);
 
         /// <summary>Held is nothing now, though the player did not let go.</summary>
         public event Action<ThreadLoss> ThreadLost;

@@ -75,6 +75,9 @@ namespace Lantern.Rules
             public double Arrived;
             public HitRefusal Refusal;
             public bool Stopped, Stuck, Planted, Pulled;
+            // Where the thread ends that it runs along, once that is settled, and whether they let go of it meanwhile.
+            public Body? End;
+            public bool HasLetGo;
             // Which piece of it has hit whom.
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.
@@ -153,9 +156,9 @@ namespace Lantern.Rules
         /// <summary>
         /// A player's PC tells of a hit, of whatever kind. target is where the Host has what it is on. The answer is that
         /// of the rule for this kind of attack. known: the number it goes by here, if that is not the target's own: a bulge has
-        /// that of the body it is in.
+        /// that of the body it is in. end: EndOf this use.
         /// </summary>
-        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null)
+        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null, Body? end = null)
         {
             int enemy = known ?? hit.Target.Enemy;
             if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) != null)
@@ -164,6 +167,8 @@ namespace Lantern.Rules
             if (hit.Player != player || hit.Flight != 0)
                 return new HitAnswer(HitRefusal.UnknownUse);
             Made made = Find(player, hit.Use);
+            if (made != null && ThreadSpark.Runs(made.Blow))
+                return HitAlong(made, hit, enemy, target, end, now);
             HandStyle? style = made == null ? null : find(made.Blow.Weapon)?.Style;
             int landed = 0;
             if (style == HandStyle.Scatter && made.Landed.TryGetValue(hit.Target, out landed) && landed >= TenDrops.MostOnOne)
@@ -258,8 +263,8 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
-            // Only the second flame sticks.
-            if (made.Blow.Weapon != ItemKind.PocketCandle || made.Blow.Strength != 2)
+            // Only the second flame sticks, and none that runs along a thread.
+            if (made.Blow.Weapon != ItemKind.PocketCandle || made.Blow.Strength != 2 || ThreadSpark.Runs(made.Blow))
                 return HitRefusal.UnknownUse;
             if (made.Stuck || made.Struck.Count > 0)
                 return HitRefusal.AlreadyHit;

@@ -41,6 +41,9 @@ namespace Lantern.Rules
         /// <summary>The blow with as much of its thread as its class and the thread allow.</summary>
         internal static Blow Allowed(Blow said, WeaponClass of, bool isLive, bool isLately)
         {
+            // A Spark takes the way and not the speed.
+            if (of == WeaponClass.Spark)
+                return said.On(isLive && ThreadSpark.MayRun(said) ? said.Thread : default, 0, 0);
             bool counts = of == WeaponClass.Steel ? isLive : of == WeaponClass.Shot && isLately;
             double speed = Math.Sqrt((double)said.MovesX * said.MovesX + (double)said.MovesY * said.MovesY);
             // It comes from another PC: anything may stand in it.

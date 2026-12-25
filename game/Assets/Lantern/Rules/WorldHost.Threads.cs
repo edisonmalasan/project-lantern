@@ -218,6 +218,29 @@ namespace Lantern.Rules
             Finish(asked, refusal);
         }
 
+        // Where a thread that is tied to this ends now, a hook as a body without a size. Null if it is gone.
+        private Body? WhereIs(ThreadEnd end)
+        {
+            Body Hook(float x, float y) => new Body(x, y, 0, 0);
+            switch (end.To)
+            {
+                case ThreadTo.Block:
+                    return ThreadAim.Holds(world, end.Spot, end.Side) is ThreadHold hold ? Hook(hold.X, hold.Y) : (Body?)null;
+                case ThreadTo.Object:
+                    return objects[end.Spot] is WorldObject it && it.Type.HoldsThread ? Hook(it.ThreadX, it.ThreadY) : (Body?)null;
+                case ThreadTo.Lamp:
+                    return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? Hook(lamp.Hook.X, lamp.Hook.Y) : (Body?)null;
+                case ThreadTo.Mob:
+                    return MobsThere.Has(end.Id) ? BodyOf(MobsThere[end.Id]) : null;
+                case ThreadTo.BossPart:
+                    return PartAt(end.Id, end.Part)?.Body;
+                case ThreadTo.Player:
+                    return guests.TryGetValue(end.Id, out Guest friend) && friend.Who != null ? friend.Seen : null;
+                default:
+                    return null;
+            }
+        }
+
         private Helper HelperAt(ThreadEnd end) => Weapons.Helpers.AllOf(end.Id).FirstOrDefault(one => one.Number == end.Part);
 
         private Refusal MayPull(Asked asked, ThreadEnd end)
@@ -284,6 +307,7 @@ namespace Lantern.Rules
             guest.Thread = default;
             guest.ThreadBefore = was;
             guest.ThreadEnded = clock;
+            Weapons.ThreadEnded(player, was, WhereIs(was));
             guest.PassesAt = null;
             if (was.To == ThreadTo.Player && guests.TryGetValue(was.Id, out Guest friend))
                 friend.HeldAgainFrom = Math.Max(friend.HeldAgainFrom, clock + FreeSeconds);
