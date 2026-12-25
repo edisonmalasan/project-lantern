@@ -154,6 +154,7 @@ namespace Lantern.Rules
         {
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
@@ -163,6 +164,10 @@ namespace Lantern.Rules
 
         private void TakeShape(Asked asked, int use, Spot spot) => IsRefused(asked, WeaponAsk.Shape, use,
             asked.IsTooFast ? HitRefusal.TooOften : Weapons.TakeShape(asked.Player, use, world, objects, spot, clock));
+
+        // A box needs the Spot over its lid too.
+        private static IEnumerable<Spot> RoomFor(LeftThing what, Spot foot) =>
+            WorldObject.SpotsOf(foot, 1, what == LeftThing.Lamp ? StreetLamp.Spots : 2);
 
         private void PullOut(Asked asked, int use)
         {
@@ -371,12 +376,18 @@ namespace Lantern.Rules
                 lampsTold = lamps;
                 // First, so that no PC has a thread on a lamp that it does not know.
                 foreach (PlantedLamp lamp in gone)
+                {
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
                 TellEverybody(AboutLamps());
             }
             (int, Spot)[] boxes = Weapons.Boxes.All.Select(box => (box.Owner, box.Cell)).ToArray();
             if (!boxes.SequenceEqual(boxesTold))
             {
+                foreach ((int, Spot Cell) box in boxesTold.Except(boxes))
+                    falls.Emptied(box.Cell, clock);
                 boxesTold = boxes;
                 TellEverybody(AboutBoxes());
             }

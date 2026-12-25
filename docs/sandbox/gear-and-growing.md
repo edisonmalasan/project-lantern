@@ -248,6 +248,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 
 | Tool | Power | What is different | Made from, or where | Step |
 |---|---|---|---|---|
+| **Big Spoon** | 1 | Loose ground three at a time ([exactly](lands-table.md#the-big-spoon-exactly)) | 6 cactus, 8 raw sandstone, 2 timber | 2 |
 | **Shovel Gloves** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
 | **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron. The Works drill: 12 clock silver, 4 of each Works part, 6 magnet iron | 7, 8, 8 |
 | **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | Long Division gives it, 1 in 5, certain at the 10th | 8 |

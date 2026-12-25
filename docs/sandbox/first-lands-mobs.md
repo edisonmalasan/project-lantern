@@ -99,7 +99,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand |
 | **Empty** | 2 s in which it stands and is puzzled. Blows on its hollow front count double |
 | **A thrown ball** | Lies there for 10 s, and you can stand on it. At most 2, no Block, never saved |
-| Drops | 2 to 4 fir wood. 1 in 3: a thing it took along (door, sign, fence). Special: *Snow Roller*, 1 in 25 |
+| Drops | 2 to 4 timber. 1 in 3: a thing it took along (door, sign, fence). Special: *Snow Roller*, 1 in 25 |
 
 ### Nine Breaths
 

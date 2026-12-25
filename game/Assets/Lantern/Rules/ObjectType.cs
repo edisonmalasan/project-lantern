@@ -78,7 +78,7 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Lampcap, 1, 1, Hold.Ground, isUsedUp: true, shines: 3) { Head = PondHead.Shining },
             new ObjectType(ObjectKind.FlatStone, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.Pot, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground, shines: 12, isForEach: true) { Head = PondHead.Shining },
             new ObjectType(ObjectKind.PipeMouth, 1, 1, Hold.Beside),
             new ObjectType(ObjectKind.Chest, 1, 1, Hold.Ground, ItemKind.Chest) { Head = PondHead.Plank },
@@ -98,7 +98,7 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper),
             new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground),
             new ObjectType(ObjectKind.Boat, Uncle.BoatWide, Uncle.BoatHigh, Hold.Ground, ItemKind.Boat),
-            new ObjectType(ObjectKind.AppleTree, Uncle.TreeWide, Uncle.TreeHook + 1, Hold.Ground, ItemKind.AppleTree, holdsThread: true)
+            new ObjectType(ObjectKind.AppleTree, Uncle.TreeWide, Uncle.TreeHook + 1, Hold.Ground, ItemKind.AppleTree, holdsThread: true) { Head = PondHead.Round }
         };
 
         public readonly ObjectKind Kind;
@@ -113,12 +113,12 @@ namespace Lantern.Rules
         /// <summary>Recipes ask for it, by its Item.</summary>
         public readonly bool IsStation;
 
-        /// <summary>The World maker sets it for players to take or break, once.</summary>
+        /// <summary>The World maker sets it for players to take or break, once. What it gives is a line in Gather.</summary>
         public readonly bool IsUsedUp;
 
         /// <summary>
-        /// Every player takes what it gives, once (WorldFinds.TakeOnce), so it stays for the others: a friend can never
-        /// take the last one away.
+        /// Every player takes what it gives, once (WorldFinds.TakeOnce, of a spare flame CharacterFinds.TakeFlame), so it
+        /// stays for the others: a friend can never take the last one away. What it gives is a line in Gather.
         /// </summary>
         public readonly bool IsForEach;
 
