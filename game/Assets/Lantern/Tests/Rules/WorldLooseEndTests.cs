@@ -140,5 +140,34 @@ namespace Lantern.Tests.Rules
             HitWith(reed, mob);
             Assert.AreEqual(160.5f, Mobs[mob].X);
         }
+
+        [Test]
+        public void TheBlowThatBeatsTheMummyDoesNotLightTheWoundPot()
+        {
+            Pc reed = Striker(162);
+            int mob = Mummy(health: 1);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(165, Ground)));
+            Fight(0.5);
+            SetsAlight(reed, HitTarget.Mob(mob));
+            reed.Guest.SendHits(now, reed.Body);
+            Assert.AreEqual((MobAct.WoundPot, false), (Mobs[mob].Act, Mobs[mob].Lasting.Burns(now)));
+            Fight(4.5);
+            Assert.AreEqual(10, Mobs[mob].Health);
+        }
+
+        [Test]
+        public void TheLastHitWhileSpinningWindsThePotAndEndsTheSpin()
+        {
+            Pc reed = Striker(162);
+            int mob = Mummy(health: 20);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(165, Ground)));
+            Fight(0.5);
+            reed.Guest.Pull(ThreadEnd.OnLooseEnd(mob), reed.Body);
+            Assert.AreEqual(MobAct.Spins, Mobs[mob].Act);
+            HitWith(reed, mob);
+            Ticks(3);
+            Assert.AreEqual(MobAct.WoundPot, Mobs[mob].Act);
+            Assert.AreEqual(10, Mobs[mob].Health);
+        }
     }
 }
