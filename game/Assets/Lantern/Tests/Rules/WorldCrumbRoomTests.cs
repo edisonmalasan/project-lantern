@@ -490,11 +490,13 @@ namespace Lantern.Tests.Rules
         public void MoveInIsNotChosenOnLandingFromAFallOnTheWayToTheLamp()
         {
             House(150, toTheRight: false);
-            AtTheLamp(LampX, new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, At(168)));
+            AtTheLamp(LampX, new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, At(167)));
             host.Tick(0.1);
             host.Tick(0.6);
             DigAPitUnderTheWay();
             host.Tick(0.7);
+            // Falling, on the way to the lamp.
+            Assert.AreEqual(0x82, harbour.Residents.Pack()[2]);
             Reopen();
             host.Tick(1);
             // Three rows down, and not yet back at the lamp.
