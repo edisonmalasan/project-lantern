@@ -3,7 +3,8 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    // What only a larger World is asked: docs/sandbox/first-world-maker.md, section 11, checks C25 and C62 to C65.
+    // What only a larger World is asked: docs/sandbox/first-world-maker.md, section 11, checks C25 and C62 to C65, and
+    // docs/sandbox/ticket-lands-maker.md, slice 2b-5: C66.
     public sealed partial class WorldCheck
     {
         // Of the larger World, else empty.
@@ -26,6 +27,29 @@ namespace Lantern.Rules
             Ask("C63", WayToCrumb());
             Ask("C64", WayToPeg());
             Ask("C65", EnoughForFour());
+            Ask("C66", LandsHold());
+        }
+
+        // Wherever somebody stands in a land, and not close to the next one, it is that land. In the sides from the road's row
+        // up, in the Meadow from its burrows up.
+        private string LandsHold()
+        {
+            // What the maker puts in counts for no land, only its Blocks do.
+            var objects = new WorldObjects(world);
+            SideLayout[] sides = SideLayout.Draw(plan.Seed, plan.Attempt).ToArray();
+            foreach (LandArea area in recipe.Areas)
+            {
+                bool isMeadow = area.Columns.Contains(plan.Start.X), isEast = area.Columns.Least > plan.Start.X;
+                LandKind land = isMeadow ? LandKind.LongMeadow
+                    : sides.Single(side => side.IsEast == isEast).Land == SideLand.Whitewood ? LandKind.Whitewood : LandKind.SingingDunes;
+                int from = isMeadow || isEast ? area.Columns.Least + recipe.LandHoldsFrom : area.Columns.Least;
+                int to = isMeadow || !isEast ? area.Columns.Most - recipe.LandHoldsFrom : area.Columns.Most;
+                int lowest = isMeadow ? recipe.BurrowRows.Least : recipe.RoadRow;
+                foreach (Spot spot in SpotsOf(new Area(from, lowest, to - from + 1, world.Height - lowest)))
+                    if (Walker.IsStanding(world, spot) && LandTable.WithoutCounting(world, spot) == null && !LandTable.Real.Holds(world, objects, spot, land, out int count))
+                        return $"{spot} should be {land}, but is {LandTable.Real.At(world, objects, spot).Land} with {count} Blocks of it";
+            }
+            return null;
         }
 
         private string StallPlot()

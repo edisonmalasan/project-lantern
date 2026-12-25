@@ -8,7 +8,7 @@ namespace Lantern.Tests.Rules
 {
     /// <summary>
     /// That a larger World is asked everything before a player gets it, and that a fault in one place is seen: slice 2b-2e of
-    /// docs/sandbox/ticket-lands-maker.md, checks C01 to C25 and C62 to C65.
+    /// docs/sandbox/ticket-lands-maker.md, checks C01 to C25 and C62 to C66.
     /// </summary>
     public sealed class CityChecksTests
     {
@@ -170,6 +170,57 @@ namespace Lantern.Tests.Rules
         {
             Remove(kind);
             AssertFails("C65", "0 " + word);
+        }
+
+        // Everything of these columns and rows that counts for a land becomes stone.
+        private void TurnToStone(int from, int to, int lowest, int highest)
+        {
+            for (int x = from; x <= to; x++)
+                for (int y = lowest; y <= highest; y++)
+                    if (LandTable.Real.CountsForALand(world[new Spot(x, y)].Kind))
+                        Put(new Spot(x, y), BlockKind.Stone);
+        }
+
+        // At both ends of the World, by the road and in the Meadow's burrows. The World is asked from its lowest row up, so the
+        // first Spot it names is at the lowest place of the stretch.
+        [TestCase(2, 20, 150, 239, 191, "")]
+        [TestCase(779, 797, 150, 239, 191, "")]
+        [TestCase(100, 160, 108, 150, 120, "")]
+        [TestCase(260, 330, 170, 200, 178, "should be LongMeadow, but is Caverns")]
+        public void AStretchThatIsNotItsLandFailsC66(int from, int to, int lowest, int highest, int row, string words)
+        {
+            TurnToStone(from, to, lowest, highest);
+            AssertFails("C66", $", {row}) {words}");
+        }
+
+        [Test]
+        public void CloseToTheNextLandNothingIsAsked()
+        {
+            // Whoever stands 32 columns inside sees 24 to each side.
+            TurnToStone(200, 207, 108, 239);
+            Assert.IsFalse(WorldCheck.Failures(world, plan, WorldRecipe.Larger).Any(line => line.StartsWith("C66", StringComparison.Ordinal)));
+        }
+
+        [Test]
+        public void ALandThatALittleDiggingWouldEndFailsC66()
+        {
+            var objects = WorldObjects.Of(world, plan);
+            var spot = new Spot(2, plan.Surface[2] + 1);
+            LandKind land = LandTable.Real.At(world, objects, spot).Land;
+            // One Block after the other from below, until it has a tenth more than it needs and no more.
+            LandTable.Real.Holds(world, objects, spot, land, out int count);
+            foreach (Spot one in Enumerable.Range(0, 60 * 26).Select(i => new Spot(2 + i % 26, 165 + i / 26)))
+                if (count > 330 && LandTable.Real.CountsForALand(world[one].Kind))
+                {
+                    TurnToStone(one.X, one.X, one.Y, one.Y);
+                    LandTable.Real.Holds(world, objects, spot, land, out count);
+                }
+            Assert.AreEqual(330, count);
+            Assert.IsTrue(LandTable.Real.Holds(world, objects, spot, land, out _));
+            Spot last = Enumerable.Range(0, 60 * 26).Select(i => new Spot(2 + i % 26, 165 + i / 26)).First(one => LandTable.Real.CountsForALand(world[one].Kind));
+            TurnToStone(last.X, last.X, last.Y, last.Y);
+            Assert.AreEqual(land, LandTable.Real.At(world, objects, spot).Land);
+            AssertFails("C66", $"but is {land} with 329");
         }
 
         [Test]

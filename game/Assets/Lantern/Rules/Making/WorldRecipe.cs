@@ -59,6 +59,8 @@ namespace Lantern.Rules
         /// The lands from west to east, as for a World with its Belfry to the right. None in the first World, which has
         /// its own steps and its own checks.
         /// </summary>
+        /// <summary>So many columns from the next land on, a land is that land wherever one stands.</summary>
+        public int LandHoldsFrom = 32;
         public LandArea[] Areas = System.Array.Empty<LandArea>();
         /// <summary>The fixed place under the Meadow. The Belfry is one too.</summary>
         public Area SunkCity;

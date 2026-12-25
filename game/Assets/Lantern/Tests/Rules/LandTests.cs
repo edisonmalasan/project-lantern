@@ -87,6 +87,55 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(kind != LandKind.None, LandTable.Real.Has(kind), kind.ToString());
         }
 
+        // ---- What the World maker asks: is it that land, and with a tenth more than it needs?
+
+        private bool Holds(Spot spot, LandKind kind, int count)
+        {
+            bool holds = Table.Holds(world, objects, spot, kind, out int counted);
+            Assert.AreEqual(count, counted);
+            return holds;
+        }
+
+        [Test]
+        public void ALandHoldsWithATenthMoreThanItNeeds()
+        {
+            Put(329, Snow);
+            Is(Whitewood, At(Surface));
+            Assert.IsFalse(Holds(Surface, Whitewood, 329));
+            Put(1, Ice);
+            Assert.IsTrue(Holds(Surface, Whitewood, 330));
+            Assert.IsFalse(Holds(Surface, Dunes, 0));
+        }
+
+        [Test]
+        public void TheMeadowHoldsOnTheSurfaceWithoutItsSoilAndBelowWithIt()
+        {
+            Assert.IsTrue(Holds(Surface, Meadow, 0));
+            Put(219, MeadowSoil, Below);
+            Is(Meadow, At(Below));
+            Assert.IsFalse(Holds(Below, Meadow, 219));
+            Put(1, MeadowSoil, Below);
+            Assert.IsTrue(Holds(Below, Meadow, 220));
+        }
+
+        [Test]
+        public void ALandDoesNotHoldWhereAnotherWins()
+        {
+            Put(220, MeadowSoil, Below);
+            Put(300, Snow, Below);
+            Is(Whitewood, At(Below));
+            Assert.IsFalse(Holds(Below, Meadow, 220));
+        }
+
+        [Test]
+        public void OnlyWhatALandHasCountsForOne()
+        {
+            Assert.IsTrue(Table.CountsForALand(Snow));
+            Assert.IsTrue(Table.CountsForALand(MeadowSoil));
+            Assert.IsFalse(Table.CountsForALand(BlockKind.Stone));
+            Assert.IsFalse(Table.CountsForALand(BlockKind.None));
+        }
+
         // ---- The test cases of the sheet
 
         [Test]
