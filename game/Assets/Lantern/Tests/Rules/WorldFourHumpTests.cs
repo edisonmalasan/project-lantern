@@ -143,5 +143,63 @@ namespace Lantern.Tests.Rules
             Play(0.4);
             Assert.AreEqual(MobKind.SandGulp, Mobs[Mobs.Ids.Single(other => other != id)].Kind);
         }
+
+        private void AtWater(Pc pc, float x)
+        {
+            host.See(pc.Player, pc.Body = new Body(x, Ground + 1.75f, 0.8f, 0.8f));
+        }
+
+        [Test]
+        public void FourHumpLeavesOneChestPerStandingCharacterAtTwelveButNotBeyond()
+        {
+            CaravanRoad();
+            Pc reed = Joined(1, 270), wick = Joined(2, 282), far = Joined(3, 282.6f);
+            AtWater(wick, 282.5f);
+            AtWater(far, 282.6f);
+            int id = Caravan();
+            Play(55.5);
+            Assert.IsFalse(Mobs.Has(id));
+            Guid mine = reed.Guest.PersonalChests.Keys.Single();
+            Guid theirs = wick.Guest.PersonalChests.Keys.Single();
+            Assert.AreNotEqual(mine, theirs);
+            var water = new Spot(270, Ground);
+            Assert.AreEqual(water, reed.Guest.PersonalChests[mine]);
+            Assert.IsEmpty(far.Guest.PersonalChests);
+            Assert.IsNull(reed.Guest.ChestAt(water));
+            Assert.IsNull(reed.Guest.PersonalChest(mine));
+            Assert.AreEqual(Refusal.None, wick.Guest.OpenPersonal(theirs, wick.Body));
+            Play(0.5);
+            Assert.AreEqual(Refusal.TooFar, AnswerTo(wick));
+            Assert.IsNull(wick.Guest.PersonalChest(theirs));
+            AtWater(wick, 271);
+            reed.Guest.OpenPersonal(mine, reed.Body);
+            wick.Guest.OpenPersonal(theirs, wick.Body);
+            Play(0.5);
+            Chest seen = reed.Guest.PersonalChest(mine);
+            Assert.IsFalse(seen[0].IsNothing);
+            Assert.IsNull(wick.Guest.PersonalChest(mine));
+            var first = seen[0];
+            int had = Owns(reed, first.Kind);
+            reed.Guest.TakePersonal(mine, 0, reed.Body);
+            reed.Guest.TakePersonal(mine, 0, reed.Body);
+            Play(0.6);
+            Assert.AreEqual(had + first.Count, Owns(reed, first.Kind));
+            Assert.IsTrue(seen[0].IsNothing);
+            Assert.IsFalse(wick.Guest.PersonalChest(theirs)[0].IsNothing);
+            byte[] left = seen.Pack();
+            Leave(reed);
+            Pc late = Joined(1, 270);
+            Assert.IsEmpty(late.Guest.PersonalChests);
+            Pc back = Joined(4, 270, AsTheyWere(reed));
+            Assert.AreEqual(mine, back.Guest.PersonalChests.Keys.Single());
+            back.Guest.OpenPersonal(mine, back.Body);
+            Play(0.5);
+            CollectionAssert.AreEqual(left, back.Guest.PersonalChest(mine).Pack());
+            host.Tick(now += 300);
+            Play(0.5);
+            Assert.IsEmpty(back.Guest.PersonalChests);
+            Assert.IsNull(back.Guest.PersonalChest(mine));
+            Assert.AreEqual(Refusal.NothingThere, back.Guest.OpenPersonal(mine, back.Body));
+        }
     }
 }
