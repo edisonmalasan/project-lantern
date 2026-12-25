@@ -298,7 +298,8 @@ By the Game Designer, 2026-12-25, for ticket 2P. First guesses, not played. **Wh
 | **With your thread on the friend** | It runs down the thread into their bag, [as for everybody](screens-and-controls.md#riding-and-throwing). The mice only run along in the picture |
 | **It arrives** | when the mouse is within 1 of the friend. Stuck for 1 s: steam, and it stands beside the friend |
 | **It cannot arrive** | because their bag is full, they have fallen or left, or are more than 24 from you: the mouse brings it back. If you have no room either, it lies at your feet, for you alone |
-| **You fall, leave or call another Helper** | What a mouse carries lies down where the mouse is, for whom it was: you when fetched, **you too when sent** |
+| **You fall or call another Helper** | What a mouse carries lies down where the mouse is, for whom it was: you when fetched, **you too when sent** |
+| **You leave**, or your connection breaks | What your mice carry lies down where they are, **for everybody**. So does whatever already lay there for you alone: you can no longer fetch it, and nobody else would know of it |
 | **Where from** | The Button Thief in the Dim, 1 in 10, certain at the 20th, as with the Moth Lamp's Porch Light |
 
 **Version 1:** bites and fetching. **Then** bringing.
