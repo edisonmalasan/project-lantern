@@ -38,6 +38,8 @@ namespace Lantern.Rules
             HouseWidth = new Amount(8, 8),
             RubblePatches = new Amount(80, 120), SiltBeds = new Amount(16, 24), StreamBeds = new Amount(12, 20),
             BrassVeins = 64, BrassLowestRow = 42, Brass = new Amount(640, 768), ColdIronVeins = 20, ColdIron = new Amount(160, 220),
+            // The stream beds are as long as all flat stones need. The other finds follow in slice 2b-2d.
+            Finds = { [FindKind.FlatStone] = new Amount(90, 110) },
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 
