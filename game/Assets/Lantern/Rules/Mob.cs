@@ -44,7 +44,6 @@ namespace Lantern.Rules
         Hops,
         /// <summary>In circles over a player (Circling). It waits on something that carries it.</summary>
         Flies,
-
         /// <summary>Along floor, wall and ceiling.</summary>
         Climbs
     }

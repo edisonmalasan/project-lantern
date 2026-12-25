@@ -395,7 +395,7 @@ namespace Lantern.Tests.Rules
         {
             JoinedHere(1, 162.5f, With());
             double began = now;
-            var ids = EveryMob.Select((kind, i) => Mobs.Add(New(kind, 150 + i * 3, Ground + 1, false)
+            var ids = EveryMob.Select((kind, i) => Mobs.Add(New(kind, 150 + i * 2, Ground + 1, false)
                 .Doing((MobAct)(i % Enum.GetValues(typeof(MobAct)).Length), began, 160, Ground).With(5 + i))).ToList();
             int beaten = Trundler(161);
             Play(0.1);
