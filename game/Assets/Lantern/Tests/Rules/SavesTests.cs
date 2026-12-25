@@ -1117,6 +1117,17 @@ namespace Lantern.Tests.Rules
         private const string FirstWorld = "TE5UTgEBAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91ck0OAAAAAAAAKAAjAFAAAAABKAAjAAAAAABiYhgFoyEwGgKjITAaAqMhMBoCIy0EGEeah0f9OxoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgI3AEAAAZIlVeWsAAAABKAAjAAEAAABigAAWRhwAIs3AgEOacVQeEgKj4YM9BCChM5p+sIcO46DJP7B4GqVHQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEhn0IMA17H456cDQERkNgNARGQ2A0BEZDADB4CAAAhUNX+1MAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F2QAAAABKAAjAAEAAQBigAJGHAAqzYBDmhEqz4pLflR8NARGQ2DwhgA0/45SoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjIUAoBDgIKRiVHw2B0RAAbPCFAACTx5n1mWaoCA==";
 
         [Test]
+        public void PaintPotsFollowTheCoins()
+        {
+            var character = Character(59);
+            character.Coins = 57;
+            var disk = new PretendDisk();
+            new Saves(disk).Save(character, Evening);
+            byte[] file = disk.Files[Main];
+            Assert.AreEqual(13, file[5], Convert.ToBase64String(file));
+        }
+
+        [Test]
         public void FilesOfTheFirstVersionStillOpen()
         {
             var disk = new PretendDisk(new Dictionary<string, byte[]>

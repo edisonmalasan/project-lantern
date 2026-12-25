@@ -55,7 +55,7 @@ namespace Lantern.Rules
                     break;
                 // It keeps no slope on the way, and leaves the wall behind.
                 BlockShape shape = block.Shape == BlockShape.Half ? BlockShape.Half : BlockShape.Full;
-                falling.Add(new Block(block.Kind, shape, WallKind.None, block.Marks));
+                falling.Add(new Block(block.Kind, shape, WallKind.None, block.Marks, block.Paint));
             }
             for (int first = 0; first < falling.Count; first += Largest)
                 pieces.Add(new FallingPiece(new Spot(emptied.X, emptied.Y + 1 + first), landing + first,

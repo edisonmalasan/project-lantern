@@ -225,13 +225,13 @@ new = "landed < piece.Blocks.Count;"
 [[break]]
 name = "on lent ground it is natural"
 file = "game/Assets/Lantern/Rules/LooseFalls.cs"
-old = "isLent(spot) ? world[spot].Placed(block.Kind, block.Shape) : "
+old = "isLent(spot) ? world[spot].Placed(block.Kind, block.Shape).Painted(block.Paint) : "
 new = ""
 
 [[break]]
 name = "the wall goes where it lands"
 file = "game/Assets/Lantern/Rules/LooseFalls.cs"
-old = "block.Walled(world[spot].Wall)"
+old = "block.InFrontOf(world[spot])"
 new = "block"
 
 [[break]]
