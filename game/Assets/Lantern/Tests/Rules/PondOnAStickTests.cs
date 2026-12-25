@@ -381,13 +381,13 @@ namespace Lantern.Tests.Rules
     // What the others hear of it, and Stuck.
     public sealed partial class WorldMessagesTests
     {
-        private readonly List<(int Boss, double Until)> bossSticks = new List<(int, double)>();
+        private readonly List<(int Boss, byte Part, double Until)> bossSticks = new List<(int, byte, double)>();
 
         // The Host's own player, whose head is silt from now on. Two Mobs can stand right of them.
         private Pc Sticky()
         {
             bossSticks.Clear();
-            host.BossSticks += (boss, until) => bossSticks.Add((boss, until));
+            host.BossSticks += (boss, part, until) => bossSticks.Add((boss, part, until));
             Pc pc = JoinedHere(1, 161, Armed(ItemKind.PondOnAStick));
             truth[new Spot(159, Ground)] = new Block(BlockKind.Silt);
             Takes(pc, SwingPond(pc, 1, -1), new Spot(159, Ground));
@@ -542,10 +542,37 @@ namespace Lantern.Tests.Rules
             host.SeeBoss(7, new Body(163, Ground + 1, 2, 2), new Body(162.5f, Ground + 3, 1, 1));
             Fight(0.1);
             StickTo(wick, HitTarget.BossPart(7), HitTarget.Boss(7));
-            Assert.AreEqual((7, now + 1.5), bossSticks.Single());
+            Assert.AreEqual((7, (byte)0, now + 1.5), bossSticks.Single());
             Fight(1.1);
             StickTo(wick, HitTarget.Boss(7));
             Assert.AreEqual(1, bossSticks.Count);
+        }
+
+        [Test]
+        public void OfABossWithSeveralBodiesItHoldsTheOneItHitsAndForABulgeTheBodyItIsIn()
+        {
+            Pc wick = Sticky();
+            HeFights();
+            // 4 bulges out of the second little one, 5 out of himself.
+            SetParts(Part(1), Part(2), Part(4, 0, kind: 2), Part(5, 0, kind: 2));
+            foreach ((int number, byte? of) in new (int, byte?)[] { (1, null), (2, null), (4, 2), (5, 0) })
+                host.SeeBossPart(Uncle.Number, number, LittleAt(162.5f), of);
+            host.BossStruck = (target, player, damage) =>
+            {
+                // The blow bursts it.
+                if (target.Part == 4)
+                    SetParts(Part(1), Part(2), Part(5, 0, kind: 2));
+                return damage;
+            };
+            Fight(0.1);
+
+            double first = now + 1.5;
+            StickTo(wick, OnPart(4), OnPart(1));
+            Fight(1.1);
+            double second = now + 1.5;
+            StickTo(wick, OnPart(2), OnPart(1), OnPart(5));
+
+            CollectionAssert.AreEqual(new[] { (Uncle.Number, (byte)2, first), (Uncle.Number, (byte)1, first), (Uncle.Number, (byte)0, second) }, bossSticks);
         }
 
         [Test]

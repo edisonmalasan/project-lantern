@@ -223,13 +223,15 @@ namespace Lantern.Rules
                 return answer;
             if (answer.Opens)
                 TellOpened(BodyWith(target));
+            // Asked before the blow, for a bulge may be gone after it.
+            HitTarget body = BodyWith(target);
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
             if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
-                HoldFast(target);
+                HoldFast(body);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
