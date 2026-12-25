@@ -576,6 +576,76 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItDoesNotHoldABossThatItBeatsAndTheNextFightBeginsAnew()
+        {
+            Pc wick = Sticky();
+            bool beats = false;
+            host.BossStruck = (target, player, damage) =>
+            {
+                if (beats)
+                    host.SetBoss(host.BossNow(7).Value.In(BossPhase.Beaten, now));
+                return damage;
+            };
+            FightsAnew();
+            StickTo(wick, HitTarget.Boss(7));
+            Assert.AreEqual(1, bossSticks.Count);
+
+            // Held only a second ago, but that was another fight.
+            host.SetBoss(host.BossNow(7).Value.In(BossPhase.Lost, now));
+            FightsAnew();
+            beats = true;
+            StickTo(wick, HitTarget.Boss(7));
+            Assert.AreEqual((1, BossPhase.Beaten), (bossSticks.Count, host.BossNow(7).Value.Phase));
+
+            beats = false;
+            FightsAnew();
+            StickTo(wick, HitTarget.Boss(7));
+            Assert.AreEqual((2, (7, (byte)0, now + 1.5)), (bossSticks.Count, bossSticks.Last()));
+
+            void FightsAnew()
+            {
+                host.SetBoss(new BossState(7, new Area(150, Ground, 30, 9), BossPhase.Fighting, now, 1, 500, 0));
+                host.SeeBoss(7, new Body(163, Ground + 1, 2, 2), null);
+                Fight(1.1);
+            }
+        }
+
+        [Test]
+        public void ItDoesNotHoldABodyOfABossThatItBeatsAndOneThatComesAgainIsNew()
+        {
+            Pc wick = Sticky();
+            HeFights();
+            bool beats = false;
+            host.BossStruck = (target, player, damage) =>
+            {
+                if (beats)
+                    SetParts(Part(2));
+                return damage;
+            };
+            ComesAnew();
+            StickTo(wick, OnPart(1));
+            Assert.AreEqual((Uncle.Number, (byte)1, now + 1.5), bossSticks.Single());
+
+            SetParts(Part(2));
+            ComesAnew();
+            beats = true;
+            StickTo(wick, OnPart(1));
+            Assert.AreEqual((1, 1), (bossSticks.Count, host.PartsOf(Uncle.Number).Count));
+
+            beats = false;
+            ComesAnew();
+            StickTo(wick, OnPart(1));
+            Assert.AreEqual((2, (Uncle.Number, (byte)1, now + 1.5)), (bossSticks.Count, bossSticks.Last()));
+
+            void ComesAnew()
+            {
+                SetParts(Part(1), Part(2));
+                host.SeeBossPart(Uncle.Number, 1, LittleAt(162.5f));
+                Fight(1.1);
+            }
+        }
+
+        [Test]
         public void ItDoesNotHoldWhatIsInAPipeNorWhatHangsNorWhatItBeats()
         {
             Pc wick = Sticky();
