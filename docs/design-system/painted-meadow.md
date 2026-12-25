@@ -164,6 +164,14 @@ The painter's measurements use the whole sheet after `cut` in [painted.mjs](tool
 
 Try 1, 1536 × 1024. Five whole clouds. The long bank can lie low on the horizon. The two smaller shapes have a curl and a windswept end. The narrowest gap is 51 pixels. The nearest danger is Toll at 8.94. No pixel is within 8.
 
+**Art Director PASS.** The warm tops and blue undersides match the master. Use `alone` when cutting the bottom right wisp. It removes two flecks of 2 and 9 pixels and keeps the whole cloud.
+
 ### 11. [Far hills](meadow-far-hills.png)
 
 Try 1, 1536 × 1024. Four pale ridges. Overlap the square ends below the next rise and hide the bases behind the middle hills. The first and fourth have similar left shoulders, so keep the shallow third hill or the right-hand summit between them. The narrowest gap is 89 pixels. The nearest danger is Toll at 15.66. No pixel is within 8.
+
+**Art Director PASS.** The four ridges match the master. Align bases at one scale without flipping and overlap by 360 source pixels. Every pairing hides both ends except 1 followed by 4, which leaves a 6 pixel step. Put 2 or 3 between them.
+
+### 12. [Middle hills](meadow-middle-hills.png)
+
+Try 1, 1536 × 1024. Four meadow slopes with broad patches of summer light. Set the mill on the first plateau. Hide the square left end of 2 and the square right end of 3 behind another hill or beyond the view. The mean lightness of solid pixels is 81.9 here and 87.2 on the far hills. The narrowest gap is 94 pixels. The nearest danger is Snare at 13.62. No pixel is within 8.
