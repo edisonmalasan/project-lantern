@@ -46,6 +46,8 @@ namespace Lantern.Rules
                 else if (jelly.TryHang(world, objects, mob, MobsThere[mob], MobStops, clock))
                 {
                     MobsThere.Set(mob, jelly.HangingOf(mob).Value);
+                    // At once: whoever ends the noose later would take it off the wall.
+                    ReleaseCamel(mob);
                     MobHangs?.Invoke(mob);
                 }
             }

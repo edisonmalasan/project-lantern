@@ -79,7 +79,8 @@ namespace Lantern.Rules
         {
             Jelly jelly = all[mob];
             // Its warning shows where the attack will be.
-            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides || now < jelly.PushedAt + PushEvery
+            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides
+                || Camel.IsAttack(it.Act) || now < jelly.PushedAt + PushEvery
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
                 return null;
             jelly.PushedAt = now;

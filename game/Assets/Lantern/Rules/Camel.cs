@@ -9,6 +9,9 @@ namespace Lantern.Rules
         public const double TightFor = 1.2, KickAfter = 0.6, BlindFor = 3;
         public const byte Buttons = 1, Rope = 2;
 
+        /// <summary>From the loop on, and the whole of the kick: nothing pushes it then.</summary>
+        public static bool IsAttack(MobAct act) => act == MobAct.Noose || act == MobAct.Tight || act == MobAct.Kicks;
+
         public static Body Head(MobState it) => new Body(it.X + (it.FacesRight ? 1 : -1) * (it.Line.Width / 2 - 0.4f),
             it.Y - it.Line.Height / 2 + 1.5f, 0.8f, 0.8f);
 

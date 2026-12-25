@@ -100,11 +100,7 @@ namespace Lantern.Rules
                 if (turn.Turns != null && (!turn.Turns.Has(id) || it.X != it.FromX || it.Y != it.FromY
                     || it.Act != MobAct.Warns && it.Act != MobAct.Noose && it.Act != MobAct.Tight && it.Act != MobAct.Kicks))
                 {
-                    // On a wall it stays there: the jelly says when it rests.
-                    if (it.Act == MobAct.OnWall)
-                        ReleaseCamel(id);
-                    else
-                        StopCamel(id);
+                    StopCamel(id);
                     continue;
                 }
                 double age = clock - it.Since + CamelEpsilon;
@@ -331,9 +327,10 @@ namespace Lantern.Rules
                 writer.Write(start);
             }));
 
+        // Only who is caught ends it. A loop on its way or a kick is for whoever else is there.
         private void LeaveCamels(int player)
         {
-            foreach (var pair in camels.Where(p => p.Value.Turns != null && p.Value.Player == player).ToArray())
+            foreach (var pair in camels.Where(p => p.Value.Caught != null && p.Value.Player == player).ToArray())
                 StopCamel(pair.Key);
         }
 

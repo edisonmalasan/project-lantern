@@ -243,6 +243,7 @@ namespace Lantern.Rules
             // In its attack a pull does nothing to it, and does not count.
             return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || MobsThere[end.Id].Act == MobAct.Slides
                 || MobsThere[end.Id].Act == MobAct.Spins
+                || MobsThere[end.Id].Act == MobAct.Noose || MobsThere[end.Id].Act == MobAct.Tight
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }
 

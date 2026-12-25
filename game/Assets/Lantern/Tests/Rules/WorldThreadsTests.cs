@@ -595,6 +595,8 @@ namespace Lantern.Tests.Rules
 
         [TestCase(MobAct.Strikes)]
         [TestCase(MobAct.Slides)]
+        [TestCase(MobAct.Noose)]
+        [TestCase(MobAct.Tight)]
         public void AMobIsPulledOnceInTwoSecondsWhoeverPullsAndNotInItsAttack(MobAct attack)
         {
             Pc reed = Joined(1), wick = Joined(2, 163.5f);

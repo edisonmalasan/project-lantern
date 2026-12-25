@@ -457,7 +457,55 @@ old = "speed: front ? 5 : 6"
 new = "speed: front ? 5 : 5"
 
 [[break]]
-name = "a pinned Camel rests at once"
+name = "a pinned Camel keeps its noose"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = '                    ReleaseCamel(mob);'
+new = ''
+
+[[break]]
+name = "the kick ends with whoever it was meant for"
 file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
-old = "if (it.Act == MobAct.OnWall)"
-new = "if (false)"
+old = 'p.Value.Caught != null && p'
+new = 'p.Value.Turns != null && p'
+
+[[break]]
+name = "the caught one falls and stays caught"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = 'p.Value.Caught != null && p'
+new = 'false && p'
+
+[[break]]
+name = "jelly pushes a Camel in its attack"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '|| Camel.IsAttack(it.Act)'
+new = ''
+
+[[break]]
+name = "jelly pushes a Camel in its noose"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = 'act == MobAct.Noose || act == MobAct.Tight || act == MobAct.Kicks'
+new = 'act == MobAct.Tight || act == MobAct.Kicks'
+
+[[break]]
+name = "jelly pushes a Camel in its tight"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = 'act == MobAct.Noose || act == MobAct.Tight || act == MobAct.Kicks'
+new = 'act == MobAct.Noose || act == MobAct.Kicks'
+
+[[break]]
+name = "jelly pushes a Camel in its kicks"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = 'act == MobAct.Noose || act == MobAct.Tight || act == MobAct.Kicks'
+new = 'act == MobAct.Noose || act == MobAct.Tight'
+
+[[break]]
+name = "a pull on the body during the noose"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '|| MobsThere[end.Id].Act == MobAct.Noose'
+new = ''
+
+[[break]]
+name = "a pull on the body during the tight"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '|| MobsThere[end.Id].Act == MobAct.Tight'
+new = ''

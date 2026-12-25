@@ -602,9 +602,97 @@ namespace Lantern.Tests.Rules
             host.StepCamels(turns);
             Assert.IsTrue(turns.Has(front));
             Shoot(shot, front);
-            Assert.AreEqual(MobAct.OnWall, Mobs[front].Act);
+            Assert.AreEqual((MobAct.OnWall, false), (Mobs[front].Act, turns.Has(front)));
             host.StepCamels(turns);
             Assert.AreEqual((MobAct.OnWall, false), (Mobs[front].Act, turns.Has(front)));
+        }
+
+        [TestCase("dash")]
+        [TestCase("tap")]
+        [TestCase("fall")]
+        [TestCase("leave")]
+        public void AWallThatTakesTheTightCamelFrontFreesTheCaughtAndKeepsIt(string after)
+        {
+            Pc reed = Joined(1, 159, Armed());
+            var (front, back) = SplitAtForty(reed);
+            host.MobTakenAway(back);
+            Pc shot = Shooter(150, 2);
+            Move(reed, 157);
+            Wall(161);
+            Mobs.Set(front, Mobs[front].At(160.5f, Ground + 0.95f, false).Doing(MobAct.Goes, now));
+            var turns = new AttackTurns();
+            host.StepCamels(turns);
+            for (int i = 0; i < 80 && Mobs[front].Act != MobAct.Tight; i++)
+                CamelSteps(turns, 1);
+            Assert.AreEqual((MobAct.Tight, true), (Mobs[front].Act, turns.Has(front)));
+            double since = Mobs[front].Since;
+            Move(shot, 158);
+            Shoot(shot, front);
+            Assert.AreEqual((MobAct.OnWall, false), (Mobs[front].Act, turns.Has(front)));
+            if (after == "dash")
+                host.Hear(1, new byte[] { 56, 0x60, 0xEA }.Concat(BitConverter.GetBytes(front)).Concat(BitConverter.GetBytes(since)).ToArray());
+            else if (after == "tap")
+                shot.Guest.Pull(ThreadEnd.OnCamelHead(front), shot.Body);
+            else if (after == "fall")
+                host.Hurt(1, 200, HurtFrom.NoArmourHelps);
+            else
+                Leave(reed);
+            Assert.AreEqual(MobAct.OnWall, Mobs[front].Act);
+            CamelSteps(turns, 20);
+            Assert.AreEqual(MobAct.OnWall, Mobs[front].Act);
+            Assert.IsNull(shot.Guest.CaughtBy(front));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TheCamelsKickStillLandsOnTheOtherWhenItsFirstAimIsGone(bool falls)
+        {
+            Pc reed = Joined(1, 165), wick = Joined(2, 153);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            host.See(1, reed.Guest.StepNoose(reed.Body, now, 1, dash: false));
+            host.See(2, new Body(157, Ground + 0.4f, 0.8f, 0.8f));
+            CamelSteps(turns, 1);
+            Assert.AreEqual(MobAct.Kicks, Mobs[id].Act);
+            if (falls)
+                host.Hurt(1, 200, HurtFrom.NoArmourHelps);
+            else
+                Leave(reed);
+            Assert.AreEqual((MobAct.Kicks, true), (Mobs[id].Act, turns.Has(id)));
+            CamelSteps(turns, 32);
+            Assert.AreEqual((MobAct.Rests, false, 74), (Mobs[id].Act, turns.Has(id), Life(2).Health));
+        }
+
+        [Test]
+        public void TheCamelsLoopStillCatchesTheOtherWhenItsFirstAimIsGone()
+        {
+            Pc reed = Joined(1, 165), wick = Joined(2, 169);
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            Assert.AreEqual(MobAct.Warns, Mobs[id].Act);
+            host.See(2, new Body(163.5f, Ground + 1, 0.8f, 0.8f));
+            Leave(reed);
+            CamelSteps(turns, 50);
+            Assert.AreEqual((MobAct.Tight, true), (Mobs[id].Act, turns.Has(id)));
+            Assert.AreEqual(2, wick.Guest.CaughtBy(id));
+        }
+
+        [TestCase(MobAct.Noose, false)]
+        [TestCase(MobAct.Tight, false)]
+        [TestCase(MobAct.Kicks, false)]
+        [TestCase(MobAct.Goes, true)]
+        public void JellyPushesNoCamelInItsAttack(MobAct act, bool pushed)
+        {
+            Pc reed = Shooter();
+            int mob = Dummy(163);
+            Fight(0.5);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now, 165, Ground + 1));
+            Shoot(reed, mob);
+            Ticks(20);
+            Assert.AreEqual(pushed ? 1 : 0, pushes.Count);
         }
     }
 }
