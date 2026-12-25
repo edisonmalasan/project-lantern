@@ -4,7 +4,7 @@ namespace Lantern.Rules
 {
     // The ground of the Long Meadow: docs/sandbox/ticket-meadow.md, in the columns that MeadowLayout gives each piece and
     // stretch. The shapes of the forms are in lands-fit.md, section 4. What stands on it is in
-    // WorldMaker.MeadowPlaces.cs. Its steps have numbers of their own: 41 to 43, beside the layout's 40.
+    // WorldMaker.MeadowPlaces.cs. Its steps have numbers of their own: 41 to 44, beside the layout's 40.
     public sealed partial class WorldMaker
     {
         // Of a fallen trunk, a bank and a stream. A bank's face is so many columns before the end of its stretch.

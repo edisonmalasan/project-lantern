@@ -261,7 +261,7 @@ namespace Lantern.Tests.Rules
                 .Select(find => find.Spot).OrderBy(spot => spot.X).ToArray();
             Assert.GreaterOrEqual(hooks.Length, 3, of);
             // As many as there is room for.
-            Assert.Less(grove.Width - (hooks.Last().X - hooks.First().X), 7 + 9, of);
+            Assert.Less(grove.Width - (hooks.Last().X - hooks.First().X), 10, of);
             foreach (Spot hook in hooks)
             {
                 Assert.AreEqual(made.Plan.Surface[hook.X] + 7, hook.Y, $"{of}: {hook}");

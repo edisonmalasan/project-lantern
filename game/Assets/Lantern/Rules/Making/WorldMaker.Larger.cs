@@ -21,6 +21,7 @@ namespace Lantern.Rules
             SetCrumb();
             plan.Finds.Add(new Find(FindKind.Start, plan.Start));
             plan.Finds.Add(new Find(FindKind.Lamp, new Spot(lampColumn, StandingRow)));
+            PlantMeadow(ChanceOf(44));
             world.SkyFrom = plan.SkyFrom;
             // The lowest row of dry ground, basins too. A sea bed, when there is one, is not to count.
             world.LowestGround = plan.SkyFrom;

@@ -137,6 +137,12 @@ namespace Lantern.Rules
         };
         /// <summary>DarkTreeHeight is that of the trees round the dead one.</summary>
         public Amount TreeHeight = new Amount(4, 7), DarkTreeHeight = new Amount(6, 8);
+        /// <summary>
+        /// The trees of the Meadow, how many columns from one to the next, and how many Spots of timber they hold
+        /// together at least: what four players need (C65). An oak to swing from is so far from the next one.
+        /// </summary>
+        public Amount MeadowTreeHeight = new Amount(5, 8), MeadowTreesApart = new Amount(3, 4), OaksApart = new Amount(7, 9);
+        public int TreeCells = 177;
         public int TreesApart = 4, TreeFromStart = 3;
         public int BedsInAHouse = 2, PotsInAHouse = 2, PotsInAChamber = 2, ChestsApart = 30, FlameFromStart = 80;
         public int GlowbudsAtLamp = 4, GlowbudFromLamp = 12;

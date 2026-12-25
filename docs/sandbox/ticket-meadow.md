@@ -198,6 +198,8 @@ Timber trees as today, and **oaks with a hook in the crown** in the groves.
 - at least 1 grove; no tree on the pond green (but its two limes), the stall plot or the start;
 - the near timber is there: 24 tree cells within 40 of the start.
 
+**Decided while building it** (Producer): an oak is its hook to the rules, like the two limes, so nobody fells it. All other trees are timber: 3 or 4 columns apart, 5 to 8 high, on the start's flat too, but not where a way down comes. A World with fewer than 177 tree cells is thrown away.
+
 **Whether a swing really carries from crown to crown no test without Unity can show.** 7 to 9 is a guess from the thread's reach of 6; try it by hand first and change the number.
 
 ## How long making may take
