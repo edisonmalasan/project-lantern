@@ -124,6 +124,12 @@ namespace Lantern.Rules
     {
         public readonly Bag Bag;
 
+        /// <summary>
+        /// What they look like, as they chose it. In a World somebody else may have the same colour: ask WorldGuest.FaceOf for
+        /// how they look there. A change counts from the next World on.
+        /// </summary>
+        public Face Face { get; set; }
+
         /// <summary>Their spare flames and their bad luck.</summary>
         public readonly CharacterFinds Finds = new CharacterFinds();
 
@@ -214,7 +220,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The other copy of this character counts: everything that must fit together is as it is there. The bag, what is
-        /// owed, the coins, what bosses gave and the bad luck.
+        /// owed, the coins, what bosses gave and the bad luck. What they look like is only the player's to say.
         /// </summary>
         internal void TakeOver(SavedCharacter other)
         {

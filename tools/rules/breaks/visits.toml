@@ -206,9 +206,9 @@ new = '''true
 '''
 
 [[break]]
-name = "SaveFile: the version is 8"
+name = "SaveFile: the version is 9"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 8;'
+old = 'Version = 9;'
 new = 'Version = 1;'
 
 [[break]]

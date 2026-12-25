@@ -84,6 +84,10 @@ namespace Lantern.Rules
                     int gone = Messages.ReadAll(reader, r => r.ReadInt32());
                     lives.Remove(gone);
                     worn.Remove(gone);
+                    faces.Remove(gone);
+                    return true;
+                case MessageKind.Face:
+                    HearOfFace(reader);
                     return true;
                 case MessageKind.Worn:
                     HearOfWorn(reader);

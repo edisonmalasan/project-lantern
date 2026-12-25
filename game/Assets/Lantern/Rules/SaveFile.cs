@@ -27,12 +27,13 @@ namespace Lantern.Rules
     /// Version 7 has, in a World, the time of its clock, what lasts of its bosses, and the ground where a boss fought that has
     /// not gone back yet. Older ones begin with their first Bright, and nobody was beaten there.
     /// Version 8 has, in a World, what a boss has swallowed or left there, which stands again after the fight.
+    /// Version 9 has, in a character, their face. Older ones have the first of each: Wick's.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 8;
+        private const byte Version = 9;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -133,6 +134,7 @@ namespace Lantern.Rules
             WritePart(writer, character.Gifts.Pack());
             WritePart(writer, character.Owed.Pack());
             writer.Write(character.Coins);
+            Write(writer, character.Face);
             return bytes.ToArray();
         }
 
@@ -275,6 +277,8 @@ namespace Lantern.Rules
                     character.Owed.Unpack(ReadPart(reader));
                     character.Coins = reader.ReadInt32();
                 }
+                if (version >= 9)
+                    character.Face = ReadFace(reader);
                 if (kinds < WithHammers)
                     GiveHammer(character);
                 return character;
@@ -355,6 +359,16 @@ namespace Lantern.Rules
                 throw new EndOfStreamException($"No World of {width} x {height} is in this file.");
             return (width, height);
         }
+
+        internal static void Write(BinaryWriter writer, Face face)
+        {
+            writer.Write((byte)face.Mask);
+            writer.Write((byte)face.Flame);
+            writer.Write((byte)face.Colour);
+        }
+
+        internal static Face ReadFace(BinaryReader reader) =>
+            new Face((MaskShape)reader.ReadByte(), (FlameShape)reader.ReadByte(), (FlameColour)reader.ReadByte());
 
         internal static void WritePart(BinaryWriter writer, byte[] part) => PackedRecord.WritePart(writer, part);
 

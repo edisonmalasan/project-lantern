@@ -85,6 +85,8 @@ namespace Lantern.Rules
             // What everybody was told that they wear, and the Version of their bag at that time.
             public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
             public int? WornVersion;
+            /// <summary>What they look like during this visit. Null until they were let in.</summary>
+            public Face? Face;
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
             // How often the Host hurt them by itself.
             public int HurtsByHost;

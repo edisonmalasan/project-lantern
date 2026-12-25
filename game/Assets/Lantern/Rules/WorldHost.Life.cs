@@ -193,6 +193,7 @@ namespace Lantern.Rules
             if (!lives.TryGetValue(guest.Who.Id, out Vitals life))
                 lives.Add(guest.Who.Id, life = new Vitals(guest.Who.Finds.Health));
             guest.Life = life;
+            ShowsFace(guest);
             foreach (KeyValuePair<int, Guest> one in guests)
                 if (one.Value != guest && one.Value.Life != null)
                     guest.Send(AboutLife(one.Key, one.Value));
