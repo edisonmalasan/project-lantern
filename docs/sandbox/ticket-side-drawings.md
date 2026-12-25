@@ -85,7 +85,7 @@ Surface, column 0 first: `0 0 0 0 9 12 15 18 21 24 27 30 32 32 32 32 32 32 32 32
 
 The fall (columns 0 to 23, up to row 16) with the way behind the water, 4 high. **Under its floor a niche** with a pot, seen through three Blocks of clear ice; [the beetle](first-lands-mobs.md#summer-beetle) melts them, you drop 2 and climb out. The field (columns 24 to 63) is level: 2 of snow on 2 of ice. The small wood (12 wide, up to row 8) is a picture until the Ringing Wood is built.
 
-**The seed's choice:** as drawn, or **the two parts change places** (field in columns 0 to 39, fall in 40 to 63, its drawing not turned); then the whole piece mirrored or not.
+**The seed's choice:** the whole piece mirrored or not, so the field lies on either side (Producer: the two parts do not change places besides).
 
 ```side name=fall width=64 low=-6 field=24..63
 ................................................................
@@ -106,10 +106,10 @@ The fall (columns 0 to 23, up to row 16) with the way behind the water, 4 high. 
 ......................................!!!!!!!!!!!!..............
 ......................................!!!!!!!!!!!!..............
 ......................................!!!!!!!!!!!!..............
-nnnnnnnnnzjjjznnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnz...znnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
-nnnnnnnnnz.p.znnnnnnnnnnIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-zzzzzzzzzzzzzzzzzzzzzzzzIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+nnnnnnnnnjjjjjnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnj...jnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnj.p.jnnnnnnnnnnIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+zzzzzzzzzjjjjjzzzzzzzzzzIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
@@ -117,7 +117,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 
 Surface, column 0 first: `0 0 0 8 12 14 16 16 15 16 16 16 15 16 14 15 16 13 11 9 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0`.
 
-**Reserved from digging:** columns 9 to 13, rows -3 to 0 (the niche, its clear ice and one Block round it), so only the beetle opens it.
+**Reserved from digging:** nothing. The niche is clear ice all round, which nobody digs, so only the beetle opens it (Producer, while building it).
 
 ### Frozen lake, 36
 

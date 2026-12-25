@@ -15,6 +15,9 @@ namespace Lantern.Rules
         private readonly WorldRecipe recipe;
         private readonly Walk walking, digging;
         private readonly List<string> failures = new List<string>();
+        // Of the drawn pieces of the side lands: the row of the ground in each of their columns, and where their frame is.
+        private readonly Dictionary<int, int> drawnSurface = new Dictionary<int, int>();
+        private readonly HashSet<Spot> drawnFrame = new HashSet<Spot>();
 
         /// <summary>One line for each check that failed, beginning with its number. Empty for a good World.</summary>
         public static IReadOnlyList<string> Failures(World world, WorldPlan plan, WorldRecipe recipe)
@@ -36,6 +39,13 @@ namespace Lantern.Rules
             {
                 stallPlot = WorldMaker.StallPlotIn(PartOf(MeadowKind.StallPlot), recipe.FlatRow);
                 crookedHouse = WorldMaker.CrookedHouseIn(PartOf(MeadowKind.CrookedHouse), recipe.FlatRow);
+                foreach ((_, _, SideDrawing drawing, int x, int i) in WorldMaker.DrawnColumns(SideLayout.Draw(plan.Seed, plan.Attempt)))
+                {
+                    drawnSurface.Add(x, recipe.FlatRow + drawing.SurfaceAt(i));
+                    for (int rise = drawing.Low; rise <= drawing.High; rise++)
+                        if (drawing.At(i, rise) == 'E')
+                            drawnFrame.Add(new Spot(x, recipe.FlatRow + rise));
+                }
             }
         }
 
@@ -98,7 +108,7 @@ namespace Lantern.Rules
                 bool isFrame = world[spot].Kind == BlockKind.Frame;
                 if (isEdge && !isFrame)
                     return $"the edge is open at {spot}";
-                if (!isEdge && isFrame && !plan.Belfry.Contains(spot) && !crookedHouse.Contains(spot))
+                if (!isEdge && isFrame && !plan.Belfry.Contains(spot) && !crookedHouse.Contains(spot) && !drawnFrame.Contains(spot))
                     return $"a frame at {spot}, where none belongs";
             }
             return null;
@@ -151,13 +161,26 @@ namespace Lantern.Rules
                         return $"{find} is where something else is";
                 }
             foreach (Find find in plan.Finds)
-                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsHidden(find.Kind) && !IsAtHand(find))
+                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsHidden(find.Kind) && !IsAtHand(find) && !IsUnderClearIce(find))
                     return $"no way to {find} and back";
             return null;
         }
 
         // C63 and C64 ask for the way to these.
         private static bool IsHidden(FindKind kind) => kind == FindKind.Crumb || kind == FindKind.Peg;
+
+        // Only the Summer Beetle's warmth opens it. Then one drops in and climbs out again.
+        private bool IsUnderClearIce(Find find)
+        {
+            const int DeepestNiche = 3;
+            for (int up = 1; up <= DeepestNiche; up++)
+            {
+                var over = new Spot(find.Spot.X, find.Spot.Y + up);
+                if (world[over].Kind != BlockKind.None)
+                    return world[over].Kind == BlockKind.ClearIce && walking.ReachesAndReturns(new Spot(over.X, over.Y + 1));
+            }
+            return false;
+        }
 
         /// <summary>The walker stands at most one column away, in the same row or the one below, and comes home again.</summary>
         private bool IsAtHand(Find find)
@@ -194,7 +217,10 @@ namespace Lantern.Rules
         private string SurfaceLine()
         {
             for (int x = 0; x < world.Width; x++)
-                if (!recipe.SurfaceRows.Contains(plan.Surface[x]) || x > 0 && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep)
+                if (drawnSurface.TryGetValue(x, out int drawn) ? plan.Surface[x] != drawn
+                    : !recipe.SurfaceRows.Contains(plan.Surface[x])
+                        // Every piece begins as high as the ground beside it, but for the cliffs at Neverback's run.
+                        || x > 0 && !drawnSurface.ContainsKey(x - 1) && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep)
                     return $"the ground at column {x} is too high, too low or too steep";
             return null;
         }

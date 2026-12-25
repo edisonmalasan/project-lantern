@@ -14,6 +14,8 @@ namespace Lantern.Rules
             for (int x = 0; x < recipe.Width; x++)
                 plan.Surface[x] = recipe.FlatRow;
             LayMeadowSurface(ChanceOf(42));
+            sides = SideLayout.Draw(seed, attempt);
+            LaySideSurface();
             FillGround(ChanceOf(2));
             StampBelfry();
             StampMeadow();
@@ -25,7 +27,6 @@ namespace Lantern.Rules
             plan.Finds.Add(new Find(FindKind.Start, plan.Start));
             plan.Finds.Add(new Find(FindKind.Lamp, new Spot(lampColumn, StandingRow)));
             PlantMeadow(ChanceOf(44));
-            sides = SideLayout.Draw(seed, attempt);
             ChooseSlots(ChanceOf(46));
             CutChambers(ChanceOf(4));
             DigPegsCellar(ChanceOf(13));
@@ -35,6 +36,7 @@ namespace Lantern.Rules
             StrewLooseGround(ChanceOf(8));
             LayOres(ChanceOf(9));
             LaySideLands(ChanceOf(48), ChanceOf(49));
+            StampSidePieces();
             StrewFinds(ChanceOf(10));
             CutSlopes();
             world.SkyFrom = plan.SkyFrom;

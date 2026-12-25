@@ -28,7 +28,7 @@ namespace Lantern.Tests.Rules
             public BlockKind Ground => IsWhitewood ? BlockKind.FrozenSoil : BlockKind.Sandstone;
             public BlockKind Top => IsWhitewood ? BlockKind.Snow : BlockKind.Sand;
             public WallKind Wall => IsWhitewood ? WallKind.FrozenSoil : WallKind.Sandstone;
-            public bool Counts(BlockKind kind) => kind == Ground || kind == Top || IsWhitewood && kind == BlockKind.Ice;
+            public bool Counts(BlockKind kind) => kind == Ground || kind == Top || kind == (IsWhitewood ? BlockKind.Ice : BlockKind.PackedSand);
         }
 
         private static List<Side> sides;
@@ -71,10 +71,12 @@ namespace Lantern.Tests.Rules
         [Test]
         public void SnowAndSandLieOnTheirGroundAsDeepAsTheSheetSays()
         {
+            var all = new HashSet<int>();
             foreach (Side side in Sides)
             {
                 var depths = new HashSet<int>();
-                for (int x = 2; x <= 199; x++)
+                // From 14 to 199 a piece stands, whose drawing says how deep: SidePiecesTests.
+                for (int x = 2; x <= 13; x++)
                 {
                     if (side.Made.Plan.Ways.Any(way => way.Space.Around(1).HasColumn(side.ColumnOf(x)) && way.Space.Top >= 175)
                         // Ore may lie in it too.
@@ -89,8 +91,9 @@ namespace Lantern.Tests.Rules
                 }
                 Assert.That(depths.Min(), Is.GreaterThanOrEqualTo(side.IsWhitewood ? 3 : 2), side.Of);
                 Assert.That(depths.Max(), Is.LessThanOrEqualTo(side.IsWhitewood ? 6 : 8), side.Of);
-                Assert.Greater(depths.Count, 2, side.Of);
+                all.UnionWith(depths);
             }
+            Assert.Greater(all.Count, 5);
         }
 
         [Test]

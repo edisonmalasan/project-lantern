@@ -57,10 +57,11 @@ namespace Lantern.Tests.Rules
             foreach (Area area in new[] { plan.Belfry, StartZone, Pocket })
                 CollectionAssert.Contains(plan.Reserved.Select(one => one.ToString()), area.ToString(), of);
 
-            // Only Scrap heaps lie at the sides yet, which are free for their lands. What stands in the Long Meadow is
-            // MeadowPlacesTests', and the chambers below row 177 are CityChambersTests'.
+            // What stands in the Long Meadow is MeadowPlacesTests', what stands at the sides is SidePiecesTests', and the
+            // chambers below row 177 are CityChambersTests'.
+            var atTheSides = new[] { FindKind.ScrapHeap, FindKind.Hook, FindKind.Pot, FindKind.Chest };
             foreach (Find find in plan.Finds)
-                if (find.Spot.Y >= 177 && find.Kind != FindKind.ScrapHeap)
+                if (find.Spot.Y >= 177 && !atTheSides.Contains(find.Kind))
                     Assert.That(find.Spot.X, Is.InRange(208, 591), $"{of}: {find}");
 
             CheckGround(world, plan, of);
@@ -74,7 +75,8 @@ namespace Lantern.Tests.Rules
 
         private static void CheckGround(World world, WorldPlan plan, string of)
         {
-            Assert.IsTrue(Enumerable.Range(0, 800).All(x => x >= 208 && x <= 591 || plan.Surface[x] == 190), of);
+            // The pieces of the side lands stand in columns 14 to 199, and as far from the other end.
+            Assert.IsTrue(Enumerable.Range(0, 800).All(x => x >= 14 && x < 200 || x >= 208 && x < 592 || x >= 600 && x < 786 || plan.Surface[x] == 190), of);
             Assert.IsTrue(plan.LayerBorder.All(row => row >= 157 && row <= 163), of);
             // Chambers with a notch here and there in their side walls, and the ways between them.
             var cut = new HashSet<Spot>(plan.Chambers.SelectMany(chamber => SpotsOf(chamber.Inside.Around(1, 0)))
@@ -88,7 +90,8 @@ namespace Lantern.Tests.Rules
                 bool isMeadow = spot.X >= 208 && spot.X <= 591 && spot.Y >= 177;
                 // The sides and their borders are SideGroundTests'.
                 bool isSide = (spot.X < 216 || spot.X >= 584) && spot.X >= 2 && spot.X < 798 && spot.Y >= 108 && spot.Y <= 190;
-                if (isSide || plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot) || cut.Contains(spot))
+                bool isPiece = spot.Y > 190 && (spot.X >= 14 && spot.X < 200 || spot.X >= 600 && spot.X < 786);
+                if (isSide || isPiece || plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot) || cut.Contains(spot))
                     continue;
                 Block block = world[spot];
                 // Loose ground and ores in the stone are CityGroundTests'.

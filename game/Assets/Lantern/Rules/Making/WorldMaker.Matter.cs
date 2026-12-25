@@ -194,7 +194,7 @@ namespace Lantern.Rules
 
         /// <summary>Natural stone that a step may turn into something else.</summary>
         private bool IsFreeStone(Spot spot) =>
-            world[spot].Kind == BlockKind.Stone && !IsReserved(spot) && !IsAboveAChamber(spot) && !IsInTheMeadow(spot);
+            world[spot].Kind == BlockKind.Stone && !IsReserved(spot) && !IsAboveAChamber(spot) && !IsInTheMeadow(spot) && !IsDrawn(spot);
 
         // Two rows of whole stone, to swing from.
         private bool IsAboveAChamber(Spot spot) =>

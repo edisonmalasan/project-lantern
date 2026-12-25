@@ -39,7 +39,7 @@ new = ''
 [[break]]
 name = "chests in the upper chambers"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
-old = 'UpperChests = 7, '
+old = 'UpperChests = 5, '
 new = ''
 
 [[break]]

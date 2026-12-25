@@ -46,8 +46,8 @@ namespace Lantern.Rules
                 [FindKind.FlatStone] = new Amount(90, 110), [FindKind.Pot] = new Amount(520, 580), [FindKind.Chest] = new Amount(20, 20),
                 [FindKind.SpareFlame] = new Amount(2, 2), [FindKind.PipeMouth] = new Amount(48, 72)
             },
-            // One more is in a den, in place of one in an upper chamber.
-            UpperChests = 7, LowerChests = 8, PipeChambers = new Amount(16, 24),
+            // One more is in a den, one on the White Stair and one in the Leaning Tower, in place of three in upper chambers.
+            UpperChests = 5, LowerChests = 8, PipeChambers = new Amount(16, 24),
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 

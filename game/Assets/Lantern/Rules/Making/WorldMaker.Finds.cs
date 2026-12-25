@@ -283,7 +283,7 @@ namespace Lantern.Rules
         private bool IsOpenSurface(int x) =>
             !plan.Belfry.HasColumn(x) && !plan.Houses.Exists(house => house.HasColumn(x)) && !plan.Entrances.Exists(entrance => entrance.HasColumn(x))
             // The larger World keeps more places free.
-            && (recipe.Areas.Length == 0 || !IsReserved(OnTheGround(x)));
+            && (recipe.Areas.Length == 0 || !IsReserved(OnTheGround(x)) && !isKeptBare[x]);
 
         private void StrewSurface(Chance chance)
         {
@@ -299,7 +299,8 @@ namespace Lantern.Rules
 
             Spread(chance, FindKind.ScrapHeap, recipe.HeapsNear, open.FindAll(spot => FromStart(spot.X) <= recipe.NearColumns));
             open.AddRange(PlacesInHouses());
-            Spread(chance, FindKind.ScrapHeap, CountOf(chance, FindKind.ScrapHeap) - recipe.HeapsNear, open);
+            // Some lie in the drawn pieces of the side lands already, and those near the start.
+            Spread(chance, FindKind.ScrapHeap, CountOf(chance, FindKind.ScrapHeap) - plan.Finds.FindAll(find => find.Kind == FindKind.ScrapHeap).Count, open);
         }
 
         /// <summary>Inside a Block of stone or of the Meadow's soil, a little below the grass. Whoever digs beside it can reach it.</summary>

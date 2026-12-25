@@ -63,7 +63,8 @@ namespace Lantern.Tests.Rules
                 foreach (FindKind kind in Strewn)
                     foreach (Spot spot in made.All(kind))
                     {
-                        Assert.IsTrue(made.IsAtHand(spot), $"{made.Of}: no way to {kind} at {spot} and back");
+                        // One lies in a niche of clear ice: SidePiecesTests.
+                        Assert.IsTrue(made.IsAtHand(spot) || kind == FindKind.Pot && made.World[new Spot(spot.X, spot.Y - 1)].Kind == BlockKind.ClearIce, $"{made.Of}: no way to {kind} at {spot} and back");
                         Assert.AreEqual(BlockKind.None, made.World[spot].Kind, $"{made.Of}: {kind} at {spot}");
                         if (kind != FindKind.PipeMouth)
                             Assert.AreNotEqual(BlockKind.None, made.World[new Spot(spot.X, spot.Y - 1)].Kind, $"{made.Of}: {kind} at {spot} rests on nothing");
@@ -117,12 +118,13 @@ namespace Lantern.Tests.Rules
             bool isTooNear = AreNear(den, new Spot(under.Inside.X, under.Floor + 1)) && AreNear(den, new Spot(under.Inside.Right, under.Floor + 1));
             Assert.AreEqual(!isTooNear, with.Contains(under), $"{made.Of}: under the near way down");
 
-            // One is in a den, one in the Lamplighter's Room. The house has one, if no other is too near to it.
+            // One is in a den, one in the Lamplighter's Room, one on each tall piece of the side lands (SidePiecesTests). The
+            // house has one, if no other is too near to it.
             int upper = with.Count(chamber => chamber.IsUpper && !chamber.IsSmallRoom), lower = with.Count(chamber => !chamber.IsUpper && !chamber.IsSmallRoom);
             Area[] rooms = made.Rooms;
             Spot[] inHouses = chests.Where(chest => rooms.Any(room => room.Contains(chest))).ToArray();
-            Assert.AreEqual(18, upper + lower + inHouses.Length, made.Of);
-            Assert.GreaterOrEqual(upper, isTooNear ? 7 : 8, made.Of);
+            Assert.AreEqual(16, upper + lower + inHouses.Length, made.Of);
+            Assert.GreaterOrEqual(upper, isTooNear ? 5 : 6, made.Of);
             Assert.GreaterOrEqual(lower, 9, made.Of);
             Assert.LessOrEqual(inHouses.Length, 1, made.Of);
             int FromStart(Area room) => Math.Min(Math.Abs(room.X - 1 - 400), Math.Abs(room.Right + 1 - 400));

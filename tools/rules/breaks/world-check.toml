@@ -366,14 +366,14 @@ new = ''
 [[break]]
 name = "C10: any height"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = '!recipe.SurfaceRows.Contains(plan.Surface[x]) || '
-new = ''
+old = '!recipe.SurfaceRows.Contains(plan.Surface[x])'
+new = 'false'
 
 [[break]]
 name = "C10: any step"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = ' || x > 0 && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep'
-new = ''
+old = 'Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep'
+new = 'false'
 
 [[break]]
 name = "C11: not flat"

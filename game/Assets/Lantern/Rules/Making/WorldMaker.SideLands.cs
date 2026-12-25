@@ -60,7 +60,8 @@ namespace Lantern.Rules
                     // Stone in the Meadow's soil is a stepping stone or a patch of its own.
                     if (kind != (IsInTheMeadow(spot) ? Meadow.Ground : BlockKind.Stone))
                         continue;
-                    bool isTop = y > plan.Surface[x] - deep[x];
+                    // Where a piece stands its drawing says how deep.
+                    bool isTop = drawnFrom[x] == 0 && y > plan.Surface[x] - deep[x];
                     // Sand is never the wall or the ceiling of a way.
                     if (isTop && BlockType.Of(top).Falls && (waysides.Contains(spot) || !world[new Spot(x, y - 1)].IsSolid))
                         isTop = false;
