@@ -264,8 +264,8 @@ namespace Lantern.Rules
 
         private static Body BodyOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
 
-        // Gives the damage that it did.
-        private int Hurt(HitTarget target, int player, int damage)
+        // Gives the damage that it did. byHelper: not a hit of the player's own, which the drops care about.
+        private int Hurt(HitTarget target, int player, int damage, bool byHelper = false)
         {
             switch (target.On)
             {
@@ -276,7 +276,7 @@ namespace Lantern.Rules
                     TakingPart.Hit(mob, player);
                     MobStruck?.Invoke(mob, player, damage);
                     if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
-                        MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));
+                        MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
                     return damage;
                 case HitOn.Snare:
                     if (++bosses[target.Number].SnareHits >= HitsToFree)
@@ -334,6 +334,9 @@ namespace Lantern.Rules
                 if (WhoIs(box.Owner) is SavedCharacter owner)
                     Weapons.CheckBox(box.Owner, owner.Bag);
             Weapons.Flames.Prune(world, clock);
+            foreach (Helper helper in Weapons.Helpers.All.ToArray())
+                if (WhoIs(helper.Owner) is SavedCharacter owner)
+                    Weapons.CheckHelper(helper.Owner, owner.Bag);
         }
 
         // The whole list of a kind, if anything of it changed. They are short.
@@ -366,6 +369,7 @@ namespace Lantern.Rules
         // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
         private void TellAllThatStands(Guest guest)
         {
+            TellHelpers(guest);
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
@@ -394,10 +398,7 @@ namespace Lantern.Rules
         {
             if (Weapons.Boxes.All.Count == 0)
                 return;
-            // A box waits for no boss that sleeps.
-            List<(HitTarget Target, Body Body)> near = MobsThere.Ids.Select(mob => (HitTarget.Mob(mob), BodyOf(MobsThere[mob])))
-                .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
-                    .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value))).ToList();
+            List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
             foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())
             {
                 // Whoever steps on a lid says so from their own PC.
@@ -420,7 +421,7 @@ namespace Lantern.Rules
                     HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
-                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage);
+                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, byHelper: true);
                 }
             }
         }

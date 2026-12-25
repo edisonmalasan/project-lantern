@@ -1,0 +1,217 @@
+# The Walking Kettle between the PCs (#56): the Host steps it, everybody sees it, and what is asked of it.
+
+[[break]]
+name = "the Host steps the Helpers"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "StepHelpers(passed);"
+new = ";"
+
+[[break]]
+name = "the Kettle looks the way its player does"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "guest.FacesLeft = facesLeft;"
+new = ""
+
+[[break]]
+name = "a Helper's hit counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);"
+new = ";"
+
+[[break]]
+name = "a gate stops it"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = " && !(target.On == HitOn.Mob && IsGuarded(target.Number, helper.Body))"
+new = ""
+
+[[break]]
+name = "it looks again before each hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "BodyOf(target, helper.Owner) != null && "
+new = ""
+
+[[break]]
+name = "it goes with the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Weapons.CheckHelper(helper.Owner, owner.Bag);"
+new = ";"
+
+[[break]]
+name = "a kill of the Kettle is a Helper's"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = ".Damage, byHelper: true);"
+new = ".Damage);"
+
+[[break]]
+name = "a fist of the box is a Helper's"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Weapons.BoxHit(enemy, clock).Damage, byHelper: true);"
+new = "Weapons.BoxHit(enemy, clock).Damage);"
+
+[[break]]
+name = "the Host knows who has stood still"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "guest.Still.Passes(passed, stands.X, stands.Y);"
+new = ";"
+
+[[break]]
+name = "coins only is told to the drops"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "luck(player), coinsOnly);"
+new = "luck(player));"
+
+[[break]]
+name = "coins only leaves out what was swallowed"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "kind != MobKind.Gulp || coinsOnly)"
+new = "kind != MobKind.Gulp)"
+
+[[break]]
+name = "coins only is coins"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "coinsOnly ? new[] { lines[0] } : lines"
+new = "lines"
+
+[[break]]
+name = "a joiner sees it"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "TellHelpers(guest);\n            guest.Send(AboutLamps());"
+new = "guest.Send(AboutLamps());"
+
+[[break]]
+name = "everybody hears of it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "TellHelpers(guest);\n                TellCoins(guest);"
+new = "TellCoins(guest);"
+
+[[break]]
+name = "ten times a second is enough while it walks"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = " && clock < guest.HelpersNext"
+new = " && clock < 0"
+
+[[break]]
+name = "standing still is not told again"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "if (there.SequenceEqual(told))\n                return;"
+new = ""
+
+[[break]]
+name = "the order is told"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(helper.SentTo.HasValue);"
+new = "writer.Write(false);\n            if (helper.Owner == int.MinValue)"
+
+[[break]]
+name = "the list carries the clock"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "writer.Write(clock);"
+new = "writer.Write(0d);"
+
+[[break]]
+name = "orders count as blows"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "|| kind == MessageKind.Order || kind"
+new = "|| kind"
+
+[[break]]
+name = "kicks count as blows"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "MessageKind.Order || kind == MessageKind.Kick;"
+new = "MessageKind.Order;"
+
+[[break]]
+name = "too many kicks are refused"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "asked.IsTooFast ? HitRefusal.TooOften\n                : Weapons.Kick("
+new = "false ? HitRefusal.TooOften\n                : Weapons.Kick("
+
+[[break]]
+name = "a kick counts where it was a moment ago"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "helper?.IsOut == true ? RoomOf(helper) : (Body?)null"
+new = "null"
+
+[[break]]
+name = "steam forgets where it was"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = " || was.Steams != helper.Steams"
+new = ""
+
+[[break]]
+name = "just after the whistle is too late"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "now - whistleEnded <= NewsTakes"
+new = "false"
+
+[[break]]
+name = "a whistle that cooled down has ended"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "whistleEnded = whistlesUntil.Value;"
+new = ""
+
+[[break]]
+name = "each butt has its own time"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = ": buttsFrom ?? 0;"
+new = ": 0;"
+
+[[break]]
+name = "steam is counted"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "Steams++;"
+new = ""
+
+[[break]]
+name = "a change is told at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "bool onlyWalked = there.Length == told.Length && there.Zip(told, (now, before) => now.DiffersOnlyInPlace(before)).All(same => same);"
+new = "bool onlyWalked = there.Length == told.Length;"
+
+[[break]]
+name = "steam is told at once"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = " && Steams == other.Steams"
+new = ""
+
+[[break]]
+name = "an order reaches it"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock));"
+new = "asked.IsTooFast ? HitRefusal.TooOften : HitRefusal.None);"
+
+[[break]]
+name = "too many orders are refused"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order("
+new = "false ? HitRefusal.TooOften : Weapons.Order("
+
+[[break]]
+name = "a kick of a friend's is help"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "TakingPart.Helped(asked.Player, owner, clock);"
+new = ""
+
+[[break]]
+name = "a Ghost's Helper goes on as if nothing was"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "guest.FacesLeft, !guest.Stands)"
+new = "guest.FacesLeft, false)"
+
+[[break]]
+name = "a Ghost sends its Helper somewhere"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "kind == MessageKind.ToLamp || kind == MessageKind.Shove"
+new = "kind == MessageKind.ToLamp || kind == MessageKind.Order || kind == MessageKind.Shove"
+
+[[break]]
+name = "a Ghost kicks a Helper"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "kind == MessageKind.ToLamp || kind == MessageKind.Shove"
+new = "kind == MessageKind.ToLamp || kind == MessageKind.Kick || kind == MessageKind.Shove"
+
+[[break]]
+name = "a Ghost's Helper cannot be kicked away"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "if (fliesUntil != null)\n                Fly("
+new = "if (fliesUntil != null && !owner.Fallen)\n                Fly("

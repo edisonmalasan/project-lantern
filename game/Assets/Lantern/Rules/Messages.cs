@@ -50,6 +50,8 @@ namespace Lantern.Rules
         PassLight = 37,
         StopPassing = 38,
         Here = 39,
+        Order = 40,
+        Kick = 41,
 
         // From the Host.
         Welcome = 64,
@@ -97,7 +99,8 @@ namespace Lantern.Rules
         Hurt = 106,
         Moved = 107,
         Shoved = 108,
-        StartsAgain = 109
+        StartsAgain = 109,
+        Helpers = 112
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -129,7 +132,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 8;
+        public const ushort Version = 9;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -423,6 +426,36 @@ namespace Lantern.Rules
         {
             float x = ReadNumber(reader), y = ReadNumber(reader);
             return ShotPath.Way(x, y) != (0f, 0f) ? (x, y) : throw new InvalidDataException("That leads nowhere.");
+        }
+
+        public static void Write(BinaryWriter writer, HelperState helper)
+        {
+            writer.Write(helper.Owner);
+            writer.Write((ushort)helper.Weapon);
+            writer.Write(helper.X);
+            writer.Write(helper.Y);
+            writer.Write(helper.FacesLeft);
+            writer.Write((byte)helper.Mood);
+            writer.Write(helper.Since);
+            writer.Write(helper.Steams);
+            writer.Write(helper.SentTo.HasValue);
+            if (helper.SentTo is Spot spot)
+                Write(writer, spot);
+        }
+
+        public static HelperState ReadHelper(BinaryReader reader)
+        {
+            int owner = reader.ReadInt32();
+            var weapon = (ItemKind)reader.ReadUInt16();
+            if (HelperKind.Find(weapon) == null)
+                throw new InvalidDataException("That weapon calls no Helper.");
+            float x = ReadNumber(reader), y = ReadNumber(reader);
+            bool facesLeft = PackedRecord.ReadYesOrNo(reader);
+            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Flies);
+            double since = ReadTime(reader);
+            byte steams = reader.ReadByte();
+            Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
+            return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo);
         }
 
         /// <summary>All of a bat but its player.</summary>
