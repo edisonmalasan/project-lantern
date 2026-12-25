@@ -15,8 +15,14 @@ namespace Lantern.Rules
         /// <summary>When it goes out, on the clock of the PC that holds it.</summary>
         public readonly double Until;
 
-        public StuckFlame(Spot spot, CellSide side, int player, double until)
+        /// <summary>
+        /// Only on the Host: who threw it has left, and whoever has their number now has nothing to do with it.
+        /// </summary>
+        public readonly bool OwnerHasLeft;
+
+        public StuckFlame(Spot spot, CellSide side, int player, double until, bool ownerHasLeft = false)
         {
+            OwnerHasLeft = ownerHasLeft;
             Spot = spot;
             Side = side;
             Player = player;
@@ -32,6 +38,15 @@ namespace Lantern.Rules
             CellSide.Top => new Spot(Spot.X, Spot.Y + 1),
             _ => BeforeTheSlope(world)
         }, StuckFlames.LightBlocks);
+
+        /// <summary>Its middle, a little off its side, so that it sees past its own Block.</summary>
+        public (float X, float Y) Middle(World world)
+        {
+            CellSide side = Side;
+            CellShape.Side edge = Array.Find(CellShape.Of(world[Spot].Shape).Sides, one => one.Name == side);
+            double across = edge.ToX - edge.X, up = edge.ToY - edge.Y, off = 0.25 / Math.Sqrt(across * across + up * up);
+            return ((float)(Spot.X + (edge.X + edge.ToX) / 2 + up * off), (float)(Spot.Y + (edge.Y + edge.ToY) / 2 - across * off));
+        }
 
         // A slope is solid for light, so what shone from its own Spot would be nearly gone at once. Its face looks up
         // or down, and to one side; if both of those Spots are solid, it shines from its own after all.
@@ -64,6 +79,27 @@ namespace Lantern.Rules
         public IReadOnlyList<StuckFlame> All => flames;
 
         /// <summary>
+        /// The one that burns on this side of this Block now, if there is one. The Block may have changed since the last
+        /// Prune.
+        /// </summary>
+        public StuckFlame? Of(World world, Spot spot, CellSide side, double now)
+        {
+            int there = flames.FindIndex(one => one.Spot == spot && one.Side == side && now < one.Until);
+            return there >= 0 && Holds(world, spot, side) ? flames[there] : (StuckFlame?)null;
+        }
+
+        /// <summary>This player has left. Theirs burn on, and are nobody's.</summary>
+        public void Forget(int player)
+        {
+            for (int i = 0; i < flames.Count; i++)
+                if (flames[i].Player == player)
+                    flames[i] = new StuckFlame(flames[i].Spot, flames[i].Side, player, flames[i].Until, ownerHasLeft: true);
+        }
+
+        /// <summary>It has leapt.</summary>
+        public void Remove(Spot spot, CellSide side) => flames.RemoveAll(one => one.Spot == spot && one.Side == side);
+
+        /// <summary>
         /// A flame meets this side of this Block. False if nothing can stick there. A side that has one already keeps it,
         /// whoever threw it, and it burns as if new.
         /// </summary>
@@ -72,15 +108,16 @@ namespace Lantern.Rules
             if (!Holds(world, spot, side))
                 return false;
             int there = flames.FindIndex(one => one.Spot == spot && one.Side == side);
+            bool ownerHasLeft = there >= 0 && flames[there].OwnerHasLeft;
             if (there >= 0)
             {
                 player = flames[there].Player;
                 flames.RemoveAt(there);
             }
-            else if (flames.Count(one => one.Player == player) >= EachPlayer)
-                flames.RemoveAt(flames.FindIndex(one => one.Player == player));
+            else if (flames.Count(one => one.Player == player && !one.OwnerHasLeft) >= EachPlayer)
+                flames.RemoveAt(flames.FindIndex(one => one.Player == player && !one.OwnerHasLeft));
             // Time only goes on, so the newest is also the last to go out.
-            flames.Add(new StuckFlame(spot, side, player, now + Burns));
+            flames.Add(new StuckFlame(spot, side, player, now + Burns, ownerHasLeft));
             return true;
         }
 
