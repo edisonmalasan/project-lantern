@@ -101,7 +101,7 @@ namespace Lantern.Rules
         /// </summary>
         public static Hop Of(World world, MobState mob)
         {
-            Mob its = Mob.Of(mob.Kind);
+            Mob its = mob.Line;
             Spot PlaceOf(float x, float y) => MobWalking.PlaceOf(its, new Body(x, y, its.Width, its.Height));
             return new Hop(world, its, PlaceOf(mob.FromX, mob.FromY), PlaceOf(mob.AimX, mob.AimY));
         }

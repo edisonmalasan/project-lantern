@@ -248,14 +248,14 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
-            (int damage, bool ranApart) = Hurt(target, asked.Player, answer.Damage, from?.X);
-            if (!ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+            (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X);
+            if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
-            if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
+            if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
-            if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+            if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
             if (answer.Light > 0)
             {
@@ -307,7 +307,7 @@ namespace Lantern.Rules
 
         // Only the blow that made it run apart loses its push, even if two arrive in the same tick.
         // from: the column it came from, for a weak back. byHelper: the drops care whose hit it was.
-        private (int Damage, bool RanApart) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
+        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
         {
             switch (target.On)
             {
@@ -326,13 +326,14 @@ namespace Lantern.Rules
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
                     else if (apart != null && MobsThere.Has(mob))
                         TellItRunsApart(mob);
-                    return (damage, apart != null);
+                    // A hit on the old body cannot push, stick to or ignite its replacement.
+                    return (damage, apart != null, struck.Health == 0 && MobsThere.Has(mob));
                 case HitOn.Snare:
                     if (++bosses[target.Number].SnareHits >= HitsToFree)
                         EndSnare(target.Number, SnareEnd.Freed, player);
-                    return (0, false);
+                    return (0, false, false);
                 default:
-                    return (BossStruck(target, player, damage), false);
+                    return (BossStruck(target, player, damage), false, false);
             }
         }
 

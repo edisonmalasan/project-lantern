@@ -223,8 +223,8 @@ new = 'if (true)'
 [[break]]
 name = "the second blow of the same tick also loses its push"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'return (damage, apart != null);'
-new = 'return (damage, apart != null || it.Act == MobAct.BuildsUp && it.Since == clock);'
+old = 'return (damage, apart != null,'
+new = 'return (damage, apart != null || it.Act == MobAct.BuildsUp && it.Since == clock,'
 
 [[break]]
 name = "one that was taken away meanwhile is moved"

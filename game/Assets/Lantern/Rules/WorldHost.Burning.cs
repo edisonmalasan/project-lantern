@@ -136,7 +136,8 @@ namespace Lantern.Rules
             if (target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0)))
                 return;
             HitTarget burns = WhatBurns(target);
-            Hurt(target, leap.Player, Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock), leap.FromX);
+            if (Hurt(target, leap.Player, Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock), leap.FromX).NewBody)
+                return;
             SetAlight(burns, leap.Player, Burn.Candle);
         }
 

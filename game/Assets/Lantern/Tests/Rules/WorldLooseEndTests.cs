@@ -169,5 +169,48 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobAct.WoundPot, Mobs[mob].Act);
             Assert.AreEqual(10, Mobs[mob].Health);
         }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void EachGuestSeesTheWoundPotHopAndOnePushAtLanding(bool right)
+        {
+            Pc reed = Joined(1, 160.5f);
+            int mob = Mummy();
+            var start = new Spot(163, Ground);
+            Body body = Mob.WoundPot.BodyAt(start);
+            Mobs.Set(mob, new MobState(MobKind.LooseEnd, body.X, body.Y, right)
+                .Doing(MobAct.WoundPot, now).With(10));
+            int landed = 0;
+            reed.Guest.PotLanded += (id, it) =>
+            {
+                Assert.AreEqual(mob, id);
+                landed++;
+            };
+            Play(0.4);
+            var pot = new WoundPot(start);
+            int way = right ? 1 : -1;
+            Body target = new Body(body.X + way * 6, Ground + 0.5f, 1, 1);
+            void Advance()
+            {
+                Mobs.Set(mob, pot.Step(truth, Mobs[mob], target, now, Tick, false));
+                PlayATick();
+            }
+            Advance();
+            MobState jumping = Mobs[mob];
+            Assert.AreEqual(body.X + way * 2, jumping.AimX);
+            Hop hop = Hop.Of(truth, jumping);
+            for (int i = 0; i < 12; i++)
+                Advance();
+            Assert.AreEqual(hop.At(12 * Tick).Y, Mobs[mob].Y, 0.001);
+            Assert.AreEqual(0, landed);
+            for (int i = 0; i < 26; i++)
+                Advance();
+            Assert.AreEqual(1, landed);
+            Assert.AreEqual((MobAct.WoundPot, jumping.AimX, body.Y), (Mobs[mob].Act, Mobs[mob].X, Mobs[mob].Y));
+            MobState there = reed.Guest.Mobs[mob];
+            Assert.AreEqual(way, WoundPot.Push(there, new Body(there.X + way * 0.8f, there.Y, 1, 1)));
+            Assert.AreEqual(0, WoundPot.Push(there, target));
+            Assert.AreEqual(0, WoundPot.Push(there, new Body(there.X, there.Y + 3, 1, 1)));
+        }
     }
 }
