@@ -128,7 +128,10 @@ namespace Lantern.Rules
         Bandage = 121,
         ShoppingList = 122,
         Bone = 127,
-        ThighBone = 128
+        ThighBone = 128,
+        StripedSkin = 129,
+        LongBone = 130,
+        ParasolHat = 131
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -284,7 +287,10 @@ namespace Lantern.Rules
             // 123 to 126 are the back walls.
             null, null, null, null,
             new Item(ItemKind.Bone, "Bone", ItemGroup.Material, 2, Many),
-            new Item(ItemKind.ThighBone, "Thigh Bone", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.ThighBone, "Thigh Bone", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.StripedSkin, "Striped skin", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.LongBone, "Long bone", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.ParasolHat, "Parasol Hat", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -300,7 +306,7 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
-                or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,
+                or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
                 or ItemKind.HoldYourBreath or ItemKind.Icicle or ItemKind.ThighBone => Rarity.Chiming,
             _ => Rarity.Quiet

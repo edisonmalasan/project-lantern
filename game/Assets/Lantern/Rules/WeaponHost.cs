@@ -164,14 +164,15 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.UnknownUse);
             Made made = Find(player, hit.Use);
             HandStyle? style = made == null ? null : find(made.Blow.Weapon)?.Style;
+            HitTarget allowance = TenDrops.CountAs(hit.Target);
             int landed = 0;
-            if (style == HandStyle.Scatter && made.Landed.TryGetValue(hit.Target, out landed) && landed >= TenDrops.MostOnOne)
+            if (style == HandStyle.Scatter && made.Landed.TryGetValue(allowance, out landed) && landed >= TenDrops.MostOnOne)
                 return new HitAnswer(HitRefusal.AlreadyHit);
             HitAnswer answer = style == HandStyle.Once && (hit.Piece == 0 || made.Blow.IsBig)
                 ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now, hit.Piece)
                 : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare);
             if (style == HandStyle.Scatter && answer.Refusal == HitRefusal.None)
-                made.Landed[hit.Target] = landed + 1;
+                made.Landed[allowance] = landed + 1;
             return answer;
         }
 

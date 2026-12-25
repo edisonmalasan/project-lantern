@@ -18,7 +18,7 @@ namespace Lantern.Rules
         public readonly int Number;
 
         /// <summary>
-        /// Of a Boss Part: which one, if the boss has several (BossPart.Number). 0 is the one that BossState.PartHealth is of.
+        /// Of a Mob: 0 unless it has several parts (KindShade.Part). Of a Boss Part: which one, if the boss has several (BossPart.Number). 0 is the one that BossState.PartHealth is of.
         /// </summary>
         public readonly byte Part;
 
@@ -29,7 +29,7 @@ namespace Lantern.Rules
             Part = part;
         }
 
-        public static HitTarget Mob(int mob) => new HitTarget(HitOn.Mob, mob);
+        public static HitTarget Mob(int mob, byte part = 0) => new HitTarget(HitOn.Mob, mob, part);
         public static HitTarget Boss(int boss) => new HitTarget(HitOn.Boss, boss);
         public static HitTarget BossPart(int boss, byte part = 0) => new HitTarget(HitOn.BossPart, boss, part);
         public static HitTarget Snare(int boss) => new HitTarget(HitOn.Snare, boss);

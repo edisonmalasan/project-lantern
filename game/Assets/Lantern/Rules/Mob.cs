@@ -30,6 +30,7 @@ namespace Lantern.Rules
         UmbrellaBat = 37,
         SummerBeetle = 38,
         SandGulp = 39,
+        KindShade = 40,
         NobodysTracks = 41,
         LooseEnd = 43
     }
@@ -380,6 +381,9 @@ namespace Lantern.Rules
                 sight: 10, threadSight: 0, coins: 6, material: ItemKind.Jelly, second: ItemKind.Sand, secondCount: 3,
                 special: ItemKind.BucketAndSpade, moves: MobMoves.Hops,
                 hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f)),
+            new Mob(MobKind.KindShade, "Kind Shade", stage: 2, health: 80, hits: 8, hit: 52, width: 1.6f, height: 4,
+                speed: 4, warning: 0.9f, rest: 2, restAfterWall: 2, sight: 24, threadSight: 0, coins: 6, mostNearOne: 1,
+                material: ItemKind.StripedSkin, materialFrom: 2, materialTo: 4, second: ItemKind.LongBone, special: ItemKind.ParasolHat),
             new Mob(MobKind.NobodysTracks, "Nobody's Tracks", stage: 2, health: 20, hits: 2, hit: 26, width: 1.2f, height: 1,
                 speed: 7, warning: 0.6f, rest: 1, restAfterWall: 1, sight: 16, threadSight: 0, coins: 6,
                 material: ItemKind.Bone, materialFrom: 1, materialTo: 1, second: ItemKind.None, special: ItemKind.ThighBone,

@@ -158,7 +158,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 36;
+        public const ushort Version = 37;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -741,7 +741,7 @@ namespace Lantern.Rules
         {
             writer.Write((byte)target.On);
             writer.Write(target.Number);
-            if (target.On == HitOn.BossPart)
+            if (target.On == HitOn.BossPart || target.On == HitOn.Mob)
                 writer.Write(target.Part);
         }
 
@@ -751,7 +751,7 @@ namespace Lantern.Rules
             if (on == 0)
                 throw new InvalidDataException("A hit is on something.");
             int number = reader.ReadInt32();
-            return new HitTarget((HitOn)on, number, on == (byte)HitOn.BossPart ? reader.ReadByte() : (byte)0);
+            return new HitTarget((HitOn)on, number, on == (byte)HitOn.BossPart || on == (byte)HitOn.Mob ? reader.ReadByte() : (byte)0);
         }
 
         public static void Write(BinaryWriter writer, HurtBy by)

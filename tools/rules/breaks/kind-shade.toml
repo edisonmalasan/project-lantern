@@ -1,0 +1,385 @@
+# Kind Shade (#87), docs/sandbox/first-lands-mobs.md.
+
+[[break]]
+name = "a dash opens the hat"
+file = "game/Assets/Lantern/Rules/ParasolHat.cs"
+old = "!dashing && "
+new = ""
+
+[[break]]
+name = "forced movement opens the hat"
+file = "game/Assets/Lantern/Rules/ParasolHat.cs"
+old = "!forced && "
+new = ""
+
+[[break]]
+name = "the hat opens even without holding up"
+file = "game/Assets/Lantern/Rules/ParasolHat.cs"
+old = "up && !dashing"
+new = "!dashing"
+
+[[break]]
+name = "everyone has the hat"
+file = "game/Assets/Lantern/Rules/ParasolHat.cs"
+old = "bag.CountOf(ItemKind.ParasolHat) > 0"
+new = "bag.CountOf(ItemKind.ParasolHat) >= 0"
+
+[[break]]
+name = "a second copy stops the first"
+file = "game/Assets/Lantern/Rules/ParasolHat.cs"
+old = "bag.CountOf(ItemKind.ParasolHat) > 0"
+new = "bag.CountOf(ItemKind.ParasolHat) == 1"
+
+[[break]]
+name = "the hat always caps at ten"
+file = "game/Assets/Lantern/Rules/ParasolHat.cs"
+old = "usual / 2"
+new = "10"
+
+[[break]]
+name = "it has ten health too much"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "health: 80, hits: 8, hit: 52, width: 1.6f"
+new = "health: 90, hits: 8, hit: 52, width: 1.6f"
+
+[[break]]
+name = "it drops too little skin"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "ItemKind.StripedSkin, materialFrom: 2"
+new = "ItemKind.StripedSkin, materialFrom: 1"
+
+[[break]]
+name = "the hat is common"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = " or ItemKind.ParasolHat"
+new = ""
+
+[[break]]
+name = "no striped skin in the Dunes"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.Jelly, ItemKind.StripedSkin,"
+new = "ItemKind.Jelly,"
+
+[[break]]
+name = "no hat in the Dunes"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.ParasolHat, ItemKind.ShoppingList"
+new = "ItemKind.ShoppingList"
+
+[[break]]
+name = "at half health it comes"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "2 * life.Health >= life.Most"
+new = "2 * life.Health > life.Most"
+
+[[break]]
+name = "it sees one Block too far"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "player, Line.Sight)"
+new = "player, Line.Sight + 1)"
+
+[[break]]
+name = "a roof fails to hide the player"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "row < world.Height"
+new = "row < player.Y"
+
+[[break]]
+name = "the right side wins a tie"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "square >= distance"
+new = "square > distance"
+
+[[break]]
+name = "it lands on the player"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "Math.Abs(player.X - x) < (Line.Width + player.Width) / 2"
+new = "Math.Abs(player.X - x) < 0"
+
+[[break]]
+name = "it flies too slowly"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "Flight = 7"
+new = "Flight = 6"
+
+[[break]]
+name = "the shade is too narrow"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "bird.X) <= 3"
+new = "bird.X) < 3"
+
+[[break]]
+name = "the beak passes through a Block"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "if (world != null)"
+new = "if (world != null && bird.X < 0)"
+
+[[break]]
+name = "the head never lowers"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "bird.Act == MobAct.Rests ? feet"
+new = "bird.Act != MobAct.Rests ? feet"
+
+[[break]]
+name = "the skin stops a shot"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "feet + 3.5f, 1, 1"
+new = "feet + 3.5f, 1, 3"
+
+[[break]]
+name = "there is a third leg"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "part != 1 && part != 2"
+new = "part > 3"
+
+[[break]]
+name = "the legs are too tall"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "feet + 1, 0.3f, 2"
+new = "feet + 1, 0.3f, 3"
+
+[[break]]
+name = "the legs are too wide"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "feet + 1, 0.3f, 2"
+new = "feet + 1, 0.5f, 2"
+
+[[break]]
+name = "the left and right legs trade places"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "part == 1 ? -side : side"
+new = "part == 1 ? side : -side"
+
+[[break]]
+name = "a leg takes the blow before the head"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "byte part = 0; part <= 2"
+new = "byte part = 1; part <= 2"
+
+[[break]]
+name = "it accepts an invented part on another Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "return MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.KindShade"
+new = "return MobsThere.Has(target.Number)"
+
+[[break]]
+name = "the far leg uses the whole bird for reach"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "KindShade.Part(MobsThere[target.Number], target.Part) : null"
+new = "target.Part > 2 ? null : (Body?)MobsThere[target.Number].Room : null"
+
+[[break]]
+name = "a low leg takes double"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "target.Part == 0 && it.Act == MobAct.Rests"
+new = "it.Act == MobAct.Rests"
+
+[[break]]
+name = "the Host ignores the low head"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "target.Part == 0 && it.Act == MobAct.Rests"
+new = "target.Part == 0 && it.Act == MobAct.Warns"
+
+[[break]]
+name = "each leg counts as another enemy"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "target.On == HitOn.Mob ? HitTarget.Mob(target.Number)"
+new = "target.On == HitOn.Mob ? HitTarget.Mob(target.Number + target.Part)"
+
+[[break]]
+name = "the part is lost on the way to the Host"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(target.Part);"
+new = "writer.Write(target.On == HitOn.Mob ? (byte)0 : target.Part);"
+
+[[break]]
+name = "the farther caller wins"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "square < distance || square == distance && pair.Key < number"
+new = "best == null || square > distance"
+
+[[break]]
+name = "the higher number wins a tie"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "pair.Key < number"
+new = "pair.Key > number"
+
+[[break]]
+name = "a bird with nowhere to land waits too long"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "visit.Coming.Value + 8"
+new = "visit.Coming.Value + 9"
+
+[[break]]
+name = "it goes to the caller again at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "shadeAgain.TryGetValue(guest.Who.Id, out double until) && clock + ShadeEpsilon < until"
+new = "false"
+
+[[break]]
+name = "it does not walk over the caller"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "visit.WalkTo = target.Seen.Value.X;"
+new = "visit.WalkTo = null;"
+
+[[break]]
+name = "it walks at flying speed"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "elapsed * it.Line.Speed"
+new = "elapsed * KindShade.Flight"
+
+[[break]]
+name = "the shade pays seven times"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "Math.Min(6, Math.Floor"
+new = "Math.Min(7, Math.Floor"
+
+[[break]]
+name = "it pays too early"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "Math.Floor(time.Seconds"
+new = "Math.Ceiling(time.Seconds"
+
+[[break]]
+name = "it gives only one each second"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "2 * (due - time.Paid)"
+new = "due - time.Paid"
+
+[[break]]
+name = "a new connection forgets what the character got"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "Guid who = guest.Who.Id;"
+new = "Guid who = new Guid(pair.Key, 0, 0, new byte[8]);"
+
+[[break]]
+name = "nobody in the shade for seven seconds is enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "visit.Empty + ShadeEpsilon >= 8"
+new = "visit.Empty + ShadeEpsilon >= 7"
+
+[[break]]
+name = "it folds a second late"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "visit.Under + ShadeEpsilon >= 3"
+new = "visit.Under + ShadeEpsilon >= 4"
+
+[[break]]
+name = "it takes the turn against the wrong player"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "turns.TryTake(id, nearest.Value)"
+new = "turns.TryTake(id, 1)"
+
+[[break]]
+name = "a refusal does not delay the warning"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "&& turns.TryTake(id, nearest.Value)"
+new = ""
+
+[[break]]
+name = "an interrupted warning still strikes"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "it.X != it.FromX || it.Y != it.FromY"
+new = "it.Y != it.FromY"
+
+[[break]]
+name = "the beak comes down too soon"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "it.Since + it.Line.Warning"
+new = "it.Since + 0.8"
+
+[[break]]
+name = "the head comes up too soon"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "it.Since + it.Line.Rest"
+new = "it.Since + 1.9"
+
+[[break]]
+name = "it leaves after two strikes"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "if (visit.Strikes == 3)"
+new = "if (visit.Strikes == 2)"
+
+[[break]]
+name = "a turn is kept after a strike"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "Turn?.Give(id);"
+new = "Turn?.Has(id);"
+
+[[break]]
+name = "the beak strikes everyone in the shade"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "body.Overlaps(beak.X - beak.Width / 2"
+new = "body.Overlaps(beak.X - 3"
+
+[[break]]
+name = "a blow while it waits never sends it away"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "&& WaitingShade(mob)"
+new = "&& it.Health < 0"
+
+[[break]]
+name = "shade reaches through stone"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "&& MobSight.IsClear(world, bird.X, bird.Y, player.X, player.Y)"
+new = ""
+
+[[break]]
+name = "shade reaches above the bird"
+file = "game/Assets/Lantern/Rules/KindShade.cs"
+old = "Math.Abs(player.Y - bird.Y) <= Line.Height / 2"
+new = "Math.Abs(player.Y - bird.Y) <= Line.Height"
+
+[[break]]
+name = "empty shade does not reset the wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "visit.Under = nearest == null ? 0"
+new = "visit.Under = nearest == null ? visit.Under"
+
+[[break]]
+name = "a departure leaves the turn taken"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "ShadeGone(mob);"
+new = ""
+
+[[break]]
+name = "the first warning starts a second early"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "visit.Under + ShadeEpsilon >= 3"
+new = "visit.Under + ShadeEpsilon >= 2"
+
+[[break]]
+name = "a blocked beak hits through the floor"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "KindShade.Beak(it, world)"
+new = "KindShade.Beak(it)"
+
+[[break]]
+name = "the bird calls again too late"
+file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
+old = "clock + ShadeEpsilon < until"
+new = "clock + ShadeEpsilon < until + 1"
+
+[[break]]
+name = "the Host counts six drops on each part"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "HitTarget allowance = TenDrops.CountAs(hit.Target);"
+new = "HitTarget allowance = hit.Target;"
+
+[[break]]
+name = "the fan counts each leg as another Mob"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "GroupBy(one => CountAs(one.Target))"
+new = "GroupBy(one => one.Target)"
+
+[[break]]
+name = "a seventh drop can land on a different part"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "HitTarget whole = TenDrops.CountAs(target);"
+new = "HitTarget whole = target;"
+
+[[break]]
+name = "a walking Helper only sees the high head"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "WhatHelpersSee(helper.Body)"
+new = "WhatHelpersSee()"
