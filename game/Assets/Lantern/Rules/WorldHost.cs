@@ -308,6 +308,8 @@ namespace Lantern.Rules
             threadsOnBlocks.Forget(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
+            foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Player == player).ToList())
+                ownHits.Remove(hit);
             Weapons.Flames.Forget(player);
             fires.Forget(player);
             leaps.RemoveAll(leap => leap.Player == player);
@@ -381,6 +383,7 @@ namespace Lantern.Rules
             TendWhatStands();
             TendJelly();
             StepHelpers(passed);
+            StepUncles();
             StepBells(passed);
             StepMoths();
             StepLeaps();
@@ -537,7 +540,7 @@ namespace Lantern.Rules
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
-                || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
+                || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
@@ -801,7 +804,7 @@ namespace Lantern.Rules
                 }
                 case MessageKind.Leave:
                 {
-                    var what = (LeftThing)Messages.ReadUpTo(r, (int)LeftThing.Box);
+                    var what = (LeftThing)Messages.ReadUpTo(r, (int)LeftThing.Uncle);
                     if (what == 0)
                         throw new InvalidDataException("Nothing cannot be left.");
                     int use = r.ReadInt32();
@@ -861,6 +864,12 @@ namespace Lantern.Rules
                     JellyCushion cushion = Messages.ReadCushion(r);
                     return asked => LandSoft(asked, cushion);
                 }
+                case MessageKind.TakeShape:
+                {
+                    int use = r.ReadInt32();
+                    Spot spot = Messages.ReadSpot(r);
+                    return asked => TakeShape(asked, use, spot);
+                }
                 default:
                     throw new InvalidDataException("There is no such request.");
             }
@@ -890,6 +899,8 @@ namespace Lantern.Rules
         private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
         {
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsTaken(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
+            if (refusal == Refusal.None && IsBridged(spot))
+                refusal = Refusal.SomebodyThere;
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, Item.Of(thing.Kind).Block, shape),
                     asked.Seen, OthersThan(asked.Guest))
@@ -926,6 +937,12 @@ namespace Lantern.Rules
                 && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsTaken))
             {
                 Finish(asked, Refusal.Protected);
+                return;
+            }
+            if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType wide
+                && WorldObject.SpotsOf(request.Spot, wide.Width, wide.Height).Any(one => IsBridged(one)))
+            {
+                Finish(asked, Refusal.SomebodyThere);
                 return;
             }
             // Of a door or a wide thing they may have named any Spot. It belongs to the Chunk of its lowest left one.

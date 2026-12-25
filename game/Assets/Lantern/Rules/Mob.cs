@@ -22,7 +22,7 @@ namespace Lantern.Rules
         HillRam = 29,
         Crowcoat = 30,
         ChimneyMole = 31,
-        // 32 is given out.
+        DandelionOwlet = 32,
         SevenCoats = 34,
         StillComing = 35
     }
@@ -38,7 +38,9 @@ namespace Lantern.Rules
         /// <summary>Through the air.</summary>
         Floats,
         /// <summary>In hops along the ground, never on feet.</summary>
-        Hops
+        Hops,
+        /// <summary>In circles over a player (Circling). It waits on something that carries it.</summary>
+        Flies
     }
 
     /// <summary>
@@ -66,6 +68,12 @@ namespace Lantern.Rules
         public bool Walks => Moves == MobMoves.Walks;
         /// <summary>How it hops; null if it does not.</summary>
         public readonly HopShape Hop;
+        /// <summary>How it circles; null if it does not fly.</summary>
+        public readonly CircleShape Circle;
+        /// <summary>It gets about on the ground, also if only now and then. MobWalking asks this.</summary>
+        public bool GoesOnGround => Walks || Hop != null || Moves == MobMoves.Flies;
+        /// <summary>So many of them attack one player at once, whatever the others do; 0 if it has no such rule (AttackTurns).</summary>
+        public readonly int MostAtOnce;
         /// <summary>What its heavy hit takes; 0 if it has none.</summary>
         public readonly int HeavyHit;
         /// <summary>How far over the ground it hangs.</summary>
@@ -192,7 +200,8 @@ namespace Lantern.Rules
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
-            int hollowFront = 1, params (int From, Mob Line)[] later)
+            CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1,
+            params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
             KeepsTo = keepsTo;
@@ -202,6 +211,8 @@ namespace Lantern.Rules
             MaterialTo = materialTo;
             HollowFront = hollowFront;
             this.later = later;
+            Circle = circle;
+            MostAtOnce = mostAtOnce;
             Above = above;
             WeakBack = weakBack;
             StampsFor = stamps;
@@ -298,6 +309,12 @@ namespace Lantern.Rules
                 sight: 6, threadSight: 0, coins: 4, material: ItemKind.Velvet, second: ItemKind.BrassOre,
                 special: ItemKind.DirtyFingernails, moves: MobMoves.Digs, heavyHit: 40,
                 notBefore: WorldClock.BrightLasts, dazzled: 1, chimneyUnder: 2, keptUp: 3, digsSoil: true),
+            // It sleeps, circles and swoops, and loses its seeds: OwletMind.
+            new Mob(MobKind.DandelionOwlet, "Dandelion Owlet", stage: 1, health: 20, hits: 2, hit: 20, width: 1, height: 0.9f,
+                speed: 6, warning: 0.7f, rest: 1.5f, restAfterWall: (float)OwletMind.SitsFor,
+                attack: new SwoopShape(far: 14, speed: 14, wide: 1), sight: 14, threadSight: 0, coins: 4,
+                material: ItemKind.DandelionDown, second: ItemKind.None, special: ItemKind.RoundEyes, moves: MobMoves.Flies,
+                dark: true, circle: new CircleShape(over: 5, aside: 4, upAndDown: 1), mostAtOnce: 1),
             SevenCoatsLine(),
             // How hard it hits depends on how far it has walked, RollingBalls. The largest ball is its heavy hit.
             new Mob(MobKind.StillComing, "Still Coming", stage: 2, health: 80, hits: 8, hit: 26, width: 2, height: 1.9f,

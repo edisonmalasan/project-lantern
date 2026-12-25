@@ -34,6 +34,9 @@ namespace Lantern.Rules
         public static HitTarget BossPart(int boss, byte part = 0) => new HitTarget(HitOn.BossPart, boss, part);
         public static HitTarget Snare(int boss) => new HitTarget(HitOn.Snare, boss);
 
+        /// <summary>What a piece that follows nobody is aimed at.</summary>
+        public bool IsNobody => On == 0;
+
         public bool IsBoss => On == HitOn.Boss || On == HitOn.BossPart;
 
         /// <summary>
@@ -81,7 +84,8 @@ namespace Lantern.Rules
     {
         Flame = 1,
         Lamp = 2,
-        Box = 3
+        Box = 3,
+        Uncle = 4
     }
 
     /// <summary>What a player's PC asked for with a weapon. The numbers are sent: never change one.</summary>
@@ -90,7 +94,7 @@ namespace Lantern.Rules
         Use = 1,
         /// <summary>To bat a stone.</summary>
         Turn = 2,
-        /// <summary>To leave a flame, a lamp or a box.</summary>
+        /// <summary>To leave a flame, a lamp, a box or Little Uncle.</summary>
         Leave = 3,
         /// <summary>To pull the own lamp out with a blow.</summary>
         PullOut = 4,
@@ -105,6 +109,8 @@ namespace Lantern.Rules
         /// <summary>To hang the Porch Light or click it off.</summary>
         HoldLamp = 9,
         /// <summary>To hit a stuck flame.</summary>
-        HitFlame = 10
+        HitFlame = 10,
+        /// <summary>To take the shape of a thing: the Pond on a Stick.</summary>
+        Shape = 11
     }
 }

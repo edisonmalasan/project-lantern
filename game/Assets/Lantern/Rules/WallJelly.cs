@@ -114,11 +114,18 @@ namespace Lantern.Rules
 
         private static bool IsFresh(Jelly jelly, double now) => now <= jelly.HitAt + Sticks;
 
-        // Nothing moves a large one, nor one in its pipe or in the ground.
+        // Nothing moves a large one.
         private static bool CanBeMoved(World world, MobState it)
         {
             Mob mob = it.Line;
-            return mob.IsSmall && mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing
+            return mob.IsSmall && CanBeStopped(world, it);
+        }
+
+        /// <summary>Nothing holds one in its pipe or in the ground, nor what is no Mob at this moment.</summary>
+        public static bool CanBeStopped(World world, MobState it)
+        {
+            Mob mob = it.Line;
+            return mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing
                 && !SiltDiver.IsBuried(world, it);
         }
 

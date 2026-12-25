@@ -170,16 +170,21 @@ namespace Lantern.Rules
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
                 : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && MeetsABridge(asked.Player, what, spot) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
+                : what == LeftThing.Uncle ? Weapons.Pour(asked.Player, use, world, spot, asked.Seen, clock)
                 : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
             if (!IsRefused(asked, WeaponAsk.Leave, use, refusal))
                 TellWhatStands();
         }
 
-        // A box needs the Spot over its lid too.
+        private void TakeShape(Asked asked, int use, Spot spot) => IsRefused(asked, WeaponAsk.Shape, use,
+            asked.IsTooFast ? HitRefusal.TooOften : Weapons.TakeShape(asked.Player, use, world, objects, spot, clock));
+
+        // The Spots it needs, one above the other: a box needs the one over its lid too.
         private static IEnumerable<Spot> RoomFor(LeftThing what, Spot foot) =>
-            WorldObject.SpotsOf(foot, 1, what == LeftThing.Lamp ? StreetLamp.Spots : 2);
+            WorldObject.SpotsOf(foot, 1, what == LeftThing.Lamp ? StreetLamp.Spots : what == LeftThing.Box ? 2 : 1);
 
         private void PullOut(Asked asked, int use)
         {
@@ -241,14 +246,17 @@ namespace Lantern.Rules
                 TellOpened(BodyWith(target));
             if (target.On != HitOn.Snare)
                 asked.Guest.HitLast = (EnemyOf(target), clock);
-            // The blow may burst the bulge that says whose it is.
-            HitTarget burns = WhatBurns(target);
+            // Asked before the blow, for that may burst the bulge that says whose it is.
+            HitTarget body = WhatBurns(target);
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
+            if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
+                && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
+                HoldFast(body);
             if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
-                SetAlight(burns, asked.Player, burn);
+                SetAlight(body, asked.Player, burn);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -309,6 +317,8 @@ namespace Lantern.Rules
                     damage = it.DamageFrom(damage, from);
                     MobsThere.Change(mob, it.Taking(damage, clock));
                     TakingPart.Hit(mob, player);
+                    if (!byHelper)
+                        ownHits[(mob, player)] = clock;
                     MobStruck?.Invoke(mob, player, damage);
                     if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
@@ -353,6 +363,8 @@ namespace Lantern.Rules
         {
             trails.Remove((HitOn.Mob, mob, 0));
             TakingPart.Gone(mob);
+            foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
+                ownHits.Remove(hit);
             jelly.Gone(mob);
             MobStops.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
@@ -375,6 +387,9 @@ namespace Lantern.Rules
             foreach (int player in Weapons.Helpers.Owners.ToArray())
                 if (WhoIs(player) is SavedCharacter owner)
                     Weapons.CheckHelper(player, owner.Bag);
+            foreach (LittleUncle uncle in Weapons.Uncles.All.ToArray())
+                if (WhoIs(uncle.Owner) is SavedCharacter owner)
+                    Weapons.CheckUncle(uncle.Owner, owner.Bag);
             TendPorchLights();
         }
 
@@ -409,6 +424,7 @@ namespace Lantern.Rules
                 flamesTold = flames;
                 TellEverybody(AboutFlames());
             }
+            TellUncles();
             TellPorchLights();
         }
 
@@ -420,6 +436,7 @@ namespace Lantern.Rules
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
+            guest.Send(AboutUncles());
             guest.Send(AboutPorchLights());
             guest.Send(AboutBossFires());
             foreach (GrumpyBox box in Weapons.Boxes.All)

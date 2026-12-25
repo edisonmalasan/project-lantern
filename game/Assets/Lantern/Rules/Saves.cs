@@ -138,8 +138,8 @@ namespace Lantern.Rules
         /// 3 is shared: the Doorknocker (#54) and the lands of fixed places (#66) both made it 3, and no player had had a
         /// game with either.
         /// 4: meadow soil and Crumb of the larger World (#73).
-        /// 5 is shared: the first Armour (#76), the things of the three meadow Mobs (#70) and what Great-Uncle Gulp gives (#74),
-        /// and no player had had a game with any of them. So have the first things of the Whitewood (#85).
+        /// 5 is shared: the first Armour (#76), the things of the three meadow Mobs (#70), what Great-Uncle Gulp gives (#74) and what
+        /// the Dandelion Owlet leaves (#71), and no player had had a game with any of them. So have the first things of the Whitewood (#85).
         /// </summary>
         public const ushort KnownKinds = 5;
 

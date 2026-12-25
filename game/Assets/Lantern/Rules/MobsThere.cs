@@ -28,7 +28,11 @@ namespace Lantern.Rules
         /// <summary>It is a thing of the landscape and no Mob: nothing hits it, and no thread takes it.</summary>
         Thing = 9,
         /// <summary>A jelly of Stay There holds it on a wall, also in the air: it does nothing and hurts nobody.</summary>
-        OnWall = 10
+        OnWall = 10,
+        /// <summary>It waits with its eyes shut.</summary>
+        Sleeps = 11,
+        /// <summary>It sits on the ground, and what it flew and attacked with is blown off (OwletMind).</summary>
+        Bare = 12
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>
@@ -66,8 +70,9 @@ namespace Lantern.Rules
         /// also for whoever comes near in the middle of it.
         /// </summary>
         public readonly float FromX, FromY;
-        /// <summary>What goes on after a blow, such as Burning.</summary>
+        /// <summary>What goes on after a blow: Burning, and Stuck.</summary>
         public readonly Lasting Lasting;
+        public double StuckUntil => Lasting.StuckUntil;
 
         internal MobState(MobKind kind, float x, float y, bool facesRight, MobAct act, double since, float aimX, float aimY,
             int health, bool carries, Swallowed inside, float fromX, float fromY, Lasting lasting)
@@ -152,6 +157,10 @@ namespace Lantern.Rules
 
         internal MobState Under(Lasting lasting) =>
             new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY, lasting);
+
+        internal MobState Stuck(double until) => Under(Lasting.Stuck(until));
+
+        public bool IsStuck(double now) => Lasting.IsStuck(now);
 
         /// <summary>Where it is, which way it looks and how it is hurt may be told a little later. All else at once.</summary>
         internal bool DoesAsBefore(MobState before) => Kind == before.Kind && Act == before.Act && Since == before.Since

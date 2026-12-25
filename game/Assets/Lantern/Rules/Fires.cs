@@ -31,6 +31,9 @@ namespace Lantern.Rules
         /// <summary>A boss burns as strongly for half the time.</summary>
         public Burn OnABoss => new Burn(Math.Max(1, Damage / 2), Lasts / 2);
 
+        /// <summary>So burns whoever is Stuck when they are lit.</summary>
+        public Burn OnTheStuck => new Burn(Damage * 2, Lasts);
+
         /// <summary>What it has done in all, so long after it was lit: whole points, rounded down, and in the end all of it.</summary>
         public int DoneAfter(double seconds)
         {

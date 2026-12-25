@@ -98,7 +98,10 @@ namespace Lantern.Rules
         LamplighterBoots = 85,
         RestPotion = 86,
         SleepyBells = 87,
-        // 88 to 109 are given out: docs/STATE.md.
+        // 88 to 99 are given out: docs/STATE.md.
+        DandelionDown = 100,
+        RoundEyes = 101,
+        // 102 to 109 are given out as well.
         Fur = 110,
         OneMoreCoat = 111,
         SnowRoller = 112
@@ -223,9 +226,12 @@ namespace Lantern.Rules
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
             new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
-            // Not here yet: 88 to 109.
-            null, null, null, null, null, null, null, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null,
+            // Not here yet: 88 to 99.
+            null, null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some),
+            // Not here yet: 102 to 109.
+            null, null, null, null, null, null, null, null,
             new Item(ItemKind.Fur, "Fur", ItemGroup.Material, 2, Many),
             new Item(ItemKind.OneMoreCoat, "One More Coat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.SnowRoller, "Snow Roller", ItemGroup.Weapon, 2, Some)
@@ -244,7 +250,7 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
-                or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
+                or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller => Rarity.Chiming,
             _ => Rarity.Quiet
         };

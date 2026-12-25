@@ -1,6 +1,6 @@
 # Step 2, the first lands and a home: the spec and the tickets
 
-Written 2026-12-24 by the Assistant Producer (AI). **Changed on 2026-12-25 by the Game Designer:** the World of this step has [the first lands](lands.md#7-the-first-playable-world) now. Tickets for them are **2a** to **2k** (small letters); the home keeps **2A** to **2X**. #69, #70 and #71 are on GitHub, the others have no number yet.
+Written 2026-12-24 by the Assistant Producer (AI). **Changed on 2026-12-25 by the Game Designer:** the World of this step has [the first lands](lands.md#7-the-first-playable-world) now. Tickets for them are **2a** to **2k** (small letters); the home keeps **2A** to **2X**. Which have a ticket, and how far each is, stands in [How far it is](#how-far-it-is).
 
 It holds no new design. Every rule stands in the sheet that is linked.
 
@@ -119,6 +119,21 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 **Play 2B and 2H together:** coins are worth little before there is a shop. What a chest may hold as "something special" grows with 2O and 2P: [that list](finds.md#something-special).
 
+### How far it is
+
+2026-12-25, 16:00. "Merged" means the rules without Unity; nothing has run in the game.
+
+| State | Tickets |
+|---|---|
+| **Merged** | 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2E (#76), 2O (#78); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
+| **Merged in part** | 2k (#74: the fight and the first gifts are in, four branches with the last weapons wait) · 2d (#75: all but the message for the picture) · **2M (#80): only the *Sleepy Bells*.** *Bell Pull*, *Under Glass* and the new cards are not written · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
+| **Written, waiting for counts and the merge** | 2a (#81) and 2b (#73, with the Meadow of #72), as one stack; 2P (#84) |
+| **In work** | 2g (#85) |
+| **Ticket open, not begun** | 2N (#86) |
+| **No ticket yet** | 2C, 2D, 2F, 2G, 2H, 2I, 2J, 2K, 2L, 2R, 2S, 2T, 2h, 2i, 2j, 2X |
+
+**So row 0 and row 3 are far ahead, and row 1 has not begun.** 2C and 2F are blocked by nothing, and most of row 2 waits for them.
+
 ## 4. The order, for two to four programmers
 
 **The lands come first, the Meadow before all others** (the Producer). Five rows of work. Each has files of its own, so two people rarely change the same one.
@@ -148,7 +163,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | `Messages`, `WorldHost`, `WorldGuest` (from #61) | All that is sent | Each ticket brings a file of its own for its messages; these three only pass it on. The numbers of `MessageKind` follow the rule of `Item.cs`, and `Messages.Version` goes up with each such merge |
 | `Weapon.cs`, `WeaponHost.cs` | 2M, 2O, 2P, 2S, 2T, 2j | Row 3 owns them. Row 4 asks row 3 to add *Returned Post* |
 
-The Lead Programmer checked rows 1 to 4 on 2026-12-24. **Row 0 and its size nobody has checked yet.**
+The Lead Programmer checked rows 1 to 4 on 2026-12-24. Row 0 was not checked then; most of it is built by now.
 
 ## 5. What could be wasted work
 
