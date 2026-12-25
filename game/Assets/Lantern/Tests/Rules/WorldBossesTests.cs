@@ -627,6 +627,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GreatUncleGulpGivesWhatTheSheetSays()
+        {
+            string text = Sheets.Read("docs/sandbox/boss-fights.md");
+            BossPrize his = Uncle.Prize;
+            StringAssert.Contains($"**Always:** {his.Material.Count} jelly for each player.", text);
+            StringAssert.Contains($"*{Item.Of(his.First).Name}*, an Accessory", text);
+            Assert.AreEqual((ItemKind.Jelly, 4), (his.Material.Kind, his.Weapons.Count));
+            foreach (ItemKind weapon in his.Weapons)
+            {
+                Item item = Item.Of(weapon);
+                StringAssert.Contains($"\n| **{item.Name}** ", text);
+                Assert.AreEqual((ItemGroup.Weapon, 2), (item.Group, item.Stage));
+            }
+            Assert.IsTrue(his.Weapons.Append(his.First).All(kind => Item.Of(kind).Rarity == Rarity.Ticking));
+            CollectionAssert.AreEqual(Enumerable.Range(77, 5), his.Weapons.Prepend(his.First).Select(kind => (int)kind));
+        }
+
+        [Test]
         public void AWinWithAFullBagIsOwed()
         {
             var full = new Bag();

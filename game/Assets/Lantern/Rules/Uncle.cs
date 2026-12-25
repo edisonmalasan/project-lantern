@@ -112,6 +112,10 @@ namespace Lantern.Rules
         /// <summary>The apples of the tree: how far from its trunk each falls, and what one heals.</summary>
         public static readonly int[] Apples = { -3, -1, 1, 3 };
         public const int AppleHeals = 10;
+
+        /// <summary>For WorldHost.GivePrize, at each win.</summary>
+        public static readonly BossPrize Prize = new BossPrize(new Stack(ItemKind.Jelly, 20),
+            new[] { ItemKind.PondOnAStick, ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle }, ItemKind.SoftLanding);
     }
 
     /// <summary>Great-Uncle Gulp's place in a World: the village green, between two low garden walls.</summary>

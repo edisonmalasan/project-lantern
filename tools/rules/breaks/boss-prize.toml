@@ -68,3 +68,15 @@ file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
 old = '''                    prize.GiveTo(guest.Who, rolls);
                     TellCharacter(guest);'''
 new = '                    prize.GiveTo(guest.Who, rolls);'
+
+[[break]]
+name = "ten of his jelly"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'new Stack(ItemKind.Jelly, 20)'
+new = 'new Stack(ItemKind.Jelly, 10)'
+
+[[break]]
+name = "his gifts are Quiet"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'ItemKind.SoftLanding or ItemKind.PondOnAStick or '
+new = ''

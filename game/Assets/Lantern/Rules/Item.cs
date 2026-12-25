@@ -85,7 +85,13 @@ namespace Lantern.Rules
         TurnipGrin = 73,
         Velvet = 74,
         DirtyFingernails = 75,
-        Acorn = 76
+        Acorn = 76,
+        // What Great-Uncle Gulp gives: what is worn, and his four weapons. 82 and 83 are kept for his boat and his tree.
+        SoftLanding = 77,
+        PondOnAStick = 78,
+        StayThere = 79,
+        TenDrops = 80,
+        LittleUncle = 81
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -195,7 +201,12 @@ namespace Lantern.Rules
             new Item(ItemKind.TurnipGrin, "Turnip Grin", ItemGroup.Other, 1, Some),
             new Item(ItemKind.Velvet, "Velvet", ItemGroup.Material, 1, Many),
             new Item(ItemKind.DirtyFingernails, "Dirty Fingernails", ItemGroup.Other, 1, Some),
-            new Item(ItemKind.Acorn, "Acorn", ItemGroup.Material, 1, Many)
+            new Item(ItemKind.Acorn, "Acorn", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.SoftLanding, "Soft Landing", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.PondOnAStick, "Pond on a Stick", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.StayThere, "Stay There", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.TenDrops, "Ten Drops", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.LittleUncle, "Little Uncle", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -209,7 +220,9 @@ namespace Lantern.Rules
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
                 or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
-                or ItemKind.BouncingBoots or ItemKind.HardHead or ItemKind.DirtyFingernails => Rarity.Ticking,
+                or ItemKind.BouncingBoots or ItemKind.HardHead
+                or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
+                or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
         };
