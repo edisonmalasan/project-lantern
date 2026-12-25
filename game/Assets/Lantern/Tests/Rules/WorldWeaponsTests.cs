@@ -518,6 +518,166 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { HitRefusal.Guarded, HitRefusal.None, HitRefusal.UnknownUse }, Whys(answers));
         }
 
+        // Its bare back is weak: Mob.WeakBack.
+        private int Ram(float x, bool facesRight)
+        {
+            Mob ram = Mob.Of(MobKind.HillRam);
+            return Mobs.Add(new MobState(ram.Kind, x, Ground + ram.Height / 2, facesRight).With(60_000));
+        }
+
+        [Test]
+        public void ABlowOnTheBareBackOfAHillRamHurtsItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int ram = Ram(162, facesRight: fromBehind);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(ram));
+            Fight(0.5);
+            int takes = fromBehind ? 15 : 10;
+            Assert.AreEqual(60_000 - takes, Mobs[ram].Health);
+            Assert.AreEqual((HitRefusal.None, takes), (answers.Single().Answer.Refusal, answers.Single().Answer.Damage), "they are told the same");
+        }
+
+        [Test]
+        public void AShotIsFromBehindWhereItWasShotAndNotWhereTheAttackerIsNow()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.Springbow));
+            int ram = Ram(163, facesRight: true);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            foreach ((int dirX, float to) in new[] { (1, 165.5f), (-1, 160.5f) })
+            {
+                Blow shot = Swing(reed, ItemKind.Springbow, dirX: dirX);
+                Fight(0.2);
+                reed.Body = new Body(to, Ground + 0.4f, 0.8f, 0.8f);
+                host.See(1, reed.Body);
+                Hit(reed, shot, HitTarget.Mob(ram));
+                Fight(0.5);
+            }
+            CollectionAssert.AreEqual(new[] { HitRefusal.None, HitRefusal.None }, Whys(answers));
+            int inItsFace = answers[1].Answer.Damage;
+            Assert.AreEqual(Mob.Of(MobKind.HillRam).DamageFrom(inItsFace, fromBehind: true), answers[0].Answer.Damage);
+            Assert.Greater(answers[0].Answer.Damage, inItsFace);
+        }
+
+        // ---- What cannot be hit
+
+        [TestCase(MobAct.Thing)]
+        [TestCase(MobAct.Hidden)]
+        public void AThingOfTheLandscapeAndWhatIsHiddenAreNotHitAndTheBlowIsNotUsedUp(MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mob = Dummy(162);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now));
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Blow blow = Swing(reed);
+            Hit(reed, blow, HitTarget.Mob(mob));
+            Fight(0.2);
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Goes, now));
+            Hit(reed, blow, HitTarget.Mob(mob));
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { HitRefusal.NothingThere, HitRefusal.None }, Whys(answers));
+            Assert.AreEqual(60_000 - 10, Mobs[mob].Health);
+        }
+
+        [TestCase(MobAct.Thing)]
+        [TestCase(MobAct.Hidden)]
+        public void ABoxPlaysForNoThingOfTheLandscapeAndForNothingHidden(MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
+            PutBox(reed, new Spot(162, Ground));
+            int mob = Dummy(164);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now));
+            int tunes = 0;
+            reed.Guest.TunePlays += (owner, from) => tunes++;
+            Fight(2);
+            Assert.AreEqual((0, 60_000), (tunes, Mobs[mob].Health));
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Goes, now));
+            Fight(1);
+            Assert.AreEqual(60_000 - 38, Mobs[mob].Health);
+        }
+
+        // In the row under everybody's feet, in ground of that kind.
+        private int Buried(MobKind kind, BlockKind ground)
+        {
+            var at = new Spot(161, Ground - 1);
+            for (int x = 0; x < 2; x++)
+                truth[new Spot(at.X + x, at.Y)] = new Block(ground);
+            Body body = Mob.Of(kind).BodyAt(at);
+            return Mobs.Add(new MobState(kind, body.X, body.Y, true).With(60_000));
+        }
+
+        [TestCase(MobKind.ChimneyMole, BlockKind.MeadowSoil, MobAct.Goes)]
+        [TestCase(MobKind.ChimneyMole, BlockKind.MeadowSoil, MobAct.Warns)]
+        [TestCase(MobKind.SiltDiver, BlockKind.Silt, MobAct.Warns)]
+        public void NoWeaponReachesADiggerInItsGroundUntilItIsDugOut(MobKind kind, BlockKind ground, MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed());
+            foreach (int open in new[] { 161, 162 })
+            {
+                int digger = Buried(kind, ground);
+                Mobs.Set(digger, Mobs[digger].Doing(act, now));
+                Fight(1);
+                var answers = AnswersOf(reed);
+                Blow blow = Swing(reed);
+                Hit(reed, blow, HitTarget.Mob(digger));
+                Fight(0.2);
+                truth[new Spot(open, Ground - 1)] = default;
+                Hit(reed, blow, HitTarget.Mob(digger));
+                Fight(0.3);
+                CollectionAssert.AreEqual(new[] { HitRefusal.NothingThere, HitRefusal.None }, Whys(answers), $"with {open} open");
+                host.MobTakenAway(digger);
+            }
+        }
+
+        // Between two Spots as well: on its way up, down or aside. The middle of its body is that far from its place.
+        [TestCase(0, 0.45f, 161, 0)]
+        [TestCase(0, 0.45f, 162, 0)]
+        [TestCase(0, -0.45f, 161, -2)]
+        [TestCase(0.49f, 0, 163, -1)]
+        [TestCase(-0.49f, 0, 160, -1)]
+        public void ADiggerIsBuriedOnlyWithItsWholeBody(float aside, float up, int openX, int openRow)
+        {
+            for (int x = 159; x <= 164; x++)
+                for (int y = Ground - 3; y <= Ground + 1; y++)
+                    truth[new Spot(x, y)] = new Block(BlockKind.MeadowSoil);
+            Body place = Mob.Of(MobKind.ChimneyMole).BodyAt(new Spot(161, Ground - 1));
+            var still = new MobState(MobKind.ChimneyMole, place.X, place.Y, true);
+            MobState moves = still.At(place.X + aside, place.Y + up, true);
+            Assert.IsTrue(SiltDiver.IsBuried(truth, still));
+            Assert.IsTrue(SiltDiver.IsBuried(truth, moves));
+            truth[new Spot(openX, Ground + openRow)] = default;
+            Assert.IsTrue(SiltDiver.IsBuried(truth, still), "It only lies beside the hole.");
+            Assert.IsFalse(SiltDiver.IsBuried(truth, moves), "It looks out.");
+        }
+
+        [Test]
+        public void ADiggerHalfOutOfTheGroundIsHit()
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mole = Buried(MobKind.ChimneyMole, BlockKind.MeadowSoil);
+            Mobs.Set(mole, Mobs[mole].At(Mobs[mole].X, Mobs[mole].Y + 0.45f, true));
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(mole));
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None }, Whys(answers));
+        }
+
+        [Test]
+        public void WhoeverCannotDigIsHitAlsoInLooseGround()
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mob = Buried(MobKind.Trundler, BlockKind.Silt);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(mob));
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None }, Whys(answers));
+        }
+
         [Test]
         public void ABossDecidesItselfWhatABlowDoesAndOneBlowIsOnHimOrHisPart()
         {
@@ -1036,6 +1196,18 @@ namespace Lantern.Tests.Rules
             Fight(3);
             Assert.AreEqual(4, struck.Count, "a gate is in the way");
             Assert.IsNull(reed.Guest.Objects.Boxes.Of(1).TuneFrom, "it sulks there too");
+        }
+
+        [Test]
+        public void AFistInTheBackOfAHillRamHurtsItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
+            PutBox(reed, new Spot(162, Ground));
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(damage);
+            Ram(164.2f, facesRight: fromBehind);
+            Fight(1);
+            CollectionAssert.AreEqual(new[] { fromBehind ? 57 : 38 }, struck);
         }
 
         [Test]

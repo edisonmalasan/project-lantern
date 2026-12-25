@@ -202,7 +202,7 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - To look for players give a `SeenPlayer` for each. `MobAttack` times warning, danger and rest. Silt Diver: `SiltDiver.Swim` with a `DigHearing`, `BurstsAt`, then a `Burst`. Moth Lamp: `MothLamp.Brightest`, `MobFloating.Way`, `MayPour`, then a `MothFan`.
 - An attack is a shape with numbers (`AttackShape`), named in the Mob's line: `BurstShape` (`Burst`), `FanShape` (`MothFan`), `RushShape` (`Rush`) and `LeapShape` (`Leap`). `MobAttack.Of` takes its times from both. A `Rush` lasts until it ends: then call `MobAttack.Over` with `Rest`, or `RestAfterWall` unless it ran its whole way. One shot and reach are not built.
 - Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
-- A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
+- A Moth Lamp, a Button Thief and a Crowcoat are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
 
 ### Things that hop, and the Gulp
 
@@ -215,6 +215,16 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `GulpInside` says what a Gulp ate and what that changes. Its number (`Swallowed`) is sent: never change one, and add new ones at the end. A Gulp is never empty: `new MobState(..., GulpInside.Draw(rolls))`. Beehive: `WorldHost.LetBeesOut` at each hit that does not beat it, `BeesPass` in every step. Gate: one `GardenGate` for each.
 - Lucky Gulp: one `LuckyRun` for each. When `Hopped` says yes, call `WorldHost.DropCoin`; give `CoinsLeft` to `MobBeaten` as its trail. Call `TouchCoins` for every player who stands, never for a Ghost.
 - What a Mob drops comes from `MobDrops.Roll`, not from `LinesOf` alone.
+
+### The Hill Ram, the Crowcoat and the Chimney Mole
+
+`docs/sandbox/meadow-mobs.md`. The Host's, all in `Lantern/Rules`; the game does not use them yet.
+
+- Each new rule of theirs is data in its line of `Mob`. `MobLists.Draw` wants `WorldClock.Time`: no Mole before the first Dim.
+- Hill Ram: `new Temper(inTheDark, mob.StampsFor)`, and say `MobAct.Stamps` while `IsStamping`. Run it with `new Rush(mob, body, right)`, so that its oak needs room, then `MobAttack.Over(mob.RestAfter(end))`; after a wall `WorldHost.ShakeOak`. `Rush.Meets` another ram: `MobAttack.Stun` both. Weapons ask for its weak back by themselves; anything else that hurts it goes through `Mob.DamageFrom`.
+- Crowcoat: a `CoatMind` for each, `Passes` in every step with `ButtonThief.IsLit` and `CoatMind.GoesFor`. Say `MobAct.Thing` while it `Hangs` (no weapon hits a `Thing`, a `Hidden` one, or a digger in its ground) and `Frozen` while `IsStiff`, and let it act only when `MayAct`. Make its `Swing` when the warning begins. Give `MobSpawning.MayAppear` the other coats as `alike`.
+- Chimney Mole: call `SiltDiver` with its line as digger, and `held: true` while a thread is on it. `SiltDiver.Chimney` draws its pipe on every PC. In the ground, say `MobAct.Hidden` while that is null and `Goes` while it shows: only then can a thread hold it (`WorldHost.CanBeHeld`). It digs meadow soil too. Its burst is `new Burst(world, at, (BurstShape)mob.Attack)`; lit on top, `MobAttack.Dazzle(mob.Dazzled)`.
+- A `DragOut` for each Mob that digs: `Tapped` at a tap (then `ComesUpAt`), `Burst` at each burst, `KeptUp` when its rest is over.
 
 ### Which land a place is
 
