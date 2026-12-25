@@ -1,0 +1,5 @@
+[[break]]
+name = 'meadow-places: the plot of the stall is kept'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs'
+old = 'Reserve(StallPlotIn(part, recipe.FlatRow), isBuilt: false);'
+new = ';'
