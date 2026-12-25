@@ -305,5 +305,53 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((false, MobAct.Rests, 42), (turns.Has(bird), Mobs[bird].Act, Life(1).Health));
             host.MobTakenAway(bird);
         }
+
+        [Test]
+        public void KindShadeCountsASwapButStartsOverAfterAnEmptyTick()
+        {
+            Pc reed = Joined(1, 160), wick = Joined(2, 170);
+            host.Hurt(1, 70, HurtFrom.NoArmourHelps);
+            var turns = new AttackTurns();
+            int bird = Bird(158);
+            host.StepShades(turns);
+            ShadeSteps(turns, 100);
+            host.See(1, new Body(164, reed.Body.Y, 1, 1));
+            ShadeSteps(turns, 1);
+            host.See(1, reed.Body);
+            ShadeSteps(turns, 100);
+            host.See(1, wick.Body);
+            host.See(2, reed.Body);
+            ShadeSteps(turns, 49);
+            Assert.AreEqual((false, MobAct.Goes), (turns.Has(bird), Mobs[bird].Act));
+            ShadeSteps(turns, 1);
+            Assert.AreEqual((true, MobAct.Warns), (turns.Has(bird), Mobs[bird].Act));
+            host.MobTakenAway(bird);
+            Assert.IsFalse(turns.Has(bird));
+        }
+
+        [Test]
+        public void KindShadeAStandingPlayerNeedsAClearLineAndTheRightHeight()
+        {
+            MobState bird = Mobs[Bird(160)];
+            bool Covered(float x, float y) => KindShade.Covers(truth, bird, new Body(x, Ground + y, 1, 1));
+            Assert.IsTrue(Covered(157, 4));
+            Assert.IsFalse(Covered(156.9f, 1));
+            Assert.IsFalse(Covered(158, 4.1f));
+            Assert.IsTrue(Covered(163, 1));
+            Wall(161);
+            Assert.IsFalse(Covered(163, 1));
+        }
+
+        [Test]
+        public void KindShadeNeverVisitsAGhost()
+        {
+            Joined(1, 160);
+            Joined(2, 162);
+            host.Hurt(1, 100, HurtFrom.NoArmourHelps);
+            Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            int bird = Bird();
+            ShadeSteps(new AttackTurns(), 60);
+            Assert.AreEqual((MobAct.Goes, 142f), (Mobs[bird].Act, Mobs[bird].X));
+        }
     }
 }
