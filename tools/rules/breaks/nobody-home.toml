@@ -321,8 +321,10 @@ new = ''
 [[break]]
 name = "the shut stove stays a part and can be hit"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
-old = 'SetBossParts(NobodyHome.Number, new BossPart[0]);'
-new = ''
+old = '''
+openStove = 0;
+            TellHomeParts();'''
+new = 'openStove = 0;'
 
 [[break]]
 name = "two holders give four seconds"
@@ -443,8 +445,8 @@ new = ''
 [[break]]
 name = "his Slam takes nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '? NobodyHome.SlamDamage : 0,'
-new = '? 0 : 0,'
+old = ': NobodyHome.SlamDamage);'
+new = ': 0);'
 
 [[break]]
 name = "joining gives no more health"
@@ -515,7 +517,7 @@ new = ''
 [[break]]
 name = "the Slam spares whoever stands on the set"
 file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
-old = 'strips.Add(Level(from, to, floor + SetHigh));'
+old = 'strips.Add(Level(from, to, floor + NobodyHouse.SetHigh));'
 new = '{ }'
 
 [[break]]
@@ -539,8 +541,8 @@ new = 'time >= Warning'
 [[break]]
 name = "a part of the Slam hurts again"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'by.Part == 0 ? NobodyHome.SlamDamage : 0'
-new = 'NobodyHome.SlamDamage'
+old = 'home != null => by.Part == 0 ? danger.Takes : 0,'
+new = 'home != null => danger.Takes,'
 
 [[break]]
 name = "the ground under a chest breaks"
@@ -549,3 +551,181 @@ old = '''
 if (objects.IsProtected(spot))
                 return;'''
 new = ''
+
+[[break]]
+name = "a rider is hurt"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'bool hits = false;'
+new = 'bool hits = !isHit && house.SetCarries(from - house.Whole.X, own);'
+
+[[break]]
+name = "the carried body ends in the right wall"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Min(house.Inside.Right + 1 - body.Width / 2f, x)'
+new = 'x'
+
+[[break]]
+name = "the carried body ends in the left wall"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Max(house.Inside.X + body.Width / 2f, '
+new = '('
+
+[[break]]
+name = "the second Gust goes to the right again"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+isSetGoingRight = !gust.ToTheRight;
+'''
+new = ''
+
+[[break]]
+name = "the set comes back by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+setLeft = gust.ToTheRight ? NobodyHouse.SetFurthest : 0;
+'''
+new = ''
+
+[[break]]
+name = "the Slam looks for the set at the left"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'NobodyOrders.Slam(setLeft)'
+new = 'NobodyOrders.Slam(0)'
+
+[[break]]
+name = "a new fight finds the set where it was"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+setLeft = 0;
+            isSetGoingRight = true;'''
+new = 'isSetGoingRight = true;'
+
+[[break]]
+name = "a new fight goes the way of the old one"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+setLeft = 0;
+            isSetGoingRight = true;'''
+new = 'setLeft = 0;'
+
+[[break]]
+name = "he never Gusts"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'NobodyMove.Slam, NobodyMove.Gust);'
+new = 'NobodyMove.Slam);'
+
+[[break]]
+name = "the Gust takes as much as the Slam"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '? NobodyHome.GustDamage :'
+new = '? NobodyHome.SlamDamage :'
+
+[[break]]
+name = "the stove stands as long after a Gust"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+open = NobodyHome.OpenAfterGust;
+'''
+new = ''
+
+[[break]]
+name = "the set is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'var parts = new List<BossPart> { new BossPart((byte)NobodyPart.Set, setPart, 0, set.X, set.Y) };'
+new = 'var parts = new List<BossPart>();'
+
+[[break]]
+name = "no warning before the Gust"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Warn = 0.8f'
+new = 'Warn = 0.1f'
+
+[[break]]
+name = "the set slides faster"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Speed = 10;'
+new = 'Speed = 12;'
+
+[[break]]
+name = "the Gust goes on hurting"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = ' && time <= Length'
+new = ''
+
+[[break]]
+name = "only the start is warned"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Warned = Across(left, right);'
+new = 'Warned = Across(start, start + NobodyHouse.SetWide);'
+
+[[break]]
+name = "the Gust breaks what is placed"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Breaking(float time) => Nothing;'
+new = 'Breaking(float time) => Hurting(time);'
+
+[[break]]
+name = "the Gust hurts the top of the set"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'top = floor + NobodyHouse.SetHigh - Boss.Margin'
+new = 'top = floor + NobodyHouse.SetHigh'
+
+[[break]]
+name = "the Gust hurts into the doorway"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Max(left + Boss.Margin, house.Inside.X)'
+new = 'left + Boss.Margin'
+
+[[break]]
+name = "a jump does not end the ride"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'if (jumps || !stands)'
+new = 'if (!stands)'
+
+[[break]]
+name = "a Ghost is hit"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'if (!stands || since'
+new = 'if (since'
+
+[[break]]
+name = "it hits twice"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'else if (!isHit)'
+new = 'else'
+
+[[break]]
+name = "who is hit is not carried"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'hits = isHit = isCarried = true;'
+new = 'hits = isHit = true;'
+
+[[break]]
+name = "the carried body stays when going left"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Min(own.X, left - own.Width / 2f)'
+new = 'own.X'
+
+[[break]]
+name = "the rider is left behind"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'own = InTheRoom(own, own.X + left - from);'
+new = '{ }'
+
+[[break]]
+name = "the set holds nobody"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'Inside.Y + SetHigh)) <= Against'
+new = 'Inside.Y + 1)) <= Against'
+
+[[break]]
+name = "the set holds who is beside it"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '&& stands.X - stands.Width / 2f < to'
+new = ''
+
+[[break]]
+name = "the set holds under the shutter"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'Math.Max(Whole.X + left, Inside.X)'
+new = 'Whole.X + left'

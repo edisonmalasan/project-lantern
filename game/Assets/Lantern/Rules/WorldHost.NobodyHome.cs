@@ -27,7 +27,7 @@ namespace Lantern.Rules
             if (home == null)
                 return;
             homeFight = new BossFight(home.Holds, NobodyHome.HealsAfter);
-            homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam);
+            homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam, NobodyMove.Gust);
             SetBoss(isWon ? new BossState(NobodyHome.Number, home.Whole, BossPhase.Beaten, clock, 1, 0, 0) : Whole(BossPhase.Waiting, 1));
         }
 

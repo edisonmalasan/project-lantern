@@ -399,12 +399,13 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 
 ### Nobody Home
 
-`docs/sandbox/ticket-nobody-home.md`, boss 3 (#93). In `Lantern/Rules`; so far slices 2L-1 and 2L-2: the house, the shutters, what comes back, outside, the stove, his health and the Slam. The game does not use it yet.
+`docs/sandbox/ticket-nobody-home.md`, boss 3 (#93). In `Lantern/Rules`; so far slices 2L-1 to 2L-3: the house, the shutters, what comes back, outside, the stove, his health, the Slam and the Gust. The game does not use it yet.
 
 - The Host drives him by itself (`WorldHost.NobodyHome.cs`): nobody calls `SetBoss` for him. `NobodyHouse.Find` knows the house by the two hooks and the frame in the saved Plan.
 - Each PC moves only its own player, with `new NobodyHouse(state.Place)`: `OutOfTheDoorway` in every step, `LetIn` with the way they walk and whether they stand. Also for the picture: `ShowsHomeIn`, `View`, `Smokes` and `IsLit`. All its moves are still to be wired up.
 - Whoever lets Mobs appear asks `WorldHost.KeepsMobsOut` beside `MobSpawning.MayAppear`.
 - An order of his is made into the attack with `NobodyOrders.Strike`, as Great-Uncle Gulp's is. A new attack is a move in `NobodyMove`, a `BossStrike`, its damage in the Host and one more in what `NobodyChooser` is given as built. His stove is a Boss Part only while it is open; the Host takes off what hits it, so `BossStruck` does not hear of him.
+- **The set** rests where its Boss Part says: `NobodyHouse.SetLeft(parts)`, a column. While a Gust is on, ask `NobodyGust.LeftAt` with the time since the warning began. `Set` is its box, and `SetCarries` whether somebody stands on it: a Platform, on each PC. In a Gust every PC keeps one `GustRide` for its own player and calls `Step` after their movement; on its one hit it says `WorldGuest.BeHit`. Its movement on the set at rest and its picture are still to be written.
 - A win so far only leaves him beaten and saved: the shutters open, nothing is given, and `IsStillToLeave` stays true for slice 7.
 
 ### Find each other
