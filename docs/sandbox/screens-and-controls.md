@@ -355,7 +355,7 @@ It fills the whole screen, because you cannot read half a map. It closes when yo
 
 ```
 +--------------------------------------------------------------+
-|  (face)  "Mind the third step."                              |
+|  (face)  "Fresh today. I can't promise which today."          |
 |          [Shop]   [Have a thing tuned]  [Quest]   [Bye]      |
 |--------------------------------------------------------------|
 |  They sell                    |  You sell                    |
