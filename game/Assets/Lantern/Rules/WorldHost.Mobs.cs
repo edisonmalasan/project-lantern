@@ -169,7 +169,8 @@ namespace Lantern.Rules
         private void Remove(int mob, MobEnd how)
         {
             MobsThere.Remove(mob);
-            tracks.Remove(mob);
+            if (tracks.Remove(mob, out TrackPack pack))
+                pack.Gone(mob, clock);
             mobPulledAt.Remove(mob);
             spunAt.Remove(mob);
             oaks.Remove(mob);
