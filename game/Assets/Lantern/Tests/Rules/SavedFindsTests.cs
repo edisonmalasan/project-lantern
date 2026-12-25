@@ -283,8 +283,9 @@ namespace Lantern.Tests.Rules
         {
             SavedCharacter rich = Rich();
             byte[] file = FileOf(rich), end = End(rich);
-            byte[] start = file.Take(file.Length - 4 - end.Length).ToArray();
-            Assert.AreEqual(file, Closed(start.Concat(end).ToArray()), "This is how it is written.");
+            // Behind it lies only the face, of version 9.
+            byte[] face = new byte[3], start = file.Take(file.Length - 4 - face.Length - end.Length).ToArray();
+            Assert.AreEqual(file, Closed(start.Concat(end).Concat(face).ToArray()), "This is how it is written.");
 
             foreach (byte version in new byte[] { 2, 3 })
                 Assert.AreEqual("coins 0, flames 0, misses 0, given , cards , owed  and 0 coins, iron 5", Text(OpenCharacter(OfVersion(version, start))));

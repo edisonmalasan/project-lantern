@@ -131,7 +131,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// It is in every file, so that an older game leaves alone what it cannot know. Raise it by one whenever a
-        /// file may hold something that it could not hold before: a new Item, Block, wall, shape, mark or Tuning, or a
+        /// file may hold something that it could not hold before: a new Item, Block, wall, shape, mark, Tuning, mask or flame, or a
         /// larger stack. A test says so if you forget.
         /// 2 is shared: the Items of the first World (#45) and what the World maker brings (#46) both made it 2, and no
         /// player ever had either. Whoever is merged second keeps 2 and joins the lists in SavesTests.
@@ -141,7 +141,7 @@ namespace Lantern.Rules
         /// 5 is shared by all that came after the last game with players: the first Armour (#76), the things of the meadow Mobs
         /// (#70), what Great-Uncle Gulp gives (#74), the places of the Long Meadow (#72), Peg (#73), the ground of the side lands (#81),
         /// what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85), the Reel with
-        /// Old Hush's memory lamp (#86), and the built back walls with the first hammer (#89).
+        /// Old Hush's memory lamp (#86), the built back walls with the first hammer (#89), and the faces (#88).
         /// </summary>
         public const ushort KnownKinds = 5;
 

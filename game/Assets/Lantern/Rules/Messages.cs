@@ -127,7 +127,8 @@ namespace Lantern.Rules
         LandedSoft = 124,
         Uncles = 125,
         Rolled = 126,
-        Ball = 127
+        Ball = 127,
+        Face = 128
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
