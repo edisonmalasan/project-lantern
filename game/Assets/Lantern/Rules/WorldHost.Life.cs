@@ -133,7 +133,7 @@ namespace Lantern.Rules
                 return 0;
             // A letter must belong to this throw. Count the throw once for this player, but tell them which letter hit.
             bool letter = by.Of == HurtOf.Mob && danger.Mob.Kind == MobKind.LostPostman;
-            if (letter && (by.LetterShot < 0 || by.LetterShot >= ((FanShape)danger.Mob.Attack).Shots))
+            if (letter && !LostPostman.HasLetter(by.LetterShot))
                 return 0;
             if (!asked.Guest.HurtBefore.Add(letter ? by.Whole : by) || IsInside(asked.Player, struck))
                 return 0;

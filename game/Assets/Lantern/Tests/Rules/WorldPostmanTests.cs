@@ -21,7 +21,7 @@ namespace Lantern.Tests.Rules
             MobWay way = MobWalking.Keep(truth, line, here, player, new[] { player });
             Assert.AreEqual(direction, Math.Sign(way.Next.X - here.X));
             var attack = MobAttack.Of(line);
-            Assert.AreEqual(direction == 0, attack.Start());
+            Assert.AreEqual(direction == 0, LostPostman.StartThrow(attack, line.BodyAt(here), player));
             if (direction != 0)
                 return;
             Assert.IsFalse(attack.Passes(0.59));
@@ -37,7 +37,8 @@ namespace Lantern.Tests.Rules
         [TestCase(9, false)]
         public void AJumpBetweenThePostmansLettersNeedsNineBlocks(int away, bool hit)
         {
-            var fan = new MothFan(150, Ground + 5, 162, Ground + 5, (FanShape)Mob.Of(MobKind.LostPostman).Attack);
+            var it = new MobState(MobKind.LostPostman, 150, Ground + 5, true);
+            MothFan fan = LostPostman.Letters(it.Doing(MobAct.Strikes, now, 162, it.Y));
             // Feet just above the middle letter. Let the upper one go all the way past.
             var player = new Body(150 + away, Ground + 6.11f, 0.8f, 1.8f);
             bool touched = false;
@@ -54,7 +55,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ThePostmansLowestLetterMeetsTheGroundAboutThreeBlocksAway()
         {
-            var fan = new MothFan(150, Ground + 0.9f, 160, Ground + 0.9f, (FanShape)Mob.Of(MobKind.LostPostman).Attack);
+            var it = new MobState(MobKind.LostPostman, 150, Ground + 0.9f, true);
+            MothFan fan = LostPostman.Letters(it.Doing(MobAct.Strikes, now, 160, it.Y));
             for (int step = 0; step < 100; step++)
                 fan.Passes(truth, 0.005);
             Assert.AreEqual((false, true, true), (fan.IsFlying(0), fan.IsFlying(1), fan.IsFlying(2)));
@@ -65,7 +67,7 @@ namespace Lantern.Tests.Rules
         public void ThePostmansFanNamesTheLetterThatTouchedMe()
         {
             var it = new MobState(MobKind.LostPostman, 150, Ground + 5, false);
-            var fan = new MothFan(it.X, it.Y, 162, it.Y, (FanShape)it.Line.Attack);
+            MothFan fan = LostPostman.Letters(it.Doing(MobAct.Strikes, now, 162, it.Y));
             fan.Passes(truth, 0.6);
             for (int i = 0; i < 3; i++)
             {
@@ -79,6 +81,8 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => HurtBy.Letter(1, it, 3));
             var lamp = new MobState(MobKind.MothLamp, 150, Ground + 5, false);
             Assert.Throws<ArgumentException>(() => HurtBy.Letter(1, lamp, 0));
+            Assert.Throws<ArgumentException>(() => LostPostman.Letters(it));
+            Assert.Throws<ArgumentException>(() => LostPostman.Letters(lamp.Doing(MobAct.Strikes, now)));
         }
 
         [Test]
@@ -88,12 +92,12 @@ namespace Lantern.Tests.Rules
             int id = Postman();
             Play(0.5);
             Strike(reed, id);
-            Mobs.Set(id, Mobs[id].At(171, Ground + 0.9f, true));
+            Mobs.Set(id, Mobs[id].At(171, Ground + 1.5f, true));
             Pc friend = Joined(2, 162.5f);
             MobState seen = friend.Guest.Mobs[id];
             Assert.AreEqual(MobAct.Strikes, seen.Act);
             Assert.AreEqual(171f, seen.X);
-            var fan = new MothFan(seen.X, seen.Y, seen.AimX, seen.AimY, (FanShape)seen.Line.Attack);
+            MothFan fan = LostPostman.Letters(seen);
             Assert.AreEqual((170.5f, Ground + 0.9f), fan.At(1), "it left before he moved");
             fan.Passes(truth, 0.2);
             Assert.Less(fan.At(1).X, 169, "he aimed to the left");
@@ -157,7 +161,7 @@ namespace Lantern.Tests.Rules
             int id = Postman();
             Play(0.5);
             HurtBy by = Strike(friend, id);
-            var fan = new MothFan(170, Ground + 1, 160, Ground + 1, (FanShape)Mobs[id].Line.Attack);
+            MothFan fan = LostPostman.Letters(reed.Guest.Mobs[id]);
             reed.Guest.ShotStopped += (what, shot) =>
             {
                 if (what.Equals(by))

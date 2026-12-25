@@ -127,18 +127,6 @@ old = 'it.Kind != MobKind.LostPostman'
 new = 'it.Kind == MobKind.None'
 
 [[break]]
-name = "a fourth letter can be named"
-file = "game/Assets/Lantern/Rules/Life.cs"
-old = 'shot >= ((FanShape)it.Line.Attack).Shots'
-new = 'shot > ((FanShape)it.Line.Attack).Shots'
-
-[[break]]
-name = "a negative shot can be named"
-file = "game/Assets/Lantern/Rules/Life.cs"
-old = 'shot < 0 || shot >='
-new = 'shot >='
-
-[[break]]
 name = "all three letters hurt the same player"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = 'HurtBefore.Add(letter ? by.Whole : by)'
@@ -151,19 +139,73 @@ old = 'when letter => danger.Mob.Hit'
 new = 'when letter => danger.Mob.HeavyHit'
 
 [[break]]
-name = "the whole throw can claim a hit without a letter"
-file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'by.LetterShot < 0'
-new = 'by.LetterShot < -2'
-
-[[break]]
-name = "a fourth letter hurts"
-file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'by.LetterShot >='
-new = 'by.LetterShot >'
-
-[[break]]
 name = "the Host forgets which letter hit"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = 'TellHurt(asked.Guest, by, hurts'
 new = 'TellHurt(asked.Guest, by.Whole, hurts'
+
+[[break]]
+name = "a fourth letter can be named"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'shot < Fan.Shots'
+new = 'shot <= Fan.Shots'
+
+[[break]]
+name = "a negative shot can be named"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'shot >= 0 && shot <'
+new = 'shot <'
+
+[[break]]
+name = "the whole throw can claim a hit without a letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'letter && !LostPostman.HasLetter(by.LetterShot)'
+new = 'letter && by.Part != 0 && !LostPostman.HasLetter(by.LetterShot)'
+
+[[break]]
+name = "the Host accepts a fourth letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'letter && !LostPostman.HasLetter(by.LetterShot)'
+new = 'letter && by.Part != 5 && !LostPostman.HasLetter(by.LetterShot)'
+
+[[break]]
+name = "he starts a throw five Blocks away"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'square >= Line.KeepsFrom * Line.KeepsFrom'
+new = 'square >= 25'
+
+[[break]]
+name = "he starts a throw beyond eleven"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'square <= Line.KeepsTo * Line.KeepsTo'
+new = 'square <= 144'
+
+[[break]]
+name = "the warning never begins"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = '&& attack.Start()'
+new = '&& attack.Phase == AttackPhase.Ready'
+
+[[break]]
+name = "letters leave where he has walked to"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'it.FromX, it.FromY'
+new = 'it.X, it.Y'
+
+[[break]]
+name = "he always throws level"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'it.AimX, it.AimY'
+new = 'it.AimX, it.FromY'
+
+[[break]]
+name = "letters come out before the throw"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = ' || it.Act != MobAct.Strikes'
+new = ''
+
+[[break]]
+name = "the Moth Lamp throws letters too"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'it.Kind != MobKind.LostPostman || '
+new = ''

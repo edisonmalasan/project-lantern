@@ -59,7 +59,7 @@ namespace Lantern.Rules
         {
             if (it.Kind != MobKind.LostPostman)
                 throw new ArgumentException("Only the Lost Postman throws letters.", nameof(it));
-            if (shot < 0 || shot >= ((FanShape)it.Line.Attack).Shots)
+            if (!LostPostman.HasLetter(shot))
                 throw new ArgumentOutOfRangeException(nameof(shot));
             return new HurtBy(HurtOf.Mob, mob, it.Since, (byte)(FirstLetter + shot));
         }
