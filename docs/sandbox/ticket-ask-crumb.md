@@ -192,7 +192,7 @@ Crumb goes away by themselves only when a room is ready. Without this rule the b
 - **If the room is lost meanwhile,** there is nothing to wait for. A new room begins a new 10 seconds.
 - Before the first step the room is looked at again, as 2G says. The door's card says from the beginning that Crumb is coming.
 - Falling waits for nobody.
-- For Crumb only. Ticket 2J says whether Peg does the same.
+- **One rule for every Resident:** Peg does the same ([2J](ticket-peg.md#3-pegs-room)). Each has their own 10 seconds.
 
 ### 11. What is saved
 

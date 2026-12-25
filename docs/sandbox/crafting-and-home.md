@@ -422,7 +422,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 
 ### Quests, steps 2 to 4
 
-**The first Quest of each** finishes what they were in the middle of. It has no time limit, everybody in the World may help, and every player who did gets the whole reward, once in each World.
+**The first Quest of each** finishes what they were in the middle of. It has no time limit, everybody in the World may help, and every player who is in the World at that moment gets the whole reward, once in each World.
 
 | Who | What you do | Done when | You get |
 |---|---|---|---|
