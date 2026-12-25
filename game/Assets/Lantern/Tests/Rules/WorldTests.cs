@@ -457,6 +457,25 @@ namespace Lantern.Tests.Rules
         private static T Last<T>() where T : Enum => Enum.GetValues(typeof(T)).Cast<T>().Last();
 
         [Test]
+        public void PaintIsTwoMoreRowsInAChunkEvenWhenNothingIsPainted()
+        {
+            var world = new World(32, 32);
+            var spot = new Spot(3, 5);
+            world[spot] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            byte[] bare = world.Pack(new Chunk(0, 0));
+            Assert.AreEqual(2, bare[0]);
+            int i = 5 * 32 + 3;
+            byte[] painted = Forged(bare, blocks: rows =>
+            {
+                Assert.AreEqual(8 * Spots, rows.Length);
+                rows[i + 6 * Spots] = 27;
+                rows[i + 7 * Spots] = 13;
+            }, length: 8 * Spots);
+            world.Unpack(painted);
+            Assert.AreEqual(painted, world.Pack(new Chunk(0, 0)));
+        }
+
+        [Test]
         public void AChunkSavedByTheFirstVersionStillOpens()
         {
             // Written down on 2026-12-24. Never make it again: it stands for the Worlds players already have.
