@@ -1,0 +1,9 @@
+# The one entry of prices.toml that came after its count.
+
+[[break]]
+name = "what Crumb does not take is taken stronger"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''
+if (paid.Why != NoSale.None)
+                return paid;'''
+new = ''
