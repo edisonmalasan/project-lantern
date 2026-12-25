@@ -80,11 +80,62 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(100, Life(2).Health);
             host.See(1, one.Body);
             ShadeSteps(turns, 1);
-            Assert.AreEqual((36, 48, false), (Life(1).Health, Life(2).Health, turns.Has(bird)));
+            Assert.AreEqual((38, 48, false), (Life(1).Health, Life(2).Health, turns.Has(bird)));
             ShadeSteps(turns, 99);
             Assert.AreEqual((MobAct.Rests, 52), (Mobs[bird].Act, Life(2).Health));
             ShadeSteps(turns, 1);
             Assert.AreEqual(MobAct.Goes, Mobs[bird].Act);
+        }
+
+        [Test]
+        public void KindShadeOnlyItsHeadAndLegsStopABlow()
+        {
+            int bird = Bird(160);
+            MobState up = Mobs[bird], low = up.Doing(MobAct.Rests, now);
+            HitTarget? At(MobState it, float x, float y, float width = 0.02f) =>
+                KindShade.Touches(bird, it, new Body(160 + x, Ground + y, width, 0.02f));
+            Assert.IsNull(At(up, 0, 2.5f));
+            Assert.IsNull(At(up, 0, 0.5f));
+            Assert.IsNull(At(up, 0.65f, 2.05f));
+            Assert.IsNull(At(up, 0.45f, 1));
+            Assert.IsNull(At(up, -0.82f, 1));
+            Assert.IsNull(At(low, 0, 3.5f));
+            Assert.AreEqual(HitTarget.Mob(bird, 1), At(up, -0.65f, 1));
+            Assert.AreEqual(HitTarget.Mob(bird, 2), At(low, 0.65f, 1));
+            Assert.AreEqual(HitTarget.Mob(bird), At(up, 0, 3.5f));
+            Assert.AreEqual(HitTarget.Mob(bird), At(low, 0, 0.5f, 2));
+        }
+
+        [Test]
+        public void KindShadeOneSwingTakesTwentyFromTheLowHeadEvenAcrossALeg()
+        {
+            Pc reed = Joined(1, 159, Armed());
+            int bird = Bird(160);
+            Mobs.Set(bird, Mobs[bird].Doing(MobAct.Rests, now));
+            Blow blow = Swing(reed);
+            Hit(reed, blow, KindShade.Touches(bird, Mobs[bird], new Body(160, Ground + 0.5f, 2, 1)).Value);
+            Hit(reed, blow, HitTarget.Mob(bird, 1));
+            Fight(0.6);
+            Assert.AreEqual(60, Mobs[bird].Health);
+            Hit(reed, Swing(reed), HitTarget.Mob(bird, 2));
+            Fight(0.6);
+            Assert.AreEqual(50, Mobs[bird].Health);
+        }
+
+        [Test]
+        public void KindShadeTheHostChecksThePartItselfAndRefusesInventedOnes()
+        {
+            Pc reed = Joined(1, 156, Armed());
+            int bird = Bird(160), other = Dummy(157, 40);
+            Blow blow = Swing(reed);
+            Hit(reed, blow, HitTarget.Mob(other, 1));
+            Hit(reed, blow, HitTarget.Mob(bird, 3));
+            Hit(reed, blow, HitTarget.Mob(bird, 2));
+            Fight(0.6);
+            Assert.AreEqual((80, 40), (Mobs[bird].Health, Mobs[other].Health));
+            Hit(reed, Swing(reed), HitTarget.Mob(bird, 1));
+            Fight(0.6);
+            Assert.AreEqual(70, Mobs[bird].Health);
         }
     }
 }

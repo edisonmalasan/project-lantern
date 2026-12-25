@@ -67,5 +67,7 @@ namespace Lantern.Rules
                             bottom = Math.Min(top, y + 1);
             return new Body(bird.X, (top + bottom) / 2, 1, top - bottom);
         }
+
+        public static HitTarget? Touches(int id, MobState bird, Body blow) => HitTarget.Mob(id);
     }
 }
