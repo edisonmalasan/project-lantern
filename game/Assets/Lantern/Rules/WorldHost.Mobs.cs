@@ -171,6 +171,7 @@ namespace Lantern.Rules
 
         private void Remove(int mob, MobEnd how)
         {
+            caravans.Remove(mob);
             ReleaseCamel(mob);
             camels.Remove(mob);
             halves.Remove(mob);

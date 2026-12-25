@@ -425,6 +425,7 @@ namespace Lantern.Rules
             PlayBoxes();
             LetThemLive();
             LetThemGetUp();
+            StepCaravans(passed);
             TellBossesHealth();
             TellWorn();
             TellDoors();
