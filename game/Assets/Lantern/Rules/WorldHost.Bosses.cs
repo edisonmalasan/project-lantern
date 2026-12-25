@@ -248,6 +248,47 @@ namespace Lantern.Rules
                 }
         }
 
+        /// <summary>
+        /// Old Hush is beaten: at his first win in this World his memory lamp comes into his hall, and whoever touches it has
+        /// the Reel. Say it in the same step as WorldBosses.IsBeaten, at each win. A World in which he was beaten before gets
+        /// it by itself when it is opened.
+        /// </summary>
+        public void HushLeavesHisLamp(HushHall hall)
+        {
+            if (!lasting.IsStillToLeave(Hush.Number))
+                return;
+            MakeRoom(hall.Memory);
+            objects.Put(new WorldObject(ObjectKind.MemoryLamp, hall.Memory));
+            lasting.HasLeft(Hush.Number);
+            TellObjects(Chunk.Of(hall.Memory));
+        }
+
+        // What players put there lies there as things, and all that was in a chest too. A planted Street Lamp and a Grumpy Box
+        // may stay: they are in nobody's way, and go back to their player.
+        private void MakeRoom(Spot spot)
+        {
+            Block block = world[spot];
+            if (block.Kind != BlockKind.None)
+            {
+                loose.Add(Item.Dug(block), spot);
+                world[spot] = block.Dug();
+                TellChanged(spot, null);
+                foreach (Drop drop in objects.LetGo(spot, loose))
+                    TellObjects(Chunk.Of(drop.Spot));
+            }
+            if (!(objects[spot] is WorldObject it))
+                return;
+            for (int place = 0; it.Chest != null && place < Chest.Places; place++)
+                if (!it.Chest[place].IsNothing)
+                {
+                    loose.Add(it.Chest[place], spot);
+                    it.Chest.Put(place, default);
+                }
+            it.Chest?.TakeAway();
+            objects.Fall(it, loose);
+            TellObjects(Chunk.Of(it.Spot));
+        }
+
         private BossThere There(int boss) =>
             bosses.TryGetValue(boss, out BossThere there) ? there : throw new InvalidOperationException("There is no such boss.");
 

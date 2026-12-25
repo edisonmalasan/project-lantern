@@ -201,6 +201,8 @@ namespace Lantern.Rules
             // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
             // first save.
             GroundGoesBackNow();
+            if (plan != null)
+                HushLeavesHisLamp(new HushHall(plan.Belfry));
         }
 
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>

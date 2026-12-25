@@ -98,6 +98,8 @@ namespace Lantern.Rules
         LamplighterBoots = 85,
         RestPotion = 86,
         SleepyBells = 87,
+        /// <summary>Never in a bag: a character has it or not, SavedCharacter.HasReel.</summary>
+        Reel = 88,
         // 88 to 99 are given out: docs/STATE.md.
         DandelionDown = 100,
         RoundEyes = 101
@@ -222,8 +224,9 @@ namespace Lantern.Rules
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
             new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
-            // Not here yet: 88 to 99.
-            null, null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.Reel, "Reel", ItemGroup.Other, 2, Some),
+            // Not here yet: 89 to 99.
+            null, null, null, null, null, null, null, null, null, null, null,
             new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
             new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some)
         };

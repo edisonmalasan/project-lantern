@@ -44,7 +44,9 @@ namespace Lantern.Rules
         /// <summary>Great-Uncle Gulp's. One stands on it as on a Platform, and under it.</summary>
         Boat = 28,
         /// <summary>His too, with a hook at its top. It is never felled, and has no apples any more.</summary>
-        AppleTree = 29
+        AppleTree = 29,
+        /// <summary>Old Hush's, in his hall once he was beaten there. It gives the Reel, and nobody wakes at it.</summary>
+        MemoryLamp = 30
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -98,7 +100,8 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper),
             new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground),
             new ObjectType(ObjectKind.Boat, Uncle.BoatWide, Uncle.BoatHigh, Hold.Ground, ItemKind.Boat),
-            new ObjectType(ObjectKind.AppleTree, Uncle.TreeWide, Uncle.TreeHook + 1, Hold.Ground, ItemKind.AppleTree, holdsThread: true) { Head = PondHead.Round }
+            new ObjectType(ObjectKind.AppleTree, Uncle.TreeWide, Uncle.TreeHook + 1, Hold.Ground, ItemKind.AppleTree, holdsThread: true) { Head = PondHead.Round },
+            new ObjectType(ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining }
         };
 
         public readonly ObjectKind Kind;
