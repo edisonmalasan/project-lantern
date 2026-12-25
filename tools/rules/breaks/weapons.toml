@@ -18,7 +18,7 @@ new = '''
 [[break]]
 name = "only a late enough press is remembered"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'if (begins || now >= readyAt - Remember - Same)'
+old = 'if (counts)'
 new = 'if (now > 0)'
 
 [[break]]

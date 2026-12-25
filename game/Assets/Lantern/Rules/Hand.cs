@@ -154,15 +154,16 @@ namespace Lantern.Rules
         {
             Run(at);
             bool asBig = withHeal && weapon.Big != null;
-            if (asBig && !canPay())
+            // Too early in a rest, a press is nothing at all.
+            bool begins = !busy, counts = begins || now >= readyAt - Remember - Same;
+            if (asBig && counts && !canPay())
             {
                 Say(new HandEvent(HandEventKind.Puff, now, 0, 1, true));
                 return Heard();
             }
             held = true;
             judged ??= now;
-            bool begins = !busy;
-            if (begins || now >= readyAt - Remember - Same)
+            if (counts)
             {
                 if (asBig)
                     Say(new HandEvent(HandEventKind.EndsHeal, now, 0, 1, true));

@@ -179,8 +179,9 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void APressTooEarlyInARestDoesNothingAtAll()
+        public void APressTooEarlyInARestDoesNothingAtAll([Values(2, 3)] int has)
         {
+            light = has;
             Press(0, withHeal: false);
             Release(0.01);
             heard.Clear();
@@ -291,8 +292,12 @@ namespace Lantern.Tests.Rules
 
         [TestCase(0.75f, 0f, true)]
         [TestCase(0.85f, 0f, false)]
+        [TestCase(-0.75f, 0f, true)]
+        [TestCase(-0.85f, 0f, false)]
         [TestCase(0f, 1.05f, true)]
         [TestCase(0f, 1.15f, false)]
+        [TestCase(0f, -1.05f, true)]
+        [TestCase(0f, -1.15f, false)]
         public void ItHitsWhateverIsInItsBox(float across, float up, bool hits)
         {
             // It is 0.8 by 1.4, and so far away is the middle of something 0.8 by 0.8.
@@ -428,6 +433,17 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(arrived.Any(one => one.Target.IsFriend));
         }
 
+        [Test]
+        public void StraightOnTooTheyLeaveOneAfterTheOther()
+        {
+            enemies.Clear();
+            enemies.Add((Near, Small(14.5f)));
+            Fly(new MothRush(Big(ItemKind.PorchLight), null, 100), Flat(), 0.01);
+            Assert.AreEqual(8, arrived.Count);
+            for (int i = 1; i < 8; i++)
+                Assert.AreEqual(i * 0.08, arrived[i].At - arrived[0].At, 0.011);
+        }
+
         [TestCase(18.7f, 8)]
         [TestCase(19.1f, 0)]
         public void WhatIsFurtherThanEightTheyDoNotReach(float x, int hits)
@@ -529,6 +545,7 @@ namespace Lantern.Tests.Rules
                 new WeaponHit(Anna, 1, boss ? HitTarget.Boss(0) : HitTarget.Mob(enemy), 100.1, piece), Small(x, y), world, 100.1);
             Assert.AreEqual(HitRefusal.UnknownUse, Hit(Near, 13, 5.4f, 4).Refusal);
             Assert.AreEqual(HitRefusal.TooFar, Hit(Near, 4.5f, 5.4f, 0).Refusal, "that is the other side");
+            Assert.AreEqual(HitRefusal.TooFar, Hit(Near, 14.5f, 5.4f, 1).Refusal, "and so is that, of the line to the left");
             HitAnswer left = Hit(Near, 6.5f, 5.4f, 1);
             Assert.AreEqual((HitRefusal.None, 60, 0), (left.Refusal, left.Damage, left.Light));
             Assert.AreEqual(HitRefusal.AlreadyHit, Hit(Near, 10.5f, 7f, 2).Refusal);

@@ -15,7 +15,7 @@ new = 'weapon.Big != null'
 [[break]]
 name = 'too little Light at the press'
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'if (asBig && !canPay())'
+old = 'if (asBig && counts && !canPay())'
 new = 'if (false)'
 
 [[break]]
@@ -476,3 +476,21 @@ old = '''
 new = '''
             writer.Write(false);
 '''
+
+[[break]]
+name = 'a press too early makes no puff'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'if (asBig && counts && !canPay())'
+new = 'if (asBig && !canPay())'
+
+[[break]]
+name = 'after a lost fight the last cast is forgotten'
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'guests[player].LastCast = LifeNow.NoCast;'
+new = ''
+
+[[break]]
+name = 'a big flame hits as far down as it is'
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'X - BigSpark.FlameWide / 2, Y - BigSpark.FlameHigh / 2'
+new = 'X - BigSpark.FlameWide / 2, Y'

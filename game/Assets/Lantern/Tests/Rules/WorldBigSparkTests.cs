@@ -102,6 +102,59 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoseUsesAreCountedFromTheStartAgainKeepsTheirLightRight([Values] bool leaves)
+        {
+            Pc reed = Attacker(false, 160.5f, ItemKind.PocketCandle);
+            lastUse = 20;
+            ThrowsLight(reed, ItemKind.PocketCandle);
+            Fight(0.5);
+            Assert.AreEqual((0, 21), (Life(1).Light, reed.Guest.Lives[1].LastCast));
+            if (leaves)
+            {
+                Leave(reed);
+                reed = Attacker(false, 160.5f, ItemKind.PocketCandle);
+            }
+            else
+            {
+                HushFights();
+                host.Hurt(1, 100, HurtFrom.Boss);
+                host.StartAgain(new[] { 1 });
+                Play(4);
+                Assert.AreEqual(LifeState.Stands, Life(1).State);
+            }
+            host.GiveLight(1, 6 - Life(1).Light);
+            Fight(0.5);
+            Assert.AreEqual((6, LifeNow.NoCast), (reed.Guest.LightLeft, reed.Guest.Lives[1].LastCast));
+            // On its way when they throw their first.
+            host.GiveLight(1, 1);
+            lastUse = 0;
+            ThrowsLight(reed, ItemKind.PocketCandle);
+            var left = new List<int> { reed.Guest.LightLeft };
+            Fight(0.5, () => left.Add(reed.Guest.LightLeft));
+            CollectionAssert.AreEqual(new[] { 3, 4 }, left.Distinct());
+            Assert.AreEqual((4, 4), (Life(1).Light, left.Last()));
+        }
+
+        [Test]
+        public void ABigFlameHitsABossAndHisPartAsOne([Values] bool partFirst)
+        {
+            Pc reed = Joined(1, 160.5f, Armed(ItemKind.PocketCandle));
+            HushFights();
+            host.SeeBoss(Hush.Number, new Body(162, Ground + 1.5f, 2.4f, 3.2f), new Body(162, Ground + 1, 0.8f, 0.8f));
+            host.BossStruck = (target, player, damage) => damage;
+            Fight(0.5);
+            HitTarget him = HitTarget.Boss(Hush.Number), part = HitTarget.BossPart(Hush.Number);
+            var answers = AnswersOf(reed);
+            Blow blow = ThrowsLight(reed, ItemKind.PocketCandle);
+            Fight(0.2);
+            Hit(reed, blow, partFirst ? part : him);
+            Hit(reed, blow, partFirst ? him : part);
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { (HitRefusal.None, 40), (HitRefusal.AlreadyHit, 0) },
+                answers.Select(one => (one.Answer.Refusal, one.Answer.Damage)));
+        }
+
+        [Test]
         public void AHealAndLightOnItsWayToAFriendEndAndTakeNothing([Values] bool passes, [Values] bool isTheHosts)
         {
             Pc reed = Attacker(isTheHosts, 160.5f, ItemKind.PocketCandle), friend = Joined(2, 163.5f);
