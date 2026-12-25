@@ -317,7 +317,7 @@ old = ' && !IsInAJump(column, row)'
 new = ''
 
 [[break]]
-name = "the silt lies down before the streams"
+name = "no stream beds in a larger World"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
 old = '''
             if (isLarger)

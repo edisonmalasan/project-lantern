@@ -25,6 +25,10 @@ namespace Lantern.Tests.Rules
             public Block At(int x, int y) => Made.World[SpotOf(x, y)];
             public bool IsReserved(int x, int y) => Made.Plan.Reserved.Any(area => area.Contains(SpotOf(x, y)));
 
+            // What a kind of chamber puts in it, in its floor and in its ceiling: ChamberKindsTests.
+            public bool IsOfAChamber(int x, int y) => Made.Plan.Chambers.Any(chamber =>
+                chamber.Kind != ChamberKind.None && chamber.Inside.Around(0, 3).Contains(SpotOf(x, y)));
+
             public BlockKind Ground => IsWhitewood ? BlockKind.FrozenSoil : BlockKind.Sandstone;
             public BlockKind Top => IsWhitewood ? BlockKind.Snow : BlockKind.Sand;
             public WallKind Wall => IsWhitewood ? WallKind.FrozenSoil : WallKind.Sandstone;
@@ -149,7 +153,8 @@ namespace Lantern.Tests.Rules
                     seen.Add(reach);
                     // Past the border nothing of the land, and before it nothing of the Meadow.
                     for (int past = x + 1; past <= 230; past++)
-                        Assert.IsFalse(side.Counts(side.At(past, y).Kind), $"{side.Of}: {past}, {y}");
+                        if (!side.IsOfAChamber(past, y))
+                            Assert.IsFalse(side.Counts(side.At(past, y).Kind), $"{side.Of}: {past}, {y}");
                     for (int inside = 190; inside <= Math.Min(x, 207); inside++)
                         Assert.AreNotEqual(BlockKind.MeadowSoil, side.At(inside, y).Kind, $"{side.Of}: {inside}, {y}");
                     if (y >= 177)
