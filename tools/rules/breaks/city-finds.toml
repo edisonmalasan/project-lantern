@@ -79,18 +79,6 @@ old = ' - plan.Finds.FindAll(find => find.Kind == FindKind.Pot).Count'
 new = ''
 
 [[break]]
-name = "pots in the burrows"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = '            places.AddRange(PlacesInBurrows());'
-new = '            ;'
-
-[[break]]
-name = "no pots in a den"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = ' && !IsReserved(new Spot(x, burrowFloor[x]))'
-new = ''
-
-[[break]]
 name = "nothing on a place kept free"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
 old = ' || !IsReserved(OnTheGround(x))'

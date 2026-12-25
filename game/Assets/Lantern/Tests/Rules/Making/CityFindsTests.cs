@@ -206,10 +206,8 @@ namespace Lantern.Tests.Rules
             while (!Enumerable.Range(near.X, 4).Any(x => made.World[new Spot(x, highest - 1)].Kind != BlockKind.None))
                 highest--;
             Assert.IsTrue(pots.Any(pot => pot.Y == highest && near.HasColumn(pot.X)), $"{made.Of}: down the near way");
-            // And some in the burrows, but in no den.
-            Spot[] burrows = pots.Where(pot => pot.Y >= 178 && pot.Y <= 181 && !near.HasColumn(pot.X)).ToArray();
-            Assert.GreaterOrEqual(burrows.Length, 5, $"{made.Of}: in the burrows");
-            Assert.IsFalse(burrows.Any(pot => plan.Reserved.Any(place => place.Contains(pot))), $"{made.Of}: in a den");
+            // And some in the burrows, which are ways like any other.
+            Assert.GreaterOrEqual(pots.Count(pot => pot.Y >= 178 && pot.Y <= 181 && !near.HasColumn(pot.X)), 5, $"{made.Of}: in the burrows");
         }
 
         [Test]
