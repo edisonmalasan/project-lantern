@@ -209,6 +209,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((MobAct.WoundPot, jumping.AimX, body.Y), (Mobs[mob].Act, Mobs[mob].X, Mobs[mob].Y));
             MobState there = reed.Guest.Mobs[mob];
             Assert.AreEqual(way, WoundPot.Push(there, new Body(there.X + way * 0.8f, there.Y, 1, 1)));
+            Assert.AreEqual(way, WoundPot.Push(there, new Body(there.X, there.Y, 1, 1)));
+            Assert.AreEqual(-way, WoundPot.Push(there, new Body(there.X - way, there.Y, 1, 1)));
             Assert.AreEqual(0, WoundPot.Push(there, target));
             Assert.AreEqual(0, WoundPot.Push(there, new Body(there.X, there.Y + 3, 1, 1)));
         }
@@ -268,6 +270,42 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
             Shoot(reed, mob);
             Assert.AreEqual((MobAct.WoundPot, 0), (Mobs[mob].Act, pushes.Count));
+        }
+
+        [TestCase(8)]
+        [TestCase(9)]
+        public void ALeapingFlameAndItsFireBothEndWithTheMummy(int health)
+        {
+            Pc reed = Attacker(true, 157.5f, ItemKind.PocketCandle), friend = Joined(2, 161.5f);
+            int mob = Mummy(159, health);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(156, Ground)));
+            HasStuck(reed);
+            LetsOneLeap(friend);
+            Fight(5);
+            Assert.AreEqual((MobAct.WoundPot, 10), (Mobs[mob].Act, Mobs[mob].Health));
+            Assert.IsFalse(SeesItBurn(friend, mob, now));
+        }
+
+        [Test]
+        public void ANewPlaceInMidHopIsNotALanding()
+        {
+            Pc reed = Joined(1, 160.5f);
+            int mob = Mummy();
+            var start = new Spot(163, Ground);
+            Body body = Mob.WoundPot.BodyAt(start);
+            var it = new MobState(MobKind.LooseEnd, body.X, body.Y, false).Doing(MobAct.WoundPot, now).With(10);
+            var pot = new WoundPot(start);
+            int landed = 0;
+            reed.Guest.PotLanded += (id, there) => landed++;
+            Body target = new Body(169, Ground + 1, 1, 2);
+            Mobs.Set(mob, pot.Step(truth, it, target, now, Tick, false));
+            Play(0.3);
+            Assert.IsTrue(reed.Guest.Mobs[mob].FacesRight);
+            Assert.AreEqual(165.5f, reed.Guest.Mobs[mob].AimX);
+            pot.Put(new Spot(162, Ground));
+            Mobs.Set(mob, pot.Step(truth, Mobs[mob], target, now, Tick, false));
+            Play(0.3);
+            Assert.AreEqual((162.5f, 0f, 0), (reed.Guest.Mobs[mob].X, reed.Guest.Mobs[mob].AimX, landed));
         }
     }
 }
