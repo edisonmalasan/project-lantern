@@ -179,7 +179,12 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - `new SavedWorld(id, name, made)` makes a new World with its objects and Plan.
 - A Guest gets the objects with their Chunk. After any change among them, also in a chest, send `WorldObjects.Pack(chunk)` to those who have that Chunk; their PC calls `ArrivedChunks.ReceiveObjects`.
 - The numbers behind `ObjectKind` and the bytes of `PackedObjects` are in saved Worlds: add new kinds at the end.
-- Lampcaps and glowbuds grow again: the Host keeps one `Regrowth` for the open World, calls `Continue` with the seconds played and everybody who stands in it, and sends the Chunks of what it gives. Heaps, old beds, flat stones and the Street Lamp in the stone are there for each player once (`ObjectType.IsForEach`): give what `Finds` says when `WorldFinds.TakeOnce` says yes. `UseUp` never takes them away.
+- **Taking from the World** (#83): what a tree, plant, pot, heap, old bed, flat stone or spare flame gives, and how it is taken, is one line for each kind in `Gather.All`. A new plant is a line there, one in `ObjectType` and, if it grows again, one in `Regrowth`. A land's row for its pots and chests is in `Finds.Lands`.
+- On a player's PC: `WorldGuest.Gather(spot, body)`, for a tree when `Gather.SecondsToCut` is over, for a pot when a swing meets it. What is used up is gone there at once, and stands again if the Host says no. A tree comes down from the cut upwards. `Found` tells what they got, for showing it only.
+- Heaps, old beds, flat stones, spare flames and the Street Lamp in the stone are there for each player once (`ObjectType.IsForEach`): draw them as taken when `WorldGuest.HasTaken` says so.
+- A chest that the World maker set has its own contents for everybody: `WorldGuest.OpenChest`, then `ChestAt(spot)`, for every chest. Never read `WorldObject.Chest` for the picture.
+- `WorldHost.Tick` lets plants grow again and tells it.
+- For an open World make the Host with `new WorldHost(saved)`: with the longer constructor finds, lamps, bosses or plants that nobody gave it are not saved.
 - Loose ground (`BlockType.Falls`, so far Rubble): when a Spot becomes empty, `LooseGround.Above` gives the pieces that come down, without changing the World. The Host's turns and the messages are not written yet.
 - A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
 
