@@ -23,6 +23,7 @@ namespace Lantern.Rules
         /// <summary>So far from the middle of its player he can be poured.</summary>
         public const float Within = 8f;
 
+        internal const float Hair = 0.001f;
         public const float GuardWide = 1f, GuardHigh = 3f, BallSize = 1.5f;
 
         /// <summary>The free Spot above the ground where he was poured.</summary>
@@ -122,6 +123,19 @@ namespace Lantern.Rules
         public static bool CanPour(World world, Body player, Spot spot, float slack = 0f) =>
             IsFree(world, spot.X, spot.Y) && spot.Y > 0 && !IsFree(world, spot.X, spot.Y - 1)
             && player.IsWithin(Within + slack, spot.X + 0.5f, spot.Y + 0.5f);
+
+        /// <summary>
+        /// Where he is after somebody dug or built: down to the ground, or up out of a Block. Null if there is no way up.
+        /// </summary>
+        internal static Spot? Settle(World world, Spot from)
+        {
+            int row = from.Y;
+            while (IsFree(world, from.X, row) && IsFree(world, from.X, row - 1))
+                row--;
+            while (!IsFree(world, from.X, row) && row <= from.Y + MostDeep)
+                row++;
+            return IsFree(world, from.X, row) ? new Spot(from.X, row) : (Spot?)null;
+        }
 
         // Nothing is free outside the World.
         private static bool IsFree(World world, int x, int y) => !world[new Spot(x, y)].IsSolid;

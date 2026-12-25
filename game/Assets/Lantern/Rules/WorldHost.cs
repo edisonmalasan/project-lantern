@@ -244,6 +244,8 @@ namespace Lantern.Rules
             threadsOnBlocks.Forget(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
+            foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Player == player).ToList())
+                ownHits.Remove(hit);
             helperTrails.Remove(player);
             if (guest.Who == null)
                 return;
@@ -311,6 +313,7 @@ namespace Lantern.Rules
             TendWhatStands();
             TendJelly();
             StepHelpers(passed);
+            StepUncles();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -695,7 +698,7 @@ namespace Lantern.Rules
                 }
                 case MessageKind.Leave:
                 {
-                    var what = (LeftThing)Messages.ReadUpTo(r, (int)LeftThing.Box);
+                    var what = (LeftThing)Messages.ReadUpTo(r, (int)LeftThing.Uncle);
                     if (what == 0)
                         throw new InvalidDataException("Nothing cannot be left.");
                     int use = r.ReadInt32();

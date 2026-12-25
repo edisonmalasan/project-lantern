@@ -16,6 +16,11 @@ namespace Lantern.Rules
         private readonly List<WeaponHit> hits = new List<WeaponHit>();
         private double hitsAgainFrom = double.NegativeInfinity;
 
+        private readonly Dictionary<int, LittleState> uncles = new Dictionary<int, LittleState>();
+
+        /// <summary>The Little Uncles who are out, by their player.</summary>
+        public IReadOnlyDictionary<int, LittleState> Uncles => uncles;
+
         private readonly Dictionary<int, HelperState> helpers = new Dictionary<int, HelperState>();
 
         /// <summary>
@@ -258,6 +263,20 @@ namespace Lantern.Rules
                     helpers.Clear();
                     foreach (HelperState one in all)
                         helpers[one.Owner] = one;
+                    return true;
+                }
+                case MessageKind.Uncles:
+                {
+                    LittleState[] all = Messages.ReadAll(reader, r =>
+                    {
+                        var read = new LittleState[r.ReadByte()];
+                        for (int i = 0; i < read.Length; i++)
+                            read[i] = Messages.ReadUncle(r);
+                        return read;
+                    });
+                    uncles.Clear();
+                    foreach (LittleState one in all)
+                        uncles[one.Owner] = one;
                     return true;
                 }
                 case MessageKind.Lamps:

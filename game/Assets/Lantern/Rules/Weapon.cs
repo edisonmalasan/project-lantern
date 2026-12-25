@@ -182,6 +182,10 @@ namespace Lantern.Rules
         public static readonly Weapon PondOnAStick = new Weapon(ItemKind.PondOnAStick, HandStyle.Chop, 0.3, 0.16, 0.54,
             new Power(36, 2.2f), new Power(45, 2.2f), new Power(36, 3f), new Power(36, 2.2f), new Power(36, 2.2f), new Power(36, 2.2f), new Power(36, 2.2f));
 
+        /// <summary>The numbers of its baton. His own are LittleUncle's.</summary>
+        public static readonly Weapon LittleUncle = new Weapon(ItemKind.LittleUncle, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(10, 1.4f));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -199,6 +203,7 @@ namespace Lantern.Rules
             ItemKind.StayThere => StayThere,
             ItemKind.TenDrops => TenDrops,
             ItemKind.PondOnAStick => PondOnAStick,
+            ItemKind.LittleUncle => LittleUncle,
             _ => null
         };
 

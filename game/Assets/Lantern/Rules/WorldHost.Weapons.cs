@@ -156,6 +156,7 @@ namespace Lantern.Rules
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
+                : what == LeftThing.Uncle ? Weapons.Pour(asked.Player, use, world, spot, asked.Seen, clock)
                 : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
             if (!IsRefused(asked, WeaponAsk.Leave, use, refusal))
                 TellWhatStands();
@@ -289,6 +290,8 @@ namespace Lantern.Rules
                     damage = Mob.Of(it.Kind).DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
                     MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));
                     TakingPart.Hit(mob, player);
+                    if (!byHelper)
+                        ownHits[(mob, player)] = clock;
                     MobStruck?.Invoke(mob, player, damage);
                     if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
@@ -332,6 +335,8 @@ namespace Lantern.Rules
         {
             trails.Remove((HitOn.Mob, mob));
             TakingPart.Gone(mob);
+            foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
+                ownHits.Remove(hit);
             jelly.Gone(mob);
             MobStops.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
@@ -354,6 +359,9 @@ namespace Lantern.Rules
             foreach (Helper helper in Weapons.Helpers.All.ToArray())
                 if (WhoIs(helper.Owner) is SavedCharacter owner)
                     Weapons.CheckHelper(helper.Owner, owner.Bag);
+            foreach (LittleUncle uncle in Weapons.Uncles.All.ToArray())
+                if (WhoIs(uncle.Owner) is SavedCharacter owner)
+                    Weapons.CheckUncle(uncle.Owner, owner.Bag);
         }
 
         // The whole list of a kind, if anything of it changed. They are short.
@@ -381,6 +389,7 @@ namespace Lantern.Rules
                 flamesTold = flames;
                 TellEverybody(AboutFlames());
             }
+            TellUncles();
         }
 
         // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
@@ -390,6 +399,7 @@ namespace Lantern.Rules
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
+            guest.Send(AboutUncles());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));

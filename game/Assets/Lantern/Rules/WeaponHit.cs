@@ -75,7 +75,8 @@ namespace Lantern.Rules
     {
         Flame = 1,
         Lamp = 2,
-        Box = 3
+        Box = 3,
+        Uncle = 4
     }
 
     /// <summary>What a player's PC asked for with a weapon. The numbers are sent: never change one.</summary>
@@ -84,7 +85,7 @@ namespace Lantern.Rules
         Use = 1,
         /// <summary>To bat a stone.</summary>
         Turn = 2,
-        /// <summary>To leave a flame, a lamp or a box.</summary>
+        /// <summary>To leave a flame, a lamp, a box or Little Uncle.</summary>
         Leave = 3,
         /// <summary>To pull the own lamp out with a blow.</summary>
         PullOut = 4,

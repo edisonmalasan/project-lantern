@@ -101,7 +101,8 @@ namespace Lantern.Rules
         Moved = 107,
         Shoved = 108,
         StartsAgain = 109,
-        Helpers = 112
+        Helpers = 112,
+        Uncles = 116
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -133,7 +134,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 14;
+        public const ushort Version = 15;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -471,6 +472,31 @@ namespace Lantern.Rules
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
             return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo);
+        }
+
+        public static void Write(BinaryWriter writer, LittleState uncle)
+        {
+            writer.Write(uncle.Owner);
+            writer.Write((byte)uncle.Shape);
+            Write(writer, uncle.From);
+            writer.Write(uncle.X);
+            writer.Write(uncle.Y);
+            writer.Write(uncle.FacesLeft);
+            writer.Write((byte)uncle.Mood);
+            writer.Write(uncle.Since);
+            writer.Write((byte)uncle.Health);
+        }
+
+        public static LittleState ReadUncle(BinaryReader reader)
+        {
+            int owner = reader.ReadInt32();
+            var shape = (LittleShape)ReadUpTo(reader, (int)LittleShape.Guard);
+            Spot from = ReadSpot(reader);
+            float x = ReadNumber(reader), y = ReadNumber(reader);
+            bool facesLeft = PackedRecord.ReadYesOrNo(reader);
+            var mood = (LittleMood)ReadUpTo(reader, (int)LittleMood.Waits);
+            double since = ReadTime(reader);
+            return new LittleState(owner, shape, from, x, y, facesLeft, mood, since, ReadUpTo(reader, LittleUncle.GuardHealth));
         }
 
         /// <summary>All of a bat but its player.</summary>

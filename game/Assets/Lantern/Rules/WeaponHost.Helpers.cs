@@ -17,6 +17,7 @@ namespace Lantern.Rules
             if (blow.Held != blow.Weapon || !(HelperKind.Find(blow.Weapon) is HelperKind kind))
                 return;
             Boxes.Remove(blow.Player);
+            Uncles.Remove(blow.Player);
             Helpers.Call(blow.Player, kind);
         }
 

@@ -223,7 +223,10 @@ namespace Lantern.Rules
             made.Struck.Add((piece, enemy));
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
+            {
                 Helpers.Mark(player, enemy);
+                Uncles.Mark(player, enemy);
+            }
             // Raised first: the knock that opens is not raised itself.
             int damage = Doors.Raised(enemy, power.Damage, now);
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
@@ -266,6 +269,7 @@ namespace Lantern.Rules
             Lamps.Remove(player);
             Boxes.Remove(player);
             Helpers.Remove(player);
+            Uncles.Forget(player);
         }
 
         /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>
