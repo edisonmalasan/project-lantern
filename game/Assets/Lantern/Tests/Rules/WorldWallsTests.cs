@@ -100,7 +100,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, reed.Guest.Place(11, new Spot(158, Ground), BlockShape.Full, reed.Body, Nobody));
             Assert.AreEqual(Refusal.NotInTheBag, reed.Guest.PlaceWall(WallAt, WallKind.BuiltBrick, reed.Body), "Only the favourite is left.");
             Play(1);
-            Assert.AreEqual((ItemKind.Brick, true), (HostsBag(reed)[10].Kind, HostsBag(reed).IsFavourite(10)));
+            Assert.AreEqual((1, ItemKind.Brick, true), (HostsBag(reed).CountOf(ItemKind.Brick), HostsBag(reed)[11].Kind, HostsBag(reed).IsFavourite(11)),
+                "The favourite has moved up into the empty place, as Bag.Use does, and is still one.");
             AssertTheSame(reed);
         }
 
