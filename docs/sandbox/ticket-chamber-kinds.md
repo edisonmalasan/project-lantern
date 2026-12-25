@@ -19,7 +19,7 @@ A kind is a rule that works at every size, 20 to 40 by 8 to 14. The maker goes i
 
 So a kind never fails a World, and never breaks a ledge. Things on the floor are 3 high at most and are only cut lower, so no step is over 3.
 
-A floor that changes (dips, niches) goes only as deep as leaves every way whole: **if a way runs under those columns, that dip or niche is left out,** and so is a dip under a way that comes down to this floor. Silt and stream beds lie only where the floor is whole and free. Where that leaves too little room, stream beds are narrower and more, and there are fewer silt beds, but never fewer than 16.
+A floor that changes (dips, niches) goes only as deep as leaves every way whole: **if a way runs under those columns, that dip or niche is left out,** and so is a dip under a way that comes down to this floor. Silt and stream beds lie only where the floor is whole and free. Where that leaves too little room, there are fewer silt beds, but never fewer than 16; with no room for a stream bed the World is made anew (one World in 400).
 
 ## Which kind, and neighbours
 

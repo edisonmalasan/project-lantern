@@ -146,19 +146,8 @@ namespace Lantern.Rules
             // The widest first, because it is the hardest to place. Each has a chamber of its own.
             widths.Sort((a, b) => b - a);
             Shuffle(chance, lower);
-            int lacking = 0;
             foreach (int width in widths)
-            {
-                Area? bed = PickStreamBed(chance, lower, width);
-                // A narrower one will do, and one more for the rest.
-                for (int less = width - 1; recipe.Areas.Length > 0 && bed == null && less >= recipe.StreamWidth.Least; less--)
-                    bed = PickStreamBed(chance, lower, less);
-                plan.StreamBeds.Add(bed ?? throw new NoRoom("a stream bed"));
-                lacking += width - bed.Value.Width;
-            }
-            for (; lacking > 0; lacking -= recipe.StreamWidth.Least)
-                plan.StreamBeds.Add((plan.StreamBeds.Count < recipe.StreamBeds.Most ? PickStreamBed(chance, lower, recipe.StreamWidth.Least) : null)
-                    ?? throw new NoRoom("a stream bed for the last flat stones"));
+                plan.StreamBeds.Add(PickStreamBed(chance, lower, width) ?? throw new NoRoom("a stream bed"));
         }
 
         private Area? PickStreamBed(Chance chance, List<Chamber> lower, int width)

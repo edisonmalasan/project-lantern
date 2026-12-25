@@ -24,6 +24,7 @@ namespace Lantern.Rules
         ChimneyMole = 31,
         DandelionOwlet = 32,
         SevenCoats = 34,
+        StillComing = 35,
         SandGulp = 39,
         LooseEnd = 43
     }
@@ -90,6 +91,8 @@ namespace Lantern.Rules
         public readonly float Above;
         /// <summary>A hit on its back takes this many times as much: DamageFrom.</summary>
         public readonly float WeakBack;
+        /// <summary>While it rests, a hit on its front takes this many times as much: MobState.DamageFrom.</summary>
+        public readonly int HollowFront;
         /// <summary>
         /// How long it stamps before it is cross with whoever stays near it (Temper); 0 if only a hit does that.
         /// </summary>
@@ -201,7 +204,8 @@ namespace Lantern.Rules
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
-            int secondCount = 1, CircleShape circle = null, int mostAtOnce = 0, params (int From, Mob Line)[] later)
+            int secondCount = 1, CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1,
+            params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
             KeepsTo = keepsTo;
@@ -209,6 +213,7 @@ namespace Lantern.Rules
             RestsHigh = restsHigh;
             MaterialFrom = materialFrom;
             MaterialTo = materialTo;
+            HollowFront = hollowFront;
             SecondCount = secondCount;
             this.later = later;
             Circle = circle;
@@ -316,6 +321,11 @@ namespace Lantern.Rules
                 material: ItemKind.DandelionDown, second: ItemKind.None, special: ItemKind.RoundEyes, moves: MobMoves.Flies,
                 dark: true, circle: new CircleShape(over: 5, aside: 4, upAndDown: 1), mostAtOnce: 1),
             SevenCoatsLine(),
+            // How hard it hits depends on how far it has walked, RollingBalls. The largest ball is its heavy hit.
+            new Mob(MobKind.StillComing, "Still Coming", stage: 2, health: 80, hits: 8, hit: 26, width: 2, height: 1.9f,
+                speed: 2.5f, warning: 0.8f, rest: 2, restAfterWall: 2, attack: new ThrowShape(far: 10, speed: 10, between: 0.4f),
+                sight: 14, threadSight: 0, coins: 6, material: ItemKind.Timber, second: ItemKind.Door,
+                special: ItemKind.SnowRoller, heavyHit: 52, materialFrom: 2, materialTo: 4, hollowFront: 2),
             // It has always eaten a sandcastle, so GulpInside has nothing for it. Hit, it runs apart: SandGulp.
             new Mob(MobKind.SandGulp, "Sand Gulp", stage: 2, health: 40, hits: 4, hit: 26, width: 1.2f, height: 1, speed: 2.5f,
                 warning: 0.6f, rest: 1.2f, restAfterWall: 1.2f, attack: new LeapShape(far: 5, high: 3, takes: 0.7f),

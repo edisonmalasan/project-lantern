@@ -27,6 +27,10 @@ namespace Lantern.Rules
             public Spot Spot;
             public int? Thrower;
             public double ThrowerMayAt;
+            // For this player alone; null for everybody.
+            public int? For;
+            // A Helper has it in its mouth. It stays in this list, so that whatever happens to the Helper loses nothing.
+            public bool IsCarried;
         }
 
         private readonly SortedDictionary<int, Loose> all = new SortedDictionary<int, Loose>();
@@ -88,15 +92,18 @@ namespace Lantern.Rules
         }
 
         public bool MayPickUp(int id, int player, double now) =>
-            all.TryGetValue(id, out Loose loose) && (loose.Thrower != player || now >= loose.ThrowerMayAt);
+            all.TryGetValue(id, out Loose loose) && IsThereFor(loose, player) && (loose.Thrower != player || now >= loose.ThrowerMayAt);
 
         /// <summary>
         /// Into a bag, as many as fit; the rest stays. Gives how many. Who asks first gets it.
         /// </summary>
         public int PickUp(int id, Bag bag, int player, double now)
         {
-            if (!MayPickUp(id, player, now))
-                return 0;
+            return MayPickUp(id, player, now) ? Pour(id, bag) : 0;
+        }
+
+        private int Pour(int id, Bag bag)
+        {
             Stack before = all[id].Stack;
             Stack rest = bag.Add(before);
             if (rest == before)
@@ -105,8 +112,62 @@ namespace Lantern.Rules
             return before.Count - rest.Count;
         }
 
-        /// <summary>Whether a player threw it. What was dug or dropped, and what lay here when the World was opened, was not.</summary>
-        public bool IsThrown(int id) => all.TryGetValue(id, out Loose loose) && loose.Thrower != null;
+        /// <summary>
+        /// Whether a player threw it and it lies there. What was dug or dropped, and what lay here when the World was
+        /// opened, was not.
+        /// </summary>
+        public bool IsThrown(int id) => all.TryGetValue(id, out Loose loose) && loose.Thrower != null && !loose.IsCarried;
+
+        /// <summary>Whether this player threw it.</summary>
+        public bool IsThrownBy(int id, int player) => all.TryGetValue(id, out Loose loose) && loose.Thrower == player;
+
+        // ---- For one player alone, and in the mouth of a Helper
+
+        /// <summary>Something new that only this player sees and can pick up, until they leave or the World is closed.</summary>
+        public int AddFor(int player, Stack stack, Spot spot) => Add(new Loose { Stack = stack, Spot = spot, For = player });
+
+        /// <summary>Whether it lies there for this player: nobody carries it, and it is not for somebody else.</summary>
+        public bool IsThereFor(int id, int player) => all.TryGetValue(id, out Loose loose) && IsThereFor(loose, player);
+
+        private static bool IsThereFor(Loose loose, int player) => !loose.IsCarried && (loose.For ?? player) == player;
+
+        /// <summary>Whether a Helper has it. It is saved with the World like all else, at the Spot where that Helper was.</summary>
+        public bool IsCarried(int id) => all.TryGetValue(id, out Loose loose) && loose.IsCarried;
+
+        /// <summary>A Helper takes it into its mouth: it lies there for nobody.</summary>
+        public void Carry(int id)
+        {
+            if (!all.TryGetValue(id, out Loose loose))
+                return;
+            loose.IsCarried = true;
+            Remember(id);
+        }
+
+        /// <summary>What a Helper brings goes into this bag, as many as fit. It has the rest still. Gives how many.</summary>
+        public int Bring(int id, Bag bag) => IsCarried(id) ? Pour(id, bag) : 0;
+
+        /// <summary>What a Helper has lies here now, for this player alone, or for everybody.</summary>
+        public void PutDown(int id, Spot spot, int? player)
+        {
+            if (!IsCarried(id))
+                return;
+            Loose loose = all[id];
+            loose.IsCarried = false;
+            loose.Spot = spot;
+            loose.For = player;
+            loose.Thrower = null;
+            Remember(id);
+        }
+
+        /// <summary>This player has left: what lay there for them alone is for everybody.</summary>
+        public void Forget(int player)
+        {
+            foreach (KeyValuePair<int, Loose> one in all.Where(one => one.Value.For == player))
+            {
+                one.Value.For = null;
+                Remember(one.Key);
+            }
+        }
 
         /// <summary>One of them is gone for good, as when a boss eats it.</summary>
         public void UseUpOne(int id)
@@ -123,7 +184,8 @@ namespace Lantern.Rules
         public bool Join(int id, int into, double now)
         {
             if (id == into || !all.TryGetValue(id, out Loose from) || !all.TryGetValue(into, out Loose onto)
-                || now < from.ThrowerMayAt || now < onto.ThrowerMayAt)
+                || now < from.ThrowerMayAt || now < onto.ThrowerMayAt
+                || from.IsCarried || onto.IsCarried || from.For != onto.For)
                 return false;
             if (!Stack.Pour(ref from.Stack, ref onto.Stack))
                 return false;
@@ -140,7 +202,7 @@ namespace Lantern.Rules
             Remember(lastId);
             if (all.Count > Most)
             {
-                int oldest = all.Where(one => one.Key != lastId && IsBlock(one.Value.Stack.Kind)).Select(one => one.Key).FirstOrDefault();
+                int oldest = all.Where(one => one.Key != lastId && !one.Value.IsCarried && IsBlock(one.Value.Stack.Kind)).Select(one => one.Key).FirstOrDefault();
                 if (all.Remove(oldest))
                     Remember(oldest);
             }
@@ -161,7 +223,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A PackedRecord with the letter L: how many lie there, and each, oldest first: its number, the thing as in a bag,
-        /// and its Spot. Neither ids nor who threw it: that ends with the evening.
+        /// and its Spot. Neither ids, nor who threw it, nor for whom it is or who carries it: that ends with the evening.
         /// </summary>
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {

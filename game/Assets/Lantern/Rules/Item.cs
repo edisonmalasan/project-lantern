@@ -114,7 +114,8 @@ namespace Lantern.Rules
         // 102 to 109 are given out as well.
         Fur = 110,
         OneMoreCoat = 111,
-        // 112 to 119 are given out as well.
+        SnowRoller = 112,
+        // 113 to 119 are given out as well.
         BucketAndSpade = 120,
         Bandage = 121,
         ShoppingList = 122
@@ -257,8 +258,9 @@ namespace Lantern.Rules
             null, null, null, null, null, null, null, null,
             new Item(ItemKind.Fur, "Fur", ItemGroup.Material, 2, Many),
             new Item(ItemKind.OneMoreCoat, "One More Coat", ItemGroup.Other, 2, Some),
-            // Not here yet: 112 to 119.
-            null, null, null, null, null, null, null, null,
+            new Item(ItemKind.SnowRoller, "Snow Roller", ItemGroup.Weapon, 2, Some),
+            // Not here yet: 113 to 119.
+            null, null, null, null, null, null, null,
             new Item(ItemKind.BucketAndSpade, "Bucket and Spade", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Bandage, "Bandage", ItemGroup.Material, 2, Many),
             new Item(ItemKind.ShoppingList, "Shopping List", ItemGroup.Other, 2, Some)
@@ -278,7 +280,7 @@ namespace Lantern.Rules
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
                 or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
-            ItemKind.TurnipGrin or ItemKind.OneMoreCoat => Rarity.Chiming,
+            ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

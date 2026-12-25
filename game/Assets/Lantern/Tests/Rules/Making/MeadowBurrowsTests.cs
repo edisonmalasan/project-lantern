@@ -121,6 +121,18 @@ namespace Lantern.Tests.Rules
             Assert.GreaterOrEqual(first, 4);
         }
 
+        // Rarer still, two Worlds in 400: a bank with no burrow under it, so its stairs would lead into the ground. When the maker
+        // changes and one of these no longer has such a bank, look for another seed.
+        [TestCase(124)]
+        [TestCase(243)]
+        public void ABankWithNoBurrowUnderItKeepsItsFaceWhole(int seed)
+        {
+            MadeWorld made = MeadowGroundTests.Make(seed);
+            MeadowLayout layout = MeadowGroundTests.LayoutOf(made.Plan);
+            IEnumerable<MeadowPart> others = layout.Parts.Where(part => part.Form == MeadowForm.Burrow).Except(BanksBesideAWayDown(layout));
+            Assert.IsTrue(others.Any(bank => made.World[new Spot(MeadowGroundTests.ColumnOf(bank, bank.Width - 5), Flat)].Kind != BlockKind.None));
+        }
+
         private static IEnumerable<MeadowPart> BanksBesideAWayDown(MeadowLayout layout)
         {
             var ways = new HashSet<int>(layout.Parts.SelectMany(MeadowGroundTests.ShaftOf).SelectMany(x => new[] { x - 1, x, x + 1 }));

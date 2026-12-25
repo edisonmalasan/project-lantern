@@ -236,9 +236,6 @@ namespace Lantern.Rules
                         if (world[wall].IsSolid && world[spot].Kind == BlockKind.None && !used.Contains(spot) && CanBeReachedFromBeside(spot))
                             mouths.Add(spot);
                     }
-                // In the pipe works over the doors.
-                if (chamber.Kind == ChamberKind.PipeWorks)
-                    mouths.RemoveAll(mouth => mouth.Y < chamber.Inside.Y + 3);
                 if (mouths.Count < recipe.PipesInAChamber)
                     continue;
                 Spread(chance, FindKind.PipeMouth, recipe.PipesInAChamber, mouths);

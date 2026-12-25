@@ -512,7 +512,7 @@ namespace Lantern.Tests.Rules
             {
                 (life, 5, new byte[] { 0 }), (life, 5, new byte[] { 4 }), (life, 6, new byte[] { 101, 0 }), (life, 8, new byte[] { 0, 0 }),
                 (life, 10, new byte[] { 10 }), (life, 11, BitConverter.GetBytes(double.NaN)), (life, 19, new byte[] { 2 }),
-                (life, 20, new byte[] { 2 }), (life, 21, new byte[] { 2 }), (life, 22, new byte[] { 2 }), (hurt, 1, new byte[] { 0 }), (hurt, 1, new byte[] { 5 }),
+                (life, 20, new byte[] { 2 }), (life, 21, new byte[] { 2 }), (life, 22, new byte[] { 2 }), (hurt, 1, new byte[] { 0 }), (hurt, 1, new byte[] { 6 }),
                 (hurt, 6, BitConverter.GetBytes(double.NaN)), (hurt, 15, BitConverter.GetBytes(-1))
             })
             {

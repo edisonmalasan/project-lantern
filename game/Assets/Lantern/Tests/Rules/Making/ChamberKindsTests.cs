@@ -92,6 +92,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NothingHangsRoundAHook()
+        {
+            var inside = new Area(100, 100, 34, 12);
+            var hook = new Spot(107, 109);
+            Spot[] Near(Spot? here) => new ChamberThings(ChamberKind.IcicleHall, inside, new List<Area>()) { Hook = here }.All()
+                .Select(thing => thing.Spot).Where(spot => Math.Abs(spot.X - hook.X) <= 1 && Math.Abs(spot.Y - hook.Y) <= 1).ToArray();
+            CollectionAssert.AreEqual(new[] { new Spot(107, 110) }, Near(null));
+            Assert.IsEmpty(Near(hook));
+        }
+
+        [Test]
         public void WhatAKindAddsIsWhatTheSheetDraws()
         {
             var faults = new StringBuilder();

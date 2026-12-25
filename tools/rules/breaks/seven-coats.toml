@@ -175,8 +175,8 @@ new = 'return left.Line == Line ? left : left.Doing(MobAct.Goes, now);'
 [[break]]
 name = "the general hits less hard"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '(it.Line, null, clock)'
-new = '(Mob.Of(it.Kind), null, clock)'
+old = '(it.Line, null, clock, 0)'
+new = '(Mob.Of(it.Kind), null, clock, 0)'
 
 [[break]]
 name = "a guest lowers it once"

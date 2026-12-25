@@ -97,12 +97,6 @@ old = '                        isLeft = !isLeft;'
 new = '                        ;'
 
 [[break]]
-name = "the shelves of the pot run are not alike"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
-old = 'length = Math.Min(chamber.Middle - 1 - inside.X, inside.Right - from + 1)'
-new = 'length = inside.Right - from + 1'
-
-[[break]]
 name = "no pots on the shelves"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
 old = '''
@@ -205,12 +199,6 @@ old = '            chambers.InsertRange(0, works);'
 new = '            chambers.AddRange(works);'
 
 [[break]]
-name = "mouths of the pipe works in the doors"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'mouths.RemoveAll(mouth => mouth.Y < chamber.Inside.Y + 3);'
-new = ';'
-
-[[break]]
 name = "a jar cellar has as few pots as any"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
 old = 'if (chamber.Kind == ChamberKind.JarCellar)'
@@ -253,12 +241,6 @@ name = "things in the middle"
 file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
 old = 'row > inside.Height || IsInTheMiddle(column) || '
 new = 'row > inside.Height || '
-
-[[break]]
-name = "things in the doors"
-file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
-old = ' || row <= 3 && (column < 2 || column >= inside.Width - 2)'
-new = ''
 
 [[break]]
 name = "things in the road's place"
@@ -331,12 +313,6 @@ name = "every bed of silt that was drawn"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
 old = 'plan.SiltBeds.Count < (isLarger ? recipe.SiltBeds.Least : beds)'
 new = 'plan.SiltBeds.Count < beds'
-
-[[break]]
-name = "no bed for the last flat stones"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
-old = 'lacking += width - bed.Value.Width;'
-new = ';'
 
 [[break]]
 name = "rubble has no end at the wall"

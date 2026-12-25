@@ -177,6 +177,27 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // Its lowest Platform is one jump over the floor.
+        [Test]
+        public void NoFloorDipsBesideAWayThatComesDownToIt()
+        {
+            int sides = 0;
+            foreach (Place place in All(ChamberKind.DryLake, ChamberKind.SandFunnel))
+            {
+                int middle = place.Inside.Width / 2;
+                foreach ((int from, int to) in new[] { (0, middle - 2), (middle + 3, place.Inside.Width - 1) })
+                {
+                    var side = new Area(place.Inside.X + from - 1, place.Inside.Y, to - from + 3, 1);
+                    if (!place.Made.Plan.Ways.Any(way => way.Space.Y == place.Inside.Y && way.Space.Top > place.Inside.Top && way.Space.ColumnsFrom(side) < 0))
+                        continue;
+                    sides++;
+                    for (int column = from; column <= to; column++)
+                        Assert.IsTrue(place.BlockAt(column, 0) != BlockKind.None || place.IsWay(column, 0), $"{place.Of}: {column}");
+                }
+            }
+            Assert.Greater(sides, 50);
+        }
+
         // What may lie in any stone, and the niches of clear ice.
         private static readonly BlockKind[] InTheGround =
             { BlockKind.BrassOre, BlockKind.ColdIronOre, BlockKind.Silt, BlockKind.Rubble, BlockKind.ClearIce, BlockKind.None };
@@ -226,7 +247,7 @@ namespace Lantern.Tests.Rules
             foreach (Place place in All(ChamberKind.PipeWorks))
             {
                 Spot[] mouths = place.Made.Plan.Finds.Where(find => find.Kind == FindKind.PipeMouth && place.Inside.Around(1, 0).Contains(find.Spot)).Select(find => find.Spot).ToArray();
-                // A way down beside it may have taken a wall away. Then another chamber has them.
+                // A way down beside it may have taken a wall away. Then another chamber has them. In the doors there is no wall.
                 if (!place.IsWay(-1, 4) && !place.IsWay(place.Inside.Width, 4))
                 {
                     whole++;

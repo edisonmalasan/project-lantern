@@ -78,8 +78,8 @@ namespace Lantern.Rules
         public static PondHead? HeadOf(World world, WorldObjects objects, Spot spot)
         {
             Block block = world[spot];
-            // Nobody sees what lies in a Block, nor where players appear.
-            if (!block.IsSolid && objects[spot] is WorldObject there && there.Kind != ObjectKind.Start)
+            // Nobody sees what lies in a Block, nor where players appear, and the empty plot is only kept free.
+            if (!block.IsSolid && objects[spot] is WorldObject there && there.Kind != ObjectKind.Start && there.Kind != ObjectKind.EmptyPlot)
                 return ObjectType.Of(there.Kind).Head;
             return block.CarriesFeet ? BlockType.Of(block.Kind).Head : (PondHead?)null;
         }
