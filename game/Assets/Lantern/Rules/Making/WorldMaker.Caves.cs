@@ -12,6 +12,11 @@ namespace Lantern.Rules
             for (int row = 0; row < recipe.SlotRows.Length; row++)
                 for (int slot = 0; slot < recipe.SlotColumns; slot++)
                 {
+                    if (greatPlaces.TryGetValue((slot, row), out GreatPlace place))
+                    {
+                        AddGreatPlace(place, slot);
+                        continue;
+                    }
                     bool isCellar = cellars.Contains((slot, row)), isRoom = room == (slot, row);
                     bool isSmall = isCellar || isRoom;
                     int width = isCellar ? recipe.CellarWidth : isRoom ? recipe.RoomWidth : Pick(chance, recipe.ChamberWidth);
@@ -45,7 +50,8 @@ namespace Lantern.Rules
         {
             if (cellars.Contains((chamber.Slot, row)))
                 AddCellarLedges(chamber);
-            else if (room != (chamber.Slot, row))
+            // Its ledges are drawn.
+            else if (!chamber.IsGreatPlace && room != (chamber.Slot, row))
             {
                 bool isOnTheRoad = IsOnTheRoad(chamber.Slot, row);
                 AddLedgesOf(chance, chamber);

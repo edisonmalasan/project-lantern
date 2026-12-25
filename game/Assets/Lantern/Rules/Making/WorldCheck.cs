@@ -286,6 +286,9 @@ namespace Lantern.Rules
                 return $"{OpenChambers.Count()} chambers, not {wanted}";
             foreach (Chamber chamber in OpenChambers)
             {
+                // C67 holds it to its drawing.
+                if (chamber.IsGreatPlace)
+                    continue;
                 Area inside = chamber.Inside;
                 int slot = recipe.FirstSlot + chamber.Slot * recipe.SlotWidth;
                 int row = recipe.SlotRowOf(chamber);
@@ -330,7 +333,7 @@ namespace Lantern.Rules
 
         private string RoofsOfChambers()
         {
-            foreach (Chamber chamber in plan.Chambers)
+            foreach (Chamber chamber in plan.Chambers.Where(chamber => !chamber.IsGreatPlace))
                 foreach (Spot spot in SpotsOf(new Area(chamber.Inside.X, chamber.Inside.Top + 1, chamber.Inside.Width, 2)))
                     if (!IsRoof(world[spot].Kind) && !plan.Ways.Exists(way => way.Space.Contains(spot)))
                         return $"the roof over {chamber.Inside} is not whole at {spot}";

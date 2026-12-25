@@ -1,0 +1,297 @@
+# The great places of the side lands, which a World has once each: docs/sandbox/ticket-great-places.md. So far the ice hall
+# and the tomb.
+
+[[break]]
+name = "check C67 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+Ask("C67", GreatPlacesAsDrawn());'''
+new = '''
+;'''
+
+[[break]]
+name = "C67: one of each"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+if (found.Count != 1)'''
+new = '''
+if (found.Count < 1)'''
+
+[[break]]
+name = "C67: either way round"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+ && !IsAsDrawn(GreatPlace.Of(found[0], isFlipped: true)))'''
+new = '''
+)'''
+
+[[break]]
+name = "C67: every Platform"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform'''
+new = '''
+!isPlatform'''
+
+[[break]]
+name = "C67: every Block"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+!isPlatform && world[spot].Kind != WorldMaker.KindOf(letter)'''
+new = '''
+false'''
+
+[[break]]
+name = "C67: what lies in it"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+                    || WorldMaker.FindOf(letter) is FindKind find && !plan.Finds.Exists(one => one.Kind == find && one.Spot == spot))'''
+new = '''
+)'''
+
+[[break]]
+name = "C67: ways may go in"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''
+                if (plan.Ways.Exists(way => way.Space.Contains(spot)))
+                    continue;
+                bool isPlatform'''
+new = '''
+                bool isPlatform'''
+
+[[break]]
+name = "C15 asks a great place for its size"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+                if (chamber.IsGreatPlace)
+                    continue;
+'''
+new = '''
+'''
+
+[[break]]
+name = "C17 asks a great place for its roof"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+plan.Chambers.Where(chamber => !chamber.IsGreatPlace)'''
+new = '''
+plan.Chambers'''
+
+[[break]]
+name = "the hall and the tomb change drawings"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+ChamberKind.IceHall => PlaceDrawings.Hall'''
+new = '''
+ChamberKind.IceHall => PlaceDrawings.Tomb'''
+
+[[break]]
+name = "the walls of the hall are no inside"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+kind == ChamberKind.IceHall ? 2 : 0;'''
+new = '''
+0;'''
+
+[[break]]
+name = "the hall is 10 high"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+Kind == ChamberKind.IceHall ? 10 : 3);'''
+new = '''
+3);'''
+
+[[break]]
+name = "one row too high"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+: i), floor - 1 + row)'''
+new = '''
+: i), floor + row)'''
+
+[[break]]
+name = "never flipped"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+isFlipped ? Drawing.Width - 1 - i : i'''
+new = '''
+i'''
+
+[[break]]
+name = "a run of Platforms is one ledge"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''
+if (beside < 0)'''
+new = '''
+if (true)'''
+
+[[break]]
+name = "a hall at the end of the World"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+int slot = isHall ? 1 : 0; slot < recipe.SlotColumns - (isHall ? 1 : 0);'''
+new = '''
+int slot = 0; slot < recipe.SlotColumns;'''
+
+[[break]]
+name = "in the City"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+!recipe.CitySlots.Contains(slot) && slot >'''
+new = '''
+slot >='''
+
+[[break]]
+name = "on the other side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+slot > recipe.CitySlots.Most == side.IsEast'''
+new = '''
+slot > recipe.CitySlots.Most != side.IsEast'''
+
+[[break]]
+name = "under a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+
+                        && !plan.Entrances.Exists(entrance => SlotOf(entrance.X) == slot))'''
+new = '''
+)'''
+
+[[break]]
+name = "always the first slot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+slots[chance.Range(0, slots.Count - 1)]'''
+new = '''
+slots[0]'''
+
+[[break]]
+name = "always at the left margin"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+int left = chance.Range(SlotStart(chosen) + recipe.SlotMargin,'''
+new = '''
+int left = System.Math.Min(SlotStart(chosen) + recipe.SlotMargin,'''
+
+[[break]]
+name = "its ledges are laid"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+chamber.Ledges.AddRange(place.Ledges());'''
+new = '''
+;'''
+
+[[break]]
+name = "a way in stays open"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+letter == '-' || plan.Ways.Exists(way => way.Space.Contains(spot))'''
+new = '''
+letter == '-''''
+
+[[break]]
+name = "its Platforms stay"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+letter == '-' || plan'''
+new = '''
+plan'''
+
+[[break]]
+name = "its air is dug"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+world[spot] = world[spot].Dug();'''
+new = '''
+;'''
+
+[[break]]
+name = "its Blocks are laid"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+Change(spot, kind);'''
+new = '''
+;'''
+
+[[break]]
+name = "its chest and its pots"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+Add(find, spot);'''
+new = '''
+;'''
+
+[[break]]
+name = "the wall behind is of its land"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+                    world[spot] = world[spot].Walled(place.Kind == ChamberKind.IceHall ? WallKind.FrozenSoil : WallKind.Sandstone);
+'''
+new = '''
+'''
+
+[[break]]
+name = "no ore where it comes"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+ && !IsInAGreatPlace(spot);'''
+new = '''
+;'''
+
+[[break]]
+name = "nothing is strewn in it"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+ && !chamber.IsGreatPlace && (isUpper'''
+new = '''
+ && (isUpper'''
+
+[[break]]
+name = "no ledges but the drawn ones"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+else if (!chamber.IsGreatPlace && room'''
+new = '''
+else if (room'''
+
+[[break]]
+name = "its step is run"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '''
+            StampGreatPlaces();
+'''
+new = '''
+'''
+
+[[break]]
+name = "the hall as high as the sheet says"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+HallRows = new Amount(156, 165)'''
+new = '''
+HallRows = new Amount(156, 157)'''
+
+[[break]]
+name = "the tomb too"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+TombRows = new Amount(156, 161)'''
+new = '''
+TombRows = new Amount(156, 157)'''
+
+[[break]]
+name = "twenty chests"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+UpperChests = 3,'''
+new = '''
+UpperChests = 5,'''
+
+[[break]]
+name = "a Block of the sheet is another in the code"
+file = "game/Assets/Lantern/Rules/Making/PlaceDrawings.cs"
+old = '''
+"............----........................",'''
+new = '''
+"............----u.......................",'''

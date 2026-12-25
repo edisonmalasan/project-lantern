@@ -71,7 +71,7 @@ namespace Lantern.Rules
             }
         }
 
-        private static BlockKind KindOf(char letter) => letter switch
+        internal static BlockKind KindOf(char letter) => letter switch
         {
             'n' => BlockKind.Snow,
             'z' => BlockKind.FrozenSoil,
@@ -89,7 +89,7 @@ namespace Lantern.Rules
             _ => BlockKind.None
         };
 
-        private static FindKind? FindOf(char letter) => letter switch
+        internal static FindKind? FindOf(char letter) => letter switch
         {
             'o' => FindKind.Hook,
             'p' => FindKind.Pot,

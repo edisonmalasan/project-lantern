@@ -71,6 +71,8 @@ namespace Lantern.Rules
         public readonly bool IsSmallRoom;
         /// <summary>None in the first World.</summary>
         public ChamberKind Kind { get; internal set; }
+        /// <summary>A drawn place that stands where a chamber would. Nothing is strewn in it.</summary>
+        public bool IsGreatPlace => Kind >= ChamberKind.IceHall;
         /// <summary>Rows of platforms. A player stands one row above.</summary>
         public readonly List<Area> Ledges = new List<Area>();
 

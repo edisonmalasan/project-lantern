@@ -239,8 +239,8 @@ new = 'y >'
 [[break]]
 name = 'no ore where a piece comes'
 file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs'
-old = ' && !IsDrawn(spot);'
-new = ';'
+old = ' && !IsDrawn(spot) &&'
+new = ' &&'
 
 [[break]]
 name = 'nothing is strewn where it is kept bare'

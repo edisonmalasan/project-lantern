@@ -59,7 +59,8 @@ namespace Lantern.Tests.Rules
                 Assert.That(chamber.Slot, Is.InRange(0, 15), at);
                 Assert.GreaterOrEqual(inside.X, 16 + 48 * chamber.Slot + 3, at);
                 Assert.LessOrEqual(inside.Right, 63 + 48 * chamber.Slot - 3, at);
-                if (chamber.IsSmallRoom)
+                // The great places are GreatPlacesTests'.
+                if (chamber.IsSmallRoom || chamber.IsGreatPlace)
                     continue;
                 Assert.That(inside.Width, Is.InRange(20, 40), at);
                 Assert.That(inside.Height, Is.InRange(8, 14), at);
@@ -184,7 +185,7 @@ namespace Lantern.Tests.Rules
         // The thread needs stone to hold on to. And nothing of the City is cut above its highest row, but the ways down.
         private static void CheckRoofs(World world, WorldPlan plan, string of)
         {
-            foreach (Chamber chamber in plan.Chambers)
+            foreach (Chamber chamber in plan.Chambers.Where(chamber => !chamber.IsGreatPlace))
                 for (int x = chamber.Inside.X; x <= chamber.Inside.Right; x++)
                     for (int y = chamber.Inside.Top + 1; y <= chamber.Inside.Top + 2; y++)
                         if (!Roofs.Contains(world[new Spot(x, y)].Kind))

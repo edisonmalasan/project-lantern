@@ -55,7 +55,7 @@ namespace Lantern.Tests.Rules
         {
             List<Drawing> drawings = Drawings();
             Assert.AreEqual(39, drawings.Count);
-            CollectionAssert.AreEquivalent(Enum.GetValues(typeof(ChamberKind)).Cast<ChamberKind>().Where(kind => kind != ChamberKind.None),
+            CollectionAssert.AreEquivalent(Enum.GetValues(typeof(ChamberKind)).Cast<ChamberKind>().Where(kind => kind != ChamberKind.None && kind < ChamberKind.IceHall),
                 drawings.Select(drawing => Names[drawing.Name]).Distinct());
         }
 

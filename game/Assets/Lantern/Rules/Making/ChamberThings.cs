@@ -31,7 +31,11 @@ namespace Lantern.Rules
         OldMine = 17,
         GemGrotto = 18,
         TallShaft = 19,
-        RubbleSlope = 20
+        RubbleSlope = 20,
+        /// <summary>From here on the great places, each of them drawn whole: GreatPlace.</summary>
+        IceHall = 21,
+        /// <summary>The chamber is the burrow that goes by under it.</summary>
+        Tomb = 22
     }
 
     /// <summary>

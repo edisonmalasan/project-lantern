@@ -29,6 +29,10 @@ namespace Lantern.Tests.Rules
             public bool IsOfAChamber(int x, int y) => Made.Plan.Chambers.Any(chamber =>
                 chamber.Kind != ChamberKind.None && chamber.Inside.Around(0, 3).Contains(SpotOf(x, y)));
 
+            // GreatPlacesTests knows what those are made of.
+            public bool IsOfAGreatPlace(int x, int y) => Made.Plan.Chambers.Any(chamber => chamber.IsGreatPlace
+                && (chamber.Kind == ChamberKind.IceHall ? chamber.Inside.Around(2) : new Area(chamber.Inside.X, chamber.Floor - 2, 40, 16)).Contains(SpotOf(x, y)));
+
             public BlockKind Ground => IsWhitewood ? BlockKind.FrozenSoil : BlockKind.Sandstone;
             public BlockKind Top => IsWhitewood ? BlockKind.Snow : BlockKind.Sand;
             public WallKind Wall => IsWhitewood ? WallKind.FrozenSoil : WallKind.Sandstone;
@@ -110,7 +114,7 @@ namespace Lantern.Tests.Rules
                     for (int y = 117; y <= Flat; y++)
                     {
                         BlockKind kind = side.At(x, y).Kind;
-                        if (!Slopes.IsNatural(kind) || side.IsReserved(x, y))
+                        if (!Slopes.IsNatural(kind) || side.IsReserved(x, y) || side.IsOfAGreatPlace(x, y))
                             continue;
                         natural++;
                         counting += side.Counts(kind) ? 1 : 0;
@@ -138,7 +142,7 @@ namespace Lantern.Tests.Rules
                     while (side.At(x, y).Wall != side.Wall)
                         x--;
                     // Something handmade keeps its own wall, also where the border runs through it.
-                    if (Enumerable.Range(196, 24).Any(near => side.IsReserved(near, y) || side.Made.World[side.SpotOf(near, y)].Kind == BlockKind.None && y >= 177))
+                    if (Enumerable.Range(196, 24).Any(near => side.IsReserved(near, y) || side.IsOfAGreatPlace(near, y) || side.Made.World[side.SpotOf(near, y)].Kind == BlockKind.None && y >= 177))
                     {
                         before = int.MaxValue;
                         continue;

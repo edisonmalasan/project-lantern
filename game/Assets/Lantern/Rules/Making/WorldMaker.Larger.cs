@@ -28,6 +28,7 @@ namespace Lantern.Rules
             plan.Finds.Add(new Find(FindKind.Lamp, new Spot(lampColumn, StandingRow)));
             PlantMeadow(ChanceOf(44));
             ChooseSlots(ChanceOf(46));
+            ChooseGreatPlaces(ChanceOf(54));
             CutChambers(ChanceOf(4));
             DigPegsCellar(ChanceOf(13));
             CutWays(ChanceOf(5));
@@ -38,6 +39,7 @@ namespace Lantern.Rules
             LayOres(ChanceOf(9));
             LaySideLands(ChanceOf(48), ChanceOf(49));
             StampSidePieces();
+            StampGreatPlaces();
             ChooseNiches(ChanceOf(53));
             FitOutChambers(ChanceOf(52), isInASideLand: true);
             PlantSideLands(ChanceOf(50));

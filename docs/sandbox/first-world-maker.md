@@ -690,6 +690,7 @@ C01 to C24 and C61 are asked with this recipe's numbers (C07 stays 24 brass with
 | C64 | Is there exactly one `Q`, in a cellar as drawn? Without digging, can the walker stand outside the door and come back, and **not** reach Peg? Digging, can they reach Peg and come back? |
 | C65 | Does the World hold, for four players: 510 brass ore, 177 tree cells, 65 lampcaps, 6 beds, 30 flat stones? |
 | C66 | Is every land that land, wherever somebody stands more than 32 columns from the next one, with a tenth more Blocks than it needs? [Slice 2b-5](ticket-lands-maker.md#the-slices) |
+| C67 | Does it have one ice hall and one tomb, both [as drawn](ticket-great-places.md), but for the ways into them? |
 
 "Reach" is section 3's: standing at most one column away, in the row or the one below.
 

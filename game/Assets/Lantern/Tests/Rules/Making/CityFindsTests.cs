@@ -121,13 +121,13 @@ namespace Lantern.Tests.Rules
             bool isTooNear = AreNear(den, new Spot(under.Inside.X, under.Floor + 1)) && AreNear(den, new Spot(under.Inside.Right, under.Floor + 1));
             Assert.AreEqual(!isTooNear, with.Contains(under), $"{made.Of}: under the near way down");
 
-            // One is in a den, one in the Lamplighter's Room, one on each tall piece of the side lands (SidePiecesTests). The
-            // house has one, if no other is too near to it.
+            // One is in a den, one in the Lamplighter's Room, one on each tall piece of the side lands (SidePiecesTests), one in
+            // the tomb over its burrow. The house has one, if no other is too near to it. The ice hall's is one of the upper ones.
             int upper = with.Count(chamber => chamber.IsUpper && !chamber.IsSmallRoom), lower = with.Count(chamber => !chamber.IsUpper && !chamber.IsSmallRoom);
             Area[] rooms = made.Rooms;
             Spot[] inHouses = chests.Where(chest => rooms.Any(room => room.Contains(chest))).ToArray();
-            Assert.AreEqual(16, upper + lower + inHouses.Length, made.Of);
-            Assert.GreaterOrEqual(upper, isTooNear ? 5 : 6, made.Of);
+            Assert.AreEqual(15, upper + lower + inHouses.Length, made.Of);
+            Assert.GreaterOrEqual(upper, isTooNear ? 4 : 5, made.Of);
             Assert.GreaterOrEqual(lower, 9, made.Of);
             Assert.LessOrEqual(inHouses.Length, 1, made.Of);
             int FromStart(Area room) => Math.Min(Math.Abs(room.X - 1 - 400), Math.Abs(room.Right + 1 - 400));
@@ -208,7 +208,7 @@ namespace Lantern.Tests.Rules
         {
             WorldPlan plan = made.Plan;
             Spot[] pots = made.All(FindKind.Pot);
-            foreach (Chamber chamber in made.Open)
+            foreach (Chamber chamber in made.Open.Where(chamber => chamber.Kind != ChamberKind.Tomb))
                 Assert.GreaterOrEqual(pots.Count(chamber.Inside.Contains), 2, $"{made.Of}: {chamber.Inside}");
             foreach (Area room in made.Rooms)
                 Assert.IsTrue(pots.Count(room.Contains) == 2 || plan.Finds.Count(find => room.Contains(find.Spot)) == room.Width, $"{made.Of}: {room}");

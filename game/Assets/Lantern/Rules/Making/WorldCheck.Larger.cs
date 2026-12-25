@@ -4,7 +4,7 @@ using System.Linq;
 namespace Lantern.Rules
 {
     // What only a larger World is asked: docs/sandbox/first-world-maker.md, section 11, checks C25 and C62 to C65, and
-    // docs/sandbox/ticket-lands-maker.md, slice 2b-5: C66.
+    // docs/sandbox/ticket-lands-maker.md, slice 2b-5: C66. C67 is for docs/sandbox/ticket-great-places.md.
     public sealed partial class WorldCheck
     {
         // Of the larger World, else empty.
@@ -28,6 +28,35 @@ namespace Lantern.Rules
             Ask("C64", WayToPeg());
             Ask("C65", EnoughForFour());
             Ask("C66", LandsHold());
+            Ask("C67", GreatPlacesAsDrawn());
+        }
+
+        private string GreatPlacesAsDrawn()
+        {
+            foreach (ChamberKind kind in GreatPlace.Kinds)
+            {
+                List<Chamber> found = plan.Chambers.FindAll(chamber => chamber.Kind == kind);
+                if (found.Count != 1)
+                    return $"{found.Count} of {kind}, not 1";
+                if (!IsAsDrawn(GreatPlace.Of(found[0], isFlipped: false)) && !IsAsDrawn(GreatPlace.Of(found[0], isFlipped: true)))
+                    return $"{kind} at {found[0].Inside} is not as drawn";
+            }
+            return null;
+        }
+
+        // But for the ways that lead into it.
+        private bool IsAsDrawn(GreatPlace place)
+        {
+            foreach ((Spot spot, char letter) in place.Cells())
+            {
+                if (plan.Ways.Exists(way => way.Space.Contains(spot)))
+                    continue;
+                bool isPlatform = letter == '-';
+                if (isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform && world[spot].Kind != WorldMaker.KindOf(letter)
+                    || WorldMaker.FindOf(letter) is FindKind find && !plan.Finds.Exists(one => one.Kind == find && one.Spot == spot))
+                    return false;
+            }
+            return true;
         }
 
         // Wherever somebody stands in a land, and not close to the next one, it is that land. In the sides from the road's row

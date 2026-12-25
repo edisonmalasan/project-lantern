@@ -50,8 +50,8 @@ namespace Lantern.Rules
                 [FindKind.Fir] = new Amount(12, 40), [FindKind.Cactus] = new Amount(8, 40), [FindKind.Palm] = new Amount(2, 2),
                 [FindKind.FrostMint] = new Amount(16, 20), [FindKind.Saltwort] = new Amount(16, 20)
             },
-            // One more is in a den, one on the White Stair and one in the Leaning Tower, in place of three in upper chambers.
-            UpperChests = 5, LowerChests = 8, PipeChambers = new Amount(16, 24),
+            // One more each is in a den, on the White Stair, in the Leaning Tower, in the ice hall and in the tomb.
+            UpperChests = 3, LowerChests = 8, PipeChambers = new Amount(16, 24),
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 
@@ -72,6 +72,8 @@ namespace Lantern.Rules
         /// <summary>The lowest rows of the side lands, how deep the snow and the sand lie, and how far a border strays to each side.</summary>
         public Amount SideLandsUnder = new Amount(108, 116), SnowDeep = new Amount(3, 6), SandDeep = new Amount(2, 8);
         public int BorderStrays = 8;
+        /// <summary>In which rows one stands at the doors of the ice hall and in the burrow under the tomb.</summary>
+        public Amount HallRows = new Amount(156, 165), TombRows = new Amount(156, 161);
         /// <summary>In the ground of each side land. With the ore never more than one Block in five that does not count for it.</summary>
         public Amount SideStonePatches = new Amount(100, 140), IcePatches = new Amount(60, 80), IcePatchWidth = new Amount(4, 9);
         /// <summary>Nothing is cut or strewn in the pocket. Crumb waits in it, one Block wide and two high.</summary>

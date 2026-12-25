@@ -9,7 +9,8 @@ and everything below it is ground. Options:
   ends=cleft          the end columns are level underfoot and free in rows 1 to 6, with a cliff over them
   sky=a..b,h          columns a..b are level or lower, and nothing but pictures and hooks up to row h
 
-With --code it writes them into the World maker too: SideDrawings.cs. A test holds that file to the sheet.
+With --code it writes them into the World maker too: SideDrawings.cs, and the great places that it stamps as drawn into
+PlaceDrawings.cs. Tests hold those files to the sheets.
 """
 import pathlib, re, sys
 
@@ -17,6 +18,8 @@ SHEET = pathlib.Path(__file__).resolve().parents[2] / "docs/sandbox/ticket-side-
 CHAMBERS = SHEET.with_name("ticket-chamber-kinds.md")
 PLACES = SHEET.with_name("ticket-great-places.md")
 CODE = SHEET.parents[2] / "game/Assets/Lantern/Rules/Making/SideDrawings.cs"
+PLACE_CODE = CODE.with_name("PlaceDrawings.cs")
+STAMPED = ("hall", "tomb")
 SOLID = set("nzIjaAuUEwt#brv")
 NATURAL = set("nzIjaAu#")
 SAND = "a"
@@ -241,15 +244,15 @@ def drawings(text):
             for header, body, line in re.findall(pattern, text, re.S)]
 
 
-def write_code(found):
+def write_code(found, path, sheet):
     lines = ["namespace Lantern.Rules", "{",
-             "    // Written by `python tools/rules/side_drawings.py --code` from docs/sandbox/ticket-side-drawings.md, which says what",
-             "    // each letter is. Change the sheet, never this file.", "    internal static class SideDrawings", "    {"]
+             f"    // Written by `python tools/rules/side_drawings.py --code` from docs/sandbox/{sheet.name}, which says what",
+             "    // each letter is. Change the sheet, never this file.", f"    internal static class {path.stem}", "    {"]
     for d in found:
         lines += [f"        public static readonly SideDrawing {d.name.capitalize()} = new SideDrawing({d.low},"]
         lines += [f'            "{row}"' + (");" if i == len(d.rows) - 1 else ",") for i, row in enumerate(d.rows)] + [""]
     lines = lines[:-1] + ["    }", "}", ""]
-    CODE.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def main():
@@ -262,7 +265,8 @@ def main():
     print("\n".join(faults[:40]))
     print(f"{len(found)} drawings, {len(rooms)} chambers, {len(great)} great places, {len(faults)} faults")
     if "--code" in sys.argv and not faults:
-        write_code(found)
+        write_code(found, CODE, SHEET)
+        write_code([d for d in great if d.name in STAMPED], PLACE_CODE, PLACES)
     return 1 if faults or not found or not rooms else 0
 
 

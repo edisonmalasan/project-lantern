@@ -9,7 +9,7 @@ namespace Lantern.Rules
         private IEnumerable<Chamber> OpenChambers(bool? isUpper = null)
         {
             foreach (Chamber chamber in plan.Chambers)
-                if (!chamber.IsSmallRoom && (isUpper == null || chamber.IsUpper == isUpper))
+                if (!chamber.IsSmallRoom && !chamber.IsGreatPlace && (isUpper == null || chamber.IsUpper == isUpper))
                     yield return chamber;
         }
 
@@ -227,7 +227,7 @@ namespace Lantern.Rules
 
         /// <summary>Natural stone that a step may turn into something else.</summary>
         private bool IsFreeStone(Spot spot) =>
-            world[spot].Kind == BlockKind.Stone && !IsReserved(spot) && !IsAboveAChamber(spot) && !IsInTheMeadow(spot) && !IsDrawn(spot);
+            world[spot].Kind == BlockKind.Stone && !IsReserved(spot) && !IsAboveAChamber(spot) && !IsInTheMeadow(spot) && !IsDrawn(spot) && !IsInAGreatPlace(spot);
 
         // Two rows of whole stone, to swing from.
         private bool IsAboveAChamber(Spot spot) =>

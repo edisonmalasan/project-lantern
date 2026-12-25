@@ -68,6 +68,9 @@ namespace Lantern.Tests.Rules
                         continue;
                     }
                     Assert.IsFalse(place.Chamber.IsSmallRoom, place.Of);
+                    // Those are GreatPlacesTests'.
+                    if (place.Chamber.IsGreatPlace)
+                        continue;
                     seen.Add(place.Kind);
                     bool isCity = place.Slot >= 4 && place.Slot <= 11;
                     ChamberKind[] allowed = isCity ? place.Row == 0 ? Caverns : City
