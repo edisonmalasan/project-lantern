@@ -111,8 +111,8 @@ namespace Lantern.Tests.Rules
             Swoop theirs = Swoop.Of(reed.Guest.Mobs[owlet]);
             for (int i = 0; i < 4; i++)
             {
-                hosts.Passes(world, 0.1);
-                theirs.Passes(world, 0.1);
+                hosts.Passes(truth, 0.1);
+                theirs.Passes(reed.Guest.World, 0.1);
                 Assert.AreEqual(hosts.Body, theirs.Body);
             }
             Assert.AreNotEqual(164f, theirs.Body.X);
