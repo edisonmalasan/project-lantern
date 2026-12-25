@@ -41,6 +41,49 @@ I looked at it at game size on all six grounds. The players are seen on every on
 - Two masks with each other's flame, to prove that they can be chosen freely.
 - One brow plate in its three widths on the four masks, and one hat, to prove the rule about what is worn. More are not drawn now.
 
+### Sheet 2 is drawn, 2026-12-25: waits for the Art Director
+
+Three pictures, 1920 x 1080. One command draws them again and prints every number below, in about 90 seconds: `node docs/design-system/tools/heads-sheet-2.mjs` (add `poses`, `states`, `twice` or `numbers` for one part). Sheet 1 still comes out byte for byte the same.
+
+- `pictures/heads-2-poses.png`: the nine other poses and the gap of 1 Block, all four, game size.
+- `pictures/heads-2-states.png`: 5, 3 and 1 flames; roofs of 2 and 1.5 Blocks; Ghosts and half revived, in the cave and on snow; changed flames; the plate; the hat; every mask with every flame as a black shape.
+- `pictures/heads-2-twice.png`: attack, gap and Ghosts twice as large, and the five pairs of eyes.
+
+**Measured**
+
+| What | Result |
+|---|---|
+| Nearest to a danger's colour, fire and mask, all three pictures | Wick to a Snare **12.1** (at least 12). Reed 13.3, Tallow 13.1, both to a Snare. Glim **9.9** to a Toll, as in sheet 1 (10.0). To Slam and Sweep nobody comes nearer than 17.8 |
+| Eyes at game size, high x wide in pixels, the smaller eye | At rest 8 x 3, fierce 6 x 5, wide 9 x 5, soft 6 x 5, hurt 6 x 4. At least 5 x 3 everywhere |
+| Highest point at 5, 3 and 1 flames, in Blocks | Wick 1.49, 1.36, 1.23; Reed 1.89, 1.69, 1.48; Tallow 1.13, 1.08, 1.01; Glim 1.29, 1.21, 1.12 |
+| Roof of 2 Blocks | Nobody ducks |
+| Roof of 1.5 Blocks | Only Wick (1.49 to 1.47) and Reed (1.89 to 1.47) duck, and both fit without being cut off |
+| Gap of 1 Block: mask, fire | Wick 0.69, 0.84; Reed 0.90, 0.99; Tallow 0.60, 0.73; Glim 0.69, 0.88. All fit |
+| Hat | 0.23 to 0.24 Blocks high; 87 to 100% of the fire's outline stays (at least two thirds) |
+| Brow plate | Hides 19 to 26% of the mask, nothing of the fire |
+
+**The tip of the foremost hand, forward from the middle of the body, in Blocks** (the hit box reaches 0.4)
+
+| | Standing | Attack | Gap | If an arm were stretched straight forward: running, dashing or in the gap |
+|---|---|---|---|---|
+| Wick | 0.36 | 0.53 | 0.57 | 0.54, 0.67, 0.67 |
+| Reed | 0.37 | 0.55 | 0.61 | 0.56, 0.71, 0.71 |
+| Tallow | 0.36 | 0.52 | 0.54 | 0.53, 0.64, 0.64 |
+| Glim | 0.37 | 0.54 | 0.58 | 0.55, 0.68, 0.68 |
+
+**How it is made** (`art/mask-art.js`)
+- **Wind** (`flow`): the tongues turn towards a direction, the tip most, the root not at all. Fire that is blown back goes over the head, never under the chin.
+- **Ducking** (`under`): shorter and leaning back at the same time, and only as far as it must.
+- **Eyes:** at rest a tall drop; fierce low and cut off aslant towards the nose; hurt the other way round; soft half closed; wide round.
+- **A Ghost's smoke** has a darker breath under it. Pale smoke alone was gone in front of snow.
+
+**Where a rule was not met, or only just**
+- **The plate** is at one height on all masks, because they share the brow and the temples. Its ends at the temples reach below the upper third of every mask, and on Reed's long mask the whole plate lies below it. By area it stays under a third everywhere. Question for the Art Director: is the rule meant by area?
+- **The hat** alone is 1.16 masks wide. With its feather it is 1.31, over the 1.2. Question for the Art Director: does what hangs at the temple count?
+- **Glim's 9.9 to a Toll** is unchanged from sheet 1. The rule of 12 names only Wick and the Snare.
+- **Your own thread begins at the hand**, and that can be up to 0.3 Blocks outside the hit box when bent forward, so perhaps inside a wall. Question for the Lead Programmer, before `Hand` exists: may the thread then begin at the edge of the hit box?
+- Everything here stands still. How the fire ducks, trails and comes up again is only seen when it moves.
+
 ## After that: everything that still shows a lamp head
 
 | What | Where |

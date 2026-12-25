@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   const A = typeof module !== 'undefined' && module.exports ? require('./lantern-art.js') : root.LanternArt;
-  const { WHO, POSES, WEAPON, C, at, n, line, path: p, group: g, dot, glow, linear, uid, limb, foot, taper, strip, cowl } = A, INK = C.ink;
+  const { WHO, POSES, WEAPON, C, at, n, line, path: p, group: g, dot, glow, linear, uid, limb, foot, taper, strip, cowl, smoke, PALE } = A, INK = C.ink;
   const st = w => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 
   // ---------------------------------------------------------------- Colours
@@ -66,6 +66,11 @@
   const spark = ([x, y, r, turn]) => { const q = (a, b) => { const c = Math.cos(turn * Math.PI / 180), s = Math.sin(turn * Math.PI / 180); return `${n(x + (a * c - b * s) * r)} ${n(y + (a * s + b * c) * r)}`; }; return `M${q(0, 1.3)}C${q(-1.3, 1)} ${q(-0.9, -0.5)} ${q(0.3, -2.3)}C${q(0.4, -0.8)} ${q(1.4, 0.7)} ${q(0, 1.3)}Z`; };
   /** h: 1 at full health, 0.45 at the last flame. What stands out behind the mask shortens by that much, and grows thinner more slowly: the first BEHIND of a tongue is hidden by the mask. */
   const BEHIND = 23;
+  /** Wind in the fire. flow: [how much, 0 to 1; where to, in degrees: 180 is straight back, -90 up, 0 forward]. The root stays, the tip follows most. Fire that is blown back goes over the head, never under the chin. */
+  function blown(t, [much, to]) {
+    const [rx, ry] = t.spine[0], last = t.spine.length - 1, back = Math.cos(to * Math.PI / 180) < -0.5, turn = ([x, y], u) => { const a = Math.atan2(y - ry, x - rx) * 180 / Math.PI, long = Math.hypot(x - rx, y - ry); let d = ((to - a) % 360 + 540) % 360 - 180; if (back && d > 90) d -= 360; const b = (a + d * much * (0.45 + 0.55 * u)) * Math.PI / 180; return [rx + Math.cos(b) * long, ry + Math.sin(b) * long]; };
+    return { ...t, spine: t.spine.map((v, i) => i ? turn(v, i / last) : v), sparks: t.sparks?.map(([x, y, r, a]) => [...turn([x, y], 1), r, a]) };
+  }
   function tongue(t, health) {
     const [rx, ry] = t.spine[0], [ex, ey] = t.spine[t.spine.length - 1], full = Math.hypot(ex - rx, ey - ry), h = (BEHIND + (full - BEHIND) * health) / full, near = q => q.map(([x, y]) => [rx + (x - rx) * h, ry + (y - ry) * h]), spine = near(t.spine), w = t.w * (0.5 + 0.5 * h), parts = [lick(spine, w, t.l, t.r)];
     for (const [u, side, long, turn, wide] of t.fork ?? []) {
@@ -78,8 +83,9 @@
     const end = spine[spine.length - 1]; return { d: parts.join(''), sparks: sparks.join(''), heart, from: [rx, ry], long: Math.hypot(end[0] - rx, end[1] - ry) };
   }
   /** The fire of a player: all dark outlines first, so that the tongues become one fire. shape: whose flame, if it is not their own. tongues: 3 on a weak PC. */
-  function fire(who, h = 1, { shape = who, tongues = 4, sparks = true } = {}) {
-    const c = TONE[who].flame, all = FIRE[shape].slice(0, tongues).map(t => { const q = tongue(t, h); return sparks ? q : { ...q, sparks: '' }; }), outline = all.map(q => p(q.d + q.sparks, INK, st(4))).join('');
+  const SPREAD = [-3, 9, -13, 17], tonguesOf = (shape, h, tongues, flow) => FIRE[shape].slice(0, tongues).map((t, i) => tongue(flow && flow[0] ? blown(t, [flow[0], flow[1] + SPREAD[i]]) : t, h));
+  function fire(who, h = 1, { shape = who, tongues = 4, sparks = true, flow } = {}) {
+    const c = TONE[who].flame, all = tonguesOf(shape, h, tongues, flow).map(q => { return sparks ? q : { ...q, sparks: '' }; }), outline = all.map(q => p(q.d + q.sparks, INK, st(4))).join('');
     return outline + all.map((q, i) => { i = all.length - 1 - i; q = all[i]; const [id, inner] = [uid('f'), uid('h')], round = (name, stops, r) => `<radialGradient id="${name}" gradientUnits="userSpaceOnUse" cx="${n(q.from[0])}" cy="${n(q.from[1])}" r="${n(r)}">${stops.map(s => `<stop offset="${s[0]}" stop-color="${s[1]}" stop-opacity="${s[2] ?? 1}"/>`).join('')}</radialGradient>`;
       return round(id, [[0.16, c[0]], [0.42, c[1]], [0.7, c[2]], [1.02, c[3]]], q.long) + round(inner, [[0, '#ffffff'], [0.45, c[0], 0.95], [0.72, c[1], 0]], q.long * 0.9) + p(q.d, `url(#${id})`) + p(q.sparks, c[2]) + p(q.heart, `url(#${inner})`); }).join('');
   }
@@ -101,16 +107,46 @@
     glim: { d: 'M-11 -5.4C-15.4 -6.6 -17.6 -11.4 -21 -13.6C-24 -15.4 -27.4 -16.4 -31 -17C-25.4 -19.4 -21.4 -23 -18 -28.4C-13 -36.4 -5 -40.4 4 -40.2C14 -39.6 21.6 -33 21.4 -22C21.2 -12.6 18.4 -5 12.4 -3.6C8 -2.8 5 -4.6 3 -8.6C0.4 -4.4 -5 -3.6 -11 -5.4Z', marks: c => line('M-6.4 -33.6L-4.4 -29.4', c, 2.4) + line('M4 -35.8V-31', c, 2.4) }
   };
   const EYE = 'M-3 0.6C-3 -3 -1.2 -5.6 1.4 -8.4C2.8 -5 3.5 -2.4 3.3 0.8C3.1 4 1.8 5.6 0 5.6C-1.9 5.6 -3 3.8 -3 0.6Z', EYES = { y: -14.6, x: [-3.9, 9.7] };
+  // The other four pairs, for the right eye; the left one is its mirror. At rest an eye is a tall drop. Fierce is low and cut off aslant towards the nose, hurt the other way round, soft is half closed, wide is round.
+  const LOOK = {
+    wide: 'M0 -8.4C3.2 -8.4 4.7 -4.4 4.7 -0.6C4.7 3.8 2.8 6.6 0 6.6C-2.8 6.6 -4.7 3.8 -4.7 -0.6C-4.7 -4.4 -3.2 -8.4 0 -8.4Z',
+    fierce: 'M-4.7 1.2L5.4 -5.8C6.4 -0.6 4.4 4.6 0.6 5.2C-2.4 5.6 -4.4 4 -4.7 1.2Z',
+    soft: 'M-4.7 -3.6C-1.8 -2.4 1.8 -2.4 4.7 -3.6C5.3 2.6 3.2 6.6 0 6.6C-3.2 6.6 -5.3 2.6 -4.7 -3.6Z',
+    hurt: 'M-4.2 -6.4L4.9 1.4C4.2 4.8 1.8 5.8 -0.6 5.4C-3.8 4.8 -5 -0.4 -4.2 -6.4Z'
+  };
   const face = 'M-10.5 -17C-9 -4 -2 3.4 3.4 5C9.4 3.4 14 -4 15.6 -17Z';
-  function mask(who, eyes = 'open') {
+  // The hole of an eye at its place in the mask, so that both holes look at the same ember.
+  const moved = (x, k) => EYE.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, a, b) => `${n(x + a * k)} ${n(EYES.y + b * 1.15)}`);
+  /** eyes: open, wide, fierce, soft, hurt, or out for a Ghost; then ember says how strongly the ember behind shines through, 0 to 1. */
+  function mask(who, eyes = 'open', ember = 0) {
     const m = MASK[who], M = TONE[who].metal, [id, def] = linear([[0, M[1]], [0.45, M[2]], [1, M[3]]], 0.2, 0, 0.75, 1), w = WHO[who], edge = uid('e');
     void edge; const eye = (x, s, k = 1, turn = 0, tall = 1) => g(p(EYE, w.flame[0]), `translate(${x} ${EYES.y}) rotate(${turn}) scale(${n(s * 1.16 * k)} ${n(1.12 * tall)})`), hole = (x, s) => g(p(EYE, '#05070c'), `translate(${x} ${EYES.y}) scale(${s * 1.95} 1.62)`);
-    const look = { open: () => eye(EYES.x[0], -1) + eye(EYES.x[1], 1, 0.95) }[eyes];
+    const out = eyes === 'out', pair = (d, paint, extra) => EYES.x.map((x, i) => g(p(d, paint, extra), `translate(${x} ${EYES.y}) scale(${i ? 1 : -1} 1)`)).join('');
+    if (eyes !== 'open') {
+      const [id2, seen] = [uid('m'), out ? 0.7 : 1], coal = `<radialGradient id="${id2}" gradientUnits="userSpaceOnUse" cx="2.9" cy="-12" r="17"><stop offset="0" stop-color="${TONE[who].flame[1]}" stop-opacity="${n(0.5 + 0.5 * ember)}"/><stop offset="1" stop-color="${TONE[who].flame[3]}" stop-opacity="${n(0.3 + 0.5 * ember)}"/></radialGradient>`, rim = out ? PALE : M[0];
+      const holes = out ? EYES.x.map((x, i) => g(p(EYE, '#05070c'), `translate(${x} ${EYES.y}) scale(${(i ? 1 : -1) * 1.75} 1.5)`) ).join('') + coal + EYES.x.map((x, i) => `<path d="${moved(x, i ? 1.2 : -1.2)}" fill="url(#${id2})"/>`).join('') : pair(LOOK[eyes], '#05070c', 'stroke="#05070c" stroke-width="5.4" stroke-linejoin="round"') + EYES.x.map(x => glow(x, EYES.y, 8, w.colour, 0.5)).join('') + pair(LOOK[eyes], w.flame[0]);
+      return def + (who === 'glim' ? p(face, INK, st(3.6)) + p(face, '#0a0f1c') : '') + p(m.d, INK, st(4)) + g(p(m.d, rim, `stroke="${rim}" stroke-width="0.4"`), '', out ? `opacity="${seen}"` : '') + g(p(m.d, `url(#${id})`, `stroke="${M[2]}" stroke-width="${out ? 2.2 : 0.6}"`), inset(who)) + (out ? g(m.marks(PALE), '', 'opacity="0.35"') : m.marks(M[0])) + holes;
+    }
+    const look = () => eye(EYES.x[0], -1) + eye(EYES.x[1], 1, 0.95);
     // The bright edge lies inside the outline: the same outline, a little smaller.
     return def + (who === 'glim' ? p(face, INK, st(3.6)) + p(face, '#0a0f1c') : '') + p(m.d, INK, st(4)) + p(m.d, M[0], `stroke="${M[0]}" stroke-width="0.4"`) + g(p(m.d, `url(#${id})`, `stroke="${M[2]}" stroke-width="0.6"`), inset(who)) + m.marks(M[0]) + EYES.x.map((x, i) => hole(x, i ? 1 : -1)).join('') + EYES.x.map(x => glow(x, EYES.y, 8, w.colour, 0.5)).join('') + look();
   }
   // How much smaller the metal inside the bright edge is, so that the edge is about 2.4 wide all round.
   const inset = who => { const [cx, cy, sx, sy] = { wick: [1.7, -19, 0.862, 0.888], reed: [2.3, -21, 0.83, 0.905], tallow: [2.5, -18, 0.905, 0.87], glim: [0.4, -20.5, 0.905, 0.85] }[who]; return `translate(${cx} ${cy}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`; };
+
+  // ---------------------------------------------------------------- What is worn on the head
+  // One brow plate in three widths. The middle of the brow and the two temples are at the same height in all masks. [middle, half the width]
+  const WIDTH = { reed: ['narrow', 2.4, 13.4], wick: ['middle', 1.7, 16.4], glim: ['middle', 1.7, 16.4], tallow: ['wide', 2.5, 22.6] };
+  function browPlate(who) {
+    const [, cx, half] = WIDTH[who], x = k => n(cx + half * k), [id, def] = linear([[0, '#8d9aa0'], [0.5, '#5f6d75'], [1, '#39444c']], 0.3, 0, 0.6, 1);
+    return def + p(`M${x(-1)} -30.4C${x(-0.62)} -36 ${x(-0.3)} -38.6 ${x(0)} -38.8C${x(0.3)} -38.6 ${x(0.62)} -36 ${x(1)} -30.4L${x(0.96)} -21.4L${x(0.76)} -25.4C${x(0.5)} -29.4 ${x(0.24)} -30.6 ${x(0)} -28.8C${x(-0.24)} -30.6 ${x(-0.5)} -29.4 ${x(-0.76)} -25.4L${x(-0.96)} -21.4Z`, `url(#${id})`, st(2)) + line(`M${x(-0.84)} -31C${x(-0.5)} -35.4 ${x(-0.24)} -37 ${x(0)} -37.1C${x(0.24)} -37 ${x(0.5)} -35.4 ${x(0.84)} -31`, '#c3ced0', 1.3) + [-0.74, 0.74].map(k => dot(x(k), -29.4, 1.3, '#d9b765')).join('');
+  }
+  /** One hat of an Outfit: soft felt, its tip sinks to the back, a feather fixed at the temple. It sits on the brow in front of the fire: 1.2 masks wide and 0.25 Blocks high at most. */
+  function hat(who) {
+    const box = { wick: [1.7, 18.2], reed: [2.4, 15], tallow: [2.5, 26.5], glim: [1.7, 19.6] }[who], cx = box[0], half = box[1] * 1.16, x = k => n(cx + half * k), [id, def] = linear([[0, '#7d8a5a'], [0.5, '#55633f'], [1, '#333f2a']], 0.35, 0, 0.6, 1);
+    return def + p(`M${x(-0.58)} -35C${x(-0.7)} -44 ${x(-0.86)} -50 ${x(-0.92)} -54C${x(-0.7)} -60.6 ${x(-0.1)} -61.4 ${x(0.24)} -58C${x(0.5)} -54 ${x(0.58)} -45 ${x(0.62)} -35Z`, `url(#${id})`, st(2.4)) + line(`M${x(-0.7)} -53C${x(-0.4)} -50.6 ${x(-0.3)} -46 ${x(-0.32)} -43`, '#2c3724', 1.6) + p(`M${x(-0.62)} -41C${x(-0.2)} -39 ${x(0.3)} -39 ${x(0.62)} -41L${x(0.64)} -35.4C${x(0.3)} -33.4 ${x(-0.2)} -33.4 ${x(-0.6)} -35.4Z`, '#a98a4c') +
+      p(`M${x(-1)} -34.4C${x(-0.5)} -38.6 ${x(0.5)} -38.6 ${x(1)} -34.4C${x(0.5)} -30.6 ${x(-0.5)} -30.6 ${x(-1)} -34.4Z`, `url(#${id})`, st(2.4)) + line(`M${x(-0.8)} -35C${x(-0.4)} -37 ${x(0.4)} -37 ${x(0.8)} -35`, '#a3b07c', 1.2) + p(`M${x(-0.52)} -37.4C${x(-0.74)} -44 ${x(-1.06)} -48 ${x(-1.36)} -49.4C${x(-1.34)} -44 ${x(-1)} -38.6 ${x(-0.52)} -37.4Z`, '#d6c79a', st(2));
+  }
 
   // ---------------------------------------------------------------- Hands
   const PALM = 'M-4.8 -3.2C-1.8 -6.4 5.8 -6 12 0.8C6.8 5.2 -1 6.4 -4.8 3.2Z', THUMB = 'M-1.6 2C2.6 3 5.4 5.4 6.6 9.6C2 9.2 -2.4 6.4 -4 2.6Z';
@@ -130,21 +166,62 @@
   }
 
   // ---------------------------------------------------------------- The whole figure
-  const POSE = { idle: { ...POSES.idle, arms: [[-52, -100], [36, 66]], hands: ['pinch', 'grip'], turn: [-166, null] } };
-  /** who, pose, h: how high the flame is, from 0.45 to 1. weapon: its name, or null. flame, tongues, sparks: see fire. glow: how strong the soft light round it is: 0.3 in the dark, a quarter of that by day. only: 'flame', 'mask', or 'body' for one of the three. */
+  // The poses of lantern-art.js with what is new: where the head looks, the hands, the eyes, and the wind in the fire (see blown). duck: how much of its height the fire has in this pose.
+  // flat: the coat lies as said here, for a short and a long one alike.
+  // legs: false: the feet stand on the ground at these two places and the knees find themselves. crouch below 1 is a part of the leg.
+  const pose = (name, more) => ({ ...POSES[name], hands: ['open', 'grip'], ...more });
+  const POSE = {
+    idle: { ...POSES.idle, arms: [[-52, -100], [36, 66]], hands: ['pinch', 'grip'], turn: [-166, null] },
+    run: pose('run', { head: 6, flow: [0.62, 192] }),
+    jump: pose('jump', { head: -6, flow: [0.3, 170] }),
+    fall: pose('fall', { head: 7, eyes: 'wide', flow: [0.55, -98] }),
+    dash: pose('dash', { head: 12, eyes: 'fierce', flow: [0.9, 186] }),
+    attack: pose('attack', { head: 8, eyes: 'fierce', flow: [0.45, 200] }),
+    downhit: pose('downhit', { head: 14, eyes: 'fierce', flow: [0.5, -104] }),
+    swing: pose('swing', { head: -8, hands: ['grip', 'grip'], flow: [0.5, 186] }),
+    heal: pose('heal', { head: 9, hands: ['open', 'open'], eyes: 'soft' }),
+    hurt: pose('hurt', { head: -16, hands: ['open', 'grip'], eyes: 'hurt', duck: 0.6, flow: [0.3, -30] }),
+    // In a gap 1 Block high: bent forward, the face in front, coat, weapon and fire behind.
+    bent: { lean: 66, head: 9, crouch: 0.3, legs: false, feet: [-19, 21], arms: [[58, 84], [-34, -70]], hands: ['open', 'grip'], weapon: -88, strips: [-82, -77, -72, -66, -60], flat: true, bend: -4, flow: [0.92, 184] }
+  };
+  /** The two angles of a leg whose foot stands at fx, dy below the hip. The knee points forward. */
+  function knee(x, dy, fx, a, b) { const far = Math.min(a + b - 0.01, Math.hypot(fx - x, dy)), to = Math.atan2(fx - x, dy), in1 = Math.acos((a * a + far * far - b * b) / (2 * a * far)), one = to + in1, k = [x + Math.sin(one) * a, Math.cos(one) * a], two = Math.atan2(fx - k[0], dy - k[1]); return [one * 180 / Math.PI, two * 180 / Math.PI, 0]; }
+  /** The highest point of a flame above the feet, in the units of the drawing, if the collar is at cy and the head turned by turn. */
+  function topOf(shape, h, flow, turn, cx, cy, tongues) { const s = Math.sin(turn * Math.PI / 180), c = Math.cos(turn * Math.PI / 180); let top = -1e9; for (const q of tonguesOf(shape, h, tongues, flow)) for (const [, x, y] of q.d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)) top = Math.max(top, -(cy + x * s + y * c)); return top; }
+  /** The fire under a roof: it grows shorter, down to 0.45, and leans back at the same time, only as far as it must. Gives its height, its wind, and whether it fits. */
+  function under(shape, h, flow, turn, cx, cy, roof, tongues = 4) {
+    const [f0, to] = flow ?? [0, 186]; for (let k = 0; ; k += 0.05) { const e = Math.min(1, k), at = h - e * Math.max(0, h - 0.45), wind = [f0 + e * Math.max(0, 0.8 - f0), to + (186 - turn - to) * e], top = topOf(shape, at, wind, turn, cx, cy, tongues); if (top + 2 <= roof || e >= 1) return { h: at, flow: wind, top, fits: top + 2 <= roof }; }
+  }
+  /** who, pose, h: how high the flame is, from 0.45 to 1. roof: how high above the feet solid rock begins, in the units of the drawing. worn: 'plate' or 'hat'. weapon: its name, or null. flame, tongues, sparks: see fire. glow: how strong the soft light round it is: 0.3 in the dark, a quarter of that by day. only: 'flame', 'mask', or 'body' for one of the three. */
   function player(o) {
-    const who = o.who, w = WHO[who], b = POSE[o.pose ?? 'idle'], shine = (o.glow ?? 0.3) / 0.3, hipY = -(w.hip + (b.lift ?? 0) - (b.crouch ?? 0)), [cx, cy] = at(0, hipY, 180 - b.lean, w.body), [sx, sy] = at(0, hipY, 180 - b.lean, w.body - 7);
+    const who = o.who, w = WHO[who], b = POSE[o.pose ?? 'idle'], shine = (o.glow ?? 0.3) / 0.3, hipY = -(w.hip + (b.lift ?? 0) - (b.crouch < 1 ? b.crouch * w.hip : b.crouch ?? 0)), [cx, cy] = at(0, hipY, 180 - b.lean, w.body), [sx, sy] = at(0, hipY, 180 - b.lean, w.body - 7);
     const hand = (i, dx) => { const s = [sx + dx, sy], e = at(...s, b.arms[i][0], 19), h = at(...e, b.arms[i][1], 19), kind = b.hands[i]; return { h, art: arm(who, s, e, h, kind, b.turn?.[i] ?? (kind === 'grip' && i && b.weapon != null ? 90 - b.weapon : Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI), shine) }; }, back = hand(0, -4), front = hand(1, 5);
-    const piece = (i, lit) => strip(cx + (i - 2) * w.cut.gap, cy + 4, b.strips[i] * w.cut.spread, w.cut.lengths[i], w.cut.width, b.bend, w, lit), leg = (x, a) => { const k = at(x, hipY, a[0], w.hip * 0.48), f = at(...k, a[1], w.hip * 0.52); return limb(x, hipY, ...k, 4, 2.7, w) + limb(...k, ...f, 2.8, 1.5, w) + g(foot(w), `translate(${n(f[0])} ${n(f[1])}) rotate(${a[2] ?? 0})`); };
+    const piece = (i, lit) => strip(cx + (i - 2) * w.cut.gap, cy + 4, b.strips[i] * (b.flat ? 1 : w.cut.spread), w.cut.lengths[i], w.cut.width, b.bend, w, lit), leg = (x, a) => { const k = at(x, hipY, a[0], w.hip * 0.48), f = at(...k, a[1], w.hip * 0.52); return limb(x, hipY, ...k, 4, 2.7, w) + limb(...k, ...f, 2.8, 1.5, w) + g(foot(w), `translate(${n(f[0])} ${n(f[1])}) rotate(${a[2] ?? 0})`); };
+    const legs = b.legs || [-3, 4].map((x, i) => knee(x, -hipY, b.feet[i], w.hip * 0.48, w.hip * 0.52));
+    let high = (o.h ?? 1) * (b.duck ?? 1), flow = b.flow && [b.flow[0], b.flow[1] - b.head]; if (b.duck) high = Math.max(0.45, high); if (o.roof) ({ h: high, flow } = under(o.flame ?? who, high, flow, b.head, cx, cy, o.roof, o.tongues));
     const head = inner => g(inner, `translate(${n(cx)} ${n(cy)}) rotate(${b.head})`), weapon = o.weapon === null || b.weapon == null ? '' : g(WEAPON[o.weapon ?? 'blade'](), `translate(${n(front.h[0])} ${n(front.h[1])}) rotate(${n(90 - b.weapon)})`);
-    const flame = (o.glow === 0 ? '' : head(glow(-4, -34, 92, w.colour, o.glow ?? 0.3))) + head(fire(who, o.h ?? 1, { shape: o.flame, tongues: o.tongues, sparks: o.sparks })), face = head(mask(who, o.eyes)), body = piece(0, false) + piece(4, false) + leg(-3, b.legs[0]) + leg(4, b.legs[1]) + taper(cx, cy + 2, 0, hipY, 7.5, 6, INK) + piece(1, false) + piece(3, true) + piece(2, true) + back.art + weapon + front.art + g(cowl(w, w.cut.cowl), `translate(${n(cx)} ${n(cy)}) rotate(${n(b.lean * 0.92)})`) + head(p('M-7 -8H9L10 3H-9Z', INK));
+    const flame = (o.glow === 0 ? '' : head(glow(-4, -34, 92, w.colour, o.glow ?? 0.3))) + head(fire(who, high, { shape: o.flame, tongues: o.tongues, sparks: o.sparks, flow })), face = head(mask(who, o.eyes ?? b.eyes) + (o.worn === 'plate' ? browPlate(who) : o.worn === 'hat' ? hat(who) : '')), body = piece(0, false) + piece(4, false) + leg(-3, legs[0]) + leg(4, legs[1]) + taper(cx, cy + 2, 0, hipY, 7.5, 6, INK) + piece(1, false) + piece(3, true) + piece(2, true) + back.art + weapon + front.art + g(cowl(w, w.cut.cowl), `translate(${n(cx)} ${n(cy)}) rotate(${n(b.lean * 0.92)})`) + head(p('M-7 -8H9L10 3H-9Z', INK));
     return o.only === 'flame' ? flame : o.only === 'mask' ? face : o.only === 'body' ? body : flame + body + face;
+  }
+
+  /** A dark breath under pale smoke: without it a Ghost has no body in front of snow. */
+  const breath = art => p(art.match(/ d="([^"]*)"/)[1], '#3d566b', 'opacity="0.36"') + art;
+  /** A Ghost: the mask with its fire out. Its own 0,0 is the collar. revive: 0 to 1; the fire burns up from the mask outwards, and the eyes light last, at 1. flow: the wind. only: 'fire' for what lies behind the mask, 'mask' for the rest. */
+  function ghost(o) {
+    const who = o.who, w = WHO[who], back = o.revive ?? 0, strips = o.strips ?? [-14, 2, 16], size = 1 + 1.4 * back, [id, def] = linear([[0, PALE, 0.12], [0.55, PALE, 0.34], [1, PALE, 0.6]]);
+    const vapour = tonguesOf(o.flame ?? who, 0.5, 4, o.flow ?? [0.12, 190]).map(q => q.d).join('');
+    const behind = glow(0, -20, 78, PALE, 0.2 * (1 - back)) + [0, 2, 1].map(i => g(breath(smoke(i)), `translate(${(i - 1) * 7} -4) rotate(${n(-strips[i])})`, `opacity="${n(1 - 0.35 * back)}"`)).join('') + g(def + breath(p(vapour, `url(#${id})`)), '', `opacity="${n(1 - back)}"`) + (back ? glow(0, -26, 60 + 30 * back, w.colour, 0.3 * back) + fire(who, back, { shape: o.flame, sparks: false, flow: o.flow ?? [0.12, 190] }) : '') + glow(2.9, -14, 26 * size, w.colour, 0.55) + dot(2.9, -13, 5 * size, w.flame[1]);
+    const front = mask(who, back >= 1 ? 'open' : 'out', back); return o.only === 'fire' ? behind : o.only === 'mask' ? front : behind + front;
+  }
+  /** Where the tips of both hands are in a pose, from the middle of the body, forward and up, in the units of the drawing. */
+  function handsOf(who, name) {
+    const w = WHO[who], b = POSE[name], hipY = -(w.hip + (b.lift ?? 0) - (b.crouch < 1 ? b.crouch * w.hip : b.crouch ?? 0)), [sx, sy] = at(0, hipY, 180 - b.lean, w.body - 7); return { shoulder: [sx, -sy], hands: [-4, 5].map((dx, i) => { const e = at(sx + dx, sy, b.arms[i][0], 19), h = at(...e, b.arms[i][1], 19), long = Math.hypot(h[0] - e[0], h[1] - e[1]); return [h[0] + (h[0] - e[0]) / long * 12, -(h[1] + (h[1] - e[1]) / long * 12)]; }) };
   }
 
   // How far the tip of a stretched hand is from the shoulder: the two parts of the arm and the hand.
   const REACH = 19 + 19 + 12;
 
-  const api = { ROOTS, REACH, TONE, FIRE, MASK, HAND, POSE, EYES, fire, mask, arm, loose, player };
+  const api = { ROOTS, REACH, TONE, FIRE, MASK, HAND, POSE, EYES, LOOK, WIDTH, fire, mask, browPlate, hat, arm, loose, player, ghost, handsOf, under, topOf };
   root.LanternMask = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
