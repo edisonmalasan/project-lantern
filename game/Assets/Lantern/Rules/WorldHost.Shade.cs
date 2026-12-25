@@ -11,6 +11,7 @@ namespace Lantern.Rules
             public double Last, Steps;
             public double? Coming;
             public bool Landed;
+            public float? WalkTo;
             public Guid CalledBy;
             public double Under, Empty;
             public int Strikes;
@@ -103,6 +104,7 @@ namespace Lantern.Rules
             if (at == to)
             {
                 visit.Landed = true;
+                visit.WalkTo = target.Seen.Value.X;
                 visit.Steps = 0;
                 it = it.Doing(MobAct.Goes, clock);
             }
@@ -197,13 +199,15 @@ namespace Lantern.Rules
                 return;
             }
             if (!nearest.HasValue)
+                visit.WalkTo = null;
+            if (!nearest.HasValue || visit.WalkTo.HasValue)
                 FollowShade(id, it, visit, elapsed);
             visit.Under = nearest == null ? 0 : visit.Under + elapsed;
             if (nearest.HasValue && visit.Under + ShadeEpsilon >= 3 && turns.TryTake(id, nearest.Value))
             {
                 visit.Turn = turns;
                 visit.Under = 0;
-                MobsThere.Set(id, it.Doing(MobAct.Warns, clock, it.X, it.Y - it.Line.Height / 2));
+                MobsThere.Set(id, MobsThere[id].Doing(MobAct.Warns, clock, MobsThere[id].X, MobsThere[id].Y - it.Line.Height / 2));
             }
         }
 
@@ -224,7 +228,24 @@ namespace Lantern.Rules
             {
                 visit.Steps--;
                 Spot from = MobWalking.PlaceOf(it.Line, it.Room);
-                Spot next = MobWalking.Way(world, it.Line, from, body).Next;
+                // Cross to where the caller stood at landing. From then on follow only an empty shade.
+                Spot next;
+                if (visit.WalkTo is float x)
+                {
+                    if (Math.Abs(x - it.X) <= 0.5f)
+                    {
+                        visit.WalkTo = null;
+                        break;
+                    }
+                    next = new Spot(from.X + Math.Sign(x - it.X), from.Y);
+                    if (!MobWalking.CanStand(world, it.Line, next))
+                    {
+                        visit.WalkTo = null;
+                        break;
+                    }
+                }
+                else
+                    next = MobWalking.Way(world, it.Line, from, body).Next;
                 if (next == from || !KindShade.Fits(world, objects, next))
                 {
                     visit.Steps = 0;
@@ -232,7 +253,7 @@ namespace Lantern.Rules
                 }
                 Body here = it.Line.BodyAt(next);
                 it = it.At(here.X, here.Y, here.X >= it.X);
-                if (KindShade.Covers(world, it, body))
+                if (!visit.WalkTo.HasValue && KindShade.Covers(world, it, body))
                     break;
             }
             MobsThere.Set(id, it);

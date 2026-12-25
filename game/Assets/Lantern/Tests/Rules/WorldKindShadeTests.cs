@@ -42,14 +42,15 @@ namespace Lantern.Tests.Rules
         [Test]
         public void KindShadePaysBothEdgesSixTimesAndWarnsInTheMiddle()
         {
-            Pc one = Joined(1, 160), two = Joined(2, 155);
+            Pc one = Joined(1, 160), two = Joined(2, 157);
             host.Hurt(1, 70, HurtFrom.NoArmourHelps);
             host.Hurt(2, 40, HurtFrom.NoArmourHelps);
             var turns = new AttackTurns();
             int bird = Bird(158);
             host.StepShades(turns);
-            host.See(1, new Body(161, one.Body.Y, 0.8f, 0.8f));
-            ShadeSteps(turns, 49);
+            ShadeSteps(turns, 25);
+            host.See(1, new Body(163, one.Body.Y, 0.8f, 0.8f));
+            ShadeSteps(turns, 24);
             Assert.AreEqual((30, 60), (Life(1).Health, Life(2).Health));
             ShadeSteps(turns, 101);
             Assert.AreEqual((36, 66, MobAct.Warns, true), (Life(1).Health, Life(2).Health, Mobs[bird].Act, turns.Has(bird)));
@@ -63,14 +64,17 @@ namespace Lantern.Tests.Rules
         [Test]
         public void KindShadeWaitsForATurnThenStrikesOnlyWhoStayedInTheMiddle()
         {
-            Pc one = Joined(1, 160), two = Joined(2, 158);
+            Pc one = Joined(1, 160), two = Joined(2, 160);
             host.Hurt(1, 70, HurtFrom.NoArmourHelps);
             var turns = new AttackTurns();
             int bird = Bird(158);
             host.StepShades(turns);
             for (int i = 0; i < AttackTurns.AtOnce; i++)
                 turns.TryTake(100 + i, 2);
-            ShadeSteps(turns, 160);
+            ShadeSteps(turns, 25);
+            var edge = new Body(162, one.Body.Y, 1, 1);
+            host.See(1, edge);
+            ShadeSteps(turns, 135);
             Assert.AreEqual(MobAct.Goes, Mobs[bird].Act);
             turns.Give(100);
             ShadeSteps(turns, 1);
@@ -78,7 +82,7 @@ namespace Lantern.Tests.Rules
             host.See(1, two.Body);
             ShadeSteps(turns, 44);
             Assert.AreEqual(100, Life(2).Health);
-            host.See(1, one.Body);
+            host.See(1, edge);
             ShadeSteps(turns, 1);
             Assert.AreEqual((38, 48, false), (Life(1).Health, Life(2).Health, turns.Has(bird)));
             ShadeSteps(turns, 99);
@@ -194,7 +198,7 @@ namespace Lantern.Tests.Rules
         public void KindShadeCountsOneCharacterAcrossAChangeOfSidesAndConnection()
         {
             Pc reed = Joined(1, 160);
-            Joined(2, 155);
+            Joined(2, 157);
             host.Hurt(1, 80, HurtFrom.NoArmourHelps);
             var turns = new AttackTurns();
             int bird = Bird(158);
@@ -203,7 +207,7 @@ namespace Lantern.Tests.Rules
             Leave(reed);
             ShadeSteps(turns, 51);
             var back = new SavedCharacter(reed.Character.Id, "Reed", Bag.ToStartWith());
-            JoinedHere(3, 155, back);
+            JoinedHere(3, 157, back);
             ShadeSteps(turns, 24);
             Assert.AreEqual(20, Life(3).Health);
             ShadeSteps(turns, 1);
@@ -214,7 +218,7 @@ namespace Lantern.Tests.Rules
             host.Disconnect(3);
             pcs.RemoveAll(pc => pc.Player == 3);
             ShadeSteps(turns, 5);
-            JoinedHere(4, 160, new SavedCharacter(back.Id, "Reed", Bag.ToStartWith()));
+            JoinedHere(4, 163, new SavedCharacter(back.Id, "Reed", Bag.ToStartWith()));
             ShadeSteps(turns, 60);
             Assert.AreEqual(32, Life(4).Health);
         }
