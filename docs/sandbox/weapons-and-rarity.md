@@ -699,7 +699,7 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 
 | Effect | What it does | Lasts | How you see it | What ends it early |
 |---|---|---|---|---|
-| **Burning** | On a Mob: about 80% of one hit, spread over the time. On you: a tenth of your health | 4 to 5 seconds | Pale flames in the owner's colour, crackling | Water; a heal |
+| **Burning** | On a Mob: about 80% of one hit, spread over the time. On you: a tenth of your health | 4 seconds, unless the weapon says otherwise | Pale flames in the owner's colour, crackling | Water; a heal |
 | **Wet** | Puts out Burning. Crackle shot jumps from one wet thing to the next | 8 | Shine and drops | Standing at a fire |
 | **Cold** | A third slower. **Wet and Cold: a small Mob freezes** into a Block you can stand on | 4 | White edge, breath | Fire |
 | **Stuck** | Wax: cannot walk, can still jump off with two presses. Burns twice as well | 3 | Strings to the ground | Jump twice; a pull on the thread |
@@ -715,6 +715,19 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 - **On screen:** small round pictures beside your health, each with a ring that runs out. Never red, pink, violet or orange, not even for Burning.
 - **To resist:** *Oilskin*, an Accessory: Wet, Cold and Stuck last half as long on you. Nothing makes you immune to all.
 - **Harder modes:** effects on players last half as long again.
+
+### Burning, exactly
+
+By the Game Designer, 2026-12-25, for [#82](https://github.com/edisonmalasan/project-lantern/issues/82). First guesses, not played.
+
+- **Each weapon has its own strength and time.** Where it names none: 80% of its plain hit over 4 seconds. Pocket Candle, Big Spark and leaping flame alike: 6 over 4 s.
+- **It hurts twice a second,** the first time after 0.5 s. After each step the whole points due by then have been taken, rounded down, so that the last step makes the sum right: 6 over 4 s is 0, 1, 2, 3, 3, 4, 5, 6.
+- **Lit again:** as strong or stronger, it begins anew, what was left of the old one is gone, and it belongs to who lit it last. A weaker one does nothing. "Strong" is damage a second.
+- **A boss** burns as strongly for half the time: 3 over 2 s.
+- **It is no hit.** It never gives Light, rings nothing, knocks nothing, pushes nothing, is no Clean Hit, and *Open* adds nothing to it.
+- **Who beat it:** a Mob that dies of it was beaten by the player whose fire it is, and they took part. The fire burns on when that player falls, or leaves.
+- **Water** puts it out: whoever is in water stops burning at once. That comes with water itself, in step 4a, and does not wait for *Wet*.
+- **On players:** nothing in steps 1 and 2 sets a player on fire. The first is the Oil barrel, in step 5. That part is built with it, with a tenth of your full health over the time.
 
 ### Special shots
 
