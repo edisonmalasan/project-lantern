@@ -127,13 +127,18 @@ namespace Lantern.Rules
         }
 
         /// <summary>A blow, a shot or a flame of a player: every moth it touches is gone. Gives how many.</summary>
-        public int Clear(Body area)
+        public int Clear(Body area) => Clear(area, out _);
+
+        /// <summary>Each bit names one shot taken out by this blow, for ReturnLetter.</summary>
+        public int Clear(Body area, out int mask)
         {
+            mask = 0;
             int cleared = 0;
             for (int i = 0; i < moths.Length; i++)
                 if (moths[i].Flies && area.Touches(moths[i].X, moths[i].Y, Radius))
                 {
                     moths[i].Flies = false;
+                    mask |= 1 << i;
                     cleared++;
                 }
             return cleared;

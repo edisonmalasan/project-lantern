@@ -170,6 +170,7 @@ namespace Lantern.Tests.Rules
             Play(0.15);
             reed.Guest.ReturnLetter(HurtBy.Mob(id, reed.Guest.Mobs[id]), blow, 2, blow.Time, reed.Body);
             byte[] good = reed.ToHost.Sent.Last();
+            Assert.AreEqual(48, BitConverter.ToUInt16(reed.ToHost.Sent.First(), 1));
             Assert.AreEqual(61, good[0]);
             reed.ToHost.Cut();
             for (int n = 0; n < good.Length; n++)
