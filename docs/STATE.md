@@ -43,7 +43,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### In work: every place a player wears something
 
-**The user's wish of 2026-12-25:** all of Terraria's slots, not only the three of Armour. [They are listed now](research/terraria-features.md). Of these we have no place yet for: a light pet beside the pet, a cart, a hook, Accessories worn only for their looks, and more than one kind of special shot. The Game Designer settles them in one table; the Item Programmer builds the places so that new ones fit in later.
+**The user's wish of 2026-12-25:** all of Terraria's slots, not only the three of Armour. [They are listed](research/terraria-features.md), and the Game Designer has settled ours in [one table of every place a player has](sandbox/gear-and-growing.md#every-place-a-player-has): new are a small light beside the pet, a cart, other Reels (8, on purpose fewer than Terraria's 27 hooks), looks beside each Accessory, four special shots, and the last thing thrown away. To come: the UI/UX Designer's Gear screen, the Writer's check of the new names, QA's check of three new lines in the coverage. The Item Programmer builds the places (#76).
 
 ### In work, and first in line: variety as Terraria has it
 
@@ -68,6 +68,8 @@ Unity needs a place to run. Any one of these:
 
 1. **The Windows memory test** ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash. Say so before starting it, so that all work is pushed first.
 2. **Unity's free cloud:** cloud.unity.com, Build Automation, switch on the free plan. If it asks for a card: stop. **2026-12-24, 18:47:** the plan is on (200 Windows minutes a month). The user was asked to create the project "Project Lantern" there; the Producer does the rest from the command line. Unity still answered "free limit reached", perhaps only because no project exists.
+
+**And one answer:** which boss changes the World? `design.md` says Long Patience, all newer sheets say the Long Herd. The Game Designer and the Producer recommend the Long Herd. Nothing waits for it before step 5.
 
 Until then: **no Unity and no `dotnet` on this PC.** All rule tests run on GitHub.
 
