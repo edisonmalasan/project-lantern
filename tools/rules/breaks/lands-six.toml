@@ -1,0 +1,35 @@
+[[break]]
+name = "stream beds in what a kind has put there"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && IsOpen(new Area(from, floor.Y, width, 1))'
+new = ''
+
+[[break]]
+name = "things round the hook"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'if (Hook is Spot hook && Math.Abs(hook.X - spot.X) <= 1 && Math.Abs(hook.Y - spot.Y) <= 1)'
+new = 'if (false)'
+
+[[break]]
+name = "a dip under a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = ' || IsUnderAWayDown(area, inside)'
+new = ''
+
+[[break]]
+name = "no stream bed over a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'IsWhole(new Area(from, floor.Y - 1, width, 1))'
+new = 'from > 0'
+
+[[break]]
+name = "the empty plot is a thing"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = ' && there.Kind != ObjectKind.EmptyPlot'
+new = ''
+
+[[break]]
+name = 'no drawn tree over a way down'
+file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
+old = 'if (drawn[x] != null && !HasWayDown(x)'
+new = 'if (drawn[x] != null'
