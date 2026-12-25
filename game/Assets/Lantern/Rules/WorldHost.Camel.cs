@@ -100,7 +100,11 @@ namespace Lantern.Rules
                 if (turn.Turns != null && (!turn.Turns.Has(id) || it.X != it.FromX || it.Y != it.FromY
                     || it.Act != MobAct.Warns && it.Act != MobAct.Noose && it.Act != MobAct.Tight && it.Act != MobAct.Kicks))
                 {
-                    StopCamel(id);
+                    // On a wall it stays there: the jelly says when it rests.
+                    if (it.Act == MobAct.OnWall)
+                        ReleaseCamel(id);
+                    else
+                        StopCamel(id);
                     continue;
                 }
                 double age = clock - it.Since + CamelEpsilon;

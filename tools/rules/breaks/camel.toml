@@ -455,3 +455,9 @@ name = "the back falls behind"
 file = "game/Assets/Lantern/Rules/Mob.cs"
 old = "speed: front ? 5 : 6"
 new = "speed: front ? 5 : 5"
+
+[[break]]
+name = "a pinned Camel rests at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (it.Act == MobAct.OnWall)"
+new = "if (false)"
