@@ -1,0 +1,39 @@
+[[break]]
+name = 'boss-ground: his pond is filled while he sleeps'
+file = 'game/Assets/Lantern/Rules/WorldHost.cs'
+old = 'IsTaken(spot) ? Refusal.Protected : '
+new = 'falls.IsInTheWay(spot) ? Refusal.Protected : '
+
+[[break]]
+name = 'boss-ground: a table stands in his pond'
+file = 'game/Assets/Lantern/Rules/WorldHost.cs'
+old = 'type.Height).Any(IsTaken))'
+new = 'type.Height).Any(falls.IsInTheWay))'
+
+[[break]]
+name = 'boss-ground: only the first Spot of a table counts'
+file = 'game/Assets/Lantern/Rules/WorldHost.cs'
+old = 'WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsTaken)'
+new = 'IsTaken(request.Spot)'
+
+[[break]]
+name = 'loose-ground: an object counts as ground'
+file = 'game/Assets/Lantern/Rules/LooseGround.cs'
+old = '(objects == null || objects.IsFree(spot) || objects[spot]?.Kind == ObjectKind.PipeMouth)'
+new = 'true'
+
+[[break]]
+name = 'weapon-messages: a thread is on a lamp that is gone'
+file = 'game/Assets/Lantern/Rules/WorldHost.Weapons.cs'
+old = '''
+                foreach (PlantedLamp lamp in gone)
+                {
+                    EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
+                TellEverybody(AboutLamps());'''
+new = '''
+                TellEverybody(AboutLamps());
+                foreach (PlantedLamp lamp in gone)
+                    EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));'''
