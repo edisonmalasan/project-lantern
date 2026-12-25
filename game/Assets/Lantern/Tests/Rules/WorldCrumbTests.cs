@@ -438,6 +438,45 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ANewThreadFromTheHostsOwnHintSurvivesTheOldEnding()
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc wick = JoinedHere(1, 160, With());
+            wick.Guest.WakeNeedsLight += () => wick.Guest.Hold(OnCeiling, wick.Body);
+            Holds(wick, ThreadEnd.OnObject(Baker));
+            host.GiveLight(1, -3);
+            PlayATick();
+            Assert.AreEqual(OnCeiling, wick.Guest.Held);
+            AssertTheSameThreads(wick);
+        }
+
+        [Test]
+        public void OnlyAnEndingFromTheHolderRetiresTheWakeNumber()
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc reed = Joined(1), wick = JoinedHere(2, 161, With());
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            wick.Guest.Hold(OnCeiling, wick.Body);
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            wick.Guest.LetGo(wick.Body);
+            host.GiveLight(1, -3);
+            Play(0.3);
+            Assert.AreEqual(1, tips);
+
+            host.GiveLight(1, 3);
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            byte[] answer = (byte[])reed.ToGuest.Sent.Last(m => m[0] == 71).Clone();
+            host.CutThread(1);
+            Play(0.3);
+            answer[5] = 22;
+            reed.Guest.Hear(answer);
+            Assert.AreEqual(1, tips, "a cut thread is over");
+        }
+
+        [Test]
         public void AQuickReleaseStillExplainsTheMissingLightOnceAndLeavesANewerHoldAlone([Values] bool again)
         {
             StoppedBaker();

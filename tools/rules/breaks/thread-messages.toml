@@ -721,7 +721,7 @@ new = '''
 name = "a yes does not forget the cut"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
 old = '''
-            else
-                wasCut = false;
+                else
+                    wasCut = false;
 '''
 new = ''

@@ -37,14 +37,14 @@ new = "false"
 [[break]]
 name = "a player healing can start waking"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "guest.Life.HealsAt.HasValue || "
+old = " || guest.Life.HealsAt.HasValue"
 new = ""
 
 [[break]]
 name = "a thread may start without Light"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = " || guest.Life.Light < 1"
-new = ""
+old = "guest.Life.Light < 1"
+new = "guest.Life.Light < 0"
 
 [[break]]
 name = "the Host believes a clear line"
@@ -55,8 +55,8 @@ new = "true"
 [[break]]
 name = "losing the line keeps the time"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = " || MayWake(guest, from, feet) != Refusal.None"
-new = ""
+old = "MayWake(guest, from, feet)"
+new = "Refusal.None"
 
 [[break]]
 name = "the first one to join wins a tie"
@@ -175,7 +175,7 @@ new = ""
 [[break]]
 name = "no hint at zero Light"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
-old = "if (dark)\n                WakeNeedsLight?.Invoke();"
+old = "if (wakeRefused && refusal == Refusal.NoLight)\n                WakeNeedsLight?.Invoke();"
 new = ""
 
 [[break]]
@@ -253,11 +253,65 @@ new = "_ = heldNumber;"
 [[break]]
 name = "a repeated late answer gives the same hint twice"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
-old = "wakeAnswers.Remove(number)"
-new = "wakeAnswers.Contains(number)"
+old = "&& wakeAnswers.Remove(number)"
+new = "&& wakeAnswers.Contains(number)"
 
 [[break]]
 name = "a late refusal drops the newer thread"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
-old = "if (wake && refusal == Refusal.NotYet && LightLeft == 0)\n                    WakeNeedsLight?.Invoke();"
-new = "if (wake && refusal == Refusal.NotYet && LightLeft == 0) { HoldNothing(); WakeNeedsLight?.Invoke(); }"
+old = "if (IsHeld(number))"
+new = "if (IsHeld(number) || wakeRefused)"
+
+[[break]]
+name = "a Ghost or a cut thread is mistaken for a missing Light"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "wakeRefused && refusal == Refusal.NoLight"
+new = "wakeRefused && LightLeft == 0"
+
+[[break]]
+name = "the Guest reads a reason beyond the last one"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "(int)Refusal.NoLight"
+new = "23"
+
+[[break]]
+name = "a missing Light hides the wall in the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "return Refusal.HoldsNoThread;"
+new = "return guest.Life.Light < 1 ? Refusal.NoLight : Refusal.HoldsNoThread;"
+
+[[break]]
+name = "the first yes stops the Guest listening for a missing Light"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "refusal != Refusal.None && wakeAnswers.Remove(number)"
+new = "wakeAnswers.Remove(number)"
+
+[[break]]
+name = "the Host never explains a loss of Light during the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (why == Refusal.NoLight)\n                        TellDone(guest, hold.Number, why);"
+new = ""
+
+[[break]]
+name = "the second answer names another request"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellDone(guest, hold.Number, why);"
+new = "TellDone(guest, hold.Number + 1, why);"
+
+[[break]]
+name = "the Host cuts a new thread tied in answer to the hint"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (guest.ThreadNumber == hold.Number)"
+new = "if (true)"
+
+[[break]]
+name = "an ending on another PC retires this player's wake"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (player == Player)\n                            wakeAnswers.Remove(number);"
+new = "wakeAnswers.Remove(number);"
+
+[[break]]
+name = "a wake can still ask for Light after it was cut"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (player == Player)\n                            wakeAnswers.Remove(number);"
+new = ""
