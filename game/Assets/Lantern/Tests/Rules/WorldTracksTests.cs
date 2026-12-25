@@ -160,6 +160,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobAct.Hidden, Mobs[id].Act);
             Assert.IsTrue(host.ThreadOf(2).IsNothing);
             Assert.IsFalse(Mobs[id].Lasting.Burns(now));
+            int health = Mobs[id].Health;
+            Play(1);
+            Assert.AreEqual(health, Mobs[id].Health, "The fire is out on the Host as well as in the picture.");
         }
 
         [Test]
@@ -402,6 +405,27 @@ namespace Lantern.Tests.Rules
                 Trundler(150 + 2 * i);
             Assert.IsEmpty(Tracks(reed));
             Assert.AreEqual(3, Mobs.Ids.Count());
+        }
+
+        [Test]
+        public void TheTracksRewardFollowsTheCharacterAndNotTheirOldNumber()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            Pc helper = Joined(2);
+            var lucky = new Rolls(n => 0);
+            host.MobBeaten(pack[0], new[] { 1, 2 }, lucky, player => 0);
+            Play(0.5);
+            Assert.AreEqual(1, helper.Character.Bag.CountOf(ItemKind.Bone));
+            Leave(helper);
+            Pc stranger = Joined(2);
+            Pc back = Joined(3, character: new SavedCharacter(helper.Character.Id, "Reed", Bag.ToStartWith()));
+            int before = back.Character.Bag.CountOf(ItemKind.Bone);
+            host.MobBeaten(pack[1], new[] { 1 }, lucky, player => 0);
+            host.MobBeaten(pack[2], new[] { 1 }, lucky, player => 0);
+            Play(0.5);
+            Assert.AreEqual((0, 0), (stranger.Character.Bag.CountOf(ItemKind.Bone), stranger.Character.Bag.CountOf(ItemKind.ThighBone)));
+            Assert.AreEqual((before + 2, 1), (back.Character.Bag.CountOf(ItemKind.Bone), back.Character.Bag.CountOf(ItemKind.ThighBone)));
         }
     }
 }
