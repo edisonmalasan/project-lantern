@@ -168,7 +168,7 @@ The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips a
 - Everything worn, tools too, lies in one list of the bag: `Bag.Gear`, by `WearPlace` (a `WearKind` and a number). A new kind of thing to wear is a number at the end of `WearKind` and the item's `Item.Worn`: no code of its own. The numbers are saved and sent: never change one.
 - `Wear` changes places with what was worn, also in a full bag; `TakeOff` needs room. A Guest's PC asks with `WorldGuest.Wear` and `TakeOff`, a Ghost too.
 - To draw somebody, read `WorldGuest.WornBy(player)`: the Host tells everybody each change (`MessageKind.Worn`), and never the rest of a bag.
-- `Armour` has the points of each piece and stage, and what a hit leaves. Say where a hurt comes from with `HurtFrom`: against a fall or a burn no Armour helps.
+- `Armour` has the points of each piece and stage, and what a hit leaves. Say where a hurt comes from with `HurtFrom`, and `NoArmourHelps` where Armour does not count.
 - With the whole *Lamplighter's* set a heal near a player's lit lamp costs less. Its price is fixed when it begins; ask `WorldGuest.HealCosts` before showing it.
 
 ### Objects in the World
