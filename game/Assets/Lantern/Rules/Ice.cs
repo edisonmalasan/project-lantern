@@ -21,6 +21,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Whether these feet slide: they stand on ice and on nothing else. With one foot on grass one has a hold.
+        /// Ask only for somebody who stands: over a slope it says so up to a Block too early, and in the air nothing slides.
         /// </summary>
         public static bool IsUnder(World world, Body body)
         {
