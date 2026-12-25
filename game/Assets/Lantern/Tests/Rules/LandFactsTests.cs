@@ -75,13 +75,15 @@ namespace Lantern.Tests.Rules
             new[] { 1, 0, 65535, 1 }, new[] { 0, 1, 1, 65535 }
         };
 
+        private static LandKind FirstUnknown => Enum.GetValues(typeof(LandKind)).Cast<LandKind>().Max() + 1;
+
         [Test]
         public void TheWorldMakerCannotSetWhatNobodyCouldOpen()
         {
             var world = new World(40, 35);
             foreach (int[] wrong in Wrong.Append(new[] { -1, 0, 5, 5 }).Append(new[] { 0, -1, 5, 5 }).Append(new[] { 1, 0, int.MaxValue, 1 }).Append(new[] { 0, 1, 1, int.MaxValue }))
                 Assert.Throws<ArgumentOutOfRangeException>(() => world.Fix(LandKind.SunkCity, new Area(wrong[0], wrong[1], wrong[2], wrong[3])), string.Join(" ", wrong));
-            foreach (LandKind unknown in new[] { LandKind.None, LandKind.OpenSky + 1, (LandKind)255 })
+            foreach (LandKind unknown in new[] { LandKind.None, FirstUnknown, (LandKind)255 })
                 Assert.Throws<ArgumentOutOfRangeException>(() => world.Fix(unknown, new Area(0, 0, 1, 1)), unknown.ToString());
             Assert.Throws<ArgumentOutOfRangeException>(() => world.LowestGround = -1);
             Assert.Throws<ArgumentOutOfRangeException>(() => world.LowestGround = 36);
@@ -130,7 +132,7 @@ namespace Lantern.Tests.Rules
             Refused(Lands(36, 0), "ground above the World");
             Refused(Lands(17, 2, Place(3, 0, 0, 1, 1)), "one place too few");
             Refused(Lands(17, 0, Place(3, 0, 0, 1, 1)), "one place too many");
-            foreach (int land in new[] { 0, 5, 255 })
+            foreach (int land in new[] { 0, (int)FirstUnknown, 255 })
                 Refused(Lands(17, 1, Place(land, 0, 0, 1, 1)), $"land {land}");
             foreach (int[] wrong in Wrong)
                 Refused(Lands(17, 1, Place(3, wrong)), string.Join(" ", wrong));
