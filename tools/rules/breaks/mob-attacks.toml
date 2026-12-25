@@ -153,8 +153,8 @@ new = '(shape.Speed * seconds)'
 [[break]]
 name = "at its end it is over"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'End = RushEnd.Far;'
-new = 'gone += 0;'
+old = 'return End = RushEnd.Far;'
+new = 'return End;'
 
 [[break]]
 name = "what is over stays over"
@@ -193,7 +193,7 @@ new = 'gone += 0;'
 [[break]]
 name = "it falls in the middle of the gap"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'RunTo(world, middle);'
+old = 'RunTo(world, middle, hurts);'
 new = ';'
 
 [[break]]

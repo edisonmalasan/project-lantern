@@ -234,12 +234,14 @@ old = '''
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
 new = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
@@ -251,12 +253,14 @@ old = '''
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''
 new = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''
