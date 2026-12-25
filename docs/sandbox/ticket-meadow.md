@@ -187,6 +187,8 @@ Tunnels 3 high, floor between rows 178 and 181; 3 or 4 dens of 8 × 5, one with 
 - every den is a round trip from the start **without digging**, by 2 or more ways in over the whole Meadow (one may be a way down);
 - 3 or 4 dens, one chest.
 
+**Decided while building it** (Producer; Level Designer, object if you see it otherwise): the pond and Crumb's pocket part the ground, so there are two or three burrows, not one. The three ways down are cut here, from the grass to the burrow under them; the Sunk City's ticket cuts them on down. So each burrow has a way in without digging, and its own den. The near way down is an open hole, the other two have a Platform on top. A bank has its hole wherever the stairs meet no way down and no reserved place; the others keep their face whole. Where the stairs come down through a burrow that runs on below them, they are Platforms. Dens lie only under level or higher ground.
+
 ### 5. Trees a thread can swing through
 
 Timber trees as today, and **oaks with a hook in the crown** in the groves.

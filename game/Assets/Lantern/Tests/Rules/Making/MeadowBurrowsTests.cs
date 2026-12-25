@@ -73,11 +73,15 @@ namespace Lantern.Tests.Rules
             Assert.Greater(floors, 300);
         }
 
+        // Nobody goes through it. A Platform lets everybody through.
+        private static bool IsWhole(World world, Spot spot) =>
+            world[spot].Kind != BlockKind.None && world[spot].Shape != BlockShape.Platform;
+
         // The lowest air of a column, or 0 if its ground is whole.
         private static int FloorAt(World world, WorldPlan plan, int x)
         {
             for (int y = 160; y <= plan.Surface[x]; y++)
-                if (!world[new Spot(x, y)].IsSolid)
+                if (!IsWhole(world, new Spot(x, y)))
                     return y;
             return 0;
         }
@@ -87,7 +91,7 @@ namespace Lantern.Tests.Rules
             for (int x = den.X; x <= den.Right; x++)
             {
                 for (int y = den.Y; y <= den.Top; y++)
-                    Assert.IsFalse(world[new Spot(x, y)].IsSolid, $"{of}: {x}, {y}");
+                    Assert.IsFalse(IsWhole(world, new Spot(x, y)), $"{of}: {x}, {y}");
                 Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, den.Y)), $"{of}: {x}");
                 Assert.AreEqual(BlockKind.None, world[new Spot(x, den.Top)].Kind, $"{of}: nothing hangs in it");
             }
@@ -104,20 +108,20 @@ namespace Lantern.Tests.Rules
                 if (x == 400)
                     continue;
                 for (int y = 160; y < Lowest; y++)
-                    Assert.IsTrue(world[new Spot(x, y)].IsSolid, $"{of}: cut too deep at {x}, {y}");
+                    Assert.IsTrue(IsWhole(world, new Spot(x, y)), $"{of}: cut too deep at {x}, {y}");
                 int floor = FloorAt(world, plan, x);
                 if (floor == 0)
                     continue;
                 Assert.IsTrue(open.Contains(x) || floor <= 181, $"{of}: the floor at {x} is {floor}");
                 int top = floor;
-                while (!world[new Spot(x, top + 1)].IsSolid)
+                while (!IsWhole(world, new Spot(x, top + 1)))
                     top++;
                 if (open.Contains(x))
                     continue;
                 Assert.AreEqual(dens.Any(den => den.HasColumn(x)) ? 5 : 3, top - floor + 1, $"{of}: how high it is at {x}");
                 Assert.GreaterOrEqual(plan.Surface[x] - top, 3, $"{of}: the roof at {x}");
                 for (int y = top + 1; y <= plan.Surface[x]; y++)
-                    Assert.IsTrue(world[new Spot(x, y)].IsSolid, $"{of}: a second hole at {x}, {y}");
+                    Assert.IsTrue(IsWhole(world, new Spot(x, y)), $"{of}: a second hole at {x}, {y}");
             }
         }
     }
