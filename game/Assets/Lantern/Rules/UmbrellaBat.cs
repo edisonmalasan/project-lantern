@@ -52,6 +52,8 @@ namespace Lantern.Rules
         private int aside = 1;
         // Since the last Passes, while it sought.
         private bool isHit;
+        // At the last Passes.
+        private bool wasStuck;
 
         /// <summary>It hangs there: the lower one of its two Spots, as CanHang says.</summary>
         public UmbrellaBat(Spot at)
@@ -155,8 +157,10 @@ namespace Lantern.Rules
         /// </summary>
         public void Passes(World world, double seconds, IEnumerable<SeenPlayer> players, bool isStuck = false)
         {
-            bool falls = isHit;
+            // A hit between its last step held and its first free one was still while it was held.
+            bool falls = isHit && !wasStuck;
             isHit = false;
+            wasStuck = isStuck;
             if (isStuck)
                 return;
             if (falls)

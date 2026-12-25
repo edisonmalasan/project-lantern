@@ -365,5 +365,23 @@ new = 'if (false)'
 [[break]]
 name = 'hit while it is stuck it falls later'
 file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
-old = 'isHit = false;'
-new = 'isHit &= isStuck;'
+old = ' && !wasStuck'
+new = ''
+
+[[break]]
+name = 'none comes to the right'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'x <= at.X + GroupAside'
+new = 'x <= at.X'
+
+[[break]]
+name = 'none hangs lower'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'y = at.Y - GroupOver'
+new = 'y = at.Y'
+
+[[break]]
+name = 'one hangs too far aside'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'GroupAside = 5'
+new = 'GroupAside = 6'

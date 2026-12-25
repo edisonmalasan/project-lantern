@@ -129,6 +129,8 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(Said(@"Measure \*\*(\d+) to (\d+)\*\* from the underside"), new[] { UmbrellaBat.LowestCeiling, UmbrellaBat.HighestCeiling });
             CollectionAssert.AreEqual(Said(@"nearest suitable ceiling within (\d+)"), new[] { UmbrellaBat.Finds });
             CollectionAssert.AreEqual(Said(@"a height of (\d+) above where it opened\. Stay within (\d+) to either side"), new[] { UmbrellaBat.SeeksOver, UmbrellaBat.SeeksAside });
+            CollectionAssert.AreEqual(Said(@"within (\d+) columns of the first and at most (\d+) Blocks higher or lower\. Keep every pair at least (\d+) columns apart"),
+                new[] { UmbrellaBat.GroupAside, UmbrellaBat.GroupOver, UmbrellaBat.Apart });
         }
 
         [Test]
@@ -180,8 +182,10 @@ namespace Lantern.Tests.Rules
         }
 
         // Everybody who comes with the one at the perch. Each pick is the first there is, or the last.
-        private IReadOnlyList<Spot> ComeWith(bool last, Body[] mobs = null, Spot[] lamps = null) => UmbrellaBat.ComeWith(world, Perch,
-            new[] { new PlayerThere(Someone(38).Body, MobPlace.DimOrUnderground) }, mobs ?? new Body[0], lamps ?? new Spot[0],
+        private IReadOnlyList<Spot> ComeWith(bool last, Body[] mobs = null, Spot[] lamps = null) => ComeWith(Perch, 38, last, mobs, lamps);
+
+        private IReadOnlyList<Spot> ComeWith(Spot perch, float player, bool last, Body[] mobs = null, Spot[] lamps = null) => UmbrellaBat.ComeWith(world, perch,
+            new[] { new PlayerThere(Someone(player).Body, MobPlace.DimOrUnderground) }, mobs ?? new Body[0], lamps ?? new Spot[0],
             under => last ? under - 1 : 0);
 
         [Test]
@@ -194,6 +198,27 @@ namespace Lantern.Tests.Rules
             int[] columns = two.Select(spot => spot.X).Append(Perch.X).OrderBy(x => x).ToArray();
             Assert.GreaterOrEqual(columns[1] - columns[0], UmbrellaBat.Apart);
             Assert.GreaterOrEqual(columns[2] - columns[1], UmbrellaBat.Apart);
+        }
+
+        [Test]
+        public void AlsoToTheRightAndNoFurtherThanFive()
+        {
+            // The player's screen, and 3 beside it, ends before column 32. The ceiling goes on to column 40.
+            var perch = new Spot(33, Perch.Y);
+            CollectionAssert.AreEqual(new[] { new Spot(38, perch.Y), new Spot(36, perch.Y) }, ComeWith(perch, 16.5f, true));
+        }
+
+        [TestCase(3, false)]
+        [TestCase(2, true)]
+        [TestCase(-2, true)]
+        [TestCase(-3, false)]
+        public void NoMoreThanTwoHigherOrLower(int higher, bool comes)
+        {
+            for (int x = 10; x <= 40; x++)
+                if (x != Perch.X)
+                    Dig(x, Ceiling);
+            Put(16, Ceiling + higher);
+            CollectionAssert.AreEqual(comes ? new[] { new Spot(16, Perch.Y + higher) } : new Spot[0], ComeWith(false));
         }
 
         [Test]
@@ -570,9 +595,14 @@ namespace Lantern.Tests.Rules
                 it.Passes(world, Tick, new[] { Under }, isStuck: true);
                 Assert.AreEqual((phase, there.X, there.Y), (it.Phase, it.Body.X, it.Body.Y));
             }
+            // In the last moment before it is free.
+            it.Struck();
             Play(Tick);
             Assert.AreEqual((phase, MobAct.Flies), (it.Phase, it.Act));
             Assert.AreNotEqual((there.X, there.Y), (it.Body.X, it.Body.Y));
+            it.Struck();
+            Play(Tick);
+            Assert.AreEqual(seeks ? MobAct.Drops : MobAct.Flies, it.Act, "Free, a hit counts again.");
         }
 
         [Test]
