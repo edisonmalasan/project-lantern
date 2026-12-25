@@ -101,6 +101,16 @@ namespace Lantern.Rules
         public ThrowShape(float far, float speed, float between) : base(far, Above0(speed, nameof(speed)), Above0(between, nameof(between))) { }
     }
 
+    /// <summary>Straight down on whoever is under it: Plunge. It hurts until it is down.</summary>
+    public sealed class FallShape : AttackShape
+    {
+        /// <summary>So far to each side of it somebody still sets it off. Far is how far down.</summary>
+        public readonly float Aside;
+
+        public FallShape(float aside, float down, float speed) : base(down, Above0(speed, nameof(speed)), float.PositiveInfinity) =>
+            Aside = Above0(aside, nameof(aside));
+    }
+
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>
     public sealed class LeapShape : AttackShape
     {
