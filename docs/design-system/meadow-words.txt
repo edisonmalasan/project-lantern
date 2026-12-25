@@ -161,3 +161,16 @@ Image 3 is the layout and shape master. Make a COLOUR CORRECTION of the SEVEN pi
 The previous bark is too orange and hot. This is a weathered English oak with much quieter, more neutral taupe-brown wood. Very strongly reduce saturation on ALL of the wood, especially ALL upper lit edges, ridges and highlights. Use cool smoked walnut #67594b, mushroom brown #837463, light greyish biscuit #b4a58a for the raised twists, shadow #443c35 and a dark blue-black silhouette line #101720, without violet. Soft neutral noon light from the upper left. Keep the range of values, flowing carved ridges and crisp dark edges, but almost no chroma. No golden glints, amber, orange, red, pink or violet anywhere on the actual wood. Leave the background pure solid key magenta #ff00ff as bright and saturated as before.
 
 The seven on the sheet must remain the rooted stump, two separate curving trunk inserts with straight horizontal joins, a Y fork, two separate medium boughs, and one very long bare leftward bough alone along the bottom. Nothing added. No leaves, ground, people, hook, lettering, grid, drop shadows or frame.
+
+Try 1  meadow-oak-leaves-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint only the summer foliage of the big old oak at the far RIGHT of image 1, as SIX SEPARATE overlapping-canopy parts for a side-view 2D game. Landscape 1536 x 1024 cutout sheet. Two columns and three rows. A very generous 100 pixels or more of pure saturated magenta #ff00ff key between each of the six separate silhouettes. All around the outside at least 60 pixels of key. Every piece complete, nothing overlapping on the sheet. No scenery. No other marks.
+
+Look closely at the identifiable clumps of leaves that crown the branches of the big oak in image 1. Repaint those, one connected mass in each space. The same painter's layered, tapered curved strokes as image 2. Each soft-edged rounded handful of growth sweeps out from inside the clump like an open fan. Large interlocking lobes of oak leaves above and the suggestion of individual drooping leaves along the shadowed lower edge. Soft neutral midday light from the upper left, lush light yellow-green #b9d54e on high points graduating to fresh leaf green #78ae48 then deep summer green #345f3b underneath. Fine uneven dark forest-green silhouette line with touches of blue-black underneath, no white rim. Rich and distinct, clear at small scale, no miniature speckles.
+
+Vary shape, rhythm and light deliberately to piece together one low, broad irregular crown. Top row, a high lit crown with its tallest lobe to the left, then a very wide low arch of leaves with a little tail to the right. Middle row, a clump sloping down to a hanging group at far left, then a forked clump with two uneven summits and a dip. Bottom row, a small deep green half-shaded tuft with a few longer hanging lobes, then a wide shadowy underside clump with one pale green shoulder. Keep all six wider than tall. The last pair live beneath the others in the shade. Avoid identical repeating domes.
+
+Leaves alone, no brown, no visible branches, twigs, trunks, acorns, flowers, grass, floor, roots, people, animals, words, grids or frame. No cast shadows on key, no glow. No red, pink, violet or bright orange in the leaves.

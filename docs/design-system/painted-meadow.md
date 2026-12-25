@@ -1,6 +1,6 @@
 # What the Long Meadow needs as paintings
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** All three have their PASS; [the verdict](#the-verdict-on-the-ground): painted earth, drawn grass, and then the view. The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** All three have their PASS; [the verdict](#the-verdict-on-the-ground): painted earth, drawn grass, and then the view. The Producer approved the other eleven in [decision 72](../decisions.md). [The far view and the oak](#the-far-view-and-the-oak) come first. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
 
 **The rule behind the list:** code decides the shape, painting gives the surface. We never ask for a finished piece of ground or a finished view, only for things that a script lays out. Then nothing has to fit without a seam but the two fillings.
 
@@ -152,7 +152,7 @@ The painted tufts are at least 2 Blocks long. On the narrow ledge one runs on in
 
 **So the rule gets sharper:** what a player can dig or build has its edge from code. What only stands or lies there may be painted. The painted grass is kept as the model for colour and fullness, and is not used in the game.
 
-**What is now the weakest thing in the picture is the view and the oak:** flat clouds, flat hills, a tree of round bows. There painting helps most and costs least, for nobody digs in it. If the user says yes, the order is: view first (10 to 14), then the oak (8, 9), then flowers and bushes (6, 7), field stone (3) and small things in the earth (5). **11 more paintings, and 4 is not one of them: it is painted already and stays a model.**
+**What is now the weakest thing in the picture is the view and the oak:** flat clouds, flat hills, a tree of round bows. There painting helps most and costs least, for nobody digs in it. The agreed order is view first (10 to 14), then the oak (8, 9), then flowers and bushes (6, 7), field stone (3) and small things in the earth (5). **11 more paintings, and 4 is not one of them: it is painted already and stays a model.**
 
 **Not looked at:** a pillar with two open sides, slopes longer than 2 Blocks, and how fast Unity draws new blades after each dug Block. The Lead Programmer measures the last one before anybody relies on it.
 
@@ -193,3 +193,7 @@ Try 1, 1536 × 1024. Two pieces. On the original sheet, place the hub at (1076, 
 ### 8. [Oak, wood](meadow-oak-wood.png)
 
 Try 2, 1536 × 1024. A rooted stump, two inserts, a fork, two boughs and the bare hook limb. Try 1 came within 6.09 of Snare. The cooler bark keeps the twists and clears the limit. At y = 87 the three necks are 124 to 126 pixels wide. At y = 323 the bottoms of the inserts and fork are 140 to 149 wide. Overlap the joins and remove the horizontal ink there when cutting. The hollow at x = 600 on the long limb has clear air below y = 900 for the hook. Coordinates are on the original sheet. The narrowest gap is 49 pixels. The nearest danger is Snare at 13.76. No pixel is within 8.
+
+### 9. [Oak, leaves](meadow-oak-leaves.png)
+
+Try 1, 1536 × 1024. Six separate clumps. Put the two in the bottom row under the larger lit crowns. The forked clump in the middle row leaves a dip for a second tier. Keep the long hook branch bare and let the other boughs end under the leaves. Use `alone` to drop a single stray pixel. The narrowest gap is 52 pixels. The nearest danger is Snare at 16.27. No pixel is within 8.
