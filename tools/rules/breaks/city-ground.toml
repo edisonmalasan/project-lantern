@@ -105,5 +105,5 @@ new = ''
 [[break]]
 name = "room for 110 flat stones"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
-old = '            Finds = { [FindKind.FlatStone] = new Amount(90, 110) },'
+old = '[FindKind.FlatStone] = new Amount(90, 110), '
 new = ''

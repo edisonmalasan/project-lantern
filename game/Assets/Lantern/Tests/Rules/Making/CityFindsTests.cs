@@ -71,6 +71,7 @@ namespace Lantern.Tests.Rules
                 CheckChests(made);
                 CheckCity(made);
                 CheckGrass(made);
+                CheckStreetLamp(made);
                 CheckPots(made);
                 west += made.All(FindKind.ScrapHeap).Count(heap => heap.X < 208);
                 east += made.All(FindKind.ScrapHeap).Count(heap => heap.X > 591);
@@ -170,16 +171,25 @@ namespace Lantern.Tests.Rules
             Assert.GreaterOrEqual(heaps.Count(heap => Math.Abs(heap.X - 400) <= 40), 6, made.Of);
             // They grow in the Meadow only.
             Assert.IsTrue(glowbuds.All(bud => bud.X >= 208 && bud.X <= 591), made.Of);
-            var start = new Area(394, 190, 13, 16);
             Area[] rooms = made.Rooms;
             foreach (Spot spot in glowbuds.Concat(heaps))
             {
                 if (heaps.Contains(spot) && rooms.Any(room => room.Contains(spot)))
                     continue;
                 Assert.IsTrue(made.IsOnTheGrass(spot), $"{made.Of}: {spot}");
-                Assert.IsTrue(start.Contains(spot) || !plan.Reserved.Any(place => place.Contains(spot)), $"{made.Of}: {spot} is in a reserved place");
+                Assert.IsFalse(plan.Reserved.Any(place => place.Contains(spot)), $"{made.Of}: {spot} is in a reserved place");
                 Assert.IsFalse(plan.Entrances.Any(entrance => entrance.HasColumn(spot.X)), $"{made.Of}: {spot} is over a way down");
             }
+        }
+
+        private static void CheckStreetLamp(Made made)
+        {
+            Spot lamp = made.All(FindKind.StreetLamp).Single();
+            string of = $"{made.Of}: {lamp}";
+            Assert.That(Math.Abs(lamp.X - 400), Is.InRange(40, 100), of);
+            Assert.That(made.Plan.Surface[lamp.X] - lamp.Y, Is.InRange(3, 10), of);
+            CollectionAssert.Contains(new[] { BlockKind.MeadowSoil, BlockKind.Stone }, made.World[lamp].Kind, of);
+            Assert.IsFalse(made.Plan.Reserved.Any(place => place.Contains(lamp)), of);
         }
 
         private static void CheckPots(Made made)
@@ -203,20 +213,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheStreetLampIsUnderTheGrassAndOneCanDigToIt()
+        public void OneCanDigToTheStreetLamp()
         {
             for (int seed = 1; seed <= 20; seed++)
             {
                 MadeWorld made = MeadowGroundTests.Make(seed);
                 Spot lamp = made.Plan.Finds.Single(find => find.Kind == FindKind.StreetLamp).Spot;
-                string of = $"seed {seed}: {lamp}";
-                Assert.That(Math.Abs(lamp.X - 400), Is.InRange(40, 100), of);
-                Assert.That(made.Plan.Surface[lamp.X] - lamp.Y, Is.InRange(3, 10), of);
-                CollectionAssert.Contains(new[] { BlockKind.MeadowSoil, BlockKind.Stone }, made.World[lamp].Kind, of);
-                Assert.IsFalse(made.Plan.Reserved.Any(place => place.Contains(lamp)), of);
                 Walk digging = new Walker(made.World, made.Plan.Finds).From(made.Plan.Start, digs: true);
                 Assert.IsTrue(Enumerable.Range(-1, 3).Any(across => Enumerable.Range(-1, 3)
-                    .Any(up => digging.ReachesAndReturns(new Spot(lamp.X + across, lamp.Y + up)))), of);
+                    .Any(up => digging.ReachesAndReturns(new Spot(lamp.X + across, lamp.Y + up)))), $"seed {seed}: {lamp}");
             }
         }
     }

@@ -577,8 +577,8 @@ new = ''
 [[break]]
 name = "that glowbud is one too many"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'recipe.GlowbudsAtLamp - 1, open'
-new = 'recipe.GlowbudsAtLamp, open'
+old = 'recipe.GlowbudsAtLamp - 1, meadowGrass'
+new = 'recipe.GlowbudsAtLamp, meadowGrass'
 
 [[break]]
 name = "no first pots in the houses"
@@ -625,8 +625,8 @@ new = 'PlacesWithoutChest(true)'
 [[break]]
 name = "one upper chest less, one lower more"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'new[] { true, true, false, false }'
-new = 'new[] { true, false, false, false }'
+old = 'isUpper: i < recipe.UpperChests'
+new = 'isUpper: i < recipe.UpperChests - 1'
 
 [[break]]
 name = "two chests in a chamber"

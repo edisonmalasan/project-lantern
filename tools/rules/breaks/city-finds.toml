@@ -1,0 +1,115 @@
+# The finds of the larger World: slice 2b-2d of #73.
+
+[[break]]
+name = "the City has finds"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            StrewFinds(ChanceOf(10));'
+new = '            ;'
+
+[[break]]
+name = "nothing is put there twice"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'bool isLarger = recipe.Areas.Length > 0;'
+new = 'bool isLarger = false;'
+
+[[break]]
+name = "heaps for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '[FindKind.ScrapHeap] = new Amount(60, 72), '
+new = ''
+
+[[break]]
+name = "glowbuds for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '[FindKind.Glowbud] = new Amount(32, 40), '
+new = ''
+
+[[break]]
+name = "pots for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '[FindKind.Pot] = new Amount(520, 580), '
+new = ''
+
+[[break]]
+name = "two spare flames"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '[FindKind.SpareFlame] = new Amount(2, 2), '
+new = ''
+
+[[break]]
+name = "chests in the upper chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'UpperChests = 7, '
+new = ''
+
+[[break]]
+name = "chests in the lower chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'LowerChests = 8, '
+new = ''
+
+[[break]]
+name = "chambers with pipes"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'PipeChambers = new Amount(16, 24),'
+new = ''
+
+[[break]]
+name = "the flames are far from each other"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = ' && IsFarFromFlames(spot)'
+new = ''
+
+[[break]]
+name = "no pipes under a side land"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '            chambers.RemoveAll(IsInASideLand);'
+new = '            ;'
+
+[[break]]
+name = "lampcaps in every Cellar"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'cellar in cellars)'
+new = 'cellar in cellars.GetRange(0, 1))'
+
+[[break]]
+name = "the pots of the drawn places count"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = ' - plan.Finds.FindAll(find => find.Kind == FindKind.Pot).Count'
+new = ''
+
+[[break]]
+name = "pots in the burrows"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '            places.AddRange(PlacesInBurrows());'
+new = '            ;'
+
+[[break]]
+name = "no pots in a den"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = ' && !IsReserved(new Spot(x, burrowFloor[x]))'
+new = ''
+
+[[break]]
+name = "nothing on a place kept free"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = ' || !IsReserved(OnTheGround(x))'
+new = ' || x > 0'
+
+[[break]]
+name = "glowbuds only in the Meadow"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'recipe.Areas.Length == 0 ? open : open.FindAll(spot => Meadow.Columns.Contains(spot.X))'
+new = 'open'
+
+[[break]]
+name = "the Street Lamp is in the ground"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'if (!isGround || '
+new = 'if ('
+
+[[break]]
+name = "the Street Lamp is in no place kept free"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'if (!isGround || IsReserved(spot) || '
+new = 'if (!isGround || '

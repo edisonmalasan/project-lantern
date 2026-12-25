@@ -13,8 +13,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The World of step 2, 800 x 240: docs/sandbox/first-world-maker.md, section 11, with the lands of
-        /// ticket-lands-maker.md. So far its size, its areas, the Long Meadow, the chambers, loose ground and ores: the numbers
-        /// that are not set here are not read for it yet.
+        /// ticket-lands-maker.md. So far its size, its areas, the Long Meadow, the chambers, loose ground, ores and finds. The
+        /// numbers that are not set here are the first World's, or are not read for it yet.
         /// </summary>
         public static WorldRecipe Larger => new WorldRecipe
         {
@@ -38,8 +38,15 @@ namespace Lantern.Rules
             HouseWidth = new Amount(8, 8),
             RubblePatches = new Amount(80, 120), SiltBeds = new Amount(16, 24), StreamBeds = new Amount(12, 20),
             BrassVeins = 64, BrassLowestRow = 42, Brass = new Amount(640, 768), ColdIronVeins = 20, ColdIron = new Amount(160, 220),
-            // The stream beds are as long as all flat stones need. The other finds follow in slice 2b-2d.
-            Finds = { [FindKind.FlatStone] = new Amount(90, 110) },
+            // The trees have TreeCells instead. The lampcaps are those of each Cellar.
+            Finds =
+            {
+                [FindKind.ScrapHeap] = new Amount(60, 72), [FindKind.Glowbud] = new Amount(32, 40), [FindKind.Bed] = new Amount(6, 6),
+                [FindKind.FlatStone] = new Amount(90, 110), [FindKind.Pot] = new Amount(520, 580), [FindKind.Chest] = new Amount(20, 20),
+                [FindKind.SpareFlame] = new Amount(2, 2), [FindKind.PipeMouth] = new Amount(48, 72)
+            },
+            // One more is in a den, in place of one in an upper chamber.
+            UpperChests = 7, LowerChests = 8, PipeChambers = new Amount(16, 24),
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 
@@ -165,7 +172,9 @@ namespace Lantern.Rules
         public Amount BurrowRows = new Amount(178, 181), BurrowLevel = new Amount(3, 8), Dens = new Amount(3, 4);
         public int DenWidth = 8, DenHeight = 5, DensApart = 4;
         public int TreesApart = 4, TreeFromStart = 3;
-        public int BedsInAHouse = 2, PotsInAHouse = 2, PotsInAChamber = 2, ChestsApart = 30, FlameFromStart = 80;
+        public int BedsInAHouse = 2, PotsInAHouse = 2, PotsInAChamber = 2, ChestsApart = 30, FlameFromStart = 80, FlamesApart = 150;
+        /// <summary>Chests in chambers, besides the one under the near way down and the two with a fixed thing.</summary>
+        public int UpperChests = 2, LowerChests = 2;
         public int GlowbudsAtLamp = 4, GlowbudFromLamp = 12;
         public Amount StreetLampDepth = new Amount(3, 10), StreetLampFromStart = new Amount(40, 100);
         public Amount PipeChambers = new Amount(4, 6);
