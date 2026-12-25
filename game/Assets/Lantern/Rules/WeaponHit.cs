@@ -28,6 +28,9 @@ namespace Lantern.Rules
         public static HitTarget BossPart(int boss) => new HitTarget(HitOn.BossPart, boss);
         public static HitTarget Snare(int boss) => new HitTarget(HitOn.Snare, boss);
 
+        /// <summary>What a piece that follows nobody is aimed at.</summary>
+        public bool IsNobody => On == 0;
+
         public bool IsBoss => On == HitOn.Boss || On == HitOn.BossPart;
 
         /// <summary>

@@ -498,14 +498,14 @@ new = ''
 [[break]]
 name = "a shot hits one target"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
-new = 'shot && made.Stuck'
+old = '(shot || follows) && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
+new = '(shot || follows) && made.Stuck'
 
 [[break]]
 name = "a stuck flame hits nothing"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
-new = 'shot && made.Struck.Any(one => one.Piece == piece)'
+old = '(shot || follows) && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
+new = '(shot || follows) && made.Struck.Any(one => one.Piece == piece)'
 
 [[break]]
 name = "reach plus 2.5"

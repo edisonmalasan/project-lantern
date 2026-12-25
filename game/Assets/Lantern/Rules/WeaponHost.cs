@@ -74,6 +74,8 @@ namespace Lantern.Rules
             // Which piece of it has hit whom.
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             public NoteLine Line;
+            // How many of its pieces that follow somebody have hit this one.
+            public readonly Dictionary<HitTarget, int> Landed = new Dictionary<HitTarget, int>();
         }
 
         private sealed class Attacker
@@ -150,9 +152,17 @@ namespace Lantern.Rules
             // Only a stone can be turned, or be somebody else's.
             if (hit.Player != player || hit.Flight != 0)
                 return new HitAnswer(HitRefusal.UnknownUse);
-            return hit.Piece == 0 && Find(player, hit.Use) is Made made && find(made.Blow.Weapon)?.Style == HandStyle.Once
+            Made made = Find(player, hit.Use);
+            HandStyle? style = made == null ? null : find(made.Blow.Weapon)?.Style;
+            int landed = 0;
+            if (style == HandStyle.Scatter && made.Landed.TryGetValue(hit.Target, out landed) && landed >= TenDrops.MostOnOne)
+                return new HitAnswer(HitRefusal.AlreadyHit);
+            HitAnswer answer = hit.Piece == 0 && style == HandStyle.Once
                 ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now)
                 : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare);
+            if (style == HandStyle.Scatter && answer.Refusal == HitRefusal.None)
+                made.Landed[hit.Target] = landed + 1;
+            return answer;
         }
 
         /// <summary>
@@ -190,15 +200,18 @@ namespace Lantern.Rules
             if (piece < 0 || piece >= weapon.Pieces
                 || piece == 0 && (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once))
                 return new HitAnswer(HitRefusal.UnknownUse);
-            // A shot has one target. A swing, a light or a heavy one, hits everything it touches.
+            // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches.
             AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
-            bool shot = attack.Kind == AttackKind.Flies;
-            if (made.Struck.Contains((piece, enemy)) || shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck))
+            bool shot = attack.Kind == AttackKind.Flies, follows = attack.Kind == AttackKind.Follows;
+            if (made.Struck.Contains((piece, enemy)) || (shot || follows) && (made.Struck.Any(one => one.Piece == piece) || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
             Power power = attack.Power;
             float distance = shot ? FromFlight(made.Blow, power, target, now) : Gap(target, made.Blow.X, made.Blow.Y);
             float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
+            // Whom it follows may have run on meanwhile.
+            if (follows)
+                most = Math.Min(power.Reach, power.Speed * (float)(Math.Max(0, now - made.Blow.Time) + Ahead)) + 2 * Beyond;
             if (!(distance <= most))
                 return new HitAnswer(HitRefusal.TooFar);
             // A hit of a pull-out is its blow.
@@ -302,7 +315,7 @@ namespace Lantern.Rules
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
             return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
-                said.FacesLeft);
+                said.FacesLeft, weapon.Style == HandStyle.Scatter ? said.Aims : null);
         }
 
         private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)

@@ -785,8 +785,8 @@ new = 'Lamps = new PlantedLamps();'
 [[break]]
 name = "a lamp swing hits everything it touches"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'bool shot = attack.Kind == AttackKind.Flies;'
-new = 'bool shot = weapon.Style != HandStyle.Swing;'
+old = 'bool shot = attack.Kind == AttackKind.Flies, '
+new = 'bool shot = weapon.Style != HandStyle.Swing, '
 
 [[break]]
 name = "the blow of a pull takes the lamp up"

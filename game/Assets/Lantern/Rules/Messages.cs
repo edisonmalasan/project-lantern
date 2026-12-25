@@ -132,7 +132,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 12;
+        public const ushort Version = 13;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -407,6 +407,13 @@ namespace Lantern.Rules
             writer.Write((byte)blow.Strength);
             writer.Write(blow.Size);
             writer.Write(blow.FacesLeft);
+            writer.Write((byte)blow.Aims.Count);
+            foreach (HitTarget aim in blow.Aims)
+            {
+                writer.Write(!aim.IsNobody);
+                if (!aim.IsNobody)
+                    Write(writer, aim);
+            }
         }
 
         public static Blow ReadBlow(BinaryReader reader, int player)
@@ -418,7 +425,12 @@ namespace Lantern.Rules
             (float dirX, float dirY) = ReadWay(reader);
             double time = ReadTime(reader);
             int strength = reader.ReadByte();
-            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, ReadNumber(reader), PackedRecord.ReadYesOrNo(reader));
+            float size = ReadNumber(reader);
+            bool facesLeft = PackedRecord.ReadYesOrNo(reader);
+            var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count)];
+            for (int i = 0; i < aims.Length; i++)
+                aims[i] = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
+            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, aims);
         }
 
         // Whoever makes a flight of it needs one that leads somewhere.

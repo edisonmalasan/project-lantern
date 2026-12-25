@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -20,7 +21,9 @@ namespace Lantern.Rules
         /// <summary>A light swing at the press; held on, it gives the order to the Helper.</summary>
         Baton,
         /// <summary>A press shoots; holding repeats.</summary>
-        Shoot
+        Shoot,
+        /// <summary>A press throws many at once, each at somebody; holding repeats.</summary>
+        Scatter
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -55,7 +58,9 @@ namespace Lantern.Rules
         /// <summary>Along a path that every PC works out by itself. It hits one, unless its own rules say otherwise.</summary>
         Flies,
         /// <summary>Along a line through the World, at once.</summary>
-        Runs
+        Runs,
+        /// <summary>To the one whom the attacker's PC chose for it. It hits one.</summary>
+        Follows
     }
 
     /// <summary>One of the things that a use brings forth.</summary>
@@ -125,6 +130,7 @@ namespace Lantern.Rules
         {
             HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Throw => AttackKind.Flies,
             HandStyle.Once => AttackKind.Runs,
+            HandStyle.Scatter => AttackKind.Follows,
             _ => AttackKind.Reaches
         }, Of(strength));
 
@@ -166,6 +172,12 @@ namespace Lantern.Rules
         public static readonly Weapon StayThere = new Weapon(ItemKind.StayThere, HandStyle.Shoot, 0.08, 0, 0.42,
             new Power(12, 12f, 20f, 12f / 20f));
 
+        /// <summary>Each piece is one drop: how they are shared out is TenDrops' to say.</summary>
+        public static readonly Weapon TenDrops = new Weapon(ItemKind.TenDrops, HandStyle.Scatter, 0.2, 0, 1.46, OneDrop)
+            .And(Enumerable.Repeat(new AttackPiece(AttackKind.Follows, OneDrop), Rules.TenDrops.Count - 1).ToArray());
+
+        private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
@@ -179,6 +191,7 @@ namespace Lantern.Rules
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.StayThere => StayThere,
+            ItemKind.TenDrops => TenDrops,
             _ => null
         };
 
