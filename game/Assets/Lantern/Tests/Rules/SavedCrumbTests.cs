@@ -267,6 +267,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(11, first[5]);
             SavedWorld saved = Open(first);
             Assert.AreEqual(Pocket, saved.Residents.Crumb.Value.Feet);
+            byte[] rewritten = FileOf(saved);
+            Assert.AreEqual(12, rewritten[5]);
+            Assert.AreEqual(0, BitConverter.ToInt32(rewritten, rewritten.Length - 8), "No personal chests before the check number");
             Assert.AreEqual(FileOf(Older(true)).Skip(40).SkipLast(4), FileOf(saved).Skip(40).SkipLast(4));
         }
     }

@@ -291,6 +291,14 @@ namespace Lantern.Tests.Rules
             Chest seen = reed.Guest.PersonalChest(mine);
             Assert.IsFalse(seen[0].IsNothing);
             Assert.IsNull(wick.Guest.PersonalChest(mine));
+            foreach (var (owner, key) in new[] { (reed, mine), (wick, theirs) })
+            {
+                byte[][] messages = owner.ToGuest.Sent.Where(bytes => bytes[0] == 138).ToArray();
+                Assert.IsTrue(messages.Any(bytes => bytes[21] == 2), "An open chest, with contents");
+                foreach (byte[] bytes in messages)
+                    Assert.AreEqual(key, new Guid(bytes.Skip(1).Take(16).ToArray()));
+            }
+            Assert.IsFalse(far.ToGuest.Sent.Any(bytes => bytes[0] == 138));
             var first = seen[0];
             int had = Owns(reed, first.Kind);
             reed.Guest.TakePersonal(mine, 0, reed.Body);
