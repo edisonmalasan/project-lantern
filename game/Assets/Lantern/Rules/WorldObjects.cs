@@ -143,6 +143,16 @@ namespace Lantern.Rules
             return Beside(spot).Any(it => (it.IsOfTheWorld || it.Chest != null) && Carries(it, spot));
         }
 
+        /// <summary>
+        /// The back of this Spot stays as it is: an empty plot waits there for its cottage. What else stands before a wall is
+        /// not in the way of whoever puts one up.
+        /// </summary>
+        public bool IsWallProtected(Spot spot) => this[spot]?.Kind == ObjectKind.EmptyPlot;
+
+        /// <summary>The back wall there stays: so it is protected, or something of the World maker's hangs on it alone.</summary>
+        public bool NeedsWall(Spot spot) => IsWallProtected(spot)
+            || this[spot] is WorldObject there && there.IsOfTheWorld && there.Type.Hold == Hold.Anything && !Around(spot).Any(IsSolid);
+
         /// <summary>For Regrowth: whether a wild plant, one Spot large, has its place there.</summary>
         internal bool MayGrow(ObjectKind plant, Spot spot, IEnumerable<Body> standing) =>
             world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
@@ -275,6 +285,12 @@ namespace Lantern.Rules
         public IReadOnlyList<Drop> LetGo(Spot spot, LooseItems loose) => Beside(spot)
             .Where(it => !it.IsOfTheWorld && it.Chest == null && !IsHeld(it.Type, it.Spot, it.Height)).ToList()
             .ConvertAll(it => Fall(it, loose));
+
+        /// <summary>The back wall of this Spot has gone. What a player had hung on it alone becomes a loose Item.</summary>
+        public IReadOnlyList<Drop> LetGoOfWall(Spot spot, LooseItems loose) =>
+            this[spot] is WorldObject it && !it.IsOfTheWorld && !IsHeld(it.Type, it.Spot, it.Height)
+                ? new[] { Fall(it, loose) }
+                : Array.Empty<Drop>();
 
         /// <summary>Out of the World and among the loose Items, in one step.</summary>
         internal Drop Fall(WorldObject it, LooseItems loose)

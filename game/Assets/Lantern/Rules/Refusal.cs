@@ -42,6 +42,8 @@ namespace Lantern.Rules
         /// <summary>This character took theirs here before. It is there for the others.</summary>
         TakenAlready = 19,
         /// <summary>This character has as many spare flames as anybody can use.</summary>
-        HasEnough = 20
+        HasEnough = 20,
+        /// <summary>A back wall is there already: it has to be taken down first.</summary>
+        WallThere = 21
     }
 }

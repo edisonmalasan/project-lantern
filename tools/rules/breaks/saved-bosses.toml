@@ -209,7 +209,7 @@ new = 'StartAt(double time) => Time = time;'
 [[break]]
 name = "all of his ground is written"
 file = "game/Assets/Lantern/Rules/BossGround.cs"
-old = 'before.Where(one => !IsSame(world[one.Key], one.Value)).Select'
+old = 'before.Where(one => !IsSame(world[one.Key], one.Value) || world[one.Key].Wall != one.Value.Wall).Select'
 new = 'before.Select'
 
 [[break]]

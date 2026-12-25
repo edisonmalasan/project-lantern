@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// Only on the Host: decides, one after the other, every request to dig or place, also those of the Host's own
-    /// player, and changes the World.
+    /// Only on the Host: decides, one after the other, every request to dig or place, a Block or a back wall, also those of
+    /// the Host's own player, and changes the World.
     /// </summary>
     public sealed class BlockHost
     {
@@ -56,10 +56,28 @@ namespace Lantern.Rules
             Block before = world[request.Spot];
             if (refusal != Refusal.None)
                 return new BlockAnswer(request.Number, request.Spot, refusal, before);
+            if (request.IsWall)
+                return ChangeWall(request, before);
 
             world[request.Spot] = request.IsDig ? before.Dug() : before.Placed(request.Kind, request.Shape);
             return new BlockAnswer(request.Number, request.Spot, Refusal.None, world[request.Spot], before.Kind,
                 request.IsDig && loose != null ? DropsOf(request.Spot, before) : null, request.IsDig ? before.Shape : BlockShape.Full);
+        }
+
+        private BlockAnswer ChangeWall(BlockRequest request, Block before)
+        {
+            world[request.Spot] = before.Walled(request.Wall);
+            List<Drop> drops = null;
+            if (request.Wall == WallKind.None && loose != null)
+            {
+                drops = new List<Drop>();
+                // A natural one gives nothing.
+                if (WallType.Of(before.Wall).IsBuilt)
+                    drops.Add(new Drop(loose.Add(new Stack(WallType.Of(before.Wall).Item, 1), request.Spot), request.Spot));
+                drops.AddRange(objects.LetGoOfWall(request.Spot, loose));
+            }
+            return new BlockAnswer(request.Number, request.Spot, Refusal.None, world[request.Spot], drops: drops,
+                cameDown: request.Wall == WallKind.None ? before.Wall : WallKind.None);
         }
 
         private List<Drop> DropsOf(Spot spot, Block dug)
@@ -80,11 +98,21 @@ namespace Lantern.Rules
             if (!seen.IsWithin(Behind, request.FromX, request.FromY))
                 return Refusal.TooFar;
             var there = new Body(request.FromX, request.FromY, seen.Width, seen.Height);
+            if (request.IsWall)
+                return JudgeWall(request, there);
             if (!request.IsDig)
                 return Placing.MayPlace(world, request.Spot, request.Kind, request.Shape, there, others, isProtected);
 
             Refusal refusal = Digging.MayDig(world, request.Spot, request.Pick, there, isProtected);
             return refusal == Refusal.None && !IsSame(world[request.Spot], request.Seen) ? Refusal.Changed : refusal;
+        }
+
+        private Refusal JudgeWall(BlockRequest request, Body there)
+        {
+            if (request.Wall != WallKind.None)
+                return WallPlacing.MayPlace(world, request.Spot, request.Wall, there, spot => objects != null && objects.IsWallProtected(spot));
+            Refusal refusal = WallDigging.MayBreak(world, request.Spot, request.Pick, there, spot => objects != null && objects.NeedsWall(spot));
+            return refusal == Refusal.None && world[request.Spot].Wall != request.Seen.Wall ? Refusal.Changed : refusal;
         }
 
         // A Block that an evil or a machine changed meanwhile is still the one the player saw.
