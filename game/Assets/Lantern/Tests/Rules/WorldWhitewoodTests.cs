@@ -172,18 +172,26 @@ namespace Lantern.Tests.Rules
         public void ABallHasNoPartsThatHurtOnceMore()
         {
             Pc reed = Joined(1);
-            int ball = ThrowsABall(StillComing(), BallSize.Small, reed.Body);
+            int mob = StillComing(), next = ThrowsABall(mob, BallSize.Small, reed.Body) + 1;
+            // There is no such ball yet: only to have such a message.
+            reed.Guest.BeHit(HurtBy.Ball(next), now, reed.Body);
             Play(0.3);
-            reed.Guest.BeHit(HurtBy.Ball(ball), now, reed.Body);
-            Play(1.5);
-            Assert.AreEqual(87, Life(1).Health);
-            // Its last bytes: the part, and when it struck.
-            byte[] forged = (byte[])reed.ToHost.Sent.Last(message => message[0] == 32).Clone();
-            forged[forged.Length - 9] = 1;
-            BitConverter.GetBytes(now).CopyTo(forged, forged.Length - 8);
-            host.Hear(1, forged);
-            Play(0.2);
-            Assert.AreEqual(87, Life(1).Health);
+            byte[] sent = reed.ToHost.Sent.Last(message => message[0] == 32);
+            Assert.AreEqual(next, ThrowsABall(mob, BallSize.Small, reed.Body));
+            Play(0.3);
+            int LifeAfter(byte part, int number)
+            {
+                byte[] forged = (byte[])sent.Clone();
+                BitConverter.GetBytes(number).CopyTo(forged, 3);
+                // Its last bytes: the part, and when it struck.
+                forged[forged.Length - 9] = part;
+                BitConverter.GetBytes(now).CopyTo(forged, forged.Length - 8);
+                host.Hear(1, forged);
+                Play(0.2);
+                return Life(1).Health;
+            }
+            Assert.AreEqual(100, LifeAfter(1, 1000));
+            Assert.AreEqual(87, LifeAfter(0, 1001), "the ball itself does");
         }
 
         [Test]
