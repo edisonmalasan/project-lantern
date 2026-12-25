@@ -179,9 +179,9 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Where the attack of this hit began: the use, for a stone the throw or the bat of that flight, or the lamp that struck. The player may
-        /// be elsewhere when it hits. Null if there is no such use.
+        /// be elsewhere when it hits. Null if there is no such use or lamp.
         /// </summary>
-        internal (float X, float Y)? CameFrom(int player, WeaponHit hit, World world)
+        internal (float X, float Y)? CameFrom(int player, WeaponHit hit, World world, WorldObjects objects)
         {
             if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) is SkipStone stone)
             {
@@ -194,8 +194,12 @@ namespace Lantern.Rules
                 return null;
             if (made.Blow.Weapon != ItemKind.BellPull || hit.Piece <= 0)
                 return (made.Blow.X, made.Blow.Y);
-            Spot lamp = BellPull.SpotOf(world, hit.Piece);
-            return (lamp.X + 0.5f, lamp.Y + 0.5f);
+            // From its light, which of a tall one is high up.
+            Spot spot = BellPull.SpotOf(world, hit.Piece);
+            foreach (PullLamp lamp in BellPull.Lit(objects))
+                if (lamp.Spot.Equals(spot))
+                    return (lamp.X, lamp.Y);
+            return null;
         }
 
         /// <summary>

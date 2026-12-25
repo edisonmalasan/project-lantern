@@ -238,7 +238,7 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.NothingThere);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
             // below.
-            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world) : ((float, float)?)null;
+            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world, objects) : ((float, float)?)null;
             if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
             HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects);

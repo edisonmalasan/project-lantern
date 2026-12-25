@@ -136,6 +136,27 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Mob.Of(MobKind.HillRam).DamageFrom(65, fromBehind), answers.Single().Answer.Damage);
         }
 
+        // A Lamp Post shines from its third Spot, over whoever stands beside it.
+        [Test]
+        public void ATallLampStrikesFromItsLight()
+        {
+            objects.Put(new WorldObject(ObjectKind.LampPost, new Spot(168, Ground)));
+            Pc reed = Attacker(false, 160.5f, ItemKind.BellPull);
+            int lying = NineBreathsAt(166, Ground + 0.5f, MobAct.Goes, health: 60_000);
+            Fight(1);
+            MobState it = Mobs[lying];
+            int fromAbove = it.DamageFrom(65, 168.5f, Ground + 2.5f);
+            Assert.AreEqual(2 * it.DamageFrom(65, 168.5f, Ground + 0.5f), fromAbove, "it is weak from above");
+            var gates = new List<(float, float)>();
+            host.IsGuarded = (mob, from) => { gates.Add((from.X, from.Y)); return false; };
+            var answers = AnswersOf(reed);
+            BellPull pull = Pulls(reed, size: 0.1f);
+            Strikes(reed, pull, lying);
+            Fight(0.5);
+            Assert.AreEqual(fromAbove, answers.Single().Answer.Damage);
+            CollectionAssert.AreEqual(new[] { (168.5f, Ground + 2.5f) }, gates);
+        }
+
         // Its reach is a line, and not a circle round its player.
         [Test]
         public void ItMeetsAStuckFlameOrAStoneOnlyWhereItsCordCanHang([Values] bool aims)
