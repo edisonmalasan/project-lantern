@@ -153,12 +153,17 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Question | Answer |
 |---|---|
 | Calm, hops, leaps | As [the Gulp](meadow-mobs.md#gulp) |
-| **Hit, it runs apart** | If it stands on loose ground; once in 3 s. Its health stays as it is |
-| **The flag** | Travels through the sand at 8 for up to 1 s, away from whoever hit it, and stops where there is loose ground and room. It cannot be hit then |
-| **It builds itself up** | 0.8 s, tower by tower. Hits count double, and do not make it run apart again |
+| What it ate | Always a sandcastle, and nothing else. So no table, and always 40 health |
+| **Hit, it runs apart** | By every blow of a player or a Helper that takes health and does not beat it; not by fire, nor by a thread. Only on loose ground: **every Block that carries it is loose,** placed ones too. **Once in 3 s,** counted from the moment it runs apart. Its health stays as it is, and it is not pushed. Calm, it becomes cross as usual; in its warning the attack is gone |
+| **When it does not** | In the air: there it is pushed 3, as every Gulp. While it is *Stuck* or hangs on a wall. With one foot on stone |
+| **The flag** | Travels along the ground at 8 for up to 1 s, so at most 8 Blocks, straight away from where the blow came; from exactly above or below, the way it looks. Over steps of 1 up and 2 down. It stops before the first column where the ground is not loose or its body has no room. **No way at all: it builds itself up where it was, at once.** So drive it against a wall |
+| **While it is a flag** | Nothing hits it, shots go through, a thread on it ends, and fire on it goes out |
+| **It builds itself up** | 0.8 s, tower by tower. It attacks nobody. **All damage counts double,** Helpers' too, only fire does not, and it does not run apart again. It can be held and tapped, and goes on building meanwhile; nothing makes the 0.8 s longer |
+| Afterwards | No rest: if it is cross and somebody is near, its next warning may begin at once |
+| Its ground is dug away | The flag stops there, and it builds itself up where it lands. Half built, it falls and goes on building |
 | On stone | It cannot run apart, and is a poor Gulp |
 | Best answer | Run after the flag |
-| Drops | 1 to 3 jelly. 1 in 3: 3 sand. Special: *Bucket and Spade*, 1 in 10: loose ground gives twice as much |
+| Drops | 1 to 3 jelly. 1 in 3: 3 sand. Special: *Bucket and Spade*, 1 in 10, Ticking: loose ground gives twice as much |
 
 ### Kind Shade
 
