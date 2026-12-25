@@ -130,6 +130,9 @@ namespace Lantern.Rules
         /// <summary>The weapons that bosses gave them, and the cards that lie open.</summary>
         public readonly BossGifts Gifts = new BossGifts();
 
+        /// <summary>A tap of the Tether flies them to a hook: Reel. Theirs for good.</summary>
+        public bool HasReel => Gifts.Given.Contains(ItemKind.Reel);
+
         /// <summary>What is theirs and not in the bag now.</summary>
         public readonly Owed Owed = new Owed();
 

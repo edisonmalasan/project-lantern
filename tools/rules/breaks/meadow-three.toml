@@ -287,7 +287,7 @@ new = 'it.Act != MobAct.Hidden'
 [[break]]
 name = "a Guest is told of a thing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.Bare)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.WoundPot)'
 new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
 
 # ---- The Chimney Mole
@@ -483,8 +483,8 @@ new = ''
 [[break]]
 name = "the Turnip Grin is Chiming"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = 'ItemKind.TurnipGrin or ItemKind.OneMoreCoat => Rarity.Chiming,'
-new = 'ItemKind.OneMoreCoat => Rarity.Chiming,'
+old = 'ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller'
+new = 'ItemKind.OneMoreCoat or ItemKind.SnowRoller'
 
 [[break]]
 name = "the Fingernails are Ticking"
@@ -552,21 +552,21 @@ new = 'mostNearOne: 2'
 
 [[break]]
 name = "a weapon does not ask for a weak back"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'fromBehind: it.FacesRight ? from < it.X : from > it.X'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
 new = 'fromBehind: false'
 
 [[break]]
 name = "a back is always on the left"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'fromBehind: it.FacesRight ? from < it.X : from > it.X'
-new = 'fromBehind: from < it.X'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
+new = 'fromBehind: from < X'
 
 [[break]]
 name = "a back is where the attacker is now, not where the blow began"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'answer.Damage, from?.X)'
-new = 'answer.Damage, asked.Seen.X)'
+old = 'answer.Damage, from?.X, fromY'
+new = 'answer.Damage, asked.Seen.X, fromY'
 
 [[break]]
 name = "a fist does not say where it came from"

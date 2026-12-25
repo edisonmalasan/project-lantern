@@ -66,6 +66,21 @@ namespace Lantern.Tests.Rules
             AssertTheSame(friend);
         }
 
+        // The sheet's own example: a fir of 8, at its foot and at its fourth Spot.
+        [TestCase(0, 8, true)]
+        [TestCase(3, 5, false)]
+        public void AFirGivesItsConesOnlyWhenItIsFelledAtItsFoot(int cut, int timber, bool hasCones)
+        {
+            Spot foot = Stands(ObjectKind.Fir, 162, 8);
+            Pc reed = Joined(1), friend = Joined(2, 163.5f);
+            Assert.AreEqual(Refusal.None, reed.Guest.Gather(Above(foot, cut), reed.Body));
+            Play(1);
+            Assert.AreEqual(timber, InAll(ItemKind.Timber));
+            Assert.That(InAll(ItemKind.FirCone), hasCones ? Is.InRange(1, 2) : Is.Zero);
+            AssertTheSame(reed);
+            AssertTheSame(friend);
+        }
+
         [Test]
         public void TwoWhoCutTheSameTreeGetItOnce([Values(1, 3)] int friends)
         {
@@ -118,10 +133,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WhatIsPickedLiesThereOnce([Values(ObjectKind.Lampcap, ObjectKind.Glowbud)] ObjectKind plant)
+        public void WhatIsPickedLiesThereOnce([Values(ObjectKind.Lampcap, ObjectKind.Glowbud, ObjectKind.FrostMint, ObjectKind.Saltwort)] ObjectKind plant)
         {
             Spot spot = Stands(plant, 162);
-            ItemKind gives = plant == ObjectKind.Lampcap ? ItemKind.Lampcap : ItemKind.Glowbud;
+            var gives = (ItemKind)Enum.Parse(typeof(ItemKind), plant.ToString());
             Pc reed = Joined(1), friend = Joined(2, 163.5f);
             Assert.AreEqual(Refusal.None, reed.Guest.Gather(spot, reed.Body));
             Assert.AreEqual(Refusal.None, friend.Guest.Gather(spot, friend.Body));

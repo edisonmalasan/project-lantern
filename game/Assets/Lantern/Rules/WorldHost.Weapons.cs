@@ -248,14 +248,14 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
-            int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
-            if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+            (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y);
+            if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
-            if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
+            if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
-            if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+            if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
             if (answer.Light > 0)
             {
@@ -300,35 +300,44 @@ namespace Lantern.Rules
             }
         }
 
-        // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
-        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
             : mob.Struck;
 
-        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back. byHelper: not a hit of
+        // Only the blow that made it run apart loses its push, even if two arrive in the same tick.
+        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
+        // and fromY how high, for one that is weak from above. byHelper: not a hit of
         // the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
+        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
         {
             switch (target.On)
             {
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = it.Line.DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
-                    MobsThere.Change(mob, it.Taking(damage, clock));
+                    damage = it.DamageFrom(damage, from, fromY);
+                    MobState struck = it.Taking(damage, clock);
+                    MobState? apart = RunsApart(mob, struck, damage, from);
+                    MobsThere.Change(mob, apart ?? struck);
                     TakingPart.Hit(mob, player);
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
                     MobStruck?.Invoke(mob, player, damage);
-                    if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
+                    if (it.Kind == MobKind.SummerBeetle && MobsThere.Has(mob))
+                        SummerGoesOut(mob);
+                    else if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
-                    return damage;
+                    else if (apart != null && MobsThere.Has(mob))
+                        TellItRunsApart(mob);
+                    // A hit on the old body cannot push, stick to or ignite its replacement.
+                    return (damage, apart != null, struck.Health == 0 && MobsThere.Has(mob));
                 case HitOn.Snare:
                     if (++bosses[target.Number].SnareHits >= HitsToFree)
                         EndSnare(target.Number, SnareEnd.Freed, player);
-                    return 0;
+                    return (0, false, false);
                 default:
-                    return BossStruck(target, player, damage);
+                    return (BossStruck(target, player, damage), false, false);
             }
         }
 
@@ -366,6 +375,7 @@ namespace Lantern.Rules
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
                 ownHits.Remove(hit);
             jelly.Gone(mob);
+            sands.Remove(mob);
             MobStops.Gone(mob);
             mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);

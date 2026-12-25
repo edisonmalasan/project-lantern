@@ -40,6 +40,8 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
+            if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
+                return;
             bool coinsOnly = LeavesCoinsOnly(it, byHelper);
             GiveBack(mob);
             foreach (int player in takingPart.Distinct().ToList())
@@ -163,7 +165,9 @@ namespace Lantern.Rules
         {
             MobsThere.Remove(mob);
             mobPulledAt.Remove(mob);
+            spunAt.Remove(mob);
             oaks.Remove(mob);
+            rolled.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
             ForgetTarget(mob);
             foreach (Guest guest in Everybody())
@@ -216,7 +220,10 @@ namespace Lantern.Rules
                 if (!guest.Mobs.TryGetValue(mob, out MobState told))
                 {
                     if (IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, 0))
+                    {
                         TellMob(guest, mob);
+                        TellRolled(guest, mob);
+                    }
                 }
                 else if (isTime && !MobsThere[mob].IsWhere(told))
                     moved.Add(mob);

@@ -32,6 +32,13 @@ namespace Lantern.Rules
 
         public const float FirstSnare = 10, SnareAgainAfter = 20;
 
+        /// <summary>
+        /// For WorldHost.GivePrize, at each win. A new weapon of his is one more in this list: two that a character does not
+        /// have are drawn from it.
+        /// </summary>
+        public static readonly BossPrize Prize = new BossPrize(new Stack(ItemKind.BellBronze, 24),
+            new[] { ItemKind.Doorknocker, ItemKind.SleepyBells }, remembered: ItemKind.Reel);
+
         public static int HealthFor(int players) => Boss.HealthFor(Health, players);
 
         /// <summary>The Clapper has a quarter of his health, and grows in the same way.</summary>

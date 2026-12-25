@@ -118,7 +118,7 @@ namespace Lantern.Rules
         private static float Square(Body a, Body b) => (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y);
 
         // Where nothing carries it, it falls first, and that is where it goes next.
-        private static Spot WhereItLands(World world, Mob mob, Spot from)
+        internal static Spot WhereItLands(World world, Mob mob, Spot from)
         {
             while (!IsCarried(world, mob, from) && HasRoom(world, mob, new Spot(from.X, from.Y - 1)))
                 from = new Spot(from.X, from.Y - 1);
@@ -158,7 +158,11 @@ namespace Lantern.Rules
                 int gaps = JumpOver + 1 - mob.Columns;
                 gait = new Walker.Gait
                 {
-                    JumpUp = JumpUp, JumpAcross = 1, DashAcross = Math.Max(mob.Hop.Far, gaps + 1), GapsAcross = gaps, FarthestFirst = true
+                    // A narrow hopper may need an extra column to clear a gap. On level ground
+                    // it still stops at its usual distance.
+                    JumpUp = mob.Hop.Step, JumpAcross = mob.Hop.Far <= gaps ? mob.Hop.Far : 1,
+                    FarOnlyOverGaps = mob.Hop.Far <= gaps, DashAcross = Math.Max(mob.Hop.Far, gaps + 1),
+                    GapsAcross = gaps, FarthestFirst = true
                 };
             }
             // Never less than two, also for one that is 1 high: a hop needs the room above it (Hop).

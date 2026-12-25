@@ -78,6 +78,15 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>An arm that unwinds straight out from the body, stopped by Blocks.</summary>
+    public sealed class ArmShape : AttackShape
+    {
+        public readonly float High;
+
+        public ArmShape(float far, float high, float lasts) : base(far, far / Above0(lasts, nameof(lasts)), lasts) =>
+            High = Above0(high, nameof(high));
+    }
+
     /// <summary>A swing to one side: Swing.</summary>
     public sealed class SwingShape : AttackShape
     {
@@ -92,6 +101,13 @@ namespace Lantern.Rules
         /// <summary>far: to each side.</summary>
         public SwoopShape(float far, float speed, float wide) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) =>
             Wide = Above0(wide, nameof(wide));
+    }
+
+    /// <summary>Two things thrown one after the other: RollingBalls says when, and SnowBall how each flies.</summary>
+    public sealed class ThrowShape : AttackShape
+    {
+        /// <summary>Its danger lasts from the first throw to the second.</summary>
+        public ThrowShape(float far, float speed, float between) : base(far, Above0(speed, nameof(speed)), Above0(between, nameof(between))) { }
     }
 
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>

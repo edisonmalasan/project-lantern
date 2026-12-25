@@ -27,7 +27,15 @@ namespace Lantern.Tests.Rules
             "HouseTimber: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Timber, as a platform Platform, thread, not built with, dark, not natural, w",
             "Brick: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Brick, as a platform nothing, thread, built with, dark, not natural, b",
             "Glass: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Glass, as a platform nothing, thread, built with, open to light, not natural, G",
-            "MeadowSoil: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives MeadowSoil, as a platform nothing, thread, built with, dark, natural, d"
+            "MeadowSoil: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives MeadowSoil, as a platform nothing, thread, built with, dark, natural, d",
+            "Snow: Loose, pick 1 in 0.33, pick 1 in 0.33 placed, gives Snow, as a platform nothing, no thread, built with, dark, natural, n",
+            "FrozenSoil: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives FrozenSoil, as a platform nothing, thread, built with, dark, natural, z",
+            "Ice: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Ice, as a platform nothing, thread, built with, dark, natural, I",
+            "Sand: Loose, pick 1 in 0.33, pick 1 in 0.33 placed, gives Sand, as a platform nothing, no thread, built with, dark, natural, a",
+            "Sandstone: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Sandstone, as a platform nothing, thread, built with, dark, natural, u",
+            "PackedSand: Loose, pick 1 in 0.33, pick 1 in 0.33 placed, gives Sand, as a platform nothing, no thread, not built with, dark, natural, A",
+            "CutSandstone: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives CutSandstone, as a platform nothing, thread, built with, dark, not natural, U",
+            "ClearIce: Shell, never dug, never dug placed, gives nothing, as a platform nothing, thread, not built with, open to light, not natural, j"
         };
 
         [Test]

@@ -1,0 +1,118 @@
+Try 1  first-gulp-1.png  (study only)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+
+Paint an original 1536 x 1024 landscape production sheet for a little creature called a Gulp in a hand-painted 2D side-scrolling game. The first reference guides the confident tapered opaque brushwork, uneven dark blue-black exterior ink and soft neutral daylight from upper left. The second is its meadow. No ram or landscape. All the space between pieces is absolutely flat pure key magenta #ff00ff as in the first reference. Three carefully spaced rows. Leave at least 85 pixels of pure magenta BETWEEN ALL separate silhouettes and 55 at every outside edge. All pieces complete with no cropped edges, no grid, words or frames.
+
+TOP ROW, from left to right:
+1. The WHOLE small creature facing right at rest, 420 px wide. A plump transparent soft drop of spring green dew jelly, wide and wobbly at its flat foot, uneven curved shoulders. INSIDE in full miniature detail, seen clearly, a little wooden garden gate with two posts poking out of the top. Two tiny round cream bubble eyes afloat near its right rim, pupils looking in different directions. Sweetly distracted. No mouth or limbs. Keep the whole gate visible through the clear middle.
+2. Its separate empty JELLY BODY at the same scale about 420 wide by 345 high, complete without eyes, furniture or face. Slightly lopsided bulging sides and a softly dipping crown. A crisp ink silhouette, a glossy transparent-looking apple green and aquamarine rim, a few small curved water glints at the very edge, vast CLEAN PALE MINT middle, no detail or reflection in the centre. No magenta or hole inside the body.
+3 and 4. Two SEPARATE little round ivory eyeballs each about 86 pixels wide, with different glancing inky pupils, each alone like a bubble. Space them far apart, one above the other on the right.
+
+MIDDLE ROW, three independent pieces of swallowed garden, each about 250 wide. A small flowerbed with three pale blue, white and butter-yellow daisies growing from a little sod. A sturdy oak garden gate with capped twin posts, a diagonal brace and a miniature snail climbing one post. A short piece of chunky grey fieldstone wall of three staggered courses capped in moss. No jelly, no eyes on these.
+BOTTOM ROW, three independent objects. A domed straw beehive with broad horizontal coils and one black entrance. A miniature crooked dark green garden lamp post on its own foot with an ivory light inside. A lost little moss-blue satchel with a big loop strap and a single muted pewter clasp. Again NO jelly, no scene, one complete object in each space.
+
+Strict side view, bold memorable silhouettes readable very small. Soft hand-painted shapes in cool greens, creamy straw, muted mushroom brown, grey oak, steel and pale sky blue. No bright orange, violet, pink or red in any object, no glowing effects, cast shadows on background, UI, letters or numbers.
+
+Try 2  first-gulp-2.png  (study only)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+Image 3  first-gulp-1.png, previous study
+
+Refine the third reference sheet. Keep its exact 1536 x 1024 layout of ten separate pieces and cutout spacing of at least 50 pixels. The first two references are for style, soft neutral daylight from upper left and brush only. Keep the glossy jelly broad, apple green, a little lopsided, heavy and soft, its interior a clean pale mint, its middle free of glare.
+
+Two specific corrections. First, in the complete little jelly creature at TOP LEFT move the gate UP so its two wooden gate posts poke up OUT ABOVE the green jelly silhouette. The caps must project past the top rim like two small knobs of wood. The gate is the first thing a player should read. Show the legs of the gate clearly through transparent green dew below. Keep the two separate glancing eyes near the right cheek. The empty body to its right stays plain, complete and empty. The two individual eyes are separate at the far right.
+
+Second, almost entirely remove orange warmth in all the swallowed objects. Replace the orange-brown snail shell on the middle gate post with a cool sage green snail shell. Keep the snail! The gate is greyish walnut, light cool tan highlights. Paint grass tips everywhere cool leaf green, no copper or amber tints. The straw beehive and lamp should be pale buttercream and muted pale straw with grey-taupe shadows, no gold orange or rust. Keep every object clear in exactly its original place, all three rows as in reference 3. Three independent objects in the middle row, flower bed, gate with snail, stone wall. Three independent objects below, straw beehive, lamp post and lost blue-green satchel. Keep their bold uneven dark blue-black outline.
+
+No orange, red, pink, violet in the artwork. Keep saturated magenta #ff00ff absolutely uniform to the edge of every silhouette and through every hole, no ink bleeding or coloured reflections at the edge. Wide empty magenta gaps between ALL parts, including between the two eyes. No detached marks, words, labels, people, frames, cast shadows or background scenery.
+
+Try 3  first-gulp-3.png  (chosen)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+Image 3  first-gulp-2.png, previous study
+
+Precise local repair of the example creature at the upper LEFT in image 3. Keep all NINE other cutouts exactly as in image 3 including their existing colours, position, size, outline and orientation. Keep the full 1536 x 1024 landscape sprite sheet intact. Keep the magenta background perfectly flat #ff00ff and the generous empty gaps of at least 50 pixels between pieces. No frame or labels. References 1 and 2 are only for game art style and soft upper left light.
+
+On that one assembled green jelly creature, repair the two gateposts. Each post is ONE continuous straight line of timber coming out through the top of the drop. Join the two wooden knobs currently above the jelly to the wooden posts inside it with continuous vertical wood. REMOVE the two duplicate round knobs inside the creature and REMOVE the two duplicate caps there. Only TWO round knob finials in total, one on each post, both poking up proud of the green skin. The green jelly's top rim is interrupted where the wood goes through it. See the wooden grain right through the mint colour of the clear jelly to the bottom of the gate. It has only one gate. Preserve the small gate cross brace. Keep the eyes on the right edge of the creature. Keep the face sweet, with no mouth. Do not add new pieces.
+
+All the other sprites stay unchanged. Preserve the same subdued grey oak, cool meadow green and pale straw colours, with a small green snail still on the separate gate. No orange, red, pink or violet in any object. No decorative changes, text, floor, shadows on the backdrop or glow.
+
+Try 1  first-lamp-1.png  (study only)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+
+Paint the START LAMP of a hand-painted 2D side-view game. A single landscape 1536 x 1024 production sheet with EXACTLY TWO completely separate parts on opaque flat solid pure magenta #ff00ff everywhere between and around. The first reference supplies the irregular blue-black outline and rich, tapered gouache strokes. The second shows the world it belongs in. No creatures, environment, scenery or ground.
+
+Left, centred near x 505, paint the complete UNLIT lamp, 545 pixels wide by 840 tall. A squat fixed village oil lamp. Broad heavy foot with a straight flat bottom bolted down, a low rounded reservoir of weathered deep blue-green enamel with two muted old straw-brass trim rings, a little knurled wick wheel on the right. Above sits a large, gently bulging single pane of smoky petrol blue glass in a sturdy frame with a thin blue-black rim. The glass occupies the upper half of the lamp and ends in an open rolled lip. A short dark wick shows at the bottom of this glass. Two stout curved wrought metal supports hugging the outer edges of the glass only, NEVER crossing the broad empty front window. One small glass glint high on the left. No hat, roof, eyes, symbols, loop, hanging handle, tall post, legs, flame or internal light here. A grounded and reassuring silhouette that will read well at only 54 pixels wide.
+Right, centred near x 1170, paint ONLY the separate light as ONE lovely broad pear-shaped upright butter-yellow oil flame with one gently bending tip and a bright warm-white core nested within. About 230 wide by 340 high. Clean softly painted facets, solid all the way to its light lemon edge. No dark outline around the flame. No stray sparks, no wick or base on this part, no aura, cast light, halo, transparency or soft fade on magenta. Leave plenty of magenta, at least 160 pixels between the two pieces.
+
+Both parts seen dead square from the side, light from upper left. Handcrafted, generous simplified forms, confident uneven ink edges, subtle scuffs on the metal, quiet areas between details. Dull olive brass and pale straw highlights, cool slate shadows, NO bright orange, red, pink, purple or violet on either part. Do not reflect magenta. No labels, words, typography, frame, grid, border, shadow on backdrop or extra objects.
+
+Try 2  first-lamp-2.png  (chosen)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+Image 3  first-lamp-1.png, previous study
+
+Edit image 3. Preserve the complete beautiful lamp EXACTLY as painted, its size, position, dark blue ink, teal enamel, brass bolts, open glass, cold wick, and the TWO-part arrangement and scale on an opaque 1536 x 1024 magenta sheet. References 1 and 2 guide the upper left lighting and brushwork only. No scenery, animals or new parts.
+
+Change only the detached flame on the right. Keep the strong pear shape and gently leaning point, all of the brush marks, and warm white core. Replace the yellow-orange outer edge all the way around it with a broad flat band of PALE, LOW SATURATION, VANILLA LEMON cream #f5eda5. Light buttery ivory with just a tint of greenish lemon, particularly on the bottom and right. No amber, orange, red, violet or pink anywhere on the light. Make it a hard clean cutout with solid paint to the edge. Absolutely NO stray flecks, glow, transparency, haze, or reflected magenta in either part. Background dead flat pure magenta #ff00ff up to the cutouts, no floor or shadows. No writing, labels or frames.
+
+Try 1  first-scrap-1.png  (chosen)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+
+Paint the original SCRAP HEAP parts for a hand painted 2D side-scrolling game. Use the first reference for the hand of the artist, tapered gouache strokes, bold uneven blue-black ink contour and light from upper left. Use the second for the meadow greens. No animals, trees, flowers, scenery or characters. A landscape 1536 x 1024 art production sheet with EXACTLY THREE independent cutouts on pure solid key magenta #ff00ff. Leave 100 px or more of empty magenta between all pieces. No outlines around the sheet, no grid, no letters, no diagrams or shadows on magenta.
+
+UPPER LEFT a single broad weathered band of bent blue-grey iron, alone. One thick metal strip bent into an uneven angular zigzag Z with a short blunt foot and a longer end reaching up to the left with a single punched bolt hole through that tip. It has a dark edge of thickness and a rubbed pale steel bevel along the bend. Strong silhouette, dented, old, steel blue and cool grey. About 400 px wide by 465 high. No other scrap or grass here.
+UPPER RIGHT a single chunky, dull antique brass cog, worn and tarnished. Seen exactly from the side as a round disc with eight big blunt square teeth and a big round hole THROUGH the centre showing pure magenta. Broad flat face, dark inky contour. Desaturated straw-coloured pale edge, olive khaki brass midtones and greenish shadows, a few battered edges. About 465 px in diameter. No shine, sparkles, tiny holes, decoration, spokes, inner mechanism, hands, or other parts. No grass here.
+BOTTOM CENTRED: One very low, wide ragged connected tuft of MEADOW GRASS, about 1000 px wide, only 160 tall. A flattened shallow hollow in the grass, sprigs of long grass at either end, the middle low, thin and trampled, one tiny blue-grey bent nail stuck almost flat among the blades. A single continuous silhouette of grass from one end to the other. No cog, no strips of metal, rocks, boot, mounds of dirt or loose dots. This tuft will be left on the ground after players take the two metal parts. The two metal parts will be placed behind the grass later, do not put them together on this sheet.
+
+Exactly side on, no perspective. Quiet simple masses between dry-brushed highlights. NO orange, rust red, red, pink, violet, gold glow or reflected magenta inside the shapes. Opaque flat magenta #ff00ff all around each clean connected silhouette and in the holes. Wide gutters and at least 60 px outside margin. No text, numbers, plaques, UI or frames.
+
+Try 1  first-crumb-1.png  (study only)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+
+Paint CRUMB, the tiny clockwork village baker of an original hand-painted 2D side-scrolling game. A LANDSCAPE 1536 x 1024 production sheet. The two reference images supply the confident tapered opaque gouache brush marks, dark blue-black slightly irregular outer ink and gentle daylight from upper left. No landscape or ram. ONLY FOUR cutouts on an absolutely flat solid magenta #ff00ff background, each separated by at least 100 clear pixels from every other silhouette. Carefully crafted character design, tender and full of personality, simple shapes at small size. NO titles, captions, layout lines, ground or shadows on the magenta.
+
+LEFT HALF, one large assembled example, entire figure, about 475 wide by 840 tall. A little jointed wooden baker doll facing to our RIGHT in gentle three-quarter profile, folded into a compact waiting crouch, head slightly inclined. A single distinctive low puffy flour-dusted baker's cap in muted oatmeal cloth, slumped to the LEFT like a pillow, with a folded band. Under the cap, a completely SMOOTH round honey-brown turned wooden ball for a head with two simple dark inset dot eyes placed toward the RIGHT. Just two dark dots of different apparent width, NO mouth, nose, ears, hair, eyebrows, cheeks or face markings. A very short narrow neck and one little dull brass pivot under the head. Rounded plump belly covered by a floury heavy oat-coloured work apron with a small patch pocket and a deep petrol teal fabric tie over a muted blue-green shirt with rolled sleeves. A few little flecks of pale flour on the apron, no patterns. One bent arm tucked in, the nearer arm raised to knock with a wooden mitten fist, two tiny separated dark rounded wooden shoes close together below the apron. Cozy, grumpy with sleep but kind. Elbows tucked within the cap width. NO bread in this example.
+CENTRE RIGHT, a second copy of that exact whole baker, same pose and size, complete cap to shoes but WITHOUT the visible knocking forearm. End that short blue-green sleeve at the exposed round brass elbow pin. Paint the uninterrupted apron behind that missing arm ready to receive the movable forearm.
+FAR RIGHT column: top, the detached knocking forearm as ONE piece, little round brass elbow joint to LEFT, rolled teal cloth cuff then round carved wood mitten fist to RIGHT, horizontal, large enough to cut. Below with a very large magenta gap, a separate small stale round loaf of bread with two diagonal cuts through the crust, flour on top. Nothing else. Crust texture and cuts ONLY on this bun.
+
+Natural muted palette. Face in desaturated honey walnut with pale tan highlights and cool taupe shadows. Apron and cap are muted oat, never pure white. No orange, red, pink, violet, bright gold, magenta reflected light, glow, glass, player masks, lamps, flame or decorative mechanical parts. No faces on anything else, no human skin. Absolutely no letters, border or floor. Keep generous outer margin. All FOUR pieces kept whole and widely apart.
+
+Try 2  first-crumb-2.png  (chosen)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+Image 3  first-crumb-1.png, previous study
+
+Edit the third image locally, keeping the 1536 x 1024 landscape sheet of FOUR parts, the exact low cap, dot eyes, single belly pocket, tiny shoes, tight silhouette, posture, flour marks and tender expression. References 1 and 2 guide brush and light only. Solid opaque pure magenta #ff00ff background and wide empty spaces between every part. Make three careful corrections:
+
+1. The existing orange wood paint is forbidden here. Very strongly DESATURATE ALL orange and honey colours on BOTH wooden figures, the loose arm AND bun. Replace all that orange paint with muted grey tan, light taupe maple #ac9167 middle values, pale oat highlights #d7c69e and cool walnut #665646 shadows. Keep soft rounded carved grain. The separate roll of bread keeps two deep cuts and a dusting of flour, cool toasted wheat and mushroom-brown crust, no orange at all. Use more neutral linen oats for the flour cap and apron. Slightly richer deep blue-green shirt. Do NOT change any magenta on the background.
+2. On the little narrow NECK under each face, BETWEEN the chin and shirt collar, add a clearly visible small round muted brass joint like a brass clock rivet. A pale brass centre and a thin dark ring. This joint is important. Keep both heads smooth round wooden balls, two inset dark dot eyes each, no mouths or noses.
+3. On the MIDDLE figure, restore the tucked wooden hand by the waist, under the rolled sleeve on the LEFT of its apron, exactly as on the leftmost figure. Only the raised forearm on the RIGHT of this figure should be missing. Its missing knocking arm is the one separate part on the far right above the bun. Keep the arm piece complete, joint on the left and hand to the right. The left figure remains complete with both arms.
+
+Dark blue-black uneven outlines. No orange, red, pink or violet inside the art, absolutely no lettering, faces on objects, detached flecks, decorative parts, glow, lighting on the backdrop, strokes or shadows in the magenta. No new silhouettes.
+
+Try 1  first-workbench-1.png  (chosen)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+Image 3  61-workbench.png, inventory audition
+
+Paint the new SIDE VIEW of image 3's starter WORKBENCH for a hand painted 2D side scrolling game. It is one finished game object on its own. Use image 1 as the model for the brush strokes, the strong uneven blue-black ink round the silhouette, and soft neutral upper-left daylight. Image 2 shows the meadow where it stands. Image 3 shows the exact family's oak joinery, square iron front vice with a brass handle, and short hand saw, but NOT the viewing angle or the colours.
+
+One single wide workbench centered on an opaque 1536 x 1024 landscape sheet, approximately 1300 pixels wide and 800 pixels high. The WHOLE silhouette is seen square-on at GRASS LEVEL with no perspective whatsoever. Elevation drawing. See only the long side of the bench. The tabletop is perfectly horizontal with its two ends at the exact same height; almost NONE of its top is visible. Two massive upright oak legs with broader blocky shoes, exactly level at the base. Cut mortises, a handful of pegs, two short braces tucked under the top and one horizontal timber stretcher low between the legs. Leave an open see-through space under the bench. Thick broad battered oak apron board across the front. Chiselled bevels, lovely spare sweeping wood grain. Handcrafted, plain and practical.
+
+Two big details must stand out when shrunk to 155 px wide: on the LEFT third one dark iron woodworker's VICE clamped to the table, two blunt raised heavy jaws with a visible air slot between them standing proud above the top line. On its front a square plate with bolted corners, round screw boss and a stout short brass sliding bar slanting DOWN and LEFT, both ends capped with solid balls. On the RIGHT, a single hand saw from image 3 hanging in clear profile on the FRONT face of the oak bench. Pale cool steel triangular blade pointing LEFT with a clean row of 9 or 10 bold dark triangular teeth along the bottom, and a chunky dull yellow brass D-shaped grip on the RIGHT with one large open hand hole. The saw hangs from a peg by its handle. Leave plenty of space between saw and vice. Both are attached to the same bench, no loose tools, no hammer. Strong readable negative spaces.
+
+Paint using the muted taupe wood and deep walnut shadows of the tree in image 1, desaturated grey tan oak #a38b66, oat highlights, subdued old brass in olive straw colours and blue-grey steel. No bright orange or saturated warm wood at all. No red, pink, violet or reflected magenta. Absolutely flat solid magenta #ff00ff everywhere outside the outline and in every open space between legs. No ground, grass, shadow on the background, light effects, UI, frame, labels, writing, animals or people. Generous clean magenta margin on all sides.

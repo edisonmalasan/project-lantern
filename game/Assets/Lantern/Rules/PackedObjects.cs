@@ -105,7 +105,7 @@ namespace Lantern.Rules
             Thing thing = isOfAPlayer ? PackedBag.ReadThing(reader, ref partsLeft) : null;
             Guid placedBy = isNamed ? new Guid(reader.ReadBytes(16)) : Guid.Empty;
             WorldObject it = isOfAPlayer ? new WorldObject(thing, spot, placedBy)
-                : new WorldObject(kind, spot, kind == ObjectKind.Tree ? height : 1);
+                : new WorldObject(kind, spot, ObjectType.Of(kind).IsAsHighAsMade ? height : 1);
             if (it.Kind != kind || it.Height != height)
                 throw new InvalidDataException($"{it} is written as {kind}, {height} high.");
             it.IsOpen = isOpen;

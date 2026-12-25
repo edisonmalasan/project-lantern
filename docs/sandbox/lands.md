@@ -912,7 +912,7 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 | Old Bones | memorial lamps (things, not Blocks) | 6 |
 | Lampcaps | lampcap soil | 90 |
 | Whitewood | snow, ice, frozen soil | 300 |
-| Singing Dunes | sand, raw sandstone | 300 |
+| Singing Dunes | sand, raw sandstone, packed sand | 300 |
 | Big Green | root soil, green stone | 300 |
 | Two Shores, built by players | shell sand, raw coral | 300 |
 | Leaf Deep | deep leaves, leaf soil | 300 |
@@ -951,7 +951,7 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 - **A large house in the meadow** changes nothing: its stone and timber count for no land, and on the surface the Meadow needs no number. A large house in the Whitewood is different: when fewer than 300 Blocks of snow are left around it, it is Meadow inside. Terraria does the same. Below ground, a cellar that takes away nearly all the soil becomes Caverns.
 - **A Guest who has just joined** counts only when every Chunk the window touches has arrived. Until then their PC keeps the last land; at the very start the picture waits for those Chunks behind the loading screen.
 
-**What the World maker must keep:** at least 4 in 5 Blocks of a land's natural ground are its counting ones; a hall of cut stone inside a counted land is at most about 40 × 14 with a shell of 2. Then every standing Spot more than 32 columns inside a land has **400** counting Blocks around it, 100 to spare. The Level Designer adds a check for it.
+**What the World maker must keep:** at least 4 in 5 Blocks of a land's natural ground are its counting ones; a hall of cut stone inside a counted land is at most about 40 × 14 with a shell of 2. Then every standing Spot more than 32 columns inside a land has a tenth more counting Blocks around it than its land needs: **330**, below ground and in the Meadow **220**. At the two ends of the World half of what is counted lies outside, and there the number itself will do. Check C66 asks for it.
 
 | Test | Answer |
 |---|---|

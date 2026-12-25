@@ -1,0 +1,184 @@
+# Burrows and dens under the Long Meadow: slice 4 of #72.
+
+[[break]]
+name = "the burrows are dug"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'DigBurrows(ChanceOf(45));'
+new = ';'
+
+[[break]]
+name = "no Mob has room over a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '                built.Add(shaft);'
+new = '                ;'
+
+[[break]]
+name = "the way down nearest to the start is first"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'FromStart(one.X).CompareTo(FromStart(other.X))'
+new = 'FromStart(other.X).CompareTo(FromStart(one.X))'
+
+[[break]]
+name = "a den is cut"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '                Cut(dens[i]);'
+new = '                ;'
+
+[[break]]
+name = "a den is kept free"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '                Reserve(dens[i].Around(1), isBuilt: false);'
+new = '                ;'
+
+[[break]]
+name = "one den has a chest"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '            Spread(chance, FindKind.Chest, 1,'
+new = '            Spread(chance, FindKind.Chest, 0,'
+
+[[break]]
+name = "no burrow in a reserved place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'bool IsFree(int x) => !plan.Reserved'
+new = 'bool IsFree(int x) => x > 0 || !plan.Reserved'
+
+[[break]]
+name = "Crumb's pocket counts though it is higher than a burrow's floor"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'area.Y <= top && area.Top >= down'
+new = 'area.Y < recipe.BurrowRows.Least && area.Top >= down'
+
+[[break]]
+name = "a bank has stairs"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '            stairs.Add(columns);'
+new = '            return;'
+
+[[break]]
+name = "stairs meet no way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '''
+if (Array.Exists(columns, waysIn.Contains)
+                || '''
+new = '''
+if ('''
+
+[[break]]
+name = "stairs only where a burrow is"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '''
+if (Array.Exists(columns, waysIn.Contains)
+                || !runs.Exists(run => run.HasColumn(columns[0]) && run.HasColumn(columns[columns.Length - 1])))'''
+new = '''
+if (Array.Exists(columns, waysIn.Contains))'''
+
+[[break]]
+name = "no den under stairs"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'plan.Surface[x] < recipe.FlatRow || waysIn.Contains(x)'
+new = 'plan.Surface[x] < recipe.FlatRow'
+
+[[break]]
+name = "no den under a stream or a ditch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'plan.Surface[x] < recipe.FlatRow || waysIn.Contains(x)'
+new = 'waysIn.Contains(x)'
+
+[[break]]
+name = "dens are 4 or more apart"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'DensApart = 4;'
+new = 'DensApart = 0;'
+
+[[break]]
+name = "three dens at the least"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Dens = new Amount(3, 4);'
+new = 'Dens = new Amount(2, 4);'
+
+[[break]]
+name = "sometimes a fourth"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Dens = new Amount(3, 4);'
+new = 'Dens = new Amount(3, 3);'
+
+[[break]]
+name = "four dens at the most"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Dens = new Amount(3, 4);'
+new = 'Dens = new Amount(3, 5);'
+
+[[break]]
+name = "a den is 8 wide"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'DenWidth = 8,'
+new = 'DenWidth = 7,'
+
+[[break]]
+name = "a den is 5 high"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'DenHeight = 5,'
+new = 'DenHeight = 4,'
+
+[[break]]
+name = "no burrow below row 178"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'BurrowRows = new Amount(178, 181)'
+new = 'BurrowRows = new Amount(177, 181)'
+
+[[break]]
+name = "no burrow above row 181"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'BurrowRows = new Amount(178, 181)'
+new = 'BurrowRows = new Amount(178, 182)'
+
+[[break]]
+name = "a burrow goes up and down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'floor += floor == rows.Least ? 1 : floor == rows.Most ? -1 : chance.OneIn(2) ? 1 : -1;'
+new = ';'
+
+[[break]]
+name = "a burrow stays in its rows"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'floor += floor == rows.Least ? 1 : floor == rows.Most ? -1 : chance'
+new = 'floor += chance'
+
+[[break]]
+name = "a den and the foot of a way down are level"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'if (--left < 0 && !level.Contains(x))'
+new = 'if (--left < 0)'
+
+[[break]]
+name = "a burrow reaches its dens"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '                    Reach(place.X, place.Right);'
+new = '                    if (places != dens) Reach(place.X, place.Right);'
+
+[[break]]
+name = "a burrow reaches the foot of the stairs"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '                    Reach(Math.Min(foot, first), Math.Max(foot, first));'
+new = '                    ;'
+
+[[break]]
+name = "the stairs are cut"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '                Cut(new Area(x, stair, 1, recipe.TunnelHeight));'
+new = '                ;'
+
+[[break]]
+name = "stairs end where they meet the burrow"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '''
+                if (stair <= floor)
+                    return;'''
+new = '''
+                ;'''
+
+[[break]]
+name = "stairs over a burrow are Platforms"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'LayPlatform(new Area(x, under.Y, 1, 1));'
+new = ';'

@@ -247,7 +247,7 @@ By the Artist, 2026-12-24. **On paper and in one picture, not yet in the game.**
 | To the thread, for all four kinds of sight | 38 | 8 |
 | Two flames to each other | 10 (gold and green) | 8 |
 
-**So as a coat, every one of the 27 is clear of the dangers,** also the 11 marked B. **So everything you dye has this same shade** (cage, boots, Accessories, pet, ride, Helpers), and any of the 27 may go there. **Only a thread's end keeps the bright colour,** because it must be seen in the dark: there B and Chalk stay forbidden ([decision 62](../decisions.md)).
+**So as a coat, every one of the 27 is clear of the dangers,** also the 11 marked B. **So everything you dye has this same shade** (brow plate, boots, Accessories, pet, ride, Helpers), and any of the 27 may go there. **Only a thread's end keeps the bright colour,** because it must be seen in the dark: there B and Chalk stay forbidden ([decision 62](../decisions.md)).
 
 **Chalk was `#cbd4d8`.** For one kind of colour blindness it was 5 from the thread's cyan, which always means "you can use this"; now it is 8, a slightly warmer white. A white cannot get to 10, which is what we ask of players and dangers, without turning cream like Butter. So Chalk stays off a thread's end. The other 26 stay: Sky is the next closest to the thread, at 9.5.
 

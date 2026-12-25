@@ -386,10 +386,12 @@ name = "a thread stays on a Mob that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
             oaks.Remove(mob);
+            rolled.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
 '''
 new = '''
             oaks.Remove(mob);
+            rolled.Remove(mob);
 '''
 
 [[break]]
@@ -504,7 +506,7 @@ new = '99'
 [[break]]
 name = "there is one more thing to hold"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)ThreadTo.BossPart)'
+old = 'ReadUpTo(reader, (int)ThreadTo.LooseEnd)'
 new = 'ReadUpTo(reader, 99)'
 
 [[break]]

@@ -222,6 +222,8 @@ def rows_under(text, *heads):
 def weapon_faults(data, sheets):
     """Each weapon in a table with a 'Trick, %' must do what its Class does in its stage, a tenth more or less."""
     faults = []
+    expected = data["land_weapons"]
+    seen = set()
     for name, text in sheets.items():
         for row in rows_under(text, "Weapon", "Trick, %"):
             who = f"{name}: {row['Weapon']}"
@@ -231,11 +233,20 @@ def weapon_faults(data, sheets):
             whole = start + rest + (0 if row["Hit"] == "flies" else float(row["Hit"]))
             if abs(whole - 1 / uses) > 0.021:
                 faults.append(f"{who}: start, hit and rest are {whole:.2f} s, but {uses} uses a second are {1 / uses:.2f}")
-            strength = data["helpers"]["strength"] if kind == "Flock" else data["classes"][kind]["strength"]
+            role = expected.get(row["Weapon"])
+            if role:
+                wanted_class = "Flock" if role in ("Helper", "Line") else role
+                if (kind, stage) != (wanted_class, "2") or row["Weapon"] in seen:
+                    faults.append(f"{who}: expected one row of {wanted_class} 2")
+                seen.add(row["Weapon"])
+            # A Line replaces the baton. A summoned Helper has its own share of Flock damage.
+            helper = kind == "Flock" and role != "Line"
+            strength = data["helpers"]["strength"] if helper else data["classes"][kind]["strength"]
             wanted = data["stages"][int(stage) - 1]["weapon"] * data["fight"]["uses_a_second"] * strength / 100
             does = float(row["Damage"]) * int(bodies or 1) * uses * (1 + float(row["Trick, %"]) / 100)
             if not 0.9 <= does / wanted <= 1.1:
                 faults.append(f"{who}: does {does:.1f} a second, its Class and stage {wanted:.1f}")
+    faults.extend(f"{weapon}: missing from weapon tables" for weapon in sorted(expected.keys() - seen))
     return faults
 
 
@@ -254,8 +265,36 @@ def attack_faults(who, stage, warning, damage):
     return faults
 
 
+def dunes_faults(data, sheets):
+    """The Dunes table gives health per body and may have two warnings in one cell."""
+    faults, seen = [], set()
+    stage = data["stages"][1]
+    for row in rows_under(sheets["first-lands-mobs.md"], "Mob", "Moves by", "Health (hits of 10)", "Hit", "Warning, s"):
+        name = row["Mob"]
+        if name not in data["dunes"]:
+            continue
+        if name in seen:
+            faults.append(f"{name}: duplicate Dunes row")
+        seen.add(name)
+        size, power = data["dunes"][name]
+        if size == "harmless":
+            if not row["Health (hits of 10)"].startswith("none") or row["Hit"] != "none" or row["Its attack"] != "None":
+                faults.append(f"{name}: harmless escort must have no health or attack")
+            continue
+        health = int(stage["mob"] * SIZES[size])
+        if not row["Health (hits of 10)"].startswith(f"{health} ({health // 10})"):
+            faults.append(f"{name}: expected {health} health per body")
+        hit = ("heavy " if power == 2 else "") + str(stage["hit"] * power)
+        if row["Hit"] != hit:
+            faults.append(f"{name}: expected {hit} damage")
+        for warning in row["Warning, s"].split(", then "):
+            faults += attack_faults(name, stage, warning, hit)
+    faults.extend(f"{name}: missing from Dunes table" for name in sorted(data["dunes"].keys() - seen))
+    return faults
+
+
 def mob_faults(data, sheets):
-    faults = []
+    faults = dunes_faults(data, sheets)
     stage_of = {b["name"].lower(): b["stage"] for b in data["bosses"] + data["mini_bosses"]}
     for name, text in sheets.items():
         for row in rows_under(text, "Mob", "Size", "Health", "Hit", "Warning, s"):
@@ -399,7 +438,7 @@ def main():
     counted = [sum(len(rows_under(text, *heads)) for text in sheets.values())
                for heads in (("Weapon", "Trick, %"), ("Mob", "Size", "Health"), ("Boss", "Attack", "Damage"), ("Trap", "To Mobs"))]
     print(f"{len(data['bosses'])} bosses, {len(data['mini_bosses'])} mini bosses, {len(data['bonuses'])} bonuses, "
-          f"{counted[0]} weapons, {counted[1]} Mobs, {counted[2]} attacks of bosses, "
+          f"{counted[0]} weapons, {counted[1] + len(data['dunes'])} Mobs, {counted[2]} attacks of bosses, "
           f"{counted[3]} traps: {len(faults)} problem(s)")
     return 1 if faults else 0
 

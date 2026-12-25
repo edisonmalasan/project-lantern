@@ -1,0 +1,453 @@
+# Still Coming and its balls (#85). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "to and fro counts"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'way += Math.Abs(body.X - lastX);'
+new = 'way += body.X - lastX;'
+
+[[break]]
+name = "in the air nothing counts"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'if (stood && !slides)'
+new = 'if (!slides)'
+
+[[break]]
+name = "on ice nothing counts"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'if (stood && !slides)'
+new = 'if (stood)'
+
+[[break]]
+name = "a drop breaks them"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'if (!stood && ground - feet >= BreaksFrom - Body.Touch)'
+new = 'if (false)'
+
+[[break]]
+name = "a drop of one does not"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'ground - feet >= BreaksFrom - Body.Touch'
+new = 'ground - feet >= 0.5f'
+
+[[break]]
+name = "small to five"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'way <= SmallTo'
+new = 'way < SmallTo'
+
+[[break]]
+name = "middling to fifteen"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'way <= MiddleTo'
+new = 'way < MiddleTo'
+
+[[break]]
+name = "it is empty while it rests"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'AttackPhase.Rest => BallSize.None,'
+new = 'AttackPhase.Rest => thrown,'
+
+[[break]]
+name = "as large as at the warning"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'thrown = size;'
+new = ''
+
+[[break]]
+name = "out of sight it does not know"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'seen == null || MobSight.IsClear(world, mob.X, mob.Y, player.X, player.Y)'
+new = 'true'
+
+[[break]]
+name = "it sees them move"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'seen == null || MobSight'
+new = 'seen == null && MobSight'
+
+[[break]]
+name = "it begins when they are near"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'Math.Abs(player.X - mob.X) > Near'
+new = 'false'
+
+[[break]]
+name = "it begins once"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'Phase != AttackPhase.Ready || '
+new = ''
+
+[[break]]
+name = "the way must be free"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = ' || !GetsThere(world, size, mob, player)'
+new = ''
+
+[[break]]
+name = "for a ball of that size"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'toX, toY, half, platformsStop'
+new = 'toX, toY, 0, platformsStop'
+
+[[break]]
+name = "at a wall the ball meets them first"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = '(toX, toY) = (hit.X, hit.Y);'
+new = 'return false;'
+
+[[break]]
+name = "not further than it flies"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'SnowBall.Furthest(x, y, aimX, aimY)'
+new = '(aimX, aimY)'
+
+[[break]]
+name = "it throws to either side"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'Front(mob, player.X >= mob.X)'
+new = 'Front(mob, true)'
+
+[[break]]
+name = "the largest warns longer"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'size == BallSize.Large ? HeavyWarning : Its.Warning'
+new = 'Its.Warning'
+
+[[break]]
+name = "the others do not"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'size == BallSize.Large ? HeavyWarning : Its.Warning'
+new = 'HeavyWarning'
+
+[[break]]
+name = "the second ball"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = '''
+                balls++;
+'''
+new = ''
+
+[[break]]
+name = "a long step throws both"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = '(wasThrowing || balls > 0) &&'
+new = 'wasThrowing &&'
+
+[[break]]
+name = "thrown it begins again"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = '''
+                balls++;
+                way = 0;'''
+new = '                balls++;'
+
+[[break]]
+name = "stopped between it begins again"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = '''
+if (Phase == AttackPhase.Danger)
+                way = 0;'''
+new = ''
+
+[[break]]
+name = "stopped in the warning it keeps them"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = '''
+if (Phase == AttackPhase.Danger)
+                way = 0;'''
+new = 'way = 0;'
+
+[[break]]
+name = "stopped it is ready"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = '''
+            attack.Stop();
+'''
+new = ''
+
+[[break]]
+name = "no lower than half a ball"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'Math.Max(player.Y, JellyCushion.FeetOf(player) + SnowBall.WideOf(size) / 2 + Body.Touch)'
+new = 'player.Y'
+
+[[break]]
+name = "from its front"
+file = "game/Assets/Lantern/Rules/RollingBalls.cs"
+old = 'mob.X + (facesRight ? 1 : -1) * mob.Width / 2'
+new = 'mob.X'
+
+[[break]]
+name = "it flies ten"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'far > Shape.Far ? Shape.Far / far : 1'
+new = '1'
+
+[[break]]
+name = "a block ends its flight"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = '(toX, toY) = (hit.X, hit.Y);'
+new = '{ }'
+
+[[break]]
+name = "as wide as it is"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'toX, toY, WideOf(size) / 2, platformsStop: false'
+new = 'toX, toY, 0, platformsStop: false'
+
+[[break]]
+name = "through platforms"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'platformsStop: false'
+new = 'platformsStop: true'
+
+[[break]]
+name = "it is gone when its time is over"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'if (now >= Until)'
+new = 'if (false)'
+
+[[break]]
+name = "a block in its way"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'return other.Falls >= now ? other : this;'
+new = 'return this;'
+
+[[break]]
+name = "a block behind it"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'return other.Falls >= now ? other : this;'
+new = 'return other;'
+
+[[break]]
+name = "gone with its ground"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'now >= Lies && lies != LiesY'
+new = 'false'
+
+[[break]]
+name = "it falls on what is there now"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'ToX, ToY, lies, At);'
+new = 'ToX, ToY, LiesY, At);'
+
+[[break]]
+name = "no ground within twenty"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'toY - half - top <= DeepestFall'
+new = 'toY - half - top <= DeepestFall + 1'
+
+[[break]]
+name = "twenty is from where its flight ends"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'toY - half - top <= DeepestFall'
+new = 'y - half - top <= DeepestFall'
+
+[[break]]
+name = "it falls to the first ground"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'world[new Spot(column, top - 1)].CarriesFeet'
+new = 'world[new Spot(column, top - 1)].IsSolid'
+
+[[break]]
+name = "its left side lies on something"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = '(int)Math.Floor(x - half + Body.Touch), right'
+new = '(int)Math.Floor(x), right'
+
+[[break]]
+name = "its right side lies on something"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'right = (int)Math.Floor(x + half - Body.Touch)'
+new = 'right = (int)Math.Floor(x)'
+
+[[break]]
+name = "it hurts only in its flight"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'to = Math.Min(to, Falls);'
+new = ''
+
+[[break]]
+name = "it does not hurt before"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'from = Math.Max(from, At);'
+new = ''
+
+[[break]]
+name = "all of its way in one step"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'for (int i = 0; i <= pieces; i++)'
+new = 'for (int i = pieces; i <= pieces; i++)'
+
+[[break]]
+name = "it carries nobody before it lies"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = '''
+now >= Lies && now < Until
+'''
+new = '''
+now < Until
+'''
+
+[[break]]
+name = "it carries nobody after its time"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = '''
+now >= Lies && now < Until
+'''
+new = '''
+now >= Lies
+'''
+
+[[break]]
+name = "one stands on its top"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = '(LiesY + Wide / 2)) <= 2 * Body.Touch'
+new = '(LiesY + Wide / 2)) <= 2'
+
+[[break]]
+name = "one stands on its edge"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = '(Wide + stands.Width) / 2'
+new = 'Wide / 2'
+
+[[break]]
+name = "the small one takes half"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'mob.Hit / 2'
+new = 'mob.Hit'
+
+[[break]]
+name = "a hollow front"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '? damage * Line.HollowFront'
+new = '? damage'
+
+[[break]]
+name = "only while it rests"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act == MobAct.Rests && (FacesRight ? from > X : from < X)'
+new = '(FacesRight ? from > X : from < X)'
+
+[[break]]
+name = "the side it looks to"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act == MobAct.Rests && (FacesRight ? from > X : from < X)'
+new = 'Act == MobAct.Rests && from > X'
+
+[[break]]
+name = "two of each"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = 'if (its.Count >= MostBalls)'
+new = 'if (false)'
+
+[[break]]
+name = "others keep theirs"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = 'balls.Where(one => one.Value.Mob == mob)'
+new = 'balls'
+
+[[break]]
+name = "everybody hears of a throw"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = '''
+            TellEverybody(AboutBall(lastBall));
+'''
+new = ''
+
+[[break]]
+name = "everybody hears of a change"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = '''
+                    balls[number] = (mob, aimX, aimY, ball);
+                    TellEverybody(AboutBall(number));'''
+new = '                    balls[number] = (mob, aimX, aimY, ball);'
+
+[[break]]
+name = "everybody hears that it is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = '''
+            balls.Remove(number);
+            TellEverybody(AboutBall(number));'''
+new = '            balls.Remove(number);'
+
+[[break]]
+name = "whoever comes later sees the balls"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = '                guest.Send(AboutBall(number));'
+new = '                { }'
+
+[[break]]
+name = "how large is said once"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = 'before == size'
+new = 'false'
+
+[[break]]
+name = "it has none to throw"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = 'if (size == BallSize.None)'
+new = 'if (false)'
+
+[[break]]
+name = "how large is said of those near"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = '''
+if (guest.Mobs.ContainsKey(mob))
+                    TellRolled'''
+new = '''
+if (false)
+                    TellRolled'''
+
+[[break]]
+name = "whoever comes later sees how large"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                        TellRolled(guest, mob);
+'''
+new = ''
+
+[[break]]
+name = "a mob that is gone rolls nothing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = '''
+                    rolled.Remove(id);
+'''
+new = ''
+
+[[break]]
+name = "a ball takes something"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtOf.Ball => by.Part == 0 ? danger.Takes : 0'
+new = 'HurtOf.Ball => 0'
+
+[[break]]
+name = "a ball that lies takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'if (clock < one.Value.Ball.Falls)'
+new = 'if (true)'
+
+[[break]]
+name = "a ball has no parts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtOf.Ball => by.Part == 0 ? danger.Takes : 0'
+new = 'HurtOf.Ball => danger.Takes'
+
+[[break]]
+name = "right in front of it a ball hurts too"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = '            BallHurts(lastBall, ball);'
+new = ''
+
+[[break]]
+name = "a ball without a flight is somewhere"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'if (now <= At)'
+new = 'if (false)'
+
+[[break]]
+name = "a message has a ball or none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (size == BallSize.None)'
+new = 'if (false)'

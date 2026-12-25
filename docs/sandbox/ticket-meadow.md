@@ -67,6 +67,17 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 - Soil for 8 rows (183 to 190) **without one stone,** then rock.
 - **No burrow, way or shaft in these 60 columns above row 177.**
 
+**Decided while building it** (Producer; Level Designer, object if you see it otherwise):
+
+- **One step in the pond:** a Platform in column 1 of the green, level with the grass, at the foot of the wall. Without it a wall 2 high beside a bed 3 deep is 5 up, and nobody comes back over it without a thread. It is no notch: his water runs through a Platform.
+- The garden walls are **brick.** Rock is **stone,** from row 182 down to 177, under the 48 of the green.
+- Both hooks are 6 above whoever stands on the **grass,** also the one in the pond: row 197. From the bed one jumps for it.
+- **The doorstep, the chimney and the note are one object,** 8 wide and 5 high: the empty plot. While it stands the whole plot and its floor row are closed, for Guests too, and after the win the Host takes one thing away. The table of small things below says how the picture is laid out.
+- **The unlit lamp** becomes an ordinary lamp for whoever walks past it.
+- **The signposts** stand in the outermost columns, 208 and 591. What each says is told by the land beside it, when the side lands are made.
+- A cottage is 2 or more from the ends of its stretch, as every house. The dark wood has three trees on each side.
+- **Mobs** have no room where something is built, on the plot, in the bed and on the walls. The green and the plot for the stall count as room for them.
+
 ### The mill, the dead tree and the small things
 
 Drawings, bottom row last. `w` house timber, `-` a Platform of house timber, `o` a hook, `p` a pot (one of the World's pots), `.` air, `!` picture only, nothing there to the rules.
@@ -176,6 +187,8 @@ Tunnels 3 high, floor between rows 178 and 181; 3 or 4 dens of 8 × 5, one with 
 - every den is a round trip from the start **without digging**, by 2 or more ways in over the whole Meadow (one may be a way down);
 - 3 or 4 dens, one chest.
 
+**Decided while building it** (Producer; Level Designer, object if you see it otherwise): the pond and Crumb's pocket part the ground, so there are two or three burrows, not one. The three ways down are cut here, from the grass to the burrow under them; the Sunk City's ticket cuts them on down. So each burrow has a way in without digging, and its own den. The near way down is an open hole, the other two have a Platform on top. A bank has its hole wherever the stairs meet no way down and no reserved place; the others keep their face whole. Where the stairs come down through a burrow that runs on below them, they are Platforms. Dens lie only under level or higher ground.
+
 ### 5. Trees a thread can swing through
 
 Timber trees as today, and **oaks with a hook in the crown** in the groves.
@@ -186,6 +199,8 @@ Timber trees as today, and **oaks with a hook in the crown** in the groves.
 - between two neighbouring hooks no Block is in the line a swing would take (the box from 2 below the lower hook to the higher one is empty);
 - at least 1 grove; no tree on the pond green (but its two limes), the stall plot or the start;
 - the near timber is there: 24 tree cells within 40 of the start.
+
+**Decided while building it** (Producer): an oak is its hook to the rules, like the two limes, so nobody fells it. All other trees are timber: 3 or 4 columns apart, 5 to 8 high, on the start's flat too, but not where a way down comes. A World with fewer than 177 tree cells is thrown away.
 
 **Whether a swing really carries from crown to crown no test without Unity can show.** 7 to 9 is a guess from the thread's reach of 6; try it by hand first and change the number.
 

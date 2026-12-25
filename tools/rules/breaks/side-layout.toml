@@ -1,0 +1,115 @@
+# The pieces of the side lands: slice 1 of docs/sandbox/ticket-lands-places.md (#73).
+
+[[break]]
+name = "which land is in the west"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'bool isWhitewoodEast = chance.OneIn(2);'
+new = 'bool isWhitewoodEast = false;'
+
+[[break]]
+name = "the east land is mirrored"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'new[] { whitewood, dunes.Mirrored() }'
+new = 'new[] { whitewood, dunes }'
+
+[[break]]
+name = "the shafts are mirrored too"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'WorldWidth - shaft - ShaftWidth'
+new = 'WorldWidth - shaft'
+
+[[break]]
+name = "every order of the Whitewood"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'WhitewoodOrders[chance.Range(0, WhitewoodOrders.Length - 1)]'
+new = 'WhitewoodOrders[chance.Range(0, WhitewoodOrders.Length - 2)]'
+
+[[break]]
+name = "the stretch may be last"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'order.Insert(chance.Range(0, order.Count),'
+new = 'order.Insert(chance.Range(0, order.Count - 1),'
+
+[[break]]
+name = "every order of the Dunes"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'DunesOrders[chance.Range(0, DunesOrders.Length - 1)]'
+new = 'DunesOrders[chance.Range(1, DunesOrders.Length - 1)]'
+
+[[break]]
+name = "the run may be second"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = ' || order[1] == SideKind.NeverbackRun && order[0] != SideKind.SandglassGround'
+new = ''
+
+[[break]]
+name = "the run is not third"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'order[1] == SideKind.NeverbackRun && order'
+new = 'order'
+
+[[break]]
+name = "Old Sandglass is nearer to the Meadow"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = ' && order[0] != SideKind.SandglassGround'
+new = ''
+
+[[break]]
+name = "every form of the stretch"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = '(int)SideForm.HareHollow)'
+new = '(int)SideForm.Ruin)'
+
+[[break]]
+name = "the seed flips a piece"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'form, chance.OneIn(2)'
+new = 'form, false'
+
+[[break]]
+name = "no way down in the run, after it"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'parts[i - 1].Kind == SideKind.NeverbackRun ? 0'
+new = 'parts[i - 1].Kind == SideKind.NeverbackRun ? 2'
+
+[[break]]
+name = "no way down in the run, before it"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'parts[i].Kind == SideKind.NeverbackRun ? ShaftWidth :'
+new = 'parts[i].Kind == SideKind.NeverbackRun ? 2 :'
+
+[[break]]
+name = "a way down over one slot of chambers"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'if ((x - FirstSlot) / SlotWidth == (x + ShaftWidth - 1 - FirstSlot) / SlotWidth)'
+new = 'if (x > 0)'
+
+[[break]]
+name = "the ways down are far from each other"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'other - one >= ShaftsApart'
+new = 'other > one'
+
+[[break]]
+name = "the seed chooses the ways down"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'pairs[chance.Range(0, pairs.Count - 1)]'
+new = 'pairs[0]'
+
+[[break]]
+name = "another attempt is another World"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'new Chance(seed, attempt, Step)'
+new = 'new Chance(seed, 0, Step)'
+
+[[break]]
+name = "how wide the lake is"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'SideKind.FrozenLake => 36'
+new = 'SideKind.FrozenLake => 34'
+
+[[break]]
+name = "how wide the ribs are"
+file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
+old = 'SideKind.Ribs => 24'
+new = 'SideKind.Ribs => 26'

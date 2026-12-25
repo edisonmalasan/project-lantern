@@ -14,14 +14,14 @@ speed: 4, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f,
 [[break]]
 name = "the burst is the heavy hit"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'heavyHit: 52'
-new = 'heavyHit: 26'
+old = 'heavyHit: 52)'
+new = 'heavyHit: 26)'
 
 [[break]]
 name = "the Moth Lamp rests as long as the sheet says"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'rest: 2, restAfterWall: 2,'
-new = 'rest: 1, restAfterWall: 2,'
+old = 'speed: 1.5f, warning: 0.6f, rest: 2,'
+new = 'speed: 1.5f, warning: 0.6f, rest: 1,'
 
 [[break]]
 name = "the Moth Lamp hangs over the ground"
@@ -128,20 +128,20 @@ new = 'digger.SightIn(false)'
 [[break]]
 name = "it bursts under nobody who has fallen"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'player.HasFallen || !IsIn(world, digger, at)'
-new = 'player.Id < 0 || !IsIn(world, digger, at)'
+old = '!player.HasFallen && BurstsAt('
+new = 'player.Id >= 0 && BurstsAt('
 
 [[break]]
 name = "it bursts only from loose ground"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'player.HasFallen || !IsIn(world, digger, at) ||'
-new = 'player.HasFallen ||'
+old = 'return IsIn(world, digger, at);'
+new = 'return true;'
 
 [[break]]
 name = "it bursts within one across"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = '> BurstsAcross'
-new = '> BurstsAcross + 1'
+old = '((BurstShape)digger.Attack).Wide / 2f'
+new = '((BurstShape)digger.Attack).Wide / 2f + 1'
 
 [[break]]
 name = "it bursts no higher than four"

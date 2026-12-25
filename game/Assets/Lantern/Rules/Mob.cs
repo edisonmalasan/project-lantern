@@ -23,7 +23,13 @@ namespace Lantern.Rules
         Crowcoat = 30,
         ChimneyMole = 31,
         DandelionOwlet = 32,
-        SevenCoats = 34
+        SevenCoats = 34,
+        StillComing = 35,
+        NineBreaths = 36,
+        // 37 is given out.
+        SummerBeetle = 38,
+        SandGulp = 39,
+        LooseEnd = 43
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -39,7 +45,9 @@ namespace Lantern.Rules
         /// <summary>In hops along the ground, never on feet.</summary>
         Hops,
         /// <summary>In circles over a player (Circling). It waits on something that carries it.</summary>
-        Flies
+        Flies,
+        /// <summary>Along floor, wall and ceiling.</summary>
+        Climbs
     }
 
     /// <summary>
@@ -88,6 +96,12 @@ namespace Lantern.Rules
         public readonly float Above;
         /// <summary>A hit on its back takes this many times as much: DamageFrom.</summary>
         public readonly float WeakBack;
+        /// <summary>While it rests, a hit on its front takes this many times as much: MobState.DamageFrom.</summary>
+        public readonly int HollowFront;
+        /// <summary>
+        /// While it lies there, a hit from above takes this many times as much: MobState.DamageFrom.
+        /// </summary>
+        public readonly int WeakTop;
         /// <summary>
         /// How long it stamps before it is cross with whoever stays near it (Temper); 0 if only a hit does that.
         /// </summary>
@@ -117,6 +131,8 @@ namespace Lantern.Rules
         public readonly float RestsWide, RestsHigh;
         /// <summary>How much of its material it drops.</summary>
         public readonly int MaterialFrom, MaterialTo;
+        /// <summary>How much of its second thing, when it drops it.</summary>
+        public readonly int SecondCount;
 
         // What it is from so much health down, the lowest first.
         private readonly (int From, Mob Line)[] later;
@@ -132,6 +148,11 @@ namespace Lantern.Rules
                     return line;
             return this;
         }
+
+        /// <summary>
+        /// It hurts nobody, and what fights by itself leaves it alone: Helpers, moths, bells, boxes and fire that leaps.
+        /// </summary>
+        public readonly bool IsLeftAlone;
 
         /// <summary>It digs in meadow soil too, which is firm ground.</summary>
         public readonly bool DigsSoil;
@@ -197,7 +218,9 @@ namespace Lantern.Rules
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
-            CircleShape circle = null, int mostAtOnce = 0, params (int From, Mob Line)[] later)
+            int secondCount = 1, CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1,
+            int weakTop = 1, bool leftAlone = false,
+            params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
             KeepsTo = keepsTo;
@@ -205,6 +228,10 @@ namespace Lantern.Rules
             RestsHigh = restsHigh;
             MaterialFrom = materialFrom;
             MaterialTo = materialTo;
+            HollowFront = hollowFront;
+            SecondCount = secondCount;
+            WeakTop = weakTop;
+            IsLeftAlone = leftAlone;
             this.later = later;
             Circle = circle;
             MostAtOnce = mostAtOnce;
@@ -310,8 +337,42 @@ namespace Lantern.Rules
                 attack: new SwoopShape(far: 14, speed: 14, wide: 1), sight: 14, threadSight: 0, coins: 4,
                 material: ItemKind.DandelionDown, second: ItemKind.None, special: ItemKind.RoundEyes, moves: MobMoves.Flies,
                 dark: true, circle: new CircleShape(over: 5, aside: 4, upAndDown: 1), mostAtOnce: 1),
-            SevenCoatsLine()
+            SevenCoatsLine(),
+            // How hard it hits depends on how far it has walked, RollingBalls. The largest ball is its heavy hit.
+            new Mob(MobKind.StillComing, "Still Coming", stage: 2, health: 80, hits: 8, hit: 26, width: 2, height: 1.9f,
+                speed: 2.5f, warning: 0.8f, rest: 2, restAfterWall: 2, attack: new ThrowShape(far: 10, speed: 10, between: 0.4f),
+                sight: 14, threadSight: 0, coins: 6, material: ItemKind.Timber, second: ItemKind.Door,
+                special: ItemKind.SnowRoller, heavyHit: 52, materialFrom: 2, materialTo: 4, hollowFront: 2),
+            // It digs as the Silt Diver does, but goes to what is warm: NineBreaths. What it sees is how far it feels that.
+            new Mob(MobKind.NineBreaths, "Nine Breaths", stage: 2, health: 80, hits: 8, hit: 26, width: 6, height: 1,
+                speed: 5, warning: 0.9f, rest: 2.5f, restAfterWall: 2.5f,
+                attack: new BurstShape(wide: 4, high: 3, lasts: Burst.LastsFor, sparesBuilt: true),
+                sight: 16, threadSight: 0, coins: 6, material: ItemKind.WhiteHide, second: ItemKind.Claw,
+                special: ItemKind.HoldYourBreath, moves: MobMoves.Digs, heavyHit: 52, mostNearOne: 1, materialFrom: 2,
+                materialTo: 4, weakTop: 2),
+            // Any hit ends it, whatever its health: MobState.DamageFrom. What it gives is in its case: WorldHost.CaseOpens.
+            new Mob(MobKind.SummerBeetle, "Summer Beetle", stage: 2, health: 20, hits: 2, hit: 0, width: 1, height: 0.8f,
+                speed: 3, warning: 0, rest: 0, restAfterWall: 0, sight: 8, threadSight: 0, coins: 0,
+                material: ItemKind.SummerGem, second: ItemKind.None, special: ItemKind.None, moves: MobMoves.Climbs,
+                holdsThread: false, leftAlone: true),
+            // It has always eaten a sandcastle, so GulpInside has nothing for it. Hit, it runs apart: SandGulp.
+            new Mob(MobKind.SandGulp, "Sand Gulp", stage: 2, health: 40, hits: 4, hit: 26, width: 1.2f, height: 1, speed: 2.5f,
+                warning: 0.6f, rest: 1.2f, restAfterWall: 1.2f, attack: new LeapShape(far: 5, high: 3, takes: 0.7f),
+                sight: 10, threadSight: 0, coins: 6, material: ItemKind.Jelly, second: ItemKind.Sand, secondCount: 3,
+                special: ItemKind.BucketAndSpade, moves: MobMoves.Hops,
+                hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f)),
+            LooseEndLine()
         };
+
+        private static Mob LooseEndLine()
+        {
+            var arm = new ArmShape(far: 4, high: 1, lasts: 0.2f);
+            Mob WithArms(float rest, params (int From, Mob Line)[] later) => new Mob(MobKind.LooseEnd, "Loose End",
+                stage: 2, health: 40, hits: 4, hit: 26, width: 1, height: 1.9f, speed: 4, warning: 0.6f, rest: rest,
+                restAfterWall: rest, attack: arm, sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage,
+                second: ItemKind.None, special: ItemKind.ShoppingList, later: later);
+            return WithArms(1.4f, (20, WithArms(2)));
+        }
 
         // Lower after four of its coats, and under the last one the general on foot.
         private static Mob SevenCoatsLine()
@@ -331,6 +392,13 @@ namespace Lantern.Rules
         }
 
         private static readonly Dictionary<MobKind, Mob> ByKind = All.ToDictionary(mob => mob.Kind);
+
+        // Its health alone cannot tell this body from the last ten health of the mummy.
+        public static readonly Mob WoundPot = new Mob(MobKind.LooseEnd, "Loose End", stage: 2, health: 10, hits: 1,
+            hit: 0, width: 1, height: 1.5f, speed: 2.5f, warning: 0, rest: 0, restAfterWall: 0,
+            sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage, second: ItemKind.None,
+            special: ItemKind.ShoppingList, moves: MobMoves.Hops,
+            hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f, step: 1));
 
         public static Mob Of(MobKind kind) => ByKind.TryGetValue(kind, out Mob mob)
             ? mob

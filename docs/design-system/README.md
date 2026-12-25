@@ -14,9 +14,11 @@ Lantern Spirits are small people in dark metal masks with a living flame burning
 
 ## Our own, not a copy
 
-From *Hollow Knight: Silksong* we take only the quality: quick, exact, drawn by hand, every movement finished. The moods are our own and differ from land to land. **What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
+**The user's order of 2026-12-25 ([decision 74](../decisions.md)): everything we draw has the visual style of *Hollow Knight: Silksong*.** Follow [the style sheet](style.md) for line, shapes, shading, colour, depth, light, movement and screens. The subjects are our own. Each land keeps its mood. Only the Meadow trial goes to the user before any other repaint.
 
-If a drawing would make someone name another game or a cartoon before ours, change it. So the blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points.
+**What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
+
+If the subject itself would make someone name another game or a cartoon before ours, change it. The blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points. Follow [what stays our own](style.md#what-stays-our-own) when writing an image request.
 
 ## The players: mask, flame and hands
 
@@ -85,7 +87,7 @@ Approved by the user on 2026-12-24 ([the drawings](../concepts/heads/README.md))
 | Metal | `bronze`, `steel`, `verdigris` and their shades | Bosses, weapons and fittings |
 | Words | `paper`, `mist` on `abyss` or `deep` | Never set words straight on the haze |
 
-- Give every coloured shape an `ink` outline. The haze can come close to a colour's brightness; the outline keeps them apart.
+- Keep the `ink` silhouette around players and readable game objects. Inside a form and in distant scenery follow [the line rules](style.md#drawing-at-game-size).
 - Every danger also has a dark edge and a pale line. The room can be as bright as a danger's own colour, so the colour alone is not enough.
 - A danger changes shape as well as colour. The colours are checked for the three kinds of colour blindness, but no player should need them.
 - Ink, players, dangers and cold light stay the same in every land. In the city a new place changes only the haze: its hue and how light it is.
@@ -146,6 +148,8 @@ What can hurt is drawn as big as its hit box. The game may hurt a little less th
 Anything you can stand on has a lit top edge in `edge`. If it has none, you cannot stand on it.
 
 ## The display and menus
+
+[Wick's workshop, all 64 pictures](audition-verdict.md) lists the 14 icons the Artist can use now, how to keep them clear of danger colours and what to paint next for the Long Meadow.
 
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.

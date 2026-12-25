@@ -389,8 +389,8 @@ new = 'false'
 [[break]]
 name = 'it hurts from where it was'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'clock), leap.FromX);'
-new = 'clock), leap.X);'
+old = 'clock), leap.FromX).NewBody'
+new = 'clock), leap.X).NewBody'
 
 [[break]]
 name = 'its opening counts'

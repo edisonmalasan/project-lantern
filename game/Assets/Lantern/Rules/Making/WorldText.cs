@@ -51,6 +51,15 @@ namespace Lantern.Rules
             FindKind.StreetLamp => 'W',
             FindKind.PipeMouth => 'P',
             FindKind.Crumb => 'C',
+            FindKind.EmptyPlot => '_',
+            FindKind.UnlitLamp => 'l',
+            FindKind.Signpost => 'Y',
+            FindKind.Peg => 'Q',
+            FindKind.Fir => 'X',
+            FindKind.Palm => 'V',
+            FindKind.Cactus => 'K',
+            FindKind.FrostMint => 'e',
+            FindKind.Saltwort => 'y',
             _ => '?'
         };
     }

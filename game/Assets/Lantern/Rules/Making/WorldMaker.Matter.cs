@@ -9,7 +9,7 @@ namespace Lantern.Rules
         private IEnumerable<Chamber> OpenChambers(bool? isUpper = null)
         {
             foreach (Chamber chamber in plan.Chambers)
-                if (!chamber.IsSmallRoom && (isUpper == null || chamber.IsUpper == isUpper))
+                if (!chamber.IsSmallRoom && !chamber.IsGreatPlace && (isUpper == null || chamber.IsUpper == isUpper))
                     yield return chamber;
         }
 
@@ -73,22 +73,58 @@ namespace Lantern.Rules
         {
             var lower = new List<Chamber>(OpenChambers(isUpper: false));
             Shuffle(chance, lower);
+            // What the kinds of chambers put on their floors leaves less room. The flat stones need all their beds, and a bed of
+            // silt less will do.
+            bool isLarger = recipe.Areas.Length > 0;
+            if (isLarger)
+                LayStreamBeds(chance, lower);
             int beds = Pick(chance, recipe.SiltBeds);
-            for (int i = 0; i < beds; i++)
+            foreach (Chamber chamber in lower)
             {
-                Area floor = lower[i].Inside;
-                int width = Pick(chance, recipe.SiltWidth);
-                var bed = new Area(chance.Range(floor.X, floor.Right - width + 1), floor.Y - recipe.SiltDepth, width, recipe.SiltDepth);
-                foreach (Spot spot in SpotsOf(bed))
-                    Change(spot, BlockKind.Silt);
-                plan.SiltBeds.Add(bed);
+                if (plan.SiltBeds.Count == beds)
+                    break;
+                LaySiltBed(chance, chamber);
             }
+            // Too few chambers have room for one: some have room for two.
+            foreach (Chamber chamber in lower)
+                if (isLarger && plan.SiltBeds.Count < recipe.SiltBeds.Least)
+                    LaySiltBed(chance, chamber);
 
-            LayStreamBeds(chance, lower);
+            if (plan.SiltBeds.Count < (isLarger ? recipe.SiltBeds.Least : beds))
+                throw new NoRoom("a silt bed");
+            if (!isLarger)
+                LayStreamBeds(chance, lower);
 
+            foreach (Way way in plan.Ways)
+                if (recipe.Areas.Length > 0)
+                    waysides.UnionWith(SpotsOf(way.Space.Around(1)));
             for (int i = Pick(chance, recipe.RubblePatches); i > 0; i--)
                 foreach (Spot spot in Patch(chance, "a patch of rubble", Pick(chance, recipe.RubbleSize), () => NextToAir(chance), CanBeRubble))
                     Change(spot, BlockKind.Rubble);
+        }
+
+        // In the floor, if there is room.
+        private void LaySiltBed(Chance chance, Chamber chamber)
+        {
+            Area floor = chamber.Inside;
+            int width = Pick(chance, recipe.SiltWidth);
+            // Not in a way that comes up through the floor or runs close below it.
+            Area BedAt(int from) => new Area(from, floor.Y - recipe.SiltDepth, width, recipe.SiltDepth);
+            int? PickPlace() => PickColumn(chance, floor.X, floor.Right - width + 1, from => IsWhole(BedAt(from))
+                && !plan.StreamBeds.Exists(stream => stream.Y == floor.Y && stream.ColumnsFrom(BedAt(from)) < 0)
+                && !plan.SiltBeds.Exists(other => other.Y == floor.Y - recipe.SiltDepth && other.ColumnsFrom(BedAt(from)) < 0));
+            int? x = PickPlace();
+            while (recipe.Areas.Length > 0 && x == null && width > recipe.SiltWidth.Least)
+            {
+                width--;
+                x = PickPlace();
+            }
+            if (x == null)
+                return;
+            Area bed = BedAt(x.Value);
+            foreach (Spot spot in SpotsOf(bed))
+                Change(spot, BlockKind.Silt);
+            plan.SiltBeds.Add(bed);
         }
 
         // Dry beds on the floor. They change no Block, and hold the flat stones, one in a Spot.
@@ -111,10 +147,10 @@ namespace Lantern.Rules
             widths.Sort((a, b) => b - a);
             Shuffle(chance, lower);
             foreach (int width in widths)
-                plan.StreamBeds.Add(PickStreamBed(chance, lower, width));
+                plan.StreamBeds.Add(PickStreamBed(chance, lower, width) ?? throw new NoRoom("a stream bed"));
         }
 
-        private Area PickStreamBed(Chance chance, List<Chamber> lower, int width)
+        private Area? PickStreamBed(Chance chance, List<Chamber> lower, int width)
         {
             foreach (Chamber chamber in lower)
             {
@@ -122,11 +158,29 @@ namespace Lantern.Rules
                 if (plan.StreamBeds.Exists(bed => bed.Y == floor.Y && floor.HasColumn(bed.X)))
                     continue;
                 int? x = PickColumn(chance, floor.X, floor.Right - width + 1,
-                    from => !plan.SiltBeds.Exists(silt => silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0));
+                    from => IsWhole(new Area(from, floor.Y - 1, width, 1)) && IsOpen(new Area(from, floor.Y, width, 1))
+                        && !plan.SiltBeds.Exists(silt => silt.Top == floor.Y - 1 && silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0));
                 if (x != null)
                     return new Area(x.Value, floor.Y, width, 1);
             }
-            throw new NoRoom("a stream bed");
+            return null;
+        }
+
+        private bool IsWhole(Area area)
+        {
+            foreach (Spot spot in SpotsOf(area))
+                if (!world[spot].IsSolid)
+                    return false;
+            return true;
+        }
+
+        // What a kind of chamber has on its floor holds no flat stones.
+        private bool IsOpen(Area area)
+        {
+            foreach (Spot spot in SpotsOf(area))
+                if (recipe.Areas.Length > 0 && world[spot].Kind != BlockKind.None)
+                    return false;
+            return true;
         }
 
         private static int Sum(List<int> numbers)
@@ -140,12 +194,14 @@ namespace Lantern.Rules
         /// <summary>Somewhere in the wall or the floor of a chamber, or just under the grass.</summary>
         private Spot NextToAir(Chance chance)
         {
-            if (chance.Range(0, 2) == 0)
+            // Under the grass of the larger World is no stone of this kind.
+            if (recipe.Areas.Length == 0 && chance.Range(0, 2) == 0)
             {
                 int x = chance.Range(recipe.Edge, recipe.Width - 1 - recipe.Edge);
                 return new Spot(x, plan.Surface[x] - chance.Range(1, 3));
             }
             var chambers = new List<Chamber>(OpenChambers());
+            chambers.RemoveAll(IsInASideLand);
             Area inside = chambers[chance.Range(0, chambers.Count - 1)].Inside;
             return chance.Range(0, 2) switch
             {
@@ -155,11 +211,23 @@ namespace Lantern.Rules
             };
         }
 
-        private bool CanBeRubble(Spot spot) => IsFreeStone(spot) && world[new Spot(spot.X, spot.Y - 1)].IsSolid;
+        private bool CanBeRubble(Spot spot) => IsFreeStone(spot) && world[new Spot(spot.X, spot.Y - 1)].IsSolid && !waysides.Contains(spot) && !IsInALand(spot);
+
+        // Beside the ways of the larger World nothing may fall, so that no fall ever shuts one.
+        private readonly HashSet<Spot> waysides = new HashSet<Spot>();
+
+        // The upper rows at the sides are not the City's.
+        private bool IsInASideLand(Chamber chamber) => recipe.Areas.Length > 0 && chamber.IsUpper && !recipe.CitySlots.Contains(chamber.Slot);
+
+        // Above the City and the Caverns. A patch grows no further than their border.
+        private bool IsInALand(Spot spot) => Array.Exists(recipe.Areas, land => land.Columns.Contains(spot.X) && spot.Y >= land.Down);
+
+        // It keeps its own soil and stone.
+        private bool IsInTheMeadow(Spot spot) => recipe.Areas.Length > 0 && Meadow.Columns.Contains(spot.X) && spot.Y >= Meadow.Down;
 
         /// <summary>Natural stone that a step may turn into something else.</summary>
         private bool IsFreeStone(Spot spot) =>
-            world[spot].Kind == BlockKind.Stone && !IsReserved(spot) && !IsAboveAChamber(spot);
+            world[spot].Kind == BlockKind.Stone && !IsReserved(spot) && !IsAboveAChamber(spot) && !IsInTheMeadow(spot) && !IsDrawn(spot) && !IsInAGreatPlace(spot);
 
         // Two rows of whole stone, to swing from.
         private bool IsAboveAChamber(Spot spot) =>
@@ -179,7 +247,7 @@ namespace Lantern.Rules
             for (int i = 0; i < recipe.ColdIronVeins; i++)
                 LayVein(chance, BlockKind.ColdIronOre, Pick(chance, recipe.ColdIronVeinSize),
                     () => new Spot(chance.Range(recipe.Edge, recipe.Width - 1 - recipe.Edge), chance.Range(recipe.Edge, recipe.HardBandRows.Most)),
-                    spot => world[spot].Kind == BlockKind.HardStone);
+                    spot => world[spot].Kind == BlockKind.HardStone && !IsInAGreatPlace(spot));
         }
 
         private void LayVein(Chance chance, BlockKind ore, int size, Func<Spot> next, Predicate<Spot> fits)

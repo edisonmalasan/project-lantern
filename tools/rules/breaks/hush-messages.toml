@@ -233,11 +233,13 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
 new = '''
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
@@ -248,11 +250,13 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''
 new = '''
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''

@@ -201,6 +201,8 @@ namespace Lantern.Rules
             // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
             // first save.
             GroundGoesBackNow();
+            if (plan != null)
+                HushLeavesHisLamp(new HushHall(plan.Belfry));
         }
 
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
@@ -271,6 +273,7 @@ namespace Lantern.Rules
             TellAllThreads(guest);
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
@@ -382,11 +385,14 @@ namespace Lantern.Rules
             FollowTargets();
             TendWhatStands();
             TendJelly();
+            TendSand();
+            TendSpins();
             StepHelpers(passed);
             StepUncles();
             StepBells(passed);
             StepMoths();
             StepLeaps();
+            StepBalls();
             StepFires();
             TellWhatStands();
             PlayBoxes();
@@ -509,6 +515,7 @@ namespace Lantern.Rules
             TellAllThreads(guest);
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }
@@ -768,7 +775,7 @@ namespace Lantern.Rules
                     return LetGo;
                 case MessageKind.Pull:
                 {
-                    ThreadEnd end = Messages.ReadPulled(r);
+                    ThreadEnd end = Messages.ReadPulled(r, tap: true);
                     return asked => Pull(asked, end);
                 }
                 case MessageKind.ShakeOff:

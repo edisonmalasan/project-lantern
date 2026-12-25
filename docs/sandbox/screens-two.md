@@ -1610,7 +1610,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Paper step; go on holding: wings, glider; with Fly on: rise | air Space | air A | W T B | 6 |
 | Drop through a platform | platform down+Space | platform down+A | W T B V | 1 |
 | Turn round while *Upside* works | ground down+Space | ground down+A | W T B | 8b |
-| *Held Breath*: hang still | air down+Space | air down+A | W T B | 7b |
+| *Midair Pause*: hang still | air down+Space | air down+A | W T B | 7b |
 | Slip through Blocks, 1 second | undo water hold down | undo water hold down | W T | 8a |
 | Dash | Left Shift, K | RB, B | W T B V C N | 1 |
 | *Lead Soles*: drop like a stone | air down+Left Shift, air down+K | air down+RB, air down+B | W T B | 3 |

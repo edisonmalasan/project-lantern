@@ -15,7 +15,7 @@ new = ""
 [[break]]
 name = "a Helper's hit counts"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true);"
+old = "Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);"
 new = ";"
 
 [[break]]
@@ -39,8 +39,8 @@ new = ";"
 [[break]]
 name = "a kill of the Kettle is a Helper's"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = ".Damage, fromX, byHelper: true);"
-new = ".Damage, fromX);"
+old = "fromX, byHelper: true, fromAbove"
+new = "fromX, byHelper: false, fromAbove"
 
 [[break]]
 name = "a fist of the box is a Helper's"
@@ -63,8 +63,8 @@ new = "luck(player));"
 [[break]]
 name = "coins only leaves out what was swallowed"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = "kind != MobKind.Gulp || coinsOnly)"
-new = "kind != MobKind.Gulp)"
+old = "if (coinsOnly)"
+new = "if (false)"
 
 [[break]]
 name = "coins only is coins"

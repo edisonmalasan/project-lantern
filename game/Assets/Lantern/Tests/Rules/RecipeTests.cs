@@ -18,7 +18,7 @@ namespace Lantern.Tests.Rules
         private const string SnipperLine = "Snipper axe and hammer";
 
         // What the game has already of step 2.
-        private static readonly string[] StepTwo = { "Lamplighter lamp cage", "Lamplighter coat", "Lamplighter boots" };
+        private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots" };
 
         [Test]
         public void TheRecipesOfTheGameAndOfTheSheetAreTheSame()
@@ -120,10 +120,10 @@ namespace Lantern.Tests.Rules
         {
             CollectionAssert.AreEquivalent(
                 new[] { "Stray Hand", "Springbow", "Pocket Candle", "Walking Kettle", "Nine Skips", "Street Lamp", "Low Note", "Grumpy Box", "Porch Light", "Button Mice", "Doorknocker",
-                    "Pond on a Stick", "Stay There", "Ten Drops", "Little Uncle", "Sleepy Bells" },
+                    "Pond on a Stick", "Stay There", "Ten Drops", "Little Uncle", "Sleepy Bells", "Snow Roller" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
-                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter lamp cage", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing", "Round Eyes", "One More Coat" },
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing", "Round Eyes", "One More Coat", "Hold Your Breath", "Reel", "Bucket and Spade", "Shopping List" },
                 Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
             foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
                 foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))

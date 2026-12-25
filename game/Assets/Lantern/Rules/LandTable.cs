@@ -28,6 +28,8 @@ namespace Lantern.Rules
 
         /// <summary>The lands there are. Where two of one line are equal, the one that stands first wins.</summary>
         public static readonly LandTable Real = new LandTable(
+            new Land(LandKind.Whitewood, LandLine.Large, 300, new[] { BlockKind.Snow, BlockKind.Ice, BlockKind.FrozenSoil }),
+            new Land(LandKind.SingingDunes, LandLine.Large, 300, new[] { BlockKind.Sand, BlockKind.Sandstone, BlockKind.PackedSand }),
             new Land(LandKind.LongMeadow, LandLine.Meadow, 200, new[] { BlockKind.MeadowSoil }),
             new Land(LandKind.Caverns),
             new Land(LandKind.SunkCity),
@@ -68,6 +70,26 @@ namespace Lantern.Rules
         /// <summary>What the land at this Spot is, with no memory. objects are those of this World.</summary>
         public LandHere At(World world, WorldObjects objects, Spot spot) =>
             WithoutCounting(world, spot) ?? Decide(Count(world, objects, spot), IsSurface(world, spot), null);
+
+        /// <summary>Whether such Blocks make a land.</summary>
+        public bool CountsForALand(BlockKind kind) => byBlock[(int)kind] >= 0;
+
+        /// <summary>
+        /// Whether this Spot is of that land and stays so when somebody digs a little: a tenth more than it needs, as much as one
+        /// land must be over another before the picture changes. At the ends of the World, where the window reaches out of it,
+        /// just enough will do. On the surface the Meadow needs nothing.
+        /// </summary>
+        public bool Holds(World world, WorldObjects objects, Spot spot, LandKind kind, out int count)
+        {
+            int land = Array.FindIndex(lands, one => one.Kind == kind);
+            (int[] Lands, int[] Evils) counts = Count(world, objects, spot);
+            count = counts.Lands[land];
+            LandKind here = (WithoutCounting(world, spot) ?? Decide(counts, IsSurface(world, spot), null)).Land;
+            bool isAsked = lands[land].Line != LandLine.Meadow || !IsSurface(world, spot);
+            Area window = Window(world, spot);
+            int tenths = window.X < 0 || window.Right >= world.Width ? 10 : 11;
+            return here == kind && (!isAsked || count * 10 >= lands[land].Needed * tenths);
+        }
 
         /// <summary>At or above the lowest dry ground.</summary>
         public static bool IsSurface(World world, Spot spot) => spot.Y >= world.LowestGround;

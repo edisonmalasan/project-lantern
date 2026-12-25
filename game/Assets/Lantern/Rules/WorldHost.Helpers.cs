@@ -16,7 +16,7 @@ namespace Lantern.Rules
 
         // What a Helper can go for and hit. None of them waits for a boss that sleeps.
         private List<(HitTarget Target, int Enemy, Body Body)> WhatHelpersSee() =>
-            MobsThere.Ids.Select(mob => (Target: HitTarget.Mob(mob), Body: BodyOf(MobsThere[mob])))
+            MobsThere.Ids.Where(mob => !MobsThere[mob].Line.IsLeftAlone).Select(mob => (Target: HitTarget.Mob(mob), Body: BodyOf(MobsThere[mob])))
                 .Where(one => one.Body.HasValue).Select(one => (one.Target, one.Body.Value))
                 .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
                     .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value)))
@@ -45,9 +45,9 @@ namespace Lantern.Rules
             }
         }
 
-        // from: where it is now, for a gate. fromX: the column it came from, for a weak back. bites: it is a mouse's.
+        // from: where it is now, for a gate. fromX: the column it came from, for a weak back. bites: it is a mouse's. fromAbove: it fell on it.
         private void HelperHits(List<(HitTarget Target, int Enemy, Body Body)> near, int enemy, int owner, int damage, Body from, float? fromX,
-            bool bites = false)
+            bool bites = false, bool fromAbove = false)
         {
             HitTarget target = near.Find(one => one.Enemy == enemy).Target;
             // An earlier hit may have beaten it.
@@ -60,7 +60,7 @@ namespace Lantern.Rules
                 unscrewed = UnscrewedBy(guests[owner], target.Number);
                 under = FeetOf(MobsThere[target.Number]);
             }
-            Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true);
+            Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);
             if (!unscrewed.IsNothing)
                 loose.AddFor(owner, unscrewed, under);
         }

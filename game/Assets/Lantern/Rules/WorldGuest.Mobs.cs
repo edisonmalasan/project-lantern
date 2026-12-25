@@ -21,6 +21,9 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, int, IReadOnlyList<Stack>> Got;
 
+        /// <summary>The wound pot finished a hop. A player who stands takes WoundPot.Push once.</summary>
+        public event Action<int, MobState> PotLanded;
+
         // Whether it was about Mobs.
         private bool HearOfMobs(MessageKind kind, BinaryReader reader)
         {
@@ -29,7 +32,10 @@ namespace Lantern.Rules
                 case MessageKind.Mob:
                 {
                     (int id, MobState mob) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadMob(r)));
+                    bool landed = mobs.TryGetValue(id, out MobState lastPot) && WoundPot.Landed(lastPot, mob);
                     mobs[id] = mob;
+                    if (landed)
+                        PotLanded?.Invoke(id, mob);
                     return true;
                 }
                 case MessageKind.MobsMoved:
@@ -43,6 +49,7 @@ namespace Lantern.Rules
                     (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.OutOfReach)));
                     if (how == 0)
                         throw new InvalidDataException("It is gone, and not why.");
+                    rolled.Remove(id);
                     if (mobs.Remove(id, out MobState last))
                         MobGone?.Invoke(id, last, how);
                     return true;

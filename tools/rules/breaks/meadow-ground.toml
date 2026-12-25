@@ -109,10 +109,10 @@ old = '>= recipe.MobStretchFromStart'
 new = '>= 0'
 
 [[break]]
-name = "room for Mobs is in no reserved place"
+name = "room for Mobs is where nothing is built"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
-old = '&& !plan.Reserved.Exists(area => area.HasColumn(x));'
-new = ';'
+old = '&& !built.Exists(area => area.HasColumn(x)));'
+new = ');'
 
 [[break]]
 name = "room for Mobs is 12 wide"

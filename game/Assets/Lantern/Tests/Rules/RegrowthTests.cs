@@ -62,6 +62,84 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheHerbsOfTheSideLandsGrowTooEachInItsTurn()
+        {
+            var world = new Hall(Lampcap(3), new Find(FindKind.FrostMint, new Spot(5, 1)), new Find(FindKind.FrostMint, new Spot(6, 1)),
+                new Find(FindKind.Saltwort, new Spot(8, 1)));
+            foreach (int x in new[] { 5, 6, 8 })
+                Assert.IsTrue(world.Objects.UseUp(new Spot(x, 1), x == 8 ? ObjectKind.Saltwort : ObjectKind.FrostMint));
+
+            CollectionAssert.AreEquivalent(new[] { "Lampcap at (3, 1)", "FrostMint at (5, 1)", "Saltwort at (8, 1)" },
+                world.Regrowth().Continue(60, Nobody, First).Select(it => it.ToString()));
+        }
+
+        // A hall with one cactus that was made 3 high and is so high now.
+        private static Hall WithCactus(int high, int made = 3)
+        {
+            var world = new Hall(new Find(FindKind.Cactus, new Spot(3, 1), made));
+            Assert.AreEqual(made, world.Objects[new Spot(3, 1)].Height);
+            Assert.IsTrue(world.Objects.UseUp(new Spot(3, 1), ObjectKind.Cactus));
+            if (high > 0)
+                world.Objects.Put(new WorldObject(ObjectKind.Cactus, new Spot(3, 1), high));
+            return world;
+        }
+
+        private static int High(Hall world) => world.Objects[new Spot(3, 1)]?.Height ?? 0;
+
+        [Test]
+        public void ACactusGrowsSpotBySpotUpToTheHeightItWasMadeWith()
+        {
+            var world = WithCactus(0);
+            var regrowth = world.Regrowth();
+            for (int high = 1; high <= 3; high++)
+            {
+                WorldObject grown = regrowth.Continue(60, Nobody, First).Single();
+                Assert.AreEqual((ObjectKind.Cactus, new Spot(3, 1), high), (grown.Kind, grown.Spot, grown.Height));
+                Assert.AreSame(grown, world.Objects[new Spot(3, high)]);
+                Assert.IsNull(world.Objects[new Spot(3, high + 1)]);
+            }
+            Assert.IsEmpty(regrowth.Continue(600, Nobody, First));
+            Assert.AreEqual(1, world.Objects.All.Count());
+
+            Assert.AreEqual(2, WithCactus(1).Regrowth().Continue(180, Nobody, First).Count, "one that was cut in the middle");
+        }
+
+        [Test]
+        public void OneCactusAMinuteIsASpotHigherByLot()
+        {
+            var world = new Hall(new Find(FindKind.Cactus, new Spot(3, 1), 3), new Find(FindKind.Cactus, new Spot(9, 1), 3), new Find(FindKind.Cactus, new Spot(15, 1), 3));
+            world.Objects.UseUp(new Spot(3, 1), ObjectKind.Cactus);
+            world.Objects.UseUp(new Spot(15, 1), ObjectKind.Cactus);
+            var asked = new List<int>();
+            var last = new Rolls(below => { asked.Add(below); return below - 1; });
+
+            Assert.AreEqual(new Spot(15, 1), world.Regrowth().Continue(60, Nobody, last).Single().Spot);
+
+            Assert.AreEqual(new[] { 2 }, asked, "The one that is whole takes no part.");
+        }
+
+        [Test]
+        public void ACactusWaitsForRoomAboveIt()
+        {
+            var top = new Spot(3, 2);
+            void Grows(int to, string what, Action<Hall> change, params Body[] standing)
+            {
+                var world = WithCactus(1);
+                change(world);
+                world.Regrowth().Continue(60, standing, First);
+                Assert.AreEqual(to, High(world), what);
+            }
+            Grows(2, "nothing in the way", world => { });
+            Grows(1, "a Block", world => world.World[top] = new Block(BlockKind.Stone));
+            Grows(1, "a hook", world => world.Objects.Put(new WorldObject(ObjectKind.Hook, top)));
+            Grows(1, "somebody on it", world => { }, Places.Standing(3, 2));
+            Grows(2, "somebody beside it", world => { }, Places.Standing(4, 1));
+            Hall taken = WithCactus(0);
+            taken.Objects.Put(new WorldObject((Thing)ItemKind.Chair, new Spot(3, 1)));
+            Assert.IsEmpty(taken.Regrowth().Continue(60, Nobody, First), "a chair where it stood");
+        }
+
+        [Test]
         public void SeveralMinutesAtOnceCountEach()
         {
             var world = new Hall(Enumerable.Range(1, 10).Select(x => Lampcap(x)).ToArray());
@@ -185,7 +263,7 @@ namespace Lantern.Tests.Rules
             foreach (ObjectKind kind in Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Skip(1))
             {
                 var spot = new Spot((int)kind, 1);
-                if (world.Objects[spot] != null || kind == ObjectKind.Tree)
+                if (world.Objects[spot] != null || ObjectType.Of(kind).IsAsHighAsMade)
                     continue;
                 bool isForEach = kind == ObjectKind.ScrapHeap || kind == ObjectKind.OldBed || kind == ObjectKind.FlatStone || kind == ObjectKind.StreetLamp
                     || kind == ObjectKind.SpareFlame;

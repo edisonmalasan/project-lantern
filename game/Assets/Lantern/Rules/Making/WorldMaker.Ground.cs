@@ -7,7 +7,12 @@ namespace Lantern.Rules
     public sealed partial class WorldMaker
     {
         private bool belfryIsLeft;
-        private int lampColumn, cellarSlot, roomSlot;
+        private int lampColumn;
+        // The slots of the small rooms, as column and row.
+        private readonly List<(int Slot, int Row)> cellars = new List<(int Slot, int Row)>();
+        private (int Slot, int Row) room;
+        // Of the larger World only.
+        private int pegSlot = -1;
 
         private int StandingRow => recipe.FlatRow + 1;
 
@@ -46,8 +51,8 @@ namespace Lantern.Rules
                 if (!plan.Entrances.Exists(entrance => SlotOf(entrance.X) == slot))
                     slots.Add(slot);
             Shuffle(chance, slots);
-            cellarSlot = slots[0];
-            roomSlot = slots[1];
+            cellars.Add((slots[0], 1));
+            room = (slots[1], 0);
         }
 
         private void ChooseEntrances(Chance chance, int away)

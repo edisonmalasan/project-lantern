@@ -5,7 +5,7 @@ namespace Lantern.Rules
     /// <summary>Old Hush's place in a World, the Belfry: a frame two thick with a doorway in both sides.</summary>
     public sealed class HushHall
     {
-        private const int Frame = 2, DoorHeight = 3;
+        private const int Frame = 2, DoorHeight = 3, MemoryColumn = 13;
 
         private readonly Area belfry;
 
@@ -21,6 +21,9 @@ namespace Lantern.Rules
         /// <summary>The height one stands at, and the middle, where he hangs.</summary>
         public float Floor => Inside.Y;
         public float Middle => Inside.X + Inside.Width / 2f;
+
+        /// <summary>Where his memory lamp stands, on the floor.</summary>
+        public Spot Memory => new Spot(Inside.X + MemoryColumn, Inside.Y);
 
         internal float LeftWall => Inside.X;
         internal float RightWall => Inside.Right + 1;

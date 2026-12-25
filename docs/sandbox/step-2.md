@@ -83,7 +83,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2g** | Six of the Whitewood | Put a lamp down in the snow and step aside | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-whitewood); **climbing** (Summer Beetle) | After 2c for the Gulp |
 | **2h** | Six of the Dunes | Run after a flag, stand on three planks, lead a caravan to its water | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-singing-dunes) | The two walkers after #68 |
 | **2i** | Six of the Caverns | Nobody is safe under a round polished ring | 2c, 2f, 2g | [Their numbers](first-lands-mobs.md#the-caverns) | Stone Beard after #68 |
-| **2j** | What the lands give | Icicle, Snow Roller, Cold Nose, Thigh Bone, Camel Spit, Long Sting and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | [Seven weapons](weapons-by-step.md#step-2), their materials and recipes | After 2g, 2h |
+| **2j** | What the lands give | Icicle, Snow Roller, Cold Nose, Thigh Bone, Camel Spit, Long Sting and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | [Seven weapons and their thread moves](ticket-land-weapons.md), materials and recipes | After 2g, 2h |
 | **2k** | Great-Uncle Gulp | Dig the shape you want to fight | 2c, #41 | [His fight](boss-fights.md): which shape a hole gives, his attacks, what is pulled out of him, inside him | **Yes** |
 
 **Sky, music, the view behind and the weather of each land** hang on `LandShown` (#66) and need Unity; they come with 2b.
@@ -96,11 +96,11 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2B** | Coins | Mobs, pots and chests give coins. You see how many you have, and never lose them by falling. The Button Thief takes some | #51, #52 | Step 2 switched on in `Finds`; who gets how much; what a Thief holds | After `feat/saved-finds` |
 | **2C** | Back walls and the hammer | Take a wall down and see far away. Put one up again, with X for the other side | #41, #59 | A request for the wall in `BlockRequest` and `BlockHost`, four kinds of wall and their Items, what they cost and give, no Mob in front of a built one (`MobSpawning`), daylight through glass (`Light`), the hammer for characters made before | After #61, which changes `BlockGuess`, `WorldHost` and `WorldGuest` |
 | **2D** | Slopes and half-Blocks | Strike a Block round through its shapes | 2C, #26 | The order of shapes and the two short cuts. `Block` and `Placing` know the shapes already | Yes, but [last](#5-what-could-be-wasted-work) |
-| **2E** | The first Armour | Wear cage, coat and boots of the Lamplighter. Hits hurt less, and near a lamp you placed a heal costs 2 Light | #45, #47 | The sum for Armour and its floor, three places to wear it, the set, the three recipes | **Part:** the sum, the set and the recipes. The places to wear it after `feat/saved-finds` |
+| **2E** | The first Armour | Wear brow plate, coat and boots of the Lamplighter. Hits hurt less, and near a lamp you placed a heal costs 2 Light | #45, #47 | The sum for Armour and its floor, three places to wear it, the set, the three recipes | **Part:** the sum, the set and the recipes. The places to wear it after `feat/saved-finds` |
 | **2F** | A room that counts | Press E on a door: small pictures show what is there and what is missing. A draught moves your flame towards a gap | #59, 2C | Finding the room from its door, 400 cells at most; what it has; where the gap is; which rooms look again when a Block changes | **Yes** |
 | **2G** | Somebody is knocking | Hear Crumb under the start, dig them out, give 1 Light, walk home together. They take a free room, or wait at the first lamp | 2A, 2F, #40, #48 | Who knocks and how loud, waking, the way home, who has which room, back at the next Bright. The place is given from outside until 2b | **Yes** for knocking and waking; rooms after 2F |
-| **2H** | Crumb's shop | Sell, swap 3 for 1, buy, and buy back until you leave. Two players may shop at once | 2B, 2G | Every price from one table; what cannot be sold; one shop window for each player | After 2B |
-| **2I** | "What is this for?" and "What now?" | Ask Crumb about any thing you hold, and what to do next | 2G, #45 | Both read what is there: `Recipe`, `MobDrops`, `Finds`, prices. What you have not met is only counted | **Yes** |
+| **2H** | [Crumb's shop](ticket-shop.md) | Sell, swap 3 for 1, buy, and take back what you sold. Two players may shop at once | 2B, 2G | Every price from one table; what cannot be sold; one shop window for each player | After 2B |
+| **2I** | ["What is this for?" and "What now?"](ticket-ask-crumb.md) | Ask Crumb about any thing you hold, and what to do next | 2G, #45 | Both read what is there: `Recipe`, `MobDrops`, `Finds`, prices. What you have not met is only counted | **Part:** slices 1 and 2. The card after 2H, "What now?" after 2F |
 | **2J** | Peg moves in | Free Peg from behind the fallen door. Buy doors and Timber furniture, carry the bun, hang the door | 2G, 2H | Peg's prices, the two first Quests with the bun that goes cold after 5 minutes | After 2H |
 | **2K** | Paint | Brush, roller and scraper, on Blocks and walls. Cards for the colours | 2C, 2J | Two bytes more for each Spot, old Chunks still read; what each tool touches; a pot is 30 Blocks | After 2C |
 | **2L** | Nobody Home | Be in the lit house when the Dim falls. Hit the stove, or furnish it. It sits down and is yours, and House furniture can be made | 2A, 2F, #47 | Its attacks and times, what counts as furnished, health for more players, the house as Blocks of yours and as a room | **Yes,** as Old Hush was written |
@@ -115,24 +115,24 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 **That is 29 pieces of work and one of play** (2X). The largest are 2b, 2G, 2L and 2R. If one takes too long, split it.
 
+**Four mini bosses (sound S5).** Step 2 reserves the places the World maker needs. The Hedgehog, the Ringing Wood, Old Sandglass and the Mother Lode get their fights from step 3. Before a fight is built, no wake prompt, attack sound, fight reward or progress check for it. Crumb can still point out a landmark after Old Hush.
+
 **If step 2 takes too long, cut in this order:** Under Glass, 2P, 2T, 2k, then two Mobs of the Caverns (Scatter Stone and Geode Crab). **What is cut moves to step 3 and is never dropped. Never cut** 2a, 2b, 2c, 2g or 2h: the lands are what the user asked for. Nor 2A, 2C, 2F or 2G: without them nobody lives in a room you built. Nor 2N: the Reel is our grappling hook.
 
 **Play 2B and 2H together:** coins are worth little before there is a shop. What a chest may hold as "something special" grows with 2O and 2P: [that list](finds.md#something-special).
 
 ### How far it is
 
-2026-12-25, 16:00. "Merged" means the rules without Unity; nothing has run in the game.
+2026-12-25, 20:00. "Merged" means the rules without Unity; nothing has run in the game.
 
 | State | Tickets |
 |---|---|
-| **Merged** | 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2E (#76), 2O (#78); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
-| **Merged in part** | 2k (#74: the fight and the first gifts are in, four branches with the last weapons wait) · 2d (#75: all but the message for the picture) · **2M (#80): only the *Sleepy Bells*.** *Bell Pull*, *Under Glass* and the new cards are not written · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
-| **Written, waiting for counts and the merge** | 2a (#81) and 2b (#73, with the Meadow of #72), as one stack; 2P (#84) |
-| **In work** | 2g (#85) |
-| **Ticket open, not begun** | 2N (#86) |
-| **No ticket yet** | 2C, 2D, 2F, 2G, 2H, 2I, 2J, 2K, 2L, 2R, 2S, 2T, 2h, 2i, 2j, 2X |
+| **Merged** | 2a (#81), 2b (#73 closed, #72), 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2k (#74: fight, gifts and all four weapons; 3 small pieces open), 2E (#76), 2N (#86 closed, `b8567501`), 2O (#78), 2P (#84); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
+| **Merged in part** | 2d (#75: all but the message for the picture) · 2g (#85: Seven Coats, Still Coming, Nine Breaths and Summer Beetle merged; clear-ice thawing counted 9 of 9; Frost Gulp counting, Umbrella Bat rules green) · **2M (#80): *Sleepy Bells* merged, *Bell Pull* in work (`feat/bell-pull`);** *Under Glass* and the new cards wait · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
+| **In work** | 2C ([#89](https://github.com/edisonmalasan/project-lantern/issues/89): `feat/back-walls` **29 of 29**, `check/walls-older` **7 of 7**, `feat/back-walls-2` counting) · 2F ([#90](https://github.com/edisonmalasan/project-lantern/issues/90): `feat/rooms-2` **QA PASS**, `feat/rooms-3` green) · 2h (#87, Singing Dunes: Loose End counting, `check/tracks-two` **2 of 2**, `feat/kind-shade` **QA PASS**, Pantomime Camel in work) · 2j ([#91](https://github.com/edisonmalasan/project-lantern/issues/91), [spec](ticket-land-weapons.md): `feat/thread-moves` fix running, `feat/icicle` in work) |
+| **No ticket yet** | 2D, 2G, 2J, 2K, 2L, 2R, 2S, 2T, 2i, 2X |
 
-**So row 0 and row 3 are far ahead, and row 1 has not begun.** 2C and 2F are blocked by nothing, and most of row 2 waits for them.
+**Row 1 is nearly ready for merge:** 2C (`#89`) has 29 of 29 + 7 of 7 noticed and 2F (`#90`) slice 2 passed QA with slice 3 green, which unblocks Crumb, the shop, Peg and paint.
 
 ## 4. The order, for two to four programmers
 

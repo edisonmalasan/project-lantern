@@ -20,26 +20,38 @@ namespace Lantern.Rules
 
         private void StrewFinds(Chance chance)
         {
-            foreach (Find hook in plan.Finds)
-                used.Add(hook.Spot);
-            Add(FindKind.Start, plan.Start);
-            Add(FindKind.Lamp, new Spot(lampColumn, StandingRow));
+            foreach (Find find in plan.Finds)
+                used.Add(find.Spot);
+            // The larger World has them already, and the beds and the trees of its Meadow.
+            bool isLarger = recipe.Areas.Length > 0;
+            if (!isLarger)
+            {
+                Add(FindKind.Start, plan.Start);
+                Add(FindKind.Lamp, new Spot(lampColumn, StandingRow));
+            }
 
-            Chamber room = ChamberAt(roomSlot, false), cellar = ChamberAt(cellarSlot, true);
-            Add(FindKind.Lamp, new Spot(room.Middle, room.Floor));
+            Chamber lamplighter = ChamberAt(room);
+            Add(FindKind.Lamp, new Spot(lamplighter.Middle, lamplighter.Floor));
 
-            Spread(chance, FindKind.FlatStone, CountOf(chance, FindKind.FlatStone), PlacesOn(plan.StreamBeds));
-            StrewChests(chance, room);
-            Spread(chance, FindKind.SpareFlame, CountOf(chance, FindKind.SpareFlame),
-                PlacesIn(OpenChambers(isUpper: false)).FindAll(spot => FromStart(spot.X) >= recipe.FlameFromStart));
+            // A lower chamber is fitted out after the beds are laid, and may put something on one. Check C03 says how many stones
+            // are enough.
+            List<Spot> inBeds = PlacesOn(plan.StreamBeds);
+            Spread(chance, FindKind.FlatStone, Math.Min(CountOf(chance, FindKind.FlatStone), inBeds.Count), inBeds);
+            StrewChests(chance, lamplighter);
+            for (int left = CountOf(chance, FindKind.SpareFlame); left > 0; left--)
+                Spread(chance, FindKind.SpareFlame, 1, PlacesIn(OpenChambers(isUpper: false))
+                    .FindAll(spot => FromStart(spot.X) >= recipe.FlameFromStart && IsFarFromFlames(spot)));
             StrewPipes(chance);
-            StrewBeds(chance);
-            Spread(chance, FindKind.Lampcap, CountOf(chance, FindKind.Lampcap), PlacesIn(new[] { cellar }));
+            if (!isLarger)
+                StrewBeds(chance);
+            foreach ((int Slot, int Row) cellar in cellars)
+                Spread(chance, FindKind.Lampcap, CountOf(chance, FindKind.Lampcap), PlacesIn(new[] { ChamberAt(cellar) }));
 
             // Before the trees, which could take both columns.
             Area near = plan.Entrances[0];
             Spread(chance, FindKind.Glowbud, 1, new List<Spot> { OnTheGround(near.X - 1), OnTheGround(near.Right + 1) });
-            PlantTrees(chance);
+            if (!isLarger)
+                PlantTrees(chance);
             StrewSurface(chance);
             StrewPots(chance);
             BuryStreetLamp(chance);
@@ -104,7 +116,8 @@ namespace Lantern.Rules
         /// <summary>First where a new player looks, then some in every chamber, then the rest.</summary>
         private void StrewPots(Chance chance)
         {
-            int before = plan.Finds.Count, wanted = CountOf(chance, FindKind.Pot);
+            // Some stand in the drawn places of the Meadow already.
+            int before = plan.Finds.Count, wanted = CountOf(chance, FindKind.Pot) - plan.Finds.FindAll(find => find.Kind == FindKind.Pot).Count;
             foreach (Area house in plan.Houses)
             {
                 List<Spot> free = PlacesOn(new[] { InsideOf(house) });
@@ -118,7 +131,10 @@ namespace Lantern.Rules
             Spread(chance, FindKind.Pot, 1, PlacesOn(new[] { row }));
 
             foreach (Chamber chamber in OpenChambers())
-                Spread(chance, FindKind.Pot, recipe.PotsInAChamber, PlacesIn(new[] { chamber }));
+                if (chamber.Kind == ChamberKind.JarCellar)
+                    FillJarCellar(chance, chamber);
+                else
+                    Spread(chance, FindKind.Pot, recipe.PotsInAChamber, PlacesIn(new[] { chamber }));
 
             List<Spot> places = PlacesIn(OpenChambers());
             foreach (Way way in plan.Ways)
@@ -127,15 +143,28 @@ namespace Lantern.Rules
             Spread(chance, FindKind.Pot, wanted - (plan.Finds.Count - before), places);
         }
 
+        // On its ledges first.
+        private void FillJarCellar(Chance chance, Chamber cellar)
+        {
+            int jars = cellar.Inside.Width < ChamberThings.Wide ? recipe.JarsInACellar.Least : recipe.JarsInACellar.Most;
+            List<Spot> onLedges = PlacesOn(cellar.Ledges.ConvertAll(ledge => new Area(ledge.X, ledge.Y + 1, ledge.Width, 1)));
+            int above = Math.Min(jars, onLedges.Count);
+            Spread(chance, FindKind.Pot, above, onLedges);
+            Spread(chance, FindKind.Pot, jars - above, PlacesOn(new[] { cellar.Inside }));
+        }
+
+        private bool IsFarFromFlames(Spot spot) =>
+            !plan.Finds.Exists(find => find.Kind == FindKind.SpareFlame && Math.Abs(find.Spot.X - spot.X) < recipe.FlamesApart);
+
         private static Area InsideOf(Area house) => new Area(house.X + 1, house.Y + 1, house.Width - 2, house.Height - 2);
 
-        private void StrewChests(Chance chance, Chamber room)
+        private void StrewChests(Chance chance, Chamber lamplighter)
         {
-            plan.GrumpyBoxChest = AddChest(chance, PlacesIn(new[] { room }));
+            plan.GrumpyBoxChest = AddChest(chance, PlacesIn(new[] { lamplighter }));
             plan.LowNoteChest = AddChest(chance, PlacesWithoutChest(isUpper: false));
-            AddChest(chance, PlacesIn(new[] { ChamberAt(SlotOf(plan.Entrances[0].X), true) }));
-            foreach (bool isUpper in new[] { true, true, false, false })
-                AddChest(chance, PlacesWithoutChest(isUpper));
+            AddChest(chance, PlacesIn(new[] { ChamberUnder(plan.Entrances[0]) }));
+            for (int i = 0; i < recipe.UpperChests + recipe.LowerChests; i++)
+                AddChest(chance, PlacesWithoutChest(isUpper: i < recipe.UpperChests));
             AddChest(chance, PlacesInTheNearestHouse());
         }
 
@@ -184,7 +213,12 @@ namespace Lantern.Rules
         private void StrewPipes(Chance chance)
         {
             var chambers = new List<Chamber>(OpenChambers());
+            chambers.RemoveAll(IsInASideLand);
             Shuffle(chance, chambers);
+            // The pipe works before any other.
+            List<Chamber> works = chambers.FindAll(chamber => chamber.Kind == ChamberKind.PipeWorks);
+            chambers.RemoveAll(works.Contains);
+            chambers.InsertRange(0, works);
             int wanted = Pick(chance, recipe.PipeChambers), found = 0;
             foreach (Chamber chamber in chambers)
             {
@@ -267,7 +301,9 @@ namespace Lantern.Rules
 
         /// <summary>Under the sky, with nothing handmade and no entrance there.</summary>
         private bool IsOpenSurface(int x) =>
-            !plan.Belfry.HasColumn(x) && !plan.Houses.Exists(house => house.HasColumn(x)) && !plan.Entrances.Exists(entrance => entrance.HasColumn(x));
+            !plan.Belfry.HasColumn(x) && !plan.Houses.Exists(house => house.HasColumn(x)) && !plan.Entrances.Exists(entrance => entrance.HasColumn(x))
+            // The larger World keeps more places free.
+            && (recipe.Areas.Length == 0 || !IsReserved(OnTheGround(x)) && !isKeptBare[x]);
 
         private void StrewSurface(Chance chance)
         {
@@ -277,21 +313,25 @@ namespace Lantern.Rules
                     open.Add(OnTheGround(x));
 
             Spread(chance, FindKind.Glowbud, recipe.GlowbudsAtLamp, open.FindAll(spot => Math.Abs(spot.X - lampColumn) <= recipe.GlowbudFromLamp));
-            Spread(chance, FindKind.Glowbud, CountOf(chance, FindKind.Glowbud) - recipe.GlowbudsAtLamp - 1, open);
+            // Of the lands only the Meadow grows them.
+            List<Spot> meadowGrass = recipe.Areas.Length == 0 ? open : open.FindAll(spot => world[new Spot(spot.X, spot.Y - 1)].Kind == Meadow.Ground);
+            Spread(chance, FindKind.Glowbud, CountOf(chance, FindKind.Glowbud) - recipe.GlowbudsAtLamp - 1, meadowGrass);
 
             Spread(chance, FindKind.ScrapHeap, recipe.HeapsNear, open.FindAll(spot => FromStart(spot.X) <= recipe.NearColumns));
             open.AddRange(PlacesInHouses());
-            Spread(chance, FindKind.ScrapHeap, CountOf(chance, FindKind.ScrapHeap) - recipe.HeapsNear, open);
+            // Some lie in the drawn pieces of the side lands already, and those near the start.
+            Spread(chance, FindKind.ScrapHeap, CountOf(chance, FindKind.ScrapHeap) - plan.Finds.FindAll(find => find.Kind == FindKind.ScrapHeap).Count, open);
         }
 
-        /// <summary>Inside a Block of stone, a little below the grass. Whoever digs beside it can reach it.</summary>
+        /// <summary>Inside a Block of stone or of the Meadow's soil, a little below the grass. Whoever digs beside it can reach it.</summary>
         private void BuryStreetLamp(Chance chance)
         {
             for (int i = 0; i < Tries; i++)
             {
                 int x = recipe.StartColumn + (chance.Range(0, 1) == 0 ? 1 : -1) * Pick(chance, recipe.StreetLampFromStart);
                 var spot = new Spot(x, plan.Surface[x] - Pick(chance, recipe.StreetLampDepth));
-                if (world[spot].Kind != BlockKind.Stone || IsReserved(spot) || !IsOpenSurface(x))
+                bool isGround = world[spot].Kind == BlockKind.Stone || recipe.Areas.Length > 0 && world[spot].Kind == Meadow.Ground;
+                if (!isGround || IsReserved(spot) || !IsOpenSurface(x))
                     continue;
                 Add(FindKind.StreetLamp, spot);
                 return;

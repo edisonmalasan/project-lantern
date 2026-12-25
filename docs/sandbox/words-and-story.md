@@ -347,7 +347,7 @@ Small ones that belong to one Biome: **Cart Race** (Lamp Streets), **Silt Rises*
 |---|---|
 | Coins | One kind only, one number. No copper, silver and gold to change |
 | Bag · quick bar · in your hand | What you carry · the eight places on screen · the one you use now |
-| Gear | What you wear: lamp cage, coat, boots, Accessories |
+| Gear | What you wear: brow plate, coat, boots, Accessories |
 | Craft · Notebook · Map | The other pages |
 | Favourite | Never sorted, sold or thrown away |
 | **Saved sets** | Three sets of gear to swap (was "loadouts") |

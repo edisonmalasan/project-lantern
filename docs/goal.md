@@ -11,7 +11,7 @@ Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24,
 ## What that means
 
 1. **Every feature in [the user's Terraria list](research/terraria-features.md) gets a place in our game,** in our own form: our names, pictures, sounds, story and maps. [The coverage sheet](sandbox/coverage.md) shows where each one is.
-2. **From Silksong:** the quality of look and characters, and how they move. Nothing copied.
+2. **From Silksong:** the visual style of everything we draw ([decision 74](decisions.md)), the quality of the characters, and how they move. Its creatures, characters and pictures are not copied.
 3. **Online for up to four from the start,** and every step is saved.
 4. **The workflow** is Matt Pocock's: spec, tickets, test first, build, review by somebody else. [The team sheet](agents/team.md) has the rules.
 5. **QA checks every step. No playtest with friends.** The user plays the finished game.

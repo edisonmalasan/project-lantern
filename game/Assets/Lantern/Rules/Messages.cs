@@ -123,7 +123,9 @@ namespace Lantern.Rules
         BossFires = 122,
         FlameLeaps = 123,
         LandedSoft = 124,
-        Uncles = 125
+        Uncles = 125,
+        Rolled = 126,
+        Ball = 127
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -155,7 +157,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 29;
+        public const ushort Version = 34;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -311,27 +313,30 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart)
                 writer.Write(end.Id);
             if (end.To == ThreadTo.BossPart)
                 writer.Write(end.Part);
         }
 
-        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.BossPart) switch
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.LooseEnd) switch
         {
             ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
             ThreadTo.Player => ThreadEnd.OnPlayer(reader.ReadInt32()),
             ThreadTo.Mob => ThreadEnd.OnMob(reader.ReadInt32()),
+            ThreadTo.LooseEnd => ThreadEnd.OnLooseEnd(reader.ReadInt32()),
             ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
             ThreadTo.BossPart => ThreadEnd.OnBossPart(reader.ReadInt32(), reader.ReadByte()),
             _ => default
         };
 
         /// <summary>Only a friend or a Mob can be pulled.</summary>
-        public static ThreadEnd ReadPulled(BinaryReader reader)
+        public static ThreadEnd ReadPulled(BinaryReader reader, bool tap = false)
         {
             ThreadEnd end = ReadThreadEnd(reader);
+            if (tap && end.To == ThreadTo.LooseEnd)
+                return end;
             return end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end : throw new InvalidDataException("That cannot be pulled.");
         }
 
@@ -375,6 +380,25 @@ namespace Lantern.Rules
         public static JellyCushion ReadCushion(BinaryReader reader) =>
             new JellyCushion(ReadNumber(reader), ReadNumber(reader), ReadSpot(reader), ReadTime(reader));
 
+        public static void Write(BinaryWriter writer, SnowBall ball)
+        {
+            writer.Write((byte)ball.Size);
+            writer.Write(ball.FromX);
+            writer.Write(ball.FromY);
+            writer.Write(ball.ToX);
+            writer.Write(ball.ToY);
+            writer.Write(ball.LiesY);
+            writer.Write(ball.At);
+        }
+
+        public static SnowBall ReadBall(BinaryReader reader)
+        {
+            var size = (BallSize)ReadUpTo(reader, (int)BallSize.Large);
+            if (size == BallSize.None)
+                throw new InvalidDataException("That is no ball.");
+            return new SnowBall(size, ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
+        }
+
         public static void Write(BinaryWriter writer, MobState mob)
         {
             writer.Write((byte)mob.Kind);
@@ -399,7 +423,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Bare);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.WoundPot);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();
@@ -721,7 +745,7 @@ namespace Lantern.Rules
 
         public static HurtBy ReadHurtBy(BinaryReader reader)
         {
-            byte of = ReadUpTo(reader, (int)HurtOf.Host);
+            byte of = ReadUpTo(reader, (int)HurtOf.Ball);
             return of > 0 ? new HurtBy((HurtOf)of, reader.ReadInt32(), ReadTime(reader), reader.ReadByte())
                 : throw new InvalidDataException("Something hurts.");
         }
