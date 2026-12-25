@@ -9,14 +9,14 @@ new = '&& weapon.Style != HandStyle.Lamp && weapon.Style != HandStyle.Baton && w
 [[break]]
 name = "it shoots nothing"
 file = "game/Assets/Lantern/Rules/Weapon.cs"
-old = 'HandStyle.Candle or HandStyle.Shoot;'
-new = 'HandStyle.Candle;'
+old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;'
+new = 'HandStyle.Candle or HandStyle.Hang;'
 
 [[break]]
 name = "its hit is a swing's"
 file = "game/Assets/Lantern/Rules/Weapon.cs"
-old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Throw =>'
-new = 'HandStyle.Candle or HandStyle.Throw =>'
+old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw =>'
+new = 'HandStyle.Candle or HandStyle.Hang or HandStyle.Throw =>'
 
 [[break]]
 name = "it falls on its way"

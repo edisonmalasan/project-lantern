@@ -1,0 +1,166 @@
+# Using things up out of the bag, and the Rest potion (#77). How this works: tools/break_rules.py
+
+[[break]]
+name = "a Rest potion gives 30"
+file = "game/Assets/Lantern/Rules/UsedUp.cs"
+old = 'RestPotion => 30'
+new = 'RestPotion => 25'
+
+[[break]]
+name = "the first of several is drunk"
+file = "game/Assets/Lantern/Rules/UsedUp.cs"
+old = '.Kind) > most)'
+new = '.Kind) >= most)'
+
+[[break]]
+name = "half a point counts up"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'percent + 50) / 100'
+new = 'percent) / 100'
+
+[[break]]
+name = "it is a part of full health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'AddHealth((Most * percent'
+new = 'AddHealth((Health * percent'
+
+[[break]]
+name = "none works while they wait"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''if (MustWait(now))
+'''
+new = '''if (false)
+'''
+
+[[break]]
+name = "the wait is a minute"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'PotionWait = 60;'
+new = 'PotionWait = 59;'
+
+[[break]]
+name = "the wait is over in time"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '=> now < DrinksAgainAt'
+new = '=> now <= DrinksAgainAt'
+
+[[break]]
+name = "nobody waits for nothing"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (drunk == 0)'
+new = 'if (false)'
+
+[[break]]
+name = "a heal that is done counts first"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''            Tend(now);
+            if (MustWait(now))'''
+new = '            if (MustWait(now))'
+
+[[break]]
+name = "a heal that is not needed ends"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''            if (Health == Most)
+                healsAt = null;
+'''
+new = ''
+
+[[break]]
+name = "a heal goes on"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''            if (Health == Most)
+                healsAt'''
+new = '''            if (true)
+                healsAt'''
+
+[[break]]
+name = "a fight that starts anew ends the wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''                guests[player].Life.WaitsNoMore();
+'''
+new = ''
+
+[[break]]
+name = "only what is there works"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = ' || asked.Bag[place].Thing != seen'
+new = ''
+
+[[break]]
+name = "a place that is none is no error"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = '!Bag.CanHold(place) || '
+new = ''
+
+[[break]]
+name = "a brick is not used up"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = '!UsedUp.Is(seen.Kind) ?'
+new = 'false ?'
+
+[[break]]
+name = "it is used up"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = 'asked.Bag.Use(place, seen);'
+new = ';'
+
+[[break]]
+name = "what is refused stays"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = 'if (refusal == Refusal.None)'
+new = 'if (refusal != Refusal.NotInTheBag)'
+
+[[break]]
+name = "they hear that they must wait"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = 'life.MustWait(clock) ? Refusal.NotYet : '
+new = ''
+
+[[break]]
+name = "friends see it at once"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = '''            TellLives();
+'''
+new = ''
+
+[[break]]
+name = "a Ghost drinks nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'kind == MessageKind.Wear || kind == MessageKind.TakeOff'
+new = 'kind == MessageKind.Wear || kind == MessageKind.UseUp || kind == MessageKind.TakeOff'
+
+[[break]]
+name = "the wait is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Rescue, guest.Life.DrinksAgainAt, guest.LastCast)'
+new = 'guest.Rescue, null, guest.LastCast)'
+
+[[break]]
+name = "every reason is read"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '(int)Refusal.HasEnough'
+new = '(int)Refusal.HoldsNoThread'
+
+[[break]]
+name = "the only one is asked for once"
+file = "game/Assets/Lantern/Rules/WorldGuest.UsedUp.cs"
+old = ' || !IsLeft(thing)'
+new = ''
+
+[[break]]
+name = "nobody asks before they are in"
+file = "game/Assets/Lantern/Rules/WorldGuest.UsedUp.cs"
+old = '!IsIn || '
+new = ''
+
+[[break]]
+name = "a brick is not asked for"
+file = "game/Assets/Lantern/Rules/WorldGuest.UsedUp.cs"
+old = 'if (!UsedUp.Is(thing.Kind))'
+new = 'if (false)'
+
+[[break]]
+name = "the place shows as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.UsedUp.cs"
+old = 'Used(thing, bagPlace)'
+new = 'null'

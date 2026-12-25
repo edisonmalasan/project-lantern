@@ -20,6 +20,8 @@ namespace Lantern.Rules
         Lamp,
         /// <summary>A light swing at the press; held on, it gives the order to the Helper.</summary>
         Baton,
+        /// <summary>A tap sends a shot; held on after it, it says so once: the lamp is hung or clicked off.</summary>
+        Hang,
         /// <summary>A press shoots; holding repeats.</summary>
         Shoot,
         /// <summary>A press throws many at once, each at somebody; holding repeats.</summary>
@@ -78,6 +80,32 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>
+    /// What a Spark weapon does with its player's Light: docs/sandbox/first-weapons.md, "The Big Spark, exactly". How it
+    /// begins is Hand's matter, and whether it can be is the Host's.
+    /// </summary>
+    public sealed class BigSpark
+    {
+        /// <summary>In Light. What makes it cheaper never makes it cheaper than Least.</summary>
+        public const int Costs = 3, Least = 2;
+        /// <summary>The big flame hits what is in this box round its middle. For Blocks it is as thin as a small one.</summary>
+        public const float FlameWide = 0.8f, FlameHigh = 1.4f;
+
+        public readonly double Start, Hit, Rest;
+        public readonly Power Power;
+
+        public BigSpark(double start, double hit, double rest, Power power)
+        {
+            Start = start;
+            Hit = hit;
+            Rest = rest;
+            Power = power;
+        }
+
+        /// <summary>What it costs somebody whose things take so much off.</summary>
+        public static int Price(int less = 0) => Math.Max(Least, Costs - less);
+    }
+
     /// <summary>One weapon's numbers: docs/sandbox/first-weapons.md. Times are seconds.</summary>
     public sealed class Weapon
     {
@@ -103,7 +131,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Whether its blow is a Shot. What is thrown, such as the stone, flies by its own rules.</summary>
-        public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot;
+        public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;
 
         /// <summary>How many strengths it has: the beat of the Stray Hand, the clicks of the bow.</summary>
         public int Strengths => powers.Length;
@@ -124,13 +152,29 @@ namespace Lantern.Rules
             return both;
         }
 
+        /// <summary>What it does with Light. Null if it is no Spark weapon.</summary>
+        public BigSpark Big { get; private set; }
+
+        /// <summary>The same weapon, with this Big Spark.</summary>
+        public Weapon With(BigSpark big)
+        {
+            var both = (Weapon)MemberwiseClone();
+            both.Big = big;
+            return both;
+        }
+
+        /// <summary>What this blow of it does: its Big Spark, or one of its strengths.</summary>
+        public Power Of(Blow blow) => blow.IsBig
+            ? Big?.Power ?? throw new ArgumentException($"{Kind} has no Big Spark.")
+            : Of(blow.Strength);
+
         /// <summary>How many things one use brings forth.</summary>
         public int Pieces => 1 + further.Length;
 
         /// <summary>The first is what Style says, with the strength of the blow.</summary>
         public AttackPiece Piece(int number, int strength) => number > 0 ? further[number - 1] : new AttackPiece(Style switch
         {
-            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Throw => AttackKind.Flies,
+            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw => AttackKind.Flies,
             HandStyle.Once => AttackKind.Runs,
             HandStyle.Scatter => AttackKind.Follows,
             _ => AttackKind.Reaches
@@ -146,14 +190,16 @@ namespace Lantern.Rules
 
         /// <summary>Its strengths are the thrown flame and the one that sticks. Both fly the same.</summary>
         public static readonly Weapon PocketCandle = new Weapon(ItemKind.PocketCandle, HandStyle.Candle, 0.04, 0, 0.32,
-            new Power(8, 7f, 11f, 7f / 11f), new Power(8, 7f, 11f, 7f / 11f));
+            new Power(8, 7f, 11f, 7f / 11f), new Power(8, 7f, 11f, 7f / 11f))
+            .With(new BigSpark(0.30, 0, 0.60, new Power(40, 12f, 14f, 12f / 14f)));
 
         /// <summary>Speed and what it falls are the stone's; what each skip adds is SkipStone's.</summary>
         public static readonly Weapon NineSkips = new Weapon(ItemKind.NineSkips, HandStyle.Throw, 0.08, 0, 0.58,
             new Power(4, 25f, 14f, 0f, 40f));
 
         /// <summary>What it is in the floor and in the table; through ground and through air it is LowNote's to say.</summary>
-        public static readonly Weapon LowNote = new Weapon(ItemKind.LowNote, HandStyle.Once, 0.14, 0.20, 0.50, new Power(26, 5f));
+        public static readonly Weapon LowNote = new Weapon(ItemKind.LowNote, HandStyle.Once, 0.14, 0.20, 0.50, new Power(26, 5f))
+            .With(new BigSpark(0.30, 0.20, 0.60, new Power(60, 5f)));
 
         /// <summary>Strength 1 is the swing, strength 2 the pull-out.</summary>
         public static readonly Weapon StreetLamp = new Weapon(ItemKind.StreetLamp, HandStyle.Lamp, 0.24, 0.14, 0.46,
@@ -169,6 +215,16 @@ namespace Lantern.Rules
 
         public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0.04, 0.08, 0.12,
             new Power(9, 1.2f));
+
+        /// <summary>The numbers of the moth of a tap. The lamp's own are PorchLight's.</summary>
+        public static readonly Weapon PorchLight = new Weapon(ItemKind.PorchLight, HandStyle.Hang, 0.04, 0, 0.36,
+            new Power(11, 8f, 11f, 8f / 11f))
+            // Of one of its eight moths. The Host flies them: MothRush.
+            .With(new BigSpark(0.30, 0, 0.70, new Power(7, 8f, 14f, 8f / 14f)));
+
+        /// <summary>The numbers of their baton. The bells' own are in the class SleepyBells.</summary>
+        public static readonly Weapon SleepyBells = new Weapon(ItemKind.SleepyBells, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(10, 1.4f));
 
         /// <summary>One jelly at a press; held, one after the other.</summary>
         public static readonly Weapon StayThere = new Weapon(ItemKind.StayThere, HandStyle.Shoot, 0.08, 0, 0.42,
@@ -196,6 +252,8 @@ namespace Lantern.Rules
             ItemKind.GrumpyBox => GrumpyBox,
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
+            ItemKind.PorchLight => PorchLight,
+            ItemKind.SleepyBells => SleepyBells,
             ItemKind.StayThere => StayThere,
             ItemKind.TenDrops => TenDrops,
             ItemKind.PondOnAStick => PondOnAStick,

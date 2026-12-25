@@ -53,7 +53,10 @@ namespace Lantern.Rules
         Order = 40,
         Kick = 41,
         TakeOff = 42,
-        // 43 to 46 are given out, to #77, #78 and #80.
+        UseUp = 43,
+        HoldLamp = 44,
+        StopShot = 45,
+        Ring = 46,
         Gather = 47,
         OpenChest = 48,
         // 49 is given out, to #82.
@@ -110,7 +113,10 @@ namespace Lantern.Rules
         Helpers = 112,
         BossParts = 113,
         Worn = 114,
-        // 115 to 118 are given out, to #78 and #80.
+        PorchLights = 115,
+        MothsFly = 116,
+        ShotStopped = 117,
+        Bells = 118,
         Taken = 119,
         FoundChest = 120,
         Found = 121,
@@ -147,7 +153,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 20;
+        public const ushort Version = 22;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -493,6 +499,7 @@ namespace Lantern.Rules
             writer.Write((byte)blow.Strength);
             writer.Write(blow.Size);
             writer.Write(blow.FacesLeft);
+            writer.Write(blow.IsBig);
             writer.Write((byte)blow.Aims.Count);
             foreach (HitTarget aim in blow.Aims)
             {
@@ -513,10 +520,11 @@ namespace Lantern.Rules
             int strength = reader.ReadByte();
             float size = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
+            bool isBig = PackedRecord.ReadYesOrNo(reader);
             var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count)];
             for (int i = 0; i < aims.Length; i++)
                 aims[i] = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
-            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, aims);
+            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims);
         }
 
         // Whoever makes a flight of it needs one that leads somewhere.
@@ -539,6 +547,46 @@ namespace Lantern.Rules
             writer.Write(helper.SentTo.HasValue);
             if (helper.SentTo is Spot spot)
                 Write(writer, spot);
+        }
+
+        public static void Write(BinaryWriter writer, SleepyBell bell)
+        {
+            writer.Write(bell.X);
+            writer.Write(bell.Y);
+            writer.Write((byte)bell.Mood);
+            writer.Write(bell.Since);
+            writer.Write(bell.Floats);
+        }
+
+        public static SleepyBell ReadBell(BinaryReader reader) => new SleepyBell(ReadNumber(reader), ReadNumber(reader),
+            (BellMood)ReadUpTo(reader, (int)BellMood.Returns), ReadTime(reader), PackedRecord.ReadYesOrNo(reader));
+
+        public static void Write(BinaryWriter writer, HungLamp lamp)
+        {
+            writer.Write(lamp.Player);
+            writer.Write(lamp.X);
+            writer.Write(lamp.Y);
+            writer.Write(lamp.Since);
+        }
+
+        public static HungLamp ReadHungLamp(BinaryReader reader) =>
+            new HungLamp(reader.ReadInt32(), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
+
+        public static void Write(BinaryWriter writer, MothSwarm swarm)
+        {
+            writer.Write(swarm.Friend);
+            writer.Write((byte)swarm.Moths);
+            writer.Write((byte)swarm.Stops);
+            writer.Write(swarm.Until);
+        }
+
+        public static MothSwarm ReadSwarm(BinaryReader reader)
+        {
+            int friend = reader.ReadInt32();
+            byte moths = ReadUpTo(reader, PorchLight.MostMoths), stops = ReadUpTo(reader, PorchLight.MostStopped);
+            if (stops == 0 || stops > moths)
+                throw new InvalidDataException("No swarm is like that.");
+            return new MothSwarm(friend, moths, stops, ReadTime(reader));
         }
 
         public static HelperState ReadHelper(BinaryReader reader)
@@ -623,6 +671,8 @@ namespace Lantern.Rules
                 writer.Write(rescue.At);
                 writer.Write(rescue.Takes);
             }
+            Write(writer, life.DrinksAgainAt);
+            writer.Write(life.LastCast);
         }
 
         private static void Write(BinaryWriter writer, double? time)
@@ -643,7 +693,7 @@ namespace Lantern.Rules
             Rescue? rescue = PackedRecord.ReadYesOrNo(reader)
                 ? new Rescue(reader.ReadInt32(), reader.ReadDouble(), reader.ReadDouble())
                 : (Rescue?)null;
-            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue);
+            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue, ReadTimeOrNone(reader), reader.ReadInt32());
         }
 
         public static void Write(BinaryWriter writer, Body body)
@@ -684,7 +734,7 @@ namespace Lantern.Rules
         public static HitAnswer ReadHitAnswer(BinaryReader reader) =>
             new HitAnswer(ReadHitRefusal(reader), reader.ReadInt32(), reader.ReadByte(), PackedRecord.ReadYesOrNo(reader));
 
-        public static HitRefusal ReadHitRefusal(BinaryReader reader) => (HitRefusal)ReadUpTo(reader, (int)HitRefusal.Guarded);
+        public static HitRefusal ReadHitRefusal(BinaryReader reader) => (HitRefusal)ReadUpTo(reader, (int)HitRefusal.HeldFast);
 
         /// <summary>One or more, and never more than a list may have.</summary>
         public static T[] ReadHits<T>(BinaryReader reader, Func<BinaryReader, T> one)

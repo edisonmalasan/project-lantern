@@ -105,7 +105,9 @@ namespace Lantern.Rules
         Order = 7,
         /// <summary>To kick a Helper that whistles.</summary>
         Kick = 8,
+        /// <summary>To hang the Porch Light or click it off.</summary>
+        HoldLamp = 9,
         /// <summary>To take the shape of a thing: the Pond on a Stick.</summary>
-        Shape = 9
+        Shape = 10
     }
 }

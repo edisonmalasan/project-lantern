@@ -91,6 +91,47 @@ namespace Lantern.Tests.Rules
             Assert.AreSame(first, Kettle, "It stays when you hold something else.");
         }
 
+        // Ben throws a Big Spark from where he stands.
+        private int Throws(double now, ItemKind weapon)
+        {
+            friends.Put(5, new Stack(weapon, 1));
+            Assert.AreEqual(HitRefusal.None, host.Use(
+                new Blow(Ben, ++friendsUses, weapon, weapon, 8.5f, 1.4f, 1, 0, now, isBig: true), friends, Seen(8.5f), now, out _, 3));
+            return friendsUses;
+        }
+
+        [Test]
+        public void ABigFlameKicksItAlsoAfterItHitSomebody()
+        {
+            double now = Whistling();
+            int use = Throws(now, ItemKind.PocketCandle);
+            Assert.AreEqual(HitRefusal.None, host.Hit(Ben, use, Dummy, Seen(9f), now + 0.1).Refusal);
+            Assert.AreEqual(HitRefusal.None, host.Kick(Ben, use, Anna, world, now + 0.1));
+            Assert.AreEqual(HitRefusal.None, host.Hit(Ben, use, Dummy + 1, Seen(9f), now + 0.1).Refusal, "and flies on");
+        }
+
+        [Test]
+        public void AnyOfTheFourLinesOfABigNoteKicksIt()
+        {
+            double now = Whistling();
+            friends.Put(5, new Stack(ItemKind.LowNote, 1));
+            // He stands to its right and strikes to the right: the line to the left reaches it.
+            Assert.AreEqual(HitRefusal.None, host.Use(new Blow(Ben, ++friendsUses, ItemKind.LowNote, ItemKind.LowNote, 14f, 1.4f, 1, 0, now, isBig: true),
+                friends, Seen(14f), now, out _, 3));
+            Assert.AreEqual(HitRefusal.None, host.Kick(Ben, friendsUses, Anna, world, now + 0.1));
+        }
+
+        [Test]
+        public void MothsThatSeekATargetNeitherKickNorBat()
+        {
+            double now = Whistling();
+            int use = Throws(now, ItemKind.PorchLight);
+            Assert.AreEqual(HitRefusal.TooFar, host.Kick(Ben, use, Anna, world, now + 0.1));
+            Assert.AreEqual(HitRefusal.None, host.Use(new Blow(Ben, ++friendsUses, ItemKind.NineSkips, ItemKind.NineSkips, 8.5f, 1.4f, 1, 0, now + 0.1),
+                friends, Seen(8.5f), now + 0.1, out _));
+            Assert.AreEqual(HitRefusal.UnknownUse, host.Bat(Ben, use, Ben, friendsUses, 0, 8.7f, 1.4f, 1, 0, false, now + 0.15, 0, world, now + 0.15, out _));
+        }
+
         [Test]
         public void PuttingTheBoxDownSendsTheKettleBack()
         {
