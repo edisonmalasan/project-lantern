@@ -22,6 +22,9 @@ namespace Lantern.Tests.Rules
         // The column of a part's own column i, counted as it is drawn before it is mirrored.
         internal static int ColumnOf(MeadowPart part, int i) => part.Flipped ? part.Right - i : part.X + i;
 
+        internal static IEnumerable<int> ShaftOf(MeadowPart part) =>
+            part.ShaftX is int x ? Enumerable.Range(x, 4) : Enumerable.Empty<int>();
+
         // How far above the flat each column of a part stands, in that order.
         private static int[] Rises(WorldPlan plan, MeadowPart part) =>
             Enumerable.Range(0, part.Width).Select(i => plan.Surface[ColumnOf(part, i)] - Flat).ToArray();
@@ -95,6 +98,8 @@ namespace Lantern.Tests.Rules
             var stones = new HashSet<int>(LayoutOf(plan).Parts
                 .Where(part => part.Form == MeadowForm.StreamHollow || part.Kind == MeadowKind.CrookedHouse)
                 .SelectMany(part => Enumerable.Range(part.X, part.Width)));
+            // A way down is open, or a platform lies over it.
+            var shafts = new HashSet<int>(LayoutOf(plan).Parts.SelectMany(ShaftOf));
             for (int x = From; x <= To; x++)
             {
                 for (int y = Down; y <= plan.Surface[x]; y++)
@@ -107,6 +112,8 @@ namespace Lantern.Tests.Rules
                 }
                 // Grass is on top, but on the stepping stones of a stream, in the crooked house and in the Belfry.
                 var top = new Spot(x, plan.Surface[x]);
+                if (shafts.Contains(x))
+                    continue;
                 if (!stones.Contains(x) && !plan.Belfry.Contains(top))
                     Assert.AreEqual(BlockKind.MeadowSoil, world[top].Kind, $"{of}: {top}");
             }
@@ -117,10 +124,12 @@ namespace Lantern.Tests.Rules
 
         private static void CheckMobStretches(WorldPlan plan, string of)
         {
-            // Not where something is built: the Belfry, a house, the mill, and of the pond green the plot, the bed and the walls.
+            // Not where something is built: the Belfry, a house, the mill, and of the pond green the plot, the bed and the walls. Nor over
+            // a way down.
             var built = new HashSet<int>();
             foreach (Area area in plan.Houses.Append(plan.Belfry))
                 built.UnionWith(Enumerable.Range(area.X, area.Width));
+            built.UnionWith(LayoutOf(plan).Parts.SelectMany(ShaftOf));
             foreach (MeadowPart part in LayoutOf(plan).Parts)
                 built.UnionWith((part.Kind == MeadowKind.CrookedHouse ? Enumerable.Range(4, 20)
                     : part.Kind == MeadowKind.MillHill ? Enumerable.Range(8, 14)

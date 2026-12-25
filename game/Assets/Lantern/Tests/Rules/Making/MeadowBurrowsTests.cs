@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>What lies under the Long Meadow: slice 4 of docs/sandbox/ticket-meadow.md.</summary>
+    public sealed class MeadowBurrowsTests
+    {
+        private const int Flat = 190, From = 208, To = 591, Lowest = 178;
+
+        [Test]
+        public void TheBurrowsOfSeedsOneToAHundredAreSafeAndEveryDenIsReached()
+        {
+            var counts = new HashSet<int>();
+            int banks = 0, open = 0, floors = 0;
+            for (int seed = 1; seed <= 100; seed++)
+            {
+                MadeWorld made = MeadowGroundTests.Make(seed);
+                World world = made.World;
+                WorldPlan plan = made.Plan;
+                IReadOnlyList<MeadowPart> parts = MeadowGroundTests.LayoutOf(plan).Parts;
+                Walk walk = new Walker(world, plan.Finds).From(plan.Start, digs: false);
+                string of = $"seed {seed}";
+                Assert.IsNull(walk.Trap, of);
+
+                Area[] dens = plan.Reserved.Where(area => area.Width == 10 && area.Height == 7)
+                    .Select(area => new Area(area.X + 1, area.Y + 1, 8, 5)).ToArray();
+                Assert.That(dens.Length, Is.InRange(3, 4), of);
+                counts.Add(dens.Length);
+                foreach (Area den in dens)
+                    CheckDen(world, plan, walk, den, $"{of}: {den}");
+                for (int i = 1; i < dens.Length; i++)
+                    Assert.IsTrue(dens.Take(i).All(other => other.ColumnsFrom(dens[i]) >= 4), $"{of}: {dens[i]} is too near to another");
+
+                Find chest = plan.Finds.Single(find => find.Kind == FindKind.Chest);
+                Assert.IsTrue(dens.Any(den => den.Y == chest.Spot.Y && den.HasColumn(chest.Spot.X)), $"{of}: {chest}");
+
+                // Three ways down, each open to the sky or under one platform, and each leads into a burrow.
+                int[][] shafts = parts.Select(part => MeadowGroundTests.ShaftOf(part).ToArray()).Where(shaft => shaft.Length > 0).ToArray();
+                Assert.AreEqual(3, shafts.Length, of);
+                int near = shafts.Min(shaft => shaft.Min(x => Math.Abs(x - 400)));
+                foreach (int[] shaft in shafts)
+                {
+                    bool isNear = shaft.Any(x => Math.Abs(x - 400) == near);
+                    foreach (int x in shaft)
+                    {
+                        Assert.AreEqual(isNear ? BlockKind.None : BlockKind.Timber, world[new Spot(x, Flat)].Kind, $"{of}: over the way down at {x}");
+                        Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, FloorAt(world, plan, x))), $"{of}: down at {x}");
+                    }
+                }
+
+                var stairs = new HashSet<int>();
+                foreach (MeadowPart bank in parts.Where(part => part.Form == MeadowForm.Burrow))
+                {
+                    banks++;
+                    int face = MeadowGroundTests.ColumnOf(bank, bank.Width - 5);
+                    if (world[new Spot(face, Flat)].Kind != BlockKind.None)
+                        continue;
+                    open++;
+                    Assert.IsTrue(walk.ReachesAndReturns(new Spot(face, Flat)), $"{of}: into {bank}");
+                    for (int down = 0; down <= Flat - Lowest; down++)
+                        stairs.Add(MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down));
+                }
+                CheckRoofs(world, plan, new HashSet<int>(stairs.Concat(shafts.SelectMany(shaft => shaft))), dens, of);
+                floors += Enumerable.Range(From, To - From + 1).Select(x => FloorAt(world, plan, x)).Where(floor => floor > 0).Distinct().Count();
+            }
+            Assert.AreEqual(2, counts.Count, "three dens and four");
+            // Most banks have their hole, and the burrows go up and down.
+            Assert.Greater(open * 2, banks, $"{open} of {banks} banks are open");
+            Assert.Greater(floors, 300);
+        }
+
+        // The lowest air of a column, or 0 if its ground is whole.
+        private static int FloorAt(World world, WorldPlan plan, int x)
+        {
+            for (int y = 160; y <= plan.Surface[x]; y++)
+                if (!world[new Spot(x, y)].IsSolid)
+                    return y;
+            return 0;
+        }
+
+        private static void CheckDen(World world, WorldPlan plan, Walk walk, Area den, string of)
+        {
+            for (int x = den.X; x <= den.Right; x++)
+            {
+                for (int y = den.Y; y <= den.Top; y++)
+                    Assert.IsFalse(world[new Spot(x, y)].IsSolid, $"{of}: {x}, {y}");
+                Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, den.Y)), $"{of}: {x}");
+                Assert.AreEqual(BlockKind.None, world[new Spot(x, den.Top)].Kind, $"{of}: nothing hangs in it");
+            }
+            // Not one that somebody else has kept.
+            Assert.IsFalse(plan.Reserved.Any(area => !(area.Width == 10 && area.Height == 7) && area.ColumnsFrom(den) < 0
+                && area.Y <= den.Top && area.Top >= den.Y), of);
+        }
+
+        private static void CheckRoofs(World world, WorldPlan plan, HashSet<int> open, Area[] dens, string of)
+        {
+            for (int x = From; x <= To; x++)
+            {
+                // Crumb's pocket is LargerWorldTests'.
+                if (x == 400)
+                    continue;
+                for (int y = 160; y < Lowest; y++)
+                    Assert.IsTrue(world[new Spot(x, y)].IsSolid, $"{of}: cut too deep at {x}, {y}");
+                int floor = FloorAt(world, plan, x);
+                if (floor == 0)
+                    continue;
+                Assert.IsTrue(open.Contains(x) || floor <= 181, $"{of}: the floor at {x} is {floor}");
+                int top = floor;
+                while (!world[new Spot(x, top + 1)].IsSolid)
+                    top++;
+                if (open.Contains(x))
+                    continue;
+                Assert.AreEqual(dens.Any(den => den.HasColumn(x)) ? 5 : 3, top - floor + 1, $"{of}: how high it is at {x}");
+                Assert.GreaterOrEqual(plan.Surface[x] - top, 3, $"{of}: the roof at {x}");
+                for (int y = top + 1; y <= plan.Surface[x]; y++)
+                    Assert.IsTrue(world[new Spot(x, y)].IsSolid, $"{of}: a second hole at {x}, {y}");
+            }
+        }
+    }
+}
