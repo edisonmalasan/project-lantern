@@ -17,8 +17,20 @@ namespace Lantern.Tests.Rules
         {
             var here = new Spot(160, Ground);
             var player = new Body(160.5f + away, Ground + 0.9f, 0.8f, 1.8f);
-            MobWay way = MobWalking.Keep(truth, Mob.Of(MobKind.LostPostman), here, player, new[] { player });
+            Mob line = Mob.Of(MobKind.LostPostman);
+            MobWay way = MobWalking.Keep(truth, line, here, player, new[] { player });
             Assert.AreEqual(direction, Math.Sign(way.Next.X - here.X));
+            var attack = MobAttack.Of(line);
+            Assert.AreEqual(direction == 0, attack.Start());
+            if (direction != 0)
+                return;
+            Assert.IsFalse(attack.Passes(0.59));
+            Assert.IsTrue(attack.Passes(0.02));
+            Assert.AreEqual(AttackPhase.Rest, attack.Phase);
+            attack.Passes(1.58);
+            Assert.AreEqual(AttackPhase.Rest, attack.Phase);
+            attack.Passes(0.02);
+            Assert.AreEqual(AttackPhase.Ready, attack.Phase);
         }
 
         [TestCase(8, true)]
@@ -68,9 +80,15 @@ namespace Lantern.Tests.Rules
             int id = Postman();
             Play(0.5);
             Strike(reed, id);
+            Mobs.Set(id, Mobs[id].At(171, Ground + 0.9f, true));
             Pc friend = Joined(2, 162.5f);
             MobState seen = friend.Guest.Mobs[id];
             Assert.AreEqual(MobAct.Strikes, seen.Act);
+            Assert.AreEqual(171f, seen.X);
+            var fan = new MothFan(seen.X, seen.Y, seen.AimX, seen.AimY, (FanShape)seen.Line.Attack);
+            Assert.AreEqual((170.5f, Ground + 0.9f), fan.At(first), "it left before he moved");
+            fan.Passes(truth, 0.2);
+            Assert.Less(fan.At(1).X, 169, "he aimed to the left");
             var heard = new List<(int, int)>();
             reed.Guest.WasHurt += (by, damage) => heard.Add((by.Part, damage));
             for (int i = 0; i < 3; i++)
