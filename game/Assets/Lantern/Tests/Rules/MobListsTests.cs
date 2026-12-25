@@ -9,6 +9,8 @@ namespace Lantern.Tests.Rules
     /// <summary>Which Mob comes in which land: docs/sandbox/lands.md, "Which Mobs come there" (#66).</summary>
     public sealed class MobListsTests
     {
+        private static string Name(MobShare line) => $"{Mob.Of(line.Kind).Name} {line.Share}";
+
         private const LandKind Whitewood = (LandKind)101;
         private const MobKind Gulp = (MobKind)101, Ram = (MobKind)102, Mole = (MobKind)103, LuckyGulp = (MobKind)104, Frog = (MobKind)105,
             Ape = (MobKind)106, WhiteOne = (MobKind)107, Pumpkin = (MobKind)108, Prize = (MobKind)109;
@@ -58,7 +60,6 @@ namespace Lantern.Tests.Rules
         public void TheListsAreTheSheets()
         {
             string sheet = Sheets.Read("docs/sandbox/lands.md");
-            string Name(MobShare line) => $"{Mob.Of(line.Kind).Name} {line.Share}";
             var rows = Sheets.Table(sheet, "A share is a weight.");
             foreach (LandKind land in Enum.GetValues(typeof(LandKind)))
             {
