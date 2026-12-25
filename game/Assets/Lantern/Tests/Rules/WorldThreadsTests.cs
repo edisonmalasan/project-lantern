@@ -593,8 +593,9 @@ namespace Lantern.Tests.Rules
 
         // ---- Mobs
 
-        [Test]
-        public void AMobIsPulledOnceInTwoSecondsWhoeverPullsAndNotInItsAttack()
+        [TestCase(MobAct.Strikes)]
+        [TestCase(MobAct.Slides)]
+        public void AMobIsPulledOnceInTwoSecondsWhoeverPullsAndNotInItsAttack(MobAct attack)
         {
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
             int moth = Moth(161), other = Moth(162);
@@ -602,7 +603,7 @@ namespace Lantern.Tests.Rules
             host.Pulled += (end, by) => pulled.Add((end, by));
             int seen = 0;
             wick.Guest.Pulled += (end, by) => seen++;
-            Mobs.Set(moth, Mobs[moth].Doing(MobAct.Strikes, now));
+            Mobs.Set(moth, Mobs[moth].Doing(attack, now));
             Pulls(reed, moth, Refusal.NotYet);
             Mobs.Set(moth, Mobs[moth].Doing(MobAct.Warns, now));
             // The one that did nothing does not count.

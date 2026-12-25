@@ -531,5 +531,190 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             HoldsNot(reed, ThreadEnd.OnMob(beetle), Refusal.HoldsNoThread);
         }
+
+        // ---- The Frost Gulp
+
+        private int FrostGulp(float x = 168) => Mobs.Add(new MobState(MobKind.FrostGulp, x, Ground + 0.5f, false));
+
+        // From here so long to the right. Its front, and so the ice, begins 0.6 further.
+        private Slide Slides(float x, double seconds = 1, int feet = Ground)
+        {
+            var slide = new Slide(new Body(x, feet + 0.5f, 1.2f, 1), right: true);
+            slide.Passes(truth, seconds);
+            return slide;
+        }
+
+        private void AssertTheSameIce(params float[] lefts)
+        {
+            CollectionAssert.AreEqual(lefts, host.Ice.Select(strip => (float)Math.Round(strip.Left, 2)));
+            foreach (Pc pc in pcs)
+                CollectionAssert.AreEquivalent(host.Ice, pc.Guest.Ice, $"player {pc.Player}");
+        }
+
+        private bool IsOnIce(Pc pc, float x, int feet = Ground)
+        {
+            var there = new Body(x, feet + 0.4f, 0.8f, 0.8f);
+            bool slips = Slippery.IsUnder(truth, host.Ice, there);
+            Assert.AreEqual(slips, Slippery.IsUnder(pc.Guest.World, pc.Guest.Ice, there));
+            Assert.IsFalse(Slippery.IsUnder(truth, host.Ice, there, hasThumbSkates: true));
+            return slips;
+        }
+
+        [Test]
+        public void ItsIceIsThereForAllAndForWhoeverComesLaterAndLastsTwentySeconds()
+        {
+            Pc reed = Joined(1);
+            JoinedHere(2, 158.5f, With());
+            int gulp = FrostGulp();
+            host.LeavesIce(gulp, Slides(161.4f));
+            double laid = now;
+            Play(0.3);
+            AssertTheSameIce(162);
+            CollectionAssert.AreEqual(new[] { false, true, true, true, true, false }, Enumerable.Range(161, 6).Select(x => IsOnIce(reed, x + 0.5f)));
+            Assert.AreEqual((false, true), (IsOnIce(reed, 161.9f), IsOnIce(reed, 162.1f)));
+            Joined(3, 163.5f);
+            AssertTheSameIce(162);
+            // Beaten, it leaves it there. A lamp beside it changes nothing.
+            host.MobTakenAway(gulp);
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(167, Ground)));
+            Play(laid + 19.8 - now);
+            AssertTheSameIce(162);
+            Play(0.6);
+            AssertTheSameIce();
+        }
+
+        [TestCase(162.4f, true)]
+        [TestCase(160.4f, false)]
+        public void WhereItDidNotSlideThereIsNoIce(float x, bool isStopped)
+        {
+            Joined(1);
+            truth[new Spot(163, Ground)] = new Block(BlockKind.Stone);
+            host.LeavesIce(FrostGulp(), Slides(x));
+            Play(0.3);
+            if (isStopped)
+                AssertTheSameIce();
+            else
+            {
+                AssertTheSameIce(161);
+                Assert.AreEqual(163, host.Ice.Single().Right, 0.01f);
+            }
+        }
+
+        [Test]
+        public void ItBeginsWhereItSlidAndNotWhereABlockDoes()
+        {
+            Pc reed = Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161));
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { false, true, true, false }, new[] { 161.4f, 161.8f, 165.4f, 165.8f }.Select(x => IsOnIce(reed, x)));
+        }
+
+        [Test]
+        public void StoppedInTheMiddleItLeavesWhatItSlid()
+        {
+            Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161.4f, 0.5));
+            Play(0.3);
+            AssertTheSameIce(162);
+            Assert.AreEqual(165, host.Ice.Single().Right, 0.01f);
+        }
+
+        [Test]
+        public void AFourthStripReplacesTheFirstOfTheSameGulp()
+        {
+            Joined(1);
+            JoinedHere(2, 162.5f, With());
+            int gulp = FrostGulp(), other = FrostGulp(172);
+            host.LeavesIce(other, Slides(150.4f));
+            for (int i = 0; i < 3; i++)
+                host.LeavesIce(gulp, Slides(155.4f + i));
+            Play(0.3);
+            AssertTheSameIce(151, 156, 157, 158);
+            host.LeavesIce(gulp, Slides(158.4f));
+            Play(0.3);
+            AssertTheSameIce(151, 157, 158, 159);
+        }
+
+        // On a Platform, and on the ground: what is dug out or built on has lost its ice for good.
+        [TestCase(true, true)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(false, false)]
+        public void OnlyTheSpotThatIsDugOutOrBuiltOnLosesIt(bool onPlatform, bool isDug)
+        {
+            Pc reed = Joined(1);
+            int feet = onPlatform ? Ground + 4 : Ground;
+            if (onPlatform)
+                for (int x = 158; x < 172; x++)
+                    truth[new Spot(x, feet - 1)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            host.LeavesIce(FrostGulp(), Slides(161.4f, feet: feet));
+            Play(0.3);
+            bool[] Ices() => Enumerable.Range(162, 4).Select(x => IsOnIce(reed, x + 0.5f, feet)).ToArray();
+            CollectionAssert.AreEqual(new[] { true, true, true, true }, Ices());
+
+            var spot = new Spot(163, isDug ? feet - 1 : feet);
+            Block before = truth[spot];
+            truth[spot] = isDug ? default : new Block(BlockKind.Timber);
+            Play(0.3);
+            AssertTheSameIce(162);
+            truth[spot] = before;
+            Play(0.3);
+            AssertTheSameIce(162);
+            CollectionAssert.AreEqual(new[] { true, false, true, true }, Ices());
+
+            for (int x = 162; x < 166; x++)
+                truth[new Spot(x, feet)] = new Block(BlockKind.Timber);
+            Play(0.3);
+            AssertTheSameIce();
+        }
+
+        [Test]
+        public void ItsLeapAndItsSlideAreOneHit()
+        {
+            Pc reed = Joined(1);
+            int gulp = FrostGulp(163);
+            void Hits(MobAct act, int left)
+            {
+                Mobs.Set(gulp, Mobs[gulp].Doing(act, now, 160, Ground));
+                Play(0.3);
+                foreach (double later in new[] { 0.2, 0.7 })
+                {
+                    reed.Guest.BeHit(HurtBy.Mob(gulp, reed.Guest.Mobs[gulp]), now, reed.Body);
+                    Play(later);
+                }
+                Assert.AreEqual(left, Life(1).Health, act.ToString());
+            }
+            Hits(MobAct.Warns, 100);
+            Hits(MobAct.Slides, 74);
+            Play(2);
+            Hits(MobAct.Slides, 48);
+        }
+
+        [Test]
+        public void ADamagedMessageAboutIceChangesNothing()
+        {
+            Pc reed = Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161.4f));
+            Play(0.3);
+            byte[] sent = reed.ToGuest.Sent.Last(message => message[0] == 128);
+            IceStrip there = reed.Guest.Ice.Single();
+            Assert.AreEqual(25, sent.Length);
+            for (int length = 1; length <= sent.Length + 1; length++)
+                if (length != sent.Length)
+                    reed.Guest.Hear(sent.Concat(new byte[1]).Take(length).ToArray());
+            // No yes or no, no numbers, the wrong way round, too long, and no time.
+            foreach ((int at, byte[] wrong) in new[]
+            {
+                (5, new byte[] { 2 }), (8, BitConverter.GetBytes(float.NaN)), (12, BitConverter.GetBytes(float.NaN)),
+                (12, BitConverter.GetBytes(161f)), (12, BitConverter.GetBytes(166.1f)),
+                (16, BitConverter.GetBytes(double.NaN))
+            })
+            {
+                var message = (byte[])sent.Clone();
+                Array.Copy(wrong, 0, message, at, wrong.Length);
+                reed.Guest.Hear(message);
+            }
+            Assert.AreEqual(there, reed.Guest.Ice.Single());
+        }
     }
 }
