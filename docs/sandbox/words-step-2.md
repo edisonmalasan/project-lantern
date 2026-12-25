@@ -552,6 +552,46 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 |---|---|---|
 | `refuse.protected.stall` | Not while the stall is here. | Protected: the stall's place, until dawn |
 
+### Nobody Home
+
+For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, what lies on the floor, the open stove, the shadow of what falls in.
+
+| Key | Text | When |
+|---|---|---|
+| `home.name` | Nobody Home | On the boss bar |
+| `home.start` | The sign says EMPTY. It would rather not be. | The door shuts. It is the hint that you can also move in |
+| `home.likes_light` | A light. The house likes that. | A light has counted |
+| `home.likes_table` | Somewhere to eat. The house likes that. | A table or a barrel has counted |
+| `home.likes_chair` | Somewhere to sit. The house likes that. | A chair or a bench has counted |
+| `home.tipped` | It fell over. Next time, stand beside it. | A Gust tips the thing whose turn it is. Once in a fight |
+| `home.again` | The house still has a light on. Go in to try again. | After a loss, where you wake |
+| `home.lost.quarter` | Nobody Home was a quarter won. | After a loss: blows and things together |
+| `home.lost.half` | Nobody Home was half won. | |
+| `home.lost.most` | Nobody Home was three quarters won. | |
+| `home.won` | Somebody lives here now. | It is won, once: [the line after the boss](people-and-firsts.md#7-one-line-after-each-boss) |
+| `home.wait` | Make room. The house wants to sit down. | Won, and you stand where a wall or a door will be |
+| `home.yours` | The house is yours. Its door says if anything is missing. | It has sat down |
+| `refuse.home` | Not while the house fights. | A solid Block inside; and going home, once that exists |
+
+- **After a loss there is no line with "hits"** as for the other bosses: whoever furnished has hit nothing. Less than a quarter: only `home.again`.
+- To sit down is `help.sit`, a shutter is `refuse.protected.wall`: both are there.
+
+| Key | Name | `.card` |
+|---|---|---|
+| `item.house_nail` | House nail | Holds whatever would like to stay. |
+| `item.latchkey` | Latchkey | Warm, as if somebody had just come home. |
+| `item.house_door` | House door | It has a sign: EMPTY. |
+| `item.house_table` | House table | It has a sign: EMPTY. |
+| `item.house_chair` | House chair | It has a sign: EMPTY. |
+| `item.house_bed` | House bed | It has a sign: EMPTY. |
+| `item.house_chest` | House chest | It has a sign: EMPTY. Not always true. |
+| `item.house_lamp` | House lamp | It has a sign: EMPTY. |
+| `mob.nobody_home` | Nobody Home | An empty house that wants somebody to live in it. |
+
+**The *Latchkey* promises nothing yet,** because it does nothing yet. When going home is built, its card becomes *Hold heal for 3 seconds, and you are at your own bed.*
+
+If the House furniture becomes a skin on the Timber pieces, the names stay and only the keys may change. *House nail* and *Latchkey* are plain words; nobody has searched them.
+
 ### Making a character: the mask, not the lamp
 
 These take the place of the `who.lamp` row and of `lamp.round`, `lamp.tall`, `lamp.wide` and `lamp.hood` in [step 1](words-step-1.md#11-who-are-you-and-where-to). `lamp.mine` stays: that is a real lamp. **`flame.` stays the colour,** because it is written so already; the shape of the fire is `fire.`
