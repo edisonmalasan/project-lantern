@@ -11,7 +11,7 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class World
     {
-        /// <summary>240 MB. The largest World we plan, 5000 x 1200, has 6 million.</summary>
+        /// <summary>320 MB. The largest World we plan, 5000 x 1200, has 6 million Spots (48 MB).</summary>
         private const int MostBlocks = 40_000_000;
 
         public readonly int Width, Height;

@@ -253,7 +253,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The other copy of this character counts: everything that must fit together is as it is there. The bag, what is
-        /// owed, the coins, what bosses gave and the bad luck. What they look like is only the player's to say.
+        /// owed, the coins, open paint pots, what bosses gave and the bad luck. What they look like is only the player's to say.
         /// </summary>
         internal void TakeOver(SavedCharacter other)
         {

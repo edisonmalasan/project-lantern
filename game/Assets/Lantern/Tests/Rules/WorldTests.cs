@@ -519,14 +519,37 @@ namespace Lantern.Tests.Rules
         public void BarePaintAddsLessThanFortyBytesPerChunk()
         {
             World world = WorldMaker.Make(1, WorldRecipe.Larger).World;
-            int extra = 0;
+            int before = 0, bare = 0, count = world.Chunks.Count();
             foreach (Chunk chunk in world.Chunks)
             {
                 byte[] packed = world.Pack(chunk);
                 byte[] old = Forged(packed, head: h => h[0] = 1, length: Spots * 6);
-                extra += packed.Length - old.Length;
+                before += old.Length;
+                bare += packed.Length;
             }
-            Assert.Less(extra, 40 * world.Chunks.Count());
+            WorldMessagesTests.Measured($"Paint on {count} Chunks, bare: {before} to {bare} bytes, {(bare - before) / (double)count:0.00} more per Chunk.");
+            Assert.Less(bare - before, 40 * count);
+
+            // The same ground each time. Only surfaces that are there can take colour.
+            var random = new Random(1);
+            byte Colour(int colours) => (byte)random.Next(1, colours + 1);
+            void Measure(string pattern, Func<int, int, (byte front, byte back)> colours)
+            {
+                for (int y = 0; y < world.Height; y++)
+                    for (int x = 0; x < world.Width; x++)
+                    {
+                        var at = new Spot(x, y);
+                        var pair = colours(x % Chunk.Size, y % Chunk.Size);
+                        world[at] = world[at].Painted(pair.front).WallPainted(pair.back);
+                    }
+                int bytes = world.Chunks.Sum(chunk => world.Pack(chunk).Length);
+                WorldMessagesTests.Measured($"Paint, {pattern}: {bytes} bytes, {(bytes - before) / (double)count:0.00} more per Chunk.");
+            }
+            Measure("14 by 8", (x, y) => x < 14 && y < 8 ? ((byte)1, (byte)2) : default);
+            Measure("one colour on each side", (x, y) => (1, 2));
+            Measure("chequered", (x, y) => (x + y) % 2 == 0 ? ((byte)1, (byte)2) : ((byte)2, (byte)1));
+            Measure("four colours in front", (x, y) => (Colour(4), 0));
+            Measure("15 colours on both sides", (x, y) => (Colour(15), Colour(15)));
         }
 
         [Test]
