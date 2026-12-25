@@ -135,11 +135,13 @@ namespace Lantern.Tests.Rules
         {
             SavedWorld saved = Older(figure);
             Spot feet = figure ? Pocket : new Spot(4, 2);
-            SavedWorld again = Open(FileOf(saved));
-            Assert.AreEqual((ResidentAct.Stopped, feet), (again.Residents.Crumb.Value.Act, again.Residents.Crumb.Value.Feet));
-            Assert.AreEqual(feet, again.Objects.All.Single(it => it.Kind == ObjectKind.Crumb).Spot);
-            if (!figure)
-                Assert.AreEqual(ObjectKind.Chair, again.Objects[Pocket].Kind);
+            foreach (SavedWorld it in new[] { saved, Open(FileOf(saved)) })
+            {
+                Assert.AreEqual((ResidentAct.Stopped, feet), (it.Residents.Crumb.Value.Act, it.Residents.Crumb.Value.Feet));
+                Assert.AreEqual(feet, it.Objects.All.Single(one => one.Kind == ObjectKind.Crumb).Spot);
+                if (!figure)
+                    Assert.AreEqual(ObjectKind.Chair, it.Objects[Pocket].Kind);
+            }
         }
 
         [Test]
