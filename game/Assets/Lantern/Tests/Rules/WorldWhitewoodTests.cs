@@ -642,11 +642,11 @@ namespace Lantern.Tests.Rules
         [TestCase(false, false)]
         public void OnlyTheSpotThatIsDugOutOrBuiltOnLosesIt(bool onPlatform, bool isDug)
         {
-            Pc reed = Joined(1);
             int feet = onPlatform ? Ground + 4 : Ground;
             if (onPlatform)
                 for (int x = 158; x < 172; x++)
                     truth[new Spot(x, feet - 1)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            Pc reed = Joined(1);
             host.LeavesIce(FrostGulp(), Slides(161.4f, feet: feet));
             Play(0.3);
             bool[] Ices() => Enumerable.Range(162, 4).Select(x => IsOnIce(reed, x + 0.5f, feet)).ToArray();
