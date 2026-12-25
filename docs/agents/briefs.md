@@ -67,7 +67,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Read:** [sound-direction.md](../sound-direction.md) (especially the second verdict and "Next for the Sound Composer"), [docs/sounds/README.md](../sounds/README.md), [ticket-postman.md](../sandbox/ticket-postman.md) ("For the Sound Composer"), and `tools/compose_world_sounds.py`.
 
-**Before adding a 6th listening file:** files 1–5 already total ~9.6 MB of the 10 MB limit. Ask the Producer (or check their decision before pushing the `.wav`) whether to raise the listening-file budget for `6-player-and-strikes.wav` or downsample older files slightly.
+**The 6th listening file (decided by the Producer, 2026-12-26):** the limit for `docs/sounds/` goes from 10 to 15 MB. Leave files 1–5 as they are; make `6-player-and-strikes.wav` at 22050 Hz, mono, like files 3 and 4.
 
 **What to make** (plain waves and noise by our own code, fixed seeds, dry files — room space is added by the game later; write drafts to `audio-drafts/`, **nothing** in `Resources/Audio` or `GameSound.cs` yet):
 
@@ -83,7 +83,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Branch:** `art/meadow-repaint-1` (from `origin/next-playtest`, where `pictures/meadow-style-day.png` and `-night.png` are merged). **Reviewed by:** Art Director (judges every sheet against `style.md`).
 
-**Prerequisite for the Producer before sending:** move **Art Director** off empty `codex_3` to `codex`/`codex_2`, and launch a new **Designer** thread (previous thread `768da47e` is no longer present in T3).
+**Decided by the Producer, 2026-12-26:** begin with the three **Repaint** sheets alone. The Art Director moves to `codex` when the turn comes. The old Designer thread is gone; the painting is a delegated task for the image role, one sheet at a time, with this brief in full.
 
 **Read:** [style.md](../design-system/style.md) (especially [Verdict on existing art](../design-system/style.md#verdict-on-existing-art) and [What stays our own](../design-system/style.md#what-stays-our-own)), [pictures/meadow-style.md](../design-system/pictures/meadow-style.md), [painted-meadow.md](../design-system/painted-meadow.md), and [painted-first-minutes.md](../design-system/painted-first-minutes.md).
 
