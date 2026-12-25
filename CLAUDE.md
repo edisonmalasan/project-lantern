@@ -284,6 +284,12 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `WorldHost` does its running apart by itself, at each hit. Whoever moves the Mobs listens to `MobRunsApart` (end its attack and its hop; at `MobStruck` do not push one that is a `MobAct.Flag` or `BuildsUp`), `MobBuildsUp` (its `Hopping` goes on from where it is now; move it only if it falls, is pushed or pulled) and `MobIsWhole` (no rest: its next warning may begin at once).
 - While it is a `Flag` nothing hits it, and the shots of every PC fly through. Its `AimX` and `AimY` say where it comes up. Its picture is still to be written.
 
+### Four-Hump
+
+Rules only (#87, `docs/sandbox/first-lands-mobs.md`). When the rare day draw gives Four-Hump, call `WorldHost.TryFourHump` with the lower left Spot, the players, lit lamps and the World's clock. Zero means the spawn failed. `WorldHost.Tick` moves it and tries the two ordinary encounters. It needs no attack turn. Its aim is the water. At `WorldGuest.MobGone`, draw a dune for `MobAct.Thing` and water for a trip that reached its aim. Neither changes the ground.
+
+- Use `new WorldHost(saved)` to keep personal chests across saves. `WorldGuest.PersonalChests` gives this character's addresses and Spots. Two trips can finish at the same Spot. Open by address with `OpenPersonal`, read `PersonalChest` and take a slot with `TakePersonal`. Close the view when its address disappears. Nothing can be put in or used from there for crafting.
+
 ### Pantomime Camel
 
 Rules only (#87, `docs/sandbox/first-lands-mobs.md`). Call `StepCamels` after each Host tick with the shared `AttackTurns`. The Host owns the warning, loop, capture, two kick strips and the one hit per player. Draw from `Camel.Mouth` to the warned aim, then to the player named by `WorldGuest.CaughtBy`. `Camel.Kick` gives the strips.

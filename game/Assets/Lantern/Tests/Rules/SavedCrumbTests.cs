@@ -52,7 +52,7 @@ namespace Lantern.Tests.Rules
                 saved.Rooms.Unpack(Closed(new byte[] { (byte)'R', 1, 1, (byte)ResidentKind.Crumb }
                     .Concat(BitConverter.GetBytes(at.X)).Concat(BitConverter.GetBytes(at.Y))
                     .Concat(BitConverter.GetBytes(0L)).ToArray()));
-            byte[] old = FileOf(saved).SkipLast(4 + 4 + saved.Residents.Pack().Length).ToArray();
+            byte[] old = FileOf(saved).SkipLast(4 + 4 + 4 + saved.Residents.Pack().Length).ToArray();
             old[5] = 10;
             return Open(Closed(old));
         }
@@ -196,7 +196,8 @@ namespace Lantern.Tests.Rules
         public void ASecondBakerOrARecordInTheWrongPlaceIsDamage()
         {
             SavedWorld saved = Older(true);
-            byte[] file = FileOf(saved).SkipLast(4).ToArray();
+            byte[] file = FileOf(saved).SkipLast(8).ToArray(); // Strip the check and empty personal chest count.
+            file[5] = 11;
             int start = file.Length - saved.Residents.Pack().Length;
             byte[] twice = file.Concat(file.Skip(start + 1)).ToArray();
             twice[start] = 2;
@@ -214,6 +215,50 @@ namespace Lantern.Tests.Rules
 
         // GitHub run 51795277107, with the final version byte (11) and its check number.
         private const string FirstBaker = "TE5UTgELBQCSysVx8agsS4MQaZzP2SigAgAAAAAAAAAAYA+afmLfCAVDcnVtYgAAAAAAAAAADAAQAGIAAAABDAAQAAAAAABiQAKMWAATEsAizYiknWFUHjMEBnv4YLp4VGQkhQBy+hxlj4bAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIADa8QgAA0SYjNQAAAAABAAAAAAAAAA0AAABPAQEAGwUCAgD0V0jwAQAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAsAAAABAAAAAQAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAOBQAAAAIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAA4AAABGAQAAAAAAAAAAKMQDTAoAAABMAQAAAAB+IaoUCgAAAFcBAAAAAMVo/oAAAAAAAAAAAAAAAAgAAABWAQAAePAKZAAAAAAHAAAAUgEA1EU61wcAAAABAQEFAAIAUsI09g==";
+
+        [Test]
+        public void FourHumpVersionTwelveKeepsAnUnopenedChestAndRejectsImpossibleRecords()
+        {
+            // A fixed version 11 World followed by the version 12 count and one private chest.
+            var key = new Guid("4f4ad701-7208-4029-831f-c49019fdf221");
+            var owner = new Guid("d479631b-1641-481c-93a4-c04d54416ab8");
+            var chest = new Chest();
+            chest.Put(1, new Stack(ItemKind.Brick, 3));
+            byte[] packed = chest.Pack();
+            byte[] entry = key.ToByteArray().Concat(owner.ToByteArray()).Concat(BitConverter.GetBytes(4))
+                .Concat(BitConverter.GetBytes(2)).Concat(BitConverter.GetBytes(2.5)).Concat(BitConverter.GetBytes(18))
+                .Concat(BitConverter.GetBytes(packed.Length)).Concat(packed).ToArray();
+            byte[] file = Convert.FromBase64String(FirstBaker).SkipLast(4).ToArray();
+            file[5] = 12;
+            byte[] With(params byte[][] records) => Closed(file.Concat(BitConverter.GetBytes(records.Length))
+                .Concat(records.SelectMany(one => one)).ToArray());
+
+            SavedWorld saved = Open(With(entry));
+            Assert.AreEqual(12, FileOf(saved)[5]);
+            var host = new WorldHost(Open(FileOf(saved)));
+            var body = new Body(4.5f, 3, 1, 2);
+            var wick = new SavedCharacter(owner, "Wick", Bag.ToStartWith());
+            WorldGuest guest = host.JoinHere(1, wick, body);
+            Assert.AreEqual(new Spot(4, 2), guest.PersonalChests[key]);
+            guest.OpenPersonal(key, body);
+            Assert.AreEqual(18, wick.Coins);
+            CollectionAssert.AreEqual(packed, guest.PersonalChest(key).Pack());
+            host.Tick(2.5);
+            Assert.IsEmpty(guest.PersonalChests);
+
+            Assert.Throws<SaveRefusedException>(() => Open(With(entry, entry)));
+            foreach (var (offset, change) in new[]
+            {
+                (0, new byte[16]), (16, new byte[16]), (32, BitConverter.GetBytes(12)),
+                (40, BitConverter.GetBytes(double.NaN)), (40, BitConverter.GetBytes(301.0)),
+                (40, BitConverter.GetBytes(0.0)), (48, BitConverter.GetBytes(-1))
+            })
+            {
+                byte[] bad = entry.ToArray();
+                change.CopyTo(bad, offset);
+                Assert.Throws<SaveRefusedException>(() => Open(With(bad)), offset.ToString());
+            }
+        }
 
         [Test]
         public void TheFirstFileWithTheBakerStillOpens()
