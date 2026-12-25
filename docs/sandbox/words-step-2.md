@@ -271,6 +271,220 @@ As in step 1: two seconds when you come in, never in a fight.
 | `clock.all_in_bed` | Everybody is in bed. The clock runs faster. | |
 | `clock.not_all_in_bed` | {number} of {need} are in bed. | Somebody lies down, others do not |
 
+## 4. Crumb, Peg and a room for them
+
+The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there differs from one here, this one wins. Crumb and Peg are *they*.
+
+### Somebody is knocking
+
+| Key | Text | When |
+|---|---|---|
+| `help.knock` | Somebody knocks. Dig towards it | The first knock. Seven words, no more |
+| `help.wake_thread` | Hold your thread on them | You see a stopped figure |
+| `help.wake` | Hold to give 1 Light | Your thread is on them |
+| `resident.awake` | {name} woke {resident}. | For everybody |
+| `resident.follows` | {resident} comes home with you. | |
+| `resident.waits` | {resident} waits at the first lamp. | There is no free room |
+| `resident.waits.do` | Build a room, and they move in. | Under it |
+| `resident.moved_in` | {resident} has moved in. | For everybody |
+| `resident.fell` | {resident} fell. They are back in the next Bright. | |
+
+**What they say.** At most 12 words. The first one is said once, when they wake; after that one of the others by chance, never the same twice in a row.
+
+| Key | Line |
+|---|---|
+| `crumb.wake` | *"Careful, it's hot. Well. It was hot."* |
+| `crumb.hello_1` | *"Fresh today. I can't promise which today."* |
+| `crumb.hello_2` | *"Show me your pockets. I like pockets."* |
+| `crumb.hello_3` | *"The oven is on. The oven is always on."* |
+| `crumb.hello_4` | *"You look hungry. Everybody looks hungry to me."* |
+| `crumb.no_room` | *"It's a nice lamp. I'm not hinting."* |
+| `peg.wake` | *"Mind the third step. There is no third step."* |
+| `peg.hello_1` | *"If it squeaks, it's working. If it doesn't, call me."* |
+| `peg.hello_2` | *"I measured twice. Then somebody moved the wall."* |
+| `peg.hello_3` | *"Good door, that. I'd know. I was under it."* |
+| `peg.hello_4` | *"Paint first, regret later. That's painting."* |
+| `peg.no_room` | *"I build rooms. I haven't got one. Funny, that."* |
+
+**On the shop's drawing** Crumb says "Mind the third step." That line is Peg's; `crumb.hello_1` fits there.
+
+### What you can ask
+
+| Key | Text | When |
+|---|---|---|
+| `ask.shop` | Shop | |
+| `ask.what_for` | What is this for? | Crumb |
+| `ask.what_now` | What now? | Crumb |
+| `ask.bun` | I can carry the bun. | Crumb, until Peg has it |
+| `ask.door` | Where does your door go? | Peg, until it hangs |
+
+### The shop
+
+| Key | Text | When |
+|---|---|---|
+| `shop.buy` | Buy | Tab and button |
+| `shop.sell` | Sell | Tab |
+| `shop.swap` | Swap | Tab and button |
+| `shop.coins` | You have {number} coins | |
+| `shop.coins.one` | You have 1 coin | |
+| `shop.price` | {number} coins | |
+| `shop.price.one` | 1 coin | |
+| `shop.each` | {number} coins each, {price} for all | |
+| `shop.sell_one` | Sell 1 | |
+| `shop.sell_all` | Sell all {number} | |
+| `shop.just_sold` | Just sold | Over what you can buy back |
+| `shop.just_sold.card` | Same price, until you close the shop. | |
+| `shop.today` | {number} of 5 are still here for you today | Rest potion |
+| `shop.sold` | Sold: {item} | In the corner |
+| `shop.bought` | Bought: {item} | In the corner |
+| `swap.give` | You give 3 of | Left side |
+| `swap.get` | You get 1 of | Right side |
+| `swap.line` | 3 × {item} for 1 × {get} | "×", so that no word needs a plural |
+| `swap.enough` | enough for {number} times | |
+| `swap.enough.one` | enough for once | |
+| `swap.unknown` | And {number} you do not know yet. | |
+| `swap.unknown.one` | And one you do not know yet. | |
+
+**Refusals**
+
+| Key | Text | When |
+|---|---|---|
+| `refuse.coins` | {number} coins short | In place of the price's button |
+| `refuse.coins.one` | 1 coin short | |
+| `refuse.sold_out` | No more for you today. | Five Rest potions |
+| `refuse.sold_out.do` | There are new ones in the next Bright. | Under it |
+| `refuse.sell_ground` | Crumb has enough ground already. | Stone, soil, snow, sand |
+| `refuse.sell_boss` | This is a piece of a boss. Keep it. | |
+| `refuse.sell_quest` | Somebody is waiting for this. | A thing of a Quest: the bun |
+| `refuse.sell_nothing` | You have nothing that Crumb would take. | Sell is empty |
+| `refuse.swap_three` | It takes 3 of the same kind. | A pile of 1 or 2, or Swap is empty |
+| `refuse.peg_buys_nothing` | Peg only sells. Crumb takes everything. | You offer Peg something |
+| `refuse.shop_hit` | The shop closed, because somebody was hit. | You or the Resident |
+
+A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words as everywhere.
+
+### "What is this for?"
+
+| Key | Text | When |
+|---|---|---|
+| `for.have` | You have {number} | |
+| `for.bag` | In your bag: {number} | |
+| `for.chest` | In a chest: {number} | One line for each chest |
+| `for.make` | You make from it | Row 1 |
+| `for.swap` | You can swap it for | Row 2 |
+| `for.wanted` | Somebody wants it | Row 3 |
+| `for.wakes` | It wakes | Row 4 |
+| `for.from` | It comes from | Row 5 |
+| `for.nothing` | nothing | A row without an answer |
+| `for.nobody` | nobody | The same, row 3 |
+| `for.more` | and {number} more | |
+| `for.often` | {mob}, often | Row 5: always or 1 in 3 |
+| `for.rare` | {mob}, with luck | Row 5: rarer |
+| `for.crumb_pays` | Crumb: {number} coins each | Row 3 |
+| `for.crumb_pays.one` | Crumb: 1 coin each | |
+| `for.unknown` | And {number} things you do not know yet. | |
+| `for.unknown.one` | And one thing you do not know yet. | |
+| `for.choose` | Which thing? | You asked Crumb: now choose from your bag |
+| `crumb.for_nothing` | *"No idea. But I'd buy it."* | All five rows are empty |
+
+### What the door tells you
+
+**"Left" is a side here and never "what remains".** So it says *6 to the left,* and elsewhere no line of this section uses "left" for the rest of something.
+
+| Key | Text | When |
+|---|---|---|
+| `room.not_yet` | Not a room yet | Heading |
+| `room.count` | {have} of 8 | |
+| `room.free_coming` | A room! {resident} is coming. | Heading: all eight, somebody waits |
+| `room.free` | A room, and it is free. | Heading: nobody waits |
+| `room.free.do` | Listen for a knock. | Under it |
+| `room.lives` | {resident} lives here | Heading |
+| `room.since` | since Bright {number} | Under it |
+| `room.one_each` | One Resident for each room. | Under it |
+| `room.lives_open` | {resident} stays. But something is open. | Somebody lives here, and a wall is gone |
+
+| Under the picture | Key | Text |
+|---|---|---|
+| The eight names | `room.door` · `room.light` · `room.table` · `room.chair` | Door · Light · Table · Chair |
+| | `room.walls` · `room.back` · `room.size` · `room.safe` | Walls · Back · Size · Safe |
+| What is so | `room.yes` · `room.missing` · `room.open` | yes · missing · open! |
+| | `room.no` · `room.near` · `room.high` · `room.over` | no · too near · {number} high · over 400 |
+
+| Key | Sentence | When, in this order |
+|---|---|---|
+| `room.gap` | Something is open: {way}. | A gap in the Blocks |
+| `room.no_back` | A back wall is missing: {way}. | |
+| `room.too_large` | More than 400 inside, or open somewhere far off. | Too large, no gap found |
+| `room.too_small` | Too small: {number} inside. It needs 30. | |
+| `room.too_low` | Too low. It needs 3 Blocks up to the ceiling. | |
+| `room.no_light` | A light is missing. Any kind will do. | |
+| `room.no_table` | A table is missing. Any kind will do. | |
+| `room.no_chair` | A chair is missing. Any kind will do. | |
+| `room.no_two` | Two things are missing: {thing}, {other}. | Two of the three; the names from above |
+| `room.no_three` | Still missing: a light, a table and a chair. | All three |
+| `room.sick` | Sick ground is only {number} Blocks away. It needs 12. | Not in step 2 |
+| `room.boss` | This place belongs to a boss. Nobody moves in here. | |
+
+**`{way}`** is one of these four, or two of them with a comma: *6 to the left, 3 up.*
+
+| `way.left` | `way.right` | `way.up` | `way.down` |
+|---|---|---|---|
+| {number} to the left | {number} to the right | {number} up | {number} down |
+
+### Back walls and paint
+
+| Key | Text | When |
+|---|---|---|
+| `build.back_wall` | Back wall | Heading of the four |
+| `build.back` | Back | On the build strip |
+| `build.front` | Front | On the build strip |
+| `build.more` | {number} more | How many you can still put up |
+| `help.wall_back` | Work on the back | First time a Block with a back wall is in your hand |
+| `refuse.wall_block` | A Block stands in front of it. | |
+| `refuse.wall_there` | Take the old wall down first. | |
+| `refuse.wall_beside` | It needs a Block or a back wall beside it. | |
+| `refuse.wall_bag` | Your bag has no room for back walls. | One Block would become four |
+| `refuse.wall_none` | You have nothing to make this wall from. | |
+| `help.wall_natural` | This wall gives nothing back | The hammer, in front of a natural wall |
+| `paint.title` | Paint | |
+| `paint.brush` | Brush | |
+| `paint.roller` | Roller | |
+| `paint.scraper` | Scraper | |
+| `paint.enough` | {colour}: enough for {number} Blocks | |
+| `paint.none_of` | No {colour}. Peg sells it. | |
+| `paint.none` | No paint. Peg sells it. | |
+| `refuse.paint` | Paint does not hold here. | |
+| `item.paint_pot` | Pot of paint | Its colour stands beside it |
+| `item.paint_pot.card` | Enough for 30 Blocks or back walls. | |
+
+The names of the colours are `colour.` and [their names](machines-and-building.md#the-27-colours). At a boss's place or the World's edge it is `refuse.protected`, *This has to stay.*
+
+### The two first Quests
+
+**Hand on the bun** (Crumb) and **Hang the door** (Peg). No list, no counter: they say it, and `{place}` is never needed.
+
+| Key | Text | When |
+|---|---|---|
+| `quest.bun` | Hand on the bun | Its name |
+| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, once Peg is awake |
+| `quest.bun.where` | *"It's for Peg. Quick, while it's hot."* | Asked again |
+| `item.bun` | Bun | |
+| `item.bun.card` | For Peg. It stays warm for 5 minutes. | |
+| `item.bun_cold` | Cold bun | |
+| `item.bun_cold.card` | Too late for Peg. Crumb has another. | |
+| `quest.bun.cold` | *"That's a stone. Here. Run this time."* | You bring the cold one back, or ask |
+| `quest.bun.cold_peg` | *"I've hung doors softer than that. Ask for a fresh one."* | You bring Peg a cold one |
+| `help.bun` | Hand over the bun | Near Peg, with a warm one |
+| `quest.bun.done` | *"For me? Still hot! Nobody ever got here hot before."* | Peg |
+| `quest.bun.thanks` | *"It got there. All this time, and it got there."* | Crumb, afterwards |
+| `quest.door` | Hang the door | Its name |
+| `quest.door.ask` | *"I was hanging a door. It hung me. Shall we finish?"* | Peg, once they have a room |
+| `quest.door.where` | *"I marked the frame. Any door will do. A good one."* | Asked again |
+| `help.door_frame` | Hang the door here | Near the marked frame |
+| `quest.door.done` | *"Open. Shut. Open. Oh, that's lovely. Do it again."* | |
+| `quest.reward` | From {resident}: {item}, {number} | One line for each thing |
+| `quest.reward_coins` | From {resident}: {number} coins | |
+
 ## 5. The weapons of the lands, and what is only on paper
 
 *Still to come.*
