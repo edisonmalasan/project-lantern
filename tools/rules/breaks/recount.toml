@@ -1,0 +1,6 @@
+[[break]]
+name = "ice where it did not get away"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = "right - left > CellCast.Hair ?"
+new = "true ?"
+
