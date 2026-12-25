@@ -1,0 +1,569 @@
+[[break]]
+name = "no message may have a thread on a part"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)ThreadTo.LooseEnd) switch"
+new = "(int)ThreadTo.Lamp) switch"
+
+[[break]]
+name = "it hurts from where it was"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "clock), leap.FromX).NewBody"
+new = "clock), leap.X).NewBody"
+
+[[break]]
+name = "coins only leaves out what was swallowed"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "if (coinsOnly)"
+new = "if (false)"
+
+[[break]]
+name = "it always unwinds to the right"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "player.X >= mob.X ? 1 : -1"
+new = "1"
+
+[[break]]
+name = "the arm starts at the middle"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "mob.X + way * mob.Width / 2"
+new = "mob.X"
+
+[[break]]
+name = "it can aim above its head"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "mob.Y + lift"
+new = "mob.Y + mob.Height"
+
+[[break]]
+name = "it can aim below its feet"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "mob.Y - lift"
+new = "mob.Y - mob.Height"
+
+[[break]]
+name = "the arm ignores the player's height"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "Math.Clamp(player.Y,"
+new = "Math.Clamp(mob.Y,"
+
+[[break]]
+name = "a wall on the left is one Block nearer"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "(int)Math.Ceiling(from) - 1"
+new = "(int)Math.Ceiling(from)"
+
+[[break]]
+name = "it passes through a Block at its top"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "y < Height + shape.High / 2"
+new = "y <= Height"
+
+[[break]]
+name = "even a platform stops it"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "world[spot].IsSolid"
+new = "world[spot].CarriesFeet"
+
+[[break]]
+name = "the arm reaches through a shut door"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = " || objects.IsShutDoor(spot)"
+new = ""
+
+[[break]]
+name = "the arm passes through a newly placed Block"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "Free(Math.Clamp((float)seconds * shape.Speed, 0, Warned))"
+new = "Math.Clamp((float)seconds * shape.Speed, 0, Warned)"
+
+[[break]]
+name = "digging makes it reach beyond its warning"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "shape.Speed, 0, Warned"
+new = "shape.Speed, 0, shape.Far"
+
+[[break]]
+name = "its full reach hurts from the beginning"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "(float)seconds * shape.Speed"
+new = "shape.Far"
+
+[[break]]
+name = "it can still hit after the strike"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "seconds > shape.LastsFor"
+new = "seconds > shape.LastsFor + 0.1"
+
+[[break]]
+name = "nothing is safe behind it"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "from : from - far"
+new = "from - far : from"
+
+[[break]]
+name = "it reaches a little too far"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "left + far, Height"
+new = "left + far + 0.25f, Height"
+
+[[break]]
+name = "it hits above the arm"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "left + far, Height + shape.High / 2"
+new = "left + far, Height + shape.High"
+
+[[break]]
+name = "it strikes a player twice"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "&& hit.Add(player)"
+new = ""
+
+[[break]]
+name = "only one player can be hit"
+file = "game/Assets/Lantern/Rules/Arm.cs"
+old = "&& hit.Add(player)"
+new = "&& hit.Count == 0 && hit.Add(player)"
+
+[[break]]
+name = "the arm is shorter than the sheet"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "new ArmShape(far: 4"
+new = "new ArmShape(far: 3"
+
+[[break]]
+name = "the arm is lost one hit early"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "(20, WithArms(2))"
+new = "(30, WithArms(2))"
+
+[[break]]
+name = "the rest does not change"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "(20, WithArms(2))"
+new = "(20, WithArms(1.4f))"
+
+[[break]]
+name = "the lizard has the mummy's health"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "health: 10, hits: 1,\n            hit: 0"
+new = "health: 40, hits: 1,\n            hit: 0"
+
+[[break]]
+name = "the pot does contact damage"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "hit: 0, width: 1, height: 1.5f"
+new = "hit: 10, width: 1, height: 1.5f"
+
+[[break]]
+name = "every Mob trails a bandage"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "it.Kind != MobKind.LooseEnd || "
+new = ""
+
+[[break]]
+name = "the pot has a loose end"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = " || it.Act == MobAct.WoundPot"
+new = ""
+
+[[break]]
+name = "the end trails from the middle"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "(it.Line.Width / 2 + Behind)"
+new = "Behind"
+
+[[break]]
+name = "it trails in front"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "it.FacesRight ? -1 : 1"
+new = "it.FacesRight ? 1 : -1"
+
+[[break]]
+name = "the tip is at its feet"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "it.Line.Height / 2 + 0.5f"
+new = "it.Line.Height / 2"
+
+[[break]]
+name = "the cloth goes through a wall"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "MobSight.IsClear(world, it.X, y, x, y)"
+new = "true"
+
+[[break]]
+name = "it looks one Block too far"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "WindsWithin = 8"
+new = "WindsWithin = 9"
+
+[[break]]
+name = "eight away is too far"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "one.Away <="
+new = "one.Away <"
+
+[[break]]
+name = "the pot need not have room"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = " && MobWalking.CanStand(world, Mob.WoundPot, one.At)"
+new = ""
+
+[[break]]
+name = "it takes the leftmost pot before the nearest"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "OrderBy(one => one.Away)"
+new = "OrderBy(one => one.At.X)"
+
+[[break]]
+name = "ties go right"
+file = "game/Assets/Lantern/Rules/LooseEnd.cs"
+old = "ThenBy(one => one.At.X)"
+new = "ThenByDescending(one => one.At.X)"
+
+[[break]]
+name = "it trusts a tap at an absent Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "if (!CanBeHeld(mob))"
+new = "if (false)"
+
+[[break]]
+name = "it spins during a strike"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "it.Act == MobAct.Strikes || "
+new = ""
+
+[[break]]
+name = "a second player can spin it at once"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "clock < began + LooseEnd.Again"
+new = "clock < began + LooseEnd.SpinFor"
+
+[[break]]
+name = "even a distant tap reaches the tip"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "return MayReachHook(asked, tip.X, tip.Y);"
+new = "return Refusal.None;"
+
+[[break]]
+name = "the wall keeps the mummy"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "LetGoOfWall(mob);"
+new = ""
+
+[[break]]
+name = "wax remains while it spins"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "ComeLoose(mob);"
+new = ""
+
+[[break]]
+name = "the tap takes only nine health"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "Taking(LooseEnd.Cost, clock)"
+new = "Taking(LooseEnd.Cost - 1, clock)"
+
+[[break]]
+name = "the player who tapped gets no share"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "TakingPart.Hit(mob, player);"
+new = ""
+
+[[break]]
+name = "the final tap leaves it spinning at zero"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "if (hurt.Health == 0)"
+new = "if (hurt.Health < 0)"
+
+[[break]]
+name = "it does not tell the other player it spins"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "hurt.Doing(MobAct.Spins, clock)"
+new = "hurt"
+
+[[break]]
+name = "the lizard keeps the old thread"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "EndThreadsOn(ThreadEnd.OnMob(mob));"
+new = ""
+
+[[break]]
+name = "the lizard keeps spinning"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "spunAt.Remove(mob);\n            mobPulledAt"
+new = "mobPulledAt"
+
+[[break]]
+name = "the mummy's fire still hurts the pot"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "fires.Out(HitTarget.Mob(mob));"
+new = ""
+
+[[break]]
+name = "it winds up a Block to the right"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "Mob.WoundPot.BodyAt(at)"
+new = "Mob.WoundPot.BodyAt(new Spot(at.X + 1, at.Y))"
+
+[[break]]
+name = "the spin ends early"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "clock < began + LooseEnd.SpinFor"
+new = "clock < began + 1"
+
+[[break]]
+name = "it stands still after the spin"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "it.Doing(MobAct.Goes, clock)"
+new = "it.Doing(MobAct.Rests, clock)"
+
+[[break]]
+name = "the pot can become a pot again"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "it.Act != MobAct.WoundPot && WindUp"
+new = "WindUp"
+
+[[break]]
+name = "a departed Mob still spins"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "spunAt.Remove(mob);"
+new = ""
+
+[[break]]
+name = "the new pot catches fire"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!newBody && Weapons.BurnOf"
+new = "Weapons.BurnOf"
+
+[[break]]
+name = "the new pot gets the wax"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!newBody && Weapons.BlowOf"
+new = "Weapons.BlowOf"
+
+[[break]]
+name = "the last blow pushes the new pot"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!newBody && !ranApart"
+new = "!ranApart"
+
+[[break]]
+name = "the flame leaps into the next body"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "leap.FromX).NewBody)"
+new = "leap.FromX).NewBody && false)"
+
+[[break]]
+name = "the thread pulls a spinning mummy"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "|| MobsThere[end.Id].Act == MobAct.Spins"
+new = ""
+
+[[break]]
+name = "the Host treats the tip like the body"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "return MaySpin(asked, end.Id);"
+new = "return MayReachMob(asked, end.Id);"
+
+[[break]]
+name = "the Host never ends a spin"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "TendSpins();"
+new = ""
+
+[[break]]
+name = "the Host cannot read a tap at the tip"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "ReadPulled(r, tap: true)"
+new = "ReadPulled(r)"
+
+[[break]]
+name = "the player can hold the tip"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " || end.To == ThreadTo.LooseEnd"
+new = ""
+
+[[break]]
+name = "the player cannot tap the tip"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " && end.To != ThreadTo.LooseEnd"
+new = ""
+
+[[break]]
+name = "the tap has no target number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = " || end.To == ThreadTo.LooseEnd"
+new = ""
+
+[[break]]
+name = "the tip arrives as the body"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ThreadTo.LooseEnd => ThreadEnd.OnLooseEnd"
+new = "ThreadTo.LooseEnd => ThreadEnd.OnMob"
+
+[[break]]
+name = "the pot never arrives"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.WoundPot)"
+new = "(int)MobAct.Spins)"
+
+[[break]]
+name = "putting it down does not end the hop"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = "=> hops.Put(at);"
+new = "{ }"
+
+[[break]]
+name = "it forgets where it is in the air"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = "it.At(here.X, here.Y, it.FacesRight)"
+new = "it.At(here.X, it.Y, it.FacesRight)"
+
+[[break]]
+name = "it forgets to let go of the old aim"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = " || hops.Now == null && it.AimX != 0"
+new = ""
+
+[[break]]
+name = "it hops with its back to the player"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = "target.X >= here.X"
+new = "target.X < here.X"
+
+[[break]]
+name = "it announces a push wherever a pull ends"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = " && before.AimX == after.X"
+new = ""
+
+[[break]]
+name = "it pushes even a player far away"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = "Math.Abs(body.X - player.X)"
+new = "0"
+
+[[break]]
+name = "it pushes a player above it"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = "Math.Abs(body.Y - player.Y)"
+new = "0"
+
+[[break]]
+name = "it misses a player beside it"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = "player.X) > (body.Width"
+new = "player.X) >= (body.Width"
+
+[[break]]
+name = "a player exactly in its middle always goes left"
+file = "game/Assets/Lantern/Rules/WoundPot.cs"
+old = " || player.X == body.X && pot.FacesRight"
+new = ""
+
+[[break]]
+name = "nobody hears of the landing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = "PotLanded?.Invoke(id, mob);"
+new = "{ }"
+
+[[break]]
+name = "a hop on the level goes three far"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = "FarOnlyOverGaps = mob.Hop.Far <= gaps"
+new = "FarOnlyOverGaps = false"
+
+[[break]]
+name = "the others draw a hop of the mummy"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = "Mob its = mob.Line;"
+new = "Mob its = Mob.Of(mob.Kind);"
+
+[[break]]
+name = "a pot's find is certain"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "badLuck.Happens(Odds.SecondThing, null, rolls, luck)"
+new = "true"
+
+[[break]]
+name = "the extra pot gives no coins"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "LandKind.SingingDunes).Place, 2"
+new = "LandKind.SingingDunes).Place, 1"
+
+[[break]]
+name = "there are no bandages in Dunes chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.Jelly, ItemKind.Bandage"
+new = "ItemKind.Jelly"
+
+[[break]]
+name = "there is no Shopping List in Dunes chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.BucketAndSpade, ItemKind.ShoppingList"
+new = "ItemKind.BucketAndSpade"
+
+[[break]]
+name = "the List has no rarity"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = " or ItemKind.ShoppingList"
+new = ""
+
+[[break]]
+name = "a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.WoundPot)"
+new = "(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)"
+
+[[break]]
+name = "a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.WoundPot)"
+new = "(MobAct)reader.ReadByte()"
+
+[[break]]
+name = "the second thing 1 time in 3"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "mob.SecondCount, Odds.SecondThing"
+new = "mob.SecondCount, Odds.Always"
+
+[[break]]
+name = "nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.WoundPot)"
+new = "(int)MobAct.Sleeps)"
+
+[[break]]
+name = "the second blow of the same tick also loses its push"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "return (damage, apart != null,"
+new = "return (damage, apart != null || it.Act == MobAct.BuildsUp && it.Since == clock,"
+
+[[break]]
+name = "a Guest cannot read that it builds"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.WoundPot)"
+new = "(int)MobAct.Flag)"
+
+[[break]]
+name = "no chest of the Dunes has its Bucket and Spade"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "new[] { ItemKind.BucketAndSpade, ItemKind.ShoppingList }"
+new = "new[] { ItemKind.ShoppingList }"
+
+[[break]]
+name = "its feet stay"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "Y - (Line.Height - LineAt(health).Height) / 2,"
+new = "Y,"
+
+[[break]]
+name = "its room is that of its line"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "? Mob.WoundPot : Mob.Of(Kind).At(health);"
+new = "? Mob.WoundPot : Mob.Of(Kind);"
+
+[[break]]
+name = "there is one more thing to hold"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ReadUpTo(reader, (int)ThreadTo.LooseEnd)"
+new = "ReadUpTo(reader, 99)"
