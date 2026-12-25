@@ -1,0 +1,6 @@
+[[break]]
+name = "another colour is another mask too"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'new Face(Mask, Flame, colour)'
+new = 'new Face(default, Flame, colour)'
+
