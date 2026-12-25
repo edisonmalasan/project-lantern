@@ -98,6 +98,36 @@ namespace Lantern.Tests.Rules
             Assert.Greater(floors, 300);
         }
 
+        // Rare, so these seeds are looked for: a narrow bank beside a way down, whose stairs would run into it.
+        [Test]
+        public void ABankBesideAWayDownKeepsItsFaceWhole()
+        {
+            int looked = 0, first = 0;
+            for (int seed = 1; seed <= 5000 && looked < 8; seed++)
+            {
+                if (!BanksBesideAWayDown(MeadowLayout.Draw((ulong)seed)).Any())
+                    continue;
+                looked++;
+                MadeWorld made = MeadowGroundTests.Make(seed);
+                // Another attempt has another Meadow.
+                if (made.Plan.Attempt > 0)
+                    continue;
+                first++;
+                foreach (MeadowPart bank in BanksBesideAWayDown(MeadowGroundTests.LayoutOf(made.Plan)))
+                    Assert.AreNotEqual(BlockKind.None, made.World[new Spot(MeadowGroundTests.ColumnOf(bank, bank.Width - 5), Flat)].Kind, $"seed {seed}: {bank}");
+            }
+            Assert.AreEqual(8, looked);
+            // Stairs that ran into a way down would have the World thrown away.
+            Assert.GreaterOrEqual(first, 4);
+        }
+
+        private static IEnumerable<MeadowPart> BanksBesideAWayDown(MeadowLayout layout)
+        {
+            var ways = new HashSet<int>(layout.Parts.SelectMany(MeadowGroundTests.ShaftOf).SelectMany(x => new[] { x - 1, x, x + 1 }));
+            return layout.Parts.Where(part => part.Form == MeadowForm.Burrow
+                && Enumerable.Range(0, Flat - Lowest + 1).Any(down => ways.Contains(MeadowGroundTests.ColumnOf(part, part.Width - 5 - down))));
+        }
+
         // Nobody goes through it. A Platform lets everybody through.
         internal static bool IsWhole(World world, Spot spot) =>
             world[spot].Kind != BlockKind.None && world[spot].Shape != BlockShape.Platform;

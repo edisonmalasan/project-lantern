@@ -106,6 +106,15 @@ namespace Lantern.Tests.Rules
             AssertFails("C01");
         }
 
+        // Only what is drawn as frame may be one there, as under Neverback's run.
+        [Test]
+        public void AFrameUnderAPieceOfTheSideLandsFailsC01()
+        {
+            SidePart ribs = SideLayout.Draw(plan.Seed, plan.Attempt).SelectMany(side => side.Parts).Single(part => part.Kind == SideKind.Ribs);
+            Put(new Spot(ribs.X + 10, 190 - 3), BlockKind.Frame);
+            AssertFails("C01");
+        }
+
         [Test]
         public void NoCrumbOrTwoOrOneInTheOpenFailsC63()
         {

@@ -282,6 +282,62 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // Snow and sand are only as deep as the piece draws them: under it the land's ground begins.
+        [Test]
+        public void UnderAPieceLiesNeitherSnowNorSand()
+        {
+            foreach (Piece piece in Pieces)
+                for (int i = 0; i < piece.Part.Width; i++)
+                    // Down to the roofs of the highest chambers.
+                    for (int y = Flat + piece.Drawn.Low - 1; y > 176; y--)
+                    {
+                        BlockKind kind = piece.Made.World[new Spot(piece.SpotOf(i, 0).X, y)].Kind;
+                        Assert.IsTrue(kind != BlockKind.Snow && kind != BlockKind.Sand, $"{piece.Of}: {kind} at {i}, row {y}");
+                    }
+        }
+
+        // The arches of the Ribs and the Ringing Wood stand there: a tree would grow through them.
+        [Test]
+        public void NothingGrowsIntoAPicture()
+        {
+            foreach (Piece piece in Pieces)
+                foreach (Find find in piece.Finds.Where(find => find.Kind >= FindKind.Fir))
+                {
+                    int i = Enumerable.Range(0, piece.Part.Width).Single(column => piece.SpotOf(column, 0).X == find.Spot.X);
+                    for (int rise = find.Spot.Y - Flat; rise < find.Spot.Y - Flat + Math.Max(1, find.Size) && rise <= piece.Drawn.High; rise++)
+                        Assert.AreNotEqual('!', piece.Drawn.At(i, rise), $"{piece.Of}: {find} at {i}, {rise}");
+                }
+        }
+
+        [Test]
+        public void APotUnderABlockPassesC05OnlyIfThatIsClearIceAndOneGetsToIt()
+        {
+            // Never one that another test looks at: it is broken.
+            MadeWorld made = WorldMaker.Make(1, WorldRecipe.Larger);
+            SidePart ribs = SideLayout.Draw(made.Plan.Seed, made.Plan.Attempt).SelectMany(side => side.Parts).Single(part => part.Kind == SideKind.Ribs);
+            var pot = new Spot(ribs.Flipped ? ribs.Right - 4 : ribs.X + 4, Flat + 1);
+            Assert.IsTrue(made.Plan.Finds.Any(find => find.Kind == FindKind.Pot && find.Spot == pot));
+            // A heap over it, 5 wide and 2 high, which one can climb. Nothing else may be in it.
+            made.Plan.Finds.RemoveAll(find => find.Spot != pot && Math.Abs(find.Spot.X - pot.X) <= 2 && find.Spot.Y <= pot.Y + 2 && find.Spot.Y >= pot.Y);
+            void Lay(int from, int to, BlockKind kind)
+            {
+                for (int x = pot.X - 2; x <= pot.X + 2; x++)
+                    for (int y = from; y <= to; y++)
+                        if (new Spot(x, y) != pot)
+                            made.World[new Spot(x, y)] = new Block(kind);
+            }
+            string[] Failures() => WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Larger)
+                .Where(line => line.StartsWith("C05:", StringComparison.Ordinal)).ToArray();
+
+            Lay(pot.Y, pot.Y + 1, BlockKind.ClearIce);
+            CollectionAssert.IsEmpty(Failures(), "it lies under clear ice");
+            Lay(pot.Y, pot.Y + 1, BlockKind.CutSandstone);
+            Assert.IsNotEmpty(Failures(), "it lies under sandstone");
+            Lay(pot.Y, pot.Y + 1, BlockKind.ClearIce);
+            Lay(pot.Y + 2, pot.Y + 2, BlockKind.CutSandstone);
+            Assert.IsNotEmpty(Failures(), "nobody gets to the ice");
+        }
+
         [Test]
         public void AnyOtherPotThatNobodyReachesFailsC05()
         {
