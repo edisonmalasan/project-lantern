@@ -284,7 +284,8 @@ namespace Lantern.Rules
                         throw new InvalidDataException($"{resident} lives outside this World.");
                     if (home.Day < 0 || home.Day > clock.Day)
                         throw new InvalidDataException($"{resident} moved in on day {home.Day}, and it is day {clock.Day}.");
-                    read.Add(resident, home);
+                    // The strict order check above already rules out a second home for this Resident.
+                    read[resident] = home;
                 }
                 return read;
             });
