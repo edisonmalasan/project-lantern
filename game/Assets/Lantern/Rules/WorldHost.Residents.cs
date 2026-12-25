@@ -50,7 +50,7 @@ namespace Lantern.Rules
             if (!ResidentWays.Clear(world, at) || !ResidentWays.Stands(world, at)
                 && !ResidentWays.Grip(world, at) && !ResidentWays.Lip(world, at))
                 return null;
-            var ways = new ResidentWays(world, at);
+            var ways = new ResidentWays(world, at, plan.Start.Y);
             Spot? goal = ResidentWays.ByLamp(plan, objects,
                 spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
             return goal is Spot to ? ways.To(to) : null;
@@ -68,7 +68,7 @@ namespace Lantern.Rules
             bool first = true;
             while (true)
             {
-                if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek()))
+                if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek(), plan.Start.Y))
                 {
                     checkWay = false;
                     wayHome = WayToLamp(at);
@@ -84,7 +84,7 @@ namespace Lantern.Rules
                 if (wayHome != null)
                     step = wayHome.Peek();
                 else if (ResidentWays.Clear(world, at))
-                    step = ResidentWays.DownOrOff(world, at);
+                    step = ResidentWays.DownOrOff(world, at, plan.Start.Y);
                 else
                     step = ResidentWays.Escape(world, at);
                 if (step?.Y < 0 || step == null && !ResidentWays.Clear(world, at))

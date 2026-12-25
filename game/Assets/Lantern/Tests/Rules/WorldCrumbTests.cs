@@ -91,6 +91,18 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AGripAboveTheBakerDoesNotAllowAFirstRiseInAir()
+        {
+            BakersShaft();
+            truth[ByBaker(-1, 0)] = default;
+            truth[ByBaker(1, 0)] = default;
+            host.Tick(0.5);
+            Assert.IsNull(host.Crumb.Value.Next);
+            host.Tick(5);
+            Assert.AreEqual(Baker, host.Crumb.Value.Feet);
+        }
+
+        [Test]
         public void AGapInBothWallsNeedsAPlatformAtTheLowerFeet()
         {
             BakersShaft();

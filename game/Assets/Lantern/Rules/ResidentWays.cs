@@ -26,9 +26,12 @@ namespace Lantern.Rules
             Clear(world, Below(at)) && Grip(world, Below(at));
 
         // Without a full route take the bank if possible, otherwise go back down to the grip.
-        internal static Spot? DownOrOff(World world, Spot at)
+        internal static Spot? DownOrOff(World world, Spot at, int exitRow)
         {
-            if (Stands(world, at) || Grip(world, at))
+            if (Stands(world, at))
+                return null;
+            // Closing the exits may itself add two grips. At the lip, retreat one row even then.
+            if (Grip(world, at) && (at.Y != exitRow || !Lip(world, at)))
                 return null;
             if (Lip(world, at))
             {
@@ -49,7 +52,7 @@ namespace Lantern.Rules
             return null;
         }
 
-        internal static bool CanStep(World world, Spot from, Spot to)
+        internal static bool CanStep(World world, Spot from, Spot to, int? exitRow)
         {
             if (!Clear(world, to))
                 return false;
@@ -57,8 +60,10 @@ namespace Lantern.Rules
             {
                 if (from.Y > to.Y)
                     return Grip(world, to);
+                if (from.Y == exitRow && !Stands(world, from) && Lip(world, from))
+                    return false;
                 // A last rise without a new grip needs somewhere to step off.
-                return Grip(world, from) && (Grip(world, to) || Stands(world, to)
+                return Grip(world, from) && (to.Y != exitRow && Grip(world, to) || Stands(world, to)
                     || Stands(world, Beside(to, -1)) || Stands(world, Beside(to, 1)));
             }
             if (from.Y == to.Y)
@@ -69,7 +74,7 @@ namespace Lantern.Rules
             return Stands(world, from) && Stands(world, to) && Clear(world, corner);
         }
 
-        internal ResidentWays(World world, Spot feet)
+        internal ResidentWays(World world, Spot feet, int? exitRow = null)
         {
             var queue = new Queue<Spot>();
             reached.Add(feet, (feet, 0));
@@ -80,7 +85,7 @@ namespace Lantern.Rules
                 void Visit(int dx, int dy)
                 {
                     var to = new Spot(at.X + dx, at.Y + dy);
-                    if (reached.ContainsKey(to) || !CanStep(world, at, to))
+                    if (reached.ContainsKey(to) || !CanStep(world, at, to, exitRow))
                         return;
                     reached.Add(to, (at, reached[at].Steps + 1));
                     queue.Enqueue(to);
@@ -116,7 +121,7 @@ namespace Lantern.Rules
             {
                 int away = plan.Start.X - find.Spot.X;
                 if (find.Kind != FindKind.Lamp || find.Spot.Y != plan.Start.Y || Math.Abs(away) < 3 || Math.Abs(away) > 6
-                    || objects[find.Spot]?.Kind != ObjectKind.Lamp)
+                    || objects[find.Spot] is not { Kind: ObjectKind.Lamp, IsOfTheWorld: true })
                     continue;
                 aim = Beside(find.Spot, Math.Sign(away));
                 if (canStand(aim))
