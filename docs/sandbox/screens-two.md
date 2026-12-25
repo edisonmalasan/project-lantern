@@ -915,7 +915,7 @@ One bun, one bar for each: whoever carries it has the number, the other three th
 5. **`help.door_frame` is there too early.** The mark comes when Peg moves in, while the door still hangs: "Hang the door here" before a door. *Proposal:* only while the frame is empty.
 6. **The reward does not fit as it is worded.** "From Peg: Pot of paint, Kite Blue, 1" needs two lines at the lower right, three pots and the coins seven, and there is room for four. *Proposal:* one new line, "From {resident}" (it is `quest.reward` now), then the usual `pickup.line`; three pots are one line with three patches.
 7. **The PC does not know which three colours it got,** least of all if they are in `Owed`. *Proposal:* the Host says to each player what they got, with the change to "done".
-8. **With a full bag you read of a reward that is not there.** There is no sentence for `Owed`. *Proposal:* `quest.reward_owed`, now "No room yet. It waits for you.", under the lines.
+8. **With a full bag you read of a reward that is not there.** There is no sentence for `Owed`. *Proposal:* `quest.reward_owed`, now "Bag full. It waits.", under the lines.
 9. **The ticket does not say from whom the bun's reward is.** Drawn: from Crumb, whose Quest it is.
 10. **`refuse.peg_buys_nothing`, now `shop.peg_only_sells`, has no moment,** because Peg's page has nothing to sell with. Drawn as a line that is always there; its "when" in the words should say so.
 
@@ -967,7 +967,7 @@ It slides there in 0.5 seconds when the door shuts, and follows you again when t
 
 **The chair.** *"Sit down"*, E or a tap of D-pad up. **In the fight the line shows only while sitting still calms the house (T):** not for whoever has had their turn, and not at a chair that has done its work. A Ghost has it too.
 
-**From outside.** Whoever stands within 3 Blocks before a shutter while the house fights reads *"Keep walking to go in"* (T), in the place of the help line, without a button. They have no bar yet: it comes with the first step inside.
+**From outside.** Whoever stands within 3 Blocks before a shutter while the house fights reads *"Walk on, the door lets you in"* (`help.home_in`), in the place of the help line, without a button. They have no bar yet: it comes with the first step inside.
 
 **It wants to sit down.** A pale broken outline shows where doors and lintels will be (T), for everybody, as long as somebody is in the way. Whoever stands in it reads *"Make room. The house wants to sit down."*
 
@@ -981,14 +981,14 @@ It slides there in 0.5 seconds when the door shuts, and follows you again when t
 
 1. **Nothing says where to stand.** "Within 2 Blocks" decides the fight, and the only hint is one line after it has gone wrong. *Proposal:* the light on the floor is as wide as the rule. The Host's rule stays; only its picture is bound to the number.
 2. **Nobody learns that there are three things.** The bar goes down by a third, but a blow does that too. *Proposal:* the three signs, from the parts that are told anyway.
-3. **A friend outside sees only a shut house.** That a shutter lets in whoever walks against it is not to be guessed, and digging says "Nobody can dig these walls." *Proposal:* a new line, `help.home_in`, "Keep walking to go in".
+3. **A friend outside sees only a shut house.** That a shutter lets in whoever walks against it is not to be guessed, and digging says "Nobody can dig these walls." *Proposal:* a new line, `help.home_in`, now "Walk on, the door lets you in".
 4. **The view is not settled.** If it follows the player, one door is out of the picture, and the friends' rows can lie over the room. *Proposal:* the view above.
 5. **Fetch falls where you stand to hit the stove.** Columns 6 and 7 are the only free place before its door. A bench there takes the blows meant for the stove, and the first one throws it out. *Proposal:* columns 8 to 15. Two things 4 apart still fit.
 6. **One wrong swing throws out the thing you are guarding.** A fetched bench that has the turn goes at any blow. *Proposal:* while it glows, a blow does nothing to it. The Game Designer may want it otherwise: then it must at least look different.
 7. **"Sit down" stands there and does nothing.** Both limits, once for each player and once for each chair, are the Host's, and the ticket tells them to nobody. *Proposal:* the order for the calm names the player and the chair; every PC remembers them until the fight ends.
 8. **"Make room" does not say where.** *Proposal:* the outline. A PC knows the house's place and that it is won, so it can also see by itself whether its own player is in the way.
 9. **By what does a Guest's PC learn that the house has sat down?** `home.yours` is for everybody, once, not on opening, but the ticket names no message for that moment. The Lead should say which one carries it.
-10. **With a full bag** the nails are owed, and no line says so. *Proposal:* the same line as for a Quest's reward. **It must be shorter than I proposed for Peg:** "It comes when your bag has room." takes two lines there, and after three lines of reward there is room for one. "Bag full. More later." fits in one line in all three fonts; only in Verdana and a third longer it takes two.
+10. **With a full bag** the nails are owed, and no line says so. *Proposal:* the same line as for a Quest's reward. **It must be shorter than I proposed for Peg:** "It comes when your bag has room." takes two lines there, and after three lines of reward there is room for one. It is now "Bag full. It waits.", `quest.reward_owed`: one line in all three fonts, also a third longer.
 
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 

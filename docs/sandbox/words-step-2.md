@@ -540,7 +540,7 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 | `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend or a friend's mouse carries the warm bun. If it lies on the ground, you get a new one with `quest.bun.where` |
 | `quest.bun.all` | {name} brought Peg the bun. | For all others |
 | `quest.door.all` | {name} hung Peg's door. | For all others |
-| `quest.reward_owed` | No room yet. It waits for you. | Under the reward, if not all of it had room |
+| `quest.reward_owed` | Bag full. It waits. | Under the reward, if not all of it had room. Also under what Nobody Home gives. One line, so no longer than this |
 | `shop.peg_only_sells` | Peg only sells. Crumb takes everything. | At the foot of Peg's page, always. It refuses nothing |
 | `refuse.bun_chest` | In there it would only be forgotten. | You put the bun into a chest, warm or cold |
 | `for.peg_sells` | Peg sells it: {number} coins | "What is this for?": where it comes from, after `for.crumb_sells` |
@@ -600,6 +600,7 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | `home.won` | Somebody lives here now. | It is won, once: [the line after the boss](people-and-firsts.md#7-one-line-after-each-boss) |
 | `home.wait` | Make room. The house wants to sit down. | Won, and you stand where a wall or a door will be |
 | `home.yours` | The house is yours. Its door says if anything is missing. | It has sat down |
+| `help.home_in` | Walk on, the door lets you in | Help line without a button: you stand outside, within 3 Blocks of a shutter, and the house fights |
 | `refuse.home` | Not while the house fights. | A solid Block inside; and going home, once that exists |
 
 - **After a loss there is no line with "hits"** as for the other bosses: whoever furnished has hit nothing. Less than a quarter: only `home.again`.
