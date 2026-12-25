@@ -1,0 +1,307 @@
+# Nobody's Tracks (#87), docs/sandbox/first-lands-mobs.md.
+
+[[break]]
+name = "a late Guest can be bitten beyond new cover"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "ClearUntil(world, objects, 0, since) >= since && "
+new = ""
+
+[[break]]
+name = "a pair is enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "places.Count != 3"
+new = "places.Count > 3"
+
+[[break]]
+name = "it can spawn on mixed ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "!SandGulp.StandsOnLoose(world, line, at)"
+new = "false"
+
+[[break]]
+name = "only the last member counts against the cap"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "bodies.Add(body);"
+new = ""
+
+[[break]]
+name = "the tracks are bodies on arrival"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "true).Doing(MobAct.Hidden, clock)"
+new = "true).Doing(MobAct.Warns, clock)"
+
+[[break]]
+name = "the player with the larger number wins ties"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "player.Id < nearest.Value.Id"
+new = "player.Id > nearest.Value.Id"
+
+[[break]]
+name = "it waits only five seconds alone"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "pack.LastWarning) + 6"
+new = "pack.LastWarning) + 5"
+
+[[break]]
+name = "it waits at eight instead of ten"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "? -10 : 10"
+new = "? -8 : 8"
+
+[[break]]
+name = "it runs at half speed"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "elapsed * Mob.Of(MobKind.NobodysTracks).Speed"
+new = "elapsed * 3.5"
+
+[[break]]
+name = "the chosen one stops at the flank"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "chosen == id ? 0 : offset"
+new = "offset"
+
+[[break]]
+name = "it goes even after a refused turn"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "if (!turns.TryTake(id, target.Id))"
+new = "if (turns.TryTake(id, target.Id))"
+
+[[break]]
+name = "the warning never ends"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "clock < it.Since + it.Line.Warning"
+new = "clock < it.Since + 10"
+
+[[break]]
+name = "the launch ignores changed ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = " && TrackLeap.CanStart(world, objects, it, target.Body))\n                    {"
+new = ")\n                    {"
+
+[[break]]
+name = "the launch still aims at the warned place"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "TrackLeap.Launch(it, target.Body, clock)"
+new = "TrackLeap.Launch(it, new Body(it.AimX, it.AimY, 1, 1), clock)"
+
+[[break]]
+name = "the pack does not keep the turn"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "pack.Turns = turns;"
+new = "turns.Give(id);"
+
+[[break]]
+name = "a dead attacker keeps its turn"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "if (Attacker == id)"
+new = "if (Attacker != id)"
+
+[[break]]
+name = "nobody gives the turn back"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "Turns?.Give(Attacker);"
+new = ""
+
+[[break]]
+name = "the leap lands at its first tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "until < pack.Leap.Seconds"
+new = "until < 0"
+
+[[break]]
+name = "a wall raised during a leap does not stop it"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "pack.Leap.ClearUntil(world, objects, pack.Flown, until)"
+new = "until"
+
+[[break]]
+name = "the rest takes two seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "it.Since + it.Line.Rest"
+new = "it.Since + 2"
+
+[[break]]
+name = "the fire is still shown on prints"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "it.Under(default).Doing"
+new = "it.Doing"
+
+[[break]]
+name = "blocked prints vanish early"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "pack.BlockedSince.Value + 8"
+new = "pack.BlockedSince.Value + 7"
+
+[[break]]
+name = "blocked prints wait too long"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "pack.BlockedSince.Value + 8"
+new = "pack.BlockedSince.Value + 9"
+
+[[break]]
+name = "the prints float when undercut"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "MobWalking.WhereItLands(world, it.Line, at)"
+new = "at"
+
+[[break]]
+name = "the second defeat pays for the pack"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "++pack.Beaten != 3"
+new = "++pack.Beaten != 2"
+
+[[break]]
+name = "the last defeat forgets earlier help"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "pack.Participants.Add(who.Id);"
+new = "pack.Participants.Clear();"
+
+[[break]]
+name = "those still fighting are paid twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = ".Except(players)"
+new = ""
+
+[[break]]
+name = "a short leap lasts less than a fifth"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "Math.Max(0.2,"
+new = "Math.Max(0.1,"
+
+[[break]]
+name = "leaps go half as fast"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "/ Shape.Speed"
+new = "/ (Shape.Speed / 2)"
+
+[[break]]
+name = "the leap is only one high"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "4 * Shape.High"
+new = "2 * Shape.High"
+
+[[break]]
+name = "movement changes the launch"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "x = strike.FromX;"
+new = "x = strike.X;"
+
+[[break]]
+name = "a leap starts from six away"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "> Shape.Far"
+new = "> Shape.Far + 1"
+
+[[break]]
+name = "only two firm Blocks stop it"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "firm >= 3"
+new = "firm >= 2"
+
+[[break]]
+name = "a strip of three is too short"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "firm >= 3"
+new = "firm >= 4"
+
+[[break]]
+name = "the ceiling does not count"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "world[spot].IsSolid || "
+new = ""
+
+[[break]]
+name = "it bites before launching"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "since < 0 || "
+new = ""
+
+[[break]]
+name = "it bites after landing"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = " || since > Seconds"
+new = ""
+
+[[break]]
+name = "it bites the same player twice"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "&& hit.Add(player)"
+new = ""
+
+[[break]]
+name = "a bite reaches across the room"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "body.Overlaps(here.X - here.Width / 2"
+new = "body.Overlaps(here.X - 20"
+
+[[break]]
+name = "an individual defeat rolls a special"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "if (kind == MobKind.NobodysTracks)"
+new = "if (kind == MobKind.None)"
+
+[[break]]
+name = "only one extra bone"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "new Stack(line.Material, 2)"
+new = "new Stack(line.Material, 1)"
+
+[[break]]
+name = "the special is guaranteed"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "badLuck.Happens(Odds.OfSpecial(Item.Of(line.Special).Rarity), Counter.Mob(line.Special), rolls, luck)"
+new = "true"
+
+[[break]]
+name = "the pack pays an ordinary bone instead"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "new Stack(line.Special, 1)"
+new = "new Stack(line.Material, 1)"
+
+[[break]]
+name = "the last defeat pays nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "if (last && !coinsOnly)"
+new = "if (last && coinsOnly)"
+
+[[break]]
+name = "no bone in the chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.Bone, ItemKind.Bandage"
+new = "ItemKind.Bandage"
+
+[[break]]
+name = "no Thigh Bone in the chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.ShoppingList, ItemKind.ThighBone"
+new = "ItemKind.ShoppingList"
+
+[[break]]
+name = "Thigh Bone has no rarity"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = " or ItemKind.ThighBone"
+new = ""
+
+[[break]]
+name = "there are only ten health per trail"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "health: 20, hits: 2, hit: 26, width: 1.2f"
+new = "health: 10, hits: 2, hit: 26, width: 1.2f"
+
+[[break]]
+name = "the pack leaps with no warning"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "speed: 7, warning: 0.6f, rest: 1,"
+new = "speed: 7, warning: 0.1f, rest: 1,"
+
+[[break]]
+name = "there are no bandages in Dunes chests"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = "ItemKind.Bone, ItemKind.Bandage"
+new = "ItemKind.Bone"
+
+[[break]]
+name = "no chest of the Dunes has its Bucket and Spade"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'new[] { ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThighBone }'
+new = 'new[] { ItemKind.ShoppingList, ItemKind.ThighBone }'
