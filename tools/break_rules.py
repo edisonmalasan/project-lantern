@@ -43,8 +43,8 @@ STOPPED = "\nstopped: too long"
 def run_tests(limit):
     """What rules.py says. It ends in STOPPED if that took longer than the limit."""
     settings = {**os.environ, "TreatWarningsAsErrors": "false"}  # A change may leave unused code behind.
-    # On Windows the lists are short, and the PC has no memory for three at once.
-    run = subprocess.Popen([sys.executable, ROOT / "tools/rules.py", *([] if os.name == "nt" else ["--three"])], env=settings,
+    # On Windows the lists are short, and the PC has no memory for four at once.
+    run = subprocess.Popen([sys.executable, ROOT / "tools/rules.py", *([] if os.name == "nt" else ["--together"])], env=settings,
                            text=True, encoding="utf-8", errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            start_new_session=os.name != "nt")
     try:
