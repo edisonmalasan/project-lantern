@@ -104,7 +104,7 @@ namespace Lantern.Rules
         /// </summary>
         public int? Stops(int player, Body body)
         {
-            if (hurt == null)
+            if (!hurt.Contains(player))
                 for (int i = 0; i < moths.Length; i++)
                     if (moths[i].Flies && body.Touches(moths[i].X, moths[i].Y, Radius))
                     {
