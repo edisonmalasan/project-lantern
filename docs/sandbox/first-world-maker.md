@@ -403,7 +403,7 @@ By the Game Designer, 2026-12-24, after the Gameplay Programmer's count over 100
 | Do trees, glowbuds, lampcaps and heaps come back? | Game Designer | [Decided](#enough-for-four-players): lampcaps and glowbuds grow again, trees do not in step 1, heaps, beds and flat stones are for each player once. The maker does not care |
 | What a pot or a chest holds | Game Designer | [finds](finds.md), rolled when opened |
 | Room each Mob needs (C20) | Mob numbers | As in section 3 |
-| Fall damage | Game Designer | None in the first World |
+| Fall damage | Game Designer | None, in no World and no mode |
 | Do slopes and single steps move well? | #26 | Ceiling slopes on, floor slopes off |
 | Do the Bell's numbers fit the frame in Blocks? | Lead Programmer | Yes: same size as today's room |
 | Does the walker find 400 × 120 fast enough? | Lead Programmer | Yes, if it only looks 11 columns to each side |

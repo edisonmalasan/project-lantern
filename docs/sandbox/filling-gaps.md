@@ -655,7 +655,7 @@ The first two are in [modes and together](modes-and-together.md#what-it-gives). 
 | Thing | Its second rule | Thing | Its second rule |
 |---|---|---|---|
 | *Soft Collar* | rings before a heavy hit | *Air Hose* | air for the friend on your thread |
-| *Latchkey* | a friend on your thread comes home with you | *Soft Landing* | friends within 3 Blocks land softly too |
+| *Latchkey* | a friend on your thread comes home with you | *Soft Landing* | the cushion is 7 wide and lies 6 s, so all four can jump from it |
 | *Luggage Ticket* | the suitcase stays 60 s, and friends may put things in | *Good Catch* | you can fight while you hold the wall |
 | *Lens Cap* | stops two things, not one | *Handrail* | the thread also takes a friend beside you |
 | *Small Fry* | the fish also brings friends their things | *Cold Box* | 10 more places |
