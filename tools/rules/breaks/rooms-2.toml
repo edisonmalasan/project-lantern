@@ -1,0 +1,267 @@
+# Rooms (#90), slice 2: who lives where, when a room is looked at again, and the World's file. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the first Bright is told as 0"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'nearest.Value.Day + 1'
+new = 'nearest.Value.Day'
+
+[[break]]
+name = "of two the first is told, however far"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+
+                .OrderBy(one => Math.Abs(one.Value.Anchor.X - door.X) + Math.Abs(one.Value.Anchor.Y - door.Y)).FirstOrDefault();'''
+new = ' .FirstOrDefault();'
+
+[[break]]
+name = "of two equally near the last is told"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '- door.Y)).FirstOrDefault()'
+new = '- door.Y)).ThenByDescending(one => one.Key).FirstOrDefault()'
+
+[[break]]
+name = "a room is free though somebody lives there"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'report.IsRoom && report.Resident == ResidentKind.None'
+new = 'report.IsRoom'
+
+[[break]]
+name = "whatever has a door is free"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'report.IsRoom && report.Resident == ResidentKind.None'
+new = 'report.Resident == ResidentKind.None'
+
+[[break]]
+name = "nobody may live in a room"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'resident != ResidentKind.None && Enum.IsDefined'
+new = 'Enum.IsDefined'
+
+[[break]]
+name = "somebody unknown may live in a room"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'resident != ResidentKind.None && Enum.IsDefined(typeof(ResidentKind), resident)'
+new = 'resident != ResidentKind.None'
+
+[[break]]
+name = "they move into what is no room"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'if (!found.Report.IsRoom)'
+new = 'if (!found.Report.HasDoor)'
+
+[[break]]
+name = "they move in with others"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'there.Any(one => one != resident)'
+new = 'there.Any(one => false)'
+
+[[break]]
+name = "they move into their own room anew"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+if (there.Count == 0)
+'''
+new = '''
+if (there.Count >= 0)
+'''
+
+[[break]]
+name = "a card does not hear who moves in"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+Inside = found.Inside };
+                OutdateWatches();'''
+new = 'Inside = found.Inside };'
+
+[[break]]
+name = "a card does not hear who moves out"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+            if (did)
+                OutdateWatches();
+'''
+new = ''
+
+[[break]]
+name = "a home is looked at after any change"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'home.Reach?.Has(spot) ?? true'
+new = 'true'
+
+[[break]]
+name = "a home is never looked at again"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'home.Reach?.Has(spot) ?? true'
+new = 'home.Reach == null'
+
+[[break]]
+name = "a card is looked at after any change"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'watch.Reach.Has(spot)'
+new = 'true'
+
+[[break]]
+name = "a card does not hear of bosses"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'public void AllChanged() => OutdateWatches();'
+new = 'public void AllChanged() { }'
+
+[[break]]
+name = "a cut-off corner is still a home"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'if (now == null || now.IsClosed && now.Inside.Count < RoomCheck.Least && !HasDoor(now))'
+new = 'if (now == null)'
+
+[[break]]
+name = "half a room without a door is no home"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'now.IsClosed && now.Inside.Count < RoomCheck.Least && !HasDoor(now)'
+new = 'now.IsClosed && !HasDoor(now)'
+
+[[break]]
+name = "they go to the lowest part, door or not"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'isHome && !best.Value.IsHome'
+new = 'false'
+
+[[break]]
+name = "they go to the last part with a door"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'isHome && !best.Value.IsHome'
+new = 'isHome'
+
+[[break]]
+name = "the part they go to is not the lowest Spot"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+.OrderBy(spot => spot.Y).ThenBy(spot => spot.X).ToList();
+                while'''
+new = '''
+.OrderByDescending(spot => spot.X).ToList();
+                while'''
+
+[[break]]
+name = "the lost wall takes their room with it"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'now == null || now.IsTooLarge ? was : now.Inside'
+new = 'now == null ? was : now.Inside'
+
+[[break]]
+name = "a filled room is forgotten"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'now == null || now.IsTooLarge ? was : now.Inside'
+new = 'now == null || now.IsTooLarge ? new[] { home.Anchor } : now.Inside'
+
+[[break]]
+name = "a card that is shut goes on"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'public void Stop(RoomWatch watch) => watches.Remove(watch);'
+new = 'public void Stop(RoomWatch watch) { }'
+
+[[break]]
+name = "every look is told"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'if (watch.Becomes(found))'
+new = 'if (watch.Becomes(found) || true)'
+
+[[break]]
+name = "a card is looked at in every tick"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'watches.Where(one => one.IsOutdated)'
+new = 'watches'
+
+[[break]]
+name = "the side of a card changes"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'isRight, new Search(world, objects).Beside(asked, isRight), isBossPlace);'
+new = '!isRight, new Search(world, objects).Beside(asked, !isRight), isBossPlace);'
+
+[[break]]
+name = "a hole far off is not heard of"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Bounds(own.Concat(Seen).ToList()).Around(2)'
+new = 'Bounds(own).Around(2)'
+
+[[break]]
+name = "sick ground is not heard of"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Bounds(own).Around(SickNear)'
+new = 'Bounds(own).Around(2)'
+
+[[break]]
+name = "what changed since is not saved"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+            foreach (Home home in homes.Values)
+                Renew(home);
+            return PackedRecord'''
+new = '            return PackedRecord'
+
+[[break]]
+name = "a home outside the World is read"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '!world.Contains(home.Anchor)'
+new = 'false'
+
+[[break]]
+name = "a home from before the World is read"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'home.Day < 0 || '
+new = ''
+
+[[break]]
+name = "a home from tomorrow is read"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = ' || home.Day > clock.Day'
+new = ''
+
+[[break]]
+name = "a resident twice is read"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = 'resident <= last'
+new = 'resident < last'
+
+[[break]]
+name = "residents in any order are read"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '!IsKnown(resident) || resident <= last'
+new = '!IsKnown(resident)'
+
+[[break]]
+name = "an unknown resident is read"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '!IsKnown(resident) || resident <= last'
+new = 'resident <= last'
+
+[[break]]
+name = "homes are not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+if (version >= 10)
+'''
+new = '''
+if (version > 10)
+'''
+
+[[break]]
+name = "homes are looked for in older files"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+if (version >= 10)
+'''
+new = '''
+if (version >= 9)
+'''
+
+[[break]]
+name = "a report is the same whoever lives there"
+file = "game/Assets/Lantern/Rules/RoomReport.cs"
+old = 'NearestGap, NearestMissingBack, Resident, MovedInBright, WaitingResident)'
+new = 'NearestGap, NearestMissingBack)'
+
+[[break]]
+name = "a report is the same wherever a back wall is missing"
+file = "game/Assets/Lantern/Rules/RoomReport.cs"
+old = 'NearestGap, NearestMissingBack, Resident,'
+new = 'NearestGap, Resident,'

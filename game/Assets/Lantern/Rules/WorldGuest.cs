@@ -430,6 +430,7 @@ namespace Lantern.Rules
                 (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.HasEnough)));
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
+                HearDoorAnswer(number, (Refusal)refusal);
             }
             else if (kind == MessageKind.Loose)
                 HearOfLoose(reader);
@@ -439,7 +440,7 @@ namespace Lantern.Rules
                 Follow(Messages.ReadRest(reader));
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
                 && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfFinds(kind, reader)
-                && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader))
+                && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader))
                 HearOfBosses(kind, reader);
         }
 

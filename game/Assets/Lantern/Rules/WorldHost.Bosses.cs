@@ -104,7 +104,12 @@ namespace Lantern.Rules
         /// While this boss does not fight, nobody can dig in these places, nor put a Block or an object there. For a boss that
         /// was set already.
         /// </summary>
-        public void BossKeeps(int boss, params Area[] places) => There(boss).Keeps = places;
+        public void BossKeeps(int boss, params Area[] places)
+        {
+            There(boss).Keeps = places;
+            // No room is in the house of a boss.
+            rooms.AllChanged();
+        }
 
         /// <summary>
         /// It wakes in open land: say so just before SetBoss says that it fights. When it does not fight any longer, all the

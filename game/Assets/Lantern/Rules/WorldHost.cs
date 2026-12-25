@@ -105,6 +105,8 @@ namespace Lantern.Rules
             public int SentTo;
             // What their thread is tied to, and by which request.
             public ThreadEnd Thread;
+            // The door whose card they have open.
+            public RoomWatch Watch;
             public int ThreadNumber;
             // From when on they may tie one again after a cut, from when on a thread may be tied to them, and until when
             // they are pulled at the longest.
@@ -177,11 +179,12 @@ namespace Lantern.Rules
         /// <summary>
         /// bosses: SavedWorld.Bosses. Whoever opens a saved World must give it. Without it nothing that a boss leaves is saved,
         /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps, with finds,
-        /// SavedWorld.Finds, and with plan and id, which say what grows again and what the World maker laid into its chests.
+        /// SavedWorld.Finds, and with plan and id, which say what grows again and what the World maker laid into its chests. And with
+        /// rooms, SavedWorld.Rooms, for who lives where.
         /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
             Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null,
-            WorldFinds finds = null, WorldPlan plan = null, Guid id = default)
+            WorldFinds finds = null, WorldPlan plan = null, Guid id = default, WorldRooms rooms = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -192,6 +195,8 @@ namespace Lantern.Rules
             this.finds = finds ?? new WorldFinds();
             this.plan = plan;
             this.id = id;
+            this.rooms = rooms ?? new WorldRooms(world, objects, new WorldClock());
+            this.rooms.IsBossPlace = IsBossPlace;
             regrowth = new Regrowth(objects, plan);
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
@@ -210,7 +215,7 @@ namespace Lantern.Rules
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
         public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
             : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
-                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id) { }
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms) { }
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
@@ -308,6 +313,7 @@ namespace Lantern.Rules
             if (!guests.TryGetValue(player, out Guest guest))
                 return;
             guests.Remove(player);
+            StopWatching(guest);
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
@@ -404,6 +410,7 @@ namespace Lantern.Rules
             LetThemGetUp();
             TellBossesHealth();
             TellWorn();
+            TellDoors();
             foreach ((int player, Guest guest) in Players())
             {
                 TellBag(guest);
@@ -573,7 +580,8 @@ namespace Lantern.Rules
 
         // Whoever lets go must always be able to.
         private static bool IsFree(MessageKind kind) => kind == MessageKind.LetGo || kind == MessageKind.ShakeOff
-            || kind == MessageKind.BreakOff || kind == MessageKind.StopHeal || kind == MessageKind.StopPassing || kind == MessageKind.Here;
+            || kind == MessageKind.BreakOff || kind == MessageKind.StopHeal || kind == MessageKind.StopPassing || kind == MessageKind.Here
+            || kind == MessageKind.StopWatching;
 
         // A Ghost may tidy its bag and choose a card. What it shot before it fell still hits.
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
@@ -681,6 +689,17 @@ namespace Lantern.Rules
                     bool open = PackedRecord.ReadYesOrNo(r);
                     return asked => UseObject(asked, ObjectRequest.UseDoor(asked.Number, spot, asked.There.X, asked.There.Y, open));
                 }
+                case MessageKind.WatchDoor:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    return asked => WatchDoor(asked, spot);
+                }
+                case MessageKind.StopWatching:
+                    return asked =>
+                    {
+                        StopWatching(asked.Guest);
+                        Finish(asked, Refusal.None);
+                    };
                 case MessageKind.Gather:
                 {
                     Spot spot = Messages.ReadSpot(r);
@@ -1189,6 +1208,7 @@ namespace Lantern.Rules
         private void TellChanged(Spot spot, Guest knows)
         {
             falls.Changed(spot, clock);
+            rooms.ChangedAt(spot);
             byte[] message = null;
             foreach (Guest guest in Everybody())
                 if (guest != knows && guest.Has(Chunk.Of(spot)))

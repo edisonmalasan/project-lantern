@@ -424,6 +424,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.Protected, reed.Guest.BreakWall(new Spot(161, Ground), reed.Body));
             Assert.AreNotEqual(Refusal.None, reed.Guest.TakeObject(Box, reed.Body));
             Assert.AreNotEqual(Refusal.None, reed.Guest.UseDoor(Box, true, reed.Body));
+            Assert.AreEqual(Refusal.NothingThere, reed.Guest.WatchDoor(Box, reed.Body));
+            reed.Guest.StopWatching(reed.Body);
+            Assert.IsNull(reed.Guest.DoorSays);
             Assert.AreNotEqual(Refusal.None, reed.Guest.UseWholeChest(Box, ChestWish.Sort, reed.Body));
             Assert.AreNotEqual(Refusal.None, reed.Guest.MoveInBag(1, 5, false, reed.Body));
             Assert.AreNotEqual(Refusal.None, reed.Guest.Mark(1, true, reed.Body));

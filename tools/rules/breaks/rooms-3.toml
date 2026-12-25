@@ -1,0 +1,281 @@
+# Rooms (#90), slice 3: the card of a door, online. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the Belfry may be a room"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = 'plan != null && plan.Belfry.Contains(spot) || '
+new = ''
+
+[[break]]
+name = "a plot may be a room"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = ' || objects[spot]?.Kind == ObjectKind.EmptyPlot'
+new = ''
+
+[[break]]
+name = "what a boss keeps may be a room"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = 'bosses.Values.Any(there => there.Keeps.Any(place => place.Contains(spot)))'
+new = 'false'
+
+[[break]]
+name = "a new card leaves the old one open"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = '''
+        {
+            StopWatching(asked.Guest);
+'''
+new = '''
+        {
+'''
+
+[[break]]
+name = "a door is watched from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = 'asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach)'
+new = 'asked.IsFarFromThere'
+
+[[break]]
+name = "a door is watched from where they are not"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = 'asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach)'
+new = '!objects.Reaches(asked.There, it, Body.Reach)'
+
+[[break]]
+name = "the card is empty until something changes"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = '''
+asked.There.X);
+                TellDoor(asked.Guest);'''
+new = 'asked.There.X);'
+
+[[break]]
+name = "the Host keeps checking a room after its card is shut"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = '''
+            if (guest.Watch != null)
+                rooms.Stop(guest.Watch);'''
+new = ''
+
+[[break]]
+name = "everybody hears of every door"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = 'if (changed.Contains(guest.Watch))'
+new = 'if (guest.Watch != null)'
+
+[[break]]
+name = "a card outlives its door"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = '''
+writer.Write(watch.Report != null);
+                if (watch.Report != null)'''
+new = '''
+writer.Write(true);
+                if (true)'''
+
+[[break]]
+name = "cards are not told what changes"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            TellDoors();
+'''
+new = ''
+
+[[break]]
+name = "rooms do not hear of Blocks"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            rooms.ChangedAt(spot);
+'''
+new = ''
+
+[[break]]
+name = "rooms do not know the bosses"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            this.rooms.IsBossPlace = IsBossPlace;
+'''
+new = ''
+
+[[break]]
+name = "the World's own rooms are not used"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'saved.Id, saved.Rooms)'
+new = 'saved.Id)'
+
+[[break]]
+name = "shutting a card may come too often"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+
+            || kind == MessageKind.StopWatching;'''
+new = ';'
+
+[[break]]
+name = "shutting a card does nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                        StopWatching(asked.Guest);
+'''
+new = ''
+
+[[break]]
+name = "a card does not hear of a boss who keeps a place"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            rooms.AllChanged();
+'''
+new = ''
+
+[[break]]
+name = "rooms do not hear of new objects"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+            objects.Added += ChangedAt;
+'''
+new = ''
+
+[[break]]
+name = "rooms do not hear of objects that go"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+            objects.Removed += (it, kept) => ChangedAt(it);
+'''
+new = ''
+
+[[break]]
+name = "the door shows a card though it is gone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'watched is Spot door && Objects[door]?.Kind == ObjectKind.Door ? doorSays : null'
+new = 'doorSays'
+
+[[break]]
+name = "unknown ground is asked about"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = '!IsIn || Ground != null && Ground.IsUnknown(spot) ? null'
+new = '!IsIn ? null'
+
+[[break]]
+name = "what is no door is asked about"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'if (it?.Kind != ObjectKind.Door)'
+new = 'if (it == null)'
+
+[[break]]
+name = "an answer to the card before is shown"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'if (door == watched)'
+new = 'if (watched != null)'
+
+[[break]]
+name = "a card that is shut still shows"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = '''
+            watched = null;
+            doorSays = null;'''
+new = '            doorSays = null;'
+
+[[break]]
+name = "nothing open is shut too"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = '''
+            if (watched == null)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "401 Spots are read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'report.Size > RoomCheck.Most || '
+new = ''
+
+[[break]]
+name = "a room higher than large is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'report.Height > report.Size || '
+new = ''
+
+[[break]]
+name = "somebody from before the World is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = ' || report.MovedInBright < 0'
+new = ''
+
+[[break]]
+name = "nobody since a while is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+
+                || report.MovedInBright > 0 != (report.Resident != ResidentKind.None))'''
+new = ')'
+
+[[break]]
+name = "sick ground 13 away is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, RoomCheck.SickNear)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "an unknown resident is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(ResidentKind)ReadUpTo(reader, (int)ResidentKind.Peg)'
+new = '(ResidentKind)reader.ReadByte()'
+
+[[break]]
+name = "the bit of light is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'HasLight = Has(1),'
+new = 'HasLight = false,'
+
+[[break]]
+name = "the bit of table is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'HasTable = Has(2),'
+new = 'HasTable = false,'
+
+[[break]]
+name = "the bit of chair is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'HasChair = Has(3),'
+new = 'HasChair = false,'
+
+[[break]]
+name = "the bit of closed walls is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'WallsClosed = Has(4),'
+new = 'WallsClosed = false,'
+
+[[break]]
+name = "the bit of back walls is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'BackWallsComplete = Has(5),'
+new = 'BackWallsComplete = false,'
+
+[[break]]
+name = "the bit of too large is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'TooLarge = Has(6),'
+new = 'TooLarge = false,'
+
+[[break]]
+name = "the bit of a boss is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'InBossPlace = Has(7),'
+new = 'InBossPlace = false,'
+
+[[break]]
+name = "who waits is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'report.WaitingResident = ReadResident(reader);'
+new = 'ReadResident(reader);'
+
+[[break]]
+name = "the gap and the missing wall are changed about"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+Write(writer, report.NearestGap);
+            Write(writer, report.NearestMissingBack);'''
+new = '''
+Write(writer, report.NearestMissingBack);
+            Write(writer, report.NearestGap);'''

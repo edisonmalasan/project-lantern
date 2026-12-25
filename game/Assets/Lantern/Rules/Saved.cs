@@ -88,6 +88,7 @@ namespace Lantern.Rules
             Packed = new PackedWorld(world);
             Objects = new WorldObjects(world);
             Bosses = new WorldBosses(Clock);
+            Rooms = new WorldRooms(World, Objects, Clock);
         }
 
         /// <summary>What each character has found in it.</summary>
@@ -108,11 +109,15 @@ namespace Lantern.Rules
         /// <summary>What lasts of its bosses. Give it to WorldHost.</summary>
         public readonly WorldBosses Bosses;
 
+        /// <summary>Who lives in which room.</summary>
+        public readonly WorldRooms Rooms;
+
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
         {
             Plan = made.Plan;
             Objects = WorldObjects.Of(made.World, made.Plan);
+            Rooms = new WorldRooms(World, Objects, Clock);
         }
     }
 
