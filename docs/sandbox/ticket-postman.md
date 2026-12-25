@@ -81,17 +81,20 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 
 **The help line teaches it:** `help.letter_bat` with the swing button, from his warning (0.6 s) and while a letter flies your way, until your first letter that went back this night. Only with Steel or a baton ready, never for a Ghost. A letter that lies within reach comes first.
 
-**Who decides:** as everywhere, the PC of whoever swings says that it met the letter. It turns the letter at once in its own picture and sends `ReturnLetter`: which throw, which letter, which use.
+**Who decides:** as everywhere, the PC of whoever swings says that it met the letter. It turns the letter at once in its own picture and sends `ReturnLetter`: which throw, which use, and one bit for each of the three letters it met. **A shot, flame or note that takes one down sends the same;** the Host sees from the use which of the two it was. For that `MothFan.Clear` says which letters, not only how many.
 
 1. The Host works out from the throw where that letter is at that time. The use must be one that counted, still in its hit time, and reach there, with `WeaponHost.Beyond` to spare.
-2. Each letter goes once: turned, taken down, stopped by a moth, or it has hurt somebody. All four look at the same list.
-3. The Host flies it back to where he **is** when it arrives, says `LetterTurned` to the others, and takes the health through the same code as every hit. A letter that comes back when he is gone does nothing.
+2. **One decision for each letter of each throw, in one place on the Host:** turned, taken down, stopped by a moth, it has hurt somebody, or it was laid on the ground. The first that comes counts; everything later gets a no.
+   - **So a hit has to say which letter it was.** `HurtBy.Part` is 0 or 1 today, and 1 means a heavy hit. For his fan alone 2, 3 and 4 are the three letters, each with the usual 34. One throw still hurts a player once: `HurtBefore` counts his throws whole, without the letter.
+   - **The throw closes 0.5 s after its last letter has ended its way** by the Host's clock (GD). Then one that is still free is laid down ([section 3](#3-carry-a-letter-to-its-door)), and no later report turns, stops or takes down any of them.
+   - **A hit whose own time is before the decision still hurts,** as far back as every hit may be (`HurtsBehind`). It changes nothing about the letter.
+3. The Host flies it back to where he **is** when it arrives, says `LetterTurned` to the others (which throw, which letter, turned or only taken down, by whom), and takes the health through the same code as every hit. A letter that comes back when he is gone does nothing.
 4. If the Host says no, the letter is simply gone on that PC. No line.
 
 - **Only swings can send a letter back, each letter once.** One swing may turn two at once.
 - A friend whom the letter had already hit on their own PC stays hit. That is fair on both sides, as with moths.
 
-**Plant:** one letter is turned by two players and hurts him twice · the turned letter goes through a wall · it hurts a player.
+**Plant:** one letter is turned by two players and hurts him twice · the turned letter goes through a wall · it hurts a player · the second letter of a throw hurts the same player again · one is batted after it was laid down · the letter that hit is taken for the heavy hit.
 
 ## 3. Carry a letter to its door
 
@@ -99,7 +102,7 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 
 | Rule | Number |
 |---|---|
-| When a letter lies there | **GD:** after a throw, if none of his lies or is carried. The lowest letter that nobody turned, stopped or was hurt by. It lies on the nearest good ground under where it ended |
+| When a letter lies there | **GD:** after a throw, if none of his lies or is carried. When the throw closes: the lowest letter that nobody turned, took down, stopped or was hurt by. It lies on the nearest good ground under where it ended |
 | How long | 20 s, then he may lose another. **GD:** at most three in all |
 | To take it | E beside it, within 2 Blocks. Not a Ghost. One letter for each player. **What E does first:** hand Peg the bun, then take the letter, then talk or open. The help line shows exactly that; a second press does the next. Not in build mode |
 | Its door | 2 wide, 3 high, on firm flat ground, **12 to 20 Blocks** from the letter |
@@ -120,7 +123,7 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 
 **The gift, in one step on the Host, the moment the carrier is in the door:**
 
-1. The carrier and everybody within 20 Blocks of the door (`Finds.PotReach`), a Ghost too, get what he drops, **each with one stamp more**. It counts for the bad luck of *Returned Post* like a win.
+1. The carrier and everybody within 20 Blocks of the door (`Finds.PotReach`), a Ghost too, get what he drops, **each with one stamp more**. It counts for the bad luck of *Returned Post* like a win. **The odds are those of the hour in which the letter was thrown:** a letter of the Night has the Night's 2 in 25, certain at the 25th, also when it is handed in after dawn. The count of misses is the same one.
 2. If he is still there, he bows for 1.5 s where he stands, cannot be hit, and is gone (`MobEnd.Thanked`). Whether he has kept up does not matter.
 3. The Host raises an event with the carrier: the achievement *Right Address* and Dot's Quest will want it.
 
@@ -170,16 +173,20 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 | Every straight shot of the class Shot: *Returned Post*, *Springbow*, *Stay There* | Flames, moths and notes; the stone of *Nine Skips*; *Snow Roller*; *Ten Drops*, which have their own aim |
 
 - **Everybody's shots turn.** Your own address first; without one, that of a friend whose target has the shortest way from you.
+- **How long a way is, at the throw:** if a shot could fly straight from the thrower to the middle of the target, that straight line. Else the steps of [the search](#one-search-for-all-shots).
 - **Chosen once, at the throw,** by the thrower's PC, as `Aims` of the `Blow` with one entry. A shot already in the air when the address is written flies on straight.
 - No way of 24 Blocks or less: no aim, an ordinary shot.
 
 ### How it flies
 
 1. 0.1 s straight on as aimed. So a shot over the shoulder leaves over the shoulder, and then thinks again.
-2. If nothing stands between it and the middle of its target: straight there. Else to the middle of the next Spot on the way.
-3. Its speed stays what it was at the start. While it follows, it does not fall.
-4. It hits only whom it follows, and passes the others.
-5. It is gone after 24 Blocks of way. If the target is gone first, it flies on straight for what is left of its ordinary life.
+2. If nothing stands between it and the middle of its target: straight there. Else to the middle of the next Spot on the way; if even that is not free, first to the middle of its own. "Nothing between" is always asked for the shot with its width, so it cuts no corner.
+3. **Where the search has no step for it,** more than 24 steps away or shut in, it flies on as it flies, until one of the two in point 2 is true again.
+4. **Every step is swept through the World as it is now,** also while the search is up to 0.1 s old. A Block that has just come ends it, as every shot.
+5. Its speed stays what it was at the start. While it follows, it does not fall.
+6. It hits only whom it follows, and passes the others.
+7. **It is gone after 24 Blocks truly flown, the first 0.1 s included.** So one thrown away from a target 24 far does not reach it: it has a way of 26. That is right; a target 20 far it reaches.
+8. **If the target is gone first, the shot is over at once and hits nobody** (GD). It could hit only the one it follows, and a paper that flies on and passes everybody looks like a fault.
 
 ### One search for all shots
 
@@ -189,11 +196,11 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 
 ### What the Host asks
 
-- **At the use:** the aim stays only if the weapon's shot can turn and that body has an address at that time, anybody's. Otherwise the aim goes, and it is an ordinary shot. Never refuse the use for it.
+- **At the use:** the aim stays only if the weapon's shot can turn and that body has an address at that time, anybody's. Otherwise the aim goes, and it is an ordinary shot. Never refuse the use for it. **Then the thrower hears it too:** today `Used` goes only to the others. When the Host took the aim away, it sends `Used` to the thrower as well, and their PC flies that shot from the throw on as an ordinary one. Or theirs would follow, and the Host judge a straight one.
 - **At the hit:** a shot with an aim is judged as what follows. The target must be the one named. How far: 24, or its speed times the time since, whichever is less, with the spare that `Follows` has today. Damage as always, by its own strength.
 - **On other PCs** each flies the same `Blow` towards the target as it sees it. Only the thrower's PC says that it hit.
 
-**Plant:** any hit writes an address, not only that of *Returned Post* · the address stays on the number of a Mob that is gone · the aim of a flame is kept · a hit on somebody other than the one named counts · the shot cuts the corner through a Block.
+**Plant:** any hit writes an address, not only that of *Returned Post* · the address stays on the number of a Mob that is gone · the aim of a flame is kept · a hit on somebody other than the one named counts · the shot cuts the corner through a Block · the first 0.1 s is not counted in the 24 · the thrower does not hear that the aim is gone · a shot goes through a Block that came after the last search.
 
 ## 6. When he comes
 
@@ -261,10 +268,10 @@ Write the failing example first. Each slice has its Host and Guest and a join; s
 | Slice | Needs | What to prove |
 |---|---|---|
 | **2T-1 · He throws** | – | His line equals the sheets. At 9 a player 1.8 high fits between two letters, at 8 not. He keeps 9 to 11. Three letters meet one player: 34, not 102. A moth of the *Porch Light* stops one |
-| **2T-2 · Bat it back** | 1 | One: 35 left. Two: beaten, drops for whoever batted. Two players, one letter: once. A wall between: nothing. A shot takes it down only. A forged request, for a letter that is elsewhere: no |
-| **2T-3 · To its door** | 1 | A thousand grounds: the door is always 12 to 20 away, on firm flat ground, and he can walk there. Island of 5 Blocks: no letter. All ways to lose the letter. Kettle, bells and box leave him alone, and attack again once he fights. Gift at 20 Blocks yes, at 21 no, once. Bag full: owed. Dawn while it is carried: he goes, the door and the time stay, the gift comes once; a join in between hears of them. Dawn while it lies there: gone. Handed in and lost reach every PC as what they are |
+| **2T-2 · Bat it back** | 1 | One: 35 left. Two: beaten, drops for whoever batted. Two players, one letter: once. A wall between: nothing. A shot takes it down only. A forged request, for a letter that is elsewhere: no. One letter has hit A, and B bats another of the same throw: both count. One is laid down, and a bat for it comes 0.6 s late: no. A hit that comes after the letter was turned, but was before it: 34, and the letter stays turned |
+| **2T-3 · To its door** | 1 | A thousand grounds: the door is always 12 to 20 away, on firm flat ground, and he can walk there. Island of 5 Blocks: no letter. All ways to lose the letter. Kettle, bells and box leave him alone, and attack again once he fights. Gift at 20 Blocks yes, at 21 no, once. Bag full: owed. Handed in after dawn with 24 misses: *Returned Post* comes. Dawn while it is carried: he goes, the door and the time stay, the gift comes once; a join in between hears of them. Dawn while it lies there: gone. Handed in and lost reach every PC as what they are |
 | **2T-4 · The map** | – | Nearest unopened chest, also through rock. One is named: refused, the letter is there. None left: the same. Open it without following: the name goes. Close and reopen the World: the name is there. A file of the version before opens without one |
-| **2T-5 · Returned Post** | `merge/lands-2` | Address at 4.9 s yes, at 5.1 s no. Thrown away from the target, round two corners: it hits. Way of 24 yes, 25 straight on. Target gone in flight. A friend's *Springbow* turns, a flame does not. The Host drops a forged aim, and the shot flies straight. Four players, 32 shots |
+| **2T-5 · Returned Post** | `merge/lands-2` | Address at 4.9 s yes, at 5.1 s no. Thrown away from the target, round two corners: it hits. Way of 24 yes, 25 straight on. Thrown away from a target at 20: hits; at 24: gone after 24. A straight slanting way of 20 with 28 steps: it follows. Target gone in flight: the shot is over, nobody is hit. A Block put into its way between two searches: it ends there. A friend's *Springbow* turns, a flame does not. The Host drops a forged aim, and the shot flies straight. It goes on the thrower's PC too. Four players, 32 shots at one target: at most 10 searches a second for it |
 | **2T-6 · In the night** | 1 to 3, 2R | First at 60 s, next 45 s after the last. Never two. None in the last 60 s. 25 without the bag: the 25th gives it. A Dim without the night: nobody |
 
 **1 to 4 can be built now, 5 when `merge/lands-2` is merged, 6 after 2R.** Row 3 owns `Weapon.cs` and `WeaponHost.cs`, so slice 5 goes to it.
