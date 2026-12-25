@@ -184,9 +184,11 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1, 162.2f);
             Opens(reed);
             Assert.AreEqual(RoomDoor, reed.Guest.DoorSays.Door);
+            byte[] late = reed.ToGuest.Sent.Last(message => message[0] == 131);
             // Both are asked for at once: the answer to the first is for a card that is not open any longer.
             reed.Guest.WatchDoor(RoomDoor, reed.Body);
             Opens(reed, second);
+            reed.Guest.Hear(late);
             Assert.AreEqual(second, reed.Guest.DoorSays.Door);
             int told = CardsTold(reed);
             Becomes(new Spot(RoomX + 1, Ground + 3), default);
