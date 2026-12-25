@@ -136,6 +136,13 @@ namespace Lantern.Tests.Rules
                         if (isCrowded)
                             break;
                         Spot spot = Near();
+                        // Now and then what something stands on, or nothing would ever fall.
+                        WorldObject[] stand = objects.All.Where(it => !it.IsOfTheWorld && it.Chest == null && it.Spot.Y > 0 && at.Reaches(new Spot(it.Spot.X, it.Spot.Y - 1))).ToArray();
+                        if (stand.Length > 0 && random.Next(8) == 0)
+                        {
+                            Spot on = AnyOf(stand).Spot;
+                            spot = new Spot(on.X, on.Y - 1);
+                        }
                         Block before = world[spot];
                         BlockAnswer dug = blocks.Decide(player, BlockRequest.Dig(++number, spot, at.X, at.Y, bag.PowerOf(Tool.Pick), before), at, new Body[0]);
                         if (dug.Refusal != Refusal.None)

@@ -196,7 +196,7 @@ namespace Lantern.Tests.Rules
             }
 
             byte[] backup = disk.Files[Main + ".bak"];
-            disk.Files[Main + ".bak"] = FromVersion(backup, 8);
+            disk.Files[Main + ".bak"] = FromVersion(backup, 9);
             Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
 
             foreach (string name in disk.Files.Keys.ToArray())
@@ -692,7 +692,7 @@ namespace Lantern.Tests.Rules
                 var saves = new Saves(disk);
                 SavedCharacter mine = saves.OpenCharacter(Id).It;
                 // Something is behind what this version knows, as rule 6 says.
-                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 8, 1, 2, 3);
+                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 9, 1, 2, 3);
                 int steps = disk.Steps.Count;
 
                 Refused(SaveRefusal.NewerGame, () => saves.OpenCharacter(Id), ending);

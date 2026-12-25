@@ -248,16 +248,16 @@ namespace Lantern.Tests.Rules
             Stand(ItemKind.Boat, 6);
             Stand(ItemKind.AppleTree, 12);
             Stand(ItemKind.Table, 13);
-            // One beside the place, one over its edge, and one that the World set.
-            Stand(ItemKind.AppleTree, 4);
+            // One over the edge of the place, one on each side of it, and one that the World set.
+            Stand(ItemKind.Boat, 1);
+            Stand(ItemKind.AppleTree, 0);
             Stand(ItemKind.AppleTree, 15);
-            Stand(ItemKind.Boat, 1, 14);
             objects.Put(new WorldObject(ObjectKind.AppleTree, new Spot(11, 10)));
             ground.Remember(Place);
 
             CollectionAssert.AreEqual(new[] { Chunk.Of(new Spot(6, 10)) }, ground.Swallows(Place, Uncle.Swallows));
             Assert.IsEmpty(All(ItemKind.Boat));
-            CollectionAssert.AreEqual(new[] { new Spot(4, 10), new Spot(15, 10) }, All(ItemKind.AppleTree));
+            CollectionAssert.AreEqual(new[] { new Spot(0, 10), new Spot(15, 10) }, All(ItemKind.AppleTree));
             Assert.IsNotNull(objects[new Spot(13, 10)], "the table");
             Assert.AreEqual(ObjectKind.AppleTree, objects[new Spot(11, 10)].Kind, "the World's");
 
@@ -265,13 +265,12 @@ namespace Lantern.Tests.Rules
             Dig(12, 9, 9);
             (_, var changed) = ground.GoesBack(new[] { Standing(12, 9) });
             CollectionAssert.AreEqual(new[] { Chunk.Of(new Spot(6, 10)) }, changed);
-            // The one over the edge finds no ground outside, but its own is this.
             CollectionAssert.AreEqual(new[] { new Spot(1, 10), new Spot(6, 10) }, All(ItemKind.Boat));
             Assert.AreEqual(2, All(ItemKind.AppleTree).Length, "Somebody stands where its ground is to come.");
             Assert.IsFalse(ground.IsWhole);
 
             ground.GoesBack(Nobody);
-            CollectionAssert.AreEqual(new[] { new Spot(4, 10), new Spot(12, 10), new Spot(15, 10) }, All(ItemKind.AppleTree));
+            CollectionAssert.AreEqual(new[] { new Spot(0, 10), new Spot(12, 10), new Spot(15, 10) }, All(ItemKind.AppleTree));
             Assert.IsTrue(ground.IsWhole);
             Assert.IsEmpty(loose.Ids);
             ground.GoesBack(Nobody);
@@ -283,6 +282,9 @@ namespace Lantern.Tests.Rules
         {
             Put(8, 10);
             Stand(ItemKind.Chest, 9);
+            // Lamp and box want firm ground.
+            foreach (int x in new[] { 6, 10 })
+                world[new Spot(x, Grass)] = new Block(BlockKind.Stone);
             ground.Remember(Place);
             ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
             ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
