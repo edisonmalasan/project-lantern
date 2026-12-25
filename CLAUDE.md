@@ -268,6 +268,14 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `WorldHost` does its running apart by itself, at each hit. Whoever moves the Mobs listens to `MobRunsApart` (end its attack and its hop; at `MobStruck` do not push one that is a `MobAct.Flag` or `BuildsUp`), `MobBuildsUp` (its `Hopping` goes on from where it is now; move it only if it falls, is pushed or pulled) and `MobIsWhole` (no rest: its next warning may begin at once).
 - While it is a `Flag` nothing hits it, and the shots of every PC fly through. Its `AimX` and `AimY` say where it comes up. Its picture is still to be written.
 
+### Nobody's Tracks
+
+The pack in `docs/sandbox/first-lands-mobs.md`, for the Host. The game does not use it yet.
+
+- For this draw call `WorldHost.TryTracks` with three proposed Spots, the players and lit lamps. It adds all three or none. Never add a single trail. The fourth set of prints is a drawing only.
+- After each `Tick` call `StepTracks` once with the players as `SeenPlayer`s and the shared `AttackTurns`. The Host moves the pack. `Hidden` means harmless footprints here. Draw the body from `Warns` through `Rests`. A pull may move it as usual.
+- On hearing `Strikes`, keep one `TrackLeap` for that strike, also when joining late. Draw `At` and check `TryHit` with seconds since `MobState.Since`. Stop at the end of the strike. Only the third defeat adds the pack reward. Use `MobTakenAway` for a departure.
+
 ### Loose End
 
 The rules are in `docs/sandbox/first-lands-mobs.md`. The game does not use them yet.
