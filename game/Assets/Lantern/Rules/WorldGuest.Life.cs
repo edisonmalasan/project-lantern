@@ -62,7 +62,12 @@ namespace Lantern.Rules
                     return true;
                 }
                 case MessageKind.LifeGone:
-                    lives.Remove(Messages.ReadAll(reader, r => r.ReadInt32()));
+                    int gone = Messages.ReadAll(reader, r => r.ReadInt32());
+                    lives.Remove(gone);
+                    worn.Remove(gone);
+                    return true;
+                case MessageKind.Worn:
+                    HearOfWorn(reader);
                     return true;
                 case MessageKind.Hurt:
                 {

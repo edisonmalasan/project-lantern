@@ -269,20 +269,6 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
-        /// <summary>Puts on the tool that lies there.</summary>
-        public Refusal Wear(int bagPlace, Body player, WearPlace? wanted = null)
-        {
-            Thing thing = Seen(bagPlace);
-            if (!IsIn || thing == null)
-                return Refusal.Changed;
-            Ask(MessageKind.Wear, player, writer =>
-            {
-                writer.Write((byte)bagPlace);
-                PackedBag.Write(writer, thing);
-            }, Moving.InBag(bagPlace));
-            return Refusal.None;
-        }
-
         public Refusal SortBag(Body player)
         {
             if (!IsIn)

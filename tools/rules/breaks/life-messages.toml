@@ -1027,8 +1027,8 @@ new = '                        { }'
 [[break]]
 name = "whoever left still has health"
 file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
-old = 'lives.Remove(Messages.ReadAll(reader, r => r.ReadInt32()));'
-new = 'Messages.ReadAll(reader, r => r.ReadInt32());'
+old = '                    lives.Remove(gone);'
+new = ''
 
 [[break]]
 name = "a bee hurts whoever says so"

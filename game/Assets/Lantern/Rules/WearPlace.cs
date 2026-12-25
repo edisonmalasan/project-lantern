@@ -47,6 +47,8 @@ namespace Lantern.Rules
 
         public bool Equals(WearPlace other) => Kind == other.Kind && Number == other.Number;
         public override bool Equals(object other) => other is WearPlace place && Equals(place);
+        public static bool operator ==(WearPlace a, WearPlace b) => a.Equals(b);
+        public static bool operator !=(WearPlace a, WearPlace b) => !a.Equals(b);
         public override int GetHashCode() => HashCode.Combine(Kind, Number);
 
         /// <summary>The order in which they are written down.</summary>

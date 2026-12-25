@@ -182,6 +182,8 @@ namespace Lantern.Rules
                 if (one.Value != guest && one.Value.Life != null)
                     guest.Send(AboutLife(one.Key, one.Value));
             TellLives();
+            TellWornTo(guest);
+            TellWorn();
         }
 
         private void LeavesLife(int player, Guest guest)
