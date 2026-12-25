@@ -1,0 +1,20 @@
+# Older entries whose text a branch changed (#74), counted once.
+
+[[break]]
+name = "boss-ground: he remembers nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''            its.Remember(ground);
+'''
+new = ''
+
+[[break]]
+name = "object-files: files say version 3"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = 8;'
+new = 'Version = 3;'
+
+[[break]]
+name = "visits: SaveFile: the version is 8"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = 8;'
+new = 'Version = 1;'
