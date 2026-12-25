@@ -99,7 +99,8 @@ namespace Lantern.Rules
         private void ForgetPart(BossThere there, byte part)
         {
             Weapons.Doors.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);
-            MobStops.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);
+            ForgetStop(HitTarget.BossPart(there.Now.Boss, part));
+            fires.Out(HitTarget.BossPart(there.Now.Boss, part));
             LosePart(there, part);
         }
 

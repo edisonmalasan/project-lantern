@@ -309,6 +309,9 @@ namespace Lantern.Rules
             TakingPart.Forget(player);
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Player == player).ToList())
                 ownHits.Remove(hit);
+            Weapons.Flames.Forget(player);
+            fires.Forget(player);
+            leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
             if (guest.Who == null)
                 return;
@@ -382,6 +385,8 @@ namespace Lantern.Rules
             StepUncles();
             StepBells(passed);
             StepMoths();
+            StepLeaps();
+            StepFires();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -532,7 +537,7 @@ namespace Lantern.Rules
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
-                || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick;
+                || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
@@ -803,6 +808,13 @@ namespace Lantern.Rules
                     Spot spot = Messages.ReadSpot(r);
                     var side = (CellSide)Messages.ReadUpTo(r, (int)CellSide.Slope);
                     return asked => Leave(asked, what, use, spot, side);
+                }
+                case MessageKind.HitFlame:
+                {
+                    int use = r.ReadInt32();
+                    Spot spot = Messages.ReadSpot(r);
+                    var side = (CellSide)Messages.ReadUpTo(r, (int)CellSide.Slope);
+                    return asked => HitFlame(asked, use, spot, side);
                 }
                 case MessageKind.PullOut:
                 {

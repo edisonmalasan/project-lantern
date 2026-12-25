@@ -108,7 +108,9 @@ namespace Lantern.Rules
         Kick = 8,
         /// <summary>To hang the Porch Light or click it off.</summary>
         HoldLamp = 9,
+        /// <summary>To hit a stuck flame.</summary>
+        HitFlame = 10,
         /// <summary>To take the shape of a thing: the Pond on a Stick.</summary>
-        Shape = 10
+        Shape = 11
     }
 }
