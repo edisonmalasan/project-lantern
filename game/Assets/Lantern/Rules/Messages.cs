@@ -54,6 +54,8 @@ namespace Lantern.Rules
         Kick = 41,
         TakeOff = 42,
         UseUp = 43,
+        HoldLamp = 44,
+        StopShot = 45,
 
         // From the Host.
         Welcome = 64,
@@ -104,7 +106,10 @@ namespace Lantern.Rules
         StartsAgain = 109,
         Helpers = 112,
         // 113 is Boss Parts' (#74).
-        Worn = 114
+        Worn = 114,
+        PorchLights = 115,
+        MothsFly = 116,
+        ShotStopped = 117
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -136,7 +141,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 11;
+        public const ushort Version = 12;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -454,6 +459,34 @@ namespace Lantern.Rules
             writer.Write(helper.SentTo.HasValue);
             if (helper.SentTo is Spot spot)
                 Write(writer, spot);
+        }
+
+        public static void Write(BinaryWriter writer, HungLamp lamp)
+        {
+            writer.Write(lamp.Player);
+            writer.Write(lamp.X);
+            writer.Write(lamp.Y);
+            writer.Write(lamp.Since);
+        }
+
+        public static HungLamp ReadHungLamp(BinaryReader reader) =>
+            new HungLamp(reader.ReadInt32(), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
+
+        public static void Write(BinaryWriter writer, MothSwarm swarm)
+        {
+            writer.Write(swarm.Friend);
+            writer.Write((byte)swarm.Moths);
+            writer.Write((byte)swarm.Stops);
+            writer.Write(swarm.Until);
+        }
+
+        public static MothSwarm ReadSwarm(BinaryReader reader)
+        {
+            int friend = reader.ReadInt32();
+            byte moths = ReadUpTo(reader, PorchLight.MostMoths), stops = ReadUpTo(reader, PorchLight.MostStopped);
+            if (stops == 0 || stops > moths)
+                throw new InvalidDataException("No swarm is like that.");
+            return new MothSwarm(friend, moths, stops, ReadTime(reader));
         }
 
         public static HelperState ReadHelper(BinaryReader reader)

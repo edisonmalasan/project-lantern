@@ -216,6 +216,8 @@ namespace Lantern.Rules
                 return answer;
             if (answer.Opens)
                 TellOpened(target);
+            if (target.On != HitOn.Snare)
+                asked.Guest.HitLast = (target.Enemy, clock);
             int damage = Hurt(target, asked.Player, answer.Damage);
             if (answer.Light > 0)
             {
@@ -337,6 +339,7 @@ namespace Lantern.Rules
             foreach (Helper helper in Weapons.Helpers.All.ToArray())
                 if (WhoIs(helper.Owner) is SavedCharacter owner)
                     Weapons.CheckHelper(helper.Owner, owner.Bag);
+            TendPorchLights();
         }
 
         // The whole list of a kind, if anything of it changed. They are short.
@@ -364,6 +367,7 @@ namespace Lantern.Rules
                 flamesTold = flames;
                 TellEverybody(AboutFlames());
             }
+            TellPorchLights();
         }
 
         // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
@@ -373,6 +377,7 @@ namespace Lantern.Rules
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
+            guest.Send(AboutPorchLights());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));
