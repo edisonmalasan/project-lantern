@@ -1,6 +1,6 @@
 # How we draw Project Lantern
 
-Art direction under [decision 74](../decisions.md), 25 December 2026. Applies to every picture, including effects, icons and screens. **Only the Long Meadow trial may be painted before the user judges it.** Earlier passes still tell us which parts fit and which actions read.
+Art direction under [decision 74](../decisions.md), 25 December 2026. Applies to every picture, including effects, icons and screens. **The Long Meadow trial is the direction** (the Producer, 25 December 2026, 21:40, with the changes named in [STATE.md](../STATE.md); the user may still say otherwise). Paint one land at a time, the Long Meadow first. Earlier passes still tell us which parts fit and which actions read.
 
 [Drawing](#drawing-at-game-size) · [Colour and depth](#colour-air-and-depth) · [Light, movement and screens](#light-movement-and-screens) · [Readability](#what-stays-legible) · [Originality](#what-stays-our-own) · [Reuse decisions](#verdict-on-existing-art) · [Designer’s trial](#trial-for-the-designer)
 
