@@ -102,12 +102,6 @@ old = 'y > plan.Surface[x] - deep[x]'
 new = 'y >= plan.Surface[x] - deep[x] - 6'
 
 [[break]]
-name = "no sand at a way"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
-old = '(waysides.Contains(spot) || !world'
-new = '(!world'
-
-[[break]]
 name = "a border strays no further than eight"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
 old = 'BorderStrays = 8'

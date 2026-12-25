@@ -58,8 +58,8 @@ namespace Lantern.Rules
                         continue;
                     // Where a piece stands its drawing says how deep.
                     bool isTop = drawnFrom[x] == 0 && y > plan.Surface[x] - deep[x];
-                    // Sand is never the wall or the ceiling of a way.
-                    if (isTop && BlockType.Of(top).Falls && (waysides.Contains(spot) || !world[new Spot(x, y - 1)].IsSolid))
+                    // Sand lies on something. It is never at a way either: those down from here are between two drawn pieces.
+                    if (isTop && BlockType.Of(top).Falls && !world[new Spot(x, y - 1)].IsSolid)
                         isTop = false;
                     Change(spot, isTop ? top : ground);
                 }
