@@ -479,6 +479,7 @@ namespace Lantern.Tests.Rules
         {
             Spot natural = new Spot(8, 9), built = new Spot(12, 12);
             Dig(saved, 8, 9);
+            saved.World[natural] = saved.World[natural].WallPainted(27);
             WallKind was = saved.World[natural].Wall;
             Assert.AreNotEqual(WallKind.None, was);
             Fight(HostOf(saved), Uncle.Number, Place);
@@ -490,6 +491,7 @@ namespace Lantern.Tests.Rules
             HostOf(opened);
 
             Assert.AreEqual((was, WallKind.None), (opened.World[natural].Wall, opened.World[built].Wall));
+            Assert.AreEqual(27, opened.World[natural].WallPaint);
             int thing = opened.Loose.Ids.Single();
             Assert.AreEqual((ItemKind.BrickWall, 1, built), (opened.Loose[thing].Kind, opened.Loose[thing].Count, opened.Loose.At(thing)));
         }

@@ -76,7 +76,7 @@ namespace Lantern.Rules
                 throw new InvalidDataException($"This is {chunk}, not {wanted}.");
 
             // Everything is read and checked before the World is touched.
-            Block[] blocks = ReadBlocks(reader.BaseStream, version == Version);
+            Block[] blocks = ReadBlocks(reader.BaseStream, version != 1);
             for (int i = 0; i < Spots; i++)
                 if (world.Contains(SpotAt(chunk, i)))
                     world[SpotAt(chunk, i)] = blocks[i];
