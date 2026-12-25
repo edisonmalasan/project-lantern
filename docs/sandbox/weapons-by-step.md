@@ -258,11 +258,11 @@ By the Game Designer, 2026-12-25, for [#80](https://github.com/edisonmalasan/pro
 | **Whom it sees** | Whatever is below it, down to the first Block and 12 at most, and no more than 1.5 to the side, in clear view. The nearest to it; first the Mob you hit last with a baton |
 | **The drop** | It wakes for 0.40 s, then falls 20 a second and bends towards its target by up to 1.5. It hits the first target it meets, or ends at the first Block. 1.4 s later it hangs again. **From one waking to the next at least 2 s** |
 | **An order,** attack held | Does nothing. They are asleep |
-| **Ring one** | **Anybody swinging on a thread** whose body comes within 0.6 of a hanging bell: all that hang drop at once, without waking first, and bend up to **4** to the side. Nobody there: they fall and come back. Once in 3 s for each three |
+| **Ring one** | **Anybody swinging on a thread** whose body comes within 0.6 of a hanging bell: all that hang drop at once, without waking first, and bend up to **4** to the side. Nobody there: they fall and come back. Once in 3 s for each three. Who rings a friend's bells has helped them, as with kicking a Kettle |
 | **Light** | None, as for all Helpers |
 | **Who decides** | The Host, all of it. Only the ringing is said by the PC of who swings |
 
-**Tests:** a ceiling 12 up: it hangs; 13: it floats. A tunnel with a hole in its roof: one floats, two hang. A Mob 1.4 to the side is hit, 1.6 not seen; after ringing 3.9 is hit. Running for 10 s: no drop from a gliding bell. Two swing past within 1 s: one ringing. A Block is put under a bell: it sees nobody.
+**Tests:** a ceiling 12 up: it hangs; 13: it floats. A tunnel with a hole in its roof: one floats, two hang. A Mob 1.4 to the side is hit, 1.6 not seen; after ringing 3.9 is hit. Running for 10 s: no drop from a gliding bell. Two swing past within 1 s: one ringing. A Block is put under a bell and over its player's head: the bell glides down and hangs under it. Under the bell but not over the head: it stays and sees nobody.
 
 #### Under Glass, exactly
 
