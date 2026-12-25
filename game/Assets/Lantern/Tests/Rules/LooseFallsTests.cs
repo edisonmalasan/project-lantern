@@ -306,6 +306,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void FallingSandTakesItsPaintButEachWallKeepsItsOwn([Values] bool lent)
+        {
+            In(Draw("r", "#", ".", "#"));
+            isLent = spot => lent && spot == At(0, 1);
+            world[At(0, 3)] = new Block(BlockKind.Sand, wall: WallKind.Stone).Painted(27).WallPainted(5);
+            world[At(0, 1)] = default(Block).Walled(WallKind.BuiltBrick).WallPainted(12);
+            Dig(0, 2);
+            Until(3);
+            Assert.AreEqual(default(Block).Walled(WallKind.Stone).WallPainted(5), world[At(0, 3)]);
+            Assert.AreEqual(BlockKind.Sand, world[At(0, 1)].Kind);
+            Assert.AreEqual(27, world[At(0, 1)].Paint);
+            Assert.AreEqual(WallKind.BuiltBrick, world[At(0, 1)].Wall);
+            Assert.AreEqual(12, world[At(0, 1)].WallPaint);
+            Assert.AreEqual(lent, world[At(0, 1)].IsPlaced);
+        }
+
+        [Test]
         public void EachWallStaysWhereItIsAndWhoPutTheBlockThereStaysKnown()
         {
             In(Draw("r", "#", ".", "#"));

@@ -95,8 +95,9 @@ namespace Lantern.Rules
                         hung = WallKind.None;
                     if (WallType.Of(hangs).IsBuilt)
                         loose.Add(new Stack(WallType.Of(hangs).Item, 1), spot);
-                    before[spot] = before[spot].Walled(hung);
-                    world[spot] = world[spot].Walled(hung);
+                    if (hung == WallKind.None)
+                        before[spot] = before[spot].Walled(hung);
+                    world[spot] = world[spot].Walled(hung).WallPainted(before[spot].WallPaint);
                     changed.Add(spot);
                     letGo.UnionWith(objects.LetGoOfWall(spot, loose).Select(drop => Chunk.Of(drop.Spot)));
                 }

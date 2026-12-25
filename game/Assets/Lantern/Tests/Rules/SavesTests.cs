@@ -91,7 +91,7 @@ namespace Lantern.Tests.Rules
 
         /// <summary>What versions 4 to 10 added, with nothing in it: to a World, and to a character.</summary>
         private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray(),
-            NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 3]).ToArray();
+            NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 27 + 3]).ToArray();
 
         private static byte[] Closed(byte[] bytes)
         {
@@ -1115,6 +1115,81 @@ namespace Lantern.Tests.Rules
         // Written down on 2026-12-24. Never make them again: they stand for what players already have.
         private const string FirstCharacter = "TE5UTgIBAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAARAAAAQgEBAwEMAAEAAQAAAOMeQ3eNT23y";
         private const string FirstWorld = "TE5UTgEBAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91ck0OAAAAAAAAKAAjAFAAAAABKAAjAAAAAABiYhgFoyEwGgKjITAaAqMhMBoCIy0EGEeah0f9OxoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgI3AEAAAZIlVeWsAAAABKAAjAAEAAABigAAWRhwAIs3AgEOacVQeEgKj4YM9BCChM5p+sIcO46DJP7B4GqVHQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEhn0IMA17H456cDQERkNgNARGQ2A0BEZDADB4CAAAhUNX+1MAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F2QAAAABKAAjAAEAAQBigAJGHAAqzYBDmhEqz4pLflR8NARGQ2DwhgA0/45SoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjIUAoBDgIKRiVHw2B0RAAbPCFAACTx5n1mWaoCA==";
+
+        // GitHub run 51859821748, before paint was saved.
+        private const string BeforePaint = "TE5UTgILBQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAAIAAAAQgMAAEJixR8AAAAAAAAAAAAAAAAAAAAAEwAAAEgBCAAAAE0BAABTofFvAEAIcxYIAAAARwEAAO0m6I4OAAAAUwEAAAAAAAAAADlqqCA5AAAAAAAAQDPkjA==";
+
+        [Test]
+        public void PaintPotsFollowTheCoins()
+        {
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [Main] = Convert.FromBase64String(BeforePaint) });
+            var saves = new Saves(disk);
+            SavedCharacter character = saves.OpenCharacter(Id).It;
+            Assert.AreEqual((57, 59L), (character.Coins, character.SecondsPlayed));
+            for (int colour = 1; colour <= 27; colour++)
+            {
+                Assert.AreEqual(0, character.PaintPots[colour]);
+                character.PaintPots[colour] = (byte)(colour + 2);
+            }
+            saves.Save(character, Evening);
+            byte[] file = disk.Files[Main];
+            Assert.AreEqual(13, file[5]);
+            int first = file.Length - 4 - 3 - 27;
+            Assert.AreEqual(57, BitConverter.ToInt32(file, first - 4));
+            CollectionAssert.AreEqual(Enumerable.Range(3, 27).Select(i => (byte)i), file.Skip(first).Take(27));
+            SavedCharacter again = new Saves(disk).OpenCharacter(Id).It;
+            for (int colour = 1; colour <= 27; colour++)
+                Assert.AreEqual(colour + 2, again.PaintPots[colour]);
+            foreach (int index in new[] { 0, 12, 26 })
+                Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(AsNumber(file, 1, bytes => bytes[first + index] = 30)));
+        }
+
+        [Test]
+        public void TheWorldKeepsAllTheVisitorsOpenPaintPots()
+        {
+            var world = SmallWorld();
+            SavedCharacter visitor = SavedCharacter.Visitor(Character().Pack());
+            world.Visits.Enter(visitor, Other);
+            for (int colour = 1; colour <= 27; colour++)
+                visitor.PaintPots[colour] = (byte)(30 - colour);
+            var disk = new PretendDisk();
+            new Saves(disk).Save(world, Evening);
+            var back = Character();
+            Assert.AreEqual(Entered.AsKept, new Saves(disk).OpenWorld(Id).It.Visits.Enter(back, Guid.NewGuid()));
+            for (int colour = 1; colour <= 27; colour++)
+                Assert.AreEqual(30 - colour, back.PaintPots[colour]);
+        }
+
+        [Test]
+        public void AnUntouchedOldWorldRewritesEveryChunkWithPaintRows([Values] bool incremental)
+        {
+            string name = Id.ToString("N") + ".world";
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [name] = Convert.FromBase64String(FirstWorld) });
+            var saves = new Saves(disk);
+            SavedWorld world = saves.OpenWorld(Id).It;
+            AssertSame(SmallWorld().World, world.World);
+            if (incremental)
+            {
+                SavedCharacter player = Character();
+                world.Visits.Enter(player, Other);
+                var saver = new Saver(saves, player, world);
+                saver.Ask();
+                saver.Continue(Evening, 1);
+                Assert.AreEqual(3, saver.ChunksLeft);
+                saver.Finish(Evening);
+            }
+            else
+                saves.Save(world, Evening);
+            byte[] file = disk.Files[name];
+            Assert.AreEqual(13, file[5]);
+            int offset = NameAt + 1 + "Old Harbour".Length + 8 + 4;
+            foreach (Chunk chunk in world.World.Chunks)
+            {
+                Assert.AreEqual(2, file[offset + 4], chunk.ToString());
+                offset += 4 + BitConverter.ToInt32(file, offset);
+            }
+            AssertSame(SmallWorld().World, new Saves(disk).OpenWorld(Id).It.World);
+        }
 
         [Test]
         public void FilesOfTheFirstVersionStillOpen()

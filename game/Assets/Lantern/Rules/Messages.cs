@@ -172,7 +172,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 44;
+        public const ushort Version = 45;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -325,6 +325,8 @@ namespace Lantern.Rules
             writer.Write((ushort)block.Wall);
             writer.Write((byte)block.Shape);
             writer.Write(block.Marks);
+            writer.Write(block.Paint);
+            writer.Write(block.WallPaint);
         }
 
         public static void Write(BinaryWriter writer, ThreadEnd end)
@@ -1084,7 +1086,7 @@ namespace Lantern.Rules
             byte marks = reader.ReadByte();
             if (!BlockType.IsKnown(kind) || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
                 throw new InvalidDataException("There is no such Block.");
-            return new Block(kind, shape, wall, marks);
+            return new Block(kind, shape, wall, marks, ReadUpTo(reader, Block.LastColour), ReadUpTo(reader, Block.LastColour));
         }
     }
 }

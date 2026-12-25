@@ -1,8 +1,32 @@
 using System;
+using System.IO;
 using System.Linq;
 
 namespace Lantern.Rules
 {
+    /// <summary>What is left in each open pot, by colour 1 to 27. A full pot is still in the bag.</summary>
+    public sealed class PaintPots
+    {
+        public const int Full = 30;
+        private readonly byte[] left = new byte[Block.LastColour];
+
+        public byte this[int colour]
+        {
+            get => left[colour - 1];
+            set => left[colour - 1] = value < Full ? value : throw new ArgumentOutOfRangeException(nameof(value));
+        }
+
+        internal void Write(BinaryWriter writer) => writer.Write(left);
+
+        internal void Read(BinaryReader reader)
+        {
+            for (int colour = 1; colour <= left.Length; colour++)
+                this[colour] = reader.ReadByte();
+        }
+
+        internal void TakeOver(PaintPots other) => other.left.CopyTo(left, 0);
+    }
+
     /// <summary>What a player keeps between two evenings: a World or a character. Saves writes and opens it.</summary>
     public abstract class Saved
     {
@@ -151,6 +175,7 @@ namespace Lantern.Rules
 
         /// <summary>What is theirs and not in the bag now.</summary>
         public readonly Owed Owed = new Owed();
+        public readonly PaintPots PaintPots = new PaintPots();
 
         /// <summary>What Thefts knows of the thief that holds something of theirs now, or null. All of it is in Owed too.</summary>
         internal object Stolen;
@@ -230,13 +255,14 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The other copy of this character counts: everything that must fit together is as it is there. The bag, what is
-        /// owed, the coins, what bosses gave and the bad luck. What they look like is only the player's to say.
+        /// owed, the coins, open paint pots, what bosses gave and the bad luck. What they look like is only the player's to say.
         /// </summary>
         internal void TakeOver(SavedCharacter other)
         {
             Bag.Unpack(other.Bag.Pack());
             Owed.Unpack(other.Owed.Pack());
             Coins = other.Coins;
+            PaintPots.TakeOver(other.PaintPots);
             Gifts.Unpack(other.Gifts.Pack());
             Finds.BadLuck.Unpack(other.Finds.BadLuck.Pack());
         }

@@ -579,14 +579,15 @@ namespace Lantern.Tests.Rules
             Assert.Less(each.Sum(), 120_000);
         }
 
-        // Every Block another than its neighbour, which packs far worse than any World.
+        // Different ground and two unrelated colours at every Spot, which packs far worse than any World.
         [Test]
         public void TheRoughestGroundStaysUnderWhatTheTicketAllows()
         {
             var random = new Random(5);
             for (int y = 0; y < Ground; y++)
                 for (int x = 0; x < truth.Width; x++)
-                    truth[new Spot(x, y)] = new Block((BlockKind)random.Next(2, (int)BlockKind.Glass + 1), (BlockShape)random.Next(3), WallKind.Stone);
+                    truth[new Spot(x, y)] = new Block((BlockKind)random.Next(2, (int)BlockKind.Glass + 1), (BlockShape)random.Next(3), WallKind.Stone)
+                        .Painted((byte)random.Next(1, 28)).WallPainted((byte)random.Next(1, 28));
             Pc reed = Connect(1);
             reed.Guest.Join();
             int most = 0, all = 0;
