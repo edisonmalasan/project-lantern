@@ -327,7 +327,8 @@ namespace Lantern.Tests.Rules
             byte[] awake = FileOf(saved);
             byte[] WithAct(int act)
             {
-                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(4).ToArray();
+                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(8).ToArray(); // Strip the check and empty personal chest count.
+                file[5] = 11;
                 int start = file.Length - saved.Residents.Pack().Length;
                 file[start + 2] = (byte)act;
                 if (act == 0x84)
