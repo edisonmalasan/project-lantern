@@ -73,14 +73,20 @@ namespace Lantern.Rules
                 return (Refusal.NotInTheBag, Array.Empty<Spot>());
 
             var changed = new List<Spot>();
-            bool allProtected = true;
+            // Only what is in reach has a say: a far kept place is not told, and a far open one excuses nothing.
+            bool anyProtected = false, anyOpen = false;
             foreach (Spot spot in spots.OrderBy(at => at.Y).ThenBy(at => at.X))
             {
-                if (IsProtected(spot))
+                if (!player.Reaches(spot))
                     continue;
-                allProtected = false;
+                if (IsProtected(spot))
+                {
+                    anyProtected = true;
+                    continue;
+                }
+                anyOpen = true;
                 Block block = world[spot];
-                if (!player.Reaches(spot) || !Takes(block, side))
+                if (!Takes(block, side))
                     continue;
                 byte was = side == PaintSide.Block ? block.Paint : block.WallPaint;
                 if (was == colour)
@@ -90,7 +96,7 @@ namespace Lantern.Rules
                 world[spot] = side == PaintSide.Block ? block.Painted(colour) : block.WallPainted(colour);
                 changed.Add(spot);
             }
-            return (allProtected ? Refusal.Protected : Refusal.None, changed);
+            return (anyProtected && !anyOpen ? Refusal.Protected : Refusal.None, changed);
         }
     }
 }

@@ -257,6 +257,33 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OnlySpotsInReachSayWhetherAStrokeIsProtected()
+        {
+            bag.Put(1, new Stack(ItemKind.PaintRoller, 1));
+            who.PaintPots[1] = 9;
+            var near = new[] { new Spot(14, 9), new Spot(14, 10), new Spot(15, 10), new Spot(14, 11) };
+            var far = new Spot(20, 10);
+            painting = new Painting(world, objects, at => near.Contains(at) || at == far);
+            var nine = Painting.At(ItemKind.PaintRoller, new Spot(15, 10)).ToArray();
+            foreach (Spot spot in nine.Append(far))
+                world[spot] = Stone;
+
+            Refusal Try(params Spot[] spots)
+            {
+                var stroke = painting.Apply(who, Here, spots, PaintSide.Block, 1);
+                Assert.IsEmpty(stroke.Changed);
+                return stroke.Refusal;
+            }
+            Assert.AreEqual(Refusal.Protected, Try(nine));
+            Assert.AreEqual(Refusal.None, Try(far));
+            Assert.AreEqual(Refusal.None, Try(new Spot(-1, 10)));
+            Assert.AreEqual(Refusal.None, Try());
+            world[Centre] = Stone.Painted(1);
+            Assert.AreEqual(Refusal.None, Try(near[0], Centre));
+            Assert.AreEqual(9, who.PaintPots[1]);
+        }
+
+        [Test]
         public void AThingOfTheRightColourIsNotAPot()
         {
             bag.Put(1, new Stack(ItemKind.Brush, 1));
@@ -284,6 +311,7 @@ namespace Lantern.Tests.Rules
             var unknown = (PaintSide)2;
             Assert.Throws<ArgumentOutOfRangeException>(() => Painting.Takes(Stone, unknown));
             Assert.Throws<ArgumentOutOfRangeException>(() => painting.Apply(who, Here, one, unknown, 1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => painting.Apply(who, Here, Array.Empty<Spot>(), unknown, 1));
             Assert.Throws<ArgumentOutOfRangeException>(() => painting.Apply(who, Here, one, PaintSide.Block, 28));
             foreach (Block block in new[] { default(Block), Stone.Turned(Sickness.Hush), new Block(BlockKind.Frame) })
             {

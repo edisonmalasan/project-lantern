@@ -1,8 +1,8 @@
 [[break]]
 name = "paint costs nine even with only six walls"
 file = "game/Assets/Lantern/Rules/Painting.cs"
-old = "if (!player.Reaches(spot) || !Takes(block, side))\n                    continue;"
-new = "if (!player.Reaches(spot) || !Takes(block, side))\n                {\n                    if (colour != 0) who.PaintPots.Spend(who.Bag, colour);\n                    continue;\n                }"
+old = "if (!Takes(block, side))\n                    continue;"
+new = "if (!Takes(block, side))\n                {\n                    if (colour != 0) who.PaintPots.Spend(who.Bag, colour);\n                    continue;\n                }"
 
 [[break]]
 name = "painting the same colour costs again"
@@ -97,7 +97,7 @@ new = "BlockType.Of(first.Kind).LetsLightThrough"
 [[break]]
 name = "a distant Spot gets paint"
 file = "game/Assets/Lantern/Rules/Painting.cs"
-old = "!player.Reaches(spot) || "
+old = "if (!player.Reaches(spot))\n                    continue;"
 new = ""
 
 [[break]]
@@ -133,7 +133,7 @@ new = ""
 [[break]]
 name = "a patch entirely protected says yes"
 file = "game/Assets/Lantern/Rules/Painting.cs"
-old = "allProtected ? Refusal.Protected : Refusal.None"
+old = "anyProtected && !anyOpen ? Refusal.Protected : Refusal.None"
 new = "Refusal.None"
 
 [[break]]
@@ -151,8 +151,8 @@ new = "ThenByDescending(at => at.X)"
 [[break]]
 name = "one Spot too far spoils the stroke"
 file = "game/Assets/Lantern/Rules/Painting.cs"
-old = "if (!player.Reaches(spot) || !Takes(block, side))"
-new = "if (!player.Reaches(spot)) break;\n                if (!Takes(block, side))"
+old = "if (!player.Reaches(spot))\n                    continue;"
+new = "if (!player.Reaches(spot))\n                    break;"
 
 [[break]]
 name = "colour 28 gets as far as the bag"
@@ -291,3 +291,27 @@ name = "Scraper stacks up to 99"
 file = "game/Assets/Lantern/Rules/Item.cs"
 old = "\"Scraper\", ItemGroup.Other, 2, 1"
 new = "\"Scraper\", ItemGroup.Other, 2, Some"
+
+[[break]]
+name = "open ground out of reach excuses a protected patch"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (!player.Reaches(spot))\n                    continue;"
+new = "if (!player.Reaches(spot))\n                {\n                    anyOpen = true;\n                    continue;\n                }"
+
+[[break]]
+name = "a protected place out of reach is told"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "if (!player.Reaches(spot))\n                    continue;"
+new = "if (!player.Reaches(spot))\n                {\n                    anyProtected |= IsProtected(spot);\n                    continue;\n                }"
+
+[[break]]
+name = "an empty stroke counts as protected"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "anyProtected && !anyOpen"
+new = "!anyOpen"
+
+[[break]]
+name = "one protected Spot refuses the whole stroke"
+file = "game/Assets/Lantern/Rules/Painting.cs"
+old = "anyProtected && !anyOpen"
+new = "anyProtected"
