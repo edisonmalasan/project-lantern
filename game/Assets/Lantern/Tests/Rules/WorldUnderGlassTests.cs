@@ -806,5 +806,31 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(MobAct.InJar, reed.Guest.Mobs[mob].Act, $"{none}");
             }
         }
+
+        [Test]
+        public void ARingReachesTheLegsOfAKindShadeWhoseHeadIsTooHigh()
+        {
+            Pc reed = Glazier();
+            int mob = Dummy(163), bird = Bird(167.2f);
+            Mobs.Set(bird, Mobs[bird].With(60_000));
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            Assert.AreEqual(0, Lost(bird));
+            Strikes(reed, mob);
+            Assert.Greater(Lost(bird), 0);
+        }
+
+        [Test]
+        public void ADraggedJarRunsIntoTheLegsOfAKindShade()
+        {
+            Pc reed = Glazier();
+            int bird = Bird(166);
+            Mobs.Set(bird, Mobs[bird].With(60_000));
+            int mob = CaughtAndHeldFrom(reed, 170);
+            Assert.AreEqual(0, Lost(bird));
+            Ticks(25);
+            Assert.AreEqual(166, Mobs[mob].X, 0.01f);
+            Assert.Greater(Lost(bird), 0);
+        }
     }
 }

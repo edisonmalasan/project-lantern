@@ -601,11 +601,29 @@ new = 'it.Act == MobAct.Spins'
 [[break]]
 name = "the glass falls on the wound pot"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (!ranApart && !newBody && '
-new = 'if (!ranApart && '
+old = 'if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass'
+new = 'if (Weapons.BlowOf(asked.Player, hit.Use) is Blow glass'
 
 [[break]]
-name = "the glass falls on the flag"
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (!ranApart && !newBody && '
-new = 'if (!newBody && '
+name = "a ring misses the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'in WhatHelpersSee(at)'
+new = 'in WhatHelpersSee()'
+
+[[break]]
+name = "a dragged jar goes through the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'in WhatHelpersSee(room)'
+new = 'in WhatHelpersSee()'
+
+[[break]]
+name = "the lamps flash past the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = '.SelectMany(WithLegs)'
+new = ''
+
+[[break]]
+name = "the trails leave one in its jar"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = 'MobAct.Rests or MobAct.InJar'
+new = 'MobAct.Rests'

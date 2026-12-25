@@ -75,7 +75,7 @@ namespace Lantern.Rules
         private void RingOut(GlassJar jar, Body at, int player, bool byHelper)
         {
             int wearer = EnemyOf(jar.On);
-            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee())
+            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee(at))
             {
                 bool isWearer = enemy == wearer;
                 if (isWearer ? jar.Caught != null : !UnderGlass.Reaches(world, at, body))
@@ -136,7 +136,7 @@ namespace Lantern.Rules
         private void BumpsIntoFriends(GlassJar jar, Body room, bool right)
         {
             int player = jar.Dragger.Value;
-            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee())
+            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee(room))
             {
                 if (target.On != HitOn.Mob || target.Equals(jar.On) || !MobsThere.Has(target.Number)
                     || !body.Overlaps(room.X - room.Width / 2, room.Y - room.Height / 2, room.X + room.Width / 2, room.Y + room.Height / 2)
