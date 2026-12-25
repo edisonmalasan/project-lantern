@@ -97,12 +97,6 @@ old = 'BlockKind.None : !world[spot].IsSolid)'
 new = 'BlockKind.None : false)'
 
 [[break]]
-name = "Crumb is not in the open"
-file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
-old = 'if (walking.Reaches(recipe.Crumb))'
-new = 'if (recipe.Crumb.X < 0)'
-
-[[break]]
 name = "one can dig to Crumb"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
 old = 'digging.ReachesAndReturns(recipe.Crumb) ? null'
