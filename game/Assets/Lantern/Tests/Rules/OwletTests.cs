@@ -191,6 +191,12 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i < 6; i++)
                 other.Passes(world, 0.05);
             Assert.AreEqual((one.Body.X, one.Body.Y), (other.Body.X, other.Body.Y));
+
+            // Pictures no step of its own fits into: what is left over counts for the next one.
+            Swoop sixty = SwoopAt(OwletAt(24, 7), Player(20));
+            for (int i = 0; i < 18; i++)
+                sixty.Passes(world, 1.0 / 60);
+            Assert.AreEqual((one.Body.X, one.Body.Y), (sixty.Body.X, sixty.Body.Y));
         }
 
         [Test]
@@ -230,6 +236,26 @@ namespace Lantern.Tests.Rules
                     hurt.Add(2);
             }
             CollectionAssert.AreEqual(new[] { 1, 2 }, hurt);
+        }
+
+        [Test]
+        public void ItHurtsWhomItPassedDuringOneLongPicture()
+        {
+            Swoop swoop = SwoopAt(OwletAt(24, 7), Player(20));
+            swoop.Passes(world, 5);
+            Assert.IsTrue(swoop.IsOver);
+            Assert.IsFalse(swoop.Body.Overlaps(19, 1, 21, 3), "It is far from there by now.");
+            Assert.IsTrue(swoop.TryHit(1, Player(20)));
+        }
+
+        [Test]
+        public void WhereItWasBeforeItHurtsNobody()
+        {
+            Swoop swoop = SwoopAt(OwletAt(24, 7), Player(20));
+            while (swoop.Body.X > 17)
+                swoop.Passes(world, 0.05);
+            Assert.IsFalse(swoop.IsOver);
+            Assert.IsFalse(swoop.TryHit(1, Player(20)));
         }
 
         [Test]
