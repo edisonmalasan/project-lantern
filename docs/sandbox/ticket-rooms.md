@@ -171,20 +171,20 @@ Returned for any door check (and sent over the network to Guests):
 
 ---
 
-## Questions for the Game Designer (with smallest sensible answers to build on)
+## Game Designer decisions (2026-12-25)
 
 1. **Natural back walls in a room:** Do natural cave walls (`Stone`, `FrozenSoil`, `Sandstone`) count for a room, or only built back walls (since Mobs still spawn in front of natural walls)?
-   - *Build on meanwhile:* **only built back walls** (`WallType.IsBuilt`, including `BuiltGlass`) count.
+   - **Decided.** **only built back walls** (`WallType.IsBuilt`, including `BuiltGlass`) count.
 2. **Height "at least 3 high":** Must every column of the room be 3 high, or at least one continuous vertical span of 3 interior Spots?
-   - *Build on meanwhile:* **tallest continuous vertical span ≥ 3** (so a room with a 2-high doorway alcove or sloped roof still passes, while a 15 × 2 corridor of 30 cells fails with `Height == 2`).
+   - **Decided.** **tallest continuous vertical span ≥ 3** (so a room with a 2-high doorway alcove or sloped roof still passes, while a 15 × 2 corridor of 30 cells fails with `Height == 2`).
 3. **What counts as a table, chair or light in step 2:** Does a `Workbench` count as a table, or a `Bed` as a chair, or a wild `Lampcap` as a light?
-   - *Build on meanwhile:* `Table` only for table; `Chair` only for chair; `Lamp`, `LampPost`, `PaperLantern`, `PearlLamp` for light (all via data flags on `ObjectType` so later furniture sets need no code).
+   - **Decided.** `Table` only for table; `Chair` only for chair; `Lamp`, `LampPost`, `PaperLantern`, `PearlLamp` for light (all via data flags on `ObjectType` so later furniture sets need no code).
 4. **Gap vs "over 400":** How wide can a wall gap be before the room counts as "over 400 / open somewhere far off"?
-   - *Build on meanwhile:* **1-Block or 2-Block** pinches bordering `OpenOutside` whose closing bounds the room within ≤ 400 cells count as gaps (`room.gap`); wider openings (3+ Blocks) or enclosed halls > 400 cells report `room.too_large`.
+   - **Decided.** **1-Block or 2-Block** pinches bordering `OpenOutside` whose closing bounds the room within ≤ 400 cells count as gaps (`room.gap`); wider openings (3+ Blocks) or enclosed halls > 400 cells report `room.too_large`.
 5. **Sick-ground distance metric:** Euclidean (`dx² + dy² <= 144`) or Chebyshev (`max(|dx|, |dy|) <= 12`)?
-   - *Build on meanwhile:* **Euclidean** (`<= 12` from any interior Spot, matching `LampsKeepOff = 12` and `StationsNear = 16`).
+   - **Decided.** **Euclidean** (`<= 12` from any interior Spot, matching `LampsKeepOff = 12` and `StationsNear = 16`).
 6. **Two-line reason order when a room fails:** Confirm the 8-row priority order from `screens-two.md` / `words-step-2.md`: (1) gap, (2) missing back wall, (3) > 400, (4) < 30, (5) < 3 high, (6) missing door/light/table/chair (combined when 2 or 3 of light/table/chair are missing via `room.no_two` / `room.no_three`), (7) sick ground, (8) boss's place.
-   - *Build on meanwhile:* use that exact order from `words-step-2.md`.
+   - **Decided.** use that exact order from `words-step-2.md`. When a gap can be located, count the furniture on the inside up to the gap. A chair just outside it cannot help.
 
 ---
 
