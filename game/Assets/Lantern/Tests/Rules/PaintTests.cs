@@ -41,5 +41,120 @@ namespace Lantern.Tests.Rules
                 Painting.At(ItemKind.PaintRoller, centre));
             Assert.Throws<ArgumentOutOfRangeException>(() => Painting.At(ItemKind.SnowRoller, centre).ToArray());
         }
+
+        private World world;
+        private WorldObjects objects;
+        private Painting painting;
+        private SavedCharacter who;
+        private Bag bag;
+        private static readonly Body Here = new Body(10.5f, 10.5f, 1, 2);
+        private static readonly Spot Centre = new Spot(10, 10);
+        private static readonly Block Stone = new Block(BlockKind.Stone, wall: WallKind.Stone);
+        private static Stack Pots(byte colour, int count = 1) => new Stack(new Thing(ItemKind.PaintPot, colour: colour), count);
+
+        [SetUp]
+        public void Ready()
+        {
+            world = new World(25, 25);
+            objects = new WorldObjects(world);
+            painting = new Painting(world, objects);
+            bag = new Bag();
+            who = new SavedCharacter(Guid.NewGuid(), "Reed", bag);
+            world[Centre] = Stone;
+        }
+
+        [Test]
+        public void AStrokeNeedsTheRightToolEvenWithAnOpenPot()
+        {
+            who.PaintPots[1] = 4;
+            var one = new[] { Centre };
+            var before = world[Centre] = Stone.Painted(2);
+            Refusal Try(byte colour) => painting.Apply(who, Here, one, PaintSide.Block, colour).Refusal;
+            Assert.AreEqual(Refusal.NotInTheBag, Try(1));
+            Assert.AreEqual(Refusal.NotInTheBag, Try(0));
+            bag.Put(1, new Stack(ItemKind.Scraper, 1));
+            Assert.AreEqual(Refusal.NotInTheBag, Try(1));
+            bag.Put(1, new Stack(ItemKind.Brush, 1));
+            Assert.AreEqual(Refusal.NotInTheBag, Try(0));
+            Assert.AreEqual(before, world[Centre]);
+            Assert.AreEqual(4, who.PaintPots[1]);
+            Assert.AreEqual(Refusal.None, Try(1));
+            Assert.AreEqual(Stone.Painted(1), world[Centre]);
+            Assert.AreEqual(3, who.PaintPots[1]);
+        }
+
+        [Test]
+        public void ABrushReachesFiveButNotFiveAndAHundredth()
+        {
+            bag.Put(1, new Stack(ItemKind.Brush, 1));
+            bag.Put(2, Pots(27));
+            var far = new Spot(15, 10);
+            world[far] = Stone;
+            var one = new[] { far };
+            Assert.IsEmpty(painting.Apply(who, new Body(10.49f, 10.5f, 1, 2), one, PaintSide.Block, 27).Changed);
+            Assert.AreEqual(Stone, world[far]);
+            Assert.AreEqual(Pots(27), bag[2]);
+            CollectionAssert.AreEqual(one, painting.Apply(who, Here, one, PaintSide.Block, 27).Changed);
+            Assert.AreEqual(Stone.Painted(27), world[far]);
+            Assert.IsTrue(bag[2].IsNothing);
+            Assert.AreEqual(29, who.PaintPots[27]);
+        }
+
+        [Test]
+        public void TheRollerAtTheFloorPaysForSixWallsAndNoFloor()
+        {
+            bag.Put(1, new Stack(ItemKind.PaintRoller, 1));
+            bag.Put(2, Pots(25));
+            var nine = Painting.At(ItemKind.PaintRoller, Centre).ToArray();
+            foreach (Spot spot in nine)
+                world[spot] = spot.Y == 9 ? Stone : Stone.Dug();
+            var stroke = painting.Apply(who, Here, nine, Painting.SideAt(world[Centre]), 25);
+            Assert.AreEqual(Refusal.None, stroke.Refusal);
+            CollectionAssert.AreEqual(nine.Skip(3), stroke.Changed);
+            foreach (Spot spot in nine)
+                Assert.AreEqual(spot.Y == 9 ? Stone : Stone.Dug().WallPainted(25), world[spot]);
+            Assert.AreEqual(24, who.PaintPots[25]);
+        }
+
+        [Test]
+        public void EachSpotOfTheRollerHasToBeInReach()
+        {
+            bag.Put(1, new Stack(ItemKind.PaintRoller, 1));
+            who.PaintPots[2] = 9;
+            var nine = Painting.At(ItemKind.PaintRoller, new Spot(15, 10)).ToArray();
+            foreach (Spot spot in nine)
+                world[spot] = Stone;
+            var stroke = painting.Apply(who, Here, nine, PaintSide.Block, 2);
+            CollectionAssert.AreEqual(new[] { new Spot(14, 9), new Spot(14, 10), new Spot(15, 10), new Spot(14, 11) }, stroke.Changed);
+            Assert.AreEqual(5, who.PaintPots[2]);
+        }
+
+        [Test]
+        public void OnePotCoversThirtyOnceFromTheBottomLeft()
+        {
+            bag.Put(1, new Stack(ItemKind.Brush, 1));
+            bag.Put(2, Pots(3));
+            var asked = (from y in Enumerable.Range(8, 5)
+                         from x in Enumerable.Range(7, 7)
+                         select new Spot(x, y)).Take(31).ToArray();
+            foreach (Spot spot in asked)
+                world[spot] = Stone;
+            var stroke = painting.Apply(who, Here, asked.Reverse().Concat(asked), PaintSide.Block, 3);
+            Assert.AreEqual(Refusal.None, stroke.Refusal);
+            CollectionAssert.AreEqual(asked.Take(30), stroke.Changed);
+            foreach (Spot spot in asked.Take(30))
+                Assert.AreEqual(Stone.Painted(3), world[spot]);
+            Assert.AreEqual(Stone, world[asked.Last()]);
+            Assert.AreEqual(0, who.PaintPots[3]);
+            Assert.IsTrue(bag[2].IsNothing);
+            Assert.AreEqual(Refusal.NotInTheBag, painting.Apply(who, Here, asked, PaintSide.Block, 3).Refusal);
+            var same = asked.Take(30);
+            Assert.AreEqual(Refusal.None, painting.Apply(who, Here, same, PaintSide.Block, 3).Refusal);
+            bag.Put(2, Pots(3));
+            int before = bag.Version;
+            Assert.IsEmpty(painting.Apply(who, Here, same, PaintSide.Block, 3).Changed);
+            Assert.AreEqual(before, bag.Version);
+            Assert.AreEqual(0, who.PaintPots[3]);
+        }
     }
 }
