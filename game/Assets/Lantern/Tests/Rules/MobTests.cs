@@ -143,6 +143,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((0f, 0f, 0f), (mob.AttackSpeed, mob.ShotWidth, mob.ThreadSight));
         }
 
+        [Test]
+        public void TheLostPostmansLineOfTheTable()
+        {
+            Mob mob = Mob.Of((MobKind)7);
+            string[] row = Line(mob);
+            var fan = (FanShape)mob.Attack;
+            Assert.AreEqual(Number(row[2]), mob.Speed);
+            Assert.AreEqual(row[3], FormattableString.Invariant($"{fan.Shots} letters, {fan.Degrees} degrees wide, at {fan.Speed}, {fan.Far} far"));
+            Assert.AreEqual(Number(row[4]), mob.Rest);
+            Assert.AreEqual(Number(row[5]), mob.Sight);
+            Assert.AreEqual((0.4f, 9f, 11f), (fan.Across, mob.KeepsFrom, mob.KeepsTo));
+        }
+
         private static string[] Line(Mob mob)
         {
             string[] row = Row("sandbox/mob-numbers.md", "## 2. ", $@"^\| {(int)mob.Kind} \|");
