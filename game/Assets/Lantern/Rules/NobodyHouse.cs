@@ -11,6 +11,12 @@ namespace Lantern.Rules
 
         /// <summary>So long it waits with nobody inside until it is whole again.</summary>
         public const float HealsAfter = 3;
+
+        /// <summary>His health for one player, and what a Slam takes.</summary>
+        public const int Health = 700, SlamDamage = 40;
+
+        /// <summary>So long his stove stands open after a Slam, and so much longer for a thread, in seconds.</summary>
+        public const float OpenAfterSlam = 1.2f, HeldOpen = 2;
     }
 
     /// <summary>
@@ -50,6 +56,9 @@ namespace Lantern.Rules
 
         /// <summary>Columns 2 to 17, rows 0 to 7.</summary>
         public Area Inside { get; }
+
+        /// <summary>The little door of the stove, at column 5 on the floor.</summary>
+        public Body Stove => new Body(Whole.X + 5.5f, Inside.Y + 0.5f, 1, 1);
 
         /// <summary>The two doorways, the left one first: where the shutters come down.</summary>
         public IReadOnlyList<Area> Gaps { get; }

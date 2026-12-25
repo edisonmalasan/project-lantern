@@ -27,7 +27,8 @@ namespace Lantern.Rules
             if (home == null)
                 return;
             homeFight = new BossFight(home.Holds, NobodyHome.HealsAfter);
-            SetBoss(new BossState(NobodyHome.Number, home.Whole, isWon ? BossPhase.Beaten : BossPhase.Waiting, clock, 1, 0, 0));
+            homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam);
+            SetBoss(isWon ? new BossState(NobodyHome.Number, home.Whole, BossPhase.Beaten, clock, 1, 0, 0) : Whole(BossPhase.Waiting, 1));
         }
 
         private void StepHome()
@@ -46,7 +47,10 @@ namespace Lantern.Rules
             else
                 HomeGoesOn(homeFight.Look(clock, players));
             if (IsHomeFighting)
+            {
                 ShutWhatIsClear();
+                StepStove(players);
+            }
         }
 
         private void HomeShuts()
@@ -61,17 +65,24 @@ namespace Lantern.Rules
                 // The back wall and the air: all that goes back after the fight.
                 BossFightsOn(NobodyHome.Number, home.Gaps[side]);
             }
-            SetBoss(new BossState(NobodyHome.Number, home.Whole, BossPhase.Fighting, clock, homeFight.Players, 0, 0));
+            SetBoss(Whole(BossPhase.Fighting, homeFight.Players));
             BossFills(NobodyHome.Number, home.Inside);
+            BeginsToAttack();
         }
+
+        // With all of his health for so many.
+        private BossState Whole(BossPhase phase, int players) => new BossState(NobodyHome.Number, home.Whole, phase, clock,
+            players, Boss.HealthFor(NobodyHome.Health, players), 0);
 
         private void HomeGoesOn(BossNews news)
         {
             BossState now = BossNow(NobodyHome.Number).Value;
             if (news == BossNews.Joined)
-                SetBoss(now.For(homeFight.Players));
+                // The same share of the larger health.
+                SetBoss(now.For(homeFight.Players).With(BossFight.Grown(now.Health, Boss.HealthFor(NobodyHome.Health, now.Players),
+                    Boss.HealthFor(NobodyHome.Health, homeFight.Players)), 0));
             else if (news == BossNews.Healed || news == BossNews.CanBeWoken)
-                SetBoss(now.In(BossPhase.Waiting, clock));
+                SetBoss(Whole(BossPhase.Waiting, 1));
             else if (news == BossNews.Lost)
             {
                 SetBoss(now.In(BossPhase.Lost, clock));
