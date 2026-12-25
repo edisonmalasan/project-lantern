@@ -71,6 +71,8 @@ Their two chests are two of the 18 ordinary ones, not extra.
 **2b-2. Chambers and City.** Section 11 in the middle: chambers, ways, Cellars, Peg, crooked house, finds.
 *True of every World:* checks C01 to C25 and C61 to C65 with this recipe's numbers; C15 is 60 chambers.
 
+**How 2b-2 is cut** (Producer): **a.** the four rows of chambers, the three Cellars, the Lamplighter's Room, all ways and the five ways down; **b.** Peg's cellar; **c.** loose ground and ores; **d.** the finds; **e.** the checks. Decided in a: the first World and this one use the same code, with the rows of slots as a list. The three ways down of the Meadow run through its burrows into the City; a floor of Platforms lies in them where a burrow comes by. The entrances in slot columns 1 and 14 stand anywhere in their column until 2b-3 gives the sides their surface. The Lamplighter's Room may be under any land, in the lower two rows.
+
 **2b-3. The two side lands.** Ground, surface, walls, trees, plants, chambers cut in their ground, the ragged line.
 *True of every World:* 4 in 5 as above; no line steps sideways by more than 1 a row or strays over 8; no side chamber has a loose ceiling (the thread holds it); from the start the walker reaches both World edges and comes back **without digging;** **no Block that falls rests on air.**
 

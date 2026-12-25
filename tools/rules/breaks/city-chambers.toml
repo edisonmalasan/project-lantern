@@ -1,0 +1,149 @@
+# The chambers of the larger World and the ways between them: slice 2b-2a of #73.
+
+[[break]]
+name = "the lowest row of chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'new Amount(48, 68), new Amount(84'
+new = 'new Amount(46, 68), new Amount(84'
+
+[[break]]
+name = "the second row of chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'new Amount(84, 104)'
+new = 'new Amount(84, 106)'
+
+[[break]]
+name = "the third row of chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'new Amount(120, 140)'
+new = 'new Amount(117, 140)'
+
+[[break]]
+name = "the highest row of chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'new Amount(156, 174)'
+new = 'new Amount(156, 176)'
+
+[[break]]
+name = "three Cellars"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Cellars = 3,'
+new = 'Cellars = 2,'
+
+[[break]]
+name = "Cellars are in the City"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'CitySlots = new Amount(4, 11)'
+new = 'CitySlots = new Amount(0, 15)'
+
+[[break]]
+name = "ways between two rows: six at the least"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Crossings = new Amount(6, 10)'
+new = 'Crossings = new Amount(5, 10)'
+
+[[break]]
+name = "ways between two rows: ten at the most"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Crossings = new Amount(6, 10)'
+new = 'Crossings = new Amount(6, 11)'
+
+[[break]]
+name = "the slots of the ways down at the sides"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'EntranceSlots = new[] { 1, 14 }'
+new = 'EntranceSlots = new[] { 1, 13 }'
+
+[[break]]
+name = "a way between two rows is five rows under the upper"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'CrossingUnder = 5;'
+new = 'CrossingUnder = 4;'
+
+[[break]]
+name = "the upper half of the rows counts as upper"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'row >= recipe.SlotRows.Length / 2'
+new = 'row >= recipe.SlotRows.Length - 1'
+
+[[break]]
+name = "every row has its ways from side to side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+for (int row = 0; row < recipe.SlotRows.Length; row++)
+                for (int slot = 0; slot + 1 <'''
+new = '''
+for (int row = 1; row < recipe.SlotRows.Length; row++)
+                for (int slot = 0; slot + 1 <'''
+
+[[break]]
+name = "ways between all rows"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'for (int row = 1; row < recipe.SlotRows.Length; row++)'
+new = 'for (int row = recipe.SlotRows.Length - 1; row < recipe.SlotRows.Length; row++)'
+
+[[break]]
+name = "no way through the small room in the upper of two rows"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom'
+new = '!ChamberAt((slot, row - 1)).IsSmallRoom'
+
+[[break]]
+name = "no way through the small room in the lower of two rows"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom'
+new = '!ChamberAt((slot, row)).IsSmallRoom'
+
+[[break]]
+name = "a way down leads into the highest row"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'SlotOf(entrance.X), recipe.SlotRows.Length - 1'
+new = 'SlotOf(entrance.X), 0'
+
+[[break]]
+name = "a way down stays in its slot column"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'SlotStart(slot + 1) - recipe.ShaftWidth)'
+new = 'SlotStart(slot + 1))'
+
+[[break]]
+name = "no small room under a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'if (!plan.Entrances.Exists(entrance => SlotOf(entrance.X) == slot))'
+new = 'if (slot >= 0)'
+
+[[break]]
+name = "the seed draws the Cellars"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            Shuffle(chance, upper);'
+new = '            ;'
+
+[[break]]
+name = "the seed draws the Lamplighter's Room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'lower[chance.Range(0, lower.Count - 1)]'
+new = 'lower[0]'
+
+[[break]]
+name = "the Lamplighter's Room is in the lower half"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'int half = recipe.SlotRows.Length / 2;'
+new = 'int half = 1;'
+
+[[break]]
+name = "a floor of Platforms where a burrow comes by"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            LayBurrowFloors();'
+new = '            ;'
+
+[[break]]
+name = "that floor is as high as the burrow's"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'burrowFloor[shaft.X] - 1, shaft.Width'
+new = 'burrowFloor[shaft.X] - 4, shaft.Width'
+
+[[break]]
+name = "the larger World has ways down at its sides"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'foreach (int slot in recipe.EntranceSlots)'
+new = 'foreach (int slot in new int[0])'
