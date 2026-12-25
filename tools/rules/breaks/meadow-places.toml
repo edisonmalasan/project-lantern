@@ -177,8 +177,8 @@ new = ';'
 [[break]]
 name = "his green is soft for 8 rows"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
-old = 'SoftDeep = 8;'
-new = 'SoftDeep = 7;'
+old = 'SoftDeep = 8,'
+new = 'SoftDeep = 7,'
 
 [[break]]
 name = "the garden walls are 2 high"
@@ -281,3 +281,73 @@ name = "the plots and houses are mirrored with their part"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
 old = 'part.Flipped ? part.Right - from - width + 1 : part.X + from, y'
 new = 'part.X + from, y'
+
+[[break]]
+name = "the plot is 8 wide"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.EmptyPlot, 8, 5,'
+new = 'ObjectKind.EmptyPlot, 7, 5,'
+
+[[break]]
+name = "the plot is kept as high as the cottage"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.EmptyPlot, 8, 5,'
+new = 'ObjectKind.EmptyPlot, 8, 4,'
+
+[[break]]
+name = "a signpost is 2 high"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.Signpost, 1, 2,'
+new = 'ObjectKind.Signpost, 1, 1,'
+
+[[break]]
+name = "an unlit lamp does not shine"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.UnlitLamp, 1, 1, Hold.Ground)'
+new = 'ObjectKind.UnlitLamp, 1, 1, Hold.Ground, shines: 12)'
+
+[[break]]
+name = "the plot begins one column in"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'PlotFrom = 1,'
+new = 'PlotFrom = 0,'
+
+[[break]]
+name = "his lamp stands beside the plot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'LampAt = 9;'
+new = 'LampAt = 0;'
+
+[[break]]
+name = "the plot is mirrored with its part"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new Spot(AreaOf(part, PlotFrom, ObjectType.Of(ObjectKind.EmptyPlot).Width, StandingRow, 1).X, StandingRow)'
+new = 'new Spot(ColumnOf(part, PlotFrom), StandingRow)'
+
+[[break]]
+name = "there is a signpost at both borders"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new[] { Meadow.Columns.Least, Meadow.Columns.Most })'
+new = 'new[] { Meadow.Columns.Least })'
+
+[[break]]
+name = "only an unlit lamp is lit"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (there?.Kind != ObjectKind.UnlitLamp)'
+new = 'if (there == null)'
+
+[[break]]
+name = "walking past lights a lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                    LightLamp(new Spot(x, y));
+'''
+new = ''
+
+[[break]]
+name = "everybody hears that a lamp is lit"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                return false;
+            TellObjects(Chunk.Of(spot));'''
+new = '                return false;'

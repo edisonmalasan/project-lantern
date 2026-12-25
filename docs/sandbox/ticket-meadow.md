@@ -72,6 +72,9 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 - **One step in the pond:** a Platform in column 1 of the green, level with the grass, at the foot of the wall. Without it a wall 2 high beside a bed 3 deep is 5 up, and nobody comes back over it without a thread. It is no notch: his water runs through a Platform.
 - The garden walls are **brick.** Rock is **stone,** from row 182 down to 177, under the 48 of the green.
 - Both hooks are 6 above whoever stands on the **grass,** also the one in the pond: row 197. From the bed one jumps for it.
+- **The doorstep, the chimney and the note are one object,** 8 wide and 5 high: the empty plot. While it stands the whole plot and its floor row are closed, for Guests too, and after the win the Host takes one thing away. The table of small things below says how the picture is laid out.
+- **The unlit lamp** becomes an ordinary lamp for whoever walks past it.
+- **The signposts** stand in the outermost columns, 208 and 591. What each says is told by the land beside it, when the side lands are made.
 - A cottage is 2 or more from the ends of its stretch, as every house. The dark wood has three trees on each side.
 - **Mobs** have no room where something is built, on the plot, in the bed and on the walls. The green and the plot for the stall count as room for them.
 

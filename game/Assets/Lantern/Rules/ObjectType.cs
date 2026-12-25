@@ -40,7 +40,16 @@ namespace Lantern.Rules
         /// <summary>Put down first, lit later. What its blast does is not here.</summary>
         Popper = 26,
         /// <summary>Crumb the baker, waiting where the World maker put them until they are found.</summary>
-        Crumb = 27
+        Crumb = 27,
+        /// <summary>
+        /// Where a cottage stood before Great-Uncle Gulp swallowed it: a doorstep, a chimney and a note, all in one, and
+        /// nothing solid. While it is there nobody digs or builds on the whole plot.
+        /// </summary>
+        EmptyPlot = 28,
+        /// <summary>A lamp of the World maker's that nobody has lit yet. Whoever walks past makes a Lamp of it.</summary>
+        UnlitLamp = 29,
+        /// <summary>At a border of the Long Meadow. It says what lies behind it.</summary>
+        Signpost = 30
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -92,7 +101,11 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp, shines: 18),
             new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell),
             new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper),
-            new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground)
+            new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground),
+            // As wide as the cottage that comes there, and as high as it is above the ground.
+            new ObjectType(ObjectKind.EmptyPlot, 8, 5, Hold.Ground),
+            new ObjectType(ObjectKind.UnlitLamp, 1, 1, Hold.Ground),
+            new ObjectType(ObjectKind.Signpost, 1, 2, Hold.Ground)
         };
 
         public readonly ObjectKind Kind;

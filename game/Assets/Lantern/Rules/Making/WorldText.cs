@@ -51,6 +51,9 @@ namespace Lantern.Rules
             FindKind.StreetLamp => 'W',
             FindKind.PipeMouth => 'P',
             FindKind.Crumb => 'C',
+            FindKind.EmptyPlot => '_',
+            FindKind.UnlitLamp => 'l',
+            FindKind.Signpost => 'Y',
             _ => '?'
         };
     }

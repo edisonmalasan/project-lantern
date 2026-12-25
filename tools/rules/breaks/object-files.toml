@@ -397,7 +397,7 @@ new = 'if (reader.ReadInt32() < 0)'
 [[break]]
 name = "a find nobody knows"
 file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
-old = 'if (kind > FindKind.Crumb)'
+old = 'if (kind > FindKind.Signpost)'
 new = 'if (false)'
 
 [[break]]

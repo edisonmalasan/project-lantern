@@ -233,14 +233,29 @@ namespace Lantern.Rules
             WorldObject touches = null;
             for (int y = Cell(seen.Y - seen.Height / 2 + Body.Touch); y <= Cell(seen.Y + seen.Height / 2 - Body.Touch); y++)
                 for (int x = Cell(seen.X - seen.Width / 2 + Body.Touch); x <= Cell(seen.X + seen.Width / 2 - Body.Touch); x++)
+                {
+                    LightLamp(new Spot(x, y));
                     if (objects[new Spot(x, y)] is WorldObject it && LastLamps.Counts(world, it))
                     {
                         if (touched.Count > 0 && touched[0] == it.Spot)
                             return;
                         touches = it;
                     }
+                }
             if (touches != null)
                 lamps.Touch(guest.Who.Id, world, touches);
+        }
+
+        /// <summary>
+        /// For the boss whose door it is at: his lamp lights itself after a lost fight, and then all can wake there. False
+        /// if no unlit lamp is there.
+        /// </summary>
+        public bool LightLamp(Spot spot)
+        {
+            if (!objects.LightUp(spot))
+                return false;
+            TellObjects(Chunk.Of(spot));
+            return true;
         }
 
         private static int Cell(float place) => (int)Math.Floor(place);

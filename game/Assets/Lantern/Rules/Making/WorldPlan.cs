@@ -25,7 +25,13 @@ namespace Lantern.Rules
         StreetLamp = 12,
         PipeMouth = 13,
         /// <summary>Where Crumb waits to be found, in the larger World.</summary>
-        Crumb = 14
+        Crumb = 14,
+        /// <summary>The plot of the cottage that Great-Uncle Gulp has swallowed: its lowest left Spot.</summary>
+        EmptyPlot = 15,
+        /// <summary>His lamp, which nobody has lit yet.</summary>
+        UnlitLamp = 16,
+        /// <summary>At a border of the Long Meadow.</summary>
+        Signpost = 17
     }
 
     /// <summary>One object and its Spot. For a tree that is its lowest one, and Size is how many it is high.</summary>
@@ -225,7 +231,7 @@ namespace Lantern.Rules
             for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 var kind = (FindKind)reader.ReadByte();
-                if (kind > FindKind.Crumb)
+                if (kind > FindKind.Signpost)
                     throw new InvalidDataException($"The Plan has a find this game does not know: {kind}.");
                 plan.Finds.Add(new Find(kind, ReadSpot(), reader.ReadInt32()));
             }

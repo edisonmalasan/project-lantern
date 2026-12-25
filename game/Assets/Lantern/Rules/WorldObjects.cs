@@ -67,6 +67,9 @@ namespace Lantern.Rules
             FindKind.StreetLamp => ObjectKind.StreetLamp,
             FindKind.PipeMouth => ObjectKind.PipeMouth,
             FindKind.Crumb => ObjectKind.Crumb,
+            FindKind.EmptyPlot => ObjectKind.EmptyPlot,
+            FindKind.UnlitLamp => ObjectKind.UnlitLamp,
+            FindKind.Signpost => ObjectKind.Signpost,
             _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
         };
 
@@ -148,6 +151,17 @@ namespace Lantern.Rules
             if (there == null || there.Kind != seen || !there.Type.IsUsedUp)
                 return false;
             Remove(there);
+            return true;
+        }
+
+        /// <summary>Makes a lit Lamp of an unlit one. False if there is none.</summary>
+        internal bool LightUp(Spot spot)
+        {
+            WorldObject there = this[spot];
+            if (there?.Kind != ObjectKind.UnlitLamp)
+                return false;
+            Remove(there);
+            Put(new WorldObject(ObjectKind.Lamp, spot));
             return true;
         }
 

@@ -7,7 +7,8 @@ namespace Lantern.Rules
     public sealed partial class WorldMaker
     {
         // Of the pond's piece: a free column, the plot, a free column, the green, two of grass.
-        private const int GreenFrom = 10, GreenWide = 48, BedWide = 14, BedDeep = 3, GreenHigh = 18, SoftDeep = 8;
+        private const int GreenFrom = 10, GreenWide = 48, BedWide = 14, BedDeep = 3, GreenHigh = 18, SoftDeep = 8,
+            PlotFrom = 1, LampAt = 9;
         private const int WallHigh = 2, NearLime = 6, FarLime = 42, HookUp = 6;
         private const int StallFrom = 2, StallWide = 30, StallHigh = 14;
         private const int MillFrom = 8, CrookedFrom = 4, DeadTreeFrom = 10;
@@ -47,6 +48,9 @@ namespace Lantern.Rules
                     Stamp(part, DeadTreeFrom, StandingRow, MeadowDrawings.DeadTree, null);
                     PlantDarkWood(chance, part);
                 }
+            // The outermost column of the Meadow is always level and empty.
+            foreach (int border in new[] { Meadow.Columns.Least, Meadow.Columns.Most })
+                Add(FindKind.Signpost, OnTheGround(border));
         }
 
         // inside: the drawing's columns with a back wall. In a row of walls and roof only what lies between them has one.
@@ -93,6 +97,8 @@ namespace Lantern.Rules
             int down = Meadow.Down, top = recipe.FlatRow + GreenHigh;
             Reserve(new Area(part.X, down, part.Width, top - down + 1), isBuilt: false);
             built.Add(AreaOf(part, 0, GreenFrom + BedWide + 1, recipe.FlatRow, 1));
+            Add(FindKind.EmptyPlot, new Spot(AreaOf(part, PlotFrom, ObjectType.Of(ObjectKind.EmptyPlot).Width, StandingRow, 1).X, StandingRow));
+            Add(FindKind.UnlitLamp, new Spot(ColumnOf(part, LampAt), StandingRow));
             // Soft ground, and rock below.
             foreach (Spot spot in SpotsOf(AreaOf(part, GreenFrom, GreenWide, down, recipe.FlatRow - SoftDeep - down + 1)))
                 Change(spot, BlockKind.Stone);
