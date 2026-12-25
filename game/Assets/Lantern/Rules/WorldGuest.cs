@@ -374,6 +374,7 @@ namespace Lantern.Rules
         {
             Moving moves = Moving.InBag(bagPlace);
             moves.Used = thing;
+            moves.From = bagPlace;
             return moves;
         }
 

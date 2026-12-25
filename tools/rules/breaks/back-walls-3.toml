@@ -68,8 +68,8 @@ new = 'WallKind saw = Block.NewestWall;'
 [[break]]
 name = "a Block on its way is still a wall"
 file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
-old = 'else if (one.Used != null)'
-new = 'else if (false)'
+old = 'else if (one.Used != null && '
+new = 'else if (false && '
 
 [[break]]
 name = "the wall that came down is any number"
@@ -172,3 +172,9 @@ name = "a Guest's PC does not know what needs the wall"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = 'NextNumber, Objects);'
 new = 'NextNumber);'
+
+[[break]]
+name = "a Block on its way goes out of any place"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = '!left.Use(one.From, one.Used)'
+new = 'true'

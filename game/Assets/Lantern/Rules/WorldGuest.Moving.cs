@@ -11,6 +11,8 @@ namespace Lantern.Rules
         {
             /// <summary>One of this goes into the World, or null.</summary>
             public Thing Used;
+            /// <summary>Out of this place of the bag.</summary>
+            public int From;
             /// <summary>One such back wall goes up, out of the bag, or None.</summary>
             public WallKind Wall;
             public Spot Chest;

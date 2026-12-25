@@ -92,6 +92,42 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlockLeavesThePlaceThatItWasTakenFrom()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1), new Stack(ItemKind.Brick, 1)));
+            HostsBag(reed).Mark(10, ItemKind.Brick, true);
+            reed.Character.Bag.Mark(10, ItemKind.Brick, true);
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(11, new Spot(158, Ground), BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(Refusal.NotInTheBag, reed.Guest.PlaceWall(WallAt, WallKind.BuiltBrick, reed.Body), "Only the favourite is left.");
+            Play(1);
+            Assert.AreEqual((ItemKind.Brick, true), (HostsBag(reed)[10].Kind, HostsBag(reed).IsFavourite(10)));
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void EveryStackCountsOnceFromWhicheverPlaceTheyBuild()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1), new Stack(ItemKind.Brick, 1), new Stack(ItemKind.Brick, 1)));
+            for (int i = 0; i < 3; i++)
+                Assert.AreEqual(Refusal.None, reed.Guest.Place(10 + i, new Spot(157 + i, Ground), BlockShape.Full, reed.Body, Nobody), $"stack {i}");
+            Assert.AreEqual(Refusal.NotInTheBag, reed.Guest.Place(10, WallAt, BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(Refusal.NotInTheBag, reed.Guest.PlaceWall(WallAt, WallKind.BuiltBrick, reed.Body));
+            Play(1);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void TheHostLooksIntoItsOwnBagBeforeAWallGoesUp()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.BrickWall, 1)));
+            Assert.AreEqual(Refusal.None, reed.Guest.PlaceWall(WallAt, WallKind.BuiltBrick, reed.Body));
+            Assert.IsTrue(HostsBag(reed).Mark(10, ItemKind.BrickWall, true), "It is a favourite before the request is there.");
+            Play(1);
+            Assert.AreEqual((WallKind.None, WallKind.None, 1), (truth[WallAt].Wall, WallOn(reed, WallAt), HostsBag(reed).CountOf(ItemKind.BrickWall)));
+            AssertTheSame(reed);
+        }
+
+        [Test]
         public void OfTwoWhoBuildTheSameWallOnePaysAndOfTwoWhoTakeItDownOneGetsIt()
         {
             Pc reed = Joined(1, character: With(new Stack(ItemKind.BrickWall, 5))), wick = Joined(2, 163.5f, With(new Stack(ItemKind.GlassWall, 5)));
