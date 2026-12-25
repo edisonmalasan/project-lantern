@@ -11,7 +11,7 @@ namespace Lantern.Rules
         // Both PCs see the other player late, so this only keeps out what no honest Guest could ask.
         private const float FriendFar = 20;
 
-        // A Mob is seen a little late too. It runs 12 Blocks a second at most.
+        // A Mob or a boss is seen a little late too. It runs 12 Blocks a second at most.
         private const float MobBehind = 4;
 
         // Room for the rounding of the two PCs' numbers.
@@ -106,6 +106,8 @@ namespace Lantern.Rules
                     return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere;
                 case ThreadTo.Mob:
                     return MayReachMob(asked, end.Id);
+                case ThreadTo.BossPart:
+                    return MayReachPart(asked, end);
                 default:
                     Refusal friend = MayReachFriend(asked, end.Id);
                     return friend == Refusal.None && WouldCloseARing(asked.Player, end.Id) ? Refusal.HoldsNoThread : friend;
@@ -138,6 +140,12 @@ namespace Lantern.Rules
                 return Refusal.HoldsNoThread;
             return asked.There.IsWithin(threadTuning.Reach + MobBehind, it.X, it.Y) ? Refusal.None : Refusal.TooFar;
         }
+
+        private Refusal MayReachPart(Asked asked, ThreadEnd end) =>
+            !(PartAt(end.Id, end.Part) is PartThere part) ? Refusal.NothingThere
+            : !part.HoldsThread ? Refusal.HoldsNoThread
+            : asked.There.IsWithin(threadTuning.Reach + MobBehind, part.Body.X, part.Body.Y) ? Refusal.None
+            : Refusal.TooFar;
 
         // In the ground or in a pipe nothing holds it, and a thing of the landscape is no Mob. A chimney sinks away as
         // its digger warns.
@@ -260,8 +268,8 @@ namespace Lantern.Rules
             TellThread(player, guest, isCut);
         }
 
-        // A thread is only as good as what it is tied to. Those on players, Mobs and lamps end at once: see
-        // Disconnect, Remove, MobActs and TellWhatStands.
+        // A thread is only as good as what it is tied to. Those on players, Mobs, lamps and bosses end at once:
+        // see Disconnect, Remove, MobActs, TellWhatStands and SeeBossPart.
         private void EndThreadsOnWhatIsGone()
         {
             foreach (KeyValuePair<int, Guest> one in guests.ToList())

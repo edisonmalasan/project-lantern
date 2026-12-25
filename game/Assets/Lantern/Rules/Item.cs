@@ -93,7 +93,9 @@ namespace Lantern.Rules
         TenDrops = 80,
         LittleUncle = 81,
         Boat = 82,
-        AppleTree = 83
+        AppleTree = 83,
+        LamplighterCoat = 84,
+        LamplighterBoots = 85
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -210,7 +212,9 @@ namespace Lantern.Rules
             new Item(ItemKind.TenDrops, "Ten Drops", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.LittleUncle, "Little Uncle", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.Boat, "Boat", ItemGroup.Block, 2, Some, placesObject: true),
-            new Item(ItemKind.AppleTree, "Apple tree", ItemGroup.Block, 2, Some, placesObject: true)
+            new Item(ItemKind.AppleTree, "Apple tree", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -229,6 +233,15 @@ namespace Lantern.Rules
                 or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
+        };
+
+        /// <summary>The kind of place in which it is worn. None if it is not.</summary>
+        public WearKind Worn => Kind switch
+        {
+            ItemKind.LamplighterCage => WearKind.Cage,
+            ItemKind.LamplighterCoat => WearKind.Coat,
+            ItemKind.LamplighterBoots => WearKind.Boots,
+            _ => WearPlace.Of(Tool).Kind
         };
 
         /// <summary>How many fit in one place.</summary>

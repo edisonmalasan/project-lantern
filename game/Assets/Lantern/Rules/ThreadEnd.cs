@@ -12,7 +12,9 @@ namespace Lantern.Rules
         Player = 3,
         Mob = 4,
         /// <summary>A Street Lamp that a player has planted.</summary>
-        Lamp = 5
+        Lamp = 5,
+        /// <summary>One of several parts of a boss, such as what bulges out of him.</summary>
+        BossPart = 6
     }
 
     /// <summary>The other end of a player's thread, so that every PC finds the same one.</summary>
@@ -23,15 +25,18 @@ namespace Lantern.Rules
         public readonly Spot Spot;
         /// <summary>Of a Block.</summary>
         public readonly CellSide Side;
-        /// <summary>The number of a player, also of a lamp's owner, or of a Mob.</summary>
+        /// <summary>The number of a player, also of a lamp's owner, of a Mob, or of a boss.</summary>
         public readonly int Id;
+        /// <summary>Of a boss: which part, BossPart.Number.</summary>
+        public readonly byte Part;
 
-        private ThreadEnd(ThreadTo to, Spot spot, CellSide side, int id)
+        private ThreadEnd(ThreadTo to, Spot spot, CellSide side, int id, byte part = 0)
         {
             To = to;
             Spot = spot;
             Side = side;
             Id = id;
+            Part = part;
         }
 
         public static ThreadEnd OnBlock(Spot spot, CellSide side) => new ThreadEnd(ThreadTo.Block, spot, side, 0);
@@ -44,19 +49,22 @@ namespace Lantern.Rules
 
         public static ThreadEnd OnLamp(int player) => new ThreadEnd(ThreadTo.Lamp, default, default, player);
 
+        public static ThreadEnd OnBossPart(int boss, byte part) => new ThreadEnd(ThreadTo.BossPart, default, default, boss, part);
+
         public bool IsNothing => To == ThreadTo.Nothing;
 
-        public bool Equals(ThreadEnd other) => To == other.To && Spot == other.Spot && Side == other.Side && Id == other.Id;
+        public bool Equals(ThreadEnd other) => To == other.To && Spot == other.Spot && Side == other.Side && Id == other.Id && Part == other.Part;
 
         public override bool Equals(object other) => other is ThreadEnd end && Equals(end);
 
-        public override int GetHashCode() => HashCode.Combine(To, Spot, Side, Id);
+        public override int GetHashCode() => HashCode.Combine(To, Spot, Side, Id, Part);
 
         public override string ToString() => To switch
         {
             ThreadTo.Nothing => "nothing",
             ThreadTo.Block => $"the {Side} of the Block at {Spot}",
             ThreadTo.Object => $"the object at {Spot}",
+            ThreadTo.BossPart => $"part {Part} of boss {Id}",
             _ => $"{To} {Id}"
         };
     }

@@ -68,9 +68,9 @@ Terraria has a place for a second companion that gives light. Until now some of 
 | Small light | What it does | From | Step |
 |---|---|---|---|
 | **Pilot Light** | A flame in a thimble. Walks a step ahead of you, and stops where the ground does | Locked chests of the Deep Halls, 1 in 10 | 5a |
-| **Spare Bulb** | Hangs over you on nothing. When something hits you it goes out, looks embarrassed, and screws itself in again after 3 s | Click, 40 Mobs' worth | 5a |
+| **Nervous Bulb** | Hangs over you on nothing. When something hits you it goes out, looks embarrassed, and screws itself in again after 3 s | Click, 40 Mobs' worth | 5a |
 | **Lost Firefly** | **Goes where you ping,** lights that place for 10 s and comes back. It shines into the next hole before you jump | Lampcaps in the Dim: one that flies in circles. Tap it with the thread; surely one a night | 6 |
-| **Tin Moon** | Shines 8 Blocks, and puts a thin cold ring under every Mob near enough to see | The Keeper, 1 in 4, certain at the 8th | 8a |
+| **Tea Tray Moon** | Shines 8 Blocks, and puts a thin cold ring under every Mob near enough to see | The Keeper, 1 in 4, certain at the 8th | 8a |
 
 More come with the lands, one for a land at most. No sheet for them now.
 
@@ -97,12 +97,12 @@ More come with the lands, one for a land at most. No sheet for them now.
 | **Hasty Reel** | 26 a second, but a hop of only 8: quick along, bad over the top | Click, 60 Mobs' worth | 5a |
 | **Springy Reel** | 14 a second, a hop of 17: slow there, high up | Bob's 12th Quest | 5a |
 | **Breadcrumb Reel** | As Old Hush's. Leaves three small lights along the way for 10 s, which your friends see too | Dot, 40 Mobs' worth | 5a |
-| **Coat Hook** | At the end you stay hanging, up to 2 s, and hop when you press jump. Both hands are free: you can hit, not heal | Overdue, 1 in 4, certain at the 8th | 6 |
+| **Dangling Reel** | At the end you stay hanging, up to 2 s, and hop when you press jump. Both hands are free: you can hit, not heal | Overdue, 1 in 4, certain at the 8th | 6 |
 | **Rude Reel** | Tap an ordinary Mob and **you fly to it** and hop off its head. It is pushed down and is not hurt. A boss is not a Mob | Once Around, 1 in 4, certain at the 8th | 7a |
-| **Second Go** | **Two** flights to a Block before you must land, not one. Never twice to the same Block | Crosswind, 1 in 4, certain at the 8th | 7a |
+| **Two-Hop Reel** | **Two** flights to a Block before you must land, not one. Never twice to the same Block | Crosswind, 1 in 4, certain at the 8th | 7a |
 | **Halfway Reel** | Tap a friend, and you both fly and meet in the middle. The friend can shake it off, as always | Tam, 60 Mobs' worth, once you have pulled a friend 25 times | 7b |
 
-**Test:** each of them from the same ledge to the same hook; the Hasty one stops at the wall, not in it. Second Go: a third tap in the air does nothing. Rude: the Mob is gone when you arrive, then you let go without a hop.
+**Test:** each of them from the same ledge to the same hook; the Hasty one stops at the wall, not in it. Two-Hop Reel: a third tap in the air does nothing. Rude: the Mob is gone when you arrive, then you let go without a hop.
 
 ### What lasts for good
 
@@ -118,8 +118,8 @@ Terraria has 13 things for the character and 3 for the World. Ours:
 | Peddler's Satchel (the World) | Good Customer. For each player, not for the World | there |
 | Minecart Upgrade Kit | Grease Book | [carts](#carts-and-rails) |
 | Torch God's Favor | The Lamps' Favour | [One Lamp Too Many](more-bosses-and-events.md) |
-| Artisan Loaf | **new: Second Helping.** A slice of bread bigger than you. Eat it once, and benches and forges count for you from twice as far | Whoever, 60 Mobs' worth, step 8a |
-| Advanced Combat Techniques, two books (the World) | **new: *How to Hold a Broom*** and ***How to Hold It Better*.** Read one, and every Resident of this World has read it: [their throws](filling-gaps.md#what-a-residents-throw-does-row-71-step-5) hurt more, and they stand one hit longer. Each once for each World | The first from Overdue, surely, at the first win in a World, step 6. The second from Perhaps, 40 Mobs' worth, step 7b |
+| Artisan Loaf | **new: Slice Bigger Than You.** Real bread, and it is. Eat it once, and benches and forges count for you from twice as far | Whoever, 60 Mobs' worth, step 8a |
+| Advanced Combat Techniques, two books (the World) | **new: *How to Hold a Broom*** and ***How to Hold Two Brooms*.** Read one, and every Resident of this World has read it: [their throws](filling-gaps.md#what-a-residents-throw-does-row-71-step-5) hurt more, and they stand one hit longer. Each once for each World | The first from Overdue, surely, at the first win in a World, step 6. The second from Perhaps, 40 Mobs' worth, step 7b |
 
 **All other kinds have their match too:** healing and Light potions, [potions and dishes](#how-many-at-once), flasks, special shots, things to throw, [Poppers](#everything-that-goes-bang), what [wakes a boss](bosses-and-their-weapons.md), and [boxes](finds.md) of every sort.
 
@@ -928,10 +928,10 @@ So the four weapons with which everybody began on the first evening are there ag
 | 3 | 4th Accessory place with a row more in the bag · Last thrown away |
 | 4 | Pet · looks of the Accessories |
 | 5 | Places for a small light, to ride, a cart and a Reel, three Reels, two small lights · Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
-| 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours · second row more in the bag · Coat Hook, Lost Firefly, *How to Hold a Broom* |
-| 7a | Rude Reel, Second Go · Thunder pick, first drill, Shovel Gloves · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
-| 7b | Halfway Reel, *How to Hold It Better* · 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
-| 8a | Second Helping, Tin Moon · Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
+| 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours · second row more in the bag · Dangling Reel, Lost Firefly, *How to Hold a Broom* |
+| 7a | Rude Reel, Two-Hop Reel · Thunder pick, first drill, Shovel Gloves · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
+| 7b | Halfway Reel, *How to Hold Two Brooms* · 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
+| 8a | Slice Bigger Than You, Tea Tray Moon · Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
 | 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · Hardest |
 
 **Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
