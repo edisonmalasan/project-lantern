@@ -102,7 +102,7 @@ namespace Lantern.Rules
         Shoved = 108,
         StartsAgain = 109,
         Helpers = 112,
-        // 113 is Boss Parts' (#54).
+        // 113 is Boss Parts' (#74).
         Worn = 114
     }
 

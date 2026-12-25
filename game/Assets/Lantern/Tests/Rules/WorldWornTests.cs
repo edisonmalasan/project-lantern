@@ -122,6 +122,94 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OneOfAStackIsNotPutOnIfThereIsNoRoomForTheOldOneAndTheyHearWhy()
+        {
+            SavedCharacter who = Dressed();
+            for (int place = 1; place < Bag.Places; place++)
+                if (who.Bag[place].IsNothing)
+                    who.Bag.Put(place, new Stack(ItemKind.Brick, 1));
+            who.Bag.Put(20, new Stack(ItemKind.LamplighterBoots, 2));
+            Pc reed = Joined(1, character: who);
+            Assert.AreEqual(Refusal.NoRoom, Answer(() => reed.Guest.Wear(20, reed.Body)));
+            Assert.AreEqual(2, HostsBag(reed)[20].Count);
+            AssertTheSame(reed);
+            AssertTheSameWorn(reed);
+
+            // The full bag is not the reason if it is not there, or worn already.
+            reed.Character.Bag.Put(21, new Stack(ItemKind.LamplighterBoots, 2));
+            Assert.AreEqual(Refusal.Changed, Answer(() => reed.Guest.Wear(21, reed.Body)));
+            HostsBag(reed).Put(20, new Stack(HostsBag(reed).Worn(OnFeet), 2));
+            Play(0.5);
+            reed.Character.Bag.Put(20, new Stack(HostsBag(reed).Worn(OnFeet), 2));
+            Assert.AreEqual(Refusal.Changed, Answer(() => reed.Guest.Wear(20, reed.Body)));
+
+            Refusal Answer(Func<Refusal> asks)
+            {
+                Assert.AreEqual(Refusal.None, asks());
+                Play(0.5);
+                return (Refusal)reed.ToGuest.Sent.Last(message => message[0] == 71)[5];
+            }
+        }
+
+        // ---- Whoever is lost while something is sent
+
+        /// <summary>A Guest without a line: all is there at once, and hears is asked after each message.</summary>
+        private WorldGuest AtOnce(int player, Action<byte[]> hears)
+        {
+            WorldGuest guest = null;
+            guest = new WorldGuest(Dressed(), bytes => host.Hear(player, bytes));
+            host.Connect(player, bytes =>
+            {
+                guest.Hear(bytes);
+                hears(bytes);
+            });
+            return guest;
+        }
+
+        [Test]
+        public void WhoeverIsLostWhileTheirPiecesAreToldIsNotSeenAnyMore([Values] bool isToldFirst, [Values(1, 3)] int piece)
+        {
+            int told = 0;
+            WorldGuest reed = null;
+            void Connects() => reed = AtOnce(1, message =>
+            {
+                if (message[0] == 114 && BitConverter.ToInt32(message, 1) == 1 && ++told == piece)
+                    host.Disconnect(1);
+            });
+            // Whoever connected first is told first.
+            if (isToldFirst)
+                Connects();
+            Pc friend = Joined(2, 163.5f);
+            if (!isToldFirst)
+                Connects();
+            reed.Join();
+            Play(0.5);
+            Assert.AreEqual(piece, told);
+            Assert.IsFalse(host.IsIn(1));
+            Assert.IsEmpty(friend.Guest.WornBy(1));
+        }
+
+        [Test]
+        public void SomebodyMayBeLostWhileANewcomerHearsWhatIsWorn([Values(1, 2)] int lost)
+        {
+            Joined(2, 163.5f, Dressed());
+            Joined(3, 165.5f, Dressed());
+            int told = 0;
+            WorldGuest reed = AtOnce(1, message =>
+            {
+                if (message[0] != 114 || BitConverter.ToInt32(message, 1) == 1)
+                    return;
+                if (++told == 1)
+                    host.Disconnect(lost);
+            });
+            reed.Join();
+            Assert.IsFalse(host.IsIn(lost));
+            Assert.AreEqual(lost == 1 ? 1 : 1 + 5, told, "nothing more of whoever is lost, and nothing more to them");
+            if (lost == 2)
+                Assert.IsEmpty(reed.WornBy(2));
+        }
+
+        [Test]
         public void APieceOnItsWayShowsInBothPlaces()
         {
             Pc reed = Joined(1, character: WithCoats());
