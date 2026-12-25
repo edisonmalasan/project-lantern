@@ -210,6 +210,21 @@ namespace Lantern.Rules
 
         private bool IsLent(Spot spot) => lasting.Grounds.Values.Any(ground => ground.IsLent(spot));
 
+        /// <summary>
+        /// A boss is beaten: each of these players gets what it gives, whether they stand or are a Ghost, and everybody's PC
+        /// hears of its own. players: who took part. Whoever is not in this World any longer gets nothing. Call it once for
+        /// each win.
+        /// </summary>
+        public void GivePrize(BossPrize prize, IEnumerable<int> players, Rolls rolls)
+        {
+            foreach (int player in players.Distinct())
+                if (guests.TryGetValue(player, out Guest guest) && guest.Who != null)
+                {
+                    prize.GiveTo(guest.Who, rolls);
+                    TellCharacter(guest);
+                }
+        }
+
         private BossThere There(int boss) =>
             bosses.TryGetValue(boss, out BossThere there) ? there : throw new InvalidOperationException("There is no such boss.");
 
@@ -257,9 +272,7 @@ namespace Lantern.Rules
             ItemKind weapon = asked.Guest.Who.Gifts.Choose(card);
             if (weapon != ItemKind.None)
             {
-                Stack rest = asked.Bag.Add(new Stack(weapon, 1));
-                if (!rest.IsNothing)
-                    asked.Guest.Who.Owed.Add(rest);
+                asked.Guest.Who.Receives(new Stack(weapon, 1));
                 TellCharacter(asked.Guest);
             }
             Finish(asked, weapon == ItemKind.None ? Refusal.NothingThere : Refusal.None);
