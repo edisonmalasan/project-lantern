@@ -14,6 +14,9 @@ namespace Lantern.Rules
             public int Attacker, Target, Previous;
             public AttackTurns Turns;
             public double LastWarning, AloneSince, LastStep;
+            public double Fraction;
+            public double? BlockedSince;
+            public bool Pursuing;
             public TrackLeap Leap;
             public double Flown;
 
@@ -71,37 +74,118 @@ namespace Lantern.Rules
 
         private void StepPack(TrackPack pack, IReadOnlyList<SeenPlayer> players, AttackTurns turns)
         {
+            double elapsed = clock - pack.LastStep;
             pack.LastStep = clock;
-            foreach (int id in pack.Members)
+            foreach (int id in pack.Members.ToArray())
             {
                 MobState it = MobsThere[id];
-                if (it.Act != MobAct.Rests || clock < it.Since + it.Line.Rest)
-                    continue;
-                fires.Out(HitTarget.Mob(id));
-                MobsThere.Change(id, it.Under(default).Doing(MobAct.Hidden, clock));
+                if (it.Act == MobAct.Rests && clock >= it.Since + it.Line.Rest)
+                {
+                    fires.Out(HitTarget.Mob(id));
+                    MobsThere.Change(id, it.Under(default).Doing(MobAct.Hidden, clock));
+                }
+                if (MobsThere[id].Act == MobAct.Hidden)
+                    SettlePrints(id);
             }
             if (pack.Attacker != 0)
-            {
                 FollowLeap(pack, players);
+            if (!(NearestToPack(pack, players) is SeenPlayer target))
+            {
+                if (pack.Pursuing && pack.Attacker == 0)
+                    WaitForGround(pack);
                 return;
             }
-            if (!(NearestToPack(pack, players) is SeenPlayer target))
+            pack.Pursuing = true;
+            pack.Fraction += elapsed * Mob.Of(MobKind.NobodysTracks).Speed;
+            int steps = (int)Math.Floor(pack.Fraction + 1e-8);
+            pack.Fraction -= steps;
+            bool waiting = pack.Members.Count == 1 && clock < Math.Max(pack.AloneSince, pack.LastWarning) + 6;
+            bool ground = TrackLeap.OnLoose(world, target.Body);
+            int chosen = 0;
+            if (pack.Attacker == 0 && !waiting && ground)
+                foreach (int id in pack.Members.OrderBy(id => id <= pack.Previous))
+                    if (HasApproach(MobsThere[id], target.Body))
+                    {
+                        chosen = id;
+                        break;
+                    }
+            if (pack.Attacker != 0 || chosen != 0 || waiting && ground || pack.Members.Any(id => MobsThere[id].Act == MobAct.Rests))
+                pack.BlockedSince = null;
+            else if (WaitForGround(pack))
                 return;
-            foreach (int id in pack.Members.OrderBy(id => id <= pack.Previous))
+            for (int i = 0; i < pack.Members.Count; i++)
             {
+                int id = pack.Members[i];
                 MobState it = MobsThere[id];
-                if (it.Act != MobAct.Hidden || !TrackLeap.CanStart(world, objects, it, target.Body))
+                if (it.Act != MobAct.Hidden || !TrackLeap.OnLoose(world, it.Room))
+                    continue;
+                float offset = waiting ? (it.X < target.Body.X ? -10 : 10)
+                    : (target.FacesRight ? 1 : -1) * (i == 0 ? 6 : i == 1 ? -6 : -8);
+                float goal = target.Body.X + (chosen == id ? 0 : offset);
+                for (int step = 0; step < steps && Math.Abs(goal - it.X) >= 1; step++)
+                {
+                    if (chosen == id && TrackLeap.CanStart(world, objects, it, target.Body))
+                        break;
+                    if (!(NextPrint(it, goal) is MobState next))
+                        break;
+                    it = next;
+                }
+                MobsThere.Set(id, it);
+                if (id != chosen || !TrackLeap.CanStart(world, objects, it, target.Body))
                     continue;
                 if (!turns.TryTake(id, target.Id))
-                    return;
+                    continue;
                 pack.Turns = turns;
                 pack.Attacker = pack.Previous = id;
                 pack.Target = target.Id;
                 pack.LastWarning = clock;
                 MobsThere.Set(id, it.At(it.X, it.Y, target.Body.X >= it.X)
                     .Doing(MobAct.Warns, clock, target.Body.X, target.Body.Y));
-                return;
             }
+        }
+
+        private void SettlePrints(int id)
+        {
+            MobState it = MobsThere[id];
+            Spot at = MobWalking.PlaceOf(it.Line, it.Room);
+            Spot below = MobWalking.WhereItLands(world, it.Line, at);
+            if (at != below)
+                MobsThere.Set(id, it.At(it.X, it.Line.BodyAt(below).Y, it.FacesRight));
+        }
+
+        private bool WaitForGround(TrackPack pack)
+        {
+            pack.BlockedSince ??= clock;
+            if (clock < pack.BlockedSince.Value + 8)
+                return false;
+            foreach (int id in pack.Members.ToArray())
+                MobTakenAway(id);
+            return true;
+        }
+
+        // Look ahead without moving, so a blocked trail does not keep the other two waiting.
+        private bool HasApproach(MobState it, Body target)
+        {
+            if (it.Act != MobAct.Hidden || !TrackLeap.OnLoose(world, it.Room))
+                return false;
+            while (true)
+            {
+                if (TrackLeap.CanStart(world, objects, it, target))
+                    return true;
+                if (Math.Abs(it.X - target.X) < 1 || !(NextPrint(it, target.X) is MobState next))
+                    return false;
+                it = next;
+            }
+        }
+
+        private MobState? NextPrint(MobState it, float x)
+        {
+            bool right = x > it.X;
+            Spot at = MobWalking.PlaceOf(it.Line, it.Room);
+            if (!(SandGulp.Next(world, objects, it.Line, at, right) is Spot next))
+                return null;
+            Body body = it.Line.BodyAt(next);
+            return it.At(body.X, body.Y, right);
         }
 
         private void FollowLeap(TrackPack pack, IReadOnlyList<SeenPlayer> players)
