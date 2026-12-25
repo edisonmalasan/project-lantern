@@ -133,6 +133,7 @@ In this order, all in one step:
 - **Brush, roller and scraper come free with the first pot.** (GD, how:) whenever a pot comes from Peg's shop, from the reward for the door, or is picked up from the ground, whichever of the three is neither in the bag nor in `Owed` comes with it. **So whoever loses the brush gets another with the next pot,** and nobody has to ask how.
 - No room for the tools: `Owed`, in the same step. The pot itself follows the rules of the shop.
 - The three are Items with a pile of 1. They cost nothing, and Crumb takes none (`NotForSale`), as with the hammer.
+- **On the screen the tools that came with a pot are one line** with up to three small pictures, so that the reward for the door still fits in its four lines (from [the screens](screens-two.md#paint-step-2-coatings-5a)).
 - **The card:** "how many" is what the PC knows, less what is still on its way. Z goes through the last six colours used that you still have. Which ones is only in the memory of that PC, not in a file (GD).
 
 ## 6. On the player's own PC
@@ -236,6 +237,7 @@ All `paint.*`, `refuse.paint` and `item.paint_pot*` stand in [the words of step 
 | Edge, a boss's place, ground of a fight | `refuse.protected` |
 | Sick, and later machines and traps | `refuse.paint` |
 | The same colour | none |
+| A wall behind a Block that hides it | `refuse.wall_block` for one Spot; a box or a roller leaves such Spots out without a word |
 | None of that colour; none at all | `paint.none_of`; `paint.none` |
 
 **From the Writer (2026-12-25), in the same table:**

@@ -988,7 +988,7 @@ It slides there in 0.5 seconds when the door shuts, and follows you again when t
 7. **"Sit down" stands there and does nothing.** Both limits, once for each player and once for each chair, are the Host's, and the ticket tells them to nobody. *Proposal:* the order for the calm names the player and the chair; every PC remembers them until the fight ends.
 8. **"Make room" does not say where.** *Proposal:* the outline. A PC knows the house's place and that it is won, so it can also see by itself whether its own player is in the way.
 9. **By what does a Guest's PC learn that the house has sat down?** `home.yours` is for everybody, once, not on opening, but the ticket names no message for that moment. The Lead should say which one carries it.
-10. **With a full bag** the nails are owed, and no line says so. *Proposal:* the same line as for a Quest's reward. **It must be shorter than I proposed for Peg:** "It comes when your bag has room." takes two lines there, and after three lines of reward there is room for one. It is now "Bag full. It waits.", `quest.reward_owed`: one line in all three fonts, also a third longer.
+10. **With a full bag** the nails are owed, and no line says so. *Proposal:* the same line as for a Quest's reward, `quest.reward_owed`, "Bag full. It waits." It takes one line at the lower right in all three fonts, also a third longer.
 
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 
@@ -1029,8 +1029,8 @@ One card for every thing in the game, from any list, also from a chest or the no
 | Thread tool, Spindle | Channel: plain, knotted, beaded, twisted | The four, each with an eye to hide it | Lay or take away (Spindle also: one to all) |
 | Switch clips | – | – | Fit or take off |
 | **A back wall** (after X, step 2) | Stone, timber, brick, glass | [The four, with how many](#the-four-back-walls-step-2) | Back to the Block |
-| Brush, roller | Your last six colours | The colours there are: 15 in step 2, all 27 and three coatings later | Block or back wall |
-| Scraper | From 5a: colour, coating, both | – | Block or back wall |
+| Brush, paint roller | Your last six colours that you still have | [The colours](#paint-step-2-coatings-5a): 15 in step 2, all 27 and three coatings later | Block or back wall |
+| Scraper | Nothing in step 2. From 5a: colour, coating, both | – | Block or back wall |
 | Litter bag | The next bit of this Biome | Biomes and bits | – |
 | Golf club (no build mode needed) | Tapper, driver, lifter | The three with their arc | – |
 | A Shot weapon | The next of your four places for special shots, then plain shots | The four, plain shots, and what else lies in the bag, with numbers | – |
@@ -1213,6 +1213,8 @@ With **clips**, one box is enough. Blocks that may not have one get a small cros
 
 ### Paint (step 2, coatings 5a)
 
+The rules are in [ticket 2K](ticket-paint.md), which wins where the two differ; the words in [the words of step 2](words-step-2.md#back-walls-and-paint).
+
 **In step 2 there are 15 colours,** those that Peg sells:
 
 ```
@@ -1232,11 +1234,40 @@ With **clips**, one box is enough. Blocks that may not have one get a small cros
 ```
 
 - **The twelve deep patches are not there.** Not pale and not locked: nobody could say what opens them before Smudge comes in step 6. Their row appears when you have seen the first deep colour, and **no number changes then,** which is why Chalk is 25 from the first day. The row of coatings comes in the same way in 5a.
-- **Under each patch: for how many Blocks you have paint.** A pot is 30. "--" is a colour you have no pot of; it can be looked at but not taken, and the line says *"3 Mustard: Peg sells it, 12 coins."*
+- **Under each patch: for how many Blocks or walls you have paint.** A pot is 30, and what is left in an open one counts too. An open pot is no longer in your bag, so this is the only place that shows it. "--" is a colour you have no pot of; it can be looked at but not taken, and the line says *"3 Mustard: Peg sells it, 12 coins."*
 - **Z goes through the last six colours you used and still have.** With only one pot nothing happens.
-- **Brush** one Spot, **roller** 3 × 3 and 9 from the pot, **scraper** takes paint off and gives nothing back. Drawing goes on as far as the paint lasts: *"9 of 12"*. Then: *"No Pear. Peg sells it."*
-- The same colour again costs nothing and does nothing. What cannot be painted (machines, a boss's place, sick ground) has a broken frame and *"Paint does not hold here."*
-- **Nothing to paint with at all:** the brush came free with the first pot, so it says *"No paint. Peg sells it."*
+- **At the foot, the first time it is open:** *"Only danger is red, pink, violet or orange."*
+- **The head says the side only in build mode.** Outside it there is none to choose.
+
+**The three tools**
+
+| | One press | Uses |
+|---|---|---|
+| **Paintbrush** | One Spot | 1 for each Spot that changes |
+| **Paint roller** | 3 × 3, as far as you reach | The same, so 9 at most |
+| **Scraper** | **One Spot** | Nothing, and gives nothing back |
+
+- **They come with a pot,** whichever of the three you do not have. There is no other way to get one. **Among the picked-up things they share one line, three small pictures without words:** the reward for the door has three lines already, and there is room for four. If they had no room in the bag, the line about the full bag stands there instead. *"What is this for?"* says *"A pot of paint, if you have none"*. In a list the name is always *Paint roller*; only the card's head says *Roller*.
+- **One stroke keeps to one side.** In build mode X says which. Outside it the first Spot decides, until you let go: the Block there, or the wall if there is none. So rolling a wall never colours the floor.
+- **Before you press,** what will change already shows its new colour, for you only. With the roller these are all of the nine that take it; the others stay as they are.
+- **In build mode** you draw first, a line in front and a box at the back as with Blocks, and it says *"9 of 12"*. It is laid when you let go; Swap cancels it. **Outside build mode** it is laid as you go, without a number.
+- The same colour again costs nothing and does nothing, without a word.
+- **Furniture takes no paint yet** (5a). With a table before it, the brush paints the wall behind, and the colour shown there says so.
+
+| Why not | What you see: a broken frame, and the words |
+|---|---|
+| None of this colour | *"No Pear. Peg sells it."* A stroke goes as far as the paint lasts |
+| No paint at all | *"No paint. Peg sells it."* |
+| Only pots marked as favourites | *"This is a favourite. Take the mark off first."* |
+| Walls and floors nobody can dig | *"Nobody can dig these walls."* |
+| A boss's place, ground of a fight, the World's edge | *"This has to stay."* |
+| Sick ground; later machines and traps | *"Paint does not hold here."* |
+| A back wall behind a full Block | *"A Block stands in front of it."* Not in the ticket's table yet, see below |
+| Nothing there, or too far | Only the frame |
+
+**The first hints,** each once, in the help line: *"Your paintbrush is in your bag"* with the button of the bag; *"Hold to paint"* when brush or roller is first in your hand; *"Choose a colour"* with Z, once you have two.
+
+**One thing does not fit yet.** At the back the Blocks in front go pale, so you see walls behind them that the ticket does not let you paint: only a wall that can be seen past its Block takes paint. *Proposal:* the rule stays. A box leaves these Spots out, as it does for back walls, and a single one says *"A Block stands in front of it."*, the sentence of the back walls (`refuse.wall_block`). Then the ticket's table of lines needs one row more.
 
 **From step 6, with coatings from 5a:**
 
@@ -1253,8 +1284,7 @@ With **clips**, one box is enough. Blocks that may not have one get a small cros
 ```
 
 - **Each colour has a number, a name and a small pattern in its patch.** Two friends can say "twelve deep" and mean the same, whatever they see.
-- The Block under the frame shows the new colour **before** you press.
-- There is no red, pink, violet or orange, and the card says so once, `paint.danger`: *"Only danger is red, pink, violet or orange."* It names them, as none of the four is on the card.
+- There is no red, pink, violet or orange, now or later.
 - **Unseen Blocks** in build mode always have a thin broken outline for whoever holds a brush or scraper. Otherwise nobody could ever take the coating off.
 
 ### The Folding Yard (step 5a)
