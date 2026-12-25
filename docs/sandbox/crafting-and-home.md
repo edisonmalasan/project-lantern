@@ -896,7 +896,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
   - The Crumble gives green bronze, not bell bronze.
   - The knocking Residents need places in the World: Crumb about 8 Blocks under the start, not standing beside the lamp, and no two within 80 Blocks of each other.
 - **Programmer:** the forge belongs to the World, the boss pieces to the player. Crafting is decided by the Host in one step, as the screens sheet says. A room is checked only when a Block near it changes.
-- **UI/UX Designer:** the door that shows what a room lacks, one place for the special shot in use, and the shop's example prices, now after the table in section 4.
+- **UI/UX Designer:** the door that shows what a room lacks, four places for special shots, and the shop's example prices, now after the table in section 4.
 - **Writer:** done on 2026-12-23. The metals' meanings, the six stations and every new name here are in [our words](words-and-story.md).
 - **Is it ours?** Ores, stations, housing and fishing are rules many games share. Our own are one growing forge, wishes without anger, plants fed with Light, a thread for a line, the drowned box and the great works. I checked names against our Terraria sheets and otherwise from memory only.
 - **Known weak points:** 87 materials are many to draw and to remember. If icons become too much, the seconds (thread wax, felt, Hush dust, patina, long string) go first.

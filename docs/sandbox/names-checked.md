@@ -107,6 +107,24 @@ The new names Long Sting, Full of Worms and Split Light were searched too, and f
 
 *Found nowhere:* Hedge Blade, Wet Edge, Long Match, Long Thorn, Ember Fork, Colt's Horn, Paperweight, Hot Coal, Lily Plate, Buzz Button, Colour Wheel, Tooth Line, Great Shell, Spare Rib, Hazel Bow, Rib Bow, Cinder Bow, Wrong End, Quill Case, Small Change, Slow Pour, Stone Fist, Pod Pipe, Drinking Straw, Dry Thistle, Firefly Belly, Cider Spray, Spore Puffer, Bad Apple, Toad's Rain, Loose Pages, Dance Card, Dandelion Clock, Hot Star, Little Herd, Sugar Glass, Wrong Label, Ant Line, Fruit Flies, Cap on Cap, Little Slag, Little Planets, Last Calf, Third Taste, Trampoline Jelly, Back Stove, Long Lick, Comet Leash, Copper Edge, Two Burrs, Melon Mouth, Busy Friends, Sewn Together, Popped Button, Moth Holes, Two Poles, All Back, Next One Here, Harp Shot, In Canon, Soaked Log, Reed Breath, False Light, Left Hanging, Flash Pan, Familiar Wings, Falling Short, Rivet Gun, Lift Boy, Ice Tongs, Barrel Organ, Wooden Herd, Pattern Gun, Thimble Knights, Full Stop, Capital Letters, Whispering Threads, Hold Music, Switchboard Operator, Pruning Hour, Seed Catalogue, Tail End, Old Hooks, Second Fiddle, Hangers-On, Three-Four Time, Fine Print, By Order, Queue Here, Half a Chance, Third Wish, Grand Entrance, Front Seat, Spring Heels, Good Old Blade, Same Old Bow, Everlasting Candle, The Kettle's Mother, All My Yesterdays, Second Post, Long Exposure, Runner Bean, Pinch of Salt, Give Way, In Advance, Skipping Rope, String of Lamps, Float and Line, Kite Tail, Cold Chain, Tape Measure, Talking Cord, Curtain Rope, The Long Hand, Washing Cord, Coat Hanger, Stove Pipe, The Whole Clock.
 
+## Small lights, Reels and what lasts for good
+
+Fourteen names from [every place a player has](gear-and-growing.md#every-place-a-player-has), searched in the same way. Then each was held against our own names, and against every title in Terraria's wiki with its main word in it (firefly, bulb, reel, moon, hook, broom, slice, loaf). **Eight stay, six change.** None had to change because of another game: five stood too close to names of ours.
+
+| Name | Why | Now |
+|---|---|---|
+| **Spare Bulb** | We have a *spare flame* (health) and a *spare wick* (Light). A third "spare" with light in it would be taken for one of them | **Nervous Bulb.** It goes out when you are hit |
+| **Tin Moon** | *Brass Moon*, a Mob's old name and what wakes All About Me, is in the same step | **Tea Tray Moon.** Flat, cold and made of tin |
+| **Coat Hook** | *Coat Hanger* is a weapon of ours, and a Hook is something you place | **Dangling Reel** |
+| **Second Go** | *Second Step* is an Accessory, and also gives a second one in the air | **Two-Hop Reel** |
+| **Second Helping** | *Second Ember* lasts for good too. World of Warcraft has a talent of this name | **Slice Bigger Than You.** Not "loaf": Terraria has an *Artisan Loaf* that does the same |
+| **How to Hold It Better** | Alone in a shop, without the first book, it says something else | **How to Hold Two Brooms** |
+| Pilot Light | A game on Steam | Stays: the everyday word for the small flame in a stove |
+| Lost Firefly | Our *Real Firefly* is a creature. Terraria has a plain *Firefly* | Stays: another first word, and it is a firefly |
+| Springy Reel | *Springy* is a rule of a World | Stays: never in the same list |
+
+*Found nowhere:* Lost Firefly, Hasty Reel, Springy Reel, Breadcrumb Reel, Rude Reel, Halfway Reel, How to Hold a Broom, and all six new names.
+
 ## Found nowhere
 
 **Long Meadow:** Hill Ram, Crowcoat, Dandelion Owlet, Chimney Mole, Lucky Gulp, Cutlery Magpie, Potted Guard, Standing Puddle, Moon Wolf, Great-Uncle Gulp.

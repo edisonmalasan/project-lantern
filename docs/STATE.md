@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-25, 08:09**. The branch everybody works from is `next-playtest`.
+As of **2026-12-25, 08:26**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -26,24 +26,24 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 **Order of a merge:** rules green, QA's PASS, then the lists by hand (three at a time, `breaks.yml`), merge, `python tools/break_rules.py --fits`. A branch that touches `Folder.cs` also needs the list `folder-windows`.
 
-**Two workers are out until 2026-12-30, 03:00** (their Claude account has reached its weekly limit): the extra workers for weapons and for Mobs. The Producer finishes #70; the Kettle's messages are merged. Not begun, and waiting for somebody: #72 slice 3, #75 slice 2, #71.
+**Two workers are out until 2026-12-30, 03:00** (their Claude account has reached its weekly limit): the extra workers for weapons and for Mobs. The Producer finishes #70; the Kettle's messages are merged. Not begun, and waiting for somebody: #71.
 
-**Item numbers given out:** 62 to 66 the Gulp (merged), 67 meadow soil (#73), 68 to 76 the meadow's first Mobs (#70), from 77 Great-Uncle Gulp (#74).
+**Item numbers given out:** 62 to 66 the Gulp (merged), 67 meadow soil (#73), 68 to 76 the meadow's first Mobs (#70), 77 to 83 Great-Uncle Gulp's gifts (#74), from 84 the Item Programmer (#76).
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
-| [#76](https://github.com/edisonmalasan/project-lantern/issues/76) the first Armour, and places to wear it (2E) | **Item Programmer** (new, made by the user on 2026-12-25) | `feat/game-items` | Handed over. After it, in this order: the Rest potion and one way to use anything up, Porch Light (2O), Old Hush's three (2M), Button Mice (2P), the Reel (2N). The Other Boot (2S) waits for 2R |
-| [#74](https://github.com/edisonmalasan/project-lantern/issues/74) Great-Uncle Gulp | Gameplay Programmer | – | **His whole fight is merged** (slices 1 to 5: his shapes, his attacks and order, his place and waking him, the Slurp, falling with him). QA: PASS, every planted mistake noticed. Left: saving him, his gifts (items from 77), the boat and the tree as objects, and **a way for the Host to give health** (his apples heal 10; `GiveLight` exists, the same for health does not). That one is on `feat/give-health` |
+| [#76](https://github.com/edisonmalasan/project-lantern/issues/76) the first Armour, and places to wear it (2E) | **Item Programmer** | `feat/game-items` | Written, 6d9cdc7f. Rules green (51697123214), read by the Lead Programmer, **QA: PASS.** Its lists run: `armour`, `worn-gear`, `armour-hits`, `worn-messages`, 21 older entries. **Next: [#77](https://github.com/edisonmalasan/project-lantern/issues/77),** the Rest potion and one way to use anything up; it needs `feat/give-health`. After that, in this order: Porch Light (2O), Old Hush's three (2M), Button Mice (2P), the Reel (2N). The Other Boot (2S) waits for 2R |
+| [#74](https://github.com/edisonmalasan/project-lantern/issues/74) Great-Uncle Gulp | Gameplay Programmer | several | **His whole fight is merged.** To be merged in this order: `feat/give-health` eb349287 (QA PASS, `vitals` 47 of 47, `life-messages` runs), `feat/save-uncle` 0f0bb89a (QA PASS, `saved-bosses` runs; the World's file is version 7), then, after #70, `feat/uncle-gifts` (needs QA), `feat/uncle-boat` (boat and apple tree as objects 31 and 32), `feat/soft-landing`. **Whichever of the first two comes second needs a rules run on both together first.** Next: what his four weapons do |
 | #74, the message `BossParts`: which of his three little ones a hit is on | Lead Programmer | new | Takes the next free `Messages.Version` |
-| #63 what is left of it | Lead Programmer | – | Weapons (767 planted mistakes, every gap closed) and falling (#47) are **merged**, Whoever is merged next takes the next number |
-| [#70](https://github.com/edisonmalasan/project-lantern/issues/70) Hill Ram, Crowcoat and Chimney Mole, then [#71](https://github.com/edisonmalasan/project-lantern/issues/71) flying Mobs | Producer, until the Mob worker is back | `feat/meadow-mobs` | next-playtest is merged in (d9ec5db7, `Messages.Version` 9). **QA: PASS**, rules green (51687574959). Joined to the weapons: a weak back counts, and no weapon hits what is hidden, a thing of the landscape, or a digger wholly in its ground. Its lists run: `meadow-three`, `gulp`, `world-check`, `mobs-2`, `mob-attacks`, `thread-messages`, `mob-messages`, and 36 older entries on `check/mobs-again`. The Kettle was merged first, so this branch still has to give its helpers both rules, and takes `Messages.Version` 10 |
-| [#72](https://github.com/edisonmalasan/project-lantern/issues/72) the World maker makes the Long Meadow | nobody until 2026-12-30 | `feat/meadow-places` (empty) | [Five slices](sandbox/ticket-meadow.md). **Slices 1 and 2 are merged:** which piece stands where, and the ground (23 of 23 planted mistakes noticed, 51650375239). Slice 3 (mill, dead tree, cottages) is not begun; its drawings are on `docs/mill-tree` 760c2797 |
+| #63 what is left of it | Lead Programmer | – | Weapons (767 planted mistakes, every gap closed) and falling (#47) are **merged**. Whoever is merged next takes the next number |
+| [#70](https://github.com/edisonmalasan/project-lantern/issues/70) Hill Ram, Crowcoat and Chimney Mole, then [#71](https://github.com/edisonmalasan/project-lantern/issues/71) flying Mobs | Producer, until the Mob worker is back | `feat/meadow-mobs` | 21f76e17, `Messages.Version` 10. **QA: PASS**, rules green (51694938075). Counted with nothing left: `gulp` 81, `meadow-three` 96, 36 and 11 older entries. Still running: `world-check`, `mobs-2`, `mob-attacks`, `thread-messages`, `mob-messages`. Then it is merged, before #75 and #76 |
+| [#72](https://github.com/edisonmalasan/project-lantern/issues/72) the World maker makes the Long Meadow | Producer | `feat/meadow-places`, `feat/meadow-trees` | [Five slices](sandbox/ticket-meadow.md). **1 and 2 are merged.** Slice 3 (pond green, mill, dead tree, cottages, crooked house, the empty plot, the unlit lamp, signposts; objects 28 to 30, `KnownKinds` 5) is written, rules green (51697848076), QA reads it, its list is `meadow-places` (55). Slice 5 (oaks, timber) stands on it, 0e6960cc, its first run is going. Left: slice 4, burrows and dens |
 | [#73](https://github.com/edisonmalasan/project-lantern/issues/73) the World maker puts five lands side by side (2b) | Extra worker, weapons | `feat/maker-areas` | [The ticket](sandbox/ticket-lands-maker.md) has five slices. Slice 2b-1 is **merged**: 122 of 122 planted mistakes noticed (51641504879, 51641567230). Then #72 slice 2. What stands in the three other lands: [six more slices](sandbox/ticket-lands-places.md), no GitHub ticket until somebody can take them |
-| [#75](https://github.com/edisonmalasan/project-lantern/issues/75) sand and rubble fall (2d) | Extra worker, Mobs | `feat/loose-ground` | Slice 1 (where it lands) is **merged**, 64 of 64 planted mistakes noticed. Slice 2 (turns and queue) after #70. QA's three small notes go into slice 2; a pipe mouth counts as empty for falling ground, and what lands in it shuts it. #70 is being built meanwhile |
+| [#75](https://github.com/edisonmalasan/project-lantern/issues/75) sand and rubble fall (2d) | Producer | `feat/falling-ground` | Slice 1 is **merged**. Slice 2 (turns, queue, before a save, and Guests see it): 0c672f89, rules green (51696119201), **QA: PASS.** Its list `loose-falls` (62) waits its turn. It stands on #70, so it is merged after it. Slice 3 is then only the message for the picture |
 
 ### In work: every place a player wears something
 
-**The user's wish of 2026-12-25:** all of Terraria's slots, not only the three of Armour. [They are listed now](research/terraria-features.md). Of these we have no place yet for: a light pet beside the pet, a cart, a hook, Accessories worn only for their looks, and more than one kind of special shot. The Game Designer settles them in one table; the Item Programmer builds the places so that new ones fit in later.
+**The user's wish of 2026-12-25:** all of Terraria's slots, not only the three of Armour. [They are listed](research/terraria-features.md), and the Game Designer has settled ours in [one table of every place a player has](sandbox/gear-and-growing.md#every-place-a-player-has): new are a small light beside the pet, a cart, other Reels (8, on purpose fewer than Terraria's 27 hooks), looks beside each Accessory, four special shots, and the last thing thrown away. [The Gear screen](sandbox/screens-two.md) shows them all; nobody has drawn it yet. QA has checked them against Terraria's. The Writer has checked the names. The Item Programmer builds the places (#76).
 
 ### In work, and first in line: variety as Terraria has it
 
@@ -68,6 +68,8 @@ Unity needs a place to run. Any one of these:
 
 1. **The Windows memory test** ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash. Say so before starting it, so that all work is pushed first.
 2. **Unity's free cloud:** cloud.unity.com, Build Automation, switch on the free plan. If it asks for a card: stop. **2026-12-24, 18:47:** the plan is on (200 Windows minutes a month). The user was asked to create the project "Project Lantern" there; the Producer does the rest from the command line. Unity still answered "free limit reached", perhaps only because no project exists.
+
+**And one answer:** which boss changes the World? `design.md` says Long Patience, all newer sheets say the Long Herd. The Game Designer and the Producer recommend the Long Herd. Nothing waits for it before step 5.
 
 Until then: **no Unity and no `dotnet` on this PC.** All rule tests run on GitHub.
 
