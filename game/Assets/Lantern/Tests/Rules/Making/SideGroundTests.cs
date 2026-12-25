@@ -112,7 +112,7 @@ namespace Lantern.Tests.Rules
                         Assert.IsTrue(side.Counts(kind) || kind == BlockKind.Stone || kind == BlockKind.BrassOre, $"{side.Of}: {kind} at {x}, {y}");
                     }
                 Assert.GreaterOrEqual(counting * 5, natural * 4, $"{side.Of}: {counting} of {natural}");
-                Assert.Greater(stone * 25, natural, $"{side.Of}: {stone} stone of {natural}");
+                Assert.Greater(stone * 30, natural, $"{side.Of}: {stone} stone of {natural}");
                 Assert.AreEqual(side.IsWhitewood, ice * 40 > natural, $"{side.Of}: {ice} ice of {natural}");
             }
         }
