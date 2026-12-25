@@ -1,0 +1,438 @@
+
+[[break]]
+name = "meadow-three: a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Drops)"
+new = "(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)"
+
+[[break]]
+name = "mob-messages: a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Drops)"
+new = "(MobAct)reader.ReadByte()"
+
+[[break]]
+name = "owlet: nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.Drops)"
+new = "(int)MobAct.Sleeps)"
+
+[[break]]
+name = "seven-coats: its feet stay"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "Y - (Line.Height - LineWith(health).Height) / 2,"
+new = "Y,"
+
+[[break]]
+name = "seven-coats: its room is that of its line"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "open : Mob.Of(Kind).At(health);"
+new = "open : Mob.Of(Kind);"
+
+[[break]]
+name = "stay-there: a digger hangs in the ground"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = " && !SiltDiver.IsBuried(world, it);"
+new = ";"
+
+[[break]]
+name = "thread-messages: a Downpipe is held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "            if (!it.HoldsThread)\n                return Refusal.HoldsNoThread;\n"
+new = ""
+
+[[break]]
+name = "thread-messages: a thread stays on a Mob that hides"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "            if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)\n                EndThreadsOn(ThreadEnd.OnMob(mob));\n"
+new = ""
+
+[[break]]
+name = "thread-messages: a Mob that does anything shakes a thread off"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)"
+new = "if (true)"
+
+[[break]]
+name = "umbrella-bat: it is set off from further aside"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = "<= shape.Aside"
+new = "<= shape.Aside + 0.2f"
+
+[[break]]
+name = "umbrella-bat: who is beside it sets it off"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = "player.Y < point && point - player.Y <= shape.Far"
+new = "point - player.Y <= shape.Far"
+
+[[break]]
+name = "umbrella-bat: who is too deep sets it off"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = " && point - player.Y <= shape.Far"
+new = ""
+
+[[break]]
+name = "umbrella-bat: it is set off through what is solid"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = "                && MobSight.IsClear(world, mob.X, mob.Y, player.X, player.Y);"
+new = "                ;"
+
+[[break]]
+name = "umbrella-bat: it falls through a Platform"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = ".CarriesFeet"
+new = ".IsSolid"
+
+[[break]]
+name = "umbrella-bat: it falls past the ground"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = "            IsOver = lands != null;\n            feet = lands ?? to;\n"
+new = "            feet = to;\n"
+
+[[break]]
+name = "umbrella-bat: it hurts each more than once"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = " && hurt.Add(player);"
+new = ";"
+
+[[break]]
+name = "umbrella-bat: it hurts who comes when it sticks"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = "            swept = null;\n"
+new = ""
+
+[[break]]
+name = "umbrella-bat: a long frame hurts only at its end"
+file = "game/Assets/Lantern/Rules/Plunge.cs"
+old = "swept = (feet, top);"
+new = "swept = (feet, feet + height);"
+
+[[break]]
+name = "umbrella-bat: it hangs lower"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "LowestCeiling = 4"
+new = "LowestCeiling = 3"
+
+[[break]]
+name = "umbrella-bat: it hangs higher"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "HighestCeiling = 14"
+new = "HighestCeiling = 15"
+
+[[break]]
+name = "umbrella-bat: it hangs where it has no room"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "for (int high = 0; high <= HighestCeiling"
+new = "for (int high = 2; high <= HighestCeiling"
+
+[[break]]
+name = "umbrella-bat: it hangs from clear ice"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "ceiling.Kind == BlockKind.Ice)"
+new = "ceiling.Kind == BlockKind.Ice || ceiling.Kind == BlockKind.ClearIce)"
+
+[[break]]
+name = "umbrella-bat: it does not hang from ice"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = " || ceiling.Kind == BlockKind.Ice)"
+new = ")"
+
+[[break]]
+name = "umbrella-bat: it hangs from a Platform"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "ceiling.IsSolid && "
+new = ""
+
+[[break]]
+name = "umbrella-bat: a fallen player sets it off"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "!player.HasFallen\n            && "
+new = ""
+
+[[break]]
+name = "umbrella-bat: it falls on whoever cannot see it"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "            && MobSpawning.IsOnScreen(world, player.Body, Body)\n"
+new = ""
+
+[[break]]
+name = "umbrella-bat: the end of a warning does not hurt"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "Fall(hurts: true);"
+new = "Fall(hurts: false);"
+
+[[break]]
+name = "umbrella-bat: it warns longer"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "since >= Its.Warning - 1e-6"
+new = "since >= Its.Warning + 0.1"
+
+[[break]]
+name = "umbrella-bat: it stays in the air without its ceiling"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "if (!IsHeld(world, perch))"
+new = "if (false)"
+
+[[break]]
+name = "umbrella-bat: everybody is told that it hurts"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "Hurts ? MobAct.Strikes : MobAct.Drops"
+new = "MobAct.Strikes"
+
+[[break]]
+name = "umbrella-bat: it opens at once"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "(isLoose || since >= Its.Rest - 1e-6)"
+new = "true"
+
+[[break]]
+name = "umbrella-bat: it waits out its 2 s in the air"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "(isLoose || since"
+new = "(since"
+
+[[break]]
+name = "umbrella-bat: it opens where it has no room"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "if (Fits(world, place))"
+new = "if (true)"
+
+[[break]]
+name = "umbrella-bat: it stays where its floor was"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "                    else if (isLoose)\n                        Fall(hurts: false);\n"
+new = ""
+
+[[break]]
+name = "umbrella-bat: hit it falls also on its way up"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "isHit |= Phase == BatPhase.Seeks"
+new = "isHit |= Phase == BatPhase.Seeks || Phase == BatPhase.Flies"
+
+[[break]]
+name = "umbrella-bat: hit it does not fall"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "isHit |= Phase == BatPhase.Seeks"
+new = "isHit = false"
+
+[[break]]
+name = "umbrella-bat: it is a step also in the air"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = " && it.Act == MobAct.Rests\n"
+new = "\n"
+
+[[break]]
+name = "umbrella-bat: any Mob at rest is a step"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "it.Kind == MobKind.UmbrellaBat && "
+new = ""
+
+[[break]]
+name = "umbrella-bat: its step is wider"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "(Its.Width + stands.Width) / 2"
+new = "(Its.Width + 0.4f + stands.Width) / 2"
+
+[[break]]
+name = "umbrella-bat: it flies further for a ceiling"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = " && IsNear(place)"
+new = ""
+
+[[break]]
+name = "umbrella-bat: its ceiling is gone when it comes there"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "BatPhase.Flies && CanHang(world, perch)"
+new = "BatPhase.Flies"
+
+[[break]]
+name = "umbrella-bat: it seeks lower"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "SeeksOver = 4"
+new = "SeeksOver = 3"
+
+[[break]]
+name = "umbrella-bat: it seeks further aside"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "SeeksAside = 4"
+new = "SeeksAside = 5"
+
+[[break]]
+name = "umbrella-bat: it does not turn round"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "                aside = -aside;\n"
+new = ""
+
+[[break]]
+name = "umbrella-bat: it flies faster"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "Open.Speed * (float)seconds"
+new = "1.2f * Open.Speed * (float)seconds"
+
+[[break]]
+name = "umbrella-bat: others hear only where it falls from now"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "new Body(it.FromX, it.FromY,"
+new = "new Body(it.X, it.Y,"
+
+[[break]]
+name = "umbrella-bat: open it is as wide as shut"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "Act == MobAct.Flies && Mob.Of(Kind).Open is Mob open ? open : "
+new = ""
+
+[[break]]
+name = "umbrella-bat: open it moves when it is hit"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "LineWith(health).Height) / 2"
+new = "Mob.Of(Kind).At(health).Height) / 2"
+
+[[break]]
+name = "umbrella-bat: it is a hook also in the air"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = " && (!Mob.Of(Kind).IsHook || Act == MobAct.Rests)"
+new = ""
+
+[[break]]
+name = "umbrella-bat: a tap pulls it"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "refusal == Refusal.None && Mob.Of(MobsThere[end.Id].Kind).IsHook"
+new = "false"
+
+[[break]]
+name = "umbrella-bat: threads stay on it when it opens"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = " || !MobsThere[mob].HoldsThread"
+new = ""
+
+[[break]]
+name = "umbrella-bat: it appears on the ground"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = "UmbrellaBat.CanHang(world, at)"
+new = "true"
+
+[[break]]
+name = "umbrella-bat: the Summer Beetle comes by day"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "(MobKind.SummerBeetle, new[] { MobTime.Below })"
+new = "(MobKind.SummerBeetle, new[] { MobTime.Day })"
+
+[[break]]
+name = "umbrella-bat: Nine Breaths does not come in snowfall by day"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "(Weather.Snowfall, (MobKind.NineBreaths, 20))"
+new = "(Weather.SootFog, (MobKind.NineBreaths, 20))"
+
+[[break]]
+name = "umbrella-bat: no Umbrella Bat comes"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "(MobKind.UmbrellaBat, 60), "
+new = ""
+
+[[break]]
+name = "umbrella-bat: no Still Coming comes"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "(MobKind.StillComing, 40), "
+new = ""
+
+[[break]]
+name = "umbrella-bat: no Seven Coats comes"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = ", (MobKind.SevenCoats, 40)"
+new = ""
+
+[[break]]
+name = "umbrella-bat: it always comes with two"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "int left = 1 + pick(2)"
+new = "int left = 2"
+
+[[break]]
+name = "umbrella-bat: it may come with none"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "int left = 1 + pick(2)"
+new = "int left = pick(2)"
+
+[[break]]
+name = "umbrella-bat: two that come with it may touch"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "with.All(other => Math.Abs(other.X - spot.X) >= Apart)"
+new = "with.All(other => other.X != spot.X)"
+
+[[break]]
+name = "umbrella-bat: one that comes with it may touch it"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "if (Math.Abs(x - at.X) >= Apart)"
+new = "if (x != at.X)"
+
+[[break]]
+name = "umbrella-bat: those that come with it do not count"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "there.Add(HangsAt(next));"
+new = ""
+
+[[break]]
+name = "umbrella-bat: the first does not count"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "new List<Body>(mobs) { HangsAt(at) }"
+new = "new List<Body>(mobs)"
+
+[[break]]
+name = "umbrella-bat: all of them hang at one height"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "GroupOver = 2"
+new = "GroupOver = 0"
+
+[[break]]
+name = "umbrella-bat: one hangs too much higher"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "GroupOver = 2"
+new = "GroupOver = 3"
+
+[[break]]
+name = "umbrella-bat: Stay There pushes it"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = " && mob.Moves != MobMoves.Hangs"
+new = ""
+
+[[break]]
+name = "umbrella-bat: a sticky head holds it on its ceiling"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "(mob.Moves != MobMoves.Hangs || it.Act == MobAct.Flies) && "
+new = ""
+
+[[break]]
+name = "umbrella-bat: a sticky head never holds it"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "(mob.Moves != MobMoves.Hangs || it.Act == MobAct.Flies)"
+new = "mob.Moves != MobMoves.Hangs"
+
+[[break]]
+name = "umbrella-bat: stuck it flies on"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "if (isStuck)"
+new = "if (false)"
+
+[[break]]
+name = "umbrella-bat: hit while it is stuck it falls later"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = " && !wasStuck"
+new = ""
+
+[[break]]
+name = "umbrella-bat: none comes to the right"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "x <= at.X + GroupAside"
+new = "x <= at.X"
+
+[[break]]
+name = "umbrella-bat: none hangs lower"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "y = at.Y - GroupOver"
+new = "y = at.Y"
+
+[[break]]
+name = "umbrella-bat: one hangs too far aside"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "GroupAside = 5"
+new = "GroupAside = 6"
