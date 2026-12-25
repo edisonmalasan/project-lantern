@@ -20,10 +20,11 @@ namespace Lantern.Tests.Rules
             return pc;
         }
 
+        // One that has only just begun to warn: whoever was busy joining may hold an old one.
         private BossAttack NextCough(Pc pc, int after = 0)
         {
             WaitFor(() => pc.Guest.Attacks.TryGetValue(NobodyHome.Number, out BossAttack attack)
-                && attack.Move == (int)NobodyMove.Cough && attack.Number > after, 30);
+                && attack.Move == (int)NobodyMove.Cough && attack.Number > after && now - attack.Begins < 0.3, 30);
             return AttackOn(pc);
         }
 
@@ -49,6 +50,8 @@ namespace Lantern.Tests.Rules
         public void EachPlayerTakes20OnceForACoughAndTheNextCanHitAgain()
         {
             Pc reed = BeforeACough(), wick = Comes(2, 8.5f);
+            // In front of the stove: behind it nothing flies.
+            Stand(reed, 7);
             BossAttack first = NextCough(wick);
             int reeds = Life(1).Health, wicks = Life(2).Health;
             FliesOut(first, reed, wick);
