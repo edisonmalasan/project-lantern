@@ -1,8 +1,9 @@
 namespace Lantern.Rules
 {
     /// <summary>
-    /// What is used up out of the bag by hand, such as a potion, and what that does. A new one is a line here; asking the
-    /// Host and taking it out of the bag is the same for all: WorldGuest.UseUp.
+    /// What is used up out of the bag by hand, such as a potion, and what that does. Asking the Host and taking it out of the
+    /// bag is the same for all: WorldGuest.UseUp. Another healing potion is only a line here; what does something else, such
+    /// as a dish, also needs its effect in WorldHost.UseUp.
     /// </summary>
     public static class UsedUp
     {

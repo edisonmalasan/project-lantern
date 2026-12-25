@@ -58,7 +58,10 @@ namespace Lantern.Rules
         public bool IsHealing => healsAt.HasValue;
         /// <summary>When the heal under way will be done.</summary>
         public double? HealsAt => healsAt;
-        /// <summary>From when on a healing potion works again, whatever happens until then. Null if they need not wait.</summary>
+        /// <summary>
+        /// From when on a healing potion works again. It keeps that time when it is over: ask MustWait. Null if they never
+        /// drank one, or their fight started anew.
+        /// </summary>
         public double? DrinksAgainAt { get; private set; }
 
         private bool CanHeal(int costs) => State == LifeState.Stands && Light >= costs && Health < Most;

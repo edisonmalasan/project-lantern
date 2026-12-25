@@ -97,7 +97,10 @@ namespace Lantern.Rules
         public readonly double? PassesAt;
         /// <summary>Who brings this Ghost back at the moment.</summary>
         public readonly Rescue? Rescue;
-        /// <summary>From when on a healing potion works again. Null if they never drank one, or need not wait.</summary>
+        /// <summary>
+        /// From when on a healing potion works again. It keeps that time when it is over, so compare it with the Host's clock.
+        /// Null if they never drank one, or their fight started anew.
+        /// </summary>
         public readonly double? DrinksAgainAt;
 
         public LifeNow(LifeState state, int health, int most, int light, double since, double? healsAt,
