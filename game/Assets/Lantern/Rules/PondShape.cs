@@ -74,8 +74,8 @@ namespace Lantern.Rules
             return null;
         }
 
-        /// <summary>What this Spot makes of the head; null if nothing is there. An object goes before a Platform it stands in.</summary>
-        internal static PondHead? HeadOf(World world, WorldObjects objects, Spot spot)
+        /// <summary>What this Spot makes of the head, for Take; null if nothing is there. An object goes before a Platform it stands in.</summary>
+        public static PondHead? HeadOf(World world, WorldObjects objects, Spot spot)
         {
             Block block = world[spot];
             // Nobody sees what lies in a Block, nor where players appear.
