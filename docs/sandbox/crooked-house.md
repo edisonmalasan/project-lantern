@@ -40,8 +40,9 @@ The sliding set passes in front of the stove and the player's things. When the f
 
 1. The turn goes to the thing that has stood longest and whose kind has not counted yet. No clock runs before the fight. A thing that stood there earlier is only first in the row.
 2. After 10 s it has earned its kind's share, once. Then the next one's 10 s begin. So all three never take less than 30 s, and a Gust comes in between.
-3. If the thing whose clock runs tips, its 10 s begin again when it is upright. If it is taken away or gone, the turn goes to the next.
-4. The thing being won over shows it by a **warm glow**, on every PC. Only one glows. While it lies tipped, it does not.
+3. A share is **a third of its full health, rounded up:** 234 of 700 alone, 311, 467 and 622 with two, three and four players. When all three kinds have counted, the house is won, whatever health a friend who joined late has added.
+4. If the thing whose clock runs tips, its 10 s begin again when it is upright. If it is taken away or gone, the turn goes to the next.
+5. The thing being won over shows it by a **warm glow**, on every PC. Only one glows. While it lies tipped, it does not.
 
 ## When it sits down for good
 
@@ -79,6 +80,7 @@ The sliding set passes in front of the stove and the player's things. When the f
 ## Checks for the fight
 
 - Put down lamp, table and chair at the same moment and guard all three. After 10 s one has counted, after 20 s two, and at 30 s the fight ends. At 29 s it does not. At least one Gust came.
+- The same with two, three and four players, and with a friend who joins after the first thing has counted: the third thing always ends it.
 - Have all three stand before the fight. It still takes 30 s.
 - Tip the thing that glows at 9 s. It needs 10 more, and what counted before stays. Take it away instead: the next one begins at 0. A second lamp earns nothing.
 - Walk in 1 Block and stop: the door stays open. At 2 Blocks it shuts. A friend outside walks against either shutter, also during a Gust, and stands inside on clear floor. Nobody walks, dashes or swings out, also while Fetch throws.

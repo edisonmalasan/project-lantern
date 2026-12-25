@@ -59,7 +59,7 @@ Use the same plot as C25. Draw the [Meadow layout](ticket-meadow.md#the-layout) 
 
 These times hold only while a place is free. Five pairs are all that came in 75, 50, 37.5 or 30 s. So four players keep up only if a pair is on the plot for 30 s or less on average. **To try first in play:** whether five are enough for four players, and whether 8 s of waiting are right.
 
-**Open, for the Game Director:** a pair may still count for up to 3 s after a blow or a pull. Do these 3 s also run after the 8 s of waiting (11 s in all), or does it end with the waiting?
+**When a waiting thing stops counting** (Game Director): with the end of its 8 s, when it walks on. No 3 s are added. So everybody can see it: what stands still for you counts, what walks off does not. The 3 s are for blows and for a thing just let go. A twin you are bringing counts by itself, so nobody who comes a moment late loses the pair. If the two were already within 1 Block when the time ran out, the 0.5 s are finished and they count.
 
 ## Checks for the programmer
 
@@ -69,6 +69,6 @@ These times hold only while a place is free. Five pairs are all that came in 75,
 - While the Night runs, dig a floor cell, place a Block and a lamp in the plot, from both PCs: all refused, and nothing leaves the bag. One column outside it works. After dawn it works inside too.
 - For 1 to 4 players, with every pair brought together at once, the goal's last pair comes at the time in the table.
 - Touch nothing. Both gloves of A meet after 2 s, walk past, and nobody gets a ticket. Push one: they count up to 3 s later, and not after that.
-- Carry one and let go: it stands for 8 s. Bring its twin within that time and they count.
+- Carry one and let go: it stands for 8 s. Bring its twin within that time and they count. Let its twin wander into it by itself: at 7 s they count, at 9 s they walk past. Carry the twin to it at 9 s: they count.
 - Stand on just the right A. Both come at B. Occupy all five, let two intervals pass and clear two pairs together. Only one arrives immediately. Carry a boot across its mate at the counter. One pair scores on both PCs.
 - Join from the opposite side, reach the goal, leave, then reach dawn with a cross pair. No sixth pair, falling goal, duplicate drop or boss.

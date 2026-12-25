@@ -81,6 +81,16 @@ With H3 a room can in rare cases lack one piece of furniture. The door says whic
 | Your time is safe | The house yes. The Night only with N1 |
 | Preparing helps, hiding does not win; content is ours | Yes, both. The house only with H1 |
 
+## Answers after the changes were written in
+
+| Question | Settled |
+|---|---|
+| Do the 3 s of a pair run after the 8 s of waiting? | **No.** It ends when the thing walks on ([why](night-stall.md)) |
+| 234 for each thing in the house, or a third? | **A third of its full health, rounded up,** so that three things win with any number of players |
+| What the review left open | The Writer's seven readings are right. A memory fight may keep its 40 Blocks to a Base because it can look for another place; the stall has only one |
+
+The changed parts are read again: **PASS, both sheets.**
+
 ## Who does what
 
 - **Level Designer:** H1 to H3 and N1 to N6 into the two sheets, then they may be built without another review.
