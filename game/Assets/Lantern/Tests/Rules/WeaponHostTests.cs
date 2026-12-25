@@ -206,11 +206,12 @@ namespace Lantern.Tests.Rules
         // What shoots, with no hand behind it: every weapon's blow can be started like this.
         [TestCase(Bow, Candle, 12)]
         [TestCase(Candle, Hand, 8)]
+        [TestCase(ItemKind.StayThere, Hand, 12)]
         public void TwoShotsAtTheSameMomentFromAnotherThingBothHit(ItemKind weapon, ItemKind held, int damage)
         {
             var joined = new Bag();
             joined.Put(1, new Stack(new Thing(held, 0, Tuning.None, 0, weapon), 1));
-            int strength = weapon == Bow ? 3 : 2;
+            int strength = Weapon.Find(weapon).Strengths;
             var air = new ShotsInTheAir();
 
             for (int shot = 0; shot < 2; shot++)
