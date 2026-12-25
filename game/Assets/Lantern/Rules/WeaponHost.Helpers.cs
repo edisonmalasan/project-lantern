@@ -11,14 +11,18 @@ namespace Lantern.Rules
         /// </summary>
         public Helpers Helpers { get; } = new Helpers();
 
-        // A player has one helper key: the Kettle brings the box back, and the box the Kettle.
+        // A player has one helper key: the Kettle brings the box back, the box the Kettle, and the bells either.
         private void CallHelper(Blow blow)
         {
-            if (blow.Held != blow.Weapon || !(HelperKind.Find(blow.Weapon) is HelperKind kind))
+            HelperKind walks = HelperKind.Find(blow.Weapon);
+            if (blow.Held != blow.Weapon || walks == null && blow.Weapon != ItemKind.SleepyBells)
                 return;
             Boxes.Remove(blow.Player);
             Uncles.Remove(blow.Player);
-            Helpers.Call(blow.Player, kind);
+            if (walks == null)
+                Helpers.CallBells(blow.Player);
+            else
+                Helpers.Call(blow.Player, walks);
         }
 
         /// <summary>A player's PC says that the baton of this use was held: their Helper is sent to this Spot.</summary>
@@ -61,7 +65,8 @@ namespace Lantern.Rules
                 return HitRefusal.NothingThere;
 
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            bool shot = weapon.Shoots;
+            // A big flame flies on.
+            bool shot = weapon.Shoots && !made.Blow.IsBig;
             if (shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
             if (!CanReach(player, made, room ?? helper.Body, world, now))
@@ -80,15 +85,20 @@ namespace Lantern.Rules
         private bool CanReach(int player, Made made, Body target, World world, double now)
         {
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            Power power = weapon.Of(made.Blow.Strength);
+            // Moths that seek a target kick nobody.
+            if (made.Blow.IsBig && weapon.Style == HandStyle.Hang)
+                return false;
+            Power power = weapon.Of(made.Blow);
             switch (weapon.Style)
             {
                 case HandStyle.Wound:
                 case HandStyle.Candle:
+                case HandStyle.Hang:
                 case HandStyle.Shoot:
                     return FromFlight(made.Blow, power, target, now) <= TargetRadius + Beyond;
                 case HandStyle.Once:
-                    return FromLine(made.Blow, LowNote.Strike(world, made.Blow), target) <= Beyond;
+                    Blow[] ways = made.Blow.IsBig ? LowNote.Ways(made.Blow) : new[] { made.Blow };
+                    return Array.Exists(ways, way => FromLine(way, LowNote.Strike(world, way), target) <= Beyond);
                 case HandStyle.Throw:
                     SkipStone stone = StoneOf(player, made.Blow.Use);
                     return stone != null && StoneNear(player, stone, target, world, now);
@@ -127,8 +137,8 @@ namespace Lantern.Rules
         /// <summary>After a bag changed: takes the Helper away if its owner carries no weapon that calls it.</summary>
         public bool CheckHelper(int player, Bag bag)
         {
-            Helper helper = Helpers.Of(player);
-            return helper != null && !Carries(bag, helper.Kind.Weapon, helper.Kind.Weapon) && Helpers.Remove(player);
+            ItemKind? weapon = Helpers.Of(player)?.Kind.Weapon ?? (Bells.Of(player) != null ? ItemKind.SleepyBells : (ItemKind?)null);
+            return weapon is ItemKind calls && !Carries(bag, calls, calls) && Helpers.Remove(player);
         }
     }
 }

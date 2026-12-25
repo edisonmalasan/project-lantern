@@ -35,7 +35,10 @@ namespace Lantern.Rules
         NoRoom = 15,
         /// <summary>No thread can be tied to it: loose ground, a Platform, something in the way, or a friend who hangs from them.</summary>
         HoldsNoThread = 16,
-        // 17 and 18 are given out, to #77.
+        /// <summary>It is not used up by hand, such as a Block or a weapon.</summary>
+        CannotBeUsedUp = 17,
+        /// <summary>It would do nothing now, such as a potion at full health.</summary>
+        NotNeeded = 18,
         /// <summary>This character took theirs here before. It is there for the others.</summary>
         TakenAlready = 19,
         /// <summary>This character has as many spare flames as anybody can use.</summary>

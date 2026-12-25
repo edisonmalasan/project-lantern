@@ -206,6 +206,7 @@ namespace Lantern.Tests.Rules
         // What shoots, with no hand behind it: every weapon's blow can be started like this.
         [TestCase(Bow, Candle, 12)]
         [TestCase(Candle, Hand, 8)]
+        [TestCase(ItemKind.PorchLight, Hand, 11)]
         [TestCase(ItemKind.StayThere, Hand, 12)]
         public void TwoShotsAtTheSameMomentFromAnotherThingBothHit(ItemKind weapon, ItemKind held, int damage)
         {

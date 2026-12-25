@@ -98,6 +98,29 @@ namespace Lantern.Rules
             return false;
         }
 
+        /// <summary>
+        /// The Porch Light's moths round this player stop one that would hurt them now: which one, or null. It is gone,
+        /// and the others may still hurt them. The caller asks first whether they can (WorldGuest.StopsLeft).
+        /// </summary>
+        public int? Stops(int player, Body body)
+        {
+            if (!hurt.Contains(player))
+                for (int i = 0; i < moths.Length; i++)
+                    if (moths[i].Flies && body.Touches(moths[i].X, moths[i].Y, Radius))
+                    {
+                        moths[i].Flies = false;
+                        return i;
+                    }
+            return null;
+        }
+
+        /// <summary>The Host says that somebody stopped this one.</summary>
+        public void TakeOut(int moth)
+        {
+            if (moth >= 0 && moth < moths.Length)
+                moths[moth].Flies = false;
+        }
+
         /// <summary>A blow, a shot or a flame of a player: every moth it touches is gone. Gives how many.</summary>
         public int Clear(Body area)
         {

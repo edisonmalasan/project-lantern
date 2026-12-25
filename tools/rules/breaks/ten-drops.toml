@@ -188,8 +188,8 @@ new = 'made.Landed[HitTarget.Boss(hit.Target.Number)] = made.Landed[HitTarget.Bo
 [[break]]
 name = "a drop can hurt two"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = '(shot || follows) && ('
-new = 'shot && ('
+old = 'follows && made.Struck.Any(one => one.Piece == piece)'
+new = 'false'
 
 [[break]]
 name = "a drop hits only as far as it reaches"

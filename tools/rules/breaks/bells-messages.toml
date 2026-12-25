@@ -1,0 +1,266 @@
+# The Sleepy Bells as a weapon, and what Host and Guest say about them (#80). See tools/break_rules.py.
+
+[[break]]
+name = "a use calls them"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = ' && blow.Weapon != ItemKind.SleepyBells)'
+new = ')'
+
+[[break]]
+name = "they send the Kettle back"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            all.RemoveAll(one => one.Owner == owner);
+            return Bells.Call(owner);'''
+new = '            return Bells.Call(owner);'
+
+[[break]]
+name = "a friend's Kettle stays"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+all.RemoveAll(one => one.Owner == owner);
+            return Bells'''
+new = '''
+all.Clear();
+            return Bells'''
+
+[[break]]
+name = "whatever takes a Helper away takes them too"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = ' | Bells.Remove(owner)'
+new = ''
+
+[[break]]
+name = "a restart takes them"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            all.Clear();
+            Bells.Clear();'''
+new = '            all.Clear();'
+
+[[break]]
+name = "the baton points them too"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            Bells.Of(owner)?.Mark(mob);
+'''
+new = ''
+
+[[break]]
+name = "they are among those who have a Helper"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '.Concat(Bells.All.Select(one => one.Owner))'
+new = ''
+
+[[break]]
+name = "without their weapon they go"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '(Bells.Of(player) != null ? ItemKind.SleepyBells : (ItemKind?)null)'
+new = '(ItemKind?)null'
+
+[[break]]
+name = "the baton does ten"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''
+new Weapon(ItemKind.SleepyBells, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(10,'''
+new = '''
+new Weapon(ItemKind.SleepyBells, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(7,'''
+
+[[break]]
+name = "they tick"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = ' or ItemKind.SleepyBells'
+new = ''
+
+[[break]]
+name = "the Host steps them"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            StepBells(passed);
+'''
+new = ''
+
+[[break]]
+name = "everybody hears of them"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                TellBells(guest);
+'''
+new = ''
+
+[[break]]
+name = "a joiner sees them"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            TellBells(guest);
+'''
+new = ''
+
+[[break]]
+name = "a bell hits"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0), hit.FromX);'
+new = ';'
+
+[[break]]
+name = "a floating one hits for less"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'bells.Owner, hit.Damage,'
+new = 'bells.Owner, SleepyBells.Damage,'
+
+[[break]]
+name = "a gate looks at where the bell is, not its player"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'new Body(hit.X, hit.Y, 0, 0)'
+new = 'seen'
+
+[[break]]
+name = "those of a Ghost wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'seen, guest.Stands, '
+new = 'seen, true, '
+
+[[break]]
+name = "nothing is told while they hang"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = '''
+            if (there.SequenceEqual(told))
+                return;
+'''
+new = ''
+
+[[break]]
+name = "ten times a second while they glide"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'clock < guest.BellsNext'
+new = 'clock < 0'
+
+[[break]]
+name = "what they do is told at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'now.Owner == before.Owner && now.Bell.DiffersOnlyInPlace(before.Bell)'
+new = 'now.Owner == before.Owner'
+
+[[break]]
+name = "the Host's own player sees them at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'onlyMoved && !guest.IsOfTheHost && '
+new = 'onlyMoved && '
+
+[[break]]
+name = "the list has the clock"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = '''
+                writer.Write(clock);
+                writer.Write((byte)'''
+new = '''
+                writer.Write(0.0);
+                writer.Write((byte)'''
+
+[[break]]
+name = "nobody rings from elsewhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = '!asked.IsFarFromThere && '
+new = ''
+
+[[break]]
+name = "nobody rings without a thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = '!asked.Guest.Thread.IsNothing && '
+new = ''
+
+[[break]]
+name = "whoever rings has helped"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = '''
+            if (rings)
+                TakingPart.Helped(asked.Player, owner, clock);
+'''
+new = ''
+
+[[break]]
+name = "a ring that does not count has not helped"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = '''
+            if (rings)
+                TakingPart'''
+new = '            TakingPart'
+
+[[break]]
+name = "a no is said"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'rings ? Refusal.None : Refusal.NothingThere'
+new = 'Refusal.None'
+
+[[break]]
+name = "their PC asks only on a thread"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = ' || Held.IsNothing'
+new = ''
+
+[[break]]
+name = "and only near a bell"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = '<= SleepyBells.RingNear'
+new = '<= 2 * SleepyBells.RingNear'
+
+[[break]]
+name = "and only when it hangs"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = 'bell.IsUp && '
+new = ''
+
+[[break]]
+name = "and twice a second"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = '''
+                ringsAgainFrom[owner] = now + RingsAskEvery;
+'''
+new = ''
+
+[[break]]
+name = "each player's bells are rung"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = '''
+                asks = true;
+'''
+new = '''
+                asks = true;
+                break;
+'''
+
+[[break]]
+name = "bells that are gone go"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = '''
+            bells.Clear();
+'''
+new = ''
+
+[[break]]
+name = "its clock is kept"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = '''
+            BellsAt = at;
+'''
+new = ''
+
+[[break]]
+name = "no mood that there is not"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, (int)BellMood.Returns)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "no place that is no number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'new SleepyBell(ReadNumber(reader), ReadNumber(reader),'
+new = 'new SleepyBell(reader.ReadSingle(), reader.ReadSingle(),'
+
+[[break]]
+name = "no time that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(int)BellMood.Returns), ReadTime(reader)'
+new = '(int)BellMood.Returns), reader.ReadDouble()'
