@@ -24,7 +24,8 @@ namespace Lantern.Rules
         ChimneyMole = 31,
         DandelionOwlet = 32,
         SevenCoats = 34,
-        SandGulp = 39
+        SandGulp = 39,
+        LooseEnd = 43
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -320,8 +321,19 @@ namespace Lantern.Rules
                 warning: 0.6f, rest: 1.2f, restAfterWall: 1.2f, attack: new LeapShape(far: 5, high: 3, takes: 0.7f),
                 sight: 10, threadSight: 0, coins: 6, material: ItemKind.Jelly, second: ItemKind.Sand, secondCount: 3,
                 special: ItemKind.BucketAndSpade, moves: MobMoves.Hops,
-                hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f))
+                hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f)),
+            LooseEndLine()
         };
+
+        private static Mob LooseEndLine()
+        {
+            var arm = new ArmShape(far: 4, high: 1, lasts: 0.2f);
+            Mob WithArms(float rest, params (int From, Mob Line)[] later) => new Mob(MobKind.LooseEnd, "Loose End",
+                stage: 2, health: 40, hits: 4, hit: 26, width: 1, height: 1.9f, speed: 4, warning: 0.6f, rest: rest,
+                restAfterWall: rest, attack: arm, sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage,
+                second: ItemKind.None, special: ItemKind.ShoppingList, later: later);
+            return WithArms(1.4f, (20, WithArms(2)));
+        }
 
         // Lower after four of its coats, and under the last one the general on foot.
         private static Mob SevenCoatsLine()
