@@ -2,6 +2,7 @@
 
 Live roster and workflow for the Project Lantern agent team. Replaces the old role table in [docs/team-plan.md](../team-plan.md).
 
+- **Who has work now, and what comes next for each role:** [roster.md](roster.md), with [the briefs](briefs.md). The Assistant Producer keeps both.
 - **Where we are and what is next:** [docs/STATE.md](../STATE.md). The Producer keeps it.
 - **Active branch:** `next-playtest` (`first-playable` stays untouched until the Producer merges a verified build).
 
@@ -12,7 +13,7 @@ One owner per group of files at a time. Every change is reviewed by a role that 
 | Role | Owns | Leaves to others |
 |---|---|---|
 | **Producer** | Plan, ticket order, handing out work, merging to `next-playtest`, approving team work, user updates | Creative direction, writing game code directly |
-| **Assistant Producer** | Independent checks of test results, status/proof logs (`docs/build-2-status.md`), verifying clean clones and checks | Merging, Unity runs, game code, `docs/design.md` |
+| **Assistant Producer** | Independent checks of test results, status/proof logs (`docs/build-2-status.md`), verifying clean clones and checks, the queue of all roles (`roster.md`) and their briefs, drafts of steps | Merging, Unity runs, game code, `docs/design.md` |
 | **Game Director** | Creative vision, quality bar, settling disagreements between roles | Changes to `docs/design.md` (user, or Producer when delegated) |
 | **Lead Programmer** | Architecture, networking rules, saving, code reviews, merging code branches, builds. **The only role that starts Unity** | Feel tuning and design numbers |
 | **Gameplay Programmer** | Movement, combat, Tether, boss, and gameplay/test code | Architecture decisions, running Unity |
@@ -23,18 +24,16 @@ One owner per group of files at a time. Every change is reviewed by a role that 
 | **Writer Designer** | Story, Residents, Quests, all in-game wording and names | UI layout and rendering |
 | **Art Director** | Visual rules, palette and readability checks; passes or returns every picture | Drawing assets |
 | **Artist and Animator** | All art and animation, `docs/design-system/`, in-game visuals | Combat and Tether gameplay code |
+| **Designer** | Painted pictures: the paintings of the lands, from which the game's parts are cut | Which look is right (Art Director), everything drawn by code (Artist), Unity |
 | **UI/UX Designer** | HUD, prompts, menus, inventory/crafting screens, readability | Art assets and story wording |
-| **Sound Composer** | Music, sound effects, audio wiring | Non-audio code |
+| **Sound Composer** | Music, sound effects, the sound plan, audio wiring | Non-audio code |
 | **Marketing** | Store page, trailer, pricing, and name checks **on paper** | Anything public (user only) |
 
 ### Extra workers
 
 Not a role: an extra pair of hands for one ticket, started by the Producer when both programmers are busy and a part can be done apart from theirs. The worker gets everything it needs in writing, works in its own worktree and on its own branch, and is finished when the ticket is. It never starts Unity, never merges and decides nothing about the design. Its work is reviewed by QA like everybody's.
 
-| Now | Branch |
-|---|---|
-| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (merged; saving them waits for #59), the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) (with QA), now those of the next three, [#53](https://github.com/edisonmalasan/project-lantern/issues/53) | `feat/weapon-rules`, `feat/weapon-rules-2` |
-| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (merged), the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) (merged), now where a Downpipe can be hit and the rules of the next three Mobs, [#52](https://github.com/edisonmalasan/project-lantern/issues/52) | `feat/downpipe-body`, `feat/mob-rules-2` |
+**Now: none.** Both extra workers, for weapons and for Mobs, are out until 2026-12-30, 03:00. Their work is merged or taken over; who has it now is in [the roster](roster.md).
 
 ## Workflow (SDD + Unity guardrails)
 

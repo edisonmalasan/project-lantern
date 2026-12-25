@@ -124,7 +124,24 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Done when** no Item, Mob or object of `feat/lands-in` lacks its words, a list at the end says which names nobody has searched yet, and a second list says what the sheets left open.
 
-## 7. Level Designer: a look at what was built, and the crooked house before and after
+## 7. Game Designer: the tickets of 2h and 2j, and the balance of stage 2
+
+**Branch:** `docs/dunes-and-weapons`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
+
+**Goal:** two tickets that a programmer can build without asking you.
+
+**Read:** the numbers in [first-lands-mobs.md](../sandbox/first-lands-mobs.md#the-singing-dunes) and [weapons-by-step.md](../sandbox/weapons-by-step.md#step-2) ("The seven of the lands"). For the form, [#85](https://github.com/edisonmalasan/project-lantern/issues/85) for Mobs and [#84](https://github.com/edisonmalasan/project-lantern/issues/84) for a weapon.
+
+1. **2h, the six of the Dunes.** Sheets first: what "exactly" is for Seven Coats and the Summer Beetle, for each of the six, with tests at the edges of each number. Then the ticket, in slices, each with what it needs. Take over what #85 builds (another shape from a share of health on, parts that count double or not at all); do not describe it anew. The Four-Hump gives a chest and cannot be hurt: say how it fits the lists and `AttackTurns`.
+2. **2j, seven weapons.** "Exactly" for *Conker, Icicle, Thigh Bone, Snow Roller, Camel Spit, Cold Nose, Long Sting*, as for the Sleepy Bells: who decides, what the other PC sees, what happens at a fall, on leaving, on a boss. **Conker winds round posts and hooks, and Long Sting is the first Line:** say which of the two needs new rules, and put it last.
+3. **One light and one thing to wear for each land.** Several things to wear are named in the drops; the lights are not. Say which they are, and give the materials without a use a recipe. The list is under "What I doubt" in `first-lands-mobs.md`. Recipes go into `tools/recipes.json` only in ticket 2j itself, but write them so that they can be copied.
+4. **The balance of stage 2:** the seven weapons against their Class, and the six Mobs against 40 health and a hit of 26. Add to `tools/balance.json` what is missing, then run `python tools/balance.py` and `python tools/balance_test.py`.
+
+**Not in it:** new creatures or weapons, the Caverns (2i).
+
+**Done when** both tickets are written as text in `docs/sandbox/ticket-dunes.md` and `ticket-land-weapons.md`, the balance runs without a fault, and both reviewers have said yes. Then open them on GitHub.
+
+## 8. Level Designer: a look at what was built, and the crooked house before and after
 
 **Branch:** `docs/places-step-2`. **Reviewed by** the Game Designer.
 
@@ -141,20 +158,3 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 **Form:** rooms drawn as text in the sheets, as in `boss-rooms.md`, each with a table of what stands where. No World can be made here, for that needs `dotnet`.
 
 **Done when** 2 to 4 are exact enough to become tests, and each open question has an owner.
-
-## 8. Game Designer: the tickets of 2h and 2j, and the balance of stage 2
-
-**Branch:** `docs/dunes-and-weapons`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
-
-**Goal:** two tickets that a programmer can build without asking you.
-
-**Read:** the numbers in [first-lands-mobs.md](../sandbox/first-lands-mobs.md#the-singing-dunes) and [weapons-by-step.md](../sandbox/weapons-by-step.md#step-2) ("The seven of the lands"). For the form, [#85](https://github.com/edisonmalasan/project-lantern/issues/85) for Mobs and [#84](https://github.com/edisonmalasan/project-lantern/issues/84) for a weapon.
-
-1. **2h, the six of the Dunes.** Sheets first: what "exactly" is for Seven Coats and the Summer Beetle, for each of the six, with tests at the edges of each number. Then the ticket, in slices, each with what it needs. Take over what #85 builds (another shape from a share of health on, parts that count double or not at all); do not describe it anew. The Four-Hump gives a chest and cannot be hurt: say how it fits the lists and `AttackTurns`.
-2. **2j, seven weapons.** "Exactly" for *Conker, Icicle, Thigh Bone, Snow Roller, Camel Spit, Cold Nose, Long Sting*, as for the Sleepy Bells: who decides, what the other PC sees, what happens at a fall, on leaving, on a boss. **Conker winds round posts and hooks, and Long Sting is the first Line:** say which of the two needs new rules, and put it last.
-3. **One light and one thing to wear for each land.** Several things to wear are named in the drops; the lights are not. Say which they are, and give the materials without a use a recipe. The list is under "What I doubt" in `first-lands-mobs.md`. Recipes go into `tools/recipes.json` only in ticket 2j itself, but write them so that they can be copied.
-4. **The balance of stage 2:** the seven weapons against their Class, and the six Mobs against 40 health and a hit of 26. Add to `tools/balance.json` what is missing, then run `python tools/balance.py` and `python tools/balance_test.py`.
-
-**Not in it:** new creatures or weapons, the Caverns (2i).
-
-**Done when** both tickets are written as text in `docs/sandbox/ticket-dunes.md` and `ticket-land-weapons.md`, the balance runs without a fault, and both reviewers have said yes. Then open them on GitHub.
