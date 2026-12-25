@@ -57,13 +57,13 @@ namespace Lantern.Tests.Rules
             foreach (Area area in new[] { plan.Belfry, StartZone, Pocket })
                 CollectionAssert.Contains(plan.Reserved.Select(one => one.ToString()), area.ToString(), of);
 
-            // Nothing else stands in it yet: the sides are free for their lands, and the Long Meadow has its ground only.
-            var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook };
+            // Nothing else stands in it yet: the sides are free for their lands. What stands in the Long Meadow is
+            // MeadowPlacesTests'.
+            var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook, FindKind.Tree, FindKind.Pot, FindKind.Bed };
             foreach (Find find in plan.Finds)
             {
                 CollectionAssert.Contains(kinds, find.Kind, of);
-                if (find.Kind == FindKind.Hook)
-                    Assert.IsTrue(plan.Belfry.Contains(find.Spot), $"{of}: {find}");
+                Assert.That(find.Spot.X, Is.InRange(208, 591), $"{of}: {find}");
             }
 
             CheckGround(world, plan, of);

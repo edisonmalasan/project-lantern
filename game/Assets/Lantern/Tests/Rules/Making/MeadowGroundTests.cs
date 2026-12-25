@@ -11,16 +11,16 @@ namespace Lantern.Tests.Rules
     {
         private const int Flat = 190, From = 208, To = 591, Down = 177;
 
-        private static MadeWorld Make(int seed) => WorldMaker.Make((ulong)seed, WorldRecipe.Larger);
+        internal static MadeWorld Make(int seed) => WorldMaker.Make((ulong)seed, WorldRecipe.Larger);
 
-        private static MeadowLayout LayoutOf(WorldPlan plan)
+        internal static MeadowLayout LayoutOf(WorldPlan plan)
         {
             MeadowLayout layout = MeadowLayout.Draw(plan.Seed, plan.Attempt);
             return plan.Belfry.X < 400 ? layout.Mirrored() : layout;
         }
 
         // The column of a part's own column i, counted as it is drawn before it is mirrored.
-        private static int ColumnOf(MeadowPart part, int i) => part.Flipped ? part.Right - i : part.X + i;
+        internal static int ColumnOf(MeadowPart part, int i) => part.Flipped ? part.Right - i : part.X + i;
 
         // How far above the flat each column of a part stands, in that order.
         private static int[] Rises(WorldPlan plan, MeadowPart part) =>
@@ -48,7 +48,7 @@ namespace Lantern.Tests.Rules
             int[] surface = plan.Surface;
             for (int x = From; x <= To; x++)
                 Assert.That(surface[x], Is.InRange(186, 196), $"{of}, column {x}");
-            // A bank is the one place where a step is 3.
+            // A bank and the two edges of the pond are the only places where a step is 3.
             var banks = new HashSet<int>();
             foreach (MeadowPart part in LayoutOf(plan).Parts)
             {
@@ -57,12 +57,15 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(0, rises[part.Width - 1], $"{of}: {part} ends");
                 if (part.Form == MeadowForm.Burrow)
                     banks.Add(Math.Min(ColumnOf(part, part.Width - 5), ColumnOf(part, part.Width - 4)));
+                if (part.Kind == MeadowKind.Pond)
+                    foreach (int i in new[] { 10, 24 })
+                        banks.Add(Math.Min(ColumnOf(part, i), ColumnOf(part, i + 1)));
             }
             for (int x = From - 1; x <= To; x++)
             {
                 int step = Math.Abs(surface[x + 1] - surface[x]);
                 if (banks.Contains(x))
-                    Assert.AreEqual(3, step, $"{of}: the bank at column {x}");
+                    Assert.AreEqual(3, step, $"{of}: the edge at column {x}");
                 else
                     Assert.LessOrEqual(step, 2, $"{of}: column {x}");
             }
@@ -77,7 +80,9 @@ namespace Lantern.Tests.Rules
                 for (int y = plan.Surface[x] + 1; y <= 197; y++)
                 {
                     var spot = new Spot(x, y);
-                    if (Walker.IsStanding(world, spot) && !plan.Belfry.Contains(spot))
+                    // Nobody has to come onto the roof of a cottage.
+                    bool isRoof = plan.Houses.Any(house => house.HasColumn(x) && spot.Y > house.Top);
+                    if (Walker.IsStanding(world, spot) && !plan.Belfry.Contains(spot) && !isRoof)
                         Assert.IsTrue(walk.ReachesAndReturns(spot), $"{of}: {spot}");
                 }
             }
@@ -87,7 +92,8 @@ namespace Lantern.Tests.Rules
         private static void CheckSoil(World world, WorldPlan plan, string of)
         {
             int natural = 0, soil = 0;
-            var stones = new HashSet<int>(LayoutOf(plan).Parts.Where(part => part.Form == MeadowForm.StreamHollow)
+            var stones = new HashSet<int>(LayoutOf(plan).Parts
+                .Where(part => part.Form == MeadowForm.StreamHollow || part.Kind == MeadowKind.CrookedHouse)
                 .SelectMany(part => Enumerable.Range(part.X, part.Width)));
             for (int x = From; x <= To; x++)
             {
@@ -99,7 +105,7 @@ namespace Lantern.Tests.Rules
                     natural++;
                     soil += kind == BlockKind.MeadowSoil ? 1 : 0;
                 }
-                // Grass is on top, but on the stepping stones of a stream and on the Belfry.
+                // Grass is on top, but on the stepping stones of a stream, in the crooked house and in the Belfry.
                 var top = new Spot(x, plan.Surface[x]);
                 if (!stones.Contains(x) && !plan.Belfry.Contains(top))
                     Assert.AreEqual(BlockKind.MeadowSoil, world[top].Kind, $"{of}: {top}");
@@ -111,6 +117,15 @@ namespace Lantern.Tests.Rules
 
         private static void CheckMobStretches(WorldPlan plan, string of)
         {
+            // Not where something is built: the Belfry, a house, the mill, and of the pond green the plot, the bed and the walls.
+            var built = new HashSet<int>();
+            foreach (Area area in plan.Houses.Append(plan.Belfry))
+                built.UnionWith(Enumerable.Range(area.X, area.Width));
+            foreach (MeadowPart part in LayoutOf(plan).Parts)
+                built.UnionWith((part.Kind == MeadowKind.CrookedHouse ? Enumerable.Range(4, 20)
+                    : part.Kind == MeadowKind.MillHill ? Enumerable.Range(8, 14)
+                    : part.Kind == MeadowKind.Pond ? Enumerable.Range(1, 24).Append(57)
+                    : Enumerable.Empty<int>()).Select(i => ColumnOf(part, i)));
             Assert.GreaterOrEqual(plan.MobStretches.Count, 4, of);
             foreach (Area stretch in plan.MobStretches)
             {
@@ -120,7 +135,7 @@ namespace Lantern.Tests.Rules
                 for (int x = stretch.X; x <= stretch.Right; x++)
                 {
                     Assert.AreEqual(stretch.Y, plan.Surface[x], $"{of}: {stretch}");
-                    Assert.IsFalse(plan.Reserved.Any(area => area.HasColumn(x)), $"{of}: {stretch}");
+                    Assert.IsFalse(built.Contains(x), $"{of}: {stretch}, column {x}");
                 }
             }
         }
@@ -154,6 +169,14 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(6, rises.Max(), of);
                 Assert.GreaterOrEqual(rises.Count(rise => rise == 6), 12, of);
                 Assert.AreEqual(1, steps.Max(), of);
+            }
+            else if (part.Kind == MeadowKind.Pond)
+            {
+                // The empty bed, and nothing else.
+                Assert.AreEqual(-3, rises.Min(), of);
+                Assert.AreEqual(0, rises.Max(), of);
+                CollectionAssert.AreEqual(Enumerable.Range(11, 14), Enumerable.Range(0, part.Width).Where(i => rises[i] == -3), of);
+                Assert.AreEqual(14, rises.Count(rise => rise != 0), of);
             }
             else if (part.Form == MeadowForm.RollingHill)
             {
