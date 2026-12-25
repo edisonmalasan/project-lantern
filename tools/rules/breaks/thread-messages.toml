@@ -515,9 +515,13 @@ file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
 old = '''
             Held = end;
             heldNumber = NextNumber();
+            if (end.IsWake)
+                wakeAnswers.Add(heldNumber);
             Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);'''
 new = '''
             heldNumber = NextNumber();
+            if (end.IsWake)
+                wakeAnswers.Add(heldNumber);
             Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);
             Held = end;'''
 

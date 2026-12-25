@@ -139,7 +139,7 @@ new = "TellLives();"
 [[break]]
 name = "the rescuer hears no line"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
-old = "BakerFollows?.Invoke();"
+old = "if (Player == winner)\n                    BakerFollows?.Invoke();"
 new = ""
 
 [[break]]
@@ -175,7 +175,7 @@ new = ""
 [[break]]
 name = "no hint at zero Light"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
-old = "WakeNeedsLight?.Invoke();"
+old = "if (dark)\n                WakeNeedsLight?.Invoke();"
 new = ""
 
 [[break]]
@@ -205,8 +205,8 @@ new = "(Spot?)null"
 [[break]]
 name = "the Guest swings while waking"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
-old = "if (end.IsWake)"
-new = "if (false)"
+old = "if (end.IsWake)\n                return blow;"
+new = ""
 
 [[break]]
 name = "the Guest sends a Spark to the baker"
@@ -243,3 +243,21 @@ name = "a hit reported by the rescuer leaves the wake thread up"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = "StopsHelping(asked.Player);\n                StopWaking(asked.Player, asked.Guest);"
 new = "StopsHelping(asked.Player);"
+
+[[break]]
+name = "a quick release silences the missing Light hint"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "wakeAnswers.Add(heldNumber);"
+new = "_ = heldNumber;"
+
+[[break]]
+name = "a repeated late answer gives the same hint twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "wakeAnswers.Remove(number)"
+new = "wakeAnswers.Contains(number)"
+
+[[break]]
+name = "a late refusal drops the newer thread"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (wake && refusal == Refusal.NotYet && LightLeft == 0)\n                    WakeNeedsLight?.Invoke();"
+new = "if (wake && refusal == Refusal.NotYet && LightLeft == 0) { HoldNothing(); WakeNeedsLight?.Invoke(); }"

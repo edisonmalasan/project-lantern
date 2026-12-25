@@ -17,6 +17,8 @@ namespace Lantern.Rules
         {
             foreach (Spot spot in spots.Where(one => world[one].Kind == BlockKind.ClearIce).ToList())
             {
+                if (objects[new Spot(spot.X, spot.Y + 1)]?.Kind == ObjectKind.Crumb)
+                    continue;
                 world[spot] = world[spot].Dug();
                 Chunk[] letGo = objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)).Distinct().ToArray();
                 Tell((new[] { spot }, letGo));

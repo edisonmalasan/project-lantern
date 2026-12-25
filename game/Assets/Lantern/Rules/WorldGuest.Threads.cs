@@ -11,6 +11,8 @@ namespace Lantern.Rules
         private readonly Dictionary<int, ThreadEnd> threads = new Dictionary<int, ThreadEnd>();
         // The number of the request by which Held was asked for.
         private int heldNumber;
+        // An answer can still explain a missing Light after the player has let go.
+        private readonly HashSet<int> wakeAnswers = new HashSet<int>();
         private bool isPulled;
         // An earlier thread was cut while Held was on its way to the Host, which refuses it for that.
         private bool wasCut;
@@ -79,6 +81,8 @@ namespace Lantern.Rules
             // First, for the Host's own player has the answer before Ask is over.
             Held = end;
             heldNumber = NextNumber();
+            if (end.IsWake)
+                wakeAnswers.Add(heldNumber);
             Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);
             return Refusal.None;
         }
@@ -155,8 +159,13 @@ namespace Lantern.Rules
         private void HearAnswer(int number, Refusal refusal)
         {
             moving.Remove(number);
+            bool wake = wakeAnswers.Remove(number);
             if (!IsHeld(number))
+            {
+                if (wake && refusal == Refusal.NotYet && LightLeft == 0)
+                    WakeNeedsLight?.Invoke();
                 return;
+            }
             if (refusal != Refusal.None)
                 Lose(wasCut ? ThreadLoss.Cut : ThreadLoss.Refused);
             else
