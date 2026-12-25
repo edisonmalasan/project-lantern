@@ -35,8 +35,6 @@ namespace Lantern.Rules
         public static MothTarget? NextLight(World world, HungLamp lamp, (int Player, Body Body)? friend, int? hitLast,
             IReadOnlyList<(int Enemy, Body Body)> enemies)
         {
-            if (world != null)
-                return null;
             if (friend is { } them && them.Body.IsWithin(FriendNear, lamp.X, lamp.Y))
                 return MothTarget.Friend(them.Player);
             if (hitLast is int last && Find(enemies, last) is Body body && WeaponHost.Gap(body, lamp.X, lamp.Y) <= HitNear)
@@ -108,7 +106,7 @@ namespace Lantern.Rules
 
         // A sum of broken numbers may be a hair short.
         public int MothsAt(double now) =>
-            0;
+            (int)Math.Max(0, Math.Min(PorchLight.MostMoths, Math.Floor((now - Since) / PorchLight.GathersEvery + 1e-6)));
 
         public LightSource Light => LightSource.Round(new Spot((int)Math.Floor(X), (int)Math.Floor(Y)), PorchLight.Shines);
     }
@@ -213,8 +211,6 @@ namespace Lantern.Rules
         public void Step(World world, Func<IReadOnlyList<(int Enemy, Body Body)>> enemies, Func<int, Body?> friend,
             Action<MothTarget, float, float> arrives, double now)
         {
-            if (now > 0)
-                return;
             double from = clock;
             clock = Math.Max(clock, now);
             IReadOnlyList<(int Enemy, Body Body)> there = enemies();
@@ -347,8 +343,6 @@ namespace Lantern.Rules
         /// <summary>A moth of this rush is with this friend. The first of a newer rush sends the old ones off.</summary>
         public void Arrives(int friend, int rush, double now)
         {
-            if (now > 0)
-                return;
             Swarm there = all.Find(one => one.Friend == friend);
             if (there == null || there.Rush < rush || there.Until <= now && there.Rush != rush)
             {

@@ -23,8 +23,6 @@ namespace Lantern.Rules
         /// </summary>
         public HitRefusal HoldPorchLight(int player, int use, float x, float y, Func<HungLamp, MothTarget?> nextLight, double now)
         {
-            if (now > 0)
-                return HitRefusal.UnknownUse;
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
                 return HitRefusal.UnknownUse;
@@ -54,7 +52,7 @@ namespace Lantern.Rules
         {
             int light = rush.HasGivenLight ? 0 : 1;
             rush.HasGivenLight = true;
-            return new HitAnswer(HitRefusal.None, 0);
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, PorchLight.RushDamage, now), light);
         }
 
         /// <summary>

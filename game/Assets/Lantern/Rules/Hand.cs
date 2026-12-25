@@ -244,7 +244,7 @@ namespace Lantern.Rules
                     if (weapon.Style == HandStyle.Candle && sticky)
                         glowAt = blowAt + StickHold;
                     if (weapon.Style == HandStyle.Hang && sticky)
-                        orderAt = double.PositiveInfinity;
+                        orderAt = blowAt + StickHold;
                 }
                 else if (busy && struck && !over && overAt <= now + Same)
                 {
