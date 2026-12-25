@@ -219,12 +219,19 @@ namespace Lantern.Tests.Rules
         [Test]
         public void PipeWorksHaveTheirMouthsOverTheDoors()
         {
+            int whole = 0;
             foreach (Place place in All(ChamberKind.PipeWorks))
             {
                 Spot[] mouths = place.Made.Plan.Finds.Where(find => find.Kind == FindKind.PipeMouth && place.Inside.Around(1, 0).Contains(find.Spot)).Select(find => find.Spot).ToArray();
-                Assert.AreEqual(3, mouths.Length, place.Of);
+                // A way down beside it may have taken a wall away. Then another chamber has them.
+                if (!place.IsWay(-1, 4) && !place.IsWay(place.Inside.Width, 4))
+                {
+                    whole++;
+                    Assert.AreEqual(3, mouths.Length, place.Of);
+                }
                 Assert.IsTrue(mouths.All(mouth => mouth.Y >= place.Inside.Y + 3), place.Of);
             }
+            Assert.Greater(whole, 100);
         }
 
         [Test]

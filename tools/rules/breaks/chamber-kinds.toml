@@ -1,0 +1,311 @@
+# The kinds of chambers (#73): docs/sandbox/ticket-chamber-kinds.md.
+
+[[break]]
+name = "beside it one alike"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'kind == KindOf(chamber.Slot - 1, row) || '
+new = ''
+
+[[break]]
+name = "under it one alike"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = ' || kind == KindOf(chamber.Slot, row - 1)'
+new = ''
+
+[[break]]
+name = "a clock pit in a low chamber"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'chamber.Inside.Height < ChamberThings.High && (kind == ChamberKind.ClockPit || kind == ChamberKind.TallShaft)'
+new = 'chamber.Inside.Height < ChamberThings.High && kind == ChamberKind.TallShaft'
+
+[[break]]
+name = "a tall shaft in a low chamber"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'chamber.Inside.Height < ChamberThings.High && (kind == ChamberKind.ClockPit || kind == ChamberKind.TallShaft)'
+new = 'chamber.Inside.Height < ChamberThings.High && kind == ChamberKind.ClockPit'
+
+[[break]]
+name = "a crevasse on the road"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '(kind == ChamberKind.Crevasse || kind == ChamberKind.SandFunnel)'
+new = 'kind == ChamberKind.SandFunnel'
+
+[[break]]
+name = "a sand funnel on the road"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '(kind == ChamberKind.Crevasse || kind == ChamberKind.SandFunnel)'
+new = 'kind == ChamberKind.Crevasse'
+
+[[break]]
+name = "the City's lowest row is no Cavern"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'return row == 0 ? CavernKinds : CityKinds;'
+new = 'return CityKinds;'
+
+[[break]]
+name = "the Whitewood's kinds in the Dunes"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'side.IsEast == isEast).Land'
+new = 'side.IsEast != isEast).Land'
+
+[[break]]
+name = "no pot run"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '''
+            ChoosePotRun(chance);
+        }'''
+new = '        }'
+
+[[break]]
+name = "the bridges begin in the wall of ice"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'new Area(inside.X + left, row, inside.Width - left - right, 1)'
+new = 'new Area(inside.X, row, inside.Width, 1)'
+
+[[break]]
+name = "ice always 2 thick"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'inside.Width < ChamberThings.Wide ? new Amount(2, 2) : recipe.IceWallWidth'
+new = 'new Amount(2, 2)'
+
+[[break]]
+name = "a well has both walls on the road"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'if (!isOneWall || isAtTheLeft == isLeft)'
+new = 'if (true)'
+
+[[break]]
+name = "a well has one wall everywhere"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'if (!isOneWall || isAtTheLeft == isLeft)'
+new = 'if (isAtTheLeft == isLeft)'
+
+[[break]]
+name = "a well is always free on the right"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '''
+isLeft = chance.OneIn(2);
+                    foreach'''
+new = '''
+isLeft = true;
+                    foreach'''
+
+[[break]]
+name = "a tall shaft has its ledges on one side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '                        isLeft = !isLeft;'
+new = '                        ;'
+
+[[break]]
+name = "the shelves of the pot run are not alike"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'length = Math.Min(chamber.Middle - 1 - inside.X, inside.Right - from + 1)'
+new = 'length = inside.Right - from + 1'
+
+[[break]]
+name = "no pots on the shelves"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '''
+                        if (IsPlace(pot))
+                            Add(FindKind.Pot, pot);'''
+new = '                        ;'
+
+[[break]]
+name = "one pot too close to the next"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'i < shelf.Width; i += 2'
+new = 'i < shelf.Width; i += 3'
+
+[[break]]
+name = "one heap in a wide workshop"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'inside.Width < ChamberThings.Wide ? 1 : 3'
+new = '1'
+
+[[break]]
+name = "nobody keeps a niche whole"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '                    Reserve(things.NicheAt(isAtTheRight), isBuilt: false);'
+new = '                    ;'
+
+[[break]]
+name = "no niches"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'int left = Pick(chance, recipe.ClearNiches) - 1;'
+new = 'int left = 0;'
+
+[[break]]
+name = "a niche too many"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = 'int left = Pick(chance, recipe.ClearNiches) - 1;'
+new = 'int left = Pick(chance, recipe.ClearNiches);'
+
+[[break]]
+name = "the pot of a niche stays away"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '''
+            if (letter == 'p')
+                Add(FindKind.Pot, spot);
+'''
+new = '''
+            if (letter == 'p')
+                ;
+'''
+
+[[break]]
+name = "the side lands' chambers stay empty"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '''
+            FitOutChambers(ChanceOf(52), isInASideLand: true);
+'''
+new = ''
+
+[[break]]
+name = "the City's chambers stay empty"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '''
+            FitOutChambers(ChanceOf(52), isInASideLand: false);
+'''
+new = ''
+
+[[break]]
+name = "two ledges a height in a painted hall"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = ' && chamber.Kind != ChamberKind.PaintedHall'
+new = ''
+
+[[break]]
+name = "no hook in a narrow clock pit"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = ' && chamber.Kind != ChamberKind.ClockPit'
+new = ''
+
+[[break]]
+name = "no hook in a narrow tall shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = ' && chamber.Kind != ChamberKind.TallShaft'
+new = ''
+
+[[break]]
+name = "the pipe works' ledges lie anywhere"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = ' || hasPipes && level <= 2'
+new = ''
+
+[[break]]
+name = "the pipe works' ledges lie at two walls"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '                    isLeft = wasLeft;'
+new = '                    isLeft = !wasLeft;'
+
+[[break]]
+name = "other chambers have pipes first"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '            chambers.InsertRange(0, works);'
+new = '            chambers.AddRange(works);'
+
+[[break]]
+name = "mouths of the pipe works in the doors"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'mouths.RemoveAll(mouth => mouth.Y < chamber.Inside.Y + 3);'
+new = ';'
+
+[[break]]
+name = "a jar cellar has as few pots as any"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'if (chamber.Kind == ChamberKind.JarCellar)'
+new = 'if (false)'
+
+[[break]]
+name = "a wide jar cellar has six"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'cellar.Inside.Width < ChamberThings.Wide ? recipe.JarsInACellar.Least : recipe.JarsInACellar.Most'
+new = 'recipe.JarsInACellar.Least'
+
+[[break]]
+name = "stream beds in what a kind has put there"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && IsOpen(new Area(from, floor.Y, width, 1))'
+new = ''
+
+[[break]]
+name = "the kinds are not saved"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'bool hasKinds = world.Plan != null && world.Plan.HasKinds;'
+new = 'bool hasKinds = false;'
+
+[[break]]
+name = "a kind of a newer game"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'if (!Enum.IsDefined(typeof(ChamberKind), chamber.Kind))'
+new = 'if (false)'
+
+[[break]]
+name = "icicles as long in a high chamber"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = '''
+inside.Height < High ? 1 : 2, 'I''''
+new = '''
+1, 'I''''
+
+[[break]]
+name = "things in the middle"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'row > inside.Height || IsInTheMiddle(column) || '
+new = 'row > inside.Height || '
+
+[[break]]
+name = "things in the doors"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = ' || row <= 3 && (column < 2 || column >= inside.Width - 2)'
+new = ''
+
+[[break]]
+name = "things in the road's place"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'if (RoadRoom is Area room && room.Contains(spot))'
+new = 'if (false)'
+
+[[break]]
+name = "things round the hook"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'if (Hook is Spot hook && Math.Abs(hook.X - spot.X) <= 1 && Math.Abs(hook.Y - spot.Y) <= 1)'
+new = 'if (false)'
+
+[[break]]
+name = "things close over a ledge"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'spot.Y >= ledge.Y - 1 && spot.Y <= ledge.Y + 2'
+new = 'spot.Y >= ledge.Y - 1 && spot.Y <= ledge.Y'
+
+[[break]]
+name = "things close under a ledge"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'spot.Y >= ledge.Y - 1 && spot.Y <= ledge.Y + 2'
+new = 'spot.Y >= ledge.Y && spot.Y <= ledge.Y + 2'
+
+[[break]]
+name = "one thing on each side of a wide chamber"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'i < (inside.Width < Wide ? 1 : 2)'
+new = 'i < 1'
+
+[[break]]
+name = "no pot on a crate"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = '''
+            if (high > 0 && !IsWay(pot))
+                Add(from, high + 1, 'p');'''
+new = '            ;'
+
+[[break]]
+name = "a dip under narrow ground"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'to - from + 1 < least || '
+new = ''
+
+[[break]]
+name = "rubble has no end at the wall"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'Math.Min(3, Math.Min(1 + i / 2, length - i))'
+new = 'Math.Min(3, 1 + i / 2)'
