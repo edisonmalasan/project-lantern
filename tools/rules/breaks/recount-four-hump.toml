@@ -1,0 +1,23 @@
+[[break]]
+name = "always walk to the right"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "right.Count >= left.Count"
+new = "right.Count >= 0"
+
+[[break]]
+name = "the larger World has no basin"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "world.Width == WorldRecipe.Larger.Width"
+new = "world.Width != WorldRecipe.Larger.Width"
+
+[[break]]
+name = "the mirrored basin is not mirrored"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "part.Flipped ? part.Right - x : x - part.X"
+new = "x - part.X"
+
+[[break]]
+name = "the basin is not preferred"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "local >= 6 && local <= 15 ? 0 : 1"
+new = "local >= 6 && local <= 15 ? 1 : 1"
