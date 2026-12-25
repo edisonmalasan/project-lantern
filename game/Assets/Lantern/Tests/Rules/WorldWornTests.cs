@@ -124,7 +124,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void OneOfAStackIsNotPutOnIfThereIsNoRoomForTheOldOneAndTheyHearWhy()
         {
-            SavedCharacter who = Dressed();
+            SavedCharacter who = Dressed(3);
             for (int place = 1; place < Bag.Places; place++)
                 if (who.Bag[place].IsNothing)
                     who.Bag.Put(place, new Stack(ItemKind.Brick, 1));
