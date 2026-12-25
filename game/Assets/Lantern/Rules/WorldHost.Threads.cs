@@ -222,7 +222,7 @@ namespace Lantern.Rules
                 return MayReachFriend(asked, end.Id);
             Refusal refusal = MayReachMob(asked, end.Id);
             // In its attack a pull does nothing to it, and does not count.
-            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes
+            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || MobsThere[end.Id].Act == MobAct.Slides
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }
 

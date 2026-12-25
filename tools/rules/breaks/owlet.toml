@@ -305,7 +305,7 @@ new = ';'
 [[break]]
 name = "nobody is told of the last act"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(int)MobAct.Bare)'
+old = '(int)MobAct.Slides)'
 new = '(int)MobAct.Sleeps)'
 
 [[break]]
@@ -329,5 +329,5 @@ new = 'SwoopShape(float far, float speed, float wide) : base(far, Above0(speed, 
 [[break]]
 name = "Round Eyes are Quiet"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.RoundEyes => Rarity.Ticking,'
-new = ' => Rarity.Ticking,'
+old = ' or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,'
+new = ' or ItemKind.ThumbSkates => Rarity.Ticking,'

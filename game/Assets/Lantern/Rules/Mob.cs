@@ -23,6 +23,7 @@ namespace Lantern.Rules
         Crowcoat = 30,
         ChimneyMole = 31,
         DandelionOwlet = 32,
+        FrostGulp = 33,
         SevenCoats = 34,
         StillComing = 35,
         NineBreaths = 36,
@@ -205,6 +206,9 @@ namespace Lantern.Rules
         /// </summary>
         public readonly ItemKind Material, Second, Special;
 
+        /// <summary>How many there are of its second thing, when it leaves that.</summary>
+        public readonly int SecondMany;
+
         // A line with an attack shape says how far, how fast and how large there, and no more.
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
             float speed, float warning, float rest, float restAfterWall, float sight, float threadSight, int coins,
@@ -215,7 +219,7 @@ namespace Lantern.Rules
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
             CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1, int weakTop = 1, bool leftAlone = false,
-            params (int From, Mob Line)[] later)
+            int secondMany = 1, params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
             KeepsTo = keepsTo;
@@ -226,6 +230,7 @@ namespace Lantern.Rules
             HollowFront = hollowFront;
             WeakTop = weakTop;
             IsLeftAlone = leftAlone;
+            SecondMany = secondMany;
             this.later = later;
             Circle = circle;
             MostAtOnce = mostAtOnce;
@@ -331,6 +336,12 @@ namespace Lantern.Rules
                 attack: new SwoopShape(far: 14, speed: 14, wide: 1), sight: 14, threadSight: 0, coins: 4,
                 material: ItemKind.DandelionDown, second: ItemKind.None, special: ItemKind.RoundEyes, moves: MobMoves.Flies,
                 dark: true, circle: new CircleShape(over: 5, aside: 4, upAndDown: 1), mostAtOnce: 1),
+            // It slides on after its leap, and is soft where it is warm: FrostGulp.
+            new Mob(MobKind.FrostGulp, "Frost Gulp", stage: 2, health: 40, hits: 4, hit: 26, width: 1.2f, height: 1, speed: 2.5f,
+                warning: 0.6f, rest: 1.2f, restAfterWall: 1.2f, attack: new LeapShape(far: 4, high: 2.5f, takes: 0.6f),
+                sight: 10, threadSight: 0, coins: 6, material: ItemKind.Jelly, second: ItemKind.Ice,
+                special: ItemKind.ThumbSkates, moves: MobMoves.Hops,
+                hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f), secondMany: 2),
             SevenCoatsLine(),
             // How hard it hits depends on how far it has walked, RollingBalls. The largest ball is its heavy hit.
             new Mob(MobKind.StillComing, "Still Coming", stage: 2, health: 80, hits: 8, hit: 26, width: 2, height: 1.9f,

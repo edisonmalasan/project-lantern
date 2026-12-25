@@ -29,6 +29,10 @@ namespace Lantern.Rules
         private readonly float above;
         // Right is 1, left -1.
         private readonly int way;
+        // It was told so in its warning: then it slides on if the ice is still there.
+        private readonly bool endsOnIce;
+        // How long it has been sliding; null while it runs.
+        private double? slides;
         private readonly HashSet<int> hurt = new HashSet<int>();
         // Where the last Passes ran: one stretch for each row it was on, and how far its lance came in it.
         private readonly List<(float From, float To, int Row, float Tip)> swept = new List<(float, float, int, float)>();
@@ -47,8 +51,25 @@ namespace Lantern.Rules
             row = (int)Math.Ceiling(from.Y - from.Height / 2 - Body.Touch);
         }
 
-        /// <summary>The rush of this Mob, which needs room for what it carries too.</summary>
-        public Rush(Mob mob, Body from, bool right) : this((RushShape)mob.Attack, from, right) => above = mob.Above;
+        /// <summary>
+        /// The rush of this Mob, which needs room for what it carries too. endsOnIce: what EndsOnIce said when its warning
+        /// began. Ice that came later does not count, for nobody was warned of that.
+        /// </summary>
+        public Rush(Mob mob, Body from, bool right, bool endsOnIce = false) : this((RushShape)mob.Attack, from, right)
+        {
+            above = mob.Above;
+            this.endsOnIce = endsOnIce;
+        }
+
+        /// <summary>
+        /// Whether a rush from here would run its full way and end on ice. Then it slides on, and its warning shows
+        /// Slide.HurtsFor more. strips: as in Slippery.IsUnder.
+        /// </summary>
+        public static bool EndsOnIce(World world, IEnumerable<IceStrip> strips, Mob mob, Body from, bool right)
+        {
+            var tried = new Rush(mob, from, right);
+            return tried.Passes(world, tried.shape.Far / tried.shape.Speed + 1) == RushEnd.Far && Slippery.IsUnder(world, strips, tried.Body);
+        }
 
         /// <summary>It is lower from now on and runs on: a drift that has lost its fourth coat. line is its MobState.Line.</summary>
         public void Becomes(Mob line) => height = line.Height;
@@ -72,12 +93,33 @@ namespace Lantern.Rules
 
         private int Rows => (int)Math.Ceiling(height + above);
 
-        public RushEnd Passes(World world, double seconds)
+        /// <summary>strips: only for one that EndsOnIce.</summary>
+        public RushEnd Passes(World world, double seconds, IEnumerable<IceStrip> strips = null)
         {
             swept.Clear();
             if (IsOver)
                 return End;
-            float left = (float)Math.Min(shape.Speed * seconds, shape.Far - gone);
+            if (slides == null)
+            {
+                float far = (float)Math.Min(shape.Speed * seconds, shape.Far - gone);
+                if (Runs(world, far, hurts: true) != RushEnd.None || gone < shape.Far - CellCast.Hair)
+                    return End;
+                if (!endsOnIce || !Slippery.IsUnder(world, strips ?? Array.Empty<IceStrip>(), Body))
+                    return End = RushEnd.Far;
+                slides = 0;
+                seconds = Math.Max(0, seconds - far / shape.Speed);
+            }
+            float before = Slide.GoneAfter(slides.Value);
+            slides += seconds;
+            float on = Slide.GoneAfter(slides.Value) - before, hurting = Math.Max(0, Math.Min(on, Slide.HurtsFor - before));
+            if (Runs(world, hurting, hurts: true) == RushEnd.None && Runs(world, on - hurting, hurts: false) == RushEnd.None && slides >= Slide.Takes)
+                End = RushEnd.Far;
+            return End;
+        }
+
+        // So much further, unless something ends it.
+        private RushEnd Runs(World world, float left, bool hurts)
+        {
             while (left > 0)
             {
                 float nose = x + way * width / 2;
@@ -95,17 +137,15 @@ namespace Lantern.Rules
                     if (!IsCarried(world, middle, row - 1))
                     {
                         gone += step / 2;
-                        RunTo(world, middle);
+                        RunTo(world, middle, hurts);
                         return End = RushEnd.Gap;
                     }
                     row--;
                 }
-                RunTo(world, x + way * step);
+                RunTo(world, x + way * step, hurts);
                 gone += step;
                 left -= step;
             }
-            if (gone >= shape.Far - CellCast.Hair)
-                End = RushEnd.Far;
             return End;
         }
 
@@ -139,8 +179,13 @@ namespace Lantern.Rules
             return tip;
         }
 
-        private void RunTo(World world, float to)
+        private void RunTo(World world, float to, bool hurts)
         {
+            if (!hurts)
+            {
+                x = to;
+                return;
+            }
             int last = swept.Count - 1;
             float tip = TipAt(world, to);
             if (last >= 0 && swept[last].Row == row)

@@ -29,6 +29,9 @@ namespace Lantern.Rules
 
         public bool IsOver { get; private set; }
 
+        /// <summary>How much of the last Passes there was after it had landed.</summary>
+        internal double Left => left;
+
         /// <summary>Whether it comes down now, and hurts.</summary>
         public bool IsFalling => !IsOver && up < 0;
 
@@ -139,11 +142,14 @@ namespace Lantern.Rules
         }
 
         /// <summary>True once for each player whom it came down on in the last Passes.</summary>
-        public bool TryHit(int player, Body body)
+        public bool TryHit(int player, Body body) => Meets(body) && hurt.Add(player);
+
+        /// <summary>Whether it came down on this body in the last Passes.</summary>
+        internal bool Meets(Body body)
         {
             foreach ((float Left, float Bottom, float Right, float Top) one in danger)
                 if (body.Overlaps(one.Left, one.Bottom, one.Right, one.Top))
-                    return hurt.Add(player);
+                    return true;
             return false;
         }
     }
