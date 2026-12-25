@@ -1,5 +1,7 @@
 """Checks how rules.py divides the tests: python tools/rules_test.py  (a second, no .NET)"""
+import pathlib
 import re
+import tempfile
 import unittest
 
 import rules
@@ -22,7 +24,7 @@ class Parts(unittest.TestCase):
         self.assertGreater(len(names), 100)
         # Also one in a class that has no file of its own.
         tests = [f"Lantern.Tests.Rules.{name}.ATest" for name in names + ["NotInAnyFile"]]
-        for parts in (1, 2, 3, 5):
+        for parts in (1, 2, 3, rules.PARTS, 5):
             filters = [rules.part_filter(part, parts, names) for part in range(1, parts + 1)]
             for test in tests:
                 self.assertEqual(1, sum(holds(one, test) for one in filters), f"{test} of {parts}")
@@ -33,6 +35,19 @@ class Parts(unittest.TestCase):
         first, second = (rules.part_filter(part, 2, ["ChestTests", "BigChestTests"]) for part in (1, 2))
         self.assertFalse(holds(first, "Lantern.Tests.Rules.BigChestTests.ATest"))
         self.assertTrue(holds(second, "Lantern.Tests.Rules.BigChestTests.ATest"))
+
+    def test_the_slowest_tests_and_classes_are_named(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = pathlib.Path(folder) / "1.trx"
+            file.write_text(f'''<TestRun xmlns="{rules.SPACE[1:-1]}"><Results>
+                <UnitTestResult testId="a" testName="Quick" duration="00:00:01.5000000" />
+                <UnitTestResult testId="b" testName="Slow(1)" duration="00:01:02.0000000" /></Results><TestDefinitions>
+                <UnitTest id="a"><TestMethod className="Lantern.Tests.Rules.BagTests" /></UnitTest>
+                <UnitTest id="b"><TestMethod className="Lantern.Tests.Rules.BagTests, Lantern" /></UnitTest></TestDefinitions></TestRun>''')
+            self.assertEqual(["  62.0 s  BagTests.Slow(1)", "  63.5 s  all of BagTests (part 1)"], rules.slowest([file], many=1))
+
+    def test_the_slowest_classes_are_dealt_out_first(self):
+        self.assertEqual(rules.SLOW, rules.classes()[:len(rules.SLOW)], "One of them has another name now.")
 
 
 if __name__ == "__main__":

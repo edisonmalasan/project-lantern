@@ -2,12 +2,13 @@
 
   python tools/rules.py                all of them
   python tools/rules.py WorldTests     only those whose full name contains this
-  python tools/rules.py --three        all of them, in three parts at the same time, and the slowest of each. For
-                                       GitHub's machines: on the PC it would take three times the memory
+  python tools/rules.py --together     all of them, in four parts at the same time, and which took longest. For
+                                       GitHub's machines: on the PC it would take four times the memory
 
 It uses the .NET kit that comes with Unity, or any `dotnet` 10 on the PATH. The first run downloads the test
 packages from nuget.org; later runs need no internet. Runs take turns and rest in between (see turns.py). Exit code 0: every test passed, and there was at least one.
 """
+import collections
 import os
 import pathlib
 import re
@@ -22,6 +23,11 @@ import turns
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS = ROOT / "tools/rules/tests/RulesTests.csproj"
+SPACE = "{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}"
+PARTS = 4  # as many as GitHub's machines have cores
+# The slowest classes, slowest first, so that no two of the slowest share a part.
+SLOW = ["LargerWorldTests", "CityChambersTests", "CityFindsTests", "MeadowPlacesTests", "GreatPlacesTests", "SidePiecesTests",
+        "WorldMakerCavesTests", "MeadowBurrowsTests"]
 # No tests found would otherwise count as a pass.
 AT_LEAST_ONE = ["--", "RunConfiguration.TreatNoTestsAsError=true"]
 
@@ -42,28 +48,37 @@ def part_filter(part, parts, names):
 
 
 def classes():
-    """The names of the test classes. Those that look at many Worlds are slow and in one folder: they come first, to be spread evenly."""
-    files = sorted((ROOT / "game/Assets/Lantern/Tests/Rules").rglob("*Tests.cs"), key=lambda file: (file.parent.name != "Making", file.stem))
-    return [file.stem for file in files]
+    """The names of the test classes, in the order in which they are dealt out to the parts."""
+    names = sorted(file.stem for file in (ROOT / "game/Assets/Lantern/Tests/Rules").rglob("*Tests.cs"))
+    return sorted(names, key=lambda name: SLOW.index(name) if name in SLOW else len(SLOW))
 
 
-def slowest(results, many=12):
-    """The slowest tests in a file of results, as lines to print."""
-    tests = [(one.get("duration", "00:00:00"), one.get("testName")) for one in xml.etree.ElementTree.parse(results).iter()
-             if one.tag.endswith("}UnitTestResult")]
-    return [f"{duration[3:11]}  {name}" for duration, name in sorted(tests, reverse=True)[:many]]
+def slowest(results, many=8):
+    """The slowest tests and classes in files of results, as lines to print."""
+    tests, whole = [], collections.Counter()
+    for part, file in enumerate(results, 1):
+        found = xml.etree.ElementTree.parse(file).getroot()
+        of = {one.get("id"): method.get("className").split(",")[0].rsplit(".", 1)[-1]
+              for one in found.iter(SPACE + "UnitTest") for method in one.iter(SPACE + "TestMethod")}
+        for one in found.iter(SPACE + "UnitTestResult"):
+            hours, minutes, seconds = one.get("duration", "0:0:0").split(":")
+            took = int(hours) * 3600 + int(minutes) * 60 + float(seconds)
+            tests.append((took, f"{of[one.get('testId')]}.{one.get('testName')}"))
+            whole[f"{of[one.get('testId')]} (part {part})"] += took
+    return [f"{took:6.1f} s  {name}" for took, name in sorted(tests, reverse=True)[:many]
+            + [(took, "all of " + name) for name, took in whole.most_common(2 * many)]]
 
 
-def three(command, settings):
-    """Builds once and then runs the three parts side by side. What they print comes line by line, as it happens."""
+def together(command, settings):
+    """Builds once and then runs the parts side by side. What they print comes line by line, as it happens."""
     code = subprocess.run([dotnet(), "build", str(TESTS), "--nologo", "--verbosity", "quiet"], env=settings).returncode
     if code:
         return code
     results = pathlib.Path(tempfile.mkdtemp())
     runs = [subprocess.Popen(command + ["--no-build", "--logger", f"trx;LogFileName={results / f'{part}.trx'}",
-                                        "--filter", part_filter(part, 3, classes()), *AT_LEAST_ONE],
+                                        "--filter", part_filter(part, PARTS, classes()), *AT_LEAST_ONE],
                              env=settings, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            for part in (1, 2, 3)]
+            for part in range(1, PARTS + 1)]
 
     def pass_on(run):
         for line in run.stdout:
@@ -75,8 +90,8 @@ def three(command, settings):
     for reader in readers:
         reader.join()
     codes = [run.wait() for run in runs]
-    for file in sorted(results.glob("*.trx")):
-        print(f"The slowest of part {file.stem} (minutes:seconds):", *slowest(file), sep="\n", flush=True)
+    if len(files := sorted(results.glob("*.trx"))) == PARTS:
+        print("The slowest:", *slowest(files), sep="\n", flush=True)
     # A part that was killed has a code below 0.
     return next((code for code in codes if code), 0)
 
@@ -90,8 +105,8 @@ def main():
                 # Otherwise helper programs stay in memory after the run, on a PC with 8 GB.
                 "MSBUILDDISABLENODEREUSE": "1", "UseSharedCompilation": "false"}
     with turns.mine("tests of the rules " + "".join(sys.argv[1:2])):
-        if sys.argv[1:] == ["--three"]:
-            code = three(command, settings)
+        if sys.argv[1:] == ["--together"]:
+            code = together(command, settings)
         else:
             only = ["--filter", f"FullyQualifiedName~{sys.argv[1]}"] if len(sys.argv) == 2 else []
             code = subprocess.run(command + only + AT_LEAST_ONE, env=settings).returncode

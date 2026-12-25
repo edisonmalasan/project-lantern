@@ -58,7 +58,7 @@ jobs:
       - name: Tests of the game's rules
         env:
           LANTERN_MEASURED: ${{ runner.temp }}/measured.txt
-        run: python3 tools/rules.py --three
+        run: python3 tools/rules.py --together
       - name: What the tests measured
         if: always()
         run: cat "$RUNNER_TEMP/measured.txt" || echo "Nothing was measured."
@@ -86,4 +86,4 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Tests of the game's rules, on Windows
-        run: python tools/rules.py --three
+        run: python tools/rules.py --together
