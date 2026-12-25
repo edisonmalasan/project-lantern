@@ -90,6 +90,33 @@ namespace Lantern.Rules
         }
     }
 
+    // Both ends of the line aim at a visible cell, but name the figure by its feet.
+    internal static class WakeThread
+    {
+        public static Spot? Aim(World world, Body from, Spot feet, ArrivedChunks ground = null)
+        {
+            var head = new Spot(feet.X, feet.Y + 1);
+            bool Sees(Spot cell)
+            {
+                float x = cell.X + 0.5f, y = cell.Y + 0.5f;
+                if (!from.IsWithin(6, x, y))
+                    return false;
+                if (ground != null)
+                {
+                    int a = (int)Math.Floor(from.X), b = (int)Math.Floor(from.Y);
+                    if (!ground.Has(new Area(Math.Min(a, cell.X), Math.Min(b, cell.Y),
+                        Math.Abs(a - cell.X) + 1, Math.Abs(b - cell.Y) + 1)))
+                        return false;
+                }
+                return CellCast.First(world, from.X, from.Y, x, y, 0, platformsStop: false) == null;
+            }
+
+            bool lower = from.Y <= feet.Y + 1;
+            Spot first = lower ? feet : head, other = lower ? head : feet;
+            return Sees(first) ? first : Sees(other) ? other : (Spot?)null;
+        }
+    }
+
     /// <summary>One beat for both the flame and the sound. First also shows help.knock.</summary>
     public readonly struct ResidentKnock
     {

@@ -74,6 +74,11 @@ namespace Lantern.Rules
                 // Of a wide or high object they may have named any Spot.
                 asked.Guest.Thread = end.To == ThreadTo.Object ? ThreadEnd.OnObject(objects[end.Spot].Spot) : end;
                 asked.Guest.ThreadNumber = asked.Number;
+                if (end.To == ThreadTo.Object && objects[end.Spot].Kind == ObjectKind.Crumb)
+                {
+                    asked.Guest.Thread = ThreadEnd.Waking(objects[end.Spot].Spot);
+                    waking.Add((asked.Player, asked.Number, clock + 0.5));
+                }
                 TellThread(asked.Player, asked.Guest);
             }
             Finish(asked, refusal);
@@ -100,6 +105,7 @@ namespace Lantern.Rules
                 case ThreadTo.Object:
                     WorldObject it = objects[end.Spot];
                     return it == null ? Refusal.NothingThere
+                        : it.Kind == ObjectKind.Crumb ? MayWake(asked.Guest, asked.There, it.Spot)
                         : !it.Type.HoldsThread ? Refusal.HoldsNoThread
                         : MayReachHook(asked, it.ThreadX, it.ThreadY);
                 case ThreadTo.Lamp:
@@ -244,6 +250,9 @@ namespace Lantern.Rules
 
         private void LetGo(Asked asked)
         {
+            if (asked.Guest.Thread.IsWake && !asked.IsFarFromThere
+                && MayWake(asked.Guest, asked.There, asked.Guest.Thread.Spot) == Refusal.None)
+                TendWakeThreads();
             EndThread(asked.Player, asked.Guest);
             Finish(asked, Refusal.None);
         }
@@ -266,6 +275,8 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            if (was.IsWake)
+                waking.RemoveAll(hold => hold.Player == player);
             guest.PassesAt = null;
             if (was.To == ThreadTo.Player && guests.TryGetValue(was.Id, out Guest friend))
                 friend.HeldAgainFrom = Math.Max(friend.HeldAgainFrom, clock + FreeSeconds);
@@ -282,7 +293,7 @@ namespace Lantern.Rules
                 bool holds = end.To switch
                 {
                     ThreadTo.Block => ThreadAim.Holds(world, end.Spot, end.Side) != null,
-                    ThreadTo.Object => objects[end.Spot] is WorldObject it && it.Type.HoldsThread,
+                    ThreadTo.Object => end.IsWake || objects[end.Spot] is WorldObject it && it.Type.HoldsThread,
                     _ => true
                 };
                 if (!holds)

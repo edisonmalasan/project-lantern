@@ -30,18 +30,24 @@ namespace Lantern.Rules
         /// <summary>Of a boss: which part, BossPart.Number.</summary>
         public readonly byte Part;
 
-        private ThreadEnd(ThreadTo to, Spot spot, CellSide side, int id, byte part = 0)
+        /// <summary>Local use of an object, never part of its identity or supplied by a request.</summary>
+        public readonly bool IsWake;
+
+        private ThreadEnd(ThreadTo to, Spot spot, CellSide side, int id, byte part = 0, bool wake = false)
         {
             To = to;
             Spot = spot;
             Side = side;
             Id = id;
             Part = part;
+            IsWake = wake;
         }
 
         public static ThreadEnd OnBlock(Spot spot, CellSide side) => new ThreadEnd(ThreadTo.Block, spot, side, 0);
 
         public static ThreadEnd OnObject(Spot spot) => new ThreadEnd(ThreadTo.Object, spot, default, 0);
+
+        internal static ThreadEnd Waking(Spot feet) => new ThreadEnd(ThreadTo.Object, feet, default, 0, wake: true);
 
         public static ThreadEnd OnPlayer(int player) => new ThreadEnd(ThreadTo.Player, default, default, player);
 

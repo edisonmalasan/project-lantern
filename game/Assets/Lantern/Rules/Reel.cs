@@ -39,7 +39,7 @@ namespace Lantern.Rules
         {
             switch (end.To)
             {
-                case ThreadTo.Object:
+                case ThreadTo.Object when !end.IsWake:
                 case ThreadTo.Lamp:
                     return new ReelFlight(end, atX, atY, ReelEnding.Hops, now);
                 case ThreadTo.Block:
@@ -169,7 +169,7 @@ namespace Lantern.Rules
         private ThreadEnd last;
         private bool flewToABlock;
 
-        public bool MayFly(ThreadEnd to) => to.To == ThreadTo.Block ? !flewToABlock : !IsHook(to) || !to.Equals(last);
+        public bool MayFly(ThreadEnd to) => !to.IsWake && (to.To == ThreadTo.Block ? !flewToABlock : !IsHook(to) || !to.Equals(last));
 
         /// <summary>A flight has begun. It counts, however it ends.</summary>
         public void Flies(ThreadEnd to)

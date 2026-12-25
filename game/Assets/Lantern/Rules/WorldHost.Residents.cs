@@ -1,9 +1,13 @@
+using System.Collections.Generic;
+
 namespace Lantern.Rules
 {
     public sealed partial class WorldHost
     {
         private readonly WorldResidents residents;
         private bool checkPocket;
+        // Acceptance order decides ties, even when two holds begin on the same tick.
+        private readonly List<(int Player, int Number, double Due)> waking = new List<(int, int, double)>();
 
         public ResidentState? Crumb => residents.Crumb;
 
@@ -28,7 +32,50 @@ namespace Lantern.Rules
                 return;
             TellObjects(Chunk.Of(Crumb.Value.Feet));
             TellEverybody(AboutResident(Crumb.Value));
-            ResidentChanged?.Invoke();
+            SaveResidents();
+        }
+
+        private void SaveResidents() => ResidentChanged?.Invoke();
+
+        private Refusal MayWake(Guest guest, Body from, Spot feet)
+        {
+            if (Crumb is not ResidentState it || it.Act != ResidentAct.Stopped || it.Feet != feet
+                || objects[feet]?.Kind != ObjectKind.Crumb)
+                return Refusal.NothingThere;
+            if (!guest.Stands || guest.Life.HealsAt.HasValue || guest.Life.Light < 1)
+                return Refusal.NotYet;
+            return WakeThread.Aim(world, from, feet).HasValue ? Refusal.None : Refusal.HoldsNoThread;
+        }
+
+        private void TendWakeThreads()
+        {
+            if (waking.Count == 0)
+                return;
+            foreach (var hold in waking.ToArray())
+            {
+                if (!guests.TryGetValue(hold.Player, out Guest guest) || guest.ThreadNumber != hold.Number
+                    || !guest.Thread.IsWake)
+                    continue;
+                Spot feet = guest.Thread.Spot;
+                if (guest.Seen is not Body from || MayWake(guest, from, feet) != Refusal.None)
+                {
+                    EndThread(hold.Player, guest);
+                    continue;
+                }
+                if (clock < hold.Due)
+                    continue;
+
+                guest.Life.Throw(1);
+                var awake = new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, feet);
+                residents.Set(awake);
+                objects.Remove(objects[feet]);
+                EndThreadsOn(ThreadEnd.OnObject(feet));
+                TellLives();
+                TellObjects(Chunk.Of(feet));
+                TellEverybody(AboutResident(awake));
+                SaveResidents();
+                return;
+            }
         }
     }
 }

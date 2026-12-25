@@ -393,6 +393,7 @@ namespace Lantern.Rules
             RetryPocket();
             TellLoose();
             EndThreadsOnWhatIsGone();
+            TendWakeThreads();
             TakeOldCoins();
             FollowTargets();
             TendWhatStands();
