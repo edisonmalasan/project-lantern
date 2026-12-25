@@ -178,13 +178,16 @@ namespace Lantern.Rules
             };
         }
 
-        private bool CanBeRubble(Spot spot) => IsFreeStone(spot) && world[new Spot(spot.X, spot.Y - 1)].IsSolid && !waysides.Contains(spot);
+        private bool CanBeRubble(Spot spot) => IsFreeStone(spot) && world[new Spot(spot.X, spot.Y - 1)].IsSolid && !waysides.Contains(spot) && !IsInALand(spot);
 
         // Beside the ways of the larger World nothing may fall, so that no fall ever shuts one.
         private readonly HashSet<Spot> waysides = new HashSet<Spot>();
 
         // The upper rows at the sides are not the City's.
         private bool IsInASideLand(Chamber chamber) => recipe.Areas.Length > 0 && chamber.IsUpper && !recipe.CitySlots.Contains(chamber.Slot);
+
+        // Above the City and the Caverns. A patch grows no further than their border.
+        private bool IsInALand(Spot spot) => Array.Exists(recipe.Areas, land => land.Columns.Contains(spot.X) && spot.Y >= land.Down);
 
         // It keeps its own soil and stone.
         private bool IsInTheMeadow(Spot spot) => recipe.Areas.Length > 0 && Meadow.Columns.Contains(spot.X) && spot.Y >= Meadow.Down;

@@ -30,9 +30,9 @@ namespace Lantern.Rules
             // The side lands are plain stone until they are built (slice 2b-3).
             Areas = new[]
             {
-                new LandArea(new Amount(2, 207), BlockKind.Stone),
+                new LandArea(new Amount(2, 207), BlockKind.Stone, 108),
                 new LandArea(new Amount(208, 591), BlockKind.MeadowSoil, 177),
-                new LandArea(new Amount(592, 797), BlockKind.Stone)
+                new LandArea(new Amount(592, 797), BlockKind.Stone, 108)
             },
             SunkCity = new Area(208, 80, 384, 97),
             HouseWidth = new Amount(8, 8),
