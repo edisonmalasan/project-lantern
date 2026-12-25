@@ -68,8 +68,8 @@ namespace Lantern.Rules
                 return NobodyMove.Fetch;
             int[] allowed = built.Where(move => (belowHalf || move != NobodyMove.Fetch) && !(move == NobodyMove.Slam && last == move))
                 .Select(move => (int)move).ToArray();
-            // With the Slam alone built, it is the Slam again.
-            return allowed.Length == 0 ? NobodyMove.Slam : (NobodyMove)turns.Any(allowed);
+            // With nothing else built it is the Slam again; and whatever else is alone is not asked about.
+            return allowed.Length == 0 ? NobodyMove.Slam : (NobodyMove)(allowed.Length == 1 ? allowed[0] : turns.Any(allowed));
         }
     }
 

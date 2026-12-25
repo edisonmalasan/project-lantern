@@ -133,8 +133,9 @@ namespace Lantern.Rules
             return by.Of switch
             {
                 HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0 ? danger.Mob.Hit : 0,
-                // Of his attacks only the Slam is built.
-                HurtOf.Boss => by.Number == NobodyHome.Number && home != null ? NobodyHome.SlamDamage : BossHurts(by),
+                // Nobody Home is the Host's own. Of his attacks only the Slam is built.
+                HurtOf.Boss when by.Number == NobodyHome.Number && home != null => NobodyHome.SlamDamage,
+                HurtOf.Boss => BossHurts(by),
                 HurtOf.Bee => Bee.Hurt,
                 HurtOf.Ball => by.Part == 0 ? danger.Takes : 0,
                 _ => 0

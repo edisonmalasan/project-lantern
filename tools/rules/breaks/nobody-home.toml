@@ -137,8 +137,8 @@ new = '=> false;'
 [[break]]
 name = "a friend who comes in does not count"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'SetBoss(now.For(homeFight.Players));'
-new = '{ }'
+old = 'now.For(homeFight.Players).With('
+new = 'now.With('
 
 [[break]]
 name = "an empty house stays shut"
@@ -317,3 +317,221 @@ name = "what belongs to the World is thrown out of a doorway"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
 old = ' || it.IsOfTheWorld'
 new = ''
+
+[[break]]
+name = "the shut stove stays a part and can be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'SetBossParts(NobodyHome.Number, new BossPart[0]);'
+new = ''
+
+[[break]]
+name = "two holders give four seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+isStoveHeld = true;
+'''
+new = ''
+
+[[break]]
+name = "a thread adds no time"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+stoveShuts += NobodyHome.HeldOpen;
+'''
+new = ''
+
+[[break]]
+name = "nobody need hold in the extra time"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '|| isStoveHeld && !isHeld)'
+new = ')'
+
+[[break]]
+name = "the stove holds no thread"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'holdsThread: true'
+new = 'holdsThread: false'
+
+[[break]]
+name = "every opening has the same number"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'lastStove % byte.MaxValue + 1'
+new = '1'
+
+[[break]]
+name = "the stove opens in the warning"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+if (time < homeStrike.Length)
+                return;'''
+new = ''
+
+[[break]]
+name = "he attacks at once"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'homeNextAttack = clock + Boss.FirstAttack;'
+new = 'homeNextAttack = clock;'
+
+[[break]]
+name = "he does not rest less below half"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '? Boss.RestBelowHalf : Boss.Rest'
+new = '? Boss.Rest : Boss.Rest'
+
+[[break]]
+name = "he does not rest"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '? Boss.RestBelowHalf : Boss.Rest'
+new = '? 0 : 0'
+
+[[break]]
+name = "he attacks whoever is outside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'player => !player.IsDown && home.Holds(player.Body)'
+new = 'player => !player.IsDown'
+
+[[break]]
+name = "a placed Platform stays"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+Shatter(spot);
+'''
+new = '''
+{ }
+'''
+
+[[break]]
+name = "the broken Platform is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+loose.Add(Item.Dug(block), spot);
+'''
+new = ''
+
+[[break]]
+name = "a flame takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''
+HurtsHome(damage);
+'''
+new = '''
+{ }
+'''
+
+[[break]]
+name = "a blow takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HurtsHome(damage + drivenIn)'
+new = '0'
+
+[[break]]
+name = "he is never beaten"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+homeFight.Beat();
+'''
+new = ''
+
+[[break]]
+name = "the win is forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+lasting.IsBeaten(NobodyHome.Number);
+'''
+new = ''
+
+[[break]]
+name = "his Slam takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '=> NobodyHome.SlamDamage,'
+new = '=> 0,'
+
+[[break]]
+name = "joining gives no more health"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'Boss.HealthFor(NobodyHome.Health, homeFight.Players)), 0));'
+new = 'Boss.HealthFor(NobodyHome.Health, now.Players)), 0));'
+
+[[break]]
+name = "joining makes him whole"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'BossFight.Grown(now.Health, '
+new = 'BossFight.Grown(Boss.HealthFor(NobodyHome.Health, now.Players), '
+
+[[break]]
+name = "his health is for one"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'players, Boss.HealthFor(NobodyHome.Health, players), 0);'
+new = 'players, NobodyHome.Health, 0);'
+
+[[break]]
+name = "after he healed he is as hurt as before"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+SetBoss(Whole(BossPhase.Waiting, 1));
+            else'''
+new = '''
+SetBoss(now.In(BossPhase.Waiting, clock));
+            else'''
+
+[[break]]
+name = "a Slam after a Slam"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = '&& !(move == NobodyMove.Slam && last == move)'
+new = ''
+
+[[break]]
+name = "no Gust is due"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'sinceGust >= 3'
+new = 'sinceGust >= 9'
+
+[[break]]
+name = "no Fetch is due"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'sinceFetch >= 2'
+new = 'sinceFetch >= 9'
+
+[[break]]
+name = "a Fetch above half"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = '(belowHalf || move != NobodyMove.Fetch) && '
+new = ''
+
+[[break]]
+name = "what is not built is chosen"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'int[] allowed = built.Where'
+new = 'int[] allowed = new[] { NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough, NobodyMove.Fetch }.Where'
+
+[[break]]
+name = "the same three times"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = '''
+turns.Did((int)move);
+'''
+new = ''
+
+[[break]]
+name = "the Slam spares whoever stands on the set"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'strips.Add(Level(from, to, floor + SetHigh));'
+new = '{ }'
+
+[[break]]
+name = "the Slam catches whoever jumped"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'High = 0.5f - Boss.Margin'
+new = 'High = 0.5f'
+
+[[break]]
+name = "the Slam hurts into the doorways"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'Level(left, right, floor)'
+new = 'Level(left - 2, right + 2, floor)'
+
+[[break]]
+name = "the Slam goes on hurting"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'time >= Warning && time <= Length'
+new = 'time >= Warning'
