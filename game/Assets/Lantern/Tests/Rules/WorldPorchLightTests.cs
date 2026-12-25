@@ -30,6 +30,14 @@ namespace Lantern.Tests.Rules
             HoldsLamp(pc);
         }
 
+        // The moth takes a while to get there.
+        private void HitsWithAMoth(Pc pc, HitTarget target)
+        {
+            Blow tap = Swing(pc, ItemKind.PorchLight);
+            Fight(0.5);
+            Hit(pc, tap, target);
+        }
+
         private void AssertTheSameLamps(params Pc[] all)
         {
             foreach (Pc pc in all)
@@ -89,11 +97,11 @@ namespace Lantern.Tests.Rules
             Dummy(174);
             Swing(reed, ItemKind.PorchLight);
             HoldsLamp(reed);
-            Fight(1.05);
+            Fight(0.6);
             HitTarget far = HitTarget.Mob(Mobs.Ids.Single());
             reed.Body = new Body(168.5f, Ground + 0.4f, 0.8f, 0.8f);
             host.See(1, reed.Body);
-            Hit(reed, Swing(reed, ItemKind.PorchLight), far);
+            HitsWithAMoth(reed, far);
             HoldsLamp(reed);
             int told = friend.ToGuest.Sent.Count(message => message[0] == MothsFlyMessage);
             Fight(2);
@@ -111,7 +119,7 @@ namespace Lantern.Tests.Rules
             int near = Dummy(163), far = Dummy(168);
             HoldsLamp(reed);
             Fight(1);
-            Hit(reed, Swing(reed, ItemKind.PorchLight), HitTarget.Mob(far));
+            HitsWithAMoth(reed, HitTarget.Mob(far));
             Fight(long_ ? 10.2 : 8);
             Assert.AreEqual(60_000 - 11, Mobs[far].Health);
             HoldsLamp(reed);
@@ -483,6 +491,8 @@ namespace Lantern.Tests.Rules
             int moth = Moth(168);
             for (double end = now + 60; now < end;)
             {
+                if (!Mobs.Has(moth))
+                    moth = Moth(168);
                 while (Mobs.Ids.Count() < 3)
                     Dummy(154 + random.Next(16), 40);
                 Fight(0.1, () =>
