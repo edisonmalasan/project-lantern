@@ -119,6 +119,32 @@ def digging():
     return out
 
 
+def set_down(group, b, seed):
+    """The Block slides in and sits: a short rub, then one dull knock of its material. Nothing falls off it."""
+    rub, knock = {
+        "stone": ((900, 3200), ((610, .7, 62), (1010, .4, 80), (1720, .15, 110))),
+        "ore": ((1200, 4200), ((760, .6, 60), (1390, .45, 48), (2260, .3, 42), (3380, .15, 55))),
+        "timber": ((350, 1800), ((196, .8, 40), (352, .6, 50), (585, .3, 70))),
+        "brick": ((1600, 5200), ((1180, .6, 100), (1890, .4, 120), (2900, .2, 150))),
+        "soil": ((220, 900), ()),
+        "loose": ((1100, 5000), ()),
+        "glass": ((3000, 7000), ((2480, .5, 75), (3630, .35, 90), (5050, .15, 120))),
+    }[group]
+    parts = [(0, shape(dust(0.06, seed, *rub, 15), 0.025, 0.02), 0.35)]
+    if knock:
+        parts.append((0.045, modes(0.14, *((f * b, level, die) for f, level, die in knock)), 0.8))
+    if group == "soil":
+        parts += [(0.04, drum(210 * b, 120, 0.09, 0, seed), 0.14), (0.04, dust(0.11, seed + 1, 260, 1000, 50), 1.3)]
+    if group == "loose":
+        parts += [(0.04, shape(dust(0.14, seed + 1, 700, 4200, 32), 0.008, 0.08), 0.8)]
+    return layered(0.2, *parts)
+
+
+def placing():
+    return {f"place-{group}-{take + 1}": even(set_down(group, b, 2000 + 100 * g + 10 * take), -39, -16)
+            for g, group in enumerate(GROUPS) for take, b in enumerate(BENDS)}
+
+
 # --- What is heard, second by second ---
 
 class Listening:
@@ -178,6 +204,20 @@ def hear_digging(sounds):
     out[first:] += shape(music, 0.05, 0.5)
     hear.as_in_game_from = start
     return hear, out
+
+
+def hear_placing(sounds):
+    sounds = sounds | {name: sound for name, sound in digging().items() if "stone" in name or "timber" in name}
+    hear = Listening()
+    hear.now = 0.3
+    for group in GROUPS:
+        hear.part(f"**{group.capitalize()}:** three Blocks set down", [f"place-{group}-{take}" for take in (1, 2, 3)], 0.3, 0.5)
+    hear.part("**Out and in again:** a stone dug out, a stone put in its place, twice. Then the same with timber",
+              [f"{what}-{take}" for group in ("stone", "timber") for take in (1, 2)
+               for what in (f"dig-{group}-hit", f"dig-{group}-break", f"place-{group}")], 0.4, 0.6)
+    wall = [f"place-{group}-{i % 3 + 1}" for i, group in enumerate(["timber"] * 9 + ["stone"] * 6 + ["glass"] * 3)]
+    hear.part("**Building fast:** nine timber, six stone, three glass", wall, 0.16, 0.6)
+    return hear, hear.mix(sounds, hear.now)
 
 
 # --- Measuring, because nobody of us hears ---
@@ -267,7 +307,8 @@ def measured(sounds):
     return table
 
 
-KINDS = {"digging": ("1-digging", digging, hear_digging, {g: (swings(g), 1 / 3) for g in GROUPS})}
+KINDS = {"digging": ("1-digging", digging, hear_digging, {g: (swings(g), 1 / 3) for g in GROUPS}),
+         "placing": ("2-placing", placing, hear_placing, {g: ([f"place-{g}-{i}" for i in (1, 2, 3)], 0.16) for g in GROUPS})}
 
 
 def main():

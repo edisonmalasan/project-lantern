@@ -63,3 +63,51 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 3. Could you hear stone for ten minutes, three blows a second? If not, is it too sharp, too loud or too much the same?
 4. Is *Refused* clear at once: "this pick cannot do it"?
 5. In the last part, do you hear each of the Bell's four warnings at once?
+
+## 2. Placing
+
+<!-- made: placing -->
+`2-placing.wav`: 19.0 s, peak -3.3 dB, -27.0 LUFS.
+
+| At second | You hear |
+|---|---|
+| 0.3 | **Stone:** three Blocks set down |
+| 1.7 | **Ore:** three Blocks set down |
+| 3.1 | **Timber:** three Blocks set down |
+| 4.5 | **Brick:** three Blocks set down |
+| 5.9 | **Soil:** three Blocks set down |
+| 7.3 | **Loose:** three Blocks set down |
+| 8.7 | **Glass:** three Blocks set down |
+| 10.1 | **Out and in again:** a stone dug out, a stone put in its place, twice. Then the same with timber |
+| 15.5 | **Building fast:** nine timber, six stone, three glass |
+
+**Measured** (takes of one sound are averaged, the peak is the highest):
+
+| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| `place-stone` (×3) | 0.20 | 0.09 | -16.9 | -39.0 | 615 | 2% | 93% | 4% | 1% |
+| `place-ore` (×3) | 0.20 | 0.10 | -17.7 | -39.0 | 1383 | 0% | 75% | 23% | 2% |
+| `place-timber` (×3) | 0.20 | 0.10 | -16.6 | -39.0 | 202 | 93% | 6% | 0% | 0% |
+| `place-brick` (×3) | 0.20 | 0.07 | -16.1 | -39.0 | 1225 | 0% | 75% | 17% | 8% |
+| `place-soil` (×3) | 0.20 | 0.09 | -16.9 | -39.0 | 582 | 46% | 50% | 4% | 0% |
+| `place-loose` (×3) | 0.20 | 0.12 | -20.5 | -39.0 | 2853 | 0% | 30% | 50% | 20% |
+| `place-glass` (×3) | 0.20 | 0.08 | -20.0 | -39.0 | 2553 | 0% | 1% | 83% | 17% |
+
+**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
+
+| Warning | Over the fight's music alone | With this too, in the worst case |
+|---|---|---|
+| `bell-slam-warning` | 100% | 100% (brick) |
+| `bell-sweep-warning` | 100% | 100% (brick) |
+| `bell-toll-warning` | 92% | 81% (loose) |
+| `bell-snare-warning` | 86% | 79% (soil) |
+<!-- end: placing -->
+
+**What we saw in the numbers:** each material keeps its place from digging, but lower and duller, and with a short rub before the knock. Stone, ore and brick lie closer together here than in digging. There is no sound for "not here": that will be *Refused* from the fourth file.
+
+**Questions for your ears:**
+
+1. In *Out and in again:* do you hear which is digging and which is placing?
+2. Do stone, ore and brick still sound different, and does it matter to you?
+3. In *Building fast:* pleasant, or a rattle?
+4. Is the rub before the knock good, or does placing then feel late? The knock comes 0.045 s after the press.
