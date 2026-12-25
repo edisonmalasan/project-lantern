@@ -650,3 +650,26 @@ name = "SaveFile: a new file says version 1"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = 'Version = ResidentVersion;'
 new = 'Version = 1;'
+
+# Missed by count-lands-1, now with tests (#91).
+
+[[break]]
+name = "what was driven in is said for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                    DrivenIn = 0;
+'''
+new = '''
+'''
+
+[[break]]
+name = "the wound pot keeps the splinters"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = '            Weapons.Marks.Gone(HitTarget.Mob(mob));'
+new = ''
+
+[[break]]
+name = "it carries before it lies"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'if (now < Lies || now >= Until)'
+new = 'if (now >= Until)'
