@@ -79,6 +79,7 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Glazier();
             int mob = Mummy(health: firstBlow ? 20 : 30);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(165, Ground)));
             Fight(0.5);
             ThrowsAt(reed, mob);
             if (!firstBlow)
