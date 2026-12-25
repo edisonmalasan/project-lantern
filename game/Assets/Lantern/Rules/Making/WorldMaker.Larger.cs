@@ -31,6 +31,8 @@ namespace Lantern.Rules
             CutWays(ChanceOf(5));
             LayBurrowFloors();
             Roughen(ChanceOf(6));
+            StrewLooseGround(ChanceOf(8));
+            LayOres(ChanceOf(9));
             world.SkyFrom = plan.SkyFrom;
             // The lowest row of dry ground, basins too. A sea bed, when there is one, is not to count.
             world.LowestGround = plan.SkyFrom;

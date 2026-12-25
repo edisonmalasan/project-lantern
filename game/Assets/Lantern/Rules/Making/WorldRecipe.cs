@@ -13,8 +13,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The World of step 2, 800 x 240: docs/sandbox/first-world-maker.md, section 11, with the lands of
-        /// ticket-lands-maker.md. So far its size, its areas, the Long Meadow and the chambers: the numbers that are not
-        /// set here are not read for it yet.
+        /// ticket-lands-maker.md. So far its size, its areas, the Long Meadow, the chambers, loose ground and ores: the numbers
+        /// that are not set here are not read for it yet.
         /// </summary>
         public static WorldRecipe Larger => new WorldRecipe
         {
@@ -36,6 +36,8 @@ namespace Lantern.Rules
             },
             SunkCity = new Area(208, 80, 384, 97),
             HouseWidth = new Amount(8, 8),
+            RubblePatches = new Amount(80, 120), SiltBeds = new Amount(16, 24), StreamBeds = new Amount(12, 20),
+            BrassVeins = 64, BrassLowestRow = 42, Brass = new Amount(640, 768), ColdIronVeins = 20, ColdIron = new Amount(160, 220),
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 
