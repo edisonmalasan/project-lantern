@@ -108,15 +108,17 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Needs | Loose ground 1 deep and 6 long for its whole body. In less it does not come |
-| **It feels warmth, not sound** | Within 16, through everything: standing players and lit lamps or fires. It goes to the nearest, **and a lamp counts as half as far as it is.** So a lamp 10 away is "nearer" than you at 6 |
-| Healing | A player who heals counts as half as far too |
+| Digs in | Loose ground **that nobody built,** 1 deep and 6 long for its whole body. In less it does not come. Stone, ice, timber and every placed Block stop it, placed snow and Platforms too. **A floor of planks is safe** |
+| **It feels warmth, not sound** | Within 16, as it really is, through everything: standing players and lit lamps. With nothing warm there it stays where it is |
+| Which one | The nearest, **and a lamp counts as half as far as it is.** So a lamp 10 away is "nearer" than you at 6. A player who heals counts as half as far too. If two are equal, the player |
+| Lamps are | Those that were put down, the World's Street Lamps, a planted *Street Lamp* and a hung *Porch Light*. Not Lampcaps, Glowbuds or a flame that sticks somewhere |
+| When | Its whole body is in such ground, the 6 Spots above it are free, and the middle of the warm thing is at most 2 across from its own and 3 above the ground, with a free line. For a lamp just as for a player |
 | The warning | All nine breaths stop: 0.9 s. The place is fixed then |
-| The burst | 3 high, 4 wide, for 0.3 s, heavy. A lamp there falls down as a thing, unhurt |
-| **After it** | 2.5 s on top. Blows from above, on the nostrils, count double |
-| Under your feet | Never through stone, ice, timber or anything built. **A floor of planks is safe** |
-| Hurt | Each ninth of its health is one breath less, and below half it warms up faster: it stays under for at most 6 s between two bursts |
-| Best answer | Put a lamp down, step 3 aside, wait |
+| The burst | The middle 4 of its 6, 3 high, for 0.3 s, heavy |
+| **A lamp in the burst** | One that was put down falls over and lies there as a thing, unhurt. A planted *Street Lamp* or a hung *Porch Light* goes back to its player. **A lamp of the World stays, and from then on this one leaves it alone:** or it would burst at the same lamp all night |
+| **After it** | 2.5 s on top, where it hurts nobody. **Blows from above, on the nostrils, count double as long as it lies on top,** also when a thread has dragged it out. From above: the middle of whoever strikes is higher than its back; for a shot, where it was let go. *Sleepy Bells* fall on it from above, so they count double; other Helpers and fire do not |
+| Hurt | One breath less for each ninth of its full health, rounded up: 9 unhurt, 1 at the end. **Below half it warms up faster:** at most 6 s after each dive it gives its warning where it is, with nobody near too. Is there no room, it goes on, and bursts at the first place that has some |
+| Best answer | **Put a lamp down between it and you, step 3 back,** wait. Not to the side it comes from: there you are nearer than the lamp once it is close |
 | Drops | 2 to 4 white hide. 1 in 3: a claw. Special: *Hold Your Breath,* 1 in 25 (to wear: standing still, you are not warm for it nor seen by others beyond 6) |
 
 ### Umbrella Bat
