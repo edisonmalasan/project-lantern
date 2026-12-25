@@ -83,25 +83,12 @@ namespace Lantern.Rules
             {
                 if (plan.SiltBeds.Count == beds)
                     break;
-                Area floor = chamber.Inside;
-                int width = Pick(chance, recipe.SiltWidth);
-                // Not in a way that comes up through the floor or runs close below it.
-                Area BedAt(int from) => new Area(from, floor.Y - recipe.SiltDepth, width, recipe.SiltDepth);
-                int? PickPlace() => PickColumn(chance, floor.X, floor.Right - width + 1, from => IsWhole(BedAt(from))
-                    && !plan.StreamBeds.Exists(stream => stream.Y == floor.Y && stream.ColumnsFrom(BedAt(from)) < 0));
-                int? x = PickPlace();
-                while (isLarger && x == null && width > recipe.SiltWidth.Least)
-                {
-                    width--;
-                    x = PickPlace();
-                }
-                if (x == null)
-                    continue;
-                Area bed = BedAt(x.Value);
-                foreach (Spot spot in SpotsOf(bed))
-                    Change(spot, BlockKind.Silt);
-                plan.SiltBeds.Add(bed);
+                LaySiltBed(chance, chamber);
             }
+            // Too few chambers have room for one: some have room for two.
+            foreach (Chamber chamber in lower)
+                if (isLarger && plan.SiltBeds.Count < recipe.SiltBeds.Least)
+                    LaySiltBed(chance, chamber);
 
             if (plan.SiltBeds.Count < (isLarger ? recipe.SiltBeds.Least : beds))
                 throw new NoRoom("a silt bed");
@@ -114,6 +101,30 @@ namespace Lantern.Rules
             for (int i = Pick(chance, recipe.RubblePatches); i > 0; i--)
                 foreach (Spot spot in Patch(chance, "a patch of rubble", Pick(chance, recipe.RubbleSize), () => NextToAir(chance), CanBeRubble))
                     Change(spot, BlockKind.Rubble);
+        }
+
+        // In the floor, if there is room.
+        private void LaySiltBed(Chance chance, Chamber chamber)
+        {
+            Area floor = chamber.Inside;
+            int width = Pick(chance, recipe.SiltWidth);
+            // Not in a way that comes up through the floor or runs close below it.
+            Area BedAt(int from) => new Area(from, floor.Y - recipe.SiltDepth, width, recipe.SiltDepth);
+            int? PickPlace() => PickColumn(chance, floor.X, floor.Right - width + 1, from => IsWhole(BedAt(from))
+                && !plan.StreamBeds.Exists(stream => stream.Y == floor.Y && stream.ColumnsFrom(BedAt(from)) < 0)
+                && !plan.SiltBeds.Exists(other => other.Y == floor.Y - recipe.SiltDepth && other.ColumnsFrom(BedAt(from)) < 0));
+            int? x = PickPlace();
+            while (recipe.Areas.Length > 0 && x == null && width > recipe.SiltWidth.Least)
+            {
+                width--;
+                x = PickPlace();
+            }
+            if (x == null)
+                return;
+            Area bed = BedAt(x.Value);
+            foreach (Spot spot in SpotsOf(bed))
+                Change(spot, BlockKind.Silt);
+            plan.SiltBeds.Add(bed);
         }
 
         // Dry beds on the floor. They change no Block, and hold the flat stones, one in a Spot.

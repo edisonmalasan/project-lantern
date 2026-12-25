@@ -45,7 +45,9 @@ namespace Lantern.Tests.Rules
             WorldPlan plan = made.Plan;
             Assert.That(plan.SiltBeds.Count, Is.InRange(16, 24), of);
             Assert.AreEqual(plan.SiltBeds.Sum(bed => bed.Width * 3), silt.Count, of);
-            Assert.AreEqual(plan.SiltBeds.Count, plan.SiltBeds.Select(bed => ChamberOver(plan, bed, bed.Top + 1, of)).Distinct().Count(), of);
+            // One in a chamber. A second one only where there would be fewer than 16.
+            if (plan.SiltBeds.Select(bed => ChamberOver(plan, bed, bed.Top + 1, of)).Distinct().Count() < plan.SiltBeds.Count)
+                Assert.AreEqual(16, plan.SiltBeds.Count, of);
             foreach (Area bed in plan.SiltBeds)
             {
                 Assert.That(bed.Width, Is.InRange(10, 14), of);

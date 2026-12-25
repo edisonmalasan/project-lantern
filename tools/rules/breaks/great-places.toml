@@ -695,3 +695,19 @@ old = '''
 isLarger && !isSmall && IsOverTheMine(slot, row)'''
 new = '''
 false'''
+
+[[break]]
+name = "no chamber has a second bed of silt"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+if (isLarger && plan.SiltBeds.Count < recipe.SiltBeds.Least)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a second bed of silt may lie in the first"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+other.ColumnsFrom(BedAt(from)) < 0)'''
+new = '''
+other.ColumnsFrom(BedAt(from)) < -99)'''

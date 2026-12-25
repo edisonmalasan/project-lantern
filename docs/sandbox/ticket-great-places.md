@@ -66,6 +66,8 @@ uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
 | **Digging** | nothing is reserved. No sand in or round it, so nothing can fall shut |
 | **Counts** | its chest is one of the 20, its 2 pots are of the World's pots. Cut sandstone counts for no land; it takes about 240 Blocks from a window that has thousands |
 
+**Beds of silt stay at least 16.** The deep places leave six chambers less for them, so where fewer than 16 chambers have room, one has two.
+
 **Chests stay 20.** The hall's and the tomb's take the place of 2 in upper chambers.
 
 ## The Mother Lode's room
