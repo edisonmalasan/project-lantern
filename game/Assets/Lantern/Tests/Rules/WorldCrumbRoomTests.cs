@@ -60,6 +60,17 @@ namespace Lantern.Tests.Rules
 
         private (ResidentAct, Spot?, bool) Intention(ResidentState it) => (it.Act, it.Door, it.Right);
 
+        // As a player's digging does it: it loses its hold. The Blocks are as before at once.
+        private void TakeAway(int x)
+        {
+            Spot below = At(x, -1), above = At(x, 2);
+            Block floor = truth[below], lintel = truth[above];
+            truth[below] = truth[above] = default;
+            objects.LetGo(below, loose);
+            (truth[below], truth[above]) = (floor, lintel);
+            Assert.IsNull(objects[At(x)]);
+        }
+
         // The way there and back is cut, up to the top of the World so that nothing climbs over.
         private void Plug(int x, bool gone = false)
         {
@@ -128,7 +139,7 @@ namespace Lantern.Tests.Rules
         {
             House(170);
             if (!isStillWalking)
-                objects.Remove(objects[At(179)]);
+                TakeAway(179);
             AtTheLamp(171, new ResidentState(ResidentKind.Crumb, isStillWalking ? ResidentAct.ToLamp : ResidentAct.Waiting,
                 At(isStillWalking ? 175 : 171)));
             int heard = 0, waits = 0;
@@ -152,7 +163,7 @@ namespace Lantern.Tests.Rules
             var far = At(181, 1);
             var bare = At(174, 1);
             if (missing == "chair")
-                objects.Remove(objects[At(179)]);
+                TakeAway(179);
             else if (missing == "wall")
                 truth[far] = default;
             else
@@ -303,7 +314,7 @@ namespace Lantern.Tests.Rules
             host.Tick(0.1);
             host.Tick(0.6);
             WorldObject door = objects[At(170)];
-            objects.Remove(door);
+            TakeAway(170);
             host.Tick(0.7);
             Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)At(150), false) : (ResidentAct.ToLamp, (Spot?)null, false),
                 Intention(Walker));
