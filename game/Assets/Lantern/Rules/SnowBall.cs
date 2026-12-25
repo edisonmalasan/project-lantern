@@ -69,15 +69,19 @@ namespace Lantern.Rules
         /// <summary>Its middle at this time.</summary>
         public (float X, float Y) MiddleAt(double now)
         {
+            // Also one with no flight at all, because a Block is right in front.
+            if (now <= At)
+                return (FromX, FromY);
             if (now >= Falls)
                 return (ToX, (float)Math.Max(LiesY, ToY - (now - Falls) * FallSpeed));
-            float part = (float)(Math.Max(0, now - At) / (Falls - At));
+            float part = (float)((now - At) / (Falls - At));
             return (FromX + (ToX - FromX) * part, FromY + (ToY - FromY) * part);
         }
 
         /// <summary>
         /// Whether it met this body on its way from one time to the next. For the player of this PC: say so once with
-        /// WorldGuest.BeHit and HurtBy.Ball. It flies on through them.
+        /// WorldGuest.BeHit and HurtBy.Ball. It flies on through them. Ask first from its At on: a short flight may be over
+        /// when they hear of it.
         /// </summary>
         public bool Hurts(Body body, double from, double to)
         {

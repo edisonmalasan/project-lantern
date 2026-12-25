@@ -419,7 +419,7 @@ new = ''
 [[break]]
 name = "a ball takes something"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'HurtOf.Ball => danger.Takes'
+old = 'HurtOf.Ball => by.Part == 0 ? danger.Takes : 0'
 new = 'HurtOf.Ball => 0'
 
 [[break]]
@@ -427,3 +427,27 @@ name = "a ball that lies takes nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = 'if (clock < one.Value.Ball.Falls)'
 new = 'if (true)'
+
+[[break]]
+name = "a ball has no parts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtOf.Ball => by.Part == 0 ? danger.Takes : 0'
+new = 'HurtOf.Ball => danger.Takes'
+
+[[break]]
+name = "right in front of it a ball hurts too"
+file = "game/Assets/Lantern/Rules/WorldHost.Balls.cs"
+old = '            BallHurts(lastBall, ball);'
+new = ''
+
+[[break]]
+name = "a ball without a flight is somewhere"
+file = "game/Assets/Lantern/Rules/SnowBall.cs"
+old = 'if (now <= At)'
+new = 'if (false)'
+
+[[break]]
+name = "a message has a ball or none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (size == BallSize.None)'
+new = 'if (false)'

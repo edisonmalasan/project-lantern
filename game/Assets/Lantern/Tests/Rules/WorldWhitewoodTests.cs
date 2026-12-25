@@ -152,6 +152,71 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(100 - damage, Life(1).Health);
         }
 
+        // Its flight is over in the moment in which it begins.
+        [Test]
+        public void ABallHurtsWhoeverStandsRightInFrontOfIt()
+        {
+            Pc reed = Joined(1);
+            int mob = StillComing(reed.Body.X + 1);
+            (float x, float y) = RollingBalls.Front(Mobs[mob].Room, false);
+            int ball = host.ThrowBall(mob, BallSize.Middle, x, y);
+            Assert.AreEqual(now, host.Balls.Single().Falls, 0.001);
+            Play(0.1);
+            reed.Guest.BeHit(HurtBy.Ball(ball), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(74, Life(1).Health);
+        }
+
+        [Test]
+        public void ABallHasNoPartsThatHurtOnceMore()
+        {
+            Pc reed = Joined(1);
+            int ball = ThrowsABall(StillComing(), BallSize.Small, reed.Body);
+            Play(0.3);
+            reed.Guest.BeHit(HurtBy.Ball(ball), now, reed.Body);
+            Play(1.5);
+            Assert.AreEqual(87, Life(1).Health);
+            // Its last bytes: the part, and when it struck.
+            byte[] forged = (byte[])reed.ToHost.Sent.Last(message => message[0] == 32).Clone();
+            forged[forged.Length - 9] = 1;
+            BitConverter.GetBytes(now).CopyTo(forged, forged.Length - 8);
+            host.Hear(1, forged);
+            Play(0.2);
+            Assert.AreEqual(87, Life(1).Health);
+        }
+
+        [Test]
+        public void ADamagedMessageAboutBallsChangesNothing()
+        {
+            Pc reed = Joined(1);
+            int mob = StillComing();
+            host.MobRolls(mob, BallSize.Middle);
+            int number = ThrowsABall(mob, BallSize.Small, reed.Body);
+            Play(0.3);
+            byte[] size = reed.ToGuest.Sent.Last(message => message[0] == 126), ball = reed.ToGuest.Sent.Last(message => message[0] == 127);
+            SnowBall there = reed.Guest.Balls[number];
+            Assert.AreEqual((6, 35), (size.Length, ball.Length));
+            foreach (byte[] message in new[] { size, ball })
+                for (int length = 1; length <= message.Length + 1; length++)
+                    if (length != message.Length)
+                        reed.Guest.Hear(message.Concat(new byte[1]).Take(length).ToArray());
+            // Too large; no yes or no, no ball, too large, and no numbers or time.
+            byte[] none = BitConverter.GetBytes(float.NaN);
+            foreach ((byte[] of, int at, byte[] wrong) in new[]
+            {
+                (size, 5, new byte[] { 4 }), (ball, 5, new byte[] { 2 }), (ball, 6, new byte[] { 0 }), (ball, 6, new byte[] { 4 }),
+                (ball, 7, none), (ball, 11, none), (ball, 15, none), (ball, 19, none), (ball, 23, none),
+                (ball, 27, BitConverter.GetBytes(double.NaN))
+            })
+            {
+                var message = (byte[])of.Clone();
+                Array.Copy(wrong, 0, message, at, wrong.Length);
+                reed.Guest.Hear(message);
+            }
+            Assert.AreEqual(BallSize.Middle, reed.Guest.Rolled[mob]);
+            Assert.AreEqual(there, reed.Guest.Balls.Single().Value);
+        }
+
         [Test]
         public void ABallThatLiesThereHurtsNobody()
         {

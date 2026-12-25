@@ -186,6 +186,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatIsBehindItIsNotInTheWay([Values] bool right)
+        {
+            World world = Hall(60);
+            for (int y = 1; y < 6; y++)
+                world[new Spot(right ? 18 : 21, y)] = new Block(BlockKind.Stone);
+            Assert.IsTrue(Rolled(BallSize.Small).Start(world, There, Someone(right ? 25 : 15)));
+        }
+
+        [Test]
+        public void OneWithoutAFlightIsWhereItLeftTheHand()
+        {
+            SnowBall ball = SnowBall.Thrown(Hall(60), BallSize.Small, 10, 5, 10, 5, Start);
+            Assert.AreEqual(ball.At, ball.Falls);
+            foreach (double before in new[] { 0.1, 0 })
+                Assert.AreEqual((10f, 5f), ball.MiddleAt(Start - before), "A Guest's clock may be a little behind.");
+        }
+
+        [Test]
         public void WhoeverStandsAtAWallIsNoSafer([ValueSource(nameof(Sizes))] BallSize size)
         {
             World world = Hall(60);

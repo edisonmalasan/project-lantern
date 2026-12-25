@@ -128,7 +128,7 @@ namespace Lantern.Rules
                 HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0 ? danger.Mob.Hit : 0,
                 HurtOf.Boss => BossHurts(by),
                 HurtOf.Bee => Bee.Hurt,
-                HurtOf.Ball => danger.Takes,
+                HurtOf.Ball => by.Part == 0 ? danger.Takes : 0,
                 _ => 0
             };
         }
@@ -168,7 +168,7 @@ namespace Lantern.Rules
                 dangers[HurtBy.Bee(one.Key)] = (null, one.Value.Player, clock, 0);
             foreach (KeyValuePair<int, (int Mob, float AimX, float AimY, SnowBall Ball)> one in balls)
                 if (clock < one.Value.Ball.Falls)
-                    dangers[HurtBy.Ball(one.Key)] = (null, null, clock, SnowBall.DamageOf(one.Value.Ball.Size));
+                    BallHurts(one.Key, one.Value.Ball);
             foreach (HurtBy old in dangers.Where(one => one.Value.Last < clock - HurtsBehind).Select(one => one.Key).ToList())
                 dangers.Remove(old);
         }

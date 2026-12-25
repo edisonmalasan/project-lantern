@@ -47,10 +47,16 @@ namespace Lantern.Rules
                 RemoveBall(its[0]);
             (float x, float y) = RollingBalls.Front(it.Room, it.FacesRight);
             (float farX, float farY) = SnowBall.Furthest(x, y, aimX, aimY);
-            balls.Add(++lastBall, (mob, farX, farY, SnowBall.Thrown(world, size, x, y, farX, farY, clock)));
+            SnowBall ball = SnowBall.Thrown(world, size, x, y, farX, farY, clock);
+            balls.Add(++lastBall, (mob, farX, farY, ball));
+            // At once: right in front of it the flight is over before the next step.
+            BallHurts(lastBall, ball);
             TellEverybody(AboutBall(lastBall));
             return lastBall;
         }
+
+        private void BallHurts(int number, SnowBall ball) =>
+            dangers[HurtBy.Ball(number)] = (null, null, clock, SnowBall.DamageOf(ball.Size));
 
         private void StepBalls()
         {
