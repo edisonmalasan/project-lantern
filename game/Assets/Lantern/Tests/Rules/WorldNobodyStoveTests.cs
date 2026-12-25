@@ -281,7 +281,7 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = ByHisStove();
             Pc wick = Comes(2, ByTheStove + 2);
-            WaitFor(() => !IsStoveOpen());
+            WaitFor(() => Parts.Count == 0);
             WaitForTheOpenStove();
             double opened = now;
             reed.Guest.Hold(OnTheStove, reed.Body);
@@ -290,9 +290,9 @@ namespace Lantern.Tests.Rules
 
             reed.Guest.LetGo(reed.Body);
             Fight(0.5);
-            Assert.IsTrue(IsStoveOpen());
+            Assert.IsTrue(Parts.Count == 1);
 
-            Assert.AreEqual(1.2 + 2, WhenTrue(() => !IsStoveOpen()) - opened, 0.05);
+            Assert.AreEqual(1.2 + 2, WhenTrue(() => Parts.Count == 0) - opened, 0.05);
         }
 
         [Test]
@@ -300,19 +300,19 @@ namespace Lantern.Tests.Rules
         {
             ByHisStove();
             Pc wick = Comes(2, ByTheStove + 2);
-            WaitFor(() => !IsStoveOpen());
+            WaitFor(() => Parts.Count == 0);
             WaitForTheOpenStove();
             double opened = now;
             wick.Guest.Hold(OnTheStove, wick.Body);
             Fight(1.7);
-            Assert.IsTrue(IsStoveOpen());
+            Assert.IsTrue(Parts.Count == 1);
 
             if (leaves)
                 Leave(wick);
             else
                 host.Hurt(2, 1000, HurtFrom.Boss);
 
-            Assert.AreEqual(1.7, WhenTrue(() => !IsStoveOpen()) - opened, 0.1);
+            Assert.AreEqual(1.7, WhenTrue(() => Parts.Count == 0) - opened, 0.1);
         }
 
         [Test]
@@ -333,7 +333,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((1, stove, 1), (host.Weapons.Marks.SplintersIn(stove).Count, host.Jars.Single().On, reed.Guest.BossFires.Count),
                 "all three are on it");
 
-            WaitFor(() => !IsStoveOpen());
+            WaitFor(() => Parts.Count == 0);
             int health = Home.Health;
             Fight(0.3);
 
@@ -455,7 +455,7 @@ namespace Lantern.Tests.Rules
             truth[At(-1, 2)] = new Block(BlockKind.Stone);
             Pc builder = JoinedHere(9, house.Whole.X - 2, With(new Stack(ItemKind.Brick, 9)));
             Stand(builder, -1.5f);
-            WaitFor(() => !IsStoveOpen());
+            WaitFor(() => Parts.Count == 0);
             WaitForTheOpenStove();
             reed.Guest.Hold(OnTheStove, reed.Body);
             host.SetBoss(Home.With(10, 0));
