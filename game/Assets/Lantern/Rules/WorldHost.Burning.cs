@@ -75,7 +75,11 @@ namespace Lantern.Rules
                 if (!CanBurn(body))
                     PutOut(body);
                 else if (body.IsBoss)
+                {
+                    if (IsHome(body))
+                        HurtsHome(damage);
                     BossBurnt?.Invoke(body, owner, damage);
+                }
                 else
                     Burns(body.Number, owner, damage);
             }

@@ -30,7 +30,8 @@ namespace Lantern.Rules
         /// <summary>One of these, but not what it did the last two times. Tell it with Did.</summary>
         public int Any(params int[] allowed)
         {
-            if (last == beforeLast && last is int twice)
+            // If nothing else is allowed, it is that again.
+            if (last == beforeLast && last is int twice && allowed.Any(move => move != twice))
                 allowed = allowed.Where(move => move != twice).ToArray();
             return allowed[draw(allowed.Length)];
         }

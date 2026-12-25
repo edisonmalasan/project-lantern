@@ -23,6 +23,9 @@ namespace Lantern.Rules
         /// </summary>
         public Rolls(Func<int, int> draw) => this.draw = draw ?? throw new ArgumentNullException(nameof(draw));
 
+        /// <summary>One of n, for what no Luck changes: a whole number from 0 to n - 1.</summary>
+        internal int Pick(int n) => draw(n);
+
         /// <summary>A player's Luck: the sum of all that gives or takes some, from -20 to 50.</summary>
         public static int Luck(params int[] sources) => (int)Math.Max(WorstLuck, Math.Min(BestLuck, sources.Sum(source => (long)source)));
 
