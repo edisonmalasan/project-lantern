@@ -6,6 +6,9 @@ namespace Lantern.Rules
     /// <summary>One leap of Nobody's Tracks. Every PC uses the start and landing sent at launch.</summary>
     public sealed class TrackLeap
     {
+        /// <summary>Its body falls so fast when nothing carries it.</summary>
+        internal const float FallSpeed = 20;
+
         private static Mob Line => Mob.Of(MobKind.NobodysTracks);
         private static LeapShape Shape => (LeapShape)Line.Attack;
         private readonly float x, y, toX, toY;
@@ -46,6 +49,18 @@ namespace Lantern.Rules
                 supported = true;
             }
             return supported;
+        }
+
+        // The height at which something carries it, here or further down. A leap may end anywhere between two columns, so it
+        // is held by whatever is under any part of it.
+        internal static float LiesAt(World world, Body body)
+        {
+            float left = body.X - body.Width / 2, right = body.X + body.Width / 2;
+            for (int row = (int)Math.Floor(body.Y - body.Height / 2 + Body.Touch) - 1; ; row--)
+                for (int column = (int)Math.Floor(left + Body.Touch); column < right - Body.Touch; column++)
+                    // Below the World everything carries.
+                    if (world[new Spot(column, row)].CarriesFeet)
+                        return row + 1 + body.Height / 2;
         }
 
         internal static MobState Launch(MobState it, Body target, double now) =>
