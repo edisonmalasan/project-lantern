@@ -389,7 +389,9 @@ namespace Lantern.Tests.Rules
         [Test]
         public void FireOnItsFlagGoesOutAndABurningBlowDoesNotLightIt()
         {
-            Floor(130, 190);
+            // One step only: it has already come up when the next fire damage is due.
+            Floor(130, 190, kind: BlockKind.Stone);
+            Floor(162, 164);
             Pc reed = Striker();
             int gulp = SandGulpAt(), other = SandGulpAt();
             var burnt = Burnt();
@@ -400,7 +402,10 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(Mobs[gulp].Lasting.Burns(now), "in the air");
             Mobs.Set(gulp, Mobs[gulp].Doing(MobAct.Goes, now));
             Fight(0.6);
+            bool? burnsAtHit = null;
+            host.MobStruck += (mob, by, damage) => burnsAtHit = reed.Guest.Mobs[mob].Lasting.Burns(now);
             HitWith(reed, gulp);
+            Assert.AreEqual(false, burnsAtHit, "the very first news of the flag");
             Assert.AreEqual((MobAct.Flag, false), (Mobs[gulp].Act, Mobs[gulp].Lasting.Burns(now)));
             Fight(0.6);
             SetsAlight(reed, HitTarget.Mob(other));
@@ -482,7 +487,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AnotherJellyPushesItWhileItBuildsButHangsItNowhere([Values] bool besideAWall)
+        public void AnotherJellyPushesItWhileItBuildsButHangsItNowhere([Values] bool besideAWall, [Values(0, 5)] int ticks)
         {
             Pc reed = Shooter(), wick = Shooter(160.8f, 2);
             int gulp = SandGulpWithNoWay();
@@ -490,7 +495,7 @@ namespace Lantern.Tests.Rules
                 Wall(164);
             Fight(0.5);
             Shoot(reed, gulp, weapon: ItemKind.StrayHand);
-            Ticks(5);
+            Ticks(ticks);
             Shoot(wick, gulp);
             Ticks(20);
             Assert.AreEqual((1, 0, MobAct.BuildsUp), (pushes.Count, hung.Count, Mobs[gulp].Act));
