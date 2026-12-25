@@ -1,0 +1,7 @@
+[[break]]
+name = "a chest that is opened again says nothing was found"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = '''
+if (isNew)'''
+new = '''
+if (true)'''
