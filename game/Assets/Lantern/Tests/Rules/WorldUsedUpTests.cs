@@ -102,11 +102,12 @@ namespace Lantern.Tests.Rules
             Play(1);
             host.Hurt(1, 500, HurtFrom.NoArmourHelps);
             host.StartAgain(new[] { 1, 2 });
-            Play(5);
+            // Until they wake, and until something can hurt them again.
+            Play(7);
             Assert.AreEqual(LifeState.Stands, Life(1).State);
             Assert.IsNull(friend.Guest.Lives[1].DrinksAgainAt);
             Assert.IsNotNull(friend.Guest.Lives[2].DrinksAgainAt, "they never fell");
-            host.Hurt(1, 50, HurtFrom.NoArmourHelps);
+            Assert.IsTrue(host.Hurt(1, 50, HurtFrom.NoArmourHelps));
             Assert.AreEqual(Refusal.None, Drinks(reed));
             AssertTheSameLives(friend);
         }
