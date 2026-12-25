@@ -396,10 +396,6 @@ namespace Lantern.Rules
                         EndSnare(target.Number, SnareEnd.Freed, player);
                     return (0, false, false);
                 default:
-                    // Nobody Home is the Host's own: no code of the game has to hear it. What he loses with the last of it
-                    // is gone, and nothing is left on it.
-                    if (IsHome(target))
-                        return (HurtsHome(damage + drivenIn), false, !IsHomeFighting);
                     DrivenIn = drivenIn;
                     int took = BossStruck(target, player, damage + drivenIn);
                     DrivenIn = 0;

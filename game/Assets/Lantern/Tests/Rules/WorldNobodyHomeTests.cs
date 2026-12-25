@@ -543,6 +543,7 @@ namespace Lantern.Tests.Rules
             Comes(2, 1.5f);
             Comes(1, 9);
             Pc builder = JoinedHere(9, house.Whole.X - 2, With(new Stack(ItemKind.Brick, 9), new Stack(ItemKind.StoneWall, 9)));
+            Stand(builder, -1.5f);
             TheDimBegins();
             Play(1);
             AssertShut(0, false);
