@@ -69,12 +69,14 @@ namespace Lantern.Tests.Rules
             StringAssert.Contains($"{LandTable.SkyFrom} rows or more above the lowest dry ground: open sky", sheet);
             StringAssert.Contains($"| {LandTable.EvilNeeded} Blocks with [its mark]", sheet);
             StringAssert.Contains("| Long Meadow, below ground | meadow soil | 200 |", sheet);
+            StringAssert.Contains("| Whitewood | snow, ice, frozen soil | 300 |", sheet);
+            StringAssert.Contains("| Singing Dunes | sand, raw sandstone, packed sand | 300 |", sheet);
         }
 
         [Test]
         public void TheNumbersOfTheLandsNeverChange()
         {
-            Assert.AreEqual(new[] { "None=0", "Caverns=1", "LongMeadow=2", "SunkCity=3", "OpenSky=4" },
+            Assert.AreEqual(new[] { "None=0", "Caverns=1", "LongMeadow=2", "SunkCity=3", "OpenSky=4", "Whitewood=5", "SingingDunes=6" },
                 Enum.GetValues(typeof(LandKind)).Cast<LandKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 
@@ -575,6 +577,38 @@ namespace Lantern.Tests.Rules
             Is(Caverns, LandTable.Real.At(world, objects, Below));
             Put(1, BlockKind.MeadowSoil, Below);
             Is(Meadow, LandTable.Real.At(world, objects, Below));
+        }
+
+        [TestCase(BlockKind.Snow, LandKind.Whitewood)]
+        [TestCase(BlockKind.Ice, LandKind.Whitewood)]
+        [TestCase(BlockKind.FrozenSoil, LandKind.Whitewood)]
+        [TestCase(BlockKind.Sand, LandKind.SingingDunes)]
+        [TestCase(BlockKind.Sandstone, LandKind.SingingDunes)]
+        [TestCase(BlockKind.PackedSand, LandKind.SingingDunes)]
+        public void InTheRealTableThreeHundredOfItsGroundMakeALand(BlockKind ground, LandKind land)
+        {
+            Put(299, ground);
+            Is(Meadow, LandTable.Real.At(world, objects, Surface));
+            Put(1, ground);
+            Is(land, LandTable.Real.At(world, objects, Surface));
+        }
+
+        [TestCase(BlockKind.CutSandstone)]
+        [TestCase(BlockKind.ClearIce)]
+        public void WhatIsHandmadeCountsForNoLand(BlockKind made)
+        {
+            Put(1000, made);
+            Is(Meadow, LandTable.Real.At(world, objects, Surface));
+        }
+
+        [Test]
+        public void WithAsMuchOfBothItIsTheWhitewood()
+        {
+            Put(400, BlockKind.Sand);
+            Put(400, BlockKind.Snow);
+            Is(LandKind.Whitewood, LandTable.Real.At(world, objects, Surface));
+            Put(1, BlockKind.Sandstone);
+            Is(LandKind.SingingDunes, LandTable.Real.At(world, objects, Surface));
         }
 
         /// <summary>

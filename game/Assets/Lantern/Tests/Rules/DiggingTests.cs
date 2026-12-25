@@ -145,7 +145,7 @@ namespace Lantern.Tests.Rules
             BlockKind[] loose = Enum.GetValues(typeof(BlockKind)).Cast<BlockKind>()
                 .Where(kind => Digging.GroundOf(kind) == Ground.Loose).ToArray();
 
-            Assert.AreEqual(new[] { BlockKind.Rubble, BlockKind.Silt }, loose);
+            Assert.AreEqual(new[] { BlockKind.Rubble, BlockKind.Silt, BlockKind.Snow, BlockKind.Sand, BlockKind.PackedSand }, loose);
         }
 
         [Test]
@@ -248,6 +248,8 @@ namespace Lantern.Tests.Rules
             world[new Spot(12, 10)] = new Block(BlockKind.Frame);
 
             Assert.AreEqual(Refusal.Protected, Digging.MayDig(world, new Spot(12, 10), 100, Player));
+            world[new Spot(12, 11)] = new Block(BlockKind.ClearIce);
+            Assert.AreEqual(Refusal.Protected, Digging.MayDig(world, new Spot(12, 11), 100, Player));
             Assert.AreEqual(Refusal.Protected, Digging.MayDig(world, new Spot(-1, 10), 100, new Body(1f, 10.5f, 0.8f, 0.8f)));
             Assert.AreEqual(Refusal.Protected, Digging.MayDig(world, new Spot(11, 10), 100, Player, spot => spot == new Spot(11, 10)));
             Assert.AreEqual(Refusal.None, Digging.MayDig(world, new Spot(11, 11), 100, Player, spot => spot == new Spot(11, 10)));

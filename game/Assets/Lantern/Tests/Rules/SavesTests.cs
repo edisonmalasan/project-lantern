@@ -824,11 +824,12 @@ namespace Lantern.Tests.Rules
                 + " BellPick:3:99 Popper:2:99 DinnerBell:2:99 ScrapPick:1:99 Axe:1:99 StreetLamp:2:99 LowNote:2:99 GrumpyBox:2:99"
                 + " FeltSoles:1:99 SecondKnot:2:99 SpareFuse:2:99 PorchLight:2:99 ButtonMice:2:99 LamplighterCage:2:99 Doorknocker:2:99"
                 + " Jelly:1:999 FlowerSeed:1:999 Honey:1:999 BouncingBoots:1:99 Glowbud:1:999 MeadowSoil:1:999 LamplighterCoat:2:99"
-                + " LamplighterBoots:2:99; "
+                + " LamplighterBoots:2:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding"
                 + " Beaming Muffled Generous; "
-                + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil; "
-                + "WallKind None Stone; "
+                + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil Snow"
+                + " FrozenSoil Ice Sand Sandstone PackedSand CutSandstone ClearIce; "
+                + "WallKind None Stone FrozenSoil Sandstone; "
                 + "BlockShape Full RisesRight RisesLeft CeilingRisesRight CeilingRisesLeft Half Platform; "
                 + "Sickness None Hush Crumble Hurry; "
                 + "marks 15; "
@@ -842,7 +843,7 @@ namespace Lantern.Tests.Rules
                 + " EmptyPlot UnlitLamp Signpost Peg; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb"
                 + " EmptyPlot UnlitLamp Signpost Peg; "
-                + "LandKind None Caverns LongMeadow SunkCity OpenSky; "
+                + "LandKind None Caverns LongMeadow SunkCity OpenSky Whitewood SingingDunes; "
                 + "WearKind None Cage Coat Boots Pick Axe Hammer",
         };
 

@@ -29,14 +29,30 @@ namespace Lantern.Rules
         /// <summary>Light goes through it.</summary>
         Glass = 11,
         /// <summary>The ground of the Long Meadow, grass on top. Below ground it is what makes a place the Meadow.</summary>
-        MeadowSoil = 12
+        MeadowSoil = 12,
+        /// <summary>Loose, but it holds its shape.</summary>
+        Snow = 13,
+        FrozenSoil = 14,
+        Ice = 15,
+        /// <summary>Loose: it falls when undercut.</summary>
+        Sand = 16,
+        /// <summary>The raw ground of the Singing Dunes.</summary>
+        Sandstone = 17,
+        /// <summary>Sand that holds its shape, where a boss needs level ground. Only the World maker sets it.</summary>
+        PackedSand = 18,
+        /// <summary>What towers and tombs are made of: handmade, so it counts for no land.</summary>
+        CutSandstone = 19,
+        /// <summary>It closes a niche in the Whitewood, and one sees through it. No pick opens it, only a Summer Beetle.</summary>
+        ClearIce = 20
     }
 
     /// <summary>What is behind a Spot, seen when no Block is in front of it. The numbers are saved, as above.</summary>
     public enum WallKind : ushort
     {
         None = 0,
-        Stone = 1
+        Stone = 1,
+        FrozenSoil = 2,
+        Sandstone = 3
     }
 
     /// <summary>Which part of its Spot a Block fills. The numbers are saved, as above.</summary>
@@ -69,7 +85,7 @@ namespace Lantern.Rules
     /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
     public readonly struct Block : IEquatable<Block>
     {
-        internal const WallKind NewestWall = WallKind.Stone;
+        internal const WallKind NewestWall = WallKind.Sandstone;
         internal const BlockShape NewestShape = BlockShape.Platform;
         internal const Sickness NewestSickness = Sickness.Hurry;
 

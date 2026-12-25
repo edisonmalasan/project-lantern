@@ -912,7 +912,7 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 | Old Bones | memorial lamps (things, not Blocks) | 6 |
 | Lampcaps | lampcap soil | 90 |
 | Whitewood | snow, ice, frozen soil | 300 |
-| Singing Dunes | sand, raw sandstone | 300 |
+| Singing Dunes | sand, raw sandstone, packed sand | 300 |
 | Big Green | root soil, green stone | 300 |
 | Two Shores, built by players | shell sand, raw coral | 300 |
 | Leaf Deep | deep leaves, leaf soil | 300 |

@@ -23,7 +23,15 @@ namespace Lantern.Rules
             new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform),
             new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick),
             new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true),
-            new BlockType(BlockKind.MeadowSoil, 'd', Ground.Firm, 1, ItemKind.MeadowSoil, isNatural: true)
+            new BlockType(BlockKind.MeadowSoil, 'd', Ground.Firm, 1, ItemKind.MeadowSoil, isNatural: true),
+            new BlockType(BlockKind.Snow, 'n', Ground.Loose, 1, ItemKind.Snow, isNatural: true),
+            new BlockType(BlockKind.FrozenSoil, 'z', Ground.Firm, 1, ItemKind.FrozenSoil, isNatural: true),
+            new BlockType(BlockKind.Ice, 'I', Ground.Firm, 1, ItemKind.Ice, isNatural: true),
+            new BlockType(BlockKind.Sand, 'a', Ground.Loose, 1, ItemKind.Sand, isNatural: true, falls: true),
+            new BlockType(BlockKind.Sandstone, 'u', Ground.Firm, 1, ItemKind.Sandstone, isNatural: true),
+            new BlockType(BlockKind.PackedSand, 'A', Ground.Loose, 1, ItemKind.Sand, isNatural: true),
+            new BlockType(BlockKind.CutSandstone, 'U', Ground.Firm, 1, ItemKind.CutSandstone),
+            new BlockType(BlockKind.ClearIce, 'j', Ground.Shell, null, letsLightThrough: true)
         };
 
         public readonly BlockKind Kind;
