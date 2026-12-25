@@ -518,5 +518,75 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(reed.Guest.Mobs);
             Assert.AreEqual(6, reed.Character.Coins);
         }
+
+        [TestCase(80)]
+        [TestCase(81)]
+        public void FireCanSplitACamelAndTheNewBodiesDoNotBurn(int health)
+        {
+            Pc reed = Joined(1, 158, Armed(ItemKind.PocketCandle));
+            int id = CamelAt();
+            Mobs.Set(id, Mobs[id].With(health));
+            Fight(0.3);
+            SetsAlight(reed, HitTarget.Mob(id));
+            Fight(0.4);
+            if (health == 81)
+                Assert.AreEqual((41, MobForm.Whole, true), (Mobs[id].Health, Mobs[id].Form, Mobs[id].Lasting.Burns(now)));
+            Fight(4);
+            Assert.AreEqual(2, Mobs.Ids.Count());
+            foreach (int half in Mobs.Ids)
+            {
+                Assert.AreEqual(20, Mobs[half].Health);
+                Assert.AreEqual(default(Lasting), reed.Guest.Mobs[half].Lasting);
+            }
+        }
+
+        [Test]
+        public void ACamelHalfThatGoesAwayAliveLeavesNoReward()
+        {
+            Pc reed = Joined(1, 159, Armed());
+            var (front, back) = SplitAtForty(reed);
+            host.MobTakenAway(front);
+            host.MobBeaten(back, new[] { 1 }, new Rolls(n => 0), player => 0);
+            Play(0.4);
+            Assert.AreEqual(0, reed.Character.Coins);
+        }
+
+        [Test]
+        public void AGuestRejectsAnUnknownCamelFormAndAHalfOfAnotherMob()
+        {
+            Pc reed = Joined(1, 159);
+            int id = CamelAt();
+            Play(0.3);
+            byte[] message = reed.ToGuest.Sent.Last(m => m[0] == 75).ToArray();
+            MobState before = reed.Guest.Mobs[id];
+            BitConverter.GetBytes(200f).CopyTo(message, 6);
+            message[message.Length - 1] = 255;
+            reed.Guest.Hear(message);
+            Assert.AreEqual(before, reed.Guest.Mobs[id]);
+            message[5] = (byte)MobKind.Trundler;
+            message[message.Length - 1] = (byte)MobForm.Back;
+            reed.Guest.Hear(message);
+            Assert.AreEqual(before, reed.Guest.Mobs[id]);
+        }
+
+        [Test]
+        public void TheCamelFrontCanLoseItsHeadAndTheBackHasNoButtons()
+        {
+            Pc reed = Joined(1, 159, Armed());
+            var (front, back) = SplitAtForty(reed);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(back, Camel.Buttons));
+            Fight(0.4);
+            Assert.AreEqual(HitRefusal.NothingThere, answers.Single().Answer.Refusal);
+            host.MobTakenAway(back);
+            Move(reed, 155);
+            var turns = new AttackTurns();
+            RestOfCamel(turns, front);
+            CamelSteps(turns, 58);
+            Assert.AreEqual(1, reed.Guest.CaughtBy(front));
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnCamelHead(front), reed.Body));
+            CamelSteps(turns, 15);
+            Assert.AreEqual((MobAct.Blind, MobForm.Front), (Mobs[front].Act, reed.Guest.Mobs[front].Form));
+        }
     }
 }
