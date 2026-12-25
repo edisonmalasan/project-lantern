@@ -12,42 +12,22 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 - `docs/design.md` and [the decisions](../decisions.md) stand. Something missing or in conflict: write it down as a question with an owner, take the smallest sensible way, and go on.
 - You do not merge. At the end tell the Producer and the Assistant Producer: branch, commit, what is left open. Then end your turn, so that the next role can start.
 
-## 2. Artist and Animator: sheet 2 of the new heads
+## Artist and Animator — after sheet 2
 
-**Branch:** `art/masks-sheet-2`. **Reviewed by** the Art Director. The user's yes is not waited for ([decision 73](../decisions.md)).
+Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-verdict) is merged (merged in `366c91f2`). Paths below start in `docs/design-system/`. Push each step separately. The Art Director reviews the pictures and the Lead Programmer reviews the exported parts.
 
-**Goal:** one or more sheets that prove the four masks and flames in every situation of the game, before any part for Unity is changed.
+1. **Show motion first.** Use `art/mask-art.js`, `art/lantern-art.js`, `art/lantern-motion.js` and `tools/moving.mjs` for a short `pictures/heads-moves.png` at 77 pixels per Block, scale 0.8. Run into a swing and release, facing both ways. Keep the open hand clear of the blade and the raised fist clear of the mask. Show Reed passing under 2, 1.5 and 1 Block, fire ducking fast and rising slowly, Glim crossing a Toll, a hit, the last flame and a Ghost reviving eyes last. Get the Art Director's look before cutting parts.
+2. **Export all four.** In `art/lantern-rig.js` and `tools/build-parts.mjs` replace the lamp parts with separate tongues and outlines, mask, five eye pairs, three hand shapes and the Ghost's smoke and ember. Run `node tools/build-parts.mjs wick reed tallow glim`. Check each PNG and JSON, `motion.json` and new `.meta` files in `game/Assets/Lantern/Resources/Figures`. Record sheet sizes and peak simultaneous parts for the Lead. Show four tongues and the cheaper three without sparks or glow. Show `Hand`, `Heart` and the ember. Only if solid ground cuts the line from body centre to hand does the drawn thread start where that line leaves the box.
+3. **Health and signs.** Update `art/hud.js` and `playerHud` in `art/world-art.js`. Run `node tools/build-hud.mjs` for `Resources/Hud`. Keep the `lamp-*` and `lamp-out-*` names and the five cradles. Show all four badges alive and as Ghosts at 84 × 112 in `pictures/hud.png`. In `docs/sandbox/look/step-1/show.mjs` check the upright mask and flame as one shape at 24 pixels inside `friend-arrow`.
+4. **Replace the old drawings.** Follow [the component and picture list](../design-system/new-heads.md#after-that-everything-that-still-shows-a-lamp-head). Update `art/stage.js` and the affected `components/*/preview.html` and `README.md` files. Run `node tools/build.mjs` then `node tools/build-pictures.mjs`. Include `four.png` in the rebuild. Leave `game-*`, `look.mjs`, `check-csharp.mjs` and C# to the Lead when the game can read the new parts.
 
-**Read:** [new-heads.md](../design-system/new-heads.md), above all "Sheet 2"; [the rules for mask, flame and hands](../design-system/README.md#the-players-mask-flame-and-hands); sheet 1, `docs/design-system/pictures/heads-1.png`.
-
-**Start from:** `art/mask-art.js` (its `POSE` knows only `idle`; the others are in `POSES` of `lantern-art.js`) and `tools/heads-sheet.mjs`. Make a second script beside it, so that sheet 1 can still be drawn.
-
-**On the sheet,** at game size (77 pixels a Block, figure at 0.8), the hard ones also twice as large:
-1. The other poses of `POSES`, and the new one: bent forward in a gap 1 Block high.
-2. The flame at five, three and one flames of health; ducking under a roof 2 and 1.5 Blocks high.
-3. The four Ghosts, floating and half revived.
-4. "Fierce" eyes that differ clearly from eyes at rest.
-5. Two masks with each other's flame.
-6. One brow plate in its three widths on the four masks, and one hat.
-
-**Measured in the finished picture, and written into `new-heads.md`:** distance to the four danger colours (at least 12 for Wick's flame to a Snare), eye size, the hand's distance from the middle of the body in the leaning poses, heights.
-
-**Not now:** parts for Unity, `Resources/Figures`, the health display, the C# side, the old pictures with lamp heads. They come after the Art Director's PASS and are a brief of their own.
-
-**Done when** the pictures are in `docs/design-system/pictures/heads-2*.png`, one command draws them again, and `new-heads.md` says what was measured and where a rule was not met.
-
-### The two poses that came back
-
-The sheet is drawn; the Art Director returned two poses and passed the rest. **Go on from `art/masks-verdict-2`** (44c44f3b), which has your sheet and the verdict, "Sheet 2 verdict" in `new-heads.md`. Push to `art/masks-sheet-2`.
-
-1. **Swing, first.** The raised fist is hidden behind the mask on all four. Try `arms[0] = [112, 126]` in the mask pose. The eyes stay clear.
-2. **Run.** The open hand needs an outline of its own, above the blade and apart from the other fist. Try `arms[0] = [-88, -60]`.
-
-Both are suggestions: judge by eye at game size. Leave the shared lamp poses alone. Draw `heads-2-poses.png` again, the other two pictures only if they change, and update the hand measurements. Then back to the Art Director.
+**Done when** the moving picture and rebuilt drawings pass at game size, `node tools/check-colours.mjs` passes and `new-heads.md` records the commands, counts, eye sizes (at least 5 × 3), roof clearances, hand visibility through the swing and nearest danger colours (Wick to Snare at least 12). Hand off the branch for the Lead's comparison before the new parts replace the old ones in play.
 
 ## 3. Sound Composer: the sound plan of steps 1 and 2, and the first sounds
 
 **Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on the plan and on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
+
+**Part 1 (the plan) is merged (`3bdb920f`) with the Game Director's PASS and five mends.** Read "The Game Director's verdict" in [sound-direction.md](../sound-direction.md) before starting part 2: digging, placing and picking up can begin now; each mend comes before the sounds it names (especially mend 4 for Rarities 5 and 6: short, dry strokes, not a bell that rings on; and skip `place-refused`, `wall-down`, `wall-up`, `paint-scrape`, and keep footsteps to three groups).
 
 **Read:** [sound-direction.md](../sound-direction.md), whose five ideas stay; `tools/compose_audio.py`; the Rarities in [weapons-and-rarity.md](../sandbox/weapons-and-rarity.md) section 3; the "Sound" rows in [first-weapons.md](../sandbox/first-weapons.md); [step-2.md](../sandbox/step-2.md) section 1; what each land sounds like in [lands-table.md](../sandbox/lands-table.md); the knock in [crafting-and-home.md](../sandbox/crafting-and-home.md#somebody-is-knocking-how-they-arrive).
 
@@ -68,6 +48,8 @@ Both are suggestions: judge by eye at game size. Leave the shared lamp poses alo
 **Done when** the plan covers every line of steps 1 and 2, the four listening files are pushed, and the questions for the user's ears are written at the end of the page.
 
 ## 4. UI/UX Designer: making a character with masks, then the screens of step 2
+
+**Status:** done on `docs/screens-step-2` (`b10d0f56`, 0 faults in `screens_check.py`). Waits for review by the Artist and the Writer, and the Producer's five short design decisions and merge.
 
 **Branch:** `docs/screens-step-2`. **Reviewed by** the Artist (masks, room for pictures) and the Writer (every sentence). Sheets only, no code.
 
@@ -110,7 +92,7 @@ Both are suggestions: judge by eye at game size. Leave the shared lamp poses alo
 - What must be cut out stands on flat magenta `#ff00ff`, at least 40 pixels apart.
 - **At most three tries for each.** Then take the best and write down what is wrong with it.
 
-**Not now:** other lands, Mobs, items, anything in Unity's folders. Your 64 items of the audition are in no branch we use; the Art Director looks at them later (line 9 of the queue).
+**Not now:** other lands, Mobs, items, anything in Unity's folders. Your 64 items of the audition are on `art/audition-inventory`; the Art Director looks at them later (line 9 of the queue).
 
 **Done when** each painting is in Git LFS beside the first three, with its words in `meadow-words.txt`, its measured distance to the danger colours in the sheet, and the Art Director's PASS.
 
@@ -167,14 +149,3 @@ Both are suggestions: judge by eye at game size. Leave the shared lamp poses alo
 **Form:** rooms drawn as text in the sheets, as in `boss-rooms.md`, each with a table of what stands where. No World can be made here, for that needs `dotnet`.
 
 **Done when** 2 to 4 are exact enough to become tests, and each open question has an owner.
-
-## Artist and Animator — after sheet 2
-
-Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-verdict) is merged. Paths below start in `docs/design-system/`. Push each step separately. The Art Director reviews the pictures and the Lead Programmer reviews the exported parts.
-
-1. **Show motion first.** Use `art/mask-art.js`, `art/lantern-art.js`, `art/lantern-motion.js` and `tools/moving.mjs` for a short `pictures/heads-moves.png` at 77 pixels per Block, scale 0.8. Run into a swing and release, facing both ways. Keep the open hand clear of the blade and the raised fist clear of the mask. Show Reed passing under 2, 1.5 and 1 Block, fire ducking fast and rising slowly, Glim crossing a Toll, a hit, the last flame and a Ghost reviving eyes last. Get the Art Director's look before cutting parts.
-2. **Export all four.** In `art/lantern-rig.js` and `tools/build-parts.mjs` replace the lamp parts with separate tongues and outlines, mask, five eye pairs, three hand shapes and the Ghost's smoke and ember. Run `node tools/build-parts.mjs wick reed tallow glim`. Check each PNG and JSON, `motion.json` and new `.meta` files in `game/Assets/Lantern/Resources/Figures`. Record sheet sizes and peak simultaneous parts for the Lead. Show four tongues and the cheaper three without sparks or glow. Show `Hand`, `Heart` and the ember. Only if solid ground cuts the line from body centre to hand does the drawn thread start where that line leaves the box.
-3. **Health and signs.** Update `art/hud.js` and `playerHud` in `art/world-art.js`. Run `node tools/build-hud.mjs` for `Resources/Hud`. Keep the `lamp-*` and `lamp-out-*` names and the five cradles. Show all four badges alive and as Ghosts at 84 × 112 in `pictures/hud.png`. In `docs/sandbox/look/step-1/show.mjs` check the upright mask and flame as one shape at 24 pixels inside `friend-arrow`.
-4. **Replace the old drawings.** Follow [the component and picture list](../design-system/new-heads.md#after-that-everything-that-still-shows-a-lamp-head). Update `art/stage.js` and the affected `components/*/preview.html` and `README.md` files. Run `node tools/build.mjs` then `node tools/build-pictures.mjs`. Include `four.png` in the rebuild. Leave `game-*`, `look.mjs`, `check-csharp.mjs` and C# to the Lead when the game can read the new parts.
-
-**Done when** the moving picture and rebuilt drawings pass at game size, `node tools/check-colours.mjs` passes and `new-heads.md` records the commands, counts, eye sizes (at least 5 × 3), roof clearances, hand visibility through the swing and nearest danger colours (Wick to Snare at least 12). Hand off the branch for the Lead's comparison before the new parts replace the old ones in play.
