@@ -232,6 +232,8 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | **Ten Drops** (was Ten Wicks) | Spark | Ten bright drops in one throw, each to its own target |
 | **Little Uncle** (was Moulded Friend) | Flock | Pour him into a hole, and he climbs out in its shape |
 
+*Soft Landing* and his four weapons are Ticking, stage 2.
+
 ### Soft Landing, exactly
 
 By the Game Designer, 2026-12-25. First guesses, not played. **Falling never hurts anybody in our game,** in no World and no mode. So this is no protection. It is a new way to move, of the kind *moving*.
