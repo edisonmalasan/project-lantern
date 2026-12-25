@@ -165,6 +165,52 @@ The Night of Lost Things comes in step 2, before this bar. It has the plain form
 
 There is no button for it, and nothing to choose. At the stall, a shop like [Crumb's](#crumbs-shop-as-step-2-has-it) counts in tickets: The Other Boot, 10. The Outfit piece and the *Odd Glove* hang there pale, with "soon".
 
+### The Lost Postman (step 2, ticket 2T)
+
+[Ticket 2T](ticket-postman.md) and [the Writer's lines](words-step-2.md#the-lost-postman). **A door on the paper means carry it. A folded map means find a chest. A label tied to a body means shots can turn to it.** The six wireframes leave out ordinary parts of the display. The figures and land stand in for the Artist's. The two lines marked **(T)** are proposals for the Writer.
+
+| What you see | What you can do |
+|---|---|
+| ![Wick bats the middle letter back](look/postman/bat-1920.png) | **Swing.** The top letter is still coming. The middle one has turned pale and its two strokes trail behind it the other way. The lowest has already landed. *“Hit a letter back”* (T) appears as he winds up. |
+| ![A dropped letter with a door 16 Blocks to the right](look/postman/dropped-1280.png) | **Take it.** Within 2 Blocks, *“Take it. Its door is near”* (`help.letter_take`). Tap E or D-pad up. Look above the letter before deciding. The ring runs out in 20 seconds. |
+| ![Wick carries the letter with 43 seconds left](look/postman/carried-1920.png) | **Run.** *“Bring the letter to its door”* (`help.letter_door`) for the first 5 seconds. Follow the seal at the edge. Walk into the lone door, even if he is far behind. No second press. |
+| ![Reed carries it, seen by one of three friends](look/postman/friend-1280.png) | **Let him follow.** Reed has the seal by their name. The door bears the same mark. *“Do not hit the Postman.”* (T) One blow takes the letter from Reed and ends the chance of another from him. |
+| ![The folded map between Reed and a ping](look/postman/chest-1920.png) | **Read the map letter.** The chest is 84 Blocks away. Reed's face and the two rings of a ping can point the same way. Only the reader sees the fold and clasp. |
+| ![A marked chest, a shot turning over a wall and two addresses](look/postman/address-1280.png) | **Fire Returned Post.** Your address has two strokes, a friend's one. The dots trace the flight for this drawing only. At the far left the chest has come into view. Its mark has moved from the edge to the lid. |
+
+**Batting and carrying**
+
+- Show the swing button from the first warning, while a letter can still come your way. With Steel or a baton in hand, left mouse or H, RT on a controller. With one ready as your weapon, J or Mouse side 1, X on a controller. Show just the binding in use. A shot, flame or note can knock a letter down and gets no swing prompt. A Ghost gets neither prompt.
+- The dropped letter lies still, seal up, with no streaks. In reach, give the distance **from the letter to the door**, 12 to 20 Blocks. Once the Host says who took it, remove the prompt on every PC. If two press together, only the carrier starts a clock. A full bag makes no difference. The carrier can keep fighting and cannot throw the letter.
+- The carrier sees the distance **from their Spirit to the door**. Both distances are straight lines to the middle, rounded as for [a friend's arrow](#arrows-to-friends-and-pings-at-the-edge-step-1). As soon as the door is in view its own seal takes over. The arch stands on the ground, 2 Blocks wide and 3 high. It has no room card.
+- Use [the bun's ring](#peg-and-the-two-first-quests-step-2-ticket-2j) again. It starts full at 45, with whole seconds rounded up at the lower right. Friends who know of the delivery see the ring alone beside the carrier's row and the envelope on the carrier. They see the door in the World and keep their own edge free. A late arrival reads the Host's time left. Nobody starts a fresh 45.
+- Success clears seal, ring and arrow together. He bows for 1.5 seconds. The carrier and everyone within 20 Blocks of the door, including a Ghost, read `letter.thanks` for 5 seconds. Show each player's own drops at the lower right, including the extra stamp in the count. The pair count stays put.
+- A hit **on him**, time up or a ruined doorway clears the signs and gives the carrier `letter.back`. A hit on the carrier changes nothing unless they fall. Falling or leaving gives the letter back too. At dawn a carried letter keeps its remaining time.
+
+**The map letter**
+
+In hand, `help.letter_read`, *“Read the map”*. Use the hand button (left mouse or H, RT). The potion shortcut still heals. On `ChestNamed` after reading, show `letter.named` for 5 seconds. On joining again, just restore the mark. The edge arrow gives a bearing through rock. It promises no clear way. In view, put the fold above the named Spot even in the dark, without lighting the chest or showing its contents.
+
+Opening it yourself clears the mark however you got there. A friend opening the same chest keeps yours in place. On `NotNeeded` the map letter stays. Use the help line for `refuse.letter_named` if you have a mark, `refuse.letter_none` otherwise. Keep the first mark.
+
+**The address**
+
+The first hit with *Returned Post* ties a small label to the body hit, including a Boss Part. Put it above that body, clear of the health bar and behind attack warnings. A pale tag with two lines is yours. A dark one with one line belongs to a friend. One tag per body, yours on top if shared. Read each owner's expiry separately. A further hit with the bag renews or moves only that player's address. After 5 seconds or when the body goes, remove their mark. Someone joining sees the labels still in force.
+
+The label shows who has written. Only the shot shows which address it chose. A straight Shot starts as aimed for 0.1 seconds, then turns to your address or, without one, the friend's with the shortest way. A way longer than 24 Blocks leaves it straight. A shot already flying keeps its choice even if the label moves. Give no promise of a turn to a flame, a note, a moth or a shot with its own special flight.
+
+**What the ticket still needs, with my proposals**
+
+1. **The card teaches batting after you may have needed it.** Add `help.letter_bat` (T) with the swing button during the 0.6 second warning and flight, until your first successful return that night. When both actions are possible the dropped letter in reach wins the help line. Its 20 seconds keep running.
+2. **A friend can undo the delivery with one swing.** Add `letter.friend` (T) for 5 seconds when a friend first sees him following, including on a late join. Clear it at once when he stops. Put this and the three short messages (`letter.thanks`, `letter.back`, `letter.named`) under the bar. Give the warning first place, then the result, then the map, then the night's ordinary help. Resume only lines still true and in time.
+3. **The door and chest cannot both be pings.** `EdgeMarks` takes only friends and pings. Give it places for the door, Peg and the named chest on this PC, with the same boxes, sliding and 0.3 second wait. Place friends first, then the timed door, Peg, the chest and finally pings, newest first. Leave out the oldest pings first when full. Check all three friends, all three destinations and four pings along one edge.
+4. **The bun and letter can belong to the same player.** Give their row two 42-wide signs side by side, letter first. Reserve 48 more to the right for the second only while it shows. At the lower right keep both times on one line, even with a half screen open. Show “Just sold” above as usual. If drops overflow the four lines, keep `quest.reward_owed` visible for a full bag and show remaining drops in the next free lines.
+5. **“None” in `LostLetter` gives no reason.** A distant carrier cannot tell a win from a broken door by watching him bow. Add the outcome to the end of the delivery and tell the former carrier and everyone who saw it. Tell each recipient of the gift in the same step, even if they never saw him. Show thanks once, never from guessing at the clock.
+6. **At dawn he can go before his letter does.** Keep the carried letter, doorway and deadline on the Host until the delivery ends, even after he leaves. Send that state to arrivals near the door too. Clear a loose letter at dawn. Honour the gift once after dawn, without a bow if he has gone.
+7. **One tap can ask for two things.** Within 2 Blocks let taking the letter win over talking or opening a door, after handing Peg the bun. Show exactly what the tap will do. A second press can do the other thing. In build mode leave the strip alone until the player leaves build mode.
+
+**Fit.** Run `node docs/sandbox/look/postman/make.mjs` to draw the six and check the lines. At 1920 × 1080 the type is 27, at 1280 × 720 it is 18. The eight lines from the Writer and both proposals take one line in Segoe UI, Arial and Verdana, allowing a third more width for translation. The final type and a fight with four players still need a look in play.
+
 ### The dial of your set power (step 5b)
 
 - It hangs under your face and is there only while you wear a full set with a power.
@@ -1961,7 +2007,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 | Step | From this sheet |
 |---|---|
 | 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four masks, four flames, four colours; "nobody has two colours"; plain World chooser |
-| 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X, the bun with its ring |
+| 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X, the bun with its ring, [the Postman's letters and addresses](#the-lost-postman-step-2-ticket-2t) |
 | 3 | Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
 | 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
 | 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
