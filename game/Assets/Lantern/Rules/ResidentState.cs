@@ -93,7 +93,7 @@ namespace Lantern.Rules
     // Both ends of the line aim at a visible cell, but name the figure by its feet.
     internal static class WakeThread
     {
-        public static Spot? Aim(World world, Body from, Spot feet, ArrivedChunks ground = null)
+        public static Spot? Aim(World world, Body from, Spot feet, Func<Chunk, bool> known)
         {
             var head = new Spot(feet.X, feet.Y + 1);
             bool Sees(Spot cell)
@@ -101,12 +101,13 @@ namespace Lantern.Rules
                 float x = cell.X + 0.5f, y = cell.Y + 0.5f;
                 if (!from.IsWithin(6, x, y))
                     return false;
-                if (ground != null)
+                if (known != null)
                 {
-                    int a = (int)Math.Floor(from.X), b = (int)Math.Floor(from.Y);
-                    if (!ground.Has(new Area(Math.Min(a, cell.X), Math.Min(b, cell.Y),
-                        Math.Abs(a - cell.X) + 1, Math.Abs(b - cell.Y) + 1)))
-                        return false;
+                    Chunk a = Chunk.Of(new Spot((int)Math.Floor(from.X), (int)Math.Floor(from.Y))), b = Chunk.Of(cell);
+                    for (int i = Math.Min(a.X, b.X); i <= Math.Max(a.X, b.X); i++)
+                        for (int j = Math.Min(a.Y, b.Y); j <= Math.Max(a.Y, b.Y); j++)
+                            if (!known(new Chunk(i, j)))
+                                return false;
                 }
                 return CellCast.First(world, from.X, from.Y, x, y, 0, platformsStop: false) == null;
             }

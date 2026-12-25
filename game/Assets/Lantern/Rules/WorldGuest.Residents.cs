@@ -20,7 +20,8 @@ namespace Lantern.Rules
         /// <summary>The cell to point at for help.wake_thread. While Held.IsWake, show help.wake instead.</summary>
         public Spot? WakeAim(Body from) =>
             residents.TryGetValue(ResidentKind.Crumb, out ResidentState it) && it.Act == ResidentAct.Stopped
-                && Objects[it.Feet]?.Kind == ObjectKind.Crumb ? WakeThread.Aim(World, from, it.Feet, Ground) : null;
+                && Objects[it.Feet]?.Kind == ObjectKind.Crumb
+                ? WakeThread.Aim(World, from, it.Feet, Ground == null ? null : Ground.Has) : null;
 
         private ThreadEnd WakeEnd(ThreadEnd end)
         {

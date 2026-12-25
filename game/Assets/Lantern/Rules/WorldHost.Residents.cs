@@ -46,11 +46,12 @@ namespace Lantern.Rules
         private Refusal MayWake(Guest guest, Body from, Spot feet)
         {
             if (Crumb is not ResidentState it || it.Act != ResidentAct.Stopped || it.Feet != feet
-                || objects[feet]?.Kind != ObjectKind.Crumb)
+                || objects[feet]?.Kind != ObjectKind.Crumb || !guest.IsOfTheHost && !guest.Has(Chunk.Of(feet)))
                 return Refusal.NothingThere;
             if (!guest.Stands || guest.Life.HealsAt.HasValue || guest.Life.Light < 1)
                 return Refusal.NotYet;
-            return WakeThread.Aim(world, from, feet).HasValue ? Refusal.None : Refusal.HoldsNoThread;
+            return WakeThread.Aim(world, from, feet, guest.IsOfTheHost ? null : guest.Has).HasValue
+                ? Refusal.None : Refusal.HoldsNoThread;
         }
 
         private void StopWaking(int player, Guest guest)

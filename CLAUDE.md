@@ -219,6 +219,8 @@ Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `Saved
 
 Every PC has `WorldGuest.Residents`, even before the ground arrives. Use one `ResidentListener` per listener. Call `Listen` with the Residents' values, listener body and World clock time even when muted. Lean the flame along the returned direction, play the knock at its gain if audible and show `help.knock` on `First`. A stopped figure is the object at its feet. Draw nobody for a pending return or restoration.
 
+Use `WorldGuest.WakeAim(body)` for the cell to point at and `help.wake_thread`. Hold that object with `Hold` and release with `LetGo`. While `Held.IsWake`, show `help.wake` and draw the thread without moving either body. Never swing, attack along it or take a Reel flight. On `WakeNeedsLight`, show `refuse.no_light` for 1. On `BakerWoke`, show `resident.awake` with the rescuer and `crumb.wake`. Only the rescuer gets `BakerFollows` for `resident.follows`. A later join gets none of those lines.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.

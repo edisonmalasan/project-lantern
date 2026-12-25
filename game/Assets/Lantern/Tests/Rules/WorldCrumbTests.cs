@@ -230,6 +230,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Baker, Aim(157.5f, 0.5f));
             Assert.IsNull(Aim(157.49f, 0.5f));
             truth[new Spot(162, Ground)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(new Spot(163, Ground + 1), Aim(160, 1), "only the farther cell shows");
             truth[new Spot(162, Ground + 1)] = new Block(BlockKind.Stone);
             Assert.IsNull(Aim(160, 1));
             Assert.AreEqual(Refusal.HoldsNoThread, wick.Guest.Hold(ThreadEnd.OnObject(Baker), wick.Body));
