@@ -216,6 +216,8 @@ The time between two shrinks evenly. Whoever is waiting for the next one never w
 
 ### Step 2: the Night of Lost Things
 
+[Where the stall stands and the twins arrive](night-stall.md), including a full plot of five pairs.
+
 The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt: each blow pushes them 3 Blocks. 30 s without their twin, and an umbrella or a boot is cross. Beating it only calms it: it lies still for 2 s, and its 30 s begin again. It rolls its special thing at that moment, once for each thing and night.
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
@@ -231,9 +233,10 @@ The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt:
 
 | The night | Number |
 |---|---|
-| New pairs | One every 15 s, the twins 12 to 30 Blocks apart. At most 5 pairs at once |
-| How many | 20 pairs alone, 10 more for each friend, and then a new pair every 10 s |
-| A pair counts | When the two touch, or stand within 1 Block for 0.5 s |
+| New pairs | One every 15, 10, 7.5 or 6 s for one to four players, the twins 12 to 30 Blocks apart. At most 5 pairs at once |
+| How many | 20 pairs alone, 10 more for each friend: they have all come after 5 minutes. Then a new pair every 10 s, or in the time above if that is shorter |
+| A pair counts | When the two touch, or stand within 1 Block for 0.5 s, **and a player brought them together:** a thread or a blow moved one of the two within the last 3 s. Otherwise they walk past each other |
+| Carried and let go | It stands still for 8 s and looks round. While it waits it counts as moved by the player, and no longer: the 3 s are not added |
 | Tickets | 1 for each player for a pair, 2 when two players brought the twins |
 | The Other Boot | From a Cross Boot, 2 in 25, certain at the 25th |
 | At the stall | One Outfit piece 5 tickets · The Other Boot 10 · *Odd Glove*, the pet, 15. Open until dawn, also after Lost Property. **In step 2 only The Other Boot is on sale:** Outfit pieces come in step 3, the pet in 4. Both hang there already with a card, "soon", and tickets keep for good |

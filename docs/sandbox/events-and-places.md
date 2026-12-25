@@ -21,13 +21,13 @@ Six, each with one idea of its own. They begin after Old Hush.
 | | |
 |---|---|
 | **When** | The second Dim after Old Hush; later, now and then. Or leave one odd glove on a lit lamp |
-| **Warning** | A single glove walks past. A ticket drifts down to each player. The clock face shows an umbrella |
-| **Where** | A lost-property stall appears on open ground, at least 40 blocks from any Base |
+| **Warning** | A single glove walks past. A ticket drifts down to each player. The clock face shows an umbrella. If the stall has no room, you hear why now, and can still mend it |
+| **Where** | A lost-property stall appears on open ground, with nothing placed within 10 blocks. How near a Base is does not matter. [Its plot](night-stall.md) is reserved while the Night runs |
 | **What changes** | Gloves, boots, hats, umbrellas and odd keys wander in from both sides. Each has one twin |
-| **What you do** | **Bring twins together.** Pull one onto the other with your thread, or knock it there with the blade. A pair bows and leaves, and drops a claim ticket |
+| **What you do** | **Bring twins together.** Pull one onto the other with your thread, or knock it there with the blade. A pair bows and leaves, and drops a claim ticket. **Left alone, they walk past each other,** each looking the wrong way |
 | **What fights back** | Twins left apart turn cross after 30 seconds: umbrellas dive, boots kick. Each has a warning |
-| **Alone** | 20 pairs. A thing you have carried stays where you put it for a while |
-| **With friends** | 10 more pairs for each. Each takes one and you swing them together: a double ticket |
+| **Alone** | 20 pairs. A thing you have carried stays where you put it for 8 seconds and looks round |
+| **With friends** | 10 more pairs for each, and they come faster. Each takes one and you swing them together: a double ticket |
 | **Lasts** | About 6 minutes, then Lost Property |
 | **The end** | The stall shakes and **Lost Property** climbs out, **already wearing whatever you did not pair** |
 | **Reward** | Claim tickets buy Outfit pieces at the stall. Lost Property gives its own things |
@@ -116,7 +116,7 @@ No small event breaks a placed Block.
 2. Each has a **shell 2 thick that cannot be dug**, one or two doorways, and a tunnel of at least 8 to each.
 3. **No Resident moves into a room inside a frame**, and a bed there says so.
 4. You may build inside before a fight. What breaks in the fight comes back to your bag.
-5. **Places that appear later** (the stall, a memory fight) need flat open ground with **nothing placed within 10 blocks** and no Base within 40. If there is none, they wait, and say what is missing.
+5. **Places that appear later** (the stall, a memory fight) need flat open ground with **nothing placed within 10 blocks**. A memory fight also needs 40 to any Base; the stall does not, because nothing of it leaves its plot. If there is none, they wait, and say what is missing.
 
 | Boss | Place | Inside, wide × high | Stamped |
 |---|---|---|---|

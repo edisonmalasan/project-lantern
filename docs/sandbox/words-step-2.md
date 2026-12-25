@@ -524,8 +524,8 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `night.lost_things` | The Night of Lost Things | Its name |
 | `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds |
 | `night.start_right` | Bring twins together. The stall stands to the right. | |
-| `night.no_stall_left` | The stall to the left cannot open tonight. | Its place is not free: `night-stall.md`, on `docs/places-step-2` |
-| `night.no_stall_right` | The stall to the right cannot open tonight. | |
+| `night.no_stall_left` | The stall to the left cannot open like this. | [Its place](night-stall.md#the-ground-already-there) is not free |
+| `night.no_stall_right` | The stall to the right cannot open like this. | |
 | `night.pairs` | {number} of {need} pairs | |
 | `night.pairs_all` | All {need} pairs, and {number} more | |
 | `night.tickets` | Tickets {number} | Your own |
@@ -538,13 +538,19 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `refuse.tickets.one` | 1 ticket short | |
 | `shop.soon` | soon | Under what hangs there pale |
 
-**Why the stall cannot open.** Under `night.no_stall_left` or `_right`, for the same 10 seconds: the first of these that is true, with its second line. The night comes in a later Dim, and the place is looked at again then. So no line promises that it opens the very next time: there may be a second reason.
+**Why the stall cannot open.** Under `night.no_stall_left` or `_right`, for 10 seconds: the first of these that is true, with its second line. They come **with the warning, 60 seconds before the Dim**, while it can still be mended, and once more if it is still not free when the Dim begins. Then the night comes in a later Dim. So no line says "tonight", and none promises that it opens the very next time: there may be a second reason.
 
 | Key | Text | `.do` | When, in this order |
 |---|---|---|---|
 | `night.wait_floor` | There are holes in its ground. | Fill them with whole Blocks, flat as before. | A floor cell is missing, loose or not full |
 | `night.wait_air` | Something is standing in its place. | Clear the place, up to 14 Blocks high. | A Block or an object is in the way |
 | `night.wait_built` | Something is built too near. | Leave 10 Blocks free on every side. | 10 Blocks away or less |
+
+**While the night runs,** nobody digs or builds on the stall's place. *This has to stay.* is no answer for somebody who wants to build, so this case has its own line:
+
+| Key | Text | Code (`Refusal`) |
+|---|---|---|
+| `refuse.protected.stall` | Not while the stall is here. | Protected: the stall's place, until dawn |
 
 ### Making a character: the mask, not the lamp
 
