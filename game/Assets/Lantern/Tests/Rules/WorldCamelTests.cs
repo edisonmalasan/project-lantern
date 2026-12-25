@@ -340,5 +340,43 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(reed.Guest.CaughtBy(id));
             Assert.AreEqual(100, Life(1).Health);
         }
+
+        [Test]
+        public void AHitDuringTheCamelPullLeavesTwentyAndNineteenEvenForALateGuest()
+        {
+            Pc reed = Joined(1, 165), wick = Joined(2, 169, Armed());
+            int id = CamelAt();
+            Mobs.Set(id, Mobs[id].With(49));
+            var turns = new AttackTurns();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            Move(wick, 159);
+            Assert.AreEqual(1, wick.Guest.CaughtBy(id));
+            Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnMob(id), wick.Body));
+            CamelSteps(turns, 10);
+            Assert.AreEqual(1, host.HoldersOf(ThreadEnd.OnMob(id)).Count);
+            Hit(wick, Swing(wick), HitTarget.Mob(id));
+            Fight(0.4, () => host.StepCamels(turns));
+            Assert.AreEqual(2, Mobs.Ids.Count());
+            Assert.IsFalse(turns.Has(id));
+            Assert.IsNull(reed.Guest.CaughtBy(id));
+            Assert.IsEmpty(host.HoldersOf(ThreadEnd.OnMob(id)));
+            Assert.AreEqual(0, wick.Character.Coins);
+            Pc late = Joined(3, 161);
+            foreach (Pc pc in new[] { reed, wick, late })
+            {
+                var halves = pc.Guest.Mobs.Values.OrderByDescending(m => m.X).ToArray();
+                Assert.AreEqual(2, halves.Length);
+                Assert.AreEqual((20, 1f, 1.9f, 5f), (halves[0].Health, halves[0].Line.Width, halves[0].Line.Height, halves[0].Line.Speed));
+                Assert.AreEqual((19, 1f, 1.4f, 6f), (halves[1].Health, halves[1].Line.Width, halves[1].Line.Height, halves[1].Line.Speed));
+                Assert.AreEqual(160.7, halves[0].X, 0.001);
+                Assert.AreEqual(159.3, halves[1].X, 0.001);
+                foreach (MobState half in halves)
+                {
+                    Assert.AreEqual(MobAct.Rests, half.Act);
+                    Assert.AreEqual(Ground, half.Y - half.Line.Height / 2, 0.001);
+                }
+            }
+        }
     }
 }
