@@ -321,7 +321,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AHookOnItsSideFallsWithItAsAThing()
         {
-            In(Draw("..r.", "..#.", "....", "####"));
+            // Away from the edges, for those would hold the hook.
+            In(Draw("....", "..r.", "..#.", "....", "####"));
             objects.Put(new WorldObject(ItemKind.Hook, At(1, 3)));
             Dig(2, 2);
             var told = new HashSet<Chunk>();
