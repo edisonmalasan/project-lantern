@@ -97,7 +97,9 @@ namespace Lantern.Rules
         private void Use(Asked asked, Blow said)
         {
             Blow accepted = said;
-            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted);
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
+                : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
@@ -105,6 +107,19 @@ namespace Lantern.Rules
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
             }));
+            if (accepted.IsBig)
+                ThrowLight(asked, accepted);
+        }
+
+        // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
+        private void ThrowLight(Asked asked, Blow blow)
+        {
+            asked.Guest.Life.Throw(BigSpark.Price());
+            asked.Guest.PassesAt = null;
+            asked.Guest.LastCast = blow.Use;
+            TellLives();
+            if (blow.Weapon == ItemKind.PorchLight)
+                Weapons.ThrowMoths(blow, NextLight(asked, new HungLamp(blow.Player, blow.X, blow.Y, clock)), clock);
         }
 
         private void BreakOff(Asked asked, int use)
@@ -224,7 +239,16 @@ namespace Lantern.Rules
                 return answer;
             if (answer.Opens)
                 TellOpened(BodyWith(target));
+            if (target.On != HitOn.Snare)
+                asked.Guest.HitLast = (EnemyOf(target), clock);
+            // The blow may burst the bulge that says whose it is.
+            HitTarget burns = WhatBurns(target);
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
+            if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+                && blow.Weapon == ItemKind.StayThere)
+                JellyHits(target.Number, blow);
+            if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+                SetAlight(burns, asked.Player, burn);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -331,6 +355,8 @@ namespace Lantern.Rules
         {
             trails.Remove((HitOn.Mob, mob, 0));
             TakingPart.Gone(mob);
+            jelly.Gone(mob);
+            MobStops.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 
@@ -348,9 +374,10 @@ namespace Lantern.Rules
                 if (WhoIs(box.Owner) is SavedCharacter owner)
                     Weapons.CheckBox(box.Owner, owner.Bag);
             Weapons.Flames.Prune(world, clock);
-            foreach (Helper helper in Weapons.Helpers.All.ToArray())
-                if (WhoIs(helper.Owner) is SavedCharacter owner)
-                    Weapons.CheckHelper(helper.Owner, owner.Bag);
+            foreach (int player in Weapons.Helpers.Owners.ToArray())
+                if (WhoIs(player) is SavedCharacter owner)
+                    Weapons.CheckHelper(player, owner.Bag);
+            TendPorchLights();
         }
 
         // The whole list of a kind, if anything of it changed. They are short.
@@ -384,15 +411,19 @@ namespace Lantern.Rules
                 flamesTold = flames;
                 TellEverybody(AboutFlames());
             }
+            TellPorchLights();
         }
 
         // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
         private void TellAllThatStands(Guest guest)
         {
+            TellBells(guest);
             TellHelpers(guest);
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
+            guest.Send(AboutPorchLights());
+            guest.Send(AboutBossFires());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));

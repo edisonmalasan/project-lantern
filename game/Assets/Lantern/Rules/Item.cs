@@ -96,7 +96,9 @@ namespace Lantern.Rules
         AppleTree = 83,
         LamplighterCoat = 84,
         LamplighterBoots = 85,
-        // 86 to 99 are given out: docs/STATE.md.
+        RestPotion = 86,
+        SleepyBells = 87,
+        // 88 to 99 are given out: docs/STATE.md.
         DandelionDown = 100,
         RoundEyes = 101
     }
@@ -218,8 +220,10 @@ namespace Lantern.Rules
             new Item(ItemKind.AppleTree, "Apple tree", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
-            // Not here yet: 86 to 99.
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
+            new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
+            // Not here yet: 88 to 99.
+            null, null, null, null, null, null, null, null, null, null, null, null,
             new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
             new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some)
         };
@@ -235,7 +239,7 @@ namespace Lantern.Rules
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
                 or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
-                or ItemKind.BouncingBoots or ItemKind.HardHead
+                or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
                 or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,

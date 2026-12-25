@@ -23,8 +23,18 @@ namespace Lantern.Rules
         Plant,
         /// <summary>A far Street Lamp has been called for long enough: it comes back.</summary>
         Recall,
-        /// <summary>The baton was held long enough: the Helper is sent where its player points.</summary>
-        Order
+        /// <summary>
+        /// The baton was held long enough: the Helper is sent where its player points. Or attack was, after the moth of the
+        /// Porch Light: the lamp is hung, or clicked off.
+        /// </summary>
+        Order,
+        /// <summary>
+        /// Attack was pressed with Heal held, for a Big Spark: a heal under way, or Light on its way to a friend, ends and
+        /// costs nothing. Tell the HealKey, so that no new one begins. It belongs to no use.
+        /// </summary>
+        EndsHeal,
+        /// <summary>Too little Light for a Big Spark: a dry puff. At a press it belongs to no use, and a heal goes on.</summary>
+        Puff
     }
 
     /// <summary>Where the Street Lamp is, as its hand is told.</summary>
@@ -43,16 +53,19 @@ namespace Lantern.Rules
         /// <summary>When it was due, which may be a little before now.</summary>
         public readonly double At;
         public readonly int Use, Strength;
+        /// <summary>It is about a Big Spark.</summary>
+        public readonly bool IsBig;
 
-        public HandEvent(HandEventKind kind, double at, int use, int strength)
+        public HandEvent(HandEventKind kind, double at, int use, int strength, bool isBig = false)
         {
+            IsBig = isBig;
             Kind = kind;
             At = at;
             Use = use;
             Strength = strength;
         }
 
-        public override string ToString() => $"{Kind} {Use}/{Strength} at {At}";
+        public override string ToString() => $"{Kind} {Use}/{Strength}{(IsBig ? " big" : "")} at {At}";
     }
 
     /// <summary>
@@ -64,7 +77,9 @@ namespace Lantern.Rules
     {
         /// <summary>A press this long before the end of the rest is remembered.</summary>
         public const double Remember = 0.15;
-        /// <summary>How long the candle is held after its first flame before a second is ready.</summary>
+        /// <summary>
+        /// How long the candle is held after its first flame before a second is ready, and the Porch Light after its moth.
+        /// </summary>
         public const double StickHold = 0.40;
         /// <summary>How long attack is held after the press for the baton's order.</summary>
         public const double OrderHold = 0.30;
@@ -78,16 +93,17 @@ namespace Lantern.Rules
 
         private readonly Weapon weapon;
         private readonly Func<int> nextUse;
+        private readonly Func<bool> canPay;
         private int ownUses;
 
         // What has happened in the call that is running; null while nothing has, so that most steps make no list.
         private List<HandEvent> said;
 
         private double now = double.NegativeInfinity;
-        private bool held, remembered;
+        private bool held, remembered, rememberedBig;
 
         // The use in hand, from its start to the end of its rest.
-        private bool busy, struck, over;
+        private bool busy, struck, over, big;
         private int use, strength;
         private double blowAt, overAt, readyAt;
 
@@ -105,7 +121,7 @@ namespace Lantern.Rules
         private bool pulling, waits;
         private double callAt = double.PositiveInfinity;
 
-        // The baton: when the finger will have stayed long enough for the order.
+        // The baton and the Porch Light: when the finger will have stayed long enough for the order.
         private double orderAt = double.PositiveInfinity;
 
         // The beat: the swings on it so far, the end of the last swing's rest, and the first press since it began.
@@ -119,25 +135,46 @@ namespace Lantern.Rules
         /// </summary>
         public LampAt Lamp { get; set; }
 
-        /// <summary>nextUse numbers the uses of one player, over all their weapons. They only grow.</summary>
-        public Hand(Weapon weapon, Func<int> nextUse = null)
+        /// <summary>
+        /// nextUse numbers the uses of one player, over all their weapons. They only grow. canPay: whether the player has
+        /// the Light for a Big Spark now (WorldGuest.LightLeft); without it there is none.
+        /// </summary>
+        public Hand(Weapon weapon, Func<int> nextUse = null, Func<bool> canPay = null)
         {
+            this.canPay = canPay ?? (() => false);
             this.weapon = weapon ?? throw new ArgumentNullException(nameof(weapon));
             this.nextUse = nextUse ?? (() => ++ownUses);
         }
 
-        public IReadOnlyList<HandEvent> Press(double at)
+        /// <summary>
+        /// withHeal: Heal is held at this moment, so a Spark weapon throws its Big Spark. Of what is pressed in the same
+        /// picture, read Heal first.
+        /// </summary>
+        public IReadOnlyList<HandEvent> Press(double at, bool withHeal = false)
         {
             Run(at);
+            bool asBig = withHeal && weapon.Big != null;
+            // Too early in a rest, a press is nothing at all.
+            bool begins = !busy, counts = begins || now >= readyAt - Remember - Same;
+            if (asBig && counts && !canPay())
+            {
+                Say(new HandEvent(HandEventKind.Puff, now, 0, 1, true));
+                return Heard();
+            }
             held = true;
             judged ??= now;
-            if (!busy)
+            if (counts)
+            {
+                if (asBig)
+                    Say(new HandEvent(HandEventKind.EndsHeal, now, 0, 1, true));
+                remembered = true;
+                rememberedBig = asBig;
+            }
+            if (begins)
             {
                 Begin(now);
                 Run();
             }
-            else if (now >= readyAt - Remember - Same)
-                remembered = true;
             return Heard();
         }
 
@@ -232,12 +269,21 @@ namespace Lantern.Rules
                     if (released)
                         Shoot(due);
                 }
+                else if (busy && !struck && big && blowAt <= now + Same && !canPay())
+                {
+                    // The Light went since the press.
+                    struck = over = true;
+                    readyAt = blowAt + BrokenRest;
+                    Say(HandEventKind.Puff, blowAt);
+                }
                 else if (busy && !struck && blowAt <= now + Same)
                 {
                     struck = true;
                     Say(HandEventKind.Blow, blowAt);
                     if (weapon.Style == HandStyle.Candle && sticky)
                         glowAt = blowAt + StickHold;
+                    if (weapon.Style == HandStyle.Hang && sticky)
+                        orderAt = blowAt + StickHold;
                 }
                 else if (busy && struck && !over && overAt <= now + Same)
                 {
@@ -251,7 +297,8 @@ namespace Lantern.Rules
                         waits = true;
                     }
                 }
-                else if (orderAt <= now + Same)
+                // What is due first is said first: the rest of the Porch Light ends before its hold.
+                else if (orderAt <= now + Same && !(busy && over && readyAt < orderAt))
                 {
                     Say(HandEventKind.Order, orderAt);
                     orderAt = double.PositiveInfinity;
@@ -261,8 +308,9 @@ namespace Lantern.Rules
                     busy = false;
                     Say(HandEventKind.Ready, readyAt);
                     // A remembered press, or a held button: holding repeats a swing and winds a bow. The candle's
-                    // holding is its trick.
-                    if (remembered || held && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Once
+                    // holding is its trick, and a Big Spark takes a press each time.
+                    if (remembered || held && !big && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Hang
+                        && weapon.Style != HandStyle.Once
                         && weapon.Style != HandStyle.Lamp && weapon.Style != HandStyle.Baton)
                         Begin(readyAt);
                 }
@@ -317,17 +365,18 @@ namespace Lantern.Rules
 
         private void Begin(double at)
         {
+            big = remembered && rememberedBig;
             // A far lamp is called, not swung: that takes a finger that stays.
-            if (weapon.Style == HandStyle.Lamp && Lamp == LampAt.Far)
+            if (!big && weapon.Style == HandStyle.Lamp && Lamp == LampAt.Far)
             {
                 remembered = false;
                 if (held)
                     callAt = at + StreetLamp.CallHold;
                 return;
             }
-            pulling = weapon.Style == HandStyle.Lamp && Lamp == LampAt.Near;
+            pulling = !big && weapon.Style == HandStyle.Lamp && Lamp == LampAt.Near;
             strength = pulling ? 2 : 1;
-            if (weapon.Style == HandStyle.Swing && weapon.Strengths > 1)
+            if (!big && weapon.Style == HandStyle.Swing && weapon.Strengths > 1)
             {
                 // A swing that only comes because the button is held is swing one: a press on the beat would have been
                 // remembered, so there is none here.
@@ -341,12 +390,18 @@ namespace Lantern.Rules
             busy = true;
             struck = over = remembered = false;
             judged = null;
-            sticky = held;
-            if (weapon.Style == HandStyle.Baton && held)
+            sticky = held && !big;
+            if (weapon.Style == HandStyle.Baton && held && !big)
                 orderAt = at + OrderHold;
             glowing = false;
             glowAt = double.PositiveInfinity;
-            if (weapon.Style == HandStyle.Wound)
+            if (big)
+            {
+                blowAt = at + weapon.Big.Start;
+                overAt = blowAt + weapon.Big.Hit;
+                readyAt = overAt + weapon.Big.Rest;
+            }
+            else if (weapon.Style == HandStyle.Wound)
             {
                 // When it shoots is not known before the finger leaves, unless it has left already.
                 winding = true;
@@ -385,7 +440,8 @@ namespace Lantern.Rules
             beatEnd = double.NegativeInfinity;
         }
 
-        private void Say(HandEventKind kind, double at) =>
-            (said ?? (said = new List<HandEvent>())).Add(new HandEvent(kind, at, use, strength));
+        private void Say(HandEventKind kind, double at) => Say(new HandEvent(kind, at, use, strength, big));
+
+        private void Say(HandEvent one) => (said ?? (said = new List<HandEvent>())).Add(one);
     }
 }

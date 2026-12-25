@@ -62,6 +62,13 @@ namespace Lantern.Rules
             // The Helpers they were told of last, and when they may hear again where those are.
             public HelperState[] Helpers = Array.Empty<HelperState>();
             public double HelpersNext;
+            // The same of the Sleepy Bells.
+            public (int, SleepyBell)[] Bells = Array.Empty<(int, SleepyBell)>();
+            public double BellsNext;
+            // The enemy they hit last themselves, and when. How many moths they were shown, and when they may hear again.
+            public (int Enemy, double At)? HitLast;
+            public int MothsTold;
+            public double MothsNext;
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
@@ -81,6 +88,8 @@ namespace Lantern.Rules
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
             // How often the Host hurt them by itself.
             public int HurtsByHost;
+            // The last of their uses that took their Light.
+            public int LastCast = LifeNow.NoCast;
             // See WorldHost.Falling: the Light on its way to a friend, who brings them back, the boss in whose fight they
             // fell, the lamp they wake at whatever they touched last, and from when on they may shove again.
             public double? PassesAt;
@@ -165,10 +174,12 @@ namespace Lantern.Rules
 
         /// <summary>
         /// bosses: SavedWorld.Bosses. Whoever opens a saved World must give it. Without it nothing that a boss leaves is saved,
-        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps.
+        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps, with finds,
+        /// SavedWorld.Finds, and with plan and id, which say what grows again and what the World maker laid into its chests.
         /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
-            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null)
+            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null,
+            WorldFinds finds = null, WorldPlan plan = null, Guid id = default)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -176,6 +187,10 @@ namespace Lantern.Rules
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             this.lamps = lamps ?? new LastLamps();
             lasting = bosses ?? new WorldBosses(new WorldClock());
+            this.finds = finds ?? new WorldFinds();
+            this.plan = plan;
+            this.id = id;
+            regrowth = new Regrowth(objects, plan);
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
@@ -187,6 +202,11 @@ namespace Lantern.Rules
             // first save.
             GroundGoesBackNow();
         }
+
+        /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
+        public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
+            : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id) { }
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
@@ -250,6 +270,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllTaken(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
@@ -286,6 +307,9 @@ namespace Lantern.Rules
             threadsOnBlocks.Forget(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
+            Weapons.Flames.Forget(player);
+            fires.Forget(player);
+            leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
             if (guest.Who == null)
                 return;
@@ -348,12 +372,18 @@ namespace Lantern.Rules
             // Before the Chunks: so whatever comes after one is newer than it.
             GroundGoesBack();
             Tell(falls.Step(clock));
+            LetPlantsGrow(passed);
             TellLoose();
             EndThreadsOnWhatIsGone();
             TakeOldCoins();
             FollowTargets();
             TendWhatStands();
+            TendJelly();
             StepHelpers(passed);
+            StepBells(passed);
+            StepMoths();
+            StepLeaps();
+            StepFires();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -364,8 +394,10 @@ namespace Lantern.Rules
             {
                 TellBag(guest);
                 TellMobs(guest);
+                TellBells(guest);
                 TellHelpers(guest);
                 TellCoins(guest);
+                TellMoths(guest);
                 // Saver and Saves say so to the character that entered.
                 if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
                 {
@@ -472,6 +504,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllTaken(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }
@@ -500,8 +533,8 @@ namespace Lantern.Rules
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
-            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
-                || kind == MessageKind.Order || kind == MessageKind.Kick;
+            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
+                || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
@@ -620,6 +653,17 @@ namespace Lantern.Rules
                     bool open = PackedRecord.ReadYesOrNo(r);
                     return asked => UseObject(asked, ObjectRequest.UseDoor(asked.Number, spot, asked.There.X, asked.There.Y, open));
                 }
+                case MessageKind.Gather:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    var saw = (ObjectKind)r.ReadByte();
+                    return asked => Gather(asked, spot, saw);
+                }
+                case MessageKind.OpenChest:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    return asked => OpenChest(asked, spot);
+                }
                 case MessageKind.MoveInChest:
                 {
                     Spot spot = Messages.ReadSpot(r);
@@ -669,6 +713,12 @@ namespace Lantern.Rules
                     WearPlace where = Messages.ReadWearPlace(r);
                     Thing saw = Messages.ReadThing(r);
                     return asked => TakeOff(asked, where, saw);
+                }
+                case MessageKind.UseUp:
+                {
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => UseUp(asked, place, saw);
                 }
                 case MessageKind.SortBag:
                     return asked =>
@@ -756,6 +806,13 @@ namespace Lantern.Rules
                     var side = (CellSide)Messages.ReadUpTo(r, (int)CellSide.Slope);
                     return asked => Leave(asked, what, use, spot, side);
                 }
+                case MessageKind.HitFlame:
+                {
+                    int use = r.ReadInt32();
+                    Spot spot = Messages.ReadSpot(r);
+                    var side = (CellSide)Messages.ReadUpTo(r, (int)CellSide.Slope);
+                    return asked => HitFlame(asked, use, spot, side);
+                }
                 case MessageKind.PullOut:
                 {
                     int use = r.ReadInt32();
@@ -775,10 +832,31 @@ namespace Lantern.Rules
                     Spot spot = Messages.ReadSpot(r);
                     return asked => Order(asked, use, spot);
                 }
+                case MessageKind.HoldLamp:
+                {
+                    int use = r.ReadInt32();
+                    return asked => HoldLamp(asked, use);
+                }
+                case MessageKind.StopShot:
+                {
+                    HurtBy by = Messages.ReadHurtBy(r);
+                    byte shot = r.ReadByte();
+                    return asked => StopShot(asked, by, shot);
+                }
+                case MessageKind.Ring:
+                {
+                    int owner = r.ReadInt32();
+                    return asked => Ring(asked, owner);
+                }
                 case MessageKind.Kick:
                 {
                     int use = r.ReadInt32(), owner = r.ReadInt32();
                     return asked => Kick(asked, use, owner);
+                }
+                case MessageKind.Cushion:
+                {
+                    JellyCushion cushion = Messages.ReadCushion(r);
+                    return asked => LandSoft(asked, cushion);
                 }
                 default:
                     throw new InvalidDataException("There is no such request.");
@@ -858,18 +936,29 @@ namespace Lantern.Rules
         private void UseChest(Asked asked, Spot spot, Func<Chest, bool> use)
         {
             WorldObject it = objects[spot];
-            Refusal refusal = it?.Chest == null ? Refusal.NothingThere
-                : asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach) ? Refusal.TooFar
-                : Refusal.None;
-            if (refusal == Refusal.None)
+            Refusal refusal = MayUseChest(asked, spot);
+            Chest chest = refusal == Refusal.None ? ChestFor(asked.Guest, it) : null;
+            if (chest != null)
             {
-                int before = it.Chest.Version;
-                if (!use(it.Chest))
+                int before = chest.Version;
+                if (!use(chest))
                     refusal = Refusal.Changed;
-                if (it.Chest.Version != before)
+                if (chest.Version != before && it.IsOfTheWorld)
+                    TellFoundChest(asked.Guest, spot, chest);
+                else if (chest.Version != before)
                     TellObjects(Chunk.Of(it.Spot));
             }
+            else if (refusal == Refusal.None)
+                refusal = Refusal.NothingThere;
             Finish(asked, refusal);
+        }
+
+        private Refusal MayUseChest(Asked asked, Spot spot)
+        {
+            WorldObject it = objects[spot];
+            return it?.Chest == null ? Refusal.NothingThere
+                : asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach) ? Refusal.TooFar
+                : Refusal.None;
         }
 
         private static bool Do(Chest chest, ChestWish wish, Bag bag)
@@ -1032,8 +1121,8 @@ namespace Lantern.Rules
         // ---- What everybody must know
 
         /// <summary>
-        /// Something else than a request changed an object of this Chunk, put one there or took one away: a tree that
-        /// fell, a pot that broke. Say so at once, each time.
+        /// Something else than a request changed an object of this Chunk, put one there or took one away. Say so at once,
+        /// each time.
         /// </summary>
         public void ObjectsChanged(Chunk chunk) => TellObjects(chunk);
 

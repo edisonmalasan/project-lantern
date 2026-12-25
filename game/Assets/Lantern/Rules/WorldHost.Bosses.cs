@@ -65,6 +65,7 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
+                fires.Out(HitTarget.Boss(now.Boss));
                 ForgetParts(there);
             }
             if (!now.IsOnlyHurtSince(there.Told))
@@ -280,6 +281,10 @@ namespace Lantern.Rules
             bosses.Any(one => one.Value.Snare is BossSnare snare && snare.Player == player && when >= snare.Since && Boss.IsLeftByJumping(one.Key));
 
         private bool IsSnared(int player) => bosses.Values.Any(there => there.Snare?.Player == player);
+
+        // Snared, and not just inside Great-Uncle Gulp: there they may do what they like.
+        private bool IsHeldFast(int player) =>
+            bosses.Any(one => one.Value.Snare?.Player == player && !Boss.IsLeftByJumping(one.Key));
 
         private void EndSnaresOn(int player, SnareEnd how, int? by = null)
         {

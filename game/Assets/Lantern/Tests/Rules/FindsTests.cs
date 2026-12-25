@@ -72,6 +72,52 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((PotColumn.Roofline, PotColumn.UnderStreets), (Finds.Roofline.Column, Finds.UnderStreets.Column));
         }
 
+        // What stands in the sheet and comes from a Mob that is in the game.
+        private static ItemKind[] FromMobs(string cells, Func<Mob, ItemKind> gives)
+        {
+            ItemKind[] there = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None)
+                .Select(kind => gives(Mob.Of(kind))).Where(kind => kind != ItemKind.None).Distinct().ToArray();
+            return cells.Split('·').Select(cell => cell.Trim(' ', '*')).SelectMany(name =>
+                there.Where(kind => string.Equals(Item.Of(kind).Name, name, StringComparison.OrdinalIgnoreCase))).ToArray();
+        }
+
+        [Test]
+        public void ThePlacesOfTheLandsAreTheSheets()
+        {
+            var columns = new[] { "Roofline", "Under-streets", "Deep", "High and low" };
+            int rows = 0;
+            foreach (string[] row in Table("<!-- land places -->"))
+            {
+                // Those lands that the game has.
+                if (!Enum.TryParse(row[0].Split(',')[0].Replace(" ", ""), out LandKind land))
+                    continue;
+                rows++;
+                FindPlace place = Finds.Lands.Single(one => one.Land == land).Place;
+                Assert.AreEqual((row[0], Digits(row[1]), row[2]), (place.Name, place.Stage, columns[(int)place.Column]));
+                CollectionAssert.AreEqual(FromMobs(row[3], mob => mob.Material), place.Materials, row[0]);
+                CollectionAssert.AreEqual(FromMobs(row[4] + "·" + row[5], mob => mob.Special), place.Specials, row[0]);
+                Assert.IsNotEmpty(place.Materials, "or its chests cannot be opened");
+            }
+            Assert.AreEqual(Finds.Lands.Count, rows);
+            Assert.GreaterOrEqual(rows, 2);
+        }
+
+        [Test]
+        public void AFindHasThePlaceOfTheLandItStandsIn()
+        {
+            var world = new World(200, 200) { LowestGround = 100 };
+            world.Fix(LandKind.SunkCity, new Area(0, 0, 50, 200));
+            world.Fix(LandKind.OpenSky, new Area(60, 0, 10, 200));
+            var objects = new WorldObjects(world);
+            FindPlace At(int x, int y) => Finds.PlaceAt(world, objects, new Spot(x, y));
+
+            Assert.AreSame(Finds.Roofline, At(10, 100));
+            Assert.AreSame(Finds.UnderStreets, At(10, 99));
+            Assert.AreEqual("Long Meadow", At(150, 100).Name);
+            Assert.AreEqual("Caverns, in the World of step 2", At(150, 99).Name);
+            Assert.AreSame(Finds.UnderStreets, At(65, 100), "a land without a row");
+        }
+
         [Test]
         public void TheCoinsAreTheSheets()
         {

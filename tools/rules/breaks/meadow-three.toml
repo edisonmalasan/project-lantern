@@ -633,8 +633,8 @@ new = 'digger.Height / 2 + Body.Touch'
 [[break]]
 name = "a butt does not say where it came from"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = 'Damage, helper.Body.X, byHelper'
-new = 'Damage, null, byHelper'
+old = 'damage, helper.Body, helper.Body.X)'
+new = 'damage, helper.Body, null)'
 
 [[break]]
 name = "the Kettle goes for what cannot be hit"

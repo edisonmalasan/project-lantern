@@ -78,7 +78,7 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Lampcap, 1, 1, Hold.Ground, isUsedUp: true, shines: 3),
             new ObjectType(ObjectKind.FlatStone, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.Pot, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground, shines: 12, isForEach: true),
             new ObjectType(ObjectKind.PipeMouth, 1, 1, Hold.Beside),
             new ObjectType(ObjectKind.Chest, 1, 1, Hold.Ground, ItemKind.Chest),
@@ -113,12 +113,12 @@ namespace Lantern.Rules
         /// <summary>Recipes ask for it, by its Item.</summary>
         public readonly bool IsStation;
 
-        /// <summary>The World maker sets it for players to take or break, once.</summary>
+        /// <summary>The World maker sets it for players to take or break, once. What it gives is a line in Gather.</summary>
         public readonly bool IsUsedUp;
 
         /// <summary>
-        /// Every player takes what it gives, once (WorldFinds.TakeOnce), so it stays for the others: a friend can never
-        /// take the last one away.
+        /// Every player takes what it gives, once (WorldFinds.TakeOnce, of a spare flame CharacterFinds.TakeFlame), so it
+        /// stays for the others: a friend can never take the last one away. What it gives is a line in Gather.
         /// </summary>
         public readonly bool IsForEach;
 

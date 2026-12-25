@@ -134,6 +134,9 @@ namespace Lantern.Rules
         /// <summary>How far it sees a player here.</summary>
         public float SightIn(bool dark) => dark ? Sight * DarkSight : Sight;
 
+        /// <summary>For every weapon that does more to small ones. A boss, a Boss Part and a mini boss are no small Mobs.</summary>
+        public bool IsSmall => Width <= 2 && Height <= 2;
+
         /// <summary>How many Spots it needs, across and upwards: with what it carries.</summary>
         public int Columns => (int)Math.Ceiling(Width);
         public int Rows => (int)Math.Ceiling(Height + Above);

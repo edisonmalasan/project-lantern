@@ -25,6 +25,8 @@ namespace Lantern.Rules
         /// <summary>Along the thread to a friend: so much Light at most, and so long until it is there.</summary>
         public const int PassesAtMost = 3;
         public const double PassingTakes = 0.8;
+        /// <summary>After one healing potion none works for so long.</summary>
+        public const double PotionWait = 60;
         /// <summary>So long nothing hurts after a hit, and after getting up.</summary>
         public const double SafeAfterHit = 1, SafeAfterGettingUp = 2;
 
@@ -56,6 +58,11 @@ namespace Lantern.Rules
         public bool IsHealing => healsAt.HasValue;
         /// <summary>When the heal under way will be done.</summary>
         public double? HealsAt => healsAt;
+        /// <summary>
+        /// From when on a healing potion works again. It keeps that time when it is over: ask MustWait. Null if they never
+        /// drank one, or their fight started anew.
+        /// </summary>
+        public double? DrinksAgainAt { get; private set; }
 
         private bool CanHeal(int costs) => State == LifeState.Stands && Light >= costs && Health < Most;
 
@@ -154,6 +161,21 @@ namespace Lantern.Rules
             return true;
         }
 
+        /// <summary>
+        /// They throw this much of their Light, for a Big Spark. A heal under way ends and costs nothing. False, and nothing
+        /// changes, if they have too little or do not stand.
+        /// </summary>
+        public bool Throw(int light)
+        {
+            if (light < 0)
+                throw new ArgumentOutOfRangeException(nameof(light), light, "Nobody throws less than nothing.");
+            if (State != LifeState.Stands || Light < light)
+                return false;
+            healsAt = null;
+            Light -= light;
+            return true;
+        }
+
         /// <summary>Gives Light, or takes it with a number below 0. How much it was.</summary>
         public int AddLight(int many)
         {
@@ -175,6 +197,31 @@ namespace Lantern.Rules
             Health += eaten;
             return eaten;
         }
+
+        /// <summary>
+        /// They drink a healing potion that gives so many hundredths of full health, halves up. How much it was: 0 if it does
+        /// nothing, because they must wait, are at full health or have fallen, and then nobody waits for it. A heal under way
+        /// goes on, but not if nothing is left for it to heal.
+        /// </summary>
+        public int Drink(int percent, double now)
+        {
+            Tend(now);
+            if (MustWait(now))
+                return 0;
+            int drunk = AddHealth((Most * percent + 50) / 100);
+            if (drunk == 0)
+                return 0;
+            DrinksAgainAt = now + PotionWait;
+            if (Health == Most)
+                healsAt = null;
+            return drunk;
+        }
+
+        /// <summary>Whether they drank one so short a time ago that none works.</summary>
+        public bool MustWait(double now) => now < DrinksAgainAt;
+
+        /// <summary>The next one works at once: a fight starts anew, and each try begins the same for all.</summary>
+        public void WaitsNoMore() => DrinksAgainAt = null;
 
         /// <summary>A spare flame was found: full health is more now, and they have what is new of it.</summary>
         public void Grow(int most)
