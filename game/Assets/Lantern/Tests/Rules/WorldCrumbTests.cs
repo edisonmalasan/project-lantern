@@ -115,6 +115,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ASteadyThreadGivesOneLightAndWakesOneBaker()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            Assert.AreEqual(3, Life(1).Light);
+            Play(0.6);
+            Assert.AreEqual(2, reed.Guest.Lives[1].Light);
+            Assert.AreEqual(ResidentAct.ToLamp, reed.Guest.Residents[ResidentKind.Crumb].Act);
+            Assert.AreEqual(Baker, host.Crumb.Value.Feet);
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Assert.IsNull(objects[Baker]);
+            Assert.IsNull(reed.Guest.Objects[Baker]);
+            Assert.IsFalse(objects.IsProtected(new Spot(163, Ground - 1)));
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
         public void AWorldWithNoFindHasNoBakerOrKnock()
         {
             Pc reed = Joined(1);
