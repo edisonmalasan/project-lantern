@@ -1,0 +1,65 @@
+# The first sounds, to listen to
+
+For the user. **Nobody of the team can hear, so nothing here is called good.** What we could measure is below; the rest is for your ears.
+
+- Click a file, then the download button, and play it with headphones once and with your speakers once. Set the volume so that the first file is pleasant, then leave it.
+- Everything here is 11 dB louder than planned for the game, so that you hear the small sounds well. Only the part *In the fight* is as loud as in the game, so it begins a little softer.
+- None of them is in the game yet. Each answer can still change everything.
+- Everything is made by our own code from plain waves and noise. No recordings, nothing from another game.
+
+## 1. Digging
+
+<!-- made: digging -->
+`1-digging.wav`: 30.1 s, peak -1.0 dB, -22.3 LUFS.
+
+| At second | You hear |
+|---|---|
+| 0.3 | **Stone** (stone, sandstone): three Blocks, each a blow and then out |
+| 3.1 | **Ore** (brass ore, cold iron ore): three Blocks, each a blow and then out |
+| 5.9 | **Timber** (timber): three Blocks, each a blow and then out |
+| 8.7 | **Brick** (brick): three Blocks, each a blow and then out |
+| 11.5 | **Soil** (meadow soil, frozen soil): three Blocks, each a blow and then out |
+| 14.3 | **Loose** (sand, snow, silt, rubble): three Blocks, each a blow and then out |
+| 17.1 | **Glass** (glass, ice): three Blocks, each a blow and then out |
+| 19.9 | **Refused:** three blows on something your pick cannot open |
+| 22.2 | **In the fight:** the Bell's music, stone dug all the time, and over it his four warnings: Slam, Sweep, Toll, Snare. As loud against each other as in the game |
+
+**Measured** (takes of one sound are averaged, the peak is the highest):
+
+| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| `dig-stone-hit` (×3) | 0.16 | 0.04 | -16.0 | -39.7 | 1300 | 14% | 57% | 22% | 7% |
+| `dig-stone-break` (×3) | 0.36 | 0.26 | -13.3 | -34.0 | 1194 | 18% | 54% | 25% | 4% |
+| `dig-ore-hit` (×3) | 0.26 | 0.09 | -16.8 | -39.0 | 1881 | 4% | 51% | 41% | 4% |
+| `dig-ore-break` (×3) | 0.42 | 0.23 | -13.8 | -34.0 | 1981 | 3% | 47% | 46% | 4% |
+| `dig-timber-hit` (×3) | 0.20 | 0.07 | -16.1 | -39.0 | 250 | 90% | 10% | 0% | 0% |
+| `dig-timber-break` (×3) | 0.34 | 0.15 | -14.5 | -34.0 | 234 | 85% | 14% | 1% | 0% |
+| `dig-brick-hit` (×3) | 0.10 | 0.02 | -16.0 | -39.9 | 2467 | 0% | 38% | 46% | 16% |
+| `dig-brick-break` (×3) | 0.28 | 0.21 | -12.0 | -34.3 | 2573 | 0% | 30% | 53% | 17% |
+| `dig-soil-hit` (×3) | 0.17 | 0.08 | -17.0 | -39.0 | 173 | 76% | 22% | 2% | 0% |
+| `dig-soil-break` (×3) | 0.34 | 0.27 | -16.8 | -34.0 | 556 | 45% | 54% | 1% | 0% |
+| `dig-loose-hit` (×3) | 0.20 | 0.13 | -22.4 | -39.0 | 5048 | 0% | 11% | 38% | 51% |
+| `dig-loose-break` (×3) | 0.42 | 0.31 | -18.7 | -34.0 | 4344 | 0% | 15% | 43% | 42% |
+| `dig-glass-hit` (×3) | 0.15 | 0.04 | -16.3 | -39.0 | 3391 | 0% | 0% | 78% | 22% |
+| `dig-glass-break` (×3) | 0.40 | 0.29 | -14.7 | -34.0 | 5027 | 0% | 0% | 50% | 49% |
+| `dig-refused` | 0.24 | 0.11 | -12.0 | -34.6 | 333 | 75% | 25% | 0% | 0% |
+
+**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
+
+| Warning | Over the fight's music alone | With this too, in the worst case |
+|---|---|---|
+| `bell-slam-warning` | 100% | 100% (brick) |
+| `bell-sweep-warning` | 100% | 100% (brick) |
+| `bell-toll-warning` | 92% | 84% (loose) |
+| `bell-snare-warning` | 86% | 76% (soil) |
+<!-- end: digging -->
+
+**What we saw in the numbers:** the seven differ in where their sound lies. Timber and soil are low, stone and ore in the middle, brick higher, loose ground and glass at the top. Ore has more high metal than stone and rings longer. No file clips, clicks at its ends or begins late. Soil and timber are the nearest to each other: soil is noise, timber is a knock with a tone.
+
+**Questions for your ears:**
+
+1. Without looking at the table: do you hear what each Block is made of? Which one is wrong?
+2. Can you tell soil from timber, and stone from brick?
+3. Could you hear stone for ten minutes, three blows a second? If not, is it too sharp, too loud or too much the same?
+4. Is *Refused* clear at once: "this pick cannot do it"?
+5. In the last part, do you hear each of the Bell's four warnings at once?
