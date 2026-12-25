@@ -62,6 +62,13 @@ namespace Lantern.Rules
             // The Helpers they were told of last, and when they may hear again where those are.
             public HelperState[] Helpers = Array.Empty<HelperState>();
             public double HelpersNext;
+            // The same of the Sleepy Bells.
+            public (int, SleepyBell)[] Bells = Array.Empty<(int, SleepyBell)>();
+            public double BellsNext;
+            // The enemy they hit last themselves, and when. How many moths they were shown, and when they may hear again.
+            public (int Enemy, double At)? HitLast;
+            public int MothsTold;
+            public double MothsNext;
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
@@ -81,6 +88,8 @@ namespace Lantern.Rules
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
             // How often the Host hurt them by itself.
             public int HurtsByHost;
+            // The last of their uses that took their Light.
+            public int LastCast = LifeNow.NoCast;
             // See WorldHost.Falling: the Light on its way to a friend, who brings them back, the boss in whose fight they
             // fell, the lamp they wake at whatever they touched last, and from when on they may shove again.
             public double? PassesAt;
@@ -371,6 +380,8 @@ namespace Lantern.Rules
             TendJelly();
             StepHelpers(passed);
             StepUncles();
+            StepBells(passed);
+            StepMoths();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -381,8 +392,10 @@ namespace Lantern.Rules
             {
                 TellBag(guest);
                 TellMobs(guest);
+                TellBells(guest);
                 TellHelpers(guest);
                 TellCoins(guest);
+                TellMoths(guest);
                 // Saver and Saves say so to the character that entered.
                 if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
                 {
@@ -518,7 +531,7 @@ namespace Lantern.Rules
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
-            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
+            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
                 || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
@@ -699,6 +712,12 @@ namespace Lantern.Rules
                     Thing saw = Messages.ReadThing(r);
                     return asked => TakeOff(asked, where, saw);
                 }
+                case MessageKind.UseUp:
+                {
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => UseUp(asked, place, saw);
+                }
                 case MessageKind.SortBag:
                     return asked =>
                     {
@@ -803,6 +822,22 @@ namespace Lantern.Rules
                     int use = r.ReadInt32();
                     Spot spot = Messages.ReadSpot(r);
                     return asked => Order(asked, use, spot);
+                }
+                case MessageKind.HoldLamp:
+                {
+                    int use = r.ReadInt32();
+                    return asked => HoldLamp(asked, use);
+                }
+                case MessageKind.StopShot:
+                {
+                    HurtBy by = Messages.ReadHurtBy(r);
+                    byte shot = r.ReadByte();
+                    return asked => StopShot(asked, by, shot);
+                }
+                case MessageKind.Ring:
+                {
+                    int owner = r.ReadInt32();
+                    return asked => Ring(asked, owner);
                 }
                 case MessageKind.Kick:
                 {

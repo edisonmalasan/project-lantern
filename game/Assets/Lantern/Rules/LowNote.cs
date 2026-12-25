@@ -88,6 +88,8 @@ namespace Lantern.Rules
         /// <summary>How far it runs where there is no Block to go through, and what it does there.</summary>
         public const float Air = 3f;
         public const int InAir = 13;
+        /// <summary>What each line of a Big Spark does there.</summary>
+        public const int BigInAir = 30;
         public const float Wide = 1f;
         /// <summary>How far along its line it listens for a hollow, and how far from you it ever reads.</summary>
         public const int Listens = 10, Hears = 20;
@@ -99,28 +101,47 @@ namespace Lantern.Rules
         // The highest step up or down that the floor line takes.
         private const float Step = 1f;
 
+        /// <summary>
+        /// The four lines of a Big Spark, as blows of their own, to Strike and to Listen with: right, left, up and down.
+        /// The number of one is WeaponHit.Piece.
+        /// </summary>
+        public static Blow[] Ways(Blow blow) =>
+            new[] { blow.Towards(1, 0), blow.Towards(-1, 0), blow.Towards(0, 1), blow.Towards(0, -1) };
+
+        /// <summary>Which of these lines hits this target hardest: a Big Spark hits it once. Null if none is on it.</summary>
+        public static int? Hardest(IReadOnlyList<NoteLine> lines, Body target)
+        {
+            int? hardest = null;
+            for (int i = 0; i < lines.Count; i++)
+                if (lines[i].Strikes(target) && !(hardest is int best && lines[best].Damage >= lines[i].Damage))
+                    hardest = i;
+            return hardest;
+        }
+
+        /// <summary>The one line in the direction of this blow, also of a Big Spark.</summary>
         public static NoteLine Strike(World world, Blow blow)
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
             (int wayX, int wayY) = Way(blow);
             (float startX, float startY) = Start(blow);
+            int strong = Weapon.LowNote.Of(blow).Damage;
             if (wayY == 0 && FloorUnder(world, blow.X, blow.Y - HalfBody) is float floor)
             {
                 (float X, float Y)[] run = Run(world, startX, floor, wayX, out bool wall);
                 // A higher step right in front of you takes the note into the wall instead.
                 if (!(wall && Math.Abs(run[run.Length - 1].X - startX) <= Finds))
-                    return new NoteLine(blow.X, blow.Y, true, Weapon.LowNote.Of(1).Damage, run);
+                    return new NoteLine(blow.X, blow.Y, true, strong, run);
             }
 
             // Only the middle line says whether there is a Block.
             CellHit? block = CellCast.First(world, startX, startY, startX + wayX * Finds, startY + wayY * Finds, 0f, false);
             float length = Air;
-            int damage = InAir;
+            int damage = blow.IsBig ? BigInAir : InAir;
             if (block is CellHit met)
             {
                 length = (met.Along > 0 ? met.Along * Finds + CellCast.Hair : 0f) + Through;
-                damage = Weapon.LowNote.Of(1).Damage;
+                damage = strong;
             }
             return new NoteLine(blow.X, blow.Y, false, damage,
                 new[] { (startX, startY), (startX + wayX * length, startY + wayY * length) });

@@ -192,6 +192,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheSleepyBellsAndHeSendEachOtherBack()
+        {
+            Pc reed = Attacker(false, 160.5f, ItemKind.LittleUncle, ItemKind.SleepyBells);
+            Pour(reed, UnclesPlace);
+            Assert.IsNotNull(UncleOf(reed));
+            Swing(reed, ItemKind.SleepyBells);
+            Fight(1);
+            Assert.IsNull(UncleOf(reed));
+            Assert.IsNotNull(host.Weapons.Helpers.Bells.Of(1));
+            Pour(reed, UnclesPlace);
+            Assert.IsNotNull(UncleOf(reed));
+            Assert.IsNull(host.Weapons.Helpers.Bells.Of(1));
+        }
+
+        [Test]
         public void WhileHisPlayerIsAGhostHeWaitsAndHitsNobody()
         {
             Pc reed = Pourer();

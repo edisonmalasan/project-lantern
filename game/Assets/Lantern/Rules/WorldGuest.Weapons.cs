@@ -67,11 +67,18 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, bool, int> BoxPunches;
 
-        /// <summary>This player used a weapon. For what is wound or held, say it with the shot. Its Player is not looked at.</summary>
+        /// <summary>
+        /// This player used a weapon. For what is wound or held, say it with the shot, and a Big Spark when it leaves the
+        /// hand. Its Player is not looked at.
+        /// </summary>
         public void Use(Blow blow, Body player)
         {
-            if (IsIn)
-                Ask(MessageKind.Use, player, writer => Messages.Write(writer, blow));
+            if (!IsIn)
+                return;
+            // First, for the Host's own player has the answer before Ask is over.
+            if (blow.IsBig)
+                casts.Add((blow.Use, BigSpark.Price()));
+            Ask(MessageKind.Use, player, writer => Messages.Write(writer, blow));
         }
 
         /// <summary>A dash or a knockback broke this use off before its blow.</summary>
@@ -246,6 +253,8 @@ namespace Lantern.Rules
                         throw new InvalidDataException("They say no, and not to what or why.");
                     if (what == WeaponAsk.Tune && Ground != null)
                         Objects.Boxes.Of(number)?.Silence();
+                    if (what == WeaponAsk.Use)
+                        casts.RemoveAll(one => one.Use == number);
                     WeaponRefused?.Invoke(what, number, why);
                     return true;
                 }
