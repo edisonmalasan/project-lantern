@@ -32,6 +32,8 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 3. Sound Composer: the first sounds of steps 1 and 2
 
+**Status:** **done on `sound/steps-1-2` (`44ea5e00`)** — digging, placing, the five Rarities, picking up, crafting and refusal. Four listening `.wav` files (8.6 MB together) and `docs/sounds/README.md` (second-by-second guide, measurements, 17 questions for the user's ears) plus `tools/compose_world_sounds.py`. Waits for the Game Director's measurable review, the user's ears, and merge.
+
 **Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
 
 **Part 1 (the plan) is merged (`3bdb920f`) with the Game Director's PASS and five mends.** Start at part 2 below. Read "The Game Director's verdict" in [sound-direction.md](../sound-direction.md) first: digging, placing and picking up can begin now; each mend comes before the sounds it names (especially mend 4 for Rarities 5 and 6: short, dry strokes, not a bell that rings on; skip `place-refused`, `wall-down`, `wall-up`, `paint-scrape`; and keep footsteps to three groups).
@@ -76,30 +78,9 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 **Done when** no screen of steps 1 and 2 speaks of a lamp as somebody's head, and each of the five has a sketch and its rules.
 
-## 6. Writer Designer: the words of step 2
-
-**Status:** working now on applying the Game Designer's 11-line review ([review-words-step-2.md](../sandbox/review-words-step-2.md)) to `docs/words-step-2`. The brow-plate code rename (`feat/brow-plate`) is already merged (`a0cf8226`).
-
-**Branch:** `docs/words-step-2`. **Reviewed by** the Game Designer. New names went to Marketing.
-
-**Goal:** a new sheet, `docs/sandbox/words-step-2.md`, with every word a player reads in step 2, so that nobody who builds has to invent one.
-
-**Read:** [words-step-1.md](../sandbox/words-step-1.md) (its form and its rules hold: a key for each text, 60 characters at most, no button names), [step-2.md](../sandbox/step-2.md), `GLOSSARY.md`, [people-and-firsts.md](../sandbox/people-and-firsts.md), [names-checked.md](../sandbox/names-checked.md). What exists in the code is `ItemKind`, `MobKind` and `ObjectKind` on `feat/lands-in`; read them there, for more is on that branch than on `next-playtest`.
-
-**What is there already, do not write it twice:** the signposts, Crumb's tips and rumours, the Gear page ([words-later.md](../sandbox/words-later.md)).
-
-**In this order, one push for each:**
-1. **Items:** name, card and, where it has one, trick and thread, for all Items since the Gulp: what the Meadow, the Whitewood and the Dunes give, Great-Uncle Gulp's gifts, the *Lamplighter's* set, the Rest potion, the weapons of 2M, 2O and 2P, the four back walls.
-2. **A new name for the "lamp cage".** Heads are masks now, and the piece is a plate on the brow. Propose one with a reason. List every place that says the old one: `Item.cs`, `RecipeTests`, `tools/recipes.json` and the sheets. **Change the sheets only;** the Item Programmer changes code and recipes in one step, because a check compares them.
-3. **Mobs, plants and things in the World,** as in step 1.
-4. **Crumb and Peg:** the shop with its refusals, "What is this for?", what is missing in a room, and the two first Quests, [Hand on the bun and Hang the door](../sandbox/crafting-and-home.md).
-5. **The seven weapons of the lands** (2j) and the rest of the Dunes and Caverns, whose names are on paper only.
-
-**Done when** no Item, Mob or object of `feat/lands-in` lacks its words, a list at the end says which names nobody has searched yet, and a second list says what the sheets left open.
-
 ## 7. Game Designer: the ticket of 2j, remaining "exactly" of 2h, and the balance of stage 2
 
-**Status:** working now on `docs/design-step-2b` (2h "exactly", S5, `words-step-2` review and #89/#90 answers are already merged; finishing 2j and stage 2 balance).
+**Status:** `docs/sandbox/ticket-land-weapons.md` (`ecb2626e` on `docs/design-step-2b`) **PASSED QA audit** (two minor Spark arrival edge notes to clarify before Spark commit 3); waits for Lead Programmer review and merge. (2h "exactly", S5, `words-step-2` review and #89/#90 answers are already merged.)
 
 **Branch:** `docs/design-step-2b`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
 
