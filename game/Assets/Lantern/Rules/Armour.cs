@@ -45,7 +45,7 @@ namespace Lantern.Rules
         /// Street Lamp. The Host asks it to decide, and the player's own PC to show it at once.
         /// </summary>
         public static int HealCosts(Bag bag, WorldObjects objects, Body player) =>
-            bag.WornSet == ArmourSet.Lamplighter && objects.HasPlayersLampNear(player, LampIsNear) ? Vitals.HealCosts : Vitals.HealCosts;
+            bag.WornSet == ArmourSet.Lamplighter && objects.HasPlayersLampNear(player, LampIsNear) ? LamplighterHealCosts : Vitals.HealCosts;
 
         /// <summary>
         /// What is left of a hit. Halves are rounded up, and the least that it costs is rounded up too. A hit that is

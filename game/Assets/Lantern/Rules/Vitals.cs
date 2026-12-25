@@ -134,6 +134,7 @@ namespace Lantern.Rules
             if (healsAt.HasValue || !CanHeal(costs))
                 return false;
             healsAt = now + HealTakes;
+            price = costs;
             return true;
         }
 

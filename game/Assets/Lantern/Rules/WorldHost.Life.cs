@@ -74,7 +74,7 @@ namespace Lantern.Rules
         }
 
         // What they wear now counts, not what they wore when it hit them.
-        private static int AfterArmour(Guest guest, int damage, HurtFrom from) => from <= HurtFrom.NoArmourHelps
+        private static int AfterArmour(Guest guest, int damage, HurtFrom from) => from == HurtFrom.NoArmourHelps
             ? damage
             : Armour.Leaves(damage, guest.Who.Bag.ArmourPoints, guest.Life.Most, from == HurtFrom.Boss);
 
