@@ -52,7 +52,7 @@ It replaces the places in section 2 of the first sheet. Checked by a program: no
 | Your health, Light, name, harmful effects | 48 | 48 | 494 | 176 | 1 |
 | Dial of your set power | 48 | 182 | 96 | 230 | 5b |
 | Good things that run, up to 8 | 108 | 188 | 438 | 224 | 3 |
-| Friends, up to three rows | 48 | 240 | 364 | 448 | 1 |
+| Friends, up to three rows, with a sign beside each | 48 | 240 | 412 | 448 | 1 |
 | A friend's question | 48 | 456 | 364 | 532 | 4 |
 | Typed lines | 48 | 850 | 598 | 1000 | 4 |
 | Quick bar and potion count | 48 | 1014 | 598 | 1070 | 1 |
@@ -780,7 +780,7 @@ If "Just sold" has rows, one line stays at the lower right, lowest among the pic
 | The Host has not answered yet | The button stays pressed in, and nothing else can be bought, sold or swapped so long |
 | The Host says it has changed | The list is drawn anew, without words; nothing was paid |
 
-**Peg's shop** is the same page with one tab, Buy: Door 12, Timber furniture 40 each, and **Pot of paint 12**. A on the pot opens the 15 colours above, each with its pattern and how much you have. Peg buys nothing: *"Peg only sells. Crumb takes everything."*
+**Peg's shop** is the same page with fewer things on it: [Peg](#peg-and-the-two-first-quests-step-2-ticket-2j).
 
 **What is not there before step 3:** a price that says why it is lower. In step 2 every price is the plain one.
 
@@ -837,6 +837,87 @@ The rules are in [ticket 2I](ticket-ask-crumb.md), the words in [the words of st
 - Crumb turns to nobody. A hit on one closes only theirs.
 
 **Decided on 2026-12-25 and in the ticket:** `help.talk`, `help.choose` and `help.close` for the help line; `CrumbTalk` gives the rings their number and count; Crumb does not set out while a player is within 3 Blocks, 10 seconds at most.
+
+### Peg and the two first Quests (step 2, ticket 2J)
+
+The rules are in [ticket 2J](ticket-peg.md), the words in [the words of step 2](words-step-2.md#the-two-first-quests). Wireframes again: figures, land and letters are stand-ins. `node docs/sandbox/look/peg/make.mjs` draws and measures them. **Where a point is marked (T), the ticket does not have it yet;** all of them are listed at the end.
+
+**There is no list of Quests, no title and no counter on the screen.** What shows is one small bun with a ring, and only while a bun is warm.
+
+| | |
+|---|---|
+| ![You take the bun](look/peg/bun-taken-1920.png) | **You take the bun.** 1920 × 1080, keyboard, with the longest words. [The same at 1280 × 720](look/peg/bun-taken-1280.png), controller |
+| ![A friend carries it](look/peg/bun-friend-1280.png) | **A friend carries it:** the bun stands beside Reed's row |
+| ![You hand it over](look/peg/bun-given-1920.png) | **You hand it over** |
+| ![The empty frame](look/peg/door-1280.png) | **The empty frame,** with a door in your hand |
+| ![A friend hung the door](look/peg/door-told-1920.png) | **A friend hung the door,** somewhere else in the World |
+| ![Peg's shop](look/peg/shop-1920.png) | **Peg's shop.** [At 1280 × 720](look/peg/shop-1280.png) |
+
+**Words alone**
+
+The answers to "Carry the bun to Peg" and "Where does your door go?", and all that is said when you hand something over, **stand in the balloon without the list.** There is nothing to choose, so it is no screen: with a controller too you can run, jump and fight at once, and no button has to close it.
+
+- 684 wide like [the balloon with the list](#ask-crumb-step-2-ticket-2i), at the same place, and gone in the same cases. It also goes by itself after 10 seconds. E beside the Resident opens the list again.
+- **Four lines at most:** two sentences of two lines each. That holds in Segoe UI, Arial and Verdana, also a third longer.
+- Only whoever pressed sees it.
+
+**The bun**
+
+| When | Whoever carries it sees | The friends see (T) |
+|---|---|---|
+| Warm | At the lower right, lowest of the picked-up things: the bun, a ring that runs empty, and *4:12*. In the last minute only seconds: *42* | The bun with its ring beside the carrier's row, without a number |
+| Thrown, or lying there | Nothing more at the lower right; whoever catches it has the line | Beside nobody's row. The bun itself steams in the World, less and less |
+| Cold | The bun cracked and without a ring, and *"Cold bun"*, for 5 seconds | The cracked bun for 5 seconds |
+| Handed over | Peg's words and the reward | *"Reed brought Peg the bun."* in the line under the bar, and the reward |
+
+- **It does not blink and makes no alarm.** The ring is a shape, the time a number, so colour alone says nothing.
+- "Just sold" stands above it, if both run.
+- **While a screen covers the right half, both lines stand at the lower right of the left half.** Otherwise the bun would go cold behind your bag.
+- **It comes into the first free place of the quick bar (T),** and your weapon stays in your hand. To throw it to a friend: choose that place, then T, or LB and X.
+
+**Where Peg is**
+
+- **Peg sleeps:** Crumb says it once, in the balloon. Afterwards the same sentence stands on the bun's card in the bag, under *"For Peg. It stays warm for 5 minutes."* So nobody has to run back to hear it again. No arrow: looking for Peg is the Quest, and the knocking helps near by.
+- **Peg is awake:** as long as you carry a warm bun, an arrow at the edge points to Peg, as [to a friend](#arrows-to-friends-and-pings-at-the-edge-step-1), with name and distance. Only you see it, and only while Peg is out of view.
+- **Within 3 Blocks:** *"Hand over the bun"* in the help line. E, or a tap of D-pad up. It goes before the lamp and before the shop.
+
+**The door**
+
+- **On the screen there is nothing at all.** The chalk mark in the World is the whole sign, a broken pale line round the frame, so that it is no danger and no thread.
+- *"Hang the door here"* stands in the help line **only while the frame is empty (T)** and you are within reach of it. If you have no door in your hand it stays all the same, with the picture of a door in place of the button.
+- **With a door in your hand the frame of the thing you place jumps to the mark** as soon as it is within one Block of it. So a controller finds the right Spot, too.
+- Placing it is placing as always: left mouse, or RT.
+- It is done: Peg's words, for whoever hung it and is within 5 Blocks. All others read *"Wick hung Peg's door."*
+
+**The reward**
+
+Three lines among the picked-up things, for 5 seconds: *"From Crumb"*, *"+ 2 Rest potion"*, *"+ 60 coins"*. For the door *"From Peg"*, *"+ 3 Pot of paint"* with the three colours as patches, *"+ 60 coins"* (T).
+
+**Peg's shop, where it differs from [Crumb's](#crumbs-shop-as-step-2-has-it)**
+
+- **No tabs, for there is only one page.** LT and RT, Z and X do nothing. Peg's name stands on top.
+- **Five rows:** Door 12, Table 40, Chair 40, Chest 40, Bed 60. The pot of paint comes as the sixth together with painting; A on it opens the 15 colours, "Back" is their first line.
+- On the right the thing's card, *"You have 2"* and the button. No "Just sold", no limit for a day.
+- **At the foot, always: *"Peg only sells. Crumb takes everything."*** There is no other place where somebody could try to sell.
+- If your 60 seconds at Crumb still run, their line runs on beside the page.
+- Buying, holding, too few coins, a full bag, a hit, walking away: as at Crumb's.
+
+**With four players**
+
+One bun, one bar for each: whoever carries it has the number, the other three the small bun beside that friend's row. Everybody has their own shop and their own words. The reward comes to all four at the same moment.
+
+**What does not work as the ticket is written, and what I propose**
+
+1. **Friends cannot see who has the bun.** The Quests' state says "out and warm", not with whom, and no PC is told what is in a friend's bag. *Proposal:* the state also says who carries it, or that it lies on the ground. It is sent again only when that changes.
+2. **"Somebody is running with it already" is wrong when it lies on the ground.** It may lie in a hole for 5 minutes, and Crumb gives no other. *Proposal:* if nobody carries it, neither a player nor a mouse, Crumb gives a new one, and the old one goes in the same step, as with a cold one.
+3. **The bun comes into the bag, not to the hand.** What is no weapon and no Block lands behind the quick bar (`Bag.Lay`), so throwing it from friend to friend begins with opening the bag. *Proposal:* it takes the first free place of the quick bar.
+4. **Peg walks on while they thank you.** At 4 Blocks a second they are 5 Blocks away before anybody has read two lines, and the balloon closes. *Proposal:* Peg stands still for 4 seconds after taking the bun, then walks on.
+5. **`help.door_frame` is there too early.** The mark comes when Peg moves in, while the door still hangs: "Hang the door here" before a door. *Proposal:* only while the frame is empty.
+6. **The reward does not fit as it is worded.** "From Peg: Pot of paint, Kite Blue, 1" needs two lines at the lower right, three pots and the coins seven, and there is room for four. *Proposal:* one new line, `quest.reward_from` "From {resident}", then the usual `pickup.line`; three pots are one line with three patches.
+7. **The PC does not know which three colours it got,** least of all if they are in `Owed`. *Proposal:* the Host says to each player what they got, with the change to "done".
+8. **With a full bag you read of a reward that is not there.** There is no sentence for `Owed`. *Proposal:* `quest.reward_owed`, "It comes when your bag has room.", under the lines.
+9. **The ticket does not say from whom the bun's reward is.** Drawn: from Crumb, whose Quest it is.
+10. **`refuse.peg_buys_nothing` has no moment,** because Peg's page has nothing to sell with. Drawn as a line that is always there; its "when" in the words should say so.
 
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 
@@ -1779,7 +1860,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 | Step | From this sheet |
 |---|---|
 | 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four masks, four flames, four colours; "nobody has two colours"; plain World chooser |
-| 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X |
+| 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X, the bun with its ring |
 | 3 | Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
 | 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
 | 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
