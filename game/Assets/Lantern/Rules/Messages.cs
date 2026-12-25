@@ -52,6 +52,7 @@ namespace Lantern.Rules
         Here = 39,
         Order = 40,
         Kick = 41,
+        TakeShape = 44,
 
         // From the Host.
         Welcome = 64,
@@ -132,7 +133,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 13;
+        public const ushort Version = 14;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -319,6 +320,7 @@ namespace Lantern.Rules
             writer.Write((byte)mob.Inside);
             writer.Write(mob.FromX);
             writer.Write(mob.FromY);
+            writer.Write(mob.StuckUntil);
         }
 
         public static MobState ReadMob(BinaryReader reader)
@@ -335,7 +337,8 @@ namespace Lantern.Rules
             var inside = (Swallowed)ReadUpTo(reader, (int)Swallowed.WishingWell);
             if (!GulpInside.MayBeIn(kind, inside))
                 throw new InvalidDataException("That Mob cannot have swallowed that.");
-            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, ReadNumber(reader), ReadNumber(reader));
+            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside,
+                ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
         }
 
         public static void Write(BinaryWriter writer, BossState boss)

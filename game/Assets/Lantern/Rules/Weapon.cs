@@ -23,7 +23,9 @@ namespace Lantern.Rules
         /// <summary>A press shoots; holding repeats.</summary>
         Shoot,
         /// <summary>A press throws many at once, each at somebody; holding repeats.</summary>
-        Scatter
+        Scatter,
+        /// <summary>A heavy swing from above; holding repeats. How strong it is depends on its head, which its player's PC knows.</summary>
+        Chop
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -176,6 +178,10 @@ namespace Lantern.Rules
         public static readonly Weapon TenDrops = new Weapon(ItemKind.TenDrops, HandStyle.Scatter, 0.2, 0, 1.46, OneDrop)
             .And(Enumerable.Repeat(new AttackPiece(AttackKind.Follows, OneDrop), Rules.TenDrops.Count - 1).ToArray());
 
+        /// <summary>Its strengths are the heads of PondHead, in that order.</summary>
+        public static readonly Weapon PondOnAStick = new Weapon(ItemKind.PondOnAStick, HandStyle.Chop, 0.3, 0.16, 0.54,
+            new Power(36, 2.2f), new Power(45, 2.2f), new Power(36, 3f), new Power(36, 2.2f), new Power(36, 2.2f), new Power(36, 2.2f), new Power(36, 2.2f));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -192,6 +198,7 @@ namespace Lantern.Rules
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.StayThere => StayThere,
             ItemKind.TenDrops => TenDrops,
+            ItemKind.PondOnAStick => PondOnAStick,
             _ => null
         };
 

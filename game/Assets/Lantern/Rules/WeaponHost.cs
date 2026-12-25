@@ -82,6 +82,7 @@ namespace Lantern.Rules
         {
             public int LastUse = int.MinValue;
             public double Time = double.NegativeInfinity;
+            public readonly PondShape Pond = new PondShape();
             public readonly List<Made> Uses = new List<Made>();
         }
 
@@ -274,6 +275,27 @@ namespace Lantern.Rules
             Boxes.StopsSulking(player);
         }
 
+        /// <summary>
+        /// A player's PC says that this swing of a Pond on a Stick hit nobody, and that this is the first thing in its way.
+        /// The head becomes what the Host finds there.
+        /// </summary>
+        public HitRefusal TakeShape(int player, int use, World world, WorldObjects objects, Spot spot, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep || made.Blow.Weapon != ItemKind.PondOnAStick)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            if (made.Struck.Count > 0)
+                return HitRefusal.AlreadyHit;
+            var cell = new Body(spot.X + 0.5f, spot.Y + 0.5f, 1f, 1f);
+            if (Gap(cell, made.Blow.X, made.Blow.Y) > Weapon.PondOnAStick.Of(made.Blow.Strength).Reach + Beyond)
+                return HitRefusal.TooFar;
+            // Their PC may have seen a Block there that is gone.
+            attackers[player].Pond.Take(PondShape.HeadOf(world, objects, spot) ?? PondHead.Pond, made.Blow.Time);
+            return HitRefusal.None;
+        }
+
         /// <summary>The use as it was accepted; null if there is no such use.</summary>
         internal Blow? BlowOf(int player, int use) => Find(player, use)?.Blow;
 
@@ -337,6 +359,9 @@ namespace Lantern.Rules
                     // A second flame only after a first one and the hold.
                     bool ready = before.Length > 0 && before[0].Strength == 1 && time - before[0].Time >= Hand.StickHold - Unsure;
                     return strength == 2 && !ready ? 1 : strength;
+                case HandStyle.Chop:
+                    // Whatever they say: the Host has seen what it hit.
+                    return attacker.Pond.StrengthAt(time);
                 default:
                     bool OnBeat(double gap) => gap >= weapon.Shortest - Unsure && gap <= weapon.Shortest + Hand.BeatLate + Unsure;
                     bool third = before.Length == 2 && before[0].Strength < 3 && before[1].Strength < 3

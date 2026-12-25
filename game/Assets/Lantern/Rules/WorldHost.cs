@@ -457,7 +457,7 @@ namespace Lantern.Rules
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
-                || kind == MessageKind.Order || kind == MessageKind.Kick;
+                || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
@@ -726,6 +726,12 @@ namespace Lantern.Rules
                 {
                     int use = r.ReadInt32(), owner = r.ReadInt32();
                     return asked => Kick(asked, use, owner);
+                }
+                case MessageKind.TakeShape:
+                {
+                    int use = r.ReadInt32();
+                    Spot spot = Messages.ReadSpot(r);
+                    return asked => TakeShape(asked, use, spot);
                 }
                 default:
                     throw new InvalidDataException("There is no such request.");

@@ -161,6 +161,9 @@ namespace Lantern.Rules
                 TellWhatStands();
         }
 
+        private void TakeShape(Asked asked, int use, Spot spot) => IsRefused(asked, WeaponAsk.Shape, use,
+            asked.IsTooFast ? HitRefusal.TooOften : Weapons.TakeShape(asked.Player, use, world, objects, spot, clock));
+
         private void PullOut(Asked asked, int use)
         {
             if (!IsRefused(asked, WeaponAsk.PullOut, use, asked.IsTooFast ? HitRefusal.TooOften : Weapons.Pull(asked.Player, use, clock)))
@@ -223,6 +226,9 @@ namespace Lantern.Rules
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
+            if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
+                && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
+                HoldFast(target);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);

@@ -95,6 +95,8 @@ namespace Lantern.Rules
         /// <summary>To send a Helper somewhere.</summary>
         Order = 7,
         /// <summary>To kick a Helper that whistles.</summary>
-        Kick = 8
+        Kick = 8,
+        /// <summary>To take the shape of a thing: the Pond on a Stick.</summary>
+        Shape = 9
     }
 }
