@@ -654,6 +654,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoeverDoesNotDigIsNeverBuried() =>
+            Assert.IsFalse(SiltDiver.IsBuried(truth, Mobs[Buried(MobKind.Trundler, BlockKind.Silt)]));
+
+        [Test]
         public void ADiggerHalfOutOfTheGroundIsHit()
         {
             Pc reed = Joined(1, character: Armed());
