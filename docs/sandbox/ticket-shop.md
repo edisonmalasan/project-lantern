@@ -1,20 +1,20 @@
 # Ticket 2H: Crumb's shop
 
-Written 2026-12-25 by the Writer (AI), for the Game Designer. **Not reviewed yet, and nothing of it was played.** Part of [step 2](step-2.md). Rules only: engine-free, tests first, nothing runs in Unity yet.
+Written 2026-12-25 by the Writer (AI), for the Game Designer. **Read by the Producer, who answered the open questions; mended after the UI/UX Designer had drawn it. QA has not finished with it, and nothing of it was played.** Part of [step 2](step-2.md). Rules only: engine-free, tests first, nothing runs in Unity yet.
 
 **It begins where Crumb is there and somebody walks up to them.** Finding, waking and the way home are ticket 2G. "What is this for?" and "What now?" are 2I, Peg's shop and the bun are 2J.
 
-**Sources:** [who sells what](crafting-and-home.md#who-sells-what-steps-2-to-4) and "Crumb's counter, step 2" below it; [the words](words-step-2.md#the-shop); the drawing "Crumb's shop, as step 2 has it" in `screens-two.md` on `docs/screens-step-2` (c1e2abf9). The code was read on `next-playtest`, 51a58613.
+**Sources:** [who sells what](crafting-and-home.md#who-sells-what-steps-2-to-4) and "Crumb's counter, step 2" below it; [the words](words-step-2.md#the-shop); the drawing "Crumb's shop, as step 2 has it" in `screens-two.md` on `docs/screens-step-2` (c1e2abf9). The drawing follows this ticket since dd7f4f98. The code was read on `next-playtest`, 51a58613.
 
 **`tools/balance.json` has no prices.** It holds fights only. All prices stand in `crafting-and-home.md` and, exactly, here.
 
-**(W)** marks what I decided because the sheets say nothing or disagree. The Game Designer may change each. What is too large for me is in [For the Producer](#for-the-producer).
+**(W)** marks what I decided because the sheets say nothing or disagree. The Producer has said yes to those of the rules 1 to 5.
 
 **Needs:** 2B (built: coins, bag, clock, visits). Slices 1 to 4 need nothing of 2G: a test says where the Resident stands. Slice 5 joins the two.
 
 ## What you can do afterwards
 
-Walk up to Crumb and open the shop. Buy lamp oil and Rest potions. Sell one thing or a whole pile. Give 3 of one material for 1 of another. Take back what you sold until you close the shop. Two friends can do all this at the same moment.
+Walk up to Crumb and open the shop. Buy lamp oil and Rest potions. Sell one thing or a whole pile. Give 3 of one material for 1 of another. Take back what you sold, until a minute after the shop closes. Two friends can do all this at the same moment.
 
 ## Exact rules
 
@@ -29,7 +29,7 @@ Walk up to Crumb and open the shop. Buy lamp oil and Rest potions. Sell one thin
 
 - **A day** is `WorldClock.Day` of this World. It begins with the Bright, so new potions come with the Bright.
 - The five are counted for the character, not for the connection. Leaving and coming back gives no new ones.
-- **One request buys one.** Holding the button asks again, each time after the last answer (W).
+- **One request buys one.** Holding the button asks again, each time after the last answer (W). **A held button never goes on to another row,** in any tab: when the row or the pile is gone, nothing more happens until you let go.
 - **Lamp oil is sold now (W).** Q9 in `step-2.md` says that only the Rest potion comes; the price table, the drawing and the words have the oil too. It exists and is needed for lamps.
 
 ### 2. What Crumb pays
@@ -44,7 +44,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | Ore, bars and plants | A third of an M, rounded up | 2 / 2 / 3 |
 | Timber (W) | 1 | A tree gives a whole trunk for one cut |
 | Ground | Nothing | |
-| A weapon without a recipe | A fifth of 60 M | 48 / 72 / 108 |
+| A weapon without a recipe. **72 stays until somebody has played it:** it stands in this one table, so it is easy to change | A fifth of 60 M | 48 / 72 / 108 |
 | Something worn, without a recipe (W) | 3 M | 12 / 18 / 27 |
 | Rest potion | A fifth of 30 | 6 |
 | **Whatever has a recipe (W)**, but for candle wax and brass bars, which are materials | Half of what Crumb would pay for all that went into it, rounded down. Never more than a fifth of its price, if it has one | see below |
@@ -94,7 +94,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 - **Sell one or the whole pile.** The request names the place, the Thing seen there and how many. The Host takes only 1 or all of that place. The drawing also has "half" on a held X: **not in step 2 (W)**, because the price sheet says one or all.
 - Thing and coins change in one step on the Host.
 - **"Just sold" is a list of rows.** A row is a Thing, how many, what Crumb paid for all of it, and a number that only this list uses. Selling more of the same Thing makes its row larger, up to the largest pile of that Thing; then a new row begins (W). Otherwise twelve single buttons would fill the page.
-- **Taking back** takes a whole row for exactly what Crumb paid. It needs the coins, and room for all of it: nothing comes back in part.
+- **Taking back** takes a whole row for exactly what Crumb paid. It needs the coins, and room for all of it: nothing comes back in part. If only some of it would fit, the screen says `refuse.no_room_all`, and `refuse.bag_full` if nothing would. The player's PC sees which from its own bag; the Host's answer is `NoRoom` for both.
 - It comes back as it was, with stage, Tuning, colour and parts. A favourite mark cannot have been there.
 - At most 40 rows. When a 41st is needed, the oldest goes for good (W).
 - **It is one character's own list.** No friend sees it or can buy from it.
@@ -109,6 +109,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 - No coins.
 - The three are taken first. So with exactly 3 in a full bag the freed place takes the new one. If there is still no room, nothing changes.
 - A favourite place gives nothing.
+- **Held, a swap waits half a second before it repeats,** because it is final.
 
 ### 5. Opening, and why it closes
 
@@ -118,16 +119,17 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 
 | What happens | The shop | "Just sold" |
 |---|---|---|
-| You close it: Back, or another page | closes | **gone at once** |
+| You close it: Back, or another page | closes | kept for 60 seconds |
 | A hit takes health from you | closes | kept for 60 seconds |
 | A hit takes health from the Resident | closes for everybody | kept for 60 seconds, for each |
 | You fall | closes | kept for 60 seconds |
-| You are pushed or pulled more than 5 Blocks away (W) | closes | kept for 60 seconds |
-| Your connection breaks, you leave, or the World closes | closes | gone (W) |
+| You are more than 5 Blocks away: on foot, pushed or pulled (W) | closes | kept for 60 seconds |
+| Your connection breaks, you leave, or the World closes | closes | **gone at once** (W) |
 
 - **A hit is what takes health,** after Armour. One that takes nothing closes nothing. `GiveHealth`, a push and a fall without damage are no hits.
-- **The 60 seconds** are the Host's clock (`now` in `Tick`), not the World's, which runs faster while all lie in bed. They begin with the first cause. A second hit does not lengthen them.
-- **Opening again in time** shows the same list and ends the wait. After that only a new cause starts 60 seconds again.
+- **The 60 seconds** are the Host's clock (`now` in `Tick`), not the World's, which runs faster while all lie in bed. They begin when the shop closes. A hit while it is shut does not lengthen them.
+- **Why also after your own choice:** one slip on Back must not make every sale final. And whoever has a full bag can shut the shop, throw something away and come back.
+- **Opening again in time** shows the same list and ends the wait. When it closes again, a new 60 seconds begin.
 - After 60.0 seconds the list is gone. At exactly 60 it is still there.
 - What was bought, sold or swapped before stays so, whatever closes the shop.
 
@@ -152,11 +154,12 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | Take back | the row's number, and how many are in it | shop shut · the row is there and as large as they saw · coins · room |
 | Close | nothing | always works, like letting go of a thread |
 
-- **Each is a request** as in `Messages.WriteRequest`: with stay and number, answered once. Buying twice because a message was slow cannot happen.
+- **All six are one request, `Shop` = 57,** with a byte for which of the six it is. The numbers of that byte are sent: never change one.
+- **It is a request** as in `Messages.WriteRequest`: with stay and number, answered once. Buying twice because a message was slow cannot happen.
 - **A fallen player** may only close. The Host's usual answer to the others is `TooFast`, and that stays.
-- **Answers:** `Refusal.TooFar`, `NotYet`, `Changed`, `NoRoom` and `CannotBePlaced` are there; do not use the last one here. New: `ShopShut`, `TooFewCoins`, `SoldOut`, `NotForSale`. **Each a number from the Producer.** `NotForSale` is also the answer to a wrong count, a swap that cannot be and a row that Crumb has not got: only a broken or changed game asks that. The reason in words comes from `Prices` on the player's own PC.
-- **The Host tells that player only:** `Counter`, a **message with a number from the Producer.** It says whether the shop is open, with whom, why it closed, how many potions they bought today, and all rows. It is sent after every change of one of these, also when a new day begins while the shop is open.
-- `Messages.Version` goes up once: **number from the Producer.**
+- **Answers:** `Refusal.TooFar`, `NotYet`, `Changed`, `NoRoom` and `CannotBePlaced` are there; do not use the last one here. New: `ShopShut`, `TooFewCoins`, `SoldOut`, `NotForSale`, with the next four free numbers when it is built. `NotForSale` is also the answer to a wrong count, a swap that cannot be and a row that Crumb has not got: only a broken or changed game asks that. The reason in words comes from `Prices` on the player's own PC.
+- **The Host tells that player only:** `Counter` = **135**. It says whether the shop is open, with whom, why it closed, how many potions they bought today, all rows, and while it is shut **how much is left of the 60 seconds.** How much is left, not a time of day: so the PC only counts down. It is sent after every change of one of these, also when a new day begins while the shop is open.
+- `Messages.Version` goes up once: the Producer gives the number at the merge.
 - After every change of coins the Host sends the whole character (`TellCharacter`), so that coins and things arrive in one piece. `Counter` goes before `Done`.
 - `TellBag` calls `TakeOwed`. So a place that a sale has freed may be filled at once with something that was owed. Then taking back may find no room. That is right.
 - **Never put something bought or swapped into `Owed`.** No room means no.
@@ -171,7 +174,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | Which kinds they have held once | With the **character**: `SavedCharacter.Known` |
 | Open shops, "Just sold", the 60 seconds | **Never.** After a crash or a closed World every sale is final |
 
-- One new version of `SaveFile` for both: **number from the Producer.** One file of the old version stays in `SavesTests`.
+- One new version of `SaveFile` for both: the Producer gives the number at the merge. One file of the old version stays in `SavesTests`.
 - An older World: nobody has bought anything today. An older character: they know what is in the bag, on them, owed to them, and what bosses gave.
 - Coins, bag and `SavedWorld.Shop` are saved in the same moment, so no crash gives a potion back without its coins, or the other way round.
 
@@ -186,14 +189,14 @@ All from [the words of step 2](words-step-2.md#the-shop), where they stand in fu
 | All tabs | `shop.buy`, `shop.sell`, `shop.swap`, `shop.coins`, `shop.coins.one` |
 | Buy | `shop.price`, `shop.price.one`, `shop.today`, `shop.bought` |
 | Sell | `shop.each`, `shop.sell_one`, `shop.sell_all`, `shop.sold` |
-| Taking back | `shop.just_sold`, `shop.just_sold.card` |
+| Taking back | `shop.just_sold`, `shop.just_sold.card`; why not: `refuse.coins`, `refuse.bag_full`, **`refuse.no_room_all`** (new) |
 | Swap | `swap.give`, `swap.get`, `swap.line`, `swap.final`, `swap.enough`, `swap.enough.one`, `swap.unknown`, `swap.unknown.one` |
 | Why not, buying | `refuse.coins`, `refuse.coins.one`, `refuse.sold_out`, `refuse.sold_out.do`, `refuse.bag_full` |
 | Why not, selling | `refuse.favourite`, `refuse.sell_quest`, `refuse.sell_boss`, `refuse.sell_ground`, **`refuse.sell_little`** (new), `refuse.sell_nothing` |
 | Why not, swapping | `refuse.swap_three`, `refuse.favourite`, `refuse.bag_full` |
-| It closed | `refuse.shop_hit`: a hit on you or on Crumb, or you fell. Pushed away: no words, you see it |
+| It closed | `refuse.shop_hit`: a hit on you or on Crumb, or you fell. Too far away: no words, you see it |
 
-**New:** `refuse.sell_little`, *This is worth less than a coin.*
+**New:** `refuse.sell_little`, *This is worth less than a coin.* And `refuse.no_room_all`, *No room for all 12.*
 
 ## Slices
 
@@ -278,13 +281,16 @@ The request Swap, and `SavedCharacter.Known` with the second half of the save.
 | a stage 2 Stray Hand with a Tuning sold | take back | exactly that Thing, for 16 |
 | 12 Buttons sold, bag full since, 995 Buttons in it | take back | `NoRoom`: not 4 of them |
 | a row was 12 on their PC and is 13 now | take back 12 | `Changed`, and `Counter` is sent again |
-| 1 row | close by choice, open at once | no row |
-| 1 row, a hit at second 100 | open at second 160 | the row is there |
+| 1 row | close by choice at second 100, open at 160 | the row is there |
 | the same | open at second 160.1 | no row |
-| hits at second 100 and 130 | open at 165 | no row |
+| 1 row, the bag is full | close by choice, throw a pile away, open within 60 s, take back | it is in the bag |
+| 1 row, a hit at second 100 | open at second 160 | the row is there; at 160.1 it is gone |
+| closed by a hit at second 100, another hit at 130 | open at 165 | no row |
+| closed by a hit at 100 | `Counter` sent at 110 | it says 50 seconds are left |
 | hit at 100, opened at 120, hit at 130 | open at 185 | the row is there |
+| hit at 100, opened at 120, closed by choice at 130 | open at 185 | the row is there |
 | the hit is stopped by Armour or comes while nothing hurts them | | the shop stays open |
-| a friend pulls you 5.1 Blocks away | | shut, the row kept |
+| a friend pulls you 5.1 Blocks away, or you walk there | | shut, the row kept for 60 s |
 | you fall, and a friend gets you up within 60 s | open | the row is there |
 | 1 row | the connection breaks, come back at once | no row; the coins stay |
 | A and B both shop, A is hit | | A's is shut, B's is open |
@@ -337,8 +343,3 @@ Lower prices for a happy Resident (step 3) · Peg (2J) · the bun (2J) · "What 
 | Where the prices are | The order named `tools/balance.json` | `crafting-and-home.md` |
 | The Rest potion's stage | `Item.cs`: 1. Its price is that of stage 2 | 30 coins, as the table says |
 
-## For the Producer
-
-1. **Numbers:** one message to a Guest (`Counter`), six requests, four `Refusal`, one `Messages.Version`, one `SaveFile` version. The kinds of messages from a Guest are 1 to 51 now, those from the Host fill 64 to 127 but for 110 and 111.
-2. **Weapons from a boss cannot be sold, not even a second one.** I read "boss pieces" so, because the refusal in the drawing says *Keep it*. If they should be sold, each would bring 72.
-3. **Is money too easy?** Found weapons bring 72 coins: 12 Mobs' worth, or two potions and more. That follows from the sheet. Nobody has counted or played it.

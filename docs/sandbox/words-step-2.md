@@ -323,7 +323,7 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `shop.sell_one` | Sell 1 | |
 | `shop.sell_all` | Sell all {number} | |
 | `shop.just_sold` | Just sold | Over what you can buy back |
-| `shop.just_sold.card` | Same price, until you close the shop. | A sale can be taken back. If a hit closed the shop, it is still there for a minute |
+| `shop.just_sold.card` | Same price, until a minute after the shop closes. | A sale can be taken back, however the shop closed |
 | `shop.today` | {number} of 5 are still here for you today | Rest potion |
 | `shop.sold` | Sold: {item} | In the corner |
 | `shop.bought` | Bought: {item} | In the corner |
@@ -346,10 +346,11 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `refuse.sold_out.do` | There are new ones in the next Bright. | Under it |
 | `refuse.sell_ground` | Crumb has enough ground already. | Stone, soil, snow, sand |
 | `refuse.sell_boss` | This is a piece of a boss. Keep it. | |
+| `refuse.no_room_all` | No room for all {number}. | Taking back: only some of it would fit |
 | `refuse.sell_little` | This is worth less than a coin. | First tools, hammers, a hook, a Platform |
 | `refuse.sell_quest` | Somebody is waiting for this. | A thing of a Quest: the bun |
 | `refuse.sell_nothing` | You have nothing that Crumb would take. | Sell is empty |
-| `refuse.swap_three` | It takes 3 of the same kind. | A pile of 1 or 2, or Swap is empty |
+| `refuse.swap_three` | It takes 3 from one pile. | A pile of 1 or 2, or Swap is empty |
 | `refuse.peg_buys_nothing` | Peg only sells. Crumb takes everything. | You offer Peg something |
 | `refuse.shop_hit` | The shop closed, because somebody was hit. | You or the Resident |
 
@@ -619,7 +620,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 **Nobody has searched these.** I would leave most of them so: they are plain words for plain things.
 
 - **Plain words:** all Blocks and back walls; the materials that are not named above (jelly, honey, fur, claw, bone, sacking and so on); tree, pot, scrap heap, signpost and the other things of the World; the things of the *Lamplighter* set.
-- **To be searched:** *Midair Pause* (step 7b; Marketing does it). **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
+- ***Midair Pause*** (step 7b) is searched, and free. **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
 
 **Marketing has searched since:** *Wait For It*, *Brow Plate*, *Reel*, *Crumb*, *Peg*, *Boat* and *Apple Tree*. [All may stay](names-checked.md#step-2-names-marketing-2026-12-25).
 
@@ -628,7 +629,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | These two | Decided |
 |---|---|
 | *Patience* (to wear, step 2) and *Long Patience* (a boss) | The thing is now *Wait For It*. The key stays `item.patience` |
-| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | The first stays. The later one is now *Midair Pause,* **a working name until Marketing has searched it** |
+| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | The first stays. The later one is now *Midair Pause.* Marketing searched it on 2026-12-25: it is free |
 | *Hard Head* and *Wooden Head* (both step 2) | Both stay |
 
 ## 7. What is still open
