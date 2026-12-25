@@ -11,18 +11,39 @@ on:
       - "docs/sandbox/**"
       - "tools/**"
       - ".github/workflows/rules.yml"
+  # Started by hand with a name, it runs only the tests whose name contains it, on Linux, in about two minutes:
+  # gh workflow run rules.yml --ref BRANCH -f only=WorldTests
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Only the tests whose name contains this. Two names: A|FullyQualifiedName~B"
+        default: ""
 
 permissions:
   contents: read
 
-# A newer push to the same branch stops the older run.
+# A newer push to the same branch stops the older run. A few tests started by hand stop nothing and are not stopped.
 concurrency:
-  group: rules-${{ github.ref }}
+  group: rules-${{ github.ref }}${{ inputs.only && github.run_id }}
   cancel-in-progress: true
 
 jobs:
+  some:
+    if: inputs.only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Only the tests that were asked for
+        env:
+          ONLY: ${{ inputs.only }}
+        run: python3 tools/rules.py "$ONLY"
+
   rules:
+    if: ${{ !inputs.only }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,6 +77,7 @@ jobs:
 
   # Players have Windows, and some tests of real files run only there.
   windows:
+    if: ${{ !inputs.only }}
     runs-on: windows-latest
     timeout-minutes: 10
     steps:

@@ -46,7 +46,7 @@ namespace Lantern.Tests.Rules
             objects = harbour.Objects;
             visits = harbour.Visits;
             loose = harbour.Loose;
-            host = new WorldHost(truth, objects, loose, visits, lamps: harbour.Lamps, bosses: harbour.Bosses);
+            host = new WorldHost(harbour);
         }
 
         private Pc Connect(int player, float x = 160.5f, SavedCharacter character = null, int seed = 1)

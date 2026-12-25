@@ -7,7 +7,7 @@ new = 'if (false)'
 [[break]]
 name = "an object counts as ground"
 file = "game/Assets/Lantern/Rules/LooseGround.cs"
-old = '(objects == null || objects.IsFree(spot))'
+old = '(objects == null || objects.IsFree(spot) || objects[spot]?.Kind == ObjectKind.PipeMouth)'
 new = 'true'
 
 [[break]]

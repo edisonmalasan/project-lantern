@@ -67,6 +67,16 @@ namespace Lantern.Tests.Rules
                 if (!weapons.ContainsKey(special.Groups[1].Value))
                     weapons.Add(special.Groups[1].Value, Enum.GetValues(typeof(Rarity)).Cast<Rarity>()
                         .First(rarity => rarity > Rarity.Quiet && Odds.OfSpecial(rarity).B == int.Parse(special.Groups[2].Value)));
+            // What Great-Uncle Gulp gives, in one sentence and in the table of his weapons.
+            string gulp = Sheets.Read("docs/sandbox/boss-fights.md");
+            Match gifts = Regex.Match(gulp, @"\*(Soft Landing)\* and his four weapons are (\w+), stage 2");
+            Assert.IsTrue(gifts.Success, "The sheet does not say how rare Great-Uncle Gulp's gifts are.");
+            weapons.Add(gifts.Groups[1].Value, Named(gifts.Groups[2].Value));
+            foreach (ItemKind kind in Uncle.Prize.Weapons)
+            {
+                StringAssert.Contains($"| **{Item.Of(kind).Name}** (was ", gulp);
+                weapons.Add(Item.Of(kind).Name, Named(gifts.Groups[2].Value));
+            }
             Item[] items = Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Select(Item.Of).ToArray();
 
             foreach (Item item in items)

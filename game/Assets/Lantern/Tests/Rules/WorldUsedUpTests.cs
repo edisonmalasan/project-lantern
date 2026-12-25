@@ -11,8 +11,6 @@ namespace Lantern.Tests.Rules
     {
         private static SavedCharacter WithPotions(int many = 2) => With(new Stack(ItemKind.RestPotion, many), new Stack(ItemKind.Brick, 5));
 
-        private static Refusal AnswerTo(Pc pc) => (Refusal)pc.ToGuest.Sent.Last(message => message[0] == 71)[5];
-
         private Refusal Drinks(Pc pc, int place = 10)
         {
             Assert.AreEqual(Refusal.None, pc.Guest.UseUp(place, pc.Body));

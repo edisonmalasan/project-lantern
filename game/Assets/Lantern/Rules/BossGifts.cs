@@ -22,7 +22,7 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// The weapons bosses gave to one character, and the cards that lie open before them. There is no hurry to choose, and
+    /// What bosses gave to one character that they give only once, such as each weapon, and the cards that lie open before them. There is no hurry to choose, and
     /// however it ends, every win gives one weapon. The Host's; it belongs in the character's file beside the bag, so that
     /// a weapon and the choice it came from are saved together.
     /// </summary>
@@ -53,14 +53,22 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A boss is beaten and offers these. Only what this character was never given and does not have lies on a card. has
-        /// says what is in their bag.
+        /// says what is in their bag. Of more than two, rolls draws two.
         /// </summary>
-        public BossGift Offer(IReadOnlyList<ItemKind> weapons, Predicate<ItemKind> has)
+        public BossGift Offer(IReadOnlyList<ItemKind> weapons, Predicate<ItemKind> has, Rolls rolls = null)
         {
             ItemKind settled = Settle(has);
-            cards = weapons.Where(weapon => !given.Contains(weapon) && !has(weapon)).ToArray();
+            List<ItemKind> left = weapons.Where(weapon => !given.Contains(weapon) && !has(weapon)).ToList();
+            if (left.Count > MostCards && rolls == null)
+                throw new ArgumentNullException(nameof(rolls));
+            while (left.Count > MostCards)
+                left.RemoveAt(rolls.OneOf(Enumerable.Repeat(1, left.Count).ToArray()));
+            cards = left.ToArray();
             return new BossGift(settled, cards.Length == 0 ? MaterialInstead : 0);
         }
+
+        /// <summary>The special thing of a boss's first win. True only the first time in a character's life.</summary>
+        internal bool GivesOnce(ItemKind special) => given.Add(special);
 
         /// <summary>The weapon to give now, or None: they have chosen already, or it is on no card of theirs.</summary>
         public ItemKind Choose(ItemKind weapon)
@@ -73,7 +81,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// A PackedRecord with the letter G: how many weapons were given, and those by their numbers; how many cards lie
+        /// A PackedRecord with the letter G: how many things were given, and those by their numbers; how many cards lie
         /// open, and those in their order.
         /// </summary>
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
