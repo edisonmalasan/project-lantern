@@ -138,7 +138,7 @@ namespace Lantern.Rules
 
         /// <summary>For BossGround: whether there is room for such an object, and whether something holds it there.</summary>
         internal bool HasRoomFor(ObjectType type, Spot spot) => WorldObject.SpotsOf(spot, type.Width, type.Height)
-            .All(one => world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one) && !Lamps.Takes(one) && !Boxes.Takes(one));
+            .All(one => world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one));
 
         internal bool IsHeldAt(ObjectType type, Spot spot) => IsHeld(type, spot, type.Height);
 

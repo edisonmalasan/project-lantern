@@ -299,6 +299,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItDoesNotStandAsideInAHoleThatHasStillToBeFilled()
+        {
+            Put(8, 10);
+            ground.Remember(Place);
+            Dig(9, 8, 9);
+            ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
+
+            ground.GoesBack(new[] { Standing(9, 8) });
+            Assert.AreEqual((BlockKind.None, BlockKind.None), (At(9, 8), At(9, 9)), "Somebody stands in it.");
+            CollectionAssert.AreEqual(new[] { new Spot(7, 10) }, All(ItemKind.AppleTree));
+
+            ground.GoesBack(Nobody);
+            Assert.AreEqual((BlockKind.Silt, true), (At(9, 9), ground.IsWhole));
+        }
+
+        [Test]
         public void OverAnOldHoleItStandsInIt()
         {
             Dig(8, 7, 9);

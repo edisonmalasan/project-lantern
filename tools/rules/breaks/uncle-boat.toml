@@ -103,26 +103,14 @@ new = 'at, type.Width, type.Height'
 [[break]]
 name = "it stands on another object"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = ' && IsFree(one) && !Lamps.Takes(one)'
-new = ' && !Lamps.Takes(one)'
-
-[[break]]
-name = "it stands in a Street Lamp"
-file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = ' && !Lamps.Takes(one) && !Boxes.Takes(one)'
-new = ' && !Boxes.Takes(one)'
-
-[[break]]
-name = "it stands in a Grumpy Box"
-file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = ' && !Lamps.Takes(one) && !Boxes.Takes(one)'
-new = ' && !Lamps.Takes(one)'
+old = ' && IsFree(one)'
+new = ''
 
 [[break]]
 name = "it stands in a Block"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = 'world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one) &&'
-new = 'world.Contains(one) && IsFree(one) &&'
+old = 'world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one)'
+new = 'world.Contains(one) && IsFree(one)'
 
 [[break]]
 name = "what is to stand again is not written"
