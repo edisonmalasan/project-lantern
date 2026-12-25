@@ -1,0 +1,37 @@
+# The six older entries changed for the Sand Gulp (#87).
+
+[[break]]
+name = "a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.BuildsUp)'
+new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
+
+[[break]]
+name = "a weapon does not ask for a weak back"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
+new = 'fromBehind: false'
+
+[[break]]
+name = "a back is always on the left"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromBehind: FacesRight ? from < X : from > X'
+new = 'fromBehind: from < X'
+
+[[break]]
+name = "a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.BuildsUp)'
+new = '(MobAct)reader.ReadByte()'
+
+[[break]]
+name = "nobody is told of the last act"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(int)MobAct.BuildsUp)'
+new = '(int)MobAct.Sleeps)'
+
+[[break]]
+name = "a hit takes no health"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobState struck = it.Taking(damage, clock);'
+new = 'MobState struck = it;'
