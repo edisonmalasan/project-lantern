@@ -21,9 +21,20 @@ Suggested order after slice 0. Each slice includes its source, hand, Host, two G
 
 **Slice 0, the thread moves.** A use says how fast its player moved and what their thread was on. The Host allows the speed only if it saw that player on a thread within the last 0.3 s, and never more than 22 a second for damage. Steel: 100% to 150%, rounded once. Shot: the player's speed is added to the shot's. Spark: the use runs along the thread at 22. Flock: a tap on your own Helper calls it at 18. Each weapon brings only what is its own. After slice 0 the slices can start in any order, except where one names another.
 
-**Slice 0 checks (middle).** Extend `Use` with velocity and thread end. Use the Host's thread history at release, including exactly 0.3 s for Shot. Match the claimed end to the current or last released one. On mismatch or nonfinite velocity use the ordinary attack. Clamp the vector to length 22, no extra slack. Steel requires a live thread. Multiply by 1 + speed / 44 and round halves up. Shot adds the clamped vector, subject to each shot's cap. Spark needs a live thread and no aim or aim within 20° towards its end.
+**Slice 0 checks (middle).** Extend `Use` with velocity and thread end. Use the Host's thread history at release, including exactly 0.3 s for Shot. Match the claimed end to the current or last released one. On mismatch or nonfinite velocity use the ordinary attack. Clamp the vector to length 22, no extra slack.
 
-Append `ThreadTo.Helper` (7), owner and Helper number. Tap within 0.18 s, clear line, centres at most 6 apart. Recall the tapped walking Helper straight to its owner's moving centre. Sweep its body for ordinary attack damage once per enemy, no bite effects or Light. Stop at owner or first cover, resume ordinary following there. Ignore taps during recall, no further cooldown. This slice connects Kettle and Mice. Planted and hanging Helpers keep their own thread moves.
+| Class | What to try in slice 0 |
+|---|---|
+| Steel | Live thread only. Multiply by 1 + speed / 44 and round halves up. The Host already accepts hits all round. Draw and aim the full circle in Unity |
+| Shot | Add the clamped vector, then cap the resulting speed. Nine Skips uses `SkipStone.Fastest` (14 + 22 gives 28), Springbow 45 |
+| Spark | Live thread with no aim or aim within 20° towards its end. Run the ordinary Pocket Candle and Low Note along it. Leave their Big Sparks, Porch Light and Ten Drops unchanged |
+| Flock | Append `ThreadTo.Helper` (7), owner and Helper number. Connect Walking Kettle and Button Mice. Planted and hanging Helpers keep their own moves |
+
+**Spark arrival.** Follow the end while tied. If released in flight, finish at its last position. If the attached Mob or friend disappears before arrival, the light goes out. Candle hits the attached Mob. From a friend it leaps to the nearest visible enemy within 5, from a hook or other fixed end within 3. With none it goes out. Low Note strikes at full strength (26) within 1.5 of the end. Neither hurts a friend or hook. Camel Spit has its own rule in section 4.
+
+**Helper tap.** Release within 0.18 s with a clear line. A longer hold does nothing and never supports a swing. Measure centre to centre, at most 6 on the player's PC. The Host allows `MobBehind` (4) more, accepting 10 and refusing 10.01. Ignore a Helper boiling, flying from a kick, sitting beside a Ghost or already returning from a tap. No further cooldown.
+
+Recall straight to the owner's moving centre. Sweep the Helper's body for ordinary attack damage once per enemy, no bite effects or Light. Stop at owner or first cover and resume ordinary behaviour. A mouse keeps its load and errand. If the owner falls, stop there at once and apply the usual fall rules, including dropping the load for the owner.
 
 ### Rules shared by the seven
 
