@@ -535,8 +535,10 @@ namespace Lantern.Tests.Rules
         public void NothingIsBuiltInADoorwayUntilItsGroundIsBack()
         {
             OpenTheCrookedHouse(isDim: false);
-            Spot free = At(1, 2);
+            // In the left doorway, with something outside to hold on to.
+            Spot free = At(0, 2);
             truth[free] = new Block(BlockKind.None);
+            truth[At(-1, 2)] = new Block(BlockKind.Stone);
             // Holds the left doorway open.
             Comes(2, 1.5f);
             Comes(1, 9);
@@ -558,7 +560,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((BlockKind.None, WallKind.None), (truth[free].Kind, truth[free].Wall));
 
             Play(1);
-            builder.Guest.PlaceWall(free, WallKind.BuiltStone, builder.Body);
+            Assert.AreEqual(Refusal.None, builder.Guest.PlaceWall(free, WallKind.BuiltStone, builder.Body));
             Play(1);
             Assert.AreEqual(WallKind.BuiltStone, truth[free].Wall, "and then they may");
         }
