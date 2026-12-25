@@ -238,7 +238,15 @@ All `paint.*`, `refuse.paint` and `item.paint_pot*` stand in [the words of step 
 | The same colour | none |
 | None of that colour; none at all | `paint.none_of`; `paint.none` |
 
-**Missing, for the Writer:** `item.brush`, `item.roller`, `item.scraper`, each with `.card`; where they come from ("with your first pot of paint"); a first hint when the first pot is in the bag; *"That's kept for danger"*, which [the card](screens-two.md#paint-step-2-coatings-5a) says once.
+**From the Writer (2026-12-25), in the same table:**
+
+| For | Key | Good to know |
+|---|---|---|
+| The three tools | `item.brush`, `item.paint_roller`, `item.scraper`, each with `.card` | **Paint roller,** never only "Roller", wherever a thing is named: the Snow Roller is a weapon. On the card of colours, `paint.roller` stays "Roller" |
+| Where they come from | `for.paint_pot`, *A pot of paint, if you have none* | Not "with your first pot": a lost one comes with the next. [The test for "What is this for?"](ticket-ask-crumb.md) wants a source for every Item, and no table names one for these three. So each needs its **own line** there, in 2K-4 |
+| First hints, each once | `help.paint_bag`, then `help.paint`, then `help.paint_colour` | The tools come to lie behind the quick bar (`Bag.Lay`), so the first one points at the bag. It waits while the brush is still in `Owed` |
+| No danger colours | `paint.danger`, once on the card | It names the four, as none of them is to be seen there |
+| "9 of 12" | `craft.have_of` | From step 1 |
 
 ## Slices and proofs
 
@@ -249,7 +257,7 @@ Write the failing example first.
 | **2K-1 · Two bytes** | #89 merged | The whole table of [section 2](#2-what-becomes-of-it). Paint 27 is read, 28 and any coating are not. A Chunk of version 1 opens bare, one of 2 comes back equal, one of 3 is refused. File of the version before: World and character open. A fight broken off by a crash over a painted floor: the floor comes back painted. No number in `MadeWorldTests` changes. A real World without paint grows by less than 40 bytes a Chunk |
 | **2K-2 · The rules** | 1 | What takes paint, by a table over every `BlockKind`, `WallKind` and shape. Distance 5.0 yes, 5.01 no. Roller on a floor's edge: 6 walls, no floor. One pot and 31 Spots: 30, the lowest row first. 30 of the same colour: nothing taken. Scraper with no pot. A favourite stays shut |
 | **2K-3 · Host and Guests** | 2 | The tables of sections 6 and 9. A stroke of 81 Spots is one request and one `Painted`. No loose ground and no room looks again after a stroke. A forged window, colour or side is refused. 16 presses in a second after the saved ones: `TooFast`, and the Guest's picture is right again. Join, leave and come back with 17 left in a pot |
-| **2K-4 · Pot and tools** | 2; [2J](ticket-peg.md#slices) 3 | First pot from the shop, from the door, from the ground: three tools, once. Full bag: tools owed, later in the bag. Brush thrown away, next pot: a brush, no second roller. Crumb takes no tool. With 2J slice 6 together |
+| **2K-4 · Pot and tools** | 2; [2J](ticket-peg.md#slices) 3 | First pot from the shop, from the door, from the ground: three tools, once. Full bag: tools owed, later in the bag. Brush thrown away, next pot: a brush, no second roller. Brush, roller and scraper each say `for.paint_pot` as where they come from. Crumb takes no tool. With 2J slice 6 together |
 
 **Plant** (for `tools/rules/breaks`), at least these:
 
@@ -271,13 +279,13 @@ Write the failing example first.
 
 ## Still open
 
-Questions 1 and 6 are settled by the Producer (2026-12-25): furniture takes paint with the coatings in 5a; the numbers stand under "What is there already".
+Question 4 is settled by the Writer, 1 and 6 by the Producer (2026-12-25): furniture takes paint with the coatings in 5a; the numbers stand under "What is there already".
 
 | # | Question | Who | What I would do |
 |---|---|---|---|
 | 1 (settled) | [The sheet](machines-and-building.md#paint-step-2-coatings-step-5) lets paint go on furniture too, step 2 says Blocks and walls. When? | Producer | With the coatings in 5a. A `Thing` has a colour already, so it needs no new bytes for a Spot |
 | 2 | Scraper: one Spot, or 3 × 3? | whoever plays first | One. If going back to bare is a chore: 3 × 3 |
 | 3 | The look in section 10: strength at most 10, dull walls, plants left alone | Art Director | A picture of one room in six of the colours, by day and by lamp light |
-| 4 | The missing lines | Writer | – |
+| 4 (settled) | The missing lines | Writer | They stand in [the words](words-step-2.md#back-walls-and-paint) |
 | 5 | Three tools are three places in the bag. Too many? | UI/UX, after the first play | Leave it: each is picked by its number in the quick bar, and nobody has to carry them |
 | 6 (settled) | Numbers for Items, messages and versions | Producer | At the merge |

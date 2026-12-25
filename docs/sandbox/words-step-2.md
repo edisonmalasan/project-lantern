@@ -477,7 +477,7 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 | `refuse.wall_none` | You have nothing to make this wall from. | |
 | `help.wall_natural` | This wall gives nothing back | The hammer, in front of a natural wall |
 | `paint.title` | Paint | |
-| `paint.brush` | Brush | |
+| `paint.brush` | Brush | On the card of colours: the tool in your hand. In the bag it is `item.brush` |
 | `paint.roller` | Roller | |
 | `paint.scraper` | Scraper | |
 | `paint.sells` | {colour}: Peg sells it, {number} coins. | A colour you have no pot of |
@@ -487,6 +487,19 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 | `refuse.paint` | Paint does not hold here. | |
 | `item.paint_pot` | Pot of paint | Its colour stands beside it |
 | `item.paint_pot.card` | Enough for 30 Blocks or back walls. | |
+| `item.brush` | Paintbrush | |
+| `item.brush.card` | Paints one Block, or the wall behind it. | |
+| `item.paint_roller` | Paint roller | Not `item.roller`: there is a Snow Roller, a weapon |
+| `item.paint_roller.card` | Paints nine at once. It uses paint for nine, too. | |
+| `item.scraper` | Scraper | |
+| `item.scraper.card` | Takes paint off. You do not get it back. | |
+| `for.paint_pot` | A pot of paint, if you have none | "What is this for?": where brush, roller and scraper come from. Also true for a lost one |
+| `paint.danger` | Only danger is red, pink, violet or orange. | At the foot of the card of colours, the first time it is open |
+| `help.paint_bag` | Your paintbrush is in your bag | With the button of the bag. The first brush has come, and it is not in the quick bar |
+| `help.paint` | Hold to paint | First time the brush or the roller is in your hand |
+| `help.paint_colour` | Choose a colour | The same, once you have two colours. With the button for the next kind, held |
+
+"9 of 12" while you draw is `craft.have_of`, from step 1.
 
 The names of the colours are `colour.` and [their names](machines-and-building.md#the-27-colours). At a boss's place or the World's edge it is `refuse.protected`, *This has to stay.*
 

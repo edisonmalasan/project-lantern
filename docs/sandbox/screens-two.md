@@ -1183,7 +1183,7 @@ With **clips**, one box is enough. Blocks that may not have one get a small cros
 
 - **Each colour has a number, a name and a small pattern in its patch.** Two friends can say "twelve deep" and mean the same, whatever they see.
 - The Block under the frame shows the new colour **before** you press.
-- There is no red, pink, violet or orange, and the card says so once: *"Those four are kept for danger."*
+- There is no red, pink, violet or orange, and the card says so once, `paint.danger`: *"Only danger is red, pink, violet or orange."* It names them, as none of the four is on the card.
 - **Unseen Blocks** in build mode always have a thin broken outline for whoever holds a brush or scraper. Otherwise nobody could ever take the coating off.
 
 ### The Folding Yard (step 5a)
