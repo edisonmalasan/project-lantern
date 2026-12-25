@@ -138,6 +138,8 @@ namespace Lantern.Rules
         /// 3 is shared: the Doorknocker (#54) and the lands of fixed places (#66) both made it 3, and no player had had a
         /// game with either.
         /// 4: meadow soil, and Crumb of the larger World (#73).
+        /// 5 is shared: the first Armour (#76) and the ground of the Whitewood and the Dunes (#81), and no player had had a
+        /// game with either.
         /// </summary>
         public const ushort KnownKinds = 5;
 

@@ -84,10 +84,10 @@ new = '''            speed = Math.Min(speed, FastestDigging);
 [[break]]
 name = "QA 13: protected before air"
 file = "game/Assets/Lantern/Rules/Digging.cs"
-old = '''            : world[spot].Kind == BlockKind.Frame || isProtected != null && isProtected(spot) ? Refusal.Protected
+old = '''            : GroundOf(world[spot].Kind) == Ground.Shell || isProtected != null && isProtected(spot) ? Refusal.Protected
             : world[spot].Kind == BlockKind.None ? Refusal.NothingThere'''
 new = '''            : world[spot].Kind == BlockKind.None ? Refusal.NothingThere
-            : world[spot].Kind == BlockKind.Frame || isProtected != null && isProtected(spot) ? Refusal.Protected'''
+            : GroundOf(world[spot].Kind) == Ground.Shell || isProtected != null && isProtected(spot) ? Refusal.Protected'''
 
 [[break]]
 name = "14: the size is not turned"

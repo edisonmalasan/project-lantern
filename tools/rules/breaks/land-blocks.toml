@@ -1,0 +1,223 @@
+# The ground of the Whitewood and the Singing Dunes (#81, slice 1).
+
+[[break]]
+name = "snow is loose"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'n', Ground.Loose"
+new = "'n', Ground.Firm"
+
+[[break]]
+name = "snow is natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.Snow, isNatural: true)'
+new = 'ItemKind.Snow)'
+
+[[break]]
+name = "snow holds its shape"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.Snow, isNatural: true)'
+new = 'ItemKind.Snow, isNatural: true, falls: true)'
+
+[[break]]
+name = "frozen soil is firm"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'z', Ground.Firm"
+new = "'z', Ground.Loose"
+
+[[break]]
+name = "frozen soil is natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.FrozenSoil, isNatural: true)'
+new = 'ItemKind.FrozenSoil)'
+
+[[break]]
+name = "ice is firm"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'I', Ground.Firm"
+new = "'I', Ground.Loose"
+
+[[break]]
+name = "ice gives ice"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '1, ItemKind.Ice,'
+new = '1, ItemKind.FrozenSoil,'
+
+[[break]]
+name = "ice is natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.Ice, isNatural: true)'
+new = 'ItemKind.Ice)'
+
+[[break]]
+name = "sand is loose"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'a', Ground.Loose"
+new = "'a', Ground.Firm"
+
+[[break]]
+name = "sand falls"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'a', Ground.Loose, 1, ItemKind.Sand, isNatural: true, falls: true)"
+new = "'a', Ground.Loose, 1, ItemKind.Sand, isNatural: true)"
+
+[[break]]
+name = "raw sandstone is firm"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'u', Ground.Firm"
+new = "'u', Ground.Loose"
+
+[[break]]
+name = "raw sandstone is natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.Sandstone, isNatural: true)'
+new = 'ItemKind.Sandstone)'
+
+[[break]]
+name = "packed sand is loose"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'A', Ground.Loose"
+new = "'A', Ground.Firm"
+
+[[break]]
+name = "packed sand gives sand"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'A', Ground.Loose, 1, ItemKind.Sand"
+new = "'A', Ground.Loose, 1, ItemKind.Sandstone"
+
+[[break]]
+name = "packed sand holds its shape"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'A', Ground.Loose, 1, ItemKind.Sand, isNatural: true)"
+new = "'A', Ground.Loose, 1, ItemKind.Sand, isNatural: true, falls: true)"
+
+[[break]]
+name = "cut sandstone is handmade"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.CutSandstone)'
+new = 'ItemKind.CutSandstone, isNatural: true)'
+
+[[break]]
+name = "no pick opens clear ice"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'j', Ground.Shell, null"
+new = "'j', Ground.Shell, 3"
+
+[[break]]
+name = "light goes through clear ice"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'j', Ground.Shell, null, letsLightThrough: true)"
+new = "'j', Ground.Shell, null)"
+
+[[break]]
+name = "clear ice is protected, not too hard"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = 'GroundOf(world[spot].Kind) == Ground.Shell'
+new = 'world[spot].Kind == BlockKind.Frame'
+
+[[break]]
+name = "the new walls are known"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = 'NewestWall = WallKind.Sandstone'
+new = 'NewestWall = WallKind.FrozenSoil'
+
+[[break]]
+name = "snow is placed as itself"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'Many, BlockKind.Snow)'
+new = 'Many, BlockKind.Ice)'
+
+[[break]]
+name = "sand is placed as itself"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'Many, BlockKind.Sand)'
+new = 'Many, BlockKind.Ice)'
+
+[[break]]
+name = "raw sandstone is placed as itself"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'Many, BlockKind.Sandstone)'
+new = 'Many, BlockKind.Ice)'
+
+[[break]]
+name = "cut sandstone is placed as itself"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'Many, BlockKind.CutSandstone)'
+new = 'Many, BlockKind.Ice)'
+
+[[break]]
+name = "a place holds many of the new Blocks"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'Many, BlockKind.FrozenSoil)'
+new = 'Some, BlockKind.FrozenSoil)'
+
+[[break]]
+name = "snow counts for its land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'BlockKind.Snow, '
+new = ''
+
+[[break]]
+name = "ice counts for its land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'BlockKind.Ice, '
+new = ''
+
+[[break]]
+name = "frozen soil counts for its land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = ', BlockKind.FrozenSoil'
+new = ''
+
+[[break]]
+name = "sand counts for its land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'BlockKind.Sand, '
+new = ''
+
+[[break]]
+name = "raw sandstone counts for its land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'BlockKind.Sandstone, '
+new = ''
+
+[[break]]
+name = "packed sand counts for its land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = ', BlockKind.PackedSand'
+new = ''
+
+[[break]]
+name = "300 make a Whitewood"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'LandKind.Whitewood, LandLine.Large, 300'
+new = 'LandKind.Whitewood, LandLine.Large, 299'
+
+[[break]]
+name = "300 make the Dunes"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'LandKind.SingingDunes, LandLine.Large, 300'
+new = 'LandKind.SingingDunes, LandLine.Large, 301'
+
+[[break]]
+name = "the Whitewood goes before the Meadow"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'LandKind.Whitewood, LandLine.Large'
+new = 'LandKind.Whitewood, LandLine.Meadow'
+
+[[break]]
+name = "the Dunes go before the Meadow"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'LandKind.SingingDunes, LandLine.Large'
+new = 'LandKind.SingingDunes, LandLine.Meadow'
+
+[[break]]
+name = "snow does not go before sand of a larger share"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'LandKind.Whitewood, LandLine.Large'
+new = 'LandKind.Whitewood, LandLine.Small'
+
+[[break]]
+name = "cut sandstone counts for no land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = ', BlockKind.PackedSand'
+new = ', BlockKind.PackedSand, BlockKind.CutSandstone'

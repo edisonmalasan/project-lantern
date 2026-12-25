@@ -78,7 +78,14 @@ namespace Lantern.Rules
         MeadowSoil = 67,
         // 68 to 83 are given out, to #70 and #74.
         LamplighterCoat = 84,
-        LamplighterBoots = 85
+        LamplighterBoots = 85,
+        // 86 to 89 are the Item Programmer's.
+        Snow = 90,
+        FrozenSoil = 91,
+        Ice = 92,
+        Sand = 93,
+        Sandstone = 94,
+        CutSandstone = 95
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -183,7 +190,15 @@ namespace Lantern.Rules
             // 68 to 83 are not here yet.
             null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
+            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
+            // Nor 86 to 89.
+            null, null, null, null,
+            new Item(ItemKind.Snow, "Snow", ItemGroup.Block, 1, Many, BlockKind.Snow),
+            new Item(ItemKind.FrozenSoil, "Frozen soil", ItemGroup.Block, 1, Many, BlockKind.FrozenSoil),
+            new Item(ItemKind.Ice, "Ice", ItemGroup.Block, 1, Many, BlockKind.Ice),
+            new Item(ItemKind.Sand, "Sand", ItemGroup.Block, 1, Many, BlockKind.Sand),
+            new Item(ItemKind.Sandstone, "Raw sandstone", ItemGroup.Block, 1, Many, BlockKind.Sandstone),
+            new Item(ItemKind.CutSandstone, "Cut sandstone", ItemGroup.Block, 1, Many, BlockKind.CutSandstone)
         };
 
         public readonly ItemKind Kind;

@@ -180,10 +180,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OnlyRubbleFalls()
+        public void OnlyRubbleAndSandFall()
         {
             foreach (BlockKind kind in System.Enum.GetValues(typeof(BlockKind)))
-                Assert.AreEqual(kind == BlockKind.Rubble, BlockType.Of(kind).Falls, kind.ToString());
+                Assert.AreEqual(kind == BlockKind.Rubble || kind == BlockKind.Sand, BlockType.Of(kind).Falls, kind.ToString());
         }
     }
 }
