@@ -131,12 +131,18 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Hangs | From a ceiling of stone or ice, 4 to 14 above the ground, two or three together among real icicles. **Real ones drip, it does not** |
-| The warning | Somebody is within 1.5 to the side below it: it trembles, rings, and its point glows: 0.6 s |
-| **It falls** | Straight, at 20, hurts once. Then it sticks in the ground for 2 s, shut |
-| **While it sticks** | It is a hook for the thread and a step 1.2 high. It can be hit |
-| Then | It opens, flies up at 6 to the nearest ceiling within 12, and hangs again. In flight it hurts nobody. No ceiling: it flies to and fro, 4 up, until it is hit or finds one |
+| Hangs | Two or three together among real icicles. **Real ones drip, it does not.** The ceiling must be stone, hard stone or ice, natural or placed. Clear ice and other materials do not count. Measure **4 to 14** from the underside of the ceiling to the first surface below that carries feet, including a Platform. Both limits count |
+| The warning | A standing player below it, in clear view and on whose screen it appears, sets it off. Measure from its point to the player's middle, up to 1.5 to either side and 12 down. It trembles, rings and its point glows for **0.6 s**. It stays over the same Spot even if the player moves |
+| **It falls** | Straight down at 20 to the first surface that carries feet. **Only a full warning makes the fall hurt.** The falling point hits each player once for 26. If the ceiling Block goes before release, even during the warning, it falls at once without hurting anybody |
+| **While it sticks** | After either fall it stays shut for **2 s**. It can be hit. Its top is a step 1.2 high and a hook. Hold to swing. A tap never pulls the bat. With [the Reel](world.md#the-reel-step-2) you fly to the hook as usual. No thread takes it while it hangs, warns, falls or flies |
+| **When it opens** | It needs room for the open body, 1.6 wide and 0.8 high. If the 2 s end in a shaft 1 wide, the hook and step stay until it fits. Open as soon as there is room, without another wait. Opening or defeat ends the step and every thread on it together |
+| Support dug away | The step and hook go at once. Open immediately if there is room. Otherwise fall shut without hurting anybody and stick for a fresh 2 s on landing |
+| **Flying up** | Fly at 6 to the nearest suitable ceiling within 12 and hang again. A hit on the way up still takes health. If it survives, it keeps going. If that ceiling goes, look again. Flight never hurts anybody |
+| **No ceiling** | Fly to and fro at 6, aiming for a height of 4 above where it opened. Stay within 4 to either side of that place. Turn sooner at a wall. Keep looking for a ceiling throughout. On finding one, fly to it at once |
+| Hit while searching | If it survives, it shuts and falls straight from there, harmlessly. It sticks for 2 s as usual. So you can bring down a step for a friend |
 | Drops | 1 ice. Special: *Icicle*, the weapon, 1 in 25 |
+
+**Tests for #85.** A Platform 4 below the ceiling counts even though the point hangs lower. At 14 it still counts, at 3 or 15 there is no perch. Replace ice with clear ice and the perch is gone. Dig the ceiling at 0.59 s and take no damage. Leave it in place and two players in the path each take 26 once. In a narrow shaft two threads still hold after 2 s. Widen it and both let go. Dig the floor after 1 s with and without room to open. Hit a searching bat and stand under it safely. Hit one flying to a ceiling and it keeps flying.
 
 ### Summer Beetle
 
