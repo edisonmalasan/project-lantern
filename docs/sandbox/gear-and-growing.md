@@ -48,7 +48,8 @@ By the Game Designer, 2026-12-25, at the user's wish: *"there are different slot
 4. **"Wear" in the list** puts it into the first free place that does something; "Wear for looks" is the second line. If only one place fits, it swaps at once. If several fit and none is free, as with Accessories, it asks which one to swap, and never just refuses.
 5. **A closed place takes nothing,** neither a real one nor its looks place.
 6. **An Accessory can be worn in all three sets:** "Wear in every set" in its list puts it into the same place of each. A set that already has two of its kind is left as it is, and named. A favourite mark means only: never sort, store, sell or throw away.
-7. **All of it belongs to the character** and goes with them into any World. *Empty Hands* drops everything in this table except the vaults, coins and what takes no place.
+7. **A single piece may be put on or taken off at any time,** also in a boss's fight and as a Ghost. Only changing a whole [saved set](screens-two.md#saved-sets-step-4) has to wait. Tools may be taken off too. With a full bag, taking off says no and changes nothing; swapping always works.
+8. **All of it belongs to the character** and goes with them into any World. *Empty Hands* drops everything in this table except the vaults, coins and what takes no place.
 
 **Special shots, in order.** You shoot from the first of the four that is not empty. When it runs out, more of the same kind move up from the bag; if there are none, the next place takes over; after the last come plain shots, which are free. **Z** with a Shot weapon in your hand goes on to the next of the four, then to plain shots, then round again. So the best shots can be kept for the boss.
 

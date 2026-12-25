@@ -194,11 +194,42 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 | No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 13 | **Washing Line** | Shot 2 | 0.1 | flies | 0.56 | 1.5 | 14 | 20 | 8 to each side | Pegs fly 24 a second and hold in any Block. The line hangs 10 s, one at a time. Whoever runs into it: 10 damage, and a small Mob lies for 1 s, the same one once in 3 s. It carries players and bounces them 3 Blocks. Hit it: everybody on it goes up 5 |
-| 23 | **Porch Light** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 11 | 16 | 8 | A tap sends one moth. Hold: hang the lamp, one at a time, free. It gathers a moth a second, 8 at most; a click off sends them all, 5 damage each. Big Spark, 3 Light: eight moths at once, 7 each. A friend as the light: moths stop 3 small thrown things |
+| 23 | **Porch Light** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 11 | 16 | 8 | A tap sends one moth. Hold: hang the lamp, one at a time, free. It gathers a moth a second, 8 at most; a click off sends them all, 5 damage each. Big Spark, 3 Light: eight moths at once, 7 each. A friend as the light: moths stop 3 small thrown things. [Exactly](#porch-light-exactly) |
 | 33 | **Button Mice** | Flock 2 | 0.2 | 0.1 | 0.7 | 3 × 1 | 4 | 0 | run 8, jump 3 | Three mice, one helper key. Every 8th bite on one Mob, all mice counted: one more of its material, once for each Mob. Fetch what lies within 10. On your thread they run 14 and carry one stack |
 | 41 | **Under Glass** | Shot 2 | 0.16 | flies | 0.84 | 1 | 21 | 20 | 10, in an arc | One jar at a time. A small Mob is caught for 6 s or until the jar has had 5 hits; each hit rings: 4 damage to all within 3 Blocks. On a big one or a boss it sits for 6 s and rings the same. You drag it at 6 a second |
 | 42 | **Bell Pull** | Spark 2 | 0.3 | 0.1 | 0.44 | 1.2 | 26 | 0 | 6, a ring of 1.5 round the target | Big Spark, 3 Light: every lit lamp in view, 8 at most, strikes what stands within 2.5 Blocks of it for 65, a target once. A friend who pulls within 0.5 s makes them flash twice, the second time for half |
 | 43 | **Sleepy Bells** | Flock 2 | 0.4 | 0.1 | 1.5 | 3 × 0.5 | 8 | 0 | any ceiling up to 12 above | Three bells, one helper key. Each sees what passes within 1.5 to the side, falls 20 a second and is back up after 1.4 s. No ceiling: they hop beside you, 5 damage. Ring one from a thread and all drop at once |
+
+#### Porch Light, exactly
+
+By the Game Designer, 2026-12-25, for ticket 2O. First guesses, not played. [The rules for all weapons](first-weapons.md#2-rules-for-all-nine) hold.
+
+| | |
+|---|---|
+| **A tap** | One moth, 11 a second, 8 Blocks far, straight where you aim; that it flutters is only drawn. 11 damage on one target and 1 Light. Through Platforms, not through Blocks |
+| **Hanging the lamp** | Still held 0.4 s after that moth, and the lamp hangs **in the air where your middle is.** It needs nothing to hang on and stays there; the Blocks round it do not matter. One for each player. Friends and Mobs pass through it, and nobody can hit it |
+| **It gathers** | A moth a second, 8 at most. You see and count them |
+| **It shines** | 6 Blocks, for the picture only. It is no lit lamp: Mobs appear as before, no room counts by it, and *Lamplighter* does not |
+| **While it hangs** | A tap goes on sending single moths |
+| **Click it off** | The next hold of 0.4 s, from up to 32 Blocks away, through walls too. The lamp is gone, and all its moths rush to **the next light**, below. The hold after that hangs a new one |
+| **The next light** | 1. A friend, if your thread is on them. 2. The Mob or boss you hit last with any weapon, in the last 10 s, if it lives and is within 16 Blocks of the lamp. 3. The enemy nearest to the lamp within 8, in clear view of it. **4. Nobody at all: the lamp comes to where you are now, with all its moths.** So a hold never wastes them |
+| **The rush** | 14 a second, 0.08 s apart, one after the other on the same way. Round Blocks, as Mobs that float find theirs, for 3 s at most; what has not arrived then is lost. 5 damage each, and **1 Light for the whole rush** |
+| **The target is gone** | The others take the enemy nearest to them within 8, in clear view; none, and they are lost |
+| **It goes out,** and its moths are lost | when you fall, are more than 32 Blocks away, no longer carry the weapon or leave, at a restart, and when the World closes. Never by time. It is not saved |
+
+**A friend as the light:**
+
+- The moths fly to the friend as in the rush, if they are within 16 Blocks of the lamp, and circle them for **10 s**.
+- They stop **[small thrown things](weapons-and-rarity.md#hits):** each one that would hit the friend, **3 in all**, and never more than moths came. Each stopped thing takes one of the three with it. After the third, or after 10 s, they fly off.
+- One swarm for each friend; a new one takes the place of the old one.
+- They hurt nobody and do not shine.
+- **The friend's own PC decides** what was stopped, as it decides what hits them, and tells the Host, which takes the thing out of the World.
+
+**Big Spark** (Heal held with attack, as for every Spark weapon): 3 Light, eight moths from your hand at once, 7 damage each, by the rules of the rush with your hand as the lamp; without any target they fly straight on, 8 Blocks. It comes with the Big Spark of all Spark weapons, not with this ticket.
+
+**Who decides:** taps are shots, as always. **The lamp, its moths and the rush are the Host's,** as with all that stands and knows its owner. Holding is one message, and the Host answers with what became of it.
+
+**Tests:** held 0.39 s: one moth, no lamp; 0.41: both. Clicked after 3.5 s: 3 moths, 15 damage, 1 Light. After 60 s: 8. The Mob hit last is 17 away and another is 7 from the lamp: the other. Nobody there: the lamp hangs at the player with the same count. The target dies from the third of eight: five go on to the next. A wall between lamp and target with a way round: they arrive. Shut in: lost after 3 s. A friend with two moths: two things stopped, the third hits. A Moth Lamp's fan of moths at that friend: three stopped. A Downpipe's water: not stopped. A Guest hangs the lamp on the bad connection and falls at once: it is gone on both sides.
 
 **The seven of the lands** (2026-12-25), also step 2, all of stage 2. They are found where their land is; of the drops each is 1 in 25 and certain at the 50th.
 
@@ -266,10 +297,10 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 | – | **Gem Lamp, star** | Spark 3 | 0.04 | flies | 0.46 | 2 | 17 | 30 | 9 | Goes through three. Big Spark: through all, 85 |
 | – | **Gem Lamp, square** | Spark 3 | 0.1 | flies | 0.74 | 1.2 | 37 | 0 | 8 | 5 a second, 1.5 wide. Big Spark: 3 wide, 185, it pushes small Mobs along |
 | – | **Back Stove** | Flock 3 | 0.2 | 0.1 | 0.2 | 2 | 9 | 0 | 4 on your back; put down 6 | Put down: 12 a hit, Burning. On your back you run a tenth slower. E on it: cook |
-| – | **Pond on a Stick** | Steel 2 | 0.3 | 0.16 | 0.54 | 1 | 36 | 15 | 2.2 | Its head keeps the last thing it hit for 10 s. Stone, brick: 45. Spring, bed: throws 5 up. Wheel: rolls on 6 far. Wax, silt: Stuck |
-| – | **Stay There** | Shot 2 | 0.08 | flies | 0.42 | 2 | 12 | 5 | 12 | Pushes 2. A small Mob that touches a wall within 0.5 s hangs there for 2 s, once in 6 s |
-| – | **Ten Drops** | Spark 2 | 0.2 | flies | 1.46 | 10 × 0.6 | 5 | 0 | 8 | Ten drops, each another target; what is left over joins in on the nearest, 6 on one at most. On a thread one more lights every 0.3 s |
-| – | **Little Uncle** | Flock 2 | 0.3 | 0.2 | 0.5 | 1 | 12 | 0 | 1.6 | Deep hole: a guard, 90 health, Mobs go for him. Flat: a bridge up to 6 long, it hits nobody. Round: a ball, 8 a second. Stays until called back |
+| – | **Pond on a Stick** | Steel 2 | 0.3 | 0.16 | 0.54 | 1 | 36 | 15 | 2.2 | Its head keeps the last thing it hit for 10 s, never a Mob. Stone, brick: 45. Bed: throws 5 up. Tree, wheel: rolls on 6 far. Wax, silt: Stuck. [All shapes](uncle-weapons.md#3-pond-on-a-stick) |
+| – | **Stay There** | Shot 2 | 0.08 | flies | 0.42 | 2 | 12 | 5 | 12 | Pushes 2. A small Mob that touches a wall within 0.5 s hangs there for 2 s, once in 6 s. [Exactly](uncle-weapons.md#1-stay-there) |
+| – | **Ten Drops** | Spark 2 | 0.2 | flies | 1.46 | 10 × 0.6 | 5 | 0 | 8 | Ten drops, each another target; what is left over joins in on the nearest, 6 on one at most. On a thread one more lights every 0.3 s, 5 at most. [Exactly](uncle-weapons.md#2-ten-drops) |
+| – | **Little Uncle** | Flock 2 | 0.3 | 0.2 | 0.5 | 1 | 12 | 0 | 1.6 | Deep hole: a guard, 90 health, Mobs go for him. Wide: a bridge up to 6 long, it hits nobody. Round: a ball, 8 a second. Otherwise a little hill. Stays until called back. [Exactly](uncle-weapons.md#4-little-uncle) |
 | – | **Left Hanging** | Steel 3 | 0.1 | 0.12 | 0.28 | 2 | 20 | 50 | 2.0 | A swing hangs 3 s and hits each Mob once for 20. Six hang at most, one Mob takes three of them a second |
 | – | **Flash Pan** | Shot 3 | 0.3 | flies | 0.96 | 0.8 | 44 | 0 | 5, 70 degrees wide | Small Mobs stand still for 0.6 s, large ones 0.2, bosses not. The picture: one for each new Mob |
 | – | **Negative** | Spark 3 | 0.04 | flies | 0.46 | 2 | 22 | 0 | 8 | Hold, 3 Light: a square 6 × 6 for up to 8 s. 45 when it opens, 65 when you close it. Our warnings stay as they are in it |
