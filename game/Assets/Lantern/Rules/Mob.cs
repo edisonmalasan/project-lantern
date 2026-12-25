@@ -397,6 +397,21 @@ namespace Lantern.Rules
             LooseEndLine()
         };
 
+        private static readonly Mob CamelFront = Half(front: true), CamelBack = Half(front: false);
+
+        private static Mob Half(bool front) => new Mob(MobKind.PantomimeCamel, "Pantomime Camel", stage: 2,
+            health: 20, hits: 2, hit: 26, width: 1, height: front ? 1.9f : 1.4f, speed: front ? 5 : 6,
+            warning: front ? 0.7f : 0.6f, rest: 1.6f, restAfterWall: 1.6f, sight: 12, threadSight: 0,
+            coins: 0, material: ItemKind.None, second: ItemKind.None, special: ItemKind.None);
+
+        internal Mob InForm(MobForm form) => form switch
+        {
+            MobForm.Whole => this,
+            MobForm.Front when Kind == MobKind.PantomimeCamel => CamelFront,
+            MobForm.Back when Kind == MobKind.PantomimeCamel => CamelBack,
+            _ => throw new ArgumentException("That Mob has no such form.", nameof(form))
+        };
+
         private static Mob LooseEndLine()
         {
             var arm = new ArmShape(far: 4, high: 1, lasts: 0.2f);

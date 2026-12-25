@@ -44,6 +44,8 @@ namespace Lantern.Rules
                 return;
             bool coinsOnly = LeavesCoinsOnly(it, byHelper);
             var participants = takingPart.Distinct().ToList();
+            if (!LastHalf(mob, participants))
+                participants.Clear();
             bool last = LastTrack(mob, participants, out var earlier);
             GiveBack(mob);
             foreach (int player in participants.Concat(earlier))
@@ -171,6 +173,7 @@ namespace Lantern.Rules
         {
             ReleaseCamel(mob);
             camels.Remove(mob);
+            halves.Remove(mob);
             MobsThere.Remove(mob);
             if (tracks.Remove(mob, out TrackPack pack))
                 pack.Gone(mob, clock);

@@ -91,6 +91,8 @@ namespace Lantern.Rules
             MobBurnt?.Invoke(mob, owner, damage);
             if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                 MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));
+            else if (MobsThere.Has(mob))
+                SplitCamel(mob);
         }
 
         // ---- The flames that leap

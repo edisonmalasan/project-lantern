@@ -293,3 +293,165 @@ name = "only the middle of the player stops at cover"
 file = "game/Assets/Lantern/Rules/Camel.cs"
 old = "high + body.Height - CellCast.Hair"
 new = "high - CellCast.Hair"
+
+[[break]]
+name = "the front loses the odd point"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "(it.Health + 1) / 2"
+new = "it.Health / 2"
+
+[[break]]
+name = "forty still holds together"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Health > it.Line.Health / 2"
+new = "it.Health >= it.Line.Health / 2"
+
+[[break]]
+name = "it splits one point early"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Health > it.Line.Health / 2"
+new = "it.Health > it.Line.Health / 2 + 1"
+
+[[break]]
+name = "one point leaves a lifeless back"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (it.Health > 1)"
+new = "if (it.Health > 0)"
+
+[[break]]
+name = "the front comes off on the wrong side"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "MobForm.Front, it.FacesRight,"
+new = "MobForm.Front, !it.FacesRight,"
+
+[[break]]
+name = "the back has as many points as the front"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "!it.FacesRight, it.Health / 2"
+new = "!it.FacesRight, (it.Health + 1) / 2"
+
+[[break]]
+name = "both halves stand in the middle"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "(it.Line.Width - line.Width) / 2"
+new = "0"
+
+[[break]]
+name = "the back hangs above the floor"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Y - (it.Line.Height - line.Height) / 2"
+new = "it.Y"
+
+[[break]]
+name = "the halves go at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "half.Doing(MobAct.Rests, clock)"
+new = "half.Doing(MobAct.Goes, clock)"
+
+[[break]]
+name = "the halves take two places"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "|| counted.Add(fight)"
+new = "|| fight != null"
+
+[[break]]
+name = "only the front uses a place"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (MobSpawning.IsNear(player, body)"
+new = "if (MobsThere[id].Form != MobForm.Back && MobSpawning.IsNear(player, body)"
+
+[[break]]
+name = "the original hitter loses their share"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "RememberCamel(fight, TakingPart.Of(id, clock));"
+new = ""
+
+[[break]]
+name = "the first half pays already"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (--fight.Left != 0)"
+new = "if (--fight.Left < 0)"
+
+[[break]]
+name = "only the last hitter gets a share"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "RememberCamel(fight, players);"
+new = "fight.Characters.Clear(); RememberCamel(fight, players);"
+
+[[break]]
+name = "the front kicks after pulling"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.Form != MobForm.Front && InKick(it).Any()"
+new = "InKick(it).Any()"
+
+[[break]]
+name = "the back also casts"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (it.Form == MobForm.Back)"
+new = "if (it.Form == MobForm.Whole && it.Line.Width == 1)"
+
+[[break]]
+name = "the back ignores the edge"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "!MobWalking.CanStand(world, it.Line, at)"
+new = "!MobWalking.HasRoom(world, it.Line, at)"
+
+[[break]]
+name = "the back runs into a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "!MobWalking.CanStand(world, it.Line, at)"
+new = "!world[new Spot(column, row - 1)].CarriesFeet"
+
+[[break]]
+name = "the back stops instead of turning"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "it.At(it.X, it.Y, !it.FacesRight)"
+new = "it.At(it.X, it.Y, it.FacesRight)"
+
+[[break]]
+name = "the back keeps its buttons"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "it.Form != MobForm.Back && Meets(Stripe(it))"
+new = "Meets(Stripe(it))"
+
+[[break]]
+name = "the back kicks two away"
+file = "game/Assets/Lantern/Rules/Camel.cs"
+old = "reach = it.Form == MobForm.Back ? 1.5f : 2"
+new = "reach = 2"
+
+[[break]]
+name = "the Host accepts invented buttons"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "MobsThere[target.Number].Form == MobForm.Back ? (Body?)null : "
+new = ""
+
+[[break]]
+name = "a fire cannot split the Camel"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "SplitCamel(mob);"
+new = "{ }"
+
+[[break]]
+name = "the halves look whole to a Guest"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write((byte)mob.Form);"
+new = "writer.Write((byte)0);"
+
+[[break]]
+name = "a Guest accepts a form of another kind"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Mob.Of(kind).InForm(form);"
+new = ""
+
+[[break]]
+name = "the front walks at the old speed"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "speed: front ? 5 : 6"
+new = "speed: front ? 3 : 6"
+
+[[break]]
+name = "the back falls behind"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = "speed: front ? 5 : 6"
+new = "speed: front ? 5 : 5"
