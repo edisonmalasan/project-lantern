@@ -352,7 +352,8 @@ namespace Lantern.Tests.Rules
             var wren = new SavedCharacter(Guid.NewGuid(), "Wren", new Bag());
             saved.Visits.Enter(wren, Guid.NewGuid());
             var saver = new Saver(new Saves(disk), wren, saved);
-            Fight(HostOf(saved), Uncle.Number, new Area(28, 5, 10, 10));
+            WorldHost host = HostOf(saved);
+            Fight(host, Uncle.Number, new Area(28, 5, 10, 10));
             foreach (int x in new[] { 31, 35 })
             {
                 Dig(saved, x, 9);
@@ -367,6 +368,10 @@ namespace Lantern.Tests.Rules
                 Put(saved, x, 10, BlockKind.Glass);
             }
             Put(saved, 35, 9);
+            // And it is over before the file is written.
+            host.SetBoss(host.BossNow(Uncle.Number).Value.In(BossPhase.Beaten, 1));
+            host.GroundGoesBackNow();
+            Assert.AreEqual(before, Blocks(saved));
             saver.Finish(Evening);
             Assert.IsTrue(saving.IsOver);
 
