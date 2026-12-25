@@ -359,8 +359,8 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 | You have a room | *"I could bake, if I had a roof. I'm not hinting."* | *"Walls, back walls, a door, light, table, chair. Then I move in."* |
 | A Forge 2 stands | *"Dig down far enough, and the earth turns to brass. Truly."* | *"Bring brass from the Sunk City below. Build a Forge 2."* |
 | Old Hush | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* |
-| The Ringing Wood, only until step 3 | *"There's a small wood in the snow. It rings. There's no wind."* | *"In the Whitewood, play back the wood's tune on its icicles."* |
-| Old Sandglass, only until step 3 | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | *"Find Old Sandglass in the Dunes. Keep a wall beside it."* |
+| The Ringing Wood, only until step 3 | *"There's a small wood in the snow. It rings. There's no wind."* | *"Look for the ringing wood beside the frozen fall."* |
+| Old Sandglass, only until step 3 | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | *"Look for the flash in the Dunes, near the Meadow."* |
 | The Last Bite, in a World with the Bad Orchard | *"The apples in that orchard are bigger than my oven. And moving."* | *"Bite into Good Apples in the Bad Orchard's caves. Three of them."* |
 | The Raw Nerve, in a World with the Throat | *"A customer says the ground yawned at her. She yawned back."* | *"In the Throat, pull Sore Teeth with your thread. Three of them."* |
 | Put Together Wrong | *"Somebody at the Library wants bones. I sent a ham bone."* | *"Ring at the Library's door in the Dim. Pick up loose bones."* |

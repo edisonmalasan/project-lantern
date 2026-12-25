@@ -121,7 +121,8 @@ namespace Lantern.Rules
         WhiteHide = 113,
         Claw = 114,
         HoldYourBreath = 115,
-        // 116 to 122 are given out as well.
+        SummerGem = 116,
+        // 117 to 122 are given out as well.
         StoneWall = 123,
         TimberWall = 124,
         BrickWall = 125,
@@ -269,8 +270,9 @@ namespace Lantern.Rules
             new Item(ItemKind.WhiteHide, "White hide", ItemGroup.Material, 2, Many),
             new Item(ItemKind.Claw, "Claw", ItemGroup.Material, 2, Many),
             new Item(ItemKind.HoldYourBreath, "Hold Your Breath", ItemGroup.Other, 2, Some),
-            // Not here yet: 116 to 122.
-            null, null, null, null, null, null, null,
+            new Item(ItemKind.SummerGem, "Summer gem", ItemGroup.Material, 2, Many),
+            // Not here yet: 117 to 122.
+            null, null, null, null, null, null,
             new Item(ItemKind.StoneWall, "Stone back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltStone),
             new Item(ItemKind.TimberWall, "Timber back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltTimber),
             new Item(ItemKind.BrickWall, "Brick back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltBrick),
