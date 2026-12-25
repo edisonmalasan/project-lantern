@@ -287,7 +287,7 @@ namespace Lantern.Tests.Rules
 
         [TestCase(MobAct.Rests, 5.1f, 20)]
         [TestCase(MobAct.Goes, 5.1f, 20)]
-        [TestCase(MobAct.Rests, 5, 10)]
+        [TestCase(MobAct.Rests, 5f, 10)]
         [TestCase(MobAct.Rests, null, 10)]
         [TestCase(MobAct.Strikes, 5.1f, 10)]
         public void ABlowFromAboveCountsDoubleWhileItLiesThere(MobAct act, float? fromY, int damage)

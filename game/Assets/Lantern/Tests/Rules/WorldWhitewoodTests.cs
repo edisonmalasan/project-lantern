@@ -390,7 +390,7 @@ namespace Lantern.Tests.Rules
         public void APlantedAndAHungLampGoBackToTheirPlayer(bool isInTheBurst)
         {
             float x = isInTheBurst ? 163.5f : 167.5f;
-            Pc reed = Keeper(x: x), friend = Joined(2, 158.5f);
+            Pc reed = Keeper(x: x), friend = Joined(2, 158.5f, Armed(ItemKind.StreetLamp));
             Assert.IsTrue(host.Weapons.Lamps.Stand(truth, 2, new Spot((int)x + 1, Ground), objects));
             HoldsLamp(reed);
             Fight(0.5);
