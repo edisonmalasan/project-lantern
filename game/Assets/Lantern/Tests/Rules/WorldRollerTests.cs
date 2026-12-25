@@ -274,6 +274,27 @@ namespace Lantern.Tests.Rules
         // ---- What becomes of them
 
         [Test]
+        public void StartingAgainTakesOnlyTheFallenPlayersBall()
+        {
+            Pc reed = RollerPc(1, 160.5f, false), friend = RollerPc(2, 158.5f, true);
+            Fight(0.5);
+            Swing(reed, ItemKind.SnowRoller);
+            Swing(friend, ItemKind.SnowRoller, dirX: -1);
+            Fight(0.5);
+            host.Hurt(1, 200, HurtFrom.Boss);
+            Fight(0.3);
+            CollectionAssert.AreEquivalent(new[] { 1, 2 }, host.Rollers.Select(ball => ball.Maker));
+            AssertTheSameRollers(reed);
+            AssertTheSameRollers(friend);
+
+            host.StartAgain(new[] { 1, 2 });
+            Fight(0.5);
+            Assert.AreEqual(2, host.Rollers.Single().Maker);
+            AssertTheSameRollers(reed);
+            AssertTheSameRollers(friend);
+        }
+
+        [Test]
         public void TheFourthOfOnePlayerTakesTheOldestAndWhoeverLeavesTakesTheirs()
         {
             Pc reed = RollerPc(1, 160.5f, false), friend = JoinedHere(2, 158.5f, Armed(ItemKind.SnowRoller));

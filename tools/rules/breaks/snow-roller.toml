@@ -298,6 +298,12 @@ old = 'if (riders.SequenceEqual(one.Ball.Riders))'
 new = 'if (true)'
 
 [[break]]
+name = "a ball stays when its maker starts again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '                RemoveRollersOf(player);'
+new = ''
+
+[[break]]
 name = "whoever leaves leaves theirs"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '            RemoveRollersOf(player);'
