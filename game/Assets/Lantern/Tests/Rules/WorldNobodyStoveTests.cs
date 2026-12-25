@@ -85,7 +85,7 @@ namespace Lantern.Tests.Rules
             var answers = AnswersOf(reed);
             int won = 0;
             host.LightWon += (player, much) => won += much;
-            Assert.IsEmpty(Parts);
+            Assert.IsFalse(IsStoveOpen());
 
             Blow blow = Swing(reed);
             Hit(reed, blow, HitTarget.BossPart(NobodyHome.Number, 1));
@@ -188,7 +188,7 @@ namespace Lantern.Tests.Rules
             double opened = now;
             reed.Guest.Hold(OnTheStove, reed.Body);
             Fight(1.7);
-            Assert.AreEqual(1, Parts.Count);
+            Assert.IsTrue(IsStoveOpen());
 
             reed.Guest.LetGo(reed.Body);
             double closed = WhenTrue(() => !IsStoveOpen());
@@ -317,7 +317,7 @@ namespace Lantern.Tests.Rules
             Play(0.2);
 
             Assert.AreEqual((BossPhase.Fighting, 700), (Home.Phase, Home.Health));
-            Assert.IsEmpty(Parts);
+            Assert.IsFalse(IsStoveOpen());
         }
 
         [Test]
