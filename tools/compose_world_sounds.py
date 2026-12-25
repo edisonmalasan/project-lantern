@@ -65,10 +65,10 @@ def struck(group, b, seed):
         return layered(0.2, (0, modes(0.19, (245 * b, .8, 34), (418 * b, .55, 42), (690 * b, .35, 60), (1090 * b, .18, 85)), 0.8),
                        (0, dust(0.05, seed, 300, 2600, 120), 0.4))
     if group == "brick":
-        return layered(0.1, (0, modes(0.09, (1620 * b, .5, 120), (2480 * b, .45, 140), (3850 * b, .3, 170)), 0.8),
-                       (0, dust(0.06, seed, 1800, 7000, 130), 0.55))
+        return layered(0.11, (0, modes(0.1, (1210 * b, .6, 95), (1730 * b, .5, 110), (2540 * b, .2, 140)), 0.8),
+                       (0, dust(0.05, seed, 1000, 2600, 130), 0.4))
     if group == "soil":
-        return layered(0.17, (0, drum(190 * b, 95, 0.13, 0, seed), 0.35), (0, dust(0.13, seed, 220, 1100, 38), 1.3))
+        return layered(0.17, (0, drum(190 * b, 95, 0.09, 0, seed), 0.08), (0, dust(0.13, seed, 255, 950, 38), 1.3))
     if group == "loose":
         return layered(0.2, (0, shape(dust(0.19, seed, 1300, 8000, 22), 0.012, 0.1), 0.5),
                        (0, crumbs(0.18, seed, 26, 1500, 6000, 0.006, 0.7), 0.5))
@@ -86,8 +86,8 @@ def broken(group, b, seed):
                        (0.07, modes(0.33, (2110 * b, .4, 17), (3150 * b, .3, 21), (4980 * b, .2, 30)), 0.3)]),
         "timber": (0.34, [(0.02, crumbs(0.22, seed, 9, 380, 2400, 0.02), 0.7),
                           (0.05, modes(0.24, (205 * b, .8, 26), (365 * b, .5, 36), (610 * b, .3, 50)), 0.55)]),
-        "brick": (0.28, [(0.02, crumbs(0.25, seed, 20, 1500, 6500, 0.009), 0.7)]),
-        "soil": (0.34, [(0.03, crumbs(0.3, seed, 30, 260, 1300, 0.018), 1.1), (0.02, dust(0.28, seed + 1, 180, 900, 14), 0.6)]),
+        "brick": (0.28, [(0.03, crumbs(0.24, seed, 7, 950, 2300, 0.018), 0.8)]),
+        "soil": (0.34, [(0.03, crumbs(0.3, seed, 30, 365, 1420, 0.014), 1.1), (0.02, dust(0.28, seed + 1, 285, 1060, 14), 0.6)]),
         "loose": (0.42, [(0.02, shape(dust(0.38, seed + 1, 1100, 7500, 9), 0.04, 0.2), 0.4),
                          (0.02, crumbs(0.38, seed, 60, 1300, 6000, 0.006), 0.5)]),
         "glass": (0.4, [(0.015, crumbs(0.36, seed, 34, 3000, 9500, 0.016), 0.8)]),
@@ -125,7 +125,7 @@ def set_down(group, b, seed):
         "stone": ((900, 3200), ((610, .7, 62), (1010, .4, 80), (1720, .15, 110))),
         "ore": ((1200, 4200), ((760, .6, 60), (1390, .45, 48), (2260, .3, 42), (3380, .15, 55))),
         "timber": ((350, 1800), ((196, .8, 40), (352, .6, 50), (585, .3, 70))),
-        "brick": ((1600, 5200), ((1180, .6, 100), (1890, .4, 120), (2900, .2, 150))),
+        "brick": ((1000, 2400), ((1120, .6, 90), (1650, .5, 105), (2300, .12, 140))),
         "soil": ((220, 900), ()),
         "loose": ((1100, 5000), ()),
         "glass": ((3000, 7000), ((2480, .5, 75), (3630, .35, 90), (5050, .15, 120))),
@@ -340,6 +340,19 @@ def faults(name, sound):
     return [f"{name}: {f}" for f in found]
 
 
+def thirds(sound):
+    """How much of it lies in each third of an octave from 100 Hz to 13 kHz, in dB of its whole."""
+    freq, power = energy(np.concatenate([sound, np.zeros(max(0, RATE // 2 - len(sound)))]))
+    edges = 100 * 2 ** (np.arange(0, 22) / 3)
+    part = np.array([power[(freq >= a) & (freq < b)].sum() for a, b in zip(edges, edges[1:])])
+    return np.maximum(10 * np.log10(part / part.sum() + 1e-12), -35)
+
+
+def unlike(some, others):
+    """How far apart two sounds are in dB, over all their takes: the Game Director's measure. We want 7 or more."""
+    return np.mean([np.sqrt(np.mean((thirds(a) - thirds(b)) ** 2)) for a in some for b in others])
+
+
 def stands_out(warning, other):
     """Share of the warning's moments (46 ms) in which some third of an octave of it is 6 dB above everything else."""
     size, edges = 2048, 100 * 2 ** (np.arange(0, 22) / 3)
@@ -366,6 +379,20 @@ def warnings_over(sounds, trains):
             worst.append((stands_out(warning, music + hear.mix(sounds, len(warning) / RATE + 0.01)[: len(warning)]), what))
         lines.append((name, stands_out(warning, music), *min(worst)))
     return lines
+
+
+def likeness(sounds, families):
+    """Tables of how far apart the materials are."""
+    text = []
+    for title, family in families:
+        takes = {group: [sounds[f"{family.format(group)}-{i}"] for i in (1, 2, 3)] for group in GROUPS}
+        text += ["", f"**How far apart, in dB: {title}.** On the slant: takes of the same sound.", "",
+                 "| | " + " | ".join(GROUPS) + " |", "|---" * (len(GROUPS) + 1) + "|"]
+        text += [f"| **{a}** | " + " | ".join(f"{unlike(takes[a], takes[b]):.1f}" for b in GROUPS) + " |" for a in GROUPS]
+    return text
+
+
+LIKENESS = {"digging": (("a blow", "dig-{}-hit"), ("a Block breaks", "dig-{}-break")), "placing": (("placing", "place-{}"),)}
 
 
 def measured(sounds):
@@ -414,7 +441,7 @@ def main():
 
     text = [f"`{file}.wav`: {len(mix) / RATE:.1f} s, peak {peak_db(mix):.1f} dB, {loudness(mix):.1f} LUFS.", "",
             "| At second | You hear |", "|---|---|", *(f"| {at:.1f} | {what} |" for at, what in hear.lines), "",
-            "**Measured** (takes of one sound are averaged, the peak is the highest):", "", *measured(sounds)]
+            "**Measured** (takes of one sound are averaged, the peak is the highest):", "", *measured(sounds), *likeness(sounds, LIKENESS.get(kind, ()))]
     if trains:
         text += ["", "**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere "
                      "(6 dB, in some third of an octave).", "",
