@@ -136,10 +136,15 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Support dug away | The step and hook go at once. Open immediately if there is room. Otherwise fall shut without hurting anybody and stick for a fresh 2 s on landing |
 | **Flying up** | Fly at 6 to the nearest suitable ceiling within 12 and hang again. A hit on the way up still takes health. If it survives, it keeps going. If that ceiling goes, look again. Flight never hurts anybody |
 | **No ceiling** | Fly to and fro at 6, aiming for a height of 4 above where it opened. Stay within 4 to either side of that place. Turn sooner at a wall. Keep looking for a ceiling throughout. On finding one, fly to it at once |
-| Hit while searching | If it survives, it shuts and falls straight from there, harmlessly. It sticks for 2 s as usual. So you can bring down a step for a friend |
+| Hit while searching | If it survives and is free to move, it shuts and falls straight from there, harmlessly. It sticks for 2 s as usual. So you can bring down a step for a friend |
+| **Stay There** | Deals its usual damage. It never pushes the bat or pins it to a wall, even if the bat reaches a wall within 0.5 s. A searching bat still drops as above. A surviving bat in the ground keeps its hook, riders and remaining time |
+| **Sticky head of Pond on a Stick** | Deal damage first. Only an open bat in flight can become *Stuck*, whether searching or flying to a ceiling. While Stuck it stays open in place for 3 s. This takes priority over dropping when hit. Further hits still hurt but cannot make it drop or extend the hold. Resume flight when free, looking again if the ceiling went away. The usual 6 s between holds applies |
+| **Shut bat** | While hanging, warning, falling or sticking in the ground it cannot become *Stuck*. No hold is saved for later. A surviving bat keeps its warning, fall or step unchanged. A killing hit always ends the hook and step at once |
 | Drops | 1 ice. Special: *Icicle*, the weapon, 1 in 25 |
 
 **Tests for #85.** A Platform 4 below the ceiling counts even though the point hangs lower. At 14 it still counts, at 3 or 15 there is no perch. Replace ice with clear ice and the perch is gone. Dig the ceiling at 0.59 s and take no damage. Leave it in place and two players in the path each take 26 once. In a narrow shaft two threads still hold after 2 s. Widen it and both let go. Dig the floor after 1 s with and without room to open. Hit a searching bat and stand under it safely. Hit one flying to a ceiling and it keeps flying.
+
+**Weapon tests.** With a friend swinging from a bat beside a wall, hit it with *Stay There* for 12. It has 8 left, the thread holds and the bat opens on time. A second hit before it opens beats it and releases the friend. The sticky head deals 36, enough to beat a fresh bat of 20. Test the surviving case separately by applying *Stuck* directly in both flight states. At 2.99 s the bat is still there. At 3 s it can fly again without a delayed drop.
 
 ### Summer Beetle
 
