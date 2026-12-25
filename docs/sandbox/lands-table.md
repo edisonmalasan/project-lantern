@@ -52,11 +52,12 @@ By the Game Designer, 2026-12-25, for [#81](https://github.com/edisonmalasan/pro
 - **One kind of timber.** What a sheet calls fir wood is timber.
 - **Birch is left out** until somebody misses it. Frozen berries and dry thorn bushes are pictures only.
 - **Cut through the middle,** a fir, palm or cactus loses all above the cut, as every tree. If its ground goes, all of it comes down as things.
+- **Time:** one cut takes 1.5 s with the Axe and 0.75 s with the Snipper axe, however much comes down. Herbs are one press.
 - **Growing back:** frost mint, saltwort and cactus are three more kinds beside lampcap and glowbud: each minute played, one of each kind at one of the places the World maker gave it, by lot. A Spot of cactus needs its ground or cactus under it.
-- **How many:** 16 to 20 of each herb, at least 4 Spots apart, half of them in the half of the land that lies nearer to the Meadow. **Firs: at least 12 in the Whitewood. Cacti: at least 8 in the Dunes. Palms: the two at the water.** The drawings have 4 firs and 2 cacti, which is no wood and no desert. The others stand on free level ground outside the drawn pieces' ways and boss grounds, at least 5 apart; nothing about a tree is solid.
+- **How many:** 16 to 20 of each herb, at least 4 Spots apart, half of them in the half of the land that lies nearer to the Meadow. **Firs: at least 12 in the Whitewood. Cacti: at least 8 in the Dunes. Palms: the two at the water.** The drawings alone have too few. Where the others may stand is the Level Designer's, in the sheet of the side drawings; nothing about a tree is solid.
 - **What fir cones are for:** the light of the Whitewood, in ticket 2j, and seeds in step 5. Fishing brings them too, once there is water.
 
-**A cactus pricks:** whoever touches it loses 5, like any hit: the second of safety comes after it, and Armour helps by its rule. Only standing players: no Ghost, no Mob, nobody through a thread. **It never takes the last of your health.** None stands within 3 of a hook or where a way is only 1 wide.
+**A cactus pricks:** whoever touches it loses 5, like any hit: the second of safety comes after it, and Armour helps by its rule. Only standing players: no Ghost, no Mob, nobody through a thread. **It never takes the last of your health.** What pricks is smaller than the picture: 0.6 wide and 2.5 high, **so a full jump goes over it unhurt.** In a side view it always stands in the way, and must be no toll. None stands within 3 of a hook or where a way is only 1 wide.
 
 ### The Big Spoon, exactly
 
@@ -76,7 +77,7 @@ A pick: a spoon as long as you are, its bowl of sandstone, its handle of cactus.
 
 **Why this and no weapon:** the Dunes have three weapons already, and nothing yet makes deep snow and falling sand a pleasure. Terraria has a shovel of this kind; the one of ours that is worn on the hands comes in step 7.
 
-**Tests:** a fir of 8 felled at its foot: 8 timber and 1 or 2 cones; at its fourth Spot: 5 timber and none. A cactus cut at its middle grows that Spot before the top one. Touching for 3 s: 3 pricks, 15; with 5 health left: 1 stays. Spoon in snow downwards: 3 snow in the time of one. Snow beside sand: only the same kind. Frozen soil: one. A pot on the left Spot: that one stays. A Spot of silt, sideways, in a wall 1 thick: the ones above and below.
+**Tests:** a jump of full height over a cactus: no prick; one of 2 high: a prick. A fir of 8 felled at its foot: 8 timber and 1 or 2 cones; at its fourth Spot: 5 timber and none. A cactus cut at its middle grows that Spot before the top one. Touching for 3 s: 3 pricks, 15; with 5 health left: 1 stays. Spoon in snow downwards: 3 snow in the time of one. Snow beside sand: only the same kind. Frozen soil: one. A pot on the left Spot: that one stays. A Spot of silt, sideways, in a wall 1 thick: the ones above and below.
 
 ## 2. Herbs, fish and small animals
 
