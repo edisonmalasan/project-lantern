@@ -261,6 +261,137 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AJoinerHearsWhichPostmanLettersWereAlreadyTaken()
+        {
+            Pc reed = Joined(1, 160.5f, Armed()), wick = Joined(2);
+            int id = ThrowLetters(0.7);
+            MobState first = reed.Guest.Mobs[id];
+            wick.Guest.BeHit(HurtBy.Letter(id, first, 0), now, wick.Body);
+            BatLetter(reed, id);
+            Play(0.14);
+            Pc third = Connect(3);
+            var heard = new List<LetterTurn>();
+            var removed = new List<(HurtBy, int)>();
+            third.Guest.LetterTurned += heard.Add;
+            third.Guest.ShotStopped += (by, shot) => removed.Add((by, shot));
+            third.Guest.Join();
+            Play(0.4);
+            HurtBy by = HurtBy.Mob(id, first);
+            LetterTurn turn = heard.Single();
+            Assert.AreEqual((by, 1, reed.Player, LetterAction.Turned), (turn.Throw, turn.Shot, turn.Player, turn.Action));
+            Assert.AreEqual((by, 0), removed.Single());
+        }
+
+        [Test]
+        public void AnOlderPostmanHitCanArriveAfterClosureAndTheNextThrow()
+        {
+            Pc reed = Joined(1, 160.5f, Armed()), wick = Joined(2), third = Joined(3);
+            int id = ThrowLetters();
+            HurtBy old = HurtBy.Letter(id, wick.Guest.Mobs[id], 1);
+            double before = now;
+            BatLetter(reed, id);
+            Play(1.45);
+            Strike(reed, id);
+            wick.Guest.BeHit(old, before, wick.Body);
+            third.Guest.BeHit(old, before + 0.2, third.Body);
+            Play(0.5);
+            Assert.AreEqual((66, 100), (Life(2).Health, Life(3).Health));
+            BatLetter(reed, id);
+            Play(1);
+            Assert.IsFalse(Mobs.Has(id), "the new throw has a middle letter of its own");
+        }
+
+        [Test]
+        public void TheLowestPostmanLetterStillFreeWinsEvenWhenTheFanFacesRight()
+        {
+            Pc reed = Joined(1, 153.5f, Armed());
+            int id = Mobs.Add(new MobState(MobKind.LostPostman, 150.5f, Ground + 0.9f, true));
+            Play(0.4);
+            var laid = new List<int>();
+            host.LetterLaid += (by, shot, x, y) => laid.Add(shot);
+            Mobs.Set(id, Mobs[id].Doing(MobAct.Strikes, now, reed.Body.X, Ground + 0.9f));
+            Play(0.38);
+            BatLetter(reed, id, 1); // Within reach, but it has already met the ground.
+            Play(1.4);
+            Assert.AreEqual(0, laid.Single());
+            Assert.AreEqual(70, Mobs[id].Health);
+        }
+
+        [Test]
+        public void APostmanThrowAgainstAWallClosesHalfASecondAfterContact()
+        {
+            Joined(1);
+            for (int y = Ground; y <= Ground + 3; y++)
+                truth[new Spot(168, y)] = new Block(BlockKind.Stone);
+            var laid = new List<float>();
+            host.LetterLaid += (by, shot, x, y) => laid.Add(x);
+            ThrowLetters(0.57);
+            Assert.IsEmpty(laid);
+            Play(0.1);
+            Assert.AreEqual(169.2f, laid.Single(), 0.002f);
+        }
+
+        [Test]
+        public void APostmanLetterTakenDownCannotBeTurnedOrHitAPlayer()
+        {
+            Pc reed = Joined(1, 160.5f, Armed(ItemKind.Springbow)), wick = Joined(2, 160.5f, Armed());
+            int id = ThrowLetters(0.78);
+            BatLetter(reed, id, 2, ItemKind.Springbow);
+            Play(0.16);
+            BatLetter(wick, id);
+            wick.Guest.BeHit(HurtBy.Letter(id, wick.Guest.Mobs[id], 1), now, wick.Body);
+            Play(1);
+            Assert.AreEqual((70, 100), (Mobs[id].Health, Life(2).Health));
+        }
+
+        [Test]
+        public void AnEmptyPorchLightCannotClaimAPostmanLetter()
+        {
+            Pc reed = Joined(1, 160.5f, Armed());
+            int id = ThrowLetters(0.65);
+            // Replay a well-formed stop from a friend with no swarm on the Host.
+            HurtBy by = HurtBy.Mob(id, reed.Guest.Mobs[id]);
+            var stops = new List<int>();
+            host.ShotStopped += (what, shot) => stops.Add(shot);
+            reed.Guest.BeHit(by, now, reed.Body);
+            var stop = reed.ToHost.Sent.Last().Take(15 + 14 + 1).ToArray();
+            reed.ToHost.Cut();
+            stop[0] = 45;
+            stop[stop.Length - 1] = 1;
+            host.Hear(1, stop);
+            Assert.IsEmpty(stops);
+            Play(0.15);
+            BatLetter(reed, id);
+            Play(1);
+            Assert.AreEqual(35, Mobs[id].Health);
+        }
+
+        [Test]
+        public void APostmanLetterTravelsTwentyBlocksASecondBackToHim()
+        {
+            Pc reed = JoinedHere(1, 160.5f, Armed());
+            int id = ThrowLetters();
+            double began = now;
+            BatLetter(reed, id);
+            double flight = (began - Mobs[id].Since) * 11 / 20;
+            Play(flight - 0.03);
+            Assert.AreEqual(70, Mobs[id].Health);
+            Play(0.06);
+            Assert.AreEqual(35, Mobs[id].Health);
+        }
+
+        [Test]
+        public void AHitAfterThePostmanThrowClosedCannotTakeTheLetterOnTheGround()
+        {
+            Pc reed = Joined(1);
+            int id = ThrowLetters();
+            Play(1);
+            reed.Guest.BeHit(HurtBy.Letter(id, reed.Guest.Mobs[id], 1), now, reed.Body);
+            Play(0.2);
+            Assert.AreEqual(100, Life(1).Health);
+        }
+
+        [Test]
         public void TheLowestFreePostmanLetterIsLaidOnceAndNoLateSwingCanTurnAnother()
         {
             Pc reed = Joined(1, 160.5f, Armed());
