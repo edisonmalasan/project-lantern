@@ -124,7 +124,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 - **Answer:** step off the spot, or hang from a Firm Block above it.
 - **Its own idea:** **it follows the sound of digging,** even when it sees you. Dig to call it where you want it.
 - **With a friend:** one digs as bait; the other hooks its helmet with the thread as it surfaces and drags it out.
-- **Special:** Lamplighter lamp cage (its helmet).
+- **Special:** Lamplighter brow plate (its helmet).
 
 ### ★ 5. Moth Lamp · stage 2, dark · 40 (3) · 26
 
@@ -268,7 +268,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 - **Answer:** swing over; hit the open furnace door after a pour.
 - **Its own idea:** **spilled brass cools into Firm Blocks.** Make it pour you a bridge or a wall.
 - **With a friend:** one stands where the bridge should end.
-- **Special:** Two Halves lamp cage (its furnace grate).
+- **Special:** Two Halves brow plate (its furnace grate).
 
 ### The Crumble pair
 
@@ -290,7 +290,7 @@ Only in a World whose evil is the Crumble. Stage 2 to 5, with that stage's healt
 - **Drops:** green bronze; often a stiff hinge (trapdoor Blocks).
 - **Special:** Squeaky Pup, a small hinge dog that follows you and clanks its ears before a weak floor.
 
-**Green bronze, not bell bronze:** bell bronze is Old Hush's own, and opens the next metal. From a stage 2 Mob it would let you walk past the boss. Green bronze does what Hush glass does: tuning bells and the Glassblower lamp cage.
+**Green bronze, not bell bronze:** bell bronze is Old Hush's own, and opens the next metal. From a stage 2 Mob it would let you walk past the boss. Green bronze does what Hush glass does: tuning bells and the Glassblower brow plate.
 
 ### The Salt Rake and three Mobs of the weather
 
