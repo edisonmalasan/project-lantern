@@ -1,3 +1,4 @@
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -136,6 +137,83 @@ namespace Lantern.Tests.Rules
             Hit(reed, Swing(reed), HitTarget.Mob(bird, 1));
             Fight(0.6);
             Assert.AreEqual(70, Mobs[bird].Health);
+        }
+
+        [Test]
+        public void KindShadeFollowsAtFourButEightEmptySecondsEndTheVisit()
+        {
+            Pc one = Joined(1, 160);
+            host.Hurt(1, 80, HurtFrom.NoArmourHelps);
+            var turns = new AttackTurns();
+            int bird = Bird(158);
+            host.StepShades(turns);
+            host.See(1, new Body(179, one.Body.Y, 1, 1));
+            ShadeSteps(turns, 50);
+            Assert.AreEqual(162, Mobs[bird].X);
+            host.See(1, new Body(260, one.Body.Y, 1, 1));
+            ShadeSteps(turns, 349);
+            Assert.IsTrue(Mobs.Has(bird));
+            ShadeSteps(turns, 1);
+            Assert.IsFalse(Mobs.Has(bird));
+            Assert.AreEqual(0, one.Character.Bag.CountOf(ItemKind.StripedSkin));
+        }
+
+        [Test]
+        public void KindShadeHitWhileWaitingGoesWithoutLoot()
+        {
+            Pc reed = Striker(159);
+            int bird = Bird(160);
+            host.StepShades(new AttackTurns());
+            Hit(reed, Swing(reed), HitTarget.Mob(bird, 1));
+            Assert.IsFalse(Mobs.Has(bird));
+            Assert.AreEqual(0, reed.Character.Bag.CountOf(ItemKind.StripedSkin));
+        }
+
+        [Test]
+        public void KindShadeAfterThreeRestsAReplacementWaitsThirtySeconds()
+        {
+            Joined(1, 160);
+            host.Hurt(1, 80, HurtFrom.NoArmourHelps);
+            var turns = new AttackTurns();
+            int bird = Bird(158);
+            host.StepShades(turns);
+            ShadeSteps(turns, 884);
+            Assert.AreEqual(MobAct.Rests, Mobs[bird].Act);
+            ShadeSteps(turns, 1);
+            Assert.IsFalse(Mobs.Has(bird));
+            int next = Bird();
+            ShadeSteps(turns, 1499);
+            Assert.AreEqual((32, MobAct.Goes), (Life(1).Health, Mobs[next].Act));
+            ShadeSteps(turns, 1);
+            Assert.AreEqual(MobAct.Flies, Mobs[next].Act);
+        }
+
+        [Test]
+        public void KindShadeCountsOneCharacterAcrossAChangeOfSidesAndConnection()
+        {
+            Pc reed = Joined(1, 160);
+            Joined(2, 155);
+            host.Hurt(1, 80, HurtFrom.NoArmourHelps);
+            var turns = new AttackTurns();
+            int bird = Bird(158);
+            host.StepShades(turns);
+            ShadeSteps(turns, 25);
+            Leave(reed);
+            ShadeSteps(turns, 51);
+            var back = new SavedCharacter(reed.Character.Id, "Reed", Bag.ToStartWith());
+            JoinedHere(3, 155, back);
+            ShadeSteps(turns, 24);
+            Assert.AreEqual(20, Life(3).Health);
+            ShadeSteps(turns, 1);
+            Assert.AreEqual(22, Life(3).Health);
+            ShadeSteps(turns, 300);
+            Assert.AreEqual(32, Life(3).Health);
+            Assert.IsTrue(Mobs.Has(bird));
+            Leave(pcs.Single(pc => pc.Player == 3));
+            ShadeSteps(turns, 5);
+            JoinedHere(4, 160, new SavedCharacter(back.Id, "Reed", Bag.ToStartWith()));
+            ShadeSteps(turns, 60);
+            Assert.AreEqual(32, Life(4).Health);
         }
     }
 }
