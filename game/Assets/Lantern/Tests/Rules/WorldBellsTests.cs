@@ -296,6 +296,10 @@ namespace Lantern.Tests.Rules
             Fight(0.7);
             Assert.IsTrue(friend.Guest.Bells[reed.Player].All(bell => bell.Mood == BellMood.Returns));
             Assert.IsFalse(friend.Guest.RingBells(near, now), "they are down");
+            // Also not beside one, where it lies.
+            SleepyBell down = friend.Guest.Bells[reed.Player][2];
+            Assert.Less(down.Y, BesideThem - 1);
+            Assert.IsFalse(friend.Guest.RingBells(new Body(down.X, down.Y, 0.8f, 0.8f), now), "one that is down");
             Assert.AreEqual(1, RingsAsked(friend));
         }
 
