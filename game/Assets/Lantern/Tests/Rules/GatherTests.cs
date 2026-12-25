@@ -25,6 +25,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NoKindGivesAnythingMoreAtItsFootYet()
+        {
+            // So nothing can show yet that WorldHost says "all of it" only when it was cut at the foot. When this fails, take it
+            // out, fell such a tree through the Host in WorldGatheringTests, and add the planted mistake to gathering.toml.
+            Assert.IsEmpty(Gather.All.Where(line => line.AtFoot != null));
+        }
+
+        [Test]
         public void EachGivesWhatItsSheetSays()
         {
             var gives = new Dictionary<ObjectKind, (GatherBy, Stack)>

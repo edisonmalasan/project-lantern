@@ -51,8 +51,8 @@ namespace Lantern.Rules
                 if (!theirs.TakeFlame(id, spot))
                     return Refusal.HasEnough;
                 guest.Life.Grow(theirs.Health);
+                // Give tells it.
                 guest.Life.AddHealth(guest.Life.Most);
-                TellLives();
             }
             else if (finds.TakeOnce(guest.Who.Id, spot))
                 loot.Things.Add(line.Gives);

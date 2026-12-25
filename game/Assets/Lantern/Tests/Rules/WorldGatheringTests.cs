@@ -9,7 +9,7 @@ namespace Lantern.Tests.Rules
     // Felling, picking, breaking, searching, and chests with everybody's own contents (#83).
     public sealed partial class WorldMessagesTests
     {
-        private const byte AsksGather = 47, AsksOpenChest = 48, TellsObjects = 70, TellsDone = 71, TellsTaken = 119, TellsFoundChest = 120, TellsFound = 121;
+        private const byte AsksGather = 47, AsksOpenChest = 48, AsksWholeChest = 10, TellsObjects = 70, TellsDone = 71, TellsTaken = 119, TellsFoundChest = 120, TellsFound = 121;
 
         private Spot Stands(ObjectKind kind, int x, int height = 1)
         {
@@ -244,6 +244,24 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(loose.Ids);
             Play(0.5);
             AssertTheSame(friend);
+        }
+
+        [Test]
+        public void OnlyATreeNeedsAnAxe([Values(ObjectKind.Lampcap, ObjectKind.Glowbud, ObjectKind.Pot, ObjectKind.ScrapHeap, ObjectKind.OldBed,
+            ObjectKind.FlatStone, ObjectKind.StreetLamp, ObjectKind.SpareFlame, ObjectKind.Tree)] ObjectKind kind)
+        {
+            Spot spot = Stands(kind, 162);
+            Pc reed = Joined(1);
+            Assert.IsTrue(HostsBag(reed).TakeOff(WearPlace.Of(Tool.Axe), ItemKind.Axe));
+            Play(0.5);
+            Assert.AreEqual(0, reed.Character.Bag.PowerOf(Tool.Axe));
+            Refusal says = kind == ObjectKind.Tree ? Refusal.PickTooWeak : Refusal.None;
+            HostHears(reed, 1000, spot, kind);
+            Assert.AreEqual(says, AnswerTo(reed));
+            Spot another = Stands(kind, 160);
+            host.ObjectsChanged(Chunk.Of(another));
+            Play(0.5);
+            Assert.AreEqual(says, reed.Guest.Gather(another, reed.Body));
         }
 
         [Test]
@@ -530,6 +548,25 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0, host.WhoIs(1).Coins);
         }
 
+        [Test]
+        public void NobodyUsesAChestOfTheWorldThatTheyHaveNotOpened()
+        {
+            Spot spot = Stands(ObjectKind.Chest, 162);
+            Pc reed = Joined(1), friend = Joined(2, 163.5f);
+            friend.Guest.OpenChest(spot, friend.Body);
+            Play(0.5);
+            byte[] before = HostsBag(reed).Pack(), theirs = friend.Guest.ChestAt(spot).Pack();
+            byte[] stay = reed.ToHost.Sent.Last(message => message[0] >= 3);
+            // Their own PC would not ask.
+            host.Hear(1, new byte[] { AsksWholeChest, stay[1], stay[2] }.Concat(BitConverter.GetBytes(1000))
+                .Concat(BitConverter.GetBytes(reed.Body.X)).Concat(BitConverter.GetBytes(reed.Body.Y))
+                .Concat(BitConverter.GetBytes((ushort)spot.X)).Concat(BitConverter.GetBytes((ushort)spot.Y)).Append((byte)ChestWish.TakeAll).ToArray());
+            Assert.AreEqual(Refusal.NothingThere, AnswerTo(reed));
+            Assert.IsFalse(harbour.Finds.HasOpened(reed.Character.Id, spot));
+            CollectionAssert.AreEqual(before, HostsBag(reed).Pack());
+            CollectionAssert.AreEqual(theirs, harbour.Finds.Open(friend.Character.Id, spot, null, out _).Pack());
+        }
+
         public enum Owned { Nowhere, InTheBag, InAFoundChest, InTheirOwnChest, InAFriendsChest }
 
         [Test]
@@ -558,6 +595,31 @@ namespace Lantern.Tests.Rules
             Chest found = reed.Guest.ChestAt(spot);
             bool isThere = Enumerable.Range(0, Chest.Places).Any(place => found[place].Kind == ItemKind.NineSkips);
             Assert.AreEqual(where == Owned.Nowhere || where == Owned.InAFriendsChest, isThere);
+        }
+
+        [Test]
+        public void NoSpecialThingOfAChestCanBeWornYet()
+        {
+            // The Host looks at what they wear too, which nothing can show so far. When this fails, take it out, add what they
+            // wear to Owned, and a planted mistake to gathering.toml.
+            Assert.IsEmpty(Finds.Places.Concat(Finds.Lands.Select(one => one.Place)).SelectMany(place => place.Specials)
+                .Concat(new[] { ItemKind.GrumpyBox, ItemKind.LowNote }).Where(kind => Item.Of(kind).Worn != WearKind.None));
+        }
+
+        [Test]
+        public void AWorldThatWasMadeHasItsPlanItsFindsAndItsNameWithItsHost()
+        {
+            var made = new SavedWorld(Guid.NewGuid(), "Old Harbour", WorldMaker.Make(1, WorldRecipe.First));
+            foreach ((Spot chest, ItemKind holds) in new[] { (made.Plan.GrumpyBoxChest, ItemKind.GrumpyBox), (made.Plan.LowNoteChest, ItemKind.LowNote) })
+            {
+                Assert.AreEqual(ObjectKind.Chest, made.Objects[chest].Kind);
+                var body = new Body(chest.X + 0.5f, chest.Y + 0.4f, 0.8f, 0.8f);
+                SavedCharacter wick = With();
+                WorldGuest guest = new WorldHost(made).JoinHere(1, wick, body);
+                Assert.AreEqual(Refusal.None, guest.OpenChest(chest, body));
+                Assert.AreEqual(holds, guest.ChestAt(chest)[0].Kind);
+                Assert.IsTrue(made.Finds.HasOpened(wick.Id, chest));
+            }
         }
 
         [Test]
