@@ -416,3 +416,45 @@ I measured two things that the page does not say:
 3. **The next group: the first six Mobs,** Trundler, Wick Snipper, Downpipe, Silt Diver, Moth Lamp and Button Thief: their warnings, `downpipe-runs`, `button-thief-runs`, and the shared `hit` and `beaten` of what they are made of. With them the Stray Hand, because you will hear the two together. This comes first because a warning is the one kind of sound that can make a fight fair or unfair, and it does not hang on the user's taste as much as the others.
 
 **Aims for that group:** each warning ends within 0.02 s of the time in the Mob's sheet. While it sounds it is on top in 90% of its moments, over stone being dug and the Stray Hand. Any two of the six, and each of them and the Bell's four, are 7 dB apart or have a clearly different rhythm. No warning speeds up like Snare or strikes three times like Toll. The Silt Diver's silence begins with its short sign.
+
+### The Game Director's verdict on the second round
+
+2026-12-25, on d9bff4cb: [files 1 to 5](sounds/README.md). **I cannot hear.** Every line says what it rests on: *measured* (from the sounds themselves, with the script's own measures and some more) or *thought* (from the plan, the Mobs' sheet and the style sheet). The user's ear has the last word on all of it.
+
+**In short:** files 1 to 4 PASS. File 5 PASSES but for two warnings, the **Wick Snipper** and the **Moth Lamp**. Nothing else has to wait for those two.
+
+| What | Verdict | Rests on |
+|---|---|---|
+| Brick, loose ground and soil, dug and placed | **PASS. Mended as asked.** Brick is now 10 to 13 dB from loose ground (it was 4 to 6) and at least 8 from ore. `dig-soil-hit` has 37% below 500 Hz (asked: at most 50), and soil is 9.4 and 7.3 dB from timber | Measured |
+| Rarities, picking up, crafting, refused | **PASS,** as before. Only written in a smaller form | Measured |
+| Trundler, Downpipe, Button Thief, Silt Diver | **PASS.** Each says what its Mob does, grows until the attack, and ends in time | Measured, and the sheet |
+| **Wick Snipper** | **RETURN.** Change 1 | Measured |
+| **Moth Lamp** | **RETURN.** Change 2 | Measured |
+| Hits, beaten, runs, Stray Hand | **PASS.** Two small wishes, below | Measured |
+
+**The guessing part:** I named all six before opening the answers, from a picture of the sound (which pitches, when), not by ear. So the six are different in fact. Whether a person who hears them once can name them is still open.
+
+**What to change, most important first:**
+
+1. **Wick Snipper: lower and less hiss.** Two faults with one cause, 73% of it lies above 5000 Hz. First, it is made of the same stuff as breaking glass: 3.4 dB from `dig-glass-break` and 4.5 from `dig-glass-hit`, so a friend who digs glass sounds like a danger. Second, it is the harshest thing in all five files: between 2000 and 9000 Hz, where ears tire first, it is about 15 dB louder than a blow on glass. **Aim: middle at 3000 to 4000 Hz, at most 30% above 5000, with some low steel under it; 7 dB or more from all sounds of glass, from the Stray Hand's tick and from the Moth Lamp; still on top in 90% of its moments, now also at the worst start (85% today).**
+2. **Moth Lamp: let it rise.** All others climb towards their attack; this one stays where it is (middle 2250 Hz in its first quarter, 2310 in its last) and even gets softer at the end. That breaks rule 3: you would know *which*, but not *when*. **Aim: the middle of its last quarter at least a quarter higher than that of its first, and the last quarter the loudest.** Paper that is pulled tighter and tighter.
+3. **`tether-friend`, already in the game, is too loud.** At -16 LUFS it is louder than every one of the Bell's warnings and 7 dB louder than any Mob's. A friendly sound must not be the loudest thing you hear. **Aim: -22 to -24.** It keeps its notes. This one goes with the next change to the game's own sounds, not with file 5.
+4. **`downpipe-runs` is nearly the Trundler's creak** in what it is made of (3.4 dB). The rhythm is quite different, clangs against one long creak, so it may stay for now. Better: more pipe, less wood. **Aim: 7 dB.**
+5. **Button Thief: three takes of the giggle,** taking turns. A voice that laughs exactly alike a hundred times tires sooner than a creak does. *Thought, not measured.*
+6. **`place-brick` a little lower,** if it is easy: since the mend it is as near to `dig-brick-hit` (2.7 dB) as two takes of one sound. Keep it 7 dB from placed stone and ore.
+
+**Is a danger told apart from a friendly sound?** *Measured:* yes. No warning comes nearer than 8 dB to a Rarity, crafting, picking up, a friend's thread or a friend who gets up. The one near thing is `refused`, 5.1 from the Downpipe and 6.9 from the Silt Diver's last bubble; two taps in 0.3 s are another rhythm, and it answers your own button.
+
+**Two warnings at once,** *measured:* each of the six stays on top of any other of the six. Under the Bell's Toll and Sweep the Silt Diver's one bubble can lose almost half. That is the right order, a boss first, and its picture shows it too.
+
+**The Silt Diver's silence,** *measured:* it works only if you heard the bubbles before. You do: while stone is dug and the Stray Hand strikes, they are never covered for longer than 0.16 s, against 0.8 s of real silence.
+
+**The Stray Hand's tick,** *measured:* clear after your own blow, but mostly covered while a friend digs stone beside you. It may stay so soft: the beat can also be seen, and a louder tick would tire.
+
+**Not a fault, so that nobody mends it:** a blow on a wooden Mob is close to dug timber, and one on a cloth Mob to soil (4 to 5 dB). That is rule 2 at work.
+
+**Does it fit the look the user chose?** *Thought, not heard:* **yes, with one thing to add.** [The style sheet](design-system/style.md) asks for large quiet surfaces, few details, no shine on dry things, and one crisp accent where you should look. These sounds do the same: short, dry, each of one material, with the warning as the accent. The Wick Snipper is the exception, a bright sheet from edge to edge. What is missing is the *air* of the pictures: every sound is as close and dry as the next. **The files should stay dry. The game adds the space,** one setting for each land: wet and long in the Sunk City, nearly none in the Meadow, wide in the Caverns. Warnings get little or none of it, so that they still end sharply. Decision 74 is about pictures: nothing here may be made to sound like that game.
+
+**Only the user's ears can decide:** the open list of the first verdict stays, and two are new. Is the giggle funny or tiresome after an evening? Does the silence make you jump away?
+
+**Next for the Sound Composer:** changes 1, 2, 4 and 5 in one new file 5, and 6 with it. Then `mob-<material>-strike`, so that a warning is followed by its blow, and after that you and your friends: `tether-hold`, `tether-let-go`, `heal`, `jump`, `land`, `dash` and `lamp-touched`, which you will hear more than anything but digging.
