@@ -238,8 +238,8 @@ new = 'Math.Max'
 [[break]]
 name = 'the others hear that it is one'
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'said.FacesLeft, said.IsBig);'
-new = 'said.FacesLeft);'
+old = 'said.FacesLeft, said.IsBig, '
+new = 'said.FacesLeft, false, '
 
 [[break]]
 name = 'no second flame after it'
