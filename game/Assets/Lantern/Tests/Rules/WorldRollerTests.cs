@@ -70,6 +70,8 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
             host.GiveLight(9, -3);
             var answers = AnswersOf(reed);
+            var along = new List<int>();
+            host.MobTaken += along.Add;
             Blow blow = Swing(reed, ItemKind.SnowRoller);
             RollsFor(reed, blow, 1, before, behind);
             RollerBall ball = host.Rollers.Single();
@@ -81,7 +83,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HitRefusal.None, answers.Single().Answer.Refusal);
             Assert.AreEqual((60_000 - 26, 60_000), (Mobs[before].Health, Mobs[behind].Health));
             Assert.AreEqual(1, Life(9).Light);
-            Assert.AreNotEqual(MobAct.Along, Mobs[before].Act, "it is not full yet");
+            Assert.IsEmpty(along, "it is not full yet");
             AssertTheSameMobs(friend);
             Fight(5.2);
             Assert.IsEmpty(host.Rollers);
