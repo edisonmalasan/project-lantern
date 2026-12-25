@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
@@ -7,7 +8,12 @@ namespace Lantern.Rules
     /// <summary>Who has been found and where they stopped. The rooms alone keep the homes and dates.</summary>
     public sealed class WorldResidents
     {
-        public ResidentState? Crumb { get; internal set; }
+        private readonly SortedDictionary<ResidentKind, ResidentState> all = new SortedDictionary<ResidentKind, ResidentState>();
+
+        public IReadOnlyDictionary<ResidentKind, ResidentState> All => all;
+        public ResidentState? Crumb => all.TryGetValue(ResidentKind.Crumb, out ResidentState it) ? it : (ResidentState?)null;
+
+        internal void Set(ResidentState it) => all[it.Kind] = it;
 
         private static Spot? Pocket(WorldPlan plan, World world)
         {
@@ -34,13 +40,13 @@ namespace Lantern.Rules
             {
                 if (figure != null)
                     objects.Remove(figure);
-                residents.Crumb = new ResidentState(ResidentKind.Crumb, ResidentAct.ReturnPending, home);
+                residents.Set(new ResidentState(ResidentKind.Crumb, ResidentAct.ReturnPending, home));
             }
             else if (figure != null)
-                residents.Crumb = new ResidentState(ResidentKind.Crumb, ResidentAct.Stopped, figure.Spot);
+                residents.Set(new ResidentState(ResidentKind.Crumb, ResidentAct.Stopped, figure.Spot));
             else
             {
-                residents.Crumb = new ResidentState(ResidentKind.Crumb, ResidentAct.RestorePending, pocket);
+                residents.Set(new ResidentState(ResidentKind.Crumb, ResidentAct.RestorePending, pocket));
                 residents.Restore(world, objects);
             }
             return residents;
@@ -76,7 +82,7 @@ namespace Lantern.Rules
             if (found is not Spot feet)
                 return false;
             objects.Put(new WorldObject(ObjectKind.Crumb, feet));
-            Crumb = new ResidentState(ResidentKind.Crumb, ResidentAct.Stopped, feet);
+            Set(new ResidentState(ResidentKind.Crumb, ResidentAct.Stopped, feet));
             return true;
         }
 
@@ -84,23 +90,35 @@ namespace Lantern.Rules
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes);
-            writer.Write((byte)(Crumb.HasValue ? 1 : 0));
-            Crumb?.Write(writer, step: false);
+            writer.Write((byte)all.Count);
+            foreach (ResidentState it in all.Values)
+                it.Write(writer, step: false);
             return bytes.ToArray();
         }
 
         internal static WorldResidents Open(SavedWorld saved, byte[] part)
         {
             using var reader = new BinaryReader(new MemoryStream(part));
-            ResidentState? read = Messages.ReadAll<ResidentState?>(reader, r => PackedRecord.ReadYesOrNo(r)
-                ? ResidentState.Read(r, saved.World, step: false) : null);
+            var residents = Messages.ReadAll(reader, r =>
+            {
+                var result = new WorldResidents();
+                int count = r.ReadByte();
+                for (int i = 0; i < count; i++)
+                {
+                    ResidentState it = ResidentState.Read(r, saved.World, step: false);
+                    if (result.all.ContainsKey(it.Kind))
+                        throw new InvalidDataException("Duplicate Resident.");
+                    result.Set(it);
+                }
+                return result;
+            });
+            ResidentState? read = residents.Crumb;
             Spot? pocket = Pocket(saved.Plan, saved.World);
             WorldObject figure = Figure(saved.Objects);
             if (read.HasValue != pocket.HasValue || read?.Act == ResidentAct.Stopped != (figure != null)
                 || figure != null && figure.Spot != read?.Feet || read?.FellOn > saved.Clock.Day
                 || read?.Act == ResidentAct.RestorePending && read?.Feet != pocket)
                 throw new InvalidDataException("The Resident does not match this World.");
-            var residents = new WorldResidents { Crumb = read };
             residents.Restore(saved.World, saved.Objects);
             return residents;
         }

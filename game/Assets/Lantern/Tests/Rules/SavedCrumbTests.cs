@@ -94,6 +94,10 @@ namespace Lantern.Tests.Rules
             SavedWorld saved = Older(true);
             byte[] file = FileOf(saved).SkipLast(4).ToArray();
             int start = file.Length - saved.Residents.Pack().Length;
+            byte[] twice = file.Concat(file.Skip(start + 1)).ToArray();
+            twice[start] = 2;
+            BitConverter.GetBytes(twice.Length - start).CopyTo(twice, start - 4);
+            Assert.Throws<SaveRefusedException>(() => Open(Closed(twice)));
             foreach (var change in new[] { (0, 2), (1, 99), (2, 0), (2, 99), (2, (int)ResidentAct.ToLamp), (3, 12), (5, 15) })
             {
                 byte[] bad = (byte[])file.Clone();

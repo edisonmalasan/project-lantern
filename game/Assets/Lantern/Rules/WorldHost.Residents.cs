@@ -15,7 +15,7 @@ namespace Lantern.Rules
 
         private void TellResidents(Guest guest)
         {
-            if (Crumb is ResidentState it)
+            foreach (ResidentState it in residents.All.Values)
                 guest.Send(AboutResident(it));
         }
 
