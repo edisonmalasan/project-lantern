@@ -174,3 +174,91 @@ Look closely at the identifiable clumps of leaves that crown the branches of the
 Vary shape, rhythm and light deliberately to piece together one low, broad irregular crown. Top row, a high lit crown with its tallest lobe to the left, then a very wide low arch of leaves with a little tail to the right. Middle row, a clump sloping down to a hanging group at far left, then a forked clump with two uneven summits and a dip. Bottom row, a small deep green half-shaded tuft with a few longer hanging lobes, then a wide shadowy underside clump with one pale green shoulder. Keep all six wider than tall. The last pair live beneath the others in the shade. Avoid identical repeating domes.
 
 Leaves alone, no brown, no visible branches, twigs, trunks, acorns, flowers, grass, floor, roots, people, animals, words, grids or frame. No cast shadows on key, no glow. No red, pink, violet or bright orange in the leaves.
+
+Try 1  meadow-flowers-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+A landscape 1536 x 1024 cutout sheet for the Long Meadow, exactly TWELVE individual flower or grass stalks, each a separate whole upright plant. Two rows of six. Leave generous 90 pixel clear magenta gaps between all silhouettes and at least 55 pixels margin at edges. Entire backdrop perfectly solid pure key magenta #ff00ff like image 2. No dividing lines. Repaint only the little five-petalled meadow flowers and the tall seed stalks at the roots of the great oak in the lower right of image 1. Keep the charm and scale of those specific flowers, and the tapered hand-painted brushwork of the two images. Each piece must be ONE stem by itself, a single continuous silhouette reaching a definite tip at ground level for planting and bending. Never join plants.
+
+First row SIX small round open wildflowers. Left to right, two ivory white #fffdf2, two very pale sky blue #dceeff and two buttercream pale yellow #fff3b8. Five plump rounded slightly overlapping petals around a small soft straw-yellow centre, with one or two simple tapered, gently cupped leaves springing from each slim green stem. Different lean, petal shapes, turn of head and height from one to the next. Some look at us and some at the sky. No orange centres. About 135 pixels across and 225 to 315 tall with the stalk.
+
+Second row SIX stalks of high meadow grass, one per space, rising to different heights. Three tall slim arcing green stems topped by one pale wheat-coloured seed head each, each head made of a few tightly packed pale straw kernels. Then three different long graceful arching grass blades, one slender green blade per space, no seed heads on the last three. Bending left or right, never touching. Up to 385 pixels tall. Strong enough at the base to cut out and sway.
+
+Luminous yellow green upper surfaces, rich cool forest green shadows. Fine variable dark green outline, a little blue-black at turns as in image 1. Soft neutral sunlight from upper left. No visible roots, grass patches, tufts, ground, soil, other scenery, shadows on the magenta, glow, people, animals, lettering, frame or guides. No red, pink, violet or bright orange in the plants.
+
+Try 1  meadow-hazel-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+A single 1536 x 1024 landscape cutout sheet. Make four little hazel bushes for the Long Meadow, each in two parts. EXACTLY EIGHT disconnected silhouettes. Four bare stem fans in the top row, then four completely separate crowns of green leaves in the bottom row. Every silhouette entirely inside the page with AT LEAST 80 pixels of solid #ff00ff magenta between neighbours and 60 all around. Use a perfectly flat key magenta background as in image 2. Four evenly spaced columns, no visible lines.
+
+Study the little green shrub just to the left of the big tree roots in image 1. This is a close shrub growing at foot level in a side-view game. Borrow the overlapping, hand-painted brush strokes and dark uneven blue-black edges from both pictures. A hazel is a dense fan of many thin upright stems that spring together at ground level. No tree trunks.
+
+TOP ROW, stems ONLY. Four bare, fine branching sprays of wood, each made of five to nine slender, slightly bowed, forked twigs that JOIN firmly together at ONE compact foot, with open spaces between the tips. First a rounded spreading fan, second tall and narrow leaning a little right, third a short wide fan, fourth an uneven spray with its highest point on the left. Muted grey-brown twig wood #6b5b47 with pale grey-biscuit highlights, shadowed edges. Thin but sturdy. No leaves on any stem. No roots or ground.
+BOTTOM ROW, leaves ONLY. Four full, connected bushy clumps of hazel leaves, no stems or wood in sight. Each sized to hang on the matching fan above, a little broader than its spread. One rounded bush, one upright with an uneven tip, one broad low mound and one full lopsided shape. Recognisable generous, overlapping, pointed oval hazel leaves working outwards in bunches, yellow-green lit crests #b6c94f, fresh leafy greens, deep cool green undersides. Fine dark contour. Avoid isolated single leaves or stray marks. No nuts or flowers.
+
+Soft neutral noon sunlight from upper left. No red, pink, violet or bright orange on the artwork. No earth, grass, cast shadow on the key, glow, objects, figures, animals, writing, grid or frame. Each brown part must be entirely separate from each green part.
+
+Try 2  meadow-hazel-2.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-hazel-1.png
+
+Use the third image as the exact silhouette and layout guide. Repaint that same landscape 1536 x 1024 game sprite sheet of eight separated parts. Keep the four leafy bushes across the bottom just as they are. Keep the four open fans of twigs in the upper row, including their many forks. Each fan joins at the foot as a single piece, with all its tips inside the frame. Keep or increase the generous spacing. At least 65 pixels of clear chroma background between every silhouette, including all the little tips. All eight pieces separate, completely surrounded by perfectly FLAT BRIGHT MAGENTA #ff00ff. No ground or shadows on the background.
+
+The correction to make is the colour of the four bare twig fans. Make the wood much cooler and MUCH less saturated, nearly grey. Use only very muted grey taupe #756f63, charcoal shadows #353530, and mushroom-grey highlights #a09784. Ink the outer contour in very dark blue-black #0b111b. Absolutely no golden, orange or rusty edges to twigs, no violet on the outlines. Keep the warm meadow greens in the four separate leafy tops at the bottom and the crisp pointed leaf shapes. The first image is the meadow these bushes grow in, the second is an example of our brushwork. Light is soft and neutral from upper left. No red, pink, violet or bright orange in any painted parts. No nuts, berries, flowers, other scenery, characters, words, frames or guides.
+
+Try 1  meadow-field-stone-1.png
+Built-in image_gen, opaque square
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-earth.png
+
+Paint a square, seamless, very quiet repeat texture, 2048 x 2048. One material fills the whole canvas, edge to edge. The material is FIELD STONE IN MOSS from the interior of a summer meadow bank. A vertical cut through 16 by 16 game Blocks, seen straight on. No surface. No horizon. No scene. Match the low contrast, all-over evenness, scale and short opaque marks of reference 3, the approved earth filling. This neighbouring material is made of softly rounded, worn grey stones with the spaces filled by muted grey-green moss. Take the warm grey stone colours from the Hill Ram's hooves in reference 2 and the softness of the land in reference 1.
+
+The stones are broad irregular rounded shapes half submerged in dense moss, loosely fitted together and mostly flush. Roughly 17 to 22 stones across the whole width, in a mix of smaller and larger ones dispersed randomly. No rows or courses, no masonry, no regular tiling inside the picture. Work in broad soft blunt overlapping brush dabs that turn in every direction. Fog the boundaries. The stones and moss are close in value. Grey river stone about #77766c with touches of #838074, patches of soft quiet olive moss #676e4c nestled between them. Very little relief. No grass stems, leaves, fine grit, distinct spots or detailed cracks. No black outlines, deep gaps, dark cavities, shadows or sharp highlights.
+
+Equally bright in every area, right up to every edge and corner. Neutral ambient light only, no light side or directional cast shadows. No gradients. Every local patch has the same mix and scale of stone and green. Quiet, without anything distinctive someone would find again. Each edge continues at its opposite as a seamless game texture. No symmetry. No ground line or sky, no roots, flowers, objects, figures, animals, writing, frame, guides or magenta background. No red, pink, violet or bright orange.
+
+Try 2  meadow-field-stone-2.png
+Built-in image_gen, opaque square
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-earth.png
+
+A square 2048 x 2048 seamless all-over repeat painting. ROUND field stones embedded in moss. Paint the whole square as a quiet material filling for an underground cut in a game, with the same subdued contrast and hand-painted surface as the third image. The first two images are a guide only to the brushwork. No objects or scenery from them.
+
+Hundreds of small, almost circular softly worn grey stones about the size of a thumbprint. Around sixteen stones across and sixteen down, in random places, not a grid. Every stone is nearly as TALL as it is WIDE. Scatter them evenly, giving each a different rotation. Round and irregular like lumpy potatoes, some rounded triangles or soft squares. Keep off any common tilt or slant. No long stones. The moss fills every space between them, climbing softly up over their edges. All over the square, gently vary the contours but never the density. No feature stone, no repeated groups. The same unremarkable texture everywhere, even at the edges and corners.
+
+Use a broad blunt round brush. DAB, turn, dab, lift. Short stubby moss and stone touches in ALL DIRECTIONS mixed together. No diagonal flow, no parallel strokes. Very quiet colours and very little contrast, soft warm grey stones #78766a and dull sage green moss #686f52, both equally bright. One flat overall value with a little shape from the paint. Even neutral diffuse ambient light everywhere. No side lighting. No dark lines or cracks, no shadows, no bright specks, no pattern of highlights, no vignette. The edges wrap perfectly in both directions. No leaves, flowers, grass blades, ground line, sky, people, animals, text, grid, frame, pink ground, red, violet or orange.
+
+Try 3  meadow-field-stone-3.png
+Built-in image_gen, opaque square
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-earth.png
+
+Square seamless texture of very quiet, moss-bound round fieldstones. 2048 x 2048. A game material filling every pixel. In reference 3, change the brown earth into soft muted grey-green moss, densely studded with round grey fieldstones. Keep that same SHORT mixed brush touch, the same subdued lightness and close values. The game world and hand-painted style are shown in references 1 and 2. Only the material goes in this painting. No scenery.
+
+Imagine many softly worn, irregular rounded stone knobs half hidden by the moss. A few neighbour stones together, a little moss, another stone, then a few nestled close. Cover the square very evenly with a natural, UNORDERED scattering in every direction. An average rock is one sixteenth of the picture across. Some half that size, some a little bigger. No rows, no stripes, absolutely no diagonal marches of stones. No outstanding individual or group. Rub the moss into every gap. Soft edges with occasional round-ended, broad brush touches, like opaque gouache. Vary the hand continually. Upright stroke, little curve, horizontal stroke, a dab like a coin, a turn to the left, one to the right. No grain or slant.
+
+Weathered grey #79786c field stones, moss #6a704e with very faint dabs of light sage. Softest possible value changes. Uniform diffuse ambient illumination all over, every part just as light and busy as every other part. No top, no down, no side light, no outline, no dark holes or cracks, no isolated spots, no shine. No distinct blades or flowers. Designed to repeat so each side wraps to its opposite. No perspective, horizon, walls, background, grid, frame, figures, animals, objects, writing or magenta. No red, pink, violet or bright orange.
+
+Try 1  meadow-in-earth-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Make one 1536 x 1024 landscape cutout sheet of small, quiet buried details for the soil in a 2D side-view game. The model is ONLY the little pebbles and branching roots inside the cut face of the brown ground below the grass of image 1. Same soft, tapered, overlapping opaque brush as image 2, greatly muted in colour and contrast for underground. An aged brown earth palette close to the colour of the surrounding soil #7a5a3e. Soft neutral light from upper left, never bright. All objects stained with soil and matte, NO outlines in ink. No collectible or shiny item treatment. Background must be perfectly flat solid magenta #ff00ff with no ground or painted shadow on it.
+
+Exactly THREE straight rows of FOUR individual connected silhouettes. Leave 90 pixels of clear pure magenta between objects in every direction. At least 60 pixels all around. Nothing touches another object. One piece in each space, every tip intact.
+
+TOP ROW, four single worn rounded river pebbles seen from the side, mostly flat. Different sizes and shapes, muted earthy grey-browns with a tiny sloping upper facet and a deeper bottom, quiet like stones buried in the reference. Only a few broad strokes per pebble. No gems or glints.
+MIDDLE ROW, four individual downward-growing bits of thin branching tree root, drawn from the side. Brown, crooked, forked, thick at the top then tapering and branching DOWNWARDS in different directions, one trails left, another right, one short and another long. Fine continuous shapes that will hang from the grass into the dirt. No leaves, sprouts or grass.
+BOTTOM ROW, three separate small irregular soil crumbs in brown tones, each a single connected rough clod of earth, each smaller than a pebble. In the fourth place ONE very old collapsed mud-caked leather boot lying tipped sideways, its shaft folded over, toe squashed, half the sole lost, creases filled with soil. Faded dusty earth brown, partly crumbled, as dull as the rocks, no buckle, laces, gold, hard rim, highlight or display pose. A forgotten scrap inside the soil.
+
+Quiet umber and taupe paint only #66503c to #9b8266. No bright highlights, deep black, red, pink, violet or bright orange in any object. No scatter outside pieces or loose flecks. No scenery, backdrop texture, floor, characters, animals, writing, grid, glow or frame.
