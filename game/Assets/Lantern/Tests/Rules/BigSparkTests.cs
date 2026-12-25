@@ -187,7 +187,7 @@ namespace Lantern.Tests.Rules
             Press(0.2);
             Release(0.21);
             Advance(5);
-            Assert.AreEqual("Ready 1 0.36", Said());
+            Assert.AreEqual("Blow 1 0.04, Over 1 0.04, Ready 1 0.36", Said());
         }
 
         [Test]
