@@ -73,6 +73,12 @@ old = ' && there.Kind != ObjectKind.Start'
 new = ''
 
 [[break]]
+name = "the empty plot is a thing"
+file = "game/Assets/Lantern/Rules/PondShape.cs"
+old = ' && there.Kind != ObjectKind.EmptyPlot'
+new = ''
+
+[[break]]
 name = "no Block is found"
 file = "game/Assets/Lantern/Rules/PondShape.cs"
 old = 'block.CarriesFeet ? BlockType.Of(block.Kind).Head : (PondHead?)null'
