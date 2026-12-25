@@ -163,13 +163,14 @@ namespace Lantern.Rules
         public GlassJar Ring(HitTarget body, double now)
         {
             GlassJar jar = On(body);
-            if (jar == null || jar.HitsLeft == 0 || jar.IsNobodys || now >= jar.Until)
+            // The fifth hit may cause another hit before the Host finishes that ring.
+            if (jar == null || jar.HitsLeft == 0 || IsOver(jar, now))
                 return null;
             jar.HitsLeft--;
             return jar;
         }
 
-        public static bool IsOver(GlassJar jar, double now) => jar.HitsLeft == 0 || jar.IsNobodys || now >= jar.Until;
+        public static bool IsOver(GlassJar jar, double now) => jar.IsNobodys || now >= jar.Until;
 
         /// <summary>False if it was gone already.</summary>
         public bool Breaks(GlassJar jar, double now)

@@ -99,16 +99,25 @@ old = '''
 new = ''
 
 [[break]]
-name = "the fifth ring does not break it"
+name = "another hit during the fifth ring rings a sixth time"
 file = "game/Assets/Lantern/Rules/UnderGlass.cs"
-old = 'IsOver(GlassJar jar, double now) => jar.HitsLeft == 0 || '
-new = 'IsOver(GlassJar jar, double now) => '
+old = 'jar.HitsLeft == 0 || '
+new = ''
+
+[[break]]
+name = "the fifth ring does not break it"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = '''
+            if (jar?.HitsLeft == 0)
+                Breaks(jar);
+'''
+new = ''
 
 [[break]]
 name = "it outlasts its player"
 file = "game/Assets/Lantern/Rules/UnderGlass.cs"
-old = 'jar.HitsLeft == 0 || jar.IsNobodys || now >= jar.Until;'
-new = 'jar.HitsLeft == 0 || now >= jar.Until;'
+old = 'jar.IsNobodys || now >= jar.Until;'
+new = 'now >= jar.Until;'
 
 [[break]]
 name = "it never ends by itself"

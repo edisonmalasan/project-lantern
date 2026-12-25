@@ -128,6 +128,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Ground + half, Mobs[moth].Y, 1e-3f);
         }
 
+        [Test]
+        public void APlatformAboveItsFeetDoesNotLiftTheJar()
+        {
+            Pc reed = Glazier();
+            int mob = Dummy(163);
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            truth[new Spot(163, Ground)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            PlayATick();
+            Assert.IsTrue(host.IsCaught(mob));
+            Assert.AreEqual(Ground + 0.6f, Mobs[mob].Y, 1e-3f);
+        }
+
         // Trundlers are 1.6 wide, so their sides are 1.6 nearer than their middles.
         [Test]
         public void AHitRingsForAllOthersWithin3InClearView()
@@ -158,6 +171,8 @@ namespace Lantern.Tests.Rules
             {
                 Assert.AreEqual((0, 6 - hit), (fell.Count, host.Jars.Single().HitsLeft));
                 Strikes(hit % 2 == 0 ? reed : wick, mob);
+                if (hit == 5)
+                    Assert.IsFalse(host.IsCaught(mob), "free on the fifth hit, before the next tick");
                 Ticks(18);
             }
             double free = fell.Single().At;
@@ -173,6 +188,33 @@ namespace Lantern.Tests.Rules
             }
             Assert.AreEqual(2, caught.Count);
             Assert.That(caught[1].At, Is.InRange(free + 6, free + 7.05));
+        }
+
+        [Test]
+        public void AnotherHitDuringTheFifthRingCannotRingASixthTime()
+        {
+            Pc reed = Glazier(), wick = Glazier(161, 2);
+            int mob = Dummy(163), other = Dummy(165);
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            for (int hit = 0; hit < 4; hit++)
+            {
+                Fight(0.5);
+                Strikes(reed, mob);
+            }
+            Fight(0.5);
+            bool struck = false;
+            host.MobStruck += (hit, player, damage) =>
+            {
+                if (hit == mob && !struck)
+                {
+                    struck = true;
+                    Strikes(wick, mob);
+                }
+            };
+            Strikes(reed, mob);
+            Assert.AreEqual((81, 20, 1), (Lost(mob), Lost(other), fell.Count));
+            Assert.IsEmpty(host.Jars);
         }
 
         [Test]
@@ -221,6 +263,20 @@ namespace Lantern.Tests.Rules
             Fight(ago);
             ThrowsAt(reed, mob);
             Assert.AreEqual((catches ? 1 : 0, catches, 21), (caught.Count, host.Jars.Count == 1, Lost(mob)));
+        }
+
+        [Test]
+        public void ASecondPlayersGlassRingsTheHatWithoutAddingAnother()
+        {
+            Pc reed = Glazier(), wick = Glazier(161, 2);
+            int ram = Ram(164, facesRight: false);
+            Fight(0.5);
+            ThrowsAt(reed, ram);
+            JarState hat = host.Jars.Single();
+            Fight(0.5);
+            ThrowsAt(wick, ram);
+            JarState left = host.Jars.Single();
+            Assert.AreEqual((HitTarget.Mob(ram), 1, 4, hat.Until), (left.On, left.Player, left.HitsLeft, left.Until));
         }
 
         [TestCase(MobKind.HillRam)]
@@ -320,11 +376,13 @@ namespace Lantern.Tests.Rules
         public void ItEndsWhenItsPlayerLeavesOrStartsAgainButNotWhenTheyFall(string what, bool ends)
         {
             Pc friend = Joined(2, 158.5f), wick = Glazier(), reed = Joined(3, 161, Armed(ItemKind.UnderGlass));
-            int mob = Dummy(163);
+            int mob = Dummy(163), other = Dummy(164);
             Fight(0.5);
             ThrowsAt(reed, HitTarget.Mob(mob));
             Fight(0.5);
             Assert.AreEqual((1, 3), (caught.Count, friend.Guest.Jars.Single().Player));
+            ThrowsAt(wick, other);
+            Assert.IsTrue(host.IsCaught(other));
             if (what == "leaves")
                 Leave(reed);
             else
@@ -332,8 +390,10 @@ namespace Lantern.Tests.Rules
             if (what == "starts again")
                 host.StartAgain(new[] { 3 });
             Fight(0.5);
-            Assert.AreEqual((ends ? 1 : 0, ends ? 0 : 1), (fell.Count, friend.Guest.Jars.Count));
+            Assert.AreEqual((ends ? 1 : 0, ends ? 1 : 2), (fell.Count, friend.Guest.Jars.Count));
             Assert.AreEqual(ends ? MobAct.Rests : MobAct.InJar, friend.Guest.Mobs[mob].Act);
+            Assert.AreEqual(MobAct.InJar, friend.Guest.Mobs[other].Act);
+            Assert.AreEqual(HitTarget.Mob(other), friend.Guest.Jars.Single(jar => jar.Player == wick.Player).On);
         }
 
         [Test]
@@ -365,6 +425,22 @@ namespace Lantern.Tests.Rules
             ThrowsAt(reed, mob);
             Strikes(reed, mob);
             Assert.AreEqual((false, 4), (Mobs.Has(weak), Lost(other)));
+        }
+
+        [Test]
+        public void ARingSkipsWhoDisappearsDuringAnEarlierHit()
+        {
+            Pc reed = Glazier();
+            int mob = Dummy(163), first = Dummy(164), gone = Dummy(165), last = Dummy(166);
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            host.MobStruck += (hit, player, damage) =>
+            {
+                if (hit == first)
+                    host.MobTakenAway(gone);
+            };
+            Strikes(reed, mob);
+            Assert.AreEqual((4, false, 4), (Lost(first), Mobs.Has(gone), Lost(last)));
         }
 
         [Test]
@@ -420,6 +496,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void NeitherAThreadNorJellyMovesWhoIsCaught()
         {
+            Pc friend = Joined(2, 161);
             Pc reed = Glazier();
             int mob = Dummy(163);
             Fight(0.5);
@@ -427,8 +504,12 @@ namespace Lantern.Tests.Rules
             Fight(0.5);
             Shoot(reed, mob);
             Assert.AreEqual(0, pushes.Count);
-            reed.Guest.Pull(ThreadEnd.OnMob(mob), reed.Body);
-            Fight(0.2);
+            int pulls = 0;
+            host.Pulled += (end, by) => pulls++;
+            Assert.AreEqual(Refusal.None, friend.Guest.Pull(ThreadEnd.OnMob(mob), friend.Body));
+            Fight(0.3);
+            Assert.AreEqual(Refusal.NotYet, LastAnswer(friend));
+            Assert.AreEqual(0, pulls);
             Assert.AreEqual((0, MobAct.InJar), (fell.Count, Mobs[mob].Act));
             Fight(6);
             Shoot(reed, mob);
