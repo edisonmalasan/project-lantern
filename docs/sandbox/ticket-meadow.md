@@ -67,6 +67,14 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 - Soil for 8 rows (183 to 190) **without one stone,** then rock.
 - **No burrow, way or shaft in these 60 columns above row 177.**
 
+**Decided while building it** (Producer; Level Designer, object if you see it otherwise):
+
+- **One step in the pond:** a Platform in column 1 of the green, level with the grass, at the foot of the wall. Without it a wall 2 high beside a bed 3 deep is 5 up, and nobody comes back over it without a thread. It is no notch: his water runs through a Platform.
+- The garden walls are **brick.** Rock is **stone,** from row 182 down to 177, under the 48 of the green.
+- Both hooks are 6 above whoever stands on the **grass,** also the one in the pond: row 197. From the bed one jumps for it.
+- A cottage is 2 or more from the ends of its stretch, as every house. The dark wood has three trees on each side.
+- **Mobs** have no room where something is built, on the plot, in the bed and on the walls. The green and the plot for the stall count as room for them.
+
 ### The mill, the dead tree and the small things
 
 Drawings, bottom row last. `w` house timber, `-` a Platform of house timber, `o` a hook, `p` a pot (one of the World's pots), `.` air, `!` picture only, nothing there to the rules.

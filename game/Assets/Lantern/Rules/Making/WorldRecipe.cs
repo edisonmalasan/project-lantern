@@ -33,6 +33,7 @@ namespace Lantern.Rules
                 new LandArea(new Amount(592, 797), BlockKind.Stone)
             },
             SunkCity = new Area(208, 80, 384, 97),
+            HouseWidth = new Amount(8, 8),
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 
@@ -134,7 +135,8 @@ namespace Lantern.Rules
             { FindKind.PipeMouth, new Amount(12, 18) },
             { FindKind.Lamp, new Amount(2, 2) },
         };
-        public Amount TreeHeight = new Amount(4, 7);
+        /// <summary>DarkTreeHeight is that of the trees round the dead one.</summary>
+        public Amount TreeHeight = new Amount(4, 7), DarkTreeHeight = new Amount(6, 8);
         public int TreesApart = 4, TreeFromStart = 3;
         public int BedsInAHouse = 2, PotsInAHouse = 2, PotsInAChamber = 2, ChestsApart = 30, FlameFromStart = 80;
         public int GlowbudsAtLamp = 4, GlowbudFromLamp = 12;

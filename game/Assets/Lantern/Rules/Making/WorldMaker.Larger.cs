@@ -1,7 +1,7 @@
 namespace Lantern.Rules
 {
     // The larger World of step 2: docs/sandbox/ticket-lands-maker.md. So far slice 2b-1: the ground of its lands and
-    // the places that stand whatever is built later, and the ground of the Long Meadow. A step that the first World has
+    // the places that stand whatever is built later, and the Long Meadow with what stands in it. A step that the first World has
     // too keeps its number.
     public sealed partial class WorldMaker
     {
@@ -15,6 +15,7 @@ namespace Lantern.Rules
             FillGround(ChanceOf(2));
             StampBelfry();
             StampMeadow();
+            StampMeadowPlaces(ChanceOf(43));
             StrewStonePatches(ChanceOf(41));
             FindMobStretches();
             SetCrumb();

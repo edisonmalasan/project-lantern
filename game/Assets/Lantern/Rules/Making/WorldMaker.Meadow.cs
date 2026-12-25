@@ -2,9 +2,9 @@ using System;
 
 namespace Lantern.Rules
 {
-    // The Long Meadow: docs/sandbox/ticket-meadow.md, in the columns that MeadowLayout gives each piece and stretch. So
-    // far its ground, slice 2. The shapes of the forms are in lands-fit.md, section 4. Its steps have numbers of their
-    // own: 41 and 42, beside the layout's 40.
+    // The ground of the Long Meadow: docs/sandbox/ticket-meadow.md, in the columns that MeadowLayout gives each piece and
+    // stretch. The shapes of the forms are in lands-fit.md, section 4. What stands on it is in
+    // WorldMaker.MeadowPlaces.cs. Its steps have numbers of their own: 41 to 43, beside the layout's 40.
     public sealed partial class WorldMaker
     {
         // Of a fallen trunk, a bank and a stream. A bank's face is so many columns before the end of its stretch.
@@ -36,6 +36,8 @@ namespace Lantern.Rules
             int fromEnd = Math.Min(i, part.Width - 1 - i);
             if (part.Kind == MeadowKind.MillHill)
                 return Math.Min(fromEnd, recipe.MillHigh);
+            if (part.Kind == MeadowKind.Pond)
+                return IsInTheBed(i) ? -BedDeep : 0;
             switch (part.Form)
             {
                 case MeadowForm.RollingHill:
@@ -92,13 +94,13 @@ namespace Lantern.Rules
             }
         }
 
-        // The flat runs of the Meadow, away from the start and from every reserved place: room for Mobs. A long one
+        // The flat runs of the Meadow, away from the start and from everything built: room for Mobs. A long one
         // holds several stretches.
         private void FindMobStretches()
         {
             Amount columns = Meadow.Columns;
             bool Fits(int x) => Math.Abs(x - recipe.StartColumn) >= recipe.MobStretchFromStart
-                && !plan.Reserved.Exists(area => area.HasColumn(x));
+                && !built.Exists(area => area.HasColumn(x));
             for (int x = columns.Least; x <= columns.Most; x++)
             {
                 if (!Fits(x))
