@@ -184,7 +184,7 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 - **Start, Hit, Rest** in seconds; together they are one full use. *flies:* a shot of its own. **3 × 0.5** means three bodies, each once in 2 seconds.
 - **Damage** is that of one plain hit in the weapon's own stage. **Trick, %** is what its trick adds on average when it is used as meant. Both together must come to 90 to 110% of what its Class does in that stage: Steel 3 hits a second of the stage's weapon, Shot 60% of that, Spark 75%, one helper 30%.
 - **The baton** in a Flock player's hand always does 70% of the stage's weapon, 3 times a second, 1.4 far: 10, 14, 20, 28, 39, 55 and 77 from stage 2 to 8.
-- **Big Spark:** 5 times a free hit for 3 Light. Where a line names another price or effect, that holds.
+- **Big Spark:** 5 times a free hit for 3 Light. Where a line names another price or effect, that holds. How it begins, costs and ends is the same for all: [the Big Spark, exactly](first-weapons.md#the-big-spark-exactly).
 - **A helper stays until you call it back.** One helper key each, unless the line says otherwise. Further keys share by [the rule in the weapons sheet](weapons-and-rarity.md#5-numbers-from-start-to-end).
 - **"One at a time":** a second one makes the first go out.
 - **Reach** in Blocks from your middle. A lasting thing knows its owner, and only the Host counts its hits.
@@ -196,9 +196,9 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 | 13 | **Washing Line** | Shot 2 | 0.1 | flies | 0.56 | 1.5 | 14 | 20 | 8 to each side | Pegs fly 24 a second and hold in any Block. The line hangs 10 s, one at a time. Whoever runs into it: 10 damage, and a small Mob lies for 1 s, the same one once in 3 s. It carries players and bounces them 3 Blocks. Hit it: everybody on it goes up 5 |
 | 23 | **Porch Light** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 11 | 16 | 8 | A tap sends one moth. Hold: hang the lamp, one at a time, free. It gathers a moth a second, 8 at most; a click off sends them all, 5 damage each. Big Spark, 3 Light: eight moths at once, 7 each. A friend as the light: moths stop 3 small thrown things. [Exactly](#porch-light-exactly) |
 | 33 | **Button Mice** | Flock 2 | 0.2 | 0.1 | 0.7 | 3 × 1 | 4 | 0 | run 8, jump 3 | Three mice, one helper key. Every 8th bite on one Mob, all mice counted: one more of its material, once for each Mob. Fetch what lies within 10. On your thread they run 14 and carry one stack |
-| 41 | **Under Glass** | Shot 2 | 0.16 | flies | 0.84 | 1 | 21 | 20 | 10, in an arc | One jar at a time. A small Mob is caught for 6 s or until the jar has had 5 hits; each hit rings: 4 damage to all within 3 Blocks. On a big one or a boss it sits for 6 s and rings the same. You drag it at 6 a second |
-| 42 | **Bell Pull** | Spark 2 | 0.3 | 0.1 | 0.44 | 1.2 | 26 | 0 | 6, a ring of 1.5 round the target | Big Spark, 3 Light: every lit lamp in view, 8 at most, strikes what stands within 2.5 Blocks of it for 65, a target once. A friend who pulls within 0.5 s makes them flash twice, the second time for half |
-| 43 | **Sleepy Bells** | Flock 2 | 0.4 | 0.1 | 1.5 | 3 × 0.5 | 8 | 0 | any ceiling up to 12 above | Three bells, one helper key. Each sees what passes within 1.5 to the side, falls 20 a second and is back up after 1.4 s. No ceiling: they hop beside you, 5 damage. Ring one from a thread and all drop at once |
+| 41 | **Under Glass** | Shot 2 | 0.16 | flies | 0.84 | 1 | 21 | 20 | 10, in an arc | One jar at a time. A small Mob is caught for 6 s or until the jar has had 5 hits; each hit rings: 4 damage to all within 3 Blocks. On a big one or a boss it sits for 6 s and rings the same. You drag it at 6 a second. [Exactly](#under-glass-exactly) |
+| 42 | **Bell Pull** | Spark 2 | 0.3 | 0.1 | 0.44 | 1.2 | 26 | 0 | 6, a ring of 1.5 round the target | Big Spark, 3 Light: every lit lamp in view, 8 at most, strikes what stands within 2.5 Blocks of it for 65, a target once. A friend who pulls within 0.5 s makes them flash twice, the second time for half. Rest 0.90 after it. [Exactly](#bell-pull-exactly) |
+| 43 | **Sleepy Bells** | Flock 2 | 0.4 | 0.1 | 1.5 | 3 × 0.5 | 8 | 0 | any ceiling up to 12 above | Three bells, one helper key. Each sees what passes within 1.5 to the side, falls 20 a second and is back up after 1.4 s. No ceiling: they float 3 above you, 5 damage. Ring one from a thread and all drop at once. [Exactly](#sleepy-bells-exactly) |
 
 #### Porch Light, exactly
 
@@ -225,11 +225,63 @@ By the Game Designer, 2026-12-25, for ticket 2O. First guesses, not played. [The
 - They hurt nobody and do not shine.
 - **The friend's own PC decides** what was stopped, as it decides what hits them, and tells the Host, which takes the thing out of the World.
 
-**Big Spark** (Heal held with attack, as for every Spark weapon): 3 Light, eight moths from your hand at once, 7 damage each, by the rules of the rush with your hand as the lamp; without any target they fly straight on, 8 Blocks. It comes with the Big Spark of all Spark weapons, not with this ticket.
+**Big Spark** (Heal held with attack, as for every Spark weapon): 3 Light, eight moths from your hand at once, 7 damage each, by the rules of the rush with your hand as the lamp; without any target they fly straight on, 8 Blocks. It comes with [the Big Spark of all Spark weapons](first-weapons.md#the-big-spark-exactly), not with this ticket.
 
 **Who decides:** taps are shots, as always. **The lamp, its moths and the rush are the Host's,** as with all that stands and knows its owner. Holding is one message, and the Host answers with what became of it.
 
 **Tests:** held 0.39 s: one moth, no lamp; 0.41: both. Clicked after 3.5 s: 3 moths, 15 damage, 1 Light. After 60 s: 8. The Mob hit last is 17 away and another is 7 from the lamp: the other. Nobody there: the lamp hangs at the player with the same count. The target dies from the third of eight: five go on to the next. A wall between lamp and target with a way round: they arrive. Shut in: lost after 3 s. A friend with two moths: two things stopped, the third hits. A Moth Lamp's fan of moths at that friend: three stopped. A Downpipe's water: not stopped. A Guest hangs the lamp on the bad connection and falls at once: it is gone on both sides.
+
+#### Bell Pull, exactly
+
+By the Game Designer, 2026-12-25, for [#80](https://github.com/edisonmalasan/project-lantern/issues/80), as are the next two. First guesses, not played. It is built after [the Big Spark](first-weapons.md#the-big-spark-exactly).
+
+| | |
+|---|---|
+| **The pull** | At the end of the start a line runs from your middle where you aim **at that moment**, 6 Blocks at most, with the mouse only as far as the pointer. It ends at the first target or the first Block. **There the cord hangs:** 26 damage to all within 1.5 in clear view of that place, and 1 Light. Holding repeats |
+| **Big Spark** | 3 Light, start 0.30, hit 0.10, rest 0.90. The cord hangs as with a plain pull, and **it strikes like a lamp, always.** So it is worth something where no lamp stands |
+| **The lamps** | With it strike the **8 lit lamps nearest to you** in a box **25 wide and 14 high** round your middle, one picture full. Between you and a lamp there may be Blocks |
+| **Which lamps** | Every object that counts as a lit lamp for Mobs, whoever put it there, and planted Street Lamps. Not: a hung Porch Light, stuck flames, glowbuds, lampcaps |
+| **A strike** | 65 damage to everything within 2.5 of the lamp or cord **in clear view of it.** A target once for each pull, however many lamps reach it |
+| **Pulling together** | Two players pull within 0.5 s, by the times in their `Use`: both pulls strike as always. **0.3 s after the second,** the lamps that struck in both flash once more, 33 damage, a target once. It belongs to who pulled second. A third pull adds nothing to that flash |
+| **Who decides** | Your PC says whom the pull hit and by which lamp. The Host looks whether that lamp stands, is lit and in the box, and the target within 2.5 of it, with 2.5 to spare for each. The second flash is the Host's alone |
+
+**Tests:** nine lamps: the furthest is dark. A target between two lamps: 65, not 130. A lamp behind a wall from its target: nothing. No lamp: the cord alone, 65. Pulls 0.49 s apart: 33 more; 0.51: none; two lamps shared and one not: only the two. A lamp dug away before the Host hears of it: that hit is refused, the others count.
+
+#### Sleepy Bells, exactly
+
+| | |
+|---|---|
+| **Calling them** | Like the Kettle, a use of the baton. Three bells, one helper key. They go as every Helper goes. Nothing can hurt them, and Mobs do not care |
+| **Where they hang** | One straight over you, one 2 to each side. Each looks from the height of your head **up to 12 Blocks up for the first underside of a solid Block;** Platforms do not count |
+| **No ceiling there** | That bell floats 3 above your head, unhappy, and does all the same for **5 damage** instead of 8. Each bell decides for itself |
+| **Coming along** | When a bell hangs more than 1.5 from where it should, it glides there, straight, through everything, 12 a second. While it glides it does not strike |
+| **Whom it sees** | Whatever is below it, down to the first Block and 12 at most, and no more than 1.5 to the side, in clear view. The nearest to it; first the Mob you hit last with a baton |
+| **The drop** | It wakes for 0.40 s, then falls 20 a second and bends towards its target by up to 1.5. It hits the first target it meets, or ends at the first Block. 1.4 s later it hangs again. **From one waking to the next at least 2 s** |
+| **An order,** attack held | Does nothing. They are asleep |
+| **Ring one** | **Anybody swinging on a thread** whose body comes within 0.6 of a hanging bell: all that hang drop at once, without waking first, and bend up to **4** to the side. Nobody there: they fall and come back. Once in 3 s for each three |
+| **Light** | None, as for all Helpers |
+| **Who decides** | The Host, all of it. Only the ringing is said by the PC of who swings |
+
+**Tests:** a ceiling 12 up: it hangs; 13: it floats. A tunnel with a hole in its roof: one floats, two hang. A Mob 1.4 to the side is hit, 1.6 not seen; after ringing 3.9 is hit. Running for 10 s: no drop from a gliding bell. Two swing past within 1 s: one ringing. A Block is put under a bell: it sees nobody.
+
+#### Under Glass, exactly
+
+| | |
+|---|---|
+| **The throw** | After the start of 0.16 it flies 14 a second and falls 20 a second for each second, about 10 Blocks far. For targets it is 1 wide. 21 damage and 1 Light. Through Platforms; at a Block it breaks |
+| **Caught** | It hits a [small Mob](weapons-and-rarity.md#hits): the jar sits over it for 6 s. The Mob does not walk, fly or attack, what it had begun is over, and touching it hurts nobody. One in the air sinks to the ground, 20 a second |
+| **Like a hat** | On anything larger, on a boss and on what cannot be moved, such as a Downpipe, it sits for 6 s, and the wearer goes on as before |
+| **A ring** | Each hit on the caught one or the wearer, **by anybody, Helpers and moths too,** hurts it as always **and** rings: 4 damage to all others within 3 in clear view of it. **The one with the hat takes the 4 too,** the caught one does not. A ring gives no Light and rings no other jar. After the fifth the jar breaks |
+| **While your jar sits,** | what you throw is a plain glass: 21 damage, it breaks, and it catches nobody. So the jar stays, and you can ring it yourself. One jar on each Mob, whoever threw it |
+| **Not again at once** | After a jar no jar catches the same Mob for 6 s. And as always, a Mob that something stopped less than 3 s ago is not stopped: such a throw is a plain glass |
+| **Drag it** | A thread on a caught Mob: the jar comes 6 a second towards who holds, until 2 away. Up a step of 1, not higher; at a gap it falls. Further than 10 away or no clear view: the thread lets go. A friend may do it as well; of two threads the first counts. A hat cannot be dragged |
+| **Into its friends** | While it is dragged, whatever Mob it touches takes 10 damage and an ordinary push, the same one once in 1 s. That is no ring |
+| **It ends** | after 6 s, at the fifth ring, when its Mob is beaten, when who threw it leaves or restarts, when the World closes. Not when they fall. It is not saved |
+| **Who decides** | That it hit: the thrower's PC, as for every shot. The jar, its time and its rings: the Host. Whoever comes in later hears Mob, hits left and time left. A caught Mob is not taken away for being far from everybody |
+
+**Build it last.** Dragging is its version 2 and needs the thread on a Mob.
+
+**Tests:** a boss, thrown at for 6 s by one player: at most five rings, 20 damage more. A caught Mob hit five times: free after the fifth, and no jar catches it for 6 s. Two players throw in turn for 30 s: it is never held twice within 6 s of its last jar. Stuck by Stay There 2 s ago: 21 damage and no jar. A second Mob while the first sits: 21 and not caught. Thrower leaves: free on every side.
 
 **The seven of the lands** (2026-12-25), also step 2, all of stage 2. They are found where their land is; of the drops each is 1 in 25 and certain at the 50th.
 
