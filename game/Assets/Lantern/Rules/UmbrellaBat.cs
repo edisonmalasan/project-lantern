@@ -268,9 +268,11 @@ namespace Lantern.Rules
         private bool IsNear(Spot place) =>
             (place.X - looked.X) * (place.X - looked.X) + (place.Y - looked.Y) * (place.Y - looked.Y) <= Finds * Finds;
 
-        // Where it can hang over this place of its open body.
-        private static Spot? PerchOver(World world, Spot place)
+        // Where it can hang over this place of its open body: where it hung before, if that is one of the two.
+        private Spot? PerchOver(World world, Spot place)
         {
+            if (perch.Y == place.Y + Open.Rows - Its.Rows && perch.X >= place.X && perch.X < place.X + Open.Columns && CanHang(world, perch))
+                return perch;
             for (int column = place.X; column < place.X + Open.Columns; column++)
             {
                 var spot = new Spot(column, place.Y + Open.Rows - Its.Rows);

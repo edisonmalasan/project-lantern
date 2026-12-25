@@ -716,5 +716,69 @@ namespace Lantern.Tests.Rules
             }
             Assert.AreEqual(there, reed.Guest.Ice.Single());
         }
+
+        // ---- The Umbrella Bat
+
+        private int UmbrellaBat(MobAct act)
+        {
+            int bat = Mobs.Add(new MobState(MobKind.UmbrellaBat, 163.5f, Ground + 0.6f, true));
+            Mobs.Set(bat, Mobs[bat].Doing(act, now));
+            return bat;
+        }
+
+        [Test]
+        public void ItIsAHookForAllWhileItSticksAndNoTapPullsIt()
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 162.5f, With());
+            int bat = UmbrellaBat(MobAct.Rests);
+            Play(0.3);
+            int pulled = 0;
+            host.Pulled += (end, by) => pulled++;
+            reed.Guest.Pull(ThreadEnd.OnMob(bat), reed.Body);
+            Play(0.3);
+            Assert.AreEqual((Refusal.HoldsNoThread, 0), (LastAnswer(reed), pulled));
+            foreach (Pc pc in new[] { reed, wick })
+                Holds(pc, ThreadEnd.OnMob(bat));
+            Play(3);
+            Assert.AreEqual(ThreadEnd.OnMob(bat), host.ThreadOf(1));
+
+            Mobs.Set(bat, Mobs[bat].Doing(MobAct.Flies, now));
+            Play(0.3);
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                Assert.IsTrue(host.ThreadOf(pc.Player).IsNothing);
+                AssertTheSameThreads(pc);
+                AssertTheSameMobs(pc);
+            }
+        }
+
+        [TestCase(MobAct.Goes)]
+        [TestCase(MobAct.Warns)]
+        [TestCase(MobAct.Strikes)]
+        [TestCase(MobAct.Drops)]
+        [TestCase(MobAct.Flies)]
+        public void ElseNoThreadTakesIt(MobAct act)
+        {
+            Pc reed = Joined(1);
+            int bat = UmbrellaBat(act);
+            Play(0.3);
+            HoldsNot(reed, ThreadEnd.OnMob(bat), Refusal.HoldsNoThread);
+        }
+
+        [TestCase(MobAct.Strikes, 74)]
+        [TestCase(MobAct.Drops, 100)]
+        [TestCase(MobAct.Flies, 100)]
+        public void OnlyTheFallThatItWarnedOfHurts(MobAct act, int left)
+        {
+            Pc reed = Joined(1);
+            int bat = UmbrellaBat(act);
+            Play(0.3);
+            for (int i = 0; i < 2; i++)
+            {
+                reed.Guest.BeHit(HurtBy.Mob(bat, reed.Guest.Mobs[bat]), now, reed.Body);
+                Play(0.5);
+            }
+            Assert.AreEqual(left, Life(1).Health);
+        }
     }
 }

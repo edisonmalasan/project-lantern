@@ -226,7 +226,7 @@ new = ''
 name = "a Downpipe is held"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = '''
-            if (!Mob.Of(it.Kind).HoldsThread)
+            if (!it.HoldsThread)
                 return Refusal.HoldsNoThread;
 '''
 new = ''
@@ -658,7 +658,7 @@ new = 'clock < asked.Guest.HoldsAgainFrom'
 name = "a thread stays on a Mob that hides"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
-            if (!CanBeHeld(mob))
+            if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)
                 EndThreadsOn(ThreadEnd.OnMob(mob));
 '''
 new = ''
@@ -666,7 +666,7 @@ new = ''
 [[break]]
 name = "a Mob that does anything shakes a thread off"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'if (!CanBeHeld(mob))'
+old = 'if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)'
 new = 'if (true)'
 
 [[break]]
