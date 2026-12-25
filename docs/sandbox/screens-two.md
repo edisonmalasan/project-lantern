@@ -836,11 +836,7 @@ The rules are in [ticket 2I](ticket-ask-crumb.md), the words in [the words of st
 - You see that a friend is asking by the small open bag over their head, not what they hear.
 - Crumb turns to nobody. A hit on one closes only theirs.
 
-**What the ticket still needs for this**
-
-1. **A line for the help line at Crumb.** There is none for talking to somebody. I suggest `help.talk`, "Talk to {resident}".
-2. **`CrumbTalk` must say how many answers there are now and which one this is,** not only the key of the next. Otherwise there are no rings.
-3. **Crumb may walk off while you read,** because `Shops.IsBusy` is only for the shop. After 5 Blocks the balloon closes in the middle of a sentence. It is rare, only when a room has just become ready. Better: Crumb waits until nobody is within 3 Blocks, 10 seconds at most. The Host can see that by itself, without a message.
+**Decided on 2026-12-25 and in the ticket:** `help.talk`, `help.choose` and `help.close` for the help line; `CrumbTalk` gives the rings their number and count; Crumb does not set out while a player is within 3 Blocks, 10 seconds at most.
 
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 

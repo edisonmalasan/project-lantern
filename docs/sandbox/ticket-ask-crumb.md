@@ -4,7 +4,9 @@ Written 2026-12-25 by the Writer (AI), for the Producer. **Not reviewed yet, and
 
 **It begins where Crumb is awake and somebody walks up to them.** Finding and waking Crumb are ticket 2G, the shop is [2H](ticket-shop.md).
 
-**Sources:** [the card](screens-two.md#what-is-this-for-step-2-with-crumb-full-in-5a), with the additions on `docs/screens-step-2` (dd7f4f98); [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); [the words](words-step-2.md#what-is-this-for). The code was read on `next-playtest`, 51a58613.
+**Added on 2026-12-25 by the UI/UX Designer (AI), decided by the Producer and not reviewed yet:** the words at Crumb, how many answers there are (section 7), when the talk may begin and what ends it (section 9), and that Crumb waits for whoever reads (section 10).
+
+**Sources:** [how it looks](screens-two.md#ask-crumb-step-2-ticket-2i); [the card](screens-two.md#what-is-this-for-step-2-with-crumb-full-in-5a), with the additions on `docs/screens-step-2` (dd7f4f98); [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); [the words](words-step-2.md#what-is-this-for). The code was read on `next-playtest`, 51a58613.
 
 **(W)** marks what I decided because the sheets say nothing or disagree. The Game Designer may change each.
 
@@ -16,6 +18,7 @@ Written 2026-12-25 by the Writer (AI), for the Producer. **Not reviewed yet, and
 | Slice 3 | `Prices`, `Known` and the rule of the swap: slices 1 to 3 of 2H | after them |
 | Slice 4 | Who lives in which room: `SavedWorld.Rooms`, slice 2 of 2F | after it |
 | Slice 5 | Slice 4 | |
+| Slice 6 | Crumb at the lamp and on the way to a room: slice 4 of [2G](ticket-crumb.md) | after it; the rule itself can begin now |
 
 ## What you can do afterwards
 
@@ -146,6 +149,14 @@ One conversation is from opening Crumb's list to closing it. The player's own PC
 
 - **A new conversation begins with the hint.**
 - If the line changes in the middle of one, the next answer is the new hint.
+- **What comes next:** the first of today's answers that stands after the one heard last, in the order above. If there is none, the hint.
+
+**Every answer says which one it is, and how many there are.** `CrumbTalk` gives three things: the key, `Number` from 1, and `Count`. The screen draws a small ring for each and fills the one you hear. Otherwise nobody would know that asking again brings something else.
+
+- **`Count` is 2,** the hint and the plain words, and 1 more for the help, if it is due, and 1 for each open rumour. So it is never below 2, and in step 2 never above 4.
+- **`Number` is the place in the order of that moment,** without those that are not there: without the help the first rumour is number 3.
+- Both are worked out when you ask, and stay as they are until you ask again, also if a rumour ends meanwhile.
+- Before the first question `Number` is 0, and `Count` says what there is now.
 - **"The clock is stopped. We are starting it."** The tips say that Crumb tells this to somebody new. It is `place.first`, and everybody reads it already when they first stand in a World. So Crumb does not repeat it (W).
 - **The switch that turns signposts and tips off** does not touch this (W): whoever asks wants an answer. It is for the letters, which come with the letter box.
 
@@ -160,28 +171,46 @@ The Guests do not know enough: a Forge 2 may stand in a Chunk they never got. So
 
 ### 9. Opening and closing
 
-- **The list opens as the shop does:** you stand, do not heal, are within 3 Blocks of Crumb, and Crumb is awake. The PC looks for itself.
-- **Both answers close** when you go, when you are more than 5 Blocks away, when a hit takes health from you, and when you fall. Nothing is lost, so nothing is kept and no line says why.
+- **The list opens as the shop does:** you stand, do not heal, are within 3 Blocks of Crumb, middle to middle, and Crumb is awake and stands still. The PC looks for itself.
+- **Exactly while it would open, the help line says so:** `help.talk`. While it is open, `help.choose` and `help.close` stand there.
+- **The list, the answer and the card close** when you close them, when you are more than 5 Blocks away, when a hit takes health from you, when you fall, **and when Crumb falls.** That Crumb fell, every PC knows from the Resident message of 2G. Nothing is lost, so nothing is kept and no line says why. Opened again, it is a new conversation.
 - **The World goes on,** as in the shop.
-- **`Shops.IsBusy` is only for the open shop.** The Host does not know that somebody reads a card, so Crumb may walk away from them (W).
+- **`Shops.IsBusy` is only for the open shop.** The Host does not know that somebody reads; what it does about it is section 10.
 - Only Crumb has these two. Peg has their own.
 
-### 10. What is saved
+### 10. Crumb waits for whoever reads
+
+Crumb goes away by themselves only when a room is ready. Without this rule the balloon would close in the middle of a sentence.
+
+**Crumb does not set out while a player is within 3 Blocks, but waits 10 seconds at most.** The Host decides it alone, from where the players are. **No message, and nobody is asked whether they read.**
+
+- **It is only for setting out:** the first step from the place where Crumb waits towards a room. Whoever is on the way goes on, also with a friend beside them. The way from the pocket to the lamp does not wait either, or whoever woke Crumb would hold them up.
+- **Who counts:** a player who stands, middle to middle, 3.0 Blocks still counts. A Ghost does not.
+- **The 10 seconds** are the Host's clock (`now` in `Tick`), as in 2H. They begin at the first `Tick` in which Crumb would go and somebody is near. They do not begin anew when that player leaves and another comes: in the first `Tick` with nobody near Crumb goes at once.
+- **At exactly 10 seconds Crumb goes,** whoever stands there.
+- **An open shop comes first and has no limit.** While `Shops.IsBusy`, the 10 seconds do not run; when the last shop closes, they begin from 0.
+- **If the room is lost meanwhile,** there is nothing to wait for. A new room begins a new 10 seconds.
+- Before the first step the room is looked at again, as 2G says. The door's card says from the beginning that Crumb is coming.
+- Falling waits for nobody.
+- For Crumb only. Ticket 2J says whether Peg does the same.
+
+### 11. What is saved
 
 | What | Where |
 |---|---|
 | `Met`: Mobs and bosses, by their numbers | With the **character** |
 | `Been`: which of the two places somebody has found | With the **World** |
-| Where you are in a conversation, how many fights were lost | Never |
+| Where you are in a conversation, how many fights were lost, the 10 seconds | Never |
 
 **Both come into the file in slice 2, under one new version of `SaveFile`,** also `Been`, which only slice 4 fills: two formats must never have the same version. The Producer gives the number at the merge. One file of the old version stays in `SavesTests`. An older World: nobody has been anywhere.
 
-### 11. Every line of text
+### 12. Every line of text
 
 All stand in [the words of step 2](words-step-2.md#what-is-this-for).
 
 | Where | Keys |
 |---|---|
+| Help line | `help.talk`, `help.choose`, `help.close`: new |
 | The list | `ask.what_for`, `ask.what_now` |
 | Choosing | `for.choose` |
 | Top of the card | `for.have`, `for.bag`, `for.chest` |
@@ -297,7 +326,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 
 ### Slice 5: the conversation
 
-On the player's own PC: `CrumbTalk`, which gives the key of the next answer.
+On the player's own PC: `CrumbTalk`, which gives the next answer with its number and their count, and says when a talk may begin and when it ends.
 
 | Line, rumours, lost fights | Asked five times in one conversation |
 |---|---|
@@ -315,6 +344,79 @@ On the player's own PC: `CrumbTalk`, which gives the key of the next answer.
 | A asks twice, B asks for the first time | B hears the hint |
 | The rumour ends just before it is told | it is passed over |
 | You come into the World after 3 lost fights | no help before 3 more: this PC has heard of none |
+
+**Number and count**
+
+| Line, rumours, lost fights | Before asking, then asked five times |
+|---|---|
+| `Room`, none | 0 of 2 · 1 of 2 · 2 of 2 · 1 of 2 · 2 of 2 · 1 of 2 |
+| `OldHush`, Great-Uncle Gulp, 2 lost | 0 of 3 · 1 of 3 · 2 of 3 · 3 of 3, the rumour · 1 of 3 · 2 of 3 |
+| `OldHush`, Great-Uncle Gulp, 3 lost | 0 of 4 · 1 of 4 · 2 of 4 · 3 of 4, the help · 4 of 4, the rumour · 1 of 4 |
+| `RingingWood`, none, 3 lost | as `Room`: no help, so 2 |
+
+| What happens | Then |
+|---|---|
+| The rumour ends while you read the plain words, 2 of 3 | still 2 of 3; the next answer is the hint, 1 of 2 |
+| A rumour opens while you read the hint, 1 of 2 | still 1 of 2; then the plain words, 2 of 3; then the rumour, 3 of 3 |
+| The third fight is lost while you hear the rumour, 3 of 3 | then the hint, 1 of 4 |
+| The line changes while you hear 2 of 3 | the new hint, 1 of what there is now |
+
+**Beginning and ending.** Crumb is awake and stands still, if nothing else is said.
+
+| You | May it begin? (`help.talk` is there) |
+|---|---|
+| stand 3.0 Blocks away · 3.1 | yes · no |
+| heal · are a Ghost | no · no |
+| Crumb still sleeps · walks · has fallen | no · no · no |
+
+| The balloon or the card is open | Then |
+|---|---|
+| you are 5.0 Blocks away · 5.1 | open · closed |
+| a hit takes health from you · Armour stops all of it | closed · open |
+| you fall | closed |
+| **Crumb falls,** A and B both read | closed for both, on the Guest's PC too |
+| Crumb falls after A heard the plain words; A asks again after the next Bright | the hint, 1 |
+| A is hit, B reads too | A's is closed, B's is open |
+
+### Slice 6: Crumb waits
+
+The rule of section 10, on the Host. A test says where Crumb and the players are and that a room is ready; then once with the Resident of 2G, who asks before setting out.
+
+| At second 100 Crumb would go, and | Then |
+|---|---|
+| nobody is near | goes at 100 |
+| A stands 3.0 Blocks away · 3.1 | waits · goes at 100 |
+| A stays | still there at 109.9, goes at 110 |
+| A leaves at 104 | goes at 104 |
+| A stays until 106, B is there from 105 on and stays | goes at 110, not at 115 |
+| only a Ghost is near | goes at 100 |
+| A's shop is open until 130, and A stays | still there at 139.9, goes at 140 |
+| A and B shop, A closes at 120, B at 130, both stay | goes at 140 |
+| A reads from 100 on and opens the shop from 105 to 120 | goes at 130 |
+| the room loses a wall at 105, another is ready at 107, A stays | goes at 117 |
+| Crumb falls at 105 | fallen at 105 |
+| Crumb is on the way, and A walks beside them | no stop |
+| Crumb has just been woken, and A stands beside them | sets out for the lamp at once |
+| the World is closed at 105 and opened again, A is near | 10 seconds from the first `Tick` in which Crumb would go |
+| B is a Guest and reads, 150 ms and 2% loss | the same as for the Host's own player, and no message more than without B |
+
+### Mistakes to plant
+
+The rest of this ticket has no such list yet. These belong to what was added on 2026-12-25; a test must notice each.
+
+| Slice | Mistake | Noticed by |
+|---|---|---|
+| 5 | `Count` leaves out the help | 3 lost fights: 4 |
+| 5 | `Number` counts on and does not begin again | the fourth answer of three |
+| 5 | `Count` changes while you read | the rumour ends at 2 of 3 |
+| 5 | `help.talk` does not look whether Crumb walks | the table of beginning |
+| 5 | Crumb's fall closes nothing | A and B both read |
+| 6 | No limit of 10 seconds | A stays |
+| 6 | The 10 seconds begin anew with each player | B comes at 105 |
+| 6 | Below 3 in place of up to 3 | 3.0 Blocks |
+| 6 | A Ghost counts | only a Ghost is near |
+| 6 | The seconds run while the shop is open | open until 130 |
+| 6 | It holds up a Crumb who is already on the way | A walks beside them |
 
 ## Not in this ticket
 
