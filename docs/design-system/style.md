@@ -88,3 +88,65 @@ Keep the [exclusions in the README](README.md#our-own-not-a-copy) exactly. No in
 **Reusable direction for the painter**
 
 > Hand-drawn side view. Pull a dark tapered line around each moving silhouette. Let it gain weight under the form and disappear inside the shadow. Use a broad local fill, a single decisive shadow shape and one restrained light plane. Leave faces and cloth largely unmarked. Keep sharp detail in little groups along ledge undersides and the turns of old branches. Build the distance from overlapping, increasingly soft shapes in coloured mist. Leave a wide pool of luminous air behind the action. Frame it with an uneven dark mass at one side and a smaller echo low on the other. No polished bevels, all-over gloss, repeated outlines around each part or evenly scattered surface noise.
+
+## Verdict on existing art
+
+This replaces the old **style** passes. Keep the original files, prompts, cut coordinates, pivots, timing and measurement records. Retest any changed drawing. **Stays** keeps the indicated work in its stated role. **Script** means change the source drawing, colours or assembly in code, then export again. **Repaint** means the shape or the distribution of detail needs an artist. These are decisions about reuse, not orders to begin.
+
+### The 14 Meadow paintings
+
+Numbers follow [the original list and ground C](painted-meadow.md). Two need new painting, including the master. Ten can be changed by script. Two stay in their existing roles.
+
+| No. and sheet | Verdict | Least work that gets there |
+|---|---|---|
+| 1 · Master | Repaint | The trial below becomes the guide if approved. The old even light and glossy crowns would teach the next painter the wrong thing. No separate new master. |
+| 2 · Earth | Script | Keep the closed tile. Compress the brush contrast, shade under the turf in joined hollows and let the cut face darken faster. |
+| 3 · Field stone in moss | Script | Keep the 94 px wrap. Group darks across several stones and suppress the diagonal grain with broad patches of shade. Check three repeats again. |
+| 4 · Grass edge | Stays | Comparison sample only. Ground C already uses drawn grass. Change that generator to group blades into broad tapering fans, with ink pockets beneath. No new edge sheet. |
+| 5 · Small things in the earth | Stays | The muted pieces are already quiet at their buried scale. Keep the partly hidden sole, sparse placement and the depth tint of the surrounding earth. |
+| 6 · Flowers and high grass | Script | Remove petal shine and internal rims. Use a single pale petal mass and a centre. Keep the stalk pivots, thin the groups and repeat the yellow-flower lamp test. |
+| 7 · Hazel | Script | Retain forked fans and crown silhouettes. Fill each crown from its alpha with one dark and one broken lit shape. Lose individual glossy leaves at this scale. |
+| 8 · Oak wood | Script | Preserve the long bare limb and twisted fork. Mask out interior seams and most grain. Draw a deep crotch shadow and a few tapering bark cuts along the bend. |
+| 9 · Oak leaves | Repaint | The current stacked cushions of individually lit leaves repeat at every join. Draw interlocking shadow masses, cut sky holes of unequal size and group fine leaf edges only where light enters. |
+| 10 · Clouds | Script | Join banks, soften lower edges into the sky, keep the windward sweep and reduce the brightest white. |
+| 11 · Far hills | Script | Keep profiles and offsets. Lose parts of the skyline in the new haze and lower the contrast inside each ridge. |
+| 12 · Middle hills | Script | Keep the plateau and overlaps. Replace the patchwork of equally sunny slopes with one sweep of light crossing the joins. |
+| 13 · Far trees and hedges | Script | Merge bases, vary the height of gaps and use one dark plane with a lighter mist at its foot. |
+| 14 · Mill | Script | Keep separate sails, pivot and clearance. Recolour as a subdued pair of shapes on plane 2. Soften after rotating. |
+
+### The first five minutes
+
+Keep the [measured placements](painted-first-minutes.md). Two repaints and three changes by script. The lamp and bench need work before they meet the new rule too.
+
+| Sheet | Verdict | Least work that gets there |
+|---|---|---|
+| 1 · Ordinary Gulp | Repaint | A tint leaves the shiny tube round the jelly, pearl eyes and six miniature polished props. Draw one uneven skin with a pooled dark underside and one short reflection. Two small wandering dark eyes. Keep the six contents separate, breaking the top, with the guarded side legible. |
+| 2 · Lamp at the start | Script | Keep the bolted silhouette and separate flame. Use the frame as a mask for enamel, brass and one glass shadow. Remove scattered chips, keep one glint and the warm-pixel correction. The fire supplies the light. |
+| 3 · Scrap heap | Script | Reuse the three cuts. Flatten both metals, lose the bevel on each tooth and darken the trampled grass. Keep both bends, the cog hole and the gathered state per player. |
+| 4 · Crumb | Repaint | The many round highlights on cap, cheek and apron describe a polished doll. Redraw in broad overlapping shapes with a deep fold under the cap. Preserve wooden head, pin, eyes, apron, shoes and separate knocking arm and bun. Repeat the pocket and warm-light tests. |
+| 5 · Workbench | Script | Rebuild the board, braces, saw and vice as simple filled paths using the measured anchors. Drop the wood grain and bevels. Use one shadow under the board and one blade edge. Keep the jaw opening and 154 × 87 px placement. A colour filter alone fails here. |
+
+### Figures, fights, icons and screens
+
+| Existing work | Verdict | Keep and change |
+|---|---|---|
+| [Hill Ram](test-hill-ram.md), master and motion | Stays | Construction and motion reference only. Preserve the hill, spiral, tree, exposed earth, leg timing, pivots and two horn warnings. Retire the old master as a paint reference. |
+| Ram A and B | Repaint | Merge grass streaks into hanging masses with a few cut tips. Group the stone face into planes and turn the many bright root strands into one dark spiral with a broken inner line. Keep the eye and acorn positions. |
+| Ram C and D | Script | Simplify the small stone legs and bindings. Use the new oak crown shapes at miniature scale, retaining the branch sockets, nest and bird. The alternate leaves remain process tests. |
+| [Heads, sheet 1](pictures/heads-1.png) | Script | Keep four outlines, combinations, eyes and colours. Vary outer ink, drop metal bevels, unite fire tongues around one core. No new head design. |
+| [Heads, sheet 2](new-heads.md), hands, Ghost and gear | Script | Preserve passed poses, readable grips, brow coverage and flame clearance. Give coat folds one joined dark and hands one light plane. Simplify smoke, keep the ember. Regenerate all states from the same parts. |
+| Earlier lamp heads, kitchen, space and face explorations | Stays | Archive only. Replace every live lamp portrait and old figure in a regenerated scene with the approved mask and flame. Do not convert a glass head by tinting it. |
+| [Step 1 Mobs](../sandbox/look/step-1/mobs-group.png) and [second group](../sandbox/look/step-1/mobs-52.png) | Script | Trundler, Wick Snipper, Downpipe, Silt Diver, Moth Lamp and Button Thief keep their silhouettes, actions and sockets. Group metal highlights and cloth folds. Taper limbs and remove circles drawn round every joint. |
+| [Painted creature studies](../concepts/creatures/verdict.md) and early land stand-ins | Repaint | Keep the earlier subject decisions, including rejected designs. Use the accepted ideas when their turn comes. No whole scene is a sprite. The ordinary Gulp and ram above replace their studies. |
+| Bell, Clapper and hall | Script | Preserve the readable swing, gaps, lettering space, dark architecture and depth. Simplify the body panels. Break equal bands of light and let the side arches sink together. |
+| Great-Uncle Gulp | Stays | Keep [the plain motion study](painted.md) for shape and timing only. His final surface and swallowed objects still need their first production art. Other bosses that exist only on paper start under this sheet. |
+| Warnings, hit shapes, aim marks, Tether and hooks | Stays | Preserve exact shapes, colours, times, rings and safe openings. Test over the revised art. |
+| [Hand weapons](../sandbox/look/step-1/hand-group.png), Helpers and effects | Script | Keep grips, joint positions and range. Use broad flat silhouettes and one sharp edge. Taper sweeps and break up dust. Draw the Meadow weapon variants from their own silhouettes. |
+| [Step 1 ground](../sandbox/look/step-1/ground-group.png), walls, buildings, stations and finds | Script | Keep masks, joins, materials and shape rules. Group the busy rock cuts and reduce repeated rivets and highlights. The specific opening objects above take precedence. |
+| [City](../sandbox/look/step-1/view-day.png), caves and [early land views](../sandbox/look/lands/four-lands.png) | Script | Keep silhouettes, landmarks and camera rules. Give each plane its own edge softness, light opening and shadow groups. Preserve the four-land picture as a layout comparison. |
+| [Step 1 icons](../sandbox/look/step-1/icons-group.png), Rarity, conditions and pings | Script | Retain shape distinctions, counts, directions and Rarity marks. Simplify fills at actual slot size and remove the shiny backing. |
+| [Workshop audition](audition-verdict.md) | Script | Keep the 14 mappings and use their outer shapes as guides for new two-fill icons in code. Preserve the loop, pick bell and other identifying holes. The old colour correction alone no longer passes. The 25 models and 25 set aside stay out of play. |
+| [Fight display](pictures/hud.png), boss bar, prompts, menus and cover | Script | Keep type, contrast, safe areas, health flames, Light beads, control hints and focus behaviour. Replace lamp portraits, quiet heavy borders and limit ornaments to one per group. |
+| [Bag, shop, crafting, character maker, room check, building, paint, notebook, multiplayer and Event sketches](../sandbox/screens-two.md) | Stays | Keep information, navigation and measured layouts as plans. Apply the new screen treatment when drawing them. No reason to repaint a wireframe. |
+
+Work in source files. Rebuild derived atlases, comparison pictures and previews from them when needed. Keep old evidence with its date. Nothing here calls for painting over an export or changing a saved Item, a box or a rule.
