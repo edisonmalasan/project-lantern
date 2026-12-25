@@ -526,6 +526,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABigOneAfterAPlainOneIsNotTheSecondFlameThatSticks()
+        {
+            var host = new WeaponHost();
+            Bag bag = Carrying(ItemKind.PocketCandle);
+            host.Use(new Blow(Anna, 1, ItemKind.PocketCandle, ItemKind.PocketCandle, 10.5f, 5.5f, 1, 0, 100), bag, Seen, 100, out _);
+            host.Use(new Blow(Anna, 2, ItemKind.PocketCandle, ItemKind.PocketCandle, 10.5f, 5.5f, 1, 0, 101, 2, isBig: true), bag, Seen, 101, out Blow big, 3);
+            Assert.AreEqual((true, 1), (big.IsBig, big.Strength));
+            Assert.AreEqual(HitRefusal.UnknownUse, host.Stick(Anna, 2, Flat(), new Spot(14, 4), CellSide.Top, 101.5));
+        }
+
+        [Test]
         public void NoSecondFlameComesAfterABigOne()
         {
             var host = new WeaponHost();

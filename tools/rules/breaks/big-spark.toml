@@ -458,8 +458,8 @@ new = ''
 [[break]]
 name = 'a yes is not taken twice'
 file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
-old = 'casts.RemoveAll(one => one.Use <= life.LastCast);'
-new = ''
+old = 'one.Use <= life.LastCast'
+new = 'false'
 
 [[break]]
 name = 'older news gives no Light back'
