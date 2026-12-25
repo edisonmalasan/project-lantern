@@ -221,7 +221,7 @@ The weapons sheet says: *a small Biome has one fixed thing of its own, always, s
 | Chest | First | Further ones, 1 in 5 | The first road, for comparison |
 |---|---|---|---|
 | Candle Works | *Oven Mitts* | Newspaper Hat, Winter Coat … round the circle | 1 in 50 from its Mob |
-| Moth Loft | *Newspaper Hat* | round the circle. **And *Held Breath*, in every Moth Loft: 1 in 8, certain at the 16th** | 1 in 50 |
+| Moth Loft | *Newspaper Hat* | round the circle. **And *Midair Pause*, in every Moth Loft: 1 in 8, certain at the 16th** | 1 in 50 |
 | Lampcap Cellar | *Chalk Bag* | round the circle | 1 in 50 |
 | Great Pipe | *Door Hook* | round the circle | 1 in 50 |
 | Salt Galleries | *Butter Dish* | round the circle | 1 in 50 |
@@ -234,7 +234,7 @@ The weapons sheet says: *a small Biome has one fixed thing of its own, always, s
 | Courtyard Fountain | *Duckboards* | 3 water pearls, surely | 1 in 25, Silt Rises trunks |
 | Dial Paint Caves | *Night Light* | 3 Light potions, surely | made |
 
-- ***Held Breath* changes:** 1 in 40 meant about one in twenty Worlds, because a Small World has only a few Moth Lofts.
+- ***Midair Pause* changes:** 1 in 40 meant about one in twenty Worlds, because a Small World has only a few Moth Lofts.
 - ***Bent Farthing*** stays 1 in 40 in any ordinary chest, certain at the 80th. A Small World has about 120, so nearly everybody finds one in their first World.
 - ***Long Swing, Second Wrist, Third Step*** are fixed things: sure in the first chest of their kind.
 - **No whole *Weather House* out of chests:** *Winter Coat* and *Good Match* lie in no first chest. So the long tree still ends with a hunt.
@@ -409,7 +409,7 @@ QA wrote the check before the six sheets of the night. I went through every row 
 | 112 | 100 achievements | answered | *people* 8: 100 Firsts |
 | 113 | Dungeon Defenders (not to be copied) | answered | Opening Night, and Cue with her props as helpers that stay |
 | 114 | Don't Starve (not to be copied) | answered | Special Delivery, *Cold Box*, the seed Hungry Dark |
-| 115 | Dead Cells (not to be copied) | answered | *Lead Soles*, *Street Fountain*, *Held Breath*, weapons of kinds in *gear* 5 |
+| 115 | Dead Cells (not to be copied) | answered | *Lead Soles*, *Street Fountain*, *Midair Pause*, weapons of kinds in *gear* 5 |
 | 116 | Palworld (not to be copied) | answered | Clockwork Mole, Back Stove, Walking Kettle |
 | 117 | Dyes for all, moving ones | closed here | Slots: *gear* 9. The colours: [10](#10-people-things-and-looks) |
 | 118 | Own pictures, music and words | closed here | [7](#7-you-and-your-world): packs |
@@ -423,10 +423,10 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 
 | What | When you make a character (step 4) | Later |
 |---|---|---|
-| **Lamp metal** | 8: brass, iron, tin, copper, white enamel, black enamel, moss green, slate blue | 4 that you find: star brass, clock silver, sea glass, salt |
+| **Metal of the mask** | 8: as my flame (default), brass, iron, tin, copper, black enamel, moss green, slate blue | 4 that you find: star brass, clock silver, sea glass, salt |
 | **Coat** | The 12 plain colours, [numbers 1 to 12 of the list](machines-and-building.md#the-27-colours), and "like my flame" (standard) | All 27 at Trim's or with dye |
 | **What is on top** | The same 12 | The same |
-| **Glass of the lamp** | Clear, frosted, ribbed | With a gem's cut, 4 |
+| **Temple stone** | None | 4 cuts, worn in the brow slot |
 | **Pattern on the coat** | Plain, stripes, dots, checks | 8 more from Hem |
 
 - **Rule for all:** a colour here is always darker than any flame, so nobody can look like another player's colour ([how much, and the sum](machines-and-building.md#how-dark-a-coat-is-drawn)). **None is a danger colour.**
@@ -437,18 +437,18 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 
 By the Game Designer, 2026-12-24. First guesses. **Trim fits them** (step 5): bring the stuff once, and that look is yours for good. Every change that you keep costs 5 Mobs' worth, as with all looks.
 
-| Lamp metal | Bring Trim | Found | Step |
+| Metal of the mask | Bring Trim | Found | Step |
 |---|---|---|---|
 | **Sea glass** | 10 sea glass | Wave's Foot | 6 |
 | **Salt** | 10 rock salt | Salt Galleries | 6 |
 | **Clock silver** | 10 clock silver bars | Heartworks and the Foundry | 8 |
 | **Star brass** | 10 star brass | Star Machine, after All About Me | 8 |
 
-| Glass of the lamp | Bring Trim | Found | Step |
+| Stone on the brow | Bring Trim | Found | Step |
 |---|---|---|---|
 | **Round, drop, star, square cut** | 3 gems for each | Glass Cave. Trim cuts them: the same four cuts as the [Gem Lamps](gear-and-growing.md#5-potions-flasks-lines-and-weapons-of-new-kinds) | 5 |
 
-Sea glass and salt are pale, so the lamp of these two is drawn in a darker shade, like a pale coat. A cut changes only the edge of your light on the glass, never how far it shines.
+All four finishes follow the coat limit of 0.48. Keep the mask outline, eyes and flame unchanged. Each cut unlocks a small unlit stone at one temple in place of another brow decoration. No glass covers the face. It costs 3 gems per cut, 12 for all four.
 
 #### Names of the looks
 
@@ -1022,7 +1022,7 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 
 | Step | From this sheet | To draw |
 |---|---|---|
-| 1 to 4 | Only: pictures, sounds and sentences asked for by name (1); colours of lamp metal, coat and glass (4); prizes of the notebook as far as it goes (4) | Very small |
+| 1 to 4 | Only: pictures, sounds and sentences asked for by name (1); colours of mask metal and coat (4); prizes of the notebook as far as it goes (4) | Very small |
 | 5 | An uninvited house, second roads, joining prices, cap skin and spore, six furniture themes, Residents' throws, pets and lamps, iron box, Free Build's switches | Middle: the 16 furniture shapes |
 | 6 | Six mixes with their finds, Salt Rake, Riddle, Salt Galleries' things, falling lights, the porter, liquids that meet, Puddle Jack, Grit Whirl, 27 dyes, moods, captain's box, four themes | Middle: six skins on old Mobs, three new Mobs |
 | 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Green Mother is not |

@@ -25,6 +25,9 @@ namespace Lantern.Rules
         DandelionOwlet = 32,
         SevenCoats = 34,
         StillComing = 35,
+        NineBreaths = 36,
+        // 37 is given out.
+        SummerBeetle = 38,
         SandGulp = 39,
         LooseEnd = 43
     }
@@ -42,7 +45,9 @@ namespace Lantern.Rules
         /// <summary>In hops along the ground, never on feet.</summary>
         Hops,
         /// <summary>In circles over a player (Circling). It waits on something that carries it.</summary>
-        Flies
+        Flies,
+        /// <summary>Along floor, wall and ceiling.</summary>
+        Climbs
     }
 
     /// <summary>
@@ -94,6 +99,10 @@ namespace Lantern.Rules
         /// <summary>While it rests, a hit on its front takes this many times as much: MobState.DamageFrom.</summary>
         public readonly int HollowFront;
         /// <summary>
+        /// While it lies there, a hit from above takes this many times as much: MobState.DamageFrom.
+        /// </summary>
+        public readonly int WeakTop;
+        /// <summary>
         /// How long it stamps before it is cross with whoever stays near it (Temper); 0 if only a hit does that.
         /// </summary>
         public readonly double StampsFor;
@@ -139,6 +148,11 @@ namespace Lantern.Rules
                     return line;
             return this;
         }
+
+        /// <summary>
+        /// It hurts nobody, and what fights by itself leaves it alone: Helpers, moths, bells, boxes and fire that leaps.
+        /// </summary>
+        public readonly bool IsLeftAlone;
 
         /// <summary>It digs in meadow soil too, which is firm ground.</summary>
         public readonly bool DigsSoil;
@@ -205,6 +219,7 @@ namespace Lantern.Rules
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
             int secondCount = 1, CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1,
+            int weakTop = 1, bool leftAlone = false,
             params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
@@ -215,6 +230,8 @@ namespace Lantern.Rules
             MaterialTo = materialTo;
             HollowFront = hollowFront;
             SecondCount = secondCount;
+            WeakTop = weakTop;
+            IsLeftAlone = leftAlone;
             this.later = later;
             Circle = circle;
             MostAtOnce = mostAtOnce;
@@ -326,6 +343,18 @@ namespace Lantern.Rules
                 speed: 2.5f, warning: 0.8f, rest: 2, restAfterWall: 2, attack: new ThrowShape(far: 10, speed: 10, between: 0.4f),
                 sight: 14, threadSight: 0, coins: 6, material: ItemKind.Timber, second: ItemKind.Door,
                 special: ItemKind.SnowRoller, heavyHit: 52, materialFrom: 2, materialTo: 4, hollowFront: 2),
+            // It digs as the Silt Diver does, but goes to what is warm: NineBreaths. What it sees is how far it feels that.
+            new Mob(MobKind.NineBreaths, "Nine Breaths", stage: 2, health: 80, hits: 8, hit: 26, width: 6, height: 1,
+                speed: 5, warning: 0.9f, rest: 2.5f, restAfterWall: 2.5f,
+                attack: new BurstShape(wide: 4, high: 3, lasts: Burst.LastsFor, sparesBuilt: true),
+                sight: 16, threadSight: 0, coins: 6, material: ItemKind.WhiteHide, second: ItemKind.Claw,
+                special: ItemKind.HoldYourBreath, moves: MobMoves.Digs, heavyHit: 52, mostNearOne: 1, materialFrom: 2,
+                materialTo: 4, weakTop: 2),
+            // Any hit ends it, whatever its health: MobState.DamageFrom. What it gives is in its case: WorldHost.CaseOpens.
+            new Mob(MobKind.SummerBeetle, "Summer Beetle", stage: 2, health: 20, hits: 2, hit: 0, width: 1, height: 0.8f,
+                speed: 3, warning: 0, rest: 0, restAfterWall: 0, sight: 8, threadSight: 0, coins: 0,
+                material: ItemKind.SummerGem, second: ItemKind.None, special: ItemKind.None, moves: MobMoves.Climbs,
+                holdsThread: false, leftAlone: true),
             // It has always eaten a sandcastle, so GulpInside has nothing for it. Hit, it runs apart: SandGulp.
             new Mob(MobKind.SandGulp, "Sand Gulp", stage: 2, health: 40, hits: 4, hit: 26, width: 1.2f, height: 1, speed: 2.5f,
                 warning: 0.6f, rest: 1.2f, restAfterWall: 1.2f, attack: new LeapShape(far: 5, high: 3, takes: 0.7f),

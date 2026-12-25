@@ -546,6 +546,16 @@ By the Game Designer, 2026-12-24, for [#50](https://github.com/edisonmalasan/pro
 | **Again after a loss** | Hit the Clapper. Touching the lamp does not wake him |
 | **5 s until he can be opened again** | For the effect *Open*, whatever gives it: in step 1 only the Doorknocker's door. His weak point after a Slam is something else: it neither waits for the 5 s nor starts them |
 
+**What he gives each time:** 24 bell bronze for each player who took part. That is Forge 3 (10) and the Bell pick (12) from one win, and 2 for upgrades: after him the way into cold iron is open at once. With all four weapons 8 more, so 32. The Reel goes to whoever has not got it.
+
+**His memory lamp**
+
+- **Where:** on the floor of his hall, in column 13 of its inside, just left of the middle, under him. It is not solid and stops nothing. If something stands there when it comes, that lies there as a thing.
+- **When:** at his first win in this World, as soon as he is beaten. In a World where he was beaten before, when it is next opened.
+- **Touching it gives the Reel** to whoever has not got it, without oil, also while he hangs there. Not during a fight, and not to a Ghost.
+- **What it is not:** no lamp to wake at (that is the one by the door), and no hold for the thread. Nobody can take it away, and he does not break it. It shines as a lit lamp does, 12 Blocks, and counts as one for Mobs.
+- **Later:** 5 lamp oil in it wakes him again, and it flares up. Until then he is woken as always, by his Clapper.
+
 **His cards**
 
 - **For whom:** everybody who [took part](weapons-and-rarity.md#6-drops) and is still in the World when he falls. A Ghost too.

@@ -23,21 +23,24 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 **Done when** the moving picture and rebuilt drawings pass at game size, `node tools/check-colours.mjs` passes and `new-heads.md` records the commands, counts, eye sizes (at least 5 × 3), roof clearances, hand visibility through the swing and nearest danger colours (Wick to Snare at least 12). Hand off the branch for the Lead's comparison before the new parts replace the old ones in play.
 
-## 3. Sound Composer: the sound plan of steps 1 and 2, and the first sounds
+### After the masks' parts (in this order)
 
-**Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on the plan and on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
+1. **Review `docs/screens-step-2` (`c1e2abf9`):** check the character-making masks and room for pictures (door icons, umbrella, 15 colour patches, 4 back walls).
+2. **Put the painted Long Meadow together:** all 14 paintings are now merged into `next-playtest` ([painted-meadow.md](../design-system/painted-meadow.md)). Cut out the parts and assemble the landscape. Smooth the slight kink at the middle oak join, mix the front yellow flower 15% toward its own luminance before lighting (7.79 under simulated warm lamp without it; 8.35 / min 8.10 across all six flowers with it), and check final lighting, movement, swinging and scrolling (the Unity pass waits until Unity can run).
 
-**Part 1 (the plan) is merged (`3bdb920f`) with the Game Director's PASS and five mends.** Read "The Game Director's verdict" in [sound-direction.md](../sound-direction.md) before starting part 2: digging, placing and picking up can begin now; each mend comes before the sounds it names (especially mend 4 for Rarities 5 and 6: short, dry strokes, not a bell that rings on; and skip `place-refused`, `wall-down`, `wall-up`, `paint-scrape`, and keep footsteps to three groups).
+## 3. Sound Composer: the first sounds of steps 1 and 2
 
-**Read:** [sound-direction.md](../sound-direction.md), whose five ideas stay; `tools/compose_audio.py`; the Rarities in [weapons-and-rarity.md](../sandbox/weapons-and-rarity.md) section 3; the "Sound" rows in [first-weapons.md](../sandbox/first-weapons.md); [step-2.md](../sandbox/step-2.md) section 1; what each land sounds like in [lands-table.md](../sandbox/lands-table.md); the knock in [crafting-and-home.md](../sandbox/crafting-and-home.md#somebody-is-knocking-how-they-arrive).
+**Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
 
-**First the plan,** a new part of `sound-direction.md`, one table: every sound of steps 1 and 2, its file name, what it must tell the player, who hears it (you, friends near, all), how loud beside the others, and which come first. Weapons, Mobs, Great-Uncle Gulp, the lands' music and the night are in the plan, not in the first sounds.
+**Part 1 (the plan) is merged (`3bdb920f`) with the Game Director's PASS and five mends.** Start at part 2 below. Read "The Game Director's verdict" in [sound-direction.md](../sound-direction.md) first: digging, placing and picking up can begin now; each mend comes before the sounds it names (especially mend 4 for Rarities 5 and 6: short, dry strokes, not a bell that rings on; skip `place-refused`, `wall-down`, `wall-up`, `paint-scrape`; and keep footsteps to three groups).
 
-**Then the first sounds, in this order:**
-1. **Digging,** three each so that it does not rattle: a blow and the Block breaking. Not one set for each kind but by what it is made of: stone (also hard stone, sandstone), ore, timber, brick, soil (also frozen), loose (rubble, silt, sand, snow), glass and ice. The kinds are in `BlockKind`; snow, ice and sand are on `feat/lands-in`. A refused dig sounds different.
-2. **Placing** for the same groups.
-3. **Rarities.** There are six; Quiet is silent, so five sounds. Thin and glassy, never like Old Hush's Toll.
-4. **Picking up** (heard hundreds of times: short, soft, never tiring), **crafting,** and a refusal.
+**Read:** [sound-direction.md](../sound-direction.md) (including the verdict and five mends), `tools/compose_audio.py`, the Rarities in [weapons-and-rarity.md](../sandbox/weapons-and-rarity.md) section 3, [step-2.md](../sandbox/step-2.md) section 1, and `BlockKind` in `game/Assets/Lantern/Rules/Block.cs` (all land Blocks — snow, frozen soil, ice, sand, sandstone, cut sandstone, clear ice — are now merged in `next-playtest`).
+
+**The first sounds, in this order:**
+1. **Digging,** three each so that it does not rattle: a blow and the Block breaking. Not one set for each kind but by what it is made of: stone (also hard stone, sandstone, cut sandstone), ore, timber, brick, soil (also meadow soil, frozen soil), loose (rubble, silt, sand, snow), glass and ice (also clear ice). A refused dig (`dig-refused`) sounds different.
+2. **Placing** for the same groups (skip `place-refused` — plays `refused`).
+3. **Rarities.** There are six; Quiet is silent, so five sounds. Thin and glassy, never like Old Hush's Toll; Rarities 5 and 6 are short, dry strokes per mend 4.
+4. **Picking up** (heard hundreds of times: short, soft, never tiring), **crafting,** and a refusal (`refused`).
 
 **Rules:** plain waves and noise by our own code, no samples. Every warning of a boss must still be told apart over it. Seeds are fixed, so the same command makes the same file.
 
@@ -45,11 +48,11 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 **Check yourself, since nobody hears:** length, peak and loudness of each file, no clipping, no click at start or end, and that the groups differ (where their energy lies, as numbers in the page). The script needs `numpy`, which the PC's Python does not have: put it in a virtual environment outside the repository.
 
-**Done when** the plan covers every line of steps 1 and 2, the four listening files are pushed, and the questions for the user's ears are written at the end of the page.
+**Done when** the four listening files are pushed, the five mends affecting them are honoured, and the questions for the user's ears are written at the end of the page.
 
 ## 4. UI/UX Designer: making a character with masks, then the screens of step 2
 
-**Status:** done on `docs/screens-step-2` (`b10d0f56`, 0 faults in `screens_check.py`). Waits for review by the Artist and the Writer, and the Producer's five short design decisions and merge.
+**Status:** done on `docs/screens-step-2` (`c1e2abf9`, with the Writer's sentences put in and 0 faults in `screens_check.py`). Producer decided yes to all five design points. Waits only for the Artist's review of the masks and room for pictures, then merge.
 
 **Branch:** `docs/screens-step-2`. **Reviewed by** the Artist (masks, room for pictures) and the Writer (every sentence). Sheets only, no code.
 
@@ -71,34 +74,11 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 **Done when** no screen of steps 1 and 2 speaks of a lamp as somebody's head, and each of the five has a sketch and its rules.
 
-## 5. Designer: the paintings of the Long Meadow
-
-**Branch:** `art/meadow-paintings`. **Reviewed by** the Art Director, **one painting at a time:** push one, say so, and begin the next while they look.
-
-**Goal:** the 11 paintings of the Long Meadow that are still missing. Three of the 14 are done: the master picture, the earth and the edge of grass.
-
-**Read:** [painted-meadow.md](../design-system/painted-meadow.md) (the list, sizes and pass rules), `docs/design-system/meadow-words.txt` (the words that worked), [decision 72](../decisions.md): **painted earth, drawn grass.**
-
-**In this order:**
-1. **The far view:** clouds, far hills, middle hills with meadow, trees and hedges from afar, the mill with its sails apart.
-2. **The oak:** the wood in pieces, with one long bare branch for the hook; then about six clumps of leaves.
-3. **Flowers and high grass** (white, pale blue, pale yellow), **hazel and bushes** (stems apart from leaves).
-4. **Field stone in moss,** 16 × 16 Blocks, made like the earth. Then the small things in the earth.
-
-**Rules for every one:**
-- `hill-ram-master.png` and `meadow-master.png` go along with every request. Soft light from the upper left. No writing, people or frame.
-- **No red, pink, violet or bright orange:** those are the colours of danger. Nothing comes nearer to them than 8, measured as the sheet says.
-- What is far is paler and quieter, without dark outlines.
-- What must be cut out stands on flat magenta `#ff00ff`, at least 40 pixels apart.
-- **At most three tries for each.** Then take the best and write down what is wrong with it.
-
-**Not now:** other lands, Mobs, items, anything in Unity's folders. Your 64 items of the audition are on `art/audition-inventory`; the Art Director looks at them later (line 9 of the queue).
-
-**Done when** each painting is in Git LFS beside the first three, with its words in `meadow-words.txt`, its measured distance to the danger colours in the sheet, and the Art Director's PASS.
-
 ## 6. Writer Designer: the words of step 2
 
-**Branch:** `docs/words-step-2`. **Reviewed by** the Game Designer. New names go to Marketing afterwards.
+**Status:** done on `docs/words-step-2` (`0e65132a`, all five parts pushed). Waits for Game Designer review and merge.
+
+**Branch:** `docs/words-step-2`. **Reviewed by** the Game Designer. New names went to Marketing.
 
 **Goal:** a new sheet, `docs/sandbox/words-step-2.md`, with every word a player reads in step 2, so that nobody who builds has to invent one.
 
@@ -115,31 +95,32 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 **Done when** no Item, Mob or object of `feat/lands-in` lacks its words, a list at the end says which names nobody has searched yet, and a second list says what the sheets left open.
 
-## 7. Game Designer: the tickets of 2h and 2j, and the balance of stage 2
+## 7. Game Designer: the ticket of 2j, remaining "exactly" of 2h, and the balance of stage 2
 
 **Branch:** `docs/dunes-and-weapons`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
 
-**Goal:** two tickets that a programmer can build without asking you.
+**Goal:** a ticket for 2j that a programmer can build without asking you, any missing "exactly" lines for the later Dunes Mobs of [#87](https://github.com/edisonmalasan/project-lantern/issues/87) (2h is already open and in work on Sand Gulp and Loose End), and the open design questions settled.
 
-**Read:** the numbers in [first-lands-mobs.md](../sandbox/first-lands-mobs.md#the-singing-dunes) and [weapons-by-step.md](../sandbox/weapons-by-step.md#step-2) ("The seven of the lands"). For the form, [#85](https://github.com/edisonmalasan/project-lantern/issues/85) for Mobs and [#84](https://github.com/edisonmalasan/project-lantern/issues/84) for a weapon.
+**Read:** the numbers in [first-lands-mobs.md](../sandbox/first-lands-mobs.md#the-singing-dunes) and [weapons-by-step.md](../sandbox/weapons-by-step.md#step-2) ("The seven of the lands"). For the form, [#85](https://github.com/edisonmalasan/project-lantern/issues/85) for Mobs and [#84](https://github.com/edisonmalasan/project-lantern/issues/84) for a weapon. The side lands (`#73`, `#81`) are now merged in `next-playtest`.
 
-1. **2h, the six of the Dunes.** Sheets first: what "exactly" is for Seven Coats and the Summer Beetle, for each of the six, with tests at the edges of each number. Then the ticket, in slices, each with what it needs. Take over what #85 builds (another shape from a share of health on, parts that count double or not at all); do not describe it anew. The Four-Hump gives a chest and cannot be hurt: say how it fits the lists and `AttackTurns`.
+1. **Remaining "exactly" of 2h ([#87](https://github.com/edisonmalasan/project-lantern/issues/87)):** Sand Gulp and Loose End are already being built. Check Pantomime Camel, Nobody's Tracks, Kind Shade and Four-Hump in `first-lands-mobs.md` so each has "exactly" rules and edge tests (especially how the unhurtable Four-Hump fits the Mob lists and `AttackTurns`).
 2. **2j, seven weapons.** "Exactly" for *Conker, Icicle, Thigh Bone, Snow Roller, Camel Spit, Cold Nose, Long Sting*, as for the Sleepy Bells: who decides, what the other PC sees, what happens at a fall, on leaving, on a boss. **Conker winds round posts and hooks, and Long Sting is the first Line:** say which of the two needs new rules, and put it last.
 3. **One light and one thing to wear for each land.** Several things to wear are named in the drops; the lights are not. Say which they are, and give the materials without a use a recipe. The list is under "What I doubt" in `first-lands-mobs.md`. Recipes go into `tools/recipes.json` only in ticket 2j itself, but write them so that they can be copied.
 4. **The balance of stage 2:** the seven weapons against their Class, and the six Mobs against 40 health and a hit of 26. Add to `tools/balance.json` what is missing, then run `python tools/balance.py` and `python tools/balance_test.py`.
+5. **Quick open questions & review:** review `docs/words-step-2` (`0e65132a`); answer S5 of [sound-direction.md](../sound-direction.md); confirm or change the defaults on the 10 small questions in [#89 (2C)](../sandbox/ticket-back-walls.md) and [#90 (2F)](../sandbox/ticket-rooms.md); settle the found lamp metals/glasses rows in `filling-gaps.md` and the four small shop/room questions in `docs/screens-step-2`.
 
 **Not in it:** new creatures or weapons, the Caverns (2i).
 
-**Done when** both tickets are written as text in `docs/sandbox/ticket-dunes.md` and `ticket-land-weapons.md`, the balance runs without a fault, and both reviewers have said yes. Then open them on GitHub.
+**Done when** `docs/sandbox/ticket-land-weapons.md` (2j) and any remaining 2h "exactly" lines are written, the balance runs without a fault, the open questions are answered, and QA and the Lead Programmer have passed 2j. Then open 2j on GitHub.
 
 ## 8. Level Designer: a look at what was built, and the crooked house before and after
 
 **Branch:** `docs/places-step-2`. **Reviewed by** the Game Designer.
 
-**What the queue first asked for is built already,** on `feat/lands-in`: the crooked house stands in every World (`MeadowDrawings.CrookedHouse`, 20 × 12, two hooks), Crumb's pocket lies under the start, and the stall's plot is the open place of the Night. Do not draw them again.
+**What the queue first asked for is built and merged in `next-playtest` (`50bbb6a1`):** the crooked house stands in every World (`MeadowDrawings.CrookedHouse`, 20 × 12, two hooks), Crumb's pocket lies under the start, and the stall's plot is the open place of the Night. Do not draw them again.
 
 **What is really left:**
-1. **Say yes or no to what was decided without you.** [ticket-lands-places.md](../sandbox/ticket-lands-places.md) has three notes "Level Designer, object if you see it otherwise" (slices 1, 4, and 2 with 3). The newer text is on `feat/lands-in`. Answer under each, with a reason if it is a no.
+1. **Say yes or no to what was decided without you.** [ticket-lands-places.md](../sandbox/ticket-lands-places.md) (now merged in `next-playtest`) has three notes "Level Designer, object if you see it otherwise" (slices 1, 4, and 2 with 3). Answer under each, with a reason if it is a no.
 2. **The crooked house, twice, for ticket 2L:** in the fight (where stove, table and chairs stand and how far a Gust pushes them) and **after the win,** when it is the player's. Then it must count as a room as it stands: walls, a door, a light, a table and a chair, by [the rules of a room](../sandbox/crafting-and-home.md#what-makes-a-room-count). Today both doors are open gaps 3 high: say what closes them, and when.
 3. **Crumb's way home** (2G): from a pocket 1 wide and 2 high, 7 Blocks down, to the start and to a first room. Which shaft can they climb, what if the player dug straight down, where do they wait?
 4. **The Night of Lost Things** (2R) on the stall's plot: where the stall stands, and where twins may appear so that finding both is a short walk and not a search. Use the numbers of [the night](../sandbox/mob-numbers.md#step-2-the-night-of-lost-things).

@@ -101,7 +101,7 @@ new = ''
 [[break]]
 name = "a bell hits"
 file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
-old = 'HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0), hit.FromX);'
+old = 'HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0), hit.FromX, fromAbove: true);'
 new = ';'
 
 [[break]]

@@ -146,3 +146,21 @@ Fourteen names from [every place a player has](gear-and-growing.md#every-place-a
 **The new names above:** Umbrella Bat, Pane Maker, Gill Bat, Crescent Moth, Full Cheeks, Two Minds, Bite by Bite, Grey Parcel, The Whisper Grove. *Star Nose* is a small game for two in WarioWare; *One by One* has a page in World of Warcraft's wiki and is a game on Steam; *Too Early* only stands in ordinary sentences. All three can be used.
 
 **Searched on 2026-12-24 already** ([the result](lands.md#names-that-changed)): the names of these four lands, and their bosses Tall Goodnight, Nobody Home, Slow Winter, Neverback and The Other Two.
+
+## Step 2 names (Marketing, 2026-12-25)
+
+Checked for [the words of step 2](words-step-2.md) on 2026-12-25. **How:** each bare name as an exact page title across 31 reachable game wikis (Terraria, Hollow Knight, Starbound, Don't Starve, Dead Cells, Hades, Binding of Isaac, Enter the Gungeon, Core Keeper, Noita, Risk of Rain 2, Slime Rancher, OSRS, Mario, Zelda, Warcraft, BG3, Pokémon, Undertale, Animal Crossing, Palworld, Final Fantasy, Spyro, Forgotten Realms / D&D, Borderlands, Subnautica, Factorio, Guild Wars 2, Fallout, Elder Scrolls, Destiny), in the full text of Terraria's wiki, among game names on Steam, and via plain web search (sending only the bare name). As a test, *Zenith* went through every check and was found (Terraria page + 194 text hits; Warcraft, OSRS, Final Fantasy, Forgotten Realms, Destiny; Steam). **No legal check.**
+
+**Already covered elsewhere (not searched again):**
+- **2M, 2O, 2P weapons:** *Bell Pull*, *Sleepy Bells*, *Porch Light*, *Button Mice* (found nowhere above) and *Under Glass* (game on Steam, stays above).
+- **Great-Uncle Gulp's four weapons and Accessory:** *Pond on a Stick*, *Stay There*, *Ten Drops*, *Little Uncle* (found nowhere above); *Soft Landing* (World of Warcraft, already decided as stays in [words-step-2.md](words-step-2.md#6-which-names-nobody-has-searched)).
+
+| Name | Use in our game | What was found | Verdict |
+|---|---|---|---|
+| **Wait For It** | Thing to wear (replaces *Patience*) | 0 hits on all 31 game wikis, Terraria text, and Steam. Plain web: a well-known song from *Hamilton* | **Free** (in games; everyday phrase) |
+| **Brow Plate** | Head armour piece (re-checked with plain web search added) | 0 hits on all 31 game wikis, Terraria text, and Steam. Plain web: historical WWI steel helmet front plate (*Stirnpanzer*) | **Free** |
+| **Reel** | Hook that players shoot | Final Fantasy (disambiguation for slot reels and a combat ability in *Dissidia NT* / *Record Keeper*); Terraria text (17 pages, all the fishing verb "reel in"); 0 exact Steam titles | **Found but fine:** nobody uses it for a shot grappling hook, and it is an ordinary word for winding a line |
+| **Crumb** | Shopkeeper / helper | 0 hits on all 31 game wikis, Terraria text, and exact Steam titles (only longer names like *CRUMB Circuit Simulator*). Plain web: bread crumb, the band Crumb, the 1994 documentary | **Free** |
+| **Peg** | Shopkeeper / helper | Mario (climbing peg obstacles in *DK: King of Swing* / *Jungle Climber*); D&D / Forgotten Realms (a wooden nail); OSRS (redirects to *Nose peg* headgear); Pokémon (minor movie-only character in *Zoroark: Master of Illusions*); Steam (*PEG*, app 699600). 0 hits in Terraria | **Found but fine:** none is a shopkeeper or town helper, and it is a plain carpenter's word (note: "peg" also has unrelated modern slang on the wider web) |
+| **Boat** | Great-Uncle Gulp gift (placeable) | Many game wikis (Starbound, Don't Starve, Mario, Zelda, Warcraft, OSRS, Fallout, etc.); Terraria text (2 secret-seed hits); 0 exact Steam titles | **Found but fine:** an ordinary noun for a boat |
+| **Apple Tree** | Great-Uncle Gulp gift (placeable) | Guild Wars 2 (an interactive forest tree); Steam (*Apple Tree*, app 3054130). 0 hits in Terraria or the other 30 wikis | **Found but fine:** an ordinary noun for an apple tree |
