@@ -209,21 +209,40 @@ namespace Lantern.Tests.Rules
             BakersShaft();
             host.Tick(0.5);
             host.Tick(2.75);
-            foreach (int side in new[] { -1, 1 })
-            {
-                truth[ByBaker(side, 10)] = new Block(BlockKind.Stone);
-                host.Changed(ByBaker(side, 10));
-                if (wall)
-                {
-                    truth[ByBaker(side, 9)] = new Block(BlockKind.Stone);
-                    host.Changed(ByBaker(side, 9));
-                }
-            }
+            if (wall)
+                truth[ByBaker(0, 12)] = new Block(BlockKind.Stone);
+            CloseTheExits(wall);
             host.Tick(2.8);
             Assert.AreEqual(wall ? (Spot?)null : ByBaker(0, 8), host.Crumb.Value.Next);
             host.Tick(4);
             Assert.AreEqual(ByBaker(0, wall ? 9 : 8), host.Crumb.Value.Feet);
             Assert.IsNull(host.Crumb.Value.Next);
+        }
+
+        private void CloseTheExits(bool wall)
+        {
+            foreach (int side in new[] { -1, 1 })
+                for (int y = wall ? 9 : 10; y <= 10; y++)
+                {
+                    truth[ByBaker(side, y)] = new Block(BlockKind.Stone);
+                    host.Changed(ByBaker(side, y));
+                }
+        }
+
+        [Test]
+        public void TheBakerClimbsOverNewWallsAtTheLipAndDownTheirOuterSide()
+        {
+            BakersShaft();
+            host.Tick(0.5);
+            host.Tick(2.75);
+            CloseTheExits(true);
+            host.Tick(2.8);
+            Assert.AreEqual(ByBaker(0, 10), host.Crumb.Value.Next);
+            host.Tick(3.8);
+            Assert.AreEqual(ByBaker(-2, 11), host.Crumb.Value.Feet);
+            host.Tick(4.6);
+            Assert.AreEqual(ByBaker(-3, 9), host.Crumb.Value.Feet);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
         }
 
         [Test]
