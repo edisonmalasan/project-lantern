@@ -14,9 +14,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## Artist and Animator — after sheet 2
 
-**Status (20:55):** paused until 23:00 (5-hour limit; Producer wakes). **First on waking:** review the masks of `docs/screens-step-2` (`c1e2abf9`, wireframes got **Stays** in `style.md`, unaffected by decision 74).
+**Status (21:46):** paused until 23:00 (5-hour limit; Producer wakes). **First on waking:** review the masks of `docs/screens-step-2` (`c1e2abf9`).
 
-**Visual style hold ([decision 74](../decisions.md)):** read [style.md](../design-system/style.md) before drawing or exporting anything. **Do not paint, repaint or assemble in the old glossy style before the user approves the single trial (`art/meadow-style-trial`, `873ee2f1`).** Under [the reuse verdict](../design-system/style.md#verdict-on-existing-art), masks' parts and the HUD are **Script** changes (vary outer ink, drop metal bevels, unite fire tongues around one core, give coat folds one joined dark and hands one light plane, simplify smoke, quiet heavy HUD borders). Only the wireframe review of `docs/screens-step-2` (`c1e2abf9`, **Stays**) is unaffected.
+**Visual direction ([decision 74](../decisions.md)):** read [style.md](../design-system/style.md) before drawing or exporting anything. **The Long Meadow trial (`art/meadow-style-trial`, `873ee2f1`) is approved as the direction** (`0a40f5d4`, with the Art Director's three tweaks; the user may still say otherwise). Paint/work one land at a time, the Long Meadow first. Under [the reuse verdict](../design-system/style.md#verdict-on-existing-art), masks' parts and the HUD are **Script** changes (vary outer ink, drop metal bevels, unite fire tongues around one core, give coat folds one joined dark and hands one light plane, simplify smoke, quiet heavy HUD borders).
 
 Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-verdict) is merged (`366c91f2`) and the user approves the trial look. Paths below start in `docs/design-system/`. Push each step separately. The Art Director reviews the pictures and the Lead Programmer reviews the exported parts.
 
@@ -82,7 +82,7 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 8. Level Designer: a look at what was built, and the crooked house before and after
 
-**Status (20:55):** paused until 23:00 (5-hour limit; Producer wakes). **First on waking: write `ticket-crumb.md` (item 3 below, Crumb's way home for 2G) first,** then items 1, 2 and 4.
+**Status (21:46):** **done on `docs/places-step-2` (`147f48f4`)** — `ticket-crumb.md` (2G, includes Lead's review; use `147f48f4` for implementation), `crooked-house.md` (2L, `311f97c9`), `night-stall.md` (2R, `f9dbcc53`), and three yes answers in `ticket-lands-places.md` (`b1edfcd0`). Python drawing checks passed (128 enclosed Spots, 5 twin pairs 12–28 apart, valid shafts across all 120 Whitewood & 42 Dunes arrangements, mirrored too). Open: Game Designer owns Resident fall triggers and LD review; Writer owns blocked stall lines. Ready for review and merge.
 
 **Branch:** `docs/places-step-2`. **Reviewed by** the Game Designer.
 
