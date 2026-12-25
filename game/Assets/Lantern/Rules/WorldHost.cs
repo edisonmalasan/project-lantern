@@ -220,7 +220,7 @@ namespace Lantern.Rules
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
         public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
             : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
-                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents) { }
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents) => personal = saved.Personal;
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They

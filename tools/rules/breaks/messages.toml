@@ -1138,6 +1138,7 @@ old = '''
             TellAllBalls(guest);
             TellAllRollers(guest);
             TellAllIce(guest);
+            TellAllPersonal(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
 '''
@@ -1150,6 +1151,7 @@ new = '''
             TellAllBalls(guest);
             TellAllRollers(guest);
             TellAllIce(guest);
+            TellAllPersonal(guest);
             ComesToLife(guest);
 '''
 

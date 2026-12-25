@@ -50,7 +50,7 @@ namespace Lantern.Tests.Rules
                 saved.Rooms.Unpack(Closed(new byte[] { (byte)'R', 1, 1, (byte)ResidentKind.Crumb }
                     .Concat(BitConverter.GetBytes(at.X)).Concat(BitConverter.GetBytes(at.Y))
                     .Concat(BitConverter.GetBytes(0L)).ToArray()));
-            byte[] old = FileOf(saved).SkipLast(4 + 4 + saved.Residents.Pack().Length).ToArray();
+            byte[] old = FileOf(saved).SkipLast(4 + 4 + 4 + saved.Residents.Pack().Length).ToArray();
             old[5] = 10;
             return Open(Closed(old));
         }
@@ -154,7 +154,8 @@ namespace Lantern.Tests.Rules
         public void ASecondBakerOrARecordInTheWrongPlaceIsDamage()
         {
             SavedWorld saved = Older(true);
-            byte[] file = FileOf(saved).SkipLast(4).ToArray();
+            byte[] file = FileOf(saved).SkipLast(8).ToArray(); // Strip the check and empty personal chest count.
+            file[5] = 11;
             int start = file.Length - saved.Residents.Pack().Length;
             byte[] twice = file.Concat(file.Skip(start + 1)).ToArray();
             twice[start] = 2;

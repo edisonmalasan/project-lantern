@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -16,6 +18,39 @@ namespace Lantern.Rules
         }
 
         internal readonly Dictionary<Guid, Entry> All = new Dictionary<Guid, Entry>();
+
+        internal void Write(BinaryWriter writer)
+        {
+            writer.Write(All.Count);
+            foreach (var pair in All.OrderBy(p => p.Key))
+            {
+                Entry entry = pair.Value;
+                writer.Write(pair.Key.ToByteArray());
+                PackedRecord.Write(writer, entry.Owner, entry.At);
+                writer.Write(entry.Left);
+                writer.Write(entry.Coins);
+                PackedRecord.WritePart(writer, entry.Contents.Pack());
+            }
+        }
+
+        internal void Read(BinaryReader reader, World world)
+        {
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                var key = new Guid(reader.ReadBytes(16));
+                var (owner, at) = PackedRecord.ReadPlace(reader);
+                double seconds = reader.ReadDouble();
+                int coins = PackedRecord.ReadCount(reader);
+                if (key == Guid.Empty || owner == Guid.Empty || !world.Contains(at)
+                    || !(seconds > 0 && seconds <= 300) || All.ContainsKey(key))
+                    throw new InvalidDataException("Invalid personal chest.");
+                All.Add(key, new Entry
+                {
+                    Owner = owner, At = at, Left = seconds, Coins = coins,
+                    Contents = PackedChest.Read(PackedRecord.ReadPart(reader))
+                });
+            }
+        }
 
         public Guid Add(Guid owner, Spot at, Loot loot)
         {
