@@ -25,6 +25,10 @@ namespace Lantern.Rules
             public BossSnare? Snare;
             public Body[] Fills = { };
             public Area[] Keeps = { };
+            public BossPart[] Parts = { }, PartsTold = { };
+            public double PartsToldNext;
+            // By their numbers, those that can be hit.
+            public readonly Dictionary<int, PartThere> PartBodies = new Dictionary<int, PartThere>();
             // How often friends have hit it.
             public int SnareHits;
         }
@@ -61,6 +65,7 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
+                ForgetParts(there);
             }
             if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there);
@@ -102,11 +107,32 @@ namespace Lantern.Rules
         /// <summary>
         /// It wakes in open land: say so just before SetBoss says that it fights. When it does not fight any longer, all the
         /// ground of this place goes back to how it is now; until then natural ground gives nothing there.
+        /// swallows: what of these players have put there is gone during the fight, such as Uncle.Swallows.
         /// </summary>
-        public void BossFightsOn(int boss, Area ground)
+        public void BossFightsOn(int boss, Area ground, params ItemKind[] swallows)
+        {
+            BossGround its = GroundOf(boss);
+            its.Remember(ground);
+            foreach (Chunk chunk in its.Swallows(ground, swallows))
+                TellObjects(chunk);
+        }
+
+        /// <summary>
+        /// A boss is beaten and leaves this in the World: it stands there, or near by, when the ground under it is back. Say it
+        /// in the same step as WorldBosses.IsBeaten, or a save in between loses it.
+        /// </summary>
+        public void BossLeaves(int boss, ItemKind kind, Spot spot)
+        {
+            BossGround its = GroundOf(boss);
+            if (ObjectType.Of(kind) == null)
+                throw new ArgumentException($"{kind} does not stand in the World.", nameof(kind));
+            its.Leaves(kind, spot);
+        }
+
+        private BossGround GroundOf(int boss)
         {
             There(boss);
-            lasting.GroundOf(boss, world, objects, loose).Remember(ground);
+            return lasting.GroundOf(boss, world, objects, loose);
         }
 
         /// <summary>
@@ -285,6 +311,7 @@ namespace Lantern.Rules
             foreach (BossThere there in bosses.Values.ToList())
                 if (clock >= there.ToldNext && !there.Now.Equals(there.Told))
                     TellBoss(there);
+            TellPartsHealth();
         }
 
         // For whoever comes in. An attack that has begun already is not theirs: they have not all of the place yet.
@@ -293,6 +320,8 @@ namespace Lantern.Rules
             foreach (KeyValuePair<int, BossThere> one in bosses.ToList())
             {
                 guest.Send(AboutBoss(one.Value.Now));
+                if (one.Value.Parts.Length > 0)
+                    guest.Send(AboutParts(one.Value));
                 if (one.Value.Snare is BossSnare snare)
                     guest.Send(AboutSnare(one.Key, snare));
             }

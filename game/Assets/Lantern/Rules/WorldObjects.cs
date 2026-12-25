@@ -139,6 +139,12 @@ namespace Lantern.Rules
             world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld(ObjectType.Of(plant), spot, 1) && !standing.Any(body => IsIn(body, new[] { spot }));
 
+        /// <summary>For BossGround: whether there is room for such an object, and whether something holds it there.</summary>
+        internal bool HasRoomFor(ObjectType type, Spot spot) => WorldObject.SpotsOf(spot, type.Width, type.Height)
+            .All(one => world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one));
+
+        internal bool IsHeldAt(ObjectType type, Spot spot) => IsHeld(type, spot, type.Height);
+
         internal static bool IsIn(Body body, IEnumerable<Spot> spots) => spots.Any(spot => body.IsIn(spot, BlockShape.Full));
 
         /// <summary>
@@ -177,10 +183,20 @@ namespace Lantern.Rules
         /// is dug out.</summary>
         public IEnumerable<LightSource> Lights =>
             (from it in All
-                let top = Up(it.Spot, it.Height - 1)
-                where it.Type.Shines > 0 && world[top].Kind == BlockKind.None
-                select LightSource.Round(top, it.Type.Shines))
+                where IsLit(it)
+                select LightSource.Round(Top(it), it.Type.Shines))
             .Concat(Lamps.All.Select(lamp => lamp.Light));
+
+        /// <summary>A lamp that any player put down shines so near, or a planted Street Lamp: from middle to middle. Walls
+        /// do not matter.</summary>
+        internal bool HasPlayersLampNear(Body player, float distance) =>
+            All.Any(it => !it.IsOfTheWorld && IsLit(it)
+                && player.IsWithin(distance, it.Spot.X + it.Type.Width / 2f, it.Spot.Y + it.Height / 2f))
+            || Lamps.All.Any(lamp => player.IsWithin(distance, lamp.Foot.X + 0.5f, lamp.Foot.Y + StreetLamp.Spots / 2f));
+
+        private bool IsLit(WorldObject it) => it.Type.Shines > 0 && world[Top(it)].Kind == BlockKind.None;
+
+        private static Spot Top(WorldObject it) => Up(it.Spot, it.Height - 1);
 
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));

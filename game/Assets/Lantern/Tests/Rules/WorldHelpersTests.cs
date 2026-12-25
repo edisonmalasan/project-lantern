@@ -262,7 +262,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(163.5f, kettle.X, 0.2, "it stands where it was sent");
             CollectionAssert.IsEmpty(refused);
 
-            host.Hurt(reed.Player, 100);
+            host.Hurt(reed.Player, 100, HurtFrom.Boss);
             Assert.AreEqual(LifeState.Ghost, Life(reed.Player).State);
             // A Ghost sends it nowhere, and kicks nobody's.
             reed.Guest.Order(blow.Use, new Spot(162, Ground), reed.Body);
@@ -293,7 +293,7 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Owner(), friend = isTheHosts ? JoinedHere(3, 163.5f, Armed()) : Joined(2, 163.5f, Armed());
             Helper kettle = Boil(reed);
-            host.Hurt(reed.Player, 100);
+            host.Hurt(reed.Player, 100, HurtFrom.Boss);
             Fight(0.5);
             Assert.AreEqual((LifeState.Ghost, HelperMood.Whistles), (Life(reed.Player).State, kettle.Mood), "the whistle runs on");
             int dummy = Dummy(kettle.X + 5, health: 27);
@@ -314,7 +314,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Owner(isTheHosts), friend = Joined(2, 163.5f);
             Helper kettle = Boil(reed);
             foreach (Pc pc in pcs)
-                host.Hurt(pc.Player, 100);
+                host.Hurt(pc.Player, 100, HurtFrom.Boss);
             Fight(0.5);
             Assert.AreSame(kettle, host.Weapons.Helpers.Of(reed.Player), "it waits for them");
             host.StartAgain(new[] { reed.Player, 2 }, new Spot(150, Ground));

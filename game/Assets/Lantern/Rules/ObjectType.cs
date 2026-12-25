@@ -40,7 +40,11 @@ namespace Lantern.Rules
         /// <summary>Put down first, lit later. What its blast does is not here.</summary>
         Popper = 26,
         /// <summary>Crumb the baker, waiting where the World maker put them until they are found.</summary>
-        Crumb = 27
+        Crumb = 27,
+        /// <summary>Great-Uncle Gulp's. One stands on it as on a Platform, and under it.</summary>
+        Boat = 28,
+        /// <summary>His too, with a hook at its top. It is never felled, and has no apples any more.</summary>
+        AppleTree = 29
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -92,7 +96,9 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp, shines: 18) { Head = PondHead.Shining },
             new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell) { Head = PondHead.Heavy },
             new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper),
-            new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground)
+            new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground),
+            new ObjectType(ObjectKind.Boat, Uncle.BoatWide, Uncle.BoatHigh, Hold.Ground, ItemKind.Boat),
+            new ObjectType(ObjectKind.AppleTree, Uncle.TreeWide, Uncle.TreeHook + 1, Hold.Ground, ItemKind.AppleTree, holdsThread: true)
         };
 
         public readonly ObjectKind Kind;
