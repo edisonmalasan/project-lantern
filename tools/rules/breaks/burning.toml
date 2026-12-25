@@ -1,0 +1,584 @@
+# Burning, and the stuck flame that leaps (#82). See tools/break_rules.py.
+
+[[break]]
+name = 'the candle burns for six'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'new Burn(6, 4)'
+new = 'new Burn(8, 4)'
+
+[[break]]
+name = 'for four seconds'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'new Burn(6, 4)'
+new = 'new Burn(6, 3)'
+
+[[break]]
+name = 'a boss burns for half'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'Math.Max(1, Damage / 2), Lasts / 2'
+new = 'Damage, Lasts'
+
+[[break]]
+name = 'a boss burns as strongly'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'Math.Max(1, Damage / 2), Lasts / 2'
+new = 'Damage, Lasts / 2'
+
+[[break]]
+name = 'never nothing'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'Math.Max(1, Damage / 2)'
+new = 'Damage / 2'
+
+[[break]]
+name = 'strong is damage a second'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'Damage / Lasts;'
+new = 'Damage;'
+
+[[break]]
+name = 'rounded down'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'return Damage * Math.Min(all, steps) / all;'
+new = 'return (Damage * Math.Min(all, steps) + all - 1) / all;'
+
+[[break]]
+name = 'whole steps'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'Math.Floor(Math.Min(Lasts'
+new = 'Math.Ceiling(Math.Min(Lasts'
+
+[[break]]
+name = 'no fire at all'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'damage <= 0 || '
+new = ''
+
+[[break]]
+name = 'a weaker one does nothing'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = ' && burn.Strength < old.Burn.Strength - Same'
+new = ' && false'
+
+[[break]]
+name = 'as strong begins anew'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'burn.Strength < old.Burn.Strength - Same'
+new = 'burn.Strength < old.Burn.Strength + Same'
+
+[[break]]
+name = 'one that is out holds nobody up'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'now < old.Until && '
+new = ''
+
+[[break]]
+name = 'what it did is not done again'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'fire.Done = done;'
+new = ''
+
+[[break]]
+name = 'one that is done is out'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'if (now >= fire.Until - Same)'
+new = 'if (false)'
+
+[[break]]
+name = 'put out'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = '=> all.Remove(target.Enemy);'
+new = '=> all.Remove(-99999);'
+
+[[break]]
+name = 'the owner has left'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'fire.OwnerHasLeft |= fire.Owner == player;'
+new = '{ }'
+
+[[break]]
+name = 'others stay'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = '|= fire.Owner == player;'
+new = '|= true;'
+
+[[break]]
+name = 'only bosses in the list'
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = 'Where(fire => fire.Target.IsBoss)'
+new = 'Where(fire => true)'
+
+[[break]]
+name = 'sees eight blocks'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'Sight = 8f'
+new = 'Sight = 9f'
+
+[[break]]
+name = 'flies at sixteen'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'Speed = 16f'
+new = 'Speed = 12f'
+
+[[break]]
+name = 'lost after twelve'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'Furthest = 12f'
+new = 'Furthest = 20f'
+
+[[break]]
+name = 'its hit is eight'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'Damage = 8;'
+new = 'Damage = 9;'
+
+[[break]]
+name = 'the nearest'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'best = away;'
+new = ''
+
+[[break]]
+name = 'of two as near the first'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'nearest != null && away == best'
+new = 'false'
+
+[[break]]
+name = 'a clear view'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = '|| CellCast.First(world, x, y, body.X, body.Y, 0f, platformsStop: false) != null'
+new = '|| false'
+
+[[break]]
+name = 'sees through platforms'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'body.X, body.Y, 0f, platformsStop: false'
+new = 'body.X, body.Y, 0f, platformsStop: true'
+
+[[break]]
+name = 'flies through platforms'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'Shot.Radius, platformsStop: false'
+new = 'Shot.Radius, platformsStop: true'
+
+[[break]]
+name = 'a block stops it'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'IsOver = CellCast.First(world, X, Y, x, y, Shot.Radius, platformsStop: false) != null;'
+new = ''
+
+[[break]]
+name = 'the target is gone'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = '''if (!(goal is Body there))
+                IsOver = true;'''
+new = '''if (!(goal is Body there))
+                IsOver = false;'''
+
+[[break]]
+name = 'whom it touches first'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = 'if (body.Touches(X, Y, WeaponHost.TargetRadius))'
+new = 'if (enemy == Enemy && body.Touches(X, Y, WeaponHost.TargetRadius))'
+
+[[break]]
+name = 'it is over when it hits'
+file = "game/Assets/Lantern/Rules/FlameLeap.cs"
+old = '''IsOver = true;
+                            return enemy;'''
+new = 'return enemy;'
+
+[[break]]
+name = 'the flame has a middle off its side'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'off = 0.25 /'
+new = 'off = 0 /'
+
+[[break]]
+name = 'only the one that leaps goes'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'flames.RemoveAll(one => one.Spot == spot && one.Side == side)'
+new = 'flames.RemoveAll(one => one.Spot == spot)'
+
+[[break]]
+name = 'an old use'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = ' || made.Arrived <= now - Keep'
+new = ''
+
+[[break]]
+name = 'a refused use'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'if (made.Refusal != HitRefusal.None)'
+new = 'if (false)'
+
+[[break]]
+name = 'the flame that sticks makes none leap'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'if (made.Blow.Weapon == ItemKind.PocketCandle && made.Blow.Strength == 2)'
+new = 'if (false)'
+
+[[break]]
+name = 'each flame once'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Flames.Contains((spot, side)) || '
+new = ''
+
+[[break]]
+name = 'a shot that hit somebody'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Struck.Count > 0 || '
+new = ''
+
+[[break]]
+name = 'a shot is used up'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Stuck = true;'
+new = '{ }'
+
+[[break]]
+name = 'a big flame goes on'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'bool shot = Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;'
+new = 'bool shot = Weapon.Find(made.Blow.Weapon).Shoots;'
+
+[[break]]
+name = 'too far'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'if (!CanReach(player, made, new Body(x, y, 2 * Shot.Radius, 2 * Shot.Radius), world, now))'
+new = 'if (false)'
+
+[[break]]
+name = 'only a big one sets on fire'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made && made.Blow.IsBig ?'
+new = 'made ?'
+
+[[break]]
+name = 'the big flame burns'
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = ', 12f / 14f), Burn.Candle)'
+new = ', 12f / 14f))'
+
+[[break]]
+name = 'water puts a mob out for everybody'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'MobsThere.Change(body.Number, MobsThere[body.Number].Under(default));'
+new = '{ }'
+
+[[break]]
+name = 'water puts the fire out'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''fires.Out(body);
+'''
+new = ''';
+'''
+
+[[break]]
+name = 'water on a mob that is gone'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''body.On == HitOn.Mob && MobsThere.Has(body.Number))
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(default)'''
+new = '''body.On == HitOn.Mob)
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(default)'''
+
+[[break]]
+name = 'a boss burns as a whole'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'body.On == HitOn.BossPart && body.Part == 0 ? HitTarget.Boss(body.Number) : body'
+new = 'body'
+
+[[break]]
+name = 'a thing of the landscape burns not'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = ' && MobsThere[body.Number].Act != MobAct.Thing'
+new = ''
+
+[[break]]
+name = 'a boss that does not fight burns not'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'there.Now.Phase == BossPhase.Fighting'
+new = 'true'
+
+[[break]]
+name = 'half on a boss'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'burn = burn.OnABoss;'
+new = '{ }'
+
+[[break]]
+name = 'a mob is seen to burn'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'if (fires.Light(body, player, burn, clock) && body.On == HitOn.Mob)'
+new = 'if (fires.Light(body, player, burn, clock) && false)'
+
+[[break]]
+name = 'fire takes health'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'it.With(Math.Max(0, it.Health - damage))'
+new = 'it'
+
+[[break]]
+name = 'its owner takes part'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'TakingPart.Hit(mob, player);'
+new = ''
+
+[[break]]
+name = 'who dies of it is beaten'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'MobsThere.Has(mob) && MobsThere[mob].Health == 0'
+new = 'false'
+
+[[break]]
+name = 'the boss hears of it'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'BossBurnt?.Invoke(body, owner, damage);'
+new = '{ }'
+
+[[break]]
+name = 'too often'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'asked.IsTooFast ? HitRefusal.TooOften : Weapons.HitFlame'
+new = 'Weapons.HitFlame'
+
+[[break]]
+name = 'it belongs to whoever stuck it'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'flame.OwnerHasLeft ? asked.Player : flame.Player'
+new = 'asked.Player'
+
+[[break]]
+name = 'of one who has left'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'flame.OwnerHasLeft ? asked.Player : flame.Player'
+new = 'flame.Player'
+
+[[break]]
+name = 'who hits it helped'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'TakingPart.Helped(asked.Player, player, clock);'
+new = '{ }'
+
+[[break]]
+name = 'it leaves its side'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'Weapons.Flames.Remove(spot, side);'
+new = ''
+
+[[break]]
+name = 'everybody sees it leap'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'TellEverybody(Messages.Write(MessageKind.FlameLeaps, writer => Messages.Write(writer, leaping)));'
+new = ''
+
+[[break]]
+name = 'everybody sees it gone at once'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''            TellWhatStands();
+'''
+new = ''
+
+[[break]]
+name = 'its gate'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0))'
+new = 'false'
+
+[[break]]
+name = 'it hurts from where it was'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'clock), leap.FromX);'
+new = 'clock), leap.X);'
+
+[[break]]
+name = 'its opening counts'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock)'
+new = 'FlameLeap.Damage'
+
+[[break]]
+name = 'it sets on fire'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'SetAlight(burns, leap.Player, Burn.Candle);'
+new = ''
+
+[[break]]
+name = 'boss fires are told'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'TellEverybody(AboutBossFires());'
+new = ''
+
+[[break]]
+name = 'told once'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'if (now.SequenceEqual(bossFiresTold))'
+new = 'if (false)'
+
+[[break]]
+name = 'a late joiner hears of boss fires'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'guest.Send(AboutBossFires());'
+new = ''
+
+[[break]]
+name = 'a big blow sets alight'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SetAlight(burns, asked.Player, burn);'
+new = '{ }'
+
+[[break]]
+name = 'a boss whose fight ends'
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'fires.Out(HitTarget.Boss(now.Boss));'
+new = ''
+
+[[break]]
+name = 'a body that is gone'
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = 'fires.Out(HitTarget.BossPart(there.Now.Boss, part));'
+new = ''
+
+[[break]]
+name = 'a player who has left'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'fires.Forget(player);'
+new = ''
+
+[[break]]
+name = 'fires go on'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            StepFires();
+'''
+new = ''
+
+[[break]]
+name = 'leaps go on'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            StepLeaps();
+'''
+new = ''
+
+[[break]]
+name = 'it counts as a blow'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || kind == MessageKind.HitFlame;'
+new = ';'
+
+[[break]]
+name = 'a mob keeps its fire'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '.Under(all[id].Lasting)'
+new = ''
+
+[[break]]
+name = 'a change of fire is told'
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = ' && Lasting.Equals(before.Lasting);'
+new = ';'
+
+[[break]]
+name = 'until when'
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = 'now < BurnsUntil'
+new = 'BurnsUntil > 0'
+
+[[break]]
+name = 'whose fire is a difference'
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = ' && BurnsBy == other.BurnsBy;'
+new = ';'
+
+[[break]]
+name = 'a leap says no lie of who is a boss'
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''if (!target.IsBoss)
+                throw new InvalidDataException("That is no boss.");'''
+new = ''
+
+[[break]]
+name = 'a leap uses the shot up'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'Weapons.UseUp(asked.Player, use);'
+new = ''
+
+[[break]]
+name = 'a flicker does not'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Flames.Add((spot, side));'
+new = 'made.Flames.Add((spot, side)); made.Stuck |= shot;'
+
+[[break]]
+name = 'whose bulge it was'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SetAlight(burns, asked.Player, burn);'
+new = 'SetAlight(WhatBurns(target), asked.Player, burn);'
+
+[[break]]
+name = 'a leap goes with its player'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            leaps.RemoveAll(leap => leap.Player == player);
+'''
+new = ''
+
+[[break]]
+name = 'only theirs'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'leaps.RemoveAll(leap => leap.Player == player);'
+new = 'leaps.Clear();'
+
+[[break]]
+name = 'flames of one who has left are nobodys'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            Weapons.Flames.Forget(player);
+'''
+new = ''
+
+[[break]]
+name = 'the flame of this side'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'one.Side == side && now < one.Until'
+new = 'now < one.Until'
+
+[[break]]
+name = 'one that has burned out'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'one.Side == side && now < one.Until'
+new = 'one.Side == side'
+
+[[break]]
+name = 'one that has lost its block'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'there >= 0 && Holds(world, spot, side) ?'
+new = 'there >= 0 ?'
+
+[[break]]
+name = 'only the flames of who left'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'if (flames[i].Player == player)'
+new = 'if (true)'
+
+[[break]]
+name = 'lit again it is still nobodys'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'now + Burns, ownerHasLeft)'
+new = 'now + Burns)'
+
+[[break]]
+name = 'old ones do not count for the next'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'flames.Count(one => one.Player == player && !one.OwnerHasLeft)'
+new = 'flames.Count(one => one.Player == player)'
+
+[[break]]
+name = 'old ones do not go for the next'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'flames.FindIndex(one => one.Player == player && !one.OwnerHasLeft)'
+new = 'flames.FindIndex(one => one.Player == player)'
+
+[[break]]
+name = 'a pull-out takes the lamp up'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Blow.Strength >= 2 && !TakeUp(made)'
+new = 'false'

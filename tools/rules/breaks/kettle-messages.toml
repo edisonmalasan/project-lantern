@@ -117,8 +117,8 @@ new = "|| kind"
 [[break]]
 name = "kicks count as blows"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = "MessageKind.Order || kind == MessageKind.Kick;"
-new = "MessageKind.Order;"
+old = "MessageKind.Order || kind == MessageKind.Kick"
+new = "MessageKind.Order"
 
 [[break]]
 name = "too many kicks are refused"
