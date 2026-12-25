@@ -308,7 +308,7 @@ function theatre(canvas, studio, icons) {
       }else shape(p,fill)
     }
     contour(1,0,gradient(-50,-h,0,0,P.tip,P.mid,P.edge,P.hot),ink,4.5)
-    
+
     contour(.76,3,gradient(-20,-h*.85,0,-18,P.edge,blue?'#b2d5ff':'#ffef99',P.hot))
     contour(.56,0,gradient(0,-h*.57,0,-31,P.hot+'9c',P.hot))
     c.restore()
@@ -363,7 +363,7 @@ function theatre(canvas, studio, icons) {
     poly([x-1,y-3,m,n-3,X,Y-3],null,P.high,6,false)
     line(m,n-6,X,Y-6,P.rim,1.4)
     at(X,Y)
-    
+
     halo(0,0,48,P.mid,.38)
     at(0,0,handAngle)
     shape('M-18 -9 L-9 -10 L-9 9 L-18 9Z',P.high,ink,3)
