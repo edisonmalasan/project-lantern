@@ -113,6 +113,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItDoesNotClimbPastFrameToTheStoneOverIt()
+        {
+            World world = Hall(6, 6);
+            world[new Spot(3, 1)] = new Block(BlockKind.Frame);
+            world[new Spot(3, 2)] = world[new Spot(3, 3)] = new Block(BlockKind.Stone);
+            var before = new Climb(new Spot(2, 1));
+            Assert.AreEqual(before, MobClimbing.Next(world, Beetle, before));
+        }
+
+        [Test]
         public void WhereItMayAppear()
         {
             World world = Island();
