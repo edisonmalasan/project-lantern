@@ -287,7 +287,7 @@ new = 'it.Act != MobAct.Hidden'
 [[break]]
 name = "a Guest is told of a thing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.OnWall)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Bare)'
 new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
 
 # ---- The Chimney Mole
@@ -489,8 +489,8 @@ new = 'ItemKind.OneMoreCoat => Rarity.Chiming,'
 [[break]]
 name = "the Fingernails are Ticking"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.DirtyFingernails => Rarity.Ticking,'
-new = ' => Rarity.Ticking,'
+old = ' or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,'
+new = ' or ItemKind.RoundEyes => Rarity.Ticking,'
 
 [[break]]
 name = "the way of a big Mob asks for two rows only"

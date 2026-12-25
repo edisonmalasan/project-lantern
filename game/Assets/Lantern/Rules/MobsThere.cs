@@ -28,7 +28,11 @@ namespace Lantern.Rules
         /// <summary>It is a thing of the landscape and no Mob: nothing hits it, and no thread takes it.</summary>
         Thing = 9,
         /// <summary>A jelly of Stay There holds it on a wall, also in the air: it does nothing and hurts nobody.</summary>
-        OnWall = 10
+        OnWall = 10,
+        /// <summary>It waits with its eyes shut.</summary>
+        Sleeps = 11,
+        /// <summary>It sits on the ground, and what it flew and attacked with is blown off (OwletMind).</summary>
+        Bare = 12
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>

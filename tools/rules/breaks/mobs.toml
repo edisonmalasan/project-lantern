@@ -288,7 +288,7 @@ new = '                near++;'
 [[break]]
 name = "a walking Mob appears on ground"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobMoves.Walks or MobMoves.Hops => MobWalking.CanStand(world, mob, at),'
+old = 'MobMoves.Walks or MobMoves.Hops or MobMoves.Flies => MobWalking.CanStand(world, mob, at),'
 new = 'MobMoves.Walks => true,'
 
 [[break]]
@@ -441,8 +441,8 @@ name = "one turn for each Mob"
 file = "game/Assets/Lantern/Rules/AttackTurns.cs"
 old = '''
             turns.Remove(mob);
-            int taken = 0;'''
-new = '            int taken = 0;'
+            int taken = 0, alike = 0;'''
+new = '            int taken = 0, alike = 0;'
 
 [[break]]
 name = "a turn is given back"
@@ -453,7 +453,7 @@ new = '=> turns.ContainsKey(mob);'
 [[break]]
 name = "a player who leaves frees their turns"
 file = "game/Assets/Lantern/Rules/AttackTurns.cs"
-old = 'if (turn.Value == player)'
+old = 'if (turn.Value.Player == player)'
 new = 'if (turn.Key == player)'
 
 [[break]]

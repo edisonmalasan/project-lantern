@@ -84,6 +84,16 @@ namespace Lantern.Rules
         public SwingShape(float far, float lasts) : base(far, 0, Above0(lasts, nameof(lasts))) { }
     }
 
+    /// <summary>Down along a curve through somebody, and up again on the other side: Swoop.</summary>
+    public sealed class SwoopShape : AttackShape
+    {
+        public readonly float Wide;
+
+        /// <summary>far: to each side.</summary>
+        public SwoopShape(float far, float speed, float wide) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) =>
+            Wide = Above0(wide, nameof(wide));
+    }
+
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>
     public sealed class LeapShape : AttackShape
     {
