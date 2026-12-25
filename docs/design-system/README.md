@@ -18,7 +18,7 @@ Lantern Spirits are small people in dark metal masks with a living flame burning
 
 **What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
 
-If a drawing would make someone name another game or a cartoon before ours, change it. So the blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points.
+If the subject itself would make someone name another game or a cartoon before ours, change it. The blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points. Follow [what stays our own](style.md#what-stays-our-own) when writing an image request.
 
 ## The players: mask, flame and hands
 
