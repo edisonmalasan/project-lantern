@@ -3,8 +3,8 @@
 [[break]]
 name = "a fallen one is hurt by the Host"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '|| !guest.Life.Hurt(damage, clock))'
-new = '|| !guest.Life.Hurt(damage, clock) && damage < 0)'
+old = 'if (!guest.Life.Hurt(damage, clock))'
+new = 'if (!guest.Life.Hurt(damage, clock) && damage < 0)'
 
 [[break]]
 name = "a hurt by the Host is not counted"
@@ -1027,8 +1027,8 @@ new = '                        { }'
 [[break]]
 name = "whoever left still has health"
 file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
-old = 'lives.Remove(Messages.ReadAll(reader, r => r.ReadInt32()));'
-new = 'Messages.ReadAll(reader, r => r.ReadInt32());'
+old = '                    lives.Remove(gone);'
+new = ''
 
 [[break]]
 name = "a bee hurts whoever says so"
@@ -1074,3 +1074,23 @@ old = '''
             guest.Life.GoesToItsLamp(clock);'''
 new = '''
             guest.Life.GoesToItsLamp(clock);'''
+
+[[break]]
+name = "nobody hears who ate at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            int health = guest.Life.AddHealth(many);
+            TellLives();'''
+new = '            int health = guest.Life.AddHealth(many);'
+
+[[break]]
+name = "whoever is not in yet eats"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null)
+                return 0;
+            int health'''
+new = '''
+            if (!guests.TryGetValue(player, out Guest guest))
+                return 0;
+            int health'''

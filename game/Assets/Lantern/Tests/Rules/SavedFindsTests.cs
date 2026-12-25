@@ -319,7 +319,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(opened.Finds.HasTaken(Reed, new Spot(39, 34)));
             Assert.IsFalse(opened.Finds.HasOpened(Harbour, chest));
 
-            byte[] noLamps = Part(new LastLamps().Pack()).Concat(new byte[3]).ToArray(), nothingLoose = Part(new LooseItems().Pack()), end = Part(world.Finds.Pack()).Concat(nothingLoose).ToArray();
+            byte[] noLamps = Part(new LastLamps().Pack()).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray(), nothingLoose = Part(new LooseItems().Pack()), end = Part(world.Finds.Pack()).Concat(nothingLoose).ToArray();
             byte[] start = file.Take(file.Length - 4 - noLamps.Length - end.Length).ToArray();
             Assert.AreEqual(file, Closed(start.Concat(end).Concat(noLamps).ToArray()), "This is how it is written.");
             Assert.AreEqual(new WorldFinds().Pack(), OpenWorld(OfVersion(3, start)).Finds.Pack(), "An older World has none.");

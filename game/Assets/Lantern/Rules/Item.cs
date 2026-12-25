@@ -75,7 +75,10 @@ namespace Lantern.Rules
         Honey = 64,
         BouncingBoots = 65,
         Glowbud = 66,
-        MeadowSoil = 67
+        MeadowSoil = 67,
+        // 68 to 83 are given out, to #70 and #74.
+        LamplighterCoat = 84,
+        LamplighterBoots = 85
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -176,7 +179,11 @@ namespace Lantern.Rules
             new Item(ItemKind.Honey, "Honey", ItemGroup.Material, 1, Many),
             new Item(ItemKind.BouncingBoots, "Bouncing Boots", ItemGroup.Other, 1, Some),
             new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many),
-            new Item(ItemKind.MeadowSoil, "Meadow soil", ItemGroup.Block, 1, Many, BlockKind.MeadowSoil)
+            new Item(ItemKind.MeadowSoil, "Meadow soil", ItemGroup.Block, 1, Many, BlockKind.MeadowSoil),
+            // 68 to 83 are not here yet.
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -192,6 +199,15 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots => Rarity.Ticking,
             _ => Rarity.Quiet
+        };
+
+        /// <summary>The kind of place in which it is worn. None if it is not.</summary>
+        public WearKind Worn => Kind switch
+        {
+            ItemKind.LamplighterCage => WearKind.Cage,
+            ItemKind.LamplighterCoat => WearKind.Coat,
+            ItemKind.LamplighterBoots => WearKind.Boots,
+            _ => WearPlace.Of(Tool).Kind
         };
 
         /// <summary>How many fit in one place.</summary>

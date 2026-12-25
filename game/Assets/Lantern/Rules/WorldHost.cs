@@ -75,6 +75,9 @@ namespace Lantern.Rules
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
             public Vitals Life;
             public LifeNow LifeTold;
+            // What everybody was told that they wear, and the Version of their bag at that time.
+            public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
+            public int? WornVersion;
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
             // How often the Host hurt them by itself.
             public int HurtsByHost;
@@ -160,20 +163,28 @@ namespace Lantern.Rules
         private ushort stays;
         private double clock;
 
+        /// <summary>
+        /// bosses: SavedWorld.Bosses. Whoever opens a saved World must give it. Without it nothing that a boss leaves is saved,
+        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps.
+        /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
-            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null)
+            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
             this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             this.lamps = lamps ?? new LastLamps();
+            lasting = bosses ?? new WorldBosses(new WorldClock());
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
             Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
+            // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
+            // first save.
+            GroundGoesBackNow();
         }
 
         /// <summary>
@@ -184,7 +195,33 @@ namespace Lantern.Rules
         {
             if (send == null)
                 throw new ArgumentNullException(nameof(send));
-            guests.Add(player, new Guest { Send = send, Stay = ++stays, Counted = clock });
+            LetGoOfTheLost();
+            guests.Add(player, new Guest { Send = Telling(send), Stay = ++stays, Counted = clock });
+        }
+
+        // How many messages are being sent just now, one inside the other, and who was lost meanwhile.
+        private int telling;
+        private readonly Queue<int> lost = new Queue<int>();
+
+        private Action<byte[]> Telling(Action<byte[]> send) => message =>
+        {
+            telling++;
+            try
+            {
+                send(message);
+            }
+            finally
+            {
+                telling--;
+            }
+        };
+
+        // Until nobody is left: the others hear of it, and one of them may be lost over that. A number that stayed in here
+        // would throw out whoever has it next.
+        private void LetGoOfTheLost()
+        {
+            while (lost.Count > 0)
+                LetGo(lost.Dequeue());
         }
 
         /// <summary>
@@ -193,6 +230,7 @@ namespace Lantern.Rules
         /// </summary>
         public WorldGuest JoinHere(int player, SavedCharacter character, Body there)
         {
+            LetGoOfTheLost();
             if (guests.ContainsKey(player))
                 throw new ArgumentException("Somebody has that number.", nameof(player));
             var visit = Guid.NewGuid();
@@ -200,7 +238,7 @@ namespace Lantern.Rules
                 return null;
             var guest = new Guest { IsOfTheHost = true, Who = character, Visit = visit, Stay = ++stays, Counted = clock };
             WorldGuest end = WorldGuest.OfTheHost(player, character, world, objects, guest.Stay, message => Hear(player, message));
-            guest.Send = end.Hear;
+            guest.Send = Telling(end.Hear);
             // They have all the ground at once, so they may ask at once.
             guest.See(there, clock);
             guests.Add(player, guest);
@@ -225,8 +263,19 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, int, float, float> Thrown;
 
-        /// <summary>They left, or the connection broke. The World keeps their bag, and forgets all else.</summary>
+        /// <summary>
+        /// They left, or the connection broke. The World keeps their bag, and forgets all else. If a message is being sent
+        /// just now, it is done with the next Tick: else some would hear first that they are gone, and then something of them.
+        /// </summary>
         public void Disconnect(int player)
+        {
+            if (telling > 0)
+                lost.Enqueue(player);
+            else
+                LetGo(player);
+        }
+
+        private void LetGo(int player)
         {
             if (!guests.TryGetValue(player, out Guest guest))
                 return;
@@ -291,6 +340,7 @@ namespace Lantern.Rules
             double passed = Math.Max(0, now - clock);
             if (now > clock)
                 clock = now;
+            LetGoOfTheLost();
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)
                     guest.Still.Passes(passed, stands.X, stands.Y);
@@ -307,6 +357,7 @@ namespace Lantern.Rules
             LetThemLive();
             LetThemGetUp();
             TellBossesHealth();
+            TellWorn();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
@@ -465,6 +516,7 @@ namespace Lantern.Rules
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
+            TellWorn();
             TellLoose();
         }
 
@@ -475,7 +527,8 @@ namespace Lantern.Rules
         // A Ghost may tidy its bag and choose a card. What it shot before it fell still hits.
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
             || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
-            || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.SortBag;
+            || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.TakeOff
+            || kind == MessageKind.SortBag;
 
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
@@ -606,7 +659,14 @@ namespace Lantern.Rules
                 {
                     int place = r.ReadByte();
                     Thing saw = Messages.ReadThing(r);
-                    return asked => UseBag(asked, asked.Bag.Wear(place, saw));
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    return asked => Wear(asked, place, saw, where);
+                }
+                case MessageKind.TakeOff:
+                {
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => TakeOff(asked, where, saw);
                 }
                 case MessageKind.SortBag:
                     return asked =>
