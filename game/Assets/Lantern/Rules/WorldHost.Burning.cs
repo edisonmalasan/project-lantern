@@ -54,10 +54,9 @@ namespace Lantern.Rules
             }
         }
 
-        // The blow that does it may have beaten it.
-        private void SetAlight(HitTarget target, int player, Burn burn)
+        // What WhatBurns said before the blow. That blow may have beaten it.
+        private void SetAlight(HitTarget body, int player, Burn burn)
         {
-            HitTarget body = WhatBurns(target);
             if (!CanBurn(body))
                 return;
             // Whoever is Stuck burns twice as well: that belongs here, as soon as anybody can be.
@@ -100,13 +99,13 @@ namespace Lantern.Rules
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.HitFlame(asked.Player, use, world, spot, side, clock);
             if (IsRefused(asked, WeaponAsk.HitFlame, use, refusal))
                 return;
-            StuckFlame flame = Weapons.Flames.Of(spot, side).Value;
+            StuckFlame flame = Weapons.Flames.Of(world, spot, side, clock).Value;
             (float x, float y) = flame.Middle(world);
             List<(HitTarget Target, int Enemy, Body Body)> there = WhatHelpersSee();
             // With nobody there it only flickers.
             if (!(FlameLeap.Nearest(world, x, y, EnemiesNow(there)) is int enemy))
                 return;
-            int player = IsIn(flame.Player) ? flame.Player : asked.Player;
+            int player = flame.OwnerHasLeft ? asked.Player : flame.Player;
             // As whoever kicks a friend's Kettle.
             if (player != asked.Player)
                 TakingPart.Helped(asked.Player, player, clock);
@@ -114,8 +113,9 @@ namespace Lantern.Rules
             Weapons.Flames.Remove(spot, side);
             leaps.Add(new FlameLeap(player, x, y, enemy, clock));
             var leaping = new LeapingFlame(x, y, there.Find(one => one.Enemy == enemy).Target, player, clock);
-            TellEverybody(Messages.Write(MessageKind.FlameLeaps, writer => Messages.Write(writer, leaping)));
+            // First that it is gone from there.
             TellWhatStands();
+            TellEverybody(Messages.Write(MessageKind.FlameLeaps, writer => Messages.Write(writer, leaping)));
         }
 
         private void StepLeaps()
@@ -131,11 +131,12 @@ namespace Lantern.Rules
 
         private void Lands(FlameLeap leap, HitTarget target, int enemy)
         {
-            // What its gate stops is lost, and so is what belongs to nobody any longer.
-            if (!IsIn(leap.Player) || target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0)))
+            // What its gate stops is lost.
+            if (target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0)))
                 return;
+            HitTarget burns = WhatBurns(target);
             Hurt(target, leap.Player, Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock), leap.FromX);
-            SetAlight(target, leap.Player, Burn.Candle);
+            SetAlight(burns, leap.Player, Burn.Candle);
         }
 
         // ---- What goes out

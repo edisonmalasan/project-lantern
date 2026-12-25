@@ -15,8 +15,14 @@ namespace Lantern.Rules
         /// <summary>When it goes out, on the clock of the PC that holds it.</summary>
         public readonly double Until;
 
-        public StuckFlame(Spot spot, CellSide side, int player, double until)
+        /// <summary>
+        /// Only on the Host: who threw it has left, and whoever has their number now has nothing to do with it.
+        /// </summary>
+        public readonly bool OwnerHasLeft;
+
+        public StuckFlame(Spot spot, CellSide side, int player, double until, bool ownerHasLeft = false)
         {
+            OwnerHasLeft = ownerHasLeft;
             Spot = spot;
             Side = side;
             Player = player;
@@ -72,11 +78,22 @@ namespace Lantern.Rules
         /// <summary>The next to go out comes first.</summary>
         public IReadOnlyList<StuckFlame> All => flames;
 
-        /// <summary>The one on this side of this Block, if there is one.</summary>
-        public StuckFlame? Of(Spot spot, CellSide side)
+        /// <summary>
+        /// The one that burns on this side of this Block now, if there is one. The Block may have changed since the last
+        /// Prune.
+        /// </summary>
+        public StuckFlame? Of(World world, Spot spot, CellSide side, double now)
         {
-            int there = flames.FindIndex(one => one.Spot == spot && one.Side == side);
-            return there >= 0 ? flames[there] : (StuckFlame?)null;
+            int there = flames.FindIndex(one => one.Spot == spot && one.Side == side && now < one.Until);
+            return there >= 0 && Holds(world, spot, side) ? flames[there] : (StuckFlame?)null;
+        }
+
+        /// <summary>This player has left. Theirs burn on, and are nobody's.</summary>
+        public void Forget(int player)
+        {
+            for (int i = 0; i < flames.Count; i++)
+                if (flames[i].Player == player)
+                    flames[i] = new StuckFlame(flames[i].Spot, flames[i].Side, player, flames[i].Until, ownerHasLeft: true);
         }
 
         /// <summary>It has leapt.</summary>
@@ -91,15 +108,16 @@ namespace Lantern.Rules
             if (!Holds(world, spot, side))
                 return false;
             int there = flames.FindIndex(one => one.Spot == spot && one.Side == side);
+            bool ownerHasLeft = there >= 0 && flames[there].OwnerHasLeft;
             if (there >= 0)
             {
                 player = flames[there].Player;
                 flames.RemoveAt(there);
             }
-            else if (flames.Count(one => one.Player == player) >= EachPlayer)
-                flames.RemoveAt(flames.FindIndex(one => one.Player == player));
+            else if (flames.Count(one => one.Player == player && !one.OwnerHasLeft) >= EachPlayer)
+                flames.RemoveAt(flames.FindIndex(one => one.Player == player && !one.OwnerHasLeft));
             // Time only goes on, so the newest is also the last to go out.
-            flames.Add(new StuckFlame(spot, side, player, now + Burns));
+            flames.Add(new StuckFlame(spot, side, player, now + Burns, ownerHasLeft));
             return true;
         }
 

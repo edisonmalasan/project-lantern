@@ -17,7 +17,7 @@ namespace Lantern.Rules
             // The flame that sticks makes the one that is there burn as if new: Stick.
             if (made.Blow.Weapon == ItemKind.PocketCandle && made.Blow.Strength == 2)
                 return HitRefusal.UnknownUse;
-            if (!(Flames.Of(spot, side) is StuckFlame flame) || !world.Contains(spot))
+            if (!(Flames.Of(world, spot, side, now) is StuckFlame flame))
                 return HitRefusal.NothingThere;
             bool shot = Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;
             if (made.Flames.Contains((spot, side)) || shot && (made.Struck.Count > 0 || made.Stuck))

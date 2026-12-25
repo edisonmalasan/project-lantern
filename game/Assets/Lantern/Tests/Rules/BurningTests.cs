@@ -107,6 +107,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoseFireItIsIsADifferenceAlsoIfItEndsAtTheSameTime()
+        {
+            var fires = new Fires();
+            fires.Light(Hush, Anna, Burn.Candle, 100);
+            Lasting annas = fires.OnBosses().Single().Lasting;
+            Assert.AreEqual(annas, fires.OnBosses().Single().Lasting);
+            fires.Light(Hush, Bert, Burn.Candle, 100);
+            Assert.AreNotEqual(annas, fires.OnBosses().Single().Lasting);
+        }
+
+        [Test]
         public void ItBurnsOnWhenItsPlayerHasLeftAndIsNobodysThen()
         {
             var fires = new Fires();
@@ -296,13 +307,67 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AShotThatHasHitSomebodyHitsNoFlame()
+        public void AShotThatHasHitSomebodyHitsNoFlameButABigFlameDoes([Values] bool big)
         {
             World world = Flat();
             WeaponHost host = Kindled(world, CellSide.Left);
-            Use(host, ItemKind.PocketCandle, 1);
+            Use(host, ItemKind.PocketCandle, 1, big: big);
             Assert.AreEqual(HitRefusal.None, host.Hit(Anna, 1, 7, Small(12.5f), 100.2).Refusal);
-            Assert.AreEqual(HitRefusal.AlreadyHit, host.HitFlame(Anna, 1, world, Wall, CellSide.Left, 100.2));
+            Assert.AreEqual(big ? HitRefusal.None : HitRefusal.AlreadyHit, host.HitFlame(Anna, 1, world, Wall, CellSide.Left, 100.2));
+        }
+
+        // Before the next step of the Host puts it out.
+        [TestCase(BlockKind.None, BlockShape.Full, 0)]
+        [TestCase(BlockKind.Stone, BlockShape.Platform, 0)]
+        [TestCase(BlockKind.Stone, BlockShape.RisesRight, 0)]
+        [TestCase(BlockKind.Stone, BlockShape.Full, StuckFlames.Burns)]
+        public void AFlameThatIsOutOrHasLostItsSideIsNotThere(BlockKind kind, BlockShape shape, double later)
+        {
+            World world = Flat();
+            CellSide side = shape == BlockShape.RisesRight ? CellSide.Top : CellSide.Left;
+            WeaponHost host = Kindled(world, side);
+            double now = 100 + later;
+            Assert.AreEqual(HitRefusal.None, Use(host, ItemKind.StrayHand, 1, at: now));
+            world[Wall] = kind == BlockKind.None ? default : new Block(kind, shape);
+            Assert.AreEqual(HitRefusal.NothingThere, host.HitFlame(Anna, 1, world, Wall, side, now));
+        }
+
+        [Test]
+        public void APullOutThatHitsItTakesTheLampUp()
+        {
+            World world = Flat();
+            WeaponHost host = Kindled(world, CellSide.Left, CellSide.Top);
+            var bag = new Bag();
+            bag.Put(1, new Stack(ItemKind.StreetLamp, 1));
+            var seen = new Body(11.5f, 5.4f, 0.8f, 0.8f);
+            Blow With(int use, int strength, double at) => new Blow(Anna, use, ItemKind.StreetLamp, ItemKind.StreetLamp, 11.5f, 5.4f, 1, 0, at, strength);
+            Assert.AreEqual(HitRefusal.None, host.Use(With(1, 1, 100), bag, seen, 100, out _));
+            Assert.AreEqual(HitRefusal.None, host.Plant(Anna, 1, world, new Spot(12, 5), null, seen, 100.2));
+            Assert.AreEqual(HitRefusal.None, host.Use(With(2, 2, 102), bag, seen, 102, out _));
+            Assert.AreEqual(HitRefusal.None, host.HitFlame(Anna, 2, world, Wall, CellSide.Left, 102.05));
+            Assert.IsNull(host.Lamps.Of(Anna));
+            Assert.AreEqual(HitRefusal.None, host.HitFlame(Anna, 2, world, Wall, CellSide.Top, 102.05), "the same blow");
+        }
+
+        [Test]
+        public void WhoeverGetsTheNumberOfOneWhoHasLeftHasNoneOfTheirFlames()
+        {
+            World world = Flat();
+            WeaponHost host = Kindled(world, CellSide.Left, CellSide.Top, CellSide.Right);
+            StuckFlame There(CellSide side) => host.Flames.Of(world, Wall, side, 105).Value;
+            host.Flames.Forget(Anna);
+            Assert.IsFalse(There(CellSide.Left).OwnerHasLeft);
+            host.Flames.Forget(Bert);
+            Assert.IsTrue(There(CellSide.Left).OwnerHasLeft);
+            // Three of their own, and the old ones stay; one that is lit again is still nobody's.
+            for (int x = 20; x < 24; x++)
+            {
+                world[new Spot(x, 5)] = new Block(BlockKind.Stone);
+                Assert.IsTrue(host.Flames.Stick(world, Bert, new Spot(x, 5), CellSide.Top, 101));
+            }
+            host.Flames.Stick(world, Bert, Wall, CellSide.Left, 102);
+            CollectionAssert.AreEquivalent(new[] { (13, true), (13, true), (13, true), (21, false), (22, false), (23, false) },
+                host.Flames.All.Select(one => (one.Spot.X, one.OwnerHasLeft)));
         }
 
         [Test]

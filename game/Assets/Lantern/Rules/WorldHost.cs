@@ -291,7 +291,9 @@ namespace Lantern.Rules
             threadsOnBlocks.Forget(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
+            Weapons.Flames.Forget(player);
             fires.Forget(player);
+            leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
             if (guest.Who == null)
                 return;

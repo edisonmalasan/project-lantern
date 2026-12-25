@@ -362,13 +362,13 @@ new = ''
 [[break]]
 name = "three for each player"
 file = "game/Assets/Lantern/Rules/StuckFlames.cs"
-old = 'else if (flames.Count(one => one.Player == player) >= EachPlayer)'
+old = 'else if (flames.Count(one => one.Player == player && !one.OwnerHasLeft) >= EachPlayer)'
 new = 'else if (false)'
 
 [[break]]
 name = "one player's flames only"
 file = "game/Assets/Lantern/Rules/StuckFlames.cs"
-old = 'flames.RemoveAt(flames.FindIndex(one => one.Player == player));'
+old = 'flames.RemoveAt(flames.FindIndex(one => one.Player == player && !one.OwnerHasLeft));'
 new = 'flames.RemoveAt(0);'
 
 [[break]]

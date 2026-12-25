@@ -196,14 +196,6 @@ old = 'off = 0.25 /'
 new = 'off = 0 /'
 
 [[break]]
-name = 'the flame of this side'
-file = "game/Assets/Lantern/Rules/StuckFlames.cs"
-old = '''one.Side == side);
-            return there >= 0'''
-new = '''true);
-            return there >= 0'''
-
-[[break]]
 name = 'only the one that leaps goes'
 file = "game/Assets/Lantern/Rules/StuckFlames.cs"
 old = 'flames.RemoveAll(one => one.Spot == spot && one.Side == side)'
@@ -354,13 +346,13 @@ new = 'Weapons.HitFlame'
 [[break]]
 name = 'it belongs to whoever stuck it'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'IsIn(flame.Player) ? flame.Player : asked.Player'
+old = 'flame.OwnerHasLeft ? asked.Player : flame.Player'
 new = 'asked.Player'
 
 [[break]]
 name = 'of one who has left'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'IsIn(flame.Player) ? flame.Player : asked.Player'
+old = 'flame.OwnerHasLeft ? asked.Player : flame.Player'
 new = 'flame.Player'
 
 [[break]]
@@ -389,18 +381,6 @@ old = '''            TellWhatStands();
 new = ''
 
 [[break]]
-name = 'leaps that are over go'
-file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'leaps.RemoveAll(leap => leap.IsOver);'
-new = ''
-
-[[break]]
-name = 'of nobody it hits nobody'
-file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = '!IsIn(leap.Player) || '
-new = ''
-
-[[break]]
 name = 'its gate'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
 old = 'target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0))'
@@ -421,7 +401,7 @@ new = 'FlameLeap.Damage'
 [[break]]
 name = 'it sets on fire'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'SetAlight(target, leap.Player, Burn.Candle);'
+old = 'SetAlight(burns, leap.Player, Burn.Candle);'
 new = ''
 
 [[break]]
@@ -445,15 +425,8 @@ new = ''
 [[break]]
 name = 'a big blow sets alight'
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = '''if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
-                SetAlight(target, asked.Player, burn);'''
-new = ''
-
-[[break]]
-name = 'a mob that is gone burns no more'
-file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'fires.Out(HitTarget.Mob(mob));'
-new = ''
+old = 'SetAlight(burns, asked.Player, burn);'
+new = '{ }'
 
 [[break]]
 name = 'a boss whose fight ends'
@@ -541,3 +514,77 @@ name = 'a flicker does not'
 file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
 old = 'made.Flames.Add((spot, side));'
 new = 'made.Flames.Add((spot, side)); made.Stuck |= shot;'
+
+[[break]]
+name = 'whose bulge it was'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SetAlight(burns, asked.Player, burn);'
+new = 'SetAlight(WhatBurns(target), asked.Player, burn);'
+
+[[break]]
+name = 'a leap goes with its player'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            leaps.RemoveAll(leap => leap.Player == player);
+'''
+new = ''
+
+[[break]]
+name = 'only theirs'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'leaps.RemoveAll(leap => leap.Player == player);'
+new = 'leaps.Clear();'
+
+[[break]]
+name = 'flames of one who has left are nobodys'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            Weapons.Flames.Forget(player);
+'''
+new = ''
+
+[[break]]
+name = 'the flame of this side'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'one.Side == side && now < one.Until'
+new = 'now < one.Until'
+
+[[break]]
+name = 'one that has burned out'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'one.Side == side && now < one.Until'
+new = 'one.Side == side'
+
+[[break]]
+name = 'one that has lost its block'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'there >= 0 && Holds(world, spot, side) ?'
+new = 'there >= 0 ?'
+
+[[break]]
+name = 'only the flames of who left'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'if (flames[i].Player == player)'
+new = 'if (true)'
+
+[[break]]
+name = 'lit again it is still nobodys'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'now + Burns, ownerHasLeft)'
+new = 'now + Burns)'
+
+[[break]]
+name = 'old ones do not count for the next'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'flames.Count(one => one.Player == player && !one.OwnerHasLeft)'
+new = 'flames.Count(one => one.Player == player)'
+
+[[break]]
+name = 'old ones do not go for the next'
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'flames.FindIndex(one => one.Player == player && !one.OwnerHasLeft)'
+new = 'flames.FindIndex(one => one.Player == player)'
+
+[[break]]
+name = 'a pull-out takes the lamp up'
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = 'made.Blow.Strength >= 2 && !TakeUp(made)'
+new = 'false'

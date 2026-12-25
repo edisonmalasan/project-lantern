@@ -206,6 +206,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheOneInABulgeBurnsThoughTheBlowBurstsTheBulge()
+        {
+            Pc reed = Joined(1, 160.5f, Armed(ItemKind.PocketCandle));
+            ThreeLittleOnes();
+            SetParts(Part(1), Part(2), Part(3), Part(4, 0, kind: 2));
+            host.SeeBossPart(Uncle.Number, 4, new Body(162, Ground + 1, 1, 1), 1);
+            host.BossStruck = (target, player, damage) =>
+            {
+                SetParts(Part(1), Part(2), Part(3));
+                return damage;
+            };
+            var burnt = new List<(HitTarget, int)>();
+            host.BossBurnt += (target, by, damage) => burnt.Add((target, damage));
+            SetsAlight(reed, OnPart(4));
+            Fight(3);
+            CollectionAssert.AreEqual(Enumerable.Repeat((OnPart(1), 1), 3), burnt);
+        }
+
+        [Test]
         public void ItIsOutWhenHisFightIsOver()
         {
             Pc reed = Joined(1, 160.5f, Armed(ItemKind.PocketCandle));
@@ -299,6 +318,16 @@ namespace Lantern.Tests.Rules
             return blow;
         }
 
+        // Until one is on its way.
+        private void LetsOneLeap(Pc pc)
+        {
+            int before = host.Weapons.Flames.All.Count;
+            HitsTheFlame(pc);
+            for (double end = now + 1; host.Weapons.Flames.All.Count == before && now < end;)
+                Fight(Tick);
+            Assert.AreEqual(before - 1, host.Weapons.Flames.All.Count);
+        }
+
         [Test]
         public void AFlameThatAFriendHitsLeapsAndIsStillWhoseItWas([Values] bool isTheHosts)
         {
@@ -309,7 +338,11 @@ namespace Lantern.Tests.Rules
             var got = new List<int>();
             foreach (Pc pc in new[] { reed, friend })
             {
-                pc.Guest.FlameLeaps += flame => leaps.Add((pc.Player, flame));
+                pc.Guest.FlameLeaps += flame =>
+                {
+                    leaps.Add((pc.Player, flame));
+                    Assert.IsEmpty(pc.Guest.Flames.All, "nobody sees it twice");
+                };
                 pc.Guest.Got += (which, coins, things) => got.Add(pc.Player);
             }
             var struck = new List<(int, int, int)>();
@@ -359,6 +392,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheOneOnAnotherSideStays()
+        {
+            Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle));
+            Dummy(158);
+            HasStuck(reed);
+            HasStuck(reed, CellSide.Top);
+            HitsTheFlame(reed);
+            Fight(1);
+            Assert.AreEqual(CellSide.Top, host.Weapons.Flames.All.Single().Side);
+            AssertTheSameStands(reed);
+        }
+
+        [Test]
         public void AShotEndsAtAFlameOnlyIfThatLeaps([Values] bool leaps)
         {
             Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle));
@@ -393,21 +439,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheFlameOfSomebodyWhoHasLeftBelongsToWhoeverHitsIt([Values] bool isOnItsWay)
+        public void TheFlameOfSomebodyWhoHasLeftIsNotTheNextOnesWithTheirNumber([Values] bool isOnItsWay)
         {
-            Pc reed = Joined(1, 157.5f, Armed(ItemKind.PocketCandle)), friend = JoinedHere(2, 161.5f, With());
+            Pc reed = Joined(1, 157.5f, Armed(ItemKind.PocketCandle)), friend = Joined(2, 161.5f);
             int mob = Dummy(156);
             HasStuck(reed);
             var struck = new List<int>();
             host.MobStruck += (which, player, damage) => struck.Add(player);
-            if (!isOnItsWay)
-                Leave(reed);
-            HitsTheFlame(friend);
-            Assert.IsEmpty(host.Weapons.Flames.All);
             if (isOnItsWay)
-                Leave(reed);
-            Fight(1);
-            // One that flies already goes with its player.
+                LetsOneLeap(friend);
+            Leave(reed);
+            JoinedHere(1, 158.5f, With());
+            Assert.IsEmpty(struck, "it was still on its way");
+            if (!isOnItsWay)
+                LetsOneLeap(friend);
+            Fight(0.8);
+            // One that flies already goes with its player. The other is the hitter's.
             CollectionAssert.AreEqual(isOnItsWay ? new int[0] : new[] { 2 }, struck);
             Assert.AreEqual(isOnItsWay ? 60_000 : 60_000 - 8, Mobs[mob].Health);
         }
@@ -416,12 +463,16 @@ namespace Lantern.Tests.Rules
         public void ItsHitCountsFromWhereItWasStuck([Values] bool fromBehind)
         {
             Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle));
-            // It looks away from the flame, or at it.
-            int ram = Ram(158, facesRight: !fromBehind);
+            Mob kind = Mob.Of(MobKind.HillRam);
+            int ram = Ram(156.5f, !fromBehind);
             HasStuck(reed);
-            HitsTheFlame(reed);
-            Fight(0.6);
-            Assert.AreEqual(60_000 - Mob.Of(MobKind.HillRam).DamageFrom(8, fromBehind), Mobs[ram].Health);
+            LetsOneLeap(reed);
+            Fight(0.15);
+            Assert.AreEqual(60_000, Mobs[ram].Health);
+            // It is past the flame now, which comes at it from the other side than where it was stuck.
+            Mobs.Set(ram, Mobs[ram].At(161.5f, Ground + kind.Height / 2, !fromBehind));
+            Fight(0.3);
+            Assert.AreEqual(60_000 - kind.DamageFrom(8, fromBehind), Mobs[ram].Health);
         }
 
         [Test]
