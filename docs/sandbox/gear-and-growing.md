@@ -644,7 +644,7 @@ Shot has special shots, Spark has Light. **A flask coats your blade, your baton 
 
 A **Line** is a Flock weapon in place of the baton: something long and soft that hits everything in a flat arc, 5 to 9 Blocks long. **Whatever its tip touched last is marked for 4 seconds:** all your helpers go there, and **each helper's hit on it does more.** You may change between two Lines, and **two different marks may be on one target**, no more, and together they give at most 25%. What the Fuse gives back counts as its mark.
 
-**Numbers:** a Line's blow does what a baton does (70% of the Class's damage), at 0.12 s start, 0.10 hit, 0.28 rest. The second target gets 70%, the third 50%, each further one 30%. "+15%" below means of the helper's own hit.
+**Numbers:** a Line uses the baton share (70% of the Class damage per second, so Long Sting hits twice for 15 in stage 2), at 0.12 s start, 0.10 hit, 0.28 rest. The second target gets 70%, the third 50%, each further one 30%. "+15%" below means of the helper's own hit.
 
 | # | Line | Stage | Mark | Its trick | From | Step |
 |---|---|---|---|---|---|---|
