@@ -50,9 +50,8 @@ namespace Lantern.Rules
         UnlitLamp = 29,
         /// <summary>At a border of the Long Meadow. It says what lies behind it.</summary>
         Signpost = 30,
-        // 31 and 32 are the boat and the apple tree of #74.
         /// <summary>Peg the carpenter, waiting behind the door that fell until they are found.</summary>
-        Peg = 33
+        Peg = 31
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>

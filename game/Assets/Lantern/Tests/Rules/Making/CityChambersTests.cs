@@ -154,6 +154,9 @@ namespace Lantern.Tests.Rules
                 Assert.IsTrue(walk.ReachesAndReturns(new Spot(peg.X > middle ? middle + 2 : middle - 1, 144)), $"seed {seed}: to the door");
                 Assert.IsFalse(walk.Reaches(peg), $"seed {seed}: the door is shut");
                 Assert.IsTrue(digging.ReachesAndReturns(peg), $"seed {seed}: to Peg and back");
+                var objects = WorldObjects.Of(made.World, made.Plan);
+                Assert.AreEqual(ObjectKind.Peg, objects[peg]?.Kind);
+                Assert.AreSame(objects[peg], objects[new Spot(peg.X, peg.Y + 1)], "Peg is two high.");
             }
         }
 
