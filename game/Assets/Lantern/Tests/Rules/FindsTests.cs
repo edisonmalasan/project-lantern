@@ -73,10 +73,10 @@ namespace Lantern.Tests.Rules
         }
 
         // What stands in the sheet and comes from a Mob that is in the game.
-        private static ItemKind[] FromMobs(string cells, Func<Mob, ItemKind> gives)
+        private static ItemKind[] FromMobs(string cells, params Func<Mob, ItemKind>[] gives)
         {
             ItemKind[] there = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None)
-                .Select(kind => gives(Mob.Of(kind))).Where(kind => kind != ItemKind.None).Distinct().ToArray();
+                .SelectMany(kind => gives.Select(get => get(Mob.Of(kind)))).Where(kind => kind != ItemKind.None).Distinct().ToArray();
             return cells.Split('·').Select(cell => cell.Trim(' ', '*')).SelectMany(name =>
                 there.Where(kind => string.Equals(Item.Of(kind).Name, name, StringComparison.OrdinalIgnoreCase))).ToArray();
         }
@@ -95,7 +95,7 @@ namespace Lantern.Tests.Rules
                 FindPlace place = Finds.Lands.Single(one => one.Land == land).Place;
                 Assert.AreEqual((row[0], Digits(row[1]), row[2]), (place.Name, place.Stage, columns[(int)place.Column]));
                 CollectionAssert.AreEqual(FromMobs(row[3], mob => mob.Material), place.Materials, row[0]);
-                CollectionAssert.AreEqual(FromMobs(row[4] + "·" + row[5], mob => mob.Special), place.Specials, row[0]);
+                CollectionAssert.AreEqual(FromMobs(row[4] + "·" + row[5], mob => mob.Special, mob => mob.OtherSpecial), place.Specials, row[0]);
                 Assert.IsNotEmpty(place.Materials, "or its chests cannot be opened");
             }
             Assert.AreEqual(Finds.Lands.Count, rows);

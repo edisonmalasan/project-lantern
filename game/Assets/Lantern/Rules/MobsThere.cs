@@ -43,7 +43,11 @@ namespace Lantern.Rules
         Spins = 15,
         WoundPot = 16,
         /// <summary>It flies, open: it has the numbers of Mob.Open, and hurts nobody.</summary>
-        Flies = 18
+        Flies = 18,
+        Noose = 20,
+        Tight = 21,
+        Kicks = 22,
+        Blind = 23
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>

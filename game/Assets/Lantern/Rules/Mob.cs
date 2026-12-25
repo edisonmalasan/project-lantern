@@ -31,6 +31,7 @@ namespace Lantern.Rules
         SandGulp = 39,
         KindShade = 40,
         NobodysTracks = 41,
+        PantomimeCamel = 42,
         LooseEnd = 43
     }
 
@@ -209,7 +210,7 @@ namespace Lantern.Rules
         /// What it drops: always its material, sometimes its second thing, and rarely its special thing. A second thing
         /// of None is none: the Button Thief's is what it stole, a Gulp's what it ate.
         /// </summary>
-        public readonly ItemKind Material, Second, Special;
+        public readonly ItemKind Material, Second, Special, OtherSpecial;
 
         // A line with an attack shape says how far, how fast and how large there, and no more.
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
@@ -221,7 +222,7 @@ namespace Lantern.Rules
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
             int secondCount = 1, CircleShape circle = null, int mostAtOnce = 0, int hollowFront = 1,
-            int weakTop = 1, bool leftAlone = false,
+            int weakTop = 1, bool leftAlone = false, ItemKind otherSpecial = ItemKind.None,
             params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
@@ -274,6 +275,7 @@ namespace Lantern.Rules
             Material = material;
             Second = second;
             Special = special;
+            OtherSpecial = otherSpecial;
         }
 
         private static readonly Mob[] All =
@@ -370,6 +372,10 @@ namespace Lantern.Rules
                 speed: 7, warning: 0.6f, rest: 1, restAfterWall: 1, sight: 16, threadSight: 0, coins: 6,
                 material: ItemKind.Bone, materialFrom: 1, materialTo: 1, second: ItemKind.None, special: ItemKind.ThighBone,
                 attack: new LeapShape(far: 5, high: 2, takes: 5f / 12)),
+            new Mob(MobKind.PantomimeCamel, "Pantomime Camel", stage: 2, health: 80, hits: 8, hit: 26, width: 2.4f, height: 1.9f,
+                speed: 3, warning: 0.7f, rest: 1.6f, restAfterWall: 1.6f, sight: 12, threadSight: 0, coins: 6,
+                material: ItemKind.Sacking, materialFrom: 2, materialTo: 4, second: ItemKind.Button, secondCount: 3,
+                special: ItemKind.WoodenHead, otherSpecial: ItemKind.CamelSpit),
             LooseEndLine()
         };
 
