@@ -92,7 +92,7 @@ namespace Lantern.Rules
             isInTheAir = false;
             if (lands)
                 leavesNone = false;
-            return lands && isDeep && !isSpent;
+            return lands && isDeep && !isSpent && !holds;
         }
 
         /// <summary>They jump from a cushion, their own or a friend's: their next landing leaves none, however deep it is.</summary>
