@@ -712,6 +712,198 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ARefusalForAnotherReasonNeverAsksForLight([Values] bool ghost)
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc reed = Joined(1);
+            host.GiveLight(1, -3);
+            if (ghost)
+            {
+                JoinedHere(2, 161, With());
+                host.Hurt(1, 100, HurtFrom.NoArmourHelps);
+                Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            }
+            else
+            {
+                Holds(reed, OnCeiling);
+                host.CutThread(1);
+            }
+            Play(0.3);
+            Assert.AreEqual(0, reed.Guest.LightLeft);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
+            Play(0.4);
+            Assert.AreEqual(ghost ? Refusal.TooFast : Refusal.NotYet, LastAnswer(reed));
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Assert.AreEqual(0, tips);
+        }
+
+        [Test]
+        public void HealingTakesPrecedenceEvenAfterLosingTheLastLight()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            host.Hurt(1, 25, HurtFrom.Boss);
+            Play(0.3);
+            reed.Guest.Heal(reed.Body);
+            Play(0.2);
+            host.GiveLight(1, -3);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            HoldsNot(reed, ThreadEnd.OnObject(Baker), Refusal.NotYet);
+            Assert.IsNotNull(Life(1).HealsAt);
+            Assert.AreEqual(0, Life(1).Light);
+            Assert.AreEqual(0, tips);
+        }
+
+        [Test]
+        public void TooFarTakesPrecedenceOverMissingLight()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1, 155);
+            host.GiveLight(1, -3);
+            Play(0.3);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            HoldsNot(reed, ThreadEnd.OnObject(Baker), Refusal.TooFar, new Body(160, Ground + 1, 1, 2));
+            Assert.AreEqual(0, tips);
+        }
+
+        [Test]
+        public void AHiddenBakerDoesNotAskForLight()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            host.GiveLight(1, -3);
+            Play(0.3);
+            // A wall the Guest has yet to hear about.
+            truth[new Spot(162, Ground)] = truth[new Spot(162, Ground + 1)] = new Block(BlockKind.Stone);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            HoldsNot(reed, ThreadEnd.OnObject(Baker), Refusal.HoldsNoThread);
+            Assert.AreEqual(0, tips);
+        }
+
+        [Test]
+        public void DoneReadsReasonTwentyTwoButNotTwentyThreeEvenWithLightOnThisPc()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
+            Assert.AreEqual(3, reed.Guest.LightLeft);
+            byte[] answer = { 71, 1, 0, 0, 0, 23 };
+            reed.Guest.Hear(answer);
+            Assert.IsTrue(reed.Guest.Held.IsWake);
+            Assert.AreEqual(0, tips);
+            answer[5] = 22;
+            reed.Guest.Hear(answer);
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Assert.AreEqual(1, tips);
+            reed.Guest.Hear(answer);
+            Assert.AreEqual(1, tips);
+        }
+
+        [TestCase("held")]
+        [TestCase("released")]
+        [TestCase("replaced")]
+        public void LosingTheLastLightDuringAWakeEndsOnlyThatThreadWithOneHint(string when)
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc reed = Joined(1);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            byte[] yes = reed.ToGuest.Sent.Last(m => m[0] == 71);
+            Assert.AreEqual(0, yes[5]);
+            host.GiveLight(1, -3);
+            PlayATick();
+            byte[] no = reed.ToGuest.Sent.Last(m => m[0] == 71);
+            Assert.AreEqual(22, no[5]);
+            Assert.AreEqual(BitConverter.ToInt32(yes, 1), BitConverter.ToInt32(no, 1));
+            Assert.AreEqual(0, tips);
+            if (when != "held")
+                reed.Guest.LetGo(reed.Body);
+            if (when == "replaced")
+                Assert.AreEqual(Refusal.None, reed.Guest.Hold(OnCeiling, reed.Body));
+            reed.Guest.Hear(no);
+            Assert.AreEqual(1, tips);
+            Assert.AreEqual(when == "replaced" ? OnCeiling : default, reed.Guest.Held);
+            Play(1);
+            Assert.AreEqual(when == "replaced" ? OnCeiling : default, reed.Guest.Held);
+            AssertTheSameThreads(reed);
+            Assert.AreEqual(ResidentAct.Stopped, host.Crumb.Value.Act);
+            Assert.AreEqual(1, tips);
+        }
+
+        [Test]
+        public void ANewThreadFromTheHostsOwnHintSurvivesTheOldEnding()
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc wick = JoinedHere(1, 160, With());
+            wick.Guest.WakeNeedsLight += () => wick.Guest.Hold(OnCeiling, wick.Body);
+            Holds(wick, ThreadEnd.OnObject(Baker));
+            host.GiveLight(1, -3);
+            PlayATick();
+            Assert.AreEqual(OnCeiling, wick.Guest.Held);
+            AssertTheSameThreads(wick);
+        }
+
+        [Test]
+        public void OnlyAnEndingFromTheHolderRetiresTheWakeNumber()
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc reed = Joined(1), wick = JoinedHere(2, 161, With());
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            wick.Guest.Hold(OnCeiling, wick.Body);
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            wick.Guest.LetGo(wick.Body);
+            host.GiveLight(1, -3);
+            Play(0.3);
+            Assert.AreEqual(1, tips);
+
+            host.GiveLight(1, 3);
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            byte[] answer = (byte[])reed.ToGuest.Sent.Last(m => m[0] == 71).Clone();
+            host.CutThread(1);
+            Play(0.3);
+            answer[5] = 22;
+            reed.Guest.Hear(answer);
+            Assert.AreEqual(1, tips, "a cut thread is over");
+        }
+
+        [Test]
+        public void AQuickReleaseStillExplainsTheMissingLightOnceAndLeavesANewerHoldAlone([Values] bool again)
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc reed = Joined(1);
+            host.GiveLight(1, -3);
+            Play(0.4);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
+            reed.Guest.LetGo(reed.Body);
+            if (again)
+                Assert.AreEqual(Refusal.None, reed.Guest.Hold(OnCeiling, reed.Body));
+            Assert.AreEqual(0, tips);
+            Play(1);
+            Assert.AreEqual(1, tips);
+            byte[] refusal = reed.ToGuest.Sent.Last(m => m[0] == 71 && m[5] == 22);
+            reed.Guest.Hear(refusal);
+            Assert.AreEqual(1, tips);
+            Assert.AreEqual(again ? OnCeiling : default, reed.Guest.Held);
+            Assert.AreEqual(reed.Guest.Held, host.ThreadOf(1));
+        }
+
+        [Test]
         public void NoLightMeansOneRefusalAndNoAutomaticRetry()
         {
             StoppedBaker();
@@ -721,6 +913,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.WakeNeedsLight += () => tips++;
             reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body);
             Play(0.4);
+            Assert.AreEqual(22, (byte)LastAnswer(reed));
             Assert.IsTrue(reed.Guest.Held.IsNothing);
             Assert.AreEqual(1, tips);
             host.GiveLight(1, 1);

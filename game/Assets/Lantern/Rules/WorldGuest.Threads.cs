@@ -11,6 +11,8 @@ namespace Lantern.Rules
         private readonly Dictionary<int, ThreadEnd> threads = new Dictionary<int, ThreadEnd>();
         // The number of the request by which Held was asked for.
         private int heldNumber;
+        // Until refusal or the Host's ending, even after letting go. An accepted hold can still run out of Light.
+        private readonly HashSet<int> wakeAnswers = new HashSet<int>();
         private bool isPulled;
         // An earlier thread was cut while Held was on its way to the Host, which refuses it for that.
         private bool wasCut;
@@ -79,6 +81,8 @@ namespace Lantern.Rules
             // First, for the Host's own player has the answer before Ask is over.
             Held = end;
             heldNumber = NextNumber();
+            if (end.IsWake)
+                wakeAnswers.Add(heldNumber);
             Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);
             return Refusal.None;
         }
@@ -145,22 +149,23 @@ namespace Lantern.Rules
 
         private void Lose(ThreadLoss why)
         {
-            bool dark = Held.IsWake && LightLeft == 0;
             HoldNothing();
             ThreadLost?.Invoke(why);
-            if (dark)
-                WakeNeedsLight?.Invoke();
         }
 
         private void HearAnswer(int number, Refusal refusal)
         {
             moving.Remove(number);
-            if (!IsHeld(number))
-                return;
-            if (refusal != Refusal.None)
-                Lose(wasCut ? ThreadLoss.Cut : ThreadLoss.Refused);
-            else
-                wasCut = false;
+            bool wakeRefused = refusal != Refusal.None && wakeAnswers.Remove(number);
+            if (IsHeld(number))
+            {
+                if (refusal != Refusal.None)
+                    Lose(wasCut ? ThreadLoss.Cut : ThreadLoss.Refused);
+                else
+                    wasCut = false;
+            }
+            if (wakeRefused && refusal == Refusal.NoLight)
+                WakeNeedsLight?.Invoke();
         }
 
         // Whether it was about threads.
@@ -184,6 +189,8 @@ namespace Lantern.Rules
                     else
                     {
                         threads.Remove(player);
+                        if (player == Player)
+                            wakeAnswers.Remove(number);
                         if (isHeld)
                             Lose(isCut ? ThreadLoss.Cut : ThreadLoss.Ended);
                         else if (player == Player && isCut)

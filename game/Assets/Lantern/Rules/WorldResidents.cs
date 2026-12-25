@@ -33,15 +33,15 @@ namespace Lantern.Rules
         internal static WorldResidents From(WorldPlan plan, World world, WorldObjects objects, WorldRooms rooms)
         {
             var residents = new WorldResidents();
-            if (Pocket(plan, world) is not Spot pocket)
-                return residents;
             WorldObject figure = Figure(objects);
-            if (rooms.HomeOf(ResidentKind.Crumb) is Spot home)
-            {
-                if (figure != null)
-                    objects.Remove(figure);
+            Spot? find = Pocket(plan, world);
+            Spot? assigned = rooms.HomeOf(ResidentKind.Crumb);
+            if (figure != null && (find == null || assigned != null))
+                objects.Remove(figure);
+            if (find is not Spot pocket)
+                return residents;
+            if (assigned is Spot home)
                 residents.Set(new ResidentState(ResidentKind.Crumb, ResidentAct.ReturnPending, home));
-            }
             else if (figure != null)
                 residents.Set(new ResidentState(ResidentKind.Crumb, ResidentAct.Stopped, figure.Spot));
             else

@@ -251,3 +251,21 @@ name = "the left column wins before the lower row"
 file = "game/Assets/Lantern/Rules/WorldResidents.cs"
 old = "distance >= best"
 new = "distance > best || distance == best && x >= found.Value.X"
+
+[[break]]
+name = "a legacy figure survives without a find"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "find == null || "
+new = ""
+
+[[break]]
+name = "clear ice melts under the stopped baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = "if (objects[new Spot(spot.X, spot.Y + 1)]?.Kind == ObjectKind.Crumb)\n                    continue;"
+new = ""
+
+[[break]]
+name = "an unused saved act changes its number"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Housed = 5"
+new = "Housed = 9"

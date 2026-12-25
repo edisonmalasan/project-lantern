@@ -31,7 +31,7 @@ namespace Lantern.Tests.Rules
         }
 
         // Before the new section. Only the Plan knows where the pocket was.
-        private static SavedWorld Older(bool figure = false, bool ground = true, bool find = true, Spot? home = null)
+        private static SavedWorld Older(bool figure = false, bool ground = true, bool find = true, Spot? home = null, bool twice = false)
         {
             var saved = new SavedWorld(Id, "Crumb", new World(12, 16));
             var plan = new WorldPlan { Surface = new int[12], LayerBorder = new int[12],
@@ -46,6 +46,8 @@ namespace Lantern.Tests.Rules
                 saved.Objects.Put(new WorldObject(ObjectKind.Crumb, Pocket));
             else
                 saved.Objects.Put(new WorldObject(ItemKind.Chair, Pocket));
+            if (twice)
+                saved.Objects.Put(new WorldObject(ObjectKind.Crumb, new Spot(8, 2)));
             if (home is Spot at)
                 saved.Rooms.Unpack(Closed(new byte[] { (byte)'R', 1, 1, (byte)ResidentKind.Crumb }
                     .Concat(BitConverter.GetBytes(at.X)).Concat(BitConverter.GetBytes(at.Y))
@@ -83,9 +85,49 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AnOldWorldWithNoFindStaysQuiet()
+        public void AnOldWorldWithNoFindStaysQuiet([Values] bool figure)
         {
-            Assert.IsNull(Open(FileOf(Older(find: false))).Residents.Crumb);
+            SavedWorld saved = Older(figure: figure, find: false);
+            Assert.IsNull(saved.Residents.Crumb);
+            Assert.IsFalse(saved.Objects.All.Any(one => one.Kind == ObjectKind.Crumb));
+            Assert.IsNull(Open(FileOf(saved)).Residents.Crumb);
+        }
+
+        [Test]
+        public void EvenWithoutAFindTwoOldBakersMeanDamage()
+        {
+            Assert.Throws<SaveRefusedException>(() => Older(figure: true, find: false, twice: true));
+        }
+
+        [Test]
+        public void TheEightSavedResidentActsKeepTheirNumbers()
+        {
+            CollectionAssert.AreEqual(new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 }, new[]
+            {
+                ResidentAct.Stopped, ResidentAct.ToLamp, ResidentAct.Waiting, ResidentAct.ToRoom,
+                ResidentAct.Housed, ResidentAct.Fallen, ResidentAct.ReturnPending, ResidentAct.RestorePending
+            }.Select(act => (byte)act));
+        }
+
+        [Test]
+        public void TheBakersOnlyClearIceStaysUntilTheWake()
+        {
+            SavedWorld saved = Older(ground: false);
+            var floor = new Spot(4, 1);
+            saved.World[floor] = new Block(BlockKind.ClearIce);
+            saved = Open(FileOf(saved));
+            var host = new WorldHost(saved);
+            var feet = new Spot(4, 2);
+            Assert.AreEqual(feet, host.Crumb.Value.Feet);
+            host.Melt(new[] { floor });
+            Assert.AreEqual(BlockKind.ClearIce, saved.World[floor].Kind);
+            var body = new Body(4.5f, 3, 1, 2);
+            host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
+                .Hold(ThreadEnd.OnObject(feet), body);
+            host.Tick(0.5);
+            Assert.AreEqual(ResidentAct.ToLamp, host.Crumb.Value.Act);
+            host.Melt(new[] { floor });
+            Assert.AreEqual(BlockKind.None, saved.World[floor].Kind);
         }
 
         [Test]
