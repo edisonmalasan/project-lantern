@@ -143,7 +143,7 @@ namespace Lantern.Tests.Rules
             var alsoMany = new[] { "Platform", "Brick", "Glass", "Lamp", "Rope shot" };
             foreach (Item item in Items())
             {
-                bool many = item.Group == ItemGroup.Material || item.Block != BlockKind.None || alsoMany.Contains(item.Name);
+                bool many = item.Group == ItemGroup.Material || item.Block != BlockKind.None || item.Wall != WallKind.None || alsoMany.Contains(item.Name);
                 Assert.AreEqual(many ? 999 : 99, item.Largest, item.Name);
             }
         }

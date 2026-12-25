@@ -151,7 +151,12 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(before, bag.Version);
             bag.Put(at, Of(ItemKind.SnipperHammer, 1));
             Assert.IsTrue(bag.Wear(at, ItemKind.SnipperHammer));
-            Assert.IsTrue(bag[at].IsNothing);
+            Assert.AreEqual(Of(ItemKind.Hammer, 1), bag[at], "Everybody has one from the start.");
+
+            var bare = new Bag();
+            bare.Put(at, Of(ItemKind.SnipperHammer, 1));
+            Assert.IsTrue(bare.Wear(at, ItemKind.SnipperHammer));
+            Assert.IsTrue(bare[at].IsNothing);
         }
 
         [Test]
