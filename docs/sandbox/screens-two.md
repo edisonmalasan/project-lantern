@@ -919,6 +919,77 @@ One bun, one bar for each: whoever carries it has the number, the other three th
 9. **The ticket does not say from whom the bun's reward is.** Drawn: from Crumb, whose Quest it is.
 10. **`refuse.peg_buys_nothing` has no moment,** because Peg's page has nothing to sell with. Drawn as a line that is always there; its "when" in the words should say so.
 
+### Nobody Home: the fight and the house (step 2, ticket 2L)
+
+The rules are in [ticket 2L](ticket-nobody-home.md), the words in [the words of step 2](words-step-2.md#nobody-home). Wireframes: figures, house and land are stand-ins, the places and sizes count. `node docs/sandbox/look/home/make.mjs` draws and measures them. **(T) marks what the ticket does not have yet;** the list is at the end.
+
+| | |
+|---|---|
+| ![The door shuts](look/home/door-shuts-1920.png) | **The door shuts.** The bar and one line. 1920 × 1080 |
+| ![Moving in](look/home/moving-in-1280.png) | **Moving in.** The lamp has counted, the table has its turn, Wick guards it. A Gust runs, and Glim rides on it. 1280 × 720, controller |
+| ![Fetch](look/home/fetch-1920.png) | **Below half.** Wick holds the stove open for Reed, and the next thing falls in |
+| ![From outside](look/home/outside-1280.png) | **You come late** |
+| ![It wants to sit down](look/home/won-1920.png) | **Won,** and Wick stands where the door will be |
+
+**The view (T)**
+
+**It holds still while you are in the fight, and shows the whole house.** A Block is 77 high and wide on the screen. The inside then lies from 424 to 1658 and from 223 to 840, and there every display stands beside it, above it or below it:
+
+- health, bar and line lie over the roof, the friends over the left wall, quick bar and help line under the floor;
+- both doors, both hooks and the stove are always in view, so every warning is too.
+
+It slides there in 0.5 seconds when the door shuts, and follows you again when the fight is over. In a mirrored World it is the same view. If you open your bag it slides as always. On a squarer window the walls go out of the picture first, never the inside.
+
+**What stands on the screen**
+
+| When | What you see |
+|---|---|
+| **Before** | Nothing. The smoke and the lit window are in the World |
+| **The door shuts** | The bar with *"Nobody Home"*, and *"The sign says EMPTY. It would rather not be."* for 10 seconds. A friend who comes in later reads it too |
+| **You put something down** | Nothing on the display. The thing whose turn it is glows |
+| **A kind has counted** | The bar goes down by its share in one move. *"A light. The house likes that."* for 5 seconds. **From now on three small signs stand at the right end of the bar (T):** lamp, table, chair. What has counted is full, the others are thin and broken outlines |
+| **It tips** | Its glow is out. The first time: *"It fell over. Next time, stand beside it."* for 5 seconds |
+| **Everybody has fallen** | With the fade, as today: *"Nobody Home was half won."* and under it *"The house still has a light on. Go in to try again."* They stay for 4 seconds where you wake |
+| **Won** | The bar goes. *"Somebody lives here now."* for 5 seconds |
+| **It has sat down** | *"The house is yours. Its door says if anything is missing."* for 5 seconds, never before the line above has had its time |
+
+- **The signs come only after the first thing has counted.** Before that they would give away the best surprise of the fight. Afterwards they answer the one question left: what else? They also show a friend who joins how far it is.
+- Every line fits in one row in Segoe UI, Arial and Verdana. In a language a third longer the last one takes two; it then grows downwards over the roof, when nothing fights any more.
+- There is no clock and no number. A new line takes the place of an old one at once, except for the two after winning.
+
+**The glow says two things (T)**
+
+- **Whose turn it is, and how long still.** It begins as a rim and fills up from below. Full means: it counts. Each PC begins when it hears of the glow; nothing more is sent.
+- **Where to stand.** Its light lies on the floor for exactly 2 Blocks to each side of the thing's middle, with a small upright at both ends. Whoever has their feet in it guards the thing. So the rule needs no words.
+- Pale, like the lit window, never golden or orange: gold is Wick, orange is a warning. It has no `ink` edge, which belongs to warnings. The Art Director has the last word on it.
+
+**The stove.** Shut, it is dark and still. Open, it is pale inside and has the bright rim of a hook: *here a thread holds.* When only a moment is left the little door trembles.
+
+**The chair.** *"Sit down"*, E or a tap of D-pad up. **In the fight the line shows only while sitting still calms the house (T):** not for whoever has had their turn, and not at a chair that has done its work. A Ghost has it too.
+
+**From outside.** Whoever stands within 3 Blocks before a shutter while the house fights reads *"Keep walking to go in"* (T), in the place of the help line, without a button. They have no bar yet: it comes with the first step inside.
+
+**It wants to sit down.** A pale broken outline shows where doors and lintels will be (T), for everybody, as long as somebody is in the way. Whoever stands in it reads *"Make room. The house wants to sit down."*
+
+**Refused.** *"Not while the house fights."* and *"Nobody can dig these walls."* stand in the place of the help line, once, and again after 5 seconds, as all refusals.
+
+**What it gives.** *"+ 12 House nail"* and, the first time, *"+ 1 Latchkey"* at the lower right, with what waited there during the fight. The house's own door card, workbench and Crumb's moving in are as everywhere: nothing new.
+
+**Four players.** The view and the bar are the same for all in the fight. Three rows of friends still lie on the wall. Guarding needs one of them, anyone, so nobody is named.
+
+**What does not work as the ticket is written, and what I propose**
+
+1. **Nothing says where to stand.** "Within 2 Blocks" decides the fight, and the only hint is one line after it has gone wrong. *Proposal:* the light on the floor is as wide as the rule. The Host's rule stays; only its picture is bound to the number.
+2. **Nobody learns that there are three things.** The bar goes down by a third, but a blow does that too. *Proposal:* the three signs, from the parts that are told anyway.
+3. **A friend outside sees only a shut house.** That a shutter lets in whoever walks against it is not to be guessed, and digging says "Nobody can dig these walls." *Proposal:* a new line, `help.home_in`, "Keep walking to go in".
+4. **The view is not settled.** If it follows the player, one door is out of the picture, and the friends' rows can lie over the room. *Proposal:* the view above.
+5. **Fetch falls where you stand to hit the stove.** Columns 6 and 7 are the only free place before its door. A bench there takes the blows meant for the stove, and the first one throws it out. *Proposal:* columns 8 to 15. Two things 4 apart still fit.
+6. **One wrong swing throws out the thing you are guarding.** A fetched bench that has the turn goes at any blow. *Proposal:* while it glows, a blow does nothing to it. The Game Designer may want it otherwise: then it must at least look different.
+7. **"Sit down" stands there and does nothing.** Both limits, once for each player and once for each chair, are the Host's, and the ticket tells them to nobody. *Proposal:* the order for the calm names the player and the chair; every PC remembers them until the fight ends.
+8. **"Make room" does not say where.** *Proposal:* the outline. A PC knows the house's place and that it is won, so it can also see by itself whether its own player is in the way.
+9. **By what does a Guest's PC learn that the house has sat down?** `home.yours` is for everybody, once, not on opening, but the ticket names no message for that moment. The Lead should say which one carries it.
+10. **With a full bag** the nails are owed, and no line says so. *Proposal:* the same line as for a Quest's reward. **It must be shorter than I proposed for Peg:** "It comes when your bag has room." takes two lines there, and after three lines of reward there is room for one. "Bag full. More later." fits in one line in all three fonts; only in Verdana and a third longer it takes two.
+
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 
 How it is in step 2: [Ask Crumb](#ask-crumb-step-2-ticket-2i), with four rows and Crumb's words. The drawing here shows step 5a.
