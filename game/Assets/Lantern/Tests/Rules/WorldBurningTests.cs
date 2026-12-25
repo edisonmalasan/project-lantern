@@ -328,7 +328,6 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(Enumerable.Repeat((mob, (int?)reed.Player, 1), 6), burnt);
             Assert.AreEqual(60 - 14, Mobs[mob].Health);
             // Both share in what it drops.
-            Hit(friend, Swing(friend), HitTarget.Mob(Dummy(161)));
             Mobs.Set(mob, Mobs[mob].With(1));
             HasStuck(reed);
             HitsTheFlame(friend);
