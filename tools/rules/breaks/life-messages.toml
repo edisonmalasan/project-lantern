@@ -564,7 +564,7 @@ new = '                SafeGround'
 [[break]]
 name = "their old place is still heard"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'out Guest guest) && guest.SentTo == 0)'
+old = 'out Guest guest) || guest.SentTo != 0)'
 new = 'out Guest guest))'
 
 [[break]]

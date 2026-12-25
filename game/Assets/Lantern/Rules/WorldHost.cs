@@ -57,6 +57,11 @@ namespace Lantern.Rules
             // Null until they were let in.
             public SavedCharacter Who;
             public ChunkSender Chunks;
+            public bool FacesLeft;
+            public readonly StillWatch Still = new StillWatch();
+            // The Helpers they were told of last, and when they may hear again where those are.
+            public HelperState[] Helpers = Array.Empty<HelperState>();
+            public double HelpersNext;
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
@@ -231,6 +236,7 @@ namespace Lantern.Rules
             threadsOnBlocks.Forget(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
+            helperTrails.Remove(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -253,14 +259,19 @@ namespace Lantern.Rules
         public IEnumerable<Body> Mobs { get; set; } = Array.Empty<Body>();
 
         /// <summary>
-        /// Where the Host sees this player now. Their own movement says it, not these messages. Whoever was sent to a lamp or
-        /// beside a friend is there already, until their PC has heard of it.
+        /// Where the Host sees this player now, and which way they look. Their own movement says it, not these messages.
+        /// Whoever was sent to a lamp or beside a friend is there already, until their PC has heard of it.
         /// </summary>
-        public void See(int player, Body body)
+        public void See(int player, Body body, bool facesLeft = false)
         {
-            if (guests.TryGetValue(player, out Guest guest) && guest.SentTo == 0)
-                guest.See(body, clock);
+            if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
+                return;
+            guest.See(body, clock);
+            guest.FacesLeft = facesLeft;
         }
+
+        /// <summary>Whether they have stood still so long that nothing new comes to them.</summary>
+        public bool HasStoodStill(int player) => guests.TryGetValue(player, out Guest guest) && guest.Still.HasStoodStill;
 
         /// <summary>
         /// Something of this character changed that is not in the bag, such as coins or what a boss gave. Say so at once.
@@ -271,11 +282,18 @@ namespace Lantern.Rules
                 TellCharacter(guest);
         }
 
-        /// <summary>Sends the Chunks whose turn it is, and what has changed of bags, loose Items, Mobs and bosses. Call it several times a second. now is the Host's clock in seconds.</summary>
+        /// <summary>
+        /// Steps the Helpers, sends the Chunks whose turn it is, and what has changed of bags, loose Items, Mobs, Helpers and
+        /// bosses. Call it several times a second. now is the Host's clock in seconds.
+        /// </summary>
         public void Tick(double now)
         {
+            double passed = Math.Max(0, now - clock);
             if (now > clock)
                 clock = now;
+            foreach (Guest guest in Everybody())
+                if (guest.Seen is Body stands)
+                    guest.Still.Passes(passed, stands.X, stands.Y);
             // Before the Chunks: so whatever comes after one is newer than it.
             GroundGoesBack();
             TellLoose();
@@ -283,6 +301,7 @@ namespace Lantern.Rules
             TakeOldCoins();
             FollowTargets();
             TendWhatStands();
+            StepHelpers(passed);
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -292,6 +311,7 @@ namespace Lantern.Rules
             {
                 TellBag(guest);
                 TellMobs(guest);
+                TellHelpers(guest);
                 TellCoins(guest);
                 // Saver and Saves say so to the character that entered.
                 if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
@@ -427,7 +447,8 @@ namespace Lantern.Rules
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
-            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.PassLight || kind == MessageKind.StopPassing;
+            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
+                || kind == MessageKind.Order || kind == MessageKind.Kick;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
@@ -685,6 +706,17 @@ namespace Lantern.Rules
                     int owner = r.ReadInt32();
                     double at = Messages.ReadTime(r);
                     return asked => StartTune(asked, owner, at);
+                }
+                case MessageKind.Order:
+                {
+                    int use = r.ReadInt32();
+                    Spot spot = Messages.ReadSpot(r);
+                    return asked => Order(asked, use, spot);
+                }
+                case MessageKind.Kick:
+                {
+                    int use = r.ReadInt32(), owner = r.ReadInt32();
+                    return asked => Kick(asked, use, owner);
                 }
                 default:
                     throw new InvalidDataException("There is no such request.");
