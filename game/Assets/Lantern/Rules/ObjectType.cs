@@ -61,7 +61,9 @@ namespace Lantern.Rules
         /// <summary>It grows again by itself, Spot by Spot from below.</summary>
         Cactus = 36,
         FrostMint = 37,
-        Saltwort = 38
+        Saltwort = 38,
+        /// <summary>Old Hush's, in his hall once he was beaten there. It gives the Reel, and nobody wakes at it.</summary>
+        MemoryLamp = 39
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -125,7 +127,8 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Palm, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true) { Head = PondHead.Round },
             new ObjectType(ObjectKind.Cactus, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true),
             new ObjectType(ObjectKind.FrostMint, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground, isUsedUp: true)
+            new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining }
         };
 
         public readonly ObjectKind Kind;

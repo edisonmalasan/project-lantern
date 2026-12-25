@@ -98,7 +98,9 @@ namespace Lantern.Rules
         LamplighterBoots = 85,
         RestPotion = 86,
         SleepyBells = 87,
-        // 88 and 89 are the Item Programmer's.
+        /// <summary>Never in a bag: a character has it or not, SavedCharacter.HasReel.</summary>
+        Reel = 88,
+        // 89 is the Item Programmer's.
         Snow = 90,
         FrozenSoil = 91,
         Ice = 92,
@@ -240,8 +242,9 @@ namespace Lantern.Rules
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
             new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
-            // 88 and 89 are not here yet.
-            null, null,
+            new Item(ItemKind.Reel, "Reel", ItemGroup.Other, 2, Some),
+            // 89 is not here yet.
+            null,
             new Item(ItemKind.Snow, "Snow", ItemGroup.Block, 1, Many, BlockKind.Snow),
             new Item(ItemKind.FrozenSoil, "Frozen soil", ItemGroup.Block, 1, Many, BlockKind.FrozenSoil),
             new Item(ItemKind.Ice, "Ice", ItemGroup.Block, 1, Many, BlockKind.Ice),

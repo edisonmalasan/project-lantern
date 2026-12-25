@@ -92,7 +92,7 @@ namespace Lantern.Tests.Rules
             ["a tree"] = new object[] { ObjectKind.Tree, ObjectKind.AppleTree, ObjectKind.Fir, ObjectKind.Palm },
             ["silt"] = new object[] { BlockKind.Silt },
             ["later wax and jelly"] = new object[0],
-            ["lamp"] = new object[] { ObjectKind.Lamp, ObjectKind.PearlLamp, ObjectKind.StreetLamp },
+            ["lamp"] = new object[] { ObjectKind.Lamp, ObjectKind.PearlLamp, ObjectKind.StreetLamp, ObjectKind.MemoryLamp },
             ["lamp post"] = new object[] { ObjectKind.LampPost },
             ["lantern"] = new object[] { ObjectKind.PaperLantern },
             ["glowbud"] = new object[] { ObjectKind.Glowbud },

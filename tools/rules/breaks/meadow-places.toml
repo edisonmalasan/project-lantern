@@ -340,7 +340,7 @@ new = 'if (there == null)'
 name = "walking past lights a lamp"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = '''
-                    LightLamp(new Spot(x, y));
+                LightLamp(spot);
 '''
 new = ''
 
