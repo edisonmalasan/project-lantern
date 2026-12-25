@@ -120,6 +120,46 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBakerReopensAtTheLipThenAtTheStartOfEachDiagonal()
+        {
+            SavedWorld saved = Older(true);
+            for (int x = 0; x < 12; x++)
+                if (x != 5)
+                    for (int y = 2; y <= 10; y++)
+                        saved.World[new Spot(x, y)] = new Block(BlockKind.Stone);
+            saved.World[new Spot(3, 11)] = new Block(BlockKind.Stone);
+            var lamp = new Spot(1, 11);
+            saved.Plan.Finds.Add(new Find(FindKind.Lamp, lamp));
+            saved.Objects.Put(new WorldObject(ObjectKind.Lamp, lamp));
+            var host = new WorldHost(saved);
+            var body = new Body(5.5f, 3, 1, 2);
+            host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body)
+                .Hold(ThreadEnd.OnObject(Pocket), body);
+            host.Tick(0.5);
+            host.Tick(2.875);
+            void Reopen(Spot at, Spot next)
+            {
+                Assert.AreEqual(at, host.Crumb.Value.Feet);
+                Assert.AreEqual(next, host.Crumb.Value.Next);
+                saved = Open(FileOf(saved));
+                Assert.AreEqual(at, saved.Residents.Crumb.Value.Feet);
+                Assert.IsNull(saved.Residents.Crumb.Value.Next);
+                host = new WorldHost(saved);
+                host.Tick(10);
+                Assert.AreEqual(10, host.Crumb.Value.Since);
+                Assert.AreEqual(next, host.Crumb.Value.Next);
+                host.Tick(10.249);
+                Assert.AreEqual(at, host.Crumb.Value.Feet);
+                host.Tick(10.375);
+                Assert.AreEqual(next, host.Crumb.Value.Feet);
+            }
+            Reopen(new Spot(5, 11), new Spot(4, 11));
+            Reopen(new Spot(4, 11), new Spot(3, 12));
+            Reopen(new Spot(3, 12), new Spot(2, 11));
+            Assert.AreEqual(ResidentAct.Waiting, Open(FileOf(saved)).Residents.Crumb.Value.Act);
+        }
+
+        [Test]
         public void ASecondBakerOrARecordInTheWrongPlaceIsDamage()
         {
             SavedWorld saved = Older(true);
