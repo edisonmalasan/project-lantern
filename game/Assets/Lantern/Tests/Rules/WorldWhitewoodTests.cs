@@ -1,3 +1,4 @@
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -34,6 +35,55 @@ namespace Lantern.Tests.Rules
                 Assert.That(Mobs[coats].Since, Is.InRange(struck, now), "It stands up at once.");
             foreach (Pc pc in new[] { reed, wick })
                 AssertTheSameMobs(pc);
+        }
+
+        // A big flame takes 40, and then the fire 1 each second.
+        [TestCase(MobAct.Strikes)]
+        [TestCase(MobAct.Rests)]
+        public void FireThatTakesTheLastCoatEndsWhatItWasAtToo(MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.PocketCandle));
+            int coats = Coats(162.5f, 52, MobAct.Goes);
+            Fight(0.3);
+            SetsAlight(reed, HitTarget.Mob(coats));
+            Fight(0.3);
+            Assert.AreEqual(12, Mobs[coats].Health);
+            Mobs.Set(coats, Mobs[coats].Doing(act, now, 150, Ground));
+            HurtBy by = HurtBy.Mob(coats, Mobs[coats]);
+            Fight(2.2);
+
+            Assert.AreEqual((10, MobAct.Goes), (Mobs[coats].Health, Mobs[coats].Act));
+            Assert.AreEqual(Ground + 0.35f, Mobs[coats].Y, 0.001f);
+            AssertTheSameMobs(reed);
+            reed.Guest.BeHit(by, now, reed.Body);
+            Fight(0.3);
+            Assert.AreEqual(act == MobAct.Strikes ? 100 - 26 : 100, Life(1).Health, "What the lance did before still counts as the lance's.");
+        }
+
+        // The shot takes 12: before it is a drift that nothing moves, and after it the general, 0.7 wide.
+        [Test]
+        public void AJellyHoldsTheGeneralOnAWall()
+        {
+            Wall(164);
+            Pc reed = Shooter();
+            int coats = Coats(163.5f, 20, MobAct.Goes);
+            Fight(0.5);
+            Shoot(reed, coats);
+            Assert.AreEqual((8, MobAct.OnWall), (Mobs[coats].Health, Mobs[coats].Act));
+            Assert.AreEqual(coats, hung.Single().Mob);
+        }
+
+        [Test]
+        public void AJellyPushesTheGeneralAsFarAsItHasRoom()
+        {
+            Wall(165);
+            Pc reed = Shooter();
+            int coats = Coats(163.5f, 20, MobAct.Goes);
+            Fight(0.5);
+            Shoot(reed, coats);
+            Assert.AreEqual((8, MobAct.Goes), (Mobs[coats].Health, Mobs[coats].Act));
+            Assert.AreEqual(coats, pushes.Single().Mob);
+            Assert.AreEqual(165 - 0.35f, pushes.Single().Push.ToX, 0.03f);
         }
 
         // 5 off: the side of the drift is near enough, and the rider in its middle is not.
