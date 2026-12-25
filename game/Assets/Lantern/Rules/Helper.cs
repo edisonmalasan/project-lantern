@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -608,7 +609,14 @@ namespace Lantern.Rules
     {
         private readonly List<Helper> all = new List<Helper>();
 
+        /// <summary>Those that walk.</summary>
         public IReadOnlyList<Helper> All => all;
+
+        /// <summary>Those that hang. A player has one or the other.</summary>
+        public BellsOut Bells { get; } = new BellsOut();
+
+        /// <summary>Everybody who has a Helper of either kind out.</summary>
+        public IEnumerable<int> Owners => all.Select(one => one.Owner).Concat(Bells.All.Select(one => one.Owner));
 
         public Helper Of(int owner) => all.Find(one => one.Owner == owner);
 
@@ -624,13 +632,28 @@ namespace Lantern.Rules
             return helper;
         }
 
+        /// <summary>This player's Sleepy Bells. If they were not out, they take the place of what was.</summary>
+        public SleepyBells CallBells(int owner)
+        {
+            all.RemoveAll(one => one.Owner == owner);
+            return Bells.Call(owner);
+        }
+
         /// <summary>This player hit this Mob with a baton.</summary>
-        public void Mark(int owner, int mob) => Of(owner)?.Mark(mob);
+        public void Mark(int owner, int mob)
+        {
+            Of(owner)?.Mark(mob);
+            Bells.Of(owner)?.Mark(mob);
+        }
 
         /// <summary>It is gone. False if none was out.</summary>
-        public bool Remove(int owner) => all.RemoveAll(one => one.Owner == owner) > 0;
+        public bool Remove(int owner) => all.RemoveAll(one => one.Owner == owner) > 0 | Bells.Remove(owner);
 
         /// <summary>A restart, and the World closing.</summary>
-        public void Clear() => all.Clear();
+        public void Clear()
+        {
+            all.Clear();
+            Bells.Clear();
+        }
     }
 }

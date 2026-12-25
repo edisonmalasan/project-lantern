@@ -11,13 +11,17 @@ namespace Lantern.Rules
         /// </summary>
         public Helpers Helpers { get; } = new Helpers();
 
-        // A player has one helper key: the Kettle brings the box back, and the box the Kettle.
+        // A player has one helper key: the Kettle brings the box back, the box the Kettle, and the bells either.
         private void CallHelper(Blow blow)
         {
-            if (blow.Held != blow.Weapon || !(HelperKind.Find(blow.Weapon) is HelperKind kind))
+            HelperKind walks = HelperKind.Find(blow.Weapon);
+            if (blow.Held != blow.Weapon || walks == null)
                 return;
             Boxes.Remove(blow.Player);
-            Helpers.Call(blow.Player, kind);
+            if (walks == null)
+                Helpers.CallBells(blow.Player);
+            else
+                Helpers.Call(blow.Player, walks);
         }
 
         /// <summary>A player's PC says that the baton of this use was held: their Helper is sent to this Spot.</summary>
@@ -126,8 +130,8 @@ namespace Lantern.Rules
         /// <summary>After a bag changed: takes the Helper away if its owner carries no weapon that calls it.</summary>
         public bool CheckHelper(int player, Bag bag)
         {
-            Helper helper = Helpers.Of(player);
-            return helper != null && !Carries(bag, helper.Kind.Weapon, helper.Kind.Weapon) && Helpers.Remove(player);
+            ItemKind? weapon = Helpers.Of(player)?.Kind.Weapon ?? (Bells.Of(player) != null ? ItemKind.SleepyBells : (ItemKind?)null);
+            return weapon is ItemKind calls && !Carries(bag, calls, calls) && Helpers.Remove(player);
         }
     }
 }

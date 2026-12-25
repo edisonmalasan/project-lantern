@@ -45,8 +45,11 @@ namespace Lantern.Tests.Rules
             {
                 double dt = Math.Min(step, end - now);
                 now += dt;
-                foreach ((int enemy, int damage) in bells.Step(world, anna, stands, enemies.ToArray(), now, dt))
-                    hits.Add((enemy, damage, now));
+                foreach (BellHit hit in bells.Step(world, anna, stands, enemies.ToArray(), now, dt))
+                {
+                    hits.Add((hit.Enemy, hit.Damage, now));
+                    Assert.IsTrue(bells.Bells.Any(bell => bell.Mood == BellMood.Returns && (bell.X, bell.Y).Equals((hit.X, hit.Y))), "it says where the bell was");
+                }
                 everyTick?.Invoke();
             }
         }
@@ -109,12 +112,22 @@ namespace Lantern.Tests.Rules
         [TestCase(13, true)]
         public void ACeilingTwelveUpWillDoAndThirteenWillNot(int up, bool floats)
         {
-            Hall(up);
-            // The head at 1 exactly, so that the underside is so many Blocks above it.
-            anna = new Body(30.5f, 0.6f + 0f, 0.8f, 0.8f);
+            Hall(null);
+            // The head is at 2 exactly.
+            anna = Small(30.5f, 1.6f);
+            for (int x = 0; x < 80; x++)
+                world[new Spot(x, 2 + up)] = new Block(BlockKind.Stone);
             Play(Tick);
             Assert.AreEqual(floats, bells.Bells[0].Floats);
-            Assert.AreEqual(floats ? 1 + SleepyBells.FloatsAbove : 13 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+            Assert.AreEqual(floats ? 2 + SleepyBells.FloatsAbove : 14 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+        }
+
+        [Test]
+        public void ACeilingThatYourHeadTouchesIsOneToo()
+        {
+            anna = Small(30.5f, 5.6f);
+            Play(Tick);
+            Assert.IsTrue(bells.Bells.All(bell => !bell.Floats && Math.Abs(bell.Y - (6 - SleepyBells.Radius)) < 0.01f));
         }
 
         [Test]
@@ -276,12 +289,23 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((Mob, SleepyBells.FloatingDamage), (hits.Single().Enemy, hits.Single().Damage));
         }
 
-        // The middle one alone counts: the others stand in rock.
-        private void OnlyTheMiddleOne()
+        // A bell in rock from the floor up sees nobody.
+        private void Rock(params int[] columns)
         {
-            foreach (int x in new[] { 28, 32 })
-                for (int y = 1; y < 6; y++)
+            foreach (int x in columns)
+                for (int y = 1; y < 7; y++)
                     world[new Spot(x, y)] = new Block(BlockKind.Stone);
+        }
+
+        // The middle one alone counts.
+        private void OnlyTheMiddleOne() => Rock(28, 32);
+
+        // It hangs at 30.5 as before, and its player stands so far to the side that a Block under it is not over their head.
+        private void OnlyTheMiddleOneAndItsPlayerAside()
+        {
+            Play(Tick);
+            anna = Small(31.9f);
+            Rock(28, 29, 32, 33);
         }
 
         [TestCase(1.4f, true)]
@@ -291,10 +315,7 @@ namespace Lantern.Tests.Rules
         public void ItSeesOneAndAHalfToTheSide(float aside, bool sees)
         {
             Hall(null);
-            // No other bell comes near: floating, and what is beside them is in rock.
-            foreach (int x in new[] { 28, 32 })
-                for (int y = 3; y < 7; y++)
-                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            OnlyTheMiddleOne();
             OneBelow(30.5f + aside);
             Play(1.5);
             Assert.AreEqual(sees ? 1 : 0, hits.Count);
@@ -337,7 +358,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ABlockUnderItHidesEverybodyAndAnotherStopsTheFall()
         {
-            OnlyTheMiddleOne();
+            OnlyTheMiddleOneAndItsPlayerAside();
             world[new Spot(30, 4)] = new Block(BlockKind.Stone);
             enemies.Add((Mob, Small(30.5f)));
             enemies.Add((Other, Small(31.7f)));
@@ -356,9 +377,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlockOverYourHeadIsTheirNewCeiling()
+        {
+            Play(Tick);
+            world[new Spot(30, 4)] = new Block(BlockKind.Stone);
+            Play(1);
+            Assert.AreEqual((BellMood.Hangs, false), (Moods[0], bells.Bells[0].Floats));
+            Assert.AreEqual(4 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+        }
+
+        [Test]
         public void NobodyBelowTheFirstBlockUnderItIsSeenThoughItCouldSeePast()
         {
-            OnlyTheMiddleOne();
+            OnlyTheMiddleOneAndItsPlayerAside();
             world[new Spot(30, 2)] = new Block(BlockKind.Stone);
             enemies.Add((Mob, Small(31.9f)));
             Play(1);
@@ -410,9 +441,7 @@ namespace Lantern.Tests.Rules
         public void TheNearestIsTakenButFirstTheOneItsPlayerHit([Values] bool marked)
         {
             Hall(null);
-            foreach (int x in new[] { 28, 32 })
-                for (int y = 3; y < 7; y++)
-                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            OnlyTheMiddleOne();
             // Not one above the other: it falls beside the one it does not want.
             enemies.Add((Mob, Small(29.3f, 1.4f)));
             enemies.Add((Other, Small(31.6f, 2f)));
@@ -522,9 +551,9 @@ namespace Lantern.Tests.Rules
             bells.Ring(Swinger(0.1f), now);
             double rung = now;
             Play(3);
-            Assert.AreEqual(2, hits.Count);
+            Assert.AreEqual(4, hits.Count, "all three when they were rung, and the middle one again");
             // Waking 0.4 s and falling 0.18 s after those 2.
-            Assert.AreEqual(rung + 2.58, hits[1].At, 0.06);
+            Assert.AreEqual(rung + 2.58, hits[3].At, 0.06);
         }
 
         [Test]

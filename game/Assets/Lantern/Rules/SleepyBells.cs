@@ -36,6 +36,27 @@ namespace Lantern.Rules
             Since = since;
             Floats = floats;
         }
+
+        /// <summary>Whether it can be rung: it is up there and comes along with nobody.</summary>
+        public bool IsUp => Mood == BellMood.Hangs || Mood == BellMood.Wakes;
+
+        /// <summary>Whether nothing but its place is different.</summary>
+        public bool DiffersOnlyInPlace(SleepyBell other) => Mood == other.Mood && Since == other.Since && Floats == other.Floats;
+    }
+
+    /// <summary>What one bell hit, and where that bell was.</summary>
+    public readonly struct BellHit
+    {
+        public readonly int Enemy, Damage;
+        public readonly float X, Y;
+
+        public BellHit(int enemy, int damage, float x, float y)
+        {
+            Enemy = enemy;
+            Damage = damage;
+            X = x;
+            Y = y;
+        }
     }
 
     /// <summary>
@@ -117,12 +138,12 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Goes on by dt seconds, to the time now. enemies: all that can be hit, where the Host has them. stands: their
-        /// player is no Ghost. What they hit, and with how much.
+        /// player is no Ghost. What they hit.
         /// </summary>
-        public IReadOnlyList<(int Enemy, int Damage)> Step(World world, Body owner, bool stands,
+        public IReadOnlyList<BellHit> Step(World world, Body owner, bool stands,
             IReadOnlyList<(int Enemy, Body Body)> enemies, double now, double dt)
         {
-            var hits = new List<(int, int)>();
+            var hits = new List<BellHit>();
             int steps = Math.Max(1, (int)Math.Ceiling(dt / Longest - Same));
             double step = dt / steps;
             foreach (Bell bell in bells)
@@ -143,7 +164,7 @@ namespace Lantern.Rules
         }
 
         private void Go(World world, Bell bell, (float X, float Y, bool Floats)? place, IReadOnlyList<(int Enemy, Body Body)> enemies,
-            double now, double dt, List<(int, int)> hits)
+            double now, double dt, List<BellHit> hits)
         {
             if (bell.Mood == BellMood.Falls)
             {
@@ -196,7 +217,7 @@ namespace Lantern.Rules
             }
         }
 
-        private void Fall(World world, Bell bell, IReadOnlyList<(int Enemy, Body Body)> enemies, double now, double dt, List<(int, int)> hits)
+        private void Fall(World world, Bell bell, IReadOnlyList<(int Enemy, Body Body)> enemies, double now, double dt, List<BellHit> hits)
         {
             // Whoever rang it said nobody in particular.
             bell.Target ??= Choose(world, bell, bell.Bend, enemies);
@@ -218,7 +239,7 @@ namespace Lantern.Rules
                     && !(met?.Top >= body.Y + body.Height / 2f))
                     met = (enemy, body.Y + body.Height / 2f);
             if (met is { } one)
-                hits.Add((one.Enemy, bell.Floats ? FloatingDamage : Damage));
+                hits.Add(new BellHit(one.Enemy, bell.Floats ? FloatingDamage : Damage, bell.X, bell.Y));
             if (met != null || block != null || bell.FromY - bell.Y > Sees)
             {
                 bell.Mood = BellMood.Returns;

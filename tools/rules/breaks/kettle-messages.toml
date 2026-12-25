@@ -15,25 +15,25 @@ new = ""
 [[break]]
 name = "a Helper's hit counts"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);"
+old = "Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);"
 new = ";"
 
 [[break]]
 name = "a gate stops it"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = " && !(target.On == HitOn.Mob && IsGuarded(target.Number, helper.Body))"
+old = " && !(target.On == HitOn.Mob && IsGuarded(target.Number, from))"
 new = ""
 
 [[break]]
 name = "it looks again before each hit"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "BodyOf(target, helper.Owner) != null && "
+old = "BodyOf(target, owner) != null && "
 new = ""
 
 [[break]]
 name = "it goes with the bag"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "Weapons.CheckHelper(helper.Owner, owner.Bag);"
+old = "Weapons.CheckHelper(player, owner.Bag);"
 new = ";"
 
 [[break]]

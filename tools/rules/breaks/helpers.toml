@@ -521,8 +521,8 @@ new = 'damage'
 [[break]]
 name = "put away, it goes"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = '!Carries(bag, helper.Kind.Weapon, helper.Kind.Weapon)'
-new = 'Carries(bag, helper.Kind.Weapon, helper.Kind.Weapon)'
+old = '!Carries(bag, calls, calls)'
+new = 'Carries(bag, calls, calls)'
 
 [[break]]
 name = "the swing calls it"

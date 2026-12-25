@@ -4,8 +4,8 @@ namespace Lantern.Rules
 {
     public sealed partial class WeaponHost
     {
-        /// <summary>The Sleepy Bells that are out. The Host steps them.</summary>
-        public BellsOut Bells { get; } = new BellsOut();
+        /// <summary>The Sleepy Bells that are out: Helpers too, and gone when those go. The Host steps them.</summary>
+        public BellsOut Bells => Helpers.Bells;
     }
 
     /// <summary>The Sleepy Bells of everybody, three for each: the Host's list. They are in no file.</summary>

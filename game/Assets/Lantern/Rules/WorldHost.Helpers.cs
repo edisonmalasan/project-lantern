@@ -35,13 +35,16 @@ namespace Lantern.Rules
                     near.Select(one => (one.Enemy, one.Body)).ToList(), clock, dt);
                 RoomOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)
-                {
-                    HitTarget target = near.Find(one => one.Enemy == enemy).Target;
-                    // An earlier hit may have beaten it.
-                    if (BodyOf(target, helper.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, helper.Body)))
-                        Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);
-                }
+                    HelperHits(near, enemy, helper.Owner, damage, helper.Body);
             }
+        }
+
+        private void HelperHits(List<(HitTarget Target, int Enemy, Body Body)> near, int enemy, int owner, int damage, Body from)
+        {
+            HitTarget target = near.Find(one => one.Enemy == enemy).Target;
+            // An earlier hit may have beaten it.
+            if (BodyOf(target, owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
+                Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);
         }
 
         // All the room it was in a moment ago, up to where it is now.

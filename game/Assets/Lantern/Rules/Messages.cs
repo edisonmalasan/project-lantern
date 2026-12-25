@@ -56,6 +56,7 @@ namespace Lantern.Rules
         UseUp = 43,
         HoldLamp = 44,
         StopShot = 45,
+        Ring = 46,
 
         // From the Host.
         Welcome = 64,
@@ -109,7 +110,8 @@ namespace Lantern.Rules
         Worn = 114,
         PorchLights = 115,
         MothsFly = 116,
-        ShotStopped = 117
+        ShotStopped = 117,
+        Bells = 118
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -141,7 +143,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 13;
+        public const ushort Version = 14;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -484,6 +486,18 @@ namespace Lantern.Rules
             if (helper.SentTo is Spot spot)
                 Write(writer, spot);
         }
+
+        public static void Write(BinaryWriter writer, SleepyBell bell)
+        {
+            writer.Write(bell.X);
+            writer.Write(bell.Y);
+            writer.Write((byte)bell.Mood);
+            writer.Write(bell.Since);
+            writer.Write(bell.Floats);
+        }
+
+        public static SleepyBell ReadBell(BinaryReader reader) => new SleepyBell(ReadNumber(reader), ReadNumber(reader),
+            (BellMood)ReadUpTo(reader, (int)BellMood.Returns), ReadTime(reader), PackedRecord.ReadYesOrNo(reader));
 
         public static void Write(BinaryWriter writer, HungLamp lamp)
         {

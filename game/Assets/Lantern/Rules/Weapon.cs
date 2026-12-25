@@ -163,6 +163,10 @@ namespace Lantern.Rules
         public static readonly Weapon PorchLight = new Weapon(ItemKind.PorchLight, HandStyle.Hang, 0.04, 0, 0.36,
             new Power(11, 8f, 11f, 8f / 11f));
 
+        /// <summary>The numbers of their baton. The bells' own are in the class SleepyBells.</summary>
+        public static readonly Weapon SleepyBells = new Weapon(ItemKind.SleepyBells, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(10, 1.4f));
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
@@ -176,6 +180,7 @@ namespace Lantern.Rules
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.PorchLight => PorchLight,
+            ItemKind.SleepyBells => SleepyBells,
             _ => null
         };
 
