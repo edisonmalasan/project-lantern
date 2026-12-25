@@ -131,7 +131,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 |---|---|---|
 | You close it: Back, or another page | closes | kept for 60 seconds |
 | A hit takes health from you | closes | kept for 60 seconds |
-| A hit takes health from the Resident | closes for everybody | kept for 60 seconds, for each |
+| A hit takes health from the Resident, or the Resident falls | closes for everybody | kept for 60 seconds, for each |
 | You fall | closes | kept for 60 seconds |
 | You are more than 5 Blocks away: on foot, pushed or pulled (W) | closes | kept for 60 seconds |
 | Your connection breaks, you leave, or the World closes | closes | **gone at once** (W) |
@@ -143,7 +143,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 - After 60.0 seconds the list is gone. At exactly 60 it is still there.
 - What was bought, sold or swapped before stays so, whatever closes the shop.
 
-**Crumb does not walk away from a customer (W).** While somebody's shop with Crumb is open, Crumb stands still and does not set out for a new room. 2G asks `Shops.IsBusy(resident)` before each walk. If Crumb falls, the rules above hold; they are back at the next Bright, so the list has gone by then.
+**Crumb does not walk away from a customer (W).** While somebody's shop with Crumb is open, Crumb stands still and does not set out for a new room. 2G asks `Shops.IsBusy(resident)` before each walk. **If Crumb falls, every shop with Crumb closes, also without a hit that hurts.** Crumb is back at the next Bright, and that may be one second later: the lists stay their full 60 seconds, whatever the World's clock does.
 
 ### 6. Two at the counter
 
@@ -161,18 +161,18 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | Buy | the `ItemKind` | shop shut · Crumb sells it now · sold out today · coins · room |
 | Sell | place, Thing, how many | shop shut · the Thing is still there and there are so many · Crumb takes it |
 | Swap | place, Thing, wanted `ItemKind` | shop shut · the Thing is still there · both may be swapped · 3 are there · room |
-| Take back | the row's number, and how many are in it | shop shut · the row is there and as large as they saw · coins · room |
+| Take back | the row's number, and how many are in it | shop shut · **in their own list** the row is there and as large as they saw, else `Changed` · coins · room |
 | Close | nothing | always works, like letting go of a thread |
 
 - **All six are one request, `Shop` = 57,** with a byte for which of the six it is. The numbers of that byte are sent: never change one.
 - **Read that byte before the Host asks `IsFree` and `MayBeAskedFallen`** (`WorldHost.Decide`). Today both know only the kind of message. **Close** is free and works for whoever has fallen, like letting go of a thread. The other five cost a press and get `TooFast` from the fallen.
 - **It is a request** as in `Messages.WriteRequest`: with stay and number, answered once. Buying twice because a message was slow cannot happen.
 - **A fallen player** may only close. The Host's usual answer to the others is `TooFast`, and that stays.
-- **Answers:** `Refusal.TooFar`, `NotYet`, `Changed`, `NoRoom` and `CannotBePlaced` are there; do not use the last one here. New: `ShopShut`, `TooFewCoins`, `SoldOut`, `NotForSale`, with the next four free numbers when it is built. `NotForSale` is also the answer to a wrong count, a swap that cannot be and a row that Crumb has not got: only a broken or changed game asks that. The reason in words comes from `Prices` on the player's own PC.
+- **Answers:** `Refusal.TooFar`, `NotYet`, `Changed`, `NoRoom` and `CannotBePlaced` are there; do not use the last one here. New: `ShopShut`, `TooFewCoins`, `SoldOut`, `NotForSale`, with the next four free numbers when it is built. `NotForSale` is also the answer to a wrong count when selling and to a swap that cannot be: only a broken or changed game asks that. **A row that is gone, has another size or belongs to somebody else is `Changed`,** with a fresh `Counter`: a slow connection can bring that about. The reason in words comes from `Prices` on the player's own PC.
 - **The Host tells that player only:** `Counter` = **135**. It says whether the shop is open, with whom, why it closed, how many potions they bought today, all rows, and while it is shut **how much is left of the 60 seconds.** How much is left, not a time of day: so the PC only counts down. It is sent when the shop opens or closes, after a sale, a purchase or a take-back, when a new day begins while it is open, and after a refused request with `Shop`, because their picture may be old. **That time passes sends nothing:** the PC counts down by itself.
-- `Messages.Version` goes up once: the Producer gives the number at the merge.
+- `Messages.Version` goes up in slice 2, and the Producer gives the number at the merge. **Slice 2 has the whole shape already:** all six numbers of `Shop` with what they carry, and a `Counter` with rows and the seconds left. Until their slice is built, Swap and Take back are answered `NotForSale`, and `Counter` has no rows. If a later slice must change the shape after all, it raises the version again.
 - After every change of coins the Host sends the whole character (`TellCharacter`), so that coins and things arrive in one piece. `Counter` goes before `Done`.
-- `TellBag` calls `TakeOwed`. So a place that a sale has freed may be filled at once with something that was owed. Then taking back may find no room. That is right.
+- **After a sale call `TakeOwed` first, then `TellCharacter` once.** Otherwise `TellBag` finds room for something owed afterwards, and the character is sent twice. So a place that a sale has freed may be filled at once with something that was owed. Then taking back may find no room. That is right.
 - **Never put something bought or swapped into `Owed`.** No room means no.
 - A thief who holds coins of theirs: those coins cannot be spent.
 
@@ -185,7 +185,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | Which kinds they have held once | With the **character**: `SavedCharacter.Known` |
 | Open shops, "Just sold", the 60 seconds | **Never.** After a crash or a closed World every sale is final |
 
-- One new version of `SaveFile` for both: the Producer gives the number at the merge. One file of the old version stays in `SavesTests`.
+- **Both parts come into the file in slice 2, under one new version of `SaveFile`,** also `Known`, which only slice 3 asks. Two formats must never have the same version. The Producer gives the number at the merge. One file of the old version stays in `SavesTests`.
 - An older World: nobody has bought anything today. An older character: they know what is in the bag, on them, owed to them, and what bosses gave.
 - Coins, bag and `SavedWorld.Shop` are saved in the same moment, so no crash gives a potion back without its coins, or the other way round.
 
@@ -233,7 +233,14 @@ Each can be tested, reviewed and merged alone. In all examples there is nothing 
 
 ### Slice 2: open, buy, sell, close, for one player
 
-The visit (`Counter`) on the Host, the requests Open, Buy, Sell and Close, `SavedWorld.Shop`, and the first half of the save. A test gives the Resident's place.
+The visit (`Counter`) on the Host, the requests Open, Buy, Sell and Close, `SavedWorld.Shop` and `SavedCharacter.Known`, both saved, and the whole shape of the messages. A test gives the Resident's place.
+
+**`Known`** is the set of kinds that have ever been in this character's bag. 2I needs it too.
+
+- **The Host adds to it on every way that tells about a bag:** at the start of `TellBag` **and** of `TellCharacter`, both before the line that returns for the Host's own player. Loot does not come through `TellBag`: `Takes` in `WorldHost.Mobs` lays it into the bag and calls `TellCharacter`.
+- Also when a character comes in, once `Settle` has given what was owed.
+- It is part of the packed character. When only the bag is sent, the Guest's PC adds from that by itself. So there is no message of its own.
+- When two copies of a character meet, the result has what either knew, as with the spare flames.
 
 | You have | You do | Then |
 |---|---|---|
@@ -255,13 +262,15 @@ The visit (`Counter`) on the Host, the requests Open, Buy, Sell and Close, `Save
 | the shop is not open | buy | `ShopShut` |
 | Crumb is 3.0 away · 3.1 away | open | open · `TooFar` |
 | the same request twice | | one sale, one answer |
+| a Bed spring held once, then thrown away; saved and opened | | still known |
+| an old character with Felt in the bag and Scrap owed | open | knows both |
+| a file of the version before | open | opens; nobody has bought anything today |
+| the bag is full, a Bed spring is owed | sell a whole pile | the Bed spring lies in the bag, is known, and the character is sent **once** |
 | 2,147,483,600 coins | sell 72 worth | 47 coins more: the largest number there is. The row says 47, and taking it back costs 47 |
 
 ### Slice 3: the swap
 
-The request Swap, and `SavedCharacter.Known` with the second half of the save.
-
-**`Known`** is the set of kinds that have ever been in this character's bag. The Host adds to it whenever the bag has changed, before it sends anything: in `TellBag` before the line that returns for the Host's own player, or they would never learn anything. The Guest's PC adds from each bag it receives, so nothing new is sent. When two copies of a character meet, the result has what either knew, as with the spare flames. 2I needs it too.
+The request Swap. It asks `Known`, which is there and saved since slice 2.
 
 | You have | You do | Then |
 |---|---|---|
@@ -276,8 +285,8 @@ The request Swap, and `SavedCharacter.Known` with the second half of the save.
 | 4 Buttons, everything else full, no Bed springs | swap | `NoRoom`, still 4 Buttons |
 | 4 Buttons, everything else full, 10 Bed springs | swap | 1 Button, 11 Bed springs |
 | any swap | look at the coins and at "Just sold" | nothing changed |
-| a Bed spring held once, then thrown away; saved and opened | | still known |
-| an old character with Felt in the bag and Scrap owed | open | knows both |
+| **the Host's own player** gets their first Felt from a Trundler | sell it, close, open again, swap 3 Scrap for Felt | works |
+| **a Guest** the same | the same | works, and their PC showed Felt among what they may choose |
 
 ### Slice 4: taking back, hits, and two players
 
@@ -308,8 +317,11 @@ The request Swap, and `SavedCharacter.Known` with the second half of the save.
 | 1 row | the connection breaks, come back at once | no row; the coins stay |
 | A and B both shop, A is hit | | A's is shut, B's is open |
 | A and B both shop, Crumb is hit | | both shut, each keeps their own rows |
+| A has 1 row, Crumb falls at the World's second 1439 without a hit that hurts | open 1 second later, in the new Bright, at Crumb's side | the row is there, and 5 potions are there again |
+| the same, and Crumb is back at once | open 60 seconds after the fall · 60.1 | the row is there · it is gone |
+| the row's number was never given out, or the row went as the oldest of 41 | take back | `Changed`, and `Counter` is sent again |
 | A and B buy their fifth potion in the same `Tick` | | both get it |
-| A sold 12 Buttons | B asks for A's row number | `Changed`: it is not in B's list |
+| A sold 12 Buttons | B asks for A's row number | `Changed`: it is not in B's list. If B has a row with that number, it is B's own that counts |
 | 40 rows | sell another kind | 40 rows, the oldest is gone |
 
 **One long test:** two players, a slow connection, 2,000 requests by lot among all six and hits between them. After each step: coins + what Crumb would pay for all in the bags changes only by what the rules say; no Thing is there twice or lost; no coins below 0.
@@ -323,7 +335,7 @@ After 2G. Its Resident says where they stand and whether they are awake; a hit o
 | Crumb still sleeps | Open: `TooFar` |
 | Crumb waits at the first lamp, no room | the shop opens as in a room |
 | Crumb's room is ready while A shops | Crumb goes when A closes |
-| Crumb falls while A and B shop | both shut. Open: `TooFar` until the next Bright |
+| Crumb falls while A and B shop | both shut, both lists kept for 60 seconds. Open: `TooFar` until Crumb is back |
 | Crumb's room loses a wall | nothing changes for the shop |
 
 ### Slice 6: the dish of the day (step 4, do not build now)
