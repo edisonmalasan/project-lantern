@@ -133,9 +133,8 @@ namespace Lantern.Rules
             return by.Of switch
             {
                 HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0 ? danger.Mob.Hit : 0,
-                // Nobody Home is the Host's own: KeepDangers says what each of his attacks takes. Each hits once, whatever part is
-                // named.
-                HurtOf.Boss when by.Number == NobodyHome.Number && home != null => by.Part == 0 ? danger.Takes : 0,
+                // Nobody Home is the Host's own. Of his attacks only the Slam is built, and it hits once, whatever part is named.
+                HurtOf.Boss when by.Number == NobodyHome.Number && home != null => by.Part == 0 ? NobodyHome.SlamDamage : 0,
                 HurtOf.Boss => BossHurts(by),
                 HurtOf.Bee => Bee.Hurt,
                 HurtOf.Ball => by.Part == 0 ? danger.Takes : 0,
@@ -177,9 +176,6 @@ namespace Lantern.Rules
             foreach (KeyValuePair<int, BossThere> one in bosses)
                 if (one.Value.Attack is BossAttack attack)
                     dangers[HurtBy.Boss(one.Key, attack.Number)] = (null, null, clock, 0);
-            if (home != null && bosses[NobodyHome.Number].Attack is BossAttack his)
-                dangers[HurtBy.Boss(NobodyHome.Number, his.Number)] = (null, null, clock,
-                    (NobodyMove)his.Move == NobodyMove.Gust ? NobodyHome.GustDamage : NobodyHome.SlamDamage);
             foreach (KeyValuePair<int, Bee> one in beesOut)
                 dangers[HurtBy.Bee(one.Key)] = (null, one.Value.Player, clock, 0);
             foreach (KeyValuePair<int, (int Mob, float AimX, float AimY, SnowBall Ball)> one in balls)
