@@ -27,6 +27,7 @@ namespace Lantern.Rules
             PlantMeadow(ChanceOf(44));
             ChooseSlots(ChanceOf(46));
             CutChambers(ChanceOf(4));
+            DigPegsCellar(ChanceOf(13));
             CutWays(ChanceOf(5));
             LayBurrowFloors();
             Roughen(ChanceOf(6));
@@ -75,6 +76,27 @@ namespace Lantern.Rules
             Shuffle(chance, upper);
             cellars.AddRange(upper.GetRange(0, recipe.Cellars));
             room = lower[chance.Range(0, lower.Count - 1)];
+        }
+
+        // Under a chamber of the highest row, in place of a way down from it: section 11 has the drawing. The door that fell
+        // is towards the shaft, and the first pick opens it.
+        private void DigPegsCellar(Chance chance)
+        {
+            const int Width = 12, Height = 8, DoorHigh = 2, FromDoor = 6;
+            int highest = recipe.SlotRows.Length - 1;
+            int[] slots = System.Array.FindAll(recipe.PegSlots, slot => !ChamberAt((slot, highest)).IsSmallRoom);
+            pegSlot = slots[chance.Range(0, slots.Length - 1)];
+            Chamber over = ChamberAt((pegSlot, highest));
+            int shaft = ShaftAround(over.Middle);
+            // To the side with more room in the slot.
+            bool isRight = over.Middle < SlotStart(pegSlot) + recipe.SlotWidth / 2;
+            var cellar = new Area(isRight ? shaft + recipe.ShaftWidth : shaft - Width, recipe.PegRow, Width, Height);
+            plan.Reserved.Add(cellar);
+            Cut(cellar.Around(-1));
+            for (int up = 1; up <= DoorHigh; up++)
+                Change(new Spot(isRight ? cellar.X : cellar.Right, cellar.Y + up), BlockKind.Timber);
+            Add(FindKind.Peg, new Spot(isRight ? cellar.X + FromDoor : cellar.Right - FromDoor, cellar.Y + 1));
+            CutShaft(shaft, cellar.Y + 1, over.Floor - 1);
         }
 
         // The pocket is one Block wide and two high, in natural ground: the first pick digs straight down to it.

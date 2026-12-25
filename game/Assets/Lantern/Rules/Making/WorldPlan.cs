@@ -31,7 +31,9 @@ namespace Lantern.Rules
         /// <summary>His lamp, which nobody has lit yet.</summary>
         UnlitLamp = 16,
         /// <summary>At a border of the Long Meadow.</summary>
-        Signpost = 17
+        Signpost = 17,
+        /// <summary>Where Peg waits to be found, in a cellar under the City.</summary>
+        Peg = 18
     }
 
     /// <summary>One object and its Spot. For a tree that is its lowest one, and Size is how many it is high.</summary>
@@ -231,7 +233,7 @@ namespace Lantern.Rules
             for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 var kind = (FindKind)reader.ReadByte();
-                if (kind > FindKind.Signpost)
+                if (kind > FindKind.Peg)
                     throw new InvalidDataException($"The Plan has a find this game does not know: {kind}.");
                 plan.Finds.Add(new Find(kind, ReadSpot(), reader.ReadInt32()));
             }

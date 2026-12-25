@@ -235,8 +235,8 @@ new = 'if (x >= 0)'
 [[break]]
 name = "crossing through a small room"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
-old = 'if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom)'
-new = 'if (slot >= 0)'
+old = 'if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom'
+new = 'if (slot >= 0'
 
 [[break]]
 name = "entrance not joined on the left"

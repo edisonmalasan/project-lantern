@@ -54,6 +54,7 @@ namespace Lantern.Rules
             FindKind.EmptyPlot => '_',
             FindKind.UnlitLamp => 'l',
             FindKind.Signpost => 'Y',
+            FindKind.Peg => 'Q',
             _ => '?'
         };
     }

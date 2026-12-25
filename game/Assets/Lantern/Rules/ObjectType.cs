@@ -49,7 +49,10 @@ namespace Lantern.Rules
         /// <summary>A lamp of the World maker's that nobody has lit yet. Whoever walks past makes a Lamp of it.</summary>
         UnlitLamp = 29,
         /// <summary>At a border of the Long Meadow. It says what lies behind it.</summary>
-        Signpost = 30
+        Signpost = 30,
+        // 31 and 32 are the boat and the apple tree of #74.
+        /// <summary>Peg the carpenter, waiting behind the door that fell until they are found.</summary>
+        Peg = 33
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -105,7 +108,8 @@ namespace Lantern.Rules
             // As wide as the cottage that comes there, and as high as it is above the ground.
             new ObjectType(ObjectKind.EmptyPlot, 8, 5, Hold.Ground),
             new ObjectType(ObjectKind.UnlitLamp, 1, 1, Hold.Ground),
-            new ObjectType(ObjectKind.Signpost, 1, 2, Hold.Ground)
+            new ObjectType(ObjectKind.Signpost, 1, 2, Hold.Ground),
+            new ObjectType(ObjectKind.Peg, 1, 2, Hold.Ground)
         };
 
         public readonly ObjectKind Kind;

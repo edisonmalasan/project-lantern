@@ -70,6 +70,7 @@ namespace Lantern.Rules
             FindKind.EmptyPlot => ObjectKind.EmptyPlot,
             FindKind.UnlitLamp => ObjectKind.UnlitLamp,
             FindKind.Signpost => ObjectKind.Signpost,
+            FindKind.Peg => ObjectKind.Peg,
             _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
         };
 

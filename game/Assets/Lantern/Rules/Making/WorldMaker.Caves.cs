@@ -117,7 +117,8 @@ namespace Lantern.Rules
             {
                 var slots = new List<int>();
                 for (int slot = 0; slot < recipe.SlotColumns; slot++)
-                    if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom)
+                    if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom
+                        && !(row == recipe.SlotRows.Length - 1 && slot == pegSlot))
                         slots.Add(slot);
                 Shuffle(chance, slots);
                 int crossings = Pick(chance, recipe.Crossings);

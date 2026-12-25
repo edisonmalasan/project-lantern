@@ -25,7 +25,8 @@ namespace Lantern.Rules
             BelfryFromStart = new Amount(90, 90),
             SlotColumns = 16, FirstSlot = 16,
             SlotRows = new[] { new Amount(48, 68), new Amount(84, 104), new Amount(120, 140), new Amount(156, 174) },
-            Cellars = 3, CitySlots = new Amount(4, 11), Crossings = new Amount(6, 10), EntranceSlots = new[] { 1, 14 },
+            Cellars = 3, CitySlots = new Amount(4, 11), PegSlots = new[] { 4, 5, 10, 11 }, PegRow = 143,
+            Crossings = new Amount(6, 10), EntranceSlots = new[] { 1, 14 },
             // The side lands are plain stone until they are built (slice 2b-3).
             Areas = new[]
             {
@@ -94,6 +95,9 @@ namespace Lantern.Rules
         /// <summary>Of a larger World: how many Lampcap Cellars it has, and in which slot columns they may be.</summary>
         public int Cellars = 1;
         public Amount CitySlots;
+        /// <summary>The slot columns that may have Peg's cellar, and the lowest row of its walls.</summary>
+        public int[] PegSlots;
+        public int PegRow;
 
         /// <summary>Which row of slots a chamber is in, or -1.</summary>
         public int SlotRowOf(Chamber chamber) => System.Array.FindIndex(SlotRows, rows => rows.Contains(chamber.Floor));

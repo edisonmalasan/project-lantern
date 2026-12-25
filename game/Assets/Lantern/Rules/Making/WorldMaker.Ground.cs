@@ -11,6 +11,8 @@ namespace Lantern.Rules
         // The slots of the small rooms, as column and row.
         private readonly List<(int Slot, int Row)> cellars = new List<(int Slot, int Row)>();
         private (int Slot, int Row) room;
+        // Of the larger World only.
+        private int pegSlot = -1;
 
         private int StandingRow => recipe.FlatRow + 1;
 
