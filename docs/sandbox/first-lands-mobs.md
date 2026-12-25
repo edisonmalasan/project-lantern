@@ -61,19 +61,25 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 ## The Whitewood
 
-**The ice they stand on:** on ice a Mob on feet slides on for 1 after it stops. A rush or a slide goes half as far again. Snow counts as loose ground.
+**The ice they stand on:** the same on natural ice, placed ice and a Gulp's strip. Walking is unchanged. Only a rush that runs its full distance and ends on ice slides on. Use the Gulp's 4 in 1 s below, with the same part of the Mob hurting as in the rush for the first 2 only. Show that extra danger in the warning if the end is icy. Ice added afterwards cannot extend the danger beyond the warning. No second hit, no extra slide on reaching more ice. A wall stops the rush as usual. Hopping, digging, flying and climbing ignore ice except for the Gulp's own attack. Snow counts as loose ground.
+
+**Players.** Report slippery ground underfoot, including a strip on a Platform. With *Thumb Skates* report ordinary grip. Tune the player's stopping distance with movement in Unity.
 
 ### Frost Gulp
 
 | Question | Answer |
 |---|---|
 | Calm, hops, sees | As [the Gulp](meadow-mobs.md#gulp): calm by day until hit, cross at night and below |
-| The warning | It flattens, its edge glows, and **the skater leans to the side it will slide:** 0.6 s |
-| **It slides on** | After the leap 4 further, from 8 a second to nothing. It hurts on the way down and in the first 2 of the slide |
-| **Its strip of ice** | Leap and slide leave ice on the ground, 4 long: players and Mobs slide on it. For 20 s, at most 3 strips for each Gulp. No Block, never saved |
-| **Warm** | Within 3 of a lit lamp or of your flame when you hold it still for 1 s: soft. It leaps only 3 and does not slide |
+| Inside | Only a pond and its skater. No roll for what it ate |
+| The warning | It flattens and its edge glows for 0.6 s. Lock warmth and direction at the start. The skater leans the way it will slide, straight up if soft. A vertical leap uses the way it faces for the slide |
+| **It slides on** | After landing, in the direction of the leap, 4 further in 1 s, slowing evenly from 8 a second to zero. Stop at a solid Block or the lip of a drop. It hurts on the way down and in the first 2 of the slide. Each player at most once for 26 over both parts |
+| **Its strip of ice** | Only the surface it slid along, from landing to stop, up to 4 long. No travel, no strip. Platforms count. Dig the support away or build on top and that Spot loses its ice. Lasts 20 s even beside a lamp and after the Gulp is beaten. At most 3 strips per Gulp, fourth replaces oldest. No Block, never saved |
+| **Warm** | Within 3 of a lit lamp as for Nine Breaths, at once. Or within 3 of a standing player who stayed within half a Block for 1 s without jumping. Soft while either holds, hard again immediately otherwise. A change after the warning starts affects only the next attack |
+| **Soft** | Leaps 3 instead of 4, same height, time and damage. No slide or strip |
 | Best answer | Step towards it: it slides away under you |
 | Drops | 1 to 3 jelly. 1 in 3: 2 ice. Special: *Thumb Skates*, 1 in 10: on ice you can turn as on grass |
+
+**Tests.** A full slide has covered 3 after 0.5 s. A ledge 1 away gives 1 of ice. Strike the same player on descent and slide for 26 total. Light a lamp during the warning and the skater keeps its promise. On a Platform dig out only the middle Spot. A fourth strip replaces the first, even with a friend watching.
 
 ### Seven Coats
 
