@@ -59,17 +59,25 @@ namespace Lantern.Rules
             Loot loot = Loot.Roll(coinsOnly ? new[] { lines[0] } : lines, badLuck, rolls, luck);
             if (kind == MobKind.LuckyGulp)
                 loot.Coins = Math.Max(0, loot.Coins - trail);
-            if (kind != MobKind.Gulp || coinsOnly)
+            if (coinsOnly)
                 return loot;
-            if (inside == Swallowed.LostThing)
+            if (kind == MobKind.LooseEnd && badLuck.Happens(Odds.SecondThing, null, rolls, luck))
+                AddPot(Finds.Lands.Single(one => one.Land == LandKind.SingingDunes).Place, 2);
+            if (kind == MobKind.Gulp)
             {
-                Loot pot = Finds.Pot(Finds.Roofline, 1, lightIsFull: true, rolls, luck);
+                if (inside == Swallowed.LostThing)
+                    AddPot(Finds.Roofline, 1);
+                else
+                    loot.Things.Add(GulpInside.Of(inside).Gives);
+            }
+            return loot;
+
+            void AddPot(FindPlace place, int step)
+            {
+                Loot pot = Finds.Pot(place, step, lightIsFull: true, rolls, luck);
                 loot.Coins += pot.Coins;
                 loot.Things.AddRange(pot.Things);
             }
-            else
-                loot.Things.Add(GulpInside.Of(inside).Gives);
-            return loot;
         }
     }
 }

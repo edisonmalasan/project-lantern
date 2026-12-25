@@ -39,5 +39,61 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(2, Draw(100).Things.Count);
             Assert.IsEmpty(Draw(0, true).Things);
         }
+
+        private static Arm Unwind(World world, WorldObjects objects, float x, float y = 5.5f) =>
+            new Arm((ArmShape)Walker.Attack, world, objects, new Body(8.5f, 5.5f, 1, 1.9f), new Body(x, y, 1, 1));
+
+        [TestCase(1)]
+        [TestCase(-1)]
+        public void ItUnwindsOnlyOnTheWarnedSideAndHitsEachPlayerOnce(int way)
+        {
+            var world = new World(20, 12);
+            var objects = new WorldObjects(world);
+            Arm arm = Unwind(world, objects, 8.5f + way);
+            Body At(float x, float y = 5.5f) => new Body(8.5f + way * x, y, 0.5f, 0.5f);
+            Assert.AreEqual(4, arm.Warned);
+            Assert.IsFalse(arm.TryHit(1, At(3), 0.1));
+            Assert.IsFalse(arm.TryHit(1, At(-1), 0.2));
+            Assert.IsFalse(arm.TryHit(1, At(4.75f), 0.2));
+            Assert.IsFalse(arm.TryHit(1, At(2, 6.25f), 0.2));
+            Assert.IsTrue(arm.TryHit(1, At(4.7f), 0.2));
+            Assert.IsFalse(arm.TryHit(1, At(2), 0.2));
+            Assert.IsTrue(arm.TryHit(2, At(2), 0.2));
+            Assert.IsFalse(arm.TryHit(3, At(2), 0.21));
+        }
+
+        [TestCase(1)]
+        [TestCase(-1)]
+        public void ABlockCanOnlyShortenWhatWasWarned(int way)
+        {
+            var world = new World(20, 12);
+            var objects = new WorldObjects(world);
+            Spot At(int steps) => new Spot(8 + steps * way, 5);
+            world[At(3)] = new Block(BlockKind.Stone);
+            Arm arm = Unwind(world, objects, 8.5f + way);
+            Assert.AreEqual(2, arm.Warned);
+            world[At(3)] = default;
+            Assert.AreEqual(2, arm.Reach(0.2));
+            world[At(2)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            Assert.AreEqual(2, arm.Reach(0.2));
+            world[At(2)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(1, arm.Reach(0.2));
+            world[At(2)] = default;
+            objects.Put(new WorldObject(ObjectKind.Door, At(1)));
+            Assert.AreEqual(0, arm.Reach(0.2));
+            Assert.IsFalse(arm.TryHit(1, new Body(8.5f + way * 0.5f, 5.5f, 1, 1), 0.2));
+        }
+
+        [Test]
+        public void TheArmAimsAtThePlayerButStaysWithinTheHeightOfItsBody()
+        {
+            var world = new World(20, 12);
+            var objects = new WorldObjects(world);
+            Assert.AreEqual(5.95f, Unwind(world, objects, 10, 9).Height, 0.001);
+            Assert.AreEqual(5.05f, Unwind(world, objects, 10, 1).Height, 0.001);
+            Assert.AreEqual(5.7f, Unwind(world, objects, 10, 5.7f).Height);
+            world[new Spot(10, 6)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(1, Unwind(world, objects, 10, 9).Warned);
+        }
     }
 }

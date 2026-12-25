@@ -471,8 +471,8 @@ new = 'mob.MaterialFrom, mob.MaterialFrom'
 [[break]]
 name = "the second thing 1 time in 3"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = 'Odds.SecondThing'
-new = 'Odds.Always'
+old = 'mob.SecondCount, Odds.SecondThing'
+new = 'mob.SecondCount, Odds.Always'
 
 [[break]]
 name = "the special thing is certain at twice the odds"
