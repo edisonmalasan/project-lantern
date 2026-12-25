@@ -18,7 +18,8 @@ namespace Lantern.Rules
         private List<(HitTarget Target, Body Body)> WhatHelpersSee() =>
             MobsThere.Ids.Select(mob => (HitTarget.Mob(mob), BodyOf(MobsThere[mob])))
                 .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
-                    .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value))).ToList();
+                    .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value)))
+                .Concat(BodiesOfBosses()).ToList();
 
         private void StepHelpers(double passed)
         {
@@ -29,11 +30,11 @@ namespace Lantern.Rules
                     continue;
                 List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
                 HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, !guest.Stands),
-                    near.Select(one => (one.Target.Enemy, one.Body)).ToList(), clock, dt);
+                    near.Select(one => (EnemyOf(one.Target), one.Body)).ToList(), clock, dt);
                 RoomOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)
                 {
-                    HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
+                    HitTarget target = near.Find(one => EnemyOf(one.Target) == enemy).Target;
                     // An earlier hit may have beaten it.
                     if (BodyOf(target, helper.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, helper.Body)))
                         Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);

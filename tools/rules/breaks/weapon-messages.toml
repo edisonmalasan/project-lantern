@@ -528,14 +528,14 @@ new = 'NoteLine line = made.Line ??= new NoteLine(0, 0, false, 1, new[] { (0f, 0
 [[break]]
 name = "a boss and his part are two"
 file = "game/Assets/Lantern/Rules/WeaponHit.cs"
-old = 'On == HitOn.Snare ? -100_000 - Number : -1 - Number'
-new = '-1000 * (int)On - Number'
+old = ': -1 - Number;'
+new = ': -1000 * (int)On - Number;'
 
 [[break]]
 name = "a snare is the boss"
 file = "game/Assets/Lantern/Rules/WeaponHit.cs"
-old = 'On == HitOn.Snare ? -100_000 - Number : -1 - Number'
-new = '-1 - Number'
+old = 'On == HitOn.Snare ? -100_000 - Number'
+new = 'On == HitOn.Snare ? -1 - Number'
 
 [[break]]
 name = "hits do not wait for each other"
@@ -658,8 +658,10 @@ new = 'return true ? (x, y) :'
 [[break]]
 name = "a hit is on nothing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'return on > 0 ? new HitTarget'
-new = 'return true ? new HitTarget'
+old = '''
+if (on == 0)
+                throw new InvalidDataException("A hit is on something.");'''
+new = ''
 
 [[break]]
 name = "an empty list of hits"
