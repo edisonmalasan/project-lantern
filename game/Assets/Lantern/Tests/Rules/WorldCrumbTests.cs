@@ -299,6 +299,50 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(reed.Guest.WakeAim(reed.Body));
             Assert.AreEqual(Refusal.HoldsNoThread, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
             Assert.IsFalse(reed.ToHost.Sent.Any(message => message[0] == 19));
+            // A Guest guessing from the knock, before the Host even sent this Chunk.
+            reed.Guest.Hold(ThreadEnd.OnObject(new Spot(162, Ground)), reed.Body);
+            byte[] guess = (byte[])reed.ToHost.Sent.Last().Clone();
+            guess[guess.Length - 4] = 163;
+            host.Hear(1, guess);
+            Assert.IsTrue(host.ThreadOf(1).IsNothing);
+            Assert.AreEqual(Refusal.NothingThere, LastAnswer(reed));
+        }
+
+        [Test]
+        public void ASecondPressOnTheSameBakerBeginsAgain()
+        {
+            StoppedBaker();
+            Pc wick = JoinedHere(1, 161, With());
+            var end = ThreadEnd.OnObject(Baker);
+            wick.Guest.Hold(end, wick.Body);
+            host.Tick(0.3);
+            wick.Guest.Hold(end, wick.Body);
+            host.Tick(0.5);
+            Assert.AreEqual(3, Life(1).Light);
+            host.Tick(0.8);
+            Assert.AreEqual(2, Life(1).Light);
+        }
+
+        [Test]
+        public void AHealInProgressDoesNotLetTheThreadSpendItsLight()
+        {
+            StoppedBaker();
+            Pc wick = JoinedHere(1, 160, With());
+            host.Hurt(1, 25, HurtFrom.Boss);
+            wick.Guest.Heal(wick.Body);
+            wick.Guest.Hold(ThreadEnd.OnObject(Baker), wick.Body);
+            Assert.IsTrue(wick.Guest.Held.IsNothing);
+            Assert.IsNotNull(Life(1).HealsAt);
+            Assert.AreEqual(3, Life(1).Light);
+        }
+
+        [Test]
+        public void OnlyAStoppedBakerInThePlanCanWake()
+        {
+            objects.Put(new WorldObject(ObjectKind.Crumb, Baker));
+            Pc reed = Joined(1);
+            HoldsNot(reed, ThreadEnd.OnObject(Baker), Refusal.NothingThere);
+            Assert.AreEqual(3, Life(1).Light);
         }
 
         [Test]
