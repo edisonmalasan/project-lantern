@@ -10,6 +10,14 @@ namespace Lantern.Rules
     /// </summary>
     public static class MobDrops
     {
+        internal static void AddPackReward(Loot loot, BadLuck badLuck, Rolls rolls, int luck)
+        {
+            Mob line = Mob.Of(MobKind.NobodysTracks);
+            loot.Things.Add(new Stack(line.Material, 2));
+            if (badLuck.Happens(Odds.OfSpecial(Item.Of(line.Special).Rarity), Counter.Mob(line.Special), rolls, luck))
+                loot.Things.Add(new Stack(line.Special, 1));
+        }
+
         /// <summary>Coins, its material, its second thing if it has them, and its special thing, in this order.</summary>
         public static IReadOnlyList<LootLine> LinesOf(MobKind kind)
         {
@@ -25,6 +33,9 @@ namespace Lantern.Rules
                 lines.Add(new LootLine(mob.Material, mob.MaterialFrom, mob.MaterialTo, Odds.Always));
             if (mob.Second != ItemKind.None)
                 lines.Add(new LootLine(mob.Second, mob.SecondCount, mob.SecondCount, Odds.SecondThing));
+            // The pack rolls its special only at the third defeat.
+            if (kind == MobKind.NobodysTracks)
+                return lines;
             // For whoever caught it: surely, and nobody's bad luck counts.
             if (kind == MobKind.LuckyGulp)
                 lines.Add(new LootLine(mob.Special, 1, 1, Odds.Always));
