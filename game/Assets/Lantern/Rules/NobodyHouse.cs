@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -25,6 +26,12 @@ namespace Lantern.Rules
         private const int InsideFrom = 2, InsideWide = 16, InsideHigh = 8, WakesFrom = 4, WakesTo = 16;
 
         private const int DoorWide = 2, DoorHigh = 3;
+
+        // The line for whoever is outside shows so near before a shutter. And so near counts as against it, or on the floor.
+        private const float HomeInShows = 3, Against = 0.05f;
+
+        /// <summary>So long before the Dim his chimney smokes, in seconds.</summary>
+        public const double SmokesBefore = 180;
 
         /// <summary>whole is BossState.Place: so a Guest's PC, which has no Plan, knows the house too.</summary>
         public NobodyHouse(Area whole)
@@ -68,6 +75,44 @@ namespace Lantern.Rules
                     return ClearFloor(world, own, fromTheLeft: side == 0);
             return null;
         }
+
+        /// <summary>
+        /// For each PC and its own player: somebody outside who walks against a shutter while the house fights comes in.
+        /// walks: the way they are walking, above 0 to the right, below 0 to the left, 0 if they are not: whoever only
+        /// stands beside it stays out. Where they go, or null. Once inside, they are in the fight.
+        /// </summary>
+        public Body? LetIn(World world, BossState now, Body own, int walks)
+        {
+            if (now.Phase != BossPhase.Fighting || !(own.Y - own.Height / 2f < Inside.Y + DoorHigh && own.Y + own.Height / 2f > Inside.Y))
+                return null;
+            bool fromTheLeft = walks > 0 && own.X < Whole.X && own.X + own.Width / 2f >= Whole.X - Against;
+            bool fromTheRight = walks < 0 && own.X > Whole.Right + 1 && own.X - own.Width / 2f <= Whole.Right + 1 + Against;
+            return fromTheLeft || fromTheRight ? ClearFloor(world, own, fromTheLeft) : (Body?)null;
+        }
+
+        /// <summary>
+        /// Whether this PC shows help.home_in: its own player stands on the floor within 3 Blocks before a shutter, and the
+        /// house fights. Nothing is sent for it.
+        /// </summary>
+        public bool ShowsHomeIn(BossState now, Body own, bool stands)
+        {
+            float before = own.X < Whole.X ? Whole.X - own.X : own.X - (Whole.Right + 1);
+            return now.Phase == BossPhase.Fighting && stands && before > 0 && before <= HomeInShows
+                && Math.Abs(own.Y - own.Height / 2f - Inside.Y) <= Against;
+        }
+
+        /// <summary>
+        /// What this PC's view shows, standing still: the whole house for whoever is in the fight. Null: the view follows
+        /// its player, as it does elsewhere.
+        /// </summary>
+        public Area? View(BossState now, Body own) => now.Phase == BossPhase.Fighting && Holds(own) ? Whole : (Area?)null;
+
+        /// <summary>Whether his chimney smokes: in the last 3 minutes of the Bright, until he is beaten.</summary>
+        public static bool Smokes(WorldClock clock, BossState now) =>
+            now.Phase != BossPhase.Beaten && !clock.IsDim && clock.IntoDay >= WorldClock.BrightLasts - SmokesBefore;
+
+        /// <summary>Whether his window is lit: in the Dim, until he is beaten.</summary>
+        public static bool IsLit(WorldClock clock, BossState now) => now.Phase != BossPhase.Beaten && clock.IsDim;
 
         internal static bool IsInTheWayOf(Body body, Area gap)
         {

@@ -291,6 +291,9 @@ namespace Lantern.Tests.Rules
             var near = new WorldObject(ObjectKind.Lamp, At(-4, 0));
             objects.Put(near);
             truth[At(-4, -1)] = new Block(BlockKind.Stone);
+            truth[At(40, -1)] = new Block(BlockKind.Stone);
+            truth[At(40, 0)] = new Block(BlockKind.None);
+            objects.Put(new WorldObject(ObjectKind.Lamp, At(40, 0)));
             Pc reed = Comes(1, 9);
             harbour.Clock.Passes(WorldClock.DimLasts);
             Assert.IsFalse(harbour.Clock.IsDim);
@@ -363,11 +366,11 @@ namespace Lantern.Tests.Rules
             BuildAHouseAtAChunkEdge();
             // A table of two that begins left of the house, in the Chunk before, and reaches into the left doorway.
             truth[At(-1, -1)] = new Block(BlockKind.Stone);
-            var table = new WorldObject(ObjectKind.Table, At(-1, 0));
+            var table = new WorldObject(ItemKind.Table, At(-1, 0));
             objects.Put(table);
             Assert.AreNotEqual(Chunk.Of(At(-1, 0)), Chunk.Of(At(0, 0)));
             // In the other doorway a full chest, and a Block of a player's in front of a wall of theirs.
-            var chest = new WorldObject(ObjectKind.Chest, At(18, 0));
+            var chest = new WorldObject(ItemKind.Chest, At(18, 0));
             objects.Put(chest);
             chest.Chest.Put(0, new Stack(ItemKind.Brick, 7));
             chest.Chest.Put(5, new Stack(ItemKind.Timber, 3));
@@ -403,6 +406,82 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((BlockKind.None, WallKind.BuiltTimber), (truth[At(19, 1)].Kind, truth[At(19, 1)].Wall));
             Assert.AreEqual((1, 1, 7 + 1, 3), (Lies(ItemKind.Table), Lies(ItemKind.Chest), Lies(brick), Lies(ItemKind.Timber)),
                 "nothing a second time");
+        }
+
+        private BossState Quiet => new BossState(NobodyHome.Number, house.Whole, BossPhase.Waiting, 0, 1, 0, 0);
+
+        [Test]
+        public void WhoeverWalksAgainstAShutterFromOutsideComesInAndJoins([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            Comes(1, 9);
+            float against = side == 0 ? -0.4f : 20.4f, away = side == 0 ? -0.6f : 20.6f, inside = side == 0 ? 2.5f : 17.5f;
+            int walks = side == 0 ? 1 : -1;
+            Pc wick = Comes(2, away);
+            BossState heard = wick.Guest.Bosses[NobodyHome.Number];
+            var theirs = new NobodyHouse(heard.Place);
+
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(away), walks), "not yet there");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), 0), "only beside it");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against), -walks), "walking off");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, heard, InHouse(against, 4), walks), "above the door");
+            Assert.IsNull(theirs.LetIn(wick.Guest.World, Quiet, InHouse(against), walks), "no fight");
+            Body? to = theirs.LetIn(wick.Guest.World, heard, InHouse(against), walks);
+            Assert.AreEqual((InHouse(inside).X, InHouse(inside).Y), Where(to));
+
+            Stand(wick, inside);
+            Play(0.5);
+            Assert.AreEqual(2, Home.Players);
+        }
+
+        [Test]
+        public void TheLineForWhoeverIsOutsideShowsWithinThreeBlocksBeforeAShutter([Values(0, 1)] int side)
+        {
+            OpenTheCrookedHouse();
+            Comes(1, 9);
+            float Before(float blocks) => side == 0 ? -blocks : 20 + blocks;
+
+            Assert.IsTrue(house.ShowsHomeIn(Home, InHouse(Before(3)), true));
+            Assert.IsTrue(house.ShowsHomeIn(Home, InHouse(Before(0.5f)), true));
+            Assert.IsFalse(house.ShowsHomeIn(Home, InHouse(Before(3.1f)), true));
+            Assert.IsFalse(house.ShowsHomeIn(Home, InHouse(side == 0 ? 2.5f : 17.5f), true), "gone with the first step inside");
+            Assert.IsFalse(house.ShowsHomeIn(Home, InHouse(Before(1), 2), true), "not on the floor");
+            Assert.IsFalse(house.ShowsHomeIn(Home, InHouse(Before(1)), false), "a Ghost");
+            Assert.IsFalse(house.ShowsHomeIn(Quiet, InHouse(Before(1)), true), "no fight");
+        }
+
+        [Test]
+        public void TheViewShowsTheWholeHouseAndStandsStillForWhoeverIsInTheFight()
+        {
+            OpenTheCrookedHouse();
+            Comes(1, 9);
+
+            foreach (Body own in new[] { InHouse(2.4f), InHouse(17.6f), InHouse(9, 5) })
+                Assert.AreEqual((Area?)house.Whole, house.View(Home, own));
+            foreach (int column in new[] { 6, 13 })
+                Assert.IsTrue(house.Whole.Contains(At(column, 5)), "the hooks");
+            Assert.IsTrue(house.Whole.Contains(At(9, -1)), "and the floor");
+            Assert.IsNull(house.View(Home, InHouse(-3)));
+            Assert.IsNull(house.View(Quiet, InHouse(9)));
+        }
+
+        [Test]
+        public void HisChimneySmokesBeforeTheDimAndHisWindowIsLitInIt()
+        {
+            OpenTheCrookedHouse(isDim: false);
+            var beaten = Quiet.In(BossPhase.Beaten, 0);
+            (bool, bool) Signs(double into, BossState state)
+            {
+                var clock = new WorldClock(into);
+                return (NobodyHouse.Smokes(clock, state), NobodyHouse.IsLit(clock, state));
+            }
+
+            Assert.AreEqual((false, false), Signs(WorldClock.BrightLasts - 181, Quiet));
+            Assert.AreEqual((true, false), Signs(WorldClock.BrightLasts - 180, Quiet));
+            Assert.AreEqual((false, true), Signs(WorldClock.BrightLasts, Quiet));
+            Assert.AreEqual((false, false), Signs(WorldClock.DayLasts, Quiet));
+            Assert.AreEqual((false, false), Signs(WorldClock.BrightLasts - 1, beaten));
+            Assert.AreEqual((false, false), Signs(WorldClock.BrightLasts + 1, beaten));
         }
 
         [Test]

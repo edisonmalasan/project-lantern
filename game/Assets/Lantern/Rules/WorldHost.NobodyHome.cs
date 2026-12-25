@@ -161,8 +161,7 @@ namespace Lantern.Rules
             }
         }
 
-        // The doorways, from the closing step until their ground is back.
-        private bool IsKeptByHome(Spot spot) =>
-            home != null && home.Gaps.Any(gap => gap.Contains(spot)) && (IsHomeFighting || IsLent(spot));
+        // The doorways, from the closing step on. After the fight the shutter itself is in the way until its ground is back.
+        private bool IsKeptByHome(Spot spot) => IsHomeFighting && home.Gaps.Any(gap => gap.Contains(spot));
     }
 }

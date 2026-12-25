@@ -1,0 +1,293 @@
+# Nobody Home, slice 2L-1: the house, the shutters, what comes back, outside (#93, docs/sandbox/ticket-nobody-home.md).
+
+[[break]]
+name = "the cottages are searched"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'plan.Reserved.Where('
+new = 'plan.Houses.Where('
+
+[[break]]
+name = "one hook is enough"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '''
+
+            && hooks.Contains(new Spot(place.X + RightHook, place.Y + HookUp));'''
+new = ';'
+
+[[break]]
+name = "the frame is not asked for"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '(isTurned || HasItsFrame(world, place))'
+new = 'true'
+
+[[break]]
+name = "the frame is asked for after the house has turned"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '(isTurned || HasItsFrame(world, place))'
+new = 'HasItsFrame(world, place)'
+
+[[break]]
+name = "the gaps are compared to blank air"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "drawing[drawing.Length - 1 - up][i] == '=' && (!world.Contains(spot) || world[spot].Kind != BlockKind.Frame)"
+new = "world[spot].Kind != (drawing[drawing.Length - 1 - up][i] == '=' ? BlockKind.Frame : BlockKind.None)"
+
+[[break]]
+name = "of two places one is guessed"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'found.Length == 1 ?'
+new = 'found.Length > 0 ?'
+
+[[break]]
+name = "he wakes at column 3"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'WakesFrom = 4,'
+new = 'WakesFrom = 3,'
+
+[[break]]
+name = "he wakes up to column 17"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'WakesTo = 16;'
+new = 'WakesTo = 17;'
+
+[[break]]
+name = "a won house fights again"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'if (home == null || lasting.WasBeaten(NobodyHome.Number))'
+new = 'if (home == null)'
+
+[[break]]
+name = "he wakes by day though nobody has met him"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '(lasting.Clock.IsDim ||'
+new = '(true ||'
+
+[[break]]
+name = "he does not wake as the Dim begins"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '(lasting.Clock.IsDim ||'
+new = '(lasting.Clock.IsDim && lasting.Clock.IntoDay > WorldClock.BrightLasts + 5 ||'
+
+[[break]]
+name = "he forgets that he was met"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+            lasting.Met(NobodyHome.Number);
+'''
+new = ''
+
+[[break]]
+name = "a shutter fills over a body"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'if (isShut[side] || bodies.Any(body => NobodyHouse.IsInTheWayOf(body, gap)))'
+new = 'if (isShut[side])'
+
+[[break]]
+name = "the shutter is marked as placed"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);'
+new = 'world[spot] = world[spot].Placed(BlockKind.Frame);'
+
+[[break]]
+name = "the shutter has no wall behind it"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);'
+new = 'world[spot] = new Block(BlockKind.Frame);'
+
+[[break]]
+name = "the second doorway stays open"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+for (int side = 0; side < isShut.Length; side++)
+            {
+                Area gap'''
+new = '''
+for (int side = 0; side < 1; side++)
+            {
+                Area gap'''
+
+[[break]]
+name = "the shutters are not remembered as ground"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+                BossFightsOn(NobodyHome.Number, home.Gaps[side]);
+'''
+new = ''
+
+[[break]]
+name = "a platform goes up where a shutter is coming"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'IsHomeFighting && home.Gaps.Any(gap => gap.Contains(spot));'
+new = 'IsHomeFighting && world[spot].Kind != BlockKind.None && home.Gaps.Any(gap => gap.Contains(spot));'
+
+[[break]]
+name = "a solid Block goes up inside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+            BossFills(NobodyHome.Number, home.Inside);
+'''
+new = ''
+
+[[break]]
+name = "a Mob comes inside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '=> IsHomeFighting && home.Holds(mob);'
+new = '=> false;'
+
+[[break]]
+name = "a friend who comes in does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'SetBoss(now.For(homeFight.Players));'
+new = '{ }'
+
+[[break]]
+name = "an empty house stays shut"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'news == BossNews.Healed || '
+new = ''
+
+[[break]]
+name = "it opens at once when nobody is inside"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'HealsAfter = 3;'
+new = 'HealsAfter = 0;'
+
+[[break]]
+name = "they wake at their own lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'homeFight.IsIn).ToList(), LampNearHome());'
+new = 'homeFight.IsIn).ToList());'
+
+[[break]]
+name = "they wake at the farthest lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '.OrderBy(it => Far(it.Spot))'
+new = '.OrderByDescending(it => Far(it.Spot))'
+
+[[break]]
+name = "nobody is moved out of the doorway"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'return ClearFloor(world, own, fromTheLeft: side == 0);'
+new = 'return null;'
+
+[[break]]
+name = "they are moved into a Block"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'if (IsClear(world, InColumn(i)))'
+new = 'if (i >= 0)'
+
+[[break]]
+name = "what was put in a doorway is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'if (block.IsPlaced)'
+new = 'if (block.IsPlaced && spot.X < 0)'
+
+[[break]]
+name = "the doorway loses its wall"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'world[spot] = block.Dug();'
+new = 'world[spot] = default;'
+
+[[break]]
+name = "what was in the chest is paid twice"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'it.Chest.Put(place, default);'
+new = 'loose.Add(it.Chest[place], spot);'
+
+[[break]]
+name = "only the touched Chunk hears that it went"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'TellObjects(Chunk.Of(it.Spot));'
+new = 'TellObjects(Chunk.Of(spot));'
+
+[[break]]
+name = "what stood there is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'objects.Fall(it, loose);'
+new = 'objects.Remove(it);'
+
+[[break]]
+name = "what comes back is buried"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+                MoveOutOfTheWay(side);
+'''
+new = ''
+
+[[break]]
+name = "it is remembered before it is cleared"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+            foreach (Area gap in home.Gaps)
+                ClearOut(gap);
+            for (int side = 0; side < isShut.Length; side++)
+            {
+                isShut[side] = false;
+                // The back wall and the air: all that goes back after the fight.
+                BossFightsOn(NobodyHome.Number, home.Gaps[side]);
+            }
+'''
+new = '''
+            for (int side = 0; side < isShut.Length; side++)
+            {
+                isShut[side] = false;
+                BossFightsOn(NobodyHome.Number, home.Gaps[side]);
+                ClearOut(home.Gaps[side]);
+            }
+'''
+
+[[break]]
+name = "whoever stands beside a shutter is let in"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'walks > 0 &&'
+new = 'walks >= 0 &&'
+
+[[break]]
+name = "the line shows while quiet"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'return now.Phase == BossPhase.Fighting && stands'
+new = 'return stands'
+
+[[break]]
+name = "the line stays inside"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '&& before > 0 && before <= HomeInShows'
+new = '&& before <= HomeInShows'
+
+[[break]]
+name = "the line shows from four Blocks"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'HomeInShows = 3,'
+new = 'HomeInShows = 4,'
+
+[[break]]
+name = "the line shows off the floor"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '''
+
+                && Math.Abs(own.Y - own.Height / 2f - Inside.Y) <= Against;'''
+new = ';'
+
+[[break]]
+name = "the view follows a jump"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '&& Holds(own) ? Whole :'
+new = '&& Holds(own) ? new Area(Whole.X, Whole.Y + (int)own.Y - Inside.Y, Whole.Width, Whole.Height) :'
+
+[[break]]
+name = "the view stands still without a fight"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'now.Phase == BossPhase.Fighting && Holds(own) ?'
+new = 'Holds(own) ?'
+
+[[break]]
+name = "the chimney smokes too early"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'SmokesBefore = 180;'
+new = 'SmokesBefore = 181;'
+
+[[break]]
+name = "the window stays lit when he is beaten"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'now.Phase != BossPhase.Beaten && clock.IsDim;'
+new = 'clock.IsDim;'

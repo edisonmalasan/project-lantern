@@ -397,6 +397,14 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - What a win gives is a `BossPrize`, such as `Uncle.Prize`: call `WorldHost.GivePrize` once at each win, with those who took part (`BossFight.IsIn`). It draws the two cards and remembers what a character gets only once.
 - What is the same for all bosses, such as health for more players, is in `Boss`, and in `BossTurns` that no boss does the same three times and that all are meant in turn: no copies.
 
+### Nobody Home
+
+`docs/sandbox/ticket-nobody-home.md`, boss 3 (#93). In `Lantern/Rules`; so far slice 2L-1: the house, the shutters, what comes back, outside. No stove, health or attack yet, so his `BossState` has health 0. The game does not use it yet.
+
+- The Host drives him by itself (`WorldHost.NobodyHome.cs`): nobody calls `SetBoss` for him. `NobodyHouse.Find` knows the house by the two hooks and the frame in the saved Plan.
+- Each PC moves only its own player, with `new NobodyHouse(state.Place)`: `OutOfTheDoorway` in every step, `LetIn` with the way they walk. Also for the picture: `ShowsHomeIn`, `View`, `Smokes` and `IsLit`. All its moves are still to be wired up.
+- Whoever lets Mobs appear asks `WorldHost.KeepsMobsOut` beside `MobSpawning.MayAppear`.
+
 ### Find each other
 
 Arrows to friends, pings, and the lists of characters and Worlds, so far without a screen. All in `Lantern/Rules`; the numbers are in the sheets (`screens-two.md`, `modes-and-together.md`).
