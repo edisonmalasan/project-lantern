@@ -322,6 +322,7 @@ namespace Lantern.Rules
                 ownHits.Remove(hit);
             Weapons.Flames.Forget(player);
             fires.Forget(player);
+            jars.Forget(player);
             leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
             ForgetLoads(player);
@@ -393,6 +394,7 @@ namespace Lantern.Rules
             FollowTargets();
             TendWhatStands();
             TendJelly();
+            TendJars(passed);
             StepHelpers(passed);
             StepUncles();
             StepBells(passed);

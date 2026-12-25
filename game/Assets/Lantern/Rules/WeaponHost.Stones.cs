@@ -96,7 +96,7 @@ namespace Lantern.Rules
             float reach = weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody
                 : pull ? BellPull.RoundOf(made.Blow)
                 : power.Reach * made.Blow.Size;
-            float most = (shot ? TargetRadius : reach) + Beyond;
+            float most = (shot ? power.Round : reach) + Beyond;
             float across = x - state.X, upwards = y - state.Y;
             if (!(distance <= most && across * across + upwards * upwards <= BatSlack * BatSlack))
                 return HitRefusal.TooFar;

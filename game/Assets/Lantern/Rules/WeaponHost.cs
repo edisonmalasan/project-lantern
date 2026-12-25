@@ -229,7 +229,7 @@ namespace Lantern.Rules
 
             Power power = big ? weapon.Big.Power : attack.Power;
             float distance = shot ? FromFlight(made.Blow, power, target, now) : Gap(target, made.Blow.X, made.Blow.Y);
-            float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
+            float most = (shot ? power.Round : power.Reach * made.Blow.Size) + Beyond;
             // Whom it follows may have run on meanwhile.
             if (follows)
                 most = Math.Min(power.Reach, power.Speed * (float)(Math.Max(0, now - made.Blow.Time) + Ahead)) + 2 * Beyond;

@@ -221,8 +221,8 @@ namespace Lantern.Rules
             if (end.To == ThreadTo.Player)
                 return MayReachFriend(asked, end.Id);
             Refusal refusal = MayReachMob(asked, end.Id);
-            // In its attack a pull does nothing to it, and does not count.
-            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes
+            // In its attack a pull does nothing to it, and does not count. In a jar it stays where it is.
+            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || IsCaught(end.Id)
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }
 

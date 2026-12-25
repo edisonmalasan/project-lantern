@@ -37,7 +37,7 @@ namespace Lantern.Rules
         /// have are drawn from it.
         /// </summary>
         public static readonly BossPrize Prize = new BossPrize(new Stack(ItemKind.BellBronze, 24),
-            new[] { ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.BellPull }, remembered: ItemKind.Reel);
+            new[] { ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.BellPull, ItemKind.UnderGlass }, remembered: ItemKind.Reel);
 
         public static int HealthFor(int players) => Boss.HealthFor(Health, players);
 

@@ -257,6 +257,8 @@ namespace Lantern.Rules
             if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
+            if (Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
+                LandsJar(body, asked.Player);
             if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
             if (answer.Light > 0)
@@ -310,7 +312,7 @@ namespace Lantern.Rules
         // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
         // and fromY how high, for one that is weak from above. byHelper: not a hit of
         // the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
+        private int HurtAlone(HitTarget target, int player, int damage, float? from, bool byHelper, float? fromY)
         {
             switch (target.On)
             {
@@ -371,6 +373,7 @@ namespace Lantern.Rules
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
                 ownHits.Remove(hit);
             jelly.Gone(mob);
+            jars.Gone(HitTarget.Mob(mob));
             MobStops.Gone(mob);
             mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
@@ -431,6 +434,7 @@ namespace Lantern.Rules
                 TellEverybody(AboutFlames());
             }
             TellUncles();
+            TellJars();
             TellPorchLights();
         }
 
@@ -445,6 +449,7 @@ namespace Lantern.Rules
             guest.Send(AboutUncles());
             guest.Send(AboutPorchLights());
             guest.Send(AboutBossFires());
+            guest.Send(AboutJars());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));

@@ -1,0 +1,133 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // Under Glass (#80): the jar over a small Mob, or on the head of whatever is larger, and its rings. The throw is an
+    // ordinary shot. Whoever moves the Mobs hears of it here.
+    public sealed partial class WorldHost
+    {
+        private readonly GlassJars jars = new GlassJars();
+        private JarState[] jarsTold = Array.Empty<JarState>();
+
+        /// <summary>The jars that sit now.</summary>
+        public IReadOnlyList<JarState> Jars => jars.All.Select(jar => jar.State).ToArray();
+
+        /// <summary>
+        /// This Mob sits in a jar (MobAct.InJar). Until MobLetGo it neither walks nor flies nor attacks, and what it had begun
+        /// is over: the Host keeps it as it is, whatever is said of it, and lets it sink to the ground.
+        /// </summary>
+        public event Action<int> MobCaught;
+
+        /// <summary>Whether it sits in a jar. Then do not take it away for being far from everybody (MobPatience).</summary>
+        public bool IsCaught(int mob) => jars.On(HitTarget.Mob(mob))?.Caught != null;
+
+        // A glass of this player has hit it, and it is hurt already. body: what WhatBurns said before the blow.
+        private void LandsJar(HitTarget body, int player)
+        {
+            if (!jars.MayLand(body, player, clock))
+                return;
+            if (body.IsBoss)
+            {
+                if (StillFights(body))
+                    jars.Lands(body, player, null, clock);
+                return;
+            }
+            // The glass may have beaten it.
+            if (body.On != HitOn.Mob || !MobsThere.Has(body.Number))
+                return;
+            int mob = body.Number;
+            MobState it = MobsThere[mob];
+            if (!it.Line.IsSmall || it.Line.Moves == MobMoves.Pipes)
+            {
+                jars.Lands(body, player, null, clock);
+                return;
+            }
+            if (!WallJelly.CanBeStopped(world, it) || !MobStops.MayStop(mob, clock))
+                return;
+            MobState caught = it.Doing(MobAct.InJar, clock);
+            jars.Lands(body, player, caught, clock);
+            MobStops.Stops(mob, clock + UnderGlass.Sits);
+            MobsThere.Set(mob, caught);
+            MobCaught?.Invoke(mob);
+        }
+
+        // Each hit on whoever has a jar, by anybody, hurts it and rings. A ring rings nothing.
+        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
+        {
+            HitTarget body = WhatBurns(target);
+            GlassJar jar = jars.Ring(body, clock);
+            // Before the blow, for that may beat it.
+            Body? there = jar == null ? null : BodyOf(body, player) ?? BodyOf(target, player);
+            int done = HurtAlone(target, player, damage, from, byHelper, fromY);
+            if (there is Body at)
+                RingOut(jar, at, player, byHelper);
+            if (jar?.HitsLeft == 0)
+                Breaks(jar);
+            return done;
+        }
+
+        private void RingOut(GlassJar jar, Body at, int player, bool byHelper)
+        {
+            int wearer = EnemyOf(jar.On);
+            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee())
+            {
+                bool isWearer = enemy == wearer;
+                if (isWearer ? jar.Caught != null : !UnderGlass.Reaches(world, at, body))
+                    continue;
+                // A blow before this one may have beaten it.
+                if (BodyOf(target, player) == null
+                    || !isWearer && target.On == HitOn.Mob && IsGuarded(target.Number, new Body(at.X, at.Y, 0, 0)))
+                    continue;
+                HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.RingDamage, clock), isWearer ? (float?)null : at.X, byHelper,
+                    isWearer ? (float?)null : at.Y);
+            }
+        }
+
+        private void TendJars(double passed)
+        {
+            foreach (GlassJar jar in jars.All.ToArray())
+            {
+                if (GlassJars.IsOver(jar, clock))
+                    Breaks(jar);
+                // Whoever heard of another may have taken it away.
+                else if (jar.Caught is MobState caught && MobsThere.Has(jar.On.Number))
+                {
+                    caught = caught.With(MobsThere[jar.On.Number].Health);
+                    caught = caught.At(caught.X, UnderGlass.SinksTo(world, caught.Room, UnderGlass.Sinks * (float)passed), caught.FacesRight);
+                    jar.Caught = caught;
+                    MobsThere.Set(jar.On.Number, caught);
+                }
+            }
+        }
+
+        // Nothing if it is gone already, with its Mob.
+        private void Breaks(GlassJar jar)
+        {
+            if (!jars.Breaks(jar, clock) || !(jar.Caught is MobState caught))
+                return;
+            int mob = jar.On.Number;
+            MobStops.Stops(mob, clock);
+            MobsThere.Set(mob, caught.With(MobsThere[mob].Health).Doing(MobAct.Rests, clock));
+            MobLetGo?.Invoke(mob);
+        }
+
+        // The whole list, if anything of it changed: there is at most one for each player.
+        private void TellJars()
+        {
+            JarState[] now = jars.All.Select(jar => jar.State).ToArray();
+            if (now.SequenceEqual(jarsTold))
+                return;
+            jarsTold = now;
+            TellEverybody(AboutJars());
+        }
+
+        private byte[] AboutJars() => Messages.Write(MessageKind.Jars, writer =>
+        {
+            writer.Write((byte)jars.All.Count);
+            foreach (GlassJar jar in jars.All)
+                Messages.Write(writer, jar.State);
+        });
+    }
+}

@@ -32,7 +32,10 @@ namespace Lantern.Rules
         /// <summary>It waits with its eyes shut.</summary>
         Sleeps = 11,
         /// <summary>It sits on the ground, and what it flew and attacked with is blown off (OwletMind).</summary>
-        Bare = 12
+        Bare = 12,
+        // 13 to 23 are given out as well.
+        /// <summary>It sits under a jar of Under Glass: it does nothing and hurts nobody.</summary>
+        InJar = 24
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>
