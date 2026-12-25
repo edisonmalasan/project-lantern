@@ -30,7 +30,7 @@ namespace Lantern.Tests.Rules
             List<(int, int, SnareEnd, int?)> over = HearsOfSnares();
             Assert.IsTrue(host.Snare(Uncle.Number, 1));
             Play(0.3);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.3);
             Assert.AreEqual(LifeState.Ghost, Life(1).State);
             Assert.IsNull(host.SnareOf(Uncle.Number));
@@ -51,10 +51,10 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), wick = JoinedHere(2, 164.5f, With());
             HeFights();
             host.Snare(Uncle.Number, 1);
-            host.Hurt(2, 100);
+            host.Hurt(2, 100, HurtFrom.Boss);
             Play(0.3);
             Assert.IsNotNull(host.SnareOf(Uncle.Number), "somebody else fell");
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             host.SetBoss(host.BossNow(Uncle.Number).Value.In(BossPhase.Lost, now));
             host.StartAgain(new[] { 1, 2 }, new Spot(200, Ground));
             HushFights();
@@ -85,7 +85,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (HurtOf.Mob, 0) }, hurts);
             Assert.AreEqual(100, Life(1).Health);
 
-            Assert.IsTrue(host.Hurt(1, Uncle.SlurpDamage), "going in itself does");
+            Assert.IsTrue(host.Hurt(1, Uncle.SlurpDamage, HurtFrom.Boss), "going in itself does");
             Play(1.2);
             reed.Guest.BeHit(strikes[1], before, reed.Body);
             Play(1.2);
@@ -194,7 +194,7 @@ namespace Lantern.Tests.Rules
             truth[hole] = default;
             host.Changed(hole);
             StandsAt(reed, 161.5f, Ground - 0.6f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.3);
             Assert.AreEqual(LifeState.Ghost, Life(1).State);
             host.SetBoss(host.BossNow(Uncle.Number).Value.In(BossPhase.Beaten, now));
@@ -215,7 +215,7 @@ namespace Lantern.Tests.Rules
             for (int deep = 1; deep <= 5; deep++)
                 truth[new Spot(161, Ground - deep)] = default;
             StandsAt(reed, 161.5f, Ground - 4.6f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             reed.Guest.ToLamp(reed.Body);
             Play(0.3);
             Assert.AreEqual(LifeState.Ghost, Life(1).State, "in a fight nobody goes to their lamp");

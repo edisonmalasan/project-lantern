@@ -162,5 +162,5 @@ new = '200),'
 [[break]]
 name = "an older game leaves such a World alone"
 file = "game/Assets/Lantern/Rules/Saves.cs"
-old = 'public const ushort KnownKinds = 4;'
-new = 'public const ushort KnownKinds = 3;'
+old = 'public const ushort KnownKinds = 5;'
+new = 'public const ushort KnownKinds = 4;'

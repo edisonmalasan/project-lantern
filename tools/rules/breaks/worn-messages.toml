@@ -1,0 +1,150 @@
+# Putting on and taking off between the PCs, and what friends see (#76, slice d). How this works: tools/break_rules.py
+
+[[break]]
+name = "friends see what is taken off"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = '''guest.WornTold.Remove(where);
+'''
+new = '''continue;
+'''
+
+[[break]]
+name = "whoever comes in hears what the others wear"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''            TellWornTo(guest);
+'''
+new = ''
+
+[[break]]
+name = "whoever comes in is seen"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'guest.WornVersion == guest.Who.Bag.Version'
+new = 'guest.WornVersion == null | guest.WornVersion == guest.Who.Bag.Version'
+
+[[break]]
+name = "what is the same is not told again"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = '&& told == now'
+new = '&& false'
+
+[[break]]
+name = "a full bag is the reason"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'isThere ? Refusal.NoRoom : Refusal.Changed'
+new = 'Refusal.Changed'
+
+[[break]]
+name = "only a full bag is that reason"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'isThere ? Refusal.NoRoom : Refusal.Changed'
+new = 'Refusal.NoRoom'
+
+[[break]]
+name = "the Host puts it where they ask"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Wear(asked, place, saw, where)'
+new = 'UseBag(asked, asked.Bag.Wear(place, saw))'
+
+[[break]]
+name = "a Ghost may take off"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ''' || kind == MessageKind.TakeOff
+'''
+new = '''
+'''
+
+[[break]]
+name = "a Ghost may put on"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'kind == MessageKind.Wear || kind == MessageKind.TakeOff'
+new = 'kind == MessageKind.TakeOff'
+
+[[break]]
+name = "the Host tells what it changed by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            TellBossesHealth();
+            TellWorn();
+'''
+new = '''            TellBossesHealth();
+'''
+
+[[break]]
+name = "whoever left wears nothing here"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = '''                    worn.Remove(gone);
+'''
+new = ''
+
+[[break]]
+name = "what is taken off is no longer seen"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = 'theirs.Remove(where);'
+new = ';'
+
+[[break]]
+name = "what does not fit there is not believed"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = 'thing != null && !where.Fits(thing)'
+new = 'false'
+
+[[break]]
+name = "what does not fit is not asked for"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = '''if (!where.Fits(thing))
+'''
+new = '''if (false)
+'''
+
+[[break]]
+name = "the place they choose is asked for"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = 'wanted ?? new WearPlace(Item.Of(thing.Kind).Worn)'
+new = 'new WearPlace(Item.Of(thing.Kind).Worn)'
+
+[[break]]
+name = "the place shows as moving when putting on"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = 'place.Number == bagPlace, Worn = where }'
+new = 'place.Number == bagPlace }'
+
+[[break]]
+name = "the place shows as moving when taking off"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = '''new Moving { Worn = where });
+            return Refusal.None;
+        }
+
+        /// <summary>Whether'''
+new = '''new Moving());
+            return Refusal.None;
+        }
+
+        /// <summary>Whether'''
+
+[[break]]
+name = "nothing worn, nothing asked"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = '''Thing thing = character.Bag.Worn(where);
+            if (!IsIn || thing == null)'''
+new = '''Thing thing = character.Bag.Worn(where) ?? ItemKind.LamplighterCoat;
+            if (!IsIn)'''
+
+[[break]]
+name = "nobody asks before they are in"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = '''Thing thing = character.Bag.Worn(where);
+            if (!IsIn || thing == null)'''
+new = '''Thing thing = character.Bag.Worn(where);
+            if (thing == null)'''
+
+[[break]]
+name = "no room for the old piece is the reason"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'may ? Refusal.NoRoom : Refusal.Changed'
+new = 'Refusal.Changed'
+
+[[break]]
+name = "no room is the reason only if it could be worn"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = 'may ? Refusal.NoRoom : Refusal.Changed'
+new = 'Refusal.NoRoom'

@@ -150,6 +150,43 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheFixedPriceOfAHealIsPaidWhenItIsDone()
+        {
+            Vitals one = With(20, light: 2);
+            Assert.IsFalse(one.StartHeal(1), "it costs three");
+            Assert.IsTrue(one.StartHeal(1, 2));
+            Assert.IsTrue(one.Tend(1.8));
+            Assert.AreEqual((40, 0), (one.Health, one.Light));
+
+            // The one before is nearly done, and costs what it cost.
+            one.AddLight(5);
+            Assert.IsTrue(one.StartHeal(3, 2));
+            Assert.IsTrue(one.StartHeal(3.75, 3));
+            Assert.AreEqual((60, 3), (one.Health, one.Light));
+            Assert.IsTrue(one.Tend(4.6));
+            Assert.AreEqual((80, 0), (one.Health, one.Light));
+
+            // A second try does not change the price of the first.
+            one.AddLight(5);
+            Assert.IsTrue(one.StartHeal(6, 2));
+            Assert.IsFalse(one.StartHeal(6.2, 3));
+            one.Tend(6.8);
+            Assert.AreEqual((100, 3), (one.Health, one.Light));
+        }
+
+        [Test]
+        public void WhoeverHasTooLittleLightLeftForThePriceIsNotHealed([Values(2, 3)] int costs)
+        {
+            Vitals one = With(20, light: 3);
+            Assert.IsTrue(one.StartHeal(1, costs));
+            one.AddLight(-(4 - costs));
+            Assert.IsTrue(one.Tend(1.8));
+            Assert.AreEqual((20, costs - 1), (one.Health, one.Light));
+            foreach (int wrong in new[] { 0, -1, 10 })
+                Assert.Throws<ArgumentOutOfRangeException>(() => one.StartHeal(5, wrong));
+        }
+
+        [Test]
         public void AHealIsAFifthOfFullHealthAndNeverMoreThanFull()
         {
             Vitals strong = With(50, light: 3, most: 300);
@@ -227,6 +264,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void FoodGivesHealthButNeverMoreThanTheyMayHave()
+        {
+            Vitals one = With(50);
+            Assert.AreEqual((10, 60), (one.AddHealth(10), one.Health));
+            Assert.AreEqual((0, 60), (one.AddHealth(-5), one.Health), "it hurts nobody");
+            Assert.AreEqual((40, 100), (one.AddHealth(int.MaxValue), one.Health));
+            Assert.AreEqual((0, 100), (one.AddHealth(10), one.Health));
+        }
+
+        [Test]
+        public void FoodDoesNothingForSomebodyWithoutHealth([Values] bool asGhost)
+        {
+            Vitals one = With(0);
+            Assert.AreEqual((0, 0), (one.AddHealth(10), one.Health), "they fall in this step");
+            Assert.IsTrue(one.Falls(asGhost, 10));
+            Assert.AreEqual((0, 0), (one.AddHealth(10), one.Health));
+        }
+
+        [Test]
+        public void AHealGoesOnWhileTheyEatAndCostsNothingIfTheyAreWholeByThen([Values(10, 15)] int food)
+        {
+            Vitals one = With(85, 3);
+            Assert.IsTrue(one.StartHeal(10));
+            Assert.AreEqual(food, one.AddHealth(food));
+            Assert.IsTrue(one.IsHealing);
+            one.Tend(11);
+            Assert.AreEqual((100, food == 10 ? 0 : 3, false), (one.Health, one.Light, one.IsHealing));
+        }
+
+        [Test]
         public void ASpareFlameGivesWhatIsNewOfFullHealth()
         {
             Vitals one = With(50);
@@ -253,7 +320,7 @@ namespace Lantern.Tests.Rules
             {
                 now += random.NextDouble() * 0.4;
                 int light = one.Light;
-                switch (random.Next(9))
+                switch (random.Next(10))
                 {
                     case 0: case 1:
                         if (one.Hurt(random.Next(40), now) && one.Health == 0)
@@ -265,6 +332,7 @@ namespace Lantern.Tests.Rules
                     case 5: if (random.Next(5) == 0) one.Wakes(now); break;
                     case 6: if (random.Next(20) == 0) one.GoesToItsLamp(now); break;
                     case 7: one.AddLight(1); break;
+                    case 8: one.AddHealth(random.Next(-3, 6)); break;
                     default: one.Tend(now); break;
                 }
                 heals += one.Light < light ? 1 : 0;

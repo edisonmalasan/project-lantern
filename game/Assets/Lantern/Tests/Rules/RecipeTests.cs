@@ -17,12 +17,15 @@ namespace Lantern.Tests.Rules
         // those who made the axe before.
         private const string SnipperLine = "Snipper axe and hammer";
 
+        // What the game has already of step 2.
+        private static readonly string[] StepTwo = { "Lamplighter lamp cage", "Lamplighter coat", "Lamplighter boots" };
+
         [Test]
         public void TheRecipesOfTheGameAndOfTheSheetAreTheSame()
         {
             var sheet = new List<string>();
             foreach (Dictionary<string, object> recipe in ((List<object>)Sheet()["recipes"]).Cast<Dictionary<string, object>>())
-                if (recipe.TryGetValue("first_world", out object first) && (bool)first)
+                if (recipe.TryGetValue("first_world", out object first) && (bool)first || StepTwo.Contains((string)recipe["make"]))
                     sheet.Add(Line((string)recipe["make"], Number(recipe["count"]), (string)recipe["at"], Number(recipe["stage"]),
                         ((Dictionary<string, object>)recipe["needs"]).Select(need => (need.Key, Number(need.Value)))));
 
@@ -84,7 +87,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(
                 "Workbench Lamp Platform StrayHand Springbow CandleWax PocketCandle WalkingKettle NineSkips Chest Door Table "
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
-                + "RopeShot Upgrade2 BellPick Popper DinnerBell",
+                + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);
@@ -120,7 +123,7 @@ namespace Lantern.Tests.Rules
                     "Pond on a Stick", "Stay There", "Ten Drops", "Little Uncle" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
-                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter lamp cage", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing" },
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter lamp cage", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing" },
                 Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
             foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
                 foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))

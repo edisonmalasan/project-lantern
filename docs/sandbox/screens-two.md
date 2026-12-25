@@ -255,9 +255,9 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
 | It fits one place (cage, coat, boots, pet, Reel ...) | It goes there at once. What was there comes into the bag, into the place that has just become free, so a full bag never matters |
 | An Accessory, and a place is free | Into the first free one |
 | An Accessory, and none is free, or two of its kind are worn | The Gear page opens with the question *"Swap which one?"*, and only those that may go can be chosen. B leaves all as it was |
-| Special shots, a pet, a ride | The same line with the word that fits: **Load**, **Take along**. The Writer has the last word |
+| Special shots, tools, and all that goes with you (pet, light, ride, cart, Reel) | The same line with the word that fits: **Load**, **Use this one**, **Take along** |
 
-**Wear for looks** (step 3 for cage, coat and boots, step 4 for Accessories) stands under it, and only if the thing can be seen on you. A thing that is only for looks has this line alone, at the top. **For a worn thing** the list begins with **Take off**.
+**Wear for looks** (step 3 for cage, coat and boots, step 4 for Accessories) stands under it, and only if the thing can be seen on you. A thing that is only for looks has this line alone, at the top. **For a worn thing** the list begins with **Take off**; for a loaded shot with **Unload**, for what goes with you with **Put away**. All words with their keys: [the words of the later steps](words-later.md#6-the-bag-and-the-gear-page-steps-1-to-5a).
 
 **This changes the first sheet:** X now sends a thing to the other side (hold X: half of it), and RT is free for turning tabs. Favourite moves into the list. With a mouse, sending is **Ctrl** and click. It was Shift and click, but Shift also dashes, and you can dash while the bag is open.
 
@@ -293,7 +293,7 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
 
 **Thrown away (step 3).** One place at the right end of the bottom row, so it is never beside something you press often. Its rim is dashed, also when it is empty. With something in it, its card says *"Gone when you throw away the next thing."*
 
-- **Bring it back at once:** after throwing away, the frame stays on the place that is now empty, and its card says *"Thrown away: Cap, 12. Press to get it back."* **A (or a click) there, and it is back.** This needs no new button: A on an empty place did nothing before. It ends when the frame moves on.
+- **Bring it back at once:** after throwing away, the frame stays on the place that is now empty, and its card says *"Thrown away: Cap, 12"* and under it *"Press again to get it back."* **A (or a click) there, and it is back.** This needs no new button: A on an empty place did nothing before. It ends when the frame moves on.
 - **Bring it back later:** choose the place itself and press A or click. It goes into the first free place of the bag. If there is none it stays, and the card says so.
 - **Putting something down on it throws it away,** also with the mouse. A favourite is refused, as always.
 - Nothing asks "are you sure?" any more. In steps 1 and 2 the question stays, because the place is not there yet.
@@ -382,7 +382,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 **Seven slots**
 
 - A closed slot is a flat line, not an empty place. Its card says *"Opens after a boss further on"*. The boss's name appears once you have met it.
-- **The kind stands under each slot, as a picture and a word.** With two of a kind worn, a third asks: *"Two of the moving kind already. Swap which one?"*, with the two side by side. It never just refuses.
+- **The kind stands under each slot, as a picture and a word.** With two of a kind worn, a third asks: *"You wear two of this kind already. Swap which one?"*, with the two side by side. It never just refuses.
 - A joined Accessory shows its number of parts, "x4". Its card lists all it does, one line each.
 - Two that use the same press (Glider and wings) ask in the same way.
 
@@ -410,10 +410,10 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 ```
 
 - **Marks on a place:** `=` you see the thing you wear · a flat line, nothing is seen · a thing without a mark is only for looks. The number is its colour. All three also stand in words below.
-- **Seen** has three answers. [Change] shows them where the card stood: first *As worn*, then *Nothing*, then everything in your bag that can be shown there.
+- **Seen** has three answers. [Change] shows them where the card stood: first *What you wear*, then *Nothing*, then everything in your bag that can be shown there.
   - *Nothing* leaves the looks thing where it is, only hidden.
-  - *As worn* puts it back into the bag. If the bag is full it says so, and nothing changes.
-- A pet and a light have only "seen" and "nothing". A ride and a cart are always seen.
+  - *What you wear* puts it back into the bag. If the bag is full it says so, and nothing changes.
+- A pet and a light have only two answers: their own name and *Nothing*. A ride and a cart are always seen.
 - **What cannot be hidden:** your lamp's shape and your flame's colour, because they say who you are; and whatever carries you, while it carries you (wings, paper steps), because friends must see why you fly.
 - **Colour:** choose the thing, then the pot. Each pot has a name, a number and a small pattern, and you try it on before one is used up. There are no pots in red, pink, violet or orange, and the thread itself keeps its own cold colour: only its end piece can be dyed.
 - A looks place opens together with its Accessory place and does nothing but look.
@@ -439,18 +439,18 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 
 - **Armour is explained with a real hit**, the last one you took.
 - **Luck** opens to its list: *"Right lamp +5, while near. Beetle +10, 3:12 left. Together 15."* At the limits it says "50 is the most".
-- **Five shelves.** A third Fight potion asks before you drink it: *"Pushes out Thick Coat, 4:10 left. Drink?"* **Not in a fight:** there it drinks at once and one line says what went. A question in a fight is a trap.
+- **Five shelves.** A third Fight potion asks before you drink it: *"This ends Thick Coat, 4:10 left. Drink it?"* **Not in a fight:** there it drinks at once and one line says what went. A question in a fight is a trap.
 - **Seven rings** appear with the first one you fill. Empty ones have a small hint of shape, no words, until you have touched undo water once.
 
 ### Saved sets (step 4)
 
 **Three sets, one press each: F1, F2, F3.** On a controller hold LB and press the D-pad left, up or right. (The gear sheet says hold View and D-pad; but holding View opens the map.) Your figure turns once, a small 1, 2 or 3 shows, done in half a second.
 
-Not while a boss is awake, nor within 5 seconds of a hit; the *Library Card* allows one change in a boss's fight. Then it says "Not now: something just hit you".
+Not while a boss is awake, nor within 5 seconds of a hit; the *Library Card* allows one change in a boss's fight. Then it says "Not yet. Something has just hit you.", as elsewhere.
 
 **A set holds:** cage, coat, boots, Accessories, the kinds in the four places for special shots, and looks and colours of all these. **Not:** tools, pet, small light, what you ride, cart, Reel.
 
-**"Wear in every set"** is a line in the list of a worn thing (Y or Q). It writes the thing into the same place of all three sets, and its corner shows **"all"** instead of 1, 2 or 3. If another set wears it already in another place, it stays there. If another set has two of its kind already, that set is left as it is and named: *"Set 2 has two of the moving kind already."*
+**"Wear in every set"** is a line in the list of a worn thing (Y or Q). It writes the thing into the same place of all three sets, and its corner shows **"all"** instead of 1, 2 or 3. If another set wears it already in another place, it stays there. If another set has two of its kind already, that set is left as it is and named: *"Set 2 has two of this kind already."*
 
 - **It is not the favourite mark.** A favourite means "never sort, store, sell or throw away this", and people mark their best things in the bag long before they wear them. With one mark for both, the next change of set would leave such a thing on, and nobody would know why.
 - **It is no new rule for the program:** three sets that name the same thing already work (first row below). Wear something else there in one set, and only that set changes.
