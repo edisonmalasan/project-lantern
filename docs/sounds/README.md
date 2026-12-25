@@ -112,7 +112,7 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 | `place-stone` (×3) | 0.20 | 0.09 | -16.9 | -39.0 | 615 | 2% | 93% | 4% | 1% |
 | `place-ore` (×3) | 0.20 | 0.10 | -17.7 | -39.0 | 1383 | 0% | 75% | 23% | 2% |
 | `place-timber` (×3) | 0.20 | 0.10 | -16.6 | -39.0 | 202 | 93% | 6% | 0% | 0% |
-| `place-brick` (×3) | 0.20 | 0.07 | -16.7 | -39.0 | 1148 | 0% | 95% | 5% | 0% |
+| `place-brick` (×3) | 0.20 | 0.07 | -16.0 | -39.2 | 892 | 0% | 99% | 1% | 0% |
 | `place-soil` (×3) | 0.20 | 0.09 | -16.9 | -39.0 | 582 | 46% | 50% | 4% | 0% |
 | `place-loose` (×3) | 0.20 | 0.12 | -20.5 | -39.0 | 2853 | 0% | 30% | 50% | 20% |
 | `place-glass` (×3) | 0.20 | 0.08 | -20.0 | -39.0 | 2553 | 0% | 1% | 83% | 17% |
@@ -121,13 +121,13 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 
 | | stone | ore | timber | brick | soil | loose | glass |
 |---|---|---|---|---|---|---|---|
-| **stone** | 2.5 | 7.9 | 13.5 | 9.1 | 10.3 | 9.8 | 14.8 |
-| **ore** | 7.9 | 1.5 | 16.7 | 8.0 | 13.3 | 7.5 | 12.1 |
-| **timber** | 13.5 | 16.7 | 1.7 | 16.4 | 8.6 | 19.0 | 19.6 |
-| **brick** | 9.1 | 8.0 | 16.4 | 1.4 | 13.9 | 10.1 | 13.5 |
-| **soil** | 10.3 | 13.3 | 8.6 | 13.9 | 1.6 | 15.2 | 19.5 |
-| **loose** | 9.8 | 7.5 | 19.0 | 10.1 | 15.2 | 0.9 | 10.2 |
-| **glass** | 14.8 | 12.1 | 19.6 | 13.5 | 19.5 | 10.2 | 1.8 |
+| **stone** | 2.5 | 7.9 | 13.5 | 8.1 | 10.3 | 9.8 | 14.8 |
+| **ore** | 7.9 | 1.5 | 16.7 | 8.6 | 13.3 | 7.5 | 12.1 |
+| **timber** | 13.5 | 16.7 | 1.7 | 14.9 | 8.6 | 19.0 | 19.6 |
+| **brick** | 8.1 | 8.6 | 14.9 | 1.4 | 12.8 | 12.6 | 16.3 |
+| **soil** | 10.3 | 13.3 | 8.6 | 12.8 | 1.6 | 15.2 | 19.5 |
+| **loose** | 9.8 | 7.5 | 19.0 | 12.6 | 15.2 | 0.9 | 10.2 |
+| **glass** | 14.8 | 12.1 | 19.6 | 16.3 | 19.5 | 10.2 | 1.8 |
 
 **The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
 
@@ -139,7 +139,7 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 | `bell-snare-warning` | 86% | 79% (soil) |
 <!-- end: placing -->
 
-**What we saw in the numbers:** each material keeps its place from digging, but lower and duller, and with a short rub before the knock. Second version: only brick is new, and any two materials are at least 7 dB apart. Stone, ore and brick are still among the nearest. There is no sound for "not here": that will be *Refused* from the fourth file.
+**What we saw in the numbers:** each material keeps its place from digging, but lower and duller, and with a short rub before the knock. Third version: only brick is new, a little lower, so that setting a brick down no longer sounds like hitting one (7 dB apart, it was 3). Any two materials are at least 7 dB apart. There is no sound for "not here": that will be *Refused* from the fourth file.
 
 **Questions for your ears:**
 
@@ -237,7 +237,7 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 ## 5. The first six Mobs, and the Stray Hand
 
 <!-- made: mobs -->
-`5-mobs.wav`: 35.7 s, peak -2.5 dB, -21.0 LUFS.
+`5-mobs.wav`: 38.8 s, peak -2.5 dB, -20.6 LUFS.
 
 | At second | You hear |
 |---|---|
@@ -247,22 +247,23 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 | 9.1 | **Silt Diver:** bubbles, one last large one, **then silence: that is the warning**. Then two hits on it, and it is beaten (metal) |
 | 13.5 | **Moth Lamp:** paper rustles. Then two hits on it, and it is beaten (cloth) |
 | 16.1 | **Button Thief:** a giggle behind you; then it runs. Then two hits on it, and it is beaten (cloth) |
-| 20.5 | **Guess:** the six warnings without their names, in another order |
-| 26.7 | **Stray Hand,** six swings on the beat: a soft tick when you may strike again, and every third is the strong one |
-| 29.3 | **All at once,** as loud as in the game: stone is dug, the Stray Hand strikes, and the six warn: Trundler, Wick Snipper, Downpipe, Silt Diver, Moth Lamp, Button Thief |
+| 20.5 | **Button Thief** again: its three giggles, which take turns |
+| 23.6 | **Guess:** the six warnings without their names, in another order |
+| 29.8 | **Stray Hand,** six swings on the beat: a soft tick when you may strike again, and every third is the strong one |
+| 32.4 | **All at once,** as loud as in the game: stone is dug, the Stray Hand strikes, and the six warn: Trundler, Wick Snipper, Downpipe, Silt Diver, Moth Lamp, Button Thief |
 
 **Measured** (takes of one sound are averaged, the peak is the highest):
 
 | File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
 |---|---|---|---|---|---|---|---|---|---|
 | `trundler-warning` | 0.60 | 0.60 | -9.5 | -23.0 | 470 | 50% | 50% | 0% | 0% |
-| `wick-snipper-warning` | 0.50 | 0.50 | -8.8 | -23.0 | 6302 | 0% | 0% | 27% | 73% |
+| `wick-snipper-warning` | 0.50 | 0.50 | -11.7 | -23.0 | 3262 | 0% | 36% | 56% | 7% |
 | `downpipe-warning` | 0.70 | 0.70 | -11.8 | -23.0 | 360 | 99% | 1% | 0% | 0% |
-| `moth-lamp-warning` | 0.60 | 0.60 | -12.8 | -23.0 | 2222 | 0% | 40% | 58% | 3% |
-| `button-thief-warning` | 0.80 | 0.79 | -14.2 | -23.0 | 646 | 0% | 95% | 5% | 0% |
+| `moth-lamp-warning` | 0.60 | 0.60 | -10.3 | -23.0 | 2243 | 3% | 34% | 61% | 2% |
+| `button-thief-warning` (×3) | 0.80 | 0.79 | -12.8 | -23.0 | 644 | 0% | 95% | 5% | 0% |
 | `silt-diver-warning` | 0.80 | 0.12 | -9.0 | -25.0 | 436 | 85% | 15% | 0% | 0% |
 | `silt-diver-bubbles` | 1.60 | 1.60 | -17.6 | -31.0 | 1028 | 0% | 100% | 0% | 0% |
-| `downpipe-runs` | 0.90 | 0.85 | -12.8 | -31.0 | 407 | 75% | 25% | 0% | 0% |
+| `downpipe-runs` | 0.90 | 0.84 | -12.3 | -31.0 | 777 | 7% | 76% | 17% | 0% |
 | `button-thief-runs` | 0.80 | 0.72 | -13.6 | -31.0 | 990 | 1% | 92% | 7% | 0% |
 | `mob-wood-hit` (×2) | 0.18 | 0.06 | -12.0 | -34.0 | 350 | 70% | 29% | 1% | 0% |
 | `mob-wood-beaten` | 0.60 | 0.36 | -9.0 | -28.9 | 308 | 74% | 25% | 1% | 0% |
@@ -275,35 +276,48 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 
 **The warnings,** counted only while they sound (less than 20 dB under their loudest moment), over stone being dug and the Stray Hand together, from twelve different moments of both. On top means 6 dB in some third of an octave.
 
-| Warning | Attack in the sheet, s | Sound ends, s | On top, mean | On top, worst |
-|---|---|---|---|---|
-| `trundler-warning` | 0.60 | 0.60 | 99% | 96% |
-| `wick-snipper-warning` | 0.50 | 0.49 | 91% | 85% |
-| `downpipe-warning` | 0.70 | 0.70 | 97% | 90% |
-| `silt-diver-warning` | 0.80 | 0.12, then silence to 0.80 | 100% | 100% |
-| `moth-lamp-warning` | 0.60 | 0.60 | 96% | 92% |
-| `button-thief-warning` | 0.80 | 0.79 | 100% | 100% |
+| Warning | Attack in the sheet, s | Sound ends, s | On top, mean | On top, worst | Middle, first to last quarter, Hz | Last quarter against the loudest before, dB |
+|---|---|---|---|---|---|---|
+| `trundler-warning` | 0.60 | 0.60 | 99% | 96% | 408 to 710 | +1.8 |
+| `wick-snipper-warning` | 0.50 | 0.50 | 95% | 90% | 3142 to 3433 | +0.1 |
+| `downpipe-warning` | 0.70 | 0.70 | 97% | 90% | 265 to 408 | +0.9 |
+| `silt-diver-warning` | 0.80 | 0.12, then silence to 0.80 | 100% | 100% | 420 to 538 | -11.3 |
+| `moth-lamp-warning` | 0.60 | 0.60 | 97% | 92% | 1716 to 2461 | +1.0 |
+| `button-thief-warning` | 0.80 | 0.79 | 100% | 100% | 580 to 670 | +0.4 |
 
-**How far apart the warnings are, in dB:**
+**How far apart the warnings are, in dB,** always the two takes that are nearest:
 
 | | trundler | wick-snipper | downpipe | silt-diver | moth-lamp | button-thief |
 |---|---|---|---|---|---|---|
-| **trundler** | – | 20.6 | 10.4 | 8.9 | 18.3 | 14.1 |
-| **wick-snipper** | 20.6 | – | 19.7 | 19.1 | 13.7 | 18.4 |
-| **downpipe** | 10.4 | 19.7 | – | 10.0 | 20.7 | 18.3 |
-| **silt-diver** | 8.9 | 19.1 | 10.0 | – | 18.3 | 15.2 |
-| **moth-lamp** | 18.3 | 13.7 | 20.7 | 18.3 | – | 12.0 |
-| **button-thief** | 14.1 | 18.4 | 18.3 | 15.2 | 12.0 | – |
-| **Slam (Bell)** | 12.7 | 18.6 | 12.4 | 15.1 | 14.5 | 14.2 |
-| **Sweep (Bell)** | 11.6 | 17.2 | 13.5 | 12.2 | 13.2 | 11.7 |
-| **Toll (Bell)** | 10.6 | 19.1 | 15.2 | 13.5 | 12.9 | 10.8 |
-| **Snare (Bell)** | 11.0 | 17.9 | 13.2 | 10.1 | 15.6 | 9.4 |
+| **trundler** | – | 18.1 | 10.4 | 8.9 | 15.5 | 12.8 |
+| **wick-snipper** | 18.1 | – | 20.1 | 17.2 | 10.4 | 14.8 |
+| **downpipe** | 10.4 | 20.1 | – | 10.0 | 17.9 | 17.1 |
+| **silt-diver** | 8.9 | 17.2 | 10.0 | – | 15.6 | 13.0 |
+| **moth-lamp** | 15.5 | 10.4 | 17.9 | 15.6 | – | 10.6 |
+| **button-thief** | 12.8 | 14.8 | 17.1 | 13.0 | 10.6 | – |
+| **Slam (Bell)** | 12.7 | 15.5 | 12.4 | 15.1 | 12.8 | 13.8 |
+| **Sweep (Bell)** | 11.6 | 14.5 | 13.5 | 12.2 | 8.6 | 10.2 |
+| **Toll (Bell)** | 10.6 | 14.3 | 15.2 | 13.5 | 9.5 | 9.9 |
+| **Snare (Bell)** | 11.0 | 15.9 | 13.2 | 10.1 | 14.0 | 8.5 |
+| **Glass, a blow** | 19.6 | 10.2 | 18.6 | 18.0 | 14.5 | 17.1 |
+| **Glass breaks** | 20.8 | 9.7 | 20.0 | 19.4 | 13.3 | 17.0 |
+| **Glass set down** | 20.4 | 9.6 | 19.7 | 19.1 | 11.7 | 15.8 |
+| **Stray Hand's tick** | 19.5 | 9.9 | 18.5 | 17.8 | 14.5 | 16.7 |
+| **Any Rarity** | 15.7 | 11.3 | 17.0 | 14.6 | 11.5 | 12.2 |
+| **Picking up** | 11.6 | 14.3 | 13.8 | 10.8 | 14.1 | 7.6 |
+| **Crafting** | 10.6 | 17.8 | 8.0 | 8.1 | 14.3 | 12.7 |
+| **Refused** | 6.8 | 18.4 | 5.1 | 6.9 | 15.6 | 14.2 |
+| **Any Block** | 6.3 | 8.2 | 7.5 | 8.5 | 6.7 | 5.8 |
+| **Downpipe's run** | 10.0 | 14.9 | 15.2 | 13.6 | 10.5 | 9.4 |
 <!-- end: mobs -->
 
 **What we saw in the numbers:**
 
-- All six warnings meet the Game Director's aims: each ends within 0.02 s of the time in its sheet, each is on top in more than 90% of its moments on average, and any two are at least 8.9 dB apart, the Bell's four included.
-- The weakest is the Wick Snipper: 91% on average, but 85% when it begins at the worst moment. It lies very high, so it may be the hardest to hear on small speakers.
+- **This is the second version of file 5; the first is gone, so listen to this one.** New are the Wick Snipper, the Moth Lamp, the Downpipe's run, and two more giggles for the Button Thief. The guessing part has a new order.
+- All six warnings meet the Game Director's aims: each ends within 0.02 s of the time in its sheet, each is on top in at least 90% of its moments even at the worst start, and any two are at least 8.5 dB apart, the Bell's four included.
+- The Wick Snipper is lower and has less hiss: 7% of it lies above 5000 Hz (it was 73%), and it is nearly 10 dB from every sound of glass (it was 3). It is still a sharp sound, as shears are.
+- The Moth Lamp now climbs and is loudest at its end, so you can hear when it strikes.
+- The nearest things to a warning: the Downpipe and the Trundler to *Refused* (5 and 7 dB, but that is two quick taps after your own button), and the Button Thief to a stone set down (6 dB, but that is one knock and no laugh).
 - The Silt Diver's sign is short and then there is nothing. Numbers can show that the sign is heard, but not that you understand the silence.
 - The swings hit with the three blade sounds the game has today. Only the tick and the third stroke are new.
 - Not made yet: the sound of a Mob's own strike (`mob-wood-strike` and the others), so in *All at once* a warning ends and no blow follows.
@@ -313,12 +327,12 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 
 1. *Guess:* can you say which Mob it is without looking? The right answers are at the end of this page. The Silt Diver comes there without its bubbles before.
 2. *Silt Diver:* did the silence make you want to jump away, or did you only think that it had gone?
-3. Is any of the six annoying? You will hear them hundreds of times. The Wick Snipper's rasp and the Button Thief's giggle are the ones to watch.
+3. Is any of the six annoying? You will hear them hundreds of times. The Wick Snipper's rasp and the Button Thief's giggles are the ones to watch. Do three giggles help?
 4. *Stray Hand:* does the soft tick help you to find the beat, or does it disturb? Is the third swing clearly the strong one?
 5. *All at once:* can you still hear each warning? And did you take any of them for one of the Bell's (end of file 1)?
 
 <details><summary>The right answers to <i>Guess</i></summary>
 
-Moth Lamp, Trundler, Button Thief, Wick Snipper, Silt Diver, Downpipe.
+Wick Snipper, Downpipe, Moth Lamp, Silt Diver, Trundler, Button Thief.
 
 </details>
