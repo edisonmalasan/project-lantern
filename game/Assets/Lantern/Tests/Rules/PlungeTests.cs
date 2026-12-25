@@ -98,14 +98,15 @@ namespace Lantern.Tests.Rules
         public void ItHurtsWhoIsUnderItOnceHoweverLongTheFramesAre([Values(0.02, 2)] double frame)
         {
             var plunge = new Plunge(Shape, Hanging);
-            int under = 0, beside = 0;
+            int under = 0, beside = 0, inTheAir = 0;
             for (double left = 2; left > 0; left -= frame)
             {
                 plunge.Passes(world, frame);
                 under += plunge.TryHit(1, Player(21.1f)) ? 1 : 0;
                 beside += plunge.TryHit(2, Player(21.3f)) ? 1 : 0;
+                inTheAir += plunge.TryHit(3, Player(21.1f, feet: 6)) ? 1 : 0;
             }
-            Assert.AreEqual((1, 0), (under, beside));
+            Assert.AreEqual((1, 0, 1), (under, beside, inTheAir));
         }
 
         [Test]
