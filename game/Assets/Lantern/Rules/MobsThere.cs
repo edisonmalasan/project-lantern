@@ -33,13 +33,13 @@ namespace Lantern.Rules
         Sleeps = 11,
         /// <summary>It sits on the ground, and what it flew and attacked with is blown off (OwletMind).</summary>
         Bare = 12,
-        // 13 and 14 are the Sand Gulp's.
+        // 13 to 16 are the Sand Gulp's and the Loose End's.
         /// <summary>It strikes, and slides on from where it comes down (FrostLeap). All else is as with Strikes.</summary>
-        Slides = 15,
+        Slides = 17,
         /// <summary>It flies, open: it has the numbers of Mob.Open, and hurts nobody.</summary>
-        Flies = 16,
+        Flies = 18,
         /// <summary>It falls as when it Strikes, but nobody was warned and it hurts nobody.</summary>
-        Drops = 17
+        Drops = 19
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>

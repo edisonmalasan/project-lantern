@@ -94,6 +94,7 @@ namespace Lantern.Tests.Rules
             slide.Passes(world, 0.1);
             Assert.IsTrue(slide.IsOver);
             Assert.AreEqual(slide.Under.Left, slide.Under.Right, 0.001f);
+            Assert.IsFalse(slide.Meets(slide.Body), "It did not slide into anybody.");
         }
 
         [Test]
@@ -199,6 +200,8 @@ namespace Lantern.Tests.Rules
             Ice(15);
             Assert.IsTrue(EndsOnIce(Ram));
             Assert.IsTrue(EndsOnIce(Ram, right: false, from: 25.5f));
+            // Where the wall stops it there is ice too.
+            Ice(14);
             world[new Spot(16, 1)] = world[new Spot(16, 2)] = new Block(BlockKind.Stone);
             Assert.IsFalse(EndsOnIce(Ram), "It does not get there.");
         }

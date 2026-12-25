@@ -69,8 +69,8 @@ new = "HighestCeiling = 15"
 [[break]]
 name = "it hangs where it has no room"
 file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
-old = "!MobWalking.HasRoom(world, Its, at) || "
-new = ""
+old = "for (int high = 0; high <= HighestCeiling"
+new = "for (int high = 2; high <= HighestCeiling"
 
 [[break]]
 name = "it hangs from clear ice"

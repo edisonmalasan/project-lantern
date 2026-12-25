@@ -141,8 +141,8 @@ new = "HurtsFor = 2.5f;"
 [[break]]
 name = "it hurts all along"
 file = "game/Assets/Lantern/Rules/Slide.cs"
-old = "if (before < HurtsFor)"
-new = "if (true)"
+old = "if (before < HurtsFor && gone > before)"
+new = "if (gone > before)"
 
 [[break]]
 name = "a long frame hurts further"
@@ -383,3 +383,15 @@ name = "it stops before the slide is over"
 file = "game/Assets/Lantern/Rules/Rush.cs"
 old = "slides >= Slide.Takes"
 new = "slides >= 0.7"
+
+[[break]]
+name = "Stay There pushes it in its slide"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = " || it.Act == MobAct.Slides"
+new = ""
+
+[[break]]
+name = "a slide that goes nowhere hurts"
+file = "game/Assets/Lantern/Rules/Slide.cs"
+old = " && gone > before"
+new = ""
