@@ -819,3 +819,9 @@ name = "the number of the stove door changes"
 file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
 old = 'Door = 1,'
 new = 'Door = 4,'
+
+[[break]]
+name = "a shut door is open to the Gust"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = ' && !objects.IsShutDoor(spot))'
+new = ')'

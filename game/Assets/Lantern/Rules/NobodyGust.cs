@@ -63,16 +63,18 @@ namespace Lantern.Rules
         private readonly NobodyHouse house;
         private readonly NobodyGust gust;
         private readonly World world;
+        private readonly WorldObjects objects;
         private readonly Func<Spot, bool> isUnknown;
         private bool isHit, isCarried;
 
-        /// <summary>world: what this PC knows of the ground. isUnknown is ArrivedChunks.IsUnknown on a Guest's PC, and null on
+        /// <summary>world and objects: what this PC knows of the ground and what stands on it. isUnknown is ArrivedChunks.IsUnknown on a Guest's PC, and null on
         /// the Host's.</summary>
         public GustRide(NobodyHouse house, NobodyGust gust, World world, WorldObjects objects, Func<Spot, bool> isUnknown = null)
         {
             this.house = house;
             this.gust = gust;
             this.world = world;
+            this.objects = objects;
             this.isUnknown = isUnknown;
         }
 
@@ -116,7 +118,7 @@ namespace Lantern.Rules
 
         private static Body At(Body body, float x) => new Body(x, body.Y, body.Width, body.Height);
 
-        // How far towards x this body gets before a solid Block is in its way. The Gust breaks nothing, so what was built
+        // How far towards x this body gets before a solid Block or a shut door is in its way. The Gust breaks nothing, so what was built
         // in the room stands.
         private float BeforeABlock(Body body, float x)
         {
@@ -138,7 +140,7 @@ namespace Lantern.Rules
         private bool IsInTheWay(Body body, Spot spot)
         {
             BlockShape shape = BlockShape.Full;
-            if (isUnknown?.Invoke(spot) != true)
+            if (isUnknown?.Invoke(spot) != true && !objects.IsShutDoor(spot))
             {
                 if (!world[spot].IsSolid)
                     return false;
