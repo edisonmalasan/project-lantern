@@ -134,18 +134,7 @@ namespace Lantern.Rules
             foreach (Way way in plan.Ways)
                 if (!way.IsShaft)
                     places.AddRange(PlacesOn(new[] { way.Space }));
-            places.AddRange(PlacesInBurrows());
             Spread(chance, FindKind.Pot, wanted - (plan.Finds.Count - before), places);
-        }
-
-        // Not in the dens, which are kept free.
-        private List<Spot> PlacesInBurrows()
-        {
-            var floors = new List<Area>();
-            for (int x = 0; burrowFloor != null && x < recipe.Width; x++)
-                if (burrowFloor[x] > 0 && !IsReserved(new Spot(x, burrowFloor[x])))
-                    floors.Add(new Area(x, burrowFloor[x], 1, 1));
-            return PlacesOn(floors);
         }
 
         private bool IsFarFromFlames(Spot spot) =>
