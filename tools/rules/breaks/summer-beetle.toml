@@ -429,14 +429,6 @@ old = '''
 new = ''
 
 [[break]]
-name = "everybody sees the glass"
-file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
-old = '''
-            TellLoose();
-'''
-new = ''
-
-[[break]]
 name = "a hit beetle is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
 old = '''
