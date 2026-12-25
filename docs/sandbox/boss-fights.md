@@ -234,6 +234,8 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 
 *Soft Landing* and his four weapons are Ticking, stage 2.
 
+**Each weapon exactly:** [his four weapons](uncle-weapons.md).
+
 ### Soft Landing, exactly
 
 By the Game Designer, 2026-12-25. First guesses, not played. **Falling never hurts anybody in our game,** in no World and no mode. So this is no protection. It is a new way to move, of the kind *moving*.
