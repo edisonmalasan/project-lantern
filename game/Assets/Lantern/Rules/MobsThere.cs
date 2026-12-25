@@ -125,6 +125,14 @@ namespace Lantern.Rules
             }
         }
 
+        /// <summary>
+        /// What a hit of so much takes from it. from: the column it came from, which its back and its front may care about;
+        /// null if there is none.
+        /// </summary>
+        public int DamageFrom(int damage, float? from) => Act == MobAct.Rests && (FacesRight ? from > X : from < X)
+            ? damage * Line.HollowFront
+            : Line.DamageFrom(damage, fromBehind: FacesRight ? from < X : from > X);
+
         /// <summary>If that makes it lower, its feet stay where they are.</summary>
         public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,
             FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);

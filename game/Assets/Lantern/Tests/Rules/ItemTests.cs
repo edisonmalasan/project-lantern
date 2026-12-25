@@ -17,7 +17,7 @@ namespace Lantern.Tests.Rules
                     "MossWool=68", "RootHorn=69", "HardHead=70", "PatchCloth=71", "TurnipLantern=72", "TurnipGrin=73", "Velvet=74", "DirtyFingernails=75", "Acorn=76",
                     "SoftLanding=77", "PondOnAStick=78", "StayThere=79", "TenDrops=80", "LittleUncle=81", "Boat=82", "AppleTree=83",
                     "LamplighterCoat=84", "LamplighterBoots=85", "RestPotion=86", "SleepyBells=87",
-                    "Fur=110", "OneMoreCoat=111" },
+                    "Fur=110", "OneMoreCoat=111", "SnowRoller=112" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 

@@ -306,7 +306,7 @@ namespace Lantern.Rules
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = it.Line.DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
+                    damage = it.DamageFrom(damage, from);
                     MobState left = it.With(Math.Max(0, it.Health - damage));
                     // With another attack it ends what it was at: the general stands up, and the lance is gone.
                     if (left.Line.Attack != it.Line.Attack)

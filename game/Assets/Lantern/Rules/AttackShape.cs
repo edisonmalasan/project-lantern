@@ -84,6 +84,13 @@ namespace Lantern.Rules
         public SwingShape(float far, float lasts) : base(far, 0, Above0(lasts, nameof(lasts))) { }
     }
 
+    /// <summary>Two things thrown one after the other: RollingBalls says when, and SnowBall how each flies.</summary>
+    public sealed class ThrowShape : AttackShape
+    {
+        /// <summary>Its danger lasts from the first throw to the second.</summary>
+        public ThrowShape(float far, float speed, float between) : base(far, Above0(speed, nameof(speed)), Above0(between, nameof(between))) { }
+    }
+
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>
     public sealed class LeapShape : AttackShape
     {
