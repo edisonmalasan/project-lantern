@@ -19,7 +19,7 @@ namespace Lantern.Tests.Rules
         private const int Newer = 9;
 
         /// <summary>How a World's file ends in its first hour when no boss has lost, before the check number.</summary>
-        internal static readonly byte[] NoneYet = new byte[8].Concat(Part(new WorldBosses(new WorldClock()).Pack())).Concat(new byte[2]).ToArray();
+        internal static readonly byte[] NoneYet = new byte[8].Concat(Part(new WorldBosses(new WorldClock()).Pack())).Concat(new byte[4]).ToArray();
 
         // Columns 5 to 14, rows 5 to 14. The highest Blocks are in row 9.
         private static readonly Area Place = new Area(5, 5, 10, 10), Elsewhere = new Area(20, 5, 10, 10);
@@ -160,8 +160,8 @@ namespace Lantern.Tests.Rules
             Fight(HostOf(saved), Uncle.Number, Place);
             Dig(saved, 8, 9);
             byte[] sixth = FileOf(saved);
-            // Of the ground: how many bosses, which, how many Spots, and one of 10 bytes.
-            sixth = sixth.SkipLast(4 + 2 + 2 + 4 + 10 + 4 + saved.Bosses.Pack().Length + 8).ToArray();
+            // How many have something to stand there. Of the ground: how many bosses, which, how many Spots, and one of 10 bytes.
+            sixth = sixth.SkipLast(4 + 2 + 2 + 2 + 4 + 10 + 4 + saved.Bosses.Pack().Length + 8).ToArray();
             sixth[5] = 6;
 
             foreach (SavedWorld opened in new[] { Open(Closed(sixth)), Open(Convert.FromBase64String(LandFactsTests.SixthWorld)) })
@@ -234,6 +234,7 @@ namespace Lantern.Tests.Rules
             NeverAte(Meals(4, 0, 0), "he ate tomorrow");
             NeverAte(Meals(-1, 0, 0), "he ate before the World began");
             NeverAte(Meals(0, 2, 0), "neither fed nor not");
+            NeverAte(Meals(0, 1, 1, ItemKind.Honey), "fed, and not all of it eaten");
             NeverAte(Meals(0, 0, 2, ItemKind.Honey), "one thing too few");
             NeverAte(Meals(0, 0, 0, ItemKind.Honey), "one thing too many");
             NeverAte(Meals(0, 0, 2, ItemKind.Honey, ItemKind.Honey), "the same thing twice");
@@ -255,7 +256,7 @@ namespace Lantern.Tests.Rules
             Dig(saved, 8, 9);
             byte[] start = FileOf(saved).SkipLast(4 + NoneYet.Length).ToArray(), nobody = Part(new WorldBosses(new WorldClock()).Pack()).ToArray();
             byte[] With(double time, int count, params byte[][] grounds) =>
-                Closed(start.Concat(BitConverter.GetBytes(time)).Concat(nobody).Concat(Two(count)).Concat(grounds.SelectMany(ground => ground)));
+                Closed(start.Concat(BitConverter.GetBytes(time)).Concat(nobody).Concat(Two(count)).Concat(grounds.SelectMany(ground => ground)).Concat(Two(0)));
             byte[] good = With(77.5, 2, Ground(Uncle.Number, 1, Was(8, 9)), Ground(Newer, 1, Was(8, 9, (int)BlockKind.Brick, 0, 1, 11)));
             Assert.AreEqual(BodyOf(good), BodyOf(Open(good)), "This is how it is written.");
             Assert.AreEqual(77.5, Open(good).Clock.Time);
@@ -284,16 +285,45 @@ namespace Lantern.Tests.Rules
             Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 5_000_000);
         }
 
+        private static byte[] ToStand(int boss, int count, params byte[][] things) => Ground(boss, count, things);
+
+        private static byte[] It(ItemKind kind, int x, int y) => Two((int)kind).Concat(Two(x)).Concat(Two(y)).ToArray();
+
+        [Test]
+        public void WhatIsToStandAgainIsReadWholeOrNotAtAll()
+        {
+            byte[] start = FileOf(saved).SkipLast(4 + 2).ToArray();
+            byte[] With(int count, params byte[][] bosses) => Closed(start.Concat(Two(count)).Concat(bosses.SelectMany(boss => boss)));
+            byte[] good = With(2, ToStand(Uncle.Number, 2, It(ItemKind.Boat, 8, 10), It(ItemKind.AppleTree, 39, 34)), ToStand(Newer, 1, It(ItemKind.Chair, 0, 0)));
+            Assert.AreEqual(BodyOf(good), BodyOf(Open(good)), "This is how it is written.");
+
+            void Damaged(byte[] file, string what) =>
+                Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => Open(file), what).Why, what);
+            byte[] boat = It(ItemKind.Boat, 8, 10);
+            Damaged(With(1), "things of nobody");
+            Damaged(With(0, ToStand(2, 1, boat)), "more than it says");
+            Damaged(With(2, ToStand(2, 1, boat), ToStand(2, 1, boat)), "the same boss twice");
+            Damaged(With(1, ToStand(2, 0)), "a boss with nothing");
+            Damaged(With(1, ToStand(2, -1)), "fewer than none");
+            Damaged(With(1, ToStand(2, 2, boat)), "one too few");
+            Damaged(With(1, ToStand(2, 1, boat, boat)), "one too many");
+            Damaged(With(1, ToStand(2, int.MaxValue, boat)), "far too few");
+            Damaged(With(1, ToStand(2, 1, It(ItemKind.Boat, 40, 10))), "beside the World");
+            Damaged(With(1, ToStand(2, 1, It(ItemKind.Boat, 8, 35))), "above the World");
+            foreach (ItemKind wrong in new[] { ItemKind.None, ItemKind.Honey, ItemKind.Timber, (ItemKind)60000 })
+                Damaged(With(1, ToStand(2, 1, It(wrong, 8, 10))), $"{wrong} does not stand in a World");
+        }
+
         // ---- The ground of a fight
 
         private static WorldHost HostOf(SavedWorld world) =>
             new WorldHost(world.World, world.Objects, world.Loose, world.Visits, lamps: world.Lamps, bosses: world.Bosses);
 
-        private static void Fight(WorldHost host, int boss, Area place)
+        private static void Fight(WorldHost host, int boss, Area place, params ItemKind[] swallows)
         {
             var sleeps = new BossState(boss, place, BossPhase.Waiting, 0, 1, 100, 0);
             host.SetBoss(sleeps);
-            host.BossFightsOn(boss, place);
+            host.BossFightsOn(boss, place, swallows);
             host.SetBoss(sleeps.In(BossPhase.Fighting, 0));
         }
 
@@ -456,6 +486,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlockKind.Silt, At(opened, 8, 9));
         }
 
+        private static string Standing(SavedWorld world) => string.Join("; ", world.Objects.All.Select(it => $"{it.Kind} at {it.Spot}").OrderBy(it => it));
+
+        [Test]
+        public void AfterACrashWhatHeHadSwallowedAndWhatHeLeftStandsThereOnce()
+        {
+            saved.Objects.Put(new WorldObject(ItemKind.Boat, new Spot(6, 10)));
+            string before = Standing(saved);
+            WorldHost host = HostOf(saved);
+            Fight(host, Uncle.Number, Place, Uncle.Swallows);
+            Assert.IsEmpty(saved.Objects.All);
+            Dig(saved, 8, 9);
+            saved = Open(FileOf(saved));
+            Assert.AreEqual(BodyOf(saved), BodyOf(Open(FileOf(saved))));
+            Assert.IsEmpty(saved.Objects.All, "To open it changes nothing.");
+            host = HostOf(saved);
+            Assert.AreEqual((before, NoneYet), (Standing(saved), EndOf(saved)));
+
+            Fight(host, Uncle.Number, Place, Uncle.Swallows);
+            host.BossLeaves(Uncle.Number, ItemKind.AppleTree, new Spot(12, 10));
+            Assert.IsEmpty(saved.Objects.All);
+            SavedWorld opened = Open(FileOf(saved));
+            HostOf(opened);
+            Assert.AreEqual($"AppleTree at {new Spot(12, 10)}; {before}", Standing(opened));
+            string after = Standing(opened);
+            opened = Open(FileOf(opened));
+            HostOf(opened);
+            Assert.AreEqual((after, 0), (Standing(opened), opened.Loose.Ids.Count()));
+        }
+
         [Test]
         public void TheNextFightRemembersHowItWasBeforeTheOneThatBrokeOff()
         {
@@ -519,6 +578,29 @@ namespace Lantern.Tests.Rules
             byte[] now = FileOf(Seventh());
             Assert.IsNotEmpty(SeventhWorld, "Write this down: " + Convert.ToBase64String(now));
             Assert.AreEqual(BodyOf(now), BodyOf(Open(Convert.FromBase64String(SeventhWorld))));
+        }
+
+        // ---- The file of the eighth version
+
+        private SavedWorld Eighth()
+        {
+            saved.Objects.Put(new WorldObject(ItemKind.Boat, new Spot(6, 10)));
+            WorldHost host = HostOf(saved);
+            Fight(host, Uncle.Number, Place, Uncle.Swallows);
+            Dig(saved, 8, 9);
+            host.BossLeaves(Uncle.Number, ItemKind.AppleTree, new Spot(12, 10));
+            return saved;
+        }
+
+        // Written by version 8, by a GitHub run. Never make it again: it stands for what players already have.
+        private const string EighthWorld = "TE5UTgEIBABbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAA1BTZxWLfCAtPbGQgSGFyYm91cgAAAAAAAAAAKAAjAFcAAAABKAAjAAAAAABiGQVEhQADDlUMo2A0BEZDYDQERkNgNASGYAgwjgKKQmAIRvmok0dDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BAAbgSEAAL3aVSp4AAAAASgAIwABAAAAYoECRhwAKs2CQ5pxpMszQAGu8IFKM4zKYw+B0fCBhAD20GFkhMgy0Dz9wOwZpUdDYDQERk4IwModXD4elYeEAK7wGRUfDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDQHAhkIIAACW8cGFUwAAAAEoACMAAAABAGKgMWAcBaMhMBoCgzYEaJz9R40fDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAAbABDAACn17oXXgAAAAEoACMAAQABAGKAAkYcACrNgEOakZA8Ln2j4qMhMBoCAx8CsPw7So+GwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCAA2/EIAABDoKtEAAAAAAAAAAAAOAAAARgEAAAAAAAAAACjEA0wKAAAATAEAAAAAfiGqFAoAAABXAQAAAADFaP6AAAAAAAAAAAAAAAAIAAAAVgEAAHjwCmQBAAIAAQAAAAgACQAEAAEAAAABAAIAAgAAAFIABgAKAFMADAAKAC7ncHg=";
+
+        [Test]
+        public void AFileOfTheEighthVersionStillOpens()
+        {
+            byte[] now = FileOf(Eighth());
+            Assert.IsNotEmpty(EighthWorld, "Write this down: " + Convert.ToBase64String(now));
+            Assert.AreEqual(BodyOf(now), BodyOf(Open(Convert.FromBase64String(EighthWorld))));
         }
     }
 }

@@ -167,13 +167,11 @@ new = ''
 
 [[break]]
 name = "a weapon without room is lost"
-file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = '''
-                    asked.Guest.Who.Owed.Add(rest);
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            if (!rest.IsNothing)
+                Owed.Add(rest);
 '''
-new = '''
-                    asked.Bag.Sort();
-'''
+new = ''
 
 [[break]]
 name = "they do not hear of the weapon they chose"

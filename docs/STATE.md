@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-25, 12:50**. The branch everybody works from is `next-playtest`.
+As of **2026-12-25, 13:15**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -28,14 +28,14 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 **Two workers are out until 2026-12-30, 03:00** (their Claude account has reached its weekly limit): the extra workers for weapons and for Mobs. The Producer finishes #70; the Kettle's messages are merged. Not begun, and waiting for somebody: #71.
 
-**Item numbers given out:** 62 to 66 the Gulp (merged), 67 meadow soil (#73), 68 to 76 the meadow's first Mobs (#70), 77 to 83 Great-Uncle Gulp's gifts (#74), 84 to 89 the Item Programmer (#76, #77), 90 to 95 the ground of the Whitewood and the Dunes, 96 to 99 what grows there (#81). **Objects:** 28 to 30 the meadow's places, 31 Peg, 32 to 36 what grows in the side lands. **`KnownKinds` is one shared number, 5,** for everything new since the last game with players; `Messages.Version` goes up by one with each merge that changes a message.
+**Item numbers given out:** 62 to 66 the Gulp (merged), 67 meadow soil (#73), 68 to 76 the meadow's first Mobs (#70), 77 to 83 Great-Uncle Gulp's gifts (#74), 84 to 89 the Item Programmer (#76, #77), 90 to 95 the ground of the Whitewood and the Dunes, 96 to 99 what grows there (#81). **Objects:** 28 the boat and 29 the apple tree (#74, merged). The meadow's places, Peg and what grows in the side lands have 28 to 36 on their branches and **become 30 to 38 when they are merged,** because the table has no gaps. **`KnownKinds` is one shared number, 5,** for everything new since the last game with players; `Messages.Version` goes up by one with each merge that changes a message.
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
 | [#76](https://github.com/edisonmalasan/project-lantern/issues/76) the first Armour, and places to wear it (2E) | **Item Programmer** | `feat/game-items` | **Merged** (4cba26e9): rules green (51705045378), QA PASS, 81 planted mistakes and 21 older ones noticed. `Messages.Version` 11, `KnownKinds` 5 |
 | [#83](https://github.com/edisonmalasan/project-lantern/issues/83) fell a tree, pick, break a pot, search a heap | **Item Programmer** | `feat/take-from-the-world` | **New, and before #77:** the rules of what lies in the World exist, but no wish of a player reached them, so no World could be played. Begun on 2026-12-25 |
 | [#77](https://github.com/edisonmalasan/project-lantern/issues/77) the Rest potion, and one way to use anything up. Then [#78](https://github.com/edisonmalasan/project-lantern/issues/78) the Porch Light (2O) | **Item Programmer** | `feat/rest-potion`, `feat/porch-light` | Both written, **QA: PASS** for both (#78 at 6b58a994). They go in after #70 and #83. Then 2P, whose numbers are ready, and 2N; 2S waits for 2R |
-| [#74](https://github.com/edisonmalasan/project-lantern/issues/74) Great-Uncle Gulp | Gameplay Programmer | several | **His whole fight and saving it are merged** (a53248e0, `saved-bosses` 39 of 39, 16 older entries of 16; the World's file is version 7). `feat/give-health` is **merged** (bd5a1c50; `life-messages` 157 of 157). After #70 come, in this order, `feat/uncle-gifts` (needs QA), `feat/uncle-boat` (boat and apple tree take the next free object numbers), `feat/soft-landing`, `feat/stay-there` (the first of his four weapons, rules green), `feat/ten-drops` (the second, rules green), `feat/pond-stick` (the third, rules green). Little Uncle, the fourth, is in work |
+| [#74](https://github.com/edisonmalasan/project-lantern/issues/74) Great-Uncle Gulp | Gameplay Programmer | several | **His whole fight and saving it are merged** (a53248e0, `saved-bosses` 39 of 39, 16 older entries of 16; the World's file is version 7). `feat/give-health` is **merged** (bd5a1c50; `life-messages` 157 of 157). `feat/uncle-gifts` and `feat/uncle-boat` are **merged** (every planted mistake noticed; the World's file is version 8). Then come, in this order, `feat/soft-landing`, `feat/stay-there` (the first of his four weapons, rules green), `feat/ten-drops` (the second, rules green), `feat/pond-stick` (the third, rules green). Little Uncle, the fourth, is in work |
 | A player whose connection breaks while they are being told something | Lead Programmer | `fix/lost-while-told` | **Merged,** 10 of 10 planted mistakes noticed |
 | [#79](https://github.com/edisonmalasan/project-lantern/issues/79) the Big Spark, one way for every Spark weapon. Then [#80](https://github.com/edisonmalasan/project-lantern/issues/80) Old Hush's own three weapons (2M), and [#82](https://github.com/edisonmalasan/project-lantern/issues/82) Burning | Lead Programmer | `feat/big-spark`, from `feat/porch-light` | The Game Designer has answered everything ([exactly](sandbox/first-weapons.md)). In work |
 | #63 what is left of it | Lead Programmer | – | Weapons (767 planted mistakes, every gap closed) and falling (#47) are **merged**. Whoever is merged next takes the next number |
@@ -45,7 +45,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | [#81](https://github.com/edisonmalasan/project-lantern/issues/81) the ground of the Whitewood and the Singing Dunes (2a) | Producer | `feat/land-blocks` → `feat/ice`; `feat/side-plants`, on `feat/side-pieces` | Slices 1 and 2, Blocks and ice: rules green, **QA: PASS;** the game's movement uses the ice only once Unity can run. Slice 3, firs, cacti, palms, frost mint and saltwort: written, rules run going. What pricks and what a fir gives come after #83 |
 | [#75](https://github.com/edisonmalasan/project-lantern/issues/75) sand and rubble fall (2d) | Producer | `feat/falling-ground` | Slices 1 and 2 are **merged**: rules green on its branch (51712750071), QA PASS, all 62 planted mistakes of `loose-falls` noticed. Slice 3 is then only the message for the picture |
 
-**The side lands on 2026-12-25, 12:50:** the whole stack up to `feat/side-plants` (df5ff0f8) is rules green (51722298785) and with QA. Its lists of planted mistakes are being counted. On top of it, `feat/chamber-kinds`: 19 kinds of chambers from [the sheet](sandbox/ticket-chamber-kinds.md) are written, with 48 planted mistakes; its first full run is going (51723052636). The stack is merged as one when QA has passed it and every list is counted.
+**The side lands on 2026-12-25, 13:15:** one stack, merged as one. `feat/side-plants` (df5ff0f8): rules green (51722298785), with QA. `feat/chamber-kinds` (71cdff19), 19 kinds of chambers from [the sheet](sandbox/ticket-chamber-kinds.md): rules green (51726983108), **QA: PASS**. `feat/lands-hold` on top (528ed7a6): check C66, that every land is that land wherever one stands, and two of QA's notes; its full run is going (51729788561). The lists are being counted. The Level Designer now draws the ice hall, the tomb, the Mother Lode's room, the Old Mine and the Great Cave (`docs/great-places`); those are the last slices of the Rules for the side lands. When the stack takes in next-playtest, its objects 28 to 36 become 30 to 38.
 
 ### In work: every place a player wears something
 
@@ -77,7 +77,7 @@ Unity needs a place to run. Any one of these:
 
 **And one answer:** which boss changes the World? `design.md` says Long Patience, all newer sheets say the Long Herd. The Game Designer and the Producer recommend the Long Herd. Nothing waits for it before step 5.
 
-Until then: **no Unity and no `dotnet` on this PC.** All rule tests run on GitHub.
+Until then: **no Unity and no `dotnet` on this PC,** not even a few tests ([decision 56](DECISIONS.md)). All rule tests run on GitHub; a few alone, in about two minutes: `gh workflow run rules.yml --ref <branch> -f only=WorldTests`.
 
 ## Keeping this file true
 

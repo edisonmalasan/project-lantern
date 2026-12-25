@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
@@ -204,6 +205,31 @@ namespace Lantern.Tests.Rules
             Play(2.8);
             Assert.AreEqual(LifeState.Stands, Life(1).State);
             Assert.AreEqual(Ground + 0.4f, reed.Body.Y, 1e-3, "on the ground, not in it");
+        }
+
+        [Test]
+        public void EverybodySeesTheBoatGoIntoHimAndStandThereAgain()
+        {
+            var place = new Spot(163, Ground);
+            objects.Put(new WorldObject(ItemKind.Boat, place));
+            Pc reed = Joined(1);
+            Assert.AreEqual(ObjectKind.Boat, reed.Guest.Objects[place]?.Kind);
+            Assert.Throws<InvalidOperationException>(() => host.BossLeaves(Uncle.Number, ItemKind.AppleTree, place), "There is no boss.");
+            host.SetBoss(new BossState(Uncle.Number, Green.Ground, BossPhase.Waiting, now, 1, Uncle.Health, 0));
+            host.BossFightsOn(Uncle.Number, Green.Ground, Uncle.Swallows);
+            HeFightsAgain();
+            Play(0.3);
+            Assert.IsNull(reed.Guest.Objects[place]);
+
+            var tree = new Spot(170, Ground);
+            foreach (ItemKind wrong in new[] { ItemKind.Honey, ItemKind.None })
+                Assert.Throws<ArgumentException>(() => host.BossLeaves(Uncle.Number, wrong, tree));
+            host.BossLeaves(Uncle.Number, ItemKind.AppleTree, tree);
+            Play(0.5);
+            Assert.IsNull(reed.Guest.Objects[tree], "He still fights.");
+            host.SetBoss(host.BossNow(Uncle.Number).Value.In(BossPhase.Beaten, now));
+            Play(0.8);
+            Assert.AreEqual((ObjectKind.Boat, ObjectKind.AppleTree), (reed.Guest.Objects[place]?.Kind, reed.Guest.Objects[tree]?.Kind));
         }
 
         [Test]

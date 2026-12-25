@@ -86,7 +86,14 @@ namespace Lantern.Rules
         Velvet = 74,
         DirtyFingernails = 75,
         Acorn = 76,
-        // 77 to 83 are given out, to #74.
+        // What Great-Uncle Gulp gives: what is worn, and his four weapons. And what stays in the World after his first defeat there.
+        SoftLanding = 77,
+        PondOnAStick = 78,
+        StayThere = 79,
+        TenDrops = 80,
+        LittleUncle = 81,
+        Boat = 82,
+        AppleTree = 83,
         LamplighterCoat = 84,
         LamplighterBoots = 85
     }
@@ -199,8 +206,13 @@ namespace Lantern.Rules
             new Item(ItemKind.Velvet, "Velvet", ItemGroup.Material, 1, Many),
             new Item(ItemKind.DirtyFingernails, "Dirty Fingernails", ItemGroup.Other, 1, Some),
             new Item(ItemKind.Acorn, "Acorn", ItemGroup.Material, 1, Many),
-            // 77 to 83 are not here yet.
-            null, null, null, null, null, null, null,
+            new Item(ItemKind.SoftLanding, "Soft Landing", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.PondOnAStick, "Pond on a Stick", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.StayThere, "Stay There", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.TenDrops, "Ten Drops", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.LittleUncle, "Little Uncle", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.Boat, "Boat", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.AppleTree, "Apple tree", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
         };
@@ -216,7 +228,9 @@ namespace Lantern.Rules
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
                 or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
-                or ItemKind.BouncingBoots or ItemKind.HardHead or ItemKind.DirtyFingernails => Rarity.Ticking,
+                or ItemKind.BouncingBoots or ItemKind.HardHead
+                or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
+                or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
         };
