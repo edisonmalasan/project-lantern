@@ -445,6 +445,7 @@ namespace Lantern.Tests.Rules
         {
             CaravanRoad();
             Pc reed = Joined(1, 161, Armed(ItemKind.GrumpyBox));
+            truth[new Spot(163, Ground - 1)] = new Block(BlockKind.Stone); // A box does not stand on sand.
             PutBox(reed, new Spot(163, Ground));
             int id = Caravan();
             Fight(3);
