@@ -786,14 +786,11 @@ namespace Lantern.Tests.Rules
             JarState jar = reed.Guest.Jars.Single();
             byte[] told = reed.ToGuest.Sent.Last(message => message[0] == JarsMessage);
             // The number of the list, how many, what it is on, its number, its player.
-            foreach ((int at, byte value) in new[] { (2, (byte)0), (12, (byte)6) })
-            {
-                var wrong = (byte[])told.Clone();
-                wrong[at] = value;
-                reed.Guest.Hear(wrong);
-            }
-            // These two have no part, the byte after the number of a Mob. All else is as it should be.
-            foreach (HitOn none in new[] { HitOn.Snare, HitOn.Roller })
+            var sixHits = (byte[])told.Clone();
+            sixHits[12] = 6;
+            reed.Guest.Hear(sixHits);
+            // Nobody and these two have no part, the byte after the number of a Mob. All else is as it should be.
+            foreach (HitOn none in new[] { (HitOn)0, HitOn.Snare, HitOn.Roller })
             {
                 byte[] wrong = told.Take(7).Concat(told.Skip(8)).ToArray();
                 wrong[2] = (byte)none;
