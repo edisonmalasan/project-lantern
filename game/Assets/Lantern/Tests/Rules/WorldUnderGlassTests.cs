@@ -815,9 +815,11 @@ namespace Lantern.Tests.Rules
             Mobs.Set(bird, Mobs[bird].With(60_000));
             Fight(0.5);
             ThrowsAt(reed, mob);
-            Assert.AreEqual(0, Lost(bird));
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(which);
             Strikes(reed, mob);
-            Assert.Greater(Lost(bird), 0);
+            // Hit while it waits, it flies away at once.
+            CollectionAssert.AreEquivalent(new[] { mob, bird }, struck);
         }
 
         [Test]
@@ -827,10 +829,11 @@ namespace Lantern.Tests.Rules
             int bird = Bird(166);
             Mobs.Set(bird, Mobs[bird].With(60_000));
             int mob = CaughtAndHeldFrom(reed, 170);
-            Assert.AreEqual(0, Lost(bird));
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(which);
             Ticks(25);
             Assert.AreEqual(166, Mobs[mob].X, 0.01f);
-            Assert.Greater(Lost(bird), 0);
+            CollectionAssert.AreEqual(new[] { bird }, struck);
         }
     }
 }
