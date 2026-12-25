@@ -37,6 +37,7 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 
 - **Only the Host adds to `Met`:** in `MobBeaten` for everybody in `takingPart`, and in `GivePrize`. Before the character is sent, not after. Both already end with `TellCharacter`, and `Met` goes along in the character. So there is **no new message.**
 - A Mob that left only coins counts too.
+- **`BossPrize` gets the number of its boss,** `Boss`, and there is one list of all prizes, `BossPrize.All` (today `Hush.Prize` and `Uncle.Prize`). It does not say today whose it is, so `GivePrize` could not know whom to add. A new boss is one more in that list, and `Sources.Of` names no boss by hand. A test holds that no two have the same number.
 - It is saved with the character, and never taken back: when two copies meet, the result has what either knew, as with the spare flames.
 - An older character has met no Mob, and those bosses of whom something is in `Gifts.Given`. **The Reel does not count:** a memory lamp gives it too.
 - A number that this game does not know is kept and passed over. A new Mob must not make a character unreadable.
@@ -79,7 +80,7 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 
 ### 5. Where a thing comes from
 
-One function, `Sources.Of(kind)`, reads the tables that are there. **No list of things is written by hand, but for the two marked "own line".** So a new Mob or recipe is on the cards by itself.
+One function, `Sources.Of(kind)`, reads the tables that are there. **Nothing is written by hand but what is marked "own line"**, because no table has it. So a new Mob or recipe is on the cards by itself.
 
 In this order, the surest first:
 
@@ -92,10 +93,10 @@ In this order, the surest first:
 | 5 | The ground | `BlockType`: natural Blocks that give it. A Block that is not natural counts only if nothing else gives the thing (cut sandstone) | `for.dig`, once |
 | 6 | A Mob, often | `Mob`, `GulpInside`: 1 in 3 or better | `for.often` |
 | 7 | A boss | `BossPrize`: material, weapons, first and remembered. **Own line:** `Uncle.Swallows` | `for.beaten` |
-| 8 | Pots | `Finds.PotRows` up to `Finds.LastStep`, and the special shots | `for.pots` |
-| 9 | Chests | `Finds.ChestRows` up to `Finds.LastStep`, materials and special things of all places, brass bars, special shots, and the two fixed chests | `for.chests` |
+| 8 | Pots | `Finds.PotRows` up to `Finds.LastStep`, **and only with a weight above 0 in a column that a place of this game has:** `Finds.Roofline`, `UnderStreets` and those in `Lands`. The special shots in the same way | `for.pots` |
+| 9 | Chests | `Finds.ChestRows` up to `Finds.LastStep`, materials and special things of all places, brass bars, special shots. **Own line:** Grumpy Box and Low Note, whose chests only the World's Plan knows | `for.chests` |
 | 10 | A Mob, with luck | The same as 6, but rarer than 1 in 3 | `for.rare` |
-| 11 | You had it from the start | `Bag.ToStartWith`, and the hammer | `for.start` |
+| 11 | You had it from the start | `Bag.ToStartWith`, what is worn too. **Own line:** the Snipper hammer, until 2C puts it there | `for.start` |
 
 - **A Mob stands there once for each thing,** with its best chance. Within a row: by the Mob's number.
 - **Own line:** the acorns of the Hill Ram (`OwnOak`), often.
@@ -113,14 +114,15 @@ In this order, the surest first:
 |---:|---|---|---|
 | 1 | `Room` | Crumb lives in a room (`SavedWorld.Rooms`). Peg alone is not enough | |
 | 2 | `Forge` | A Forge 2 stands anywhere in this World | |
-| 3 | `OldHush` | `WorldBosses.WasBeaten(Hush.Number)` | |
+| 3 | `OldHush` | `WorldBosses.WasBeaten(Hush.Number)` | The Belfry is in this World |
 | 4 | `RingingWood` | Somebody has been there | The place is in this World |
 | 5 | `Sandglass` | Somebody has been there | The place is in this World |
 | – | `AllTold` | Never. It comes when all others are done | |
 
 - **It looks at what is so now.** If somebody takes the only Forge 2 away, Crumb speaks of brass again. Nothing has to be remembered for lines 1 to 3.
 - **"Somebody has been there" (W):** a player who stands, not a Ghost, was inside the place's area once, also long before Crumb spoke of it. These two have no fight before step 3, so finding them is all there is to do. It is saved with the World: `SavedWorld.Been`.
-- The two areas are given from outside: the Ringing Wood's ground beside the frozen fall, 40 × 16, and Old Sandglass's ground in the Dunes, 50 × 20 ([where they lie](ticket-lands-places.md)). A World without them skips both lines.
+- **Never send anybody after what is not there.** A line or a rumour whose place this World lacks is passed over. All four places (Belfry, green, wood, hill) are given from outside, and may be missing. An older World has no Uncle.
+- The two areas to be found: the Ringing Wood's ground beside the frozen fall, 40 × 16, and Old Sandglass's ground in the Dunes, 50 × 20 ([where they lie](ticket-lands-places.md)).
 - **The later lines of the sheet are not in the table.** Each comes with its boss. When step 3 is built, lines 4 and 5 go.
 - **A Workbench changes nothing.** The crafting page says already that a door, a table and a chair need one.
 
@@ -128,7 +130,7 @@ In this order, the surest first:
 
 | Rumour | It is told while |
 |---|---|
-| `GreatUncleGulp` | A Forge 2 stands, and he was never beaten in this World |
+| `GreatUncleGulp` | His green is in this World, a Forge 2 stands, and he was never beaten here |
 | Nobody Home | Comes with ticket 2L, together with his fight. **Never tell of a fight that is not built** |
 | Night of Lost Things | Dot tells it, from step 4a on |
 
@@ -208,6 +210,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 | Timber | tree · fir · palm · Still Coming, often · Gulp, with luck |
 | Brass bar | made at Forge 2 · chests |
 | Door | made at the Workbench · Still Coming, often |
+| Popper | made at the Workbench · chests. **No pots:** only those of later places have one |
 | Lead pipe | Downpipe, often, **once,** though it drops it twice · chests |
 | Bouncing Boots | Lucky Gulp, often · chests · Gulp, with luck |
 | Jelly | Gulp, often · Sand Gulp, often · Great-Uncle Gulp · chests |
@@ -266,7 +269,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 
 ### Slice 4: which line, and saying it
 
-`Advice` on the Host, the message, and what fills `SavedWorld.Been`. The two places are given by the test.
+`Advice` on the Host, the message, and what fills `SavedWorld.Been`. The four places are given by the test; if nothing else is said, all are there.
 
 | The World | Line | Rumours |
 |---|---|---|
@@ -284,7 +287,9 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 | Old Hush is beaten, and somebody was in the Ringing Wood on the first day | `Sandglass` | |
 | A Ghost floats through the Ringing Wood | still `RingingWood` | |
 | Both places found | `AllTold` | |
-| Old Hush is beaten in a World without the two places | `AllTold` | |
+| Old Hush is beaten in a World without the wood and the hill | `AllTold` | |
+| A Forge 2 stands in a World without Great-Uncle Gulp's green | `OldHush` | none |
+| Room and Forge 2 are there, in a World without a Belfry | `RingingWood` | Great-Uncle Gulp |
 | Found, saved, opened again | still found | |
 | C, a new character, joins | the World's line, with the welcome | the World's |
 | Nothing changes for a minute | no message | |
