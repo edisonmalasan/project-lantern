@@ -48,10 +48,11 @@ namespace Lantern.Rules
             if (Crumb is not ResidentState it || it.Act != ResidentAct.Stopped || it.Feet != feet
                 || objects[feet]?.Kind != ObjectKind.Crumb || !guest.IsOfTheHost && !guest.Has(Chunk.Of(feet)))
                 return Refusal.NothingThere;
-            if (!guest.Stands || guest.Life.HealsAt.HasValue || guest.Life.Light < 1)
+            if (!guest.Stands || guest.Life.HealsAt.HasValue)
                 return Refusal.NotYet;
-            return WakeThread.Aim(world, from, feet, guest.IsOfTheHost ? null : guest.Has).HasValue
-                ? Refusal.None : Refusal.HoldsNoThread;
+            if (!WakeThread.Aim(world, from, feet, guest.IsOfTheHost ? null : guest.Has).HasValue)
+                return Refusal.HoldsNoThread;
+            return guest.Life.Light < 1 ? Refusal.NoLight : Refusal.None;
         }
 
         private void StopWaking(int player, Guest guest)
@@ -70,9 +71,14 @@ namespace Lantern.Rules
                     || !guest.Thread.IsWake)
                     continue;
                 Spot feet = guest.Thread.Spot;
-                if (guest.Seen is not Body from || MayWake(guest, from, feet) != Refusal.None)
+                Refusal why = guest.Seen is Body from ? MayWake(guest, from, feet) : Refusal.TooFar;
+                if (why != Refusal.None)
                 {
-                    EndThread(hold.Player, guest);
+                    // Tell the holder why before everybody hears the ending. Their own PC can answer at once.
+                    if (why == Refusal.NoLight)
+                        TellDone(guest, hold.Number, why);
+                    if (guest.ThreadNumber == hold.Number)
+                        EndThread(hold.Player, guest);
                     continue;
                 }
                 if (clock < hold.Due)

@@ -1153,9 +1153,14 @@ namespace Lantern.Rules
         private static void Finish(Asked asked, Refusal refusal)
         {
             TellBag(asked.Guest, refusal);
-            asked.Guest.Send(Messages.Write(MessageKind.Done, writer =>
+            TellDone(asked.Guest, asked.Number, refusal);
+        }
+
+        private static void TellDone(Guest guest, int number, Refusal refusal)
+        {
+            guest.Send(Messages.Write(MessageKind.Done, writer =>
             {
-                writer.Write(asked.Number);
+                writer.Write(number);
                 writer.Write((byte)refusal);
             }));
         }
