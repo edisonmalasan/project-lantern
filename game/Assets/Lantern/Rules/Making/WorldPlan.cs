@@ -55,7 +55,7 @@ namespace Lantern.Rules
     public sealed class Chamber
     {
         public readonly Area Inside;
-        /// <summary>Which column of slots, from the left, and which of the two rows.</summary>
+        /// <summary>Which column of slots, from the left, and whether it is in the upper half of the rows.</summary>
         public readonly int Slot;
         public readonly bool IsUpper;
         /// <summary>The Lampcap Cellar or the Lamplighter's Room.</summary>

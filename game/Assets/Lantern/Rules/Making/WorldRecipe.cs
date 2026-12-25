@@ -13,8 +13,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The World of step 2, 800 x 240: docs/sandbox/first-world-maker.md, section 11, with the lands of
-        /// ticket-lands-maker.md. So far only its size, its areas and the places that stand whatever is built in it
-        /// later (slice 2b-1): the numbers that are not set here are not read for it yet.
+        /// ticket-lands-maker.md. So far its size, its areas, the Long Meadow and the chambers: the numbers that are not
+        /// set here are not read for it yet.
         /// </summary>
         public static WorldRecipe Larger => new WorldRecipe
         {
@@ -25,6 +25,7 @@ namespace Lantern.Rules
             BelfryFromStart = new Amount(90, 90),
             SlotColumns = 16, FirstSlot = 16,
             SlotRows = new[] { new Amount(48, 68), new Amount(84, 104), new Amount(120, 140), new Amount(156, 174) },
+            Cellars = 3, CitySlots = new Amount(4, 11), Crossings = new Amount(6, 10), EntranceSlots = new[] { 1, 14 },
             // The side lands are plain stone until they are built (slice 2b-3).
             Areas = new[]
             {
@@ -42,8 +43,6 @@ namespace Lantern.Rules
         /// its own steps and its own checks.
         /// </summary>
         public LandArea[] Areas = System.Array.Empty<LandArea>();
-        /// <summary>The rows of chambers of a larger World, from the lowest: a chamber's inside fits between them.</summary>
-        public Amount[] SlotRows;
         /// <summary>The fixed place under the Meadow. The Belfry is one too.</summary>
         public Area SunkCity;
         /// <summary>How high the Meadow's rolling hills are, and the hill of its mill.</summary>
@@ -88,10 +87,16 @@ namespace Lantern.Rules
         // Chambers
         public int SlotColumns = 8, FirstSlot = 8, SlotWidth = 48, SlotMargin = 3;
         /// <summary>
-        /// The sheet says 44 to 64 and 18 to 40. A way from an upper to a lower chamber runs in rows 41 to 43, so two
-        /// rows stay whole above and below it.
+        /// The rows of chambers, from the lowest: a chamber's inside fits between them. The sheet says 18 to 40 and 44 to
+        /// 64. A way from an upper to a lower chamber runs in rows 41 to 43, so two rows stay whole above and below it.
         /// </summary>
-        public Amount UpperRows = new Amount(46, 64), LowerRows = new Amount(18, 38);
+        public Amount[] SlotRows = { new Amount(18, 38), new Amount(46, 64) };
+        /// <summary>Of a larger World: how many Lampcap Cellars it has, and in which slot columns they may be.</summary>
+        public int Cellars = 1;
+        public Amount CitySlots;
+
+        /// <summary>Which row of slots a chamber is in, or -1.</summary>
+        public int SlotRowOf(Chamber chamber) => System.Array.FindIndex(SlotRows, rows => rows.Contains(chamber.Floor));
         public Amount ChamberWidth = new Amount(20, 40), ChamberHeight = new Amount(8, 14);
         public Amount LedgeWidth = new Amount(5, 8);
         public int LedgeStep = 3, LedgeReach = 4, LedgeLevels = 3;
@@ -99,7 +104,9 @@ namespace Lantern.Rules
         public int CellarWidth = 24, CellarHeight = 8, RoomWidth = 10, RoomHeight = 6;
 
         // Ways
-        public int TunnelHeight = 3, ShaftWidth = 4, CrossingRow = 41;
+        public int TunnelHeight = 3, ShaftWidth = 4;
+        /// <summary>So many rows under the upper row of chambers runs the way to the lower one.</summary>
+        public int CrossingUnder = 5;
         public Amount Crossings = new Amount(4, 6);
         public Amount EntranceFromStart = new Amount(15, 40);
         public int[] EntranceSlots = { 1, 6 };

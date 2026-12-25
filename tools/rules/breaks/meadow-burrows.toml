@@ -19,24 +19,6 @@ old = 'FromStart(one.X).CompareTo(FromStart(other.X))'
 new = 'FromStart(other.X).CompareTo(FromStart(one.X))'
 
 [[break]]
-name = "the far ways down have a platform on top"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
-old = 'hasTop: i > 0'
-new = 'hasTop: false'
-
-[[break]]
-name = "the near way down is open"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
-old = 'hasTop: i > 0'
-new = 'hasTop: true'
-
-[[break]]
-name = "a way down ends in its burrow"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
-old = 'burrowFloor[plan.Entrances[i].X], recipe.FlatRow, hasTop'
-new = 'burrowFloor[plan.Entrances[i].X] + 3, recipe.FlatRow, hasTop'
-
-[[break]]
 name = "a den is cut"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
 old = '                Cut(dens[i]);'

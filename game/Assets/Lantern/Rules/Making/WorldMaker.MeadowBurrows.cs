@@ -44,9 +44,6 @@ namespace Lantern.Rules
                 DigBurrow(chance, run, stairs, dens);
             foreach (int[] columns in stairs)
                 CutStairs(columns);
-            for (int i = 0; i < plan.Entrances.Count; i++)
-                // The near one is an open hole, so that nobody walks over it without seeing it.
-                CutShaft(plan.Entrances[i].X, burrowFloor[plan.Entrances[i].X], recipe.FlatRow, hasTop: i > 0);
             for (int i = 0; i < dens.Count; i++)
             {
                 dens[i] = new Area(dens[i].X, burrowFloor[dens[i].X], recipe.DenWidth, recipe.DenHeight);
@@ -54,6 +51,14 @@ namespace Lantern.Rules
                 Reserve(dens[i].Around(1), isBuilt: false);
             }
             Spread(chance, FindKind.Chest, 1, PlacesOn(new[] { dens[chance.Range(0, dens.Count - 1)] }));
+        }
+
+        // The ways down go on to the City. One walks on over them in a burrow.
+        private void LayBurrowFloors()
+        {
+            foreach (Area shaft in plan.Entrances)
+                if (burrowFloor[shaft.X] > 0)
+                    LayPlatform(new Area(shaft.X, burrowFloor[shaft.X] - 1, shaft.Width, 1));
         }
 
         // From one reserved place to the next, those with a way down in them. Their rows do not count.

@@ -25,11 +25,11 @@ namespace Lantern.Rules
             Add(FindKind.Start, plan.Start);
             Add(FindKind.Lamp, new Spot(lampColumn, StandingRow));
 
-            Chamber room = ChamberAt(roomSlot, false), cellar = ChamberAt(cellarSlot, true);
-            Add(FindKind.Lamp, new Spot(room.Middle, room.Floor));
+            Chamber lamplighter = ChamberAt(room), cellar = ChamberAt(cellars[0]);
+            Add(FindKind.Lamp, new Spot(lamplighter.Middle, lamplighter.Floor));
 
             Spread(chance, FindKind.FlatStone, CountOf(chance, FindKind.FlatStone), PlacesOn(plan.StreamBeds));
-            StrewChests(chance, room);
+            StrewChests(chance, lamplighter);
             Spread(chance, FindKind.SpareFlame, CountOf(chance, FindKind.SpareFlame),
                 PlacesIn(OpenChambers(isUpper: false)).FindAll(spot => FromStart(spot.X) >= recipe.FlameFromStart));
             StrewPipes(chance);
@@ -129,11 +129,11 @@ namespace Lantern.Rules
 
         private static Area InsideOf(Area house) => new Area(house.X + 1, house.Y + 1, house.Width - 2, house.Height - 2);
 
-        private void StrewChests(Chance chance, Chamber room)
+        private void StrewChests(Chance chance, Chamber lamplighter)
         {
-            plan.GrumpyBoxChest = AddChest(chance, PlacesIn(new[] { room }));
+            plan.GrumpyBoxChest = AddChest(chance, PlacesIn(new[] { lamplighter }));
             plan.LowNoteChest = AddChest(chance, PlacesWithoutChest(isUpper: false));
-            AddChest(chance, PlacesIn(new[] { ChamberAt(SlotOf(plan.Entrances[0].X), true) }));
+            AddChest(chance, PlacesIn(new[] { ChamberUnder(plan.Entrances[0]) }));
             foreach (bool isUpper in new[] { true, true, false, false })
                 AddChest(chance, PlacesWithoutChest(isUpper));
             AddChest(chance, PlacesInTheNearestHouse());

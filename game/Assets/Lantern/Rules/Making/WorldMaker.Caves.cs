@@ -8,21 +8,21 @@ namespace Lantern.Rules
     {
         private void CutChambers(Chance chance)
         {
-            foreach (bool isUpper in new[] { false, true })
+            for (int row = 0; row < recipe.SlotRows.Length; row++)
                 for (int slot = 0; slot < recipe.SlotColumns; slot++)
                 {
-                    bool isCellar = isUpper && slot == cellarSlot, isRoom = !isUpper && slot == roomSlot;
+                    bool isCellar = cellars.Contains((slot, row)), isRoom = room == (slot, row);
                     bool isSmall = isCellar || isRoom;
                     int width = isCellar ? recipe.CellarWidth : isRoom ? recipe.RoomWidth : Pick(chance, recipe.ChamberWidth);
                     int height = isCellar ? recipe.CellarHeight : isRoom ? recipe.RoomHeight : Pick(chance, recipe.ChamberHeight);
                     // The outer wall of a small room stays inside the margin too.
                     int margin = recipe.SlotMargin + (isSmall ? 1 : 0);
-                    Amount rows = isUpper ? recipe.UpperRows : recipe.LowerRows;
+                    Amount rows = recipe.SlotRows[row];
                     var inside = new Area(
                         chance.Range(SlotStart(slot) + margin, SlotStart(slot + 1) - margin - width),
                         chance.Range(rows.Least, rows.Most - height + 1), width, height);
 
-                    var chamber = new Chamber(inside, slot, isUpper, isSmall);
+                    var chamber = new Chamber(inside, slot, isUpper: row >= recipe.SlotRows.Length / 2, isSmall);
                     plan.Chambers.Add(chamber);
                     Cut(inside);
                     if (isSmall)
@@ -109,23 +109,26 @@ namespace Lantern.Rules
 
         private void CutWays(Chance chance)
         {
-            foreach (bool isUpper in new[] { false, true })
+            for (int row = 0; row < recipe.SlotRows.Length; row++)
                 for (int slot = 0; slot + 1 < recipe.SlotColumns; slot++)
-                    JoinNeighbours(ChamberAt(slot, isUpper), ChamberAt(slot + 1, isUpper));
+                    JoinNeighbours(ChamberAt((slot, row)), ChamberAt((slot + 1, row)));
 
-            var slots = new List<int>();
-            for (int slot = 0; slot < recipe.SlotColumns; slot++)
-                if (slot != cellarSlot && slot != roomSlot)
-                    slots.Add(slot);
-            Shuffle(chance, slots);
-            int crossings = Pick(chance, recipe.Crossings);
-            for (int i = 0; i < crossings; i++)
-                JoinUpperToLower(ChamberAt(slots[i], true), ChamberAt(slots[i], false));
+            for (int row = 1; row < recipe.SlotRows.Length; row++)
+            {
+                var slots = new List<int>();
+                for (int slot = 0; slot < recipe.SlotColumns; slot++)
+                    if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom)
+                        slots.Add(slot);
+                Shuffle(chance, slots);
+                int crossings = Pick(chance, recipe.Crossings);
+                for (int i = 0; i < crossings; i++)
+                    JoinUpperToLower(ChamberAt((slots[i], row)), ChamberAt((slots[i], row - 1)), recipe.SlotRows[row].Least - recipe.CrossingUnder);
+            }
 
             for (int i = 0; i < plan.Entrances.Count; i++)
             {
                 Area entrance = plan.Entrances[i];
-                Chamber chamber = ChamberAt(SlotOf(entrance.X), true);
+                Chamber chamber = ChamberUnder(entrance);
                 // The near one is an open hole, so that nobody walks over it without seeing it.
                 CutShaft(entrance.X, chamber.Floor, entrance.Y, hasTop: i > 0);
                 Area inside = chamber.Inside;
@@ -136,8 +139,10 @@ namespace Lantern.Rules
             }
         }
 
-        private Chamber ChamberAt(int slot, bool isUpper) =>
-            plan.Chambers.Find(chamber => chamber.Slot == slot && chamber.IsUpper == isUpper);
+        private Chamber ChamberAt((int Slot, int Row) place) =>
+            plan.Chambers.Find(chamber => chamber.Slot == place.Slot && recipe.SlotRowOf(chamber) == place.Row);
+
+        private Chamber ChamberUnder(Area entrance) => ChamberAt((SlotOf(entrance.X), recipe.SlotRows.Length - 1));
 
         private void JoinNeighbours(Chamber left, Chamber right)
         {
@@ -154,12 +159,12 @@ namespace Lantern.Rules
             CutShaft(shaft, low, high - 1);
         }
 
-        private void JoinUpperToLower(Chamber upper, Chamber lower)
+        private void JoinUpperToLower(Chamber upper, Chamber lower, int crossingRow)
         {
             int from = ShaftAround(upper.Middle), to = ShaftAround(lower.Middle);
-            CutTunnel(Math.Min(from, to), Math.Max(from, to) + recipe.ShaftWidth - 1, recipe.CrossingRow);
-            CutShaft(from, recipe.CrossingRow, upper.Floor - 1);
-            CutShaft(to, lower.Floor, recipe.CrossingRow - 1);
+            CutTunnel(Math.Min(from, to), Math.Max(from, to) + recipe.ShaftWidth - 1, crossingRow);
+            CutShaft(from, crossingRow, upper.Floor - 1);
+            CutShaft(to, lower.Floor, crossingRow - 1);
         }
 
         private int ShaftAround(int column) => column - 1;

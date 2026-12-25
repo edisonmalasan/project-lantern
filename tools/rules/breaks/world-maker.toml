@@ -115,8 +115,8 @@ new = 'if (slot >= 0)'
 [[break]]
 name = "cellar and room in one column"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
-old = 'roomSlot = slots[1]'
-new = 'roomSlot = slots[0]'
+old = 'room = (slots[1], 0);'
+new = 'room = (slots[0], 0);'
 
 [[break]]
 name = "no flat beside the Belfry"
@@ -235,7 +235,7 @@ new = 'if (x >= 0)'
 [[break]]
 name = "crossing through a small room"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
-old = 'if (slot != cellarSlot && slot != roomSlot)'
+old = 'if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom)'
 new = 'if (slot >= 0)'
 
 [[break]]
@@ -619,7 +619,7 @@ new = 'wanted'
 [[break]]
 name = "no chest under the near entrance"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'PlacesIn(new[] { ChamberAt(SlotOf(plan.Entrances[0].X), true) })'
+old = 'PlacesIn(new[] { ChamberUnder(plan.Entrances[0]) })'
 new = 'PlacesWithoutChest(true)'
 
 [[break]]

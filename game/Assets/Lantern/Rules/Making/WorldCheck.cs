@@ -231,17 +231,17 @@ namespace Lantern.Rules
 
         private string ChamberSizes()
         {
-            int wanted = 2 * recipe.SlotColumns - 2;
+            int wanted = recipe.SlotRows.Length * recipe.SlotColumns - recipe.Cellars - 1;
             if (OpenChambers.Count() != wanted)
                 return $"{OpenChambers.Count()} chambers, not {wanted}";
             foreach (Chamber chamber in OpenChambers)
             {
                 Area inside = chamber.Inside;
                 int slot = recipe.FirstSlot + chamber.Slot * recipe.SlotWidth;
-                Amount rows = chamber.IsUpper ? recipe.UpperRows : recipe.LowerRows;
+                int row = recipe.SlotRowOf(chamber);
                 if (!recipe.ChamberWidth.Contains(inside.Width) || !recipe.ChamberHeight.Contains(inside.Height)
                     || inside.X < slot + recipe.SlotMargin || inside.Right >= slot + recipe.SlotWidth - recipe.SlotMargin
-                    || inside.Y < rows.Least || inside.Top > rows.Most)
+                    || row < 0 || inside.Top > recipe.SlotRows[row].Most)
                     return $"the chamber {inside} has a wrong size or place";
             }
             return null;
