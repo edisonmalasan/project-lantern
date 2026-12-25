@@ -116,15 +116,19 @@ namespace Lantern.Tests.Rules
             MobState seen = reed.Guest.Mobs[id];
             var heard = new List<(int, int)>();
             reed.Guest.WasHurt += (by, damage) => heard.Add((by.Part, damage));
+            double touched = now;
             for (int i = 0; i < 3; i++)
             {
                 int shot = (first + i) % 3;
-                reed.Guest.BeHit(HurtBy.Letter(id, seen, shot), now, reed.Body);
+                reed.Guest.BeHit(HurtBy.Letter(id, seen, shot), touched, reed.Body);
+                if (i == 1)
+                {
+                    Play(0.2); // Reed's duplicate did not use up this letter for a friend.
+                    friend.Guest.BeHit(HurtBy.Letter(id, friend.Guest.Mobs[id], shot), touched + 0.1, friend.Body);
+                }
                 Play(1.2); // Long enough for a fresh hit to count.
             }
             CollectionAssert.AreEqual(new[] { (first + 2, 34), ((first + 1) % 3 + 2, 0), ((first + 2) % 3 + 2, 0) }, heard);
-            friend.Guest.BeHit(HurtBy.Letter(id, friend.Guest.Mobs[id], (first + 1) % 3), now, friend.Body);
-            Play(0.5);
             Assert.AreEqual((66, 66), (Life(1).Health, Life(2).Health));
             Strike(reed, id);
             reed.Guest.BeHit(HurtBy.Letter(id, reed.Guest.Mobs[id], first), now, reed.Body);

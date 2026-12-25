@@ -45,6 +45,19 @@ namespace Lantern.Rules
 
         public (float X, float Y) At(int moth) => (moths[moth].X, moths[moth].Y);
 
+        // The Host keeps the uninterrupted flight for delayed reports. A wall that changed since then
+        // must not change which part of the way this shot actually travelled.
+        internal double FlewFor(int shot) => moths[shot].Gone / shape.Speed;
+
+        internal Body? AtTime(int shot, double age)
+        {
+            Moth moth = moths[shot];
+            if (age < 0 || !moth.Flies && age >= FlewFor(shot))
+                return null;
+            float back = moth.Gone - (float)(age * shape.Speed);
+            return new Body(moth.X - back * moth.Right, moth.Y - back * moth.Up, shape.Across, shape.Across);
+        }
+
         public bool IsOver
         {
             get
@@ -68,8 +81,11 @@ namespace Lantern.Rules
                     continue;
                 float go = (float)Math.Min(shape.Speed * seconds, shape.Far - moth.Gone);
                 float x = moth.X + moth.Right * go, y = moth.Y + moth.Up * go;
-                if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false) != null)
+                if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false) is CellHit wall)
                 {
+                    moth.X = wall.X;
+                    moth.Y = wall.Y;
+                    moth.Gone += go * wall.Along;
                     moth.Flies = false;
                     continue;
                 }

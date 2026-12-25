@@ -239,6 +239,7 @@ namespace Lantern.Rules
                     {
                         TellMob(guest, mob);
                         TellRolled(guest, mob);
+                        TellLetters(guest, mob);
                     }
                 }
                 else if (isTime && !MobsThere[mob].IsWhere(told))

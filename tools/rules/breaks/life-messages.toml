@@ -60,8 +60,8 @@ new = 'IsInside(asked.Player, struck)'
 [[break]]
 name = "hits may come as fast as they like"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'asked.IsTooFast ? 0 : DamageOf(by, asked, struck)'
-new = 'DamageOf(by, asked, struck)'
+old = 'asked.IsTooFast ? 0 : AcceptHit(by, asked, struck)'
+new = 'AcceptHit(by, asked, struck)'
 
 [[break]]
 name = "when it struck does not matter"
@@ -98,12 +98,10 @@ new = '                { }'
 [[break]]
 name = "what never struck hurts"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '''
-                return 0;
-            return by.Of switch'''
-new = '''
-                danger = (Mob.Of(MobKind.Trundler), null, clock);
-            return by.Of switch'''
+old = '''|| (danger.Only ?? player) != player)
+                return 0;'''
+new = '''|| (danger.Only ?? player) != player)
+                danger = (Mob.Of(MobKind.Trundler), null, clock, 0);'''
 
 [[break]]
 name = "a heavy hit takes no more"

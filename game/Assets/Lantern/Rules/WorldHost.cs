@@ -417,6 +417,7 @@ namespace Lantern.Rules
             StepUncles();
             StepBells(passed);
             StepMoths();
+            StepLetters(passed);
             FlashLamps();
             StepLeaps();
             StepBalls();
@@ -578,6 +579,7 @@ namespace Lantern.Rules
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
+                || kind == MessageKind.ReturnLetter
                 || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
@@ -911,6 +913,14 @@ namespace Lantern.Rules
                 {
                     int use = r.ReadInt32();
                     return asked => HoldLamp(asked, use);
+                }
+                case MessageKind.ReturnLetter:
+                {
+                    var by = new HurtBy(HurtOf.Mob, r.ReadInt32(), Messages.ReadTime(r), 0);
+                    int use = r.ReadInt32();
+                    byte mask = Messages.ReadUpTo(r, 7);
+                    double touched = Messages.ReadTime(r);
+                    return asked => ReturnLetter(asked, by, use, mask, touched);
                 }
                 case MessageKind.StopShot:
                 {

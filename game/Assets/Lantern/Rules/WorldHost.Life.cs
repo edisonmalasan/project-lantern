@@ -70,12 +70,17 @@ namespace Lantern.Rules
         private void BeHit(Asked asked, HurtBy by, double struck)
         {
             Vitals life = asked.Guest.Life;
-            int damage = asked.IsTooFast ? 0 : DamageOf(by, asked, struck);
+            int damage = asked.IsTooFast ? 0 : AcceptHit(by, asked, struck);
             damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
             {
+                if (letters.TryGetValue(by.Whole, out LetterThrow thrown) && thrown.Free(by.LetterShot))
+                {
+                    thrown.Decide(by.LetterShot, LetterEnd.Hurt, clock, asked.Player);
+                    TellOthers(asked.Guest, ShotRemoved(by.Whole, by.LetterShot));
+                }
                 StopsHelping(asked.Player);
                 StopWaking(asked.Player, asked.Guest);
             }
@@ -125,7 +130,7 @@ namespace Lantern.Rules
         }
 
         // 0 if there was no such attack a moment ago, or not on this player.
-        private int DamageOf(HurtBy by, Asked asked, double struck)
+        private int AcceptHit(HurtBy by, Asked asked, double struck)
         {
             KeepDangers();
             int player = asked.Player;
@@ -135,8 +140,16 @@ namespace Lantern.Rules
             bool letter = by.Of == HurtOf.Mob && danger.Mob.Kind == MobKind.LostPostman;
             if (letter && !LostPostman.HasLetter(by.LetterShot))
                 return 0;
+            if (letter && (!letters.TryGetValue(by.Whole, out LetterThrow thrown) || struck < by.Which
+                || clock - struck > HurtsBehind || !thrown.CanHurt(by.LetterShot, struck)))
+                return 0;
             if (!asked.Guest.HurtBefore.Add(letter ? by.Whole : by) || IsInside(asked.Player, struck))
                 return 0;
+            return DamageOf(by, danger, letter);
+        }
+
+        private int DamageOf(HurtBy by, (Mob Mob, int? Only, double Last, int Takes) danger, bool letter)
+        {
             return by.Of switch
             {
                 HurtOf.Mob when letter => danger.Mob.Hit,
@@ -172,7 +185,12 @@ namespace Lantern.Rules
         {
             MobState it = MobsThere[mob];
             if (it.Act == MobAct.Strikes || it.Act == MobAct.Slides || it.Act == MobAct.Hops)
-                dangers[HurtBy.Mob(mob, it)] = (it.Line, null, clock, 0);
+            {
+                HurtBy by = HurtBy.Mob(mob, it);
+                dangers[by] = (it.Line, null, clock, 0);
+                if (it.Kind == MobKind.LostPostman && it.Act == MobAct.Strikes && !letters.ContainsKey(by))
+                    letters.Add(by, new LetterThrow(it));
+            }
         }
 
         private void KeepDangers()
