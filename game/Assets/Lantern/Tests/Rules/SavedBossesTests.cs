@@ -439,6 +439,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AfterACrashInTheFightTheBackWallsAreAsTheyWereToo()
+        {
+            Spot natural = new Spot(8, 9), built = new Spot(12, 12);
+            Dig(saved, 8, 9);
+            WallKind was = saved.World[natural].Wall;
+            Assert.AreNotEqual(WallKind.None, was);
+            Fight(HostOf(saved), Uncle.Number, Place);
+            // Nothing but the walls has changed.
+            saved.World[natural] = saved.World[natural].Walled(WallKind.None);
+            saved.World[built] = saved.World[built].Walled(WallKind.BuiltBrick);
+
+            SavedWorld opened = Open(FileOf(saved));
+            HostOf(opened);
+
+            Assert.AreEqual((was, WallKind.None), (opened.World[natural].Wall, opened.World[built].Wall));
+            int thing = opened.Loose.Ids.Single();
+            Assert.AreEqual((ItemKind.BrickWall, 1, built), (opened.Loose[thing].Kind, opened.Loose[thing].Count, opened.Loose.At(thing)));
+        }
+
+        [Test]
         public void WhatLiesInAHoleComesUpAndAChestKeepsItOpenUntilItIsGone()
         {
             Fight(HostOf(saved), Uncle.Number, Place);

@@ -100,7 +100,8 @@ namespace Lantern.Rules
         SleepyBells = 87,
         /// <summary>Never in a bag: a character has it or not, SavedCharacter.HasReel.</summary>
         Reel = 88,
-        // 89 is the Item Programmer's.
+        /// <summary>The first one: everybody has it, for nothing.</summary>
+        Hammer = 89,
         Snow = 90,
         FrozenSoil = 91,
         Ice = 92,
@@ -127,6 +128,10 @@ namespace Lantern.Rules
         BucketAndSpade = 120,
         Bandage = 121,
         ShoppingList = 122,
+        StoneWall = 123,
+        TimberWall = 124,
+        BrickWall = 125,
+        GlassWall = 126,
         Bone = 127,
         ThighBone = 128,
         StripedSkin = 129,
@@ -254,8 +259,7 @@ namespace Lantern.Rules
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
             new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.Reel, "Reel", ItemGroup.Other, 2, Some),
-            // 89 is not here yet.
-            null,
+            new Item(ItemKind.Hammer, "Hammer", ItemGroup.Other, 1, Some, tool: Tool.Hammer, power: 1),
             new Item(ItemKind.Snow, "Snow", ItemGroup.Block, 1, Many, BlockKind.Snow),
             new Item(ItemKind.FrozenSoil, "Frozen soil", ItemGroup.Block, 1, Many, BlockKind.FrozenSoil),
             new Item(ItemKind.Ice, "Ice", ItemGroup.Block, 1, Many, BlockKind.Ice),
@@ -284,8 +288,10 @@ namespace Lantern.Rules
             new Item(ItemKind.BucketAndSpade, "Bucket and Spade", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Bandage, "Bandage", ItemGroup.Material, 2, Many),
             new Item(ItemKind.ShoppingList, "Shopping List", ItemGroup.Other, 2, Some),
-            // 123 to 126 are the back walls.
-            null, null, null, null,
+            new Item(ItemKind.StoneWall, "Stone back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltStone),
+            new Item(ItemKind.TimberWall, "Timber back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltTimber),
+            new Item(ItemKind.BrickWall, "Brick back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltBrick),
+            new Item(ItemKind.GlassWall, "Glass back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltGlass),
             new Item(ItemKind.Bone, "Bone", ItemGroup.Material, 2, Many),
             new Item(ItemKind.ThighBone, "Thigh Bone", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.StripedSkin, "Striped skin", ItemGroup.Material, 2, Many),
@@ -327,6 +333,9 @@ namespace Lantern.Rules
         /// <summary>The Block it places, which gives it back when dug. None if it is not a Block.</summary>
         public readonly BlockKind Block;
 
+        /// <summary>The back wall it puts up. None if it is not one.</summary>
+        public readonly WallKind Wall;
+
         /// <summary>Platform if it places the Block only so and comes from no other shape. Else the player chooses.</summary>
         public readonly BlockShape Shape;
 
@@ -340,7 +349,8 @@ namespace Lantern.Rules
         public readonly int Power;
 
         private Item(ItemKind kind, string name, ItemGroup group, int stage, int largest, BlockKind block = BlockKind.None,
-            bool placesObject = false, BlockShape shape = BlockShape.Full, Tool tool = Tool.None, int power = 0)
+            bool placesObject = false, BlockShape shape = BlockShape.Full, Tool tool = Tool.None, int power = 0,
+            WallKind wall = WallKind.None)
         {
             Kind = kind;
             Name = name;
@@ -352,6 +362,7 @@ namespace Lantern.Rules
             Shape = shape;
             Tool = tool;
             Power = power;
+            Wall = wall;
         }
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>

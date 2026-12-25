@@ -33,7 +33,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlueCoat, friend.Guest.WornBy(1)[OnBody], "with its stage and its colour");
             AssertTheSameWorn(friend);
             AssertTheSameWorn(reed);
-            Assert.AreEqual(5, reed.Guest.WornBy(2).Count);
+            Assert.AreEqual(6, reed.Guest.WornBy(2).Count);
 
             Assert.AreEqual(Refusal.None, reed.Guest.Wear(10, reed.Body, OnBody));
             Play(0.5);

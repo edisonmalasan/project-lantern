@@ -254,8 +254,8 @@ namespace Lantern.Rules
             bool open = !block.IsSolid;
             glows = glow[(int)block.Kind];
             takes = open ? Air : solidTakes[(int)block.Kind];
-            // Daylight is born in open air: nothing in front, no back wall behind.
-            daylight = open && block.Wall == WallKind.None && spot.Y >= skyFrom ? sky : 0;
+            // Daylight is born in open air: nothing in front, and behind it no back wall or a window.
+            daylight = open && WallType.Of(block.Wall).LetsDaylightThrough && spot.Y >= skyFrom ? sky : 0;
         }
 
         private void ReadWhatChanged()

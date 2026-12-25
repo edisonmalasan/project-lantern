@@ -1,0 +1,163 @@
+# A player's face: saved, sent, and no two of one colour (#88). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a mask too many"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'mask > MaskShape.Glim'
+new = 'mask > MaskShape.Glim + 1'
+
+[[break]]
+name = "the last mask is none"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'mask > MaskShape.Glim'
+new = 'mask >= MaskShape.Glim'
+
+[[break]]
+name = "a flame too many"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'flame > FlameShape.Glim'
+new = 'flame > FlameShape.Glim + 1'
+
+[[break]]
+name = "the last flame is none"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'flame > FlameShape.Glim'
+new = 'flame >= FlameShape.Glim'
+
+[[break]]
+name = "a colour too many"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'colour > FlameColour.Blue'
+new = 'colour > FlameColour.Blue + 1'
+
+[[break]]
+name = "the last colour is none"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'colour > FlameColour.Blue'
+new = 'colour >= FlameColour.Blue'
+
+[[break]]
+name = "two masks are the same"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'Mask == other.Mask && '
+new = ''
+
+[[break]]
+name = "two flames are the same"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = ' && Flame == other.Flame'
+new = ''
+
+[[break]]
+name = "two colours are the same"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = ' && Colour == other.Colour'
+new = ''
+
+[[break]]
+name = "another colour is another mask too"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'new Face(Mask, Flame, colour)'
+new = 'new Face(default, Flame, colour)'
+
+[[break]]
+name = "the face is not saved"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+            Write(writer, character.Face);
+'''
+new = '''
+            Write(writer, default);
+'''
+
+[[break]]
+name = "version 8 is read as version 9"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 9)'
+new = 'if (version >= 8)'
+
+[[break]]
+name = "mask and flame change places in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+            writer.Write((byte)face.Mask);
+            writer.Write((byte)face.Flame);
+'''
+new = '''
+            writer.Write((byte)face.Flame);
+            writer.Write((byte)face.Mask);
+'''
+
+[[break]]
+name = "two players have the same colour"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'if (IsTaken(face.Colour))'
+new = 'if (false)'
+
+[[break]]
+name = "everybody gets another colour"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'if (IsTaken(face.Colour))'
+new = 'if (true)'
+
+[[break]]
+name = "the colour they get may be taken"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'if (!IsTaken(colour))'
+new = 'if (colour != face.Colour)'
+
+[[break]]
+name = "the last free colour is given"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = '''
+                        face = face.With(colour);
+                        break;
+'''
+new = '''
+                        face = face.With(colour);
+'''
+
+[[break]]
+name = "another colour is for good"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = '''
+            guest.Face = face;
+'''
+new = '''
+            guest.Face = guest.Who.Face = face;
+'''
+
+[[break]]
+name = "whoever comes later does not see the others"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = '''
+                guest.Send(AboutFace(one.Key, one.Value.Face.Value));
+'''
+new = '''
+                continue;
+'''
+
+[[break]]
+name = "only they themselves see their face"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'TellEverybody(AboutFace('
+new = 'guest.Send(AboutFace('
+
+[[break]]
+name = "whoever left still has a face"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = '''
+                    faces.Remove(gone);
+'''
+new = ''
+
+[[break]]
+name = "the Host says what they look like for good"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''
+            Coins = other.Coins;
+'''
+new = '''
+            Coins = other.Coins;
+            Face = default;
+'''

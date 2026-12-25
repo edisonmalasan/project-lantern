@@ -124,7 +124,7 @@ namespace Lantern.Rules
             && MayComeAt(world, Mob.Of(MobKind.Downpipe).BodyAt(mouth.At), players, mobs, lamps);
 
         /// <summary>
-        /// Whether, as far as players, lamps and other Mobs go, a new one may appear with this body. mobs are all
+        /// Whether, as far as players, lamps, other Mobs and built back walls go, a new one may appear with this body. mobs are all
         /// that are there already, and lamps those that are lit.
         /// </summary>
         public static bool MayComeAt(World world, Body mob, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs,
@@ -146,8 +146,20 @@ namespace Lantern.Rules
             for (int i = 0; i < players.Count; i++)
                 if (IsNear(players[i].Body, mob) && !HasRoom(i, players, mobs))
                     return false;
-            return true;
+            return !IsBeforeABuiltWall(world, mob);
         }
+
+        // One Spot of it is enough. Which kind, and whether the room is finished or lit, does not matter.
+        private static bool IsBeforeABuiltWall(World world, Body mob)
+        {
+            for (int y = Cell(mob.Y - mob.Height / 2 + Body.Touch); y <= Cell(mob.Y + mob.Height / 2 - Body.Touch); y++)
+                for (int x = Cell(mob.X - mob.Width / 2 + Body.Touch); x <= Cell(mob.X + mob.Width / 2 - Body.Touch); x++)
+                    if (WallType.Of(world[new Spot(x, y)].Wall).IsBuilt)
+                        return true;
+            return false;
+        }
+
+        private static int Cell(float place) => (int)Math.Floor(place);
 
         /// <summary>Whether there may be one Mob more near this player.</summary>
         public static bool HasRoom(int player, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs)

@@ -117,7 +117,7 @@ new = 'world[spot].Kind == BlockKind.Frame'
 [[break]]
 name = "the new walls are known"
 file = "game/Assets/Lantern/Rules/Block.cs"
-old = 'NewestWall = WallKind.Sandstone'
+old = 'NewestWall = WallKind.BuiltGlass'
 new = 'NewestWall = WallKind.FrozenSoil'
 
 [[break]]

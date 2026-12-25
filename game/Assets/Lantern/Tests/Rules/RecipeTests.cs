@@ -12,13 +12,12 @@ namespace Lantern.Tests.Rules
 {
     public sealed class RecipeTests
     {
-        // The one named exception to "a line of the sheet names what it makes": "Snipper axe and hammer" gives only the
-        // axe in step 1, because a hammer would do nothing before step 2 (decision 45). The hammer comes then, also for
-        // those who made the axe before.
+        // The one named exception to "a line of the sheet names what it makes": this one makes two things.
         private const string SnipperLine = "Snipper axe and hammer";
 
         // What the game has already of step 2.
-        private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots" };
+        private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots",
+            "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall" };
 
         [Test]
         public void TheRecipesOfTheGameAndOfTheSheetAreTheSame()
@@ -47,15 +46,19 @@ namespace Lantern.Tests.Rules
                 Assert.IsEmpty(recipe.Makes, "An upgrade makes nothing new.");
                 return $"A weapon upgraded to stage {recipe.UpgradesTo}";
             }
+            if (recipe.Makes[0].Kind == ItemKind.SnipperAxe)
+            {
+                Assert.AreEqual("1 x SnipperAxe, 1 x SnipperHammer", string.Join(", ", recipe.Makes));
+                return SnipperLine;
+            }
             Assert.AreEqual(1, recipe.Makes.Count, "A recipe makes one kind of thing.");
-            ItemKind made = recipe.Makes[0].Kind;
-            return made == ItemKind.SnipperAxe ? SnipperLine : Item.Of(made).Name;
+            return Item.Of(recipe.Makes[0].Kind).Name;
         }
 
         [Test]
-        public void NothingGivesTheHammerYet()
+        public void TheFirstHammerHasNoRecipe()
         {
-            Assert.IsFalse(Recipe.All.Any(recipe => recipe.Makes.Any(made => made.Kind == ItemKind.SnipperHammer)));
+            Assert.IsFalse(Recipe.All.Any(recipe => recipe.Makes.Any(made => made.Kind == ItemKind.Hammer)));
         }
 
         [Test]
@@ -87,7 +90,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(
                 "Workbench Lamp Platform StrayHand Springbow CandleWax PocketCandle WalkingKettle NineSkips Chest Door Table "
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
-                + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots",
+                + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
+                + "StoneWall TimberWall BrickWall GlassWall",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);
@@ -111,7 +115,7 @@ namespace Lantern.Tests.Rules
             {
                 Assert.IsFalse(item.PlacesObject && item.Block != BlockKind.None, $"{item.Name} places one or the other.");
                 if (item.Group == ItemGroup.Block)
-                    Assert.IsTrue(item.PlacesObject || item.Block != BlockKind.None, $"{item.Name} is something you place.");
+                    Assert.IsTrue(item.PlacesObject || item.Block != BlockKind.None || item.Wall != WallKind.None, $"{item.Name} is something you place.");
             }
         }
 
@@ -123,7 +127,7 @@ namespace Lantern.Tests.Rules
                     "Pond on a Stick", "Stay There", "Ten Drops", "Little Uncle", "Sleepy Bells", "Snow Roller", "Icicle", "Thigh Bone" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
-                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing", "Round Eyes", "One More Coat", "Hold Your Breath", "Reel", "Bucket and Spade", "Shopping List", "Thumb Skates", "Parasol Hat" },
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing", "Round Eyes", "One More Coat", "Hold Your Breath", "Reel", "Bucket and Spade", "Shopping List", "Thumb Skates", "Hammer", "Parasol Hat" },
                 Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
             foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
                 foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))
@@ -139,7 +143,7 @@ namespace Lantern.Tests.Rules
             var alsoMany = new[] { "Platform", "Brick", "Glass", "Lamp", "Rope shot" };
             foreach (Item item in Items())
             {
-                bool many = item.Group == ItemGroup.Material || item.Block != BlockKind.None || alsoMany.Contains(item.Name);
+                bool many = item.Group == ItemGroup.Material || item.Block != BlockKind.None || item.Wall != WallKind.None || alsoMany.Contains(item.Name);
                 Assert.AreEqual(many ? 999 : 99, item.Largest, item.Name);
             }
         }

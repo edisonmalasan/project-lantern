@@ -1,0 +1,402 @@
+# Back walls (#89), slice 2: putting up, taking down, what it costs, and the ground of a fight. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "any wall may be put up"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = '!WallType.IsKnown(wall) || !WallType.Of(wall).IsBuilt ?'
+new = '!WallType.IsKnown(wall) ?'
+
+[[break]]
+name = "a wall goes up from anywhere"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = '''
+: !player.Reaches(spot) ? Refusal.TooFar
+            : !IsInside(world, spot) || isProtected != null && isProtected(spot) ? Refusal.Protected
+            : world[spot].Kind != BlockKind.None ? Refusal.Taken
+            : world[spot].Wall'''
+new = '''
+: !IsInside(world, spot) || isProtected != null && isProtected(spot) ? Refusal.Protected
+            : world[spot].Kind != BlockKind.None ? Refusal.Taken
+            : world[spot].Wall'''
+
+[[break]]
+name = "a wall goes up on a plot"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = '!IsInside(world, spot) || isProtected != null && isProtected(spot) ?'
+new = '!IsInside(world, spot) ?'
+
+[[break]]
+name = "a wall goes up behind a Block"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = '''
+            : world[spot].Kind != BlockKind.None ? Refusal.Taken
+'''
+new = ''
+
+[[break]]
+name = "a wall goes up over another"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = '''
+            : world[spot].Wall != WallKind.None ? Refusal.WallThere
+'''
+new = ''
+
+[[break]]
+name = "a wall holds on to nothing"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = '''
+            : !HasHold(world, spot) ? Refusal.NothingToHoldOn
+'''
+new = ''
+
+[[break]]
+name = "the left edge can be changed"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'spot.X > 0 &&'
+new = 'spot.X >= 0 &&'
+
+[[break]]
+name = "the lowest row can be changed"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'spot.Y > 0 &&'
+new = 'spot.Y >= 0 &&'
+
+[[break]]
+name = "the right edge can be changed"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'world.Width - 1'
+new = 'world.Width'
+
+[[break]]
+name = "the highest row can be changed"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'world.Height - 1'
+new = 'world.Height'
+
+[[break]]
+name = "a wall does not hold on to a wall"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'world[one].Kind != BlockKind.None || world[one].Wall != WallKind.None'
+new = 'world[one].Kind != BlockKind.None'
+
+[[break]]
+name = "a wall does not hold on to a Block"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'world[one].Kind != BlockKind.None || world[one].Wall != WallKind.None'
+new = 'world[one].Wall != WallKind.None'
+
+[[break]]
+name = "a box asks for the far ones first"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'next.OrderBy(spot => spot.Y)'
+new = 'next.OrderByDescending(spot => spot.Y)'
+
+[[break]]
+name = "a box stops at the first ring"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'next = next.SelectMany(Beside).Where(free.Contains).Distinct().ToList();'
+new = 'next = new List<Spot>();'
+
+[[break]]
+name = "a box asks twice"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = '.Where(free.Contains).Distinct()'
+new = '.Where(free.Contains)'
+
+[[break]]
+name = "a box leaves out what holds only later"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'is Refusal.None or Refusal.NothingToHoldOn'
+new = 'is Refusal.None'
+
+[[break]]
+name = "a box forgets the plot"
+file = "game/Assets/Lantern/Rules/WallPlacing.cs"
+old = 'WallKind.BuiltStone, player, isProtected)'
+new = 'WallKind.BuiltStone, player)'
+
+[[break]]
+name = "the first hammer is as fast as the second"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = 'hammer < 2 ? 1f / 3f : 1f / 6f'
+new = '1f / 6f'
+
+[[break]]
+name = "a swing takes three walls"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = 'MostInASwing = 2'
+new = 'MostInASwing = 3'
+
+[[break]]
+name = "a wall comes down from anywhere"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = '''
+!player.Reaches(spot) ? Refusal.TooFar
+            : '''
+new = ''
+
+[[break]]
+name = "the edge comes down"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = '!WallPlacing.IsInside(world, spot) || isProtected'
+new = 'isProtected'
+
+[[break]]
+name = "what needs the wall loses it"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = ' || isProtected != null && isProtected(spot)'
+new = ''
+
+[[break]]
+name = "a wall comes down behind a Block"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = '''
+            : world[spot].Kind != BlockKind.None ? Refusal.Taken
+'''
+new = ''
+
+[[break]]
+name = "nothing comes down too"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = '''
+            : world[spot].Wall == WallKind.None ? Refusal.NothingThere
+'''
+new = ''
+
+[[break]]
+name = "bare hands take walls down"
+file = "game/Assets/Lantern/Rules/WallDigging.cs"
+old = '''
+            : SecondsFor(hammer) == null ? Refusal.PickTooWeak
+'''
+new = ''
+
+[[break]]
+name = "a Block counts as one wall"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = 'WallType.FromOneBlock * Count'
+new = 'Count'
+
+[[break]]
+name = "the Block goes before the loose walls"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = 'if (PlaceOf(bag, type.Item) is int lying)'
+new = 'if (PlaceOf(bag, type.MadeFrom) == null && PlaceOf(bag, type.Item) is int lying)'
+
+[[break]]
+name = "a full bag loses the rest"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = '''
+            if (!Cut(after, block, type).IsNothing)
+                return Refusal.NoRoom;
+'''
+new = ''
+
+[[break]]
+name = "one Block gives five"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = 'WallType.FromOneBlock - 1'
+new = 'WallType.FromOneBlock'
+
+[[break]]
+name = "favourites are used up"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = ' && !bag.IsFavourite(place)'
+new = ''
+
+[[break]]
+name = "the last place is used first"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = 'for (int place = 1; place < Bag.Places; place++)'
+new = 'for (int place = Bag.Places - 1; place > 0; place--)'
+
+[[break]]
+name = "the last wall of all is not refused"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = 'return Refusal.NotInTheBag;'
+new = 'return Refusal.None;'
+
+[[break]]
+name = "a wall leaves nothing"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'if (WallType.Of(before.Wall).IsBuilt)'
+new = 'if (false)'
+
+[[break]]
+name = "a hook stays in the air"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = '''
+                drops.AddRange(objects.LetGoOfWall(request.Spot, loose));
+'''
+new = ''
+
+[[break]]
+name = "nobody hears which wall came down"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'request.Wall == WallKind.None ? before.Wall : WallKind.None'
+new = 'WallKind.None'
+
+[[break]]
+name = "a wall that goes up has come down"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'request.Wall == WallKind.None ? before.Wall : WallKind.None'
+new = 'request.Wall == WallKind.None ? before.Wall : request.Wall'
+
+[[break]]
+name = "the Host forgets the plot when a wall goes up"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'request.Wall, there, spot => objects != null && objects.IsWallProtected(spot))'
+new = 'request.Wall, there)'
+
+[[break]]
+name = "the Host forgets what needs the wall"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'request.Pick, there, spot => objects != null && objects.NeedsWall(spot))'
+new = 'request.Pick, there)'
+
+[[break]]
+name = "another wall comes down than they saw"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'refusal == Refusal.None && world[request.Spot].Wall != request.Seen.Wall ? Refusal.Changed : refusal'
+new = 'refusal'
+
+[[break]]
+name = "a wall comes down only when the Host says so"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = '''
+            world[spot] = world[spot].Walled(WallKind.None);
+'''
+new = ''
+
+[[break]]
+name = "a wall goes up only when the Host says so"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = '''
+            world[spot] = world[spot].Walled(wall);
+'''
+new = ''
+
+[[break]]
+name = "news undoes the wall that is on its way"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = '''
+            request = BlockRequest.PlaceWall(nextNumber(), spot, player.X, player.Y, wall);
+            waiting.Add(request);'''
+new = '            request = BlockRequest.PlaceWall(nextNumber(), spot, player.X, player.Y, wall);'
+
+[[break]]
+name = "this PC forgets what needs the wall"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = 'hammer, player, one => objects != null && objects.NeedsWall(one))'
+new = 'hammer, player)'
+
+[[break]]
+name = "this PC forgets the plot"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = 'wall, player, one => objects != null && objects.IsWallProtected(one))'
+new = 'wall, player)'
+
+[[break]]
+name = "a fixed hook does not keep its wall"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''
+IsWallProtected(spot)
+            || this[spot]'''
+new = '''
+IsWallProtected(spot)
+            || false && this[spot]'''
+
+[[break]]
+name = "a player's hook keeps the wall"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'there && there.IsOfTheWorld && there.Type.Hold'
+new = 'there && there.Type.Hold'
+
+[[break]]
+name = "a tree keeps the wall"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'there.IsOfTheWorld && there.Type.Hold == Hold.Anything &&'
+new = 'there.IsOfTheWorld &&'
+
+[[break]]
+name = "a hook at a Block keeps the wall"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'there.Type.Hold == Hold.Anything && !Around(spot).Any(IsSolid)'
+new = 'there.Type.Hold == Hold.Anything'
+
+[[break]]
+name = "a hook that still holds falls"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''
+it && !it.IsOfTheWorld && !IsHeld(it.Type, it.Spot, it.Height)
+                ? new'''
+new = '''
+it && !it.IsOfTheWorld
+                ? new'''
+
+[[break]]
+name = "the ground stays for a hook that hangs on a wall"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = '''
+            Emptied(new Spot(spot.X, spot.Y - 2), now);
+'''
+new = ''
+
+[[break]]
+name = "a built wall comes back out of nothing"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''
+                    if (WallType.Of(hung).IsBuilt)
+                        hung = WallKind.None;
+'''
+new = ''
+
+[[break]]
+name = "a wall from the fight is lost"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''
+                    if (WallType.Of(hangs).IsBuilt)
+                        loose.Add(new Stack(WallType.Of(hangs).Item, 1), spot);
+'''
+new = ''
+
+[[break]]
+name = "the ground comes back with the wall that is a thing by now"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''
+                    before[spot] = before[spot].Walled(hung);
+'''
+new = ''
+
+[[break]]
+name = "a natural wall stays away"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''
+                    world[spot] = world[spot].Walled(hung);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears that the wall is back"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''
+                    world[spot] = world[spot].Walled(hung);
+                    changed.Add(spot);
+'''
+new = '''
+                    world[spot] = world[spot].Walled(hung);
+'''
+
+[[break]]
+name = "a hook from the fight hangs in the air"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''
+                    letGo.UnionWith(objects.LetGoOfWall(spot, loose).Select(drop => Chunk.Of(drop.Spot)));
+'''
+new = ''
+
+[[break]]
+name = "the file forgets the walls of a fight"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = ' || world[one.Key].Wall != one.Value.Wall'
+new = ''

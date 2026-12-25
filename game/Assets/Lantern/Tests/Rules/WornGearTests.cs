@@ -34,7 +34,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhichThingIsWornWhereAndItsArmour()
         {
-            Assert.AreEqual("SnipperAxe Axe 0, SnipperHammer Hammer 0, BellPick Pick 0, ScrapPick Pick 0, Axe Axe 0, LamplighterCage Cage 3, LamplighterCoat Coat 4, LamplighterBoots Boots 3",
+            Assert.AreEqual("SnipperAxe Axe 0, SnipperHammer Hammer 0, BellPick Pick 0, ScrapPick Pick 0, Axe Axe 0, LamplighterCage Cage 3, LamplighterCoat Coat 4, LamplighterBoots Boots 3, Hammer Hammer 0",
                 string.Join(", ", Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).Worn != WearKind.None)
                     .Select(kind => $"{kind} {Item.Of(kind).Worn} {Armour.Of(kind)}")));
             Assert.AreEqual((0, 0), (Armour.Of(null), Armour.Of(ItemKind.Stone)));
@@ -161,7 +161,7 @@ namespace Lantern.Tests.Rules
         public void AToolIsWornInAPlaceLikeAnyOther()
         {
             Bag bag = Bag.ToStartWith();
-            CollectionAssert.AreEqual(new[] { WearPlace.Of(Tool.Pick), WearPlace.Of(Tool.Axe) }, bag.Gear.Select(one => one.Key));
+            CollectionAssert.AreEqual(new[] { WearPlace.Of(Tool.Pick), WearPlace.Of(Tool.Axe), WearPlace.Of(Tool.Hammer) }, bag.Gear.Select(one => one.Key));
             bag.Put(9, One(ItemKind.SnipperHammer));
             Assert.IsTrue(bag.Wear(9, ItemKind.SnipperHammer, WearPlace.Of(Tool.Hammer)));
             Assert.AreEqual((Thing)ItemKind.SnipperHammer, bag.Worn(Tool.Hammer));

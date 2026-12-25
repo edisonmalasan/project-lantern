@@ -62,6 +62,8 @@ namespace Lantern.Rules
         HitFlame = 49,
         Cushion = 50,
         TakeShape = 51,
+        PlaceWall = 52,
+        BreakWall = 53,
 
         // From the Host.
         Welcome = 64,
@@ -126,7 +128,8 @@ namespace Lantern.Rules
         Uncles = 125,
         Rolled = 126,
         Ball = 127,
-        Ice = 128
+        Ice = 128,
+        Face = 130
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -158,7 +161,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 37;
+        public const ushort Version = 38;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -290,6 +293,12 @@ namespace Lantern.Rules
         }
 
         public static Spot ReadSpot(BinaryReader reader) => new Spot(reader.ReadUInt16(), reader.ReadUInt16());
+
+        public static WallKind ReadWall(BinaryReader reader)
+        {
+            var wall = (WallKind)reader.ReadUInt16();
+            return WallType.IsKnown(wall) ? wall : throw new InvalidDataException("There is no such back wall.");
+        }
 
         public static void Write(BinaryWriter writer, Chunk chunk)
         {
