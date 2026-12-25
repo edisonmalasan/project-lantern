@@ -460,6 +460,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatFliesGoesOnWhenSomebodyElseLeaves()
+        {
+            Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle)), friend = Joined(2, 159.5f);
+            int mob = Dummy(156);
+            HasStuck(reed);
+            LetsOneLeap(reed);
+            Leave(friend);
+            Assert.AreEqual(60_000, Mobs[mob].Health, "it was still on its way");
+            Fight(0.8);
+            Assert.AreEqual(60_000 - 8, Mobs[mob].Health);
+        }
+
+        [Test]
         public void ItsHitCountsFromWhereItWasStuck([Values] bool fromBehind)
         {
             Pc reed = Joined(1, 161.5f, Armed(ItemKind.PocketCandle));
