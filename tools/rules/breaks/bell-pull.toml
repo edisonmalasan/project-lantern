@@ -294,8 +294,8 @@ new = 'bool pull = false;'
 [[break]]
 name = "Old Hush does not give it"
 file = "game/Assets/Lantern/Rules/Hush.cs"
-old = ', ItemKind.BellPull }'
-new = ' }'
+old = ', ItemKind.BellPull,'
+new = ','
 
 [[break]]
 name = "a big pull repeats"

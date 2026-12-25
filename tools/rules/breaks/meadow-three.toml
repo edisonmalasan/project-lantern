@@ -287,7 +287,7 @@ new = 'it.Act != MobAct.Hidden'
 [[break]]
 name = "a Guest is told of a thing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.Bare)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.InJar)'
 new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
 
 # ---- The Chimney Mole

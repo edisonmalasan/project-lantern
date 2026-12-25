@@ -485,7 +485,7 @@ new = 'if (made == null)'
 [[break]]
 name = "a shot must fly near"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = 'return FromFlight(made.Blow, power, target, now) <= TargetRadius + Beyond;'
+old = 'return FromFlight(made.Blow, power, target, now) <= power.Round + Beyond;'
 new = 'return true;'
 
 [[break]]

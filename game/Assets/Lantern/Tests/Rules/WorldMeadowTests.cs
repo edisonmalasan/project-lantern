@@ -87,7 +87,8 @@ namespace Lantern.Tests.Rules
 
         [TestCase(MobAct.Sleeps)]
         [TestCase(MobAct.Bare)]
-        public void EverybodyHearsThatAnOwletSleepsOrIsBare(MobAct act)
+        [TestCase(MobAct.InJar)]
+        public void EverybodyHearsThatAnOwletSleepsOrIsBareOrInAJar(MobAct act)
         {
             Pc reed = Joined(1);
             int owlet = Meadow(MobKind.DandelionOwlet);
