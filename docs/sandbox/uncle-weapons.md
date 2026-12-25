@@ -4,7 +4,7 @@ By the Game Designer, 2026-12-25, for [#74](https://github.com/edisonmalasan/pro
 
 All four are Ticking, stage 2, and are built in this order.
 
-**A small Mob,** for every weapon that says so: its body is **at most 2 wide and 2 high**, and it is neither a boss, a Boss Part nor a mini boss. That needs no mark, only its numbers. Today every Mob we have is small. **What cannot be moved is not moved:** a Downpipe in its pipe and a Silt Diver in the ground take the damage and nothing else.
+**A small Mob,** for every weapon that says so: its body is **at most 2 wide and 2 high**, and it is neither a boss, a Boss Part nor a mini boss. That needs no mark, only its numbers. Of the Mobs of the Sunk City and the Meadow only the Hill Ram (2.4 wide) is large, and that is meant: it runs over whatever is in its way. **What cannot be moved is not moved:** a Downpipe in its pipe and a Silt Diver in the ground take the damage and nothing else.
 
 **Stopping a Mob** always obeys [the rule for all](weapons-and-rarity.md): after any stop, nothing stops it again for 3 s, whoever does it.
 
@@ -17,7 +17,7 @@ Shot. *Say it to a Mob beside a wall.*
 | **Use** | A press shoots, holding repeats, twice a second. There is no trick on hold |
 | **Flight** | Straight, 20 a second, no fall, 0.6 s, so 12 Blocks. Through Platforms. It hits one target and is gone; at a Block it is a splash. At most 8 of one player in the air. From a thread it takes your speed, as every shot |
 | **Hit** | 12 damage and 1 Light, on everything. Small Mobs are pushed too |
-| **The push** | **Only sideways:** 2 Blocks to the side the shot flew to, within 0.2 s. It stops at a wall; over an edge the Mob falls. A shot steeper than 70 degrees pushes nobody. The same Mob **once in 2 s**, whoever shot, or a slow one would never reach you. A Mob in the middle of its attack is not pushed, and its attack goes on |
+| **The push** | **Only sideways:** 2 Blocks to the side the shot flew to, within 0.2 s. It stops at a wall; over an edge the Mob falls. A shot steeper than 70 degrees pushes nobody. The same Mob **once in 2 s**, whoever shot, or a slow one would never reach you. A Mob in the middle of its attack is not pushed, **from the beginning of its warning,** so that it strikes where the warning shows; its attack goes on. It can be stuck to a wall in both |
 | **A wall** | The side of a whole Block, natural or built, or a shut door, that touches the Mob **at the height of its middle.** Not: floor, ceiling, slopes, half Blocks, Platforms, furniture |
 | **When it sticks** | The Mob touches a wall at any moment from the hit until 0.5 s after it, also if it stood there before, was not pushed, or **ran into it by itself.** So a Trundler that rushes past you can be stuck at the end of its rush |
 | **Hanging** | 2 s, exactly where it touched, also in the air. It does not move, fall or attack; what it had begun, warning or attack, is over; touching it does nothing. It takes damage as always, and no push moves it |
