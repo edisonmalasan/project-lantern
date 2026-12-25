@@ -4,8 +4,12 @@
 [[break]]
 name = "the Silt Diver swims as fast as the sheet says"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'speed: 5, warning: 0.8f'
-new = 'speed: 4, warning: 0.8f'
+old = '''
+speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f,
+                attack: new BurstShape('''
+new = '''
+speed: 4, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f,
+                attack: new BurstShape('''
 
 [[break]]
 name = "the burst is the heavy hit"
@@ -64,7 +68,7 @@ new = 'or'
 [[break]]
 name = "the Silt Diver appears in loose ground"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobMoves.Digs => SiltDiver.IsIn(world, at),'
+old = 'MobMoves.Digs => SiltDiver.IsIn(world, mob, at),'
 new = 'MobMoves.Digs => true,'
 
 [[break]]
@@ -82,10 +86,12 @@ new = 'block.IsSolid'
 [[break]]
 name = "it swims with its whole body"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = '''            for (int x = 0; x < Diver.Columns; x++)
-                if (!IsLoose('''
-new = '''            for (int x = 0; x < 1; x++)
-                if (!IsLoose('''
+old = '''
+            for (int x = 0; x < digger.Columns; x++)
+                if (!DigsIn('''
+new = '''
+            for (int x = 0; x < 1; x++)
+                if (!DigsIn('''
 
 [[break]]
 name = "sound goes before sight"
@@ -110,25 +116,25 @@ new = '''if (player.Id < 0)
 [[break]]
 name = "it looks out from over its silt"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'while (IsLoose(world[eye]))'
-new = 'while (IsLoose(world[eye]) && eye.Y < 0)'
+old = 'while (DigsIn(digger, world[eye]))'
+new = 'while (DigsIn(digger, world[eye]) && eye.Y < 0)'
 
 [[break]]
 name = "the Diver sees further in the dark"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'Diver.SightIn(inTheDark)'
-new = 'Diver.SightIn(false)'
+old = 'digger.SightIn(inTheDark)'
+new = 'digger.SightIn(false)'
 
 [[break]]
 name = "it bursts under nobody who has fallen"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'player.HasFallen || !IsIn(world, at)'
-new = 'player.Id < 0 || !IsIn(world, at)'
+old = 'player.HasFallen || !IsIn(world, digger, at)'
+new = 'player.Id < 0 || !IsIn(world, digger, at)'
 
 [[break]]
 name = "it bursts only from loose ground"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'player.HasFallen || !IsIn(world, at) ||'
+old = 'player.HasFallen || !IsIn(world, digger, at) ||'
 new = 'player.HasFallen ||'
 
 [[break]]
@@ -140,14 +146,14 @@ new = '> BurstsAcross + 1'
 [[break]]
 name = "it bursts no higher than four"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'top + Diver.AttackFar)'
-new = 'top + Diver.AttackFar + 1)'
+old = 'top + digger.AttackFar)'
+new = 'top + digger.AttackFar + 1)'
 
 [[break]]
 name = "both Spots above it must be free"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'if (world[new Spot(at.X + x, at.Y + 1)].IsSolid)'
-new = 'if (world[new Spot(at.X + x, at.Y + 1)].IsSolid && x < 0)'
+old = 'if (!IsOpen(digger, world[new Spot(at.X + x, at.Y + 1)]))'
+new = 'if (world.Height < 0)'
 
 [[break]]
 name = "it bursts along a free line only"
@@ -164,8 +170,8 @@ new = 'high[x] < far - 1 &&'
 [[break]]
 name = "a solid Block ends a column of the burst"
 file = "game/Assets/Lantern/Rules/Burst.cs"
-old = '!world[new Spot(at.X + x, at.Y + 1 + high[x])].IsSolid'
-new = 'world.Height > 0'
+old = '!block.IsSolid && !(shape.SparesBuilt'
+new = 'block.Kind >= 0 && !(shape.SparesBuilt'
 
 [[break]]
 name = "a column with no room hurts nobody"

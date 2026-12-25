@@ -229,8 +229,8 @@ new = 'y < lowest + 1'
 [[break]]
 name = "each player once"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'return hurt.Add(player);'
-new = 'return true;'
+old = 'Meets(body) && hurt.Add(player);'
+new = 'Meets(body);'
 
 [[break]]
 name = "hurts along the way it came, rightwards"

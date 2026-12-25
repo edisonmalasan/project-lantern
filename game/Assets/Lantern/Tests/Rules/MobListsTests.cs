@@ -41,7 +41,7 @@ namespace Lantern.Tests.Rules
             {
                 Assert.Less(left.Peek(), below);
                 return left.Dequeue();
-            }));
+            }), worldTime: 0);
             Assert.IsEmpty(left, "draws that nobody asked for");
             return drawn;
         }
@@ -74,7 +74,7 @@ namespace Lantern.Tests.Rules
                 string rare = rows.SingleOrDefault(row => row[0] == name && row[1] == "rare")?[2] ?? "";
                 Assert.AreEqual(rare, string.Join(", ", list.Rare.Select(one => $"{Mob.Of(one.Kind).Name}: {string.Join(", ", one.Times).ToLowerInvariant()}")), name);
             }
-            Assert.AreEqual("Gulp 65; Gulp 30; Gulp 40", string.Join("; ", new[] { MobLists.Real.Of(LandKind.LongMeadow) }
+            Assert.AreEqual("Gulp 65, Hill Ram 35; Gulp 30, Crowcoat 35; Chimney Mole 60, Gulp 40", string.Join("; ", new[] { MobLists.Real.Of(LandKind.LongMeadow) }
                 .SelectMany(list => new[] { list.Day, list.Night, list.Below }).Select(list => string.Join(", ", list.Select(Name)))));
             Assert.AreEqual("Trundler 60, Wick Snipper 25, Downpipe 15", string.Join(", ", MobLists.Real.Of(LandKind.SunkCity).Day.Select(Name)));
             string[] fog = Sheets.Table(sheet, "**Weather** joins").Single(row => row[1] == "Soot fog");
@@ -89,7 +89,9 @@ namespace Lantern.Tests.Rules
         private static MobKind[] Come(LandHere here, MobTime time, Weather weather = Weather.None)
         {
             var random = new Random(3);
-            return Enumerable.Range(0, 2000).Select(i => MobLists.Real.Draw(here, time, weather, 0, Nobody, new Rolls(random.Next)))
+            // After the first Dim, so that all of them come.
+            return Enumerable.Range(0, 2000)
+                .Select(i => MobLists.Real.Draw(here, time, weather, 0, Nobody, new Rolls(random.Next), WorldClock.BrightLasts))
                 .Distinct().OrderBy(kind => kind).ToArray();
         }
 
@@ -107,11 +109,12 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void InTheMeadowComeTheTwoGulps()
+        public void InTheMeadowComeItsOwn()
         {
             var meadow = new LandHere(LandKind.LongMeadow);
-            foreach (MobTime time in Always)
-                Assert.AreEqual(new[] { MobKind.Gulp, MobKind.LuckyGulp }, Come(meadow, time), time.ToString());
+            foreach ((MobTime time, MobKind other) in new[]
+                { (MobTime.Day, MobKind.HillRam), (MobTime.Night, MobKind.Crowcoat), (MobTime.Below, MobKind.ChimneyMole) })
+                Assert.AreEqual(new[] { MobKind.Gulp, MobKind.LuckyGulp, other }, Come(meadow, time), time.ToString());
         }
 
         [Test]
@@ -120,7 +123,7 @@ namespace Lantern.Tests.Rules
             var random = new Random(7);
             var city = new LandHere(LandKind.SunkCity);
             int trundlers = Enumerable.Range(0, 10000)
-                .Count(i => MobLists.Real.Draw(city, MobTime.Day, Weather.None, 0, Nobody, new Rolls(random.Next)) == MobKind.Trundler);
+                .Count(i => MobLists.Real.Draw(city, MobTime.Day, Weather.None, 0, Nobody, new Rolls(random.Next), 0) == MobKind.Trundler);
             Assert.That(trundlers, Is.InRange(5800, 6200));
         }
 
@@ -176,7 +179,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Day, Weather.None, new[] { Gulp, WhiteOne }, 0, 0), "one of another land counts too");
             Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Day, Weather.None, new[] { Prize }, 0, 0), "and one of an evil");
             Assert.AreEqual(LuckyGulp, Draw(Meadow(), MobTime.Day, Weather.None, new[] { Gulp, Ape }, 0, 0, 0));
-            Assert.Throws<ArgumentNullException>(() => Lists.Draw(Meadow(), MobTime.Day, Weather.None, 0, null, new Rolls(below => 0)));
+            Assert.Throws<ArgumentNullException>(() => Lists.Draw(Meadow(), MobTime.Day, Weather.None, 0, null, new Rolls(below => 0), 0));
         }
 
         [Test]
@@ -186,7 +189,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Frog, Draw(Meadow(), MobTime.Day, Weather.SootFog, Nobody, 0, NotRare, 100));
             Assert.AreEqual(Frog, Draw(Meadow(), MobTime.Night, Weather.SootFog, Nobody, 0, NotRare, 1));
             // The very last of the list: one that had joined would stand there.
-            MobKind Last(MobTime time) => Lists.Draw(Meadow(), time, Weather.SootFog, 0, Nobody, new Rolls(below => below - 1));
+            MobKind Last(MobTime time) => Lists.Draw(Meadow(), time, Weather.SootFog, 0, Nobody, new Rolls(below => below - 1), 0);
             Assert.AreEqual(Frog, Last(MobTime.Day));
             Assert.AreEqual(Gulp, Last(MobTime.Below));
         }

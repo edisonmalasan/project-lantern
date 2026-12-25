@@ -1,0 +1,82 @@
+# What a win over a boss gives to each player (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "all four lie on cards"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = '''            while (left.Count > MostCards)
+'''
+new = '''            while (left.Count > 9)
+'''
+
+[[break]]
+name = "always the first two"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'left.RemoveAt(rolls.OneOf(Enumerable.Repeat(1, left.Count).ToArray()));'
+new = 'left.RemoveAt(left.Count - 1);'
+
+[[break]]
+name = "nobody says that rolls are missing"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = '''            if (left.Count > MostCards && rolls == null)
+                throw new ArgumentNullException(nameof(rolls));
+'''
+new = ''
+
+[[break]]
+name = "the first win comes every time"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'GivesOnce(ItemKind special) => given.Add(special);'
+new = 'GivesOnce(ItemKind special) => given.Add(special) || true;'
+
+[[break]]
+name = "the first win gives nothing more"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = '''            if (First != ItemKind.None && who.Gifts.GivesOnce(First))
+                who.Receives(new Stack(First, 1));
+'''
+new = ''
+
+[[break]]
+name = "whoever did not choose loses the weapon"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = '''            if (gift.Settled != ItemKind.None)
+                who.Receives(new Stack(gift.Settled, 1));
+'''
+new = ''
+
+[[break]]
+name = "whoever has all gets nothing more"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = 'Material.With(Material.Count + gift.Material)'
+new = 'Material'
+
+[[break]]
+name = "a win without its material"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = '!material.IsNothing ? material : throw new ArgumentException("Every win gives its material.", nameof(material))'
+new = 'material'
+
+[[break]]
+name = "whoever is named twice wins twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'in players.Distinct())'
+new = 'in players)'
+
+[[break]]
+name = "their PC hears nothing of it"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''                    prize.GiveTo(guest.Who, rolls);
+                    TellCharacter(guest);'''
+new = '                    prize.GiveTo(guest.Who, rolls);'
+
+[[break]]
+name = "ten of his jelly"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'new Stack(ItemKind.Jelly, 20)'
+new = 'new Stack(ItemKind.Jelly, 10)'
+
+[[break]]
+name = "his gifts are Quiet"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'ItemKind.SoftLanding or ItemKind.PondOnAStick or '
+new = ''

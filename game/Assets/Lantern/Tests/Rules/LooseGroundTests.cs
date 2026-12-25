@@ -180,6 +180,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WithoutAWorldItSaysSo() => Assert.Throws<System.ArgumentNullException>(() => LooseGround.Above(null, At(0, 1)));
+
+        [Test]
+        public void APipeMouthIsEmptyForWhatFalls()
+        {
+            World world = Draw("#r", "#.", "#.", "##");
+            Assert.AreEqual("1,3x1>1", Falls(world, At(1, 2), With(world, ObjectKind.PipeMouth, 1, 2)));
+            Assert.AreEqual("1,3x1>1", Falls(world, At(1, 2), With(world, ObjectKind.PipeMouth, 1, 1)));
+        }
+
+        [Test]
         public void OnlyRubbleFalls()
         {
             foreach (BlockKind kind in System.Enum.GetValues(typeof(BlockKind)))

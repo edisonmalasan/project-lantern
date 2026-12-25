@@ -17,6 +17,9 @@ namespace Lantern.Rules
         // So often do they hear where the Mobs are, in seconds. What a Mob does is said at once.
         private const double MobsEvery = 0.1;
 
+        // For each Hill Ram that has run into something.
+        private readonly Dictionary<int, OwnOak> oaks = new Dictionary<int, OwnOak>();
+
         /// <summary>All Mobs. Keep it true, and take one out with MobBeaten or MobTakenAway.</summary>
         public MobsThere MobsThere { get; }
 
@@ -37,7 +40,7 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
-            bool coinsOnly = MobDrops.LeavesCoinsOnly(byHelper, BodyOf(it), Everybody().Where(guest => guest.Seen.HasValue)
+            bool coinsOnly = MobDrops.LeavesCoinsOnly(byHelper, RoomOf(it), Everybody().Where(guest => guest.Seen.HasValue)
                 .Select(guest => new PlayerThere(guest.Seen.Value, default, guest.Still.HasStoodStill)));
             GiveBack(mob);
             foreach (int player in takingPart.Distinct().ToList())
@@ -45,27 +48,27 @@ namespace Lantern.Rules
                 if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
                     continue;
                 Loot loot = MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player), coinsOnly);
-                guest.Who.Coins += loot.Coins;
-                foreach (Stack stack in loot.Things)
-                {
-                    Stack rest = guest.Who.Bag.Add(stack);
-                    if (!rest.IsNothing)
-                        guest.Who.Owed.Add(rest);
-                }
-                TellCharacter(guest);
+                Takes(guest, loot);
                 guest.Send(Messages.Write(MessageKind.Got, writer =>
                 {
                     writer.Write(mob);
-                    writer.Write(loot.Coins);
-                    writer.Write((byte)loot.Things.Count);
-                    foreach (Stack stack in loot.Things)
-                    {
-                        writer.Write((ushort)stack.Count);
-                        PackedBag.Write(writer, stack.Thing);
-                    }
+                    Messages.Write(writer, loot);
                 }));
             }
             Remove(mob, MobEnd.Beaten);
+        }
+
+        // All of it is theirs in this step: in their bag, or owed if there is no room.
+        private static void Takes(Guest guest, Loot loot)
+        {
+            guest.Who.Coins += loot.Coins;
+            foreach (Stack stack in loot.Things)
+            {
+                Stack rest = guest.Who.Bag.Add(stack);
+                if (!rest.IsNothing)
+                    guest.Who.Owed.Add(rest);
+            }
+            TellCharacter(guest);
         }
 
         /// <summary>It was off every screen for too long. What it had stolen goes back.</summary>
@@ -73,6 +76,23 @@ namespace Lantern.Rules
         {
             GiveBack(mob);
             Remove(mob, MobEnd.TakenAway);
+        }
+
+        /// <summary>
+        /// This Hill Ram has run into something solid. The acorns of its oak lie at its feet for whoever comes, the first
+        /// two times.
+        /// </summary>
+        public void ShakeOak(int mob, Rolls rolls)
+        {
+            MobState ram = MobsThere[mob];
+            if (ram.Kind != MobKind.HillRam)
+                throw new ArgumentException("It has no oak.", nameof(mob));
+            if (!oaks.TryGetValue(mob, out OwnOak oak))
+                oaks.Add(mob, oak = new OwnOak());
+            int acorns = oak.Shake(rolls);
+            if (acorns == 0)
+                return;
+            loose.Add(new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y - Mob.Of(ram.Kind).Height / 2 + Body.Touch));
         }
 
         /// <summary>This Button Thief grabs at this player. True if it got something: say so to its ThiefMind.</summary>
@@ -139,6 +159,7 @@ namespace Lantern.Rules
         {
             MobsThere.Remove(mob);
             mobPulledAt.Remove(mob);
+            oaks.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
             ForgetTarget(mob);
             foreach (Guest guest in Everybody())

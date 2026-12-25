@@ -97,7 +97,9 @@ namespace Lantern.Rules
         private void Use(Asked asked, Blow said)
         {
             Blow accepted = said;
-            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted);
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
+                : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
@@ -105,6 +107,19 @@ namespace Lantern.Rules
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
             }));
+            if (accepted.IsBig)
+                ThrowLight(asked, accepted);
+        }
+
+        // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
+        private void ThrowLight(Asked asked, Blow blow)
+        {
+            asked.Guest.Life.Throw(BigSpark.Price());
+            asked.Guest.PassesAt = null;
+            asked.Guest.LastCast = blow.Use;
+            TellLives();
+            if (blow.Weapon == ItemKind.PorchLight)
+                Weapons.ThrowMoths(blow, NextLight(asked, new HungLamp(blow.Player, blow.X, blow.Y, clock)), clock);
         }
 
         private void BreakOff(Asked asked, int use)
@@ -154,12 +169,17 @@ namespace Lantern.Rules
         {
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
             if (!IsRefused(asked, WeaponAsk.Leave, use, refusal))
                 TellWhatStands();
         }
+
+        // A box needs the Spot over its lid too.
+        private static IEnumerable<Spot> RoomFor(LeftThing what, Spot foot) =>
+            WorldObject.SpotsOf(foot, 1, what == LeftThing.Lamp ? StreetLamp.Spots : 2);
 
         private void PullOut(Asked asked, int use)
         {
@@ -209,14 +229,26 @@ namespace Lantern.Rules
             HitTarget target = hit.Target;
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
-            if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))
+            // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
+            // below.
+            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world) : ((float, float)?)null;
+            if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
             HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target));
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (answer.Opens)
                 TellOpened(BodyWith(target));
-            int damage = Hurt(target, asked.Player, answer.Damage);
+            if (target.On != HitOn.Snare)
+                asked.Guest.HitLast = (EnemyOf(target), clock);
+            // The blow may burst the bulge that says whose it is.
+            HitTarget burns = WhatBurns(target);
+            int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
+            if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+                && blow.Weapon == ItemKind.StayThere)
+                JellyHits(target.Number, blow);
+            if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+                SetAlight(burns, asked.Player, burn);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -224,10 +256,6 @@ namespace Lantern.Rules
             }
             return new HitAnswer(HitRefusal.None, damage, answer.Light, answer.Opens);
         }
-
-        // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such later.
-        private bool IsBehindAGuard(Asked asked, WeaponHit hit) => Weapons.CameFrom(asked.Player, hit, world) is (float x, float y)
-            && IsGuarded(hit.Target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height));
 
         // Where a hit may be on it: wherever it was a moment ago. Null if there is nothing to hit.
         private Body? RoomOf(HitTarget target, int attacker)
@@ -264,16 +292,23 @@ namespace Lantern.Rules
             }
         }
 
-        private static Body BodyOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+            ? (Body?)null
+            : RoomOf(mob);
 
-        // Gives the damage that it did. byHelper: not a hit of the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, bool byHelper = false)
+        private static Body RoomOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
+
+        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back. byHelper: not a hit of
+        // the player's own, which the drops care about.
+        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
         {
             switch (target.On)
             {
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
+                    damage = Mob.Of(it.Kind).DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
                     MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));
                     TakingPart.Hit(mob, player);
                     MobStruck?.Invoke(mob, player, damage);
@@ -320,6 +355,8 @@ namespace Lantern.Rules
         {
             trails.Remove((HitOn.Mob, mob, 0));
             TakingPart.Gone(mob);
+            jelly.Gone(mob);
+            MobStops.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 
@@ -337,9 +374,10 @@ namespace Lantern.Rules
                 if (WhoIs(box.Owner) is SavedCharacter owner)
                     Weapons.CheckBox(box.Owner, owner.Bag);
             Weapons.Flames.Prune(world, clock);
-            foreach (Helper helper in Weapons.Helpers.All.ToArray())
-                if (WhoIs(helper.Owner) is SavedCharacter owner)
-                    Weapons.CheckHelper(helper.Owner, owner.Bag);
+            foreach (int player in Weapons.Helpers.Owners.ToArray())
+                if (WhoIs(player) is SavedCharacter owner)
+                    Weapons.CheckHelper(player, owner.Bag);
+            TendPorchLights();
         }
 
         // The whole list of a kind, if anything of it changed. They are short.
@@ -352,12 +390,18 @@ namespace Lantern.Rules
                 lampsTold = lamps;
                 // First, so that no PC has a thread on a lamp that it does not know.
                 foreach (PlantedLamp lamp in gone)
+                {
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
                 TellEverybody(AboutLamps());
             }
             (int, Spot)[] boxes = Weapons.Boxes.All.Select(box => (box.Owner, box.Cell)).ToArray();
             if (!boxes.SequenceEqual(boxesTold))
             {
+                foreach ((int, Spot Cell) box in boxesTold.Except(boxes))
+                    falls.Emptied(box.Cell, clock);
                 boxesTold = boxes;
                 TellEverybody(AboutBoxes());
             }
@@ -367,15 +411,19 @@ namespace Lantern.Rules
                 flamesTold = flames;
                 TellEverybody(AboutFlames());
             }
+            TellPorchLights();
         }
 
         // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
         private void TellAllThatStands(Guest guest)
         {
+            TellBells(guest);
             TellHelpers(guest);
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
+            guest.Send(AboutPorchLights());
+            guest.Send(AboutBossFires());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));
@@ -425,7 +473,7 @@ namespace Lantern.Rules
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
-                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, byHelper: true);
+                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true);
                 }
             }
         }
