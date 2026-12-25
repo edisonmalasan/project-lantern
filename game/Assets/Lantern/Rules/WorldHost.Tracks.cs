@@ -86,6 +86,8 @@ namespace Lantern.Rules
                 }
                 if (MobsThere[id].Act == MobAct.Hidden)
                     SettlePrints(id);
+                else if (MobsThere[id].Act is MobAct.Warns or MobAct.Rests)
+                    FallsAsABody(id, elapsed);
             }
             if (pack.Attacker != 0)
                 FollowLeap(pack, players);
@@ -151,6 +153,15 @@ namespace Lantern.Rules
             Spot below = MobWalking.WhereItLands(world, it.Line, at);
             if (at != below)
                 MobsThere.Set(id, it.At(it.X, it.Line.BodyAt(below).Y, it.FacesRight));
+        }
+
+        // Cut short by a wall it is still in the air, and its ground may be dug away under it.
+        private void FallsAsABody(int id, double seconds)
+        {
+            MobState it = MobsThere[id];
+            float lies = it.Line.BodyAt(MobWalking.WhereItLands(world, it.Line, MobWalking.PlaceOf(it.Line, it.Room))).Y;
+            if (it.Y > lies)
+                MobsThere.Set(id, it.At(it.X, (float)Math.Max(lies, it.Y - TrackLeap.FallSpeed * seconds), it.FacesRight));
         }
 
         private bool WaitForGround(TrackPack pack)

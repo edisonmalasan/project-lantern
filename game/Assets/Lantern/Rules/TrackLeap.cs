@@ -6,6 +6,9 @@ namespace Lantern.Rules
     /// <summary>One leap of Nobody's Tracks. Every PC uses the start and landing sent at launch.</summary>
     public sealed class TrackLeap
     {
+        /// <summary>Its body falls so fast when nothing carries it.</summary>
+        internal const float FallSpeed = 20;
+
         private static Mob Line => Mob.Of(MobKind.NobodysTracks);
         private static LeapShape Shape => (LeapShape)Line.Attack;
         private readonly float x, y, toX, toY;
