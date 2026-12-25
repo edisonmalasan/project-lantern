@@ -273,7 +273,7 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 
 ### Pets, animals, riding, rails
 
-- **Pets** have a place of their own on the Gear page. They hide when a boss wakes, so they never cover a warning. You can pat them. Some carry a light about 4 Blocks wide.
+- **Pets** have a place of their own on the Gear page. They hide when a boss wakes, so they never cover a warning. You can pat them. They carry no light: for that there is [a place of its own](gear-and-growing.md#a-small-light-beside-the-pet).
   - *Odd Glove* waves at friends, and gives everybody a high five after a boss. From the Night of Lost Things.
   - *Small Seven* is a lost numeral that trots behind you and falls over at seven o'clock. From the Falling Hour.
   - *Paper Moth* sits on whoever has the most Light, so it leaves you when you cast. From the Moth Loft.
