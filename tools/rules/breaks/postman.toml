@@ -137,3 +137,33 @@ name = "a negative shot can be named"
 file = "game/Assets/Lantern/Rules/Life.cs"
 old = 'shot < 0 || shot >='
 new = 'shot >='
+
+[[break]]
+name = "all three letters hurt the same player"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtBefore.Add(letter ? by.Whole : by)'
+new = 'HurtBefore.Add(by)'
+
+[[break]]
+name = "a letter hits as a heavy blow"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'when letter => danger.Mob.Hit'
+new = 'when letter => danger.Mob.HeavyHit'
+
+[[break]]
+name = "the whole throw can claim a hit without a letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.LetterShot < 0'
+new = 'by.LetterShot < -2'
+
+[[break]]
+name = "a fourth letter hurts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.LetterShot >='
+new = 'by.LetterShot >'
+
+[[break]]
+name = "the Host forgets which letter hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'TellHurt(asked.Guest, by, hurts'
+new = 'TellHurt(asked.Guest, by.Whole, hurts'

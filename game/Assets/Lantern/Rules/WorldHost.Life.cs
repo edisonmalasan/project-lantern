@@ -70,7 +70,7 @@ namespace Lantern.Rules
         private void BeHit(Asked asked, HurtBy by, double struck)
         {
             Vitals life = asked.Guest.Life;
-            int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) || IsInside(asked.Player, struck) ? 0 : DamageOf(by, asked.Player);
+            int damage = asked.IsTooFast ? 0 : DamageOf(by, asked, struck);
             damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
@@ -125,13 +125,21 @@ namespace Lantern.Rules
         }
 
         // 0 if there was no such attack a moment ago, or not on this player.
-        private int DamageOf(HurtBy by, int player)
+        private int DamageOf(HurtBy by, Asked asked, double struck)
         {
             KeepDangers();
+            int player = asked.Player;
             if (!dangers.TryGetValue(by.Whole, out (Mob Mob, int? Only, double Last, int Takes) danger) || (danger.Only ?? player) != player)
+                return 0;
+            // A letter must belong to this throw. Count the throw once for this player, but tell them which letter hit.
+            bool letter = by.Of == HurtOf.Mob && danger.Mob.Kind == MobKind.LostPostman;
+            if (letter && (by.LetterShot < 0 || by.LetterShot >= ((FanShape)danger.Mob.Attack).Shots))
+                return 0;
+            if (!asked.Guest.HurtBefore.Add(letter ? by.Whole : by) || IsInside(asked.Player, struck))
                 return 0;
             return by.Of switch
             {
+                HurtOf.Mob when letter => danger.Mob.Hit,
                 HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0 ? danger.Mob.Hit : 0,
                 HurtOf.Boss => BossHurts(by),
                 HurtOf.Bee => Bee.Hurt,
