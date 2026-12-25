@@ -34,7 +34,9 @@ Read on `next-playtest` at d7452865 (version 38) and `merge/lands-2` at 90487e97
 
 **From outside until [2R](step-2.md) is built:** whether the night runs, and the area of its plot.
 
-**From the Producer, all at the merge**
+**Numbers given out (Producer, 2026-12-25):** Items 143 Stamp, 144 Letter, 145 Returned Post; requests 61 and 62; from the Host 142 to 144; `MobAct` 26 and 27; `MobEnd` 4. The versions come at the merge.
+
+**From the Producer**
 
 | What | How many | For |
 |---|---|---|
@@ -274,7 +276,7 @@ Write the failing example first. Each slice has its Host and Guest and a join; s
 
 | # | Question | Who | What I would do |
 |---|---|---|---|
-| 1 | *Returned Post* comes from luck alone, at about six Postmen a night and one night in six Dims. The Other Boot can also be bought for 10 tickets. Shall the bag hang there too? | Producer | Yes, for 15 tickets, from step 3 on, beside the Outfit piece. In step 2 leave it |
+| 1 (settled: yes, 15 tickets, from step 3 on) | *Returned Post* comes from luck alone, at about six Postmen a night and one night in six Dims. The Other Boot can also be bought for 10 tickets. Shall the bag hang there too? | Producer | Yes, for 15 tickets, from step 3 on, beside the Outfit piece. In step 2 leave it |
 | 2 | He is stage 3: 34 a hit against 100 health. Too hard for the first night? | whoever plays first | Leave it. He warns for 0.6 s and there is one of him |
 | 3 | Is 35 for a batted letter right, when the bat is easy? | whoever plays first | If he falls too fast, a third: three letters |
 | 4 | Does everybody see that the letter may be carried? | whoever plays first | If not, he points at it once after his first throw |
