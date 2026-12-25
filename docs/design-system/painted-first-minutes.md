@@ -42,3 +42,19 @@ The Art Director confirmed the ten cuts, colour, spacing and eye positions. At 7
 The 1536 × 1024 sheet has two pieces with a 293.95 px gap, 76 px outside margin and no loose pixels. Nearest is Snare at **8.85**, none within 8. Five pixels on the first flame fell inside 8. The second has a paler edge.
 
 Cut the cold frame at (193,84)–(772,948) and the light at (1029,309)–(1265,703). The start lamp is lit. Put the light's bottom centre (1147,703) on the wick at (486.5,485), 4 px right and 463 up from the foot. Draw the light at 76% of the frame scale, about 17 × 29 screen pixels. Only the light moves. In stills at 68%, 76% and 80% with angles −5°, 0° and 5° respectively, the tip stays under the lip. Keep the light separate for the Dim. Check the light it casts when the Artist adds it.
+
+## 3. Scrap heap
+
+[Sheet, try 1](first-scrap-1.png) · [What each player finds](../sandbox/first-world-maker.md) · **Art Director review pending.**
+
+**1 × 1 Block in the World. 1,032 sheet pixels per Block** at the scale of the grass. Draw the whole heap about 1.30 wide by 0.72 high, inside the 1.3 × 0.9 space in [the picture list](../sandbox/look/step-1/list.mjs). Anchor both states to the same foot.
+
+The 1536 × 1024 sheet has three pieces, a 128.44 px gap and 73 px outside margin. Nearest is Snare at **9.76**, none within 8. Two loose pixels go away with `alone`. Keep the punched hole and the cog centre clear.
+
+| Back to front | Cut in sheet pixels | Draw at 77 px per Block, measured from the foot |
+|---|---|---|
+| Bent iron | (111,85)–(646,648) | 45 × 55 px, 20 left and 1 up, turn 4° anticlockwise about its bottom centre |
+| Dull cog | (850,77)–(1437,647) | 55 × 54 px, 16 right and 2 up, turn 10° clockwise about its bottom centre |
+| Trampled grass and nail | (98,741)–(1441,951) | 100 × 16 px, centred, 1 down |
+
+Of three arrangements on ground C this one leaves both bends and the whole hole visible. The teeth and punched end stand above the grass, unlike the [buried pebbles and boot](painted-meadow.md). Once that player takes the Scrap, leave only the same tuft with the bent nail. Keep the full heap for a friend who has yet to take theirs.
