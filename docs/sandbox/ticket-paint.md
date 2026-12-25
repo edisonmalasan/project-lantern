@@ -26,7 +26,7 @@ Read on `next-playtest` at 137103bb; back walls and rooms on `merge/rooms`, whic
 | Guessing on a Guest's PC | `BlockGuess` | Knows one Spot for each request. Paint has many: [section 6](#6-on-the-players-own-pc) |
 | Telling a changed Block | `WorldHost.TellChanged` | **Not for paint:** it also wakes loose ground and the cards of rooms |
 | Light | `Light.ReadWhatChanged` | Reads a changed Chunk again, finds nothing different, works nothing out. No change needed |
-| A pot with a colour | `Thing.Colour`, one byte, saved and sent already | Item 139 comes with 2J or with this, whichever is first |
+| A pot with a colour | `Thing.Colour`, one byte, saved and sent already | **Item 139 is made once:** by slice 2 here, or by [2J slice 5](ticket-peg.md#slice-5-the-door) if that is first |
 | What has no room in the bag | `Owed` | For the three tools |
 
 **From the Producer:** Items 140 Brush, 141 the paint Roller (`PaintRoller` in code: the Snow Roller has the short name), 142 Scraper. Request 60 `Paint`; from the Host 140 its answer, 141 `Painted`. `Messages.Version`, the version of `SaveFile` and `Saves.KnownKinds` are given at the merge.
@@ -95,7 +95,7 @@ Read on `next-playtest` at 137103bb; back walls and rooms on `merge/rooms`, whic
 | Message | Who | What is in it | Bytes |
 |---|---|---|---:|
 | **Paint** | Guest to Host | the 15 bytes of every request; window; side; colour, 0 to scrape | 24 for one Spot, 25 for a roller, **39 at most** |
-| **The answer** | Host to that Guest | number; `Refusal`; the open pot's rest of that colour; one bit for each Spot asked: has it this colour now? Behind it the whole `Block` of each Spot that has not | 8 to 23; more only where the PC guessed wrong |
+| **The answer** | Host to that Guest | number; `Refusal`; the open pot's rest of that colour. **Only with `None`:** one bit for each Spot asked: has it this colour now? Behind it the whole `Block` of each Spot that has not | 7 for a no; 8 to 23 for a yes; more only where the PC guessed wrong |
 | **Painted** | Host to all others who have the Chunk | window with a bit for each Spot that **changed**; side; colour | 11 for a roller, 25 at most |
 
 - **Why not `Changed` for each Spot:** it takes 13 bytes each. Nine are 117 instead of 11, a full stroke 1,053 instead of 25.
@@ -104,19 +104,31 @@ Read on `next-playtest` at 137103bb; back walls and rooms on `merge/rooms`, whic
 - **Never through `TellChanged`:** no loose ground and no room has to look again.
 - **While you hold use outside build mode,** the PC collects for 0.1 s and sends one window. It sends at once when a Spot collected is about to leave reach or the window would grow over 11, always with the place where all of them were in reach. So never more than **10 a second in steady drawing** (GD).
 - **The Host counts it as a press** (`PressesASecond`, 15 a second with 1.5 s saved up), not as one of the 45 quick ones.
+- **Every stroke gets this answer, also one that comes too fast or from a fallen player.** Today `WorldHost.Decide` turns such a press into the general `Done`, and the PC would keep its wrong paint. `Paint` says no itself there, as Blocks and blows do.
+- **A no carries no Block.** The PC goes back to the ground it last heard of ([section 6](#6-on-the-players-own-pc)). So a no is small however large the stroke was, and tells nothing of a place the Guest may not know.
 
 ### What the Host does
 
 In this order, all in one step:
 
 1. Fallen, or too fast: `TooFast`. All else that stops `Place` for a player stops this too.
-2. No scraper in the bag for colour 0, no brush or roller for any other: `NotInTheBag`. **The message does not say which tool,** the Host looks.
-3. Too far from where the Host sees them (`BlockHost.Behind`): `TooFar`.
-4. Each Spot by itself, from below and from the left: in the World, in reach, takes paint on that side, has another colour. What fails is left out; nothing else fails with it. **If nothing is left because every Spot is kept or lent: `Protected`.** A Guest's PC may not know of such a place, and has its line from this answer.
-5. For each that is left, one from the pot. **When the paint is used up, the rest is left out.**
-6. Paint, bag and open pot change. Then the bag if a pot was opened, the answer, and `Painted` to the others.
+2. No scraper in the bag for colour 0, no brush or roller for any other: `NotInTheBag`. **The message does not say which tool,** the Host looks. The paint itself is looked at in point 6.
+3. One of the Spots lies in a Chunk that was not sent to this Guest (`HasSent`): `Changed` for the whole stroke. An honest PC asks that only when the World was just shown anew.
+4. Too far from where the Host sees them (`BlockHost.Behind`): `TooFar`.
+5. Each Spot by itself, from below and from the left: in reach, takes paint on that side, has another colour. What fails is left out; nothing else fails with it. **If nothing is left because every Spot is kept or lent: `Protected`.** A Guest's PC may not know of such a place, and has its line from this answer.
+6. For each that is left, one from the pot. **When the paint is used up, the rest is left out.** Is there none at all, `NotInTheBag`.
+7. Paint, bag and open pot change. Then the bag if a pot was opened, the answer, and `Painted` to the others.
 
-- An unknown colour, a side that is neither, a window without a bit or larger than 11, bits set beyond its end: the message is refused as damaged, as every other.
+| What is there | What comes out |
+|---|---|
+| Every Spot has the colour already, with or without paint | `None`, all bits set, nothing paid |
+| Paint for 3 of 9 | `None`, the first 3 bits set, the rest of the pot 0 |
+| No pot, rest 0 | `NotInTheBag`, nothing changes |
+| Only pots marked as favourites, rest 0 | The same, and the bag is untouched. The PC knows its own bag and says `refuse.favourite` without asking |
+| Only favourites, rest 4, a stroke of 9 | 4 are painted, then the rest is 0 |
+| Scraping | Needs no paint and gives none |
+
+- An unknown colour, a side that is neither, a window without a bit or larger than 11, bits set beyond its end, a bit for a Spot outside the World: the message is refused as damaged, as every other.
 - A colour that nobody sells yet is only a pot that nobody has: `NotInTheBag`.
 
 ## 5. The pot and the tools
@@ -140,16 +152,21 @@ In this order, all in one step:
 
 The PC paints at once, by the same rules, and sends. **It never shows more paint than there is:** what is on its way counts as used.
 
-`BlockGuess` today lets nothing in at a Spot while a request for it is on its way, because the answer will say the truth. Here the answer mostly says only "yes". So for paint:
+`BlockGuess` today lets nothing in at a Spot while a request for it is on its way, because the answer will say the truth. Here the answer mostly says only "yes". So `BlockGuess` changes (from the Lead):
 
-1. **The Host's word always goes in at once:** `Changed`, `Painted`, the answer to a `Dig` or `Place`. Only a `Dig` or `Place` of this player that still waits for that Spot holds it back, as today.
-2. **Then the strokes that still wait are laid over it again,** oldest first, where the Spot takes paint now. So nothing flickers.
-3. **The answer:** the stroke is no longer waiting. Bit set: the Spot has that colour. Not set: the `Block` that came with it is put in. Then point 2 again.
+1. **It keeps the Host's ground apart from its own guesses,** for each Spot that a request is waiting for. `Changed`, `Painted` and every answer go into the Host's ground at once and in the order they come.
+2. **What the player sees is the Host's ground with all waiting requests done again on top, in the order they were asked:** `Dig`, `Place`, `BreakWall`, `PlaceWall` and `Paint` in one list. Each is done only where it still can be: a stroke colours only what takes paint now. So nothing flickers, and nothing comes back: paint makes no Block and no wall.
+3. **The answer to a stroke:** it leaves the list. With `None`: bit set, the Spot has that colour in the Host's ground, **if something is there that takes it;** not set, the `Block` that came with it goes in. With any other `Refusal` the Host's ground stays as it is. Then point 2 again.
 
 | Example at 150 ms and 2% loss | What must come out |
 |---|---|
 | Place a Block and paint it before the answer | It stays painted all the way |
 | The Host refuses that Block | Air, no paint, nothing taken from the pot |
+| Paint a wall, then take it down, both unanswered | No wall. The answer to the stroke does not bring it back |
+| Paint, then dig, then the stroke is refused | Air: the no does not undo the dig |
+| Paint, dig, place another Block there, then the answer to the stroke | The new Block, bare |
+| Scrape a wall that a friend has just taken down | No wall. "Has colour 0" is no reason to put one there |
+| 20 strokes in one second | Those that are `TooFast` are gone from the PC's picture too |
 | Paint, then dig the same Spot | Air. The answer to the stroke puts nothing back |
 | A friend digs the Block while your stroke is on its way | Air on both; what you did not paint you did not pay for |
 | Two paint one Spot at once, in two colours | The one the Host hears last. Both paid |
@@ -188,7 +205,8 @@ Measured with `zlib` at its fastest on made-up Chunks, as a stand-in for the gam
 | **An old Chunk** | Version 1 is read as "no paint". Any other is refused as today. **Liquids are version 3** ([Q4](step-2.md)) |
 | **A World file** | A new version of `SaveFile`. **It has to be:** an older game would take a Chunk of version 2 for damage and open an older copy, instead of saying "made by a newer game" |
 | **A boss's ground in the file** | 8 bytes for each Block from that version on, 6 before |
-| **The character** | 27 bytes behind the coins, the rest of each open pot. In the character's file, in what the World keeps of each visitor, and in what the Host sends. They go with the bag. Older files: all 0. More than 29 is damage |
+| **An old World, opened and saved again** | Is written as version 2 all through. `SaveFile` today remembers a Chunk as it was read (`Packed.Remember`), so an untouched one would stay version 1: remember only those that were read as version 2. Test both ways of saving: the whole file, and only what changed |
+| **The character** | 27 bytes behind the coins, the rest of each open pot. In the character's file, in what the World keeps of each visitor, and in what the Host sends. They go with the bag. Older files: all 0. More than 29 is damage. **All 27 are there from slice 1 on, in all three places, though they stay 0 until slice 2:** one version of the file cannot get more fields later |
 | **An old World opens** | Without paint, everything else the same. One file of the version before stays in `SavesTests` |
 | **The same moment** | Paint, bag and open pot are saved together, or a crash would give paint for nothing |
 | **Not saved** | A stroke that is drawn and not laid; the last six colours |
@@ -256,18 +274,18 @@ Write the failing example first.
 
 | Slice | Needs | What to prove |
 |---|---|---|
-| **2K-1 · Two bytes** | #89 merged | The whole table of [section 2](#2-what-becomes-of-it). Paint 27 is read, 28 and any coating are not. A Chunk of version 1 opens bare, one of 2 comes back equal, one of 3 is refused. File of the version before: World and character open. A fight broken off by a crash over a painted floor: the floor comes back painted. No number in `MadeWorldTests` changes. A real World without paint grows by less than 40 bytes a Chunk |
+| **2K-1 · Two bytes** | #89 merged | The whole table of [section 2](#2-what-becomes-of-it). Paint 27 is read, 28 and any coating are not. A Chunk of version 1 opens bare, one of 2 comes back equal, one of 3 is refused. File of the version before: World and character open. Save it untouched, whole and only what changed: every Chunk is version 2. The 27 rests come back from the character's file, from a visitor in the World and from the Host's message. Files, ground and messages have their whole new shape. A fight broken off by a crash over a painted floor: the floor comes back painted. No number in `MadeWorldTests` changes. A real World without paint grows by less than 40 bytes a Chunk |
 | **2K-2 · The rules** | 1 | What takes paint, by a table over every `BlockKind`, `WallKind` and shape. Distance 5.0 yes, 5.01 no. Roller on a floor's edge: 6 walls, no floor. One pot and 31 Spots: 30, the lowest row first. 30 of the same colour: nothing taken. Scraper with no pot. A favourite stays shut |
-| **2K-3 · Host and Guests** | 2 | The tables of sections 6 and 9. A stroke of 81 Spots is one request and one `Painted`. No loose ground and no room looks again after a stroke. A forged window, colour or side is refused. 16 presses in a second after the saved ones: `TooFast`, and the Guest's picture is right again. Join, leave and come back with 17 left in a pot |
-| **2K-4 · Pot and tools** | 2; [2J](ticket-peg.md#slices) 3 | First pot from the shop, from the door, from the ground: three tools, once. Full bag: tools owed, later in the bag. Brush thrown away, next pot: a brush, no second roller. Brush, roller and scraper each say `for.paint_pot` as where they come from. Crumb takes no tool. With 2J slice 6 together |
+| **2K-3 · Host and Guests** | 2 | The tables of sections 6 and 9. A stroke of 81 Spots is one request and one `Painted`. No loose ground and no room looks again after a stroke. A forged window, colour or side is refused. 16 presses in a second after the saved ones: `TooFast` in the stroke's own answer, and the Guest's picture is right again. A Spot in a Chunk that was not sent: `Changed`, without one byte of what is there. Join, leave and come back with 17 left in a pot |
+| **2K-4 · Pot and tools** | 2; [2J](ticket-peg.md#slices) 3, and 5 for the reward for the door | First pot from the shop, from the door, from the ground: three tools, once. Full bag: tools owed, later in the bag. Brush thrown away, next pot: a brush, no second roller. Brush, roller and scraper each say `for.paint_pot` as where they come from. Crumb takes no tool. With 2J slice 6 together |
 
 **Plant** (for `tools/rules/breaks`), at least these:
 
 | Slice | Mistakes |
 |---|---|
-| 1 | Paint left out of `Equals` · the wall's paint read as the Block's · `Dug` takes the wall's paint too · falling sand wipes the wall where it lands · `ReadGrounds` without paint · version 1 no longer read |
+| 1 | Paint left out of `Equals` · the wall's paint read as the Block's · `Dug` takes the wall's paint too · falling sand wipes the wall where it lands · `ReadGrounds` without paint · version 1 no longer read · a Chunk read as version 1 is remembered as saved |
 | 2 | Paying for the same colour · the roller pays 9 always · a Spot behind a full Block takes paint · pot opened at rest 1, not 0 · the scraper gives one back |
-| 3 | The answer's bits shifted by one row · `Painted` goes to whoever has only one of the Chunks, uncut · a waiting stroke is not laid over the Host's word · the painter hears their own `Painted` · the rest of the pot is not told |
+| 3 | The answer's bits shifted by one row · `Painted` goes to whoever has only one of the Chunks, uncut · a waiting stroke is not laid over the Host's word · the painter hears their own `Painted` · the rest of the pot is not told · a stroke too fast gets the general `Done` · the answer paints air · a no throws away a later dig |
 | 4 | The tools at every pot · no room, and the tools are gone · a pot of colour 13 is sold |
 
 **1 to 3 do not wait for Peg.** Until the pot can be bought, tests put it into the bag.

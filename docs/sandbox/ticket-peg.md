@@ -192,7 +192,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 ### 11. New Items
 
-**Numbers from the Producer:** Bun **137**, Cold bun **138**, Pot of paint **139**. Raise `Saves.KnownKinds` as the failing test says.
+**Numbers from the Producer:** Bun **137**, Cold bun **138**, Pot of paint **139** (made once: here or by [2K slice 2](ticket-paint.md#slices-and-proofs), whichever is first). Raise `Saves.KnownKinds` as the failing test says.
 
 | Item | Group | Pile | Crumb pays | "It comes from" (2I) |
 |---|---|---:|---|---|
