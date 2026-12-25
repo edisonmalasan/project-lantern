@@ -201,3 +201,11 @@ Try 2, 1536 × 1024. A rooted stump, two inserts, a fork, two boughs and the bar
 Try 1, 1536 × 1024. Six separate clumps. Put the two in the bottom row under the larger lit crowns. The forked clump in the middle row leaves a dip for a second tier. Keep the long hook branch bare and let the other boughs end under the leaves. Use `alone` to drop a single stray pixel. The narrowest gap is 52 pixels. The nearest danger is Snare at 16.27. No pixel is within 8.
 
 **Art Director PASS.** The two lower shadows work under the lit crowns. Keep the ends of the boughs covered as the leaves sway. The spare pixel is at (1332, 581). Movement still needs a check.
+
+## Meadow plants, stone and buried details
+
+The [cutout checks above](#the-far-view-and-the-oak) apply to the plants and buried details. The stone fills a square and has no magenta backing.
+
+### 6. [Flowers and high grass](meadow-flowers.png)
+
+Try 1, 1536 × 1024. Twelve separate stalks. Each flower has a front view and a turned one, in white, pale blue and pale yellow. The second row has three seed heads and three blades. Plant the flowers at y = 371 and the grass near y = 952, hiding the cut ends in the drawn turf. Bend each from its own foot. The narrowest gap is 44 pixels. The nearest danger is Snare at 8.21. No pixel is within 8.

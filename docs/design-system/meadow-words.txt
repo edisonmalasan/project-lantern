@@ -174,3 +174,16 @@ Look closely at the identifiable clumps of leaves that crown the branches of the
 Vary shape, rhythm and light deliberately to piece together one low, broad irregular crown. Top row, a high lit crown with its tallest lobe to the left, then a very wide low arch of leaves with a little tail to the right. Middle row, a clump sloping down to a hanging group at far left, then a forked clump with two uneven summits and a dip. Bottom row, a small deep green half-shaded tuft with a few longer hanging lobes, then a wide shadowy underside clump with one pale green shoulder. Keep all six wider than tall. The last pair live beneath the others in the shade. Avoid identical repeating domes.
 
 Leaves alone, no brown, no visible branches, twigs, trunks, acorns, flowers, grass, floor, roots, people, animals, words, grids or frame. No cast shadows on key, no glow. No red, pink, violet or bright orange in the leaves.
+
+Try 1  meadow-flowers-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+A landscape 1536 x 1024 cutout sheet for the Long Meadow, exactly TWELVE individual flower or grass stalks, each a separate whole upright plant. Two rows of six. Leave generous 90 pixel clear magenta gaps between all silhouettes and at least 55 pixels margin at edges. Entire backdrop perfectly solid pure key magenta #ff00ff like image 2. No dividing lines. Repaint only the little five-petalled meadow flowers and the tall seed stalks at the roots of the great oak in the lower right of image 1. Keep the charm and scale of those specific flowers, and the tapered hand-painted brushwork of the two images. Each piece must be ONE stem by itself, a single continuous silhouette reaching a definite tip at ground level for planting and bending. Never join plants.
+
+First row SIX small round open wildflowers. Left to right, two ivory white #fffdf2, two very pale sky blue #dceeff and two buttercream pale yellow #fff3b8. Five plump rounded slightly overlapping petals around a small soft straw-yellow centre, with one or two simple tapered, gently cupped leaves springing from each slim green stem. Different lean, petal shapes, turn of head and height from one to the next. Some look at us and some at the sky. No orange centres. About 135 pixels across and 225 to 315 tall with the stalk.
+
+Second row SIX stalks of high meadow grass, one per space, rising to different heights. Three tall slim arcing green stems topped by one pale wheat-coloured seed head each, each head made of a few tightly packed pale straw kernels. Then three different long graceful arching grass blades, one slender green blade per space, no seed heads on the last three. Bending left or right, never touching. Up to 385 pixels tall. Strong enough at the base to cut out and sway.
+
+Luminous yellow green upper surfaces, rich cool forest green shadows. Fine variable dark green outline, a little blue-black at turns as in image 1. Soft neutral sunlight from upper left. No visible roots, grass patches, tufts, ground, soil, other scenery, shadows on the magenta, glow, people, animals, lettering, frame or guides. No red, pink, violet or bright orange in the plants.
