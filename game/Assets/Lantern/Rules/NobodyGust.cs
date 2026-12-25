@@ -64,7 +64,9 @@ namespace Lantern.Rules
         private readonly NobodyGust gust;
         private bool isHit, isCarried;
 
-        public GustRide(NobodyHouse house, NobodyGust gust)
+        /// <summary>world: what this PC knows of the ground. isUnknown is ArrivedChunks.IsUnknown on a Guest's PC, and null on
+        /// the Host's.</summary>
+        public GustRide(NobodyHouse house, NobodyGust gust, World world, Func<Spot, bool> isUnknown = null)
         {
             this.house = house;
             this.gust = gust;

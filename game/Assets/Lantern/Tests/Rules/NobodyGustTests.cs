@@ -22,9 +22,9 @@ namespace Lantern.Tests.Rules
 
         // One PC's own player through a whole Gust. What it does in a step is done to the body before the set moves them.
         private static (Body End, int Hits, List<Body> Way) Stands(NobodyGust gust, Body own, System.Func<float, Body, (Body, bool)> does = null,
-            bool stands = true)
+            bool stands = true, World world = null, System.Func<Spot, bool> isUnknown = null)
         {
-            var ride = new GustRide(House, gust);
+            var ride = new GustRide(House, gust, world ?? new World(100, 40), isUnknown);
             var way = new List<Body>();
             int hits = 0;
             for (float since = 0, time = Step; since < gust.Length + 0.2f; since = time, time += Step)
@@ -167,6 +167,76 @@ namespace Lantern.Tests.Rules
         {
             var (end, hits, _) = Stands(Gust(true), At(9), stands: false);
             Assert.AreEqual((0, 9f), (hits, Column(end)));
+        }
+
+        private static World With(int column, int row, BlockShape shape = BlockShape.Full)
+        {
+            var world = new World(100, 40);
+            world[Cell(column, row)] = new Block(BlockKind.None).Placed(BlockKind.Timber, shape);
+            return world;
+        }
+
+        private static Spot Cell(int column, int row) => new Spot(40 + column, Floor + row);
+
+        [Test]
+        public void ACarriedPlayerStopsBeforeABlockAndIsHitOnce([Values] bool toTheRight, [Values(0, 1)] int row)
+        {
+            World world = With(toTheRight ? 12 : 5, row);
+            var (end, hits, _) = Stands(Gust(toTheRight), At(9, row), world: world);
+            Assert.AreEqual((1, toTheRight ? 11.6f : 6.4f), (hits, Column(end)));
+        }
+
+        [Test]
+        public void WhoABlockStopsIsLetGo()
+        {
+            // It goes while the set is still on its way.
+            World world = With(12, 0);
+            var (end, _, _) = Stands(Gust(true), At(9), (time, own) =>
+            {
+                if (time > 1.9f)
+                    world[Cell(12, 0)] = default;
+                return (own, false);
+            }, world: world);
+            Assert.AreEqual(11.6f, Column(end));
+        }
+
+        [Test]
+        public void ARiderStopsBeforeABlock([Values] bool toTheRight, [Values(2, 3)] int row)
+        {
+            // Tall enough to reach into row 3.
+            var rider = new Body(40 + (toTheRight ? 3 : 17), Floor + 2.7f, 0.8f, 1.4f);
+            var (end, hits, _) = Stands(Gust(toTheRight), rider, world: With(toTheRight ? 10 : 9, row));
+            Assert.AreEqual((0, toTheRight ? 9.6f : 10.4f), (hits, Column(end)));
+        }
+
+        [Test]
+        public void ABlockThatTouchesTheWallStopsThemThere([Values] bool toTheRight)
+        {
+            var (end, hits, _) = Stands(Gust(toTheRight), At(9), world: With(toTheRight ? 17 : 2, 0));
+            Assert.AreEqual((1, toTheRight ? 16.6f : 3.4f), (hits, Column(end)));
+        }
+
+        [Test]
+        public void APlatformStopsNobody()
+        {
+            var (end, _, _) = Stands(Gust(true), At(9), world: With(12, 0, BlockShape.Platform));
+            Assert.AreEqual(17.6f, Column(end));
+        }
+
+        [Test]
+        public void GroundThatAGuestDoesNotKnowYetCountsAsSolid()
+        {
+            var (end, _, _) = Stands(Gust(true), At(9), isUnknown: spot => spot.Equals(Cell(12, 0)));
+            Assert.AreEqual(11.6f, Column(end));
+        }
+
+        [Test]
+        public void TheStoveNeverTakesTheSetsNumberNorNone()
+        {
+            Assert.AreEqual(255, NobodyHouse.NextPart(254, 3));
+            Assert.AreEqual(1, NobodyHouse.NextPart(254, 255));
+            Assert.AreEqual(1, NobodyHouse.NextPart(255, 3));
+            Assert.AreEqual(2, NobodyHouse.NextPart(255, 1));
         }
 
         [Test]

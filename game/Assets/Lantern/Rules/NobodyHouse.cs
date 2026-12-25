@@ -60,6 +60,15 @@ namespace Lantern.Rules
         /// <summary>The little door of the stove, at column 5 on the floor.</summary>
         public Body Stove => new Body(Whole.X + 5.5f, Inside.Y + 0.5f, 1, 1);
 
+        /// <summary>The number for a new part of his after this one: never 0, and never the one that is taken.</summary>
+        public static byte NextPart(byte last, byte taken)
+        {
+            do
+                last = (byte)(last % byte.MaxValue + 1);
+            while (last == taken);
+            return last;
+        }
+
         /// <summary>The set of chairs and table that slides: so wide and high, and its left edge never further right.</summary>
         public const int SetWide = 4, SetHigh = 2, SetFurthest = 16;
 

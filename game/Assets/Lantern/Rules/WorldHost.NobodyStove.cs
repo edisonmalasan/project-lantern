@@ -103,13 +103,7 @@ namespace Lantern.Rules
         }
 
         // A number for each new part, and never the one that the set has.
-        private byte NextPart()
-        {
-            do
-                lastStove = (byte)(lastStove % byte.MaxValue + 1);
-            while (lastStove == setPart);
-            return lastStove;
-        }
+        private byte NextPart() => lastStove = NobodyHouse.NextPart(lastStove, setPart);
 
         // The set, where it rests, and the stove while it is open. Nothing ever hits the set: the Host has no body for it.
         private void TellHomeParts()
