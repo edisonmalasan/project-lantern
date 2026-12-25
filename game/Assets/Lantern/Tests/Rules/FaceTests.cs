@@ -50,6 +50,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnotherColourLeavesTheMaskAndTheFlame()
+        {
+            Face green = Mixed.With(FlameColour.Green);
+            Assert.AreEqual((MaskShape.Tallow, FlameShape.Reed, FlameColour.Green), (green.Mask, green.Flame, green.Colour));
+        }
+
+        [Test]
         public void OneTooHighIsNone()
         {
             Assert.DoesNotThrow(() => new Face((MaskShape)3, (FlameShape)3, (FlameColour)3));
