@@ -60,6 +60,12 @@ namespace Lantern.Rules
         /// <summary>The little door of the stove, at column 5 on the floor.</summary>
         public Body Stove => new Body(Whole.X + 5.5f, Inside.Y + 0.5f, 1, 1);
 
+        public float SetLeft(IReadOnlyList<BossPart> parts) => 0;
+
+        public Body Set(float left) => default;
+
+        public bool SetCarries(float left, Body stands) => false;
+
         /// <summary>The two doorways, the left one first: where the shutters come down.</summary>
         public IReadOnlyList<Area> Gaps { get; }
 

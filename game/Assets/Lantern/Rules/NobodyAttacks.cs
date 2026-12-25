@@ -17,7 +17,8 @@ namespace Lantern.Rules
     public enum NobodyPart : byte
     {
         /// <summary>The little door of his stove, a part only while it is open.</summary>
-        Door = 1
+        Door = 1,
+        Set = 2
     }
 
     /// <summary>
@@ -81,6 +82,8 @@ namespace Lantern.Rules
     {
         /// <summary>setLeft: the column of the sliding set's left edge when he begins.</summary>
         public static float[] Slam(float setLeft) => new[] { setLeft };
+
+        public static float[] Gust(float setLeft, bool toTheRight) => new float[0];
 
         /// <summary>Null if it is no order of his.</summary>
         public static BossStrike Strike(BossAttack attack, NobodyHouse house) =>
