@@ -85,7 +85,7 @@ namespace Lantern.Tests.Rules
             }
 
             CollectionAssert.AreEqual(new[] { LittleUncle.SinksFor }, Says("is there after ([0-9.]+) s"));
-            CollectionAssert.AreEqual(new[] { Math.Round(LittleUncle.HillWide, 3), LittleUncle.HillHigh }, Says("little hill\\*\\* \\| ([0-9.]+) × ([0-9]+)\\."));
+            CollectionAssert.AreEqual(new[] { Math.Round(LittleUncle.HillWide, 3), LittleUncle.HillHigh }, Says("Little hill\\*\\* \\| ([0-9.]+) × ([0-9]+)\\."));
             CollectionAssert.AreEqual(new[] { Math.Round(LittleUncle.Reach, 3), LittleUncle.Start, LittleUncle.Hit, LittleUncle.Rest, LittleUncle.Damage },
                 Says("nearest Mob within ([0-9]+\\.[0-9]+): start ([0-9.]+), hit ([0-9.]+), rest ([0-9.]+), ([0-9]+) damage"));
             CollectionAssert.AreEqual(new[] { LittleUncle.SeenFrom, LittleUncle.PlayerNear, LittleUncle.HitLately },
