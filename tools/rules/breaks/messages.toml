@@ -997,7 +997,7 @@ new = '''
 [[break]]
 name = "a press too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Hold && kind != MessageKind.Pull)'
+old = 'if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)'
 new = 'if (false)'
 
 [[break]]
@@ -1269,8 +1269,8 @@ name = "a bag that changes by itself is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                 TellBag(guest);
-                TellMobs(guest);'''
-new = '                TellMobs(guest);'
+                TendCounter(guest);'''
+new = '                TendCounter(guest);'
 
 [[break]]
 name = "only where they are now counts"

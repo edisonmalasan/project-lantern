@@ -773,7 +773,7 @@ new = 'asked.There'
 name = "a fallen one may ask for everything"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-            isTooFast |= !guest.Stands && !MayBeAskedFallen(kind);
+            isTooFast |= !guest.Stands && !MayBeAskedFallen(kind) && !closes;
 '''
 new = ''
 

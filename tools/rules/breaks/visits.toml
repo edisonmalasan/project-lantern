@@ -208,7 +208,7 @@ new = '''true
 [[break]]
 name = "SaveFile: a new file says version 1"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = ResidentVersion;'
+old = 'Version = ShopVersion;'
 new = 'Version = 1;'
 
 [[break]]
