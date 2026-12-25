@@ -107,3 +107,9 @@ name = "room for 110 flat stones"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
 old = '[FindKind.FlatStone] = new Amount(90, 110), '
 new = ''
+
+[[break]]
+name = "no rubble grows into a side land"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && !IsInALand(spot)'
+new = ''
