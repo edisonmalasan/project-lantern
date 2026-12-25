@@ -5,20 +5,90 @@ namespace Lantern.Rules
 {
     internal sealed class FourHump
     {
-        private readonly Spot start, water;
-        private double distance;
+        internal enum Result { Walking, Dune, Water }
+        private readonly int direction;
+        private Spot feet;
+        public readonly Spot Destination;
+        private double fraction, blocked, frightened;
 
         public FourHump(Spot start, Spot water)
         {
-            this.start = start;
-            this.water = water;
+            feet = start;
+            Destination = water;
+            direction = Math.Sign(water.X - start.X);
         }
 
-        public bool Walk(double passed, MobState it, out MobState next)
+        public Result Walk(World world, double passed, MobState it, Func<Body, bool> threatened, out MobState next)
         {
-            distance += passed * it.Line.Speed;
-            next = it.At(start.X + 0.5f + (float)distance * (it.FacesRight ? 1 : -1), it.Y, it.FacesRight);
-            return distance >= Math.Abs(water.X - start.X) - 1e-8;
+            next = it;
+            while (passed > 1e-9)
+            {
+                bool stop = threatened(next.Room);
+                bool clear = Step(world, out Spot to);
+                if (!clear || stop)
+                {
+                    if (!clear)
+                        blocked += passed;
+                    if (stop)
+                        frightened += passed;
+                    return blocked >= 10 - 1e-8 || frightened >= 20 - 1e-8 ? Result.Dune : Result.Walking;
+                }
+                blocked = 0;
+                double seconds = Math.Min(passed, (1 - fraction) / it.Line.Speed);
+                passed -= seconds;
+                fraction += seconds * it.Line.Speed;
+                // Step up before advancing the nose, down once the back has cleared the ledge.
+                if (fraction >= 1 - 1e-8)
+                {
+                    feet = to;
+                    fraction = 0;
+                }
+                next = it.At(feet.X + 0.5f + direction * (float)fraction,
+                    Math.Max(feet.Y, to.Y) + it.Line.Height / 2, direction > 0);
+                if (feet.Equals(Destination))
+                    return Result.Water;
+            }
+            return Result.Walking;
+        }
+
+        private bool Step(World world, out Spot to)
+        {
+            to = feet;
+            int x = feet.X + direction;
+            if ((x - Destination.X) * direction > 0)
+                return false;
+            int nose = x + 2 * direction;
+            // Do not start out over a gap until there is a landing within four empty columns.
+            int landing = nose;
+            while (Floor(landing) == null)
+            {
+                landing += direction;
+                if (Math.Abs(landing - nose) > 4)
+                    return false;
+            }
+            int? highest = null;
+            for (int i = x - 2; i <= x + 2; i++)
+                if (Floor(i) is int y && (!highest.HasValue || y > highest))
+                    highest = y;
+            if (highest == null)
+                return false;
+            to = new Spot(x, highest.Value);
+            if (x == Destination.X && !to.Equals(Destination))
+                return false;
+            int top = Math.Max(feet.Y, to.Y) + 4;
+            for (int i = Math.Min(feet.X, x) - 2; i <= Math.Max(feet.X, x) + 2; i++)
+                for (int j = i == nose ? to.Y : feet.Y; j < top; j++)
+                    if (world[new Spot(i, j)].IsSolid)
+                        return false;
+            return true;
+
+            int? Floor(int column)
+            {
+                for (int y = feet.Y + 3; y >= feet.Y - 3; y--)
+                    if (world[new Spot(column, y - 1)].CarriesFeet)
+                        return y;
+                return null;
+            }
         }
 
         public static Spot? Water(World world, WorldObjects objects, WorldPlan plan, Spot start)

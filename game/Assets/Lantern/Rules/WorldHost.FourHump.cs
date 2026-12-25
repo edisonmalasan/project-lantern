@@ -25,6 +25,21 @@ namespace Lantern.Rules
             return id;
         }
 
+        private bool Threatened(Body body)
+        {
+            foreach (int id in MobsThere.Ids)
+            {
+                MobState mob = MobsThere[id];
+                if (mob.Line.IsLeftAlone || mob.Line.Hit == 0 || mob.Act == MobAct.Thing || mob.Act == MobAct.InJar)
+                    continue;
+                float dx = Math.Max(0, Math.Abs(body.X - mob.X) - (body.Width + mob.Line.Width) / 2);
+                float dy = Math.Max(0, Math.Abs(body.Y - mob.Y) - (body.Height + mob.Line.Height) / 2);
+                if (dx * dx + dy * dy <= 9)
+                    return true;
+            }
+            return false;
+        }
+
         private void StepCaravans(double passed)
         {
             if (caravans.Count == 0)
@@ -33,10 +48,11 @@ namespace Lantern.Rules
             {
                 int id = pair.Key;
                 MobState it = MobsThere[id];
-                if (pair.Value.Walk(passed, it, out MobState next))
-                    MobTakenAway(id);
-                else
+                FourHump.Result result = pair.Value.Walk(world, passed, it, Threatened, out MobState next);
+                if (result == FourHump.Result.Walking)
                     MobsThere.Set(id, next);
+                else
+                    MobTakenAway(id);
             }
         }
     }

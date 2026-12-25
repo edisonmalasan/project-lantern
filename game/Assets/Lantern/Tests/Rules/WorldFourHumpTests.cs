@@ -7,7 +7,7 @@ namespace Lantern.Tests.Rules
 {
     public sealed partial class WorldMessagesTests
     {
-        private void CaravanRoad(int left = 1, int right = 319)
+        private void CaravanRoad(int left = 60, int right = 319)
         {
             truth.LowestGround = Ground - 4;
             for (int x = left; x <= right; x++)
