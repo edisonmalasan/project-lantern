@@ -266,7 +266,7 @@ namespace Lantern.Tests.Rules
             for (int x = 162; x < 170; x++)
                 truth[At(x, 3)] = new Block(BlockKind.Stone, BlockShape.Platform);
             lampUp = 2;
-            AtTheLamp(160);
+            AtTheLamp(160, new ResidentState(ResidentKind.Crumb, ResidentAct.Waiting, At(160, 2)));
             host.Tick(0.1);
             Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Walker));
         }
@@ -320,26 +320,26 @@ namespace Lantern.Tests.Rules
         [Test]
         public void MoveInWaitsWhenTheRouteBreaksAndGoesAgainWhenItIsOpen()
         {
-            House(180);
+            House(190);
             AtTheLamp();
             int waits = 0, saves = 0;
             host.ResidentChanged += () => saves++;
-            Pc reed = Connect(1, 178.5f);
+            Pc reed = Connect(1, 188.5f);
             reed.Guest.BakerWaits += () => waits++;
             reed.Guest.Join();
             Play(0.6);
-            Opens(reed, At(180));
+            Opens(reed, At(190));
             Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.WaitingResident);
             // Too far from the door for the room to hear of it.
-            Plug(167);
+            Plug(175);
             Play(1);
             Assert.AreEqual((ResidentKind.None, ResidentKind.None), (reed.Guest.DoorSays.WaitingResident, reed.Guest.DoorSays.Resident),
                 "a room cut off stays free, and the card hears it though the room has not changed");
             Play(8);
             Assert.AreEqual((ResidentAct.Waiting, At(LampX), 1), (Walker.Act, Walker.Feet, waits));
-            Plug(167, gone: true);
-            Play(8);
-            Assert.AreEqual((ResidentAct.Housed, At(181)), (Walker.Act, Walker.Feet));
+            Plug(175, gone: true);
+            Play(10);
+            Assert.AreEqual((ResidentAct.Housed, At(191)), (Walker.Act, Walker.Feet));
             Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.Resident);
         }
 
@@ -436,6 +436,7 @@ namespace Lantern.Tests.Rules
             Reopen();
             Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Walker));
             Assert.AreEqual(0x84, harbour.Residents.Pack()[2]);
+            host.Tick(0.1);
             host.Tick(8);
             Assert.AreEqual((ResidentAct.Housed, At(171)), (Walker.Act, Walker.Feet));
         }
@@ -496,8 +497,9 @@ namespace Lantern.Tests.Rules
             host.Tick(0.7);
             Reopen();
             host.Tick(1);
-            host.Tick(2);
-            Assert.AreEqual((ResidentAct.ToLamp, (Spot?)null), (Walker.Act, Walker.Door));
+            // Three rows down, and not yet back at the lamp.
+            host.Tick(1.76);
+            Assert.AreEqual((ResidentAct.ToLamp, (Spot?)null, Ground - 3), (Walker.Act, Walker.Door, Walker.Feet.Y));
         }
 
         [Test]
