@@ -280,14 +280,41 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void EvenAfterALateTickItMustFinishBuildingBeforeItCanRunApartAgain()
+        {
+            Floor(130, 190, kind: BlockKind.Stone);
+            Floor(162, 164);
+            Pc reed = Striker(162);
+            int gulp = SandGulpAt();
+            Fight(0.5);
+            HitWith(reed, gulp);
+            Assert.AreEqual(MobAct.Flag, Mobs[gulp].Act);
+
+            // The next tick comes after the three seconds. It has only just begun to build.
+            now += 3;
+            PlayATick();
+            double up = now;
+            Assert.AreEqual((MobAct.BuildsUp, 164f), (Mobs[gulp].Act, Mobs[gulp].X));
+            Ticks(10);
+            HitWith(reed, gulp);
+            Assert.AreEqual((60_000 - 30, up), (Mobs[gulp].Health, Mobs[gulp].Since));
+            Ticks(32);
+            CollectionAssert.AreEqual(new[] { "apart", "builds", "whole" }, SandDid);
+        }
+
+        [Test]
         public void ABlowThatBeatsItDoesNotMakeItRunApart()
         {
             Floor(130, 190);
             Pc reed = Striker();
             int gulp = SandGulpAt();
             Mobs.Set(gulp, Mobs[gulp].With(10));
+            // The hit is reported before the beaten Mob disappears. Even then there must be no flag.
+            MobAct? atHit = null;
+            host.MobStruck += (mob, by, damage) => atHit = Mobs[mob].Act;
             Fight(0.5);
             HitWith(reed, gulp);
+            Assert.AreEqual(MobAct.Goes, atHit);
             Assert.IsFalse(Mobs.Has(gulp));
             CollectionAssert.IsEmpty(sand);
         }

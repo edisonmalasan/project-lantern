@@ -217,12 +217,8 @@ new = ' && sand.Since < 0;'
 [[break]]
 name = "one that was taken away meanwhile is moved"
 file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
-old = '''
-if (sands.TryGetValue(mob, out Sand sand))
-                {'''
-new = '''
-var sand = sands.TryGetValue(mob, out Sand still) ? still : new Sand { BuildsSince = 0 };
-                {'''
+old = 'if (sands.TryGetValue(mob, out Sand sand))'
+new = 'if (sands[mob] is Sand sand)'
 
 [[break]]
 name = "whoever moves it moves its flag"
