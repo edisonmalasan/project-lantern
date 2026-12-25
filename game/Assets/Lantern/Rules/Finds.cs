@@ -121,6 +121,25 @@ namespace Lantern.Rules
         public static FindPlace Roofline => Places[0];
         public static FindPlace UnderStreets => Places[1];
 
+        /// <summary>The places of the lands, step 2. A material or a special thing stands here once its Mob is in the game.</summary>
+        public static readonly IReadOnlyList<(LandKind Land, FindPlace Place)> Lands = new[]
+        {
+            (LandKind.LongMeadow, new FindPlace("Long Meadow", 1, PotColumn.Roofline,
+                new[] { ItemKind.Jelly, ItemKind.MossWool, ItemKind.PatchCloth, ItemKind.Velvet },
+                new[] { ItemKind.BouncingBoots, ItemKind.HardHead, ItemKind.DirtyFingernails, ItemKind.TurnipGrin })),
+            (LandKind.Caverns, new FindPlace("Caverns, in the World of step 2", 2, PotColumn.UnderStreets, new[] { ItemKind.Jelly }))
+        };
+
+        /// <summary>Which place a pot or a chest at this Spot has now. An evil on top of its land changes nothing.</summary>
+        public static FindPlace PlaceAt(World world, WorldObjects objects, Spot spot)
+        {
+            LandKind land = LandTable.Real.At(world, objects, spot).Land;
+            // A land without a row counts as the Under-streets.
+            return land == LandKind.SunkCity && LandTable.IsSurface(world, spot)
+                ? Roofline
+                : Lands.Where(one => one.Land == land).Select(one => one.Place).DefaultIfEmpty(UnderStreets).First();
+        }
+
         /// <summary>The coins of one Mob, by stage. The first is stage 1.</summary>
         public static readonly IReadOnlyList<int> M = new[] { 4, 6, 9, 13, 19, 28, 40, 58 };
 

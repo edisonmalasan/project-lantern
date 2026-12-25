@@ -1202,8 +1202,8 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Open, talk, touch, get in, read | tap E | tap DP up | W T V | 1 |
 | What the thing before you asks to be held for; otherwise: into nearby chests | hold E | hold DP up | W T V | 1 |
 | Open, touch, into chests, in build mode | tap E, hold E | - leave build mode first | B | 1 |
-| Potion: tap the best healing one, hold all marked ones | tap R, hold R | tap DP down, hold DP down | W T V | 3 |
-| Potion in build mode | tap R, hold R | - leave build mode first | B | 3 |
+| Potion: tap the best healing one, hold all marked ones | tap R, hold R | tap DP down, hold DP down | W T V | 2 |
+| Potion in build mode | tap R, hold R | - leave build mode first | B | 2 |
 | **Next kind** of what is in your hand | tap Z | Ring+tap RB | W T B | 1 |
 | **Choice card** of all its kinds | hold Z | Ring+hold RB | W T B | 2 |
 | Choose on the card, let go to take | Mouse, Wheel | RS, DP | C | 2 |

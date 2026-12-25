@@ -357,8 +357,8 @@ new = ''
 name = "used up again and again"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = '''            Remove(there);
-            return true;'''
-new = '            return true;'
+            int stays'''
+new = '            int stays'
 
 # Near a player, and light
 

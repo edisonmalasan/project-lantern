@@ -102,7 +102,7 @@ namespace Lantern.Tests.Rules
             Play(1);
             Assert.AreEqual((1, Refusal.None), (wick.Guest.Cushions.Count, LastAnswer(reed)));
             byte[] good = reed.ToHost.Sent.Last();
-            Assert.AreEqual((43, 35), (good[0], good.Length));
+            Assert.AreEqual((50, 35), (good[0], good.Length));
             Play(3);
             wick.Guest.CushionsPass(now);
             int number = BitConverter.ToInt32(good, 3);
@@ -135,7 +135,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1, character: With(Jelly)), wick = Joined(2, 164.5f);
             reed.Guest.LandsOnACushion(reed.Body, now);
             Play(0.5);
-            byte[] about = wick.ToGuest.Sent.Last(message => message[0] == 115);
+            byte[] about = wick.ToGuest.Sent.Last(message => message[0] == 124);
             wick.Guest.CushionsPass(now + 10);
             Assert.IsEmpty(wick.Guest.Cushions);
             for (int length = 1; length < about.Length; length++)
