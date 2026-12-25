@@ -9,12 +9,59 @@ namespace Lantern.Tests.Rules
     {
         private static readonly Spot Baker = new Spot(163, Ground);
 
-        private void StoppedBaker()
+        private void StoppedBaker(int lamp = 0)
         {
             var plan = new WorldPlan { Start = new Spot(163, Ground + 9), Belfry = new Area(1, 1, 3, 3) };
             plan.Finds.Add(new Find(FindKind.Crumb, Baker));
+            if (lamp != 0)
+            {
+                Spot light = ByBaker(lamp, 9);
+                plan.Finds.Add(new Find(FindKind.Lamp, light));
+                objects.Put(new WorldObject(ObjectKind.Lamp, light));
+            }
             objects.Put(new WorldObject(ObjectKind.Crumb, Baker));
             host = new WorldHost(truth, objects, loose, visits, plan: plan);
+        }
+
+        private static Spot ByBaker(int across, int up) => new Spot(Baker.X + across, Ground + up);
+
+        private Pc BakersShaft(int lamp = -4)
+        {
+            for (int x = -9; x <= 9; x++)
+                if (x != 0)
+                    for (int y = 0; y < 9; y++)
+                        truth[ByBaker(x, y)] = new Block(BlockKind.Stone);
+            StoppedBaker(lamp);
+            Pc wick = JoinedHere(1, 163.5f, With());
+            Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnObject(Baker), wick.Body));
+            return wick;
+        }
+
+        [TestCase(-1)]
+        [TestCase(1)]
+        public void TheBakerClimbsNineTimesThenStepsOntoTheBankWithoutTheRescuer(int side)
+        {
+            BakersShaft(4 * side);
+            int saves = 0;
+            host.ResidentChanged += () => saves++;
+            host.Tick(0.5);
+            host.Disconnect(1);
+            for (int step = 0; step < 12; step++)
+            {
+                double since = 0.5 + step * 0.25;
+                host.Tick(since + 0.249);
+                ResidentState it = host.Crumb.Value;
+                Assert.AreEqual(ResidentAct.ToLamp, it.Act);
+                Assert.AreEqual(ByBaker(side * Math.Max(0, step - 9), Math.Min(9, step)), it.Feet);
+                Assert.AreEqual(ByBaker(side * Math.Max(0, step - 8), Math.Min(9, step + 1)), it.Next);
+                Assert.AreEqual(since, it.Since);
+                Assert.AreEqual(1, saves);
+                host.Tick(since + 0.25);
+            }
+            Assert.AreEqual(ByBaker(3 * side, 9), host.Crumb.Value.Feet);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+            Assert.IsNull(host.Crumb.Value.Next);
+            Assert.AreEqual(2, saves);
         }
 
         [Test]
