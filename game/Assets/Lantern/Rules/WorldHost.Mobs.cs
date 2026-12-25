@@ -29,21 +29,25 @@ namespace Lantern.Rules
         /// <summary>
         /// This Mob has no health left. Everybody who takes part (TakingPart.Of) gets their own drops straight into
         /// their bag, or is owed them if it is full. What it had stolen goes back. luck is each player's Luck,
-        /// and trail how many coins a Lucky Gulp has left behind (LuckyRun).
+        /// and trail how many coins a Lucky Gulp has left behind (LuckyRun). byHelper: a Helper or a trap struck the last
+        /// blow, and then it may leave coins only (MobDrops).
         /// </summary>
-        public void MobBeaten(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck, int trail = 0)
+        public void MobBeaten(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck, int trail = 0,
+            bool byHelper = false)
         {
             if (takingPart == null)
                 throw new ArgumentNullException(nameof(takingPart));
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
+            bool coinsOnly = MobDrops.LeavesCoinsOnly(byHelper, RoomOf(it), Everybody().Where(guest => guest.Seen.HasValue)
+                .Select(guest => new PlayerThere(guest.Seen.Value, default, guest.Still.HasStoodStill)));
             GiveBack(mob);
             foreach (int player in takingPart.Distinct().ToList())
             {
                 if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
                     continue;
-                Loot loot = MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player));
+                Loot loot = MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player), coinsOnly);
                 guest.Who.Coins += loot.Coins;
                 foreach (Stack stack in loot.Things)
                 {

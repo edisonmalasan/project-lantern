@@ -119,6 +119,31 @@ Terraria follows a cyclic loop of exploring new regions, upgrading gear, and def
 * **Armor Sets & Set Bonuses:** Matching helmets, chestplates, and greaves unlock unique set bonuses—such as Titanium Shards, Space Gun zero-mana cost, Stardust Guardian, or specialized utility sets like Mining Armor and Angler Armor. Dedicated keybinds exist for Directional Dashing and Armor Set abilities.
 * **Accessories & Mobility Tree:** 5 to 7 accessory slots (expanding via Demon Heart in Expert and Master Mode) for multi-tier Tinkerer combinations like **Terraspark Boots**, **Ankh Shield**, and **Cell Phone / Shellphone**. Mobility spans Grappling Hooks, Double-Jump Bottles, Wings, Mounts (ground, water, flying, and transformation mounts), and Minecarts/Tracks.
 * **Equipment Loadouts:** Switch instantly between multiple saved armor, accessory, vanity, and dye configurations.
+* **Every slot a character has** *(added 2026-12-25 at the user's wish; read on the official wiki, see the sources below)*:
+
+| Slots | How many | What goes in, and its rule |
+|---|---|---|
+| **Armor** | 3 | Head, torso, legs. Only these give defense and set bonuses |
+| **Vanity armor** (social slots) | 3 | Head, torso, legs. Looks only; shown instead of the armor |
+| **Accessories** | 5, up to 7 | 5 in Classic. +1 with a Demon Heart (Expert and Master), +1 in Master worlds. Never two of the same, and one pair of wings only |
+| **Vanity accessories** | 5, up to 7 | One beside each accessory slot. Looks only, but informational accessories work there too |
+| **Armor dyes, accessory dyes** | 3, and 5 to 7 | One beside each slot. They color what is seen there |
+| **Equipment page: Pet** | 1 | A pet for looks |
+| **Equipment page: Light Pet** | 1 | A second companion that gives light, beside the pet |
+| **Equipment page: Minecart** | 1 | Replaces the plain wooden cart. The only one of these five that must be in its slot to work |
+| **Equipment page: Mount** | 1 | What you ride, on its own key |
+| **Equipment page: Hook** | 1 | The grappling hook its key uses; without one, the first hook in the bag. 27 hooks exist |
+| **Equipment dyes** | 5 | One for each of those five |
+| **Hotbar and main bag** | 10 + 40 | Tools, weapons, everything else |
+| **Coins** | 4 | Coins only |
+| **Ammo** | 4 | Used from top to bottom, before ammo in the bag |
+| **Trash** | 1 | Holds the last thing thrown away until the next one |
+| **Personal storage** | 4 × 40 | Piggy Bank, Safe, Defender's Forge, Void Vault. A Void Bag you carry takes what no longer fits |
+
+* **What a loadout holds:** 3 loadouts, each with its own armor, accessories, vanity and dyes, switched with F1 to F3. Pet, light pet, minecart, mount and hook are the same in all three. Since 1.4.5.7 a favorited accessory can be shared by all of them.
+* **Switches at the slots:** each accessory, pet and light pet can be hidden and accessories still work. Beside the bag: block swap, hotbar lock, ruler, and more for special items.
+* **Consumables by kind:** healing, mana and buff potions, food, flasks, ammunition, throwables, explosives, summoning items, bags and crates, and **boosters that last for good**: Life Crystal (15 times +20 health), Life Fruit (20 times +5), Mana Crystal (9 times +20 mana), and once each Demon Heart, Vital Crystal, Aegis Fruit, Arcane Crystal, Ambrosia, Gummy Worm, Galaxy Pearl, Artisan Loaf, Minecart Upgrade Kit and Torch God's Favor. Two books of Advanced Combat Techniques and the Peddler's Satchel work for the whole world.
+* **Sources:** the official wiki's pages [Inventory](https://terraria.wiki.gg/wiki/Inventory), [Accessories](https://terraria.wiki.gg/wiki/Accessories), [Loadouts](https://terraria.wiki.gg/wiki/Loadouts), [Vanity items](https://terraria.wiki.gg/wiki/Vanity_items), [Piggy Bank](https://terraria.wiki.gg/wiki/Piggy_Bank), [Void Vault](https://terraria.wiki.gg/wiki/Void_Vault), [Ammunition](https://terraria.wiki.gg/wiki/Ammunition), [Hooks](https://terraria.wiki.gg/wiki/Hooks), [Minecarts](https://terraria.wiki.gg/wiki/Minecarts), [Toggles](https://terraria.wiki.gg/wiki/Toggles) and [Consumables](https://terraria.wiki.gg/wiki/Consumables), read 2026-12-25.
 * **Reforging & Modifiers:** Weapons, tools, and accessories roll stat prefixes/suffixes (e.g., Legendary, Unreal, Mythical, Menacing, Warding, Light) via the **Goblin Tinkerer**, enhanced in 1.4.5 with a **Reforge Safety** feature to prevent accidentally rolling past top-tier modifiers.
 * **Buffs, Potions, Flasks & Banners:** Combat buff potions (Ironskin, Endurance, Lifeforce, Rage, Wrath, Regeneration), Imbuing Station **Flasks** (Ichor, Cursed Flames, Fire for melee/whips), placed Buff Stations (Campfire, Heart Lantern, Bast Statue, Sharpening Station, Ammo Box, Crystal Ball, Bewitching Table, War Table, Health Fountain), Well Fed food tiers, and the 1.4.5 **Banner Menu** that lets you claim earned enemy banners (every 50 kills) without clogging inventory.
 

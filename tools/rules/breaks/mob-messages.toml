@@ -168,8 +168,8 @@ new = 'new BadLuck()'
 [[break]]
 name = "the player's Luck does not count"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'rolls, luck(player))'
-new = 'rolls, 0)'
+old = 'rolls, luck(player), coinsOnly)'
+new = 'rolls, 0, coinsOnly)'
 
 [[break]]
 name = "a beaten thief keeps it"

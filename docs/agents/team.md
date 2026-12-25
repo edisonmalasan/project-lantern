@@ -16,6 +16,7 @@ One owner per group of files at a time. Every change is reviewed by a role that 
 | **Game Director** | Creative vision, quality bar, settling disagreements between roles | Changes to `docs/design.md` (user, or Producer when delegated) |
 | **Lead Programmer** | Architecture, networking rules, saving, code reviews, merging code branches, builds. **The only role that starts Unity** | Feel tuning and design numbers |
 | **Gameplay Programmer** | Movement, combat, Tether, boss, and gameplay/test code | Architecture decisions, running Unity |
+| **Item Programmer** | The rules of everything a player carries, wears or uses up: weapons, Armour, Accessories, potions, food, their recipes, and the places they are worn in. Files: `Item`, `Recipe`, `Weapon`, `WeaponHost`, new: Armour | What an item is and its numbers (Game Designer), names (Writer), pictures (Artist), health and falling (Lead Programmer) |
 | **QA Tester** | Test plans, reading diffs against specs and rules, bug reports, `docs/playtest.md` | Fixing bugs directly |
 | **Game Designer** | Mechanics, rules, numbers, weapons, crafting, progression | Room layouts, story text |
 | **Level Designer** | World/room layouts, routes, secrets, enemy/hook placement | Mechanics rules and recipes |

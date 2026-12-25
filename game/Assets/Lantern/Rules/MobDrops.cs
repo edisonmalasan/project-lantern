@@ -37,25 +37,29 @@ namespace Lantern.Rules
         /// </summary>
         public static IReadOnlyList<LootLine> LinesOf(MobKind kind, bool byHelper, Body mob, IEnumerable<PlayerThere> players)
         {
-            bool left = byHelper && players
-                .Where(one => MobSpawning.IsNear(one.Body, mob))
-                .All(one => one.HasStoodStill);
             IReadOnlyList<LootLine> lines = LinesOf(kind);
-            return left ? new[] { lines[0] } : lines;
+            return LeavesCoinsOnly(byHelper, mob, players) ? new[] { lines[0] } : lines;
         }
+
+        /// <summary>Whether this is such a Mob: then it leaves coins and nothing else.</summary>
+        public static bool LeavesCoinsOnly(bool byHelper, Body mob, IEnumerable<PlayerThere> players) => byHelper && players
+            .Where(one => MobSpawning.IsNear(one.Body, mob))
+            .All(one => one.HasStoodStill);
 
         /// <summary>
         /// All that one character gets from this Mob: inside is what a Gulp has swallowed, trail how many coins a Lucky one
-        /// has left behind. A pot's Light comes as lamp oil.
+        /// has left behind. A pot's Light comes as lamp oil. coinsOnly as LeavesCoinsOnly says.
         /// </summary>
-        public static Loot Roll(MobKind kind, Swallowed inside, int trail, BadLuck badLuck, Rolls rolls, int luck)
+        public static Loot Roll(MobKind kind, Swallowed inside, int trail, BadLuck badLuck, Rolls rolls, int luck,
+            bool coinsOnly = false)
         {
             if (trail < 0)
                 throw new ArgumentOutOfRangeException(nameof(trail), trail, "It cannot have left fewer than none.");
-            Loot loot = Loot.Roll(LinesOf(kind), badLuck, rolls, luck);
+            IReadOnlyList<LootLine> lines = LinesOf(kind);
+            Loot loot = Loot.Roll(coinsOnly ? new[] { lines[0] } : lines, badLuck, rolls, luck);
             if (kind == MobKind.LuckyGulp)
                 loot.Coins = Math.Max(0, loot.Coins - trail);
-            if (kind != MobKind.Gulp)
+            if (kind != MobKind.Gulp || coinsOnly)
                 return loot;
             if (inside == Swallowed.LostThing)
             {

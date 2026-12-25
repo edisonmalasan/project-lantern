@@ -88,6 +88,10 @@ namespace Lantern.Rules
         /// <summary>To call the own lamp back.</summary>
         CallBack = 5,
         /// <summary>To start the tune of a box.</summary>
-        Tune = 6
+        Tune = 6,
+        /// <summary>To send a Helper somewhere.</summary>
+        Order = 7,
+        /// <summary>To kick a Helper that whistles.</summary>
+        Kick = 8
     }
 }
