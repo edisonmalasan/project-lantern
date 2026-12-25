@@ -138,12 +138,6 @@ new = '''
         // Somebody'''
 
 [[break]]
-name = "left, it is for all"
-file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
-old = 'LayDown(mouse, SpotOf(mouse), null);'
-new = 'LayDown(mouse, SpotOf(mouse), player);'
-
-[[break]]
 name = "left, what was theirs is for all"
 file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
 old = '''

@@ -277,6 +277,18 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NoTwoRunToTheSameThing()
+        {
+            Pc reed = MouseKeeper();
+            CallMice(reed);
+            // All are nearer to the first. If they all ran there, the second would be fetched only after it was brought.
+            int near = loose.Add(new Stack(ItemKind.Brick, 1), OnGround(166)), far = loose.Add(new Stack(ItemKind.Brick, 1), OnGround(153));
+            PlayUntil(() => loose.IsCarried(near) && loose.IsCarried(far), 5);
+            Fight(3);
+            Assert.AreEqual(2, HostsBag(reed).CountOf(ItemKind.Brick));
+        }
+
+        [Test]
         public void TheyLeaveWhatIsFarOrTheirPlayersOwnThrowOrHasNoRoomOrIsForAnother([Range(1, 4)] int why)
         {
             Pc reed = MouseKeeper(), friend = Joined(2, 163.5f);
