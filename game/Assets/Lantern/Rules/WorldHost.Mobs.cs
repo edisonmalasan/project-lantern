@@ -43,17 +43,18 @@ namespace Lantern.Rules
             if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
                 return;
             bool coinsOnly = LeavesCoinsOnly(it, byHelper);
-            GiveBack(mob);
             var participants = takingPart.Distinct().ToList();
             bool last = LastTrack(mob, participants, out var earlier);
+            GiveBack(mob);
             foreach (int player in participants.Concat(earlier))
             {
                 if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
                     continue;
+                BadLuck misses = guest.Who.Finds.BadLuck;
                 Loot loot = earlier.Contains(player) ? new Loot()
-                    : MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player), coinsOnly);
+                    : MobDrops.Roll(it.Kind, it.Inside, trail, misses, rolls, luck(player), coinsOnly);
                 if (last && !coinsOnly)
-                    MobDrops.AddPackReward(loot, guest.Who.Finds.BadLuck, rolls, luck(player));
+                    MobDrops.AddPackReward(loot, misses, rolls, luck(player));
                 Takes(guest, loot);
                 guest.Send(Messages.Write(MessageKind.Got, writer =>
                 {

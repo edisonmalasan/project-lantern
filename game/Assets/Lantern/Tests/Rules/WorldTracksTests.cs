@@ -146,6 +146,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobAct.Warns, Mobs[id].Act);
             wick.Guest.Hold(ThreadEnd.OnMob(id), wick.Body);
             Assert.AreEqual(ThreadEnd.OnMob(id), host.ThreadOf(2));
+            // The big flame takes 40. Keep this one alive to see what becomes of the fire.
+            Mobs.Set(id, Mobs[id].With(60));
             SetsAlight(wick, HitTarget.Mob(id));
             wick.Guest.SendHits(now, wick.Body);
             Assert.IsTrue(Mobs[id].Lasting.Burns(now));

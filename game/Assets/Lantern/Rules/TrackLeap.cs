@@ -82,7 +82,7 @@ namespace Lantern.Rules
                     for (int row = (int)Math.Floor(body.Y - body.Height / 2 + Body.Touch); row < body.Y + body.Height / 2 - Body.Touch; row++)
                     {
                         var spot = new Spot(col, row);
-                        if (world[spot].IsSolid || objects.IsShutDoor(spot))
+                        if (world[spot].IsSolid || objects != null && objects.IsShutDoor(spot))
                             return clear;
                     }
                 clear = at;
@@ -92,13 +92,14 @@ namespace Lantern.Rules
         }
 
         /// <summary>On the player's own PC. A hit anywhere in flight, once, never through cover.</summary>
-        public bool TryHit(World world, int player, Body body, double since)
+        public bool TryHit(World world, int player, Body body, double since, WorldObjects objects = null)
         {
             if (since < 0 || since > Seconds)
                 return false;
             Body here = At(since);
             return body.Overlaps(here.X - here.Width / 2, here.Y - here.Height / 2, here.X + here.Width / 2, here.Y + here.Height / 2)
-                && MobSight.IsClear(world, here.X, here.Y, body.X, body.Y) && hit.Add(player);
+                && MobSight.IsClear(world, here.X, here.Y, body.X, body.Y)
+                && ClearUntil(world, objects, 0, since) >= since && hit.Add(player);
         }
     }
 }
