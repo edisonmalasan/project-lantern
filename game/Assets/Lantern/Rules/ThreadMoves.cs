@@ -11,8 +11,9 @@ namespace Lantern.Rules
 
         public ThreadHistory(ThreadEnd now, ThreadEnd before, double ended)
         {
-            this.now = now;
-            this.before = before;
+            // A wake has the same address as a hook. Only the Host knows whether the player hung from it.
+            this.now = now.IsWake ? default : now;
+            this.before = before.IsWake ? default : before;
             this.ended = ended;
         }
 

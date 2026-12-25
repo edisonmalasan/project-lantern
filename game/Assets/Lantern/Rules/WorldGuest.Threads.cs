@@ -34,6 +34,8 @@ namespace Lantern.Rules
         public Blow OnThread(Blow blow, float movesX, float movesY, double sinceLetGo = 0)
         {
             ThreadEnd end = Held.IsNothing ? heldBefore : Held;
+            if (end.IsWake)
+                return blow;
             bool isLive = !Held.IsNothing;
             return Weapon.Find(blow.Weapon) is Weapon weapon && weapon.Class != WeaponClass.Spark
                 ? ThreadMoves.Allowed(blow.On(end, movesX, movesY), weapon.Class, isLive,
@@ -46,7 +48,7 @@ namespace Lantern.Rules
         /// right stick points, 0 and 0 for neither. If ThreadSpark.Runs then says yes, let it run by ThreadSpark.Part.
         /// </summary>
         public Blow AlongThread(Blow blow, float endX, float endY, float aimX = 0, float aimY = 0) =>
-            Held.IsNothing || !ThreadSpark.MayRun(blow) || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY) ? blow
+            Held.IsNothing || Held.IsWake || !ThreadSpark.MayRun(blow) || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY) ? blow
             : blow.Towards(endX - blow.X, endY - blow.Y).On(Held, 0, 0);
 
         /// <summary>Held is nothing now, though the player did not let go.</summary>

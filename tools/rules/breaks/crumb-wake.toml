@@ -201,3 +201,27 @@ name = "no second cell is tried"
 file = "game/Assets/Lantern/Rules/ResidentState.cs"
 old = "Sees(other) ? other : (Spot?)null"
 new = "(Spot?)null"
+
+[[break]]
+name = "the Guest swings while waking"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (end.IsWake)"
+new = "if (false)"
+
+[[break]]
+name = "the Guest sends a Spark to the baker"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " || Held.IsWake || "
+new = " || "
+
+[[break]]
+name = "the Host allows a Spark on a wake"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "now.IsWake ? default : now"
+new = "now"
+
+[[break]]
+name = "letting go of a wake speeds a shot"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "before.IsWake ? default : before"
+new = "before"

@@ -378,7 +378,7 @@ new = 'true'
 [[break]]
 name = "a thread stays on a hook that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'ThreadTo.Object => objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
+old = 'ThreadTo.Object => end.IsWake || objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
 new = 'ThreadTo.Object => true'
 
 [[break]]

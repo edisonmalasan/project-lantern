@@ -407,6 +407,10 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(seen.Single().Thread.IsNothing);
             reed.Guest.LetGo(reed.Body);
             Assert.IsTrue(reed.Guest.OnThread(Plain(reed, ItemKind.Springbow), 9, 0, 0.1).Thread.IsNothing);
+            reed.Guest.Use(Forged(Plain(reed, ItemKind.Springbow), end, 9), reed.Body);
+            Play(0.4);
+            Assert.AreEqual(2, seen.Count);
+            Assert.IsTrue(seen.Last().Thread.IsNothing);
         }
 
         [Test]
