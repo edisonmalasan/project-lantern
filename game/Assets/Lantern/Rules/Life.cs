@@ -102,10 +102,16 @@ namespace Lantern.Rules
         /// Null if they never drank one, or their fight started anew.
         /// </summary>
         public readonly double? DrinksAgainAt;
+        /// <summary>
+        /// The last use of this player whose Light the Host has taken, a Big Spark's; NoCast if there was none since they came.
+        /// </summary>
+        public readonly int LastCast;
+        public const int NoCast = int.MinValue;
 
         public LifeNow(LifeState state, int health, int most, int light, double since, double? healsAt,
-            double? passesAt = null, Rescue? rescue = null, double? drinksAgainAt = null)
+            double? passesAt = null, Rescue? rescue = null, double? drinksAgainAt = null, int lastCast = NoCast)
         {
+            LastCast = lastCast;
             if (state < LifeState.Stands || state > LifeState.Waits)
                 throw new ArgumentOutOfRangeException(nameof(state), state, "Nobody is like that.");
             if (most <= 0 || most > ushort.MaxValue || health < 0 || health > most || light < 0 || light > Vitals.MostLight)

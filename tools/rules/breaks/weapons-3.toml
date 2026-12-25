@@ -472,12 +472,8 @@ new = '_ = 0;'
 [[break]]
 name = "only the baton gives orders"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = '''
-if (weapon.Style == HandStyle.Baton && held)
-'''
-new = '''
-if (held)
-'''
+old = 'if (weapon.Style == HandStyle.Baton && held && !big)'
+new = 'if (held && !big)'
 
 [[break]]
 name = "a tap gives no order"

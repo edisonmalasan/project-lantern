@@ -127,8 +127,8 @@ new = 'clock - Math.Max(from, moth.Leaves)'
 [[break]]
 name = "it flies from when it leaves"
 file = "game/Assets/Lantern/Rules/PorchLight.cs"
-old = 'Math.Max(from, moth.Leaves);'
-new = 'from;'
+old = 'Math.Min(clock, ends) - Math.Max(from, moth.Leaves);'
+new = 'Math.Min(clock, ends) - from;'
 
 [[break]]
 name = "one that arrives is gone"
@@ -142,9 +142,12 @@ new = '                    arrives('
 name = "who is there is asked again"
 file = "game/Assets/Lantern/Rules/PorchLight.cs"
 old = '''
+arrives(moth.Target, moth.X, moth.Y);
                     there = enemies();
 '''
-new = ''
+new = '''
+arrives(moth.Target, moth.X, moth.Y);
+'''
 
 [[break]]
 name = "they look for a way round"
@@ -356,8 +359,8 @@ new = 'guests.TryGetValue(rush.Owner, out Guest owner); if (target.On'
 [[break]]
 name = "only the weapon in the hand hangs it"
 file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
-old = 'made.Blow.Weapon != ItemKind.PorchLight || made.Blow.Held != ItemKind.PorchLight || made.Planted'
-new = 'made.Blow.Weapon != ItemKind.PorchLight || made.Planted'
+old = 'made.Blow.Held != ItemKind.PorchLight || made.Blow.IsBig'
+new = 'made.Blow.IsBig'
 
 [[break]]
 name = "a moth of a tap is a shot"

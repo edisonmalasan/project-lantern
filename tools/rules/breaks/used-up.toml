@@ -132,8 +132,8 @@ new = 'kind == MessageKind.Wear || kind == MessageKind.UseUp || kind == MessageK
 [[break]]
 name = "the wait is told"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'guest.Rescue, guest.Life.DrinksAgainAt)'
-new = 'guest.Rescue)'
+old = 'guest.Rescue, guest.Life.DrinksAgainAt, guest.LastCast)'
+new = 'guest.Rescue, null, guest.LastCast)'
 
 [[break]]
 name = "every reason is read"

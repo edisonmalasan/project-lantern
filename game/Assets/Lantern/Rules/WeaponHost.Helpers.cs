@@ -64,7 +64,8 @@ namespace Lantern.Rules
                 return HitRefusal.NothingThere;
 
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            bool shot = weapon.Shoots;
+            // A big flame flies on.
+            bool shot = weapon.Shoots && !made.Blow.IsBig;
             if (shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
             if (!CanReach(player, made, room ?? helper.Body, world, now))
@@ -83,7 +84,10 @@ namespace Lantern.Rules
         private bool CanReach(int player, Made made, Body target, World world, double now)
         {
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            Power power = weapon.Of(made.Blow.Strength);
+            // Moths that seek a target kick nobody.
+            if (made.Blow.IsBig && weapon.Style == HandStyle.Hang)
+                return false;
+            Power power = weapon.Of(made.Blow);
             switch (weapon.Style)
             {
                 case HandStyle.Wound:
@@ -92,7 +96,8 @@ namespace Lantern.Rules
                 case HandStyle.Shoot:
                     return FromFlight(made.Blow, power, target, now) <= TargetRadius + Beyond;
                 case HandStyle.Once:
-                    return FromLine(made.Blow, LowNote.Strike(world, made.Blow), target) <= Beyond;
+                    Blow[] ways = made.Blow.IsBig ? LowNote.Ways(made.Blow) : new[] { made.Blow };
+                    return Array.Exists(ways, way => FromLine(way, LowNote.Strike(world, way), target) <= Beyond);
                 case HandStyle.Throw:
                     SkipStone stone = StoneOf(player, made.Blow.Use);
                     return stone != null && StoneNear(player, stone, target, world, now);

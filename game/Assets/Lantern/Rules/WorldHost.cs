@@ -88,6 +88,8 @@ namespace Lantern.Rules
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
             // How often the Host hurt them by itself.
             public int HurtsByHost;
+            // The last of their uses that took their Light.
+            public int LastCast = LifeNow.NoCast;
             // See WorldHost.Falling: the Light on its way to a friend, who brings them back, the boss in whose fight they
             // fell, the lamp they wake at whatever they touched last, and from when on they may shove again.
             public double? PassesAt;

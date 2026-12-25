@@ -491,8 +491,8 @@ new = 'return true;'
 [[break]]
 name = "a note must reach along its line"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = 'return FromLine(made.Blow, LowNote.Strike(world, made.Blow), target) <= Beyond;'
-new = 'return true;'
+old = 'Array.Exists(ways, way => FromLine(way, LowNote.Strike(world, way), target) <= Beyond)'
+new = 'ways != null'
 
 [[break]]
 name = "a stone must pass near"
