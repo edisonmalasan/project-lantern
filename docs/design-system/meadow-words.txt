@@ -84,3 +84,14 @@ Paint exactly FIVE separate white summer clouds for a 2D side-view game on one l
 Two broad clouds in the first row, one long cloud alone in the middle row, two smaller different clouds in the bottom row. One high wind-built billow with a little tail to the left, one with a lowered shoulder and a high rounded right side. The long one stretches in a low bank of broken unequal humps. A short plump rising curl and a low wind-combed wisp finish the sheet. Five different clean connected silhouettes, airy and broad, each much wider than tall. All cloud edges are whole, soft with the marks of the brush but crisp against the key, no detached flecks, no wisps fading into magenta.
 
 Light and quiet, a few large soft interlocking planes of warm milk white on top #fffaf0 and very pale sky blue #d7e8f1 below. A breeze sweeps the strokes up to the right. Soft neutral noon light from upper left. No outlines or hard interior lines. No red, pink, violet or bright orange in the paint, no reflected magenta. No scenery, birds, creatures, people, shadows on the backdrop, lettering, frame or UI.
+
+Try 1  meadow-far-hills-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+A cutout sheet of exactly FOUR far distant hills, a different single hill on each of four separate rows. Landscape 1536 x 1024. Repaint only the very farthest, pale misty green hill behind the windmill in the centre of image 1. Borrow the soft hand-painted strokes from both references but work in big, exceedingly quiet shapes, as if seeing the hills through miles of summer air. Use the exact simple low rolling country silhouette in the reference. No mountains.
+
+Each row contains ONE very wide, low, filled, soft grassy dome in side view with a perfectly horizontal flat cut across its bottom. Four whole, distinct shapes, each about 1300 pixels wide by 145 pixels high, never touching. A low rounded summit left of centre with a long tail to the right. A broad high rounded shoulder well to the right. A very shallow rise with a long, nearly level crown. A higher softly rounded hill with a gentle dip in its long descending shoulder. The sky-facing edges must be clean and continuous. No outlines. Fill the inside to the straight base with an even pale hazy mist green #bdd9c9, only faint shifts of cool mint #b8d6c8 and warm greenish light #cde1c9. A few very broad soft strokes following the slope. Soft neutral light from upper left. No strong highlights or deep shadows. Do not fade the bases to white or magenta.
+
+Pure flat magenta #ff00ff key background like image 2. Broad rows of empty pink at least 80 pixels high between the hills, margin of 55 or more all around. No background scenery, overlapping ridges, trees, grass blades, hedges, houses, fields, paths, rocks, snow, clouds, sky or sun. No cast shadows, people, animals, writing, interface, frame or grid. No red, pink, violet or bright orange in any hill.

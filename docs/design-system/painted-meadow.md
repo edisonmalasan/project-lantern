@@ -163,3 +163,7 @@ The painter's measurements use the whole sheet after `cut` in [painted.mjs](tool
 ### 10. [Clouds](meadow-clouds.png)
 
 Try 1, 1536 × 1024. Five whole clouds. The long bank can lie low on the horizon. The two smaller shapes have a curl and a windswept end. The narrowest gap is 51 pixels. The nearest danger is Toll at 8.94. No pixel is within 8.
+
+### 11. [Far hills](meadow-far-hills.png)
+
+Try 1, 1536 × 1024. Four pale ridges. Overlap the square ends below the next rise and hide the bases behind the middle hills. The first and fourth have similar left shoulders, so keep the shallow third hill or the right-hand summit between them. The narrowest gap is 89 pixels. The nearest danger is Toll at 15.66. No pixel is within 8.
