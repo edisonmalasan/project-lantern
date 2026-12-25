@@ -475,7 +475,7 @@ namespace Lantern.Tests.Rules
             host.Melt(new[] { ice, stone });
             Play(0.5);
 
-            Assert.AreEqual((new Block(BlockKind.None, wall: WallKind.Stone), true), (truth[ice], truth[stone].IsSolid));
+            Assert.AreEqual((new Block(BlockKind.None, wall: WallKind.Stone), true), (truth[ice], truth[stone].Kind != BlockKind.None));
             foreach (Pc pc in new[] { reed, wick })
             {
                 Assert.AreEqual(truth[ice], pc.Guest.World[ice]);
