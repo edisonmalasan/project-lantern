@@ -501,7 +501,8 @@ namespace Lantern.Tests.Rules
             {
                 PlayATick();
                 if (Mobs.Ids.Count() < 12 && random.Next(20) == 0)
-                    Mobs.Add(New(EveryMob[random.Next(EveryMob.Length)], 120 + random.Next(80), Ground + 1, true));
+                    // Enough of them thieves, however many kinds there are.
+                    Mobs.Add(New(random.Next(4) == 0 ? MobKind.ButtonThief : EveryMob[random.Next(EveryMob.Length)], 120 + random.Next(80), Ground + 1, true));
                 foreach (int id in Mobs.Ids.ToList())
                 {
                     MobState mob = Mobs[id];

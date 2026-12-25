@@ -268,6 +268,14 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `WorldHost` does its running apart by itself, at each hit. Whoever moves the Mobs listens to `MobRunsApart` (end its attack and its hop; at `MobStruck` do not push one that is a `MobAct.Flag` or `BuildsUp`), `MobBuildsUp` (its `Hopping` goes on from where it is now; move it only if it falls, is pushed or pulled) and `MobIsWhole` (no rest: its next warning may begin at once).
 - While it is a `Flag` nothing hits it, and the shots of every PC fly through. Its `AimX` and `AimY` say where it comes up. Its picture is still to be written.
 
+### Loose End
+
+The rules are in `docs/sandbox/first-lands-mobs.md`. The game does not use them yet.
+
+- Make an `Arm` once at the warning. Draw `Warned` at `Height`. During the strike, give `Reach` and `TryHit` the seconds since it began. Use `MobState.Line` for the rest after it loses an arm.
+- For a tap on `LooseEnd.Tip`, use `WorldGuest.Pull(ThreadEnd.OnLooseEnd(id), body)`. For a hold use the body as usual. The Host times `MobAct.Spins`. End the attack and let it fall if its ground goes.
+- At `MobAct.WoundPot` the same Mob has a new body. On the Host keep one `WoundPot`, pass its `Step` to `MobsThere.Set` and call `Put` after a pull or push. Draw the hop with `Hop.Of` while `AimX` is nonzero. On `WorldGuest.PotLanded` move a standing player on their own PC by `WoundPot.Push`, stopping at a wall.
+
 ### Which land a place is
 
 `docs/sandbox/lands.md`, "Which land a place is" and "Which Mobs come there". All in `Lantern/Rules`; the game does not use it yet.

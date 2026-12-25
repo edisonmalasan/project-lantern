@@ -219,7 +219,8 @@ namespace Lantern.Tests.Rules
         public void TheTapEndsWaxButHoldingTheBodyDoesNotSpinIt()
         {
             Pc reed = Sticky();
-            int mob = Mummy(163);
+            // Give it room to survive both the sticky blow and the tap.
+            int mob = Mummy(163, 60);
             Fight(0.5);
             StickTo(reed, HitTarget.Mob(mob));
             Assert.IsTrue(Mobs[mob].IsStuck(now));
