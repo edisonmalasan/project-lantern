@@ -244,7 +244,7 @@ namespace Lantern.Tests.Rules
             Swoop swoop = SwoopAt(OwletAt(24, 7), Player(20));
             swoop.Passes(world, 5);
             Assert.IsTrue(swoop.IsOver);
-            Assert.IsFalse(swoop.Body.Overlaps(19, 1, 21, 3), "It is far from there by now.");
+            Assert.Less(swoop.Body.X, 17, "It is far from there by now.");
             Assert.IsTrue(swoop.TryHit(1, Player(20)));
         }
 
