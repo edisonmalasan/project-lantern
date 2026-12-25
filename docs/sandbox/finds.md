@@ -26,6 +26,26 @@ A find has the stage of the place where it stands, not of the player. So a chest
 
 A small Biome has the stage of the place round it.
 
+### The places of the lands, step 2
+
+By the Game Designer, 2026-12-25. First guesses, not played. **They are rows like those above,** in a table of their own only so that a test can hold each to the code in its own time.
+
+<!-- land places -->
+| Place | Stage | Column in the pot table | Material: one of these, 3 to 5 | Ticking | Chiming |
+|---|---|---|---|---|---|
+| Long Meadow | 1 | Roofline | Jelly · moss wool · patch cloth · dandelion down · velvet | *Bouncing Boots* · *Hard Head* · *Round Eyes* · *Dirty Fingernails* | *Turnip Grin* |
+| Whitewood | 2 | Under-streets | Jelly · fur · white hide · ice | *Thumb Skates* | *One More Coat* · *Snow Roller* · *Hold Your Breath* · *Icicle* |
+| Singing Dunes | 2 | Under-streets | Jelly · striped skin · bone · sacking · bandage | *Bucket and Spade* · *Parasol Hat* · *Shopping List* | *Thigh Bone* · *Wooden Head* · *Camel Spit* |
+| Caverns, in the World of step 2 | 2 | Under-streets | Jelly · dripstone · crystal | *Good Pick Hand* · *One Real Pebble* · *Bookends* | *Miner's Bird* · *Patience* |
+<!-- /land places -->
+
+- **Which place a find has:** the land of its Spot, by [the counting of the lands](lands.md#which-land-a-place-is), when a pot is broken or a chest is opened for the first time by that player. So houses, dens, the ice hall and the tomb have the land they stand in. An evil on top changes nothing here.
+- **Sunk City:** as before, Roofline at or above the lowest dry ground, Under-streets below it. The Worlds of older saves are Sunk City everywhere, so nothing changes in them.
+- **A land without a row** counts as the Under-streets.
+- **Only what this version has:** a material or a special thing counts from the day its Mob is in the game. If a row has no material yet, take that of the Under-streets; if it has no special thing, [rule 3](#something-special) holds: 6 bars.
+- **Left out on purpose:** the timber of Still Coming and the plain stone of Scatter Stone, because you have plenty; what the rare Mobs give; and *Nine Skips*, which stays in the Sunk City.
+- **The chest of Four-Hump and of the Lodger** is an ordinary one of the land where it opens.
+
 ## 2. A pot
 
 **Who gets something:** whoever breaks it, and every friend within 20 Blocks, each with a roll of their own. Broken is broken: a World never makes a pot again.

@@ -165,10 +165,12 @@ namespace Lantern.Rules
 
         /// <summary>
         /// bosses: SavedWorld.Bosses. Whoever opens a saved World must give it. Without it nothing that a boss leaves is saved,
-        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps.
+        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps, with finds,
+        /// SavedWorld.Finds, and with plan and id, which say what grows again and what the World maker laid into its chests.
         /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
-            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null)
+            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null,
+            WorldFinds finds = null, WorldPlan plan = null, Guid id = default)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -176,8 +178,13 @@ namespace Lantern.Rules
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             this.lamps = lamps ?? new LastLamps();
             lasting = bosses ?? new WorldBosses(new WorldClock());
+            this.finds = finds ?? new WorldFinds();
+            this.plan = plan;
+            this.id = id;
+            regrowth = new Regrowth(objects, plan);
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
+            falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
@@ -186,6 +193,11 @@ namespace Lantern.Rules
             // first save.
             GroundGoesBackNow();
         }
+
+        /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
+        public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
+            : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id) { }
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
@@ -249,6 +261,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllTaken(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
@@ -346,6 +359,8 @@ namespace Lantern.Rules
                     guest.Still.Passes(passed, stands.X, stands.Y);
             // Before the Chunks: so whatever comes after one is newer than it.
             GroundGoesBack();
+            Tell(falls.Step(clock));
+            LetPlantsGrow(passed);
             TellLoose();
             EndThreadsOnWhatIsGone();
             TakeOldCoins();
@@ -470,6 +485,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllTaken(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }
@@ -617,6 +633,17 @@ namespace Lantern.Rules
                     Spot spot = Messages.ReadSpot(r);
                     bool open = PackedRecord.ReadYesOrNo(r);
                     return asked => UseObject(asked, ObjectRequest.UseDoor(asked.Number, spot, asked.There.X, asked.There.Y, open));
+                }
+                case MessageKind.Gather:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    var saw = (ObjectKind)r.ReadByte();
+                    return asked => Gather(asked, spot, saw);
+                }
+                case MessageKind.OpenChest:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    return asked => OpenChest(asked, spot);
                 }
                 case MessageKind.MoveInChest:
                 {
@@ -811,7 +838,7 @@ namespace Lantern.Rules
 
         private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
         {
-            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
+            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsTaken(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, Item.Of(thing.Kind).Block, shape),
                     asked.Seen, OthersThan(asked.Guest))
@@ -845,7 +872,7 @@ namespace Lantern.Rules
         private void UseObject(Asked asked, ObjectRequest request)
         {
             if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType type
-                && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsKept))
+                && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsTaken))
             {
                 Finish(asked, Refusal.Protected);
                 return;
@@ -861,18 +888,29 @@ namespace Lantern.Rules
         private void UseChest(Asked asked, Spot spot, Func<Chest, bool> use)
         {
             WorldObject it = objects[spot];
-            Refusal refusal = it?.Chest == null ? Refusal.NothingThere
-                : asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach) ? Refusal.TooFar
-                : Refusal.None;
-            if (refusal == Refusal.None)
+            Refusal refusal = MayUseChest(asked, spot);
+            Chest chest = refusal == Refusal.None ? ChestFor(asked.Guest, it) : null;
+            if (chest != null)
             {
-                int before = it.Chest.Version;
-                if (!use(it.Chest))
+                int before = chest.Version;
+                if (!use(chest))
                     refusal = Refusal.Changed;
-                if (it.Chest.Version != before)
+                if (chest.Version != before && it.IsOfTheWorld)
+                    TellFoundChest(asked.Guest, spot, chest);
+                else if (chest.Version != before)
                     TellObjects(Chunk.Of(it.Spot));
             }
+            else if (refusal == Refusal.None)
+                refusal = Refusal.NothingThere;
             Finish(asked, refusal);
+        }
+
+        private Refusal MayUseChest(Asked asked, Spot spot)
+        {
+            WorldObject it = objects[spot];
+            return it?.Chest == null ? Refusal.NothingThere
+                : asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach) ? Refusal.TooFar
+                : Refusal.None;
         }
 
         private static bool Do(Chest chest, ChestWish wish, Bag bag)
@@ -1035,8 +1073,8 @@ namespace Lantern.Rules
         // ---- What everybody must know
 
         /// <summary>
-        /// Something else than a request changed an object of this Chunk, put one there or took one away: a tree that
-        /// fell, a pot that broke. Say so at once, each time.
+        /// Something else than a request changed an object of this Chunk, put one there or took one away. Say so at once,
+        /// each time.
         /// </summary>
         public void ObjectsChanged(Chunk chunk) => TellObjects(chunk);
 
@@ -1055,6 +1093,7 @@ namespace Lantern.Rules
         // Whoever does not have the Chunk gets the change inside it.
         private void TellChanged(Spot spot, Guest knows)
         {
+            falls.Changed(spot, clock);
             byte[] message = null;
             foreach (Guest guest in Everybody())
                 if (guest != knows && guest.Has(Chunk.Of(spot)))
