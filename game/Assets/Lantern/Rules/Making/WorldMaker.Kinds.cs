@@ -103,8 +103,8 @@ namespace Lantern.Rules
                 }
                 case ChamberKind.PotRun:
                 {
-                    // As long on both sides of the middle four columns.
-                    int from = chamber.Middle + 3, length = Math.Min(chamber.Middle - 1 - inside.X, inside.Right - from + 1);
+                    // As long on both sides of the middle four columns. The right side is always the shorter one.
+                    int from = chamber.Middle + 3, length = inside.Right - from + 1;
                     foreach (int row in LedgeRows(chamber))
                     {
                         chamber.Ledges.Add(new Area(chamber.Middle - 1 - length, row, length, 1));

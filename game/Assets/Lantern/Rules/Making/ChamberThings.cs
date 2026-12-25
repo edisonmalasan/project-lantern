@@ -156,12 +156,12 @@ namespace Lantern.Rules
 
         private bool IsInTheMiddle(int column) => column >= middle - 1 && column <= middle + 2;
 
-        // Air that no player needs: not in the middle, where ways come through, nor in a door, on or close to a ledge, round the
-        // hook, in the road's place, in a way, or over a niche.
+        // Air that no player needs: not in the middle, where ways come through, nor on or close to a ledge, round the hook, in
+        // the road's place, in a way, or over a niche. The doors need no rule: no kind puts anything in the two columns beside a wall.
         private bool IsFree(int column, int row)
         {
             Spot spot = At(column, row);
-            if (row > inside.Height || IsInTheMiddle(column) || row <= 3 && (column < 2 || column >= inside.Width - 2) || IsWay(spot))
+            if (row > inside.Height || IsInTheMiddle(column) || IsWay(spot))
                 return false;
             if (RoadRoom is Area room && room.Contains(spot))
                 return false;

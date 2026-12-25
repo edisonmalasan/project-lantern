@@ -82,13 +82,13 @@ namespace Lantern.Rules
 
         private bool HasWayDown(int x) => plan.Entrances.Exists(entrance => entrance.HasColumn(x));
 
-        // On its ground, and not over a way down.
+        // On its ground. Over a way down there is none.
         private bool Grows(FindKind kind, int x)
         {
             BlockKind ground = world[new Spot(x, plan.Surface[x])].Kind;
-            return !HasWayDown(x) && (kind == FindKind.Fir || kind == FindKind.FrostMint
+            return kind == FindKind.Fir || kind == FindKind.FrostMint
                 ? ground == BlockKind.Snow || ground == BlockKind.FrozenSoil
-                : ground == BlockKind.Sand || ground == BlockKind.PackedSand || ground == BlockKind.Sandstone);
+                : ground == BlockKind.Sand || ground == BlockKind.PackedSand || ground == BlockKind.Sandstone;
         }
 
         // How many Spots over the ground hold nothing, neither in the World nor in the drawing, a picture neither.
