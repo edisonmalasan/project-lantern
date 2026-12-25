@@ -434,9 +434,9 @@ MineRows = new Amount(48, 50);'''
 name = "the lift goes through what is drawn"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
 old = '''
-&& !mine.Cells().Any(cell => LiftIn(slot).HasColumn(cell.Spot.X) && "wopH".IndexOf(cell.Letter) >= 0))'''
+!mine.Cells().Any(cell => lift.HasColumn(cell.Spot.X) && "wopH".IndexOf(cell.Letter) >= 0)'''
 new = '''
-)'''
+true'''
 
 [[break]]
 name = "the lift does not go to the Lamplighter's Room"
@@ -687,3 +687,11 @@ old = '''
 Math.Min(CountOf(chance, FindKind.FlatStone), inBeds.Count)'''
 new = '''
 CountOf(chance, FindKind.FlatStone)'''
+
+[[break]]
+name = "the chambers over the mine stand anywhere"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''
+isLarger && !isSmall && IsOverTheMine(slot, row)'''
+new = '''
+false'''

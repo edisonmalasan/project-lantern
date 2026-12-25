@@ -133,7 +133,7 @@ A gallery 90 wide and 8 high through two neighbouring chambers of row 48, with r
 |---|---|
 | **Replaces** | the two chambers of row 48 in two neighbouring slots. They have no kind and no ledges of their own |
 | **Which slots** | any two neighbours not under the Great Cave and without the Lamplighter's Room |
-| **The seed chooses** | the slots, the floor's standing row (48 to 61), whether it is mirrored, and which of the two columns has the lift: of these four together, one where the lift goes through no crate, hook, pot or heap |
+| **The seed chooses** | the slots, the floor's standing row (48 to 61), whether it is mirrored, and which of the two columns has the lift: of these four together, one where the lift goes through no crate, hook, pot or heap. The two chambers of row 84 stand so that there is always one |
 | **Columns** | the gallery starts 3 columns into the left slot and ends 3 before the right one's end |
 | **The lift** | straight up under the middle of the row-84 chamber of its column, to that chamber's floor. It is one way more than the crossings, and its column has no crossing between these two rows. Not a column whose row-84 place is the Lamplighter's Room |
 | **Ways** | side ways join both ends at the floor. A crossing from above may come down at the middle of either slot (columns 19 to 22 and 67 to 70), which are kept clear |

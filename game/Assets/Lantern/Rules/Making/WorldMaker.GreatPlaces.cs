@@ -60,12 +60,10 @@ namespace Lantern.Rules
             foreach (int slot in new[] { mineSlot, mineSlot + 1 })
                 foreach (bool isFlipped in new[] { false, true })
                 {
-                    var mine = new GreatPlace(ChamberKind.MineGallery, SlotStart(mineSlot) + recipe.SlotMargin, floor, isFlipped);
-                    if (room != (slot, 1) && !mine.Cells().Any(cell => LiftIn(slot).HasColumn(cell.Spot.X) && "wopH".IndexOf(cell.Letter) >= 0))
+                    GreatPlace mine = MineAt(floor, isFlipped);
+                    if (room != (slot, 1) && IsFree(mine, LiftIn(slot)))
                         ways.Add((mine, slot));
                 }
-            if (ways.Count == 0)
-                throw new NoRoom("the lift of the Old Mine");
             (GreatPlace chosen, int lift) = ways[chance.Range(0, ways.Count - 1)];
             liftSlot = lift;
             AddGreatPlace(chosen, mineSlot);
@@ -82,7 +80,25 @@ namespace Lantern.Rules
             CutShaft(shaft, recipe.LodeRow, ChamberAt((over, 0)).Floor - 1);
         }
 
-        private Area LiftIn(int slot) => new Area(ShaftAround(ChamberAt((slot, 1)).Middle), 0, recipe.ShaftWidth, 1);
+        private Area LiftIn(int slot) => LiftUnder(ChamberAt((slot, 1)).Middle);
+        // Only its columns count.
+        private Area LiftUnder(int middle) => new Area(ShaftAround(middle), 0, recipe.ShaftWidth, 1);
+
+        private GreatPlace MineAt(int floor, bool isFlipped) =>
+            new GreatPlace(ChamberKind.MineGallery, SlotStart(mineSlot) + recipe.SlotMargin, floor, isFlipped);
+
+        private static bool IsFree(GreatPlace mine, Area lift) =>
+            !mine.Cells().Any(cell => lift.HasColumn(cell.Spot.X) && "wopH".IndexOf(cell.Letter) >= 0);
+
+        // The chambers over the mine stand so that a lift fits under each, the mine one way round or the other. One of them may be
+        // the Lamplighter's Room, which has none.
+        private bool IsOverTheMine(int slot, int row) => row == 1 && (slot == mineSlot || slot == mineSlot + 1);
+
+        private bool MayHaveALift(int middle)
+        {
+            Area lift = LiftUnder(middle);
+            return IsFree(MineAt(recipe.MineRows.Least, isFlipped: false), lift) || IsFree(MineAt(recipe.MineRows.Least, isFlipped: true), lift);
+        }
 
         // For the ways it is so many chambers like any other. The rest of the drawing comes when the ground of the lands lies.
         private void AddGreatPlace(GreatPlace place, int slot)

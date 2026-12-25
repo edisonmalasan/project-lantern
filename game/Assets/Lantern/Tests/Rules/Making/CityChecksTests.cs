@@ -190,16 +190,24 @@ namespace Lantern.Tests.Rules
                         Put(new Spot(x, y), BlockKind.Stone);
         }
 
-        // At both ends of the World, by the road and in the Meadow's burrows. The World is asked from its lowest row up, so the
+        // At both ends of the World and by the road. The World is asked from its lowest row up, so the
         // first Spot it names is at the lowest place of the stretch.
-        [TestCase(2, 20, 150, 239, 191, "")]
-        [TestCase(779, 797, 150, 239, 191, "")]
-        [TestCase(100, 160, 108, 150, 120, "")]
-        [TestCase(260, 330, 170, 200, 178, "should be LongMeadow, but is Caverns")]
-        public void AStretchThatIsNotItsLandFailsC66(int from, int to, int lowest, int highest, int row, string words)
+        [TestCase(2, 20, 150, 239, 191)]
+        [TestCase(779, 797, 150, 239, 191)]
+        [TestCase(100, 160, 108, 150, 120)]
+        public void AStretchThatIsNotItsLandFailsC66(int from, int to, int lowest, int highest, int row)
         {
             TurnToStone(from, to, lowest, highest);
-            AssertFails("C66", $", {row}) {words}");
+            AssertFails("C66", $", {row}) ");
+        }
+
+        [Test]
+        public void ABurrowThatIsNotTheMeadowFailsC66()
+        {
+            // The dens are in the lowest row of the burrows. Asked is from 32 columns inside the Meadow, and 24 to each side count.
+            Spot first = Enumerable.Range(240, 320).Select(x => new Spot(x, 178)).First(spot => Walker.IsStanding(world, spot));
+            TurnToStone(first.X - 24, first.X + 24, 140, 215);
+            AssertFails("C66", $"{first} should be LongMeadow, but is Caverns");
         }
 
         [Test]

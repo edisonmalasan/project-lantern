@@ -23,8 +23,11 @@ namespace Lantern.Rules
                     bool isOnTheRoad = IsOnTheRoad(slot, row);
                     // The road goes through its chambers on one level.
                     Amount rows = isOnTheRoad ? new Amount(recipe.RoadRow, recipe.RoadRow + height - 1) : recipe.SlotRows[row];
+                    int least = SlotStart(slot) + margin, most = SlotStart(slot + 1) - margin - width;
                     var inside = new Area(
-                        chance.Range(SlotStart(slot) + margin, SlotStart(slot + 1) - margin - width),
+                        isLarger && !isSmall && IsOverTheMine(slot, row)
+                            ? PickColumn(chance, least, most, left => MayHaveALift(left + width / 2)) ?? throw new NoRoom("a chamber over the Old Mine")
+                            : chance.Range(least, most),
                         chance.Range(rows.Least, rows.Most - height + 1), width, height);
 
                     var chamber = new Chamber(inside, slot, isUpper: row >= recipe.SlotRows.Length / 2, isSmall);
