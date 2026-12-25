@@ -3,23 +3,17 @@ using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
-    /// <summary>Who sells something.</summary>
-    public enum Seller : byte
-    {
-        Crumb = 1
-    }
-
     /// <summary>One thing that somebody sells, one at a time.</summary>
     public sealed class Offer
     {
-        public readonly Seller Seller;
+        public readonly ResidentKind Seller;
         public readonly Thing Thing;
         public readonly int Coins;
 
         /// <summary>For each character, World and day. 0 if there is no limit.</summary>
         public readonly int PerDay;
 
-        internal Offer(Seller seller, Thing thing, int coins, int perDay = 0)
+        internal Offer(ResidentKind seller, Thing thing, int coins, int perDay = 0)
         {
             Seller = seller;
             Thing = thing;
@@ -62,8 +56,8 @@ namespace Lantern.Rules
     {
         public static readonly IReadOnlyList<Offer> Sold = Array.AsReadOnly(new[]
         {
-            new Offer(Seller.Crumb, ItemKind.LampOil, 4),
-            new Offer(Seller.Crumb, ItemKind.RestPotion, 30, perDay: 5)
+            new Offer(ResidentKind.Crumb, ItemKind.LampOil, 4),
+            new Offer(ResidentKind.Crumb, ItemKind.RestPotion, 30, perDay: 5)
         });
 
         // Half of what the one step that makes a weapon stronger takes: 8 brass bars.
@@ -127,7 +121,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>What this seller asks for exactly this thing. Null if they do not sell it.</summary>
-        public static Offer Asks(Seller seller, Thing thing)
+        public static Offer Asks(ResidentKind seller, Thing thing)
         {
             foreach (Offer offer in Sold)
                 if (offer.Seller == seller && offer.Thing == thing)
@@ -141,6 +135,8 @@ namespace Lantern.Rules
             if (favourite)
                 return new Paid(0, NoSale.Favourite);
             Paid paid = pays[thing.Kind];
+            if (paid.Why != NoSale.None)
+                return paid;
             Item item = Item.Of(thing.Kind);
             return item.Group == ItemGroup.Weapon && thing.Stage > item.Stage ? new Paid(paid.Coins + Stronger) : paid;
         }

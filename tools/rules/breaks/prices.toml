@@ -22,7 +22,7 @@ new = 'perDay: 6'
 name = "rope shots are sold already"
 file = "game/Assets/Lantern/Rules/Prices.cs"
 old = 'ItemKind.LampOil, 4),'
-new = 'ItemKind.LampOil, 4), new Offer(Seller.Crumb, ItemKind.RopeShot, 15),'
+new = 'ItemKind.LampOil, 4), new Offer(ResidentKind.Crumb, ItemKind.RopeShot, 15),'
 
 [[break]]
 name = "everybody sells what Crumb sells"
@@ -149,3 +149,11 @@ name = "a Tuning changes what is paid"
 file = "game/Assets/Lantern/Rules/Prices.cs"
 old = 'Paid paid = pays[thing.Kind];'
 new = 'Paid paid = thing.Tuning == Tuning.None ? pays[thing.Kind] : new Paid(1);'
+
+[[break]]
+name = "what Crumb does not take is taken stronger"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''
+if (paid.Why != NoSale.None)
+                return paid;'''
+new = ''

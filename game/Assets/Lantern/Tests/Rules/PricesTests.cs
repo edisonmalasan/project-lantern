@@ -140,6 +140,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatCrumbDoesNotTakeIsNotTakenStrongerEither()
+        {
+            // No recipe makes this one, but a character who visits can bring it.
+            var raised = new Thing(ItemKind.Doorknocker, 3);
+            Paid paid = Prices.Pays(raised), marked = Prices.Pays(raised, favourite: true);
+            Assert.AreEqual((0, NoSale.Boss), (paid.Coins, paid.Why));
+            Assert.AreEqual((0, NoSale.Favourite), (marked.Coins, marked.Why));
+        }
+
+        [Test]
         public void EverythingABossGivesButJellyIsABossPiece()
         {
             var given = new List<ItemKind>(Uncle.Swallows);
@@ -178,9 +188,9 @@ namespace Lantern.Tests.Rules
         public void CrumbSellsLampOilAndRestPotions()
         {
             CollectionAssert.AreEquivalent(new[] { ItemKind.LampOil, ItemKind.RestPotion },
-                Prices.Sold.Where(offer => offer.Seller == Seller.Crumb).Select(offer => offer.Thing.Kind));
-            Offer oil = Prices.Asks(Seller.Crumb, ItemKind.LampOil);
-            Offer potion = Prices.Asks(Seller.Crumb, ItemKind.RestPotion);
+                Prices.Sold.Where(offer => offer.Seller == ResidentKind.Crumb).Select(offer => offer.Thing.Kind));
+            Offer oil = Prices.Asks(ResidentKind.Crumb, ItemKind.LampOil);
+            Offer potion = Prices.Asks(ResidentKind.Crumb, ItemKind.RestPotion);
             Assert.AreEqual((4, 0), (oil.Coins, oil.PerDay));
             Assert.AreEqual((30, 5), (potion.Coins, potion.PerDay));
         }
@@ -188,10 +198,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatIsNotOfferedIsNotSold()
         {
-            Assert.IsNull(Prices.Asks(Seller.Crumb, ItemKind.RopeShot));
-            Assert.IsNull(Prices.Asks(Seller.Crumb, new Thing(ItemKind.RestPotion, 2)));
+            Assert.IsNull(Prices.Asks(ResidentKind.Crumb, ItemKind.RopeShot));
+            Assert.IsNull(Prices.Asks(ResidentKind.Crumb, new Thing(ItemKind.RestPotion, 2)));
             // Somebody else sells only what has their name on it.
-            Assert.IsNull(Prices.Asks((Seller)200, ItemKind.LampOil));
+            Assert.IsNull(Prices.Asks(ResidentKind.Peg, ItemKind.LampOil));
         }
 
         [Test]
