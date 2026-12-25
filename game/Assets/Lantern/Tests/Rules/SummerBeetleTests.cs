@@ -405,7 +405,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(41, it.At.At.X);
             world[new Spot(40, 1)] = new Block(BlockKind.Stone);
             Someone(x + 7);
-            x += 1;
+            x += 0.5f;
             Step();
             Assert.AreEqual((BeetlePhase.Flees, new Spot(41, 1), false), (it.Phase, it.At.At, it.At.Forwards));
         }
