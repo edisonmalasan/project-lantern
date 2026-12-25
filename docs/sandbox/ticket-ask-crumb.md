@@ -193,7 +193,7 @@ All stand in [the words of step 2](words-step-2.md#what-is-this-for).
 
 ## Slices
 
-Each can be tested, reviewed and merged alone.
+Each can be tested, reviewed and merged alone. **The examples are those of 51a58613.** 2C (back walls, the hammer) and the Mobs in work add names to some of them, such as Stone, Timber and Brass bar: then the example grows, the rule stays.
 
 ### Slice 1: where things come from
 
