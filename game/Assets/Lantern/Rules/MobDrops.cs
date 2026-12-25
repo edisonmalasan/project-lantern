@@ -22,6 +22,8 @@ namespace Lantern.Rules
         public static IReadOnlyList<LootLine> LinesOf(MobKind kind)
         {
             Mob mob = Mob.Of(kind);
+            if (kind == MobKind.FourHump)
+                return Array.Empty<LootLine>();
             // Nothing but what is in its case.
             if (kind == MobKind.SummerBeetle)
                 return new[] { new LootLine(mob.Material, 1, 1, Odds.Always) };
