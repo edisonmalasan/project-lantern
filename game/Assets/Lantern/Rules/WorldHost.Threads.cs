@@ -183,7 +183,10 @@ namespace Lantern.Rules
                     friend.PulledUntil = friend.HeldAgainFrom = clock + PullSeconds + FreeSeconds;
                 }
                 else
+                {
                     mobPulledAt[end.Id] = clock;
+                    LetGoOfWall(end.Id);
+                }
                 // First, so that nothing holds them fast any longer when the pull begins.
                 if (friend != null)
                     EndSnaresOn(end.Id, SnareEnd.Freed, asked.Player);

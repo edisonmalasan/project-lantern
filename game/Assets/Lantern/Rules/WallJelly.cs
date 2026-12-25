@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// A small Mob is pushed to a side, for a moment and as far as there is room. Over nothing it falls, which is for
+    /// whoever moves it to see to.
+    /// </summary>
+    public readonly struct MobPush
+    {
+        public const double Lasts = 0.2;
+
+        public readonly float FromX, ToX;
+        public readonly bool Right;
+        /// <summary>The Host's clock.</summary>
+        public readonly double Since;
+
+        internal MobPush(float fromX, float toX, bool right, double since)
+        {
+            FromX = fromX;
+            ToX = toX;
+            Right = right;
+            Since = since;
+        }
+
+        public bool IsOver(double now) => now >= Since + Lasts;
+
+        /// <summary>Where its middle is then.</summary>
+        public float At(double now) => FromX + (ToX - FromX) * (float)Math.Max(0, Math.Min(1, (now - Since) / Lasts));
+    }
+
+    /// <summary>
+    /// What the jelly of Stay There does with small Mobs, on the Host: it pushes them to a side, and one that then stands
+    /// beside a wall hangs there for a while: docs/sandbox/uncle-weapons.md, section 1.
+    /// </summary>
+    internal sealed class WallJelly
+    {
+        /// <summary>So long after a hit a wall still holds it.</summary>
+        public const double Sticks = 0.5;
+        public const double Hangs = 2;
+        /// <summary>From the beginning of one hanging to the next.</summary>
+        public const double Again = 6;
+        public const double PushEvery = 2;
+        public const float PushFar = 2;
+        /// <summary>A shot steeper than so many degrees pushes nobody.</summary>
+        public const double Steepest = 70;
+
+        private sealed class Jelly
+        {
+            public double HitAt = double.NegativeInfinity, PushedAt = double.NegativeInfinity, HungAt = double.NegativeInfinity;
+            /// <summary>How it hangs; null while it does not.</summary>
+            public MobState? Hanging;
+        }
+
+        private readonly Dictionary<int, Jelly> all = new Dictionary<int, Jelly>();
+
+        /// <summary>Those that hang, or may be about to.</summary>
+        public IReadOnlyList<int> Watched(double now) =>
+            all.Where(one => one.Value.Hanging != null || IsFresh(one.Value, now)).Select(one => one.Key).ToList();
+
+        /// <summary>How this one hangs; null if it does not.</summary>
+        public MobState? HangingOf(int mob) => all.TryGetValue(mob, out Jelly jelly) ? jelly.Hanging : null;
+
+        /// <summary>The jelly has hit it. Gives the push, if there is one.</summary>
+        public MobPush? Hit(World world, WorldObjects objects, int mob, MobState it, float dirX, float dirY, double now)
+        {
+            if (!CanBeMoved(world, it))
+                return null;
+            if (!all.TryGetValue(mob, out Jelly jelly))
+                all.Add(mob, jelly = new Jelly());
+            jelly.HitAt = now;
+            // Its warning shows where the attack will be.
+            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || now < jelly.PushedAt + PushEvery
+                || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
+                return null;
+            jelly.PushedAt = now;
+            return new MobPush(it.X, FarthestX(world, objects, it, dirX > 0), dirX > 0, now);
+        }
+
+        /// <summary>Whether a wall takes hold of it now. Then it hangs as it is, until LetGo.</summary>
+        public bool TryHang(World world, WorldObjects objects, int mob, MobState it, MobStops stops, double now)
+        {
+            Jelly jelly = all[mob];
+            if (jelly.Hanging != null || !IsFresh(jelly, now) || now < jelly.HungAt + Again || !stops.MayStop(mob, now)
+                || !CanBeMoved(world, it) || !IsAtAWall(world, objects, it))
+                return false;
+            jelly.HungAt = now;
+            jelly.Hanging = it.Doing(MobAct.OnWall, now);
+            stops.Stops(mob, now + Hangs);
+            return true;
+        }
+
+        /// <summary>Whether its time is up, or its wall is gone.</summary>
+        public bool IsLoose(World world, WorldObjects objects, int mob, double now) =>
+            HangingOf(mob) is MobState hanging && (now >= hanging.Since + Hangs || !IsAtAWall(world, objects, hanging));
+
+        /// <summary>It hangs no longer.</summary>
+        public void LetGo(int mob, MobStops stops, double now)
+        {
+            all[mob].Hanging = null;
+            stops.Stops(mob, now);
+        }
+
+        public void Gone(int mob) => all.Remove(mob);
+
+        private static bool IsFresh(Jelly jelly, double now) => now <= jelly.HitAt + Sticks;
+
+        // Nothing moves a large one, nor one in its pipe or in the ground.
+        private static bool CanBeMoved(World world, MobState it)
+        {
+            Mob mob = Mob.Of(it.Kind);
+            return mob.IsSmall && mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing
+                && !SiltDiver.IsBuried(world, it);
+        }
+
+        // A whole Block or a shut door beside its middle. A Mob stands in the middle of its Spots, so one that is
+        // narrower than those is at the wall too when nothing but that gap is between them.
+        private static bool IsAtAWall(World world, WorldObjects objects, MobState it)
+        {
+            Mob mob = Mob.Of(it.Kind);
+            float half = mob.Width / 2, gap = (mob.Columns - mob.Width) / 2 + Body.Touch;
+            int row = (int)Math.Floor(it.Y);
+            int right = (int)Math.Ceiling(it.X + half - Body.Touch), left = (int)Math.Floor(it.X - half + Body.Touch);
+            return right - (it.X + half) <= gap && IsWall(world, objects, new Spot(right, row))
+                || it.X - half - left <= gap && IsWall(world, objects, new Spot(left - 1, row));
+        }
+
+        private static bool IsWall(World world, WorldObjects objects, Spot spot) =>
+            world[spot].IsSolid && world[spot].Shape == BlockShape.Full || objects.IsShutDoor(spot);
+
+        private static float FarthestX(World world, WorldObjects objects, MobState it, bool right)
+        {
+            Mob mob = Mob.Of(it.Kind);
+            int way = right ? 1 : -1;
+            float nose = it.X + way * mob.Width / 2, end = nose + way * PushFar;
+            int low = (int)Math.Floor(it.Y - mob.Height / 2 + Body.Touch), high = (int)Math.Ceiling(it.Y + mob.Height / 2 - Body.Touch) - 1;
+            // The columns that its nose comes into, one after the other.
+            int first = right ? (int)Math.Ceiling(nose - Body.Touch) : (int)Math.Floor(nose + Body.Touch) - 1;
+            for (int x = first; right ? x < end : x + 1 > end; x += way)
+                for (int y = low; y <= high; y++)
+                    if (world[new Spot(x, y)].IsSolid || objects.IsShutDoor(new Spot(x, y)))
+                        return (right ? x : x + 1) - way * mob.Width / 2;
+            return it.X + way * PushFar;
+        }
+    }
+}

@@ -220,6 +220,9 @@ namespace Lantern.Rules
             if (answer.Opens)
                 TellOpened(target);
             int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
+            if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+                && blow.Weapon == ItemKind.StayThere)
+                JellyHits(target.Number, blow);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -323,6 +326,8 @@ namespace Lantern.Rules
         {
             trails.Remove((HitOn.Mob, mob));
             TakingPart.Gone(mob);
+            jelly.Gone(mob);
+            MobStops.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 
