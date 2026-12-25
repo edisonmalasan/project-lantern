@@ -43,7 +43,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### In work: every place a player wears something
 
-**The user's wish of 2026-12-25:** all of Terraria's slots, not only the three of Armour. [They are listed](research/terraria-features.md), and the Game Designer has settled ours in [one table of every place a player has](sandbox/gear-and-growing.md#every-place-a-player-has): new are a small light beside the pet, a cart, other Reels (8, on purpose fewer than Terraria's 27 hooks), looks beside each Accessory, four special shots, and the last thing thrown away. [The Gear screen](sandbox/screens-two.md) shows them all; nobody has drawn it yet. QA has checked them against Terraria's. To come: the Writer's check of the new names. The Item Programmer builds the places (#76).
+**The user's wish of 2026-12-25:** all of Terraria's slots, not only the three of Armour. [They are listed](research/terraria-features.md), and the Game Designer has settled ours in [one table of every place a player has](sandbox/gear-and-growing.md#every-place-a-player-has): new are a small light beside the pet, a cart, other Reels (8, on purpose fewer than Terraria's 27 hooks), looks beside each Accessory, four special shots, and the last thing thrown away. [The Gear screen](sandbox/screens-two.md) shows them all; nobody has drawn it yet. QA has checked them against Terraria's. The Writer has checked the names. The Item Programmer builds the places (#76).
 
 ### In work, and first in line: variety as Terraria has it
 
