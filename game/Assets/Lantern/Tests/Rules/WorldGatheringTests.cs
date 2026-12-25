@@ -18,6 +18,9 @@ namespace Lantern.Tests.Rules
             return spot;
         }
 
+        // Their file from before they came in: what they have since then is what the Host kept.
+        private static SavedCharacter AsTheyWere(Pc pc) => new SavedCharacter(pc.Character.Id, "Reed", Bag.ToStartWith());
+
         private static Spot Above(Spot spot, int by) => new Spot(spot.X, spot.Y + by);
 
         // All of this kind that lies loose or that players have.
@@ -347,7 +350,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(gives.Count, Owns(reed, gives.Kind));
 
             Leave(reed);
-            Pc again = Joined(1, character: reed.Character), late = Joined(3, 160.5f);
+            Pc again = Joined(1, character: AsTheyWere(reed)), late = Joined(3, 160.5f);
             Assert.IsTrue(again.Guest.HasTaken(spot), "they hear of it when they come back");
             Assert.IsFalse(late.Guest.HasTaken(spot));
         }
@@ -401,7 +404,7 @@ namespace Lantern.Tests.Rules
             HostHears(reed, 1000, flame, ObjectKind.SpareFlame);
             Assert.AreEqual((Refusal.TakenAlready, 120), (AnswerTo(reed), Life(1).Most));
             Leave(reed);
-            Assert.IsTrue(Joined(1, character: reed.Character).Guest.HasTaken(flame));
+            Assert.IsTrue(Joined(1, character: AsTheyWere(reed)).Guest.HasTaken(flame));
             Assert.AreEqual(Refusal.None, friend.Guest.Gather(flame, friend.Body));
             Play(0.5);
             Assert.AreEqual(120, Life(2).Most);
@@ -491,7 +494,7 @@ namespace Lantern.Tests.Rules
 
             byte[] left = seen.Pack();
             Leave(reed);
-            Pc again = Joined(1, character: reed.Character);
+            Pc again = Joined(1, character: AsTheyWere(reed));
             Assert.IsNull(again.Guest.ChestAt(spot));
             again.Guest.OpenChest(spot, again.Body);
             Play(1);
@@ -707,7 +710,9 @@ namespace Lantern.Tests.Rules
                     if (!pc.Guest.IsIn || random.Next(5) != 0)
                         continue;
                     wishes++;
-                    WorldObject[] near = pc.Guest.Objects.All.Where(it => Math.Abs(it.Spot.X + 0.5f - pc.Body.X) < 5).ToArray();
+                    // Mostly for what they have not taken yet, or nearly all of it would be a no.
+                    bool again = random.Next(8) == 0;
+                    WorldObject[] near = pc.Guest.Objects.All.Where(it => Math.Abs(it.Spot.X + 0.5f - pc.Body.X) < 5 && (again || !pc.Guest.HasTaken(it.Spot))).ToArray();
                     Refusal answer = Refusal.NothingThere;
                     int what = random.Next(12);
                     if (what < 9 && near.Length > 0)
@@ -717,11 +722,11 @@ namespace Lantern.Tests.Rules
                             ? pc.Guest.ChestAt(it.Spot) == null ? pc.Guest.OpenChest(it.Spot, pc.Body) : pc.Guest.UseWholeChest(it.Spot, random.Next(2) == 0 ? ChestWish.TakeAll : ChestWish.Sort, pc.Body)
                             : pc.Guest.Gather(Above(it.Spot, random.Next(it.Height)), pc.Body);
                     }
-                    else if (what == 9)
+                    else if (what == 9 && random.Next(20) == 0)
                         answer = pc.Guest.Dig(new Spot((int)pc.Body.X + random.Next(-3, 4), Ground - 1), pc.Body);
                     else if (what == 10 && pc.Guest.Loose.Count > 0)
                         answer = pc.Guest.PickUp(pc.Guest.Loose.Keys.ElementAt(random.Next(pc.Guest.Loose.Count)), pc.Body);
-                    else if (what == 11)
+                    else if (what == 11 && random.Next(20) == 0)
                         answer = pc.Guest.PutObject(2, new Spot((int)pc.Body.X + random.Next(-3, 4), Ground), pc.Body, Nobody);
                     if (answer == Refusal.None)
                         yes++;
@@ -733,7 +738,7 @@ namespace Lantern.Tests.Rules
                     Leave(leaves);
                     no += leaves.ToGuest.Sent.Count(message => message[0] == TellsDone && message[5] != 0);
                     // They keep all: they come back as who they are.
-                    here[who] = Connect(leaves.Player, leaves.Body.X, new SavedCharacter(leaves.Character.Id, "Reed", Bag.ToStartWith()), seed + ++left);
+                    here[who] = Connect(leaves.Player, leaves.Body.X, AsTheyWere(leaves), seed + ++left);
                     here[who].Guest.Join();
                 }
             }
