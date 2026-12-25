@@ -228,6 +228,26 @@ namespace Lantern.Tests.Rules
                 answers.Select(one => (one.Answer.Refusal, one.Answer.Damage, one.Answer.Light)));
         }
 
+        [Test]
+        public void ItIsFromBehindWhereItWasThrownAndNotWhereItsPlayerIsNow(
+            [Values(ItemKind.PocketCandle, ItemKind.LowNote, ItemKind.PorchLight)] ItemKind weapon, [Values] bool fromBehind)
+        {
+            Pc reed = Joined(1, 160.5f, Armed(weapon));
+            int ram = Ram(162.5f, facesRight: fromBehind);
+            Fight(1);
+            Blow blow = ThrowsLight(reed, weapon);
+            // Round to its other side, before it hits.
+            reed.Body = new Body(164.5f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(1, reed.Body);
+            Fight(0.2);
+            if (weapon != ItemKind.PorchLight)
+                Hit(reed, blow, HitTarget.Mob(ram));
+            Fight(2);
+            int Takes(int damage) => Mob.Of(MobKind.HillRam).DamageFrom(damage, fromBehind);
+            int takes = weapon == ItemKind.PocketCandle ? Takes(40) : weapon == ItemKind.LowNote ? Takes(60) : 8 * Takes(7);
+            Assert.AreEqual(60_000 - takes, Mobs[ram].Health);
+        }
+
         // ---- The eight moths
 
         [Test]

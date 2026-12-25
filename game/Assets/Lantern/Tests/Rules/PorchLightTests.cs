@@ -585,11 +585,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HitRefusal.NotCarried, Hold(uses));
         }
 
-        [Test]
-        public void AMothFromAnotherWeaponHangsNoLamp()
+        [TestCase(ItemKind.StrayHand, ItemKind.PorchLight)]
+        [TestCase(ItemKind.PorchLight, ItemKind.StrayHand)]
+        public void AMothFromAnotherWeaponHangsNoLamp(ItemKind held, ItemKind weapon)
         {
-            bag.Put(3, new Stack(new Thing(ItemKind.StrayHand, 0, Tuning.None, 0, ItemKind.PorchLight), 1));
-            host.Use(new Blow(Anna, ++uses, ItemKind.StrayHand, ItemKind.PorchLight, 10.5f, 1.4f, 1, 0, now), bag, Seen(), now, out _);
+            bag.Put(3, new Stack(new Thing(held, 0, Tuning.None, 0, weapon), 1));
+            Assert.AreEqual(HitRefusal.None, host.Use(new Blow(Anna, ++uses, held, weapon, 10.5f, 1.4f, 1, 0, now), bag, Seen(), now, out _));
             Assert.AreEqual(HitRefusal.UnknownUse, Hold(uses));
             Assert.IsNull(host.HungLamps.Of(Anna));
         }

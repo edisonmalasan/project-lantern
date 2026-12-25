@@ -76,7 +76,17 @@ namespace Lantern.Rules
         BouncingBoots = 65,
         Glowbud = 66,
         MeadowSoil = 67,
-        // 68 to 83 are given out, to #70 and #74.
+        // The Hill Ram's, the Crowcoat's and the Chimney Mole's things, and acorns.
+        MossWool = 68,
+        RootHorn = 69,
+        HardHead = 70,
+        PatchCloth = 71,
+        TurnipLantern = 72,
+        TurnipGrin = 73,
+        Velvet = 74,
+        DirtyFingernails = 75,
+        Acorn = 76,
+        // 77 to 83 are given out, to #74.
         LamplighterCoat = 84,
         LamplighterBoots = 85,
         RestPotion = 86
@@ -181,8 +191,17 @@ namespace Lantern.Rules
             new Item(ItemKind.BouncingBoots, "Bouncing Boots", ItemGroup.Other, 1, Some),
             new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many),
             new Item(ItemKind.MeadowSoil, "Meadow soil", ItemGroup.Block, 1, Many, BlockKind.MeadowSoil),
-            // 68 to 83 are not here yet.
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.MossWool, "Moss wool", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.RootHorn, "Root horn", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.HardHead, "Hard Head", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.PatchCloth, "Patch cloth", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.TurnipLantern, "Turnip lantern", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.TurnipGrin, "Turnip Grin", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.Velvet, "Velvet", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.DirtyFingernails, "Dirty Fingernails", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.Acorn, "Acorn", ItemGroup.Material, 1, Many),
+            // 77 to 83 are not here yet.
+            null, null, null, null, null, null, null,
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some)
@@ -199,7 +218,8 @@ namespace Lantern.Rules
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
                 or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
-                or ItemKind.BouncingBoots => Rarity.Ticking,
+                or ItemKind.BouncingBoots or ItemKind.HardHead or ItemKind.DirtyFingernails => Rarity.Ticking,
+            ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

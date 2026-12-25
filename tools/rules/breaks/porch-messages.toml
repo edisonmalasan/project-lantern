@@ -123,7 +123,7 @@ new = ''
 name = "moths hurt"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
 old = '''
-            Hurt(target, rush.Owner, answer.Damage);
+            Hurt(target, rush.Owner, answer.Damage, x);
 '''
 new = ''
 

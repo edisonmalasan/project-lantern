@@ -141,7 +141,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 14;
+        public const ushort Version = 16;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -348,7 +348,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Hops);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Thing);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();

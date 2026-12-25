@@ -196,6 +196,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AMobThatHasWalkedIsToldOnceMoreWhenItStandsAndAgainWhenItGoesBack()
+        {
+            Pc reed = Joined(1);
+            int id = Trundler(165);
+            Play(6);
+            Mobs.Set(id, Mobs[id].At(166, Mobs[id].Y, true));
+            Play(1);
+            Assert.AreEqual(166, reed.Guest.Mobs[id].X);
+            int before = reed.ToGuest.Bytes;
+            Play(2);
+            Assert.AreEqual(before, reed.ToGuest.Bytes, "it stands, and that is known");
+            Mobs.Set(id, Mobs[id].At(165, Mobs[id].Y, true));
+            Play(1);
+            Assert.AreEqual(165, reed.Guest.Mobs[id].X, "where it was when they first saw it");
+        }
+
+        [Test]
         public void WhoTakesPartGetsTheirOwnDropsOnceAndNobodyElseDoes()
         {
             Pc reed = Joined(1), late = Joined(2, 163.5f), wick = JoinedHere(3, 162.5f, With());
@@ -379,7 +396,7 @@ namespace Lantern.Tests.Rules
             JoinedHere(1, 162.5f, With());
             double began = now;
             var ids = EveryMob.Select((kind, i) => Mobs.Add(New(kind, 150 + i * 3, Ground + 1, false)
-                .Doing((MobAct)i, began, 160, Ground).With(5 + i))).ToList();
+                .Doing((MobAct)(i % Enum.GetValues(typeof(MobAct)).Length), began, 160, Ground).With(5 + i))).ToList();
             int beaten = Trundler(161);
             Play(0.1);
             host.MobBeaten(beaten, new[] { 1 }, Even(), player => 0);

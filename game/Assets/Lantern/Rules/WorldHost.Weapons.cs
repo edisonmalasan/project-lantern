@@ -224,7 +224,10 @@ namespace Lantern.Rules
             HitTarget target = hit.Target;
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
-            if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))
+            // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
+            // below.
+            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world) : ((float, float)?)null;
+            if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
             HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target));
             if (answer.Refusal != HitRefusal.None)
@@ -233,7 +236,7 @@ namespace Lantern.Rules
                 TellOpened(BodyWith(target));
             if (target.On != HitOn.Snare)
                 asked.Guest.HitLast = (EnemyOf(target), clock);
-            int damage = Hurt(target, asked.Player, answer.Damage);
+            int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -241,10 +244,6 @@ namespace Lantern.Rules
             }
             return new HitAnswer(HitRefusal.None, damage, answer.Light, answer.Opens);
         }
-
-        // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such later.
-        private bool IsBehindAGuard(Asked asked, WeaponHit hit) => Weapons.CameFrom(asked.Player, hit, world) is (float x, float y)
-            && IsGuarded(hit.Target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height));
 
         // Where a hit may be on it: wherever it was a moment ago. Null if there is nothing to hit.
         private Body? RoomOf(HitTarget target, int attacker)
@@ -281,16 +280,23 @@ namespace Lantern.Rules
             }
         }
 
-        private static Body BodyOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+            ? (Body?)null
+            : RoomOf(mob);
 
-        // Gives the damage that it did. byHelper: not a hit of the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, bool byHelper = false)
+        private static Body RoomOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
+
+        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back. byHelper: not a hit of
+        // the player's own, which the drops care about.
+        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
         {
             switch (target.On)
             {
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
+                    damage = Mob.Of(it.Kind).DamageFrom(damage, fromBehind: it.FacesRight ? from < it.X : from > it.X);
                     MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));
                     TakingPart.Hit(mob, player);
                     MobStruck?.Invoke(mob, player, damage);
@@ -445,7 +451,7 @@ namespace Lantern.Rules
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
-                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, byHelper: true);
+                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true);
                 }
             }
         }

@@ -196,6 +196,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void MothsInTheBackOfAHillRamHurtItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Keeper();
+            int ram = Ram(166, facesRight: fromBehind);
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(damage);
+            HangsAndClicks(reed, 2);
+            // The lamp is on one side of it, and its player runs to the other before they arrive.
+            reed.Body = new Body(168.5f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(reed.Player, reed.Body);
+            Fight(2);
+            int takes = Mob.Of(MobKind.HillRam).DamageFrom(5, fromBehind);
+            CollectionAssert.AreEqual(new[] { takes, takes }, struck);
+            Assert.AreEqual(fromBehind, takes > 5);
+        }
+
+        [Test]
+        public void TheMothOfATapInTheBackOfAHillRamHurtsItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Keeper();
+            int ram = Ram(163, facesRight: fromBehind);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            HitsWithAMoth(reed, HitTarget.Mob(ram));
+            Fight(0.5);
+            int takes = Mob.Of(MobKind.HillRam).DamageFrom(11, fromBehind);
+            Assert.AreEqual((HitRefusal.None, takes), (answers.Single().Answer.Refusal, answers.Single().Answer.Damage));
+            Assert.AreEqual(60_000 - takes, Mobs[ram].Health);
+        }
+
+        [Test]
         public void WhatTheyBeatIsBeatenAndTheRestGoOn()
         {
             Pc reed = Keeper();
