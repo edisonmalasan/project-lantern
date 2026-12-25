@@ -192,14 +192,14 @@ namespace Lantern.Tests.Rules
             Assert.Greater(Mobs[pack[0]].X, 176);
             Assert.IsFalse(turns.Has(pack[0]));
             // It has met the wall high up. It falls, and finishes its rest on the ground.
-            float high = Mobs[pack[0]].Y, x = Mobs[pack[0]].X;
+            float high = Mobs[pack[0]].Y, across = Mobs[pack[0]].X;
             Assert.Greater(high, Ground + 1.5f);
             PlayATick();
             host.StepTracks(players, turns);
             Assert.AreEqual(high - 0.4f, Mobs[pack[0]].Y, 0.01);
             Play(0.3);
             host.StepTracks(players, turns);
-            Assert.AreEqual((MobAct.Rests, x, Ground + 0.5f), (Mobs[pack[0]].Act, Mobs[pack[0]].X, Mobs[pack[0]].Y));
+            Assert.AreEqual((MobAct.Rests, across, Ground + 0.5f), (Mobs[pack[0]].Act, Mobs[pack[0]].X, Mobs[pack[0]].Y));
         }
 
         [Test]
@@ -220,6 +220,37 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             host.StepTracks(players, turns);
             Assert.AreEqual((MobAct.Rests, false), (Mobs[first].Act, turns.Has(first)), "It stands on firm ground now.");
+        }
+
+        [Test]
+        public void TracksThatLandBetweenTwoColumnsAreHeldByAnyBlockUnderThem([Values(173, 175)] int left)
+        {
+            Dunes();
+            int first = Tracks(Joined(1))[0];
+            var turns = new AttackTurns();
+            void Step(params SeenPlayer[] players)
+            {
+                PlayATick();
+                host.StepTracks(players, turns);
+            }
+            for (int i = 0; i < 60 && Mobs[first].Act != MobAct.Rests; i++)
+                Step(TrackPlayer(1, 174.5f));
+            Assert.AreEqual((MobAct.Rests, 174.5f, Ground + 0.5f), (Mobs[first].Act, Mobs[first].X, Mobs[first].Y));
+
+            // It is 1.2 wide, so it reaches over 173, 174 and 175.
+            for (int column = 173; column <= 175; column++)
+                if (column != left)
+                    truth[new Spot(column, Ground - 1)] = default;
+            for (int i = 0; i < 60; i++)
+            {
+                Step();
+                Assert.AreEqual((174.5f, Ground + 0.5f), (Mobs[first].X, Mobs[first].Y), $"step {i}, {Mobs[first].Act}");
+            }
+            Assert.AreEqual(MobAct.Hidden, Mobs[first].Act, "The prints are held in the same way.");
+
+            truth[new Spot(left, Ground - 1)] = default;
+            Step();
+            Assert.AreEqual((174.5f, Ground - 0.5f), (Mobs[first].X, Mobs[first].Y));
         }
 
         [Test]

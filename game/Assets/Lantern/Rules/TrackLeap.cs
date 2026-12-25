@@ -51,6 +51,18 @@ namespace Lantern.Rules
             return supported;
         }
 
+        // The height at which something carries it, here or further down. A leap may end anywhere between two columns, so it
+        // is held by whatever is under any part of it.
+        internal static float LiesAt(World world, Body body)
+        {
+            float left = body.X - body.Width / 2, right = body.X + body.Width / 2;
+            for (int row = (int)Math.Floor(body.Y - body.Height / 2 + Body.Touch) - 1; ; row--)
+                for (int column = (int)Math.Floor(left + Body.Touch); column < right - Body.Touch; column++)
+                    // Below the World everything carries.
+                    if (world[new Spot(column, row)].CarriesFeet)
+                        return row + 1 + body.Height / 2;
+        }
+
         internal static MobState Launch(MobState it, Body target, double now) =>
             it.At(it.X, it.Y, target.X >= it.X).Doing(MobAct.Strikes, now, target.X,
                 target.Y - target.Height / 2 + Line.Height / 2);
