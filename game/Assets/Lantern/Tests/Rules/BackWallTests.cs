@@ -328,6 +328,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatIsNotBuiltIsNotInAnyBag([Values(WallKind.None, WallKind.Stone, (WallKind)8, (WallKind)60000)] WallKind wall) =>
+            Assert.AreEqual(Refusal.CannotBePlaced, WallBag.Take(With((1, ItemKind.Stone, 1, false)), wall));
+
+        [Test]
         public void LooseWallsGoFirstAndTheLowestPlaceBeforeTheOthers()
         {
             Bag bag = With((3, ItemKind.Stone, 5, false), (9, ItemKind.StoneWall, 1, false), (20, ItemKind.StoneWall, 2, false));

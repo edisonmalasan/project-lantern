@@ -682,9 +682,9 @@ namespace Lantern.Tests.Rules
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
             byte[] answer = reed.ToGuest.Sent.Last(message => message[0] == 68), change = wick.ToGuest.Sent.Last(message => message[0] == 67);
-            Assert.AreEqual((19, 11), (answer.Length, change.Length));
-            // The Block: its kind, its wall, its shape and its marks.
-            foreach ((byte[] message, int at) in new[] { (change, 5), (change, 7), (change, 9), (change, 10), (answer, 9), (answer, 16), (answer, 18) })
+            Assert.AreEqual((21, 11), (answer.Length, change.Length));
+            // The Block: its kind, its wall, its shape and its marks. In an answer also why not, and what came out or down.
+            foreach ((byte[] message, int at) in new[] { (change, 5), (change, 7), (change, 9), (change, 10), (answer, 9), (answer, 16), (answer, 18), (answer, 19) })
             {
                 var wrong = (byte[])message.Clone();
                 // Otherwise it would be air, which has neither shape nor marks.

@@ -13,10 +13,12 @@ namespace Lantern.Rules
             Count(bag, WallType.Of(wall).Item) + WallType.FromOneBlock * Count(bag, WallType.Of(wall).MadeFrom);
 
         /// <summary>
-        /// Takes one wall out of the bag. After a no the bag is as it was. The caller puts the wall up in the same step.
+        /// Takes one wall out of the bag, if it is one that players build. After a no the bag is as it was. The caller puts the wall up in the same step.
         /// </summary>
         public static Refusal Take(Bag bag, WallKind wall)
         {
+            if (!WallType.IsKnown(wall) || !WallType.Of(wall).IsBuilt)
+                return Refusal.CannotBePlaced;
             WallType type = WallType.Of(wall);
             if (PlaceOf(bag, type.Item) is int lying)
             {

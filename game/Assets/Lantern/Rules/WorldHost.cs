@@ -540,7 +540,7 @@ namespace Lantern.Rules
                 return;
             guest.LastRequest = number;
             guest.SaveUp(clock);
-            bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
+            bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind);
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
                 || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
@@ -616,6 +616,18 @@ namespace Lantern.Rules
                     int place = r.ReadByte();
                     Thing thing = Messages.ReadThing(r);
                     return asked => Place(asked, spot, shape, place, thing);
+                }
+                case MessageKind.PlaceWall:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    WallKind wall = Messages.ReadWall(r);
+                    return asked => PlaceWall(asked, spot, wall);
+                }
+                case MessageKind.BreakWall:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    WallKind saw = Messages.ReadWall(r);
+                    return asked => BreakWall(asked, spot, saw);
                 }
                 case MessageKind.BeHit:
                 {
@@ -1110,6 +1122,7 @@ namespace Lantern.Rules
                 Messages.Write(writer, answer.Truth);
                 writer.Write((ushort)answer.CameOut);
                 writer.Write((byte)answer.CameOutShape);
+                writer.Write((ushort)answer.CameDown);
             }));
             if (answer.Refusal == Refusal.None)
                 TellChanged(answer.Spot, guest);

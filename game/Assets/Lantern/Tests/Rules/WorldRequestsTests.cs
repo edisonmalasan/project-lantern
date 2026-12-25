@@ -420,6 +420,8 @@ namespace Lantern.Tests.Rules
             Pc reed = Connect(1);
             Assert.AreNotEqual(Refusal.None, reed.Guest.PutObject(2, new Spot(161, Ground), reed.Body, Nobody));
             Assert.AreNotEqual(Refusal.None, reed.Guest.Place(2, new Spot(161, Ground), BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(Refusal.Protected, reed.Guest.PlaceWall(new Spot(161, Ground), WallKind.BuiltStone, reed.Body));
+            Assert.AreEqual(Refusal.Protected, reed.Guest.BreakWall(new Spot(161, Ground), reed.Body));
             Assert.AreNotEqual(Refusal.None, reed.Guest.TakeObject(Box, reed.Body));
             Assert.AreNotEqual(Refusal.None, reed.Guest.UseDoor(Box, true, reed.Body));
             Assert.AreNotEqual(Refusal.None, reed.Guest.UseWholeChest(Box, ChestWish.Sort, reed.Body));
@@ -440,6 +442,8 @@ namespace Lantern.Tests.Rules
             {
                 reed.Guest.Dig(new Spot(160, Ground - 1), reed.Body),
                 reed.Guest.Place(10, new Spot(158, Ground), BlockShape.Full, reed.Body, Nobody),
+                reed.Guest.PlaceWall(new Spot(157, Ground), WallKind.BuiltBrick, reed.Body),
+                reed.Guest.BreakWall(new Spot(162, Ground), reed.Body),
                 reed.Guest.PutObject(2, new Spot(161, Ground), reed.Body, Nobody),
                 reed.Guest.TakeObject(new Spot(159, Ground), reed.Body),
                 reed.Guest.UseDoor(new Spot(163, Ground), true, reed.Body),
@@ -464,6 +468,7 @@ namespace Lantern.Tests.Rules
         {
             ChestWith(new Stack(ItemKind.Felt, 9), new Stack(ItemKind.Button, 9));
             truth[new Spot(163, Ground + 2)] = new Block(BlockKind.Timber);
+            truth[new Spot(162, Ground)] = default(Block).Walled(WallKind.Stone);
             objects.Put(new WorldObject(ItemKind.Door, new Spot(163, Ground)));
             objects.Put(new WorldObject(ItemKind.Lamp, new Spot(159, Ground)));
             objects.Put(new WorldObject(ItemKind.Forge2, new Spot(164, Ground)));
@@ -477,7 +482,7 @@ namespace Lantern.Tests.Rules
             Pc reed = AmongEverything();
             List<byte[]> requests = OneOfEach(reed);
             reed.ToHost.Cut();
-            Assert.AreEqual(17, requests.Select(request => request[0]).Distinct().Count());
+            Assert.AreEqual(19, requests.Select(request => request[0]).Distinct().Count());
             foreach (byte[] request in requests)
             {
                 byte[] bag = HostsBag(reed).Pack();

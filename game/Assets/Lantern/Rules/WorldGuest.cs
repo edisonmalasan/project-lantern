@@ -352,9 +352,8 @@ namespace Lantern.Rules
         // Whether there is one more of it than what is on its way into the World already.
         private bool IsLeft(Thing thing)
         {
-            Bag bag = character.Bag;
-            int have = Enumerable.Range(0, Bag.Places).Where(place => bag[place].Thing == thing).Sum(place => bag[place].Count);
-            return moving.Values.Count(other => other.Used == thing) < have;
+            Bag left = Left();
+            return thing != null && Enumerable.Range(0, Bag.Places).Any(place => left[place].Thing == thing);
         }
 
         // One rising number for all that is asked.
@@ -545,9 +544,10 @@ namespace Lantern.Rules
             Block truth = Messages.ReadBlock(reader);
             var cameOut = (BlockKind)reader.ReadUInt16();
             var shape = (BlockShape)reader.ReadByte();
-            if (refusal > Refusal.NoRoom || !BlockType.IsKnown(cameOut) || shape > Block.NewestShape)
+            var cameDown = (WallKind)reader.ReadUInt16();
+            if (refusal > Refusal.WallThere || !BlockType.IsKnown(cameOut) || shape > Block.NewestShape || !WallType.IsKnown(cameDown))
                 throw new InvalidDataException("There is no such answer.");
-            return new BlockAnswer(number, spot, refusal, truth, cameOut, cameOutShape: shape);
+            return new BlockAnswer(number, spot, refusal, truth, cameOut, cameOutShape: shape, cameDown: cameDown);
         }
     }
 }

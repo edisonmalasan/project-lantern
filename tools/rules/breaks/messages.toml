@@ -130,15 +130,15 @@ new = ''
 
 [[break]]
 name = "all that moves counts for every thing"
-file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'moving.Values.Count(other => other.Used == thing)'
-new = 'moving.Count'
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'if (left[place].Thing == one.Used)'
+new = 'if (!left[place].IsNothing)'
 
 [[break]]
 name = "only this stack counts"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = '.Where(place => bag[place].Thing == thing)'
-new = '.Where(place => bag[place].Thing == thing).Take(1)'
+old = 'Enumerable.Range(0, Bag.Places).Any(place => left[place].Thing == thing)'
+new = 'Enumerable.Range(0, 11).Any(place => left[place].Thing == thing)'
 
 [[break]]
 name = "what is answered still moves"
@@ -220,9 +220,9 @@ new = ''
 
 [[break]]
 name = "one more than one has"
-file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = '== thing) < have'
-new = '== thing) <= have'
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'left.Take(place, one.Used, 1);'
+new = ''
 
 [[break]]
 name = "one puts down more than one has"
@@ -440,7 +440,7 @@ new = '''
 [[break]]
 name = "a reason of no that nobody knows is an answer"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'refusal > Refusal.NoRoom || '
+old = 'refusal > Refusal.WallThere || '
 new = ''
 
 [[break]]

@@ -62,6 +62,8 @@ namespace Lantern.Rules
         HitFlame = 49,
         Cushion = 50,
         TakeShape = 51,
+        PlaceWall = 52,
+        BreakWall = 53,
 
         // From the Host.
         Welcome = 64,
@@ -289,6 +291,12 @@ namespace Lantern.Rules
         }
 
         public static Spot ReadSpot(BinaryReader reader) => new Spot(reader.ReadUInt16(), reader.ReadUInt16());
+
+        public static WallKind ReadWall(BinaryReader reader)
+        {
+            var wall = (WallKind)reader.ReadUInt16();
+            return WallType.IsKnown(wall) ? wall : throw new InvalidDataException("There is no such back wall.");
+        }
 
         public static void Write(BinaryWriter writer, Chunk chunk)
         {

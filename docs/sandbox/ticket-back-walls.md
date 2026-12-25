@@ -76,7 +76,7 @@ Add five new entries at the **end** of `ItemKind` (exact numbers taken at merge 
   - Both `WallBag.Available` and `WallBag.Take` skip favourite stacks for loose walls and Blocks alike, consuming non-favourite loose wall stacks (lowest slot first) before non-favourite Block stacks (lowest slot first).
   - If a non-favourite Block is consumed: turn **1** Block into **4** walls — use 1 right away and put **3** loose `wall.Item` into the bag. Check fit on a copy first: if the 3 loose walls do not fit (bag full, no partial stack of `wall.Item`, and the Block stack had `Count > 1` so consuming 1 did not free a slot), refuse with **`Refusal.NoRoom`** (`refuse.wall_bag`: *"Your bag has no room for back walls."*) and change neither bag nor World. If the Block stack had `Count == 1`, freeing that slot makes room for the 3 walls and succeeds.
   - If neither a non-favourite loose wall nor a non-favourite Block is held, refuse with **`Refusal.NotInTheBag`** (`refuse.wall_none`: *"You have nothing to make this wall from."*).
-- **Box-fill (`WallBox.Order`):** pure helper for dragging a box on the back from `cornerA` to `cornerB`:
+- **Box-fill (`WallPlacing.Box` in the code):** pure helper for dragging a box on the back from `cornerA` to `cornerB`:
   - Clamps to the axis-aligned rectangle `[minX..maxX] × [minY..maxY]` inside the World, keeping only Spots within `player.Reaches(spot)` that are currently empty (`Kind == BlockKind.None && Wall == WallKind.None`) and not wall-protected.
   - Orders them outward from Spots that already have a hold (BFS over the box's candidate Spots, tie-break lower `y`, then lower `x`), so a box touching a wall or Block along one edge fills cleanly in legal order and stops cleanly if materials run out partway. Spots in a floating disconnected box with no hold anywhere are skipped.
 
@@ -99,6 +99,8 @@ Add five new entries at the **end** of `ItemKind` (exact numbers taken at merge 
 - **Objects hanging on the wall drop:**
   - `WorldObjects.LetGo(spot, loose)` (`WorldObjects.cs:269-271`) currently checks only `Beside(spot)` (`Around(spot)`), **not `this[spot]`**.
   - Add `WorldObjects.LetGoWall(spot, loose)` (or include `this[spot]` when a wall is removed): if a player-placed object stands at `spot` (`!it.IsOfTheWorld && it.Chest == null`) and `!IsHeld(it.Type, it.Spot, it.Height)` after the wall is set to `WallKind.None` (today: a `Hook` with `Hold.Anything` and no solid neighbour), remove it and add it to `LooseItems` at `spot`, and send `TellObjects(Chunk.Of(it.Spot))` to Guests.
+
+- **After a boss's fight in open land** (`BossGround`, found while building): the walls go back too, at once and also in a hole that waits. A natural wall, or none, is again as it was. A wall that somebody built in the fight falls as its Item. A built wall from before stays if it is still there; if it was taken down or changed it does not come back, for it is an Item by now. The save file keeps this over a crash.
 
 ### 5. Daylight through Glass back wall (`Light.cs`)
 
