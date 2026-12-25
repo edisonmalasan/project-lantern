@@ -13,6 +13,115 @@ Written 2026-12-24 by the Game Designer (AI) after [decision 33](../decisions.md
 | A thing in the bag can carry a **list of what was joined into it** (section 4) and a Tuning. Things that are the same in every way (kind, stage, Tuning, colour, list) share one place, up to 99 (Blocks, materials and special shots: 999) | 1 |
 | Everything that changes you (gear, potion, dish, placed helper) is one kind of entry: *which number, how much, until when, from where* (section 5) | 3 |
 
+## Every place a player has
+
+By the Game Designer, 2026-12-25, at the user's wish: *"there are different slots of item that a character can wear not just those 3"*. Compared with [every slot Terraria has](../research/terraria-features.md). **This is the only list of places.** Where another sheet gives another number, this one wins. First guesses, not played.
+
+**"Set"** means: belongs to a [saved set](screens-two.md#saved-sets-step-4), so F1 to F3 change it.
+
+| Place | How many | Opens | What goes in | Set | Friends see it |
+|---|---|---|---|---|---|
+| **Cage, coat, boots** | 3 | step 2, open from the start | Armour. Only these give Armour and the bonus of a full set | yes | yes, unless something stands in the looks place |
+| **Looks of the three** | 3 | step 3, from the start | Any Armour or Outfit piece. Shown instead, and does nothing else | yes | yes. You can also show nothing there, but never hide your lamp's shape or your flame's colour |
+| **Accessories** | 3, up to 7 | step 3: three from the start. The others [by bosses](#slots-three-to-seven) | Accessories, at most two of a kind | yes | those that can be seen; each can be hidden and still works |
+| **Looks of the Accessories** | 3, up to 7 | step 4. One beside each Accessory place, and it opens together with it | Any Accessory, and the things that are only for looks. **It does nothing there** and does not count as one of its kind | yes | yes, that is what it is for |
+| **Special shots** | 4 | with the first special shot, Rope ([version 2 of the first weapons](first-weapons.md)) | Special shots, up to 999 in each, and the Shot Box | yes, which kinds | only in the shot |
+| **Colours** | 1 for each place you can see, 1 for the end of your thread, 1 for all your Helpers | step 4 two colours, step 6 all | A dye. It is used up | yes, for whatever is in the set | yes |
+| **Tools** | 3 | step 1, from the start | One pick, one axe, one hammer | no | the one in your hand |
+| **Pet** | 1 | step 4, from the start | A pet, or a prop that follows | no | yes, can be hidden |
+| **Small light** | 1 | step 5a, from the start | [A small light](#a-small-light-beside-the-pet) | no | yes, can be hidden; it still shines |
+| **To ride** | 1 | step 5a, from the start | Something to ride, or a shape to change into. Key V | no | yes |
+| **Cart** | 1 | step 5a, from the start | [Your cart](#your-own-cart) | no | yes |
+| **Reel** | 1 | step 5a, with your own Reel from Old Hush | [Another Reel](#other-reels). Empty: Old Hush's own | no | yes, in how you fly |
+| **Quick bar** | 8 | step 1 | Anything. Place 1 is always the tools | no | what is in your hand |
+| **Bag** | 40, then 48, then 56 | step 1. A row of 8 more with the 4th Accessory place (step 3) and with the 5th (step 6) | Anything | no | no |
+| **Last thrown away** | 1 | step 3 | See below | no | no |
+| **Your four vaults** | 4 × 40 | [steps 4, 6, 6 and 7b](#four-vaults-that-travel-with-you) | Anything | no | no |
+
+**What takes no place at all:** coins (one number, any amount, never lost by falling), pocket instruments you want to show (they work from the bag, three at a time), keys, the Tether, the Reel of your own, Skim, Tailwind, the [upgrades for good](#seven-upgrades-for-good), what you have eaten or drunk ([the five shelves](#how-many-at-once) are not places, you cannot take anything out again).
+
+**Rules for all of them:**
+
+1. **A place is a kind, a number and four yes or no:** open, in a set, can be hidden, may have a colour. A thing says into which kinds of place it fits. No place needs code of its own beyond that.
+2. **One thing is in one place.** The same pair of boots cannot be worn and shown as a look; then the looks place is simply empty.
+3. **What you wear or take along works only in its own place,** never from the bag. Only pocket instruments, The Good Watch, and special shots that move up are used from the bag.
+4. **"Wear" in the list** puts it into the first free place that does something; "Wear for looks" is the second line. If only one place fits, it swaps at once. If several fit and none is free, as with Accessories, it asks which one to swap, and never just refuses.
+5. **A closed place takes nothing,** neither a real one nor its looks place.
+6. **An Accessory can be worn in all three sets:** "Wear in every set" in its list puts it into the same place of each. A set that already has two of its kind is left as it is, and named. A favourite mark means only: never sort, store, sell or throw away.
+7. **All of it belongs to the character** and goes with them into any World. *Empty Hands* drops everything in this table except the vaults, coins and what takes no place.
+
+**Special shots, in order.** You shoot from the first of the four that is not empty. When it runs out, more of the same kind move up from the bag; if there are none, the next place takes over; after the last come plain shots, which are free. **Z** with a Shot weapon in your hand goes on to the next of the four, then to plain shots, then round again. So the best shots can be kept for the boss.
+
+**Last thrown away.** What you throw away on the bag's page lies in this one place until you throw away the next thing: then it is gone for good. One press brings it back. So from step 3 on the bag asks no question any more ("Throw this away for good?" is for steps 1 and 2), and a slip of the finger costs nothing. It is saved with the character. A favourite still cannot be thrown away. What you throw to the ground with T outside the bag is something else: it lies there for anybody.
+
+**Where things of your own lie:** the four vaults are the only storage that belongs to a **player**. Every chest belongs to the **World** and is open to all, also the one you made.
+
+### A small light beside the pet
+
+Terraria has a place for a second companion that gives light. Until now some of our pets carried one. **Now pets give no light, and a small light is a thing of its own.** So nobody has to choose between the one they love and the one they need.
+
+- **It shines 6 Blocks,** half of a lamp. It is not a lit lamp: Mobs appear as before, no room counts by it, it is not the right lamp and not *Lamplighter's*.
+- **When a boss wakes, its picture goes into your own lamp and only the light stays.** So it never covers a warning.
+- It never dies, never fights and never talks. A joke at most.
+
+| Small light | What it does | From | Step |
+|---|---|---|---|
+| **Pilot Light** | A flame in a thimble. Walks a step ahead of you, and stops where the ground does | Locked chests of the Deep Halls, 1 in 10 | 5a |
+| **Nervous Bulb** | Hangs over you on nothing. When something hits you it goes out, looks embarrassed, and screws itself in again after 3 s | Click, 40 Mobs' worth | 5a |
+| **Lost Firefly** | **Goes where you ping,** lights that place for 10 s and comes back. It shines into the next hole before you jump | Lampcaps in the Dim: one that flies in circles. Tap it with the thread; surely one a night | 6 |
+| **Tea Tray Moon** | Shines 8 Blocks, and puts a thin cold ring under every Mob near enough to see | The Keeper, 1 in 4, certain at the 8th | 8a |
+
+More come with the lands, one for a land at most. No sheet for them now.
+
+### Your own cart
+
+- **Sit down anywhere on a rail** (E) and the cart from your place unfolds under you. Get off, and it folds up again. So you never carry one about and never look for the one you left.
+- **An empty place gives a hand trolley:** 12 a second, you pump, it squeaks. So a friend without a cart can always come along.
+- [Every cart](#carts-and-rails) fits: Cart, Padded Cart, Hanging Cart, Express Cart. The Grease Book makes all of them as fast as the last, the trolley too.
+- **A cart can still be set down on a rail** as an object of the World. That one stands there for everybody, and is the one that runs by itself, by wire or as part of a train.
+- V is for riding, not for the cart. Sitting down on a rail folds up what you ride.
+
+### Other Reels
+
+**Your own Reel from Old Hush stays yours, costs nothing and takes no place** ([how it flies](world.md#the-reel-step-2)). This place holds another one that is used in its stead. Terraria has 27 hooks; most of them differ in reach and speed only. Ours has eight, and each **flies in another way.**
+
+- **What never changes:** the button, the aim, the choice, how far the thread goes (6) and everything about holding and swinging. A Reel changes only the tap.
+- **No way and no fight needs one.** Boss rooms are measured with Old Hush's.
+- Who has not got Old Hush's Reel yet cannot fill the place.
+- Your own PC moves you, as before. The Host needs to know nothing new.
+
+| Reel | How it flies | From | Step |
+|---|---|---|---|
+| **Old Hush's** | 18 a second, a hop of 13 | Old Hush, everybody, the first win | 2 |
+| **Hasty Reel** | 26 a second, but a hop of only 8: quick along, bad over the top | Click, 60 Mobs' worth | 5a |
+| **Springy Reel** | 14 a second, a hop of 17: slow there, high up | Bob's 12th Quest | 5a |
+| **Breadcrumb Reel** | As Old Hush's. Leaves three small lights along the way for 10 s, which your friends see too | Dot, 40 Mobs' worth | 5a |
+| **Dangling Reel** | At the end you stay hanging, up to 2 s, and hop when you press jump. Both hands are free: you can hit, not heal | Overdue, 1 in 4, certain at the 8th | 6 |
+| **Rude Reel** | Tap an ordinary Mob and **you fly to it** and hop off its head. It is pushed down and is not hurt. A boss is not a Mob | Once Around, 1 in 4, certain at the 8th | 7a |
+| **Two-Hop Reel** | **Two** flights to a Block before you must land, not one. Never twice to the same Block | Crosswind, 1 in 4, certain at the 8th | 7a |
+| **Halfway Reel** | Tap a friend, and you both fly and meet in the middle. The friend can shake it off, as always | Tam, 60 Mobs' worth, once you have pulled a friend 25 times | 7b |
+
+**Test:** each of them from the same ledge to the same hook; the Hasty one stops at the wall, not in it. Two-Hop Reel: a third tap in the air does nothing. Rude: the Mob is gone when you arrive, then you let go without a hop.
+
+### What lasts for good
+
+Terraria has 13 things for the character and 3 for the World. Ours:
+
+| Terraria | Ours | Where |
+|---|---|---|
+| Life Crystal | **Spare flame:** health +20, 100 to 300 | [finds](finds.md#the-spare-flame) |
+| Life Fruit | the same spare flame: the later ones lie in the lands that open after the Turning Point | there |
+| Mana Crystal | **Spare wick:** Light +3, 9 to 15 | [finds](finds.md) |
+| Demon Heart | The 4th to 7th Accessory place, by bosses | [below](#slots-three-to-seven) |
+| Vital Crystal, Aegis Fruit, Arcane Crystal, Ambrosia, Gummy Worm, Galaxy Pearl | Second Ember, Pearl Button, Long Wick, Sugar Root, Glass Snail, Glass Marble | [section 6](#seven-upgrades-for-good) |
+| Peddler's Satchel (the World) | Good Customer. For each player, not for the World | there |
+| Minecart Upgrade Kit | Grease Book | [carts](#carts-and-rails) |
+| Torch God's Favor | The Lamps' Favour | [One Lamp Too Many](more-bosses-and-events.md) |
+| Artisan Loaf | **new: Slice Bigger Than You.** Real bread, and it is. Eat it once, and benches and forges count for you from twice as far | Whoever, 60 Mobs' worth, step 8a |
+| Advanced Combat Techniques, two books (the World) | **new: *How to Hold a Broom*** and ***How to Hold Two Brooms*.** Read one, and every Resident of this World has read it: [their throws](filling-gaps.md#what-a-residents-throw-does-row-71-step-5) hurt more, and they stand one hit longer. Each once for each World | The first from Overdue, surely, at the first win in a World, step 6. The second from Perhaps, 40 Mobs' worth, step 7b |
+
+**All other kinds have their match too:** healing and Light potions, [potions and dishes](#how-many-at-once), flasks, special shots, things to throw, [Poppers](#everything-that-goes-bang), what [wakes a boss](bosses-and-their-weapons.md), and [boxes](finds.md) of every sort.
+
 ## 1. Luck
 
 ### The number
@@ -428,7 +537,7 @@ By the Game Designer, 2026-12-24. **Beside** the Mob's own special thing and rol
 
 ### Something to ride
 
-One slot, key V. Blade yes, healing on foot, folded away when a boss wakes (except where a boss is made for it: Once Around). **Dismount with the thread, and you keep the speed.** One for every job first:
+One place, key V. Carts have [their own](#your-own-cart). Blade yes, healing on foot, folded away when a boss wakes (except where a boss is made for it: Once Around). **Dismount with the thread, and you keep the speed.** One for every job first:
 
 | To ride | Job | What it does | From | Step |
 |---|---|---|---|---|
@@ -805,21 +914,23 @@ So the four weapons with which everybody began on the first evening are there ag
 | Brewing saves something | At a **Brewing Shelf with a lamp and a chair** beside it: each ingredient is saved 1 in 3 (with Luck) | 5 |
 | Chute and sorting arm | Chute: 4 lead pipes, 1 cog. Draws in what lies within 2 Blocks above its mouth and puts it into the chest below. Sorting arm: 2 cogs, 2 springs, 2 cold iron | 5 |
 | Tabs in crafting | the same six as in the bag | 5 |
-| Colours for all | Dye slots for Accessories you can see, pet, what you ride, thread end (never its cyan), helpers. **Twelve moving dyes** (7b) from odd plants: 1 plant a day somewhere in the World ([the list](filling-gaps.md#colours-dyes-for-everything-row-117)) | 6 |
+| Colours for all | A colour for every place that can be seen ([the table](#every-place-a-player-has)), thread end (never its cyan), helpers. **Twelve moving dyes** (7b) from odd plants: 1 plant a day somewhere in the World ([the list](filling-gaps.md#colours-dyes-for-everything-row-117)) | 6 |
 | Ingredients from fish | Three: moon bream (Finder's), ink eel (Thin Smoke), lamp carp (Light). Each stands for one ingredient of that potion | 5 |
 | Mending a Tuning by mistake | You always see the old one beside the three new ones, and must choose | 4, as it is |
 
 ## 10. What comes when
 
-**Steps 1 to 4 do not grow:** only the four foundations at the top of this sheet, three saved-set keys and the sign drawer (step 4). **So `tools/recipes.json` needs nothing from this sheet yet.**
+**Steps 1 to 4 hardly grow:** only the four foundations at the top of this sheet, the places marked 1 to 4 in [the table](#every-place-a-player-has), three saved-set keys and the sign drawer (step 4). **So `tools/recipes.json` needs nothing from this sheet yet.**
 
 | Step | New from this sheet |
 |---|---|
-| 5 | Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
-| 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours |
-| 7a | Thunder pick, first drill, Shovel Gloves · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
-| 7b | 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
-| 8a | Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
+| 3 | 4th Accessory place with a row more in the bag · Last thrown away |
+| 4 | Pet · looks of the Accessories |
+| 5 | Places for a small light, to ride, a cart and a Reel, three Reels, two small lights · Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
+| 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours · second row more in the bag · Dangling Reel, Lost Firefly, *How to Hold a Broom* |
+| 7a | Rude Reel, Two-Hop Reel · Thunder pick, first drill, Shovel Gloves · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
+| 7b | Halfway Reel, *How to Hold Two Brooms* · 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
+| 8a | Slice Bigger Than You, Tea Tray Moon · Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
 | 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · Hardest |
 
 **Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.

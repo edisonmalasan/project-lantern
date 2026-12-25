@@ -246,24 +246,9 @@ Gentle, a Steady Hand and Armour all make hits that cost less than a flame.
 
 ### Gear
 
-```
-+--------------------------------------------------------------+
-|  <  Bag   [ GEAR ]   Craft    Notebook >         Set 1  2  3 |
-|--------------------------------------------------------------|
-|   Worn         Seen            (o)           Tools           |
-|  [Cage ]      [Cage ]         /|#|\         [Pick  ]         |
-|  [Coat ]      [Coat ]          |#|          [Axe   ]         |
-|  [Boots]      [     ]          / \          [Hammer]         |
-|                              you, turning                    |
-|  Accessories  [     ][     ][     ][ - ][ - ]                |
-|  Special shot [Rope 34 ]     Pet [     ]     To ride [     ] |
-|--------------------------------------------------------------|
-|  Armour 20: a hit of 34 costs you 28                         |
-|  Lamplighter 2 of 3: near your own light a heal costs 2      |
-+--------------------------------------------------------------+
-```
+Drawn in [the second screens sheet](screens-two.md#gear-in-three-leaves-step-3-grows-to-8b), also as it is in step 2. All places and their rules: [the gear sheet](gear-and-growing.md#every-place-a-player-has).
 
-"Seen" is the Outfit row: empty means you see what you wear. Armour is explained with a real hit, not only a number. The three saved sets change all of it at once. The pet and what you ride are not part of a set. The special shot in use has one place: put another there, or send it from the bag with one press. Pocket instruments stay in the bag and are switched on there, with "2 of 3 shown".
+Armour is explained with a real hit, not only a number. Pocket instruments stay in the bag and are switched on there, with "2 of 3 shown".
 
 ### Crafting
 
@@ -448,7 +433,7 @@ Under the list: "The Host can change this later, whenever no boss is awake." For
 | Locking on to one Mob | **Left out** | Because the right stick must stay free for the Tether and for Blocks, and with four players and many Mobs a lock often holds the wrong one |
 | Numbers on the boss bar | **In**, as a setting | "820 of 1,050" at the right end. Off at first: the bar and its marks say enough, and the eyes belong on the boss |
 | One Accessory in several saved sets | **In**, with saved sets | A set remembers *which* things, not copies. If one was sold or given away, its place shows a pale outline and "Not with you". Things only used by a set you are not wearing stay in the bag, with a small 1, 2 or 3 |
-| More room for a full bag | **Later**, in two steps | Two more rows of eight, found or made on the way (56 places, which still fits). Then the *Bag without a Bottom* ([gear](gear-and-growing.md#four-vaults-that-travel-with-you), step 6): what no longer fits goes in there, also while a boss is awake. It can be switched off |
+| More room for a full bag | **Later**, in two steps | Two more rows of eight (56 places, which still fits): one with the 4th Accessory place, one with the 5th. Then the *Bag without a Bottom* ([gear](gear-and-growing.md#four-vaults-that-travel-with-you), step 6): what no longer fits goes in there, also while a boss is awake. It can be switched off |
 | Potions drunk from a small chest | **In**, only from the *Bag without a Bottom* | As in the [second screens sheet](screens-two.md). Not from the *Luggage Ticket* and the others, because you should see in one place what you have with you |
 
 ## 5. Readable by everybody
@@ -493,7 +478,7 @@ Two friends dig, place and fight in 400 × 120 Blocks.
 | Lasting effects, Clean Hits, special shots | Each comes with its rule. Their places on the screen are kept free from the start |
 | Pet, pocket instruments | The smallest version, if they are built. Riding: the step after |
 | The rest of QA's list | Repeating and swapping: at once. Doors: the first house. Aiming help: the first Shot weapon. The others: with the settings |
-| Gear page, Outfits, saved sets | The first Armour |
+| Gear page | Tools at once; the Shots row with Rope, the first special shot; Armour in step 2, Looks in step 3, saved sets in step 4 |
 | Shop, Notebook | The first Resident; the first Mobs worth collecting |
 | Shapes, back walls, chest names and signs | The first house for a Resident |
 | Big Spark | Pocket Candle's 3-Light one. It is the third weapon, so soon |

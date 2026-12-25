@@ -15,11 +15,14 @@ namespace Lantern.Rules
             new Dictionary<int, (Helper, byte, Trail)>();
 
         // What a Helper can go for and hit. None of them waits for a boss that sleeps.
-        private List<(HitTarget Target, Body Body)> WhatHelpersSee() =>
+        private List<(HitTarget Target, int Enemy, Body Body)> WhatHelpersSee() =>
             MobsThere.Ids.Select(mob => (Target: HitTarget.Mob(mob), Body: BodyOf(MobsThere[mob])))
                 .Where(one => one.Body.HasValue).Select(one => (one.Target, one.Body.Value))
                 .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
-                    .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value))).ToList();
+                    .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value)))
+                .Concat(BodiesOfBosses())
+                // The number now: a hit may change whose part something is.
+                .Select(one => (one.Item1, EnemyOf(one.Item1), one.Item2)).ToList();
 
         private void StepHelpers(double passed)
         {
@@ -28,13 +31,13 @@ namespace Lantern.Rules
             {
                 if (dt <= 0 || !guests.TryGetValue(helper.Owner, out Guest guest) || !(guest.Seen is Body seen))
                     continue;
-                List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
                 HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, !guest.Stands),
-                    near.Select(one => (one.Target.Enemy, one.Body)).ToList(), clock, dt);
+                    near.Select(one => (one.Enemy, one.Body)).ToList(), clock, dt);
                 RoomOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)
                 {
-                    HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
+                    HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier hit may have beaten it.
                     if (BodyOf(target, helper.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, helper.Body)))
                         Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, helper.Body.X, byHelper: true);

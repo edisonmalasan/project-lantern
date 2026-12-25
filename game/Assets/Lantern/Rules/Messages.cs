@@ -100,7 +100,8 @@ namespace Lantern.Rules
         Moved = 107,
         Shoved = 108,
         StartsAgain = 109,
-        Helpers = 112
+        Helpers = 112,
+        BossParts = 113
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -132,7 +133,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 10;
+        public const ushort Version = 11;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -254,17 +255,20 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart)
                 writer.Write(end.Id);
+            if (end.To == ThreadTo.BossPart)
+                writer.Write(end.Part);
         }
 
-        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Lamp) switch
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.BossPart) switch
         {
             ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
             ThreadTo.Player => ThreadEnd.OnPlayer(reader.ReadInt32()),
             ThreadTo.Mob => ThreadEnd.OnMob(reader.ReadInt32()),
             ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
+            ThreadTo.BossPart => ThreadEnd.OnBossPart(reader.ReadInt32(), reader.ReadByte()),
             _ => default
         };
 
@@ -356,6 +360,27 @@ namespace Lantern.Rules
         public static BossState ReadBoss(BinaryReader reader) => new BossState(reader.ReadUInt16(),
             new Area(reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16()),
             (BossPhase)reader.ReadByte(), reader.ReadDouble(), reader.ReadByte(), reader.ReadInt32(), reader.ReadInt32());
+
+        public static void Write(BinaryWriter writer, BossPart[] parts)
+        {
+            writer.Write((byte)parts.Length);
+            foreach (BossPart part in parts)
+            {
+                writer.Write(part.Kind);
+                writer.Write(part.Number);
+                writer.Write(part.Health);
+                writer.Write(part.X);
+                writer.Write(part.Y);
+            }
+        }
+
+        public static BossPart[] ReadBossParts(BinaryReader reader)
+        {
+            var parts = new BossPart[reader.ReadByte()];
+            for (int i = 0; i < parts.Length; i++)
+                parts[i] = new BossPart(reader.ReadByte(), reader.ReadByte(), reader.ReadInt32(), reader.ReadSingle(), reader.ReadSingle());
+            return BossPart.Checked(parts);
+        }
 
         public static void Write(BinaryWriter writer, BossAttack attack)
         {
@@ -481,12 +506,17 @@ namespace Lantern.Rules
         {
             writer.Write((byte)target.On);
             writer.Write(target.Number);
+            if (target.On == HitOn.BossPart)
+                writer.Write(target.Part);
         }
 
         public static HitTarget ReadTarget(BinaryReader reader)
         {
             byte on = ReadUpTo(reader, (int)HitOn.Snare);
-            return on > 0 ? new HitTarget((HitOn)on, reader.ReadInt32()) : throw new InvalidDataException("A hit is on something.");
+            if (on == 0)
+                throw new InvalidDataException("A hit is on something.");
+            int number = reader.ReadInt32();
+            return new HitTarget((HitOn)on, number, on == (byte)HitOn.BossPart ? reader.ReadByte() : (byte)0);
         }
 
         public static void Write(BinaryWriter writer, HurtBy by)
