@@ -495,8 +495,8 @@ new = "ItemKind.Bone"
 [[break]]
 name = "there is no Shopping List in Dunes chests"
 file = "game/Assets/Lantern/Rules/Finds.cs"
-old = "ItemKind.BucketAndSpade, ItemKind.ShoppingList"
-new = "ItemKind.BucketAndSpade"
+old = "ItemKind.ParasolHat, ItemKind.ShoppingList"
+new = "ItemKind.ParasolHat"
 
 [[break]]
 name = "the List has no rarity"

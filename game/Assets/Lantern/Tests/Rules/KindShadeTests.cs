@@ -20,5 +20,15 @@ namespace Lantern.Tests.Rules
                 $"who is hurt, {mob.Sight}", "Beak straight down, 1 wide" });
             Assert.AreEqual((2, true, 1), (mob.Stage, mob.Walks, mob.MostNearOne));
         }
+
+        [Test]
+        public void SkinEveryTimeALongBoneInThreeAndAHatInTen()
+        {
+            var lines = MobDrops.LinesOf(MobKind.KindShade);
+            Assert.AreEqual(4, lines.Count);
+            Assert.AreEqual((ItemKind.StripedSkin, 2, 4, Odds.Always), (lines[1].Item, lines[1].Least, lines[1].Most, lines[1].Odds));
+            Assert.AreEqual((ItemKind.LongBone, 1, 1, new Odds(1, 3)), (lines[2].Item, lines[2].Least, lines[2].Most, lines[2].Odds));
+            Assert.AreEqual((ItemKind.ParasolHat, 1, 1, new Odds(1, 10, 20)), (lines[3].Item, lines[3].Least, lines[3].Most, lines[3].Odds));
+        }
     }
 }

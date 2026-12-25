@@ -19,7 +19,7 @@ namespace Lantern.Tests.Rules
                     "LamplighterCoat=84", "LamplighterBoots=85", "RestPotion=86", "SleepyBells=87",
                     "Snow=90", "FrozenSoil=91", "Ice=92", "Sand=93", "Sandstone=94", "CutSandstone=95",
                     "FirCone=96", "Cactus=97", "FrostMint=98", "Saltwort=99", "DandelionDown=100", "RoundEyes=101",
-                    "Fur=110", "OneMoreCoat=111", "SnowRoller=112", "WhiteHide=113", "Claw=114", "HoldYourBreath=115", "SummerGem=116", "BucketAndSpade=120", "Bandage=121", "ShoppingList=122", "Bone=127", "ThighBone=128" },
+                    "Fur=110", "OneMoreCoat=111", "SnowRoller=112", "WhiteHide=113", "Claw=114", "HoldYourBreath=115", "SummerGem=116", "BucketAndSpade=120", "Bandage=121", "ShoppingList=122", "Bone=127", "ThighBone=128", "StripedSkin=129", "LongBone=130", "ParasolHat=131" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 
