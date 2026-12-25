@@ -136,13 +136,15 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| **Climbs** | Along floor, wall and ceiling, round corners, at 3. Hurts nobody |
-| Sees you | Within 8 it walks away at 6 for 3 s, then looks round. You run 9 |
-| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case. One player is enough. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened as above. Further off nobody disturbs it once it is calm. Then the 3 s can begin again at once, as long as its 90 s last |
-| What you get | Each player within 10: a *summer gem*. And Bad Luck counts for nothing here, it is sure |
-| **Hit it** | The summer goes out: 3 glass, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you |
-| **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. Where the beetle passes, it melts, for good. So follow it |
-| Stays | 90 s, then into a crack |
+| **Climbs** | Along floor, wall and ceiling at 3, round inner and outer corners. It keeps its direction and turns round only where it cannot go on: the edge of the World, water, a gap too narrow. It never leaves its surface. If the Block it sits on goes, it drops to the next ground unhurt and is frightened. Hurts nobody |
+| **Frightened** | By everybody who stands and whom it sees within 8, moving or not. Of its two directions it takes the one away from the nearest and keeps it for 3 s, at 6. You run 9. **If it can get no further, it waits there** and does not turn back to you. Fallen players and Ghosts neither frighten nor calm it |
+| **Then it looks round** | It stands for 2 s, **and in these nobody frightens it,** near or moving: this is the time to get within 4 and stop. At their end: somebody within 4, it stays as long as all within 4 hold still; nobody within 4 but somebody within 8, it is frightened again; nobody, it goes on as before |
+| **Your light calms it** | One player within 4 who has held still for 3 s, counted from when they stopped, also during its 2 s: it comes. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened. Further off nobody disturbs it. Then all can begin again at once, as long as its 90 s last |
+| **It comes** | At 3, to the one within 4 who has held still longest. It stops 2 from them, or earlier where its next step would take it further from them. So it works from a ceiling too. Where it stops it opens its case after 2 s |
+| What you get | Each standing player within 10: a *summer gem*, a material, Quiet as all materials are. With a full bag it is owed. No coins, and Bad Luck counts for nothing here: it is sure. Then the beetle is gone |
+| **Hit it** | By any hit of a player, however weak: the summer goes out, 3 glass altogether lie there, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you; no *Grumpy Box* wakes for it or strikes it. Nothing else hurts it: no fire, no snowball, no other Mob. **A thread does not take it** and goes on to what is behind |
+| **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. **Every clear ice Spot that its body touched melts when it no longer touches it,** for good: behind it, so that it does not lose its own ground. So follow it |
+| Stays | 90 s from when it first sees somebody, then into a crack. If it is just coming or opening its case, it finishes that first |
 
 ## The Singing Dunes
 
