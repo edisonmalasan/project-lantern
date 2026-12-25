@@ -112,12 +112,15 @@ namespace Lantern.Rules
         /// <summary>Who lives in which room.</summary>
         public readonly WorldRooms Rooms;
 
+        public WorldResidents Residents { get; internal set; } = new WorldResidents();
+
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
         {
             Plan = made.Plan;
             Objects = WorldObjects.Of(made.World, made.Plan);
             Rooms = new WorldRooms(World, Objects, Clock);
+            Residents = WorldResidents.From(Plan, World, Objects, Rooms);
         }
     }
 

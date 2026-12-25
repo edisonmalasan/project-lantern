@@ -49,7 +49,8 @@ namespace Lantern.Rules
         // Somebody who swings touched one on their own PC. Those that hang are for everybody where the Host has them.
         private void Ring(Asked asked, int owner)
         {
-            bool rings = !asked.IsFarFromThere && !asked.Guest.Thread.IsNothing && Weapons.Bells.Of(owner)?.Ring(asked.There, clock) == true;
+            bool rings = !asked.IsFarFromThere && !asked.Guest.Thread.IsNothing && !asked.Guest.Thread.IsWake
+                && Weapons.Bells.Of(owner)?.Ring(asked.There, clock) == true;
             // As whoever kicks a friend's Kettle.
             if (rings)
                 TakingPart.Helped(asked.Player, owner, clock);

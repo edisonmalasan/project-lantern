@@ -28,7 +28,7 @@ namespace Lantern.Rules
         /// </summary>
         public bool RingBells(Body player, double now)
         {
-            if (!IsIn || Held.IsNothing)
+            if (!IsIn || Held.IsNothing || Held.IsWake)
                 return false;
             bool asks = false;
             foreach (int owner in bells.Where(one => one.Value.Any(bell => bell.IsUp && WeaponHost.Gap(player, bell.X, bell.Y) <= SleepyBells.RingNear))

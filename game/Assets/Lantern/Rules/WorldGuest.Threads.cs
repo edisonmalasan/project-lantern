@@ -11,6 +11,8 @@ namespace Lantern.Rules
         private readonly Dictionary<int, ThreadEnd> threads = new Dictionary<int, ThreadEnd>();
         // The number of the request by which Held was asked for.
         private int heldNumber;
+        // Until refusal or the Host's ending, even after letting go. An accepted hold can still run out of Light.
+        private readonly HashSet<int> wakeAnswers = new HashSet<int>();
         private bool isPulled;
         // An earlier thread was cut while Held was on its way to the Host, which refuses it for that.
         private bool wasCut;
@@ -34,6 +36,8 @@ namespace Lantern.Rules
         public Blow OnThread(Blow blow, float movesX, float movesY, double sinceLetGo = 0)
         {
             ThreadEnd end = Held.IsNothing ? heldBefore : Held;
+            if (end.IsWake)
+                return blow;
             bool isLive = !Held.IsNothing;
             return Weapon.Find(blow.Weapon) is Weapon weapon && weapon.Class != WeaponClass.Spark
                 ? ThreadMoves.Allowed(blow.On(end, movesX, movesY), weapon.Class, isLive,
@@ -46,7 +50,7 @@ namespace Lantern.Rules
         /// right stick points, 0 and 0 for neither. If ThreadSpark.Runs then says yes, let it run by ThreadSpark.Part.
         /// </summary>
         public Blow AlongThread(Blow blow, float endX, float endY, float aimX = 0, float aimY = 0) =>
-            Held.IsNothing || !ThreadSpark.MayRun(blow) || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY) ? blow
+            Held.IsNothing || Held.IsWake || !ThreadSpark.MayRun(blow) || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY) ? blow
             : blow.Towards(endX - blow.X, endY - blow.Y).On(Held, 0, 0);
 
         /// <summary>Held is nothing now, though the player did not let go.</summary>
@@ -71,9 +75,14 @@ namespace Lantern.Rules
                 return Refusal.NothingThere;
             if (end.To == ThreadTo.Helper)
                 return Refusal.HoldsNoThread;
+            end = WakeEnd(end);
+            if (end.IsWake && WakeAim(player) == null)
+                return Refusal.HoldsNoThread;
             // First, for the Host's own player has the answer before Ask is over.
             Held = end;
             heldNumber = NextNumber();
+            if (end.IsWake)
+                wakeAnswers.Add(heldNumber);
             Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);
             return Refusal.None;
         }
@@ -147,12 +156,16 @@ namespace Lantern.Rules
         private void HearAnswer(int number, Refusal refusal)
         {
             moving.Remove(number);
-            if (!IsHeld(number))
-                return;
-            if (refusal != Refusal.None)
-                Lose(wasCut ? ThreadLoss.Cut : ThreadLoss.Refused);
-            else
-                wasCut = false;
+            bool wakeRefused = refusal != Refusal.None && wakeAnswers.Remove(number);
+            if (IsHeld(number))
+            {
+                if (refusal != Refusal.None)
+                    Lose(wasCut ? ThreadLoss.Cut : ThreadLoss.Refused);
+                else
+                    wasCut = false;
+            }
+            if (wakeRefused && refusal == Refusal.NoLight)
+                WakeNeedsLight?.Invoke();
         }
 
         // Whether it was about threads.
@@ -167,6 +180,7 @@ namespace Lantern.Rules
                     bool isHeld = player == Player && IsHeld(number);
                     if (!end.IsNothing)
                     {
+                        end = WakeEnd(end);
                         threads[player] = end;
                         // The Host names an object by its lowest Spot, whichever they named.
                         if (isHeld)
@@ -175,6 +189,8 @@ namespace Lantern.Rules
                     else
                     {
                         threads.Remove(player);
+                        if (player == Player)
+                            wakeAnswers.Remove(number);
                         if (isHeld)
                             Lose(isCut ? ThreadLoss.Cut : ThreadLoss.Ended);
                         else if (player == Player && isCut)

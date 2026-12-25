@@ -180,6 +180,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual($"800 x 240, {ground}, {ground}: SunkCity (208, 80) to (591, 176); SunkCity {made.Plan.Belfry}", Facts(opened.World));
             Assert.AreEqual(Facts(opened.World), Facts(World.FromFacts(opened.World.PackFacts())));
             Assert.AreEqual(Crumb, Only(opened.Plan, FindKind.Crumb));
+            Assert.AreEqual((ResidentAct.Stopped, Crumb), (opened.Residents.Crumb.Value.Act, opened.Residents.Crumb.Value.Feet));
             Assert.AreEqual(ObjectKind.Crumb, opened.Objects[Crumb]?.Kind);
             Assert.AreSame(opened.Objects[Crumb], opened.Objects[Above], "Crumb is two high.");
             Assert.IsTrue(opened.Objects.IsProtected(new Spot(400, 181)), "Nobody digs the ground from under Crumb.");

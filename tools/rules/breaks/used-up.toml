@@ -138,7 +138,7 @@ new = 'guest.Rescue, null, guest.LastCast)'
 [[break]]
 name = "every reason is read"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = '(int)Refusal.HasEnough'
+old = '(int)Refusal.NoLight'
 new = '(int)Refusal.HoldsNoThread'
 
 [[break]]

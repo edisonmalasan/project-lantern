@@ -29,12 +29,14 @@ namespace Lantern.Rules
     /// Version 8 has, in a World, what a boss has swallowed or left there, which stands again after the fight.
     /// Version 9 has, in a character, their face. Older ones have the first of each: Wick's.
     /// Version 10 has, in a World, who lives in which room. Nobody does in older ones.
+    /// ResidentVersion appends the Residents and their last completed steps. Older Worlds use the Plan and objects.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 10;
+        private const byte ResidentVersion = 11;
+        private const byte Version = ResidentVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -180,6 +182,7 @@ namespace Lantern.Rules
             world.Bosses.WriteGrounds(writer);
             world.Bosses.WriteToStand(writer);
             WritePart(writer, world.Rooms.Pack());
+            WritePart(writer, world.Residents.Pack());
             return bytes.ToArray();
         }
 
@@ -337,6 +340,8 @@ namespace Lantern.Rules
                 saved.Bosses.ReadToStand(reader, world, saved.Objects, saved.Loose);
             if (version >= 10)
                 saved.Rooms.Unpack(ReadPart(reader));
+            saved.Residents = version >= ResidentVersion ? WorldResidents.Open(saved, ReadPart(reader))
+                : WorldResidents.From(saved.Plan, world, saved.Objects, saved.Rooms);
             return saved;
         }
 

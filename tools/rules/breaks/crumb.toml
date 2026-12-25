@@ -1,0 +1,271 @@
+# Crumb the baker (#92).
+
+[[break]]
+name = "before the fourth minute"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "if (time < 240)"
+new = "if (time < 236)"
+
+[[break]]
+name = "the first beat is late"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "if (time < 240)"
+new = "if (time <= 240)"
+
+[[break]]
+name = "the beats repeat too soon"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "240 + 4 * Math.Floor"
+new = "240 + 3 * Math.Floor"
+
+[[break]]
+name = "the second beat is late"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "time >= start + 0.3"
+new = "time > start + 0.3"
+
+[[break]]
+name = "the third beat is early"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "time >= start + 0.6"
+new = "time >= start + 0.5"
+
+[[break]]
+name = "the same beat is heard twice"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "beat <= after"
+new = "beat < after"
+
+[[break]]
+name = "the flame leans away"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "x / distance"
+new = "-x / distance"
+
+[[break]]
+name = "the flame leans up"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "y / distance"
+new = "-y / distance"
+
+[[break]]
+name = "gain falls to nothing"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "0.9f * distance"
+new = "1f * distance"
+
+[[break]]
+name = "only thirty-nine Blocks"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Range = 40"
+new = "Range = 39"
+
+[[break]]
+name = "forty-one Blocks"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Range = 40"
+new = "Range = 41"
+
+[[break]]
+name = "the second knocker wins a tie"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "it.Kind >= knock.Value.Kind"
+new = "it.Kind < knock.Value.Kind"
+
+[[break]]
+name = "the last knocker always wins"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "square > nearest || "
+new = ""
+
+[[break]]
+name = "even awake they knock"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "it.Act != ResidentAct.Stopped"
+new = "it.Act == ResidentAct.Stopped"
+
+[[break]]
+name = "every beat shows help"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "heard |= knock.HasValue;"
+new = "heard = false;"
+
+[[break]]
+name = "the first kind is any kind"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "!= ResidentKind.Crumb"
+new = "== ResidentKind.None"
+
+[[break]]
+name = "even an absent act is read"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "act == 0 || "
+new = ""
+
+[[break]]
+name = "feet outside the World"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "!world.Contains(feet) || "
+new = ""
+
+[[break]]
+name = "head outside the World"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = " || feet.Y + 1 >= world.Height"
+new = ""
+
+[[break]]
+name = "the figure is one lower"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Messages.Write(writer, Feet);"
+new = "Messages.Write(writer, new Spot(Feet.X, Feet.Y - 1));"
+
+[[break]]
+name = "the Plan is ignored"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "find.Kind == FindKind.Crumb"
+new = "find.Kind == FindKind.Peg"
+
+[[break]]
+name = "an older baker has no place"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "ResidentAct.Stopped, figure.Spot"
+new = "ResidentAct.Stopped, default"
+
+[[break]]
+name = "two bakers in one World"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "if (figures.Length > 1)"
+new = "if (figures.Length > 2)"
+
+[[break]]
+name = "the higher column wins ties"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "distance >= best"
+new = "distance > best"
+
+[[break]]
+name = "restoration needs no support"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = " || !world[new Spot(x, y - 1)].CarriesFeet"
+new = ""
+
+[[break]]
+name = "restore over a build"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "if (!objects.HasRoomFor(ObjectType.Of(ObjectKind.Crumb), spot))"
+new = "if (false)"
+
+[[break]]
+name = "the restored figure has no object"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "objects.Put(new WorldObject(ObjectKind.Crumb, feet));"
+new = ""
+
+[[break]]
+name = "the stopped object may stay after waking"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "read?.Act == ResidentAct.Stopped != (figure != null)"
+new = "false"
+
+[[break]]
+name = "the restored figure waits for a new visit"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "residents.Restore(world, objects);"
+new = ""
+
+[[break]]
+name = "the Host sends nothing to a new Guest"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guest.Send(AboutResident(it));"
+new = "return;"
+
+[[break]]
+name = "a new floor never restores the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (!checkPocket)"
+new = "if (true)"
+
+[[break]]
+name = "the new figure is not sent"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellEverybody(AboutResident(Crumb.Value));"
+new = ""
+
+[[break]]
+name = "restoration needs no save"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellEverybody(AboutResident(Crumb.Value));\n            SaveResidents();"
+new = "TellEverybody(AboutResident(Crumb.Value));"
+
+[[break]]
+name = "the next dig does not try again"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "rooms.ChangedAt(spot);\n            checkPocket = true;"
+new = "rooms.ChangedAt(spot);"
+
+[[break]]
+name = "the Resident record is not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "WritePart(writer, world.Residents.Pack());"
+new = ""
+
+[[break]]
+name = "this version still reads the Plan alone"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "version >= ResidentVersion"
+new = "version > ResidentVersion"
+
+[[break]]
+name = "version ten needs the new record"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "version >= ResidentVersion"
+new = "version >= 10"
+
+[[break]]
+name = "the Resident message has the wrong number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Resident = 136"
+new = "Resident = 137"
+
+[[break]]
+name = "an old home leaves a second baker in the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "objects.Remove(figure);"
+new = "_ = figure;"
+
+[[break]]
+name = "a baker with an old home returns to the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "ResidentAct.ReturnPending, home"
+new = "ResidentAct.ReturnPending, pocket"
+
+[[break]]
+name = "opening never looks again for a place in the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "residents.Restore(saved.World, saved.Objects);"
+new = ""
+
+[[break]]
+name = "the left column wins before the lower row"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "distance >= best"
+new = "distance > best || distance == best && x >= found.Value.X"
+
+[[break]]
+name = "a legacy figure survives without a find"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "find == null || "
+new = ""
+
+[[break]]
+name = "clear ice melts under the stopped baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = "if (objects[new Spot(spot.X, spot.Y + 1)]?.Kind == ObjectKind.Crumb)\n                    continue;"
+new = ""
+
+[[break]]
+name = "an unused saved act changes its number"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Housed = 5"
+new = "Housed = 9"
