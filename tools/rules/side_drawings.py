@@ -17,7 +17,7 @@ SHEET = pathlib.Path(__file__).resolve().parents[2] / "docs/sandbox/ticket-side-
 CHAMBERS = SHEET.with_name("ticket-chamber-kinds.md")
 PLACES = SHEET.with_name("ticket-great-places.md")
 CODE = SHEET.parents[2] / "game/Assets/Lantern/Rules/Making/SideDrawings.cs"
-SOLID = set("nzIjaAuUEwt#br")
+SOLID = set("nzIjaAuUEwt#brv")
 NATURAL = set("nzIjaAu#")
 SAND = "a"
 WIDTHS = {"stair": 36, "fall": 64, "lake": 36, "firs": 28, "field": 22, "drifts": 22, "crevasse": 22, "ruin": 22,
@@ -213,6 +213,7 @@ def check_place(d):
     ins = [tuple(map(int, pair.split(","))) for pair in d.options["doors"].split(";")]
     cells = [(x, y) for x in range(d.width) for y in range(d.low, d.high + 1)]
     goals = ins + [(x, y) for x, y in cells if d.at(x, y) == "c"]
+    goals += [tuple(map(int, pair.split(","))) for pair in d.options.get("goals", "").split(";") if pair]
     for start in ins:
         reached = d.walk(start, 4)
         for goal in goals:
@@ -223,7 +224,7 @@ def check_place(d):
     for x, y in cells:
         if d.at(x, y) in "ar" and not d.solid(x, y - 1):
             faults.append(f"loose ground over air at {(x, y)}")
-        if d.at(x, y) in "cp" and not d.carries(x, y - 1):
+        if d.at(x, y) in "cpH" and not d.carries(x, y - 1):
             faults.append(f"{d.at(x, y)} at {(x, y)} stands on nothing")
     return faults
 
