@@ -8,13 +8,16 @@ Written 2026-12-25 by the Writer (AI), for the Producer. **Not reviewed yet, and
 
 **Sources:** [how it looks](screens-two.md#ask-crumb-step-2-ticket-2i); [the card](screens-two.md#what-is-this-for-step-2-with-crumb-full-in-5a), with the additions on `docs/screens-step-2` (dd7f4f98); [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); [the words](words-step-2.md#what-is-this-for). The code was read on `next-playtest`, 51a58613.
 
+**Read against the code on 2026-12-25 by the Game Director (AI):** `next-playtest` at 64c9dac0, `merge/rooms` at d4035976, `feat/crumb` at 3701db6a. What was wrong is mended in place; the examples are those of `merge/rooms` now.
+
 **(W)** marks what I decided because the sheets say nothing or disagree. The Game Designer may change each.
 
 **Needs:**
 
 | For | What | How it stands |
 |---|---|---|
-| Slices 1 and 2 | Nothing but `next-playtest` | can begin now |
+| Slice 1 | `Prices` (what Crumb sells is the first source, and the only one of a Rest potion): slice 1 of 2H | after it |
+| Slice 2 | Nothing but `next-playtest` | can begin now |
 | Slice 3 | `Prices`, `Known` and the rule of the swap: slices 1 to 3 of 2H | after them |
 | Slice 4 | Who lives in which room: `SavedWorld.Rooms`, slice 2 of 2F | after it |
 | Slice 5 | Slice 4 | |
@@ -41,8 +44,9 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 - **Only the Host adds to `Met`:** in `MobBeaten` for everybody in `takingPart`, and in `GivePrize`. Before the character is sent, not after. Both already end with `TellCharacter`, and `Met` goes along in the character. So there is **no new message.**
 - A Mob that left only coins counts too.
 - **`BossPrize` gets the number of its boss,** `Boss`, and there is one list of all prizes, `BossPrize.All` (today `Hush.Prize` and `Uncle.Prize`). It does not say today whose it is, so `GivePrize` could not know whom to add. A new boss is one more in that list, and `Sources.Of` names no boss by hand. A test holds that no two have the same number.
-- It is saved with the character, and never taken back: when two copies meet, the result has what either knew, as with the spare flames.
-- An older character has met no Mob, and those bosses of whom something is in `Gifts.Given`. **The Reel does not count:** a memory lamp gives it too.
+- It is saved with the character, and never taken back: when two copies meet, the result has what either knew, as with the spare flames. So it belongs in `SavedCharacter.Learn`, not in `TakeOver`.
+- **In `MobBeaten` only after `WindUp`:** a Loose End that winds itself up is not beaten yet.
+- An older character has met no Mob, and those bosses of whom something is in `Gifts.Given` **or lies on an open card** (`Gifts.Cards`): whoever has won and not chosen yet has no weapon in `Given`. **The Reel does not count:** a memory lamp gives it too.
 - A number that this game does not know is kept and passed over. A new Mob must not make a character unreadable.
 
 ### 3. What is counted and what is named
@@ -61,7 +65,7 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 **At the top** its name and how many you have:
 
 - `for.bag`: in the bag, all places together.
-- `for.chest`: in all chests within 16 Blocks of you, together (W). Those are the chests you may craft from (`WorldObjects.ChestsNear`). Chests have no names yet, so a line for each would say nothing. **Not on the card:** found chests, and chests "not for crafting".
+- `for.chest`: in all chests within 16 Blocks of you, together (W). Those are the chests you may craft from (`WorldObjects.ChestsNear`). Chests have no names yet, so a line for each would say nothing. **Not on the card:** found chests, and chests "not for crafting". `ChestsNear` gives both, so they are left out here: the marked ones as `Crafting` does it, the found ones by `IsOfTheWorld`.
 - `for.have`: the sum of both. Without a chest only this line stands there.
 - What is worn is not counted.
 
@@ -94,15 +98,16 @@ In this order, the surest first:
 | 3 | A tree, a heap, an old bed | `Gather.All`, also what falls at its foot | the name, `object.*` |
 | 4 | It lies or grows there | `Gather.All`, where the object is the thing itself: flat stone, lampcap, glowbud, cactus, frost mint, saltwort, Street Lamp | `for.wild` |
 | 5 | The ground | `BlockType`: natural Blocks that give it. A Block that is not natural counts only if nothing else gives the thing (cut sandstone) | `for.dig`, once |
-| 6 | A Mob, often | `Mob`, `GulpInside`: 1 in 3 or better | `for.often` |
+| 6 | A Mob, often | `MobDrops.LinesOf`, which has the chances (`Mob` has not), and `GulpInside`: 1 in 3 or better | `for.often` |
 | 7 | A boss | `BossPrize`: material, weapons, first and remembered. **Own line:** `Uncle.Swallows` | `for.beaten` |
 | 8 | Pots | `Finds.PotRows` up to `Finds.LastStep`, **and only with a weight above 0 in a column that a place of this game has:** `Finds.Roofline`, `UnderStreets` and those in `Lands`. The special shots in the same way | `for.pots` |
 | 9 | Chests | `Finds.ChestRows` up to `Finds.LastStep`, materials and special things of all places, brass bars, special shots. **Own line:** Grumpy Box and Low Note, whose chests only the World's Plan knows | `for.chests` |
 | 10 | A Mob, with luck | The same as 6, but rarer than 1 in 3 | `for.rare` |
-| 11 | You had it from the start | `Bag.ToStartWith`, what is worn too. **Own line:** the Snipper hammer, until 2C puts it there | `for.start` |
+| 11 | You had it from the start | `Bag.ToStartWith`, what is worn too. The Snipper hammer needs no line: since 2C it is made together with the axe | `for.start` |
 
 - **A Mob stands there once for each thing,** with its best chance. Within a row: by the Mob's number.
-- **Own line:** the acorns of the Hill Ram (`OwnOak`), often.
+- **Own line:** the acorns of the Hill Ram (`OwnOak`), often. And the Thigh Bone of Nobody's Tracks, with luck: `LinesOf` leaves it out, because only the third of a pack rolls it (`AddPackReward`). It lies in chests too, so no test for "at least one source" would miss it.
+- **Later tickets add their lines:** [2J](ticket-peg.md#11-new-items) what Peg sells and the bun, [2K](ticket-paint.md#5-the-pot-and-the-tools) brush, roller and scraper.
 - **Left out on purpose (W):** what falls out of a lost pot in a Gulp or a Loose End, the glass of a Summer Beetle's case, what you take back after building it, and that Crumb swaps for it.
 - **Chests and pots name no land (W).** The Mob beside it says more, and a land you have not seen would be a secret again.
 - **A test holds that every Item has at least one source.** Whoever adds an Item and forgets where it comes from hears it there.
@@ -115,7 +120,7 @@ In this order, the surest first:
 
 | # | Line | It is done when | Needs |
 |---:|---|---|---|
-| 1 | `Room` | Crumb lives in a room (`SavedWorld.Rooms`). Peg alone is not enough | |
+| 1 | `Room` | Crumb lives in a room (`SavedWorld.Rooms.HomeOf(ResidentKind.Crumb)`). Peg alone is not enough | |
 | 2 | `Forge` | A Forge 2 stands anywhere in this World | |
 | 3 | `OldHush` | `WorldBosses.WasBeaten(Hush.Number)` | The Belfry is in this World |
 | 4 | `RingingWood` | Somebody has been there | The place is in this World |
@@ -171,9 +176,9 @@ The Guests do not know enough: a Forge 2 may stand in a Chunk they never got. So
 
 ### 9. Opening and closing
 
-- **The list opens as the shop does:** you stand, do not heal, are within 3 Blocks of Crumb, middle to middle, and Crumb is awake and stands still. The PC looks for itself.
+- **The list opens as the shop does:** you stand, do not heal, are within 3 Blocks of Crumb, middle to middle, and Crumb is awake and stands still. The PC looks for itself, in `WorldGuest.Residents`: `Act` is none of `Stopped`, `Fallen`, `ReturnPending` and `RestorePending`, and there is no `Next` step.
 - **Exactly while it would open, the help line says so:** `help.talk`. While it is open, `help.choose` and `help.close` stand there.
-- **The list, the answer and the card close** when you close them, when you are more than 5 Blocks away, when a hit takes health from you, when you fall, **and when Crumb falls.** That Crumb fell, every PC knows from the Resident message of 2G. Nothing is lost, so nothing is kept and no line says why. Opened again, it is a new conversation.
+- **The list, the answer and the card close** when you close them, when you are more than 5 Blocks away, when a hit takes health from you, when you fall, **when Crumb falls, and when a boss wakes and Crumb is put home** ([2G](ticket-crumb.md#a-home-for-one)). Both every PC knows from the Resident message of 2G; the second by this: Crumb's feet are suddenly neither where they were nor at the `Next` step. Nothing is lost, so nothing is kept and no line says why. Opened again, it is a new conversation.
 - **The World goes on,** as in the shop.
 - **`Shops.IsBusy` is only for the open shop.** The Host does not know that somebody reads; what it does about it is section 10.
 - Only Crumb has these two. Peg has their own.
@@ -224,7 +229,7 @@ All stand in [the words of step 2](words-step-2.md#what-is-this-for).
 
 ## Slices
 
-Each can be tested, reviewed and merged alone. **The examples are those of 51a58613.** 2C (back walls, the hammer) and the Mobs in work add names to some of them, such as Stone, Timber and Brass bar: then the example grows, the rule stays.
+Each can be tested, reviewed and merged alone. **The examples are those of `merge/rooms`,** with back walls, hammer and the Mobs of the first lands. Later Mobs and recipes add names: then the example grows, the rule stays.
 
 ### Slice 1: where things come from
 
@@ -242,7 +247,9 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 | Popper | made at the Workbench · chests. **No pots:** only those of later places have one |
 | Lead pipe | Downpipe, often, **once,** though it drops it twice · chests |
 | Bouncing Boots | Lucky Gulp, often · chests · Gulp, with luck |
-| Jelly | Gulp, often · Sand Gulp, often · Great-Uncle Gulp · chests |
+| Jelly | Gulp, often · Frost Gulp, often · Sand Gulp, often · Great-Uncle Gulp · chests |
+| Ice | the ground · Frost Gulp, often · Umbrella Bat, often · chests |
+| Thigh Bone | chests · Nobody's Tracks, with luck |
 | Flower seed · Honey | Gulp, often (40 of 100) · Gulp, with luck (10 of 100) |
 | Lamp | made by hand · pots · chests · from the start |
 | Rest potion | Crumb sells it, 30. **No chest:** that row is of step 3 |
@@ -252,7 +259,8 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 | Bell bronze · Boat | Old Hush · Great-Uncle Gulp |
 | Low Note | chests |
 | Acorn | Hill Ram, often |
-| Snipper hammer | from the start; and, once 2C is merged, made at Forge 2 before it |
+| Snipper hammer | made at Forge 2 |
+| Hammer | from the start |
 
 ### Slice 2: whom you have met
 
@@ -261,6 +269,8 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 | Before | What happens | Then |
 |---|---|---|
 | A and B took part, C stood near | a Trundler is beaten | A and B have met it, C has not |
+| Four took part, and D has left the World since | it is beaten | the other three have met it |
+| A strikes a Loose End to 0 | it winds itself up | A has not met it; when the pot breaks, yes |
 | a Helper beat it, and nobody near had moved | only coins | whoever took part has met it |
 | A Summer Beetle opens its case | | all who got something have met it |
 | Old Hush is beaten | `GivePrize` for A and B | both have met him, before they choose a card |
@@ -268,6 +278,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 | A has met the Gulp | saved, opened, taken to another World | still met |
 | One copy knows the Gulp, the other the Hill Ram | the two meet | both |
 | An old character with the Doorknocker given | open | has met Old Hush, no Mob |
+| An old character with the Reel, and Old Hush's two cards still open | open | has met Old Hush |
 | An old character who only has the Reel | open | has met nobody |
 | A file with Mob number 200 | open, save | no error, and 200 is still in it |
 | The Host's own player beats a Mob | | has met it, as a Guest would |
@@ -281,7 +292,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 |---|---|---|
 | knows Button, Felt, Scrap, Timber, Paper wing, Frost mint; met the Button Thief | Button | make: Bed · swap: Paper wing, Scrap, Felt · Crumb: 3 · from: Button Thief, often; chests · **1 unknown** (Seven Coats) |
 | the same, and met Seven Coats | Button | both named, nothing unknown |
-| knows Brass bar, met nobody | Brass bar | make: Hook, Lamp post, Pearl lamp, Snipper axe, a stronger weapon, Bell pick, Dinner bell, Lamplighter brow plate, coat, boots, **in this order;** nothing unknown |
+| knows Brass bar, met nobody | Brass bar | make: Hook, Lamp post, Pearl lamp, Snipper axe, Snipper hammer, a stronger weapon, Bell pick, Dinner bell, Lamplighter brow plate, coat, boots, **in this order;** nothing unknown |
 | knows only Scrap, met nobody | Scrap | make: 8 names, from Lamp to Rope shot · swap: nothing · Crumb: 2 · from: scrap heap, pots, chests · 1 unknown |
 | comes from there by its name, never held one | Rope shot | nothing · nothing · nobody · made at the Workbench, pots, chests |
 | has held neither Thread wax nor Scrap | Rope shot | "made" is not named but counted: 1 unknown |
@@ -375,6 +386,7 @@ On the player's own PC: `CrumbTalk`, which gives the next answer with its number
 | a hit takes health from you · Armour stops all of it | closed · open |
 | you fall | closed |
 | **Crumb falls,** A and B both read | closed for both, on the Guest's PC too |
+| A boss wakes, and Crumb, who stood in his place, is put home 2 Blocks away; A and B read | closed for both |
 | Crumb falls after A heard the plain words; A asks again after the next Bright | the hint, 1 |
 | A is hit, B reads too | A's is closed, B's is open |
 
