@@ -313,7 +313,7 @@ Weapons without a number stand in [gear](gear-and-growing.md#weapons-of-kinds-th
 **33. Button Mice** · Ticking · stage 2 · drops in the Dim, the dark hours
 - **See and feel:** three clockwork mice with buttons for wheels. They squeak, nibble and hurry.
 - **Trick:** they steal. Eight bites and they unscrew one extra material from the Mob. They also fetch what lies on the ground.
-- **Thread or friend:** they run along your thread to a friend and bring what you send: a potion, blocks, anything.
+- **Thread or friend:** point at a friend and hand something over, and a mouse runs and brings it: a potion, blocks, anything. Without the mice that needs your thread on them.
 - **Show a friend because** the mice just delivered your lunch.
 
 **34. Singing Tower** · Chiming · stage 3 · crafted
@@ -683,7 +683,8 @@ Added on 2026-12-23 after QA's [coverage check](coverage.md). Paper only, first 
 | **Safe after a hit** | You cannot be hurt for **1 second**, as today. One exception: if something heavier hits you in that second, you lose **the difference**. So nobody can step on a small trap to walk through a boss's Slam |
 | **Mobs and bosses** | **Never safe.** Each swing or shot counts once for each target, whoever else is hitting. Four players and all their helpers never take hits from each other |
 | **Weapons that hit many times** | The weapon says how often: at most 5 times a second for one target, if it touches all the time (hose, flame, light). Shots that fly one by one count one by one. Shots that split share their strength |
-| **Stopping a Mob** | Whatever makes a Mob stand still, wait or skip its attack: afterwards **nothing can stop it again for 3 seconds**, whoever does it. Each weapon's own longer time holds as well. So four friends cannot freeze a fight |
+| **Stopping a Mob** | Whatever makes a Mob stand still, wait or skip its attack: afterwards **nothing can stop it again for 3 seconds**, whoever does it. Each weapon's own longer time holds as well. So four friends cannot freeze a fight. **"A small Mob"** is always one at most 2 wide and 2 high that is neither a boss nor a mini boss |
+| **"A small thrown thing"** | For every weapon that says so: a shot that a **Mob** sent off, that flies by itself and is at most 0.5 across. So far a moth of the Moth Lamp and a bee. Not: a Downpipe's water (1 wide), a burst out of the ground, a snap, a leap, and **nothing of a boss** |
 | **Being pushed** | A hit pushes you, as today. Holding a thread, you swing instead of flying off. *Stubborn* and *Soft Collar* make it less. **Nothing removes it completely**, because then standing still would be an answer |
 | **Bosses** | Are never pushed |
 | **Armour that is pierced, or lowers damage by percent** | **Left out on purpose.** One Armour number that everybody understands is enough. What "opens" a Mob is the effect Open, below |
@@ -698,7 +699,7 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 
 | Effect | What it does | Lasts | How you see it | What ends it early |
 |---|---|---|---|---|
-| **Burning** | On a Mob: about 80% of one hit, spread over the time. On you: a tenth of your health | 4 to 5 seconds | Pale flames in the owner's colour, crackling | Water; a heal |
+| **Burning** | On a Mob: about 80% of one hit, spread over the time. On you: a tenth of your health | 4 seconds, unless the weapon says otherwise | Pale flames in the owner's colour, crackling | Water; a heal |
 | **Wet** | Puts out Burning. Crackle shot jumps from one wet thing to the next | 8 | Shine and drops | Standing at a fire |
 | **Cold** | A third slower. **Wet and Cold: a small Mob freezes** into a Block you can stand on | 4 | White edge, breath | Fire |
 | **Stuck** | Wax: cannot walk, can still jump off with two presses. Burns twice as well | 3 | Strings to the ground | Jump twice; a pull on the thread |
@@ -714,6 +715,19 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 - **On screen:** small round pictures beside your health, each with a ring that runs out. Never red, pink, violet or orange, not even for Burning.
 - **To resist:** *Oilskin*, an Accessory: Wet, Cold and Stuck last half as long on you. Nothing makes you immune to all.
 - **Harder modes:** effects on players last half as long again.
+
+### Burning, exactly
+
+By the Game Designer, 2026-12-25, for [#82](https://github.com/edisonmalasan/project-lantern/issues/82). First guesses, not played.
+
+- **Each weapon has its own strength and time.** Where it names none: 80% of its plain hit over 4 seconds. Pocket Candle, Big Spark and leaping flame alike: 6 over 4 s.
+- **It hurts twice a second,** the first time after 0.5 s. After each step the whole points due by then have been taken, rounded down, so that the last step makes the sum right: 6 over 4 s is 0, 1, 2, 3, 3, 4, 5, 6.
+- **Lit again:** as strong or stronger, it begins anew, what was left of the old one is gone, and it belongs to who lit it last. A weaker one does nothing. "Strong" is damage a second.
+- **A boss** burns as strongly for half the time: 3 over 2 s.
+- **It is no hit.** It never gives Light, rings nothing, knocks nothing, pushes nothing, is no Clean Hit, and *Open* adds nothing to it.
+- **Who beat it:** a Mob that dies of it was beaten by the player whose fire it is, and they took part. The fire burns on when that player falls, or leaves.
+- **Water** puts it out: whoever is in water stops burning at once. That comes with water itself, in step 4a, and does not wait for *Wet*.
+- **On players:** nothing in steps 1 and 2 sets a player on fire. The first is the Oil barrel, in step 5. That part is built with it, with a tenth of your full health over the time.
 
 ### Special shots
 

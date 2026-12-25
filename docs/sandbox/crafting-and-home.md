@@ -528,7 +528,14 @@ Every dish also gives 5% more health. **The fun:** ten minutes at the stove feed
 | Taut potion | 2 gale poppies, 1 moth thread | Swing faster: a tenth more speed on the thread |
 | Time potion | 1 pale spring, 2 cinderwort | Your other potion and dish last twice as long |
 
-**Rest potion:** gives back 30% of your health at once, then none works for 60 seconds. So Light stays the main way to heal, and somebody without Light still has one chance.
+**Rest potion:** gives back 30% of your health at once, then none works for 60 seconds. So Light stays the main way to heal, and somebody without Light still has one chance. **Exactly** (Game Designer, 2026-12-25, for #76):
+
+- **30% of your full health,** to the nearest, halves up, never above full. At full health it is refused and stays in the bag.
+- **It works at once,** without holding anything: while you run, hang on a thread or are snared, and in the middle of a blow, which goes on. Not as a Ghost, not when you have fallen, and not in the pause menu.
+- **A heal with Light goes on,** and both count. Only if the potion fills your health does the heal end, and then it costs nothing.
+- **The 60 seconds belong to all healing potions together,** also the strong one. They run on when you fall, wake, or leave and come back while the World is open. They are over when the World closes, and when a boss's fight starts anew because everybody had fallen: each try begins the same for all.
+- **Two ways to drink:** tap R (D-pad down) for the best healing potion in the bag, wherever it lies, or take it in your hand from the quick bar and press attack. While you must wait, R shows the seconds left and uses nothing up.
+- 99 fit in one place.
 
 ### Fishing: your thread is the line
 
@@ -570,7 +577,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 | Step | What |
 |---|---|
-| 2 | The four back walls, House furniture, the Lamplighter set |
+| 2 | The four back walls, House furniture, the Lamplighter set, the Big Spoon |
 | 3 | Sewing Table; rug, curtain or flag; Brewing Shelf and with it the Rest potion you brew yourself; Tuning bell |
 | 4 | Stove, planter, jar, Chime shot, Water shot, the first two dyes, Spool, Hour hand, Plumb line, Compass Pin |
 | 5 | Bucket |
@@ -588,7 +595,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 2**
 
 - *Forge 2:* **Lamplighter lamp cage** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
-- *Workbench:* **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
+- *Workbench:* **Big Spoon** (6 cactus, 8 raw sandstone, 2 timber); **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
 - *Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Rug, curtain or flag** (3 felt, 2 moth thread); **Dark green dye** → 2 (1 patina, 1 thread wax).
 - *By hand:* **Spool (one Long Thread from anywhere)** (1 thread wax, 1 lamp oil).
 
@@ -746,9 +753,11 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Seed | 1 | any ripe plant; Angry Gardener | Planter, Pear dye, Egg in a Cup and 3 more |
 | Silt | 1 | Sunk Streets | Glass, Handful of silt, Pot of paint and 1 more |
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 9 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 49 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 50 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 9 more |
+| Cactus | 2 | Singing Dunes | Big Spoon |
+| Raw sandstone | 2 | Singing Dunes | Big Spoon |
 | Fishing bait | 2 | Salvage Crane; sold | Bite potion, Fish crumbs, Box Tide potion and 1 more |
 | Food fish | 2 | fishing; Tin Snapper | Fish on a stick, Salt fish, Cinder soup and 1 more |
 | Green bronze | 2 | Scaler, Hinge Hound | Glassblower lamp cage, Tuning bell, Trouble lamp |
@@ -775,7 +784,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Clapper leather | 3 | Old Hush | Soft Collar, Hand bell |
 | Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 29 more |
 | Cold iron ore | 3 | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porter | Cold iron |
-| Frost mint | 3 | Frost Yard | Bite potion, Heat potion, Mint ice and 5 more |
+| Frost mint | 3 | Whitewood | Bite potion, Heat potion, Mint ice and 5 more |
 | Gem | 3 | Glass Cave | House of Candles, Teleport lamps, Gem window and 7 more |
 | Ice Block | 3 | Frost Porter; Frost Yard | Mint ice, Frost shot, Ice furniture and 5 more |
 | Movers' paper | 3 | The Movers | Movers' furniture |
@@ -784,7 +793,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Oil | 3 | Oiler | Boiler Suit boots, Slick shot, Pump and pipes and 19 more |
 | Old rail | 3 | Old Tramway | Rails |
 | Salt crystal | 3 | Salt Flats | Salt fish |
-| Saltwort | 3 | Salt Flats | Steady potion, Root pie, Clearing bottle and 4 more |
+| Saltwort | 3 | Singing Dunes | Steady potion, Root pie, Clearing bottle and 4 more |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
 | Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap and 19 more |
 | Stamp | 3 | Lost Postman | Kitemaker lamp cage, Notice board, Games Post and 6 more |
