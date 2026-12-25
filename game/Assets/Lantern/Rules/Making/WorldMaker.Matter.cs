@@ -247,7 +247,7 @@ namespace Lantern.Rules
             for (int i = 0; i < recipe.ColdIronVeins; i++)
                 LayVein(chance, BlockKind.ColdIronOre, Pick(chance, recipe.ColdIronVeinSize),
                     () => new Spot(chance.Range(recipe.Edge, recipe.Width - 1 - recipe.Edge), chance.Range(recipe.Edge, recipe.HardBandRows.Most)),
-                    spot => world[spot].Kind == BlockKind.HardStone);
+                    spot => world[spot].Kind == BlockKind.HardStone && !IsInAGreatPlace(spot));
         }
 
         private void LayVein(Chance chance, BlockKind ore, int size, Func<Spot> next, Predicate<Spot> fits)

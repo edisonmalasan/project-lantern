@@ -18,6 +18,8 @@ namespace Lantern.Rules
         // Of the drawn pieces of the side lands: the row of the ground in each of their columns, and where their frame is.
         private readonly Dictionary<int, int> drawnSurface = new Dictionary<int, int>();
         private readonly HashSet<Spot> drawnFrame = new HashSet<Spot>();
+        // The room of the Mother Lode with its frame. Empty in the first World.
+        private readonly Area lode;
         // The pot in the Leaning Tower's niche: two friends reach it, one hanging from the other.
         private readonly HashSet<Spot> onlyForTwo = new HashSet<Spot>();
 
@@ -51,6 +53,15 @@ namespace Lantern.Rules
                         if (drawing.At(i, rise) == 'p' && part.Kind == SideKind.LeaningTower)
                             onlyForTwo.Add(new Spot(x, recipe.FlatRow + rise));
                     }
+                }
+                if (plan.Chambers.Find(chamber => chamber.Kind == ChamberKind.MotherLode) is Chamber cave)
+                {
+                    GreatPlace place = GreatPlace.Of(new[] { cave }, isFlipped: false, recipe.SlotColumns);
+                    lode = place.Whole;
+                    // Its frame is the same either way round.
+                    foreach ((Spot spot, char letter) in place.Cells())
+                        if (letter == 'E')
+                            drawnFrame.Add(spot);
                 }
             }
         }
@@ -274,7 +285,8 @@ namespace Lantern.Rules
 
         private string OreAmounts()
         {
-            int brass = Spots.Count(spot => world[spot].Kind == BlockKind.BrassOre);
+            // What the Mother Lode has comes on top.
+            int brass = Spots.Count(spot => world[spot].Kind == BlockKind.BrassOre && !lode.Contains(spot));
             int iron = Spots.Count(spot => world[spot].Kind == BlockKind.ColdIronOre);
             return recipe.Brass.Contains(brass) && recipe.ColdIron.Contains(iron) ? null : $"{brass} brass and {iron} cold iron";
         }
@@ -282,8 +294,10 @@ namespace Lantern.Rules
         private string ChamberSizes()
         {
             int wanted = recipe.SlotRows.Length * recipe.SlotColumns - recipe.Cellars - 1;
-            if (OpenChambers.Count() != wanted)
-                return $"{OpenChambers.Count()} chambers, not {wanted}";
+            // The Mother Lode is under one, in place of none.
+            int there = OpenChambers.Count(chamber => chamber.Kind != ChamberKind.MotherLode);
+            if (there != wanted)
+                return $"{there} chambers, not {wanted}";
             foreach (Chamber chamber in OpenChambers)
             {
                 // C67 holds it to its drawing.
@@ -304,7 +318,9 @@ namespace Lantern.Rules
         {
             foreach (Chamber chamber in plan.Chambers)
             {
-                IEnumerable<Spot> floor = Enumerable.Range(chamber.Inside.X, chamber.Inside.Width).Select(x => FloorOf(chamber, x));
+                // The upper chambers of the Great Cave are over the lower ones.
+                int floors = chamber.Kind == ChamberKind.GreatCave && recipe.SlotRowOf(chamber) > 0 ? 0 : chamber.Inside.Width;
+                IEnumerable<Spot> floor = Enumerable.Range(chamber.Inside.X, floors).Select(x => FloorOf(chamber, x));
                 foreach (Spot spot in chamber.Ledges.SelectMany(SpotsOf).Concat(floor))
                     if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))
                         return $"no way to stand on {spot} and back";

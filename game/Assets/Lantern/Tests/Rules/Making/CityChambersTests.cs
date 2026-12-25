@@ -46,21 +46,25 @@ namespace Lantern.Tests.Rules
 
         private static void CheckChambers(WorldPlan plan, string of)
         {
-            Assert.AreEqual(64, plan.Chambers.Select(chamber => (chamber.Slot, RowOf(chamber))).Distinct().Count(), of);
-            Assert.AreEqual(60, plan.Chambers.Count(chamber => !chamber.IsSmallRoom), of);
-            foreach (Chamber chamber in plan.Chambers)
+            // The Mother Lode lies under one of them.
+            Chamber[] chambers = plan.Chambers.Where(chamber => chamber.Kind != ChamberKind.MotherLode).ToArray();
+            Assert.AreEqual(64, chambers.Select(chamber => (chamber.Slot, RowOf(chamber))).Distinct().Count(), of);
+            Assert.AreEqual(60, chambers.Count(chamber => !chamber.IsSmallRoom), of);
+            foreach (Chamber chamber in chambers)
             {
                 Area inside = chamber.Inside;
                 int row = RowOf(chamber);
                 string at = $"{of}: {inside}";
                 Assert.GreaterOrEqual(row, 0, at);
-                Assert.LessOrEqual(inside.Top, Rows[row].Most, at);
                 Assert.AreEqual(row >= 2, chamber.IsUpper, at);
                 Assert.That(chamber.Slot, Is.InRange(0, 15), at);
+                // Some of the great places take more than one. They are GreatPlacesTests'.
+                if (chamber.IsGreatPlace)
+                    continue;
+                Assert.LessOrEqual(inside.Top, Rows[row].Most, at);
                 Assert.GreaterOrEqual(inside.X, 16 + 48 * chamber.Slot + 3, at);
                 Assert.LessOrEqual(inside.Right, 63 + 48 * chamber.Slot - 3, at);
-                // The great places are GreatPlacesTests'.
-                if (chamber.IsSmallRoom || chamber.IsGreatPlace)
+                if (chamber.IsSmallRoom)
                     continue;
                 Assert.That(inside.Width, Is.InRange(20, 40), at);
                 Assert.That(inside.Height, Is.InRange(8, 14), at);
@@ -207,7 +211,8 @@ namespace Lantern.Tests.Rules
                         Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, ledge.Y + 1)), $"{of}: {x}, {ledge.Y + 1}");
                 // A kind may put something up to 3 high on the floor, or let it dip by up to 4: ChamberKindsTests. A ledge is no floor.
                 (int down, int up) = chamber.Kind == ChamberKind.None ? (0, 0) : (4, 3);
-                for (int x = chamber.Inside.X; x <= chamber.Inside.Right; x++)
+                // The upper chambers of the Great Cave are over the lower ones.
+                for (int x = chamber.Inside.X; x <= chamber.Inside.Right && (chamber.Kind != ChamberKind.GreatCave || RowOf(chamber) == 0); x++)
                     Assert.IsTrue(Enumerable.Range(chamber.Floor - down, down + up + 1).Any(y =>
                         !chamber.Ledges.Exists(ledge => ledge.Contains(new Spot(x, y - 1))) && walk.ReachesAndReturns(new Spot(x, y))), $"{of}: {chamber.Kind}, {x}, {chamber.Floor}");
             }

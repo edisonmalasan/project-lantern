@@ -72,8 +72,10 @@ namespace Lantern.Rules
         /// <summary>The lowest rows of the side lands, how deep the snow and the sand lie, and how far a border strays to each side.</summary>
         public Amount SideLandsUnder = new Amount(108, 116), SnowDeep = new Amount(3, 6), SandDeep = new Amount(2, 8);
         public int BorderStrays = 8;
-        /// <summary>In which rows one stands at the doors of the ice hall and in the burrow under the tomb.</summary>
-        public Amount HallRows = new Amount(156, 165), TombRows = new Amount(156, 161);
+        /// <summary>In which rows one stands at the doors of the ice hall, in the burrow under the tomb and in the Old Mine.</summary>
+        public Amount HallRows = new Amount(156, 165), TombRows = new Amount(156, 161), MineRows = new Amount(48, 61);
+        /// <summary>And in the room of the Mother Lode, deep in the hard band.</summary>
+        public int LodeRow = 15;
         /// <summary>In the ground of each side land. With the ore never more than one Block in five that does not count for it.</summary>
         public Amount SideStonePatches = new Amount(100, 140), IcePatches = new Amount(60, 80), IcePatchWidth = new Amount(4, 9);
         /// <summary>Nothing is cut or strewn in the pocket. Crumb waits in it, one Block wide and two high.</summary>

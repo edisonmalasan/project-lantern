@@ -30,8 +30,8 @@ namespace Lantern.Tests.Rules
                 chamber.Kind != ChamberKind.None && chamber.Inside.Around(0, 3).Contains(SpotOf(x, y)));
 
             // GreatPlacesTests knows what those are made of.
-            public bool IsOfAGreatPlace(int x, int y) => Made.Plan.Chambers.Any(chamber => chamber.IsGreatPlace
-                && (chamber.Kind == ChamberKind.IceHall ? chamber.Inside.Around(2) : new Area(chamber.Inside.X, chamber.Floor - 2, 40, 16)).Contains(SpotOf(x, y)));
+            public bool IsOfAGreatPlace(int x, int y) => (greatPlaces ??= GreatPlacesTests.WholesOf(Made.World, Made.Plan)).Any(place => place.Contains(SpotOf(x, y)));
+            private Area[] greatPlaces;
 
             public BlockKind Ground => IsWhitewood ? BlockKind.FrozenSoil : BlockKind.Sandstone;
             public BlockKind Top => IsWhitewood ? BlockKind.Snow : BlockKind.Sand;

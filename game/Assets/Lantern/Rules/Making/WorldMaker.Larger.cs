@@ -30,6 +30,7 @@ namespace Lantern.Rules
             ChooseSlots(ChanceOf(46));
             ChooseGreatPlaces(ChanceOf(54));
             CutChambers(ChanceOf(4));
+            AddDeepPlaces(ChanceOf(55));
             DigPegsCellar(ChanceOf(13));
             CutWays(ChanceOf(5));
             LayBurrowFloors();

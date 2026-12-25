@@ -35,7 +35,13 @@ namespace Lantern.Rules
         /// <summary>From here on the great places, each of them drawn whole: GreatPlace.</summary>
         IceHall = 21,
         /// <summary>The chamber is the burrow that goes by under it.</summary>
-        Tomb = 22
+        Tomb = 22,
+        /// <summary>The Old Mine, one gallery for two chambers. OldMine is a chamber like others.</summary>
+        MineGallery = 23,
+        /// <summary>One cave for four chambers. The upper two are only the ways' and have no floor.</summary>
+        GreatCave = 24,
+        /// <summary>The room of the Mother Lode lies under a chamber, in place of none. Its cave counts as its inside.</summary>
+        MotherLode = 25
     }
 
     /// <summary>

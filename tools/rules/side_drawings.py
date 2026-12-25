@@ -19,7 +19,8 @@ CHAMBERS = SHEET.with_name("ticket-chamber-kinds.md")
 PLACES = SHEET.with_name("ticket-great-places.md")
 CODE = SHEET.parents[2] / "game/Assets/Lantern/Rules/Making/SideDrawings.cs"
 PLACE_CODE = CODE.with_name("PlaceDrawings.cs")
-STAMPED = ("hall", "tomb")
+# The ways of an example, which a World has elsewhere or not at all: columns and rows from and to. The code gets what is beside.
+EXAMPLES = {"lode": [(12, 15, 1, 17)], "mine": [(19, 22, 1, 10)], "cave": [(19, 22, 1, 56), (0, 7, 41, 41), (82, 89, 37, 37)]}
 SOLID = set("nzIjaAuUEwt#brv")
 NATURAL = set("nzIjaAu#")
 SAND = "a"
@@ -238,6 +239,21 @@ def places(text):
             for header, body in found]
 
 
+def without_ways(d):
+    """What the code is given of a great place."""
+    rows = [list(row) for row in d.rows]
+    for left, right, low, high in EXAMPLES.get(d.name, []):
+        for y in range(low, high + 1):
+            row = rows[d.high - y]
+            beside = row[left - 1 if left else right + 1]
+            row[left:right + 1] = [beside if cell == "-" or beside in SOLID else cell for cell in row[left:right + 1]]
+    if d.name == "lode":  # the rock over its frame
+        rows = rows[1:]
+    other = Drawing.__new__(Drawing)
+    other.__dict__ = dict(d.__dict__, rows=["".join(row) for row in rows])
+    return other
+
+
 def drawings(text):
     pattern = r"```side (.+?)\r?\n(.*?)```\s*Surface, column 0 first: `([^`]*)`"
     return [Drawing(header, body.split(), [int(n) for n in line.split()])
@@ -266,7 +282,7 @@ def main():
     print(f"{len(found)} drawings, {len(rooms)} chambers, {len(great)} great places, {len(faults)} faults")
     if "--code" in sys.argv and not faults:
         write_code(found, CODE, SHEET)
-        write_code([d for d in great if d.name in STAMPED], PLACE_CODE, PLACES)
+        write_code([without_ways(d) for d in great], PLACE_CODE, PLACES)
     return 1 if faults or not found or not rooms else 0
 
 

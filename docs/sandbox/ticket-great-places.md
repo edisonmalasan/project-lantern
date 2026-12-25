@@ -1,8 +1,8 @@
 # The great places
 
-Slice 6 of [the places](ticket-lands-places.md#the-slices), and the hall and tomb of [the lands recipe](ticket-lands-maker.md#landmarks-hall-and-tomb). Paper only: nothing was built or played. My numbers are guesses.
+Slice 6 of [the places](ticket-lands-places.md#the-slices), and the hall and tomb of [the lands recipe](ticket-lands-maker.md#landmarks-hall-and-tomb). All five are built (#73, `GreatPlace` and check C67), and nobody has played them. The numbers are guesses.
 
-Drawings read as in [the side lands](ticket-side-drawings.md): highest row first, **row 0 is the top floor Block**, a player stands in rows 1 and 2. `tools/rules/side_drawings.py` checks them: a walker without the thread goes from each way in to the others and to every chest and back. It also goes to every lamp stand. New letters: `c` chest, `v` brass ore.
+Drawings read as in [the side lands](ticket-side-drawings.md): highest row first, **row 0 is the top floor Block**, a player stands in rows 1 and 2. `tools/rules/side_drawings.py` checks them: a walker without the thread goes from each way in to the others and to every chest and back. It also goes to every lamp stand. New letters: `c` chest, `v` brass ore. **The ways in an example** (the ladder in the mine and in the cave, the shaft of the lode, the cave's two landings) are not part of the drawing: each World has its own. `--code` leaves them out.
 
 ## The ice hall, 40 x 14
 
@@ -133,9 +133,9 @@ A gallery 90 wide and 8 high through two neighbouring chambers of row 48, with r
 |---|---|
 | **Replaces** | the two chambers of row 48 in two neighbouring slots. They have no kind and no ledges of their own |
 | **Which slots** | any two neighbours not under the Great Cave and without the Lamplighter's Room |
-| **The seed chooses** | the slots, the floor's standing row (48 to 61), whether it is mirrored, and which of the two columns has the lift |
+| **The seed chooses** | the slots, the floor's standing row (48 to 61), whether it is mirrored, and which of the two columns has the lift: of these four together, one where the lift goes through no crate, hook, pot or heap |
 | **Columns** | the gallery starts 3 columns into the left slot and ends 3 before the right one's end |
-| **The lift** | straight up under the middle of the row-84 chamber of its column, to that chamber's floor. It is one way more than the crossings. Not a column whose row-84 place is the Lamplighter's Room |
+| **The lift** | straight up under the middle of the row-84 chamber of its column, to that chamber's floor. It is one way more than the crossings, and its column has no crossing between these two rows. Not a column whose row-84 place is the Lamplighter's Room |
 | **Ways** | side ways join both ends at the floor. A crossing from above may come down at the middle of either slot (columns 19 to 22 and 67 to 70), which are kept clear |
 | **Digging** | nothing is reserved |
 | **Counts** | 2 pots and 2 heaps out of the World's. No chest. Its timber (8 crate Blocks) is extra, and so are its Platforms, as all Platforms |

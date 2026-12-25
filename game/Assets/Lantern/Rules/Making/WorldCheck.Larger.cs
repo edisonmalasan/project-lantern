@@ -34,12 +34,12 @@ namespace Lantern.Rules
 
         private string GreatPlacesAsDrawn()
         {
-            foreach (ChamberKind kind in GreatPlace.Kinds)
+            foreach ((ChamberKind kind, int parts) in GreatPlace.All)
             {
                 List<Chamber> found = plan.Chambers.FindAll(chamber => chamber.Kind == kind);
-                if (found.Count != 1)
-                    return $"{found.Count} of {kind}, not 1";
-                if (!IsAsDrawn(GreatPlace.Of(found[0], isFlipped: false)) && !IsAsDrawn(GreatPlace.Of(found[0], isFlipped: true)))
+                if (found.Count != parts)
+                    return $"{found.Count} of {kind}, not {parts}";
+                if (!IsAsDrawn(GreatPlace.Of(found, isFlipped: false, recipe.SlotColumns)) && !IsAsDrawn(GreatPlace.Of(found, isFlipped: true, recipe.SlotColumns)))
                     return $"{kind} at {found[0].Inside} is not as drawn";
             }
             return null;
@@ -50,11 +50,12 @@ namespace Lantern.Rules
         {
             foreach ((Spot spot, char letter) in place.Cells())
             {
+                if (WorldMaker.FindOf(letter) is FindKind find && !plan.Finds.Exists(one => one.Kind == find && one.Spot == spot))
+                    return false;
                 if (plan.Ways.Exists(way => way.Space.Contains(spot)))
                     continue;
                 bool isPlatform = letter == '-';
-                if (isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform && world[spot].Kind != WorldMaker.KindOf(letter)
-                    || WorldMaker.FindOf(letter) is FindKind find && !plan.Finds.Exists(one => one.Kind == find && one.Spot == spot))
+                if (isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform && world[spot].Kind != WorldMaker.KindOf(letter))
                     return false;
             }
             return true;

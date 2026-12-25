@@ -100,6 +100,9 @@ namespace Lantern.Tests.Rules
 
         private static void CheckOres(MadeWorld made, List<Spot> brass, List<Spot> iron, string of)
         {
+            // The Mother Lode has more, which GreatPlacesTests knows.
+            Area[] greatPlaces = GreatPlacesTests.WholesOf(made.World, made.Plan);
+            brass = brass.Where(spot => !greatPlaces.Any(place => place.Contains(spot))).ToList();
             Assert.That(brass.Count, Is.InRange(640, 768), of);
             Assert.That(iron.Count, Is.InRange(160, 220), of);
             int[] veins = Veins(brass), ironVeins = Veins(iron);

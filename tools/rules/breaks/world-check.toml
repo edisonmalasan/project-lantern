@@ -426,7 +426,7 @@ new = ''
 [[break]]
 name = "C15: any number"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = 'if (OpenChambers.Count() != wanted)'
+old = 'if (there != wanted)'
 new = 'if (false)'
 
 [[break]]

@@ -12,11 +12,8 @@ namespace Lantern.Rules
             for (int row = 0; row < recipe.SlotRows.Length; row++)
                 for (int slot = 0; slot < recipe.SlotColumns; slot++)
                 {
-                    if (greatPlaces.TryGetValue((slot, row), out GreatPlace place))
-                    {
-                        AddGreatPlace(place, slot);
+                    if (taken.Contains((slot, row)))
                         continue;
-                    }
                     bool isCellar = cellars.Contains((slot, row)), isRoom = room == (slot, row);
                     bool isSmall = isCellar || isRoom;
                     int width = isCellar ? recipe.CellarWidth : isRoom ? recipe.RoomWidth : Pick(chance, recipe.ChamberWidth);
@@ -170,7 +167,7 @@ namespace Lantern.Rules
                 for (int slot = 0; slot + 1 < recipe.SlotColumns; slot++)
                     if (IsOnTheRoad(slot, row) || IsOnTheRoad(slot + 1, row))
                         LayRoad(ChamberAt((slot, row)), ChamberAt((slot + 1, row)));
-                    else
+                    else if (!AreOneGreatPlace(ChamberAt((slot, row)), ChamberAt((slot + 1, row))))
                         JoinNeighbours(ChamberAt((slot, row)), ChamberAt((slot + 1, row)));
 
             for (int row = 1; row < recipe.SlotRows.Length; row++)
@@ -178,7 +175,8 @@ namespace Lantern.Rules
                 var slots = new List<int>();
                 for (int slot = 0; slot < recipe.SlotColumns; slot++)
                     if (!ChamberAt((slot, row)).IsSmallRoom && !ChamberAt((slot, row - 1)).IsSmallRoom
-                        && !(row == recipe.SlotRows.Length - 1 && slot == pegSlot))
+                        && !(row == recipe.SlotRows.Length - 1 && slot == pegSlot)
+                        && !(row == 1 && (slot == liftSlot || AreOneGreatPlace(ChamberAt((slot, row)), ChamberAt((slot, row - 1))))))
                         slots.Add(slot);
                 Shuffle(chance, slots);
                 // Whoever comes down into a side land finds the road right below.
@@ -257,7 +255,8 @@ namespace Lantern.Rules
             int from = ShaftAround(upper.Middle), to = ShaftAround(lower.Middle);
             CutTunnel(Math.Min(from, to), Math.Max(from, to) + recipe.ShaftWidth - 1, crossingRow);
             CutShaft(from, crossingRow, upper.Floor - 1);
-            CutShaft(to, lower.Floor, crossingRow - 1);
+            // Into the Great Cave it goes on down to the floor.
+            CutShaft(to, lower.Kind == ChamberKind.GreatCave ? recipe.SlotRows[0].Least : lower.Floor, crossingRow - 1);
         }
 
         private int ShaftAround(int column) => column - 1;

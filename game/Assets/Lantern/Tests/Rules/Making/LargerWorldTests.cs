@@ -90,6 +90,7 @@ namespace Lantern.Tests.Rules
                     .SelectMany(chamber => SpotsOf(new Area(chamber.Inside.X, chamber.Floor - 3, chamber.Inside.Width, 3))))
                 // Peg's cellar, which CityChambersTests knows.
                 .Concat(plan.Reserved.Where(area => area.Width == 12 && area.Height == 8).SelectMany(SpotsOf)));
+            cut.UnionWith(GreatPlacesTests.WholesOf(world, plan).SelectMany(SpotsOf));
             string wrong = null;
             foreach (Spot spot in SpotsOf(new Area(0, 0, 800, 240)))
             {

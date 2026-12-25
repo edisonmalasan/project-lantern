@@ -180,13 +180,13 @@ namespace Lantern.Tests.Rules
             Assert.GreaterOrEqual(heaps.Count(heap => Math.Abs(heap.X - 400) <= 40), 6, made.Of);
             // They grow in the Meadow only.
             Assert.IsTrue(glowbuds.All(bud => bud.X >= 208 && bud.X <= 591), made.Of);
-            Area[] rooms = made.Rooms;
+            Area[] rooms = made.Rooms, greatPlaces = GreatPlacesTests.WholesOf(made.World, plan);
             foreach (Spot spot in glowbuds.Concat(heaps))
             {
                 if (heaps.Contains(spot) && rooms.Any(room => room.Contains(spot)))
                     continue;
-                // A workshop has its own: ChambersOfKindsTests.
-                if (heaps.Contains(spot) && made.ChamberOf(spot)?.Kind == ChamberKind.Workshop)
+                // A workshop has its own, and the Old Mine: ChambersOfKindsTests and GreatPlacesTests.
+                if (heaps.Contains(spot) && (made.ChamberOf(spot)?.Kind == ChamberKind.Workshop || greatPlaces.Any(place => place.Contains(spot))))
                     continue;
                 Assert.IsTrue(made.IsOnTheGrass(spot), $"{made.Of}: {spot}");
                 Assert.IsFalse(plan.Reserved.Any(place => place.Contains(spot)), $"{made.Of}: {spot} is in a reserved place");
@@ -208,7 +208,8 @@ namespace Lantern.Tests.Rules
         {
             WorldPlan plan = made.Plan;
             Spot[] pots = made.All(FindKind.Pot);
-            foreach (Chamber chamber in made.Open.Where(chamber => chamber.Kind != ChamberKind.Tomb))
+            // Those of the great places are GreatPlacesTests'.
+            foreach (Chamber chamber in made.Open.Where(chamber => !chamber.IsGreatPlace))
                 Assert.GreaterOrEqual(pots.Count(chamber.Inside.Contains), 2, $"{made.Of}: {chamber.Inside}");
             foreach (Area room in made.Rooms)
                 Assert.IsTrue(pots.Count(room.Contains) == 2 || plan.Finds.Count(find => room.Contains(find.Spot)) == room.Width, $"{made.Of}: {room}");
