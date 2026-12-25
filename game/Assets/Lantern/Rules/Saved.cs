@@ -176,7 +176,7 @@ namespace Lantern.Rules
                 known.Add(worn.Value.Kind);
         }
 
-        internal byte[] PackKnown() => PackedRecord.Write(KnownMark, writer =>
+        public byte[] PackKnown() => PackedRecord.Write(KnownMark, writer =>
         {
             writer.Write(known.Count);
             foreach (ItemKind kind in known)

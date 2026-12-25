@@ -129,7 +129,7 @@ namespace Lantern.Rules
         internal void Buys(Guid character, ItemKind kind, long day) =>
             bought[(character, kind)] = (day, Bought(character, kind, day) + 1);
 
-        internal byte[] Pack() => PackedRecord.Write(Mark, writer =>
+        public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {
             writer.Write(bought.Count);
             foreach (KeyValuePair<(Guid Who, ItemKind Kind), (long Day, int Count)> one in bought)
