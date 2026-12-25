@@ -333,8 +333,8 @@ new = "of == 99 ? HitTarget.Boss(target.Number)"
 [[break]]
 name = "all boxes see what the first one saw"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {\n                // Anew for each: the fist before may have changed what is there.\n                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();"
-new = "List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();\n            foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {"
+old = "foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {\n                // Anew for each: the fist before may have changed what is there.\n                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);\n                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee(from);"
+new = "List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();\n            foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {\n                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);"
 
 [[break]]
 name = "a fist looks anew whose part it is"

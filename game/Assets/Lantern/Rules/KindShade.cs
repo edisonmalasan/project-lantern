@@ -61,7 +61,7 @@ namespace Lantern.Rules
         {
             float top = bird.Y + Line.Height / 2, bottom = top - Line.Height;
             if (world != null)
-                for (int y = (int)Math.Ceiling(top) - 1; y >= bottom; y--)
+                for (int y = (int)Math.Ceiling(top) - 1; y >= Math.Floor(bottom); y--)
                     for (int x = (int)Math.Floor(bird.X - 0.5f); x < bird.X + 0.5f; x++)
                         if (world[new Spot(x, y)].IsSolid)
                             bottom = Math.Min(top, y + 1);
