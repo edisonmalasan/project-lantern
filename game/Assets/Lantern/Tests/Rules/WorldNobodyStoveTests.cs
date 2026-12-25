@@ -235,6 +235,118 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OnlyPart0OfTheSlamHurtsSoThatItHitsOnce()
+        {
+            Pc reed = ByHisStove();
+            WaitFor(() => reed.Guest.Attacks.ContainsKey(NobodyHome.Number));
+            BossAttack slam = reed.Guest.Attacks[NobodyHome.Number];
+            Fight(1.1);
+            int before = Life(1).Health;
+
+            reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, slam.Number, 1), now, reed.Body);
+            Fight(0.3);
+            Assert.AreEqual(before, Life(1).Health, "a part alone");
+
+            reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, slam.Number), now, reed.Body);
+            reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, slam.Number, 1), now, reed.Body);
+            reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, slam.Number, 2), now, reed.Body);
+            Fight(0.3);
+            Assert.AreEqual(before - 40, Life(1).Health, "nor a part after the true hit");
+        }
+
+        [Test]
+        public void TheGroundUnderAChestDoesNotBreak()
+        {
+            Pc reed = ByHisStove();
+            foreach (int column in new[] { 8, 11, 12 })
+                truth[At(column, 0)] = truth[At(column, 0)].Placed(BlockKind.Timber, BlockShape.Platform);
+            var chest = new WorldObject(ItemKind.Chest, At(11, 1));
+            objects.Put(chest);
+            chest.Chest.Put(0, new Stack(ItemKind.Brick, 7));
+
+            WaitFor(() => reed.Guest.Attacks.ContainsKey(NobodyHome.Number));
+            WaitForTheOpenStove();
+            Fight(0.3);
+
+            Assert.AreEqual(BlockKind.None, truth[At(8, 0)].Kind, "the free Platform breaks");
+            Assert.AreEqual((BlockShape.Platform, BlockShape.Platform), (truth[At(11, 0)].Shape, truth[At(12, 0)].Shape));
+            Assert.AreNotEqual(BlockKind.None, truth[At(11, 0)].Kind);
+            Assert.AreNotEqual(BlockKind.None, truth[At(12, 0)].Kind);
+            Assert.AreSame(chest, objects[At(11, 1)]);
+            Assert.AreEqual(new Stack(ItemKind.Brick, 7), chest.Chest[0]);
+        }
+
+        [Test]
+        public void TwoHoldersAndOneLetsGoInTheExtraTimeItStaysOpenForTheOther()
+        {
+            Pc reed = ByHisStove();
+            Pc wick = Comes(2, ByTheStove + 2);
+            WaitFor(() => !IsStoveOpen());
+            WaitForTheOpenStove();
+            double opened = now;
+            reed.Guest.Hold(OnTheStove, reed.Body);
+            wick.Guest.Hold(OnTheStove, wick.Body);
+            Fight(1.7);
+
+            reed.Guest.LetGo(reed.Body);
+            Fight(0.5);
+            Assert.IsTrue(IsStoveOpen());
+
+            Assert.AreEqual(1.2 + 2, WhenTrue(() => !IsStoveOpen()) - opened, 0.05);
+        }
+
+        [Test]
+        public void TheOnlyHolderFallsOrLeavesInTheExtraTimeAndItShutsAtOnce([Values] bool leaves)
+        {
+            ByHisStove();
+            Pc wick = Comes(2, ByTheStove + 2);
+            WaitFor(() => !IsStoveOpen());
+            WaitForTheOpenStove();
+            double opened = now;
+            wick.Guest.Hold(OnTheStove, wick.Body);
+            Fight(1.7);
+            Assert.IsTrue(IsStoveOpen());
+
+            if (leaves)
+                Leave(wick);
+            else
+                host.Hurt(2, 1000, HurtFrom.Boss);
+
+            Assert.AreEqual(1.7, WhenTrue(() => !IsStoveOpen()) - opened, 0.1);
+        }
+
+        [Test]
+        public void WhatBurnsSitsOrSticksOnTheStoveIsGoneWhenItShuts()
+        {
+            Pc reed = ByHisStove(1, ItemKind.PocketCandle, ItemKind.UnderGlass, ItemKind.Icicle);
+            WaitForTheOpenStove();
+            HitTarget stove = Stove;
+            reed.Guest.Hold(OnTheStove, reed.Body);
+            for (int stab = 0; stab < 4; stab++)
+            {
+                Hit(reed, Swing(reed, ItemKind.Icicle), stove);
+                Fight(0.3);
+            }
+            Hit(reed, Swing(reed, ItemKind.UnderGlass), stove);
+            SetsAlight(reed, stove);
+            Fight(0.3);
+            Assert.AreEqual((1, stove, 1), (host.Weapons.Marks.SplintersIn(stove).Count, host.Jars.Single().On, reed.Guest.BossFires.Count),
+                "all three are on it");
+
+            WaitFor(() => !IsStoveOpen());
+            int health = Home.Health;
+            Fight(0.3);
+
+            Assert.IsEmpty(host.Weapons.Marks.SplintersIn(stove));
+            Assert.IsEmpty(reed.Guest.Marks.SplintersIn(stove));
+            Assert.IsEmpty(host.Jars);
+            Assert.IsEmpty(reed.Guest.Jars);
+            Assert.IsEmpty(reed.Guest.BossFires);
+            Fight(6);
+            Assert.AreEqual(health, Home.Health);
+        }
+
+        [Test]
         public void APlacedPlatformBreaksAndFallsAsAThing()
         {
             OpenTheCrookedHouse();
@@ -338,6 +450,12 @@ namespace Lantern.Tests.Rules
         public void WhenHisHealthIsGoneHeIsBeatenAndTheShuttersOpen()
         {
             Pc reed = ByHisStove();
+            // To build in the left doorway with afterwards, from outside.
+            truth[At(0, 2)] = new Block(BlockKind.None);
+            truth[At(-1, 2)] = new Block(BlockKind.Stone);
+            Pc builder = JoinedHere(9, house.Whole.X - 2, With(new Stack(ItemKind.Brick, 9)));
+            Stand(builder, -1.5f);
+            WaitFor(() => !IsStoveOpen());
             WaitForTheOpenStove();
             reed.Guest.Hold(OnTheStove, reed.Body);
             host.SetBoss(Home.With(10, 0));
@@ -353,6 +471,11 @@ namespace Lantern.Tests.Rules
             AssertShut(1, false);
             Assert.IsEmpty(loose.Ids, "nothing is given yet");
             Assert.IsTrue(harbour.Bosses.IsStillToLeave(NobodyHome.Number), "what the win leaves comes with slice 7");
+            Assert.IsFalse(host.KeepsMobsOut(InHouse(12)), "the fight is over");
+            Play(1);
+            builder.Guest.Place(10, At(0, 2), BlockShape.Full, builder.Body, Nobody);
+            Play(1);
+            Assert.AreEqual(BlockKind.Brick, truth[At(0, 2)].Kind, "and the doorway is theirs again");
 
             Use(Reopened(harbour));
             TheDimBegins();
