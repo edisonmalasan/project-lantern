@@ -87,7 +87,7 @@ namespace Lantern.Rules
             [LandKind.LongMeadow] = new MobList
             {
                 Day = new MobShare[] { (MobKind.Gulp, 65), (MobKind.HillRam, 35) },
-                Night = new MobShare[] { (MobKind.Gulp, 30), (MobKind.Crowcoat, 35) },
+                Night = new MobShare[] { (MobKind.Gulp, 30), (MobKind.Crowcoat, 35), (MobKind.DandelionOwlet, 35) },
                 Below = new MobShare[] { (MobKind.ChimneyMole, 60), (MobKind.Gulp, 40) },
                 Rare = new[] { (MobKind.LuckyGulp, new[] { MobTime.Day, MobTime.Night, MobTime.Below }) }
             }

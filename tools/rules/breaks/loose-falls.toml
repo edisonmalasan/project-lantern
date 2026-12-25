@@ -369,8 +369,8 @@ new = "falls.IsInTheWay(spot)"
 [[break]]
 name = "a lamp needs no more room than a box"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "what == LeftThing.Lamp ? StreetLamp.Spots : 2"
-new = "2"
+old = "what == LeftThing.Lamp ? StreetLamp.Spots : what"
+new = "what == LeftThing.Lamp ? 2 : what"
 
 [[break]]
 name = "what it kept stays in the air when it goes"

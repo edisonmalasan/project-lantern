@@ -12,16 +12,16 @@ namespace Lantern.Rules
         private static readonly BlockType[] all =
         {
             new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true),
-            new BlockType(BlockKind.Frame, 'E', Ground.Shell, null),
-            new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true),
-            new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true, falls: true),
-            new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt, isNatural: true),
-            new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform),
-            new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.BrassOre, isNatural: true),
-            new BlockType(BlockKind.HardStone, 'h', Ground.Firm, 3, ItemKind.HardStone, isNatural: true),
-            new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 3, ItemKind.ColdIronOre, isNatural: true),
-            new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform),
-            new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick),
+            new BlockType(BlockKind.Frame, 'E', Ground.Shell, null) { Head = PondHead.Heavy },
+            new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true) { Head = PondHead.Heavy },
+            new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true, falls: true) { Head = PondHead.Heavy },
+            new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt, isNatural: true) { Head = PondHead.Sticky },
+            new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform) { Head = PondHead.Plank },
+            new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.BrassOre, isNatural: true) { Head = PondHead.Heavy },
+            new BlockType(BlockKind.HardStone, 'h', Ground.Firm, 3, ItemKind.HardStone, isNatural: true) { Head = PondHead.Heavy },
+            new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 3, ItemKind.ColdIronOre, isNatural: true) { Head = PondHead.Heavy },
+            new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform) { Head = PondHead.Plank },
+            new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick) { Head = PondHead.Heavy },
             new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true),
             new BlockType(BlockKind.MeadowSoil, 'd', Ground.Firm, 1, ItemKind.MeadowSoil, isNatural: true),
             new BlockType(BlockKind.Snow, 'n', Ground.Loose, 1, ItemKind.Snow, isNatural: true),
@@ -59,6 +59,9 @@ namespace Lantern.Rules
 
         /// <summary>The ground itself and what lies in it, whose corners the World maker cuts off.</summary>
         public readonly bool IsNatural;
+
+        /// <summary>What it makes of a Pond on a Stick that hits it.</summary>
+        public PondHead Head { get; private set; }
 
         private BlockType(BlockKind kind, char letter, Ground ground, int? hardness, ItemKind gives = ItemKind.None,
             ItemKind givesAsPlatform = ItemKind.None, bool letsLightThrough = false, bool isNatural = false, bool falls = false)

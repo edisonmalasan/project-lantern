@@ -108,7 +108,9 @@ namespace Lantern.Rules
         FirCone = 96,
         Cactus = 97,
         FrostMint = 98,
-        Saltwort = 99
+        Saltwort = 99,
+        DandelionDown = 100,
+        RoundEyes = 101
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -241,7 +243,9 @@ namespace Lantern.Rules
             new Item(ItemKind.FirCone, "Fir cone", ItemGroup.Material, 2, Many),
             new Item(ItemKind.Cactus, "Cactus", ItemGroup.Material, 2, Many),
             new Item(ItemKind.FrostMint, "Frost mint", ItemGroup.Material, 3, Many),
-            new Item(ItemKind.Saltwort, "Saltwort", ItemGroup.Material, 3, Many)
+            new Item(ItemKind.Saltwort, "Saltwort", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some)
         };
 
         public readonly ItemKind Kind;
@@ -257,7 +261,7 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
-                or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
+                or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
         };

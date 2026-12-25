@@ -1,0 +1,213 @@
+# What Little Uncle makes of a hole (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "he fills rows of 7"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'MostWide = 6,'
+new = 'MostWide = 7,'
+
+[[break]]
+name = "he rises 13 rows"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'MostDeep = 12;'
+new = 'MostDeep = 13;'
+
+[[break]]
+name = "he is poured 9 Blocks off"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'Within = 8f;'
+new = 'Within = 9f;'
+
+[[break]]
+name = "the guard needs only two rows"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'GuardHigh = 3f'
+new = 'GuardHigh = 2f'
+
+[[break]]
+name = "the ball is smaller"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'BallSize = 1.5f'
+new = 'BallSize = 1f'
+
+[[break]]
+name = "a guard stands in a Block"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'fits == LittleShape.Guard && IsFree(world, Above(GuardWide, GuardHigh))'
+new = 'fits == LittleShape.Guard'
+
+[[break]]
+name = "a ball stands in a Block"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'fits == LittleShape.Ball && IsFree(world, Above(BallSize, BallSize))'
+new = 'fits == LittleShape.Ball'
+
+[[break]]
+name = "no bridge"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = ' || fits == LittleShape.Bridge)'
+new = ')'
+
+[[break]]
+name = "a guard out of a hole 3 wide"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'wide >= 1 && wide <= 2 && deep >= 3'
+new = 'wide >= 1 && wide <= 3 && deep >= 3'
+
+[[break]]
+name = "a guard out of a hole 2 deep"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'wide <= 2 && deep >= 3'
+new = 'wide <= 2 && deep >= 2'
+
+[[break]]
+name = "a ball out of a hole 1 by 1"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'wide >= 2 && wide <= 3'
+new = 'wide >= 1 && wide <= 3'
+
+[[break]]
+name = "a ball out of a hole 4 by 4"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'wide >= 2 && wide <= 3'
+new = 'wide >= 2 && wide <= 4'
+
+[[break]]
+name = "a ball out of any hole 3 wide"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = '&& deep == wide'
+new = ''
+
+[[break]]
+name = "a bridge 2 long"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'wide >= 3 && wide <= MostWide'
+new = 'wide >= 2 && wide <= MostWide'
+
+[[break]]
+name = "the guard stands on the first column"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'Mouth.X + MouthWide / 2f'
+new = 'Mouth.X + 0.5f'
+
+[[break]]
+name = "the guard stands in the mouth"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'Mouth.Y + 1 + height / 2f'
+new = 'Mouth.Y + height / 2f'
+
+[[break]]
+name = "he does not run to the left"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = '&& IsFree(world, first - 1, row))'
+new = '&& false)'
+
+[[break]]
+name = "he does not run to the right"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = '&& IsFree(world, last + 1, row))'
+new = '&& false)'
+
+[[break]]
+name = "a row of any width holds him"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'bool holds = last - first < MostWide;'
+new = 'bool holds = true;'
+
+[[break]]
+name = "nothing has to be under him"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'holds = !IsFree(world, x, row - 1) || x >= heldFrom && x <= heldTo;'
+new = 'holds = true;'
+
+[[break]]
+name = "he does not lie on himself"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = ' || x >= heldFrom && x <= heldTo'
+new = ''
+
+[[break]]
+name = "the row below holds everywhere"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'x >= heldFrom && x <= heldTo'
+new = 'deep > 0'
+
+[[break]]
+name = "the last row is the width"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'wide = Math.Max(wide, last - first + 1);'
+new = 'wide = last - first + 1;'
+
+[[break]]
+name = "he rises in the first column only"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = '''for (int x = first; x <= last; x++)
+                if (IsFree(world, x, row) &&'''
+new = '''for (int x = first; x <= first; x++)
+                if (IsFree(world, x, row) &&'''
+
+[[break]]
+name = "he rises on the left if he can"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = ' && !(next is int best && Math.Abs(best - from) <= Math.Abs(x - from))'
+new = ' && next == null'
+
+[[break]]
+name = "the mouth is where he was poured"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'from.Y + Math.Max(deep - 1, 0)'
+new = 'from.Y'
+
+[[break]]
+name = "what is pointed at in the air is where he is"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'while (IsFree(world, column, row - 1))'
+new = 'while (false)'
+
+[[break]]
+name = "pointing into the ground finds nothing"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'row <= pointed + GrumpyBoxes.Higher && !IsFree'
+new = 'false && !IsFree'
+
+[[break]]
+name = "pointing deep into the ground finds its top"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'row <= pointed + GrumpyBoxes.Higher && '
+new = ''
+
+[[break]]
+name = "he is poured into a Block"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'IsFree(world, spot.X, spot.Y) && spot.Y > 0'
+new = 'spot.Y > 0'
+
+[[break]]
+name = "he is poured into the air"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'spot.Y > 0 && !IsFree(world, spot.X, spot.Y - 1)'
+new = 'spot.Y > 0'
+
+[[break]]
+name = "he is poured on the end of the World"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = ' && spot.Y > 0'
+new = ''
+
+[[break]]
+name = "the Host allows for nothing"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = 'Within + slack'
+new = 'Within'
+
+[[break]]
+name = "a Platform is ground"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = '!world[new Spot(x, y)].IsSolid'
+new = '!world[new Spot(x, y)].CarriesFeet'
+
+[[break]]
+name = "two holes that differ are the same"
+file = "game/Assets/Lantern/Rules/LittleHole.cs"
+old = '&& Mouth.Equals(other.Mouth) && MouthWide == other.MouthWide && Shape == other.Shape'
+new = '&& Mouth.Equals(other.Mouth)'
