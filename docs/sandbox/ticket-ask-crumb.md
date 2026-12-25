@@ -13,7 +13,7 @@ Written 2026-12-25 by the Writer (AI), for the Producer. **Not reviewed yet, and
 | For | What | How it stands |
 |---|---|---|
 | Slices 1 and 2 | Nothing but `next-playtest` | can begin now |
-| Slice 3 | `Prices`, `Known` and the rule of the swap: slices 1 and 3 of 2H | after them |
+| Slice 3 | `Prices`, `Known` and the rule of the swap: slices 1 to 3 of 2H | after them |
 | Slice 4 | Who lives in which room: `SavedWorld.Rooms`, slice 2 of 2F | after it |
 | Slice 5 | Slice 4 | |
 
@@ -172,7 +172,7 @@ The Guests do not know enough: a Forge 2 may stand in a Chunk they never got. So
 | `Been`: which of the two places somebody has found | With the **World** |
 | Where you are in a conversation, how many fights were lost | Never |
 
-One new version of `SaveFile` for both: the Producer gives the number at the merge. One file of the old version stays in `SavesTests`. An older World: nobody has been anywhere.
+**Both come into the file in slice 2, under one new version of `SaveFile`,** also `Been`, which only slice 4 fills: two formats must never have the same version. The Producer gives the number at the merge. One file of the old version stays in `SavesTests`. An older World: nobody has been anywhere.
 
 ### 11. Every line of text
 
@@ -224,7 +224,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 
 ### Slice 2: whom you have met
 
-`SavedCharacter.Met`, the two places where the Host adds to it, and the first half of the save.
+`SavedCharacter.Met`, the two places where the Host adds to it, and both parts of the save, `SavedWorld.Been` still empty.
 
 | Before | What happens | Then |
 |---|---|---|
@@ -238,6 +238,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 | An old character with the Doorknocker given | open | has met Old Hush, no Mob |
 | An old character who only has the Reel | open | has met nobody |
 | A file with Mob number 200 | open, save | no error, and 200 is still in it |
+| The Host's own player beats a Mob | | has met it, as a Guest would |
 | Somebody gives A a Doorknocker | | A has not met Old Hush |
 
 ### Slice 3: the card
@@ -265,7 +266,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of 51a58
 
 ### Slice 4: which line, and saying it
 
-`Advice` on the Host, `SavedWorld.Been`, the message, the second half of the save. The two places are given by the test.
+`Advice` on the Host, the message, and what fills `SavedWorld.Been`. The two places are given by the test.
 
 | The World | Line | Rumours |
 |---|---|---|
@@ -325,4 +326,4 @@ The letter box and Dot's notice board · the notebook · asking about any thing 
 ## For the Producer
 
 1. **One number:** the Host's message `Advice`. No request.
-2. **2H and 2I both add to the character's file.** If 2H is not merged when slice 2 is ready, one `SaveFile` version could serve both.
+2. **2H and 2I both add to the character's file.** If 2H is not merged when slice 2 is ready, one `SaveFile` version could serve both, but only if they are merged together.
