@@ -322,14 +322,16 @@ namespace Lantern.Tests.Rules
             WaitForTheOpenStove();
             HitTarget stove = Stove;
             reed.Guest.Hold(OnTheStove, reed.Body);
+            Hit(reed, Swing(reed, ItemKind.UnderGlass), stove);
+            Fight(0.4);
+            SetsAlight(reed, stove);
+            Fight(0.4);
+            // The splinter last: the next blow would take it out again.
             for (int stab = 0; stab < 4; stab++)
             {
                 Hit(reed, Swing(reed, ItemKind.Icicle), stove);
                 Fight(0.3);
             }
-            Hit(reed, Swing(reed, ItemKind.UnderGlass), stove);
-            SetsAlight(reed, stove);
-            Fight(0.3);
             Assert.AreEqual((1, stove, 1), (host.Weapons.Marks.SplintersIn(stove).Count, host.Jars.Single().On, reed.Guest.BossFires.Count),
                 "all three are on it");
 
@@ -482,7 +484,8 @@ namespace Lantern.Tests.Rules
             Comes(1, 9);
             Play(1);
             Assert.AreEqual(BossPhase.Beaten, Home.Phase);
-            AssertShut(0, false);
+            // The other one: the Brick stands in this one now.
+            AssertShut(1, false);
         }
     }
 }
