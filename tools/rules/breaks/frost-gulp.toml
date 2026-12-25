@@ -249,8 +249,8 @@ new = "away >= nearest"
 [[break]]
 name = "Blocks of ice are not slippery"
 file = "game/Assets/Lantern/Rules/IceStrip.cs"
-old = ".Kind == BlockKind.Ice)"
-new = ".Kind == BlockKind.Snow)"
+old = ".Kind is BlockKind.Ice or BlockKind.ClearIce"
+new = ".Kind is BlockKind.Snow or BlockKind.ClearIce"
 
 [[break]]
 name = "a strip is slippery on every row"

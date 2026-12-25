@@ -561,6 +561,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AMobSlidesOnAGulpsStripOnBothPcs()
+        {
+            Pc reed = Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161.4f));
+            Play(0.3);
+            var body = new Body(162.5f, Ground + 0.5f, 1, 1);
+            Assert.AreEqual(163.5f, Ice.MobStopsAt(truth, body, true, host.Ice));
+            Assert.AreEqual(163.5f, Ice.MobStopsAt(reed.Guest.World, body, true, reed.Guest.Ice));
+        }
+
+        [Test]
         public void ItsIceIsThereForAllAndForWhoeverComesLaterAndLastsTwentySeconds()
         {
             Pc reed = Joined(1);
