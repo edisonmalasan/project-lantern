@@ -489,9 +489,9 @@ saved.Finds, null, saved.Id'''
 name = "the World has its own id"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-saved.Plan, saved.Id, saved.Rooms)'''
+saved.Plan, saved.Id, saved.Rooms, saved.Residents)'''
 new = '''
-saved.Plan, default, saved.Rooms)'''
+saved.Plan, default, saved.Rooms, saved.Residents)'''
 
 [[break]]
 name = "the surface of the Sunk City is the Roofline"

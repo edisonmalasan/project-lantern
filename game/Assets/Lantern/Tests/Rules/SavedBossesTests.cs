@@ -18,8 +18,9 @@ namespace Lantern.Tests.Rules
         private static readonly string Name = Harbour.ToString("N") + ".world";
         private const int Newer = 9;
 
-        // Version 10: and nobody lives in a room.
-        private static readonly byte[] NoRooms = Part(new SavedWorld(Harbour, "Old Harbour", new World(40, 35)).Rooms.Pack()).ToArray();
+        // Nobody lives in a room, and the World has no Resident find.
+        private static readonly byte[] NoRooms = Part(new SavedWorld(Harbour, "Old Harbour", new World(40, 35)).Rooms.Pack())
+            .Concat(Part(new WorldResidents().Pack())).ToArray();
 
         /// <summary>How a World's file ends in its first hour when no boss has lost, before the check number.</summary>
         internal static readonly byte[] NoneYet = new byte[8].Concat(Part(new WorldBosses(new WorldClock()).Pack())).Concat(new byte[4]).Concat(NoRooms).ToArray();

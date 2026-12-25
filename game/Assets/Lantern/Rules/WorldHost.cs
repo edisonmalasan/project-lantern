@@ -184,7 +184,7 @@ namespace Lantern.Rules
         /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
             Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null,
-            WorldFinds finds = null, WorldPlan plan = null, Guid id = default, WorldRooms rooms = null)
+            WorldFinds finds = null, WorldPlan plan = null, Guid id = default, WorldRooms rooms = null, WorldResidents residents = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -197,6 +197,8 @@ namespace Lantern.Rules
             this.id = id;
             this.rooms = rooms ?? new WorldRooms(world, objects, new WorldClock());
             this.rooms.IsBossPlace = IsBossPlace;
+            this.residents = residents ?? WorldResidents.From(plan, world, objects, this.rooms);
+            objects.Removed += (it, kept) => checkPocket = true;
             regrowth = new Regrowth(objects, plan);
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
@@ -215,7 +217,7 @@ namespace Lantern.Rules
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
         public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
             : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
-                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms) { }
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents) { }
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
@@ -388,6 +390,7 @@ namespace Lantern.Rules
             GroundGoesBack();
             Tell(falls.Step(clock));
             LetPlantsGrow(passed);
+            RetryPocket();
             TellLoose();
             EndThreadsOnWhatIsGone();
             TakeOldCoins();
@@ -1207,6 +1210,7 @@ namespace Lantern.Rules
         {
             falls.Changed(spot, clock);
             rooms.ChangedAt(spot);
+            checkPocket = true;
             byte[] message = null;
             foreach (Guest guest in Everybody())
                 if (guest != knows && guest.Has(Chunk.Of(spot)))

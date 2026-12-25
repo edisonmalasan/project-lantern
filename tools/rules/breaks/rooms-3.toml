@@ -100,8 +100,8 @@ new = ''
 [[break]]
 name = "the World's own rooms are not used"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'saved.Id, saved.Rooms)'
-new = 'saved.Id)'
+old = 'saved.Id, saved.Rooms, saved.Residents)'
+new = 'saved.Id, null, saved.Residents)'
 
 [[break]]
 name = "shutting a card may come too often"

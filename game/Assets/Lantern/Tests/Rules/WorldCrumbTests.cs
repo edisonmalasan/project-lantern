@@ -25,6 +25,68 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == 136));
             Assert.Less(reed.ToGuest.Sent.FindIndex(message => message[0] == 136),
                 reed.ToGuest.Sent.FindIndex(message => message[0] == 66));
+            Assert.AreEqual(Baker, reed.Guest.Residents[ResidentKind.Crumb].Feet);
+            Pc wick = JoinedHere(2, 164, With());
+            Assert.AreEqual(ResidentAct.Stopped, wick.Guest.Residents[ResidentKind.Crumb].Act);
+            Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == 136));
+        }
+
+        [Test]
+        public void TheFirstThreeKnocksRepeatAndLeanTheFlameEvenWhenMuted()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1, 163.5f);
+            var ear = new ResidentListener();
+            var start = new Body(163.5f, Ground + 10, 1, 2);
+            ResidentKnock? Hear(double time) => ear.Listen(reed.Guest.Residents.Values, start, time);
+            Assert.IsNull(Hear(239.99));
+            ResidentKnock first = Hear(240).Value;
+            Assert.AreEqual((ResidentKind.Crumb, 0f, -1f, true), (first.Kind, first.X, first.Y, first.First));
+            Assert.AreEqual(0.7975, first.Gain, 1e-5);
+            Assert.IsNull(Hear(240));
+            Assert.IsNull(Hear(240.29));
+            Assert.IsFalse(Hear(240.3).Value.First);
+            Assert.IsNull(Hear(240.59));
+            Assert.IsFalse(Hear(240.61).Value.First);
+            Assert.IsNull(Hear(243.99));
+            Assert.IsFalse(Hear(244).Value.First);
+        }
+
+        [Test]
+        public void OnlyTheNearestStoppedOneKnocksUpToFortyBlocksThroughStone()
+        {
+            var crumb = new ResidentState(ResidentKind.Crumb, ResidentAct.Stopped, Baker);
+            var peg = new ResidentState(ResidentKind.Peg, ResidentAct.Stopped, new Spot(167, Ground));
+            ResidentKnock? At(float x, params ResidentState[] all) =>
+                new ResidentListener().Listen(all, new Body(x, Ground + 1, 1, 2), 240);
+            Assert.IsNull(At(123.49f, crumb));
+            Assert.AreEqual(0.1, At(123.5f, crumb).Value.Gain, 1e-5);
+            Assert.AreEqual(1, At(163.5f, crumb).Value.Gain);
+            Assert.AreEqual(1, At(123.5f, crumb).Value.X);
+            Assert.AreEqual(-1, At(203.5f, crumb).Value.X);
+            Assert.AreEqual(ResidentKind.Crumb, At(165.5f, peg, crumb).Value.Kind);
+            Assert.AreEqual(ResidentKind.Peg, At(166, crumb, peg).Value.Kind);
+            Assert.IsNull(At(163.5f, new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, Baker)));
+        }
+
+        [Test]
+        public void TheStoppedBakerAndTheBlockBelowStayUntilWaking()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1, 163.5f);
+            foreach (Spot spot in new[] { Baker, new Spot(163, Ground + 1), new Spot(163, Ground - 1) })
+                Assert.AreEqual(Refusal.Protected, reed.Guest.Dig(spot, reed.Body));
+            Assert.AreNotEqual(Refusal.None, reed.Guest.Gather(Baker, reed.Body));
+            Assert.AreEqual(ObjectKind.Crumb, objects[Baker].Kind);
+            Assert.IsFalse(objects.IsProtected(new Spot(162, Ground - 1)));
+        }
+
+        [Test]
+        public void AWorldWithNoFindHasNoBakerOrKnock()
+        {
+            Pc reed = Joined(1);
+            Assert.IsEmpty(reed.Guest.Residents);
+            Assert.IsNull(new ResidentListener().Listen(reed.Guest.Residents.Values, reed.Body, 240));
         }
     }
 }

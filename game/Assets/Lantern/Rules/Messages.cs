@@ -132,7 +132,8 @@ namespace Lantern.Rules
         Ball = 127,
         Face = 130,
         DoorReport = 131,
-        Jars = 134
+        Jars = 134,
+        Resident = 136
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>

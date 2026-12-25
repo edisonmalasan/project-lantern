@@ -34,7 +34,8 @@ namespace Lantern.Rules
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 10;
+        private const byte ResidentVersion = 12;
+        private const byte Version = ResidentVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -180,6 +181,7 @@ namespace Lantern.Rules
             world.Bosses.WriteGrounds(writer);
             world.Bosses.WriteToStand(writer);
             WritePart(writer, world.Rooms.Pack());
+            WritePart(writer, world.Residents.Pack());
             return bytes.ToArray();
         }
 
@@ -337,6 +339,8 @@ namespace Lantern.Rules
                 saved.Bosses.ReadToStand(reader, world, saved.Objects, saved.Loose);
             if (version >= 10)
                 saved.Rooms.Unpack(ReadPart(reader));
+            saved.Residents = version >= ResidentVersion ? WorldResidents.Open(saved, ReadPart(reader))
+                : WorldResidents.From(saved.Plan, world, saved.Objects, saved.Rooms);
             return saved;
         }
 
