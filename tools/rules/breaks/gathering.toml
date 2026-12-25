@@ -188,15 +188,6 @@ new = '''
 if (!theirs.TakeFlame(id, spot) && false)'''
 
 [[break]]
-name = "a flame gives more health"
-file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
-old = '''
-                guest.Life.Grow(theirs.Health);
-'''
-new = '''
-'''
-
-[[break]]
 name = "a flame fills the health"
 file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
 old = '''

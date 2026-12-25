@@ -50,8 +50,7 @@ namespace Lantern.Rules
                     return Refusal.TakenAlready;
                 if (!theirs.TakeFlame(id, spot))
                     return Refusal.HasEnough;
-                guest.Life.Grow(theirs.Health);
-                // Give tells it.
+                // Give tells it. That full health is more from now on, the next Tick says.
                 guest.Life.AddHealth(guest.Life.Most);
             }
             else if (finds.TakeOnce(guest.Who.Id, spot))
