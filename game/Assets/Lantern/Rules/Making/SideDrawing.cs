@@ -24,7 +24,7 @@ namespace Lantern.Rules
             for (int i = 0; i < Width; i++)
             {
                 surface[i] = High;
-                while (Natural.IndexOf(At(i, surface[i])) < 0)
+                while (surface[i] > Low && Natural.IndexOf(At(i, surface[i])) < 0)
                     surface[i]--;
             }
         }
@@ -34,7 +34,7 @@ namespace Lantern.Rules
 
         public char At(int i, int rise) => rows[High - rise][i];
 
-        /// <summary>The rise of the highest natural Block of a column.</summary>
+        /// <summary>The rise of the highest natural Block of a column, or its lowest row where all is built.</summary>
         public int SurfaceAt(int i) => surface[i];
 
         /// <summary>What is drawn right on that Block.</summary>
