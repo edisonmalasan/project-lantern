@@ -47,7 +47,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | A weapon without a recipe. **72 stays until somebody has played it:** it stands in this one table, so it is easy to change | A fifth of 60 M | 48 / 72 / 108 |
 | Something worn, without a recipe (W) | 3 M | 12 / 18 / 27 |
 | Rest potion | A fifth of 30 | 6 |
-| **Whatever has a recipe (W)**, but for candle wax and brass bars, which are materials | Half of what Crumb would pay for all that went into it, rounded down. Never more than a fifth of its price, if it has one | see below |
+| **Whatever has a recipe (W)**, but for candle wax and brass bars, which are materials | Half of what Crumb would pay for all that went into it, rounded down. Never more than a fifth of its price, if it has one: **a fifth is always rounded up** (Door 12: 3, Bed 60: 12) | see below |
 
 **Why the last row:** a fifth of a weapon's price is 48 coins. A Stray Hand takes 8 Scrap, which bring 16. So everybody would forge Stray Hands and sell them. **Making something never earns more than selling what it is made of.** A test holds that for every recipe.
 
@@ -74,6 +74,15 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | **2** | FlatStone, CandleWax, BedSpring, LampOil, Scrap, Felt, Jelly, FlowerSeed, Honey, MossWool, RootHorn, PatchCloth, TurnipLantern, Velvet, Acorn, DandelionDown, Lampcap, Glowbud, BrassOre, BrassBar, FirCone, Cactus, Chair, PaperLantern |
 | **1** | Timber, Lamp |
 
+**On branches that are not merged yet,** by the same rules. Whoever merges second adds the lines:
+
+| Coins | Items |
+|---:|---|
+| **72** | Icicle, ThighBone |
+| **18** | ThumbSkates, ParasolHat |
+| **3** | Bone, LongBone, StripedSkin |
+| `Boss` | BellPull, UnderGlass |
+
 **What Crumb does not take,** in this order: the first that is true is the reason.
 
 | Reason | Which | Words |
@@ -93,8 +102,9 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 
 - **Sell one or the whole pile.** The request names the place, the Thing seen there and how many. The Host takes only 1 or all of that place. The drawing also has "half" on a held X: **not in step 2 (W)**, because the price sheet says one or all.
 - Thing and coins change in one step on the Host.
+- **Whoever has nearly the most coins there can be** gets only what still fits, and the row in "Just sold" says that, not the price. So taking back never costs more than the sale brought.
 - **"Just sold" is a list of rows.** A row is a Thing, how many, what Crumb paid for all of it, and a number that only this list uses. Selling more of the same Thing makes its row larger, up to the largest pile of that Thing; then a new row begins (W). Otherwise twelve single buttons would fill the page.
-- **Taking back** takes a whole row for exactly what Crumb paid. It needs the coins, and room for all of it: nothing comes back in part. If only some of it would fit, the screen says `refuse.no_room_all`, and `refuse.bag_full` if nothing would. The player's PC sees which from its own bag; the Host's answer is `NoRoom` for both.
+- **Taking back** takes a whole row for exactly what Crumb paid. It needs the coins, and room for all of it: nothing comes back in part. If only some of it would fit, the screen says `refuse.no_room_all`, and `refuse.bag_full` if nothing would. The player's PC sees which from its own bag; the Host's answer is `NoRoom` for both. Try it with a copy: `bag.Copy().Add(row).IsNothing`. `HasRoomFor` asks only whether **one** would fit. A better tool that comes back goes on by itself, as always in `Bag.Add`.
 - It comes back as it was, with stage, Tuning, colour and parts. A favourite mark cannot have been there.
 - At most 40 rows. When a 41st is needed, the oldest goes for good (W).
 - **It is one character's own list.** No friend sees it or can buy from it.
@@ -155,10 +165,11 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | Close | nothing | always works, like letting go of a thread |
 
 - **All six are one request, `Shop` = 57,** with a byte for which of the six it is. The numbers of that byte are sent: never change one.
+- **Read that byte before the Host asks `IsFree` and `MayBeAskedFallen`** (`WorldHost.Decide`). Today both know only the kind of message. **Close** is free and works for whoever has fallen, like letting go of a thread. The other five cost a press and get `TooFast` from the fallen.
 - **It is a request** as in `Messages.WriteRequest`: with stay and number, answered once. Buying twice because a message was slow cannot happen.
 - **A fallen player** may only close. The Host's usual answer to the others is `TooFast`, and that stays.
 - **Answers:** `Refusal.TooFar`, `NotYet`, `Changed`, `NoRoom` and `CannotBePlaced` are there; do not use the last one here. New: `ShopShut`, `TooFewCoins`, `SoldOut`, `NotForSale`, with the next four free numbers when it is built. `NotForSale` is also the answer to a wrong count, a swap that cannot be and a row that Crumb has not got: only a broken or changed game asks that. The reason in words comes from `Prices` on the player's own PC.
-- **The Host tells that player only:** `Counter` = **135**. It says whether the shop is open, with whom, why it closed, how many potions they bought today, all rows, and while it is shut **how much is left of the 60 seconds.** How much is left, not a time of day: so the PC only counts down. It is sent after every change of one of these, also when a new day begins while the shop is open.
+- **The Host tells that player only:** `Counter` = **135**. It says whether the shop is open, with whom, why it closed, how many potions they bought today, all rows, and while it is shut **how much is left of the 60 seconds.** How much is left, not a time of day: so the PC only counts down. It is sent when the shop opens or closes, after a sale, a purchase or a take-back, when a new day begins while it is open, and after a refused request with `Shop`, because their picture may be old. **That time passes sends nothing:** the PC counts down by itself.
 - `Messages.Version` goes up once: the Producer gives the number at the merge.
 - After every change of coins the Host sends the whole character (`TellCharacter`), so that coins and things arrive in one piece. `Counter` goes before `Done`.
 - `TellBag` calls `TakeOwed`. So a place that a sale has freed may be filled at once with something that was owed. Then taking back may find no room. That is right.
@@ -244,13 +255,13 @@ The visit (`Counter`) on the Host, the requests Open, Buy, Sell and Close, `Save
 | the shop is not open | buy | `ShopShut` |
 | Crumb is 3.0 away · 3.1 away | open | open · `TooFar` |
 | the same request twice | | one sale, one answer |
-| 2,147,483,600 coins | sell 72 worth | the coins stop at the largest number and never go below 0 |
+| 2,147,483,600 coins | sell 72 worth | 47 coins more: the largest number there is. The row says 47, and taking it back costs 47 |
 
 ### Slice 3: the swap
 
 The request Swap, and `SavedCharacter.Known` with the second half of the save.
 
-**`Known`** is the set of kinds that have ever been in this character's bag. The Host adds to it whenever the bag has changed, before it sends anything. The Guest's PC adds from each bag it receives, so nothing new is sent. When two copies of a character meet, the result has what either knew, as with the spare flames. 2I needs it too.
+**`Known`** is the set of kinds that have ever been in this character's bag. The Host adds to it whenever the bag has changed, before it sends anything: in `TellBag` before the line that returns for the Host's own player, or they would never learn anything. The Guest's PC adds from each bag it receives, so nothing new is sent. When two copies of a character meet, the result has what either knew, as with the spare flames. 2I needs it too.
 
 | You have | You do | Then |
 |---|---|---|
@@ -286,7 +297,9 @@ The request Swap, and `SavedCharacter.Known` with the second half of the save.
 | 1 row, the bag is full | close by choice, throw a pile away, open within 60 s, take back | it is in the bag |
 | 1 row, a hit at second 100 | open at second 160 | the row is there; at 160.1 it is gone |
 | closed by a hit at second 100, another hit at 130 | open at 165 | no row |
-| closed by a hit at 100 | `Counter` sent at 110 | it says 50 seconds are left |
+| closed by a hit at 100 | they ask to buy at 110 | `ShopShut`, and the `Counter` after it says 50 seconds are left |
+| closed by a hit at 100 | nothing is asked until 160 | no `Counter` in between |
+| fallen, or no press left | Close | it closes. Buy: `TooFast` |
 | hit at 100, opened at 120, hit at 130 | open at 185 | the row is there |
 | hit at 100, opened at 120, closed by choice at 130 | open at 185 | the row is there |
 | the hit is stopped by Armour or comes while nothing hurts them | | the shop stays open |
