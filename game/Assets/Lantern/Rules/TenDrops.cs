@@ -117,10 +117,17 @@ namespace Lantern.Rules
                 // Its target is no more: from now on it is like the others.
                 drop.Follows = default;
 
-            float far = power.Speed * (float)step, toX = drop.X + drop.WayX * far, toY = drop.Y + drop.WayY * far;
-            CellHit? wall = CellCast.First(world, drop.X, drop.Y, toX, toY, Shot.Radius, false);
-            drop.X = wall?.X ?? toX;
-            drop.Y = wall?.Y ?? toY;
+            // Not a step too far at the end.
+            float far = power.Speed * (float)Math.Min(step, drop.Until - (age - step));
+            CellHit? wall = Ahead(world, drop, far);
+            if (wall != null && own >= 0)
+            {
+                // The ground at the thrower's feet, in the way of the fan only: whoever got one can be seen from the hand.
+                Straight(drop, seen[own].Body);
+                wall = Ahead(world, drop, far);
+            }
+            drop.X = wall?.X ?? drop.X + drop.WayX * far;
+            drop.Y = wall?.Y ?? drop.Y + drop.WayY * far;
             drop.Gone = wall != null || age >= drop.Until;
             for (int i = 0; i < seen.Count; i++)
             {
@@ -134,6 +141,17 @@ namespace Lantern.Rules
                 return target;
             }
             return null;
+        }
+
+        private static CellHit? Ahead(World world, FlyingDrop drop, float far) =>
+            CellCast.First(world, drop.X, drop.Y, drop.X + drop.WayX * far, drop.Y + drop.WayY * far, Shot.Radius, false);
+
+        // As if it had left the hand in this way.
+        private static void Straight(FlyingDrop drop, Body to)
+        {
+            (float x, float y) = ShotPath.Way(to.X - drop.X, to.Y - drop.Y);
+            if (x != 0 || y != 0)
+                (drop.WayX, drop.WayY, drop.LeftX, drop.LeftY) = (x, y, x, y);
         }
 
         private void Bend(FlyingDrop drop, Body to)
