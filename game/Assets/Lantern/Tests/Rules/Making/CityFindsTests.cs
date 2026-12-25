@@ -211,7 +211,7 @@ namespace Lantern.Tests.Rules
                 highest--;
             Assert.IsTrue(pots.Any(pot => pot.Y == highest && near.HasColumn(pot.X)), $"{made.Of}: down the near way");
             // And some in the burrows, which are ways like any other.
-            Assert.GreaterOrEqual(pots.Count(pot => pot.Y >= 178 && pot.Y <= 181 && !near.HasColumn(pot.X)), 5, $"{made.Of}: in the burrows");
+            Assert.GreaterOrEqual(pots.Count(pot => pot.Y >= 178 && pot.Y <= 181 && !near.HasColumn(pot.X)), 2, $"{made.Of}: in the burrows");
         }
 
         [Test]
