@@ -34,13 +34,13 @@ Read on `next-playtest` at d7452865 (version 38) and `merge/lands-2` at 90487e97
 
 **From outside until [2R](step-2.md) is built:** whether the night runs, and the area of its plot.
 
-**Numbers given out (Producer, 2026-12-25):** Items 143 Stamp, 144 Letter, 145 Returned Post; requests 61 and 62; from the Host 142 to 144; `MobAct` 26 and 27; `MobEnd` 4. The versions come at the merge.
+**Numbers given out (Producer, 2026-12-25):** Items 143 Stamp, 144 the map letter (`MapLetter` in code: "the letter" is the one that is carried and is no Item), 145 Returned Post; requests 61 and 62; from the Host 142 to 144; `MobAct` 26 and 27; `MobEnd` 4. The versions come at the merge.
 
 **From the Producer**
 
 | What | How many | For |
 |---|---|---|
-| Items | 3 | Stamp, Letter, Returned Post |
+| Items | 3 | Stamp, map letter, Returned Post |
 | Requests | 2 | `ReturnLetter`, `TakeLetter` |
 | Messages from the Host | 3 | `LetterTurned`, `LostLetter`, `ChestNamed` |
 | `MobAct` | 2 | Follows, Bows |
@@ -134,7 +134,7 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 | Until | They open that chest, in whatever way they found it |
 | Shown | To this player alone: an arrow at the edge, a mark at the chest |
 
-1. **Nothing is used up for nothing.** Is a chest named already, or is none left, the Host says `NotNeeded` and the letter stays. The PC knows which of the two it is, for it knows whether one is named, and picks the line.
+1. **Nothing is used up for nothing.** Is a chest named already, or is none left, the Host says `NotNeeded` and the letter stays. The PC knows which of the two it is, for it knows whether one is named, and picks the line: `refuse.letter_named` or `refuse.letter_none`.
 2. Reading and naming are one step. The name is told with `ChestNamed`, also when the character comes in, and with nothing once the chest is open.
 3. It names and does not open: a wall, a Mob or a long way down still lies between.
 4. A friend who reads a letter gets the nearest one **they** have not opened. That may be the same, and each has their own contents anyway.
@@ -231,20 +231,20 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 
 ## Every line of text
 
-None is written yet. **For the Writer:** the name of the key is a proposal, the middle column says what it must say.
+Written on 2026-12-25; the text itself stands only in [the words of step 2](words-step-2.md#the-lost-postman). Three names are new: `item.map_letter` was `item.letter`, so that nobody takes it for the letter with the door; `refuse.letter_named` and `refuse.letter_none` were `letter.one_first` and `letter.none_left`, as every line for a refusal is a `refuse.` key.
 
 | Key | It says | When |
 |---|---|---|
 | `mob.lost_postman` | His name | As for every Mob |
-| `item.stamp`, `item.letter`, `item.returned_post`, each with `.card` | The card of the letter: read it, and it names a chest near you | |
-| `help.letter_take` | Take the letter | Near one that lies there; the first time also that it has a door |
+| `item.stamp`, `item.map_letter`, `item.returned_post`, each with `.card`; the last also `.trick` and `.more` | The card of the map letter: read it, and it marks a chest near you | In the bag |
+| `help.letter_take` | Take it, and that its door is near | Near one that lies there, every time: one line does for both |
 | `help.letter_door` | Bring it to its door | While you carry it, for the first 5 s |
 | `letter.thanks` | He thanks you | Handed in; all who get the gift |
-| `letter.back` | He has it back | Time over, or its door is gone. For the carrier |
+| `letter.back` | He has it back | Time over, its door is gone, or somebody hit him. For the carrier |
 | `help.letter_read` | Read it | With the map letter in the hand |
 | `letter.named` | A chest is named; follow the mark | 5 s |
-| `letter.one_first` | Find that chest first | `NotNeeded`, and one is named |
-| `letter.none_left` | No chest here is left for you. Keep the letter | `NotNeeded`, and none is named |
+| `refuse.letter_named` | Find that chest first | `NotNeeded`, and one is named |
+| `refuse.letter_none` | No chest here is left for you. Try another World | `NotNeeded`, and none is named |
 
 **For the UI/UX Designer:** the arrow and mark of the named chest, which must not look like a ping; how the carrier sees where the door is. **For the Art Director:** the lone door, the address on a Mob, the letter that lies there beside the three that fly. None in a danger colour, except the letters in flight. **For the Sound Composer:** a letter batted, the bow, the map read. [There already:](../sound-direction.md) his warning, `returned-post-throw`, `-turns`.
 
@@ -263,7 +263,7 @@ Write the failing example first. Each slice has its Host and Guest and a join; s
 
 **1 to 4 can be built now, 5 when `merge/lands-2` is merged, 6 after 2R.** Row 3 owns `Weapon.cs` and `WeaponHost.cs`, so slice 5 goes to it.
 
-**Two tables change with slice 1:** in `tools/recipes.json` the Stamp has step 4 and gets step 2, as he comes in step 2. No recipe of step 2 takes a stamp, so his card must not promise one. And [Crumb's prices](ticket-shop.md) need Stamp and Letter.
+**Two tables change with slice 1:** in `tools/recipes.json` the Stamp has step 4 and gets step 2, as he comes in step 2. No recipe of step 2 takes a stamp, so his card must not promise one. And [Crumb's prices](ticket-shop.md) need the stamp and the map letter.
 
 ## Not in this ticket
 
