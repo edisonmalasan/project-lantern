@@ -50,6 +50,8 @@ namespace Lantern.Rules
         // Where it opened, and which way it goes to and fro.
         private Spot opened;
         private int aside = 1;
+        // Since the last Passes, while it sought.
+        private bool isHit;
 
         /// <summary>It hangs there: the lower one of its two Spots, as CanHang says.</summary>
         public UmbrellaBat(Spot at)
@@ -147,9 +149,18 @@ namespace Lantern.Rules
             return ceiling.IsSolid && (ceiling.Kind == BlockKind.Stone || ceiling.Kind == BlockKind.HardStone || ceiling.Kind == BlockKind.Ice);
         }
 
-        /// <summary>Call it in every step. It has no use for a step longer than a tenth of a second.</summary>
-        public void Passes(World world, double seconds, IEnumerable<SeenPlayer> players)
+        /// <summary>
+        /// Call it in every step. It has no use for a step longer than a tenth of a second. isStuck: MobState.IsStuck. Then it
+        /// stays where it flew, and no hit makes it fall, nor later.
+        /// </summary>
+        public void Passes(World world, double seconds, IEnumerable<SeenPlayer> players, bool isStuck = false)
         {
+            bool falls = isHit;
+            isHit = false;
+            if (isStuck)
+                return;
+            if (falls)
+                ShutsAndFalls();
             since += seconds;
             switch (Phase)
             {
@@ -182,17 +193,20 @@ namespace Lantern.Rules
             }
         }
 
-        /// <summary>Somebody hit it, and it is not beaten. While it seeks it shuts and falls, and hurts nobody.</summary>
-        public void Struck()
+        /// <summary>
+        /// Somebody hit it, and it is not beaten. While it seeks it shuts and falls with the next Passes, and hurts nobody: not
+        /// before, for the same hit may have held it.
+        /// </summary>
+        public void Struck() => isHit |= Phase == BatPhase.Seeks;
+
+        private void ShutsAndFalls()
         {
-            if (Phase != BatPhase.Seeks)
-                return;
             // Its point is where the rim of its open body was.
             Body = new Body(Body.X, JellyCushion.FeetOf(Body) + Its.Height / 2, Its.Width, Its.Height);
             Fall(hurts: false);
         }
 
-        /// <summary>How it is to be shown now. Set that after every Passes and every Struck.</summary>
+        /// <summary>How it is to be shown now. Set that after every Passes.</summary>
         public MobState Shown(MobState mob, double now)
         {
             MobState there = mob.At(Body.X, Body.Y, mob.FacesRight);

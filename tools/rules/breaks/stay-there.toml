@@ -201,8 +201,7 @@ new = 'true'
 [[break]]
 name = "a digger hangs in the ground"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
-old = '''
-                && !SiltDiver.IsBuried(world, it);'''
+old = ' && !SiltDiver.IsBuried(world, it);'
 new = ';'
 
 [[break]]

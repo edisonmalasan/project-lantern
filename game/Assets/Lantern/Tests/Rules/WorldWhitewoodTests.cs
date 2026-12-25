@@ -767,6 +767,61 @@ namespace Lantern.Tests.Rules
             HoldsNot(reed, ThreadEnd.OnMob(bat), Refusal.HoldsNoThread);
         }
 
+        [Test]
+        public void StayThereLeavesAFriendOnItsHookUntilItIsBeaten()
+        {
+            Wall(164);
+            Pc wick = Shooter(), reed = Joined(2, 160.5f);
+            int bat = UmbrellaBat(MobAct.Rests);
+            Play(0.3);
+            Holds(reed, ThreadEnd.OnMob(bat));
+            MobState before = Mobs[bat];
+            Shoot(wick, bat);
+            Play(0.7);
+            Assert.AreEqual((8, MobAct.Rests, before.Since, before.X), (Mobs[bat].Health, Mobs[bat].Act, Mobs[bat].Since, Mobs[bat].X));
+            Assert.AreEqual((0, 0), (pushes.Count, hung.Count));
+            Assert.AreEqual(ThreadEnd.OnMob(bat), host.ThreadOf(2));
+            Shoot(wick, bat);
+            Play(0.3);
+            Assert.IsFalse(Mobs.Has(bat));
+            Assert.IsTrue(host.ThreadOf(2).IsNothing);
+        }
+
+        // At a wall, and with no wall to hold it.
+        [Test]
+        public void StayThereNeitherPushesNorPinsItWhateverItDoes([Values(true, false)] bool atAWall,
+            [Values(MobAct.Goes, MobAct.Drops, MobAct.Rests, MobAct.Flies)] MobAct act)
+        {
+            if (atAWall)
+                Wall(164);
+            Pc wick = Shooter();
+            int bat = UmbrellaBat(act);
+            Play(0.3);
+            Shoot(wick, bat);
+            Play(0.7);
+            Assert.AreEqual((8, act), (Mobs[bat].Health, Mobs[bat].Act));
+            Assert.AreEqual((0, 0), (pushes.Count, hung.Count));
+        }
+
+        [TestCase(MobAct.Goes, false)]
+        [TestCase(MobAct.Warns, false)]
+        [TestCase(MobAct.Strikes, false)]
+        [TestCase(MobAct.Drops, false)]
+        [TestCase(MobAct.Rests, false)]
+        [TestCase(MobAct.Flies, true)]
+        public void AStickyHeadHoldsItOnlyInItsFlight(MobAct act, bool holds)
+        {
+            Pc wick = Sticky();
+            int bat = UmbrellaBat(act);
+            // A real one has 20, and is beaten.
+            Mobs.Set(bat, Mobs[bat].With(500));
+            Play(0.3);
+            double from = now;
+            StickTo(wick, HitTarget.Mob(bat));
+            Assert.AreEqual((500 - 36, holds, holds), (Mobs[bat].Health, Mobs[bat].IsStuck(from + 2.99), Mobs[bat].IsStuck(from + 0.01)));
+            Assert.IsFalse(Mobs[bat].IsStuck(from + 3.01));
+        }
+
         [TestCase(MobAct.Strikes, 74)]
         [TestCase(MobAct.Drops, 100)]
         [TestCase(MobAct.Flies, 100)]

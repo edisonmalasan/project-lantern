@@ -153,14 +153,14 @@ new = ""
 [[break]]
 name = "hit it falls also on its way up"
 file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
-old = "if (Phase != BatPhase.Seeks)"
-new = "if (Phase != BatPhase.Seeks && Phase != BatPhase.Flies)"
+old = "isHit |= Phase == BatPhase.Seeks"
+new = "isHit |= Phase == BatPhase.Seeks || Phase == BatPhase.Flies"
 
 [[break]]
 name = "hit it does not fall"
 file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
-old = "if (Phase != BatPhase.Seeks)"
-new = "if (true)"
+old = "isHit |= Phase == BatPhase.Seeks"
+new = "isHit = false"
 
 [[break]]
 name = "it is a step also in the air"
@@ -337,3 +337,33 @@ name = 'one hangs too much higher'
 file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
 old = 'GroupOver = 2'
 new = 'GroupOver = 3'
+
+[[break]]
+name = 'Stay There pushes it'
+file = 'game/Assets/Lantern/Rules/WallJelly.cs'
+old = ' && mob.Moves != MobMoves.Hangs'
+new = ''
+
+[[break]]
+name = 'a sticky head holds it on its ceiling'
+file = 'game/Assets/Lantern/Rules/WallJelly.cs'
+old = '(mob.Moves != MobMoves.Hangs || it.Act == MobAct.Flies) && '
+new = ''
+
+[[break]]
+name = 'a sticky head never holds it'
+file = 'game/Assets/Lantern/Rules/WallJelly.cs'
+old = '(mob.Moves != MobMoves.Hangs || it.Act == MobAct.Flies)'
+new = 'mob.Moves != MobMoves.Hangs'
+
+[[break]]
+name = 'stuck it flies on'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'if (isStuck)'
+new = 'if (false)'
+
+[[break]]
+name = 'hit while it is stuck it falls later'
+file = 'game/Assets/Lantern/Rules/UmbrellaBat.cs'
+old = 'isHit = false;'
+new = 'isHit &= isStuck;'

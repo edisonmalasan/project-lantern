@@ -524,7 +524,7 @@ namespace Lantern.Tests.Rules
             Until(MobAct.Flies);
             Play(2.5);
             it.Struck();
-            shown = it.Shown(shown, clock);
+            Play(Tick);
             Assert.AreEqual((MobAct.Drops, false), (it.Act, it.Hurts));
             Assert.AreEqual((0.6f, 1.2f), (shown.Room.Width, shown.Room.Height));
             float x = it.Body.X;
@@ -536,16 +536,56 @@ namespace Lantern.Tests.Rules
         [Test]
         public void HitOnItsWayUpOrHangingItGoesOn()
         {
-            it.Struck();
-            Assert.AreEqual(BatPhase.Hangs, it.Phase);
+            void Goes(BatPhase on)
+            {
+                it.Struck();
+                Play(Tick);
+                Assert.AreEqual(on, it.Phase);
+            }
+            Goes(BatPhase.Hangs);
             FallsAndSticks();
-            it.Struck();
-            Assert.AreEqual(BatPhase.Sticks, it.Phase);
+            Goes(BatPhase.Sticks);
             Until(MobAct.Flies);
             Play(0.3);
-            it.Struck();
-            Assert.AreEqual(BatPhase.Flies, it.Phase);
+            Goes(BatPhase.Flies);
             Until(MobAct.Goes);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void StuckItStaysInTheAirAndAHitDoesNotDropItThenNorLater(bool seeks)
+        {
+            FallsAndSticks();
+            if (seeks)
+                NoCeiling();
+            Until(MobAct.Flies);
+            Play(0.5);
+            BatPhase phase = it.Phase;
+            Assert.AreEqual(seeks ? BatPhase.Seeks : BatPhase.Flies, phase);
+            Body there = it.Body;
+            // The hit that holds it is told first.
+            for (int i = 0; i < 100; i++)
+            {
+                it.Struck();
+                it.Passes(world, Tick, new[] { Under }, isStuck: true);
+                Assert.AreEqual((phase, there.X, there.Y), (it.Phase, it.Body.X, it.Body.Y));
+            }
+            Play(Tick);
+            Assert.AreEqual((phase, MobAct.Flies), (it.Phase, it.Act));
+            Assert.AreNotEqual((there.X, there.Y), (it.Body.X, it.Body.Y));
+        }
+
+        [Test]
+        public void StuckOnItsWayToACeilingThatGoesItLooksAgain()
+        {
+            FallsAndSticks();
+            Until(MobAct.Flies);
+            Play(0.5);
+            Assert.AreEqual(BatPhase.Flies, it.Phase);
+            NoCeiling();
+            it.Passes(world, 1, new[] { Under }, isStuck: true);
+            Play(1);
+            Assert.AreEqual(BatPhase.Seeks, it.Phase);
         }
 
         [Test]
