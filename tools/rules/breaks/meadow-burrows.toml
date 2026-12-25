@@ -176,3 +176,9 @@ old = '''
                     return;'''
 new = '''
                 ;'''
+
+[[break]]
+name = "stairs over a burrow are Platforms"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'LayPlatform(new Area(x, under.Y, 1, 1));'
+new = ';'

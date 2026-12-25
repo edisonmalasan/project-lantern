@@ -456,13 +456,13 @@ new = ''
 [[break]]
 name = "C15: too low"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = '|| inside.Y < rows.Least '
+old = '|| row < 0 '
 new = ''
 
 [[break]]
 name = "C15: too high"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = ' || inside.Top > rows.Most'
+old = ' || inside.Top > recipe.SlotRows[row].Most'
 new = ''
 
 [[break]]

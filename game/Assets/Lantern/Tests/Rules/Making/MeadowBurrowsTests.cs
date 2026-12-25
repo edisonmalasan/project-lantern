@@ -64,11 +64,25 @@ namespace Lantern.Tests.Rules
                         continue;
                     open++;
                     Assert.IsTrue(walk.ReachesAndReturns(new Spot(face, Flat)), $"{of}: into {bank}");
+                    bool meets = false;
                     for (int down = 0; down <= Flat - Lowest; down++)
-                        stairs.Add(MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down));
+                    {
+                        int x = MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down), stair = Flat - down, floor = FloorAt(world, plan, x);
+                        // Down where a burrow may be, a column is the stairs' only while the burrow lies below them. From where
+                        // they meet it is a burrow like any other.
+                        if (stair > 181 || floor < stair)
+                            stairs.Add(x);
+                        meets |= stair <= 181 && floor != stair;
+                    }
+                    // They end in a burrow, not in the ground.
+                    Assert.IsTrue(meets || FloorAt(world, plan, MeadowGroundTests.ColumnOf(bank, bank.Width - 6 - (Flat - Lowest))) > 0,
+                        $"{of}: the stairs of {bank} end nowhere");
                 }
-                CheckRoofs(world, plan, new HashSet<int>(stairs.Concat(shafts.SelectMany(shaft => shaft))), x => shafts.Any(shaft => shaft.Contains(x)), dens, of);
-                floors += Enumerable.Range(From, To - From + 1).Select(x => FloorAt(world, plan, x)).Where(floor => floor > 0).Distinct().Count();
+                stairs.UnionWith(shafts.SelectMany(shaft => shaft));
+                CheckRoofs(world, plan, walk, stairs, x => shafts.Any(shaft => shaft.Contains(x)), dens, of);
+                // Of the burrows alone, without the stairs and Crumb's pocket.
+                floors += Enumerable.Range(From, To - From + 1).Where(x => x != 400 && !stairs.Contains(x))
+                    .Select(x => FloorAt(world, plan, x)).Where(floor => floor > 0).Distinct().Count();
             }
             Assert.AreEqual(2, counts.Count, "three dens and four");
             // Most banks have their hole, and the burrows go up and down.
@@ -103,7 +117,7 @@ namespace Lantern.Tests.Rules
                 && area.Y <= den.Top && area.Top >= den.Y), of);
         }
 
-        private static void CheckRoofs(World world, WorldPlan plan, HashSet<int> open, Predicate<int> isWayDown, Area[] dens, string of)
+        private static void CheckRoofs(World world, WorldPlan plan, Walk walk, HashSet<int> open, Predicate<int> isWayDown, Area[] dens, string of)
         {
             for (int x = From; x <= To; x++)
             {
@@ -123,6 +137,7 @@ namespace Lantern.Tests.Rules
                 if (open.Contains(x))
                     continue;
                 Assert.AreEqual(dens.Any(den => den.HasColumn(x)) ? 5 : 3, top - floor + 1, $"{of}: how high it is at {x}");
+                Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, floor)), $"{of}: no way to {x}, {floor}");
                 Assert.GreaterOrEqual(plan.Surface[x] - top, 3, $"{of}: the roof at {x}");
                 for (int y = top + 1; y <= plan.Surface[x]; y++)
                     Assert.IsTrue(IsWhole(world, new Spot(x, y)), $"{of}: a second hole at {x}, {y}");
