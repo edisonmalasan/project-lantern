@@ -91,10 +91,7 @@ namespace Lantern.Rules
             Hole = LittleHole.Measure(world, from);
             // As long as he can stay what and where he is, digging does not disturb him.
             if (Shape != shape || Body.Y < y - LittleHole.Hair)
-            {
                 sinksFrom = now;
-                flopsFrom = null;
-            }
             if ((Body.X - owner.X) * (Body.X - owner.X) + (Body.Y - owner.Y) * (Body.Y - owner.Y) > Leash * Leash)
                 return (false, null);
 
