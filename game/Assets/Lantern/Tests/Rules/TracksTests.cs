@@ -41,6 +41,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AWallAcrossTheArcStopsTracksHittingBeyondItEvenBeforeTheNextMessage()
+        {
+            var world = new World(16, 12);
+            var strike = new MobState(MobKind.NobodysTracks, 5, 4.5f, true).Doing(MobAct.Strikes, 1, 10, 4.5f);
+            var leap = new TrackLeap(strike);
+            world[new Spot(7, 6)] = new Block(BlockKind.Stone);
+            Assert.IsFalse(leap.TryHit(world, 1, leap.At(0.35), 0.35));
+        }
+
+        [Test]
         public void EvenALuckyFirstDefeatGivesJustSixCoinsAndOneBone()
         {
             var loot = MobDrops.Roll((MobKind)41, Swallowed.Nothing, 0, new BadLuck(), new Rolls(n => 0), 0);

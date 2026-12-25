@@ -133,7 +133,8 @@ namespace Lantern.Tests.Rules
             int id = pack[0];
             Pc wick = Striker(176.5f, 2);
             Fight(0.5);
-            HitWith(wick, id, ItemKind.PocketCandle);
+            SetsAlight(wick, HitTarget.Mob(id));
+            wick.Guest.SendHits(now, wick.Body);
             wick.Guest.Hold(ThreadEnd.OnMob(id), wick.Body);
             Assert.IsTrue(host.ThreadOf(2).IsNothing);
             Assert.AreEqual(20, Mobs[id].Health);
@@ -145,7 +146,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobAct.Warns, Mobs[id].Act);
             wick.Guest.Hold(ThreadEnd.OnMob(id), wick.Body);
             Assert.AreEqual(ThreadEnd.OnMob(id), host.ThreadOf(2));
-            HitWith(wick, id, ItemKind.PocketCandle);
+            SetsAlight(wick, HitTarget.Mob(id));
+            wick.Guest.SendHits(now, wick.Body);
             Assert.IsTrue(Mobs[id].Lasting.Burns(now));
             truth[new Spot(175, Ground - 1)] = new Block(BlockKind.Stone);
             Play(0.64);
