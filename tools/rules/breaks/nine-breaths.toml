@@ -299,3 +299,9 @@ name = "a mushroom is not warm"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = 'it.Kind != ObjectKind.Lampcap && IsLit(it)'
 new = 'IsLit(it)'
+
+[[break]]
+name = "moths that find it by themselves never count double"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'Hurt(target, rush.Owner, answer.Damage, x);'
+new = 'Hurt(target, rush.Owner, answer.Damage, x, fromY: float.PositiveInfinity);'

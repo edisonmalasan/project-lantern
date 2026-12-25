@@ -346,6 +346,28 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(80 - damage, Mobs[mob].Health);
         }
 
+        // A tap sends it by hand from the middle of its player. Those that find their target by themselves never count double.
+        [TestCase(0.5f, false, 11)]
+        [TestCase(-0.15f, false, 22)]
+        [TestCase(-0.15f, true, 20)]
+        public void AMothOfThePorchLightIsAShotOnlyIfItWasSentByHand(float up, bool rush, int damage)
+        {
+            Pc reed = Keeper();
+            int mob = NineBreathsAt(165, Ground + up, MobAct.Rests, health: 60_000);
+            Fight(0.5);
+            if (rush)
+            {
+                HangsAndClicks(reed, 4);
+                Fight(2);
+            }
+            else
+            {
+                HitsWithAMoth(reed, HitTarget.Mob(mob));
+                Fight(0.5);
+            }
+            Assert.AreEqual(60_000 - damage, Mobs[mob].Health);
+        }
+
         [Test]
         public void ABellFallsOnItFromAbove()
         {
