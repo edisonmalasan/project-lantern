@@ -100,5 +100,48 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Mobs.Has(id));
             Assert.IsEmpty(loose.Ids);
         }
+
+        [Test]
+        public void FourHumpFailsOnlyForADirectBlowAndLeavesNoDrops()
+        {
+            CaravanRoad();
+            Pc reed = Joined(1, 159, Armed());
+            int id = Caravan();
+            Play(0.3);
+            MobAct? gone = null;
+            reed.Guest.MobGone += (number, last, how) =>
+            {
+                if (number == id && how == MobEnd.TakenAway)
+                    gone = last.Act;
+            };
+            int coins = reed.Character.Coins;
+            Hit(reed, Swing(reed), HitTarget.Mob(id));
+            Play(0.4);
+            Assert.IsFalse(Mobs.Has(id));
+            Assert.AreEqual(MobAct.Thing, gone);
+            Assert.AreEqual(coins, reed.Character.Coins);
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
+        public void FourHumpDrawsTwoOrdinaryMobsAtFifteenAndThirtyFive()
+        {
+            CaravanRoad();
+            Pc reed = Joined(1, 190.5f);
+            host.Rolls = new Rolls(n => 0);
+            int id = Caravan();
+            Play(14.8);
+            Assert.AreEqual(1, Mobs.Ids.Count());
+            Play(0.3);
+            int first = Mobs.Ids.Single(other => other != id);
+            Assert.AreEqual(MobKind.SandGulp, Mobs[first].Kind);
+            Assert.IsFalse(MobSpawning.IsOnScreen(truth, reed.Body, Mobs[first].Room, MobSpawning.SpareRound));
+            host.MobTakenAway(first);
+            Move(reed, 230.5f);
+            Play(19.7);
+            Assert.AreEqual(1, Mobs.Ids.Count());
+            Play(0.4);
+            Assert.AreEqual(MobKind.SandGulp, Mobs[Mobs.Ids.Single(other => other != id)].Kind);
+        }
     }
 }
