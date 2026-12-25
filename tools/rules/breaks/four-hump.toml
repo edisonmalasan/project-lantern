@@ -333,3 +333,153 @@ name = "read personal chests from the previous version"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = "version >= PersonalVersion"
 new = "version >= ResidentVersion"
+
+[[break]]
+name = "a Mob that is left alone stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "mob.Line.IsLeftAlone || mob.Line.Hit == 0"
+new = "mob.Line.Hit == 0 && !mob.Line.IsLeftAlone"
+
+[[break]]
+name = "a wound pot stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "mob.Line.IsLeftAlone || mob.Line.Hit == 0"
+new = "mob.Line.IsLeftAlone || mob.Line.Hit == 0 && mob.Act != MobAct.WoundPot"
+
+[[break]]
+name = "a thing stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "BodyOf(mob) == null"
+new = "BodyOf(mob) == null && mob.Act != MobAct.Thing"
+
+[[break]]
+name = "a flag stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "BodyOf(mob) == null"
+new = "BodyOf(mob) == null && mob.Act != MobAct.Flag"
+
+[[break]]
+name = "a hidden Mob stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "BodyOf(mob) == null"
+new = "BodyOf(mob) == null && mob.Act != MobAct.Hidden"
+
+[[break]]
+name = "a buried Silt Diver stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "BodyOf(mob) == null"
+new = "BodyOf(mob) == null && !SiltDiver.IsBuried(world, mob)"
+
+[[break]]
+name = "a jarred Mob stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "mob.Act is MobAct.InJar or MobAct.OnWall or MobAct.Along"
+new = "mob.Act is MobAct.OnWall or MobAct.Along"
+
+[[break]]
+name = "a Mob on a wall stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "mob.Act is MobAct.InJar or MobAct.OnWall or MobAct.Along"
+new = "mob.Act is MobAct.InJar or MobAct.Along"
+
+[[break]]
+name = "a Mob that is taken along stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "mob.Act is MobAct.InJar or MobAct.OnWall or MobAct.Along"
+new = "mob.Act is MobAct.InJar or MobAct.OnWall"
+
+[[break]]
+name = "a Sand Gulp never stops Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
+old = "BodyOf(mob) == null"
+new = "BodyOf(mob) == null || mob.Kind == MobKind.SandGulp"
+
+[[break]]
+name = "a Stay There does not end the trip"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)\n            {\n                IntoADune"
+new = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump && Weapons.BlowOf(asked.Player, hit.Use)?.Weapon != ItemKind.StayThere)\n            {\n                IntoADune"
+
+[[break]]
+name = "an Under Glass leaves a jar on Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)\n            {\n                IntoADune"
+new = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump && Weapons.BlowOf(asked.Player, hit.Use)?.Weapon != ItemKind.UnderGlass)\n            {\n                IntoADune"
+
+[[break]]
+name = "a Helper goes for Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "WhatHelpersSee(helper.Body);"
+new = "WhatHelpersSee(helper.Body);\n                near.AddRange(MobsThere.Ids.Where(m => MobsThere[m].Kind == MobKind.FourHump).Select(m => (HitTarget.Mob(m), EnemyOf(HitTarget.Mob(m)), MobsThere[m].Room)));"
+
+[[break]]
+name = "a ring ends the trip"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "int wearer = EnemyOf(jar.On);"
+new = "int wearer = EnemyOf(jar.On);\n            foreach (int m in MobsThere.Ids.ToArray())\n                if (MobsThere[m].Kind == MobKind.FourHump)\n                    IntoADune(m);"
+
+[[break]]
+name = "a dragged jar ends the trip"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = "int player = jar.Dragger.Value;"
+new = "int player = jar.Dragger.Value;\n            foreach (int m in MobsThere.Ids.ToArray())\n                if (MobsThere[m].Kind == MobKind.FourHump)\n                    IntoADune(m);"
+
+[[break]]
+name = "fire leaps to Four-Hump"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "// With nobody there it only flickers."
+new = "there.AddRange(MobsThere.Ids.Where(m => MobsThere[m].Kind == MobKind.FourHump).Select(m => (HitTarget.Mob(m), EnemyOf(HitTarget.Mob(m)), MobsThere[m].Room)));"
+
+[[break]]
+name = "Four-Hump wakes a Grumpy Box"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "WhatHelpersSee(from);"
+new = "WhatHelpersSee(from);\n                near.AddRange(MobsThere.Ids.Where(m => MobsThere[m].Kind == MobKind.FourHump).Select(m => (HitTarget.Mob(m), EnemyOf(HitTarget.Mob(m)), MobsThere[m].Room)));"
+
+[[break]]
+name = "Four-Hump takes no Mob place"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "MobSpawning.IsNear(player, body) && ("
+new = "MobSpawning.IsNear(player, body) && MobsThere[id].Kind != MobKind.FourHump && ("
+
+[[break]]
+name = "Four-Hump does not take the rare place"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = "one.Kind == kind));"
+new = "one.Kind == kind && kind != MobKind.FourHump));"
+
+[[break]]
+name = "a caravan that has arrived stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "TellMob(guest, id);\n            MobTakenAway(id);"
+new = "TellMob(guest, id);"
+
+[[break]]
+name = "a chest opens for who only says they are near"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "asked.IsFarFromThere || "
+new = ""
+
+[[break]]
+name = "the rest of a pile is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "TellPersonal(guest, key, entry.At, PersonalNews.Open, entry.Contents);"
+new = "if (refusal == Refusal.None && slot < Chest.Places)\n                    entry.Contents.Put(slot, default);\n                TellPersonal(guest, key, entry.At, PersonalNews.Open, entry.Contents);"
+
+[[break]]
+name = "the larger World has no basin"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "world.Width == WorldRecipe.Larger.Width"
+new = "world.Width != WorldRecipe.Larger.Width"
+
+[[break]]
+name = "the mirrored basin is not mirrored"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "part.Flipped ? part.Right - x : x - part.X"
+new = "x - part.X"
+
+[[break]]
+name = "the basin is not preferred"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "local >= 6 && local <= 15 ? 0 : 1"
+new = "local >= 6 && local <= 15 ? 1 : 1"

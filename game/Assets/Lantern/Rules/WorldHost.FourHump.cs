@@ -59,7 +59,9 @@ namespace Lantern.Rules
             foreach (int id in MobsThere.Ids)
             {
                 MobState mob = MobsThere[id];
-                if (mob.Line.IsLeftAlone || mob.Line.Hit == 0 || mob.Act == MobAct.Thing || mob.Act == MobAct.InJar)
+                // Only what a player could see and what could hurt somebody now. A wound pot's line hits for nothing.
+                if (mob.Line.IsLeftAlone || mob.Line.Hit == 0 || BodyOf(mob) == null
+                    || mob.Act is MobAct.InJar or MobAct.OnWall or MobAct.Along)
                     continue;
                 float dx = Math.Max(0, Math.Abs(body.X - mob.X) - (body.Width + mob.Line.Width) / 2);
                 float dy = Math.Max(0, Math.Abs(body.Y - mob.Y) - (body.Height + mob.Line.Height) / 2);
