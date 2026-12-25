@@ -1,0 +1,277 @@
+# What Host and Guest say about the Porch Light (#78). See tools/break_rules.py.
+
+[[break]]
+name = "where they are on their own PC"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'asked.IsFarFromThere ? asked.Seen : asked.There'
+new = 'asked.Seen'
+
+[[break]]
+name = "not where the Host does not see them"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'asked.IsFarFromThere ? asked.Seen : asked.There'
+new = 'asked.There'
+
+[[break]]
+name = "whoever has fallen hangs none"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+asked.IsTooFast ? HitRefusal.TooOften
+                : Weapons'''
+new = '''
+clock < 0 ? HitRefusal.TooOften
+                : Weapons'''
+
+[[break]]
+name = "the friend on the thread is the light"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'thread.To == ThreadTo.Player && StandsAt'
+new = 'thread.To == ThreadTo.Player && clock < 0 && StandsAt'
+
+[[break]]
+name = "the hit last counts for ten seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'clock - last.At <= PorchLight.HitLasts'
+new = 'clock >= last.At'
+
+[[break]]
+name = "the hit last is remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                asked.Guest.HitLast = (target.Enemy, clock);
+'''
+new = '''
+                asked.Guest.HitLast = null;
+'''
+
+[[break]]
+name = "each thing is stopped once"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '!stoppedShots.Contains((by, shot)) && '
+new = ''
+
+[[break]]
+name = "only what is small and thrown"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'IsSmallAndThrown(by, shot, asked.Player) && '
+new = ''
+
+[[break]]
+name = "a stopped bee is over"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+                    BeeStung(by.Number);
+'''
+new = '''
+                    { }
+'''
+
+[[break]]
+name = "the others hear what was stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'TellOthers(asked.Guest, Messages.Write(MessageKind.ShotStopped'
+new = 'TellOthers(null, Messages.Write(MessageKind.ShotStopped'
+
+[[break]]
+name = "the game hears what was stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+                    ShotStopped?.Invoke(by, shot);
+'''
+new = ''
+
+[[break]]
+name = "the swarm is told before the answer"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+                // Before the answer, so that their PC never counts one that is stopped twice or not at all.
+                TellPorchLights();
+'''
+new = ''
+
+[[break]]
+name = "a bee after somebody else flies on"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = ' && bee.Player == player && shot == 0'
+new = ' && shot == 0'
+
+[[break]]
+name = "a heavy hit is no shot"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'by.Part == 0 && dangers.TryGetValue(by,'
+new = 'dangers.TryGetValue(by.Whole,'
+
+[[break]]
+name = "only as many as it sent off"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = ' && shot < fan.Shots'
+new = ''
+
+[[break]]
+name = "a Ghost is no light"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'guest.Stands ? guest.Seen : null'
+new = 'clock >= 0 ? guest.Seen : null'
+
+[[break]]
+name = "a gate stops moths"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '|| target.On == HitOn.Mob && IsGuarded(target.Number, new Body(x, y, 0, 0))'
+new = ''
+
+[[break]]
+name = "moths hurt"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+            Hurt(target, rush.Owner, answer.Damage);
+'''
+new = ''
+
+[[break]]
+name = "a rush gives its Light"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+            GiveLight(rush.Owner, answer.Light);
+'''
+new = ''
+
+[[break]]
+name = "a rush says its Light"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+            LightWon?.Invoke(rush.Owner, answer.Light);
+'''
+new = ''
+
+[[break]]
+name = "those that are over are forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+            Weapons.ForgetRushesThatAreOver();
+'''
+new = ''
+
+[[break]]
+name = "it is looked after"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+                Weapons.CheckHungLamp(one.Key, one.Value.Who.Bag, one.Value.Seen, one.Value.Stands);
+'''
+new = ''
+
+[[break]]
+name = "round a fallen friend they fly off"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+                    Weapons.Swarms.Remove(one.Key);
+'''
+new = '''
+                    { }
+'''
+
+[[break]]
+name = "nothing new, nothing told"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '''
+            if (lamps.SequenceEqual(hungTold) && swarms.SequenceEqual(swarmsTold))
+                return;
+'''
+new = ''
+
+[[break]]
+name = "a new swarm is told"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = ' && swarms.SequenceEqual(swarmsTold)'
+new = ''
+
+[[break]]
+name = "moths are told ten times a second"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = ' || !guest.IsOfTheHost && clock < guest.MothsNext)'
+new = ')'
+
+[[break]]
+name = "no moths, nothing told"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '(flying.Length == 0 || !guest.IsOfTheHost'
+new = '(!guest.IsOfTheHost'
+
+[[break]]
+name = "whoever comes in hears of them"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            guest.Send(AboutPorchLights());
+'''
+new = ''
+
+[[break]]
+name = "nobody asks before they are in"
+file = "game/Assets/Lantern/Rules/WorldGuest.PorchLight.cs"
+old = '''
+            if (IsIn)
+                Ask(MessageKind.HoldLamp'''
+new = '''
+            if (!IsIn || IsIn)
+                Ask(MessageKind.HoldLamp'''
+
+[[break]]
+name = "only the swarm round oneself"
+file = "game/Assets/Lantern/Rules/WorldGuest.PorchLight.cs"
+old = 'one.Friend == Player && now < one.Until'
+new = 'now < one.Until'
+
+[[break]]
+name = "a swarm whose time is up stops nothing"
+file = "game/Assets/Lantern/Rules/WorldGuest.PorchLight.cs"
+old = 'one.Friend == Player && now < one.Until'
+new = 'one.Friend == Player'
+
+[[break]]
+name = "what is asked already counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.PorchLight.cs"
+old = '''
+
+            - moving.Values.Count(one => one.StopsShot)'''
+new = ''
+
+[[break]]
+name = "they cannot stop more than they can"
+file = "game/Assets/Lantern/Rules/WorldGuest.PorchLight.cs"
+old = ' || StopsLeft(now) == 0)'
+new = ')'
+
+[[break]]
+name = "a swarm that cannot be is not believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+            if (stops == 0 || stops > moths)
+'''
+new = '''
+            if (stops > 99)
+'''
+
+[[break]]
+name = "a stopped moth of the fan is gone"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = '''
+                        moths[i].Flies = false;
+                        return i;'''
+new = '                        return i;'
+
+[[break]]
+name = "whom the fan has hurt needs no moth"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = '''
+            if (!hurt.Contains(player))
+                for (int i'''
+new = '                for (int i'
+
+[[break]]
+name = "the one named is taken out"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = '''
+            if (moth >= 0 && moth < moths.Length)
+                moths[moth].Flies = false;'''
+new = '''
+            if (moth >= 0 && moth < moths.Length)
+                moths[0].Flies = false;'''
