@@ -160,20 +160,28 @@ namespace Lantern.Rules
         private ushort stays;
         private double clock;
 
+        /// <summary>
+        /// bosses: SavedWorld.Bosses. Whoever opens a saved World must give it. Without it nothing that a boss leaves is saved,
+        /// and the ground of a fight that broke off never goes back. So it is with lamps, SavedWorld.Lamps.
+        /// </summary>
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
-            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null)
+            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
             this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             this.lamps = lamps ?? new LastLamps();
+            lasting = bosses ?? new WorldBosses(new WorldClock());
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
             Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
+            // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
+            // first save.
+            GroundGoesBackNow();
         }
 
         /// <summary>

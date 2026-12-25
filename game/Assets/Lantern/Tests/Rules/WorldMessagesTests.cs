@@ -44,7 +44,7 @@ namespace Lantern.Tests.Rules
             objects = harbour.Objects;
             visits = harbour.Visits;
             loose = harbour.Loose;
-            host = new WorldHost(truth, objects, loose, visits, lamps: harbour.Lamps);
+            host = new WorldHost(truth, objects, loose, visits, lamps: harbour.Lamps, bosses: harbour.Bosses);
         }
 
         private Pc Connect(int player, float x = 160.5f, SavedCharacter character = null, int seed = 1)
@@ -823,7 +823,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), stranger = Connect(2);
             var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
             var random = new Random(seed);
-            var kinds = Enumerable.Range(0, 42).Concat(Enumerable.Range(64, 49)).Append(255).Select(kind => (byte)kind).ToArray();
+            var kinds = Enumerable.Range(0, 42).Concat(Enumerable.Range(64, 50)).Append(255).Select(kind => (byte)kind).ToArray();
             for (int i = 0; i < 20_000; i++)
             {
                 var message = new byte[random.Next(1, 60)];
