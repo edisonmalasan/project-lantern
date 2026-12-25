@@ -2,11 +2,11 @@
 
 For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](README.md#the-players-mask-flame-and-hands). The approved sketch is number 1 in [mask-or-hair.html](../concepts/heads/mask-or-hair.html), its code in `docs/concepts/heads/source/`.
 
-**Order:** sheet 1, PASS by the Art Director, **a look by the user**, then sheet 2, then everything else.
+**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). Sheet 2 needs [two small changes](#sheet-2-verdict) before work on the parts for Unity.
 
 ## Sheet 1: the four, standing
 
-**PASS by the Art Director, 2026-12-24:** `pictures/heads-1.png`, branch `art/masks-sheet-1`, 65e6e77. **Now it waits for the user's look;** sheet 2 does not begin before that. What follows is the brief it was drawn from.
+**PASS by the Art Director, 2026-12-24.** [Sheet 1](pictures/heads-1.png), branch `art/masks-sheet-1`, 65e6e77. What follows is the brief it was drawn from.
 
 One picture of 1920 x 1080. All at game size: 77 pixels for a Block, the figure at 0.8.
 
@@ -41,7 +41,7 @@ I looked at it at game size on all six grounds. The players are seen on every on
 - Two masks with each other's flame, to prove that they can be chosen freely.
 - One brow plate in its three widths on the four masks, and one hat, to prove the rule about what is worn. More are not drawn now.
 
-### Sheet 2 is drawn, 2026-12-25: waits for the Art Director
+### Sheet 2 is drawn, 2026-12-25
 
 Three pictures, 1920 x 1080. One command draws them again and prints every number below, in about 90 seconds: `node docs/design-system/tools/heads-sheet-2.mjs` (add `poses`, `states`, `twice` or `numbers` for one part). Sheet 1 still comes out byte for byte the same.
 
@@ -83,6 +83,34 @@ Three pictures, 1920 x 1080. One command draws them again and prints every numbe
 - **Glim's 9.9 to a Toll** is unchanged from sheet 1. The rule of 12 names only Wick and the Snare.
 - **Your own thread begins at the hand**, and that can be up to 0.3 Blocks outside the hit box when bent forward, so perhaps inside a wall. Question for the Lead Programmer, before `Hand` exists: may the thread then begin at the edge of the hit box?
 - Everything here stands still. How the fire ducks, trails and comes up again is only seen when it moves.
+
+## Sheet 2 verdict
+
+**RETURN for two poses**, Art Director, 2026-12-25, `8b947c9c`. I looked at the [poses](pictures/heads-2-poses.png) and [states](pictures/heads-2-states.png) at game size, then checked the [details](pictures/heads-2-twice.png). The [hand rule](README.md#the-players-mask-flame-and-hands) says the hand must stay visible. Fix the swing first.
+
+1. **Swing.** The mask hides the raised hand. The only clear grip is the one on the blade. Move the raised fist clear of the face on all four figures so I can point to where the Tether begins. Keep the eyes clear. Try `arms[0] = [112, 126]` in the sheet's swing pose.
+2. **Run.** The open hand disappears into the blade and the other fist. Give it a separate outline above the blade. Try `arms[0] = [-88, -60]` in the sheet's run pose.
+
+**How I checked.** I drew each pose twice at its place on the sheet, leaving out just the back hand the second time. I counted pixels where any RGB channel changed by at least 16 out of 255. The count helps locate a hidden hand. Judge the result by eye.
+
+| Pose | Wick | Reed | Tallow | Glim |
+|---|---:|---:|---:|---:|
+| Swing as drawn | 0 | 0 | 7 | 0 |
+| Swing with the suggested angles | 85 | 58 | 54 | 54 |
+| Run as drawn | 16 | 14 | 9 | 9 |
+| Run with the suggested angles | 88 | 59 | 66 | 61 |
+
+I tried the angles in memory only. The Artist chooses the final ones. **For the next look**, draw the poses again at game size and update the hand measurements. Leave the shared lamp poses alone. No need to redo the other two pictures if they are unchanged.
+
+**The rest passes as still drawings.** All four masks and both eyes stay clear in the one-Block gap, even Reed with the fire at 0.99 Blocks. The fierce eyes slope inwards and read differently from the tall drops at rest. I can tell the four flames apart at the last flame and on other masks. The smoke holds on snow. Halfway back, the Ghost has fire again and the eyes are still dark.
+
+**Answers for the Artist**
+
+- **Brow plate.** Measure the third by area covered, with the band on the brow. Reed's high point makes a horizontal cut misleading. The 19–26% here passes. Keep both eyes, their dark surround and the bright outline from the temples down clear.
+- **Hat.** Count the crown and brim against 1.2 mask widths. A thin feather fixed at one temple may reach past that. Count it when checking how much fire remains visible. Even Tallow keeps 87%, above two thirds.
+- **Glim.** Keep the blue. The minimum of 12 applies to Wick's gold against the Snare's orange. Glim's 9.9 against the Toll passes here. Check the blue tail crossing a violet Toll in motion before settling the parts.
+
+**Still open for the Lead Programmer.** A fully stretched hand can reach 0.71 Blocks from the centre, 0.31 beyond the box. Decide how to keep the hand and the start of the thread together at a wall. Keep `Hand` for your own thread, `Heart` for a friend's and the ember for a Ghost. No motion or Unity check yet.
 
 ## After that: everything that still shows a lamp head
 
