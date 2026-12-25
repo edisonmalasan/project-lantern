@@ -10,7 +10,7 @@ The placement checks are stills outside Unity at 77 screen pixels per Block. Che
 
 ## 1. Ordinary Gulp
 
-[Sheet, try 3](first-gulp-3.png) · [What it swallowed](../sandbox/creatures-meadow.md#gulp) · **Art Director review pending.**
+[Sheet, try 3](first-gulp-3.png) · [What it swallowed](../sandbox/creatures-meadow.md#gulp) · **Art Director PASS at `0034da80`.**
 
 **1.2 × 1 Blocks in the World. 400 sheet pixels per Block** on the empty jelly. Its painted width is 536 px or 1.34 Blocks. Keep the bottom centred on the Mob. In the still, stretch its height from 320 to 372 px (0.93 Blocks). Each occupied silhouette rises to 1.005–1.105 Blocks. Keep the extra width out of hit calculations.
 
@@ -28,3 +28,17 @@ Top left is the example only. Use the blank jelly at (662,57)–(1198,377) behin
 | Lost thing, a satchel | (1064,752)–(1352,984) | 0.86 × 0.94 |
 
 In the right-facing still put the garden foot 0.115 above the jelly foot and 0.065 left of centre. The gate goes 0.012 right instead. Let the eyes float on the right. Put their bottom centres 0.409 and 0.542 right, 0.444 and 0.306 up. For the gate use (0.458, 0.31) and (0.562, 0.166) to leave the snail visible. Turn the guarded side with the game rule. All six objects break the top line in the still. The sign and loose flotsam are omitted at this size. The Artist still needs to separate the gate leaf for its swing and let the garden follow the hop half a beat late.
+
+The Art Director confirmed the ten cuts, colour, spacing and eye positions. At 77 px per Block on ground C, facing both ways beside the wall variant, the two round caps, continuous posts, diagonal and open triangles read as a gate. The snail stays clear.
+
+**For the moving test** give the guarding post a heavier dark outside edge and rattle that post on a blocked hit. Keep this on the old side through the 0.8 s turn until `GardenGate.GuardsRight` changes. A cancelled turn keeps it in place. Leave the top and bottom clear where hits count. Let the eyes wander independently. Test a full turn and a cancelled turn with hits before and after the switch at game size.
+
+## 2. Lamp at the start
+
+[Sheet, try 2](first-lamp-2.png) · [Lamp and light](../sandbox/look/step-1/list.mjs) · **Art Director review pending.**
+
+**1 × 1 Block in the World. 800 sheet pixels per Block.** The bolted foot sits at (482.5,948). The frame draws at 0.72 × 1.08 Blocks, about 56 × 83 screen pixels. The rolled lip and side wheel belong to the oil lamp. The lamp post swallowed by a Gulp has a different shape.
+
+The 1536 × 1024 sheet has two pieces with a 293.95 px gap, 76 px outside margin and no loose pixels. Nearest is Snare at **8.85**, none within 8. Five pixels on the first flame fell inside 8. The second has a paler edge.
+
+Cut the cold frame at (193,84)–(772,948) and the light at (1029,309)–(1265,703). The start lamp is lit. Put the light's bottom centre (1147,703) on the wick at (486.5,485), 4 px right and 463 up from the foot. Draw the light at 76% of the frame scale, about 17 × 29 screen pixels. Only the light moves. In stills at 68%, 76% and 80% with angles −5°, 0° and 5° respectively, the tip stays under the lip. Keep the light separate for the Dim. Check the light it casts when the Artist adds it.

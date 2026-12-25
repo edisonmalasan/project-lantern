@@ -40,3 +40,25 @@ Precise local repair of the example creature at the upper LEFT in image 3. Keep 
 On that one assembled green jelly creature, repair the two gateposts. Each post is ONE continuous straight line of timber coming out through the top of the drop. Join the two wooden knobs currently above the jelly to the wooden posts inside it with continuous vertical wood. REMOVE the two duplicate round knobs inside the creature and REMOVE the two duplicate caps there. Only TWO round knob finials in total, one on each post, both poking up proud of the green skin. The green jelly's top rim is interrupted where the wood goes through it. See the wooden grain right through the mint colour of the clear jelly to the bottom of the gate. It has only one gate. Preserve the small gate cross brace. Keep the eyes on the right edge of the creature. Keep the face sweet, with no mouth. Do not add new pieces.
 
 All the other sprites stay unchanged. Preserve the same subdued grey oak, cool meadow green and pale straw colours, with a small green snail still on the separate gate. No orange, red, pink or violet in any object. No decorative changes, text, floor, shadows on the backdrop or glow.
+
+Try 1  first-lamp-1.png  (study only)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+
+Paint the START LAMP of a hand-painted 2D side-view game. A single landscape 1536 x 1024 production sheet with EXACTLY TWO completely separate parts on opaque flat solid pure magenta #ff00ff everywhere between and around. The first reference supplies the irregular blue-black outline and rich, tapered gouache strokes. The second shows the world it belongs in. No creatures, environment, scenery or ground.
+
+Left, centred near x 505, paint the complete UNLIT lamp, 545 pixels wide by 840 tall. A squat fixed village oil lamp. Broad heavy foot with a straight flat bottom bolted down, a low rounded reservoir of weathered deep blue-green enamel with two muted old straw-brass trim rings, a little knurled wick wheel on the right. Above sits a large, gently bulging single pane of smoky petrol blue glass in a sturdy frame with a thin blue-black rim. The glass occupies the upper half of the lamp and ends in an open rolled lip. A short dark wick shows at the bottom of this glass. Two stout curved wrought metal supports hugging the outer edges of the glass only, NEVER crossing the broad empty front window. One small glass glint high on the left. No hat, roof, eyes, symbols, loop, hanging handle, tall post, legs, flame or internal light here. A grounded and reassuring silhouette that will read well at only 54 pixels wide.
+Right, centred near x 1170, paint ONLY the separate light as ONE lovely broad pear-shaped upright butter-yellow oil flame with one gently bending tip and a bright warm-white core nested within. About 230 wide by 340 high. Clean softly painted facets, solid all the way to its light lemon edge. No dark outline around the flame. No stray sparks, no wick or base on this part, no aura, cast light, halo, transparency or soft fade on magenta. Leave plenty of magenta, at least 160 pixels between the two pieces.
+
+Both parts seen dead square from the side, light from upper left. Handcrafted, generous simplified forms, confident uneven ink edges, subtle scuffs on the metal, quiet areas between details. Dull olive brass and pale straw highlights, cool slate shadows, NO bright orange, red, pink, purple or violet on either part. Do not reflect magenta. No labels, words, typography, frame, grid, border, shadow on backdrop or extra objects.
+
+Try 2  first-lamp-2.png  (chosen)
+Built-in image_gen, opaque landscape
+Image 1  hill-ram-master.png
+Image 2  meadow-master.png
+Image 3  first-lamp-1.png, previous study
+
+Edit image 3. Preserve the complete beautiful lamp EXACTLY as painted, its size, position, dark blue ink, teal enamel, brass bolts, open glass, cold wick, and the TWO-part arrangement and scale on an opaque 1536 x 1024 magenta sheet. References 1 and 2 guide the upper left lighting and brushwork only. No scenery, animals or new parts.
+
+Change only the detached flame on the right. Keep the strong pear shape and gently leaning point, all of the brush marks, and warm white core. Replace the yellow-orange outer edge all the way around it with a broad flat band of PALE, LOW SATURATION, VANILLA LEMON cream #f5eda5. Light buttery ivory with just a tint of greenish lemon, particularly on the bottom and right. No amber, orange, red, violet or pink anywhere on the light. Make it a hard clean cutout with solid paint to the edge. Absolutely NO stray flecks, glow, transparency, haze, or reflected magenta in either part. Background dead flat pure magenta #ff00ff up to the cutouts, no floor or shadows. No writing, labels or frames.
