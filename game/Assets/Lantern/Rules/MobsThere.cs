@@ -137,6 +137,9 @@ namespace Lantern.Rules
         /// </summary>
         public int DamageFrom(int damage, float? from, float? fromY = null)
         {
+            // However weak: the summer goes out.
+            if (Kind == MobKind.SummerBeetle)
+                return Health;
             if (Act != MobAct.Strikes && fromY > Y + Line.Height / 2)
                 damage *= Line.WeakTop;
             return Act == MobAct.Rests && (FacesRight ? from > X : from < X)

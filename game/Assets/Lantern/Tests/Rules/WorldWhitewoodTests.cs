@@ -437,5 +437,79 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual((left, left), (pc.Guest.Objects.Lamps.All.Count, pc.Guest.HungLamps.Count));
             Assert.IsEmpty(loose.Ids);
         }
+
+        // ---- The Summer Beetle
+
+        private int BeetleAt(float x) => Mobs.Add(new MobState(MobKind.SummerBeetle, x, Ground + 0.4f, true));
+
+        [Test]
+        public void ItsCaseGivesAGemToEverybodyWhoStandsWithinTen()
+        {
+            Pc reed = Joined(1), far = Joined(2, 181.5f), wick = JoinedHere(3, 162.5f, With()), fallen = Joined(4, 163.5f);
+            int beetle = BeetleAt(170);
+            Play(1);
+            host.Hurt(4, 1000, HurtFrom.Boss);
+            var gone = new List<(int, MobEnd)>();
+            reed.Guest.MobGone += (mob, last, how) => gone.Add((mob, how));
+            host.CaseOpens(beetle);
+            Play(1);
+
+            Assert.IsFalse(Mobs.Has(beetle));
+            CollectionAssert.AreEqual(new[] { (beetle, MobEnd.Beaten) }, gone);
+            CollectionAssert.AreEqual(new[] { 1, 0, 1, 0 }, new[] { reed, far, wick, fallen }.Select(pc => pc.Character.Bag.CountOf(ItemKind.SummerGem)));
+            foreach (Pc pc in pcs)
+            {
+                Assert.AreEqual(0, pc.Character.Coins);
+                AssertTheSameCharacter(pc);
+            }
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
+        public void AnyHitPutsItsSummerOutAndLeavesThreeGlass()
+        {
+            Pc reed = Joined(1, character: Armed()), wick = JoinedHere(2, 158.5f, With());
+            int beetle = BeetleAt(162.5f);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(beetle));
+            Fight(0.5);
+
+            Assert.IsFalse(Mobs.Has(beetle));
+            Assert.AreEqual((HitRefusal.None, 20), (answers.Single().Answer.Refusal, answers.Single().Answer.Damage), "all that it has");
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                LooseThing glass = pc.Guest.Loose.Values.Single();
+                Assert.AreEqual((new Stack(ItemKind.Glass, 3), new Spot(162, Ground)), (glass.Stack, glass.Spot));
+                Assert.AreEqual((0, 0), (pc.Character.Coins, pc.Character.Bag.CountOf(ItemKind.SummerGem)));
+            }
+        }
+
+        [Test]
+        public void WhatFightsByItselfLeavesItAlone([Values(ItemKind.WalkingKettle, ItemKind.GrumpyBox, ItemKind.PorchLight)] ItemKind weapon, [Values] bool isABeetle)
+        {
+            Pc reed = weapon == ItemKind.PorchLight ? Keeper() : Joined(1, character: Armed(weapon));
+            int mob = isABeetle ? BeetleAt(163.7f) : Dummy(163.7f);
+            Fight(0.5);
+            if (weapon == ItemKind.WalkingKettle)
+                CallKettle(reed);
+            else if (weapon == ItemKind.GrumpyBox)
+                PutBox(reed, new Spot(162, Ground));
+            else
+                HangsAndClicks(reed, 2);
+            Fight(6);
+            Assert.IsTrue(Mobs.Has(mob));
+            Assert.AreEqual(isABeetle, Mobs[mob].Health == (isABeetle ? 20 : 60_000), "the others are hurt");
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
+        public void NoThreadTakesIt()
+        {
+            Pc reed = Joined(1);
+            int beetle = BeetleAt(162.5f);
+            Play(0.5);
+            HoldsNot(reed, ThreadEnd.OnMob(beetle), Refusal.HoldsNoThread);
+        }
     }
 }
