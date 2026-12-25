@@ -146,6 +146,16 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(("1", true), (Rubble(), falls.IsStill));
         }
 
+        [Test]
+        public void WhatIsPutOverAHoleFalls()
+        {
+            In(Draw(".", ".", ".", "#"));
+            world[At(0, 3)] = default(Block).Placed(BlockKind.Rubble);
+            falls.Changed(At(0, 3), now);
+            Until(3);
+            Assert.AreEqual("1", Rubble());
+        }
+
         // ---- Long columns, and many
 
         [Test]
@@ -265,6 +275,22 @@ namespace Lantern.Tests.Rules
             int left = loose.Ids.Single();
             Assert.AreEqual((ItemKind.Rubble, 1, At(1, 4)), (loose[left].Kind, loose[left].Count, loose.At(left)));
             Assert.IsFalse(falls.IsInTheWay(At(1, 2)), "it is down");
+        }
+
+        [Test]
+        public void NothingLeavesTheWorldWhereAllAboveItIsFull()
+        {
+            In(Hall(3, 12));
+            world[At(1, 10)] = new Block(BlockKind.Stone);
+            world[At(1, 11)] = new Block(BlockKind.Rubble);
+            int thing = loose.Add(new Stack(ItemKind.Lamp, 1), At(1, 1));
+            Dig(1, 10);
+            while (!falls.IsInTheWay(At(1, 1)) && now < 5)
+                falls.Step(now += Tick);
+            for (int y = 2; y < 12; y++)
+                world[At(1, y)] = new Block(BlockKind.Stone);
+            Until(4);
+            Assert.AreEqual(("1", At(1, 11)), (Rubble(1), loose.At(thing)));
         }
 
         [Test]
@@ -431,7 +457,7 @@ namespace Lantern.Tests.Rules
                     world[spot] = default(Block).Placed(isRubble ? BlockKind.Rubble : BlockKind.Stone);
                     if (isRubble)
                         all++;
-                    falls.Emptied(At(spot.X, Math.Max(0, spot.Y - 1)), now);
+                    falls.Changed(spot, now);
                 }
                 falls.Step(now += Tick);
                 foreach (int id in loose.Ids.ToList())

@@ -992,7 +992,7 @@ namespace Lantern.Rules
         // Whoever does not have the Chunk gets the change inside it.
         private void TellChanged(Spot spot, Guest knows)
         {
-            falls.Emptied(spot, clock);
+            falls.Changed(spot, clock);
             byte[] message = null;
             foreach (Guest guest in Everybody())
                 if (guest != knows && guest.Has(Chunk.Of(spot)))

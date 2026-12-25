@@ -81,6 +81,37 @@ namespace Lantern.Tests.Rules
             AssertTheSame(reed);
         }
 
+        // Undercut, then a lamp or a box is asked for while the lower end of what falls is in its upper part.
+        [TestCase(ItemKind.StreetLamp, 0.5)]
+        [TestCase(ItemKind.GrumpyBox, 0.6)]
+        public void NobodyPlantsALampOrABoxIntoWhatFalls(ItemKind stands, double after)
+        {
+            Pile(162, Ground + 6, 10);
+            truth[new Spot(162, Ground + 5)] = new Block(BlockKind.Stone);
+            Pc reed = Joined(1, character: Armed(ItemKind.StreetLamp, ItemKind.GrumpyBox));
+            var refused = RefusedOf(reed);
+            Undercut(162, Ground + 5);
+            Fight(after);
+            Blow blow = Swing(reed, stands);
+            Fight(0.4);
+            reed.Guest.Leave(stands == ItemKind.StreetLamp ? LeftThing.Lamp : LeftThing.Box, blow.Use, new Spot(162, Ground), reed.Body);
+            Fight(3);
+            CollectionAssert.AreEqual(new[] { (WeaponAsk.Leave, blow.Use, HitRefusal.NothingThere) }, refused);
+            Assert.AreEqual((0, 0), (objects.Lamps.All.Count, objects.Boxes.All.Count));
+            Assert.AreEqual(string.Join(" ", Enumerable.Range(Ground, 10)), RubbleIn(truth, 162));
+        }
+
+        [Test]
+        public void RubbleThatSomebodyPutsOverAHoleFallsForEverybody()
+        {
+            truth[new Spot(162, Ground + 3)] = new Block(BlockKind.None, wall: WallKind.Stone);
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Rubble, 5)));
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground + 3), BlockShape.Full, reed.Body, Nobody));
+            Play(3);
+            Assert.AreEqual($"{Ground}", RubbleIn(truth, 162));
+            AssertTheSame(reed);
+        }
+
         [Test]
         public void AHookOnItsSideIsAThingForEverybody()
         {

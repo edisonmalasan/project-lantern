@@ -63,7 +63,13 @@ namespace Lantern.Rules
         /// <summary>Whether something falls through this Spot now, or is about to: nobody may put anything there.</summary>
         public bool IsInTheWay(Spot spot) => inAir.Exists(piece => piece.From.X == spot.X && spot.Y >= piece.Row - 1 && spot.Y < piece.Over);
 
-        /// <summary>This Spot has just become empty: dug, broken, or a Platform taken. If it did not, nothing happens.</summary>
+        /// <summary>The Block of this Spot has just changed: it was dug, broken or put there.</summary>
+        public void Changed(Spot spot, double now)
+        {
+            Emptied(spot, now);
+        }
+
+        /// <summary>This Spot has just become empty. If it did not, nothing happens.</summary>
         public void Emptied(Spot spot, double now)
         {
             clock = Math.Max(clock, now);
