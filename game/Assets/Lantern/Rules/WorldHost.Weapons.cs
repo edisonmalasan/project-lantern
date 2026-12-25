@@ -118,6 +118,8 @@ namespace Lantern.Rules
             asked.Guest.PassesAt = null;
             asked.Guest.LastCast = blow.Use;
             TellLives();
+            if (blow.Weapon == ItemKind.BellPull)
+                Weapons.Pulls(blow, world, objects, clock);
             if (blow.Weapon == ItemKind.PorchLight)
                 Weapons.ThrowMoths(blow, NextLight(asked, new HungLamp(blow.Player, blow.X, blow.Y, clock)), clock);
         }
@@ -239,7 +241,7 @@ namespace Lantern.Rules
             (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world) : ((float, float)?)null;
             if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
-            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target));
+            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (answer.Opens)

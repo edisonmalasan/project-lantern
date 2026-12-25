@@ -126,7 +126,9 @@ namespace Lantern.Rules
         StoneWall = 123,
         TimberWall = 124,
         BrickWall = 125,
-        GlassWall = 126
+        GlassWall = 126,
+        // 127 to 131 are given out as well.
+        BellPull = 132
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -276,7 +278,10 @@ namespace Lantern.Rules
             new Item(ItemKind.StoneWall, "Stone back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltStone),
             new Item(ItemKind.TimberWall, "Timber back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltTimber),
             new Item(ItemKind.BrickWall, "Brick back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltBrick),
-            new Item(ItemKind.GlassWall, "Glass back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltGlass)
+            new Item(ItemKind.GlassWall, "Glass back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltGlass),
+            // Not here yet: 127 to 131.
+            null, null, null, null, null,
+            new Item(ItemKind.BellPull, "Bell Pull", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -295,6 +300,7 @@ namespace Lantern.Rules
                 or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
                 or ItemKind.HoldYourBreath => Rarity.Chiming,
+            ItemKind.BellPull => Rarity.Striking,
             _ => Rarity.Quiet
         };
 

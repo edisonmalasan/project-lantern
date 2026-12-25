@@ -397,6 +397,7 @@ namespace Lantern.Rules
             StepUncles();
             StepBells(passed);
             StepMoths();
+            FlashLamps();
             StepLeaps();
             StepBalls();
             StepFires();

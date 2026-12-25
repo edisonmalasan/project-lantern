@@ -27,7 +27,9 @@ namespace Lantern.Rules
         /// <summary>A press throws many at once, each at somebody; holding repeats.</summary>
         Scatter,
         /// <summary>A heavy swing from above; holding repeats. How strong it is depends on its head, which its player's PC knows.</summary>
-        Chop
+        Chop,
+        /// <summary>A line to the first thing, and what hangs there hurts all round it; holding repeats.</summary>
+        Pull
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -249,6 +251,10 @@ namespace Lantern.Rules
         public static readonly Weapon LittleUncle = new Weapon(ItemKind.LittleUncle, HandStyle.Baton, 0, 0.10, 0.23,
             new Power(10, 1.4f));
 
+        /// <summary>The reach is that of its line; how far round the cord and the lamps it hurts is in the class BellPull.</summary>
+        public static readonly Weapon BellPull = new Weapon(ItemKind.BellPull, HandStyle.Pull, 0.3, 0.1, 0.44, new Power(26, 6f))
+            .With(new BigSpark(0.30, 0.10, 0.90, new Power(65, 6f)));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -270,6 +276,7 @@ namespace Lantern.Rules
             ItemKind.TenDrops => TenDrops,
             ItemKind.PondOnAStick => PondOnAStick,
             ItemKind.LittleUncle => LittleUncle,
+            ItemKind.BellPull => BellPull,
             _ => null
         };
 

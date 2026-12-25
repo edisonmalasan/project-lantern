@@ -60,7 +60,10 @@ namespace Lantern.Rules
         /// <summary>Who made the use. Not the attacker only for a stone that they batted.</summary>
         public readonly int Player;
         public readonly int Use;
-        /// <summary>Which of the things that the use brought forth, from 0: see Weapon.Pieces.</summary>
+        /// <summary>
+        /// Which of the things that the use brought forth, from 0: see Weapon.Pieces. Of a Bell Pull by what it struck:
+        /// BellPull.By.
+        /// </summary>
         public readonly int Piece;
         /// <summary>How often that had been turned: SkipStone.Flight. Else 0.</summary>
         public readonly int Flight;

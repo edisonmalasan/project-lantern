@@ -815,7 +815,7 @@ namespace Lantern.Rules
         {
             writer.Write(hit.Player);
             writer.Write(hit.Use);
-            writer.Write((byte)hit.Piece);
+            writer.Write(hit.Piece);
             writer.Write(hit.Flight);
             Write(writer, hit.Target);
             writer.Write(hit.Time);
@@ -823,7 +823,7 @@ namespace Lantern.Rules
 
         public static WeaponHit ReadHit(BinaryReader reader)
         {
-            int player = reader.ReadInt32(), use = reader.ReadInt32(), piece = reader.ReadByte(), flight = reader.ReadInt32();
+            int player = reader.ReadInt32(), use = reader.ReadInt32(), piece = reader.ReadInt32(), flight = reader.ReadInt32();
             return new WeaponHit(player, use, ReadTarget(reader), ReadTime(reader), piece, flight);
         }
 

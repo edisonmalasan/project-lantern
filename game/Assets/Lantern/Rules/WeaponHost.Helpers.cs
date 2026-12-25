@@ -100,6 +100,8 @@ namespace Lantern.Rules
                 case HandStyle.Once:
                     Blow[] ways = made.Blow.IsBig ? LowNote.Ways(made.Blow) : new[] { made.Blow };
                     return Array.Exists(ways, way => FromLine(way, LowNote.Strike(world, way), target) <= Beyond);
+                case HandStyle.Pull:
+                    return FromCord(made.Blow, target) <= BellPull.RoundOf(made.Blow) + Beyond;
                 case HandStyle.Throw:
                     SkipStone stone = StoneOf(player, made.Blow.Use);
                     return stone != null && StoneNear(player, stone, target, world, now);
