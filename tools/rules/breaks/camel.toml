@@ -533,3 +533,15 @@ name = "a blind one is not taken along"
 file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
 old = ' or MobAct.Blind'
 new = ''
+
+[[break]]
+name = "no lamp cuts the rope"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = 'EnemyOf(hit.Target), objects, end)'
+new = 'EnemyOf(hit.Target), null, end)'
+
+[[break]]
+name = "nothing that runs along a thread cuts the rope"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = 'EnemyOf(hit.Target), objects, end)'
+new = 'EnemyOf(hit.Target), objects)'

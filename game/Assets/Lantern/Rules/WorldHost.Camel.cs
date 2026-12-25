@@ -352,12 +352,13 @@ namespace Lantern.Rules
             var mouth = Camel.Mouth(MobsThere[id]);
             if (!body.IsWithin(MobsThere[id].Line.Sight, mouth.X, mouth.Y))
                 return new HitAnswer(HitRefusal.TooFar);
+            Body? end = Weapons.EndOf(asked.Player, hit.Use, WhereIs);
             float dx = body.X - mouth.X, dy = body.Y - mouth.Y;
             int count = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(dx * dx + dy * dy) / 0.15));
             for (int i = 0; i <= count; i++)
             {
                 var knot = new Body(mouth.X + dx * i / count, mouth.Y + dy * i / count, 0.3f, 0.3f);
-                HitAnswer answer = Weapons.Hit(asked.Player, hit, knot, world, clock, EnemyOf(hit.Target));
+                HitAnswer answer = Weapons.Hit(asked.Player, hit, knot, world, clock, EnemyOf(hit.Target), objects, end);
                 if (answer.Refusal == HitRefusal.TooFar)
                     continue;
                 if (answer.Refusal != HitRefusal.None)

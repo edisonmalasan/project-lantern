@@ -756,7 +756,7 @@ namespace Lantern.Tests.Rules
             ThrowsAt(wick, id);
             int[] halves = Mobs.Ids.Where(i => Mobs[i].Form != MobForm.Whole).ToArray();
             CollectionAssert.AreEquivalent(new[] { 19, 19 }, halves.Select(i => Mobs[i].Health));
-            Assert.AreEqual(10, Lost(other), "the hat rang for it");
+            Assert.AreEqual(UnderGlass.RingDamage, Lost(other), "the hat rang for it");
             Ticks(2);
             Assert.IsEmpty(host.Jars);
             Assert.IsEmpty(wick.Guest.Jars);
@@ -766,10 +766,48 @@ namespace Lantern.Tests.Rules
         [TestCase(MobAct.Tight, false)]
         [TestCase(MobAct.Kicks, false)]
         [TestCase(MobAct.Goes, true)]
-        public void NothingPushesACamelInItsAttack(MobAct act, bool pushed)
+        public void ADraggedJarPushesNoCamelInItsAttack(MobAct act, bool pushed)
         {
-            Assert.AreEqual(pushed, WallJelly.OrdinaryPush(truth, objects,
-                new MobState(MobKind.Trundler, 163, Ground + 0.6f, true).Doing(act, now), true, now) != null);
+            Pc reed = Glazier();
+            int mob = Dummy(160);
+            CaughtAndHeldFrom(reed, 156);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now, 165, Ground + 1));
+            Ticks(40);
+            Assert.AreEqual((pushed ? 1 : 0, 10), (pushes.Count, Lost(mob)));
+        }
+
+        // Reed is in the loop of a whole Camel, and Wick stands far off with this.
+        private (Pc Reed, Pc Wick, int Camel) CaughtBefore(ItemKind weapon)
+        {
+            Pc reed = Joined(1, 165), wick = Joined(2, 169, Armed(weapon));
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            Assert.AreEqual((MobAct.Tight, 1), (Mobs[id].Act, wick.Guest.CaughtBy(id)));
+            return (reed, wick, id);
+        }
+
+        [Test]
+        public void ANoteThatRunsAlongTheThreadToTheCaughtCutsTheRopeThere()
+        {
+            var (reed, wick, id) = CaughtBefore(ItemKind.LowNote);
+            Blow blow = Along(wick, ItemKind.LowNote, ThreadEnd.OnPlayer(1), reed.Body.X, reed.Body.Y);
+            Fight(0.3);
+            Hit(wick, blow, HitTarget.Mob(id, Camel.Rope));
+            Fight(0.4);
+            Assert.AreEqual((MobAct.Rests, 80, 100), (Mobs[id].Act, Mobs[id].Health, Life(1).Health));
+        }
+
+        [TestCase(163, MobAct.Rests)]
+        [TestCase(154, MobAct.Tight)]
+        public void ALampOfABigPullCutsTheRopeThatItReaches(int lamp, MobAct after)
+        {
+            LampAt(lamp);
+            var (_, wick, id) = CaughtBefore(ItemKind.BellPull);
+            Hit(wick, Pulls(wick).Blow, HitTarget.Mob(id, Camel.Rope), 1 + Ground * truth.Width + lamp);
+            Fight(0.4);
+            Assert.AreEqual((after, 80, 100), (Mobs[id].Act, Mobs[id].Health, Life(1).Health));
         }
     }
 }
