@@ -6,6 +6,7 @@ and everything below it is ground. Options:
   field=a..b          the Ringing Wood's ground: level, 16 of sky, no hook
   climb=x,y;x,y;...   the first is a standing Spot, the rest hooks, each at most 6 from the one before
   level=n             begins and ends with n level columns (2 if not said)
+  ends=cleft          the end columns are level underfoot and free in rows 1 to 6, with a cliff over them
   sky=a..b,h          columns a..b are level or lower, and nothing but pictures and hooks up to row h
 """
 import pathlib, re, sys
@@ -95,7 +96,11 @@ def check(d):
         faults.append("the surface line is not what the grid shows")
     level = int(d.options.get("level", 2))
     for x in [*range(level), *range(d.width - level, d.width)]:
-        if surface[x] != 0 or d.solid(x, 1) or d.solid(x, 2):
+        if d.options.get("ends") == "cleft":
+            level_here = d.solid(x, 0) and not any(d.solid(x, y) for y in range(1, 7))
+        else:
+            level_here = surface[x] == 0 and not d.solid(x, 1) and not d.solid(x, 2)
+        if not level_here:
             faults.append(f"column {x} is not level at an end")
     for x in range(d.width):
         for y in range(d.low, d.high + 1):
