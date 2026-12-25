@@ -83,6 +83,9 @@ namespace Lantern.Rules
             Ground(world, stands) is (Spot ground, float at)
             && (world[ground].Kind is BlockKind.Ice or BlockKind.ClearIce or BlockKind.Snow || HasStrip(strips, ground, at));
 
+        /// <summary>Whether it lies on Snow alone, by the same choice.</summary>
+        internal static bool IsOnSnow(World world, Body lies) => Ground(world, lies) is (Spot ground, float _) && world[ground].Kind == BlockKind.Snow;
+
         // What they stand on nearest to their middle, the left one of two, and where on it that is. Null in the air.
         private static (Spot Ground, float At)? Ground(World world, Body stands)
         {

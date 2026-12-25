@@ -103,6 +103,8 @@ namespace Lantern.Rules
                 case HandStyle.Throw:
                     SkipStone stone = StoneOf(player, made.Blow.Use);
                     return stone != null && StoneNear(player, stone, target, world, now);
+                case HandStyle.Roll:
+                    return RollOf(player, made.Blow.Use) is RollerBall ball && RollGap(ball, target, now - Late, now) <= Beyond;
                 default:
                     return Gap(target, made.Blow.X, made.Blow.Y) <= power.Reach * made.Blow.Size + Beyond;
             }

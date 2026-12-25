@@ -128,7 +128,8 @@ namespace Lantern.Rules
         Ball = 127,
         Ice = 128,
         // 130 is a face, 131 the door's.
-        Marks = 132
+        Marks = 132,
+        Roller = 133
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -398,6 +399,46 @@ namespace Lantern.Rules
             if (size == BallSize.None)
                 throw new InvalidDataException("That is no ball.");
             return new SnowBall(size, ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
+        }
+
+        public static void Write(BinaryWriter writer, RollerBall ball)
+        {
+            writer.Write((ushort)ball.Run);
+            writer.Write(ball.At);
+            writer.Write(ball.FromX);
+            writer.Write(ball.FromFeet);
+            writer.Write((ushort)ball.Row);
+            writer.Write(ball.Speed);
+            writer.Write((byte)ball.StartSteps);
+            writer.Write((byte)ball.MostSteps);
+            writer.Write(ball.Far);
+            writer.Write((byte)ball.Drops.Count);
+            foreach (double drop in ball.Drops)
+                writer.Write(drop);
+            writer.Write((byte)ball.Riders.Count);
+            foreach (int mob in ball.Riders)
+                writer.Write(mob);
+        }
+
+        public static RollerBall ReadRoller(BinaryReader reader, int number, int maker, int use)
+        {
+            int run = reader.ReadUInt16();
+            double at = ReadTime(reader);
+            float x = ReadNumber(reader), feet = ReadNumber(reader);
+            int row = reader.ReadUInt16();
+            float speed = ReadNumber(reader);
+            int startSteps = ReadUpTo(reader, RollerBall.Steps), mostSteps = reader.ReadByte();
+            double far = ReadTime(reader);
+            var drops = new double[reader.ReadByte()];
+            for (int i = 0; i < drops.Length; i++)
+                drops[i] = ReadTime(reader);
+            var riders = new int[reader.ReadByte()];
+            for (int i = 0; i < riders.Length; i++)
+                riders[i] = reader.ReadInt32();
+            if (!(Math.Abs(speed) <= RollerBall.Fastest) || !(far >= 0 && far <= RollerBall.FarOnSnow) || !(feet >= row && feet <= row + 2)
+                || !Array.TrueForAll(drops, drop => drop >= 0 && drop <= RollerBall.FarOnSnow))
+                throw new InvalidDataException("No ball rolls like that.");
+            return new RollerBall(number, maker, use, run, at, x, feet, row, speed, startSteps, mostSteps, far, drops, riders);
         }
 
         public static void Write(BinaryWriter writer, IceStrip strip)
@@ -756,7 +797,7 @@ namespace Lantern.Rules
 
         public static HitTarget ReadTarget(BinaryReader reader)
         {
-            byte on = ReadUpTo(reader, (int)HitOn.Snare);
+            byte on = ReadUpTo(reader, (int)HitOn.Roller);
             if (on == 0)
                 throw new InvalidDataException("A hit is on something.");
             int number = reader.ReadInt32();

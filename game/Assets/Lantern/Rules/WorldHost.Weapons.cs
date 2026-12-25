@@ -111,6 +111,8 @@ namespace Lantern.Rules
             }));
             if (accepted.IsBig)
                 ThrowLight(asked, accepted);
+            if (accepted.Weapon == ItemKind.SnowRoller)
+                SendsRoller(accepted);
             // A hook is kept with the use from now on.
             Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
         }
@@ -128,12 +130,14 @@ namespace Lantern.Rules
 
         private void BreakOff(Asked asked, int use)
         {
-            if (Weapons.Stopped(asked.Player, use))
-                TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
-                {
-                    writer.Write(asked.Player);
-                    writer.Write(use);
-                }));
+            if (!Weapons.Stopped(asked.Player, use))
+                return;
+            TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
+            {
+                writer.Write(asked.Player);
+                writer.Write(use);
+            }));
+            RemoveRollerOf(asked.Player, use);
         }
 
         private void Hits(Asked asked, WeaponHit[] hits)
@@ -236,6 +240,8 @@ namespace Lantern.Rules
         private HitAnswer Strike(Asked asked, WeaponHit hit)
         {
             HitTarget target = hit.Target;
+            if (target.On == HitOn.Roller)
+                return SendsOn(asked, hit);
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
@@ -270,6 +276,8 @@ namespace Lantern.Rules
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
+            if (own is Blow roll && roll.Weapon == ItemKind.SnowRoller && target.On == HitOn.Mob)
+                TakesAlong(asked.Player, hit.Use, target.Number, hit.Time);
             if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);

@@ -91,7 +91,8 @@ namespace Lantern.Rules
             bool isFree = true;
             for (int i = 1; i <= pieces && isFree; i++)
             {
-                MobState next = from.At(from.X + (x - from.X) * i / pieces, from.Y + (y - from.Y) * i / pieces, from.FacesRight);
+                MobState next = i == pieces ? from.At(x, y, from.FacesRight)
+                    : from.At(from.X + (x - from.X) * i / pieces, from.Y + (y - from.Y) * i / pieces, from.FacesRight);
                 if (isFree = HasRoomFor(next.Room))
                     there = next;
             }

@@ -27,7 +27,9 @@ namespace Lantern.Rules
         /// <summary>A press throws many at once, each at somebody; holding repeats.</summary>
         Scatter,
         /// <summary>A swing that repeats while held. How strong it is only the Host decides: by the head of the Pond, or whether the Icicle has grown back.</summary>
-        Chop
+        Chop,
+        /// <summary>A press sends a ball along the ground, by its own rules (RollerBall); holding repeats.</summary>
+        Roll
     }
 
     /// <summary>What kind of weapon it is: what a thread adds to it (ThreadMoves), and later what makes it stronger.</summary>
@@ -147,7 +149,7 @@ namespace Lantern.Rules
 
         public WeaponClass Class => Style switch
         {
-            HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot => WeaponClass.Shot,
+            HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
             HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter => WeaponClass.Spark,
             HandStyle.Baton => WeaponClass.Flock,
             _ => WeaponClass.Steel
@@ -197,7 +199,7 @@ namespace Lantern.Rules
         /// <summary>The first is what Style says, with the strength of the blow.</summary>
         public AttackPiece Piece(int number, int strength) => number > 0 ? further[number - 1] : new AttackPiece(Style switch
         {
-            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw => AttackKind.Flies,
+            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw or HandStyle.Roll => AttackKind.Flies,
             HandStyle.Once => AttackKind.Runs,
             HandStyle.Scatter => AttackKind.Follows,
             _ => AttackKind.Reaches
@@ -273,6 +275,10 @@ namespace Lantern.Rules
         public static readonly Weapon Icicle = new Weapon(ItemKind.Icicle, HandStyle.Chop, 0.04, 0.06, 0.15,
             new Power(9, 1.6f), new Power(9, 0.9f));
 
+        /// <summary>Damage and speed as it leaves the hand. All else is RollerBall's.</summary>
+        public static readonly Weapon SnowRoller = new Weapon(ItemKind.SnowRoller, HandStyle.Roll, 0.12, 0, 0.88,
+            new Power(14, 16f, 8f, 2f, 0f, 30f));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -295,6 +301,7 @@ namespace Lantern.Rules
             ItemKind.PondOnAStick => PondOnAStick,
             ItemKind.LittleUncle => LittleUncle,
             ItemKind.Icicle => Icicle,
+            ItemKind.SnowRoller => SnowRoller,
             _ => null
         };
 

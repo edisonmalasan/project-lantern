@@ -82,6 +82,8 @@ namespace Lantern.Rules
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.
             public readonly HashSet<(Spot, CellSide)> Flames = new HashSet<(Spot, CellSide)>();
+            // The balls that it has sent on.
+            public readonly HashSet<int> SentOn = new HashSet<int>();
             // Of a note, one for each direction it runs in.
             public NoteLine[] Lines;
             // How many of its pieces that follow somebody have hit this one.
@@ -109,6 +111,7 @@ namespace Lantern.Rules
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
             ClearStones(now);
+            ClearRolls(now);
             if (!attackers.TryGetValue(said.Player, out Attacker attacker))
                 attackers.Add(said.Player, attacker = new Attacker());
             attacker.Uses.RemoveAll(one => one.Arrived <= now - Keep);
@@ -150,6 +153,7 @@ namespace Lantern.Rules
                 stones.Remove((player, use));
             }
             made.Stopped = true;
+            rolls.Remove((player, use));
             return true;
         }
 
@@ -166,6 +170,8 @@ namespace Lantern.Rules
             // Only a stone can be turned, or be somebody else's.
             if (hit.Player != player || hit.Flight != 0)
                 return new HitAnswer(HitRefusal.UnknownUse);
+            if (hit.Piece == 0 && RollOf(player, hit.Use) != null)
+                return HitRoll(player, hit.Use, enemy, target, hit.Time, now);
             Made made = Find(player, hit.Use);
             if (made != null && ThreadSpark.Runs(made.Blow))
                 return HitAlong(made, hit, enemy, target, end, now);
@@ -216,7 +222,7 @@ namespace Lantern.Rules
             // The moths of a Big Spark hit by the Host's word alone.
             bool big = made.Blow.IsBig;
             if (piece < 0 || piece >= (big ? 1 : weapon.Pieces) || big && weapon.Style == HandStyle.Hang
-                || piece == 0 && (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once))
+                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Roll))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
             AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
@@ -288,6 +294,7 @@ namespace Lantern.Rules
         {
             attackers.Remove(player);
             ForgetStones(player);
+            ForgetRolls(player);
             Lamps.Remove(player);
             Boxes.Remove(player);
             Helpers.Remove(player);

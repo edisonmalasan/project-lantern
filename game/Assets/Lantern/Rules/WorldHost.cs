@@ -275,6 +275,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
@@ -320,6 +321,7 @@ namespace Lantern.Rules
             helperTrails.Remove(player);
             ForgetLoads(player);
             LetGoOfTakenBy(player);
+            RemoveRollersOf(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -395,6 +397,7 @@ namespace Lantern.Rules
             StepMoths();
             StepLeaps();
             StepBalls();
+            StepRollers();
             StepIce();
             StepFires();
             TellMarks();
@@ -520,6 +523,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
