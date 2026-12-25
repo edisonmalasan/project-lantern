@@ -361,6 +361,36 @@ old = "clock + ShadeEpsilon < until"
 new = "clock + ShadeEpsilon < until + 1"
 
 [[break]]
+name = "the Host counts six drops on each part"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "HitTarget allowance = TenDrops.CountAs(hit.Target);"
+new = "HitTarget allowance = hit.Target;"
+
+[[break]]
+name = "the fan counts each leg as another Mob"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "GroupBy(one => CountAs(one.Target))"
+new = "GroupBy(one => one.Target)"
+
+[[break]]
+name = "a seventh drop can land on a different part"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "HitTarget whole = TenDrops.CountAs(target);"
+new = "HitTarget whole = target;"
+
+[[break]]
+name = "a walking Helper only sees the high head"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "WhatHelpersSee(helper.Body)"
+new = "WhatHelpersSee()"
+
+[[break]]
+name = "all boxes see what the first one saw"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {\n                // Anew for each: the fist before may have changed what is there.\n                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);\n                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee(from);"
+new = "List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();\n            foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())\n            {\n                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);"
+
+[[break]]
 name = "the pot never arrives"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "(int)MobAct.Flies)"
@@ -379,6 +409,12 @@ old = '(MobAct)ReadUpTo(reader, (int)MobAct.Flies)'
 new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
 
 # ---- The Chimney Mole
+
+[[break]]
+name = "the Kettle goes for what cannot be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'Body? body = BodyOf(it);'
+new = 'Body? body = it.Room;'
 
 [[break]]
 name = "a Guest takes an act that is none"
@@ -405,3 +441,9 @@ name = "no chest of the Dunes has its Bucket and Spade"
 file = "game/Assets/Lantern/Rules/Finds.cs"
 old = 'new[] { ItemKind.BucketAndSpade, ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone }'
 new = 'new[] { ItemKind.ParasolHat, ItemKind.ShoppingList, ItemKind.ThighBone }'
+
+[[break]]
+name = "a boss and its Boss Part are one target"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Landed[allowance] = landed + 1;'
+new = 'made.Landed[HitTarget.Boss(hit.Target.Number)] = made.Landed[HitTarget.BossPart(hit.Target.Number)] = made.Struck.Count;'
