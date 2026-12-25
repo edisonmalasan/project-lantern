@@ -68,6 +68,26 @@ namespace Lantern.Rules
             return new Body(bird.X, (top + bottom) / 2, 1, top - bottom);
         }
 
-        public static HitTarget? Touches(int id, MobState bird, Body blow) => HitTarget.Mob(id);
+        /// <summary>The head (0), left leg (1) and right leg (2). There is no box for the skin.</summary>
+        public static Body? Part(MobState bird, byte part)
+        {
+            float feet = bird.Y - Line.Height / 2;
+            if (part == 0)
+                return new Body(bird.X, bird.Act == MobAct.Rests ? feet + 0.5f : feet + 3.5f, 1, 1);
+            if (part != 1 && part != 2)
+                return null;
+            float side = (Line.Width - 0.3f) / 2;
+            return new Body(bird.X + (part == 1 ? -side : side), feet + 1, 0.3f, 2);
+        }
+
+        /// <summary>On the attacker's PC. Test the head first so a blow across it and a leg gives only the better hit.</summary>
+        public static HitTarget? Touches(int id, MobState bird, Body blow)
+        {
+            for (byte part = 0; part <= 2; part++)
+                if (Part(bird, part).Value.Overlaps(blow.X - blow.Width / 2, blow.Y - blow.Height / 2,
+                    blow.X + blow.Width / 2, blow.Y + blow.Height / 2))
+                    return HitTarget.Mob(id, part);
+            return null;
+        }
     }
 }

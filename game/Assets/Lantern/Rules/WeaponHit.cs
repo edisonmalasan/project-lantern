@@ -18,7 +18,7 @@ namespace Lantern.Rules
         public readonly int Number;
 
         /// <summary>
-        /// Of a Boss Part: which one, if the boss has several (BossPart.Number). 0 is the one that BossState.PartHealth is of.
+        /// Of a Mob: 0 unless it has several parts (KindShade.Part). Of a Boss Part: which one, if the boss has several (BossPart.Number). 0 is the one that BossState.PartHealth is of.
         /// </summary>
         public readonly byte Part;
 

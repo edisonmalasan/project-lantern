@@ -79,7 +79,8 @@ namespace Lantern.Rules
         private int EnemyOf(HitTarget target) => BodyWith(target).Enemy;
 
         // The body that this part is in, or the target itself.
-        private HitTarget BodyWith(HitTarget target) => target.Part == 0 || !(PartAt(target.Number, target.Part)?.Of is byte of) ? target
+        private HitTarget BodyWith(HitTarget target) => target.On == HitOn.Mob ? HitTarget.Mob(target.Number)
+            : target.Part == 0 || !(PartAt(target.Number, target.Part)?.Of is byte of) ? target
             : of == 0 ? HitTarget.Boss(target.Number)
             : HitTarget.BossPart(target.Number, of);
 

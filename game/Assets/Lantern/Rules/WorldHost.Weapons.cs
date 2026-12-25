@@ -270,6 +270,9 @@ namespace Lantern.Rules
         {
             if (!(BodyOf(target, attacker) is Body body))
                 return null;
+            // A head that went down must not leave a hittable trail through the skin.
+            if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.KindShade)
+                return body;
             if (!trails.TryGetValue((target.On, target.Number, target.Part), out Trail trail))
                 return body;
             trail.Add(body, clock);
@@ -281,6 +284,9 @@ namespace Lantern.Rules
             switch (target.On)
             {
                 case HitOn.Mob:
+                    if (target.Part != 0)
+                        return MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.KindShade
+                            ? KindShade.Part(MobsThere[target.Number], target.Part) : null;
                     return MobsThere.Has(target.Number) ? BodyOf(MobsThere[target.Number]) : (Body?)null;
                 case HitOn.Snare:
                     // Nobody frees themselves, and no blow gets anybody out of Great-Uncle Gulp.
@@ -303,6 +309,7 @@ namespace Lantern.Rules
         // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, or in the ground it digs in.
         private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
+            : mob.Kind == MobKind.KindShade ? KindShade.Part(mob, 0)
             : mob.Struck;
 
         // Only the blow that made it run apart loses its push, even if two arrive in the same tick.
@@ -317,6 +324,8 @@ namespace Lantern.Rules
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
                     damage = it.DamageFrom(damage, from, fromY);
+                    if (it.Kind == MobKind.KindShade && target.Part == 0 && it.Act == MobAct.Rests)
+                        damage *= 2;
                     MobState struck = it.Taking(damage, clock);
                     MobState? apart = RunsApart(mob, struck, damage, from);
                     MobsThere.Change(mob, apart ?? struck);
