@@ -816,14 +816,14 @@ All three come only in their weather, so their special thing drops twice as ofte
 | **How often** | Every 3 s. They miss 1 time in 3, on purpose |
 | **Harm** | 30% of a weapon of the World's stage, pushed by 2 Blocks. **It never takes the last health,** so nobody can use Residents as a farm |
 | **The joke in it** | Bun: the Mob stops for 1 s and eats. Pins: Stuck. Brush: it stays blue. Boot, mud, tin bath: Slipping. Seed: birds round its head. All others: only the push |
-| **Two books, for the World** | *How to Hold a Broom* (step 6) and *How to Hold It Better* (7b) make 30% into 40% and then 50%, and 5 hits into 6 and then 7 ([where from](gear-and-growing.md#what-lasts-for-good)) |
+| **Two books, for the World** | *How to Hold a Broom* (step 6) and *How to Hold Two Brooms* (7b) make 30% into 40% and then 50%, and 5 hits into 6 and then 7 ([where from](gear-and-growing.md#what-lasts-for-good)) |
 | **They themselves** | Fall after 5 hits, and are back at the next Bright. Mobs prefer you if you are nearer |
 
 **Penny's rent:** each Resident with a room pays 1 Mob's worth of the World's stage a day of the clock, a happy one 1½, **at most 30 a day together.** The purse holds three days, so 90. At 30 Residents that is about 75 an hour, a quarter of what you earn yourself (310). Everybody in the World gets the same share.
 
 ### Perhaps and Whoever: what they carry (row 72)
 
-**Perhaps** (7b): always *How to Hold It Better* for 40, until this World has read it, and 4 of these 40, by equal chance; with the upgrade *Good Customer* 5. What this World has not had yet comes first. Prices in Mobs' worth. None of it is only to be had here, except the looks.
+**Perhaps** (7b): always *How to Hold Two Brooms* for 40, until this World has read it, and 4 of these 40, by equal chance; with the upgrade *Good Customer* 5. What this World has not had yet comes first. Prices in Mobs' worth. None of it is only to be had here, except the looks.
 
 | Kind | Things | Price |
 |---|---|---|
@@ -843,7 +843,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 | 5 Poppers, any temper | 12 | **Blank:** boots that make no sound (looks and *Felt Soles* in one) | 80 |
 | 2 Rest potions, 1 Light potion | 15 | **True moon** (after the ending): one thing from any chest you never found | 200 |
 | A cup of tea: full health and Light, once a day | 0 | | |
-| *Second Helping*, once for each character ([what it does](gear-and-growing.md#what-lasts-for-good)) | 60 | | |
+| *Slice Bigger Than You*, once for each character ([what it does](gear-and-growing.md#what-lasts-for-good)) | 60 | | |
 
 Ore instead of coins: 3 ore of your furthest metal for 1 Mob's worth.
 
