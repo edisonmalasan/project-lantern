@@ -91,8 +91,9 @@ namespace Lantern.Rules
         /// <summary>Whether it can hang here.</summary>
         public static bool CanHang(World world, Spot at)
         {
-            if (!MobWalking.HasRoom(world, Its, at) || !IsHeld(world, at))
+            if (!IsHeld(world, at))
                 return false;
+            // Whatever is in its own two Spots is too near as well.
             int ceiling = at.Y + Its.Rows;
             for (int high = 0; high <= HighestCeiling; high++)
                 if (world[new Spot(at.X, ceiling - high - 1)].CarriesFeet)
