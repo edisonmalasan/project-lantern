@@ -12,18 +12,21 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [The te
 
 6. **Before a line goes out, its brief is read:** [briefs.md](briefs.md) has lines 2 to 8, each ready to be sent.
 
-## Working now (2026-12-25, 21:46)
+## Working now (2026-12-25, 21:48)
 
 | Role | On | Then |
 |---|---|---|
-| Producer | Merging, routing, watching counts (`count/bat` `51787948864`, `check/walls-3-faces` `51787952430`, `check/kind-shade-all` `51782158965`). Merged: `names-step-2.md` (`ca16ac4e`, all names stay; *Conker* never in ads), visual trial approved as direction (`0a40f5d4`), Crumb/shop/Four-Hump numbers (`4e5d3718`..`77c376ae`) | Review/merge `docs/places-step-2` (`147f48f4`), `docs/ticket-shop` (`a9b93926`) and `docs/ticket-ask-crumb` (`197c3c4d`); wake Sound Composer & Artist at 23:00 |
-| Lead Programmer (`codex_2`) | Missing `feat/ice` (`#81` slice 2), reading Pantomime Camel & 2H shop, Snow Roller (`#91`) | Rest of `#91`, S3 & S4 of sound plan |
+| Producer | Merging, routing, watching counts (`count/bat` `51787948864`, `check/walls-3-faces` `51787952430`, `check/kind-shade-all` `51782158965`). Counts prepared, not launched: `count/ice-player` (`ffeca99f`, 13) and `count/land-weapons` (`e0355d02`, 272; weapons follow `check/rooms-all`). Merged: `names-step-2.md` (`ca16ac4e`), trial approved as direction (`0a40f5d4`) | Review/merge `docs/places-step-2` (`147f48f4`, Lead PASS), 2H (`f46deb53`, Lead PASS) and 2I (`197c3c4d`); wake Sound Composer & Artist at 23:00 |
+| Lead Programmer (`codex_2`) | Done with `#81` `feat/ice-player` (`9eb9be8c`, green `51793781333`, sent to QA) and `#91` `feat/snow-roller` (`89c253d6`, green `51793863579`, sent to QA); **PASSED** 2G (`147f48f4`) and 2H (`f46deb53`) | Next `#91` slices, reading Pantomime Camel, S3 & S4 of sound plan |
 | Item Programmer (`codex_2`) | QA's six findings on *Under Glass* (`#80`), rooms count (`#90`) | Build 2G Crumb (from `docs/places-step-2` `147f48f4`), then 2H/2I |
 | Gameplay Programmer (`codex_2`) | Pantomime Camel (`feat/camel`, from `merge/kind-shade`, `#87`) | Four-Hump and rest of `#87` |
-| QA Tester | Reviewing `merge/whitewood`, Icicle (`feat/icicle`), Snow Roller, `docs/ticket-shop` (`a9b93926`) and `docs/ticket-ask-crumb` (`197c3c4d`) | Next finished branches |
+| QA Tester | Reviewing `merge/whitewood`, `feat/ice-player` (`9eb9be8c`), `feat/icicle`, `feat/snow-roller` (`89c253d6`), 2H (`f46deb53`) and 2I (`197c3c4d`) | Next finished branches |
+
+**Merge note (ice + Icicle):** retain `Slippery.Ground` and `HasStrip`, with `Ice` or `ClearIce` slippery and `Snow` only for `IsInTheCold`; check `ice.toml` and `frost-gulp.toml` at merge.
 
 **Counts**
 - **Running:** `count/bat` (`51787948864`), `check/walls-3-faces` (`51787952430`), `check/kind-shade-all` (`51782158965`).
+- **Prepared (not launched):** `count/ice-player` (`ffeca99f`, 13), `count/land-weapons` (`e0355d02`, 272; follows `check/rooms-all`).
 - **Done:** Nobody's Tracks **57 of 57**, back walls 2 and 3 **57 of 57**, Frost Gulp **79 of 80** with the last one now tested on `merge/whitewood`.
 
 **Paused until 23:00 (5-hour limit; Producer wakes them):**
