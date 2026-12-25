@@ -40,6 +40,8 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
+            if (it.Kind == MobKind.FourHump)
+                return;
             if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
                 return;
             bool coinsOnly = LeavesCoinsOnly(it, byHelper);

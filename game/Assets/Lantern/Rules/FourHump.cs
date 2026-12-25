@@ -11,8 +11,13 @@ namespace Lantern.Rules
         public readonly Spot Destination;
         private double fraction, blocked, frightened;
 
-        public FourHump(Spot start, Spot water)
+        public readonly WorldClock Time;
+        public double Elapsed;
+        public double Encounter => Elapsed < 15 ? 15 : Elapsed < 35 ? 35 : double.PositiveInfinity;
+
+        public FourHump(Spot start, Spot water, WorldClock time)
         {
+            Time = time;
             feet = start;
             Destination = water;
             direction = Math.Sign(water.X - start.X);
@@ -130,7 +135,7 @@ namespace Lantern.Rules
             }
         }
 
-        private static int Surface(World world, int x)
+        internal static int Surface(World world, int x)
         {
             for (int y = world.Height - 1; y >= world.LowestGround - 1 && y >= 0; y--)
                 if (world[new Spot(x, y)].CarriesFeet)

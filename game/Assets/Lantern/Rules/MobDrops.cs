@@ -74,6 +74,8 @@ namespace Lantern.Rules
             if (trail < 0)
                 throw new ArgumentOutOfRangeException(nameof(trail), trail, "It cannot have left fewer than none.");
             IReadOnlyList<LootLine> lines = LinesOf(kind);
+            if (lines.Count == 0)
+                return new Loot();
             Loot loot = Loot.Roll(coinsOnly ? new[] { lines[0] } : lines, badLuck, rolls, luck);
             if (kind == MobKind.LuckyGulp)
                 loot.Coins = Math.Max(0, loot.Coins - trail);

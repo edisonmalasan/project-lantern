@@ -21,8 +21,37 @@ namespace Lantern.Rules
             Body body = line.BodyAt(at);
             int id = MobsThere.Add(new MobState(line.Kind, body.X, body.Y, water.X > centre.X)
                 .Doing(MobAct.Goes, clock, water.X + 0.5f, water.Y + line.Height / 2));
-            caravans.Add(id, new FourHump(centre, water));
+            caravans.Add(id, new FourHump(centre, water, time));
             return id;
+        }
+
+        private void IntoADune(int id)
+        {
+            MobsThere.Set(id, MobsThere[id].Doing(MobAct.Thing, clock));
+            MobTakenAway(id);
+        }
+
+        private void TryEncounter(MobState it, WorldClock time)
+        {
+            // Four-Hump already occupies the rare place, so this is always an ordinary draw.
+            var here = new LandHere(LandKind.SingingDunes);
+            MobKind kind = MobLists.Real.Draw(here, MobTime.Day, Weather.None, 0, new[] { it.Kind }, Rolls, time.Time);
+            if (kind == MobKind.None)
+                return;
+            Mob line = Mob.Of(kind);
+            int x = (int)it.X + (it.FacesRight ? 19 : -19);
+            int y = FourHump.Surface(world, x);
+            var at = new Spot(x, y);
+            if (y < 0 || !world.Contains(at) || LandTable.Real.At(world, objects, at).Land != here.Land)
+                return;
+            var players = Everybody().Where(g => g.Seen.HasValue).Select(g =>
+                new PlayerThere(g.Seen.Value, time.SurfacePlace, !g.Stands || g.Still.HasStoodStill, time.Dimness)).ToArray();
+            var lit = WarmLamps.Select(l => new Spot((int)l.X, (int)l.Y));
+            var alike = MobsThere.Ids.Where(id => MobsThere[id].Kind == kind).Select(id => MobsThere[id].Room);
+            if (!MobSpawning.MayAppear(world, line, at, players, ForSpawn, lit, alike))
+                return;
+            Body body = line.BodyAt(at);
+            MobsThere.Add(new MobState(kind, body.X, body.Y, !it.FacesRight));
         }
 
         private bool Threatened(Body body)
@@ -47,12 +76,24 @@ namespace Lantern.Rules
             foreach (var pair in caravans.ToArray())
             {
                 int id = pair.Key;
-                MobState it = MobsThere[id];
-                FourHump.Result result = pair.Value.Walk(world, passed, it, Threatened, out MobState next);
-                if (result == FourHump.Result.Walking)
+                FourHump trip = pair.Value;
+                double end = trip.Elapsed + passed;
+                while (trip.Elapsed < end)
+                {
+                    double encounter = trip.Encounter;
+                    double until = end + 1e-8 >= encounter ? encounter : end;
+                    FourHump.Result result = trip.Walk(world, until - trip.Elapsed, MobsThere[id], Threatened, out MobState next);
+                    trip.Elapsed = until;
                     MobsThere.Set(id, next);
-                else
-                    MobTakenAway(id);
+                    if (result == FourHump.Result.Dune)
+                        IntoADune(id);
+                    else if (result == FourHump.Result.Water)
+                        MobTakenAway(id);
+                    else if (until == encounter)
+                        TryEncounter(next, trip.Time);
+                    if (result != FourHump.Result.Walking)
+                        break;
+                }
             }
         }
     }
