@@ -214,6 +214,10 @@ namespace Lantern.Rules
             // Of one of its eight moths. The Host flies them: MothRush.
             .With(new BigSpark(0.30, 0, 0.70, new Power(7, 8f, 14f, 8f / 14f)));
 
+        /// <summary>The numbers of their baton. The bells' own are in the class SleepyBells.</summary>
+        public static readonly Weapon SleepyBells = new Weapon(ItemKind.SleepyBells, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(10, 1.4f));
+
         /// <summary>One jelly at a press; held, one after the other.</summary>
         public static readonly Weapon StayThere = new Weapon(ItemKind.StayThere, HandStyle.Shoot, 0.08, 0, 0.42,
             new Power(12, 12f, 20f, 12f / 20f));
@@ -231,6 +235,7 @@ namespace Lantern.Rules
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.PorchLight => PorchLight,
+            ItemKind.SleepyBells => SleepyBells,
             ItemKind.StayThere => StayThere,
             _ => null
         };

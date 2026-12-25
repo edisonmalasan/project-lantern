@@ -96,7 +96,8 @@ namespace Lantern.Rules
         AppleTree = 83,
         LamplighterCoat = 84,
         LamplighterBoots = 85,
-        RestPotion = 86
+        RestPotion = 86,
+        SleepyBells = 87
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -216,7 +217,8 @@ namespace Lantern.Rules
             new Item(ItemKind.AppleTree, "Apple tree", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some)
+            new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
+            new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -230,7 +232,7 @@ namespace Lantern.Rules
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
                 or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
-                or ItemKind.BouncingBoots or ItemKind.HardHead
+                or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
                 or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,

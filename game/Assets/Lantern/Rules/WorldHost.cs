@@ -62,6 +62,9 @@ namespace Lantern.Rules
             // The Helpers they were told of last, and when they may hear again where those are.
             public HelperState[] Helpers = Array.Empty<HelperState>();
             public double HelpersNext;
+            // The same of the Sleepy Bells.
+            public (int, SleepyBell)[] Bells = Array.Empty<(int, SleepyBell)>();
+            public double BellsNext;
             // The enemy they hit last themselves, and when. How many moths they were shown, and when they may hear again.
             public (int Enemy, double At)? HitLast;
             public int MothsTold;
@@ -374,6 +377,7 @@ namespace Lantern.Rules
             TendWhatStands();
             TendJelly();
             StepHelpers(passed);
+            StepBells(passed);
             StepMoths();
             TellWhatStands();
             PlayBoxes();
@@ -385,6 +389,7 @@ namespace Lantern.Rules
             {
                 TellBag(guest);
                 TellMobs(guest);
+                TellBells(guest);
                 TellHelpers(guest);
                 TellCoins(guest);
                 TellMoths(guest);
@@ -825,6 +830,11 @@ namespace Lantern.Rules
                     HurtBy by = Messages.ReadHurtBy(r);
                     byte shot = r.ReadByte();
                     return asked => StopShot(asked, by, shot);
+                }
+                case MessageKind.Ring:
+                {
+                    int owner = r.ReadInt32();
+                    return asked => Ring(asked, owner);
                 }
                 case MessageKind.Kick:
                 {
