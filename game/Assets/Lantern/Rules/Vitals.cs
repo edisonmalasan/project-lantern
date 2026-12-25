@@ -33,6 +33,8 @@ namespace Lantern.Rules
 
         private double safeUntil = double.NegativeInfinity;
         private double? healsAt;
+        // Of the heal under way.
+        private int price = HealCosts;
 
         /// <summary>
         /// Coming into a World is like waking at a lamp: full health, and Light for one heal. most: full health, as
@@ -55,7 +57,7 @@ namespace Lantern.Rules
         /// <summary>When the heal under way will be done.</summary>
         public double? HealsAt => healsAt;
 
-        private bool CanHeal => State == LifeState.Stands && Light >= HealCosts && Health < Most;
+        private bool CanHeal(int costs) => State == LifeState.Stands && Light >= costs && Health < Most;
 
         /// <summary>
         /// Something hit them. A heal under way ends, also if the hit does nothing: their own PC has ended it already.
@@ -117,16 +119,22 @@ namespace Lantern.Rules
             return true;
         }
 
-        /// <summary>They hold Heal from now on. False if they cannot heal, or do so already.</summary>
-        public bool StartHeal(double now)
+        /// <summary>
+        /// They hold Heal from now on. False if they cannot heal, or do so already. costs: Light. It stays the price of this
+        /// heal, whatever changes before it is done.
+        /// </summary>
+        public bool StartHeal(double now, int costs = HealCosts)
         {
+            if (costs < 1 || costs > MostLight)
+                throw new ArgumentOutOfRangeException(nameof(costs), costs, "No heal costs that.");
             Tend(now);
             // Their PC begins a new one only when the last is over, so one that is nearly done here is done.
             if (healsAt <= now + Early)
                 Heal();
-            if (healsAt.HasValue || !CanHeal)
+            if (healsAt.HasValue || !CanHeal(costs))
                 return false;
             healsAt = now + HealTakes;
+            price = costs;
             return true;
         }
 
@@ -167,9 +175,9 @@ namespace Lantern.Rules
         private void Heal()
         {
             healsAt = null;
-            if (!CanHeal)
+            if (!CanHeal(price))
                 return;
-            Light -= HealCosts;
+            Light -= price;
             Health = Math.Min(Most, Health + Most / HealParts);
         }
 

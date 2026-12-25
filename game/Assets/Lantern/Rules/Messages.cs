@@ -52,6 +52,7 @@ namespace Lantern.Rules
         Here = 39,
         Order = 40,
         Kick = 41,
+        TakeOff = 42,
 
         // From the Host.
         Welcome = 64,
@@ -101,7 +102,8 @@ namespace Lantern.Rules
         Shoved = 108,
         StartsAgain = 109,
         Helpers = 112,
-        BossParts = 113
+        BossParts = 113,
+        Worn = 114
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -133,7 +135,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 10;
+        public const ushort Version = 11;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -206,6 +208,15 @@ namespace Lantern.Rules
 
         public static Place ReadPlace(BinaryReader reader) =>
             PackedRecord.ReadYesOrNo(reader) ? Place.InChest(reader.ReadByte()) : Place.InBag(reader.ReadByte());
+
+        public static void Write(BinaryWriter writer, WearPlace where)
+        {
+            writer.Write((byte)where.Kind);
+            writer.Write((byte)where.Number);
+        }
+
+        /// <summary>Any two numbers: whether there is such a place says WearPlace.</summary>
+        public static WearPlace ReadWearPlace(BinaryReader reader) => new WearPlace((WearKind)reader.ReadByte(), reader.ReadByte());
 
         /// <summary>A Thing, or null for an empty place.</summary>
         public static void WriteSeen(BinaryWriter writer, Thing seen)

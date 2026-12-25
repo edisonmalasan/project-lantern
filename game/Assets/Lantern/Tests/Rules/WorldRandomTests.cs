@@ -14,7 +14,6 @@ namespace Lantern.Tests.Rules
     {
         private const int Players = 4, Width = 40, Height = 14, Steps = 20_000;
         private static readonly Guid Id = new Guid("0f8fad5b-d9cb-469f-a165-70867728950e");
-        private static readonly Tool[] Tools = { Tool.Pick, Tool.Axe, Tool.Hammer };
 
         [Test]
         public void WhateverFourPlayersDoToAWorldEveryThingIsThereExactlyOnce([Range(1, 6)] int seed)
@@ -68,8 +67,8 @@ namespace Lantern.Tests.Rules
                 {
                     for (int place = 0; place < Bag.Places; place++)
                         Count(bag[place]);
-                    foreach (Tool tool in Tools.Where(tool => bag.Worn(tool) != null))
-                        Count(new Stack(bag.Worn(tool), 1));
+                    foreach (Thing worn in bag.Gear.Select(one => one.Value))
+                        Count(new Stack(worn, 1));
                 }
                 foreach (WorldObject it in objects.All)
                 {
@@ -90,9 +89,9 @@ namespace Lantern.Tests.Rules
                     done[what] = done.TryGetValue(what, out int times) ? times + 1 : 1;
             }
 
-            // What recipes need, every tool, and everything that stands, some of it in a colour.
+            // What recipes need, everything that is worn, and everything that stands, some of it in a colour.
             Thing[] found = Recipe.All.SelectMany(recipe => recipe.Needs).Select(need => (Thing)need.Kind)
-                .Concat(Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).PlacesObject || Item.Of(kind).Tool != Tool.None).Select(kind => new Thing(kind, colour: (byte)random.Next(3))))
+                .Concat(Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).PlacesObject || Item.Of(kind).Worn != WearKind.None).Select(kind => new Thing(kind, colour: (byte)random.Next(3))))
                 .ToArray();
 
             Thing[] special = { ItemKind.Door, ItemKind.Chest };
@@ -120,7 +119,7 @@ namespace Lantern.Tests.Rules
                             break;
                         // Doors and chests more often: they do more than stand.
                         Thing lucky = random.Next(5) == 0 ? AnyOf(special) : AnyOf(found);
-                        int many = random.Next(1, Item.Of(lucky.Kind).PlacesObject || Item.Of(lucky.Kind).Tool != Tool.None ? 3 : 30);
+                        int many = random.Next(1, Item.Of(lucky.Kind).PlacesObject || Item.Of(lucky.Kind).Worn != WearKind.None ? 3 : 30);
                         loose.Add(new Stack(lucky, many), default);
                         Book(lucky, many);
                         break;
@@ -135,7 +134,9 @@ namespace Lantern.Tests.Rules
                     {
                         if (isCrowded)
                             break;
-                        Spot spot = Near();
+                        // Often from under something that a player put down, so that it falls.
+                        Spot[] under = objects.All.Where(it => !it.IsOfTheWorld).Select(it => new Spot(it.Spot.X, it.Spot.Y - 1)).Where(at.Reaches).ToArray();
+                        Spot spot = under.Length > 0 && random.Next(4) == 0 ? AnyOf(under) : Near();
                         Block before = world[spot];
                         BlockAnswer dug = blocks.Decide(player, BlockRequest.Dig(++number, spot, at.X, at.Y, bag.PowerOf(Tool.Pick), before), at, new Body[0]);
                         if (dug.Refusal != Refusal.None)
@@ -226,7 +227,7 @@ namespace Lantern.Tests.Rules
                     }
                     default:
                     {
-                        int place = PlaceWith(item => item.Tool != Tool.None);
+                        int place = PlaceWith(item => item.Worn != WearKind.None);
                         if (random.Next(2) == 0)
                             Did("put on", bag.Wear(place, Seen(place)));
                         else if (!isCrowded)

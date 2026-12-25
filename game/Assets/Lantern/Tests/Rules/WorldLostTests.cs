@@ -57,7 +57,7 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Joined(1), lost = Joined(2), friend = Joined(3, 163.5f);
             IsLostHearing(lost, TellsLife);
-            host.Hurt(2, 10);
+            host.Hurt(2, 10, HurtFrom.Boss);
             Play(Tick);
             IsGone(lost);
             Play(0.5);
@@ -71,7 +71,7 @@ namespace Lantern.Tests.Rules
         {
             Pc lost = Joined(2), friend = Joined(3, 163.5f);
             IsLostHearing(lost, TellsLife);
-            host.Hurt(2, 10);
+            host.Hurt(2, 10, HurtFrom.Boss);
             IsGone(lost);
             var again = new SavedCharacter(lost.Character.Id, "Reed", new Bag());
             Pc back = isTheHosts ? JoinedHere(2, 160.5f, again) : Joined(2, character: again);
@@ -86,7 +86,7 @@ namespace Lantern.Tests.Rules
         {
             Pc lost = Joined(2), friend = Joined(3, 163.5f);
             IsLostHearing(lost, TellsLife);
-            host.Hurt(2, 10);
+            host.Hurt(2, 10, HurtFrom.Boss);
             IsGone(lost);
             int again = 0;
             friend.WhileTold = message =>
@@ -110,7 +110,7 @@ namespace Lantern.Tests.Rules
             Pc lost = Joined(2);
             Joined(3, 163.5f);
             lost.WhileTold = _ => throw new InvalidOperationException("The line is closed.");
-            Assert.Throws<InvalidOperationException>(() => host.Hurt(2, 10));
+            Assert.Throws<InvalidOperationException>(() => host.Hurt(2, 10, HurtFrom.Boss));
             // As when the World is closed: no Tick comes after it.
             host.Disconnect(2);
             host.Disconnect(3);

@@ -1,0 +1,244 @@
+# What lasts of the bosses in a World's file, its hour, and the ground of a fight that broke off (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "every win is the first"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'bool isFirst = it.BeatenOn == null;'
+new = 'bool isFirst = true;'
+
+[[break]]
+name = "only the first day counts"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'it.BeatenOn = clock.Day;'
+new = 'it.BeatenOn ??= clock.Day;'
+
+[[break]]
+name = "a boss has any number"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'if (boss < 0 || boss > ushort.MaxValue)'
+new = 'if (boss < 0)'
+
+[[break]]
+name = "the cottage comes at every win"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'it.BeatenOn != null && !it.HasLeft'
+new = 'it.BeatenOn != null'
+
+[[break]]
+name = "what was never beaten leaves something"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '''            if (!IsStillToLeave(boss))
+                throw new InvalidOperationException("It has nothing to leave here.");
+'''
+new = ''
+
+[[break]]
+name = "each fight has new ground"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '''            if (!grounds.TryGetValue(boss, out BossGround ground))
+                grounds.Add(boss, ground = new BossGround(world, objects, loose));
+'''
+new = '''            BossGround ground = grounds[boss] = new BossGround(world, objects, loose);
+'''
+
+[[break]]
+name = "what a newer game knows of a boss is lost"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'Meals.Pack() : it.Own'
+new = 'Meals.Pack() : new byte[0]'
+
+[[break]]
+name = "what he ate is not written"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'boss == Uncle.Number ? Meals.Pack() : it.Own'
+new = 'it.Own'
+
+[[break]]
+name = "what he ate is written only once he was beaten"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'bosses.Keys.Union(Meals.IsNothing ? new int[0] : new[] { Uncle.Number })'
+new = 'bosses.Keys'
+
+[[break]]
+name = "the bosses are written in any order"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '.OrderBy(boss => boss).ToArray();'
+new = '.ToArray();'
+
+[[break]]
+name = "the bosses are read in any order"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'if (boss <= last)'
+new = 'if (boss == last)'
+
+[[break]]
+name = "what he ate is not read"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '''if (boss == Uncle.Number)
+                    meals'''
+new = '''if (boss < 0)
+                    meals'''
+
+[[break]]
+name = "beaten tomorrow"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'day > clock.Day || '
+new = ''
+
+[[break]]
+name = "beaten before the World began"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'day < -1 || '
+new = ''
+
+[[break]]
+name = "it left something and was never beaten"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = ' || it.HasLeft && it.BeatenOn == null'
+new = ''
+
+[[break]]
+name = "he ate tomorrow"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'read.Day > today || '
+new = ''
+
+[[break]]
+name = "he ate before the World began"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'read.Day < 0 || '
+new = ''
+
+[[break]]
+name = "he ate the same thing twice"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'read.Eaten.Count != count || '
+new = ''
+
+[[break]]
+name = "he had three things and sleeps"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'count >= Uncle.Meals || '
+new = ''
+
+[[break]]
+name = "more behind what he ate"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = ' || reader.BaseStream.Position != packed.Length'
+new = ''
+
+[[break]]
+name = "ground outside the World"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '!world.Contains(spot) || '
+new = ''
+
+[[break]]
+name = "ground of an unknown Block"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '!BlockType.IsKnown(kind) || '
+new = ''
+
+[[break]]
+name = "ground with an unknown wall"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'wall > Block.NewestWall || '
+new = ''
+
+[[break]]
+name = "ground of an unknown shape"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = ' || shape > Block.NewestShape'
+new = ''
+
+[[break]]
+name = "ground with an unknown mark"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = 'marks > Block.EveryMark || '
+new = ''
+
+[[break]]
+name = "a Spot is there twice"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '!before.TryAdd(spot, new Block(kind, shape, wall, marks))'
+new = 'before.TryAdd(spot, new Block(kind, shape, wall, marks)) && false'
+
+[[break]]
+name = "the ground of a boss is there twice"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '!read.TryAdd(boss, new BossGround(world, objects, loose, before))'
+new = 'read.TryAdd(boss, new BossGround(world, objects, loose, before)) && false'
+
+[[break]]
+name = "the ground is read and forgotten"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = '''            grounds = read;
+'''
+new = ''
+
+[[break]]
+name = "the hour is not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'writer.Write(world.Clock.Time);'
+new = 'writer.Write(0d);'
+
+[[break]]
+name = "who was beaten is not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'WritePart(writer, world.Bosses.Pack());'
+new = 'WritePart(writer, new WorldBosses(world.Clock).Pack());'
+
+[[break]]
+name = "the ground of a fight is not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'world.Bosses.WriteGrounds(writer);'
+new = 'writer.Write((ushort)0);'
+
+[[break]]
+name = "version 6 is read as version 7"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 7)'
+new = 'if (version >= 6)'
+
+[[break]]
+name = "any hour is read"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'StartAt(double time) => Time = Checked(time, nameof(time));'
+new = 'StartAt(double time) => Time = time;'
+
+[[break]]
+name = "all of his ground is written"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'before.Where(one => !IsSame(world[one.Key], one.Value)).Select'
+new = 'before.Select'
+
+[[break]]
+name = "what waits in the file is not taken over"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'this.before = before ?? new Dictionary<Spot, Block>();'
+new = 'this.before = new Dictionary<Spot, Block>();'
+
+[[break]]
+name = "the ground does not go back when the World opens"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            GroundGoesBackNow();
+'''
+new = ''
+
+[[break]]
+name = "the Host does not know what lasts"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'lasting = bosses ?? new WorldBosses(new WorldClock());'
+new = 'lasting = new WorldBosses(new WorldClock());'
+
+[[break]]
+name = "all bosses have one ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'lasting.GroundOf(boss, '
+new = 'lasting.GroundOf(0, '
+
+[[break]]
+name = "ground waits for a boss that nobody has set yet"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'BossNow(one.Key)?.Phase != BossPhase.Fighting'
+new = 'BossNow(one.Key) is BossState it && it.Phase != BossPhase.Fighting'
