@@ -1,0 +1,285 @@
+# Rooms (#90), slice 1: whether the space behind a door counts, and what is missing. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a room may be one Spot smaller"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Least = 30'
+new = 'Least = 29'
+
+[[break]]
+name = "a room must be one Spot larger"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Least = 30'
+new = 'Least = 31'
+
+[[break]]
+name = "a room may be one Spot larger"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Most = 400'
+new = 'Most = 401'
+
+[[break]]
+name = "a room may be two high"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'LeastHigh = 3'
+new = 'LeastHigh = 2'
+
+[[break]]
+name = "sick ground may be twelve away"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'SickNear = 12'
+new = 'SickNear = 11'
+
+[[break]]
+name = "it looks no further than the ticket said"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Looks = 3000'
+new = 'Looks = 800'
+
+[[break]]
+name = "only the lower Spot of a door will do"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '''
+WorldObject asked = objects[door];
+'''
+new = '''
+WorldObject asked = objects[door]?.Spot == door ? objects[door] : null;
+'''
+
+[[break]]
+name = "the middle of a door is still its left"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'playerX >= asked.Spot.X + 0.5f'
+new = 'playerX > asked.Spot.X + 0.5f'
+
+[[break]]
+name = "only the player's own side is asked"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '''
+if (!pocket.IsClosed)
+'''
+new = '''
+if (!pocket.IsClosed && playerX > 1e9f)
+'''
+
+[[break]]
+name = "a closed side counts for no more than a smaller one"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'other.IsClosed || Counts(other)'
+new = 'Counts(other)'
+
+[[break]]
+name = "the other side is asked only when it is closed"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'other.IsClosed || Counts(other) < Counts(pocket)'
+new = 'other.IsClosed'
+
+[[break]]
+name = "of two equally large the other side"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Counts(other) < Counts(pocket)'
+new = 'Counts(other) <= Counts(pocket)'
+
+[[break]]
+name = "a side that is walled up is the smaller"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'pocket.Inside.Count == 0 ? int.MaxValue : pocket.Inside.Count'
+new = 'pocket.Inside.Count'
+
+[[break]]
+name = "natural back walls will do"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '!WallType.Of(world[spot].Wall).IsBuilt'
+new = 'world[spot].Wall == WallKind.None'
+
+[[break]]
+name = "nothing has all its back walls"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'inside.Count > 0 && bare.Count == 0'
+new = 'bare.Count == 0'
+
+[[break]]
+name = "the door itself may be in a boss's house"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'inside.Concat(door.Spots).Any('
+new = 'inside.Any('
+
+[[break]]
+name = "a room may be in a boss's house"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'inside.Concat(door.Spots).Any('
+new = 'door.Spots.Any('
+
+[[break]]
+name = "back walls are missing from the lowest up"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '.OrderBy(spot => Math.Abs(spot.X - door.Spot.X) + Math.Abs(spot.Y - door.Spot.Y)).ThenBy(spot => spot.Y)'
+new = '.OrderBy(spot => spot.Y)'
+
+[[break]]
+name = "of two missing back walls the higher first"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'Math.Abs(spot.Y - door.Spot.Y)).ThenBy(spot => spot.Y)'
+new = 'Math.Abs(spot.Y - door.Spot.Y)).ThenByDescending(spot => spot.Y)'
+
+[[break]]
+name = "the asked door is told twice"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = ' && it.Spot != door.Spot)'
+new = ')'
+
+[[break]]
+name = "a switched-off Block closes"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '!world[spot].CarriesFeet &&'
+new = 'world[spot].Kind == BlockKind.None &&'
+
+[[break]]
+name = "a Platform does not close"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '!world[spot].CarriesFeet &&'
+new = '!world[spot].IsSolid &&'
+
+[[break]]
+name = "an open door does not close"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'objects[spot]?.Kind != ObjectKind.Door;'
+new = '!objects.IsShutDoor(spot);'
+
+[[break]]
+name = "the World's lowest row is no hole"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '|| spot.Y == 0 ||'
+new = '||'
+
+[[break]]
+name = "the World's highest row closes"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = ' || spot.Y == world.Height - 1;'
+new = ';'
+
+[[break]]
+name = "the World's left side closes"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'spot.X == 0 || '
+new = ''
+
+[[break]]
+name = "the World's right side closes"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'spot.X == world.Width - 1 || '
+new = ''
+
+[[break]]
+name = "a hole two wide is no gap"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'if (before + after > 1 ||'
+new = 'if (before + after > 0 ||'
+
+[[break]]
+name = "a hole three wide is a gap"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'before + after > 1 || before == 1 && IsOpen(At(-2)) || after == 1 && IsOpen(At(2))'
+new = 'before + after > 1'
+
+[[break]]
+name = "only the half beside the open is closed"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = '.SelectMany(one => one.Value));'
+new = '.Select(one => one.Key));'
+
+[[break]]
+name = "a hole in the World's last row is not named"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'narrow.Where(one => IsAtTheEdge(one.Key) || '
+new = 'narrow.Where(one => '
+
+[[break]]
+name = "every narrow place is a gap"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'narrow.Where(one => IsAtTheEdge(one.Key) || Around(one.Key).Any(outside.Contains))'
+new = 'narrow'
+
+[[break]]
+name = "of two gaps the higher first"
+file = "game/Assets/Lantern/Rules/RoomCheck.cs"
+old = 'met.OrderBy(spot => spot.Y)'
+new = 'met.OrderByDescending(spot => spot.Y)'
+
+[[break]]
+name = "a chair is not missed"
+file = "game/Assets/Lantern/Rules/RoomReport.cs"
+old = 'HasDoor, HasLight, HasTable, HasChair,'
+new = 'HasDoor, HasLight, HasTable, HasTable,'
+
+[[break]]
+name = "a low room has a good size"
+file = "game/Assets/Lantern/Rules/RoomReport.cs"
+old = ' && Height >= RoomCheck.LeastHigh'
+new = ''
+
+[[break]]
+name = "what is too large has a good size"
+file = "game/Assets/Lantern/Rules/RoomReport.cs"
+old = '!TooLarge && Size'
+new = 'Size'
+
+[[break]]
+name = "an evil near does not matter"
+file = "game/Assets/Lantern/Rules/RoomReport.cs"
+old = '''
+SafeFromSickness && !InBossPlace
+'''
+new = '''
+!InBossPlace
+'''
+
+[[break]]
+name = "a boss near does not matter"
+file = "game/Assets/Lantern/Rules/RoomReport.cs"
+old = '''
+SafeFromSickness && !InBossPlace
+'''
+new = '''
+SafeFromSickness
+'''
+
+[[break]]
+name = "a lampcap lights a room"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'shines: 3) { Head = PondHead.Shining }'
+new = 'shines: 3) { Head = PondHead.Shining, IsRoomLight = true }'
+
+[[break]]
+name = "a workbench is a table"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = '''
+isStation: true) { Head = PondHead.Plank },
+'''
+new = '''
+isStation: true) { Head = PondHead.Plank, IsRoomTable = true },
+'''
+
+[[break]]
+name = "a bed is a chair"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.Bed) { Head = PondHead.Springy }'
+new = 'ItemKind.Bed) { Head = PondHead.Springy, IsRoomChair = true }'
+
+[[break]]
+name = "a lamp post is no light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.LampPost, shines: 12, holdsThread: true) { Head = PondHead.Shining, IsRoomLight = true'
+new = 'ItemKind.LampPost, shines: 12, holdsThread: true) { Head = PondHead.Shining'
+
+[[break]]
+name = "a paper lantern is no light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'shines: 8) { Head = PondHead.Shining, IsRoomLight = true'
+new = 'shines: 8) { Head = PondHead.Shining'
+
+[[break]]
+name = "a pearl lamp is no light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'shines: 18) { Head = PondHead.Shining, IsRoomLight = true'
+new = 'shines: 18) { Head = PondHead.Shining'

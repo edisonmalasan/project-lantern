@@ -101,18 +101,18 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground, shines: 12, isForEach: true) { Head = PondHead.Shining },
             new ObjectType(ObjectKind.PipeMouth, 1, 1, Hold.Beside),
             new ObjectType(ObjectKind.Chest, 1, 1, Hold.Ground, ItemKind.Chest) { Head = PondHead.Plank },
-            new ObjectType(ObjectKind.Lamp, 1, 1, Hold.Ground, ItemKind.Lamp, shines: 12) { Head = PondHead.Shining },
+            new ObjectType(ObjectKind.Lamp, 1, 1, Hold.Ground, ItemKind.Lamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true },
             new ObjectType(ObjectKind.Hook, 1, 1, Hold.Anything, ItemKind.Hook, holdsThread: true),
             new ObjectType(ObjectKind.Workbench, 2, 1, Hold.Ground, ItemKind.Workbench, isStation: true) { Head = PondHead.Plank },
             new ObjectType(ObjectKind.Forge2, 2, 2, Hold.Ground, ItemKind.Forge2, isStation: true) { Head = PondHead.Heavy },
             new ObjectType(ObjectKind.Door, 1, 2, Hold.GroundAndAbove, ItemKind.Door) { Head = PondHead.Plank },
-            new ObjectType(ObjectKind.Table, 2, 1, Hold.Ground, ItemKind.Table) { Head = PondHead.Plank },
-            new ObjectType(ObjectKind.Chair, 1, 1, Hold.Ground, ItemKind.Chair) { Head = PondHead.Plank },
+            new ObjectType(ObjectKind.Table, 2, 1, Hold.Ground, ItemKind.Table) { Head = PondHead.Plank, IsRoomTable = true },
+            new ObjectType(ObjectKind.Chair, 1, 1, Hold.Ground, ItemKind.Chair) { Head = PondHead.Plank, IsRoomChair = true },
             new ObjectType(ObjectKind.Bed, 2, 1, Hold.Ground, ItemKind.Bed) { Head = PondHead.Springy },
             new ObjectType(ObjectKind.PracticeDummy, 1, 1, Hold.Ground, ItemKind.PracticeDummy),
-            new ObjectType(ObjectKind.LampPost, 1, 3, Hold.Ground, ItemKind.LampPost, shines: 12, holdsThread: true) { Head = PondHead.Shining },
-            new ObjectType(ObjectKind.PaperLantern, 1, 1, Hold.Above, ItemKind.PaperLantern, shines: 8) { Head = PondHead.Shining },
-            new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp, shines: 18) { Head = PondHead.Shining },
+            new ObjectType(ObjectKind.LampPost, 1, 3, Hold.Ground, ItemKind.LampPost, shines: 12, holdsThread: true) { Head = PondHead.Shining, IsRoomLight = true },
+            new ObjectType(ObjectKind.PaperLantern, 1, 1, Hold.Above, ItemKind.PaperLantern, shines: 8) { Head = PondHead.Shining, IsRoomLight = true },
+            new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp, shines: 18) { Head = PondHead.Shining, IsRoomLight = true },
             new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell) { Head = PondHead.Heavy },
             new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper),
             new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground),
@@ -163,6 +163,11 @@ namespace Lantern.Rules
 
         /// <summary>What it makes of a Pond on a Stick that hits it.</summary>
         public PondHead Head { get; private set; }
+
+        /// <summary>It is the light, the table or the chair that a room must have: RoomCheck.</summary>
+        public bool IsRoomLight { get; private set; }
+        public bool IsRoomTable { get; private set; }
+        public bool IsRoomChair { get; private set; }
 
         private ObjectType(ObjectKind kind, int width, int height, Hold hold, ItemKind item = ItemKind.None,
             bool isStation = false, bool isUsedUp = false, int shines = 0, bool isForEach = false, bool holdsThread = false,
