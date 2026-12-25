@@ -69,3 +69,9 @@ old = '''
 what == LeftThing.Lamp ? StreetLamp.Spots : what'''
 new = '''
 what == LeftThing.Lamp ? 2 : what'''
+
+[[break]]
+name = "little-uncle: his own old bridge is in the way of the new one"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'uncle.Owner != except'
+new = 'true'
