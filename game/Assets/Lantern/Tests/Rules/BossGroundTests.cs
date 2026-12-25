@@ -421,6 +421,24 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(ground.IsWhole);
         }
 
+        [Test]
+        public void ABackWallThatWasTakenDownBeforeTheFightStaysInItsChest()
+        {
+            Wall(7, 12, WallKind.BuiltBrick);
+            Wall(7, 12, WallKind.None);
+            var stands = new Spot(11, Grass + 1);
+            objects.Put(new WorldObject(ItemKind.Chest, stands));
+            objects[stands].Chest.Put(0, new Stack(ItemKind.BrickWall, 1));
+            ground.Remember(Place);
+            Wall(7, 12, WallKind.BuiltStone);
+
+            ground.GoesBack(Nobody);
+
+            Assert.AreEqual((WallKind.None, new Stack(ItemKind.BrickWall, 1)), (world[new Spot(7, 12)].Wall, objects[stands].Chest[0]));
+            CollectionAssert.AreEqual(new[] { (ItemKind.StoneWall, new Spot(7, 12)) }, Lying(), "Only the one from the fight.");
+            Assert.IsTrue(ground.IsWhole);
+        }
+
         // An evil turned it in the fight: that is none of the boss's doing.
         [Test]
         public void WhatIsOnlySickStays()
