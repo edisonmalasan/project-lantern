@@ -382,8 +382,10 @@ new = '(MobKind)reader.ReadByte()'
 [[break]]
 name = "a Guest takes an act that is none"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.Flies)'
-new = '(MobAct)reader.ReadByte()'
+old = '''(MobAct)ReadUpTo(reader, (int)MobAct.Flies);
+            if (!Enum.IsDefined(typeof(MobAct), act))
+                throw new InvalidDataException("Unknown Mob act.");'''
+new = '(MobAct)reader.ReadByte();'
 
 [[break]]
 name = "a Guest takes a place that is none"

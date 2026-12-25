@@ -98,6 +98,7 @@ namespace Lantern.Tests.Rules
             MobState up = Mobs[bird], low = up.Doing(MobAct.Rests, now);
             HitTarget? At(MobState it, float x, float y, float width = 0.02f) =>
                 KindShade.Touches(bird, it, new Body(160 + x, Ground + y, width, 0.02f));
+            Assert.IsNull(KindShade.Part(up, 3));
             Assert.IsNull(At(up, 0, 2.5f));
             Assert.IsNull(At(up, 0, 0.5f));
             Assert.IsNull(At(up, 0.65f, 2.05f));
@@ -134,10 +135,12 @@ namespace Lantern.Tests.Rules
             Mobs.Set(bird, Mobs[bird].Doing(MobAct.Flies, now));
             Blow blow = Swing(reed);
             Hit(reed, blow, HitTarget.Mob(other, 1));
-            Hit(reed, blow, HitTarget.Mob(bird, 3));
+            int near = Bird(157);
+            Mobs.Set(near, Mobs[near].Doing(MobAct.Flies, now));
+            Hit(reed, blow, HitTarget.Mob(near, 3));
             Hit(reed, blow, HitTarget.Mob(bird, 2));
             Fight(0.6);
-            Assert.AreEqual((80, 40), (Mobs[bird].Health, Mobs[other].Health));
+            Assert.AreEqual((80, 40, 80), (Mobs[bird].Health, Mobs[other].Health, Mobs[near].Health));
             Hit(reed, Swing(reed), HitTarget.Mob(bird, 1));
             Fight(0.6);
             Assert.AreEqual(70, Mobs[bird].Health);
