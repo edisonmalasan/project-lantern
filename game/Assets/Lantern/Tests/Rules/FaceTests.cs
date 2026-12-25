@@ -109,7 +109,7 @@ namespace Lantern.Tests.Rules
         }
 
         // Written by version 9, by a GitHub run. Never make it again: it stands for what players already have.
-        private const string NinthCharacter = "";
+        private const string NinthCharacter = "TE5UTgIJBQB6ZpxeJXTeQJRL4H/B+QrnAQAAAAAAAAAA1BTZxWLfCARSZWVkKgAAAAAAAAASAAAAQgMBCQAHACcAAQAAAABrJasDAAAAAAAAAAAAAAAAAAAAABMAAABIAQgAAABNAQAAU6HxbwBACHMWCAAAAEcBAADtJuiODgAAAFMBAAAAAAAAAAA5aqggAwAAAAIBA7vaE1U=";
 
         [Test]
         public void AFileOfTheNinthVersionStillOpens()
