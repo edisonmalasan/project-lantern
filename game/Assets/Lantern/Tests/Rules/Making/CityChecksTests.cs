@@ -207,20 +207,19 @@ namespace Lantern.Tests.Rules
             var objects = WorldObjects.Of(world, plan);
             var spot = new Spot(2, plan.Surface[2] + 1);
             LandKind land = LandTable.Real.At(world, objects, spot).Land;
-            // One Block after the other from below, until it has a tenth more than it needs and no more.
+            // One Block after the other from below, until it has what it needs and no more, which at the World's end will do.
             LandTable.Real.Holds(world, objects, spot, land, out int count);
             foreach (Spot one in Enumerable.Range(0, 60 * 26).Select(i => new Spot(2 + i % 26, 165 + i / 26)))
-                if (count > 330 && LandTable.Real.CountsForALand(world[one].Kind))
+                if (count > 300 && LandTable.Real.CountsForALand(world[one].Kind))
                 {
                     TurnToStone(one.X, one.X, one.Y, one.Y);
                     LandTable.Real.Holds(world, objects, spot, land, out count);
                 }
-            Assert.AreEqual(330, count);
+            Assert.AreEqual(300, count);
             Assert.IsTrue(LandTable.Real.Holds(world, objects, spot, land, out _));
             Spot last = Enumerable.Range(0, 60 * 26).Select(i => new Spot(2 + i % 26, 165 + i / 26)).First(one => LandTable.Real.CountsForALand(world[one].Kind));
             TurnToStone(last.X, last.X, last.Y, last.Y);
-            Assert.AreEqual(land, LandTable.Real.At(world, objects, spot).Land);
-            AssertFails("C66", $"but is {land} with 329");
+            AssertFails("C66", $"{spot} should be {land}, but is {LandTable.Real.At(world, objects, spot).Land} with 299");
         }
 
         [Test]

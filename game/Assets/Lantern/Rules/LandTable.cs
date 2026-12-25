@@ -76,7 +76,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Whether this Spot is of that land and stays so when somebody digs a little: a tenth more than it needs, as much as one
-        /// land must be over another before the picture changes. On the surface the Meadow needs nothing.
+        /// land must be over another before the picture changes. At the ends of the World, where the window reaches out of it,
+        /// just enough will do. On the surface the Meadow needs nothing.
         /// </summary>
         public bool Holds(World world, WorldObjects objects, Spot spot, LandKind kind, out int count)
         {
@@ -85,7 +86,9 @@ namespace Lantern.Rules
             count = counts.Lands[land];
             LandKind here = (WithoutCounting(world, spot) ?? Decide(counts, IsSurface(world, spot), null)).Land;
             bool isAsked = lands[land].Line != LandLine.Meadow || !IsSurface(world, spot);
-            return here == kind && (!isAsked || count * 10 >= lands[land].Needed * 11);
+            Area window = Window(world, spot);
+            int tenths = window.X < 0 || window.Right >= world.Width ? 10 : 11;
+            return here == kind && (!isAsked || count * 10 >= lands[land].Needed * tenths);
         }
 
         /// <summary>At or above the lowest dry ground.</summary>

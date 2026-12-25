@@ -51,14 +51,14 @@ new = ''
 [[break]]
 name = "just enough will do"
 file = "game/Assets/Lantern/Rules/LandTable.cs"
-old = 'count * 10 >= lands[land].Needed * 11'
-new = 'count >= lands[land].Needed'
+old = '>= world.Width ? 10 : 11;'
+new = '>= world.Width ? 10 : 10;'
 
 [[break]]
 name = "a Block more than a tenth more"
 file = "game/Assets/Lantern/Rules/LandTable.cs"
-old = 'count * 10 >= lands[land].Needed * 11'
-new = 'count * 10 > lands[land].Needed * 11'
+old = 'count * 10 >= lands[land].Needed * tenths'
+new = 'count * 10 > lands[land].Needed * tenths'
 
 [[break]]
 name = "the Meadow needs its soil on the surface too"
@@ -78,3 +78,21 @@ name = "the rim of a dip is not asked for"
 file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
 old = 'new Area(inside.X + from, inside.Y - 1 - under, to - from + 1, under + 1)'
 new = 'new Area(inside.X + from + 1, inside.Y - 1 - under, to - from - 1, under + 1)'
+
+[[break]]
+name = "at the west end it needs a tenth more too"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'window.X < 0 || window.Right >= world.Width ? 10'
+new = 'window.Right >= world.Width ? 10'
+
+[[break]]
+name = "at the east end it needs a tenth more too"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'window.X < 0 || window.Right >= world.Width ? 10'
+new = 'window.X < 0 ? 10'
+
+[[break]]
+name = "a whole window counts as one at the end"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'window.X < 0 || window.Right >= world.Width ? 10'
+new = 'window.X <= 0 || window.Right >= world.Width - 1 ? 10'

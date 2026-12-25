@@ -127,6 +127,18 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Holds(Below, Meadow, 220));
         }
 
+        [TestCase(23, true)]
+        [TestCase(24, false)]
+        [TestCase(175, false)]
+        [TestCase(176, true)]
+        public void AtTheEndsOfTheWorldJustEnoughWillDo(int x, bool holds)
+        {
+            int from = x < 100 ? 0 : 153;
+            for (int i = 0; i < 300; i++)
+                world[new Spot(from + i % 47, Lowest - 16 + i / 47)] = new Block(Snow);
+            Assert.AreEqual(holds, Holds(new Spot(x, Lowest), Whitewood, 300));
+        }
+
         [Test]
         public void OnlyWhatALandHasCountsForOne()
         {
