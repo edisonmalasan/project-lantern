@@ -89,7 +89,7 @@ namespace Lantern.Tests.Rules
 
         private static IEnumerable<byte> Part(byte[] record) => BitConverter.GetBytes(record.Length).Concat(record);
 
-        /// <summary>What versions 4 to 9 added, with nothing in it: to a World, and to a character.</summary>
+        /// <summary>What versions 4 to 10 added, with nothing in it: to a World, and to a character.</summary>
         private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray(),
             NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 3]).ToArray();
 
@@ -816,7 +816,7 @@ namespace Lantern.Tests.Rules
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky",
             // What came after the last game with players: the first Armour (#76), the things of the meadow Mobs (#70), what Great-Uncle Gulp gives (#74), the places
-            // of the Long Meadow (#72), Peg (#73) and the ground and plants of the side lands (#81), what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85), the Reel with Old Hush's memory lamp (#86), the built back walls with the first hammer (#89), and the faces (#88).
+            // of the Long Meadow (#72), Peg (#73) and the ground and plants of the side lands (#81), what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85), the Reel with Old Hush's memory lamp (#86), the built back walls with the first hammer (#89), the faces (#88), and who lives in a room (#90).
             "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999"
                 + " ColdIronOre:3:999 FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
                 + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999 ThreadWax:2:999"
@@ -852,7 +852,8 @@ namespace Lantern.Tests.Rules
                 + "WearKind None Cage Coat Boots Pick Axe Hammer; "
                 + "MaskShape Wick Reed Tallow Glim; "
                 + "FlameShape Wick Reed Tallow Glim; "
-                + "FlameColour Gold Green CandleWhite Blue",
+                + "FlameColour Gold Green CandleWhite Blue; "
+                + "ResidentKind None Crumb Peg",
         };
 
         [Test]
@@ -870,7 +871,7 @@ namespace Lantern.Tests.Rules
                 "name " + Saved.LongestName,
                 "World " + Internal(typeof(World), "MostBlocks"),
                 Names<ObjectKind>(), Names<FindKind>(), Names<LandKind>(), Names<WearKind>(),
-                Names<MaskShape>(), Names<FlameShape>(), Names<FlameColour>());
+                Names<MaskShape>(), Names<FlameShape>(), Names<FlameColour>(), Names<ResidentKind>());
 
             Assert.AreEqual(Known.Length - 1, Saves.KnownKinds);
             Assert.AreEqual(Known[Saves.KnownKinds], now);

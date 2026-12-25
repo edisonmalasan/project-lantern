@@ -72,17 +72,38 @@ namespace Lantern.Rules
         }.Count(isRight => isRight);
 
         public bool IsRoom => PassedCount == 8;
+
+        /// <summary>Whether a card would show the same.</summary>
+        internal bool IsSame(RoomReport other) => All.Equals(other.All);
+
+        private object All => (Door, HasDoor, HasLight, HasTable, HasChair, WallsClosed, BackWallsComplete, Size, Height, TooLarge, SickDistance,
+            InBossPlace, NearestGap, NearestMissingBack, Resident, MovedInBright, WaitingResident);
+    }
+
+    /// <summary>Two areas. Nothing outside both of them changes anything about a room.</summary>
+    internal readonly struct RoomReach
+    {
+        private readonly Area near, seen;
+
+        public RoomReach(Area near, Area seen)
+        {
+            this.near = near;
+            this.seen = seen;
+        }
+
+        public bool Has(Spot spot) => near.Contains(spot) || seen.Contains(spot);
     }
 
     /// <summary>The room itself, for the Host. A Guest hears only the report.</summary>
     public sealed class FoundRoom
     {
-        internal FoundRoom(RoomReport report, bool isRight, HashSet<Spot> inside, IReadOnlyList<Spot> doors)
+        internal FoundRoom(RoomReport report, bool isRight, HashSet<Spot> inside, IReadOnlyList<Spot> doors, RoomReach reach)
         {
             Report = report;
             IsRight = isRight;
             Inside = inside;
             Doors = doors;
+            Reach = reach;
             First = inside.Count == 0 ? (Spot?)null : inside.OrderBy(spot => spot.Y).ThenBy(spot => spot.X).First();
         }
 
@@ -99,6 +120,8 @@ namespace Lantern.Rules
 
         /// <summary>The lower Spot of every door in its walls, the one that was asked first.</summary>
         public IReadOnlyList<Spot> Doors { get; }
+
+        internal RoomReach Reach { get; }
 
         public bool Has(Spot spot) => ((HashSet<Spot>)Inside).Contains(spot);
     }

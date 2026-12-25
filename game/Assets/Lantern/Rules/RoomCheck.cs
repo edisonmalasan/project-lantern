@@ -50,6 +50,17 @@ namespace Lantern.Rules
             return Judge(world, objects, asked, isRight, pocket, isBossPlace);
         }
 
+        /// <summary>The same, but always on this side. Null if no door stands there now.</summary>
+        internal static FoundRoom OnSide(World world, WorldObjects objects, Spot door, bool isRight, Predicate<Spot> isBossPlace)
+        {
+            WorldObject asked = objects[door];
+            return asked?.Kind != ObjectKind.Door ? null
+                : Judge(world, objects, asked, isRight, new Search(world, objects).Beside(asked, isRight), isBossPlace);
+        }
+
+        /// <summary>The space that this Spot is in, asked without a door. Null if something fills it.</summary>
+        internal static Pocket Around(World world, WorldObjects objects, Spot spot) => new Search(world, objects).At(spot);
+
         // Where the door is walled up there is less of a room than anywhere.
         private static int Counts(Pocket pocket) => pocket.Inside.Count == 0 ? int.MaxValue : pocket.Inside.Count;
 
@@ -76,11 +87,14 @@ namespace Lantern.Rules
                 NearestMissingBack = bare.Count == 0 ? (Spot?)null : bare
                     .OrderBy(spot => Math.Abs(spot.X - door.Spot.X) + Math.Abs(spot.Y - door.Spot.Y)).ThenBy(spot => spot.Y).ThenBy(spot => spot.X).First()
             };
-            List<Spot> doors = inside.SelectMany(spot => Around(spot)).Select(spot => objects[spot])
-                .Where(it => it?.Kind == ObjectKind.Door && it.Spot != door.Spot).Select(it => it.Spot)
-                .Distinct().OrderBy(spot => spot.Y).ThenBy(spot => spot.X).Prepend(door.Spot).ToList();
-            return new FoundRoom(report, isRight, inside, doors);
+            List<Spot> doors = DoorsOf(objects, inside).Where(spot => spot != door.Spot)
+                .OrderBy(spot => spot.Y).ThenBy(spot => spot.X).Prepend(door.Spot).ToList();
+            return new FoundRoom(report, isRight, inside, doors, pocket.Reach(door.Spots));
         }
+
+        /// <summary>The lower Spot of every door in the walls of it.</summary>
+        internal static IEnumerable<Spot> DoorsOf(WorldObjects objects, IEnumerable<Spot> inside) => inside.SelectMany(spot => Around(spot))
+            .Select(spot => objects[spot]).Where(it => it?.Kind == ObjectKind.Door).Select(it => it.Spot).Distinct();
 
         private static int HeightOf(HashSet<Spot> inside)
         {
@@ -117,12 +131,29 @@ namespace Lantern.Rules
             new Spot(spot.X, spot.Y - 1), new Spot(spot.X - 1, spot.Y), new Spot(spot.X + 1, spot.Y), new Spot(spot.X, spot.Y + 1)
         };
 
-        // The space on one side of a door, as far as it counts.
-        private sealed class Pocket
+        /// <summary>The space on one side of a door, as far as it counts.</summary>
+        internal sealed class Pocket
         {
             public IReadOnlyList<Spot> Inside = Array.Empty<Spot>();
             public bool IsClosed, IsTooLarge;
             public Spot? Gap;
+
+            /// <summary>All that was looked at to find it.</summary>
+            public IReadOnlyList<Spot> Seen = Array.Empty<Spot>();
+
+            /// <summary>Where a change can make another thing of it: what was looked at, and where sick ground is too near.</summary>
+            public RoomReach Reach(IEnumerable<Spot> door)
+            {
+                List<Spot> own = Inside.Concat(door).ToList();
+                // An opening is told by what lies two further.
+                return new RoomReach(Bounds(own).Around(SickNear), Bounds(own.Concat(Seen).ToList()).Around(2));
+            }
+
+            private static Area Bounds(List<Spot> spots)
+            {
+                int x = spots.Min(spot => spot.X), y = spots.Min(spot => spot.Y);
+                return new Area(x, y, spots.Max(spot => spot.X) - x + 1, spots.Max(spot => spot.Y) - y + 1);
+            }
         }
 
         private sealed class Search
@@ -144,18 +175,23 @@ namespace Lantern.Rules
             public Pocket Beside(WorldObject door, bool isRight)
             {
                 Spot[] from = door.Spots.Select(spot => new Spot(spot.X + (isRight ? 1 : -1), spot.Y)).Where(IsOpen).ToArray();
-                if (from.Length == 0)
-                    return new Pocket();
+                return from.Length == 0 ? new Pocket() : From(from);
+            }
+
+            public Pocket At(Spot spot) => IsOpen(spot) ? From(new[] { spot }) : null;
+
+            private Pocket From(Spot[] from)
+            {
                 List<Spot> near = Fill(from, Most + 1, IsOpen);
                 if (near.Count <= Most && !near.Any(IsAtTheEdge))
-                    return new Pocket { Inside = near, IsClosed = true };
-                return UpToTheGap(from) ?? new Pocket { Inside = near.Take(Most).ToList(), IsTooLarge = true };
+                    return new Pocket { Inside = near, Seen = near, IsClosed = true };
+                List<Spot> seen = Fill(from, Looks, IsOpen);
+                return UpToTheGap(from, seen) ?? new Pocket { Inside = near.Take(Most).ToList(), Seen = seen, IsTooLarge = true };
             }
 
             // As if every small hole to the open were closed. Null if that makes no room of it either.
-            private Pocket UpToTheGap(Spot[] from)
+            private Pocket UpToTheGap(Spot[] from, List<Spot> seen)
             {
-                List<Spot> seen = Fill(from, Looks, IsOpen);
                 var all = new HashSet<Spot>(seen);
                 Dictionary<Spot, List<Spot>> narrow = seen.Select(spot => (Spot: spot, Whole: HoleAt(spot)))
                     .Where(one => one.Whole.Count > 0).ToDictionary(one => one.Spot, one => one.Whole);
@@ -170,7 +206,7 @@ namespace Lantern.Rules
                 List<Spot> inside = Fill(from.Where(spot => !closed.Contains(spot)), Most + 1, spot => IsOpen(spot) && !closed.Contains(spot));
                 if (inside.Count == 0 || inside.Count > Most || inside.Any(spot => IsAtTheEdge(spot) || outside.Contains(spot)))
                     return null;
-                return new Pocket { Inside = inside, Gap = Nearest(closed, from.Where(spot => !closed.Contains(spot)), new HashSet<Spot>(inside)) };
+                return new Pocket { Inside = inside, Seen = seen, Gap = Nearest(closed, from.Where(spot => !closed.Contains(spot)), new HashSet<Spot>(inside)) };
             }
 
             // Every Spot of each straight opening, one or two wide, that this one is in. Empty if it is in none.
