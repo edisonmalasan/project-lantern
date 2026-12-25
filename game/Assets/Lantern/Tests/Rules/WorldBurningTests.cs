@@ -291,7 +291,8 @@ namespace Lantern.Tests.Rules
             for (int length = 1; length < told.Length; length++)
                 reed.Guest.Hear(told.Take(length).ToArray());
             reed.Guest.Hear(told.Append((byte)0).ToArray());
-            var aMob = (byte[])told.Clone();
+            // A Mob has a part after its number, and a boss has none. All else is as it should be.
+            byte[] aMob = told.Take(7).Append((byte)0).Concat(told.Skip(7)).ToArray();
             aMob[2] = (byte)HitOn.Mob;
             reed.Guest.Hear(aMob);
             Assert.AreEqual((fire.Target, fire.Lasting), (reed.Guest.BossFires.Single().Target, reed.Guest.BossFires.Single().Lasting));
