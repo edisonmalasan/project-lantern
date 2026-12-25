@@ -20,7 +20,9 @@ namespace Lantern.Rules
         /// <summary>A light swing at the press; held on, it gives the order to the Helper.</summary>
         Baton,
         /// <summary>A tap sends a shot; held on after it, it says so once: the lamp is hung or clicked off.</summary>
-        Hang
+        Hang,
+        /// <summary>A press shoots; holding repeats.</summary>
+        Shoot
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -121,6 +123,9 @@ namespace Lantern.Rules
             this.powers = (Power[])powers.Clone();
         }
 
+        /// <summary>Whether its blow is a Shot. What is thrown, such as the stone, flies by its own rules.</summary>
+        public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;
+
         /// <summary>How many strengths it has: the beat of the Stray Hand, the clicks of the bow.</summary>
         public int Strengths => powers.Length;
 
@@ -162,7 +167,7 @@ namespace Lantern.Rules
         /// <summary>The first is what Style says, with the strength of the blow.</summary>
         public AttackPiece Piece(int number, int strength) => number > 0 ? further[number - 1] : new AttackPiece(Style switch
         {
-            HandStyle.Wound or HandStyle.Candle or HandStyle.Hang or HandStyle.Throw => AttackKind.Flies,
+            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw => AttackKind.Flies,
             HandStyle.Once => AttackKind.Runs,
             _ => AttackKind.Reaches
         }, Of(strength));
@@ -209,6 +214,10 @@ namespace Lantern.Rules
             // Of one of its eight moths. The Host flies them: MothRush.
             .With(new BigSpark(0.30, 0, 0.70, new Power(7, 8f, 14f, 8f / 14f)));
 
+        /// <summary>One jelly at a press; held, one after the other.</summary>
+        public static readonly Weapon StayThere = new Weapon(ItemKind.StayThere, HandStyle.Shoot, 0.08, 0, 0.42,
+            new Power(12, 12f, 20f, 12f / 20f));
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
@@ -222,11 +231,9 @@ namespace Lantern.Rules
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.PorchLight => PorchLight,
+            ItemKind.StayThere => StayThere,
             _ => null
         };
-
-        /// <summary>Whether a use is a shot that flies as Shot does.</summary>
-        internal bool Shoots => Style == HandStyle.Wound || Style == HandStyle.Candle || Style == HandStyle.Hang;
 
         /// <summary>The least time from one use to the next. A bow can be let go at its first click.</summary>
         internal double Shortest => (Style == HandStyle.Wound ? Start / Strengths : Start + Hit) + Rest;

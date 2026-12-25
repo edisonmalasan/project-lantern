@@ -317,8 +317,8 @@ new = 'weapon.Style == HandStyle.Throw'
 [[break]]
 name = "a stone is no shot"
 file = "game/Assets/Lantern/Rules/Shot.cs"
-old = 'weapon?.Shoots != true'
-new = 'weapon == null || weapon.Style == HandStyle.Swing'
+old = '!weapon.Shoots'
+new = 'weapon.Style == HandStyle.Swing'
 
 [[break]]
 name = "four directions"

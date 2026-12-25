@@ -75,7 +75,7 @@ namespace Lantern.Rules
         {
             Weapon weapon = Weapon.Find(blow.Weapon);
             // The moths of a Big Spark are the Host's to fly.
-            if (weapon?.Shoots != true || blow.IsBig && weapon.Style == HandStyle.Hang)
+            if (weapon == null || !weapon.Shoots || blow.IsBig && weapon.Style == HandStyle.Hang)
                 throw new ArgumentException($"{blow.Weapon} shoots nothing.");
             return weapon.Of(blow);
         }

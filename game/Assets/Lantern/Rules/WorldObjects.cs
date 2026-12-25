@@ -23,6 +23,9 @@ namespace Lantern.Rules
         /// <summary>For a Street Lamp and a Grumpy Box: nothing stands there, neither of this list nor one of them.</summary>
         public bool IsFree(Spot spot) => this[spot] == null && !Lamps.Takes(spot) && !Boxes.Takes(spot);
 
+        /// <summary>Whether a door there is shut: nobody gets through.</summary>
+        public bool IsShutDoor(Spot spot) => this[spot] is WorldObject there && there.Kind == ObjectKind.Door && !there.IsOpen;
+
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
         /// <summary>
@@ -136,18 +139,33 @@ namespace Lantern.Rules
             world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld(ObjectType.Of(plant), spot, 1) && !standing.Any(body => IsIn(body, new[] { spot }));
 
+        /// <summary>For BossGround: whether there is room for such an object, and whether something holds it there.</summary>
+        internal bool HasRoomFor(ObjectType type, Spot spot) => WorldObject.SpotsOf(spot, type.Width, type.Height)
+            .All(one => world.Contains(one) && world[one].Kind == BlockKind.None && IsFree(one));
+
+        internal bool IsHeldAt(ObjectType type, Spot spot) => IsHeld(type, spot, type.Height);
+
         internal static bool IsIn(Body body, IEnumerable<Spot> spots) => spots.Any(spot => body.IsIn(spot, BlockShape.Full));
 
         /// <summary>
         /// Takes away what the World maker set to be used up: a tree that is felled, a pot that breaks. Not what
-        /// is there for each player. True only the first time, so that it gives what it has once. Its ground is not protected any longer.
+        /// is there for each player. True only the first time, so that it gives what it has once. Its ground is not protected
+        /// any longer. Of a tree this Spot and all above it come down; what is below stays, as a lower tree.
         /// </summary>
-        public bool UseUp(Spot spot, ObjectKind seen)
+        public bool UseUp(Spot spot, ObjectKind seen) => UseUp(spot, seen, out _);
+
+        /// <summary>down: how many Spots of it came down.</summary>
+        public bool UseUp(Spot spot, ObjectKind seen, out int down)
         {
+            down = 0;
             WorldObject there = this[spot];
             if (there == null || there.Kind != seen || !there.Type.IsUsedUp)
                 return false;
             Remove(there);
+            int stays = spot.Y - there.Spot.Y;
+            down = there.Height - stays;
+            if (stays > 0)
+                Put(new WorldObject(there.Kind, there.Spot, stays));
             return true;
         }
 
@@ -192,10 +210,14 @@ namespace Lantern.Rules
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
 
+        /// <summary>For LooseFalls: an object is gone, and its Spots are free.</summary>
+        internal event Action<WorldObject> Removed;
+
         internal void Remove(WorldObject it)
         {
             foreach (Spot spot in it.Spots)
                 bySpot.Remove(spot);
+            Removed?.Invoke(it);
         }
 
         /// <summary>

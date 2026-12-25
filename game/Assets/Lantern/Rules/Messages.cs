@@ -56,6 +56,11 @@ namespace Lantern.Rules
         UseUp = 43,
         HoldLamp = 44,
         StopShot = 45,
+        // 46 is given out, to #80.
+        Gather = 47,
+        OpenChest = 48,
+        // 49 is given out, to #82.
+        Cushion = 50,
 
         // From the Host.
         Welcome = 64,
@@ -109,7 +114,13 @@ namespace Lantern.Rules
         Worn = 114,
         PorchLights = 115,
         MothsFly = 116,
-        ShotStopped = 117
+        ShotStopped = 117,
+        // 118 is given out, to #80.
+        Taken = 119,
+        FoundChest = 120,
+        Found = 121,
+        // 122 and 123 are given out, to #82.
+        LandedSoft = 124
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -141,7 +152,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 16;
+        public const ushort Version = 18;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -198,6 +209,31 @@ namespace Lantern.Rules
                 writer.Write(fromY);
                 holds(writer);
             });
+
+        /// <summary>What somebody got: coins and things.</summary>
+        public static void Write(BinaryWriter writer, Loot loot)
+        {
+            writer.Write(loot.Coins);
+            writer.Write((byte)loot.Things.Count);
+            foreach (Stack stack in loot.Things)
+            {
+                writer.Write((ushort)stack.Count);
+                PackedBag.Write(writer, stack.Thing);
+            }
+        }
+
+        public static Loot ReadLoot(BinaryReader reader)
+        {
+            var loot = new Loot { Coins = reader.ReadInt32() };
+            if (loot.Coins < 0)
+                throw new InvalidDataException("Nobody gets less than nothing.");
+            for (int left = reader.ReadByte(); left > 0; left--)
+            {
+                int count = reader.ReadUInt16();
+                loot.Things.Add(new Stack(ReadThing(reader), count));
+            }
+            return loot;
+        }
 
         /// <summary>One of the first so many. Everything else is another game's.</summary>
         public static byte ReadUpTo(BinaryReader reader, int last)
@@ -325,6 +361,17 @@ namespace Lantern.Rules
         public static BeeState ReadBee(BinaryReader reader) => new BeeState(reader.ReadInt32(), reader.ReadInt32(),
             ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader), PackedRecord.ReadYesOrNo(reader));
 
+        public static void Write(BinaryWriter writer, JellyCushion cushion)
+        {
+            writer.Write(cushion.X);
+            writer.Write(cushion.Feet);
+            Write(writer, cushion.On);
+            writer.Write(cushion.Since);
+        }
+
+        public static JellyCushion ReadCushion(BinaryReader reader) =>
+            new JellyCushion(ReadNumber(reader), ReadNumber(reader), ReadSpot(reader), ReadTime(reader));
+
         public static void Write(BinaryWriter writer, MobState mob)
         {
             writer.Write((byte)mob.Kind);
@@ -348,7 +395,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Thing);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.OnWall);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();

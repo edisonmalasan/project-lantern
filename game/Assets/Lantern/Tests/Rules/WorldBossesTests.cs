@@ -586,6 +586,78 @@ namespace Lantern.Tests.Rules
             AssertTheSameCharacter(reed);
         }
 
+        // ---- What a win gives
+
+        private static readonly BossPrize Prize = new BossPrize(new Stack(ItemKind.Jelly, 20),
+            new[] { ItemKind.StreetLamp, ItemKind.LowNote, ItemKind.GrumpyBox, ItemKind.NineSkips }, ItemKind.BouncingBoots);
+
+        private static readonly Rolls Any = new Rolls(new Random(4).Next);
+
+        private void Win(params int[] players)
+        {
+            host.GivePrize(Prize, players, Any);
+            Play(0.3);
+            foreach (Pc pc in pcs)
+            {
+                AssertTheSameCharacter(pc);
+                CollectionAssert.AreEqual(host.WhoIs(pc.Player).Gifts.Pack(), pc.Character.Gifts.Pack());
+            }
+        }
+
+        private static (int Jelly, int Boots, int Weapons, int Cards) Got(Pc pc) => (pc.Character.Bag.CountOf(ItemKind.Jelly), pc.Character.Bag.CountOf(ItemKind.BouncingBoots),
+            Prize.Weapons.Sum(weapon => pc.Character.Bag.CountOf(weapon)), pc.Character.Gifts.Cards.Count);
+
+        [Test]
+        public void EachWhoTookPartGetsWhatAWinGives()
+        {
+            Pc reed = Joined(1, character: With()), wick = JoinedHere(2, 163.5f, With()), late = JoinedHere(3, 165.5f, With());
+            Win(1, 2, 2, 9);
+            Assert.AreEqual(((20, 1, 0, 2), (20, 1, 0, 2), (0, 0, 0, 0)), (Got(reed), Got(wick), Got(late)), "The third came too late.");
+
+            // Wick chooses, and Reed has not when he falls again.
+            wick.Guest.ChooseCard(wick.Character.Gifts.Cards[1], wick.Body);
+            Play(0.3);
+            ItemKind first = reed.Character.Gifts.Cards[0];
+            Win(1, 2, 3);
+            Assert.AreEqual(((40, 1, 1, 2), (40, 1, 1, 2), (20, 1, 0, 2)), (Got(reed), Got(wick), Got(late)), "The boots come once.");
+            Assert.AreEqual(1, reed.Character.Bag.CountOf(first));
+
+            for (int win = 3; win <= 5; win++)
+                Win(1);
+            Assert.AreEqual((40 + 20 + 20 + 28, 1, 4, 0), Got(reed), "Whoever has all four gets 8 more of his jelly.");
+        }
+
+        [Test]
+        public void GreatUncleGulpGivesWhatTheSheetSays()
+        {
+            string text = Sheets.Read("docs/sandbox/boss-fights.md");
+            BossPrize his = Uncle.Prize;
+            StringAssert.Contains($"**Always:** {his.Material.Count} jelly for each player.", text);
+            StringAssert.Contains($"*{Item.Of(his.First).Name}*, an Accessory", text);
+            Assert.AreEqual((ItemKind.Jelly, 4), (his.Material.Kind, his.Weapons.Count));
+            foreach (ItemKind weapon in his.Weapons)
+            {
+                Item item = Item.Of(weapon);
+                StringAssert.Contains($"\n| **{item.Name}** ", text);
+                Assert.AreEqual((ItemGroup.Weapon, 2), (item.Group, item.Stage));
+            }
+            Assert.IsTrue(his.Weapons.Append(his.First).All(kind => Item.Of(kind).Rarity == Rarity.Ticking));
+            CollectionAssert.AreEqual(Enumerable.Range(77, 5), his.Weapons.Prepend(his.First).Select(kind => (int)kind));
+        }
+
+        [Test]
+        public void AWinWithAFullBagIsOwed()
+        {
+            var full = new Bag();
+            for (int place = 1; place < Bag.Places; place++)
+                full.Put(place, new Stack(ItemKind.StrayHand, 1));
+            Pc reed = Joined(1, character: new SavedCharacter(Guid.NewGuid(), "Reed", full));
+            Win(1);
+            Assert.AreEqual((0, 0, 0, 2), Got(reed));
+            CollectionAssert.AreEquivalent(new[] { new Stack(ItemKind.BouncingBoots, 1), new Stack(ItemKind.Jelly, 20) }, reed.Character.Owed.Things);
+            Assert.Throws<ArgumentException>(() => new BossPrize(default, Two));
+        }
+
         // ---- What cannot be
 
         [Test]

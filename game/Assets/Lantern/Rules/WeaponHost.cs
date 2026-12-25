@@ -272,6 +272,9 @@ namespace Lantern.Rules
             Boxes.StopsSulking(player);
         }
 
+        /// <summary>The use as it was accepted; null if there is no such use.</summary>
+        internal Blow? BlowOf(int player, int use) => Find(player, use)?.Blow;
+
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
 
