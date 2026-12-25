@@ -110,6 +110,7 @@ namespace Lantern.Tests.Rules
             CamelSteps(turns, 18);
             Assert.AreEqual((MobAct.Blind, false, 80), (Mobs[id].Act, turns.Has(id), Mobs[id].Health));
             Assert.IsNull(reed.Guest.CaughtBy(id));
+            Assert.AreEqual(MobAct.Blind, reed.Guest.Mobs[id].Act);
             double start = Mobs[id].Since;
             while (now + Tick < start + 3 - 0.0001)
                 CamelSteps(turns, 1);
@@ -260,6 +261,47 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Camel.Rope, At(1.69f).Value.Part);
             Assert.AreEqual(Camel.Buttons, Camel.Touches(id, it, new Body(160.24f, Ground + 1, 0.01f, 1)).Value.Part);
             Assert.AreEqual(0, Camel.Touches(id, it, new Body(160.26f, Ground + 1, 0.01f, 1)).Value.Part);
+        }
+
+        [Test]
+        public void TheCamelSeesNoOneThroughAShutDoor()
+        {
+            Joined(1, 165);
+            objects.Put(new WorldObject(ObjectKind.Door, new Spot(163, Ground)));
+            int id = CamelAt();
+            host.StepCamels(new AttackTurns());
+            Assert.AreEqual(MobAct.Goes, Mobs[id].Act);
+        }
+
+        [Test]
+        public void TheCamelOwnerStopsAtAShoulderEvenWithAClearRope()
+        {
+            Pc reed = JoinedHere(1, 165, Armed());
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            Assert.AreEqual(1, reed.Guest.CaughtBy(id));
+            truth[new Spot(163, Ground + 2)] = new Block(BlockKind.Stone);
+            Body stopped = reed.Guest.StepNoose(new Body(165, Ground + 1.5f, 0.8f, 1.6f), now, 1, false);
+            Assert.AreEqual(164.4, stopped.X, 0.001);
+            Assert.IsNull(reed.Guest.CaughtBy(id));
+            Assert.AreEqual(MobAct.Rests, Mobs[id].Act);
+        }
+
+        [Test]
+        public void AShotCanCutTheCamelRopeWithoutHurtingEitherEnd()
+        {
+            Joined(1, 165);
+            Pc wick = Joined(2, 169, Armed(ItemKind.StayThere));
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 57);
+            Move(wick, 163);
+            Hit(wick, Swing(wick, ItemKind.StayThere), HitTarget.Mob(id, Camel.Rope));
+            Fight(0.4, () => host.StepCamels(turns));
+            Assert.AreEqual((MobAct.Rests, 80, 100), (Mobs[id].Act, Mobs[id].Health, Life(1).Health));
         }
     }
 }

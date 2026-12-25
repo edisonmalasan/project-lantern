@@ -245,6 +245,8 @@ namespace Lantern.Rules
                 || !(guests[turn.Player].Seen is Body body) || hit.Time < turn.Caught)
                 return new HitAnswer(HitRefusal.NothingThere);
             var mouth = Camel.Mouth(MobsThere[id]);
+            if (!body.IsWithin(MobsThere[id].Line.Sight, mouth.X, mouth.Y))
+                return new HitAnswer(HitRefusal.TooFar);
             float dx = body.X - mouth.X, dy = body.Y - mouth.Y;
             int count = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(dx * dx + dy * dy) / 0.15));
             for (int i = 0; i <= count; i++)

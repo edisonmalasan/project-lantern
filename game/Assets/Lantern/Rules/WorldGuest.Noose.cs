@@ -47,7 +47,8 @@ namespace Lantern.Rules
                     continue;
                 }
                 var mouth = Camel.Mouth(mobs[id]);
-                bool blocked = Camel.Blocked(World, Objects, mouth, (player.X, player.Y), 0) <= 1;
+                bool blocked = !player.IsWithin(mobs[id].Line.Sight, mouth.X, mouth.Y)
+                    || Camel.Blocked(World, Objects, mouth, (player.X, player.Y), 0) <= 1;
                 if (!dash && !blocked)
                     player = Camel.Move(World, Objects, Ground, player, mouth, Math.Min(seconds, since + Camel.TightFor - now), out blocked);
                 if (!dash && !blocked)
