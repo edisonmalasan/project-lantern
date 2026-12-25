@@ -139,7 +139,7 @@ namespace Lantern.Rules
         /// game with either.
         /// 4: meadow soil, and Crumb of the larger World (#73).
         /// </summary>
-        public const ushort KnownKinds = 4;
+        public const ushort KnownKinds = 5;
 
         /// <summary>
         /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.

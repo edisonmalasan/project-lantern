@@ -813,6 +813,32 @@ namespace Lantern.Tests.Rules
                 + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky",
+            // The first Armour, and places to wear it.
+            "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999 ColdIronOre:3:999"
+                + " FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
+                + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999"
+                + " ThreadWax:2:999 BellBronze:3:999 Workbench:1:99 Platform:1:999 Springbow:1:99"
+                + " PocketCandle:1:99 WalkingKettle:1:99 NineSkips:1:99 Chest:1:99 Door:1:99 Table:1:99"
+                + " Chair:1:99 Bed:2:99 PracticeDummy:1:99 Forge2:1:99 BrassBar:2:999 Glass:1:999 Brick:1:999"
+                + " Hook:2:99 LampPost:2:99 PaperLantern:2:99 PearlLamp:2:99 SnipperAxe:2:99"
+                + " SnipperHammer:2:99 RopeShot:2:999 BellPick:3:99 Popper:2:99 DinnerBell:2:99 ScrapPick:1:99 Axe:1:99 StreetLamp:2:99 LowNote:2:99 GrumpyBox:2:99 FeltSoles:1:99 SecondKnot:2:99 SpareFuse:2:99 PorchLight:2:99 ButtonMice:2:99 LamplighterCage:2:99 Doorknocker:2:99"
+                + " Jelly:1:999 FlowerSeed:1:999 Honey:1:999 BouncingBoots:1:99 Glowbud:1:999 MeadowSoil:1:999 LamplighterCoat:2:99 LamplighterBoots:2:99; "
+                + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding Beaming Muffled Generous; "
+                + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil; "
+                + "WallKind None Stone; "
+                + "BlockShape Full RisesRight RisesLeft CeilingRisesRight CeilingRisesLeft Half Platform; "
+                + "Sickness None Hush Crumble Hurry; "
+                + "marks 15; "
+                + "stages 8; "
+                + "parts 6 8 32; "
+                + "places 48; "
+                + "name 32; "
+                + "World 40000000; "
+                + "ObjectKind None Start Tree ScrapHeap Glowbud OldBed Lampcap FlatStone Pot SpareFlame StreetLamp PipeMouth"
+                + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb; "
+                + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
+                + "LandKind None Caverns LongMeadow SunkCity OpenSky; "
+                + "WearKind None Cage Coat Boots",
         };
 
         [Test]
@@ -829,7 +855,7 @@ namespace Lantern.Tests.Rules
                 "places " + Bag.Places,
                 "name " + Saved.LongestName,
                 "World " + Internal(typeof(World), "MostBlocks"),
-                Names<ObjectKind>(), Names<FindKind>(), Names<LandKind>());
+                Names<ObjectKind>(), Names<FindKind>(), Names<LandKind>(), Names<WearKind>());
 
             Assert.AreEqual(Known.Length - 1, Saves.KnownKinds);
             Assert.AreEqual(Known[Saves.KnownKinds], now);

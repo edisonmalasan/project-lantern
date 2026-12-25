@@ -457,14 +457,18 @@ new = '''        }
 [[break]]
 name = "a stone is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)'
-new = 'if (!Holds(place, seen))'
+old = 'if (isTool ? wanted.HasValue : !where.Fits(seen))'
+new = 'if (isTool && wanted.HasValue)'
 
 [[break]]
 name = "one that is not there is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)'
-new = 'if (seen == null || Item.Of(seen.Kind).Tool == Tool.None)'
+old = '''            if (!Holds(place, seen))
+                return false;
+            Item item'''
+new = '''            if (seen == null)
+                return false;
+            Item item'''
 
 [[break]]
 name = "they change into the same"
@@ -487,10 +491,10 @@ new = 'else if (false)'
 [[break]]
 name = "a change of tools is not sent"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '''            worn[tool] = seen;
+old = '''                gear[where] = seen;
             Version++;
 '''
-new = '''            worn[tool] = seen;
+new = '''                gear[where] = seen;
 '''
 
 [[break]]

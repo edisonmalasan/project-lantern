@@ -19,7 +19,7 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// One thing that can be made, and what it takes. These are the recipes of the first World; a test holds them to
+    /// One thing that can be made, and what it takes. These are the recipes of the first World and the first of step 2; a test holds them to
     /// tools/recipes.json, so change both together.
     /// </summary>
     public sealed class Recipe
@@ -83,7 +83,11 @@ namespace Lantern.Rules
             new Recipe(Forge, 2, 2, new ItemCount[0], Counts((ItemKind.BrassBar, 8))),
             Make(Forge, 3, ItemKind.BellPick, 1, (ItemKind.BellBronze, 12), (ItemKind.BrassBar, 4)),
             Make(Bench, 2, ItemKind.Popper, 3, (ItemKind.LeadPipe, 1), (ItemKind.LampOil, 1)),
-            Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));
+            Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)),
+            // Step 2.
+            Make(Forge, 2, ItemKind.LamplighterCage, 1, (ItemKind.BrassBar, 10), (ItemKind.SiltPearl, 20)),
+            Make(Forge, 2, ItemKind.LamplighterCoat, 1, (ItemKind.BrassBar, 10), (ItemKind.PaperWing, 10)),
+            Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)));
 
         private static Recipe Make(ItemKind station, int stage, ItemKind made, int count, params (ItemKind, int)[] needs) =>
             new Recipe(station, stage, 0, new[] { new ItemCount(made, count) }, Counts(needs));

@@ -40,14 +40,14 @@ new = 'Make(Forge, 2, ItemKind.SnipperHammer, 1,'
 name = "no recipe of the sheet is left out"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
 old = ''',
-            Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'''
+            Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)));'''
 new = ');'
 
 [[break]]
 name = "no recipe that the sheet does not have"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = 'Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
-new = 'Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)), Make(Bench, 2, ItemKind.DinnerBell, 2, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
+old = 'Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)));'
+new = 'Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)), Make(Bench, 2, ItemKind.DinnerBell, 2, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
 
 [[break]]
 name = "the numbers of the recipes stay"
