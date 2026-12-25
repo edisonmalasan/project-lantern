@@ -10,7 +10,7 @@ namespace Lantern.Tests.Rules
     public sealed partial class WorldMessagesTests
     {
         // As it leaves the hand.
-        private Blow Throws(Pc pc, ItemKind weapon, float dirX = 1, float dirY = 0)
+        private Blow ThrowsLight(Pc pc, ItemKind weapon, float dirX = 1, float dirY = 0)
         {
             var blow = new Blow(pc.Player, ++lastUse, weapon, weapon, pc.Body.X, pc.Body.Y, dirX, dirY, now, isBig: true);
             pc.Guest.Use(blow, pc.Body);
@@ -37,7 +37,7 @@ namespace Lantern.Tests.Rules
             var seen = BigOnesSeenBy(friend);
             host.LightWon += (player, light) => Assert.Fail("its hits give none");
             Assert.AreEqual(3, reed.Guest.LightLeft);
-            Blow blow = Throws(reed, ItemKind.PocketCandle);
+            Blow blow = ThrowsLight(reed, ItemKind.PocketCandle);
             Assert.AreEqual(0, reed.Guest.LightLeft, "at once");
             Fight(0.4, () => Assert.AreEqual(0, reed.Guest.LightLeft));
             foreach (int mob in new[] { near, far, near })
@@ -59,7 +59,7 @@ namespace Lantern.Tests.Rules
             Fight(0.3);
             var seen = BigOnesSeenBy(friend);
             var refused = RefusedOf(reed);
-            Blow blow = Throws(reed, ItemKind.PocketCandle);
+            Blow blow = ThrowsLight(reed, ItemKind.PocketCandle);
             Fight(0.5);
             CollectionAssert.AreEqual(new[] { (WeaponAsk.Use, blow.Use, HitRefusal.NoLight) }, refused);
             Assert.AreEqual((2, 2), (Life(reed.Player).Light, reed.Guest.LightLeft), "it comes back");
@@ -73,7 +73,7 @@ namespace Lantern.Tests.Rules
             host.GiveLight(reed.Player, 6);
             Fight(0.3);
             var seen = BigOnesSeenBy(friend);
-            Blow blow = Throws(reed, ItemKind.PocketCandle);
+            Blow blow = ThrowsLight(reed, ItemKind.PocketCandle);
             reed.Guest.Use(blow, reed.Body);
             Fight(0.5);
             if (!isTheHosts)
@@ -91,11 +91,11 @@ namespace Lantern.Tests.Rules
             Fight(0.3);
             // On its way when they throw the first.
             host.GiveLight(reed.Player, 1);
-            Throws(reed, ItemKind.PocketCandle);
+            ThrowsLight(reed, ItemKind.PocketCandle);
             Assert.AreEqual(3, reed.Guest.LightLeft);
             var left = new List<int>();
             Fight(0.1, () => left.Add(reed.Guest.LightLeft));
-            Throws(reed, ItemKind.PocketCandle);
+            ThrowsLight(reed, ItemKind.PocketCandle);
             Fight(0.5, () => left.Add(reed.Guest.LightLeft));
             CollectionAssert.AreEqual(new[] { 3, 4, 1 }, left.Where((light, i) => i == 0 || left[i - 1] != light));
             Assert.AreEqual(1, Life(reed.Player).Light);
@@ -115,10 +115,10 @@ namespace Lantern.Tests.Rules
                 reed.Guest.Heal(reed.Body);
             Play(0.3);
             Assert.IsTrue(passes ? Life(reed.Player).PassesAt.HasValue : Life(reed.Player).HealsAt.HasValue);
-            Throws(reed, ItemKind.PocketCandle);
+            ThrowsLight(reed, ItemKind.PocketCandle);
             Play(2);
             LifeNow life = Life(reed.Player);
-            Assert.AreEqual((50, 6, null, null), (life.Health, life.Light, life.PassesAt, life.HealsAt));
+            Assert.AreEqual((50, 6, (double?)null, (double?)null), (life.Health, life.Light, life.PassesAt, life.HealsAt));
             Assert.AreEqual(3, Life(2).Light);
             AssertTheSameLives(friend);
         }
@@ -134,7 +134,7 @@ namespace Lantern.Tests.Rules
                 host.Hurt(1, 100, HurtFrom.Boss);
                 Assert.AreEqual(LifeState.Ghost, Life(1).State);
             }
-            Throws(reed, isGhost ? ItemKind.PocketCandle : ItemKind.StrayHand);
+            ThrowsLight(reed, isGhost ? ItemKind.PocketCandle : ItemKind.StrayHand);
             Fight(0.4);
             Assert.AreEqual(isGhost ? HitRefusal.TooOften : HitRefusal.UnknownUse, refused.Single().Item3);
             Assert.AreEqual((3, 3), (Life(1).Light, reed.Guest.LightLeft));
@@ -152,7 +152,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(host.Snare(isInside ? Uncle.Number : Hush.Number, 1));
             Fight(0.3);
             var refused = RefusedOf(reed);
-            Throws(reed, ItemKind.PocketCandle);
+            ThrowsLight(reed, ItemKind.PocketCandle);
             Fight(0.4);
             CollectionAssert.AreEqual(isInside ? new HitRefusal[0] : new[] { HitRefusal.HeldFast }, refused.Select(one => one.Item3));
             int left = isInside ? 0 : 3;
@@ -166,7 +166,7 @@ namespace Lantern.Tests.Rules
             int right = Dummy(163), left = Dummy(158);
             Fight(0.3);
             var answers = AnswersOf(reed);
-            Blow blow = Throws(reed, ItemKind.LowNote);
+            Blow blow = ThrowsLight(reed, ItemKind.LowNote);
             Hit(reed, blow, HitTarget.Mob(right));
             Hit(reed, blow, HitTarget.Mob(left), 1);
             Hit(reed, blow, HitTarget.Mob(left), 2);
@@ -186,7 +186,7 @@ namespace Lantern.Tests.Rules
             HungLamp lamp = host.Weapons.HungLamps.All.Single();
             int mob = Dummy(166), most = 0;
             host.LightWon += (player, light) => Assert.Fail("they give none");
-            Throws(reed, ItemKind.PorchLight, dirX: -1);
+            ThrowsLight(reed, ItemKind.PorchLight, dirX: -1);
             Fight(2, () => most = Math.Max(most, friend.Guest.Moths.Count));
             Assert.AreEqual(60_000 - 8 * 7, Mobs[mob].Health);
             Assert.That(most, Is.InRange(3, 8));
@@ -201,7 +201,7 @@ namespace Lantern.Tests.Rules
             int mob = Dummy(162);
             reed.Guest.Hold(ThreadEnd.OnPlayer(2), reed.Body);
             Fight(0.3);
-            Throws(reed, ItemKind.PorchLight);
+            ThrowsLight(reed, ItemKind.PorchLight);
             Fight(2);
             MothSwarm swarm = friend.Guest.Swarms.Single();
             Assert.AreEqual((2, 8, 3, 60_000), (swarm.Friend, swarm.Moths, swarm.Stops, Mobs[mob].Health));
@@ -211,7 +211,7 @@ namespace Lantern.Tests.Rules
         public void WithNobodyThereTheyFlyWhereItWasAimed()
         {
             Pc reed = Keeper(), friend = Joined(2, 170.5f);
-            Throws(reed, ItemKind.PorchLight);
+            ThrowsLight(reed, ItemKind.PorchLight);
             while (host.Weapons.Rushes.Count == 0)
                 PlayATick();
             // It comes a moment later, with one more that is as near on the other side.
@@ -286,7 +286,7 @@ namespace Lantern.Tests.Rules
                     case 0: case 1: case 2: case 3:
                         // Also without the Light, as only a broken PC would.
                         if (one.Guest.LightLeft >= 3 || random.Next(4) == 0)
-                            lately[one.Player] = Throws(one, sparks[random.Next(3)], random.Next(2) * 2 - 1);
+                            lately[one.Player] = ThrowsLight(one, sparks[random.Next(3)], random.Next(2) * 2 - 1);
                         break;
                     case 4: case 5: case 6:
                         if (lately.TryGetValue(one.Player, out Blow blow))
