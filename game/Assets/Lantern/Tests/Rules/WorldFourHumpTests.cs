@@ -144,10 +144,17 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobKind.SandGulp, Mobs[Mobs.Ids.Single(other => other != id)].Kind);
         }
 
+        private void SafeRoad()
+        {
+            CaravanRoad();
+            // Keep the second encounter off the road while everybody waits at the destination.
+            objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(249, Ground)));
+        }
+
         [Test]
         public void FourHumpSavesOnlyWhatIsLeftUntilTheOriginalDeadline()
         {
-            CaravanRoad();
+            SafeRoad();
             var body = new Body(270, Ground + 1, 1, 2);
             var wick = NewCharacter("Wick");
             WorldGuest here = host.JoinHere(1, wick, body);
@@ -184,7 +191,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void FourHumpLeavesOneChestPerStandingCharacterAtTwelveButNotBeyond()
         {
-            CaravanRoad();
+            SafeRoad();
             Pc reed = Joined(1, 270), wick = Joined(2, 282), far = Joined(3, 282.6f);
             AtWater(wick, 282.5f);
             AtWater(far, 282.6f);
