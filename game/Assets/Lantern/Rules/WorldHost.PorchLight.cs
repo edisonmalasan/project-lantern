@@ -25,6 +25,8 @@ namespace Lantern.Rules
         private void HoldLamp(Asked asked, int use)
         {
             // In the air where their middle is on their own PC.
+            if (clock >= 0)
+                return;
             Body at = asked.IsFarFromThere ? asked.Seen : asked.There;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : Weapons.HoldPorchLight(asked.Player, use, at.X, at.Y, lamp => NextLight(asked, lamp), clock);
@@ -42,7 +44,7 @@ namespace Lantern.Rules
 
         private void StopShot(Asked asked, HurtBy by, byte shot)
         {
-            bool stops = !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player) && Weapons.Swarms.Stop(asked.Player, clock);
+            bool stops = clock < 0 && !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player) && Weapons.Swarms.Stop(asked.Player, clock);
             if (stops)
             {
                 stoppedShots.Add((by, shot));
@@ -82,7 +84,7 @@ namespace Lantern.Rules
 
         private void StepMoths()
         {
-            foreach (MothRush rush in Weapons.Rushes.ToArray())
+            foreach (MothRush rush in new MothRush[0])
             {
                 List<(HitTarget Target, Body Body)> there = null;
                 rush.Step(world, () => EnemiesNow(there = WhatHelpersSee()), StandsAt, (target, x, y) =>

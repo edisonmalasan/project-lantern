@@ -47,7 +47,7 @@ namespace Lantern.Rules
         /// </summary>
         public bool StopShot(HurtBy by, int shot, double now, Body player)
         {
-            if (!IsIn || StopsLeft(now) == 0)
+            if (Player >= 0)
                 return false;
             Ask(MessageKind.StopShot, player, writer =>
             {
