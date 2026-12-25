@@ -79,6 +79,8 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 | A Block between | The letter ends there |
 | Light, coins | **GD:** no Light for a batted letter. It counts as a hit: whoever batted takes part |
 
+**The help line teaches it:** `help.letter_bat` with the swing button, from his warning (0.6 s) and while a letter flies your way, until your first letter that went back this night. Only with Steel or a baton ready, never for a Ghost. A letter that lies within reach comes first.
+
 **Who decides:** as everywhere, the PC of whoever swings says that it met the letter. It turns the letter at once in its own picture and sends `ReturnLetter`: which throw, which letter, which use.
 
 1. The Host works out from the throw where that letter is at that time. The use must be one that counted, still in its hit time, and reach there, with `WeaponHost.Beyond` to spare.
@@ -99,7 +101,7 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 |---|---|
 | When a letter lies there | **GD:** after a throw, if none of his lies or is carried. The lowest letter that nobody turned, stopped or was hurt by. It lies on the nearest good ground under where it ended |
 | How long | 20 s, then he may lose another. **GD:** at most three in all |
-| To take it | E beside it, within 2 Blocks. Not a Ghost. One letter for each player |
+| To take it | E beside it, within 2 Blocks. Not a Ghost. One letter for each player. **What E does first:** hand Peg the bun, then take the letter, then talk or open. The help line shows exactly that; a second press does the next. Not in build mode |
 | Its door | 2 wide, 3 high, on firm flat ground, **12 to 20 Blocks** from the letter |
 | Which place | By chance among those he could walk to himself from the letter. Not in the stall's plot, not where an object stands |
 | No such place | No letter lies there this time; he goes on fighting |
@@ -112,17 +114,19 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 - **Nothing that fights by itself attacks him:** Helpers, moths, bells, boxes, fire that leaps. Today that is asked of the Mob's line (`IsLeftAlone`, in `WhatHelpersSee`). Here it depends on his act. Without this your own Kettle breaks the peace.
 - A player who hits him ends it: he snatches the letter back and fights. No other letter comes from him. Beaten, he drops as usual.
 - The carrier may dash, swing, fight and be hit. The letter is no Item, takes no place in the bag and cannot be thrown.
+- **Friends are told not to hit him:** `letter.friend` for 5 s, when a friend first sees him follow, also after a late join. It goes at once when he stops.
+- **After dawn** he is gone, and the letter counts on. The Host keeps the carrier, the door and the time apart from the Mob, so that they outlive him. Handed in then, there is the gift, once, and no bow. A letter that nobody carries goes at dawn.
 - **The letter goes back to him** when the carrier falls or leaves, the time is over, or the door's ground is dug or built on. Then he fights on, and may lose another.
 
 **The gift, in one step on the Host, the moment the carrier is in the door:**
 
 1. The carrier and everybody within 20 Blocks of the door (`Finds.PotReach`), a Ghost too, get what he drops, **each with one stamp more**. It counts for the bad luck of *Returned Post* like a win.
-2. He bows for 1.5 s where he stands, cannot be hit, and is gone (`MobEnd.Thanked`). Whether he has kept up does not matter.
+2. If he is still there, he bows for 1.5 s where he stands, cannot be hit, and is gone (`MobEnd.Thanked`). Whether he has kept up does not matter.
 3. The Host raises an event with the carrier: the achievement *Right Address* and Dot's Quest will want it.
 
-**What the PCs hear:** `LostLetter` for him: where it lies or who carries it, where the door is, until when; or that there is none. It goes to all who know this Mob, always to the carrier, and to whoever comes near later.
+**What the PCs hear:** `LostLetter` for him: where it lies or who carries it, where the door is, until when; or that there is none, **and then how it ended:** handed in, or lost. A PC never guesses that from the clock or the bow. It goes to all who know this Mob, always to the carrier, and to whoever comes near him or the door later. Whoever gets the gift hears *handed in* in the same step, even if they never saw him. Whoever joins afterwards hears nothing of it.
 
-**Plant:** the door stands behind a wall that nobody can pass · the Kettle bites him while he follows · a carrier who falls keeps the letter · friends 20 Blocks away get nothing · the gift comes again when the carrier walks into the door a second time.
+**Plant:** the door stands behind a wall that nobody can pass · the Kettle bites him while he follows · a carrier who falls keeps the letter · friends 20 Blocks away get nothing · the gift comes again when the carrier walks into the door a second time · at dawn the carried letter goes with him · a lost letter is thanked for.
 
 ## 4. The letter that is a map
 
@@ -203,7 +207,7 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 | The last | Not in the last 60 s of the Dim |
 | To whom | A player who stands on the surface within 48 Blocks of the stall, each in turn |
 | Where | On the surface, by the rules every Mob appears by (`MobSpawning.MayComeAt`): off the screen, 12 from lit lamps. Not in the plot. He does not count among the Mobs near a player |
-| At dawn | He walks off and is gone; a letter that is carried still counts until its time is over |
+| At dawn | He walks off and is gone; a letter that is carried still counts [until its time is over](#3-carry-a-letter-to-its-door) |
 
 - **So about six a night** (worked out: the Dim lasts 540 s, and one encounter about 25).
 - *Returned Post* **2 in 25, certain at the 25th**, in such a night. That is twice what its Rarity says, by [the rule for rare nights](mob-numbers.md#1-how-to-read-it). Make it one rule in `Odds`, asked with "is this a rare night". The Cross Boot wants the same. In step 3, in the Deep Halls, it is 1 in 25 and certain at the 50th, with the same count of misses.
@@ -237,6 +241,8 @@ Written on 2026-12-25; the text itself stands only in [the words of step 2](word
 |---|---|---|
 | `mob.lost_postman` | His name | As for every Mob |
 | `item.stamp`, `item.map_letter`, `item.returned_post`, each with `.card`; the last also `.trick` and `.more` | The card of the map letter: read it, and it marks a chest near you | In the bag |
+| `help.letter_bat` | Hit a letter back | From his warning on, until your first that went back this night |
+| `letter.friend` | Do not hit him | A friend first sees him follow a carrier, 5 s |
 | `help.letter_take` | Take it, and that its door is near | Near one that lies there, every time: one line does for both |
 | `help.letter_door` | Bring it to its door | While you carry it, for the first 5 s |
 | `letter.thanks` | He thanks you | Handed in; all who get the gift |
@@ -246,7 +252,7 @@ Written on 2026-12-25; the text itself stands only in [the words of step 2](word
 | `refuse.letter_named` | Find that chest first | `NotNeeded`, and one is named |
 | `refuse.letter_none` | No chest here is left for you. Try another World | `NotNeeded`, and none is named |
 
-**For the UI/UX Designer:** the arrow and mark of the named chest, which must not look like a ping; how the carrier sees where the door is. **For the Art Director:** the lone door, the address on a Mob, the letter that lies there beside the three that fly. None in a danger colour, except the letters in flight. **For the Sound Composer:** a letter batted, the bow, the map read. [There already:](../sound-direction.md) his warning, `returned-post-throw`, `-turns`.
+**The screens are drawn:** [six pictures and their rules](screens-two.md#the-lost-postman-step-2-ticket-2t). The Producer accepted all seven proposals there on 2026-12-26. Two belong to the display and not to the rules: the edge of the screen gets places of its own for the door, Peg and the named chest (friends first, then the door, Peg, the chest, then the newest pings), and one row can show the letter and the bun side by side. **For the Art Director:** the lone door, the address on a Mob, the letter that lies there beside the three that fly. None in a danger colour, except the letters in flight. **For the Sound Composer:** a letter batted, the bow, the map read. [There already:](../sound-direction.md) his warning, `returned-post-throw`, `-turns`.
 
 ## Slices and proofs
 
@@ -256,7 +262,7 @@ Write the failing example first. Each slice has its Host and Guest and a join; s
 |---|---|---|
 | **2T-1 · He throws** | – | His line equals the sheets. At 9 a player 1.8 high fits between two letters, at 8 not. He keeps 9 to 11. Three letters meet one player: 34, not 102. A moth of the *Porch Light* stops one |
 | **2T-2 · Bat it back** | 1 | One: 35 left. Two: beaten, drops for whoever batted. Two players, one letter: once. A wall between: nothing. A shot takes it down only. A forged request, for a letter that is elsewhere: no |
-| **2T-3 · To its door** | 1 | A thousand grounds: the door is always 12 to 20 away, on firm flat ground, and he can walk there. Island of 5 Blocks: no letter. All ways to lose the letter. Kettle, bells and box leave him alone, and attack again once he fights. Gift at 20 Blocks yes, at 21 no, once. Bag full: owed |
+| **2T-3 · To its door** | 1 | A thousand grounds: the door is always 12 to 20 away, on firm flat ground, and he can walk there. Island of 5 Blocks: no letter. All ways to lose the letter. Kettle, bells and box leave him alone, and attack again once he fights. Gift at 20 Blocks yes, at 21 no, once. Bag full: owed. Dawn while it is carried: he goes, the door and the time stay, the gift comes once; a join in between hears of them. Dawn while it lies there: gone. Handed in and lost reach every PC as what they are |
 | **2T-4 · The map** | – | Nearest unopened chest, also through rock. One is named: refused, the letter is there. None left: the same. Open it without following: the name goes. Close and reopen the World: the name is there. A file of the version before opens without one |
 | **2T-5 · Returned Post** | `merge/lands-2` | Address at 4.9 s yes, at 5.1 s no. Thrown away from the target, round two corners: it hits. Way of 24 yes, 25 straight on. Target gone in flight. A friend's *Springbow* turns, a flame does not. The Host drops a forged aim, and the shot flies straight. Four players, 32 shots |
 | **2T-6 · In the night** | 1 to 3, 2R | First at 60 s, next 45 s after the last. Never two. None in the last 60 s. 25 without the bag: the 25th gives it. A Dim without the night: nobody |

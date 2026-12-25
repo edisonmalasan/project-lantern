@@ -167,7 +167,7 @@ There is no button for it, and nothing to choose. At the stall, a shop like [Cru
 
 ### The Lost Postman (step 2, ticket 2T)
 
-[Ticket 2T](ticket-postman.md) and [the Writer's lines](words-step-2.md#the-lost-postman). **A door on the paper means carry it. A folded map means find a chest. A label tied to a body means shots can turn to it.** The six wireframes leave out ordinary parts of the display. The figures and land stand in for the Artist's. The two lines marked **(T)** are proposals for the Writer.
+[Ticket 2T](ticket-postman.md) and [the Writer's lines](words-step-2.md#the-lost-postman). **A door on the paper means carry it. A folded map means find a chest. A label tied to a body means shots can turn to it.** The six wireframes leave out ordinary parts of the display. The figures and land stand in for the Artist's. The two lines marked **(T)** were proposals and are now [among the words](words-step-2.md#the-lost-postman).
 
 | What you see | What you can do |
 |---|---|
@@ -199,7 +199,7 @@ The first hit with *Returned Post* ties a small label to the body hit, including
 
 The label shows who has written. Only the shot shows which address it chose. A straight Shot starts as aimed for 0.1 seconds, then turns to your address or, without one, the friend's with the shortest way. A way longer than 24 Blocks leaves it straight. A shot already flying keeps its choice even if the label moves. Give no promise of a turn to a flame, a note, a moth or a shot with its own special flight.
 
-**What the ticket still needs, with my proposals**
+**What the ticket still needed, with my proposals** (the Producer accepted all seven on 2026-12-26; they stand in [the ticket](ticket-postman.md))
 
 1. **The card teaches batting after you may have needed it.** Add `help.letter_bat` (T) with the swing button during the 0.6 second warning and flight, until your first successful return that night. When both actions are possible the dropped letter in reach wins the help line. Its 20 seconds keep running.
 2. **A friend can undo the delivery with one swing.** Add `letter.friend` (T) for 5 seconds when a friend first sees him following, including on a late join. Clear it at once when he stops. Put this and the three short messages (`letter.thanks`, `letter.back`, `letter.named`) under the bar. Give the warning first place, then the result, then the map, then the night's ordinary help. Resume only lines still true and in time.

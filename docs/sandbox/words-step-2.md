@@ -594,6 +594,8 @@ For [ticket 2T](ticket-postman.md). He has two kinds of letters, and they must n
 
 | Key | Text | When |
 |---|---|---|
+| `help.letter_bat` | Hit a letter back | With the swing button, from his warning on, until your first letter went back this night |
+| `letter.friend` | Do not hit the Postman. | A friend first sees him follow a carrier, 5 seconds |
 | `help.letter_take` | Take it. Its door is near | Near a letter that lies there, with the button |
 | `help.letter_door` | Bring the letter to its door | You carry it: the first 5 seconds, without a button |
 | `letter.thanks` | The right door! At last. Thank you. | He says it as he bows. For all who get the gift, 5 seconds |
@@ -603,7 +605,8 @@ For [ticket 2T](ticket-postman.md). He has two kinds of letters, and they must n
 | `refuse.letter_named` | Find the marked chest first. | NotNeeded, and one is marked. The letter stays |
 | `refuse.letter_none` | No chest left. Try another World. | NotNeeded, and none is marked. The letter stays |
 
-- **All eight fit in one line in the place of the help line** (676 wide, 560 beside a button), in Segoe UI, Arial and Verdana, also a third longer.
+- `help.letter_bat` and `letter.friend` came from the UI/UX Designer; the Producer took them on 2026-12-26. The Writer may still better them.
+- **All ten fit in one line in the place of the help line** (676 wide, 560 beside a button), in Segoe UI, Arial and Verdana, also a third longer.
 - **The stamp's card promises nothing:** no recipe of step 2 takes one. The card of *Returned Post* does not say where it comes from, for from step 3 on it also hangs at the stall.
 
 ### Nobody Home

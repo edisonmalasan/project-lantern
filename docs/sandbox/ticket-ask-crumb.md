@@ -178,7 +178,7 @@ The Guests do not know enough: a Forge 2 may stand in a Chunk they never got. So
 
 - **The list opens as the shop does:** you stand, do not heal, are within 3 Blocks of Crumb, middle to middle, and Crumb is awake and stands still. The PC looks for itself, in `WorldGuest.Residents`: `Act` is none of `Stopped`, `Fallen`, `ReturnPending` and `RestorePending`, and there is no `Next` step.
 - **Exactly while it would open, the help line says so:** `help.talk`. While it is open, `help.choose` and `help.close` stand there.
-- **The list, the answer and the card close** when you close them, when you are more than 5 Blocks away, when a hit takes health from you, when you fall, **when Crumb falls, and when a boss wakes and Crumb is put home** ([2G](ticket-crumb.md#a-home-for-one)). Both every PC knows from the Resident message of 2G; the second by this: Crumb's feet are suddenly neither where they were nor at the `Next` step. Nothing is lost, so nothing is kept and no line says why. Opened again, it is a new conversation.
+- **The list, the answer and the card close** when you close them, when you are more than 5 Blocks away, when a hit takes health from you, when you fall, **when Crumb falls, and when a boss wakes and Crumb is put home** ([2G](ticket-crumb.md#a-home-for-one)). Both every PC knows from the Resident message of 2G. The second has a one-off mark of its own there, **sent home** ([slice 2G-5](ticket-crumb.md#a-home-for-one)). **Never guess it from the feet:** after a late message they jump too, and the list must stay open. Nothing is lost, so nothing is kept and no line says why. Opened again, it is a new conversation.
 - **The World goes on,** as in the shop.
 - **`Shops.IsBusy` is only for the open shop.** The Host does not know that somebody reads; what it does about it is section 10.
 - Only Crumb has these two. Peg has their own.
@@ -235,6 +235,8 @@ Each can be tested, reviewed and merged alone. **The examples are those of `merg
 
 `Sources.Of(kind)`: a list of sources in the order of section 5, without asking who knows what. No Host, nothing saved.
 
+**The Lead:** slices 1 and 2 both need one list of what each boss gives (`BossPrize.All`) and the bosses' numbers. Whichever is built first brings them, the other uses them.
+
 | Example | Result, in this order |
 |---|---|
 | Every known `ItemKind` | at least one source, and none twice |
@@ -266,6 +268,8 @@ Each can be tested, reviewed and merged alone. **The examples are those of `merg
 
 `SavedCharacter.Met`, the two places where the Host adds to it, and both parts of the save, `SavedWorld.Been` still empty.
 
+**The Lead:** a split Pantomime Camel counts once, for everybody on the list of rewards. Add `Met` after `LastHalf` has built that list and before `Takes`.
+
 | Before | What happens | Then |
 |---|---|---|
 | A and B took part, C stood near | a Trundler is beaten | A and B have met it, C has not |
@@ -287,6 +291,8 @@ Each can be tested, reviewed and merged alone. **The examples are those of `merg
 ### Slice 3: the card
 
 `WhatFor.Of(...)`: a thing, the bag, the chests near, `Known` and `Met` go in; the rows and the number at the bottom come out. No Host.
+
+**The Lead:** leave out the chests of the World while they are still a `WorldObject`, before `ChestsNear` makes a `Chest` of them: a `Chest` no longer knows `IsOfTheWorld`.
 
 | Who asks | About | Then |
 |---|---|---|
@@ -337,6 +343,8 @@ Each can be tested, reviewed and merged alone. **The examples are those of `merg
 
 ### Slice 5: the conversation
 
+Until 2G-5 is merged, the tests give the sent-home mark by hand.
+
 On the player's own PC: `CrumbTalk`, which gives the next answer with its number and their count, and says when a talk may begin and when it ends.
 
 | Line, rumours, lost fights | Asked five times in one conversation |
@@ -386,7 +394,9 @@ On the player's own PC: `CrumbTalk`, which gives the next answer with its number
 | a hit takes health from you · Armour stops all of it | closed · open |
 | you fall | closed |
 | **Crumb falls,** A and B both read | closed for both, on the Guest's PC too |
-| A boss wakes, and Crumb, who stood in his place, is put home 2 Blocks away; A and B read | closed for both |
+| A boss wakes, and Crumb, who stood in his place, is put home 2 Blocks away; A and B read | closed for both, on the Guest's PC too |
+| A message comes 0.5 s late, and Crumb's feet jump, but stay within 5 Blocks; no boss woke | open |
+| B joins after Crumb was put home | B gets no sent-home event; a talk may begin as always |
 | Crumb falls after A heard the plain words; A asks again after the next Bright | the hint, 1 |
 | A is hit, B reads too | A's is closed, B's is open |
 
