@@ -32,7 +32,7 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 3. Sound Composer: the first sounds of steps 1 and 2
 
-**Status:** **done on `sound/steps-1-2` (`44ea5e00`)** — digging, placing, the five Rarities, picking up, crafting and refusal. Four listening `.wav` files (8.6 MB together) and `docs/sounds/README.md` (second-by-second guide, measurements, 17 questions for the user's ears) plus `tools/compose_world_sounds.py`. Waits for the Game Director's measurable review, the user's ears, and merge.
+**Status:** **done on `sound/steps-1-2` (`d9bff4cb`)** — after the Game Director's verdict on files 1–4 (`1e2d2b42`), pushed `e9a5a6ba` (two mends: brick is clay, soil is earth), `af7b56de` (plan tables updated with all mends + four build-in rules), and `d9bff4cb` (`docs/sounds/5-mobs.wav` for the first six Mobs and the Stray Hand, with its page). Five listening `.wav` files together are **9.6 of 10 MB**; nothing is in the game. Waits for the Game Director's measurable review of `e9a5a6ba..d9bff4cb`, the user's ears, and merge.
 
 **Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
 
@@ -77,26 +77,6 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 **Check:** `python tools/screens_check.py` after every change of the key table: 0 faults. No key gets a second meaning in the same situation.
 
 **Done when** no screen of steps 1 and 2 speaks of a lamp as somebody's head, and each of the five has a sketch and its rules.
-
-## 7. Game Designer: the ticket of 2j, remaining "exactly" of 2h, and the balance of stage 2
-
-**Status:** `docs/sandbox/ticket-land-weapons.md` (`ecb2626e` on `docs/design-step-2b`) **PASSED QA audit** (two minor Spark arrival edge notes to clarify before Spark commit 3); waits for Lead Programmer review and merge. (2h "exactly", S5, `words-step-2` review and #89/#90 answers are already merged.)
-
-**Branch:** `docs/design-step-2b`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
-
-**Goal:** a ticket for 2j that a programmer can build without asking you, any missing "exactly" lines for the later Dunes Mobs of [#87](https://github.com/edisonmalasan/project-lantern/issues/87) (2h is already open and in work on Sand Gulp and Loose End), and the open design questions settled.
-
-**Read:** the numbers in [first-lands-mobs.md](../sandbox/first-lands-mobs.md#the-singing-dunes) and [weapons-by-step.md](../sandbox/weapons-by-step.md#step-2) ("The seven of the lands"). For the form, [#85](https://github.com/edisonmalasan/project-lantern/issues/85) for Mobs and [#84](https://github.com/edisonmalasan/project-lantern/issues/84) for a weapon. The side lands (`#73`, `#81`) are now merged in `next-playtest`.
-
-1. **Remaining "exactly" of 2h ([#87](https://github.com/edisonmalasan/project-lantern/issues/87)):** Sand Gulp and Loose End are already being built. Check Pantomime Camel, Nobody's Tracks, Kind Shade and Four-Hump in `first-lands-mobs.md` so each has "exactly" rules and edge tests (especially how the unhurtable Four-Hump fits the Mob lists and `AttackTurns`).
-2. **2j, seven weapons.** "Exactly" for *Conker, Icicle, Thigh Bone, Snow Roller, Camel Spit, Cold Nose, Long Sting*, as for the Sleepy Bells: who decides, what the other PC sees, what happens at a fall, on leaving, on a boss. **Conker winds round posts and hooks, and Long Sting is the first Line:** say which of the two needs new rules, and put it last.
-3. **One light and one thing to wear for each land.** Several things to wear are named in the drops; the lights are not. Say which they are, and give the materials without a use a recipe. The list is under "What I doubt" in `first-lands-mobs.md`. Recipes go into `tools/recipes.json` only in ticket 2j itself, but write them so that they can be copied.
-4. **The balance of stage 2:** the seven weapons against their Class, and the six Mobs against 40 health and a hit of 26. Add to `tools/balance.json` what is missing, then run `python tools/balance.py` and `python tools/balance_test.py`.
-5. **Quick open questions & review:** review `docs/words-step-2` (`0e65132a`); answer S5 of [sound-direction.md](../sound-direction.md); confirm or change the defaults on the 10 small questions in [#89 (2C)](../sandbox/ticket-back-walls.md) and [#90 (2F)](../sandbox/ticket-rooms.md); settle the found lamp metals/glasses rows in `filling-gaps.md` and the four small shop/room questions in `docs/screens-step-2`.
-
-**Not in it:** new creatures or weapons, the Caverns (2i).
-
-**Done when** `docs/sandbox/ticket-land-weapons.md` (2j) and any remaining 2h "exactly" lines are written, the balance runs without a fault, the open questions are answered, and QA and the Lead Programmer have passed 2j. Then open 2j on GitHub.
 
 ## 8. Level Designer: a look at what was built, and the crooked house before and after
 
