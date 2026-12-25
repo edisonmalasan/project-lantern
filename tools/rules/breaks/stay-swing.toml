@@ -1,0 +1,7 @@
+# The one entry of stay-there that was not noticed, counted again (#74).
+
+[[break]]
+name = "its hit is a swing's"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Throw =>'
+new = 'HandStyle.Candle or HandStyle.Throw =>'
