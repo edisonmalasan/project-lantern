@@ -198,7 +198,7 @@ namespace Lantern.Tests.Rules
                     for (int y = 1; y < world.Height; y++)
                         if (world[new Spot(x, y)].Kind == BlockKind.Sand)
                         {
-                            Assert.IsTrue(world[new Spot(x, y - 1)].IsSolid, $"{side.Of}: {x}, {y}");
+                            Assert.IsTrue(MeadowBurrowsTests.IsWhole(world, new Spot(x, y - 1)), $"{side.Of}: {x}, {y}");
                             Assert.IsFalse(beside.Contains(new Spot(x, y)), $"{side.Of}: {x}, {y} is at a way");
                         }
             }

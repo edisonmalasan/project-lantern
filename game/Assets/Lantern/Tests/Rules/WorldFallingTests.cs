@@ -129,7 +129,7 @@ namespace Lantern.Tests.Rules
             objects.Put(new WorldObject(ObjectKind.UnlitLamp, new Spot(165, Ground)));
             Pc reed = Joined(1);
             Joined(2, 162.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             WalkTo(reed, 165.5f);
             Assert.AreEqual(LifeState.Ghost, Life(1).State);
             Assert.AreEqual(ObjectKind.UnlitLamp, objects[new Spot(165, Ground)].Kind);
