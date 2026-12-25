@@ -142,11 +142,12 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A player's PC tells of a hit, of whatever kind. target is where the Host has what it is on. The answer is that
-        /// of the rule for this kind of attack.
+        /// of the rule for this kind of attack. known: the number it goes by here, if that is not the target's own: a bulge has
+        /// that of the body it is in.
         /// </summary>
-        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now)
+        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null)
         {
-            int enemy = hit.Target.Enemy;
+            int enemy = known ?? hit.Target.Enemy;
             if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) != null)
                 return HitStone(player, hit.Player, hit.Use, hit.Flight, enemy, target, hit.Time, world, now);
             // Only a stone can be turned, or be somebody else's.

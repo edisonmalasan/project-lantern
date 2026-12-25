@@ -169,6 +169,28 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(20, things.All[0].Feet);
         }
 
+        [Test]
+        public void BoatAndTreeStayInTheWorldAndTheCartGoes()
+        {
+            Assert.IsEmpty(things.Stay);
+            Lands(UncleThing.HayCart, Hill(36), 50);
+            Lands(UncleThing.Boat, Hill(36), 50);
+            Lands(UncleThing.AppleTree, Hill(36), 50);
+            Dig(47, 51, 18);
+            things.Settle();
+            CollectionAssert.AreEqual(new[] { (ItemKind.Boat, new Spot(47, 20)), (ItemKind.AppleTree, new Spot(52, 20)) }, things.Stay, "on the grass, for the ground comes back");
+            CollectionAssert.AreEquivalent(things.Stay.Select(one => one.Kind), Uncle.Swallows);
+        }
+
+        [Test]
+        public void AsObjectsTheyAreAsLargeAsInTheFight()
+        {
+            ObjectType boat = ObjectType.Of(ItemKind.Boat), tree = ObjectType.Of(ItemKind.AppleTree);
+            Assert.AreEqual((5, 3, false, 1, 7, true), (boat.Width, boat.Height, boat.HoldsThread, tree.Width, tree.Height, tree.HoldsThread));
+            var stands = new WorldObject(ItemKind.AppleTree, new Spot(30, 20));
+            Assert.AreEqual(new UncleProp(UncleThing.AppleTree, 30, 20).Hook, new Spot((int)stands.ThreadX, (int)stands.ThreadY));
+        }
+
         // ---- Apples
 
         [Test]

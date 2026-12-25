@@ -121,6 +121,13 @@ namespace Lantern.Rules
             return true;
         }
 
+        /// <summary>
+        /// At his first defeat in a World, when all that was in him is out: what stays there, and where. For
+        /// WorldHost.BossLeaves. Over a hole from the fight it stands on the grass, for the ground comes back.
+        /// </summary>
+        public IEnumerable<(ItemKind Kind, Spot Spot)> Stay => all.Where(thing => thing.Kind != UncleThing.HayCart)
+            .Select(thing => (thing.Kind == UncleThing.Boat ? ItemKind.Boat : ItemKind.AppleTree, new Spot(thing.X, green.Floor)));
+
         /// <summary>The fight is over: all go.</summary>
         public void Clear()
         {
