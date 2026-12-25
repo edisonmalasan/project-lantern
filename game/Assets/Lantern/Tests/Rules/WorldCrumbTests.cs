@@ -65,6 +65,49 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void APlugStopsTheBakerUntilTheWayIsOpenAgain([Values] bool during)
+        {
+            Pc wick = BakersShaft();
+            if (during)
+            {
+                host.Tick(0.5);
+                host.Tick(1.1);
+            }
+            Spot plug = ByBaker(0, 5);
+            truth[plug] = new Block(BlockKind.Stone);
+            host.Changed(plug);
+            host.Tick(1.2);
+            host.Tick(10);
+            Assert.AreEqual(ByBaker(0, during ? 2 : 0), host.Crumb.Value.Feet);
+            Assert.IsNull(host.Crumb.Value.Next);
+            Assert.AreEqual(ResidentAct.ToLamp, host.Crumb.Value.Act);
+            truth[plug] = default;
+            host.Changed(plug);
+            host.Tick(11);
+            Assert.AreEqual(11, wick.Guest.Residents[ResidentKind.Crumb].Since);
+            host.Tick(14);
+            Assert.AreEqual(ByBaker(-3, 9), wick.Guest.Residents[ResidentKind.Crumb].Feet);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+        }
+
+        [Test]
+        public void AGapInBothWallsNeedsAPlatformAtTheLowerFeet()
+        {
+            BakersShaft();
+            foreach (int side in new[] { -1, 1 })
+                truth[ByBaker(side, 4)] = default;
+            host.Tick(0.5);
+            host.Tick(5);
+            Assert.AreEqual(Baker, host.Crumb.Value.Feet);
+            Spot board = ByBaker(0, 4);
+            truth[board] = new Block(BlockKind.Stone, BlockShape.Platform);
+            host.Changed(board);
+            host.Tick(6);
+            host.Tick(9);
+            Assert.AreEqual(ResidentAct.Waiting, host.Crumb.Value.Act);
+        }
+
+        [Test]
         public void AGuestHearsOfCrumbBeforeTheGroundArrives()
         {
             StoppedBaker();
