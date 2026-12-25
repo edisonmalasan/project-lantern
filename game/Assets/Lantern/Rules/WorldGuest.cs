@@ -430,6 +430,7 @@ namespace Lantern.Rules
                 (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.HasEnough)));
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
+                HearDoorAnswer(number, (Refusal)refusal);
             }
             else if (kind == MessageKind.Loose)
                 HearOfLoose(reader);

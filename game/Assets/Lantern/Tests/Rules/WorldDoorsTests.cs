@@ -199,12 +199,31 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(reed.Guest.DoorSays);
             Assert.AreEqual(Refusal.None, reed.Guest.TakeObject(RoomDoor, reed.Body));
             Play(1);
-            Assert.IsNull(reed.Guest.DoorSays);
+            Assert.AreEqual((false, (RoomReport)null), (reed.Guest.IsDoorWatched, reed.Guest.DoorSays));
             // Another one in the same place is another door.
             objects.Put(new WorldObject(ItemKind.Door, RoomDoor));
             host.ObjectsChanged(Chunk.Of(RoomDoor));
             Play(1);
             Assert.IsNull(reed.Guest.DoorSays);
+        }
+
+        [Test]
+        public void ARefusedCardIsShutAndOneBeforeItDoesNotMatter([Values] bool isTheHosts)
+        {
+            ARoomRoundThem();
+            Pc reed = isTheHosts ? JoinedHere(1, 160.5f, NewCharacter("Reed")) : Joined(1);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
+            var far = new Body(170, reed.Body.Y, 0.8f, 0.8f);
+            reed.Guest.WatchDoor(RoomDoor, far);
+            Assert.AreEqual(!isTheHosts, reed.Guest.IsDoorWatched, "until the Host has said no");
+            Play(1);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
+            // The no to the first comes while the second is open.
+            reed.Guest.WatchDoor(RoomDoor, far);
+            Opens(reed);
+            Assert.AreEqual((true, true), (reed.Guest.IsDoorWatched, reed.Guest.DoorSays != null));
+            reed.Guest.StopWatching(reed.Body);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
         }
 
         [Test]

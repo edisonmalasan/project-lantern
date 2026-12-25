@@ -302,3 +302,21 @@ name = "the furthest lamps strike"
 file = "game/Assets/Lantern/Rules/BellPull.cs"
 old = '.OrderBy(lamp => (lamp.X - x)'
 new = '.OrderByDescending(lamp => (lamp.X - x)'
+
+[[break]]
+name = "a refused card of a door stays open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'number == watchAsked && refusal != Refusal.None'
+new = 'false'
+
+[[break]]
+name = "a no to the card before shuts this one"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'number == watchAsked && refusal != Refusal.None'
+new = 'refusal != Refusal.None'
+
+[[break]]
+name = "a card whose door is gone is still open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'watched is Spot spot && Objects[spot]?.Kind == ObjectKind.Door'
+new = 'watched != null'
