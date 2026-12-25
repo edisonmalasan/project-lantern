@@ -175,3 +175,9 @@ Try 1, 1536 × 1024. Four pale ridges. Overlap the square ends below the next ri
 ### 12. [Middle hills](meadow-middle-hills.png)
 
 Try 1, 1536 × 1024. Four meadow slopes with broad patches of summer light. Set the mill on the first plateau. Hide the square left end of 2 and the square right end of 3 behind another hill or beyond the view. The mean lightness of solid pixels is 81.9 here and 87.2 on the far hills. The narrowest gap is 94 pixels. The nearest danger is Snare at 13.62. No pixel is within 8.
+
+**Art Director PASS.** The warmer green reads closer. In the tested order 1, 2, 3, 4, 1, align bases at one scale without flipping and overlap by 360 source pixels after trimming. Draw 1 in front of 2 and 4 in front of 3. Set the mill near x = 990 on the first hill. From x = 950 to 1030 the crest varies by just one pixel. Check seams again in the assembled view.
+
+### 13. [Trees and hedges from afar](meadow-trees-hedges.png)
+
+Try 1, 1536 × 1024. Four trees, two runs of hedge and two hedges broken by trees. Tuck their bases behind the rise. Both groups in the last row have trees at the left, so mirror one when they are neighbours. Mean lightness is 73.5 on solid pixels. The narrowest gap is 54 pixels. The nearest danger is Snare at 12.72. No pixel is within 8.

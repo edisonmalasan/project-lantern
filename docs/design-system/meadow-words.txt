@@ -106,3 +106,18 @@ Paint the four middle-distance meadow hills of a side-scrolling game on a single
 Each hill is one unbroken grassy slope seen in elevation, about 1340 pixels across by 160 high. A flat straight bottom edge. Let the two ends of each hill come right down to that line to make low tapered points. First row, a broad round summit just right of centre, gently level for a mill to stand on. Second row, steep shoulder on the far left, curving down into a long tail. Third row, low broad near-level hill with the rise on the far right. Last row, a slightly taller curving crest just left of centre with a short shoulder. Paint four different summer fields of soft apple green about #b7d38a with broad curved patches of pale straw-green light #d5df95 over cooler gentle sage-green #aaca8e. Hint at great soft light and shade shapes on the slopes. No rows, lines or stripes in the field, no individual plants or small detail. Colour fills each hill right down to its base.
 
 Each entire hill isolated on flat solid magenta #ff00ff as in image 2. A full 80 pixels of clear magenta between each row and 55 round the outside. No shadows on the key. No other layers, overlapping hills, sky, clouds, trees, windmill, cottages, rocks, fences, paths, grass blades, flowers, figures, creatures, writing, frame or guides. No red, pink, violet or bright orange in the painting.
+
+Try 1  meadow-trees-hedges-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+One landscape cutout sheet for a 2D side view game, 1536 x 1024. Paint exactly EIGHT separate small distant tree and hedgerow shapes in three rows. Use ONLY the pale, indistinct line of green trees in the MIDDLE DISTANCE of image 1, as seen at far left behind the ram and on the slope under the mill. Completely omit the big detailed foreground oak. Use the soft confident opaque brush of both images, with greatly simplified broad shapes seen through warm summer haze.
+
+TOP ROW, four individual broadleaf trees, evenly distributed, each about 265 pixels wide. One short with a spreading lopsided canopy, one upright egg-shaped, one with two joined crowns and a forked trunk, one small and round leaning left. Low pale green trunks meet the base, unbroken silhouettes.
+MIDDLE ROW, two separate long low continuous runs of country hedge about 585 pixels wide each. One with a taller end and low spreading end, one dipping in the middle with bushy rounded shoulders at either side.
+BOTTOM ROW, two more separate hedges. In one a single small tree rises at the left out of a very low hedge, in the other a close pair of distant trees interrupts a short bushy hedge to the right. Upper edges softly scalloped in big irregular round groups of leaves. Each hedge fills to a level cut underneath so it can tuck behind a hill.
+
+Everything is soft and pale, with a little more colour than the distant hills. Tight range of greyed sage greens, roughly #91b78a, lit side #b5ce88, shaded side #80ab8a, trunks subdued grey green. Large broad dabs, almost silhouettes. No dark outlines, no dark accents or black anywhere. No individual leaves, flecks or tangles of twigs. Soft neutral noon light from upper left. No detail that draws the eye.
+
+Perfectly flat pure key magenta #ff00ff all around every object like the backdrop in image 2. Generous 90 pixel magenta gaps between silhouettes in every direction, outer margin 60 pixels. No contact shadows or glow. No land, hills, sky, grass, flowers, foreground, people, animals, lettering, grids or frames. No red, pink, violet or bright orange in the artwork.
