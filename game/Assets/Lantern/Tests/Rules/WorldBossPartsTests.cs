@@ -321,9 +321,11 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Joined(1, 160.5f, Armed(ItemKind.GrumpyBox)), friend = Joined(2, 168.5f, Armed(ItemKind.GrumpyBox));
             int struck = 0, tunes = 0;
+            bool isBeside = false, wasBeside = false;
             host.BossStruck = (target, player, damage) =>
             {
                 struck++;
+                wasBeside = isBeside;
                 SetParts();
                 return damage;
             };
@@ -337,11 +339,13 @@ namespace Lantern.Tests.Rules
             for (double end = now + 3; struck == 0 && now < end;)
             {
                 // Beside the second box only in the tick in which the first one strikes.
-                if (first.TuneFrom + GrumpyBox.Tune <= now + Tick)
+                isBeside = first.TuneFrom + GrumpyBox.Tune <= now + Tick + 1e-6;
+                if (isBeside)
                     Stands(164.9f);
                 PlayATick();
             }
-            Assert.AreEqual(1, struck);
+            Assert.AreEqual((1, true), (struck, wasBeside), "otherwise the second box had nothing to play for");
+            Assert.IsTrue(objects.Boxes.Of(2).Wakes(truth, new Body(164.9f, Ground + 0.5f, 1, 1), 0), "it would have played");
             Fight(1);
             Assert.AreEqual(0, tunes);
             Assert.IsNull(objects.Boxes.Of(2).TuneFrom);
