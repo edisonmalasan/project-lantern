@@ -195,7 +195,33 @@ namespace Lantern.Rules
         {
             if (send == null)
                 throw new ArgumentNullException(nameof(send));
-            guests.Add(player, new Guest { Send = send, Stay = ++stays, Counted = clock });
+            LetGoOfTheLost();
+            guests.Add(player, new Guest { Send = Telling(send), Stay = ++stays, Counted = clock });
+        }
+
+        // How many messages are being sent just now, one inside the other, and who was lost meanwhile.
+        private int telling;
+        private readonly Queue<int> lost = new Queue<int>();
+
+        private Action<byte[]> Telling(Action<byte[]> send) => message =>
+        {
+            telling++;
+            try
+            {
+                send(message);
+            }
+            finally
+            {
+                telling--;
+            }
+        };
+
+        // Until nobody is left: the others hear of it, and one of them may be lost over that. A number that stayed in here
+        // would throw out whoever has it next.
+        private void LetGoOfTheLost()
+        {
+            while (lost.Count > 0)
+                LetGo(lost.Dequeue());
         }
 
         /// <summary>
@@ -204,6 +230,7 @@ namespace Lantern.Rules
         /// </summary>
         public WorldGuest JoinHere(int player, SavedCharacter character, Body there)
         {
+            LetGoOfTheLost();
             if (guests.ContainsKey(player))
                 throw new ArgumentException("Somebody has that number.", nameof(player));
             var visit = Guid.NewGuid();
@@ -211,7 +238,7 @@ namespace Lantern.Rules
                 return null;
             var guest = new Guest { IsOfTheHost = true, Who = character, Visit = visit, Stay = ++stays, Counted = clock };
             WorldGuest end = WorldGuest.OfTheHost(player, character, world, objects, guest.Stay, message => Hear(player, message));
-            guest.Send = end.Hear;
+            guest.Send = Telling(end.Hear);
             // They have all the ground at once, so they may ask at once.
             guest.See(there, clock);
             guests.Add(player, guest);
@@ -236,8 +263,19 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, int, float, float> Thrown;
 
-        /// <summary>They left, or the connection broke. The World keeps their bag, and forgets all else.</summary>
+        /// <summary>
+        /// They left, or the connection broke. The World keeps their bag, and forgets all else. If a message is being sent
+        /// just now, it is done with the next Tick: else some would hear first that they are gone, and then something of them.
+        /// </summary>
         public void Disconnect(int player)
+        {
+            if (telling > 0)
+                lost.Enqueue(player);
+            else
+                LetGo(player);
+        }
+
+        private void LetGo(int player)
         {
             if (!guests.TryGetValue(player, out Guest guest))
                 return;
@@ -302,6 +340,7 @@ namespace Lantern.Rules
             double passed = Math.Max(0, now - clock);
             if (now > clock)
                 clock = now;
+            LetGoOfTheLost();
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)
                     guest.Still.Passes(passed, stands.X, stands.Y);

@@ -102,8 +102,8 @@ new = 'FirstPick = 9'
 [[break]]
 name = "no head going along"
 file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = 'walker.IsSolid(to, y + up) || walker.IsSolid(to, y + up + 1)'
-new = 'walker.IsSolid(to, y + up)'
+old = 'if (!walker.HasRoom(to, y + up))'
+new = 'if (walker.IsSolid(to, y + up))'
 
 [[break]]
 name = "a dash also leads up"

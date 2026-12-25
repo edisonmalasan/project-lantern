@@ -15,7 +15,7 @@ new = ""
 [[break]]
 name = "a Helper's hit counts"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, byHelper: true);"
+old = "Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, helper.Body.X, byHelper: true);"
 new = ";"
 
 [[break]]
@@ -39,14 +39,14 @@ new = ";"
 [[break]]
 name = "a kill of the Kettle is a Helper's"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = ".Damage, byHelper: true);"
-new = ".Damage);"
+old = ".Damage, helper.Body.X, byHelper: true);"
+new = ".Damage, helper.Body.X);"
 
 [[break]]
 name = "a fist of the box is a Helper's"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "Weapons.BoxHit(enemy, clock).Damage, byHelper: true);"
-new = "Weapons.BoxHit(enemy, clock).Damage);"
+old = "Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true);"
+new = "Weapons.BoxHit(enemy, clock).Damage, from.X);"
 
 [[break]]
 name = "the Host knows who has stood still"

@@ -33,6 +33,8 @@ namespace Lantern.Rules
         private static readonly Gait Player = new Gait { JumpAcross = 5, DashAcross = 9, JumpUp = 3, ThreadLength = 6, SwingAcross = 5 };
 
         private readonly Gait gait;
+        // How many free rows whoever goes needs.
+        private readonly int high;
         // Where in the World the Spots looked at begin, and how many there are.
         private readonly int left, bottom, width, height;
         private readonly bool[] isSolid, isAir, holdsThread, opens;
@@ -40,6 +42,7 @@ namespace Lantern.Rules
         public Walker(World world, IEnumerable<Find> finds)
         {
             gait = Player;
+            high = 2;
             width = world.Width;
             height = world.Height;
             isSolid = new bool[width * height];
@@ -62,12 +65,14 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// For somebody wide Spots wide and two high, who does not dig. Only the Spots of area are looked at, which
-        /// must lie in the World; beside and above it is as a wall. A place is named by the left one of its Spots.
+        /// For somebody wide Spots wide and high Spots high, who does not dig. Only the Spots of area are looked at,
+        /// which must lie in the World; beside and above it is as a wall. A place is named by the left one of its
+        /// Spots.
         /// </summary>
-        internal Walker(World world, Area area, int wide, Gait gait)
+        internal Walker(World world, Area area, int wide, int high, Gait gait)
         {
             this.gait = gait;
+            this.high = high;
             left = area.X;
             bottom = area.Y;
             width = area.Width;
@@ -138,6 +143,15 @@ namespace Lantern.Rules
         }
 
         private bool IsSolid(int x, int y) => x < 0 || x >= width || y < 0 || y >= height || isSolid[y * width + x];
+
+        private bool HasRoom(int x, int y)
+        {
+            for (int row = y; row < y + high; row++)
+                if (IsSolid(x, row))
+                    return false;
+            return true;
+        }
+
         private bool Opens(int x, int y) => x >= 0 && x < width && y >= 0 && y < height && opens[y * width + x];
         private bool IsAir(int x, int y) => y < 0 ? bottom > 0 : x >= 0 && x < width && y < height && isAir[y * width + x];
 
@@ -177,8 +191,8 @@ namespace Lantern.Rules
                 source = place;
                 int x = place % walker.width, y = place / walker.width;
                 Swing(x, y);
-                // Up the column, then along a row, then down a column: every cell and the one above it must be free.
-                // Along looks at the one above, in this column too.
+                // Up the column, then along a row, then down a column: every cell and those above it, as high as whoever
+                // goes, must be free. Along looks at those above, in this column too.
                 for (int up = 0; up < rows && !walker.IsSolid(x, y + up); up++)
                 {
                     Along(x, y, up, 1, swingRight[up]);
@@ -201,7 +215,7 @@ namespace Lantern.Rules
                     gap = walker.IsAir(to, y - 1) ? gap + 1 : 0;
                     if (gap > walker.gait.GapsAcross)
                         return;
-                    if (walker.IsSolid(to, y + up) || walker.IsSolid(to, y + up + 1))
+                    if (!walker.HasRoom(to, y + up))
                         return;
                     // A dash jump leads no higher than it began. Neither do the others lead higher than a jump.
                     int highest = across <= swing || across <= JumpAcross && up <= JumpUp ? y + JumpUp
