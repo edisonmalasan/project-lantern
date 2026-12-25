@@ -132,7 +132,8 @@ namespace Lantern.Rules
         Ball = 127,
         Ice = 128,
         Face = 130,
-        DoorReport = 131
+        DoorReport = 131,
+        Jars = 134
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -164,7 +165,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 39;
+        public const ushort Version = 40;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -454,7 +455,9 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Drops);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.InJar);
+            if (act > MobAct.Drops && act < MobAct.InJar)
+                throw new InvalidDataException("No Mob does that.");
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();
@@ -486,6 +489,22 @@ namespace Lantern.Rules
             if (!target.IsBoss)
                 throw new InvalidDataException("That is no boss.");
             return new BossFire(target, ReadLasting(reader));
+        }
+
+        public static void Write(BinaryWriter writer, JarState jar)
+        {
+            Write(writer, jar.On);
+            writer.Write(jar.Player);
+            writer.Write((byte)jar.HitsLeft);
+            writer.Write(jar.Until);
+        }
+
+        public static JarState ReadJar(BinaryReader reader)
+        {
+            HitTarget on = ReadTarget(reader);
+            if (on.On == HitOn.Snare)
+                throw new InvalidDataException("No jar sits on that.");
+            return new JarState(on, reader.ReadInt32(), ReadUpTo(reader, UnderGlass.Rings), ReadTime(reader));
         }
 
         public static void Write(BinaryWriter writer, LeapingFlame flame)
@@ -837,7 +856,7 @@ namespace Lantern.Rules
         {
             writer.Write(hit.Player);
             writer.Write(hit.Use);
-            writer.Write((byte)hit.Piece);
+            writer.Write(hit.Piece);
             writer.Write(hit.Flight);
             Write(writer, hit.Target);
             writer.Write(hit.Time);
@@ -845,7 +864,7 @@ namespace Lantern.Rules
 
         public static WeaponHit ReadHit(BinaryReader reader)
         {
-            int player = reader.ReadInt32(), use = reader.ReadInt32(), piece = reader.ReadByte(), flight = reader.ReadInt32();
+            int player = reader.ReadInt32(), use = reader.ReadInt32(), piece = reader.ReadInt32(), flight = reader.ReadInt32();
             return new WeaponHit(player, use, ReadTarget(reader), ReadTime(reader), piece, flight);
         }
 

@@ -15,7 +15,7 @@ namespace Lantern.Rules
             MobState it = MobsThere[mob];
             if (!(LooseEnd.Tip(world, it) is Body tip))
                 return Refusal.NothingThere;
-            if (it.Act == MobAct.Strikes || spunAt.TryGetValue(mob, out double began) && clock < began + LooseEnd.Again)
+            if (IsCaught(mob) || it.Act == MobAct.Strikes || spunAt.TryGetValue(mob, out double began) && clock < began + LooseEnd.Again)
                 return Refusal.NotYet;
             return MayReachHook(asked, tip.X, tip.Y);
         }
@@ -47,6 +47,7 @@ namespace Lantern.Rules
             spunAt.Remove(mob);
             mobPulledAt.Remove(mob);
             jelly.Gone(mob);
+            jars.Gone(HitTarget.Mob(mob));
             MobStops.Gone(mob);
             fires.Out(HitTarget.Mob(mob));
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);

@@ -189,8 +189,8 @@ new = "=> target.Enemy;"
 [[break]]
 name = "the weapons do not hear whose bulge it is"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = ", EnemyOf(target));"
-new = ");"
+old = ", EnemyOf(target), objects);"
+new = ", null, objects);"
 
 [[break]]
 name = "a part has the number of the boss"

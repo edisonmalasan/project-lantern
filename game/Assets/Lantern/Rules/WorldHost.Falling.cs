@@ -45,6 +45,7 @@ namespace Lantern.Rules
                 guests[player].WakesAt = lamp;
                 guests[player].Life.WaitsNoMore();
                 Weapons.StartAgain(player);
+                jars.Forget(player);
                 // Their uses may be counted from the start again.
                 guests[player].LastCast = LifeNow.NoCast;
             }

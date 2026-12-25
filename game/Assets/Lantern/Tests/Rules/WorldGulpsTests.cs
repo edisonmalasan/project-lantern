@@ -16,7 +16,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheNumbersOfWhatAMobDoesNeverChange()
         {
-            Assert.AreEqual("Goes=0 Warns=1 Strikes=2 Rests=3 Flees=4 Frozen=5 Hidden=6 Hops=7 Stamps=8 Thing=9 OnWall=10 Sleeps=11 Bare=12 Flag=13 BuildsUp=14 Spins=15 WoundPot=16 Slides=17 Flies=18 Drops=19",
+            Assert.AreEqual("Goes=0 Warns=1 Strikes=2 Rests=3 Flees=4 Frozen=5 Hidden=6 Hops=7 Stamps=8 Thing=9 OnWall=10 Sleeps=11 Bare=12 Flag=13 BuildsUp=14 Spins=15 WoundPot=16 Slides=17 Flies=18 Drops=19 InJar=24",
                 string.Join(" ", Enum.GetValues(typeof(MobAct)).Cast<MobAct>().Select(act => $"{act}={(int)act}")));
         }
 

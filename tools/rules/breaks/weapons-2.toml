@@ -233,8 +233,8 @@ new = 'bool shot = false;'
 [[break]]
 name = "a note reaches as far as its line"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody : power.Reach * made.Blow.Size'
-new = 'power.Reach * made.Blow.Size'
+old = 'weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody'
+new = 'false ? 0f'
 
 [[break]]
 name = "a count within 1 stands"
@@ -305,14 +305,14 @@ _ = gone;
 [[break]]
 name = "a stone's hits are not a use's"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once'
-new = 'weapon.Style == HandStyle.Once'
+old = 'HandStyle.Throw or HandStyle.Once or HandStyle.Pull'
+new = 'HandStyle.Once or HandStyle.Pull'
 
 [[break]]
 name = "a note's hits are not a use's"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once'
-new = 'weapon.Style == HandStyle.Throw'
+old = 'HandStyle.Throw or HandStyle.Once or HandStyle.Pull'
+new = 'HandStyle.Throw or HandStyle.Pull'
 
 [[break]]
 name = "a stone is no shot"

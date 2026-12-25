@@ -273,8 +273,8 @@ new = ''
 [[break]]
 name = "its own jelly pushes it"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = '!ranApart && '
-new = ''
+old = '!ranApart && target.On'
+new = 'target.On'
 
 [[break]]
 name = "a wall holds it while it builds"
@@ -369,7 +369,7 @@ new = ''
 [[break]]
 name = "a Guest cannot read that it builds"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(int)MobAct.Drops)'
+old = '(int)MobAct.InJar)'
 new = '(int)MobAct.Flag)'
 
 [[break]]

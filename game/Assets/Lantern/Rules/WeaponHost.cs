@@ -152,9 +152,9 @@ namespace Lantern.Rules
         /// <summary>
         /// A player's PC tells of a hit, of whatever kind. target is where the Host has what it is on. The answer is that
         /// of the rule for this kind of attack. known: the number it goes by here, if that is not the target's own: a bulge has
-        /// that of the body it is in.
+        /// that of the body it is in. objects: for the lamps of a Bell Pull.
         /// </summary>
-        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null)
+        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null, WorldObjects objects = null)
         {
             int enemy = known ?? hit.Target.Enemy;
             if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) != null)
@@ -164,6 +164,8 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.UnknownUse);
             Made made = Find(player, hit.Use);
             HandStyle? style = made == null ? null : find(made.Blow.Weapon)?.Style;
+            if (style == HandStyle.Pull)
+                return HitPull(player, hit, enemy, target, world, objects, now);
             HitTarget allowance = TenDrops.CountAs(hit.Target);
             int landed = 0;
             if (style == HandStyle.Scatter && made.Landed.TryGetValue(allowance, out landed) && landed >= TenDrops.MostOnOne)
@@ -177,10 +179,10 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// Where the attack of this hit began: the use, or for a stone the throw or the bat of that flight. The player may
-        /// be elsewhere when it hits. Null if there is no such use.
+        /// Where the attack of this hit began: the use, for a stone the throw or the bat of that flight, or the lamp that struck. The player may
+        /// be elsewhere when it hits. Null if there is no such use or lamp.
         /// </summary>
-        internal (float X, float Y)? CameFrom(int player, WeaponHit hit, World world)
+        internal (float X, float Y)? CameFrom(int player, WeaponHit hit, World world, WorldObjects objects)
         {
             if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) is SkipStone stone)
             {
@@ -189,7 +191,16 @@ namespace Lantern.Rules
                 StoneState there = stone.At(world, stone.LeftAt(hit.Flight));
                 return (there.X, there.Y);
             }
-            return Find(player, hit.Use) is Made made ? (made.Blow.X, made.Blow.Y) : ((float, float)?)null;
+            if (!(Find(player, hit.Use) is Made made))
+                return null;
+            if (made.Blow.Weapon != ItemKind.BellPull || hit.Piece <= 0)
+                return (made.Blow.X, made.Blow.Y);
+            // From its light, which of a tall one is high up.
+            Spot spot = BellPull.SpotOf(world, hit.Piece);
+            foreach (PullLamp lamp in BellPull.Lit(objects))
+                if (lamp.Spot.Equals(spot))
+                    return (lamp.X, lamp.Y);
+            return null;
         }
 
         /// <summary>
@@ -207,11 +218,12 @@ namespace Lantern.Rules
                 return new HitAnswer(made.Refusal);
 
             Weapon weapon = find(made.Blow.Weapon);
-            // A stone's hits are told with their flight, HitStone; a note's strength depends on the Blocks, HitNote.
+            // A stone's hits are told with their flight, HitStone; a note's strength depends on the Blocks, HitNote; a pull
+            // may strike far away, HitPull.
             // The moths of a Big Spark hit by the Host's word alone.
             bool big = made.Blow.IsBig;
             if (piece < 0 || piece >= (big ? 1 : weapon.Pieces) || big && weapon.Style == HandStyle.Hang
-                || piece == 0 && (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once))
+                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
             AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
@@ -222,7 +234,7 @@ namespace Lantern.Rules
 
             Power power = big ? weapon.Big.Power : attack.Power;
             float distance = shot ? FromFlight(made.Blow, power, target, now) : Gap(target, made.Blow.X, made.Blow.Y);
-            float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
+            float most = (shot ? power.Round : power.Reach * made.Blow.Size) + Beyond;
             // Whom it follows may have run on meanwhile.
             if (follows)
                 most = Math.Min(power.Reach, power.Speed * (float)(Math.Max(0, now - made.Blow.Time) + Ahead)) + 2 * Beyond;
@@ -284,6 +296,7 @@ namespace Lantern.Rules
             Helpers.Remove(player);
             Uncles.Forget(player);
             ForgetPorchLight(player);
+            ForgetPulls(player);
         }
 
         /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>

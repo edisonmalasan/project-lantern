@@ -118,6 +118,8 @@ namespace Lantern.Rules
             asked.Guest.PassesAt = null;
             asked.Guest.LastCast = blow.Use;
             TellLives();
+            if (blow.Weapon == ItemKind.BellPull)
+                Weapons.Pulls(blow, world, objects, clock);
             if (blow.Weapon == ItemKind.PorchLight)
                 Weapons.ThrowMoths(blow, NextLight(asked, new HungLamp(blow.Player, blow.X, blow.Y, clock)), clock);
         }
@@ -236,10 +238,10 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.NothingThere);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
             // below.
-            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world) : ((float, float)?)null;
+            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world, objects) : ((float, float)?)null;
             if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
-            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target));
+            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (answer.Opens)
@@ -255,6 +257,8 @@ namespace Lantern.Rules
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
+            if (!ranApart && !newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
+                LandsJar(body, asked.Player);
             if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
             if (answer.Light > 0)
@@ -316,7 +320,7 @@ namespace Lantern.Rules
         // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
         // and fromY how high, for one that is weak from above. byHelper: not a hit of
         // the player's own, which the drops care about.
-        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
+        private (int Damage, bool RanApart, bool NewBody) HurtAlone(HitTarget target, int player, int damage, float? from, bool byHelper, float? fromY)
         {
             switch (target.On)
             {
@@ -387,6 +391,7 @@ namespace Lantern.Rules
                 ownHits.Remove(hit);
             jelly.Gone(mob);
             sands.Remove(mob);
+            jars.Gone(HitTarget.Mob(mob));
             MobStops.Gone(mob);
             mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
@@ -447,6 +452,7 @@ namespace Lantern.Rules
                 TellEverybody(AboutFlames());
             }
             TellUncles();
+            TellJars();
             TellPorchLights();
         }
 
@@ -461,6 +467,7 @@ namespace Lantern.Rules
             guest.Send(AboutUncles());
             guest.Send(AboutPorchLights());
             guest.Send(AboutBossFires());
+            guest.Send(AboutJars());
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));

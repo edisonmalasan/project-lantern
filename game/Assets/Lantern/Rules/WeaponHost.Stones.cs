@@ -88,10 +88,15 @@ namespace Lantern.Rules
             var there = new Body(state.X, state.Y, 2 * Shot.Radius, 2 * Shot.Radius);
             Power power = weapon.Of(made.Blow);
             bool shot = weapon.Shoots;
-            float distance = shot ? FromFlight(made.Blow, power, there, now) : Gap(there, made.Blow.X, made.Blow.Y);
-            // A note reaches as far as its line, a swing as far as its arm.
-            float reach = weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody : power.Reach * made.Blow.Size;
-            float most = (shot ? TargetRadius : reach) + Beyond;
+            bool pull = weapon.Style == HandStyle.Pull;
+            float distance = shot ? FromFlight(made.Blow, power, there, now)
+                : pull ? FromCord(made.Blow, there)
+                : Gap(there, made.Blow.X, made.Blow.Y);
+            // A note reaches as far as its line, a cord all round it, a swing as far as its arm.
+            float reach = weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody
+                : pull ? BellPull.RoundOf(made.Blow)
+                : power.Reach * made.Blow.Size;
+            float most = (shot ? power.Round : reach) + Beyond;
             float across = x - state.X, upwards = y - state.Y;
             if (!(distance <= most && across * across + upwards * upwards <= BatSlack * BatSlack))
                 return HitRefusal.TooFar;

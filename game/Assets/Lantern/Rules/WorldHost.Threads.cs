@@ -232,7 +232,7 @@ namespace Lantern.Rules
                 return Refusal.HoldsNoThread;
             // In its attack a pull does nothing to it, and does not count.
             return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || MobsThere[end.Id].Act == MobAct.Slides
-                || MobsThere[end.Id].Act == MobAct.Spins
+                || MobsThere[end.Id].Act == MobAct.Spins || IsCaught(end.Id)
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }
 

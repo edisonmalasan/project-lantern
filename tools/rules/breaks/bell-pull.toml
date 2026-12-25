@@ -1,0 +1,328 @@
+# The Bell Pull (#80). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the cord goes as far as it can, pointer or not"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'Math.Max(0f, Math.Min(1f, blow.Size))'
+new = '1f'
+
+[[break]]
+name = "the cord goes through Blocks"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'far *= met.Along;'
+new = 'far *= 1;'
+
+[[break]]
+name = "the cord hangs right at the Block"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'OffTheBlock = 0.05f'
+new = 'OffTheBlock = 0f'
+
+[[break]]
+name = "a Platform stops the cord"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'platformsStop: false'
+new = 'platformsStop: true'
+
+[[break]]
+name = "the cord goes through targets"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'far = Math.Min(far, Enters('
+new = 'far = Math.Min(far, 100 + Enters('
+
+[[break]]
+name = "a plain pull has lamps too"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'blow.IsBig ? Near(objects, blow.X, blow.Y) : Array.Empty<PullLamp>()'
+new = 'Near(objects, blow.X, blow.Y)'
+
+[[break]]
+name = "a big cord is as small as a plain one"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'blow.IsBig ? StrikeRound : CordRound'
+new = 'CordRound'
+
+[[break]]
+name = "a plain cord is as large as a big one"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'blow.IsBig ? StrikeRound : CordRound'
+new = 'StrikeRound'
+
+[[break]]
+name = "the furthest is not dark"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'MostLamps = 8'
+new = 'MostLamps = 9'
+
+[[break]]
+name = "only seven lamps"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'MostLamps = 8'
+new = 'MostLamps = 7'
+
+[[break]]
+name = "the first lamp and not the nearest is named"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = '''
+                best = away;
+                by ='''
+new = '                by ='
+
+[[break]]
+name = "a lamp strikes through Blocks"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'return MobSight.IsClear(world, x, y, target.X, target.Y) || MobSight.IsClear(world, x, y, nearX, nearY)'
+new = 'return true'
+
+[[break]]
+name = "the box is as wide as you like"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'Math.Abs(lamp.X - x) <= BoxWide / 2 + spare && '
+new = ''
+
+[[break]]
+name = "the box is as high as you like"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = ' && Math.Abs(lamp.Y - y) <= BoxHigh / 2 + spare'
+new = ''
+
+[[break]]
+name = "a high lamp strikes from its foot"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'it.Spot.Y + it.Height - 1'
+new = 'it.Spot.Y'
+
+[[break]]
+name = "a planted lamp strikes from its foot"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'new PullLamp(lamp.Foot, lamp.Top)'
+new = 'new PullLamp(lamp.Foot, lamp.Foot)'
+
+[[break]]
+name = "planted lamps do not strike"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = '.Concat(objects.Lamps.All.Select(lamp => new PullLamp(lamp.Foot, lamp.Top)))'
+new = ''
+
+[[break]]
+name = "one player pulls together with themselves"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'Blow.Player == other.Blow.Player || '
+new = ''
+
+[[break]]
+name = "two pull together however far apart"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = '!(Math.Abs(Blow.Time - other.Blow.Time) <= Apart + Same)'
+new = 'false'
+
+[[break]]
+name = "all lamps of one flash, shared or not"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'Lamps.Where(lamp => other.Lamps.Any(one => one.Spot.Equals(lamp.Spot))).ToArray()'
+new = 'Lamps.ToArray()'
+
+[[break]]
+name = "a wide target that misses the line stops it"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = 'return from <= to ? from'
+new = 'return true ? from'
+
+[[break]]
+name = "a third pull flashes as well"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '''
+                pulls.Remove(one);
+'''
+new = ''
+
+[[break]]
+name = "the flash is of who was heard last"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'blow.Time >= one.Blow.Time ? blow : one.Blow'
+new = 'blow'
+
+[[break]]
+name = "the flash comes at once"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'second.Time + BellPull.FlashAfter'
+new = 'second.Time'
+
+[[break]]
+name = "the flash comes again and again"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '''
+            flashes.RemoveAll(flash => flash.At <= now);
+'''
+new = ''
+
+[[break]]
+name = "the flash comes though its player left"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '''
+            flashes.RemoveAll(flash => flash.Player == player);
+'''
+new = ''
+
+[[break]]
+name = "a plain pull may name a lamp"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '(!blow.IsBig || objects == null)'
+new = 'objects == null'
+
+[[break]]
+name = "a piece below nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'hit.Piece < 0 || '
+new = ''
+
+[[break]]
+name = "a pull hits one twice"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'made.Struck.Contains((0, enemy))'
+new = 'false'
+
+[[break]]
+name = "the cord hits at any distance"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '!(FromCord(blow, target) <= BellPull.RoundOf(blow) + Beyond)'
+new = 'false'
+
+[[break]]
+name = "the Host gives the cord nothing to spare"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'BellPull.RoundOf(blow) + Beyond'
+new = 'BellPull.RoundOf(blow)'
+
+[[break]]
+name = "a lamp that is gone strikes"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'return new HitAnswer(HitRefusal.NothingThere);'
+new = 'return new HitAnswer(HitRefusal.None, 65);'
+
+[[break]]
+name = "a lamp outside the box strikes"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '''
+!BellPull.IsInBox(there[0], blow.X, blow.Y, Beyond)
+                    || '''
+new = ''
+
+[[break]]
+name = "the Host gives the box nothing to spare"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'blow.X, blow.Y, Beyond)'
+new = 'blow.X, blow.Y)'
+
+[[break]]
+name = "a lamp hits at any distance"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '''
+
+                    || !(Gap(target, there[0].X, there[0].Y) <= BellPull.StrikeRound + Beyond)'''
+new = ''
+
+[[break]]
+name = "the Host gives a lamp's target nothing to spare"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'BellPull.StrikeRound + Beyond'
+new = 'BellPull.StrikeRound'
+
+[[break]]
+name = "every target gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'made.Struck.Count == 0 && !blow.IsBig'
+new = '!blow.IsBig'
+
+[[break]]
+name = "a Big Spark gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = 'made.Struck.Count == 0 && !blow.IsBig'
+new = 'made.Struck.Count == 0'
+
+[[break]]
+name = "a lamp that is gone flashes"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = 'BellPull.Lit(objects).Where(lamp => flash.Lamps.Contains(lamp.Spot))'
+new = 'flash.Lamps.Select(spot => new PullLamp(spot, spot))'
+
+[[break]]
+name = "every lamp flashes"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = '.Where(lamp => flash.Lamps.Contains(lamp.Spot))'
+new = ''
+
+[[break]]
+name = "a boss and his part flash as two"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = 'struck.Contains(enemy) || '
+new = ''
+
+[[break]]
+name = "nobody hears that two pulled"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '                Weapons.Pulls(blow, world, objects, clock);'
+new = '                { }'
+
+[[break]]
+name = "a lamp's hit comes from its player"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Blow.Weapon != ItemKind.BellPull || hit.Piece <= 0'
+new = 'true'
+
+[[break]]
+name = "a tall lamp's hit comes from its foot"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return (lamp.X, lamp.Y);'
+new = 'return (lamp.X, spot.Y + 0.5f);'
+
+[[break]]
+name = "a cord kicks and lights all round its player"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '''
+                case HandStyle.Pull:
+                    return FromCord(made.Blow, target) <= BellPull.RoundOf(made.Blow) + Beyond;
+'''
+new = ''
+
+[[break]]
+name = "a cord bats all round its player"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'bool pull = weapon.Style == HandStyle.Pull;'
+new = 'bool pull = false;'
+
+[[break]]
+name = "Old Hush does not give it"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = ', ItemKind.BellPull,'
+new = ','
+
+[[break]]
+name = "a big pull repeats"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'held && !big && weapon.Style != HandStyle.Candle'
+new = 'held && weapon.Style != HandStyle.Candle'
+
+[[break]]
+name = "the furthest lamps strike"
+file = "game/Assets/Lantern/Rules/BellPull.cs"
+old = '.OrderBy(lamp => (lamp.X - x)'
+new = '.OrderByDescending(lamp => (lamp.X - x)'
+
+[[break]]
+name = "a refused card of a door stays open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'number == watchAsked && refusal != Refusal.None'
+new = 'false'
+
+[[break]]
+name = "a no to the card before shuts this one"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'number == watchAsked && refusal != Refusal.None'
+new = 'refusal != Refusal.None'
+
+[[break]]
+name = "a card whose door is gone is still open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Rooms.cs"
+old = 'watched is Spot spot && Objects[spot]?.Kind == ObjectKind.Door'
+new = 'watched != null'
