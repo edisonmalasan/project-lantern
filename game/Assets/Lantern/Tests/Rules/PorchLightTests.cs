@@ -105,6 +105,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AFingerThatLeftBeforeTheMothDidHangsNothing()
+        {
+            var hand = new Hand(Weapon.PorchLight);
+            HandEventKind[] heard = Heard(hand.Press(100).Concat(hand.Release(100.02)).Concat(hand.Advance(105)));
+            CollectionAssert.AreEqual(new[] { HandEventKind.Started, HandEventKind.Blow, HandEventKind.Over, HandEventKind.Ready }, heard);
+        }
+
+        [Test]
         public void HoldingOnSendsNoSecondMothAndSaysNothingMore()
         {
             var hand = new Hand(Weapon.PorchLight);
@@ -280,6 +288,27 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(3, arrived.Count);
         }
 
+        [TestCase(47f, 0.05, true)]
+        [TestCase(49f, 0.05, false)]
+        [TestCase(47f, 4, true)]
+        [TestCase(49f, 4, false)]
+        public void WhatIsFurtherThanThreeSecondsAwayTheyDoNotReach(float x, double step, bool reach)
+        {
+            // From 5.5 at 14 a second: 42 Blocks. They touch it half a Block before its middle.
+            enemies.Add((Near, Small(x)));
+            Fly(Rush(1, MothTarget.Enemy(Near), Lamp(5.5f)), step: step);
+            Assert.AreEqual(reach ? 1 : 0, arrived.Count);
+        }
+
+        [Test]
+        public void WhereNothingIsInTheWayTheyFlyStraight()
+        {
+            enemies.Add((Near, Small(20.5f, 15.5f)));
+            Fly(Rush(1, MothTarget.Enemy(Near)), step: 0.01);
+            // 13.5 Blocks aslant. By columns and rows it would be 19.
+            Assert.That(arrived.Single().At, Is.InRange(100.94, 101.0));
+        }
+
         [Test]
         public void TheyFindTheWayRoundAWall()
         {
@@ -392,6 +421,18 @@ namespace Lantern.Tests.Rules
             Fly(Rush(2, MothTarget.Enemy(Near)));
             Assert.AreEqual(2, arrived.Count);
             Assert.Less(arrived[0].At, 100.6);
+        }
+
+        [Test]
+        public void TheirWayRoundABlockLeadsThroughPlatformsToo()
+        {
+            for (int x = 0; x < 60; x++)
+                world[new Spot(x, 7)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            world[new Spot(10, 9)] = new Block(BlockKind.Stone);
+            enemies.Add((Near, Small(10.5f, 11.5f)));
+            Fly(Rush(2, MothTarget.Enemy(Near)));
+            Assert.AreEqual(2, arrived.Count);
+            Assert.Less(arrived[0].At, 101);
         }
 
         [Test]
@@ -542,6 +583,15 @@ namespace Lantern.Tests.Rules
             bag.Put(1, default);
             host.Use(new Blow(Anna, ++uses, ItemKind.PorchLight, ItemKind.PorchLight, 10.5f, 1.4f, 1, 0, now), bag, Seen(), now, out _);
             Assert.AreEqual(HitRefusal.NotCarried, Hold(uses));
+        }
+
+        [Test]
+        public void AMothFromAnotherWeaponHangsNoLamp()
+        {
+            bag.Put(3, new Stack(new Thing(ItemKind.StrayHand, 0, Tuning.None, 0, ItemKind.PorchLight), 1));
+            host.Use(new Blow(Anna, ++uses, ItemKind.StrayHand, ItemKind.PorchLight, 10.5f, 1.4f, 1, 0, now), bag, Seen(), now, out _);
+            Assert.AreEqual(HitRefusal.UnknownUse, Hold(uses));
+            Assert.IsNull(host.HungLamps.Of(Anna));
         }
 
         [Test]

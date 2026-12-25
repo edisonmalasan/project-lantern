@@ -352,3 +352,15 @@ name = "no moth of whoever has left does anything"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
 old = 'if (!guests.TryGetValue(rush.Owner, out Guest owner) || target.On'
 new = 'guests.TryGetValue(rush.Owner, out Guest owner); if (target.On'
+
+[[break]]
+name = "only the weapon in the hand hangs it"
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'made.Blow.Weapon != ItemKind.PorchLight || made.Blow.Held != ItemKind.PorchLight || made.Planted'
+new = 'made.Blow.Weapon != ItemKind.PorchLight || made.Planted'
+
+[[break]]
+name = "a moth of a tap is a shot"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'Style == HandStyle.Wound || Style == HandStyle.Candle || Style == HandStyle.Hang;'
+new = 'Style == HandStyle.Wound || Style == HandStyle.Candle;'

@@ -65,6 +65,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItHangsWhereTheyAreOnTheirOwnPc()
+        {
+            Pc reed = Keeper(), friend = Joined(2, 163.5f);
+            Blow tap = Swing(reed, ItemKind.PorchLight);
+            Fight(0.45);
+            // The Host still sees them 2 Blocks further back.
+            reed.Guest.HoldLamp(tap.Use, new Body(162.5f, Ground + 1.4f, 0.8f, 0.8f));
+            Fight(0.5);
+            HungLamp lamp = friend.Guest.HungLamps.Single();
+            Assert.AreEqual((162.5f, Ground + 1.4f), (lamp.X, lamp.Y));
+        }
+
+        [Test]
         public void ATapAloneHangsNothing()
         {
             Pc reed = Keeper();
@@ -79,9 +92,11 @@ namespace Lantern.Tests.Rules
             Pc reed = Keeper(isTheHosts), friend = Joined(2, 158.5f);
             int mob = Dummy(166), won = 0, most = 0;
             host.LightWon += (player, light) => won += player == reed.Player ? light : 100;
+            int before = Life(reed.Player).Light;
             HangsAndClicks(reed, 3);
             Fight(3, () => most = Math.Max(most, friend.Guest.Moths.Count));
             Assert.AreEqual((60_000 - 15, 1), (Mobs[mob].Health, won));
+            Assert.AreEqual(before + 1, Life(reed.Player).Light);
             Assert.AreEqual(3, most, "seen on their way");
             Assert.AreEqual(60_000 - 15, friend.Guest.Mobs[mob].Health);
             Assert.IsEmpty(friend.Guest.Moths);
@@ -289,6 +304,8 @@ namespace Lantern.Tests.Rules
             MothSwarm swarm = friend.Guest.Swarms.Single();
             Assert.AreEqual((2, 4, 3), (swarm.Friend, swarm.Moths, swarm.Stops));
             Assert.AreEqual((3, 0), (friend.Guest.StopsLeft(now), reed.Guest.StopsLeft(now)));
+            // Nobody tells them when it is over.
+            Assert.AreEqual((3, 0), (friend.Guest.StopsLeft(swarm.Until - 0.01), friend.Guest.StopsLeft(swarm.Until)));
             Assert.AreEqual(60_000, Mobs[Mobs.Ids.Single()].Health);
             AssertTheSameLamps(Joined(4, 159.5f));
             Play(swarm.Until - now + 0.5);
@@ -513,7 +530,7 @@ namespace Lantern.Tests.Rules
             int swarms = 0, rushes = 0, lamps = 0, stopped = 0;
             host.ShotStopped += (by, shot) => stopped++;
             int moth = Moth(168);
-            for (double end = now + 60; now < end;)
+            for (double end = now + 120; now < end;)
             {
                 if (!Mobs.Has(moth))
                     moth = Moth(168);
@@ -527,7 +544,7 @@ namespace Lantern.Tests.Rules
                     lamps = Math.Max(lamps, host.Weapons.HungLamps.All.Count);
                 });
                 Pc pc = here[random.Next(4)];
-                switch (random.Next(9))
+                switch (random.Next(14))
                 {
                     case 0: case 1: case 2:
                         HoldsLamp(pc);
@@ -544,6 +561,26 @@ namespace Lantern.Tests.Rules
                     case 7:
                         if (Mobs.Has(moth))
                             Mobs.Set(moth, Mobs[moth].Doing(MobAct.Strikes, now, 160, Ground));
+                        break;
+                    case 8:
+                        HitsWithAMoth(pc, HitTarget.Mob(Mobs.Ids.ElementAt(random.Next(Mobs.Ids.Count()))));
+                        break;
+                    case 9:
+                        // More than 32 from any lamp here.
+                        Move(pc, 203.5f);
+                        break;
+                    case 10:
+                        Stack weapon = HostsBag(pc)[10];
+                        HostsBag(pc).Put(10, default);
+                        Fight(0.2);
+                        HostsBag(pc).Put(10, weapon);
+                        break;
+                    case 11:
+                        // The Host's own player stays.
+                        if (pc.Player == 4 || random.Next(3) > 0)
+                            break;
+                        Leave(pc);
+                        here[pc.Player - 1] = Joined(pc.Player, 157.5f + pc.Player * 2, Armed(ItemKind.PorchLight), seed);
                         break;
                     default:
                         if (pc.Guest.Mobs.TryGetValue(moth, out MobState it))
