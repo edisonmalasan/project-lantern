@@ -798,8 +798,8 @@ namespace Lantern.Tests.Rules
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
             var kinds = reed.ToGuest.Sent.GroupBy(message => message[0]).Select(some => some.Last()).ToList();
-            Assert.AreEqual(10, kinds.Count,
-                "Welcome, a Chunk, a changed Spot, an answer, the bag, what lies loose, how they are, and the lamps, boxes and flames that stand");
+            Assert.AreEqual(11, kinds.Count,
+                "Welcome, a Chunk, a changed Spot, an answer, the bag, what lies loose, how they are, what they wear, and the lamps, boxes and flames that stand");
 
             foreach (byte[] message in kinds)
                 for (int length = 0; length < message.Length; length++)
@@ -823,7 +823,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), stranger = Connect(2);
             var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
             var random = new Random(seed);
-            var kinds = Enumerable.Range(0, 42).Concat(Enumerable.Range(64, 49)).Append(255).Select(kind => (byte)kind).ToArray();
+            var kinds = Enumerable.Range(0, 43).Concat(Enumerable.Range(64, 51)).Append(255).Select(kind => (byte)kind).ToArray();
             for (int i = 0; i < 20_000; i++)
             {
                 var message = new byte[random.Next(1, 60)];

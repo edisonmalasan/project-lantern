@@ -453,7 +453,8 @@ namespace Lantern.Tests.Rules
                 reed.Guest.Make(2, reed.Body),
                 reed.Guest.Throw(2, 1, 0, 0, reed.Body),
                 reed.Guest.PickUp(reed.Guest.Loose.Keys.Single(), reed.Body),
-                reed.Guest.Upgrade(Recipe.All.Single(recipe => recipe.UpgradesTo == 2).Number, 1, reed.Body)
+                reed.Guest.Upgrade(Recipe.All.Single(recipe => recipe.UpgradesTo == 2).Number, 1, reed.Body),
+                reed.Guest.TakeOff(WearPlace.Of(Tool.Axe), reed.Body)
             })
                 Assert.AreEqual(Refusal.None, refusal);
             return reed.ToHost.Sent.Skip(before).ToList();

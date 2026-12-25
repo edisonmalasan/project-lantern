@@ -270,7 +270,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Puts on the tool that lies there.</summary>
-        public Refusal Wear(int bagPlace, Body player)
+        public Refusal Wear(int bagPlace, Body player, WearPlace? wanted = null)
         {
             Thing thing = Seen(bagPlace);
             if (!IsIn || thing == null)
