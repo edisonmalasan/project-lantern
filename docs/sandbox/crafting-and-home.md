@@ -577,7 +577,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 | Step | What |
 |---|---|
-| 2 | The four back walls, House furniture, the Lamplighter set |
+| 2 | The four back walls, House furniture, the Lamplighter set, the Big Spoon |
 | 3 | Sewing Table; rug, curtain or flag; Brewing Shelf and with it the Rest potion you brew yourself; Tuning bell |
 | 4 | Stove, planter, jar, Chime shot, Water shot, the first two dyes, Spool, Hour hand, Plumb line, Compass Pin |
 | 5 | Bucket |
@@ -595,7 +595,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 2**
 
 - *Forge 2:* **Lamplighter lamp cage** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
-- *Workbench:* **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
+- *Workbench:* **Big Spoon** (6 cactus, 8 raw sandstone, 2 timber); **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
 - *Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Rug, curtain or flag** (3 felt, 2 moth thread); **Dark green dye** → 2 (1 patina, 1 thread wax).
 - *By hand:* **Spool (one Long Thread from anywhere)** (1 thread wax, 1 lamp oil).
 
@@ -753,9 +753,11 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Seed | 1 | any ripe plant; Angry Gardener | Planter, Pear dye, Egg in a Cup and 3 more |
 | Silt | 1 | Sunk Streets | Glass, Handful of silt, Pot of paint and 1 more |
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 9 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 49 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 50 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 9 more |
+| Cactus | 2 | Singing Dunes | Big Spoon |
+| Raw sandstone | 2 | Singing Dunes | Big Spoon |
 | Fishing bait | 2 | Salvage Crane; sold | Bite potion, Fish crumbs, Box Tide potion and 1 more |
 | Food fish | 2 | fishing; Tin Snapper | Fish on a stick, Salt fish, Cinder soup and 1 more |
 | Green bronze | 2 | Scaler, Hinge Hound | Glassblower lamp cage, Tuning bell, Trouble lamp |
@@ -782,7 +784,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Clapper leather | 3 | Old Hush | Soft Collar, Hand bell |
 | Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 29 more |
 | Cold iron ore | 3 | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porter | Cold iron |
-| Frost mint | 3 | Frost Yard | Bite potion, Heat potion, Mint ice and 5 more |
+| Frost mint | 3 | Whitewood | Bite potion, Heat potion, Mint ice and 5 more |
 | Gem | 3 | Glass Cave | House of Candles, Teleport lamps, Gem window and 7 more |
 | Ice Block | 3 | Frost Porter; Frost Yard | Mint ice, Frost shot, Ice furniture and 5 more |
 | Movers' paper | 3 | The Movers | Movers' furniture |
@@ -791,7 +793,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Oil | 3 | Oiler | Boiler Suit boots, Slick shot, Pump and pipes and 19 more |
 | Old rail | 3 | Old Tramway | Rails |
 | Salt crystal | 3 | Salt Flats | Salt fish |
-| Saltwort | 3 | Salt Flats | Steady potion, Root pie, Clearing bottle and 4 more |
+| Saltwort | 3 | Singing Dunes | Steady potion, Root pie, Clearing bottle and 4 more |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
 | Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap and 19 more |
 | Stamp | 3 | Lost Postman | Kitemaker lamp cage, Notice board, Games Post and 6 more |
