@@ -61,7 +61,7 @@ namespace Lantern.Tests.Rules
                     SnowBall.WideOf(BallSize.Large), SnowBall.DamageOf(BallSize.Large)
                 });
             CollectionAssert.AreEqual(Said(@"A drop of (\d+) or more breaks the balls"), new[] { RollingBalls.BreaksFrom });
-            CollectionAssert.AreEqual(Said(@"You are within (\d+), and the way to its aim"), new[] { RollingBalls.Near });
+            CollectionAssert.AreEqual(Said(@"You are within (\d+) across, and a ball of that size would reach you: within its (\d+)"), new[] { RollingBalls.Near, Its.Attack.Far });
             CollectionAssert.AreEqual(Said(@"\*\*From then on (\d+) s\.\*\*"), new[] { (float)SnowBall.LiesFor });
             CollectionAssert.AreEqual(Said(@"at once if there is none within (\d+)\. At most (\d+) for each"), new[] { SnowBall.DeepestFall, WorldHost.MostBalls });
         }
