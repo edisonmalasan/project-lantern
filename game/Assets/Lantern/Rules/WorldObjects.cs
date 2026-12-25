@@ -254,14 +254,15 @@ namespace Lantern.Rules
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
 
-        /// <summary>For LooseFalls: an object is gone, and its Spots are free.</summary>
-        internal event Action<WorldObject> Removed;
+        /// <summary>For LooseFalls: an object is gone, and its Spots are free. With the Spots at it that stayed while it stood.</summary>
+        internal event Action<WorldObject, IReadOnlyList<Spot>> Removed;
 
         internal void Remove(WorldObject it)
         {
+            Spot[] kept = it.Spots.SelectMany(spot => Around(spot).Append(spot)).Distinct().Where(Stays).ToArray();
             foreach (Spot spot in it.Spots)
                 bySpot.Remove(spot);
-            Removed?.Invoke(it);
+            Removed?.Invoke(it, kept);
         }
 
         /// <summary>
@@ -408,6 +409,9 @@ namespace Lantern.Rules
                 && (on.Type.Hold is Hold.Ground or Hold.GroundAndAbove
                     || on.Type.Hold == Hold.Anything && !HasWall(on.Spot));
         }
+
+        // All that holds loose ground.
+        private bool Stays(Spot block) => Keeps(block) || IsProtected(block);
 
         private bool HasWall(Spot spot) => world[spot].Wall != WallKind.None;
         private bool IsGround(Spot spot) => world[spot].CarriesFeet;
