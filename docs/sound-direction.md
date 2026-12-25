@@ -443,7 +443,7 @@ I measured two things that the page does not say:
 5. **Button Thief: three takes of the giggle,** taking turns. A voice that laughs exactly alike a hundred times tires sooner than a creak does. *Thought, not measured.*
 6. **`place-brick` a little lower,** if it is easy: since the mend it is as near to `dig-brick-hit` (2.7 dB) as two takes of one sound. Keep it 7 dB from placed stone and ore.
 
-**Is a danger told apart from a friendly sound?** *Measured:* yes. No warning comes nearer than 8 dB to a Rarity, crafting, picking up, a friend's thread or a friend who gets up. The one near thing is `refused`, 5.1 from the Downpipe and 6.9 from the Silt Diver's last bubble; two taps in 0.3 s are another rhythm, and it answers your own button.
+**Is a danger told apart from a friendly sound?** *Measured:* yes. No warning comes nearer than 8 dB to a Rarity, crafting, picking up, a friend's thread or a friend who gets up. The one near thing is `refused`, 5.1 from the Downpipe, 6.8 from the Trundler and 6.9 from the Silt Diver's last bubble; two taps in 0.3 s are another rhythm, and it answers your own button.
 
 **Two warnings at once,** *measured:* each of the six stays on top of any other of the six. Under the Bell's Toll and Sweep the Silt Diver's one bubble can lose almost half. That is the right order, a boss first, and its picture shows it too.
 
