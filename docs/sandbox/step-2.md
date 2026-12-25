@@ -109,7 +109,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2O** | Porch Light | Send moths, hang the lamp, light up a friend | #49, #52 | The weapon, its lamp as a light, 1 in 10 from a Moth Lamp in the Dim | **Yes** |
 | **2P** | Button Mice | Three mice bite, fetch and run along your thread | #54, #52 | Three on one helper key, every 8th bite, fetching | After `feat/weapon-rules-3` |
 | **2R** | The Night of Lost Things | Bring twins together before they turn cross. The plain bar shows a face, a name and a count | 2A, #40, #50 | When it comes (the second Dim after Old Hush, then [about 1 Dim in 6](world.md#the-moon-dial)), pairs and tickets, what turns cross and calms down, the stall and what it sells. The flat place is given from outside until 2b | **Yes** |
-| **2S** | The Other Boot | Kick eight times and wait for the boot. From a Cross Boot or for 10 tickets | 2R, #49 | The weapon with its late blow | **Yes** |
+| **2S** | [The Other Boot](ticket-boot.md) | Kick eight times and wait for the boot. From a Cross Boot or for 10 tickets | 2R, #49 | The weapon with its late blow | **Yes** |
 | **2T** | [The Lost Postman](ticket-postman.md) | Bat its letters back, or carry a dropped one to its door for a gift. Another is a map to a chest. *Returned Post* follows whom it hit | 2R | The Mob; which door or chest a letter names; a shot that turns by a flying Mob's way | **Yes** |
 | **2X** | QA plays step 2 | The zip, two copies of the game, the questions of this step's gate | All | – | – |
 
