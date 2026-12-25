@@ -25,6 +25,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(2f, mob.At(20).Rest);
             Assert.AreSame(mob.At(20), mob.At(1));
         }
+
         [Test]
         public void BandageAndListAndOnePotInThree()
         {
@@ -35,8 +36,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Rarity.Ticking, Item.Of(ItemKind.ShoppingList).Rarity);
             Loot Draw(int roll, bool coinsOnly = false) => MobDrops.Roll(Walker.Kind, Swallowed.Nothing, 0,
                 new BadLuck(), new Rolls(n => n == 300 ? roll : 0), 0, coinsOnly);
-            Assert.AreEqual(3, Draw(99).Things.Count);
-            Assert.AreEqual(2, Draw(100).Things.Count);
+            Assert.AreEqual((3, 7), (Draw(99).Things.Count, Draw(99).Coins));
+            Assert.AreEqual((2, 6), (Draw(100).Things.Count, Draw(100).Coins));
             Assert.IsEmpty(Draw(0, true).Things);
         }
 
@@ -115,14 +116,15 @@ namespace Lantern.Tests.Rules
         {
             var world = new World(20, 12);
             for (int x = 0; x < world.Width; x++)
-                world[new Spot(x, 0)] = new Block(BlockKind.Stone);
-            Spot from = new Spot(4, 1);
-            Spot Next() => MobWalking.Way(world, Mob.WoundPot, from, new Body(12.5f, 1.5f, 1, 1)).Next;
-            Assert.AreEqual(new Spot(6, 1), Next());
-            world[new Spot(5, 0)] = world[new Spot(6, 0)] = default;
-            Assert.AreEqual(new Spot(7, 1), Next());
-            world[new Spot(7, 0)] = default;
-            Assert.AreEqual(from, Next());
+                world[new Spot(x, 6)] = new Block(BlockKind.Stone);
+            Spot from = new Spot(4, 7);
+            MobWay Way() => MobWalking.Way(world, Mob.WoundPot, from, new Body(12.5f, 7.5f, 1, 1));
+            Assert.AreEqual(new Spot(6, 7), Way().Next);
+            world[new Spot(5, 6)] = world[new Spot(6, 6)] = default;
+            Assert.IsTrue(Way().Reaches);
+            Assert.AreEqual(new Spot(7, 7), Way().Next);
+            world[new Spot(7, 6)] = default;
+            Assert.IsFalse(Way().Reaches);
         }
     }
 }

@@ -133,7 +133,7 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Striker(162);
             int mob = Mummy(health: 10);
-            foreach (int x in new[] { 166, 160, 164 })
+            foreach (int x in new[] { 158, 166, 160, 164 })
                 objects.Put(new WorldObject(ObjectKind.Pot, new Spot(x, Ground)));
             truth[new Spot(164, Ground + 1)] = new Block(BlockKind.Stone);
             Fight(0.5);
