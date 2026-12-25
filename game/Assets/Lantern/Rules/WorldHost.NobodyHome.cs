@@ -52,6 +52,9 @@ namespace Lantern.Rules
         private void HomeShuts()
         {
             lasting.Met(NobodyHome.Number);
+            // Before the ground is remembered, or what is given back now would come back a second time after the fight.
+            foreach (Area gap in home.Gaps)
+                ClearOut(gap);
             for (int side = 0; side < isShut.Length; side++)
             {
                 isShut[side] = false;
@@ -85,6 +88,58 @@ namespace Lantern.Rules
                 .OrderBy(it => Far(it.Spot)).Select(it => (Spot?)it.Spot).FirstOrDefault();
         }
 
+        // What players have put into a doorway comes back to them: each Block as a thing, and whatever stands there as
+        // itself, a chest without what was in it. The back wall stays.
+        private void ClearOut(Area gap)
+        {
+            foreach (Spot spot in SpotsOf(gap))
+            {
+                Block block = world[spot];
+                if (block.IsPlaced)
+                {
+                    loose.Add(Item.Dug(block), spot);
+                    world[spot] = block.Dug();
+                    TellChanged(spot, null);
+                    foreach (Drop drop in objects.LetGo(spot, loose))
+                        TellObjects(Chunk.Of(drop.Spot));
+                }
+                if (!(objects[spot] is WorldObject it))
+                    continue;
+                for (int place = 0; it.Chest != null && place < Chest.Places; place++)
+                    if (!it.Chest[place].IsNothing)
+                    {
+                        loose.Add(it.Chest[place], spot);
+                        it.Chest.Put(place, default);
+                    }
+                it.Chest?.TakeAway();
+                objects.Fall(it, loose);
+                // A shutter is a Block and says nothing of objects. It belongs to the Chunk of its lowest left Spot,
+                // which may not be that of the doorway.
+                TellObjects(Chunk.Of(it.Spot));
+            }
+        }
+
+        private static IEnumerable<Spot> SpotsOf(Area area)
+        {
+            for (int x = area.X; x <= area.Right; x++)
+                for (int y = area.Y; y <= area.Top; y++)
+                    yield return new Spot(x, y);
+        }
+
+        // Whatever lies where the shutter comes down is moved in front of it, onto the floor inside, and not buried.
+        private void MoveOutOfTheWay(int side)
+        {
+            Area gap = home.Gaps[side];
+            List<int> under = loose.Ids.Where(id => gap.Contains(loose.At(id))).ToList();
+            if (under.Count == 0)
+                return;
+            Spot inside = Enumerable.Range(0, home.Inside.Width)
+                .Select(i => new Spot(side == 0 ? home.Inside.X + i : home.Inside.Right - i, home.Inside.Y))
+                .FirstOrDefault(spot => world[spot].Kind == BlockKind.None || world[spot].Shape == BlockShape.Platform);
+            foreach (int id in under)
+                loose.MoveTo(id, inside);
+        }
+
         // Each doorway by itself, as soon as nobody is in it.
         private void ShutWhatIsClear()
         {
@@ -96,14 +151,13 @@ namespace Lantern.Rules
                 if (isShut[side] || bodies.Any(body => NobodyHouse.IsInTheWayOf(body, gap)))
                     continue;
                 isShut[side] = true;
-                for (int x = gap.X; x <= gap.Right; x++)
-                    for (int y = gap.Y; y <= gap.Top; y++)
-                    {
-                        var spot = new Spot(x, y);
-                        // Ground for a while, so without the placed mark: it gives nothing when it goes again.
-                        world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);
-                        Changed(spot);
-                    }
+                MoveOutOfTheWay(side);
+                foreach (Spot spot in SpotsOf(gap))
+                {
+                    // Ground for a while, so without the placed mark: it gives nothing when it goes again.
+                    world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);
+                    Changed(spot);
+                }
             }
         }
 

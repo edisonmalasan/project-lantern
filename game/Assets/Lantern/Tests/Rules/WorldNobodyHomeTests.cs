@@ -334,6 +334,77 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(IsFighting, "it was met, so by day too");
         }
 
+        // A house of our own at column 160, where a Chunk begins, with its floor on the ground of the small World.
+        private void BuildAHouseAtAChunkEdge()
+        {
+            var whole = new Area(160, Ground - 2, 20, 12);
+            var plan = new WorldPlan();
+            plan.Reserved.Add(whole);
+            string[] drawing = Sheets.Read("docs/sandbox/first-world-maker.md").Split(new[] { "```nobody-home\n" }, System.StringSplitOptions.None)[1]
+                .Split(new[] { "\n```" }, System.StringSplitOptions.None)[0].Split('\n');
+            for (int up = 0; up < 12; up++)
+                for (int i = 0; i < 20; i++)
+                    truth[new Spot(whole.X + i, whole.Y + up)] = drawing[11 - up][i] == '='
+                        ? new Block(BlockKind.Frame)
+                        : new Block(BlockKind.None, wall: WallKind.Stone);
+            foreach (int column in new[] { 6, 13 })
+                plan.Finds.Add(new Find(FindKind.Hook, new Spot(whole.X + column, whole.Y + 7)));
+            host = new WorldHost(truth, objects, loose, visits, lamps: harbour.Lamps, bosses: harbour.Bosses, finds: harbour.Finds,
+                plan: plan, id: harbour.Id, rooms: harbour.Rooms);
+            house = NobodyHouse.Find(truth, plan, false);
+            Assert.AreEqual(whole, house.Whole);
+        }
+
+        private int Lies(ItemKind kind) => loose.Ids.Where(id => loose[id].Kind == kind).Sum(id => loose[id].Count);
+
+        [Test]
+        public void WhatStandsInADoorwayComesBackOnTheFloorInsideOnce()
+        {
+            BuildAHouseAtAChunkEdge();
+            // A table of two that begins left of the house, in the Chunk before, and reaches into the left doorway.
+            truth[At(-1, -1)] = new Block(BlockKind.Stone);
+            var table = new WorldObject(ObjectKind.Table, At(-1, 0));
+            objects.Put(table);
+            Assert.AreNotEqual(Chunk.Of(At(-1, 0)), Chunk.Of(At(0, 0)));
+            // In the other doorway a full chest, and a Block of a player's in front of a wall of theirs.
+            var chest = new WorldObject(ObjectKind.Chest, At(18, 0));
+            objects.Put(chest);
+            chest.Chest.Put(0, new Stack(ItemKind.Brick, 7));
+            chest.Chest.Put(5, new Stack(ItemKind.Timber, 3));
+            truth[At(19, 1)] = new Block(BlockKind.None, wall: WallKind.BuiltTimber).Placed(BlockKind.Brick);
+            Assert.IsTrue(truth[At(19, 1)].IsPlaced);
+            TheDimBegins();
+            Pc wick = Comes(2, -3);
+            Assert.IsNotNull(wick.Guest.Objects[At(0, 0)], "their PC has the table");
+            Assert.IsNotNull(wick.Guest.Objects[At(18, 0)]);
+
+            Comes(1, 9);
+            Play(1);
+
+            Assert.IsNull(wick.Guest.Objects[At(0, 0)], "and hears that it is gone");
+            Assert.IsNull(wick.Guest.Objects[At(18, 0)]);
+            Assert.IsNull(objects[At(0, 0)]);
+            Assert.IsNull(objects[At(18, 0)]);
+            AssertShut(0, true);
+            AssertShut(1, true);
+            Assert.AreEqual(WallKind.BuiltTimber, truth[At(19, 1)].Wall);
+            var brick = Item.Dug(new Block(BlockKind.Brick)).Kind;
+            Assert.AreEqual((1, 1, 7 + 1, 3), (Lies(ItemKind.Table), Lies(ItemKind.Chest), Lies(brick), Lies(ItemKind.Timber)));
+            foreach (int id in loose.Ids)
+                Assert.IsTrue(house.Inside.Contains(loose.At(id)), $"{loose[id].Kind} lies at {loose.At(id)}");
+
+            Stand(wick, -3);
+            Stand(pcs.Single(pc => pc.Player == 1), -3);
+            Play(4);
+
+            Assert.AreEqual(BossPhase.Waiting, Home.Phase);
+            AssertShut(0, false);
+            AssertShut(1, false);
+            Assert.AreEqual((BlockKind.None, WallKind.BuiltTimber), (truth[At(19, 1)].Kind, truth[At(19, 1)].Wall));
+            Assert.AreEqual((1, 1, 7 + 1, 3), (Lies(ItemKind.Table), Lies(ItemKind.Chest), Lies(brick), Lies(ItemKind.Timber)),
+                "nothing a second time");
+        }
+
         [Test]
         public void ByDayAHouseThatNobodyHasMetStaysQuiet()
         {
