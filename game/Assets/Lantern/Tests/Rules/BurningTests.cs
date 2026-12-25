@@ -293,6 +293,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AStoneAndANoteReachItAndGoOn([Values(ItemKind.NineSkips, ItemKind.LowNote)] ItemKind weapon)
+        {
+            World world = Flat();
+            WeaponHost host = Kindled(world, CellSide.Left, CellSide.Top);
+            Assert.AreEqual(HitRefusal.None, Use(host, weapon, 1));
+            var hit = new List<CellSide>();
+            for (double now = 100; now < 101; now += 0.02)
+                foreach (CellSide side in new[] { CellSide.Left, CellSide.Top })
+                    if (host.HitFlame(Anna, 1, world, Wall, side, now) == HitRefusal.None)
+                        hit.Add(side);
+            CollectionAssert.AreEquivalent(new[] { CellSide.Left, CellSide.Top }, hit);
+            // One that is far out of its way.
+            var far = new Spot(13, 12);
+            world[far] = new Block(BlockKind.Stone);
+            Assert.IsTrue(host.Flames.Stick(world, Bert, far, CellSide.Left, 101));
+            Assert.AreEqual(HitRefusal.TooFar, host.HitFlame(Anna, 1, world, far, CellSide.Left, 101));
+        }
+
+        [Test]
         public void TheFlameThatSticksMakesNoneLeapAndMothsOfABigSparkNeither()
         {
             World world = Flat();
