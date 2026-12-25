@@ -240,7 +240,7 @@ namespace Lantern.Tests.Rules
 
         private void Stand(ItemKind kind, int x, int y = Grass + 1) => objects.Put(new WorldObject(kind, new Spot(x, y)));
 
-        private Spot[] All(ItemKind kind) => objects.All.Where(it => it.Thing.Kind == kind).Select(it => it.Spot).OrderBy(spot => spot.X).ToArray();
+        private Spot[] All(ItemKind kind) => objects.All.Where(it => it.Thing?.Kind == kind).Select(it => it.Spot).OrderBy(spot => spot.X).ToArray();
 
         [Test]
         public void WhatItSwallowsStandsInItsOldPlaceAfterTheFight()
