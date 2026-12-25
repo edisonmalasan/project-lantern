@@ -154,6 +154,12 @@ old = ' || it.Act == MobAct.Hops'
 new = ''
 
 [[break]]
+name = "after three seconds it can run apart while still building"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = ' || it.Act == MobAct.BuildsUp'
+new = ''
+
+[[break]]
 name = "it runs apart at every blow"
 file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
 old = '''
@@ -191,8 +197,14 @@ new = 'if (false)'
 [[break]]
 name = "its flag burns on"
 file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
-old = '                PutOut(HitTarget.Mob(mob));'
-new = '                { }'
+old = 'fires.Out(HitTarget.Mob(mob));'
+new = ''
+
+[[break]]
+name = "the first news shows a burning flag"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '.Under(it.Lasting.Burning(0, 0))'
+new = ''
 
 [[break]]
 name = "nobody hears that it runs apart"
@@ -209,10 +221,10 @@ old = 'if (sands.TryGetValue(mob, out Sand sand) && sand.BuildsSince != null)'
 new = 'if (true)'
 
 [[break]]
-name = "the jelly that makes it run apart pushes it"
-file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
-old = ' && sand.Since == clock;'
-new = ' && sand.Since < 0;'
+name = "the second blow of the same tick also loses its push"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'return (damage, apart != null);'
+new = 'return (damage, apart != null || it.Act == MobAct.BuildsUp && it.Since == clock);'
 
 [[break]]
 name = "one that was taken away meanwhile is moved"
@@ -260,8 +272,8 @@ new = ''
 
 [[break]]
 name = "its own jelly pushes it"
-file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
-old = 'HasJustRunApart(mob) || '
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '!ranApart && '
 new = ''
 
 [[break]]

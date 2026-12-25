@@ -248,8 +248,8 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
-            int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
-            if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+            (int damage, bool ranApart) = Hurt(target, asked.Player, answer.Damage, from?.X);
+            if (!ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
             if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
@@ -305,9 +305,9 @@ namespace Lantern.Rules
             ? (Body?)null
             : mob.Struck;
 
-        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back. byHelper: not a hit of
-        // the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
+        // Only the blow that made it run apart loses its push, even if two arrive in the same tick.
+        // from: the column it came from, for a weak back. byHelper: the drops care whose hit it was.
+        private (int Damage, bool RanApart) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
         {
             switch (target.On)
             {
@@ -326,13 +326,13 @@ namespace Lantern.Rules
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
                     else if (apart != null && MobsThere.Has(mob))
                         TellItRunsApart(mob);
-                    return damage;
+                    return (damage, apart != null);
                 case HitOn.Snare:
                     if (++bosses[target.Number].SnareHits >= HitsToFree)
                         EndSnare(target.Number, SnareEnd.Freed, player);
-                    return 0;
+                    return (0, false);
                 default:
-                    return BossStruck(target, player, damage);
+                    return (BossStruck(target, player, damage), false);
             }
         }
 

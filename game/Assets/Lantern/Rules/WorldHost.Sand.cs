@@ -41,7 +41,7 @@ namespace Lantern.Rules
         private MobState? RunsApart(int mob, MobState it, int damage, float? from)
         {
             if (it.Kind != MobKind.SandGulp || damage <= 0 || it.Health == 0 || it.IsStuck(clock)
-                || it.Act == MobAct.OnWall || it.Act == MobAct.Strikes || it.Act == MobAct.Hops
+                || it.Act == MobAct.OnWall || it.Act == MobAct.Strikes || it.Act == MobAct.Hops || it.Act == MobAct.BuildsUp
                 || sands.TryGetValue(mob, out Sand last) && clock < last.Since + SandGulp.Again)
                 return null;
             Spot at = MobWalking.PlaceOf(it.Line, it.Room);
@@ -57,22 +57,19 @@ namespace Lantern.Rules
             }
             Body there = it.Line.BodyAt(end);
             sand.Flag = flag;
-            sand.AsFlag = it.Doing(MobAct.Flag, clock, there.X, there.Y);
+            // The first news of the flag must already show the fire out.
+            fires.Out(HitTarget.Mob(mob));
+            sand.AsFlag = it.Under(it.Lasting.Burning(0, 0)).Doing(MobAct.Flag, clock, there.X, there.Y);
             return sand.AsFlag;
         }
 
         private void TellItRunsApart(int mob)
         {
-            if (sands[mob].Flag != null)
-                PutOut(HitTarget.Mob(mob));
             MobRunsApart?.Invoke(mob);
             // Whoever heard of it may have taken it away.
             if (sands.TryGetValue(mob, out Sand sand) && sand.BuildsSince != null)
                 MobBuildsUp?.Invoke(mob);
         }
-
-        // By the blow of this moment, which then does no more to it.
-        private bool HasJustRunApart(int mob) => sands.TryGetValue(mob, out Sand sand) && sand.Since == clock;
 
         private void TendSand()
         {
