@@ -67,6 +67,30 @@ namespace Lantern.Tests.Rules
                 .First(room => (room.Right < middle - 1 || room.X > middle + 2) && !ledges.Any(ledge => ledge.Y <= room.Top && ledge.ColumnsFrom(room) < 0));
         }
 
+        // Its rim too: sand there would hide an ore, or fall into a way.
+        [TestCase(ChamberKind.SandFunnel)]
+        [TestCase(ChamberKind.DryLake)]
+        public void AFloorDipsOnlyWhereTheWholeDipMay(ChamberKind kind)
+        {
+            var inside = new Area(100, 100, 34, 12);
+            var asked = new List<Area>();
+            Spot[] UnderTheFloor(bool mustStay) => new ChamberThings(kind, inside, new List<Area>())
+            {
+                MustStay = area =>
+                {
+                    asked.Add(area);
+                    return mustStay;
+                }
+            }.All().Where(thing => thing.Spot.Y < inside.Y).Select(thing => thing.Spot).ToArray();
+
+            Assert.IsEmpty(UnderTheFloor(true));
+            asked.Clear();
+            Spot[] dug = UnderTheFloor(false);
+            Assert.IsNotEmpty(dug);
+            foreach (Spot spot in dug)
+                Assert.IsTrue(asked.Any(area => area.Contains(spot)), $"{spot}");
+        }
+
         [Test]
         public void WhatAKindAddsIsWhatTheSheetDraws()
         {

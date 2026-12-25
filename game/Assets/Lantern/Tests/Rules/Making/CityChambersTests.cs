@@ -204,10 +204,11 @@ namespace Lantern.Tests.Rules
                 foreach (Area ledge in chamber.Ledges)
                     for (int x = ledge.X; x <= ledge.Right; x++)
                         Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, ledge.Y + 1)), $"{of}: {x}, {ledge.Y + 1}");
-                // A kind may put something up to 3 high on the floor, or let it dip by up to 4: ChamberKindsTests.
+                // A kind may put something up to 3 high on the floor, or let it dip by up to 4: ChamberKindsTests. A ledge is no floor.
                 (int down, int up) = chamber.Kind == ChamberKind.None ? (0, 0) : (4, 3);
                 for (int x = chamber.Inside.X; x <= chamber.Inside.Right; x++)
-                    Assert.IsTrue(Enumerable.Range(chamber.Floor - down, down + up + 1).Any(y => walk.ReachesAndReturns(new Spot(x, y))), $"{of}: {chamber.Kind}, {x}, {chamber.Floor}");
+                    Assert.IsTrue(Enumerable.Range(chamber.Floor - down, down + up + 1).Any(y =>
+                        !chamber.Ledges.Exists(ledge => ledge.Contains(new Spot(x, y - 1))) && walk.ReachesAndReturns(new Spot(x, y))), $"{of}: {chamber.Kind}, {x}, {chamber.Floor}");
             }
         }
     }

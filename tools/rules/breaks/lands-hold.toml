@@ -71,3 +71,10 @@ name = "enough Blocks, whatever land it is"
 file = "game/Assets/Lantern/Rules/LandTable.cs"
 old = 'here == kind && (!isAsked'
 new = '(!isAsked'
+
+# QA's note on the chamber kinds: here, because that list is counted on its own branch.
+[[break]]
+name = "the rim of a dip is not asked for"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = 'new Area(inside.X + from, inside.Y - 1 - under, to - from + 1, under + 1)'
+new = 'new Area(inside.X + from + 1, inside.Y - 1 - under, to - from - 1, under + 1)'

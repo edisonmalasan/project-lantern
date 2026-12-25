@@ -262,7 +262,7 @@ namespace Lantern.Rules
             foreach ((int from, int to) in new[] { (0, middle - 2), (middle + 3, inside.Width - 1) })
             {
                 int under = deepest + (isSand ? 1 : 0);
-                if (to - from + 1 < least || MustStay(new Area(inside.X + from + 1, inside.Y - 1 - under, to - from - 1, under + 1)))
+                if (to - from + 1 < least || MustStay(new Area(inside.X + from, inside.Y - 1 - under, to - from + 1, under + 1)))
                     continue;
                 for (int column = from; column <= to; column++)
                 {
