@@ -241,6 +241,79 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OneSwingsThroughEveryGroveAndThereIsTimberForFour()
+        {
+            for (int seed = 1; seed <= 100; seed++)
+            {
+                var made = new Made(seed);
+                MeadowPart[] groves = made.Parts.Where(part => part.Form == MeadowForm.OakGrove).ToArray();
+                CollectionAssert.IsNotEmpty(groves, $"seed {seed}");
+                foreach (MeadowPart grove in groves)
+                    CheckGrove(made, grove);
+                CheckTimber(made, $"seed {seed}");
+            }
+        }
+
+        private static void CheckGrove(Made made, MeadowPart grove)
+        {
+            string of = made.At(grove, 0, 0);
+            Spot[] hooks = made.Plan.Finds.Where(find => find.Kind == FindKind.Hook && find.Spot.X >= grove.X && find.Spot.X <= grove.Right)
+                .Select(find => find.Spot).OrderBy(spot => spot.X).ToArray();
+            Assert.GreaterOrEqual(hooks.Length, 3, of);
+            // As many as there is room for.
+            Assert.Less(grove.Width - (hooks.Last().X - hooks.First().X), 7 + 9, of);
+            foreach (Spot hook in hooks)
+            {
+                Assert.AreEqual(made.Plan.Surface[hook.X] + 7, hook.Y, $"{of}: {hook}");
+                Assert.IsTrue(made.Walk.ReachesAndReturns(new Spot(hook.X, hook.Y - 6)), $"{of}: under {hook}");
+                Assert.IsTrue(hook.X > grove.X && hook.X < grove.Right, $"{of}: {hook}");
+            }
+            for (int i = 1; i < hooks.Length; i++)
+            {
+                Spot left = hooks[i - 1], right = hooks[i];
+                Assert.That(right.X - left.X, Is.InRange(7, 9), $"{of}: {left} and {right}");
+                Assert.LessOrEqual(Math.Abs(right.Y - left.Y), 2, $"{of}: {left} and {right}");
+                for (int x = left.X; x <= right.X; x++)
+                    for (int y = Math.Min(left.Y, right.Y) - 2; y <= Math.Max(left.Y, right.Y); y++)
+                        Assert.AreEqual(BlockKind.None, made.World[new Spot(x, y)].Kind, $"{of}: in the way at {x}, {y}");
+            }
+        }
+
+        private static void CheckTimber(Made made, string of)
+        {
+            Find[] trees = made.Plan.Finds.Where(find => find.Kind == FindKind.Tree).OrderBy(tree => tree.Spot.X).ToArray();
+            // C65, and what a new player finds without going far.
+            Assert.GreaterOrEqual(trees.Sum(tree => tree.Size), 177, of);
+            Assert.GreaterOrEqual(trees.Where(tree => Math.Abs(tree.Spot.X - 400) <= 40).Sum(tree => tree.Size), 24, of);
+            MeadowPart wood = made.Only(MeadowKind.DarkWood);
+            var closed = new HashSet<int>();
+            foreach (MeadowPart part in made.Parts)
+                if (part.Kind is MeadowKind.Pond or MeadowKind.WayDown or MeadowKind.Belfry)
+                    closed.UnionWith(Enumerable.Range(part.X, part.Width));
+                else if (part.Kind == MeadowKind.StallPlot)
+                    closed.UnionWith(Enumerable.Range(2, 30).Select(i => MeadowGroundTests.ColumnOf(part, i)));
+            foreach (Area house in made.Plan.Houses)
+                closed.UnionWith(Enumerable.Range(house.X, house.Width));
+            closed.UnionWith(Enumerable.Range(394, 13));
+            for (int i = 0; i < trees.Length; i++)
+            {
+                Find tree = trees[i];
+                string at = $"{of}: {tree}, {tree.Size} high";
+                Assert.IsFalse(closed.Contains(tree.Spot.X), at);
+                Assert.AreEqual(made.Plan.Surface[tree.Spot.X] + 1, tree.Spot.Y, at);
+                Assert.GreaterOrEqual(tree.Spot.Y, Flat + 1, $"{at}: not in a stream or a ditch");
+                Assert.AreEqual(BlockKind.MeadowSoil, made.World[new Spot(tree.Spot.X, tree.Spot.Y - 1)].Kind, at);
+                for (int up = 0; up < tree.Size; up++)
+                    Assert.AreEqual(BlockKind.None, made.World[new Spot(tree.Spot.X, tree.Spot.Y + up)].Kind, at);
+                // Those of the dark wood have their own rule.
+                if (i > 0 && !(tree.Spot.X >= wood.X && tree.Spot.X <= wood.Right))
+                    Assert.GreaterOrEqual(tree.Spot.X - trees[i - 1].Spot.X, 3, at);
+                Assert.IsFalse(made.Plan.Finds.Any(find => find.Kind == FindKind.Hook && find.Spot.Y == Flat + 7
+                    && Math.Abs(find.Spot.X - tree.Spot.X) < 2 && !(find.Spot.X >= wood.X && find.Spot.X <= wood.Right)), $"{at}: at the foot of an oak");
+            }
+        }
+
+        [Test]
         public void ThePlacesAreMirroredToo()
         {
             var seen = new HashSet<string>();
