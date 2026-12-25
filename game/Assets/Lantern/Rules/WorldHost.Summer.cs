@@ -35,7 +35,6 @@ namespace Lantern.Rules
         {
             MobState it = MobsThere[mob];
             loose.Add(new Stack(ItemKind.Glass, CaseGlass), InTheWorld(it.X, it.Y));
-            TellLoose();
             Remove(mob, MobEnd.Beaten);
         }
     }
