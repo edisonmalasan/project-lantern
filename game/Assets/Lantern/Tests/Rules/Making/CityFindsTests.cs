@@ -111,14 +111,18 @@ namespace Lantern.Tests.Rules
             Chamber low = made.ChamberOf(plan.LowNoteChest);
             Assert.IsTrue(low != null && !low.IsUpper && !low.IsSmallRoom, $"{made.Of}: the Low Note is in a lower chamber");
             int near = plan.Entrances[0].X;
-            Assert.AreEqual(1, with.Count(chamber => chamber.Floor >= 156 && (chamber.Inside.X - 16) / 48 == (near - 16) / 48), $"{made.Of}: under the near way down");
+            Chamber under = plan.Chambers.Single(chamber => chamber.Floor >= 156 && (chamber.Inside.X - 16) / 48 == (near - 16) / 48);
+            // The one in a den was there before. Where it is too near to the whole chamber, that chest goes elsewhere.
+            Spot den = chests.Single(chest => plan.Reserved.Any(place => place.Width == 10 && place.Height == 7 && place.Contains(chest)));
+            bool isTooNear = AreNear(den, new Spot(under.Inside.X, under.Floor + 1)) && AreNear(den, new Spot(under.Inside.Right, under.Floor + 1));
+            Assert.AreEqual(!isTooNear, with.Contains(under), $"{made.Of}: under the near way down");
 
             // One is in a den, one in the Lamplighter's Room. The house has one, if no other is too near to it.
             int upper = with.Count(chamber => chamber.IsUpper && !chamber.IsSmallRoom), lower = with.Count(chamber => !chamber.IsUpper && !chamber.IsSmallRoom);
             Area[] rooms = made.Rooms;
             Spot[] inHouses = chests.Where(chest => rooms.Any(room => room.Contains(chest))).ToArray();
             Assert.AreEqual(18, upper + lower + inHouses.Length, made.Of);
-            Assert.GreaterOrEqual(upper, 8, made.Of);
+            Assert.GreaterOrEqual(upper, isTooNear ? 7 : 8, made.Of);
             Assert.GreaterOrEqual(lower, 9, made.Of);
             Assert.LessOrEqual(inHouses.Length, 1, made.Of);
             int FromStart(Area room) => Math.Min(Math.Abs(room.X - 1 - 400), Math.Abs(room.Right + 1 - 400));
