@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-25, 08:09**. The branch everybody works from is `next-playtest`.
+As of **2026-12-25, 08:26**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -26,7 +26,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 **Order of a merge:** rules green, QA's PASS, then the lists by hand (three at a time, `breaks.yml`), merge, `python tools/break_rules.py --fits`. A branch that touches `Folder.cs` also needs the list `folder-windows`.
 
-**Two workers are out until 2026-12-30, 03:00** (their Claude account has reached its weekly limit): the extra workers for weapons and for Mobs. The Producer finishes #70; the Kettle's messages are merged. Not begun, and waiting for somebody: #72 slice 3, #75 slice 2, #71.
+**Two workers are out until 2026-12-30, 03:00** (their Claude account has reached its weekly limit): the extra workers for weapons and for Mobs. The Producer finishes #70; the Kettle's messages are merged. Not begun, and waiting for somebody: #72 slice 3, #71.
 
 **Item numbers given out:** 62 to 66 the Gulp (merged), 67 meadow soil (#73), 68 to 76 the meadow's first Mobs (#70), 77 to 83 Great-Uncle Gulp's gifts (#74), from 84 the Item Programmer (#76).
 
@@ -39,7 +39,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | [#70](https://github.com/edisonmalasan/project-lantern/issues/70) Hill Ram, Crowcoat and Chimney Mole, then [#71](https://github.com/edisonmalasan/project-lantern/issues/71) flying Mobs | Producer, until the Mob worker is back | `feat/meadow-mobs` | next-playtest is merged in (d9ec5db7, `Messages.Version` 9). **QA: PASS**, rules green (51687574959). Joined to the weapons: a weak back counts, and no weapon hits what is hidden, a thing of the landscape, or a digger wholly in its ground. Its lists run: `meadow-three`, `gulp`, `world-check`, `mobs-2`, `mob-attacks`, `thread-messages`, `mob-messages`, and 36 older entries on `check/mobs-again`. The Kettle was merged first, so this branch still has to give its helpers both rules, and takes `Messages.Version` 10 |
 | [#72](https://github.com/edisonmalasan/project-lantern/issues/72) the World maker makes the Long Meadow | nobody until 2026-12-30 | `feat/meadow-places` (empty) | [Five slices](sandbox/ticket-meadow.md). **Slices 1 and 2 are merged:** which piece stands where, and the ground (23 of 23 planted mistakes noticed, 51650375239). Slice 3 (mill, dead tree, cottages) is not begun; its drawings are on `docs/mill-tree` 760c2797 |
 | [#73](https://github.com/edisonmalasan/project-lantern/issues/73) the World maker puts five lands side by side (2b) | Extra worker, weapons | `feat/maker-areas` | [The ticket](sandbox/ticket-lands-maker.md) has five slices. Slice 2b-1 is **merged**: 122 of 122 planted mistakes noticed (51641504879, 51641567230). Then #72 slice 2. What stands in the three other lands: [six more slices](sandbox/ticket-lands-places.md), no GitHub ticket until somebody can take them |
-| [#75](https://github.com/edisonmalasan/project-lantern/issues/75) sand and rubble fall (2d) | Extra worker, Mobs | `feat/loose-ground` | Slice 1 (where it lands) is **merged**, 64 of 64 planted mistakes noticed. Slice 2 (turns and queue) after #70. QA's three small notes go into slice 2; a pipe mouth counts as empty for falling ground, and what lands in it shuts it. #70 is being built meanwhile |
+| [#75](https://github.com/edisonmalasan/project-lantern/issues/75) sand and rubble fall (2d) | Producer | `feat/falling-ground` | Slice 1 is **merged**. Slice 2 (turns, queue, before a save, and Guests see it) is written, 771e87e6; its rules run. Then QA and the list `loose-falls` (57). It stands on #70, so it is merged after it. Slice 3 is then only the message for the picture |
 
 ### In work: every place a player wears something
 
