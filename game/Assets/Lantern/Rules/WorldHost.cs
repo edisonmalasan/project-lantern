@@ -765,6 +765,8 @@ namespace Lantern.Rules
         private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
         {
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
+            if (refusal == Refusal.None && IsBridged(spot))
+                refusal = Refusal.SomebodyThere;
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, Item.Of(thing.Kind).Block, shape),
                     asked.Seen, OthersThan(asked.Guest))
@@ -801,6 +803,12 @@ namespace Lantern.Rules
                 && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsKept))
             {
                 Finish(asked, Refusal.Protected);
+                return;
+            }
+            if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType wide
+                && WorldObject.SpotsOf(request.Spot, wide.Width, wide.Height).Any(one => IsBridged(one)))
+            {
+                Finish(asked, Refusal.SomebodyThere);
                 return;
             }
             // Of a door or a wide thing they may have named any Spot. It belongs to the Chunk of its lowest left one.

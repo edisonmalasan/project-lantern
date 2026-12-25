@@ -16,7 +16,7 @@ namespace Lantern.Rules
 
     /// <summary>
     /// One Little Uncle who was poured (docs/sandbox/uncle-weapons.md, section 4). He is the Host's: place, shape, health
-    /// and hits. So far he is a little hill or a guard: a hole for a bridge or a ball gives a hill.
+    /// and hits. So far he is a little hill, a guard or a bridge: a hole for a ball gives a hill.
     /// </summary>
     public sealed class LittleUncle
     {
@@ -51,12 +51,13 @@ namespace Lantern.Rules
 
         public int Owner { get; }
         public LittleHole Hole { get; private set; }
-        public LittleShape Shape => Hole.Shape == LittleShape.Guard ? LittleShape.Guard : LittleShape.Hill;
+        public LittleShape Shape => Hole.Shape == LittleShape.Ball ? LittleShape.Hill : Hole.Shape;
         public int Health { get; private set; } = GuardHealth;
         public bool FacesLeft { get; private set; }
 
-        /// <summary>A hill lies where he was poured, a guard stands on the mouth.</summary>
+        /// <summary>A hill lies where he was poured, a guard stands on the mouth, and a bridge lies in it.</summary>
         public Body Body => Shape == LittleShape.Guard ? Hole.Above(LittleHole.GuardWide, LittleHole.GuardHigh)
+            : Shape == LittleShape.Bridge ? new Body(Hole.Mouth.X + Hole.MouthWide / 2f, Hole.Mouth.Y + 0.5f, Hole.MouthWide, 1)
             : new Body(Hole.From.X + 0.5f, Hole.From.Y + HillHigh / 2f, HillWide, HillHigh);
 
         /// <summary>
@@ -75,6 +76,10 @@ namespace Lantern.Rules
         public double Since => Mood == LittleMood.Sinks ? sinksFrom : waitsFrom ?? flopsFrom ?? 0;
 
         private bool IsGuard => Shape == LittleShape.Guard && Mood != LittleMood.Sinks;
+
+        /// <summary>Whether a bridge lies in this Spot: nobody builds there.</summary>
+        public bool Bridges(Spot spot) => Shape == LittleShape.Bridge && spot.Y == Hole.Mouth.Y
+            && spot.X >= Hole.Mouth.X && spot.X < Hole.Mouth.X + Hole.MouthWide;
 
         internal void Mark(int mob) => marked = mob;
 
@@ -106,7 +111,7 @@ namespace Lantern.Rules
                 flopsFrom = null;
                 return (true, null);
             }
-            return (true, Flop(world, mobs, now));
+            return (true, Shape == LittleShape.Bridge ? null : Flop(world, mobs, now));
         }
 
         private int? Flop(World world, IReadOnlyList<(int Mob, Body Body)> mobs, double now)
@@ -184,6 +189,8 @@ namespace Lantern.Rules
         public readonly LittleShape Shape;
         /// <summary>Where he was poured: with LittleHole.Measure a PC finds the hole he fills.</summary>
         public readonly Spot From;
+        /// <summary>How wide the mouth of his hole is, and so the bridge.</summary>
+        public readonly int Wide;
         /// <summary>The middle of his body.</summary>
         public readonly float X, Y;
         public readonly bool FacesLeft;
@@ -193,12 +200,13 @@ namespace Lantern.Rules
         /// <summary>A guard's, of LittleUncle.GuardHealth.</summary>
         public readonly int Health;
 
-        public LittleState(int owner, LittleShape shape, Spot from, float x, float y, bool facesLeft, LittleMood mood,
+        public LittleState(int owner, LittleShape shape, Spot from, int wide, float x, float y, bool facesLeft, LittleMood mood,
             double since, int health)
         {
             Owner = owner;
             Shape = shape;
             From = from;
+            Wide = wide;
             X = x;
             Y = y;
             FacesLeft = facesLeft;
@@ -208,13 +216,20 @@ namespace Lantern.Rules
         }
 
         public static LittleState Of(LittleUncle uncle) => new LittleState(uncle.Owner, uncle.Shape, uncle.Hole.From,
-            uncle.Body.X, uncle.Body.Y, uncle.FacesLeft, uncle.Mood, uncle.Since, uncle.Health);
+            uncle.Hole.MouthWide, uncle.Body.X, uncle.Body.Y, uncle.FacesLeft, uncle.Mood, uncle.Since, uncle.Health);
 
         public Body Body => Shape == LittleShape.Guard ? new Body(X, Y, LittleHole.GuardWide, LittleHole.GuardHigh)
+            : Shape == LittleShape.Bridge ? new Body(X, Y, Wide, 1)
             : new Body(X, Y, LittleUncle.HillWide, LittleUncle.HillHigh);
 
-        private (int, LittleShape, Spot, float, float, bool, LittleMood, (double, int)) All =>
-            (Owner, Shape, From, X, Y, FacesLeft, Mood, (Since, Health));
+        /// <summary>
+        /// Whether his upper side is a Platform to players, each on their own PC: they walk on it, jump up through it and drop
+        /// through it. Mobs fall through, and no thread holds on it.
+        /// </summary>
+        public bool CarriesFeet => Shape == LittleShape.Bridge && Mood != LittleMood.Sinks;
+
+        private (int, LittleShape, Spot, float, float, bool, LittleMood, (double, int, int)) All =>
+            (Owner, Shape, From, X, Y, FacesLeft, Mood, (Since, Health, Wide));
 
         public bool Equals(LittleState other) => All.Equals(other.All);
         public override bool Equals(object other) => other is LittleState state && Equals(state);

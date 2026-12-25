@@ -248,6 +248,44 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(host.HurtGuard(reed.Player, 26));
         }
 
+        // ---- The bridge
+
+        [Test]
+        public void EverybodySeesTheBridgeAndNobodyBuildsInItUntilHeIsGone([Values] bool isTheHosts)
+        {
+            for (int x = 162; x < 165; x++)
+                truth[new Spot(x, Ground - 1)] = default;
+            Pc reed = Pourer(isTheHosts), friend = Joined(2, 160.5f, With(new Stack(ItemKind.Brick, 5), new Stack(ItemKind.Platform, 5),
+                new Stack(ItemKind.GrumpyBox, 1), new Stack(ItemKind.LittleUncle, 1), new Stack(ItemKind.Lamp, 1)));
+            var spot = new Spot(163, Ground - 1);
+            Pour(reed, spot);
+            Fight(0.6);
+            LittleState seen = friend.Guest.Uncles[reed.Player];
+            Assert.AreEqual((LittleShape.Bridge, 3, true, new Body(163.5f, Ground - 0.5f, 3, 1)), (seen.Shape, seen.Wide, seen.CarriesFeet, seen.Body));
+            AssertTheSameUncles();
+
+            var refused = RefusedOf(friend);
+            friend.Guest.Place(10, spot, BlockShape.Full, friend.Body, Nobody);
+            Fight(0.5);
+            friend.Guest.Place(11, spot, BlockShape.Platform, friend.Body, Nobody);
+            Fight(0.5);
+            friend.Guest.PutObject(14, spot, friend.Body, Nobody);
+            Fight(0.5);
+            Blow box = Swing(friend, ItemKind.GrumpyBox);
+            Fight(0.3);
+            friend.Guest.Leave(LeftThing.Box, box.Use, spot, friend.Body);
+            Fight(0.5);
+            Blow other = Pour(friend, spot);
+            Assert.AreEqual((BlockKind.None, (WorldObject)null), (truth[spot].Kind, objects[spot]));
+            CollectionAssert.AreEqual(new[] { (WeaponAsk.Leave, box.Use, HitRefusal.NothingThere), (WeaponAsk.Leave, other.Use, HitRefusal.NothingThere) }, refused);
+
+            Pour(reed, spot);
+            Assert.IsNull(UncleOf(reed), "his own player calls him back");
+            friend.Guest.PutObject(14, spot, friend.Body, Nobody);
+            Fight(0.5);
+            Assert.IsNotNull(objects[spot]);
+        }
+
         [Test]
         public void TheListOfTheUnclesIsReadWholeOrNotAtAll()
         {
@@ -263,7 +301,7 @@ namespace Lantern.Tests.Rules
                 friend.Guest.Hear(changed.Take(length).ToArray());
             friend.Guest.Hear(changed.Append((byte)0).ToArray());
             // The shape after the guard's, and one more health than there is.
-            foreach ((int place, byte wrong) in new[] { (6, (byte)2), (list.Length - 1, (byte)91) })
+            foreach ((int place, byte wrong) in new[] { (6, (byte)3), (list.Length - 1, (byte)91) })
             {
                 var bad = (byte[])changed.Clone();
                 bad[place] = wrong;

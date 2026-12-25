@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace Lantern.Tests.Rules
 {
-    /// <summary>Little Uncle as a hill and as a guard: docs/sandbox/uncle-weapons.md, section 4.</summary>
+    /// <summary>Little Uncle as a hill, a guard and a bridge: docs/sandbox/uncle-weapons.md, section 4.</summary>
     public sealed class LittleUncleTests
     {
         // The highest Blocks of the ground are in this row, and he is poured into this column.
@@ -182,15 +182,97 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AHoleForABridgeOrABallGivesAHillSoFar()
+        public void AHoleForABallGivesAHillSoFar()
         {
             Dig(Left, Grass - 1, 2, 2);
             Pour(Grass - 1);
             Assert.AreEqual((LittleShape.Ball, LittleShape.Hill), (Uncle.Hole.Shape, Uncle.Shape));
-            uncles.Clear();
-            Dig(Left, Grass - 1, 4, 2);
+        }
+
+        // ---- The bridge
+
+        // Its hole is this wide and 2 deep, and begins in the column where he is poured.
+        private void PourBridge(int wide = 4)
+        {
+            Dig(Left, Grass - 1, wide, 2);
             Pour(Grass - 1);
-            Assert.AreEqual((LittleShape.Bridge, LittleShape.Hill), (Uncle.Hole.Shape, Uncle.Shape));
+            Assert.AreEqual(LittleShape.Bridge, Uncle.Shape);
+        }
+
+        [Test]
+        public void TheBridgeLiesInTheMouthLevelWithItsEdgesAndCarriesFeetOnceHeIsThere()
+        {
+            PourBridge();
+            Assert.AreEqual(new Body(Left + 2, Grass + 0.5f, 4, 1), Uncle.Body);
+            Assert.AreEqual(Uncle.Body, LittleState.Of(Uncle).Body);
+            Assert.IsFalse(LittleState.Of(Uncle).CarriesFeet, "he is still coming up");
+            For(0.5);
+            Assert.IsTrue(LittleState.Of(Uncle).CarriesFeet);
+            hasFallen = true;
+            For(1);
+            Assert.IsTrue(LittleState.Of(Uncle).CarriesFeet, "a bridge stays a bridge");
+        }
+
+        [Test]
+        public void NeitherAHillNorAGuardCarriesFeet()
+        {
+            Pour();
+            For(1);
+            Assert.IsFalse(LittleState.Of(Uncle).CarriesFeet);
+            uncles.Clear();
+            PourGuard();
+            For(1);
+            Assert.IsFalse(LittleState.Of(Uncle).CarriesFeet);
+        }
+
+        [Test]
+        public void TheBridgeHitsNobodyDrawsNobodyAndCannotBeHurt()
+        {
+            PourBridge();
+            CollectionAssert.IsEmpty(For(2, (Near, At(22))));
+            Assert.AreEqual(LittleMood.Stands, Uncle.Mood);
+            Assert.IsFalse(Draws(At(25)));
+            Assert.IsFalse(uncles.Hurt(Anna, 500, Now));
+        }
+
+        [Test]
+        public void OnlyTheSpotsOfTheMouthAreBridged()
+        {
+            PourBridge();
+            var bridged = new List<Spot>();
+            for (int x = Left - 2; x < Left + 7; x++)
+                for (int y = Grass - 2; y < Grass + 3; y++)
+                    if (Uncle.Bridges(new Spot(x, y)))
+                        bridged.Add(new Spot(x, y));
+            CollectionAssert.AreEqual(Enumerable.Range(Left, 4).Select(x => new Spot(x, Grass)), bridged);
+            uncles.Clear();
+            Dig(Left, Grass - 1, 4, 2, BlockKind.Stone);
+            Pour();
+            Assert.IsFalse(Uncle.Bridges(new Spot(Left, Grass + 1)), "a hill");
+        }
+
+        [Test]
+        public void WhoDigsTheEdgeOfAWideBridgeLetsItDown()
+        {
+            PourBridge(6);
+            For(0.5);
+            Dig(Left + 6, Grass, 1, 1);
+            For(Step);
+            // The lower row still holds him.
+            Assert.AreEqual((LittleShape.Bridge, LittleMood.Sinks, Grass - 0.5f), (Uncle.Shape, Uncle.Mood, Uncle.Body.Y));
+            Dig(Left + 6, Grass - 1, 1, 1);
+            For(Step);
+            Assert.AreEqual((LittleShape.Hill, false), (Uncle.Shape, LittleState.Of(Uncle).CarriesFeet));
+        }
+
+        [Test]
+        public void ABridgeThatGetsWiderGoesOnCarrying()
+        {
+            PourBridge(3);
+            For(0.5);
+            Dig(Left + 3, Grass, 1, 1);
+            For(Step);
+            Assert.AreEqual((4, true), (LittleState.Of(Uncle).Wide, LittleState.Of(Uncle).CarriesFeet));
         }
 
         [Test]

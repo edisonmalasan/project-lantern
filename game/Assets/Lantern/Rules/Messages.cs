@@ -134,7 +134,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 15;
+        public const ushort Version = 16;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -479,6 +479,7 @@ namespace Lantern.Rules
             writer.Write(uncle.Owner);
             writer.Write((byte)uncle.Shape);
             Write(writer, uncle.From);
+            writer.Write((byte)uncle.Wide);
             writer.Write(uncle.X);
             writer.Write(uncle.Y);
             writer.Write(uncle.FacesLeft);
@@ -490,13 +491,14 @@ namespace Lantern.Rules
         public static LittleState ReadUncle(BinaryReader reader)
         {
             int owner = reader.ReadInt32();
-            var shape = (LittleShape)ReadUpTo(reader, (int)LittleShape.Guard);
+            var shape = (LittleShape)ReadUpTo(reader, (int)LittleShape.Bridge);
             Spot from = ReadSpot(reader);
+            int wide = ReadUpTo(reader, LittleHole.MostWide);
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
             var mood = (LittleMood)ReadUpTo(reader, (int)LittleMood.Waits);
             double since = ReadTime(reader);
-            return new LittleState(owner, shape, from, x, y, facesLeft, mood, since, ReadUpTo(reader, LittleUncle.GuardHealth));
+            return new LittleState(owner, shape, from, wide, x, y, facesLeft, mood, since, ReadUpTo(reader, LittleUncle.GuardHealth));
         }
 
         /// <summary>All of a bat but its player.</summary>
