@@ -127,7 +127,7 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 
 | Area | Decision |
 |---|---|
-| Look | Silksong's level of finish, in our own style: hand-drawn dark shapes, dark metal masks with a living flame behind them, clear outlines. Every land has its own colours, light and mood, from bright and green to dark; clock parts and lamps belong to the city. Blocks are drawn as soft masses, not a grid of squares. The Artist and Animator thread draws and animates; the Art Director reviews |
+| Look | The visual style of Silksong in everything we draw (the user, 2026-12-25), with creatures, characters and places of our own: hand-drawn dark shapes, dark metal masks with a living flame behind them, clear outlines. Every land has its own colours, light and mood, from bright and green to dark; clock parts and lamps belong to the city. Blocks are drawn as soft masses, not a grid of squares. The Artist and Animator thread draws and animates; the Art Director reviews |
 | Danger colours | Red, pink, violet and orange mean danger, and nothing else in a fight uses them |
 | Engine and platform | Unity, 2D. Windows on Steam first, controller and keyboard from the start. Each PC moves only its own player; the Host decides the rest ([why](adr/0001-players-own-their-movement.md)) |
 | Developer | One person, full time, new to Unity, with AI agents |

@@ -25,6 +25,8 @@ namespace Lantern.Rules
             ObjectKind.Bed => true,
             // A mushroom, not a lamp.
             ObjectKind.Lampcap => false,
+            // One wakes at the lamp by his door.
+            ObjectKind.MemoryLamp => false,
             // A Street Lamp shines only once it is dug out.
             _ => it.Type.Shines > 0 && world[it.Spot].Kind == BlockKind.None
         };

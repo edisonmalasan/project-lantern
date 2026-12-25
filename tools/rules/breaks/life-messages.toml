@@ -494,18 +494,14 @@ name = "two lamps take turns"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = '''
 if (touched.Count > 0 && touched[0] == it.Spot)
-                            return;'''
+                        return;'''
 new = ''
 
 [[break]]
 name = "anything is a lamp"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
-old = '''
-is WorldObject it && LastLamps.Counts(world, it))
-'''
-new = '''
-is WorldObject it)
-'''
+old = 'is WorldObject it && LastLamps.Counts(world, it)'
+new = 'is WorldObject it'
 
 [[break]]
 name = "only the feet touch"
