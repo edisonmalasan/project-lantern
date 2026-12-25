@@ -86,7 +86,9 @@ namespace Lantern.Tests.Rules
             {
                 // The ground of the Meadow is MeadowGroundTests', but for Crumb's pocket.
                 bool isMeadow = spot.X >= 208 && spot.X <= 591 && spot.Y >= 177;
-                if (plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot) || cut.Contains(spot))
+                // The sides and their borders are SideGroundTests'.
+                bool isSide = (spot.X < 216 || spot.X >= 584) && spot.X >= 2 && spot.X < 798 && spot.Y >= 108 && spot.Y <= 190;
+                if (isSide || plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot) || cut.Contains(spot))
                     continue;
                 Block block = world[spot];
                 // Loose ground and ores in the stone are CityGroundTests'.

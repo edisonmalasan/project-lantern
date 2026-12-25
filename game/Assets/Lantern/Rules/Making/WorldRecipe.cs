@@ -28,7 +28,7 @@ namespace Lantern.Rules
             SlotRows = new[] { new Amount(48, 68), new Amount(84, 104), new Amount(120, 140), new Amount(156, 174) },
             Cellars = 3, CitySlots = new Amount(4, 11), PegSlots = new[] { 4, 5, 10, 11 }, PegRow = 143,
             Crossings = new Amount(6, 10), EntranceSlots = new[] { 1, 14 },
-            // The side lands are plain stone until they are built (slice 2b-3).
+            // The sides are filled with stone first. Which land each of them is, the seed says later: WorldMaker.SideLands.
             Areas = new[]
             {
                 new LandArea(new Amount(2, 207), BlockKind.Stone, 108),
@@ -63,6 +63,11 @@ namespace Lantern.Rules
         public int MillHigh = 6;
         /// <summary>The stone in the Meadow's soil: never more than one Block in five.</summary>
         public Amount StonePatches = new Amount(30, 40), StonePatchWidth = new Amount(3, 6), StonePatchHeight = new Amount(1, 3);
+        /// <summary>The lowest rows of the side lands, how deep the snow and the sand lie, and how far a border strays to each side.</summary>
+        public Amount SideLandsUnder = new Amount(108, 116), SnowDeep = new Amount(3, 6), SandDeep = new Amount(2, 8);
+        public int BorderStrays = 8;
+        /// <summary>In the ground of each side land. With the ore never more than one Block in five that does not count for it.</summary>
+        public Amount SideStonePatches = new Amount(100, 140), IcePatches = new Amount(60, 80), IcePatchWidth = new Amount(4, 9);
         /// <summary>Nothing is cut or strewn in the pocket. Crumb waits in it, one Block wide and two high.</summary>
         public Area CrumbPocket;
         public Spot Crumb;

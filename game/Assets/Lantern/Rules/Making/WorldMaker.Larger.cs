@@ -33,6 +33,7 @@ namespace Lantern.Rules
             Roughen(ChanceOf(6));
             StrewLooseGround(ChanceOf(8));
             LayOres(ChanceOf(9));
+            LaySideLands(ChanceOf(48), ChanceOf(49));
             StrewFinds(ChanceOf(10));
             CutSlopes();
             world.SkyFrom = plan.SkyFrom;

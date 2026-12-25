@@ -87,7 +87,7 @@ new = ' || x > 0'
 [[break]]
 name = "glowbuds only in the Meadow"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'recipe.Areas.Length == 0 ? open : open.FindAll(spot => Meadow.Columns.Contains(spot.X))'
+old = 'recipe.Areas.Length == 0 ? open : open.FindAll(spot => world[new Spot(spot.X, spot.Y - 1)].Kind == Meadow.Ground)'
 new = 'open'
 
 [[break]]

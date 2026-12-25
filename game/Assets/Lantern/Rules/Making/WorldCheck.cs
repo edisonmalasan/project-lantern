@@ -275,11 +275,15 @@ namespace Lantern.Rules
             return null;
         }
 
+        // Stone, or the firm ground of a side land. No ore, which somebody takes out.
+        private static bool IsRoof(BlockKind kind) =>
+            kind == BlockKind.Stone || kind == BlockKind.FrozenSoil || kind == BlockKind.Ice || kind == BlockKind.Sandstone;
+
         private string RoofsOfChambers()
         {
             foreach (Chamber chamber in plan.Chambers)
                 foreach (Spot spot in SpotsOf(new Area(chamber.Inside.X, chamber.Inside.Top + 1, chamber.Inside.Width, 2)))
-                    if (world[spot].Kind != BlockKind.Stone && !plan.Ways.Exists(way => way.Space.Contains(spot)))
+                    if (!IsRoof(world[spot].Kind) && !plan.Ways.Exists(way => way.Space.Contains(spot)))
                         return $"the roof over {chamber.Inside} is not whole at {spot}";
             return null;
         }

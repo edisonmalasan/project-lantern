@@ -114,7 +114,8 @@ namespace Lantern.Tests.Rules
                 .SelectMany(part => Enumerable.Range(part.X, part.Width)));
             // A way down is open, or a platform lies over it.
             var shafts = new HashSet<int>(LayoutOf(plan).Parts.SelectMany(ShaftOf));
-            for (int x = From; x <= To; x++)
+            // Without the borders, where the side lands reach in.
+            for (int x = From + 8; x <= To - 8; x++)
             {
                 for (int y = Down; y <= plan.Surface[x]; y++)
                 {

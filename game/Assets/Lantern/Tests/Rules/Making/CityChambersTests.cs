@@ -177,13 +177,16 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // Of the side lands too.
+        private static readonly BlockKind[] Roofs = { BlockKind.Stone, BlockKind.FrozenSoil, BlockKind.Ice, BlockKind.Sandstone };
+
         // The thread needs stone to hold on to. And nothing of the City is cut above its highest row, but the ways down.
         private static void CheckRoofs(World world, WorldPlan plan, string of)
         {
             foreach (Chamber chamber in plan.Chambers)
                 for (int x = chamber.Inside.X; x <= chamber.Inside.Right; x++)
                     for (int y = chamber.Inside.Top + 1; y <= chamber.Inside.Top + 2; y++)
-                        if (world[new Spot(x, y)].Kind != BlockKind.Stone)
+                        if (!Roofs.Contains(world[new Spot(x, y)].Kind))
                             Assert.IsTrue(plan.Ways.Any(way => way.Space.Contains(new Spot(x, y))), $"{of}: the roof at {x}, {y}");
             for (int x = 2; x < 798; x++)
                 if (!plan.Entrances.Any(entrance => entrance.HasColumn(x)))

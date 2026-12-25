@@ -294,7 +294,7 @@ namespace Lantern.Rules
 
             Spread(chance, FindKind.Glowbud, recipe.GlowbudsAtLamp, open.FindAll(spot => Math.Abs(spot.X - lampColumn) <= recipe.GlowbudFromLamp));
             // Of the lands only the Meadow grows them.
-            List<Spot> meadowGrass = recipe.Areas.Length == 0 ? open : open.FindAll(spot => Meadow.Columns.Contains(spot.X));
+            List<Spot> meadowGrass = recipe.Areas.Length == 0 ? open : open.FindAll(spot => world[new Spot(spot.X, spot.Y - 1)].Kind == Meadow.Ground);
             Spread(chance, FindKind.Glowbud, CountOf(chance, FindKind.Glowbud) - recipe.GlowbudsAtLamp - 1, meadowGrass);
 
             Spread(chance, FindKind.ScrapHeap, recipe.HeapsNear, open.FindAll(spot => FromStart(spot.X) <= recipe.NearColumns));
