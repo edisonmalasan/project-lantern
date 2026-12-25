@@ -468,11 +468,35 @@ new = '.Any(one => false))'
 [[break]]
 name = "a box goes into the bridge"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'what != LeftThing.Flame && IsBridged(spot, what == LeftThing.Uncle ? asked.Player : (int?)null)'
+old = 'what != LeftThing.Flame && IsBridged(spot, what == LeftThing.Uncle ? asked.Player : (int?)null, high)'
 new = 'false'
+
+[[break]]
+name = "a lamp on the ground of the hole goes through the bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'what == LeftThing.Lamp ? StreetLamp.Spots : what'
+new = 'what'
+
+[[break]]
+name = "a lamp needs two Spots under a bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'what == LeftThing.Lamp ? StreetLamp.Spots : what'
+new = 'what == LeftThing.Lamp ? 2 : what'
+
+[[break]]
+name = "a box stands right under the bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'what == LeftThing.Box ? 2 : 1;'
+new = '1;'
+
+[[break]]
+name = "a box needs three Spots under a bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'what == LeftThing.Box ? 2 : 1;'
+new = 'what == LeftThing.Box ? 3 : 1;'
 
 [[break]]
 name = "nobody calls his own bridge back"
 file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
-old = 'uncle.Owner != except && '
-new = ''
+old = 'uncle.Owner != except'
+new = 'true'

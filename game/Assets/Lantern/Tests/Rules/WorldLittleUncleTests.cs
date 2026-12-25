@@ -286,6 +286,40 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(objects[spot]);
         }
 
+        // The bridge lies in the row under the grass. A lamp takes three Spots, and a box needs two.
+        [TestCase(LeftThing.Lamp, 2, false)]
+        [TestCase(LeftThing.Lamp, 3, false)]
+        [TestCase(LeftThing.Box, 2, false)]
+        [TestCase(LeftThing.Box, 3, true)]
+        public void OnTheGroundOfTheHoleStandsOnlyWhatFitsUnderTheBridge(LeftThing what, int deep, bool fits)
+        {
+            int floor = Ground - deep;
+            for (int x = 162; x < 166; x++)
+                for (int y = floor; y < Ground; y++)
+                    truth[new Spot(x, y)] = default;
+            ItemKind weapon = what == LeftThing.Lamp ? ItemKind.StreetLamp : ItemKind.GrumpyBox;
+            Pc reed = Pourer(true), friend = JoinedHere(2, 160.5f, Armed(weapon));
+            StandsAt(friend, 163.5f, floor + 0.4f);
+            var bridge = new Spot(163, Ground - 1);
+            Pour(reed, bridge);
+            Fight(0.6);
+            Assert.AreEqual((LittleShape.Bridge, bridge.Y), (UncleOf(reed).Shape, UncleOf(reed).Hole.Mouth.Y));
+
+            Assert.AreEqual(fits, Stands());
+            Pour(reed, bridge);
+            Assert.IsNull(UncleOf(reed));
+            Assert.IsTrue(Stands(), "without the bridge");
+
+            bool Stands()
+            {
+                Blow blow = Swing(friend, weapon);
+                Fight(0.4);
+                friend.Guest.Leave(what, blow.Use, new Spot(164, floor), friend.Body);
+                Fight(0.5);
+                return what == LeftThing.Lamp ? objects.Lamps.Of(2) != null : objects.Boxes.Of(2) != null;
+            }
+        }
+
         [Test]
         public void TheListOfTheUnclesIsReadWholeOrNotAtAll()
         {

@@ -152,9 +152,11 @@ namespace Lantern.Rules
 
         private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)
         {
+            // How many Spots it needs, one above the other. A box needs the one over its lid free.
+            int high = what == LeftThing.Lamp ? StreetLamp.Spots : what == LeftThing.Box ? 2 : 1;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
-                : what != LeftThing.Flame && IsBridged(spot, what == LeftThing.Uncle ? asked.Player : (int?)null) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && IsBridged(spot, what == LeftThing.Uncle ? asked.Player : (int?)null, high) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : what == LeftThing.Uncle ? Weapons.Pour(asked.Player, use, world, spot, asked.Seen, clock)
