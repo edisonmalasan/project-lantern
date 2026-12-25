@@ -169,6 +169,20 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, HostsBag(reed).CountOf(Screw), "and then they fetch it");
         }
 
+        // 1.4 high at the eighth bite, and then the general on foot: each bite takes 4, and it is lower from 40 and from 10 on.
+        [TestCase(50, 1.4f)]
+        [TestCase(36, 0.7f)]
+        public void TheFurOfSevenCoatsLiesAtTheFeetItHasNow(int health, float high)
+        {
+            Pc reed = MouseKeeper();
+            CallMice(reed);
+            int coats = Coats(162.5f, health, MobAct.Goes);
+            PlayUntil(() => loose.Ids.Any());
+            Assert.AreEqual((health - 8 * 4, high), (Mobs[coats].Health, Mobs[coats].Line.Height));
+            int id = loose.Ids.Single();
+            Assert.AreEqual((new Stack(ItemKind.Fur, 1), OnGround(162)), (loose[id], loose.At(id)));
+        }
+
         [Test]
         public void TheBitesOfTwoPlayersAreCountedApart()
         {

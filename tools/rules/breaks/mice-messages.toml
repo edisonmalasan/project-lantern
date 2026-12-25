@@ -346,3 +346,9 @@ name = "only they hear of what is theirs"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = 'if (loose.IsThereFor(id, player) && (guest'
 new = 'if (!loose[id].IsNothing && (guest'
+
+[[break]]
+name = "the feet of the body it began with"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'mob.Y - mob.Line.Height / 2'
+new = 'mob.Y - Mob.Of(mob.Kind).Height / 2'
