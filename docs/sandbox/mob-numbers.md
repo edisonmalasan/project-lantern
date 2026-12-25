@@ -216,6 +216,8 @@ The time between two shrinks evenly. Whoever is waiting for the next one never w
 
 ### Step 2: the Night of Lost Things
 
+[Where the stall stands and the twins arrive](night-stall.md), including a full plot of five pairs.
+
 The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt: each blow pushes them 3 Blocks. 30 s without their twin, and an umbrella or a boot is cross. Beating it only calms it: it lies still for 2 s, and its 30 s begin again. It rolls its special thing at that moment, once for each thing and night.
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
