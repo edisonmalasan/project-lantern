@@ -104,7 +104,7 @@ def check(d):
             faults.append(f"column {x} is not level at an end")
     for x in range(d.width):
         for y in range(d.low, d.high + 1):
-            if d.at(x, y) in "FBCPpcH" and not d.carries(x, y - 1):
+            if d.at(x, y) in "FCPpcH" and not d.carries(x, y - 1):
                 faults.append(f"{d.at(x, y)} at {(x, y)} stands on nothing")
     faults += walking(d) + [f"mirrored: {fault}" for fault in walking(mirrored(d))]
     for x in range(d.width):
