@@ -84,7 +84,7 @@ namespace Lantern.Tests.Rules
         public void AFaceThatNobodyKnowsIsNotHeard()
         {
             Pc reed = Joined(1, character: Looking(BlueReed));
-            byte[] said = reed.ToGuest.Sent.Single(message => message[0] == 128);
+            byte[] said = reed.ToGuest.Sent.Single(message => message[0] == 130);
             Assert.AreEqual(8, said.Length);
             foreach (int at in new[] { 5, 6, 7 })
             {

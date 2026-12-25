@@ -78,6 +78,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoeverComesBackWithAnotherFaceKeepsItAlsoWhenTheBagOfTheWorldCounts()
+        {
+            var visits = new Visits();
+            SavedCharacter who = Wearing(Mixed), back = Open(FileOf(who));
+            visits.Enter(who, Guid.NewGuid());
+            who.Bag.Put(10, new Stack(ItemKind.Brick, 5));
+            visits.Leave(Id);
+
+            // Their own PC had not saved that visit, and they chose anew since.
+            back.Face = Last;
+            Assert.AreEqual(Entered.AsKept, visits.Enter(back, Guid.NewGuid()));
+            Assert.AreEqual((Last, 12), (back.Face, back.Bag.CountOf(ItemKind.Brick)));
+        }
+
+        [Test]
         public void ANewCharacterHasTheFirstOfEach() =>
             Assert.AreEqual(new Face(MaskShape.Wick, FlameShape.Wick, FlameColour.Gold), new SavedCharacter(Id, "Reed", new Bag()).Face);
 
