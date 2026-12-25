@@ -76,6 +76,7 @@ namespace Lantern.Rules
         /// <summary>
         /// This player struck a boss or a Boss Part (which one is in the target), with so much damage. The boss's own code decides what that does, says so
         /// with SetBoss, and gives back the damage it took, for the number on the screen. It also hears of what wakes it.
+        /// DrivenIn says how much of it no weak spot raises.
         /// </summary>
         public Func<HitTarget, int, int, int> BossStruck { get; set; } = (target, player, damage) => 0;
 
@@ -99,7 +100,8 @@ namespace Lantern.Rules
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
-                : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light);
+                : Weapons.Use(said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), asked.Bag, asked.Seen, clock, out accepted,
+                    asked.Guest.Life.Light, new ThreadHistory(asked.Guest.Thread, asked.Guest.ThreadBefore, asked.Guest.ThreadEnded));
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
@@ -109,6 +111,10 @@ namespace Lantern.Rules
             }));
             if (accepted.IsBig)
                 ThrowLight(asked, accepted);
+            if (accepted.Weapon == ItemKind.SnowRoller)
+                SendsRoller(accepted);
+            // A hook is kept with the use from now on.
+            Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
         }
 
         // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
@@ -126,12 +132,14 @@ namespace Lantern.Rules
 
         private void BreakOff(Asked asked, int use)
         {
-            if (Weapons.Stopped(asked.Player, use))
-                TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
-                {
-                    writer.Write(asked.Player);
-                    writer.Write(use);
-                }));
+            if (!Weapons.Stopped(asked.Player, use))
+                return;
+            TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
+            {
+                writer.Write(asked.Player);
+                writer.Write(use);
+            }));
+            RemoveRollerOf(asked.Player, use);
         }
 
         private void Hits(Asked asked, WeaponHit[] hits)
@@ -234,14 +242,25 @@ namespace Lantern.Rules
         private HitAnswer Strike(Asked asked, WeaponHit hit)
         {
             HitTarget target = hit.Target;
+            if (target.On == HitOn.Roller)
+                return SendsOn(asked, hit);
+            if (target.On == HitOn.Mob && target.Part == Camel.Rope && MobsThere.Has(target.Number)
+                && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
+                return CutNoose(asked, hit);
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
-            // below.
-            (float X, float Y)? from = target.On == HitOn.Mob ? Weapons.CameFrom(asked.Player, hit, world, objects) : ((float, float)?)null;
+            // below. What leaps or rings at the end of a thread comes from there, but to whom is tied to it along the thread.
+            Body? end = hit.Player == asked.Player ? Weapons.EndOf(asked.Player, hit.Use, WhereIs) : null;
+            (float X, float Y)? from = target.On != HitOn.Mob ? ((float, float)?)null
+                : end is Body there && !ThreadSpark.IsTiedTo(Weapons.BlowOf(asked.Player, hit.Use).Value.Thread, target) ? (there.X, there.Y)
+                : Weapons.CameFrom(asked.Player, hit, world, objects);
             if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
-            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects);
+            Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
+            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
+                return new HitAnswer(HitRefusal.NothingThere);
+            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (answer.Opens)
@@ -250,16 +269,28 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
-            int damage = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y);
-            if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+            if (target.On == HitOn.Mob && target.Part == Camel.Buttons && MobsThere[target.Number].Act == MobAct.Tight)
+                StopCamel(target.Number);
+            Splinter? splinter = target.On == HitOn.Snare ? null : Weapons.Marks.Oldest(body, clock);
+            int before = own is Blow made ? Weapons.Marks.CountOf(body, asked.Player, made.Weapon) : 0;
+            (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y, drivenIn: splinter is Splinter stuck
+                ? stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend : 0);
+            // First what it drove in, then what it leaves.
+            if (damage > 0 && splinter is Splinter driven)
+                Weapons.Marks.Spend(body, driven);
+            if (damage > 0 && own is Blow counts)
+                CountHit(asked, counts, body, before, newBody);
+            if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
-            if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
+            if (own is Blow roll && roll.Weapon == ItemKind.SnowRoller && target.On == HitOn.Mob)
+                TakesAlong(asked.Player, hit.Use, target.Number, hit.Time);
+            if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
-            if (Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
+            if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
                 LandsJar(body, asked.Player);
-            if (Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+            if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
             if (answer.Light > 0)
             {
@@ -274,6 +305,9 @@ namespace Lantern.Rules
         {
             if (!(BodyOf(target, attacker) is Body body))
                 return null;
+            // A head that went down must not leave a hittable trail through the skin.
+            if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.KindShade)
+                return body;
             if (!trails.TryGetValue((target.On, target.Number, target.Part), out Trail trail))
                 return body;
             trail.Add(body, clock);
@@ -285,6 +319,11 @@ namespace Lantern.Rules
             switch (target.On)
             {
                 case HitOn.Mob:
+                    if (target.Part == Camel.Buttons && MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
+                        return MobsThere[target.Number].Form == MobForm.Back ? (Body?)null : Camel.Stripe(MobsThere[target.Number]);
+                    if (target.Part != 0)
+                        return MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.KindShade
+                            ? KindShade.Part(MobsThere[target.Number], target.Part) : null;
                     return MobsThere.Has(target.Number) ? BodyOf(MobsThere[target.Number]) : (Body?)null;
                 case HitOn.Snare:
                     // Nobody frees themselves, and no blow gets anybody out of Great-Uncle Gulp.
@@ -304,15 +343,17 @@ namespace Lantern.Rules
             }
         }
 
-        // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
-        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
+            : mob.Kind == MobKind.KindShade ? KindShade.Part(mob, 0)
             : mob.Struck;
 
+        // Only the blow that made it run apart loses its push, even if two arrive in the same tick.
         // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
         // and fromY how high, for one that is weak from above. byHelper: not a hit of
-        // the player's own, which the drops care about.
-        private int HurtAlone(HitTarget target, int player, int damage, float? from, bool byHelper, float? fromY)
+        // the player's own, which the drops care about. drivenIn: what a splinter adds if it does any damage.
+        private (int Damage, bool RanApart, bool NewBody) HurtAlone(HitTarget target, int player, int damage, float? from, bool byHelper, float? fromY, int drivenIn = 0)
         {
             switch (target.On)
             {
@@ -320,7 +361,13 @@ namespace Lantern.Rules
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
                     damage = it.DamageFrom(damage, from, fromY);
-                    MobsThere.Change(mob, it.Taking(damage, clock));
+                    if (it.Kind == MobKind.KindShade && target.Part == 0 && it.Act == MobAct.Rests)
+                        damage *= 2;
+                    if (damage > 0)
+                        damage += drivenIn;
+                    MobState struck = it.Taking(damage, clock);
+                    MobState? apart = RunsApart(mob, struck, damage, from);
+                    MobsThere.Change(mob, apart ?? struck);
                     TakingPart.Hit(mob, player);
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
@@ -329,13 +376,23 @@ namespace Lantern.Rules
                         SummerGoesOut(mob);
                     else if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
-                    return damage;
+                    else if (MobsThere.Has(mob) && SplitCamel(mob))
+                        return (damage, false, true);
+                    else if (it.Kind == MobKind.KindShade && MobsThere.Has(mob) && WaitingShade(mob))
+                        MobTakenAway(mob);
+                    else if (apart != null && MobsThere.Has(mob))
+                        TellItRunsApart(mob);
+                    // A hit on the old body cannot push, stick to or ignite its replacement.
+                    return (damage, apart != null, struck.Health == 0 && MobsThere.Has(mob));
                 case HitOn.Snare:
                     if (++bosses[target.Number].SnareHits >= HitsToFree)
                         EndSnare(target.Number, SnareEnd.Freed, player);
-                    return 0;
+                    return (0, false, false);
                 default:
-                    return BossStruck(target, player, damage);
+                    DrivenIn = drivenIn;
+                    int took = BossStruck(target, player, damage + drivenIn);
+                    DrivenIn = 0;
+                    return (took, false, false);
             }
         }
 
@@ -373,10 +430,13 @@ namespace Lantern.Rules
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
                 ownHits.Remove(hit);
             jelly.Gone(mob);
+            sands.Remove(mob);
             jars.Gone(HitTarget.Mob(mob));
+            taken.Remove(mob);
             MobStops.Gone(mob);
             mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
+            Weapons.Marks.Gone(HitTarget.Mob(mob));
         }
 
         // ---- What stands
@@ -450,6 +510,7 @@ namespace Lantern.Rules
             guest.Send(AboutPorchLights());
             guest.Send(AboutBossFires());
             guest.Send(AboutJars());
+            TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));
@@ -478,7 +539,8 @@ namespace Lantern.Rules
             foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())
             {
                 // Anew for each: the fist before may have changed what is there.
-                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
+                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee(from);
                 // Whoever steps on a lid says so from their own PC.
                 if (box.TuneFrom == null && near.Any(one => box.Wakes(world, one.Body, 0)) && box.Start(clock))
                     TellEverybody(AboutTune(box));
@@ -493,7 +555,6 @@ namespace Lantern.Rules
                     writer.Write(punch.Up);
                     writer.Write((sbyte)punch.Side);
                 }));
-                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);
                 foreach (int enemy in punch.Mobs)
                 {
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;

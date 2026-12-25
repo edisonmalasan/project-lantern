@@ -144,14 +144,14 @@ new = 'HurtsBehind = 9'
 [[break]]
 name = "a hop hurts nobody"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'it.Act == MobAct.Strikes || it.Act == MobAct.Hops'
-new = 'it.Act == MobAct.Strikes'
+old = ' || it.Act == MobAct.Hops)'
+new = ')'
 
 [[break]]
 name = "a Mob that stands about hurts"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = '''
-if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
+if (it.Act == MobAct.Strikes || it.Act == MobAct.Slides || it.Act == MobAct.Hops)
 '''
 new = ''
 

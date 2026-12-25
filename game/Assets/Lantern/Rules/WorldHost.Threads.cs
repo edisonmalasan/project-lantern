@@ -71,8 +71,7 @@ namespace Lantern.Rules
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end);
             if (refusal == Refusal.None)
             {
-                // Of a wide or high object they may have named any Spot.
-                asked.Guest.Thread = end.To == ThreadTo.Object ? ThreadEnd.OnObject(objects[end.Spot].Spot) : end;
+                asked.Guest.Thread = AsItIsNamed(end);
                 asked.Guest.ThreadNumber = asked.Number;
                 if (end.To == ThreadTo.Object && objects[end.Spot].Kind == ObjectKind.Crumb)
                 {
@@ -83,6 +82,10 @@ namespace Lantern.Rules
             }
             Finish(asked, refusal);
         }
+
+        // Of a wide or high object they may have named any Spot.
+        private ThreadEnd AsItIsNamed(ThreadEnd end) =>
+            end.To == ThreadTo.Object && objects[end.Spot] is WorldObject it ? ThreadEnd.OnObject(it.Spot) : end;
 
         private Refusal MayHold(Asked asked, ThreadEnd end)
         {
@@ -110,10 +113,15 @@ namespace Lantern.Rules
                         : MayReachHook(asked, it.ThreadX, it.ThreadY);
                 case ThreadTo.Lamp:
                     return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere;
+                case ThreadTo.CamelHead:
+                case ThreadTo.LooseEnd:
+                    return Refusal.HoldsNoThread;
                 case ThreadTo.Mob:
                     return MayReachMob(asked, end.Id);
                 case ThreadTo.BossPart:
                     return MayReachPart(asked, end);
+                case ThreadTo.Helper:
+                    return Refusal.HoldsNoThread;
                 default:
                     Refusal friend = MayReachFriend(asked, end.Id);
                     return friend == Refusal.None && WouldCloseARing(asked.Player, end.Id) ? Refusal.HoldsNoThread : friend;
@@ -142,7 +150,7 @@ namespace Lantern.Rules
             if (!CanBeHeld(mob))
                 return Refusal.NothingThere;
             MobState it = MobsThere[mob];
-            if (!Mob.Of(it.Kind).HoldsThread)
+            if (!it.HoldsThread)
                 return Refusal.HoldsNoThread;
             return asked.There.IsWithin(threadTuning.Reach + MobBehind, it.X, it.Y) ? Refusal.None : Refusal.TooFar;
         }
@@ -160,7 +168,7 @@ namespace Lantern.Rules
             if (!MobsThere.Has(mob))
                 return false;
             MobState it = MobsThere[mob];
-            return it.Act != MobAct.Hidden && it.Act != MobAct.Thing
+            return it.Act != MobAct.Hidden && it.Act != MobAct.Thing && it.Act != MobAct.Flag
                 && (it.Act != MobAct.Warns || Mob.Of(it.Kind).ChimneyUnder == 0);
         }
 
@@ -185,10 +193,16 @@ namespace Lantern.Rules
                 return;
             }
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayPull(asked, end);
+            if (refusal == Refusal.None && end.To == ThreadTo.Helper && !HelperAt(end).Call(clock))
+                refusal = Refusal.NotYet;
             Guest friend = end.To == ThreadTo.Player && refusal == Refusal.None ? guests[end.Id] : null;
             // It also is their letting go, whatever is said to the pull.
             EndThread(asked.Player, asked.Guest);
-            if (refusal == Refusal.None)
+            if (refusal == Refusal.None && end.To == ThreadTo.LooseEnd)
+                Spin(end.Id, asked.Player);
+            else if (refusal == Refusal.None && end.To == ThreadTo.CamelHead)
+                StopCamel(end.Id, MobAct.Blind);
+            else if (refusal == Refusal.None)
             {
                 if (friend != null)
                 {
@@ -196,10 +210,11 @@ namespace Lantern.Rules
                         EndThread(end.Id, friend);
                     friend.PulledUntil = friend.HeldAgainFrom = clock + PullSeconds + FreeSeconds;
                 }
-                else
+                else if (end.To == ThreadTo.Mob)
                 {
                     mobPulledAt[end.Id] = clock;
                     LetGoOfWall(end.Id);
+                    LetGoOfTaken(end.Id);
                     ComeLoose(end.Id);
                 }
                 // First, so that nothing holds them fast any longer when the pull begins.
@@ -217,6 +232,31 @@ namespace Lantern.Rules
             Finish(asked, refusal);
         }
 
+        // Where a thread that is tied to this ends now, a hook as a body without a size. Null if it is gone.
+        private Body? WhereIs(ThreadEnd end)
+        {
+            Body Hook(float x, float y) => new Body(x, y, 0, 0);
+            switch (end.To)
+            {
+                case ThreadTo.Block:
+                    return ThreadAim.Holds(world, end.Spot, end.Side) is ThreadHold hold ? Hook(hold.X, hold.Y) : (Body?)null;
+                case ThreadTo.Object:
+                    return objects[end.Spot] is WorldObject it && it.Type.HoldsThread ? Hook(it.ThreadX, it.ThreadY) : (Body?)null;
+                case ThreadTo.Lamp:
+                    return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? Hook(lamp.Hook.X, lamp.Hook.Y) : (Body?)null;
+                case ThreadTo.Mob:
+                    return MobsThere.Has(end.Id) ? BodyOf(MobsThere[end.Id]) : null;
+                case ThreadTo.BossPart:
+                    return PartAt(end.Id, end.Part)?.Body;
+                case ThreadTo.Player:
+                    return guests.TryGetValue(end.Id, out Guest friend) && friend.Who != null ? friend.Seen : null;
+                default:
+                    return null;
+            }
+        }
+
+        private Helper HelperAt(ThreadEnd end) => Weapons.Helpers.AllOf(end.Id).FirstOrDefault(one => one.Number == end.Part);
+
         private Refusal MayPull(Asked asked, ThreadEnd end)
         {
             // Of two who pull each other at once only the first does.
@@ -226,9 +266,27 @@ namespace Lantern.Rules
                 return Refusal.TooFar;
             if (end.To == ThreadTo.Player)
                 return MayReachFriend(asked, end.Id);
+            if (end.To == ThreadTo.CamelHead)
+            {
+                if (!camels.TryGetValue(end.Id, out CamelTurn turn) || turn.Caught == null)
+                    return Refusal.NothingThere;
+                Body head = Camel.Head(MobsThere[end.Id]);
+                return MayReachHook(asked, head.X, head.Y);
+            }
+            if (end.To == ThreadTo.LooseEnd)
+                return MaySpin(asked, end.Id);
+            if (end.To == ThreadTo.Helper)
+                return end.Id != asked.Player || HelperAt(end)?.IsOut != true ? Refusal.NothingThere
+                    : asked.There.IsWithin(ThreadMoves.CallsFrom + MobBehind + Hair, HelperAt(end).X, HelperAt(end).Y) ? Refusal.None
+                    : Refusal.TooFar;
             Refusal refusal = MayReachMob(asked, end.Id);
-            // In its attack a pull does nothing to it, and does not count. In a jar it stays where it is.
-            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || IsCaught(end.Id)
+            // It is a hook, and stays where it is.
+            if (refusal == Refusal.None && Mob.Of(MobsThere[end.Id].Kind).IsHook)
+                return Refusal.HoldsNoThread;
+            // In its attack a pull does nothing to it, and does not count.
+            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || MobsThere[end.Id].Act == MobAct.Slides
+                || MobsThere[end.Id].Act == MobAct.Spins || IsCaught(end.Id)
+                || MobsThere[end.Id].Act == MobAct.Noose || MobsThere[end.Id].Act == MobAct.Tight
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }
 
@@ -277,6 +335,9 @@ namespace Lantern.Rules
             guest.Thread = default;
             if (was.IsWake)
                 waking.RemoveAll(hold => hold.Player == player);
+            guest.ThreadBefore = was;
+            guest.ThreadEnded = clock;
+            Weapons.ThreadEnded(player, was, WhereIs(was));
             guest.PassesAt = null;
             if (was.To == ThreadTo.Player && guests.TryGetValue(was.Id, out Guest friend))
                 friend.HeldAgainFrom = Math.Max(friend.HeldAgainFrom, clock + FreeSeconds);

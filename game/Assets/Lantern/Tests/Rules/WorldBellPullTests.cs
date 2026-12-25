@@ -259,5 +259,21 @@ namespace Lantern.Tests.Rules
             Fight(1);
             CollectionAssert.AreEqual(new[] { (9, 33) }, struck);
         }
+
+        [Test]
+        public void TheFlashReachesTheLegsOfAKindShadeAndHitsItOnce()
+        {
+            LampAt(162);
+            Pc first = JoinedHere(8, 160.5f, Armed(ItemKind.BellPull)), second = JoinedHere(9, 161.5f, Armed(ItemKind.BellPull));
+            int bird = Bird(165);
+            Mobs.Set(bird, Mobs[bird].With(60_000));
+            var struck = new List<int>();
+            host.MobStruck += (mob, player, damage) => struck.Add(mob);
+            Fight(0.6);
+            Pulls(first);
+            Pulls(second, after: 0.05);
+            Fight(1);
+            CollectionAssert.AreEqual(new[] { bird }, struck);
+        }
     }
 }

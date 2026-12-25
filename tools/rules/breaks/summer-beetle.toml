@@ -500,3 +500,53 @@ name = "it turns to whom it comes to"
 file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
 old = 'if (MobClimbing.IsNearer(Its, came, At, goalX, goalY))'
 new = 'if (false)'
+
+[[break]]
+name = "clear ice melts behind it"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '!touches.Contains(spot) && world[spot].Kind'
+new = 'world[spot].Kind'
+
+[[break]]
+name = "what is no clear ice any more does not melt"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = ' && world[spot].Kind == BlockKind.ClearIce).ToArray()'
+new = ').ToArray()'
+
+[[break]]
+name = "it touches the corner that it hangs on"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'Touch = 0.15f'
+new = 'Touch = 0.05f'
+
+[[break]]
+name = "gone, it touches nothing"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (Phase != BeetlePhase.Gone)'
+new = 'if (true)'
+
+[[break]]
+name = "what is a little over it is not touched"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'Touch = 0.15f'
+new = 'Touch = 0.25f'
+
+[[break]]
+name = "only clear ice melts"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = 'spots.Where(one => world[one].Kind == BlockKind.ClearIce).ToList()'
+new = 'spots.ToList()'
+
+[[break]]
+name = "what stood on clear ice falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = 'objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)).Distinct().ToArray()'
+new = 'new Chunk[0]'
+
+[[break]]
+name = "everybody hears of what melted"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = '''
+                Tell((new[] { spot }, letGo));
+'''
+new = ''

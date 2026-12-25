@@ -287,7 +287,7 @@ new = 'it.Act != MobAct.Hidden'
 [[break]]
 name = "a Guest is told of a thing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.InJar)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Along)'
 new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
 
 # ---- The Chimney Mole
@@ -489,8 +489,8 @@ new = 'ItemKind.OneMoreCoat or ItemKind.SnowRoller'
 [[break]]
 name = "the Fingernails are Ticking"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,'
-new = ' or ItemKind.RoundEyes => Rarity.Ticking,'
+old = ' or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,'
+new = ' or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,'
 
 [[break]]
 name = "the way of a big Mob asks for two rows only"
@@ -639,5 +639,5 @@ new = 'damage, helper.Body, null, helper'
 [[break]]
 name = "the Kettle goes for what cannot be hit"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = 'Body: BodyOf(MobsThere[mob])))'
-new = 'Body: (Body?)RoomOf(MobsThere[mob])))'
+old = 'Body? body = BodyOf(it);'
+new = 'Body? body = it.Room;'

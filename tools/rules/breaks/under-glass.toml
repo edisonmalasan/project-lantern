@@ -27,8 +27,8 @@ new = 'target.Touches(X, Y, WeaponHost.TargetRadius)'
 [[break]]
 name = "it is Quiet"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.UnderGlass => Rarity'
-new = ' => Rarity'
+old = 'or ItemKind.UnderGlass or'
+new = 'or'
 
 [[break]]
 name = "Old Hush does not give the glass"
@@ -166,7 +166,7 @@ new = 'it.Line.Moves'
 [[break]]
 name = "one in its pipe is caught or plain"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
-old = ' || it.Line.Moves == MobMoves.Pipes)'
+old = ' || it.Line.Moves == MobMoves.Pipes'
 new = ')'
 
 [[break]]
@@ -387,20 +387,14 @@ new = ''
 [[break]]
 name = "a jar may sit on a Snare"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'if (on.On == HitOn.Snare)'
-new = 'if (false)'
+old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
+new = 'if (on.On == HitOn.Roller)'
 
 [[break]]
 name = "a jar may have any number of hits"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = 'ReadUpTo(reader, UnderGlass.Rings)'
 new = 'reader.ReadByte()'
-
-[[break]]
-name = "the acts between are taken"
-file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'act > MobAct.Bare && act < MobAct.InJar'
-new = 'false'
 
 # ---- Dragging it by a thread
 
@@ -554,8 +548,88 @@ new = 'side < 0);'
 name = "a dragged jar pushes whoever attacks"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
 old = '''
- || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes
+ || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along || Camel.IsAttack(it.Act)
 '''
 new = '''
 
 '''
+
+[[break]]
+name = "a jar outlives the Loose End's shape"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = '''
+            jars.Gone(HitTarget.Mob(mob));
+'''
+new = ''
+
+[[break]]
+name = "one in a jar can be spun"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = 'if (IsCaught(mob) || taken.ContainsKey(mob)'
+new = 'if (taken.ContainsKey(mob)'
+
+[[break]]
+name = "one in a jar runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '|| IsCaught(mob) || taken'
+new = '|| taken'
+
+[[break]]
+name = "the hook and the open bat are caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = ' || it.Line.Moves == MobMoves.Hangs)'
+new = ')'
+
+[[break]]
+name = "a spinning one is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp'
+new = 'it.Act == MobAct.BuildsUp'
+
+[[break]]
+name = "one that builds itself up is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp'
+new = 'it.Act == MobAct.Spins'
+
+[[break]]
+name = "the glass falls on the wound pot"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass'
+new = 'if (Weapons.BlowOf(asked.Player, hit.Use) is Blow glass'
+
+[[break]]
+name = "a ring misses the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'in WhatHelpersSee(at)'
+new = 'in WhatHelpersSee()'
+
+[[break]]
+name = "a dragged jar goes through the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'in WhatHelpersSee(room)'
+new = 'in WhatHelpersSee()'
+
+[[break]]
+name = "the lamps flash past the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = '.SelectMany(WithLegs)'
+new = ''
+
+[[break]]
+name = "the trails leave one in its jar"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = 'MobAct.Rests or MobAct.InJar or'
+new = 'MobAct.Rests or'
+
+[[break]]
+name = "a jar may sit on a ball"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
+new = 'if (on.On == HitOn.Snare)'
+
+[[break]]
+name = "the Bell Pull is Steel"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark'
+new = 'HandStyle.Scatter => WeaponClass.Spark'

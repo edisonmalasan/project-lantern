@@ -7,18 +7,20 @@ namespace Lantern.Rules
         Boss = 2,
         BossPart = 3,
         /// <summary>What holds a friend fast.</summary>
-        Snare = 4
+        Snare = 4,
+        /// <summary>A ball of a Snow Roller that lies there, anybody's: it rolls on (RollerBall).</summary>
+        Roller = 5
     }
 
     /// <summary>Whom or what a hit is on: a kind and a number, so that a new Mob or boss changes nothing here.</summary>
     public readonly struct HitTarget
     {
         public readonly HitOn On;
-        /// <summary>The Mob's number, or the boss's; of a Snare the number of the boss whose it is.</summary>
+        /// <summary>The Mob's number, or the boss's; of a Snare the number of the boss whose it is, of a Roller that in WorldGuest.Rollers.</summary>
         public readonly int Number;
 
         /// <summary>
-        /// Of a Boss Part: which one, if the boss has several (BossPart.Number). 0 is the one that BossState.PartHealth is of.
+        /// Of a Mob: 0 unless it has several parts (KindShade.Part). Of a Boss Part: which one, if the boss has several (BossPart.Number). 0 is the one that BossState.PartHealth is of.
         /// </summary>
         public readonly byte Part;
 
@@ -29,10 +31,11 @@ namespace Lantern.Rules
             Part = part;
         }
 
-        public static HitTarget Mob(int mob) => new HitTarget(HitOn.Mob, mob);
+        public static HitTarget Mob(int mob, byte part = 0) => new HitTarget(HitOn.Mob, mob, part);
         public static HitTarget Boss(int boss) => new HitTarget(HitOn.Boss, boss);
         public static HitTarget BossPart(int boss, byte part = 0) => new HitTarget(HitOn.BossPart, boss, part);
         public static HitTarget Snare(int boss) => new HitTarget(HitOn.Snare, boss);
+        public static HitTarget Roller(int ball) => new HitTarget(HitOn.Roller, ball);
 
         /// <summary>What a piece that follows nobody is aimed at.</summary>
         public bool IsNobody => On == 0;

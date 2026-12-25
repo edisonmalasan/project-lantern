@@ -40,13 +40,23 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
+            if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
+                return;
             bool coinsOnly = LeavesCoinsOnly(it, byHelper);
+            var participants = takingPart.Distinct().ToList();
+            if (!LastHalf(mob, participants))
+                participants.Clear();
+            bool last = LastTrack(mob, participants, out var earlier);
             GiveBack(mob);
-            foreach (int player in takingPart.Distinct().ToList())
+            foreach (int player in participants.Concat(earlier))
             {
                 if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
                     continue;
-                Loot loot = MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player), coinsOnly);
+                BadLuck misses = guest.Who.Finds.BadLuck;
+                Loot loot = earlier.Contains(player) ? new Loot()
+                    : MobDrops.Roll(it.Kind, it.Inside, trail, misses, rolls, luck(player), coinsOnly);
+                if (last && !coinsOnly)
+                    MobDrops.AddPackReward(loot, misses, rolls, luck(player));
                 Takes(guest, loot);
                 guest.Send(Messages.Write(MessageKind.Got, writer =>
                 {
@@ -161,8 +171,15 @@ namespace Lantern.Rules
 
         private void Remove(int mob, MobEnd how)
         {
+            ReleaseCamel(mob);
+            camels.Remove(mob);
+            halves.Remove(mob);
             MobsThere.Remove(mob);
+            if (tracks.Remove(mob, out TrackPack pack))
+                pack.Gone(mob, clock);
+            ShadeGone(mob);
             mobPulledAt.Remove(mob);
+            spunAt.Remove(mob);
             oaks.Remove(mob);
             rolled.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
@@ -182,7 +199,7 @@ namespace Lantern.Rules
         private void MobActs(int mob)
         {
             MobStrikes(mob);
-            if (!CanBeHeld(mob))
+            if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)
                 EndThreadsOn(ThreadEnd.OnMob(mob));
             foreach (Guest guest in Everybody())
                 if (guest.Mobs.ContainsKey(mob))
@@ -199,6 +216,8 @@ namespace Lantern.Rules
                 writer.Write(mob);
                 Messages.Write(writer, it);
             }));
+            if (it.Act == MobAct.Tight && camels.TryGetValue(mob, out CamelTurn turn) && turn.Caught is double since)
+                TellNoose(guest, mob, turn.Player, since, true);
         }
 
         private void TellMobs(Guest guest)

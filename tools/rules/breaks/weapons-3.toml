@@ -75,8 +75,8 @@ new = 'public void Clear() { }'
 [[break]]
 name = "a swing hits an open target harder"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'int damage = Doors.Raised(enemy, power.Damage, now);'
-new = 'int damage = power.Damage;'
+old = 'int damage = Doors.Raised(enemy, own, now);'
+new = 'int damage = own;'
 
 [[break]]
 name = "a Doorknocker knocks"

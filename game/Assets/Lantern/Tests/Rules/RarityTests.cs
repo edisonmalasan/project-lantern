@@ -73,7 +73,7 @@ namespace Lantern.Tests.Rules
                     weapons.Add(special.Groups[1].Value, Enum.GetValues(typeof(Rarity)).Cast<Rarity>()
                         .First(rarity => rarity > Rarity.Quiet && Odds.OfSpecial(rarity).B == int.Parse(special.Groups[2].Value)));
             // So do those of the lands: "Special: *One More Coat* (to wear: ...), 1 in 25".
-            foreach (Match special in Regex.Matches(Sheets.Read("docs/sandbox/first-lands-mobs.md"), @"Special: \*([^*]+)\*[^|*]*?,? 1 in (\d+)"))
+            foreach (Match special in Regex.Matches(Sheets.Read("docs/sandbox/first-lands-mobs.md"), @"(?:Special: |; )\*([^*]+)\*[^|*]*?,? 1 in (\d+)"))
                 if (!weapons.ContainsKey(special.Groups[1].Value.TrimEnd(',')))
                     weapons.Add(special.Groups[1].Value.TrimEnd(','), Enum.GetValues(typeof(Rarity)).Cast<Rarity>()
                         .First(rarity => rarity > Rarity.Quiet && Odds.OfSpecial(rarity).B == int.Parse(special.Groups[2].Value)));

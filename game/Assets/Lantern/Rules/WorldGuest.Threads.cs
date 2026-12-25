@@ -24,6 +24,31 @@ namespace Lantern.Rules
         /// <summary>What this player's own thread is tied to. It is so at once, before the Host has said yes.</summary>
         public ThreadEnd Held { get; private set; }
 
+        // What Held was before.
+        private ThreadEnd heldBefore;
+
+        /// <summary>
+        /// This blow with what the player's thread adds to it (ThreadMoves), as the Host will most likely have it. Show that
+        /// one, and give it to Use. The speed is in Blocks a second; sinceLetGo: how long ago they let go, 0 while they hang.
+        /// </summary>
+        public Blow OnThread(Blow blow, float movesX, float movesY, double sinceLetGo = 0)
+        {
+            ThreadEnd end = Held.IsNothing ? heldBefore : Held;
+            bool isLive = !Held.IsNothing;
+            return Weapon.Find(blow.Weapon) is Weapon weapon && weapon.Class != WeaponClass.Spark
+                ? ThreadMoves.Allowed(blow.On(end, movesX, movesY), weapon.Class, isLive,
+                    isLive || !end.IsNothing && sinceLetGo <= ThreadMoves.Lately)
+                : blow;
+        }
+
+        /// <summary>
+        /// The same for a Spark, whose light runs along the thread. The end: where this PC draws it. aim: where the mouse or the
+        /// right stick points, 0 and 0 for neither. If ThreadSpark.Runs then says yes, let it run by ThreadSpark.Part.
+        /// </summary>
+        public Blow AlongThread(Blow blow, float endX, float endY, float aimX = 0, float aimY = 0) =>
+            Held.IsNothing || !ThreadSpark.MayRun(blow) || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY) ? blow
+            : blow.Towards(endX - blow.X, endY - blow.Y).On(Held, 0, 0);
+
         /// <summary>Held is nothing now, though the player did not let go.</summary>
         public event Action<ThreadLoss> ThreadLost;
 
@@ -36,11 +61,16 @@ namespace Lantern.Rules
         /// <summary>This friend is no longer pulled.</summary>
         public event Action<int> PullOver;
 
-        /// <summary>The thread took hold of this, after ThreadAim or a hook's rules chose it. An older one ends.</summary>
+        /// <summary>
+        /// The thread took hold of this, after ThreadAim or a hook's rules chose it. An older one ends. A Helper is never held:
+        /// wait for the end of the tap and say Pull.
+        /// </summary>
         public Refusal Hold(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.IsNothing)
+            if (!IsIn || end.IsNothing || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead)
                 return Refusal.NothingThere;
+            if (end.To == ThreadTo.Helper)
+                return Refusal.HoldsNoThread;
             end = WakeEnd(end);
             if (end.IsWake && WakeAim(player) == null)
                 return Refusal.HoldsNoThread;
@@ -60,14 +90,31 @@ namespace Lantern.Rules
             Ask(MessageKind.LetGo, player, writer => { });
         }
 
-        /// <summary>In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees.</summary>
+        /// <summary>
+        /// In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees. A tap on this player's own
+        /// Helper calls it.
+        /// </summary>
         public Refusal Pull(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob)
+            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.CamelHead && end.To != ThreadTo.Helper)
                 return Refusal.NothingThere;
+            if (end.To == ThreadTo.Helper && MayCall(end, player) is Refusal why && why != Refusal.None)
+                return why;
             HoldNothing();
             Ask(MessageKind.Pull, player, writer => Messages.Write(writer, end));
             return Refusal.None;
+        }
+
+        // As this PC sees it. The Host does not ask again whether something is between: it has the Helper elsewhere by then.
+        private Refusal MayCall(ThreadEnd end, Body player)
+        {
+            if (end.Id != Player || !helpersOut.Any(one => one.Owner == end.Id && one.Number == end.Part))
+                return Refusal.NothingThere;
+            HelperState helper = helpersOut.First(one => one.Owner == end.Id && one.Number == end.Part);
+            return helper.Mood != HelperMood.Walks && helper.Mood != HelperMood.Butts ? Refusal.NotYet
+                : !player.IsWithin(ThreadMoves.CallsFrom, helper.X, helper.Y) ? Refusal.TooFar
+                : CellCast.First(World, player.X, player.Y, helper.X, helper.Y, 0, platformsStop: false) != null ? Refusal.HoldsNoThread
+                : Refusal.None;
         }
 
         /// <summary>
@@ -87,6 +134,8 @@ namespace Lantern.Rules
 
         private void HoldNothing()
         {
+            if (!Held.IsNothing)
+                heldBefore = Held;
             Held = default;
             heldNumber = 0;
             wasCut = false;

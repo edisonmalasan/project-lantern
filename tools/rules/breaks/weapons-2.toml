@@ -163,8 +163,8 @@ new = '_ = 0;'
 [[break]]
 name = "a stone bats no stone"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'weapon.Style == HandStyle.Throw || made.Blow.IsBig'
-new = 'made.Blow.IsBig'
+old = 'weapon.Style is HandStyle.Throw or HandStyle.Roll || ThreadSpark'
+new = 'weapon.Style is HandStyle.Roll || ThreadSpark'
 
 [[break]]
 name = "a refused use bats nothing"
@@ -746,9 +746,9 @@ new = 'if (false)'
 name = "who leaves takes their lamp"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = '''
-ForgetStones(player);
+ForgetRolls(player);
             Lamps.Remove(player);'''
-new = 'ForgetStones(player);'
+new = 'ForgetRolls(player);'
 
 [[break]]
 name = "nothing is planted into what stands there"
@@ -871,8 +871,8 @@ name = "old stones go without a throw"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = '''
 ClearStones(now);
-            if (!attackers'''
-new = 'if (!attackers'
+            ClearRolls(now);'''
+new = 'ClearRolls(now);'
 
 [[break]]
 name = "the other PCs get what was accepted"

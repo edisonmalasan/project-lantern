@@ -122,14 +122,26 @@ namespace Lantern.Rules
         Claw = 114,
         HoldYourBreath = 115,
         SummerGem = 116,
-        // 117 to 122 are given out as well.
+        ThumbSkates = 117,
+        Icicle = 118,
+        // 119 is given out as well.
+        BucketAndSpade = 120,
+        Bandage = 121,
+        ShoppingList = 122,
         StoneWall = 123,
         TimberWall = 124,
         BrickWall = 125,
         GlassWall = 126,
-        // 127 to 131 are given out as well.
+        Bone = 127,
+        ThighBone = 128,
+        StripedSkin = 129,
+        LongBone = 130,
+        ParasolHat = 131,
         BellPull = 132,
-        UnderGlass = 133
+        UnderGlass = 133,
+        Sacking = 134,
+        WoodenHead = 135,
+        CamelSpit = 136
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -274,16 +286,27 @@ namespace Lantern.Rules
             new Item(ItemKind.Claw, "Claw", ItemGroup.Material, 2, Many),
             new Item(ItemKind.HoldYourBreath, "Hold Your Breath", ItemGroup.Other, 2, Some),
             new Item(ItemKind.SummerGem, "Summer gem", ItemGroup.Material, 2, Many),
-            // Not here yet: 117 to 122.
-            null, null, null, null, null, null,
+            new Item(ItemKind.ThumbSkates, "Thumb Skates", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.Icicle, "Icicle", ItemGroup.Weapon, 2, Some),
+            // Not here yet: 119.
+            null,
+            new Item(ItemKind.BucketAndSpade, "Bucket and Spade", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.Bandage, "Bandage", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.ShoppingList, "Shopping List", ItemGroup.Other, 2, Some),
             new Item(ItemKind.StoneWall, "Stone back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltStone),
             new Item(ItemKind.TimberWall, "Timber back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltTimber),
             new Item(ItemKind.BrickWall, "Brick back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltBrick),
             new Item(ItemKind.GlassWall, "Glass back wall", ItemGroup.Block, 1, Many, wall: WallKind.BuiltGlass),
-            // Not here yet: 127 to 131.
-            null, null, null, null, null,
+            new Item(ItemKind.Bone, "Bone", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.ThighBone, "Thigh Bone", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.StripedSkin, "Striped skin", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.LongBone, "Long bone", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.ParasolHat, "Parasol Hat", ItemGroup.Other, 2, Some),
             new Item(ItemKind.BellPull, "Bell Pull", ItemGroup.Weapon, 2, Some),
-            new Item(ItemKind.UnderGlass, "Under Glass", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.UnderGlass, "Under Glass", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.Sacking, "Sacking", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.WoodenHead, "Wooden Head", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.CamelSpit, "Camel Spit", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -299,9 +322,10 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
-                or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
+                or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
-                or ItemKind.HoldYourBreath or ItemKind.UnderGlass => Rarity.Chiming,
+                or ItemKind.HoldYourBreath or ItemKind.Icicle or ItemKind.ThighBone
+                or ItemKind.UnderGlass or ItemKind.WoodenHead or ItemKind.CamelSpit => Rarity.Chiming,
             ItemKind.BellPull => Rarity.Striking,
             _ => Rarity.Quiet
         };

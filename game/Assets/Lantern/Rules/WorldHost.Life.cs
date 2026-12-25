@@ -102,6 +102,9 @@ namespace Lantern.Rules
                 return;
             guest.Fight = guest.Seen is Body there ? FightAt(there) : null;
             guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
+            Weapons.Marks.Falls(player);
+            LetGoOfTakenBy(player);
+            LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);
             Fell?.Invoke(player);
@@ -160,7 +163,7 @@ namespace Lantern.Rules
         private void MobStrikes(int mob)
         {
             MobState it = MobsThere[mob];
-            if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
+            if (it.Act == MobAct.Strikes || it.Act == MobAct.Slides || it.Act == MobAct.Hops)
                 dangers[HurtBy.Mob(mob, it)] = (it.Line, null, clock, 0);
         }
 

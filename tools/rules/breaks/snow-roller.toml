@@ -1,0 +1,366 @@
+# The Snow Roller (#64), docs/sandbox/ticket-land-weapons.md section 3. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a ball does not grow"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'GrowsBy = 0.125f'
+new = 'GrowsBy = 0f'
+
+[[break]]
+name = "it grows once more"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'Steps = 8'
+new = 'Steps = 9'
+
+[[break]]
+name = "on Snow it goes no further"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = '? FarOnSnow'
+new = '? FarAcross'
+
+[[break]]
+name = "a thread counts for nothing"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = ' + blow.MovesX))'
+new = ' + 0))'
+
+[[break]]
+name = "a thread makes it as fast as it likes"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'Math.Max(-Fastest, Math.Min(Fastest, way * Weapon.SnowRoller.Of(1).Speed + blow.MovesX))'
+new = 'way * Weapon.SnowRoller.Of(1).Speed + blow.MovesX'
+
+[[break]]
+name = "aimed straight up it always goes to the right"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'blow.FacesLeft ? -1 : 1'
+new = '1'
+
+[[break]]
+name = "with no speed it hurts whoever stands there"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'if (Speed == 0 || !(from <= to))'
+new = 'if (!(from <= to))'
+
+[[break]]
+name = "falling it hurts"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'if (!falls && body.Touches'
+new = 'if (body.Touches'
+
+[[break]]
+name = "lying there it hurts"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = '''
+to = Math.Min(to, Lies);
+            if (Speed'''
+new = 'if (Speed'
+
+[[break]]
+name = "it falls from any height"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'if (feet - row > 1 + Body.Touch || '
+new = 'if ('
+
+[[break]]
+name = "on a half Block it starts in it"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'feet = ++top;'
+new = 'feet = top;'
+
+[[break]]
+name = "it falls down no step"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'if (!IsCarried(world, first, last, row - 1) || '
+new = 'if (true || '
+
+[[break]]
+name = "at a gap it lies over nothing"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'Ends(rolled - 2 * Body.Touch, Steps)'
+new = 'Ends(rolled, Steps)'
+
+[[break]]
+name = "it grows where there is no room"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'larger > wide && !HasRoom(world, objects, left, right, row, larger)'
+new = 'false'
+
+[[break]]
+name = "where it could not grow it has grown"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'return Ends(grows, grown);'
+new = 'return Ends(grows, Steps);'
+
+[[break]]
+name = "it rolls through walls"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = '!HasRoom(world, objects, last + 1, last + 1, row, wide)'
+new = 'false'
+
+[[break]]
+name = "it rolls through a shut door"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = ' || objects.IsShutDoor(SpotAt(column, y))'
+new = ''
+
+[[break]]
+name = "its way back is not made anew"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'return Same(GoesOn(world, objects, rolled, StepsAt(now) - StartSteps, drops));'
+new = 'return this;'
+
+[[break]]
+name = "every step it is another ball"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = ' ? this : other;'
+new = ' ? other : other;'
+
+[[break]]
+name = "Snow that is gone behind it stops it sooner"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'goesFor > 0 ? goesFor'
+new = 'false ? goesFor'
+
+[[break]]
+name = "with others on it it forgets how far it goes"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = '{ goesFor = goesFor }'
+new = '{ }'
+
+[[break]]
+name = "it lies there for ever"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = '''
+if (now >= Until)
+                return null;'''
+new = ''
+
+[[break]]
+name = "without ground it lies in the air"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = '(int)Math.Round(feet)) ? this : null;'
+new = '(int)Math.Round(feet)) ? this : this;'
+
+[[break]]
+name = "it carries nobody"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'if (now < Lies || now >= Until)'
+new = 'if (true)'
+
+[[break]]
+name = "it carries before it lies"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'if (now < Lies || now >= Until)'
+new = 'if (now >= Until)'
+
+[[break]]
+name = "sent on it is small again"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'StepsAt(now), Steps, 0,'
+new = '0, Steps, 0,'
+
+[[break]]
+name = "sent on it always goes to the right"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'right ? speed : -speed'
+new = 'speed'
+
+[[break]]
+name = "whom it takes along is inside it"
+file = "game/Assets/Lantern/Rules/RollerBall.cs"
+old = 'Way * (WideAt(now) + line.Width) / 2'
+new = '0'
+
+[[break]]
+name = "one it hit it hits again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = 'if (run.Struck.Contains(enemy))'
+new = 'if (false)'
+
+[[break]]
+name = "every hit of it gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = 'run.Struck.Count == 0 ? 1 : 0'
+new = '1'
+
+[[break]]
+name = "it hits at any distance"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = '!(RollGap(ball, target, time - Look, time + Ahead) <= Beyond)'
+new = 'false'
+
+[[break]]
+name = "it hits long after"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = 'if (!(now - time <= Late) || Math.Min(time, now + Ahead) > ball.Lies + Ahead)'
+new = 'if (false)'
+
+[[break]]
+name = "a broken off ball is still known"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '            rolls.Remove((player, use));'
+new = ''
+
+[[break]]
+name = "one use sends a ball on again and again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = 'made.SentOn.Contains(ball) || '
+new = ''
+
+[[break]]
+name = "a ball is sent on from anywhere"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = 'if (!CanReach(player, made, room, world, now))'
+new = 'if (false)'
+
+[[break]]
+name = "nobody hears that there is no ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '''
+                TellEverybody(AboutRoller(number, blow.Player, blow.Use));
+                return;'''
+new = '                return;'
+
+[[break]]
+name = "four of one player lie there"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'theirs.Count >= RollerBall.MostOfOne'
+new = 'theirs.Count > RollerBall.MostOfOne'
+
+[[break]]
+name = "the oldest of anybody goes"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '.Where(one => one.Value.Ball.Maker == blow.Player).Select'
+new = '.Select'
+
+[[break]]
+name = "a rolling one is sent on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'clock < one.Ball.Lies || clock >= one.Ball.Until'
+new = 'clock >= one.Ball.Until'
+
+[[break]]
+name = "a ball sends itself on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'one.Ball.Maker == asked.Player && one.Ball.Use == hit.Use'
+new = 'false'
+
+[[break]]
+name = "it always rolls away to the right"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = ': from < x, clock)'
+new = ': true, clock)'
+
+[[break]]
+name = "whoever sends it on has not helped"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'if (next.Maker != asked.Player)'
+new = 'if (false)'
+
+[[break]]
+name = "sent on it hurts nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'if (now.Run > 0)'
+new = 'if (false)'
+
+[[break]]
+name = "sent on it hits one in every step"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '                one.Struck.Add(enemy);'
+new = ''
+
+[[break]]
+name = "a small one takes Mobs along"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '!ball.IsFullAt(Math.Min(at, clock)) || '
+new = ''
+
+[[break]]
+name = "it keeps them as long as it rolls"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'Math.Min(ball.Lies, clock + RollerBall.TakesFor)'
+new = 'ball.Lies'
+
+[[break]]
+name = "whom it takes along stays behind"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '''
+                    (float x, float y) = one.Ball.RiderAt(MobsThere[mob].Line, clock);
+                    CarriesTo(mob, one.Taker, x, y);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears whom it takes along"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'if (riders.SequenceEqual(one.Ball.Riders))'
+new = 'if (true)'
+
+[[break]]
+name = "a ball stays when its maker starts again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '                RemoveRollersOf(player);'
+new = ''
+
+[[break]]
+name = "whoever leaves leaves theirs"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '            RemoveRollersOf(player);'
+new = ''
+
+[[break]]
+name = "broken off it rolls all the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '            RemoveRollerOf(asked.Player, use);'
+new = ''
+
+[[break]]
+name = "whoever comes later knows none"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '''
+            foreach (KeyValuePair<int, Rolling> one in rollers)
+                guest.Send(AboutRoller(one.Key, one.Value.Ball.Maker, one.Value.Ball.Use));'''
+new = ''
+
+[[break]]
+name = "nobody steps them"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '            StepRollers();'
+new = ''
+
+[[break]]
+name = "a Guest keeps what is gone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Roller.cs"
+old = '                rollers.Remove(number);'
+new = ''
+
+[[break]]
+name = "Snow beside it counts"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = 'world[ground].Kind == BlockKind.Snow;'
+new = '(world[ground].Kind == BlockKind.Snow || world[new Spot(ground.X + 1, ground.Y)].Kind == BlockKind.Snow);'
+
+[[break]]
+name = "Ice counts as Snow"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = 'world[ground].Kind == BlockKind.Snow;'
+new = 'world[ground].Kind is BlockKind.Snow or BlockKind.Ice;'
+
+[[break]]
+name = "it is Steel"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot'
+new = 'HandStyle.Shoot => WeaponClass.Shot'
+
+[[break]]
+name = "a ball sent on rolls between the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'in WhatHelpersSee(new Body(hereX, hereFeet + hereWide / 2, hereWide, hereWide))'
+new = 'in WhatHelpersSee()'
+
+[[break]]
+name = "a lamp says which way a ball rolls on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'if (hit.Piece != 0 && blow?.Weapon == ItemKind.BellPull)'
+new = 'if (false)'

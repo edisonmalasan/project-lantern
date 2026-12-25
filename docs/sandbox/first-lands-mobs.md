@@ -37,14 +37,10 @@ The rules for every Mob hold: [three signs before an attack, touching does not h
 
 ### Which come, and how often
 
-Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They move into that table when their Mobs are in the rules,** because a test compares the two.
+Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They move into that table when their Mobs are in the rules,** because a test compares the two. Those of the Whitewood are there.
 
 | Land | List | Mobs and their shares |
 |---|---|---|
-| Whitewood | day | Frost Gulp 60, Seven Coats 40 |
-| Whitewood | night | Frost Gulp 30, Still Coming 40, Nine Breaths 30 |
-| Whitewood | below | Umbrella Bat 60, Frost Gulp 40 |
-| Whitewood | rare | Summer Beetle: below |
 | Singing Dunes | day | Sand Gulp 70, Kind Shade 30 |
 | Singing Dunes | night | Sand Gulp 25, Nobody's Tracks 40, Pantomime Camel 35 |
 | Singing Dunes | below | Loose End 70, Sand Gulp 30 |
@@ -54,7 +50,6 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Weather | Joins with its share |
 |---|---|
-| Snowfall, Whitewood | Nine Breaths 20: in snowfall it comes by day too |
 | Sandstorm, Dunes | Nobody's Tracks 30, the same |
 
 **At most one near a player:** Nine Breaths, Kind Shade, one pack of Nobody's Tracks. A pack counts as three and comes only if there is room for three.
@@ -131,12 +126,25 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Hangs | From a ceiling of stone or ice, 4 to 14 above the ground, two or three together among real icicles. **Real ones drip, it does not** |
-| The warning | Somebody is within 1.5 to the side below it: it trembles, rings, and its point glows: 0.6 s |
-| **It falls** | Straight, at 20, hurts once. Then it sticks in the ground for 2 s, shut |
-| **While it sticks** | It is a hook for the thread and a step 1.2 high. It can be hit |
-| Then | It opens, flies up at 6 to the nearest ceiling within 12, and hangs again. In flight it hurts nobody. No ceiling: it flies to and fro, 4 up, until it is hit or finds one |
+| Hangs | Two or three together among real icicles. **Real ones drip, it does not.** The ceiling must be stone, hard stone or ice, natural or placed. Clear ice and other materials do not count. Measure **4 to 14** from the underside of the ceiling to the first surface below that carries feet, including a Platform. Both limits count |
+| **How many come** | After the first bat finds a perch, the Host tries to add one or two more with equal chances. Choose each in turn at random from the remaining legal perches. Each must pass the [usual checks](mob-numbers.md#where-and-when-a-new-mob-comes) for lamps, every player's screen and nearby Mob limits, counting the bats already chosen. Stop when no perch qualifies, even if only the first bat fits |
+| **How far apart** | Each extra bat hangs within 5 columns of the first and at most 2 Blocks higher or lower. Keep every pair at least 2 columns apart, centre to centre. With a first bat in column 20, columns 15 and 17 can both join it. If 15 is taken, 16 cannot. Each bat warns and falls independently |
+| The warning | A standing player below it, in clear view and on whose screen it appears, sets it off. Measure from its point to the player's middle, up to 1.5 to either side and 12 down. It trembles, rings and its point glows for **0.6 s**. It stays over the same Spot even if the player moves |
+| **It falls** | Straight down at 20 to the first surface that carries feet. **Only a full warning makes the fall hurt.** The falling point hits each player once for 26. If the ceiling Block goes before release, even during the warning, it falls at once without hurting anybody |
+| **While it sticks** | After either fall it stays shut for **2 s**. It can be hit. Its top is a step 1.2 high and a hook. Hold to swing. A tap never pulls the bat. With [the Reel](world.md#the-reel-step-2) you fly to the hook as usual. No thread takes it while it hangs, warns, falls or flies |
+| **When it opens** | It needs room for the open body, 1.6 wide and 0.8 high. If the 2 s end in a shaft 1 wide, the hook and step stay until it fits. Open as soon as there is room, without another wait. Opening or defeat ends the step and every thread on it together |
+| Support dug away | The step and hook go at once. Open immediately if there is room. Otherwise fall shut without hurting anybody and stick for a fresh 2 s on landing |
+| **Flying up** | Fly at 6 to the nearest suitable ceiling within 12 and hang again. A hit on the way up still takes health. If it survives, it keeps going. If that ceiling goes, look again. Flight never hurts anybody |
+| **No ceiling** | Fly to and fro at 6, aiming for a height of 4 above where it opened. Stay within 4 to either side of that place. Turn sooner at a wall. Keep looking for a ceiling throughout. On finding one, fly to it at once |
+| Hit while searching | If it survives and is free to move, it shuts and falls straight from there, harmlessly. It sticks for 2 s as usual. So you can bring down a step for a friend |
+| **Stay There** | Deals its usual damage. It never pushes the bat or pins it to a wall, even if the bat reaches a wall within 0.5 s. A searching bat still drops as above. A surviving bat in the ground keeps its hook, riders and remaining time |
+| **Sticky head of Pond on a Stick** | Deal damage first. Only an open bat in flight can become *Stuck*, whether searching or flying to a ceiling. While Stuck it stays open in place for 3 s. This takes priority over dropping when hit. Further hits still hurt but cannot make it drop or extend the hold. Resume flight when free, looking again if the ceiling went away. The usual 6 s between holds applies |
+| **Shut bat** | While hanging, warning, falling or sticking in the ground it cannot become *Stuck*. No hold is saved for later. A surviving bat keeps its warning, fall or step unchanged. A killing hit always ends the hook and step at once |
 | Drops | 1 ice. Special: *Icicle*, the weapon, 1 in 25 |
+
+**Tests for #85.** A Platform 4 below the ceiling counts even though the point hangs lower. At 14 it still counts, at 3 or 15 there is no perch. Replace ice with clear ice and the perch is gone. Dig the ceiling at 0.59 s and take no damage. Leave it in place and two players in the path each take 26 once. In a narrow shaft two threads still hold after 2 s. Widen it and both let go. Dig the floor after 1 s with and without room to open. Hit a searching bat and stand under it safely. Hit one flying to a ceiling and it keeps flying.
+
+**Weapon tests.** With a friend swinging from a bat beside a wall, hit it with *Stay There* for 12. It has 8 left, the thread holds and the bat opens on time. A second hit before it opens beats it and releases the friend. The sticky head deals 36, enough to beat a fresh bat of 20. Test the surviving case separately by applying *Stuck* directly in both flight states. At 2.99 s the bat is still there. At 3 s it can fly again without a delayed drop.
 
 ### Summer Beetle
 
@@ -399,5 +407,5 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 - **Kind Shade may be used as a doctor.** 12 health for a visit, and 30 s until the next: watch it.
 - **Three Mobs fall from the ceiling** in Whitewood and Caverns together. Each shows itself before (no drip, lamps, a ring), but too many of them would make everybody look up all the time. The shares of the bat may have to go down.
 - **Stage 2 beside the start.** If new players die in the snow at once, the first 40 columns of each land get the Meadow's numbers.
-- **Materials without a use yet:** ice, fur, white hide, striped skin, sacking, bandage, dripstone, crystal, leather, summer gem, and the special things. Their recipes come with ticket 2j; until then they are not in `tools/recipes.json`.
+- **Uses of materials** are in [ticket 2j](ticket-land-weapons.md#8-make-and-use-the-finds). Copy each recipe with its Item.
 - **Names** are working names and not searched.

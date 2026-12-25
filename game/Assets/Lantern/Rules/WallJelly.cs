@@ -79,7 +79,8 @@ namespace Lantern.Rules
         {
             Jelly jelly = all[mob];
             // Its warning shows where the attack will be.
-            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || now < jelly.PushedAt + PushEvery
+            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides
+                || Camel.IsAttack(it.Act) || now < jelly.PushedAt + PushEvery
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
                 return null;
             jelly.PushedAt = now;
@@ -91,7 +92,7 @@ namespace Lantern.Rules
         /// it is not pushed.
         /// </summary>
         public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now) =>
-            !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes
+            !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along || Camel.IsAttack(it.Act)
                 ? (MobPush?)null
                 : new MobPush(it.X, FarthestX(world, objects, it, right), right, now);
 
@@ -100,6 +101,7 @@ namespace Lantern.Rules
         {
             Jelly jelly = all[mob];
             if (jelly.Hanging != null || !IsFresh(jelly, now) || now < jelly.HungAt + Again || !stops.MayStop(mob, now)
+                || it.Act == MobAct.BuildsUp || it.Act == MobAct.Spins
                 || !CanBeMoved(world, it) || !IsAtAWall(world, objects, it))
                 return false;
             jelly.HungAt = now;
@@ -126,16 +128,20 @@ namespace Lantern.Rules
         // Nothing moves a large one.
         private static bool CanBeMoved(World world, MobState it)
         {
+            // An Umbrella Bat moves itself, and may be the hook that somebody swings from.
             Mob mob = it.Line;
-            return mob.IsSmall && CanBeStopped(world, it);
+            return mob.IsSmall && mob.Moves != MobMoves.Hangs && CanBeStopped(world, it);
         }
 
-        /// <summary>Nothing holds one in its pipe or in the ground, nor what is no Mob at this moment.</summary>
+        /// <summary>
+        /// Nothing holds one in its pipe or in the ground, nor what is no Mob at this moment, nor an Umbrella Bat but in its
+        /// flight.
+        /// </summary>
         public static bool CanBeStopped(World world, MobState it)
         {
             Mob mob = it.Line;
-            return mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing
-                && !SiltDiver.IsBuried(world, it);
+            return mob.Moves != MobMoves.Pipes && it.Act != MobAct.Hidden && it.Act != MobAct.Thing && it.Act != MobAct.Flag
+                && (mob.Moves != MobMoves.Hangs || it.Act == MobAct.Flies) && !SiltDiver.IsBuried(world, it);
         }
 
         // A whole Block or a shut door beside its middle. A Mob stands in the middle of its Spots, so one that is

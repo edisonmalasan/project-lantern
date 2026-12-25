@@ -39,40 +39,49 @@ namespace Lantern.Rules
                 return;
             int mob = body.Number;
             MobState it = MobsThere[mob];
-            if (!it.Line.IsSmall || it.Line.Moves == MobMoves.Pipes)
+            // Neither the hook nor the open bat can be dragged. A hat leaves its shape alone.
+            if (!it.Line.IsSmall || it.Line.Moves == MobMoves.Pipes || it.Line.Moves == MobMoves.Hangs)
             {
                 jars.Lands(body, player, null, clock);
                 return;
             }
+            // These two acts run on the Host's clock. A slide, like a leap, can be interrupted.
+            if (it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp)
+                return;
             if (!WallJelly.CanBeStopped(world, it) || !MobStops.MayStop(mob, clock))
                 return;
             MobState caught = it.Doing(MobAct.InJar, clock);
             jars.Lands(body, player, caught, clock);
             MobStops.Stops(mob, clock + UnderGlass.Sits);
             MobsThere.Set(mob, caught);
+            ReleaseCamel(mob);
             MobCaught?.Invoke(mob);
         }
 
         // Each hit on whoever has a jar, by anybody, hurts it and rings. A ring rings nothing.
-        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
+        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null, int drivenIn = 0)
         {
             HitTarget body = WhatBurns(target);
             GlassJar jar = jars.Ring(body, clock);
             // Before the blow, for that may beat it.
             Body? there = jar == null ? null : BodyOf(body, player) ?? BodyOf(target, player);
-            int done = HurtAlone(target, player, damage, from, byHelper, fromY);
+            int newest = MobsThere.Newest;
+            var done = HurtAlone(target, player, damage, from, byHelper, fromY, drivenIn);
             if (there is Body at)
-                RingOut(jar, at, player, byHelper);
+                RingOut(jar, at, player, byHelper, newest);
             if (jar?.HitsLeft == 0)
                 Breaks(jar);
             return done;
         }
 
-        private void RingOut(GlassJar jar, Body at, int player, bool byHelper)
+        private void RingOut(GlassJar jar, Body at, int player, bool byHelper, int newest)
         {
             int wearer = EnemyOf(jar.On);
-            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee())
+            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee(at))
             {
+                // What this blow made of the wearer, such as the halves of a Camel, has had its share.
+                if (target.On == HitOn.Mob && target.Number > newest)
+                    continue;
                 bool isWearer = enemy == wearer;
                 if (isWearer ? jar.Caught != null : !UnderGlass.Reaches(world, at, body))
                     continue;
@@ -132,7 +141,7 @@ namespace Lantern.Rules
         private void BumpsIntoFriends(GlassJar jar, Body room, bool right)
         {
             int player = jar.Dragger.Value;
-            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee())
+            foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee(room))
             {
                 if (target.On != HitOn.Mob || target.Equals(jar.On) || !MobsThere.Has(target.Number)
                     || !body.Overlaps(room.X - room.Width / 2, room.Y - room.Height / 2, room.X + room.Width / 2, room.Y + room.Height / 2)
@@ -140,8 +149,8 @@ namespace Lantern.Rules
                     || IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0)))
                     continue;
                 jar.Bumped[target.Number] = clock;
-                HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null);
-                if (MobsThere.Has(target.Number) && !IsCaught(target.Number)
+                var hit = HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null);
+                if (!hit.NewBody && !hit.RanApart && MobsThere.Has(target.Number) && !IsCaught(target.Number)
                     && WallJelly.OrdinaryPush(world, objects, MobsThere[target.Number], right, clock) is MobPush push)
                     MobPushed?.Invoke(target.Number, push);
             }

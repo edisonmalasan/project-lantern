@@ -104,6 +104,13 @@ for what, texts in SHEETS:
     expect(f"noticed: {what}", any(what in fault for fault in balance.sheet_faults(DATA, texts)))
 
 NUMBERS = [
+    ("Kind Shade: expected 80", change("first-lands-mobs.md", "walk, fly | 80 (8)", "walk, fly | 40 (4)")),
+    ("Four-Hump: harmless", change("first-lands-mobs.md", "none: see there | none", "none: see there | 26")),
+    ("Pantomime Camel: a warning", change("first-lands-mobs.md", "0.7, then 0.6", "0.7, then 0.3")),
+    ("Loose End: expected 26", change("first-lands-mobs.md", "below | walk | 40 (4) | 26 | 1 × 1.9", "below | walk | 40 (4) | 13 | 1 × 1.9")),
+    ("Nobody's Tracks: missing", change("first-lands-mobs.md", "**Nobody's Tracks**", "**Missing pack**")),
+    ("Long Sting: missing", change("weapons-by-step.md", "**Long Sting** | Flock 2", "**Short Sting** | Flock 2")),
+    ("Long Sting: does", change("weapons-by-step.md", "| 2 | 15 | 0 | 6 in an arc", "| 2 | 7 | 0 | 6 in an arc")),
     ("Bell Pull: does", change("weapons-by-step.md", "| 1.2 | 26 | 0 |", "| 1.2 | 36 | 0 |")),
     ("Bell Pull: start, hit and rest", change("weapons-by-step.md", "| 1.2 | 26 | 0 |", "| 1.3 | 26 | 0 |")),
     ("Cross Boot: 40 health", change("mob-numbers.md", "| small | 35 |", "| small | 40 |")),

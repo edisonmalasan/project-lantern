@@ -60,6 +60,7 @@ namespace Lantern.Tests.Rules
         public void TheNumbersAreTheSheets()
         {
             Weapon weapon = Weapon.BellPull;
+            Assert.AreEqual(WeaponClass.Spark, weapon.Class);
             Match row = Regex.Match(Sheets.Read("docs/sandbox/weapons-by-step.md"),
                 @"\| 42 \| \*\*Bell Pull\*\* \| Spark 2 \| ([0-9.]+) \| ([0-9.]+) \| ([0-9.]+) \| [0-9.]+ \| ([0-9]+) \| 0 \| ([0-9]+), a ring of ([0-9.]+)");
             Assert.IsTrue(row.Success);

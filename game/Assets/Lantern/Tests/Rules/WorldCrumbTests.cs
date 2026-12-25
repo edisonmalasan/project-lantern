@@ -390,6 +390,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AThreadToWakeTheBakerCarriesNoSparkOrWeaponBonus()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1, character: Armed(ItemKind.PocketCandle, ItemKind.Springbow));
+            Pc wick = JoinedHere(2, 160, With());
+            var seen = new System.Collections.Generic.List<Blow>();
+            wick.Guest.WeaponUsed += seen.Add;
+            var end = ThreadEnd.OnObject(Baker);
+            Holds(reed, end);
+            Blow candle = Plain(reed, ItemKind.PocketCandle);
+            Assert.IsFalse(ThreadSpark.Runs(reed.Guest.AlongThread(candle, 163.5f, Ground + 0.5f)));
+            Assert.IsTrue(reed.Guest.OnThread(Plain(reed, ItemKind.StrayHand), 20, 0).Thread.IsNothing);
+            reed.Guest.Use(Forged(candle, end, 0), reed.Body);
+            Play(0.15);
+            Assert.IsTrue(seen.Single().Thread.IsNothing);
+            reed.Guest.LetGo(reed.Body);
+            Assert.IsTrue(reed.Guest.OnThread(Plain(reed, ItemKind.Springbow), 9, 0, 0.1).Thread.IsNothing);
+        }
+
+        [Test]
         public void AWorldWithNoFindHasNoBakerOrKnock()
         {
             Pc reed = Joined(1);

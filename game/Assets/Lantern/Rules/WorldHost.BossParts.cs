@@ -79,7 +79,8 @@ namespace Lantern.Rules
         private int EnemyOf(HitTarget target) => BodyWith(target).Enemy;
 
         // The body that this part is in, or the target itself.
-        private HitTarget BodyWith(HitTarget target) => target.Part == 0 || !(PartAt(target.Number, target.Part)?.Of is byte of) ? target
+        private HitTarget BodyWith(HitTarget target) => target.On == HitOn.Mob ? HitTarget.Mob(target.Number)
+            : target.Part == 0 || !(PartAt(target.Number, target.Part)?.Of is byte of) ? target
             : of == 0 ? HitTarget.Boss(target.Number)
             : HitTarget.BossPart(target.Number, of);
 
@@ -99,6 +100,7 @@ namespace Lantern.Rules
         private void ForgetPart(BossThere there, byte part)
         {
             Weapons.Doors.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);
+            Weapons.Marks.Gone(HitTarget.BossPart(there.Now.Boss, part));
             ForgetStop(HitTarget.BossPart(there.Now.Boss, part));
             fires.Out(HitTarget.BossPart(there.Now.Boss, part));
             LosePart(there, part);

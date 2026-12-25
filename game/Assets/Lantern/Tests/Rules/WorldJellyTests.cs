@@ -337,6 +337,7 @@ namespace Lantern.Tests.Rules
 
         [TestCase(MobAct.Warns, 0)]
         [TestCase(MobAct.Strikes, 0)]
+        [TestCase(MobAct.Slides, 0)]
         [TestCase(MobAct.Rests, 1)]
         public void AMobInItsAttackIsNotPushedAndGoesOn(MobAct act, int times)
         {

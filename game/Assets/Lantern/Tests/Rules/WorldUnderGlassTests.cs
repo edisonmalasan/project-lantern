@@ -41,6 +41,94 @@ namespace Lantern.Tests.Rules
 
         private int Lost(int mob) => 60_000 - Mobs[mob].Health;
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TheGlassThatStartsAFlagOrTheBuildingCatchesNeither(bool blocked)
+        {
+            Floor(130, 190);
+            Pc reed = Glazier();
+            int mob = blocked ? SandGulpWithNoWay() : SandGulpAt();
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            Assert.AreEqual(blocked ? MobAct.BuildsUp : MobAct.Flag, Mobs[mob].Act);
+            if (blocked)
+            {
+                ThrowsAt(reed, mob);
+                Assert.AreEqual(21 + 42, Lost(mob));
+            }
+            Assert.IsEmpty(host.Jars);
+        }
+
+        [Test]
+        public void ItCannotRunApartInsideAJar()
+        {
+            Pc reed = Glazier();
+            int mob = SandGulpAt();
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            Floor(130, 190);
+            Strikes(reed, mob);
+            Assert.AreEqual(MobAct.InJar, Mobs[mob].Act);
+            Fight(0.3);
+            Assert.AreEqual((163f, MobAct.InJar), (Mobs[mob].X, reed.Guest.Mobs[mob].Act));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void NeitherTheGlassNorAnOldJarGoesOnTheWoundPot(bool firstBlow)
+        {
+            Pc reed = Glazier();
+            int mob = Mummy(health: firstBlow ? 20 : 30);
+            objects.Put(new WorldObject(ObjectKind.Pot, new Spot(165, Ground)));
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            if (!firstBlow)
+            {
+                Assert.IsTrue(host.IsCaught(mob));
+                Strikes(reed, mob);
+            }
+            Assert.IsEmpty(host.Jars);
+            Fight(0.3);
+            Assert.AreEqual((MobAct.WoundPot, 10), (reed.Guest.Mobs[mob].Act, Mobs[mob].Health));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void ASpinAndAJarCannotTakeTheSameLooseEnd(bool spinFirst)
+        {
+            Pc friend = Joined(2, 160.5f), reed = Glazier();
+            int mob = Mummy();
+            Fight(0.5);
+            if (!spinFirst)
+                ThrowsAt(reed, mob);
+            friend.Guest.Pull(ThreadEnd.OnLooseEnd(mob), friend.Body);
+            Fight(0.3);
+            Assert.AreEqual(spinFirst ? Refusal.None : Refusal.NotYet, LastAnswer(friend));
+            if (spinFirst)
+                ThrowsAt(reed, mob);
+            Fight(0.3);
+            Assert.AreEqual((spinFirst ? MobAct.Spins : MobAct.InJar, !spinFirst), (Mobs[mob].Act, host.IsCaught(mob)));
+        }
+
+        [TestCase(MobKind.FrostGulp, MobAct.Slides)]
+        [TestCase(MobKind.UmbrellaBat, MobAct.Rests)]
+        [TestCase(MobKind.UmbrellaBat, MobAct.Flies)]
+        public void GlassStopsASlideButLeavesAHookOrAnOpenBatAsItWas(MobKind kind, MobAct act)
+        {
+            Pc reed = Glazier();
+            int mob = Mobs.Add(new MobState(kind, 163, Ground + 0.6f, true).Doing(act, now).With(60_000));
+            Fight(0.5);
+            MobState before = Mobs[mob];
+            ThrowsAt(reed, mob);
+            Fight(0.3);
+            Assert.AreEqual(HitTarget.Mob(mob), reed.Guest.Jars.Single().On);
+            bool slide = act == MobAct.Slides;
+            Assert.AreEqual(slide, host.IsCaught(mob));
+            MobState after = reed.Guest.Mobs[mob];
+            Assert.AreEqual(slide ? MobAct.InJar : act, after.Act);
+            Assert.AreEqual((before.Line.Width, before.HoldsThread), (after.Line.Width, after.HoldsThread));
+        }
+
         [Test]
         public void ASmallMobIsCaughtFor6SecondsAndEverybodySeesIt()
         {
@@ -698,7 +786,7 @@ namespace Lantern.Tests.Rules
             JarState jar = reed.Guest.Jars.Single();
             byte[] told = reed.ToGuest.Sent.Last(message => message[0] == JarsMessage);
             // The number of the list, how many, what it is on, its number, its player.
-            foreach ((int at, byte value) in new[] { (2, (byte)HitOn.Snare), (2, (byte)0), (11, (byte)6) })
+            foreach ((int at, byte value) in new[] { (2, (byte)HitOn.Snare), (2, (byte)HitOn.Roller), (2, (byte)0), (12, (byte)6) })
             {
                 var wrong = (byte[])told.Clone();
                 wrong[at] = value;
@@ -710,13 +798,42 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(jar, reed.Guest.Jars.Single());
             // No Mob does what has no name.
             byte[] act = reed.ToGuest.Sent.Last(message => message[0] == 75 && message[ActOfAMob] == (byte)MobAct.InJar);
-            foreach (byte none in new byte[] { 13, 23, 25 })
+            foreach (byte none in new byte[] { 26, 255 })
             {
                 var wrong = (byte[])act.Clone();
                 wrong[ActOfAMob] = none;
                 reed.Guest.Hear(wrong);
                 Assert.AreEqual(MobAct.InJar, reed.Guest.Mobs[mob].Act, $"{none}");
             }
+        }
+
+        [Test]
+        public void ARingReachesTheLegsOfAKindShadeWhoseHeadIsTooHigh()
+        {
+            Pc reed = Glazier();
+            int mob = Dummy(163), bird = Bird(167.2f);
+            Mobs.Set(bird, Mobs[bird].With(60_000));
+            Fight(0.5);
+            ThrowsAt(reed, mob);
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(which);
+            Strikes(reed, mob);
+            // Hit while it waits, it flies away at once.
+            CollectionAssert.AreEquivalent(new[] { mob, bird }, struck);
+        }
+
+        [Test]
+        public void ADraggedJarRunsIntoTheLegsOfAKindShade()
+        {
+            Pc reed = Glazier();
+            int bird = Bird(166);
+            Mobs.Set(bird, Mobs[bird].With(60_000));
+            int mob = CaughtAndHeldFrom(reed, 170);
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(which);
+            Ticks(25);
+            Assert.AreEqual(166, Mobs[mob].X, 0.01f);
+            CollectionAssert.AreEqual(new[] { bird }, struck);
         }
     }
 }

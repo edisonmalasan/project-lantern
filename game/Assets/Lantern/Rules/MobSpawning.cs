@@ -84,21 +84,29 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Whether a new Mob may appear at this Spot: as MayComeAt says, and where its way of getting about has room for
-        /// it: a Mob that walks or hops on ground, one that flies too, for it waits there; the Silt Diver in loose ground, the Moth Lamp in the air, a climber on any surface. A Downpipe does not come
+        /// it: a Mob that walks or hops on ground, one that flies too, for it waits there; the Silt Diver in loose ground, the Moth Lamp in the air, a climber on any surface, and an Umbrella Bat under its ceiling. A Downpipe does not come
         /// at a Spot but by a mouth. Whether that Spot may have a Mob of the dark is Mob.MayComeIn's matter.
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
             IEnumerable<Body> mobs, IEnumerable<Spot> lamps, IEnumerable<Body> alike = null) =>
-            HasRoomForItsKind(mob, mob.BodyAt(at), players, alike)
+            MayAppear(world, mob, at, players, _ => mobs, lamps, alike);
+
+        /// <summary>Use WorldHost.ForSpawn when one encounter has several bodies.</summary>
+        public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
+            Func<Body, IEnumerable<Body>> mobs, IEnumerable<Spot> lamps, IEnumerable<Body> alike = null) =>
+            HasRoomForItsKind(mob, BodyAt(mob, at), players, alike)
             && mob.Moves switch
             {
                 MobMoves.Walks or MobMoves.Hops or MobMoves.Flies => MobWalking.CanStand(world, mob, at),
                 MobMoves.Digs => SiltDiver.IsIn(world, mob, at),
                 MobMoves.Floats => MobFloating.HasRoom(world, mob, at),
                 MobMoves.Climbs => MobClimbing.CanHold(world, mob, at),
+                MobMoves.Hangs => UmbrellaBat.CanHang(world, at),
                 _ => false
             }
-            && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
+            && MayComeAt(world, BodyAt(mob, at), players, mobs, lamps);
+
+        private static Body BodyAt(Mob mob, Spot at) => mob.Moves == MobMoves.Hangs ? UmbrellaBat.HangsAt(at) : mob.BodyAt(at);
 
         // A Mob with such a rule (Mob.MostNearOne): alike are the bodies of the others of its kind that are about.
         private static bool HasRoomForItsKind(Mob mob, Body body, IReadOnlyList<PlayerThere> players, IEnumerable<Body> alike)
@@ -125,7 +133,10 @@ namespace Lantern.Rules
         /// that are there already, and lamps those that are lit.
         /// </summary>
         public static bool MayComeAt(World world, Body mob, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs,
-            IEnumerable<Spot> lamps)
+            IEnumerable<Spot> lamps) => MayComeAt(world, mob, players, _ => mobs, lamps);
+
+        public static bool MayComeAt(World world, Body mob, IReadOnlyList<PlayerThere> players,
+            Func<Body, IEnumerable<Body>> mobs, IEnumerable<Spot> lamps)
         {
             bool isMet = false;
             foreach (PlayerThere player in players)
@@ -141,7 +152,7 @@ namespace Lantern.Rules
                     return false;
             // Everybody it would be near must have room for one more.
             for (int i = 0; i < players.Count; i++)
-                if (IsNear(players[i].Body, mob) && !HasRoom(i, players, mobs))
+                if (IsNear(players[i].Body, mob) && !HasRoom(i, players, mobs(players[i].Body)))
                     return false;
             return !IsBeforeABuiltWall(world, mob);
         }

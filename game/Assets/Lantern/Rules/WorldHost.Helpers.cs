@@ -15,14 +15,34 @@ namespace Lantern.Rules
             new Dictionary<int, (Helper, byte, Trail)>();
 
         // What a Helper can go for and hit. None of them waits for a boss that sleeps.
-        private List<(HitTarget Target, int Enemy, Body Body)> WhatHelpersSee() =>
-            MobsThere.Ids.Where(mob => !MobsThere[mob].Line.IsLeftAlone).Select(mob => (Target: HitTarget.Mob(mob), Body: BodyOf(MobsThere[mob])))
+        private List<(HitTarget Target, int Enemy, Body Body)> WhatHelpersSee(Body? from = null) =>
+            MobsThere.Ids.Where(mob => !MobsThere[mob].Line.IsLeftAlone).Select(mob => HelperTarget(mob, from))
                 .Where(one => one.Body.HasValue).Select(one => (one.Target, one.Body.Value))
                 .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
                     .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value)))
                 .Concat(BodiesOfBosses())
                 // The number now: a hit may change whose part something is.
                 .Select(one => (one.Item1, EnemyOf(one.Item1), one.Item2)).ToList();
+
+        // Offer one target per Mob, keeping the part for damage and the Mob number for repeats.
+        private (HitTarget Target, Body? Body) HelperTarget(int mob, Body? from)
+        {
+            MobState it = MobsThere[mob];
+            Body? body = BodyOf(it);
+            byte part = 0;
+            if (it.Kind == MobKind.KindShade && from is Body helper && body.HasValue)
+            {
+                float gap = WeaponHost.Gap(body.Value, helper.X, helper.Y);
+                for (byte leg = 1; leg <= 2; leg++)
+                {
+                    Body foot = KindShade.Part(it, leg).Value;
+                    float distance = WeaponHost.Gap(foot, helper.X, helper.Y);
+                    if (distance < gap)
+                        (gap, part, body) = (distance, leg, foot);
+                }
+            }
+            return (HitTarget.Mob(mob, part), body);
+        }
 
         private void StepHelpers(double passed)
         {
@@ -32,16 +52,16 @@ namespace Lantern.Rules
             {
                 if (dt <= 0 || !guests.TryGetValue(helper.Owner, out Guest guest) || !(guest.Seen is Body seen))
                     continue;
-                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee(helper.Body);
                 HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, !guest.Stands),
                     near.Select(one => (one.Enemy, one.Body)).ToList(), clock, dt, ErrandOf(helper, guest, seen),
-                    helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null);
+                    helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null, objects.IsShutDoor);
                 Follows(helper, guest, step);
                 // Only what can be kicked.
                 if (helper.Kind.HitsToBoil > 0)
                     RoomOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)
-                    HelperHits(near, enemy, helper.Owner, damage, helper.Body, helper.Body.X, helper.Kind.Fetches);
+                    HelperHits(near, enemy, helper.Owner, damage, helper.Body, helper.Body.X, helper.Kind.Fetches && !step.Comes);
             }
         }
 

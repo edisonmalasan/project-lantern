@@ -17,7 +17,7 @@ namespace Lantern.Rules
                 // Nobody aimed it: like a Helper it passes over what those leave alone, and a boss that still waits.
                 // A boss and what is on him are one.
                 var struck = new HashSet<int>();
-                foreach ((HitTarget target, int enemy, Body _) in WhatHelpersSee())
+                foreach ((HitTarget target, int enemy, Body _) in WhatHelpersSee().SelectMany(WithLegs).ToList())
                 {
                     // A blow before this one may have beaten it.
                     if (struck.Contains(enemy) || !(BodyOf(target, flash.Player) is Body body))
@@ -32,6 +32,16 @@ namespace Lantern.Rules
                     Hurt(target, flash.Player, Weapons.Doors.Raised(enemy, BellPull.FlashDamage, clock), by.X, fromY: by.Y);
                 }
             }
+        }
+
+        // The legs of a Kind Shade after its head: a lamp on the ground may reach only those.
+        private IEnumerable<(HitTarget Target, int Enemy, Body Body)> WithLegs((HitTarget Target, int Enemy, Body Body) one)
+        {
+            yield return one;
+            if (one.Target.On != HitOn.Mob || MobsThere[one.Target.Number].Kind != MobKind.KindShade)
+                yield break;
+            for (byte leg = 1; leg <= 2; leg++)
+                yield return (HitTarget.Mob(one.Target.Number, leg), one.Enemy, KindShade.Part(MobsThere[one.Target.Number], leg).Value);
         }
     }
 }

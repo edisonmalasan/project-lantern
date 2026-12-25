@@ -131,7 +131,7 @@ new = 'MayHold(asked, end)'
 [[break]]
 name = "an object keeps the Spot they named"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'end.To == ThreadTo.Object ? ThreadEnd.OnObject(objects[end.Spot].Spot) : end'
+old = 'end.To == ThreadTo.Object && objects[end.Spot] is WorldObject it ? ThreadEnd.OnObject(it.Spot) : end'
 new = 'end'
 
 [[break]]
@@ -226,7 +226,7 @@ new = ''
 name = "a Downpipe is held"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = '''
-            if (!Mob.Of(it.Kind).HoldsThread)
+            if (!it.HoldsThread)
                 return Refusal.HoldsNoThread;
 '''
 new = ''
@@ -312,7 +312,8 @@ new = '            if (end'
 name = "a Mob is pulled out of its attack"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = '''
-MobsThere[end.Id].Act == MobAct.Strikes || '''
+MobsThere[end.Id].Act == MobAct.Strikes || MobsThere[end.Id].Act == MobAct.Slides
+                || '''
 new = ''
 
 [[break]]
@@ -377,8 +378,8 @@ new = 'true'
 [[break]]
 name = "a thread stays on a hook that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
-new = 'true'
+old = 'ThreadTo.Object => objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
+new = 'ThreadTo.Object => true'
 
 [[break]]
 name = "a thread stays on a Mob that is gone"
@@ -487,13 +488,13 @@ new = ''
 [[break]]
 name = "a Block can be pulled"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end :'
+old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end :'
 new = '!end.IsNothing ? end :'
 
 [[break]]
 name = "nothing can be pulled"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end :'
+old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end :'
 new = 'end.To != ThreadTo.Block ? end :'
 
 [[break]]
@@ -505,7 +506,7 @@ new = '99'
 [[break]]
 name = "there is one more thing to hold"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)ThreadTo.BossPart)'
+old = 'ReadUpTo(reader, (int)ThreadTo.Helper)'
 new = 'ReadUpTo(reader, 99)'
 
 [[break]]
@@ -657,7 +658,7 @@ new = 'clock < asked.Guest.HoldsAgainFrom'
 name = "a thread stays on a Mob that hides"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
-            if (!CanBeHeld(mob))
+            if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)
                 EndThreadsOn(ThreadEnd.OnMob(mob));
 '''
 new = ''
@@ -665,7 +666,7 @@ new = ''
 [[break]]
 name = "a Mob that does anything shakes a thread off"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'if (!CanBeHeld(mob))'
+old = 'if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)'
 new = 'if (true)'
 
 [[break]]

@@ -305,6 +305,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void KindShadeHeadAndLegsShareSixDropsAtTheHost()
+        {
+            (WeaponHost host, Bag bag) = Armed();
+            host.Use(Blow(), bag, Thrower, Thrown, out _);
+            for (int piece = 0; piece < 7; piece++)
+                Assert.AreEqual(piece < 6 ? HitRefusal.None : HitRefusal.AlreadyHit,
+                    Hit(host, 1, piece, HitTarget.Mob(4, (byte)(piece % 3))).Refusal);
+        }
+
+        [Test]
+        public void KindShadeGetsOnePlaceInTheFanAndNoSeventhDropInFlight()
+        {
+            HitTarget head = HitTarget.Mob(4), leg = HitTarget.Mob(4, 2);
+            HitTarget[] aims = Aim((head, new Body(X + 2, Y, 1, 1)), (leg, new Body(X + 1, Y, 1, 1)));
+            CollectionAssert.AreEqual(Enumerable.Repeat(leg, 6).Concat(Enumerable.Repeat(default(HitTarget), 4)), aims);
+            var throwNow = new DropThrow(Blow(Enumerable.Range(0, 10).Select(i => i % 2 == 0 ? leg : head).ToArray()));
+            var here = new Body(X + 1, Y, 1, 2);
+            Assert.AreEqual(6, Fly(throwNow, (head, here), (leg, here)).Count);
+        }
+
+        [Test]
         public void ABossAndItsBossPartAreTwoTargets()
         {
             (WeaponHost host, Bag bag) = Armed();

@@ -329,8 +329,8 @@ new = 'weapon.Shoots'
 [[break]]
 name = 'its moths kick nobody'
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = 'if (made.Blow.IsBig && weapon.Style == HandStyle.Hang)'
-new = 'if (false)'
+old = 'made.Blow.IsBig && weapon.Style == HandStyle.Hang || ThreadSpark'
+new = 'ThreadSpark'
 
 [[break]]
 name = 'any line of a note kicks'

@@ -32,6 +32,8 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 3. Sound Composer: the first sounds of steps 1 and 2
 
+**Status:** **done on `sound/steps-1-2` (`d9bff4cb`)** — after the Game Director's verdict on files 1–4 (`1e2d2b42`), pushed `e9a5a6ba` (two mends: brick is clay, soil is earth), `af7b56de` (plan tables updated with all mends + four build-in rules), and `d9bff4cb` (`docs/sounds/5-mobs.wav` for the first six Mobs and the Stray Hand, with its page). Five listening `.wav` files together are **9.6 of 10 MB**; nothing is in the game. Waits for the Game Director's measurable review of `e9a5a6ba..d9bff4cb`, the user's ears, and merge.
+
 **Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
 
 **Part 1 (the plan) is merged (`3bdb920f`) with the Game Director's PASS and five mends.** Start at part 2 below. Read "The Game Director's verdict" in [sound-direction.md](../sound-direction.md) first: digging, placing and picking up can begin now; each mend comes before the sounds it names (especially mend 4 for Rarities 5 and 6: short, dry strokes, not a bell that rings on; skip `place-refused`, `wall-down`, `wall-up`, `paint-scrape`; and keep footsteps to three groups).
@@ -75,47 +77,6 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 **Check:** `python tools/screens_check.py` after every change of the key table: 0 faults. No key gets a second meaning in the same situation.
 
 **Done when** no screen of steps 1 and 2 speaks of a lamp as somebody's head, and each of the five has a sketch and its rules.
-
-## 6. Writer Designer: the words of step 2
-
-**Status:** working now on applying the Game Designer's 11-line review ([review-words-step-2.md](../sandbox/review-words-step-2.md)) to `docs/words-step-2`. The brow-plate code rename (`feat/brow-plate`) is already merged (`a0cf8226`).
-
-**Branch:** `docs/words-step-2`. **Reviewed by** the Game Designer. New names went to Marketing.
-
-**Goal:** a new sheet, `docs/sandbox/words-step-2.md`, with every word a player reads in step 2, so that nobody who builds has to invent one.
-
-**Read:** [words-step-1.md](../sandbox/words-step-1.md) (its form and its rules hold: a key for each text, 60 characters at most, no button names), [step-2.md](../sandbox/step-2.md), `GLOSSARY.md`, [people-and-firsts.md](../sandbox/people-and-firsts.md), [names-checked.md](../sandbox/names-checked.md). What exists in the code is `ItemKind`, `MobKind` and `ObjectKind` on `feat/lands-in`; read them there, for more is on that branch than on `next-playtest`.
-
-**What is there already, do not write it twice:** the signposts, Crumb's tips and rumours, the Gear page ([words-later.md](../sandbox/words-later.md)).
-
-**In this order, one push for each:**
-1. **Items:** name, card and, where it has one, trick and thread, for all Items since the Gulp: what the Meadow, the Whitewood and the Dunes give, Great-Uncle Gulp's gifts, the *Lamplighter's* set, the Rest potion, the weapons of 2M, 2O and 2P, the four back walls.
-2. **A new name for the "lamp cage".** Heads are masks now, and the piece is a plate on the brow. Propose one with a reason. List every place that says the old one: `Item.cs`, `RecipeTests`, `tools/recipes.json` and the sheets. **Change the sheets only;** the Item Programmer changes code and recipes in one step, because a check compares them.
-3. **Mobs, plants and things in the World,** as in step 1.
-4. **Crumb and Peg:** the shop with its refusals, "What is this for?", what is missing in a room, and the two first Quests, [Hand on the bun and Hang the door](../sandbox/crafting-and-home.md).
-5. **The seven weapons of the lands** (2j) and the rest of the Dunes and Caverns, whose names are on paper only.
-
-**Done when** no Item, Mob or object of `feat/lands-in` lacks its words, a list at the end says which names nobody has searched yet, and a second list says what the sheets left open.
-
-## 7. Game Designer: the ticket of 2j, remaining "exactly" of 2h, and the balance of stage 2
-
-**Status:** working now on `docs/design-step-2b` (2h "exactly", S5, `words-step-2` review and #89/#90 answers are already merged; finishing 2j and stage 2 balance).
-
-**Branch:** `docs/design-step-2b`. **Reviewed by** QA (can each line be tested?) and the Lead Programmer (can it be built, and in which order?).
-
-**Goal:** a ticket for 2j that a programmer can build without asking you, any missing "exactly" lines for the later Dunes Mobs of [#87](https://github.com/edisonmalasan/project-lantern/issues/87) (2h is already open and in work on Sand Gulp and Loose End), and the open design questions settled.
-
-**Read:** the numbers in [first-lands-mobs.md](../sandbox/first-lands-mobs.md#the-singing-dunes) and [weapons-by-step.md](../sandbox/weapons-by-step.md#step-2) ("The seven of the lands"). For the form, [#85](https://github.com/edisonmalasan/project-lantern/issues/85) for Mobs and [#84](https://github.com/edisonmalasan/project-lantern/issues/84) for a weapon. The side lands (`#73`, `#81`) are now merged in `next-playtest`.
-
-1. **Remaining "exactly" of 2h ([#87](https://github.com/edisonmalasan/project-lantern/issues/87)):** Sand Gulp and Loose End are already being built. Check Pantomime Camel, Nobody's Tracks, Kind Shade and Four-Hump in `first-lands-mobs.md` so each has "exactly" rules and edge tests (especially how the unhurtable Four-Hump fits the Mob lists and `AttackTurns`).
-2. **2j, seven weapons.** "Exactly" for *Conker, Icicle, Thigh Bone, Snow Roller, Camel Spit, Cold Nose, Long Sting*, as for the Sleepy Bells: who decides, what the other PC sees, what happens at a fall, on leaving, on a boss. **Conker winds round posts and hooks, and Long Sting is the first Line:** say which of the two needs new rules, and put it last.
-3. **One light and one thing to wear for each land.** Several things to wear are named in the drops; the lights are not. Say which they are, and give the materials without a use a recipe. The list is under "What I doubt" in `first-lands-mobs.md`. Recipes go into `tools/recipes.json` only in ticket 2j itself, but write them so that they can be copied.
-4. **The balance of stage 2:** the seven weapons against their Class, and the six Mobs against 40 health and a hit of 26. Add to `tools/balance.json` what is missing, then run `python tools/balance.py` and `python tools/balance_test.py`.
-5. **Quick open questions & review:** review `docs/words-step-2` (`0e65132a`); answer S5 of [sound-direction.md](../sound-direction.md); confirm or change the defaults on the 10 small questions in [#89 (2C)](../sandbox/ticket-back-walls.md) and [#90 (2F)](../sandbox/ticket-rooms.md); settle the found lamp metals/glasses rows in `filling-gaps.md` and the four small shop/room questions in `docs/screens-step-2`.
-
-**Not in it:** new creatures or weapons, the Caverns (2i).
-
-**Done when** `docs/sandbox/ticket-land-weapons.md` (2j) and any remaining 2h "exactly" lines are written, the balance runs without a fault, the open questions are answered, and QA and the Lead Programmer have passed 2j. Then open 2j on GitHub.
 
 ## 8. Level Designer: a look at what was built, and the crooked house before and after
 

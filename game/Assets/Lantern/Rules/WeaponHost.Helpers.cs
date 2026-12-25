@@ -86,8 +86,8 @@ namespace Lantern.Rules
         private bool CanReach(int player, Made made, Body target, World world, double now)
         {
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            // Moths that seek a target kick nobody.
-            if (made.Blow.IsBig && weapon.Style == HandStyle.Hang)
+            // Moths that seek a target kick nobody, nor does what runs along a thread.
+            if (made.Blow.IsBig && weapon.Style == HandStyle.Hang || ThreadSpark.Runs(made.Blow))
                 return false;
             Power power = weapon.Of(made.Blow);
             switch (weapon.Style)
@@ -105,6 +105,8 @@ namespace Lantern.Rules
                 case HandStyle.Throw:
                     SkipStone stone = StoneOf(player, made.Blow.Use);
                     return stone != null && StoneNear(player, stone, target, world, now);
+                case HandStyle.Roll:
+                    return RollOf(player, made.Blow.Use) is RollerBall ball && RollGap(ball, target, now - Late, now) <= Beyond;
                 default:
                     return Gap(target, made.Blow.X, made.Blow.Y) <= power.Reach * made.Blow.Size + Beyond;
             }
