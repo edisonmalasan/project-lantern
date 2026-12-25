@@ -59,6 +59,8 @@ namespace Lantern.Rules
         // 46 is given out, to #80.
         Gather = 47,
         OpenChest = 48,
+        // 49 is given out, to #82.
+        Cushion = 50,
 
         // From the Host.
         Welcome = 64,
@@ -116,7 +118,9 @@ namespace Lantern.Rules
         // 118 is given out, to #80.
         Taken = 119,
         FoundChest = 120,
-        Found = 121
+        Found = 121,
+        // 122 and 123 are given out, to #82.
+        LandedSoft = 124
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -148,7 +152,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 15;
+        public const ushort Version = 17;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -357,6 +361,17 @@ namespace Lantern.Rules
         public static BeeState ReadBee(BinaryReader reader) => new BeeState(reader.ReadInt32(), reader.ReadInt32(),
             ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader), PackedRecord.ReadYesOrNo(reader));
 
+        public static void Write(BinaryWriter writer, JellyCushion cushion)
+        {
+            writer.Write(cushion.X);
+            writer.Write(cushion.Feet);
+            Write(writer, cushion.On);
+            writer.Write(cushion.Since);
+        }
+
+        public static JellyCushion ReadCushion(BinaryReader reader) =>
+            new JellyCushion(ReadNumber(reader), ReadNumber(reader), ReadSpot(reader), ReadTime(reader));
+
         public static void Write(BinaryWriter writer, MobState mob)
         {
             writer.Write((byte)mob.Kind);
@@ -380,7 +395,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Thing);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.OnWall);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();

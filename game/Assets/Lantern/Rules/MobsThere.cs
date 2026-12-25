@@ -26,7 +26,9 @@ namespace Lantern.Rules
         /// <summary>It will be cross if somebody stays (Temper.IsStamping).</summary>
         Stamps = 8,
         /// <summary>It is a thing of the landscape and no Mob: nothing hits it, and no thread takes it.</summary>
-        Thing = 9
+        Thing = 9,
+        /// <summary>A jelly of Stay There holds it on a wall, also in the air: it does nothing and hurts nobody.</summary>
+        OnWall = 10
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>

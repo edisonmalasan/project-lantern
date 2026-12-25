@@ -207,6 +207,7 @@ namespace Lantern.Tests.Rules
         [TestCase(Bow, Candle, 12)]
         [TestCase(Candle, Hand, 8)]
         [TestCase(ItemKind.PorchLight, Hand, 11)]
+        [TestCase(ItemKind.StayThere, Hand, 12)]
         public void TwoShotsAtTheSameMomentFromAnotherThingBothHit(ItemKind weapon, ItemKind held, int damage)
         {
             var joined = new Bag();
