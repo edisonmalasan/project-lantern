@@ -13,16 +13,10 @@ old = 'set == Of(WearKind.Coat) && '
 new = ''
 
 [[break]]
-name = "a tool goes into no other place"
-file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'isTool ? wanted.HasValue : '
-new = '!isTool && '
-
-[[break]]
 name = "the place they ask for counts"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'wanted ?? new WearPlace(item.Worn)'
-new = 'new WearPlace(item.Worn)'
+old = 'wanted ?? new WearPlace(Item.Of(seen.Kind).Worn)'
+new = 'new WearPlace(Item.Of(seen.Kind).Worn)'
 
 [[break]]
 name = "only what they saw is taken off"
@@ -53,13 +47,6 @@ new = '''            gear.Remove(where);
 '''
 
 [[break]]
-name = "an opened bag brings its gear"
-file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '''            gear = read.gear;
-'''
-new = ''
-
-[[break]]
 name = "one place of each kind"
 file = "game/Assets/Lantern/Rules/WearPlace.cs"
 old = ' && Number == 0'
@@ -68,7 +55,7 @@ new = ''
 [[break]]
 name = "only places we know"
 file = "game/Assets/Lantern/Rules/WearPlace.cs"
-old = '&& Kind <= WearKind.Boots '
+old = '&& Kind <= WearKind.Hammer '
 new = ''
 
 [[break]]
@@ -84,10 +71,10 @@ old = 'IsOpen && Item'
 new = 'Item'
 
 [[break]]
-name = "old bags have no gear"
+name = "an old bag has its tools without places"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (version >= 3)'
-new = 'if (version >= 2)'
+old = 'else if (version == 2)'
+new = 'else if (version == 0)'
 
 [[break]]
 name = "each place once, in order"
@@ -130,3 +117,15 @@ name = "the cage costs 20 pearls"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
 old = '(ItemKind.SiltPearl, 20)'
 new = '(ItemKind.SiltPearl, 10)'
+
+[[break]]
+name = "a hammer has its own place"
+file = "game/Assets/Lantern/Rules/WearPlace.cs"
+old = 'Tool.Hammer => WearKind.Hammer'
+new = 'Tool.Hammer => WearKind.Axe'
+
+[[break]]
+name = "nothing is put on where it does not belong"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'if (!where.Fits(thing))'
+new = 'if (false)'

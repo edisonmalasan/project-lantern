@@ -201,13 +201,13 @@ namespace Lantern.Rules
             _ => Rarity.Quiet
         };
 
-        /// <summary>The kind of place in which it is worn. None if it is not, and for tools, which have their own.</summary>
+        /// <summary>The kind of place in which it is worn. None if it is not.</summary>
         public WearKind Worn => Kind switch
         {
             ItemKind.LamplighterCage => WearKind.Cage,
             ItemKind.LamplighterCoat => WearKind.Coat,
             ItemKind.LamplighterBoots => WearKind.Boots,
-            _ => WearKind.None
+            _ => WearPlace.Of(Tool).Kind
         };
 
         /// <summary>How many fit in one place.</summary>

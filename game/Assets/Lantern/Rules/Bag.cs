@@ -20,9 +20,7 @@ namespace Lantern.Rules
 
         private Stack[] stacks = new Stack[Places];
         private bool[] favourites = new bool[Places];
-        // By the number of the Tool. The first is never used.
-        private Thing[] worn = new Thing[(int)Tool.Hammer + 1];
-        // What is worn in every other place. A place with nothing in it is not here.
+        // What is worn, tools too. A place with nothing in it is not here.
         private SortedDictionary<WearPlace, Thing> gear = new SortedDictionary<WearPlace, Thing>();
 
         /// <summary>Another number after every change. Whoever draws or sends the bag remembers the last one.</summary>
@@ -47,7 +45,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>The tool that is worn, or null.</summary>
-        public Thing Worn(Tool tool) => worn[(int)tool];
+        public Thing Worn(Tool tool) => Worn(WearPlace.Of(tool));
 
         /// <summary>How good the worn one is. 0 if there is none.</summary>
         public int PowerOf(Tool tool) => Worn(tool) == null ? 0 : Item.Of(Worn(tool).Kind).Power;
@@ -55,7 +53,7 @@ namespace Lantern.Rules
         /// <summary>What is worn there, or null.</summary>
         public Thing Worn(WearPlace where) => gear.TryGetValue(where, out Thing thing) ? thing : null;
 
-        /// <summary>Everything that is worn but the tools, in the order of the places.</summary>
+        /// <summary>Everything that is worn, tools too, in the order of the places.</summary>
         public IReadOnlyCollection<KeyValuePair<WearPlace, Thing>> Gear => gear;
 
         /// <summary>The Armour of all that is worn.</summary>
@@ -74,18 +72,16 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Puts on a tool or gear that lies in this place. The one that was worn goes into the bag. wanted: where to
-        /// wear it, if not in the first place for its kind. A tool has only its own.
+        /// wear it, if not in the first place for its kind.
         /// </summary>
         public bool Wear(int place, Thing seen, WearPlace? wanted = null)
         {
             if (!Holds(place, seen))
                 return false;
-            Item item = Item.Of(seen.Kind);
-            WearPlace where = wanted ?? new WearPlace(item.Worn);
-            bool isTool = item.Tool != Tool.None;
-            if (isTool ? wanted.HasValue : !where.Fits(seen))
+            WearPlace where = wanted ?? new WearPlace(Item.Of(seen.Kind).Worn);
+            if (!where.Fits(seen))
                 return false;
-            Thing old = isTool ? Worn(item.Tool) : Worn(where);
+            Thing old = Worn(where);
             if (old == seen)
                 return false;
             Stack rest = stacks[place].With(stacks[place].Count - 1);
@@ -95,10 +91,7 @@ namespace Lantern.Rules
                 return false;
             else
                 stacks[place] = rest;
-            if (isTool)
-                worn[(int)item.Tool] = seen;
-            else
-                gear[where] = seen;
+            gear[where] = seen;
             Version++;
             return true;
         }
@@ -122,11 +115,10 @@ namespace Lantern.Rules
             Version++;
         }
 
-        /// <summary>For a bag that is being opened.</summary>
+        /// <summary>The same, in the first place for its kind.</summary>
         internal void PutOn(Thing thing)
         {
-            worn[(int)Item.Of(thing.Kind).Tool] = thing;
-            Version++;
+            PutOn(new WearPlace(Item.Of(thing.Kind).Worn), thing);
         }
 
         /// <summary>What everybody had before tools were things, and what a new character has.</summary>
@@ -139,7 +131,7 @@ namespace Lantern.Rules
         /// <summary>For Crafting, which tries everything with a copy first.</summary>
         internal Bag Copy() => new Bag
         {
-            stacks = (Stack[])stacks.Clone(), favourites = (bool[])favourites.Clone(), worn = (Thing[])worn.Clone(),
+            stacks = (Stack[])stacks.Clone(), favourites = (bool[])favourites.Clone(),
             gear = new SortedDictionary<WearPlace, Thing>(gear)
         };
 
@@ -181,7 +173,7 @@ namespace Lantern.Rules
             Thing old = Worn(item.Tool);
             if (old != null && !Lay(new Stack(old, 1)).IsNothing)
                 return;
-            worn[(int)item.Tool] = stack.Thing;
+            gear[WearPlace.Of(item.Tool)] = stack.Thing;
             stack = stack.With(stack.Count - 1);
         }
 
@@ -300,7 +292,6 @@ namespace Lantern.Rules
             Bag read = PackedBag.Read(packed);
             stacks = read.stacks;
             favourites = read.favourites;
-            worn = read.worn;
             gear = read.gear;
             Version++;
         }

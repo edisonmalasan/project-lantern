@@ -34,7 +34,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhichThingIsWornWhereAndItsArmour()
         {
-            Assert.AreEqual("LamplighterCage Cage 3, LamplighterCoat Coat 4, LamplighterBoots Boots 3",
+            Assert.AreEqual("SnipperAxe Axe 0, SnipperHammer Hammer 0, BellPick Pick 0, ScrapPick Pick 0, Axe Axe 0, LamplighterCage Cage 3, LamplighterCoat Coat 4, LamplighterBoots Boots 3",
                 string.Join(", ", Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).Worn != WearKind.None)
                     .Select(kind => $"{kind} {Item.Of(kind).Worn} {Armour.Of(kind)}")));
             Assert.AreEqual((0, 0), (Armour.Of(null), Armour.Of(ItemKind.Stone)));
@@ -51,10 +51,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheNumbersOfThePlacesNeverChange()
         {
-            Assert.AreEqual("None=0 Cage=1 Coat=2 Boots=3",
+            Assert.AreEqual("None=0 Cage=1 Coat=2 Boots=3 Pick=4 Axe=5 Hammer=6",
                 string.Join(" ", Enum.GetValues(typeof(WearKind)).Cast<WearKind>().Select(kind => $"{kind}={(int)kind}")));
             Assert.IsFalse(new WearPlace(WearKind.None).IsOpen);
-            Assert.IsFalse(new WearPlace(WearKind.Boots + 1).IsOpen);
+            Assert.IsFalse(new WearPlace(WearKind.Hammer + 1).IsOpen);
             Assert.IsFalse(new WearPlace(WearKind.Coat, 1).IsOpen);
             Assert.IsFalse(new WearPlace(WearKind.Coat, -1).IsOpen);
         }
@@ -157,6 +157,20 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(bag.TakeOff(OnBody, Coat), "only once");
         }
 
+        [Test]
+        public void AToolIsWornInAPlaceLikeAnyOther()
+        {
+            Bag bag = Bag.ToStartWith();
+            CollectionAssert.AreEqual(new[] { WearPlace.Of(Tool.Pick), WearPlace.Of(Tool.Axe) }, bag.Gear.Select(one => one.Key));
+            bag.Put(9, One(ItemKind.SnipperHammer));
+            Assert.IsTrue(bag.Wear(9, ItemKind.SnipperHammer, WearPlace.Of(Tool.Hammer)));
+            Assert.AreEqual((Thing)ItemKind.SnipperHammer, bag.Worn(Tool.Hammer));
+            Assert.IsTrue(bag.TakeOff(WearPlace.Of(Tool.Pick), ItemKind.ScrapPick));
+            Assert.AreEqual((0, 1), (bag.PowerOf(Tool.Pick), bag.CountOf(ItemKind.ScrapPick)));
+            Assert.AreEqual((0, ArmourSet.None), (bag.ArmourPoints, bag.WornSet));
+            Assert.IsNull(bag.Worn(Tool.None));
+        }
+
         // Written down
 
         [Test]
@@ -176,7 +190,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ABagOfTheSecondVersionStillOpensWithNothingWornButTools()
+        public void ABagOfTheSecondVersionStillOpensWithItsTools()
         {
             // 999 stone, a dyed Bell pick and an axe. Never make it again: it stands for the characters players already have.
             const string saved = "QgIBAgDnAwEAAQAAAAIvAAMAAwAzAAEAAACLIsyG";
@@ -184,7 +198,7 @@ namespace Lantern.Tests.Rules
 
             opened.Unpack(Convert.FromBase64String(saved));
 
-            Assert.AreEqual((new Stack(ItemKind.Stone, 999), 0), (opened[2], opened.Gear.Count));
+            Assert.AreEqual((new Stack(ItemKind.Stone, 999), 2), (opened[2], opened.Gear.Count));
             Assert.AreEqual((new Thing(ItemKind.BellPick, colour: 3), (Thing)ItemKind.Axe), (opened.Worn(Tool.Pick), opened.Worn(Tool.Axe)));
         }
 
@@ -193,7 +207,10 @@ namespace Lantern.Tests.Rules
         [TestCase("1 0 60 2 0 84 3 0 85", ExpectedResult = true)]
         [TestCase("2 0 60", ExpectedResult = false, Description = "a cage is no coat")]
         [TestCase("2 1 84", ExpectedResult = false, Description = "there is one place for a coat")]
-        [TestCase("4 0 60", ExpectedResult = false, Description = "a place of a newer game")]
+        [TestCase("1 0 60 4 0 47 5 0 51", ExpectedResult = true)]
+        [TestCase("4 0 60", ExpectedResult = false, Description = "a cage is no pick")]
+        [TestCase("4 0 51", ExpectedResult = false, Description = "an axe is no pick")]
+        [TestCase("7 0 60", ExpectedResult = false, Description = "a place of a newer game")]
         [TestCase("0 0 1", ExpectedResult = false, Description = "no place")]
         [TestCase("0 1 1", ExpectedResult = false, Description = "no place")]
         [TestCase("1 0 1", ExpectedResult = false, Description = "stone")]
@@ -204,7 +221,7 @@ namespace Lantern.Tests.Rules
             byte[] numbers = worn.Split(' ').Select(byte.Parse).ToArray();
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes);
-            writer.Write(new byte[] { (byte)'B', 3, 0, 0, (byte)(numbers.Length / 3) });
+            writer.Write(new byte[] { (byte)'B', 3, 0, (byte)(numbers.Length / 3) });
             for (int i = 0; i < numbers.Length; i += 3)
             {
                 var kind = (ItemKind)numbers[i + 2];

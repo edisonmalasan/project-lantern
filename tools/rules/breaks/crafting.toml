@@ -546,7 +546,7 @@ new = 'int used = bag[place].Count;'
 [[break]]
 name = "the copy keeps favourites"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'favourites = (bool[])favourites.Clone(), '
+old = 'favourites = (bool[])favourites.Clone(),'
 new = ''
 
 [[break]]

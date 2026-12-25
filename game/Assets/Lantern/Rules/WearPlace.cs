@@ -5,7 +5,6 @@ namespace Lantern.Rules
     /// <summary>
     /// A kind of place in which something is worn. The numbers are saved: never change one, add new ones at the end.
     /// The places still to come: docs/sandbox/gear-and-growing.md, "Every place a player has".
-    /// Tools are worn too, but the right one comes out by itself: see Tool.
     /// </summary>
     public enum WearKind : byte
     {
@@ -13,7 +12,10 @@ namespace Lantern.Rules
         None = 0,
         Cage = 1,
         Coat = 2,
-        Boots = 3
+        Boots = 3,
+        Pick = 4,
+        Axe = 5,
+        Hammer = 6
     }
 
     /// <summary>One place in which something is worn: its kind, and which of them, counted from 0.</summary>
@@ -28,8 +30,17 @@ namespace Lantern.Rules
             Number = number;
         }
 
-        /// <summary>There is such a place, and something can be worn in it. There is one of each piece of Armour.</summary>
-        public bool IsOpen => Kind > WearKind.None && Kind <= WearKind.Boots && Number == 0;
+        /// <summary>There is such a place, and something can be worn in it. So far there is one of each kind.</summary>
+        public bool IsOpen => Kind > WearKind.None && Kind <= WearKind.Hammer && Number == 0;
+
+        /// <summary>Where this tool is worn.</summary>
+        public static WearPlace Of(Tool tool) => new WearPlace(tool switch
+        {
+            Tool.Pick => WearKind.Pick,
+            Tool.Axe => WearKind.Axe,
+            Tool.Hammer => WearKind.Hammer,
+            _ => WearKind.None
+        });
 
         /// <summary>The place is open, and this thing can be worn in it.</summary>
         public bool Fits(Thing thing) => IsOpen && Item.Of(thing.Kind).Worn == Kind;

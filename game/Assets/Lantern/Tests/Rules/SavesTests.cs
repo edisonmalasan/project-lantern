@@ -838,7 +838,7 @@ namespace Lantern.Tests.Rules
                 + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky; "
-                + "WearKind None Cage Coat Boots",
+                + "WearKind None Cage Coat Boots Pick Axe Hammer",
         };
 
         [Test]

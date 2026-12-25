@@ -7,16 +7,14 @@ namespace Lantern.Rules
 {
     /// <summary>
     /// How a bag is written down, for sending and for saving: the letter B, version 3, how many places are used, those
-    /// places, how many tools are worn, those tools, how much else is worn, each with the kind and number of its place, and
-    /// a check number. Characters are saved this way. Version 2 has nothing worn but tools. Version 1 has no tools either:
-    /// whoever had such a bag gets the first ones. To change it, write version 4 and go on reading all.
+    /// places, how many things are worn, each with the kind and number of its place, and a check number. Characters are
+    /// saved this way. Version 2 has only tools worn, without their places. Version 1 has none: whoever had such a bag
+    /// gets the first ones. To change it, write version 4 and go on reading all.
     /// </summary>
     internal static class PackedBag
     {
         private const byte Mark = (byte)'B', Version = 3;
         private const int CheckBytes = 4;
-
-        private static readonly Tool[] Tools = { Tool.Pick, Tool.Axe, Tool.Hammer };
 
         public static byte[] Write(Bag bag)
         {
@@ -33,10 +31,6 @@ namespace Lantern.Rules
                 writer.Write((ushort)bag[place].Count);
                 Write(writer, bag[place].Thing);
             }
-            Thing[] worn = Tools.Select(bag.Worn).Where(tool => tool != null).ToArray();
-            writer.Write((byte)worn.Length);
-            foreach (Thing tool in worn)
-                Write(writer, tool);
             writer.Write((byte)bag.Gear.Count);
             foreach (KeyValuePair<WearPlace, Thing> one in bag.Gear)
             {
@@ -90,9 +84,9 @@ namespace Lantern.Rules
                 }
                 if (version == 1)
                     bag.PutOnTheFirstTools();
-                else
+                else if (version == 2)
                     ReadTools(reader, bag);
-                if (version >= 3)
+                else
                     ReadGear(reader, bag);
                 if (reader.BaseStream.Position != length)
                     throw new InvalidDataException("This bag has more in it than it says.");

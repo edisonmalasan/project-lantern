@@ -142,7 +142,7 @@ namespace Lantern.Tests.Rules
 
         [TestCase(0, 'C', "not a bag")]
         [TestCase(1, 4, "a newer format")]
-        [TestCase(1, 3, "no word about tools and gear")]
+        [TestCase(1, 3, "no word about what is worn")]
         [TestCase(1, 2, "no word about tools")]
         [TestCase(1, 0, "format 0")]
         [TestCase(2, 0, "bytes left over")]
@@ -167,11 +167,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ABagOfAnotherVersionIsRefusedThoughAllElseIsRight([Values(0, 3, 4)] int version)
+        public void ABagOfAnotherVersionIsRefusedThoughAllElseIsRight([Values(0, 4)] int version)
         {
-            // How version 2 ends: no tools. Version 3 goes on after them.
+            // How versions 2 and 3 end: nothing worn.
             byte[] bag = OneStone.Append((byte)0).ToArray();
             bag[1] = 2;
+            Assert.DoesNotThrow(() => new Bag().Unpack(Closed(bag)));
+            bag[1] = 3;
             Assert.DoesNotThrow(() => new Bag().Unpack(Closed(bag)));
             bag[1] = (byte)version;
             AssertRefused(Closed(bag), "version " + version);
