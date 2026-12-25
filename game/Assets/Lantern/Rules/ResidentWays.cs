@@ -25,22 +25,29 @@ namespace Lantern.Rules
         internal static bool Lip(World world, Spot at) =>
             Clear(world, Below(at)) && Grip(world, Below(at));
 
+        // A broken climb can wait on a grip. Once falling, a wall is no landing.
+        internal static bool Drops(World world, Spot at, bool wasDropping) =>
+            Clear(world, at) && !Stands(world, at) && (wasDropping || !Grip(world, at) && !Lip(world, at));
+
+        private static bool MustExit(World world, Spot at, int? exitRow) =>
+            !Stands(world, at) && Lip(world, at) && (at.Y == exitRow || !Grip(world, at))
+                && (Stands(world, Beside(at, -1)) || Stands(world, Beside(at, 1)));
+
         // Without a full route take the bank if possible, otherwise go back down to the grip.
-        internal static Spot? DownOrOff(World world, Spot at, int exitRow)
+        internal static Spot? DownOrOff(World world, Spot at, int exitRow, bool dropping)
         {
+            if (dropping)
+                return at.Y == 0 || Clear(world, Below(at)) ? Below(at) : (Spot?)null;
             if (Stands(world, at))
                 return null;
             // Closing the exits may itself add two grips. At the lip, retreat one row even then.
             if (Grip(world, at) && (at.Y != exitRow || !Lip(world, at)))
                 return null;
-            if (Lip(world, at))
-            {
-                if (Stands(world, Beside(at, -1)))
-                    return Beside(at, -1);
-                if (Stands(world, Beside(at, 1)))
-                    return Beside(at, 1);
-            }
-            return at.Y == 0 || Clear(world, Below(at)) ? Below(at) : (Spot?)null;
+            if (Stands(world, Beside(at, -1)))
+                return Beside(at, -1);
+            if (Stands(world, Beside(at, 1)))
+                return Beside(at, 1);
+            return Below(at);
         }
 
         // If a Block closes on them, a free neighbouring body is still a way out.
@@ -92,6 +99,10 @@ namespace Lantern.Rules
                 }
                 Visit(-1, 0);
                 Visit(1, 0);
+                // On reopening at the lip, take a bank first. The search has already visited the lip,
+                // so it cannot send the baker straight back from that bank to the shaft.
+                if (at == feet && MustExit(world, at, exitRow))
+                    continue;
                 Visit(0, 1);
                 Visit(0, -1);
                 Visit(-1, 1);

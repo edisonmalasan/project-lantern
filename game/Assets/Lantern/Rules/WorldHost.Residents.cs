@@ -7,6 +7,7 @@ namespace Lantern.Rules
         private readonly WorldResidents residents;
         private bool checkPocket;
         private bool checkWay = true;
+        private bool dropping;
         private Stack<Spot> wayHome;
         // Acceptance order decides ties, even when two holds begin on the same tick.
         private readonly List<(int Player, int Number, double Due)> waking = new List<(int, int, double)>();
@@ -47,9 +48,6 @@ namespace Lantern.Rules
 
         private Stack<Spot> WayToLamp(Spot at)
         {
-            if (!ResidentWays.Clear(world, at) || !ResidentWays.Stands(world, at)
-                && !ResidentWays.Grip(world, at) && !ResidentWays.Lip(world, at))
-                return null;
             var ways = new ResidentWays(world, at, plan.Start.Y);
             Spot? goal = ResidentWays.ByLamp(plan, objects,
                 spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
@@ -71,7 +69,8 @@ namespace Lantern.Rules
                 if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek(), plan.Start.Y))
                 {
                     checkWay = false;
-                    wayHome = WayToLamp(at);
+                    dropping = ResidentWays.Drops(world, at, dropping);
+                    wayHome = dropping || !ResidentWays.Clear(world, at) ? null : WayToLamp(at);
                 }
                 if (wayHome != null && wayHome.Count == 0)
                 {
@@ -84,7 +83,7 @@ namespace Lantern.Rules
                 if (wayHome != null)
                     step = wayHome.Peek();
                 else if (ResidentWays.Clear(world, at))
-                    step = ResidentWays.DownOrOff(world, at, plan.Start.Y);
+                    step = ResidentWays.DownOrOff(world, at, plan.Start.Y, dropping);
                 else
                     step = ResidentWays.Escape(world, at);
                 if (step?.Y < 0 || step == null && !ResidentWays.Clear(world, at))
