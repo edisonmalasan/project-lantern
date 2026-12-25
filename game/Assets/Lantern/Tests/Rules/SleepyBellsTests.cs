@@ -1,0 +1,499 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    // docs/sandbox/weapons-by-step.md, "Sleepy Bells, exactly", without messages.
+    public class SleepyBellsTests
+    {
+        private const int Anna = 1, Mob = 7, Other = 8;
+        private const double Tick = 1.0 / 60;
+
+        private World world;
+        private SleepyBells bells;
+        private Body anna;
+        private double now;
+        private readonly List<(int Enemy, Body Body)> enemies = new List<(int, Body)>();
+        private readonly List<(int Enemy, int Damage, double At)> hits = new List<(int, int, double)>();
+
+        // The feet of everybody are on row 1. A ceiling over all of it, so many Blocks above Anna's head, if any.
+        private void Hall(float? ceiling = 5)
+        {
+            world = Drawing.Hall(80, 30);
+            anna = new Body(30.5f, 1.4f, 0.8f, 0.8f);
+            if (ceiling is float up)
+                for (int x = 0; x < 80; x++)
+                    world[new Spot(x, 1 + (int)up)] = new Block(BlockKind.Stone);
+            bells = new WeaponHost().Bells.Call(Anna);
+            enemies.Clear();
+            hits.Clear();
+            now = 100;
+        }
+
+        [SetUp]
+        public void UnderACeiling() => Hall();
+
+        private static Body Small(float x, float y = 1.4f) => new Body(x, y, 0.8f, 0.8f);
+
+        private void Play(double seconds, Action everyTick = null, bool stands = true, double step = Tick)
+        {
+            for (double end = now + seconds; now < end - 1e-6;)
+            {
+                double dt = Math.Min(step, end - now);
+                now += dt;
+                foreach ((int enemy, int damage) in bells.Step(world, anna, stands, enemies.ToArray(), now, dt))
+                    hits.Add((enemy, damage, now));
+                everyTick?.Invoke();
+            }
+        }
+
+        private BellMood[] Moods => bells.Bells.Select(bell => bell.Mood).ToArray();
+
+        // ---- The sheet
+
+        private static string Row(string starts) => Sheets.Read("docs/sandbox/weapons-by-step.md").Split('\n').Single(line => line.StartsWith(starts));
+
+        private static float[] Says(string pattern)
+        {
+            string sheet = Sheets.Read("docs/sandbox/weapons-by-step.md");
+            string own = sheet.Substring(sheet.IndexOf("#### Sleepy Bells, exactly", StringComparison.Ordinal));
+            own = own.Substring(0, own.IndexOf("**Tests:**", StringComparison.Ordinal)).Replace("*", "");
+            Match match = Regex.Match(own, pattern);
+            Assert.IsTrue(match.Success, $"The sheet no longer says: {pattern}");
+            return match.Groups.Cast<Group>().Skip(1)
+                .Select(group => float.Parse(group.Value, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+        }
+
+        [Test]
+        public void TheirNumbersAreTheSheets()
+        {
+            string[] row = Row("| 43 | **Sleepy Bells** | Flock 2").Split('|').Select(cell => cell.Trim()).ToArray();
+            Assert.AreEqual("8", row[8]);
+            Assert.AreEqual(8, SleepyBells.Damage);
+            CollectionAssert.AreEqual(Says("one ([0-9]+) to each side"), new[] { SleepyBells.Apart });
+            CollectionAssert.AreEqual(Says("up to ([0-9]+) Blocks up for the first underside"), new[] { SleepyBells.Ceiling });
+            CollectionAssert.AreEqual(Says("floats ([0-9]+) above your head.* for ([0-9]+) damage instead of ([0-9]+)"),
+                new[] { SleepyBells.FloatsAbove, SleepyBells.FloatingDamage, SleepyBells.Damage });
+            CollectionAssert.AreEqual(Says("hangs more than ([0-9.]+) from where it should.* ([0-9]+) a second"),
+                new[] { SleepyBells.Follows, SleepyBells.GlideSpeed });
+            CollectionAssert.AreEqual(Says("first Block and ([0-9]+) at most, and no more than ([0-9.]+) to the side"),
+                new[] { SleepyBells.Sees, SleepyBells.Bends });
+            CollectionAssert.AreEqual(Says("wakes for ([0-9.]+) s, then falls ([0-9]+) a second and bends towards its target by up to ([0-9.]+)\\."),
+                new[] { (float)SleepyBells.Wakes, SleepyBells.FallSpeed, SleepyBells.Bends });
+            CollectionAssert.AreEqual(Says("([0-9.]+) s later it hangs again\\. From one waking to the next at least ([0-9]+) s"),
+                new[] { (float)SleepyBells.HangsAgain, (float)SleepyBells.WakesEvery });
+            CollectionAssert.AreEqual(Says("comes within ([0-9.]+) of a hanging bell"), new[] { SleepyBells.RingNear });
+            CollectionAssert.AreEqual(Says("bend up to ([0-9]+) to the side"), new[] { SleepyBells.BendsRung });
+            CollectionAssert.AreEqual(Says("Once in ([0-9]+) s for each three"), new[] { (float)SleepyBells.RingsEvery });
+        }
+
+        // ---- Where they hang
+
+        [Test]
+        public void OneHangsOverYouAndOneTwoToEachSide()
+        {
+            Play(Tick);
+            CollectionAssert.AreEqual(new[] { 30.5f, 28.5f, 32.5f }, bells.Bells.Select(bell => bell.X));
+            foreach (SleepyBell bell in bells.Bells)
+            {
+                Assert.AreEqual(6 - SleepyBells.Radius, bell.Y, 0.01f, "right under row 6");
+                Assert.AreEqual((BellMood.Hangs, false), (bell.Mood, bell.Floats));
+            }
+        }
+
+        [TestCase(12, false)]
+        [TestCase(13, true)]
+        public void ACeilingTwelveUpWillDoAndThirteenWillNot(int up, bool floats)
+        {
+            Hall(up);
+            // The head at 1 exactly, so that the underside is so many Blocks above it.
+            anna = new Body(30.5f, 0.6f + 0f, 0.8f, 0.8f);
+            Play(Tick);
+            Assert.AreEqual(floats, bells.Bells[0].Floats);
+            Assert.AreEqual(floats ? 1 + SleepyBells.FloatsAbove : 13 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+        }
+
+        [Test]
+        public void ATunnelWithAHoleInItsRoofHasOneThatFloatsAndTwoThatHang()
+        {
+            world[new Spot(30, 6)] = default;
+            Play(Tick);
+            CollectionAssert.AreEqual(new[] { true, false, false }, bells.Bells.Select(bell => bell.Floats));
+        }
+
+        [Test]
+        public void PlatformsAreNoCeiling()
+        {
+            for (int x = 0; x < 80; x++)
+                world[new Spot(x, 3)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            Play(Tick);
+            Assert.AreEqual(6 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+        }
+
+        [Test]
+        public void TheTopOfTheWorldIsNoCeiling()
+        {
+            Hall(null);
+            anna = Small(30.5f, 25);
+            Play(Tick);
+            Assert.IsTrue(bells.Bells.All(bell => bell.Floats));
+        }
+
+        [Test]
+        public void ABellBesideYouInTheRockHasNoCeilingAndSeesNobody()
+        {
+            for (int y = 1; y < 6; y++)
+                world[new Spot(32, y)] = new Block(BlockKind.Stone);
+            enemies.Add((Mob, Small(33.5f)));
+            Play(3);
+            Assert.IsTrue(bells.Bells[2].Floats);
+            Assert.AreEqual(BellMood.Hangs, bells.Bells[2].Mood);
+            CollectionAssert.IsEmpty(hits);
+        }
+
+        // ---- Coming along
+
+        [Test]
+        public void TheyStayWhereTheyAreForASmallStepAndGlideAfterALargerOne()
+        {
+            Play(Tick);
+            anna = Small(31.9f);
+            Play(1);
+            Assert.AreEqual(30.5f, bells.Bells[0].X);
+            anna = Small(33.5f);
+            Play(0.1);
+            Assert.AreEqual((BellMood.Glides, 31.7f), (bells.Bells[0].Mood, (float)Math.Round(bells.Bells[0].X, 3)), "12 a second");
+            Play(0.2);
+            Assert.AreEqual((BellMood.Hangs, 33.5f), (bells.Bells[0].Mood, bells.Bells[0].X));
+        }
+
+        [Test]
+        public void TheyGlideStraightThroughBlocks()
+        {
+            Play(Tick);
+            for (int y = 1; y < 6; y++)
+                world[new Spot(34, y)] = new Block(BlockKind.Stone);
+            anna = Small(38.5f);
+            Play(1);
+            Assert.AreEqual((BellMood.Hangs, 38.5f), (bells.Bells[0].Mood, bells.Bells[0].X));
+        }
+
+        [Test]
+        public void WhereTheCeilingIsDugAwayTheyLookForAnother()
+        {
+            Play(Tick);
+            for (int x = 0; x < 80; x++)
+                world[new Spot(x, 6)] = default;
+            for (int x = 0; x < 80; x++)
+                world[new Spot(x, 10)] = new Block(BlockKind.Stone);
+            Play(1);
+            Assert.IsTrue(bells.Bells.All(bell => Math.Abs(bell.Y - (10 - SleepyBells.Radius)) < 0.01f && !bell.Floats));
+        }
+
+        [Test]
+        public void ABlockPutWhereItHangsSendsItOff()
+        {
+            Play(Tick);
+            world[new Spot(30, 5)] = new Block(BlockKind.Stone);
+            Play(0.5);
+            Assert.AreEqual(5 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+        }
+
+        [Test]
+        public void NoneDropsWhileItGlides()
+        {
+            enemies.Add((Mob, Small(30.5f)));
+            var before = new Dictionary<int, BellMood>();
+            Play(10, () =>
+            {
+                anna = Small(12 + (float)(now * 10 % 56));
+                enemies[0] = (Mob, anna);
+                for (int i = 0; i < bells.Bells.Count; i++)
+                {
+                    if (before.TryGetValue(i, out BellMood was) && was == BellMood.Glides)
+                        Assert.That(bells.Bells[i].Mood, Is.EqualTo(BellMood.Glides).Or.EqualTo(BellMood.Hangs));
+                    before[i] = bells.Bells[i].Mood;
+                }
+            });
+            Assert.AreEqual(3, before.Count);
+        }
+
+        // ---- The drop
+
+        // Only the middle one can see it.
+        private void OneBelow(float x = 30.5f) => enemies.Add((Mob, Small(x)));
+
+        [Test]
+        public void ItWakesFallsHitsAndHangsAgain()
+        {
+            OneBelow();
+            Play(0.3);
+            Assert.AreEqual(BellMood.Wakes, Moods[0]);
+            Assert.AreEqual(6 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f, "still up there");
+            Play(0.15);
+            Assert.AreEqual(BellMood.Falls, Moods[0]);
+            Play(0.3);
+            Assert.AreEqual((Mob, SleepyBells.Damage), (hits.Single().Enemy, hits.Single().Damage));
+            // 3.6 Blocks at 20 a second after 0.4 s.
+            Assert.AreEqual(100.58, hits[0].At, 0.04);
+            Assert.AreEqual(BellMood.Returns, Moods[0]);
+            enemies.Clear();
+            Play(1.1);
+            Assert.AreEqual(BellMood.Returns, Moods[0]);
+            Play(0.3);
+            Assert.AreEqual((BellMood.Hangs, 30.5f), (Moods[0], bells.Bells[0].X));
+            Assert.AreEqual(6 - SleepyBells.Radius, bells.Bells[0].Y, 0.01f);
+        }
+
+        [Test]
+        public void FromOneWakingToTheNextItTakesTwoSeconds()
+        {
+            OneBelow();
+            Play(10.2);
+            Assert.AreEqual(5, hits.Count);
+            for (int i = 1; i < hits.Count; i++)
+                Assert.AreEqual(2, hits[i].At - hits[i - 1].At, 0.05);
+        }
+
+        [Test]
+        public void HoweverLongAStepIsItDoesTheSame([Values(0.01, 0.05, 0.25)] double step)
+        {
+            OneBelow();
+            Play(10.2, step: step);
+            Assert.AreEqual(5, hits.Count);
+        }
+
+        [Test]
+        public void AFloatingOneDoesFive()
+        {
+            Hall(null);
+            OneBelow();
+            Play(1);
+            Assert.AreEqual((Mob, SleepyBells.FloatingDamage), (hits.Single().Enemy, hits.Single().Damage));
+        }
+
+        // The middle one alone counts: the others stand in rock.
+        private void OnlyTheMiddleOne()
+        {
+            foreach (int x in new[] { 28, 32 })
+                for (int y = 1; y < 6; y++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+        }
+
+        [TestCase(1.4f, true)]
+        [TestCase(1.6f, false)]
+        [TestCase(-1.4f, true)]
+        [TestCase(-1.6f, false)]
+        public void ItSeesOneAndAHalfToTheSide(float aside, bool sees)
+        {
+            Hall(null);
+            // No other bell comes near: floating, and what is beside them is in rock.
+            foreach (int x in new[] { 28, 32 })
+                for (int y = 3; y < 7; y++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            OneBelow(30.5f + aside);
+            Play(1.5);
+            Assert.AreEqual(sees ? 1 : 0, hits.Count);
+        }
+
+        [Test]
+        public void ItSeesTwelveDownAndNoFurther([Values] bool far)
+        {
+            Hall(null);
+            anna = Small(30.5f, 14.6f);
+            // The bells float at 18.
+            enemies.Add((Mob, Small(30.5f, far ? 5.9f : 6.1f)));
+            Play(1.2);
+            Assert.AreEqual(far ? 0 : 1, hits.Count);
+        }
+
+        [Test]
+        public void ItBendsAfterOneThatWalks()
+        {
+            OneBelow(29.5f);
+            // From its waking on a Block and a half further, and never out of its reach.
+            Play(1, () => enemies[0] = (Mob, Small(29.5f + (float)Math.Min(1.5, (now - 100) * 3))));
+            Assert.IsTrue(hits.Any(hit => hit.Enemy == Mob));
+        }
+
+        [Test]
+        public void ItDoesNotFollowFurtherThanItBends()
+        {
+            Hall(null);
+            anna = Small(30.5f, 14.6f);
+            enemies.Add((Mob, Small(30.5f, 8)));
+            Play(1.2, () =>
+            {
+                if (now > 100.41)
+                    enemies[0] = (Mob, Small(33.5f, 8));
+            });
+            CollectionAssert.IsEmpty(hits);
+        }
+
+        [Test]
+        public void ABlockUnderItHidesEverybodyAndAnotherStopsTheFall()
+        {
+            OnlyTheMiddleOne();
+            world[new Spot(30, 4)] = new Block(BlockKind.Stone);
+            enemies.Add((Mob, Small(30.5f)));
+            enemies.Add((Other, Small(31.7f)));
+            Play(3);
+            CollectionAssert.IsEmpty(hits);
+            Assert.AreEqual(BellMood.Hangs, Moods[0]);
+
+            world[new Spot(30, 4)] = default;
+            Play(0.42);
+            Assert.AreEqual(BellMood.Falls, Moods[0]);
+            world[new Spot(30, 3)] = new Block(BlockKind.Stone);
+            Play(0.3);
+            Assert.AreEqual(BellMood.Returns, Moods[0]);
+            Assert.GreaterOrEqual(bells.Bells[0].Y, 4f);
+            CollectionAssert.IsEmpty(hits);
+        }
+
+        [Test]
+        public void ItFallsThroughPlatforms()
+        {
+            for (int x = 0; x < 80; x++)
+                world[new Spot(x, 3)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            OneBelow();
+            Play(1);
+            Assert.AreEqual(1, hits.Count);
+        }
+
+        [Test]
+        public void ItHitsTheFirstItMeetsAndOnlyThat()
+        {
+            OneBelow();
+            enemies.Add((Other, Small(30.5f, 3.4f)));
+            bells.Mark(Mob);
+            Play(1);
+            Assert.AreEqual((Other, 1), (hits[0].Enemy, hits.Count), "it was meant for the one below");
+        }
+
+        [Test]
+        public void TheNearestIsTakenButFirstTheOneItsPlayerHit([Values] bool marked)
+        {
+            Hall(null);
+            foreach (int x in new[] { 28, 32 })
+                for (int y = 3; y < 7; y++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            // Not one above the other: it falls beside the one it does not want.
+            enemies.Add((Mob, Small(29.3f, 1.4f)));
+            enemies.Add((Other, Small(31.6f, 2f)));
+            if (marked)
+                bells.Mark(Mob);
+            Play(1);
+            Assert.AreEqual(marked ? Mob : Other, hits.Single().Enemy);
+        }
+
+        [Test]
+        public void ItDropsAlsoIfItsTargetIsGoneAndHitsNobody()
+        {
+            OneBelow();
+            Play(0.42);
+            enemies.Clear();
+            Play(0.4);
+            Assert.AreEqual(BellMood.Returns, Moods[0]);
+            Assert.AreEqual(1 + 0.1f, bells.Bells[0].Y, 0.15f, "down to the floor");
+            CollectionAssert.IsEmpty(hits);
+        }
+
+        // ---- While their player is a Ghost
+
+        [Test]
+        public void TheyWaitForAGhostWhereTheyAre()
+        {
+            Play(Tick);
+            OneBelow();
+            anna = Small(50.5f);
+            Play(3, stands: false);
+            CollectionAssert.IsEmpty(hits);
+            Assert.IsTrue(bells.Bells.All(bell => bell.Mood == BellMood.Hangs));
+            Assert.AreEqual(30.5f, bells.Bells[0].X);
+            Play(3);
+            Assert.AreEqual(50.5f, bells.Bells[0].X);
+        }
+
+        [Test]
+        public void OneThatFallsWhenTheyFallComesDownAllTheSame()
+        {
+            OneBelow();
+            Play(0.42);
+            Play(3, stands: false);
+            Assert.AreEqual(1, hits.Count);
+            Assert.AreEqual(BellMood.Hangs, Moods[0]);
+        }
+
+        // ---- Ringing
+
+        // Beside the middle bell, so that its body is so far from it, and further from the left one.
+        private static Body Swinger(float gap) => new Body(30.5f - gap - 0.1f, 6 - SleepyBells.Radius, 0.2f, 0.8f);
+
+        [Test]
+        public void WhoeverSwingsByRingsAllThreeAndTheyDropAtOnce()
+        {
+            Play(Tick);
+            for (int i = 0; i < 3; i++)
+                enemies.Add((Mob + i, Small(28.5f + 2 * i)));
+            Assert.IsFalse(bells.Ring(Swinger(0.7f), now));
+            Assert.IsTrue(bells.Ring(Swinger(0.5f), now));
+            CollectionAssert.AreEqual(Enumerable.Repeat(BellMood.Falls, 3), Moods);
+            Play(0.3);
+            CollectionAssert.AreEquivalent(new[] { Mob, Mob + 1, Mob + 2 }, hits.Select(hit => hit.Enemy));
+        }
+
+        [TestCase(3.9f, true)]
+        [TestCase(4.6f, false)]
+        public void RungItBendsFourToTheSide(float aside, bool reaches)
+        {
+            // Beyond the right bell, so that only that one can get there.
+            Play(Tick);
+            enemies.Add((Mob, Small(32.5f + aside)));
+            bells.Ring(Swinger(0.1f), now);
+            Play(0.5);
+            Assert.AreEqual(reaches ? 1 : 0, hits.Count);
+        }
+
+        [Test]
+        public void OnceInThreeSecondsAndWithNobodyThereTheyComeBack()
+        {
+            Play(Tick);
+            Assert.IsTrue(bells.Ring(Swinger(0.1f), now));
+            Assert.IsFalse(bells.Ring(Swinger(0.1f), now));
+            Play(2);
+            Assert.IsTrue(bells.Bells.All(bell => bell.Mood == BellMood.Hangs));
+            Assert.IsFalse(bells.Ring(Swinger(0.1f), now), "2 s after");
+            Play(1.1);
+            Assert.IsTrue(bells.Ring(Swinger(0.1f), now));
+        }
+
+        [Test]
+        public void ARungOneWakesAgainTwoSecondsLaterAtTheEarliest()
+        {
+            OneBelow();
+            Play(0.1);
+            bells.Ring(Swinger(0.1f), now);
+            double rung = now;
+            Play(3);
+            Assert.AreEqual(2, hits.Count);
+            // Waking 0.4 s and falling 0.18 s after those 2.
+            Assert.AreEqual(rung + 2.58, hits[1].At, 0.06);
+        }
+
+        [Test]
+        public void NoneThatFallsOrGlidesCanBeRung()
+        {
+            Play(Tick);
+            anna = Small(40.5f);
+            Play(0.1);
+            SleepyBell bell = bells.Bells[0];
+            Assert.AreEqual(BellMood.Glides, bell.Mood);
+            Assert.IsFalse(bells.Ring(new Body(bell.X, bell.Y, 0.8f, 0.8f), now));
+        }
+    }
+}
