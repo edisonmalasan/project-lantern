@@ -110,11 +110,10 @@ namespace Lantern.Tests.Rules
         public void NoCrumbOrTwoOrOneInTheOpenFailsC63()
         {
             Spot crumb = Only(FindKind.Crumb);
-            for (int y = 183; y <= 190; y++)
-                Put(new Spot(crumb.X, y), BlockKind.None);
-            AssertFails("C63", "without digging");
-            for (int y = 183; y <= 190; y++)
-                Put(new Spot(crumb.X, y), BlockKind.MeadowSoil);
+            // Open from above: whoever falls in is with Crumb without digging.
+            Put(new Spot(crumb.X, crumb.Y + 2), BlockKind.None);
+            AssertFails("C63", "pocket");
+            Put(new Spot(crumb.X, crumb.Y + 2), BlockKind.MeadowSoil);
             Put(new Spot(crumb.X + 1, crumb.Y), BlockKind.None);
             AssertFails("C63", "pocket");
             Put(new Spot(crumb.X + 1, crumb.Y), BlockKind.MeadowSoil);

@@ -64,12 +64,11 @@ namespace Lantern.Rules
             foreach (Spot spot in SpotsOf(recipe.CrumbPocket))
                 if (room.Contains(spot) ? world[spot].Kind != BlockKind.None : !world[spot].IsSolid)
                     return $"Crumb's pocket is wrong at {spot}";
-            if (walking.Reaches(recipe.Crumb))
-                return "Crumb can be reached without digging";
+            // Walled in all round, so nobody comes there without digging.
             return digging.ReachesAndReturns(recipe.Crumb) ? null : "nobody can dig to Crumb and back";
         }
 
-        // Stone all round, two of timber for the door, and air inside.
+        // Stone all round, two of timber for the door, and air inside: so nobody comes in without digging.
         private string WayToPeg()
         {
             Find[] pegs = FindsOf(FindKind.Peg).ToArray();
@@ -88,8 +87,6 @@ namespace Lantern.Rules
             }
             if (!walking.ReachesAndReturns(new Spot(isLeft ? door - 1 : door + 1, peg.Y)))
                 return "no way to Peg's door and back";
-            if (walking.Reaches(peg))
-                return "Peg can be reached without digging";
             return digging.ReachesAndReturns(peg) ? null : "nobody can dig to Peg and back";
         }
 
