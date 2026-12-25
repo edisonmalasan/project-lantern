@@ -56,7 +56,7 @@ namespace Lantern.Rules
         private void HearOfWorn(BinaryReader reader)
         {
             (int player, WearPlace where, Thing thing) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadWearPlace(r), Messages.ReadSeen(r)));
-            if (!where.IsOpen || thing != null && !where.Fits(thing))
+            if (thing != null && !where.Fits(thing))
                 throw new InvalidDataException("That cannot be worn there.");
             if (!worn.TryGetValue(player, out SortedDictionary<WearPlace, Thing> theirs))
                 worn.Add(player, theirs = new SortedDictionary<WearPlace, Thing>());
