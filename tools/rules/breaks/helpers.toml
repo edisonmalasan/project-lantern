@@ -541,9 +541,11 @@ name = "any Flock baton marks, no other weapon"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = '''
 if (weapon.Style == HandStyle.Baton)
+            {
                 Helpers.Mark'''
 new = '''
 if (made.Blow.Weapon == ItemKind.WalkingKettle)
+            {
                 Helpers.Mark'''
 
 [[break]]
