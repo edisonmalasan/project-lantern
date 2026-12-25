@@ -84,8 +84,12 @@ namespace Lantern.Rules
         /// True when a moth hurts this player now: that moth is gone. One fan hurts a player once, so the others pass
         /// through them.
         /// </summary>
-        public bool Hurts(int player, Body body)
+        public bool Hurts(int player, Body body) => Hurts(player, body, out _);
+
+        /// <summary>Also gives the shot to name in HurtBy.Letter, or -1 if none hit.</summary>
+        public bool Hurts(int player, Body body, out int shot)
         {
+            shot = -1;
             if (hurt.Contains(player))
                 return false;
             for (int i = 0; i < moths.Length; i++)
@@ -93,6 +97,7 @@ namespace Lantern.Rules
                 {
                     moths[i].Flies = false;
                     hurt.Add(player);
+                    shot = i;
                     return true;
                 }
             return false;

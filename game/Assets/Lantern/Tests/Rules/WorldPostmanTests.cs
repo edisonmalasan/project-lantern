@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -16,7 +17,7 @@ namespace Lantern.Tests.Rules
         {
             var here = new Spot(160, Ground);
             var player = new Body(160.5f + away, Ground + 0.9f, 0.8f, 1.8f);
-            MobWay way = MobWalking.Keep(truth, Mob.Of((MobKind)7), here, player, new[] { player });
+            MobWay way = MobWalking.Keep(truth, Mob.Of(MobKind.LostPostman), here, player, new[] { player });
             Assert.AreEqual(direction, Math.Sign(way.Next.X - here.X));
         }
 
@@ -24,7 +25,7 @@ namespace Lantern.Tests.Rules
         [TestCase(9, false)]
         public void AJumpBetweenThePostmansLettersNeedsNineBlocks(int away, bool hit)
         {
-            var fan = new MothFan(150, Ground + 5, 162, Ground + 5, (FanShape)Mob.Of((MobKind)7).Attack);
+            var fan = new MothFan(150, Ground + 5, 162, Ground + 5, (FanShape)Mob.Of(MobKind.LostPostman).Attack);
             // Feet just above the middle letter. Let the upper one go all the way past.
             var player = new Body(150 + away, Ground + 6.11f, 0.8f, 1.8f);
             bool touched = false;
@@ -36,7 +37,57 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(hit, touched);
         }
 
-        private int Postman() => Mobs.Add(new MobState((MobKind)7, 170.5f, Ground + 0.9f, true));
+        private int Postman() => Mobs.Add(new MobState(MobKind.LostPostman, 170.5f, Ground + 0.9f, true));
+
+        [Test]
+        public void ThePostmansFanNamesTheLetterThatTouchedMe()
+        {
+            var it = new MobState(MobKind.LostPostman, 150, Ground + 5, false);
+            var fan = new MothFan(it.X, it.Y, 162, it.Y, (FanShape)it.Line.Attack);
+            fan.Passes(truth, 0.6);
+            for (int i = 0; i < 3; i++)
+            {
+                var (x, y) = fan.At(i);
+                var body = new Body(x, y, 0.8f, 1.8f);
+                Assert.IsTrue(fan.Hurts(i + 1, body, out int letter));
+                Assert.AreEqual(i, letter);
+                Assert.IsFalse(fan.IsFlying(i));
+            }
+            Assert.Throws<ArgumentOutOfRangeException>(() => HurtBy.Letter(1, it, -1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => HurtBy.Letter(1, it, 3));
+            var lamp = new MobState(MobKind.MothLamp, 150, Ground + 5, false);
+            Assert.Throws<ArgumentException>(() => HurtBy.Letter(1, lamp, 0));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        public void ThePostmansThrowHurtsEachPlayerOnceWhicheverLetterHitsFirst(int first)
+        {
+            Pc reed = Joined(1);
+            int id = Postman();
+            Play(0.5);
+            Strike(reed, id);
+            Pc friend = Joined(2, 162.5f);
+            MobState seen = friend.Guest.Mobs[id];
+            Assert.AreEqual(MobAct.Strikes, seen.Act);
+            var heard = new List<(int, int)>();
+            reed.Guest.WasHurt += (by, damage) => heard.Add((by.Part, damage));
+            for (int i = 0; i < 3; i++)
+            {
+                int shot = (first + i) % 3;
+                reed.Guest.BeHit(HurtBy.Letter(id, seen, shot), now, reed.Body);
+                Play(1.2); // Long enough for a fresh hit to count.
+            }
+            CollectionAssert.AreEqual(new[] { (first + 2, 34), ((first + 1) % 3 + 2, 0), ((first + 2) % 3 + 2, 0) }, heard);
+            friend.Guest.BeHit(HurtBy.Letter(id, seen, (first + 1) % 3), now, friend.Body);
+            Play(0.5);
+            Assert.AreEqual((66, 66), (Life(1).Health, Life(2).Health));
+            Strike(reed, id);
+            reed.Guest.BeHit(HurtBy.Letter(id, reed.Guest.Mobs[id], first), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(32, Life(1).Health);
+        }
 
         [TestCase(0)]
         [TestCase(1)]
@@ -83,13 +134,20 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ThePostmansThreeDropsHaveTheirOwnPlacesInTheBag()
         {
-            Mob mob = Mob.Of((MobKind)7);
+            Mob mob = Mob.Of(MobKind.LostPostman);
             Assert.AreEqual(((ItemKind)143, (ItemKind)144, (ItemKind)145), (mob.Material, mob.Second, mob.Special));
             Assert.AreEqual((1, 3, 1), (mob.MaterialFrom, mob.MaterialTo, mob.SecondCount));
             Assert.AreEqual(ItemGroup.Material, Item.Of(mob.Material).Group);
             Assert.AreEqual(ItemGroup.Potion, Item.Of(mob.Second).Group);
             Assert.AreEqual(ItemGroup.Weapon, Item.Of(mob.Special).Group);
             Assert.AreEqual(Rarity.Chiming, Item.Of(mob.Special).Rarity);
+            CollectionAssert.AreEqual(new[]
+            {
+                LootLine.Coins(9, 9),
+                new LootLine(mob.Material, 1, 3, Odds.Always),
+                new LootLine(mob.Second, 1, 1, new Odds(1, 3)),
+                new LootLine(mob.Special, 1, 1, new Odds(1, 25, 50), Counter.Mob(mob.Special))
+            }, MobDrops.LinesOf(mob.Kind));
         }
     }
 }

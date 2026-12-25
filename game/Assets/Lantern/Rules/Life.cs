@@ -49,6 +49,21 @@ namespace Lantern.Rules
 
         /// <summary>mob is the Host's number of it, it is how this PC saw it strike.</summary>
         public static HurtBy Mob(int mob, MobState it, bool isHeavy = false) => new HurtBy(HurtOf.Mob, mob, it.Since, (byte)(isHeavy ? 1 : 0));
+
+        // Parts 0 and 1 are ordinary and heavy blows. Only the Postman's letters have parts of their own.
+        private const int FirstLetter = 2;
+        internal int LetterShot => Part - FirstLetter;
+
+        /// <summary>Which letter touched the player, numbered from zero as in MothFan.</summary>
+        public static HurtBy Letter(int mob, MobState it, int shot)
+        {
+            if (it.Kind != MobKind.LostPostman)
+                throw new ArgumentException("Only the Lost Postman throws letters.", nameof(it));
+            if (shot < 0 || shot >= ((FanShape)it.Line.Attack).Shots)
+                throw new ArgumentOutOfRangeException(nameof(shot));
+            return new HurtBy(HurtOf.Mob, mob, it.Since, (byte)(FirstLetter + shot));
+        }
+
         public static HurtBy Boss(int boss, int attack, byte part = 0) => new HurtBy(HurtOf.Boss, boss, attack, part);
         public static HurtBy Bee(int bee) => new HurtBy(HurtOf.Bee, bee, 0, 0);
         /// <summary>ball is its number in WorldGuest.Balls.</summary>
