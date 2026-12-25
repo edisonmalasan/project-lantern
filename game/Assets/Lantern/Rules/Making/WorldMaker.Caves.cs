@@ -17,7 +17,9 @@ namespace Lantern.Rules
                     int height = isCellar ? recipe.CellarHeight : isRoom ? recipe.RoomHeight : Pick(chance, recipe.ChamberHeight);
                     // The outer wall of a small room stays inside the margin too.
                     int margin = recipe.SlotMargin + (isSmall ? 1 : 0);
-                    Amount rows = recipe.SlotRows[row];
+                    bool isOnTheRoad = IsOnTheRoad(slot, row);
+                    // The road goes through its chambers on one level.
+                    Amount rows = isOnTheRoad ? new Amount(recipe.RoadRow, recipe.RoadRow + height - 1) : recipe.SlotRows[row];
                     var inside = new Area(
                         chance.Range(SlotStart(slot) + margin, SlotStart(slot + 1) - margin - width),
                         chance.Range(rows.Least, rows.Most - height + 1), width, height);
@@ -32,11 +34,38 @@ namespace Lantern.Rules
                     else if (!isRoom)
                     {
                         AddLedges(chance, chamber);
+                        for (int i = 0; isOnTheRoad && !HasRoomOverTheRoad(chamber); i++)
+                        {
+                            if (i == RoomTries)
+                                throw new NoRoom("the road through a chamber");
+                            chamber.Ledges.Clear();
+                            AddLedges(chance, chamber);
+                        }
                         AddHook(chamber);
                     }
                     foreach (Area ledge in chamber.Ledges)
                         LayPlatform(ledge);
                 }
+        }
+
+        // A wide chamber mostly has a ledge in the way, so it is asked often. That costs next to nothing.
+        private const int RoomTries = 2000;
+
+        // The road below runs through the chambers of one row, under the side lands only: docs/sandbox/ticket-lands-places.md.
+        private bool IsOnTheRoad(int slot, int row) =>
+            recipe.RoadRow > 0 && recipe.SlotRows[row].Contains(recipe.RoadRow) && !recipe.CitySlots.Contains(slot);
+
+        // Not where a way from above may come down through the chamber, with its Platforms.
+        private bool HasRoomOverTheRoad(Chamber chamber)
+        {
+            var shaft = new Area(ShaftAround(chamber.Middle), chamber.Floor, recipe.ShaftWidth, recipe.RoadRoomHeight);
+            for (int x = chamber.Inside.X; x + recipe.RoadRoomWidth - 1 <= chamber.Inside.Right; x++)
+            {
+                var room = new Area(x, chamber.Floor, recipe.RoadRoomWidth, recipe.RoadRoomHeight);
+                if (room.ColumnsFrom(shaft) >= 0 && !chamber.Ledges.Exists(ledge => ledge.Y <= room.Top && room.ColumnsFrom(ledge) < 0))
+                    return true;
+            }
+            return false;
         }
 
         private void AddLedges(Chance chance, Chamber chamber)
@@ -111,7 +140,10 @@ namespace Lantern.Rules
         {
             for (int row = 0; row < recipe.SlotRows.Length; row++)
                 for (int slot = 0; slot + 1 < recipe.SlotColumns; slot++)
-                    JoinNeighbours(ChamberAt((slot, row)), ChamberAt((slot + 1, row)));
+                    if (IsOnTheRoad(slot, row) || IsOnTheRoad(slot + 1, row))
+                        LayRoad(ChamberAt((slot, row)), ChamberAt((slot + 1, row)));
+                    else
+                        JoinNeighbours(ChamberAt((slot, row)), ChamberAt((slot + 1, row)));
 
             for (int row = 1; row < recipe.SlotRows.Length; row++)
             {
@@ -121,6 +153,13 @@ namespace Lantern.Rules
                         && !(row == recipe.SlotRows.Length - 1 && slot == pegSlot))
                         slots.Add(slot);
                 Shuffle(chance, slots);
+                // Whoever comes down into a side land finds the road right below.
+                if (recipe.RoadRow > 0 && row == recipe.SlotRows.Length - 1)
+                    foreach (int slot in plan.Entrances.ConvertAll(entrance => SlotOf(entrance.X)).FindAll(slot => !recipe.CitySlots.Contains(slot)))
+                    {
+                        slots.Remove(slot);
+                        slots.Insert(0, slot);
+                    }
                 int crossings = Pick(chance, recipe.Crossings);
                 for (int i = 0; i < crossings; i++)
                     JoinUpperToLower(ChamberAt((slots[i], row)), ChamberAt((slots[i], row - 1)), recipe.SlotRows[row].Least - recipe.CrossingUnder);
@@ -160,6 +199,27 @@ namespace Lantern.Rules
             CutShaft(shaft, low, high - 1);
         }
 
+        // Between two of its chambers it is level. Where the City begins it climbs to the City's floor, at that chamber's wall.
+        private void LayRoad(Chamber left, Chamber right)
+        {
+            int from = left.Inside.Right + 1, to = right.Inside.X - 1;
+            if (left.Floor == right.Floor)
+            {
+                CutTunnel(from, to, recipe.RoadRow, recipe.RoadHeight);
+                return;
+            }
+            bool isCityRight = recipe.CitySlots.Contains(right.Slot);
+            int city = isCityRight ? right.Floor : left.Floor;
+            // One column from its wall, which may be that of a small room.
+            int shaft = isCityRight ? to - recipe.ShaftWidth : from + 1;
+            if (isCityRight)
+                CutTunnel(from, shaft + recipe.ShaftWidth - 1, recipe.RoadRow, recipe.RoadHeight);
+            else
+                CutTunnel(shaft, to, recipe.RoadRow, recipe.RoadHeight);
+            CutTunnel(isCityRight ? shaft : from, isCityRight ? to : shaft + recipe.ShaftWidth - 1, city, recipe.TunnelHeight);
+            CutShaft(shaft, recipe.RoadRow, city - 1);
+        }
+
         private void JoinUpperToLower(Chamber upper, Chamber lower, int crossingRow)
         {
             int from = ShaftAround(upper.Middle), to = ShaftAround(lower.Middle);
@@ -170,9 +230,11 @@ namespace Lantern.Rules
 
         private int ShaftAround(int column) => column - 1;
 
-        private void CutTunnel(int from, int to, int floor)
+        private void CutTunnel(int from, int to, int floor) => CutTunnel(from, to, floor, recipe.TunnelHeight);
+
+        private void CutTunnel(int from, int to, int floor, int height)
         {
-            var space = new Area(from, floor, to - from + 1, recipe.TunnelHeight);
+            var space = new Area(from, floor, to - from + 1, height);
             Cut(space);
             plan.Ways.Add(new Way(space, isShaft: false));
         }

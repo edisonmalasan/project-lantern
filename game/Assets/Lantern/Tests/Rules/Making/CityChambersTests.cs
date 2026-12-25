@@ -91,13 +91,12 @@ namespace Lantern.Tests.Rules
 
         private static void CheckEntrances(World world, WorldPlan plan, string of)
         {
-            Assert.AreEqual(5, plan.Entrances.Count, of);
+            // Those of the side lands are SideRoadsTests'.
+            Assert.AreEqual(3 + 4, plan.Entrances.Count, of);
             int[] meadow = MeadowGroundTests.LayoutOf(plan).Parts.Where(part => part.ShaftX != null).Select(part => part.ShaftX.Value).ToArray();
             CollectionAssert.AreEquivalent(meadow, plan.Entrances.Take(3).Select(entrance => entrance.X), of);
             // The near one is the first.
             Assert.That(plan.Entrances[0].X, Is.InRange(360, 436), of);
-            CollectionAssert.AreEqual(new[] { 1, 14 }, plan.Entrances.Skip(3).Select(entrance => SlotOf(entrance.X)), of);
-            CollectionAssert.AreEqual(new[] { 1, 14 }, plan.Entrances.Skip(3).Select(entrance => SlotOf(entrance.Right)), of);
             foreach (Area entrance in plan.Entrances)
             {
                 string at = $"{of}: {entrance}";
@@ -163,7 +162,9 @@ namespace Lantern.Tests.Rules
         private static void CheckWays(WorldPlan plan, HashSet<int> counts, string of)
         {
             foreach (Way way in plan.Ways)
-                Assert.AreEqual(way.IsShaft ? 4 : 3, way.IsShaft ? way.Space.Width : way.Space.Height, of);
+                // The road below the side lands is SideRoadsTests'.
+                if (way.IsShaft || way.Space.Y != 120 || way.Space.X >= 216 && way.Space.Right < 584)
+                    Assert.AreEqual(way.IsShaft ? 4 : 3, way.IsShaft ? way.Space.Width : way.Space.Height, of);
             // Five rows under the upper row, each in a slot column of its own, and none at a small room.
             for (int upper = 1; upper < 4; upper++)
             {

@@ -100,6 +100,8 @@ The Great Cave counts as two chambers in each row it takes, so C15 stays 60.
 
 **Decided while building slice 1** (Producer; Level Designer, object if you see it otherwise): every order is equally likely, also the place of the Whitewood's stretch among its four pieces, and which land is in the west. A way down is 4 wide and takes the two outermost columns of both things at its joint, so **every piece begins and ends with two level columns.** Beside Neverback's run it takes four of its neighbour and none of the run, and any of the others may stand there: **the other four things of the Dunes begin and end with four level columns.** It never stands over two slots of chambers. All pairs of joints 60 or more apart are equally likely; there always is one.
 
+**Decided while building slice 4** (Producer; Level Designer, object if you see it otherwise): under each way down the seed always puts a way from the chamber of row 156 to the road, so nobody has to look for it; they count among the 6 to 10. **The City's chamber keeps the floor the seed draws,** so the road ends at a stair of Platforms, 4 wide, one column before that chamber's wall. The free place in each chamber of the road is never under the middle, where a way from above may come down with its Platforms. The road may run over a Platform, where a way goes on to the Caverns.
+
 **Over many seeds** and **time:** as in [the lands recipe](ticket-lands-maker.md#the-slices); all these slices together under 3 seconds of the 20 (guess). The 400-Block check (2b-5) still runs on every World.
 
 ## One thing for a group, in each

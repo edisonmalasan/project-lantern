@@ -49,12 +49,6 @@ old = 'Crossings = new Amount(6, 10)'
 new = 'Crossings = new Amount(6, 11)'
 
 [[break]]
-name = "the slots of the ways down at the sides"
-file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
-old = 'EntranceSlots = new[] { 1, 14 }'
-new = 'EntranceSlots = new[] { 1, 13 }'
-
-[[break]]
 name = "a way between two rows is five rows under the upper"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
 old = 'CrossingUnder = 5;'
@@ -101,12 +95,6 @@ old = 'SlotOf(entrance.X), recipe.SlotRows.Length - 1'
 new = 'SlotOf(entrance.X), 0'
 
 [[break]]
-name = "a way down stays in its slot column"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
-old = 'SlotStart(slot + 1) - recipe.ShaftWidth)'
-new = 'SlotStart(slot + 1))'
-
-[[break]]
 name = "no small room under a way down"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
 old = 'if (!plan.Entrances.Exists(entrance => SlotOf(entrance.X) == slot))'
@@ -141,9 +129,3 @@ name = "that floor is as high as the burrow's"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
 old = 'burrowFloor[shaft.X] - 1, shaft.Width'
 new = 'burrowFloor[shaft.X] - 4, shaft.Width'
-
-[[break]]
-name = "the larger World has ways down at its sides"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
-old = 'foreach (int slot in recipe.EntranceSlots)'
-new = 'foreach (int slot in new int[0])'

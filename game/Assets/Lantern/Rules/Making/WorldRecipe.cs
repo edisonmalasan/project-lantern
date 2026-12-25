@@ -27,7 +27,7 @@ namespace Lantern.Rules
             SlotColumns = 16, FirstSlot = 16,
             SlotRows = new[] { new Amount(48, 68), new Amount(84, 104), new Amount(120, 140), new Amount(156, 174) },
             Cellars = 3, CitySlots = new Amount(4, 11), PegSlots = new[] { 4, 5, 10, 11 }, PegRow = 143,
-            Crossings = new Amount(6, 10), EntranceSlots = new[] { 1, 14 },
+            Crossings = new Amount(6, 10), RoadRow = 120,
             // The sides are filled with stone first. Which land each of them is, the seed says later: WorldMaker.SideLands.
             Areas = new[]
             {
@@ -130,7 +130,13 @@ namespace Lantern.Rules
         public int CrossingUnder = 5;
         public Amount Crossings = new Amount(4, 6);
         public Amount EntranceFromStart = new Amount(15, 40);
+        /// <summary>The larger World has none: the ways down of its side lands are where SideLayout says.</summary>
         public int[] EntranceSlots = { 1, 6 };
+        /// <summary>
+        /// The road below each side land: the row one stands in on it, 0 for none, and how high it is. In each of its
+        /// chambers there is a place so wide and so high with nothing in it.
+        /// </summary>
+        public int RoadRow, RoadHeight = 6, RoadRoomWidth = 6, RoadRoomHeight = 8;
 
         // Rough walls and loose ground
         public int RoughenOneIn = 4;

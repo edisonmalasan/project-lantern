@@ -8,6 +8,9 @@ namespace Lantern.Rules
     // hole. SideLayout says which land is on which side. Its steps are 48 and 49.
     public sealed partial class WorldMaker
     {
+        // The west land, then the east one.
+        private IReadOnlyList<SideLayout> sides;
+
         private void LaySideLands(Chance lines, Chance patches)
         {
             // What stands on the Meadow's grass keeps its soil.
@@ -15,7 +18,7 @@ namespace Lantern.Rules
             foreach (Find find in plan.Finds)
                 carrying.Add(new Spot(find.Spot.X, find.Spot.Y - 1));
             int[] under = WavyLine(lines, recipe.SideLandsUnder);
-            foreach (SideLayout side in SideLayout.Draw(seed, attempt))
+            foreach (SideLayout side in sides)
             {
                 bool isWhitewood = side.Land == SideLand.Whitewood;
                 LandArea area = recipe.Areas[side.IsEast ? recipe.Areas.Length - 1 : 0];

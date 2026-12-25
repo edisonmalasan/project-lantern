@@ -25,6 +25,7 @@ namespace Lantern.Rules
             plan.Finds.Add(new Find(FindKind.Start, plan.Start));
             plan.Finds.Add(new Find(FindKind.Lamp, new Spot(lampColumn, StandingRow)));
             PlantMeadow(ChanceOf(44));
+            sides = SideLayout.Draw(seed, attempt);
             ChooseSlots(ChanceOf(46));
             CutChambers(ChanceOf(4));
             DigPegsCellar(ChanceOf(13));
@@ -65,8 +66,9 @@ namespace Lantern.Rules
         // The ways down at the sides, then the small rooms: none in a slot column with a way down.
         private void ChooseSlots(Chance chance)
         {
-            foreach (int slot in recipe.EntranceSlots)
-                plan.Entrances.Add(new Area(chance.Range(SlotStart(slot), SlotStart(slot + 1) - recipe.ShaftWidth), recipe.FlatRow, recipe.ShaftWidth, 1));
+            foreach (SideLayout side in sides)
+                foreach (int shaft in side.Shafts)
+                    plan.Entrances.Add(new Area(shaft, recipe.FlatRow, recipe.ShaftWidth, 1));
 
             var upper = new List<(int Slot, int Row)>();
             var lower = new List<(int Slot, int Row)>();
