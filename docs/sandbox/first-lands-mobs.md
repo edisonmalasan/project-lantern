@@ -37,14 +37,10 @@ The rules for every Mob hold: [three signs before an attack, touching does not h
 
 ### Which come, and how often
 
-Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They move into that table when their Mobs are in the rules,** because a test compares the two.
+Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They move into that table when their Mobs are in the rules,** because a test compares the two. Those of the Whitewood are there.
 
 | Land | List | Mobs and their shares |
 |---|---|---|
-| Whitewood | day | Frost Gulp 60, Seven Coats 40 |
-| Whitewood | night | Frost Gulp 30, Still Coming 40, Nine Breaths 30 |
-| Whitewood | below | Umbrella Bat 60, Frost Gulp 40 |
-| Whitewood | rare | Summer Beetle: below |
 | Singing Dunes | day | Sand Gulp 70, Kind Shade 30 |
 | Singing Dunes | night | Sand Gulp 25, Nobody's Tracks 40, Pantomime Camel 35 |
 | Singing Dunes | below | Loose End 70, Sand Gulp 30 |
@@ -54,7 +50,6 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Weather | Joins with its share |
 |---|---|
-| Snowfall, Whitewood | Nine Breaths 20: in snowfall it comes by day too |
 | Sandstorm, Dunes | Nobody's Tracks 30, the same |
 
 **At most one near a player:** Nine Breaths, Kind Shade, one pack of Nobody's Tracks. A pack counts as three and comes only if there is room for three.

@@ -257,3 +257,35 @@ name = "it appears on the ground"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
 old = "UmbrellaBat.CanHang(world, at)"
 new = "true"
+
+# ---- Who comes in the Whitewood
+
+[[break]]
+name = 'the Summer Beetle comes by day'
+file = 'game/Assets/Lantern/Rules/MobLists.cs'
+old = '(MobKind.SummerBeetle, new[] { MobTime.Below })'
+new = '(MobKind.SummerBeetle, new[] { MobTime.Day })'
+
+[[break]]
+name = 'Nine Breaths does not come in snowfall by day'
+file = 'game/Assets/Lantern/Rules/MobLists.cs'
+old = '(Weather.Snowfall, (MobKind.NineBreaths, 20))'
+new = '(Weather.SootFog, (MobKind.NineBreaths, 20))'
+
+[[break]]
+name = 'no Umbrella Bat comes'
+file = 'game/Assets/Lantern/Rules/MobLists.cs'
+old = '(MobKind.UmbrellaBat, 60), '
+new = ''
+
+[[break]]
+name = 'no Still Coming comes'
+file = 'game/Assets/Lantern/Rules/MobLists.cs'
+old = '(MobKind.StillComing, 40), '
+new = ''
+
+[[break]]
+name = 'no Seven Coats comes'
+file = 'game/Assets/Lantern/Rules/MobLists.cs'
+old = ', (MobKind.SevenCoats, 40)'
+new = ''
