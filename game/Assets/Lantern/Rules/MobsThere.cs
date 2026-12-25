@@ -66,11 +66,12 @@ namespace Lantern.Rules
         /// also for whoever comes near in the middle of it.
         /// </summary>
         public readonly float FromX, FromY;
-        /// <summary>Until then, by the Host's clock, it is Stuck: it does not go, hop or fly on, but it can attack.</summary>
-        public readonly double StuckUntil;
+        /// <summary>What goes on after a blow: Burning, and Stuck.</summary>
+        public readonly Lasting Lasting;
+        public double StuckUntil => Lasting.StuckUntil;
 
         internal MobState(MobKind kind, float x, float y, bool facesRight, MobAct act, double since, float aimX, float aimY,
-            int health, bool carries, Swallowed inside, float fromX, float fromY, double stuckUntil)
+            int health, bool carries, Swallowed inside, float fromX, float fromY, Lasting lasting)
         {
             Kind = kind;
             X = x;
@@ -85,40 +86,42 @@ namespace Lantern.Rules
             Inside = inside;
             FromX = fromX;
             FromY = fromY;
-            StuckUntil = stuckUntil;
+            Lasting = lasting;
         }
 
         /// <summary>A new one, unhurt. inside is for a Gulp: see GulpInside.Draw.</summary>
         public MobState(MobKind kind, float x, float y, bool facesRight, Swallowed inside = Swallowed.Nothing)
-            : this(kind, x, y, facesRight, MobAct.Goes, 0, 0, 0, GulpInside.HealthOf(kind, inside), false, inside, x, y, 0)
+            : this(kind, x, y, facesRight, MobAct.Goes, 0, 0, 0, GulpInside.HealthOf(kind, inside), false, inside, x, y, default)
         {
         }
 
         public MobState At(float x, float y, bool facesRight) =>
-            new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY, StuckUntil);
+            new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY, Lasting);
 
         /// <summary>It begins this act where it is now. With the same act, since and aim it goes on with the one it is at.</summary>
         public MobState Doing(MobAct act, double since, float aimX = 0, float aimY = 0)
         {
             bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;
-            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, goesOn ? FromX : X, goesOn ? FromY : Y, StuckUntil);
+            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting);
         }
 
         public MobState With(int health) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, StuckUntil);
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);
 
         internal MobState Holding(bool carries) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, FromX, FromY, StuckUntil);
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, FromX, FromY, Lasting);
 
-        internal MobState Stuck(double until) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY, until);
+        internal MobState Under(Lasting lasting) =>
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY, lasting);
 
-        public bool IsStuck(double now) => now < StuckUntil;
+        internal MobState Stuck(double until) => Under(Lasting.Stuck(until));
+
+        public bool IsStuck(double now) => Lasting.IsStuck(now);
 
         /// <summary>Where it is, which way it looks and how it is hurt may be told a little later. All else at once.</summary>
         internal bool DoesAsBefore(MobState before) => Kind == before.Kind && Act == before.Act && Since == before.Since
             && AimX == before.AimX && AimY == before.AimY && Carries == before.Carries
-            && Inside == before.Inside && FromX == before.FromX && FromY == before.FromY && StuckUntil == before.StuckUntil;
+            && Inside == before.Inside && FromX == before.FromX && FromY == before.FromY && Lasting.Equals(before.Lasting);
 
         internal bool IsWhere(MobState before) =>
             X == before.X && Y == before.Y && FacesRight == before.FacesRight && Health == before.Health;
@@ -153,12 +156,12 @@ namespace Lantern.Rules
 
         /// <summary>
         /// As it is now. Call it as often as it moves: what it does is told at once, and where it is ten times a second.
-        /// Whether it carries something is Thefts' matter and stays as it is, and so does whether it is Stuck.
+        /// Whether it carries something is Thefts' matter and stays as it is, and so do its lasting effects.
         /// </summary>
         public void Set(int id, MobState mob)
         {
             Check(mob);
-            Change(id, mob.Holding(all[id].Carries).Stuck(all[id].StuckUntil));
+            Change(id, mob.Holding(all[id].Carries).Under(all[id].Lasting));
         }
 
         internal void Change(int id, MobState mob)

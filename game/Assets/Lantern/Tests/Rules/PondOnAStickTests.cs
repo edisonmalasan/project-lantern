@@ -645,6 +645,89 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // ---- Whoever is Stuck burns twice as well
+
+        [Test]
+        public void AMobThatIsStuckBurnsTwiceAsWellAndIsStillStuck()
+        {
+            Pc wick = Sticky(), reed = Joined(2, 160.5f, Armed(ItemKind.PocketCandle));
+            int mob = Dummy(162.5f);
+            var burnt = Burnt();
+            StickTo(wick, HitTarget.Mob(mob));
+            double held = Mobs[mob].StuckUntil;
+            SetsAlight(reed, HitTarget.Mob(mob));
+            Fight(0.4);
+            foreach (Pc pc in new[] { wick, reed })
+                Assert.AreEqual((held, true, 2), (pc.Guest.Mobs[mob].StuckUntil, SeesItBurn(pc, mob, now), pc.Guest.Mobs[mob].Lasting.BurnsBy));
+            Fight(4.5);
+            Assert.AreEqual(12, burnt.Sum(one => one.Damage));
+            SetsAlight(reed, HitTarget.Mob(mob));
+            Fight(5);
+            Assert.AreEqual(12 + 6, burnt.Sum(one => one.Damage), "it was Stuck no longer");
+        }
+
+        [Test]
+        public void FireAndWaxDoNotEndEachOther()
+        {
+            Pc wick = Sticky(), reed = Joined(2, 160.5f, Armed(ItemKind.PocketCandle));
+            int mob = Dummy(162.5f);
+            SetsAlight(reed, HitTarget.Mob(mob));
+            Fight(0.4);
+            Lasting fire = Mobs[mob].Lasting;
+            StickTo(wick, HitTarget.Mob(mob));
+            double held = Mobs[mob].StuckUntil;
+            Assert.AreEqual((now + 3, fire.BurnsUntil, 2), (held, Mobs[mob].Lasting.BurnsUntil, Mobs[mob].Lasting.BurnsBy));
+            host.PutOut(HitTarget.Mob(mob));
+            Assert.AreEqual((held, false), (Mobs[mob].StuckUntil, Mobs[mob].Lasting.Burns(now)));
+        }
+
+        [Test]
+        public void ABossThatIsStuckBurnsTwiceAsWellAndNotInTheNextFight([Values] bool isTheNextFight)
+        {
+            Pc wick = Sticky(), reed = Joined(2, 160.5f, Armed(ItemKind.PocketCandle));
+            var burnt = new List<int>();
+            host.BossStruck = (target, player, damage) => damage;
+            host.BossBurnt += (target, by, damage) => burnt.Add(damage);
+            Fights();
+            StickTo(wick, HitTarget.Boss(7));
+            if (isTheNextFight)
+            {
+                host.SetBoss(host.BossNow(7).Value.In(BossPhase.Lost, now));
+                Fights();
+            }
+            SetsAlight(reed, HitTarget.Boss(7));
+            Fight(3);
+            Assert.AreEqual(isTheNextFight ? 3 : 6, burnt.Sum());
+            SetsAlight(reed, HitTarget.Boss(7));
+            Fight(3);
+            Assert.AreEqual(isTheNextFight ? 6 : 9, burnt.Sum(), "it was Stuck no longer");
+
+            void Fights()
+            {
+                host.SetBoss(new BossState(7, new Area(150, Ground, 30, 9), BossPhase.Fighting, now, 1, 500, 0));
+                host.SeeBoss(7, new Body(162.5f, Ground + 1, 2, 2), null);
+                Fight(0.1);
+            }
+        }
+
+        [Test]
+        public void OnlyTheBodyOfABossThatIsStuckBurnsTwiceAsWell([Values(1, 2)] int lit)
+        {
+            Pc wick = Sticky(), reed = Joined(2, 160.5f, Armed(ItemKind.PocketCandle));
+            HeFights();
+            SetParts(Part(1), Part(2));
+            foreach (int number in new[] { 1, 2 })
+                host.SeeBossPart(Uncle.Number, number, LittleAt(162.5f));
+            host.BossStruck = (target, player, damage) => damage;
+            var burnt = new List<int>();
+            host.BossBurnt += (target, by, damage) => burnt.Add(damage);
+            Fight(0.1);
+            StickTo(wick, OnPart(1));
+            SetsAlight(reed, OnPart((byte)lit));
+            Fight(3);
+            Assert.AreEqual(lit == 1 ? 6 : 3, burnt.Sum());
+        }
+
         [Test]
         public void ItDoesNotHoldWhatIsInAPipeNorWhatHangsNorWhatItBeats()
         {

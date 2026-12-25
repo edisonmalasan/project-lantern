@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -17,6 +18,9 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, byte, double> BossSticks;
 
+        // Until when each body of a boss is Stuck, by HitTarget.Enemy.
+        private readonly Dictionary<int, double> bossesStuck = new Dictionary<int, double>();
+
         private void HoldFast(HitTarget target)
         {
             int enemy = target.Enemy;
@@ -27,9 +31,23 @@ namespace Lantern.Rules
             double until = clock + (target.IsBoss ? BossStuckFor : StuckFor);
             MobStops.Stops(enemy, until);
             if (target.IsBoss)
+            {
+                bossesStuck[enemy] = until;
                 BossSticks?.Invoke(target.Number, target.Part, until);
+            }
             else
                 MobsThere.Change(enemy, MobsThere[enemy].Stuck(until));
+        }
+
+        private bool IsStuck(HitTarget body) => body.IsBoss
+            ? bossesStuck.TryGetValue(body.Enemy, out double until) && clock < until
+            : MobsThere[body.Number].IsStuck(clock);
+
+        // This body of a boss is gone, or his fight is over: whoever gets its number was never stopped.
+        private void ForgetStop(HitTarget body)
+        {
+            MobStops.Gone(body.Enemy);
+            bossesStuck.Remove(body.Enemy);
         }
 
         private bool StillFights(HitTarget body) => bosses.TryGetValue(body.Number, out BossThere there)

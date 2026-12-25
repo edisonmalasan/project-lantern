@@ -242,7 +242,8 @@ namespace Lantern.Tests.Rules
             Fight(0.2);
             if (weapon != ItemKind.PorchLight)
                 Hit(reed, blow, HitTarget.Mob(ram));
-            Fight(2);
+            // Whom the candle set on fire has not lost anything by that yet.
+            Fight(weapon == ItemKind.PocketCandle ? 0.5 : 2);
             int Takes(int damage) => Mob.Of(MobKind.HillRam).DamageFrom(damage, fromBehind);
             int takes = weapon == ItemKind.PocketCandle ? Takes(40) : weapon == ItemKind.LowNote ? Takes(60) : 8 * Takes(7);
             Assert.AreEqual(60_000 - takes, Mobs[ram].Health);

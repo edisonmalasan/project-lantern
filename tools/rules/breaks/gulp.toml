@@ -351,8 +351,8 @@ new = '{ }'
 [[break]]
 name = "an act begins where the Mob is"
 file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = 'goesOn ? FromX : X, goesOn ? FromY : Y, StuckUntil);'
-new = 'FromX, FromY, StuckUntil);'
+old = 'goesOn ? FromX : X, goesOn ? FromY : Y, Lasting);'
+new = 'FromX, FromY, Lasting);'
 
 [[break]]
 name = "the same act keeps its beginning"
