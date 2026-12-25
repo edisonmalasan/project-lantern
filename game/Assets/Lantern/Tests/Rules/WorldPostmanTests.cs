@@ -52,6 +52,16 @@ namespace Lantern.Tests.Rules
         private int Postman() => Mobs.Add(new MobState(MobKind.LostPostman, 170.5f, Ground + 0.9f, true));
 
         [Test]
+        public void ThePostmansLowestLetterMeetsTheGroundAboutThreeBlocksAway()
+        {
+            var fan = new MothFan(150, Ground + 0.9f, 160, Ground + 0.9f, (FanShape)Mob.Of(MobKind.LostPostman).Attack);
+            for (int step = 0; step < 100; step++)
+                fan.Passes(truth, 0.005);
+            Assert.AreEqual((false, true, true), (fan.IsFlying(0), fan.IsFlying(1), fan.IsFlying(2)));
+            Assert.That(fan.At(0).X - 150, Is.InRange(2.5f, 3.5f));
+        }
+
+        [Test]
         public void ThePostmansFanNamesTheLetterThatTouchedMe()
         {
             var it = new MobState(MobKind.LostPostman, 150, Ground + 5, false);
@@ -71,10 +81,8 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentException>(() => HurtBy.Letter(1, lamp, 0));
         }
 
-        [TestCase(0)]
-        [TestCase(1)]
-        [TestCase(2)]
-        public void ThePostmansThrowHurtsEachPlayerOnceWhicheverLetterHitsFirst(int first)
+        [Test]
+        public void AJoinerSeesWhereThePostmanThrewFromEvenAfterHeMoved()
         {
             Pc reed = Joined(1);
             int id = Postman();
@@ -86,9 +94,22 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobAct.Strikes, seen.Act);
             Assert.AreEqual(171f, seen.X);
             var fan = new MothFan(seen.X, seen.Y, seen.AimX, seen.AimY, (FanShape)seen.Line.Attack);
-            Assert.AreEqual((170.5f, Ground + 0.9f), fan.At(first), "it left before he moved");
+            Assert.AreEqual((170.5f, Ground + 0.9f), fan.At(1), "it left before he moved");
             fan.Passes(truth, 0.2);
             Assert.Less(fan.At(1).X, 169, "he aimed to the left");
+            Assert.Less(fan.At(1).Y, Ground + 0.9f, "he aimed down");
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        public void ThePostmansThrowHurtsEachPlayerOnceWhicheverLetterHitsFirst(int first)
+        {
+            Pc reed = Joined(1), friend = Joined(2, 162.5f);
+            int id = Postman();
+            Play(0.5);
+            Strike(reed, id);
+            MobState seen = reed.Guest.Mobs[id];
             var heard = new List<(int, int)>();
             reed.Guest.WasHurt += (by, damage) => heard.Add((by.Part, damage));
             for (int i = 0; i < 3; i++)
@@ -98,7 +119,7 @@ namespace Lantern.Tests.Rules
                 Play(1.2); // Long enough for a fresh hit to count.
             }
             CollectionAssert.AreEqual(new[] { (first + 2, 34), ((first + 1) % 3 + 2, 0), ((first + 2) % 3 + 2, 0) }, heard);
-            friend.Guest.BeHit(HurtBy.Letter(id, seen, (first + 1) % 3), now, friend.Body);
+            friend.Guest.BeHit(HurtBy.Letter(id, friend.Guest.Mobs[id], (first + 1) % 3), now, friend.Body);
             Play(0.5);
             Assert.AreEqual((66, 66), (Life(1).Health, Life(2).Health));
             Strike(reed, id);
