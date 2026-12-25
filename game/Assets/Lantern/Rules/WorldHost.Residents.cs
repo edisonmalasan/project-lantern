@@ -75,7 +75,8 @@ namespace Lantern.Rules
                 return null;
             FoundRoom found = rooms.Find(door, Toward(door, right));
             Spot inside = JustInside(door, right);
-            return found.IsRight == right && found.Report.IsRoom && found.Report.Resident == ResidentKind.None
+            // Behind a side that is not closed FromDoor looks at the other one: then the Spot inside is not of it.
+            return found.Report.IsRoom && found.Report.Resident == ResidentKind.None
                 && found.Has(inside) && ResidentWays.Stands(world, inside) ? found : null;
         }
 
@@ -145,7 +146,7 @@ namespace Lantern.Rules
 
             bool SetsOut(ResidentWays ways)
             {
-                if (ChooseRoom(it.Kind, ways) is not var (chosen, side))
+                if (ChooseRoom(it.Kind, ways) is not (Spot chosen, bool side))
                     return false;
                 act = ResidentAct.ToRoom;
                 door = chosen;
@@ -202,7 +203,7 @@ namespace Lantern.Rules
                             return;
                         }
                         walk.Check = true;
-                        continue;
+                        return;
                     }
                     // At the lamp: the doors are looked at, whether or not anybody has read their cards.
                     if (SetsOut(new ResidentWays(world, at)))

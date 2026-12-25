@@ -78,10 +78,16 @@ new = 'Inside = found.Inside };'
 name = "a card does not hear who moves out"
 file = "game/Assets/Lantern/Rules/WorldRooms.cs"
 old = '''
-            if (did)
                 OutdateWatches();
+                Moved?.Invoke();
+            }
+            return did;
 '''
-new = ''
+new = '''
+                Moved?.Invoke();
+            }
+            return did;
+'''
 
 [[break]]
 name = "a home is looked at after any change"

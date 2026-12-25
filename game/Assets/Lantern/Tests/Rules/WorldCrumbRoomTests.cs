@@ -122,19 +122,23 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((ResidentAct.Housed, 1), (reed.Guest.Residents[ResidentKind.Crumb].Act, heard));
         }
 
-        [Test]
-        public void MoveInAtTheLampItselfIsHeardToo()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MoveInAtTheLampItselfIsHeardToo(bool isStillWalking)
         {
             House(170);
-            objects.Remove(objects[At(179)]);
-            AtTheLamp(171);
+            if (!isStillWalking)
+                objects.Remove(objects[At(179)]);
+            AtTheLamp(171, new ResidentState(ResidentKind.Crumb, isStillWalking ? ResidentAct.ToLamp : ResidentAct.Waiting,
+                At(isStillWalking ? 175 : 171)));
             int heard = 0, waits = 0;
             Pc reed = Connect(1);
             reed.Guest.BakerMovedIn += () => heard++;
             reed.Guest.BakerWaits += () => waits++;
             reed.Guest.Join();
             Play(2);
-            objects.Put(new WorldObject(ItemKind.Chair, At(179)));
+            if (!isStillWalking)
+                objects.Put(new WorldObject(ItemKind.Chair, At(179)));
             Play(2);
             Assert.AreEqual((ResidentAct.Housed, At(171), 1, 0), (Baker.Act, Baker.Feet, heard, waits));
         }
@@ -172,14 +176,16 @@ namespace Lantern.Tests.Rules
         public void MoveInIsChosenOnlyOnceAtTheLampAndThenNobodySpeaksOfWaiting()
         {
             House(140, toTheRight: false);
-            AtTheLamp(LampX, new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, At(142)));
+            AtTheLamp(LampX, new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, At(200)));
             int waits = 0;
-            Pc reed = Joined(1);
+            Pc reed = Joined(1, 141.5f);
             reed.Guest.BakerWaits += () => waits++;
-            // Five seconds have passed: past the door's side of them, still on the way to the lamp.
-            Assert.AreEqual(ResidentAct.ToLamp, Baker.Act);
-            Assert.AreEqual(ResidentKind.None, Card(140).WaitingResident);
-            Play(12);
+            Opens(reed, At(140));
+            // Six seconds have passed, and they are still on the way to the lamp.
+            Assert.AreEqual((ResidentAct.ToLamp, ResidentKind.None), (Baker.Act, reed.Guest.DoorSays.WaitingResident));
+            Play(5);
+            Assert.AreEqual((ResidentAct.ToRoom, ResidentKind.Crumb), (Baker.Act, reed.Guest.DoorSays.WaitingResident));
+            Play(8);
             Assert.AreEqual((ResidentAct.Housed, At(139), 0), (Baker.Act, Baker.Feet, waits));
         }
 
@@ -316,6 +322,21 @@ namespace Lantern.Tests.Rules
             AtTheLamp();
             host.Tick(0.6);
             Becomes(At(171), new Block(BlockKind.Stone));
+            host.Tick(8);
+            Assert.IsTrue(Card(170).IsRoom);
+            Assert.AreEqual((ResidentAct.Waiting, ResidentKind.None), (Baker.Act, Card(170).Resident));
+        }
+
+        [Test]
+        public void MoveInNeedsAFloorJustInsideTheDoor()
+        {
+            House(170);
+            // A floor one row lower, and a firm Block to cling to beside the place where one would step in.
+            for (int x = 171; x <= 180; x++)
+                truth[At(x, -1)] = default(Block).Walled(WallKind.BuiltBrick);
+            truth[At(172)] = new Block(BlockKind.Stone);
+            AtTheLamp();
+            host.Tick(0.1);
             host.Tick(8);
             Assert.IsTrue(Card(170).IsRoom);
             Assert.AreEqual((ResidentAct.Waiting, ResidentKind.None), (Baker.Act, Card(170).Resident));
