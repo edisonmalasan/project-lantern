@@ -14,7 +14,10 @@ namespace Lantern.Rules
         /// <summary>A Street Lamp that a player has planted.</summary>
         Lamp = 5,
         /// <summary>One of several parts of a boss, such as what bulges out of him.</summary>
-        BossPart = 6
+        BossPart = 6,
+        // 7 is the loose end of a bandage (#91), 8 the head of the Camel (#87).
+        /// <summary>A Helper that walks. It is only tapped, which calls it: no thread stays tied to it.</summary>
+        Helper = 9
     }
 
     /// <summary>The other end of a player's thread, so that every PC finds the same one.</summary>
@@ -25,9 +28,9 @@ namespace Lantern.Rules
         public readonly Spot Spot;
         /// <summary>Of a Block.</summary>
         public readonly CellSide Side;
-        /// <summary>The number of a player, also of a lamp's owner, of a Mob, or of a boss.</summary>
+        /// <summary>The number of a player, also of a lamp's or a Helper's owner, of a Mob, or of a boss.</summary>
         public readonly int Id;
-        /// <summary>Of a boss: which part, BossPart.Number.</summary>
+        /// <summary>Of a boss: which part, BossPart.Number. Of a Helper: which of its owner's, Helper.Number.</summary>
         public readonly byte Part;
 
         private ThreadEnd(ThreadTo to, Spot spot, CellSide side, int id, byte part = 0)
@@ -51,6 +54,8 @@ namespace Lantern.Rules
 
         public static ThreadEnd OnBossPart(int boss, byte part) => new ThreadEnd(ThreadTo.BossPart, default, default, boss, part);
 
+        public static ThreadEnd OnHelper(int owner, byte number = 0) => new ThreadEnd(ThreadTo.Helper, default, default, owner, number);
+
         public bool IsNothing => To == ThreadTo.Nothing;
 
         public bool Equals(ThreadEnd other) => To == other.To && Spot == other.Spot && Side == other.Side && Id == other.Id && Part == other.Part;
@@ -65,6 +70,7 @@ namespace Lantern.Rules
             ThreadTo.Block => $"the {Side} of the Block at {Spot}",
             ThreadTo.Object => $"the object at {Spot}",
             ThreadTo.BossPart => $"part {Part} of boss {Id}",
+            ThreadTo.Helper => $"Helper {Part} of player {Id}",
             _ => $"{To} {Id}"
         };
     }

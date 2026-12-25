@@ -35,13 +35,13 @@ namespace Lantern.Rules
                 List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
                 HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, !guest.Stands),
                     near.Select(one => (one.Enemy, one.Body)).ToList(), clock, dt, ErrandOf(helper, guest, seen),
-                    helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null);
+                    helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null, objects.IsShutDoor);
                 Follows(helper, guest, step);
                 // Only what can be kicked.
                 if (helper.Kind.HitsToBoil > 0)
                     RoomOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)
-                    HelperHits(near, enemy, helper.Owner, damage, helper.Body, helper.Body.X, helper.Kind.Fetches);
+                    HelperHits(near, enemy, helper.Owner, damage, helper.Body, helper.Body.X, helper.Kind.Fetches && !step.Comes);
             }
         }
 

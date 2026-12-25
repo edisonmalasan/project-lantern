@@ -53,11 +53,16 @@ namespace Lantern.Rules
         /// <summary>This friend is no longer pulled.</summary>
         public event Action<int> PullOver;
 
-        /// <summary>The thread took hold of this, after ThreadAim or a hook's rules chose it. An older one ends.</summary>
+        /// <summary>
+        /// The thread took hold of this, after ThreadAim or a hook's rules chose it. An older one ends. A Helper is never held:
+        /// wait for the end of the tap and say Pull.
+        /// </summary>
         public Refusal Hold(ThreadEnd end, Body player)
         {
             if (!IsIn || end.IsNothing)
                 return Refusal.NothingThere;
+            if (end.To == ThreadTo.Helper)
+                return Refusal.HoldsNoThread;
             // First, for the Host's own player has the answer before Ask is over.
             Held = end;
             heldNumber = NextNumber();
@@ -74,14 +79,31 @@ namespace Lantern.Rules
             Ask(MessageKind.LetGo, player, writer => { });
         }
 
-        /// <summary>In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees.</summary>
+        /// <summary>
+        /// In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees. A tap on this player's own
+        /// Helper calls it.
+        /// </summary>
         public Refusal Pull(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob)
+            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.Helper)
                 return Refusal.NothingThere;
+            if (end.To == ThreadTo.Helper && MayCall(end, player) is Refusal why && why != Refusal.None)
+                return why;
             HoldNothing();
             Ask(MessageKind.Pull, player, writer => Messages.Write(writer, end));
             return Refusal.None;
+        }
+
+        // As this PC sees it. The Host does not ask again whether something is between: it has the Helper elsewhere by then.
+        private Refusal MayCall(ThreadEnd end, Body player)
+        {
+            if (end.Id != Player || !helpersOut.Any(one => one.Owner == end.Id && one.Number == end.Part))
+                return Refusal.NothingThere;
+            HelperState helper = helpersOut.First(one => one.Owner == end.Id && one.Number == end.Part);
+            return helper.Mood != HelperMood.Walks && helper.Mood != HelperMood.Butts ? Refusal.NotYet
+                : !player.IsWithin(ThreadMoves.CallsFrom, helper.X, helper.Y) ? Refusal.TooFar
+                : CellCast.First(World, player.X, player.Y, helper.X, helper.Y, 0, platformsStop: false) != null ? Refusal.HoldsNoThread
+                : Refusal.None;
         }
 
         /// <summary>

@@ -35,6 +35,8 @@ namespace Lantern.Rules
         public const float Fastest = 22;
         /// <summary>So long after letting go a shot still takes the speed along, in seconds. This moment counts too.</summary>
         public const double Lately = 0.3;
+        /// <summary>So near is a Helper that a tap calls, from middle to middle, and so fast it comes.</summary>
+        public const float CallsFrom = 6, Calls = 18;
 
         /// <summary>The blow with as much of its thread as its class and the thread allow.</summary>
         internal static Blow Allowed(Blow said, WeaponClass of, bool isLive, bool isLately)

@@ -8,10 +8,129 @@ namespace Lantern.Tests.Rules
     // A use on a thread, from the PC of its player to all others. Its rules are ThreadMovesTests' matter.
     public sealed partial class WorldMessagesTests
     {
+        private const byte PullRequest = 21;
+
         private Blow Plain(Pc pc, ItemKind weapon) => new Blow(pc.Player, ++lastUse, weapon, weapon, pc.Body.X, pc.Body.Y, 1, 0, now);
 
         private static Blow Forged(Blow blow, ThreadEnd thread, float movesX) => new Blow(blow.Player, blow.Use, blow.Held, blow.Weapon,
             blow.X, blow.Y, blow.DirX, blow.DirY, blow.Time, thread: thread, movesX: movesX);
+
+        [Test]
+        public void ATapOnTheirOwnHelperCallsIt([Values] bool isTheHosts)
+        {
+            Pc reed = Owner(isTheHosts), friend = Joined(2, 163.5f);
+            Helper kettle = CallKettle(reed);
+            Fight(1);
+            ThreadEnd itself = ThreadEnd.OnHelper(reed.Player);
+            var pulls = new List<(ThreadEnd, int)>();
+            friend.Guest.Pulled += (end, by) => pulls.Add((end, by));
+            var struck = new List<(HelperMood, int)>();
+            host.MobStruck += (mob, player, damage) => struck.Add((kettle.Mood, damage));
+            int light = 0;
+            host.LightWon += (player, much) => light += much;
+            bool isSeen = false;
+
+            Assert.AreEqual(Refusal.HoldsNoThread, reed.Guest.Hold(itself, reed.Body), "it is not for hanging from");
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Move(reed, 164.5f);
+            Dummy(162.2f);
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(itself, reed.Body));
+            Fight(0.5, () => isSeen |= friend.Guest.Helpers[reed.Player].Mood == HelperMood.Comes);
+            Assert.IsTrue(isSeen);
+            CollectionAssert.AreEqual(new[] { (itself, reed.Player) }, pulls);
+            Assert.AreEqual((HelperMood.Comes, 9), struck[0]);
+            Assert.AreEqual(1, struck.Count(one => one.Item1 == HelperMood.Comes));
+            Assert.AreEqual(0, light);
+            Assert.IsTrue(host.ThreadOf(reed.Player).IsNothing);
+        }
+
+        [Test]
+        public void OnlyTheirOwnNearAndInView()
+        {
+            // Their PC has it with the ground.
+            Wall(162);
+            Pc reed = Owner(), friend = Joined(2, 163.5f);
+            Helper kettle = CallKettle(reed);
+            Fight(1);
+            ThreadEnd itself = ThreadEnd.OnHelper(1);
+            int Asked() => reed.ToHost.Sent.Concat(friend.ToHost.Sent).Count(message => message[0] == PullRequest);
+            Assert.AreEqual(Refusal.NothingThere, friend.Guest.Pull(itself, friend.Body), "a friend's");
+            Assert.AreEqual(Refusal.NothingThere, reed.Guest.Pull(ThreadEnd.OnHelper(1, 1), reed.Body), "a second Kettle");
+            Body At(float away) => new Body(kettle.X + away, kettle.Y, 0.8f, 0.8f);
+            Assert.AreEqual(Refusal.TooFar, reed.Guest.Pull(itself, At(6.01f)));
+            Assert.Less(kettle.X, 162);
+            Assert.AreEqual(Refusal.HoldsNoThread, reed.Guest.Pull(itself, At(5)), "the wall is between them");
+            Assert.AreEqual(0, Asked(), "none of it is asked of the Host");
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(itself, At(1)));
+            Fight(0.5);
+            Assert.AreEqual(Refusal.None, LastAnswer(reed));
+
+            // What no honest PC asks for. The end is the last six bytes: what, whose, and which.
+            void Forged(int from, byte value, Refusal why)
+            {
+                Fight(1);
+                Assert.AreEqual(Refusal.None, reed.Guest.Pull(itself, reed.Body));
+                byte[] message = reed.ToHost.Sent.Last();
+                message[message.Length - from] = value;
+                Fight(0.3);
+                Assert.AreEqual(why, LastAnswer(reed));
+                Assert.AreNotEqual(HelperMood.Comes, kettle.Mood);
+            }
+            Forged(1, 1, Refusal.NothingThere);
+            Forged(5, 2, Refusal.NothingThere);
+            // As a hold.
+            void Held()
+            {
+                Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnBossPart(1, 0), reed.Body));
+                byte[] message = reed.ToHost.Sent.Last();
+                message[message.Length - 6] = (byte)ThreadTo.Helper;
+                Fight(0.3);
+                Assert.AreEqual(Refusal.HoldsNoThread, LastAnswer(reed));
+                Assert.IsTrue(host.ThreadOf(1).IsNothing);
+            }
+            Held();
+        }
+
+        [Test]
+        public void TheHostAllowsFourBlocksMoreForTheDelay([Values(9.99f, 10.05f)] float away)
+        {
+            Pc reed = Owner();
+            Helper kettle = CallKettle(reed);
+            Fight(1);
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnHelper(1), reed.Body));
+            // The Host has them this far apart as it hears of it. Where they were comes behind the kind, the stay and the number.
+            Move(reed, kettle.X + away);
+            System.BitConverter.GetBytes(reed.Body.X).CopyTo(reed.ToHost.Sent.Last(), 7);
+            reed.ToHost.Deliver(now + 1);
+            Assert.AreEqual(away < 10 ? HelperMood.Comes : HelperMood.Walks, kettle.Mood);
+            Assert.AreEqual(away < 10 ? Refusal.None : Refusal.TooFar, LastAnswer(reed));
+        }
+
+        [Test]
+        public void ACalledMouseHurtsButBitesNothingOff()
+        {
+            Pc reed = MouseKeeper(isTheHosts: true);
+            IReadOnlyList<Helper> mice = CallMice(reed);
+            int bites = 0;
+            host.MobStruck += (mob, player, damage) =>
+            {
+                bites++;
+                Assert.AreEqual(4, damage);
+            };
+            Dummy(162.2f);
+            PlayUntil(() => bites >= 5);
+            Move(reed, 165.5f);
+            Fight(Tick);
+            for (byte number = 0; number < 3; number++)
+                Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnHelper(reed.Player, number), reed.Body));
+            Assert.IsTrue(mice.All(mouse => mouse.Mood == HelperMood.Comes));
+            int before = bites;
+            Assert.Less(before, 8, "The eighth bite is the one that unscrews.");
+            PlayUntil(() => mice.All(mouse => mouse.Mood != HelperMood.Comes), 1);
+            Assert.AreEqual(3, bites - before);
+            Assert.GreaterOrEqual(bites, 8);
+            Assert.IsEmpty(loose.Ids);
+        }
 
         [Test]
         public void EverybodySeesAUseOnAThreadAsTheHostTookIt([Values] bool isTheHosts)

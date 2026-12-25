@@ -139,3 +139,161 @@ name = "the others do not hear the speed"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = '''reader.ReadSingle(), movesY = thread.IsNothing'''
 new = '''reader.ReadSingle() * 0, movesY = thread.IsNothing'''
+
+[[break]]
+name = "a call is slower"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''Calls = 18;'''
+new = '''Calls = 16;'''
+
+[[break]]
+name = "a call reaches further"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''CallsFrom = 6,'''
+new = '''CallsFrom = 6.1f,'''
+
+[[break]]
+name = "it hears a call while it boils or sits"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''!placed || Mood != HelperMood.Walks && Mood != HelperMood.Butts'''
+new = '''!placed || comesFrom != null'''
+
+[[break]]
+name = "it hears a call before it is out"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''!placed || Mood'''
+new = '''false || Mood'''
+
+[[break]]
+name = "it goes back to its order after a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            buttsFrom = null;
+            order = null;
+            Target = null;
+            flown'''
+new = '''
+            buttsFrom = null;
+            Target = null;
+            flown'''
+
+[[break]]
+name = "a second call hits nobody again"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            Target = null;
+            flownThrough.Clear();'''
+new = '''            Target = null;'''
+
+[[break]]
+name = "a fall does not end a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+                order = null;
+                comesFrom = null;
+'''
+new = '''
+                order = null;
+'''
+
+[[break]]
+name = "steam does not end a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            fliesUntil = null;
+            comesFrom = null;'''
+new = '''            fliesUntil = null;'''
+
+[[break]]
+name = "on a call it hits as when it is kicked"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''Through(mobs, hits, Kind.Damage);'''
+new = '''Through(mobs, hits, Kind.KickDamage);'''
+
+[[break]]
+name = "it comes through shut doors"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''isShut != null && isShut('''
+new = '''false && isShut('''
+
+[[break]]
+name = "it bounces along a wall on its way"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+isOver = !Across(world, across * part);
+'''
+new = '''
+isOver = !Across(world, across * part) && false;
+'''
+
+[[break]]
+name = "it flies into its player"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+                isOver |= Touches(owner);
+'''
+new = '''
+                isOver |= away <= most;
+'''
+
+[[break]]
+name = "a called mouse bites things off"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = '''Fetches && !step.Comes'''
+new = '''Fetches'''
+
+[[break]]
+name = "a Helper can be held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                case ThreadTo.Helper:
+                    return Refusal.HoldsNoThread;'''
+new = '''
+                case ThreadTo.Helper:
+                    return Refusal.None;'''
+
+[[break]]
+name = "anybody calls it"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''end.Id != asked.Player || HelperAt'''
+new = '''HelperAt'''
+
+[[break]]
+name = "the Host calls it from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''IsWithin(ThreadMoves.CallsFrom + MobBehind + Hair,'''
+new = '''IsWithin(99,'''
+
+[[break]]
+name = "the Host allows nothing for the delay"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''ThreadMoves.CallsFrom + MobBehind + Hair'''
+new = '''ThreadMoves.CallsFrom + Hair'''
+
+[[break]]
+name = "their PC holds a Helper"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+end.To == ThreadTo.Helper)
+                return Refusal.HoldsNoThread;'''
+new = '''
+false)
+                return Refusal.HoldsNoThread;'''
+
+[[break]]
+name = "their PC calls through a wall"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''CellCast.First(World, player.X, player.Y, helper.X, helper.Y, 0, platformsStop: false) != null'''
+new = '''false'''
+
+[[break]]
+name = "their PC calls a friend's"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''end.Id != Player || !helpersOut'''
+new = '''!helpersOut'''
+
+[[break]]
+name = "every mouse is the first"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''one.Number == end.Part);'''
+new = '''one.Number == 0);'''

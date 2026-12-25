@@ -314,13 +314,13 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
                 writer.Write(end.Id);
-            if (end.To == ThreadTo.BossPart)
+            if (end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
                 writer.Write(end.Part);
         }
 
-        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.BossPart) switch
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Helper) switch
         {
             ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
@@ -328,14 +328,15 @@ namespace Lantern.Rules
             ThreadTo.Mob => ThreadEnd.OnMob(reader.ReadInt32()),
             ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
             ThreadTo.BossPart => ThreadEnd.OnBossPart(reader.ReadInt32(), reader.ReadByte()),
+            ThreadTo.Helper => ThreadEnd.OnHelper(reader.ReadInt32(), reader.ReadByte()),
             _ => default
         };
 
-        /// <summary>Only a friend or a Mob can be pulled.</summary>
+        /// <summary>Only a friend, a Mob or a Helper can be pulled.</summary>
         public static ThreadEnd ReadPulled(BinaryReader reader)
         {
             ThreadEnd end = ReadThreadEnd(reader);
-            return end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end : throw new InvalidDataException("That cannot be pulled.");
+            return end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end : throw new InvalidDataException("That cannot be pulled.");
         }
 
         /// <summary>A number that is one.</summary>
@@ -685,7 +686,7 @@ namespace Lantern.Rules
                 throw new InvalidDataException("That weapon calls no Helper.");
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
-            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Flies);
+            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Comes);
             double since = ReadTime(reader);
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;

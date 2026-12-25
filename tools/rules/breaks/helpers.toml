@@ -189,8 +189,8 @@ name = "steam ends the flight"
 file = "game/Assets/Lantern/Rules/Helper.cs"
 old = '''
 fliesUntil = null;
-            GotOn(now);'''
-new = 'GotOn(now);'
+            comesFrom = null;'''
+new = 'comesFrom = null;'
 
 [[break]]
 name = "the mark goes beyond 15"
@@ -365,8 +365,11 @@ new = ')'
 [[break]]
 name = "a new flight hits them again"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = 'flownThrough.Clear();'
-new = 'flownThrough.Remove(-1);'
+old = '''
+            hitCount = 0;
+            flownThrough.Clear();'''
+new = '''
+            hitCount = 0;'''
 
 [[break]]
 name = "a wall stops the flight"
@@ -587,9 +590,9 @@ new = '''if (!placed)
 [[break]]
 name = "a fall ends the order, also in flight"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '''// An order ends when you fall, also one it is flying away from.
+old = '''// An order ends when you fall, also one it is flying away from. So does a call.
                 order = null;'''
-new = ';'
+new = ''
 
 [[break]]
 name = "it says whether it is out"
