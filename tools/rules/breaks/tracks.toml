@@ -141,8 +141,8 @@ new = "pack.BlockedSince.Value + 9"
 [[break]]
 name = "the prints float when undercut"
 file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
-old = "MobWalking.WhereItLands(world, it.Line, at)"
-new = "at"
+old = "it.At(it.X, ground, it.FacesRight)"
+new = "it"
 
 [[break]]
 name = "the second defeat pays for the pack"
@@ -317,3 +317,15 @@ name = "the first always goes first"
 file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
 old = "pack.Members.OrderBy(id => id <= pack.Previous)"
 new = "pack.Members"
+
+[[break]]
+name = "it falls past the Block under its left edge"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "Math.Floor(left + Body.Touch)"
+new = "Math.Floor(left + 0.5f)"
+
+[[break]]
+name = "it falls past the Block under its right edge"
+file = "game/Assets/Lantern/Rules/TrackLeap.cs"
+old = "column < right - Body.Touch"
+new = "column < right - 0.5f"
