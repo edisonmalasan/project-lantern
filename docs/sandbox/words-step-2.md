@@ -68,7 +68,7 @@ In step 2 there are no places for Accessories yet, and those that already work d
 | `item.lamplighter_coat` | Lamplighter coat | It smells of oil and early mornings. |
 | `item.lamplighter_boots` | Lamplighter boots | They know every street in the city. |
 | `item.felt_soles` | Felt Soles | Your steps make no sound. Who sleeps, stays asleep. |
-| `item.second_knot` | Second Knot | Your thread holds on for half a second more. |
+| `item.second_knot` | Second Knot | When a hook lets you go, you hold on half a second more. |
 | `item.spare_fuse` | Spare Fuse | After a heal your light reaches twice as far for 5 s. |
 | `item.bouncing_boots` | Bouncing Boots | Made by nobody. A Gulp just had them in it. |
 | `item.hard_head` | Hard Head | Your dash pushes small Mobs away. |
@@ -79,7 +79,7 @@ In step 2 there are no places for Accessories yet, and those that already work d
 | `item.hold_your_breath` | Hold Your Breath | Stand still, and Mobs beyond 6 Blocks do not see you. |
 | `item.bucket_and_spade` | Bucket and Spade | Loose ground gives you twice as much. |
 | `item.soft_landing` | Soft Landing | Fall far, and you land on jelly. Jump high from it. |
-| `item.reel` | The Reel | Tap a hook with your thread, and you fly to it. |
+| `item.reel` | Reel | Tap a hook with your thread, and you fly to it. |
 
 | Key | Text | When |
 |---|---|---|
@@ -104,19 +104,19 @@ At full health it is `refuse.health_full`, as with a heal.
 
 ### Weapons
 
-The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-is-only-on-paper). As in step 1, `.thread` is shown only when that part is built; (2) is a note for the programmers.
+The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-is-only-on-paper). As in step 1, `.thread` is shown only when that part is built; (2) is a note for the programmers. **`.more` before a line** means: its key is `.more`, not `.thread`, and it is shown without any thread.
 
 | Key | Name | `.card` | `.trick` | `.thread` |
 |---|---|---|---|---|
 | `item.pond_on_a_stick` | Pond on a Stick | A lump of pond. It hits like the last thing it hit. | Hit a stone, then a Mob. Try a bed. Try a tree. | On your thread: it hits all around you. |
 | `item.stay_there` | Stay There | Spits jelly. Say its name to a Mob beside a wall. | It pushes small Mobs. Against a wall they stick. | On your thread: your speed makes the shot faster. |
-| `item.ten_drops` | Ten Drops | Ten drops in one throw. Best against a crowd. | Each drop finds a Mob of its own. | On your thread: more drops gather round your hand. (2) |
+| `item.ten_drops` | Ten Drops | Ten drops in one throw. Best against a crowd. | Each Mob gets one. Spare drops share: six on one at most. | On your thread: more drops gather round your hand. (2) |
 | `item.little_uncle` | Little Uncle | Great-Uncle Gulp's nephew. He takes after him. | Hold to pour him into a hole. Its shape becomes his. | Tap your thread on him, and he flies to you. (2) |
-| `item.bell_pull` | Bell Pull | A cord hangs down wherever you point. Pull it. | Big Spark: every lamp in view strikes. | Pull together with a friend: the lamps strike twice. |
+| `item.bell_pull` | Bell Pull | A cord hangs down wherever you point. Pull it. | Big Spark: up to eight lit lamps near you strike too. | `.more`: Both use Big Spark at once: lamps you share flash again. |
 | `item.sleepy_bells` | Sleepy Bells | Three bells sleep above you. They fall on Mobs. | They hang where there is a ceiling. In the open they sulk. | Swing into one, and all three drop at once. |
-| `item.under_glass` | Under Glass | Puts a jar over a small Mob. | Hit the jar. It rings, and everybody near it is hurt. | Pull the jar along with your thread. (2) |
+| `item.under_glass` | Under Glass | Puts a jar over a small Mob. | Hit the jar. It rings, and enemies close to it are hurt. | Pull the jar along with your thread. (2) |
 | `item.porch_light` | Porch Light | Sends moths. They mean well. | Hold to hang the lamp up. Moths gather. Hold again. | Thread on a friend: the moths look after them. |
-| `item.button_mice` | Button Mice | Three mice. They bite, and they bring you things. | Every eighth bite finds something in the Mob's pockets. | Throw a thing to a friend, and a mouse carries it. (2) |
+| `item.button_mice` | Button Mice | Three mice. They bite, and they bring you things. | Eight bites on one Mob find something in its pocket, once. | `.more`: Point at a friend and throw: a mouse carries it there. (2) |
 
 ### Things you place
 
@@ -161,17 +161,7 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 
 **Decided by the Producer on 2026-12-25.** The UI/UX Designer's sheets have the same name.
 
-**Changed here:** all sheets but those below.
-
-**For the Item Programmer, all in one step,** because [the check](../../tools/recipe_check.py) and the rule tests compare them. I tried the three files marked * on a copy. **One number changes with it:** at White slag, *and 3 more* becomes *and 2 more*, because its two brow plates then share a name. With that, 0 problems; without it, 1.
-
-| Where | What |
-|---|---|
-| `tools/recipes.json` * | 35 recipes: *lamp cage*, or only *cage* before a Class, becomes *brow plate*. **Not** *Cage for a small animal*. Lines 243, 246, 249, 252, 255, 258, 499, 502 to 525, 528, 531, 534, 537 |
-| `crafting-and-home.md` *, section 6 | The same names in the recipes and in the table of materials, 31 lines: 592, 597, 607, 610, 621, 639, 654, 661, 663, 677, 682, 694, 703, 710, 720, 734, 758, 763, 766, 775, 785, 791, 799, 812, 820, 830, 834 (White slag), 852 to 855 |
-| `mobs.md` *, section 5 | The table of drops, 9 lines: 340, 342, 343, 346, 354, 356, 357, 358, 361 |
-| `Item.cs` | The name "Lamplighter lamp cage", line 201 (211 on `merge/lands`) |
-| `RecipeTests.cs`, the tests | "Lamplighter lamp cage", twice: lines 21 and 126 |
+**Changed everywhere it is read:** all sheets, `tools/recipes.json`, `Item.cs` and `RecipeTests.cs`. The Item Programmer did the last three, and the recipe check finds 0 problems.
 
 **What may stay as it is:** `ItemKind.LamplighterCage` and `WearKind.Cage`. No player reads them, and tests hold them. New names for them are the Lead Programmer's choice; their numbers never change.
 
@@ -197,14 +187,14 @@ The name is read in a ping. **The line is for the notebook of step 4,** as in st
 | `mob.frost_gulp` | Frost Gulp | It lands and slides on. Step towards it, not back. |
 | `mob.seven_coats` | Seven Coats | A very small general in seven coats. Jump over the lance. |
 | `mob.still_coming` | Still Coming | The further it walks, the bigger its snowballs. Meet it. |
-| `mob.nine_breaths` | Nine Breaths | It feels what is warm. Give it a lamp, and step away. |
+| `mob.nine_breaths` | Nine Breaths | It feels warmth. Put a lamp between you, go 3 Blocks back. |
 | `mob.umbrella_bat` | Umbrella Bat | Icicles drip. This one does not. Do not stand under it. |
 | `mob.summer_beetle` | Summer Beetle | Stand still with your light, and it gives you summer. |
 | `mob.sand_gulp` | Sand Gulp | Hit it, and it runs apart. Run after the little flag. |
 | `mob.kind_shade` | Kind Shade | It gives you shade when you are hurt. Do not stay long. |
 | `mob.nobodys_tracks` | Nobody's Tracks | Footprints and nobody in them. They do not like planks. |
 | `mob.pantomime_camel` | Pantomime Camel | Two actors in one camel. The back one kicks. |
-| `mob.loose_end` | Loose End | It is coming undone. Pull at the end and help. |
+| `mob.loose_end` | Loose End | It is coming undone. Tap the tip that trails behind it. |
 | `mob.four_hump` | Four-Hump | It knows the way to water. Walk beside it, and be nice. |
 | `mob.cave_gulp` | Cave Gulp | It hangs from the ceiling by its neck. Cut the neck. |
 | `mob.nine_hundred_years` | Nine Hundred Years | It falls when somebody steps into its ring. Be quick. |
@@ -564,10 +554,10 @@ These have no `ItemKind` yet (but for the Snow Roller). The words wait for [tick
 | Key | Name | `.card` | `.trick` | `.thread` |
 |---|---|---|---|---|
 | `item.conker` | Conker | A chestnut on a string. It has beaten all the others. | Hold to swing it round you. Let go, and it flies. | Let the string wind round a post, and it goes on alone. |
-| `item.icicle` | Icicle | Cold and quick. It breaks, and that is the good part. | Every fourth hit leaves a splinter. Hit that, or a friend. | A friend's blow drives it in deepest. |
-| `item.thigh_bone` | Thigh Bone | Flies out and comes back. Somebody may want to play. | Every third time a small Mob brings it back. Hit it then. | From a boss it comes back by itself. |
+| `item.icicle` | Icicle | Cold and quick. It breaks, and that is the good part. | Four hits on one Mob leave a splinter in it. | Hit the splinter, you or a friend. A friend hits harder. |
+| `item.thigh_bone` | Thigh Bone | Flies out and comes back. Somebody may want to play. | Every third hit on a small Mob, it brings the bone back. | While it stands there and looks at you, hit it. |
 | `item.snow_roller` | Snow Roller | Rolls a ball of snow. The further, the bigger. | It lies there as a step. A blow sends it on. | A friend can hit your ball too. |
-| `item.camel_spit` | Camel Spit | It is what it says. It has no manners. | The third one goes in the eyes. | Leave it alone too long, and it spits at a friend. |
+| `item.camel_spit` | Camel Spit | It is what it says. It has no manners. | The third one on the same Mob goes in its eyes. | Leave it alone too long, and it spits at a friend. |
 | `item.cold_nose` | Cold Nose | A white animal. In the snow you see only its nose. | Stand still, and it hides. Its next bite is twice as hard. | It brings back what fell into a hole. |
 | `item.long_sting` | Long Sting | A whip with a sting. It also reaches behind a Mob. | Your helpers go for whom it stung. | When that one falls, the sting jumps to the next. |
 
@@ -600,7 +590,7 @@ These have no `ItemKind` yet (but for the Snow Roller). The words wait for [tick
 | `item.shopping_list` | Shopping List | Shows three things of this land that you have not met. |
 | `item.wooden_head` | Wooden Head | Half of a camel, and now a hat. The front half. |
 | `item.miners_bird` | Miner's Bird | A small light that flies to ore within 8 Blocks. |
-| `item.patience` | Patience | Stand still for 5 seconds: your next hit counts double. |
+| `item.patience` | Wait For It | Stand still for 5 seconds: your next hit counts double. |
 | `item.good_pick_hand` | Good Pick Hand | Every tenth Block you dig falls at one stroke. |
 | `item.one_real_pebble` | One Real Pebble | Throw it, and it comes back. The others were not real. |
 | `item.bookends` | Bookends | A lamp in two halves. Put something between them. |
@@ -620,7 +610,6 @@ These have no `ItemKind` yet (but for the Snow Roller). The words wait for [tick
 |---|---|---|
 | Hold Your Breath | A game on Steam; a small game in WarioWare | Stays: an everyday phrase, and ours is a thing to wear |
 | Soft Landing | World of Warcraft | Stays: an everyday phrase |
-| Patience | Three others, among them World of Warcraft and Final Fantasy | Stays: an ordinary word |
 | Bookends, Dripstone | One wiki each | Stay: ordinary words |
 | Visor (not taken) | Several games | – |
 
@@ -629,17 +618,17 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 **Nobody has searched these.** I would leave most of them so: they are plain words for plain things.
 
 - **Plain words:** all Blocks and back walls; the materials that are not named above (jelly, honey, fur, claw, bone, sacking and so on); tree, pot, scrap heap, signpost and the other things of the World; the things of the *Lamplighter* set.
-- **To be searched, if Marketing uses them:** the *Reel* as the name of our hook, *Crumb* and *Peg* as names of people, *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
+- **To be searched:** *Midair Pause* (step 7b; Marketing does it). **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
 
-**Too close to each other in our own sheets.** Not wrong, but a player may mix them up. The Game Designer's choice:
+**Marketing has searched since:** *Wait For It*, *Brow Plate*, *Reel*, *Crumb*, *Peg*, *Boat* and *Apple Tree*. [All may stay](names-checked.md#step-2-names-marketing-2026-12-25).
 
-| These two | My advice |
+**Too close to each other in our own sheets: decided on 2026-12-25**
+
+| These two | Decided |
 |---|---|
-| *Patience* (to wear, step 2) and *Long Patience* (a boss) | Call the thing *Wait For It* |
-| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | Rename the later one |
-| *Hard Head* and *Wooden Head* (both step 2) | Leave: one is worn by a miner, one by a camel, and the pictures differ |
-
-*Wait For It* is not searched.
+| *Patience* (to wear, step 2) and *Long Patience* (a boss) | The thing is now *Wait For It*. The key stays `item.patience` |
+| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | The first stays. The later one is now *Midair Pause,* **a working name until Marketing has searched it** |
+| *Hard Head* and *Wooden Head* (both step 2) | Both stay |
 
 ## 7. What is still open
 
@@ -657,8 +646,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 
 **Where the sheets left something open, and what I wrote**
 
-1. **Which door Peg takes.** I wrote *any door will do*. If it has to be a Timber door, only `quest.door.where` changes.
-2. **"Since the third Bright".** I wrote *since Bright 3*, because a number needs no list of words. Somebody must save the day on which a Resident moved in.
-3. **The seven weapons of the lands have no Tether move** in [their table](weapons-by-step.md#step-2): see section 5. The Game Designer's.
-4. **The notebook's voice.** Is it nobody's, or does somebody write it? One line, the Lucky Gulp's, depends on it.
-5. **Names over 22 letters** for later brow plates of one Class: [section 2](#2-the-brow-plate-which-was-the-lamp-cage).
+1. **"Since the third Bright".** I wrote *since Bright 3*, because a number needs no list of words. Somebody must save the day on which a Resident moved in.
+2. **The seven weapons of the lands have no Tether move** in [their table](weapons-by-step.md#step-2): see section 5. The Game Designer's.
+3. **The notebook's voice.** Is it nobody's, or does somebody write it? One line, the Lucky Gulp's, depends on it.
+4. **Names over 22 letters** for later brow plates of one Class: [section 2](#2-the-brow-plate-which-was-the-lamp-cage).
