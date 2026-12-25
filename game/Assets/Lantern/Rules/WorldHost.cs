@@ -184,6 +184,7 @@ namespace Lantern.Rules
             regrowth = new Regrowth(objects, plan);
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
+            falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
@@ -358,6 +359,7 @@ namespace Lantern.Rules
                     guest.Still.Passes(passed, stands.X, stands.Y);
             // Before the Chunks: so whatever comes after one is newer than it.
             GroundGoesBack();
+            Tell(falls.Step(clock));
             LetPlantsGrow(passed);
             TellLoose();
             EndThreadsOnWhatIsGone();
@@ -831,7 +833,7 @@ namespace Lantern.Rules
 
         private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
         {
-            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
+            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsTaken(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, Item.Of(thing.Kind).Block, shape),
                     asked.Seen, OthersThan(asked.Guest))
@@ -865,7 +867,7 @@ namespace Lantern.Rules
         private void UseObject(Asked asked, ObjectRequest request)
         {
             if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType type
-                && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsKept))
+                && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsTaken))
             {
                 Finish(asked, Refusal.Protected);
                 return;
@@ -1086,6 +1088,7 @@ namespace Lantern.Rules
         // Whoever does not have the Chunk gets the change inside it.
         private void TellChanged(Spot spot, Guest knows)
         {
+            falls.Changed(spot, clock);
             byte[] message = null;
             foreach (Guest guest in Everybody())
                 if (guest != knows && guest.Has(Chunk.Of(spot)))

@@ -201,10 +201,14 @@ namespace Lantern.Rules
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
 
+        /// <summary>For LooseFalls: an object is gone, and its Spots are free.</summary>
+        internal event Action<WorldObject> Removed;
+
         internal void Remove(WorldObject it)
         {
             foreach (Spot spot in it.Spots)
                 bySpot.Remove(spot);
+            Removed?.Invoke(it);
         }
 
         /// <summary>

@@ -99,6 +99,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatHeldUpRubbleLetsItDownForEverybody([Values(ObjectKind.Pot, ObjectKind.Tree)] ObjectKind kind)
+        {
+            Spot foot = Stands(kind, 162, kind == ObjectKind.Tree ? 3 : 1);
+            int top = objects[foot].Height;
+            Pile(162, Ground + top, 2);
+            Pc reed = Joined(1), friend = Joined(2, 163.5f);
+            // Of the tree the lower two Spots stay, and it lies on those.
+            int stays = kind == ObjectKind.Tree ? 2 : 0;
+            Assert.AreEqual(Refusal.None, reed.Guest.Gather(Above(foot, stays), reed.Body));
+            Play(3);
+            foreach (Pc pc in new[] { reed, friend })
+            {
+                Assert.AreEqual($"{Ground + stays} {Ground + stays + 1}", RubbleIn(pc.Guest.World, 162));
+                Assert.AreEqual(stays, pc.Guest.Objects[foot]?.Height ?? 0);
+                AssertTheSame(pc);
+            }
+        }
+
+        [Test]
         public void WhatIsPickedLiesThereOnce([Values(ObjectKind.Lampcap, ObjectKind.Glowbud)] ObjectKind plant)
         {
             Spot spot = Stands(plant, 162);
