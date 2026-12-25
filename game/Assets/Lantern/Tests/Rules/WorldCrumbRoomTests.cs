@@ -54,7 +54,7 @@ namespace Lantern.Tests.Rules
 
         private static ResidentState Waiting(ResidentKind kind, int x) => new ResidentState(kind, ResidentAct.Waiting, At(x));
 
-        private ResidentState Baker => host.Crumb.Value;
+        private ResidentState Walker => host.Crumb.Value;
         private ResidentState Peg => harbour.Residents.All[ResidentKind.Peg];
         private RoomReport Card(int door) => harbour.Rooms.ReportFor(At(door), door + 0.5f);
 
@@ -92,7 +92,7 @@ namespace Lantern.Tests.Rules
             Play(5);
             foreach (RoomReport says in new[] { wick.Guest.DoorSays, reed.Guest.DoorSays })
                 Assert.AreEqual((ResidentKind.Crumb, 2L, ResidentKind.None), (says.Resident, says.MovedInBright, says.WaitingResident));
-            Assert.AreEqual((ResidentAct.Housed, At(171)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual((ResidentAct.Housed, At(171)), (Walker.Act, Walker.Feet));
             Assert.AreEqual(ResidentAct.Housed, reed.Guest.Residents[ResidentKind.Crumb].Act);
             Assert.AreEqual((1, 1, 1, 0), (saves, near, far, waits));
 
@@ -140,7 +140,7 @@ namespace Lantern.Tests.Rules
             if (!isStillWalking)
                 objects.Put(new WorldObject(ItemKind.Chair, At(179)));
             Play(2);
-            Assert.AreEqual((ResidentAct.Housed, At(171), 1, 0), (Baker.Act, Baker.Feet, heard, waits));
+            Assert.AreEqual((ResidentAct.Housed, At(171), 1, 0), (Walker.Act, Walker.Feet, heard, waits));
         }
 
         [TestCase("chair")]
@@ -159,7 +159,7 @@ namespace Lantern.Tests.Rules
                 truth[bare] = default;
             AtTheLamp();
             Play(3);
-            Assert.AreEqual((ResidentAct.Waiting, At(LampX)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual((ResidentAct.Waiting, At(LampX)), (Walker.Act, Walker.Feet));
 
             if (missing == "chair")
                 objects.Put(new WorldObject(ItemKind.Chair, At(179)));
@@ -168,7 +168,7 @@ namespace Lantern.Tests.Rules
             else
                 Becomes(bare, default(Block).Walled(WallKind.BuiltBrick));
             Play(3);
-            Assert.AreEqual(ResidentAct.Housed, Baker.Act);
+            Assert.AreEqual(ResidentAct.Housed, Walker.Act);
             Assert.AreEqual(ResidentKind.Crumb, Card(170).Resident);
         }
 
@@ -182,11 +182,11 @@ namespace Lantern.Tests.Rules
             reed.Guest.BakerWaits += () => waits++;
             Opens(reed, At(140));
             // Six seconds have passed, and they are still on the way to the lamp.
-            Assert.AreEqual((ResidentAct.ToLamp, ResidentKind.None), (Baker.Act, reed.Guest.DoorSays.WaitingResident));
+            Assert.AreEqual((ResidentAct.ToLamp, ResidentKind.None), (Walker.Act, reed.Guest.DoorSays.WaitingResident));
             Play(5);
-            Assert.AreEqual((ResidentAct.ToRoom, ResidentKind.Crumb), (Baker.Act, reed.Guest.DoorSays.WaitingResident));
+            Assert.AreEqual((ResidentAct.ToRoom, ResidentKind.Crumb), (Walker.Act, reed.Guest.DoorSays.WaitingResident));
             Play(8);
-            Assert.AreEqual((ResidentAct.Housed, At(139), 0), (Baker.Act, Baker.Feet, waits));
+            Assert.AreEqual((ResidentAct.Housed, At(139), 0), (Walker.Act, Walker.Feet, waits));
         }
 
         [TestCase(163, 170, true)]
@@ -196,7 +196,7 @@ namespace Lantern.Tests.Rules
             House(170, isDoorAtBothEnds: true);
             AtTheLamp(lamp);
             host.Tick(0.1);
-            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(door), right), Intention(Baker));
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(door), right), Intention(Walker));
         }
 
         [TestCase(163, 156, false, TestName = "MoveInOfTwoRoomsAsFarTakesTheLowerColumn")]
@@ -207,7 +207,7 @@ namespace Lantern.Tests.Rules
             House(156, toTheRight: false);
             AtTheLamp(lamp);
             host.Tick(0.1);
-            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(door), right), Intention(Baker));
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(door), right), Intention(Walker));
         }
 
         [Test]
@@ -218,7 +218,7 @@ namespace Lantern.Tests.Rules
             // The second House has put the door anew, with a room on each side.
             AtTheLamp();
             host.Tick(0.1);
-            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(LampX), false), Intention(Baker));
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(LampX), false), Intention(Walker));
         }
 
         [TestCase(false)]
@@ -231,7 +231,7 @@ namespace Lantern.Tests.Rules
             AtTheLamp(LampX, Waiting(ResidentKind.Peg, LampX), Waiting(ResidentKind.Crumb, LampX));
             host.Tick(0.1);
             // Crumb first, by their number.
-            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Baker));
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Walker));
             Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)At(150), false) : (ResidentAct.Waiting, (Spot?)null, false),
                 Intention(Peg));
             Assert.AreEqual((ResidentKind.Crumb, ResidentKind.Crumb), (Card(170).WaitingResident, Card(181).WaitingResident));
@@ -261,10 +261,10 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             Assert.AreEqual((ResidentKind.Peg, ResidentKind.None), (reed.Guest.DoorSays.Resident, reed.Guest.DoorSays.WaitingResident));
             Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)At(150), false) : (ResidentAct.ToLamp, (Spot?)null, false),
-                Intention(Baker));
+                Intention(Walker));
             Play(10);
-            Assert.AreEqual(isThereASecondRoom ? (ResidentAct.Housed, 1) : (ResidentAct.Waiting, 0), (Baker.Act, heard));
-            Assert.AreEqual(isThereASecondRoom ? At(149) : At(LampX), Baker.Feet);
+            Assert.AreEqual(isThereASecondRoom ? (ResidentAct.Housed, 1) : (ResidentAct.Waiting, 0), (Walker.Act, heard));
+            Assert.AreEqual(isThereASecondRoom ? At(149) : At(LampX), Walker.Feet);
         }
 
         [Test]
@@ -285,10 +285,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((ResidentKind.None, ResidentKind.None), (reed.Guest.DoorSays.WaitingResident, reed.Guest.DoorSays.Resident),
                 "a room cut off stays free, and the card hears it though the room has not changed");
             Play(8);
-            Assert.AreEqual((ResidentAct.Waiting, At(LampX), 1), (Baker.Act, Baker.Feet, waits));
+            Assert.AreEqual((ResidentAct.Waiting, At(LampX), 1), (Walker.Act, Walker.Feet, waits));
             Plug(172, gone: true);
             Play(8);
-            Assert.AreEqual((ResidentAct.Housed, At(181)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual((ResidentAct.Housed, At(181)), (Walker.Act, Walker.Feet));
             Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.Resident);
         }
 
@@ -306,11 +306,11 @@ namespace Lantern.Tests.Rules
             objects.Remove(door);
             host.Tick(0.7);
             Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)At(150), false) : (ResidentAct.ToLamp, (Spot?)null, false),
-                Intention(Baker));
+                Intention(Walker));
             objects.Put(door);
             host.Tick(12);
             // Once chosen they keep to their choice; with none they come back for the door that is back.
-            Assert.AreEqual((ResidentAct.Housed, At(isThereASecondRoom ? 149 : 171)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual((ResidentAct.Housed, At(isThereASecondRoom ? 149 : 171)), (Walker.Act, Walker.Feet));
             Assert.AreEqual(ResidentKind.Crumb, Card(isThereASecondRoom ? 150 : 170).Resident);
         }
 
@@ -324,7 +324,7 @@ namespace Lantern.Tests.Rules
             Becomes(At(171), new Block(BlockKind.Stone));
             host.Tick(8);
             Assert.IsTrue(Card(170).IsRoom);
-            Assert.AreEqual((ResidentAct.Waiting, ResidentKind.None), (Baker.Act, Card(170).Resident));
+            Assert.AreEqual((ResidentAct.Waiting, ResidentKind.None), (Walker.Act, Card(170).Resident));
         }
 
         [Test]
@@ -339,7 +339,7 @@ namespace Lantern.Tests.Rules
             host.Tick(0.1);
             host.Tick(8);
             Assert.IsTrue(Card(170).IsRoom);
-            Assert.AreEqual((ResidentAct.Waiting, ResidentKind.None), (Baker.Act, Card(170).Resident));
+            Assert.AreEqual((ResidentAct.Waiting, ResidentKind.None), (Walker.Act, Card(170).Resident));
         }
 
         [Test]
@@ -350,10 +350,10 @@ namespace Lantern.Tests.Rules
             host.SetBoss(new BossState(7, new Area(0, 0, 9, 9), BossPhase.Waiting, 0, 1, 100, 0));
             host.BossKeeps(7, new Area(175, Ground, 1, 1));
             host.Tick(3);
-            Assert.AreEqual(ResidentAct.Waiting, Baker.Act);
+            Assert.AreEqual(ResidentAct.Waiting, Walker.Act);
             host.BossKeeps(7, new Area(0, 0, 1, 1));
             host.Tick(3.1);
-            Assert.AreEqual(ResidentAct.ToRoom, Baker.Act);
+            Assert.AreEqual(ResidentAct.ToRoom, Walker.Act);
         }
 
         [Test]
@@ -363,10 +363,10 @@ namespace Lantern.Tests.Rules
             AtTheLamp();
             Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(ResidentKind.Peg, At(170), 172));
             host.Tick(3);
-            Assert.AreEqual(ResidentAct.Waiting, Baker.Act);
+            Assert.AreEqual(ResidentAct.Waiting, Walker.Act);
             harbour.Rooms.Vacate(ResidentKind.Peg);
             host.Tick(3.1);
-            Assert.AreEqual(ResidentAct.ToRoom, Baker.Act);
+            Assert.AreEqual(ResidentAct.ToRoom, Walker.Act);
         }
 
         [Test]
@@ -376,16 +376,16 @@ namespace Lantern.Tests.Rules
             AtTheLamp();
             host.Tick(0.1);
             host.Tick(0.6);
-            Assert.AreEqual(At(165), Baker.Feet);
+            Assert.AreEqual(At(165), Walker.Feet);
             foreach (int x in new[] { 164, 165, 166 })
                 for (int y = -3; y < 0; y++)
                     Becomes(At(x, y), default);
             host.Tick(0.7);
-            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(165, -1)), (Baker.Act, Baker.Next));
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(165, -1)), (Walker.Act, Walker.Next));
             Assert.AreEqual(0x84, harbour.Residents.Pack()[2]);
             Assert.AreEqual(ResidentKind.Crumb, Card(170).WaitingResident);
             host.Tick(8);
-            Assert.AreEqual((ResidentAct.Housed, At(171)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual((ResidentAct.Housed, At(171)), (Walker.Act, Walker.Feet));
         }
 
         [Test]
@@ -407,7 +407,7 @@ namespace Lantern.Tests.Rules
             RoomReport says = reed.Guest.DoorSays;
             Assert.AreEqual((false, ResidentKind.Crumb, 2L, ResidentKind.None),
                 (says.IsRoom, says.Resident, says.MovedInBright, says.WaitingResident));
-            Assert.AreEqual((ResidentAct.Housed, At(171)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual((ResidentAct.Housed, At(171)), (Walker.Act, Walker.Feet));
             Becomes(At(181, 1), new Block(BlockKind.Stone));
             Play(3);
             says = reed.Guest.DoorSays;
@@ -434,7 +434,7 @@ namespace Lantern.Tests.Rules
             Play(5);
             Opens(reed, At(170));
             Assert.AreEqual((ResidentKind.Crumb, 3L), (reed.Guest.DoorSays.Resident, reed.Guest.DoorSays.MovedInBright));
-            Assert.AreEqual((ResidentAct.Housed, At(171), 0), (reed.Guest.Residents[ResidentKind.Crumb].Act, Baker.Feet, heard));
+            Assert.AreEqual((ResidentAct.Housed, At(171), 0), (reed.Guest.Residents[ResidentKind.Crumb].Act, Walker.Feet, heard));
         }
 
         [Test]
@@ -447,14 +447,14 @@ namespace Lantern.Tests.Rules
             harbour = Reopened(harbour);
             (truth, objects, visits, loose) = (harbour.World, harbour.Objects, harbour.Visits, harbour.Loose);
             host = new WorldHost(harbour);
-            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(175), true), Intention(Baker));
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(175), true), Intention(Walker));
             Assert.AreEqual(ResidentKind.Crumb, Card(175).WaitingResident, "before anybody takes a step");
             int heard = 0;
             Pc reed = Connect(1, 173.5f);
             reed.Guest.BakerMovedIn += () => heard++;
             reed.Guest.Join();
             Play(8);
-            Assert.AreEqual((ResidentAct.Housed, At(176), 1), (Baker.Act, Baker.Feet, heard));
+            Assert.AreEqual((ResidentAct.Housed, At(176), 1), (Walker.Act, Walker.Feet, heard));
         }
     }
 }
