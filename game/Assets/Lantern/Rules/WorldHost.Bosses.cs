@@ -26,6 +26,10 @@ namespace Lantern.Rules
             public Body[] Fills = { };
             public Area[] Keeps = { };
             public BossGround Ground;
+            public BossPart[] Parts = { }, PartsTold = { };
+            public double PartsToldNext;
+            // By their numbers, those that can be hit.
+            public readonly Dictionary<int, PartThere> PartBodies = new Dictionary<int, PartThere>();
             // How often friends have hit it.
             public int SnareHits;
         }
@@ -60,6 +64,7 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
+                ForgetParts(there);
             }
             if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there);
@@ -272,6 +277,7 @@ namespace Lantern.Rules
             foreach (BossThere there in bosses.Values.ToList())
                 if (clock >= there.ToldNext && !there.Now.Equals(there.Told))
                     TellBoss(there);
+            TellPartsHealth();
         }
 
         // For whoever comes in. An attack that has begun already is not theirs: they have not all of the place yet.
@@ -280,6 +286,8 @@ namespace Lantern.Rules
             foreach (KeyValuePair<int, BossThere> one in bosses.ToList())
             {
                 guest.Send(AboutBoss(one.Value.Now));
+                if (one.Value.Parts.Length > 0)
+                    guest.Send(AboutParts(one.Value));
                 if (one.Value.Snare is BossSnare snare)
                     guest.Send(AboutSnare(one.Key, snare));
             }

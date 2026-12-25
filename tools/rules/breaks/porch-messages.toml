@@ -38,7 +38,7 @@ new = 'clock >= last.At'
 name = "the hit last is remembered"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
-                asked.Guest.HitLast = (target.Enemy, clock);
+                asked.Guest.HitLast = (EnemyOf(target), clock);
 '''
 new = '''
                 asked.Guest.HitLast = null;

@@ -77,32 +77,32 @@ namespace Lantern.Rules
 
         private Body? StandsAt(int player) => guests.TryGetValue(player, out Guest guest) && guest.Stands ? guest.Seen : null;
 
-        private static IReadOnlyList<(int, Body)> EnemiesNow(List<(HitTarget Target, Body Body)> there) =>
-            there.Select(one => (one.Target.Enemy, one.Body)).ToList();
+        private static IReadOnlyList<(int, Body)> EnemiesNow(List<(HitTarget Target, int Enemy, Body Body)> there) =>
+            there.Select(one => (one.Enemy, one.Body)).ToList();
 
         private void StepMoths()
         {
             foreach (MothRush rush in Weapons.Rushes.ToArray())
             {
-                List<(HitTarget Target, Body Body)> there = null;
+                List<(HitTarget Target, int Enemy, Body Body)> there = null;
                 rush.Step(world, () => EnemiesNow(there = WhatHelpersSee()), StandsAt, (target, x, y) =>
                 {
                     if (target.IsFriend)
                         Weapons.Swarms.Arrives(target.Number, rush.Number, clock);
                     else
-                        Arrives(rush, there.Find(one => one.Target.Enemy == target.Number).Target, x, y);
+                        Arrives(rush, there.Find(one => one.Enemy == target.Number).Target, target.Number, x, y);
                 }, clock);
             }
             Weapons.ForgetRushesThatAreOver();
         }
 
-        private void Arrives(MothRush rush, HitTarget target, float x, float y)
+        private void Arrives(MothRush rush, HitTarget target, int enemy, float x, float y)
         {
             // What its gate stops is lost. And what came of the moth before may have sent its player away.
             if (!guests.TryGetValue(rush.Owner, out Guest owner) || target.On == HitOn.Mob && IsGuarded(target.Number, new Body(x, y, 0, 0)))
                 return;
-            HitAnswer answer = Weapons.MothHit(rush, target.Enemy, clock);
-            owner.HitLast = (target.Enemy, clock);
+            HitAnswer answer = Weapons.MothHit(rush, enemy, clock);
+            owner.HitLast = (enemy, clock);
             Hurt(target, rush.Owner, answer.Damage);
             if (answer.Light == 0)
                 return;
