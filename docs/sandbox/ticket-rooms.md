@@ -43,7 +43,7 @@ A door (`ObjectKind.Door`, 1 wide × 2 high at `(dx, dy)` and `(dx, dy + 1)`) ha
 Seed each side's BFS with whichever of `(dx ± 1, dy)` and `(dx ± 1, dy + 1)` are inside the World and not boundary Spots (if none, that side has `Size = 0` and is not closed). Starting from where the player stands (`player.X < dx + 0.5f` → left is the player's side; `>= dx + 0.5f` → right is the player's side):
 1. Check the **player's side** first. If it closes (`WallsClosed` and `Size <= 400`), return that side.
 2. Otherwise check the **other side** (behind the door). If it closes, return that side.
-3. If **neither** side closes, return the **smaller** side (fewer interior Spots in its pocket/BFS). If both have the same `Size` (including both hitting 400 or both 0), return the player's side.
+3. If **neither** side closes, return the **smaller** side (fewer interior Spots in its pocket/BFS). If both have the same `Size` (including both hitting 400 or both 0), return the player's side. A side that is walled up (`Size = 0`) never counts as the smaller one.
 
 A boundary Spot on the World's outer edge (such as `Frame`) closes the room normally; reaching a non-boundary Spot on `x == 0`, `x == Width - 1`, `y == 0`, or `y == Height - 1` is an open leak (`WallsClosed = false`).
 
@@ -54,7 +54,7 @@ A boundary Spot on the World's outer edge (such as `Frame`) closes the room norm
    - If BFS finishes with `<= 400` interior Spots and reaches no non-boundary Spot on the World's outer edge: **Walls are closed** (`WallsClosed = true`, `TooLarge = false`, `NearestGap = null`).
 2. **Finding holes when the room did not close (hit 401 Spots or leaked to the World edge):**
    - Simply closing *every* 1- or 2-Block pinch in the visited set fails in a low (2-high) room or corridor, where every column inside the room is a 2-Block pinch and the first column beside the door would wrongly be reported as the gap. Instead, close only pinches that **border the open outside**:
-   - **Expand search:** continue the 4-connected BFS from the door up to a cap of **800** open Spots (`Visited`). Let `Frontier` be every Spot in `Visited` that either lies on the World's outer edge (`x == 0`, `x == Width - 1`, `y == 0`, `y == Height - 1`) or has a 4-neighbour open Spot outside `Visited`.
+   - **Expand search:** continue the 4-connected BFS from the door up to a cap of **3,000** open Spots (`Visited`). Let `Frontier` be every Spot in `Visited` that either lies on the World's outer edge (`x == 0`, `x == Width - 1`, `y == 0`, `y == Height - 1`) or has a 4-neighbour open Spot outside `Visited`.
    - **Classify pinches:** a Spot `s` in `Visited` is a **pinch Spot** if it belongs to a 1-Spot or 2-Spot straight opening flanked immediately at both opposite ends by boundary Spots:
      - Vertical 1-pinch: `s = (x, y)` open, `(x, y - 1)` and `(x, y + 1)` boundary.
      - Vertical 2-pinch: `(x, y)` and `(x, y + 1)` both open, `(x, y - 1)` and `(x, y + 2)` boundary.
@@ -128,6 +128,10 @@ A boundary Spot on the World's outer edge (such as `Frame`) closes the room norm
    - The door's side reaches `OpenOutside` without crossing any 1- or 2-Block pinch (`OuterPinches` does not separate the door from `OpenOutside`).
    - Result: `WallsClosed = false`, **`TooLarge = true`**, **`NearestGap = null`**, remaining checks evaluated on the first 400 BFS Spots.
 
+   **Changed while building it (Item Programmer, 2026-12-25):**
+   - The cap is 3,000 and not 800: with a hole near the door, the open fills 800 Spots before the far end of a large room is seen, and the room would be called too large. 3,000 is enough for any room whose last corner is within 37 steps of its door, such as 20 × 20. In a longer one with a hole near the door the card says "too large" and names no gap.
+   - A narrow hole in the World's outermost row or column is itself the gap; it is not flooded from.
+   - A side that is walled up reports `BackWallsComplete = false`.
 4. **Nearest missing back wall (`NearestMissingBack`):**
    - Among the room's interior Spots where `!WallType.Of(world[spot].Wall).IsBuilt`, the one with smallest Manhattan distance `|x - dx| + |y - dy|` from the door's bottom Spot `(dx, dy)` (tie-break: lower `y`, then lower `x`). `null` if every interior Spot has a built back wall.
 5. **Relative direction (`{way}`):**

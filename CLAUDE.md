@@ -263,6 +263,14 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - Chimney Mole: call `SiltDiver` with its line as digger, and `held: true` while a thread is on it. `SiltDiver.Chimney` draws its pipe on every PC. In the ground, say `MobAct.Hidden` while that is null and `Goes` while it shows: only then can a thread hold it (`WorldHost.CanBeHeld`). It digs meadow soil too. Its burst is `new Burst(world, at, (BurstShape)mob.Attack)`; lit on top, `MobAttack.Dazzle(mob.Dazzled)`.
 - A `DragOut` for each Mob that digs: `Tapped` at a tap (then `ComesUpAt`), `Burst` at each burst, `KeptUp` when its rest is over.
 
+### Rooms
+
+`docs/sandbox/ticket-rooms.md`. In `Lantern/Rules`; the game does not use it yet, and who lives in a room is still to be written.
+
+- `RoomCheck.FromDoor(world, objects, door, playerX, isBossPlace)` looks at the World as it is now and gives a `FoundRoom`: its `Report` says which of the eight things are right, the nearest gap and the nearest missing back wall, never words. It is the Host's, for a Guest's PC does not have the whole World.
+- A new lamp, table or chair counts when its line in `ObjectType` says `IsRoomLight`, `IsRoomTable` or `IsRoomChair`.
+- A door closes a room open or shut, and so does a Platform; a Block that is switched off does not.
+
 ### Which land a place is
 
 `docs/sandbox/lands.md`, "Which land a place is" and "Which Mobs come there". All in `Lantern/Rules`; the game does not use it yet.
