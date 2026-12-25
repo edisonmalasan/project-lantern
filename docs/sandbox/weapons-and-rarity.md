@@ -423,20 +423,26 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 
 - **Three pieces:** lamp cage, coat, boots. Each adds armour. Your flame's colour never changes, because it says who you are.
 - **What armour does:** damage taken = hit × 100 ÷ (100 + armour). More always helps, and nobody ever becomes safe.
-- **A floor under every hit:** an ordinary Mob always costs at least 5% of your full health, a boss at least 10%. Old places get easy, never meaningless.
+- **A floor under every hit:** Armour never brings a hit of an ordinary Mob below 5% of your full health, nor one of a boss below 10%. A hit that is smaller anyway stays as it is. Rounding: to the nearest, halves up; the floor always up. Old places get easy, never meaningless.
 - **Full set:** one rule that changes how you play. Never "more damage" and nothing else.
 - **Pieces without a set:** a few pieces stand alone. They have the armour of their stage and one small rule, and you give up a set bonus for them. So far one: the *Living Coat*. Stand still on soil for 2 seconds and you slowly heal, up to half your health. It rests while anything has hit you, or you have hit anything, in the last 5 seconds, and near a waking boss. So it saves Light on the road and never wins a fight.
 - **Armour can be upgraded** to a new stage, like a weapon. So your favourite set, and your Class, never run out of armour.
-- **Looks are free.** A second row of slots holds what you want to be seen in, and dyes colour the coat, from safe colours. Three *saved sets* change it all at once, outside a fight.
+- **Looks are free.** A second row of places holds what you want to be seen in, [also beside each Accessory](gear-and-growing.md#every-place-a-player-has), and dyes colour the coat, from safe colours. Three *saved sets* change it all at once, outside a fight.
 
 | Set | Stage, class | With all three pieces |
 |---|---|---|
-| **Lamplighter** | 2, any | Near a light you placed, a heal costs 2 Light instead of 3 |
+| **Lamplighter** | 2, any | Near a lamp that a player put down, a heal costs 2 Light instead of 3. [Exactly](#lamplighter-exactly) |
 | **Boiler Suit** | 3, Steel | Your down-hit bounces higher and lets out a ring of steam that pushes small Mobs away |
 | **Kitemaker** | 4, Shot | Shooting in the air holds you up for a moment, once for each jump |
 | **Glassblower** | 5, Spark | Each Big Spark leaves a glass bead. A friend who touches it gets 1 Light |
 | **Toymaker** | 6, Flock | One more helper key, and your helpers ride on your thread when you swing |
 | **Two Halves** | 7, any, made for two | While you and a friend are tethered, both have the better armour of the two. Alone, hanging on a hook makes the first hit push you less |
+
+#### Lamplighter, exactly
+
+- **Near** is at most 8 Blocks, in a straight line from the middle of the player to the middle of the lamp. Walls do not matter.
+- **What counts:** everything that gives light and that any player put down, so a friend's lamp too, and a planted Street Lamp. **What does not:** lamps that the World already had, one that is out, a stuck Pocket Candle flame, a small light, anything carried.
+- **It counts when the heal begins,** and the price is fixed then. So 2 Light is enough to begin.
 
 **Where the pieces come from**
 
@@ -487,7 +493,7 @@ Our movement is the best thing in the game, so each of these is **a new way to m
 | **Glider** | Hold jump while you fall | You sink only 3 a second and go forward 11. Speed from a swing lasts longer. Warm air lifts you | A friend hangs on your thread below: together you sink 6 a second | Made (recipe in the crafting sheet), stage 5. Step 7 |
 | **Folding Wings** | Hold jump while you fall | **Speed becomes height, height becomes speed.** Dive and pull up, and you get four fifths of the height back; from the fastest swing about 3.5 Blocks. Standing still they do nothing | The way up is: swing, let go, pull up, take the next thread | Roof box of the Drifting Roofs, stage 6. Step 7 |
 
-Already ours: *Good Catch* (hold a wall for a second), *Tail Feather* (turn once in a dash), *Porter's Grips* (ice), *Felt Soles* (silent). The Reel, Skim and Tailwind come from bosses, are yours for good and take no slot.
+Already ours: *Good Catch* (hold a wall for a second), *Tail Feather* (turn once in a dash), *Porter's Grips* (ice), *Felt Soles* (silent). The Reel, Skim and Tailwind come from bosses, are yours for good and take no slot. From step 5 on [other Reels](gear-and-growing.md#other-reels) have a place.
 
 **Joined at the Clock Bench,** the best pairs are Lead Soles with Second Step (stamp, bounce, step) and Buffers with Tail Feather. Glider and Folding Wings share a press, so they cannot be worn together or joined.
 
@@ -713,7 +719,7 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 
 A special shot changes **what a shot does**, never how hard it hits by itself.
 
-- **How you carry them:** they lie in the bag like anything else. The Gear page has **one place for the special shot in use**. Each shot takes one, hit or miss. When the place is empty, the next of the same kind moves up, and after that you shoot plain shots, which are free.
+- **How you carry them:** they lie in the bag like anything else. The Gear page has **four places for special shots**, used in order ([how](gear-and-growing.md#every-place-a-player-has)). Each shot takes one, hit or miss. When a place is empty, the next of the same kind moves up from the bag, then the next place takes over, and after the last you shoot plain shots, which are free.
 - **They work with every Shot weapon**, and only there. A weapon's own trick stays.
 - **From stage 5, the Shot Box:** made for one kind of special shot, and that kind never runs out again.
 
@@ -776,4 +782,4 @@ The limit of 12 on one screen, and 3 attacking at once, holds always.
 - **Practice dummy:** hangs in your Base and shows the last hit, the damage for each second and the best ten seconds. It never drops anything and gives no Light.
 - **After a boss**, one line for each player, and never only damage: most Clean Hits, most Light given, most friends caught, longest swing.
 - **Pocket instruments** are not Accessories and take no slot. Keep them in the bag, and choose up to three to show: *Hour hand* (how long until midnight), *Plumb line* (depth), *Ribbon gauge* (speed), *Chalk Marks* (how many of this Mob).
-- **Your own small chest** opens from any cave with the *Luggage Ticket* (from Lost Property). Not while a boss is awake.
+- **Your own small chest** (40 places, the first of [four vaults](gear-and-growing.md#four-vaults-that-travel-with-you)) opens from any cave with the *Luggage Ticket* (from Lost Property). Not while a boss is awake.
