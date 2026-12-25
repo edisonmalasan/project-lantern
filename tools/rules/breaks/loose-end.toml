@@ -321,8 +321,8 @@ new = "Weapons.BurnOf"
 [[break]]
 name = "the new pot gets the wax"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "!newBody && Weapons.BlowOf"
-new = "Weapons.BlowOf"
+old = "if (!newBody && Weapons.BlowOf"
+new = "if (Weapons.BlowOf"
 
 [[break]]
 name = "the last blow pushes the new pot"

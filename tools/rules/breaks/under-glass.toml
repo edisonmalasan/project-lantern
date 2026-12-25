@@ -559,3 +559,53 @@ old = '''
 new = '''
 
 '''
+
+[[break]]
+name = "a jar outlives the Loose End's shape"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = '''
+            jars.Gone(HitTarget.Mob(mob));
+'''
+new = ''
+
+[[break]]
+name = "one in a jar can be spun"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = 'if (IsCaught(mob) || it.Act'
+new = 'if (it.Act'
+
+[[break]]
+name = "one in a jar runs apart"
+file = "game/Assets/Lantern/Rules/WorldHost.Sand.cs"
+old = '|| IsCaught(mob) || it.Act'
+new = '|| it.Act'
+
+[[break]]
+name = "the hook and the open bat are caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = ' || it.Line.Moves == MobMoves.Hangs)'
+new = ')'
+
+[[break]]
+name = "a spinning one is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp'
+new = 'it.Act == MobAct.BuildsUp'
+
+[[break]]
+name = "one that builds itself up is caught"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp'
+new = 'it.Act == MobAct.Spins'
+
+[[break]]
+name = "the glass falls on the wound pot"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (!ranApart && !newBody && '
+new = 'if (!ranApart && '
+
+[[break]]
+name = "the glass falls on the flag"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (!ranApart && !newBody && '
+new = 'if (!newBody && '
