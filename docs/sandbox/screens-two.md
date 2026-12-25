@@ -840,7 +840,7 @@ The rules are in [ticket 2I](ticket-ask-crumb.md), the words in [the words of st
 
 ### Peg and the two first Quests (step 2, ticket 2J)
 
-The rules are in [ticket 2J](ticket-peg.md), the words in [the words of step 2](words-step-2.md#the-two-first-quests). Wireframes again: figures, land and letters are stand-ins. `node docs/sandbox/look/peg/make.mjs` draws and measures them. **Where a point is marked (T), the ticket does not have it yet;** all of them are listed at the end.
+The rules are in [ticket 2J](ticket-peg.md), the words in [the words of step 2](words-step-2.md#the-two-first-quests). Wireframes again: figures, land and letters are stand-ins. `node docs/sandbox/look/peg/make.mjs` draws and measures them. **(T)** marks what the ticket did not have when this was drawn. All ten are listed at the end, all are accepted, and [the ticket has them now](ticket-peg.md#13-what-the-screens-added).
 
 **There is no list of Quests, no title and no counter on the screen.** What shows is one small bun with a ring, and only while a bun is warm.
 
@@ -906,18 +906,18 @@ Three lines among the picked-up things, for 5 seconds: *"From Crumb"*, *"+ 2 Res
 
 One bun, one bar for each: whoever carries it has the number, the other three the small bun beside that friend's row. Everybody has their own shop and their own words. The reward comes to all four at the same moment.
 
-**What does not work as the ticket is written, and what I propose**
+**What did not work in the ticket, and what I proposed** (all ten accepted by the Producer)
 
 1. **Friends cannot see who has the bun.** The Quests' state says "out and warm", not with whom, and no PC is told what is in a friend's bag. *Proposal:* the state also says who carries it, or that it lies on the ground. It is sent again only when that changes.
 2. **"Somebody is running with it already" is wrong when it lies on the ground.** It may lie in a hole for 5 minutes, and Crumb gives no other. *Proposal:* if nobody carries it, neither a player nor a mouse, Crumb gives a new one, and the old one goes in the same step, as with a cold one.
 3. **The bun comes into the bag, not to the hand.** What is no weapon and no Block lands behind the quick bar (`Bag.Lay`), so throwing it from friend to friend begins with opening the bag. *Proposal:* it takes the first free place of the quick bar.
 4. **Peg walks on while they thank you.** At 4 Blocks a second they are 5 Blocks away before anybody has read two lines, and the balloon closes. *Proposal:* Peg stands still for 4 seconds after taking the bun, then walks on.
 5. **`help.door_frame` is there too early.** The mark comes when Peg moves in, while the door still hangs: "Hang the door here" before a door. *Proposal:* only while the frame is empty.
-6. **The reward does not fit as it is worded.** "From Peg: Pot of paint, Kite Blue, 1" needs two lines at the lower right, three pots and the coins seven, and there is room for four. *Proposal:* one new line, `quest.reward_from` "From {resident}", then the usual `pickup.line`; three pots are one line with three patches.
+6. **The reward does not fit as it is worded.** "From Peg: Pot of paint, Kite Blue, 1" needs two lines at the lower right, three pots and the coins seven, and there is room for four. *Proposal:* one new line, "From {resident}" (it is `quest.reward` now), then the usual `pickup.line`; three pots are one line with three patches.
 7. **The PC does not know which three colours it got,** least of all if they are in `Owed`. *Proposal:* the Host says to each player what they got, with the change to "done".
-8. **With a full bag you read of a reward that is not there.** There is no sentence for `Owed`. *Proposal:* `quest.reward_owed`, "It comes when your bag has room.", under the lines.
+8. **With a full bag you read of a reward that is not there.** There is no sentence for `Owed`. *Proposal:* `quest.reward_owed`, now "No room yet. It waits for you.", under the lines.
 9. **The ticket does not say from whom the bun's reward is.** Drawn: from Crumb, whose Quest it is.
-10. **`refuse.peg_buys_nothing` has no moment,** because Peg's page has nothing to sell with. Drawn as a line that is always there; its "when" in the words should say so.
+10. **`refuse.peg_buys_nothing`, now `shop.peg_only_sells`, has no moment,** because Peg's page has nothing to sell with. Drawn as a line that is always there; its "when" in the words should say so.
 
 ### "What is this for?" (step 2 with Crumb, full in 5a)
 
@@ -1183,7 +1183,7 @@ With **clips**, one box is enough. Blocks that may not have one get a small cros
 
 - **Each colour has a number, a name and a small pattern in its patch.** Two friends can say "twelve deep" and mean the same, whatever they see.
 - The Block under the frame shows the new colour **before** you press.
-- There is no red, pink, violet or orange, and the card says so once: *"Those four are kept for danger."*
+- There is no red, pink, violet or orange, and the card says so once, `paint.danger`: *"Only danger is red, pink, violet or orange."* It names them, as none of the four is on the card.
 - **Unseen Blocks** in build mode always have a thin broken outline for whoever holds a brush or scraper. Otherwise nobody could ever take the coating off.
 
 ### The Folding Yard (step 5a)

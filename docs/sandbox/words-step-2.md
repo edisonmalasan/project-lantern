@@ -354,7 +354,6 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `refuse.sell_quest` | Somebody is waiting for this. | A thing of a Quest: the bun |
 | `refuse.sell_nothing` | You have nothing that Crumb would take. | Sell is empty |
 | `refuse.swap_three` | It takes 3 from one pile. | A pile of 1 or 2, or Swap is empty |
-| `refuse.peg_buys_nothing` | Peg only sells. Crumb takes everything. | You offer Peg something |
 | `refuse.shop_hit` | The shop closed, because somebody was hit. | You or the Resident |
 
 A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words as everywhere.
@@ -478,7 +477,7 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 | `refuse.wall_none` | You have nothing to make this wall from. | |
 | `help.wall_natural` | This wall gives nothing back | The hammer, in front of a natural wall |
 | `paint.title` | Paint | |
-| `paint.brush` | Brush | |
+| `paint.brush` | Brush | On the card of colours: the tool in your hand. In the bag it is `item.brush` |
 | `paint.roller` | Roller | |
 | `paint.scraper` | Scraper | |
 | `paint.sells` | {colour}: Peg sells it, {number} coins. | A colour you have no pot of |
@@ -488,6 +487,19 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 | `refuse.paint` | Paint does not hold here. | |
 | `item.paint_pot` | Pot of paint | Its colour stands beside it |
 | `item.paint_pot.card` | Enough for 30 Blocks or back walls. | |
+| `item.brush` | Paintbrush | |
+| `item.brush.card` | Paints one Block, or the wall behind it. | |
+| `item.paint_roller` | Paint roller | Not `item.roller`: there is a Snow Roller, a weapon |
+| `item.paint_roller.card` | Paints nine at once. It uses paint for nine, too. | |
+| `item.scraper` | Scraper | |
+| `item.scraper.card` | Takes paint off. You do not get it back. | |
+| `for.paint_pot` | A pot of paint, if you have none | "What is this for?": where brush, roller and scraper come from. Also true for a lost one |
+| `paint.danger` | Only danger is red, pink, violet or orange. | At the foot of the card of colours, the first time it is open |
+| `help.paint_bag` | Your paintbrush is in your bag | With the button of the bag. The first brush has come, and it is not in the quick bar |
+| `help.paint` | Hold to paint | First time the brush or the roller is in your hand |
+| `help.paint_colour` | Choose a colour | The same, once you have two colours. With the button for the next kind, held |
+
+"9 of 12" while you draw is `craft.have_of`, from step 1.
 
 The names of the colours are `colour.` and [their names](machines-and-building.md#the-27-colours). At a boss's place or the World's edge it is `refuse.protected`, *This has to stay.*
 
@@ -512,10 +524,10 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `quest.door` | Hang the door | Its name |
 | `quest.door.ask` | *"I was hanging a door. It hung me. Shall we finish?"* | You ask Peg about the door in their room, and they take it down |
 | `quest.door.where` | *"I marked the frame. Any door will do. A good one."* | Asked again |
-| `help.door_frame` | Hang the door here | Near the marked frame |
+| `help.door_frame` | Hang the door here | Within reach of the marked frame, only while no door is in it |
 | `quest.door.done` | *"Open. Shut. Open. Oh, that's lovely. Do it again."* | |
-| `quest.reward` | From {resident}: {item}, {number} | One line for each thing |
-| `quest.reward_coins` | From {resident}: {number} coins | |
+| `quest.reward` | From {resident} | The first line: the bun's reward is from Crumb, the door's from Peg. Then `pickup.line` for each thing; three pots are one line with three colour patches |
+| `quest.reward_coins` | + {number} coins | The last of them |
 
 ### Peg moves in
 
@@ -525,9 +537,11 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 |---|---|---|
 | `quest.bun.left` | *"Far to the left, {number} Blocks down. A door fell on Peg."* | Crumb, after `quest.bun.ask`, `quest.bun.where` and `quest.bun.cold`, as long as Peg sleeps |
 | `quest.bun.right` | *"Far to the right, {number} Blocks down. A door fell on Peg."* | The same, if Peg is on the other side |
-| `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend has the warm bun |
+| `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend or a friend's mouse carries the warm bun. If it lies on the ground, you get a new one with `quest.bun.where` |
 | `quest.bun.all` | {name} brought Peg the bun. | For all others |
 | `quest.door.all` | {name} hung Peg's door. | For all others |
+| `quest.reward_owed` | No room yet. It waits for you. | Under the reward, if not all of it had room |
+| `shop.peg_only_sells` | Peg only sells. Crumb takes everything. | At the foot of Peg's page, always. It refuses nothing |
 | `refuse.bun_chest` | In there it would only be forgotten. | You put the bun into a chest, warm or cold |
 | `for.peg_sells` | Peg sells it: {number} coins | "What is this for?": where it comes from, after `for.crumb_sells` |
 | `for.quest_bun` | Crumb gives it to you, for Peg. | The same, for the bun, warm or cold |
