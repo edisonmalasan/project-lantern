@@ -1,0 +1,71 @@
+[[break]]
+name = "pond-stick: a tree makes a pond"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = '''
+new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true) { Head = PondHead.Round }'''
+new = '''
+new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true)'''
+
+[[break]]
+name = "little-uncle: he never comes back when pointed at"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = '''
+Uncles.IsAt(player, spot)'''
+new = '''
+false'''
+
+[[break]]
+name = "little-uncle: a box goes into the bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = '''
+RoomFor(what, spot).Any(one => IsBridged(one))'''
+new = '''
+false'''
+
+[[break]]
+name = "little-uncle: a box stands right under the bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+what == LeftThing.Box ? 2 : 1)'''
+new = '''
+1)'''
+
+[[break]]
+name = "little-uncle: a box needs three Spots under a bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+what == LeftThing.Box ? 2 : 1)'''
+new = '''
+what == LeftThing.Box ? 3 : 1)'''
+
+[[break]]
+name = "little-uncle: two bridges are poured into one place"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = '''
+IsBridged(LittleHole.Measure(world, spot).Mouth, player)'''
+new = '''
+false'''
+
+[[break]]
+name = "little-uncle: only where he is poured counts, not where he lies"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = '''
+LittleHole.Measure(world, spot).Mouth'''
+new = '''
+spot'''
+
+[[break]]
+name = "little-uncle: nobody calls his uncle back from under another bridge"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = '''
+!Weapons.Uncles.IsAt(player, spot) && '''
+new = '''
+'''
+
+[[break]]
+name = "loose-falls: a lamp needs no more room than a box"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+what == LeftThing.Lamp ? StreetLamp.Spots : what'''
+new = '''
+what == LeftThing.Lamp ? 2 : what'''
