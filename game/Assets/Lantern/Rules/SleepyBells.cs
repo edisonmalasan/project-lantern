@@ -49,9 +49,12 @@ namespace Lantern.Rules
     {
         public readonly int Enemy, Damage;
         public readonly float X, Y;
+        /// <summary>The column it fell from: where it came from, for a Mob with a weak back.</summary>
+        public readonly float FromX;
 
-        public BellHit(int enemy, int damage, float x, float y)
+        public BellHit(int enemy, int damage, float x, float y, float fromX)
         {
+            FromX = fromX;
             Enemy = enemy;
             Damage = damage;
             X = x;
@@ -75,6 +78,8 @@ namespace Lantern.Rules
         public const int Damage = 8, FloatingDamage = 5;
         /// <summary>Further than this from its place it glides there, so fast.</summary>
         public const float Follows = 1.5f, GlideSpeed = 12f;
+        /// <summary>Further than this it does not glide but hangs there at once: its player woke elsewhere or used a door.</summary>
+        public const float LeftBehind = 30f;
         /// <summary>How far to the side it sees and bends; and how far once somebody has rung it.</summary>
         public const float Bends = 1.5f, BendsRung = 4f;
         public const float FallSpeed = 20f;
@@ -192,6 +197,11 @@ namespace Lantern.Rules
             }
 
             float across = there.X - bell.X, up = there.Y - bell.Y, far = (float)Math.Sqrt(across * across + up * up);
+            if (far > LeftBehind)
+            {
+                HangAt(bell, there, now);
+                return;
+            }
             if (bell.Mood == BellMood.Hangs && (far > Follows || far > Thin && IsInABlock(world, bell)))
             {
                 bell.Mood = BellMood.Glides;
@@ -201,7 +211,7 @@ namespace Lantern.Rules
             {
                 float go = (float)(GlideSpeed * dt);
                 if (go >= far)
-                    Hang(bell, there.X, there.Y, now);
+                    HangAt(bell, there, now);
                 else
                 {
                     bell.X += across / far * go;
@@ -239,7 +249,7 @@ namespace Lantern.Rules
                     && !(met?.Top >= body.Y + body.Height / 2f))
                     met = (enemy, body.Y + body.Height / 2f);
             if (met is { } one)
-                hits.Add(new BellHit(one.Enemy, bell.Floats ? FloatingDamage : Damage, bell.X, bell.Y));
+                hits.Add(new BellHit(one.Enemy, bell.Floats ? FloatingDamage : Damage, bell.X, bell.Y, bell.FromX));
             if (met != null || block != null || bell.FromY - bell.Y > Sees)
             {
                 bell.Mood = BellMood.Returns;
@@ -255,6 +265,13 @@ namespace Lantern.Rules
             bell.Y = y;
             bell.Mood = BellMood.Hangs;
             bell.Since = now;
+        }
+
+        // It says at once whether it has a ceiling there.
+        private static void HangAt(Bell bell, (float X, float Y, bool Floats) place, double now)
+        {
+            Hang(bell, place.X, place.Y, now);
+            bell.Floats = place.Floats;
         }
 
         private static void Drop(Bell bell, float bend, double now)

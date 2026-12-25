@@ -217,6 +217,41 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhereAGlideEndsItSaysAtOnceWhetherItHasACeiling([Values] bool toACeiling)
+        {
+            Hall(null);
+            for (int x = 0; x < 80; x++)
+                if (x < 40 != toACeiling)
+                    world[new Spot(x, 6)] = new Block(BlockKind.Stone);
+            Play(Tick);
+            Assert.IsTrue(bells.Bells.All(bell => bell.Floats == toACeiling));
+            anna = Small(50.5f);
+            int there = 0;
+            Play(3, () =>
+            {
+                foreach (SleepyBell bell in bells.Bells.Where(bell => bell.Mood == BellMood.Hangs && bell.X > 45))
+                {
+                    there++;
+                    Assert.AreEqual(!toACeiling, bell.Floats, $"at {bell.X}");
+                }
+            });
+            Assert.Greater(there, 0);
+        }
+
+        [Test]
+        public void OneThatIsLeftFarBehindHangsAtItsPlaceAtOnce([Values] bool far)
+        {
+            Play(Tick);
+            anna = Small(far ? 61.5f : 60f);
+            var seen = new HashSet<BellMood>();
+            Play(Tick, () => seen.UnionWith(Moods));
+            Assert.AreEqual(far ? BellMood.Hangs : BellMood.Glides, seen.Single());
+            Assert.AreEqual(far, bells.Bells[0].X == 61.5f);
+            Play(4);
+            Assert.AreEqual((BellMood.Hangs, anna.X), (bells.Bells[0].Mood, bells.Bells[0].X));
+        }
+
+        [Test]
         public void NoneDropsWhileItGlides()
         {
             enemies.Add((Mob, Small(30.5f)));

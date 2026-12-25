@@ -104,7 +104,8 @@ namespace Lantern.Rules
                 return;
             HitAnswer answer = Weapons.MothHit(rush, enemy, clock);
             owner.HitLast = (enemy, clock);
-            Hurt(target, rush.Owner, answer.Damage);
+            // A weak back asks where the moth came from, not where its player is.
+            Hurt(target, rush.Owner, answer.Damage, x);
             if (answer.Light == 0)
                 return;
             GiveLight(rush.Owner, answer.Light);

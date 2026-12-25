@@ -15,7 +15,7 @@ namespace Lantern.Rules
                     continue;
                 var near = WhatHelpersSee();
                 foreach (BellHit hit in bells.Step(world, seen, guest.Stands, EnemiesNow(near), clock, dt))
-                    HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0));
+                    HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0), hit.FromX);
             }
         }
 

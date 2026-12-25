@@ -22,7 +22,11 @@ namespace Lantern.Rules
         /// <summary>It is there and nobody sees it, as a Downpipe in its pipes.</summary>
         Hidden = 6,
         /// <summary>From where it was to its aim, as Hop.Of says. If anything ends that hop, say a new act.</summary>
-        Hops = 7
+        Hops = 7,
+        /// <summary>It will be cross if somebody stays (Temper.IsStamping).</summary>
+        Stamps = 8,
+        /// <summary>It is a thing of the landscape and no Mob: nothing hits it, and no thread takes it.</summary>
+        Thing = 9
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>

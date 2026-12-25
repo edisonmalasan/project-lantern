@@ -71,8 +71,8 @@ new Weapon(ItemKind.SleepyBells, HandStyle.Baton, 0, 0.10, 0.23,
 [[break]]
 name = "they tick"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.SleepyBells => Rarity.Ticking'
-new = ' => Rarity.Ticking'
+old = ' or ItemKind.SleepyBells'
+new = ''
 
 [[break]]
 name = "the Host steps them"
@@ -101,7 +101,7 @@ new = ''
 [[break]]
 name = "a bell hits"
 file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
-old = 'HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0));'
+old = 'HelperHits(near, hit.Enemy, bells.Owner, hit.Damage, new Body(hit.X, hit.Y, 0, 0), hit.FromX);'
 new = ';'
 
 [[break]]

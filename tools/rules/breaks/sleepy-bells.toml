@@ -262,5 +262,29 @@ new = 'head'
 [[break]]
 name = "it says where the bell was"
 file = "game/Assets/Lantern/Rules/SleepyBells.cs"
-old = 'FloatingDamage : Damage, bell.X, bell.Y)'
-new = 'FloatingDamage : Damage, bell.FromX, bell.FromY)'
+old = 'FloatingDamage : Damage, bell.X, bell.Y, bell.FromX)'
+new = 'FloatingDamage : Damage, bell.FromX, bell.FromY, bell.FromX)'
+
+[[break]]
+name = "where a glide ends it says whether it floats"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = '            bell.Floats = place.Floats;'
+new = '            ;'
+
+[[break]]
+name = "one left far behind is there at once"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'if (far > LeftBehind)'
+new = 'if (false)'
+
+[[break]]
+name = "one not so far behind glides"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'LeftBehind = 30f'
+new = 'LeftBehind = 15f'
+
+[[break]]
+name = "a weak back asks where it fell from"
+file = "game/Assets/Lantern/Rules/SleepyBells.cs"
+old = 'bell.X, bell.Y, bell.FromX));'
+new = 'bell.X, bell.Y, bell.X));'

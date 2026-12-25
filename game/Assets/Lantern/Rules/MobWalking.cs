@@ -145,7 +145,8 @@ namespace Lantern.Rules
                     JumpUp = JumpUp, JumpAcross = 1, DashAcross = Math.Max(mob.Hop.Far, gaps + 1), GapsAcross = gaps, FarthestFirst = true
                 };
             }
-            return new Walker(world, area, mob.Columns, gait).From(from, digs: false);
+            // Never less than two, also for one that is 1 high: a hop needs the room above it (Hop).
+            return new Walker(world, area, mob.Columns, Math.Max(2, mob.Rows), gait).From(from, digs: false);
         }
 
         // The row the player stands in, or would land in.

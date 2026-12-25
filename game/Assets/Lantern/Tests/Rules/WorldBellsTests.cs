@@ -251,6 +251,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABellFromBehindAHillRamHurtsItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Ringer();
+            CallBells(reed);
+            // Only the right bell sees it, from 162.5, and lands on its middle.
+            int ram = Ram(163.5f, facesRight: fromBehind);
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(damage);
+            Fight(4);
+            int takes = Mob.Of(MobKind.HillRam).DamageFrom(SleepyBells.Damage, fromBehind);
+            Assert.GreaterOrEqual(struck.Count, 2);
+            CollectionAssert.AreEqual(Enumerable.Repeat(takes, struck.Count).ToArray(), struck);
+            Assert.AreEqual(60_000 - takes * struck.Count, Mobs[ram].Health);
+        }
+
+        [Test]
         public void NobodyRingsThemWithoutAThreadOrFromTooFarOrWhileTheyAreDown()
         {
             Pc reed = Ringer(), friend = Joined(2, 170.5f);
