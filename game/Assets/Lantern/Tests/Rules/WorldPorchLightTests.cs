@@ -518,7 +518,8 @@ namespace Lantern.Tests.Rules
                         Move(pc, 154.5f + random.Next(16));
                         break;
                     case 7:
-                        Mobs.Set(moth, Mobs[moth].Doing(MobAct.Strikes, now, 160, Ground));
+                        if (Mobs.Has(moth))
+                            Mobs.Set(moth, Mobs[moth].Doing(MobAct.Strikes, now, 160, Ground));
                         break;
                     default:
                         if (pc.Guest.Mobs.TryGetValue(moth, out MobState it))
