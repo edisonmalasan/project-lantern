@@ -1,0 +1,109 @@
+# Loose ground and ores of the larger World: slice 2b-2c of #73.
+
+[[break]]
+name = "the City has loose ground"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            StrewLooseGround(ChanceOf(8));'
+new = '            ;'
+
+[[break]]
+name = "the City has ores"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            LayOres(ChanceOf(9));'
+new = '            ;'
+
+[[break]]
+name = "no more silt beds than drawn"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'if (plan.SiltBeds.Count == beds)'
+new = 'if (beds < 0)'
+
+[[break]]
+name = "no silt in a way"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'from => IsWhole(BedAt(from))'
+new = 'from => true'
+
+[[break]]
+name = "no stream bed over a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'IsWhole(new Area(from, floor.Y - 1, width, 1))'
+new = 'from > 0'
+
+[[break]]
+name = "no rubble in the wall of a way"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && !waysides.Contains(spot)'
+new = ''
+
+[[break]]
+name = "no rubble right beside a way"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'way.Space.Around(1)'
+new = 'way.Space.Around(0)'
+
+[[break]]
+name = "no rubble under the grass"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'recipe.Areas.Length == 0 && chance.Range(0, 2) == 0'
+new = 'chance.Range(0, 2) == 0'
+
+[[break]]
+name = "no rubble in a side land"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '            chambers.RemoveAll(IsInASideLand);'
+new = '            ;'
+
+[[break]]
+name = "rubble in the Caverns under the side lands"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'recipe.Areas.Length > 0 && chamber.IsUpper && !recipe'
+new = 'recipe.Areas.Length > 0 && !recipe'
+
+[[break]]
+name = "the Meadow keeps its own stone"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && !IsInTheMeadow(spot)'
+new = ''
+
+[[break]]
+name = "rubble for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'RubblePatches = new Amount(80, 120), '
+new = ''
+
+[[break]]
+name = "silt beds for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'SiltBeds = new Amount(16, 24), '
+new = ''
+
+[[break]]
+name = "stream beds for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'StreamBeds = new Amount(12, 20),'
+new = ''
+
+[[break]]
+name = "brass veins for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'BrassVeins = 64, '
+new = ''
+
+[[break]]
+name = "the lowest row of brass"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'BrassLowestRow = 42, '
+new = ''
+
+[[break]]
+name = "cold iron for the larger World"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'ColdIronVeins = 20, '
+new = ''
+
+[[break]]
+name = "room for 110 flat stones"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '            Finds = { [FindKind.FlatStone] = new Amount(90, 110) },'
+new = ''

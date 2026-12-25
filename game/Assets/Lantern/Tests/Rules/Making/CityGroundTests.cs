@@ -78,6 +78,8 @@ namespace Lantern.Tests.Rules
         private static void CheckRubble(MadeWorld made, List<Spot> rubble, string of)
         {
             Assert.That(rubble.Count, Is.InRange(80 * 3, 120 * 8), of);
+            // The Caverns run on under both side lands.
+            Assert.IsTrue(rubble.Any(spot => spot.X < 208) && rubble.Any(spot => spot.X > 591), of);
             var beside = new HashSet<Spot>();
             foreach (Way way in made.Plan.Ways)
             {

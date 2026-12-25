@@ -337,7 +337,7 @@ new = 'if (patch.Count > 0)'
 [[break]]
 name = "streams over silt"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
-old = '!plan.SiltBeds.Exists(silt => silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0)'
+old = '!plan.SiltBeds.Exists(silt => silt.Top == floor.Y - 1 && silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0)'
 new = 'from > 0'
 
 [[break]]
