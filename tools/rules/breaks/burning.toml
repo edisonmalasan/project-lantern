@@ -316,7 +316,7 @@ new = 'if (fires.Light(body, player, burn, clock) && false)'
 [[break]]
 name = 'fire takes health'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'it.With(Math.Max(0, it.Health - damage))'
+old = 'it.Taking(damage, clock)'
 new = 'it'
 
 [[break]]

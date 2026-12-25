@@ -23,14 +23,15 @@ namespace Lantern.Rules
     public sealed class Rush
     {
         private readonly RushShape shape;
-        private readonly float width, height;
+        private readonly float width;
+        private float height;
         // Over its body, as the oak of a Hill Ram: it needs room and hurts nobody.
         private readonly float above;
         // Right is 1, left -1.
         private readonly int way;
         private readonly HashSet<int> hurt = new HashSet<int>();
-        // Where the last Passes ran: one stretch for each row it was on.
-        private readonly List<(float From, float To, int Row)> swept = new List<(float, float, int)>();
+        // Where the last Passes ran: one stretch for each row it was on, and how far its lance came in it.
+        private readonly List<(float From, float To, int Row, float Tip)> swept = new List<(float, float, int, float)>();
         // The middle, and the row of its feet.
         private float x, gone;
         private int row;
@@ -49,12 +50,15 @@ namespace Lantern.Rules
         /// <summary>The rush of this Mob, which needs room for what it carries too.</summary>
         public Rush(Mob mob, Body from, bool right) : this((RushShape)mob.Attack, from, right) => above = mob.Above;
 
+        /// <summary>It is lower from now on and runs on: a drift that has lost its fourth coat. line is its MobState.Line.</summary>
+        public void Becomes(Mob line) => height = line.Height;
+
         /// <summary>
         /// Whether this body was in the way of the last Passes: another ram, whose horns then meet its own. Stun both.
         /// </summary>
         public bool Meets(Body other)
         {
-            foreach ((float from, float to, int on) in swept)
+            foreach ((float from, float to, int on, float _) in swept)
                 if (other.Overlaps(Math.Min(from, to) - width / 2, on, Math.Max(from, to) + width / 2, on + height))
                     return true;
             return false;
@@ -91,12 +95,12 @@ namespace Lantern.Rules
                     if (!IsCarried(world, middle, row - 1))
                     {
                         gone += step / 2;
-                        RunTo(middle);
+                        RunTo(world, middle);
                         return End = RushEnd.Gap;
                     }
                     row--;
                 }
-                RunTo(x + way * step);
+                RunTo(world, x + way * step);
                 gone += step;
                 left -= step;
             }
@@ -106,18 +110,43 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// True once for each player: this body was in the way of the last Passes. Ask after each. A rush that does not
-        /// move hurts nobody.
+        /// True once for each player: this body was in the way of the last Passes, or of the lance if it has one. Ask
+        /// after each. A rush that does not move hurts nobody.
         /// </summary>
-        public bool TryHit(int player, Body body) => Meets(body) && hurt.Add(player);
+        public bool TryHit(int player, Body body) => (shape.Ahead > 0 ? LanceMeets(body) : Meets(body)) && hurt.Add(player);
 
-        private void RunTo(float to)
+        private bool LanceMeets(Body body)
+        {
+            foreach ((float from, float _, int on, float tip) in swept)
+            {
+                float nose = from + way * width / 2, low = on + (height - shape.High) / 2;
+                if (body.Overlaps(Math.Min(nose, tip), low, Math.Max(nose, tip), low + shape.High))
+                    return true;
+            }
+            return false;
+        }
+
+        // Where the lance ends with its body there: at the first Block in its way, so that nobody behind a wall is hurt.
+        private float TipAt(World world, float middle)
+        {
+            float nose = middle + way * width / 2, tip = nose + way * shape.Ahead;
+            float low = row + (height - shape.High) / 2;
+            int column = way > 0 ? (int)Math.Floor(nose + CellCast.Hair) : (int)Math.Ceiling(nose - CellCast.Hair) - 1;
+            for (; way > 0 ? column < tip : column + 1 > tip; column += way)
+                for (int y = (int)Math.Floor(low); y < low + shape.High; y++)
+                    if (world[new Spot(column, y)].IsSolid)
+                        return way > 0 ? column : column + 1;
+            return tip;
+        }
+
+        private void RunTo(World world, float to)
         {
             int last = swept.Count - 1;
+            float tip = TipAt(world, to);
             if (last >= 0 && swept[last].Row == row)
-                swept[last] = (swept[last].From, to, row);
+                swept[last] = (swept[last].From, to, row, tip);
             else
-                swept.Add((x, to, row));
+                swept.Add((x, to, row, tip));
             x = to;
         }
 

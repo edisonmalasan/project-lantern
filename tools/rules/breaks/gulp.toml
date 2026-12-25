@@ -490,8 +490,12 @@ new = 'guest.Who.Coins + touched.Length'
 [[break]]
 name = "a leap rises"
 file = "game/Assets/Lantern/Rules/AttackShape.cs"
-old = 'High = Above0(high, nameof(high))'
-new = 'High = high'
+old = '''
+High = Above0(high, nameof(high));
+            Takes'''
+new = '''
+High = high;
+            Takes'''
 
 [[break]]
 name = "a leap takes time"
