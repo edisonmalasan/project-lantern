@@ -128,7 +128,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1);
             int mob = Dummy(162);
             Play(1);
-            host.Hurt(1, 20);
+            host.Hurt(1, 20, HurtFrom.Boss);
             Play(1.5);
             HurtBy strike = Strike(reed, mob);
             // Far more than anybody is hit.
@@ -165,7 +165,7 @@ namespace Lantern.Tests.Rules
             // It strikes on and on.
             HurtBy strike = Strike(reed, mob);
             double before = now;
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(6);
             Assert.AreEqual((LifeState.Stands, 100), (Life(1).State, Life(1).Health));
             reed.Guest.BeHit(strike, before, reed.Body);
@@ -184,7 +184,7 @@ namespace Lantern.Tests.Rules
             var fell = new List<int>();
             host.Fell += fell.Add;
             Play(1);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Play(0.7);
             friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body);
             Play(0.3);
@@ -199,7 +199,7 @@ namespace Lantern.Tests.Rules
         {
             Joined(1);
             Pc friend = Joined(2, 163.5f);
-            host.Hurt(1, 30);
+            host.Hurt(1, 30, HurtFrom.Boss);
             Assert.IsTrue(host.WhoIs(1).Finds.TakeFlame(harbour.Id, new Spot(5, 5)));
             Play(0.3);
             Assert.AreEqual((90, 120), (Life(1).Health, Life(1).Most));
@@ -231,7 +231,7 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             Assert.AreEqual(1, host.Bees.Count, "too fast");
             Play(2);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             reed.Guest.BeHit(HurtBy.Bee(bees[2]), now, reed.Body);
             Play(0.3);
             Assert.AreEqual((LifeState.Ghost, 1), (Life(1).State, host.Bees.Count), "nobody stings a Ghost");
@@ -320,7 +320,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(friend.Guest.Snares.ContainsKey(Hush.Number));
             var over = new List<(int, SnareEnd)>();
             friend.Guest.SnareOver += (boss, player, how, by) => over.Add((player, how));
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Assert.IsNull(host.SnareOf(Hush.Number));
             Play(0.3);
             CollectionAssert.AreEqual(new[] { (1, SnareEnd.Over) }, over);
@@ -330,7 +330,7 @@ namespace Lantern.Tests.Rules
         public void AHealTakesLightAndGivesHealthForEverybody([Values] bool isTheHosts)
         {
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, With()) : Joined(1), friend = Joined(2, 163.5f);
-            Assert.IsTrue(host.Hurt(1, 50));
+            Assert.IsTrue(host.Hurt(1, 50, HurtFrom.Boss));
             Play(0.3);
             reed.Guest.Heal(reed.Body);
             Play(0.4);
@@ -354,10 +354,10 @@ namespace Lantern.Tests.Rules
         public void AHealThatWasAskedForBeforeTheyHeardOfAHurtDoesNotBegin()
         {
             Pc reed = Joined(1);
-            host.Hurt(1, 20);
+            host.Hurt(1, 20, HurtFrom.Boss);
             Play(1.5);
             var hurts = HurtsOf(reed);
-            host.Hurt(1, 20);
+            host.Hurt(1, 20, HurtFrom.Boss);
             reed.Guest.Heal(reed.Body);
             int told = reed.ToGuest.Sent.Count(message => message[0] == 104);
             Play(1.5);
@@ -374,7 +374,7 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Joined(1);
             int mob = Dummy(162);
-            host.Hurt(1, 50);
+            host.Hurt(1, 50, HurtFrom.Boss);
             Play(1.5);
             HurtBy strike = Strike(reed, mob);
             reed.Guest.Heal(reed.Body);
@@ -389,7 +389,7 @@ namespace Lantern.Tests.Rules
         {
             SavedCharacter who = With();
             Pc reed = Joined(1, character: who), friend = Joined(2, 163.5f);
-            host.Hurt(1, 70);
+            host.Hurt(1, 70, HurtFrom.Boss);
             host.GiveLight(1, 2);
             Play(0.3);
             reed.Guest.Heal(reed.Body);
@@ -414,23 +414,23 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, isNear ? friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body) : Refusal.None);
             var fell = new List<int>();
             host.Fell += fell.Add;
-            host.Hurt(1, 99);
+            host.Hurt(1, 99, HurtFrom.Boss);
             Play(1.5);
             Assert.AreEqual(isNear ? 1 : 0, host.HoldersOf(ThreadEnd.OnPlayer(1)).Count);
             if (byAMob)
                 reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
             else
-                Assert.IsTrue(host.Hurt(1, 1));
+                Assert.IsTrue(host.Hurt(1, 1, HurtFrom.Boss));
             Play(0.3);
             Assert.AreEqual((isNear ? LifeState.Ghost : LifeState.Waits, 0), (Life(1).State, Life(1).Health));
             CollectionAssert.AreEqual(new[] { 1 }, fell);
             Assert.IsEmpty(host.HoldersOf(ThreadEnd.OnPlayer(1)));
             Assert.AreEqual(Life(1), friend.Guest.Lives[1]);
-            Assert.IsFalse(host.Hurt(1, 5));
+            Assert.IsFalse(host.Hurt(1, 5, HurtFrom.Boss));
             Assert.AreEqual(0, host.GiveLight(1, 1), "a fallen one finds none");
             if (!isNear)
                 return;
-            host.Hurt(2, 100);
+            host.Hurt(2, 100, HurtFrom.Boss);
             Assert.AreEqual(LifeState.Waits, Life(2).State, "a Ghost is no standing friend");
         }
 
@@ -441,7 +441,7 @@ namespace Lantern.Tests.Rules
             Joined(2, 160.5f);
             host.SetBoss(new BossState(Hush.Number, new Area(isInIt ? 30 : 60, Ground, 200, 20), BossPhase.Waiting, now, 2, 100, 10));
             host.SetBoss(Now.In(BossPhase.Fighting, now));
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Assert.AreEqual(isInIt ? LifeState.Ghost : LifeState.Waits, Life(1).State);
         }
 
@@ -451,7 +451,7 @@ namespace Lantern.Tests.Rules
             Joined(1, 40.5f);
             Joined(2, 160.5f);
             host.SetBoss(new BossState(Hush.Number, new Area(30, Ground, 200, 20), BossPhase.Waiting, now, 2, 100, 10));
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.Boss);
             Assert.AreEqual(LifeState.Waits, Life(1).State);
         }
 
@@ -471,7 +471,7 @@ namespace Lantern.Tests.Rules
         public void ADamagedMessageAboutLivesChangesNothing()
         {
             Pc reed = Joined(1), friend = Joined(2, 163.5f);
-            host.Hurt(1, 20);
+            host.Hurt(1, 20, HurtFrom.Boss);
             Play(0.5);
             byte[] life = reed.ToGuest.Sent.Last(message => message[0] == 104), hurt = reed.ToGuest.Sent.Last(message => message[0] == 106);
             Leave(friend);
@@ -533,7 +533,7 @@ namespace Lantern.Tests.Rules
                         case 0: pc.Guest.BeHit(HurtBy.Mob(mob, pc.Guest.Mobs[mob]), now, pc.Body); break;
                         case 1: case 2: pc.Guest.Heal(pc.Body); break;
                         case 3 when random.Next(3) == 0: pc.Guest.StopHeal(pc.Body); break;
-                        case 4 when random.Next(8) == 0: host.Hurt(pc.Player, random.Next(5)); break;
+                        case 4 when random.Next(8) == 0: host.Hurt(pc.Player, random.Next(5), HurtFrom.Boss); break;
                         case 5: heals += host.GiveLight(pc.Player, 1); break;
                     }
             }
@@ -542,6 +542,107 @@ namespace Lantern.Tests.Rules
             Assert.Greater(heals, 9, "otherwise it was too tame: all Light is used up by heals");
             foreach (Pc pc in here)
                 AssertTheSameLives(pc);
+        }
+
+        // ---- Armour (#76)
+
+        private static readonly (int Place, ItemKind Kind)[] Lamplighter =
+            { (20, ItemKind.LamplighterCage), (21, ItemKind.LamplighterCoat), (22, ItemKind.LamplighterBoots) };
+
+        private static SavedCharacter Dressed(int stage = 2)
+        {
+            SavedCharacter who = With();
+            foreach ((int place, ItemKind kind) in Lamplighter)
+            {
+                var piece = new Thing(kind, stage);
+                who.Bag.Put(place, new Stack(piece, 1));
+                Assert.IsTrue(who.Bag.Wear(place, piece));
+            }
+            return who;
+        }
+
+        [Test]
+        public void ArmourTakesItsPartOffTheHitOfAMobAndTheyHearHowMuch([Values] bool isTheHosts)
+        {
+            Pc reed = isTheHosts ? JoinedHere(1, 160.5f, Dressed()) : Joined(1, character: Dressed()), friend = Joined(2, 163.5f);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            int mob = Dummy(162);
+            Play(1);
+            HurtBy strike = Strike(reed, mob);
+            reed.Guest.BeHit(strike, now, reed.Body);
+            friend.Guest.BeHit(strike, now, friend.Body);
+            Play(0.5);
+            int left = Armour.Leaves(TrundlerHit, 10, 100, false);
+            Assert.Less(left, TrundlerHit);
+            Assert.AreEqual((100 - left, 100 - TrundlerHit), (Life(1).Health, Life(2).Health));
+            CollectionAssert.AreEqual(new[] { (HurtOf.Mob, left) }, hurts);
+        }
+
+        [Test]
+        public void ABossAndAMobHaveTheirOwnLeastAndSomeThingsPassThroughArmour()
+        {
+            SavedCharacter who = Dressed(8);
+            Assert.AreEqual(100, who.Bag.ArmourPoints);
+            Pc reed = Joined(1, character: who);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            foreach ((int damage, HurtFrom from) in new[] { (50, HurtFrom.NoArmourHelps), (8, HurtFrom.Mob), (12, HurtFrom.Boss) })
+            {
+                Assert.IsTrue(host.Hurt(1, damage, from));
+                Play(1.5);
+            }
+            // The least is a part of full health, not of what they have left.
+            CollectionAssert.AreEqual(new[] { (HurtOf.Host, 50), (HurtOf.Host, 5), (HurtOf.Host, 10) }, hurts);
+            Assert.IsFalse(host.Hurt(1, 0, HurtFrom.Boss), "nothing stays nothing");
+            Assert.AreEqual(35, Life(1).Health);
+        }
+
+        [Test]
+        public void TheHostKnowsWhetherItWasABoss()
+        {
+            SavedCharacter who = Dressed(8);
+            Assert.IsTrue(who.Finds.TakeFlame(Guid.NewGuid(), new Spot(1, 1)));
+            Pc reed = Joined(1, character: who);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            Assert.AreEqual(120, Life(1).Most);
+            int mob = Dummy(162);
+            Play(1);
+            reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
+            Play(1.5);
+            HushFights();
+            host.BossHurts = by => 15;
+            BossAttack slam = Slam();
+            Play(0.3);
+            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, slam.Number), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(20, TrundlerHit);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Mob, 10), (HurtOf.Boss, 12) }, hurts, "half of it, and a tenth of 120");
+        }
+
+        [Test]
+        public void AnAttackThatNeverWasDoesNotHurtWhoeverWearsArmour()
+        {
+            Pc reed = Joined(1, character: Dressed());
+            reed.Guest.BeHit(HurtBy.Boss(3, 1), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(100, Life(1).Health);
+        }
+
+        [TestCase(true, 5f, ExpectedResult = 1, Description = "2 of 3 Light")]
+        [TestCase(true, 12f, ExpectedResult = 0, Description = "too far")]
+        [TestCase(false, 5f, ExpectedResult = 0, Description = "no set")]
+        public int WithTheSetAHealNearALampCostsTwo(bool isDressed, float away)
+        {
+            Pc reed = Joined(1, character: isDressed ? Dressed() : With()), friend = Joined(2, 163.5f);
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot((int)(160.5f + away), Ground)));
+            host.Hurt(1, 50, HurtFrom.NoArmourHelps);
+            Play(1.5);
+            int health = Life(1).Health, costs = reed.Guest.HealCosts(reed.Body);
+            reed.Guest.Heal(reed.Body);
+            Play(1.5);
+            Assert.AreEqual(health + 20, Life(1).Health);
+            AssertTheSameLives(friend);
+            Assert.AreEqual(3 - Life(1).Light, costs, "their own PC knew it");
+            return Life(1).Light;
         }
     }
 }

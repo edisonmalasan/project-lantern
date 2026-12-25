@@ -40,6 +40,9 @@ namespace Lantern.Rules
                 Ask(MessageKind.Heal, player, writer => writer.Write(hurtsByHost));
         }
 
+        /// <summary>What a heal costs this player if it begins here and now. This PC shows it before the Host has answered.</summary>
+        public int HealCosts(Body player) => IsIn ? Armour.HealCosts(character.Bag, Objects, player) : Vitals.HealCosts;
+
         /// <summary>They let go of it before it was done.</summary>
         public void StopHeal(Body player)
         {

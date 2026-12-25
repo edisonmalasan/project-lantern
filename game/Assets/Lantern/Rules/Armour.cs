@@ -19,6 +19,9 @@ namespace Lantern.Rules
         /// <summary>A hit costs at least so many hundredths of full health, however much Armour somebody wears.</summary>
         public const int LeastOfAMob = 5, LeastOfABoss = 10;
 
+        /// <summary>With the whole Lamplighter set: what a heal costs near a lamp, and how near, in Blocks, middle to middle.</summary>
+        public const int LamplighterHealCosts = 2, LampIsNear = 8;
+
         // By the stage of the piece: docs/sandbox/gear-and-growing.md, section 3. Boots have as much as a cage.
         private static readonly int[] cageOrBoots = { 0, 1, 3, 6, 9, 15, 21, 25, 30 }, coat = { 0, 2, 4, 8, 12, 20, 28, 35, 40 };
 
@@ -36,6 +39,13 @@ namespace Lantern.Rules
             ItemKind.LamplighterCage or ItemKind.LamplighterCoat or ItemKind.LamplighterBoots => ArmourSet.Lamplighter,
             _ => ArmourSet.None
         };
+
+        /// <summary>
+        /// What a heal costs that begins here and now, in Light. A lamp counts that any player put down, also a planted
+        /// Street Lamp. The Host asks it to decide, and the player's own PC to show it at once.
+        /// </summary>
+        public static int HealCosts(Bag bag, WorldObjects objects, Body player) =>
+            bag.WornSet == ArmourSet.Lamplighter && objects.HasPlayersLampNear(player, LampIsNear) ? Vitals.HealCosts : Vitals.HealCosts;
 
         /// <summary>
         /// What is left of a hit. Halves are rounded up, and the least that it costs is rounded up too. A hit that is

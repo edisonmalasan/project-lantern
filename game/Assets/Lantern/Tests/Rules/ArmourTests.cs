@@ -66,5 +66,69 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => Armour.Leaves(20, -1, 100, false));
             Assert.Throws<ArgumentOutOfRangeException>(() => Armour.Leaves(20, 10, 0, false));
         }
+
+        // ---- The price of a heal
+
+        private static Bag Lamplighter(params ItemKind[] without)
+        {
+            var bag = new Bag();
+            foreach (ItemKind kind in new[] { ItemKind.LamplighterCage, ItemKind.LamplighterCoat, ItemKind.LamplighterBoots })
+                if (Array.IndexOf(without, kind) < 0)
+                {
+                    bag.Put(9, new Stack(kind, 1));
+                    Assert.IsTrue(bag.Wear(9, kind));
+                }
+            return bag;
+        }
+
+        private static WorldObjects Street(out World world)
+        {
+            world = new World(32, 32);
+            for (int x = 0; x < world.Width; x++)
+                world[new Spot(x, 0)] = new Block(BlockKind.Stone);
+            return new WorldObjects(world);
+        }
+
+        private static Body At(float x, float y) => new Body(x, y, 0.8f, 0.8f);
+
+        // The lamp's middle is at 10.5 and 1.5, that of the lamp post and of a planted Street Lamp at 10.5 and 2.5.
+        [TestCase(ItemKind.Lamp, 18.5f, 1.5f, 2)]
+        [TestCase(ItemKind.Lamp, 18.6f, 1.5f, 3)]
+        [TestCase(ItemKind.Lamp, 2.5f, 1.5f, 2)]
+        [TestCase(ItemKind.Lamp, 2.4f, 1.5f, 3)]
+        [TestCase(ItemKind.Lamp, 10.5f, 9.5f, 2)]
+        [TestCase(ItemKind.Lamp, 10.5f, 9.6f, 3)]
+        [TestCase(ItemKind.LampPost, 10.5f, 10.5f, 2)]
+        [TestCase(ItemKind.LampPost, 10.5f, 10.6f, 3)]
+        [TestCase(ItemKind.StreetLamp, 10.5f, 10.5f, 2)]
+        [TestCase(ItemKind.StreetLamp, 10.5f, 10.6f, 3)]
+        [TestCase(ItemKind.StreetLamp, 18.5f, 2.5f, 2)]
+        [TestCase(ItemKind.Workbench, 10.5f, 1.5f, 3, Description = "it does not shine")]
+        public void AHealIsCheaperNearALampThatAPlayerPutDown(ItemKind lamp, float x, float y, int costs)
+        {
+            WorldObjects objects = Street(out World world);
+            if (lamp == ItemKind.StreetLamp)
+                Assert.IsTrue(objects.Lamps.Stand(world, 7, new Spot(10, 1), objects));
+            else
+                objects.Put(new WorldObject(lamp, new Spot(10, 1)));
+
+            Assert.AreEqual(costs, Armour.HealCosts(Lamplighter(), objects, At(x, y)));
+            Assert.AreEqual(3, Armour.HealCosts(Lamplighter(ItemKind.LamplighterBoots), objects, At(x, y)), "not the whole set");
+        }
+
+        [Test]
+        public void WhatShinesInTheWorldByItselfAndABuriedLampMakeNoHealCheaper()
+        {
+            WorldObjects objects = Street(out World world);
+            Assert.AreEqual(3, Armour.HealCosts(Lamplighter(), objects, At(10.5f, 1.5f)));
+            objects.Put(new WorldObject(ObjectKind.StreetLamp, new Spot(10, 1)));
+            objects.Put(new WorldObject(ObjectKind.Lampcap, new Spot(11, 1)));
+            Assert.AreEqual(3, Armour.HealCosts(Lamplighter(), objects, At(10.5f, 1.5f)));
+
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(12, 1)));
+            Assert.AreEqual(2, Armour.HealCosts(Lamplighter(), objects, At(10.5f, 1.5f)));
+            world[new Spot(12, 1)] = new Block(BlockKind.Silt);
+            Assert.AreEqual(3, Armour.HealCosts(Lamplighter(), objects, At(10.5f, 1.5f)), "It gives no light.");
+        }
     }
 }
