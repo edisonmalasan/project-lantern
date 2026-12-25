@@ -35,7 +35,7 @@ The Art Director confirmed the ten cuts, colour, spacing and eye positions. At 7
 
 ## 2. Lamp at the start
 
-[Sheet, try 2](first-lamp-2.png) · [Lamp and light](../sandbox/look/step-1/list.mjs) · **Art Director review pending.**
+[Sheet, try 2](first-lamp-2.png) · [Lamp and light](../sandbox/look/step-1/list.mjs) · **Art Director PASS at `342dddb1`.**
 
 **1 × 1 Block in the World. 800 sheet pixels per Block.** The bolted foot sits at (482.5,948). The frame draws at 0.72 × 1.08 Blocks, about 56 × 83 screen pixels. The rolled lip and side wheel belong to the oil lamp. The lamp post swallowed by a Gulp has a different shape.
 
@@ -43,9 +43,13 @@ The 1536 × 1024 sheet has two pieces with a 293.95 px gap, 76 px outside margin
 
 Cut the cold frame at (193,84)–(772,948) and the light at (1029,309)–(1265,703). The start lamp is lit. Put the light's bottom centre (1147,703) on the wick at (486.5,485), 4 px right and 463 up from the foot. Draw the light at 76% of the frame scale, about 17 × 29 screen pixels. Only the light moves. In stills at 68%, 76% and 80% with angles −5°, 0° and 5° respectively, the tip stays under the lip. Keep the light separate for the Dim. Check the light it casts when the Artist adds it.
 
+The Art Director confirmed the cuts and flicker. The bolted foot and wheel read as a fixed lamp beside the players. In simulated warm light the brass under the wheel came within 7.33 of Snare.
+
+**When cutting the cold frame only**, before scaling, where R > G > B mix 25% towards the pixel's own luminance in linear RGB. Use `Y = 0.2126 R + 0.7152 G + 0.0722 B` and `0.75 × rgb + 0.25 × Y`. Keep alpha. Light the frame normally and let the flame keep its own light. That passed at 8.80 after rounding to eight bits at 77 px per Block across 16 subpixel positions, 66 Meadow lighting combinations and six poses including the cold lamp. Check again with the final halo and cast light.
+
 ## 3. Scrap heap
 
-[Sheet, try 1](first-scrap-1.png) · [What each player finds](../sandbox/first-world-maker.md) · **Art Director review pending.**
+[Sheet, try 1](first-scrap-1.png) · [What each player finds](../sandbox/first-world-maker.md) · **Art Director PASS at `0fab4468`.**
 
 **1 × 1 Block in the World. 1,032 sheet pixels per Block** at the scale of the grass. Draw the whole heap about 1.30 wide by 0.72 high, inside the 1.3 × 0.9 space in [the picture list](../sandbox/look/step-1/list.mjs). Anchor both states to the same foot.
 
@@ -58,3 +62,26 @@ The 1536 × 1024 sheet has three pieces, a 128.44 px gap and 73 px outside margi
 | Trampled grass and nail | (98,741)–(1441,951) | 100 × 16 px, centred, 1 down |
 
 Of three arrangements on ground C this one leaves both bends and the whole hole visible. The teeth and punched end stand above the grass, unlike the [buried pebbles and boot](painted-meadow.md). Once that player takes the Scrap, leave only the same tuft with the bent nail. Keep the full heap for a friend who has yet to take theirs.
+
+The Art Director confirmed the cuts, colour and placement beside Reed. The other two arrangements hid the lower bend. Leave the patch still and the nail dull. Both states stayed at least 10 from the danger colours in 16 subpixel positions under 66 simulated Meadow light combinations. No colour adjustment needed.
+
+## 4. Crumb
+
+[Sheet, try 2](first-crumb-2.png) · [Baker](../sandbox/people-and-firsts.md) · [Pocket](../sandbox/first-world-maker.md) · **Art Director review pending.**
+
+**1 × 2 Blocks in the World. 520 sheet pixels per Block.** The folded body is 0.77 wide and 1.33 high. With the knocking hand it reaches 0.96 wide. Start with the pocket centred at the foot (870,862) on the middle figure.
+
+**The Art Director's choice for this Resident.** A round bun shape in smooth honey-brown turned wood. Two dark inset eyes and a brass pivot on the narrow neck. No mouth, glass, lamp, player mask, flame or glow. The low cap slumps to one side over a broad floury apron and two short shoes. The flour is muted oat so that players' eyes and flames come first. Only the stale bun gets a crust and cuts.
+
+The 1536 × 1024 sheet has four pieces, a 135.99 px gap and 48 px outside margin. Nearest is Snare at **8.82**, none within 8. Two loose pixels go away with `alone`. Try 1 had orange wood and lost the resting hand on the middle figure. The second keeps that hand and adds the brass neck joint.
+
+| Piece | Cut in sheet pixels | Use |
+|---|---|---|
+| Example | (48,169)–(515,862) | Guide only |
+| Body | (625,169)–(1027,862) | In front of the moving arm |
+| Knocking forearm | (1222,288)–(1456,418) | Put its brass pin (1252,360) at (945,573) on the body, 86% scale |
+| Stale bun | (1222,619)–(1438,779) | Draw 0.30 × 0.22 Blocks, over the hand only on waking |
+
+In the 77 × 154 px pocket I tried the forearm at −30°, −12°, 7° and 44° from the painted angle, clockwise positive. At 7° the figure covers 74 × 103 px with two clear pixels left and one right. Keep the [three knocks and pause](../sandbox/crafting-and-home.md#somebody-is-knocking-how-they-arrive) inside that width. At 42° the bun fits with its bottom centre 100 sheet pixels right and 41 down from the elbow. Only once the side is open can Crumb reach out at 13° with the bun 131 right and 4 up. That pose needs another four screen pixels on the right.
+
+The 7° knock and 42° offer both stayed 9.11 from Snare at the closest, rounded to eight bits in daylight and 65 levels of simulated Meadow lamp light at one position. Check again as the hand moves.
