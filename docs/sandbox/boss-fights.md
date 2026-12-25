@@ -44,8 +44,14 @@ Three use the spade, each for something else: for Gulp a hole is a mould, for Ne
 
 - **You may dig and build here before the fight,** as long as you like. Clever friends come with a plan. In the fight a soft hole takes 2 to 5 s at three strokes a second.
 - **The place teaches:** his first *Pour* always runs back into his own empty bed, and he rises flat as a pancake. Now everybody has seen the rule, without one word.
-- **When he wakes again,** and after a lost fight, the ground is whole. What you had placed is back in your bag. The frogs sit on the wall and watch.
-- **If nobody who stands is within 40 for 10 s,** he goes back into his bed, with full health.
+- **However the fight ends,** lost, left or won, the ground goes back to how it stood **when he woke.** So what you dug before is there for the next try, and holes and bites from the fight are gone.
+  - Natural ground dug in the fight gives nothing, or it would be there twice.
+  - A Block placed in the fight falls as a thing on the ground, where it was. One from before that was broken or dug in the fight has already become a thing, and does not come back by itself.
+  - A cell in which somebody stands or a thing lies waits until it is free.
+  - This holds for every boss who fights in open land. Old Hush's hall stays as it is built.
+- **If nobody who stands is within 40 columns of his body and 20 rows above or below it for 10 s,** he goes back into his bed, with full health.
+- **While he sleeps** nobody can put a Block or an object into the pond, nor dig its bed or the one Block of ground round it: his first *Pour* needs it. From the moment he wakes both are allowed. Things can always be thrown in.
+- **His lamp** stands outside the wall on the pond's side, in the free column beside the cottage's plot. Whoever falls wakes there. If nobody had lit it, it lights itself after a lost fight.
 
 ## 2. What he does
 
@@ -95,7 +101,7 @@ At three quarters, half and a quarter of his health a thing bulges out of his si
 - **What he has back:** 40 health with one player, and more with friends, as his health grows. Once for each thing, and never more than full health.
 - **While he is a wave** no bulge is out, every thread on it lets go, and its times stand still, the 10 s too. **The moment the wave stops, it bulges out again:** the time in which he sets is the best one to pull. Whoever holds the bulge then makes the setting last 3 s, not 2. With no bulge out it is always 2.
 - **As three little ones** the one nearest to a standing player has the thing, chosen when they come out, or when the mark is reached. Pulling takes as long as from a hill. If that one is beaten, the thing falls out and counts as pulled. If he sucks it in, that one has the health back, but never more than he came out with.
-- **"Alone"** means that only one of you stands, at this moment, also when friends are down. If a friend falls or gets up during a pull, what is done stays done. The same count decides how often he *Slurps.* His health does not change in a fight.
+- **"Alone"** means that only one of you stands, at this moment, also when friends are down. If a friend falls or gets up during a pull, what is done stays done. The same count decides how often he *Slurps.* **His health** does not change when somebody falls. When a friend joins the fight, his full health grows and he keeps his share of it, as [Old Hush](bosses-and-their-weapons.md#old-hush-among-blocks) does: everybody who stood in the fight counts once, and it never shrinks. Marks already reached stay reached.
 - **Alone, five hits on the same bulge** bring it out too, with or without a thread. Only hits while you are alone count; a *Pour* does not wipe them out, sucking in does. **The double blows for 2 s** count on any part of him, however the thing came out.
 
 **What the things are, once they are out:**
@@ -108,9 +114,10 @@ At three quarters, half and a quarter of his health a thing bulges out of his si
 
 - **Where:** it flies 0.4 s and hurts nobody. It lands right beside him (or beside the little one), on the side of the nearest player who stands, as near to a garden wall as that lets it. **Never in his bed:** if that side has no room on the green, on his other side; if neither has, on the nearest free place of the green.
 - **Never one on another:** the later one goes to the next free place away from him, or else on his other side.
+- **Nobody can pick them up, throw them or pull them.** Only the tree's hook takes a thread.
 - **He runs, flops and rolls through all of them,** and nothing breaks or moves them. Cart and boat stop pips and nothing else: under the boat a *Flop*, a wave or the ball hurts as anywhere.
 - **If the ground under one is dug or bitten away,** it sinks to the highest ground under its width and stays level. The apples each fall for themselves. None of them hides a hole: his water runs through.
-- **At the end:** all go, apples too, when the fight is lost or he goes back to his bed. After a first win boat and tree stay ([section 8](#8-waking-him-and-what-he-gives)); the cart goes. After a later win all go.
+- **At the end:** all go, apples too, when the fight is lost or he goes back to his bed. After a World's first win boat and tree stay ([section 8](#8-waking-him-and-what-he-gives)); the cart goes. After a later win all go.
 
 **If you pull nothing out,** he can be beaten too. He stays large and slow, and it takes longer. Nobody is stuck without a thread.
 
@@ -132,6 +139,17 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 - **A friend can pull you out** with the thread before that. Then you both land on your feet, and he is Open for 2 s, coughing.
 - Only one player at a time, at most once in 20 s, never a Ghost, never somebody with less than 27 health. You can move and strike in the bubble, nothing else can hurt you in there. Jump, and you leave at once.
 - It is a danger and an offer. Some will run from it, and some will run in.
+
+***Slurp,* exactly:**
+
+- **What draws:** 10 columns in front of his edge, as high as his box, from the grass up. Behind his middle nothing draws. Blocks do not shorten it. **In a hole you are safe, and so is whoever hangs on a hook by their thread,** as long as they do not swing into his mouth.
+- **His mouth:** from the middle of his box to 1.5 beyond his edge, on that side. Whoever is walking through his front half goes in too.
+- **Two at once:** the one nearer to his middle goes in. Nothing happens to the other.
+- **The bubble** is 6 wide and 4 high and stands on the grass. It fits into the smallest hill.
+- **Spat out,** you fly over the longer side of the green and come down halfway between his edge and that garden wall. That fall never hurts.
+- **Open:** 1 s after spitting, and also after you jumped out; 2 s only if a friend pulled you out. A dash does not get you out.
+- **Alone,** by the count of that moment, he *Slurps* before every other *Bite,* the first one included.
+- **Between *Slurp* and *Bite*** he rests 0.8 s and may hop, as in his other rests.
 
 ## 6. Together, and alone
 
@@ -157,7 +175,10 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | Great-Uncle Gulp | Bite, below half | 0.8 | 26 | Takes 5 × 5 out of the ground in front of him | 1.0 |
 | Great-Uncle Gulp | Slurp, below half | 1.2 | 26 | Draws in from 10 in front at 3 a second, for 1.5 s. Caught within 1.5 of him | 1.0; 2.0 if somebody is pulled out |
 
-- **As three** each has a third of the health that is left, and what they lose he has lost. When 20 s are over, those that are left run together.
+- **As three** each has a third of the health that is left, and what they lose he has lost. One swing or shot that goes through two of them hurts both, and gives 1 Light as always. When 20 s are over, those that are left run together.
+- **Never more than double:** from inside him, on a held bulge, or in the 2 s of whoever is alone, a blow counts twice, also if two of these are true at once.
+- **Climbing out of a hole** takes 0.5 s.
+- **His body and his bulge** never count both for one blow: if it touches the bulge, it counts there.
 - **Touching him never hurts,** nor does he hurt while he passes over you.
 - ***Flop:*** only where he lands, his whole box, also down into the holes under it, from the top of his arc until he is down. The warning shows that place. Placed Blocks there break; at a garden wall he lands as near as it lets him.
 - ***Pips:*** the row runs from him towards one player. One falls where they stood when the warning began, the others 4 columns apart, each in 0.3 s. Ground, boat and cart stop a pip; a placed Block breaks.
@@ -168,6 +189,7 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
   - **Digging at the hole** changes nothing about him until the next *Pour*. **For that *Pour* the hole he leaves does not count,** however large it is by then; for every later one it does. So one hole alone cannot hold him for ever.
 - **Topples:** to the side of the nearest player, from his edge, 2 high, in 0.3 s. Then he lies there, 13 × 2, and stands up again on his root.
 - **Claps down:** the 8 columns beyond his edge, on the side of the nearest player, 2 high, in 0.3 s. While he is Open he lies stretched over them, 24 × 2 in all; then he draws back to 16 × 3. **On his back you are safe.** Both can be jumped, and both end at a garden wall.
+- **Beside a garden wall:** with less than 4 columns of room on the nearest player's side, tower and pancake fall to the other side, if there is more room. His next attack is then *Pips,* so that the corner is no safe place for ever.
 - **Too far away:** nobody who stands is within 15 of the tower's edge, or 10 of the pancake's. Then *Pips,* and they fall from 9 high at most.
 - **As a hill he hops only in his rests,** towards the nearest player.
 - **How big a hole is:** the box round all that his water reaches from its mouth, at its widest and at its deepest. It is neat enough if two thirds of that box are free. **If not** (a long tunnel leads out of the tower, say), **he stops there all the same and comes out as a hill.** He never runs on to a farther hole.
@@ -191,8 +213,16 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 
 ## 8. Waking him, and what he gives
 
-- **Wake him:** throw three different things into the pond on one day. He likes to be fed. Again: the same, on another day.
-- **A first win:** *Soft Landing*, an Accessory: once in each fall you land on a cushion of jelly. The boat, the tree and the cottage stay in the World, the cottage with a free room for a Resident.
+- **Wake him:** throw three different things into the pond on one day, one Bright and its Dim. He likes to be fed.
+  - Anybody may throw, and all count together. What falls or rolls in by itself does not count.
+  - He eats what counts, and it does not come back. **What he has had already he spits back onto the grass,** and also what nobody should lose: weapons, tools, what you wear, keys and pieces of bosses.
+  - After the first one of his eyes opens, after the second the other. When the next Bright begins he has forgotten it all.
+- **Again after a lost fight,** or after he went back to bed: **strike the pond.** No food, at any hour, as often as you like until he is beaten; that is saved with the World. He needs 3 s in bed first. Touching his lamp does not wake him, or whoever wakes there would wake him too.
+- **Again after a win:** feed him, from the next Bright on.
+- **The first win of each character** who took part: *Soft Landing*, an Accessory: once in each fall you land on a cushion of jelly. Once for each character, in whichever World; the character remembers it.
+- **The first win in a World** leaves three things there:
+  - **The boat and the apple tree** stay where they lie; what was still inside him falls out at the end. The boat is a Platform, the tree a hook, without new apples. They are objects now: anybody can take them up and put them down elsewhere, and they never break. If they stand on his green when he wakes again, he has swallowed them: they are gone during the fight, and stand in their old place after it.
+  - **The cottage.** Beside the green there is an empty plot until then: a doorstep, a chimney, and a note, *Back soon.* When he is beaten the cottage flies over the wall and stands there again, as soon as nobody stands on the plot, with a free room for a Resident. Until then nobody can dig or build on the plot.
 - **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now:
 
 | Weapon | Class | What it is |
@@ -210,7 +240,7 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 - **Digging in a fight** goes through the same requests as always. His *Bite* and the whole ground afterwards are changes by the Host.
 - **Smallest version:** hill, tower and pancake, *Flop, Pour, Pips*, the hay cart and the tree. Then the ball, then the three little ones. ***Slurp,* being swallowed, comes last of all,** and the fight must be whole without it: until then his half health is the bite alone.
 
-**Tests:** each line of the shapes' table at its edges (3 and 4 wide, 5 and 4 deep); two holes on the way, the nearer one wins, above and below half; a dent of 1 × 2 on the way counts for nothing; a hole with one Block in it; nobody inside when he dies (they stand on the grass); two players drawn in at the same moment, one goes in; a second thread halfway through a pull; the last thread lets go and takes hold again; a friend falls during a pull; two marks passed in one blow; a *Pour* in the middle of a pull; a tower whose only hole is his own (he comes out as a hill, and the next time as a tower again); his hole is dug wider while he stands in it; a tower and a pancake right beside a garden wall; everybody out of his reach; a Guest at 150 ms who jumps out as he spits.
+**Tests:** each line of the shapes' table at its edges (3 and 4 wide, 5 and 4 deep); two holes on the way, the nearer one wins, above and below half; a dent of 1 × 2 on the way counts for nothing; a hole with one Block in it; nobody inside when he dies (they stand on the grass); two players drawn in at the same moment, one goes in; a second thread halfway through a pull; the last thread lets go and takes hold again; a friend falls during a pull; two marks passed in one blow; a *Pour* in the middle of a pull; a tower whose only hole is his own (he comes out as a hill, and the next time as a tower again); his hole is dug wider while he stands in it; a tower and a pancake right beside a garden wall; everybody out of his reach; a friend who comes into the fight at half his health; somebody stands in a hole when he is beaten; four fights in a row, and no Block is there twice; a Guest at 150 ms who jumps out as he spits.
 
 ## 10. What I doubt
 

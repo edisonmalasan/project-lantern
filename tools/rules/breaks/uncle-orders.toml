@@ -1,0 +1,173 @@
+# Great-Uncle Gulp's attacks between the PCs (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "two bosses with one number"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'public const int Number = 2;'
+new = 'public const int Number = 1;'
+
+[[break]]
+name = "a form with a shape that is none"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'shape > UncleShape.Three || '
+new = ''
+
+[[break]]
+name = "a form with too few things out"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'thingsOut < 0 || '
+new = ''
+
+[[break]]
+name = "a form with too many things out"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' || thingsOut >= Uncle.Hill.Length'
+new = ''
+
+[[break]]
+name = "the tower is a hill's box"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'UncleShape.Tower => (Uncle.TowerWide, Uncle.TowerHigh),'
+new = 'UncleShape.Tower => Uncle.Hill[ThingsOut],'
+
+[[break]]
+name = "the ball is a hill's box"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'UncleShape.Ball => (Uncle.BallSize, Uncle.BallSize),'
+new = 'UncleShape.Ball => Uncle.Hill[ThingsOut],'
+
+[[break]]
+name = "a little one is a hill's box"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'UncleShape.Three => (Uncle.LittleSize, Uncle.LittleSize),'
+new = 'UncleShape.Three => Uncle.Hill[ThingsOut],'
+
+[[break]]
+name = "the hill never gets smaller"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '_ => Uncle.Hill[ThingsOut]'
+new = '_ => Uncle.Hill[0]'
+
+[[break]]
+name = "always to the right in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'right ? 1f : 0, (float)'
+new = '1f, (float)'
+
+[[break]]
+name = "no notch in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'form.HasNotch ? 1f : 0'
+new = '0f'
+
+[[break]]
+name = "the targets are not told"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '.Concat(targets).ToArray()'
+new = '.ToArray()'
+
+[[break]]
+name = "any shape in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'IsUpTo(said[1], (int)UncleShape.Three)'
+new = 'IsUpTo(said[1], 9)'
+
+[[break]]
+name = "the notch is not read"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'said[2] != 0'
+new = 'false'
+
+[[break]]
+name = "a fourth little one"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '!IsUpTo(said[4], Uncle.LittleOnes - 1) || '
+new = ''
+
+[[break]]
+name = "he goes the other way"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'attack.Details[0] != 0'
+new = 'attack.Details[0] == 0'
+
+[[break]]
+name = "a player may be out of his place"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'Select(x => green.AtMost(x, 1))'
+new = 'Select(x => x)'
+
+[[break]]
+name = "any shape flops"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Flop, UncleShape.Hill, 0)'
+new = '(UncleMove.Flop, _, 0)'
+
+[[break]]
+name = "a flop at somebody"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Flop, UncleShape.Hill, 0)'
+new = '(UncleMove.Flop, UncleShape.Hill, _)'
+
+[[break]]
+name = "any shape topples"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Topple, UncleShape.Tower, 0)'
+new = '(UncleMove.Topple, _, 0)'
+
+[[break]]
+name = "any shape claps"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Clap, UncleShape.Pancake, 0)'
+new = '(UncleMove.Clap, _, 0)'
+
+[[break]]
+name = "any shape rolls"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Roll, UncleShape.Ball, 0)'
+new = '(UncleMove.Roll, _, 0)'
+
+[[break]]
+name = "any shape makes little flops"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.LittleFlop, UncleShape.Three, 0)'
+new = '(UncleMove.LittleFlop, _, 0)'
+
+[[break]]
+name = "any shape bites"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Bite, UncleShape.Hill, 0)'
+new = '(UncleMove.Bite, _, 0)'
+
+[[break]]
+name = "only a hill pours"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Pour, _, 0)'
+new = '(UncleMove.Pour, UncleShape.Hill, 0)'
+
+[[break]]
+name = "the tower never breaks at its notch"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '''from, right, form.HasNotch),
+                (UncleMove.Clap'''
+new = '''from, right, false),
+                (UncleMove.Clap'''
+
+[[break]]
+name = "the ball never limps"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '''from, right, form.HasNotch),
+                (UncleMove.LittleFlop'''
+new = '''from, right, false),
+                (UncleMove.LittleFlop'''
+
+[[break]]
+name = "less than nothing is in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'said >= 0 && said <= most'
+new = 'said <= most'
+
+[[break]]
+name = "half a shape"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' && said == (int)said'
+new = ''

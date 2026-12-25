@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
+using static Lantern.Tests.Rules.Strikes;
 
 namespace Lantern.Tests.Rules
 {
@@ -10,7 +11,6 @@ namespace Lantern.Tests.Rules
     public sealed class HushAttackTests
     {
         private static readonly HushHall Hall = HushPlace.Hall;
-        private const float Close = 0.001f;
 
         // ---- The ground there is
 
@@ -208,7 +208,7 @@ namespace Lantern.Tests.Rules
         private static IEnumerable<int> Seeds => Enumerable.Range(1, 40);
 
         [Test]
-        public void WhatHurtsWasWarnedAndWhatIsWarnedHurts([ValueSource(nameof(Seeds))] int seed)
+        public void WhatHurtsIsWhatWasWarned([ValueSource(nameof(Seeds))] int seed)
         {
             var random = new Random(seed);
             World world = Wild(random);
@@ -216,19 +216,7 @@ namespace Lantern.Tests.Rules
                 ? (HushAttack)new HushSweep(world, Hall, 30, seed % 8 == 0, seed % 16 < 8)
                 : SlamAt(world, 14 + 32 * (float)random.NextDouble());
 
-            // The middle of every piece, if it is wide enough to have one.
-            var toHurt = attack.Warned.Where(strip => strip.Right - strip.Left > 0.1f && Middle(strip).High > 0.05f).ToList();
-            Assert.IsNotEmpty(toHurt);
-            for (float time = 0; time <= attack.Length; time += 1 / 240f)
-            {
-                List<DangerStrip> now = attack.Hurting(time).ToList();
-                if (time < attack.Warning)
-                    Assert.IsEmpty(now, "It hurts before the warning is over.");
-                foreach (DangerStrip strip in now)
-                    Assert.IsTrue(attack.Warned.Any(warned => Covers(warned, strip)), $"{Text(strip)} at {time} was not warned.");
-                toHurt.RemoveAll(strip => Meets(now, Point(strip)));
-            }
-            Assert.IsEmpty(toHurt.Select(Text), "Warned, and never hurts.");
+            WhatHurtsWasWarnedAndWhatIsWarnedHurts(attack);
         }
 
         // What somebody builds or breaks after the warning began changes nothing of it.
@@ -471,31 +459,8 @@ namespace Lantern.Tests.Rules
             return world;
         }
 
-        private static bool Meets(IEnumerable<DangerStrip> strips, Body body) => strips.Any(strip => strip.Meets(body));
-
-        private static (float Left, float Right) Ends(IEnumerable<DangerStrip> strips) =>
-            Rounded((strips.Min(strip => strip.Left), strips.Max(strip => strip.Right)), 3);
-
-        private static (float, float) Rounded((float A, float B) pair, int digits = 1) =>
-            ((float)Math.Round(pair.A, digits), (float)Math.Round(pair.B, digits));
-
         /// <summary>Where the wave runs in this column.</summary>
         private static float GroundAt(HushSlam slam, int side, int x) =>
             slam.WayOf(side).Single(strip => strip.Left < x + 0.5f && strip.Right > x + 0.5f).BottomAt(x + 0.5f);
-
-        private static (float X, float Y, float High) Middle(DangerStrip strip)
-        {
-            float x = (strip.Left + strip.Right) / 2, low = strip.BottomAt(x), high = strip.TopAt(x);
-            return (x, (low + high) / 2, high - low);
-        }
-
-        private static Body Point(DangerStrip strip) => new Body(Middle(strip).X, Middle(strip).Y, 0.01f, 0.01f);
-
-        private static bool Covers(DangerStrip warned, DangerStrip strip) =>
-            strip.Left >= warned.Left - Close && strip.Right <= warned.Right + Close
-            && new[] { strip.Left, strip.Right }.All(x => strip.BottomAt(x) >= warned.BottomAt(x) - Close && strip.TopAt(x) <= warned.TopAt(x) + Close);
-
-        private static string Text(DangerStrip strip) =>
-            $"{strip.Left} to {strip.Right}, from {strip.BottomLeft}/{strip.BottomRight} up to {strip.TopLeft}/{strip.TopRight}";
     }
 }

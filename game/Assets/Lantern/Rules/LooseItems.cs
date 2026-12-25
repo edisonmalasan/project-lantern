@@ -105,6 +105,16 @@ namespace Lantern.Rules
             return before.Count - rest.Count;
         }
 
+        /// <summary>Whether a player threw it. What was dug or dropped, and what lay here when the World was opened, was not.</summary>
+        public bool IsThrown(int id) => all.TryGetValue(id, out Loose loose) && loose.Thrower != null;
+
+        /// <summary>One of them is gone for good, as when a boss eats it.</summary>
+        public void UseUpOne(int id)
+        {
+            if (all.TryGetValue(id, out Loose loose))
+                Leave(id, loose.Stack.With(loose.Stack.Count - 1));
+        }
+
         /// <summary>
         /// Two stacks of the same Thing that lie close together become one, as far as one place would hold them. It lies
         /// where the second lay.
