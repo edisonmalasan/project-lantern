@@ -65,6 +65,23 @@ namespace Lantern.Rules
             bosses[boss].HasLeft = true;
         }
 
+        /// <summary>That of the same World.</summary>
+        internal WorldClock Clock => clock;
+
+        /// <summary>
+        /// Whether somebody has had a fight with this one here: then it wakes at any hour. The first byte of its own part.
+        /// </summary>
+        internal bool HasMet(int boss) => bosses.TryGetValue(boss, out Lasting it) && it.Own.Length > 0 && it.Own[0] != 0;
+
+        internal void Met(int boss)
+        {
+            if (HasMet(boss))
+                return;
+            if (!bosses.TryGetValue(boss, out Lasting it))
+                bosses.Add(boss, it = new Lasting());
+            it.Own = new byte[] { 1 };
+        }
+
         // ---- The ground of fights in open land
 
         /// <summary>By the number of the boss. Only WorldHost lets it go back.</summary>

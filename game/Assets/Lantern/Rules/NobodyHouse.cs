@@ -3,6 +3,15 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
+    /// <summary>Nobody Home, the third boss (#93). The number is sent and saved: never change it.</summary>
+    public static class NobodyHome
+    {
+        public const int Number = 3;
+
+        /// <summary>So long it waits with nobody inside until it is whole again.</summary>
+        public const float HealsAfter = 3;
+    }
+
     /// <summary>
     /// Nobody Home's place in a World, the crooked house (docs/sandbox/ticket-nobody-home.md). Columns and rows are counted
     /// from the left in every World: column 0 is the outer wall, row 0 the floor that one stands on.
@@ -17,7 +26,8 @@ namespace Lantern.Rules
 
         private const int DoorWide = 2, DoorHigh = 3;
 
-        private NobodyHouse(Area whole)
+        /// <summary>whole is BossState.Place: so a Guest's PC, which has no Plan, knows the house too.</summary>
+        public NobodyHouse(Area whole)
         {
             Whole = whole;
             Inside = new Area(whole.X + InsideFrom, whole.Y + Floor, InsideWide, InsideHigh);
@@ -43,6 +53,54 @@ namespace Lantern.Rules
 
         /// <summary>Whether whoever stands there has come far enough in to wake him.</summary>
         public bool Wakes(Body body) => Holds(body) && body.X >= Whole.X + WakesFrom && body.X <= Whole.X + WakesTo;
+
+        /// <summary>
+        /// For each PC and its own player, in every step: if the house has shut while they stand in a doorway, where they
+        /// go: the nearest clear floor inside. Null: they stay where they are. The Host waits for each doorway to be clear
+        /// before its shutter comes down.
+        /// </summary>
+        public Body? OutOfTheDoorway(World world, BossState now, Body own)
+        {
+            if (now.Phase != BossPhase.Fighting)
+                return null;
+            for (int side = 0; side < Gaps.Count; side++)
+                if (IsInTheWayOf(own, Gaps[side]))
+                    return ClearFloor(world, own, fromTheLeft: side == 0);
+            return null;
+        }
+
+        internal static bool IsInTheWayOf(Body body, Area gap)
+        {
+            for (int x = gap.X; x <= gap.Right; x++)
+                for (int y = gap.Y; y <= gap.Top; y++)
+                    if (body.IsIn(new Spot(x, y), BlockShape.Full))
+                        return true;
+            return false;
+        }
+
+        // On the floor inside, as near to that doorway as there is room.
+        private Body ClearFloor(World world, Body own, bool fromTheLeft)
+        {
+            Body InColumn(int i) => new Body((fromTheLeft ? Inside.X + i : Inside.Right - i) + 0.5f, Inside.Y + own.Height / 2f,
+                own.Width, own.Height);
+            for (int i = 0; i < Inside.Width; i++)
+                if (IsClear(world, InColumn(i)))
+                    return InColumn(i);
+            // Somebody has filled the whole floor: beside the doorway, and dig.
+            return InColumn(0);
+        }
+
+        private static bool IsClear(World world, Body body)
+        {
+            for (int x = (int)(body.X - body.Width / 2f); x <= (int)(body.X + body.Width / 2f); x++)
+                for (int y = (int)(body.Y - body.Height / 2f); y <= (int)(body.Y + body.Height / 2f); y++)
+                {
+                    var spot = new Spot(x, y);
+                    if (world.Contains(spot) && world[spot].Kind != BlockKind.None && body.IsIn(spot, world[spot].Shape))
+                        return false;
+                }
+            return true;
+        }
 
         /// <summary>
         /// The house of this World: the one place that the Plan reserved for it, known by its two hooks and, until it has

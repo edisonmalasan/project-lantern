@@ -48,7 +48,7 @@ namespace Lantern.Rules
                 new PlayerThere(g.Seen.Value, time.SurfacePlace, !g.Stands || g.Still.HasStoodStill, time.Dimness)).ToArray();
             var lit = WarmLamps.Select(l => new Spot((int)l.X, (int)l.Y));
             var alike = MobsThere.Ids.Where(id => MobsThere[id].Kind == kind).Select(id => MobsThere[id].Room);
-            if (!MobSpawning.MayAppear(world, line, at, players, ForSpawn, lit, alike))
+            if (!MobSpawning.MayAppear(world, line, at, players, ForSpawn, lit, alike) || KeepsMobsOut(line.BodyAt(at)))
                 return;
             Body body = line.BodyAt(at);
             MobsThere.Add(new MobState(kind, body.X, body.Y, !it.FacesRight));
