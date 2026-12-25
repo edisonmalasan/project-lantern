@@ -202,6 +202,53 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBakerFallsOnlyWhenBuriedOrLostBelowTheWorld([Values] bool buried)
+        {
+            Pc wick = BakersShaft();
+            host.Tick(0.5);
+            int saves = 0;
+            host.ResidentChanged += () => saves++;
+            if (buried)
+            {
+                truth[Baker] = new Block(BlockKind.Stone);
+                truth[ByBaker(0, 2)] = new Block(BlockKind.Stone);
+                host.Changed(Baker);
+                host.Changed(ByBaker(0, 2));
+            }
+            else
+            {
+                for (int y = -Ground; y <= 1; y++)
+                    for (int x = -1; x <= 1; x++)
+                        truth[ByBaker(x, y)] = default;
+                host.Changed(ByBaker(0, -1));
+            }
+            host.Tick(1);
+            host.Tick(50);
+            Assert.AreEqual(ResidentAct.Fallen, wick.Guest.Residents[ResidentKind.Crumb].Act);
+            Assert.AreEqual(1, saves);
+        }
+
+        [Test]
+        public void ANewCeilingBlocksTheBakersDiagonalEvenWhenTheDestinationFits([Values] bool goingUp)
+        {
+            BakersShaft();
+            truth[ByBaker(-2, 9)] = new Block(BlockKind.Stone);
+            host.Tick(0.5);
+            double since = goingUp ? 3 : 3.25;
+            host.Tick(since);
+            Spot from = goingUp ? ByBaker(-1, 9) : ByBaker(-2, 10);
+            Spot to = goingUp ? ByBaker(-2, 10) : ByBaker(-3, 9);
+            Assert.AreEqual(from, host.Crumb.Value.Feet);
+            Assert.AreEqual(to, host.Crumb.Value.Next);
+            Spot ceiling = ByBaker(goingUp ? -1 : -3, 11);
+            truth[ceiling] = new Block(BlockKind.Stone);
+            host.Changed(ceiling);
+            host.Tick(since + 0.25);
+            Assert.AreEqual(from, host.Crumb.Value.Feet);
+            Assert.AreNotEqual(to, host.Crumb.Value.Next);
+        }
+
+        [Test]
         public void AGuestHearsOfCrumbBeforeTheGroundArrives()
         {
             StoppedBaker();
