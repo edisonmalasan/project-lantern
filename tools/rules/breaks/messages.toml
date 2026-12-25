@@ -1249,8 +1249,8 @@ new = '            if'
 [[break]]
 name = "a stay is the same as the last"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'Send = send, Stay = ++stays'
-new = 'Send = send, Stay = stays'
+old = 'Send = Telling(send), Stay = ++stays'
+new = 'Send = Telling(send), Stay = stays'
 
 [[break]]
 name = "the same character comes in twice"

@@ -29,6 +29,8 @@ namespace Lantern.Tests.Rules
             public WorldGuest Guest;
             public PretendLine ToHost, ToGuest;
             public Body Body;
+            /// <summary>Called inside each send of the Host to this PC.</summary>
+            public Action<byte[]> WhileTold;
         }
 
         [SetUp]
@@ -55,7 +57,11 @@ namespace Lantern.Tests.Rules
             pc.ToGuest = new PretendLine(seed * 100 + 50 + player, bytes => pc.Guest.Hear(bytes));
             pc.Guest = new WorldGuest(pc.Character, bytes => pc.ToHost.Send(now, bytes));
             GoesWhereTheHostSays(pc);
-            host.Connect(player, bytes => pc.ToGuest.Send(now, bytes));
+            host.Connect(player, bytes =>
+            {
+                pc.ToGuest.Send(now, bytes);
+                pc.WhileTold?.Invoke(bytes);
+            });
             host.See(player, pc.Body);
             pcs.Add(pc);
             return pc;
