@@ -45,10 +45,7 @@ namespace Lantern.Rules
             bool coinsOnly = LeavesCoinsOnly(it, byHelper);
             var participants = takingPart.Distinct().ToList();
             if (!LastHalf(mob, participants))
-            {
-                Remove(mob, MobEnd.Beaten);
-                return;
-            }
+                participants.Clear();
             bool last = LastTrack(mob, participants, out var earlier);
             GiveBack(mob);
             foreach (int player in participants.Concat(earlier))

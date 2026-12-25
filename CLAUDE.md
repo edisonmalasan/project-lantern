@@ -271,6 +271,7 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 ### Pantomime Camel
 
 Rules only (#87, `docs/sandbox/first-lands-mobs.md`). Call `StepCamels` after each Host tick with the shared `AttackTurns`. The Host owns the warning, loop, capture, two kick strips and the one hit per player. Draw from `Camel.Mouth` to the warned aim, then to the player named by `WorldGuest.CaughtBy`. `Camel.Kick` gives the strips.
+- A split retires the old number. For each new number read `MobState.Form` and use `Line` for its current size and movement. Only the front casts and only the back kicks. Give `WorldHost.ForSpawn` to `MobSpawning.MayAppear` to count the pair once near each player. Report a departure through `MobTakenAway` so the other half cannot pay out alone.
 - While caught, feed the owner's body, network time, step in seconds and dash to `WorldGuest.StepNoose`. Use its returned body. Keep aim, attacks and dash available. Jump alone does nothing. A dash lets go locally before the Host hears.
 - For blows and shots use `Camel.Touches`. Give it the captive's body only for a friend. Tap `ThreadEnd.OnCamelHead` on `Camel.Head` while tight. Use the card `item.camel_spit` in the step 2 words. Its weapon rules come with #91.
 
