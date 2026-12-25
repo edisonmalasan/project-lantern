@@ -213,7 +213,7 @@ namespace Lantern.Rules
             new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some),
             new Item(ItemKind.PorchLight, "Porch Light", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.ButtonMice, "Button Mice", ItemGroup.Weapon, 2, Some),
-            new Item(ItemKind.LamplighterCage, "Lamplighter lamp cage", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.LamplighterCage, "Lamplighter brow plate", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.Jelly, "Jelly", ItemGroup.Material, 1, Many),
             new Item(ItemKind.FlowerSeed, "Flower seed", ItemGroup.Material, 1, Many),
