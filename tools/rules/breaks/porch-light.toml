@@ -31,8 +31,8 @@ new = ''
 [[break]]
 name = "its moth is a shot"
 file = "game/Assets/Lantern/Rules/Weapon.cs"
-old = 'HandStyle.Candle or HandStyle.Hang or'
-new = 'HandStyle.Candle or'
+old = 'HandStyle.Shoot or HandStyle.Hang or'
+new = 'HandStyle.Shoot or'
 
 [[break]]
 name = "eight moths at most"
@@ -362,8 +362,8 @@ new = 'made.Blow.Weapon != ItemKind.PorchLight || made.Planted'
 [[break]]
 name = "a moth of a tap is a shot"
 file = "game/Assets/Lantern/Rules/Weapon.cs"
-old = 'Style == HandStyle.Wound || Style == HandStyle.Candle || Style == HandStyle.Hang;'
-new = 'Style == HandStyle.Wound || Style == HandStyle.Candle;'
+old = 'HandStyle.Shoot or HandStyle.Hang;'
+new = 'HandStyle.Shoot;'
 
 [[break]]
 name = "a moth of a rush in the back of a Hill Ram hurts more"
