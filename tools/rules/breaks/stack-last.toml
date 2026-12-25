@@ -1,0 +1,214 @@
+# Only for counting: what the Burning merge and the last gaps changed (#74).
+
+[[break]]
+name = 'big-spark: the others hear that it is one'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.FacesLeft, said.IsBig, '
+new = 'said.FacesLeft, false, '
+
+[[break]]
+name = 'burning: water puts a mob out for everybody'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(0, 0)));'
+new = '{ }'
+
+[[break]]
+name = 'burning: water on a mob that is gone'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''body.On == HitOn.Mob && MobsThere.Has(body.Number))
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(0, 0))'''
+new = '''body.On == HitOn.Mob)
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(0, 0))'''
+
+[[break]]
+name = 'burning: a boss that does not fight burns not'
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'return StillFights(body);'
+new = 'return true;'
+
+[[break]]
+name = 'burning: a big blow sets alight'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SetAlight(body, asked.Player, burn);'
+new = '{ }'
+
+[[break]]
+name = 'burning: whose fire is a difference'
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = ' && BurnsBy == other.BurnsBy'
+new = ''
+
+[[break]]
+name = 'burning: whose bulge it was'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SetAlight(body, asked.Player, burn);'
+new = 'SetAlight(WhatBurns(target), asked.Player, burn);'
+
+[[break]]
+name = "helpers: any Flock baton marks, no other weapon"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+if (weapon.Style == HandStyle.Baton)
+            {
+                Helpers.Mark'''
+new = '''
+if (made.Blow.Weapon == ItemKind.WalkingKettle)
+            {
+                Helpers.Mark'''
+
+[[break]]
+name = "pond-stick: the next fight remembers when a boss was stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+ForgetStop(HitTarget.Boss(now.Boss));'''
+new = '''
+'''
+
+[[break]]
+name = "pond-stick: a new body of a boss is thought to be the old one"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = '''
+ForgetStop(HitTarget.BossPart(there.Now.Boss, part));'''
+new = '''
+'''
+
+[[break]]
+name = "pond-stick: a bulge is stuck instead of the body it is in"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+HitTarget body = WhatBurns(target);'''
+new = '''
+HitTarget body = target;'''
+
+[[break]]
+name = "pond-stick: whoever moves a Mob frees it"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '''
+.Under(all[id].Lasting)'''
+new = '''
+.Under(all[id].Lasting.Stuck(0))'''
+
+[[break]]
+name = "pond-stick: that it is stuck is told late"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = '''
+ && StuckUntil == other.StuckUntil'''
+new = '''
+'''
+
+[[break]]
+name = "pond-stick: it is stuck a moment too long"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = '''
+now < StuckUntil'''
+new = '''
+now <= StuckUntil'''
+
+[[break]]
+name = "pond-stick: nobody is told that it is stuck"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+writer.Write(lasting.StuckUntil);'''
+new = '''
+writer.Write(0.0);'''
+
+[[break]]
+name = "pond-stick: whoever is stuck burns like any other"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''
+burn = burn.OnTheStuck;'''
+new = '''
+{ }'''
+
+[[break]]
+name = "pond-stick: everybody burns twice as well"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''
+if (IsStuck(body))'''
+new = '''
+if (true)'''
+
+[[break]]
+name = "pond-stick: whoever is stuck burns twice as long"
+file = "game/Assets/Lantern/Rules/Fires.cs"
+old = '''
+new Burn(Damage * 2, Lasts)'''
+new = '''
+new Burn(Damage * 2, Lasts * 2)'''
+
+[[break]]
+name = "pond-stick: a boss that is stuck burns like any other"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = '''
+bossesStuck[enemy] = until;'''
+new = '''
+'''
+
+[[break]]
+name = "pond-stick: a boss once stuck burns twice as well for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = '''
+ && clock < until'''
+new = '''
+'''
+
+[[break]]
+name = "pond-stick: in the next fight he burns as if he were still stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = '''
+bossesStuck.Remove(body.Enemy);'''
+new = '''
+'''
+
+[[break]]
+name = "pond-stick: fire frees whoever is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''
+.Lasting.Burning(clock + burn.Lasts, player)'''
+new = '''
+.Lasting.Stuck(0).Burning(clock + burn.Lasts, player)'''
+
+[[break]]
+name = "pond-stick: water frees whoever is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''
+.Lasting.Burning(0, 0)'''
+new = '''
+.Lasting.Stuck(0).Burning(0, 0)'''
+
+[[break]]
+name = "pond-stick: wax puts the fire out"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = '''
+new Lasting(BurnsUntil, BurnsBy, until)'''
+new = '''
+new Lasting(0, 0, until)'''
+
+[[break]]
+name = "another shape comes at once"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'if (Shape != shape || Body.Y'
+new = 'if (Body.Y'
+
+[[break]]
+name = "the old flop goes on when his player is up"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = '''
+            {
+                flopsFrom = null;
+                return (true, null);'''
+new = '''
+            {
+                return (true, null);'''
+
+[[break]]
+name = "he hits whoever is there"
+file = "game/Assets/Lantern/Rules/LittleUncle.cs"
+old = 'if (one.Mob == at && InReach'
+new = 'if (InReach'
+
+[[break]]
+name = "the baton does not mark for him"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Uncles.Mark(player, enemy);'
+new = '{ }'
