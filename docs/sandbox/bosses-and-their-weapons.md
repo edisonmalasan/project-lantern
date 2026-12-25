@@ -550,7 +550,8 @@ By the Game Designer, 2026-12-24, for [#50](https://github.com/edisonmalasan/pro
 
 - **For whom:** everybody who [took part](weapons-and-rarity.md#6-drops) and is still in the World when he falls. A Ghost too.
 - **"Have"** means: it is in your bag at the moment he falls, **or he has given it to your character before.** With the bag alone, whoever keeps their Doorknocker in a chest would be offered a second one, and could never be sure to get the other. The character remembers what he gave.
-- **No hurry:** the offer waits as long as you stay in this World. If you leave without choosing, or he falls again first, you get the first card you do not have: the Doorknocker before the Low Note. So nobody ever gets none, or two for one win.
+- **No hurry:** the offer waits as long as you stay in this World. If you leave without choosing, or he falls again first, you get the first card you do not have: in step 1 the Doorknocker before the Low Note, later the left one. So nobody ever gets none, or two for one win.
+- **From step 2 on,** as soon as all four of his own are built ([#80](https://github.com/edisonmalasan/project-lantern/issues/80)): two of those his winner does not have, drawn by chance as [with Great-Uncle Gulp](boss-fights.md#8-waking-him-and-what-he-gives). Whoever lacks one sees one card, whoever has all four gets 8 bell bronze more. **The Low Note leaves his offer** and stays in its chest. Cards that lie open in an older save stay as they are, also with a Low Note on them.
 
 ## 11. The attacks of steps 5 to 8 in numbers
 
