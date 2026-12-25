@@ -20,7 +20,8 @@ namespace Lantern.Rules
     {
         None,
         SootFog,
-        Snowfall
+        Snowfall,
+        Sandstorm
     }
 
     /// <summary>One line of a list: this Mob, as often as its share says against the other shares.</summary>
@@ -91,6 +92,14 @@ namespace Lantern.Rules
                 Night = new MobShare[] { (MobKind.Gulp, 30), (MobKind.Crowcoat, 35), (MobKind.DandelionOwlet, 35) },
                 Below = new MobShare[] { (MobKind.ChimneyMole, 60), (MobKind.Gulp, 40) },
                 Rare = new[] { (MobKind.LuckyGulp, new[] { MobTime.Day, MobTime.Night, MobTime.Below }) }
+            },
+            [LandKind.SingingDunes] = new MobList
+            {
+                Day = new MobShare[] { (MobKind.SandGulp, 70), (MobKind.KindShade, 30) },
+                Night = new MobShare[] { (MobKind.SandGulp, 25), (MobKind.NobodysTracks, 40), (MobKind.PantomimeCamel, 35) },
+                Below = new MobShare[] { (MobKind.LooseEnd, 70), (MobKind.SandGulp, 30) },
+                InWeather = new (Weather, MobShare)[] { (Weather.Sandstorm, (MobKind.NobodysTracks, 30)) },
+                Rare = new[] { (MobKind.FourHump, new[] { MobTime.Day }) }
             },
             [LandKind.Whitewood] = new MobList
             {
