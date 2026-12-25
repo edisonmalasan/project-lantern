@@ -309,6 +309,30 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AQuickReleaseStillExplainsTheMissingLightOnceAndLeavesANewerHoldAlone([Values] bool again)
+        {
+            StoppedBaker();
+            ARoomToSwingIn();
+            Pc reed = Joined(1);
+            host.GiveLight(1, -3);
+            Play(0.4);
+            int tips = 0;
+            reed.Guest.WakeNeedsLight += () => tips++;
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
+            reed.Guest.LetGo(reed.Body);
+            if (again)
+                Assert.AreEqual(Refusal.None, reed.Guest.Hold(OnCeiling, reed.Body));
+            Assert.AreEqual(0, tips);
+            Play(1);
+            Assert.AreEqual(1, tips);
+            byte[] refusal = reed.ToGuest.Sent.Last(m => m[0] == 71 && m[5] == (byte)Refusal.NotYet);
+            reed.Guest.Hear(refusal);
+            Assert.AreEqual(1, tips);
+            Assert.AreEqual(again ? OnCeiling : default, reed.Guest.Held);
+            Assert.AreEqual(reed.Guest.Held, host.ThreadOf(1));
+        }
+
+        [Test]
         public void NoLightMeansOneRefusalAndNoAutomaticRetry()
         {
             StoppedBaker();
