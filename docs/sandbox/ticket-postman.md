@@ -15,39 +15,36 @@ Written 2026-12-25 by the Game Director (AI), for the Lead to read before it is 
 
 ## What is there already
 
-Read on `next-playtest` at d7452865 (version 38) and `merge/lands-2` at 90487e97.
+Checked against `next-playtest` at cc152142 (Camel 42, Crumb 43, World file 11), `merge/four-hump` at 736539b8 (44, World file 12) and `feat/paint` at 3a984466 (45, World file 13). The versions for 2T come at its merge.
 
 | For | Use | Note |
 |---|---|---|
 | The three letters | `FanShape`, `MothFan` | 0.4 across, so [Porch Light](weapons-by-step.md#porch-light-exactly) moths stop them without a new line |
 | Keeping his distance | `KeepsFrom`, `KeepsTo`, `MobWalking.Keep` | As Seven Coats |
-| Which letter of which throw | `HurtBy.Mob(mob, state)` and a number, as in `StopShot` | The Host remembers each stopped one in `stoppedShots` |
+| Which letter of which throw | `WorldHost.PorchLight.cs`, `StopShot` and `IsSmallAndThrown` | `stoppedShots` takes the whole throw (`HurtBy.Mob(mob, state)`, Part 0) and a separate shot number, 0 to 2 |
 | A letter taken out by a blow | `MothFan.Clear` | **Trap:** only tests call it. No message says yet that a blow took a moth |
 | Who gets drops, and what | `TakingPart`, `MobDrops.Roll`, `BadLuck` | Twice the odds in a rare night is in no code yet: section 6 |
 | Good ground for the door | `Footing` | |
-| Using something up | `UsedUp`, `WorldHost.UseUp` | A healing potion is all it can do so far |
-| Who has opened which chest | `WorldFinds.HasOpened`; `WorldObject.IsOfTheWorld` | A chest of the World can never be taken away, so a named one stays |
+| Using something up | `WorldGuest.UseUp`, `UsedUp.Is`, `WorldHost.UseUp` | Keep request `UseUp` (43). Only the Rest potion goes through `Drink` |
+| Who has opened which chest | `WorldFinds.HasOpened`, `WorldHost.Gathering.cs` | Look for `ObjectKind.Chest` with `WorldObject.IsOfTheWorld`. Four-Hump's personal chests have their own keys and no place in this search |
 | The arrow to the chest | `EdgeMarks` | As for a ping |
 | Whom a shot follows | `Blow.Aims`, `AttackKind.Follows` | So far only for Ten Drops: `AsFarAsPossible` throws the aims of all others away |
-| An address on a body | `HitMarks` and its message `Marks`, on `merge/lands-2` | One more list in it, no new message |
+| An address on a body | `MarksOn` in `HitMarks.cs` and `MessageKind.Marks` (132), already merged | Add the list to `Messages.WriteMarks` and `ReadMarks` together |
 | The way of a flying Mob | `FreeWay` | **Not as it is:** see section 5 |
 
 **From outside until [2R](step-2.md) is built:** whether the night runs, and the area of its plot.
 
-**Numbers given out (Producer, 2026-12-25):** Items 143 Stamp, 144 the map letter (`MapLetter` in code: "the letter" is the one that is carried and is no Item), 145 Returned Post; requests 61 and 62; from the Host 142 to 144; `MobAct` 26 and 27; `MobEnd` 4. The versions come at the merge.
+**Numbers given out by the Producer.** The letter that is carried is no Item.
 
-**From the Producer**
-
-| What | How many | For |
+| What | Numbers | In order |
 |---|---|---|
-| Items | 3 | Stamp, map letter, Returned Post |
-| Requests | 2 | `ReturnLetter`, `TakeLetter` |
-| Messages from the Host | 3 | `LetterTurned`, `LostLetter`, `ChestNamed` |
-| `MobAct` | 2 | Follows, Bows |
-| `MobEnd` | 1 | Thanked |
-| Versions | – | `Messages.Version`, `SaveFile`, `Saves.KnownKinds` |
+| Items | 143, 144, 145 | Stamp, `MapLetter`, Returned Post |
+| Requests | 61, 62 | `ReturnLetter`, `TakeLetter` |
+| Messages from the Host | 142, 143, 144 | `LetterTurned`, `LostLetter`, `ChestNamed` |
+| `MobAct` | 26, 27 | Follows, Bows |
+| `MobEnd` | 4 | Thanked |
 
-His number is 7, from the sheet. He needs no new `Refusal`.
+His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's `MobForm` in `Messages.ReadMob`. Raise its act limit from `Along` (25) as the acts come in, and the end limit in `WorldGuest.Mobs.cs` from `OutOfReach` (3) to `Thanked` (4). Test the numbers. Raise `Messages.Version` when the messages change and `Saves.KnownKinds` with each new set of Items as in `SavesTests`. The names in slice 4 change the World file.
 
 ## 1. Who he is
 
@@ -85,7 +82,7 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 
 1. The Host works out from the throw where that letter is at that time. The use must be one that counted, still in its hit time, and reach there, with `WeaponHost.Beyond` to spare.
 2. **One decision for each letter of each throw, in one place on the Host:** turned, taken down, stopped by a moth, it has hurt somebody, or it was laid on the ground. The first that comes counts; everything later gets a no.
-   - **So a hit has to say which letter it was.** `HurtBy.Part` is 0 or 1 today, and 1 means a heavy hit. For his fan alone 2, 3 and 4 are the three letters, each with the usual 34. One throw still hurts a player once: `HurtBefore` counts his throws whole, without the letter.
+   - **So a hit has to say which letter it was.** For a Mob, `HurtBy.Mob` in `Life.cs` gives Part 0 or 1 today, and 1 means a heavy hit. For his fan alone Parts 2, 3 and 4 mean shots 0, 1 and 2, each with the usual 34. In `WorldHost.Life.cs`, `BeHit` adds the full `by` to `HurtBefore` today. For his fan count `by.Whole` there so a throw hurts a player once. Keep the Part for `DamageOf` and the decision about that letter. A moth still stops the shot by its number as above.
    - **The throw closes 0.5 s after its last letter has ended its way** by the Host's clock (GD). Then one that is still free is laid down ([section 3](#3-carry-a-letter-to-its-door)), and no later report turns, stops or takes down any of them.
    - **A hit whose own time is before the decision still hurts,** as far back as every hit may be (`HurtsBehind`). It changes nothing about the letter.
 3. The Host flies it back to where he **is** when it arrives, says `LetterTurned` to the others (which throw, which letter, turned or only taken down, by whom), and takes the health through the same code as every hit. A letter that comes back when he is gone does nothing.
@@ -146,7 +143,9 @@ His number is 7, from the sheet. He needs no new `Refusal`.
 3. It names and does not open: a wall, a Mob or a long way down still lies between.
 4. A friend who reads a letter gets the nearest one **they** have not opened. That may be the same, and each has their own contents anyway.
 
-**Where it is saved:** in the World, beside `WorldFinds`: a character and a Spot. `WorldFinds.Pack` has a version it shares with every other `PackedRecord`, so do not change that one. Put the names into a part of their own at the end of the World's file, under the next version of `SaveFile`. Older files: no names. A Spot without a chest of the World is damage.
+Clear that character's name on a successful `OpenChest` in `WorldHost.Gathering.cs`. Opening a Four-Hump chest with `UsePersonal` (58) leaves it alone, even at the same Spot.
+
+**Where it is saved.** Keep the character and Spot in `SavedWorld`. Leave the shared `PackedRecord` version of `WorldFinds.Pack` alone. Append a part for the names at the end of `SaveFile.RestOf`, under the version given at the merge. Keep Residents (11) before personal chests (12). Paint (13) changes the Chunks and bosses' ground. Its branch alone lacks the personal chests. Older files have no names. A Spot without a chest of the World is damage.
 
 **Worth (worked out from [the finds](finds.md)):** a chest is about 10 Mobs. One letter in 3, so he is worth about 3 Mobs more to somebody who goes and looks. The World of step 2 has 20 chests, so letters run dry. Then they are for selling, and for the next World.
 
@@ -197,7 +196,7 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 ### What the Host asks
 
 - **At the use:** the aim stays only if the weapon's shot can turn and that body has an address at that time, anybody's. Otherwise the aim goes, and it is an ordinary shot. Never refuse the use for it. **Then the thrower hears it too:** today `Used` goes only to the others. When the Host took the aim away, it sends `Used` to the thrower as well, and their PC flies that shot from the throw on as an ordinary one. Or theirs would follow, and the Host judge a straight one.
-- **At the hit:** a shot with an aim is judged as what follows. The target must be the one named. How far: 24, or its speed **at the start** (`ShotPath`, not `Power.Speed`) times the time since, whichever is less, with the spare that `Follows` has today. Damage as always, by its own strength.
+- **At the hit** a shot with an aim is judged as what follows. The target must be the one named. Take the smaller of 24 and its speed **at the start** times the time since, with the spare that `Follows` has today. Use the length of (`SpeedX`, `SpeedY`) from `new ShotPath(blow, power)`. That includes the thread's movement and the cap at `Power.Fastest`. Damage as always, by its own strength.
 - **On other PCs** each flies the same `Blow` towards the target as it sees it. Only the thrower's PC says that it hit.
 
 **Plant:** any hit writes an address, not only that of *Returned Post* · the address stays on the number of a Mob that is gone · the aim of a flame is kept · a hit on somebody other than the one named counts · the shot cuts the corner through a Block · the first 0.1 s is not counted in the 24 · the thrower does not hear that the aim is gone · a shot goes through a Block that came after the last search.
@@ -270,11 +269,11 @@ Write the failing example first. Each slice has its Host and Guest and a join; s
 | **2T-1 · He throws** | – | His line equals the sheets. At 9 a player 1.8 high fits between two letters, at 8 not. He keeps 9 to 11. Three letters meet one player: 34, not 102. A moth of the *Porch Light* stops one |
 | **2T-2 · Bat it back** | 1 | One: 35 left. Two: beaten, drops for whoever batted. Two players, one letter: once. A wall between: nothing. A shot takes it down only. A forged request, for a letter that is elsewhere: no. One letter has hit A, and B bats another of the same throw: both count. One is laid down, and a bat for it comes 0.6 s late: no. A hit that comes after the letter was turned, but was before it: 34, and the letter stays turned |
 | **2T-3 · To its door** | 1 | A thousand grounds: the door is always 12 to 20 away, on firm flat ground, and he can walk there. Island of 5 Blocks: no letter. All ways to lose the letter. Kettle, bells and box leave him alone, and attack again once he fights. Gift at 20 Blocks yes, at 21 no, once. Bag full: owed. Handed in after dawn with 24 misses: *Returned Post* comes. Dawn while it is carried: he goes, the door and the time stay, the gift comes once; a join in between hears of them. Dawn while it lies there: gone. Handed in and lost reach every PC as what they are |
-| **2T-4 · The map** | – | Nearest unopened chest, also through rock. One is named: refused, the letter is there. None left: the same. Open it without following: the name goes. Close and reopen the World: the name is there. A file of the version before opens without one |
-| **2T-5 · Returned Post** | `merge/lands-2` | Address at 4.9 s yes, at 5.1 s no. Thrown away from the target, round two corners: it hits. Way of 24 yes, 25 straight on. Thrown away from a target at 20: hits; at 24: gone after 24. A straight slanting way of 20 with 28 steps: it follows. Target gone in flight: the shot is over, nobody is hit. A Block put into its way between two searches: it ends there. A friend's *Springbow* turns, a flame does not. The Host drops a forged aim, and the shot flies straight. It goes on the thrower's PC too. A *Springbow* from a fast thread, at 45: follows, and its hit counts. Four players, 32 shots at one target: at most 10 searches a second for it |
+| **2T-4 · The map** | – | Nearest unopened chest, also through rock. A nearer personal chest is skipped. Opening it leaves the name alone. One is named: refused, the letter is there. None left: the same. Open it without following: the name goes. Close and reopen the World: the name is there. A file of the version before opens without one |
+| **2T-5 · Returned Post** | `HitMarks` and the thread moves (merged) | Address at 4.9 s yes, at 5.1 s no. Thrown away from the target, round two corners: it hits. Way of 24 yes, 25 straight on. Thrown away from a target at 20: hits; at 24: gone after 24. A straight slanting way of 20 with 28 steps: it follows. Target gone in flight: the shot is over, nobody is hit. A Block put into its way between two searches: it ends there. A friend's *Springbow* turns, a flame does not. The Host drops a forged aim, and the shot flies straight. It goes on the thrower's PC too. A *Springbow* from a fast thread, at 45: follows, and its hit counts. Four players, 32 shots at one target: at most 10 searches a second for it |
 | **2T-6 · In the night** | 1 to 3, 2R | First at 60 s, next 45 s after the last. Never two. None in the last 60 s. 25 without the bag: the 25th gives it. A Dim without the night: nobody |
 
-**1 to 4 can be built now, 5 when `merge/lands-2` is merged, 6 after 2R.** Row 3 owns `Weapon.cs` and `WeaponHost.cs`, so slice 5 goes to it.
+**The lands' weapons are merged. Slices 1 to 5 can begin as their rows allow. Slice 6 still needs 2R.** Row 3 owns `Weapon.cs` and `WeaponHost.cs`, so slice 5 goes to it.
 
 **Two tables change with slice 1:** in `tools/recipes.json` the Stamp has step 4 and gets step 2, as he comes in step 2. No recipe of step 2 takes a stamp, so his card must not promise one. And [Crumb's prices](ticket-shop.md) need the stamp and the map letter.
 

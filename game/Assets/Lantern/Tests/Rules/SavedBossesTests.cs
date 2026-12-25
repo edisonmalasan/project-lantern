@@ -20,7 +20,7 @@ namespace Lantern.Tests.Rules
 
         // Nobody lives in a room, and the World has no Resident find.
         private static readonly byte[] NoRooms = Part(new SavedWorld(Harbour, "Old Harbour", new World(40, 35)).Rooms.Pack())
-            .Concat(Part(new WorldResidents().Pack())).ToArray();
+            .Concat(Part(new WorldResidents().Pack())).Concat(new byte[4]).ToArray(); // No personal chests.
 
         /// <summary>How a World's file ends in its first hour when no boss has lost, before the check number.</summary>
         internal static readonly byte[] NoneYet = new byte[8].Concat(Part(new WorldBosses(new WorldClock()).Pack())).Concat(new byte[4]).Concat(NoRooms).ToArray();
@@ -452,7 +452,7 @@ namespace Lantern.Tests.Rules
             Dig(saved, 8, 9);
             Dig(saved, 9, 9);
             byte[] start = FileOf(saved).SkipLast(4 + 2 + 2 + NoRooms.Length).ToArray();
-            start[5] = 11;
+            start[5] = 12;
             byte[] rows = Ground(Uncle.Number, 2, Was(8, 9).Take(10).ToArray(),
                 Was(9, 9, (int)BlockKind.Glass, (int)WallKind.FrozenSoil).Take(10).ToArray());
             SavedWorld opened = Open(Closed(start.Concat(Two(1)).Concat(rows).Concat(Two(0)).Concat(NoRooms)));

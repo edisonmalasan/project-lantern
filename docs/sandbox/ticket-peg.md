@@ -4,7 +4,9 @@ Written 2026-12-25 by the Writer (AI), for the Producer. **The Game Director has
 
 **It adds only what is Peg's.** Knocking, waking, walking and rooms are [2G](ticket-crumb.md), the shop is [2H](ticket-shop.md), the talk is [2I](ticket-ask-crumb.md). Where nothing is said here, Peg does what Crumb does there.
 
-**Sources:** [who comes](crafting-and-home.md#who-comes-and-when), [prices](crafting-and-home.md#who-sells-what-steps-2-to-4) and [first Quests](crafting-and-home.md#quests-steps-2-to-4); [Peg's cellar](first-world-maker.md#pegs-cellar); [the words](words-step-2.md#the-two-first-quests); Peg's shop at the end of [Crumb's shop](screens-two.md#crumbs-shop-as-step-2-has-it); [rooms](ticket-rooms.md). The code was read on `next-playtest` 5c129920 and `feat/crumb` 3701db6a (2G in work).
+**Sources:** [who comes](crafting-and-home.md#who-comes-and-when), [prices](crafting-and-home.md#who-sells-what-steps-2-to-4) and [first Quests](crafting-and-home.md#quests-steps-2-to-4); [Peg's cellar](first-world-maker.md#pegs-cellar); [the words](words-step-2.md#the-two-first-quests); Peg's shop at the end of [Crumb's shop](screens-two.md#crumbs-shop-as-step-2-has-it); [rooms](ticket-rooms.md).
+
+Checked against `next-playtest` at cc152142 (Camel 42, Crumb 43, World file 11), `merge/four-hump` at 736539b8 (44, World file 12) and `feat/paint` at 3a984466 (45, World file 13). Crumb's knock, waking and walk to the lamp (2G-1 to 2G-3) are merged.
 
 **Q1 to Q8** are [settled below](#settled-by-the-game-director), and the rules are written with the answers. **(W)** marks small things of mine that no sheet says.
 
@@ -117,6 +119,8 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 **When it is done:** Peg says `quest.bun.done`, all others read `quest.bun.all`. Crumb says `quest.bun.thanks` once, the next time you talk to them. Every player gets [the reward](#8-the-reward).
 
+- **From QA on 2H slice 1.** The bun is the first Item that Crumb refuses with `NoSale.Quest`. It must not be swapped either: `Prices.IsSwapped` refuses only `NoSale.Boss` today, so ask there for `NoSale.None`. Test it.
+
 ### 7. The door
 
 *Peg was hanging a door. It hung them.*
@@ -162,7 +166,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 | Message | Who | What is in it |
 |---|---|---|
 | `Resident` = 136 | Host to all | As in 2G, now for Peg too |
-| `Shop`, `Counter` | as in 2H | The Resident is in it already |
+| `Shop` = 57, `Counter` = 135 | as in 2H | Use the Resident in 2H's messages |
 | **A Quest request** = 59 | Guest to Host | One byte: 1 take the bun, 2 hand it over, 3 ask about the door in Peg's room. Never change these numbers |
 | **The Quests' state** = 139 | Host to all | The bun: not yet, to be had, out and warm with the seconds left, out and cold, done. **While it is out: which player carries it, or that it lies on the ground.** As long as Peg sleeps, also on which side they are and how deep. The door: not yet, marked with its Spot, done. **With a change to "done", for each player what they got:** the colours of the three pots, and whether something went into `Owed` |
 
@@ -172,27 +176,28 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 - **What you got** is in your own copy only. Whoever comes in later gets none. The colours are said even if all three pots are in `Owed`: no PC could work them out, for the lot is the Host's.
 - **Who did it** goes with the change to "done", so that all others can read the name. Whoever comes in later gets no such line.
 - **A Guest who joins in the middle** has: Peg where they are, with the step they are taking; the bun, its seconds and who carries it; the mark; what is done. No line of the past is repeated.
-- Hanging the door needs no request of its own: `ObjectHost` hears of every door that is put down.
+- Hanging the door needs no request of its own. In `WorldHost.UseObject`, check the marked Spot after `ObjectHost.Decide` accepts a placement.
 - `Messages.Version` goes up once, in slice 1, with the whole shape of both. The Producer gives the number.
 
 ### 10. What is saved
 
 | What | Where |
 |---|---|
-| Peg: act, last step, door, day of the fall | In the World, in the part of the Residents from 2G |
+| Peg's act and last completed step | In `SavedWorld.Residents`. `ResidentState.Write` keeps the drop in progress, the door and side for `ToRoom`, the day for `Fallen`. Only the network copy has the next step and its start time |
 | Whether each Quest is done | In the **World**, in a new part for the Quests |
 | The Spot of the marked door | In the same part, from slice 1 on: set when Peg is given a room, replaced with a new room, gone when the Quest is done. It cannot be worked out later: 2F saves only the room's anchor and day, and a Resident's door is saved only on the way |
 | Coins, potions, pots, what is owed | With the character, as today |
 | The bun, its seconds, who carries it, the 10 seconds, the 4 seconds | **Never** |
 
-- **Both parts come into the file in slice 1, under one new version of `SaveFile`** (number from the Producer), and one file of the version before stays in `SavesTests`. "Done" and the reward are saved in the same moment.
-- **The bun is taken out of every copy that goes to the disk,** warm or cold: things on the ground (`LooseItems`) with what a mouse carries, the visits, and every character. The copies that go over the network keep it. Cleaning only the bag misses the ground and the mouse.
-- **`WorldResidents` already keeps a sorted list with a count** (`merge/crumb`). Slice 1 lets `ResidentState.Read` take Peg too. A file from before 2J has no Peg in the list: take them from the Plan and their object, as `From` does for Crumb. Today `Open` compares only Crumb with the World; do the same for Peg.
+- **Slice 1 adds Peg to the existing Residents and appends the Quests under one new version of `SaveFile`.** In `SaveFile.RestOf` keep Residents (11) before personal chests (12). Paint (13) changes the Chunks and bosses' ground. Its branch alone lacks the personal chests. Append the Quests after all existing World data. The Producer gives the version. Keep a file of the preceding version in `SavesTests`. Save "done" and the reward together.
+- **Take the bun out of every disk copy,** warm or cold, including loose Items, mouse loads, visits and characters. Keep it in network copies. Strip it again after `Visits.Enter` reconciles the character with the saved visit. A saved visit can replace what was in the bag.
+- **`WorldResidents.All` is already sorted by kind.** `Pack` writes the count. Keep the duplicate check in `Open`. In `ResidentState.Read` accept and return either Crumb or Peg in both file and message reads. The reader currently checks for Crumb and also creates Crumb on return.
+- **Read both older formats.** Before version 11, `WorldResidents.From` builds from the Plan and objects. From 11 until 2J, `WorldResidents.Open` reads Crumb's saved state. Keep it and add Peg from `FindKind.Peg` and the stopped object. Pass the file version to distinguish an old list from a damaged new one. Check Peg against the World as `Open` checks Crumb. Use `From` for new Worlds too.
 - An older World with a Peg: neither Quest is done.
 
 ### 11. New Items
 
-**Numbers from the Producer:** Bun **137**, Cold bun **138**, Pot of paint **139** (made once: here or by [2K slice 2](ticket-paint.md#slices-and-proofs), whichever is first). Raise `Saves.KnownKinds` as the failing test says.
+**Numbers from the Producer.** Bun **137**, Cold bun **138**, Pot of paint **139** (made once by slice 5 here or by [2K slice 2](ticket-paint.md#slices-and-proofs), whichever is first). Raise `Saves.KnownKinds` as the failing test says. A full pot has its colour in `Thing.Colour`. The 27 amounts in `SavedCharacter.PaintPots` are for open pots. Keep those amounts through visits when removing the bun from disk copies.
 
 | Item | Group | Pile | Crumb pays | "It comes from" (2I) |
 |---|---|---:|---|---|
@@ -239,18 +244,24 @@ Each can be tested, reviewed and merged alone.
 
 | Slice | Needs |
 |---|---|
-| 1 | 2G-1 to 2G-3 |
+| 1 | 2G-1 to 2G-3 (merged) |
 | 2 | 1, 2G-4 and 2G-5; for the 10 seconds slice 6 of 2I |
 | 3 | 1; slices 1, 2 and 4 of 2H |
 | 4 | 1 |
 | 5 | 2, and the pot as an Item |
-| 6 | 3, and 2K |
+| 6 | 3 and 5, together with 2K-4 |
 
 ### Slice 1: Peg knocks, wakes and walks
 
-Residents as a list, the protected figure, the version of file and messages with the whole shape of both Quests.
+Use the existing list of Residents, protect the figure and give the file and messages the whole shape of both Quests.
 
 **First of all,** for seeds 1 to 100 of `WorldRecipe.Larger`: take out the two Timber Blocks, let Peg walk, and they stand at the lamp. Say how many steps the longest way has. **Nobody has proved this way yet, so nothing else of this ticket begins before the test is green.**
+
+Use `ResidentWays` and `ResidentWays.ByLamp` from Peg's feet for that test. `WorldCheck.WayToPeg` checks the player's way. Once the test passes, extend these parts of 2G.
+
+- `FindKind.Peg` (18), `ObjectKind.Peg` (33) and `ResidentKind.Peg` (2) exist. `ResidentListener.Listen` already picks the nearest stopped Resident. Include Peg in the protection in `WorldHost.Melt` too.
+- Keep `ThreadTo.Object`, `ThreadEnd.Waking` and `Refusal.NoLight` (22). In `WorldGuest.Residents.cs` extend `WakeAim`, `WakeEnd` and the baker's notices to distinguish the two Residents. In `WorldHost.Threads.cs` extend `MayHold` and `Hold`. In `WorldHost.Residents.cs` check the figure at those feet in `MayWake` and wake that kind in `TendWakeThreads`. Keep `EndThreadsOn(ThreadEnd.OnObject(feet))` for that figure alone.
+- `WalkHome` currently has one `wayHome` and one `checkWay`. Keep each Resident's steps and need to check again separately. Exclude the other Resident's waiting place when `WayToLamp` asks `ByLamp` where to stand. Keep `TellResidents` for the join and send the Quests after `ComesToLife`.
 
 | Before | What happens | Then |
 |---|---|---|
@@ -269,7 +280,10 @@ Residents as a list, the protected figure, the version of file and messages with
 | A holds Crumb, B and C hold Peg | B's 0.5 s are over | Peg wakes; C's thread is gone, **A's stays,** and wakes Crumb |
 | B carries the bun (set by hand) | D joins | D gets the lives first, then the Quests' state, and takes B as the carrier |
 | a room with two doors is given to Peg | save, open | the same door is noted |
-| a file of 2G with Crumb housed and Peg's object | open | Crumb at home, Peg stopped |
+| a file before 11 with Peg's find and figure | open | Peg stopped |
+| a file of 11 with Crumb walking and Peg's object | open | Crumb keeps the completed step and any drop, Peg stopped |
+| a file of 12 with a personal chest and Peg's object | open | the chest survives, Peg stopped |
+| the last version before 2J with Crumb housed and Peg's object | open | Crumb at home, Peg stopped |
 | a World without a Peg in its Plan | open | no Peg, no error |
 | a file with two Pegs, or a Peg outside the World | open | refused as damaged |
 | the Quests' state with a carrier, with one that lies there, with three colours, with something owed | pack it, read it | the same. A carrier who is not in the World, or a colour that is not one of the 12: refused as damaged |
@@ -390,7 +404,7 @@ Residents as a list, the protected figure, the version of file and messages with
 
 ### Slice 6: the pot in the shop
 
-Together with 2K, **because nothing sells before it can be used.** 12 coins, 15 colours (1 to 12 with Chalk, Ash and Soot, [the list](machines-and-building.md#the-27-colours)). A colour that Peg does not sell is `NotForSale`. That brush, roller and scraper come free with the first pot is 2K's. Pots from the door's reward count as the first pot too.
+Together with [2K-4](ticket-paint.md#slices-and-proofs), **because nothing sells before it can be used.** 12 coins, 15 colours (1 to 12 with Chalk, Ash and Soot, [the list](machines-and-building.md#the-27-colours)). A colour that Peg does not sell is `NotForSale`. That brush, roller and scraper come free with the first pot is 2K's. Pots from the door's reward count as the first pot too.
 
 ## Not in this ticket
 
@@ -417,4 +431,4 @@ Painting (2K) · the Washing Line (later) · the list of great works and the Que
 
 **To look at in play:** does anybody find the way with the first bun, and is it annoying or funny when it goes cold? If annoying, 7 minutes before anything else.
 
-**For the Producer:** `Messages.Version` and the number of the `SaveFile` come at the merge. The two points for 2H ([section 5](#5-pegs-shop)) and the one for `feat/crumb` ([section 10](#10-what-is-saved)) cost little now and more later.
+**For the Producer.** Assign `Messages.Version` and the `SaveFile` version at the merge. The [two points for 2H](#5-pegs-shop) still apply. Item 139 is shared by 2J-5 and 2K-2. Whichever comes first adds it.
