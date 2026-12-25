@@ -45,8 +45,8 @@ new = 'return CityKinds;'
 [[break]]
 name = "the Whitewood's kinds in the Dunes"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
-old = 'side.IsEast == isEast).Land'
-new = 'side.IsEast != isEast).Land'
+old = 'if (side.IsEast == isEast)'
+new = 'if (side.IsEast != isEast)'
 
 [[break]]
 name = "no pot run"
@@ -303,6 +303,40 @@ name = "a dip under narrow ground"
 file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
 old = 'to - from + 1 < least || '
 new = ''
+
+[[break]]
+name = "a dip under a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = ' || IsUnderAWayDown(area, inside)'
+new = ''
+
+[[break]]
+name = "something hangs in a jump"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = ' && !IsInAJump(column, row)'
+new = ''
+
+[[break]]
+name = "the silt lies down before the streams"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''
+            if (isLarger)
+                LayStreamBeds(chance, lower);
+            int beds = Pick(chance, recipe.SiltBeds);'''
+new = '''
+            int beds = Pick(chance, recipe.SiltBeds);'''
+
+[[break]]
+name = "every bed of silt that was drawn"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'plan.SiltBeds.Count < (isLarger ? recipe.SiltBeds.Least : beds)'
+new = 'plan.SiltBeds.Count < beds'
+
+[[break]]
+name = "no bed for the last flat stones"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'lacking += width - bed.Value.Width;'
+new = ';'
 
 [[break]]
 name = "rubble has no end at the wall"

@@ -85,6 +85,9 @@ namespace Lantern.Tests.Rules
             // Chambers with a notch here and there in their side walls, and the ways between them.
             var cut = new HashSet<Spot>(plan.Chambers.SelectMany(chamber => SpotsOf(chamber.Inside.Around(1, 0)))
                 .Concat(plan.Ways.SelectMany(way => SpotsOf(way.Space)))
+                // The basins of a dry lake are up to 3 deep.
+                .Concat(plan.Chambers.Where(chamber => chamber.Kind == ChamberKind.DryLake)
+                    .SelectMany(chamber => SpotsOf(new Area(chamber.Inside.X, chamber.Floor - 3, chamber.Inside.Width, 3))))
                 // Peg's cellar, which CityChambersTests knows.
                 .Concat(plan.Reserved.Where(area => area.Width == 12 && area.Height == 8).SelectMany(SpotsOf)));
             string wrong = null;

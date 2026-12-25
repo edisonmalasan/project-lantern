@@ -13,12 +13,13 @@ A kind is a rule that works at every size, 20 to 40 by 8 to 14. The maker goes i
    - within 2 columns of a side wall, in the lowest 3 rows (the doors);
    - in a ledge, 1 row under it or 2 rows over it, or in the 8 Spots round the hook;
    - in the free place of the road;
-   - in a way, or so that it takes away the floor or wall of one.
+   - in a way, or so that it takes away the floor or wall of one;
+   - for what hangs from the ceiling: in the gap between a ledge and the nearest lower one that lies beside it, up to 4 rows over the higher one. There a player jumps across.
 4. Finds, as today.
 
 So a kind never fails a World, and never breaks a ledge. Things on the floor are 3 high at most and are only cut lower, so no step is over 3.
 
-A floor that changes (dips, niches) goes only as deep as leaves every way whole: **if a way runs under those columns, that dip or niche is left out.** Silt and stream beds skip a chamber whose floor the kind changed.
+A floor that changes (dips, niches) goes only as deep as leaves every way whole: **if a way runs under those columns, that dip or niche is left out,** and so is a dip under a way that comes down to this floor. Silt and stream beds lie only where the floor is whole and free. Where that leaves too little room, stream beds are narrower and more, and there are fewer silt beds, but never fewer than 16.
 
 ## Which kind, and neighbours
 

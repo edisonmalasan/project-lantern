@@ -45,7 +45,10 @@ namespace Lantern.Rules
             if (row < recipe.SlotRows.Length / 2)
                 return CavernKinds;
             bool isEast = slot > recipe.CitySlots.Most;
-            return Array.Find(new List<SideLayout>(sides).ToArray(), side => side.IsEast == isEast).Land == SideLand.Whitewood ? WhitewoodKinds : DunesKinds;
+            foreach (SideLayout side in sides)
+                if (side.IsEast == isEast)
+                    return side.Land == SideLand.Whitewood ? WhitewoodKinds : DunesKinds;
+            throw new InvalidOperationException("There is no land on that side.");
         }
 
         // One of the store houses. If there is none, the widest chamber of the City becomes it.
@@ -144,7 +147,7 @@ namespace Lantern.Rules
                 Hook = hook < 0 ? (Spot?)null : plan.Finds[hook].Spot,
                 RoadRoom = IsOnTheRoad(chamber.Slot, recipe.SlotRowOf(chamber)) ? RoomOverTheRoad(chamber) : null,
                 IsWay = spot => plan.Ways.Exists(way => way.Space.Contains(spot)),
-                MustStay = area => MustStay(area, inside),
+                MustStay = area => MustStay(area, inside) || IsUnderAWayDown(area, inside),
                 HasWayUnder = x => plan.Ways.Exists(way => way.Space.Y <= inside.Top && x >= way.Space.X - 1 && x <= way.Space.Right + 1),
                 LeftWall = ice.Left, RightWall = ice.Right, IsRight = isRight,
                 HasLeftNiche = niches.Contains((chamber, false)), HasRightNiche = niches.Contains((chamber, true))
@@ -205,6 +208,10 @@ namespace Lantern.Rules
                     return true;
             return false;
         }
+
+        // The lowest Platform of a way from above is one jump over this floor.
+        private bool IsUnderAWayDown(Area ground, Area inside) => plan.Ways.Exists(way =>
+            way.Space.Y == inside.Y && way.Space.Top > inside.Top && way.Space.ColumnsFrom(ground.Around(1)) < 0);
 
         // First one in each frozen store, then a second in the wide ones, then one in each other chamber of the Whitewood.
         private void ChooseNiches(Chance chance)

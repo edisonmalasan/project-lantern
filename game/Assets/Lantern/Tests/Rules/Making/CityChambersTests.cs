@@ -64,7 +64,7 @@ namespace Lantern.Tests.Rules
                 Assert.That(inside.Width, Is.InRange(20, 40), at);
                 Assert.That(inside.Height, Is.InRange(8, 14), at);
                 Assert.IsNotEmpty(chamber.Ledges, at);
-                Assert.AreEqual(inside.Width >= 30 ? 1 : 0,
+                Assert.AreEqual(inside.Width >= 30 || chamber.Kind == ChamberKind.ClockPit || chamber.Kind == ChamberKind.TallShaft ? 1 : 0,
                     plan.Finds.Count(find => find.Kind == FindKind.Hook && inside.Contains(find.Spot)), at);
             }
         }
@@ -200,9 +200,15 @@ namespace Lantern.Tests.Rules
             Walk walk = new Walker(world, plan.Finds).From(plan.Start, digs: false);
             Assert.IsNull(walk.Trap, of);
             foreach (Chamber chamber in plan.Chambers)
-                foreach (Area floor in chamber.Ledges.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1)))
-                    for (int x = floor.X; x <= floor.Right; x++)
-                        Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, floor.Y + 1)), $"{of}: {x}, {floor.Y + 1}");
+            {
+                foreach (Area ledge in chamber.Ledges)
+                    for (int x = ledge.X; x <= ledge.Right; x++)
+                        Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, ledge.Y + 1)), $"{of}: {x}, {ledge.Y + 1}");
+                // A kind may put something up to 3 high on the floor, or let it dip by up to 4: ChamberKindsTests.
+                (int down, int up) = chamber.Kind == ChamberKind.None ? (0, 0) : (4, 3);
+                for (int x = chamber.Inside.X; x <= chamber.Inside.Right; x++)
+                    Assert.IsTrue(Enumerable.Range(chamber.Floor - down, down + up + 1).Any(y => walk.ReachesAndReturns(new Spot(x, y))), $"{of}: {chamber.Kind}, {x}, {chamber.Floor}");
+            }
         }
     }
 }

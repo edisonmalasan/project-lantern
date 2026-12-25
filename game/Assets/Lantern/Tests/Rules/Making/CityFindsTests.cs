@@ -66,8 +66,8 @@ namespace Lantern.Tests.Rules
                         // Those on the pieces of the side lands are SidePiecesTests': one of them is only for two.
                         if (kind == FindKind.Pot && spot.Y > 190 && (spot.X < 208 || spot.X > 591))
                             continue;
-                        // One lies in a niche of clear ice: SidePiecesTests.
-                        Assert.IsTrue(made.IsAtHand(spot) || kind == FindKind.Pot && made.World[new Spot(spot.X, spot.Y - 1)].Kind == BlockKind.ClearIce, $"{made.Of}: no way to {kind} at {spot} and back");
+                        // Some lie in niches of clear ice: SidePiecesTests and ChambersOfKindsTests.
+                        Assert.IsTrue(made.IsAtHand(spot) || kind == FindKind.Pot && new[] { -1, 2 }.Any(up => made.World[new Spot(spot.X, spot.Y + up)].Kind == BlockKind.ClearIce), $"{made.Of}: no way to {kind} at {spot} and back");
                         Assert.AreEqual(BlockKind.None, made.World[spot].Kind, $"{made.Of}: {kind} at {spot}");
                         if (kind != FindKind.PipeMouth)
                             Assert.AreNotEqual(BlockKind.None, made.World[new Spot(spot.X, spot.Y - 1)].Kind, $"{made.Of}: {kind} at {spot} rests on nothing");
@@ -184,6 +184,9 @@ namespace Lantern.Tests.Rules
             foreach (Spot spot in glowbuds.Concat(heaps))
             {
                 if (heaps.Contains(spot) && rooms.Any(room => room.Contains(spot)))
+                    continue;
+                // A workshop has its own: ChambersOfKindsTests.
+                if (heaps.Contains(spot) && made.ChamberOf(spot)?.Kind == ChamberKind.Workshop)
                     continue;
                 Assert.IsTrue(made.IsOnTheGrass(spot), $"{made.Of}: {spot}");
                 Assert.IsFalse(plan.Reserved.Any(place => place.Contains(spot)), $"{made.Of}: {spot} is in a reserved place");

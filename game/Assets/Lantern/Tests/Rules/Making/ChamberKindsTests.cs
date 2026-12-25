@@ -64,7 +64,7 @@ namespace Lantern.Tests.Rules
         {
             int middle = inside.X + inside.Width / 2;
             return Enumerable.Range(inside.X, inside.Width - 5).Select(x => new Area(x, inside.Y, 6, 8))
-                .First(room => (room.Right < middle - 1 || room.X > middle + 2) && !ledges.Any(ledge => room.Contains(new Spot(ledge.X, ledge.Y))));
+                .First(room => (room.Right < middle - 1 || room.X > middle + 2) && !ledges.Any(ledge => ledge.Y <= room.Top && ledge.ColumnsFrom(room) < 0));
         }
 
         [Test]
@@ -90,7 +90,12 @@ namespace Lantern.Tests.Rules
                         if (drawing.At(column, row) == 'o')
                             hook = new Spot(100 + column, 99 + row);
                         else if (drawing.At(column, row) == '-')
-                            ledges.Add(new Area(100 + column, 99 + row, 1, 1));
+                        {
+                            int from = column;
+                            while (column + 1 < drawing.Width - right && drawing.At(column + 1, row) == '-')
+                                column++;
+                            ledges.Add(new Area(100 + from, 99 + row, column - from + 1, 1));
+                        }
                 var things = new ChamberThings(kind, inside, ledges)
                 {
                     Hook = hook, LeftWall = left, RightWall = right, RoadRoom = drawing.IsOnTheRoad ? RoadRoomIn(inside, ledges) : (Area?)null,

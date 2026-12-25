@@ -45,6 +45,8 @@ namespace Lantern.Rules
         public const int Wide = 28, High = 11;
         /// <summary>The first column of a niche from its side wall, and the size of a niche.</summary>
         private const int NicheFrom = 3, NicheWidth = 3, NicheDepth = 2;
+        /// <summary>So many rows over the higher ledge a head comes when a player jumps across to it.</summary>
+        private const int JumpHeight = 4;
 
         private readonly ChamberKind kind;
         private readonly Area inside;
@@ -175,10 +177,31 @@ namespace Lantern.Rules
                         Add(column, row, letter);
         }
 
+        // Ledges are Platforms, so one jumps up through a ledge that lies over another. Where the nearest lower one lies beside
+        // it, one jumps across, and needs the air between the two.
+        private bool IsInAJump(int column, int row)
+        {
+            Spot spot = At(column, row);
+            foreach (Area ledge in ledges)
+            {
+                Area? nearest = null;
+                foreach (Area lower in ledges)
+                    if (lower.Y < ledge.Y && (nearest == null || lower.Y > nearest.Value.Y
+                        || lower.Y == nearest.Value.Y && lower.ColumnsFrom(ledge) < nearest.Value.ColumnsFrom(ledge)))
+                        nearest = lower;
+                if (!(nearest is Area from) || from.ColumnsFrom(ledge) < 0 || spot.Y < from.Y || spot.Y > ledge.Y + JumpHeight)
+                    continue;
+                (int first, int last) = from.X > ledge.X ? (ledge.Right, from.X) : (from.Right, ledge.X);
+                if (spot.X >= first && spot.X <= last)
+                    return true;
+            }
+            return false;
+        }
+
         // From the ceiling down.
         private void Hang(int column, int length, char letter)
         {
-            for (int row = inside.Height; row > inside.Height - length && IsFree(column, row); row--)
+            for (int row = inside.Height; row > inside.Height - length && IsFree(column, row) && !IsInAJump(column, row); row--)
                 Add(column, row, letter);
         }
 

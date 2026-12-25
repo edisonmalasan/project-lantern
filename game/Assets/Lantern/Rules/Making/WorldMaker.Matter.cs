@@ -73,6 +73,11 @@ namespace Lantern.Rules
         {
             var lower = new List<Chamber>(OpenChambers(isUpper: false));
             Shuffle(chance, lower);
+            // What the kinds of chambers put on their floors leaves less room. The flat stones need all their beds, and a bed of
+            // silt less will do.
+            bool isLarger = recipe.Areas.Length > 0;
+            if (isLarger)
+                LayStreamBeds(chance, lower);
             int beds = Pick(chance, recipe.SiltBeds);
             foreach (Chamber chamber in lower)
             {
@@ -82,7 +87,14 @@ namespace Lantern.Rules
                 int width = Pick(chance, recipe.SiltWidth);
                 // Not in a way that comes up through the floor or runs close below it.
                 Area BedAt(int from) => new Area(from, floor.Y - recipe.SiltDepth, width, recipe.SiltDepth);
-                int? x = PickColumn(chance, floor.X, floor.Right - width + 1, from => IsWhole(BedAt(from)));
+                int? PickPlace() => PickColumn(chance, floor.X, floor.Right - width + 1, from => IsWhole(BedAt(from))
+                    && !plan.StreamBeds.Exists(stream => stream.Y == floor.Y && stream.ColumnsFrom(BedAt(from)) < 0));
+                int? x = PickPlace();
+                while (isLarger && x == null && width > recipe.SiltWidth.Least)
+                {
+                    width--;
+                    x = PickPlace();
+                }
                 if (x == null)
                     continue;
                 Area bed = BedAt(x.Value);
@@ -91,9 +103,10 @@ namespace Lantern.Rules
                 plan.SiltBeds.Add(bed);
             }
 
-            if (plan.SiltBeds.Count < beds)
+            if (plan.SiltBeds.Count < (isLarger ? recipe.SiltBeds.Least : beds))
                 throw new NoRoom("a silt bed");
-            LayStreamBeds(chance, lower);
+            if (!isLarger)
+                LayStreamBeds(chance, lower);
 
             foreach (Way way in plan.Ways)
                 if (recipe.Areas.Length > 0)
@@ -122,11 +135,22 @@ namespace Lantern.Rules
             // The widest first, because it is the hardest to place. Each has a chamber of its own.
             widths.Sort((a, b) => b - a);
             Shuffle(chance, lower);
+            int lacking = 0;
             foreach (int width in widths)
-                plan.StreamBeds.Add(PickStreamBed(chance, lower, width));
+            {
+                Area? bed = PickStreamBed(chance, lower, width);
+                // A narrower one will do, and one more for the rest.
+                for (int less = width - 1; recipe.Areas.Length > 0 && bed == null && less >= recipe.StreamWidth.Least; less--)
+                    bed = PickStreamBed(chance, lower, less);
+                plan.StreamBeds.Add(bed ?? throw new NoRoom("a stream bed"));
+                lacking += width - bed.Value.Width;
+            }
+            for (; lacking > 0; lacking -= recipe.StreamWidth.Least)
+                plan.StreamBeds.Add((plan.StreamBeds.Count < recipe.StreamBeds.Most ? PickStreamBed(chance, lower, recipe.StreamWidth.Least) : null)
+                    ?? throw new NoRoom("a stream bed for the last flat stones"));
         }
 
-        private Area PickStreamBed(Chance chance, List<Chamber> lower, int width)
+        private Area? PickStreamBed(Chance chance, List<Chamber> lower, int width)
         {
             foreach (Chamber chamber in lower)
             {
@@ -139,7 +163,7 @@ namespace Lantern.Rules
                 if (x != null)
                     return new Area(x.Value, floor.Y, width, 1);
             }
-            throw new NoRoom("a stream bed");
+            return null;
         }
 
         private bool IsWhole(Area area)
