@@ -111,6 +111,46 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(LooseEnd.Tip(world, it));
         }
 
+        [TestCase(false, 0, 0.5)]
+        [TestCase(false, 1, 1.5)]
+        [TestCase(true, 0, 1.0)]
+        public void AHeightOfTwoAboveTheLandingIsEnoughForAHop(bool gulp, int rise, double high)
+        {
+            var world = new World(20, 12);
+            for (int x = 0; x < world.Width; x++)
+            {
+                world[new Spot(x, 5)] = world[new Spot(x, 8 + rise)] = new Block(BlockKind.Stone);
+                if (rise == 1 && x >= 5)
+                    world[new Spot(x, 6)] = new Block(BlockKind.Stone);
+            }
+            Mob mob = gulp ? Mob.Of(MobKind.Gulp) : Mob.WoundPot;
+            var from = new Spot(4, 6);
+            var target = new Body(10.5f, 6.5f + rise, 1, 1);
+            MobWay way = MobWalking.Way(world, mob, from, target);
+            Assert.AreEqual(new Spot(6, 6 + rise), way.Next);
+            var hops = new Hopping(mob, from);
+            Assert.IsTrue(hops.Start(world, way.Next));
+            double peak = hops.Now.High;
+            Assert.AreEqual(HopStep.Landed, hops.Passes(world, 1));
+            Assert.AreEqual(way.Next, hops.At);
+            Assert.AreEqual(high, peak);
+        }
+
+        [Test]
+        public void ThePotCannotHopOntoATwoBlockStep()
+        {
+            var world = new World(20, 12);
+            for (int x = 0; x < world.Width; x++)
+            {
+                world[new Spot(x, 5)] = new Block(BlockKind.Stone);
+                if (x >= 6)
+                    world[new Spot(x, 6)] = world[new Spot(x, 7)] = new Block(BlockKind.Stone);
+            }
+            MobWay way = MobWalking.Way(world, Mob.WoundPot, new Spot(4, 6), new Body(10.5f, 8.5f, 1, 1));
+            Assert.IsFalse(way.Reaches);
+            Assert.AreEqual(new Spot(5, 6), way.Next);
+        }
+
         [Test]
         public void AShortHopClearsTwoMissingBlocksButNotThree()
         {
