@@ -171,7 +171,7 @@ namespace Lantern.Tests.Rules
             truth[inside] = new Block(BlockKind.None);
             Pc wick = Comes(2, inTheDoor + 0.5f);
             Pc reed = Comes(1, side == 0 ? 4.5f : 15.5f, With(new Stack(ItemKind.Brick, 9), new Stack(ItemKind.Platform, 9),
-                new Stack(ItemKind.Table, 2), new Stack(ItemKind.Stone, 9)));
+                new Stack(ItemKind.Table, 2), new Stack(ItemKind.StoneWall, 9)));
             TheDimBegins();
             Play(1);
             Assert.IsTrue(IsFighting);
