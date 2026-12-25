@@ -182,7 +182,7 @@ new = ' && landed > TenDrops.MostOnOne)'
 [[break]]
 name = "a boss and its Boss Part are one target"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'made.Landed[hit.Target] = landed + 1;'
+old = 'made.Landed[allowance] = landed + 1;'
 new = 'made.Landed[HitTarget.Boss(hit.Target.Number)] = made.Landed[HitTarget.BossPart(hit.Target.Number)] = made.Struck.Count;'
 
 [[break]]

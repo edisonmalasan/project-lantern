@@ -20,7 +20,7 @@ namespace Lantern.Rules
             {
                 if (!guests.TryGetValue(uncle.Owner, out Guest guest) || !(guest.Seen is Body seen))
                     continue;
-                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee();
+                List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee(uncle.Body);
                 int? struck = Weapons.Uncles.Step(uncle, world, seen, !guest.Stands,
                     near.Select(one => (one.Enemy, one.Body)).ToList(), clock);
                 if (!(struck is int enemy))
