@@ -12,13 +12,16 @@ namespace Lantern.Rules
         public const float Length = 1f, Seconds = 0.06f, BeforeAnEdge = 0.1f;
 
         /// <summary>Where the middle of the body is across after the step.</summary>
-        public static float End(World world, Body body, bool right, bool grounded)
+        public static float End(World world, Body body, bool right, bool grounded) => End(world, body, right, grounded, Length);
+
+        // A Mob stopping on ice uses the same wall and edge limits as the step.
+        internal static float End(World world, Body body, bool right, bool grounded, float length)
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
             int way = right ? 1 : -1;
             float half = body.Width / 2f, bottom = body.Y - body.Height / 2f, top = body.Y + body.Height / 2f;
-            float front = body.X + way * half, goal = front + way * Length;
+            float front = body.X + way * half, goal = front + way * length;
 
             // Column by column from the one the front is in, as far as an edge could still matter.
             int column = right ? (int)Math.Floor(front) : (int)Math.Ceiling(front) - 1;

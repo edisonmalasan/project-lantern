@@ -131,7 +131,7 @@ new = 'MayHold(asked, end)'
 [[break]]
 name = "an object keeps the Spot they named"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'end.To == ThreadTo.Object ? ThreadEnd.OnObject(objects[end.Spot].Spot) : end'
+old = 'end.To == ThreadTo.Object && objects[end.Spot] is WorldObject it ? ThreadEnd.OnObject(it.Spot) : end'
 new = 'end'
 
 [[break]]
@@ -378,8 +378,8 @@ new = 'true'
 [[break]]
 name = "a thread stays on a hook that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
-new = 'true'
+old = 'ThreadTo.Object => objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
+new = 'ThreadTo.Object => true'
 
 [[break]]
 name = "a thread stays on a Mob that is gone"
@@ -488,13 +488,13 @@ new = ''
 [[break]]
 name = "a Block can be pulled"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end :'
+old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end :'
 new = '!end.IsNothing ? end :'
 
 [[break]]
 name = "nothing can be pulled"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end :'
+old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end :'
 new = 'end.To != ThreadTo.Block ? end :'
 
 [[break]]
@@ -506,7 +506,7 @@ new = '99'
 [[break]]
 name = "there is one more thing to hold"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)ThreadTo.LooseEnd)'
+old = 'ReadUpTo(reader, (int)ThreadTo.Helper)'
 new = 'ReadUpTo(reader, 99)'
 
 [[break]]

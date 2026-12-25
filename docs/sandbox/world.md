@@ -244,6 +244,16 @@ After the ending, a fifth face sometimes shows a true moon: the rarest night, wh
 - The glint is the one of the *Finder's potion*, only nearer. With both, the potion's 20 Blocks count, and its glints on the [edge of the screen](#what-a-screen-is-in-blocks).
 - One World Event in a Dim: on the Blank *The Long Dim* is rolled first, then the Night of Lost Things.
 
+### Ice
+
+**You slide and keep your speed.** These are the first numbers for [#81](https://github.com/edisonmalasan/project-lantern/issues/81), still to be tried in play.
+
+- Ice in any land, clear ice and a Frost Gulp's strip are slippery. Snow gives you a hold. What counts is the ground under your middle, or the nearest ground under your feet if you hang over an edge. In the air nothing changes. With Thumb Skates you turn as on grass.
+- **A player** has **25 %** of the usual speeding up and **6 %** of the usual slowing down. At a run of 9 Blocks a second, you reach that speed in 0.4 s and turn round in 0.8 s. Let go and you slide for about 1.4 s and 6 Blocks.
+- Come off a thread or out of a dash faster than a run and keep pushing the same way. You keep that speed until the ice ends.
+- **A Mob on its feet** walks as usual. When it stops on ice it slides on for **1** Block, stopping short of an edge or at a wall.
+- **A rush** has [its own rule](first-lands-mobs.md#the-whitewood). If it runs its full distance and ends on ice as warned, it slides another 4 Blocks in 1 s. Only the first 2 can hurt, and nobody is hit twice. Ice that appears after the warning adds no danger.
+
 ### Loose ground
 
 **Salt and rubble fall** when undercut; silt and snow hold their shape. A trickle of dust warns for half a second. Falling ground hurts (never the last of your health) and **does not bury you**: it pushes you out to the nearest space. Nothing falls inside a Base.

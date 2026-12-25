@@ -161,17 +161,18 @@ namespace Lantern.Tests.Rules
 
         [TestCase(BlockKind.Snow)]
         [TestCase(BlockKind.FrozenSoil)]
-        [TestCase(BlockKind.ClearIce)]
         public void NothingElseIs(BlockKind kind)
         {
             world[new Spot(10, 0)] = new Block(kind);
             Assert.IsFalse(Slippery.IsUnder(world, NoStrips, Player(10.5f)));
         }
 
-        [Test]
-        public void WithThumbSkatesIceIsLikeGrass()
+        [TestCase(BlockKind.Ice)]
+        [TestCase(BlockKind.ClearIce)]
+        public void EitherIceIsSlipperyUnlessYouWearThumbSkates(BlockKind kind)
         {
-            Ice(10);
+            world[new Spot(10, 0)] = new Block(kind);
+            Assert.IsTrue(Slippery.IsUnder(world, NoStrips, Player(10.5f)));
             Assert.IsFalse(Slippery.IsUnder(world, NoStrips, Player(10.5f), hasThumbSkates: true));
         }
 

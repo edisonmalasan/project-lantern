@@ -19,12 +19,12 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int> MobHangs;
 
-        /// <summary>It hangs no longer: it falls, and begins with the rest after an attack.</summary>
+        /// <summary>It hangs, or sits in a jar, no longer, or nothing takes it along any more: it falls, and begins with the rest after an attack.</summary>
         public event Action<int> MobLetGo;
 
         private void JellyHits(int mob, Blow blow)
         {
-            if (!jelly.Hit(world, mob, MobsThere[mob], clock))
+            if (IsCaught(mob) || taken.ContainsKey(mob) || !jelly.Hit(world, mob, MobsThere[mob], clock))
                 return;
             // The wall first: whom it holds is not pushed, and can be as soon as it hangs no longer.
             TendJelly();
@@ -46,6 +46,8 @@ namespace Lantern.Rules
                 else if (jelly.TryHang(world, objects, mob, MobsThere[mob], MobStops, clock))
                 {
                     MobsThere.Set(mob, jelly.HangingOf(mob).Value);
+                    // At once: whoever ends the noose later would take it off the wall.
+                    ReleaseCamel(mob);
                     MobHangs?.Invoke(mob);
                 }
             }

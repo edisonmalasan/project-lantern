@@ -321,8 +321,8 @@ new = "Weapons.BurnOf"
 [[break]]
 name = "the new pot gets the wax"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "!newBody && Weapons.BlowOf"
-new = "Weapons.BlowOf"
+old = "if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing"
+new = "if (Weapons.BlowOf(asked.Player, hit.Use) is Blow swing"
 
 [[break]]
 name = "the last blow pushes the new pot"
@@ -387,7 +387,7 @@ new = "ThreadTo.LooseEnd => ThreadEnd.OnMob"
 [[break]]
 name = "the pot never arrives"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "(int)MobAct.Drops)"
+old = "(int)MobAct.Along)"
 new = "(int)MobAct.Spins)"
 
 [[break]]
@@ -489,8 +489,8 @@ new = "LandKind.SingingDunes).Place, 1"
 [[break]]
 name = "there are no bandages in Dunes chests"
 file = "game/Assets/Lantern/Rules/Finds.cs"
-old = "ItemKind.Bone, ItemKind.Bandage"
-new = "ItemKind.Bone"
+old = "ItemKind.Sacking, ItemKind.Bandage"
+new = "ItemKind.Sacking"
 
 [[break]]
 name = "there is no Shopping List in Dunes chests"

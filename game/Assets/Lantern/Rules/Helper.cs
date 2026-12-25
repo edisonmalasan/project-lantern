@@ -117,7 +117,9 @@ namespace Lantern.Rules
         /// <summary>It boils, and can be kicked.</summary>
         Whistles = 3,
         /// <summary>It was kicked.</summary>
-        Flies = 4
+        Flies = 4,
+        /// <summary>A tap of the thread called it: it flies to its player.</summary>
+        Comes = 5
     }
 
     /// <summary>All that a PC needs to draw one Helper. The Host says it.</summary>
@@ -213,9 +215,13 @@ namespace Lantern.Rules
         public readonly IReadOnlyList<(int Mob, int Damage)> Hits;
         /// <summary>It is where its errand led, or it got stuck on that way.</summary>
         public readonly bool Arrived, StuckOnErrand;
+        /// <summary>It was called by the thread: it hits what is in its way, but bites nothing off.</summary>
+        public readonly bool Comes;
 
-        public HelperStep(bool steamed, IReadOnlyList<(int Mob, int Damage)> hits, bool arrived = false, bool stuckOnErrand = false)
+        public HelperStep(bool steamed, IReadOnlyList<(int Mob, int Damage)> hits, bool arrived = false, bool stuckOnErrand = false,
+            bool comes = false)
         {
+            Comes = comes;
             Steamed = steamed;
             Hits = hits;
             Arrived = arrived;
@@ -253,7 +259,7 @@ namespace Lantern.Rules
         private int butting, hitCount;
         private bool hasButted;
 
-        private double? whistlesUntil, fliesUntil;
+        private double? whistlesUntil, fliesUntil, comesFrom;
         private double whistleEnded = double.NegativeInfinity, satFrom;
         private float flightX, flightY;
         private readonly HashSet<int> flownThrough = new HashSet<int>();
@@ -287,6 +293,7 @@ namespace Lantern.Rules
             fliesUntil != null ? HelperMood.Flies
             : whistlesUntil != null ? HelperMood.Whistles
             : sits ? HelperMood.Sits
+            : comesFrom != null ? HelperMood.Comes
             : buttsFrom != null ? HelperMood.Butts
             : HelperMood.Walks;
 
@@ -295,6 +302,7 @@ namespace Lantern.Rules
             fliesUntil != null ? fliesUntil.Value - Kind.KickTime
             : whistlesUntil != null ? whistlesUntil.Value - Kind.Whistle
             : sits ? satFrom
+            : comesFrom != null ? comesFrom.Value
             : buttsFrom ?? 0;
 
         public byte Steams { get; private set; }
@@ -340,12 +348,28 @@ namespace Lantern.Rules
         }
 
         /// <summary>
+        /// A tap of its player's thread: it lets go of its attack and its order, and flies straight to them. False if it cannot:
+        /// it is not out, boils, was kicked, sits by a Ghost, or comes already.
+        /// </summary>
+        public bool Call(double now)
+        {
+            if (!placed || Mood != HelperMood.Walks && Mood != HelperMood.Butts)
+                return false;
+            comesFrom = now;
+            buttsFrom = null;
+            order = null;
+            Target = null;
+            flownThrough.Clear();
+            return true;
+        }
+
+        /// <summary>
         /// Goes on by dt seconds, to the time now. mobs: all near by, where the Host has them, each with its number: the
         /// same for a boss and its Boss Part. others: those of the same player, each of which it leaves its own Mob, if
-        /// there are enough.
+        /// there are enough. isShut: where a shut door is, which stops it on its way to a call.
         /// </summary>
         public HelperStep Step(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
-            HelperErrand? errand = null, IReadOnlyList<Helper> others = null)
+            HelperErrand? errand = null, IReadOnlyList<Helper> others = null, Func<Spot, bool> isShut = null)
         {
             arrived = stuckOnErrand = false;
             var hits = new List<(int, int)>();
@@ -355,8 +379,9 @@ namespace Lantern.Rules
             sits = owner.Fallen;
             if (owner.Fallen)
             {
-                // An order ends when you fall, also one it is flying away from.
+                // An order ends when you fall, also one it is flying away from. So does a call.
                 order = null;
+                comesFrom = null;
                 if (!placed)
                     return new HelperStep(false, hits);
             }
@@ -389,6 +414,11 @@ namespace Lantern.Rules
             {
                 Steam(world, owner, now);
                 steamed = true;
+            }
+            else if (comesFrom != null)
+            {
+                Come(world, owner.Body, mobs, now, dt, hits, isShut);
+                return new HelperStep(steamed, hits, comes: true);
             }
             else
                 steamed |= Act(world, owner, mobs, now, dt, hits, errand, others);
@@ -555,10 +585,7 @@ namespace Lantern.Rules
                 float step = (float)(time / steps);
                 stopped = !Across(world, flightX * step);
                 stopped |= !Up(world, flightY * step);
-                foreach ((int Mob, Body Body) one in mobs)
-                    if (one.Body.Overlaps(X - Kind.Width / 2f, Y - Kind.Height / 2f, X + Kind.Width / 2f, Y + Kind.Height / 2f)
-                        && flownThrough.Add(one.Mob))
-                        hits.Add((one.Mob, Kind.KickDamage));
+                Through(mobs, hits, Kind.KickDamage);
             }
             if (stopped || now >= fliesUntil - Same)
             {
@@ -566,6 +593,47 @@ namespace Lantern.Rules
                 upSpeed = 0f;
                 grounded = false;
             }
+            GotOn(now);
+        }
+
+        // Whom it touches now, each once on this flight.
+        private void Through(IReadOnlyList<(int Mob, Body Body)> mobs, List<(int, int)> hits, int damage)
+        {
+            foreach ((int Mob, Body Body) one in mobs)
+                if (Touches(one.Body) && flownThrough.Add(one.Mob))
+                    hits.Add((one.Mob, damage));
+        }
+
+        private bool Touches(Body body) =>
+            body.Overlaps(X - Kind.Width / 2f, Y - Kind.Height / 2f, X + Kind.Width / 2f, Y + Kind.Height / 2f);
+
+        // Straight at the middle of its player, wherever they are by then, until it touches them or something stops it.
+        private void Come(World world, Body owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt, List<(int, int)> hits,
+            Func<Spot, bool> isShut)
+        {
+            int steps = Math.Max(1, (int)Math.Ceiling(dt / Longest - Same));
+            float most = (float)(ThreadMoves.Calls * dt / steps);
+            bool isOver = Touches(owner);
+            for (int i = 0; i < steps && !isOver; i++)
+            {
+                float across = owner.X - X, up = owner.Y - Y, away = Away(owner), part = away > most ? most / away : 1f;
+                if (across != 0f)
+                    FacesLeft = across < 0f;
+                if (isShut != null && isShut(new Spot((int)Math.Floor(X + across * part + Math.Sign(across) * Kind.Width / 2f), (int)Math.Floor(Y + up * part))))
+                    break;
+                isOver = !Across(world, across * part);
+                isOver |= !Up(world, up * part);
+                Through(mobs, hits, Kind.Damage);
+                isOver |= Touches(owner);
+                if (!isOver && i == steps - 1)
+                {
+                    GotOn(now);
+                    return;
+                }
+            }
+            comesFrom = null;
+            upSpeed = 0f;
+            grounded = false;
             GotOn(now);
         }
 
@@ -687,6 +755,7 @@ namespace Lantern.Rules
             order = null;
             buttsFrom = null;
             fliesUntil = null;
+            comesFrom = null;
             GotOn(now);
         }
     }

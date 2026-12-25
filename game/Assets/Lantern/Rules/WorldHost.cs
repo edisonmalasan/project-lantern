@@ -107,6 +107,9 @@ namespace Lantern.Rules
             public ThreadEnd Thread;
             // The door whose card they have open.
             public RoomWatch Watch;
+            // The last that ended, and when.
+            public ThreadEnd ThreadBefore;
+            public double ThreadEnded;
             public int ThreadNumber;
             // From when on they may tie one again after a cut, from when on a thread may be tied to them, and until when
             // they are pulled at the longest.
@@ -281,6 +284,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
@@ -314,6 +318,7 @@ namespace Lantern.Rules
                 return;
             guests.Remove(player);
             StopWatching(guest);
+            LeaveCamels(player);
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
@@ -323,9 +328,12 @@ namespace Lantern.Rules
                 ownHits.Remove(hit);
             Weapons.Flames.Forget(player);
             fires.Forget(player);
+            jars.Forget(player);
             leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
             ForgetLoads(player);
+            LetGoOfTakenBy(player);
+            RemoveRollersOf(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -396,14 +404,19 @@ namespace Lantern.Rules
             TendJelly();
             TendSand();
             TendSpins();
+            TendTaken();
+            TendJars(passed);
             StepHelpers(passed);
             StepUncles();
             StepBells(passed);
             StepMoths();
+            FlashLamps();
             StepLeaps();
             StepBalls();
+            StepRollers();
             StepIce();
             StepFires();
+            TellMarks();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();
@@ -527,6 +540,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
@@ -579,7 +593,7 @@ namespace Lantern.Rules
         }
 
         // Whoever lets go must always be able to.
-        private static bool IsFree(MessageKind kind) => kind == MessageKind.LetGo || kind == MessageKind.ShakeOff
+        private static bool IsFree(MessageKind kind) => kind == MessageKind.LetGo || kind == MessageKind.ShakeOff || kind == MessageKind.EscapeNoose
             || kind == MessageKind.BreakOff || kind == MessageKind.StopHeal || kind == MessageKind.StopPassing || kind == MessageKind.Here
             || kind == MessageKind.StopWatching;
 
@@ -813,6 +827,12 @@ namespace Lantern.Rules
                 {
                     ThreadEnd end = Messages.ReadPulled(r, tap: true);
                     return asked => Pull(asked, end);
+                }
+                case MessageKind.EscapeNoose:
+                {
+                    int id = r.ReadInt32();
+                    double since = Messages.ReadTime(r);
+                    return asked => EscapeNoose(asked, id, since);
                 }
                 case MessageKind.ShakeOff:
                     return ShakeOff;

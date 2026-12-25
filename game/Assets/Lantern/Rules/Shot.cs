@@ -24,7 +24,7 @@ namespace Lantern.Rules
         {
             Blow = blow;
             Power = power;
-            Path = new ShotPath(blow.X, blow.Y, blow.DirX, blow.DirY, power.Speed, power.Falls);
+            Path = new ShotPath(blow, power);
             X = blow.X;
             Y = blow.Y;
         }
@@ -45,7 +45,7 @@ namespace Lantern.Rules
         /// <summary>Whether it is on this target now. A big flame is as large as a player.</summary>
         public bool Strikes(Body target) => Blow.IsBig
             ? target.Overlaps(X - BigSpark.FlameWide / 2, Y - BigSpark.FlameHigh / 2, X + BigSpark.FlameWide / 2, Y + BigSpark.FlameHigh / 2)
-            : target.Touches(X, Y, WeaponHost.TargetRadius);
+            : target.Touches(X, Y, Power.Round);
 
         /// <summary>Takes it on until it has flown this long; never back.</summary>
         public void FlyTo(World world, double age)

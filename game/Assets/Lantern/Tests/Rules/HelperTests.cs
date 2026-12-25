@@ -865,6 +865,143 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HelperMood.Sits, kettle.Mood);
         }
 
+        // ---- A tap of the thread calls it (slice 0 of ticket-land-weapons.md)
+
+        // The Kettle, sent to 27.5 and there.
+        private void SentAway()
+        {
+            Called();
+            kettle.Order(new Spot(27, 1), now);
+            Run(1.5);
+            AssertAt(27.5f);
+        }
+
+        [Test]
+        public void CalledItFliesStraightToItsPlayerAndHitsEachOnTheWayOnce()
+        {
+            string thread = Regex.Match(Sheets.Read("docs/sandbox/first-weapons.md"), @"flies to you and hits each Mob on the way for (\d+)").Groups[1].Value;
+            Assert.AreEqual((18f, 6f), (ThreadMoves.Calls, ThreadMoves.CallsFrom));
+            SentAway();
+            mobs.Add((7, At(24.5f)));
+            mobs.Add((8, At(23f)));
+            // Over its way.
+            mobs.Add((9, At(23f, 2.5f)));
+            double began = now;
+
+            Assert.IsTrue(kettle.Call(now));
+            Assert.AreEqual((HelperMood.Comes, began, (Spot?)null), (kettle.Mood, kettle.Since, kettle.SentTo));
+            Assert.IsFalse(kettle.Call(now), "it comes already");
+            Run(0.2);
+            AssertAt(27.5f - 3.6f);
+            Assert.IsTrue(kettle.FacesLeft);
+            Until(() => kettle.Mood != HelperMood.Comes, 1);
+
+            // Until the two bodies touch: 6.2 Blocks.
+            Assert.AreEqual(6.2 / 18, now - began, 0.03);
+            AssertAt(21.3f, within: 0.3f);
+            int damage = int.Parse(thread);
+            CollectionAssert.AreEqual(new[] { (7, damage), (8, damage) }, hits);
+            Assert.IsEmpty(steams);
+        }
+
+        [Test]
+        public void ItFliesToWhereItsPlayerIsByThen()
+        {
+            SentAway();
+            kettle.Call(now);
+            for (int i = 0; i < 100 && kettle.Mood == HelperMood.Comes; i++)
+            {
+                owner = At(20.5f, 1 + i * 0.2f);
+                Step();
+            }
+            Assert.IsTrue(Math.Abs(owner.X - kettle.X) < (owner.Width + kettle.Body.Width) / 2 && Math.Abs(owner.Y - kettle.Y) < (owner.Height + kettle.Body.Height) / 2, $"at {kettle.X}, {kettle.Y}");
+            Assert.Greater(kettle.Y, 3.5f);
+            float high = kettle.Y;
+            Run(0.3);
+            Assert.Less(kettle.Y, high, "Nothing carries it any longer.");
+        }
+
+        [Test]
+        public void TheFirstCoverEndsTheCall([Values] bool isADoor)
+        {
+            SentAway();
+            if (!isADoor)
+                Wall(24, 5);
+            mobs.Add((7, At(23f)));
+            kettle.Call(now);
+            for (int i = 0; i < 50 && kettle.Mood == HelperMood.Comes; i++)
+            {
+                now += Tick;
+                hits.AddRange(kettle.Step(world, new HelperOwner(owner, left), mobs, now, Tick, isShut: spot => isADoor && spot.X == 24).Hits);
+            }
+            Assert.AreNotEqual(HelperMood.Comes, kettle.Mood);
+            Assert.IsEmpty(hits);
+            AssertAt(25.4f, within: 0.4f);
+            Assert.GreaterOrEqual(kettle.X, 25.39f);
+        }
+
+        [Test]
+        public void OnlyOneThatWalksOrFightsHearsTheCall()
+        {
+            kettle = helpers.Call(Anna, HelperKind.WalkingKettle);
+            Assert.IsFalse(kettle.Call(now), "not out yet");
+            Called();
+            mobs.Add((7, At(18.4f)));
+            Until(() => kettle.Mood == HelperMood.Butts);
+            Assert.IsTrue(kettle.Call(now));
+            Until(() => kettle.Mood != HelperMood.Comes, 1);
+
+            Boil();
+            Assert.IsFalse(kettle.Call(now), "it boils");
+            Assert.AreEqual(HelperMood.Whistles, kettle.Mood);
+            kettle.Kick(1f, 0f, now);
+            Assert.IsFalse(kettle.Call(now), "it was kicked");
+            Assert.AreEqual(HelperMood.Flies, kettle.Mood);
+            fallen = true;
+            Run(1);
+            Assert.IsFalse(kettle.Call(now), "it sits by a Ghost");
+            Assert.AreEqual(HelperMood.Sits, kettle.Mood);
+        }
+
+        [Test]
+        public void AFallEndsTheCallOnTheSpotAndSoDoesSteam()
+        {
+            SentAway();
+            kettle.Call(now);
+            Run(0.1);
+            fallen = true;
+            Step();
+            float there = kettle.X;
+            Assert.AreEqual(HelperMood.Sits, kettle.Mood);
+            Run(1);
+            fallen = false;
+            Step();
+            Assert.AreNotEqual(HelperMood.Comes, kettle.Mood, "It does not go on after that.");
+            AssertAt(there, within: 0.3f);
+
+            owner = At(20.5f);
+            kettle.Call(now);
+            owner = At(50.5f);
+            Step();
+            Assert.AreEqual((1, HelperMood.Walks), (steams.Count, kettle.Mood));
+            AssertAt(49.5f);
+        }
+
+        [Test]
+        public void EachCallHitsAnew()
+        {
+            for (int call = 1; call <= 2; call++)
+            {
+                mobs.Clear();
+                hits.Clear();
+                SentAway();
+                mobs.Add((7, At(24.5f)));
+                kettle.Call(now);
+                Until(() => kettle.Mood != HelperMood.Comes, 1);
+                Assert.AreEqual(1, hits.Count, $"call {call}");
+            }
+        }
+
         [Test]
         public void ABlockPutWhereItSitsDoesNotSteamItAfterAGhost()
         {

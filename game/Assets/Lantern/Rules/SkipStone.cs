@@ -89,12 +89,14 @@ namespace Lantern.Rules
             Power power = Weapon.NineSkips.Of(1);
             Thrower = thrown.Player;
             Use = thrown.Use;
-            Speed = power.Speed;
+            var path = new ShotPath(thrown, power);
+            // On a swing it leaves as fast as both together. Its hops and bats never go by less than its own.
+            Speed = Math.Max(power.Speed, (float)Math.Sqrt((double)path.SpeedX * path.SpeedX + (double)path.SpeedY * path.SpeedY));
             falls = power.Falls;
             facesLeft = thrown.FacesLeft;
             touched = thrown.Time;
             flights.Add((thrown.Player, thrown.Time));
-            arcs.Add(new Arc { Time = thrown.Time, X = thrown.X, Y = thrown.Y, SpeedX = wayX * Speed, SpeedY = wayY * Speed,
+            arcs.Add(new Arc { Time = thrown.Time, X = thrown.X, Y = thrown.Y, SpeedX = path.SpeedX, SpeedY = path.SpeedY,
                 Falls = falls });
         }
 

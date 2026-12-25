@@ -1490,9 +1490,7 @@ namespace Lantern.Tests.Rules
             Bad(24, 37, 2);
             Bad(26, 0, 0);
             Bad(26, 0, 33);
-            Bad(26, 14, 0);
-            Bad(26, 14, 5);
-            Bad(26, 20, never);
+            Bad(26, 23, never);
             foreach (int at in new[] { 16, 20, 24, 28 })
                 Bad(27, at, nan);
             Bad(27, 24, new byte[8]);
@@ -1502,6 +1500,9 @@ namespace Lantern.Tests.Rules
             Bad(28, 0, 5);
             Bad(28, 9, (byte)(CellSide.Slope + 1));
             Bad(31, 4, never);
+            // On nothing, and on what has no name: they have no part, the byte after the number of a Mob.
+            foreach (byte on in new byte[] { 0, (byte)(HitOn.Roller + 1) })
+                host.Hear(1, good[26].Take(32).Append(on).Concat(good[26].Skip(33).Take(4)).Concat(good[26].Skip(38)).ToArray());
             // A list whose length is right and whose count is not.
             host.Hear(1, good[26].Take(15).Append((byte)0).ToArray());
             host.Hear(1, good[26].Take(15).Append((byte)33).Concat(Enumerable.Range(0, 33).SelectMany(i => good[26].Skip(16))).ToArray());
@@ -1568,13 +1569,16 @@ namespace Lantern.Tests.Rules
             }
             foreach ((byte kind, int place, byte wrong) in new (byte, int, byte)[]
             {
-                (97, 1, 0), (97, 1, 12), (97, 6, 0), (97, 6, 12), (103, 13, 2), (103, 14, 2), (103, 14, 0xFE), (101, 1, 0), (101, 1, 5), (96, 29, 12)
+                (97, 1, 0), (97, 1, 12), (97, 6, 0), (97, 6, 12), (103, 13, 2), (103, 14, 2), (103, 14, 0xFE), (96, 32, 12)
             })
             {
                 var message = (byte[])all[kind].Clone();
                 message[place] = wrong;
                 reed.Guest.Hear(message);
             }
+            // Nothing opened, and what has no name: they have no part, the byte after the number of a Mob. All else is as it should be.
+            foreach (byte on in new byte[] { 0, (byte)(HitOn.Roller + 1) })
+                reed.Guest.Hear(new byte[] { 101, on }.Concat(all[101].Skip(2).Take(4)).Concat(all[101].Skip(7)).ToArray());
             Assert.AreEqual(0, events);
             AssertTheSameStands(reed);
             foreach (byte[] message in all.Values)

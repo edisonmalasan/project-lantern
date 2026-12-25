@@ -15,8 +15,8 @@ new = 'HandStyle.Candle or HandStyle.Hang;'
 [[break]]
 name = "its hit is a swing's"
 file = "game/Assets/Lantern/Rules/Weapon.cs"
-old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw =>'
-new = 'HandStyle.Candle or HandStyle.Hang or HandStyle.Throw =>'
+old = 'HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw or HandStyle.Roll =>'
+new = 'HandStyle.Candle or HandStyle.Hang or HandStyle.Throw or HandStyle.Roll =>'
 
 [[break]]
 name = "it falls on its way"

@@ -16,7 +16,10 @@ namespace Lantern.Rules
         /// <summary>One of several parts of a boss, such as what bulges out of him.</summary>
         BossPart = 6,
         /// <summary>The tip of a trailing bandage, for a tap only.</summary>
-        LooseEnd = 7
+        LooseEnd = 7,
+        CamelHead = 8,
+        /// <summary>A Helper that walks. It is only tapped, which calls it: no thread stays tied to it.</summary>
+        Helper = 9
     }
 
     /// <summary>The other end of a player's thread, so that every PC finds the same one.</summary>
@@ -27,9 +30,9 @@ namespace Lantern.Rules
         public readonly Spot Spot;
         /// <summary>Of a Block.</summary>
         public readonly CellSide Side;
-        /// <summary>The number of a player, also of a lamp's owner, of a Mob, or of a boss.</summary>
+        /// <summary>The number of a player, also of a lamp's or a Helper's owner, of a Mob, or of a boss.</summary>
         public readonly int Id;
-        /// <summary>Of a boss: which part, BossPart.Number.</summary>
+        /// <summary>Of a boss: which part, BossPart.Number. Of a Helper: which of its owner's, Helper.Number.</summary>
         public readonly byte Part;
 
         private ThreadEnd(ThreadTo to, Spot spot, CellSide side, int id, byte part = 0)
@@ -49,11 +52,15 @@ namespace Lantern.Rules
 
         public static ThreadEnd OnMob(int mob) => new ThreadEnd(ThreadTo.Mob, default, default, mob);
 
+        public static ThreadEnd OnCamelHead(int mob) => new ThreadEnd(ThreadTo.CamelHead, default, default, mob);
+
         public static ThreadEnd OnLooseEnd(int mob) => new ThreadEnd(ThreadTo.LooseEnd, default, default, mob);
 
         public static ThreadEnd OnLamp(int player) => new ThreadEnd(ThreadTo.Lamp, default, default, player);
 
         public static ThreadEnd OnBossPart(int boss, byte part) => new ThreadEnd(ThreadTo.BossPart, default, default, boss, part);
+
+        public static ThreadEnd OnHelper(int owner, byte number = 0) => new ThreadEnd(ThreadTo.Helper, default, default, owner, number);
 
         public bool IsNothing => To == ThreadTo.Nothing;
 
@@ -69,6 +76,7 @@ namespace Lantern.Rules
             ThreadTo.Block => $"the {Side} of the Block at {Spot}",
             ThreadTo.Object => $"the object at {Spot}",
             ThreadTo.BossPart => $"part {Part} of boss {Id}",
+            ThreadTo.Helper => $"Helper {Part} of player {Id}",
             _ => $"{To} {Id}"
         };
     }

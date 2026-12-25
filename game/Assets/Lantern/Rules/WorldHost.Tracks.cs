@@ -111,7 +111,7 @@ namespace Lantern.Rules
                         chosen = id;
                         break;
                     }
-            if (pack.Attacker != 0 || chosen != 0 || waiting && ground || pack.Members.Any(id => MobsThere[id].Act == MobAct.Rests))
+            if (pack.Attacker != 0 || chosen != 0 || waiting && ground || pack.Members.Any(id => MobsThere[id].Act is MobAct.Rests or MobAct.InJar or MobAct.Along))
                 pack.BlockedSince = null;
             else if (WaitForGround(pack))
                 return;
@@ -240,15 +240,15 @@ namespace Lantern.Rules
                 return Array.Empty<int>();
             Mob line = Mob.Of(MobKind.NobodysTracks);
             var there = MobsThere.Ids.Select(id => MobsThere[id]).ToList();
-            var bodies = there.Select(it => it.Room).ToList();
+            var bodies = new List<Body>();
             var lit = lamps.ToList();
             var pack = new List<MobState>();
             foreach (Spot at in places)
             {
                 Body body = line.BodyAt(at);
                 if (!SandGulp.StandsOnLoose(world, line, at)
-                    || !MobSpawning.MayComeAt(world, body, players, bodies, lit)
-                    || bodies.Any(other => other.Overlaps(body.X - line.Width / 2, at.Y, body.X + line.Width / 2, at.Y + line.Height))
+                    || !MobSpawning.MayComeAt(world, body, players, near => ForSpawn(near).Concat(bodies), lit)
+                    || there.Select(it => it.Room).Concat(bodies).Any(other => other.Overlaps(body.X - line.Width / 2, at.Y, body.X + line.Width / 2, at.Y + line.Height))
                     || players.Any(player => MobSpawning.IsNear(player.Body, body)
                         && there.Any(it => it.Kind == line.Kind && MobSpawning.IsNear(player.Body, it.Room))))
                     return Array.Empty<int>();

@@ -234,6 +234,7 @@ old = '''
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
@@ -241,6 +242,7 @@ old = '''
 new = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
@@ -253,6 +255,7 @@ old = '''
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
@@ -260,6 +263,7 @@ old = '''
 new = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllRollers(guest);
             TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);

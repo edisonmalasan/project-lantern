@@ -23,7 +23,9 @@ Messages.Write(writer, said);
 [[break]]
 name = "a break-off is told though it was none"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (Weapons.Stopped(asked.Player, use))'
+old = '''
+if (!Weapons.Stopped(asked.Player, use))
+                return;'''
 new = 'Weapons.Stopped(asked.Player, use);'
 
 [[break]]
@@ -658,6 +660,18 @@ old = '''
 if (on == 0)
                 throw new InvalidDataException("A hit is on something.");'''
 new = ''
+
+[[break]]
+name = "a hit is on what has no name"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, (int)HitOn.Roller)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "perhaps there is a Spot"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadSpotOrNone(BinaryReader reader) => PackedRecord.ReadYesOrNo(reader)'
+new = 'ReadSpotOrNone(BinaryReader reader) => reader.ReadByte() != 0'
 
 [[break]]
 name = "an empty list of hits"

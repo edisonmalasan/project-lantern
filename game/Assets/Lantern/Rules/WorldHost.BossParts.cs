@@ -100,6 +100,7 @@ namespace Lantern.Rules
         private void ForgetPart(BossThere there, byte part)
         {
             Weapons.Doors.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);
+            Weapons.Marks.Gone(HitTarget.BossPart(there.Now.Boss, part));
             ForgetStop(HitTarget.BossPart(there.Now.Boss, part));
             fires.Out(HitTarget.BossPart(there.Now.Boss, part));
             LosePart(there, part);

@@ -602,7 +602,7 @@ namespace Lantern.Tests.Rules
             Bad(16, BitConverter.GetBytes(float.NaN));
             Bad(20, BitConverter.GetBytes(float.PositiveInfinity));
             Bad(24, 2);
-            Bad(25, 5);
+            Bad(25, 6);
             Bad(26, BitConverter.GetBytes(double.NaN));
             Bad(35, 2);
             Assert.AreEqual(at, friend.Guest.HelpersAt);

@@ -41,6 +41,8 @@ namespace Lantern.Rules
                 lines.Add(new LootLine(mob.Special, 1, 1, Odds.Always));
             else
                 lines.Add(new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity), Counter.Mob(mob.Special)));
+            if (mob.OtherSpecial != ItemKind.None)
+                lines.Add(new LootLine(mob.OtherSpecial, 1, 1, Odds.OfSpecial(Item.Of(mob.OtherSpecial).Rarity), Counter.Mob(mob.OtherSpecial)));
             return lines;
         }
 

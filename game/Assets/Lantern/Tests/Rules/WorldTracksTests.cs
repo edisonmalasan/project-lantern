@@ -329,6 +329,24 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(Mobs.Ids);
         }
 
+        [TestCase(MobAct.InJar)]
+        [TestCase(MobAct.Along)]
+        public void TracksDoNotLeaveWhileOneOfThemIsHeld(MobAct held)
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(1, 173) };
+            for (int x = 172; x <= 174; x++)
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Timber);
+            host.StepTracks(players, turns);
+            Play(7.96);
+            Mobs.Set(pack[0], Mobs[pack[0]].Doing(held, now));
+            Play(0.08);
+            host.StepTracks(players, turns);
+            CollectionAssert.IsSubsetOf(pack, Mobs.Ids.ToArray());
+        }
+
         [Test]
         public void TheLastOfTheTracksWaitsAtTenForSixSecondsBeforeClosing()
         {

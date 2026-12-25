@@ -1,0 +1,600 @@
+# What a thread adds to a weapon (slice 0 of ticket 2j, #64). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "Steel counts a thread that is gone"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''end.Equals(before) && at < ended);'''
+new = '''end.Equals(before) && at <= ended);'''
+
+[[break]]
+name = "Steel forgets a thread that ended while the use was on its way"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''(end.Equals(now) || end.Equals(before) && at < ended)'''
+new = '''end.Equals(now)'''
+
+[[break]]
+name = "three tenths are over at their last moment"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''at <= ended + ThreadMoves.Lately + 1e-6'''
+new = '''at < ended + ThreadMoves.Lately - 1e-6'''
+
+[[break]]
+name = "a shot takes it along for longer"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''Lately = 0.3;'''
+new = '''Lately = 0.32;'''
+
+[[break]]
+name = "any thread will do"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''!end.IsNothing && (end.Equals(now)'''
+new = '''!end.IsNothing && (!now.IsNothing'''
+
+[[break]]
+name = "Steel too counts just after letting go"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''of == WeaponClass.Steel ? isLive'''
+new = '''of == WeaponClass.Steel ? isLately'''
+
+[[break]]
+name = "a shot only while they hang"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''of == WeaponClass.Shot && isLately'''
+new = '''of == WeaponClass.Shot && isLive'''
+
+[[break]]
+name = "every weapon takes the speed"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''of == WeaponClass.Shot && isLately'''
+new = '''isLately'''
+
+[[break]]
+name = "a speed that is no number counts"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''!counts || !double.IsFinite(speed)'''
+new = '''!counts'''
+
+[[break]]
+name = "there is no fastest"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''speed > Fastest ? Fastest / speed : 1'''
+new = '''1'''
+
+[[break]]
+name = "Steel does twice as much at the fastest"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''speed / (2 * Fastest)'''
+new = '''speed / Fastest'''
+
+[[break]]
+name = "halves go down"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = ''' + 0.5 + 1e-4'''
+new = ''' + 0.4999'''
+
+[[break]]
+name = "the bow flies as fast as it likes"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''0.85f, 6f, fastest: 45f)'''
+new = '''0.85f, 6f)'''
+
+[[break]]
+name = "a stone flies as fast as it likes"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''0f, 40f, fastest: SkipStone.Fastest'''
+new = '''0f, 40f'''
+
+[[break]]
+name = "no swing throws a shot"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = '''if (blow.MovesX == 0 && blow.MovesY == 0)'''
+new = '''if (true)'''
+
+[[break]]
+name = "only across"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = '''(double)SpeedY + blow.MovesY'''
+new = '''(double)SpeedY'''
+
+[[break]]
+name = "a stone that drops never hops on"
+file = "game/Assets/Lantern/Rules/SkipStone.cs"
+old = '''Speed = Math.Max(power.Speed, (float)'''
+new = '''Speed = Math.Max(0, (float)'''
+
+[[break]]
+name = "a shot does more with the speed"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''weapon.Class == WeaponClass.Steel ? ThreadMoves'''
+new = '''weapon.Class != WeaponClass.Flock ? ThreadMoves'''
+
+[[break]]
+name = "the Host remembers no thread that ended"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            guest.ThreadBefore = was;
+'''
+new = ''''''
+
+[[break]]
+name = "the Host does not know when it ended"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''guest.ThreadEnded = clock;'''
+new = '''guest.ThreadEnded = double.PositiveInfinity;'''
+
+[[break]]
+name = "their PC forgets what they let go of"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''                heldBefore = Held;'''
+new = '''                heldBefore = default;'''
+
+[[break]]
+name = "their PC counts it for ever"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''sinceLetGo <= ThreadMoves.Lately'''
+new = '''sinceLetGo <= 9'''
+
+[[break]]
+name = "the others do not hear the speed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''reader.ReadSingle(), movesY = thread.IsNothing'''
+new = '''reader.ReadSingle() * 0, movesY = thread.IsNothing'''
+
+[[break]]
+name = "a call is slower"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''Calls = 18;'''
+new = '''Calls = 16;'''
+
+[[break]]
+name = "a call reaches further"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''CallsFrom = 6,'''
+new = '''CallsFrom = 6.1f,'''
+
+[[break]]
+name = "it hears a call while it boils or sits"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''!placed || Mood != HelperMood.Walks && Mood != HelperMood.Butts'''
+new = '''!placed || comesFrom != null'''
+
+[[break]]
+name = "it hears a call before it is out"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''!placed || Mood'''
+new = '''false || Mood'''
+
+[[break]]
+name = "it goes back to its order after a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            buttsFrom = null;
+            order = null;
+            Target = null;
+            flown'''
+new = '''
+            buttsFrom = null;
+            Target = null;
+            flown'''
+
+[[break]]
+name = "a second call hits nobody again"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            Target = null;
+            flownThrough.Clear();'''
+new = '''            Target = null;'''
+
+[[break]]
+name = "a fall does not end a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+                order = null;
+                comesFrom = null;
+'''
+new = '''
+                order = null;
+'''
+
+[[break]]
+name = "steam does not end a call"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+            fliesUntil = null;
+            comesFrom = null;'''
+new = '''            fliesUntil = null;'''
+
+[[break]]
+name = "on a call it hits as when it is kicked"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''Through(mobs, hits, Kind.Damage);'''
+new = '''Through(mobs, hits, Kind.KickDamage);'''
+
+[[break]]
+name = "it comes through shut doors"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''isShut != null && isShut('''
+new = '''false && isShut('''
+
+[[break]]
+name = "it bounces along a wall on its way"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+isOver = !Across(world, across * part);
+'''
+new = '''
+isOver = !Across(world, across * part) && false;
+'''
+
+[[break]]
+name = "it flies into its player"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+                isOver |= Touches(owner);
+'''
+new = '''
+                isOver |= away <= most;
+'''
+
+[[break]]
+name = "a called mouse bites things off"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = '''Fetches && !step.Comes'''
+new = '''Fetches'''
+
+[[break]]
+name = "a Helper can be held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                case ThreadTo.Helper:
+                    return Refusal.HoldsNoThread;'''
+new = '''
+                case ThreadTo.Helper:
+                    return Refusal.None;'''
+
+[[break]]
+name = "anybody calls it"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''end.Id != asked.Player || HelperAt'''
+new = '''HelperAt'''
+
+[[break]]
+name = "the Host calls it from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''IsWithin(ThreadMoves.CallsFrom + MobBehind + Hair,'''
+new = '''IsWithin(99,'''
+
+[[break]]
+name = "the Host allows nothing for the delay"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''ThreadMoves.CallsFrom + MobBehind + Hair'''
+new = '''ThreadMoves.CallsFrom + Hair'''
+
+[[break]]
+name = "their PC holds a Helper"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+end.To == ThreadTo.Helper)
+                return Refusal.HoldsNoThread;'''
+new = '''
+false)
+                return Refusal.HoldsNoThread;'''
+
+[[break]]
+name = "their PC calls through a wall"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''CellCast.First(World, player.X, player.Y, helper.X, helper.Y, 0, platformsStop: false) != null'''
+new = '''false'''
+
+[[break]]
+name = "their PC calls a friend's"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''end.Id != Player || !helpersOut'''
+new = '''!helpersOut'''
+
+[[break]]
+name = "every mouse is the first"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''one.Number == end.Part);'''
+new = '''one.Number == 0);'''
+
+[[break]]
+name = "a light runs slower"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''Speed = 22;'''
+new = '''Speed = 20;'''
+
+[[break]]
+name = "a light needs a better aim"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''Along = 20;'''
+new = '''Along = 19;'''
+
+[[break]]
+name = "a flame leaps further from a hook"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''FromHook = 3,'''
+new = '''FromHook = 3.5f,'''
+
+[[break]]
+name = "a flame leaps no further from a friend"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''FromFriend = 5;'''
+new = '''FromFriend = 3;'''
+
+[[break]]
+name = "a note strikes further round"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''Round = 1.5f;'''
+new = '''Round = 2;'''
+
+[[break]]
+name = "a flame is stopped by its own hook"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''Before = 0.1f;'''
+new = '''Before = 0;'''
+
+[[break]]
+name = "a Big Spark runs along the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''!blow.IsBig && Weapon'''
+new = '''Weapon'''
+
+[[break]]
+name = "a note does not run along the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = ''' || style == HandStyle.Once)'''
+new = ''')'''
+
+[[break]]
+name = "no aim is the wrong aim"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''wayX == 0f && wayY == 0f || (double)'''
+new = '''(double)'''
+
+[[break]]
+name = "it runs to where they stand"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''if (toX == 0f && toY == 0f)'''
+new = '''if (false)'''
+
+[[break]]
+name = "the note strikes a boss and his part"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''.GroupBy(one => one.Target.Enemy)'''
+new = '''.GroupBy(one => one.Target)'''
+
+[[break]]
+name = "of a boss and his part as near the note strikes the boss"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''
+Away(one.Body)).ThenBy(one => one.Target.On == HitOn.BossPart ? 0 : 1)
+                    .GroupBy'''
+new = '''
+Away(one.Body)).ThenBy(one => one.Target.On == HitOn.BossPart ? 1 : 0)
+                    .GroupBy'''
+
+[[break]]
+name = "a flame leaps from a Mob that it is tied to"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''IsOnABody(blow.Thread) && !hasLetGo'''
+new = '''false'''
+
+[[break]]
+name = "a flame hits the Mob though they let go"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''IsOnABody(blow.Thread) && !hasLetGo'''
+new = '''IsOnABody(blow.Thread)'''
+
+[[break]]
+name = "from a friend whom they let go it still leaps five"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''ThreadTo.Player && !hasLetGo'''
+new = '''ThreadTo.Player'''
+
+[[break]]
+name = "a flame leaps to a snare"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''one.Target.On != HitOn.Snare && '''
+new = ''''''
+
+[[break]]
+name = "a flame leaps through Blocks"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''platformsStop: false) == null)'''
+new = '''platformsStop: false) is var _)'''
+
+[[break]]
+name = "a flame leaps to anybody near"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''.OrderBy(one => Away(one.Body)).ThenBy(one => one.Target.On == HitOn.BossPart ? 0 : 1).Select'''
+new = '''.Select'''
+
+[[break]]
+name = "any part of the boss is the one on the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = ''' && target.Part == end.Part'''
+new = ''''''
+
+[[break]]
+name = "any boss is the one on the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = '''target.On == HitOn.BossPart && target.Number == end.Id'''
+new = '''target.On == HitOn.BossPart'''
+
+[[break]]
+name = "a Spark runs along a thread that they let go"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''isLive && ThreadSpark'''
+new = '''ThreadSpark'''
+
+[[break]]
+name = "every Spark runs along the thread"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = '''isLive && ThreadSpark.MayRun(said)'''
+new = '''isLive'''
+
+[[break]]
+name = "what struck there needs the end again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''
+            if (made.Struck.Count > 0)
+                return made.End;
+'''
+new = ''''''
+
+[[break]]
+name = "a hook must stay to the end"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''return made.End ??= now;'''
+new = '''return now;'''
+
+[[break]]
+name = "a light goes on though they and its friend are gone"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''return now == null ? null : made.End ?? now;'''
+new = '''return made.End ?? now;'''
+
+[[break]]
+name = "let go it still goes after the Mob"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''made.End ?? now;'''
+new = '''now;'''
+
+[[break]]
+name = "let go it still may hit only the Mob"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''
+                    made.HasLetGo = true;
+'''
+new = ''''''
+
+[[break]]
+name = "a flame hits many at its end"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = ''' || isFlame && made.Struck.Count > 0'''
+new = ''''''
+
+[[break]]
+name = "a note strikes the same again"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''made.Struck.Contains((0, enemy)) || '''
+new = ''''''
+
+[[break]]
+name = "a broken-off light hits"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''made.Stopped || '''
+new = ''''''
+
+[[break]]
+name = "a light hits long after"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''made.Arrived <= now - Keep || '''
+new = ''''''
+
+[[break]]
+name = "a light has pieces"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = ''' || hit.Piece != 0'''
+new = ''''''
+
+[[break]]
+name = "the Host lets a flame leap from the Mob on the thread"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''!isFlame || !ThreadSpark.IsOnABody(thread) || made.HasLetGo || ThreadSpark.IsTiedTo(thread, hit.Target)'''
+new = '''true'''
+
+[[break]]
+name = "the Host forgets how far a friend carries it"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''thread.To == ThreadTo.Player ? ThreadSpark.FromFriend : '''
+new = ''''''
+
+[[break]]
+name = "the Host lets a note strike as far as a flame leaps"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''!isFlame ? ThreadSpark.Round : '''
+new = ''''''
+
+[[break]]
+name = "a light is there at once"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''Gap(there, made.Blow.X, made.Blow.Y) <= ran + Beyond && '''
+new = ''''''
+
+[[break]]
+name = "a light hits from anywhere"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = ''' && Gap(target, there.X, there.Y) <= reach + Beyond'''
+new = ''''''
+
+[[break]]
+name = "each hit of a note gives Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
+old = '''made.Struck.Count == 0 ? 1 : 0'''
+new = '''1'''
+
+[[break]]
+name = "a flame on a thread sticks"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ''' || ThreadSpark.Runs(made.Blow))'''
+new = ''')'''
+
+[[break]]
+name = "a light on a thread bats"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = '''ThreadSpark.Runs(made.Blow) || '''
+new = ''''''
+
+[[break]]
+name = "a light on a thread sets a flame leaping"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = ''' || ThreadSpark.Runs(made.Blow))'''
+new = ''')'''
+
+[[break]]
+name = "a hook is not kept with the use"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
+'''
+new = ''''''
+
+[[break]]
+name = "to the Mob on the thread it comes from within"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ''' && !ThreadSpark.IsTiedTo(Weapons.BlowOf(asked.Player, hit.Use).Value.Thread, target)'''
+new = ''''''
+
+[[break]]
+name = "nobody hears that they let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            Weapons.ThreadEnded(player, was, WhereIs(was));
+'''
+new = ''''''
+
+[[break]]
+name = "a light goes where they face"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''blow.Towards(endX - blow.X, endY - blow.Y).On(Held, 0, 0)'''
+new = '''blow.On(Held, 0, 0)'''
+
+[[break]]
+name = "a light runs whatever the aim"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = ''' || !ThreadSpark.IsAlong(blow.X, blow.Y, endX, endY, aimX, aimY)'''
+new = ''''''
+
+[[break]]
+name = "their PC takes a Spark for a shot"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = ''' && weapon.Class != WeaponClass.Spark'''
+new = ''''''
+
+[[break]]
+name = "what leaps comes from the player"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''? (there.X, there.Y)'''
+new = '''? (asked.Seen.X, asked.Seen.Y)'''

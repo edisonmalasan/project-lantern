@@ -69,7 +69,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void EveryWeaponThatIsBuiltIsFoundByItsKind()
         {
-            foreach (Weapon weapon in new[] { Weapon.StrayHand, Weapon.Springbow, Weapon.PocketCandle, Weapon.NineSkips, Weapon.LowNote, Weapon.StreetLamp, Weapon.GrumpyBox, Weapon.Doorknocker, Weapon.WalkingKettle, Weapon.PorchLight, Weapon.StayThere, Weapon.TenDrops, Weapon.PondOnAStick, Weapon.LittleUncle, Weapon.SleepyBells, Weapon.ButtonMice })
+            foreach (Weapon weapon in new[] { Weapon.StrayHand, Weapon.Springbow, Weapon.PocketCandle, Weapon.NineSkips, Weapon.LowNote, Weapon.StreetLamp, Weapon.GrumpyBox, Weapon.Doorknocker, Weapon.WalkingKettle, Weapon.PorchLight, Weapon.StayThere, Weapon.TenDrops, Weapon.PondOnAStick, Weapon.LittleUncle, Weapon.SleepyBells, Weapon.ButtonMice, Weapon.BellPull, Weapon.UnderGlass, Weapon.Icicle, Weapon.SnowRoller })
                 Assert.AreSame(weapon, Weapon.Find(weapon.Kind));
             Assert.IsNull(Weapon.Find(ItemKind.Brick));
             Assert.IsNull(Weapon.Find(ItemKind.None));

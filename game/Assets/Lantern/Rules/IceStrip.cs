@@ -74,12 +74,25 @@ namespace Lantern.Rules
         /// What counts is the ground under the middle of the body, or what is nearest to that if it hangs over an edge.
         /// strips: WorldGuest.Ice, or WorldHost.Ice. hasThumbSkates: with them ice is like grass.
         /// </summary>
-        public static bool IsUnder(World world, IEnumerable<IceStrip> strips, Body stands, bool hasThumbSkates = false)
+        public static bool IsUnder(World world, IEnumerable<IceStrip> strips, Body stands, bool hasThumbSkates = false) =>
+            !hasThumbSkates && Ground(world, stands) is (Spot ground, float at)
+            && (world[ground].Kind is BlockKind.Ice or BlockKind.ClearIce || HasStrip(strips, ground, at));
+
+        /// <summary>The same for what grows on ice and snow, whatever they wear: Ice, Clear Ice, Snow or a strip.</summary>
+        public static bool IsInTheCold(World world, IEnumerable<IceStrip> strips, Body stands) =>
+            Ground(world, stands) is (Spot ground, float at)
+            && (world[ground].Kind is BlockKind.Ice or BlockKind.ClearIce or BlockKind.Snow || HasStrip(strips, ground, at));
+
+        /// <summary>Whether it lies on Snow alone, by the same choice.</summary>
+        internal static bool IsOnSnow(World world, Body lies) => Ground(world, lies) is (Spot ground, float _) && world[ground].Kind == BlockKind.Snow;
+
+        // What they stand on nearest to their middle, the left one of two, and where on it that is. Null in the air.
+        private static (Spot Ground, float At)? Ground(World world, Body stands)
         {
             float feet = stands.Y - stands.Height / 2;
             int row = (int)Math.Round(feet);
-            if (hasThumbSkates || Math.Abs(feet - row) > 2 * Body.Touch)
-                return false;
+            if (Math.Abs(feet - row) > 2 * Body.Touch)
+                return null;
             float nearest = float.MaxValue, at = 0;
             int under = 0;
             for (int column = (int)Math.Floor(stands.X - stands.Width / 2 + Body.Touch); column <= (int)Math.Floor(stands.X + stands.Width / 2 - Body.Touch); column++)
@@ -91,12 +104,13 @@ namespace Lantern.Rules
                 at = x;
                 under = column;
             }
-            if (nearest == float.MaxValue)
-                return false;
-            if (world[new Spot(under, row - 1)].Kind == BlockKind.Ice)
-                return true;
+            return nearest == float.MaxValue ? ((Spot, float)?)null : (new Spot(under, row - 1), at);
+        }
+
+        private static bool HasStrip(IEnumerable<IceStrip> strips, Spot ground, float at)
+        {
             foreach (IceStrip strip in strips)
-                if (strip.Row == row && strip.IsIn(under) && at >= strip.Left - CellCast.Hair && at <= strip.Right + CellCast.Hair)
+                if (strip.Row == ground.Y + 1 && strip.IsIn(ground.X) && at >= strip.Left - CellCast.Hair && at <= strip.Right + CellCast.Hair)
                     return true;
             return false;
         }

@@ -47,6 +47,7 @@ namespace Lantern.Rules
         private void ForgetStop(HitTarget body)
         {
             MobStops.Gone(body.Enemy);
+            jars.Gone(body);
             bossesStuck.Remove(body.Enemy);
         }
 

@@ -189,8 +189,8 @@ new = "=> target.Enemy;"
 [[break]]
 name = "the weapons do not hear whose bulge it is"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = ", EnemyOf(target));"
-new = ");"
+old = ", EnemyOf(target), objects, end);"
+new = ", null, objects, end);"
 
 [[break]]
 name = "a part has the number of the boss"
@@ -273,7 +273,7 @@ new = "writer.Write((byte)1);"
 [[break]]
 name = "no message may have a thread on a part"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "(int)ThreadTo.LooseEnd) switch"
+old = "(int)ThreadTo.Helper) switch"
 new = "(int)ThreadTo.Lamp) switch"
 
 [[break]]

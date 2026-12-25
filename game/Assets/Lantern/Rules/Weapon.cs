@@ -26,8 +26,21 @@ namespace Lantern.Rules
         Shoot,
         /// <summary>A press throws many at once, each at somebody; holding repeats.</summary>
         Scatter,
-        /// <summary>A heavy swing from above; holding repeats. How strong it is depends on its head, which its player's PC knows.</summary>
-        Chop
+        /// <summary>A swing that repeats while held. How strong it is only the Host decides: by the head of the Pond, or whether the Icicle has grown back.</summary>
+        Chop,
+        /// <summary>A line to the first thing, and what hangs there hurts all round it; holding repeats.</summary>
+        Pull,
+        /// <summary>A press sends a ball along the ground, by its own rules (RollerBall); holding repeats.</summary>
+        Roll
+    }
+
+    /// <summary>What kind of weapon it is: what a thread adds to it (ThreadMoves), and later what makes it stronger.</summary>
+    public enum WeaponClass : byte
+    {
+        Steel,
+        Shot,
+        Spark,
+        Flock
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -40,14 +53,21 @@ namespace Lantern.Rules
         public readonly float Speed, Life;
         /// <summary>What a shot falls, in Blocks a second, each second.</summary>
         public readonly float Falls;
+        /// <summary>How near to a target the middle of a shot hits it.</summary>
+        public readonly float Round;
+        /// <summary>No swing on a thread throws it faster, in Blocks a second.</summary>
+        public readonly float Fastest;
 
-        public Power(int damage, float reach, float speed = 0f, float life = 0f, float falls = 0f)
+        public Power(int damage, float reach, float speed = 0f, float life = 0f, float falls = 0f,
+            float round = WeaponHost.TargetRadius, float fastest = float.PositiveInfinity)
         {
+            Fastest = fastest;
             Damage = damage;
             Reach = reach;
             Speed = speed;
             Life = life;
             Falls = falls;
+            Round = round;
         }
     }
 
@@ -133,6 +153,14 @@ namespace Lantern.Rules
             this.powers = (Power[])powers.Clone();
         }
 
+        public WeaponClass Class => Style switch
+        {
+            HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
+            HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark,
+            HandStyle.Baton => WeaponClass.Flock,
+            _ => WeaponClass.Steel
+        };
+
         /// <summary>Whether its blow is a Shot. What is thrown, such as the stone, flies by its own rules.</summary>
         public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;
 
@@ -177,7 +205,7 @@ namespace Lantern.Rules
         /// <summary>The first is what Style says, with the strength of the blow.</summary>
         public AttackPiece Piece(int number, int strength) => number > 0 ? further[number - 1] : new AttackPiece(Style switch
         {
-            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw => AttackKind.Flies,
+            HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang or HandStyle.Throw or HandStyle.Roll => AttackKind.Flies,
             HandStyle.Once => AttackKind.Runs,
             HandStyle.Scatter => AttackKind.Follows,
             _ => AttackKind.Reaches
@@ -189,7 +217,7 @@ namespace Lantern.Rules
 
         /// <summary>Its strengths are its three clicks. Start is the winding up to the third.</summary>
         public static readonly Weapon Springbow = new Weapon(ItemKind.Springbow, HandStyle.Wound, 0.45, 0, 0.22,
-            new Power(4, 10f, 14f, 0.70f, 6f), new Power(8, 16f, 20f, 0.80f, 6f), new Power(12, 24f, 28f, 0.85f, 6f));
+            new Power(4, 10f, 14f, 0.70f, 6f, fastest: 45f), new Power(8, 16f, 20f, 0.80f, 6f, fastest: 45f), new Power(12, 24f, 28f, 0.85f, 6f, fastest: 45f));
 
         /// <summary>Its strengths are the thrown flame and the one that sticks. Both fly the same.</summary>
         public static readonly Weapon PocketCandle = new Weapon(ItemKind.PocketCandle, HandStyle.Candle, 0.04, 0, 0.32,
@@ -198,7 +226,7 @@ namespace Lantern.Rules
 
         /// <summary>Speed and what it falls are the stone's; what each skip adds is SkipStone's.</summary>
         public static readonly Weapon NineSkips = new Weapon(ItemKind.NineSkips, HandStyle.Throw, 0.08, 0, 0.58,
-            new Power(4, 25f, 14f, 0f, 40f));
+            new Power(4, 25f, 14f, 0f, 40f, fastest: SkipStone.Fastest));
 
         /// <summary>What it is in the floor and in the table; through ground and through air it is LowNote's to say.</summary>
         public static readonly Weapon LowNote = new Weapon(ItemKind.LowNote, HandStyle.Once, 0.14, 0.20, 0.50, new Power(26, 5f))
@@ -249,6 +277,22 @@ namespace Lantern.Rules
         public static readonly Weapon LittleUncle = new Weapon(ItemKind.LittleUncle, HandStyle.Baton, 0, 0.10, 0.23,
             new Power(10, 1.4f));
 
+        /// <summary>The reach is that of its line; how far round the cord and the lamps it hurts is in the class BellPull.</summary>
+        public static readonly Weapon BellPull = new Weapon(ItemKind.BellPull, HandStyle.Pull, 0.3, 0.1, 0.44, new Power(26, 6f))
+            .With(new BigSpark(0.30, 0.10, 0.90, new Power(65, 6f)));
+
+        /// <summary>It is 1 wide for targets, and falls from wherever it is thrown. What its jar does is UnderGlass'.</summary>
+        public static readonly Weapon UnderGlass = new Weapon(ItemKind.UnderGlass, HandStyle.Shoot, 0.16, 0, 0.84,
+            new Power(21, 10f, 14f, 1.5f, 20f, round: 0.5f));
+
+        /// <summary>Strength 1 is the whole one, strength 2 the stump. All else is Icicle's.</summary>
+        public static readonly Weapon Icicle = new Weapon(ItemKind.Icicle, HandStyle.Chop, 0.04, 0.06, 0.15,
+            new Power(9, 1.6f), new Power(9, 0.9f));
+
+        /// <summary>Damage and speed as it leaves the hand. All else is RollerBall's.</summary>
+        public static readonly Weapon SnowRoller = new Weapon(ItemKind.SnowRoller, HandStyle.Roll, 0.12, 0, 0.88,
+            new Power(14, 16f, 8f, 2f, 0f, fastest: 30f));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -270,6 +314,10 @@ namespace Lantern.Rules
             ItemKind.TenDrops => TenDrops,
             ItemKind.PondOnAStick => PondOnAStick,
             ItemKind.LittleUncle => LittleUncle,
+            ItemKind.BellPull => BellPull,
+            ItemKind.UnderGlass => UnderGlass,
+            ItemKind.Icicle => Icicle,
+            ItemKind.SnowRoller => SnowRoller,
             _ => null
         };
 
