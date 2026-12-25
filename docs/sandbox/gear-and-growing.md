@@ -21,7 +21,7 @@ By the Game Designer, 2026-12-25, at the user's wish: *"there are different slot
 
 | Place | How many | Opens | What goes in | Set | Friends see it |
 |---|---|---|---|---|---|
-| **Cage, coat, boots** | 3 | step 2, open from the start | Armour. Only these give Armour and the bonus of a full set | yes | yes, unless something stands in the looks place |
+| **Brow plate, coat, boots** | 3 | step 2, open from the start | Armour. Only these give Armour and the bonus of a full set | yes | yes, unless something stands in the looks place |
 | **Looks of the three** | 3 | step 3, from the start | Any Armour or Outfit piece. Shown instead, and does nothing else | yes | yes. You can also show nothing there, but never hide your lamp's shape or your flame's colour |
 | **Accessories** | 3, up to 7 | step 3: three from the start. The others [by bosses](#slots-three-to-seven) | Accessories, at most two of a kind | yes | those that can be seen; each can be hidden and still works |
 | **Looks of the Accessories** | 3, up to 7 | step 4. One beside each Accessory place, and it opens together with it | Any Accessory, and the things that are only for looks. **It does nothing there** and does not count as one of its kind | yes | yes, that is what it is for |
@@ -319,15 +319,15 @@ One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon 
 
 ## 3. Armour
 
-### One coat, four cages
+### One coat, four brow plates
 
-Until now each stage had a set for one Class. From now on **a stage has one coat and one pair of boots, and four lamp cages, one for each Class.** The cage decides the rule. So every Class has a set at every stage, and we draw 4 cages and not 4 whole figures. The six sets we have keep their names and rules; the sheet's Class is now the first of four.
+Until now each stage had a set for one Class. From now on **a stage has one coat and one pair of boots, and four brow plates, one for each Class.** The brow plate decides the rule. So every Class has a set at every stage, and we draw 4 brow plates and not 4 whole figures. The six sets we have keep their names and rules; the sheet's Class is now the first of four.
 
 **Armour of each piece** (the sum is the table in the weapons sheet):
 
 | Stage | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
-| Cage | 1 | 3 | 6 | 9 | 15 | 21 | 25 | 30 |
+| Brow plate | 1 | 3 | 6 | 9 | 15 | 21 | 25 | 30 |
 | Coat | 2 | 4 | 8 | 12 | 20 | 28 | 35 | 40 |
 | Boots | 1 | 3 | 6 | 9 | 15 | 21 | 25 | 30 |
 | **All** | 4 | 10 | 20 | 30 | 50 | 70 | 85 | 100 |
@@ -349,11 +349,11 @@ Until now each stage had a set for one Class. From now on **a stage has one coat
 
 ### What the new pieces are made of
 
-Coats and boots stay as they are, with 10 of the stage's metal each. **Every new cage: 10 of the stage's metal and the material below.**
+Coats and boots stay as they are, with 10 of the stage's metal each. **Every new brow plate: 10 of the stage's metal and the material below.**
 
 | Stage | Steel | Shot | Spark | Flock | Step |
 |---|---|---|---|---|---|
-| 1 | Tin Pot: cage 6 Scrap, coat 10 Scrap and 2 felt, boots 6 Scrap | | | | 5 |
+| 1 | Tin Pot: brow plate 6 Scrap, coat 10 Scrap and 2 felt, boots 6 Scrap | | | | 5 |
 | 2 | 10 snipper iron | 10 lead pipes | 10 candle wax | 10 buttons | 5 |
 | 3 | as it is | 10 springs | 40 lamp oil | 10 stamps | 5 |
 | 4 | 40 riveted plates | as it is | 10 water pearls | 10 wheel parts | 5 |
@@ -366,7 +366,7 @@ The Quarters' coat: 10 dawn metal, 8 quarters of any kind. Boots: 10 dawn metal,
 
 ### Set powers, on a key
 
-From stage 3 a full set has a **power**: one press, the same for all four cages, because it sits in the coat. **Key: C. Controller: press the right stick with a weapon in hand** (with a tool in hand it is build mode). The UI/UX Designer has the last word. A small dial at your health shows when it is ready. None hurts a boss, none stops a boss's hit.
+From stage 3 a full set has a **power**: one press, the same for all four brow plates, because it sits in the coat. **Key: C. Controller: press the right stick with a weapon in hand** (with a tool in hand it is build mode). The UI/UX Designer has the last word. A small dial at your health shows when it is ready. None hurts a boss, none stops a boss's hit.
 
 | Set | Power | What it does | Ready again |
 |---|---|---|---|
@@ -835,7 +835,7 @@ Each win at a tower gives about 15 quarters of its kind. All of step 8.
 |---|---|
 | Quarterstaff, Half a Chance, Third Wish, Full House | 10 quarters of its Class, 6 dawn metal |
 | The Long Hand (Line) | 10 flock quarters, 6 dawn metal |
-| The Quarters: cage | 6 of its Class, 10 dawn metal |
+| The Quarters: brow plate | 6 of its Class, 10 dawn metal |
 | The Quarters: coat, boots | 8 and 6 of any kind, 10 dawn metal each |
 | Quarter pick (four looks) | 8 of one kind, 6 dawn metal |
 | Quarter Wings | 10 of any kind, 8 dawn metal |
@@ -928,11 +928,11 @@ So the four weapons with which everybody began on the first evening are there ag
 |---|---|
 | 3 | 4th Accessory place with a row more in the bag · Last thrown away |
 | 4 | Pet · looks of the Accessories |
-| 5 | Places for a small light, to ride, a cart and a Reel, three Reels, two small lights · Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
+| 5 | Places for a small light, to ride, a cart and a Reel, three Reels, two small lights · Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, brow plates of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
 | 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours · second row more in the bag · Dangling Reel, Lost Firefly, *How to Hold a Broom* |
-| 7a | Rude Reel, Two-Hop Reel · Thunder pick, first drill, Shovel Gloves · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
+| 7a | Rude Reel, Two-Hop Reel · Thunder pick, first drill, Shovel Gloves · brow plates of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
 | 7b | Halfway Reel, *How to Hold Two Brooms* · 6th slot, Paper Stairs, Midair Pause · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
-| 8a | Slice Bigger Than You, Tea Tray Moon · Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
+| 8a | Slice Bigger Than You, Tea Tray Moon · Works, Sun and Quarter picks · Great Popper · brow plates of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
 | 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · Hardest |
 
 **Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
@@ -947,7 +947,7 @@ I have not touched them.
 
 | Sheet | Change |
 |---|---|
-| [weapons](weapons-and-rarity.md) | Section 4: joining more than once; 5 slots become 7; cages for each Class; immune to effects at the end of a tree. Section 10: Luck exists. "Left out": the kinds in section 5 here |
+| [weapons](weapons-and-rarity.md) | Section 4: joining more than once; 5 slots become 7; brow plates for each Class; immune to effects at the end of a tree. Section 10: Luck exists. "Left out": the kinds in section 5 here |
 | [crafting](crafting-and-home.md) | Two potions become five shelves; six stations and four more; swapping is no longer only Crumb's |
 | [liquids](liquids.md) | A never-empty bucket of undo water, after The Keeper |
 | [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. The wild night is one Event, The Long Dim ([decision 39](../decisions.md)): its own rule (you move the hand), with the fishing chance from there (1 catch in 5, 1 second of warning) and the three kinds |
@@ -962,7 +962,7 @@ One "small" is a thing in the bag with one picture; "middle" has moves of its ow
 |---|---|---|---|
 | Picks, drills, axes and other tools | 17 | small, held in the hand | small |
 | Poppers | 2 new sizes, 6 tempers as bands of cloth | small | very small |
-| Lamp cages | 24 new | small: only the cage changes | **middle** |
+| Brow plates | 24 new | small: only the brow plate changes | **middle** |
 | Coats and boots | Tin Pot, The Quarters, 4 work sets | large, they move with the figure | **large** |
 | Set powers | 6 and 4 | small effects | middle |
 | Accessories | about 25, of which 8 are seen on the figure | small | middle |

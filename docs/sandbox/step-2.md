@@ -96,7 +96,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2B** | Coins | Mobs, pots and chests give coins. You see how many you have, and never lose them by falling. The Button Thief takes some | #51, #52 | Step 2 switched on in `Finds`; who gets how much; what a Thief holds | After `feat/saved-finds` |
 | **2C** | Back walls and the hammer | Take a wall down and see far away. Put one up again, with X for the other side | #41, #59 | A request for the wall in `BlockRequest` and `BlockHost`, four kinds of wall and their Items, what they cost and give, no Mob in front of a built one (`MobSpawning`), daylight through glass (`Light`), the hammer for characters made before | After #61, which changes `BlockGuess`, `WorldHost` and `WorldGuest` |
 | **2D** | Slopes and half-Blocks | Strike a Block round through its shapes | 2C, #26 | The order of shapes and the two short cuts. `Block` and `Placing` know the shapes already | Yes, but [last](#5-what-could-be-wasted-work) |
-| **2E** | The first Armour | Wear cage, coat and boots of the Lamplighter. Hits hurt less, and near a lamp you placed a heal costs 2 Light | #45, #47 | The sum for Armour and its floor, three places to wear it, the set, the three recipes | **Part:** the sum, the set and the recipes. The places to wear it after `feat/saved-finds` |
+| **2E** | The first Armour | Wear brow plate, coat and boots of the Lamplighter. Hits hurt less, and near a lamp you placed a heal costs 2 Light | #45, #47 | The sum for Armour and its floor, three places to wear it, the set, the three recipes | **Part:** the sum, the set and the recipes. The places to wear it after `feat/saved-finds` |
 | **2F** | A room that counts | Press E on a door: small pictures show what is there and what is missing. A draught moves your flame towards a gap | #59, 2C | Finding the room from its door, 400 cells at most; what it has; where the gap is; which rooms look again when a Block changes | **Yes** |
 | **2G** | Somebody is knocking | Hear Crumb under the start, dig them out, give 1 Light, walk home together. They take a free room, or wait at the first lamp | 2A, 2F, #40, #48 | Who knocks and how loud, waking, the way home, who has which room, back at the next Bright. The place is given from outside until 2b | **Yes** for knocking and waking; rooms after 2F |
 | **2H** | Crumb's shop | Sell, swap 3 for 1, buy, and buy back until you leave. Two players may shop at once | 2B, 2G | Every price from one table; what cannot be sold; one shop window for each player | After 2B |
@@ -123,18 +123,17 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 ### How far it is
 
-2026-12-25, 17:55. "Merged" means the rules without Unity; nothing has run in the game.
+2026-12-25, 19:10. "Merged" means the rules without Unity; nothing has run in the game.
 
 | State | Tickets |
 |---|---|
-| **Merged** | 2a (#81), 2b (#73 closed, #72), 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2k (#74: fight, gifts and all four weapons; 3 small pieces open), 2E (#76), 2O (#78), 2P (#84); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
-| **Merged in part** | 2d (#75: all but the message for the picture) · 2g (#85: Seven Coats and Still Coming merged; Nine Breaths on `merge/breaths` with QA PASS, waiting on run `51765208990`; Summer Beetle next) · **2M (#80): only the *Sleepy Bells*.** *Bell Pull*, *Under Glass* and the new cards are not written · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
-| **Written, waiting for counts and the merge** | 2N (#86, count queued) |
-| **In work** | 2h (#87, Singing Dunes) |
-| **Ticket open, not begun** | 2C ([#89](https://github.com/edisonmalasan/project-lantern/issues/89), [spec](ticket-back-walls.md), can start now), 2F ([#90](https://github.com/edisonmalasan/project-lantern/issues/90), [spec](ticket-rooms.md), after #89) |
-| **No ticket yet** | 2D, 2G, 2H, 2I, 2J, 2K, 2L, 2R, 2S, 2T, 2i, 2j, 2X |
+| **Merged** | 2a (#81), 2b (#73 closed, #72), 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2k (#74: fight, gifts and all four weapons; 3 small pieces open), 2E (#76), 2N (#86 closed, `b8567501`), 2O (#78), 2P (#84); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
+| **Merged in part** | 2d (#75: all but the message for the picture) · 2g (#85: Seven Coats, Still Coming, Nine Breaths and Summer Beetle merged; clear-ice thawing counted 9 of 9; Frost Gulp and Umbrella Bat in review) · **2M (#80): only the *Sleepy Bells*.** *Bell Pull*, *Under Glass* and the new cards are not written · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
+| **In work** | 2C ([#89](https://github.com/edisonmalasan/project-lantern/issues/89), `feat/back-walls-2` rules green, `check/walls-older` 7 of 7 noticed, `feat/back-walls` counting) · 2h (#87, Singing Dunes: Sand Gulp and Loose End counting, Nobody's Tracks in review, Kind Shade paused on `codex_2`) |
+| **Ticket open, not begun** | 2F ([#90](https://github.com/edisonmalasan/project-lantern/issues/90), [spec](ticket-rooms.md), after #89) |
+| **No ticket yet** | 2D, 2G, 2H, 2I, 2J, 2K, 2L, 2R, 2S, 2T, 2i, 2j (in design on `docs/design-step-2b`), 2X |
 
-**So row 0 and row 3 are far ahead, and row 1 has not begun.** 2C and 2F are blocked by nothing, and most of row 2 waits for them.
+**So row 0 and row 3 are far ahead, and row 1 has now started with 2C (`#89`).** 2F (`#90`) follows right after `#89`, and most of row 2 waits for those two.
 
 ## 4. The order, for two to four programmers
 
