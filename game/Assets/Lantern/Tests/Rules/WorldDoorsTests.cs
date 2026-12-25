@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
@@ -43,7 +42,7 @@ namespace Lantern.Tests.Rules
             Play(1);
         }
 
-        private int Told(Pc pc) => pc.ToGuest.Sent.Count(message => message[0] == 131);
+        private int CardsTold(Pc pc) => pc.ToGuest.Sent.Count(message => message[0] == 131);
 
         private static string All(RoomReport one) => string.Join(" ", typeof(RoomReport).GetProperties().Select(what => $"{what.Name}={what.GetValue(one)}"));
 
@@ -93,7 +92,7 @@ namespace Lantern.Tests.Rules
             host.See(1, reed.Body);
             Play(2);
             Opens(reed);
-            Assert.AreEqual((5, 1), (reed.Guest.DoorSays.PassedCount, Told(reed)));
+            Assert.AreEqual((5, 1), (reed.Guest.DoorSays.PassedCount, CardsTold(reed)));
 
             int Place(ItemKind kind) => Enumerable.Range(0, Bag.Places).First(place => reed.Character.Bag[place].Thing?.Kind == kind);
             Assert.AreEqual(Refusal.None, reed.Guest.PutObject(Place(ItemKind.Chair), new Spot(RoomX, Ground), reed.Body, Nobody));
@@ -106,9 +105,9 @@ namespace Lantern.Tests.Rules
             host.See(1, reed.Body);
             Assert.AreEqual(Refusal.None, reed.Guest.Place(Place(ItemKind.Brick), FarWall, BlockShape.Full, reed.Body, Nobody));
             Play(1);
-            Assert.AreEqual((true, 8, 4), (reed.Guest.DoorSays.IsRoom, reed.Guest.DoorSays.PassedCount, Told(reed)), "once for each");
+            Assert.AreEqual((true, 8, 4), (reed.Guest.DoorSays.IsRoom, reed.Guest.DoorSays.PassedCount, CardsTold(reed)), "once for each");
             Play(5);
-            Assert.AreEqual(4, Told(reed), "and nothing while nothing changes");
+            Assert.AreEqual(4, CardsTold(reed), "and nothing while nothing changes");
         }
 
         [Test]
@@ -144,7 +143,7 @@ namespace Lantern.Tests.Rules
             Play(1);
             Assert.AreEqual(((Spot?)hole, (Spot?)hole), (reed.Guest.DoorSays.NearestGap, wick.Guest.DoorSays.NearestGap));
 
-            int told = Told(reed);
+            int told = CardsTold(reed);
             if (isTheirConnectionLost)
                 Leave(reed);
             else
@@ -152,7 +151,7 @@ namespace Lantern.Tests.Rules
             Play(1);
             Becomes(hole, new Block(BlockKind.Stone));
             Play(1);
-            Assert.AreEqual((true, told), (wick.Guest.DoorSays.IsRoom, Told(reed)));
+            Assert.AreEqual((true, told), (wick.Guest.DoorSays.IsRoom, CardsTold(reed)));
             if (!isTheirConnectionLost)
                 Assert.IsNull(reed.Guest.DoorSays);
         }
@@ -171,10 +170,10 @@ namespace Lantern.Tests.Rules
             reed.Guest.WatchDoor(RoomDoor, reed.Body);
             Opens(reed, second);
             Assert.AreEqual(second, reed.Guest.DoorSays.Door);
-            int told = Told(reed);
+            int told = CardsTold(reed);
             Becomes(new Spot(RoomX + 1, Ground + 3), default);
             Play(1);
-            Assert.AreEqual((second, told), (reed.Guest.DoorSays.Door, Told(reed)), "The hole is behind the first door only.");
+            Assert.AreEqual((second, told), (reed.Guest.DoorSays.Door, CardsTold(reed)), "The hole is behind the first door only.");
         }
 
         [Test]
@@ -217,20 +216,20 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.NothingThere, reed.Guest.WatchDoor(new Spot(5, 5), reed.Body), "unknown ground");
             Assert.AreEqual(Refusal.None, reed.Guest.WatchDoor(RoomDoor, new Body(170, reed.Body.Y, 0.8f, 0.8f)));
             Play(1);
-            Assert.AreEqual((0, (RoomReport)null), (Told(reed), reed.Guest.DoorSays), "They are not where they say.");
+            Assert.AreEqual((0, (RoomReport)null), (CardsTold(reed), reed.Guest.DoorSays), "They are not where they say.");
             Body near = reed.Body;
             host.See(1, reed.Body = new Body(170, near.Y, 0.8f, 0.8f));
             Assert.AreEqual(Refusal.None, reed.Guest.WatchDoor(RoomDoor, reed.Body));
             Play(1);
             host.See(1, reed.Body = near);
             Play(2);
-            Assert.AreEqual((0, (RoomReport)null), (Told(reed), reed.Guest.DoorSays));
+            Assert.AreEqual((0, (RoomReport)null), (CardsTold(reed), reed.Guest.DoorSays));
 
             // The Host's World has none there any longer.
             reed.Guest.WatchDoor(RoomDoor, reed.Body);
             TakesAwayTheDoor();
             Play(1);
-            Assert.AreEqual((0, (RoomReport)null), (Told(reed), reed.Guest.DoorSays));
+            Assert.AreEqual((0, (RoomReport)null), (CardsTold(reed), reed.Guest.DoorSays));
         }
 
         private void TakesAwayTheDoor()
@@ -251,16 +250,16 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i < 60; i++)
                 reed.Guest.WatchDoor(RoomDoor, reed.Body);
             Play(1);
-            Assert.That(Told(reed), Is.InRange(20, 30));
+            Assert.That(CardsTold(reed), Is.InRange(20, 30));
             // Whoever shuts a card is always heard.
             for (int i = 0; i < 60; i++)
                 reed.Guest.WatchDoor(RoomDoor, reed.Body);
             reed.Guest.StopWatching(reed.Body);
             Play(1);
-            int told = Told(reed);
+            int told = CardsTold(reed);
             Becomes(FarWall, default);
             Play(1);
-            Assert.AreEqual(told, Told(reed));
+            Assert.AreEqual(told, CardsTold(reed));
         }
 
         [Test]
@@ -305,13 +304,6 @@ namespace Lantern.Tests.Rules
             Pc again = Joined(1);
             Opens(again);
             Assert.AreEqual((ResidentKind.Crumb, 1L, true), (again.Guest.DoorSays.Resident, again.Guest.DoorSays.MovedInBright, again.Guest.DoorSays.IsRoom));
-        }
-
-        private static SavedWorld Reopened(SavedWorld world)
-        {
-            var disk = new PretendDisk();
-            new Saves(disk).Save(world, new DateTime(2026, 12, 25, 20, 30, 0, DateTimeKind.Utc));
-            return new Saves(new PretendDisk(new Dictionary<string, byte[]>(disk.Files))).OpenWorld(world.Id).It;
         }
 
         [Test]
