@@ -26,8 +26,8 @@ TESTS = ROOT / "tools/rules/tests/RulesTests.csproj"
 SPACE = "{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}"
 PARTS = 4  # as many as GitHub's machines have cores
 # The slowest classes, slowest first, so that no two of the slowest share a part.
-SLOW = ["LargerWorldTests", "CityChambersTests", "CityFindsTests", "MeadowPlacesTests", "GreatPlacesTests", "SidePiecesTests",
-        "WorldMakerCavesTests", "MeadowBurrowsTests"]
+SLOW = ["CityChambersTests", "CityFindsTests", "MeadowBurrowsTests", "LargerWorldTests", "ChambersOfKindsTests", "CityChecksTests",
+        "GreatPlacesTests", "MeadowPlacesTests", "WorldMessagesTests", "MadeWorldTests", "CraftingRandomTests"]
 # No tests found would otherwise count as a pass.
 AT_LEAST_ONE = ["--", "RunConfiguration.TreatNoTestsAsError=true"]
 

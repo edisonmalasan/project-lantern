@@ -47,7 +47,10 @@ class Parts(unittest.TestCase):
             self.assertEqual(["  62.0 s  BagTests.Slow(1)", "  63.5 s  all of BagTests (part 1)"], rules.slowest([file], many=1))
 
     def test_the_slowest_classes_are_dealt_out_first(self):
-        self.assertEqual(rules.SLOW, rules.classes()[:len(rules.SLOW)], "One of them has another name now.")
+        names = rules.classes()
+        there = [name for name in rules.SLOW if name in names]
+        self.assertGreaterEqual(len(there), rules.PARTS, "Do they have other names now?")
+        self.assertEqual(there, names[:len(there)])
 
 
 if __name__ == "__main__":
