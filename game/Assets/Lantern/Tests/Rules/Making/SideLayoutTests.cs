@@ -37,7 +37,7 @@ namespace Lantern.Tests.Rules
                     check(side, $"seed {i + 1}, {side.Land}");
         }
 
-        private static IEnumerable<SideLayout> All(LandKind land) => Drawn.Select(sides => sides.Single(side => side.Land == land));
+        private static IEnumerable<SideLayout> All(SideLand land) => Drawn.Select(sides => sides.Single(side => side.Land == land));
 
         // From the World's edge to the Meadow, with the columns as on the west side.
         private static SidePart[] FromTheEdge(SideLayout side) =>
@@ -58,7 +58,7 @@ namespace Lantern.Tests.Rules
                     next = part.Right + 1;
                 }
                 Assert.AreEqual(side.IsEast ? 786 : 200, next, of);
-                CollectionAssert.AreEquivalent(side.Land == LandKind.Whitewood ? Whitewood.Append(SideKind.Stretch) : Dunes,
+                CollectionAssert.AreEquivalent(side.Land == SideLand.Whitewood ? Whitewood.Append(SideKind.Stretch) : Dunes,
                     side.Parts.Select(part => part.Kind), of);
             });
         }
@@ -83,9 +83,9 @@ namespace Lantern.Tests.Rules
             {
                 Assert.IsFalse(sides[0].IsEast);
                 Assert.IsTrue(sides[1].IsEast);
-                CollectionAssert.AreEquivalent(new[] { LandKind.Whitewood, LandKind.SingingDunes }, sides.Select(side => side.Land));
+                CollectionAssert.AreEquivalent(new[] { SideLand.Whitewood, SideLand.SingingDunes }, sides.Select(side => side.Land));
             }
-            Assert.That(Drawn.Count(sides => sides[0].Land == LandKind.Whitewood), Is.InRange(Seeds * 45 / 100, Seeds * 55 / 100));
+            Assert.That(Drawn.Count(sides => sides[0].Land == SideLand.Whitewood), Is.InRange(Seeds * 45 / 100, Seeds * 55 / 100));
         }
 
         // Every one of so many orders comes, and none is rare.
@@ -100,17 +100,17 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheWhitewoodHasAll24OrdersAndItsStretchAnywhere()
         {
-            AssertEven(24, All(LandKind.Whitewood).Select(side => string.Join(" ",
+            AssertEven(24, All(SideLand.Whitewood).Select(side => string.Join(" ",
                 FromTheEdge(side).Where(part => part.Kind != SideKind.Stretch).Select(part => part.Kind))));
-            AssertEven(5, All(LandKind.Whitewood).Select(side => Array.FindIndex(FromTheEdge(side), part => part.Kind == SideKind.Stretch).ToString()));
-            AssertEven(5, All(LandKind.Whitewood).Select(side => side.Parts.Single(part => part.Kind == SideKind.Stretch).Form.ToString()));
+            AssertEven(5, All(SideLand.Whitewood).Select(side => Array.FindIndex(FromTheEdge(side), part => part.Kind == SideKind.Stretch).ToString()));
+            AssertEven(5, All(SideLand.Whitewood).Select(side => side.Parts.Single(part => part.Kind == SideKind.Stretch).Form.ToString()));
         }
 
         [Test]
         public void TheDunesHaveAll42OrdersAndTheRunIsInTheOuterHalf()
         {
-            AssertEven(42, All(LandKind.SingingDunes).Select(side => string.Join(" ", FromTheEdge(side).Select(part => part.Kind))));
-            foreach (SideLayout side in All(LandKind.SingingDunes))
+            AssertEven(42, All(SideLand.SingingDunes).Select(side => string.Join(" ", FromTheEdge(side).Select(part => part.Kind))));
+            foreach (SideLayout side in All(SideLand.SingingDunes))
             {
                 SideKind[] kinds = FromTheEdge(side).Select(part => part.Kind).ToArray();
                 int run = Array.IndexOf(kinds, SideKind.NeverbackRun);
@@ -157,7 +157,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheWaysDownAreNotAlwaysAtTheSameJoints()
         {
-            foreach (LandKind land in new[] { LandKind.Whitewood, LandKind.SingingDunes })
+            foreach (SideLand land in new[] { SideLand.Whitewood, SideLand.SingingDunes })
                 Assert.Greater(All(land).Select(side => string.Join(" ", ShaftsFromTheEdge(side).Select(shaft =>
                     Array.FindIndex(FromTheEdge(side), part => shaft < part.X || shaft == part.X)))).Distinct().Count(), 2, land.ToString());
         }

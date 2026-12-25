@@ -98,6 +98,8 @@ The Great Cave counts as two chambers in each row it takes, so C15 stays 60.
 5. **Chamber kinds, City and Caverns and sides.** *True:* no two neighbours the same kind; every chamber keeps its ledge, hook and ceiling checks; 4 to 6 clear niches, each with a find.
 6. **Great Cave, Old Mine, Mother Lode.** *True:* each once, whole, in an allowed place; all a round trip from the start without digging; no water and nothing built inside the Lode's frame.
 
+**Decided while building slice 1** (Producer; Level Designer, object if you see it otherwise): every order is equally likely, also the place of the Whitewood's stretch among its four pieces, and which land is in the west. A way down is 4 wide and takes the two outermost columns of both things at its joint, so **every piece begins and ends with two level columns;** beside Neverback's run it takes four of its neighbour and none of the run. It never stands over two slots of chambers. All pairs of joints 60 or more apart are equally likely; there always is one.
+
 **Over many seeds** and **time:** as in [the lands recipe](ticket-lands-maker.md#the-slices); all these slices together under 3 seconds of the 20 (guess). The 400-Block check (2b-5) still runs on every World.
 
 ## One thing for a group, in each
