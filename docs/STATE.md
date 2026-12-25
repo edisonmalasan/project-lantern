@@ -53,6 +53,10 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 **The side lands are merged** (2026-12-25, 17:43): the Long Meadow, the Whitewood, the Singing Dunes, the Sunk City and the Caverns in one World, with their ground, roads, plants, finds, chambers, burrows and great places ([the sheet](sandbox/ticket-great-places.md)). The full rules run on the very code that was merged is green (51762415430), **QA passed it,** and every planted mistake is noticed. Ten were not at first: five have a test now, the other five were in code that changed nothing, which is gone. **It is rules only: nobody has seen it in Unity yet.** The next branches take next-playtest in once: the Sand Gulp and Loose End (#87) add their rows to `Finds.Lands`, and so does every Mob of #85 for the Whitewood; the Reel's memory lamp becomes `ObjectKind` 39.
 
+### First for everybody who draws: the visual style of Silksong
+
+**The user's order of 2026-12-25, 18:28:** "Remember that all designs should be same visual design with Silk Song" ([decision 74](decisions.md)). The Art Director writes the style sheet (`docs/design-system/style.md`), holds everything that is drawn and painted against it, and says what is painted again. **The bright, glossy paintings of today (the Gulp, Crumb, the Workbench, the oak and the Meadow) were passed under the older rule:** they stay as models of what is there, not of how it looks, until that verdict. No new painting before the sheet. Rules and code are not touched by this.
+
 ### In work: roles that are not programmers (17:35)
 
 - **UI/UX Designer:** making a character with masks, the door, Crumb's shop, paint, back walls, the Event bar are drawn as sketches (`docs/screens-step-2`, b10d0f56). The Producer said yes to all open points. Left: the Artist looks at the masks, the Writer at the sentences. New from it: [#88](https://github.com/edisonmalasan/project-lantern/issues/88), your face is saved and sent (for the Item Programmer, after #86).

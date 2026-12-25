@@ -14,7 +14,7 @@ Lantern Spirits are small people in dark metal masks with a living flame burning
 
 ## Our own, not a copy
 
-From *Hollow Knight: Silksong* we take only the quality: quick, exact, drawn by hand, every movement finished. The moods are our own and differ from land to land. **What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
+**The user's order of 2026-12-25 ([decision 74](../decisions.md)): everything we draw has the visual style of *Hollow Knight: Silksong*.** That means how it is drawn: line, shapes, shading, colour, depth, light and movement. **What** is drawn stays our own, and moods differ from land to land. The style sheet that says it exactly is being written by the Art Director (`style.md`); until it has passed, no new painting is begun. **What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
 
 If a drawing would make someone name another game or a cartoon before ours, change it. So the blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points.
 
