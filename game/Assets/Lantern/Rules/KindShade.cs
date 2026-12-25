@@ -51,5 +51,21 @@ namespace Lantern.Rules
                         return false;
             return true;
         }
+
+        public static bool Covers(World world, MobState bird, Body player) =>
+            Math.Abs(player.X - bird.X) <= 3 && Math.Abs(player.Y - bird.Y) <= Line.Height / 2
+            && MobSight.IsClear(world, bird.X, bird.Y, player.X, player.Y);
+
+        /// <summary>The warning is the full column. A new Block may shorten the strike.</summary>
+        public static Body Beak(MobState bird, World world = null)
+        {
+            float top = bird.Y + Line.Height / 2, bottom = top - Line.Height;
+            if (world != null)
+                for (int y = (int)Math.Ceiling(top) - 1; y >= bottom; y--)
+                    for (int x = (int)Math.Floor(bird.X - 0.5f); x < bird.X + 0.5f; x++)
+                        if (world[new Spot(x, y)].IsSolid)
+                            bottom = Math.Min(top, y + 1);
+            return new Body(bird.X, (top + bottom) / 2, 1, top - bottom);
+        }
     }
 }
