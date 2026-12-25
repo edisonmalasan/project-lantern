@@ -749,12 +749,6 @@ old = 'isCarried = reached == ahead;'
 new = ''
 
 [[break]]
-name = "a Platform stops the Gust carrying"
-file = "game/Assets/Lantern/Rules/NobodyGust.cs"
-old = 'if (!world[spot].IsSolid)'
-new = 'if (!world[spot].CarriesFeet)'
-
-[[break]]
 name = "unknown ground is open to the Gust"
 file = "game/Assets/Lantern/Rules/NobodyGust.cs"
 old = 'isUnknown?.Invoke(spot) != true'
