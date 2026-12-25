@@ -25,6 +25,26 @@ namespace Lantern.Rules
         }
 
         internal void TakeOver(PaintPots other) => other.left.CopyTo(left, 0);
+
+        /// <summary>One Spot. Open a pot only when the last drop of that colour is gone.</summary>
+        internal bool Spend(Bag bag, byte colour)
+        {
+            if (this[colour] > 0)
+            {
+                this[colour]--;
+                return true;
+            }
+            for (int place = 1; place < Bag.Places; place++)
+            {
+                Stack pile = bag[place];
+                if (pile.Kind == ItemKind.PaintPot && pile.Thing.Colour == colour && !bag.Take(place, pile.Thing, 1).IsNothing)
+                {
+                    this[colour] = Full - 1;
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 
     /// <summary>What a player keeps between two evenings: a World or a character. Saves writes and opens it.</summary>
