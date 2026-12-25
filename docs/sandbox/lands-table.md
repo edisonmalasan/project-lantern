@@ -37,6 +37,48 @@ The World has a wind and now and then a rain, as before. **What you see and feel
 
 **Sound and flashes:** what can be heard only (the howling mouths, the drops that are notes) is never needed. Lightning keeps to [the rule of the Lightning Fields](lands.md#six-large-lands-of-our-own): one soft brightening, never a flicker.
 
+## What grows in the Whitewood and the Singing Dunes, exactly
+
+By the Game Designer, 2026-12-25, for [#81](https://github.com/edisonmalasan/project-lantern/issues/81), slice 3. First guesses, not played.
+
+| Plant | Stands on | Gives | Comes back |
+|---|---|---|---|
+| **Fir,** 6 to 12 high | snow, frozen soil | 1 timber for each Spot. **When its foot is felled, 1 or 2 fir cones on top** | From step 5: its cone is its seed |
+| **Palm,** 6 to 9 high | sand, packed sand, raw sandstone | 1 timber for each Spot | With tree seeds, step 5 |
+| **Cactus,** 1 wide, 3 high | the same | 1 cactus for each Spot, by the axe | **By itself,** Spot by Spot from below, up to the height the World maker gave it |
+| **Frost mint** | snow, frozen soil | 1 frost mint | As glowbuds |
+| **Saltwort** | sand, packed sand, raw sandstone | 1 saltwort | As glowbuds |
+
+- **One kind of timber.** What a sheet calls fir wood is timber.
+- **Birch is left out** until somebody misses it. Frozen berries and dry thorn bushes are pictures only.
+- **Cut through the middle,** a fir, palm or cactus loses all above the cut, as every tree. If its ground goes, all of it comes down as things.
+- **Time:** one cut takes 1.5 s with the Axe and 0.75 s with the Snipper axe, however much comes down. Herbs are one press.
+- **Growing back:** frost mint, saltwort and cactus are three more kinds beside lampcap and glowbud: each minute played, one of each kind at one of the places the World maker gave it, by lot. A Spot of cactus needs its ground or cactus under it.
+- **How many:** 16 to 20 of each herb, at least 4 Spots apart, half of them in the half of the land that lies nearer to the Meadow. **Firs: at least 12 in the Whitewood. Cacti: at least 8 in the Dunes. Palms: the two at the water.** The drawings alone have too few. Where the others may stand is the Level Designer's, in the sheet of the side drawings; nothing about a tree is solid.
+- **What fir cones are for:** the light of the Whitewood, in ticket 2j, and seeds in step 5. Fishing brings them too, once there is water.
+
+**A cactus pricks:** whoever touches it loses 5, like any hit: the second of safety comes after it, and Armour helps by its rule. Only standing players: no Ghost, no Mob, nobody through a thread. **It never takes the last of your health.** What pricks is smaller than the picture: 0.6 wide and 2.5 high, **so a full jump goes over it unhurt.** In a side view it always stands in the way, and must be no toll. None stands within 3 of a hook or where a way is only 1 wide.
+
+### The Big Spoon, exactly
+
+A pick: a spoon as long as you are, its bowl of sandstone, its handle of cactus. *It is meant for soup. Nobody has said how much soup.*
+
+| | |
+|---|---|
+| **Made** | Workbench: 6 cactus, 8 raw sandstone, 2 timber. Two cacti are one Spoon |
+| **It is a pick of power 1** | Worn in the pick's place. Speed, reach, and what it hurts are those of the Scrap pick, and so is all that is Firm |
+| **Its trick** | **Loose ground goes three at a time:** the Spot you dig, and the two beside it, if they are **the same kind of Block**. No longer than for one |
+| **Which two** | Digging down or up: left and right. Digging to the side: above and below. What counts is whether the Spot is further from your middle sideways or upright; if equal, sideways |
+| **Loose** | All that is not Firm: sand, packed sand, snow, silt, rubble and the like |
+| **The two beside it** | Follow every rule of digging by themselves: what stands on them, what is reserved, a friend's room. One that may not go stays; the others go. Each gives what it gives, and sand above falls as always |
+| **Who decides** | One wish with the Spot and the direction; the Host works out the two |
+| **It never goes on by itself** | You choose it. The first pick of more power does go on by itself, and the Spoon lies in the bag: from then on wide against fast is your choice |
+| **Look, sound** | On your back it sticks out above your head, and friends see it. A long scrape and a *plop* |
+
+**Why this and no weapon:** the Dunes have three weapons already, and nothing yet makes deep snow and falling sand a pleasure. Terraria has a shovel of this kind; the one of ours that is worn on the hands comes in step 7.
+
+**Tests:** a jump of full height over a cactus: no prick; one of 2 high: a prick. A fir of 8 felled at its foot: 8 timber and 1 or 2 cones; at its fourth Spot: 5 timber and none. A cactus cut at its middle grows that Spot before the top one. Touching for 3 s: 3 pricks, 15; with 5 health left: 1 stays. Spoon in snow downwards: 3 snow in the time of one. Snow beside sand: only the same kind. Frozen soil: one. A pot on the left Spot: that one stays. A Spot of silt, sideways, in a wall 1 thick: the ones above and below.
+
 ## 2. Herbs, fish and small animals
 
 **Herbs: the eight we have are enough;** Terraria has seven. Each grows wild in one land or more, keeps its wish and its hour, and can be planted anywhere. **Fish:** each land with water has one of its own. It stands in the line of 8 in 100, where the old tables have moon bream, lamp carp and ink eel; what is in the line of 4 is a material of the land. The other lines are the same everywhere. **Small animals:** caught by a tap of the thread, 1 in 400 golden, as before. Shyest where nobody hurts them.

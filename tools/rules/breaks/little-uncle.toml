@@ -468,7 +468,7 @@ new = '.Any(one => false))'
 [[break]]
 name = "a box goes into the bridge"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'what != LeftThing.Flame && IsBridged(spot, what == LeftThing.Uncle ? asked.Player : (int?)null, high)'
+old = 'RoomFor(what, spot).Any(one => IsBridged(one, what == LeftThing.Uncle ? asked.Player : (int?)null))'
 new = 'false'
 
 [[break]]
@@ -486,14 +486,20 @@ new = 'what == LeftThing.Lamp ? 2 : what'
 [[break]]
 name = "a box stands right under the bridge"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'what == LeftThing.Box ? 2 : 1;'
-new = '1;'
+old = 'what == LeftThing.Box ? 2 : 1)'
+new = '1)'
 
 [[break]]
 name = "a box needs three Spots under a bridge"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'what == LeftThing.Box ? 2 : 1;'
-new = 'what == LeftThing.Box ? 3 : 1;'
+old = 'what == LeftThing.Box ? 2 : 1)'
+new = 'what == LeftThing.Box ? 3 : 1)'
+
+[[break]]
+name = "Little Uncle needs as much room as a box"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'what == LeftThing.Box ? 2 : 1)'
+new = '2)'
 
 [[break]]
 name = "nobody calls his own bridge back"

@@ -152,11 +152,10 @@ namespace Lantern.Rules
 
         private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)
         {
-            // How many Spots it needs, one above the other. A box needs the one over its lid free.
-            int high = what == LeftThing.Lamp ? StreetLamp.Spots : what == LeftThing.Box ? 2 : 1;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
-                : what != LeftThing.Flame && IsBridged(spot, what == LeftThing.Uncle ? asked.Player : (int?)null, high) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && RoomFor(what, spot).Any(one => IsBridged(one, what == LeftThing.Uncle ? asked.Player : (int?)null)) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : what == LeftThing.Uncle ? Weapons.Pour(asked.Player, use, world, spot, asked.Seen, clock)
@@ -167,6 +166,10 @@ namespace Lantern.Rules
 
         private void TakeShape(Asked asked, int use, Spot spot) => IsRefused(asked, WeaponAsk.Shape, use,
             asked.IsTooFast ? HitRefusal.TooOften : Weapons.TakeShape(asked.Player, use, world, objects, spot, clock));
+
+        // The Spots it needs, one above the other: a box needs the one over its lid too.
+        private static IEnumerable<Spot> RoomFor(LeftThing what, Spot foot) =>
+            WorldObject.SpotsOf(foot, 1, what == LeftThing.Lamp ? StreetLamp.Spots : what == LeftThing.Box ? 2 : 1);
 
         private void PullOut(Asked asked, int use)
         {
@@ -382,12 +385,18 @@ namespace Lantern.Rules
                 lampsTold = lamps;
                 // First, so that no PC has a thread on a lamp that it does not know.
                 foreach (PlantedLamp lamp in gone)
+                {
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
                 TellEverybody(AboutLamps());
             }
             (int, Spot)[] boxes = Weapons.Boxes.All.Select(box => (box.Owner, box.Cell)).ToArray();
             if (!boxes.SequenceEqual(boxesTold))
             {
+                foreach ((int, Spot Cell) box in boxesTold.Except(boxes))
+                    falls.Emptied(box.Cell, clock);
                 boxesTold = boxes;
                 TellEverybody(AboutBoxes());
             }

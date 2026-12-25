@@ -179,12 +179,14 @@ name = "a damaged Chunk is not asked for again"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
 Ground.Receive(chunk, packed);
+                GatherAgain(chunk);
             }
             catch (InvalidDataException)
             {
                 AskAgainFor(chunk);'''
 new = '''
 Ground.Receive(chunk, packed);
+                GatherAgain(chunk);
             }
             catch (InvalidDataException)
             {'''
@@ -285,12 +287,14 @@ name = "damaged objects are not asked for again"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
 Ground.ReceiveObjects(chunk, packed);
+                GatherAgain(chunk);
             }
             catch (InvalidDataException)
             {
                 AskAgainFor(chunk);'''
 new = '''
 Ground.ReceiveObjects(chunk, packed);
+                GatherAgain(chunk);
             }
             catch (InvalidDataException)
             {'''
@@ -745,24 +749,24 @@ new = '!objects'
 [[break]]
 name = "a chest that did not change is told"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (it.Chest.Version != before)'
-new = 'if (true)'
+old = 'else if (chest.Version != before)'
+new = 'else if (true)'
 
 [[break]]
 name = "a changed chest is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (it.Chest.Version != before)'
-new = 'if (false)'
+old = 'else if (chest.Version != before)'
+new = 'else if (false)'
 
 [[break]]
 name = "a chest does not say no"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                     refusal = Refusal.Changed;
-                if (it'''
+                if (chest'''
 new = '''
                     refusal = Refusal.None;
-                if (it'''
+                if (chest'''
 
 [[break]]
 name = "half is all in a chest"
@@ -1136,6 +1140,7 @@ old = '''
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllTaken(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
 '''
@@ -1144,6 +1149,7 @@ new = '''
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllTaken(guest);
             ComesToLife(guest);
 '''
 

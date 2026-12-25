@@ -52,8 +52,7 @@ namespace Lantern.Rules
         public bool HurtGuard(int owner, int damage) => Weapons.Uncles.Hurt(owner, damage, clock);
 
         // Nobody builds in a bridge. except: a player whose own does not count.
-        private bool IsBridged(Spot lowest, int? except = null, int high = 1) => Weapons.Uncles.All.Any(uncle => uncle.Owner != except
-            && Enumerable.Range(0, high).Any(up => uncle.Bridges(new Spot(lowest.X, lowest.Y + up))));
+        private bool IsBridged(Spot spot, int? except = null) => Weapons.Uncles.All.Any(uncle => uncle.Owner != except && uncle.Bridges(spot));
 
         private void TellUncles()
         {

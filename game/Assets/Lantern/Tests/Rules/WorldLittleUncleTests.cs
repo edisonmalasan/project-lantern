@@ -9,7 +9,7 @@ namespace Lantern.Tests.Rules
     // Little Uncle between the PCs (#74): the Host has him, everybody sees him. What he does is LittleUncleTests' matter.
     public sealed partial class WorldMessagesTests
     {
-        private const byte UnclesMessage = 116;
+        private const byte UnclesMessage = 125;
 
         private static readonly Spot UnclesPlace = new Spot(162, Ground), Shaft = new Spot(163, Ground - 3);
 
@@ -286,18 +286,19 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(objects[spot]);
         }
 
-        // The bridge lies in the row under the grass. A lamp takes three Spots, and a box needs two.
+        // The bridge lies in the row under the grass. A lamp takes three Spots, a box needs two, and a second Little Uncle one.
         [TestCase(LeftThing.Lamp, 2, false)]
         [TestCase(LeftThing.Lamp, 3, false)]
         [TestCase(LeftThing.Box, 2, false)]
         [TestCase(LeftThing.Box, 3, true)]
+        [TestCase(LeftThing.Uncle, 2, true)]
         public void OnTheGroundOfTheHoleStandsOnlyWhatFitsUnderTheBridge(LeftThing what, int deep, bool fits)
         {
             int floor = Ground - deep;
             for (int x = 162; x < 166; x++)
                 for (int y = floor; y < Ground; y++)
                     truth[new Spot(x, y)] = default;
-            ItemKind weapon = what == LeftThing.Lamp ? ItemKind.StreetLamp : ItemKind.GrumpyBox;
+            ItemKind weapon = what == LeftThing.Lamp ? ItemKind.StreetLamp : what == LeftThing.Box ? ItemKind.GrumpyBox : ItemKind.LittleUncle;
             Pc reed = Pourer(true), friend = JoinedHere(2, 160.5f, Armed(weapon));
             StandsAt(friend, 163.5f, floor + 0.4f);
             var bridge = new Spot(163, Ground - 1);
@@ -316,7 +317,9 @@ namespace Lantern.Tests.Rules
                 Fight(0.4);
                 friend.Guest.Leave(what, blow.Use, new Spot(164, floor), friend.Body);
                 Fight(0.5);
-                return what == LeftThing.Lamp ? objects.Lamps.Of(2) != null : objects.Boxes.Of(2) != null;
+                return what == LeftThing.Lamp ? objects.Lamps.Of(2) != null
+                    : what == LeftThing.Box ? objects.Boxes.Of(2) != null
+                    : UncleOf(friend) != null;
             }
         }
 

@@ -102,7 +102,7 @@ old = 'new[] { lands.X, lands.X - lands.Width / 2 + Body.Touch, lands.X + lands.
 new = 'new[] { lands.X }'
 
 [[break]]
-name = "nobody lands on half a Block"
+name = "nobody lands low on a slope"
 file = "game/Assets/Lantern/Rules/SoftLanding.cs"
 old = 'new[] { feet + Body.Touch, feet - 0.5f }'
 new = 'new[] { feet - 0.5f }'
