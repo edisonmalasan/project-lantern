@@ -33,7 +33,10 @@ namespace Lantern.Rules
             Chamber lamplighter = ChamberAt(room);
             Add(FindKind.Lamp, new Spot(lamplighter.Middle, lamplighter.Floor));
 
-            Spread(chance, FindKind.FlatStone, CountOf(chance, FindKind.FlatStone), PlacesOn(plan.StreamBeds));
+            // A chamber of a side land is fitted out after the beds are laid, and may put something on one. Check C03 says how many
+            // stones are enough.
+            List<Spot> inBeds = PlacesOn(plan.StreamBeds);
+            Spread(chance, FindKind.FlatStone, Math.Min(CountOf(chance, FindKind.FlatStone), inBeds.Count), inBeds);
             StrewChests(chance, lamplighter);
             for (int left = CountOf(chance, FindKind.SpareFlame); left > 0; left--)
                 Spread(chance, FindKind.SpareFlame, 1, PlacesIn(OpenChambers(isUpper: false))

@@ -670,3 +670,20 @@ old = '''
 cave.Max(one => one.Inside.Right)'''
 new = '''
 cave.Min(one => one.Inside.Right)'''
+
+[[break]]
+name = "the brass of the lode is left out"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SidePieces.cs"
+old = '''
+            'v' => BlockKind.BrassOre,
+'''
+new = '''
+'''
+
+[[break]]
+name = "a stream bed with something on it ends the attempt"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '''
+Math.Min(CountOf(chance, FindKind.FlatStone), inBeds.Count)'''
+new = '''
+CountOf(chance, FindKind.FlatStone)'''

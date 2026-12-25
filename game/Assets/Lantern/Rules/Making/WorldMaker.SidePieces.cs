@@ -86,6 +86,7 @@ namespace Lantern.Rules
             '-' => BlockKind.HouseTimber,
             't' => BlockKind.Timber,
             'E' => BlockKind.Frame,
+            'v' => BlockKind.BrassOre,
             _ => BlockKind.None
         };
 

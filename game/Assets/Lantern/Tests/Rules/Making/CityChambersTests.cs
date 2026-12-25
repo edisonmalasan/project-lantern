@@ -204,11 +204,22 @@ namespace Lantern.Tests.Rules
         {
             Walk walk = new Walker(world, plan.Finds).From(plan.Start, digs: false);
             Assert.IsNull(walk.Trap, of);
+            // The islands in the middle of the Great Cave are for who falls off its hooks: GreatPlacesTests.
+            Chamber[] cave = plan.Chambers.Where(chamber => chamber.Kind == ChamberKind.GreatCave).ToArray();
+            int stairs = 0;
             foreach (Chamber chamber in plan.Chambers)
             {
                 foreach (Area ledge in chamber.Ledges)
+                {
+                    if (chamber.Kind == ChamberKind.GreatCave)
+                    {
+                        if (ledge.X > cave.Min(part => part.Inside.X) + 9 && ledge.Right < cave.Max(part => part.Inside.Right) - 9)
+                            continue;
+                        stairs++;
+                    }
                     for (int x = ledge.X; x <= ledge.Right; x++)
                         Assert.IsTrue(walk.ReachesAndReturns(new Spot(x, ledge.Y + 1)), $"{of}: {x}, {ledge.Y + 1}");
+                }
                 // A kind may put something up to 3 high on the floor, or let it dip by up to 4: ChamberKindsTests. A ledge is no floor.
                 (int down, int up) = chamber.Kind == ChamberKind.None ? (0, 0) : (4, 3);
                 // The upper chambers of the Great Cave are over the lower ones.
@@ -216,6 +227,8 @@ namespace Lantern.Tests.Rules
                     Assert.IsTrue(Enumerable.Range(chamber.Floor - down, down + up + 1).Any(y =>
                         !chamber.Ledges.Exists(ledge => ledge.Contains(new Spot(x, y - 1))) && walk.ReachesAndReturns(new Spot(x, y))), $"{of}: {chamber.Kind}, {x}, {chamber.Floor}");
             }
+            // 17 up each side wall. A landing may be one with a ledge of its stair.
+            Assert.GreaterOrEqual(stairs, 34, of);
         }
     }
 }
