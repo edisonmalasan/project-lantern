@@ -28,12 +28,13 @@ namespace Lantern.Rules
     /// not gone back yet. Older ones begin with their first Bright, and nobody was beaten there.
     /// Version 8 has, in a World, what a boss has swallowed or left there, which stands again after the fight.
     /// Version 9 has, in a character, their face. Older ones have the first of each: Wick's.
+    /// Version 10 has, in a World, who lives in which room. Nobody does in older ones.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 9;
+        private const byte Version = 10;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -154,7 +155,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// All of a World but its Blocks, as it is now: the visits, the sky, the objects, the Plan, the finds, what lies
-        /// loose, the last lamps, the lands, the hour and the bosses. It must be of the same moment as the Blocks, or something could be both on
+        /// loose, the last lamps, the lands, the hour, the bosses and who lives in which room. It must be of the same moment as the Blocks, or something could be both on
         /// the ground and in a bag.
         /// </summary>
         public static byte[] RestOf(SavedWorld world)
@@ -178,6 +179,7 @@ namespace Lantern.Rules
             WritePart(writer, world.Bosses.Pack());
             world.Bosses.WriteGrounds(writer);
             world.Bosses.WriteToStand(writer);
+            WritePart(writer, world.Rooms.Pack());
             return bytes.ToArray();
         }
 
@@ -333,6 +335,8 @@ namespace Lantern.Rules
             }
             if (version >= 8)
                 saved.Bosses.ReadToStand(reader, world, saved.Objects, saved.Loose);
+            if (version >= 10)
+                saved.Rooms.Unpack(ReadPart(reader));
             return saved;
         }
 

@@ -100,6 +100,7 @@ namespace Lantern.Rules
                 throw new ArgumentException($"There is no room for {it}.", nameof(it));
             foreach (Spot spot in it.Spots)
                 bySpot.Add(spot, it);
+            Added?.Invoke(it);
         }
 
         private bool HasRoomFor(WorldObject it) => it.Spots.All(spot => world.Contains(spot) && !bySpot.ContainsKey(spot));
@@ -266,6 +267,9 @@ namespace Lantern.Rules
 
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
+
+        /// <summary>An object stands there now, however it came.</summary>
+        internal event Action<WorldObject> Added;
 
         /// <summary>For LooseFalls: an object is gone, and its Spots are free. With the Spots at it that stayed while it stood.</summary>
         internal event Action<WorldObject, IReadOnlyList<Spot>> Removed;

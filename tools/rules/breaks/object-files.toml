@@ -258,7 +258,7 @@ new = 'saved -= waiting.Length;'
 [[break]]
 name = "files say version 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 9;'
+old = 'Version = 10;'
 new = 'Version = 3;'
 
 [[break]]

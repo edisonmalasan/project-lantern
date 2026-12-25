@@ -64,6 +64,8 @@ namespace Lantern.Rules
         TakeShape = 51,
         PlaceWall = 52,
         BreakWall = 53,
+        WatchDoor = 54,
+        StopWatching = 55,
 
         // From the Host.
         Welcome = 64,
@@ -129,7 +131,8 @@ namespace Lantern.Rules
         Rolled = 126,
         Ball = 127,
         Ice = 128,
-        Face = 130
+        Face = 130,
+        DoorReport = 131
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -161,7 +164,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 38;
+        public const ushort Version = 39;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -856,6 +859,66 @@ namespace Lantern.Rules
 
         public static HitAnswer ReadHitAnswer(BinaryReader reader) =>
             new HitAnswer(ReadHitRefusal(reader), reader.ReadInt32(), reader.ReadByte(), PackedRecord.ReadYesOrNo(reader));
+
+        /// <summary>What is right as eight bits, then the numbers. A Spot that may not be there has a yes or no before it.</summary>
+        public static void Write(BinaryWriter writer, RoomReport report)
+        {
+            bool[] bits = { report.HasDoor, report.HasLight, report.HasTable, report.HasChair, report.WallsClosed, report.BackWallsComplete, report.TooLarge, report.InBossPlace };
+            int all = 0;
+            for (int i = 0; i < bits.Length; i++)
+                all |= bits[i] ? 1 << i : 0;
+            writer.Write((byte)all);
+            writer.Write((ushort)report.Size);
+            writer.Write((ushort)report.Height);
+            writer.Write((byte)(report.SickDistance ?? 0));
+            Write(writer, report.NearestGap);
+            Write(writer, report.NearestMissingBack);
+            writer.Write((byte)report.Resident);
+            writer.Write(report.MovedInBright);
+            writer.Write((byte)report.WaitingResident);
+        }
+
+        public static RoomReport ReadReport(BinaryReader reader, Spot door)
+        {
+            byte bits = reader.ReadByte();
+            bool Has(int bit) => (bits & 1 << bit) != 0;
+            var report = new RoomReport
+            {
+                Door = door,
+                HasDoor = Has(0),
+                HasLight = Has(1),
+                HasTable = Has(2),
+                HasChair = Has(3),
+                WallsClosed = Has(4),
+                BackWallsComplete = Has(5),
+                TooLarge = Has(6),
+                InBossPlace = Has(7),
+                Size = reader.ReadUInt16(),
+                Height = reader.ReadUInt16()
+            };
+            byte sick = ReadUpTo(reader, RoomCheck.SickNear);
+            report.SickDistance = sick == 0 ? (int?)null : sick;
+            report.NearestGap = ReadSpotOrNone(reader);
+            report.NearestMissingBack = ReadSpotOrNone(reader);
+            report.Resident = ReadResident(reader);
+            report.MovedInBright = reader.ReadInt64();
+            report.WaitingResident = ReadResident(reader);
+            if (report.Size > RoomCheck.Most || report.Height > report.Size || report.MovedInBright < 0
+                || report.MovedInBright > 0 != (report.Resident != ResidentKind.None))
+                throw new InvalidDataException("There is no such room.");
+            return report;
+        }
+
+        private static ResidentKind ReadResident(BinaryReader reader) => (ResidentKind)ReadUpTo(reader, (int)ResidentKind.Peg);
+
+        private static void Write(BinaryWriter writer, Spot? spot)
+        {
+            writer.Write(spot.HasValue);
+            if (spot.HasValue)
+                Write(writer, spot.Value);
+        }
+
+        private static Spot? ReadSpotOrNone(BinaryReader reader) => PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
 
         public static HitRefusal ReadHitRefusal(BinaryReader reader) => (HitRefusal)ReadUpTo(reader, (int)HitRefusal.HeldFast);
 

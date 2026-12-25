@@ -18,8 +18,11 @@ namespace Lantern.Tests.Rules
         private static readonly string Name = Harbour.ToString("N") + ".world";
         private const int Newer = 9;
 
+        // Version 10: and nobody lives in a room.
+        private static readonly byte[] NoRooms = Part(new SavedWorld(Harbour, "Old Harbour", new World(40, 35)).Rooms.Pack()).ToArray();
+
         /// <summary>How a World's file ends in its first hour when no boss has lost, before the check number.</summary>
-        internal static readonly byte[] NoneYet = new byte[8].Concat(Part(new WorldBosses(new WorldClock()).Pack())).Concat(new byte[4]).ToArray();
+        internal static readonly byte[] NoneYet = new byte[8].Concat(Part(new WorldBosses(new WorldClock()).Pack())).Concat(new byte[4]).Concat(NoRooms).ToArray();
 
         // Columns 5 to 14, rows 5 to 14. The highest Blocks are in row 9.
         private static readonly Area Place = new Area(5, 5, 10, 10), Elsewhere = new Area(20, 5, 10, 10);
@@ -161,7 +164,7 @@ namespace Lantern.Tests.Rules
             Dig(saved, 8, 9);
             byte[] sixth = FileOf(saved);
             // How many have something to stand there. Of the ground: how many bosses, which, how many Spots, and one of 10 bytes.
-            sixth = sixth.SkipLast(4 + 2 + 2 + 2 + 4 + 10 + 4 + saved.Bosses.Pack().Length + 8).ToArray();
+            sixth = sixth.SkipLast(4 + NoRooms.Length + 2 + 2 + 2 + 4 + 10 + 4 + saved.Bosses.Pack().Length + 8).ToArray();
             sixth[5] = 6;
 
             foreach (SavedWorld opened in new[] { Open(Closed(sixth)), Open(Convert.FromBase64String(LandFactsTests.SixthWorld)) })
@@ -256,7 +259,7 @@ namespace Lantern.Tests.Rules
             Dig(saved, 8, 9);
             byte[] start = FileOf(saved).SkipLast(4 + NoneYet.Length).ToArray(), nobody = Part(new WorldBosses(new WorldClock()).Pack()).ToArray();
             byte[] With(double time, int count, params byte[][] grounds) =>
-                Closed(start.Concat(BitConverter.GetBytes(time)).Concat(nobody).Concat(Two(count)).Concat(grounds.SelectMany(ground => ground)).Concat(Two(0)));
+                Closed(start.Concat(BitConverter.GetBytes(time)).Concat(nobody).Concat(Two(count)).Concat(grounds.SelectMany(ground => ground)).Concat(Two(0)).Concat(NoRooms));
             byte[] good = With(77.5, 2, Ground(Uncle.Number, 1, Was(8, 9)), Ground(Newer, 1, Was(8, 9, (int)BlockKind.Brick, 0, 1, 11)));
             Assert.AreEqual(BodyOf(good), BodyOf(Open(good)), "This is how it is written.");
             Assert.AreEqual(77.5, Open(good).Clock.Time);
@@ -292,8 +295,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatIsToStandAgainIsReadWholeOrNotAtAll()
         {
-            byte[] start = FileOf(saved).SkipLast(4 + 2).ToArray();
-            byte[] With(int count, params byte[][] bosses) => Closed(start.Concat(Two(count)).Concat(bosses.SelectMany(boss => boss)));
+            byte[] start = FileOf(saved).SkipLast(4 + NoRooms.Length + 2).ToArray();
+            byte[] With(int count, params byte[][] bosses) => Closed(start.Concat(Two(count)).Concat(bosses.SelectMany(boss => boss)).Concat(NoRooms));
             byte[] good = With(2, ToStand(Uncle.Number, 2, It(ItemKind.Boat, 8, 10), It(ItemKind.AppleTree, 39, 34)), ToStand(Newer, 1, It(ItemKind.Chair, 0, 0)));
             Assert.AreEqual(BodyOf(good), BodyOf(Open(good)), "This is how it is written.");
 
