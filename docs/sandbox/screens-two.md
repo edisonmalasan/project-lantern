@@ -351,7 +351,8 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 
 | Step | Gear page |
 |---|---|
-| **1** | One leaf without tabs: Tools and Shots |
+| **1** | One leaf without tabs: Tools |
+| With Rope, the first special shot ([version 2 of the Springbow](first-weapons.md)) | The Shots row. Not shown before |
 | **2** | The same leaf, with **Armour** above, the line of the set, and "Armour 7: a hit of 34 costs you 32" |
 | **3** | Three Accessories, and the tabs: Looks for cage, coat and boots, Strength takes the Armour line |
 | **4** | Pet, looks of the Accessories, two colours, the three sets |
@@ -367,8 +368,8 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 | Armour              Tools                                    |
 | [Cage][Coat][    ]  [Pick][Axe ][Hamr]          (o)          |
 |                                                /|#|\         |
-| Shots, used from left to right                  |#|          |
-| [Rope 34][     ][     ][     ]                  / \          |
+|                                                 |#|          |
+|                                                 / \          |
 |--------------------------------------------------------------|
 | Armour 7: a hit of 34 costs you 32                           |
 | Lamplighter 2 of 3. With all three: near a light you         |

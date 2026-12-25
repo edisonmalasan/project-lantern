@@ -478,7 +478,7 @@ Two friends dig, place and fight in 400 × 120 Blocks.
 | Lasting effects, Clean Hits, special shots | Each comes with its rule. Their places on the screen are kept free from the start |
 | Pet, pocket instruments | The smallest version, if they are built. Riding: the step after |
 | The rest of QA's list | Repeating and swapping: at once. Doors: the first house. Aiming help: the first Shot weapon. The others: with the settings |
-| Gear page | Tools and Shots at once; Armour in step 2, Looks in step 3, saved sets in step 4 |
+| Gear page | Tools at once; the Shots row with Rope, the first special shot; Armour in step 2, Looks in step 3, saved sets in step 4 |
 | Shop, Notebook | The first Resident; the first Mobs worth collecting |
 | Shapes, back walls, chest names and signs | The first house for a Resident |
 | Big Spark | Pocket Candle's 3-Light one. It is the third weapon, so soon |
