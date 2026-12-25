@@ -85,3 +85,13 @@ The 1536 × 1024 sheet has four pieces, a 135.99 px gap and 48 px outside margin
 In the 77 × 154 px pocket I tried the forearm at −30°, −12°, 7° and 44° from the painted angle, clockwise positive. At 7° the figure covers 74 × 103 px with two clear pixels left and one right. Keep the [three knocks and pause](../sandbox/crafting-and-home.md#somebody-is-knocking-how-they-arrive) inside that width. At 42° the bun fits with its bottom centre 100 sheet pixels right and 41 down from the elbow. Only once the side is open can Crumb reach out at 13° with the bun 131 right and 4 up. That pose needs another four screen pixels on the right.
 
 The 7° knock and 42° offer both stayed 9.11 from Snare at the closest, rounded to eight bits in daylight and 65 levels of simulated Meadow lamp light at one position. Check again as the hand moves.
+
+## 5. Workbench
+
+[Sheet, try 1](first-workbench-1.png) · [Why the side view](audition-verdict.md#paint-these-five-next) · **Art Director review pending.**
+
+**2 × 1 Blocks in the World. 670 sheet pixels per Block.** The one connected piece measures 1,398 × 761 px, or 2.09 × 1.14 Blocks. Cut (70,149)–(1468,910). Place (769,910) midway under the two Blocks. Both shoes meet the same line. This fits the 2.1 × 1.3 drawing space in [the picture list](../sandbox/look/step-1/list.mjs).
+
+The 1536 × 1024 sheet has a 68 px outside margin and no loose pixels. No cut gap is needed for a single piece. Nearest is Snare at **10.37**, none within 8. The vice and saw stay fixed. Keep the open slot between the jaws and the open spaces above and below the stretcher.
+
+At 77 px per Block it draws about 161 × 87 px. The brass handle slants out on the left. On the right the saw hangs on the front board, teeth down, so the tools from audition picture 61 remain visible from grass level. In my stills on ground C the grip and teeth stayed clear. On the cutout at 16 quarter-pixel offsets, in daylight and at 65 levels of simulated Meadow lamp light, the nearest after eight-bit rounding was Snare at **8.91**.
