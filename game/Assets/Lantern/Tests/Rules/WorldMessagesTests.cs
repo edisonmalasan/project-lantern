@@ -706,6 +706,16 @@ namespace Lantern.Tests.Rules
             byte[] dig = reed.ToHost.Sent.Last();
             Assert.AreEqual(27, dig.Length);
             CollectionAssert.AreEqual(new byte[] { 27, 13 }, dig.TakeLast(2));
+            // Only the colour is wrong. The real request with the same number must still work.
+            int sent = reed.ToGuest.Sent.Count;
+            foreach (int at in new[] { 25, 26 })
+                foreach (byte colour in new byte[] { 28, 32, 64, 128, 255 })
+                {
+                    var wrong = (byte[])dig.Clone();
+                    wrong[at] = colour;
+                    host.Hear(1, wrong);
+                    Assert.AreEqual(sent, reed.ToGuest.Sent.Count, $"byte {at}, colour {colour}");
+                }
             Play(1);
             var air = default(Block).Walled(WallKind.Stone).WallPainted(13);
             Assert.AreEqual(air, truth[spot]);
