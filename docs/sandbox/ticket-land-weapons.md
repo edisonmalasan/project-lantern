@@ -28,7 +28,7 @@ Suggested order after slice 0. Each slice includes its source, hand, Host, two G
 | Steel | Live thread only. Multiply by 1 + speed / 44 and round halves up. The Host already accepts hits all round. Draw and aim the full circle in Unity |
 | Shot | Add the clamped vector, then cap the resulting speed. Nine Skips uses `SkipStone.Fastest` (14 + 22 gives 28), Springbow 45 |
 | Spark | Live thread with no aim or aim within 20° towards its end. Run the ordinary Pocket Candle and Low Note along it. Leave their Big Sparks, Porch Light and Ten Drops unchanged |
-| Flock | Append `ThreadTo.Helper` (7), owner and Helper number. Connect Walking Kettle and Button Mice. Planted and hanging Helpers keep their own moves |
+| Flock | Append `ThreadTo.Helper` (9), owner and Helper number. Connect Walking Kettle and Button Mice. Planted and hanging Helpers keep their own moves |
 
 **Spark arrival.** Follow the end while tied. If released in flight, finish at its last position and count it as a fixed end from then on, also if it was a Mob or a friend. A Boss Part counts like a Mob. If the attached Mob, part or friend disappears before arrival, the light goes out. Candle hits the attached Mob. From a friend it leaps to the nearest visible enemy within 5, from a hook or other fixed end within 3. With none it goes out. Low Note strikes at full strength (26) within 1.5 of the end. Neither hurts a friend or hook. Camel Spit has its own rule in section 4.
 
