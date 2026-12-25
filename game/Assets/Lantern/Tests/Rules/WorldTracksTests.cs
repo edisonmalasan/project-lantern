@@ -126,6 +126,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TracksWaitForAnOrdinaryTurnAndAnOpenArc()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(1, 174) };
+            for (int i = 0; i < AttackTurns.AtOnce; i++)
+                turns.TryTake(50 + i, 1);
+            host.StepTracks(players, turns);
+            Assert.IsTrue(pack.All(id => Mobs[id].Act == MobAct.Hidden));
+            turns.Give(50);
+            for (int x = 170; x <= 185; x++)
+                truth[new Spot(x, Ground + 2)] = new Block(BlockKind.Stone);
+            host.StepTracks(players, turns);
+            Assert.IsTrue(pack.All(id => Mobs[id].Act == MobAct.Hidden));
+            for (int x = 170; x <= 185; x++)
+                truth[new Spot(x, Ground + 2)] = default;
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Warns, Mobs[pack[0]].Act);
+            Play(0.64);
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Strikes, Mobs[pack[0]].Act);
+            Wall(175);
+            Play(0.5);
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Rests, Mobs[pack[0]].Act);
+            Assert.Greater(Mobs[pack[0]].X, 176);
+            Assert.IsFalse(turns.Has(pack[0]));
+        }
+
+        [Test]
         public void TracksLeaveAfterEightSecondsWithNoLooseApproach()
         {
             Dunes();
