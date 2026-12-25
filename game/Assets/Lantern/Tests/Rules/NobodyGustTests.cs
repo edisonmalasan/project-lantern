@@ -24,7 +24,7 @@ namespace Lantern.Tests.Rules
         private static (Body End, int Hits, List<Body> Way) Stands(NobodyGust gust, Body own, System.Func<float, Body, (Body, bool)> does = null,
             bool stands = true)
         {
-            var ride = new GustRide(gust);
+            var ride = new GustRide(House, gust);
             var way = new List<Body>();
             int hits = 0;
             for (float since = 0, time = Step; since < gust.Length + 0.2f; since = time, time += Step)
@@ -141,8 +141,8 @@ namespace Lantern.Tests.Rules
         {
             var (end, _, _) = Stands(Gust(true), At(2.4f, 2));
             Assert.AreEqual(17.6f, Column(end), 0.01f);
-            (end, _, _) = Stands(new[] { Gust(true) }[0], At(9, 2));
-            Assert.AreEqual(9f, Column(end), "who stands beside the top is no rider");
+            (end, _, _) = Stands(Gust(true), At(9, 2.5f));
+            Assert.AreEqual(9f, Column(end), "who is above the top is no rider");
         }
 
         [Test]

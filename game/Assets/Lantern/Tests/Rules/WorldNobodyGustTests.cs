@@ -8,7 +8,7 @@ namespace Lantern.Tests.Rules
     // Nobody Home's Gust between Host and Guest (#93): docs/sandbox/ticket-nobody-home.md, section 3.
     public sealed partial class WorldMessagesTests
     {
-        private float SetLeft(IReadOnlyList<BossPart> parts) => house.SetLeft(parts) - house.Whole.X;
+        private float SetLeft(IReadOnlyList<BossPart> parts) => house.SetLeft(parts);
 
         private static BossAttack AttackOn(Pc pc) => pc.Guest.Attacks[NobodyHome.Number];
 
@@ -76,7 +76,7 @@ namespace Lantern.Tests.Rules
             var all = new List<Pc> { reed, Comes(2, 8), Comes(3, 11), Comes(4, 14) };
             BossAttack gust = NextGust(all[3]);
             var before = all.Select(pc => Life(pc.Player).Health).ToList();
-            var rides = all.Select(pc => new GustRide((NobodyGust)NobodyOrders.Strike(AttackOn(pc), house))).ToList();
+            var rides = all.Select(pc => new GustRide(house, (NobodyGust)NobodyOrders.Strike(AttackOn(pc), house))).ToList();
             float since = (float)(now - gust.Begins);
 
             while (since < 3)

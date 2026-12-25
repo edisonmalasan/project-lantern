@@ -321,8 +321,10 @@ new = ''
 [[break]]
 name = "the shut stove stays a part and can be hit"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
-old = 'SetBossParts(NobodyHome.Number, new BossPart[0]);'
-new = ''
+old = '''
+openStove = 0;
+            TellHomeParts();'''
+new = 'openStove = 0;'
 
 [[break]]
 name = "two holders give four seconds"
@@ -443,8 +445,8 @@ new = ''
 [[break]]
 name = "his Slam takes nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '=> NobodyHome.SlamDamage,'
-new = '=> 0,'
+old = ': NobodyHome.SlamDamage);'
+new = ': 0);'
 
 [[break]]
 name = "joining gives no more health"
@@ -515,7 +517,7 @@ new = ''
 [[break]]
 name = "the Slam spares whoever stands on the set"
 file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
-old = 'strips.Add(Level(from, to, floor + SetHigh));'
+old = 'strips.Add(Level(from, to, floor + NobodyHouse.SetHigh));'
 new = '{ }'
 
 [[break]]
