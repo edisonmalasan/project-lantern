@@ -32,7 +32,7 @@ namespace Lantern.Tests.Rules
 
         private static IEnumerable<Kept> Of(Bag bag) =>
             Enumerable.Range(0, Bag.Places).Select(place => new Kept(bag, bag[place], bag.IsFavourite(place)))
-                .Concat(new[] { Tool.Pick, Tool.Axe, Tool.Hammer }.Select(tool => new Kept(bag, bag.Worn(tool) == null ? default : new Stack(bag.Worn(tool), 1))));
+                .Concat(bag.Gear.Select(worn => new Kept(bag, new Stack(worn.Value, 1))));
 
         private static IEnumerable<Kept> Of(Chest chest) => Enumerable.Range(0, Chest.Places).Select(place => new Kept(chest, chest[place]));
 
@@ -265,7 +265,7 @@ namespace Lantern.Tests.Rules
                             bag.Sort();
                         else if (random.Next(3) == 0)
                         {
-                            int[] inBag = Enumerable.Range(1, Bag.Places - 1).Where(place => !bag[place].IsNothing && Item.Of(bag[place].Kind).Tool != Tool.None).ToArray();
+                            int[] inBag = Enumerable.Range(1, Bag.Places - 1).Where(place => !bag[place].IsNothing && Item.Of(bag[place].Kind).Worn != WearKind.None).ToArray();
                             from = inBag.Length == 0 ? from : AnyOf(inBag);
                             Did("put on", bag.Wear(from, Seen(Place.InBag(from))));
                         }

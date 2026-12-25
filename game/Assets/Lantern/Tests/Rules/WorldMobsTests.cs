@@ -196,6 +196,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AMobThatHasWalkedIsToldOnceMoreWhenItStandsAndAgainWhenItGoesBack()
+        {
+            Pc reed = Joined(1);
+            int id = Trundler(165);
+            Play(6);
+            Mobs.Set(id, Mobs[id].At(166, Mobs[id].Y, true));
+            Play(1);
+            Assert.AreEqual(166, reed.Guest.Mobs[id].X);
+            int before = reed.ToGuest.Bytes;
+            Play(2);
+            Assert.AreEqual(before, reed.ToGuest.Bytes, "it stands, and that is known");
+            Mobs.Set(id, Mobs[id].At(165, Mobs[id].Y, true));
+            Play(1);
+            Assert.AreEqual(165, reed.Guest.Mobs[id].X, "where it was when they first saw it");
+        }
+
+        [Test]
         public void WhoTakesPartGetsTheirOwnDropsOnceAndNobodyElseDoes()
         {
             Pc reed = Joined(1), late = Joined(2, 163.5f), wick = JoinedHere(3, 162.5f, With());

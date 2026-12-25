@@ -236,6 +236,129 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((BlockKind.Silt, BlockKind.None, BlockKind.Silt), (At(6, 9), At(10, 9), At(12, 9)), "The one at 10 was dug in peace.");
         }
 
+        // ---- What it swallows, and what it leaves behind
+
+        private void Stand(ItemKind kind, int x, int y = Grass + 1) => objects.Put(new WorldObject(kind, new Spot(x, y)));
+
+        private Spot[] All(ItemKind kind) => objects.All.Where(it => it.Thing?.Kind == kind).Select(it => it.Spot).OrderBy(spot => spot.X).ToArray();
+
+        [Test]
+        public void WhatItSwallowsStandsInItsOldPlaceAfterTheFight()
+        {
+            Stand(ItemKind.Boat, 6);
+            Stand(ItemKind.AppleTree, 12);
+            Stand(ItemKind.Table, 13);
+            // One over the edge of the place, one on each side of it, and one that the World set.
+            Stand(ItemKind.Boat, 1);
+            Stand(ItemKind.AppleTree, 0);
+            Stand(ItemKind.AppleTree, 15);
+            objects.Put(new WorldObject(ObjectKind.AppleTree, new Spot(11, 10)));
+            ground.Remember(Place);
+
+            CollectionAssert.AreEqual(new[] { Chunk.Of(new Spot(6, 10)) }, ground.Swallows(Place, Uncle.Swallows));
+            Assert.IsEmpty(All(ItemKind.Boat));
+            CollectionAssert.AreEqual(new[] { new Spot(0, 10), new Spot(15, 10) }, All(ItemKind.AppleTree));
+            Assert.IsNotNull(objects[new Spot(13, 10)], "the table");
+            Assert.AreEqual(ObjectKind.AppleTree, objects[new Spot(11, 10)].Kind, "the World's");
+
+            Dig(6, 8, 9);
+            Dig(12, 9, 9);
+            (_, var changed) = ground.GoesBack(new[] { Standing(12, 9) });
+            CollectionAssert.AreEqual(new[] { Chunk.Of(new Spot(6, 10)) }, changed);
+            CollectionAssert.AreEqual(new[] { new Spot(1, 10), new Spot(6, 10) }, All(ItemKind.Boat));
+            Assert.AreEqual(2, All(ItemKind.AppleTree).Length, "Somebody stands where its ground is to come.");
+            Assert.IsFalse(ground.IsWhole);
+
+            ground.GoesBack(Nobody);
+            CollectionAssert.AreEqual(new[] { new Spot(0, 10), new Spot(12, 10), new Spot(15, 10) }, All(ItemKind.AppleTree));
+            Assert.IsTrue(ground.IsWhole);
+            Assert.IsEmpty(loose.Ids);
+            ground.GoesBack(Nobody);
+            Assert.AreEqual(5, All(ItemKind.Boat).Length + All(ItemKind.AppleTree).Length, "each once");
+        }
+
+        [Test]
+        public void IfItsPlaceIsTakenItStandsAsNearByAsItCan()
+        {
+            Put(8, 10);
+            Stand(ItemKind.Chest, 9);
+            // Lamp and box want firm ground.
+            foreach (int x in new[] { 6, 10 })
+                world[new Spot(x, Grass)] = new Block(BlockKind.Stone);
+            ground.Remember(Place);
+            ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
+            ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
+            objects.Lamps.Stand(world, 1, new Spot(10, 10), objects);
+            objects.Boxes.Stand(world, 1, new Spot(6, 10), objects, 0);
+            Assert.AreEqual((1, 1), (objects.Lamps.All.Count, objects.Boxes.All.Count));
+
+            ground.GoesBack(Nobody);
+
+            CollectionAssert.AreEqual(new[] { new Spot(7, 10), new Spot(11, 10) }, All(ItemKind.AppleTree));
+            Assert.IsTrue(ground.IsWhole);
+        }
+
+        [Test]
+        public void ItDoesNotStandAsideInAHoleThatHasStillToBeFilled()
+        {
+            Put(8, 10);
+            ground.Remember(Place);
+            Dig(9, 8, 9);
+            ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
+
+            ground.GoesBack(new[] { Standing(9, 8) });
+            Assert.AreEqual((BlockKind.None, BlockKind.None), (At(9, 8), At(9, 9)), "Somebody stands in it.");
+            CollectionAssert.AreEqual(new[] { new Spot(7, 10) }, All(ItemKind.AppleTree));
+
+            ground.GoesBack(Nobody);
+            Assert.AreEqual((BlockKind.Silt, true), (At(9, 9), ground.IsWhole));
+        }
+
+        [Test]
+        public void OverAnOldHoleItStandsInIt()
+        {
+            Dig(8, 7, 9);
+            ground.Remember(Place);
+            ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
+            ground.GoesBack(Nobody);
+            CollectionAssert.AreEqual(new[] { new Spot(8, 7) }, All(ItemKind.AppleTree));
+        }
+
+        [Test]
+        public void WhereNothingIsFreeItWaitsUntilSomethingIs()
+        {
+            foreach (int x in new[] { 2, 6, 10, 14, 18 })
+                Put(x, 10);
+            ground.Remember(Place);
+            ground.Leaves(ItemKind.Boat, new Spot(8, 10));
+            ground.GoesBack(Nobody);
+            Assert.IsEmpty(All(ItemKind.Boat));
+            Assert.IsFalse(ground.IsWhole);
+
+            Dig(14, 10, 10);
+            ground.GoesBack(Nobody);
+            CollectionAssert.AreEqual(new[] { new Spot(11, 10) }, All(ItemKind.Boat));
+            Assert.IsTrue(ground.IsWhole);
+        }
+
+        // Such a hole may stay open for good.
+        [Test]
+        public void WhenTheWorldIsClosedItDoesNotWaitForAHoleInWhichSomethingStands()
+        {
+            ground.Remember(Place);
+            foreach (int x in new[] { 8, 9 })
+            {
+                Dig(x, 9, 9);
+                Stand(ItemKind.Lamp, x, 9);
+            }
+            ground.Leaves(ItemKind.AppleTree, new Spot(8, 10));
+            ground.GoesBack(Nobody);
+            Assert.IsEmpty(All(ItemKind.AppleTree));
+
+            ground.GoesBack(Nobody, isClosing: true);
+            CollectionAssert.AreEqual(new[] { new Spot(7, 10) }, All(ItemKind.AppleTree), "and not over the other hole");
+        }
+
         // An evil turned it in the fight: that is none of the boss's doing.
         [Test]
         public void WhatIsOnlySickStays()
