@@ -2,7 +2,7 @@
 
 For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](README.md#the-players-mask-flame-and-hands). The approved sketch is number 1 in [mask-or-hair.html](../concepts/heads/mask-or-hair.html), its code in `docs/concepts/heads/source/`.
 
-**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). Sheet 2 needs [two small changes](#sheet-2-verdict) before work on the parts for Unity.
+**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). Next, show the hands and fire in motion before cutting the parts for Unity.
 
 ## Sheet 1: the four, standing
 
@@ -86,7 +86,13 @@ Three pictures, 1920 x 1080. One command draws them again and prints every numbe
 
 ## Sheet 2 verdict
 
-**RETURN for two poses**, Art Director, 2026-12-25, `8b947c9c`. I looked at the [poses](pictures/heads-2-poses.png) and [states](pictures/heads-2-states.png) at game size, then checked the [details](pictures/heads-2-twice.png). The [hand rule](README.md#the-players-mask-flame-and-hands) says the hand must stay visible. Fix the swing first.
+**PASS for sheet 2**, Art Director, 2026-12-25, `9646344a`. I checked the two [revised poses](pictures/heads-2-poses.png) at game size on all four players and repeated the hand count. In Swing I can see where the Tether starts beside the face. Even Tallow's wide mask leaves the fist clear. In Run a strip of coat or air separates the open hand from the blade. Keep the Artist's angles below. My first suggestions exposed more of the hands but still left the outlines touching.
+
+**Scope.** This passes the still drawings. Motion and Unity remain untested. The Lead Programmer settled the wall case above. Use `Hand` for the start of your own thread, `Heart` where a friend's thread takes hold and the ember for a Ghost.
+
+### First look, since resolved
+
+**RETURN for two poses**, Art Director, 2026-12-25, `8b947c9c`. I looked at the poses and [states](pictures/heads-2-states.png) at game size, then checked the [details](pictures/heads-2-twice.png). The [hand rule](README.md#the-players-mask-flame-and-hands) says the hand must stay visible. Fix the swing first.
 
 1. **Swing.** The mask hides the raised hand. The only clear grip is the one on the blade. Move the raised fist clear of the face on all four figures so I can point to where the Tether begins. Keep the eyes clear. Try `arms[0] = [112, 126]` in the sheet's swing pose.
 2. **Run.** The open hand disappears into the blade and the other fist. Give it a separate outline above the blade. Try `arms[0] = [-88, -60]` in the sheet's run pose.
@@ -110,9 +116,7 @@ I tried the angles in memory only. The Artist chooses the final ones. **For the 
 - **Hat.** Count the crown and brim against 1.2 mask widths. A thin feather fixed at one temple may reach past that. Count it when checking how much fire remains visible. Even Tallow keeps 87%, above two thirds.
 - **Glim.** Keep the blue. The minimum of 12 applies to Wick's gold against the Snare's orange. Glim's 9.9 against the Toll passes here. Check the blue tail crossing a violet Toll in motion before settling the parts.
 
-**Still open for the Lead Programmer.** A fully stretched hand can reach 0.71 Blocks from the centre, 0.31 beyond the box. Decide how to keep the hand and the start of the thread together at a wall. Keep `Hand` for your own thread, `Heart` for a friend's and the ember for a Ghost. No motion or Unity check yet.
-
-### Swing and run drawn again, 2026-12-25: waits for the second look
+### Swing and run drawn again, 2026-12-25
 
 Only the back arm of these two poses changed, in `POSE` of `art/mask-art.js`. The lamp poses are untouched, and the other two pictures come out byte for byte the same.
 
