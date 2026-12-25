@@ -1,0 +1,49 @@
+# Only for counting: older entries whose text the Owlet changed. Never merged.
+
+[[break]]
+name = "larger: an older game leaves such a World alone"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = "public const ushort KnownKinds = 6;"
+new = "public const ushort KnownKinds = 5;"
+
+[[break]]
+name = "meadow-three: a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Bare)"
+new = "(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)"
+
+[[break]]
+name = "meadow-three: the Fingernails are Ticking"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = " or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,"
+new = " or ItemKind.RoundEyes => Rarity.Ticking,"
+
+[[break]]
+name = "mob-attacks: a rush lasts until it is over"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = "RushShape(float far, float speed) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity)"
+new = "RushShape(float far, float speed) : base(far, Above0(speed, nameof(speed)), 0)"
+
+[[break]]
+name = "mob-messages: a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(MobAct)ReadUpTo(reader, (int)MobAct.Bare)"
+new = "(MobAct)reader.ReadByte()"
+
+[[break]]
+name = "mobs: a walking Mob appears on ground"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = "MobMoves.Walks or MobMoves.Hops or MobMoves.Flies => MobWalking.CanStand(world, mob, at),"
+new = "MobMoves.Walks => true,"
+
+[[break]]
+name = "mobs: one turn for each Mob"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = "            turns.Remove(mob);\n            int taken = 0, alike = 0;"
+new = "            int taken = 0, alike = 0;"
+
+[[break]]
+name = "mobs: a player who leaves frees their turns"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = "if (turn.Value.Player == player)"
+new = "if (turn.Key == player)"
