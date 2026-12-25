@@ -6,6 +6,8 @@ namespace Lantern.Rules
     {
         private readonly WorldResidents residents;
         private bool checkPocket;
+        private bool checkWay = true;
+        private Stack<Spot> wayHome;
         // Acceptance order decides ties, even when two holds begin on the same tick.
         private readonly List<(int Player, int Number, double Due)> waking = new List<(int, int, double)>();
 
@@ -42,6 +44,81 @@ namespace Lantern.Rules
         }
 
         private void SaveResidents() => ResidentChanged?.Invoke();
+
+        private Stack<Spot> WayToLamp(Spot at)
+        {
+            var ways = new ResidentWays(world, at);
+            Spot? goal = ResidentWays.ByLamp(plan, objects,
+                spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
+            return goal is Spot to ? ways.To(to) : null;
+        }
+
+        private void WalkHome()
+        {
+            if (Crumb is not ResidentState it || it.Act != ResidentAct.ToLamp && it.Act != ResidentAct.Waiting)
+                return;
+            if (!checkWay && !it.Next.HasValue)
+                return;
+
+            Spot at = it.Feet;
+            bool dropping = it.Dropping;
+            double since = clock;
+            bool first = true;
+            while (true)
+            {
+                if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek()))
+                {
+                    checkWay = false;
+                    dropping = ResidentWays.Drops(world, at, dropping);
+                    wayHome = dropping || !ResidentWays.Clear(world, at) ? null : WayToLamp(at);
+                }
+                if (wayHome != null && wayHome.Count == 0)
+                {
+                    if (it.Act != ResidentAct.Waiting || at != it.Feet)
+                        TellBaker(new ResidentState(it.Kind, ResidentAct.Waiting, at));
+                    return;
+                }
+
+                Spot? step;
+                if (wayHome != null)
+                    step = wayHome.Peek();
+                else if (ResidentWays.Clear(world, at))
+                    step = ResidentWays.DownOrOff(world, at, dropping);
+                else
+                    step = ResidentWays.Escape(world, at);
+                if (step?.Y < 0 || step == null && !ResidentWays.Clear(world, at))
+                {
+                    TellBaker(new ResidentState(it.Kind, ResidentAct.Fallen, at, fellOn: rooms.Day));
+                    return;
+                }
+
+                // A changed route may still start with the same step. Keep the time already spent on it.
+                if (first && step == it.Next)
+                    since = it.Since;
+                if (step == null || clock < since + ResidentState.StepSeconds)
+                {
+                    if (at != it.Feet || step != it.Next || dropping != it.Dropping || it.Act != ResidentAct.ToLamp)
+                        TellBaker(new ResidentState(it.Kind, ResidentAct.ToLamp, at, next: step,
+                            since: step.HasValue ? since : 0, dropping: dropping));
+                    return;
+                }
+                first = false;
+                at = step.Value;
+                since += ResidentState.StepSeconds;
+                if (wayHome == null)
+                    checkWay = true;
+                else
+                    wayHome.Pop();
+            }
+        }
+
+        private void TellBaker(ResidentState now)
+        {
+            residents.Set(now);
+            TellEverybody(AboutResident(now));
+            if (now.Act != ResidentAct.ToLamp)
+                SaveResidents();
+        }
 
         private Refusal MayWake(Guest guest, Body from, Spot feet)
         {

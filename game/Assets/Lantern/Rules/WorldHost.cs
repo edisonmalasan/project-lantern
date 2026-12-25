@@ -202,6 +202,8 @@ namespace Lantern.Rules
             this.rooms.IsBossPlace = IsBossPlace;
             this.residents = residents ?? WorldResidents.From(plan, world, objects, this.rooms);
             objects.Removed += (it, kept) => checkPocket = true;
+            objects.Added += it => checkWay = true;
+            objects.Removed += (it, kept) => checkWay = true;
             regrowth = new Regrowth(objects, plan);
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
@@ -402,6 +404,7 @@ namespace Lantern.Rules
             TellLoose();
             EndThreadsOnWhatIsGone();
             TendWakeThreads();
+            WalkHome();
             TakeOldCoins();
             FollowTargets();
             TendWhatStands();
@@ -1239,6 +1242,7 @@ namespace Lantern.Rules
             falls.Changed(spot, clock);
             rooms.ChangedAt(spot);
             checkPocket = true;
+            checkWay = true;
             byte[] message = null;
             foreach (Guest guest in Everybody())
                 if (guest != knows && guest.Has(Chunk.Of(spot)))

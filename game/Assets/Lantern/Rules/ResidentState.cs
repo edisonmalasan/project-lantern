@@ -13,6 +13,10 @@ namespace Lantern.Rules
     /// <summary>The last completed step. A step in progress is sent but never saved.</summary>
     public readonly struct ResidentState
     {
+        public const double StepSeconds = 0.25;
+        // Only in a World file. Beside the same wall the baker can be clinging or dropping past it.
+        private const byte DropBit = 0x80;
+        internal readonly bool Dropping;
         public readonly ResidentKind Kind;
         public readonly ResidentAct Act;
         public readonly Spot Feet;
@@ -22,7 +26,7 @@ namespace Lantern.Rules
         public readonly double Since;
 
         public ResidentState(ResidentKind kind, ResidentAct act, Spot feet, Spot? door = null,
-            bool right = false, long fellOn = 0, Spot? next = null, double since = 0)
+            bool right = false, long fellOn = 0, Spot? next = null, double since = 0, bool dropping = false)
         {
             Kind = kind;
             Act = act;
@@ -32,12 +36,29 @@ namespace Lantern.Rules
             FellOn = fellOn;
             Next = next;
             Since = since;
+            Dropping = dropping;
+        }
+
+        /// <summary>Middle of the feet in Blocks at Host time. A diagonal goes round its high corner.</summary>
+        public (float X, float Y) FeetAt(double now)
+        {
+            if (Next is not Spot to)
+                return (Feet.X + 0.5f, Feet.Y);
+            float part = (float)Math.Clamp((now - Since) / StepSeconds, 0, 1);
+            int dx = to.X - Feet.X, dy = to.Y - Feet.Y;
+            float across = part, rise = part;
+            if (dx != 0 && dy != 0)
+            {
+                float first = Math.Min(1, 2 * part), last = Math.Max(0, 2 * part - 1);
+                (across, rise) = dy > 0 ? (last, first) : (first, last);
+            }
+            return (Feet.X + 0.5f + dx * across, Feet.Y + dy * rise);
         }
 
         internal void Write(BinaryWriter writer, bool step)
         {
             writer.Write((byte)Kind);
-            writer.Write((byte)Act);
+            writer.Write((byte)((byte)Act | (!step && Dropping ? DropBit : 0)));
             Messages.Write(writer, Feet);
             if (Act == ResidentAct.ToRoom)
             {
@@ -60,9 +81,13 @@ namespace Lantern.Rules
         {
             if ((ResidentKind)reader.ReadByte() != ResidentKind.Crumb)
                 throw new InvalidDataException("Unknown Resident.");
-            var act = (ResidentAct)Messages.ReadUpTo(reader, (int)ResidentAct.RestorePending);
+            byte saved = reader.ReadByte();
+            bool dropping = (saved & DropBit) != 0;
+            var act = (ResidentAct)(saved & ~DropBit);
+            if (dropping && (step || act != ResidentAct.ToLamp && act != ResidentAct.ToRoom))
+                throw new InvalidDataException("Invalid Resident drop.");
             Spot feet = Messages.ReadSpot(reader);
-            if (act == 0 || !world.Contains(feet) || feet.Y + 1 >= world.Height)
+            if (act == 0 || act > ResidentAct.RestorePending || !world.Contains(feet) || feet.Y + 1 >= world.Height)
                 throw new InvalidDataException("Invalid Resident.");
             Spot? door = null, next = null;
             bool right = false;
@@ -86,7 +111,7 @@ namespace Lantern.Rules
                 next = to;
                 since = Messages.ReadTime(reader);
             }
-            return new ResidentState(ResidentKind.Crumb, act, feet, door, right, fellOn, next, since);
+            return new ResidentState(ResidentKind.Crumb, act, feet, door, right, fellOn, next, since, dropping);
         }
     }
 
