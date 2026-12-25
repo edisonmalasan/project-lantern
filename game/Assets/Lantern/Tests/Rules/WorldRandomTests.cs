@@ -51,7 +51,7 @@ namespace Lantern.Tests.Rules
             // The books: how many of each thing there are, outside of Blocks.
             var there = new Dictionary<Thing, int>();
             void Book(Thing thing, int count) => there[thing] = (there.TryGetValue(thing, out int had) ? had : 0) + count;
-            foreach (Thing thing in new Thing[] { ItemKind.StrayHand, ItemKind.ScrapPick, ItemKind.Axe })
+            foreach (Thing thing in new Thing[] { ItemKind.StrayHand, ItemKind.ScrapPick, ItemKind.Axe, ItemKind.Hammer })
                 Book(thing, Players);
             Book(ItemKind.Lamp, 2 * Players);
 

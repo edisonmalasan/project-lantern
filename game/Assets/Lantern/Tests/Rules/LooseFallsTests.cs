@@ -412,6 +412,18 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual("1", Rubble(1));
         }
 
+        [Test]
+        public void UndercutGroundFallsWhenTheHookOnItGetsABackWall([Values] bool hasWall)
+        {
+            Undercut(new WorldObject(ItemKind.Hook, At(1, 4)));
+            if (hasWall)
+                world[At(1, 4)] = world[At(1, 4)].Walled(WallKind.BuiltStone);
+            falls.Changed(At(1, 4), now);
+            Until(3);
+            Assert.AreEqual(hasWall ? "1" : "3", Rubble(1));
+            Assert.IsNotNull(objects[At(1, 4)], "It hangs on the wall.");
+        }
+
         [TestCase(ObjectKind.PipeMouth, 0)]
         [TestCase(ObjectKind.PipeMouth, 2)]
         [TestCase(ObjectKind.Hook, 0)]

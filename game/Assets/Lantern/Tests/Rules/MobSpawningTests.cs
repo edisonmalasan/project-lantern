@@ -40,6 +40,56 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(may, MayAppear(Mob(x, y), new[] { Player(200, 100) }));
         }
 
+        private static World WithWall(WallKind wall, params Spot[] spots)
+        {
+            var world = new World(600, 300);
+            foreach (Spot spot in spots)
+                world[spot] = default(Block).Walled(wall);
+            return world;
+        }
+
+        // No lamp is lit, and it is one wall that stands alone.
+        [TestCase(WallKind.Stone, true)]
+        [TestCase(WallKind.FrozenSoil, true)]
+        [TestCase(WallKind.Sandstone, true)]
+        [TestCase(WallKind.BuiltStone, false)]
+        [TestCase(WallKind.BuiltTimber, false)]
+        [TestCase(WallKind.BuiltBrick, false)]
+        [TestCase(WallKind.BuiltGlass, false)]
+        public void NoMobAppearsInFrontOfABuiltBackWall(WallKind wall, bool may)
+        {
+            var players = new[] { Player(200, 100) };
+            Assert.AreEqual(may, MayAppear(new Body(220.5f, 100.5f, 1, 1), players, world: WithWall(wall, new Spot(220, 100))));
+            // Two high, and only its upper Spot is before the wall; then only its lower one.
+            Assert.AreEqual(may, MayAppear(new Body(220.5f, 101, 1, 2), players, world: WithWall(wall, new Spot(220, 101))));
+            Assert.AreEqual(may, MayAppear(new Body(220.5f, 101, 1, 2), players, world: WithWall(wall, new Spot(220, 100))));
+            // Two wide, and only its left side, then only its right one.
+            Assert.AreEqual(may, MayAppear(new Body(221, 100.5f, 2, 1), players, world: WithWall(wall, new Spot(220, 100))));
+            Assert.AreEqual(may, MayAppear(new Body(221, 100.5f, 2, 1), players, world: WithWall(wall, new Spot(221, 100))));
+        }
+
+        [Test]
+        public void ABuiltBackWallBesideItDoesNotMatter()
+        {
+            World world = WithWall(WallKind.BuiltStone, new Spot(219, 100), new Spot(221, 100), new Spot(220, 99), new Spot(220, 101));
+
+            Assert.IsTrue(MayAppear(new Body(220.5f, 100.5f, 1, 1), new[] { Player(200, 100) }, world: world));
+            // It only touches, as a body that was pushed against something does.
+            Assert.IsTrue(MayAppear(new Body(220.51f, 100.49f, 1, 1), new[] { Player(200, 100) }, world: world));
+            Assert.IsTrue(MayAppear(new Body(220.49f, 100.51f, 1, 1), new[] { Player(200, 100) }, world: world));
+        }
+
+        [Test]
+        public void NoDownpipeComesByAMouthInFrontOfABuiltBackWall()
+        {
+            var mouth = new PipeMouth(new Spot(220, 100), looksRight: true);
+            var players = new[] { Player(200, 100) };
+            bool May(WallKind wall) => MobSpawning.MayAppear(WithWall(wall, new Spot(220, 100)), mouth, players, NoMobs, NoLamps);
+
+            Assert.IsTrue(May(WallKind.Stone));
+            Assert.IsFalse(May(WallKind.BuiltGlass));
+        }
+
         [Test]
         public void ItIsOffEveryPlayersScreen()
         {

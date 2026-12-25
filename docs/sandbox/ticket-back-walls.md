@@ -56,7 +56,7 @@ Add five new entries at the **end** of `ItemKind` (exact numbers taken at merge 
 - **Snipper axe and hammer (`Recipe.cs`, `Forge 2`, stage 2):** `6 SnipperIron, 4 BrassBar` now makes **both** `1 SnipperAxe` and `1 SnipperHammer` (`Recipe.Makes` and `Crafting.AddResults` already support multiple outputs).
 - **Everybody has a hammer, free (decision 45):**
   - `Bag.PutOnTheFirstTools()` equips `ScrapPick`, `Axe`, and `Hammer`.
-  - On character load (`SaveFile.ReadCharacter`), if the character has no `Tool.Hammer` in `Bag.Gear`, `Bag` slots, or `Owed`, equip `Hammer` in `WearKind.Hammer`; if they have `SnipperAxe` anywhere (`Gear`, `Bag`, or `Owed`) and no `SnipperHammer` anywhere, equip `SnipperHammer` in `WearKind.Hammer` (replacing any worn `Hammer` directly, so a full bag still opens). Keep `Saves.KnownKinds` at the shared `5` (updating `SavesTests`) unless a playtest has shipped since.
+  - **Only when a character from a file older than `KnownKinds` 5 is opened** (`SaveFile.GiveHammer`; the Producer agreed on 2026-12-25). At every opening, whoever puts their Snipper hammer into a chest would get a second one the next time. No player has a file with 5 yet, so nobody is left out; a new character has the hammer from the start. If such a character has no `Tool.Hammer` in `Bag.Gear`, `Bag` slots, or `Owed`, equip `Hammer` in `WearKind.Hammer`; if they have `SnipperAxe` anywhere (`Gear`, `Bag`, or `Owed`) and no `SnipperHammer` anywhere, equip `SnipperHammer` in `WearKind.Hammer` (replacing any worn `Hammer` directly, so a full bag still opens). Keep `Saves.KnownKinds` at the shared `5` (updating `SavesTests`) unless a playtest has shipped since.
 
 ### 3. Placing a back wall
 
@@ -76,7 +76,7 @@ Add five new entries at the **end** of `ItemKind` (exact numbers taken at merge 
   - Both `WallBag.Available` and `WallBag.Take` skip favourite stacks for loose walls and Blocks alike, consuming non-favourite loose wall stacks (lowest slot first) before non-favourite Block stacks (lowest slot first).
   - If a non-favourite Block is consumed: turn **1** Block into **4** walls — use 1 right away and put **3** loose `wall.Item` into the bag. Check fit on a copy first: if the 3 loose walls do not fit (bag full, no partial stack of `wall.Item`, and the Block stack had `Count > 1` so consuming 1 did not free a slot), refuse with **`Refusal.NoRoom`** (`refuse.wall_bag`: *"Your bag has no room for back walls."*) and change neither bag nor World. If the Block stack had `Count == 1`, freeing that slot makes room for the 3 walls and succeeds.
   - If neither a non-favourite loose wall nor a non-favourite Block is held, refuse with **`Refusal.NotInTheBag`** (`refuse.wall_none`: *"You have nothing to make this wall from."*).
-- **Box-fill (`WallBox.Order`):** pure helper for dragging a box on the back from `cornerA` to `cornerB`:
+- **Box-fill (`WallPlacing.Box` in the code):** pure helper for dragging a box on the back from `cornerA` to `cornerB`:
   - Clamps to the axis-aligned rectangle `[minX..maxX] × [minY..maxY]` inside the World, keeping only Spots within `player.Reaches(spot)` that are currently empty (`Kind == BlockKind.None && Wall == WallKind.None`) and not wall-protected.
   - Orders them outward from Spots that already have a hold (BFS over the box's candidate Spots, tie-break lower `y`, then lower `x`), so a box touching a wall or Block along one edge fills cleanly in legal order and stops cleanly if materials run out partway. Spots in a floating disconnected box with no hold anywhere are skipped.
 
@@ -99,6 +99,8 @@ Add five new entries at the **end** of `ItemKind` (exact numbers taken at merge 
 - **Objects hanging on the wall drop:**
   - `WorldObjects.LetGo(spot, loose)` (`WorldObjects.cs:269-271`) currently checks only `Beside(spot)` (`Around(spot)`), **not `this[spot]`**.
   - Add `WorldObjects.LetGoWall(spot, loose)` (or include `this[spot]` when a wall is removed): if a player-placed object stands at `spot` (`!it.IsOfTheWorld && it.Chest == null`) and `!IsHeld(it.Type, it.Spot, it.Height)` after the wall is set to `WallKind.None` (today: a `Hook` with `Hold.Anything` and no solid neighbour), remove it and add it to `LooseItems` at `spot`, and send `TellObjects(Chunk.Of(it.Spot))` to Guests.
+
+- **After a boss's fight in open land** (`BossGround`, found while building): the walls go back too, at once and also in a hole that waits. A natural wall, or none, is again as it was. A wall that somebody built in the fight falls as its Item. A built wall from before stays if it is still there; if it was taken down or changed it does not come back, for it is an Item by now. The save file keeps this over a crash.
 
 ### 5. Daylight through Glass back wall (`Light.cs`)
 
@@ -136,7 +138,7 @@ Needs nothing else (`next-playtest` already has `WallKind` 1..3).
 - Add `BuiltStone = 4`, `BuiltTimber = 5`, `BuiltBrick = 6`, `BuiltGlass = 7` and `WallType`.
 - Add `Hammer`, `StoneWall`, `TimberWall`, `BrickWall`, `GlassWall` to `ItemKind` and `Item`; keep `Saves.KnownKinds` at shared `5` (updating `SavesTests`) unless a playtest has shipped since.
 - Add the four by-hand wall recipes and update `SnipperAxe` recipe to yield both `SnipperAxe` and `SnipperHammer` (in `Recipe.cs` and `tools/recipes.json`).
-- Equip `Hammer` in `Bag.PutOnTheFirstTools()`; on character load (`SaveFile.ReadCharacter`), grant `Hammer` if no `Tool.Hammer` exists in `Bag.Gear`, `Bag` slots, or `Owed`, and grant `SnipperHammer` (replacing any worn `Hammer` directly) if `SnipperAxe` exists anywhere (`Gear`, `Bag`, or `Owed`) and no `SnipperHammer` exists anywhere.
+- Equip `Hammer` in `Bag.PutOnTheFirstTools()`; when a character from a file older than `KnownKinds` 5 is opened, grant `Hammer` if no `Tool.Hammer` exists in `Bag.Gear`, `Bag` slots, or `Owed`, and grant `SnipperHammer` (replacing any worn `Hammer` directly) if `SnipperAxe` exists anywhere (`Gear`, `Bag`, or `Owed`) and no `SnipperHammer` exists anywhere.
 - Update `Light.cs` (`BuiltGlass` daylight above `skyFrom`, dark below `skyFrom`) and `MobSpawning.cs` (no Mob overlapping a built wall, using `Body.Touch`).
 
 *Edge tests first:*

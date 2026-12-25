@@ -18,16 +18,19 @@ namespace Lantern.Rules
         /// <summary>Its shape, for a platform is another Item and sounds and falls apart in another way. Full if none.</summary>
         public readonly BlockShape CameOutShape;
 
+        /// <summary>The back wall that was taken down, for its sound and dust. None after anything else.</summary>
+        public readonly WallKind CameDown;
+
         private readonly IReadOnlyList<Drop> drops;
 
         /// <summary>
-        /// Only on the Host, and only if it was given the loose Items: what lies there now. The Block first, unless it gives
+        /// Only on the Host, and only if it was given the loose Items: what lies there now. The Block or wall first, unless it gives
         /// nothing, then the objects that lost their hold by it.
         /// </summary>
         public IReadOnlyList<Drop> Drops => drops ?? Array.Empty<Drop>();
 
         public BlockAnswer(int number, Spot spot, Refusal refusal, Block truth, BlockKind cameOut = BlockKind.None,
-            IReadOnlyList<Drop> drops = null, BlockShape cameOutShape = BlockShape.Full)
+            IReadOnlyList<Drop> drops = null, BlockShape cameOutShape = BlockShape.Full, WallKind cameDown = WallKind.None)
         {
             Number = number;
             Spot = spot;
@@ -35,6 +38,7 @@ namespace Lantern.Rules
             Truth = truth;
             CameOut = cameOut;
             CameOutShape = cameOutShape;
+            CameDown = cameDown;
             this.drops = drops;
         }
     }

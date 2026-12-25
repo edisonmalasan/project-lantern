@@ -39,7 +39,7 @@ namespace Lantern.Rules
 
         /// <summary>The Spots that are not as they were, each with what was there: all that a file has to know.</summary>
         internal IEnumerable<(Spot Spot, Block Was)> Changed() =>
-            before.Where(one => !IsSame(world[one.Key], one.Value)).Select(one => (one.Key, one.Value));
+            before.Where(one => !IsSame(world[one.Key], one.Value) || world[one.Key].Wall != one.Value.Wall).Select(one => (one.Key, one.Value));
 
         /// <summary>The boss wakes in this place. What has not gone back since the last fight goes back to how it was before that one.</summary>
         public void Remember(Area place)
@@ -76,7 +76,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The fight is over. Call it until all IsWhole. bodies: everybody near by; a hole waits while somebody is in it, and
-        /// so does a Spot where a thing lies or stands, with those above it. What was placed since then falls as a thing.
+        /// so does a Spot where a thing lies or stands, with those above it. What was placed since then falls as a thing. A back
+        /// wall waits for nobody: a natural one is back at once, and one that a player had built is a thing once it is down.
         /// Gives the Blocks that changed, and the Chunks in which an object lost its hold or stands again. isClosing: nobody
         /// plays here any longer. Then only what stands in a hole keeps it open, and what lies there comes up.
         /// </summary>
@@ -87,6 +88,18 @@ namespace Lantern.Rules
             var holes = new HashSet<Spot>();
             foreach (Spot spot in before.Keys.ToList())
             {
+                WallKind hangs = world[spot].Wall, hung = before[spot].Wall;
+                if (hangs != hung)
+                {
+                    if (WallType.Of(hung).IsBuilt)
+                        hung = WallKind.None;
+                    if (WallType.Of(hangs).IsBuilt)
+                        loose.Add(new Stack(WallType.Of(hangs).Item, 1), spot);
+                    before[spot] = before[spot].Walled(hung);
+                    world[spot] = world[spot].Walled(hung);
+                    changed.Add(spot);
+                    letGo.UnionWith(objects.LetGoOfWall(spot, loose).Select(drop => Chunk.Of(drop.Spot)));
+                }
                 Block now = world[spot], was = before[spot];
                 if (!IsSame(now, was) && now.Kind != BlockKind.None)
                 {

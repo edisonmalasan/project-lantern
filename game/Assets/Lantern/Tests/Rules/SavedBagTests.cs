@@ -65,7 +65,7 @@ namespace Lantern.Tests.Rules
 
             AssertSame(Example(), opened);
             Assert.AreEqual(((Thing)ItemKind.ScrapPick, (Thing)ItemKind.Axe), (opened.Worn(Tool.Pick), opened.Worn(Tool.Axe)), "What everybody had.");
-            Assert.IsNull(opened.Worn(Tool.Hammer));
+            Assert.AreEqual((Thing)ItemKind.Hammer, opened.Worn(Tool.Hammer), "What everybody has.");
         }
 
         [Test]

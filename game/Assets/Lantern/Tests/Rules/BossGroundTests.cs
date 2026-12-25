@@ -359,6 +359,86 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { new Spot(7, 10) }, All(ItemKind.AppleTree), "and not over the other hole");
         }
 
+        // ---- Back walls (#89)
+
+        private void Wall(int x, int y, WallKind wall) => world[new Spot(x, y)] = world[new Spot(x, y)].Walled(wall);
+
+        private (ItemKind, Spot)[] Lying() => loose.Ids.Select(id => (loose[id].Kind, loose.At(id))).ToArray();
+
+        [Test]
+        public void ANaturalBackWallIsBackAtOnceAlsoInAHoleThatWaits()
+        {
+            Dig(6, 8, 8);
+            ground.Remember(Place);
+            Wall(6, 8, WallKind.None);
+            Dig(8, 9, 9);
+            Wall(8, 9, WallKind.None);
+
+            (var blocks, _) = ground.GoesBack(new[] { Standing(8, 9) });
+
+            CollectionAssert.AreEquivalent(new[] { new Spot(6, 8), new Spot(8, 9) }, blocks);
+            Assert.AreEqual((WallKind.Stone, WallKind.Stone, BlockKind.None, false), (world[new Spot(6, 8)].Wall, world[new Spot(8, 9)].Wall, At(8, 9), ground.IsWhole));
+            Assert.IsEmpty(Lying());
+            ground.GoesBack(Nobody);
+            Assert.AreEqual(new Block(BlockKind.Silt, wall: WallKind.Stone), world[new Spot(8, 9)]);
+        }
+
+        [Test]
+        public void ABackWallFromTheFightFallsAndSoDoesAHookOnIt()
+        {
+            ground.Remember(Place);
+            Wall(7, 12, WallKind.BuiltBrick);
+            objects.Put(new WorldObject(ItemKind.Hook, new Spot(7, 12)));
+
+            (var blocks, var letGo) = ground.GoesBack(Nobody);
+
+            CollectionAssert.AreEqual(new[] { new Spot(7, 12) }, blocks);
+            CollectionAssert.AreEqual(new[] { Chunk.Of(new Spot(7, 12)) }, letGo);
+            CollectionAssert.AreEqual(new[] { (ItemKind.BrickWall, new Spot(7, 12)), (ItemKind.Hook, new Spot(7, 12)) }, Lying());
+            Assert.AreEqual((WallKind.None, true), (world[new Spot(7, 12)].Wall, ground.IsWhole));
+        }
+
+        [Test]
+        public void ABuiltBackWallFromBeforeStaysAndDoesNotComeBackOnceItIsDown()
+        {
+            Wall(7, 12, WallKind.BuiltBrick);
+            Wall(8, 12, WallKind.BuiltBrick);
+            Wall(9, 12, WallKind.BuiltBrick);
+            // Natural ground before a built one: it comes back, the wall does not.
+            Wall(11, 9, WallKind.BuiltGlass);
+            ground.Remember(Place);
+            // What came of these lies elsewhere by now.
+            Wall(8, 12, WallKind.None);
+            Wall(9, 12, WallKind.BuiltStone);
+            Dig(11, 9, 9);
+            Wall(11, 9, WallKind.None);
+
+            ground.GoesBack(Nobody);
+
+            Assert.AreEqual((WallKind.BuiltBrick, WallKind.None, WallKind.None), (world[new Spot(7, 12)].Wall, world[new Spot(8, 12)].Wall, world[new Spot(9, 12)].Wall));
+            Assert.AreEqual(new Block(BlockKind.Silt), world[new Spot(11, 9)]);
+            CollectionAssert.AreEqual(new[] { (ItemKind.StoneWall, new Spot(9, 12)) }, Lying());
+            Assert.IsTrue(ground.IsWhole);
+        }
+
+        [Test]
+        public void ABackWallThatWasTakenDownBeforeTheFightStaysInItsChest()
+        {
+            Wall(7, 12, WallKind.BuiltBrick);
+            Wall(7, 12, WallKind.None);
+            var stands = new Spot(11, Grass + 1);
+            objects.Put(new WorldObject(ItemKind.Chest, stands));
+            objects[stands].Chest.Put(0, new Stack(ItemKind.BrickWall, 1));
+            ground.Remember(Place);
+            Wall(7, 12, WallKind.BuiltStone);
+
+            ground.GoesBack(Nobody);
+
+            Assert.AreEqual((WallKind.None, new Stack(ItemKind.BrickWall, 1)), (world[new Spot(7, 12)].Wall, objects[stands].Chest[0]));
+            CollectionAssert.AreEqual(new[] { (ItemKind.StoneWall, new Spot(7, 12)) }, Lying(), "Only the one from the fight.");
+            Assert.IsTrue(ground.IsWhole);
+        }
+
         // An evil turned it in the fight: that is none of the boss's doing.
         [Test]
         public void WhatIsOnlySickStays()

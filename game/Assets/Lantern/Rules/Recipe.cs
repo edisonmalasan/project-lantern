@@ -76,9 +76,9 @@ namespace Lantern.Rules
             Make(Bench, 2, ItemKind.LampPost, 1, (ItemKind.LeadPipe, 2), (ItemKind.LampOil, 1), (ItemKind.BrassBar, 1)),
             Make(Bench, 2, ItemKind.PaperLantern, 2, (ItemKind.PaperWing, 2), (ItemKind.LampOil, 1)),
             Make(Bench, 2, ItemKind.PearlLamp, 1, (ItemKind.SiltPearl, 4), (ItemKind.Glass, 2), (ItemKind.BrassBar, 1)),
-            // The sheet's "Snipper axe and hammer". In step 1 it gives the axe only. The hammer comes in step 2, also for
-            // those who made the axe before (decision 45).
-            Make(Forge, 2, ItemKind.SnipperAxe, 1, (ItemKind.SnipperIron, 6), (ItemKind.BrassBar, 4)),
+            // The only one that makes two things. Whoever made the axe before the hammer was there has got it: SaveFile.
+            new Recipe(Forge, 2, 0, Counts((ItemKind.SnipperAxe, 1), (ItemKind.SnipperHammer, 1)),
+                Counts((ItemKind.SnipperIron, 6), (ItemKind.BrassBar, 4))),
             Make(Bench, 2, ItemKind.RopeShot, 10, (ItemKind.ThreadWax, 1), (ItemKind.Scrap, 2)),
             new Recipe(Forge, 2, 2, new ItemCount[0], Counts((ItemKind.BrassBar, 8))),
             Make(Forge, 3, ItemKind.BellPick, 1, (ItemKind.BellBronze, 12), (ItemKind.BrassBar, 4)),
@@ -87,7 +87,11 @@ namespace Lantern.Rules
             // Step 2.
             Make(Forge, 2, ItemKind.LamplighterCage, 1, (ItemKind.BrassBar, 10), (ItemKind.SiltPearl, 20)),
             Make(Forge, 2, ItemKind.LamplighterCoat, 1, (ItemKind.BrassBar, 10), (ItemKind.PaperWing, 10)),
-            Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)));
+            Make(Forge, 2, ItemKind.LamplighterBoots, 1, (ItemKind.BrassBar, 10), (ItemKind.SnipperIron, 10)),
+            Make(Hand, 1, ItemKind.StoneWall, WallType.FromOneBlock, (ItemKind.Stone, 1)),
+            Make(Hand, 1, ItemKind.TimberWall, WallType.FromOneBlock, (ItemKind.Timber, 1)),
+            Make(Hand, 1, ItemKind.BrickWall, WallType.FromOneBlock, (ItemKind.Brick, 1)),
+            Make(Hand, 1, ItemKind.GlassWall, WallType.FromOneBlock, (ItemKind.Glass, 1)));
 
         private static Recipe Make(ItemKind station, int stage, ItemKind made, int count, params (ItemKind, int)[] needs) =>
             new Recipe(station, stage, 0, new[] { new ItemCount(made, count) }, Counts(needs));
