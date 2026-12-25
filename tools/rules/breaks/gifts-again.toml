@@ -1,0 +1,9 @@
+# Older entries whose text a branch changed (#74), counted once.
+
+[[break]]
+name = "hush-messages: a weapon without room is lost"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            if (!rest.IsNothing)
+                Owed.Add(rest);
+'''
+new = ''
