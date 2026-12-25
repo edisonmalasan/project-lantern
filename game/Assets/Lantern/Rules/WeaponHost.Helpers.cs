@@ -60,7 +60,7 @@ namespace Lantern.Rules
                 return HitRefusal.NothingThere;
 
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
+            bool shot = weapon.Shoots;
             if (shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
             if (!CanReach(player, made, room ?? helper.Body, world, now))
@@ -84,6 +84,7 @@ namespace Lantern.Rules
             {
                 case HandStyle.Wound:
                 case HandStyle.Candle:
+                case HandStyle.Hang:
                     return FromFlight(made.Blow, power, target, now) <= TargetRadius + Beyond;
                 case HandStyle.Once:
                     return FromLine(made.Blow, LowNote.Strike(world, made.Blow), target) <= Beyond;

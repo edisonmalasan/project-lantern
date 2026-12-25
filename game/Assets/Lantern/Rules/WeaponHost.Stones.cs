@@ -87,7 +87,7 @@ namespace Lantern.Rules
             // The batter's weapon can get there, and the batter's PC means the same stone's place.
             var there = new Body(state.X, state.Y, 2 * Shot.Radius, 2 * Shot.Radius);
             Power power = weapon.Of(made.Blow.Strength);
-            bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
+            bool shot = weapon.Shoots;
             float distance = shot ? FromFlight(made.Blow, power, there, now) : Gap(there, made.Blow.X, made.Blow.Y);
             // A note reaches as far as its line, a swing as far as its arm.
             float reach = weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody : power.Reach * made.Blow.Size;

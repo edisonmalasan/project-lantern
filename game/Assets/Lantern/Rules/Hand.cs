@@ -23,7 +23,10 @@ namespace Lantern.Rules
         Plant,
         /// <summary>A far Street Lamp has been called for long enough: it comes back.</summary>
         Recall,
-        /// <summary>The baton was held long enough: the Helper is sent where its player points.</summary>
+        /// <summary>
+        /// The baton was held long enough: the Helper is sent where its player points. Or attack was, after the moth of the
+        /// Porch Light: the lamp is hung, or clicked off.
+        /// </summary>
         Order
     }
 
@@ -64,7 +67,9 @@ namespace Lantern.Rules
     {
         /// <summary>A press this long before the end of the rest is remembered.</summary>
         public const double Remember = 0.15;
-        /// <summary>How long the candle is held after its first flame before a second is ready.</summary>
+        /// <summary>
+        /// How long the candle is held after its first flame before a second is ready, and the Porch Light after its moth.
+        /// </summary>
         public const double StickHold = 0.40;
         /// <summary>How long attack is held after the press for the baton's order.</summary>
         public const double OrderHold = 0.30;
@@ -105,7 +110,7 @@ namespace Lantern.Rules
         private bool pulling, waits;
         private double callAt = double.PositiveInfinity;
 
-        // The baton: when the finger will have stayed long enough for the order.
+        // The baton and the Porch Light: when the finger will have stayed long enough for the order.
         private double orderAt = double.PositiveInfinity;
 
         // The beat: the swings on it so far, the end of the last swing's rest, and the first press since it began.
@@ -238,6 +243,8 @@ namespace Lantern.Rules
                     Say(HandEventKind.Blow, blowAt);
                     if (weapon.Style == HandStyle.Candle && sticky)
                         glowAt = blowAt + StickHold;
+                    if (weapon.Style == HandStyle.Hang && sticky)
+                        orderAt = double.PositiveInfinity;
                 }
                 else if (busy && struck && !over && overAt <= now + Same)
                 {
@@ -262,7 +269,8 @@ namespace Lantern.Rules
                     Say(HandEventKind.Ready, readyAt);
                     // A remembered press, or a held button: holding repeats a swing and winds a bow. The candle's
                     // holding is its trick.
-                    if (remembered || held && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Once
+                    if (remembered || held && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Hang
+                        && weapon.Style != HandStyle.Once
                         && weapon.Style != HandStyle.Lamp && weapon.Style != HandStyle.Baton)
                         Begin(readyAt);
                 }

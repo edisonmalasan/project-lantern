@@ -18,7 +18,9 @@ namespace Lantern.Rules
         /// <summary>A heavy swing; holding on leaves it standing in the ground, and LampAt says what a press does.</summary>
         Lamp,
         /// <summary>A light swing at the press; held on, it gives the order to the Helper.</summary>
-        Baton
+        Baton,
+        /// <summary>A tap sends a shot; held on after it, it says so once: the lamp is hung or clicked off.</summary>
+        Hang
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -118,7 +120,7 @@ namespace Lantern.Rules
         /// <summary>The first is what Style says, with the strength of the blow.</summary>
         public AttackPiece Piece(int number, int strength) => number > 0 ? further[number - 1] : new AttackPiece(Style switch
         {
-            HandStyle.Wound or HandStyle.Candle or HandStyle.Throw => AttackKind.Flies,
+            HandStyle.Wound or HandStyle.Candle or HandStyle.Hang or HandStyle.Throw => AttackKind.Flies,
             HandStyle.Once => AttackKind.Runs,
             _ => AttackKind.Reaches
         }, Of(strength));
@@ -157,6 +159,10 @@ namespace Lantern.Rules
         public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0.04, 0.08, 0.12,
             new Power(9, 1.2f));
 
+        /// <summary>The numbers of the moth of a tap. The lamp's own are PorchLight's.</summary>
+        public static readonly Weapon PorchLight = new Weapon(ItemKind.PorchLight, HandStyle.Hang, 0.04, 0, 0.36,
+            new Power(11, 8f, 11f, 8f / 11f));
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
@@ -169,8 +175,12 @@ namespace Lantern.Rules
             ItemKind.GrumpyBox => GrumpyBox,
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
+            ItemKind.PorchLight => PorchLight,
             _ => null
         };
+
+        /// <summary>Whether a use is a shot that flies as Shot does.</summary>
+        internal bool Shoots => Style == HandStyle.Wound || Style == HandStyle.Candle || Style == HandStyle.Hang;
 
         /// <summary>The least time from one use to the next. A bow can be let go at its first click.</summary>
         internal double Shortest => (Style == HandStyle.Wound ? Start / Strengths : Start + Hit) + Rest;
