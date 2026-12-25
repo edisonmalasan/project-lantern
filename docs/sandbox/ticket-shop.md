@@ -55,6 +55,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 
 | Coins | Items |
 |---:|---|
+| **108** | ReturnedPost |
 | **72** | StreetLamp, LowNote, GrumpyBox, PorchLight, ButtonMice, SnowRoller |
 | **40** | LamplighterCage |
 | **25** | LamplighterCoat, LamplighterBoots |
@@ -68,7 +69,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | **8** | StrayHand |
 | **7** | PearlLamp |
 | **6** | Chest, RestPotion |
-| **5** | Workbench, PracticeDummy, LampPost |
+| **5** | Workbench, PracticeDummy, LampPost, Stamp, MapLetter |
 | **4** | Table, BellPick |
 | **3** | SnipperIron, LeadPipe, SiltPearl, PaperWing, Button, ThreadWax, Fur, WhiteHide, Claw, SummerGem, Bandage, ColdIronOre, FrostMint, Saltwort, Door |
 | **2** | FlatStone, CandleWax, BedSpring, LampOil, Scrap, Felt, Jelly, FlowerSeed, Honey, MossWool, RootHorn, PatchCloth, TurnipLantern, Velvet, Acorn, DandelionDown, Lampcap, Glowbud, BrassOre, BrassBar, FirCone, Cactus, Chair, PaperLantern |

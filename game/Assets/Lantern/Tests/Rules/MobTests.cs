@@ -16,7 +16,7 @@ namespace Lantern.Tests.Rules
         private static readonly MobKind[] First = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
         // The first seven of docs/sandbox/mobs.md. Those of the Meadow have a sheet of their own: GulpTests.
         private static readonly MobKind[] Kinds = First
-            .Concat(new[] { MobKind.SiltDiver, MobKind.MothLamp, MobKind.ButtonThief, (MobKind)7 }).ToArray();
+            .Concat(new[] { MobKind.SiltDiver, MobKind.MothLamp, MobKind.ButtonThief, MobKind.LostPostman }).ToArray();
 
         [Test]
         public void TheNumbersOfTheMobsNeverChange()
@@ -146,7 +146,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheLostPostmansLineOfTheTable()
         {
-            Mob mob = Mob.Of((MobKind)7);
+            Mob mob = Mob.Of(MobKind.LostPostman);
             string[] row = Line(mob);
             var fan = (FanShape)mob.Attack;
             Assert.AreEqual(Number(row[2]), mob.Speed);

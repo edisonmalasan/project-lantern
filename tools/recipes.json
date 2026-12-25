@@ -107,7 +107,7 @@
   "Silt pearl": {"stage": 2, "step": 1, "from": "mob", "where": "Silt Diver", "pick": 0, "first_world": true},
   "Paper wing": {"stage": 2, "step": 1, "from": "mob", "where": "Moth Lamp", "pick": 0, "first_world": true},
   "Button": {"stage": 2, "step": 1, "from": "mob", "where": "Button Thief", "pick": 0, "first_world": true},
-  "Stamp": {"stage": 3, "step": 4, "from": "mob", "where": "Lost Postman", "pick": 0},
+  "Stamp": {"stage": 3, "step": 2, "from": "mob", "where": "Lost Postman", "pick": 0},
   "Magnet iron": {"stage": 2, "step": 6, "from": "mob", "where": "Salvage Crane", "pick": 0},
   "Oil": {"stage": 3, "step": 3, "from": "mob", "where": "Oiler", "pick": 0},
   "Cog": {"stage": 3, "step": 3, "from": "mob", "where": "Stilt Wheel", "pick": 0},
