@@ -362,23 +362,55 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 |---|---|---|
 | `for.have` | You have {number} | |
 | `for.bag` | In your bag: {number} | |
-| `for.chest` | In a chest: {number} | One line for each chest |
+| `for.chest` | In chests near you: {number} | All within 16 Blocks together: chests have no names yet |
 | `for.make` | You make from it | Row 1 |
 | `for.swap` | You can swap it for | Row 2 |
 | `for.wanted` | Somebody wants it | Row 3 |
-| `for.wakes` | It wakes | Row 4 |
-| `for.from` | It comes from | Row 5 |
+| `for.wakes` | It wakes | Not in step 2 |
+| `for.from` | It comes from | Row 4 in step 2 |
 | `for.nothing` | nothing | A row without an answer |
 | `for.nobody` | nobody | The same, row 3 |
 | `for.more` | and {number} more | |
-| `for.often` | {mob}, often | Row 5: always or 1 in 3 |
-| `for.rare` | {mob}, with luck | Row 5: rarer |
+| `for.stronger` | a stronger weapon | Row 1: what brass bars also do |
+| `for.crumb_sells` | Crumb sells it: {number} coins | From here on: where it comes from |
+| `for.made` | {station}: you make it | *Workbench: you make it* |
+| `for.wild` | It lies or grows there. Look around. | Flat stone, lampcap, plants |
+| `for.dig` | The ground. Dig for it. | |
+| `for.often` | {mob}, often | Always, or 1 in 3 |
+| `for.beaten` | {mob}, when beaten | A boss |
+| `for.pots` | Pots | |
+| `for.chests` | Chests you find | |
+| `for.rare` | {mob}, with luck | Rarer than 1 in 3 |
+| `for.start` | You had it from the start. | First tools, the first lamps |
 | `for.crumb_pays` | Crumb: {number} coins each | Row 3 |
 | `for.crumb_pays.one` | Crumb: 1 coin each | |
 | `for.unknown` | And {number} things you do not know yet. | |
 | `for.unknown.one` | And one thing you do not know yet. | |
 | `for.choose` | Which thing? | You asked Crumb: now choose from your bag |
-| `crumb.for_nothing` | *"No idea. But I'd buy it."* | All five rows are empty |
+| `crumb.for_nothing` | *"No idea. But I'd keep it."* | No row names anything. Crumb would not buy it either |
+
+A tree, a heap and an old bed stand there with their name from [Things in the World](#things-in-the-world). Which line comes when: [ticket 2I](ticket-ask-crumb.md).
+
+### "What now?"
+
+The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); here they get their keys. The first is the hint, `.plain` comes when you ask again.
+
+| Key | Text | Until |
+|---|---|---|
+| `now.room` | *"I could bake, if I had a roof. I'm not hinting."* | Crumb has a room |
+| `now.room.plain` | *"Walls, back walls, a door, light, table, chair. Then I move in."* | |
+| `now.forge_2` | *"Dig down far enough, and the earth turns to brass. Truly."* | A Forge 2 stands |
+| `now.forge_2.plain` | *"Bring brass from the Sunk City below. Build a Forge 2."* | |
+| `now.old_hush` | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | Old Hush is beaten |
+| `now.old_hush.plain` | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* | |
+| `now.old_hush.help` | *"It leans before it falls. Bread does that too."* | Only after three lost fights |
+| `now.ringing_wood` | *"There's a small wood in the snow. It rings. There's no wind."* | Somebody was there |
+| `now.ringing_wood.plain` | *"Look for the ringing wood beside the frozen fall."* | |
+| `now.sandglass` | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | Somebody was there |
+| `now.sandglass.plain` | *"Look for the flash in the Dunes, near the Meadow."* | |
+| `now.all_told` | *"I've told you all I know. Now you tell me something."* | The next step is built |
+| `now.all_told.plain` | *"Go where you have not been yet. Most of it is below."* | |
+| `rumour.great_uncle_gulp` | *"The village pond likes being fed. Three courses a day, all different."* | He is beaten. Told once a Forge 2 stands |
 
 ### What the door tells you
 
