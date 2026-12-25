@@ -61,6 +61,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void FourHumpChecksTheLandingBeforeItStartsOverAGap()
+        {
+            CaravanRoad();
+            int id = Caravan();
+            for (int x = 163; x <= 166; x++)
+                for (int y = Ground - 8; y < Ground; y++)
+                    truth[new Spot(x, y)] = default;
+            var roof = new Spot(167, Ground + 3);
+            truth[roof] = new Block(BlockKind.Stone);
+            host.Tick(1);
+            Assert.AreEqual(160.5f, Mobs[id].X);
+            truth[roof] = default;
+            host.Tick(4);
+            Assert.AreEqual(166.5f, Mobs[id].X);
+        }
+
+        [Test]
         public void FourHumpChecksItsBackUnderTheCeilingAndResetsOnProgress()
         {
             CaravanRoad();
