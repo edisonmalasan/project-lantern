@@ -126,6 +126,39 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TracksHaveNoBodyForFireOrThreadUntilTheWarningAndLoseBothAfterRest()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            int id = pack[0];
+            Pc wick = Striker(176.5f, 2);
+            Fight(0.5);
+            HitWith(wick, id, ItemKind.PocketCandle);
+            wick.Guest.Hold(ThreadEnd.OnMob(id), wick.Body);
+            Assert.IsTrue(host.ThreadOf(2).IsNothing);
+            Assert.AreEqual(20, Mobs[id].Health);
+            Assert.IsFalse(Mobs[id].Lasting.Burns(now));
+            Fight(1);
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(2, 176) };
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Warns, Mobs[id].Act);
+            wick.Guest.Hold(ThreadEnd.OnMob(id), wick.Body);
+            Assert.AreEqual(ThreadEnd.OnMob(id), host.ThreadOf(2));
+            HitWith(wick, id, ItemKind.PocketCandle);
+            Assert.IsTrue(Mobs[id].Lasting.Burns(now));
+            truth[new Spot(175, Ground - 1)] = new Block(BlockKind.Stone);
+            Play(0.64);
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Rests, Mobs[id].Act);
+            Play(1.02);
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Hidden, Mobs[id].Act);
+            Assert.IsTrue(host.ThreadOf(2).IsNothing);
+            Assert.IsFalse(Mobs[id].Lasting.Burns(now));
+        }
+
+        [Test]
         public void TracksWaitForAnOrdinaryTurnAndAnOpenArc()
         {
             Dunes();
@@ -237,7 +270,13 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1);
             var pack = Tracks(reed);
             Pc wick = Joined(2);
-            var lucky = new Rolls(n => 0);
+            int specials = 0;
+            var lucky = new Rolls(n =>
+            {
+                if (n == 2500)
+                    specials++;
+                return 0;
+            });
             host.MobBeaten(pack[0], new[] { 1, 2 }, lucky, player => 0);
             Play(0.5);
             Assert.AreEqual(1, wick.Character.Bag.CountOf(ItemKind.Bone));
@@ -245,6 +284,7 @@ namespace Lantern.Tests.Rules
             host.MobBeaten(pack[1], new[] { 1 }, lucky, player => 0);
             host.MobBeaten(pack[2], new[] { 1 }, lucky, player => 0);
             Play(0.5);
+            Assert.AreEqual(2, specials);
             foreach (Pc pc in new[] { reed, wick })
             {
                 Assert.AreEqual(pc == reed ? 5 : 3, pc.Character.Bag.CountOf(ItemKind.Bone));

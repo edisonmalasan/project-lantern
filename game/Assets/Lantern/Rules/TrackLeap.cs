@@ -56,6 +56,16 @@ namespace Lantern.Rules
         {
             if (Math.Abs(it.X - target.X) > Shape.Far || !OnLoose(world, target) || !OnLoose(world, it.Room))
                 return false;
+            // The endpoints can both be sand with a complete strip of planks between them.
+            int row = (int)Math.Round(it.Y - Line.Height / 2) - 1;
+            int firm = 0;
+            for (int col = (int)Math.Floor(Math.Min(it.X, target.X)); col < Math.Max(it.X, target.X); col++)
+            {
+                Block below = world[new Spot(col, row)];
+                firm = below.CarriesFeet && Digging.GroundOf(below.Kind) != Ground.Loose ? firm + 1 : 0;
+                if (firm >= 3)
+                    return false;
+            }
             var leap = new TrackLeap(Launch(it, target, 0));
             return OnLoose(world, leap.At(leap.Seconds))
                 && leap.ClearUntil(world, objects, 0, leap.Seconds) >= leap.Seconds;
