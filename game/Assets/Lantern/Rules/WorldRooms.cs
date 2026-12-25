@@ -31,6 +31,8 @@ namespace Lantern.Rules
         private readonly WorldClock clock;
         internal long Day => clock.Day;
         private readonly List<RoomWatch> watches = new List<RoomWatch>();
+        // Each side of a door as it was last judged for moving in, failures too. Who lives there is not part of it.
+        private readonly Dictionary<(Spot Door, bool Right), FoundRoom> sides = new Dictionary<(Spot, bool), FoundRoom>();
         private SortedDictionary<ResidentKind, Home> homes = new SortedDictionary<ResidentKind, Home>();
 
         /// <summary>All three are those of the same World.</summary>
@@ -46,7 +48,7 @@ namespace Lantern.Rules
         /// <summary>Whether a Spot is in a place that a boss has now. When that changes, call AllChanged.</summary>
         public Predicate<Spot> IsBossPlace { get; set; }
 
-        /// <summary>Who is on their way into a room. When that changes, call AllChanged.</summary>
+        /// <summary>Who is on their way into a room. When that changes, call OutdateWatches.</summary>
         internal Func<FoundRoom, ResidentKind> Coming;
 
         /// <summary>Somebody has moved in or out.</summary>
@@ -81,6 +83,24 @@ namespace Lantern.Rules
             Looks++;
             return WithResident(found);
         }
+
+        // This side of the door, if it is a room and nobody lives there. It is looked at again only after something near it
+        // has changed. Never the other side's answer, as Find may give.
+        internal FoundRoom Fit(Spot door, bool isRight)
+        {
+            if (!sides.TryGetValue((door, isRight), out FoundRoom found))
+            {
+                found = RoomCheck.OnSide(world, objects, door, isRight, IsBossPlace);
+                if (found == null)
+                    return null;
+                Looks++;
+                sides.Add((door, isRight), found);
+            }
+            return found.Report.IsRoom && LivingIn(found).Count == 0 ? found : null;
+        }
+
+        // What was kept of this side has turned out wrong.
+        internal void LookAgain(Spot door, bool isRight) => sides.Remove((door, isRight));
 
         private FoundRoom WithResident(FoundRoom found)
         {
@@ -158,12 +178,19 @@ namespace Lantern.Rules
                 home.IsOutdated |= home.Reach?.Has(spot) ?? true;
             foreach (RoomWatch watch in watches)
                 watch.IsOutdated |= watch.Reach.Has(spot);
+            foreach ((Spot, bool) side in sides.Where(one => one.Value.Reach.Has(spot)).Select(one => one.Key).ToList())
+                sides.Remove(side);
         }
 
         /// <summary>Something else that counts has changed: where bosses are.</summary>
-        public void AllChanged() => OutdateWatches();
+        public void AllChanged()
+        {
+            sides.Clear();
+            OutdateWatches();
+        }
 
-        private void OutdateWatches()
+        // The cards may say something else, though no room has changed.
+        internal void OutdateWatches()
         {
             foreach (RoomWatch watch in watches)
                 watch.IsOutdated = true;

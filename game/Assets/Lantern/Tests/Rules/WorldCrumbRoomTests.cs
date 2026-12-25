@@ -330,13 +330,14 @@ namespace Lantern.Tests.Rules
             Play(0.6);
             Opens(reed, At(180));
             Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.WaitingResident);
-            Plug(172);
+            // Too far from the door for the room to hear of it.
+            Plug(167);
             Play(1);
             Assert.AreEqual((ResidentKind.None, ResidentKind.None), (reed.Guest.DoorSays.WaitingResident, reed.Guest.DoorSays.Resident),
                 "a room cut off stays free, and the card hears it though the room has not changed");
             Play(8);
             Assert.AreEqual((ResidentAct.Waiting, At(LampX), 1), (Walker.Act, Walker.Feet, waits));
-            Plug(172, gone: true);
+            Plug(167, gone: true);
             Play(8);
             Assert.AreEqual((ResidentAct.Housed, At(181)), (Walker.Act, Walker.Feet));
             Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.Resident);
@@ -432,6 +433,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(165, -1)), (Walker.Act, Walker.Next));
             Assert.AreEqual(0x84, harbour.Residents.Pack()[2]);
             Assert.AreEqual(ResidentKind.Crumb, Card(170).WaitingResident);
+            Reopen();
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Walker));
+            Assert.IsTrue(Walker.Dropping);
             host.Tick(8);
             Assert.AreEqual((ResidentAct.Housed, At(171)), (Walker.Act, Walker.Feet));
         }
@@ -511,6 +515,53 @@ namespace Lantern.Tests.Rules
             host.Tick(0.3);
             Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Walker));
             Assert.AreEqual(ResidentKind.Crumb, Card(170).WaitingResident);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MoveInLeavesAMergedRoomToTheFirstOfTwo(bool isAllInOneUpdate)
+        {
+            // Two rooms with one wall between them. Peg is nearer to theirs.
+            House(170);
+            House(192, toTheRight: false);
+            AtTheLamp(LampX, new ResidentState(ResidentKind.Crumb, ResidentAct.ToRoom, At(LampX), At(170), true),
+                new ResidentState(ResidentKind.Peg, ResidentAct.ToRoom, At(197), At(192), false));
+            host.Tick(0.1);
+            for (int y = 0; y < 3; y++)
+                Becomes(At(181, y), default(Block).Walled(WallKind.BuiltBrick));
+            if (!isAllInOneUpdate)
+            {
+                host.Tick(0.2);
+                Assert.AreEqual(((Spot?)null, (Spot?)At(170)), (Peg.Door, Walker.Door));
+                Assert.AreEqual(ResidentKind.Crumb, Card(192).WaitingResident);
+            }
+            host.Tick(30);
+            Assert.AreEqual((ResidentAct.Housed, At(171)), (Walker.Act, Walker.Feet));
+            Assert.AreEqual((ResidentAct.Waiting, At(LampX)), (Peg.Act, Peg.Feet));
+            Assert.AreEqual(ResidentKind.Crumb, Card(192).Resident);
+            Assert.IsNull(harbour.Rooms.HomeOf(ResidentKind.Peg));
+        }
+
+        [Test]
+        public void MoveInDecidesAgainAtOnceWhenTheRoomIsRefused()
+        {
+            House(170);
+            AtTheLamp();
+            Pc reed = Connect(1, 178.5f);
+            reed.Guest.Join();
+            Play(0.6);
+            // A wall that goes without a word, so that only the moving in itself can find out.
+            truth[At(181, 1)] = default;
+            while (Walker.Door != null)
+            {
+                Assert.Less(now, 20);
+                PlayATick();
+                Assert.IsTrue(!Walker.Next.HasValue || now < Walker.Since + ResidentState.StepSeconds, "a step is told when it is taken");
+            }
+            Assert.AreEqual((ResidentAct.ToLamp, At(171), (Spot?)At(170)), (Walker.Act, Walker.Feet, Walker.Next));
+            Play(0.1);
+            ResidentState seen = reed.Guest.Residents[ResidentKind.Crumb];
+            Assert.AreEqual((ResidentAct.ToLamp, At(171), (Spot?)At(170)), (seen.Act, seen.Feet, seen.Next));
         }
 
         [TestCase(false)]
