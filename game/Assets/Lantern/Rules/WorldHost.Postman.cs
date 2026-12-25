@@ -90,11 +90,7 @@ namespace Lantern.Rules
                 HurtBy by = one.Key;
                 LetterThrow thrown = one.Value;
                 if (thrown.Closed)
-                {
-                    if (clock > thrown.Closes + HurtsBehind && !dangers.ContainsKey(by))
-                        letters.Remove(by);
                     continue;
-                }
                 MothFan fan = thrown.Fan;
                 if (!fan.IsOver && clock > thrown.AdvancedTo)
                 {

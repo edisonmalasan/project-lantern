@@ -206,7 +206,13 @@ namespace Lantern.Rules
                 if (clock < one.Value.Ball.Falls)
                     BallHurts(one.Key, one.Value.Ball);
             foreach (HurtBy old in dangers.Where(one => one.Value.Last < clock - HurtsBehind).Select(one => one.Key).ToList())
+            {
+                // A throw can still be flying when the Postman starts walking. Keep its hit history together.
+                if (letters.TryGetValue(old, out LetterThrow thrown) && clock <= thrown.Closes + HurtsBehind)
+                    continue;
+                letters.Remove(old);
                 dangers.Remove(old);
+            }
         }
 
         private void LetThemLive()

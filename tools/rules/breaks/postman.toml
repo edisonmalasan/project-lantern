@@ -523,3 +523,21 @@ name = "the answer uses 143"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "LetterTurned = 142"
 new = "LetterTurned = 143"
+
+[[break]]
+name = "the hit window starts when he walks away"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = " && clock <= thrown.Closes + HurtsBehind"
+new = " && clock <= old.Which + HurtsBehind"
+
+[[break]]
+name = "a hit four seconds late still counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "clock - struck > HurtsBehind"
+new = "clock - struck > 4"
+
+[[break]]
+name = "a fast clock bats a letter past its range"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = " || age >= shape.Far / shape.Speed"
+new = ""

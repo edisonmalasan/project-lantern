@@ -291,7 +291,8 @@ namespace Lantern.Tests.Rules
             double before = now;
             BatLetter(reed, id);
             Play(1.45);
-            Strike(reed, id);
+            Mobs.Set(id, Mobs[id].Doing(MobAct.Strikes, now, 160.5f, Ground + 0.9f));
+            Play(0.3);
             wick.Guest.BeHit(old, before, wick.Body);
             third.Guest.BeHit(old, before + 0.2, third.Body);
             Play(0.5);

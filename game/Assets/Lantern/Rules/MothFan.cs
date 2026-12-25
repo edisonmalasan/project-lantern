@@ -52,7 +52,7 @@ namespace Lantern.Rules
         internal Body? AtTime(int shot, double age)
         {
             Moth moth = moths[shot];
-            if (age < 0 || !moth.Flies && age >= FlewFor(shot))
+            if (age < 0 || age >= shape.Far / shape.Speed || !moth.Flies && age >= FlewFor(shot))
                 return null;
             float back = moth.Gone - (float)(age * shape.Speed);
             return new Body(moth.X - back * moth.Right, moth.Y - back * moth.Up, shape.Across, shape.Across);
