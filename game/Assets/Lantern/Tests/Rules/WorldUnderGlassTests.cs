@@ -524,7 +524,9 @@ namespace Lantern.Tests.Rules
         public void AThreadLongerThan10LetsGo(float x, bool holds)
         {
             Pc reed = Glazier();
-            int mob = CaughtAndHeldFrom(reed, x);
+            int mob = CaughtAndHeldFrom(reed, 172);
+            // They run on.
+            StandsAt(reed, x, Ground + 0.4f);
             Ticks(1);
             Assert.AreEqual(!holds, host.ThreadOf(1).IsNothing);
             Assert.AreEqual(holds, Mobs[mob].X > 163.05f);
