@@ -183,6 +183,63 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(back.PersonalChest(key));
         }
 
+        [Test]
+        public void FourHumpRefusesAnotherOwnersKeyAndLeavesAFullBagsShareAlone()
+        {
+            SafeRoad();
+            SavedCharacter full = NewCharacter("Reed");
+            for (int i = 1; i < Bag.Places; i++)
+                full.Bag.Put(i, new Stack(ItemKind.Brick, 1));
+            Pc reed = Joined(1, 270, full), wick = Joined(2, 270), down = Joined(3, 270);
+            Assert.Greater(Caravan(), 0);
+            host.Tick(now += 54.9);
+            host.Hurt(3, 200, HurtFrom.NoArmourHelps);
+            Play(0.5);
+            Assert.IsEmpty(down.Guest.PersonalChests);
+            Guid mine = reed.Guest.PersonalChests.Keys.Single();
+            Guid theirs = wick.Guest.PersonalChests.Keys.Single();
+            wick.Guest.OpenPersonal(theirs, wick.Body);
+            byte[] forged = wick.ToHost.Sent.Last().ToArray();
+            wick.ToHost.Cut();
+            Assert.AreEqual(58, forged[0]);
+            mine.ToByteArray().CopyTo(forged, 15);
+            host.Hear(2, forged);
+            Assert.AreEqual(Refusal.NothingThere, LastAnswer(wick));
+            Assert.AreEqual(0, host.WhoIs(2).Coins);
+            reed.Guest.OpenPersonal(mine, reed.Body);
+            Play(0.5);
+            Chest chest = reed.Guest.PersonalChest(mine);
+            byte[] before = chest.Pack();
+            int coins = full.Coins;
+            Assert.Greater(coins, 0);
+            reed.Guest.TakePersonal(mine, 0, reed.Body);
+            reed.Guest.OpenPersonal(mine, reed.Body);
+            Play(0.5);
+            CollectionAssert.AreEqual(before, chest.Pack());
+            Assert.AreEqual(coins, full.Coins);
+        }
+
+        [Test]
+        public void FourHumpPrefersMoreDesertAndNeedsADaylightStartAndAClearLanding()
+        {
+            CaravanRoad(0, 235);
+            var night = new WorldClock();
+            night.Passes(WorldClock.BrightLasts);
+            Assert.AreEqual(0, Caravan(time: night));
+            int id = Caravan();
+            Assert.AreEqual(50.5f, Mobs[id].AimX);
+            host.Tick(1);
+            Assert.AreEqual(158.5f, Mobs[id].X);
+            host.MobTakenAway(id);
+            truth[new Spot(50, Ground - 1)] = new Block(BlockKind.Stone);
+            id = Caravan();
+            Assert.AreEqual(47.5f, Mobs[id].AimX);
+            host.MobTakenAway(id);
+            for (int x = 40; x <= 60; x++)
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(0, Caravan());
+        }
+
         private void AtWater(Pc pc, float x)
         {
             host.See(pc.Player, pc.Body = new Body(x, Ground + 1.75f, 0.8f, 0.8f));
