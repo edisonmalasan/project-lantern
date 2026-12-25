@@ -39,7 +39,9 @@ namespace Lantern.Rules
         /// <summary>It flies, open: it has the numbers of Mob.Open, and hurts nobody.</summary>
         Flies = 18,
         /// <summary>It falls as when it Strikes, but nobody was warned and it hurts nobody.</summary>
-        Drops = 19
+        Drops = 19,
+        /// <summary>Something of a player's takes it along, also through the air: it does nothing and hurts nobody.</summary>
+        Along = 20
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>

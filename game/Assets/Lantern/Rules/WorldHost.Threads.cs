@@ -201,6 +201,7 @@ namespace Lantern.Rules
                 {
                     mobPulledAt[end.Id] = clock;
                     LetGoOfWall(end.Id);
+                    LetGoOfTaken(end.Id);
                     ComeLoose(end.Id);
                 }
                 // First, so that nothing holds them fast any longer when the pull begins.

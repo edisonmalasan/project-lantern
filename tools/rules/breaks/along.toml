@@ -1,0 +1,180 @@
+# Taking a small Mob along, one rule for the Thigh Bone, the Snow Roller and the Cold Nose (#64). How: the top of
+# tools/break_rules.py.
+
+[[break]]
+name = "a wide one is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'it.Line.IsSmall && it.HoldsThread'
+new = 'it.HoldsThread'
+
+[[break]]
+name = "one that no thread holds is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'it.Line.IsSmall && it.HoldsThread'
+new = 'it.Line.IsSmall'
+
+[[break]]
+name = "a bat is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = ' && WallJelly.CanBeStopped(world, it)'
+new = ''
+
+[[break]]
+name = "it asks nobody whether it may be stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = ' && MobStops.MayStop(mob, clock)'
+new = ' && !taken.ContainsKey(mob)'
+
+[[break]]
+name = "one in its attack is taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'it.Act is MobAct.Goes or MobAct.Warns'
+new = 'it.Act is MobAct.Goes or MobAct.Strikes or MobAct.Slides or MobAct.Warns'
+
+[[break]]
+name = "one that warns is not taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'it.Act is MobAct.Goes or MobAct.Warns'
+new = 'it.Act is MobAct.Goes'
+
+[[break]]
+name = "whoever is down takes one along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = ' || !guest.Stands || '
+new = ' || '
+
+[[break]]
+name = "a time that is over takes one along"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = '!(until > clock) || '
+new = ''
+
+[[break]]
+name = "taking along is no stop"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'MobStops.Stops(mob, until);'
+new = 'MobStops.Gone(mob);'
+
+[[break]]
+name = "nobody hears that it is taken"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'MobTaken?.Invoke(mob);'
+new = '{ }'
+
+[[break]]
+name = "anybody moves it"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = ' || !one.By.Equals(by))'
+new = ')'
+
+[[break]]
+name = "a taker of another kind is the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = '(Kind, Player, Number) == (other.Kind, other.Player, other.Number)'
+new = '(Player, Number) == (other.Player, other.Number)'
+
+[[break]]
+name = "two balls are the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = '(Kind, Player, Number) == (other.Kind, other.Player, other.Number)'
+new = '(Kind, Player) == (other.Kind, other.Player)'
+
+[[break]]
+name = "it jumps over what is in the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'AlongPiece = 0.5f'
+new = 'AlongPiece = 500f'
+
+[[break]]
+name = "it goes through Blocks"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = '!FreeAir.HasRoom(world, body)'
+new = 'false'
+
+[[break]]
+name = "it goes through a shut door"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'if (objects.IsShutDoor(new Spot(x, y)))'
+new = 'if (false)'
+
+[[break]]
+name = "in front of a wall it is kept"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = '''
+            if (!isFree)
+                LetGoOfTaken(mob);'''
+new = ''
+
+[[break]]
+name = "let go sooner it is protected as if it had not been"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'MobStops.Stops(mob, clock);'
+new = '{ }'
+
+[[break]]
+name = "it does not rest when it is let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = '.Doing(MobAct.Rests, clock)'
+new = '.Doing(MobAct.Goes, clock)'
+
+[[break]]
+name = "nobody hears that it is let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'MobLetGo?.Invoke(mob);'
+new = '{ }'
+
+[[break]]
+name = "whoever falls lets go what others have"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'taken.Where(one => one.Value.By.Player == player)'
+new = 'taken'
+
+[[break]]
+name = "it is kept for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'clock >= one.Until'
+new = 'false'
+
+[[break]]
+name = "it goes its own way"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = '''
+                else
+                    KeepTaken(mob);'''
+new = ''
+
+[[break]]
+name = "on the way it gets its health back"
+file = "game/Assets/Lantern/Rules/WorldHost.Along.cs"
+old = 'taken[mob].Now.With(MobsThere[mob].Health)'
+new = 'taken[mob].Now'
+
+[[break]]
+name = "a fall does not let it go"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '            LetGoOfTakenBy(player);'
+new = ''
+
+[[break]]
+name = "whoever leaves keeps it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '            LetGoOfTakenBy(player);'
+new = ''
+
+[[break]]
+name = "a thread does not pull it away"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '                    LetGoOfTaken(end.Id);'
+new = ''
+
+[[break]]
+name = "jelly pushes it on the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = 'taken.ContainsKey(mob) || '
+new = ''
+
+[[break]]
+name = "a beaten one is still taken along"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '            taken.Remove(mob);'
+new = ''

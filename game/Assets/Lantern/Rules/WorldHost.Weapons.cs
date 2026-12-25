@@ -392,6 +392,7 @@ namespace Lantern.Rules
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
                 ownHits.Remove(hit);
             jelly.Gone(mob);
+            taken.Remove(mob);
             MobStops.Gone(mob);
             mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);

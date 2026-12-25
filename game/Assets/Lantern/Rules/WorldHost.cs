@@ -319,6 +319,7 @@ namespace Lantern.Rules
             leaps.RemoveAll(leap => leap.Player == player);
             helperTrails.Remove(player);
             ForgetLoads(player);
+            LetGoOfTakenBy(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -387,6 +388,7 @@ namespace Lantern.Rules
             FollowTargets();
             TendWhatStands();
             TendJelly();
+            TendTaken();
             StepHelpers(passed);
             StepUncles();
             StepBells(passed);
