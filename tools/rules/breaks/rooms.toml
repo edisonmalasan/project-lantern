@@ -41,9 +41,11 @@ name = "only the lower Spot of a door will do"
 file = "game/Assets/Lantern/Rules/RoomCheck.cs"
 old = '''
 WorldObject asked = objects[door];
+            if (asked?.Kind != ObjectKind.Door)
 '''
 new = '''
 WorldObject asked = objects[door]?.Spot == door ? objects[door] : null;
+            if (asked?.Kind != ObjectKind.Door)
 '''
 
 [[break]]
@@ -125,8 +127,8 @@ new = 'Math.Abs(spot.Y - door.Spot.Y)).ThenByDescending(spot => spot.Y)'
 [[break]]
 name = "the asked door is told twice"
 file = "game/Assets/Lantern/Rules/RoomCheck.cs"
-old = ' && it.Spot != door.Spot)'
-new = ')'
+old = 'DoorsOf(objects, inside).Where(spot => spot != door.Spot)'
+new = 'DoorsOf(objects, inside)'
 
 [[break]]
 name = "a switched-off Block closes"
@@ -209,8 +211,8 @@ new = 'met.OrderByDescending(spot => spot.Y)'
 [[break]]
 name = "a chair is not missed"
 file = "game/Assets/Lantern/Rules/RoomReport.cs"
-old = 'HasDoor, HasLight, HasTable, HasChair,'
-new = 'HasDoor, HasLight, HasTable, HasTable,'
+old = 'HasDoor, HasLight, HasTable, HasChair, WallsClosed, BackWallsComplete, HasGoodSize'
+new = 'HasDoor, HasLight, HasTable, HasTable, WallsClosed, BackWallsComplete, HasGoodSize'
 
 [[break]]
 name = "a low room has a good size"

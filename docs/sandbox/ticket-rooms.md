@@ -159,6 +159,13 @@ A boundary Spot on the World's outer edge (such as `Frame`) closes the room norm
   - Each tracked room (occupied rooms and any door currently watched by a player) keeps its axis-aligned bounding box expanded by 1 (for walls/doors) and by 12 (for sick ground).
   - When a Block, back wall or object changes at `spot`, only tracked rooms whose expanded box contains `spot` are marked dirty and re-evaluated — never scanning the whole World.
 
+**Changed while building it (Item Programmer, 2026-12-25):**
+- `Assign` takes no day: `WorldRooms` knows the World's clock and uses its day. Who is assigned to the room they already have keeps their day.
+- `IsFreeRoom` also wants to know where the player stands, or a door between two rooms could not say which it means.
+- If a corner of fewer than 30 Spots without a door is cut off with `Anchor` in it, `Anchor` goes to the rest of the room. The corner could never be a room again.
+- If the dividing wall covers `Anchor`, a closed half with a door comes before one without; of two alike, the one with the lower canonical Spot.
+- While a room is open, all that was looked at to find the hole counts as near it too, not only the 12 Spots round the room: a wall far off can decide whether there is a gap to name.
+
 ### 5. What a door report holds (`RoomReport`)
 
 Returned for any door check (and sent over the network to Guests):
