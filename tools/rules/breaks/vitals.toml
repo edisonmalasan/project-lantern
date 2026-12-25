@@ -287,3 +287,33 @@ name = "one begins without Light"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
 old = 'private set; } = HealCosts;'
 new = 'private set; } = 0;'
+
+[[break]]
+name = "food gives more than they may have"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'int eaten = Math.Min(many, Most - Health);'
+new = 'int eaten = Math.Min(many, 1000);'
+
+[[break]]
+name = "food gets the fallen up"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (Health == 0 || many <= 0)'
+new = 'if (many <= 0)'
+
+[[break]]
+name = "food hurts"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (Health == 0 || many <= 0)'
+new = 'if (Health == 0)'
+
+[[break]]
+name = "all of the food counts"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'return eaten;'
+new = 'return many;'
+
+[[break]]
+name = "much food makes health run over"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'int eaten = Math.Min(many, Most - Health);'
+new = 'int eaten = Math.Min(Health + many, Most) - Health;'

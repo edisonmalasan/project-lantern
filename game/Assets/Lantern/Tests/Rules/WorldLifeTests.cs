@@ -55,6 +55,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void EverybodyHearsWhoAteAndItHelpsNobodyWhoHasFallen([Values] bool isTheHosts)
+        {
+            Pc reed = isTheHosts ? JoinedHere(1, 160.5f, With()) : Joined(1), friend = Joined(2, 163.5f);
+            host.Hurt(1, 15);
+            Assert.AreEqual(Uncle.AppleHeals, host.GiveHealth(1, Uncle.AppleHeals));
+            if (isTheHosts)
+                Assert.AreEqual(95, reed.Guest.Lives[1].Health, "at once");
+            Play(0.3);
+            Assert.AreEqual(95, friend.Guest.Lives[1].Health);
+            AssertTheSameLives(reed);
+            Assert.AreEqual(5, host.GiveHealth(1, Uncle.AppleHeals));
+            Play(0.3);
+            Assert.AreEqual((100, 100), (friend.Guest.Lives[1].Health, friend.Guest.Lives[2].Health));
+            Play(1);
+            host.Hurt(1, 100);
+            Assert.AreEqual(0, host.GiveHealth(1, 10));
+            Play(0.3);
+            Assert.AreEqual((LifeState.Ghost, 0), (friend.Guest.Lives[1].State, friend.Guest.Lives[1].Health));
+            Assert.AreEqual(0, host.GiveHealth(9, 10), "nobody has that number");
+            Assert.AreEqual(0, host.GiveHealth(Connect(3).Player, 10), "not in yet");
+        }
+
+        [Test]
         public void AStrikeTakesHealthOnceAndEverybodySeesIt([Values] bool isTheHosts)
         {
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, With()) : Joined(1), friend = Joined(2, 163.5f);
@@ -535,6 +558,7 @@ namespace Lantern.Tests.Rules
                         case 3 when random.Next(3) == 0: pc.Guest.StopHeal(pc.Body); break;
                         case 4 when random.Next(8) == 0: host.Hurt(pc.Player, random.Next(5), HurtFrom.Boss); break;
                         case 5: heals += host.GiveLight(pc.Player, 1); break;
+                        case 6 when random.Next(8) == 0: host.GiveHealth(pc.Player, 1); break;
                     }
             }
             Play(2);
