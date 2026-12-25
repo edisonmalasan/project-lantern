@@ -31,7 +31,7 @@ namespace Lantern.Tests.Rules
         }
 
         // Before the new section. Only the Plan knows where the pocket was.
-        private static SavedWorld Older(bool figure = false, bool ground = true, bool find = true)
+        private static SavedWorld Older(bool figure = false, bool ground = true, bool find = true, Spot? home = null)
         {
             var saved = new SavedWorld(Id, "Crumb", new World(12, 16));
             var plan = new WorldPlan { Surface = new int[12], LayerBorder = new int[12],
@@ -46,9 +46,40 @@ namespace Lantern.Tests.Rules
                 saved.Objects.Put(new WorldObject(ObjectKind.Crumb, Pocket));
             else
                 saved.Objects.Put(new WorldObject(ItemKind.Chair, Pocket));
+            if (home is Spot at)
+                saved.Rooms.Unpack(Closed(new byte[] { (byte)'R', 1, 1, (byte)ResidentKind.Crumb }
+                    .Concat(BitConverter.GetBytes(at.X)).Concat(BitConverter.GetBytes(at.Y))
+                    .Concat(BitConverter.GetBytes(0L)).ToArray()));
             byte[] old = FileOf(saved).SkipLast(4 + 4 + saved.Residents.Pack().Length).ToArray();
             old[5] = 10;
             return Open(Closed(old));
+        }
+
+        [Test]
+        public void AnOldHomeWinsOverTheStoppedBakerAndStaysWhenReopened()
+        {
+            var home = new Spot(8, 2);
+            SavedWorld saved = Older(figure: true, home: home);
+            foreach (SavedWorld it in new[] { saved, Open(FileOf(saved)) })
+            {
+                Assert.AreEqual(home, it.Rooms.HomeOf(ResidentKind.Crumb));
+                Assert.AreEqual(1, it.Residents.All.Count);
+                Assert.AreEqual(ResidentAct.ReturnPending, it.Residents.Crumb.Value.Act);
+                Assert.AreEqual(home, it.Residents.Crumb.Value.Feet);
+                Assert.IsFalse(it.Objects.All.Any(one => one.Kind == ObjectKind.Crumb));
+            }
+        }
+
+        [Test]
+        public void ReopeningRetriesThePocketAndTheLowerRowWinsBeforeTheLowerColumn()
+        {
+            SavedWorld saved = Older(ground: false);
+            Assert.AreEqual(ResidentAct.RestorePending, saved.Residents.Crumb.Value.Act);
+            saved.World[new Spot(4, 2)] = new Block(BlockKind.Stone);
+            saved.World[new Spot(7, 1)] = new Block(BlockKind.Stone);
+            SavedWorld again = Open(FileOf(saved));
+            Assert.AreEqual(ResidentAct.Stopped, again.Residents.Crumb.Value.Act);
+            Assert.AreEqual(new Spot(7, 2), again.Residents.Crumb.Value.Feet, "before (4, 3)");
         }
 
         [Test]

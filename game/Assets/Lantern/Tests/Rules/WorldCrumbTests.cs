@@ -68,6 +68,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(-1, At(203.5f, crumb).Value.X);
             Assert.AreEqual(ResidentKind.Crumb, At(165.5f, peg, crumb).Value.Kind);
             Assert.AreEqual(ResidentKind.Peg, At(166, crumb, peg).Value.Kind);
+            Assert.AreEqual(ResidentKind.Peg, At(166, peg, crumb).Value.Kind);
             Assert.IsNull(At(163.5f, new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, Baker)));
         }
 
@@ -195,6 +196,44 @@ namespace Lantern.Tests.Rules
             int light = Life(1).Light;
             host.Tick(1);
             Assert.AreEqual(light, Life(1).Light);
+            Assert.AreEqual(ResidentAct.Stopped, host.Crumb.Value.Act);
+        }
+
+        [Test]
+        public void NeitherPcRingsSleepyBellsOnAWakeThread()
+        {
+            StoppedBaker();
+            Pc reed = Ringer(), friend = Joined(2, 162.5f);
+            SleepyBells bells = CallBells(reed);
+            StandsAt(friend, 162.5f, BesideThem);
+            Holds(friend, ThreadEnd.OnObject(Baker));
+            Assert.IsTrue(host.ThreadOf(friend.Player).IsWake);
+            Assert.IsTrue(friend.Guest.Bells[reed.Player][2].IsUp);
+            Assert.IsFalse(friend.Guest.RingBells(friend.Body, now));
+
+            // Ask anyway, at the same place, with the next request number.
+            byte[] hold = friend.ToHost.Sent.Last(message => message[0] == 19);
+            byte[] ring = hold.Take(15).Concat(BitConverter.GetBytes(reed.Player)).ToArray();
+            ring[0] = RingRequest;
+            BitConverter.GetBytes(BitConverter.ToInt32(hold, 3) + 1).CopyTo(ring, 3);
+            host.Hear(friend.Player, ring);
+            Assert.AreEqual(Refusal.NothingThere, LastAnswer(friend));
+            Assert.IsTrue(bells.Bells.All(bell => bell.IsUp));
+        }
+
+        [Test]
+        public void AHitReportedByTheRescuersPcEndsTheWakeHold()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            int mob = Dummy(162);
+            Play(1);
+            HurtBy by = Strike(reed, mob);
+            Holds(reed, ThreadEnd.OnObject(Baker));
+            reed.Guest.BeHit(by, now, reed.Body);
+            Play(1);
+            Assert.AreEqual(100 - TrundlerHit, Life(1).Health);
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
             Assert.AreEqual(ResidentAct.Stopped, host.Crumb.Value.Act);
         }
 
