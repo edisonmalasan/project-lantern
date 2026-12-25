@@ -29,10 +29,15 @@ namespace Lantern.Rules
         {
             switch (kind)
             {
+                case MessageKind.Noose:
+                    HearNoose(reader);
+                    return true;
                 case MessageKind.Mob:
                 {
                     (int id, MobState mob) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadMob(r)));
                     bool landed = mobs.TryGetValue(id, out MobState lastPot) && WoundPot.Landed(lastPot, mob);
+                    if (nooses.TryGetValue(id, out var catchNow) && (mob.Act != MobAct.Tight || mob.Since != catchNow.Since))
+                        LetOut(id, catchNow.Since);
                     mobs[id] = mob;
                     if (landed)
                         PotLanded?.Invoke(id, mob);
@@ -49,6 +54,8 @@ namespace Lantern.Rules
                     (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.OutOfReach)));
                     if (how == 0)
                         throw new InvalidDataException("It is gone, and not why.");
+                    nooses.Remove(id);
+                    escaped.Remove(id);
                     rolled.Remove(id);
                     if (mobs.Remove(id, out MobState last))
                         MobGone?.Invoke(id, last, how);

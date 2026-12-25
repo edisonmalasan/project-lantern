@@ -107,6 +107,7 @@ namespace Lantern.Rules
                         : MayReachHook(asked, it.ThreadX, it.ThreadY);
                 case ThreadTo.Lamp:
                     return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere;
+                case ThreadTo.CamelHead:
                 case ThreadTo.LooseEnd:
                     return Refusal.HoldsNoThread;
                 case ThreadTo.Mob:
@@ -193,6 +194,8 @@ namespace Lantern.Rules
             EndThread(asked.Player, asked.Guest);
             if (refusal == Refusal.None && end.To == ThreadTo.LooseEnd)
                 Spin(end.Id, asked.Player);
+            else if (refusal == Refusal.None && end.To == ThreadTo.CamelHead)
+                StopCamel(end.Id, MobAct.Blind);
             else if (refusal == Refusal.None)
             {
                 if (friend != null)
@@ -257,6 +260,13 @@ namespace Lantern.Rules
                 return Refusal.TooFar;
             if (end.To == ThreadTo.Player)
                 return MayReachFriend(asked, end.Id);
+            if (end.To == ThreadTo.CamelHead)
+            {
+                if (!camels.TryGetValue(end.Id, out CamelTurn turn) || turn.Caught == null)
+                    return Refusal.NothingThere;
+                Body head = Camel.Head(MobsThere[end.Id]);
+                return MayReachHook(asked, head.X, head.Y);
+            }
             if (end.To == ThreadTo.LooseEnd)
                 return MaySpin(asked, end.Id);
             if (end.To == ThreadTo.Helper)
@@ -270,6 +280,7 @@ namespace Lantern.Rules
             // In its attack a pull does nothing to it, and does not count.
             return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || MobsThere[end.Id].Act == MobAct.Slides
                 || MobsThere[end.Id].Act == MobAct.Spins || IsCaught(end.Id)
+                || MobsThere[end.Id].Act == MobAct.Noose || MobsThere[end.Id].Act == MobAct.Tight
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }
 

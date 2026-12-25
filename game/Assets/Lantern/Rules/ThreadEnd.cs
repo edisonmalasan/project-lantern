@@ -17,7 +17,7 @@ namespace Lantern.Rules
         BossPart = 6,
         /// <summary>The tip of a trailing bandage, for a tap only.</summary>
         LooseEnd = 7,
-        // 8 is the head of the Camel (#87).
+        CamelHead = 8,
         /// <summary>A Helper that walks. It is only tapped, which calls it: no thread stays tied to it.</summary>
         Helper = 9
     }
@@ -51,6 +51,8 @@ namespace Lantern.Rules
         public static ThreadEnd OnPlayer(int player) => new ThreadEnd(ThreadTo.Player, default, default, player);
 
         public static ThreadEnd OnMob(int mob) => new ThreadEnd(ThreadTo.Mob, default, default, mob);
+
+        public static ThreadEnd OnCamelHead(int mob) => new ThreadEnd(ThreadTo.CamelHead, default, default, mob);
 
         public static ThreadEnd OnLooseEnd(int mob) => new ThreadEnd(ThreadTo.LooseEnd, default, default, mob);
 

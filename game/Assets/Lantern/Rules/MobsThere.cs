@@ -48,7 +48,10 @@ namespace Lantern.Rules
         Flies = 18,
         /// <summary>It falls as when it Strikes, but nobody was warned and it hurts nobody.</summary>
         Drops = 19,
-        // 20 to 23 are given out as well.
+        Noose = 20,
+        Tight = 21,
+        Kicks = 22,
+        Blind = 23,
         /// <summary>It sits under a jar of Under Glass: it does nothing and hurts nobody.</summary>
         InJar = 24,
         /// <summary>Something of a player's takes it along, also through the air: it does nothing and hurts nobody.</summary>
@@ -65,10 +68,19 @@ namespace Lantern.Rules
         OutOfReach = 3
     }
 
+    /// <summary>A lasting change of body, independent of what it is doing. The numbers are sent.</summary>
+    public enum MobForm : byte
+    {
+        Whole = 0,
+        Front = 1,
+        Back = 2
+    }
+
     /// <summary>One Mob as everybody sees it.</summary>
     public readonly struct MobState
     {
         public readonly MobKind Kind;
+        public readonly MobForm Form;
         /// <summary>The middle of its body.</summary>
         public readonly float X, Y;
         public readonly bool FacesRight;
@@ -95,9 +107,10 @@ namespace Lantern.Rules
         public double StuckUntil => Lasting.StuckUntil;
 
         internal MobState(MobKind kind, float x, float y, bool facesRight, MobAct act, double since, float aimX, float aimY,
-            int health, bool carries, Swallowed inside, float fromX, float fromY, Lasting lasting)
+            int health, bool carries, Swallowed inside, MobForm form, float fromX, float fromY, Lasting lasting)
         {
             Kind = kind;
+            Form = form;
             X = x;
             Y = y;
             FacesRight = facesRight;
@@ -115,18 +128,18 @@ namespace Lantern.Rules
 
         /// <summary>A new one, unhurt. inside is for a Gulp: see GulpInside.Draw.</summary>
         public MobState(MobKind kind, float x, float y, bool facesRight, Swallowed inside = Swallowed.Nothing)
-            : this(kind, x, y, facesRight, MobAct.Goes, 0, 0, 0, GulpInside.HealthOf(kind, inside), false, inside, x, y, default)
+            : this(kind, x, y, facesRight, MobAct.Goes, 0, 0, 0, GulpInside.HealthOf(kind, inside), false, inside, MobForm.Whole, x, y, default)
         {
         }
 
         public MobState At(float x, float y, bool facesRight) =>
-            new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY, Lasting);
+            new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, Lasting);
 
         /// <summary>It begins this act where it is now. With the same act, since and aim it goes on with the one it is at.</summary>
         public MobState Doing(MobAct act, double since, float aimX = 0, float aimY = 0)
         {
             bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;
-            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting);
+            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, Form, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting);
         }
 
         /// <summary>
@@ -135,7 +148,11 @@ namespace Lantern.Rules
         /// </summary>
         public Mob Line => LineWith(Health);
 
-        private Mob LineWith(int health) => Kind == MobKind.LooseEnd && Act == MobAct.WoundPot ? Mob.WoundPot
+        internal MobState InForm(MobForm form) =>
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, form, FromX, FromY, Lasting);
+
+        private Mob LineWith(int health) => Form != MobForm.Whole ? Mob.Of(Kind).InForm(Form)
+            : Kind == MobKind.LooseEnd && Act == MobAct.WoundPot ? Mob.WoundPot
             : Act == MobAct.Flies && Mob.Of(Kind).Open is Mob open ? open : Mob.Of(Kind).At(health);
 
         /// <summary>Whether a thread can be tied to it, as far as its kind goes: a hook is one only while it rests.</summary>
@@ -175,7 +192,7 @@ namespace Lantern.Rules
 
         /// <summary>If that makes it lower, its feet stay where they are.</summary>
         public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - LineWith(health).Height) / 2,
-            FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);
+            FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, Form, FromX, FromY, Lasting);
 
         /// <summary>
         /// Hurt by so much, whatever hurt it. If it has another attack from there on, what it was at is over: the general
@@ -188,17 +205,17 @@ namespace Lantern.Rules
         }
 
         internal MobState Holding(bool carries) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, FromX, FromY, Lasting);
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, Form, FromX, FromY, Lasting);
 
         internal MobState Under(Lasting lasting) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, FromX, FromY, lasting);
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, lasting);
 
         internal MobState Stuck(double until) => Under(Lasting.Stuck(until));
 
         public bool IsStuck(double now) => Lasting.IsStuck(now);
 
         /// <summary>Where it is, which way it looks and how it is hurt may be told a little later. All else at once.</summary>
-        internal bool DoesAsBefore(MobState before) => Kind == before.Kind && Act == before.Act && Since == before.Since
+        internal bool DoesAsBefore(MobState before) => Kind == before.Kind && Form == before.Form && Act == before.Act && Since == before.Since
             && AimX == before.AimX && AimY == before.AimY && Carries == before.Carries
             && Inside == before.Inside && FromX == before.FromX && FromY == before.FromY && Lasting.Equals(before.Lasting);
 
@@ -224,6 +241,9 @@ namespace Lantern.Rules
 
         /// <summary>Ask only about one that is there.</summary>
         public MobState this[int id] => all[id];
+
+        /// <summary>The number of the newest there ever was.</summary>
+        internal int Newest => last;
 
         /// <summary>Gives its number.</summary>
         public int Add(MobState mob)

@@ -60,7 +60,7 @@ namespace Lantern.Rules
             // One that is Stuck, on a wall or already taken along is stopped, and MayStop says no.
             return it.Line.IsSmall && it.HoldsThread && WallJelly.CanBeStopped(world, it) && MobStops.MayStop(mob, clock)
                 && it.Act is MobAct.Goes or MobAct.Warns or MobAct.Rests or MobAct.Flees or MobAct.Frozen or MobAct.Hops or MobAct.Stamps
-                    or MobAct.Sleeps or MobAct.Bare;
+                    or MobAct.Sleeps or MobAct.Bare or MobAct.Blind;
         }
 
         /// <summary>
@@ -74,6 +74,7 @@ namespace Lantern.Rules
             MobStops.Stops(mob, until);
             taken.Add(mob, (by, until, MobsThere[mob].Doing(MobAct.Along, clock)));
             KeepTaken(mob);
+            ReleaseCamel(mob);
             MobTaken?.Invoke(mob);
             return true;
         }

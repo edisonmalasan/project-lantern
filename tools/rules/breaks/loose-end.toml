@@ -489,8 +489,8 @@ new = "LandKind.SingingDunes).Place, 1"
 [[break]]
 name = "there are no bandages in Dunes chests"
 file = "game/Assets/Lantern/Rules/Finds.cs"
-old = "ItemKind.Bone, ItemKind.Bandage"
-new = "ItemKind.Bone"
+old = "ItemKind.Sacking, ItemKind.Bandage"
+new = "ItemKind.Sacking"
 
 [[break]]
 name = "there is no Shopping List in Dunes chests"

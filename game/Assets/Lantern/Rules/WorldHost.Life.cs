@@ -100,6 +100,7 @@ namespace Lantern.Rules
             guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
             Weapons.Marks.Falls(player);
             LetGoOfTakenBy(player);
+            LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);
             Fell?.Invoke(player);

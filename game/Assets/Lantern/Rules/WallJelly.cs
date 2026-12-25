@@ -79,7 +79,8 @@ namespace Lantern.Rules
         {
             Jelly jelly = all[mob];
             // Its warning shows where the attack will be.
-            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides || now < jelly.PushedAt + PushEvery
+            if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides
+                || Camel.IsAttack(it.Act) || now < jelly.PushedAt + PushEvery
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
                 return null;
             jelly.PushedAt = now;
@@ -91,7 +92,7 @@ namespace Lantern.Rules
         /// it is not pushed.
         /// </summary>
         public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now) =>
-            !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along
+            !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along || Camel.IsAttack(it.Act)
                 ? (MobPush?)null
                 : new MobPush(it.X, FarthestX(world, objects, it, right), right, now);
 

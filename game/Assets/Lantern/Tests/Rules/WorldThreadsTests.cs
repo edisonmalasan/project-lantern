@@ -595,6 +595,8 @@ namespace Lantern.Tests.Rules
 
         [TestCase(MobAct.Strikes)]
         [TestCase(MobAct.Slides)]
+        [TestCase(MobAct.Noose)]
+        [TestCase(MobAct.Tight)]
         public void AMobIsPulledOnceInTwoSecondsWhoeverPullsAndNotInItsAttack(MobAct attack)
         {
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
@@ -751,7 +753,7 @@ namespace Lantern.Tests.Rules
                 host.Hear(1, request.Append((byte)0).ToArray());
                 // Tied to nothing, or to what this game does not know.
                 if (request[0] == 19 || request[0] == 21)
-                    foreach (byte to in new byte[] { 0, 8, (byte)(ThreadTo.Helper + 1), 255 })
+                    foreach (byte to in new byte[] { 0, (byte)(ThreadTo.Helper + 1), 255 })
                     {
                         var wrong = (byte[])request.Clone();
                         wrong[15] = to;

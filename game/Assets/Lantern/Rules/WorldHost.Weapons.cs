@@ -244,6 +244,9 @@ namespace Lantern.Rules
             HitTarget target = hit.Target;
             if (target.On == HitOn.Roller)
                 return SendsOn(asked, hit);
+            if (target.On == HitOn.Mob && target.Part == Camel.Rope && MobsThere.Has(target.Number)
+                && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
+                return CutNoose(asked, hit);
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
@@ -266,6 +269,8 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
+            if (target.On == HitOn.Mob && target.Part == Camel.Buttons && MobsThere[target.Number].Act == MobAct.Tight)
+                StopCamel(target.Number);
             Splinter? splinter = target.On == HitOn.Snare ? null : Weapons.Marks.Oldest(body, clock);
             int before = own is Blow made ? Weapons.Marks.CountOf(body, asked.Player, made.Weapon) : 0;
             (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y, drivenIn: splinter is Splinter stuck
@@ -314,6 +319,8 @@ namespace Lantern.Rules
             switch (target.On)
             {
                 case HitOn.Mob:
+                    if (target.Part == Camel.Buttons && MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
+                        return MobsThere[target.Number].Form == MobForm.Back ? (Body?)null : Camel.Stripe(MobsThere[target.Number]);
                     if (target.Part != 0)
                         return MobsThere.Has(target.Number) && MobsThere[target.Number].Kind == MobKind.KindShade
                             ? KindShade.Part(MobsThere[target.Number], target.Part) : null;
@@ -369,6 +376,8 @@ namespace Lantern.Rules
                         SummerGoesOut(mob);
                     else if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
                         MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);
+                    else if (MobsThere.Has(mob) && SplitCamel(mob))
+                        return (damage, false, true);
                     else if (it.Kind == MobKind.KindShade && MobsThere.Has(mob) && WaitingShade(mob))
                         MobTakenAway(mob);
                     else if (apart != null && MobsThere.Has(mob))

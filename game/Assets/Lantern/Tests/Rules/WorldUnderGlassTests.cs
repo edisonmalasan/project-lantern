@@ -798,7 +798,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(jar, reed.Guest.Jars.Single());
             // No Mob does what has no name.
             byte[] act = reed.ToGuest.Sent.Last(message => message[0] == 75 && message[ActOfAMob] == (byte)MobAct.InJar);
-            foreach (byte none in new byte[] { 20, 23, 26 })
+            foreach (byte none in new byte[] { 26, 255 })
             {
                 var wrong = (byte[])act.Clone();
                 wrong[ActOfAMob] = none;

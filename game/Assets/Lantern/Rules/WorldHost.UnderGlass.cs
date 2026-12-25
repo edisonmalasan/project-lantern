@@ -54,6 +54,7 @@ namespace Lantern.Rules
             jars.Lands(body, player, caught, clock);
             MobStops.Stops(mob, clock + UnderGlass.Sits);
             MobsThere.Set(mob, caught);
+            ReleaseCamel(mob);
             MobCaught?.Invoke(mob);
         }
 
@@ -64,19 +65,23 @@ namespace Lantern.Rules
             GlassJar jar = jars.Ring(body, clock);
             // Before the blow, for that may beat it.
             Body? there = jar == null ? null : BodyOf(body, player) ?? BodyOf(target, player);
+            int newest = MobsThere.Newest;
             var done = HurtAlone(target, player, damage, from, byHelper, fromY, drivenIn);
             if (there is Body at)
-                RingOut(jar, at, player, byHelper);
+                RingOut(jar, at, player, byHelper, newest);
             if (jar?.HitsLeft == 0)
                 Breaks(jar);
             return done;
         }
 
-        private void RingOut(GlassJar jar, Body at, int player, bool byHelper)
+        private void RingOut(GlassJar jar, Body at, int player, bool byHelper, int newest)
         {
             int wearer = EnemyOf(jar.On);
             foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee(at))
             {
+                // What this blow made of the wearer, such as the halves of a Camel, has had its share.
+                if (target.On == HitOn.Mob && target.Number > newest)
+                    continue;
                 bool isWearer = enemy == wearer;
                 if (isWearer ? jar.Caught != null : !UnderGlass.Reaches(world, at, body))
                     continue;

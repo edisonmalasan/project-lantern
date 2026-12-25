@@ -89,6 +89,11 @@ namespace Lantern.Rules
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
             IEnumerable<Body> mobs, IEnumerable<Spot> lamps, IEnumerable<Body> alike = null) =>
+            MayAppear(world, mob, at, players, _ => mobs, lamps, alike);
+
+        /// <summary>Use WorldHost.ForSpawn when one encounter has several bodies.</summary>
+        public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
+            Func<Body, IEnumerable<Body>> mobs, IEnumerable<Spot> lamps, IEnumerable<Body> alike = null) =>
             HasRoomForItsKind(mob, BodyAt(mob, at), players, alike)
             && mob.Moves switch
             {
@@ -128,7 +133,10 @@ namespace Lantern.Rules
         /// that are there already, and lamps those that are lit.
         /// </summary>
         public static bool MayComeAt(World world, Body mob, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs,
-            IEnumerable<Spot> lamps)
+            IEnumerable<Spot> lamps) => MayComeAt(world, mob, players, _ => mobs, lamps);
+
+        public static bool MayComeAt(World world, Body mob, IReadOnlyList<PlayerThere> players,
+            Func<Body, IEnumerable<Body>> mobs, IEnumerable<Spot> lamps)
         {
             bool isMet = false;
             foreach (PlayerThere player in players)
@@ -144,7 +152,7 @@ namespace Lantern.Rules
                     return false;
             // Everybody it would be near must have room for one more.
             for (int i = 0; i < players.Count; i++)
-                if (IsNear(players[i].Body, mob) && !HasRoom(i, players, mobs))
+                if (IsNear(players[i].Body, mob) && !HasRoom(i, players, mobs(players[i].Body)))
                     return false;
             return !IsBeforeABuiltWall(world, mob);
         }

@@ -27,8 +27,8 @@ new = 'target.Touches(X, Y, WeaponHost.TargetRadius)'
 [[break]]
 name = "it is Quiet"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.UnderGlass => Rarity'
-new = ' => Rarity'
+old = 'or ItemKind.UnderGlass or'
+new = 'or'
 
 [[break]]
 name = "Old Hush does not give the glass"
@@ -396,12 +396,6 @@ file = "game/Assets/Lantern/Rules/Messages.cs"
 old = 'ReadUpTo(reader, UnderGlass.Rings)'
 new = 'reader.ReadByte()'
 
-[[break]]
-name = "the acts between are taken"
-file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'act > MobAct.Drops && act < MobAct.InJar'
-new = 'false'
-
 # ---- Dragging it by a thread
 
 [[break]]
@@ -554,7 +548,7 @@ new = 'side < 0);'
 name = "a dragged jar pushes whoever attacks"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
 old = '''
- || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along
+ || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along || Camel.IsAttack(it.Act)
 '''
 new = '''
 

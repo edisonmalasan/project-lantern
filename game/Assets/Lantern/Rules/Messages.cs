@@ -66,6 +66,7 @@ namespace Lantern.Rules
         BreakWall = 53,
         WatchDoor = 54,
         StopWatching = 55,
+        EscapeNoose = 56,
 
         // From the Host.
         Welcome = 64,
@@ -131,6 +132,7 @@ namespace Lantern.Rules
         Rolled = 126,
         Ball = 127,
         Ice = 128,
+        Noose = 129,
         Face = 130,
         DoorReport = 131,
         Marks = 132,
@@ -167,7 +169,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 41;
+        public const ushort Version = 42;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -329,7 +331,7 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
                 writer.Write(end.Id);
             if (end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
                 writer.Write(end.Part);
@@ -341,6 +343,7 @@ namespace Lantern.Rules
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
             ThreadTo.Player => ThreadEnd.OnPlayer(reader.ReadInt32()),
             ThreadTo.Mob => ThreadEnd.OnMob(reader.ReadInt32()),
+            ThreadTo.CamelHead => ThreadEnd.OnCamelHead(reader.ReadInt32()),
             ThreadTo.LooseEnd => ThreadEnd.OnLooseEnd(reader.ReadInt32()),
             ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
             ThreadTo.BossPart => ThreadEnd.OnBossPart(reader.ReadInt32(), reader.ReadByte()),
@@ -352,7 +355,7 @@ namespace Lantern.Rules
         public static ThreadEnd ReadPulled(BinaryReader reader, bool tap = false)
         {
             ThreadEnd end = ReadThreadEnd(reader);
-            if (tap && end.To == ThreadTo.LooseEnd)
+            if (tap && (end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead))
                 return end;
             return end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end : throw new InvalidDataException("That cannot be pulled.");
         }
@@ -490,6 +493,7 @@ namespace Lantern.Rules
             writer.Write(mob.FromX);
             writer.Write(mob.FromY);
             Write(writer, mob.Lasting);
+            writer.Write((byte)mob.Form);
         }
 
         public static MobState ReadMob(BinaryReader reader)
@@ -499,8 +503,6 @@ namespace Lantern.Rules
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
             var act = (MobAct)ReadUpTo(reader, (int)MobAct.Along);
-            if (act > MobAct.Drops && act < MobAct.InJar)
-                throw new InvalidDataException("No Mob does that.");
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();
@@ -508,7 +510,11 @@ namespace Lantern.Rules
             var inside = (Swallowed)ReadUpTo(reader, (int)Swallowed.WishingWell);
             if (!GulpInside.MayBeIn(kind, inside))
                 throw new InvalidDataException("That Mob cannot have swallowed that.");
-            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, ReadNumber(reader), ReadNumber(reader), ReadLasting(reader));
+            float fromX = ReadNumber(reader), fromY = ReadNumber(reader);
+            Lasting lasting = ReadLasting(reader);
+            MobForm form = (MobForm)reader.ReadByte();
+            Mob.Of(kind).InForm(form);
+            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, form, fromX, fromY, lasting);
         }
 
         public static void Write(BinaryWriter writer, Lasting lasting)

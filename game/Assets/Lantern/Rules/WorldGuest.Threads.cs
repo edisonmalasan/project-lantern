@@ -67,7 +67,7 @@ namespace Lantern.Rules
         /// </summary>
         public Refusal Hold(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.IsNothing || end.To == ThreadTo.LooseEnd)
+            if (!IsIn || end.IsNothing || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead)
                 return Refusal.NothingThere;
             if (end.To == ThreadTo.Helper)
                 return Refusal.HoldsNoThread;
@@ -93,7 +93,7 @@ namespace Lantern.Rules
         /// </summary>
         public Refusal Pull(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.Helper)
+            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.CamelHead && end.To != ThreadTo.Helper)
                 return Refusal.NothingThere;
             if (end.To == ThreadTo.Helper && MayCall(end, player) is Refusal why && why != Refusal.None)
                 return why;
