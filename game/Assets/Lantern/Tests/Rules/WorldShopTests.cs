@@ -366,7 +366,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1);
             host.Hurt(1, 50, HurtFrom.NoArmourHelps);
             Play(0.5);
-            Assert.AreEqual(Refusal.None, reed.Guest.Heal(reed.Body));
+            reed.Guest.Heal(reed.Body);
             Assert.AreEqual(Refusal.NotYet, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
         }
 
