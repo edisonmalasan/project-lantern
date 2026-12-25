@@ -1,0 +1,384 @@
+# Joined for one count: back-walls-3 faces, and what they changed in older lists.
+
+[[break]]
+name = "any wall is in the bag"
+file = "game/Assets/Lantern/Rules/WallBag.cs"
+old = '''
+            if (!WallType.IsKnown(wall) || !WallType.Of(wall).IsBuilt)
+                return Refusal.CannotBePlaced;
+'''
+new = ''
+
+[[break]]
+name = "a wall goes up where the ground has not arrived"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = '''
+        public Refusal PlaceWall(Spot spot, WallKind wall, Body player)
+        {
+            if (!IsIn || IsUnknown(spot))'''
+new = '''
+        public Refusal PlaceWall(Spot spot, WallKind wall, Body player)
+        {
+            if (!IsIn)'''
+
+[[break]]
+name = "a wall comes down where the ground has not arrived"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = '''
+        public Refusal BreakWall(Spot spot, Body player)
+        {
+            if (!IsIn || IsUnknown(spot))'''
+new = '''
+        public Refusal BreakWall(Spot spot, Body player)
+        {
+            if (!IsIn)'''
+
+[[break]]
+name = "a wall on its way is still in the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'new Moving { Wall = wall }'
+new = 'null'
+
+[[break]]
+name = "this PC builds without looking into the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = '''
+            Refusal refusal = WallBag.Take(Left(), wall);
+            if (refusal != Refusal.None)
+                return refusal;
+            BlockRequest request = default;
+            refusal ='''
+new = '''
+            Refusal refusal;
+            BlockRequest request = default;
+            refusal ='''
+
+[[break]]
+name = "the Host's own PC forgets what needs the wall"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'hammer, player, Objects.NeedsWall)'
+new = 'hammer, player)'
+
+[[break]]
+name = "every wall that is taken down was the newest"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'WallKind saw = World[spot].Wall;'
+new = 'WallKind saw = Block.NewestWall;'
+
+[[break]]
+name = "a Block on its way is still a wall"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'else if (one.Used != null && '
+new = 'else if (false && '
+
+[[break]]
+name = "the wall that came down is any number"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = ' || !WallType.IsKnown(cameDown)'
+new = ''
+
+[[break]]
+name = "a boss lets walls go up in his place"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = 'asked.IsTooFast ? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : WallBag'
+new = 'asked.IsTooFast ? Refusal.TooFast : WallBag'
+
+[[break]]
+name = "a boss lets the walls of his place go"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = '? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : Refusal.None'
+new = '? Refusal.TooFast : Refusal.None'
+
+[[break]]
+name = "a Ghost builds walls"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = 'Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsKept'
+new = 'Refusal refusal = IsKept'
+
+[[break]]
+name = "a Ghost takes walls down"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = 'asked.IsTooFast || takes > asked'
+new = 'takes > asked'
+
+[[break]]
+name = "the Host believes that they have the wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = 'WallBag.Take(asked.Bag.Copy(), wall)'
+new = 'Refusal.None'
+
+[[break]]
+name = "walls cost nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = '''
+            if (answer.Refusal == Refusal.None)
+                WallBag.Take(asked.Bag, wall);
+'''
+new = ''
+
+[[break]]
+name = "a no costs a wall too"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = '''
+            if (answer.Refusal == Refusal.None)
+                WallBag.Take(asked.Bag, wall);
+'''
+new = '''
+            WallBag.Take(asked.Bag, wall);
+'''
+
+[[break]]
+name = "the wall is paid before anybody looks"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = 'WallBag.Take(asked.Bag.Copy(), wall)'
+new = 'WallBag.Take(asked.Bag, wall)'
+
+[[break]]
+name = "a hammer never tires"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = 'takes > asked.Guest.Digging'
+new = 'false'
+
+[[break]]
+name = "taking walls down costs no time"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = 'asked.Guest.Digging -= takes;'
+new = 'asked.Guest.Digging -= 0;'
+
+[[break]]
+name = "a swing takes only one wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = ' / WallDigging.MostInASwing'
+new = ''
+
+[[break]]
+name = "nobody hears that the hook fell"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = '''
+                TellObjects(Chunk.Of(spot));
+'''
+new = '''
+                return;
+'''
+
+[[break]]
+name = "a wall is answered like a press"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick'
+new = ', isQuick'
+
+[[break]]
+name = "a Guest's PC does not know what needs the wall"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'NextNumber, Objects);'
+new = 'NextNumber);'
+
+[[break]]
+name = "a Block on its way goes out of any place"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = '!left.Use(one.From, one.Used)'
+new = 'true'
+
+[[break]]
+name = "a mask too many"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'mask > MaskShape.Glim'
+new = 'mask > MaskShape.Glim + 1'
+
+[[break]]
+name = "the last mask is none"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'mask > MaskShape.Glim'
+new = 'mask >= MaskShape.Glim'
+
+[[break]]
+name = "a flame too many"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'flame > FlameShape.Glim'
+new = 'flame > FlameShape.Glim + 1'
+
+[[break]]
+name = "the last flame is none"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'flame > FlameShape.Glim'
+new = 'flame >= FlameShape.Glim'
+
+[[break]]
+name = "a colour too many"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'colour > FlameColour.Blue'
+new = 'colour > FlameColour.Blue + 1'
+
+[[break]]
+name = "the last colour is none"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'colour > FlameColour.Blue'
+new = 'colour >= FlameColour.Blue'
+
+[[break]]
+name = "two masks are the same"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'Mask == other.Mask && '
+new = ''
+
+[[break]]
+name = "two flames are the same"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = ' && Flame == other.Flame'
+new = ''
+
+[[break]]
+name = "two colours are the same"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = ' && Colour == other.Colour'
+new = ''
+
+[[break]]
+name = "another colour is another mask too"
+file = "game/Assets/Lantern/Rules/Face.cs"
+old = 'new Face(Mask, Flame, colour)'
+new = 'new Face(default, Flame, colour)'
+
+[[break]]
+name = "the face is not saved"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+            Write(writer, character.Face);
+'''
+new = '''
+            Write(writer, default);
+'''
+
+[[break]]
+name = "version 8 is read as version 9"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 9)'
+new = 'if (version >= 8)'
+
+[[break]]
+name = "mask and flame change places in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+            writer.Write((byte)face.Mask);
+            writer.Write((byte)face.Flame);
+'''
+new = '''
+            writer.Write((byte)face.Flame);
+            writer.Write((byte)face.Mask);
+'''
+
+[[break]]
+name = "two players have the same colour"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'if (IsTaken(face.Colour))'
+new = 'if (false)'
+
+[[break]]
+name = "everybody gets another colour"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'if (IsTaken(face.Colour))'
+new = 'if (true)'
+
+[[break]]
+name = "the colour they get may be taken"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'if (!IsTaken(colour))'
+new = 'if (colour != face.Colour)'
+
+[[break]]
+name = "the last free colour is given"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = '''
+                        face = face.With(colour);
+                        break;
+'''
+new = '''
+                        face = face.With(colour);
+'''
+
+[[break]]
+name = "another colour is for good"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = '''
+            guest.Face = face;
+'''
+new = '''
+            guest.Face = guest.Who.Face = face;
+'''
+
+[[break]]
+name = "whoever comes later does not see the others"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = '''
+                guest.Send(AboutFace(one.Key, one.Value.Face.Value));
+'''
+new = '''
+                continue;
+'''
+
+[[break]]
+name = "only they themselves see their face"
+file = "game/Assets/Lantern/Rules/WorldHost.Faces.cs"
+old = 'TellEverybody(AboutFace('
+new = 'guest.Send(AboutFace('
+
+[[break]]
+name = "whoever left still has a face"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = '''
+                    faces.Remove(gone);
+'''
+new = ''
+
+[[break]]
+name = "the Host says what they look like for good"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''
+            Coins = other.Coins;
+'''
+new = '''
+            Coins = other.Coins;
+            Face = default;
+'''
+
+[[break]]
+name = "all that moves counts for every thing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'if (left[place].Thing == one.Used)'
+new = 'if (!left[place].IsNothing)'
+
+[[break]]
+name = "only this stack counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Enumerable.Range(0, Bag.Places).Any(place => left[place].Thing == thing)'
+new = 'Enumerable.Range(0, 11).Any(place => left[place].Thing == thing)'
+
+[[break]]
+name = "one more than one has"
+file = "game/Assets/Lantern/Rules/WorldGuest.Walls.cs"
+old = 'left.Take(place, one.Used, 1);'
+new = ''
+
+[[break]]
+name = "a reason of no that nobody knows is an answer"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'refusal > Refusal.WallThere || '
+new = ''
+
+[[break]]
+name = "files say version 3"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = 9;'
+new = 'Version = 3;'
+
+[[break]]
+name = "all of his ground is written"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'before.Where(one => !IsSame(world[one.Key], one.Value) || world[one.Key].Wall != one.Value.Wall).Select'
+new = 'before.Select'
+
+[[break]]
+name = "SaveFile: the version is 9"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = 9;'
+new = 'Version = 1;'
