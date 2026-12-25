@@ -328,8 +328,11 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             Leave(wick);
             Play(1);
-            wick = Comes(2, -3, new SavedCharacter(who.Id, "Reed", Bag.ToStartWith()));
-            Play(4);
+            // Not with Comes: it would move them again after the Host has.
+            wick = Connect(2, house.Whole.X - 3, new SavedCharacter(who.Id, "Reed", Bag.ToStartWith()));
+            Stand(wick, -3);
+            wick.Guest.Join();
+            Play(8);
 
             Assert.AreEqual(LifeState.Stands, Life(2).State);
             Assert.IsFalse(house.Whole.Contains(FeetSpot(wick.Body)), $"woke at {wick.Body.X}, {wick.Body.Y}");
