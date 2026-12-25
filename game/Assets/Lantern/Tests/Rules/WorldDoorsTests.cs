@@ -190,9 +190,12 @@ namespace Lantern.Tests.Rules
             Opens(reed, second);
             reed.Guest.Hear(late);
             Assert.AreEqual(second, reed.Guest.DoorSays.Door);
+            Pc wick = Joined(2, 159.5f);
+            Opens(wick);
             int told = CardsTold(reed);
             Becomes(new Spot(RoomX + 1, Ground + 3), default);
             Play(1);
+            Assert.AreEqual(2, CardsTold(wick), "The first room changed, so its watcher heard again.");
             Assert.AreEqual((second, told), (reed.Guest.DoorSays.Door, CardsTold(reed)), "The hole is behind the first door only.");
         }
 
