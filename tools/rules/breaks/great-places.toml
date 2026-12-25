@@ -630,3 +630,43 @@ old = '''
 chamber.Kind == ChamberKind.GreatCave && recipe.SlotRowOf(chamber) > 0 ? 0 : chamber.Inside.Width'''
 new = '''
 chamber.Inside.Width'''
+
+[[break]]
+name = "C16: the islands of the cave are asked for"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+Where(ledge => !IsAnIsland(chamber, ledge)).SelectMany(SpotsOf)'''
+new = '''
+SelectMany(SpotsOf)'''
+
+[[break]]
+name = "C16: the stair at the left wall of the cave is left out"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+ledge.X - cave.Min(one => one.Inside.X) >= StairWidth && '''
+new = '''
+'''
+
+[[break]]
+name = "C16: the stair at the right wall of the cave is left out"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+ && cave.Max(one => one.Inside.Right) - ledge.Right >= StairWidth'''
+new = '''
+'''
+
+[[break]]
+name = "C16: the cave begins at its right half"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+cave.Min(one => one.Inside.X)'''
+new = '''
+cave.Max(one => one.Inside.X)'''
+
+[[break]]
+name = "C16: the cave ends with its left half"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '''
+cave.Max(one => one.Inside.Right)'''
+new = '''
+cave.Min(one => one.Inside.Right)'''

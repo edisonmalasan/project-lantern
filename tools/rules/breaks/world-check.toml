@@ -474,7 +474,7 @@ new = ''
 [[break]]
 name = "C16: floors only"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = 'chamber.Ledges.SelectMany(SpotsOf).Concat(floor)'
+old = 'chamber.Ledges.Where(ledge => !IsAnIsland(chamber, ledge)).SelectMany(SpotsOf).Concat(floor)'
 new = 'floor'
 
 [[break]]

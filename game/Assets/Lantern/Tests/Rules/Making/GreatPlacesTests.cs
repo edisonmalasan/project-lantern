@@ -330,6 +330,21 @@ namespace Lantern.Tests.Rules
             Assert.Greater(bySides, Seeds);
         }
 
+        // Both stairs begin with a ledge 3 rows over the floor. The islands are for who falls off the hooks: no walker comes there.
+        [TestCase(2, 4, true)]
+        [TestCase(87, 4, true)]
+        [TestCase(40, 41, false)]
+        [TestCase(52, 31, false)]
+        public void AStoneOnALedgeOfTheGreatCaveFailsC16OnlyOnItsStairs(int column, int row, bool fails)
+        {
+            // Never one that another test looks at: it is broken.
+            MadeWorld made = WorldMaker.Make(1, WorldRecipe.Larger);
+            Spot spot = OfKind(ChamberKind.GreatCave)[0].SpotOf(column, row);
+            Assert.IsTrue(Walker.IsStanding(made.World, spot));
+            made.World[spot] = new Block(BlockKind.Stone);
+            Assert.AreEqual(fails, WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Larger).Any(line => line.StartsWith("C16:", StringComparison.Ordinal)));
+        }
+
         // ---- The Old Mine
 
         // The one shaft from its floor to a chamber of the next row.

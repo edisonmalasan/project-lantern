@@ -229,7 +229,7 @@ It never builds, never throws Poppers and never uses a friend.
 | C13 | full | Is hard stone or cold iron only at y ≤ 14? |
 | C14 | full | Brass 160 to 192 cells and cold iron 40 to 55? |
 | C15 | full | Are there 14 chambers, each 20 to 40 by 8 to 14, in its slot? |
-| C16 | full | Is every chamber floor and every ledge a round trip without digging? |
+| C16 | full | Is every chamber floor and every ledge a round trip without digging? Not asked of the four islands in the middle of the Great Cave: they catch who falls off its hooks |
 | C17 | full | Is every cell in the 2 rows above a chamber either stone or part of a way? |
 | C18 | full | Within 40 columns of x 200, reached without digging: 24 or more tree cells, 6 or more Scrap heaps, 4 or more glowbuds? |
 | C19 | full | Is there an entrance 15 to 40 columns from x 200? |

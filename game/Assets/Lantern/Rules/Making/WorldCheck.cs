@@ -321,11 +321,23 @@ namespace Lantern.Rules
                 // The upper chambers of the Great Cave are over the lower ones.
                 int floors = chamber.Kind == ChamberKind.GreatCave && recipe.SlotRowOf(chamber) > 0 ? 0 : chamber.Inside.Width;
                 IEnumerable<Spot> floor = Enumerable.Range(chamber.Inside.X, floors).Select(x => FloorOf(chamber, x));
-                foreach (Spot spot in chamber.Ledges.SelectMany(SpotsOf).Concat(floor))
+                foreach (Spot spot in chamber.Ledges.Where(ledge => !IsAnIsland(chamber, ledge)).SelectMany(SpotsOf).Concat(floor))
                     if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))
                         return $"no way to stand on {spot} and back";
             }
             return null;
+        }
+
+        // One of the four in the middle of the Great Cave. They catch who falls off its line of hooks, and the walker does not go
+        // from hook to hook. From there it is only down to the floor.
+        private bool IsAnIsland(Chamber chamber, Area ledge)
+        {
+            if (chamber.Kind != ChamberKind.GreatCave)
+                return false;
+            // The stair at each side wall.
+            const int StairWidth = 10;
+            List<Chamber> cave = plan.Chambers.FindAll(one => one.Kind == ChamberKind.GreatCave);
+            return ledge.X - cave.Min(one => one.Inside.X) >= StairWidth && cave.Max(one => one.Inside.Right) - ledge.Right >= StairWidth;
         }
 
         // The Block one stands on in a column of a chamber: on top of what stands on its floor, or in a dip.
