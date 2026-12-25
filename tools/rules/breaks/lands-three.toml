@@ -1,0 +1,24 @@
+[[break]]
+name = "either half has the lift"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ways[chance.Range(0, ways.Count - 1)]'''
+new = '''
+ways[0]'''
+
+[[break]]
+name = "the lode is not under the Lamplighter's Room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
+old = '''
+ && room != (slot, 0));'''
+new = '''
+);'''
+
+[[break]]
+name = "stairs only where a burrow is"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = '''
+if (Array.Exists(columns, waysIn.Contains)
+                || !runs.Exists(run => run.HasColumn(columns[0]) && run.HasColumn(columns[columns.Length - 1])))'''
+new = '''
+if (Array.Exists(columns, waysIn.Contains))'''
