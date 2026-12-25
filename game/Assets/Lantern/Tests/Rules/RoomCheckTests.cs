@@ -504,7 +504,7 @@ namespace Lantern.Tests.Rules
         {
             Room(10, 3);
             for (int i = 0; i < 4; i++)
-                Back(X + i, Y + 1, WallKind.BuiltStone + i);
+                Back(X + i, Y + 1, (WallKind)((int)WallKind.BuiltStone + i));
             Assert.IsTrue(Asked().IsRoom);
         }
 
