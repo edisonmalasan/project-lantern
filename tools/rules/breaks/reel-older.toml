@@ -1,0 +1,19 @@
+# Older planted mistakes that this branch changed: counted again.
+
+[[break]]
+name = "two lamps take turns"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+if (touched.Count > 0 && touched[0] == it.Spot)
+                        return;'''
+new = ''
+
+[[break]]
+name = "anything is a lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                if (LastLamps.Counts(world, it))
+'''
+new = '''
+                if (true)
+'''
