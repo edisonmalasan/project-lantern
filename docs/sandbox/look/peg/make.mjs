@@ -52,7 +52,7 @@ const shop = pad => css + land(player(1040, 752, WICK) + peg(1192, 752) + player
 <div style="display:flex;justify-content:space-between;line-height:44px"><span style="font-size:36px">Peg</span><span>${say('shop.coins', { number: 52 })}</span></div><div class="rule" style="margin:14px 0 18px"></div>
 <div class="shop"><div>${rows.map(([name, price], i) => `<div class="row ${i === 1 ? 'on' : ''}"><span>${name}</span><span>${price}</span></div>`).join('')}</div>
 <div><div style="font-size:36px;line-height:46px">Table</div><div>For a room that feels like home.</div><div class="mute" style="margin:14px 0 22px">${say('for.have', { number: 2 })}</div><div class="row" style="justify-content:flex-start;gap:24px;color:#efe8d8"><span>${say('shop.buy')}</span><span>${say('shop.price', { number: 40 })}</span></div></div></div>
-<div class="rule" style="margin:24px 0 14px"></div><div class="mute">${say('refuse.peg_buys_nothing')}</div></div>` + run(say('shop.just_sold') + ' <svg width="36" height="36" viewBox="0 0 36 36"><path d="M18 3 A15 15 0 1 0 31 25" fill="none" stroke="#efe8d8" stroke-width="3"/></svg>42', 564, 936)
+<div class="rule" style="margin:24px 0 14px"></div><div class="mute">${say('shop.peg_only_sells')}</div></div>` + run(say('shop.just_sold') + ' <svg width="36" height="36" viewBox="0 0 36 36"><path d="M18 3 A15 15 0 1 0 31 25" fill="none" stroke="#efe8d8" stroke-width="3"/></svg>42', 564, 936)
   + (pad ? help('A', 'Choose', true, 130).replace('</div>', '<kbd>B</kbd>Close</div>') : help('Enter', 'Choose', false, 130).replace('</div>', '<kbd>Esc</kbd>Close</div>'));
 
 const name = 'Wwwwwwwwwwwwwwww', deep = { number: 50 };
@@ -61,9 +61,8 @@ const places = [
   ['Words alone, one sentence', 620, 30, 38, ['quest.bun.where', 'quest.bun.out', 'quest.bun.cold_peg', 'quest.bun.done', 'quest.bun.thanks', 'quest.door.ask', 'quest.door.where', 'quest.door.done'].map(q => [say(q)])],
   ['Line under the bar, a name of 16 broad letters', 816, 27, 36, ['quest.bun.all', 'quest.door.all'].map(q => [say(q, { name })])],
   ['Help line beside its button', 560, 27, 36, [[say('help.bun')], [say('help.door_frame')], [say('help.talk', { resident: 'Crumb' })]]],
-  ['Lower right, the reward as the ticket has it', 348, 27, 36, [[say('quest.reward', { resident: 'Peg', item: 'Pot of paint, Kite Blue', number: 1 })], [say('quest.reward', { resident: 'Crumb', item: 'Rest potion', number: 2 })], [say('quest.reward_coins', { resident: 'Crumb', number: 60 })]]],
-  ['Lower right, the reward in short', 348, 27, 36, [['From Crumb'], ['+ 2 Rest potion'], ['+ 3 Pot of paint'], ['+ 60 coins']]],
-  ['Foot of the shop, chest', 880, 27, 36, [[say('refuse.peg_buys_nothing')], [say('refuse.bun_chest')]]],
+  ['Lower right, the reward', 348, 27, 36, [[say('quest.reward', { resident: 'Crumb' })], ['+ 2 Rest potion'], ['+ 3 Pot of paint'], [say('quest.reward_coins', { number: 60 })], [say('quest.reward_owed')]]],
+  ['Foot of the shop, chest', 880, 27, 36, [[say('shop.peg_only_sells')], [say('refuse.bun_chest')]]],
   ['Foot of the card in the bag', 880, 27, 36, [['For Peg. It stays warm for 5 minutes.', say('quest.bun.right', deep)]]],
 ];
 const measure = page(`<pre id="out"></pre><script>

@@ -354,7 +354,6 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `refuse.sell_quest` | Somebody is waiting for this. | A thing of a Quest: the bun |
 | `refuse.sell_nothing` | You have nothing that Crumb would take. | Sell is empty |
 | `refuse.swap_three` | It takes 3 from one pile. | A pile of 1 or 2, or Swap is empty |
-| `refuse.peg_buys_nothing` | Peg only sells. Crumb takes everything. | You offer Peg something |
 | `refuse.shop_hit` | The shop closed, because somebody was hit. | You or the Resident |
 
 A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words as everywhere.
@@ -512,10 +511,10 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `quest.door` | Hang the door | Its name |
 | `quest.door.ask` | *"I was hanging a door. It hung me. Shall we finish?"* | You ask Peg about the door in their room, and they take it down |
 | `quest.door.where` | *"I marked the frame. Any door will do. A good one."* | Asked again |
-| `help.door_frame` | Hang the door here | Near the marked frame |
+| `help.door_frame` | Hang the door here | Within reach of the marked frame, only while no door is in it |
 | `quest.door.done` | *"Open. Shut. Open. Oh, that's lovely. Do it again."* | |
-| `quest.reward` | From {resident}: {item}, {number} | One line for each thing |
-| `quest.reward_coins` | From {resident}: {number} coins | |
+| `quest.reward` | From {resident} | The first line: the bun's reward is from Crumb, the door's from Peg. Then `pickup.line` for each thing; three pots are one line with three colour patches |
+| `quest.reward_coins` | + {number} coins | The last of them |
 
 ### Peg moves in
 
@@ -525,9 +524,11 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 |---|---|---|
 | `quest.bun.left` | *"Far to the left, {number} Blocks down. A door fell on Peg."* | Crumb, after `quest.bun.ask`, `quest.bun.where` and `quest.bun.cold`, as long as Peg sleeps |
 | `quest.bun.right` | *"Far to the right, {number} Blocks down. A door fell on Peg."* | The same, if Peg is on the other side |
-| `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend has the warm bun |
+| `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend or a friend's mouse carries the warm bun. If it lies on the ground, you get a new one with `quest.bun.where` |
 | `quest.bun.all` | {name} brought Peg the bun. | For all others |
 | `quest.door.all` | {name} hung Peg's door. | For all others |
+| `quest.reward_owed` | No room yet. It waits for you. | Under the reward, if not all of it had room |
+| `shop.peg_only_sells` | Peg only sells. Crumb takes everything. | At the foot of Peg's page, always. It refuses nothing |
 | `refuse.bun_chest` | In there it would only be forgotten. | You put the bun into a chest, warm or cold |
 | `for.peg_sells` | Peg sells it: {number} coins | "What is this for?": where it comes from, after `for.crumb_sells` |
 | `for.quest_bun` | Crumb gives it to you, for Peg. | The same, for the bun, warm or cold |
