@@ -155,3 +155,11 @@ The painted tufts are at least 2 Blocks long. On the narrow ledge one runs on in
 **What is now the weakest thing in the picture is the view and the oak:** flat clouds, flat hills, a tree of round bows. There painting helps most and costs least, for nobody digs in it. If the user says yes, the order is: view first (10 to 14), then the oak (8, 9), then flowers and bushes (6, 7), field stone (3) and small things in the earth (5). **11 more paintings, and 4 is not one of them: it is painted already and stays a model.**
 
 **Not looked at:** a pillar with two open sides, slopes longer than 2 Blocks, and how fast Unity draws new blades after each dug Block. The Lead Programmer measures the last one before anybody relies on it.
+
+## The far view and the oak
+
+The painter's measurements use the whole sheet after `cut` in [painted.mjs](tools/painted.mjs). [The Hill Ram's colour check](tools/hill-ram.mjs) measures every pixel at least half opaque against all four dangers, in OKLab × 100. The limit is 8. Gaps below are rounded down, measured between the edges of the separate pieces at one tenth opacity. The magenta is only the backing. [Words for each try](meadow-words.txt).
+
+### 10. [Clouds](meadow-clouds.png)
+
+Try 1, 1536 × 1024. Five whole clouds. The long bank can lie low on the horizon. The two smaller shapes have a curl and a windswept end. The narrowest gap is 51 pixels. The nearest danger is Toll at 8.94. No pixel is within 8.

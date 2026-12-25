@@ -73,3 +73,14 @@ SECOND ROW. Four parallel uphill slopes / / / / . Precisely 45 degrees upwards t
 THIRD ROW. Four separate horizontal corner pieces. Two pieces bending down around their LEFT corner only, then two bending down around their RIGHT corner only. Let a small cascade spill over each corner, the opposite tip trailing off thinly. Vary the length of the cascades.
 
 Grass only on perfectly uniform #ff00ff. No dirt, flowers, roots, ground, creatures, people, lettering, visible boxes, marks, shadows, glow, pale rim or black. No red, pink, violet or bright orange in the painted grass.
+
+Try 1  meadow-clouds-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint exactly FIVE separate white summer clouds for a 2D side-view game on one landscape 1536 x 1024 opaque cutout sheet. Repaint only the clouds at the very top of image 1, using its colours and drifting shapes. Image 2 guides the hand of the painter, with opaque tapered brush strokes. The flat background of the sheet must be pure solid key magenta #ff00ff like image 2, right up against each cloud. Leave 80 pixels or more of clear magenta between every silhouette and at least 55 all around the sheet. No sky colour between shapes. No grid.
+
+Two broad clouds in the first row, one long cloud alone in the middle row, two smaller different clouds in the bottom row. One high wind-built billow with a little tail to the left, one with a lowered shoulder and a high rounded right side. The long one stretches in a low bank of broken unequal humps. A short plump rising curl and a low wind-combed wisp finish the sheet. Five different clean connected silhouettes, airy and broad, each much wider than tall. All cloud edges are whole, soft with the marks of the brush but crisp against the key, no detached flecks, no wisps fading into magenta.
+
+Light and quiet, a few large soft interlocking planes of warm milk white on top #fffaf0 and very pale sky blue #d7e8f1 below. A breeze sweeps the strokes up to the right. Soft neutral noon light from upper left. No outlines or hard interior lines. No red, pink, violet or bright orange in the paint, no reflected magenta. No scenery, birds, creatures, people, shadows on the backdrop, lettering, frame or UI.
