@@ -94,7 +94,7 @@ new = '=> all.Remove(-99999);'
 name = 'the owner has left'
 file = "game/Assets/Lantern/Rules/Fires.cs"
 old = 'fire.OwnerHasLeft |= fire.Owner == player;'
-new = ''
+new = '{ }'
 
 [[break]]
 name = 'others stay'
