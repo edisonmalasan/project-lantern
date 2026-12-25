@@ -167,7 +167,7 @@ new = 'it.Line.Moves'
 name = "one in its pipe is caught or plain"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
 old = ' || it.Line.Moves == MobMoves.Pipes'
-new = ')'
+new = ''
 
 [[break]]
 name = "it catches whom something has just stopped"

@@ -223,7 +223,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WhatIsGoneByThenDoesNotFlash([Values("nothing", "lamp", "second", "first")] string gone)
+        public void WhatIsGoneByThenDoesNotFlash([Values("nothing", "lamp", "second", "second, and another has their number", "first")] string gone)
         {
             LampOfAPlayerAt(162);
             Pc first = Joined(1, 160.5f, Armed(ItemKind.BellPull)), second = Joined(2, 161.5f, Armed(ItemKind.BellPull));
@@ -237,6 +237,8 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(Refusal.None, first.Guest.TakeObject(new Spot(162, Ground), first.Body));
             else if (gone != "nothing")
                 Leave(gone == "first" ? first : second);
+            if (gone.EndsWith("number"))
+                JoinedHere(2, 161.5f, With());
             Fight(1);
             Assert.AreEqual(gone == "nothing" || gone == "first" ? 60_000 - 33 : 60_000, Mobs[mob].Health);
         }
@@ -261,12 +263,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheFlashReachesTheLegsOfAKindShadeAndHitsItOnce()
+        public void TheFlashReachesTheLegsOfAKindShadeAndHitsItOnce([Values] bool isItsHeadDown)
         {
             LampAt(162);
             Pc first = JoinedHere(8, 160.5f, Armed(ItemKind.BellPull)), second = JoinedHere(9, 161.5f, Armed(ItemKind.BellPull));
-            int bird = Bird(165);
-            Mobs.Set(bird, Mobs[bird].With(60_000));
+            // With its head down all three parts are in reach, and it does not fly away when it is hit.
+            int bird = Bird(isItsHeadDown ? 163.5f : 165);
+            Mobs.Set(bird, isItsHeadDown ? Mobs[bird].With(60_000).Doing(MobAct.Rests, now) : Mobs[bird].With(60_000));
             var struck = new List<int>();
             host.MobStruck += (mob, player, damage) => struck.Add(mob);
             Fight(0.6);

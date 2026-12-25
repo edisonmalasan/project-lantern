@@ -253,7 +253,7 @@ old = '.Where(lamp => flash.Lamps.Contains(lamp.Spot))'
 new = ''
 
 [[break]]
-name = "a boss and his part flash as two"
+name = "the head and the legs of a Kind Shade flash as three"
 file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
 old = 'struck.Contains(enemy) || '
 new = ''

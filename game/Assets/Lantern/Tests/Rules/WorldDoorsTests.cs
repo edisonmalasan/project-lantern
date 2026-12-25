@@ -410,6 +410,7 @@ namespace Lantern.Tests.Rules
             Refused("somebody since never", (8, 1));
             Refused("nobody since a while", (9, 1));
             Refused("before the World began", (8, 1), (16, 0x80));
+            Refused("nobody, since before the World began", (16, 0x80));
             Refused("somebody unknown waits", (17, 3));
             reed.Guest.Hear(good.Append((byte)0).ToArray());
             reed.Guest.Hear(good.SkipLast(1).ToArray());
