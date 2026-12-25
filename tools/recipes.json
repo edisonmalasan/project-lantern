@@ -13,7 +13,7 @@
  ],
  "smallest_version": {"stage": 4, "step": 4},
  "sick_ground": {"Hush": ["Hush dust", "Hush glass", "Silver plate"], "Crumble": ["Green bronze", "Patina", "Stiff hinge", "Lift cable"]},
- "other_drops": ["Its stolen coins", "A letter", "Bottled gust", "A mask to wear", "Patina pot", "Homesick worm"],
+ "other_drops": ["Its stolen coins", "Map letter", "Bottled gust", "A mask to wear", "Patina pot", "Homesick worm"],
  "wakes": [
   {"what": "Nobody Home", "stage": 1, "first": "stay in the empty house when the Dim falls", "again": {"Lamp oil": 5}},
   {"what": "Old Hush", "stage": 2, "first": "hit the Clapper", "again": {"Lamp oil": 5}},
