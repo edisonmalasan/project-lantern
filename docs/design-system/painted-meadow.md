@@ -187,3 +187,9 @@ Try 1, 1536 × 1024. Four trees, two runs of hedge and two hedges broken by tree
 ### 14. [The mill](meadow-mill.png)
 
 Try 1, 1536 × 1024. Two pieces. On the original sheet, place the hub at (1076, 498) over the socket at (366, 353). Coordinates start at the upper left. The four tips reach 390 to 394 pixels from the hub. Even pointing down, the longest clears the ground by over 60 pixels if the hill covers the rounded foot up to y = 810. Keep both pieces at the same scale. The narrowest gap is 186 pixels. The nearest danger is Toll at 9.02. No pixel is within 8.
+
+**Art Director PASS.** The five sheets fit together in a still crop. At 8% scale on the first hill, the reviewer checked the sails at 0, 23 and 45 degrees. The blue-grey spar stays visible over the tower, with about 5 screen pixels to spare when it points down. Scrolling and motion still need a check.
+
+### 8. [Oak, wood](meadow-oak-wood.png)
+
+Try 2, 1536 × 1024. A rooted stump, two inserts, a fork, two boughs and the bare hook limb. Try 1 came within 6.09 of Snare. The cooler bark keeps the twists and clears the limit. At y = 87 the three necks are 124 to 126 pixels wide. At y = 323 the bottoms of the inserts and fork are 140 to 149 wide. Overlap the joins and remove the horizontal ink there when cutting. The hollow at x = 600 on the long limb has clear air below y = 900 for the hook. Coordinates are on the original sheet. The narrowest gap is 49 pixels. The nearest danger is Snare at 13.76. No pixel is within 8.

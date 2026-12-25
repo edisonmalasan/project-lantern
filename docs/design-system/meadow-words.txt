@@ -134,3 +134,30 @@ LEFT, one simple tapered white plaster mill tower viewed nearly from the front. 
 RIGHT, at the same scale, a single isolated X shaped rotor of four identical warm white canvas windmill sails joined to one round hub. Its shaft faces directly towards the viewer. Perfectly square-on, balanced like a wheel, fourfold rotational symmetry, arms at 45, 135, 225 and 315 degrees. Each blade extends about 395 pixels from centre, equally spaced. A thin muted blue-grey wooden spar along the same clockwise edge of each canvas panel. Simple broad flat ivory sailcloth at the outer end, tapering towards the hub. A small circular hub at the exact intersection. Only this one rotor on the right. No tower behind it. No cast shadow.
 
 Soft neutral light from the upper left, large quiet brush strokes, subdued warm ivory #fff9e6 and pale chalk, cool hazy blue-green shadows #c1d8d7, muted blue-grey #89a6a9 in roof and openings. Keep it airy, low contrast and legible at thumbnail size, no dark outlines, no black, no tiny details, no bricks or lattice. No scenery, ground, people, creatures, frames, lettering or UI. No red, pink, violet or bright orange in the art, no glow, no magenta reflection.
+
+Try 1  meadow-oak-wood-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+
+Paint a modular sprite sheet of the old oak's bare wood for a 2D side-view game. Landscape 1536 x 1024. Closely match the twisting carved tree on the RIGHT LEDGE in image 1. Its thick strands of bark flow around one another like a braid, never straight boards. Echo the hand-painted tapered strokes and uneven dark blue-black silhouette outline of the small tree growing on image 2. Give the oak weight, rich grain and a strong curve to each piece. Deep umber bark #6d4f37, muted honey tan on raised ridges #bc9864, deep cool brown creases. Soft neutral noon light from upper left. Clear, crisp and solid. No red, pink, violet or bright orange on the wood.
+
+Exactly SEVEN different disconnected bare wooden parts arranged for cutting. The joining ends of trunk pieces must be alike in width, approximately 160 pixels, seen perfectly from the side. At a join the bark runs right to a flat horizontal cut. NO visible top ring or saw cut on the inserts. This is one tree broken down into pieces for different heights. No assembled tree.
+
+TOP ROW, four separate upright pieces with ample air between. At left a flared stump of living oak, spreading into four gnarled tapering roots at ground level, ending in a straight neck on top. Second a short chunky trunk extension with a slight S bend and flowing grain, flat at both ends. Third a second trunk extension bending the other way, with a knot, flat at both ends. Fourth a wide Y-shaped crotch for the crown, with a straight base, two upturned forks, short and thick.
+MIDDLE ROW, two separate medium length boughs. One bends upward and left, one rises to the right. Each branches again into two or three thinnish pointed ends to carry leaves later. Heavy at the attachment, interwoven and tapering.
+BOTTOM ROW, one magnificent very long bare limb alone, running nearly the whole width of the page from a thick base at the RIGHT to a narrow fork in mid-air at the LEFT. Just like the long horizontal oak limb in image 1. A strong sinuous rise and dip, a long uninterrupted middle span with clear air below it for a hook, a couple of small sharp twigs at the very tip. Do not draw the hook.
+
+Flat uniform pure magenta #ff00ff background. Broad gutters of at least 85 pixels of empty magenta between all pieces, at least 55 around the sheet. Each tip entirely inside. Wood alone, absolutely no leaves, acorns, moss, grass, soil, rocks, nest, animals, people, lettering, grid, frame, shadow on the backdrop or glow.
+
+Try 2  meadow-oak-wood-2.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-oak-wood-1.png
+
+Image 3 is the layout and shape master. Make a COLOUR CORRECTION of the SEVEN pieces of oak wood in image 3. Preserve the exact same seven silhouettes, twist of the grain, scale, spacing, height, orientation and opaque flat #ff00ff cutout background. Crop nothing. Keep the existing empty gaps at least 50 pixels between pieces, a little extra space between rows if needed. Landscape 1536 x 1024. The first two references are the game's meadow and creature, for the hand of the brush and the light from upper left. Do not put their scenery or characters into this sheet.
+
+The previous bark is too orange and hot. This is a weathered English oak with much quieter, more neutral taupe-brown wood. Very strongly reduce saturation on ALL of the wood, especially ALL upper lit edges, ridges and highlights. Use cool smoked walnut #67594b, mushroom brown #837463, light greyish biscuit #b4a58a for the raised twists, shadow #443c35 and a dark blue-black silhouette line #101720, without violet. Soft neutral noon light from the upper left. Keep the range of values, flowing carved ridges and crisp dark edges, but almost no chroma. No golden glints, amber, orange, red, pink or violet anywhere on the actual wood. Leave the background pure solid key magenta #ff00ff as bright and saturated as before.
+
+The seven on the sheet must remain the rooted stump, two separate curving trunk inserts with straight horizontal joins, a Y fork, two separate medium boughs, and one very long bare leftward bough alone along the bottom. Nothing added. No leaves, ground, people, hook, lettering, grid, drop shadows or frame.
