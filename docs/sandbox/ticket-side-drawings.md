@@ -13,7 +13,7 @@ Highest row first. **Rows are counted from 190:** row 0 is the top Block of leve
 | `I` | ice | `-` | a Platform of house timber |
 | `j` | clear ice (only the maker sets it) | `E` | frame |
 | `a` | sand (falls) | `o` | a fixed hook |
-| `A` | packed sand | `F` `B` `C` `P` | the foot of a fir, birch, cactus, palm |
+| `A` | packed sand | `F` `C` `P` | the foot of a fir, cactus, palm |
 | `u` | sandstone | `p` `c` `H` | pot, chest, Scrap heap |
 | `U` | cut sandstone | `!` | picture only, air to the rules |
 | `#` | stone | `.` | air |
@@ -150,7 +150,7 @@ Surface, column 0 first: `0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 2 2 2 1 0 0 0 0 0 0 0 
 
 ### Old fir wood, 28
 
-Deep snow, three firs 8 columns apart, a hook 6 above the ground at each, a fallen trunk with a pot, two heaps. **The seed's choice:** each fir 6 to 12 high (the hook stays at row 6).
+Deep snow, five firs (columns 2, 7, 12, 20, 25), three hooks 6 above the ground in columns 4, 12 and 20, a fallen trunk with a pot, two heaps. **The seed's choice:** each fir 6 to 12 high (the hook stays at row 6).
 
 ```side name=firs width=28 low=-8
 ............................
@@ -164,7 +164,7 @@ Deep snow, three firs 8 columns apart, a hook 6 above the ground at each, a fall
 ............................
 ............................
 ...............p............
-....F...H...F.tttt..F..H....
+..F....FH...F.tttt..F..H.F..
 nnnnnnnnnnnnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnnnnnnnnnnnn
@@ -211,20 +211,20 @@ Surface, column 0 first: `0 0 0 0 1 1 2 2 2 1 1 0 0 0 0 0 1 1 0 0 0 0`.
 ......................
 ......................
 ......................
-.....nn...............
-....nnnn..............
-...nnnnnn........n....
-..nnnzznnn......nnn...
-nnnnzzzznnn....nnnnnnn
-nnnzzzzzznnn..nnnznnnn
-nnzzzzzzzznnnnnnzzznnn
-zzzzzzzzzzznnnnzzzzzzz
-zzzzzzzzzzzznnzzzzzzzz
+.....nnn..............
+....nnnnn.............
+...nnnnnnn.......n....
+..nnnzzznnn.....nnn...
+nnnnzzzzznnn...nnnnnnn
+nnnzzzzzzznnn.nnnznnnn
+nnzzzzzzzzznnnnnzzznnn
+zzzzzzzzzzzznnnzzzzzzz
+zzzzzzzzzzzzznzzzzzzzz
 zzzzzzzzzzzzzzzzzzzzzz
 zzzzzzzzzzzzzzzzzzzzzz
 ```
 
-Surface, column 0 first: `0 0 1 2 3 4 4 3 2 1 0 -1 -2 -2 -1 0 1 2 1 0 0 0`.
+Surface, column 0 first: `0 0 1 2 3 4 4 4 3 2 1 0 -1 -2 -1 0 1 2 1 0 0 0`.
 
 **Crevasse:** walls of ice, down to -9 by steps of 3, a pot on the ledge at -6. Walked down and up again, no jump needed.
 
@@ -489,3 +489,22 @@ uuuuuuuuuuuuuuuu
 Surface, column 0 first: `0 0 0 0 1 2 2 2 2 2 2 1 0 0 0 0`.
 
 **Reserved:** nothing.
+
+## Where the maker strews the other trees and the herbs
+
+What grows and what it gives is in [the lands table](lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly) (branch `docs/lands`). `python tools/rules/side_trees.py` counts what fits in the worst World of all: every order, mirroring, stretch form and pair of ways down.
+
+**Firs** (each 6 high or more, up to 12 where the air is free) and **cacti** (3 high):
+
+- on **level ground:** the columns on both sides are as high. Firs on snow or frozen soil, cacti on sand, packed sand or sandstone;
+- in any piece and in the level columns 200 to 207, **but not** on the Ringing field, Neverback's run or Old Sandglass's ground. The White Stair's foot and top count;
+- with nothing drawn in the Spots they fill: so never in a passage, a house or a tower;
+- at least **5 columns** from every other tree, the drawn ones too;
+- never on the 4 columns of a way down, which also takes a drawn tree that stood there;
+- a cactus **no nearer than 3** to any hook.
+
+The maker takes all that the rule allows, or at least 12 firs and 8 cacti. **Worst World: 12 firs and 10 cacti,** if it fills from left to right. So a maker that picks by lot must not stop short: fill left to right, or draw again until the number is reached.
+
+**Frost mint and saltwort** (16 to 20 each): any surface Spot of their ground with air over it, level or not, boss grounds too; at least 4 columns apart; not on a way down. Half in columns 105 to 207 (in the west land; mirrored in the east), half in 14 to 104. There is room for 8 in each half in every World.
+
+**A cactus pricks, and in a flat world it stands in the only way.** It is 3 high and a jump is 3, so whether one gets over it unhurt needs play.
