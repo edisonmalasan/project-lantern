@@ -264,7 +264,7 @@ new = ', 12f / 14f))'
 [[break]]
 name = 'water puts a mob out for everybody'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'MobsThere.Change(body.Number, MobsThere[body.Number].Under(default));'
+old = 'MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(0, 0)));'
 new = '{ }'
 
 [[break]]
@@ -279,9 +279,9 @@ new = ''';
 name = 'water on a mob that is gone'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
 old = '''body.On == HitOn.Mob && MobsThere.Has(body.Number))
-                MobsThere.Change(body.Number, MobsThere[body.Number].Under(default)'''
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(0, 0))'''
 new = '''body.On == HitOn.Mob)
-                MobsThere.Change(body.Number, MobsThere[body.Number].Under(default)'''
+                MobsThere.Change(body.Number, MobsThere[body.Number].Under(MobsThere[body.Number].Lasting.Burning(0, 0))'''
 
 [[break]]
 name = 'a boss burns as a whole'
@@ -298,8 +298,8 @@ new = ''
 [[break]]
 name = 'a boss that does not fight burns not'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'there.Now.Phase == BossPhase.Fighting'
-new = 'true'
+old = 'return StillFights(body);'
+new = 'return true;'
 
 [[break]]
 name = 'half on a boss'
@@ -425,7 +425,7 @@ new = ''
 [[break]]
 name = 'a big blow sets alight'
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'SetAlight(burns, asked.Player, burn);'
+old = 'SetAlight(body, asked.Player, burn);'
 new = '{ }'
 
 [[break]]
@@ -487,8 +487,8 @@ new = 'BurnsUntil > 0'
 [[break]]
 name = 'whose fire is a difference'
 file = "game/Assets/Lantern/Rules/Lasting.cs"
-old = ' && BurnsBy == other.BurnsBy;'
-new = ';'
+old = ' && BurnsBy == other.BurnsBy'
+new = ''
 
 [[break]]
 name = 'a leap says no lie of who is a boss'
@@ -512,7 +512,7 @@ new = 'made.Flames.Add((spot, side)); made.Stuck |= shot;'
 [[break]]
 name = 'whose bulge it was'
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'SetAlight(burns, asked.Player, burn);'
+old = 'SetAlight(body, asked.Player, burn);'
 new = 'SetAlight(WhatBurns(target), asked.Player, burn);'
 
 [[break]]

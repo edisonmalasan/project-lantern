@@ -1,0 +1,240 @@
+# Ten Drops, the second of Great-Uncle Gulp's weapons (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "one throw is nine drops"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'Count = 10;'
+new = 'Count = 9;'
+
+[[break]]
+name = "seven on one"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'MostOnOne = 6;'
+new = 'MostOnOne = 7;'
+
+[[break]]
+name = "the fan is narrow"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'FanDegrees = 60;'
+new = 'FanDegrees = 40;'
+
+[[break]]
+name = "somebody far off gets one"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'one.Away <= Weapon.TenDrops.Of(1).Reach'
+new = 'one.Away <= 9'
+
+[[break]]
+name = "somebody behind gets one"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '''
+                    && (one.Body.X - x) * dirX + (one.Body.Y - y) * dirY >= 0'''
+new = ''
+
+[[break]]
+name = "whoever is just to the side gets none"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '(one.Body.Y - y) * dirY >= 0'
+new = '(one.Body.Y - y) * dirY > 0'
+
+[[break]]
+name = "somebody behind a Block gets one"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '''
+                    && CellCast.First(world, x, y, one.Body.X, one.Body.Y, Shot.Radius, false) == null)'''
+new = ')'
+
+[[break]]
+name = "nobody behind a Platform gets one"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'one.Body.Y, Shot.Radius, false)'
+new = 'one.Body.Y, Shot.Radius, true)'
+
+[[break]]
+name = "the farthest gets the first"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '.OrderBy(one => one.Away)'
+new = '.OrderByDescending(one => one.Away)'
+
+[[break]]
+name = "all ten for one target"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'drop < near.Length * MostOnOne'
+new = 'near.Length > 0'
+
+[[break]]
+name = "they do not go round"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'near[drop % near.Length]'
+new = 'near[Math.Min(drop / MostOnOne, near.Length - 1)]'
+
+[[break]]
+name = "every weapon throws drops"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'weapon == null || weapon.Style != HandStyle.Scatter'
+new = 'weapon == null'
+
+[[break]]
+name = "a drop that is left over flies further"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'follows.IsNobody ? power.Reach / power.Speed : power.Life'
+new = 'power.Life'
+
+[[break]]
+name = "a drop that follows goes out too soon"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'follows.IsNobody ? power.Reach / power.Speed : power.Life'
+new = 'power.Reach / power.Speed'
+
+[[break]]
+name = "the ones left over fly to one side"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '''
+            foreach (IGrouping<bool, FlyingDrop> alike in drops.GroupBy(drop => drop.Follows.IsNobody))
+                Spread(alike.ToArray());'''
+new = '''
+            Spread(drops);'''
+
+[[break]]
+name = "a throw has no end"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'drop.Gone = wall != null || age >= drop.Until;'
+new = 'drop.Gone = wall != null;'
+
+[[break]]
+name = "a Block does not end them"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '''
+            CellCast.First(world, drop.X, drop.Y, drop.X + drop.WayX * far, drop.Y + drop.WayY * far, Shot.Radius, false);'''
+new = ' null;'
+
+[[break]]
+name = "a Platform ends them"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'drop.Y + drop.WayY * far, Shot.Radius, false)'
+new = 'drop.Y + drop.WayY * far, Shot.Radius, true)'
+
+[[break]]
+name = "every hit is told as the first piece"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'hit, Blow.Time + age, i)'
+new = 'hit, Blow.Time + age, 0)'
+
+[[break]]
+name = "every hit is told as at the throw"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'hit, Blow.Time + age, i)'
+new = 'hit, Blow.Time, i)'
+
+[[break]]
+name = "a drop comes back for its target"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '''
+                drop.Follows = default;'''
+new = '''
+                drop.Follows = drop.Follows;'''
+
+[[break]]
+name = "a drop hits whom it goes past"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'own >= 0 && i != own || '
+new = ''
+
+[[break]]
+name = "a seventh drop hits on this PC"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'count >= TenDrops.MostOnOne || '
+new = ''
+
+[[break]]
+name = "a drop hits again and again"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '''
+                drop.Gone = true;'''
+new = ''
+
+[[break]]
+name = "they do not bend"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '''
+                Bend(drop, seen[own].Body);'''
+new = '''
+                drop.Follows = seen[own].Target;'''
+
+[[break]]
+name = "they bend slowly"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'Turns = 0.15;'
+new = 'Turns = 0.9;'
+
+[[break]]
+name = "a drop alone flies to the side"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'alike.Length == 1 ? 0 : '
+new = 'alike.Length == 1 ? 0.5 : '
+
+[[break]]
+name = "the Host lets a seventh hurt"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ' && landed >= TenDrops.MostOnOne)'
+new = ' && landed > TenDrops.MostOnOne)'
+
+[[break]]
+name = "a boss and its Boss Part are one target"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Landed[hit.Target] = landed + 1;'
+new = 'made.Landed[HitTarget.Boss(hit.Target.Number)] = made.Landed[HitTarget.BossPart(hit.Target.Number)] = made.Struck.Count;'
+
+[[break]]
+name = "a drop can hurt two"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'follows && made.Struck.Any(one => one.Piece == piece)'
+new = 'false'
+
+[[break]]
+name = "a drop hits only as far as it reaches"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '+ Ahead)) + 2 * Beyond;'
+new = '+ Ahead)) + Beyond;'
+
+[[break]]
+name = "a drop is there at once"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'most = Math.Min(power.Reach, power.Speed * (float)(Math.Max(0, now - made.Blow.Time) + Ahead)) + 2 * Beyond;'
+new = 'most = power.Reach + 2 * Beyond;'
+
+[[break]]
+name = "a drop goes on and on"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'most = Math.Min(power.Reach, power.Speed * (float)(Math.Max(0, now - made.Blow.Time) + Ahead)) + 2 * Beyond;'
+new = 'most = power.Speed * (float)(Math.Max(0, now - made.Blow.Time) + Ahead) + 2 * Beyond;'
+
+[[break]]
+name = "the targets are not passed on"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'weapon.Style == HandStyle.Scatter ? said.Aims : null'
+new = 'null'
+
+[[break]]
+name = "every weapon passes targets on"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'weapon.Style == HandStyle.Scatter ? said.Aims : null'
+new = 'said.Aims'
+
+[[break]]
+name = "a throw may name more than ten"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, TenDrops.Count)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "the lowest of the fan are lost on the ground"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = 'wall != null && own >= 0'
+new = 'false'
+
+[[break]]
+name = "a drop flies a step too far"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = '(float)Math.Min(step, drop.Until - (age - step))'
+new = '(float)step'
