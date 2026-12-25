@@ -4,7 +4,7 @@ using NUnit.Framework;
 
 namespace Lantern.Tests.Rules
 {
-    // What everybody hears of the Hill Ram, the Crowcoat and the Chimney Mole (#70).
+    // What everybody hears of the Hill Ram, the Crowcoat and the Chimney Mole (#70), and of the Dandelion Owlet (#71).
     public sealed partial class WorldMessagesTests
     {
         private int Meadow(MobKind kind, float x = 161) => Mobs.Add(new MobState(kind, x, Ground + 0.5f, true));
@@ -83,6 +83,39 @@ namespace Lantern.Tests.Rules
             int id = loose.Ids.Single(one => loose[one].Kind == ItemKind.Acorn);
             Assert.AreEqual(new Spot(161, Ground), loose.At(id));
             Assert.AreEqual(2, reed.Guest.Loose[id].Stack.Count);
+        }
+
+        [TestCase(MobAct.Sleeps)]
+        [TestCase(MobAct.Bare)]
+        public void EverybodyHearsThatAnOwletSleepsOrIsBare(MobAct act)
+        {
+            Pc reed = Joined(1);
+            int owlet = Meadow(MobKind.DandelionOwlet);
+            Mobs.Set(owlet, Mobs[owlet].Doing(act, now));
+            Play(0.3);
+            Assert.AreEqual((MobKind.DandelionOwlet, act), (reed.Guest.Mobs[owlet].Kind, reed.Guest.Mobs[owlet].Act));
+        }
+
+        [Test]
+        public void EveryPcDrawsTheHostsSwoop()
+        {
+            Pc reed = Joined(1);
+            int owlet = Meadow(MobKind.DandelionOwlet);
+            Mobs.Set(owlet, Mobs[owlet].At(164, Ground + 6, false));
+            Mobs.Set(owlet, Mobs[owlet].Doing(MobAct.Strikes, now, 160.5f, Ground + 1));
+            // It has flown on before they draw it.
+            Mobs.Set(owlet, Mobs[owlet].At(162, Ground + 3, false));
+            Play(0.3);
+
+            var hosts = new Swoop((SwoopShape)Mob.Of(MobKind.DandelionOwlet).Attack, new Body(164, Ground + 6, 1, 0.9f), 160.5f, Ground + 1);
+            Swoop theirs = Swoop.Of(reed.Guest.Mobs[owlet]);
+            for (int i = 0; i < 4; i++)
+            {
+                hosts.Passes(world, 0.1);
+                theirs.Passes(world, 0.1);
+                Assert.AreEqual(hosts.Body, theirs.Body);
+            }
+            Assert.AreNotEqual(164f, theirs.Body.X);
         }
 
         [Test]

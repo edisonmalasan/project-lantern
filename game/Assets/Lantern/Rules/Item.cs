@@ -95,7 +95,10 @@ namespace Lantern.Rules
         Boat = 82,
         AppleTree = 83,
         LamplighterCoat = 84,
-        LamplighterBoots = 85
+        LamplighterBoots = 85,
+        // 86 to 99 are given out: docs/STATE.md.
+        DandelionDown = 100,
+        RoundEyes = 101
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -214,7 +217,11 @@ namespace Lantern.Rules
             new Item(ItemKind.Boat, "Boat", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.AppleTree, "Apple tree", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.LamplighterCoat, "Lamplighter coat", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some)
+            new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
+            // Not here yet: 86 to 99.
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some)
         };
 
         public readonly ItemKind Kind;
@@ -230,7 +237,7 @@ namespace Lantern.Rules
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
                 or ItemKind.BouncingBoots or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
-                or ItemKind.LittleUncle or ItemKind.DirtyFingernails => Rarity.Ticking,
+                or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
             ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
         };
