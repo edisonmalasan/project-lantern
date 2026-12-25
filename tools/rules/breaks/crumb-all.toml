@@ -1,0 +1,652 @@
+# Every planted mistake that merge/crumb-2 adds or changes (#92). Made by the Producer from the other lists, only for the count.
+
+[[break]]
+name = "a hold ignores the reach of six"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "from.IsWithin(6, x, y)"
+new = "from.IsWithin(7, x, y)"
+
+[[break]]
+name = "the head wins a tie"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "from.Y <= feet.Y + 1"
+new = "from.Y < feet.Y + 1"
+
+[[break]]
+name = "the lower cell always comes first"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "bool lower = from.Y <= feet.Y + 1;"
+new = "bool lower = true;"
+
+[[break]]
+name = "the wake goes through stone"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "return CellCast.First(world, from.X, from.Y, x, y, 0, platformsStop: false) == null;"
+new = "return true;"
+
+[[break]]
+name = "one Resident can appear twice"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "result.all.ContainsKey(it.Kind)"
+new = "false"
+
+[[break]]
+name = "a stray object is a baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "Crumb is not ResidentState it || it.Act != ResidentAct.Stopped || it.Feet != feet"
+new = "false"
+
+[[break]]
+name = "a player healing can start waking"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " || guest.Life.HealsAt.HasValue"
+new = ""
+
+[[break]]
+name = "a thread may start without Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guest.Life.Light < 1"
+new = "guest.Life.Light < 0"
+
+[[break]]
+name = "the Host believes a clear line"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "WakeThread.Aim(world, from, feet, guest.IsOfTheHost ? null : guest.Has).HasValue"
+new = "true"
+
+[[break]]
+name = "losing the line keeps the time"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "MayWake(guest, from, feet)"
+new = "Refusal.None"
+
+[[break]]
+name = "the first one to join wins a tie"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "foreach (var hold in waking.ToArray())"
+new = "foreach (var hold in System.Linq.Enumerable.OrderBy(waking.ToArray(), it => it.Player))"
+
+[[break]]
+name = "half a second is not enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "clock < hold.Due"
+new = "clock <= hold.Due"
+
+[[break]]
+name = "waking costs nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guest.Life.Throw(1);"
+new = ""
+
+[[break]]
+name = "Crumb waits in the pocket"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "ResidentAct.ToLamp, feet"
+new = "ResidentAct.Waiting, feet"
+
+[[break]]
+name = "the stopped figure stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "objects.Remove(objects[feet]);"
+new = ""
+
+[[break]]
+name = "the rescuers keep holding the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "EndThreadsOn(ThreadEnd.OnObject(feet));"
+new = ""
+
+[[break]]
+name = "the other PC still has the object"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellObjects(Chunk.Of(feet));"
+new = ""
+
+[[break]]
+name = "the winner goes unnamed"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "AboutResident(awake, hold.Player)"
+new = "AboutResident(awake)"
+
+[[break]]
+name = "the wake is not saved"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "SaveResidents();\n                return;"
+new = "return;"
+
+[[break]]
+name = "a short hold is enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "clock + 0.5)"
+new = "clock + 0.49)"
+
+[[break]]
+name = "a wake needs an ordinary hook"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "end.IsWake || objects[end.Spot]"
+new = "objects[end.Spot]"
+
+[[break]]
+name = "a hurt does not break the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "StopWaking(player, guest);"
+new = ""
+
+[[break]]
+name = "a heal interrupted at once leaves the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "StopWaking(asked.Player, asked.Guest);\n                TellLives();"
+new = "TellLives();"
+
+[[break]]
+name = "the rescuer hears no line"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "if (Player == winner)\n                    BakerFollows?.Invoke();"
+new = ""
+
+[[break]]
+name = "every friend hears the follow line"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "if (Player == winner)"
+new = "if (true)"
+
+[[break]]
+name = "the thread only names the feet when aimed at them"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = " || it.Feet.Y + 1 == end.Spot.Y"
+new = ""
+
+[[break]]
+name = "the Guest waits for permission to steady the thread"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "end = WakeEnd(end);\n            if (end.IsWake"
+new = "if (end.IsWake"
+
+[[break]]
+name = "the Guest can hold in unknown ground"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (end.IsWake && WakeAim(player) == null)"
+new = "if (false)"
+
+[[break]]
+name = "a join sees a hook on the baker"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "                        end = WakeEnd(end);"
+new = ""
+
+[[break]]
+name = "no hint at zero Light"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (wakeRefused && refusal == Refusal.NoLight)\n                WakeNeedsLight?.Invoke();"
+new = ""
+
+[[break]]
+name = "the Reel flies to the stopped baker"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = "case ThreadTo.Object when !end.IsWake:"
+new = "case ThreadTo.Object:"
+
+[[break]]
+name = "a wake permits the Reel"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = "!to.IsWake && (to.To == ThreadTo.Block"
+new = "(to.To == ThreadTo.Block"
+
+[[break]]
+name = "a guess from the knock alone is enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " || !guest.IsOfTheHost && !guest.Has(Chunk.Of(feet))"
+new = ""
+
+[[break]]
+name = "no second cell is tried"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Sees(other) ? other : (Spot?)null"
+new = "(Spot?)null"
+
+[[break]]
+name = "the Guest swings while waking"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (end.IsWake)\n                return blow;"
+new = ""
+
+[[break]]
+name = "the Guest sends a Spark to the baker"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " || Held.IsWake || "
+new = " || "
+
+[[break]]
+name = "the Host allows a Spark on a wake"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "now.IsWake ? default : now"
+new = "now"
+
+[[break]]
+name = "letting go of a wake speeds a shot"
+file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
+old = "before.IsWake ? default : before"
+new = "before"
+
+[[break]]
+name = "the Guest rings Sleepy Bells while waking the baker"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = " || Held.IsWake"
+new = ""
+
+[[break]]
+name = "the Host honours a ring on a wake thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = " && !asked.Guest.Thread.IsWake"
+new = ""
+
+[[break]]
+name = "a hit reported by the rescuer leaves the wake thread up"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "StopsHelping(asked.Player);\n                StopWaking(asked.Player, asked.Guest);"
+new = "StopsHelping(asked.Player);"
+
+[[break]]
+name = "a quick release silences the missing Light hint"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "wakeAnswers.Add(heldNumber);"
+new = "_ = heldNumber;"
+
+[[break]]
+name = "a repeated late answer gives the same hint twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "&& wakeAnswers.Remove(number)"
+new = "&& wakeAnswers.Contains(number)"
+
+[[break]]
+name = "a late refusal drops the newer thread"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (IsHeld(number))"
+new = "if (IsHeld(number) || wakeRefused)"
+
+[[break]]
+name = "a Ghost or a cut thread is mistaken for a missing Light"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "wakeRefused && refusal == Refusal.NoLight"
+new = "wakeRefused && LightLeft == 0"
+
+[[break]]
+name = "the Guest reads a reason beyond the last one"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "(int)Refusal.NoLight"
+new = "23"
+
+[[break]]
+name = "a missing Light hides the wall in the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "return Refusal.HoldsNoThread;"
+new = "return guest.Life.Light < 1 ? Refusal.NoLight : Refusal.HoldsNoThread;"
+
+[[break]]
+name = "the first yes stops the Guest listening for a missing Light"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "refusal != Refusal.None && wakeAnswers.Remove(number)"
+new = "wakeAnswers.Remove(number)"
+
+[[break]]
+name = "the Host never explains a loss of Light during the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (why == Refusal.NoLight)\n                        TellDone(guest, hold.Number, why);"
+new = ""
+
+[[break]]
+name = "the second answer names another request"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellDone(guest, hold.Number, why);"
+new = "TellDone(guest, hold.Number + 1, why);"
+
+[[break]]
+name = "the Host cuts a new thread tied in answer to the hint"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (guest.ThreadNumber == hold.Number)"
+new = "if (true)"
+
+[[break]]
+name = "an ending on another PC retires this player's wake"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (player == Player)\n                            wakeAnswers.Remove(number);"
+new = "wakeAnswers.Remove(number);"
+
+[[break]]
+name = "a wake can still ask for Light after it was cut"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (player == Player)\n                            wakeAnswers.Remove(number);"
+new = ""
+
+[[break]]
+name = "before the fourth minute"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "if (time < 240)"
+new = "if (time < 236)"
+
+[[break]]
+name = "the first beat is late"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "if (time < 240)"
+new = "if (time <= 240)"
+
+[[break]]
+name = "the beats repeat too soon"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "240 + 4 * Math.Floor"
+new = "240 + 3 * Math.Floor"
+
+[[break]]
+name = "the second beat is late"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "time >= start + 0.3"
+new = "time > start + 0.3"
+
+[[break]]
+name = "the third beat is early"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "time >= start + 0.6"
+new = "time >= start + 0.5"
+
+[[break]]
+name = "the same beat is heard twice"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "beat <= after"
+new = "beat < after"
+
+[[break]]
+name = "the flame leans away"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "x / distance"
+new = "-x / distance"
+
+[[break]]
+name = "the flame leans up"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "y / distance"
+new = "-y / distance"
+
+[[break]]
+name = "gain falls to nothing"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "0.9f * distance"
+new = "1f * distance"
+
+[[break]]
+name = "only thirty-nine Blocks"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Range = 40"
+new = "Range = 39"
+
+[[break]]
+name = "forty-one Blocks"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Range = 40"
+new = "Range = 41"
+
+[[break]]
+name = "the second knocker wins a tie"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "it.Kind >= knock.Value.Kind"
+new = "it.Kind < knock.Value.Kind"
+
+[[break]]
+name = "the last knocker always wins"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "square > nearest || "
+new = ""
+
+[[break]]
+name = "even awake they knock"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "it.Act != ResidentAct.Stopped"
+new = "it.Act == ResidentAct.Stopped"
+
+[[break]]
+name = "every beat shows help"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "heard |= knock.HasValue;"
+new = "heard = false;"
+
+[[break]]
+name = "the first kind is any kind"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "!= ResidentKind.Crumb"
+new = "== ResidentKind.None"
+
+[[break]]
+name = "even an absent act is read"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "act == 0 || "
+new = ""
+
+[[break]]
+name = "feet outside the World"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "!world.Contains(feet) || "
+new = ""
+
+[[break]]
+name = "head outside the World"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = " || feet.Y + 1 >= world.Height"
+new = ""
+
+[[break]]
+name = "the figure is one lower"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Messages.Write(writer, Feet);"
+new = "Messages.Write(writer, new Spot(Feet.X, Feet.Y - 1));"
+
+[[break]]
+name = "the Plan is ignored"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "find.Kind == FindKind.Crumb"
+new = "find.Kind == FindKind.Peg"
+
+[[break]]
+name = "an older baker has no place"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "ResidentAct.Stopped, figure.Spot"
+new = "ResidentAct.Stopped, default"
+
+[[break]]
+name = "two bakers in one World"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "if (figures.Length > 1)"
+new = "if (figures.Length > 2)"
+
+[[break]]
+name = "the higher column wins ties"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "distance >= best"
+new = "distance > best"
+
+[[break]]
+name = "restoration needs no support"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = " || !world[new Spot(x, y - 1)].CarriesFeet"
+new = ""
+
+[[break]]
+name = "restore over a build"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "if (!objects.HasRoomFor(ObjectType.Of(ObjectKind.Crumb), spot))"
+new = "if (false)"
+
+[[break]]
+name = "the restored figure has no object"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "objects.Put(new WorldObject(ObjectKind.Crumb, feet));"
+new = ""
+
+[[break]]
+name = "the stopped object may stay after waking"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "read?.Act == ResidentAct.Stopped != (figure != null)"
+new = "false"
+
+[[break]]
+name = "the restored figure waits for a new visit"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "residents.Restore(world, objects);"
+new = ""
+
+[[break]]
+name = "the Host sends nothing to a new Guest"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guest.Send(AboutResident(it));"
+new = "return;"
+
+[[break]]
+name = "a new floor never restores the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (!checkPocket)"
+new = "if (true)"
+
+[[break]]
+name = "the new figure is not sent"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "TellEverybody(AboutResident(Crumb.Value));"
+new = ""
+
+[[break]]
+name = "restoration needs no save"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "ResidentChanged?.Invoke();"
+new = ""
+
+[[break]]
+name = "the next dig does not try again"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "rooms.ChangedAt(spot);\n            checkPocket = true;"
+new = "rooms.ChangedAt(spot);"
+
+[[break]]
+name = "the Resident record is not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "WritePart(writer, world.Residents.Pack());"
+new = ""
+
+[[break]]
+name = "this version still reads the Plan alone"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "version >= ResidentVersion"
+new = "version > ResidentVersion"
+
+[[break]]
+name = "version ten needs the new record"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "version >= ResidentVersion"
+new = "version >= 10"
+
+[[break]]
+name = "the Resident message has the wrong number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Resident = 136"
+new = "Resident = 137"
+
+[[break]]
+name = "an old home leaves a second baker in the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "objects.Remove(figure);"
+new = "_ = figure;"
+
+[[break]]
+name = "a baker with an old home returns to the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "ResidentAct.ReturnPending, home"
+new = "ResidentAct.ReturnPending, pocket"
+
+[[break]]
+name = "opening never looks again for a place in the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "residents.Restore(saved.World, saved.Objects);"
+new = ""
+
+[[break]]
+name = "the left column wins before the lower row"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "distance >= best"
+new = "distance > best || distance == best && x >= found.Value.X"
+
+[[break]]
+name = "a legacy figure survives without a find"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "find == null || "
+new = ""
+
+[[break]]
+name = "clear ice melts under the stopped baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = "if (objects[new Spot(spot.X, spot.Y + 1)]?.Kind == ObjectKind.Crumb)\n                    continue;"
+new = ""
+
+[[break]]
+name = "an unused saved act changes its number"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "Housed = 5"
+new = "Housed = 9"
+
+[[break]]
+name = "the World has its own id"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+saved.Plan, saved.Id, saved.Rooms, saved.Residents)'''
+new = '''
+saved.Plan, default, saved.Rooms, saved.Residents)'''
+
+[[break]]
+name = "files say version 3"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = ResidentVersion;'
+new = 'Version = 3;'
+
+[[break]]
+name = "the World's own rooms are not used"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'saved.Id, saved.Rooms, saved.Residents)'
+new = 'saved.Id, null, saved.Residents)'
+
+[[break]]
+name = "a thread stays on a hook that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'ThreadTo.Object => end.IsWake || objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
+new = 'ThreadTo.Object => true'
+
+[[break]]
+name = "a thread shows only when the Host has said so"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            Held = end;
+            heldNumber = NextNumber();
+            if (end.IsWake)
+                wakeAnswers.Add(heldNumber);
+            Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);'''
+new = '''
+            heldNumber = NextNumber();
+            if (end.IsWake)
+                wakeAnswers.Add(heldNumber);
+            Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);
+            Held = end;'''
+
+[[break]]
+name = "a yes does not forget the cut"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+                else
+                    wasCut = false;
+'''
+new = ''
+
+[[break]]
+name = "every reason is read"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '(int)Refusal.NoLight'
+new = '(int)Refusal.HoldsNoThread'
+
+[[break]]
+name = "SaveFile: a new file says version 1"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = ResidentVersion;'
+new = 'Version = 1;'
