@@ -45,9 +45,9 @@ namespace Lantern.Rules
             }
         }
 
-        // from: where it is now, for a gate. fromX: the column it came from, for a weak back. bites: it is a mouse's.
+        // from: where it is now, for a gate. fromX: the column it came from, for a weak back. bites: it is a mouse's. fromAbove: it fell on it.
         private void HelperHits(List<(HitTarget Target, int Enemy, Body Body)> near, int enemy, int owner, int damage, Body from, float? fromX,
-            bool bites = false)
+            bool bites = false, bool fromAbove = false)
         {
             HitTarget target = near.Find(one => one.Enemy == enemy).Target;
             // An earlier hit may have beaten it.
@@ -60,7 +60,7 @@ namespace Lantern.Rules
                 unscrewed = UnscrewedBy(guests[owner], target.Number);
                 under = FeetOf(MobsThere[target.Number]);
             }
-            Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true);
+            Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);
             if (!unscrewed.IsNothing)
                 loose.AddFor(owner, unscrewed, under);
         }
