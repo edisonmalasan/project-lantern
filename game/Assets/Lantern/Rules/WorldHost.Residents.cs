@@ -142,6 +142,7 @@ namespace Lantern.Rules
             bool right = it.Right;
             double since = clock;
             bool first = true;
+            bool refused = false;
 
             void GiveUpTheRoom()
             {
@@ -222,7 +223,15 @@ namespace Lantern.Rules
                         }
                         rooms.LookAgain(door.Value, right);
                         walk.Check = true;
-                        continue;
+                        if (!refused)
+                        {
+                            refused = true;
+                            continue;
+                        }
+                        // Refused twice on one Spot: never go round for ever, look again in the next tick.
+                        GiveUpTheRoom();
+                        TellBaker(new ResidentState(it.Kind, act, at));
+                        return;
                     }
                     // At the lamp: the doors are looked at, whether or not anybody has read their cards.
                     if (SetsOut(Ways()))
@@ -259,7 +268,7 @@ namespace Lantern.Rules
                             since: step.HasValue ? since : 0, dropping: dropping));
                     return;
                 }
-                first = false;
+                first = refused = false;
                 at = step.Value;
                 since += ResidentState.StepSeconds;
                 if (walk.Way == null)

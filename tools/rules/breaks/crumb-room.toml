@@ -309,11 +309,10 @@ new = '''if (true)'''
 name = "a refused room waits for the next step"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
 old = '''
-walk.Check = true;
-                        continue;'''
+refused = true;
+                            continue;'''
 new = '''
-walk.Check = true;
-                        return;'''
+return;'''
 
 [[break]]
 name = "the arrival at the lamp is not saved"
