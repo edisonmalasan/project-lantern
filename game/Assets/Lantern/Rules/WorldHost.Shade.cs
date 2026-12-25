@@ -42,7 +42,8 @@ namespace Lantern.Rules
             }
         }
 
-        private bool WaitingShade(int id) => !shades.TryGetValue(id, out ShadeVisit visit) || !visit.Landed && MobsThere[id].Act != MobAct.Flies;
+        private bool WaitingShade(int id) => MobsThere[id].Act == MobAct.Goes
+            && (!shades.TryGetValue(id, out ShadeVisit visit) || !visit.Landed);
 
         private Guest CallsShade(MobState bird)
         {

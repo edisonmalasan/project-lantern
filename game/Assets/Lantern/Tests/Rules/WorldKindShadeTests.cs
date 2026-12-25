@@ -127,6 +127,7 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Joined(1, 156, Armed());
             int bird = Bird(160), other = Dummy(157, 40);
+            Mobs.Set(bird, Mobs[bird].Doing(MobAct.Flies, now));
             Blow blow = Swing(reed);
             Hit(reed, blow, HitTarget.Mob(other, 1));
             Hit(reed, blow, HitTarget.Mob(bird, 3));
@@ -176,7 +177,9 @@ namespace Lantern.Tests.Rules
             var turns = new AttackTurns();
             int bird = Bird(158);
             host.StepShades(turns);
-            ShadeSteps(turns, 884);
+            ShadeSteps(turns, 25);
+            host.See(1, new Body(162, Ground + 0.4f, 1, 1));
+            ShadeSteps(turns, 859);
             Assert.AreEqual(MobAct.Rests, Mobs[bird].Act);
             ShadeSteps(turns, 1);
             Assert.IsFalse(Mobs.Has(bird));
@@ -214,6 +217,89 @@ namespace Lantern.Tests.Rules
             JoinedHere(4, 160, new SavedCharacter(back.Id, "Reed", Bag.ToStartWith()));
             ShadeSteps(turns, 60);
             Assert.AreEqual(32, Life(4).Health);
+        }
+
+        [Test]
+        public void KindShadeWalksOverTheCallerThenKeepsTheColumnWhereItWarned()
+        {
+            Pc reed = Joined(1, 160);
+            host.Hurt(1, 60, HurtFrom.NoArmourHelps);
+            var turns = new AttackTurns();
+            int bird = Bird(158);
+            host.StepShades(turns);
+            ShadeSteps(turns, 25);
+            Assert.AreEqual(160, Mobs[bird].X);
+            host.GiveHealth(1, 100);
+            ShadeSteps(turns, 125);
+            Assert.AreEqual(MobAct.Warns, Mobs[bird].Act);
+            host.See(1, new Body(162, reed.Body.Y, 1, 1));
+            ShadeSteps(turns, 45);
+            Assert.AreEqual((160f, MobAct.Rests, 100), (Mobs[bird].X, Mobs[bird].Act, Life(1).Health));
+        }
+
+        [Test]
+        public void KindShadeATieGoesByPlayerNumberAndABlockCanHideTheNearerOne()
+        {
+            Joined(2, 170);
+            Joined(1, 150);
+            host.Hurt(2, 70, HurtFrom.NoArmourHelps);
+            host.Hurt(1, 70, HurtFrom.NoArmourHelps);
+            int bird = Bird(160);
+            var turns = new AttackTurns();
+            host.StepShades(turns);
+            Assert.AreEqual(148, Mobs[bird].AimX);
+            host.See(2, new Body(168, Ground + 0.4f, 0.8f, 0.8f));
+            ShadeSteps(turns, 1);
+            Assert.AreEqual(166, Mobs[bird].AimX);
+            Wall(164);
+            ShadeSteps(turns, 1);
+            Assert.AreEqual(148, Mobs[bird].AimX);
+        }
+
+        [Test]
+        public void KindShadeGivesUpWithoutFindingRoomAndIgnoresThoseBeyondSight()
+        {
+            Pc reed = Joined(1, 166);
+            host.Hurt(1, 70, HurtFrom.NoArmourHelps);
+            var turns = new AttackTurns();
+            int bird = Bird(142);
+            ShadeSteps(turns, 10);
+            Assert.AreEqual(MobAct.Goes, Mobs[bird].Act, "More than 24 straight.");
+            host.See(1, new Body(160, reed.Body.Y, 1, 1));
+            for (int x = 156; x <= 163; x++)
+                for (int y = Ground - 25; y < Ground; y++)
+                    truth[new Spot(x, y)] = default;
+            host.StepShades(turns);
+            ShadeSteps(turns, 399);
+            Assert.IsTrue(Mobs.Has(bird));
+            ShadeSteps(turns, 1);
+            Assert.IsFalse(Mobs.Has(bird));
+        }
+
+        [Test]
+        public void KindShadeABlockStopsTheBeakAndAMovedWarningGivesBackTheTurn()
+        {
+            Joined(1, 160);
+            host.Hurt(1, 70, HurtFrom.NoArmourHelps);
+            var turns = new AttackTurns();
+            int bird = Bird(158);
+            host.StepShades(turns);
+            ShadeSteps(turns, 150);
+            Assert.IsTrue(turns.Has(bird));
+            Mobs.Set(bird, Mobs[bird].At(159, Ground + 2, false));
+            ShadeSteps(turns, 1);
+            Assert.AreEqual((false, MobAct.Goes), (turns.Has(bird), Mobs[bird].Act));
+            ShadeSteps(turns, 150);
+            Assert.IsTrue(turns.Has(bird));
+            float x = Mobs[bird].X;
+            host.See(1, new Body(x, Ground + 0.4f, 1, 1));
+            truth[new Spot((int)x, Ground + 2)] = new Block(BlockKind.Stone);
+            Body warning = KindShade.Beak(Mobs[bird]);
+            Assert.AreEqual((x, Ground + 2f, 1f, 4f), (warning.X, warning.Y, warning.Width, warning.Height));
+            Assert.AreEqual(1, KindShade.Beak(Mobs[bird], truth).Height);
+            ShadeSteps(turns, 45);
+            Assert.AreEqual((false, MobAct.Rests, 42), (turns.Has(bird), Mobs[bird].Act, Life(1).Health));
+            host.MobTakenAway(bird);
         }
     }
 }
