@@ -3,24 +3,22 @@
 [[break]]
 name = "a use too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Use(said'
-new = 'HitRefusal refusal = Weapons.Use(said'
+old = '''
+HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : said.IsBig'''
+new = 'HitRefusal refusal = said.IsBig'
 
 [[break]]
 name = "the others see the use as it was said"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
-                Messages.Write(writer, accepted);
+Messages.Write(writer, accepted);
             }));
-        }
-
-        private void BreakOff'''
+            if (accepted.IsBig)'''
 new = '''
-                Messages.Write(writer, said);
+Messages.Write(writer, said);
             }));
-        }
-
-        private void BreakOff'''
+            if (accepted.IsBig)'''
 
 [[break]]
 name = "a break-off is told though it was none"
@@ -81,7 +79,7 @@ new = 'if (true)'
 [[break]]
 name = "a gate stops nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))'
+old = 'if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))'
 new = 'if (false)'
 
 [[break]]
@@ -502,9 +500,7 @@ new = 'weapon.Piece(0, made.Blow.Strength)'
 [[break]]
 name = "a piece that is none"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = '''
-piece < 0 || piece >= weapon.Pieces
-                || '''
+old = 'piece < 0 || piece >= (big ? 1 : weapon.Pieces) || '
 new = ''
 
 [[break]]
@@ -522,8 +518,8 @@ new = 'if (false)'
 [[break]]
 name = "the line of a note is worked out anew"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'NoteLine line = made.Line ??= LowNote.Strike(world, made.Blow);'
-new = 'NoteLine line = made.Line ??= new NoteLine(0, 0, false, 1, new[] { (0f, 0f), (0f, 0f) });'
+old = 'made.Lines[way] ??= LowNote.Strike(world, ways[way]);'
+new = 'made.Lines[way] ??= new NoteLine(0, 0, false, 1, new[] { (0f, 0f), (0f, 0f) });'
 
 [[break]]
 name = "a boss and his part are two"
@@ -684,7 +680,7 @@ new = 'writer.Write(false);'
 [[break]]
 name = "a kind of no that this game does not know"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(HitRefusal)ReadUpTo(reader, (int)HitRefusal.Guarded)'
+old = '(HitRefusal)ReadUpTo(reader, (int)HitRefusal.HeldFast)'
 new = '(HitRefusal)reader.ReadByte()'
 
 [[break]]
@@ -742,7 +738,11 @@ name = "a thread is on a lamp that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
                 foreach (PlantedLamp lamp in gone)
+                {
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                    // It held up what lay on it.
+                    falls.Emptied(lamp.Top, clock);
+                }
                 TellEverybody(AboutLamps());'''
 new = '''
                 TellEverybody(AboutLamps());

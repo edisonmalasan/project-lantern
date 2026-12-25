@@ -164,20 +164,20 @@ new = ''
 [[break]]
 name = "his pond is filled while he sleeps"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'IsKept(spot) ? Refusal.Protected : '
-new = ''
+old = 'IsTaken(spot) ? Refusal.Protected : '
+new = 'falls.IsInTheWay(spot) ? Refusal.Protected : '
 
 [[break]]
 name = "a table stands in his pond"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'type.Height).Any(IsKept))'
-new = 'type.Height).Any(spot => false))'
+old = 'type.Height).Any(IsTaken))'
+new = 'type.Height).Any(falls.IsInTheWay))'
 
 [[break]]
 name = "only the first Spot of a table counts"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsKept)'
-new = 'IsKept(request.Spot)'
+old = 'WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsTaken)'
+new = 'IsTaken(request.Spot)'
 
 [[break]]
 name = "his pond is kept in the fight too"
@@ -228,7 +228,7 @@ new = '? there : new BossThere()'
 [[break]]
 name = "he remembers nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = '''            lasting.GroundOf(boss, world, objects, loose).Remember(ground);
+old = '''            its.Remember(ground);
 '''
 new = ''
 

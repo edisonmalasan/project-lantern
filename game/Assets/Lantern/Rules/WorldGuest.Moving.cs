@@ -15,8 +15,12 @@ namespace Lantern.Rules
             /// <summary>Which places of the bag and of that chest it may change.</summary>
             public Func<Place, bool> Changes = place => false;
             public int? Recipe, Loose;
+            /// <summary>Where they take what is there for each player.</summary>
+            public Spot? Find;
             /// <summary>Where something is put on or taken off.</summary>
             public WearPlace? Worn;
+            /// <summary>One small thrown thing was stopped by the moths round this player.</summary>
+            public bool StopsShot;
 
             public static Moving Between(Spot chest, params Place[] places) => new Moving { Chest = chest, Changes = place => places.Contains(place) };
             public static Moving InBag(params int[] places) => new Moving { Changes = place => !place.IsInChest && places.Contains(place.Number) };

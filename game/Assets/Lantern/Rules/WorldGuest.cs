@@ -339,9 +339,9 @@ namespace Lantern.Rules
         // What this PC shows in a place of the bag, or null.
         private Thing Seen(int bagPlace) => Bag.CanHold(bagPlace) ? character.Bag[bagPlace].Thing : null;
 
-        private Thing Seen(Spot chest, Place place) => place.IsInChest ? Objects[chest].Chest[place.Number].Thing : Seen(place.Number);
+        private Thing Seen(Spot chest, Place place) => place.IsInChest ? ChestAt(chest)[place.Number].Thing : Seen(place.Number);
 
-        private bool HasChest(Spot spot) => IsIn && Objects[spot]?.Chest != null;
+        private bool HasChest(Spot spot) => ChestAt(spot) != null;
 
         // Whether there is one more of it than what is on its way into the World already.
         private bool IsLeft(Thing thing)
@@ -421,7 +421,8 @@ namespace Lantern.Rules
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
             {
-                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.HoldsNoThread)));
+                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.HasEnough)));
+                IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
             }
             else if (kind == MessageKind.Loose)
@@ -430,8 +431,9 @@ namespace Lantern.Rules
                 character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));
             else if (kind == MessageKind.Character)
                 Follow(Messages.ReadRest(reader));
-            else if (!HearOfMobs(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
-                && !HearOfWeapons(kind, reader) && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader))
+            else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
+                && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfFinds(kind, reader)
+                && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader))
                 HearOfBosses(kind, reader);
         }
 
@@ -475,6 +477,7 @@ namespace Lantern.Rules
             try
             {
                 Ground.Receive(chunk, packed);
+                GatherAgain(chunk);
             }
             catch (InvalidDataException)
             {
@@ -488,6 +491,7 @@ namespace Lantern.Rules
             try
             {
                 Ground.ReceiveObjects(chunk, packed);
+                GatherAgain(chunk);
             }
             catch (InvalidDataException)
             {

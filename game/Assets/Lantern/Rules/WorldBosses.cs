@@ -170,6 +170,48 @@ namespace Lantern.Rules
             }
             grounds = read;
         }
+
+        /// <summary>
+        /// What stands in the World again after a fight: how many bosses have some, and for each its number, how many, and those
+        /// by the number of the Item with the Spot. Behind the grounds, of the same moment.
+        /// </summary>
+        internal void WriteToStand(BinaryWriter writer)
+        {
+            var some = grounds.Where(one => one.Value.ToStand.Count > 0).ToArray();
+            writer.Write((ushort)some.Length);
+            foreach (KeyValuePair<int, BossGround> one in some)
+            {
+                writer.Write((ushort)one.Key);
+                writer.Write(one.Value.ToStand.Count);
+                foreach ((ItemKind kind, Spot spot) in one.Value.ToStand)
+                {
+                    writer.Write((ushort)kind);
+                    writer.Write((ushort)spot.X);
+                    writer.Write((ushort)spot.Y);
+                }
+            }
+        }
+
+        /// <summary>Behind ReadGrounds.</summary>
+        internal void ReadToStand(BinaryReader reader, World world, WorldObjects objects, LooseItems loose)
+        {
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                BossGround ground = GroundOf(reader.ReadUInt16(), world, objects, loose);
+                if (ground.ToStand.Count > 0)
+                    throw new InvalidDataException("One boss is there twice.");
+                for (int things = PackedRecord.ReadCount(reader); things > 0; things--)
+                {
+                    var kind = (ItemKind)reader.ReadUInt16();
+                    var spot = new Spot(reader.ReadUInt16(), reader.ReadUInt16());
+                    if (ObjectType.Of(kind) == null || !world.Contains(spot))
+                        throw new InvalidDataException($"{kind} cannot stand at {spot}.");
+                    ground.Leaves(kind, spot);
+                }
+                if (ground.ToStand.Count == 0)
+                    throw new InvalidDataException("Nothing is to stand there.");
+            }
+        }
     }
 
     /// <summary>What Great-Uncle Gulp has eaten in one World. UnclePond changes it.</summary>
@@ -203,7 +245,7 @@ namespace Lantern.Rules
             for (int left = count; left > 0; left--)
                 // Throws for None and for what this game does not know.
                 read.Eaten.Add(Item.Of((ItemKind)reader.ReadUInt16()).Kind);
-            if (read.Day < 0 || read.Day > today || read.Eaten.Count != count || count >= Uncle.Meals || reader.BaseStream.Position != packed.Length)
+            if (read.Day < 0 || read.Day > today || read.Eaten.Count != count || count >= Uncle.Meals || read.IsFed && count > 0 || reader.BaseStream.Position != packed.Length)
                 throw new InvalidDataException("Great-Uncle Gulp never ate like that.");
             return read;
         }

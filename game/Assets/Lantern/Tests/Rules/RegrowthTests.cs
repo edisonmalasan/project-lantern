@@ -265,7 +265,8 @@ namespace Lantern.Tests.Rules
                 var spot = new Spot((int)kind, 1);
                 if (world.Objects[spot] != null || ObjectType.Of(kind).IsAsHighAsMade)
                     continue;
-                bool isForEach = kind == ObjectKind.ScrapHeap || kind == ObjectKind.OldBed || kind == ObjectKind.FlatStone || kind == ObjectKind.StreetLamp;
+                bool isForEach = kind == ObjectKind.ScrapHeap || kind == ObjectKind.OldBed || kind == ObjectKind.FlatStone || kind == ObjectKind.StreetLamp
+                    || kind == ObjectKind.SpareFlame;
                 Assert.AreEqual(isForEach, ObjectType.Of(kind).IsForEach, kind.ToString());
                 if (!isForEach)
                     continue;

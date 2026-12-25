@@ -112,6 +112,15 @@ Q21 was the Lead Programmer's; the Producer asked me. **Lead Programmer: the mes
 
 **Cost for four players (worked out, not measured):** each dug Spot is one look upwards. Four players dig some 8 Blocks a second; under the deepest made sand (8) that is at most 64 Blocks a second moved and about 130 `Changed`. If the Host cannot carry it, [step 2's fallback](step-2.md) holds: only the column right over a dig, one at a time.
 
+**Decided with slice 2** (Producer, 2026-12-25):
+
+- **A pipe mouth is empty** for what falls. What lands in it shuts the pipe, as a placed Block does.
+- **Put over a hole, it falls too,** as in Terraria.
+- **An object taken away lets fall what lay on it:** a pot that breaks, a chest you pick up, a Street Lamp, a Grumpy Box.
+- **It lands where it comes to:** if somebody digs or builds under it meanwhile, that counts. Nobody can put a Block, an object, a Street Lamp or a Grumpy Box into its room while it falls. If something gets there all the same, the Blocks that have no room lie on top as things.
+- **A boss's ground holds still,** while he sleeps and while he fights. What falls onto it from outside in a fight is a thing afterwards.
+- **A save lands also what still waits,** so no sand hangs in a World that is opened again.
+
 ### Sand and the ways you need
 
 - **A made World has no falling Block on air,** anywhere.

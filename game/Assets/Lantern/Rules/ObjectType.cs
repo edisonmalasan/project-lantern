@@ -41,23 +41,27 @@ namespace Lantern.Rules
         Popper = 26,
         /// <summary>Crumb the baker, waiting where the World maker put them until they are found.</summary>
         Crumb = 27,
+        /// <summary>Great-Uncle Gulp's. One stands on it as on a Platform, and under it.</summary>
+        Boat = 28,
+        /// <summary>His too, with a hook at its top. It is never felled, and has no apples any more.</summary>
+        AppleTree = 29,
         /// <summary>
         /// Where a cottage stood before Great-Uncle Gulp swallowed it: a doorstep, a chimney and a note, all in one, and
         /// nothing solid. While it is there nobody digs or builds on the whole plot.
         /// </summary>
-        EmptyPlot = 28,
+        EmptyPlot = 30,
         /// <summary>A lamp of the World maker's that nobody has lit yet. Whoever walks past makes a Lamp of it.</summary>
-        UnlitLamp = 29,
+        UnlitLamp = 31,
         /// <summary>At a border of the Long Meadow. It says what lies behind it.</summary>
-        Signpost = 30,
+        Signpost = 32,
         /// <summary>Peg the carpenter, waiting behind the door that fell until they are found.</summary>
-        Peg = 31,
-        Fir = 32,
-        Palm = 33,
+        Peg = 33,
+        Fir = 34,
+        Palm = 35,
         /// <summary>It grows again by itself, Spot by Spot from below.</summary>
-        Cactus = 34,
-        FrostMint = 35,
-        Saltwort = 36
+        Cactus = 36,
+        FrostMint = 37,
+        Saltwort = 38
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -91,7 +95,7 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Lampcap, 1, 1, Hold.Ground, isUsedUp: true, shines: 3),
             new ObjectType(ObjectKind.FlatStone, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.Pot, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground, shines: 12, isForEach: true),
             new ObjectType(ObjectKind.PipeMouth, 1, 1, Hold.Beside),
             new ObjectType(ObjectKind.Chest, 1, 1, Hold.Ground, ItemKind.Chest),
@@ -110,6 +114,8 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell),
             new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper),
             new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground),
+            new ObjectType(ObjectKind.Boat, Uncle.BoatWide, Uncle.BoatHigh, Hold.Ground, ItemKind.Boat),
+            new ObjectType(ObjectKind.AppleTree, Uncle.TreeWide, Uncle.TreeHook + 1, Hold.Ground, ItemKind.AppleTree, holdsThread: true),
             // As wide as the cottage that comes there, and as high as it is above the ground.
             new ObjectType(ObjectKind.EmptyPlot, 8, 5, Hold.Ground),
             new ObjectType(ObjectKind.UnlitLamp, 1, 1, Hold.Ground),
@@ -137,12 +143,12 @@ namespace Lantern.Rules
         /// <summary>Recipes ask for it, by its Item.</summary>
         public readonly bool IsStation;
 
-        /// <summary>The World maker sets it for players to take or break, once.</summary>
+        /// <summary>The World maker sets it for players to take or break, once. What it gives is a line in Gather.</summary>
         public readonly bool IsUsedUp;
 
         /// <summary>
-        /// Every player takes what it gives, once (WorldFinds.TakeOnce), so it stays for the others: a friend can never
-        /// take the last one away.
+        /// Every player takes what it gives, once (WorldFinds.TakeOnce, of a spare flame CharacterFinds.TakeFlame), so it
+        /// stays for the others: a friend can never take the last one away. What it gives is a line in Gather.
         /// </summary>
         public readonly bool IsForEach;
 

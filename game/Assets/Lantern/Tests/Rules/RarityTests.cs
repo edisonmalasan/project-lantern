@@ -59,9 +59,29 @@ namespace Lantern.Tests.Rules
                 if (special.Success && !weapons.ContainsKey(special.Groups[1].Value))
                     weapons.Add(special.Groups[1].Value, Named(special.Groups[2].Value));
             }
+            // And the table of all weapons: "| 2 | 43 | Sleepy Bells | Flock | Ticking | 2 |".
+            foreach (Match row in Regex.Matches(Sheets.Read("docs/sandbox/weapons-by-step.md"),
+                @"^\| \d+ \| \d+ \| ([^|*]+?) \| \w+ \| (Ticking|Chiming|Striking|Midnight) \| \d+ \|", RegexOptions.Multiline))
+                if (!weapons.ContainsKey(row.Groups[1].Value))
+                    weapons.Add(row.Groups[1].Value, Named(row.Groups[2].Value));
             // The Meadow's sheet says it in a sentence.
             Match boots = Regex.Match(Sheets.Read("docs/sandbox/meadow-mobs.md"), @"(Bouncing Boots) are (\w+), stage 1");
             weapons.Add(boots.Groups[1].Value, Named(boots.Groups[2].Value));
+            // Its other special things say how rare they are, and the odds are the Rarity's.
+            foreach (Match special in Regex.Matches(Sheets.Read("docs/sandbox/meadow-mobs.md"), @"Special: \*([^*]+)\*[^|:]*?, 1 in (\d+)"))
+                if (!weapons.ContainsKey(special.Groups[1].Value))
+                    weapons.Add(special.Groups[1].Value, Enum.GetValues(typeof(Rarity)).Cast<Rarity>()
+                        .First(rarity => rarity > Rarity.Quiet && Odds.OfSpecial(rarity).B == int.Parse(special.Groups[2].Value)));
+            // What Great-Uncle Gulp gives, in one sentence and in the table of his weapons.
+            string gulp = Sheets.Read("docs/sandbox/boss-fights.md");
+            Match gifts = Regex.Match(gulp, @"\*(Soft Landing)\* and his four weapons are (\w+), stage 2");
+            Assert.IsTrue(gifts.Success, "The sheet does not say how rare Great-Uncle Gulp's gifts are.");
+            weapons.Add(gifts.Groups[1].Value, Named(gifts.Groups[2].Value));
+            foreach (ItemKind kind in Uncle.Prize.Weapons)
+            {
+                StringAssert.Contains($"| **{Item.Of(kind).Name}** (was ", gulp);
+                weapons.Add(Item.Of(kind).Name, Named(gifts.Groups[2].Value));
+            }
             Item[] items = Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Select(Item.Of).ToArray();
 
             foreach (Item item in items)

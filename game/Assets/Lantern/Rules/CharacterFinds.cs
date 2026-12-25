@@ -30,6 +30,9 @@ namespace Lantern.Rules
 
         public bool HasTaken(Guid world, Spot flame) => flames.Contains((world, flame));
 
+        /// <summary>The spare flames they took in this World.</summary>
+        internal IEnumerable<Spot> TakenIn(Guid world) => flames.Where(one => one.Item1 == world).Select(one => one.Item2);
+
         /// <summary>Spare flames are never taken back: those of both, each once, and ten at the most.</summary>
         internal void Join(CharacterFinds other)
         {

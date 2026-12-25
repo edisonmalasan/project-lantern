@@ -821,7 +821,7 @@ namespace Lantern.Tests.Rules
             Play(4);
             byte[] Last(byte kind) => friend.ToGuest.Sent.Last(message => message[0] == kind);
             byte[] moved = Last(107), shoved = Last(108), again = Last(109);
-            Assert.AreEqual((1 + 4 + 14 + 1 + 9 + 1, 1 + 4 + 14 + 1 + 1 + 1 + 20), (passing.Length, rescue.Length));
+            Assert.AreEqual((1 + 4 + 14 + 1 + 9 + 1 + 1 + 4, 1 + 4 + 14 + 1 + 1 + 1 + 20 + 1 + 4), (passing.Length, rescue.Length));
 
             int events = 0;
             friend.Guest.Moved += (player, place, why) => events++;

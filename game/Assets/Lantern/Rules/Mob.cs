@@ -18,7 +18,10 @@ namespace Lantern.Rules
         MothLamp = 5,
         ButtonThief = 6,
         Gulp = 27,
-        LuckyGulp = 28
+        LuckyGulp = 28,
+        HillRam = 29,
+        Crowcoat = 30,
+        ChimneyMole = 31
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -69,6 +72,46 @@ namespace Lantern.Rules
         /// <summary>A thread can be tied to it, while it is neither in the ground nor in a pipe.</summary>
         public readonly bool HoldsThread;
 
+        /// <summary>
+        /// What it carries over its body, which is not hit but needs room: the Hill Ram's oak.
+        /// </summary>
+        public readonly float Above;
+        /// <summary>A hit on its back takes this many times as much: DamageFrom.</summary>
+        public readonly float WeakBack;
+        /// <summary>
+        /// How long it stamps before it is cross with whoever stays near it (Temper); 0 if only a hit does that.
+        /// </summary>
+        public readonly double StampsFor;
+        /// <summary>No more of them than so many come near one player; 0 if it has no such rule.</summary>
+        public readonly int MostNearOne;
+        /// <summary>None comes while the World's clock is under this.</summary>
+        public readonly double NotBefore;
+        /// <summary>So much longer it rests after its attack in a player's Light (MobAttack.Dazzle).</summary>
+        public readonly float Dazzled;
+        /// <summary>
+        /// A digger's chimney shows where fewer Blocks than this lie above it (SiltDiver.Chimney), and its warning ends
+        /// a thread on it; 0 if it has none.
+        /// </summary>
+        public readonly int ChimneyUnder;
+        /// <summary>So long a thread can keep it above the ground after a burst (DragOut).</summary>
+        public readonly float KeptUpFor;
+
+        /// <summary>It digs in meadow soil too, which is firm ground.</summary>
+        public readonly bool DigsSoil;
+
+        /// <summary>It digs in no ground that somebody built, and comes up through none.</summary>
+        public bool ShunsBuilt => Attack is BurstShape burst && burst.SparesBuilt;
+
+        /// <summary>What a hit of so much takes from it.</summary>
+        public int DamageFrom(int damage, bool fromBehind) =>
+            fromBehind ? (int)Math.Round(damage * WeakBack, MidpointRounding.AwayFromZero) : damage;
+
+        /// <summary>How long it rests after a rush that ended so: longer unless it ran its whole way.</summary>
+        public float RestAfter(RushEnd end) => end == RushEnd.Far ? Rest : RestAfterWall;
+
+        /// <summary>From which time on this one comes, also for a number that has no line.</summary>
+        public static double ComesFrom(MobKind kind) => ByKind.TryGetValue(kind, out Mob mob) ? mob.NotBefore : 0;
+
         // From when on the surface in the Dim is dark enough for a Mob of the dark, in WorldClock.Dimness.
         private const float DarkOnesFrom = 0.5f;
 
@@ -82,9 +125,12 @@ namespace Lantern.Rules
         /// <summary>How far it sees a player here.</summary>
         public float SightIn(bool dark) => dark ? Sight * DarkSight : Sight;
 
-        /// <summary>How many Spots it takes up, across and upwards.</summary>
+        /// <summary>For every weapon that does more to small ones. A boss, a Boss Part and a mini boss are no small Mobs.</summary>
+        public bool IsSmall => Width <= 2 && Height <= 2;
+
+        /// <summary>How many Spots it needs, across and upwards: with what it carries.</summary>
         public int Columns => (int)Math.Ceiling(Width);
-        public int Rows => (int)Math.Ceiling(Height);
+        public int Rows => (int)Math.Ceiling(Height + Above);
 
         /// <summary>
         /// Its body there: at is the left one of the Spots it takes up, in the row of its feet, or the pipe mouth it
@@ -110,8 +156,19 @@ namespace Lantern.Rules
             float speed, float warning, float rest, float restAfterWall, float sight, float threadSight, int coins,
             ItemKind material, ItemKind second, ItemKind special, AttackShape attack = null, float attackFar = 0,
             float attackSpeed = 0, float shotWidth = 0, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
-            float lift = 0, bool dark = false, bool holdsThread = true, HopShape hop = null)
+            float lift = 0, bool dark = false, bool holdsThread = true, HopShape hop = null, float above = 0,
+            float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
+            int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false)
         {
+            Above = above;
+            WeakBack = weakBack;
+            StampsFor = stamps;
+            MostNearOne = mostNearOne;
+            NotBefore = notBefore;
+            Dazzled = dazzled;
+            ChimneyUnder = chimneyUnder;
+            KeptUpFor = keptUp;
+            DigsSoil = digsSoil;
             Hop = hop;
             Attack = attack;
             Moves = moves;
@@ -181,7 +238,24 @@ namespace Lantern.Rules
             new Mob(MobKind.LuckyGulp, "Lucky Gulp", stage: 1, health: 20, hits: 2, hit: 0, width: 0.7f, height: 0.6f,
                 speed: 8, warning: 0, rest: 0, restAfterWall: 0, sight: 12, threadSight: 0, coins: 80,
                 material: ItemKind.None, second: ItemKind.None, special: ItemKind.BouncingBoots, moves: MobMoves.Hops,
-                hop: new HopShape(far: 4, high: 1, air: 0.4f, ground: 0.1f))
+                hop: new HopShape(far: 4, high: 1, air: 0.4f, ground: 0.1f)),
+            // Calm until it is hit, or somebody stays while it stamps. It runs as the Trundler does.
+            new Mob(MobKind.HillRam, "Hill Ram", stage: 1, health: 40, hits: 4, hit: 20, width: 2.4f, height: 2,
+                speed: 3, warning: 0.7f, rest: 1.2f, restAfterWall: 2.4f, attack: new RushShape(far: 10, speed: 13),
+                sight: 8, threadSight: 0, coins: 4, material: ItemKind.MossWool, second: ItemKind.RootHorn,
+                special: ItemKind.HardHead, above: 1.5f, weakBack: 1.5f, stamps: 1),
+            // It moves only unlit: CoatMind.
+            new Mob(MobKind.Crowcoat, "Crowcoat", stage: 1, health: 30, hits: 3, hit: 20, width: 1, height: 1.8f,
+                speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f, attack: new SwingShape(far: 2, lasts: 0.2f),
+                sight: 12, threadSight: 0, coins: 4, material: ItemKind.PatchCloth, second: ItemKind.TurnipLantern,
+                special: ItemKind.TurnipGrin, mostNearOne: 2, dark: true),
+            // It digs as the Silt Diver does, with that one's rules in SiltDiver.
+            new Mob(MobKind.ChimneyMole, "Chimney Mole", stage: 1, health: 30, hits: 3, hit: 20, width: 1.2f, height: 1,
+                speed: 4, warning: 0.8f, rest: 1.8f, restAfterWall: 1.8f,
+                attack: new BurstShape(wide: 2, high: 3, lasts: Burst.LastsFor, sparesBuilt: true),
+                sight: 6, threadSight: 0, coins: 4, material: ItemKind.Velvet, second: ItemKind.BrassOre,
+                special: ItemKind.DirtyFingernails, moves: MobMoves.Digs, heavyHit: 40,
+                notBefore: WorldClock.BrightLasts, dazzled: 1, chimneyUnder: 2, keptUp: 3, digsSoil: true)
         };
 
         private static readonly Dictionary<MobKind, Mob> ByKind = All.ToDictionary(mob => mob.Kind);
