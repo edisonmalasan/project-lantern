@@ -303,5 +303,42 @@ namespace Lantern.Tests.Rules
             Fight(0.4, () => host.StepCamels(turns));
             Assert.AreEqual((MobAct.Rests, 80, 100), (Mobs[id].Act, Mobs[id].Health, Life(1).Health));
         }
+
+        [TestCase("dash")]
+        [TestCase("cut")]
+        [TestCase("tap")]
+        public void EscapeMidwayThroughAMovingCamelPullOnTheSlowLine(string escape)
+        {
+            Pc reed = Joined(1, 166), wick = Joined(2, 169, Armed());
+            var turns = new AttackTurns();
+            int id = CamelAt();
+            host.StepCamels(turns);
+            CamelSteps(turns, 60);
+            Assert.AreEqual(1, reed.Guest.CaughtBy(id));
+            Move(wick, 162);
+            void Step()
+            {
+                host.StepCamels(turns);
+                Assert.AreNotEqual(MobAct.Kicks, Mobs[id].Act);
+                reed.Body = reed.Guest.StepNoose(reed.Body, now, Tick, false);
+                host.See(1, reed.Body);
+            }
+            Fight(0.36, Step);
+            Assert.That(reed.Body.X, Is.InRange(164f, 164.5f));
+            if (escape == "dash")
+            {
+                reed.Guest.StepNoose(reed.Body, now, Tick, true);
+                Assert.IsNull(reed.Guest.CaughtBy(id));
+            }
+            else if (escape == "tap")
+                Assert.AreEqual(Refusal.None, wick.Guest.Pull(ThreadEnd.OnCamelHead(id), wick.Body));
+            else
+                Hit(wick, Swing(wick), HitTarget.Mob(id, Camel.Rope));
+            Fight(0.9, Step);
+            Assert.AreEqual(escape == "tap" ? MobAct.Blind : MobAct.Rests, Mobs[id].Act);
+            Assert.IsFalse(turns.Has(id));
+            Assert.IsNull(reed.Guest.CaughtBy(id));
+            Assert.AreEqual(100, Life(1).Health);
+        }
     }
 }
