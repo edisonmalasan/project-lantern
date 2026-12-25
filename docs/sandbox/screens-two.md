@@ -238,6 +238,7 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
   +----------------------------+
   | Duckboards                 |
   | > Wear                     |
+  |   Wear for looks           |
   |   What is this for?        |
   |   Favourite                |
   |   Colour                   |
@@ -246,6 +247,17 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
   |   Throw away               |
   +----------------------------+
 ```
+
+**Wear** comes first and does the next right thing:
+
+| Case | What happens |
+|---|---|
+| It fits one place (cage, coat, boots, pet, Reel ...) | It goes there at once. What was there comes into the bag, into the place that has just become free, so a full bag never matters |
+| An Accessory, and a place is free | Into the first free one |
+| An Accessory, and none is free, or two of its kind are worn | The Gear page opens with the question *"Swap which one?"*, and only those that may go can be chosen. B leaves all as it was |
+| Special shots, a pet, a ride | The same line with the word that fits: **Load**, **Take along**. The Writer has the last word |
+
+**Wear for looks** (step 3 for cage, coat and boots, step 4 for Accessories) stands under it, and only if the thing can be seen on you. A thing that is only for looks has this line alone, at the top. **For a worn thing** the list begins with **Take off**.
 
 **This changes the first sheet:** X now sends a thing to the other side (hold X: half of it), and RT is free for turning tabs. Favourite moves into the list. With a mouse, sending is **Ctrl** and click. It was Shift and click, but Shift also dashes, and you can dash while the bag is open.
 
@@ -260,15 +272,15 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
 |--------------------------------------------------------------|
 | [All]  Weapons   Blocks   Materials   Potions   Other        |
 | [*Can][Stone][Stone][Brass][Silt ][Cap  ][Oil  ][Rope ]      |
-| [     ][    ][     ][     ][     ][     ][     ][     ]      |
-| [     ][    ][     ][     ][     ][     ][     ][     ]      |
-| [     ][    ][     ][     ][     ][     ][     ][     ]      |
-| [     ][    ][     ][     ][     ][     ][     ][     ]      |
+| [     ][     ][     ][     ][     ][     ][     ][     ]     |
+| [     ][     ][     ][     ][     ][     ][     ][     ]     |
+| [     ][     ][     ][     ][     ][     ][     ][     ]     |
+| [     ][     ][     ][     ][     ][     ][     ][     ]     |
 |--------------------------------------------------------------|
 | Vaults  (Ticket) open   (Bottomless) 12 of 40                |
 |         (Cold Box) at home   (Trunk) at home                 |
 |--------------------------------------------------------------|
-| [Sort]   [Into nearby chests]                                |
+| [Sort]  [Into nearby chests]       Thrown away [Cap  12]     |
 | the card of the chosen thing                                 |
 +--------------------------------------------------------------+
 ```
@@ -277,36 +289,94 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
 - Things that are the same in every way share a place: Blocks, materials and special shots up to 999, all else up to 99. The corner shows the number, and a set's 1, 2 or 3.
 - **With a controller:** left stick or D-pad chooses, A picks up and puts down, X sends across, Y opens the list, LB and RB turn pages, LT and RT turn tabs, B closes.
 
+**Room:** with all 56 places (7 rows) and both lines of vaults, about 250 high is left for the card, six lines. That is enough; an eighth row would not be.
+
+**Thrown away (step 3).** One place at the right end of the bottom row, so it is never beside something you press often. Its rim is dashed, also when it is empty. With something in it, its card says *"Gone when you throw away the next thing."*
+
+- **Bring it back at once:** after throwing away, the frame stays on the place that is now empty, and its card says *"Thrown away: Cap, 12. Press to get it back."* **A (or a click) there, and it is back.** This needs no new button: A on an empty place did nothing before. It ends when the frame moves on.
+- **Bring it back later:** choose the place itself and press A or click. It goes into the first free place of the bag. If there is none it stays, and the card says so.
+- **Putting something down on it throws it away,** also with the mouse. A favourite is refused, as always.
+- Nothing asks "are you sure?" any more. In steps 1 and 2 the question stays, because the place is not there yet.
+
 ### Gear, in three leaves (step 3, grows to 8b)
 
-Everything on one page would be a wall. So Gear has three tabs, turned like all tabs: **Worn, Looks, Strength.** The page always opens on Worn.
+Everything on one page would be a wall. So Gear has three tabs, turned like all tabs: **Worn, Looks, Strength.** The page always opens on Worn. **Three are enough;** a fourth is not needed.
 
 ```
 +--------------------------------------------------------------+
-| <  Bag   [ GEAR ]   Craft    Notebook >    Set [1] 2  3      |
+| <  Bag   [ GEAR ]   Craft    Notebook >       Set [1] 2  3   |
 |          [Worn]   Looks   Strength                           |
 |--------------------------------------------------------------|
-|  [Cage ]        (o)          [Pick  ]    To ride [Wheel ]    |
-|  [Coat ]       /|#|\         [Axe   ]    Cart    [Padded]    |
-|  [Boots]        |#|          [Hammer]    Reel    [Hush's]    |
-|                 / \                      Pet     [Glove ]    |
-|  Shots [Rope 34][Frost 8][     ][     ]  Light   [Bulb  ]    |
+| Armour              Tools                                    |
+| [Cage][Coat][Boot]  [Pick][Axe ][Hamr]          (o)          |
+|                                                /|#|\         |
+| With you                                        |#|          |
+| [Glov][Bulb][Whel][Padd][Hush]                  / \          |
+|  pet   light ride  cart  Reel                                |
+| Shots, used from left to right                               |
+| [Rope 34][Frost 8][     ][     ]                             |
+| Accessories: 5 of 7                                          |
+| [Sole][Wtch][Pin ][Rain][    ][ -- ][ -- ]                   |
+|  move  find  trade safe  free  later later                   |
 |--------------------------------------------------------------|
-|  Accessories: 5 of 7                                         |
-|  [Soles][Watch][Pin  ][Rain ][     ][ -- ][ -- ]             |
-|   move   find   trade  safe    free   later  later           |
+| Boiler Suit 3 of 3: down-hits bounce higher, with steam      |
+| Power [C]: Let Off Steam, every 15 s                         |
 |--------------------------------------------------------------|
-|  Boiler Suit 3 of 3: down-hits bounce higher, with steam     |
-|  Power [C]: Let Off Steam, every 15 s                        |
-|  the card of the chosen thing                                |
+| the card of the chosen place, or what fits into it           |
 +--------------------------------------------------------------+
 ```
 
 **Every place there is, with its rules,** stands in one table: [the gear sheet](gear-and-growing.md#every-place-a-player-has). This page only draws it.
 
-- **Places appear when they can first be used:** To ride, Cart, Reel and Light with step 5a. Until then the right column is Pet alone.
-- **The four shots** are used from left to right. The one in use has the bright rim; Z goes on.
+- **It fits.** Four rows of places, never more than seven across, 56 wide in steps of 84: 588 of the 880 there are, and the figure beside them. With letters of 27 about 380 of the height is left for the card and what fits.
+- **With a controller:** the places stand in straight rows, so up, down, left and right always go where you expect. The figure cannot be chosen. One more up from Armour are the sets.
+- **Places appear when they can first be used.** Until then their row closes up; no grey row of promises. Only Accessories show closed places, because you can earn those.
+- **The four shots:** the one in use has the bright rim; Z goes on. The number stands in the corner.
 - **An empty Reel place shows Old Hush's own,** pale, because that is what you fly with. An empty Cart place shows the hand trolley in the same way. Neither can be taken out.
+
+**Changing something without going back to the bag**
+
+Press A (or click) on a place, and where the card stood you see **what fits there from your bag**, two rows of eight, and the card of the chosen one compared with what you wear.
+
+```
+|--------------------------------------------------------------|
+| Fits here:  [Take off][Tin ][Lamp][Hill]                     |
+| LAMPLIGHTER COAT        Armour 4, that is 2 more             |
+|                         with it: 3 of 3                      |
+```
+
+A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on a place takes the thing off at once.
+
+**What there is in each step**
+
+| Step | Gear page |
+|---|---|
+| **1** | One leaf without tabs: Tools and Shots |
+| **2** | The same leaf, with **Armour** above, the line of the set, and "Armour 7: a hit of 34 costs you 32" |
+| **3** | Three Accessories, and the tabs: Looks for cage, coat and boots, Strength takes the Armour line |
+| **4** | Pet, looks of the Accessories, two colours, the three sets |
+| **5a** | Light, ride, cart, Reel |
+| **6 and later** | More Accessories, all colours |
+
+**Step 2, as it is built first** ([#76](https://github.com/edisonmalasan/project-lantern/issues/76)):
+
+```
++--------------------------------------------------------------+
+| <  Bag   [ GEAR ]   Craft >                                  |
+|--------------------------------------------------------------|
+| Armour              Tools                                    |
+| [Cage][Coat][    ]  [Pick][Axe ][Hamr]          (o)          |
+|                                                /|#|\         |
+| Shots, used from left to right                  |#|          |
+| [Rope 34][     ][     ][     ]                  / \          |
+|--------------------------------------------------------------|
+| Armour 7: a hit of 34 costs you 32                           |
+| Lamplighter 2 of 3. With all three: near a light you         |
+| placed, a heal costs 2 Light                                 |
+|--------------------------------------------------------------|
+| the card of the chosen place, or what fits into it           |
++--------------------------------------------------------------+
+```
 
 **Seven slots**
 
@@ -317,29 +387,35 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 
 **Looks**
 
+**The same places at the same spots as on Worn, but each shows what is *seen*.** So nothing scrolls, and when you turn the tab the frame stays on your coat. Tools and Shots are not seen on you; in their room stand your thread's end and your Helpers.
+
 ```
 |          Worn   [Looks]   Strength                           |
 |--------------------------------------------------------------|
-|  Cage    seen [Cake hat ]   (eye) shown     colour [ 7 Mint] |
-|  Coat    seen [ = worn  ]   (eye) shown     colour [ 6 Fern] |
-|  Boots   seen [ nothing ]   (-)   hidden    colour [  --   ] |
-|  On you 1     [Scarf    ]   (eye) shown     colour [27 Soot] |
-|  On you 2     [ = worn  ]   (-)   hidden    colour [  --   ] |
-|  (one line for each open Accessory place)                    |
-|  Pet          [Dust Cat ]   (eye) shown     colour [ moving] |
-|  Light        [Bulb     ]   (eye) shown     colour [  --   ] |
-|  To ride      [Wheel    ]                   colour [25 Chalk]|
-|  Cart         [Padded   ]                   colour [  --   ] |
-|  Thread's end [Hook     ]                   colour [ 9 Sky ] |
-|  Helpers      [all      ]                   colour [  --   ] |
+| Armour              Of yours                                 |
+| [Hat ][Coat][ -- ]  [Hook][Help]             (you, large,    |
+|   2    = 6                  9                   turning)     |
+| With you                                                     |
+| [Glov][Bulb][Whel][Padd]                                     |
+|  pet   light ride  cart                                      |
+| Accessories                                                  |
+| [Scrf][Wtch][ -- ][Rain][    ][ -- ][ -- ]                   |
+|   27   =            =                                        |
 |--------------------------------------------------------------|
-|   (you, large, turning)      [How friends see you, small]    |
+| CAGE    you wear: Boiler cage                                |
+| > Seen     Cake hat                            [Change]      |
+|   Colour   2 Biscuit                           [Change]      |
+|                              [How friends see you, small]    |
 ```
 
-- **Shown or hidden** is an open eye or a dash, with the word. "Hidden" boots leave your bare feet; a hidden Accessory still works.
+- **Marks on a place:** `=` you see the thing you wear · a flat line, nothing is seen · a thing without a mark is only for looks. The number is its colour. All three also stand in words below.
+- **Seen** has three answers. [Change] shows them where the card stood: first *As worn*, then *Nothing*, then everything in your bag that can be shown there.
+  - *Nothing* leaves the looks thing where it is, only hidden.
+  - *As worn* puts it back into the bag. If the bag is full it says so, and nothing changes.
+- A pet and a light have only "seen" and "nothing". A ride and a cart are always seen.
 - **What cannot be hidden:** your lamp's shape and your flame's colour, because they say who you are; and whatever carries you, while it carries you (wings, paper steps), because friends must see why you fly.
 - **Colour:** choose the thing, then the pot. Each pot has a name, a number and a small pattern, and you try it on before one is used up. There are no pots in red, pink, violet or orange, and the thread itself keeps its own cold colour: only its end piece can be dyed.
-- **"On you" is the looks place beside each Accessory,** in the same order. "= worn" shows the Accessory itself; put anything else there and that is seen instead. It does nothing there. The leaf scrolls.
+- A looks place opens together with its Accessory place and does nothing but look.
 
 **Strength**
 
@@ -373,7 +449,10 @@ Not while a boss is awake, nor within 5 seconds of a hit; the *Library Card* all
 
 **A set holds:** cage, coat, boots, Accessories, the kinds in the four places for special shots, and looks and colours of all these. **Not:** tools, pet, small light, what you ride, cart, Reel.
 
-**An Accessory with the favourite mark stays on in all three sets,** in its place. Its corner shows the star instead of 1, 2 or 3.
+**"Wear in every set"** is a line in the list of a worn thing (Y or Q). It writes the thing into the same place of all three sets, and its corner shows **"all"** instead of 1, 2 or 3. If another set wears it already in another place, it stays there. If another set has two of its kind already, that set is left as it is and named: *"Set 2 has two of the moving kind already."*
+
+- **It is not the favourite mark.** A favourite means "never sort, store, sell or throw away this", and people mark their best things in the bag long before they wear them. With one mark for both, the next change of set would leave such a thing on, and nobody would know why.
+- **It is no new rule for the program:** three sets that name the same thing already work (first row below). Wear something else there in one set, and only that set changes.
 
 **What happens when a thing is in two sets**
 
@@ -393,7 +472,7 @@ A set is a list of *which* things, never a copy and never a place of its own.
 
 **The Costume Trunk** (step 7b) holds whole sets as things. So a thing can lie in it only once. If boots belong to set 1 on you and set 3 in the Trunk, they stay on you, and set 3 fetches them when you change. The Trunk's screen shows such a place with "worn now".
 
-**Tests for the Programmer:** change 1, 2, 1 with the same boots in both: worn all the time, one pair in all. Upgrade them in set 1, change to 2: the upgraded ones. Sell them: both sets show "Not with you". Change sets with a full bag: nothing falls to the ground, because each thing takes the place of the one that comes out.
+**Tests for the Programmer:** change 1, 2, 1 with the same boots in both: worn all the time, one pair in all. Upgrade them in set 1, change to 2: the upgraded ones. Sell them: both sets show "Not with you". Change sets with a full bag: nothing falls to the ground, because each thing takes the place of the one that comes out. "Wear in every set", then 1, 2, 3: worn all the time.
 
 *Quick Change*, the prize of Quick Study, swaps only your looks: **F4**, or LB and D-pad down.
 
@@ -1232,8 +1311,8 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 | Step | From this sheet |
 |---|---|
 | 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four lamps; "nobody has two colours"; plain World chooser |
-| 2 | Paint card, "What is this for?" with Crumb, back walls with X |
-| 3 | Event bar, Accessory slots, good and harmful effects apart |
+| 2 | **Armour on the Gear page**, "Wear", paint card, "What is this for?" with Crumb, back walls with X |
+| 3 | Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
 | 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
 | 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
 | 5b | Set power and dial, Luck, five shelves, joining, *Quick Change* |
@@ -1247,7 +1326,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 
 1. **Too much on Y.** A list is easy to find and slow to use. If people open it for the same thing again and again, that thing gets its own button.
 2. **Eight pictures of good things** are many to tell apart at 36. The shelf's shape helps; I would try five.
-3. **Seven slots, three leaves, five shelves:** Gear is the heaviest screen of the game. It should open slowly over the steps, and it does, but nobody has seen it whole.
+3. **Seven slots, three leaves, five shelves:** Gear is the heaviest screen of the game. It should open slowly over the steps, and it does, but nobody has seen it whole. Since 2026-12-25 Worn and Looks have the same places at the same spots, which should help most.
 4. **The set power on a stick press** will go off by accident. None of the powers hurts, so it costs at most 60 seconds of waiting. If it annoys, only LB and Y stays.
 5. **Four flame colours are few** for people who want to look like nobody else. The measurement leaves no more room, unless the dangers change.
 6. **Teams outside the ring** may bring quarrels into a peaceful game. I would build it last of step 5a.
