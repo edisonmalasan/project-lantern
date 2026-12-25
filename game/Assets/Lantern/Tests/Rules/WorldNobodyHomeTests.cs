@@ -376,6 +376,8 @@ namespace Lantern.Tests.Rules
             chest.Chest.Put(5, new Stack(ItemKind.Timber, 3));
             truth[At(19, 1)] = new Block(BlockKind.None, wall: WallKind.BuiltTimber).Placed(BlockKind.Brick);
             Assert.IsTrue(truth[At(19, 1)].IsPlaced);
+            // Something that somebody dropped in a doorway before.
+            loose.Add(new Stack(ItemKind.Stone, 4), At(1, 0));
             TheDimBegins();
             Pc wick = Comes(2, -3);
             Assert.IsNotNull(wick.Guest.Objects[At(0, 0)], "their PC has the table");

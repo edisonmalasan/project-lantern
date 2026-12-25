@@ -203,8 +203,14 @@ new = 'TellObjects(Chunk.Of(spot));'
 [[break]]
 name = "what stood there is lost"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'objects.Fall(it, loose);'
+old = 'loose.MoveTo(objects.Fall(it, loose).Id, inside);'
 new = 'objects.Remove(it);'
+
+[[break]]
+name = "what began outside the doorway lands outside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'loose.MoveTo(objects.Fall(it, loose).Id, inside);'
+new = 'objects.Fall(it, loose);'
 
 [[break]]
 name = "what comes back is buried"
@@ -218,8 +224,8 @@ new = ''
 name = "it is remembered before it is cleared"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
 old = '''
-            foreach (Area gap in home.Gaps)
-                ClearOut(gap);
+            for (int side = 0; side < isShut.Length; side++)
+                ClearOut(side);
             for (int side = 0; side < isShut.Length; side++)
             {
                 isShut[side] = false;
@@ -232,7 +238,7 @@ new = '''
             {
                 isShut[side] = false;
                 BossFightsOn(NobodyHome.Number, home.Gaps[side]);
-                ClearOut(home.Gaps[side]);
+                ClearOut(side);
             }
 '''
 
