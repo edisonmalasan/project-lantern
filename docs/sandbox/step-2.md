@@ -123,18 +123,17 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 ### How far it is
 
-2026-12-25, 17:55. "Merged" means the rules without Unity; nothing has run in the game.
+2026-12-25, 19:10. "Merged" means the rules without Unity; nothing has run in the game.
 
 | State | Tickets |
 |---|---|
-| **Merged** | 2a (#81), 2b (#73 closed, #72), 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2k (#74: fight, gifts and all four weapons; 3 small pieces open), 2E (#76), 2O (#78), 2P (#84); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
-| **Merged in part** | 2d (#75: all but the message for the picture) · 2g (#85: Seven Coats and Still Coming merged; Nine Breaths on `merge/breaths` with QA PASS, waiting on run `51765208990`; Summer Beetle next) · **2M (#80): only the *Sleepy Bells*.** *Bell Pull*, *Under Glass* and the new cards are not written · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
-| **Written, waiting for counts and the merge** | 2N (#86, count queued) |
-| **In work** | 2h (#87, Singing Dunes) |
-| **Ticket open, not begun** | 2C ([#89](https://github.com/edisonmalasan/project-lantern/issues/89), [spec](ticket-back-walls.md), can start now), 2F ([#90](https://github.com/edisonmalasan/project-lantern/issues/90), [spec](ticket-rooms.md), after #89) |
-| **No ticket yet** | 2D, 2G, 2H, 2I, 2J, 2K, 2L, 2R, 2S, 2T, 2i, 2j, 2X |
+| **Merged** | 2a (#81), 2b (#73 closed, #72), 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2k (#74: fight, gifts and all four weapons; 3 small pieces open), 2E (#76), 2N (#86 closed, `b8567501`), 2O (#78), 2P (#84); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
+| **Merged in part** | 2d (#75: all but the message for the picture) · 2g (#85: Seven Coats, Still Coming, Nine Breaths and Summer Beetle merged; clear-ice thawing counted 9 of 9; Frost Gulp and Umbrella Bat in review) · **2M (#80): only the *Sleepy Bells*.** *Bell Pull*, *Under Glass* and the new cards are not written · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
+| **In work** | 2C ([#89](https://github.com/edisonmalasan/project-lantern/issues/89), `feat/back-walls-2` rules green, `check/walls-older` 7 of 7 noticed, `feat/back-walls` counting) · 2h (#87, Singing Dunes: Sand Gulp and Loose End counting, Nobody's Tracks in review, Kind Shade paused on `codex_2`) |
+| **Ticket open, not begun** | 2F ([#90](https://github.com/edisonmalasan/project-lantern/issues/90), [spec](ticket-rooms.md), after #89) |
+| **No ticket yet** | 2D, 2G, 2H, 2I, 2J, 2K, 2L, 2R, 2S, 2T, 2i, 2j (in design on `docs/design-step-2b`), 2X |
 
-**So row 0 and row 3 are far ahead, and row 1 has not begun.** 2C and 2F are blocked by nothing, and most of row 2 waits for them.
+**So row 0 and row 3 are far ahead, and row 1 has now started with 2C (`#89`).** 2F (`#90`) follows right after `#89`, and most of row 2 waits for those two.
 
 ## 4. The order, for two to four programmers
 
