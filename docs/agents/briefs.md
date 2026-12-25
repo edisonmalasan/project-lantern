@@ -14,7 +14,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## Artist and Animator — after sheet 2
 
-**Visual style hold ([decision 74](../decisions.md)):** read [style.md](../design-system/style.md) before drawing or exporting anything. **Do not paint, repaint or assemble in the old glossy style before the user approves the single trial (`art/meadow-style-trial`, `873ee2f1`).** Under [the reuse verdict](../design-system/style.md#verdict-on-existing-art), masks' parts and the HUD are **Script** changes (vary outer ink, drop metal bevels, unite fire tongues around one core, give coat folds one joined dark and hands one light plane, simplify smoke, quiet heavy HUD borders). Only the wireframe review of `docs/screens-step-2` (`c1e2abf9`, **Stays**) is unaffected.
+**Status (21:46):** paused until 23:00 (5-hour limit; Producer wakes). **First on waking:** review the masks of `docs/screens-step-2` (`c1e2abf9`).
+
+**Visual direction ([decision 74](../decisions.md)):** read [style.md](../design-system/style.md) before drawing or exporting anything. **The Long Meadow trial (`art/meadow-style-trial`, `873ee2f1`) is approved as the direction** (`0a40f5d4`, with the Art Director's three tweaks; the user may still say otherwise). Paint/work one land at a time, the Long Meadow first. Under [the reuse verdict](../design-system/style.md#verdict-on-existing-art), masks' parts and the HUD are **Script** changes (vary outer ink, drop metal bevels, unite fire tongues around one core, give coat folds one joined dark and hands one light plane, simplify smoke, quiet heavy HUD borders).
 
 Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-verdict) is merged (`366c91f2`) and the user approves the trial look. Paths below start in `docs/design-system/`. Push each step separately. The Art Director reviews the pictures and the Lead Programmer reviews the exported parts.
 
@@ -32,7 +34,7 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 3. Sound Composer: the first sounds of steps 1 and 2
 
-**Status:** **done on `sound/steps-1-2` (`d9bff4cb`)** — after the Game Director's verdict on files 1–4 (`1e2d2b42`), pushed `e9a5a6ba` (two mends: brick is clay, soil is earth), `af7b56de` (plan tables updated with all mends + four build-in rules), and `d9bff4cb` (`docs/sounds/5-mobs.wav` for the first six Mobs and the Stray Hand, with its page). Five listening `.wav` files together are **9.6 of 10 MB**; nothing is in the game. Waits for the Game Director's measurable review of `e9a5a6ba..d9bff4cb`, the user's ears, and merge.
+**Status (20:55):** paused until 23:00 (5-hour limit; Producer wakes). **Next on waking:** make a new file 5 (`docs/sounds/5-mobs.wav`) on `sound/steps-1-2` following the Game Director's review. Files 1–4, the two mends (`e9a5a6ba`), and the updated plan tables (`af7b56de`) are pushed and wait for the user's ears; nothing is in the game.
 
 **Branch:** `sound/steps-1-2`. **Reviewed by** the Game Director, on what can be measured. **Nobody of us can hear:** no sound is called good before the user has listened. So make that easy (below).
 
@@ -56,7 +58,7 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 
 ## 4. UI/UX Designer: making a character with masks, then the screens of step 2
 
-**Status:** done on `docs/screens-step-2` (`c1e2abf9`, with the Writer's sentences put in and 0 faults in `screens_check.py`). Producer decided yes to all five design points. Waits only for the Artist's review of the masks and room for pictures, then merge.
+**Status:** done on `docs/screens-step-2` (`c1e2abf9`, with the Writer's sentences put in and 0 faults in `screens_check.py`). Producer decided yes to all five design points. Waits only for the Artist's review of the masks (at 23:00), then merge.
 
 **Branch:** `docs/screens-step-2`. **Reviewed by** the Artist (masks, room for pictures) and the Writer (every sentence). Sheets only, no code.
 
@@ -79,6 +81,8 @@ Work on `art/masks-parts` after [sheet 2](../design-system/new-heads.md#sheet-2-
 **Done when** no screen of steps 1 and 2 speaks of a lamp as somebody's head, and each of the five has a sketch and its rules.
 
 ## 8. Level Designer: a look at what was built, and the crooked house before and after
+
+**Status (21:46):** **done on `docs/places-step-2` (`147f48f4`)** — `ticket-crumb.md` (2G, includes Lead's review; use `147f48f4` for implementation), `crooked-house.md` (2L, `311f97c9`), `night-stall.md` (2R, `f9dbcc53`), and three yes answers in `ticket-lands-places.md` (`b1edfcd0`). Python drawing checks passed (128 enclosed Spots, 5 twin pairs 12–28 apart, valid shafts across all 120 Whitewood & 42 Dunes arrangements, mirrored too). Open: Game Designer owns Resident fall triggers and LD review; Writer owns blocked stall lines. Ready for review and merge.
 
 **Branch:** `docs/places-step-2`. **Reviewed by** the Game Designer.
 

@@ -61,7 +61,7 @@ Stage 1, optional, step 2. **Its rules, three attacks and numbers stand:** [the 
 
 - **What it brings is furniture.** A bench counts as a chair, a barrel as a table. So nobody is stuck who came with an empty bag, and whoever only hit the stove so far finds out now that there is another way.
 - **Throw something back:** hit it, and it flies out of the door again. The whole house runs after it. For 3 s the room is tilted, everything slides to the door, and the stove hangs open. Once for each thing.
-- With hitting alone it has now 350 left; with moving in, one or two of the three things.
+- With hitting alone it has now 350 left; with moving in, one of the three things, the last. They count [one after another](crooked-house.md#when-the-door-shuts), 10 s each. Whoever does both may still have two to go.
 
 **The moment everybody will talk about: "I put a chair in it, and it stopped."** The chair calms it for 2 s when somebody sits down. In that silence you hear it breathe.
 

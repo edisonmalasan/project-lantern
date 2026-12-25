@@ -22,7 +22,7 @@ Made on 2026-12-24 by the Level Designer (AI). It compares every boss room with 
 
 **Inside:** 16 × 8 · **Hang:** yes, in 1.0 s, without the Reel
 
-Stage 1, before the Reel. **Fits, with two hooks on the beam** (the beam had no number). The stove stands at the left, the door is at the right. Table and chairs are 2 high and slide.
+Stage 1, before the Reel. **Fits, with two hooks on the beam** (the beam had no number). The stove stands at the left, the door is at the right. Table and chairs are 2 high and slide. See [the fight and the finished room](crooked-house.md) for their places, the two shutters and what closes the gaps after winning.
 
 - **Slam** (1.0 s) and **Very Hard, Slam and Gust:** jump, or hang from the beam; at 1.0 s a jump covers both, too.
 - **Gust, Cough, borrowed Drops:** jump the furniture, step aside, stand between the marks. 16 wide is enough.

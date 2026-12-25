@@ -47,7 +47,7 @@ One name must mean one thing: a player will say it aloud to a friend. The first 
 | Name | Is both | Keeps it | The other becomes |
 |---|---|---|---|
 | **Lights Out** | A World Event · a fish of the Lampcaps | The Event | **One by One:** the lights go out one after another |
-| **Held Breath** | An Accessory · a plant of the Lampcaps | The Accessory, since then renamed *Midair Pause* (not searched yet) | **Full Cheeks** |
+| **Held Breath** | An Accessory · a plant of the Lampcaps | The Accessory, since then renamed *Midair Pause* (searched on 2026-12-25: free) | **Full Cheeks** |
 | **Both Ends** | A First · a worm of the Bad Orchard | The First | **Two Minds:** its two heads never agree |
 | **Nibble** | A Resident · a Mob of the Picnic (The Nibble) | The Resident | **Bite by Bite:** the bites are all you see |
 | **Bundle** | What you drop when you fall · a spider of the Webs | What you drop | **Grey Parcel** |
@@ -164,3 +164,20 @@ Checked for [the words of step 2](words-step-2.md) on 2026-12-25. **How:** each 
 | **Peg** | Shopkeeper / helper | Mario (climbing peg obstacles in *DK: King of Swing* / *Jungle Climber*); D&D / Forgotten Realms (a wooden nail); OSRS (redirects to *Nose peg* headgear); Pokémon (minor movie-only character in *Zoroark: Master of Illusions*); Steam (*PEG*, app 699600). 0 hits in Terraria | **Found but fine:** none is a shopkeeper or town helper, and it is a plain carpenter's word (note: "peg" also has unrelated modern slang on the wider web) |
 | **Boat** | Great-Uncle Gulp gift (placeable) | Many game wikis (Starbound, Don't Starve, Mario, Zelda, Warcraft, OSRS, Fallout, etc.); Terraria text (2 secret-seed hits); 0 exact Steam titles | **Found but fine:** an ordinary noun for a boat |
 | **Apple Tree** | Great-Uncle Gulp gift (placeable) | Guild Wars 2 (an interactive forest tree); Steam (*Apple Tree*, app 3054130). 0 hits in Terraria or the other 30 wikis | **Found but fine:** an ordinary noun for an apple tree |
+
+## Nobody Home and Peg (Marketing, 2026-12-25)
+
+Checked for [ticket 2L](ticket-nobody-home.md) (on `docs/words-nobody-home`, `d2950374`) and [ticket 2J](ticket-peg.md) on 2026-12-25. **How:** same method as above across 31 reachable game wikis (Terraria + 30 others), Terraria wiki full text, Steam titles, and plain web search (bare names only; *Zenith* ran as a calibration test and was found across Terraria, Warcraft, OSRS, Final Fantasy, Forgotten Realms, Destiny, and Steam). Plain words (*Bun*, *Cold bun*, *Pot of paint*, *House door/table/chair/bed/chest/lamp*) were skipped. **No legal check.**
+
+| Name | Use in our game | What was found | Verdict |
+|---|---|---|---|
+| **House Nail** | Material from Nobody Home (2L) | 0 hits on all 31 game wikis, Terraria text, and Steam. Plain web: generic hardware/construction term | **Free** |
+| **Latchkey** | Accessory to return to your bed (2L) | 0 exact hits on all 31 wikis (one word), Terraria text, and exact Steam titles (only *Latchkey Heroes*). Two-word hit: *The Binding of Isaac* has a passive item *Latch Key* (+1 Soul Heart, +1 Luck, drops 2 keys) | **Found but fine:** ordinary noun for a front-door key, and Isaac's *Latch Key* is two words with a completely different effect |
+| **Little House** | Kite mentioned in 2L (later) | 0 hits on all 31 wikis, Terraria text, and exact Steam titles (only longer names like *Little Houses of Bloomwood*) | **Free** (in games; everyday phrase) |
+| **Crooked House** | Place / building (2L, 2J) | 0 hits on all 31 wikis, Terraria text, and Steam. Plain web: *American McGee's Crooked House* (older mobile puzzle game) and the traditional nursery rhyme | **Found but fine:** traditional phrase, not exclusive to one game |
+| **Pearl Lamp** | Light object (2L) | 0 hits on all 31 wikis, Terraria text, Steam, and plain web games | **Free** |
+| **Long Thread** | Travel ability mentioned in 2L (also checked 2026-12-23 in [words-and-story.md](words-and-story.md)) | 0 hits on all 31 wikis, Terraria text, and Steam | **Free** |
+| **Moth Lamp** | Mob mentioned in 2L (also in [words-and-story.md](words-and-story.md)) | 0 hits on all 31 wikis, Terraria text, and Steam; only small web prototypes on plain web | **Free** |
+| **Button Thief** | Mob mentioned in 2J (also in [words-and-story.md](words-and-story.md)) | 0 hits on all 31 wikis, Terraria text, and Steam; plain web: an old obscure arcade game *Button Thief* | **Found but fine:** plain descriptive name, not an iconic rival |
+| **Tiny Builders** | Weapon / Quest mentioned in 2J (later) | 0 hits on all 31 wikis, Terraria text, and Steam. Plain web: children's mobile construction apps (*Tiny Builders*) | **Found but fine:** plain descriptive phrase in an unrelated genre |
+| **Dot** | Resident mentioned in 2J (step 3) | 0 exact Steam titles; Warcraft redirects to *Damage over Time*; Pokémon has a supporting anime character *Dot* (*Pokémon Horizons*) | **Found but fine:** ordinary word and common nickname, unrelated to a clockwork postwoman |

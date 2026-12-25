@@ -12,36 +12,50 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [The te
 
 6. **Before a line goes out, its brief is read:** [briefs.md](briefs.md) has lines 2 to 8, each ready to be sent.
 
-## Working now (2026-12-25, 20:00)
+## Working now (2026-12-25, 21:48)
 
 | Role | On | Then |
 |---|---|---|
-| Producer | Merging, routing, waiting on queued counts (`check/loose-end-all` `51772137995` running, `count/frost` `51775102082`, `feat/back-walls-2` `51777410660`, `check/tracks-all` `51777421995`). Waiting on user's verdict on the Silksong trial (`art/meadow-style-trial`, `873ee2f1`) and on the five listening files (`sound/steps-1-2`, `d9bff4cb`). Merged: `ticket-land-weapons.md` (`f693df8f`, `#91` open), `docs/queue-1` (`c94a4765`) | Start `check/kind-shade-all` (`7cce83be`, 74 breaks) once `51781237408` is green; route Game Director to review `sound/steps-1-2` (`d9bff4cb`) when a slot & memory > 1 GB open |
-| Lead Programmer | [#91](https://github.com/edisonmalasan/project-lantern/issues/91) (2j): fixed QA's 1 missed break on `feat/thread-moves` (rules running `51781420066`) and started `feat/icicle` (rules running `51781447744`). `#85` Frost Gulp (`count/frost` `51775102082` queued) and Umbrella Bat green | Finish `#91` slices, then S3 & S4 of sound plan |
-| Item Programmer | [#80](https://github.com/edisonmalasan/project-lantern/issues/80) *Bell Pull* (`feat/bell-pull`, rules running `51781204547`). [#90](https://github.com/edisonmalasan/project-lantern/issues/90) rooms: `feat/rooms-2` (`918f6c2d`) **QA PASS**, `feat/rooms-3` (`c3c1f081`) green, awaiting review. [#89](https://github.com/edisonmalasan/project-lantern/issues/89): `feat/back-walls` 29/29, `check/walls-older` 7/7, `feat/back-walls-2` queued | Finish `#80` (*Bell Pull*, *Under Glass*, new cards) and `#88` faces |
-| Gameplay Programmer | [#87](https://github.com/edisonmalasan/project-lantern/issues/87) Singing Dunes: `check/tracks-two` (`51779767338`) **2 of 2 noticed**; `feat/kind-shade` (`0db12976`) **QA PASS** pending `51781237408` (`check/kind-shade-all` `7cce83be` ready, 74 breaks); working on Pantomime Camel | Finish `#87` remaining Dunes Mobs |
-| QA Tester | **PASSED** `feat/rooms-2` (`918f6c2d`) and `feat/kind-shade` (`0db12976`, pending `51781237408`). Re-checking `feat/thread-moves` (fixed) and `feat/rooms-3` (`c3c1f081`) | Review `feat/icicle`, `feat/bell-pull` and Pantomime Camel |
+| Producer | Merging, routing, watching counts (`count/bat` `51787948864`, `check/walls-3-faces` `51787952430`, `check/kind-shade-all` `51782158965`). Counts prepared, not launched: `count/ice-player` (`ffeca99f`, 13) and `count/land-weapons` (`e0355d02`, 272; weapons follow `check/rooms-all`). Merged: `names-step-2.md` (`ca16ac4e`), trial approved as direction (`0a40f5d4`) | Review/merge `docs/places-step-2` (`147f48f4`, Lead PASS), 2H (`f46deb53`, Lead PASS) and 2I (`197c3c4d`); wake Sound Composer & Artist at 23:00 |
+| Lead Programmer (`codex_2`) | Done with `#81` `feat/ice-player` (`9eb9be8c`, green `51793781333`, sent to QA) and `#91` `feat/snow-roller` (`89c253d6`, green `51793863579`, sent to QA); **PASSED** 2G (`147f48f4`) and 2H (`f46deb53`) | Next `#91` slices, reading Pantomime Camel, S3 & S4 of sound plan |
+| Item Programmer (`codex_2`) | QA's six findings on *Under Glass* (`#80`), rooms count (`#90`) | Build 2G Crumb (from `docs/places-step-2` `147f48f4`), then 2H/2I |
+| Gameplay Programmer (`codex_2`) | Pantomime Camel (`feat/camel`, from `merge/kind-shade`, `#87`) | Four-Hump and rest of `#87` |
+| QA Tester | Reviewing `merge/whitewood`, `feat/ice-player` (`9eb9be8c`), `feat/icicle`, `feat/snow-roller` (`89c253d6`), 2H (`f46deb53`) and 2I (`197c3c4d`) | Next finished branches |
 
-**Memory:** free memory is ~572 MB (below the 1 GB floor), so no new role starts until memory clears 1 GB.
+**Merge note (ice + Icicle):** retain `Slippery.Ground` and `HasStrip`, with `Ice` or `ClearIce` slippery and `Snow` only for `IsInTheCold`; check `ice.toml` and `frost-gulp.toml` at merge.
 
-**Visual art hold (decision 74):** **[style.md](../design-system/style.md)** is merged (`518598c9`). The Designer's Silksong style trial (`art/meadow-style-trial`, `873ee2f1`) has the **Art Director's PASS** (`cb08c442`) and waits for the user's verdict. **No other painting, repaint or old-style assembly starts before the user judges the trial.**
+**Counts**
+- **Running:** `count/bat` (`51787948864`), `check/walls-3-faces` (`51787952430`), `check/kind-shade-all` (`51782158965`).
+- **Prepared (not launched):** `count/ice-player` (`ffeca99f`, 13), `count/land-weapons` (`e0355d02`, 272; follows `check/rooms-all`).
+- **Done:** Nobody's Tracks **57 of 57**, back walls 2 and 3 **57 of 57**, Frost Gulp **79 of 80** with the last one now tested on `merge/whitewood`.
 
-**First sounds & Mobs ready for review and ears:** after the Game Director's verdict on files 1–4 (`1e2d2b42`), the Sound Composer pushed three follow-up commits on `sound/steps-1-2`: `e9a5a6ba` (two mends: brick is clay, soil is earth), `af7b56de` (plan tables updated with all mends + four build-in rules), and `d9bff4cb` (`docs/sounds/5-mobs.wav` — the first six Mobs and the Stray Hand, with its page). All five listening files together are **9.6 of 10 MB**; nothing is in the game. Next: **Game Director** reviews `e9a5a6ba..d9bff4cb` on what can be measured, and the **user** listens.
+**Paused until 23:00 (5-hour limit; Producer wakes them):**
+- **Sound Composer:** a new file 5 (`docs/sounds/5-mobs.wav`).
+- **Artist and Animator:** reviewing the masks of `docs/screens-step-2` (`c1e2abf9`), then `art/masks-parts` and Long Meadow assembly under [style.md](../design-system/style.md) (trial approved as direction in `0a40f5d4`).
+
+**Account empty since 20:05 (credits; user decides whether to refill or move):**
+- **Game Designer**, **Art Director**, **Designer.**
+
+**Visual direction settled (`0a40f5d4`):** **[style.md](../design-system/style.md)** is the rule, and the **Long Meadow trial (`art/meadow-style-trial`, `873ee2f1`) is approved as the direction** by the Producer (with the Art Director's three tweaks; the user may still say otherwise). Paint one land at a time, the Long Meadow first.
 
 ## The queue, first line first
 
 | # | Role | Work | Blocked by | Reviewed by |
 |---|---|---|---|---|
-| 1 | Assistant Producer | Keeps this sheet and the briefs, reads finished counts | – | Producer |
-| 2 | Game Director | **Next in once slot & memory > 1 GB:** review `sound/steps-1-2` (`e9a5a6ba..d9bff4cb`: two mends, updated plan tables, and `docs/sounds/5-mobs.wav` with its page) on what can be measured | Slot / memory > 1 GB | – |
-| 3 | Level Designer | **Can start** (once slot & memory > 1 GB): [look at merged `ticket-lands-places.md`, crooked house before and after, Crumb's way home, Night of Lost Things](briefs.md#8-level-designer-a-look-at-what-was-built-and-the-crooked-house-before-and-after) | Slot / memory > 1 GB | Game Designer |
-| 4 | Sound Composer | **Done (`sound/steps-1-2`, `d9bff4cb`):** 5 listening files (9.6 of 10 MB — digging, placing, 5 Rarities, picking up/crafting/refusal, first six Mobs & Stray Hand), two mends (`e9a5a6ba`) and updated plan tables (`af7b56de`). Sleeps until Game Director review and user's ears | Game Director, user's ears | Game Director (measurable), user (by ear) |
-| 5 | Artist and Animator | **Held on visual style under decision 74** ([style.md](../design-system/style.md)) until the user judges `art/meadow-style-trial` (`873ee2f1`). Masks' parts (`art/masks-parts`) and HUD must follow `style.md` (Script); the 14 Meadow and 5 opening paintings (`88532db7`) wait for the trial verdict too. **Only the wireframe review of `docs/screens-step-2` (`c1e2abf9`) is unaffected** | User trial verdict (art); slot/memory (screens review) | Art Director (pictures), Lead Programmer (parts) |
-| 6 | UI/UX Designer | **Done with Writer's sentences** on `docs/screens-step-2` (`c1e2abf9`, 0 faults in `screens_check.py`). Wireframes got **Stays** in `style.md`. Waits only for the Artist's review of masks and room for pictures | Artist (review) | Artist |
-| 7 | Game Designer | **Done and merged:** `ticket-land-weapons.md` (`f693df8f`, [#91](https://github.com/edisonmalasan/project-lantern/issues/91) open). Sleeps until next design work or Level Designer review | – | – |
-| 8 | Designer | **Single trial for decision 74 PASSED by Art Director** (`art/meadow-style-trial`, `873ee2f1`, recorded in `cb08c442`). Sleeps until user verdict (no other repaint) | User trial verdict | Art Director (PASS) |
-| 9 | Art Director | **PASSED `art/meadow-style-trial` (`873ee2f1`, `cb08c442`).** Sleeps until user verdict and Artist's next art/motion proof | User trial verdict | – |
-| 10 | Writer Designer | **Done and merged:** `docs/words-step-2` (`8b5e87f6`). Sleeps until the next batch of words | – | – |
-| 11 | Marketing | **Done:** step 2 names checked and merged (`names-checked.md`). Sleeps until the next batch of names | – | – |
+| 1 | Assistant Producer | Keeps this sheet, the briefs and [old-branches.md](old-branches.md); reads finished counts | – | Producer |
+| 2 | Lead Programmer | **Working now (`codex_2`):** missing `feat/ice`, reads Pantomime Camel & 2H shop, Snow Roller (`#91`) | – | QA |
+| 3 | Item Programmer | **Working now (`codex_2`):** QA's six findings on *Under Glass* (`#80`), rooms count (`#90`), then 2G (`147f48f4`) → 2H/2I | – | QA |
+| 4 | Gameplay Programmer | **Working now (`codex_2`):** Pantomime Camel (`feat/camel`, `#87`); Sand Gulp & Loose End merged (`5f32ba76`), Nobody's Tracks counted (57 of 57), Kind Shade counting (`51782158965`) | – | Lead Programmer (Camel), QA |
+| 5 | QA Tester | **Working now:** reviewing `merge/whitewood`, Icicle (`feat/icicle`), Snow Roller, 2H (`a9b93926`) and 2I (`197c3c4d`) | – | – |
+| 6 | Sound Composer | **Paused until 23:00:** a new file 5 (`docs/sounds/5-mobs.wav`, after Game Director review of `d9bff4cb`). Files 1–4 + updated plan tables (`e9a5a6ba`, `af7b56de`) wait for user's ears | 23:00 limit (Producer wakes) | Game Director (measurable), user (by ear) |
+| 7 | Artist and Animator | **Paused until 23:00:** review the masks of `docs/screens-step-2` (`c1e2abf9`), then `art/masks-parts` and Long Meadow under [style.md](../design-system/style.md) (trial approved as direction `0a40f5d4`) | 23:00 limit (Producer wakes) | Art Director (pictures), Lead Programmer (parts) |
+| 8 | Level Designer | **Done (Brief 8 complete on `docs/places-step-2`, `147f48f4`):** `ticket-crumb.md` (2G, includes Lead's review — use `147f48f4` for implementation), `crooked-house.md` (2L, `311f97c9`), `night-stall.md` (2R, `f9dbcc53`), three yes answers in `ticket-lands-places.md` (`b1edfcd0`); Python checks passed (128 enclosed Spots, 5 twin pairs 12–28 apart, valid shafts across all 120 Whitewood & 42 Dunes layouts). Open: Game Designer (Resident fall triggers & LD review), Writer (blocked stall lines). Sleeps until next work | Review & merge | Game Designer, Lead Programmer (2G done) |
+| 9 | Writer Designer | **Done (2H & 2I):** `docs/ticket-shop` (`a9b93926`) and `docs/ticket-ask-crumb` (`197c3c4d`, with QA & Lead). Next small item when free: blocked stall lines for 2R (`night-stall.md`) and Tether lines for `#91` | QA / merge | QA, Lead Programmer |
+| 10 | UI/UX Designer | **Done with Writer's sentences** on `docs/screens-step-2` (`c1e2abf9`, 0 faults in `screens_check.py`). Wireframes got **Stays** in `style.md`. Waits for the Artist's mask review at 23:00 | Artist (23:00 review) | Artist |
+| 11 | Marketing | **Done and merged:** `docs/research/names-step-2.md` (`ca16ac4e`, all names stay; *Conker* never in advertising). Sleeps until next batch of names | – | – |
+| 12 | Game Director | Reviewed `sound/steps-1-2` (`d9bff4cb`); sleeps until the Sound Composer's new file 5 | Sound Composer (new file 5) | – |
+| 13 | Game Designer | **Account empty (since 20:05):** `ticket-land-weapons.md` (`#91`) merged (`f693df8f`). Waiting when back: review `docs/places-step-2` (`147f48f4`) and Resident fall triggers | Account credits (user) | – |
+| 14 | Art Director | **Account empty (since 20:05):** PASSED `art/meadow-style-trial` (`873ee2f1`, approved as direction `0a40f5d4`). Sleeps until credits return | Account credits (user) | – |
+| 15 | Designer | **Account empty (since 20:05):** `art/meadow-style-trial` (`873ee2f1`) approved as direction (`0a40f5d4`). Next when back: Long Meadow repaints under `style.md` | Account credits (user) | Art Director |
 
-The Game Director (to review `sound/steps-1-2` `d9bff4cb`) and Level Designer sit ahead of the Artist while visual art waits for the user's verdict on the Art Director–passed Silksong style trial (`art/meadow-style-trial`, `873ee2f1`).
+Level Designer finished Brief 8 (`docs/places-step-2` `147f48f4`) and Marketing merged `names-step-2.md` (`ca16ac4e`), bringing active roles back within the 6-role cap once the Assistant Producer ends this turn.

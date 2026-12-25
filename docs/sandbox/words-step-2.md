@@ -307,6 +307,9 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `ask.what_now` | What now? | Crumb |
 | `ask.bun` | Carry the bun to Peg | Crumb, until Peg has it |
 | `ask.door` | Where does your door go? | Peg, until it hangs |
+| `help.talk` | Talk to {resident} | Help line: near a Resident who is awake, exactly while the list would open |
+| `help.choose` | Choose | Help line, while the list is open |
+| `help.close` | Close | The same. Not `menu.back`: it closes everything |
 
 ### The shop
 
@@ -323,7 +326,7 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `shop.sell_one` | Sell 1 | |
 | `shop.sell_all` | Sell all {number} | |
 | `shop.just_sold` | Just sold | Over what you can buy back |
-| `shop.just_sold.card` | Same price, until you close the shop. | A sale can be taken back. If a hit closed the shop, it is still there for a minute |
+| `shop.just_sold.card` | Same price, until a minute after the shop closes. | A sale can be taken back, however the shop closed |
 | `shop.today` | {number} of 5 are still here for you today | Rest potion |
 | `shop.sold` | Sold: {item} | In the corner |
 | `shop.bought` | Bought: {item} | In the corner |
@@ -346,10 +349,11 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 | `refuse.sold_out.do` | There are new ones in the next Bright. | Under it |
 | `refuse.sell_ground` | Crumb has enough ground already. | Stone, soil, snow, sand |
 | `refuse.sell_boss` | This is a piece of a boss. Keep it. | |
+| `refuse.no_room_all` | No room for all {number}. | Taking back: only some of it would fit |
+| `refuse.sell_little` | This is worth less than a coin. | First tools, hammers, a hook, a Platform |
 | `refuse.sell_quest` | Somebody is waiting for this. | A thing of a Quest: the bun |
 | `refuse.sell_nothing` | You have nothing that Crumb would take. | Sell is empty |
-| `refuse.swap_three` | It takes 3 of the same kind. | A pile of 1 or 2, or Swap is empty |
-| `refuse.peg_buys_nothing` | Peg only sells. Crumb takes everything. | You offer Peg something |
+| `refuse.swap_three` | It takes 3 from one pile. | A pile of 1 or 2, or Swap is empty |
 | `refuse.shop_hit` | The shop closed, because somebody was hit. | You or the Resident |
 
 A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words as everywhere.
@@ -360,23 +364,55 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 |---|---|---|
 | `for.have` | You have {number} | |
 | `for.bag` | In your bag: {number} | |
-| `for.chest` | In a chest: {number} | One line for each chest |
+| `for.chest` | In chests near you: {number} | All within 16 Blocks together: chests have no names yet |
 | `for.make` | You make from it | Row 1 |
 | `for.swap` | You can swap it for | Row 2 |
 | `for.wanted` | Somebody wants it | Row 3 |
-| `for.wakes` | It wakes | Row 4 |
-| `for.from` | It comes from | Row 5 |
+| `for.wakes` | It wakes | Not in step 2 |
+| `for.from` | It comes from | Row 4 in step 2 |
 | `for.nothing` | nothing | A row without an answer |
 | `for.nobody` | nobody | The same, row 3 |
 | `for.more` | and {number} more | |
-| `for.often` | {mob}, often | Row 5: always or 1 in 3 |
-| `for.rare` | {mob}, with luck | Row 5: rarer |
+| `for.stronger` | a stronger weapon | Row 1: what brass bars also do |
+| `for.crumb_sells` | Crumb sells it: {number} coins | From here on: where it comes from |
+| `for.made` | {station}: you make it | *Workbench: you make it* |
+| `for.wild` | It lies or grows there. Look around. | Flat stone, lampcap, plants |
+| `for.dig` | The ground. Dig for it. | |
+| `for.often` | {mob}, often | Always, or 1 in 3 |
+| `for.beaten` | {mob}, when beaten | A boss |
+| `for.pots` | Pots | |
+| `for.chests` | Chests you find | |
+| `for.rare` | {mob}, with luck | Rarer than 1 in 3 |
+| `for.start` | You had it from the start. | First tools, the first lamps |
 | `for.crumb_pays` | Crumb: {number} coins each | Row 3 |
 | `for.crumb_pays.one` | Crumb: 1 coin each | |
 | `for.unknown` | And {number} things you do not know yet. | |
 | `for.unknown.one` | And one thing you do not know yet. | |
 | `for.choose` | Which thing? | You asked Crumb: now choose from your bag |
-| `crumb.for_nothing` | *"No idea. But I'd buy it."* | All five rows are empty |
+| `crumb.for_nothing` | *"No idea. But I'd keep it."* | No row names anything. Crumb would not buy it either |
+
+A tree, a heap and an old bed stand there with their name from [Things in the World](#things-in-the-world). Which line comes when: [ticket 2I](ticket-ask-crumb.md).
+
+### "What now?"
+
+The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); here they get their keys. The first is the hint, `.plain` comes when you ask again. They keep the rule of the tips, at most 12 words, so four of them are longer than 60 characters, the longest 69: **Crumb's balloon needs two lines.**
+
+| Key | Text | Until |
+|---|---|---|
+| `now.room` | *"I could bake, if I had a roof. I'm not hinting."* | Crumb has a room |
+| `now.room.plain` | *"Walls, back walls, a door, light, table, chair. Then I move in."* | |
+| `now.forge_2` | *"Dig down far enough, and the earth turns to brass. Truly."* | A Forge 2 stands |
+| `now.forge_2.plain` | *"Bring brass from the Sunk City below. Build a Forge 2."* | |
+| `now.old_hush` | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | Old Hush is beaten |
+| `now.old_hush.plain` | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* | |
+| `now.old_hush.help` | *"It leans before it falls. Bread does that too."* | Only after three lost fights |
+| `now.ringing_wood` | *"There's a small wood in the snow. It rings. There's no wind."* | Somebody was there |
+| `now.ringing_wood.plain` | *"Look for the ringing wood beside the frozen fall."* | |
+| `now.sandglass` | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | Somebody was there |
+| `now.sandglass.plain` | *"Look for the flash in the Dunes, near the Meadow."* | |
+| `now.all_told` | *"I've told you all I know. Now you tell me something."* | The next step is built |
+| `now.all_told.plain` | *"Go where you have not been yet. Most of it is below."* | |
+| `rumour.great_uncle_gulp` | *"The village pond likes being fed. Three courses a day, all different."* | He is beaten. Told once a Forge 2 stands |
 
 ### What the door tells you
 
@@ -441,7 +477,7 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 | `refuse.wall_none` | You have nothing to make this wall from. | |
 | `help.wall_natural` | This wall gives nothing back | The hammer, in front of a natural wall |
 | `paint.title` | Paint | |
-| `paint.brush` | Brush | |
+| `paint.brush` | Brush | On the card of colours: the tool in your hand. In the bag it is `item.brush` |
 | `paint.roller` | Roller | |
 | `paint.scraper` | Scraper | |
 | `paint.sells` | {colour}: Peg sells it, {number} coins. | A colour you have no pot of |
@@ -451,6 +487,19 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 | `refuse.paint` | Paint does not hold here. | |
 | `item.paint_pot` | Pot of paint | Its colour stands beside it |
 | `item.paint_pot.card` | Enough for 30 Blocks or back walls. | |
+| `item.brush` | Paintbrush | |
+| `item.brush.card` | Paints one Block, or the wall behind it. | |
+| `item.paint_roller` | Paint roller | Not `item.roller`: there is a Snow Roller, a weapon |
+| `item.paint_roller.card` | Paints nine at once. It uses paint for nine, too. | |
+| `item.scraper` | Scraper | |
+| `item.scraper.card` | Takes paint off. You do not get it back. | |
+| `for.paint_pot` | A pot of paint, if you have none | "What is this for?": where brush, roller and scraper come from. Also true for a lost one |
+| `paint.danger` | Only danger is red, pink, violet or orange. | At the foot of the card of colours, the first time it is open |
+| `help.paint_bag` | Your paintbrush is in your bag | With the button of the bag. The first brush has come, and it is not in the quick bar |
+| `help.paint` | Hold to paint | First time the brush or the roller is in your hand |
+| `help.paint_colour` | Choose a colour | The same, once you have two colours. With the button for the next kind, held |
+
+"9 of 12" while you draw is `craft.have_of`, from step 1.
 
 The names of the colours are `colour.` and [their names](machines-and-building.md#the-27-colours). At a boss's place or the World's edge it is `refuse.protected`, *This has to stay.*
 
@@ -461,7 +510,7 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | Key | Text | When |
 |---|---|---|
 | `quest.bun` | Hand on the bun | Its name |
-| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, once Peg is awake |
+| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then `quest.bun.left` or `.right` follows, [below](#peg-moves-in) |
 | `quest.bun.where` | *"It's for Peg. Quick, while it's hot."* | Asked again |
 | `item.bun` | Bun | |
 | `item.bun.card` | For Peg. It stays warm for 5 minutes. | |
@@ -473,12 +522,29 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `quest.bun.done` | *"For me? Still hot! Nobody ever got here hot before."* | Peg |
 | `quest.bun.thanks` | *"It got there. All this time, and it got there."* | Crumb, afterwards |
 | `quest.door` | Hang the door | Its name |
-| `quest.door.ask` | *"I was hanging a door. It hung me. Shall we finish?"* | Peg, once they have a room |
+| `quest.door.ask` | *"I was hanging a door. It hung me. Shall we finish?"* | You ask Peg about the door in their room, and they take it down |
 | `quest.door.where` | *"I marked the frame. Any door will do. A good one."* | Asked again |
-| `help.door_frame` | Hang the door here | Near the marked frame |
+| `help.door_frame` | Hang the door here | Within reach of the marked frame, only while no door is in it |
 | `quest.door.done` | *"Open. Shut. Open. Oh, that's lovely. Do it again."* | |
-| `quest.reward` | From {resident}: {item}, {number} | One line for each thing |
-| `quest.reward_coins` | From {resident}: {number} coins | |
+| `quest.reward` | From {resident} | The first line: the bun's reward is from Crumb, the door's from Peg. Then `pickup.line` for each thing; three pots are one line with three colour patches |
+| `quest.reward_coins` | + {number} coins | The last of them |
+
+### Peg moves in
+
+New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
+
+| Key | Text | When |
+|---|---|---|
+| `quest.bun.left` | *"Far to the left, {number} Blocks down. A door fell on Peg."* | Crumb, after `quest.bun.ask`, `quest.bun.where` and `quest.bun.cold`, as long as Peg sleeps |
+| `quest.bun.right` | *"Far to the right, {number} Blocks down. A door fell on Peg."* | The same, if Peg is on the other side |
+| `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend or a friend's mouse carries the warm bun. If it lies on the ground, you get a new one with `quest.bun.where` |
+| `quest.bun.all` | {name} brought Peg the bun. | For all others |
+| `quest.door.all` | {name} hung Peg's door. | For all others |
+| `quest.reward_owed` | Bag full. It waits. | Under the reward, if not all of it had room. Also under what Nobody Home gives. One line, so no longer than this |
+| `shop.peg_only_sells` | Peg only sells. Crumb takes everything. | At the foot of Peg's page, always. It refuses nothing |
+| `refuse.bun_chest` | In there it would only be forgotten. | You put the bun into a chest, warm or cold |
+| `for.peg_sells` | Peg sells it: {number} coins | "What is this for?": where it comes from, after `for.crumb_sells` |
+| `for.quest_bun` | Crumb gives it to you, for Peg. | The same, for the bun, warm or cold |
 
 ### The Night of Lost Things, on the plain bar
 
@@ -487,6 +553,8 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `night.lost_things` | The Night of Lost Things | Its name |
 | `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds |
 | `night.start_right` | Bring twins together. The stall stands to the right. | |
+| `night.no_stall_left` | The stall to the left cannot open like this. | [Its place](night-stall.md#the-ground-already-there) is not free |
+| `night.no_stall_right` | The stall to the right cannot open like this. | |
 | `night.pairs` | {number} of {need} pairs | |
 | `night.pairs_all` | All {need} pairs, and {number} more | |
 | `night.tickets` | Tickets {number} | Your own |
@@ -498,6 +566,89 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `refuse.tickets` | {number} tickets short | |
 | `refuse.tickets.one` | 1 ticket short | |
 | `shop.soon` | soon | Under what hangs there pale |
+
+**Why the stall cannot open.** Under `night.no_stall_left` or `_right`, for 10 seconds: the first of these that is true, with its second line. They come **with the warning, 60 seconds before the Dim**, while it can still be mended, and once more if it is still not free when the Dim begins. Then the night comes in a later Dim. So no line says "tonight", and none promises that it opens the very next time: there may be a second reason.
+
+| Key | Text | `.do` | When, in this order |
+|---|---|---|---|
+| `night.wait_floor` | There are holes in its ground. | Fill them with whole Blocks, flat as before. | A floor cell is missing, loose or not full |
+| `night.wait_air` | Something is standing in its place. | Clear the place, up to 14 Blocks high. | A Block or an object is in the way |
+| `night.wait_built` | Something is built too near. | Leave 10 Blocks free on every side. | 10 Blocks away or less |
+
+**While the night runs,** nobody digs or builds on the stall's place. *This has to stay.* is no answer for somebody who wants to build, so this case has its own line:
+
+| Key | Text | Code (`Refusal`) |
+|---|---|---|
+| `refuse.protected.stall` | Not while the stall is here. | Protected: the stall's place, until dawn |
+
+### The Lost Postman
+
+For [ticket 2T](ticket-postman.md). He has two kinds of letters, and they must not sound the same: **the letter** is the one that lies there and wants to go to its door, and it never comes into a bag. **The map letter** is a thing in the bag.
+
+| Key | Name | `.card` | `.trick` | `.more` |
+|---|---|---|---|---|
+| `mob.lost_postman` | Lost Postman | He has lost the doors. Hit a letter back, or deliver one. | | |
+| `item.stamp` | Stamp | From a Lost Postman. It has come a long way. | | |
+| `item.map_letter` | Map letter | Read it. It marks the nearest chest you have not opened. | | |
+| `item.returned_post` | Returned Post | Stiff white letters, thrown flat like cards. | A hit writes an address. For 5 seconds your shots find it. | Your friends' shots find it too, even round corners. |
+
+| Key | Text | When |
+|---|---|---|
+| `help.letter_bat` | Hit a letter back | With the swing button, from his warning on, until your first letter went back this night |
+| `letter.friend` | Do not hit the Postman. | A friend first sees him follow a carrier, 5 seconds |
+| `help.letter_take` | Take it. Its door is near | Near a letter that lies there, with the button |
+| `help.letter_door` | Bring the letter to its door | You carry it: the first 5 seconds, without a button |
+| `letter.thanks` | The right door! At last. Thank you. | He says it as he bows. For all who get the gift, 5 seconds |
+| `letter.back` | He has his letter back. | For whoever carried it: time over, its door is gone, or somebody hit him |
+| `help.letter_read` | Read the map | The map letter is in your hand |
+| `letter.named` | It shows a chest. Follow the mark. | You have read it, 5 seconds |
+| `refuse.letter_named` | Find the marked chest first. | NotNeeded, and one is marked. The letter stays |
+| `refuse.letter_none` | No chest left. Try another World. | NotNeeded, and none is marked. The letter stays |
+
+- `help.letter_bat` and `letter.friend` came from the UI/UX Designer; the Producer took them on 2026-12-26. The Writer may still better them.
+- **All ten fit in one line in the place of the help line** (676 wide, 560 beside a button), in Segoe UI, Arial and Verdana, also a third longer.
+- **The stamp's card promises nothing:** no recipe of step 2 takes one. The card of *Returned Post* does not say where it comes from, for from step 3 on it also hangs at the stall.
+
+### Nobody Home
+
+For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, what lies on the floor, the open stove, the shadow of what falls in.
+
+| Key | Text | When |
+|---|---|---|
+| `home.name` | Nobody Home | On the boss bar |
+| `home.start` | The sign says EMPTY. It would rather not be. | The door shuts. It is the hint that you can also move in |
+| `home.likes_light` | A light. The house likes that. | A light has counted |
+| `home.likes_table` | Somewhere to eat. The house likes that. | A table or a barrel has counted |
+| `home.likes_chair` | Somewhere to sit. The house likes that. | A chair or a bench has counted |
+| `home.tipped` | It fell over. Next time, stand beside it. | A Gust tips the thing whose turn it is. Once in a fight |
+| `home.again` | The house still has a light on. Go in to try again. | After a loss, where you wake |
+| `home.lost.quarter` | Nobody Home was a quarter won. | After a loss: blows and things together |
+| `home.lost.half` | Nobody Home was half won. | |
+| `home.lost.most` | Nobody Home was three quarters won. | |
+| `home.won` | Somebody lives here now. | It is won, once: [the line after the boss](people-and-firsts.md#7-one-line-after-each-boss) |
+| `home.wait` | Make room. The house wants to sit down. | Won, and you stand where a wall or a door will be |
+| `home.yours` | The house is yours. Its door says if anything is missing. | It has sat down |
+| `help.home_in` | Walk on, the door lets you in | Help line without a button: you stand outside, within 3 Blocks of a shutter, and the house fights |
+| `refuse.home` | Not while the house fights. | A solid Block inside; and going home, once that exists |
+
+- **After a loss there is no line with "hits"** as for the other bosses: whoever furnished has hit nothing. Less than a quarter: only `home.again`.
+- To sit down is `help.sit`, a shutter is `refuse.protected.wall`: both are there.
+
+| Key | Name | `.card` |
+|---|---|---|
+| `item.house_nail` | House nail | Holds whatever would like to stay. |
+| `item.latchkey` | Latchkey | Warm, as if somebody had just come home. |
+| `item.house_door` | House door | It has a sign: EMPTY. |
+| `item.house_table` | House table | It has a sign: EMPTY. |
+| `item.house_chair` | House chair | It has a sign: EMPTY. |
+| `item.house_bed` | House bed | It has a sign: EMPTY. |
+| `item.house_chest` | House chest | It has a sign: EMPTY. Not always true. |
+| `item.house_lamp` | House lamp | It has a sign: EMPTY. |
+| `mob.nobody_home` | Nobody Home | An empty house that wants somebody to live in it. |
+
+**The *Latchkey* promises nothing yet,** because it does nothing yet. When going home is built, its card becomes *Hold heal for 3 seconds, and you are at your own bed.*
+
+If the House furniture becomes a skin on the Timber pieces, the names stay and only the keys may change. *House nail* and *Latchkey* are plain words; nobody has searched them.
 
 ### Making a character: the mask, not the lamp
 
@@ -618,7 +769,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 **Nobody has searched these.** I would leave most of them so: they are plain words for plain things.
 
 - **Plain words:** all Blocks and back walls; the materials that are not named above (jelly, honey, fur, claw, bone, sacking and so on); tree, pot, scrap heap, signpost and the other things of the World; the things of the *Lamplighter* set.
-- **To be searched:** *Midair Pause* (step 7b; Marketing does it). **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
+- ***Midair Pause*** (step 7b) is searched, and free. **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
 
 **Marketing has searched since:** *Wait For It*, *Brow Plate*, *Reel*, *Crumb*, *Peg*, *Boat* and *Apple Tree*. [All may stay](names-checked.md#step-2-names-marketing-2026-12-25).
 
@@ -627,7 +778,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | These two | Decided |
 |---|---|
 | *Patience* (to wear, step 2) and *Long Patience* (a boss) | The thing is now *Wait For It*. The key stays `item.patience` |
-| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | The first stays. The later one is now *Midair Pause,* **a working name until Marketing has searched it** |
+| *Hold Your Breath* (step 2) and *Held Breath* (step 7b) | The first stays. The later one is now *Midair Pause.* Marketing searched it on 2026-12-25: it is free |
 | *Hard Head* and *Wooden Head* (both step 2) | Both stay |
 
 ## 7. What is still open
@@ -637,9 +788,6 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | What | Waits for |
 |---|---|
 | The stall's goods beyond The Other Boot, and that weapon's words | 2R, 2S |
-| The Lost Postman, his letters and *Returned Post* | 2T |
-| Nobody Home: the line when the house comes alive, when it sits down, and House furniture | 2L |
-| Each piece of Timber furniture and Peg's doors, if they become items of their own | 2J |
 | Hammer shapes | 2D |
 | What a Mob's card in the notebook shows beside its line | Step 4 |
 | Making a character: eyes, brow, metal, coat | Step 4 |
