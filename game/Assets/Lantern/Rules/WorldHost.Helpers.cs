@@ -37,7 +37,7 @@ namespace Lantern.Rules
                     HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
                     // An earlier hit may have beaten it.
                     if (BodyOf(target, helper.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, helper.Body)))
-                        Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, null, byHelper: true);
+                        Hurt(target, helper.Owner, Weapons.HelperHit(enemy, damage, clock).Damage, helper.Body.X, byHelper: true);
                 }
             }
         }

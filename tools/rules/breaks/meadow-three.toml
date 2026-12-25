@@ -571,8 +571,8 @@ new = 'answer.Damage, asked.Seen.X)'
 [[break]]
 name = "a fist does not say where it came from"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'Damage, from.X)'
-new = 'Damage, null)'
+old = 'Damage, from.X, byHelper'
+new = 'Damage, null, byHelper'
 
 [[break]]
 name = "a weapon hits what is hidden"
@@ -629,3 +629,15 @@ name = "a digger that only lies beside a hole is hit"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
 old = 'digger.Height / 2 - Body.Touch'
 new = 'digger.Height / 2 + Body.Touch'
+
+[[break]]
+name = "a butt does not say where it came from"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'Damage, helper.Body.X, byHelper'
+new = 'Damage, null, byHelper'
+
+[[break]]
+name = "the Kettle goes for what cannot be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'Body: BodyOf(MobsThere[mob])))'
+new = 'Body: (Body?)RoomOf(MobsThere[mob])))'
