@@ -55,7 +55,7 @@ jobs:
     needs: which
     if: needs.which.outputs.linux != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       # GitHub gives us 20 machines at once. The rule tests, which are short, must not wait behind these.
