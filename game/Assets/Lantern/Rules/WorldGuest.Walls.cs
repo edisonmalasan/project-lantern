@@ -61,7 +61,8 @@ namespace Lantern.Rules
             foreach (Moving one in moving.OrderBy(one => one.Key).Select(one => one.Value))
                 if (one.Wall != WallKind.None)
                     WallBag.Take(left, one.Wall);
-                else if (one.Used != null)
+                // Out of its own place, as on the Host. If the last there has gone already, out of the next.
+                else if (one.Used != null && !left.Use(one.From, one.Used))
                     for (int place = 1; place < Bag.Places; place++)
                         if (left[place].Thing == one.Used)
                         {

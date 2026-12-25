@@ -291,10 +291,15 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatStandsOnTheGroundDoesNotNeedTheWall([Values(ObjectKind.Lamp, ObjectKind.Tree)] ObjectKind kind)
         {
-            Wall(OnTheFloor, WallKind.Stone);
-            objects.Put(new WorldObject(kind, OnTheFloor));
-            Assert.AreEqual(Refusal.None, Break(OnTheFloor).Refusal);
-            Assert.AreEqual(kind, objects[OnTheFloor].Kind);
+            // On a platform, so that no firm Block is beside it that could hold it as well.
+            world[new Spot(InTheAir.X, InTheAir.Y - 1)] = default(Block).Placed(BlockKind.Timber, BlockShape.Platform);
+            foreach (Spot spot in new[] { OnTheFloor, InTheAir })
+            {
+                Wall(spot, WallKind.Stone);
+                objects.Put(new WorldObject(kind, spot));
+                Assert.AreEqual(Refusal.None, Break(spot).Refusal, spot.ToString());
+                Assert.AreEqual(kind, objects[spot].Kind);
+            }
         }
 
         // ---- What it costs
