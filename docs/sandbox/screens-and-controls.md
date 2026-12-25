@@ -351,6 +351,8 @@ It fills the whole screen, because you cannot read half a map. It closes when yo
 
 ### A Resident's shop
 
+**How it is in step 2** is in [the second sheet](screens-two.md#crumbs-shop-as-step-2-has-it), and its three tabs stay. The picture here shows what comes later: Tunings, happy Residents, the Washing Line.
+
 ```
 +--------------------------------------------------------------+
 |  (face)  "Mind the third step."                              |

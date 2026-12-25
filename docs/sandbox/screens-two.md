@@ -57,11 +57,12 @@ It replaces the places in section 2 of the first sheet. Checked by a program: no
 | Typed lines | 48 | 850 | 598 | 1000 | 4 |
 | Quick bar and potion count | 48 | 1014 | 598 | 1070 | 1 |
 | The bar: boss, Event or golf | 540 | 24 | 1380 | 102 | 1 |
-| One line under the bar | 540 | 110 | 1380 | 150 | 3 |
+| One line under the bar | 540 | 110 | 1380 | 150 | 2 |
 | Build strip | 610 | 950 | 1310 | 1006 | 1 |
 | Help line, or whom you watch | 610 | 1014 | 1310 | 1070 | 1 |
 | Small map | 1632 | 48 | 1872 | 198 | 4 |
 | Pocket instruments, up to four lines | 1552 | 206 | 1872 | 350 | 4 |
+| Card of a door | 1240 | 370 | 1872 | 840 | 2 |
 | Picked-up things | 1500 | 850 | 1872 | 1006 | 1 |
 <!-- /places -->
 
@@ -133,7 +134,36 @@ For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). An arrow 
 
 **One Lamp Too Many** is for one player. Friends see only the name in that player's row.
 
-*For the Producer:* the Night of Lost Things comes in step 2, but the roadmap has the bar in step 3. I suggest the plain form (face, name, count) with that first Event.
+The Night of Lost Things comes in step 2, before this bar. It has the plain form, next.
+
+### The plain Event bar: the Night of Lost Things (step 2)
+
+**A face, a name, a count. Nothing else.** It stands in the bar's place.
+
+```
+   .--.   THE NIGHT OF LOST THINGS
+  ( () )  12 of 20 pairs                         Tickets 14
+   '--'   Bring twins together. The stall stands to the right.
+```
+
+- **The face** shows an open umbrella. No hours, no bar that fills, no arrow: those come in step 3.
+- **The count** is the pairs of all together. "Tickets" is your own number, and it keeps after the night.
+
+| When | What stands there |
+|---|---|
+| **The warning:** a glove walks past, a ticket drifts down | Only the face, without words |
+| **It begins** | Face, name, "0 of 20 pairs". For the first 10 seconds the line under it, with the side on which the stall stands |
+| **A pair** | The number changes with one short beat of the face. No flash |
+| **A thing is cross for the first time** | The line: *"It is cross. Beat it, and it calms down."* 10 seconds, once a night |
+| **A friend comes** | "12 of 30 pairs". Their line under the bar as for everybody at the start |
+| **A friend leaves** | The second number stays. It never goes down |
+| **All pairs done** | "All 20 pairs, and 3 more". New ones go on coming until dawn, so the bar stays |
+| **Dawn** | *"Everything wanders home. 23 pairs."* for 5 seconds, then it goes. The same words after a poor night, no blame |
+| **You are further than 100 Blocks from the stall** | Only the face |
+| **You are in a boss's fight** | The boss has the bar, for those in that fight only. Afterwards the night's comes back |
+| **You join in the middle of it** | At once as it stands now, with the line for 10 seconds |
+
+There is no button for it, and nothing to choose. At the stall, a shop like [Crumb's](#crumbs-shop-as-step-2-has-it) counts in tickets: The Other Boot, 10. The Outfit piece and the *Odd Glove* hang there pale, with "soon".
 
 ### The dial of your set power (step 5b)
 
@@ -591,7 +621,103 @@ You hold a thing and touch the water. A small card asks. **Nothing ever happens 
 - What must never be lost is named: "The hour comes back too."
 - Things that are part of a set say so, as when selling.
 
+### Crumb's shop, as step 2 has it
+
+[Who sells what](crafting-and-home.md#who-sells-what-steps-2-to-4). The [first sketch](screens-and-controls.md#a-residents-shop) shows later things: Tunings, "happy, 10% less", the Washing Line.
+
+**E on Crumb** opens a short list, like the list of a thing:
+
+```
+   +----------------------------------------------+
+   |  (Crumb)  "Mind the third step."             |
+   |                                              |
+   |  > Shop                                      |
+   |    What is this for?                         |
+   |    What now?                                 |
+   |    Carry the bun to Peg                      |
+   +----------------------------------------------+
+```
+
+The last line stands there only while there is such an errand. B or Escape is "bye". It works the same wherever Crumb is, also at the first lamp without a room.
+
+**Shop: three tabs, one job each.** LT and RT (Z and X) turn them.
+
+```
++--------------------------------------------------------------+
+| (Crumb)  [Buy]   Sell   Swap               You have 41 coins |
+|--------------------------------------------------------------|
+|   Lamp oil                4   |  REST POTION                 |
+|   10 Rope shots          15   |  (its card)                  |
+| > Rest potion            30   |                              |
+|                               |  You have 2 already.         |
+| Just sold                     |  4 of 5 left for you today   |
+|   Button, 12             36   |                              |
+|   Paper wing              3   |  [Buy]   30 coins            |
++--------------------------------------------------------------+
+```
+
+- **A buys one, holding A goes on buying.** The thing flies into your bag, and your coins count down.
+- **"Just sold"** is the way back: what you sold, whole piles as you sold them, **for the same coins,** until you close the shop. Then it is gone. The part is not there while it is empty.
+- **10 Rope shots** come with the first special shot, [version 2 of the Springbow](first-weapons.md). Until then the row is not there. Seeds, bait and the dish of the day come in step 4.
+
+```
++--------------------------------------------------------------+
+| (Crumb)   Buy   [Sell]   Swap              You have 41 coins |
+|--------------------------------------------------------------|
+| [*Can][Ston][Butn][Wing][Bras][Bell][Oil ][Felt]             |
+| [    ][    ][    ][    ][    ][    ][    ][    ]             |
+| [    ][    ][    ][    ][    ][    ][    ][    ]             |
+| [    ][    ][    ][    ][    ][    ][    ][    ]             |
+| [    ][    ][    ][    ][    ][    ][    ][    ]             |
+|--------------------------------------------------------------|
+| BUTTON, 12         3 coins each, 36 for all                  |
+| [Sell 1]           [X] Sell all 12                           |
+| (its card)                                                   |
++--------------------------------------------------------------+
+```
+
+- **It is your bag as you know it,** with a price in place of the usual actions. The tabs for weapons, Blocks and so on are left out, because LT and RT turn the shop here. **A sells one, X sells the pile, holding X half of it.** Mouse: click, and Ctrl and click.
+- **Things that Crumb does not take are pale,** and the line says why: *"A favourite."* · *"Crumb has enough stone."* (ground is worth nothing) · *"A boss's piece. Keep it."* · *"You need this for a Quest."*
+- **Nothing asks "are you sure?",** because everything can be bought back. Only leaving makes it final.
+
+```
++--------------------------------------------------------------+
+| (Crumb)   Buy    Sell   [Swap]             You have 41 coins |
+|--------------------------------------------------------------|
+| You give 3 of                 |  You get 1 of                |
+| > Button            12        |    Felt               2      |
+|   Paper wing         5        |  > Bed spring         0      |
+|   Lead pipe          4        |    Scrap             31      |
+|   Felt               2        |    Silt pearl         1      |
+|--------------------------------------------------------------|
+| 3 Button  for  1 Bed spring                                  |
+| [Swap]     enough for 4 times                                |
+| (the card of what you get)                                   |
++--------------------------------------------------------------+
+```
+
+- **First what you give,** then A or right to the other side, then what you get. A swaps once, holding A goes on. Left or B goes back to the first side; B again closes the shop.
+- **Left** are all your materials that may be swapped. With fewer than 3 a row is pale: *"It takes 3."* **Right** are materials of the same stage or lower **that you have held once.** Under them: *"And 5 you do not know yet."*
+- Boss's pieces are not in the list. Swapping costs no coins and cannot be taken back here, so the card on the right shows first what the new thing is for.
+
+**What stands there when something is missing**
+
+| | |
+|---|---|
+| Too few coins | The price stays readable, and in place of [Buy]: *"12 coins short"* |
+| No Rest potion left today | *"No more for you today. New ones at the next Bright."* |
+| Your bag is full | *"No place in your bag."* Nothing is paid |
+| Nothing to sell, nothing to swap | *"Nothing here that Crumb would take."* · *"You need 3 of the same material."* |
+| A friend shops too | Nothing changes. Everybody has their own window, their own "Just sold" and their own five potions |
+| You are hit, or Crumb is | The shop closes. What was bought is bought; "Just sold" is kept for one minute, because you did not choose to leave |
+
+**Peg's shop** is the same page with one tab, Buy: Door 12, Timber furniture 40 each, and **Pot of paint 12**. A on the pot opens the 15 colours above, each with its pattern and how much you have. Peg buys nothing: *"Crumb takes everything."*
+
+**What is not there before step 3:** a price that says why it is lower. In step 2 every price is the plain one.
+
 ### "What is this for?" (step 2 with Crumb, full in 5a)
+
+In step 2 you ask Crumb: choose the line, then a thing from your bag. The rows whose rules are not built yet are left out until they are.
 
 One card for every thing in the game, from any list, also from a chest or the notebook.
 
@@ -627,8 +753,9 @@ One card for every thing in the game, from any list, also from a chest or the no
 | Block, hammer | Full, half, slope rising right, slope rising left, the two on the ceiling, platform | The seven shapes as pictures | Front or back wall |
 | Thread tool, Spindle | Channel: plain, knotted, beaded, twisted | The four, each with an eye to hide it | Lay or take away (Spindle also: one to all) |
 | Switch clips | – | – | Fit or take off |
-| Brush, roller | Your last six colours | All 27 colours and three coatings | Block or back wall |
-| Scraper | Colour, coating, both | – | Block or back wall |
+| **A back wall** (after X, step 2) | Stone, timber, brick, glass | [The four, with how many](#the-four-back-walls-step-2) | Back to the Block |
+| Brush, roller | Your last six colours | The colours there are: 15 in step 2, all 27 and three coatings later | Block or back wall |
+| Scraper | From 5a: colour, coating, both | – | Block or back wall |
 | Litter bag | The next bit of this Biome | Biomes and bits | – |
 | Golf club (no build mode needed) | Tapper, driver, lifter | The three with their arc | – |
 | A Shot weapon | The next of your four places for special shots, then plain shots | The four, plain shots, and what else lies in the bag, with numbers | – |
@@ -651,6 +778,114 @@ The key says "kind" on its help line, for instance "[Z] Next colour".
 | Back wall | X, then draw | LB held, X, let go; then RT |
 | Paint it | Number of the brush, hold Z, choose, draw | LB held, right stick on the brush; LB and RB held, right stick chooses; RT |
 | Leave | B, or just attack | Press the right stick, or X |
+
+### The four back walls (step 2)
+
+[The rules](crafting-and-home.md#back-walls-step-2) are the Game Designer's. This is how it looks and feels.
+
+**X with a Block, a back wall or the hammer in your hand, in build mode, goes to the back, and X again to the front.** A Block that has a back wall of its kind (stone, timber, brick, glass) starts with that one, any other with the one you used last.
+
+**Z goes to the next of the four, holding Z shows them:**
+
+```
+   +----------------------------------------------+
+   |  BACK WALL                                   |
+   |  [Stone ]   [Timber]   [Brick ]   [Glass ]   |
+   |     59         24         8          --      |
+   |  daylight comes through        no glass      |
+   +----------------------------------------------+
+```
+
+- **The number is what you can still put up:** loose back walls, and four for each Block of that kind in your bag. So nobody has to reckon or to make them first. The Block becomes four at the moment you need the first.
+- A kind you have nothing of is pale, with "no glass" under it. Z leaves it out.
+- **The build strip says:** *"Glass back wall . Back . Reach 5 . 32 left"*.
+
+**While you work on the back**
+
+- Blocks in front go pale, **for you only,** so you see what is behind them. Mobs, warnings and friends stay as they are.
+- **Spots without a back wall have thin slanting lines,** within your reach. So a hole in the room is seen at once.
+- The frame shows the wall before you put it up; with glass, what you will see through it.
+- **One Spot:** tap. **Many:** hold use and move. On the back this draws **a box** instead of a line, because a wall is an area: *"40 of 59"*. Spots with a Block or a wall in them are left out by themselves. Swap (Q, or a tap of LB) cancels.
+- **Taking down:** the hammer, and X. Two Spots at a stroke, both framed. In front of a natural wall the help line says *"This wall gives nothing back."*
+
+| Why not | What you see: a broken frame, and the words |
+|---|---|
+| A Block stands there | *"A Block stands before it."* |
+| Another back wall is there | *"Take the old wall down first."* With the picture of the hammer |
+| Nothing beside it | *"It needs a Block or a wall beside it."* |
+| None left | *"No glass left."* The box fills as far as it lasts |
+| The bag is full, and a Block would have to become four | *"No place in your bag for back walls."* |
+| A boss's place, the World's edge | The line of the front: *"This cannot be changed."* |
+| Too far | Nothing but the frame, which stops at your reach |
+
+**The words come once, and again after 5 seconds or for another reason,** as for all refusals.
+
+**Both ways, a room 10 wide and 5 high from stone**
+
+| | Keyboard and mouse | Controller |
+|---|---|---|
+| To the back | B, then X | Press the right stick; LB held, X |
+| Glass for the window | Z, Z, Z | LB held, RB three times |
+| Fill | Left button held, move across, let go | RT held, right stick or D-pad, let go |
+| Leave | B | Press the right stick |
+
+### What the door tells you (step 2)
+
+[What a room needs](crafting-and-home.md#what-makes-a-room-count). **Press E at a door** (controller: a tap of D-pad up), and a card with eight small pictures appears at the right edge. It is no screen: you go on walking, building and fighting, and **the pictures change while you build.**
+
+```
+   +----------------------------------------------+
+   |  NOT A ROOM YET                      6 of 8  |
+   |  [Door ]   [Light]   [Table]   [:Chair:]     |
+   |   yes       yes       yes       missing      |
+   |  [Walls]   [Back ]   [Size ]   [Safe ]       |
+   |   open !    yes       48        yes          |
+   |                                              |
+   |  Something is open: 6 left, 3 up.            |
+   |  A chair is missing. Any kind will do.       |
+   +----------------------------------------------+
+```
+
+- **What is there** is a full picture with "yes". **What is missing** is a broken outline with a word. Never by colour alone.
+- **Under the pictures stand at most two sentences,** the first two that apply, in the order of the table. More would be a list of chores.
+- **The gap is shown in the World too:** a frame beats slowly round the open Spot, for you only, and your flame leans that way. If it is out of view, the sentence is enough.
+- **Which room?** The one you stand in. If you stand outside, the one behind the door. If neither side closes, the smaller.
+- **It goes** with E again, when you are more than 4 Blocks away from both the door and the room, when you are hit, and when a boss wakes. No button inside it, nothing to choose.
+- **In build mode** the controller's D-pad moves the frame, so open the card first. It stays while you build.
+- If "doors open by themselves" is off: tap E opens the door, hold E shows the card.
+
+| # | What is wrong | Picture | Sentence |
+|---|---|---|---|
+| 1 | A gap in Blocks | Walls: *open !* | *"Something is open: 6 left, 3 up."* |
+| 2 | A back wall is missing | Back: *open !* | *"A back wall is missing: 2 right, 1 up."* The nearest one; the next when it is closed |
+| 3 | More than 400 inside, and no gap found | Size: *over 400* | *"Too large, or open somewhere far off. A room has 400 at most."* |
+| 4 | Fewer than 30 inside | Size: *22* | *"Too small: 22 inside. It needs 30."* |
+| 5 | Lower than 3 | Size: *2 high* | *"Too low. It needs 3."* |
+| 6 | Light, table or chair | that one: *missing* | *"A chair is missing. Any kind will do."* Two missing: *"A light and a chair are missing."* |
+| 7 | Sick ground within 12 Blocks | Safe: *too near* | *"Sick ground is near: 7 Blocks, below. It needs 12."* Only in a World that has an evil |
+| 8 | A boss's place | Safe: *no* | *"This place belongs to a boss. Nobody moves in here."* |
+
+While something is open (1 to 3) the other pictures still count what stands between you and the gap, so building in any order pays.
+
+**When all eight are there**
+
+```
+   +----------------------------------------------+
+   |  (face) CRUMB LIVES HERE             8 of 8  |
+   |  since the third Bright                      |
+   |                                              |
+   |  One Resident for each room.                 |
+   +----------------------------------------------+
+```
+
+| | The card says |
+|---|---|
+| **Free, and somebody waits** | *"A ROOM. Crumb is coming."* |
+| **Free, nobody waits** | *"A ROOM, and it is free. Listen for a knock."* |
+| **Somebody lives here** | Their face and name, as above. The eight pictures are left out |
+| **Somebody lives here, and a wall is gone** | Name and pictures, and first: *"Crumb stays. But something is open: 6 left."* |
+
+From step 3 on, the marks of [the four wishes](crafting-and-home.md#happy-residents) stand under the name.
 
 ### The thread view (step 5a)
 
@@ -701,6 +936,33 @@ The key says "kind" on its help line, for instance "[Z] Next colour".
 With **clips**, one box is enough. Blocks that may not have one get a small cross. **Controller:** the D-pad moves the corner one Block at a time while RT is held, the right stick glides it.
 
 ### Paint (step 2, coatings 5a)
+
+**In step 2 there are 15 colours,** those that Peg sells:
+
+```
+   +----------------------------------------------+
+   |  PAINT                 brush . front         |
+   |   1    2    3    4    5    6                 |
+   |  [~~] [//] [..] [##] [||] [oo]               |
+   |   30   --   --   12   --   --                |
+   |   7    8    9    10   11   12                |
+   |  [vv] [==] [::] [xx] [++] [^^]               |
+   |   --   --   --   --   --   60                |
+   |   25 Chalk    26 Ash      27 Soot            |
+   |  [  ]  --    [''] 30     [%%]  --            |
+   |                                              |
+   |  4 Pear: enough for 12 Blocks                |
+   +----------------------------------------------+
+```
+
+- **The twelve deep patches are not there.** Not pale and not locked: nobody could say what opens them before Smudge comes in step 6. Their row appears when you have seen the first deep colour, and **no number changes then,** which is why Chalk is 25 from the first day. The row of coatings comes in the same way in 5a.
+- **Under each patch: for how many Blocks you have paint.** A pot is 30. "--" is a colour you have no pot of; it can be looked at but not taken, and the line says *"3 Mustard: Peg sells it, 12 coins."*
+- **Z goes through the last six colours you used and still have.** With only one pot nothing happens.
+- **Brush** one Spot, **roller** 3 × 3 and 9 from the pot, **scraper** takes paint off and gives nothing back. Drawing goes on as far as the paint lasts: *"9 of 12"*. Then: *"No Pear left."*
+- The same colour again costs nothing and does nothing. What cannot be painted (machines, a boss's place, sick ground) has a broken frame and *"Paint does not hold here."*
+- **Nothing to paint with at all:** the brush came free with the first pot, so it says *"No paint left. Peg sells it."*
+
+**From step 6, with coatings from 5a:**
 
 ```
    +--------------------- hold Z ---------------------+
@@ -1343,7 +1605,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 3. two places on the display (section 1) overlap;
 4. a sketch is wider or longer than its screen has room for at letters of 27.
 
-**Result on 2026-12-24:** 81 jobs, 565 buttons in 12 situations, 14 places, 28 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
+**Result on 2026-12-25:** 81 jobs, 565 buttons in 12 situations, 15 places, 40 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
 
 `python tools/screens_check_test.py` breaks each of these in a copy, 16 ways, and checks that it is found.
 
@@ -1353,6 +1615,8 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 |---|---|---|
 | **Hold E** | The nearest thing with a held question (undo water, a plunger, a World's "yes"). Only when there is none: into chests | The help line names it before you press. Without this rule, dipping a thing beside your chests would also have tidied your bag |
 | **Tap E** on a door | It opens by itself when you walk in, so E shows the pictures of what the room needs | With "doors open by themselves" off, tap opens, hold shows |
+| **Z** in build mode | Front: the shape. Back: which of the four walls | The build strip names it, and the card shows only those |
+| **A and X** in a shop | On Sell, A sells one and X the pile. In the bag A picks up and X sends | Both buttons stand written beside the price, and "Just sold" gives everything back |
 | **Hold F** | Can heal: heals. Friend on the thread: gives. Neither, new press, 3 seconds: to your lamp | A ring round you for 3 seconds, let go and nothing happened. *One danger stays:* somebody with full health who wants to give, just as the thread breaks. The new press answers it |
 | **Hold G** | A question waits: the first word reads "Yes" | The word itself changes |
 | **Jump, held in the air** | Paper step first, then wings or glider | One after the other, in one press. With *Paper Stairs* the first two presses are steps |
@@ -1391,7 +1655,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 | Step | From this sheet |
 |---|---|
 | 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four masks, four flames, four colours; "nobody has two colours"; plain World chooser |
-| 2 | **Armour on the Gear page**, "Wear", paint card, "What is this for?" with Crumb, back walls with X |
+| 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X |
 | 3 | Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
 | 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
 | 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
@@ -1414,13 +1678,19 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 
 ## For others
 
-- **Producer:** the plain Event bar already in step 2. Changes 5 to 9 above touch other sheets. No list of strangers' servers without the user.
+- **Producer:** changes 5 to 9 above touch other sheets. No list of strangers' servers without the user.
 - **Lead Programmer:** the twelve questions in section 6; the typed address in plain letters; watching.
 - **Game Director:** Teams outside the ring with a yes from everybody.
 - **Game Designer:** One Wick and Empty Hands together? Change 6, 7, 8. **"Spring" in the gear sheet:** the recipes know a *bed spring*, a *tight spring* and a *pale spring*, but no plain one. Without the right name "What is this for?" cannot answer.
 - **Level Designer:** both answered: use lays threads, and one of the five seed pairs cannot join.
 - **Artist and Art Director:** what a character may choose in step 4 (its questions stand there); the face at 24; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
 - **Writer, for step 1 (#55):** three lines for hours, `played.less` "less than an hour", `played.one` "one hour", `played.many` "{number} hours", used by `who.line` and `where.line` in place of "{hours} hours"; a `who.line` without health and Light; `load.character_in_use` "This character is already open in another game."; `friend.arrow` in two lines, the name and "{number} Blocks", with a `.one`.
+- **Open from the screens of step 2,** each with what I took meanwhile:
+  - *Game Designer:* do Sell and Swap need a stack of 3 of *one* kind? Taken: yes. May a swap be taken back? Taken: no, only sales. Is "Just sold" kept for a minute after a hit? Taken: yes.
+  - *Game Designer:* a room with a gap: is what stands inside still counted? Taken: yes, up to the gap.
+  - *Gameplay Programmer (2C):* on the back, holding use fills a **box**, not a line, and Z chooses among four walls, so the wall that is asked for need not be the Block in the hand. The Host takes loose walls first, then one Block for four.
+  - *Gameplay Programmer (2F):* the card needs, for each door: the eight answers, the nearest gap and the nearest missing back wall with their Spots, the size inside, who lives there and since which Bright.
+  - *Artist:* eight pictures for the door, whole and as a broken outline; the umbrella in the clock face; 15 patches with patterns; four walls at 56.
 - **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Face, Whole, Plain, Gone*; *Next, Strength, Looks*.
 - **Sound Designer:** six tunes of three notes, the dial's bell, an hour of the Event bar.
 - **QA:** the program and its test go into the usual checks. The table below says where each of your rows is answered.
