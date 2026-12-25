@@ -53,7 +53,12 @@ namespace Lantern.Rules
                 return;
             (NobodyMove move, int target) = next.Value;
             BossAttack attack = BossAttacks(NobodyHome.Number, (int)move, target, clock, home.Stove.X,
-                move == NobodyMove.Gust ? NobodyOrders.Gust(setLeft, isSetGoingRight) : NobodyOrders.Slam(setLeft));
+                move switch
+                {
+                    NobodyMove.Gust => NobodyOrders.Gust(setLeft, isSetGoingRight),
+                    NobodyMove.Cough => NobodyOrders.Cough(),
+                    _ => NobodyOrders.Slam(setLeft)
+                });
             homeStrike = NobodyOrders.Strike(attack, home);
             homeStrikeBegan = clock;
             homeBrokenTill = 0;
@@ -67,7 +72,7 @@ namespace Lantern.Rules
             homeBrokenTill = time;
             if (time < homeStrike.Length)
                 return;
-            float open = NobodyHome.OpenAfterSlam;
+            float open = homeStrike is NobodyCough ? NobodyHome.OpenAfterCough : NobodyHome.OpenAfterSlam;
             if (homeStrike is NobodyGust gust)
             {
                 // It rests at the other end, and goes back from there.

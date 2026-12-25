@@ -12,11 +12,12 @@ namespace Lantern.Rules
         /// <summary>So long it waits with nobody inside until it is whole again.</summary>
         public const float HealsAfter = 3;
 
-        /// <summary>His health for one player, and what a Slam and a Gust take.</summary>
-        public const int Health = 700, SlamDamage = 40, GustDamage = 20;
+        /// <summary>His health for one player, and what a Slam, a Gust and a ball of a Cough take.</summary>
+        public const int Health = 700, SlamDamage = 40, GustDamage = 20, CoughDamage = 20;
 
         /// <summary>So long his stove stands open after each attack, and so much longer for a thread, in seconds.</summary>
-        public const float OpenAfterSlam = 1.2f, OpenAfterGust = 0.8f, HeldOpen = 2;
+        public const float OpenAfterSlam = 1.2f, OpenAfterGust = 0.8f, OpenAfterCough = 2.5f,
+            HeldOpen = 2;
     }
 
     /// <summary>

@@ -179,7 +179,12 @@ namespace Lantern.Rules
                     dangers[HurtBy.Boss(one.Key, attack.Number)] = (null, null, clock, 0);
             if (home != null && bosses[NobodyHome.Number].Attack is BossAttack his)
                 dangers[HurtBy.Boss(NobodyHome.Number, his.Number)] = (null, null, clock,
-                    (NobodyMove)his.Move == NobodyMove.Gust ? NobodyHome.GustDamage : NobodyHome.SlamDamage);
+                    (NobodyMove)his.Move switch
+                    {
+                        NobodyMove.Gust => NobodyHome.GustDamage,
+                        NobodyMove.Cough => NobodyHome.CoughDamage,
+                        _ => NobodyHome.SlamDamage
+                    });
             foreach (KeyValuePair<int, Bee> one in beesOut)
                 dangers[HurtBy.Bee(one.Key)] = (null, one.Value.Player, clock, 0);
             foreach (KeyValuePair<int, (int Mob, float AimX, float AimY, SnowBall Ball)> one in balls)
