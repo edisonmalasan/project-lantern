@@ -1,0 +1,194 @@
+# Soft Landing: the cushion of jelly after a deep fall (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "seven Blocks are deep enough"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'From = 8f'
+new = 'From = 7f'
+
+[[break]]
+name = "every landing is deep"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'lands && isDeep && !isSpent'
+new = 'lands && !isSpent'
+
+[[break]]
+name = "it lies in a shallow pool"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = ' && !isSpent && !holds;'
+new = ' && !isSpent;'
+
+[[break]]
+name = "they land in every step"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'lands = isInTheAir'
+new = 'lands = true'
+
+[[break]]
+name = "only where they last stood counts"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'Math.Max(highest ?? feet, feet)'
+new = 'highest ?? feet'
+
+[[break]]
+name = "a thread does not start the count anew"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'highest = holds ? feet : Math'
+new = 'highest = Math'
+
+[[break]]
+name = "the count goes on after a landing"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = '''            highest = feet;
+            isInTheAir = false;
+'''
+new = '''            isInTheAir = false;
+'''
+
+[[break]]
+name = "they bounce down a whole shaft"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'JumpsFromACushion() => leavesNone = true;'
+new = 'JumpsFromACushion() { }'
+
+[[break]]
+name = "after one jump there is never a cushion again"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = '''                leavesNone = false;
+'''
+new = '''                leavesNone |= false;
+'''
+
+[[break]]
+name = "to be moved is a fall"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'IsMoved() => highest = null;'
+new = 'IsMoved() { }'
+
+[[break]]
+name = "it is four wide"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'Wide = 3f'
+new = 'Wide = 4f'
+
+[[break]]
+name = "it lies there for ever"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'now < Since + Lasts && IsGround(world, On)'
+new = 'IsGround(world, On)'
+
+[[break]]
+name = "it lies in the air"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'now < Since + Lasts && IsGround(world, On)'
+new = 'now < Since + Lasts'
+
+[[break]]
+name = "it carries those over it"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = ' && Math.Abs(FeetOf(stands) - Feet) <= 2 * Body.Touch'
+new = ''
+
+[[break]]
+name = "it carries only by the middle"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = '(Wide + stands.Width) / 2'
+new = 'Wide / 2'
+
+[[break]]
+name = "nobody lands on an edge"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'new[] { lands.X, lands.X - lands.Width / 2 + Body.Touch, lands.X + lands.Width / 2 - Body.Touch }'
+new = 'new[] { lands.X }'
+
+[[break]]
+name = "nobody lands low on a slope"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'new[] { feet + Body.Touch, feet - 0.5f }'
+new = 'new[] { feet - 0.5f }'
+
+[[break]]
+name = "beside the World is ground"
+file = "game/Assets/Lantern/Rules/SoftLanding.cs"
+old = 'world.Contains(spot) && world[spot].CarriesFeet'
+new = '!world.Contains(spot) || world[spot].CarriesFeet'
+
+[[break]]
+name = "it is not there at once"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = '''            cushions[Player] = cushion;
+'''
+new = ''
+
+[[break]]
+name = "cushions stay"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = '''                cushions.Remove(player);
+'''
+new = '''                cushions.ContainsKey(player);
+'''
+
+[[break]]
+name = "no friend has any"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = '''            cushions[player] = cushion;
+'''
+new = ''
+
+[[break]]
+name = "nobody needs the thing for it"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = 'asked.Bag.CountOf(ItemKind.SoftLanding) == 0'
+new = 'false'
+
+[[break]]
+name = "they need not be there"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = 'asked.IsFarFromThere || '
+new = ''
+
+[[break]]
+name = "it need not be under them"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = '!cushion.Carries(asked.There) || '
+new = ''
+
+[[break]]
+name = "its ground may be anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = ' || !asked.There.Reaches(cushion.On)'
+new = ''
+
+[[break]]
+name = "it may be long ago"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = 'cushion.Since < clock - LandingLate || '
+new = ''
+
+[[break]]
+name = "its ground need not be there"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = ' || !cushion.Lies(world, clock)'
+new = ''
+
+[[break]]
+name = "it may lie there for longer"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = 'Math.Min(cushion.Since, clock)'
+new = 'cushion.Since'
+
+[[break]]
+name = "any number is a place"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'new JellyCushion(ReadNumber(reader), '
+new = 'new JellyCushion(reader.ReadSingle(), '
+
+[[break]]
+name = "any number is a time"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''ReadSpot(reader), ReadTime(reader));
+
+        public static void Write(BinaryWriter writer, MobState mob)'''
+new = '''ReadSpot(reader), reader.ReadDouble());
+
+        public static void Write(BinaryWriter writer, MobState mob)'''
