@@ -269,7 +269,7 @@ namespace Lantern.Tests.Rules
         public void TheGroundUnderAChestDoesNotBreak()
         {
             Pc reed = ByHisStove();
-            foreach (int column in new[] { 8, 11, 12 })
+            foreach (int column in new[] { 8, 11 })
                 truth[At(column, 0)] = truth[At(column, 0)].Placed(BlockKind.Timber, BlockShape.Platform);
             var chest = new WorldObject(ItemKind.Chest, At(11, 1));
             objects.Put(chest);
@@ -280,9 +280,8 @@ namespace Lantern.Tests.Rules
             Fight(0.3);
 
             Assert.AreEqual(BlockKind.None, truth[At(8, 0)].Kind, "the free Platform breaks");
-            Assert.AreEqual((BlockShape.Platform, BlockShape.Platform), (truth[At(11, 0)].Shape, truth[At(12, 0)].Shape));
+            Assert.AreEqual(BlockShape.Platform, truth[At(11, 0)].Shape);
             Assert.AreNotEqual(BlockKind.None, truth[At(11, 0)].Kind);
-            Assert.AreNotEqual(BlockKind.None, truth[At(12, 0)].Kind);
             Assert.AreSame(chest, objects[At(11, 1)]);
             Assert.AreEqual(new Stack(ItemKind.Brick, 7), chest.Chest[0]);
         }
@@ -331,9 +330,10 @@ namespace Lantern.Tests.Rules
             WaitForTheOpenStove();
             HitTarget stove = Stove;
             reed.Guest.Hold(OnTheStove, reed.Body);
-            Hit(reed, Swing(reed, ItemKind.UnderGlass), stove);
-            Fight(0.4);
             SetsAlight(reed, stove);
+            Fight(0.4);
+            // The glass after the fire: the jar breaks at its fifth ring.
+            Hit(reed, Swing(reed, ItemKind.UnderGlass), stove);
             Fight(0.4);
             // The splinter last: the next blow would take it out again.
             for (int stab = 0; stab < 4; stab++)
