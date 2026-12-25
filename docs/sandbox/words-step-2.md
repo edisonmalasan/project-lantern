@@ -498,7 +498,7 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | Key | Text | When |
 |---|---|---|
 | `quest.bun` | Hand on the bun | Its name |
-| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then a line of the Writer's follows: on which side, and how deep ([2J](ticket-peg.md#6-the-bun)) |
+| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then `quest.bun.left` or `.right` follows, [below](#peg-moves-in) |
 | `quest.bun.where` | *"It's for Peg. Quick, while it's hot."* | Asked again |
 | `item.bun` | Bun | |
 | `item.bun.card` | For Peg. It stays warm for 5 minutes. | |
@@ -510,7 +510,7 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | `quest.bun.done` | *"For me? Still hot! Nobody ever got here hot before."* | Peg |
 | `quest.bun.thanks` | *"It got there. All this time, and it got there."* | Crumb, afterwards |
 | `quest.door` | Hang the door | Its name |
-| `quest.door.ask` | *"I was hanging a door. It hung me. Shall we finish?"* | Peg, once they have a room |
+| `quest.door.ask` | *"I was hanging a door. It hung me. Shall we finish?"* | You ask Peg about the door in their room, and they take it down |
 | `quest.door.where` | *"I marked the frame. Any door will do. A good one."* | Asked again |
 | `help.door_frame` | Hang the door here | Near the marked frame |
 | `quest.door.done` | *"Open. Shut. Open. Oh, that's lovely. Do it again."* | |
@@ -523,6 +523,8 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 
 | Key | Text | When |
 |---|---|---|
+| `quest.bun.left` | *"Far to the left, {number} Blocks down. A door fell on Peg."* | Crumb, after `quest.bun.ask`, `quest.bun.where` and `quest.bun.cold`, as long as Peg sleeps |
+| `quest.bun.right` | *"Far to the right, {number} Blocks down. A door fell on Peg."* | The same, if Peg is on the other side |
 | `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend has the warm bun |
 | `quest.bun.all` | {name} brought Peg the bun. | For all others |
 | `quest.door.all` | {name} hung Peg's door. | For all others |
@@ -564,6 +566,46 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 | Key | Text | Code (`Refusal`) |
 |---|---|---|
 | `refuse.protected.stall` | Not while the stall is here. | Protected: the stall's place, until dawn |
+
+### Nobody Home
+
+For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, what lies on the floor, the open stove, the shadow of what falls in.
+
+| Key | Text | When |
+|---|---|---|
+| `home.name` | Nobody Home | On the boss bar |
+| `home.start` | The sign says EMPTY. It would rather not be. | The door shuts. It is the hint that you can also move in |
+| `home.likes_light` | A light. The house likes that. | A light has counted |
+| `home.likes_table` | Somewhere to eat. The house likes that. | A table or a barrel has counted |
+| `home.likes_chair` | Somewhere to sit. The house likes that. | A chair or a bench has counted |
+| `home.tipped` | It fell over. Next time, stand beside it. | A Gust tips the thing whose turn it is. Once in a fight |
+| `home.again` | The house still has a light on. Go in to try again. | After a loss, where you wake |
+| `home.lost.quarter` | Nobody Home was a quarter won. | After a loss: blows and things together |
+| `home.lost.half` | Nobody Home was half won. | |
+| `home.lost.most` | Nobody Home was three quarters won. | |
+| `home.won` | Somebody lives here now. | It is won, once: [the line after the boss](people-and-firsts.md#7-one-line-after-each-boss) |
+| `home.wait` | Make room. The house wants to sit down. | Won, and you stand where a wall or a door will be |
+| `home.yours` | The house is yours. Its door says if anything is missing. | It has sat down |
+| `refuse.home` | Not while the house fights. | A solid Block inside; and going home, once that exists |
+
+- **After a loss there is no line with "hits"** as for the other bosses: whoever furnished has hit nothing. Less than a quarter: only `home.again`.
+- To sit down is `help.sit`, a shutter is `refuse.protected.wall`: both are there.
+
+| Key | Name | `.card` |
+|---|---|---|
+| `item.house_nail` | House nail | Holds whatever would like to stay. |
+| `item.latchkey` | Latchkey | Warm, as if somebody had just come home. |
+| `item.house_door` | House door | It has a sign: EMPTY. |
+| `item.house_table` | House table | It has a sign: EMPTY. |
+| `item.house_chair` | House chair | It has a sign: EMPTY. |
+| `item.house_bed` | House bed | It has a sign: EMPTY. |
+| `item.house_chest` | House chest | It has a sign: EMPTY. Not always true. |
+| `item.house_lamp` | House lamp | It has a sign: EMPTY. |
+| `mob.nobody_home` | Nobody Home | An empty house that wants somebody to live in it. |
+
+**The *Latchkey* promises nothing yet,** because it does nothing yet. When going home is built, its card becomes *Hold heal for 3 seconds, and you are at your own bed.*
+
+If the House furniture becomes a skin on the Timber pieces, the names stay and only the keys may change. *House nail* and *Latchkey* are plain words; nobody has searched them.
 
 ### Making a character: the mask, not the lamp
 
@@ -704,7 +746,6 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 |---|---|
 | The stall's goods beyond The Other Boot, and that weapon's words | 2R, 2S |
 | The Lost Postman, his letters and *Returned Post* | 2T |
-| Nobody Home: the line when the house comes alive, when it sits down, and House furniture | 2L |
 | Hammer shapes | 2D |
 | What a Mob's card in the notebook shows beside its line | Step 4 |
 | Making a character: eyes, brow, metal, coat | Step 4 |

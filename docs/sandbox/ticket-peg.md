@@ -94,7 +94,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 | Step | Rule |
 |---|---|
 | It is there to ask for | From the moment Crumb is awake until Peg has it, **also while Peg still sleeps:** `ask.bun` in Crumb's list. Only in a World with a Peg |
-| Where to | While Peg has not been woken, Crumb adds on which side of the first lamp Peg is and that it is far down, behind a door that fell. Left or right by Peg's column, in a mirrored World too |
+| Where to | While Peg has not been woken, Crumb adds on which side of the first lamp Peg is and that it is far down, behind a door that fell. Left or right by Peg's column, in a mirrored World too: `quest.bun.left`, `quest.bun.right`. The number is how far Peg's feet are below the first lamp, rounded to tens: 47 is said as 50. The Host says both, in the Quests' state: a Guest's PC does not know the first lamp. As long as Peg sleeps, the line comes each time you ask, also with a new bun |
 | You take it | Within 3 Blocks of Crumb, as for the shop. One Item, **Bun**, comes into your bag. No room: `NoRoom`, and nothing begins |
 | Peg still sleeps | Wake them first (2G). The press after that hands it over, if it is still warm |
 | It is warm | For **300 seconds** ([the Quest](crafting-and-home.md#quests-steps-2-to-4)). At exactly 300.0 it is still warm |
@@ -158,7 +158,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 | `Resident` = 136 | Host to all | As in 2G, now for Peg too |
 | `Shop`, `Counter` | as in 2H | The Resident is in it already |
 | **A Quest request** = 59 | Guest to Host | One byte: 1 take the bun, 2 hand it over, 3 ask about the door in Peg's room. Never change these numbers |
-| **The Quests' state** = 139 | Host to all | The bun: not yet, to be had, out and warm with the seconds left, out and cold, done. The door: not yet, marked with its Spot, done |
+| **The Quests' state** = 139 | Host to all | The bun: not yet, to be had, out and warm with the seconds left, out and cold, done. As long as Peg sleeps, also on which side they are and how deep. The door: not yet, marked with its Spot, done |
 
 - **The request** is answered once, as every one. In this order: healing `NotYet` · too far, asleep or gone `TooFar` · the bun is out, cold in the meantime, or done, or 3 while Peg is not in their room: `Changed`, and the state is sent again · no room `NoRoom`. A fallen player gets `TooFast`. No new `Refusal`.
 - **The state** goes out when something of it changes, and to whoever comes in, with the welcome. **Seconds left, not a time of day:** the PC counts down by itself. Nothing is sent because time passes.
@@ -204,7 +204,7 @@ All stand in [the words of step 2](words-step-2.md#somebody-is-knocking).
 | The bun | all `quest.bun*`, `item.bun*`, `help.bun`, `refuse.sell_quest` |
 | The door | all `quest.door*`, `help.door_frame` |
 | The reward | `quest.reward`, `quest.reward_coins` |
-| **New,** in [Peg's own table](words-step-2.md#peg-moves-in) | **still to be written:** where Peg is, left and right; `quest.bun.out`, `quest.bun.all`, `quest.door.all`, `refuse.bun_chest`, `for.peg_sells`, `for.quest_bun` |
+| **New,** in [Peg's own table](words-step-2.md#peg-moves-in) | `quest.bun.left`, `quest.bun.right`, `quest.bun.out`, `quest.bun.all`, `quest.door.all`, `refuse.bun_chest`, `for.peg_sells`, `for.quest_bun` |
 
 ## Slices
 
@@ -280,7 +280,7 @@ Residents as a list, the protected figure, the version of file and messages with
 
 | Before | What happens | Then |
 |---|---|---|
-| Crumb awake, Peg sleeps | A asks | A has the bun, and Crumb says the side; also in a mirrored World |
+| Crumb awake, Peg sleeps | A asks | A has the bun, and Crumb says the side and 50 Blocks; the same on a Guest's PC and in a mirrored World |
 | A has it, taken 200 s ago, Peg sleeps | A wakes Peg and hands it over | done, 1 Light less, Peg walks |
 | the same, 300.1 s ago | | Peg is awake, the bun is cold |
 | a World without a Peg | look at Crumb's list | no `ask.bun`; the request: `Changed` |

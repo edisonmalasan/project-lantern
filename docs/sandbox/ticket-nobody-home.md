@@ -203,6 +203,23 @@ Won when its health is 0 or all three kinds have counted. Both ways lead to the 
 | 3 | 1,400 | 467 | 2 | One comes in after the first thing has counted |
 | 4 | 1,866 | 622 | 2 | All in the air in a Slam: two on hooks, two on them. Four sit down once each |
 
+## Every line of text
+
+All stand in [the words of step 2](words-step-2.md#nobody-home).
+
+| Where | Keys | For whom |
+|---|---|---|
+| The door shuts | `home.name`, `home.start` | Whoever is in the fight, also who joins later |
+| A kind has counted | `home.likes_light`, `home.likes_table`, `home.likes_chair` | All in the fight. From the Boss Part that says so |
+| A Gust tips the thing whose turn it is | `home.tipped`, once in a fight. Counting that stops for any other reason has no line: you see it | All in the fight |
+| Refused | `refuse.home`; a shutter `refuse.protected.wall` | Who asked |
+| Lost | `home.again`; from a quarter on also `home.lost.quarter`, `.half`, `.most` | All in the fight |
+| Won, step 1 of section 7 | `home.won` | Everybody |
+| Step 2, as long as a body is in the way | `home.wait` | Whose body it is |
+| Step 3 | `home.yours` | Everybody, once. Not on opening |
+| Things | `item.house_nail`, `item.latchkey`, `item.house_door`, `_table`, `_chair`, `_bed`, `_chest`, `_lamp`, each with `.card` | |
+| The chair, the notebook | `help.sit`, `mob.nobody_home` | |
+
 ## Slices and proofs
 
 Write the failing example first. Each slice has its Host and Guest, a join and a reopening.
@@ -235,7 +252,7 @@ Write the failing example first. Each slice has its Host and Guest, a join and a
 | 2 | Going home with held Heal and the own bed: which ticket builds it? | Producer | With beds; until then the *Latchkey* waits |
 | 3 | House furniture: objects of its own, or a skin on the Timber ones? 16 pieces in many themes will come | Lead | A skin, if it can be said once for all themes |
 | 4 | May the request for using an object also say "sit"? | Lead | Yes, no new request |
-| 5 | Lines for waking and sitting down, *Latchkey*, House nail, six pieces, "not while the house fights" | Writer | – |
+| 5 | Lines for waking and sitting down, *Latchkey*, House nail, six pieces, "not while the house fights" | Writer | **Written:** [below](#every-line-of-text) |
 | 6 | Sounds for Fetch, the flying out, the tilt and the held breath: the [list](../sound-direction.md) has none | Sound Composer | – |
 | 7 | The set and the glow need a look at the warning colours, also inside a small room | Art Director | – |
 | 8 | To try first in play: 30 s alone, whether the stove alone is too slow, the Slam on the set, 3 a second in the tilt, 12 nails | whoever plays first | – |
