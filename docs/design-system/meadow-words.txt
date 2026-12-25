@@ -211,3 +211,39 @@ Image 3  meadow-hazel-1.png
 Use the third image as the exact silhouette and layout guide. Repaint that same landscape 1536 x 1024 game sprite sheet of eight separated parts. Keep the four leafy bushes across the bottom just as they are. Keep the four open fans of twigs in the upper row, including their many forks. Each fan joins at the foot as a single piece, with all its tips inside the frame. Keep or increase the generous spacing. At least 65 pixels of clear chroma background between every silhouette, including all the little tips. All eight pieces separate, completely surrounded by perfectly FLAT BRIGHT MAGENTA #ff00ff. No ground or shadows on the background.
 
 The correction to make is the colour of the four bare twig fans. Make the wood much cooler and MUCH less saturated, nearly grey. Use only very muted grey taupe #756f63, charcoal shadows #353530, and mushroom-grey highlights #a09784. Ink the outer contour in very dark blue-black #0b111b. Absolutely no golden, orange or rusty edges to twigs, no violet on the outlines. Keep the warm meadow greens in the four separate leafy tops at the bottom and the crisp pointed leaf shapes. The first image is the meadow these bushes grow in, the second is an example of our brushwork. Light is soft and neutral from upper left. No red, pink, violet or bright orange in any painted parts. No nuts, berries, flowers, other scenery, characters, words, frames or guides.
+
+Try 1  meadow-field-stone-1.png
+Built-in image_gen, opaque square
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-earth.png
+
+Paint a square, seamless, very quiet repeat texture, 2048 x 2048. One material fills the whole canvas, edge to edge. The material is FIELD STONE IN MOSS from the interior of a summer meadow bank. A vertical cut through 16 by 16 game Blocks, seen straight on. No surface. No horizon. No scene. Match the low contrast, all-over evenness, scale and short opaque marks of reference 3, the approved earth filling. This neighbouring material is made of softly rounded, worn grey stones with the spaces filled by muted grey-green moss. Take the warm grey stone colours from the Hill Ram's hooves in reference 2 and the softness of the land in reference 1.
+
+The stones are broad irregular rounded shapes half submerged in dense moss, loosely fitted together and mostly flush. Roughly 17 to 22 stones across the whole width, in a mix of smaller and larger ones dispersed randomly. No rows or courses, no masonry, no regular tiling inside the picture. Work in broad soft blunt overlapping brush dabs that turn in every direction. Fog the boundaries. The stones and moss are close in value. Grey river stone about #77766c with touches of #838074, patches of soft quiet olive moss #676e4c nestled between them. Very little relief. No grass stems, leaves, fine grit, distinct spots or detailed cracks. No black outlines, deep gaps, dark cavities, shadows or sharp highlights.
+
+Equally bright in every area, right up to every edge and corner. Neutral ambient light only, no light side or directional cast shadows. No gradients. Every local patch has the same mix and scale of stone and green. Quiet, without anything distinctive someone would find again. Each edge continues at its opposite as a seamless game texture. No symmetry. No ground line or sky, no roots, flowers, objects, figures, animals, writing, frame, guides or magenta background. No red, pink, violet or bright orange.
+
+Try 2  meadow-field-stone-2.png
+Built-in image_gen, opaque square
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-earth.png
+
+A square 2048 x 2048 seamless all-over repeat painting. ROUND field stones embedded in moss. Paint the whole square as a quiet material filling for an underground cut in a game, with the same subdued contrast and hand-painted surface as the third image. The first two images are a guide only to the brushwork. No objects or scenery from them.
+
+Hundreds of small, almost circular softly worn grey stones about the size of a thumbprint. Around sixteen stones across and sixteen down, in random places, not a grid. Every stone is nearly as TALL as it is WIDE. Scatter them evenly, giving each a different rotation. Round and irregular like lumpy potatoes, some rounded triangles or soft squares. Keep off any common tilt or slant. No long stones. The moss fills every space between them, climbing softly up over their edges. All over the square, gently vary the contours but never the density. No feature stone, no repeated groups. The same unremarkable texture everywhere, even at the edges and corners.
+
+Use a broad blunt round brush. DAB, turn, dab, lift. Short stubby moss and stone touches in ALL DIRECTIONS mixed together. No diagonal flow, no parallel strokes. Very quiet colours and very little contrast, soft warm grey stones #78766a and dull sage green moss #686f52, both equally bright. One flat overall value with a little shape from the paint. Even neutral diffuse ambient light everywhere. No side lighting. No dark lines or cracks, no shadows, no bright specks, no pattern of highlights, no vignette. The edges wrap perfectly in both directions. No leaves, flowers, grass blades, ground line, sky, people, animals, text, grid, frame, pink ground, red, violet or orange.
+
+Try 3  meadow-field-stone-3.png
+Built-in image_gen, opaque square
+Image 1  meadow-master.png
+Image 2  hill-ram-master.png
+Image 3  meadow-earth.png
+
+Square seamless texture of very quiet, moss-bound round fieldstones. 2048 x 2048. A game material filling every pixel. In reference 3, change the brown earth into soft muted grey-green moss, densely studded with round grey fieldstones. Keep that same SHORT mixed brush touch, the same subdued lightness and close values. The game world and hand-painted style are shown in references 1 and 2. Only the material goes in this painting. No scenery.
+
+Imagine many softly worn, irregular rounded stone knobs half hidden by the moss. A few neighbour stones together, a little moss, another stone, then a few nestled close. Cover the square very evenly with a natural, UNORDERED scattering in every direction. An average rock is one sixteenth of the picture across. Some half that size, some a little bigger. No rows, no stripes, absolutely no diagonal marches of stones. No outstanding individual or group. Rub the moss into every gap. Soft edges with occasional round-ended, broad brush touches, like opaque gouache. Vary the hand continually. Upright stroke, little curve, horizontal stroke, a dab like a coin, a turn to the left, one to the right. No grain or slant.
+
+Weathered grey #79786c field stones, moss #6a704e with very faint dabs of light sage. Softest possible value changes. Uniform diffuse ambient illumination all over, every part just as light and busy as every other part. No top, no down, no side light, no outline, no dark holes or cracks, no isolated spots, no shine. No distinct blades or flowers. Designed to repeat so each side wraps to its opposite. No perspective, horizon, walls, background, grid, frame, figures, animals, objects, writing or magenta. No red, pink, violet or bright orange.

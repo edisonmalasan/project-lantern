@@ -210,6 +210,14 @@ The [cutout checks above](#the-far-view-and-the-oak) apply to the plants and bur
 
 Try 1, 1536 × 1024. Twelve separate stalks. Each flower has a front view and a turned one, in white, pale blue and pale yellow. The second row has three seed heads and three blades. Plant the flowers at y = 371 and the grass near y = 952, hiding the cut ends in the drawn turf. Bend each from its own foot. The narrowest gap is 44 pixels. The nearest danger is Snare at 8.21. No pixel is within 8.
 
+**Art Director PASS.** At 77 pixels per Block, start at 15% scale. The flowers stand 36 to 43 pixels high and the tallest grass 81. Plant small groups with open grass between them, behind the turf and players. The daylight crop stayed 9.92 from Snare. Under the simulated warm lamp the front yellow flower came within 7.79. When cutting, the Artist should mix that flower 15% towards its own luminance in linear RGB before lighting. After 8-bit rounding that flower stayed at least 8.35 away across two scales, five angles and 66 light levels. The closest of the six was then the centre of the white flower at 8.10. Check again in the final scene.
+
 ### 7. [Hazel and bushes](meadow-hazel.png)
 
 Try 2, 1536 × 1024. Four fans of stems above four crowns, paired by column. Leave the foot of each fan in the turf and hang the leaves over the forks. The second fan reaches up to the right and the fourth to the left. Try 1 had a twig highlight only 7.06 from Snare. Cooler wood cleared it. Use `alone` for a stray pixel. The narrowest gap is 46 pixels. The nearest danger is Snare at 10.23. No pixel is within 8.
+
+**Art Director PASS.** Use `alone` to discard the pixel at (661, 165). The reviewer tested stills with the leaves at -5, 0 and 5 degrees. At 35% scale the second fan shows when its crown leans left. Use 30% for that fan and 35% for the other parts. From each foot, place the bottom centre of the crown (y = 860) right and up by these screen pixel pairs in order, (0, 7), (7, 14), (0, 5), (4, 9).
+
+### 3. [Field stone in moss](meadow-field-stone.png)
+
+Try 2, 1254 × 1254. A filling for 16 × 16 Blocks. The first and third tries have a strong diagonal grain. The second has rounder stones and the most even light, from 50.1 to 50.6 across 36 fields. Some moss still slants up to the right. After `closed` in [meadow-ground.mjs](tools/meadow-ground.mjs) overlaps 94 pixels, three repeats show no straight seam or conspicuous landmark. Mean lightness steps across the horizontal and vertical wraps are 0.35 and 0.42, against 0.37 and 0.40 inside. The colour check is the same before and after closing. The nearest danger is Slam at 20.70. No pixel is within 8.
