@@ -89,8 +89,8 @@ namespace Lantern.Tests.Rules
 
         private static IEnumerable<byte> Part(byte[] record) => BitConverter.GetBytes(record.Length).Concat(record);
 
-        /// <summary>What versions 4 and 5 added, with nothing in it: to a World, and to a character.</summary>
-        private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).ToArray(),
+        /// <summary>What versions 4 to 7 added, with nothing in it: to a World, and to a character.</summary>
+        private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray(),
             NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4]).ToArray();
 
         private static byte[] Closed(byte[] bytes)
@@ -196,7 +196,7 @@ namespace Lantern.Tests.Rules
             }
 
             byte[] backup = disk.Files[Main + ".bak"];
-            disk.Files[Main + ".bak"] = FromVersion(backup, 7);
+            disk.Files[Main + ".bak"] = FromVersion(backup, 8);
             Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
 
             foreach (string name in disk.Files.Keys.ToArray())
@@ -692,7 +692,7 @@ namespace Lantern.Tests.Rules
                 var saves = new Saves(disk);
                 SavedCharacter mine = saves.OpenCharacter(Id).It;
                 // Something is behind what this version knows, as rule 6 says.
-                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 7, 1, 2, 3);
+                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 8, 1, 2, 3);
                 int steps = disk.Steps.Count;
 
                 Refused(SaveRefusal.NewerGame, () => saves.OpenCharacter(Id), ending);
@@ -992,7 +992,7 @@ namespace Lantern.Tests.Rules
             string name = Id.ToString("N") + ".world";
             byte[][] parts = saved.World.Chunks.Select(chunk => saved.World.Pack(chunk)).Select(part => BitConverter.GetBytes(part.Length).Concat(part).ToArray()).ToArray();
             byte[] file = disk.Files[name];
-            byte[] nothingElse = new byte[2 + 2 + 4 + 1].Concat(NoFinds).ToArray(); // no visits, the sky from row 0, no objects, no Plan, no finds, nothing loose, no last lamps, the ground from row 0, no fixed places
+            byte[] nothingElse = new byte[2 + 2 + 4 + 1].Concat(NoFinds).ToArray(); // no visits, the sky from row 0, no objects, no Plan, no finds, nothing loose, no last lamps, the ground from row 0, no fixed places, the first hour, no bosses
             IEnumerable<byte> start = file.Take(file.Length - 4 - nothingElse.Length - parts.Sum(part => part.Length));
             Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).Concat(nothingElse).ToArray()), "This is how a World is written.");
 

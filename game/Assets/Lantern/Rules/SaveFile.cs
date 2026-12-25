@@ -23,12 +23,14 @@ namespace Lantern.Rules
     /// in a World what each character has found and what lies loose.
     /// Version 5 has, in a World, the lamps that each character touched last.
     /// Version 6 has, in a World, its lowest ground and its fixed places. Older ones are the Sunk City everywhere.
+    /// Version 7 has, in a World, the time of its clock, what lasts of its bosses, and the ground where a boss fought that has
+    /// not gone back yet. Older ones begin with their first Bright, and nobody was beaten there.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 6;
+        private const byte Version = 7;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         /// <summary>
@@ -144,7 +146,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// All of a World but its Blocks, as it is now: the visits, the sky, the objects, the Plan, the finds, what lies
-        /// loose, the last lamps and the lands. It must be of the same moment as the Blocks, or something could be both on
+        /// loose, the last lamps, the lands, the hour and the bosses. It must be of the same moment as the Blocks, or something could be both on
         /// the ground and in a bag.
         /// </summary>
         public static byte[] RestOf(SavedWorld world)
@@ -161,6 +163,9 @@ namespace Lantern.Rules
             WritePart(writer, world.Loose.Pack());
             WritePart(writer, world.Lamps.Pack());
             world.World.WriteLands(writer);
+            writer.Write(world.Clock.Time);
+            WritePart(writer, world.Bosses.Pack());
+            world.Bosses.WriteGrounds(writer);
             return bytes.ToArray();
         }
 
@@ -285,6 +290,12 @@ namespace Lantern.Rules
                 world.ReadLands(reader);
             else
                 world.MakeAllSunkCity();
+            if (version >= 7)
+            {
+                saved.Clock.StartAt(reader.ReadDouble());
+                saved.Bosses.Unpack(ReadPart(reader));
+                saved.Bosses.ReadGrounds(reader, world, saved.Objects, saved.Loose);
+            }
             return saved;
         }
 

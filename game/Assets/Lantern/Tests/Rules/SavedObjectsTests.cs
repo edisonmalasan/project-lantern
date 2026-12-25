@@ -37,7 +37,7 @@ namespace Lantern.Tests.Rules
 
         /// <summary>How a World's file ends in which nobody has found or touched anything and nothing lies loose, before the check number.</summary>
         private static readonly byte[] NoFinds = new[] { new WorldFinds().Pack(), new LooseItems().Pack(), new LastLamps().Pack() }
-            .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part)).Concat(new byte[3]).ToArray();
+            .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part)).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray();
 
         /// <summary>Where the Plan ends in such a file. Each fixed place behind it has 9 bytes.</summary>
         private static int EndOfPlan(byte[] file, int places = 0) => file.Length - 4 - NoFinds.Length - 9 * places;

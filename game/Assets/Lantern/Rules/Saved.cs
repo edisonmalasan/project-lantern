@@ -87,6 +87,7 @@ namespace Lantern.Rules
             World = world ?? throw new ArgumentNullException(nameof(world));
             Packed = new PackedWorld(world);
             Objects = new WorldObjects(world);
+            Bosses = new WorldBosses(Clock);
         }
 
         /// <summary>What each character has found in it.</summary>
@@ -100,6 +101,12 @@ namespace Lantern.Rules
 
         /// <summary>Where each character wakes: Waking.Place.</summary>
         public readonly LastLamps Lamps = new LastLamps();
+
+        /// <summary>What hour it is there. The Host lets it pass while the World is open.</summary>
+        public readonly WorldClock Clock = new WorldClock();
+
+        /// <summary>What lasts of its bosses. Give it to WorldHost.</summary>
+        public readonly WorldBosses Bosses;
 
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
