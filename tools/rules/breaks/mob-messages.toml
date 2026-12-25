@@ -253,10 +253,10 @@ old = 'isNear, loose, its, feet'
 new = 'isNear, loose, feet, feet'
 
 [[break]]
-name = "it falls below the thief's feet"
+name = "it falls below the mob's feet"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'thief.Y - Mob.Of(thief.Kind).Height / 2'
-new = 'thief.Y - Mob.Of(thief.Kind).Height'
+old = 'mob.Y - mob.Line.Height / 2'
+new = 'mob.Y - mob.Line.Height'
 
 [[break]]
 name = "whoever moves a thief empties its hands"
@@ -432,8 +432,8 @@ new = ''
 [[break]]
 name = "it may fall into the ground by a hair"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'Mob.Of(thief.Kind).Height / 2 + Body.Touch'
-new = 'Mob.Of(thief.Kind).Height / 2'
+old = 'mob.Line.Height / 2 + Body.Touch'
+new = 'mob.Line.Height / 2'
 
 [[break]]
 name = "a Mob is gone for no reason"

@@ -21,14 +21,14 @@ new = ";"
 [[break]]
 name = "a gate stops it"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = " && !(target.On == HitOn.Mob && IsGuarded(target.Number, from))"
+old = " || target.On == HitOn.Mob && IsGuarded(target.Number, from)"
 new = ""
 
 [[break]]
 name = "it looks again before each hit"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "BodyOf(target, owner) != null && "
-new = ""
+old = 'BodyOf(target, owner) == null || target'
+new = 'target'
 
 [[break]]
 name = "it goes with the bag"

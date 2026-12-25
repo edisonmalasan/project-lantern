@@ -372,6 +372,7 @@ namespace Lantern.Rules
             jelly.Gone(mob);
             sands.Remove(mob);
             MobStops.Gone(mob);
+            mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
         }
 

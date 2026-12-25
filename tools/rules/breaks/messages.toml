@@ -1034,12 +1034,8 @@ new = '            EndThreadsOnWhatIsGone();'
 [[break]]
 name = "a Chunk comes without what lies in it"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = '''
-                        foreach (int id in loose.IdsIn(chunk))
-'''
-new = '''
-                        foreach (int id in loose.IdsIn(new Chunk(-1, -1)))
-'''
+old = 'loose.IdsIn(chunk).Where(id'
+new = 'loose.IdsIn(new Chunk(-1, -1)).Where(id'
 
 [[break]]
 name = "what came with a Chunk is not remembered"
@@ -1060,14 +1056,14 @@ new = '                        guest.Send'
 [[break]]
 name = "things go to who has not got the Chunk"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'lies && (guest.IsOfTheHost || guest.Has(chunk))'
-new = 'lies'
+old = 'loose.IsThereFor(id, player) && (guest.IsOfTheHost || guest.Has(chunk))'
+new = 'loose.IsThereFor(id, player)'
 
 [[break]]
 name = "the Host does not hear what lies loose"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'lies && (guest.IsOfTheHost || guest.Has(chunk))'
-new = 'lies && guest.Has(chunk)'
+old = 'loose.IsThereFor(id, player) && (guest.IsOfTheHost || guest.Has(chunk))'
+new = 'loose.IsThereFor(id, player) && guest.Has(chunk)'
 
 [[break]]
 name = "what goes is told to everybody"
@@ -1085,23 +1081,21 @@ new = 'else if (guest.Loose.Remove(id) && false)'
 name = "the Host does not see what lay there before"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-            foreach (int id in loose.Ids)
-                if (guest.Loose.Add(id))
-                    guest.Send(About(id));
+                if (loose.IsThereFor(id, player) && guest.Loose.Add(id))
 '''
-new = ''
+new = '''
+                if (false)
+'''
 
 [[break]]
 name = "the Host sees twice what lay there"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-                if (guest.Loose.Add(id))
+                if (loose.IsThereFor(id, player) && guest.Loose.Add(id))
                     guest.Send(About(id));
-            TellAllThatStands(guest);
 '''
 new = '''
                 guest.Send(Gone(id));
-            TellAllThatStands(guest);
 '''
 
 [[break]]
@@ -1141,6 +1135,7 @@ old = '''
             TellAllThreads(guest);
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
 '''
@@ -1150,6 +1145,7 @@ new = '''
             TellAllThreads(guest);
             TellAllBosses(guest);
             TellAllTaken(guest);
+            TellAllBalls(guest);
             ComesToLife(guest);
 '''
 
@@ -1216,7 +1212,7 @@ new = '(int)asked.There.Y'
 name = "nobody lets it fly"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-            if (id != 0)
+            if (id != 0 && mouse == null)
                 Thrown?.Invoke(asked.Player, id, toX, toY);
 '''
 new = ''
@@ -1224,12 +1220,8 @@ new = ''
 [[break]]
 name = "nothing flies"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = '''
-            if (id != 0)
-                Thrown'''
-new = '''
-            if (id >= 0)
-                Thrown'''
+old = 'if (id != 0 && mouse == null)'
+new = 'if (mouse == null)'
 
 [[break]]
 name = "one picks up from far away"
@@ -1247,7 +1239,7 @@ new = '!asked.There.Reaches(loose.At(id))'
 name = "what is gone is picked up"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-            if (loose[id].IsNothing)
+            if (!loose.IsThereFor(id, asked.Player))
                 refusal = Refusal.NothingThere;
             else if'''
 new = '            if'
@@ -1446,10 +1438,10 @@ new = '''
 name = "a throw does not show"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
-                writer.Write(toY);
+                    writer.Write(whom);
             }, Moving.InBag(bagPlace));'''
 new = '''
-                writer.Write(toY);
+                    writer.Write(whom);
             });'''
 
 [[break]]

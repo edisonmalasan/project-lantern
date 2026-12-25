@@ -37,8 +37,8 @@ new = 'if (!placed)'
 [[break]]
 name = "too far, it steams at once"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = 'else if (Away(owner.Body) > Kind.Leash)'
-new = 'else if (Away(owner.Body) > 1000f)'
+old = 'else if (Away(owner.Body) > Kind.Leash && errand?.Friend == null)'
+new = 'else if (Away(owner.Body) > 1000f && errand?.Friend == null)'
 
 [[break]]
 name = "it jumps what is in the way"
@@ -170,8 +170,8 @@ new = 'if (order?.Until <= -1)'
 [[break]]
 name = "steam ends the order"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = "placed = true;\n            Steams++;\n            order = null;"
-new = "placed = true;\n            Steams++;"
+old = "placed = true;\n            Steams++;\n            Target = null;\n            order = null;"
+new = "placed = true;\n            Steams++;\n            Target = null;"
 
 [[break]]
 name = "steam ends the headbutt"
@@ -201,8 +201,8 @@ new = 'Find(mobs, gone) is Body still'
 [[break]]
 name = "trotting is behind your back"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '(owner.FacesLeft ? 1 : -1) * Kind.TrotsBehind'
-new = '(owner.FacesLeft ? -1 : 1) * Kind.TrotsBehind'
+old = '(owner.FacesLeft ? 1 : -1) * (Kind.TrotsBehind'
+new = '(owner.FacesLeft ? -1 : 1) * (Kind.TrotsBehind'
 
 [[break]]
 name = "near you it stands"
@@ -231,8 +231,8 @@ new = 'Kind.Sight : Kind.Sight)'
 [[break]]
 name = "the nearest one"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = 'if (away < best && away'
-new = 'if (away'
+old = '(away < best && isTaken == nearestIsTaken ||'
+new = '(isTaken == nearestIsTaken ||'
 
 [[break]]
 name = "only what you see"
@@ -301,8 +301,8 @@ new = ''
 [[break]]
 name = "boiling it does not fight"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = 'whistlesUntil == null ? Choose(world, owner.Body, mobs, now) : null;'
-new = 'Choose(world, owner.Body, mobs, now);'
+old = 'whistlesUntil == null && errand?.First != true'
+new = 'errand?.First != true'
 
 [[break]]
 name = "not kicked, it cools down"
@@ -408,9 +408,9 @@ new = 'if (false)'
 name = "one for a player"
 file = "game/Assets/Lantern/Rules/Helper.cs"
 old = '''
-Remove(owner);
-            helper = new'''
-new = 'helper = new'
+            Remove(owner);
+            for (int number'''
+new = '            for (int number'
 
 [[break]]
 name = "only in the hand it comes out"
@@ -461,7 +461,7 @@ new = ')'
 [[break]]
 name = "the order is given"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = 'helper.Order(spot, now);'
+old = 'one.Order(spot, now);'
 new = ''
 
 [[break]]

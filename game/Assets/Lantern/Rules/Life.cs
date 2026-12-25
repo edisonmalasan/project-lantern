@@ -12,7 +12,9 @@ namespace Lantern.Rules
         /// <summary>A bee that was sent out.</summary>
         Bee = 3,
         /// <summary>The Host says so by itself, such as when the time in a Snare is up.</summary>
-        Host = 4
+        Host = 4,
+        /// <summary>A ball that Still Coming has thrown.</summary>
+        Ball = 5
     }
 
     /// <summary>Against what Armour is asked to help.</summary>
@@ -49,6 +51,8 @@ namespace Lantern.Rules
         public static HurtBy Mob(int mob, MobState it, bool isHeavy = false) => new HurtBy(HurtOf.Mob, mob, it.Since, (byte)(isHeavy ? 1 : 0));
         public static HurtBy Boss(int boss, int attack, byte part = 0) => new HurtBy(HurtOf.Boss, boss, attack, part);
         public static HurtBy Bee(int bee) => new HurtBy(HurtOf.Bee, bee, 0, 0);
+        /// <summary>ball is its number in WorldGuest.Balls.</summary>
+        public static HurtBy Ball(int ball) => new HurtBy(HurtOf.Ball, ball, 0, 0);
         /// <summary>Only the Host says so. From a Guest it counts for nothing.</summary>
         public static HurtBy Host => new HurtBy(HurtOf.Host, 0, 0, 0);
 

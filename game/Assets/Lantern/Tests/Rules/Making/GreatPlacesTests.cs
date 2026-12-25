@@ -384,6 +384,15 @@ namespace Lantern.Tests.Rules
                 Assert.IsFalse(mine.Plan.Ways.Any(way => !way.IsShaft && way.Space.Y == 79 && (way.Space.X - 16) / 48 == slot), $"{mine.Of}: no crossing besides the lift");
             }
             Assert.AreEqual(2, mines.Select(mine => (LiftOf(mine).Space.X - 16) / 48 - mine.Chamber.Slot).Distinct().Count());
+            Assert.IsTrue(mines.Any(mine => (LiftOf(mine).Space.X - 16) / 48 > mine.Chamber.Slot && MayHaveItsLiftOnTheLeft(mine)),
+                "on the right, though the left half could have it as well");
+        }
+
+        // The mine as it stands, whichever way round that is.
+        private static bool MayHaveItsLiftOnTheLeft(Place mine)
+        {
+            Chamber over = mine.Beside(mine.Chamber.Slot);
+            return !over.IsSmallRoom && !mine.All.Any(cell => "wopH".Contains(cell.Letter) && cell.Spot.X >= over.Middle - 1 && cell.Spot.X <= over.Middle + 2);
         }
 
         // Only at its two ends, in the middles of its halves, by the lift, and down to the Mother Lode.
@@ -423,6 +432,18 @@ namespace Lantern.Tests.Rules
             Assert.Greater(lodes.Select(lode => lode.Chamber.Slot).Distinct().Count(), 8);
             Assert.IsTrue(lodes.Any(lode => lode.Beside(lode.Chamber.Slot, 0).Kind == ChamberKind.MineGallery), "the mine's other half may have it");
             Assert.AreEqual(2, lodes.Select(lode => lode.IsFlipped).Distinct().Count());
+        }
+
+        // Rare: without the rule it is one World in the first 76. MeadowGroundTests keeps a hundred.
+        [Test]
+        public void TheMotherLodeIsNeverUnderTheLamplightersRoom()
+        {
+            for (int seed = 1; seed <= 100; seed++)
+            {
+                WorldPlan plan = MeadowGroundTests.Make(seed).Plan;
+                int slot = plan.Chambers.Single(chamber => chamber.Kind == ChamberKind.MotherLode).Slot;
+                Assert.IsFalse(ChamberAt(plan, slot, 0).IsSmallRoom, $"seed {seed}");
+            }
         }
 
         [Test]

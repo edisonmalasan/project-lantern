@@ -43,7 +43,8 @@ namespace Lantern.Rules
                 return HitRefusal.TooFar;
             if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false) != null)
                 return HitRefusal.NothingThere;
-            helper.Order(spot, now);
+            foreach (Helper one in Helpers.AllOf(player))
+                one.Order(spot, now);
             made.Planted = true;
             return HitRefusal.None;
         }

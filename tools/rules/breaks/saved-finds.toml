@@ -434,9 +434,13 @@ new = 'true'
 [[break]]
 name = "nothing moves"
 file = "game/Assets/Lantern/Rules/LooseItems.cs"
-old = '''            loose.Spot = spot;
+old = '''
+                return;
+            loose.Spot = spot;
 '''
-new = ''
+new = '''
+                return;
+'''
 
 [[break]]
 name = "something gone is moved"

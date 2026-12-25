@@ -153,12 +153,6 @@ old = 'SideNearer = 105'
 new = 'SideNearer = 90'
 
 [[break]]
-name = 'nothing over a way down'
-file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
-old = 'return !HasWayDown(x) && (kind'
-new = 'return (kind'
-
-[[break]]
 name = 'only on its ground'
 file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
 old = 'ground == BlockKind.Snow || ground == BlockKind.FrozenSoil'

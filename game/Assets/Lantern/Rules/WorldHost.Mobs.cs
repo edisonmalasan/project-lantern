@@ -40,8 +40,7 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
-            bool coinsOnly = MobDrops.LeavesCoinsOnly(byHelper, it.Room, Everybody().Where(guest => guest.Seen.HasValue)
-                .Select(guest => new PlayerThere(guest.Seen.Value, default, guest.Still.HasStoodStill)));
+            bool coinsOnly = LeavesCoinsOnly(it, byHelper);
             GiveBack(mob);
             foreach (int player in takingPart.Distinct().ToList())
             {
@@ -57,6 +56,9 @@ namespace Lantern.Rules
             }
             Remove(mob, MobEnd.Beaten);
         }
+
+        private bool LeavesCoinsOnly(MobState it, bool byHelper) => MobDrops.LeavesCoinsOnly(byHelper, it.Room, Everybody()
+            .Where(guest => guest.Seen.HasValue).Select(guest => new PlayerThere(guest.Seen.Value, default, guest.Still.HasStoodStill)));
 
         // All of it is theirs in this step: in their bag, or owed if there is no room.
         private static void Takes(Guest guest, Loot loot)
@@ -92,7 +94,7 @@ namespace Lantern.Rules
             int acorns = oak.Shake(rolls);
             if (acorns == 0)
                 return;
-            loose.Add(new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y - Mob.Of(ram.Kind).Height / 2 + Body.Touch));
+            loose.Add(new Stack(ItemKind.Acorn, acorns), FeetOf(ram));
         }
 
         /// <summary>This Button Thief grabs at this player. True if it got something: say so to its ThiefMind.</summary>
@@ -112,7 +114,7 @@ namespace Lantern.Rules
             MobState thief = MobsThere[mob];
             if (!(OwnerOf(mob) is Guest owner))
                 return;
-            Spot feet = FeetOf(owner), its = InTheWorld(thief.X, thief.Y - Mob.Of(thief.Kind).Height / 2 + Body.Touch);
+            Spot feet = FeetOf(owner), its = FeetOf(thief);
             bool isNear = owner.Seen is Body seen && MobSpawning.IsNear(seen, new Body(thief.X, thief.Y, 0, 0));
             Thefts.GiveUp(mob, isNear, loose, its, feet);
             IsGivenBack(mob, owner);
@@ -145,6 +147,8 @@ namespace Lantern.Rules
         // Where they stand. Somebody the Host has not seen has not been robbed.
         private Spot FeetOf(Guest guest) => guest.Seen is Body seen ? InTheWorld(seen.X, seen.Y - seen.Height / 2 + Body.Touch) : default;
 
+        private Spot FeetOf(MobState mob) => InTheWorld(mob.X, mob.Y - mob.Line.Height / 2 + Body.Touch);
+
         private Spot InTheWorld(float x, float y) => new Spot(
             (int)Math.Max(0, Math.Min(world.Width - 1, Math.Floor(x))), (int)Math.Max(0, Math.Min(world.Height - 1, Math.Floor(y))));
 
@@ -160,6 +164,7 @@ namespace Lantern.Rules
             MobsThere.Remove(mob);
             mobPulledAt.Remove(mob);
             oaks.Remove(mob);
+            rolled.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
             ForgetTarget(mob);
             foreach (Guest guest in Everybody())
@@ -212,7 +217,10 @@ namespace Lantern.Rules
                 if (!guest.Mobs.TryGetValue(mob, out MobState told))
                 {
                     if (IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, 0))
+                    {
                         TellMob(guest, mob);
+                        TellRolled(guest, mob);
+                    }
                 }
                 else if (isTime && !MobsThere[mob].IsWhere(told))
                     moved.Add(mob);

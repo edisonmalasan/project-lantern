@@ -303,8 +303,11 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
-        /// <summary>Throws so many from this place of the bag towards a place. Not a favourite.</summary>
-        public Refusal Throw(int bagPlace, int count, float toX, float toY, Body player)
+        /// <summary>
+        /// Throws so many from this place of the bag towards a place. Not a favourite. friend: at whom this player points
+        /// while their Button Mice are out (Mice.FriendAt, FriendToward). Then a free mouse brings it there, and else it flies.
+        /// </summary>
+        public Refusal Throw(int bagPlace, int count, float toX, float toY, Body player, int? friend = null)
         {
             Thing thing = Seen(bagPlace);
             if (!IsIn || thing == null || count < 1 || character.Bag.IsFavourite(bagPlace))
@@ -316,6 +319,9 @@ namespace Lantern.Rules
                 writer.Write((ushort)Math.Min(count, character.Bag[bagPlace].Count));
                 writer.Write(toX);
                 writer.Write(toY);
+                writer.Write(friend.HasValue);
+                if (friend is int whom)
+                    writer.Write(whom);
             }, Moving.InBag(bagPlace));
             return Refusal.None;
         }
@@ -433,7 +439,7 @@ namespace Lantern.Rules
                 Follow(Messages.ReadRest(reader));
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
                 && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfFinds(kind, reader)
-                && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader))
+                && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader))
                 HearOfBosses(kind, reader);
         }
 

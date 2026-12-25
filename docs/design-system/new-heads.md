@@ -2,11 +2,11 @@
 
 For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](README.md#the-players-mask-flame-and-hands). The approved sketch is number 1 in [mask-or-hair.html](../concepts/heads/mask-or-hair.html), its code in `docs/concepts/heads/source/`.
 
-**Order:** sheet 1, PASS by the Art Director, **a look by the user**, then sheet 2, then everything else.
+**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). Next, show the hands and fire in motion before cutting the parts for Unity.
 
 ## Sheet 1: the four, standing
 
-**PASS by the Art Director, 2026-12-24:** `pictures/heads-1.png`, branch `art/masks-sheet-1`, 65e6e77. **Now it waits for the user's look;** sheet 2 does not begin before that. What follows is the brief it was drawn from.
+**PASS by the Art Director, 2026-12-24.** [Sheet 1](pictures/heads-1.png), branch `art/masks-sheet-1`, 65e6e77. What follows is the brief it was drawn from.
 
 One picture of 1920 x 1080. All at game size: 77 pixels for a Block, the figure at 0.8.
 
@@ -40,6 +40,106 @@ I looked at it at game size on all six grounds. The players are seen on every on
 - Eyes at rest are a little stern already, so "fierce" must be clearly another shape. The hand's distance from the middle of the body, measured in the leaning poses (standing: 0.44).
 - Two masks with each other's flame, to prove that they can be chosen freely.
 - One brow plate in its three widths on the four masks, and one hat, to prove the rule about what is worn. More are not drawn now.
+
+### Sheet 2 is drawn, 2026-12-25
+
+Three pictures, 1920 x 1080. One command draws them again and prints every number below, in about two minutes: `node docs/design-system/tools/heads-sheet-2.mjs` (add `poses`, `states`, `twice` or `numbers` for one part). Sheet 1 still comes out byte for byte the same.
+
+- `pictures/heads-2-poses.png`: the nine other poses and the gap of 1 Block, all four, game size.
+- `pictures/heads-2-states.png`: 5, 3 and 1 flames; roofs of 2 and 1.5 Blocks; Ghosts and half revived, in the cave and on snow; changed flames; the plate; the hat; every mask with every flame as a black shape.
+- `pictures/heads-2-twice.png`: attack, gap and Ghosts twice as large, and the five pairs of eyes.
+
+**Measured**
+
+| What | Result |
+|---|---|
+| Nearest to a danger's colour, fire and mask, all three pictures | Wick to a Snare **12.1** (at least 12). Reed 13.3, Tallow 13.1, both to a Snare. Glim **9.9** to a Toll, as in sheet 1 (10.0). To Slam and Sweep nobody comes nearer than 17.8 |
+| Eyes at game size, high x wide in pixels, the smaller eye | At rest 8 x 3, fierce 6 x 5, wide 9 x 5, soft 6 x 5, hurt 6 x 4. At least 5 x 3 everywhere |
+| Highest point at 5, 3 and 1 flames, in Blocks | Wick 1.49, 1.36, 1.23; Reed 1.89, 1.69, 1.48; Tallow 1.13, 1.08, 1.01; Glim 1.29, 1.21, 1.12 |
+| Roof of 2 Blocks | Nobody ducks |
+| Roof of 1.5 Blocks | Only Wick (1.49 to 1.47) and Reed (1.89 to 1.47) duck, and both fit without being cut off |
+| Gap of 1 Block: mask, fire | Wick 0.69, 0.84; Reed 0.90, 0.99; Tallow 0.60, 0.73; Glim 0.69, 0.88. All fit |
+| Hat | 0.23 to 0.24 Blocks high; 87 to 100% of the fire's outline stays (at least two thirds) |
+| Brow plate | Hides 19 to 26% of the mask, nothing of the fire |
+
+**The tip of the foremost hand, forward from the middle of the body, in Blocks** (the hit box reaches 0.4)
+
+| | Standing | Attack | Gap | If an arm were stretched straight forward: running, dashing or in the gap |
+|---|---|---|---|---|
+| Wick | 0.36 | 0.53 | 0.57 | 0.54, 0.67, 0.67 |
+| Reed | 0.37 | 0.55 | 0.61 | 0.56, 0.71, 0.71 |
+| Tallow | 0.36 | 0.52 | 0.54 | 0.53, 0.64, 0.64 |
+| Glim | 0.37 | 0.54 | 0.58 | 0.55, 0.68, 0.68 |
+
+**How it is made** (`art/mask-art.js`)
+- **Wind** (`flow`): the tongues turn towards a direction, the tip most, the root not at all. Fire that is blown back goes over the head, never under the chin.
+- **Ducking** (`under`): shorter and leaning back at the same time, and only as far as it must.
+- **Eyes:** at rest a tall drop; fierce low and cut off aslant towards the nose; hurt the other way round; soft half closed; wide round.
+- **A Ghost's smoke** has a darker breath under it. Pale smoke alone was gone in front of snow.
+
+**Where a rule was not met, or only just**
+- **The plate** is at one height on all masks, because they share the brow and the temples. Its ends at the temples reach below the upper third of every mask, and on Reed's long mask the whole plate lies below it. By area it stays under a third everywhere. Question for the Art Director: is the rule meant by area?
+- **The hat** alone is 1.16 masks wide. With its feather it is 1.31, over the 1.2. Question for the Art Director: does what hangs at the temple count?
+- **Glim's 9.9 to a Toll** is unchanged from sheet 1. The rule of 12 names only Wick and the Snare.
+- **Your own thread begins at the hand**, and that can be outside the hit box, up to 0.21 Blocks when bent forward (Reed) and 0.31 with an arm stretched forward, so perhaps inside a wall. **Answered by the Lead Programmer, 2026-12-25:** the thread's picture begins at the hand as long as nothing solid lies between the middle of the body and the hand. Otherwise it begins where that line leaves the hit box. This is the picture only, the same for your own and your friends' figures. The rules keep measuring from the middle of the body.
+- Everything here stands still. How the fire ducks, trails and comes up again is only seen when it moves.
+
+## Sheet 2 verdict
+
+**PASS for sheet 2**, Art Director, 2026-12-25, `9646344a`. I checked the two [revised poses](pictures/heads-2-poses.png) at game size on all four players and repeated the hand count. In Swing I can see where the Tether starts beside the face. Even Tallow's wide mask leaves the fist clear. In Run a strip of coat or air separates the open hand from the blade. Keep the Artist's angles below. My first suggestions exposed more of the hands but still left the outlines touching.
+
+**Scope.** This passes the still drawings. Motion and Unity remain untested. The Lead Programmer settled the wall case above. Use `Hand` for the start of your own thread, `Heart` where a friend's thread takes hold and the ember for a Ghost.
+
+### First look, since resolved
+
+**RETURN for two poses**, Art Director, 2026-12-25, `8b947c9c`. I looked at the poses and [states](pictures/heads-2-states.png) at game size, then checked the [details](pictures/heads-2-twice.png). The [hand rule](README.md#the-players-mask-flame-and-hands) says the hand must stay visible. Fix the swing first.
+
+1. **Swing.** The mask hides the raised hand. The only clear grip is the one on the blade. Move the raised fist clear of the face on all four figures so I can point to where the Tether begins. Keep the eyes clear. Try `arms[0] = [112, 126]` in the sheet's swing pose.
+2. **Run.** The open hand disappears into the blade and the other fist. Give it a separate outline above the blade. Try `arms[0] = [-88, -60]` in the sheet's run pose.
+
+**How I checked.** I drew each pose twice at its place on the sheet, leaving out just the back hand the second time. I counted pixels where any RGB channel changed by at least 16 out of 255. The count helps locate a hidden hand. Judge the result by eye.
+
+| Pose | Wick | Reed | Tallow | Glim |
+|---|---:|---:|---:|---:|
+| Swing as drawn | 0 | 0 | 7 | 0 |
+| Swing with the suggested angles | 85 | 58 | 54 | 54 |
+| Run as drawn | 16 | 14 | 9 | 9 |
+| Run with the suggested angles | 88 | 59 | 66 | 61 |
+
+I tried the angles in memory only. The Artist chooses the final ones. **For the next look**, draw the poses again at game size and update the hand measurements. Leave the shared lamp poses alone. No need to redo the other two pictures if they are unchanged.
+
+**The rest passes as still drawings.** All four masks and both eyes stay clear in the one-Block gap, even Reed with the fire at 0.99 Blocks. The fierce eyes slope inwards and read differently from the tall drops at rest. I can tell the four flames apart at the last flame and on other masks. The smoke holds on snow. Halfway back, the Ghost has fire again and the eyes are still dark.
+
+**Answers for the Artist**
+
+- **Brow plate.** Measure the third by area covered, with the band on the brow. Reed's high point makes a horizontal cut misleading. The 19–26% here passes. Keep both eyes, their dark surround and the bright outline from the temples down clear.
+- **Hat.** Count the crown and brim against 1.2 mask widths. A thin feather fixed at one temple may reach past that. Count it when checking how much fire remains visible. Even Tallow keeps 87%, above two thirds.
+- **Glim.** Keep the blue. The minimum of 12 applies to Wick's gold against the Snare's orange. Glim's 9.9 against the Toll passes here. Check the blue tail crossing a violet Toll in motion before settling the parts.
+
+### Swing and run drawn again, 2026-12-25
+
+Only the back arm of these two poses changed, in `POSE` of `art/mask-art.js`. The lamp poses are untouched, and the other two pictures come out byte for byte the same.
+
+- **Swing:** `arms[0] = [96, 120]`. The raised fist is in the open beside the face. With the suggested `[112, 126]` it still touched Tallow's mask.
+- **Run:** `arms[0] = [-90, -94]`. The open hand trails above the blade, and coat or air shows between the two. With the suggested `[-88, -60]` it still touched the blade on Wick, Tallow and Glim.
+
+Pixels of the back hand that are seen, counted as in the verdict but on plain ground. `heads-sheet-2.mjs numbers` now counts both hands in all poses.
+
+| Pose | Wick | Reed | Tallow | Glim |
+|---|---:|---:|---:|---:|
+| Swing | 84 | 88 | 80 | 87 |
+| Run | 87 | 92 | 73 | 69 |
+
+In all other poses the back hand shows at least 57 pixels, except in Heal (32 to 46), where the two hands lie together. The front hand shows at least 74 everywhere.
+
+Tip of the back hand from the middle of the body, forward / up, in Blocks (behind is negative):
+
+| Pose | Wick | Reed | Tallow | Glim |
+|---|---:|---:|---:|---:|
+| Swing | 0.21 / 1.17 | 0.19 / 1.29 | 0.23 / 1.06 | 0.21 / 1.19 |
+| Run | -0.33 / 0.61 | -0.31 / 0.74 | -0.34 / 0.49 | -0.32 / 0.63 |
+
+Both stay within the 0.4 of the hit box to the side. In the swing the hand is above the box, which ends at 0.8 over the feet; the figure itself is lifted by 0.48 there. Wick's fire is 12.3 from a Snare in this picture.
 
 ## After that: everything that still shows a lamp head
 
