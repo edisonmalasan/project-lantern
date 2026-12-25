@@ -221,3 +221,7 @@ Try 2, 1536 × 1024. Four fans of stems above four crowns, paired by column. Lea
 ### 3. [Field stone in moss](meadow-field-stone.png)
 
 Try 2, 1254 × 1254. A filling for 16 × 16 Blocks. The first and third tries have a strong diagonal grain. The second has rounder stones and the most even light, from 50.1 to 50.6 across 36 fields. Some moss still slants up to the right. After `closed` in [meadow-ground.mjs](tools/meadow-ground.mjs) overlaps 94 pixels, three repeats show no straight seam or conspicuous landmark. Mean lightness steps across the horizontal and vertical wraps are 0.35 and 0.42, against 0.37 and 0.40 inside. The colour check is the same before and after closing. The nearest danger is Slam at 20.70. No pixel is within 8.
+
+### 5. [Small things in the earth](meadow-in-earth.png)
+
+Try 1, 1536 × 1024. Four worn pebbles, four branching roots, three crumbs and one old boot. Set the roots just under the drawn turf. Try 12% scale at 77 pixels per Block, with smaller crumbs. Keep the boot still and partly buried in the same shade as the soil. The broken toe and folded top should reward a second look without promising an item to pick up. The narrowest gap is 70 pixels. The nearest danger is Slam at 9.49. No pixel is within 8.
