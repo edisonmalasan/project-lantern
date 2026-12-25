@@ -325,7 +325,7 @@ namespace Lantern.Tests.Rules
             ThreadEnd end = ThreadEnd.OnObject(Baker);
             Holds(reed, end);
             byte[] before = reed.ToHost.Sent.Last(message => message[0] == 19);
-            SavedCharacter character = host.WhoIs(1);
+            var character = new SavedCharacter(reed.Character.Id, "Reed", Bag.ToStartWith());
             Leave(reed);
             Play(1);
             reed = Joined(1, 160, character);
