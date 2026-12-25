@@ -470,10 +470,10 @@ namespace Lantern.Tests.Rules
                 for (int length = 1; length <= message.Length + 1; length++)
                     if (length != message.Length)
                         reed.Guest.Hear(message.Concat(new byte[1]).Take(length).ToArray());
-            // Not yes or no, on nothing, no weapon, no hit, no weapon, and no times.
+            // Not yes or no, no weapon, no hit, no weapon, and no times.
             foreach ((int at, byte[] wrong) in new[]
             {
-                (1, new byte[] { 2 }), (2, new byte[] { 0 }), (14, BitConverter.GetBytes((ushort)ItemKind.Stone)), (16, new byte[] { 0 }),
+                (1, new byte[] { 2 }), (14, BitConverter.GetBytes((ushort)ItemKind.Stone)), (16, new byte[] { 0 }),
                 (23, new byte[] { 0, 0 }), (25, BitConverter.GetBytes(double.NaN)), (33, BitConverter.GetBytes(double.NaN))
             })
             {
@@ -482,6 +482,9 @@ namespace Lantern.Tests.Rules
                 reed.Guest.Hear(message);
                 Assert.AreEqual((1, 1), (reed.Guest.Marks.CountOf(body, 1, ItemKind.Icicle), reed.Guest.Marks.SplintersIn(body).Count), $"{at}");
             }
+            // On nothing: number 0, and no part, the byte after the number of a Mob. All else is as it should be.
+            reed.Guest.Hear(sent.Take(2).Concat(new byte[5]).Concat(sent.Skip(8)).ToArray());
+            Assert.AreEqual((0, 0), (reed.Guest.Marks.CountOf(default, 1, ItemKind.Icicle), reed.Guest.Marks.SplintersIn(default).Count));
             AssertTheSameMarks(body);
         }
 

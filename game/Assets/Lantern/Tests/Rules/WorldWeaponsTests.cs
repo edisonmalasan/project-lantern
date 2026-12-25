@@ -1568,13 +1568,16 @@ namespace Lantern.Tests.Rules
             }
             foreach ((byte kind, int place, byte wrong) in new (byte, int, byte)[]
             {
-                (97, 1, 0), (97, 1, 12), (97, 6, 0), (97, 6, 12), (103, 13, 2), (103, 14, 2), (103, 14, 0xFE), (101, 1, 0), (101, 1, (byte)(HitOn.Roller + 1)), (96, 32, 12)
+                (97, 1, 0), (97, 1, 12), (97, 6, 0), (97, 6, 12), (103, 13, 2), (103, 14, 2), (103, 14, 0xFE), (96, 32, 12)
             })
             {
                 var message = (byte[])all[kind].Clone();
                 message[place] = wrong;
                 reed.Guest.Hear(message);
             }
+            // Nothing opened, and what has no name: they have no part, the byte after the number of a Mob. All else is as it should be.
+            foreach (byte on in new byte[] { 0, (byte)(HitOn.Roller + 1) })
+                reed.Guest.Hear(new byte[] { 101, on }.Concat(all[101].Skip(2).Take(4)).Concat(all[101].Skip(7)).ToArray());
             Assert.AreEqual(0, events);
             AssertTheSameStands(reed);
             foreach (byte[] message in all.Values)

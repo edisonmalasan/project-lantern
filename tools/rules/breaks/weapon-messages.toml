@@ -662,6 +662,18 @@ if (on == 0)
 new = ''
 
 [[break]]
+name = "a hit is on what has no name"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, (int)HitOn.Roller)'
+new = 'reader.ReadByte()'
+
+[[break]]
+name = "perhaps there is a Spot"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadSpotOrNone(BinaryReader reader) => PackedRecord.ReadYesOrNo(reader)'
+new = 'ReadSpotOrNone(BinaryReader reader) => reader.ReadByte() != 0'
+
+[[break]]
 name = "an empty list of hits"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = 'count == 0 || count > WorldGuest.MostHits'
