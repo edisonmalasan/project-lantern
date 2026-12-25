@@ -279,7 +279,7 @@ namespace Lantern.Tests.Rules
             Spot memory = new HushHall(made.Plan.Belfry).Memory;
             new WorldHost(saved);
             Assert.IsNull(saved.Objects[memory], "Nobody has beaten him.");
-            Assert.IsTrue(made.World[memory].Kind == BlockKind.None && made.World[new Spot(memory.X, memory.Y - 1)].CarriesFeet, "It stands on his floor.");
+            Assert.IsTrue(made.World[memory].Kind == BlockKind.None && made.World[new Spot(memory.X, memory.Y - 1)].IsSolid, "It stands on his floor.");
             saved.Bosses.IsBeaten(Hush.Number);
 
             SavedWorld opened = Reopened(saved);
