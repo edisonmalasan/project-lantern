@@ -439,7 +439,7 @@ namespace Lantern.Rules
                 Follow(Messages.ReadRest(reader));
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
                 && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfFinds(kind, reader)
-                && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader))
+                && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader))
                 HearOfBosses(kind, reader);
         }
 

@@ -164,6 +164,7 @@ namespace Lantern.Rules
             MobsThere.Remove(mob);
             mobPulledAt.Remove(mob);
             oaks.Remove(mob);
+            rolled.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
             ForgetTarget(mob);
             foreach (Guest guest in Everybody())
@@ -216,7 +217,10 @@ namespace Lantern.Rules
                 if (!guest.Mobs.TryGetValue(mob, out MobState told))
                 {
                     if (IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, 0))
+                    {
                         TellMob(guest, mob);
+                        TellRolled(guest, mob);
+                    }
                 }
                 else if (isTime && !MobsThere[mob].IsWhere(told))
                     moved.Add(mob);

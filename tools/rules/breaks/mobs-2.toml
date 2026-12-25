@@ -14,14 +14,14 @@ speed: 4, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f,
 [[break]]
 name = "the burst is the heavy hit"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'heavyHit: 52'
-new = 'heavyHit: 26'
+old = 'heavyHit: 52)'
+new = 'heavyHit: 26)'
 
 [[break]]
 name = "the Moth Lamp rests as long as the sheet says"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'rest: 2, restAfterWall: 2,'
-new = 'rest: 1, restAfterWall: 2,'
+old = 'speed: 1.5f, warning: 0.6f, rest: 2,'
+new = 'speed: 1.5f, warning: 0.6f, rest: 1,'
 
 [[break]]
 name = "the Moth Lamp hangs over the ground"
