@@ -74,7 +74,9 @@ namespace Lantern.Tests.Rules
         [TestCase(ItemKind.Springbow, 22f, 0f, 4)]
         public void OnlySteelHitsHarderWithTheSpeed(ItemKind weapon, float movesX, float movesY, int damage)
         {
-            Use(weapon, movesX, movesY);
+            Blow accepted = Use(weapon, movesX, movesY);
+            if (weapon == ItemKind.PocketCandle || weapon == ItemKind.WalkingKettle)
+                Assert.AreEqual((0f, 0f), (accepted.MovesX, accepted.MovesY), "and neither of them takes the speed along");
             HitAnswer answer = Hit();
             Assert.AreEqual((HitRefusal.None, damage), (answer.Refusal, answer.Damage));
         }
