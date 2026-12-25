@@ -16,6 +16,8 @@ namespace Lantern.Rules
         public event System.Action BakerFollows;
         /// <summary>Once on arrival for those present (resident.waits, resident.waits.do and crumb.no_room).</summary>
         public event System.Action BakerWaits;
+        /// <summary>Once when they move into a room, for those present (resident.moved_in).</summary>
+        public event System.Action BakerMovedIn;
         /// <summary>Show refuse.no_light for one Light. A fresh hold is needed.</summary>
         public event System.Action WakeNeedsLight;
 

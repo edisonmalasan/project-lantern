@@ -1,0 +1,422 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    // Crumb moves in: docs/sandbox/ticket-crumb.md, A home for one (#92, slice 2G-4).
+    public sealed partial class WorldMessagesTests
+    {
+        private const int LampX = 163;
+
+        // A room beside its door, ten wide and three high: thirty Spots, the fewest that make one.
+        private void House(int door, bool toTheRight = true, int width = 10, bool isDoorAtBothEnds = false)
+        {
+            int left = toTheRight ? door + 1 : door - width;
+            for (int x = left - 1; x <= left + width; x++)
+            {
+                truth[new Spot(x, Ground + 3)] = new Block(BlockKind.Stone);
+                for (int y = Ground; y < Ground + 3; y++)
+                    truth[new Spot(x, y)] = x >= left && x < left + width ? default(Block).Walled(WallKind.BuiltBrick)
+                        : (x == door || isDoorAtBothEnds) && y < Ground + 2 ? default : new Block(BlockKind.Stone);
+            }
+            if (objects[At(door)] == null)
+                objects.Put(new WorldObject(ItemKind.Door, At(door)));
+            if (isDoorAtBothEnds)
+                objects.Put(new WorldObject(ItemKind.Door, new Spot(left + width, Ground)));
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(left + 5, Ground)));
+            objects.Put(new WorldObject(ItemKind.Table, new Spot(left + 6, Ground)));
+            objects.Put(new WorldObject(ItemKind.Chair, new Spot(left + 8, Ground)));
+        }
+
+        private static Spot At(int x, int up = 0) => new Spot(x, Ground + up);
+
+        // Awake, with the first lamp's waiting place at lamp. Peg is not built yet, so the test makes them by hand.
+        private void AtTheLamp(int lamp = LampX, params ResidentState[] who)
+        {
+            var plan = new WorldPlan
+            {
+                Surface = new int[truth.Width], LayerBorder = new int[truth.Width],
+                Start = At(lamp), Belfry = new Area(1, 1, 3, 3)
+            };
+            plan.Finds.Add(new Find(FindKind.Crumb, At(LampX)));
+            typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(harbour, plan);
+            MethodInfo set = typeof(WorldResidents).GetMethod("Set", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (who.Length == 0)
+                who = new[] { Waiting(ResidentKind.Crumb, lamp) };
+            foreach (ResidentState it in who)
+                set.Invoke(harbour.Residents, new object[] { it });
+            host = new WorldHost(harbour);
+        }
+
+        private static ResidentState Waiting(ResidentKind kind, int x) => new ResidentState(kind, ResidentAct.Waiting, At(x));
+
+        private ResidentState Baker => host.Crumb.Value;
+        private ResidentState Peg => harbour.Residents.All[ResidentKind.Peg];
+        private RoomReport Card(int door) => harbour.Rooms.ReportFor(At(door), door + 0.5f);
+
+        private (ResidentAct, Spot?, bool) Intention(ResidentState it) => (it.Act, it.Door, it.Right);
+
+        // The way there and back is cut, up to the top of the World so that nothing climbs over.
+        private void Plug(int x, bool gone = false)
+        {
+            for (int y = Ground; y < truth.Height; y++)
+                Becomes(new Spot(x, y), gone ? default : new Block(BlockKind.Stone));
+        }
+
+        [Test]
+        public void MoveInShowsWhoIsComingAtBothDoorsAndThenWhoLivesThere()
+        {
+            House(170, isDoorAtBothEnds: true);
+            AtTheLamp(153);
+            int saves = 0, near = 0, far = 0, waits = 0;
+            host.ResidentChanged += () => saves++;
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            Pc wick = JoinedHere(2, 168.5f, NewCharacter("Wick"));
+            Pc reed = Connect(1, 182.5f);
+            wick.Guest.BakerMovedIn += () => near++;
+            reed.Guest.BakerMovedIn += () => far++;
+            reed.Guest.BakerWaits += () => waits++;
+            reed.Guest.Join();
+            Play(1);
+            Opens(wick, At(170));
+            Opens(reed, At(181));
+            Assert.AreEqual((ResidentKind.Crumb, ResidentKind.Crumb), (wick.Guest.DoorSays.WaitingResident, reed.Guest.DoorSays.WaitingResident));
+            Assert.AreEqual((ResidentKind.None, 0L), (reed.Guest.DoorSays.Resident, reed.Guest.DoorSays.MovedInBright), "not theirs yet");
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(reed.Guest.Residents[ResidentKind.Crumb]));
+            Assert.AreEqual(0, saves, "setting out is no moment to save");
+
+            Play(5);
+            foreach (RoomReport says in new[] { wick.Guest.DoorSays, reed.Guest.DoorSays })
+                Assert.AreEqual((ResidentKind.Crumb, 2L, ResidentKind.None), (says.Resident, says.MovedInBright, says.WaitingResident));
+            Assert.AreEqual((ResidentAct.Housed, At(171)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual(ResidentAct.Housed, reed.Guest.Residents[ResidentKind.Crumb].Act);
+            Assert.AreEqual((1, 1, 1, 0), (saves, near, far, waits));
+
+            int late = 0;
+            Pc third = Connect(3);
+            third.Guest.BakerMovedIn += () => late++;
+            third.Guest.Join();
+            Play(5);
+            Assert.AreEqual((ResidentAct.Housed, 0, 1), (third.Guest.Residents[ResidentKind.Crumb].Act, late, far));
+        }
+
+        [Test]
+        public void MoveInIsHeardByWhoeverJoinsOnTheWayThere()
+        {
+            House(180);
+            AtTheLamp();
+            Play(1);
+            int heard = 0;
+            Pc reed = Connect(1);
+            reed.Guest.BakerMovedIn += () => heard++;
+            reed.Guest.Join();
+            Play(1);
+            ResidentState seen = reed.Guest.Residents[ResidentKind.Crumb];
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(180), true), Intention(seen));
+            Assert.IsTrue(seen.Next.HasValue);
+            Play(5);
+            Assert.AreEqual((ResidentAct.Housed, 1), (reed.Guest.Residents[ResidentKind.Crumb].Act, heard));
+        }
+
+        [TestCase("chair")]
+        [TestCase("wall")]
+        [TestCase("back wall")]
+        public void MoveInTakesARoomFinishedLaterWithoutAnybodyReadingACard(string missing)
+        {
+            House(170);
+            var far = At(181, 1);
+            var bare = At(174, 1);
+            if (missing == "chair")
+                objects.Remove(objects[At(179)]);
+            else if (missing == "wall")
+                truth[far] = default;
+            else
+                truth[bare] = default;
+            AtTheLamp();
+            Play(3);
+            Assert.AreEqual((ResidentAct.Waiting, At(LampX)), (Baker.Act, Baker.Feet));
+
+            if (missing == "chair")
+                objects.Put(new WorldObject(ItemKind.Chair, At(179)));
+            else if (missing == "wall")
+                Becomes(far, new Block(BlockKind.Stone));
+            else
+                Becomes(bare, default(Block).Walled(WallKind.BuiltBrick));
+            Play(3);
+            Assert.AreEqual(ResidentAct.Housed, Baker.Act);
+            Assert.AreEqual(ResidentKind.Crumb, Card(170).Resident);
+        }
+
+        [Test]
+        public void MoveInIsChosenOnlyOnceAtTheLampAndThenNobodySpeaksOfWaiting()
+        {
+            House(140, toTheRight: false);
+            AtTheLamp(LampX, new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, At(142)));
+            int waits = 0;
+            Pc reed = Joined(1);
+            reed.Guest.BakerWaits += () => waits++;
+            // Five seconds have passed: past the door's side of them, still on the way to the lamp.
+            Assert.AreEqual(ResidentAct.ToLamp, Baker.Act);
+            Assert.AreEqual(ResidentKind.None, Card(140).WaitingResident);
+            Play(12);
+            Assert.AreEqual((ResidentAct.Housed, At(139), 0), (Baker.Act, Baker.Feet, waits));
+        }
+
+        [TestCase(163, 170, true)]
+        [TestCase(190, 181, false)]
+        public void MoveInTakesTheShorterWayOfTwoDoors(int lamp, int door, bool right)
+        {
+            House(170, isDoorAtBothEnds: true);
+            AtTheLamp(lamp);
+            host.Tick(0.1);
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(door), right), Intention(Baker));
+        }
+
+        [TestCase(163, 156, false, TestName = "MoveInOfTwoRoomsAsFarTakesTheLowerColumn")]
+        [TestCase(164, 170, true, TestName = "MoveInOfTwoRoomsTakesTheNearer")]
+        public void MoveInChoosesBetweenTwoRooms(int lamp, int door, bool right)
+        {
+            House(170);
+            House(156, toTheRight: false);
+            AtTheLamp(lamp);
+            host.Tick(0.1);
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(door), right), Intention(Baker));
+        }
+
+        [Test]
+        public void MoveInOfTheTwoSidesOfOneDoorTakesTheLeft()
+        {
+            House(LampX);
+            House(LampX, toTheRight: false);
+            // The second House has put the door anew, with a room on each side.
+            AtTheLamp();
+            host.Tick(0.1);
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(LampX), false), Intention(Baker));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MoveInPromisesOneRoomToOneOfTwoAlsoByItsOtherDoor(bool isThereASecondRoom)
+        {
+            House(170, isDoorAtBothEnds: true);
+            if (isThereASecondRoom)
+                House(150, toTheRight: false);
+            AtTheLamp(LampX, Waiting(ResidentKind.Peg, LampX), Waiting(ResidentKind.Crumb, LampX));
+            host.Tick(0.1);
+            // Crumb first, by their number.
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(170), true), Intention(Baker));
+            Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)At(150), false) : (ResidentAct.Waiting, (Spot?)null, false),
+                Intention(Peg));
+            Assert.AreEqual((ResidentKind.Crumb, ResidentKind.Crumb), (Card(170).WaitingResident, Card(181).WaitingResident));
+            host.Tick(8);
+            Assert.AreEqual(ResidentKind.Crumb, Card(181).Resident);
+            Assert.AreEqual(isThereASecondRoom ? ResidentAct.Housed : ResidentAct.Waiting, Peg.Act);
+            if (isThereASecondRoom)
+                Assert.AreEqual(ResidentKind.Peg, Card(150).Resident);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MoveInGivesWayToWhoeverGetsThereFirst(bool isThereASecondRoom)
+        {
+            House(170);
+            if (isThereASecondRoom)
+                House(150, toTheRight: false);
+            AtTheLamp();
+            Pc reed = Connect(1, 168.5f);
+            int heard = 0;
+            reed.Guest.BakerMovedIn += () => heard++;
+            reed.Guest.Join();
+            Play(1);
+            Opens(reed, At(170));
+            Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.WaitingResident);
+            Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(ResidentKind.Peg, At(170), 172));
+            Play(0.3);
+            Assert.AreEqual((ResidentKind.Peg, ResidentKind.None), (reed.Guest.DoorSays.Resident, reed.Guest.DoorSays.WaitingResident));
+            Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)At(150), false) : (ResidentAct.ToLamp, (Spot?)null, false),
+                Intention(Baker));
+            Play(10);
+            Assert.AreEqual(isThereASecondRoom ? (ResidentAct.Housed, 1) : (ResidentAct.Waiting, 0), (Baker.Act, heard));
+            Assert.AreEqual(isThereASecondRoom ? At(149) : At(LampX), Baker.Feet);
+        }
+
+        [Test]
+        public void MoveInWaitsWhenTheRouteBreaksAndGoesAgainWhenItIsOpen()
+        {
+            House(180);
+            AtTheLamp();
+            int waits = 0, saves = 0;
+            host.ResidentChanged += () => saves++;
+            Pc reed = Connect(1, 178.5f);
+            reed.Guest.BakerWaits += () => waits++;
+            reed.Guest.Join();
+            Play(0.6);
+            Opens(reed, At(180));
+            Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.WaitingResident);
+            Plug(172);
+            Play(1);
+            Assert.AreEqual((ResidentKind.None, ResidentKind.None), (reed.Guest.DoorSays.WaitingResident, reed.Guest.DoorSays.Resident),
+                "a room cut off stays free, and the card hears it though the room has not changed");
+            Play(8);
+            Assert.AreEqual((ResidentAct.Waiting, At(LampX), 1), (Baker.Act, Baker.Feet, waits));
+            Plug(172, gone: true);
+            Play(8);
+            Assert.AreEqual((ResidentAct.Housed, At(181)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual(ResidentKind.Crumb, reed.Guest.DoorSays.Resident);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MoveInDropsADoorThatIsTakenAway(bool isThereASecondRoom)
+        {
+            House(170);
+            if (isThereASecondRoom)
+                House(150, toTheRight: false);
+            AtTheLamp();
+            host.Tick(0.1);
+            host.Tick(0.6);
+            WorldObject door = objects[At(170)];
+            objects.Remove(door);
+            host.Tick(0.7);
+            Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)At(150), false) : (ResidentAct.ToLamp, (Spot?)null, false),
+                Intention(Baker));
+            objects.Put(door);
+            host.Tick(12);
+            // Once chosen they keep to their choice; with none they come back for the door that is back.
+            Assert.AreEqual((ResidentAct.Housed, At(isThereASecondRoom ? 149 : 171)), (Baker.Act, Baker.Feet));
+            Assert.AreEqual(ResidentKind.Crumb, Card(isThereASecondRoom ? 150 : 170).Resident);
+        }
+
+        [Test]
+        public void MoveInNeedsTheSpotInsideTheDoorToBeClearOnArrival()
+        {
+            // Thirty-three Spots: one Block inside and it is still a room.
+            House(170, width: 11);
+            AtTheLamp();
+            host.Tick(0.6);
+            Becomes(At(171), new Block(BlockKind.Stone));
+            host.Tick(8);
+            Assert.IsTrue(Card(170).IsRoom);
+            Assert.AreEqual((ResidentAct.Waiting, ResidentKind.None), (Baker.Act, Card(170).Resident));
+        }
+
+        [Test]
+        public void MoveInLooksAgainWhenABossNoLongerHasThePlace()
+        {
+            House(170);
+            AtTheLamp();
+            host.SetBoss(new BossState(7, new Area(0, 0, 9, 9), BossPhase.Waiting, 0, 1, 100, 0));
+            host.BossKeeps(7, new Area(175, Ground, 1, 1));
+            host.Tick(3);
+            Assert.AreEqual(ResidentAct.Waiting, Baker.Act);
+            host.BossKeeps(7, new Area(0, 0, 1, 1));
+            host.Tick(3.1);
+            Assert.AreEqual(ResidentAct.ToRoom, Baker.Act);
+        }
+
+        [Test]
+        public void MoveInLooksAgainWhenSomebodyMovesOut()
+        {
+            House(170);
+            AtTheLamp();
+            Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(ResidentKind.Peg, At(170), 172));
+            host.Tick(3);
+            Assert.AreEqual(ResidentAct.Waiting, Baker.Act);
+            harbour.Rooms.Vacate(ResidentKind.Peg);
+            host.Tick(3.1);
+            Assert.AreEqual(ResidentAct.ToRoom, Baker.Act);
+        }
+
+        [Test]
+        public void MoveInKeepsTheWayInTheFileWhileTheGroundGivesOut()
+        {
+            House(170);
+            AtTheLamp();
+            host.Tick(0.1);
+            host.Tick(0.6);
+            Assert.AreEqual(At(165), Baker.Feet);
+            foreach (int x in new[] { 164, 165, 166 })
+                for (int y = -3; y < 0; y++)
+                    Becomes(At(x, y), default);
+            host.Tick(0.7);
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(165, -1)), (Baker.Act, Baker.Next));
+            Assert.AreEqual(0x84, harbour.Residents.Pack()[2]);
+            Assert.AreEqual(ResidentKind.Crumb, Card(170).WaitingResident);
+            host.Tick(8);
+            Assert.AreEqual((ResidentAct.Housed, At(171)), (Baker.Act, Baker.Feet));
+        }
+
+        [Test]
+        public void MoveInKeepsTheHomeAndItsDayWhileAWallIsRepaired()
+        {
+            House(170);
+            AtTheLamp();
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            Pc reed = Connect(1, 168.5f);
+            int heard = 0, waits = 0;
+            reed.Guest.BakerMovedIn += () => heard++;
+            reed.Guest.BakerWaits += () => waits++;
+            reed.Guest.Join();
+            Play(5);
+            Opens(reed, At(170));
+            harbour.Clock.Passes(2 * WorldClock.DayLasts);
+            Becomes(At(181, 1), default);
+            Play(3);
+            RoomReport says = reed.Guest.DoorSays;
+            Assert.AreEqual((false, ResidentKind.Crumb, 2L, ResidentKind.None),
+                (says.IsRoom, says.Resident, says.MovedInBright, says.WaitingResident));
+            Assert.AreEqual((ResidentAct.Housed, At(171)), (Baker.Act, Baker.Feet));
+            Becomes(At(181, 1), new Block(BlockKind.Stone));
+            Play(3);
+            says = reed.Guest.DoorSays;
+            Assert.AreEqual((true, ResidentKind.Crumb, 2L), (says.IsRoom, says.Resident, says.MovedInBright));
+            Assert.AreEqual((1, 0), (heard, waits));
+        }
+
+        [Test]
+        public void MoveInIsStillTheSameDayWhenTheWorldIsOpenedLater()
+        {
+            House(170);
+            AtTheLamp();
+            harbour.Clock.Passes(2 * WorldClock.DayLasts);
+            host.Tick(0.1);
+            host.Tick(5);
+            harbour.Clock.Passes(3 * WorldClock.DayLasts);
+            harbour = Reopened(harbour);
+            (truth, objects, visits, loose) = (harbour.World, harbour.Objects, harbour.Visits, harbour.Loose);
+            host = new WorldHost(harbour);
+            int heard = 0;
+            Pc reed = Connect(1, 168.5f);
+            reed.Guest.BakerMovedIn += () => heard++;
+            reed.Guest.Join();
+            Play(5);
+            Opens(reed, At(170));
+            Assert.AreEqual((ResidentKind.Crumb, 3L), (reed.Guest.DoorSays.Resident, reed.Guest.DoorSays.MovedInBright));
+            Assert.AreEqual((ResidentAct.Housed, At(171), 0), (reed.Guest.Residents[ResidentKind.Crumb].Act, Baker.Feet, heard));
+        }
+
+        [Test]
+        public void MoveInGoesOnAfterTheWorldIsOpenedOnTheWay()
+        {
+            House(175);
+            AtTheLamp();
+            host.Tick(0.1);
+            host.Tick(1);
+            harbour = Reopened(harbour);
+            (truth, objects, visits, loose) = (harbour.World, harbour.Objects, harbour.Visits, harbour.Loose);
+            host = new WorldHost(harbour);
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)At(175), true), Intention(Baker));
+            Assert.AreEqual(ResidentKind.Crumb, Card(175).WaitingResident, "before anybody takes a step");
+            int heard = 0;
+            Pc reed = Connect(1, 173.5f);
+            reed.Guest.BakerMovedIn += () => heard++;
+            reed.Guest.Join();
+            Play(8);
+            Assert.AreEqual((ResidentAct.Housed, At(176), 1), (Baker.Act, Baker.Feet, heard));
+        }
+    }
+}
