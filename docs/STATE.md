@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-25, 12:50**. The branch everybody works from is `next-playtest`.
+As of **2026-12-25, 13:15**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -45,7 +45,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | [#81](https://github.com/edisonmalasan/project-lantern/issues/81) the ground of the Whitewood and the Singing Dunes (2a) | Producer | `feat/land-blocks` → `feat/ice`; `feat/side-plants`, on `feat/side-pieces` | Slices 1 and 2, Blocks and ice: rules green, **QA: PASS;** the game's movement uses the ice only once Unity can run. Slice 3, firs, cacti, palms, frost mint and saltwort: written, rules run going. What pricks and what a fir gives come after #83 |
 | [#75](https://github.com/edisonmalasan/project-lantern/issues/75) sand and rubble fall (2d) | Producer | `feat/falling-ground` | Slices 1 and 2 are **merged**: rules green on its branch (51712750071), QA PASS, all 62 planted mistakes of `loose-falls` noticed. Slice 3 is then only the message for the picture |
 
-**The side lands on 2026-12-25, 12:50:** the whole stack up to `feat/side-plants` (df5ff0f8) is rules green (51722298785) and with QA. Its lists of planted mistakes are being counted. On top of it, `feat/chamber-kinds`: 19 kinds of chambers from [the sheet](sandbox/ticket-chamber-kinds.md) are written, with 48 planted mistakes; its first full run is going (51723052636). The stack is merged as one when QA has passed it and every list is counted.
+**The side lands on 2026-12-25, 13:15:** one stack, merged as one. `feat/side-plants` (df5ff0f8): rules green (51722298785), with QA. `feat/chamber-kinds` (71cdff19), 19 kinds of chambers from [the sheet](sandbox/ticket-chamber-kinds.md): rules green (51726983108), **QA: PASS**. `feat/lands-hold` on top (528ed7a6): check C66, that every land is that land wherever one stands, and two of QA's notes; its full run is going (51729788561). The lists are being counted. The Level Designer now draws the ice hall, the tomb, the Mother Lode's room, the Old Mine and the Great Cave (`docs/great-places`); those are the last slices of the Rules for the side lands. When the stack takes in next-playtest, its objects 28 to 36 become 30 to 38.
 
 ### In work: every place a player wears something
 
@@ -77,7 +77,7 @@ Unity needs a place to run. Any one of these:
 
 **And one answer:** which boss changes the World? `design.md` says Long Patience, all newer sheets say the Long Herd. The Game Designer and the Producer recommend the Long Herd. Nothing waits for it before step 5.
 
-Until then: **no Unity and no `dotnet` on this PC.** All rule tests run on GitHub.
+Until then: **no Unity and no `dotnet` on this PC,** not even a few tests ([decision 56](DECISIONS.md)). All rule tests run on GitHub; a few alone, in about two minutes: `gh workflow run rules.yml --ref <branch> -f only=WorldTests`.
 
 ## Keeping this file true
 
