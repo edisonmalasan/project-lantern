@@ -1,0 +1,75 @@
+# Ice: one slides and keeps one's speed (#81, slice 2).
+
+[[break]]
+name = "a player speeds up slowly"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'SpeedingUp = 0.25f'
+new = 'SpeedingUp = 0.3f'
+
+[[break]]
+name = "a player slows down slowly"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'Slowing = 0.06f'
+new = 'Slowing = 0.07f'
+
+[[break]]
+name = "a Mob slides for one"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'MobSlides = 1f'
+new = 'MobSlides = 2f'
+
+[[break]]
+name = "whoever pushes on keeps their speed"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = '''Math.Abs(speed) >= Math.Abs(wish))
+                return speed;'''
+new = '''Math.Abs(speed) >= Math.Abs(wish))
+                return wish;'''
+
+[[break]]
+name = "pushing against it is not pushing on"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'Math.Sign(wish) == Math.Sign(speed) && '
+new = ''
+
+[[break]]
+name = "slower than one pushes for, one speeds up"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = ' && Math.Abs(speed) >= Math.Abs(wish))'
+new = ')'
+
+[[break]]
+name = "letting go is slower than pushing"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'wish == 0 ? slowing * Slowing : speedingUp * SpeedingUp'
+new = 'speedingUp * SpeedingUp'
+
+[[break]]
+name = "it stops at the speed one pushes for"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'Math.Abs(wish - speed) <= change ? wish : speed'
+new = 'speed'
+
+[[break]]
+name = "off the ice a Mob stops at once"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'Slippery.IsUnder(world, strips ?? Array.Empty<IceStrip>(), body) ? Stride'
+new = 'true ? Stride'
+
+[[break]]
+name = "a Mob slides over no edge"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'grounded: true, MobSlides'
+new = 'grounded: false, MobSlides'
+
+[[break]]
+name = "clear ice gives a hold"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = 'BlockKind.Ice or BlockKind.ClearIce)'
+new = 'BlockKind.Ice)'
+
+[[break]]
+name = "a Mob stops at once on a Gulp's strip"
+file = "game/Assets/Lantern/Rules/Ice.cs"
+old = 'strips ?? Array.Empty<IceStrip>()'
+new = 'Array.Empty<IceStrip>()'

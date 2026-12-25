@@ -93,7 +93,7 @@ namespace Lantern.Rules
             }
             if (nearest == float.MaxValue)
                 return false;
-            if (world[new Spot(under, row - 1)].Kind == BlockKind.Ice)
+            if (world[new Spot(under, row - 1)].Kind is BlockKind.Ice or BlockKind.ClearIce)
                 return true;
             foreach (IceStrip strip in strips)
                 if (strip.Row == row && strip.IsIn(under) && at >= strip.Left - CellCast.Hair && at <= strip.Right + CellCast.Hair)
