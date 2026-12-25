@@ -78,6 +78,15 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>An arm that unwinds straight out from the body, stopped by Blocks.</summary>
+    public sealed class ArmShape : AttackShape
+    {
+        public readonly float High;
+
+        public ArmShape(float far, float high, float lasts) : base(far, far / Above0(lasts, nameof(lasts)), lasts) =>
+            High = Above0(high, nameof(high));
+    }
+
     /// <summary>A swing to one side: Swing.</summary>
     public sealed class SwingShape : AttackShape
     {

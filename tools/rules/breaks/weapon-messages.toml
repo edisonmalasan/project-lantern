@@ -183,8 +183,8 @@ new = 'Health - damage'
 [[break]]
 name = "a hit takes no health"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'MobsThere.Change(mob, it.Taking(damage, clock));'
-new = ''
+old = 'MobState struck = it.Taking(damage, clock);'
+new = 'MobState struck = it;'
 
 [[break]]
 name = "whoever hits takes no part"

@@ -93,7 +93,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheOthersAreTheSameToTheEnd()
         {
-            foreach (MobKind kind in Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1).Where(kind => kind != MobKind.SevenCoats))
+            foreach (MobKind kind in Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1).Where(kind => kind != MobKind.SevenCoats && kind != MobKind.LooseEnd))
                 Assert.AreSame(Mob.Of(kind), Mob.Of(kind).At(1), kind.ToString());
         }
 
