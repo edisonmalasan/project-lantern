@@ -641,32 +641,51 @@ You hold a thing and touch the water. A small card asks. **Nothing ever happens 
 
 The last line stands there only while there is such an errand. B or Escape is "bye". It works the same wherever Crumb is, also at the first lamp without a room.
 
+**It follows ticket 2H** (`ticket-shop.md`). Where I would change the ticket, it says so at the end; until then the ticket counts.
+
 **Shop: three tabs, one job each.** LT and RT (Z and X) turn them.
 
 ```
 +--------------------------------------------------------------+
-| (Crumb)  [Buy]   Sell   Swap               You have 41 coins |
+| (Crumb)  [Buy]   Sell    Swap             You have 41 coins  |
 |--------------------------------------------------------------|
-|   Lamp oil                4   |  REST POTION                 |
-|   10 Rope shots          15   |  (its card)                  |
-| > Rest potion            30   |                              |
-|                               |  You have 2 already.         |
-| Just sold                     |  4 of 5 are still here       |
-|   Button, 12             36   |  for you today               |
-|   Paper wing              3   |                              |
-|                               |  [Buy]   30 coins            |
+|   Lamp oil                4   |  BUTTON, 12                  |
+|   Rest potion            30   |  (its card)                  |
+|                               |                              |
+| Just sold            1-6 of 14|  3 coins each, 36 for all    |
+| > Button, 12             36   |  Same price, until you close |
+|   Paper wing              3   |  the shop.                   |
+|   Stray Hand             16   |                              |
+|   Felt, 40               80   |  [Buy]   36 coins            |
+|   Lead pipe, 4           12   |                              |
+|   Fur                     3   |                              |
 +--------------------------------------------------------------+
 ```
 
-- **A buys one, holding A goes on buying.** The thing flies into your bag, and your coins count down.
-- **"Just sold"** is the way back: what you sold, whole piles as you sold them, **for the same coins,** until you close the shop. Then it is gone. The part is not there while it is empty.
-- **10 Rope shots** come with the first special shot, [version 2 of the Springbow](first-weapons.md). Until then the row is not there. Seeds, bait and the dish of the day come in step 4.
+- **What Crumb sells** in step 2 is lamp oil and the Rest potion, nothing else. Rope shots get their row with [version 2 of the Springbow](first-weapons.md); seeds, bait and the dish of the day in step 4.
+- **A buys one.** Held, it buys the next after each answer. The coins change when the Host has answered, never before.
+- On the Rest potion the right side says *"4 of 5 are still here for you today"*.
+
+**"Just sold", under what Crumb sells**
+
+- **One row for each thing you sold,** the newest on top. Selling more of the same makes its row larger, so twelve single Buttons are one row. The part is not there while it is empty.
+- **A takes back the whole row** for exactly what Crumb paid, never a part of it. One press, one row: holding A does not go on to the next.
+- **Up to 40 rows, six in view.** The frame going down moves the list. LB and RB (Page Up, Page Down) go on by six, the right stick or the wheel scrolls. *"1-6 of 14"* stands there only when there are more than six. At the 41st the oldest goes for good.
+- **If it cannot be done, the row stays,** pale with a broken rim, and the reason stands in place of [Buy]:
+
+| | In place of [Buy] | What helps |
+|---|---|---|
+| Too few coins | *"12 coins short"* | Sell something else; the row waits |
+| No room for all of it | *"Your bag is full."* | Sell something else, a whole pile; the row waits |
+| Both | The coins first, as the Host looks | |
 
 ```
 +--------------------------------------------------------------+
-| (Crumb)   Buy   [Sell]   Swap              You have 41 coins |
+| (Crumb)   Buy   [Sell]   Swap             You have 41 coins  |
 |--------------------------------------------------------------|
-| [*Can][Ston][Butn][Wing][Bras][Bell][Oil ][Felt]             |
+| [Tool][Hand][Bow ][~St~][~Ha~][Lamp][    ][    ]             |
+|--------------------------------------------------------------|
+| [~*C~][~St~][Butn][Wing][Bras][~Be~][Oil ][Felt]             |
 | [    ][    ][    ][    ][    ][    ][    ][    ]             |
 | [    ][    ][    ][    ][    ][    ][    ][    ]             |
 | [    ][    ][    ][    ][    ][    ][    ][    ]             |
@@ -678,41 +697,110 @@ The last line stands there only while there is such an errand. B or Escape is "b
 +--------------------------------------------------------------+
 ```
 
-- **It is your bag as you know it,** with a price in place of the usual actions. The tabs for weapons, Blocks and so on are left out, because LT and RT turn the shop here. **A sells one, X sells the pile, holding X half of it.** Mouse: click, and Ctrl and click.
-- **Things that Crumb does not take are pale,** and the line says why: *"This is a favourite. Take the mark off first."* · *"Crumb has enough ground already."* (stone, soil, sand and snow are worth nothing) · *"This is a piece of a boss. Keep it."* · *"Somebody is waiting for this."* (a thing of a Quest)
-- **Nothing asks "are you sure?",** because everything can be bought back. Only leaving makes it final.
+- **It is your bag as you know it,** with the quick bar on top, because things there can be sold too; only the tools in place 1 cannot. The tabs for weapons, Blocks and so on are left out: LT and RT turn the shop here.
+- **One, or all.** **A sells one,** and held it goes on, one after each answer. **X sells the pile at once,** and holding X does the same: there is no "half" here. Mouse: click sells one, Ctrl and click the pile, the right button nothing.
+- **What Crumb does not take is pale with a broken rim** (drawn `~`), so it is never told by colour alone. You can still choose it. Then the reason stands where the two buttons were:
 
 ```
 +--------------------------------------------------------------+
-| (Crumb)   Buy    Sell   [Swap]             You have 41 coins |
+| BELL BRONZE, 3                                               |
+| This is a piece of a boss. Keep it.                          |
+| (its card)                                                   |
++--------------------------------------------------------------+
+```
+
+The first that is true, in this order:
+
+| Why not | The line |
+|---|---|
+| A favourite | *"This is a favourite. Take the mark off first."* |
+| A thing of a Quest | *"Somebody is waiting for this."* |
+| A piece of a boss, his weapons too | *"This is a piece of a boss. Keep it."* |
+| Ground: stone, soil, sand, snow, ice | *"Crumb has enough ground already."* |
+| Less than a coin: first tools, every hammer, hook, Platform, glass, brick, back walls | *"This is worth less than a coin."* |
+
+- **Nothing asks "are you sure?",** because it can be taken back.
+
+```
++--------------------------------------------------------------+
+| (Crumb)   Buy    Sell   [Swap]            You have 41 coins  |
 |--------------------------------------------------------------|
 | You give 3 of                 |  You get 1 of                |
 | > Button            12        |    Felt               2      |
-|   Paper wing         5        |  > Bed spring         0      |
-|   Lead pipe          4        |    Scrap             31      |
-|   Felt               2        |    Silt pearl         1      |
+|   Button             2        |  > Bed spring         0      |
+|   Paper wing         5        |    Scrap             31      |
+|   Lead pipe          4        |    Silt pearl         1      |
+|   Felt               2        |  And 5 you do not know yet.  |
 |--------------------------------------------------------------|
-| 3 Button  for  1 Bed spring                                  |
+| 3 × Button for 1 × Bed spring                                |
 | [Swap]     enough for 4 times                                |
 | A swap cannot be taken back.                                 |
 | (the card of what you get)                                   |
 +--------------------------------------------------------------+
 ```
 
-- **First what you give,** then A or right to the other side, then what you get. A swaps once, holding A goes on. Left or B goes back to the first side; B again closes the shop.
-- **Left** are all your materials that may be swapped. With fewer than 3 a row is pale: *"It takes 3 of the same kind."* **Right** are materials of the same stage or lower **that you have held once.** Under them: *"And 5 you do not know yet."*
-- Boss's pieces are not in the list. Swapping costs no coins. *"A swap cannot be taken back."* stands under both sides all the time, and the card below shows first what the new thing is for.
+- **First what you give,** then A or right to the other side, then what you get. Left goes back to the first side. **B always closes,** here as in every screen.
+- **Left is one row for each place in your bag,** not for each kind, because all three must come from one place. So Button can stand there twice. A place with fewer than 3 is pale: *"It takes 3 of the same kind."* A favourite is pale too, with its own line. Boss's pieces, Blocks and things of a Quest are not in the list.
+- **Right are materials of the same stage or lower that you have held once,** without the one you give. Under them, always in view, the others are only counted: *"And 5 you do not know yet."* If you know none, that line stands alone and there is no [Swap].
+- **A swaps once.** Held, it waits half a second and then goes on, because a swap is final; the "times" count down. No room: *"Your bag is full."* in place of [Swap].
+
+**A held button never leaves its row.** When the pile is gone, or the row, nothing more happens until you let go. So nobody sells or swaps the next thing by holding too long.
+
+**When a hit shuts the shop**
+
+It shuts when a hit takes health from you or from Crumb, when you fall, and when you are more than 5 Blocks away, pushed or on foot. The setting "a hit closes the screen" does not change that. At a hit or a fall the help line says for 5 seconds *"The shop closed, because somebody was hit."*
+
+If "Just sold" has rows, one line stays at the lower right, lowest among the picked-up things:
+
+```
+   + 12 Stone
+   Just sold  (ring) 42
+```
+
+- **The ring runs empty and the number counts the seconds down from 60.** So it is a shape and a number, never colour alone. It does not blink and makes no sound: you are in a fight.
+- **For you only,** and only if there is something to take back.
+- **Open the shop again in time,** and it is on the tab where you were, with the same rows; the line goes. A second hit meanwhile does not begin the 60 seconds anew.
+- At 0 the line goes without a word. It goes at once when Crumb falls, because nobody can open that shop before the next Bright.
+- **A button that was down when the shop shut does nothing until you press it again.** Otherwise A would jump and X strike.
+
+**With a controller, all of it**
+
+| | Controller | Keyboard and mouse |
+|---|---|---|
+| Open | Tap D-pad up at Crumb, A on "Shop" | E, Enter or click |
+| Buy · Sell · Swap | LT, RT | Z, X |
+| Choose a row or a place | Left stick, D-pad | Arrows, mouse |
+| Buy one, take a row back, sell one, swap once | A | Enter, click |
+| Sell the pile | X | Ctrl and Enter, Ctrl and click |
+| Swap: to the other side and back | Right or A, left | Right or Enter, left; or point at it |
+| Go on by six rows; scroll | LB, RB; right stick | Page Up, Page Down; wheel |
+| Close | B, once, from anywhere | Escape, Tab, E |
+
+**With four players**
+
+- Everybody has their own window on their own screen, their own rows, 60 seconds and five potions. Nobody waits, and nobody sees or buys what a friend sold.
+- **A hit on one shuts one shop. A hit on Crumb shuts all four,** and each sees the line and their own seconds.
+- Over the head of whoever shops is the small open bag, as over anybody in a screen, so the others know whom to look after.
+- Each shop covers the right half of its own screen only. Crumb stands still while anybody shops.
 
 **What stands there when something is missing**
 
 | | |
 |---|---|
 | Too few coins | The price stays readable, and in place of [Buy]: *"12 coins short"* |
-| No Rest potion left today | *"No more for you today."*, and under it *"There are new ones in the next Bright."* |
+| No Rest potion left today | *"No more for you today."*, and under it *"There are new ones in the next Bright."* If the Bright comes while you look, [Buy] is back |
 | Your bag is full | *"Your bag is full."* Nothing is paid |
 | Nothing to sell, nothing to swap | *"You have nothing that Crumb would take."* · *"It takes 3 of the same kind."* |
-| A friend shops too | Nothing changes. Everybody has their own window, their own "Just sold" and their own five potions |
-| You are hit, or Crumb is | The shop closes. What was bought is bought; "Just sold" is kept for one minute, because you did not choose to leave |
+| The Host has not answered yet | The button stays pressed in, and nothing else can be bought, sold or swapped so long |
+| The Host says it has changed | The list is drawn anew, without words; nothing was paid |
+
+**What I would change in the ticket**
+
+1. **Keep "Just sold" for 60 seconds however the shop closes, also by choice.** B is one press and closes everything, so today one slip makes every sale final. And whoever has a full bag must close the shop to throw something away, which loses the very row they wanted. One rule instead of two; nobody can gain by it, because the price is the same.
+2. **`Counter` must say how long the 60 seconds still last.** It has no such number now, and a Guest's PC cannot draw the ring without it.
+3. **"It takes 3 of the same kind." is wrong for 2 and 2 Buttons in two places:** they have 4. Better: *"It takes 3 from one pile."*
+4. **"Your bag is full." is wrong when only a part of a row would fit.** Better a line of its own, such as *"No room for all 12."*
+5. **More than 5 Blocks away should count on foot too,** not only when pushed: with a keyboard you can walk while the shop is open. Drawn so.
 
 **Peg's shop** is the same page with one tab, Buy: Door 12, Timber furniture 40 each, and **Pot of paint 12**. A on the pot opens the 15 colours above, each with its pattern and how much you have. Peg buys nothing: *"Peg only sells. Crumb takes everything."*
 
@@ -1609,7 +1697,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 3. two places on the display (section 1) overlap;
 4. a sketch is wider or longer than its screen has room for at letters of 27.
 
-**Result on 2026-12-25:** 81 jobs, 565 buttons in 12 situations, 15 places, 40 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
+**Result on 2026-12-25:** 81 jobs, 565 buttons in 12 situations, 15 places, 42 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
 
 `python tools/screens_check_test.py` breaks each of these in a copy, 16 ways, and checks that it is found.
 
@@ -1620,7 +1708,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | **Hold E** | The nearest thing with a held question (undo water, a plunger, a World's "yes"). Only when there is none: into chests | The help line names it before you press. Without this rule, dipping a thing beside your chests would also have tidied your bag |
 | **Tap E** on a door | It opens by itself when you walk in, so E shows the pictures of what the room needs | With "doors open by themselves" off, tap opens, hold shows |
 | **Z** in build mode | Front: the shape. Back: which of the four walls | The build strip names it, and the card shows only those |
-| **A and X** in a shop | On Sell, A sells one and X the pile. In the bag A picks up and X sends | Both buttons stand written beside the price, and "Just sold" gives everything back |
+| **A and X** in a shop | On Sell, A sells one and X the pile, held or not. In the bag A picks up, X sends, and holding X sends half | Both buttons stand written beside the price, and "Just sold" gives everything back |
 | **Hold F** | Can heal: heals. Friend on the thread: gives. Neither, new press, 3 seconds: to your lamp | A ring round you for 3 seconds, let go and nothing happened. *One danger stays:* somebody with full health who wants to give, just as the thread breaks. The new press answers it |
 | **Hold G** | A question waits: the first word reads "Yes" | The word itself changes |
 | **Jump, held in the air** | Paper step first, then wings or glider | One after the other, in one press. With *Paper Stairs* the first two presses are steps |
@@ -1690,7 +1778,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 - **Artist and Art Director:** what a character may choose in step 4 (its questions stand there); the face at 24; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
 - **Writer, for step 1 (#55):** three lines for hours, `played.less` "less than an hour", `played.one` "one hour", `played.many` "{number} hours", used by `who.line` and `where.line` in place of "{hours} hours"; a `who.line` without health and Light; `load.character_in_use` "This character is already open in another game."; `friend.arrow` in two lines, the name and "{number} Blocks", with a `.one`.
 - **Open from the screens of step 2,** each with what I took meanwhile:
-  - *Game Designer:* do Sell and Swap need a stack of 3 of *one* kind? Taken: yes. May a swap be taken back? Taken: no, only sales. Is "Just sold" kept for a minute after a hit? Taken: yes.
+  - *Game Designer:* do Sell and Swap need a stack of 3 of *one* kind? Taken: yes. May a swap be taken back? Taken: no, only sales. Is "Just sold" kept for a minute after a hit? Taken: yes. **Five changes to ticket 2H** stand at the end of [Crumb's shop](#crumbs-shop-as-step-2-has-it).
   - *Game Designer:* a room with a gap: is what stands inside still counted? Taken: yes, up to the gap.
   - *Writer:* all sentences of these five screens are now those of `words-step-2.md`; its keys are the ones to use.
   - *Gameplay Programmer (2C):* on the back, holding use fills a **box**, not a line, and Z chooses among four walls, so the wall that is asked for need not be the Block in the hand. The Host takes loose walls first, then one Block for four.
