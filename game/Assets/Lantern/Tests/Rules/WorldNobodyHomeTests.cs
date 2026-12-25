@@ -188,8 +188,9 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(objects[free], "nor anything that stands into it");
 
             // The same, one Spot further in, where nothing is in the way.
-            reed.Guest.Place(11, inside, BlockShape.Platform, reed.Body, Nobody);
             reed.Guest.PlaceWall(inside, WallKind.BuiltStone, reed.Body);
+            Play(1);
+            reed.Guest.Place(11, inside, BlockShape.Platform, reed.Body, Nobody);
             Play(1);
             Assert.AreEqual((BlockShape.Platform, WallKind.BuiltStone), (truth[inside].Shape, truth[inside].Wall));
             reed.Guest.Dig(inside, reed.Body);
