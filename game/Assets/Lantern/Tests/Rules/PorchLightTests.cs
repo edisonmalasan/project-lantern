@@ -225,7 +225,10 @@ namespace Lantern.Tests.Rules
                     arrives?.Invoke();
                 }, now);
                 foreach (FlyingMoth moth in rush.Flying)
-                    Assert.IsFalse(world[new Spot((int)Math.Floor(moth.X), (int)Math.Floor(moth.Y))].IsSolid, $"moth {moth.Id} is in a Block");
+                {
+                    Block at = world[new Spot((int)Math.Floor(moth.X), (int)Math.Floor(moth.Y))];
+                    Assert.IsTrue(at.Kind == BlockKind.None || at.Shape == BlockShape.Platform, $"moth {moth.Id} is in a Block");
+                }
             }
             Assert.IsTrue(rush.IsOver);
         }
