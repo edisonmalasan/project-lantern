@@ -154,8 +154,8 @@ new = ''
 [[break]]
 name = "the Host believes the head that a PC names"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'return attacker.Pond.StrengthAt(time);'
-new = 'return strength;'
+old = ': attacker.Pond.StrengthAt(time);'
+new = ': strength;'
 
 [[break]]
 name = "a shape is taken with a Mob in the swing"

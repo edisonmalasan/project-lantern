@@ -395,6 +395,7 @@ namespace Lantern.Rules
             StepBalls();
             StepIce();
             StepFires();
+            TellMarks();
             TellWhatStands();
             PlayBoxes();
             LetThemLive();

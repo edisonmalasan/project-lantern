@@ -26,7 +26,7 @@ namespace Lantern.Rules
         Shoot,
         /// <summary>A press throws many at once, each at somebody; holding repeats.</summary>
         Scatter,
-        /// <summary>A heavy swing from above; holding repeats. How strong it is depends on its head, which its player's PC knows.</summary>
+        /// <summary>A swing that repeats while held. How strong it is only the Host decides: by the head of the Pond, or whether the Icicle has grown back.</summary>
         Chop
     }
 
@@ -269,6 +269,10 @@ namespace Lantern.Rules
         public static readonly Weapon LittleUncle = new Weapon(ItemKind.LittleUncle, HandStyle.Baton, 0, 0.10, 0.23,
             new Power(10, 1.4f));
 
+        /// <summary>Strength 1 is the whole one, strength 2 the stump. All else is Icicle's.</summary>
+        public static readonly Weapon Icicle = new Weapon(ItemKind.Icicle, HandStyle.Chop, 0.04, 0.06, 0.15,
+            new Power(9, 1.6f), new Power(9, 0.9f));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -290,6 +294,7 @@ namespace Lantern.Rules
             ItemKind.TenDrops => TenDrops,
             ItemKind.PondOnAStick => PondOnAStick,
             ItemKind.LittleUncle => LittleUncle,
+            ItemKind.Icicle => Icicle,
             _ => null
         };
 

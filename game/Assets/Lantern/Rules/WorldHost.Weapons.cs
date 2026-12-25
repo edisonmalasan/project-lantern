@@ -76,6 +76,7 @@ namespace Lantern.Rules
         /// <summary>
         /// This player struck a boss or a Boss Part (which one is in the target), with so much damage. The boss's own code decides what that does, says so
         /// with SetBoss, and gives back the damage it took, for the number on the screen. It also hears of what wakes it.
+        /// DrivenIn says how much of it no weak spot raises.
         /// </summary>
         public Func<HitTarget, int, int, int> BossStruck { get; set; } = (target, player, damage) => 0;
 
@@ -245,6 +246,9 @@ namespace Lantern.Rules
                 : Weapons.CameFrom(asked.Player, hit, world);
             if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
                 return new HitAnswer(HitRefusal.Guarded);
+            Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
+            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
+                return new HitAnswer(HitRefusal.NothingThere);
             HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
@@ -254,7 +258,15 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // Asked before the blow, for that may burst the bulge that says whose it is.
             HitTarget body = WhatBurns(target);
-            int damage = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y);
+            Splinter? splinter = target.On == HitOn.Snare ? null : Weapons.Marks.Oldest(body, clock);
+            int before = own is Blow made ? Weapons.Marks.CountOf(body, asked.Player, made.Weapon) : 0;
+            int damage = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y, drivenIn: splinter is Splinter stuck
+                ? stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend : 0);
+            // First what it drove in, then what it leaves.
+            if (damage > 0 && splinter is Splinter driven)
+                Weapons.Marks.Spend(body, driven);
+            if (damage > 0 && own is Blow counts)
+                CountHit(asked, counts, body, before);
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
@@ -313,8 +325,8 @@ namespace Lantern.Rules
 
         // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
         // and fromY how high, for one that is weak from above. byHelper: not a hit of
-        // the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
+        // the player's own, which the drops care about. drivenIn: what a splinter adds if it does any damage.
+        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null, int drivenIn = 0)
         {
             switch (target.On)
             {
@@ -322,6 +334,8 @@ namespace Lantern.Rules
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
                     damage = it.DamageFrom(damage, from, fromY);
+                    if (damage > 0)
+                        damage += drivenIn;
                     MobsThere.Change(mob, it.Taking(damage, clock));
                     TakingPart.Hit(mob, player);
                     if (!byHelper)
@@ -337,7 +351,10 @@ namespace Lantern.Rules
                         EndSnare(target.Number, SnareEnd.Freed, player);
                     return 0;
                 default:
-                    return BossStruck(target, player, damage);
+                    DrivenIn = drivenIn;
+                    int took = BossStruck(target, player, damage + drivenIn);
+                    DrivenIn = 0;
+                    return took;
             }
         }
 
@@ -378,6 +395,7 @@ namespace Lantern.Rules
             MobStops.Gone(mob);
             mouseBites.Gone(mob);
             Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
+            Weapons.Marks.Gone(HitTarget.Mob(mob));
         }
 
         // ---- What stands
@@ -449,6 +467,7 @@ namespace Lantern.Rules
             guest.Send(AboutUncles());
             guest.Send(AboutPorchLights());
             guest.Send(AboutBossFires());
+            TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
                     guest.Send(AboutTune(box));

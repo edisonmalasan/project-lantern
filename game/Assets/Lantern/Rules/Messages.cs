@@ -126,7 +126,9 @@ namespace Lantern.Rules
         Uncles = 125,
         Rolled = 126,
         Ball = 127,
-        Ice = 128
+        Ice = 128,
+        // 130 is a face, 131 the door's.
+        Marks = 132
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -759,6 +761,68 @@ namespace Lantern.Rules
                 throw new InvalidDataException("A hit is on something.");
             int number = reader.ReadInt32();
             return new HitTarget((HitOn)on, number, on == (byte)HitOn.BossPart ? reader.ReadByte() : (byte)0);
+        }
+
+        /// <summary>The body may be nobody.</summary>
+        public static void WriteMarks(BinaryWriter writer, HitTarget body, MarksOn marks)
+        {
+            writer.Write(!body.IsNobody);
+            if (!body.IsNobody)
+                Write(writer, body);
+            writer.Write((ushort)marks.Counts.Count);
+            foreach (HitCount one in marks.Counts)
+            {
+                writer.Write(one.Player);
+                writer.Write((ushort)one.Weapon);
+                writer.Write((byte)one.Count);
+            }
+            writer.Write((ushort)marks.Splinters.Count);
+            foreach (Splinter one in marks.Splinters)
+                WriteLasting(writer, one.Maker, one.Weapon, one.From, one.Until);
+            writer.Write((ushort)marks.Growing.Count);
+            foreach (Regrowth one in marks.Growing)
+                WriteLasting(writer, one.Player, one.Weapon, one.From, one.Until);
+        }
+
+        public static (HitTarget Body, MarksOn Marks) ReadMarks(BinaryReader reader)
+        {
+            HitTarget body = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
+            var marks = new MarksOn();
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                (int player, ItemKind weapon, byte count) = (reader.ReadInt32(), ReadWeapon(reader), reader.ReadByte());
+                if (count == 0)
+                    throw new InvalidDataException("No hit is no count.");
+                marks.Counts.Add(new HitCount(player, weapon, count));
+            }
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                (int maker, ItemKind weapon, double from, double until) = ReadLastingOf(reader);
+                marks.Splinters.Add(new Splinter(maker, weapon, from, until));
+            }
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                (int player, ItemKind weapon, double from, double until) = ReadLastingOf(reader);
+                marks.Growing.Add(new Regrowth(player, weapon, from, until));
+            }
+            return (body, marks);
+        }
+
+        private static void WriteLasting(BinaryWriter writer, int player, ItemKind weapon, double from, double until)
+        {
+            writer.Write(player);
+            writer.Write((ushort)weapon);
+            writer.Write(from);
+            writer.Write(until);
+        }
+
+        private static (int, ItemKind, double, double) ReadLastingOf(BinaryReader reader) =>
+            (reader.ReadInt32(), ReadWeapon(reader), ReadTime(reader), ReadTime(reader));
+
+        private static ItemKind ReadWeapon(BinaryReader reader)
+        {
+            var weapon = (ItemKind)reader.ReadUInt16();
+            return Weapon.Find(weapon) != null ? weapon : throw new InvalidDataException("There is no such weapon.");
         }
 
         public static void Write(BinaryWriter writer, HurtBy by)

@@ -252,6 +252,9 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
 
+        /// <summary>What hits have left for later ones: counts, splinters and what grows back. Call Gone when a body is.</summary>
+        public HitMarks Marks { get; } = new HitMarks();
+
         /// <summary>The candle's stuck flames. Only Stick puts one there.</summary>
         public StuckFlames Flames { get; } = new StuckFlames();
 
@@ -290,6 +293,7 @@ namespace Lantern.Rules
             Helpers.Remove(player);
             Uncles.Forget(player);
             ForgetPorchLight(player);
+            Marks.Forget(player);
         }
 
         /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>
@@ -362,7 +366,7 @@ namespace Lantern.Rules
             int strength = said.IsBig ? 1 : Math.Max(1, Math.Min(weapon.Strengths, said.Strength));
             // Another weapon's blow asks for its strength outright: there was no hand whose doing could be checked.
             if (said.Held == said.Weapon)
-                strength = Possible(attacker, weapon, strength, time);
+                strength = Possible(attacker, said.Player, weapon, strength, time);
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
@@ -371,7 +375,7 @@ namespace Lantern.Rules
             return ThreadMoves.Allowed(blow, weapon.Class, thread.IsLive(said.Thread, time), thread.IsLately(said.Thread, time));
         }
 
-        private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)
+        private int Possible(Attacker attacker, int player, Weapon weapon, int strength, double time)
         {
             // The last two uses of this weapon that counted, the newest first.
             Blow[] before = attacker.Uses
@@ -392,7 +396,7 @@ namespace Lantern.Rules
                     return strength == 2 && !ready ? 1 : strength;
                 case HandStyle.Chop:
                     // Whatever they say: the Host has seen what it hit.
-                    return attacker.Pond.StrengthAt(time);
+                    return weapon.Kind == ItemKind.Icicle ? Icicle.StrengthAt(Marks, player, time) : attacker.Pond.StrengthAt(time);
                 default:
                     bool OnBeat(double gap) => gap >= weapon.Shortest - Unsure && gap <= weapon.Shortest + Hand.BeatLate + Unsure;
                     bool third = before.Length == 2 && before[0].Strength < 3 && before[1].Strength < 3
