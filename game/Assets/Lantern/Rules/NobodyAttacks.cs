@@ -86,11 +86,15 @@ namespace Lantern.Rules
         /// <summary>setLeft as for a Slam. The set goes to the end of the room that is said.</summary>
         public static float[] Gust(float setLeft, bool toTheRight) => new[] { setLeft, toTheRight ? 1f : 0 };
 
+        /// <summary>A Cough always flies the same way: the order says nothing.</summary>
+        public static float[] Cough() => new float[0];
+
         /// <summary>Null if it is no order of his.</summary>
         public static BossStrike Strike(BossAttack attack, NobodyHouse house) => ((NobodyMove)attack.Move, attack.Details.Count) switch
         {
             (NobodyMove.Slam, 1) => new NobodySlam(house, attack.Details[0]),
             (NobodyMove.Gust, 2) => new NobodyGust(house, attack.Details[0], attack.Details[1] != 0),
+            (NobodyMove.Cough, 0) => new NobodyCough(house),
             _ => null
         };
     }
