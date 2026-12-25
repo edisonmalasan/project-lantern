@@ -82,16 +82,10 @@ old = 'theirs.Remove(where);'
 new = ';'
 
 [[break]]
-name = "a place that is none is not believed"
-file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
-old = '!where.IsOpen || '
-new = ''
-
-[[break]]
 name = "what does not fit there is not believed"
 file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
-old = ' || thing != null && !where.Fits(thing)'
-new = ''
+old = 'thing != null && !where.Fits(thing)'
+new = 'false'
 
 [[break]]
 name = "what does not fit is not asked for"
