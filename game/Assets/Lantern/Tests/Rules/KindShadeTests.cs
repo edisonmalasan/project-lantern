@@ -30,5 +30,22 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((ItemKind.LongBone, 1, 1, new Odds(1, 3)), (lines[2].Item, lines[2].Least, lines[2].Most, lines[2].Odds));
             Assert.AreEqual((ItemKind.ParasolHat, 1, 1, new Odds(1, 10, 20)), (lines[3].Item, lines[3].Least, lines[3].Most, lines[3].Odds));
         }
+
+        [Test]
+        public void OneFavouriteHatIsEnoughButOnlyWhileHoldingUpInFreeFall()
+        {
+            var bag = new Bag();
+            float Limit(bool up = true, bool dash = false, bool forced = false) =>
+                ParasolHat.FallLimit(bag, 20, up, dash, forced);
+            Assert.AreEqual(20, Limit());
+            bag.Put(9, new Stack(ItemKind.ParasolHat, 1), favourite: true);
+            Assert.AreEqual(10, Limit());
+            Assert.AreEqual(20, Limit(up: false));
+            Assert.AreEqual(20, Limit(dash: true));
+            Assert.AreEqual(20, Limit(forced: true));
+            bag.Put(10, new Stack(ItemKind.ParasolHat, 1));
+            Assert.AreEqual(10, Limit());
+            Assert.AreEqual(8, ParasolHat.FallLimit(bag, 16, true, false, false));
+        }
     }
 }
