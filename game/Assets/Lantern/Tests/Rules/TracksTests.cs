@@ -31,7 +31,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0.2, leap.Seconds);
             Assert.AreEqual((7f, 6.5f), (leap.At(0.1).X, leap.At(0.1).Y));
             Assert.IsFalse(leap.TryHit(world, 1, leap.At(0), -0.01));
-            Assert.IsFalse(leap.TryHit(world, 1, new Body(4, 4, 1, 1), 0.05));
+            Assert.IsFalse(leap.TryHit(world, 1, new Body(4, 6, 1, 1), 0.05));
             Assert.IsTrue(leap.TryHit(world, 1, leap.At(0.05), 0.05));
             Assert.IsFalse(leap.TryHit(world, 1, leap.At(0.16), 0.16));
             Assert.IsTrue(leap.TryHit(world, 2, leap.At(0.16), 0.16));

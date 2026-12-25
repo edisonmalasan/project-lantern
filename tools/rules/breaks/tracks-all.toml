@@ -295,6 +295,30 @@ old = "speed: 7, warning: 0.6f, rest: 1,"
 new = "speed: 7, warning: 0.1f, rest: 1,"
 
 [[break]]
+name = "it rests in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "MobAct.Warns or MobAct.Rests"
+new = "MobAct.Warns"
+
+[[break]]
+name = "it warns in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "MobAct.Warns or MobAct.Rests"
+new = "MobAct.Rests"
+
+[[break]]
+name = "it is on the ground at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "(float)Math.Max(lies, it.Y - TrackLeap.FallSpeed * seconds)"
+new = "lies"
+
+[[break]]
+name = "the first always goes first"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = "pack.Members.OrderBy(id => id <= pack.Previous)"
+new = "pack.Members"
+
+[[break]]
 name = "there are no bandages in Dunes chests"
 file = "game/Assets/Lantern/Rules/Finds.cs"
 old = "ItemKind.Bone, ItemKind.Bandage"

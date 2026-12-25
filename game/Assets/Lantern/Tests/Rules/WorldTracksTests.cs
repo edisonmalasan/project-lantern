@@ -191,6 +191,58 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobAct.Rests, Mobs[pack[0]].Act);
             Assert.Greater(Mobs[pack[0]].X, 176);
             Assert.IsFalse(turns.Has(pack[0]));
+            // It has met the wall high up. It falls, and finishes its rest on the ground.
+            float high = Mobs[pack[0]].Y, x = Mobs[pack[0]].X;
+            Assert.Greater(high, Ground + 1.5f);
+            PlayATick();
+            host.StepTracks(players, turns);
+            Assert.AreEqual(high - 0.4f, Mobs[pack[0]].Y, 0.01);
+            Play(0.3);
+            host.StepTracks(players, turns);
+            Assert.AreEqual((MobAct.Rests, x, Ground + 0.5f), (Mobs[pack[0]].Act, Mobs[pack[0]].X, Mobs[pack[0]].Y));
+        }
+
+        [Test]
+        public void TracksFallWhenTheirGroundIsDugAwayDuringTheWarning()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            int first = pack[0];
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(1, 174) };
+            host.StepTracks(players, turns);
+            Assert.AreEqual(MobAct.Warns, Mobs[first].Act);
+            for (int column = 177; column <= 178; column++)
+                truth[new Spot(column, Ground - 1)] = default;
+            Play(0.2);
+            host.StepTracks(players, turns);
+            Assert.AreEqual((MobAct.Warns, 178f, Ground - 0.5f), (Mobs[first].Act, Mobs[first].X, Mobs[first].Y));
+            Play(0.5);
+            host.StepTracks(players, turns);
+            Assert.AreEqual((MobAct.Rests, false), (Mobs[first].Act, turns.Has(first)), "It stands on firm ground now.");
+        }
+
+        [Test]
+        public void TracksTakeTurnsAlsoWhenTheFirstCouldLeapAgain()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            var turns = new AttackTurns();
+            void Steps(int count, params SeenPlayer[] players)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    PlayATick();
+                    host.StepTracks(players, turns);
+                }
+            }
+            Steps(34, TrackPlayer(1, 174));
+            Assert.AreEqual(MobAct.Strikes, Mobs[pack[0]].Act);
+            // Nobody is to be seen until all three are prints again.
+            Steps(80);
+            Assert.IsTrue(pack.All(id => Mobs[id].Act == MobAct.Hidden));
+            Steps(1, TrackPlayer(1, 174));
+            Assert.AreEqual(pack[1], pack.Single(turns.Has));
         }
 
         [Test]
