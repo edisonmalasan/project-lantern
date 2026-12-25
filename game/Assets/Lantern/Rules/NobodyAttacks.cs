@@ -17,7 +17,8 @@ namespace Lantern.Rules
     public enum NobodyPart : byte
     {
         /// <summary>The little door of his stove, a part only while it is open.</summary>
-        Door = 1
+        Door = 1,
+        Set = 2
     }
 
     /// <summary>
@@ -82,17 +83,22 @@ namespace Lantern.Rules
         /// <summary>setLeft: the column of the sliding set's left edge when he begins.</summary>
         public static float[] Slam(float setLeft) => new[] { setLeft };
 
+        /// <summary>setLeft as for a Slam. The set goes to the end of the room that is said.</summary>
+        public static float[] Gust(float setLeft, bool toTheRight) => new[] { setLeft, toTheRight ? 1f : 0 };
+
         /// <summary>Null if it is no order of his.</summary>
-        public static BossStrike Strike(BossAttack attack, NobodyHouse house) =>
-            (NobodyMove)attack.Move == NobodyMove.Slam && attack.Details.Count == 1 ? new NobodySlam(house, attack.Details[0]) : null;
+        public static BossStrike Strike(BossAttack attack, NobodyHouse house) => ((NobodyMove)attack.Move, attack.Details.Count) switch
+        {
+            (NobodyMove.Slam, 1) => new NobodySlam(house, attack.Details[0]),
+            (NobodyMove.Gust, 2) => new NobodyGust(house, attack.Details[0], attack.Details[1] != 0),
+            _ => null
+        };
     }
 
     /// <summary>The floor of the house, and the top of the sliding set, hurt whoever is not in the air.</summary>
     public sealed class NobodySlam : BossStrike
     {
         private const float Warn = 1, Hurts = 0.15f, High = 0.5f - Boss.Margin;
-        private const int SetWide = 4, SetHigh = 2;
-
         public NobodySlam(NobodyHouse house, float setLeft)
         {
             Area inside = house.Inside;
@@ -100,9 +106,9 @@ namespace Lantern.Rules
             var strips = new List<DangerStrip> { Level(left, right, floor) };
             // Its column is counted in the house, as all columns are.
             float from = Math.Max(left, house.Whole.X + setLeft + Boss.Margin),
-                to = Math.Min(right, house.Whole.X + setLeft + SetWide - Boss.Margin);
+                to = Math.Min(right, house.Whole.X + setLeft + NobodyHouse.SetWide - Boss.Margin);
             if (from < to)
-                strips.Add(Level(from, to, floor + SetHigh));
+                strips.Add(Level(from, to, floor + NobodyHouse.SetHigh));
             Warned = strips;
             Warning = Warn;
             Length = Warn + Hurts;

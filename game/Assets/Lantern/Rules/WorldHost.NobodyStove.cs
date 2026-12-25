@@ -16,6 +16,10 @@ namespace Lantern.Rules
         private byte openStove, lastStove;
         private double stoveShuts;
         private bool isStoveHeld;
+        // The sliding set: its part number in this fight, the column it rests in and the way it goes next.
+        private byte setPart;
+        private float setLeft;
+        private bool isSetGoingRight;
 
         private void BeginsToAttack()
         {
@@ -23,6 +27,11 @@ namespace Lantern.Rules
             homeStrike = null;
             openStove = 0;
             homeNextAttack = clock + Boss.FirstAttack;
+            setLeft = 0;
+            isSetGoingRight = true;
+            setPart = 0;
+            setPart = NextPart();
+            TellHomeParts();
         }
 
         private void StepStove(IReadOnlyList<BossPlayer> players)
@@ -43,8 +52,8 @@ namespace Lantern.Rules
             if (next == null)
                 return;
             (NobodyMove move, int target) = next.Value;
-            // The set does not slide yet: it stands at the left.
-            BossAttack attack = BossAttacks(NobodyHome.Number, (int)move, target, clock, home.Stove.X, NobodyOrders.Slam(0));
+            BossAttack attack = BossAttacks(NobodyHome.Number, (int)move, target, clock, home.Stove.X,
+                move == NobodyMove.Gust ? NobodyOrders.Gust(setLeft, isSetGoingRight) : NobodyOrders.Slam(setLeft));
             homeStrike = NobodyOrders.Strike(attack, home);
             homeStrikeBegan = clock;
             homeBrokenTill = 0;
@@ -58,8 +67,16 @@ namespace Lantern.Rules
             homeBrokenTill = time;
             if (time < homeStrike.Length)
                 return;
+            float open = NobodyHome.OpenAfterSlam;
+            if (homeStrike is NobodyGust gust)
+            {
+                // It rests at the other end, and goes back from there.
+                setLeft = gust.ToTheRight ? NobodyHouse.SetFurthest : 0;
+                isSetGoingRight = !gust.ToTheRight;
+                open = NobodyHome.OpenAfterGust;
+            }
             homeStrike = null;
-            OpensTheStove(NobodyHome.OpenAfterSlam);
+            OpensTheStove(open);
         }
 
         // What a player placed there falls as a thing, and what stood on it with it. What carries a chest stays, as under a
@@ -78,12 +95,30 @@ namespace Lantern.Rules
 
         private void OpensTheStove(float seconds)
         {
-            openStove = lastStove = (byte)(lastStove % byte.MaxValue + 1);
+            openStove = NextPart();
             stoveShuts = clock + seconds;
             isStoveHeld = false;
-            Body door = home.Stove;
-            SetBossParts(NobodyHome.Number, new[] { new BossPart((byte)NobodyPart.Door, openStove, 0, door.X, door.Y) });
-            SeeBossPart(NobodyHome.Number, openStove, door, holdsThread: true);
+            TellHomeParts();
+            SeeBossPart(NobodyHome.Number, openStove, home.Stove, holdsThread: true);
+        }
+
+        // A number for each new part, and never the one that the set has.
+        private byte NextPart()
+        {
+            do
+                lastStove = (byte)(lastStove % byte.MaxValue + 1);
+            while (lastStove == setPart);
+            return lastStove;
+        }
+
+        // The set, where it rests, and the stove while it is open. Nothing ever hits the set: the Host has no body for it.
+        private void TellHomeParts()
+        {
+            Body set = home.Set(setLeft), door = home.Stove;
+            var parts = new List<BossPart> { new BossPart((byte)NobodyPart.Set, setPart, 0, set.X, set.Y) };
+            if (openStove != 0)
+                parts.Add(new BossPart((byte)NobodyPart.Door, openStove, 0, door.X, door.Y));
+            SetBossParts(NobodyHome.Number, parts);
         }
 
         // A thread on it holds it open longer, once; then it shuts when the last lets go.
@@ -102,7 +137,7 @@ namespace Lantern.Rules
         private void ShutsTheStove()
         {
             openStove = 0;
-            SetBossParts(NobodyHome.Number, new BossPart[0]);
+            TellHomeParts();
             BossState now = BossNow(NobodyHome.Number).Value;
             homeNextAttack = clock + (IsBelowHalf(now) ? Boss.RestBelowHalf : Boss.Rest);
         }
