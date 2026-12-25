@@ -243,7 +243,7 @@ namespace Lantern.Rules
                 asked.Guest.HitLast = (EnemyOf(target), clock);
             // The blow may burst the bulge that says whose it is.
             HitTarget burns = WhatBurns(target);
-            int damage = Hurt(target, asked.Player, answer.Damage, from?.X);
+            int damage = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y);
             if (target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
@@ -297,16 +297,17 @@ namespace Lantern.Rules
             ? (Body?)null
             : mob.Struck;
 
-        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back. byHelper: not a hit of
+        // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
+        // and fromY how high, for one that is weak from above. byHelper: not a hit of
         // the player's own, which the drops care about.
-        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false)
+        private int Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null)
         {
             switch (target.On)
             {
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
-                    damage = it.DamageFrom(damage, from);
+                    damage = it.DamageFrom(damage, from, fromY);
                     MobsThere.Change(mob, it.Taking(damage, clock));
                     TakingPart.Hit(mob, player);
                     MobStruck?.Invoke(mob, player, damage);

@@ -15,9 +15,6 @@ namespace Lantern.Rules
         /// <summary>How wide its burst is. How high is Mob.AttackFar.</summary>
         public const float BurstWide = 2;
 
-        /// <summary>How far across a player's middle may be from its own when it bursts.</summary>
-        public const float BurstsAcross = 1;
-
         /// <summary>From how far it hears digging.</summary>
         public const float DiggingHeard = 15;
 
@@ -180,19 +177,29 @@ namespace Lantern.Rules
         /// </summary>
         public static bool BurstsAt(World world, Spot at, SeenPlayer player) => BurstsAt(world, Diver, at, player);
 
-        public static bool BurstsAt(World world, Mob digger, Spot at, SeenPlayer player)
+        public static bool BurstsAt(World world, Mob digger, Spot at, SeenPlayer player) =>
+            !player.HasFallen && BurstsAt(world, digger, at, player.Body.X, player.Body.Y);
+
+        /// <summary>The same for whatever has its middle there. Half of the burst is how far across that may be.</summary>
+        public static bool BurstsAt(World world, Mob digger, Spot at, float x, float y)
         {
             float middle = at.X + digger.Columns / 2f, top = at.Y + 1;
-            if (player.HasFallen || !IsIn(world, digger, at) || Math.Abs(player.Body.X - middle) > BurstsAcross
-                || player.Body.Y > top + digger.AttackFar)
+            if (!HasRoomOver(world, digger, at) || Math.Abs(x - middle) > ((BurstShape)digger.Attack).Wide / 2f
+                || y > top + digger.AttackFar)
                 return false;
+            for (int column = 0; column < digger.Columns; column++)
+                if (MobSight.IsClear(world, at.X + column + 0.5f, top + 0.5f, x, y))
+                    return true;
+            return false;
+        }
+
+        /// <summary>Whether its whole body is in ground that it digs in, and all of it has room right above.</summary>
+        public static bool HasRoomOver(World world, Mob digger, Spot at)
+        {
             for (int x = 0; x < digger.Columns; x++)
                 if (!IsOpen(digger, world[new Spot(at.X + x, at.Y + 1)]))
                     return false;
-            for (int x = 0; x < digger.Columns; x++)
-                if (MobSight.IsClear(world, at.X + x + 0.5f, top + 0.5f, player.Body.X, player.Body.Y))
-                    return true;
-            return false;
+            return IsIn(world, digger, at);
         }
     }
 }

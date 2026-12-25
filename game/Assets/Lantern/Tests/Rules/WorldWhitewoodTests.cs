@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -319,6 +320,89 @@ namespace Lantern.Tests.Rules
             Hit(reed, Swing(reed), HitTarget.Mob(mob));
             Fight(0.5);
             Assert.AreEqual(80 - damage, Mobs[mob].Health);
+        }
+
+        // ---- Nine Breaths
+
+        // On top, with its middle in the middle of six Spots.
+        private int NineBreathsAt(float x, float y, MobAct act, int health = 80)
+        {
+            int id = Mobs.Add(new MobState(MobKind.NineBreaths, x, y, false).With(health));
+            Mobs.Set(id, Mobs[id].Doing(act, now));
+            return id;
+        }
+
+        // Low enough that whoever swings is over it.
+        [TestCase(0.5f, MobAct.Rests, 10)]
+        [TestCase(-0.3f, MobAct.Rests, 20)]
+        [TestCase(-0.3f, MobAct.Strikes, 10)]
+        public void ABlowFromOverNineBreathsCountsDouble(float up, MobAct act, int damage)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mob = NineBreathsAt(163, Ground + up, act);
+            Fight(0.5);
+            Hit(reed, Swing(reed), HitTarget.Mob(mob));
+            Fight(0.5);
+            Assert.AreEqual(80 - damage, Mobs[mob].Health);
+        }
+
+        [Test]
+        public void ABellFallsOnItFromAbove()
+        {
+            Pc reed = Ringer();
+            CallBells(reed);
+            int mob = NineBreathsAt(163, Ground + 0.5f, MobAct.Rests, health: 60_000);
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(damage);
+            Fight(4);
+            Assert.IsNotEmpty(struck);
+            CollectionAssert.AreEqual(Enumerable.Repeat(2 * SleepyBells.Damage, struck.Count), struck);
+        }
+
+        // Four wide from 162 on, three high.
+        private Burst BurstHere() => Burst.Of(truth, Mob.Of(MobKind.NineBreaths), new Spot(161, Ground - 1));
+
+        [Test]
+        public void ItsBurstThrowsDownWhatSomebodyPutThereAndLeavesTheWorldsLamps()
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 158.5f, With());
+            WorldObject put = new WorldObject(new Thing(ItemKind.Lamp), new Spot(162, Ground)), beside = new WorldObject(new Thing(ItemKind.Lamp), new Spot(161, Ground)),
+                its = new WorldObject(ObjectKind.Lamp, new Spot(165, Ground)), mushroom = new WorldObject(ObjectKind.Lampcap, new Spot(164, Ground));
+            foreach (WorldObject it in new[] { put, beside, its, mushroom })
+                objects.Put(it);
+            host.ObjectsChanged(Chunk.Of(put.Spot));
+            Play(0.3);
+            CollectionAssert.AreEquivalent(new[] { (162.5f, false), (161.5f, false), (165.5f, true) }, host.WarmLamps.Select(lamp => (lamp.X, lamp.OfTheWorld.HasValue)));
+            Assert.AreEqual(Ground + 0.5f, host.WarmLamps.First().Y);
+
+            CollectionAssert.AreEqual(new[] { its.Spot }, host.BurstsAtLamps(BurstHere()));
+            Play(0.3);
+            Assert.AreEqual((ItemKind.Lamp, put.Spot), (loose[loose.Ids.Single()].Kind, loose.At(loose.Ids.Single())));
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                AssertTheSame(pc);
+                CollectionAssert.AreEqual(new[] { false, true, true, true }, new[] { put, beside, its, mushroom }.Select(it => pc.Guest.Objects[it.Spot] != null));
+            }
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void APlantedAndAHungLampGoBackToTheirPlayer(bool isInTheBurst)
+        {
+            float x = isInTheBurst ? 163.5f : 167.5f;
+            Pc reed = Keeper(x: x), friend = Joined(2, 158.5f);
+            Assert.IsTrue(host.Weapons.Lamps.Stand(truth, 2, new Spot((int)x + 1, Ground), objects));
+            HoldsLamp(reed);
+            Fight(0.5);
+            CollectionAssert.AreEquivalent(new[] { (x + 1, Ground + StreetLamp.Spots / 2f), (x, Ground + 0.4f) }, host.WarmLamps.Select(lamp => (lamp.X, lamp.Y)));
+
+            Assert.IsEmpty(host.BurstsAtLamps(BurstHere()));
+            Fight(0.3);
+            int left = isInTheBurst ? 0 : 1;
+            Assert.AreEqual((left, left), (host.Weapons.Lamps.All.Count, host.Weapons.HungLamps.All.Count));
+            foreach (Pc pc in new[] { reed, friend })
+                Assert.AreEqual((left, left), (pc.Guest.Objects.Lamps.All.Count, pc.Guest.HungLamps.Count));
+            Assert.IsEmpty(loose.Ids);
         }
     }
 }

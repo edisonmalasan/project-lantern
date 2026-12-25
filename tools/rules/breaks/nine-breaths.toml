@@ -1,0 +1,301 @@
+# Nine Breaths (#85): what it feels, when it bursts, and what that does to lamps.
+
+[[break]]
+name = "a lamp counts as half as far"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'one.IsHot ? away / 4 : away'
+new = 'away'
+
+[[break]]
+name = "half, and not a quarter"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'away / 4'
+new = 'away / 16'
+
+[[break]]
+name = "a lamp is hot"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'new Warm(x, y, true, ofTheWorld)'
+new = 'new Warm(x, y, false, ofTheWorld)'
+
+[[break]]
+name = "whoever heals is hot"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'player.IsHealing, null'
+new = 'false, null'
+
+[[break]]
+name = "it feels so far"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'if (away > Its.Sight * Its.Sight)'
+new = 'if (false)'
+
+[[break]]
+name = "so far is the real distance"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'if (away > Its.Sight * Its.Sight)'
+new = 'if ((one.IsHot ? away / 4 : away) > Its.Sight * Its.Sight)'
+
+[[break]]
+name = "just so far it still feels"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'away > Its.Sight * Its.Sight'
+new = 'away >= Its.Sight * Its.Sight'
+
+[[break]]
+name = "equally near, the player"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'if (felt >= best)'
+new = 'if (felt > best)'
+
+[[break]]
+name = "the fallen are cold"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'if (!player.HasFallen)'
+new = 'if (true)'
+
+[[break]]
+name = "it leaves a lamp alone"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'if (!(lamp.OfTheWorld is Spot spot && leftAlone.Contains(spot)))'
+new = 'if (true)'
+
+[[break]]
+name = "without anything warm it stays"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'warm.X, warm.Y, held) : from'
+new = 'warm.X, warm.Y, held) : new Spot(from.X + 1, from.Y)'
+
+[[break]]
+name = "it must come up only below half"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = '2 * health < Its.Health'
+new = '2 * health <= Its.Health'
+
+[[break]]
+name = "unhurt it need not come up"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = '2 * health < Its.Health && '
+new = ''
+
+[[break]]
+name = "it must come up after so long"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'under >= UnderFor'
+new = 'under >= UnderFor + 1'
+
+[[break]]
+name = "not before"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = ' && under >= UnderFor'
+new = ''
+
+[[break]]
+name = "it comes up only where there is room"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = ' && SiltDiver.HasRoomOver(world, Its, at)'
+new = ''
+
+[[break]]
+name = "it must come up at all"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = '(mustUp || '
+new = '(false || '
+
+[[break]]
+name = "it bursts only when it is near"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = ' && SiltDiver.BurstsAt(world, Its, at, warm.X, warm.Y)'
+new = ''
+
+[[break]]
+name = "each dive begins the time again"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'isUnder && Phase == AttackPhase.Ready ? under + seconds : 0'
+new = 'Phase == AttackPhase.Ready ? under + seconds : 0'
+
+[[break]]
+name = "an attack begins the time again"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'isUnder && Phase == AttackPhase.Ready ? under + seconds : 0'
+new = 'isUnder ? under + seconds : under'
+
+[[break]]
+name = "breaths are rounded up"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'health * Breaths + Its.Health - 1'
+new = 'health * Breaths'
+
+[[break]]
+name = "a thread stops it"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = 'Stop() => attack.Stop()'
+new = 'Stop() => attack.Start()'
+
+[[break]]
+name = "the burst is its middle"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'at.X + (digger.Columns - shape.Wide) / 2'
+new = 'at.X'
+
+[[break]]
+name = "a burst covers no Spot left of it"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'column >= 0 && column < high.Length'
+new = 'column < high.Length'
+
+[[break]]
+name = "a burst covers no Spot right of it"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'column >= 0 && column < high.Length && up >= 0'
+new = 'column >= 0 && up >= 0'
+
+[[break]]
+name = "a burst covers nothing under it"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = ' && up >= 0 && up < high[column]'
+new = ' && up < high[column]'
+
+[[break]]
+name = "a burst covers nothing over it"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = ' && up < high[column]'
+new = ''
+
+[[break]]
+name = "half of the burst across"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '((BurstShape)digger.Attack).Wide / 2f'
+new = '1'
+
+[[break]]
+name = "all of it needs room"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'if (!IsOpen(digger, world[new Spot(at.X + x, at.Y + 1)]))'
+new = 'if (x < 2 && !IsOpen(digger, world[new Spot(at.X + x, at.Y + 1)]))'
+
+[[break]]
+name = "a line to it must be free"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'if (MobSight.IsClear(world, at.X + column + 0.5f, top + 0.5f, x, y))'
+new = 'if (true)'
+
+[[break]]
+name = "from above counts double"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'damage *= Line.WeakTop'
+new = 'damage *= 1'
+
+[[break]]
+name = "only from above"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromY > Y + Line.Height / 2'
+new = 'fromY.HasValue'
+
+[[break]]
+name = "above is over its back"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'fromY > Y + Line.Height / 2'
+new = 'fromY > Y'
+
+[[break]]
+name = "not while it bursts"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'Act != MobAct.Strikes && fromY'
+new = 'fromY'
+
+[[break]]
+name = "a blow says how high it came from"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'from?.X, fromY: from?.Y'
+new = 'from?.X'
+
+[[break]]
+name = "how high reaches the Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'it.DamageFrom(damage, from, fromY)'
+new = 'it.DamageFrom(damage, from)'
+
+[[break]]
+name = "a bell falls from above"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = 'hit.FromX, fromAbove: true'
+new = 'hit.FromX'
+
+[[break]]
+name = "what the player put down falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'objects.Fall(it, loose);'
+new = ''
+
+[[break]]
+name = "everybody sees it fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'TellObjects(Chunk.Of(it.Spot));'
+new = ''
+
+[[break]]
+name = "a lamp of the World stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'hit.Where(it => !it.IsOfTheWorld)'
+new = 'hit'
+
+[[break]]
+name = "it hears which stay"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'hit.Where(it => it.IsOfTheWorld).Select'
+new = 'hit.Take(0).Select'
+
+[[break]]
+name = "only what the burst reaches falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'it.Spots.Any(burst.Covers)'
+new = 'true'
+
+[[break]]
+name = "a planted lamp goes back"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'Weapons.Lamps.Remove(lamp.Player);'
+new = ';'
+
+[[break]]
+name = "only one in the burst goes back"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'if (Enumerable.Range(0, StreetLamp.Spots).Any(up => burst.Covers(new Spot(lamp.Foot.X, lamp.Foot.Y + up))))'
+new = 'if (true)'
+
+[[break]]
+name = "a hung lamp goes back"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'Weapons.HungLamps.Remove(lamp.Player);'
+new = ';'
+
+[[break]]
+name = "only a hung one in the burst goes back"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'if (burst.Covers(InTheWorld(lamp.X, lamp.Y)))'
+new = 'if (true)'
+
+[[break]]
+name = "the World says which lamps are its own"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'it.IsOfTheWorld ? it.Spot : (Spot?)null'
+new = '(Spot?)null'
+
+[[break]]
+name = "a planted lamp is warm"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'Weapons.Lamps.All.Select'
+new = 'Weapons.Lamps.All.Take(0).Select'
+
+[[break]]
+name = "a hung lamp is warm"
+file = "game/Assets/Lantern/Rules/WorldHost.Warmth.cs"
+old = 'Weapons.HungLamps.All.Select'
+new = 'Weapons.HungLamps.All.Take(0).Select'
+
+[[break]]
+name = "a mushroom is not warm"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Kind != ObjectKind.Lampcap && IsLit(it)'
+new = 'IsLit(it)'

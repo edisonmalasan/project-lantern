@@ -24,7 +24,8 @@ namespace Lantern.Rules
         ChimneyMole = 31,
         // 32 is given out.
         SevenCoats = 34,
-        StillComing = 35
+        StillComing = 35,
+        NineBreaths = 36
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -83,6 +84,10 @@ namespace Lantern.Rules
         public readonly float WeakBack;
         /// <summary>While it rests, a hit on its front takes this many times as much: MobState.DamageFrom.</summary>
         public readonly int HollowFront;
+        /// <summary>
+        /// While it lies there, a hit from above takes this many times as much: MobState.DamageFrom.
+        /// </summary>
+        public readonly int WeakTop;
         /// <summary>
         /// How long it stamps before it is cross with whoever stays near it (Temper); 0 if only a hit does that.
         /// </summary>
@@ -192,7 +197,7 @@ namespace Lantern.Rules
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
             int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false, float keepsFrom = 0, float keepsTo = 0,
             float restsWide = 0, float restsHigh = 0, int materialFrom = LeastMaterial, int materialTo = MostMaterial,
-            int hollowFront = 1, params (int From, Mob Line)[] later)
+            int hollowFront = 1, int weakTop = 1, params (int From, Mob Line)[] later)
         {
             KeepsFrom = keepsFrom;
             KeepsTo = keepsTo;
@@ -201,6 +206,7 @@ namespace Lantern.Rules
             MaterialFrom = materialFrom;
             MaterialTo = materialTo;
             HollowFront = hollowFront;
+            WeakTop = weakTop;
             this.later = later;
             Above = above;
             WeakBack = weakBack;
@@ -303,7 +309,14 @@ namespace Lantern.Rules
             new Mob(MobKind.StillComing, "Still Coming", stage: 2, health: 80, hits: 8, hit: 26, width: 2, height: 1.9f,
                 speed: 2.5f, warning: 0.8f, rest: 2, restAfterWall: 2, attack: new ThrowShape(far: 10, speed: 10, between: 0.4f),
                 sight: 14, threadSight: 0, coins: 6, material: ItemKind.Timber, second: ItemKind.Door,
-                special: ItemKind.SnowRoller, heavyHit: 52, materialFrom: 2, materialTo: 4, hollowFront: 2)
+                special: ItemKind.SnowRoller, heavyHit: 52, materialFrom: 2, materialTo: 4, hollowFront: 2),
+            // It digs as the Silt Diver does, but goes to what is warm: NineBreaths. What it sees is how far it feels that.
+            new Mob(MobKind.NineBreaths, "Nine Breaths", stage: 2, health: 80, hits: 8, hit: 26, width: 6, height: 1,
+                speed: 5, warning: 0.9f, rest: 2.5f, restAfterWall: 2.5f,
+                attack: new BurstShape(wide: 4, high: 3, lasts: Burst.LastsFor, sparesBuilt: true),
+                sight: 16, threadSight: 0, coins: 6, material: ItemKind.WhiteHide, second: ItemKind.Claw,
+                special: ItemKind.HoldYourBreath, moves: MobMoves.Digs, heavyHit: 52, mostNearOne: 1, materialFrom: 2,
+                materialTo: 4, weakTop: 2)
         };
 
         // Lower after four of its coats, and under the last one the general on foot.

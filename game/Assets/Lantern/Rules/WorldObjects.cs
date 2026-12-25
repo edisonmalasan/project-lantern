@@ -203,6 +203,9 @@ namespace Lantern.Rules
                 && player.IsWithin(distance, it.Spot.X + it.Type.Width / 2f, it.Spot.Y + it.Height / 2f))
             || Lamps.All.Any(lamp => player.IsWithin(distance, lamp.Foot.X + 0.5f, lamp.Foot.Y + StreetLamp.Spots / 2f));
 
+        /// <summary>The lit lamps that somebody put down or the World maker set. A Lampcap is a mushroom.</summary>
+        internal IEnumerable<WorldObject> LitLamps => All.Where(it => it.Kind != ObjectKind.Lampcap && IsLit(it));
+
         private bool IsLit(WorldObject it) => it.Type.Shines > 0 && world[Top(it)].Kind == BlockKind.None;
 
         private static Spot Top(WorldObject it) => Up(it.Spot, it.Height - 1);

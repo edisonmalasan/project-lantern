@@ -95,7 +95,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Walks | Straight to you, never stands still, up and over as [every Mob on feet](mob-numbers.md#how-far-a-walking-mob-jumps): steps of 1, jumps of 2. No calm |
 | **Its balls grow with its way** | Counted from the last throw: **up to 5 Blocks** 0.6 wide, 13 damage; **up to 15** 1 wide, 26; **more** 1.6 wide, heavy 52. What counts is every Block across that it goes on its feet, to and fro too; not in the air, and not sliding on ice. **A drop of 2 or more breaks the balls, and it begins again at 0.** So go to it early, or bring it to a cliff |
 | The warning | It leans back, the balls glow: 0.8 s, for the largest 1.0 s |
-| When | You are within 9, and the way to its aim is free **for a ball of that size.** Otherwise it walks on. Both balls have the size it has when the warning begins |
+| When | You are within 9 across, and a ball of that size would reach you: within its 10, with a free way **as wide as the ball** up to where it touches you. So standing close to a wall does not help. Otherwise it walks on. Both balls have the size it has when the warning begins |
 | **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand; out of sight, to where it last saw you. When the second has left, its way counts from 0. Stopped in the warning, it throws nothing and keeps its balls; stopped between the two, the second does not come and it begins again at 0 |
 | **The flight** | Straight at 10, from the middle of its front to your middle, **but never lower than half a ball above your feet,** or the larger ones would meet the ground on the way. It hurts all along, each player once for each ball, and flies on through them. It ends at its aim, at the first solid Block or after 10 Blocks |
 | **Empty** | 2 s in which it stands and is puzzled. Blows on its hollow front count double, only in these 2 s. It does not turn round meanwhile |
@@ -108,15 +108,17 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Needs | Loose ground 1 deep and 6 long for its whole body. In less it does not come |
-| **It feels warmth, not sound** | Within 16, through everything: standing players and lit lamps or fires. It goes to the nearest, **and a lamp counts as half as far as it is.** So a lamp 10 away is "nearer" than you at 6 |
-| Healing | A player who heals counts as half as far too |
+| Digs in | Loose ground **that nobody built,** 1 deep and 6 long for its whole body. In less it does not come. Stone, ice, timber and every placed Block stop it, placed snow and Platforms too. **A floor of planks is safe** |
+| **It feels warmth, not sound** | Within 16, as it really is, through everything: standing players and lit lamps. With nothing warm there it stays where it is |
+| Which one | The nearest, **and a lamp counts as half as far as it is.** So a lamp 10 away is "nearer" than you at 6. A player who heals counts as half as far too. If two are equal, the player |
+| Lamps are | Those that were put down, the World's Street Lamps, a planted *Street Lamp* and a hung *Porch Light*. Not Lampcaps, Glowbuds or a flame that sticks somewhere |
+| When | Its whole body is in such ground, the 6 Spots above it are free, and the middle of the warm thing is at most 2 across from its own and 3 above the ground, with a free line. For a lamp just as for a player |
 | The warning | All nine breaths stop: 0.9 s. The place is fixed then |
-| The burst | 3 high, 4 wide, for 0.3 s, heavy. A lamp there falls down as a thing, unhurt |
-| **After it** | 2.5 s on top. Blows from above, on the nostrils, count double |
-| Under your feet | Never through stone, ice, timber or anything built. **A floor of planks is safe** |
-| Hurt | Each ninth of its health is one breath less, and below half it warms up faster: it stays under for at most 6 s between two bursts |
-| Best answer | Put a lamp down, step 3 aside, wait |
+| The burst | The middle 4 of its 6, 3 high, for 0.3 s, heavy |
+| **A lamp in the burst** | One that was put down falls over and lies there as a thing, unhurt. A planted *Street Lamp* or a hung *Porch Light* goes back to its player. **A lamp of the World stays, and from then on this one leaves it alone:** or it would burst at the same lamp all night |
+| **After it** | 2.5 s on top, where it hurts nobody. **Blows from above, on the nostrils, count double as long as it lies on top,** also when a thread has dragged it out. From above: the middle of whoever strikes is higher than its back; for a shot, where it was let go. *Sleepy Bells* fall on it from above, so they count double; other Helpers and fire do not |
+| Hurt | One breath less for each ninth of its full health, rounded up: 9 unhurt, 1 at the end. **Below half it warms up faster:** at most 6 s after each dive it gives its warning where it is, with nobody near too. Is there no room, it goes on, and bursts at the first place that has some |
+| Best answer | **Put a lamp down between it and you, step 3 back,** wait. Not to the side it comes from: there you are nearer than the lamp once it is close |
 | Drops | 2 to 4 white hide. 1 in 3: a claw. Special: *Hold Your Breath,* 1 in 25 (to wear: standing still, you are not warm for it nor seen by others beyond 6) |
 
 ### Umbrella Bat

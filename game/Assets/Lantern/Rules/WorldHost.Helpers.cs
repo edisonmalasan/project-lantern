@@ -40,13 +40,13 @@ namespace Lantern.Rules
             }
         }
 
-        // from: where it is now, for a gate. fromX: the column it came from, for a weak back.
-        private void HelperHits(List<(HitTarget Target, int Enemy, Body Body)> near, int enemy, int owner, int damage, Body from, float? fromX)
+        // from: where it is now, for a gate. fromX: the column it came from, for a weak back. fromAbove: it fell on it.
+        private void HelperHits(List<(HitTarget Target, int Enemy, Body Body)> near, int enemy, int owner, int damage, Body from, float? fromX, bool fromAbove = false)
         {
             HitTarget target = near.Find(one => one.Enemy == enemy).Target;
             // An earlier hit may have beaten it.
             if (BodyOf(target, owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
-                Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true);
+                Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);
         }
 
         // All the room it was in a moment ago, up to where it is now.
