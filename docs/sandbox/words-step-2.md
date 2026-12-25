@@ -149,6 +149,36 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 
 `hush.gift_choose` and `hush.gift_friend` serve here too.
 
+## 2. The brow plate, which was the lamp cage
+
+**Armour for the head is a brow plate now.** Heads are masks, and the piece is a plate that sits on the brow. The name says what it is and where it sits, the Artist's sheets already call it that, and I found it in none of the games I searched. **In short places** (the Gear page, a table): *Brow*.
+
+| Key | Text | Where |
+|---|---|---|
+| `wear.brow` | Brow | The place on the Gear page |
+| `wear.coat` | Coat | |
+| `wear.boots` | Boots | |
+
+**Two others, if the Producer wants one:** *Brow guard*, just as clear, but it sounds like a soldier. *Visor*, shorter, but a visor covers the eyes, and ours must stay clear.
+
+**Changed here:** all sheets but those below.
+
+**For the Item Programmer, all in one step,** because [the check](../../tools/recipe_check.py) and the rule tests compare them. I tried the three files marked * on a copy: 0 problems.
+
+| Where | What |
+|---|---|
+| `tools/recipes.json` * | 35 recipes: *lamp cage* and *cage* become *brow plate*. **Not** *Cage for a small animal* |
+| `crafting-and-home.md` *, section 6 | The same names in the recipes and in the table of materials, 31 lines |
+| `mobs.md` *, section 5 | The table of drops, 9 lines |
+| `Item.cs` | The name "Lamplighter lamp cage" |
+| `RecipeTests.cs` | "Lamplighter lamp cage", twice |
+
+**What may stay as it is:** `ItemKind.LamplighterCage` and `WearKind.Cage`. No player reads them, and tests hold them. New names for them are the Lead Programmer's choice; their numbers never change.
+
+**Not mine:** `screens-two.md` is changed on the UI/UX Designer's branch, and decision 37 is history.
+
+**One thing to see to:** *Lamplighter brow plate* has 22 letters, exactly the limit. The later ones for one Class (*Two Halves brow plate, Steel*) are longer. Leave the Class out of the name; it stands on the card anyway.
+
 ## 5. The weapons of the lands, and what is only on paper
 
 *Still to come.*

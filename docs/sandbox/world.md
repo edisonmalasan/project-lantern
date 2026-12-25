@@ -191,7 +191,7 @@ Where the Hush holds everything still, **the Crumble lets go of everything.** Th
 | Rule | A Firm Block turned green **gives way** 1.5 seconds after you hang from or stand on it, with a crack you hear. It grows back after 8 seconds |
 | Danger | The fall, not the blow. Keep moving, or bring your own footing |
 | Spreads into | Natural ground, timber beams, brass ore |
-| Only here | Green bronze (makes tuning bells and the Glassblower lamp cage, as Hush glass does) and patina: a dye, and a trap floor you can build |
+| Only here | Green bronze (makes tuning bells and the Glassblower brow plate, as Hush glass does) and patina: a dye, and a trap floor you can build |
 | Mobs | 21 Scaler and 22 Hinge Hound ([Mobs](mobs.md#the-crumble-pair)) |
 
 It never gives way within 12 blocks of a lit lamp, never takes the frame of a boss place, and hooks and lamp posts you placed hold. The three ways of stopping it are the Hush's, below, and the Hurry pushes it back too.

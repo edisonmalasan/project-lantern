@@ -901,7 +901,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | Star Chart | points and thin lines | Second Hand | a line goes round once a minute |
 | Wet Paint | it drips and never arrives | Nothing On | the cloth is see-through, only seams show |
 
-- **Where to use:** coat, cage, boots, what is on top, each Accessory you can see, pet, what you ride, **Helpers** (a bar of **soap**: 1 dye and 1 candle wax, held once at the Helper, stays for good), thread end. The thread itself stays cyan.
+- **Where to use:** coat, brow plate, boots, what is on top, each Accessory you can see, pet, what you ride, **Helpers** (a bar of **soap**: 1 dye and 1 candle wax, held once at the Helper, stays for good), thread end. The thread itself stays cyan.
 - **Never red, pink, violet or orange,** and a dye never glows. *Nothing On* does not hide you: your flame is always drawn.
 
 ### Furniture in themes (row 95)
