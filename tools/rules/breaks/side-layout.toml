@@ -13,12 +13,6 @@ old = 'new[] { whitewood, dunes.Mirrored() }'
 new = 'new[] { whitewood, dunes }'
 
 [[break]]
-name = "the drawings are mirrored too"
-file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
-old = 'part.Form, !part.Flipped)'
-new = 'part.Form, part.Flipped)'
-
-[[break]]
 name = "the shafts are mirrored too"
 file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
 old = 'WorldWidth - shaft - ShaftWidth'

@@ -163,6 +163,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WithTheSamePiecesInTheSameOrderTheWaysDownStillDiffer()
+        {
+            foreach (SideLand land in new[] { SideLand.Whitewood, SideLand.SingingDunes })
+                Assert.IsTrue(All(land).GroupBy(side => string.Join(" ", FromTheEdge(side).Select(part => part.Kind)))
+                    .Any(same => same.Select(side => string.Join(" ", ShaftsFromTheEdge(side))).Distinct().Count() > 1), land.ToString());
+        }
+
+        [Test]
         public void TheSameSeedGivesTheSameLandsAndAnotherAttemptOthers()
         {
             string Text(IEnumerable<SideLayout> sides) => string.Join("; ", sides.Select(side => side.ToString()));
