@@ -227,3 +227,27 @@ name = "the Resident message has the wrong number"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "Resident = 136"
 new = "Resident = 137"
+
+[[break]]
+name = "an old home leaves a second baker in the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "objects.Remove(figure);"
+new = "_ = figure;"
+
+[[break]]
+name = "a baker with an old home returns to the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "ResidentAct.ReturnPending, home"
+new = "ResidentAct.ReturnPending, pocket"
+
+[[break]]
+name = "opening never looks again for a place in the pocket"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "residents.Restore(saved.World, saved.Objects);"
+new = ""
+
+[[break]]
+name = "the left column wins before the lower row"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "distance >= best"
+new = "distance > best || distance == best && x >= found.Value.X"

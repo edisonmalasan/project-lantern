@@ -829,7 +829,9 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), stranger = Connect(2);
             var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
             var random = new Random(seed);
-            var kinds = Enumerable.Range(0, 135).Append(255).Select(kind => (byte)kind).ToArray();
+            Type messages = typeof(WorldHost).Assembly.GetType("Lantern.Rules.MessageKind", throwOnError: true);
+            int last = Enum.GetValues(messages).Cast<byte>().Max();
+            var kinds = Enumerable.Range(0, last + 1).Append(255).Select(kind => (byte)kind).ToArray();
             for (int i = 0; i < 20_000; i++)
             {
                 var message = new byte[random.Next(1, 60)];

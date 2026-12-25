@@ -225,3 +225,21 @@ name = "letting go of a wake speeds a shot"
 file = "game/Assets/Lantern/Rules/ThreadMoves.cs"
 old = "before.IsWake ? default : before"
 new = "before"
+
+[[break]]
+name = "the Guest rings Sleepy Bells while waking the baker"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bells.cs"
+old = " || Held.IsWake"
+new = ""
+
+[[break]]
+name = "the Host honours a ring on a wake thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Bells.cs"
+old = " && !asked.Guest.Thread.IsWake"
+new = ""
+
+[[break]]
+name = "a hit reported by the rescuer leaves the wake thread up"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "StopsHelping(asked.Player);\n                StopWaking(asked.Player, asked.Guest);"
+new = "StopsHelping(asked.Player);"

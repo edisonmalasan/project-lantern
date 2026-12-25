@@ -308,9 +308,6 @@ namespace Lantern.Rules
 
         private void LetGo(Asked asked)
         {
-            if (asked.Guest.Thread.IsWake && !asked.IsFarFromThere
-                && MayWake(asked.Guest, asked.There, asked.Guest.Thread.Spot) == Refusal.None)
-                TendWakeThreads();
             EndThread(asked.Player, asked.Guest);
             Finish(asked, Refusal.None);
         }
