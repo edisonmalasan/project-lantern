@@ -60,7 +60,7 @@ namespace Lantern.Tests.Rules
             // Nothing else stands in it yet: the sides are free for their lands. What stands in the Long Meadow is
             // MeadowPlacesTests'.
             var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook, FindKind.Tree, FindKind.Pot, FindKind.Bed,
-                FindKind.EmptyPlot, FindKind.UnlitLamp, FindKind.Signpost, FindKind.Chest };
+                FindKind.EmptyPlot, FindKind.UnlitLamp, FindKind.Signpost, FindKind.Chest, FindKind.Peg };
             foreach (Find find in plan.Finds)
             {
                 CollectionAssert.Contains(kinds, find.Kind, of);
@@ -84,7 +84,9 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(plan.LayerBorder.All(row => row >= 157 && row <= 163), of);
             // Chambers with a notch here and there in their side walls, and the ways between them.
             var cut = new HashSet<Spot>(plan.Chambers.SelectMany(chamber => SpotsOf(chamber.Inside.Around(1, 0)))
-                .Concat(plan.Ways.SelectMany(way => SpotsOf(way.Space))));
+                .Concat(plan.Ways.SelectMany(way => SpotsOf(way.Space)))
+                // Peg's cellar, which CityChambersTests knows.
+                .Concat(plan.Reserved.Where(area => area.Width == 12 && area.Height == 8).SelectMany(SpotsOf)));
             string wrong = null;
             foreach (Spot spot in SpotsOf(new Area(0, 0, 800, 240)))
             {

@@ -23,6 +23,7 @@ namespace Lantern.Tests.Rules
             var cellarSlots = new HashSet<int>();
             var roomRows = new HashSet<int>();
             var counts = new HashSet<int>();
+            var pegSlots = new HashSet<int>();
             for (int seed = 1; seed <= 100; seed++)
             {
                 MadeWorld made = MeadowGroundTests.Make(seed);
@@ -34,7 +35,9 @@ namespace Lantern.Tests.Rules
                 CheckWays(made.Plan, counts, of);
                 CheckRoofs(made.World, made.Plan, of);
                 CheckWalking(made.World, made.Plan, of);
+                pegSlots.Add(CheckPeg(made.World, made.Plan, of));
             }
+            CollectionAssert.AreEquivalent(new[] { 4, 5, 10, 11 }, pegSlots);
             // The seed draws them.
             Assert.Greater(cellarSlots.Count, 3);
             Assert.AreEqual(2, roomRows.Count);
@@ -108,6 +111,49 @@ namespace Lantern.Tests.Rules
                     // Only the near one is an open hole.
                     Assert.AreEqual(entrance.Equals(plan.Entrances[0]) ? BlockKind.None : BlockKind.Timber, world[new Spot(x, 190)].Kind, at);
                 }
+            }
+        }
+
+        // The cellar as drawn in first-world-maker.md, section 11, with its door to the shaft. Gives its slot column.
+        private static int CheckPeg(World world, WorldPlan plan, string of)
+        {
+            Spot peg = plan.Finds.Single(find => find.Kind == FindKind.Peg).Spot;
+            int slot = SlotOf(peg.X);
+            Chamber over = plan.Chambers.Single(chamber => chamber.Slot == slot && RowOf(chamber) == 3);
+            Assert.IsFalse(over.IsSmallRoom, of);
+            int middle = over.Inside.X + over.Inside.Width / 2;
+            bool isRight = middle <= 16 + 48 * slot + 23;
+            var cellar = new Area(isRight ? middle + 3 : middle - 13, 143, 12, 8);
+            CollectionAssert.Contains(plan.Reserved, cellar, of);
+            Assert.AreEqual(new Spot(cellar.X + (isRight ? 6 : 5), 144), peg, of);
+            Assert.GreaterOrEqual(Math.Abs(peg.X - 400), 100, $"{of}: their knocks are never heard at once");
+            for (int x = cellar.X; x <= cellar.Right; x++)
+                for (int y = cellar.Y; y <= cellar.Top; y++)
+                {
+                    int across = isRight ? x - cellar.X : cellar.Right - x, up = y - cellar.Y;
+                    BlockKind wanted = across == 0 && (up == 1 || up == 2) ? BlockKind.Timber
+                        : across == 0 || across == 11 || up == 0 || up == 7 ? BlockKind.Stone : BlockKind.None;
+                    Assert.AreEqual(new Block(wanted, wall: WallKind.Stone), world[new Spot(x, y)], $"{of}: {x}, {y}");
+                }
+            Assert.IsTrue(plan.Ways.Any(way => way.IsShaft && way.Space.X == middle - 1 && way.Space.Y == 144 && way.Space.Top == over.Floor - 1), of);
+            Assert.IsFalse(plan.Ways.Any(way => !way.IsShaft && way.Space.Y == 151 && SlotOf(way.Space.X) == slot), $"{of}: no other way down there");
+            return slot;
+        }
+
+        [Test]
+        public void OneComesToPegsDoorAndDigsIn()
+        {
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                MadeWorld made = MeadowGroundTests.Make(seed);
+                var walker = new Walker(made.World, made.Plan.Finds);
+                Spot peg = made.Plan.Finds.Single(find => find.Kind == FindKind.Peg).Spot;
+                Chamber over = made.Plan.Chambers.Single(chamber => chamber.Slot == SlotOf(peg.X) && RowOf(chamber) == 3);
+                int middle = over.Inside.X + over.Inside.Width / 2;
+                Walk walk = walker.From(made.Plan.Start, digs: false), digging = walker.From(made.Plan.Start, digs: true);
+                Assert.IsTrue(walk.ReachesAndReturns(new Spot(peg.X > middle ? middle + 2 : middle - 1, 144)), $"seed {seed}: to the door");
+                Assert.IsFalse(walk.Reaches(peg), $"seed {seed}: the door is shut");
+                Assert.IsTrue(digging.ReachesAndReturns(peg), $"seed {seed}: to Peg and back");
             }
         }
 
