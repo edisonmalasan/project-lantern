@@ -1,0 +1,439 @@
+# The Summer Beetle, and climbing for any Mob (#85).
+
+[[break]]
+name = "a climber needs room"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'if (!MobWalking.HasRoom(world, mob, at))'
+new = 'if (false)'
+
+[[break]]
+name = "a climber may appear on every side"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'for (int on = 0; on < 4; on++)'
+new = 'for (int on = 0; on < 3; on++)'
+
+[[break]]
+name = "it sits against a wall"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = '+ x * (mob.Columns - mob.Width) / 2'
+new = '+ 0 * x'
+
+[[break]]
+name = "it sits against a ceiling"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = '+ y * (mob.Rows - mob.Height) / 2'
+new = '- (mob.Rows - mob.Height) / 2'
+
+[[break]]
+name = "it holds on to what is left"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'for (int i = 0; i < 4; i++, on = Turn(on, 1))'
+new = 'for (int i = 0; i < 1; i++, on = Turn(on, 1))'
+
+[[break]]
+name = "at a corner something holds it"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'if (MobWalking.HasRoom(world, mob, to) && Holds(world, mob, to, on))'
+new = 'if (false)'
+
+[[break]]
+name = "Frame ends its way"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'IsBeside(world, mob, to, on, block => block.IsSolid) ? from'
+new = 'false ? from'
+
+[[break]]
+name = "round an edge it goes along the next side"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'new Climb(to, Turn(on, -turn), from.Forwards)'
+new = 'new Climb(to, on, from.Forwards)'
+
+[[break]]
+name = "against a wall it goes along that"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = '                on = Turn(on, turn);'
+new = '                on = Turn(on, -turn);'
+
+[[break]]
+name = "a side of Frame ends its way"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = '''
+                if (!Holds(world, mob, from.At, on))
+                    return from;
+'''
+new = ''
+
+[[break]]
+name = "at a corner it turns back along the side it came from"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'Holds(world, mob, climb.At, climb.On) ? climb.On : Turn(climb.On, climb.Forwards ? 1 : -1)'
+new = 'climb.On'
+
+[[break]]
+name = "turned it goes the other way"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'climb.Forwards ? 1 : -1), !climb.Forwards)'
+new = 'climb.Forwards ? 1 : -1), climb.Forwards)'
+
+[[break]]
+name = "away is further off"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'Square(mob, back, x, y) > Square(mob, on, x, y)'
+new = 'Square(mob, back, x, y) < Square(mob, on, x, y)'
+
+[[break]]
+name = "nearer is nearer"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'if (Square(mob, next, x, y) < Square(mob, nearest, x, y))'
+new = 'if (next.At != from.At)'
+
+[[break]]
+name = "it looks both ways for the nearer one"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'new[] { from, Turned(world, mob, from) }'
+new = 'new[] { from }'
+
+[[break]]
+name = "it falls to the ground"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'while (MobWalking.HasRoom(world, mob, new Spot(at.X, at.Y - 1)))'
+new = 'if (MobWalking.HasRoom(world, mob, new Spot(at.X, at.Y - 1)))'
+
+[[break]]
+name = "Frame holds nobody"
+file = "game/Assets/Lantern/Rules/MobClimbing.cs"
+old = 'block.IsSolid && block.Kind != BlockKind.Frame'
+new = 'block.IsSolid'
+
+[[break]]
+name = "a climber appears where it can hold on"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobMoves.Climbs => MobClimbing.CanHold(world, mob, at),'
+new = 'MobMoves.Climbs => true,'
+
+[[break]]
+name = "frightened it is faster"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'BeetlePhase.Flees => FleesAt,'
+new = 'BeetlePhase.Flees => Its.Speed,'
+
+[[break]]
+name = "it stands while it looks and opens"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+            _ => 0
+'''
+new = '''
+            _ => Its.Speed
+'''
+
+[[break]]
+name = "everybody sees that it flees"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'BeetlePhase.Flees => MobAct.Flees,'
+new = 'BeetlePhase.Flees => MobAct.Goes,'
+
+[[break]]
+name = "everybody sees that it looks round"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'BeetlePhase.Looks or BeetlePhase.Waits => MobAct.Frozen,'
+new = ''
+
+[[break]]
+name = "everybody sees that it opens"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'BeetlePhase.Opens => MobAct.Rests,'
+new = ''
+
+[[break]]
+name = "a fallen player does not matter"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '!one.HasFallen && MobSight'
+new = 'MobSight'
+
+[[break]]
+name = "it sees eight far and not through walls"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'MobSight.Sees(world, body.X, body.Y, one.Body, Its.Sight)'
+new = 'one.Body.IsWithin(Its.Sight, body.X, body.Y)'
+
+[[break]]
+name = "near is four"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'Near = 4,'
+new = 'Near = 5,'
+
+[[break]]
+name = "two before them it stops"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'StopsAt = 2,'
+new = 'StopsAt = 1,'
+
+[[break]]
+name = "half a Block is still"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'StillWithin = 0.5f'
+new = 'StillWithin = 0.8f'
+
+[[break]]
+name = "its time counts from the first sight"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+            if (hasSeen)
+                there'''
+new = '            there'
+
+[[break]]
+name = "it knows that it has seen somebody"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'hasSeen |= seen.Length > 0;'
+new = ''
+
+[[break]]
+name = "its Block gone, it falls"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                    At = ground;
+'''
+new = ''
+
+[[break]]
+name = "its Block gone, it is frightened"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                    At = ground;
+                    Flee(world, body, seen);'''
+new = '                    At = ground;'
+
+[[break]]
+name = "at the end of its look nobody near"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = ' && since >= LooksFor && near.Length == 0)'
+new = ')'
+
+[[break]]
+name = "it flees for three seconds"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (since >= FleesFor)'
+new = 'if (since >= FleesFor - 1)'
+
+[[break]]
+name = "standing still before its look does not count"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                    still.Clear();
+'''
+new = ''
+
+[[break]]
+name = "it looks round for two seconds"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                if (since >= LooksFor)
+'''
+new = '''
+                if (since >= LooksFor - 1)
+'''
+
+[[break]]
+name = "with nobody near it goes on"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+            else if (near.Length == 0)
+                GoesOn(world, body, seen);
+'''
+new = ''
+
+[[break]]
+name = "whoever moves near it frightens it"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'near.Any(one => moved.Contains(one.Id))'
+new = 'false'
+
+[[break]]
+name = "whoever moves further off does not"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'near.Any(one => moved.Contains(one.Id))'
+new = 'moved.Count > 0'
+
+[[break]]
+name = "its case takes two seconds"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (since >= OpensFor)'
+new = 'if (since >= 0)'
+
+[[break]]
+name = "it opens once"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                    Begin(BeetlePhase.Gone);
+                    return true;'''
+new = '''
+                    since = 0;
+                    return true;'''
+
+[[break]]
+name = "after ninety seconds it is gone"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (there >= StaysFor && '
+new = 'if (false && '
+
+[[break]]
+name = "coming, it finishes that"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = ' && Phase != BeetlePhase.Comes && Phase != BeetlePhase.Opens)'
+new = ' && Phase != BeetlePhase.Opens)'
+
+[[break]]
+name = "opening, it finishes that"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = ' && Phase != BeetlePhase.Comes && Phase != BeetlePhase.Opens)'
+new = ' && Phase != BeetlePhase.Comes)'
+
+[[break]]
+name = "calm it turns round where its way ends"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'on.At != At.At ? on : MobClimbing'
+new = 'true ? on : MobClimbing'
+
+[[break]]
+name = "where it can come no nearer it opens"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+                        Begin(BeetlePhase.Opens);
+                    else
+                        At = nearer;'''
+new = '''
+                        At = At;
+                    else
+                        At = nearer;'''
+
+[[break]]
+name = "it is frightened again by whoever it sees"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+            if (seen.Length > 0)
+                Flee(world, body, seen);
+            else if'''
+new = '            if'
+
+[[break]]
+name = "it flees from the nearest"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'seen.OrderBy(one'
+new = 'seen.OrderByDescending(one'
+
+[[break]]
+name = "it flees the way that leads away"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+            At = MobClimbing.Away(world, Its, At, from.X, from.Y);
+'''
+new = ''
+
+[[break]]
+name = "it goes on to the one it goes to"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '''
+OrderByDescending(one => Phase == BeetlePhase.Comes && one.Id == comesTo)
+                .ThenBy'''
+new = 'OrderBy'
+
+[[break]]
+name = "it comes to whoever was still longest"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'ThenByDescending(one => still'
+new = 'ThenBy(one => still'
+
+[[break]]
+name = "three seconds calm it"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (still[longest.Id].For < CalmAfter)'
+new = 'if (still[longest.Id].For < CalmAfter - 1)'
+
+[[break]]
+name = "who is near enough is not walked to"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = 'if (Square(body, longest) <= StopsAt * StopsAt)'
+new = 'if (false)'
+
+[[break]]
+name = "whoever moved begins again"
+file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
+old = '                still[one.Id] = new Stillness'
+new = '                if (!still.ContainsKey(one.Id)) still[one.Id] = new Stillness'
+
+[[break]]
+name = "the case gives to those who stand"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = 'one.Value.Stands && '
+new = ''
+
+[[break]]
+name = "the case gives to those within ten"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = ' && seen.IsWithin(CaseFar, it.X, it.Y)'
+new = ''
+
+[[break]]
+name = "glass is left"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = '''
+            loose.Add(new Stack(ItemKind.Glass, CaseGlass), InTheWorld(it.X, it.Y));
+'''
+new = ''
+
+[[break]]
+name = "everybody sees the glass"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = '''
+            TellLoose();
+'''
+new = ''
+
+[[break]]
+name = "a hit beetle is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = '''
+            Remove(mob, MobEnd.Beaten);
+'''
+new = ''
+
+[[break]]
+name = "any hit ends it"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '''
+            if (Kind == MobKind.SummerBeetle)
+                return Health;
+'''
+new = ''
+
+[[break]]
+name = "a hit gives no gem"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (it.Kind == MobKind.SummerBeetle)'
+new = 'if (false)'
+
+[[break]]
+name = "what fights by itself leaves it alone"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'MobsThere.Ids.Where(mob => !MobsThere[mob].Line.IsLeftAlone)'
+new = 'MobsThere.Ids'
+
+[[break]]
+name = "no thread takes it"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'holdsThread: false, leftAlone: true'
+new = 'leftAlone: true'
+
+[[break]]
+name = "it gives one gem"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'mob.Material, 1, 1, Odds.Always'
+new = 'mob.Material, 1, 2, Odds.Always'
+
+[[break]]
+name = "it gives nothing but its gem"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'if (kind == MobKind.SummerBeetle)'
+new = 'if (false)'

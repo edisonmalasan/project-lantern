@@ -84,7 +84,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Whether a new Mob may appear at this Spot: as MayComeAt says, and where its way of getting about has room for
-        /// it: a Mob that walks or hops on ground, the Silt Diver in loose ground, the Moth Lamp in the air. A Downpipe does not come
+        /// it: a Mob that walks or hops on ground, the Silt Diver in loose ground, the Moth Lamp in the air, a climber on any surface. A Downpipe does not come
         /// at a Spot but by a mouth. Whether that Spot may have a Mob of the dark is Mob.MayComeIn's matter.
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
@@ -95,6 +95,7 @@ namespace Lantern.Rules
                 MobMoves.Walks or MobMoves.Hops => MobWalking.CanStand(world, mob, at),
                 MobMoves.Digs => SiltDiver.IsIn(world, mob, at),
                 MobMoves.Floats => MobFloating.HasRoom(world, mob, at),
+                MobMoves.Climbs => MobClimbing.CanHold(world, mob, at),
                 _ => false
             }
             && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
