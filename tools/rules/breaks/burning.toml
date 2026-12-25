@@ -234,7 +234,7 @@ new = ''
 [[break]]
 name = 'a shot is used up'
 file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
-old = 'made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;'
+old = 'made.Stuck = true;'
 new = '{ }'
 
 [[break]]
@@ -265,7 +265,7 @@ new = ', 12f / 14f))'
 name = 'water puts a mob out for everybody'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
 old = 'MobsThere.Change(body.Number, MobsThere[body.Number].Under(default));'
-new = ''
+new = '{ }'
 
 [[break]]
 name = 'water puts the fire out'
@@ -496,12 +496,6 @@ file = "game/Assets/Lantern/Rules/Messages.cs"
 old = '''if (!target.IsBoss)
                 throw new InvalidDataException("That is no boss.");'''
 new = ''
-
-[[break]]
-name = 'a big flame is not used up'
-file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
-old = 'made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;'
-new = 'made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots;'
 
 [[break]]
 name = 'a leap uses the shot up'

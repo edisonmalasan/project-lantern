@@ -32,11 +32,11 @@ namespace Lantern.Rules
             return HitRefusal.None;
         }
 
-        /// <summary>The flame that this use hit has leapt: an ordinary shot ends there. Anything else goes on.</summary>
+        /// <summary>The flame that this use hit has leapt: an ordinary shot ends there. To anything else, Stuck says nothing.</summary>
         public void UseUp(int player, int use)
         {
             if (Find(player, use) is Made made)
-                made.Stuck |= Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;
+                made.Stuck = true;
         }
 
         /// <summary>How whom this use hit burns, if they do.</summary>

@@ -85,6 +85,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AFireWhoseTimeIsUpHoldsNoWeakerOneUp()
+        {
+            // Between two steps of the Host.
+            var fires = new Fires();
+            fires.Light(Ram, Anna, Burn.Candle, 100);
+            Assert.IsFalse(fires.Light(Ram, Bert, new Burn(5, 4), 103.99));
+            Assert.IsTrue(fires.Light(Ram, Bert, new Burn(5, 4), 104.01));
+        }
+
+        [Test]
         public void StrongIsDamageASecondAndNotInAll()
         {
             var fires = new Fires();
@@ -208,6 +218,15 @@ namespace Lantern.Tests.Rules
             World world = Flat();
             world[new Spot(13, 5)] = new Block(BlockKind.Stone, platform ? BlockShape.Platform : BlockShape.Full);
             Assert.AreEqual(platform ? 1 : (int?)null, Fly(new FlameLeap(Anna, 10.5f, 5.5f, 1, 100), world, now => There(Small(17))).Hit);
+        }
+
+        [Test]
+        public void FromAboveAPlatformStopsNeitherItsLookNorItself()
+        {
+            World world = Flat();
+            world[new Spot(10, 7)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            Assert.AreEqual(1, FlameLeap.Nearest(world, 10.5f, 9.5f, There(Small(10.5f))));
+            Assert.AreEqual(1, Fly(new FlameLeap(Anna, 10.5f, 9.5f, 1, 100), world, now => There(Small(10.5f))).Hit);
         }
 
         [Test]
