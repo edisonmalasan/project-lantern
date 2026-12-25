@@ -584,7 +584,11 @@ namespace Lantern.Tests.Rules
                 Leave(friend);
             else if (why == 4)
                 Move(friend, 185.5f);
-            Fight(6, () => Assert.AreEqual(6, InAll(ItemKind.Brick)));
+            Fight(6, () =>
+            {
+                Assert.AreEqual(6, InAll(ItemKind.Brick));
+                Assert.IsTrue(isFull || loose.Ids.All(loose.IsCarried), "a mouse has it the whole way back");
+            });
             Assert.AreEqual(isFull ? 0 : 6, HostsBag(reed).CountOf(ItemKind.Brick));
             if (isFull)
                 Assert.AreEqual((OnGround(160), true, false),
