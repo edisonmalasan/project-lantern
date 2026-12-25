@@ -25,7 +25,7 @@ By the Game Designer, 2026-12-25, at the user's wish: *"there are different slot
 | **Looks of the three** | 3 | step 3, from the start | Any Armour or Outfit piece. Shown instead, and does nothing else | yes | yes. You can also show nothing there, but never hide your lamp's shape or your flame's colour |
 | **Accessories** | 3, up to 7 | step 3: three from the start. The others [by bosses](#slots-three-to-seven) | Accessories, at most two of a kind | yes | those that can be seen; each can be hidden and still works |
 | **Looks of the Accessories** | 3, up to 7 | step 4. One beside each Accessory place, and it opens together with it | Any Accessory, and the things that are only for looks. **It does nothing there** and does not count as one of its kind | yes | yes, that is what it is for |
-| **Special shots** | 4 | step 1, from the start | Special shots, up to 999 in each, and the Shot Box | yes, which kinds | only in the shot |
+| **Special shots** | 4 | with the first special shot, Rope ([version 2 of the first weapons](first-weapons.md)) | Special shots, up to 999 in each, and the Shot Box | yes, which kinds | only in the shot |
 | **Colours** | 1 for each place you can see, 1 for the end of your thread, 1 for all your Helpers | step 4 two colours, step 6 all | A dye. It is used up | yes, for whatever is in the set | yes |
 | **Tools** | 3 | step 1, from the start | One pick, one axe, one hammer | no | the one in your hand |
 | **Pet** | 1 | step 4, from the start | A pet, or a prop that follows | no | yes, can be hidden |
@@ -45,10 +45,11 @@ By the Game Designer, 2026-12-25, at the user's wish: *"there are different slot
 1. **A place is a kind, a number and four yes or no:** open, in a set, can be hidden, may have a colour. A thing says into which kinds of place it fits. No place needs code of its own beyond that.
 2. **One thing is in one place.** The same pair of boots cannot be worn and shown as a look; then the looks place is simply empty.
 3. **What you wear or take along works only in its own place,** never from the bag. Only pocket instruments, The Good Watch, and special shots that move up are used from the bag.
-4. **"Wear" in the list** puts it into the first free place that does something; "Wear for looks" is the second line. If none is free it asks which one to swap, and never just refuses.
+4. **"Wear" in the list** puts it into the first free place that does something; "Wear for looks" is the second line. If only one place fits, it swaps at once. If several fit and none is free, as with Accessories, it asks which one to swap, and never just refuses.
 5. **A closed place takes nothing,** neither a real one nor its looks place.
-6. **An Accessory can stay on in all three sets:** mark it as a favourite while you wear it. It then keeps its place whichever set you change to. Take the mark off, and each set keeps what it has.
-7. **All of it belongs to the character** and goes with them into any World. *Empty Hands* drops everything in this table except the vaults, coins and what takes no place.
+6. **An Accessory can be worn in all three sets:** "Wear in every set" in its list puts it into the same place of each. A set that already has two of its kind is left as it is, and named. A favourite mark means only: never sort, store, sell or throw away.
+7. **A single piece may be put on or taken off at any time,** also in a boss's fight and as a Ghost. Only changing a whole [saved set](screens-two.md#saved-sets-step-4) has to wait. Tools may be taken off too. With a full bag, taking off says no and changes nothing; swapping always works.
+8. **All of it belongs to the character** and goes with them into any World. *Empty Hands* drops everything in this table except the vaults, coins and what takes no place.
 
 **Special shots, in order.** You shoot from the first of the four that is not empty. When it runs out, more of the same kind move up from the bag; if there are none, the next place takes over; after the last come plain shots, which are free. **Z** with a Shot weapon in your hand goes on to the next of the four, then to plain shots, then round again. So the best shots can be kept for the boss.
 

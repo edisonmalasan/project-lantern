@@ -219,11 +219,11 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
   - After the first one of his eyes opens, after the second the other. When the next Bright begins he has forgotten it all.
 - **Again after a lost fight,** or after he went back to bed: **strike the pond.** No food, at any hour, as often as you like until he is beaten; that is saved with the World. He needs 3 s in bed first. Touching his lamp does not wake him, or whoever wakes there would wake him too.
 - **Again after a win:** feed him, from the next Bright on.
-- **The first win of each character** who took part: *Soft Landing*, an Accessory: once in each fall you land on a cushion of jelly. Once for each character, in whichever World; the character remembers it.
+- **The first win of each character** who took part: *Soft Landing*, an Accessory: fall far, and you land on a cushion of jelly that throws you up again ([exactly](#soft-landing-exactly)). Once for each character, in whichever World; the character remembers it.
 - **The first win in a World** leaves three things there:
   - **The boat and the apple tree** stay where they lie; what was still inside him falls out at the end. The boat is a Platform, the tree a hook, without new apples. They are objects now: anybody can take them up and put them down elsewhere, and they never break. If they stand on his green when he wakes again, he has swallowed them: they are gone during the fight, and stand in their old place after it.
   - **The cottage.** Beside the green there is an empty plot until then: a doorstep, a chimney, and a note, *Back soon.* When he is beaten the cottage flies over the wall and stands there again, as soon as nobody stands on the plot, with a free room for a Resident. Until then nobody can dig or build on the plot.
-- **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now:
+- **Always:** 20 jelly for each player. **One of his four weapons to choose:** two cards with weapons they do not have yet, drawn by chance and open for as long as they like. Whoever lacks one sees one card. **Whoever has all four gets 8 jelly more,** so 28. All as [with Old Hush](bosses-and-their-weapons.md#old-hush-among-blocks). They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now:
 
 | Weapon | Class | What it is |
 |---|---|---|
@@ -231,6 +231,23 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | **Stay There** (was Seal Gun) | Shot | Spits jelly. A Mob that touches a wall sticks there |
 | **Ten Drops** (was Ten Wicks) | Spark | Ten bright drops in one throw, each to its own target |
 | **Little Uncle** (was Moulded Friend) | Flock | Pour him into a hole, and he climbs out in its shape |
+
+*Soft Landing* and his four weapons are Ticking, stage 2.
+
+### Soft Landing, exactly
+
+By the Game Designer, 2026-12-25. First guesses, not played. **Falling never hurts anybody in our game,** in no World and no mode. So this is no protection. It is a new way to move, of the kind *moving*.
+
+- **When:** you land on ground **8 Blocks or more** below the highest point since you last stood, or held a thread or a ledge. On a Platform too; not in water.
+- **What:** a cushion of jelly lies under you, 3 wide, for 3 s. You stand on it as on ground, and nothing throws you up by itself. **Whoever jumps from it jumps 6 high instead of 3.5,** you or a friend, as often as they like while it lies there.
+- **Once in each fall:** after a jump from a cushion your next landing leaves none, however deep it is. The one after that does again. So nobody bounces down a whole shaft.
+- **One cushion for each player.** A new one takes the old one away.
+- **It is no Block and nothing in the World:** Mobs, shots, threads and digging do not know it. It goes at once when the ground under your feet is dug away. It is not saved.
+- **Who decides:** your own PC, as with everything that moves you. It says once where the cushion lies and since when, and the others draw it and let their own player jump from it.
+- **In step 2,** before there are places for Accessories, it works from the bag, as the *Latchkey* does. On Hard its second rule is in [filling the gaps](filling-gaps.md#8-harder-bosses-all-25).
+- **Beside Lead Soles** (stamp, and you jump higher by a quarter of the fall): those ask for the right moment, and pay more the deeper you fall. With both, the higher jump counts, never the sum.
+
+**Tests:** 7.9 Blocks leave none, 8 do; a thread taken on the way starts the count anew; down a stair of ledges 9 deep each, every second landing has a cushion if you jump from each; a friend jumps from yours; the ground under it is dug away.
 
 ## 9. For the programmers
 

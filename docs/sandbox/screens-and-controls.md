@@ -246,24 +246,9 @@ Gentle, a Steady Hand and Armour all make hits that cost less than a flame.
 
 ### Gear
 
-```
-+--------------------------------------------------------------+
-|  <  Bag   [ GEAR ]   Craft    Notebook >         Set 1  2  3 |
-|--------------------------------------------------------------|
-|   Worn         Seen            (o)           Tools           |
-|  [Cage ]      [Cage ]         /|#|\         [Pick  ]         |
-|  [Coat ]      [Coat ]          |#|          [Axe   ]         |
-|  [Boots]      [     ]          / \          [Hammer]         |
-|                              you, turning                    |
-|  Accessories  [     ][     ][     ][ - ][ - ]                |
-|  Shots [Rope 34][     ][     ][     ]        Pet [     ]     |
-|--------------------------------------------------------------|
-|  Armour 20: a hit of 34 costs you 28                         |
-|  Lamplighter 2 of 3: near a placed lamp a heal costs 2       |
-+--------------------------------------------------------------+
-```
+Drawn in [the second screens sheet](screens-two.md#gear-in-three-leaves-step-3-grows-to-8b), also as it is in step 2. All places and their rules: [the gear sheet](gear-and-growing.md#every-place-a-player-has).
 
-"Seen" is the Outfit row: empty means you see what you wear. Armour is explained with a real hit, not only a number. The three saved sets change all of it at once. The pet and what you ride are not part of a set. Special shots have four places, used from left to right. **This is the page of steps 2 to 4;** all places, and those that come later, are in [the gear sheet](gear-and-growing.md#every-place-a-player-has) and drawn in [the second screens sheet](screens-two.md). Pocket instruments stay in the bag and are switched on there, with "2 of 3 shown".
+Armour is explained with a real hit, not only a number. Pocket instruments stay in the bag and are switched on there, with "2 of 3 shown".
 
 ### Crafting
 
@@ -493,7 +478,7 @@ Two friends dig, place and fight in 400 × 120 Blocks.
 | Lasting effects, Clean Hits, special shots | Each comes with its rule. Their places on the screen are kept free from the start |
 | Pet, pocket instruments | The smallest version, if they are built. Riding: the step after |
 | The rest of QA's list | Repeating and swapping: at once. Doors: the first house. Aiming help: the first Shot weapon. The others: with the settings |
-| Gear page, Outfits, saved sets | The first Armour |
+| Gear page | Tools at once; the Shots row with Rope, the first special shot; Armour in step 2, Looks in step 3, saved sets in step 4 |
 | Shop, Notebook | The first Resident; the first Mobs worth collecting |
 | Shapes, back walls, chest names and signs | The first house for a Resident |
 | Big Spark | Pocket Candle's 3-Light one. It is the third weapon, so soon |
