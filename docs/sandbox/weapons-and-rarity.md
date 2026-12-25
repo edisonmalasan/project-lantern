@@ -313,7 +313,7 @@ Weapons without a number stand in [gear](gear-and-growing.md#weapons-of-kinds-th
 **33. Button Mice** · Ticking · stage 2 · drops in the Dim, the dark hours
 - **See and feel:** three clockwork mice with buttons for wheels. They squeak, nibble and hurry.
 - **Trick:** they steal. Eight bites and they unscrew one extra material from the Mob. They also fetch what lies on the ground.
-- **Thread or friend:** they run along your thread to a friend and bring what you send: a potion, blocks, anything.
+- **Thread or friend:** point at a friend and hand something over, and a mouse runs and brings it: a potion, blocks, anything. Without the mice that needs your thread on them.
 - **Show a friend because** the mice just delivered your lunch.
 
 **34. Singing Tower** · Chiming · stage 3 · crafted
