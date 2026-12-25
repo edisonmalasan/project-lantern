@@ -45,38 +45,78 @@ namespace Lantern.Rules
 
         private void SaveResidents() => ResidentChanged?.Invoke();
 
+        private Stack<Spot> WayToLamp(Spot at)
+        {
+            if (!ResidentWays.Clear(world, at) || !ResidentWays.Stands(world, at)
+                && !ResidentWays.Grip(world, at) && !ResidentWays.Lip(world, at))
+                return null;
+            var ways = new ResidentWays(world, at);
+            Spot? goal = ResidentWays.ByLamp(plan, objects,
+                spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
+            return goal is Spot to ? ways.To(to) : null;
+        }
+
         private void WalkHome()
         {
-            if (Crumb is not ResidentState it || it.Act != ResidentAct.ToLamp)
+            if (Crumb is not ResidentState it || it.Act != ResidentAct.ToLamp && it.Act != ResidentAct.Waiting)
                 return;
-            Spot at = it.Feet;
-            double since = it.Next.HasValue ? it.Since : clock;
-            if (checkWay || it.Next is Spot next && !ResidentWays.CanStep(world, at, next))
-            {
-                checkWay = false;
-                var ways = new ResidentWays(world, at);
-                Spot? goal = ResidentWays.ByLamp(plan, objects,
-                    spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
-                wayHome = goal is Spot to ? ways.To(to) : null;
-                if (wayHome == null || wayHome.Count == 0 || wayHome.Peek() != it.Next)
-                    since = clock;
-            }
+            if (!checkWay && !it.Next.HasValue)
+                return;
 
-            // A slow tick may finish several steps. No half-step becomes a saved footing.
-            while (wayHome != null && wayHome.Count != 0 && clock >= since + ResidentState.StepSeconds)
+            Spot at = it.Feet;
+            double since = clock;
+            bool first = true;
+            while (true)
             {
-                at = wayHome.Pop();
+                if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek()))
+                {
+                    checkWay = false;
+                    wayHome = WayToLamp(at);
+                }
+                if (wayHome != null && wayHome.Count == 0)
+                {
+                    if (it.Act != ResidentAct.Waiting || at != it.Feet)
+                        TellBaker(new ResidentState(it.Kind, ResidentAct.Waiting, at));
+                    return;
+                }
+
+                Spot? step;
+                if (wayHome != null)
+                    step = wayHome.Peek();
+                else if (ResidentWays.Clear(world, at))
+                    step = ResidentWays.DownOrOff(world, at);
+                else
+                    step = ResidentWays.Escape(world, at);
+                if (step?.Y < 0 || step == null && !ResidentWays.Clear(world, at))
+                {
+                    TellBaker(new ResidentState(it.Kind, ResidentAct.Fallen, at, fellOn: rooms.Day));
+                    return;
+                }
+
+                // A changed route may still start with the same step. Keep the time already spent on it.
+                if (first && step == it.Next)
+                    since = it.Since;
+                if (step == null || clock < since + ResidentState.StepSeconds)
+                {
+                    if (at != it.Feet || step != it.Next || it.Act != ResidentAct.ToLamp)
+                        TellBaker(new ResidentState(it.Kind, ResidentAct.ToLamp, at, next: step, since: step.HasValue ? since : 0));
+                    return;
+                }
+                first = false;
+                at = step.Value;
                 since += ResidentState.StepSeconds;
+                if (wayHome == null)
+                    checkWay = true;
+                else
+                    wayHome.Pop();
             }
-            bool arrived = wayHome != null && wayHome.Count == 0;
-            Spot? step = wayHome != null && !arrived ? wayHome.Peek() : (Spot?)null;
-            if (!arrived && at == it.Feet && step == it.Next)
-                return;
-            var now = new ResidentState(it.Kind, arrived ? ResidentAct.Waiting : ResidentAct.ToLamp, at,
-                next: step, since: step.HasValue ? since : 0);
+        }
+
+        private void TellBaker(ResidentState now)
+        {
             residents.Set(now);
             TellEverybody(AboutResident(now));
-            if (arrived)
+            if (now.Act != ResidentAct.ToLamp)
                 SaveResidents();
         }
 

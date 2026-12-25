@@ -25,6 +25,30 @@ namespace Lantern.Rules
         internal static bool Lip(World world, Spot at) =>
             Clear(world, Below(at)) && Grip(world, Below(at));
 
+        // Without a full route take the bank if possible, otherwise go back down to the grip.
+        internal static Spot? DownOrOff(World world, Spot at)
+        {
+            if (Stands(world, at) || Grip(world, at))
+                return null;
+            if (Lip(world, at))
+            {
+                if (Stands(world, Beside(at, -1)))
+                    return Beside(at, -1);
+                if (Stands(world, Beside(at, 1)))
+                    return Beside(at, 1);
+            }
+            return at.Y == 0 || Clear(world, Below(at)) ? Below(at) : (Spot?)null;
+        }
+
+        // If a Block closes on them, a free neighbouring body is still a way out.
+        internal static Spot? Escape(World world, Spot at)
+        {
+            foreach (Spot to in new[] { Beside(at, -1), Beside(at, 1), new Spot(at.X, at.Y + 1), Below(at) })
+                if (Clear(world, to))
+                    return to;
+            return null;
+        }
+
         internal static bool CanStep(World world, Spot from, Spot to)
         {
             if (!Clear(world, to))
