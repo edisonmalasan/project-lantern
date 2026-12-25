@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -19,8 +20,9 @@ namespace Lantern.Rules
         private void HoldFast(HitTarget target)
         {
             int enemy = target.Enemy;
-            if (!MobStops.MayStop(enemy, clock) || !target.IsBoss
-                && (target.On != HitOn.Mob || !MobsThere.Has(enemy) || !WallJelly.CanBeStopped(world, MobsThere[enemy])))
+            // The blow may have beaten it.
+            if (!MobStops.MayStop(enemy, clock) || (target.IsBoss ? !StillFights(target)
+                : target.On != HitOn.Mob || !MobsThere.Has(enemy) || !WallJelly.CanBeStopped(world, MobsThere[enemy])))
                 return;
             double until = clock + (target.IsBoss ? BossStuckFor : StuckFor);
             MobStops.Stops(enemy, until);
@@ -29,6 +31,9 @@ namespace Lantern.Rules
             else
                 MobsThere.Change(enemy, MobsThere[enemy].Stuck(until));
         }
+
+        private bool StillFights(HitTarget body) => bosses.TryGetValue(body.Number, out BossThere there)
+            && there.Now.Phase == BossPhase.Fighting && (body.Part == 0 || there.Parts.Any(part => part.Number == body.Part));
 
         // A thread has pulled it. Nothing if it was not Stuck.
         private void ComeLoose(int mob)

@@ -259,6 +259,30 @@ old = ' || !WallJelly.CanBeStopped(world, MobsThere[enemy])'
 new = ''
 
 [[break]]
+name = "a boss that the blow beat is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = 'there.Now.Phase == BossPhase.Fighting && '
+new = ''
+
+[[break]]
+name = "a body of a boss that the blow beat is stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
+old = ' && (body.Part == 0 || there.Parts.Any(part => part.Number == body.Part))'
+new = ''
+
+[[break]]
+name = "the next fight remembers when a boss was stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'MobStops.Gone(HitTarget.Boss(now.Boss).Enemy);'
+new = ''
+
+[[break]]
+name = "a new body of a boss is thought to be the old one"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = 'MobStops.Gone(HitTarget.BossPart(there.Now.Boss, part).Enemy);'
+new = ''
+
+[[break]]
 name = "nobody remembers that it was stopped"
 file = "game/Assets/Lantern/Rules/WorldHost.Stuck.cs"
 old = '''            MobStops.Stops(enemy, until);
