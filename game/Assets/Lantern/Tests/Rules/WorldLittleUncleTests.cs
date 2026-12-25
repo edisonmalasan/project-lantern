@@ -301,7 +301,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Pourer(true), friend = JoinedHere(2, 160.5f, Armed(weapon));
             StandsAt(friend, 163.5f, floor + 0.4f);
             var bridge = new Spot(163, Ground - 1);
-            Pour(reed, bridge);
+            Pour(reed, new Spot(163, floor));
             Fight(0.6);
             Assert.AreEqual((LittleShape.Bridge, bridge.Y), (UncleOf(reed).Shape, UncleOf(reed).Hole.Mouth.Y));
 
