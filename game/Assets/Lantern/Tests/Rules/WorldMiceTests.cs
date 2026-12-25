@@ -170,16 +170,23 @@ namespace Lantern.Tests.Rules
         }
 
         // 1.4 high at the eighth bite, and then the general on foot: each bite takes 4, and it is lower from 40 and from 10 on.
-        // The three bite at the same moment, so the ninth comes with the eighth.
+        // The three may bite at the same moment, so by the end of it the general can be beaten.
         [TestCase(50, 1.4f)]
         [TestCase(38, 0.7f)]
         public void TheFurOfSevenCoatsLiesAtTheFeetItHasNow(int health, float high)
         {
             Pc reed = MouseKeeper();
             CallMice(reed);
-            int coats = Coats(162.5f, health, MobAct.Goes);
+            Coats(162.5f, health, MobAct.Goes);
+            int bites = 0;
+            (int Health, float High) then = default;
+            host.MobStruck += (mob, player, damage) =>
+            {
+                if (++bites == 8)
+                    then = (Mobs[mob].Health, Mobs[mob].Line.Height);
+            };
             PlayUntil(() => loose.Ids.Any());
-            Assert.AreEqual((health - 9 * 4, high), (Mobs[coats].Health, Mobs[coats].Line.Height));
+            Assert.AreEqual((health - 8 * 4, high), then);
             int id = loose.Ids.Single();
             Assert.AreEqual((new Stack(ItemKind.Fur, 1), OnGround(162)), (loose[id], loose.At(id)));
         }
