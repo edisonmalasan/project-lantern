@@ -14,7 +14,9 @@ namespace Lantern.Rules
         /// <summary>A Street Lamp that a player has planted.</summary>
         Lamp = 5,
         /// <summary>One of several parts of a boss, such as what bulges out of him.</summary>
-        BossPart = 6
+        BossPart = 6,
+        /// <summary>The tip of a trailing bandage, for a tap only.</summary>
+        LooseEnd = 7
     }
 
     /// <summary>The other end of a player's thread, so that every PC finds the same one.</summary>
@@ -46,6 +48,8 @@ namespace Lantern.Rules
         public static ThreadEnd OnPlayer(int player) => new ThreadEnd(ThreadTo.Player, default, default, player);
 
         public static ThreadEnd OnMob(int mob) => new ThreadEnd(ThreadTo.Mob, default, default, mob);
+
+        public static ThreadEnd OnLooseEnd(int mob) => new ThreadEnd(ThreadTo.LooseEnd, default, default, mob);
 
         public static ThreadEnd OnLamp(int player) => new ThreadEnd(ThreadTo.Lamp, default, default, player);
 

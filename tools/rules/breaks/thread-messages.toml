@@ -504,7 +504,7 @@ new = '99'
 [[break]]
 name = "there is one more thing to hold"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)ThreadTo.BossPart)'
+old = 'ReadUpTo(reader, (int)ThreadTo.LooseEnd)'
 new = 'ReadUpTo(reader, 99)'
 
 [[break]]

@@ -39,7 +39,9 @@ namespace Lantern.Rules
         /// </summary>
         Flag = 13,
         /// <summary>It builds itself up and does nothing else, and all damage counts double (SandGulp).</summary>
-        BuildsUp = 14
+        BuildsUp = 14,
+        Spins = 15,
+        WoundPot = 16
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>

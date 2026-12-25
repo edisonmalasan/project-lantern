@@ -767,7 +767,7 @@ namespace Lantern.Rules
                     return LetGo;
                 case MessageKind.Pull:
                 {
-                    ThreadEnd end = Messages.ReadPulled(r);
+                    ThreadEnd end = Messages.ReadPulled(r, tap: true);
                     return asked => Pull(asked, end);
                 }
                 case MessageKind.ShakeOff:
