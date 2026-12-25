@@ -2,6 +2,8 @@
 
 Art direction under [decision 74](../decisions.md), 25 December 2026. Applies to every picture, including effects, icons and screens. **Only the Long Meadow trial may be painted before the user judges it.** Earlier passes still tell us which parts fit and which actions read.
 
+[Drawing](#drawing-at-game-size) · [Colour and depth](#colour-air-and-depth) · [Light, movement and screens](#light-movement-and-screens) · [Readability](#what-stays-legible) · [Originality](#what-stays-our-own) · [Reuse decisions](#verdict-on-existing-art) · [Designer’s trial](#trial-for-the-designer)
+
 ## What to look at
 
 In the [official gallery](https://hollowknightsilksong.com/) follow the edge of the ground in the green grotto. Hundreds of small overlapping marks gather at the lip. Just behind the figure there is a wide area of luminous, nearly unmarked colour. In the [store gallery](https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/), compare the blue fight, the mist with lamps and the warm interior. The colours and the direction of light change radically. The crispest little shape against the softest large shape still tells you where to look.
@@ -150,3 +152,39 @@ Keep the [measured placements](painted-first-minutes.md). Two repaints and three
 | [Bag, shop, crafting, character maker, room check, building, paint, notebook, multiplayer and Event sketches](../sandbox/screens-two.md) | Stays | Keep information, navigation and measured layouts as plans. Apply the new screen treatment when drawing them. No reason to repaint a wireframe. |
 
 Work in source files. Rebuild derived atlases, comparison pictures and previews from them when needed. Keep old evidence with its date. Nothing here calls for painting over an export or changing a saved Item, a box or a rule.
+
+## Trial for the Designer
+
+**One view of the Long Meadow, twice at 1920 × 1080.** Paint a single scene split into layers for this test. Deliver `pictures/meadow-style-day.png` and `pictures/meadow-style-night.png` in this folder, without titles, text, borders or interface. Keep the working layers and the exact words used. No production sheets, other repaint or additional scene. The Producer gives the go-ahead for this trial.
+
+**The moment.** Crumb is up and offering a bun. Wick has stopped between the baker and a calm garden-gate Gulp. The snail has nearly reached the top of the post. The oak shelters the right side of the clearing. In the distance the mill is just visible through a break in the hedge. No fight, other actors or decorative lights.
+
+### Lay out the view first
+
+Lock this camera for both pictures. Use 77 px per Block. All positions are in screen pixels from the upper left, positive down. The foot is the bottom centre. Use these marks for the rough drawing, then check the final composite against them. Draw the people at play size even if empty sky looks tempting.
+
+| Part | Place and size | What must read |
+|---|---|---|
+| Ground | From (0,675) to (190,675), slope down to (344,829), flat to (498,829), step up to (498,752), flat to (1345,752), step up to (1345,675), flat to the right edge | A two-Block slope, a shallow hollow and two one-Block steps. Keep a clean top under every foot. Short turf, broken roots and a few shadowed stones. |
+| Gate Gulp | Foot (652,752), about 103 wide and 83 high | Face right. Two dark eyes low on the right, one light catch. Two continuous posts through the top and visible air in the diagonal brace. Weight the right post. Keep the snail small. |
+| Wick | Foot (883,752), full height about 115 | Turn towards the bun. Round dark clock mask with hour marks, two lit eyes, separate small glowing hands, short dark coat, unequal swept gold tongues behind the brow. Rest the broad bronze blade low, clear of the lamp. Keep the [passed proportions](pictures/heads-1.png). |
+| Start lamp | Foot (1076,752), 56 × 83 | Fixed to the ground. Bolted foot, low blue-green reservoir, little wheel, one pale 17 × 29 flame on the wick below the rolled lip. Lit in both views. |
+| Crumb | Foot (1192,752), about 103 high | Face left. Slumped oat cap, wooden ball head, dark pin eyes, brass neck joint, teal cuff, floury apron and short feet. Offer one small scored bun towards Wick. Leave air between bun and lamp. |
+| Oak | Root near (1580,675). Crown begins near y = 90, partly cropped at right | Broad, low and crooked. A long bare limb reaches left above the baker. Cut two or three sky holes of very different sizes. Keep the trunk away from the figures. No hook or dangling light in this test. |
+| View | Mill near x = 460 on the middle hill. Open the air between x = 540 and 1280, especially at head height | Sky, far hills, middle hill with mill, nearer hedge. Keep the brightest opening behind Wick. Put the darkest clusters under the oak and low on the left. Leave space above the field. |
+
+Use the [Meadow](painted-meadow.md) and [opening sheets](painted-first-minutes.md) to locate pivots and recognise our subjects. Take the line and shading from **this** sheet. Make an original placement sketch if the painter needs a guide. Do not feed the old glossy group portraits back as the look to match.
+
+### Words for this one painting
+
+Use the [reusable direction](#what-stays-our-own) with the layout and the following passage. The two exports share the **same drawing**. Relight the layers for night, keeping every outline, pose, mill angle and blade of grass in register.
+
+> A wide side-on playable clearing on the first warm morning of the holidays. Fresh grass in slanting sunlight, cool green shade, a blue sky opening to pale straw at the horizon. Through three overlapping veils of summer air, a little four-sailed windmill on a shoulder of land. A broad old oak on the high bank at right, its crown a strong cut shape pierced with sky. Bank the leaf detail along its lower edge. Underfoot, light grazes a narrow grassy lip and gives way quickly to rich dark earth. Keep the small standing figures sharply legible and leave quiet light between them. A low garden gate suspended in a clear green creature on the left, a little traveller in a short coat and round dark metal mask with hour marks and living gold fire behind it in the centre, a bolted oil lamp and a wooden clockwork baker offering a bun at right. Keep the figures small, the land generous, the outlines lively, the faces simple and the hands distinct.
+>
+> For night, keep the view open and blue with distant muted stars. Let the hill shoulders and the oak's sky holes remain visible. One fixed oil lamp spills warm light across the turf, cuff and lower branches. Let the light fall away across the slope. Keep the little traveller's fire visibly gold and their eyes crisp. Hold the gate against a lighter patch of blue-green air. The scene feels safe and a little adventurous.
+
+### Review and stop
+
+1. **Designer** sends both full-size files and the source notes to the Art Director. Include how the day and night layers were aligned. Keep any measuring overlays out of the pictures.
+2. **Art Director** compares them at full size, at 480 × 270 and in grey. First glance finds Wick. Second finds the bun and the gate. At full size check that the eye can follow the whole ground through the hollow, that both feet meet it, and that the painter has held back the shine on the wood and leaves. Compare the silhouettes in both states. Check danger distances in the finished colours, especially the lamp, bun, bark and gold tips. Report anything the static pair cannot prove.
+3. **Producer** shows the same pair to the **user** before any other painting is redone. Ask whether this is the look to carry through the game. A review pass on the pair alone releases no further work. If the look misses, revise this pair first.
