@@ -154,12 +154,17 @@ namespace Lantern.Rules
         {
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
+                : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
             if (!IsRefused(asked, WeaponAsk.Leave, use, refusal))
                 TellWhatStands();
         }
+
+        // A box needs the Spot over its lid too.
+        private static IEnumerable<Spot> RoomFor(LeftThing what, Spot foot) =>
+            WorldObject.SpotsOf(foot, 1, what == LeftThing.Lamp ? StreetLamp.Spots : 2);
 
         private void PullOut(Asked asked, int use)
         {

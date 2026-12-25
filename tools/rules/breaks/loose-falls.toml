@@ -273,7 +273,7 @@ new = ""
 [[break]]
 name = "a changed Spot is not looked at"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = "            falls.Emptied(spot, clock);\n"
+old = "            falls.Changed(spot, clock);\n"
 new = ""
 
 [[break]]
@@ -341,3 +341,33 @@ name = "an object that goes tells nobody"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = "            Removed?.Invoke(it);\n"
 new = ""
+
+[[break]]
+name = "what is put over a hole stays there"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "            Emptied(new Spot(spot.X, spot.Y - 1), now);\n"
+new = ""
+
+[[break]]
+name = "under a full World a thing goes out of it"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "if (!world.Contains(spot))"
+new = "if (false)"
+
+[[break]]
+name = "a lamp is planted into what falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "RoomFor(what, spot).Any(falls.IsInTheWay)"
+new = "false"
+
+[[break]]
+name = "only the foot of a lamp or box counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "RoomFor(what, spot).Any(falls.IsInTheWay)"
+new = "falls.IsInTheWay(spot)"
+
+[[break]]
+name = "a lamp needs no more room than a box"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "what == LeftThing.Lamp ? StreetLamp.Spots : 2"
+new = "2"

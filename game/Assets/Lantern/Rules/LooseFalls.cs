@@ -7,7 +7,7 @@ namespace Lantern.Rules
     /// <summary>
     /// Loose ground in its turns, only on the Host (ticket-lands-maker.md, ticket 2d). When the Spot under it became empty
     /// it waits for a moment, then leaves the World, falls, and is back in the World where it lands. Nothing is ever scanned:
-    /// say Emptied for every Spot that becomes empty. What stands in the World says so by itself when it goes.
+    /// say Changed for every Spot whose Block changes. What stands in the World says so by itself when it goes.
     /// </summary>
     public sealed class LooseFalls
     {
@@ -67,6 +67,8 @@ namespace Lantern.Rules
         public void Changed(Spot spot, double now)
         {
             Emptied(spot, now);
+            // Loose ground that somebody put over a hole.
+            Emptied(new Spot(spot.X, spot.Y - 1), now);
         }
 
         /// <summary>This Spot has just become empty. If it did not, nothing happens.</summary>
@@ -172,6 +174,9 @@ namespace Lantern.Rules
 
             while (world.Contains(spot) && world[spot].IsSolid)
                 spot = new Spot(spot.X, spot.Y + 1);
+            // Full up to the top. There somebody can dig it out.
+            if (!world.Contains(spot))
+                spot = new Spot(spot.X, world.Height - 1);
             foreach (int id in loose.Ids.Where(id => filled.Contains(loose.At(id))).ToList())
                 loose.MoveTo(id, spot);
             foreach (Block block in piece.Blocks.Skip(landed))
