@@ -111,6 +111,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ADoorInTheOpenSaysOnEveryPcThatThereIsTooMuchBehindIt()
+        {
+            objects.Put(new WorldObject(ItemKind.Door, RoomDoor));
+            Pc reed = Joined(1), wick = JoinedHere(2, 159.5f, NewCharacter("Wick"));
+            Opens(reed);
+            Opens(wick);
+            Assert.AreEqual((true, true), (reed.Guest.DoorSays.TooLarge, wick.Guest.DoorSays.TooLarge));
+            Assert.AreEqual(All(harbour.Rooms.ReportFor(RoomDoor, 160)), All(reed.Guest.DoorSays));
+        }
+
+        [Test]
         public void WhoMovesInIsToldToWhoLooks()
         {
             ARoomRoundThem();
@@ -226,12 +237,31 @@ namespace Lantern.Tests.Rules
             if (isTheHosts)
                 Assert.IsNull(reed.Guest.DoorSays, "the object is gone before the next report");
             Play(1);
-            Assert.IsNull(reed.Guest.DoorSays);
+            Assert.AreEqual((false, (RoomReport)null), (reed.Guest.IsDoorWatched, reed.Guest.DoorSays));
             // Another one in the same place is another door.
             objects.Put(new WorldObject(ItemKind.Door, RoomDoor));
             host.ObjectsChanged(Chunk.Of(RoomDoor));
             Play(1);
             Assert.IsNull(reed.Guest.DoorSays);
+        }
+
+        [Test]
+        public void ARefusedCardIsShutAndOneBeforeItDoesNotMatter([Values] bool isTheHosts)
+        {
+            ARoomRoundThem();
+            Pc reed = isTheHosts ? JoinedHere(1, 160.5f, NewCharacter("Reed")) : Joined(1);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
+            var far = new Body(170, reed.Body.Y, 0.8f, 0.8f);
+            reed.Guest.WatchDoor(RoomDoor, far);
+            Assert.AreEqual(!isTheHosts, reed.Guest.IsDoorWatched, "until the Host has said no");
+            Play(1);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
+            // The no to the first comes while the second is open.
+            reed.Guest.WatchDoor(RoomDoor, far);
+            Opens(reed);
+            Assert.AreEqual((true, true), (reed.Guest.IsDoorWatched, reed.Guest.DoorSays != null));
+            reed.Guest.StopWatching(reed.Body);
+            Assert.IsFalse(reed.Guest.IsDoorWatched);
         }
 
         [Test]
