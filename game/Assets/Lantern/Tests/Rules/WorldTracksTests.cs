@@ -103,6 +103,71 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TracksRunSevenAcrossAndTheOtherTwoFlankWithoutJumpingToTheirPlaces()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(1, 166) };
+            for (int i = 0; i < 25; i++)
+            {
+                PlayATick();
+                host.StepTracks(players, turns);
+            }
+            CollectionAssert.AreEqual(new[] { 175f, 177f, 179f }, pack.Select(id => Mobs[id].X));
+            for (int i = 0; i < 26; i++)
+            {
+                PlayATick();
+                host.StepTracks(players, turns);
+            }
+            Assert.AreEqual(MobAct.Warns, Mobs[pack[0]].Act);
+            Assert.AreEqual(171, Mobs[pack[0]].X);
+            Assert.AreEqual(173, Mobs[pack[1]].X);
+        }
+
+        [Test]
+        public void TracksLeaveAfterEightSecondsWithNoLooseApproach()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(1, 173) };
+            for (int x = 172; x <= 174; x++)
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Timber);
+            host.StepTracks(players, turns);
+            Play(7.96);
+            host.StepTracks(players, turns);
+            Assert.IsTrue(pack.All(id => Mobs[id].Act == MobAct.Hidden));
+            Play(0.08);
+            host.StepTracks(players, turns);
+            Assert.IsEmpty(Mobs.Ids);
+        }
+
+        [Test]
+        public void TheLastOfTheTracksWaitsAtTenForSixSecondsBeforeClosing()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            host.MobTakenAway(pack[1]);
+            host.MobTakenAway(pack[2]);
+            int last = pack[0];
+            var turns = new AttackTurns();
+            void Step()
+            {
+                PlayATick();
+                host.StepTracks(new[] { TrackPlayer(1, 174) }, turns);
+            }
+            for (int i = 0; i < 299; i++)
+                Step();
+            Assert.AreEqual((MobAct.Hidden, 184f), (Mobs[last].Act, Mobs[last].X));
+            for (int i = 0; i < 43; i++)
+                Step();
+            Assert.AreEqual(MobAct.Warns, Mobs[last].Act);
+            host.MobTakenAway(last);
+            Assert.IsFalse(turns.Has(last));
+        }
+
+        [Test]
         public void TheLastTwoTracksBeatenTogetherPayEveryoneWhoHelpedOnlyOnce()
         {
             Dunes();
