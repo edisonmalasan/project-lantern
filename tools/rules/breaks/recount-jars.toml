@@ -1,0 +1,35 @@
+# What the counts of the rooms and the jars missed, once more.
+
+[[break]]
+name = "the head and the legs of a Kind Shade flash as three"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = 'struck.Contains(enemy) || '
+new = ''
+
+[[break]]
+name = "the flash comes though its player left"
+file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
+old = '''
+            flashes.RemoveAll(flash => flash.Player == player);
+'''
+new = ''
+
+[[break]]
+name = "one in its pipe is caught or plain"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = ' || it.Line.Moves == MobMoves.Pipes'
+new = ''
+
+[[break]]
+name = "somebody from before the World is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = ' || report.MovedInBright < 0'
+new = ''
+
+[[break]]
+name = "nobody since a while is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+
+                || report.MovedInBright > 0 != (report.Resident != ResidentKind.None))'''
+new = ')'
