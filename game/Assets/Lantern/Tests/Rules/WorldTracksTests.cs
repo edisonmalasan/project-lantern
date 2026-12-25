@@ -42,6 +42,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TracksShareOneWarningAndLoseTheLeapWhenThePlayerBuilds()
+        {
+            Dunes();
+            var pack = Tracks(Joined(1));
+            var turns = new AttackTurns();
+            var players = new[] { TrackPlayer(2, 185), TrackPlayer(1, 175) };
+            void Step()
+            {
+                PlayATick();
+                host.StepTracks(players, turns);
+            }
+            Step();
+            Assert.AreEqual(pack[0], pack.Single(id => Mobs[id].Act == MobAct.Warns));
+            Assert.AreEqual(175, Mobs[pack[0]].AimX);
+            Assert.IsTrue(turns.Has(pack[0]));
+            for (int i = 0; i < 25; i++)
+                Step();
+            Assert.AreEqual(1, pack.Count(turns.Has));
+            for (int x = 174; x < 177; x++)
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Timber);
+            for (int i = 0; i < 7; i++)
+                Step();
+            Assert.AreEqual(MobAct.Rests, Mobs[pack[0]].Act);
+            Assert.IsFalse(turns.Has(pack[0]));
+            Assert.IsFalse(pack.Any(id => Mobs[id].Act == MobAct.Strikes));
+        }
+
+        private static SeenPlayer TrackPlayer(int id, float x) =>
+            new SeenPlayer(id, new Body(x, Ground + 0.5f, 0.8f, 1), 1, 1, false, true, false);
+
+        [Test]
         public void TheLastTwoTracksBeatenTogetherPayEveryoneWhoHelpedOnlyOnce()
         {
             Dunes();

@@ -14,6 +14,8 @@ namespace Lantern.Rules
 
         private readonly Dictionary<int, TrackPack> tracks = new Dictionary<int, TrackPack>();
 
+        public void StepTracks(IReadOnlyList<SeenPlayer> players, AttackTurns turns) { }
+
         // Check all three before giving any of them a number. Each takes one place under every nearby cap.
         public IReadOnlyList<int> TryTracks(IReadOnlyList<Spot> places, IReadOnlyList<PlayerThere> players,
             IEnumerable<Spot> lamps)
