@@ -97,7 +97,9 @@ namespace Lantern.Rules
         private void Use(Asked asked, Blow said)
         {
             Blow accepted = said;
-            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted);
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
+                : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
@@ -105,6 +107,19 @@ namespace Lantern.Rules
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
             }));
+            if (accepted.IsBig)
+                ThrowLight(asked, accepted);
+        }
+
+        // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
+        private void ThrowLight(Asked asked, Blow blow)
+        {
+            asked.Guest.Life.Throw(BigSpark.Price());
+            asked.Guest.PassesAt = null;
+            asked.Guest.LastCast = blow.Use;
+            TellLives();
+            if (blow.Weapon == ItemKind.PorchLight)
+                Weapons.ThrowMoths(blow, NextLight(asked, new HungLamp(blow.Player, blow.X, blow.Y, clock)), clock);
         }
 
         private void BreakOff(Asked asked, int use)

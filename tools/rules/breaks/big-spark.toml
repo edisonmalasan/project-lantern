@@ -1,0 +1,496 @@
+# The Big Spark (#79). See tools/break_rules.py.
+
+[[break]]
+name = 'only a Spark weapon has one'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'withHeal && weapon.Big != null'
+new = 'withHeal'
+
+[[break]]
+name = 'only with Heal held'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'withHeal && weapon.Big != null'
+new = 'weapon.Big != null'
+
+[[break]]
+name = 'too little Light at the press'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'if (asBig && counts && !canPay())'
+new = 'if (false)'
+
+[[break]]
+name = 'the heal is told to end'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+                if (asBig)
+                    Say(new HandEvent(HandEventKind.EndsHeal, now, 0, 1, true));
+'''
+new = ''
+
+[[break]]
+name = 'a remembered press is what it was'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'rememberedBig = asBig;'
+new = 'rememberedBig = asBig && begins;'
+
+[[break]]
+name = 'the next press is plain again'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'rememberedBig = asBig;'
+new = 'rememberedBig |= asBig;'
+
+[[break]]
+name = 'the Light is looked at again when it leaves'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'big && blowAt <= now + Same && !canPay()'
+new = 'false'
+
+[[break]]
+name = 'a short rest after the late puff'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+readyAt = blowAt + BrokenRest;
+                    Say(HandEventKind.Puff'''
+new = '''
+readyAt = blowAt;
+                    Say(HandEventKind.Puff'''
+
+[[break]]
+name = 'holding does not repeat it'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'held && !big && weapon.Style != HandStyle.Candle'
+new = 'held && weapon.Style != HandStyle.Candle'
+
+[[break]]
+name = 'holding on does no trick'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'sticky = held && !big;'
+new = 'sticky = held;'
+
+[[break]]
+name = 'a baton gives no order after it'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'weapon.Style == HandStyle.Baton && held && !big'
+new = 'weapon.Style == HandStyle.Baton && held'
+
+[[break]]
+name = 'its own start'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'at + weapon.Big.Start'
+new = 'at + weapon.Start'
+
+[[break]]
+name = 'its own hit'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'blowAt + weapon.Big.Hit'
+new = 'blowAt + weapon.Hit'
+
+[[break]]
+name = 'its own rest'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'overAt + weapon.Big.Rest'
+new = 'overAt + weapon.Rest'
+
+[[break]]
+name = 'a far lamp hinders none'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'if (!big && weapon.Style == HandStyle.Lamp'
+new = 'if (weapon.Style == HandStyle.Lamp'
+
+[[break]]
+name = 'a near lamp is not pulled out by one'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'pulling = !big && '
+new = 'pulling = '
+
+[[break]]
+name = 'its events say so'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'new HandEvent(kind, at, use, strength, big)'
+new = 'new HandEvent(kind, at, use, strength)'
+
+[[break]]
+name = 'no heal after one while Heal is held'
+file = "game/Assets/Lantern/Rules/HealKey.cs"
+old = 'IsHeld && !isSpent'
+new = 'IsHeld'
+
+[[break]]
+name = 'a new press of Heal heals again'
+file = "game/Assets/Lantern/Rules/HealKey.cs"
+old = 'isSpent &= isDown;'
+new = ''
+
+[[break]]
+name = 'only a held Heal is spent'
+file = "game/Assets/Lantern/Rules/HealKey.cs"
+old = 'isSpent = IsHeld;'
+new = 'isSpent = true;'
+
+[[break]]
+name = 'no Light that they do not have'
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (State != LifeState.Stands || Light < light)'
+new = 'if (State != LifeState.Stands)'
+
+[[break]]
+name = 'a Ghost throws none'
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (State != LifeState.Stands || Light < light)'
+new = 'if (Light < light)'
+
+[[break]]
+name = 'the heal under way ends'
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+            healsAt = null;
+            Light -= light;'''
+new = '            Light -= light;'
+
+[[break]]
+name = 'never cheaper than two'
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'Math.Max(Least, Costs - less)'
+new = 'Costs - less'
+
+[[break]]
+name = 'its own strength'
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '''
+blow.IsBig
+            ? Big?.Power'''
+new = '''
+blow.IsBig && Strengths > 9
+            ? Big?.Power'''
+
+[[break]]
+name = 'a big flame hits as wide as it is'
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'X - BigSpark.FlameWide / 2, Y - BigSpark.FlameHigh / 2'
+new = 'X, Y - BigSpark.FlameHigh / 2'
+
+[[break]]
+name = 'a big flame hits as high as it is'
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'Y + BigSpark.FlameHigh / 2'
+new = 'Y'
+
+[[break]]
+name = 'it goes through what it hits'
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'GoesThrough => Blow.IsBig'
+new = 'GoesThrough => false'
+
+[[break]]
+name = 'no PC flies the moths itself'
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = ' || blow.IsBig && weapon.Style == HandStyle.Hang'
+new = ''
+
+[[break]]
+name = 'the four ways'
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'blow.Towards(0, 1), blow.Towards(0, -1)'
+new = 'blow.Towards(0, 1), blow.Towards(0, 1)'
+
+[[break]]
+name = 'the stronger line counts'
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'lines[best].Damage >= lines[i].Damage'
+new = 'lines[best].Damage > 0'
+
+[[break]]
+name = 'through air a big note does thirty'
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'blow.IsBig ? BigInAir : InAir;'
+new = 'InAir;'
+
+[[break]]
+name = 'through ground a big note does sixty'
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'int strong = Weapon.LowNote.Of(blow).Damage;'
+new = 'int strong = Weapon.LowNote.Of(1).Damage;'
+
+[[break]]
+name = 'the Host looks at the Light'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.IsBig && light < BigSpark.Price() ? HitRefusal.NoLight : HitRefusal.None'
+new = 'HitRefusal.None'
+
+[[break]]
+name = 'the Host knows which weapons are Spark'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.IsBig && (held.Big == null || said.Weapon != said.Held)'
+new = 'said.IsBig && said.Weapon != said.Held'
+
+[[break]]
+name = 'only of the weapon in the hand'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.IsBig && (held.Big == null || said.Weapon != said.Held)'
+new = 'said.IsBig && held.Big == null'
+
+[[break]]
+name = 'it has one strength'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.IsBig ? 1 : Math.Max'
+new = 'Math.Max'
+
+[[break]]
+name = 'the others hear that it is one'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.FacesLeft, said.IsBig);'
+new = 'said.FacesLeft);'
+
+[[break]]
+name = 'no second flame after it'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'before[0].Strength == 1 && !before[0].IsBig &&'
+new = 'before[0].Strength == 1 &&'
+
+[[break]]
+name = 'one flame and no more'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'piece >= (big ? 1 : weapon.Pieces)'
+new = '!big && piece >= weapon.Pieces'
+
+[[break]]
+name = '''
+the moths' hits are the Host's'''
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ' || big && weapon.Style == HandStyle.Hang'
+new = ''
+
+[[break]]
+name = 'a big flame hits everything on its way'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'shot && !big && (made'
+new = 'shot && (made'
+
+[[break]]
+name = 'it does what its sheet says'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'big ? weapon.Big.Power : attack.Power'
+new = 'attack.Power'
+
+[[break]]
+name = 'its hit gives no Light'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Struck.Count == 0 && !big ? 1 : 0;'
+new = 'made.Struck.Count == 0 ? 1 : 0;'
+
+[[break]]
+name = 'the Host knows how high it is'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'target.Height + BigSpark.FlameHigh'
+new = 'target.Height'
+
+[[break]]
+name = 'every line of a note can hit'
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '(hit.Piece == 0 || made.Blow.IsBig)'
+new = 'hit.Piece == 0'
+
+[[break]]
+name = 'a big note gives no Light'
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'made.Struck.Count == 0 && !made.Blow.IsBig ? 1 : 0;'
+new = 'made.Struck.Count == 0 ? 1 : 0;'
+
+[[break]]
+name = 'a line that is none'
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'way < 0 || way >= ways.Length'
+new = 'way < 0 || way > 9'
+
+[[break]]
+name = 'a note hits by the line that is named'
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'LowNote.Strike(world, ways[way]);'
+new = 'LowNote.Strike(world, ways[0]);'
+
+[[break]]
+name = 'how far is measured from that line'
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'FromLine(ways[way], line, target)'
+new = 'FromLine(ways[0], line, target)'
+
+[[break]]
+name = 'its moths bat no stone'
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = ' || made.Blow.IsBig && weapon.Style == HandStyle.Hang'
+new = ''
+
+[[break]]
+name = 'a big flame kicks after a hit'
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'weapon.Shoots && !made.Blow.IsBig'
+new = 'weapon.Shoots'
+
+[[break]]
+name = 'its moths kick nobody'
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (made.Blow.IsBig && weapon.Style == HandStyle.Hang)'
+new = 'if (false)'
+
+[[break]]
+name = 'any line of a note kicks'
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'made.Blow.IsBig ? LowNote.Ways(made.Blow) : new[] { made.Blow }'
+new = 'new[] { made.Blow }'
+
+[[break]]
+name = 'its moths give no Light'
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'rush.HasGivenLight || rush.IsBig'
+new = 'rush.HasGivenLight'
+
+[[break]]
+name = 'its moths do seven'
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'rush.Damage, now)'
+new = 'PorchLight.RushDamage, now)'
+
+[[break]]
+name = 'it hangs no lamp'
+file = "game/Assets/Lantern/Rules/WeaponHost.PorchLight.cs"
+old = 'made.Blow.IsBig || made.Planted'
+new = 'made.Planted'
+
+[[break]]
+name = 'straight on only where there is nobody'
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'if (target == null)'
+new = 'if (target != null)'
+
+[[break]]
+name = 'straight on for eight Blocks'
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'moth.Flown += go;'
+new = ''
+
+[[break]]
+name = 'a Block stops them'
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+is CellHit hit)
+                {
+                    moth.Flown'''
+new = '''
+is CellHit hit && hit.X < 0)
+                {
+                    moth.Flown'''
+
+[[break]]
+name = 'each hits one'
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+                        moth.IsOver = true;
+                        return enemy;'''
+new = '                        return enemy;'
+
+[[break]]
+name = 'who is on their way is asked again'
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = '''
+arrives(MothTarget.Enemy(met), moth.X, moth.Y);
+                        there = enemies();
+'''
+new = '''
+arrives(MothTarget.Enemy(met), moth.X, moth.Y);
+'''
+
+[[break]]
+name = 'they fly on from when they leave'
+file = "game/Assets/Lantern/Rules/PorchLight.cs"
+old = 'clock - Math.Max(from, moth.Leaves)'
+new = 'clock - from'
+
+[[break]]
+name = 'whoever is held fast throws none'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'said.IsBig && IsHeldFast(asked.Player)'
+new = 'said.IsBig && clock < 0'
+
+[[break]]
+name = 'inside Great-Uncle Gulp they may'
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'one.Value.Snare?.Player == player && !Boss.IsLeftByJumping(one.Key)'
+new = 'one.Value.Snare?.Player == player'
+
+[[break]]
+name = 'the Host takes the Light'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'asked.Guest.Life.Throw(BigSpark.Price());'
+new = ''
+
+[[break]]
+name = 'Light on its way to a friend stays'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            asked.Guest.PassesAt = null;
+            asked.Guest.LastCast'''
+new = '            asked.Guest.LastCast'
+
+[[break]]
+name = 'their PC hears which use was paid'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'asked.Guest.LastCast = blow.Use;'
+new = ''
+
+[[break]]
+name = 'the moths fly'
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (blow.Weapon == ItemKind.PorchLight)'
+new = 'if (clock < 0)'
+
+[[break]]
+name = 'their PC shows it at once'
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'casts.Add((blow.Use, BigSpark.Price()));'
+new = 'casts.Add((blow.Use, 0));'
+
+[[break]]
+name = 'a no gives the Light back'
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'casts.RemoveAll(one => one.Use == number);'
+new = ''
+
+[[break]]
+name = 'a yes is not taken twice'
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = 'one.Use <= life.LastCast'
+new = 'false'
+
+[[break]]
+name = 'older news gives no Light back'
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = 'one.Use <= life.LastCast'
+new = 'one.Use > 0'
+
+[[break]]
+name = 'what is said of a use says that it is big'
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+            writer.Write(blow.IsBig);
+'''
+new = '''
+            writer.Write(false);
+'''
+
+[[break]]
+name = 'a press too early makes no puff'
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'if (asBig && counts && !canPay())'
+new = 'if (asBig && !canPay())'
+
+[[break]]
+name = 'after a lost fight the last cast is forgotten'
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'guests[player].LastCast = LifeNow.NoCast;'
+new = ''
+
+[[break]]
+name = 'a big flame hits as far down as it is'
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'X - BigSpark.FlameWide / 2, Y - BigSpark.FlameHigh / 2'
+new = 'X - BigSpark.FlameWide / 2, Y'

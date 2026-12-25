@@ -4,22 +4,22 @@
 name = "a press acts at once"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
-            if (!busy)
+            if (begins)
             {
                 Begin(now);
                 Run();
             }
-            else if'''
+'''
 new = '''
-            if (!busy)
+            if (begins)
                 Begin(now);
-            else if'''
+'''
 
 [[break]]
 name = "only a late enough press is remembered"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'else if (now >= readyAt - Remember - Same)'
-new = 'else if (true)'
+old = 'if (counts)'
+new = 'if (now > 0)'
 
 [[break]]
 name = "a remembered press starts the next use"
@@ -30,14 +30,14 @@ new = ''
 [[break]]
 name = "holding repeats"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = ' || held && weapon.Style != HandStyle.Candle'
+old = ' || held && !big && weapon.Style != HandStyle.Candle'
 new = ''
 
 [[break]]
 name = "holding the candle does not repeat"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'held && weapon.Style != HandStyle.Candle'
-new = 'held'
+old = 'held && !big && weapon.Style != HandStyle.Candle'
+new = 'held && !big'
 
 [[break]]
 name = "too early a press is off the beat"
@@ -464,8 +464,8 @@ new = 'LateUses = 3;'
 [[break]]
 name = "a use from near where the player is seen"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'seen.IsWithin(PlaceSlack, said.X, said.Y) ?'
-new = 'true ?'
+old = 'if (!seen.IsWithin(PlaceSlack, said.X, said.Y))'
+new = 'if (false)'
 
 [[break]]
 name = "an old use is forgotten"
@@ -498,14 +498,14 @@ new = ''
 [[break]]
 name = "a shot hits one target"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
-new = 'shot && made.Stuck'
+old = 'shot && !big && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
+new = 'shot && !big && made.Stuck'
 
 [[break]]
 name = "a stuck flame hits nothing"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
-new = 'shot && made.Struck.Any(one => one.Piece == piece)'
+old = 'shot && !big && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
+new = 'shot && !big && made.Struck.Any(one => one.Piece == piece)'
 
 [[break]]
 name = "reach plus 2.5"
@@ -522,8 +522,8 @@ new = 'power.Reach'
 [[break]]
 name = "one Light for each use"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'int light = made.Struck.Count == 0 ? 1 : 0;'
-new = 'int light = 1;'
+old = 'made.Struck.Count == 0 && !big ? 1 : 0;'
+new = 'big ? 0 : 1;'
 
 [[break]]
 name = "a strength there is"

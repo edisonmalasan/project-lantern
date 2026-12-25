@@ -9,9 +9,26 @@ namespace Lantern.Rules
     {
         private readonly Dictionary<int, LifeNow> lives = new Dictionary<int, LifeNow>();
         private int hurtsByHost;
+        // The Big Sparks of this player that the Host has not answered yet, and their Light.
+        private readonly List<(int Use, int Costs)> casts = new List<(int, int)>();
 
         /// <summary>How everybody is, this player too, by the numbers of the players.</summary>
         public IReadOnlyDictionary<int, LifeNow> Lives => lives;
+
+        /// <summary>
+        /// The Light of this player, to show and to pay with: what the Host said, less the Big Sparks that it has not
+        /// answered yet.
+        /// </summary>
+        public int LightLeft
+        {
+            get
+            {
+                int light = lives.TryGetValue(Player, out LifeNow life) ? life.Light : 0;
+                foreach ((int _, int costs) in casts)
+                    light -= costs;
+                return Math.Max(0, light);
+            }
+        }
 
         /// <summary>
         /// What the Host says to a hit of this player: what it took, or 0 if it does not count. HurtOf.Host is a hurt that this
@@ -59,6 +76,8 @@ namespace Lantern.Rules
                 {
                     (int player, LifeNow life) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadLife(r)));
                     lives[player] = life;
+                    if (player == Player)
+                        casts.RemoveAll(one => one.Use <= life.LastCast);
                     return true;
                 }
                 case MessageKind.LifeGone:

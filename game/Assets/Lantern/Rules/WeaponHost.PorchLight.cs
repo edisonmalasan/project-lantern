@@ -29,7 +29,7 @@ namespace Lantern.Rules
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
             // Each moth's holding once, and only that of the weapon in the hand.
-            if (made.Blow.Weapon != ItemKind.PorchLight || made.Blow.Held != ItemKind.PorchLight || made.Planted)
+            if (made.Blow.Weapon != ItemKind.PorchLight || made.Blow.Held != ItemKind.PorchLight || made.Blow.IsBig || made.Planted)
                 return HitRefusal.UnknownUse;
             made.Planted = true;
             if (!(HungLamps.Of(player) is HungLamp lamp))
@@ -47,12 +47,24 @@ namespace Lantern.Rules
             return HitRefusal.None;
         }
 
-        /// <summary>What a moth of a rush does to one enemy. The first of them gives the Light of the whole rush.</summary>
+        /// <summary>
+        /// A Big Spark that Use accepted: eight moths fly from the hand to this target, or straight on if there is none. A
+        /// lamp that hangs keeps its own.
+        /// </summary>
+        internal void ThrowMoths(Blow blow, MothTarget? target, double now)
+        {
+            rushes.Add(new MothRush(blow, target, now, nextMoth));
+            nextMoth += PorchLight.MostMoths;
+        }
+
+        /// <summary>
+        /// What a moth of a rush does to one enemy. The first of them gives the Light of the whole rush, but not of a Big Spark.
+        /// </summary>
         public HitAnswer MothHit(MothRush rush, int enemy, double now)
         {
-            int light = rush.HasGivenLight ? 0 : 1;
+            int light = rush.HasGivenLight || rush.IsBig ? 0 : 1;
             rush.HasGivenLight = true;
-            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, PorchLight.RushDamage, now), light);
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, rush.Damage, now), light);
         }
 
         /// <summary>

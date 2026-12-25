@@ -152,7 +152,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 17;
+        public const ushort Version = 18;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -496,6 +496,7 @@ namespace Lantern.Rules
             writer.Write((byte)blow.Strength);
             writer.Write(blow.Size);
             writer.Write(blow.FacesLeft);
+            writer.Write(blow.IsBig);
         }
 
         public static Blow ReadBlow(BinaryReader reader, int player)
@@ -507,7 +508,8 @@ namespace Lantern.Rules
             (float dirX, float dirY) = ReadWay(reader);
             double time = ReadTime(reader);
             int strength = reader.ReadByte();
-            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, ReadNumber(reader), PackedRecord.ReadYesOrNo(reader));
+            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, ReadNumber(reader), PackedRecord.ReadYesOrNo(reader),
+                PackedRecord.ReadYesOrNo(reader));
         }
 
         // Whoever makes a flight of it needs one that leads somewhere.
@@ -643,6 +645,7 @@ namespace Lantern.Rules
                 writer.Write(rescue.Takes);
             }
             Write(writer, life.DrinksAgainAt);
+            writer.Write(life.LastCast);
         }
 
         private static void Write(BinaryWriter writer, double? time)
@@ -663,7 +666,7 @@ namespace Lantern.Rules
             Rescue? rescue = PackedRecord.ReadYesOrNo(reader)
                 ? new Rescue(reader.ReadInt32(), reader.ReadDouble(), reader.ReadDouble())
                 : (Rescue?)null;
-            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue, ReadTimeOrNone(reader));
+            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue, ReadTimeOrNone(reader), reader.ReadInt32());
         }
 
         public static void Write(BinaryWriter writer, Body body)
@@ -704,7 +707,7 @@ namespace Lantern.Rules
         public static HitAnswer ReadHitAnswer(BinaryReader reader) =>
             new HitAnswer(ReadHitRefusal(reader), reader.ReadInt32(), reader.ReadByte(), PackedRecord.ReadYesOrNo(reader));
 
-        public static HitRefusal ReadHitRefusal(BinaryReader reader) => (HitRefusal)ReadUpTo(reader, (int)HitRefusal.Guarded);
+        public static HitRefusal ReadHitRefusal(BinaryReader reader) => (HitRefusal)ReadUpTo(reader, (int)HitRefusal.HeldFast);
 
         /// <summary>One or more, and never more than a list may have.</summary>
         public static T[] ReadHits<T>(BinaryReader reader, Func<BinaryReader, T> one)
