@@ -107,8 +107,9 @@ namespace Lantern.Rules
 
         /// <summary>
         /// For each PC and its own player, in every step: if the house has shut while they stand in a doorway, where they
-        /// go: the nearest clear floor inside. Null: they stay where they are. The Host waits for each doorway to be clear
-        /// before its shutter comes down.
+        /// go: the nearest place inside, on the floor or on what is built on it. Null: they stay where they are, also while
+        /// no place is known to be safe. The Host waits for each doorway to be clear before its shutter comes down.
+        /// isUnknown is ArrivedChunks.IsUnknown on a Guest's PC, and null on the Host's.
         /// </summary>
         public Body? OutOfTheDoorway(World world, WorldObjects objects, BossState now, Body own, Func<Spot, bool> isUnknown = null)
         {
@@ -116,7 +117,7 @@ namespace Lantern.Rules
                 return null;
             for (int side = 0; side < Gaps.Count; side++)
                 if (IsInTheWayOf(own, Gaps[side]))
-                    return ClearFloor(world, own, fromTheLeft: side == 0);
+                    return ClearFloor(world, objects, own, fromTheLeft: side == 0, isUnknown);
             return null;
         }
 
@@ -132,7 +133,7 @@ namespace Lantern.Rules
                 return null;
             bool fromTheLeft = walks > 0 && own.X < Whole.X && own.X + own.Width / 2f >= Whole.X - Against;
             bool fromTheRight = walks < 0 && own.X > Whole.Right + 1 && own.X - own.Width / 2f <= Whole.Right + 1 + Against;
-            return fromTheLeft || fromTheRight ? ClearFloor(world, own, fromTheLeft) : (Body?)null;
+            return fromTheLeft || fromTheRight ? ClearFloor(world, objects, own, fromTheLeft, isUnknown) : null;
         }
 
         /// <summary>
@@ -168,28 +169,19 @@ namespace Lantern.Rules
             return false;
         }
 
-        // On the floor inside, as near to that doorway as there is room.
-        private Body ClearFloor(World world, Body own, bool fromTheLeft)
+        // Inside and on something, as near to that doorway as there is room: the floor first, then what is built on it.
+        private Body? ClearFloor(World world, WorldObjects objects, Body own, bool fromTheLeft, Func<Spot, bool> isUnknown)
         {
-            Body InColumn(int i) => new Body((fromTheLeft ? Inside.X + i : Inside.Right - i) + 0.5f, Inside.Y + own.Height / 2f,
-                own.Width, own.Height);
-            for (int i = 0; i < Inside.Width; i++)
-                if (IsClear(world, InColumn(i)))
-                    return InColumn(i);
-            // Somebody has filled the whole floor: beside the doorway, and dig.
-            return InColumn(0);
-        }
-
-        private static bool IsClear(World world, Body body)
-        {
-            for (int x = (int)(body.X - body.Width / 2f); x <= (int)(body.X + body.Width / 2f); x++)
-                for (int y = (int)(body.Y - body.Height / 2f); y <= (int)(body.Y + body.Height / 2f); y++)
+            var footing = new Footing(world, objects, own.Width, own.Height, isUnknown);
+            for (int row = 0; row < Inside.Height; row++)
+                for (int i = 0; i < Inside.Width; i++)
                 {
-                    var spot = new Spot(x, y);
-                    if (world.Contains(spot) && world[spot].IsSolid && body.IsIn(spot, world[spot].Shape))
-                        return false;
+                    var feet = new Spot(fromTheLeft ? Inside.X + i : Inside.Right - i, Inside.Y + row);
+                    Body there = footing.At(feet);
+                    if (there.Y + there.Height / 2f <= Inside.Top + 1 && footing.Fits(feet) && footing.CarriesAt(feet))
+                        return there;
                 }
-            return true;
+            return null; // Nowhere is known to be safe: they wait.
         }
 
         /// <summary>

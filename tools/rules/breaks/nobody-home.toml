@@ -167,14 +167,14 @@ new = '.OrderByDescending(it => Far(it.Spot))'
 [[break]]
 name = "nobody is moved out of the doorway"
 file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
-old = 'return ClearFloor(world, own, fromTheLeft: side == 0);'
+old = 'return ClearFloor(world, objects, own, fromTheLeft: side == 0, isUnknown);'
 new = 'return null;'
 
 [[break]]
 name = "they are moved into a Block"
 file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
-old = 'if (IsClear(world, InColumn(i)))'
-new = 'if (i >= 0)'
+old = ' && footing.Fits(feet)'
+new = ''
 
 [[break]]
 name = "what was put in a doorway is lost"
@@ -308,7 +308,7 @@ new = ''
 
 [[break]]
 name = "a switched off Block is in the way inside"
-file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+file = "game/Assets/Lantern/Rules/Footing.cs"
 old = 'world[spot].IsSolid && body.IsIn'
 new = 'world[spot].Kind != BlockKind.None && body.IsIn'
 
@@ -759,3 +759,63 @@ name = "the stove takes the number of the set"
 file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
 old = 'while (last == taken);'
 new = 'while (false);'
+
+[[break]]
+name = "somebody is put over a hole"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = ' && footing.CarriesAt(feet)'
+new = ''
+
+[[break]]
+name = "somebody is put with their head above the room"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'there.Y + there.Height / 2f <= Inside.Top + 1 && '
+new = ''
+
+[[break]]
+name = "only the floor is looked at"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'row < Inside.Height;'
+new = 'row < 1;'
+
+[[break]]
+name = "ground that has not arrived is empty"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'own.Width, own.Height, isUnknown)'
+new = 'own.Width, own.Height)'
+
+[[break]]
+name = "what has not arrived holds feet"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'return !IsUnknown(below) && world[below].CarriesFeet;'
+new = 'return world[below].CarriesFeet;'
+
+[[break]]
+name = "with no safe place somebody is put into the floor"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'return null; // Nowhere is known to be safe: they wait.'
+new = 'return own;'
+
+[[break]]
+name = "somebody wakes inside the fighting house"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '!(IsHomeFighting && home.Whole.Contains(spot))'
+new = 'true'
+
+[[break]]
+name = "the lamps inside never count again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '(IsHomeFighting && home.Whole.Contains(spot))'
+new = '(home != null && home.Whole.Contains(spot))'
+
+[[break]]
+name = "the number of Nobody Home changes"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'public const int Number = 3;'
+new = 'public const int Number = 4;'
+
+[[break]]
+name = "the number of the stove door changes"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'Door = 1,'
+new = 'Door = 4,'
