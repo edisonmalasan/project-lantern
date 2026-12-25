@@ -524,7 +524,7 @@ namespace Lantern.Tests.Rules
         public void InAnOlderWorldNobodyLivesAnywhere()
         {
             MovesIn();
-            byte[] ninth = FileOf(saved).SkipLast(4 + 4 + Rooms.Pack().Length + 4 + saved.Residents.Pack().Length).ToArray();
+            byte[] ninth = FileOf(saved).SkipLast(4 + 4 + Rooms.Pack().Length + 4 + saved.Residents.Pack().Length + 4).ToArray();
             ninth[5] = 9;
             SavedWorld opened = Open(Closed(ninth));
             Assert.IsNull(opened.Rooms.HomeOf(ResidentKind.Crumb));

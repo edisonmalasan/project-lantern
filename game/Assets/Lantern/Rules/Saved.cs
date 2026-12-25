@@ -94,6 +94,8 @@ namespace Lantern.Rules
         /// <summary>What each character has found in it.</summary>
         public readonly WorldFinds Finds = new WorldFinds();
 
+        internal readonly PersonalChests Personal = new PersonalChests();
+
         /// <summary>
         /// All that lies in it for anybody to pick up. It is saved in the same moment as the bags that the World keeps, so
         /// after a crash a thing is on the ground or in a bag, never both and never neither. There is only this one list.

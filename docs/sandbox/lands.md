@@ -994,8 +994,12 @@ A share is a weight. Only its size against the others in the list counts, so a l
 | Whitewood | night | Frost Gulp 30, Still Coming 40, Nine Breaths 30 |
 | Whitewood | below | Umbrella Bat 60, Frost Gulp 40 |
 | Whitewood | rare | Summer Beetle: below |
+| Singing Dunes | day | Sand Gulp 70, Kind Shade 30 |
+| Singing Dunes | night | Sand Gulp 25, Nobody's Tracks 40, Pantomime Camel 35 |
+| Singing Dunes | below | Loose End 70, Sand Gulp 30 |
+| Singing Dunes | rare | Four-Hump: day |
 
-**The lists of the Dunes and the Caverns** are ready in [their sheet](first-lands-mobs.md#which-come-and-how-often) and move here with their Mobs.
+**The lists of the Caverns** are ready in [their sheet](first-lands-mobs.md#which-come-and-how-often) and move here with their Mobs.
 
 **No Chimney Mole before the World's first Dim** (clock under 900 s): if one is drawn earlier, that try fails, as when there is no loose ground. A heavy hit out of the ground is no greeting ([why](first-two-hours.md)).
 
@@ -1008,6 +1012,7 @@ The Sunk City has no rare one of its own yet. Its lists for day and night are fo
 | Long Meadow | rain | Standing Puddle 40 |
 | Sunk City | Soot fog | Moth Lamp 25 |
 | Whitewood | Snowfall | Nine Breaths 20 |
+| Singing Dunes | Sandstorm | Nobody's Tracks 30 |
 
 So a Soot fog brings Moth Lamps by day too, and twice as many at night.
 

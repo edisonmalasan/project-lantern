@@ -37,7 +37,7 @@ The rules for every Mob hold: [three signs before an attack, touching does not h
 
 ### Which come, and how often
 
-Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They move into that table when their Mobs are in the rules,** because a test compares the two. Those of the Whitewood are there.
+Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They move into that table when their Mobs are in the rules,** because a test compares the two. Those of the Whitewood and the Singing Dunes are there.
 
 | Land | List | Mobs and their shares |
 |---|---|---|

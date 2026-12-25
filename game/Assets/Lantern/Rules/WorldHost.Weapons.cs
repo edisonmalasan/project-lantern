@@ -263,6 +263,11 @@ namespace Lantern.Rules
             HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
+            if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)
+            {
+                IntoADune(target.Number);
+                return new HitAnswer(HitRefusal.None);
+            }
             if (answer.Opens)
                 TellOpened(BodyWith(target));
             if (target.On != HitOn.Snare)
@@ -360,6 +365,8 @@ namespace Lantern.Rules
                 case HitOn.Mob:
                     int mob = target.Number;
                     MobState it = MobsThere[mob];
+                    if (it.Kind == MobKind.FourHump)
+                        return (0, false, false);
                     damage = it.DamageFrom(damage, from, fromY);
                     if (it.Kind == MobKind.KindShade && target.Part == 0 && it.Act == MobAct.Rests)
                         damage *= 2;
