@@ -270,8 +270,8 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 
 - `RoomCheck.FromDoor(world, objects, door, playerX, isBossPlace)` looks at the World as it is now and gives a `FoundRoom`: its `Report` says which of the eight things are right, the nearest gap and the nearest missing back wall, never words. It is the Host's, for a Guest's PC does not have the whole World.
 - Who lives where is `SavedWorld.Rooms` (`WorldRooms`), saved with the World: `Assign`, `Vacate`, `HomeOf`, `ReportFor` and `IsFreeRoom` with the door and where the player stands. Ask through it and not through `RoomCheck`, or nobody lives there. The day somebody moves in is the World's own. The numbers of `ResidentKind` are saved: never change one.
-- After every change of a Block, back wall or object say `ChangedAt(spot)`; when the places of bosses change, `AllChanged`. A room is looked at again only after that. `WorldHost` does not say it yet.
-- For a card that is open: `Watch(door, playerX)`, then `TakeChanged()` in every tick, which costs nothing while nothing changed, and `Stop`. A watch keeps its side of the door; its `Report` is null once the door is gone.
+- A room is looked at again only after something changed near it. `WorldHost` says so for every Block (`Changed`), back wall and `BossKeeps`; of objects `WorldRooms` hears by itself.
+- **The card of a door,** on a player's PC: `WorldGuest.WatchDoor(spot, body)`, then show `DoorSays` in every picture (null: no answer yet, or the door is gone, so shut the card), and `StopWatching(body)`. The card keeps its side of the door while the player walks. It needs no message of its own from the game. Its picture is still to be written.
 - A new lamp, table or chair counts when its line in `ObjectType` says `IsRoomLight`, `IsRoomTable` or `IsRoomChair`.
 - A door closes a room open or shut, and so does a Platform; a Block that is switched off does not.
 

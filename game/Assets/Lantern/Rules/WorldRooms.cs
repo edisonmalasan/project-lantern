@@ -8,7 +8,7 @@ namespace Lantern.Rules
     /// <summary>
     /// Who lives in which room of one World, and since when: SavedWorld.Rooms, in the World's file. Only the Host has this.
     /// It also keeps the doors that somebody looks at. A room is looked at again only when it is asked for after something
-    /// changed near it, so say ChangedAt for every Block, back wall and object.
+    /// changed near it, so say ChangedAt for every Block and back wall. Of objects it hears by itself.
     /// </summary>
     public sealed class WorldRooms
     {
@@ -38,6 +38,8 @@ namespace Lantern.Rules
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
             this.clock = clock ?? throw new ArgumentNullException(nameof(clock));
+            objects.Added += ChangedAt;
+            objects.Removed += (it, kept) => ChangedAt(it);
         }
 
         /// <summary>Whether a Spot is in a place that a boss has now. When that changes, call AllChanged.</summary>
@@ -130,7 +132,13 @@ namespace Lantern.Rules
 
         // ---- What changes
 
-        /// <summary>A Block, a back wall or an object there is another now.</summary>
+        private void ChangedAt(WorldObject it)
+        {
+            foreach (Spot spot in it.Spots)
+                ChangedAt(spot);
+        }
+
+        /// <summary>A Block or a back wall there is another now.</summary>
         public void ChangedAt(Spot spot)
         {
             foreach (Home home in homes.Values)
