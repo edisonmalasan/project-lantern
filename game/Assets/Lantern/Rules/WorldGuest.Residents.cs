@@ -45,11 +45,16 @@ namespace Lantern.Rules
                     ? r.ReadInt32() : (int?)null;
                 return (state, by);
             });
-            bool arrived = it.Act == ResidentAct.Waiting && residents.TryGetValue(it.Kind, out ResidentState was)
-                && was.Act == ResidentAct.ToLamp;
+            bool knew = residents.TryGetValue(it.Kind, out ResidentState was);
+            bool arrived = knew && it.Act == ResidentAct.Waiting && was.Act == ResidentAct.ToLamp;
+            // The lamp itself may be in a room: then no walk to it is told.
+            bool movedIn = knew && it.Act == ResidentAct.Housed
+                && (was.Act == ResidentAct.ToLamp || was.Act == ResidentAct.Waiting || was.Act == ResidentAct.ToRoom);
             residents[it.Kind] = it;
             if (arrived)
                 BakerWaits?.Invoke();
+            if (movedIn)
+                BakerMovedIn?.Invoke();
             if (rescuer is int winner)
             {
                 BakerWoke?.Invoke(winner);

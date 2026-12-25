@@ -46,6 +46,12 @@ namespace Lantern.Rules
         /// <summary>Whether a Spot is in a place that a boss has now. When that changes, call AllChanged.</summary>
         public Predicate<Spot> IsBossPlace { get; set; }
 
+        /// <summary>Who is on their way into a room. When that changes, call AllChanged.</summary>
+        internal Func<FoundRoom, ResidentKind> Coming;
+
+        /// <summary>Somebody has moved in or out.</summary>
+        internal event Action Moved;
+
         /// <summary>How often a room was looked at.</summary>
         public int Looks { get; private set; }
 
@@ -69,7 +75,7 @@ namespace Lantern.Rules
             return home.Anchor;
         }
 
-        private FoundRoom Find(Spot door, float playerX)
+        internal FoundRoom Find(Spot door, float playerX)
         {
             FoundRoom found = RoomCheck.FromDoor(world, objects, door, playerX, IsBossPlace);
             Looks++;
@@ -85,6 +91,8 @@ namespace Lantern.Rules
             found.Report.Resident = nearest.Key;
             // The first Bright of a World is 1, and its day is 0.
             found.Report.MovedInBright = nearest.Value == null ? 0 : nearest.Value.Day + 1;
+            if (nearest.Value == null && Coming != null)
+                found.Report.WaitingResident = Coming(found);
             return found;
         }
 
@@ -116,6 +124,7 @@ namespace Lantern.Rules
             {
                 homes[resident] = new Home { Anchor = found.First.Value, Day = clock.Day, Inside = found.Inside };
                 OutdateWatches();
+                Moved?.Invoke();
             }
             return Refusal.None;
         }
@@ -125,7 +134,10 @@ namespace Lantern.Rules
         {
             bool did = homes.Remove(resident);
             if (did)
+            {
                 OutdateWatches();
+                Moved?.Invoke();
+            }
             return did;
         }
 

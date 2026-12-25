@@ -122,6 +122,23 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((ResidentAct.Housed, 1), (reed.Guest.Residents[ResidentKind.Crumb].Act, heard));
         }
 
+        [Test]
+        public void MoveInAtTheLampItselfIsHeardToo()
+        {
+            House(170);
+            objects.Remove(objects[At(179)]);
+            AtTheLamp(171);
+            int heard = 0, waits = 0;
+            Pc reed = Connect(1);
+            reed.Guest.BakerMovedIn += () => heard++;
+            reed.Guest.BakerWaits += () => waits++;
+            reed.Guest.Join();
+            Play(2);
+            objects.Put(new WorldObject(ItemKind.Chair, At(179)));
+            Play(2);
+            Assert.AreEqual((ResidentAct.Housed, At(171), 1, 0), (Baker.Act, Baker.Feet, heard, waits));
+        }
+
         [TestCase("chair")]
         [TestCase("wall")]
         [TestCase("back wall")]

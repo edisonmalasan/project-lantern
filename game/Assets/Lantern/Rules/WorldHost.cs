@@ -200,6 +200,8 @@ namespace Lantern.Rules
             this.id = id;
             this.rooms = rooms ?? new WorldRooms(world, objects, new WorldClock());
             this.rooms.IsBossPlace = IsBossPlace;
+            this.rooms.Coming = WhoIsComing;
+            this.rooms.Moved += () => checkWay = true;
             this.residents = residents ?? WorldResidents.From(plan, world, objects, this.rooms);
             objects.Removed += (it, kept) => checkPocket = true;
             objects.Added += it => checkWay = true;

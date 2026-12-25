@@ -110,6 +110,7 @@ namespace Lantern.Rules
             There(boss).Keeps = places;
             // No room is in the house of a boss.
             rooms.AllChanged();
+            checkWay = true;
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -7,7 +8,6 @@ namespace Lantern.Rules
         private readonly WorldResidents residents;
         private bool checkPocket;
         private bool checkWay = true;
-        private Stack<Spot> wayHome;
         // Acceptance order decides ties, even when two holds begin on the same tick.
         private readonly List<(int Player, int Number, double Due)> waking = new List<(int, int, double)>();
 
@@ -45,9 +45,62 @@ namespace Lantern.Rules
 
         private void SaveResidents() => ResidentChanged?.Invoke();
 
-        private Stack<Spot> WayToLamp(Spot at)
+        // What one of them is about. None of it is saved or sent.
+        private sealed class Walk
         {
-            var ways = new ResidentWays(world, at);
+            public Stack<Spot> Way;
+            public bool Check = true;
+
+            // Their room was lost: look for another from here, not only at the lamp.
+            public bool Choose;
+        }
+
+        private readonly Dictionary<ResidentKind, Walk> walks = new Dictionary<ResidentKind, Walk>();
+
+        private static Spot JustInside(Spot door, bool right) => new Spot(door.X + (right ? 1 : -1), door.Y);
+
+        // Where a player would stand to mean this side: half a Block inside it.
+        private static float Toward(Spot door, bool right) => door.X + (right ? 1.5f : -0.5f);
+
+        private bool IsComing(ResidentState it, FoundRoom found) =>
+            it.Act == ResidentAct.ToRoom && found.Has(JustInside(it.Door.Value, it.Right));
+
+        private ResidentKind WhoIsComing(FoundRoom found) =>
+            residents.All.Values.FirstOrDefault(it => IsComing(it, found)).Kind;
+
+        // The room behind this side of the door, if it is one, nobody lives there and there is a place to stand inside.
+        private FoundRoom FreeRoom(Spot door, bool right)
+        {
+            if (objects[door]?.Kind != ObjectKind.Door)
+                return null;
+            FoundRoom found = rooms.Find(door, Toward(door, right));
+            Spot inside = JustInside(door, right);
+            return found.IsRight == right && found.Report.IsRoom && found.Report.Resident == ResidentKind.None
+                && found.Has(inside) && ResidentWays.Stands(world, inside) ? found : null;
+        }
+
+        // The fewest steps, then the lower column, then row, then the left side. A room is promised to one, by every door.
+        private (Spot Door, bool Right)? ChooseRoom(ResidentKind who, ResidentWays ways)
+        {
+            (Spot Door, bool Right)? best = null;
+            int fewest = int.MaxValue;
+            foreach (WorldObject door in objects.All.Where(it => it.Kind == ObjectKind.Door)
+                .OrderBy(it => it.Spot.X).ThenBy(it => it.Spot.Y))
+                foreach (bool right in new[] { false, true })
+                {
+                    if (ways.Distance(JustInside(door.Spot, right)) is not int steps || steps >= fewest)
+                        continue;
+                    FoundRoom found = FreeRoom(door.Spot, right);
+                    if (found == null || residents.All.Values.Any(other => other.Kind != who && IsComing(other, found)))
+                        continue;
+                    fewest = steps;
+                    best = (door.Spot, right);
+                }
+            return best;
+        }
+
+        private Stack<Spot> WayToLamp(ResidentWays ways)
+        {
             Spot? goal = ResidentWays.ByLamp(plan, objects,
                 spot => ResidentWays.Stands(world, spot) && ways.Distance(spot).HasValue);
             return goal is Spot to ? ways.To(to) : null;
@@ -55,33 +108,113 @@ namespace Lantern.Rules
 
         private void WalkHome()
         {
-            if (Crumb is not ResidentState it || it.Act != ResidentAct.ToLamp && it.Act != ResidentAct.Waiting)
-                return;
-            if (!checkWay && !it.Next.HasValue)
+            // Nothing is looked at again until something has changed.
+            bool changed = checkWay;
+            checkWay = false;
+            foreach (ResidentState it in residents.All.Values.ToArray())
+            {
+                if (!walks.TryGetValue(it.Kind, out Walk walk))
+                    walks.Add(it.Kind, walk = new Walk());
+                walk.Check |= changed;
+                // In the order of their numbers: whoever comes first has chosen when the next one looks.
+                if (it.Act == ResidentAct.ToLamp || it.Act == ResidentAct.Waiting || it.Act == ResidentAct.ToRoom)
+                    Go(it, walk);
+            }
+        }
+
+        private void Go(ResidentState it, Walk walk)
+        {
+            if (!walk.Check && !it.Next.HasValue)
                 return;
 
             Spot at = it.Feet;
             bool dropping = it.Dropping;
+            ResidentAct act = it.Act;
+            Spot? door = it.Door;
+            bool right = it.Right;
             double since = clock;
             bool first = true;
+
+            void GiveUpTheRoom()
+            {
+                act = ResidentAct.ToLamp;
+                door = null;
+                right = false;
+                walk.Choose = true;
+            }
+
+            bool SetsOut(ResidentWays ways)
+            {
+                if (ChooseRoom(it.Kind, ways) is not var (chosen, side))
+                    return false;
+                act = ResidentAct.ToRoom;
+                door = chosen;
+                right = side;
+                walk.Way = ways.To(JustInside(chosen, side));
+                return true;
+            }
+
+            void Decide()
+            {
+                if (act == ResidentAct.Waiting)
+                    act = ResidentAct.ToLamp;
+                // A door that is gone or a room that has failed is given up at once, also in mid-air.
+                if (door is Spot old && FreeRoom(old, right) == null)
+                    GiveUpTheRoom();
+                dropping = ResidentWays.Drops(world, at, dropping);
+                walk.Way = null;
+                if (dropping || !ResidentWays.Clear(world, at))
+                    return;
+                var ways = new ResidentWays(world, at);
+                if (door is Spot to)
+                {
+                    if (ways.Distance(JustInside(to, right)).HasValue)
+                    {
+                        walk.Way = ways.To(JustInside(to, right));
+                        return;
+                    }
+                    GiveUpTheRoom();
+                }
+                if (walk.Choose)
+                {
+                    walk.Choose = false;
+                    if (SetsOut(ways))
+                        return;
+                }
+                walk.Way = WayToLamp(ways);
+            }
+
             while (true)
             {
-                if (checkWay || wayHome != null && wayHome.Count > 0 && !ResidentWays.CanStep(world, at, wayHome.Peek()))
+                if (walk.Check || walk.Way != null && walk.Way.Count > 0 && !ResidentWays.CanStep(world, at, walk.Way.Peek()))
                 {
-                    checkWay = false;
-                    dropping = ResidentWays.Drops(world, at, dropping);
-                    wayHome = dropping || !ResidentWays.Clear(world, at) ? null : WayToLamp(at);
+                    walk.Check = false;
+                    Decide();
                 }
-                if (wayHome != null && wayHome.Count == 0)
+                if (walk.Way != null && walk.Way.Count == 0)
                 {
+                    if (act == ResidentAct.ToRoom)
+                    {
+                        // Only success moves them in. A room that somebody got first is given up.
+                        if (rooms.Assign(it.Kind, door.Value, Toward(door.Value, right)) == Refusal.None)
+                        {
+                            TellBaker(new ResidentState(it.Kind, ResidentAct.Housed, at));
+                            return;
+                        }
+                        walk.Check = true;
+                        continue;
+                    }
+                    // At the lamp: the doors are looked at, whether or not anybody has read their cards.
+                    if (SetsOut(new ResidentWays(world, at)))
+                        continue;
                     if (it.Act != ResidentAct.Waiting || at != it.Feet)
                         TellBaker(new ResidentState(it.Kind, ResidentAct.Waiting, at));
                     return;
                 }
 
                 Spot? step;
-                if (wayHome != null)
-                    step = wayHome.Peek();
+                if (walk.Way != null)
+                    step = walk.Way.Peek();
                 else if (ResidentWays.Clear(world, at))
                     step = ResidentWays.DownOrOff(world, at, dropping);
                 else
@@ -97,26 +230,31 @@ namespace Lantern.Rules
                     since = it.Since;
                 if (step == null || clock < since + ResidentState.StepSeconds)
                 {
-                    if (at != it.Feet || step != it.Next || dropping != it.Dropping || it.Act != ResidentAct.ToLamp)
-                        TellBaker(new ResidentState(it.Kind, ResidentAct.ToLamp, at, next: step,
+                    if (at != it.Feet || step != it.Next || dropping != it.Dropping
+                        || act != it.Act || door != it.Door || right != it.Right)
+                        TellBaker(new ResidentState(it.Kind, act, at, door, right, next: step,
                             since: step.HasValue ? since : 0, dropping: dropping));
                     return;
                 }
                 first = false;
                 at = step.Value;
                 since += ResidentState.StepSeconds;
-                if (wayHome == null)
-                    checkWay = true;
+                if (walk.Way == null)
+                    walk.Check = true;
                 else
-                    wayHome.Pop();
+                    walk.Way.Pop();
             }
         }
 
         private void TellBaker(ResidentState now)
         {
+            ResidentState was = residents.All[now.Kind];
             residents.Set(now);
             TellEverybody(AboutResident(now));
-            if (now.Act != ResidentAct.ToLamp)
+            // The cards say who is on the way, also where nothing about the room has changed.
+            if (was.Door != now.Door || was.Right != now.Right)
+                rooms.AllChanged();
+            if (now.Act != ResidentAct.ToLamp && now.Act != ResidentAct.ToRoom)
                 SaveResidents();
         }
 
