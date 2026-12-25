@@ -1,0 +1,7 @@
+# The one of loose-falls that no test had noticed.
+
+[[break]]
+name = "it falls through one that falls"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "!inAir.Exists(other => other.From.X == piece.From.X && other.Over == piece.Row)"
+new = "true"
