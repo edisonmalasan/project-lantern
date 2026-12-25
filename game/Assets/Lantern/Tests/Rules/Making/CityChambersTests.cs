@@ -39,7 +39,7 @@ namespace Lantern.Tests.Rules
             }
             CollectionAssert.AreEquivalent(new[] { 4, 5, 10, 11 }, pegSlots);
             // The seed draws them.
-            Assert.Greater(cellarSlots.Count, 3);
+            CollectionAssert.AreEquivalent(new[] { 4, 6, 7, 8, 9, 11 }, cellarSlots);
             Assert.AreEqual(2, roomRows.Count);
             CollectionAssert.IsSubsetOf(new[] { 6, 10 }, counts);
         }
