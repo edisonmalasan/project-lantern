@@ -119,6 +119,8 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 **When it is done:** Peg says `quest.bun.done`, all others read `quest.bun.all`. Crumb says `quest.bun.thanks` once, the next time you talk to them. Every player gets [the reward](#8-the-reward).
 
+- **From QA on 2H slice 1.** The bun is the first Item that Crumb refuses with `NoSale.Quest`. It must not be swapped either: `Prices.IsSwapped` refuses only `NoSale.Boss` today, so ask there for `NoSale.None`. Test it.
+
 ### 7. The door
 
 *Peg was hanging a door. It hung them.*
