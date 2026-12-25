@@ -137,9 +137,11 @@ namespace Lantern.Rules
         /// player ever had either. Whoever is merged second keeps 2 and joins the lists in SavesTests.
         /// 3 is shared: the Doorknocker (#54) and the lands of fixed places (#66) both made it 3, and no player had had a
         /// game with either.
-        /// 4: meadow soil and Crumb of the larger World (#73).
-        /// 5 is shared: the first Armour (#76), the things of the three meadow Mobs (#70), what Great-Uncle Gulp gives (#74) and what
-        /// the Dandelion Owlet leaves (#71), and no player had had a game with any of them. So have the first things of the Whitewood (#85).
+        /// 4: meadow soil, and Crumb of the larger World (#73).
+        /// 5 is shared by all that came after the last game with players: the first Armour (#76), the things of the meadow Mobs
+        /// (#70), what Great-Uncle Gulp gives (#74), the places of the Long Meadow (#72), Peg (#73), the ground of the side lands (#81),
+        /// what the Dandelion Owlet leaves (#71), the first things of the Whitewood's Mobs (#85), and the Reel with
+        /// Old Hush's memory lamp (#86).
         /// </summary>
         public const ushort KnownKinds = 5;
 

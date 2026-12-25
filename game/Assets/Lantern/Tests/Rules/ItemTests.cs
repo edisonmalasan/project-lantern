@@ -16,8 +16,10 @@ namespace Lantern.Tests.Rules
                     "Jelly=62", "FlowerSeed=63", "Honey=64", "BouncingBoots=65", "Glowbud=66", "MeadowSoil=67",
                     "MossWool=68", "RootHorn=69", "HardHead=70", "PatchCloth=71", "TurnipLantern=72", "TurnipGrin=73", "Velvet=74", "DirtyFingernails=75", "Acorn=76",
                     "SoftLanding=77", "PondOnAStick=78", "StayThere=79", "TenDrops=80", "LittleUncle=81", "Boat=82", "AppleTree=83",
-                    "LamplighterCoat=84", "LamplighterBoots=85", "RestPotion=86", "SleepyBells=87", "DandelionDown=100", "RoundEyes=101",
-                    "Fur=110", "OneMoreCoat=111", "SnowRoller=112" },
+                    "LamplighterCoat=84", "LamplighterBoots=85", "RestPotion=86", "SleepyBells=87", "Reel=88",
+                    "Snow=90", "FrozenSoil=91", "Ice=92", "Sand=93", "Sandstone=94", "CutSandstone=95",
+                    "FirCone=96", "Cactus=97", "FrostMint=98", "Saltwort=99", "DandelionDown=100", "RoundEyes=101",
+                    "Fur=110", "OneMoreCoat=111", "SnowRoller=112", "WhiteHide=113", "Claw=114", "HoldYourBreath=115", "SummerGem=116" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 
@@ -40,12 +42,19 @@ namespace Lantern.Tests.Rules
         {
             foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
             {
-                if (kind == BlockKind.None || kind == BlockKind.Frame || kind == BlockKind.HouseTimber)
+                if (kind == BlockKind.None || kind == BlockKind.Frame || kind == BlockKind.HouseTimber
+                    || kind == BlockKind.PackedSand || kind == BlockKind.ClearIce)
                     continue;
                 Stack given = Item.Dug(new Block(kind));
                 Assert.AreEqual(1, given.Count, kind.ToString());
                 Assert.AreEqual(kind, Item.Of(given.Kind).Block);
             }
+        }
+
+        [Test]
+        public void PackedSandGivesSand()
+        {
+            Assert.AreEqual(new Stack(ItemKind.Sand, 1), Item.Dug(new Block(BlockKind.PackedSand)));
         }
 
         [Test]

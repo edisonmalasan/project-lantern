@@ -1,6 +1,6 @@
 # What the Long Meadow needs as paintings
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** All three have their PASS; [the verdict](#the-verdict-on-the-ground): painted earth, drawn grass, and then the view. The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** All three have their PASS; [the verdict](#the-verdict-on-the-ground): painted earth, drawn grass, and then the view. The Producer approved the other eleven in [decision 72](../decisions.md). [The far view and the oak](#the-far-view-and-the-oak) come first. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
 
 **The rule behind the list:** code decides the shape, painting gives the surface. We never ask for a finished piece of ground or a finished view, only for things that a script lays out. Then nothing has to fit without a seam but the two fillings.
 
@@ -152,6 +152,80 @@ The painted tufts are at least 2 Blocks long. On the narrow ledge one runs on in
 
 **So the rule gets sharper:** what a player can dig or build has its edge from code. What only stands or lies there may be painted. The painted grass is kept as the model for colour and fullness, and is not used in the game.
 
-**What is now the weakest thing in the picture is the view and the oak:** flat clouds, flat hills, a tree of round bows. There painting helps most and costs least, for nobody digs in it. If the user says yes, the order is: view first (10 to 14), then the oak (8, 9), then flowers and bushes (6, 7), field stone (3) and small things in the earth (5). **11 more paintings, and 4 is not one of them: it is painted already and stays a model.**
+**What is now the weakest thing in the picture is the view and the oak:** flat clouds, flat hills, a tree of round bows. There painting helps most and costs least, for nobody digs in it. The agreed order is view first (10 to 14), then the oak (8, 9), then flowers and bushes (6, 7), field stone (3) and small things in the earth (5). **11 more paintings, and 4 is not one of them: it is painted already and stays a model.**
 
 **Not looked at:** a pillar with two open sides, slopes longer than 2 Blocks, and how fast Unity draws new blades after each dug Block. The Lead Programmer measures the last one before anybody relies on it.
+
+## The far view and the oak
+
+The painter's measurements use the whole sheet after `cut` in [painted.mjs](tools/painted.mjs). [The Hill Ram's colour check](tools/hill-ram.mjs) measures every pixel at least half opaque against all four dangers, in OKLab × 100. The limit is 8. Gaps below are rounded down, measured between the edges of the separate pieces at one tenth opacity. The magenta is only the backing. [Words for each try](meadow-words.txt).
+
+### 10. [Clouds](meadow-clouds.png)
+
+Try 1, 1536 × 1024. Five whole clouds. The long bank can lie low on the horizon. The two smaller shapes have a curl and a windswept end. The narrowest gap is 51 pixels. The nearest danger is Toll at 8.94. No pixel is within 8.
+
+**Art Director PASS.** The warm tops and blue undersides match the master. Use `alone` when cutting the bottom right wisp. It removes two flecks of 2 and 9 pixels and keeps the whole cloud.
+
+### 11. [Far hills](meadow-far-hills.png)
+
+Try 1, 1536 × 1024. Four pale ridges. Overlap the square ends below the next rise and hide the bases behind the middle hills. The first and fourth have similar left shoulders, so keep the shallow third hill or the right-hand summit between them. The narrowest gap is 89 pixels. The nearest danger is Toll at 15.66. No pixel is within 8.
+
+**Art Director PASS.** The four ridges match the master. Align bases at one scale without flipping and overlap by 360 source pixels. Every pairing hides both ends except 1 followed by 4, which leaves a 6 pixel step. Put 2 or 3 between them.
+
+### 12. [Middle hills](meadow-middle-hills.png)
+
+Try 1, 1536 × 1024. Four meadow slopes with broad patches of summer light. Set the mill on the first plateau. Hide the square left end of 2 and the square right end of 3 behind another hill or beyond the view. The mean lightness of solid pixels is 81.9 here and 87.2 on the far hills. The narrowest gap is 94 pixels. The nearest danger is Snare at 13.62. No pixel is within 8.
+
+**Art Director PASS.** The warmer green reads closer. In the tested order 1, 2, 3, 4, 1, align bases at one scale without flipping and overlap by 360 source pixels after trimming. Draw 1 in front of 2 and 4 in front of 3. Set the mill near x = 990 on the first hill. From x = 950 to 1030 the crest varies by just one pixel. Check seams again in the assembled view.
+
+### 13. [Trees and hedges from afar](meadow-trees-hedges.png)
+
+Try 1, 1536 × 1024. Four trees, two runs of hedge and two hedges broken by trees. Tuck their bases behind the rise. Mean lightness is 73.5 on solid pixels. The narrowest gap is 54 pixels. The nearest danger is Snare at 12.72. No pixel is within 8.
+
+**Art Director PASS.** Keep both bottom groups facing as painted. The left halves of their crowns are 3.2 to 4.5 lightness points brighter. Mirroring reverses the sunlight. Separate the groups with a plain hedge, or put a single tree at the right end of one.
+
+### 14. [The mill](meadow-mill.png)
+
+Try 1, 1536 × 1024. Two pieces. On the original sheet, place the hub at (1076, 498) over the socket at (366, 353). Coordinates start at the upper left. The four tips reach 390 to 394 pixels from the hub. Even pointing down, the longest clears the ground by over 60 pixels if the hill covers the rounded foot up to y = 810. Keep both pieces at the same scale. The narrowest gap is 186 pixels. The nearest danger is Toll at 9.02. No pixel is within 8.
+
+**Art Director PASS.** The five sheets fit together in a still crop. At 8% scale on the first hill, the reviewer checked the sails at 0, 23 and 45 degrees. The blue-grey spar stays visible over the tower, with about 5 screen pixels to spare when it points down. Scrolling and motion still need a check.
+
+### 8. [Oak, wood](meadow-oak-wood.png)
+
+Try 2, 1536 × 1024. A rooted stump, two inserts, a fork, two boughs and the bare hook limb. Try 1 came within 6.09 of Snare. The cooler bark keeps the twists and clears the limit. At y = 87 the three necks are 124 to 126 pixels wide. At y = 323 the bottoms of the inserts and fork are 140 to 149 wide. Overlap the joins and remove the horizontal ink there when cutting. The hollow at x = 600 on the long limb has clear air from y = 902 down for the hook. Coordinates are on the original sheet. The narrowest gap is 49 pixels. The nearest danger is Snare at 13.76. No pixel is within 8.
+
+**Art Director PASS.** In the still, the selected hook sits 6 Blocks above the ground. At 76.8 pixels per Block its centre lies 46 screen pixels below that point on the branch. One scale for all four trunk pieces leaves steps. Align y = 315 of each upper piece with y = 87 of the one below. Fade the upper piece out from y = 298 to 323. At vertical scale 0.75 the horizontal scales from roots through plain insert, knotted insert and fork were 0.75, 0.635, 0.52 and 0.48. Smooth the small kink at the middle join when cutting. Other heights and swinging still need a check.
+
+### 9. [Oak, leaves](meadow-oak-leaves.png)
+
+Try 1, 1536 × 1024. Six separate clumps. Put the two in the bottom row under the larger lit crowns. The forked clump in the middle row leaves a dip for a second tier. Keep the long hook branch bare and let the other boughs end under the leaves. Use `alone` to drop a single stray pixel. The narrowest gap is 52 pixels. The nearest danger is Snare at 16.27. No pixel is within 8.
+
+**Art Director PASS.** The two lower shadows work under the lit crowns. Keep the ends of the boughs covered as the leaves sway. The spare pixel is at (1332, 581). Movement still needs a check.
+
+## Meadow plants, stone and buried details
+
+The [cutout checks above](#the-far-view-and-the-oak) apply to the plants and buried details. The stone fills a square and has no magenta backing.
+
+### 6. [Flowers and high grass](meadow-flowers.png)
+
+Try 1, 1536 × 1024. Twelve separate stalks. Each flower has a front view and a turned one, in white, pale blue and pale yellow. The second row has three seed heads and three blades. Plant the flowers at y = 371 and the grass near y = 952, hiding the cut ends in the drawn turf. Bend each from its own foot. The narrowest gap is 44 pixels. The nearest danger is Snare at 8.21. No pixel is within 8.
+
+**Art Director PASS.** At 77 pixels per Block, start at 15% scale. The flowers stand 36 to 43 pixels high and the tallest grass 81. Plant small groups with open grass between them, behind the turf and players. The daylight crop stayed 9.92 from Snare. Under the simulated warm lamp the front yellow flower came within 7.79. When cutting, the Artist should mix that flower 15% towards its own luminance in linear RGB before lighting. After 8-bit rounding that flower stayed at least 8.35 away across two scales, five angles and 66 light levels. The closest of the six was then the centre of the white flower at 8.10. Check again in the final scene.
+
+### 7. [Hazel and bushes](meadow-hazel.png)
+
+Try 2, 1536 × 1024. Four fans of stems above four crowns, paired by column. Leave the foot of each fan in the turf and hang the leaves over the forks. The second fan reaches up to the right and the fourth to the left. Try 1 had a twig highlight only 7.06 from Snare. Cooler wood cleared it. Use `alone` for a stray pixel. The narrowest gap is 46 pixels. The nearest danger is Snare at 10.23. No pixel is within 8.
+
+**Art Director PASS.** Use `alone` to discard the pixel at (661, 165). The reviewer tested stills with the leaves at -5, 0 and 5 degrees. At 35% scale the second fan shows when its crown leans left. Use 30% for that fan and 35% for the other parts. From each foot, place the bottom centre of the crown (y = 860) right and up by these screen pixel pairs in order, (0, 7), (7, 14), (0, 5), (4, 9).
+
+### 3. [Field stone in moss](meadow-field-stone.png)
+
+Try 2, 1254 × 1254. A filling for 16 × 16 Blocks. The first and third tries have a strong diagonal grain. The second has rounder stones and the most even light, from 50.1 to 50.6 across 36 fields. Some moss still slants up to the right. After `closed` in [meadow-ground.mjs](tools/meadow-ground.mjs) overlaps 94 pixels, three repeats show no straight seam or conspicuous landmark. Mean lightness steps across the horizontal and vertical wraps are 0.35 and 0.42, against 0.37 and 0.40 inside. The colour check is the same before and after closing. The nearest danger is Slam at 20.70. No pixel is within 8.
+
+**Art Director PASS.** Keep the 94 pixel overlap. Map the closed 1160 pixel square across 16 × 16 Blocks, fixed in the World. At 77 pixels per Block the reviewer saw a slight slant in the moss but no seam or obvious landmark across three repeats.
+
+### 5. [Small things in the earth](meadow-in-earth.png)
+
+Try 1, 1536 × 1024. Four worn pebbles, four branching roots, three crumbs and one old boot. Set the roots just under the drawn turf. Try 12% scale at 77 pixels per Block, with smaller crumbs. Keep the boot still and partly buried in the same shade as the soil. The broken toe and folded top should reward a second look without promising an item to pick up. The narrowest gap is 70 pixels. The nearest danger is Slam at 9.49. No pixel is within 8.
+
+**Art Director PASS.** All twelve cut cleanly. At 77 pixels per Block on ground c, use 12% for the stones, roots and boot, and 7.5% for the crumbs. Replace the outlined details. Tuck the cut tops of the roots under the turf. Give everything the depth shading of the soil. The 39 × 21 pixel boot reads well at 85% opacity with about 4 pixels of sole buried unevenly. Keep it rare, still and fixed in the World.

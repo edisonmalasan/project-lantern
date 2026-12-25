@@ -1,0 +1,115 @@
+# The trees of the Long Meadow: slice 5 of #72.
+
+[[break]]
+name = "the Meadow is planted"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'PlantMeadow(ChanceOf(44));'
+new = ';'
+
+[[break]]
+name = "a grove has its oaks"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = '                    PlantOaks(chance, part);'
+new = '                    ;'
+
+[[break]]
+name = "oaks are 7 or more apart"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'OaksApart = new Amount(7, 9);'
+new = 'OaksApart = new Amount(6, 9);'
+
+[[break]]
+name = "oaks are 9 or less apart"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'OaksApart = new Amount(7, 9);'
+new = 'OaksApart = new Amount(7, 11);'
+
+[[break]]
+name = "a grove holds as many oaks as it can"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'gaps = left / apart.Least,'
+new = 'gaps = 2,'
+
+[[break]]
+name = "the hook of an oak is 6 up"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'plan.Surface[x] + 1 + HookUp'
+new = 'plan.Surface[x] + HookUp'
+
+[[break]]
+name = "no oak stands at the edge of its grove"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'int left = grove.Width - 3, gaps = left / apart.Least, x = grove.X + 1;'
+new = 'int left = grove.Width - 1, gaps = left / apart.Least, x = grove.X;'
+
+[[break]]
+name = "trees are 3 or more apart"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'MeadowTreesApart = new Amount(3, 4),'
+new = 'MeadowTreesApart = new Amount(2, 4),'
+
+[[break]]
+name = "there is timber for four"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'MeadowTreesApart = new Amount(3, 4),'
+new = 'MeadowTreesApart = new Amount(12, 14),'
+
+[[break]]
+name = "a World with too little timber is thrown away"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'TreeCells = 177;'
+new = 'TreeCells = 500;'
+
+[[break]]
+name = "no tree stands where a way down comes"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'part.Kind == MeadowKind.WayDown || '
+new = ''
+
+[[break]]
+name = "no tree more in the dark wood"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'part.Kind == MeadowKind.DarkWood || '
+new = ''
+
+[[break]]
+name = "no tree in a stream or a ditch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'ground.Y < recipe.FlatRow || '
+new = ''
+
+[[break]]
+name = "no two things in one Spot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = ' || used.Contains(OnTheGround(x))'
+new = ''
+
+[[break]]
+name = "no tree in a reserved place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = ' || IsReserved(new Spot(x, ground.Y + up))'
+new = ''
+
+[[break]]
+name = "no tree at the foot of an oak"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'Math.Abs(find.Spot.X - x) < 2)'
+new = 'false)'
+
+[[break]]
+name = "a tree keeps away from those of the dark wood"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowTrees.cs"
+old = 'Math.Abs(find.Spot.X - x) < recipe.MeadowTreesApart.Least)'
+new = 'false)'
+
+[[break]]
+name = "a tree is 5 high at the least"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'MeadowTreeHeight = new Amount(5, 8)'
+new = 'MeadowTreeHeight = new Amount(4, 8)'
+
+[[break]]
+name = "a tree is 8 high at the most"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'MeadowTreeHeight = new Amount(5, 8)'
+new = 'MeadowTreeHeight = new Amount(5, 9)'

@@ -1,0 +1,97 @@
+# Peg's cellar under the City: slice 2b-2b of #73.
+
+[[break]]
+name = "the City has Peg's cellar"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            DigPegsCellar(ChanceOf(13));'
+new = '            ;'
+
+[[break]]
+name = "the slot columns of the cellar"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'PegSlots = new[] { 4, 5, 10, 11 }'
+new = 'PegSlots = new[] { 5, 6, 9, 10 }'
+
+[[break]]
+name = "the row of the cellar"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'PegRow = 143'
+new = 'PegRow = 144'
+
+[[break]]
+name = "no cellar under a Lampcap Cellar"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'slot => !ChamberAt((slot, highest)).IsSmallRoom'
+new = 'slot => true'
+
+[[break]]
+name = "the seed draws whose cellar it is"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'slots[chance.Range(0, slots.Length - 1)]'
+new = 'slots[0]'
+
+[[break]]
+name = "the cellar is on the side with more room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'bool isRight = over.Middle < SlotStart(pegSlot) + recipe.SlotWidth / 2;'
+new = 'bool isRight = true;'
+
+[[break]]
+name = "the cellar is kept free"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            plan.Reserved.Add(cellar);'
+new = '            ;'
+
+[[break]]
+name = "the cellar is cut out"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            Cut(cellar.Around(-1));'
+new = '            ;'
+
+[[break]]
+name = "the door that fell is shut"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'cellar.Y + up), BlockKind.Timber);'
+new = 'cellar.Y + up), BlockKind.None);'
+
+[[break]]
+name = "the door is towards the shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'new Spot(isRight ? cellar.X : cellar.Right, cellar.Y + up)'
+new = 'new Spot(isRight ? cellar.Right : cellar.X, cellar.Y + up)'
+
+[[break]]
+name = "the door is two high"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'DoorHigh = 2'
+new = 'DoorHigh = 1'
+
+[[break]]
+name = "Peg stands where the drawing says"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'FromDoor = 6;'
+new = 'FromDoor = 7;'
+
+[[break]]
+name = "a shaft leads to the door"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = '            CutShaft(shaft, cellar.Y + 1, over.Floor - 1);'
+new = '            ;'
+
+[[break]]
+name = "no other way down in that slot column"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = ' && slot == pegSlot)'
+new = ' && slot == -9)'
+
+[[break]]
+name = "Peg is an object"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'FindKind.Peg => ObjectKind.Peg'
+new = 'FindKind.Peg => ObjectKind.Crumb'
+
+[[break]]
+name = "Peg is two high"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.Peg, 1, 2,'
+new = 'ObjectKind.Peg, 1, 1,'

@@ -1,0 +1,540 @@
+# The Reel: the flight, who has it, and Old Hush's memory lamp (#86). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "sixteen hundredths are a tap"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'Tap = 0.18'
+new = 'Tap = 0.16'
+
+[[break]]
+name = "slower"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'Speed = 18f'
+new = 'Speed = 17f'
+
+[[break]]
+name = "it flies for longer"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'Longest = 0.5;'
+new = 'Longest = 0.6;'
+
+[[break]]
+name = "a lower hop"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'HopUp = 13f'
+new = 'HopUp = 12f'
+
+[[break]]
+name = "a faster hop aside"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'HopAcross = 8f'
+new = 'HopAcross = 9f'
+
+[[break]]
+name = "faster over the edge"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'OverTheEdge = 3f'
+new = 'OverTheEdge = 4f'
+
+[[break]]
+name = "less thread under a ceiling"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'ThreadLeft = 1.5f'
+new = 'ThreadLeft = 1f'
+
+[[break]]
+name = "just in time is too late"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'heldFor <= Tap + Same'
+new = 'heldFor < Tap - Same'
+
+[[break]]
+name = "a Street Lamp is no hook"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+                case ThreadTo.Lamp:
+'''
+new = ''
+
+[[break]]
+name = "under a hook they drop"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'new ReelFlight(end, atX, atY, ReelEnding.Hops, now)'
+new = 'new ReelFlight(end, atX, atY, ReelEnding.Drops, now)'
+
+[[break]]
+name = "the left side is the right one"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'hold.Side == CellSide.Left ? 1 : -1'
+new = 'hold.Side == CellSide.Left ? -1 : 1'
+
+[[break]]
+name = "into the wall"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'hold.X - towards * from.Width / 2, hold.Y'
+new = 'hold.X, hold.Y'
+
+[[break]]
+name = "at the side they drop"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'hold.Y, ReelEnding.Hops, now, towards'
+new = 'hold.Y, ReelEnding.Drops, now, towards'
+
+[[break]]
+name = "a half Block is a whole one"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'shape == BlockShape.Half ? 0.5f : 1f'
+new = '1f'
+
+[[break]]
+name = "a slope of the ceiling is floor"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+                case CellSide.Slope when isCeiling:
+'''
+new = ''
+
+[[break]]
+name = "only one of the two slopes of a ceiling"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'shape == BlockShape.CeilingRisesLeft || shape'
+new = 'shape'
+
+[[break]]
+name = "who is near is pushed away"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'far > ThreadLeft ? ThreadLeft / far : 1f'
+new = 'ThreadLeft / far'
+
+[[break]]
+name = "up to the ceiling"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'hold.X + x * part, hold.Y + y * part'
+new = 'hold.X, hold.Y'
+
+[[break]]
+name = "on the ground, up to the middle"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'hold.Y + from.Height / 2, ReelEnding.Lands'
+new = 'hold.Y, ReelEnding.Lands'
+
+[[break]]
+name = "on the ground they hop"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'ReelEnding.Lands, now)'
+new = 'ReelEnding.Hops, now)'
+
+[[break]]
+name = "never over"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'now >= Since + Reel.Longest - 1e-6'
+new = 'false'
+
+[[break]]
+name = "past the place"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'Math.Min(Reel.Speed, far / (float)seconds)'
+new = 'Reel.Speed'
+
+[[break]]
+name = "there already"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            if (far == 0f)
+                return (0f, 0f);
+'''
+new = ''
+
+[[break]]
+name = "a jump does not hop"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'why == ReelOver.Jumped || '
+new = ''
+
+[[break]]
+name = "a dash hops too"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'why == ReelOver.Jumped ||'
+new = 'why == ReelOver.Jumped || why == ReelOver.Dashed ||'
+
+[[break]]
+name = "every arrival hops"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'why == ReelOver.Arrived && Ending == ReelEnding.Hops'
+new = 'why == ReelOver.Arrived'
+
+[[break]]
+name = "to the left without a limit"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'Math.Max(-Reel.HopAcross, Math.Min(Reel.HopAcross, across))'
+new = 'Math.Min(Reel.HopAcross, across)'
+
+[[break]]
+name = "carried through the wall"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'return isAbove && !isOver'
+new = 'return !isOver'
+
+[[break]]
+name = "carried on and on"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'isAbove && !isOver && steers'
+new = 'isAbove && steers'
+
+[[break]]
+name = "carried against their will"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = ' && steers * towards >= 0'
+new = ''
+
+[[break]]
+name = "a hook carries them too"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '(player.Width / 2 + 0.5f))) >= 0;'
+new = '(player.Width / 2 + 0.5f))) > 0;'
+
+[[break]]
+name = "Blocks one after the other"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = 'to.To == ThreadTo.Block ? !flewToABlock'
+new = 'to.To == ThreadTo.Block ? true'
+
+[[break]]
+name = "the same hook again and again"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '!IsHook(to) || !to.Equals(last)'
+new = 'true'
+
+[[break]]
+name = "every hook only once"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '!IsHook(to) || !to.Equals(last)'
+new = '!IsHook(to) || last.IsNothing'
+
+[[break]]
+name = "a Block does not count"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+                flewToABlock = true;
+'''
+new = ''
+
+[[break]]
+name = "a Block between two flights to a hook"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+                flewToABlock = true;
+                last = default;
+'''
+new = '''
+                flewToABlock = true;
+'''
+
+[[break]]
+name = "a flight to a hook frees no Block"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            flewToABlock = false;
+            last = to;
+'''
+new = '''
+            last = to;
+'''
+
+[[break]]
+name = "a hook is forgotten"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            last = to;
+'''
+new = ''
+
+[[break]]
+name = "swinging from a Block frees"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            if (!IsHook(from))
+                return;
+'''
+new = ''
+
+[[break]]
+name = "swinging frees no Block"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+                return;
+            flewToABlock = false;
+            if (!from'''
+new = '''
+                return;
+            if (!from'''
+
+[[break]]
+name = "swinging from the same hook frees it"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            if (!from.Equals(last))
+                last = default;
+'''
+new = '''
+            last = default;
+'''
+
+[[break]]
+name = "swinging from another frees nothing"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            if (!from.Equals(last))
+                last = default;
+'''
+new = ''
+
+[[break]]
+name = "landing frees no hook"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            last = default;
+            flewToABlock = false;
+        }'''
+new = '''
+            flewToABlock = false;
+        }'''
+
+[[break]]
+name = "landing frees no Block"
+file = "game/Assets/Lantern/Rules/Reel.cs"
+old = '''
+            last = default;
+            flewToABlock = false;
+        }'''
+new = '''
+            last = default;
+        }'''
+
+[[break]]
+name = "less bronze"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'ItemKind.BellBronze, 24'
+new = 'ItemKind.BellBronze, 23'
+
+[[break]]
+name = "one weapon of his is missing"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'ItemKind.Doorknocker, ItemKind.SleepyBells'
+new = 'ItemKind.Doorknocker'
+
+[[break]]
+name = "he gives no Reel"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = ', remembered: ItemKind.Reel'
+new = ''
+
+[[break]]
+name = "the Reel is in the bag"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = '''
+                who.Gifts.GivesOnce(Remembered);
+'''
+new = '''
+                if (who.Gifts.GivesOnce(Remembered)) who.Receives(new Stack(Remembered, 1));
+'''
+
+[[break]]
+name = "the prize forgets it"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = '''
+            if (Remembered != ItemKind.None)
+                who.Gifts.GivesOnce(Remembered);
+'''
+new = ''
+
+[[break]]
+name = "nobody has it"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Gifts.Given.Contains(ItemKind.Reel)'
+new = 'false'
+
+[[break]]
+name = "one column aside"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = 'MemoryColumn = 13'
+new = 'MemoryColumn = 14'
+
+[[break]]
+name = "one wakes at it"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = '''
+            ObjectKind.MemoryLamp => false,
+'''
+new = ''
+
+[[break]]
+name = "it shines less"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12'
+new = 'ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 8'
+
+[[break]]
+name = "a thread takes it"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12'
+new = 'ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12, holdsThread: true'
+
+[[break]]
+name = "it is no shining head"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = '''
+Hold.Ground, shines: 12) { Head = PondHead.Shining }
+        };'''
+new = '''
+Hold.Ground, shines: 12)
+        };'''
+
+[[break]]
+name = "while he fights too"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+BossNow(Hush.Number)?.Phase == BossPhase.Fighting
+                || TouchedBy'''
+new = 'TouchedBy'
+
+[[break]]
+name = "any lamp gives it"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'objects[spot]?.Kind != ObjectKind.MemoryLamp'
+new = 'objects[spot] == null'
+
+[[break]]
+name = "from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+
+                || TouchedBy(seen).All(spot => objects[spot]?.Kind != ObjectKind.MemoryLamp)'''
+new = ''
+
+[[break]]
+name = "told again and again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'guest.Who.HasReel || BossNow'
+new = 'BossNow'
+
+[[break]]
+name = "their PC does not hear of it"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            guest.Who.Gifts.GivesOnce(ItemKind.Reel);
+            TellCharacter(guest);
+'''
+new = '''
+            guest.Who.Gifts.GivesOnce(ItemKind.Reel);
+'''
+
+[[break]]
+name = "nobody touches it"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                    TouchMemory(one.Value, seen);
+'''
+new = ''
+
+[[break]]
+name = "before he is beaten"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            if (!lasting.IsStillToLeave(Hush.Number))
+                return;
+            MakeRoom'''
+new = '''
+            if (objects[hall.Memory]?.Kind == ObjectKind.MemoryLamp)
+                return;
+            MakeRoom'''
+
+[[break]]
+name = "it is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            lasting.HasLeft(Hush.Number);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears of the lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            TellObjects(Chunk.Of(hall.Memory));
+'''
+new = ''
+
+[[break]]
+name = "the Block there is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                loose.Add(Item.Dug(block), spot);
+                world[spot]'''
+new = '                world[spot]'
+
+[[break]]
+name = "nobody hears of the Block"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                world[spot] = block.Dug();
+                TellChanged(spot, null);
+'''
+new = '''
+                world[spot] = block.Dug();
+'''
+
+[[break]]
+name = "what stood on it hangs in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                foreach (Drop drop in objects.LetGo(spot, loose))
+                    TellObjects(Chunk.Of(drop.Spot));
+            }
+            if (!('''
+new = '''
+            }
+            if (!('''
+
+[[break]]
+name = "what was in the chest is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                    loose.Add(it.Chest[place], spot);
+'''
+new = ''
+
+[[break]]
+name = "the last place of the chest"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+place < Chest.Places; place++)
+                if (!it.Chest[place]'''
+new = '''
+place < Chest.Places - 1; place++)
+                if (!it.Chest[place]'''
+
+[[break]]
+name = "an opened World has none"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (plan != null)
+                HushLeavesHisLamp(new HushHall(plan.Belfry));
+'''
+new = ''
+
+[[break]]
+name = "the chest is still there for whoever has it open"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            it.Chest?.TakeAway();
+'''
+new = ''
+
+[[break]]
+name = "what was in the chest is there twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                    it.Chest.Put(place, default);
+'''
+new = ''

@@ -360,6 +360,111 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual("1", Rubble());
         }
 
+        // Rubble in row 3 that was undercut and stayed, for something held it there.
+        private void Undercut(params WorldObject[] by)
+        {
+            In(Draw("...", "...", ".r.", ".#.", "...", "###"));
+            foreach (WorldObject it in by)
+                objects.Put(it);
+            Dig(1, 2);
+            Until(1);
+            Assert.AreEqual("3", Rubble(1));
+        }
+
+        private void TakeAllObjects()
+        {
+            Chunk chunk = Chunk.Of(At(0, 0));
+            objects.Unpack(chunk, new WorldObjects(world).Pack(chunk));
+            Assert.IsEmpty(objects.All);
+        }
+
+        [TestCase(ObjectKind.Cactus, 2)]
+        [TestCase(ObjectKind.Palm, 2)]
+        [TestCase(ObjectKind.Saltwort, 1)]
+        [TestCase(ObjectKind.Pot, 1)]
+        public void UndercutGroundFallsWhenWhatStoodOnItIsTaken(ObjectKind kind, int height)
+        {
+            Undercut(new WorldObject(kind, At(1, 4), height));
+            Assert.IsTrue(objects.UseUp(At(1, 4), kind));
+            Until(3);
+            Assert.AreEqual("1", Rubble(1));
+        }
+
+        [TestCase(ObjectKind.Cactus)]
+        [TestCase(ObjectKind.Palm)]
+        public void CutAboveItsFootItKeepsItsGround(ObjectKind kind)
+        {
+            Undercut(new WorldObject(kind, At(1, 4), 2));
+            Assert.IsTrue(objects.UseUp(At(1, 5), kind));
+            Until(3);
+            Assert.AreEqual("3", Rubble(1));
+            Assert.IsTrue(objects.UseUp(At(1, 4), kind));
+            Until(5);
+            Assert.AreEqual("1", Rubble(1));
+        }
+
+        [Test]
+        public void UndercutGroundFallsWhenAPlayersHookOnItIsTaken()
+        {
+            Undercut(new WorldObject(ItemKind.Hook, At(1, 4)));
+            TakeAllObjects();
+            Until(3);
+            Assert.AreEqual("1", Rubble(1));
+        }
+
+        [TestCase(ObjectKind.PipeMouth, 0)]
+        [TestCase(ObjectKind.PipeMouth, 2)]
+        [TestCase(ObjectKind.Hook, 0)]
+        public void UndercutGroundFallsWhenWhatItCarriedOnItsSideIsGone(ObjectKind kind, int x)
+        {
+            Undercut(new WorldObject(kind, At(x, 3)));
+            TakeAllObjects();
+            Until(3);
+            Assert.AreEqual("1", Rubble(1));
+        }
+
+        [Test]
+        public void UndercutGroundFallsWhenWhatLayInItIsTaken()
+        {
+            Undercut(new WorldObject(ObjectKind.Pot, At(1, 3)));
+            Assert.IsTrue(objects.UseUp(At(1, 3), ObjectKind.Pot));
+            Until(3);
+            Assert.AreEqual("1", Rubble(1));
+        }
+
+        [Test]
+        public void ItStaysAsLongAsSomethingElseHoldsIt()
+        {
+            Undercut(new WorldObject(ObjectKind.Pot, At(1, 4)), new WorldObject(ObjectKind.PipeMouth, At(0, 3)));
+            Assert.IsTrue(objects.UseUp(At(1, 4), ObjectKind.Pot));
+            Until(3);
+            Assert.AreEqual("3", Rubble(1));
+        }
+
+        [Test]
+        public void UnderAWideOneEachColumnFalls()
+        {
+            In(Draw("..", "rr", "##", "..", "##"));
+            objects.Put(new WorldObject(ItemKind.Table, At(0, 4)));
+            Dig(0, 2);
+            Dig(1, 2);
+            Until(1);
+            Assert.AreEqual(("3", "3"), (Rubble(0), Rubble(1)));
+            TakeAllObjects();
+            Until(3);
+            Assert.AreEqual(("1", "1"), (Rubble(0), Rubble(1)));
+        }
+
+        [Test]
+        public void WhatHungBesideItWithoutItsHelpGoesOnHanging()
+        {
+            In(Draw(".r", "#.", "..", "##"));
+            objects.Put(new WorldObject(ObjectKind.Pot, At(0, 3)));
+            Assert.IsTrue(objects.UseUp(At(0, 3), ObjectKind.Pot));
+            Until(3);
+            Assert.AreEqual("3", Rubble(1));
+        }
+
         // ---- A pipe mouth
 
         [Test]

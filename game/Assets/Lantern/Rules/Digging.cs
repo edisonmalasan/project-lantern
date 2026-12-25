@@ -56,7 +56,7 @@ namespace Lantern.Rules
         /// </summary>
         public static Refusal MayDig(World world, Spot spot, int pick, Body player, Predicate<Spot> isProtected = null) =>
             !player.Reaches(spot) ? Refusal.TooFar
-            : world[spot].Kind == BlockKind.Frame || isProtected != null && isProtected(spot) ? Refusal.Protected
+            : GroundOf(world[spot].Kind) == Ground.Shell || isProtected != null && isProtected(spot) ? Refusal.Protected
             : world[spot].Kind == BlockKind.None ? Refusal.NothingThere
             : !Opens(world[spot], pick) ? Refusal.PickTooWeak
             : Refusal.None;

@@ -627,3 +627,39 @@ old = '''
 '''
 new = '''
 '''
+
+[[break]]
+name = "cones come only from the foot"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = 'line.Falls(down, spot == foot, Rolls'
+new = 'line.Falls(down, true, Rolls'
+
+[[break]]
+name = "a fir has cones"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = ', new LootLine(ItemKind.FirCone, 1, 2, Odds.Always))'
+new = ')'
+
+[[break]]
+name = "up to two cones"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = 'ItemKind.FirCone, 1, 2,'
+new = 'ItemKind.FirCone, 1, 1,'
+
+[[break]]
+name = "a cactus is cut with an axe"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = 'ObjectKind.Cactus, GatherBy.Axe'
+new = 'ObjectKind.Cactus, GatherBy.Press'
+
+[[break]]
+name = "the Whitewood's chests are of stage 2"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = '"Whitewood", 2'
+new = '"Whitewood", 1'
+
+[[break]]
+name = "the Dunes have a row"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'LandKind.SingingDunes, new'
+new = 'LandKind.OpenSky, new'

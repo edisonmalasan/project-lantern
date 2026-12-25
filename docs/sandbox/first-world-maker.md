@@ -229,7 +229,7 @@ It never builds, never throws Poppers and never uses a friend.
 | C13 | full | Is hard stone or cold iron only at y ≤ 14? |
 | C14 | full | Brass 160 to 192 cells and cold iron 40 to 55? |
 | C15 | full | Are there 14 chambers, each 20 to 40 by 8 to 14, in its slot? |
-| C16 | full | Is every chamber floor and every ledge a round trip without digging? |
+| C16 | full | Is every chamber floor and every ledge a round trip without digging? Not asked of the four islands in the middle of the Great Cave: they catch who falls off its hooks |
 | C17 | full | Is every cell in the 2 rows above a chamber either stone or part of a way? |
 | C18 | full | Within 40 columns of x 200, reached without digging: 24 or more tree cells, 6 or more Scrap heaps, 4 or more glowbuds? |
 | C19 | full | Is there an entrance 15 to 40 columns from x 200? |
@@ -680,7 +680,7 @@ Step 3 reserves the crooked house, the pocket and the plot with the Belfry; step
 
 ### Checks
 
-C01 to C24 and C61 are asked with this recipe's numbers (C07 stays 24 brass within 60; C13 is y ≤ 38; C15 is 60 chambers; C20 is 8 stretches, 16 beds, 48 mouths in 16 chambers). New:
+C01 to C24 and C61 are asked with this recipe's numbers (C07 stays 24 brass within 60; C13 is y ≤ 38; C14 leaves out the brass of the Mother Lode; C15 is 60 chambers, where the Great Cave counts as four and the Old Mine as two; C20 is 8 stretches, 16 beds, 48 mouths in 16 chambers). New:
 
 | No. | Question (yes passes) |
 |---|---|
@@ -689,6 +689,8 @@ C01 to C24 and C61 are asked with this recipe's numbers (C07 stays 24 brass with
 | C63 | Is there exactly one `C`, at (400, 182), in its 1 × 2 pocket? **Without digging the walker cannot reach them; digging, they can, and get back to the start** |
 | C64 | Is there exactly one `Q`, in a cellar as drawn? Without digging, can the walker stand outside the door and come back, and **not** reach Peg? Digging, can they reach Peg and come back? |
 | C65 | Does the World hold, for four players: 510 brass ore, 177 tree cells, 65 lampcaps, 6 beds, 30 flat stones? |
+| C66 | Is every land that land, wherever somebody stands more than 32 columns from the next one, with a tenth more Blocks than it needs? [Slice 2b-5](ticket-lands-maker.md#the-slices) |
+| C67 | Does it have one ice hall, one tomb, one Great Cave, one Old Mine and one room of the Mother Lode, each [as drawn](ticket-great-places.md), but for the ways into them? |
 
 "Reach" is section 3's: standing at most one column away, in the row or the one below.
 

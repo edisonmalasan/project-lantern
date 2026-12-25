@@ -48,8 +48,8 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(new Spot(400, 191), plan.Start, of);
             Assert.AreEqual(plan.Start, Only(plan, FindKind.Start), of);
-            Spot lamp = Only(plan, FindKind.Lamp);
-            Assert.AreEqual(191, lamp.Y, of);
+            // The other lit one is in the Lamplighter's Room.
+            Spot lamp = plan.Finds.Single(find => find.Kind == FindKind.Lamp && find.Spot.Y == 191).Spot;
             // To the other side than the Belfry.
             Assert.That((lamp.X - 400) * (left ? 1 : -1), Is.InRange(3, 6), of);
 
@@ -57,14 +57,16 @@ namespace Lantern.Tests.Rules
             foreach (Area area in new[] { plan.Belfry, StartZone, Pocket })
                 CollectionAssert.Contains(plan.Reserved.Select(one => one.ToString()), area.ToString(), of);
 
-            // Nothing else stands in it yet: the sides are free for their lands, and the Long Meadow has its ground only.
-            var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook };
-            foreach (Find find in plan.Finds)
+            // What stands in the Long Meadow is MeadowPlacesTests', what stands at the sides is SidePiecesTests' and SidePlantsTests', and the
+            // chambers below row 177 are CityChambersTests'.
+            var atTheSides = new[]
             {
-                CollectionAssert.Contains(kinds, find.Kind, of);
-                if (find.Kind == FindKind.Hook)
-                    Assert.IsTrue(plan.Belfry.Contains(find.Spot), $"{of}: {find}");
-            }
+                FindKind.ScrapHeap, FindKind.Hook, FindKind.Pot, FindKind.Chest,
+                FindKind.Fir, FindKind.Palm, FindKind.Cactus, FindKind.FrostMint, FindKind.Saltwort
+            };
+            foreach (Find find in plan.Finds)
+                if (find.Spot.Y >= 177 && !atTheSides.Contains(find.Kind))
+                    Assert.That(find.Spot.X, Is.InRange(208, 591), $"{of}: {find}");
 
             CheckGround(world, plan, of);
 
@@ -77,26 +79,44 @@ namespace Lantern.Tests.Rules
 
         private static void CheckGround(World world, WorldPlan plan, string of)
         {
-            Assert.IsTrue(Enumerable.Range(0, 800).All(x => x >= 208 && x <= 591 || plan.Surface[x] == 190), of);
+            // The pieces of the side lands stand in columns 14 to 199, and as far from the other end.
+            Assert.IsTrue(Enumerable.Range(0, 800).All(x => x >= 14 && x < 200 || x >= 208 && x < 592 || x >= 600 && x < 786 || plan.Surface[x] == 190), of);
             Assert.IsTrue(plan.LayerBorder.All(row => row >= 157 && row <= 163), of);
+            // Chambers with a notch here and there in their side walls, and the ways between them.
+            var cut = new HashSet<Spot>(plan.Chambers.SelectMany(chamber => SpotsOf(chamber.Inside.Around(1, 0)))
+                .Concat(plan.Ways.SelectMany(way => SpotsOf(way.Space)))
+                // The basins of a dry lake are up to 3 deep.
+                .Concat(plan.Chambers.Where(chamber => chamber.Kind == ChamberKind.DryLake)
+                    .SelectMany(chamber => SpotsOf(new Area(chamber.Inside.X, chamber.Floor - 3, chamber.Inside.Width, 3))))
+                // Peg's cellar, which CityChambersTests knows.
+                .Concat(plan.Reserved.Where(area => area.Width == 12 && area.Height == 8).SelectMany(SpotsOf)));
+            cut.UnionWith(GreatPlacesTests.WholesOf(world, plan).SelectMany(SpotsOf));
             string wrong = null;
             foreach (Spot spot in SpotsOf(new Area(0, 0, 800, 240)))
             {
                 // The ground of the Meadow is MeadowGroundTests', but for Crumb's pocket.
                 bool isMeadow = spot.X >= 208 && spot.X <= 591 && spot.Y >= 177;
-                if (plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot))
+                // The sides and their borders are SideGroundTests'.
+                bool isSide = (spot.X < 216 || spot.X >= 584) && spot.X >= 2 && spot.X < 798 && spot.Y >= 108 && spot.Y <= 190;
+                bool isPiece = spot.Y > 190 && (spot.X >= 14 && spot.X < 200 || spot.X >= 600 && spot.X < 786);
+                if (isSide || isPiece || plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot) || cut.Contains(spot))
                     continue;
                 Block block = world[spot];
+                // Loose ground and ores in the stone are CityGroundTests'.
+                BlockKind kind = block.Kind == BlockKind.Silt || block.Kind == BlockKind.Rubble || block.Kind == BlockKind.BrassOre ? BlockKind.Stone
+                    : block.Kind == BlockKind.ColdIronOre ? BlockKind.HardStone : block.Kind;
                 bool isEdge = spot.X < 2 || spot.X >= 798 || spot.Y < 2;
                 bool fits = isEdge ? block.Kind == BlockKind.Frame
                     : spot.Y > 190 ? block.Kind == BlockKind.None && block.Wall == WallKind.None
                     : block.Wall == WallKind.Stone && (spot.Equals(Crumb) || spot.Equals(Above) ? block.Kind == BlockKind.None
                         : Pocket.Contains(spot) ? block.Kind == BlockKind.MeadowSoil
                         // The hard band is 30 to 38, column by column.
-                        : spot.Y <= 30 ? block.Kind == BlockKind.HardStone
-                        : spot.Y > 38 ? block.Kind == BlockKind.Stone
-                        : block.Kind == BlockKind.HardStone || block.Kind == BlockKind.Stone);
-                if (!fits || block.Shape != BlockShape.Full)
+                        : spot.Y <= 30 ? kind == BlockKind.HardStone
+                        : spot.Y > 38 ? kind == BlockKind.Stone
+                        : kind == BlockKind.HardStone || kind == BlockKind.Stone);
+                // A corner of a ceiling may be cut: CityChecksTests.
+                bool isCorner = block.Shape == BlockShape.CeilingRisesLeft || block.Shape == BlockShape.CeilingRisesRight;
+                if (!fits || block.Shape != BlockShape.Full && !isCorner)
                 {
                     wrong = $"{of}: {block.Kind}, wall {block.Wall}, {block.Shape} at {spot}";
                     break;
@@ -163,6 +183,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ObjectKind.Crumb, opened.Objects[Crumb]?.Kind);
             Assert.AreSame(opened.Objects[Crumb], opened.Objects[Above], "Crumb is two high.");
             Assert.IsTrue(opened.Objects.IsProtected(new Spot(400, 181)), "Nobody digs the ground from under Crumb.");
+            // Everything that lies or grows in it, firs and cacti too.
+            CollectionAssert.AreEqual(made.Plan.Finds.Select(find => find.ToString()), opened.Plan.Finds.Select(find => find.ToString()));
         }
     }
 }

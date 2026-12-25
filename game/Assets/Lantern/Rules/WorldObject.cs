@@ -8,7 +8,7 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class WorldObject
     {
-        /// <summary>The World maker's trees have at most 7. It keeps a broken file from filling the memory.</summary>
+        /// <summary>The World maker's trees have at most 12. It keeps a broken file from filling the memory.</summary>
         internal const int HighestTree = 32;
 
         public readonly ObjectKind Kind;
@@ -32,7 +32,7 @@ namespace Lantern.Rules
         /// <summary>Only a door opens.</summary>
         public bool IsOpen { get; internal set; }
 
-        /// <summary>An object of the World maker's. The height is asked only for a tree.</summary>
+        /// <summary>An object of the World maker's. The height is asked only for a tree or a cactus.</summary>
         public WorldObject(ObjectKind kind, Spot spot, int height = 1) : this(kind, spot, null, height, Guid.Empty) { }
 
         /// <summary>What a player puts down with this Thing.</summary>
@@ -41,12 +41,12 @@ namespace Lantern.Rules
         private WorldObject(ObjectKind kind, Spot spot, Thing thing, int height, Guid placedBy)
         {
             ObjectType type = ObjectType.Of(kind);
-            if (height < 1 || height > HighestTree || kind != ObjectKind.Tree && height != 1)
-                throw new ArgumentOutOfRangeException(nameof(height), height, $"A tree is 1 to {HighestTree} high, and nothing else has a height of its own.");
+            if (height < 1 || height > HighestTree || !type.IsAsHighAsMade && height != 1)
+                throw new ArgumentOutOfRangeException(nameof(height), height, $"A tree or a cactus is 1 to {HighestTree} high, and nothing else has a height of its own.");
             Kind = kind;
             Spot = spot;
             Thing = thing;
-            Height = kind == ObjectKind.Tree ? height : type.Height;
+            Height = type.IsAsHighAsMade ? height : type.Height;
             if (kind == ObjectKind.Chest)
             {
                 Chest = new Chest();

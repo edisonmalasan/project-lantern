@@ -8,13 +8,20 @@ namespace Lantern.Rules
     /// Asks of a finished World whether it can be played: docs/sandbox/first-world-maker.md, section 3, checks C01 to
     /// C21. C22 to C24 are about many Worlds, and belong to the tests and to tools/world.py.
     /// </summary>
-    public sealed class WorldCheck
+    public sealed partial class WorldCheck
     {
         private readonly World world;
         private readonly WorldPlan plan;
         private readonly WorldRecipe recipe;
         private readonly Walk walking, digging;
         private readonly List<string> failures = new List<string>();
+        // Of the drawn pieces of the side lands: the row of the ground in each of their columns, and where their frame is.
+        private readonly Dictionary<int, int> drawnSurface = new Dictionary<int, int>();
+        private readonly HashSet<Spot> drawnFrame = new HashSet<Spot>();
+        // The room of the Mother Lode with its frame. Empty in the first World.
+        private readonly Area lode;
+        // The pot in the Leaning Tower's niche: two friends reach it, one hanging from the other.
+        private readonly HashSet<Spot> onlyForTwo = new HashSet<Spot>();
 
         /// <summary>One line for each check that failed, beginning with its number. Empty for a good World.</summary>
         public static IReadOnlyList<string> Failures(World world, WorldPlan plan, WorldRecipe recipe)
@@ -32,6 +39,31 @@ namespace Lantern.Rules
             var walker = new Walker(world, plan.Finds);
             walking = walker.From(plan.Start, digs: false);
             digging = walker.From(plan.Start, digs: true);
+            if (IsLarger)
+            {
+                stallPlot = WorldMaker.StallPlotIn(PartOf(MeadowKind.StallPlot), recipe.FlatRow);
+                crookedHouse = WorldMaker.CrookedHouseIn(PartOf(MeadowKind.CrookedHouse), recipe.FlatRow);
+                foreach ((_, SidePart part, SideDrawing drawing, int x, int i) in WorldMaker.DrawnColumns(SideLayout.Draw(plan.Seed, plan.Attempt)))
+                {
+                    drawnSurface.Add(x, recipe.FlatRow + drawing.SurfaceAt(i));
+                    for (int rise = drawing.Low; rise <= drawing.High; rise++)
+                    {
+                        if (drawing.At(i, rise) == 'E')
+                            drawnFrame.Add(new Spot(x, recipe.FlatRow + rise));
+                        if (drawing.At(i, rise) == 'p' && part.Kind == SideKind.LeaningTower)
+                            onlyForTwo.Add(new Spot(x, recipe.FlatRow + rise));
+                    }
+                }
+                if (plan.Chambers.Find(chamber => chamber.Kind == ChamberKind.MotherLode) is Chamber cave)
+                {
+                    GreatPlace place = GreatPlace.Of(new[] { cave }, isFlipped: false, recipe.SlotColumns);
+                    lode = place.Whole;
+                    // Its frame is the same either way round.
+                    foreach ((Spot spot, char letter) in place.Cells())
+                        if (letter == 'E')
+                            drawnFrame.Add(spot);
+                }
+            }
         }
 
         private void AskAll()
@@ -59,6 +91,8 @@ namespace Lantern.Rules
             Ask("C19", EntranceNear());
             Ask("C20", RoomForMobs());
             Ask("C21", CutCorners());
+            if (IsLarger)
+                AskOfALargerWorld();
         }
 
         private void Ask(string number, string fault)
@@ -91,7 +125,7 @@ namespace Lantern.Rules
                 bool isFrame = world[spot].Kind == BlockKind.Frame;
                 if (isEdge && !isFrame)
                     return $"the edge is open at {spot}";
-                if (!isEdge && isFrame && !plan.Belfry.Contains(spot))
+                if (!isEdge && isFrame && !plan.Belfry.Contains(spot) && !crookedHouse.Contains(spot) && !drawnFrame.Contains(spot))
                     return $"a frame at {spot}, where none belongs";
             }
             return null;
@@ -109,8 +143,13 @@ namespace Lantern.Rules
         {
             foreach (KeyValuePair<FindKind, Amount> wanted in recipe.Finds)
             {
+                // Of a larger World's trees only the timber counts: C65.
+                if (IsLarger && wanted.Key == FindKind.Tree)
+                    continue;
                 int count = FindsOf(wanted.Key).Count();
-                if (!wanted.Value.Contains(count))
+                // So many lampcaps in each Cellar.
+                int times = wanted.Key == FindKind.Lampcap ? recipe.Cellars : 1;
+                if (count < wanted.Value.Least * times || count > wanted.Value.Most * times)
                     return $"{count} of {wanted.Key}, not {wanted.Value}";
             }
             return null;
@@ -139,9 +178,25 @@ namespace Lantern.Rules
                         return $"{find} is where something else is";
                 }
             foreach (Find find in plan.Finds)
-                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsAtHand(find))
+                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsHidden(find.Kind) && !IsAtHand(find) && !IsUnderClearIce(find) && !onlyForTwo.Contains(find.Spot))
                     return $"no way to {find} and back";
             return null;
+        }
+
+        // C63 and C64 ask for the way to these.
+        private static bool IsHidden(FindKind kind) => kind == FindKind.Crumb || kind == FindKind.Peg;
+
+        // Only the Summer Beetle's warmth opens it. Then one drops in and climbs out again.
+        private bool IsUnderClearIce(Find find)
+        {
+            const int DeepestNiche = 3;
+            for (int up = 1; up <= DeepestNiche; up++)
+            {
+                var over = new Spot(find.Spot.X, find.Spot.Y + up);
+                if (world[over].Kind != BlockKind.None)
+                    return world[over].Kind == BlockKind.ClearIce && walking.ReachesAndReturns(new Spot(over.X, over.Y + 1));
+            }
+            return false;
         }
 
         /// <summary>The walker stands at most one column away, in the same row or the one below, and comes home again.</summary>
@@ -179,7 +234,10 @@ namespace Lantern.Rules
         private string SurfaceLine()
         {
             for (int x = 0; x < world.Width; x++)
-                if (!recipe.SurfaceRows.Contains(plan.Surface[x]) || x > 0 && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep)
+                if (drawnSurface.TryGetValue(x, out int drawn) ? plan.Surface[x] != drawn
+                    : !recipe.SurfaceRows.Contains(plan.Surface[x])
+                        // Every piece begins as high as the ground beside it, but for the cliffs at Neverback's run.
+                        || x > 0 && !drawnSurface.ContainsKey(x - 1) && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep)
                     return $"the ground at column {x} is too high, too low or too steep";
             return null;
         }
@@ -211,6 +269,9 @@ namespace Lantern.Rules
                     return $"the Belfry is not as drawn at {spot}";
             }
             int wall = belfry.X > plan.Start.X ? belfry.X - plan.Start.X : plan.Start.X - belfry.Right;
+            // Mirrored in an even width it stands one further from the start.
+            if (IsLarger && belfry.X < plan.Start.X)
+                wall--;
             return belfry.Y == recipe.FlatRow - 1 && recipe.BelfryFromStart.Contains(wall) ? null : $"the Belfry stands {wall} from the start";
         }
 
@@ -224,24 +285,30 @@ namespace Lantern.Rules
 
         private string OreAmounts()
         {
-            int brass = Spots.Count(spot => world[spot].Kind == BlockKind.BrassOre);
+            // What the Mother Lode has comes on top.
+            int brass = Spots.Count(spot => world[spot].Kind == BlockKind.BrassOre && !lode.Contains(spot));
             int iron = Spots.Count(spot => world[spot].Kind == BlockKind.ColdIronOre);
             return recipe.Brass.Contains(brass) && recipe.ColdIron.Contains(iron) ? null : $"{brass} brass and {iron} cold iron";
         }
 
         private string ChamberSizes()
         {
-            int wanted = 2 * recipe.SlotColumns - 2;
-            if (OpenChambers.Count() != wanted)
-                return $"{OpenChambers.Count()} chambers, not {wanted}";
+            int wanted = recipe.SlotRows.Length * recipe.SlotColumns - recipe.Cellars - 1;
+            // The Mother Lode is under one, in place of none.
+            int there = OpenChambers.Count(chamber => chamber.Kind != ChamberKind.MotherLode);
+            if (there != wanted)
+                return $"{there} chambers, not {wanted}";
             foreach (Chamber chamber in OpenChambers)
             {
+                // C67 holds it to its drawing.
+                if (chamber.IsGreatPlace)
+                    continue;
                 Area inside = chamber.Inside;
                 int slot = recipe.FirstSlot + chamber.Slot * recipe.SlotWidth;
-                Amount rows = chamber.IsUpper ? recipe.UpperRows : recipe.LowerRows;
+                int row = recipe.SlotRowOf(chamber);
                 if (!recipe.ChamberWidth.Contains(inside.Width) || !recipe.ChamberHeight.Contains(inside.Height)
                     || inside.X < slot + recipe.SlotMargin || inside.Right >= slot + recipe.SlotWidth - recipe.SlotMargin
-                    || inside.Y < rows.Least || inside.Top > rows.Most)
+                    || row < 0 || inside.Top > recipe.SlotRows[row].Most)
                     return $"the chamber {inside} has a wrong size or place";
             }
             return null;
@@ -250,18 +317,53 @@ namespace Lantern.Rules
         private string WaysToFloorsAndLedges()
         {
             foreach (Chamber chamber in plan.Chambers)
-                foreach (Area floor in chamber.Ledges.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1)))
-                    foreach (Spot spot in SpotsOf(floor))
-                        if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))
-                            return $"no way to stand on {spot} and back";
+            {
+                // The upper chambers of the Great Cave are over the lower ones.
+                int floors = chamber.Kind == ChamberKind.GreatCave && recipe.SlotRowOf(chamber) > 0 ? 0 : chamber.Inside.Width;
+                IEnumerable<Spot> floor = Enumerable.Range(chamber.Inside.X, floors).Select(x => FloorOf(chamber, x));
+                foreach (Spot spot in chamber.Ledges.Where(ledge => !IsAnIsland(chamber, ledge)).SelectMany(SpotsOf).Concat(floor))
+                    if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))
+                        return $"no way to stand on {spot} and back";
+            }
             return null;
         }
 
+        // One of the four in the middle of the Great Cave. They catch who falls off its line of hooks, and the walker does not go
+        // from hook to hook. From there it is only down to the floor.
+        private bool IsAnIsland(Chamber chamber, Area ledge)
+        {
+            if (chamber.Kind != ChamberKind.GreatCave)
+                return false;
+            // The stair at each side wall.
+            const int StairWidth = 10;
+            List<Chamber> cave = plan.Chambers.FindAll(one => one.Kind == ChamberKind.GreatCave);
+            return ledge.X - cave.Min(one => one.Inside.X) >= StairWidth && cave.Max(one => one.Inside.Right) - ledge.Right >= StairWidth;
+        }
+
+        // The Block one stands on in a column of a chamber: on top of what stands on its floor, or in a dip.
+        private Spot FloorOf(Chamber chamber, int x)
+        {
+            const int DeepestDip = 4;
+            int y = chamber.Floor - 1;
+            // Only a kind puts something there.
+            if (chamber.Kind == ChamberKind.None)
+                return new Spot(x, y);
+            while (y < chamber.Inside.Top && world[new Spot(x, y + 1)].IsSolid)
+                y++;
+            while (y > chamber.Floor - 1 - DeepestDip && !world[new Spot(x, y)].CarriesFeet)
+                y--;
+            return new Spot(x, y);
+        }
+
+        // Stone, or the firm ground of a side land. No ore, which somebody takes out.
+        private static bool IsRoof(BlockKind kind) =>
+            kind == BlockKind.Stone || kind == BlockKind.FrozenSoil || kind == BlockKind.Ice || kind == BlockKind.Sandstone;
+
         private string RoofsOfChambers()
         {
-            foreach (Chamber chamber in plan.Chambers)
+            foreach (Chamber chamber in plan.Chambers.Where(chamber => !chamber.IsGreatPlace))
                 foreach (Spot spot in SpotsOf(new Area(chamber.Inside.X, chamber.Inside.Top + 1, chamber.Inside.Width, 2)))
-                    if (world[spot].Kind != BlockKind.Stone && !plan.Ways.Exists(way => way.Space.Contains(spot)))
+                    if (!IsRoof(world[spot].Kind) && !plan.Ways.Exists(way => way.Space.Contains(spot)))
                         return $"the roof over {chamber.Inside} is not whole at {spot}";
             return null;
         }

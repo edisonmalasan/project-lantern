@@ -318,6 +318,8 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 
 **What Crumb pays for one:** a Mob's or a found material half an M, ore, bars and plants a third, ground nothing. In stage 2 that is 3 and 2 coins. Everything else a fifth of its price. Boss pieces, hour metal and things of a Quest cannot be sold.
 
+**Crumb's counter, step 2.** Sell one or the whole pile. Only a swap needs three of one material, all from the chosen pile. A swap is final. Each player can buy back their own sales as whole piles for exactly what Crumb paid until they close the shop. If a hit on either of them closes it, keep that player's list for 60 seconds to reopen it. Close it by choice and the list goes away at once.
+
 **Can coins leave anybody stuck in step 2? No.** Nothing that you need to go on is only for sale: doors, furniture and lamp oil can all be made or found, and Mobs drop coins without end. Only paint, the Rest potion and the Washing Line cost coins and nothing else. The dearest, the Washing Line, is 60 Mobs' worth, about 12 minutes of mixed play by the guess above.
 
 ### Who sells what, steps 5 to 8
@@ -425,7 +427,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 | Who | What you do | Done when | You get |
 |---|---|---|---|
 | **Crumb** | Hand on the bun: carry it to Peg | Peg has it. If it is cold (after 5 minutes), Crumb gives you another | 2 Rest potions, 10 M |
-| **Peg** | Hang the door | A door stands in the frame that Peg marks in Peg's own room | 3 pots of paint, 10 M |
+| **Peg** | Hang the door | Any door stands in the frame that Peg marks in Peg's own room | 3 pots of paint, 10 M |
 | **Dot** | Deliver the last letter | You stand at the door it names, 150 Blocks or more away, in another Biome | Notice board, 10 M |
 | **Hem** | The second sleeve | 6 felt and 1 thread wax brought | One Outfit piece of your choice |
 | **Pling** | The rest of the song | You strike five glass chimes in the Belfry in the order Pling hums them. A wrong one starts again | One change of Tuning, free |
@@ -589,12 +591,12 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Workbench:* **Planter** (4 timber, 1 seed, 2 rubble).
 - *Later, step 5, By hand:* **Handful of silt** (1 silt).
 - *Later, step 5, Workbench:* **Shelf** (6 timber); **Bench (to sit on)** (6 timber); **Desk** (10 timber); **Wardrobe** (14 timber); **Candle** → 2 (2 candle wax); **Timber lamp** (1 lamp, 4 timber); **Wax furniture (each piece)** (4 candle wax).
-- *Later, step 5, Workbench:* **Glow reed** → 6 (1 glowbud, 1 glass); **Tin Pot lamp cage** (6 Scrap); **Tin Pot coat** (10 Scrap, 2 felt); **Tin Pot boots** (6 Scrap); **Street Fire** (6 timber, 2 Scrap, 1 lamp oil); **Lit Window** (4 glass, 1 lamp, 4 glowbuds); **Sun Pot** (1 planter, 3 glowbuds).
+- *Later, step 5, Workbench:* **Glow reed** → 6 (1 glowbud, 1 glass); **Tin Pot brow plate** (6 Scrap); **Tin Pot coat** (10 Scrap, 2 felt); **Tin Pot boots** (6 Scrap); **Street Fire** (6 timber, 2 Scrap, 1 lamp oil); **Lit Window** (4 glass, 1 lamp, 4 glowbuds); **Sun Pot** (1 planter, 3 glowbuds).
 - *Later, step 5, Workbench:* **Memorial lamp** (4 stone, 1 lamp).
 
 **Stage 2**
 
-- *Forge 2:* **Lamplighter lamp cage** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
+- *Forge 2:* **Lamplighter brow plate** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
 - *Workbench:* **Big Spoon** (6 cactus, 8 raw sandstone, 2 timber); **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
 - *Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Rug, curtain or flag** (3 felt, 2 moth thread); **Dark green dye** → 2 (1 patina, 1 thread wax).
 - *By hand:* **Spool (one Long Thread from anywhere)** (1 thread wax, 1 lamp oil).
@@ -604,10 +606,10 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 6, Workbench:* **Pot of paint (30 Blocks in the colour of the dye)** (1 dye, 2 silt).
 - *Later, step 6, Sewing Table:* **Butter dye** → 2 (1 thread wax, 1 glowbud); **Biscuit dye** → 2 (1 thread wax, 1 timber); **Mustard dye** → 2 (1 thread wax, 1 lamp oil); **Pear dye** → 2 (1 thread wax, 1 seed); **Pond dye** → 2 (1 thread wax, 1 sea glass); **Slate dye** → 2 (1 thread wax, 1 stone); **Cocoa dye** → 2 (1 thread wax, 1 brick); **Ash dye** → 2 (1 thread wax, 1 rubble).
 - *Later, step 8, Stove:* **Egg in a Cup** → 2 (2 seeds, 1 lampcap); **Cucumber Bread** → 2 (2 glowbuds, 1 siltweed); **Nut Loaf** → 2 (3 seeds, 1 lampcap).
-- *Later, step 5, Forge 2:* **Brass pick** (10 brass bars, 4 timber); **Lamplighter cage, Steel** (10 brass bars, 10 snipper iron); **Lamplighter cage, Shot** (10 brass bars, 10 lead pipes); **Lamplighter cage, Spark** (10 brass bars, 10 candle wax); **Lamplighter cage, Flock** (10 brass bars, 10 buttons).
+- *Later, step 5, Forge 2:* **Brass pick** (10 brass bars, 4 timber); **Lamplighter brow plate, Steel** (10 brass bars, 10 snipper iron); **Lamplighter brow plate, Shot** (10 brass bars, 10 lead pipes); **Lamplighter brow plate, Spark** (10 brass bars, 10 candle wax); **Lamplighter brow plate, Flock** (10 brass bars, 10 buttons).
 - *Later, step 5, Workbench:* **Waxed Popper (any size)** (1 Popper, 1 thread wax); **Stuffed Popper (any size)** (1 Popper, 10 silt); **Quiet Popper (any size)** (1 Popper, 1 felt); **Waxed glow reed** → 6 (6 glow reeds, 1 thread wax); **Folding Yard** (4 timber, 1 brass bar); **Washing Cord** (2 moth thread, 4 timber); **Buzz Button** (12 buttons, 2 moth thread); **Coat Hanger** (10 Scrap, 10 felt); **Drinking Straw** (1 lead pipe, 4 siltweed).
 - *Later, step 6, Workbench:* **Thirsty Popper (any size)** (1 Popper, 3 felt); **Ship's furniture (each piece)** (6 wet planks, 1 snipper iron).
-- *Later, step 5, Sewing Table:* **Cellar cage (or the metal of your stage)** (8 brass bars, 10 felt); **Cellar coat** (10 snipper iron); **Cellar boots** (10 lead pipes); **Pier cage (or the metal of your stage)** (8 brass bars, 10 thread wax); **Pier coat** (20 siltweed); **Scaffold cage (or the metal of your stage)** (8 brass bars, 20 timber); **Scaffold coat** (10 rope shots); **Scaffold boots** (10 buttons).
+- *Later, step 5, Sewing Table:* **Cellar brow plate (or the metal of your stage)** (8 brass bars, 10 felt); **Cellar coat** (10 snipper iron); **Cellar boots** (10 lead pipes); **Pier brow plate (or the metal of your stage)** (8 brass bars, 10 thread wax); **Pier coat** (20 siltweed); **Scaffold brow plate (or the metal of your stage)** (8 brass bars, 20 timber); **Scaffold coat** (10 rope shots); **Scaffold boots** (10 buttons).
 - *Later, step 7, Sewing Table:* **Garden coat** (10 seeds).
 - *Later, step 5, Brewing Shelf:* **Full Lamp potion** → 2 (2 glass, 3 lampcaps, 1 silt pearl); **Prickly potion** → 2 (2 glass, 2 snipper iron, 1 button); **Thin Smoke potion** → 2 (2 glass, 1 Hush dust or patina, 2 siltweed); **Good Eyes potion** → 2 (2 glass, 1 glowbud, 1 moth thread); **Builder's potion** → 2 (2 glass, 1 lampcap, 1 brick, 1 thread wax); **Light potion** → 2 (2 glass, 2 glowbuds, 1 lamp oil).
 - *Later, step 5, Stove:* **Cake (12 slices)** (6 glowbuds, 4 lampcaps, 1 silt pearl).
@@ -618,7 +620,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 3**
 
-- *Forge 3:* **Boiler Suit lamp cage** (10 cold iron, 10 cogs); **Boiler Suit coat** (10 cold iron, 10 lead pipes); **Boiler Suit boots** (10 cold iron, 40 oil); **House of Candles** (20 candle wax, 8 cold iron, 3 gems).
+- *Forge 3:* **Boiler Suit brow plate** (10 cold iron, 10 cogs); **Boiler Suit coat** (10 cold iron, 10 lead pipes); **Boiler Suit boots** (10 cold iron, 40 oil); **House of Candles** (20 candle wax, 8 cold iron, 3 gems).
 - *Workbench:* **Singing Tower** (1 music box, 6 cold iron, 10 lampcaps); **Clock Bench** (10 timber, 4 cogs, 4 cold iron); **Slick shot** → 10 (1 oil); **Frost shot** → 10 (1 Ice Block); **Wax shot** → 10 (2 candle wax); **Splinter shot** → 10 (3 glass); **Notice board** (4 stamps, 6 timber); **Great lamp** (3 keepsakes, 10 glass, 6 cold iron); **Rails** → 20 (10 old rails, 5 timber); **Movers' furniture (each piece)** (1 Movers' paper, 6 timber); **Games Post** (10 timber, 2 stamps, 2 paper wings); **Gem window** (2 gems, 6 glass); **Ribbon gauge (speed)** (2 cold iron, 2 paper wings); **Chalk Marks (how many you beat)** (2 cold iron, 4 buttons).
 - *Clock Bench:* **Soft Collar** (3 clapper leather, 4 cold iron); **Lever, pressure plate or shutter Block** → 2 (1 cog, 1 cold iron); **Brass pin (turns a wire)** → 4 (1 brass bar); **Ticker, spring plate or trip thread** (2 cogs, 1 spring, 1 cold iron); **Pin organ or steam valve** (4 lead pipes, 2 cogs); **Pump and pipes** (6 lead pipes, 4 cogs, 1 oil); **Cart** (4 wheel parts, 6 cold iron); **Hush trap (holds what steps on it for a moment)** (3 Hush dust, 2 cogs); **Weak floor (gives way under whoever stands on it, grows back)** → 4 (1 patina, 1 cog, 1 brass bar); **Drop magnet (pulls finds to you)** (12 magnet iron, 6 cold iron); **Unmaking basin** (4 undo water, 10 stone); **Oilskin** (10 oil, 6 felt, 4 cold iron); **Spring trap** (2 springs, 1 cog).
 - *Sewing Table:* **Outfit piece** (1 odd glove, 6 felt).
@@ -636,7 +638,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 8, Stove:* **Green Soup** → 2 (2 siltweed, 1 saltwort); **Honey Tea** → 2 (2 glowbuds, 1 frost mint); **Cloudy Lemon** → 2 (2 glowbuds, 1 Ice Block); **Lampcap Pie** → 2 (4 lampcaps, 1 saltwort); **Leek Soup** → 2 (3 siltweed, 1 frost mint).
 - *Later, step 5, Workbench:* **Sapling Popgun** (4 lead pipes, 1 spring, 6 timber); **Hopping Popper (any size)** → 3 (3 Poppers, 1 spring); **Hopping glow reed** → 6 (6 glow reeds, 1 spring); **Finding glow reed** → 6 (6 glow reeds, 1 gem); **Dipping Tray** (6 glass, 6 cold iron, 1 bucket); **Gem Lamp (the cut of the gems decides which of the four)** (8 brass bars or cold iron, 4 gems, 1 glass); **Umbrella Stand** (4 cold iron, 1 claim ticket); **Sharp Wheel** (20 stone, 4 cold iron); **Button Tin** (10 buttons, 4 cold iron); **Roll Call** (8 timber, 4 cogs, 2 stamps); **Dance furniture (each piece)** (4 marble).
 - *Later, step 6, Workbench:* **Frost Popper (any size)** (1 Popper, 1 Ice Block).
-- *Later, step 5, Forge 3:* **Boiler Suit cage, Shot** (10 cold iron, 10 springs); **Boiler Suit cage, Spark** (10 cold iron, 40 lamp oil); **Boiler Suit cage, Flock** (10 cold iron, 10 stamps); **String of Lamps** (6 paper lanterns, 8 cold iron); **Plumb Bob** (8 cold iron, 3 lead pipes, 1 thread wax); **Back Stove** (10 cold iron, 1 stove).
+- *Later, step 5, Forge 3:* **Boiler Suit brow plate, Shot** (10 cold iron, 10 springs); **Boiler Suit brow plate, Spark** (10 cold iron, 40 lamp oil); **Boiler Suit brow plate, Flock** (10 cold iron, 10 stamps); **String of Lamps** (6 paper lanterns, 8 cold iron); **Plumb Bob** (8 cold iron, 3 lead pipes, 1 thread wax); **Back Stove** (10 cold iron, 1 stove).
 - *Later, step 5, Brewing Shelf:* **Strong Hand potion** → 2 (2 glass, 2 siltweed, 1 spring); **Good Ear potion** → 2 (2 glass, 1 glowbud, 1 cog); **Quick Feet potion** → 2 (2 glass, 2 glowbuds, 1 spring); **Company potion** → 2 (2 glass, 1 music box, 2 lampcaps); **Finder's potion** → 2 (2 glass, 2 glowbuds, 1 gem); **Home potion** → 2 (2 glass, 1 lampcap, 1 stamp); **Anywhere potion** → 2 (2 glass, 1 stamp, 1 Hush dust or patina).
 - *Later, step 5, Dipping Tray:* **Lamp Fire flask** → 2 (2 glass, 2 lamp oil, 1 glowbud); **Hot Wax flask** → 2 (2 glass, 3 candle wax); **Slippery flask** → 2 (2 glass, 1 oil); **Rust flask** → 2 (2 glass, 2 Hush dust or patina); **Puddle flask** → 2 (2 glass, 1 lead pipe, 1 siltweed); **Jingle flask** → 2 (2 glass, 2 buttons, 1 claim ticket); **Paper Snow flask** → 2 (2 glass, 1 paper wing, 1 felt).
 - *Later, step 6, Dipping Tray:* **Deep Frost flask** → 2 (2 glass, 1 Ice Block, 1 frost mint).
@@ -651,16 +653,16 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 4**
 
-- *Forge 4:* **Kitemaker lamp cage** (10 blue copper, 10 stamps); **Kitemaker coat** (10 blue copper, 10 paper wings); **Kitemaker boots** (10 blue copper, 40 riveted plates); **Clock-hand statue (you can climb it)** (10 hour metal, 4 blue copper); **An upgrade without bars (here to stage 4)** (4 hour metal, 1 bitten iron).
+- *Forge 4:* **Kitemaker brow plate** (10 blue copper, 10 stamps); **Kitemaker coat** (10 blue copper, 10 paper wings); **Kitemaker boots** (10 blue copper, 40 riveted plates); **Clock-hand statue (you can climb it)** (10 hour metal, 4 blue copper); **An upgrade without bars (here to stage 4)** (4 hour metal, 1 bitten iron).
 - *Clock Bench:* **Good Catch** (3 catch teeth, 4 blue copper); **Teleport lamps (a pair)** (4 gems, 6 blue copper, 6 glass); **Great key (starts the Parade, never used up)** (8 cogs, 4 lead pipes).
 - *Workbench:* **See-through tank Blocks** → 10 (2 riveted plates, 10 stone); **Living wood furniture** (4 living wood); **Never-empty bucket (water)** (1 bucket, 8 water pearls); **Big Popper** → 2 (1 blue copper, 3 lamp oil); **Street cannon** (10 blue copper, 6 cogs, 6 riveted plates).
 - *Later, step 6, Sewing Table:* **Kite Blue dye** → 2 (1 thread wax, 1 blue copper ore); **Night Blue dye** → 2 (2 Kite Blue dyes, 1 oil).
 - *Later, step 7, Clock Bench:* **Float** → 2 (1 riveted plate, 1 cog).
 - *Later, step 7, Brewing Shelf:* **Tall tonic** → 5 (1 glass, 1 rootfruit, 2 siltweed).
 - *Later, step 8, Stove:* **Lemon Cake** → 2 (3 glowbuds, 1 rootfruit); **Fruit Ice** → 2 (1 Ice Block, 2 rootfruit); **Picnic Pie** → 2 (2 rootfruit, 1 food fish, 1 saltwort); **Baked Pudding** → 2 (2 lampcaps, 1 rootfruit); **Orange Slices** → 2 (1 rootfruit, 2 frost mint).
-- *Later, step 5, Forge 4:* **Blue pick** (10 blue copper, 2 springs); **Come-Back Axe** (6 snipper iron, 10 blue copper, 1 spring); **Kitemaker cage, Steel** (10 blue copper, 40 riveted plates); **Kitemaker cage, Spark** (10 blue copper, 10 water pearls); **Kitemaker cage, Flock** (10 blue copper, 10 wheel parts); **Bell Rope** (10 bell bronze, 6 blue copper); **Bottle Rocket** (8 blue copper, 6 glass, 2 Big Poppers).
+- *Later, step 5, Forge 4:* **Blue pick** (10 blue copper, 2 springs); **Come-Back Axe** (6 snipper iron, 10 blue copper, 1 spring); **Kitemaker brow plate, Steel** (10 blue copper, 40 riveted plates); **Kitemaker brow plate, Spark** (10 blue copper, 10 water pearls); **Kitemaker brow plate, Flock** (10 blue copper, 10 wheel parts); **Bell Rope** (10 bell bronze, 6 blue copper); **Bottle Rocket** (8 blue copper, 6 glass, 2 Big Poppers).
 - *Later, step 5, Sewing Table:* **Pier boots** (10 riveted plates).
-- *Later, step 7, Sewing Table:* **Garden cage (or the metal of your stage)** (8 brass bars, 10 rootfruits); **Garden boots** (4 living wood).
+- *Later, step 7, Sewing Table:* **Garden brow plate (or the metal of your stage)** (8 brass bars, 10 rootfruits); **Garden boots** (4 living wood).
 - *Later, step 6, Sewing Table:* **Bag without a Bottom** (10 silver plates or lift cables, 10 blue copper).
 - *Later, step 5, Brewing Shelf:* **Thick Coat potion** → 2 (2 glass, 2 lampcaps, 1 riveted plate); **Slow Embers potion** → 2 (2 glass, 3 glowbuds, 1 water pearl); **Dry Socks potion** → 2 (2 glass, 1 water pearl, 1 siltweed); **Luck potion, small** → 2 (2 glass, 1 water pearl, 1 glowbud); **Luck potion, middle** → 2 (2 glass, 1 water pearl, 1 glowbud, 1 gem); **Luck potion, large** → 2 (2 glass, 1 water pearl, 1 glowbud, 1 golden snail).
 - *Later, step 6, Brewing Shelf:* **Box Tide potion** → 2 (2 glass, 1 riveted plate, 1 fishing bait, 1 siltweed).
@@ -674,12 +676,12 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 5**
 
 - *Forge 4:* **Bone pick** (12 wired bone, 4 blue copper).
-- *Forge 5:* **Glassblower lamp cage** (10 singing nickel, 10 Hush glass or green bronze); **Glassblower coat** (10 singing nickel, 10 sea glass); **Glassblower boots** (10 singing nickel, 10 kite cloth); **Weather Jar** (8 water pearls, 20 glass, 8 singing nickel).
+- *Forge 5:* **Glassblower brow plate** (10 singing nickel, 10 Hush glass or green bronze); **Glassblower coat** (10 singing nickel, 10 sea glass); **Glassblower boots** (10 singing nickel, 10 kite cloth); **Weather Jar** (8 water pearls, 20 glass, 8 singing nickel).
 - *Clock Bench:* **Small Fry** (3 bright keys, 4 singing nickel); **Shot Box (one special shot, never runs out)** (10 singing nickel, 10 buttons).
 - *Workbench:* **Crackle shot** → 10 (1 magnet iron, 1 singing nickel); **Library furniture (each piece)** (1 index card, 6 timber); **Rope Blocks** → 20 (1 long string); **Glider** (12 kite cloth, 4 long strings, 4 singing nickel).
 - *Later, step 6, Clock Bench:* **Hand bellows** (8 singing nickel, 6 felt, 2 lead pipes); **Long Sleeve (an Accessory)** (6 singing nickel, 6 felt, 4 springs); **Quick Thimble (an Accessory)** (6 singing nickel, 6 cogs, 4 buttons).
 - *Later, step 8, Stove:* **Pillow Buns** → 2 (2 glowbuds, 1 gale poppy); **Cherry Tart** → 2 (1 gale poppy, 2 rootfruit); **Wrong Cake** → 2 (2 lampcaps, 1 gale poppy).
-- *Later, step 7, Forge 5:* **Glassblower cage, Steel** (10 singing nickel, 10 magnet iron); **Glassblower cage, Shot** (10 singing nickel, 10 long strings); **Glassblower cage, Flock** (10 singing nickel, 10 kite cloth).
+- *Later, step 7, Forge 5:* **Glassblower brow plate, Steel** (10 singing nickel, 10 magnet iron); **Glassblower brow plate, Shot** (10 singing nickel, 10 long strings); **Glassblower brow plate, Flock** (10 singing nickel, 10 kite cloth).
 - *Later, step 6, Clock Bench:* **Night Light** (3 light potions, 4 singing nickel).
 - *Later, step 7, Brewing Shelf:* **Long Light potion** → 2 (2 glass, 2 gale poppies, 1 lamp oil); **Feather potion** → 2 (2 glass, 1 paper wing, 1 gale poppy).
 - *Later, step 8, Brewing Shelf:* **Upside potion** → 2 (2 glass, 1 undo water, 2 gale poppies).
@@ -691,7 +693,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 6**
 
-- *Forge 6:* **Drill** (12 thunder tin, 4 wheel parts, 6 magnet iron); **Chain saw** (10 thunder tin, 12 snipper iron); **Toymaker lamp cage** (10 thunder tin, 10 buttons); **Toymaker coat** (10 thunder tin, 40 tight springs); **Toymaker boots** (10 thunder tin, 10 cogs); **Storm Rooster** (30 storm cloth, 10 vane feathers).
+- *Forge 6:* **Drill** (12 thunder tin, 4 wheel parts, 6 magnet iron); **Chain saw** (10 thunder tin, 12 snipper iron); **Toymaker brow plate** (10 thunder tin, 10 buttons); **Toymaker coat** (10 thunder tin, 40 tight springs); **Toymaker boots** (10 thunder tin, 10 cogs); **Storm Rooster** (30 storm cloth, 10 vane feathers).
 - *Clock Bench:* **Air Hose** (3 hose rubber, 4 thunder tin); **Clasp or turncoat** (1 thunder tin, 2 cogs); **Springboard** → 2 (2 tight springs, 4 timber); **Wind machine** (4 storm cloth, 4 thunder tin).
 - *Workbench:* **Night lamp (dims by itself)** (1 snuff tin, 2 glass); **Never-empty bucket (wax)** (1 bucket, 50 candle wax, 4 thunder tin).
 - *By hand:* **Kite (wakes Brass Contrary)** (4 kite cloth, 2 long strings).
@@ -700,14 +702,14 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 7, Clock Bench:* **Paw, weight or shot plate** → 2 (1 thunder tin, 1 spring); **Day, night or watching eye** (1 thunder tin, 2 glass, 1 cog); **Plunger** (1 thunder tin, 4 timber, 1 spring); **Switch clip** → 4 (1 thunder tin, 1 cog); **Fork, slack clasp, odd one or twins** (1 thunder tin, 2 cogs); **Flicker bead** → 2 (1 glass, 1 tight spring); **The Spindle** (8 thunder tin, 4 long strings, 6 cogs); **Home lamps (a pair)** (1 teleport lamps, 8 thunder tin, 2 Loose Minutes); **Gardener's sickle** (8 thunder tin, 4 living wood); **Golf clubs (all three)** (2 thunder tin, 4 timber).
 - *Later, step 7, Workbench:* **Tune Jar (a Silent Jar is one that heard nothing)** (1 thunder tin, 4 glass, 1 paper wing); **Push slope** → 2 (2 polished iron, 1 tight spring).
 - *Later, step 7, Brewing Shelf:* **Hurry bottle (for the bellows)** → 2 (2 glass, 3 quick drops).
-- *Later, step 7, Forge 6:* **Thunder pick** (10 thunder tin, 10 magnet iron); **Shovel Gloves** (60 magnet iron, 10 thunder tin); **Toymaker cage, Steel** (10 thunder tin, 40 tight springs); **Toymaker cage, Shot** (10 thunder tin, 10 storm cloth); **Toymaker cage, Spark** (10 thunder tin, 10 vane feathers); **Stove Pipe** (10 thunder tin, 10 lead pipes, 4 oil).
+- *Later, step 7, Forge 6:* **Thunder pick** (10 thunder tin, 10 magnet iron); **Shovel Gloves** (60 magnet iron, 10 thunder tin); **Toymaker brow plate, Steel** (10 thunder tin, 40 tight springs); **Toymaker brow plate, Shot** (10 thunder tin, 10 storm cloth); **Toymaker brow plate, Spark** (10 thunder tin, 10 vane feathers); **Stove Pipe** (10 thunder tin, 10 lead pipes, 4 oil).
 - *Later, step 7, Sewing Table:* **Kite Wings** (1 Glider, 10 storm cloth, 10 tight springs).
 - *Later, step 7, Brewing Shelf:* **Rest potion, strong** → 2 (2 glass, 2 rootfruits, 1 gale poppy).
 
 **Stage 7**
 
 - *Forge 6:* **Machine pick** (12 machine steel, 4 thunder tin).
-- *Forge 7:* **Two Halves lamp cage** (10 clock silver, 60 white slag); **Two Halves coat** (10 clock silver, 10 pale springs); **Two Halves boots** (10 clock silver, 10 grease paint).
+- *Forge 7:* **Two Halves brow plate** (10 clock silver, 60 white slag); **Two Halves coat** (10 clock silver, 10 pale springs); **Two Halves boots** (10 clock silver, 10 grease paint).
 - *Clock Bench:* **Tail Feather** (3 tail plates, 4 clock silver).
 - *Sewing Table:* **Stage Outfit** (6 grease paint, 6 felt).
 - *By hand:* **Carried Flame (wakes The Two Who Went Up)** (5 lamp oil, 2 pale springs).
@@ -717,7 +719,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 7, Forge 7:* **An upgrade without clock silver** (20 night ink, 1 machine steel).
 - *Later, step 8, Sewing Table:* **Brass-proof wrap (an Accessory)** (20 white slag, 6 felt, 2 clock silver).
 - *Later, step 8, Stove:* **Toffee Pear** → 2 (2 rootfruit, 1 cinderwort); **Baked Chestnuts** → 2 (2 seeds, 1 cinderwort); **Spice Biscuits** → 2 (1 glowbud, 1 cinderwort); **Thick Chocolate** → 2 (3 lampcaps, 1 cinderwort).
-- *Later, step 8, Forge 7:* **Works pick** (8 clock silver, 4 pattern cards, 4 type metal, 4 talking wire); **Clock silver drill** (12 clock silver, 4 wheel parts, 6 magnet iron); **Works drill** (12 clock silver, 4 pattern cards, 4 type metal, 4 talking wire, 6 magnet iron); **Two Halves cage, Steel** (10 clock silver, 60 white slag); **Two Halves cage, Shot** (10 clock silver, 10 grease paint); **Two Halves cage, Spark** (10 clock silver, 10 pale springs); **Two Halves cage, Flock** (10 clock silver, 10 pale springs, 2 music boxes); **Good Old Blade (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Stray Hand); **Same Old Bow (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Springbow); **Everlasting Candle (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Pocket Candle); **The Kettle's Mother (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Walking Kettle).
+- *Later, step 8, Forge 7:* **Works pick** (8 clock silver, 4 pattern cards, 4 type metal, 4 talking wire); **Clock silver drill** (12 clock silver, 4 wheel parts, 6 magnet iron); **Works drill** (12 clock silver, 4 pattern cards, 4 type metal, 4 talking wire, 6 magnet iron); **Two Halves brow plate, Steel** (10 clock silver, 60 white slag); **Two Halves brow plate, Shot** (10 clock silver, 10 grease paint); **Two Halves brow plate, Spark** (10 clock silver, 10 pale springs); **Two Halves brow plate, Flock** (10 clock silver, 10 pale springs, 2 music boxes); **Good Old Blade (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Stray Hand); **Same Old Bow (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Springbow); **Everlasting Candle (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Pocket Candle); **The Kettle's Mother (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Walking Kettle).
 - *Later, step 8, Workbench:* **Great Popper** (1 thunder tin, 2 cinderwort, 3 lamp oil); **Cog furniture (each piece)** (4 cog brass, 1 clock silver).
 - *Later, step 8, Clock Bench:* **Works Wings** (10 clock silver, 4 pattern cards, 4 type metal, 4 talking wire).
 - *Later, step 8, By hand:* **Whole hour** (2 half an hour).
@@ -731,7 +733,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Workbench:* **The Keeper's chair** (5 mainspring steel, 4 dawn metal).
 - *Later, step 8, Clock Bench:* **Wind organ** (1 hand bellows, 5 mainspring steel, 10 dawn metal, 10 storm cloth, 20 lead pipes); **Empty cartridge** → 5 (1 star gear, 5 glass).
 - *Later, step 8, Forge 8:* **Sun pick** (10 medal brass, 8 dawn metal).
-- *Later, step 8, Night Desk:* **The Quarters cage, Steel** (10 dawn metal, 6 steel quarters); **The Quarters cage, Shot** (10 dawn metal, 6 shot quarters); **The Quarters cage, Spark** (10 dawn metal, 6 spark quarters); **The Quarters cage, Flock** (10 dawn metal, 6 flock quarters); **The Quarters coat** (10 dawn metal, 8 steel quarters or shot quarters or spark quarters or flock quarters); **The Quarters boots** (10 dawn metal, 6 steel quarters or shot quarters or spark quarters or flock quarters); **Quarter Wings** (8 dawn metal, 10 steel quarters or shot quarters or spark quarters or flock quarters); **The Long Hand** (10 flock quarters, 6 dawn metal); **Quarterstaff** (10 steel quarters, 6 dawn metal); **Half a Chance** (10 shot quarters, 6 dawn metal); **Third Wish** (10 spark quarters, 6 dawn metal); **Full House** (10 flock quarters, 6 dawn metal); **Quarter pick (all of one kind)** (8 steel quarters or shot quarters or spark quarters or flock quarters, 6 dawn metal); **All My Yesterdays (and any 6 Steel weapons from 6 stages)** (2 whole hours, 10 dawn metal); **Second Post (and any 4 Shot weapons)** (2 whole hours, 10 dawn metal, 10 rope shots, 10 chime shots, 10 water shots, 10 slick shots, 10 frost shots, 10 wax shots, 10 splinter shots, 10 crackle shots); **Long Exposure (and any 4 Spark weapons)** (2 whole hours, 10 gems, 10 dawn metal); **Family Reunion (and any 4 Flock weapons)** (2 whole hours, 1 cake, 10 dawn metal).
+- *Later, step 8, Night Desk:* **The Quarters brow plate, Steel** (10 dawn metal, 6 steel quarters); **The Quarters brow plate, Shot** (10 dawn metal, 6 shot quarters); **The Quarters brow plate, Spark** (10 dawn metal, 6 spark quarters); **The Quarters brow plate, Flock** (10 dawn metal, 6 flock quarters); **The Quarters coat** (10 dawn metal, 8 steel quarters or shot quarters or spark quarters or flock quarters); **The Quarters boots** (10 dawn metal, 6 steel quarters or shot quarters or spark quarters or flock quarters); **Quarter Wings** (8 dawn metal, 10 steel quarters or shot quarters or spark quarters or flock quarters); **The Long Hand** (10 flock quarters, 6 dawn metal); **Quarterstaff** (10 steel quarters, 6 dawn metal); **Half a Chance** (10 shot quarters, 6 dawn metal); **Third Wish** (10 spark quarters, 6 dawn metal); **Full House** (10 flock quarters, 6 dawn metal); **Quarter pick (all of one kind)** (8 steel quarters or shot quarters or spark quarters or flock quarters, 6 dawn metal); **All My Yesterdays (and any 6 Steel weapons from 6 stages)** (2 whole hours, 10 dawn metal); **Second Post (and any 4 Shot weapons)** (2 whole hours, 10 dawn metal, 10 rope shots, 10 chime shots, 10 water shots, 10 slick shots, 10 frost shots, 10 wax shots, 10 splinter shots, 10 crackle shots); **Long Exposure (and any 4 Spark weapons)** (2 whole hours, 10 gems, 10 dawn metal); **Family Reunion (and any 4 Flock weapons)** (2 whole hours, 1 cake, 10 dawn metal).
 - *Later, step 8, Clock Bench:* **The Burrower** (1 Works pick, 10 thunder tin, 6 talking wire, 8 dawn metal).
 - *Later, step 8, Workbench:* **Planet furniture (each piece)** (4 star brass); **Night Desk** (10 black enamel, 20 timber).
 
@@ -755,15 +757,15 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 9 more |
 | Timber | 1 | beams and street trees | Workbench, Platform, Bench and 50 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
-| Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 9 more |
+| Button | 2 | Button Thief | Bed, Toymaker brow plate, Shot Box and 9 more |
 | Cactus | 2 | Singing Dunes | Big Spoon |
 | Raw sandstone | 2 | Singing Dunes | Big Spoon |
 | Fishing bait | 2 | Salvage Crane; sold | Bite potion, Fish crumbs, Box Tide potion and 1 more |
 | Food fish | 2 | fishing; Tin Snapper | Fish on a stick, Salt fish, Cinder soup and 1 more |
-| Green bronze | 2 | Scaler, Hinge Hound | Glassblower lamp cage, Tuning bell, Trouble lamp |
+| Green bronze | 2 | Scaler, Hinge Hound | Glassblower brow plate, Tuning bell, Trouble lamp |
 | House nail | 2 | Nobody Home | House furniture |
 | Hush dust | 2 | Hush Figure | Hush trap, Sick bottle, Thin Smoke potion and 2 more |
-| Hush glass | 2 | Hush Figure; Lights Out | Glassblower lamp cage, Tuning bell, Trouble lamp |
+| Hush glass | 2 | Hush Figure; Lights Out | Glassblower brow plate, Tuning bell, Trouble lamp |
 | Keepsake | 2 | Sunk Streets | Great lamp |
 | Lead pipe | 2 | Downpipe | Lamp post, Boiler Suit coat, Stove and 19 more |
 | Magnet iron | 2 | Salvage Crane | Drill, Steady potion, Crackle shot and 6 more |
@@ -772,7 +774,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Patina | 2 | Scaler | Weak floor, Dark green dye, Sick bottle and 3 more |
 | Sea glass | 2 | Wave's Foot | Glassblower coat, Shell and sea glass lamp, Pond dye |
 | Shell | 2 | Wave's Foot | Shell and sea glass lamp |
-| Silt pearl | 2 | Silt Diver | Pearl lamp, Lamplighter lamp cage, Air potion and 4 more |
+| Silt pearl | 2 | Silt Diver | Pearl lamp, Lamplighter brow plate, Air potion and 4 more |
 | Siltweed | 2 | Sunk Streets | Miner's potion, Air potion, Calm potion and 13 more |
 | Snipper iron | 2 | Wick Snipper | Snipper axe and hammer, Chain saw, Lamplighter boots and 10 more |
 | Stiff hinge | 2 | Hinge Hound | Trapdoor |
@@ -782,13 +784,13 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 2 more |
 | Claim ticket | 3 | Night of Lost Things | Any Outfit piece at the stall, Jingle flask, Umbrella Stand |
 | Clapper leather | 3 | Old Hush | Soft Collar, Hand bell |
-| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 29 more |
+| Cog | 3 | Stilt Wheel | Boiler Suit brow plate, Toymaker boots, Lever, pressure plate or shutter Block and 29 more |
 | Cold iron ore | 3 | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porter | Cold iron |
 | Frost mint | 3 | Whitewood | Bite potion, Heat potion, Mint ice and 5 more |
 | Gem | 3 | Glass Cave | House of Candles, Teleport lamps, Gem window and 7 more |
 | Ice Block | 3 | Frost Porter; Frost Yard | Mint ice, Frost shot, Ice furniture and 5 more |
 | Movers' paper | 3 | The Movers | Movers' furniture |
-| Music box | 3 | Sunk Ballroom; Humming Top | Singing Tower, Two Halves cage, Flock and 1 more |
+| Music box | 3 | Sunk Ballroom; Humming Top | Singing Tower, Two Halves brow plate, Flock and 1 more |
 | Odd glove | 3 | Lost Property | Outfit piece |
 | Oil | 3 | Oiler | Boiler Suit boots, Slick shot, Pump and pipes and 19 more |
 | Old rail | 3 | Old Tramway | Rails |
@@ -796,7 +798,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Saltwort | 3 | Singing Dunes | Steady potion, Root pie, Clearing bottle and 4 more |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
 | Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap and 19 more |
-| Stamp | 3 | Lost Postman | Kitemaker lamp cage, Notice board, Games Post and 6 more |
+| Stamp | 3 | Lost Postman | Kitemaker brow plate, Notice board, Games Post and 6 more |
 | Undo water | 3 | Hanging Rain (the place stands from step 3, its drops become undo water in step 8) | Unmaking basin, Upside potion, Splash Can |
 | Wheel part | 3 | Wheelhouse | Drill, Cart, Clock silver drill and 1 more |
 | Falling light | 3 | Night of falling lights; step 6 | Spare wick from falling lights, Falling-light shot |
@@ -809,7 +811,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Bitten iron | 4 | The evil's boss | Forge 4, A weapon or piece upgraded to stage 4, Five Minutes of Morning and 1 more |
 | Riveted plate | 4 | Tin Snapper | Kitemaker boots, See-through tank Blocks, Street cannon and 7 more |
 | Rootfruit | 4 | Wild Glasshouse | Heat potion, Root pie, Poppy cake and 10 more |
-| Water pearl | 4 | Cisterns | Weather Jar, Never-empty bucket, Kitemaker cage, Spark and 6 more |
+| Water pearl | 4 | Cisterns | Weather Jar, Never-empty bucket, Kitemaker brow plate, Spark and 6 more |
 | Bright key | 5 | The Little Minute | Small Fry |
 | Gale poppy | 5 | Windy Roofs | Taut potion, Poppy cake, Pillow Buns and 6 more |
 | Index card | 5 | Overdue | Library furniture |
@@ -817,7 +819,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Long string | 5 | Kite Warden | Rope Blocks, Glider, Kite and 2 more |
 | Wired bone | 5 | Put Together Wrong | Forge 5, A weapon or piece upgraded to stage 5, Bone pick and 1 more |
 | Singing nickel ore | 5 | bottom of the Caverns, deep ground | Singing nickel |
-| Vane feather | 5 | Windy Roofs | Storm Rooster, Toymaker cage, Spark and 2 more |
+| Vane feather | 5 | Windy Roofs | Storm Rooster, Toymaker brow plate, Spark and 2 more |
 | Brand iron | 6 | The Long Herd | Forge 6, A weapon or piece upgraded to stage 6, Five Minutes of Morning |
 | Hose rubber | 6 | Puddle Jack | Air Hose |
 | Snuff tin | 3 | Tall Goodnight | Night lamp |
@@ -827,11 +829,11 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Slow drop | 6 | The same in the Hush or the Crumble; step 7 | Slow lamp |
 | Cinderwort | 7 | Foundry | Time potion, Cinder soup, Toffee Pear and 4 more |
 | Clock silver ore | 7 | in the Low Fires and beside them, the hardest ground | Clock silver |
-| Grease paint | 7 | Stand-in | Two Halves boots, Stage Outfit, Two Halves cage, Shot |
+| Grease paint | 7 | Stand-in | Two Halves boots, Stage Outfit, Two Halves brow plate, Shot |
 | Pale spring | 7 | Latecomer | Two Halves coat, Time potion, Carried Flame and 2 more |
 | Tail plate | 7 | Brass Contrary | Tail Feather |
 | Machine steel | 7 | Each of the three machines | Forge 7, A weapon or piece upgraded to stage 7, Machine pick and 2 more |
-| White slag | 7 | Furnace Cook | Two Halves lamp cage, White slag Blocks, Never-empty bucket and 3 more |
+| White slag | 7 | Furnace Cook | Two Halves brow plate, White slag Blocks, Never-empty bucket and 2 more |
 | Frayed thread | 8 | The Two Who Went Up | Five Minutes of Morning |
 | Patient stone | 8 | Long Patience | Forge 8, A weapon or piece upgraded to stage 8, Five Minutes of Morning |
 | Knot | 8 | The Two Who Went Up | Good Knot |
@@ -849,10 +851,10 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Medal brass | 8 | All About Me; step 8 | Sun pick |
 | Black enamel | 8 | House Rules; step 8 | Night Desk |
 | Half an hour | 7 | Visiting Day, 1 in 20 from a pair; step 7 | Whole hour |
-| Steel quarter | 8 | The Quarters, First tower; step 8 | The Quarters cage, Steel, The Quarters coat, The Quarters boots and 3 more |
-| Shot quarter | 8 | The Quarters, Half tower; step 8 | The Quarters cage, Shot, The Quarters coat, The Quarters boots and 3 more |
-| Spark quarter | 8 | The Quarters, Third tower; step 8 | The Quarters cage, Spark, The Quarters coat, The Quarters boots and 3 more |
-| Flock quarter | 8 | The Quarters, Hour tower; step 8 | The Quarters cage, Flock, The Quarters coat, The Quarters boots and 4 more |
+| Steel quarter | 8 | The Quarters, First tower; step 8 | The Quarters brow plate, Steel, The Quarters coat, The Quarters boots and 3 more |
+| Shot quarter | 8 | The Quarters, Half tower; step 8 | The Quarters brow plate, Shot, The Quarters coat, The Quarters boots and 3 more |
+| Spark quarter | 8 | The Quarters, Third tower; step 8 | The Quarters brow plate, Spark, The Quarters coat, The Quarters boots and 3 more |
+| Flock quarter | 8 | The Quarters, Hour tower; step 8 | The Quarters brow plate, Flock, The Quarters coat, The Quarters boots and 4 more |
 | Golden snail | 2 | 1 small animal in 400 is golden; step 5 | Luck potion, large |
 | Great wick | 2 | Great-Uncle Gulp; step 5 | Shape wick |
 

@@ -98,13 +98,29 @@ namespace Lantern.Rules
         LamplighterBoots = 85,
         RestPotion = 86,
         SleepyBells = 87,
-        // 88 to 99 are given out: docs/STATE.md.
+        /// <summary>Never in a bag: a character has it or not, SavedCharacter.HasReel.</summary>
+        Reel = 88,
+        // 89 is the Item Programmer's.
+        Snow = 90,
+        FrozenSoil = 91,
+        Ice = 92,
+        Sand = 93,
+        Sandstone = 94,
+        CutSandstone = 95,
+        FirCone = 96,
+        Cactus = 97,
+        FrostMint = 98,
+        Saltwort = 99,
         DandelionDown = 100,
         RoundEyes = 101,
         // 102 to 109 are given out as well.
         Fur = 110,
         OneMoreCoat = 111,
-        SnowRoller = 112
+        SnowRoller = 112,
+        WhiteHide = 113,
+        Claw = 114,
+        HoldYourBreath = 115,
+        SummerGem = 116
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -198,7 +214,7 @@ namespace Lantern.Rules
             new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some),
             new Item(ItemKind.PorchLight, "Porch Light", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.ButtonMice, "Button Mice", ItemGroup.Weapon, 2, Some),
-            new Item(ItemKind.LamplighterCage, "Lamplighter lamp cage", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.LamplighterCage, "Lamplighter brow plate", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.Jelly, "Jelly", ItemGroup.Material, 1, Many),
             new Item(ItemKind.FlowerSeed, "Flower seed", ItemGroup.Material, 1, Many),
@@ -226,15 +242,30 @@ namespace Lantern.Rules
             new Item(ItemKind.LamplighterBoots, "Lamplighter boots", ItemGroup.Other, 2, Some),
             new Item(ItemKind.RestPotion, "Rest potion", ItemGroup.Potion, 1, Some),
             new Item(ItemKind.SleepyBells, "Sleepy Bells", ItemGroup.Weapon, 2, Some),
-            // Not here yet: 88 to 99.
-            null, null, null, null, null, null, null, null, null, null, null, null,
+            new Item(ItemKind.Reel, "Reel", ItemGroup.Other, 2, Some),
+            // 89 is not here yet.
+            null,
+            new Item(ItemKind.Snow, "Snow", ItemGroup.Block, 1, Many, BlockKind.Snow),
+            new Item(ItemKind.FrozenSoil, "Frozen soil", ItemGroup.Block, 1, Many, BlockKind.FrozenSoil),
+            new Item(ItemKind.Ice, "Ice", ItemGroup.Block, 1, Many, BlockKind.Ice),
+            new Item(ItemKind.Sand, "Sand", ItemGroup.Block, 1, Many, BlockKind.Sand),
+            new Item(ItemKind.Sandstone, "Raw sandstone", ItemGroup.Block, 1, Many, BlockKind.Sandstone),
+            new Item(ItemKind.CutSandstone, "Cut sandstone", ItemGroup.Block, 1, Many, BlockKind.CutSandstone),
+            new Item(ItemKind.FirCone, "Fir cone", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Cactus, "Cactus", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.FrostMint, "Frost mint", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.Saltwort, "Saltwort", ItemGroup.Material, 3, Many),
             new Item(ItemKind.DandelionDown, "Dandelion down", ItemGroup.Material, 1, Many),
             new Item(ItemKind.RoundEyes, "Round Eyes", ItemGroup.Other, 1, Some),
             // Not here yet: 102 to 109.
             null, null, null, null, null, null, null, null,
             new Item(ItemKind.Fur, "Fur", ItemGroup.Material, 2, Many),
             new Item(ItemKind.OneMoreCoat, "One More Coat", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.SnowRoller, "Snow Roller", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.SnowRoller, "Snow Roller", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.WhiteHide, "White hide", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Claw, "Claw", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.HoldYourBreath, "Hold Your Breath", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.SummerGem, "Summer gem", ItemGroup.Material, 2, Many)
         };
 
         public readonly ItemKind Kind;
@@ -251,7 +282,8 @@ namespace Lantern.Rules
                 or ItemKind.BouncingBoots or ItemKind.SleepyBells or ItemKind.HardHead
                 or ItemKind.SoftLanding or ItemKind.PondOnAStick or ItemKind.StayThere or ItemKind.TenDrops
                 or ItemKind.LittleUncle or ItemKind.DirtyFingernails or ItemKind.RoundEyes => Rarity.Ticking,
-            ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller => Rarity.Chiming,
+            ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
+                or ItemKind.HoldYourBreath => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

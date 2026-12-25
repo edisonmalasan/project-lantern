@@ -132,11 +132,20 @@ namespace Lantern.Rules
 
         /// <summary>
         /// What a hit of so much takes from it. from: the column it came from, which its back and its front may care about;
-        /// null if there is none.
+        /// null if there is none. fromY: from how high, which its back may care about if it is a digger's. In the ground
+        /// nothing hits that one, so whatever does finds it lying there or coming up.
         /// </summary>
-        public int DamageFrom(int damage, float? from) => Act == MobAct.Rests && (FacesRight ? from > X : from < X)
-            ? damage * Line.HollowFront
-            : Line.DamageFrom(damage, fromBehind: FacesRight ? from < X : from > X);
+        public int DamageFrom(int damage, float? from, float? fromY = null)
+        {
+            // However weak: the summer goes out.
+            if (Kind == MobKind.SummerBeetle)
+                return Health;
+            if (Act != MobAct.Strikes && fromY > Y + Line.Height / 2)
+                damage *= Line.WeakTop;
+            return Act == MobAct.Rests && (FacesRight ? from > X : from < X)
+                ? damage * Line.HollowFront
+                : Line.DamageFrom(damage, fromBehind: FacesRight ? from < X : from > X);
+        }
 
         /// <summary>If that makes it lower, its feet stay where they are.</summary>
         public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - Mob.Of(Kind).At(health).Height) / 2,

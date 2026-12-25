@@ -61,19 +61,25 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 ## The Whitewood
 
-**The ice they stand on:** on ice a Mob on feet slides on for 1 after it stops. A rush or a slide goes half as far again. Snow counts as loose ground.
+**The ice they stand on:** the same on natural ice, placed ice and a Gulp's strip. Walking is unchanged. Only a rush that runs its full distance and ends on ice slides on. Use the Gulp's 4 in 1 s below, with the same part of the Mob hurting as in the rush for the first 2 only. Show that extra danger in the warning if the end is icy. Ice added afterwards cannot extend the danger beyond the warning. No second hit, no extra slide on reaching more ice. A wall stops the rush as usual. Hopping, digging, flying and climbing ignore ice except for the Gulp's own attack. Snow counts as loose ground.
+
+**Players.** Report slippery ground underfoot, including a strip on a Platform. With *Thumb Skates* report ordinary grip. Tune the player's stopping distance with movement in Unity.
 
 ### Frost Gulp
 
 | Question | Answer |
 |---|---|
 | Calm, hops, sees | As [the Gulp](meadow-mobs.md#gulp): calm by day until hit, cross at night and below |
-| The warning | It flattens, its edge glows, and **the skater leans to the side it will slide:** 0.6 s |
-| **It slides on** | After the leap 4 further, from 8 a second to nothing. It hurts on the way down and in the first 2 of the slide |
-| **Its strip of ice** | Leap and slide leave ice on the ground, 4 long: players and Mobs slide on it. For 20 s, at most 3 strips for each Gulp. No Block, never saved |
-| **Warm** | Within 3 of a lit lamp or of your flame when you hold it still for 1 s: soft. It leaps only 3 and does not slide |
+| Inside | Only a pond and its skater. No roll for what it ate |
+| The warning | It flattens and its edge glows for 0.6 s. Lock warmth and direction at the start. The skater leans the way it will slide, straight up if soft. A vertical leap uses the way it faces for the slide |
+| **It slides on** | After landing, in the direction of the leap, 4 further in 1 s, slowing evenly from 8 a second to zero. Stop at a solid Block or the lip of a drop. It hurts on the way down and in the first 2 of the slide. Each player at most once for 26 over both parts |
+| **Its strip of ice** | Only the surface it slid along, from landing to stop, up to 4 long. No travel, no strip. Platforms count. Dig the support away or build on top and that Spot loses its ice. Lasts 20 s even beside a lamp and after the Gulp is beaten. At most 3 strips per Gulp, fourth replaces oldest. No Block, never saved |
+| **Warm** | Within 3 of a lit lamp as for Nine Breaths, at once. Or within 3 of a standing player who stayed within half a Block for 1 s without jumping. Soft while either holds, hard again immediately otherwise. A change after the warning starts affects only the next attack |
+| **Soft** | Leaps 3 instead of 4, same height, time and damage. No slide or strip |
 | Best answer | Step towards it: it slides away under you |
 | Drops | 1 to 3 jelly. 1 in 3: 2 ice. Special: *Thumb Skates*, 1 in 10: on ice you can turn as on grass |
+
+**Tests.** A full slide has covered 3 after 0.5 s. A ledge 1 away gives 1 of ice. Strike the same player on descent and slide for 26 total. Light a lamp during the warning and the skater keeps its promise. On a Platform dig out only the middle Spot. A fourth strip replaces the first, even with a friend watching.
 
 ### Seven Coats
 
@@ -136,13 +142,15 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| **Climbs** | Along floor, wall and ceiling, round corners, at 3. Hurts nobody |
-| Sees you | Within 8 it walks away at 6 for 3 s, then looks round. You run 9 |
-| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case. One player is enough. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened as above. Further off nobody disturbs it once it is calm. Then the 3 s can begin again at once, as long as its 90 s last |
-| What you get | Each player within 10: a *summer gem*. And Bad Luck counts for nothing here, it is sure |
-| **Hit it** | The summer goes out: 3 glass, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you |
-| **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. Where the beetle passes, it melts, for good. So follow it |
-| Stays | 90 s, then into a crack |
+| **Climbs** | Along floor, wall and ceiling at 3, round inner and outer corners. It keeps its direction and turns round only where it cannot go on: the edge of the World, water, a gap too narrow. It never leaves its surface. If the Block it sits on goes, it drops to the next ground unhurt and is frightened. Hurts nobody |
+| **Frightened** | By everybody who stands and whom it sees within 8, moving or not. Of its two directions it takes the one away from the nearest and keeps it for 3 s, at 6. You run 9. **If it can get no further, it waits there** and does not turn back to you. Fallen players and Ghosts neither frighten nor calm it |
+| **Then it looks round** | It stands for 2 s, **and in these nobody frightens it,** near or moving: this is the time to get within 4 and stop. At their end: somebody within 4, it stays as long as all within 4 hold still; nobody within 4 but somebody within 8, it is frightened again; nobody, it goes on as before |
+| **Your light calms it** | One player within 4 who has held still for 3 s, counted from when they stopped, also during its 2 s: it comes. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened. Further off nobody disturbs it. Then all can begin again at once, as long as its 90 s last |
+| **It comes** | At 3, to the one within 4 who has held still longest. It stops 2 from them, or earlier where its next step would take it further from them. So it works from a ceiling too. Where it stops it opens its case after 2 s |
+| What you get | Each standing player within 10: a *summer gem*, a material, Quiet as all materials are. With a full bag it is owed. No coins, and Bad Luck counts for nothing here: it is sure. Then the beetle is gone |
+| **Hit it** | By any hit of a player, however weak: the summer goes out, 3 glass altogether lie there, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you; no *Grumpy Box* wakes for it or strikes it. Nothing else hurts it: no fire, no snowball, no other Mob. **A thread does not take it** and goes on to what is behind |
+| **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. **Every clear ice Spot that its body touched melts when it no longer touches it,** for good: behind it, so that it does not lose its own ground. So follow it |
+| Stays | 90 s from when it first sees somebody, then into a crack. If it is just coming or opening its case, it finishes that first |
 
 ## The Singing Dunes
 
@@ -151,12 +159,17 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Question | Answer |
 |---|---|
 | Calm, hops, leaps | As [the Gulp](meadow-mobs.md#gulp) |
-| **Hit, it runs apart** | If it stands on loose ground; once in 3 s. Its health stays as it is |
-| **The flag** | Travels through the sand at 8 for up to 1 s, away from whoever hit it, and stops where there is loose ground and room. It cannot be hit then |
-| **It builds itself up** | 0.8 s, tower by tower. Hits count double, and do not make it run apart again |
+| What it ate | Always a sandcastle, and nothing else. So no table, and always 40 health |
+| **Hit, it runs apart** | By every blow of a player or a Helper that takes health and does not beat it; not by fire, nor by a thread. Only on loose ground: **every Block that carries it is loose,** placed ones too. **Once in 3 s,** counted from the moment it runs apart. Its health stays as it is, and it is not pushed. Calm, it becomes cross as usual; in its warning the attack is gone |
+| **When it does not** | In the air: there it is pushed 3, as every Gulp. While it is *Stuck* or hangs on a wall. With one foot on stone |
+| **The flag** | Travels along the ground at 8 for up to 1 s, so at most 8 Blocks, straight away from where the blow came; from exactly above or below, the way it looks. Over steps of 1 up and 2 down. It stops before the first column where the ground is not loose or its body has no room. **No way at all: it builds itself up where it was, at once.** So drive it against a wall |
+| **While it is a flag** | Nothing hits it, shots go through, a thread on it ends, and fire on it goes out |
+| **It builds itself up** | 0.8 s, tower by tower. It attacks nobody. **All damage counts double,** Helpers' too, only fire does not, and it does not run apart again. It can be held and tapped, and goes on building meanwhile; nothing makes the 0.8 s longer |
+| Afterwards | No rest: if it is cross and somebody is near, its next warning may begin at once |
+| Its ground is dug away | The flag stops there, and it builds itself up where it lands. Half built, it falls and goes on building |
 | On stone | It cannot run apart, and is a poor Gulp |
 | Best answer | Run after the flag |
-| Drops | 1 to 3 jelly. 1 in 3: 3 sand. Special: *Bucket and Spade*, 1 in 10: loose ground gives twice as much |
+| Drops | 1 to 3 jelly. 1 in 3: 3 sand. Special: *Bucket and Spade*, 1 in 10, Ticking: loose ground gives twice as much |
 
 ### Kind Shade
 
@@ -172,6 +185,14 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Nobody in the shade | It follows at 4. After 8 s without anybody it gives up |
 | Drops | 2 to 4 striped skin. 1 in 3: a long bone. Special: *Parasol Hat*, 1 in 10: no harm from heat, and you fall slower while you hold up |
 
+#### Kind Shade, exactly
+
+- **Visit.** The Host picks the nearest standing player strictly below half health, within 24 straight, visible with sky clear above. Break ties by player number. A lamp or a Ghost never calls it. Land on the nearest free footing beside them within 3 across, left on a tie. No room in 8 s, or struck while waiting far off, fly away. Once it lands, getting well does not send it away.
+- **Under the wing.** Count a standing player's centre up to 3 either side, between the ground and the top of the bird, with a clear line to the middle. Shade stops heat. The Host gives 2 after each whole second inside, up to six payments per character per visit, never over full health. Outside pauses that player's clock. Changing sides or rejoining cannot reset it. A new visit starts only on a new landing. On departure wait 30 s before this bird or its replacement can visit the same players.
+- **Fold.** Three continuous seconds with someone under it, even if the players swap. Empty shade resets that timer. Take one attack turn against the nearest inside before warning, wait at 3 if refused. Freeze the bird and show the central 1 × 4 column. At 0.9 s the beak hits each standing player still overlapping it once for 52, down to the first solid Block. No tracking. Return the turn. An interrupted warning does not count as a strike. The head stays down for 2 s, then count anew. After the third rest, or 8 s continuously empty, depart. No loot on departure.
+- **Body.** Two legs 0.3 wide along the outside edges up to 2 high. Centred head 1 × 1, flush with the top when up, the ground when down. One blow takes its best hit only. Double only on the lowered head. Skin never stops a shot.
+- **Test.** 60 of 120 cannot call it, 59 can. Two friends at opposite edges get 12 each over six seconds. One returning after a full visit gets no more that visit. Step out of the centre during the warning. A swing across leg and low head for 10 takes 20 in all.
+
 ### Nobody's Tracks
 
 | Question | Answer |
@@ -185,6 +206,14 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Best answer | Lay three Blocks and stand on them. Or wait for the leap, step aside, hit |
 | Drops | Each 1 bone. The last of the pack 2 more. Special: *Thigh Bone*, 1 in 25, once for a pack |
 
+#### Nobody's Tracks, exactly
+
+- **One pack.** The Host reserves three legal spawn Spots together under the usual cap. A fourth trail is only a drawing. One shared target, nearest visible standing player within 16, ties by player number. Once in pursuit, one takes the side they face, two the other side, aiming for 6 and 8 across. Run to those places along loose ground, never teleport through the player. Use the Sand Gulp's all-feet rule, including placed ground. The prints themselves are harmless.
+- **One turn.** Rotate in Mob number order, skipping blocked trails. The chosen trail closes to within 5 at speed 7. Only one pack member may warn or leap, even for different targets. Take one ordinary attack turn at the start of the warning. If refused stay prints. Require room, clear arc and loose footing under both the player and landing at warning start and launch. A target standing on firm ground is safe. No longer legal at launch means no leap and a normal rest. Three adjacent firm Blocks stop the approach. Eight continuous seconds without a legal approach ends pursuit without loot.
+- **Leap.** Fix the landing at launch under the target, up to 5 across. Travel at 12 horizontally with apex 2 on level ground, minimum duration 0.2 s for a short hop. Solid ground cuts it short. One hit of 26 per player during flight, none through cover. Give back the turn on landing or cancellation. A body can be pulled by the ordinary rules. Finish the 1 s rest where it lands. Going back to prints ends threads and fire. Ground gone under prints means fall to loose ground or wait harmlessly on firm ground until a route opens or pursuit ends.
+- **Last one.** Wait at 10 between attempts. No new warning until 6 s after becoming the last or its previous warning, whichever is later. Then close like the others. Each defeat pays 6 coins and 1 bone to each participant in that defeat. The third defeat adds 2 bones and one special roll per pack participant. Keep the union of participants. Leaving alive never counts as a defeat.
+- **Test.** Two free spawn places give zero trails. Two players on opposite sides see only one warning. Place three planks during it. Kill the last two in one step and see five bones and one chance in all for a player who fought all three.
+
 ### Pantomime Camel
 
 | Question | Answer |
@@ -195,19 +224,32 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | **The kick** | Whoever is within 2 behind or before it when the pull ends: hoof up, 0.6 s, 26. So you always have time to dash |
 | **Pull back** | Tap the thread on its head while the rope is tight: the head comes off, it sees nothing for 3 s |
 | **It splits at half its health** | The front: 1 × 1.9, speed 5, noose without a kick. The back: 1 × 1.4, runs 6 to and fro and turns at every wall; kicks who comes within 1.5. Each has half of what is left |
-| Best answer | Stay at its side: neither end reaches you there |
+| Best answer | Stay between the two pairs of boots, or dash through the pull |
 | Drops | 2 to 4 sacking. 1 in 3: 3 buttons. Special: *Wooden Head* (a hat), 1 in 25; *Camel Spit*, 1 in 25 |
+
+#### Pantomime Camel, exactly
+
+- **One turn** from first warning through kick. Stand still and face a visible standing player within 5 of the mouth (front edge, 1.5 above ground). Warn along the line to their middle now. The loop is 0.5 across. First standing player on that line, once. Stop at the first solid Block, shut door or warned distance. Miss, interrupted warning or escape goes straight to rest. No kick on escape.
+- **Tight.** The Host names the captured player and sends the start and end. Their PC pulls towards the mouth, stopping at 0.5 from it, an obstacle or 1.2 s. No passage through walls. A blocked rope breaks. The player can aim, attack and dash throughout. Jump alone does nothing. Any direct blow on the central 0.5-wide vertical stripe of buttons breaks the pull and hits normally. A friend's blow or shot across the rope (within 0.15) breaks it without hurting the captive. A tap by either player on the head (front 0.8 square level with the mouth) instead releases them and leaves the Camel blind and idle 3 s. No extra rest then.
+- **Kick.** On normal release warn on both sides if anyone is in reach. The body width itself is safe. Mark the two strips from the outside edges, 2 far and 1.4 high, cut short by cover. After 0.6 s hit each overlapping player once, then rest. A dash on the player's own PC ends their pull immediately. Late pull messages cannot restart an ended catch. Release on fall, departure, defeat or split. Return the turn on every exit.
+- **Split once** after damage at 1 to 40 health. End rope, pending attacks, threads and effects. Keep the front on its old side, the back opposite, feet level in the old footprint. Front keeps the odd point. At 1 only the front remains. No split at zero. One encounter for cap and rewards, two target numbers and separate attack turns. Each half starts with the 1.6 s rest. Front still has buttons and a removable head. Back runs at 6, reverses at edges or walls and warns for 0.6 s within 1.5, kicking both sides out to 1.5. Pay 6 coins and the listed drops once per participant across both halves, only at final defeat. Roll the hat and weapon independently.
+- **Test at 150 ms round trip and 2% loss.** Dash midway through the pull, cut it with a friend, and tap the head in separate runs. Each frees before any kick. Split during a pull at 39 to get 20 and 19. A late join sees both. A fatal 41-to-zero blow gives one payout and no halves.
 
 ### Loose End
 
 | Question | Answer |
 |---|---|
-| The warning | One arm unwinds from the shoulder, its end glows: 0.6 s |
-| The arm | 4 far, 1 high, at your height. Stops at a Block |
-| **The loose end** | Trails 1.5 behind it. **Tap the thread on it: it is not pulled, it spins** for 1.5 s, loses 10 health and hurts nobody. Once in 3 s |
-| Hurt | At half its health only one arm is left, and its rest is 2.0 s |
-| **The lizard** | Beaten the first time, it runs off with the end and winds up the nearest pot or pillar within 8: 1 × 1.5, 10 health, only hops towards you and pushes. Nothing near: it shrugs, and that is the end |
-| Drops | 1 to 3 bandage. 1 in 3: a pot's find. Special: *Shopping List*, 1 in 10: shows three things of this land you have not met |
+| The warning | At the start of the 0.6 s the shoulder unwinds. Show the whole reach. Fix the side (right on a tie) and aim level at the player's middle, keeping the whole arm within the mummy's height. Its centre is 0.5 to 1.4 above the feet |
+| The arm | From its front, 4 far, 1 high, in 0.2 s. Solid Blocks and shut doors stop it. Platforms let it through. New cover can shorten the blow, digging cannot lengthen the warning. Each player once for 26 on the way out. No return hit |
+| Hurt | At 20 health or less one arm is left. The next rest takes 2 s instead of 1.4. Finish the current action once. The lizard peeps out but has no separate hit or bonus |
+| **The loose end** | Tap the tip, a square of side 0.5 centred 1.5 behind the back and 0.5 above the feet. If the line from the body to its centre is blocked, there is no tip to take. You need a clear line and the usual 6 to its centre. Hold or tap the body as usual |
+| **The spin** | A tap on the tip cancels the warning, ends Stuck and frees it from a wall. It spins in place for 1.5 s, can fall and be hit, cannot attack or be pulled. Then it can warn at once. Exactly 10 health lost at the start, credited to the tapper, even the last 10. No weapon effects. Once in 3 s from the start for everybody together, separate from body pulls. A tap during the strike or while waiting costs nothing and does nothing |
+| **The lizard** | First defeat, even by fire or a spin. At once borrow the nearest pot's shape within 8 straight from the middle of its feet to the pot's bottom centre, with support and room for 1 × 1.5. Ties left then lower. **The pot stays, with its find.** Pillars count the same when they exist. No fit means the lizard shrugs and the fight ends here |
+| **One last hop** | Same Mob number and participants, 10 fresh health. End the old threads, effects, timers and spin. No loose end. It sees 10 and hops towards you like a Gulp, up to 2 across and 1.5 high, 0.5 s in the air on level ground and 0.3 s on the ground. The Host shows the landing as it sets off |
+| Push | Only on arrival at that landing, each standing player touching its side or overlapping it moves 1 away on their own PC, up to a wall. Exactly centred goes the way it faces. No damage, separate warning or extra wait. A pull that interrupts a hop gives no landing push |
+| Drops | Only at final defeat, once per participant. 6 coins and 1 to 3 bandage. 1 in 3 gives a stage 2 Dunes pot's find, oil for Light. Special: *Shopping List*, 1 in 10, Ticking, stage 2. Later it shows three things of this land you have not met |
+
+**Test together.** Dig out the warned wall, then step beyond its old face. No hit. Two taps at once take 10 altogether. A last tap beside a pot exactly 8 away starts the new body. A friend finishes it. Both get one roll and can still break the original pot.
 
 ### Four-Hump
 
@@ -218,6 +260,15 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | **What disturbs it** | It cannot be hurt. A Mob within 3 of it stops it for as long as it is there. After 20 s in all, it lies down and is a dune. Two Mobs of the list come on the way, after 15 and after 35 s |
 | A player hits it | All lamps out, a dune, at once |
 | Something in its way | It walks over steps of 3 and gaps of 4. What is higher it waits before, 10 s, then it is a dune |
+
+#### Four-Hump, exactly
+
+- **Rare daylight draw.** Use the usual 1 in 100 rare draw with Luck, never the ordinary day weights. It uses one nearby Mob place and the rare place. Never request an `AttackTurns` turn, choose it as prey, attach a thread, or give it health, contact damage, coins or a defeat. Its four lights belong only to its picture.
+- **Destination.** At spawn choose a clear surface landing 100 to 120 columns from its centre in the Dunes. Prefer the side with more Dunes, right on a tie, then the other. Prefer the oasis in Old Sandglass's ground, otherwise a clear stretch of sand. Closest to 110 then lower column wins. The water is a picture on arrival, no liquid or terrain edit. No legal destination means a failed spawn. The Host fixes the place once. It can finish after dark.
+- **Walk.** Check the entire body, including clearance over steps up or down at most 3 and across a gap of up to 4 with a safe far side. Never dig. Count 10 s continuously blocked by terrain, reset on progress. Count enemy stops separately, cumulatively for 20 s, even while terrain also blocks it. Count a hostile Mob within 3 of the body once per instant however many are near. At 15 and 35 elapsed seconds from setting off try one ordinary Dunes day draw each, obeying all caps and placement rules, no retries or rare draws.
+- **Failure.** A direct player weapon hit ends the trip even at zero damage. Ignore Helpers, traps, incidental fire and other Mobs' attacks. A failed trip turns only this creature into a dune picture. No Blocks, no loot. Remove it from the lists. Failure wins a tie with arrival.
+- **Arrival.** The Host records every standing character within 12 straight of its centre once, rolls each an ordinary chest of the arrival land and keeps the personal contents for 300 s. Open by the usual chest reach, take only, no shared deposits or crafting. Reopening or reconnecting reveals only that character's remainder. A full bag leaves the item in the chest. Save the remainder and time with the World, never roll on load. Late arrivals cannot claim one. Release the Mob and rare place on arrival. No duplicate reward when several friends open together.
+- **Test.** With three attack turns taken, it walks 100 level Blocks in 50 s without disturbing them. Gaps 4 and 5, steps 3 and 4. Enemy stops of 11 and 9 end the trip. A player at 12 gets one chest, at 12.1 none. Save after one take and reopen. No refill, no access at 300 s.
 
 ## The Caverns
 
@@ -241,7 +292,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | After it | Lies for 1.5 s, walks to the nearest wall at 1.5, climbs home at 2. All the time it can be hit and does nothing |
 | Nobody comes | It never leaves by itself |
 | Best answer | Step in and out. Then it is yours |
-| Drops | 1 to 3 dripstone. Special: *Patience*, 1 in 25 (to wear: the first hit after 5 s of standing still counts double) |
+| Drops | 1 to 3 dripstone. Special: *Wait For It*, 1 in 25 (to wear: the first hit after 5 s of standing still counts double) |
 
 ### Stone Beard
 
