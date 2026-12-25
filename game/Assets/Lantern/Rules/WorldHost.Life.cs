@@ -25,11 +25,14 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The Host hurts this player by itself, such as when the time in a Snare is up. False if it does nothing, because
-        /// they have fallen or nothing hurts them yet.
+        /// they have fallen or nothing hurts them yet. damage: before Armour.
         /// </summary>
-        public bool Hurt(int player, int damage)
+        public bool Hurt(int player, int damage, HurtFrom from)
         {
-            if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null || !guest.Life.Hurt(damage, clock))
+            if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null)
+                return false;
+            damage = AfterArmour(guest, damage, from);
+            if (!guest.Life.Hurt(damage, clock))
                 return false;
             // A heal that they began before they heard of it does not count.
             guest.HurtsByHost++;
@@ -50,12 +53,23 @@ namespace Lantern.Rules
             return light;
         }
 
+        /// <summary>This player eats something that gives so much health. How much it was: nothing for whoever has fallen.</summary>
+        public int GiveHealth(int player, int many)
+        {
+            if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null)
+                return 0;
+            int health = guest.Life.AddHealth(many);
+            TellLives();
+            return health;
+        }
+
         // ---- What they ask for
 
         private void BeHit(Asked asked, HurtBy by, double struck)
         {
             Vitals life = asked.Guest.Life;
             int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) || IsInside(asked.Player, struck) ? 0 : DamageOf(by, asked.Player);
+            damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
@@ -68,6 +82,11 @@ namespace Lantern.Rules
             FallsWithoutHealth(asked.Player, asked.Guest);
             TellLives();
         }
+
+        // What they wear now counts, not what they wore when it hit them.
+        private static int AfterArmour(Guest guest, int damage, HurtFrom from) => from == HurtFrom.NoArmourHelps
+            ? damage
+            : Armour.Leaves(damage, guest.Who.Bag.ArmourPoints, guest.Life.Most, from == HurtFrom.Boss);
 
         /// <summary>This player fell. How is in LifeOf.</summary>
         public event Action<int> Fell;
@@ -114,7 +133,7 @@ namespace Lantern.Rules
 
         private void Heal(Asked asked, int hurtsHeard)
         {
-            if (!asked.IsTooFast && hurtsHeard == asked.Guest.HurtsByHost && asked.Guest.Life.StartHeal(clock))
+            if (!asked.IsTooFast && hurtsHeard == asked.Guest.HurtsByHost && asked.Guest.Life.StartHeal(clock, Armour.HealCosts(asked.Bag, objects, asked.Seen)))
                 TellLives();
             else
                 // Their PC shows one already.
@@ -173,6 +192,8 @@ namespace Lantern.Rules
                 if (one.Value != guest && one.Value.Life != null)
                     guest.Send(AboutLife(one.Key, one.Value));
             TellLives();
+            TellWornTo(guest);
+            TellWorn();
         }
 
         private void LeavesLife(int player, Guest guest)

@@ -38,6 +38,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Now, pc.Guest.Bosses[Hush.Number], $"player {pc.Player}");
             Assert.AreEqual(host.SnareOf(Hush.Number), pc.Guest.Snares.TryGetValue(Hush.Number, out BossSnare snare) ? snare : (BossSnare?)null,
                 $"player {pc.Player}: who is snared");
+            CollectionAssert.AreEqual(host.PartsOf(Hush.Number), pc.Guest.PartsOf(Hush.Number), $"player {pc.Player}: the parts");
         }
 
         // ---- How it stands with him
@@ -855,6 +856,9 @@ namespace Lantern.Tests.Rules
                     case 4 when last is BossAttack attack: host.BossPartGone(Hush.Number, attack.Number, random.Next(2)); break;
                     case 5 when fights: host.Snare(Hush.Number, 1 + random.Next(4)); break;
                     case 6 when random.Next(8) == 0: host.EndSnare(Hush.Number, SnareEnd.TimeUp); break;
+                    case 8 when fights:
+                        host.SetBossParts(Hush.Number, Enumerable.Range(1, random.Next(4)).Select(number => Part(number, random.Next(3), 160 + random.Next(2))).ToArray());
+                        break;
                     case 7 when random.Next(5) == 0 || !fights: host.SetBoss(Now.In((BossPhase)random.Next(4), now).For(1 + random.Next(4))); break;
                 }
                 if (random.Next(200) == 0)

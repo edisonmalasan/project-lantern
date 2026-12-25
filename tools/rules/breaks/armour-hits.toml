@@ -1,0 +1,156 @@
+# Armour in real hits, and the price of a heal (#76, slice c). How this works: tools/break_rules.py
+
+[[break]]
+name = "a Mob's hit goes through Armour"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''            damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
+'''
+new = ''
+
+[[break]]
+name = "the Host's own hurt goes through Armour"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''            damage = AfterArmour(guest, damage, from);
+'''
+new = ''
+
+[[break]]
+name = "a boss has a larger least"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Life.Most, from == HurtFrom.Boss)'
+new = 'guest.Life.Most, false)'
+
+[[break]]
+name = "a boss's attack counts as a boss's"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob'
+new = 'HurtFrom.Mob'
+
+[[break]]
+name = "a Mob's hit is not a boss's"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob'
+new = 'HurtFrom.Boss'
+
+[[break]]
+name = "some things pass through Armour"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''from == HurtFrom.NoArmourHelps
+'''
+new = '''false
+'''
+
+[[break]]
+name = "the least is a part of full health"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Who.Bag.ArmourPoints, guest.Life.Most,'
+new = 'guest.Who.Bag.ArmourPoints, guest.Life.Health,'
+
+[[break]]
+name = "the Host asks what a heal costs"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'StartHeal(clock, Armour.HealCosts(asked.Bag, objects, asked.Seen))'
+new = 'StartHeal(clock)'
+
+[[break]]
+name = "their own PC knows the price"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = 'IsIn ? Armour.HealCosts(character.Bag, Objects, player) : Vitals.HealCosts'
+new = 'Vitals.HealCosts'
+
+[[break]]
+name = "only with the whole set"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'bag.WornSet == ArmourSet.Lamplighter && '
+new = ''
+
+[[break]]
+name = "only near a lamp"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = ' && objects.HasPlayersLampNear(player, LampIsNear)'
+new = ''
+
+[[break]]
+name = "near is 8 Blocks"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'LampIsNear = 8'
+new = 'LampIsNear = 9'
+
+[[break]]
+name = "it costs two"
+file = "game/Assets/Lantern/Rules/Armour.cs"
+old = 'LamplighterHealCosts = 2'
+new = 'LamplighterHealCosts = 1'
+
+[[break]]
+name = "a lamp of the World does not count"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''!it.IsOfTheWorld && IsLit(it)
+'''
+new = '''IsLit(it)
+'''
+
+[[break]]
+name = "it must shine"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''!it.IsOfTheWorld && IsLit(it)
+'''
+new = '''!it.IsOfTheWorld
+'''
+
+[[break]]
+name = "from the middle across"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Spot.X + it.Type.Width / 2f, it'
+new = 'it.Spot.X, it'
+
+[[break]]
+name = "from the middle upwards"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Spot.Y + it.Height / 2f)'
+new = 'it.Spot.Y)'
+
+[[break]]
+name = "a planted Street Lamp counts"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''
+
+            || Lamps.All.Any(lamp => player.IsWithin(distance, lamp.Foot.X + 0.5f, lamp.Foot.Y + StreetLamp.Spots / 2f))'''
+new = ''
+
+[[break]]
+name = "a planted lamp's middle"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'lamp.Foot.Y + StreetLamp.Spots / 2f'
+new = 'lamp.Foot.Y'
+
+[[break]]
+name = "the price is kept"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''            price = costs;
+'''
+new = ''
+
+[[break]]
+name = "the price is asked for at the start"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '!CanHeal(costs))'
+new = '!CanHeal(HealCosts))'
+
+[[break]]
+name = "the price is asked for at the end"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '!CanHeal(price))'
+new = '!CanHeal(1))'
+
+[[break]]
+name = "no heal is free"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'costs < 1 || '
+new = ''
+
+[[break]]
+name = "none costs more than there is"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = ' || costs > MostLight'
+new = ''

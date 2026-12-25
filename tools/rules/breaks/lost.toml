@@ -1,0 +1,55 @@
+# A connection that breaks while the Host is telling something. See tools/break_rules.py.
+
+[[break]]
+name = "whoever is lost while told is gone at once"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (telling > 0)"
+new = "if (telling > 99)"
+
+[[break]]
+name = "the Host's own player does not count as told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "guest.Send = Telling(end.Hear);"
+new = "guest.Send = end.Hear;"
+
+[[break]]
+name = "a message never ends"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "                telling--;\n"
+new = ""
+
+[[break]]
+name = "a message that fails never ends"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            finally\n            {\n                telling--;\n            }"
+new = "            catch (ArithmeticException)\n            {\n            }\n            telling--;"
+
+[[break]]
+name = "a message never begins"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            telling++;\n"
+new = ""
+
+[[break]]
+name = "whoever was lost stays for good"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "                clock = now;\n            LetGoOfTheLost();"
+new = "                clock = now;"
+
+[[break]]
+name = "whoever comes back finds themselves there"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            LetGoOfTheLost();\n            guests.Add("
+new = "            guests.Add("
+
+[[break]]
+name = "the Host's own finds themselves there"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            LetGoOfTheLost();\n            if (guests.ContainsKey(player))"
+new = "            if (guests.ContainsKey(player))"
+
+[[break]]
+name = "whoever is lost while another is let go waits in the list"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "while (lost.Count > 0)"
+new = "for (int many = lost.Count; many > 0; many--)"

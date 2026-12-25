@@ -1012,11 +1012,11 @@ new = 'asked.IsTooFast'
 name = "a request does not tell what lies loose"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-                does(asked);
+            TellWorn();
             TellLoose();
 '''
 new = '''
-                does(asked);
+            TellWorn();
 '''
 
 [[break]]
@@ -1249,8 +1249,8 @@ new = '            if'
 [[break]]
 name = "a stay is the same as the last"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'Send = send, Stay = ++stays'
-new = 'Send = send, Stay = stays'
+old = 'Send = Telling(send), Stay = ++stays'
+new = 'Send = Telling(send), Stay = stays'
 
 [[break]]
 name = "the same character comes in twice"
@@ -1448,19 +1448,9 @@ new = '''
 
 [[break]]
 name = "putting a tool on does not show"
-file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = '''
-            Ask(MessageKind.Wear, player, writer =>
-            {
-                writer.Write((byte)bagPlace);
-                PackedBag.Write(writer, thing);
-            }, Moving.InBag(bagPlace));'''
-new = '''
-            Ask(MessageKind.Wear, player, writer =>
-            {
-                writer.Write((byte)bagPlace);
-                PackedBag.Write(writer, thing);
-            });'''
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = 'new Moving { Changes = place => !place.IsInChest && place.Number == bagPlace, Worn = where }'
+new = 'new Moving { Worn = where }'
 
 [[break]]
 name = "what is placed does not show in the bag"

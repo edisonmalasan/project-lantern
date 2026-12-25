@@ -344,6 +344,22 @@ namespace Lantern.Tests.Rules
             attack.Start();
             attack.Passes(Mole.Warning + Mole.Attack.LastsFor + Mole.Rest + 0.1);
             Assert.AreEqual(AttackPhase.Ready, attack.Phase, "The next time it is as before.");
+
+            attack.Start();
+            attack.Passes(Mole.Warning + Mole.Attack.LastsFor + 0.1);
+            attack.Dazzle(Mole.Dazzled);
+            attack.Passes(Mole.Rest + 0.1);
+            Assert.AreEqual(AttackPhase.Rest, attack.Phase, "And lit once more it sits longer once more.");
+        }
+
+        [Test]
+        public void LitOnlyBeforeItsBurstItRestsAsUsual()
+        {
+            MobAttack attack = MobAttack.Of(Mole);
+            attack.Start();
+            attack.Dazzle(1);
+            attack.Passes(Mole.Warning + Mole.Attack.LastsFor + Mole.Rest + 0.1);
+            Assert.AreEqual(AttackPhase.Ready, attack.Phase);
         }
 
         [Test]

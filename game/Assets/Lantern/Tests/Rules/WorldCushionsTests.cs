@@ -150,7 +150,7 @@ namespace Lantern.Tests.Rules
         public void AGhostLandsOnNothing()
         {
             Pc reed = Joined(1, character: With(Jelly)), wick = Joined(2, 164.5f);
-            host.Hurt(1, 100);
+            host.Hurt(1, 100, HurtFrom.NoArmourHelps);
             Play(0.3);
             Assert.AreEqual(LifeState.Ghost, Life(1).State);
             reed.Guest.LandsOnACushion(reed.Body, now);
