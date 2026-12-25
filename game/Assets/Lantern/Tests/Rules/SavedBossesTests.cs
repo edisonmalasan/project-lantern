@@ -164,7 +164,7 @@ namespace Lantern.Tests.Rules
             Fight(HostOf(saved), Uncle.Number, Place);
             Dig(saved, 8, 9);
             byte[] sixth = FileOf(saved);
-            // How many have something to stand there. Of the ground: how many bosses, which, how many Spots, and one of 10 bytes.
+            // How many have something to stand there. Of the ground: how many bosses, which, how many Spots, and one of 12 bytes.
             sixth = sixth.SkipLast(4 + NoRooms.Length + 2 + 2 + 2 + 4 + 12 + 4 + saved.Bosses.Pack().Length + 8).ToArray();
             sixth[5] = 6;
 
