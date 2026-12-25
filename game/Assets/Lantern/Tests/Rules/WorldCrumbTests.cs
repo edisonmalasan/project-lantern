@@ -290,6 +290,61 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NoWakeThroughUnknownGroundEvenWithTheRightSpot()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1, 10);
+            StandsAt(reed, 160, Ground + 1);
+            Assert.IsTrue(reed.Guest.Ground.IsUnknown(Baker));
+            Assert.IsNull(reed.Guest.WakeAim(reed.Body));
+            Assert.AreEqual(Refusal.HoldsNoThread, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
+            Assert.IsFalse(reed.ToHost.Sent.Any(message => message[0] == 19));
+        }
+
+        [Test]
+        public void TheHostRechecksBothCellsWhenTheGuestStillSeesAir()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            var end = ThreadEnd.OnObject(Baker);
+            truth[new Spot(162, Ground)] = new Block(BlockKind.Stone);
+            truth[new Spot(162, Ground + 1)] = new Block(BlockKind.Stone);
+            HoldsNot(reed, end, Refusal.HoldsNoThread);
+            truth[new Spot(162, Ground)] = default;
+            StandsAt(reed, 156, Ground + 0.5f);
+            Play(2);
+            HoldsNot(reed, end, Refusal.TooFar, new Body(162, Ground + 0.5f, 1, 2));
+            Assert.AreEqual(3, Life(1).Light);
+        }
+
+        [Test]
+        public void LeavingCancelsTheWakeAndOldRequestsDoNotStartOrStopAnother()
+        {
+            StoppedBaker();
+            Pc reed = Joined(1);
+            ThreadEnd end = ThreadEnd.OnObject(Baker);
+            Holds(reed, end);
+            byte[] before = reed.ToHost.Sent.Last(message => message[0] == 19);
+            SavedCharacter character = host.WhoIs(1);
+            Leave(reed);
+            Play(1);
+            reed = Joined(1, 160, character);
+            host.Hear(1, before);
+            Play(1);
+            Assert.AreEqual(3, Life(1).Light);
+            Holds(reed, end);
+            reed.Guest.LetGo(reed.Body);
+            byte[] release = reed.ToHost.Sent.Last(message => message[0] == 20);
+            Holds(reed, end);
+            host.Hear(1, release);
+            Play(0.6);
+            host.Hear(1, reed.ToHost.Sent.Last(message => message[0] == 19));
+            Play(1);
+            Assert.AreEqual(2, Life(1).Light);
+            Assert.IsTrue(host.ThreadOf(1).IsNothing);
+        }
+
+        [Test]
         public void AWorldWithNoFindHasNoBakerOrKnock()
         {
             Pc reed = Joined(1);

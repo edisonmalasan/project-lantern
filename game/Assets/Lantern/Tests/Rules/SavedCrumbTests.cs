@@ -89,6 +89,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ReopeningKeepsTheWakeButNeverTheTimeOnAThread()
+        {
+            SavedWorld saved = Older(true);
+            var body = new Body(3.5f, 3, 1, 2);
+            var end = ThreadEnd.OnObject(Pocket);
+            WorldGuest Join(WorldHost host) => host.JoinHere(1,
+                new SavedCharacter(Guid.NewGuid(), "Wick", Bag.ToStartWith()), body);
+            var first = new WorldHost(saved);
+            Join(first).Hold(end, body);
+            first.Tick(0.49);
+            saved = Open(FileOf(saved));
+            var second = new WorldHost(saved);
+            WorldGuest wick = Join(second);
+            Assert.IsTrue(wick.Held.IsNothing);
+            second.Tick(10);
+            Assert.AreEqual(ResidentAct.Stopped, second.Crumb.Value.Act);
+            byte[] atWake = null;
+            second.ResidentChanged += () => atWake = FileOf(saved);
+            wick.Hold(end, body);
+            second.Tick(10.49);
+            Assert.IsNull(atWake);
+            second.Tick(10.5);
+            SavedWorld again = Open(atWake);
+            Assert.AreEqual(1, again.Residents.All.Count);
+            Assert.AreEqual(ResidentAct.ToLamp, again.Residents.Crumb.Value.Act);
+            Assert.AreEqual(Pocket, again.Residents.Crumb.Value.Feet);
+            Assert.IsNull(again.Objects[Pocket]);
+            Assert.IsNull(Join(new WorldHost(again)).WakeAim(body));
+        }
+
+        [Test]
         public void ASecondBakerOrARecordInTheWrongPlaceIsDamage()
         {
             SavedWorld saved = Older(true);
