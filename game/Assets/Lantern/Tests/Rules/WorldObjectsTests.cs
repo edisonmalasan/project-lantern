@@ -252,7 +252,11 @@ namespace Lantern.Tests.Rules
 
             Assert.IsNotNull(objects[new Spot(1, 3)]);
             Assert.IsNull(objects[new Spot(1, 4)]);
-            Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(ObjectKind.Pot, default, 2));
+            foreach (ObjectKind kind in Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Skip(1))
+                if (kind == ObjectKind.Tree || kind == ObjectKind.Fir || kind == ObjectKind.Palm || kind == ObjectKind.Cactus)
+                    Assert.AreEqual(5, new WorldObject(kind, default, 5).Height, kind.ToString());
+                else
+                    Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(kind, default, 2), kind.ToString());
             Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(ObjectKind.Tree, default, 0));
             Assert.Throws<ArgumentOutOfRangeException>(() => new WorldObject(ObjectKind.Tree, default, 33));
         }

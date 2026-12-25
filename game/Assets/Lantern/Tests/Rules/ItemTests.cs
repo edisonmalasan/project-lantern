@@ -15,7 +15,8 @@ namespace Lantern.Tests.Rules
                     "HardStone=8", "ColdIronOre=9", "FlatStone=10", "CandleWax=11", "BedSpring=12", "LampOil=13", "Lampcap=14", "Scrap=15", "SnipperIron=16", "LeadPipe=17", "SiltPearl=18", "PaperWing=19", "Button=20", "Felt=21", "ThreadWax=22", "BellBronze=23", "Workbench=24", "Platform=25", "Springbow=26", "PocketCandle=27", "WalkingKettle=28", "NineSkips=29", "Chest=30", "Door=31", "Table=32", "Chair=33", "Bed=34", "PracticeDummy=35", "Forge2=36", "BrassBar=37", "Glass=38", "Brick=39", "Hook=40", "LampPost=41", "PaperLantern=42", "PearlLamp=43", "SnipperAxe=44", "SnipperHammer=45", "RopeShot=46", "BellPick=47", "Popper=48", "DinnerBell=49", "ScrapPick=50", "Axe=51", "StreetLamp=52", "LowNote=53", "GrumpyBox=54", "FeltSoles=55", "SecondKnot=56", "SpareFuse=57", "PorchLight=58", "ButtonMice=59", "LamplighterCage=60", "Doorknocker=61",
                     "Jelly=62", "FlowerSeed=63", "Honey=64", "BouncingBoots=65", "Glowbud=66", "MeadowSoil=67",
                     "LamplighterCoat=84", "LamplighterBoots=85",
-                    "Snow=90", "FrozenSoil=91", "Ice=92", "Sand=93", "Sandstone=94", "CutSandstone=95" },
+                    "Snow=90", "FrozenSoil=91", "Ice=92", "Sand=93", "Sandstone=94", "CutSandstone=95",
+                    "FirCone=96", "Cactus=97", "FrostMint=98", "Saltwort=99" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 

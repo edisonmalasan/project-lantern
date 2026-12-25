@@ -814,7 +814,7 @@ namespace Lantern.Tests.Rules
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky",
             // What came after the last game with players: the first Armour (#76), the things of the meadow Mobs (#70), the places
-            // of the Long Meadow (#72), Peg (#73) and the ground of the side lands (#81), as far as they are merged.
+            // of the Long Meadow (#72), Peg (#73) and the ground and plants of the side lands (#81), as far as they are merged.
             "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999"
                 + " ColdIronOre:3:999 FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
                 + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999 ThreadWax:2:999"
@@ -824,7 +824,8 @@ namespace Lantern.Tests.Rules
                 + " BellPick:3:99 Popper:2:99 DinnerBell:2:99 ScrapPick:1:99 Axe:1:99 StreetLamp:2:99 LowNote:2:99 GrumpyBox:2:99"
                 + " FeltSoles:1:99 SecondKnot:2:99 SpareFuse:2:99 PorchLight:2:99 ButtonMice:2:99 LamplighterCage:2:99 Doorknocker:2:99"
                 + " Jelly:1:999 FlowerSeed:1:999 Honey:1:999 BouncingBoots:1:99 Glowbud:1:999 MeadowSoil:1:999 LamplighterCoat:2:99"
-                + " LamplighterBoots:2:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999; "
+                + " LamplighterBoots:2:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999"
+                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding"
                 + " Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil Snow"
@@ -840,9 +841,9 @@ namespace Lantern.Tests.Rules
                 + "World 40000000; "
                 + "ObjectKind None Start Tree ScrapHeap Glowbud OldBed Lampcap FlatStone Pot SpareFlame StreetLamp PipeMouth Chest Lamp"
                 + " Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb"
-                + " EmptyPlot UnlitLamp Signpost Peg; "
+                + " EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb"
-                + " EmptyPlot UnlitLamp Signpost Peg; "
+                + " EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky Whitewood SingingDunes; "
                 + "WearKind None Cage Coat Boots Pick Axe Hammer",
         };

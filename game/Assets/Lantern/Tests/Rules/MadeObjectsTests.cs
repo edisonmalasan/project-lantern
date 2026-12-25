@@ -22,7 +22,7 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(find.Kind == FindKind.Bed ? "OldBed" : find.Kind.ToString(), it.Kind.ToString());
                 Assert.AreEqual(find.Spot, it.Spot);
                 Assert.IsTrue(it.IsOfTheWorld);
-                Assert.AreEqual(find.Kind == FindKind.Tree ? find.Size : it.Type.Height, it.Height, it.ToString());
+                Assert.AreEqual(it.Type.IsAsHighAsMade ? find.Size : it.Type.Height, it.Height, it.ToString());
                 foreach (Spot spot in it.Spots)
                     Assert.AreEqual(it.Kind == ObjectKind.StreetLamp, made.World[spot].Kind != BlockKind.None, $"{it}, {spot}");
                 Assert.AreEqual(it.Kind == ObjectKind.Chest, it.Chest != null);
@@ -57,7 +57,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(
                 "None=0 Start=1 Tree=2 ScrapHeap=3 Glowbud=4 OldBed=5 Lampcap=6 FlatStone=7 Pot=8 SpareFlame=9 StreetLamp=10 PipeMouth=11 "
                 + "Chest=12 Lamp=13 Hook=14 Workbench=15 Forge2=16 Door=17 Table=18 Chair=19 Bed=20 PracticeDummy=21 LampPost=22 "
-                + "PaperLantern=23 PearlLamp=24 DinnerBell=25 Popper=26 Crumb=27 EmptyPlot=28 UnlitLamp=29 Signpost=30 Peg=31",
+                + "PaperLantern=23 PearlLamp=24 DinnerBell=25 Popper=26 Crumb=27 EmptyPlot=28 UnlitLamp=29 Signpost=30 Peg=31 "
+                + "Fir=32 Palm=33 Cactus=34 FrostMint=35 Saltwort=36",
                 string.Join(" ", Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Select(kind => $"{kind}={(int)kind}")));
         }
 

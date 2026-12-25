@@ -215,6 +215,8 @@ namespace Lantern.Tests.Rules
             new TestCaseData(1, new[] { Pot, 1, 1, 2, 0 }).SetName("APotTwoHigh"),
             new TestCaseData(1, new[] { Tree, 1, 1, 0, 0 }).SetName("ATreeOfNoHeight"),
             new TestCaseData(1, new[] { Tree, 1, 1, 33, 0 }).SetName("ATreeTooHigh"),
+            new TestCaseData(1, new[] { (int)ObjectKind.Cactus, 1, 1, 0, 0 }).SetName("ACactusOfNoHeight"),
+            new TestCaseData(1, new[] { (int)ObjectKind.FrostMint, 1, 1, 2, 0 }).SetName("AHerbTwoHigh"),
             new TestCaseData(1, new[] { Door, 1, 1, 1, 0 }).SetName("ADoorOneHigh"),
             new TestCaseData(2, new[] { Pot, 1, 1, 1, 0, Pot, 1, 1, 1, 0 }).SetName("TwoInOneSpot"),
             new TestCaseData(2, new[] { Pot, 2, 1, 1, 0, Pot, 1, 1, 1, 0 }).SetName("NotInOrder"),

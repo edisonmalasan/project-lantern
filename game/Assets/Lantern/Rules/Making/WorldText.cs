@@ -55,6 +55,11 @@ namespace Lantern.Rules
             FindKind.UnlitLamp => 'l',
             FindKind.Signpost => 'Y',
             FindKind.Peg => 'Q',
+            FindKind.Fir => 'X',
+            FindKind.Palm => 'V',
+            FindKind.Cactus => 'K',
+            FindKind.FrostMint => 'e',
+            FindKind.Saltwort => 'y',
             _ => '?'
         };
     }

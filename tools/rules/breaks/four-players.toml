@@ -15,8 +15,12 @@ new = ''
 [[break]]
 name = "Regrowth: nobody hears of it"
 file = "game/Assets/Lantern/Rules/Regrowth.cs"
-old = 'grown.Add(it);'
-new = 'if (grown.Count == 0) grown.Add(it);'
+old = '''
+                    objects.Put(it);
+                    grown.Add(it);'''
+new = '''
+                    objects.Put(it);
+                    if (grown.Count == 0) grown.Add(it);'''
 
 [[break]]
 name = "Regrowth: no lampcaps"

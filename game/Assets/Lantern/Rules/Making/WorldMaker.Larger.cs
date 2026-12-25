@@ -37,6 +37,7 @@ namespace Lantern.Rules
             LayOres(ChanceOf(9));
             LaySideLands(ChanceOf(48), ChanceOf(49));
             StampSidePieces();
+            PlantSideLands(ChanceOf(50));
             StrewFinds(ChanceOf(10));
             CutSlopes();
             world.SkyFrom = plan.SkyFrom;

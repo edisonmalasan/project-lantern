@@ -37,6 +37,9 @@ namespace Lantern.Rules
         /// <summary>The rise of the highest natural Block of a column.</summary>
         public int SurfaceAt(int i) => surface[i];
 
+        /// <summary>What is drawn right on that Block.</summary>
+        public char FootOver(int i) => surface[i] < High ? At(i, surface[i] + 1) : '.';
+
         public static SideDrawing Of(SidePart part) => part.Kind switch
         {
             SideKind.WhiteStair => SideDrawings.Stair,

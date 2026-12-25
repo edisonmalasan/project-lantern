@@ -197,7 +197,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WhatIsDrawnInItIsThereAndNothingElseButHeaps()
+        public void WhatIsDrawnInItIsThereAndNothingElseButHeapsAndWhatGrows()
         {
             var withMoreHeaps = new HashSet<SideKind>();
             foreach (Piece piece in Pieces)
@@ -212,7 +212,7 @@ namespace Lantern.Tests.Rules
                             Assert.IsTrue(there.Any(find => find.Kind == kind && find.Spot == spot), $"{piece.Of}: no {kind} at {i}, {rise}");
                             drawn.Add(spot);
                         }
-                foreach (Find find in there.Where(find => !drawn.Contains(find.Spot)))
+                foreach (Find find in there.Where(find => find.Kind < FindKind.Fir && !drawn.Contains(find.Spot)))
                 {
                     Assert.IsTrue(find.Kind == FindKind.ScrapHeap && !piece.IsBare, $"{piece.Of}: {find}");
                     withMoreHeaps.Add(piece.Part.Kind);

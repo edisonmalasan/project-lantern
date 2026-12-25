@@ -45,7 +45,10 @@ namespace Lantern.Rules
             {
                 [FindKind.ScrapHeap] = new Amount(60, 72), [FindKind.Glowbud] = new Amount(32, 40), [FindKind.Bed] = new Amount(6, 6),
                 [FindKind.FlatStone] = new Amount(90, 110), [FindKind.Pot] = new Amount(520, 580), [FindKind.Chest] = new Amount(20, 20),
-                [FindKind.SpareFlame] = new Amount(2, 2), [FindKind.PipeMouth] = new Amount(48, 72)
+                [FindKind.SpareFlame] = new Amount(2, 2), [FindKind.PipeMouth] = new Amount(48, 72),
+                // As many firs and cacti as there is room for.
+                [FindKind.Fir] = new Amount(12, 40), [FindKind.Cactus] = new Amount(8, 40), [FindKind.Palm] = new Amount(2, 2),
+                [FindKind.FrostMint] = new Amount(16, 20), [FindKind.Saltwort] = new Amount(16, 20)
             },
             // One more is in a den, one on the White Stair and one in the Leaning Tower, in place of three in upper chambers.
             UpperChests = 5, LowerChests = 8, PipeChambers = new Amount(16, 24),
@@ -178,6 +181,12 @@ namespace Lantern.Rules
         /// </summary>
         public Amount MeadowTreeHeight = new Amount(5, 8), MeadowTreesApart = new Amount(3, 4), OaksApart = new Amount(7, 9);
         public int TreeCells = 177;
+        /// <summary>
+        /// Of a side land, counted from the World's edge: where something may grow, from which column on it is the half nearer
+        /// to the Meadow, and how many columns from one to the next.
+        /// </summary>
+        public Amount SideGrows = new Amount(14, 207), FirHeight = new Amount(6, 12), PalmHeight = new Amount(6, 9);
+        public int SideNearer = 105, SideTreesApart = 5, HerbsApart = 4, CactusHeight = 3, CactusFromHook = 3;
         /// <summary>
         /// Under the Meadow: the rows in which one stands in a burrow, how many columns it is level before it goes one up or
         /// down, and its dens.

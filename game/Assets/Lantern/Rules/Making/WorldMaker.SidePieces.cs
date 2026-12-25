@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Lantern.Rules
 {
     // What stands in the Whitewood and the Singing Dunes: docs/sandbox/ticket-lands-places.md, slices 2 and 3, exactly as
-    // ticket-side-drawings.md draws it. Trees and cacti come with #81. Nothing here is by chance: SideLayout has drawn all.
+    // ticket-side-drawings.md draws it. Its trees are WorldMaker.SidePlants' to plant. Nothing here is by chance: SideLayout has drawn all.
     public sealed partial class WorldMaker
     {
         // Of each column the lowest row that is drawn, 0 where nothing is. Null in the first World.

@@ -71,6 +71,11 @@ namespace Lantern.Rules
             FindKind.UnlitLamp => ObjectKind.UnlitLamp,
             FindKind.Signpost => ObjectKind.Signpost,
             FindKind.Peg => ObjectKind.Peg,
+            FindKind.Fir => ObjectKind.Fir,
+            FindKind.Palm => ObjectKind.Palm,
+            FindKind.Cactus => ObjectKind.Cactus,
+            FindKind.FrostMint => ObjectKind.FrostMint,
+            FindKind.Saltwort => ObjectKind.Saltwort,
             _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
         };
 
@@ -139,6 +144,30 @@ namespace Lantern.Rules
         internal bool MayGrow(ObjectKind plant, Spot spot, IEnumerable<Body> standing) =>
             world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld(ObjectType.Of(plant), spot, 1) && !standing.Any(body => IsIn(body, new[] { spot }));
+
+        /// <summary>
+        /// For Regrowth: the cactus as it is once it has one Spot more, which may be its first. Null if it is as high as it
+        /// was made, or if something is in the way.
+        /// </summary>
+        internal WorldObject NextOf(Find cactus, IEnumerable<Body> standing)
+        {
+            WorldObject there = this[cactus.Spot];
+            if (there == null)
+                return MayGrow(ObjectKind.Cactus, cactus.Spot, standing) ? new WorldObject(ObjectKind.Cactus, cactus.Spot) : null;
+            if (there.Kind != ObjectKind.Cactus || there.Height >= cactus.Size)
+                return null;
+            Spot top = Up(cactus.Spot, there.Height);
+            return world[top].Kind == BlockKind.None && IsFree(top) && !standing.Any(body => IsIn(body, new[] { top }))
+                ? new WorldObject(ObjectKind.Cactus, cactus.Spot, there.Height + 1) : null;
+        }
+
+        /// <summary>In place of what stands at its lowest Spot, if anything does.</summary>
+        internal void Replace(WorldObject it)
+        {
+            if (this[it.Spot] is WorldObject before)
+                Remove(before);
+            Put(it);
+        }
 
         internal static bool IsIn(Body body, IEnumerable<Spot> spots) => spots.Any(spot => body.IsIn(spot, BlockShape.Full));
 

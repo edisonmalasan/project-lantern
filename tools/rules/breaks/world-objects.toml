@@ -127,13 +127,13 @@ new = ''
 [[break]]
 name = "a pot has a height"
 file = "game/Assets/Lantern/Rules/WorldObject.cs"
-old = ' || kind != ObjectKind.Tree && height != 1'
+old = ' || !type.IsAsHighAsMade && height != 1'
 new = ''
 
 [[break]]
 name = "a tree is one high"
 file = "game/Assets/Lantern/Rules/WorldObject.cs"
-old = 'Height = kind == ObjectKind.Tree ? height : type.Height;'
+old = 'Height = type.IsAsHighAsMade ? height : type.Height;'
 new = 'Height = type.Height;'
 
 # What it protects

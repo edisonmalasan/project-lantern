@@ -33,10 +33,16 @@ namespace Lantern.Rules
         /// <summary>At a border of the Long Meadow.</summary>
         Signpost = 17,
         /// <summary>Where Peg waits to be found, in a cellar under the City.</summary>
-        Peg = 18
+        Peg = 18,
+        /// <summary>In the Whitewood. It has a height, as a tree has one, and so have a palm and a cactus.</summary>
+        Fir = 19,
+        Palm = 20,
+        Cactus = 21,
+        FrostMint = 22,
+        Saltwort = 23
     }
 
-    /// <summary>One object and its Spot. For a tree that is its lowest one, and Size is how many it is high.</summary>
+    /// <summary>One object and its Spot. For a tree or a cactus that is its lowest one, and Size is how many it is high.</summary>
     public readonly struct Find
     {
         public readonly FindKind Kind;
