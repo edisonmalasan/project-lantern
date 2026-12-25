@@ -23,17 +23,8 @@ namespace Lantern.Rules
         {
             foreach (KeyValuePair<int, Guest> one in guests.Where(one => one.Value != guest).ToList())
                 foreach (KeyValuePair<WearPlace, Thing> piece in one.Value.WornTold.ToList())
-                {
-                    if (!IsHere(guest))
-                        return;
-                    if (!IsHere(one.Value))
-                        break;
                     guest.Send(AboutWorn(one.Key, piece.Key, piece.Value));
-                }
         }
-
-        // Whoever is lost while something is sent is forgotten by everybody at once: nothing more may be told of them.
-        private bool IsHere(Guest guest) => guests.ContainsValue(guest);
 
         // Of whom anything has changed.
         private void TellWorn()
@@ -54,10 +45,7 @@ namespace Lantern.Rules
                         guest.WornTold.Remove(where);
                     else
                         guest.WornTold[where] = now;
-                    byte[] message = AboutWorn(one.Key, where, now);
-                    foreach (Guest friend in Everybody())
-                        if (IsHere(guest))
-                            friend.Send(message);
+                    TellEverybody(AboutWorn(one.Key, where, now));
                 }
             }
         }

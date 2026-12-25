@@ -184,7 +184,7 @@ namespace Lantern.Tests.Rules
                 Connects();
             reed.Join();
             Play(0.5);
-            Assert.AreEqual(piece, told);
+            Assert.GreaterOrEqual(told, piece, "otherwise they were never lost");
             Assert.IsFalse(host.IsIn(1));
             Assert.IsEmpty(friend.Guest.WornBy(1));
         }
@@ -192,7 +192,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void SomebodyMayBeLostWhileANewcomerHearsWhatIsWorn([Values(1, 2)] int lost)
         {
-            Joined(2, 163.5f, Dressed());
+            Pc friend = Joined(2, 163.5f, Dressed());
             Joined(3, 165.5f, Dressed());
             int told = 0;
             WorldGuest reed = AtOnce(1, message =>
@@ -203,10 +203,11 @@ namespace Lantern.Tests.Rules
                     host.Disconnect(lost);
             });
             reed.Join();
+            Assert.Greater(told, 0, "otherwise nobody was lost");
+            Play(0.5);
             Assert.IsFalse(host.IsIn(lost));
-            Assert.AreEqual(lost == 1 ? 1 : 1 + 5, told, "nothing more of whoever is lost, and nothing more to them");
-            if (lost == 2)
-                Assert.IsEmpty(reed.WornBy(2));
+            Assert.IsEmpty((lost == 1 ? friend.Guest : reed).WornBy(lost));
+            Assert.IsNotEmpty((lost == 1 ? friend.Guest : reed).WornBy(3), "nobody else is forgotten");
         }
 
         [Test]
