@@ -1,0 +1,45 @@
+# Older entries whose text a branch changed (#74), counted once.
+
+[[break]]
+name = "falling: Footing: an open door is shut"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && !there.IsOpen'
+new = ''
+
+[[break]]
+name = "falling: Footing: everything is a shut door"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'there.Kind == ObjectKind.Door && '
+new = ''
+
+[[break]]
+name = "meadow-three: a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.OnWall)'
+new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
+
+# ---- The Chimney Mole
+
+[[break]]
+name = "mob-messages: a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.OnWall)'
+new = '(MobAct)reader.ReadByte()'
+
+[[break]]
+name = "weapons-2: a shot is judged by its way"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'bool shot = weapon.Shoots;'
+new = 'bool shot = false;'
+
+[[break]]
+name = "weapons-2: a stone is no shot"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = '!weapon.Shoots'
+new = 'weapon.Style == HandStyle.Swing'
+
+[[break]]
+name = "weapons: a swing is no shot"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'weapon == null || !weapon.Shoots'
+new = 'weapon == null'
