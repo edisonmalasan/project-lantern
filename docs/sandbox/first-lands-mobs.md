@@ -79,12 +79,12 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Calm | No. It keeps 8 to 12 away and trots beside you until its turn comes |
+| Calm | No. Until its turn comes it goes away when you are nearer than 8, comes when you are further than 12, and stands between. If it cannot get away it stays, and may still attack |
 | The warning | The drift lays its ears flat, the lance comes down and glows: 0.7 s |
-| **The rush** | **The Trundler's:** straight, over nothing, into any gap wider than 3. What hurts is the lance, 1.5 before it and 1 high, at half its height: you can jump over it |
-| **When it stops, it falls apart** | 2.5 s of loose snow: the drift cannot be hit, the rider sits in it and can. Against a wall 3.5 s |
-| **Seven coats** | Each eighth of its health is one coat, which stays in the snow for 30 s. After four coats it is 1.4 high, no longer 1.9 |
-| **The last eighth** | The general, on foot: 0.7 × 0.7, speed 5, pokes 1.5 far for 13, warning 0.6 |
+| **The rush** | **The Trundler's:** straight, over nothing, into any gap wider than 3. What hurts is the lance, 1.5 before it and 1 high, at half its height: you can jump over it. It ends at the first solid Block. The drift itself never hurts |
+| **When it stops, it falls apart** | 2.5 s of loose snow: the drift cannot be hit, the rider sits in it and can: 1.2 × 1.2, on the ground in the middle, from every side. Against a wall 3.5 s |
+| **Seven coats** | Each eighth of its health is one coat, which stays in the snow for 30 s, a picture only. After four coats, at 40 health, it is 1.4 high, no longer 1.9; its feet stay where they are |
+| **The last eighth** | The general, from 10 health on: 0.7 × 0.7, speed 5, pokes 1.5 far for 13, warning 0.6, hits for 0.2, rest 1.0. It comes straight at you. It stands up at once, also out of the heap or in the middle of a rush, and the lance is gone |
 | Best answer | Stand before a tree, jump, turn round |
 | Drops | 2 to 4 fur. 1 in 3: a button. Special: *One More Coat* (to wear: the first hit after 20 s without one takes half), 1 in 25 |
 
@@ -92,8 +92,8 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Walks | Straight to you, never stands still, climbs as every Mob on feet. No calm |
-| **Its balls grow with its way** | Counted from the last throw: **up to 5 Blocks** 0.6 wide, 13 damage; **up to 15** 1 wide, 26; **more** 1.6 wide, heavy 52. So go to it early, or bring it to a cliff |
+| Walks | Straight to you, never stands still, up and over as [every Mob on feet](mob-numbers.md#how-far-a-walking-mob-jumps): steps of 1, jumps of 2. No calm |
+| **Its balls grow with its way** | Counted from the last throw: **up to 5 Blocks** 0.6 wide, 13 damage; **up to 15** 1 wide, 26; **more** 1.6 wide, heavy 52. What counts is every Block across that it goes on its feet, to and fro too; not in the air, and not sliding on ice. **A drop of 2 or more breaks the balls, and it begins again at 0.** So go to it early, or bring it to a cliff |
 | The warning | It leans back, the balls glow: 0.8 s, for the largest 1.0 s |
 | When | You are within 9 with a free line |
 | **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand |
@@ -135,9 +135,9 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 |---|---|
 | **Climbs** | Along floor, wall and ceiling, round corners, at 3. Hurts nobody |
 | Sees you | Within 8 it walks away at 6 for 3 s, then looks round. You run 9 |
-| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case |
+| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case. One player is enough. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened as above. Further off nobody disturbs it once it is calm. Then the 3 s can begin again at once, as long as its 90 s last |
 | What you get | Each player within 10: a *summer gem*. And Bad Luck counts for nothing here, it is sure |
-| **Hit it** | The summer goes out: 3 glass, and that is all |
+| **Hit it** | The summer goes out: 3 glass, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you |
 | **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. Where the beetle passes, it melts, for good. So follow it |
 | Stays | 90 s, then into a crack |
 
