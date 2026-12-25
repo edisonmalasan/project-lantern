@@ -1,0 +1,17 @@
+[[break]]
+name = "a swing is no shot"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'weapon?.Shoots != true'
+new = 'weapon == null'
+
+[[break]]
+name = "a shot is judged by its way"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'bool shot = weapon.Shoots;'
+new = 'bool shot = false;'
+
+[[break]]
+name = "a stone is no shot"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'weapon?.Shoots != true'
+new = 'weapon == null || weapon.Style == HandStyle.Swing'
