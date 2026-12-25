@@ -155,7 +155,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 28;
+        public const ushort Version = 29;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -583,6 +583,8 @@ namespace Lantern.Rules
             writer.Write(helper.SentTo.HasValue);
             if (helper.SentTo is Spot spot)
                 Write(writer, spot);
+            writer.Write(helper.Number);
+            writer.Write((ushort)helper.Carries);
         }
 
         public static void Write(BinaryWriter writer, SleepyBell bell)
@@ -629,7 +631,8 @@ namespace Lantern.Rules
         {
             int owner = reader.ReadInt32();
             var weapon = (ItemKind)reader.ReadUInt16();
-            if (HelperKind.Find(weapon) == null)
+            HelperKind kind = HelperKind.Find(weapon);
+            if (kind == null)
                 throw new InvalidDataException("That weapon calls no Helper.");
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
@@ -637,7 +640,12 @@ namespace Lantern.Rules
             double since = ReadTime(reader);
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
-            return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo);
+            byte number = ReadUpTo(reader, kind.Many - 1);
+            var carries = (ItemKind)reader.ReadUInt16();
+            // Item.Of throws for what this game does not know.
+            if (carries != ItemKind.None && (!kind.Fetches || Item.Of(carries) == null))
+                throw new InvalidDataException("It carries nothing like that.");
+            return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo, number, carries);
         }
 
         public static void Write(BinaryWriter writer, LittleState uncle)
