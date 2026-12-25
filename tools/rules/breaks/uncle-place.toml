@@ -52,27 +52,27 @@ new = 'Meals = 2'
 [[break]]
 name = "he never forgets what he had"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = '''            if (today != day)
-                eaten.Clear();
+old = '''            if (clock.Day != Meals.Day)
+                Meals.Eaten.Clear();
 '''
 new = ''
 
 [[break]]
 name = "he forgets in every step"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = 'if (today != day)'
+old = 'if (clock.Day != Meals.Day)'
 new = 'if (true)'
 
 [[break]]
 name = "fed he goes on eating"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = 'if (IsFed || isFullOn == today)'
-new = 'if (isFullOn == today)'
+old = 'if (IsFed || bosses.BeatenOn(Uncle.Number) == clock.Day)'
+new = 'if (bosses.BeatenOn(Uncle.Number) == clock.Day)'
 
 [[break]]
 name = "beaten he is hungry at once"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = 'if (IsFed || isFullOn == today)'
+old = 'if (IsFed || bosses.BeatenOn(Uncle.Number) == clock.Day)'
 new = 'if (IsFed)'
 
 [[break]]
@@ -96,8 +96,8 @@ new = ''
 [[break]]
 name = "he eats the same thing again"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = '&& eaten.Add(loose[id].Kind))'
-new = '&& (eaten.Add(loose[id].Kind) || true))'
+old = '&& Meals.Eaten.Add(loose[id].Kind))'
+new = '&& (Meals.Eaten.Add(loose[id].Kind) || true))'
 
 [[break]]
 name = "what he eats is still there"
@@ -115,29 +115,28 @@ new = ''
 [[break]]
 name = "he eats a fourth thing"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = 'return IsFed = true;'
-new = 'IsFed = true;'
+old = 'return Meals.IsFed = true;'
+new = 'Meals.IsFed = true;'
 
 [[break]]
 name = "awake again both eyes are open"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = '''                eaten.Clear();
+old = '''                Meals.Eaten.Clear();
                 return'''
 new = '                return'
 
 [[break]]
 name = "beaten he can be struck"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = '''            IsFed = false;
+old = '''            Meals.IsFed = false;
 '''
 new = ''
 
 [[break]]
 name = "beaten he forgets the day"
 file = "game/Assets/Lantern/Rules/UnclePond.cs"
-old = '''            isFullOn = today;
-'''
-new = ''
+old = 'return bosses.IsBeaten(Uncle.Number);'
+new = 'return true;'
 
 [[break]]
 name = "he eats bell bronze"

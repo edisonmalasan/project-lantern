@@ -13,16 +13,16 @@ namespace Lantern.Rules
         private readonly World world;
         private readonly WorldObjects objects;
         private readonly LooseItems loose;
-        private readonly Area place;
         // What has not gone back yet, as it was.
-        private readonly Dictionary<Spot, Block> before = new Dictionary<Spot, Block>();
+        private readonly Dictionary<Spot, Block> before;
 
-        public BossGround(World world, WorldObjects objects, LooseItems loose, Area place)
+        /// <summary>before: what waits already, from a file.</summary>
+        public BossGround(World world, WorldObjects objects, LooseItems loose, Dictionary<Spot, Block> before = null)
         {
             this.world = world;
             this.objects = objects;
             this.loose = loose;
-            this.place = place;
+            this.before = before ?? new Dictionary<Spot, Block>();
         }
 
         /// <summary>All of it has gone back.</summary>
@@ -33,8 +33,12 @@ namespace Lantern.Rules
         /// </summary>
         public bool IsLent(Spot spot) => before.ContainsKey(spot);
 
-        /// <summary>The boss wakes. What has not gone back since the last fight goes back to how it was before that one.</summary>
-        public void Remember()
+        /// <summary>The Spots that are not as they were, each with what was there: all that a file has to know.</summary>
+        internal IEnumerable<(Spot Spot, Block Was)> Changed() =>
+            before.Where(one => !IsSame(world[one.Key], one.Value)).Select(one => (one.Key, one.Value));
+
+        /// <summary>The boss wakes in this place. What has not gone back since the last fight goes back to how it was before that one.</summary>
+        public void Remember(Area place)
         {
             for (int x = place.X; x <= place.Right; x++)
                 for (int y = place.Y; y <= place.Top; y++)

@@ -13,6 +13,7 @@ namespace Lantern.Tests.Rules
         private static readonly UncleGreen Green = new UncleGreen(new Area(10, 20, 48, 18), 19),
             Mirrored = new UncleGreen(new Area(10, 20, 48, 18), 19, isMirrored: true);
 
+        private SavedWorld saved;
         private World world;
         private LooseItems loose;
         private UnclePond pond;
@@ -24,8 +25,16 @@ namespace Lantern.Tests.Rules
             for (int x = 0; x < 70; x++)
                 for (int y = 0; y < 20; y++)
                     world[new Spot(x, y)] = new Block(BlockKind.Silt);
-            loose = new LooseItems();
-            pond = new UnclePond(world, loose, Green);
+            saved = new SavedWorld(Guid.NewGuid(), "Old Harbour", world);
+            loose = saved.Loose;
+            pond = new UnclePond(saved, Green);
+        }
+
+        /// <summary>A step on this day.</summary>
+        private bool Eats(long day)
+        {
+            saved.Clock.Passes(Math.Max(0, day * WorldClock.DayLasts - saved.Clock.Time));
+            return pond.Eats();
         }
 
         private static UncleForm Form(UncleShape shape, int thingsOut = 0) => new UncleForm(shape, false, thingsOut);
@@ -91,19 +100,19 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ThreeDifferentThingsOnOneDayWakeHim()
         {
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             Throw(ItemKind.Honey, InThePond);
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             Assert.AreEqual((1, false), (pond.EyesOpen, pond.IsFed));
             Throw(ItemKind.Stone, new Spot(24, 19));
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             Assert.AreEqual(2, pond.EyesOpen);
             Assert.IsEmpty(loose.Ids);
             Throw(ItemKind.Jelly, new Spot(11, 17));
-            Assert.IsTrue(pond.Eats(4));
+            Assert.IsTrue(Eats(4));
             Assert.AreEqual((0, true), (pond.EyesOpen, pond.IsFed));
             Assert.IsEmpty(loose.Ids);
-            Assert.IsFalse(pond.Eats(4), "Only once.");
+            Assert.IsFalse(Eats(4), "Only once.");
         }
 
         [Test]
@@ -113,7 +122,7 @@ namespace Lantern.Tests.Rules
             Throw(ItemKind.Stone, InThePond);
             Throw(ItemKind.Jelly, InThePond);
             int fourth = Throw(ItemKind.Glowbud, InThePond);
-            Assert.IsTrue(pond.Eats(0));
+            Assert.IsTrue(Eats(0));
             CollectionAssert.AreEqual(new[] { fourth }, loose.Ids);
         }
 
@@ -123,7 +132,7 @@ namespace Lantern.Tests.Rules
             foreach (int y in new[] { 20, 21 })
                 world[new Spot(25, y)] = default(Block).Placed(BlockKind.Timber, BlockShape.Full);
             int first = Throw(ItemKind.Glowbud, InThePond), same = Throw(ItemKind.Glowbud, InThePond);
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             CollectionAssert.AreEqual(new[] { same }, loose.Ids, $"{first} is eaten.");
             Assert.AreEqual(new Spot(25, 22), loose.At(same));
         }
@@ -133,27 +142,27 @@ namespace Lantern.Tests.Rules
         {
             Throw(ItemKind.Honey, InThePond);
             Throw(ItemKind.Stone, InThePond);
-            Assert.IsFalse(pond.Eats(4));
-            Assert.IsFalse(pond.Eats(5));
+            Assert.IsFalse(Eats(4));
+            Assert.IsFalse(Eats(5));
             Assert.AreEqual(0, pond.EyesOpen);
             Throw(ItemKind.Jelly, InThePond);
-            Assert.IsFalse(pond.Eats(5));
+            Assert.IsFalse(Eats(5));
         }
 
         [Test]
         public void WhatHeHasHadAlreadyAndWhatIsTooMuchComesBackOntoTheGrass([Values] bool isMirrored)
         {
             UncleGreen green = isMirrored ? Mirrored : Green;
-            pond = new UnclePond(world, loose, green);
+            pond = new UnclePond(saved, green);
             var inIt = new Spot(green.Bed.X + 3, green.Bed.Y);
             int five = Throw(ItemKind.Honey, inIt, 5);
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             Assert.AreEqual((4, 1), (loose[five].Count, pond.EyesOpen));
             var grass = new Spot(isMirrored ? 42 : 25, 20);
             Assert.AreEqual(grass, loose.At(five));
 
             int another = Throw(ItemKind.Honey, inIt);
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             Assert.AreEqual((1, grass, 1), (loose[another].Count, loose.At(another), pond.EyesOpen));
         }
 
@@ -164,7 +173,7 @@ namespace Lantern.Tests.Rules
         public void HeSpitsOutWhatNobodyShouldLose(ItemKind kind)
         {
             int thing = Throw(kind, InThePond);
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             Assert.AreEqual((1, new Spot(25, 20), 0), (loose[thing].Count, loose.At(thing), pond.EyesOpen));
         }
 
@@ -172,7 +181,7 @@ namespace Lantern.Tests.Rules
         public void WhatFallsInByItselfOrLiesBesideItDoesNotCount()
         {
             int fell = loose.Add(new Stack(ItemKind.Honey, 1), InThePond), beside = Throw(ItemKind.Stone, new Spot(25, 19)), above = Throw(ItemKind.Jelly, new Spot(15, 20));
-            Assert.IsFalse(pond.Eats(4));
+            Assert.IsFalse(Eats(4));
             Assert.AreEqual(0, pond.EyesOpen);
             Assert.AreEqual((InThePond, new Spot(25, 19), new Spot(15, 20)), (loose.At(fell), loose.At(beside), loose.At(above)));
         }
@@ -186,15 +195,17 @@ namespace Lantern.Tests.Rules
                     Throw(kind, InThePond);
             }
             Feed();
-            Assert.IsTrue(pond.Eats(4));
+            Assert.IsTrue(Eats(4));
             Feed();
-            Assert.IsFalse(pond.Eats(6));
+            Assert.IsFalse(Eats(6));
             Assert.AreEqual((3, true), (loose.Ids.Count(), pond.IsFed), "He is not hungry, and may be struck on any day.");
 
-            pond.IsBeaten(6);
-            Assert.IsFalse(pond.Eats(6));
+            Assert.IsTrue(pond.IsBeaten(), "The first time.");
+            Assert.IsFalse(Eats(6));
             Assert.AreEqual((3, false), (loose.Ids.Count(), pond.IsFed));
-            Assert.IsTrue(pond.Eats(7));
+            Assert.IsTrue(Eats(7));
+            Assert.IsFalse(pond.IsBeaten());
+            Assert.IsFalse(pond.IsFed);
         }
 
         // ---- More friends
