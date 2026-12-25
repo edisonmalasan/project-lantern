@@ -125,7 +125,8 @@ namespace Lantern.Rules
         LandedSoft = 124,
         Uncles = 125,
         Rolled = 126,
-        Ball = 127
+        Ball = 127,
+        Ice = 128
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -157,7 +158,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 34;
+        public const ushort Version = 35;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -399,6 +400,24 @@ namespace Lantern.Rules
             return new SnowBall(size, ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
         }
 
+        public static void Write(BinaryWriter writer, IceStrip strip)
+        {
+            writer.Write((ushort)strip.Row);
+            writer.Write(strip.Left);
+            writer.Write(strip.Right);
+            writer.Write(strip.At);
+            writer.Write(strip.Lost);
+        }
+
+        public static IceStrip ReadIce(BinaryReader reader)
+        {
+            int row = reader.ReadUInt16();
+            float left = ReadNumber(reader), right = ReadNumber(reader);
+            if (!(right > left && right - left <= Slide.Far + CellCast.Hair))
+                throw new InvalidDataException("No strip of ice is so long.");
+            return new IceStrip(row, left, right, ReadTime(reader), reader.ReadByte());
+        }
+
         public static void Write(BinaryWriter writer, MobState mob)
         {
             writer.Write((byte)mob.Kind);
@@ -423,7 +442,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.WoundPot);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Drops);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();

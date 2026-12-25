@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// The ice that a Frost Gulp leaves where it slid: a skin on the ground, no Block, and in no file. A Spot of it goes when
+    /// its ground goes or somebody builds on it. The Host says so.
+    /// </summary>
+    public readonly struct IceStrip : IEquatable<IceStrip>
+    {
+        /// <summary>So long it lies there, in seconds.</summary>
+        public const double LiesFor = 20;
+
+        /// <summary>It lies on the Blocks under this row.</summary>
+        public readonly int Row;
+        public readonly float Left, Right;
+        /// <summary>When it came to lie there.</summary>
+        public readonly double At;
+        // One bit for each column that has lost its ice, from the left.
+        internal readonly byte Lost;
+
+        internal IceStrip(int row, float left, float right, double at, byte lost = 0)
+        {
+            Row = row;
+            Left = left;
+            Right = right;
+            At = at;
+            Lost = lost;
+        }
+
+        /// <summary>The columns it lies in: five at the most.</summary>
+        public int First => (int)Math.Floor(Left + CellCast.Hair);
+        public int Last => (int)Math.Ceiling(Right - CellCast.Hair) - 1;
+
+        /// <summary>Whether there is still ice in this column.</summary>
+        public bool IsIn(int column) => column >= First && column <= Last && (Lost & 1 << (column - First)) == 0;
+
+        // ---- The Host's
+
+        /// <summary>The ice that this slide leaves. Null if it did not get away.</summary>
+        internal static IceStrip? Of(Slide slide, double at)
+        {
+            (float left, float right) = slide.Under;
+            return right - left > CellCast.Hair ? new IceStrip(slide.Row, left, right, at) : (IceStrip?)null;
+        }
+
+        /// <summary>The same strip with the Blocks as they are now; null if nothing is left of it.</summary>
+        internal IceStrip? Now(World world, double now)
+        {
+            if (now >= At + LiesFor)
+                return null;
+            byte lost = Lost;
+            bool isThere = false;
+            for (int column = First; column <= Last; column++)
+                if (!world[new Spot(column, Row - 1)].CarriesFeet || world[new Spot(column, Row)].Kind != BlockKind.None)
+                    lost |= (byte)(1 << (column - First));
+                else
+                    isThere |= IsIn(column);
+            return isThere ? new IceStrip(Row, Left, Right, At, lost) : (IceStrip?)null;
+        }
+
+        public bool Equals(IceStrip other) => (Row, Left, Right, At, Lost) == (other.Row, other.Left, other.Right, other.At, other.Lost);
+        public override bool Equals(object other) => other is IceStrip strip && Equals(strip);
+        public override int GetHashCode() => (Row, Left, Right, At, Lost).GetHashCode();
+    }
+
+    /// <summary>
+    /// Whether somebody stands on ice: a Block of it, or a strip. How far a player slides there is movement, and not here.
+    /// </summary>
+    public static class Slippery
+    {
+        /// <summary>
+        /// What counts is the ground under the middle of the body, or what is nearest to that if it hangs over an edge.
+        /// strips: WorldGuest.Ice, or WorldHost.Ice. hasThumbSkates: with them ice is like grass.
+        /// </summary>
+        public static bool IsUnder(World world, IEnumerable<IceStrip> strips, Body stands, bool hasThumbSkates = false)
+        {
+            float feet = stands.Y - stands.Height / 2;
+            int row = (int)Math.Round(feet);
+            if (hasThumbSkates || Math.Abs(feet - row) > 2 * Body.Touch)
+                return false;
+            float nearest = float.MaxValue, at = 0;
+            int under = 0;
+            for (int column = (int)Math.Floor(stands.X - stands.Width / 2 + Body.Touch); column <= (int)Math.Floor(stands.X + stands.Width / 2 - Body.Touch); column++)
+            {
+                float x = Math.Max(column, Math.Min(column + 1, stands.X)), away = Math.Abs(x - stands.X);
+                if (away >= nearest || !world[new Spot(column, row - 1)].CarriesFeet)
+                    continue;
+                nearest = away;
+                at = x;
+                under = column;
+            }
+            if (nearest == float.MaxValue)
+                return false;
+            if (world[new Spot(under, row - 1)].Kind == BlockKind.Ice)
+                return true;
+            foreach (IceStrip strip in strips)
+                if (strip.Row == row && strip.IsIn(under) && at >= strip.Left - CellCast.Hair && at <= strip.Right + CellCast.Hair)
+                    return true;
+            return false;
+        }
+    }
+}

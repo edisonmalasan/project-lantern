@@ -41,7 +41,13 @@ namespace Lantern.Rules
         /// <summary>It builds itself up and does nothing else, and all damage counts double (SandGulp).</summary>
         BuildsUp = 14,
         Spins = 15,
-        WoundPot = 16
+        WoundPot = 16,
+        /// <summary>It strikes, and slides on from where it comes down (FrostLeap). All else is as with Strikes.</summary>
+        Slides = 17,
+        /// <summary>It flies, open: it has the numbers of Mob.Open, and hurts nobody.</summary>
+        Flies = 18,
+        /// <summary>It falls as when it Strikes, but nobody was warned and it hurts nobody.</summary>
+        Drops = 19
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>
@@ -122,10 +128,13 @@ namespace Lantern.Rules
         /// Its numbers now. Ask here for how large, fast and strong it is, and not Mob.Of: some have another shape from
         /// some health down.
         /// </summary>
-        public Mob Line => LineAt(Health);
+        public Mob Line => LineWith(Health);
 
-        private Mob LineAt(int health) => Kind == MobKind.LooseEnd && Act == MobAct.WoundPot
-            ? Mob.WoundPot : Mob.Of(Kind).At(health);
+        private Mob LineWith(int health) => Kind == MobKind.LooseEnd && Act == MobAct.WoundPot ? Mob.WoundPot
+            : Act == MobAct.Flies && Mob.Of(Kind).Open is Mob open ? open : Mob.Of(Kind).At(health);
+
+        /// <summary>Whether a thread can be tied to it, as far as its kind goes: a hook is one only while it rests.</summary>
+        public bool HoldsThread => Mob.Of(Kind).HoldsThread && (!Mob.Of(Kind).IsHook || Act == MobAct.Rests);
 
         /// <summary>The room it takes up.</summary>
         public Body Room => new Body(X, Y, Line.Width, Line.Height);
@@ -160,7 +169,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>If that makes it lower, its feet stay where they are.</summary>
-        public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - LineAt(health).Height) / 2,
+        public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - LineWith(health).Height) / 2,
             FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, FromX, FromY, Lasting);
 
         /// <summary>

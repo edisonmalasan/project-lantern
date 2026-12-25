@@ -138,7 +138,7 @@ namespace Lantern.Rules
             if (!CanBeHeld(mob))
                 return Refusal.NothingThere;
             MobState it = MobsThere[mob];
-            if (!Mob.Of(it.Kind).HoldsThread)
+            if (!it.HoldsThread)
                 return Refusal.HoldsNoThread;
             return asked.There.IsWithin(threadTuning.Reach + MobBehind, it.X, it.Y) ? Refusal.None : Refusal.TooFar;
         }
@@ -227,8 +227,11 @@ namespace Lantern.Rules
             if (end.To == ThreadTo.LooseEnd)
                 return MaySpin(asked, end.Id);
             Refusal refusal = MayReachMob(asked, end.Id);
+            // It is a hook, and stays where it is.
+            if (refusal == Refusal.None && Mob.Of(MobsThere[end.Id].Kind).IsHook)
+                return Refusal.HoldsNoThread;
             // In its attack a pull does nothing to it, and does not count.
-            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes
+            return refusal == Refusal.None && (MobsThere[end.Id].Act == MobAct.Strikes || MobsThere[end.Id].Act == MobAct.Slides
                 || MobsThere[end.Id].Act == MobAct.Spins
                 || mobPulledAt.TryGetValue(end.Id, out double last) && clock < last + MobPullEvery) ? Refusal.NotYet : refusal;
         }

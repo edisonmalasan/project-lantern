@@ -531,5 +531,311 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             HoldsNot(reed, ThreadEnd.OnMob(beetle), Refusal.HoldsNoThread);
         }
+
+        // ---- The Frost Gulp
+
+        private int FrostGulp(float x = 168) => Mobs.Add(new MobState(MobKind.FrostGulp, x, Ground + 0.5f, false));
+
+        // From here so long to the right. Its front, and so the ice, begins 0.6 further.
+        private Slide Slides(float x, double seconds = 1, int feet = Ground)
+        {
+            var slide = new Slide(new Body(x, feet + 0.5f, 1.2f, 1), right: true);
+            slide.Passes(truth, seconds);
+            return slide;
+        }
+
+        private void AssertTheSameIce(params float[] lefts)
+        {
+            CollectionAssert.AreEqual(lefts, host.Ice.Select(strip => (float)Math.Round(strip.Left, 2)));
+            foreach (Pc pc in pcs)
+                CollectionAssert.AreEquivalent(host.Ice, pc.Guest.Ice, $"player {pc.Player}");
+        }
+
+        private bool IsOnIce(Pc pc, float x, int feet = Ground)
+        {
+            var there = new Body(x, feet + 0.4f, 0.8f, 0.8f);
+            bool slips = Slippery.IsUnder(truth, host.Ice, there);
+            Assert.AreEqual(slips, Slippery.IsUnder(pc.Guest.World, pc.Guest.Ice, there));
+            Assert.IsFalse(Slippery.IsUnder(truth, host.Ice, there, hasThumbSkates: true));
+            return slips;
+        }
+
+        [Test]
+        public void ItsIceIsThereForAllAndForWhoeverComesLaterAndLastsTwentySeconds()
+        {
+            Pc reed = Joined(1);
+            JoinedHere(2, 158.5f, With());
+            int gulp = FrostGulp();
+            host.LeavesIce(gulp, Slides(161.4f));
+            double laid = now;
+            Play(0.3);
+            AssertTheSameIce(162);
+            CollectionAssert.AreEqual(new[] { false, true, true, true, true, false }, Enumerable.Range(161, 6).Select(x => IsOnIce(reed, x + 0.5f)));
+            Assert.AreEqual((false, true), (IsOnIce(reed, 161.9f), IsOnIce(reed, 162.1f)));
+            Joined(3, 163.5f);
+            AssertTheSameIce(162);
+            // Beaten, it leaves it there. A lamp beside it changes nothing.
+            host.MobTakenAway(gulp);
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(167, Ground)));
+            Play(laid + 19.8 - now);
+            AssertTheSameIce(162);
+            Play(0.6);
+            AssertTheSameIce();
+        }
+
+        [TestCase(162.4f, true)]
+        [TestCase(160.4f, false)]
+        public void WhereItDidNotSlideThereIsNoIce(float x, bool isStopped)
+        {
+            Joined(1);
+            truth[new Spot(163, Ground)] = new Block(BlockKind.Stone);
+            host.LeavesIce(FrostGulp(), Slides(x));
+            Play(0.3);
+            if (isStopped)
+                AssertTheSameIce();
+            else
+            {
+                AssertTheSameIce(161);
+                Assert.AreEqual(163, host.Ice.Single().Right, 0.01f);
+            }
+        }
+
+        [Test]
+        public void ItBeginsWhereItSlidAndNotWhereABlockDoes()
+        {
+            Pc reed = Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161));
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { false, true, true, false }, new[] { 161.4f, 161.8f, 165.4f, 165.8f }.Select(x => IsOnIce(reed, x)));
+        }
+
+        [Test]
+        public void StoppedInTheMiddleItLeavesWhatItSlid()
+        {
+            Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161.4f, 0.5));
+            Play(0.3);
+            AssertTheSameIce(162);
+            Assert.AreEqual(165, host.Ice.Single().Right, 0.01f);
+        }
+
+        [Test]
+        public void AFourthStripReplacesTheFirstOfTheSameGulp()
+        {
+            Joined(1);
+            JoinedHere(2, 162.5f, With());
+            int gulp = FrostGulp(), other = FrostGulp(172);
+            host.LeavesIce(other, Slides(150.4f));
+            for (int i = 0; i < 3; i++)
+                host.LeavesIce(gulp, Slides(155.4f + i));
+            Play(0.3);
+            AssertTheSameIce(151, 156, 157, 158);
+            host.LeavesIce(gulp, Slides(158.4f));
+            Play(0.3);
+            AssertTheSameIce(151, 157, 158, 159);
+        }
+
+        // On a Platform, and on the ground: what is dug out or built on has lost its ice for good.
+        [TestCase(true, true)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(false, false)]
+        public void OnlyTheSpotThatIsDugOutOrBuiltOnLosesIt(bool onPlatform, bool isDug)
+        {
+            int feet = onPlatform ? Ground + 4 : Ground;
+            if (onPlatform)
+                for (int x = 158; x < 172; x++)
+                    truth[new Spot(x, feet - 1)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            Pc reed = Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161.4f, feet: feet));
+            Play(0.3);
+            bool[] Ices() => Enumerable.Range(162, 4).Select(x => IsOnIce(reed, x + 0.5f, feet)).ToArray();
+            CollectionAssert.AreEqual(new[] { true, true, true, true }, Ices());
+            Assert.IsFalse(onPlatform && IsOnIce(reed, 162.5f), "The ground under it has none.");
+
+            var spot = new Spot(163, isDug ? feet - 1 : feet);
+            Block before = truth[spot];
+            truth[spot] = isDug ? default : new Block(BlockKind.Timber);
+            Play(0.3);
+            AssertTheSameIce(162);
+            truth[spot] = before;
+            Play(0.3);
+            AssertTheSameIce(162);
+            CollectionAssert.AreEqual(new[] { true, false, true, true }, Ices());
+
+            // The Spot that has lost its ice is free, and holds no strip there.
+            foreach (int x in new[] { 162, 164, 165 })
+                truth[new Spot(x, feet)] = new Block(BlockKind.Timber);
+            Play(0.3);
+            AssertTheSameIce();
+        }
+
+        [Test]
+        public void ItsLeapAndItsSlideAreOneHit()
+        {
+            Pc reed = Joined(1);
+            int gulp = FrostGulp(163);
+            void Hits(MobAct act, int left)
+            {
+                Mobs.Set(gulp, Mobs[gulp].Doing(act, now, 160, Ground));
+                Play(0.3);
+                foreach (double later in new[] { 0.2, 0.7 })
+                {
+                    reed.Guest.BeHit(HurtBy.Mob(gulp, reed.Guest.Mobs[gulp]), now, reed.Body);
+                    Play(later);
+                }
+                Assert.AreEqual(left, Life(1).Health, act.ToString());
+            }
+            Hits(MobAct.Warns, 100);
+            Hits(MobAct.Slides, 74);
+            Play(2);
+            Hits(MobAct.Slides, 48);
+        }
+
+        [Test]
+        public void ADamagedMessageAboutIceChangesNothing()
+        {
+            Pc reed = Joined(1);
+            host.LeavesIce(FrostGulp(), Slides(161.4f));
+            Play(0.3);
+            byte[] sent = reed.ToGuest.Sent.Last(message => message[0] == 128);
+            IceStrip there = reed.Guest.Ice.Single();
+            Assert.AreEqual(25, sent.Length);
+            for (int length = 1; length <= sent.Length + 1; length++)
+                if (length != sent.Length)
+                    reed.Guest.Hear(sent.Concat(new byte[1]).Take(length).ToArray());
+            // No yes or no, no numbers, the wrong way round, too long, and no time.
+            foreach ((int at, byte[] wrong) in new[]
+            {
+                (5, new byte[] { 2 }), (8, BitConverter.GetBytes(float.NaN)), (12, BitConverter.GetBytes(float.NaN)),
+                (12, BitConverter.GetBytes(161f)), (12, BitConverter.GetBytes(166.1f)),
+                (16, BitConverter.GetBytes(double.NaN))
+            })
+            {
+                var message = (byte[])sent.Clone();
+                Array.Copy(wrong, 0, message, at, wrong.Length);
+                reed.Guest.Hear(message);
+            }
+            Assert.AreEqual(there, reed.Guest.Ice.Single());
+        }
+
+        // ---- The Umbrella Bat
+
+        private int UmbrellaBat(MobAct act)
+        {
+            int bat = Mobs.Add(new MobState(MobKind.UmbrellaBat, 163.5f, Ground + 0.6f, true));
+            Mobs.Set(bat, Mobs[bat].Doing(act, now));
+            return bat;
+        }
+
+        [Test]
+        public void ItIsAHookForAllWhileItSticksAndNoTapPullsIt()
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 162.5f, With());
+            int bat = UmbrellaBat(MobAct.Rests);
+            Play(0.3);
+            int pulled = 0;
+            host.Pulled += (end, by) => pulled++;
+            reed.Guest.Pull(ThreadEnd.OnMob(bat), reed.Body);
+            Play(0.3);
+            Assert.AreEqual((Refusal.HoldsNoThread, 0), (LastAnswer(reed), pulled));
+            foreach (Pc pc in new[] { reed, wick })
+                Holds(pc, ThreadEnd.OnMob(bat));
+            Play(3);
+            Assert.AreEqual(ThreadEnd.OnMob(bat), host.ThreadOf(1));
+
+            Mobs.Set(bat, Mobs[bat].Doing(MobAct.Flies, now));
+            Play(0.3);
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                Assert.IsTrue(host.ThreadOf(pc.Player).IsNothing);
+                AssertTheSameThreads(pc);
+                AssertTheSameMobs(pc);
+            }
+        }
+
+        [TestCase(MobAct.Goes)]
+        [TestCase(MobAct.Warns)]
+        [TestCase(MobAct.Strikes)]
+        [TestCase(MobAct.Drops)]
+        [TestCase(MobAct.Flies)]
+        public void ElseNoThreadTakesIt(MobAct act)
+        {
+            Pc reed = Joined(1);
+            int bat = UmbrellaBat(act);
+            Play(0.3);
+            HoldsNot(reed, ThreadEnd.OnMob(bat), Refusal.HoldsNoThread);
+        }
+
+        [Test]
+        public void StayThereLeavesAFriendOnItsHookUntilItIsBeaten()
+        {
+            Wall(164);
+            Pc wick = Shooter(), reed = Joined(2, 160.5f);
+            int bat = UmbrellaBat(MobAct.Rests);
+            Play(0.3);
+            Holds(reed, ThreadEnd.OnMob(bat));
+            MobState before = Mobs[bat];
+            Shoot(wick, bat);
+            Play(0.7);
+            Assert.AreEqual((8, MobAct.Rests, before.Since, before.X), (Mobs[bat].Health, Mobs[bat].Act, Mobs[bat].Since, Mobs[bat].X));
+            Assert.AreEqual((0, 0), (pushes.Count, hung.Count));
+            Assert.AreEqual(ThreadEnd.OnMob(bat), host.ThreadOf(2));
+            Shoot(wick, bat);
+            Play(0.3);
+            Assert.IsFalse(Mobs.Has(bat));
+            Assert.IsTrue(host.ThreadOf(2).IsNothing);
+        }
+
+        // At a wall, and with no wall to hold it.
+        [Test]
+        public void StayThereNeitherPushesNorPinsItWhateverItDoes([Values(true, false)] bool atAWall,
+            [Values(MobAct.Goes, MobAct.Drops, MobAct.Rests, MobAct.Flies)] MobAct act)
+        {
+            if (atAWall)
+                Wall(164);
+            Pc wick = Shooter();
+            int bat = UmbrellaBat(act);
+            Play(0.3);
+            Shoot(wick, bat);
+            Play(0.7);
+            Assert.AreEqual((8, act), (Mobs[bat].Health, Mobs[bat].Act));
+            Assert.AreEqual((0, 0), (pushes.Count, hung.Count));
+        }
+
+        [TestCase(MobAct.Goes, false)]
+        [TestCase(MobAct.Warns, false)]
+        [TestCase(MobAct.Strikes, false)]
+        [TestCase(MobAct.Drops, false)]
+        [TestCase(MobAct.Rests, false)]
+        [TestCase(MobAct.Flies, true)]
+        public void AStickyHeadHoldsItOnlyInItsFlight(MobAct act, bool holds)
+        {
+            Pc wick = Sticky();
+            int bat = UmbrellaBat(act);
+            // A real one has 20, and is beaten.
+            Mobs.Set(bat, Mobs[bat].With(500));
+            Play(0.3);
+            double from = now;
+            StickTo(wick, HitTarget.Mob(bat));
+            Assert.AreEqual((500 - 36, holds, holds), (Mobs[bat].Health, Mobs[bat].IsStuck(from + 2.99), Mobs[bat].IsStuck(from + 0.01)));
+            Assert.IsFalse(Mobs[bat].IsStuck(from + 3.01));
+        }
+
+        [TestCase(MobAct.Strikes, 74)]
+        [TestCase(MobAct.Drops, 100)]
+        [TestCase(MobAct.Flies, 100)]
+        public void OnlyTheFallThatItWarnedOfHurts(MobAct act, int left)
+        {
+            Pc reed = Joined(1);
+            int bat = UmbrellaBat(act);
+            Play(0.3);
+            for (int i = 0; i < 2; i++)
+            {
+                reed.Guest.BeHit(HurtBy.Mob(bat, reed.Guest.Mobs[bat]), now, reed.Body);
+                Play(0.5);
+            }
+            Assert.AreEqual(left, Life(1).Health);
+        }
     }
 }

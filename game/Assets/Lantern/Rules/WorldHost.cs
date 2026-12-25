@@ -274,6 +274,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
@@ -393,6 +394,7 @@ namespace Lantern.Rules
             StepMoths();
             StepLeaps();
             StepBalls();
+            StepIce();
             StepFires();
             TellWhatStands();
             PlayBoxes();
@@ -516,6 +518,7 @@ namespace Lantern.Rules
             TellAllBosses(guest);
             TellAllTaken(guest);
             TellAllBalls(guest);
+            TellAllIce(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }
