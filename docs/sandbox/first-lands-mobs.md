@@ -79,12 +79,12 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Calm | No. It keeps 8 to 12 away and trots beside you until its turn comes |
+| Calm | No. Until its turn comes it goes away when you are nearer than 8, comes when you are further than 12, and stands between. If it cannot get away it stays, and may still attack |
 | The warning | The drift lays its ears flat, the lance comes down and glows: 0.7 s |
-| **The rush** | **The Trundler's:** straight, over nothing, into any gap wider than 3. What hurts is the lance, 1.5 before it and 1 high, at half its height: you can jump over it |
-| **When it stops, it falls apart** | 2.5 s of loose snow: the drift cannot be hit, the rider sits in it and can. Against a wall 3.5 s |
-| **Seven coats** | Each eighth of its health is one coat, which stays in the snow for 30 s. After four coats it is 1.4 high, no longer 1.9 |
-| **The last eighth** | The general, on foot: 0.7 × 0.7, speed 5, pokes 1.5 far for 13, warning 0.6 |
+| **The rush** | **The Trundler's:** straight, over nothing, into any gap wider than 3. What hurts is the lance, 1.5 before it and 1 high, at half its height: you can jump over it. It ends at the first solid Block. The drift itself never hurts |
+| **When it stops, it falls apart** | 2.5 s of loose snow: the drift cannot be hit, the rider sits in it and can: 1.2 × 1.2, on the ground in the middle, from every side. Against a wall 3.5 s |
+| **Seven coats** | Each eighth of its health is one coat, which stays in the snow for 30 s, a picture only. After four coats, at 40 health, it is 1.4 high, no longer 1.9; its feet stay where they are |
+| **The last eighth** | The general, from 10 health on: 0.7 × 0.7, speed 5, pokes 1.5 far for 13, warning 0.6, hits for 0.2, rest 1.0. It comes straight at you. It stands up at once, also out of the heap or in the middle of a rush, and the lance is gone |
 | Best answer | Stand before a tree, jump, turn round |
 | Drops | 2 to 4 fur. 1 in 3: a button. Special: *One More Coat* (to wear: the first hit after 20 s without one takes half), 1 in 25 |
 
@@ -92,14 +92,15 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Walks | Straight to you, never stands still, climbs as every Mob on feet. No calm |
-| **Its balls grow with its way** | Counted from the last throw: **up to 5 Blocks** 0.6 wide, 13 damage; **up to 15** 1 wide, 26; **more** 1.6 wide, heavy 52. So go to it early, or bring it to a cliff |
+| Walks | Straight to you, never stands still, up and over as [every Mob on feet](mob-numbers.md#how-far-a-walking-mob-jumps): steps of 1, jumps of 2. No calm |
+| **Its balls grow with its way** | Counted from the last throw: **up to 5 Blocks** 0.6 wide, 13 damage; **up to 15** 1 wide, 26; **more** 1.6 wide, heavy 52. What counts is every Block across that it goes on its feet, to and fro too; not in the air, and not sliding on ice. **A drop of 2 or more breaks the balls, and it begins again at 0.** So go to it early, or bring it to a cliff |
 | The warning | It leans back, the balls glow: 0.8 s, for the largest 1.0 s |
-| When | You are within 9 with a free line |
-| **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand |
-| **Empty** | 2 s in which it stands and is puzzled. Blows on its hollow front count double |
-| **A thrown ball** | Lies there for 10 s, and you can stand on it. At most 2, no Block, never saved |
-| Drops | 2 to 4 timber. 1 in 3: a thing it took along (door, sign, fence). Special: *Snow Roller*, 1 in 25 |
+| When | You are within 9 across, and a ball of that size would reach you: within its 10, with a free way **as wide as the ball** up to where it touches you. So standing close to a wall does not help. Otherwise it walks on. Both balls have the size it has when the warning begins |
+| **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand; out of sight, to where it last saw you. When the second has left, its way counts from 0. Stopped in the warning, it throws nothing and keeps its balls; stopped between the two, the second does not come and it begins again at 0 |
+| **The flight** | Straight at 10, from the middle of its front to your middle, **but never lower than half a ball above your feet,** or the larger ones would meet the ground on the way. It hurts all along, each player once for each ball, and flies on through them. It ends at its aim, at the first solid Block or after 10 Blocks |
+| **Empty** | 2 s in which it stands and is puzzled. Blows on its hollow front count double, only in these 2 s. It does not turn round meanwhile |
+| **A thrown ball** | After its flight it falls straight down and hurts nobody any more. It lies on the first thing that carries feet, a Platform too, but not on another ball: two may lie in one place. **From then on 10 s.** It is a step as wide as high (0.6, 1 or 1.6) that works like a Platform: you stand on it and walk through it, and Mobs do not notice it. Gone early when the ground under it goes, and at once if there is none within 20. At most 2 for each Still Coming: when a third leaves the hand, the oldest goes. They outlast it when it is beaten. No Block, never saved |
+| Drops | 2 to 4 timber. 1 in 3: a thing it took along: a door; sign and fence too, once they are things you can carry. Special: *Snow Roller*, 1 in 25 |
 
 ### Nine Breaths
 
@@ -107,15 +108,17 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 
 | Question | Answer |
 |---|---|
-| Needs | Loose ground 1 deep and 6 long for its whole body. In less it does not come |
-| **It feels warmth, not sound** | Within 16, through everything: standing players and lit lamps or fires. It goes to the nearest, **and a lamp counts as half as far as it is.** So a lamp 10 away is "nearer" than you at 6 |
-| Healing | A player who heals counts as half as far too |
+| Digs in | Loose ground **that nobody built,** 1 deep and 6 long for its whole body. In less it does not come. Stone, ice, timber and every placed Block stop it, placed snow and Platforms too. **A floor of planks is safe** |
+| **It feels warmth, not sound** | Within 16, as it really is, through everything: standing players and lit lamps. With nothing warm there it stays where it is |
+| Which one | The nearest, **and a lamp counts as half as far as it is.** So a lamp 10 away is "nearer" than you at 6. A player who heals counts as half as far too. If two are equal, the player |
+| Lamps are | Those that were put down, the World's Street Lamps, a planted *Street Lamp* and a hung *Porch Light*. Not Lampcaps, Glowbuds or a flame that sticks somewhere |
+| When | Its whole body is in such ground, the 6 Spots above it are free, and the middle of the warm thing is at most 2 across from its own and 3 above the ground, with a free line. For a lamp just as for a player |
 | The warning | All nine breaths stop: 0.9 s. The place is fixed then |
-| The burst | 3 high, 4 wide, for 0.3 s, heavy. A lamp there falls down as a thing, unhurt |
-| **After it** | 2.5 s on top. Blows from above, on the nostrils, count double |
-| Under your feet | Never through stone, ice, timber or anything built. **A floor of planks is safe** |
-| Hurt | Each ninth of its health is one breath less, and below half it warms up faster: it stays under for at most 6 s between two bursts |
-| Best answer | Put a lamp down, step 3 aside, wait |
+| The burst | The middle 4 of its 6, 3 high, for 0.3 s, heavy |
+| **A lamp in the burst** | One that was put down falls over and lies there as a thing, unhurt. A planted *Street Lamp* or a hung *Porch Light* goes back to its player. **A lamp of the World stays, and from then on this one leaves it alone:** or it would burst at the same lamp all night |
+| **After it** | 2.5 s on top, where it hurts nobody. **Blows from above, on the nostrils, count double as long as it lies on top,** also when a thread has dragged it out. From above: the middle of whoever strikes is higher than its back; for a shot, where it was let go. *Sleepy Bells* fall on it from above, so they count double; other Helpers and fire do not, **nor do the moths of a *Porch Light* that find their target by themselves,** in the rush and in its Big Spark. A single moth sent by hand is a shot like any other |
+| Hurt | One breath less for each ninth of its full health, rounded up: 9 unhurt, 1 at the end. **Below half it warms up faster:** at most 6 s after each dive it gives its warning where it is, with nobody near too. Is there no room, it goes on, and bursts at the first place that has some |
+| Best answer | **Put a lamp down between it and you, step 3 back,** wait. Not to the side it comes from: there you are nearer than the lamp once it is close |
 | Drops | 2 to 4 white hide. 1 in 3: a claw. Special: *Hold Your Breath,* 1 in 25 (to wear: standing still, you are not warm for it nor seen by others beyond 6) |
 
 ### Umbrella Bat
@@ -135,9 +138,9 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 |---|---|
 | **Climbs** | Along floor, wall and ceiling, round corners, at 3. Hurts nobody |
 | Sees you | Within 8 it walks away at 6 for 3 s, then looks round. You run 9 |
-| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case |
+| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case. One player is enough. **Whoever is within 4 must hold still,** all of them: more than half a Block from where they stood, or a jump, and it is frightened as above. Further off nobody disturbs it once it is calm. Then the 3 s can begin again at once, as long as its 90 s last |
 | What you get | Each player within 10: a *summer gem*. And Bad Luck counts for nothing here, it is sure |
-| **Hit it** | The summer goes out: 3 glass, and that is all |
+| **Hit it** | The summer goes out: 3 glass, and that is all. **Helpers and moths leave it alone,** as they do Four-Hump and the Lodger, or a Kettle would spoil it for you |
 | **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. Where the beetle passes, it melts, for good. So follow it |
 | Stays | 90 s, then into a crack |
 

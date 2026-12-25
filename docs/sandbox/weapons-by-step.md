@@ -254,9 +254,9 @@ By the Game Designer, 2026-12-25, for [#80](https://github.com/edisonmalasan/pro
 | **Calling them** | Like the Kettle, a use of the baton. Three bells, one helper key. They go as every Helper goes. Nothing can hurt them, and Mobs do not care |
 | **Where they hang** | One straight over you, one 2 to each side. Each looks from the height of your head **up to 12 Blocks up for the first underside of a solid Block;** Platforms do not count |
 | **No ceiling there** | That bell floats 3 above your head, unhappy, and does all the same for **5 damage** instead of 8. Each bell decides for itself |
-| **Coming along** | When a bell hangs more than 1.5 from where it should, it glides there, straight, through everything, 12 a second. While it glides it does not strike |
+| **Coming along** | When a bell hangs more than 1.5 from where it should, it glides there, straight, through everything, 12 a second. While it glides it does not strike. Further than 30 from its place, as when you wake at your lamp, it hangs there at once |
 | **Whom it sees** | Whatever is below it, down to the first Block and 12 at most, and no more than 1.5 to the side, in clear view. The nearest to it; first the Mob you hit last with a baton |
-| **The drop** | It wakes for 0.40 s, then falls 20 a second and bends towards its target by up to 1.5. It hits the first target it meets, or ends at the first Block. 1.4 s later it hangs again. **From one waking to the next at least 2 s** |
+| **The drop** | It wakes for 0.40 s, then falls 20 a second and bends towards its target by up to 1.5. It hits the first target it meets, or ends at the first Block. 1.4 s later it hangs again. **For a weak back,** as the Hill Ram's, the column it fell from counts: a bell that hung behind it hits the back. **From one waking to the next at least 2 s** |
 | **An order,** attack held | Does nothing. They are asleep |
 | **Ring one** | **Anybody swinging on a thread** whose body comes within 0.6 of a hanging bell: all that hang drop at once, without waking first, and bend up to **4** to the side. Nobody there: they fall and come back. Once in 3 s for each three. Who rings a friend's bells has helped them, as with kicking a Kettle |
 | **Light** | None, as for all Helpers |
@@ -298,7 +298,8 @@ By the Game Designer, 2026-12-25, for ticket 2P. First guesses, not played. **Wh
 | **With your thread on the friend** | It runs down the thread into their bag, [as for everybody](screens-and-controls.md#riding-and-throwing). The mice only run along in the picture |
 | **It arrives** | when the mouse is within 1 of the friend. Stuck for 1 s: steam, and it stands beside the friend |
 | **It cannot arrive** | because their bag is full, they have fallen or left, or are more than 24 from you: the mouse brings it back. If you have no room either, it lies at your feet, for you alone |
-| **You fall, leave or call another Helper** | What a mouse carries lies down where the mouse is, for whom it was: you when fetched, **you too when sent** |
+| **You fall or call another Helper** | What a mouse carries lies down where the mouse is, for whom it was: you when fetched, **you too when sent** |
+| **You leave**, or your connection breaks | What your mice carry lies down where they are, **for everybody**. So does whatever already lay there for you alone: you can no longer fetch it, and nobody else would know of it |
 | **Where from** | The Button Thief in the Dim, 1 in 10, certain at the 20th, as with the Moth Lamp's Porch Light |
 
 **Version 1:** bites and fetching. **Then** bringing.
