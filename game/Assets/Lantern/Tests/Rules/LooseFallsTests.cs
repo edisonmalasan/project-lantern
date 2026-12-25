@@ -293,18 +293,18 @@ namespace Lantern.Tests.Rules
         // ---- Objects
 
         [Test]
-        public void AHookOnItsSideFallsWithItAsAThingButHoldsNothingOfTheWorldMakers()
+        public void AHookOnItsSideFallsWithItAsAThing()
         {
-            In(Draw(".r.", ".#.", "...", "###"));
-            objects.Put(new WorldObject(ItemKind.Hook, At(0, 3)));
-            Dig(1, 2);
+            In(Draw("..r.", "..#.", "....", "####"));
+            objects.Put(new WorldObject(ItemKind.Hook, At(1, 3)));
+            Dig(2, 2);
             var told = new HashSet<Chunk>();
             while (now < 3)
                 told.UnionWith(falls.Step(now += Tick).Objects);
-            Assert.AreEqual("1", Rubble(1));
+            Assert.AreEqual("1", Rubble(2));
             Assert.IsEmpty(objects.All);
             Assert.AreEqual(ItemKind.Hook, loose[loose.Ids.Single()].Kind);
-            CollectionAssert.AreEqual(new[] { Chunk.Of(At(0, 3)) }, told);
+            CollectionAssert.AreEqual(new[] { Chunk.Of(At(1, 3)) }, told);
         }
 
         [Test]
