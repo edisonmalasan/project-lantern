@@ -74,6 +74,19 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(Stands(-3));
         }
 
+        // A pool so shallow that they are in the water and on its ground in the same step.
+        [Test]
+        public void OnTheGroundOfAPoolOrOnAThreadLiesNone()
+        {
+            Falls(12, 6);
+            Assert.IsFalse(landing.Lands(At(0), stands: true, holds: true));
+            Assert.IsFalse(landing.Lands(At(0), stands: true, holds: false), "nor when the water is gone");
+            Falls(3);
+            Assert.IsFalse(Stands(-4), "it was a landing, so the count began anew there");
+            Falls(4);
+            Assert.IsTrue(Stands(-4));
+        }
+
         [Test]
         public void WhoStepsDownWithoutFallingLandsOnNothing()
         {
