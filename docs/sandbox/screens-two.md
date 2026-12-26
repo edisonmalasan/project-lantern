@@ -222,7 +222,7 @@ The label shows who has written. Only the shot shows which address it chose. A s
 
 ### What runs on you: up to eight, and three
 
-**Two kinds, two places,** so nobody has to sort them in a fight.
+**Two kinds, two places,** so nobody has to sort them in a fight. [Step 3](screens-three.md#3-potions-and-effects) starts with two timed potions and no shelves.
 
 | | Harmful | Good |
 |---|---|---|
@@ -517,7 +517,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 
 - **Armour is explained with a real hit**, the last one you took.
 - **Luck** opens to its list: *"Right lamp +5, while near. Beetle +10, 3:12 left. Together 15."* At the limits it says "50 is the most".
-- **Five shelves.** A third Fight potion asks before you drink it: *"This ends Thick Coat, 4:10 left. Drink it?"* **Not in a fight:** there it drinks at once and one line says what went. A question in a fight is a trap.
+- **Five shelves from step 5.** A third Fight potion asks before you drink it. In step 3 [the warning](screens-three.md#3-potions-and-effects) comes before losing **either** timed potion, even in a fight.
 - **Seven rings** appear with the first one you fill. Empty ones have a small hint of shape, no words, until you have touched undo water once.
 
 ### Saved sets (step 4)
@@ -1897,7 +1897,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Open, talk, touch, get in, read | tap E | tap DP up | W T V | 1 |
 | What the thing before you asks to be held for; otherwise: into nearby chests | hold E | hold DP up | W T V | 1 |
 | Open, touch, into chests, in build mode | tap E, hold E | - leave build mode first | B | 1 |
-| Potion: tap the best healing one, hold all marked ones | tap R, hold R | tap DP down, hold DP down | W T V | 2 |
+| Potion: tap for healing, hold for marked timed potions from step 3 | tap R, hold R | tap DP down, hold DP down | W T V | 2 |
 | Potion in build mode | tap R, hold R | - leave build mode first | B | 2 |
 | **Next kind** of what is in your hand | tap Z | Ring+tap RB | W T B | 1 |
 | **Choice card** of all its kinds | hold Z | Ring+hold RB | W T B | 2 |

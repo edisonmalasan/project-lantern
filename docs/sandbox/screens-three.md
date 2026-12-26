@@ -93,6 +93,43 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 - A spare wick used in hand (left mouse or H, RT) raises maximum Light by 3, from 9 to 12 to 15. Add three bead places. At 15 keep the wick. It never changes either grid.
 - Keep [Thrown away](screens-two.md#the-bag) below the new row. T in Bag or the list on Q/Y discards. Press the emptied cell immediately to restore, or choose the dashed place later. Full means it waits. Another discard replaces it, a favourite cannot, and T outside still throws to the ground. At large type scroll the comparison with wheel or right stick. Keep the chosen item, action and refusal visible.
 
+## 3. Potions and effects
+
+3I and Q4. [Brewing](crafting-and-home.md#brewing-try-things) gives **two timed effects in all** until step 5. A healing bottle has its own wait. Each player sees only their own times. A friend drinking never spends a bottle of yours or resets your clock.
+
+[![Three players, inspecting the older potion and the separate healing wait, 1920 × 1080](look/step-3/effects-1920.png)](look/step-3/effects-1920.png)
+
+[![Four players, an unconfirmed third potion, 1280 × 720](look/step-3/third-1280.png)](look/step-3/third-1280.png)
+
+### One press for health
+
+- Tap R or D-pad down, released within ¼ s. Use the best healing potion in the bag, first place on a tie. Rest restores 30% of full health at once, capped at full. In hand, use left mouse or H, RT. Either way the 60 s wait is shared by all healing potions. A tap never drinks a timed one. On a controller leave build mode first. No drinking while fallen, a Ghost or in the pause menu.
+- After the eight quick places, x486–598, y1014–1070, show a bottle with a cross and the number left. While waiting, replace the count with whole seconds rounded up and a shortening line. Keep the count on the bag card. At zero restore the count, a hollow bottle and 0 if none. Never put this timer among the good effects.
+- On a tap, a running wait shows `refuse.potion_wait` with the current seconds. Otherwise no bottle gives `refuse.potion_none`, then full health gives `refuse.health_full`. No payment on refusal. A long line wraps above the help line when free. A build strip takes priority, so let the message replace its description briefly and keep the tool and count. The wait survives falling, waking and rejoining that open World. Closing the World or restarting a lost boss fight clears the healing wait.
+
+### Hold for the marked ones
+
+Select a timed potion in Bag, Q or Y, then Mark for drinking. The small bottle and tick by its name follow that kind through sorting, separate from the favourite star. Repeat to remove the tick. Allow two marked kinds at once. A third mark gives `drink.limit`. Show the same sign on every matching pile. Holding R or D-pad down past ¼ s takes one per marked kind in bag order, once until release. It never also heals. No usable marks gives `drink.none`. Offer Drink in the list for a single bottle. Both the hand and the list use the same replacement rule.
+
+| Before | What a press does |
+|---|---|
+| Empty place | Start the effect for 5 minutes unless its recipe gives another time |
+| Same effect already running | Refresh to full duration, once. Never add the two amounts or durations. Move it to the newer end |
+| Two different effects running | Before spending, show the incoming name and `shelf.full` with the oldest name and live time left. Keep both running |
+| Question open | Start on Cancel. Left/right or stick/D-pad to Drink. Click or Enter, A to agree. Escape or B, a hit, falling or leaving cancels without spending the proposed bottle |
+| Same request twice or contents changed | The Host checks the named dose and the two effects again. Apply once. Discard an out-of-date choice and refresh the picture. Never replace a different effect by surprise |
+
+In a fight the shortcut or hand must leave the player able to move. If it would displace something, show `drink.bag` naming the oldest in the help strip and leave that bottle alone. Choose Drink deliberately in Bag to see the question. No automatic replacement, even if the key stays down. A tap to heal remains a tap to heal. Apply safe marked doses first, then ask one at a time for replacements. Cancelling stops the rest. Never drink and displace a dose in the same hold.
+
+### Reading and ending an effect
+
+- Use [the existing strip](screens-two.md#what-runs-on-you-up-to-eight-and-three), x108–438, y188–224. Two cut squares, each with its own picture, shrinking edge and minutes and seconds. Pick for Miner’s, rays for Glow. In the last ten seconds show whole seconds, with two gentle edge pulses per second. Keep harmful discs by the name. In a boss fight only effects ending within a minute stay in the strip. The three friend rows stay put.
+- Tab or tap View, Page Down or RB, then Z or LT from Worn to Strength. Move down to the potion with arrows, stick or D-pad, or point. Read source, effect and remaining time. Click, Enter or A on End effect asks for confirmation, initially Cancel. Choose End effect and press again. No bottle back. Never offer this on Armour, a harmful effect or the healing wait.
+- The Host supplies amount, source and expiry. On falling keep the effects ticking. On rejoining, reconstruct current times without replaying the drink. When an effect expires, clear it at once. Focus the remaining row or the heading, with no action until a fresh press. With none, show `drink.empty` on Strength and clear the strip.
+- At large type give the strip the unused space from x48 to 494 and show seconds alone if needed. In the warning, scroll the details above it, keeping the old effect, time and both choices together. Only show potions that can actually be made. No recipes waiting for water or later ingredients.
+
+**Try it.** Hold across ¼ s with only Rest, then tap with only Glow. Refresh A after B and try C. B must be named before it goes. Let B expire under the question, take a hit, and repeat while a friend drinks. Check the 60 s wait with a timed effect ending first, at 1 s and at zero.
+
 ## Decisions to check
 
 | Owner | Proposal used in the sketches |
@@ -100,6 +137,7 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 | Game Designer, 3B | Allow a pin on unseen ground and one per owner per Spot. Keep an owner name for a pin whose owner is away. A pin never reveals the Spot |
 | Game Designer and Lead, 3O | Use the lamp's normal interaction reach to mean standing at it. Let the Host's departure decision settle a hit or close crossing the request. Refuse a Ghost the trip |
 | Game Designer, 3H | Use Thumb Skates as moving in the comparison. The sheets give no extra ban on a second identical name. Keep the kind limit and the rule against two moves on one press |
+| Game Designer, 3I | Count a refresh as newest, break ties by Host order. Mark up to two different timed kinds, matching the two places. On a third mark keep both ticks and explain. In combat defer a replacement to the bag. Check whether a Wrong potion's harmless minute uses one of the two places. Treat it separately meanwhile |
 
 ## Lines for the Writer
 
@@ -148,3 +186,23 @@ For Gear reuse [the bag and Gear keys](words-later.md#6-the-bag-and-the-gear-pag
 | `item.lead_soles.limit` | Up to 4 Blocks higher. Small Mobs nearby fall over. |
 | `gear.more_room` | Another Accessory and eight more places in your bag. |
 | `wick.full` | You already have 15 Light. |
+
+For potions reuse `bag.potions`, `item.rest_potion`, `refuse.potion_none`, `refuse.health_full`, `shelf.full`, `gear.armour_hit`, `card.set`, `set.lamplighter`, `set.lamplighter.rule`, `menu.cancel` and `help.choose`. The old `refuse.potion_wait` now sounds as if it blocks timed potions too. The two proposed healing lines below would replace it in this step and handle one second.
+
+| Proposed key | Text |
+|---|---|
+| `drink.wait` | Healing potion in {number} s. |
+| `drink.wait.one` | Healing potion in 1 s. |
+| `drink.mark` | Mark for drinking |
+| `drink.unmark` | Stop drinking this on hold |
+| `drink.limit` | Two marked already. Take one mark off first. |
+| `drink.none` | No marked potions in your bag. |
+| `drink.empty` | No potion is working now. |
+| `drink.use` | Drink |
+| `drink.bag` | Choose in your bag to replace {item}. |
+| `drink.end` | End effect |
+| `drink.confirm` | End {item} with {time} left? |
+| `item.miners_potion` | Miner’s potion |
+| `item.miners_potion.card` | Dig a quarter faster. |
+| `item.glow_potion` | Glow potion |
+| `item.steady_potion` | Steady potion |
