@@ -49,7 +49,9 @@ namespace Lantern.Tests
             AudioClip first = effects.Take("pickup", 1, 0);
             Assert.IsNotNull(first);
             Assert.IsNull(effects.Take("pickup", 1, 0.04));
-            Assert.AreNotSame(first, effects.Take("pickup", 1, 0.1));
+            AudioClip second = effects.Take("pickup", 1, 0.1);
+            Assert.IsNotNull(second);
+            Assert.AreNotSame(first, second);
             Assert.IsNotNull(effects.Take("pickup", 1, 0.2));
             Assert.IsNotNull(effects.Take("pickup", 1, 0.3));
             Assert.IsNull(effects.Take("pickup", 1, 0.99));
@@ -57,6 +59,17 @@ namespace Lantern.Tests
             Assert.IsNotNull(effects.Take("jump", 1, 2));
             Assert.IsNull(effects.Take("jump", 1, 2.01));
             Assert.IsNotNull(effects.Take("jump", 2, 2.01));
+        }
+
+        [Test]
+        public void ABackWallUsesItsOwnMaterialAndObjectsUseTimber()
+        {
+            WorldEffects effects = WorldEffects.Load();
+            Assert.AreEqual("place-timber", effects.Placed(new Block(BlockKind.None, wall: WallKind.BuiltTimber), null));
+            Assert.AreEqual("place-stone", effects.Placed(new Block(BlockKind.None, wall: WallKind.BuiltStone), null));
+            Assert.AreEqual("place-soil", effects.Placed(new Block(BlockKind.MeadowSoil, wall: WallKind.BuiltStone), null));
+            Assert.AreEqual("place-timber", effects.Placed(new Block(BlockKind.None, wall: WallKind.BuiltStone), ObjectKind.Door));
+            Assert.AreEqual("lamp-on", effects.Placed(default, ObjectKind.Lamp));
         }
 
         [Test]
