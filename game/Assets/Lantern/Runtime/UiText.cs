@@ -5,6 +5,9 @@ namespace Lantern
     {
         public const string Title = "Project Lantern";
         public const string Play = "Play";
+        public const string World = "Play World";
+        public const string RetrySave = "Could not save the World. Check your disk space and choose Leave to try again.";
+        public const string LeaveAnyway = "Leave without saving";
         public const string Join = "Join";
         public const string Address = "Host address";
         public const string Cancel = "Cancel";
@@ -41,6 +44,12 @@ namespace Lantern
         public static string Message(SessionEnd end) => end switch
         {
             SessionEnd.HostLeft => "The Host left the game.",
+            SessionEnd.OtherVersion => "Your game and the Host's game need the same version. Check for updates.",
+            SessionEnd.AlreadyHere => "This character is already in the World.",
+            SessionEnd.CharacterUnreadable => "The Host could not read this character. Check your game version.",
+            SessionEnd.SaveInUse => "Another copy of the game has this save open. Close it and try again.",
+            SessionEnd.CannotOpenWorld => "Could not open the World or character. Check your saves and disk space.",
+            SessionEnd.SaveFailed => "Could not save before leaving. Some changes may be lost.",
             SessionEnd.ConnectionLost => "Lost the connection to the Host.",
             SessionEnd.CouldNotJoin => "No game answered. Check the address and that the Host is playing.",
             SessionEnd.BadAddress => "That address does not work. Check how it is written.",

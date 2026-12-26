@@ -30,6 +30,7 @@ namespace Lantern
 
         /// <summary>Player side: get ready, then call the argument. Without this the player is ready at once.</summary>
         public Action<Action> BeforeEntering { get; set; }
+        internal bool IsWorld { get; set; }
 
         /// <summary>Player side: the Host refused this player, or is leaving.</summary>
         public event Action<SessionEnd> TurnedAway;
@@ -82,7 +83,7 @@ namespace Lantern
             }
 
             welcomed.Add(connection);
-            NetworkManager.ServerManager.Broadcast(connection, new Welcome(), false);
+            NetworkManager.ServerManager.Broadcast(connection, new Welcome { World = IsWorld }, false);
         }
 
         private void OnReady(NetworkConnection connection, Ready ready, Channel channel)
@@ -115,6 +116,7 @@ namespace Lantern
 
         private void OnWelcome(Welcome welcome, Channel channel)
         {
+            IsWorld = welcome.World;
             void SayReady() => NetworkManager.ClientManager.Broadcast(new Ready());
 
             if (BeforeEntering != null)
@@ -136,6 +138,7 @@ namespace Lantern
 
         private struct Welcome : IBroadcast
         {
+            public bool World;
         }
 
         private struct Ready : IBroadcast

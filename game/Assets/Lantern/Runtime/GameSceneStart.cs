@@ -11,6 +11,12 @@ namespace Lantern
         private void Start()
         {
             gameObject.AddComponent<PauseMenu>();
+            if (gameObject.scene.name == GameSession.WorldScene)
+            {
+                if (GameSession.Current.State == SessionState.Idle)
+                    GameSession.Current.PlayWorld();
+                return;
+            }
             gameObject.AddComponent<RoomBoss>();
             GameSound.InGame(gameObject);
             if (GameSession.Current.State == SessionState.Idle)

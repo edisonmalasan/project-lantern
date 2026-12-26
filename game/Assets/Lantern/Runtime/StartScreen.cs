@@ -13,7 +13,7 @@ namespace Lantern
         internal static Action CloseGame = Application.Quit;
 
         private GameSession session;
-        private Button play, join, cancel, settings, quit;
+        private Button play, world, join, cancel, settings, quit;
         private GameObject menu;
         private MenuPage settingsPage;
         private InputField address;
@@ -32,11 +32,12 @@ namespace Lantern
             MenuUi.Label(column, UiText.Address);
             address = MenuUi.Field(column, session.Address);
             join = MenuUi.Button(column, UiText.Join, Join);
+            world = MenuUi.Button(column, UiText.World, session.PlayWorld);
             cancel = MenuUi.Button(column, UiText.Cancel, session.Leave);
             settings = MenuUi.Button(column, UiText.Settings, () => settingsPage.Open(menu, settings));
             quit = MenuUi.Button(column, UiText.Quit, () => CloseGame());
             message = MenuUi.Message(column);
-            MenuUi.Chain(play, address, join, settings, quit);
+            MenuUi.Chain(play, address, join, world, settings, quit);
             settingsPage = MenuPage.Settings(transform);
             address.onSubmit.AddListener(_ => Join());
 
@@ -86,6 +87,7 @@ namespace Lantern
         {
             bool idle = session.State == SessionState.Idle;
             play.interactable = address.interactable = join.interactable = idle;
+            world.gameObject.SetActive(idle);
             cancel.gameObject.SetActive(!idle);
             settings.gameObject.SetActive(idle);
             quit.gameObject.SetActive(idle);
