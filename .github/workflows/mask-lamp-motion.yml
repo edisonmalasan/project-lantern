@@ -1,0 +1,28 @@
+name: Lamp motion comparison
+on:
+  push:
+    branches: [check/mask-lamp-motion]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Compare the shared motion with the current C# figures
+        shell: pwsh
+        run: |
+          # The checker looks for an SDK under the editor's Data folder.
+          # Give it the runner's SDK in that layout. No editor is required.
+          $env:UNITY_DATA = $env:RUNNER_TEMP
+          $sdk = Split-Path -Parent (Get-Command dotnet.exe).Source
+          New-Item -ItemType Junction -Path (Join-Path $env:UNITY_DATA 'DotNetSdk') -Target $sdk
+          node docs/design-system/tools/check-csharp.mjs
