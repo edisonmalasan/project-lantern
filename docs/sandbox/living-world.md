@@ -265,10 +265,10 @@ Added on 2026-12-24 by the Game Designer (AI). First guesses, not played. `pytho
 | Trap | Stage | To you | To Mobs | Warning, s | How far, how fast | What else it does | Again after |
 |---|---|---|---|---|---|---|---|
 | **Pin organ** | 2 | 26 | 21 | 0.6, the key turns | 5 pins, 12 far at 16, a stripe 1 high | – | 2 s |
-| **Hour weight** | 3 | heavy 68 | 80 | 0.9, the chain rattles | 3 wide, falls at 20, then rolls downhill at 10 until a wall | Breaks no Block | once; it lies there |
+| **Hour weight** | 3 | heavy 68 | 80 | 0.9, the chain rattles | 3 wide, falls at 20, then rolls downhill at 8, up to 20 past its landing or until a wall | Breaks no Block | once; it lies there |
 | **Steam valve** | 3 | 34 | 30 | 0.7, it whistles | A jet 1 wide, 6 long, for 1.5 s | Pushes you 6 Blocks along the jet; Wet | 4 s |
 | **Trip thread** | 3 | none | none | none of its own | Up to 16 long | Sets off what it is tied to, and that gives its own warning | 1 s |
-| **Spring plate** | 3 | none | none | 0.5, it clicks | Throws 8 up, or 10 to the side | Small Mobs lie for 1 s where they land | 2 s |
+| **Spring plate** | 3 | none | none | 0.5, it clicks | Throws 8 up, or 10 to the side (jump, dash or Tether ends the 0.5 s sideways flight early) | Small Mobs lie for 1 s where they land | 1 s |
 | **Popper mine** | 3 | heavy 68 | 80 | 0.9, the fuse | 2.5 around it | Clears 3 × 3 of natural ground up to hardness 2 | once; gone |
 | **Paste flame** | 4 | 42 | 56 | 0.7, it stops burning | Rolls towards you, 12 far at 7 | Bursts at the first thing it touches | once; gone |
 | **Paint drum** | 3 | 34 | 40 | 0.7, the lid pops | Rolls 16 at 8 | Its paint is in the danger colours and costs 10 a second for 3 s | once; it lies there empty |
@@ -284,12 +284,12 @@ Added on 2026-12-24 by the Game Designer (AI). First guesses, not played. `pytho
 
 - **Stage** is that of the place where the World sets it first. Deeper, the same trap has the hit of that place's stage: small, normal or heavy as here.
 - **Never from full health to nothing:** all that one setting-off does to one player together stops at **60% of their full health**, in every mode. After it the usual second in which nothing hurts you begins.
-- **Set off by** a player, a Mob, a thing that is thrown, or a thread, within its plate, thread or 2 Blocks. A Ghost and a small animal set off nothing.
+- **Set off by** a player, a Mob, a thing that is thrown, or — for Spring plate, Hour weight, Steam valve and Popper mine — the **end** of a Tether within 0.5 of a Block of their mark (not a thread that only passes through); the Trip thread is the one that a swinging line sets off too. A Ghost and a small animal set off nothing.
 - **For Mobs** the number grows with the furthest stage the World has reached, so an old trap in your wall stays useful. Bosses take a quarter of it, and the same boss at most once in 2 s from all traps together. A Mob beaten by a trap drops as usual, under [the rule for standing still](weapons-and-rarity.md#6-drops).
 - **One you built** hurts friends and you as a natural one does. It never hurts a Resident, a house pet or what is placed.
 - **Picked up** with the hammer from the side that does not hurt, or once it has gone off. *Once* means: a natural one is then a thing for your bag, except where it says gone. Machine traps (those with seconds in the last column) go on by themselves.
 - **At most 12** may be in motion within one screen. The next waits until one lies still.
-- **Good Eyes** shows them within 20 Blocks, those off the picture as a glint [on its edge](world.md#what-a-screen-is-in-blocks); without it the glint reaches 10.
+- **Good Eyes** shows them within 20 Blocks, those off the picture as a glint [on its edge](world.md#what-a-screen-is-in-blocks); without it the glint reaches 12.5.
 
 **Test:** a player with 100 health and no Armour, in stage 1 things, walks into each of the seventeen at full health and is still standing, also with two barrels side by side.
 

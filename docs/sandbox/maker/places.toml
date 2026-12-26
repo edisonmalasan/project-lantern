@@ -1,0 +1,2073 @@
+# Reserved places for the Small World (2000 x 600) planning pass (3a, 3A.2)
+# Data extracted unchanged from docs/sandbox/places-step-3.md and docs/sandbox/places-two.md.
+#
+# Decided by the Producer (2026-12-26): Dab's Ice hollow (10 x 6, step 4) is left out of step 3. Its old
+# place (1290, 330) lay under the Sunk Streets, which moved to 682..1107, and now touches the shaft
+# 1300..1303. It gets a new place under the City when step 4 is planned.
+#
+# Notes from checking places-step-3.md:
+# - Press hall (1200..1239) is 10 columns east of Glass Cave (1150..1189); its 4-wide left
+#   stair approach (1196..1199) leaves 6 clear columns from Glass Cave (no overlap, < 8 gap).
+# - Flame 1 target (700, 400, 4 x 3) is dx = 8, dy = 18 (max = 18 <= 20) from House Oak West
+#   (682..692, 420..443, a step-3 small land 3h). Against all 21 kept boxes the minimum
+#   max(dx, dy) of all 23 nooks is 31 (> 20).
+
+[world]
+width = 2000
+height = 600
+edge = 2
+surface_y = 420
+later_gap = 8
+nook_kept_clearance = 20
+
+# --- Main roads and shafts (3a.2-4) ---
+
+[[place]]
+name = "road_street"
+kind = "road"
+slice = "3a.2"
+x = 276
+y = 350
+width = 1588
+height = 7
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins"]
+allow_overlap = [
+    "wheelhouse", "trap_steam_valve", "dark_square", "sunk_ballroom",
+    "last_bite_exit", "big_green_rare_2_shaft", "tucked_in_tomb_way_down",
+    "leaf_deep_stair_west", "leaf_deep_stair_east", "glass_hall_approach",
+    "shaft_300", "shaft_500", "shaft_700", "shaft_900",
+    "shaft_1100", "shaft_1300", "shaft_1500", "shaft_1700",
+    "flame_3", "flame_4", "flame_5", "flame_6",
+    "rare_3", "rare_4", "rare_5", "rare_6",
+]
+
+[[place]]
+name = "road_upper_caverns_west"
+kind = "road"
+slice = "3a.2"
+x = 12
+y = 250
+width = 144
+height = 7
+approach_side = "east"
+mirrored = true
+never_overlap = ["later_halls", "basins"]
+allow_overlap = ["library_drop_shaft_west"]
+
+[[place]]
+name = "road_upper_caverns_library_drop"
+kind = "road"
+slice = "3a.3"
+x = 152
+y = 228
+width = 96
+height = 7
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins"]
+allow_overlap = ["library_drop_shaft_west", "library_drop_shaft_east"]
+
+[[place]]
+name = "road_upper_caverns_east"
+kind = "road"
+slice = "3a.2"
+x = 244
+y = 250
+width = 1744
+height = 7
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins"]
+allow_overlap = [
+    "library_drop_shaft_east", "stopped_shrine_1", "the_webs", "glass_cave",
+    "great_pipe", "trap_spring_plate", "old_mine_lift",
+    "lampcap_cave_1_skylight", "lampcap_cave_2_skylight",
+    "exchange_approach", "stitch_hall_approach", "press_hall_approach",
+    "heartworks_tower_room_approach", "cistern_tank_approach",
+    "shaft_300", "shaft_500", "shaft_700", "shaft_900",
+    "shaft_1100", "shaft_1300", "shaft_1500", "shaft_1700",
+]
+
+[[place]]
+name = "road_lower_caverns"
+kind = "road"
+slice = "3a.2"
+x = 12
+y = 140
+width = 1976
+height = 7
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins"]
+allow_overlap = [
+    "great_cave", "old_mine", "great_pipe", "mother_lode_shaft",
+    "stopped_shrine_2", "hanging_rain", "trap_popper_mine",
+    "star_machine_approach",
+    "shaft_300", "shaft_500", "shaft_700", "shaft_900",
+    "shaft_1100", "shaft_1300", "shaft_1500", "shaft_1700",
+    "flame_7", "flame_8", "flame_9", "flame_10", "flame_11", "flame_12",
+    "rare_7", "rare_8", "rare_9", "rare_10", "wick_2",
+]
+
+[[place]]
+name = "road_low_fires"
+kind = "road"
+slice = "3a.2"
+x = 12
+y = 56
+width = 1976
+height = 7
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins"]
+allow_overlap = [
+    "basin_1_shaft", "basin_2_shaft", "basin_3_shaft", "basin_4_shaft",
+    "shaft_300", "shaft_500", "shaft_700", "shaft_900",
+    "shaft_1100", "shaft_1300", "shaft_1500", "shaft_1700",
+]
+
+[[place]]
+name = "shaft_300"
+kind = "road"
+slice = "3a.2"
+x = 300
+y = 56
+width = 4
+height = 301
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires"]
+
+[[place]]
+name = "shaft_500"
+kind = "road"
+slice = "3a.2"
+x = 500
+y = 56
+width = 4
+height = 301
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires"]
+
+[[place]]
+name = "shaft_700"
+kind = "road"
+slice = "3a.2"
+x = 700
+y = 56
+width = 4
+height = 301
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires", "trap_pin_organ_way_west"]
+
+[[place]]
+name = "shaft_900"
+kind = "road"
+slice = "3a.2"
+x = 900
+y = 2
+width = 4
+height = 355
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires", "trap_pin_organ_way_east"]
+
+[[place]]
+name = "shaft_1100"
+kind = "road"
+slice = "3a.2"
+x = 1100
+y = 56
+width = 4
+height = 301
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires", "trap_hour_weight_way_west"]
+
+[[place]]
+name = "shaft_1300"
+kind = "road"
+slice = "3a.2"
+x = 1300
+y = 56
+width = 4
+height = 301
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires", "trap_hour_weight_way_east"]
+
+[[place]]
+name = "shaft_1500"
+kind = "road"
+slice = "3a.2"
+x = 1500
+y = 56
+width = 4
+height = 301
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires"]
+
+[[place]]
+name = "shaft_1700"
+kind = "road"
+slice = "3a.2"
+x = 1700
+y = 56
+width = 4
+height = 301
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires"]
+
+[[place]]
+name = "library_drop_shaft_west"
+kind = "approach"
+slice = "3a.3"
+for_place = "road_upper_caverns_library_drop"
+connects_to = "road_upper_caverns_west"
+x = 152
+y = 228
+width = 4
+height = 29
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_west", "road_upper_caverns_library_drop"]
+
+[[place]]
+name = "library_drop_shaft_east"
+kind = "approach"
+slice = "3a.3"
+for_place = "road_upper_caverns_library_drop"
+connects_to = "road_upper_caverns_east"
+x = 244
+y = 228
+width = 4
+height = 29
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east", "road_upper_caverns_library_drop"]
+
+# --- Named step-3 footprints and rooms ---
+
+[[place]]
+name = "snowy_approach"
+kind = "footprint"
+slice = "3a.1"
+x = 462
+y = 420
+width = 34
+height = 48
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "upper_ice_way"
+kind = "road"
+slice = "3a.1"
+x = 480
+y = 386
+width = 202
+height = 4
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["ice_hall", "rare_1_shaft"]
+
+[[place]]
+name = "ice_hall"
+kind = "footprint"
+slice = "3a.1"
+x = 520
+y = 385
+width = 40
+height = 14
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["upper_ice_way"]
+
+[[place]]
+name = "great_cave"
+kind = "footprint"
+slice = "3a.2"
+x = 530
+y = 139
+width = 90
+height = 58
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "old_mine"
+kind = "footprint"
+slice = "3a.2"
+x = 710
+y = 139
+width = 90
+height = 12
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "old_mine_lift"
+kind = "approach"
+slice = "3a.2"
+for_place = "old_mine"
+connects_to = "road_upper_caverns_east"
+x = 729
+y = 151
+width = 4
+height = 100
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "mother_lode"
+kind = "footprint"
+slice = "3p"
+x = 1010
+y = 82
+width = 40
+height = 24
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "mother_lode_shaft"
+kind = "approach"
+slice = "3p"
+for_place = "mother_lode"
+connects_to = "road_lower_caverns"
+x = 1022
+y = 106
+width = 4
+height = 35
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "wheelhouse"
+kind = "footprint"
+slice = "3c.1-2"
+x = 914
+y = 348
+width = 64
+height = 26
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "trap_steam_valve"]
+
+[[place]]
+name = "bad_orchard_bed"
+kind = "footprint"
+slice = "3d.1"
+x = 310
+y = 332
+width = 80
+height = 8
+approach_side = "none"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "bad_orchard_soft_1"
+kind = "footprint"
+slice = "3d.2"
+x = 306
+y = 416
+width = 12
+height = 7
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "bad_orchard_soft_2"
+kind = "footprint"
+slice = "3d.2"
+x = 338
+y = 416
+width = 12
+height = 7
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "bad_orchard_soft_3"
+kind = "footprint"
+slice = "3d.2"
+x = 380
+y = 416
+width = 12
+height = 7
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "bad_orchard_wasp_1"
+kind = "footprint"
+slice = "3d.3"
+x = 322
+y = 415
+width = 12
+height = 6
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "bad_orchard_wasp_2"
+kind = "footprint"
+slice = "3d.3"
+x = 356
+y = 415
+width = 12
+height = 6
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "good_apples_gallery"
+kind = "footprint"
+slice = "3j.1-2"
+x = 312
+y = 400
+width = 84
+height = 14
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["good_apples_shaft", "last_bite_stalk"]
+
+[[place]]
+name = "good_apples_shaft"
+kind = "approach"
+slice = "3j.1-2"
+for_place = "good_apples_gallery"
+connects_to = "surface"
+x = 368
+y = 400
+width = 4
+height = 21
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["good_apples_gallery"]
+
+[[place]]
+name = "last_bite_hall"
+kind = "footprint"
+slice = "3j.3-6"
+x = 340
+y = 361
+width = 48
+height = 34
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["last_bite_stalk"]
+
+[[place]]
+name = "last_bite_stalk"
+kind = "approach"
+slice = "3j.3-6"
+for_place = "last_bite_hall"
+connects_to = "good_apples_gallery"
+x = 362
+y = 394
+width = 4
+height = 7
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["good_apples_gallery", "last_bite_hall"]
+
+[[place]]
+name = "last_bite_exit"
+kind = "approach"
+slice = "3j.3-6"
+for_place = "last_bite_hall"
+connects_to = "road_street"
+x = 388
+y = 350
+width = 10
+height = 15
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "lampcap_cave_1"
+kind = "footprint"
+slice = "3g"
+x = 340
+y = 188
+width = 64
+height = 32
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["lampcap_cave_1_skylight"]
+
+[[place]]
+name = "lampcap_cave_1_skylight"
+kind = "approach"
+slice = "3g"
+for_place = "lampcap_cave_1"
+connects_to = "road_upper_caverns_east"
+x = 396
+y = 190
+width = 4
+height = 61
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["lampcap_cave_1", "road_upper_caverns_east"]
+
+[[place]]
+name = "lampcap_cave_2"
+kind = "footprint"
+slice = "3g"
+x = 1520
+y = 188
+width = 64
+height = 32
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["lampcap_cave_2_skylight", "lampcap_lake_shaft_west", "lampcap_lake_shaft_east"]
+
+[[place]]
+name = "lampcap_cave_2_skylight"
+kind = "approach"
+slice = "3g"
+for_place = "lampcap_cave_2"
+connects_to = "road_upper_caverns_east"
+x = 1576
+y = 190
+width = 4
+height = 61
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["lampcap_cave_2", "road_upper_caverns_east"]
+
+[[place]]
+name = "lampcap_lake_shaft_west"
+kind = "approach"
+slice = "3b.3"
+for_place = "lampcap_lake"
+connects_to = "lampcap_cave_2"
+x = 1514
+y = 184
+width = 8
+height = 7
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "nooks", "roads"]
+allow_overlap = ["lampcap_cave_2", "lampcap_lake"]
+
+[[place]]
+name = "lampcap_lake_shaft_east"
+kind = "approach"
+slice = "3b.3"
+for_place = "lampcap_lake"
+connects_to = "lampcap_cave_2"
+x = 1582
+y = 184
+width = 8
+height = 7
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "nooks", "roads"]
+allow_overlap = ["lampcap_cave_2", "lampcap_lake"]
+
+[[place]]
+name = "leaf_deep_walk"
+kind = "footprint"
+slice = "3i"
+x = 1656
+y = 396
+width = 208
+height = 6
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = [
+    "old_rustle", "leaf_deep_stair_west", "leaf_deep_stair_mid", "leaf_deep_stair_east",
+    "leaf_deep_cellar_1_shaft", "leaf_deep_cellar_2_shaft",
+]
+
+[[place]]
+name = "leaf_deep_stair_west"
+kind = "approach"
+slice = "3i"
+for_place = "leaf_deep_walk"
+connects_to = "road_street"
+x = 1656
+y = 350
+width = 4
+height = 71
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["leaf_deep_walk", "road_street"]
+
+[[place]]
+name = "leaf_deep_stair_mid"
+kind = "approach"
+slice = "3i"
+for_place = "leaf_deep_walk"
+connects_to = "surface"
+x = 1780
+y = 396
+width = 4
+height = 25
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["leaf_deep_walk"]
+
+[[place]]
+name = "leaf_deep_stair_east"
+kind = "approach"
+slice = "3i"
+for_place = "leaf_deep_walk"
+connects_to = "road_street"
+x = 1860
+y = 350
+width = 4
+height = 71
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["leaf_deep_walk", "road_street"]
+
+[[place]]
+name = "leaf_deep_roof_1"
+kind = "footprint"
+slice = "3i"
+x = 1664
+y = 402
+width = 18
+height = 23
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "leaf_deep_cellar_1"
+kind = "footprint"
+slice = "3i"
+x = 1664
+y = 381
+width = 18
+height = 10
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["leaf_deep_cellar_1_shaft"]
+
+[[place]]
+name = "leaf_deep_cellar_1_shaft"
+kind = "approach"
+slice = "3i"
+for_place = "leaf_deep_cellar_1"
+connects_to = "leaf_deep_walk"
+x = 1671
+y = 381
+width = 4
+height = 16
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["leaf_deep_cellar_1", "leaf_deep_walk"]
+
+[[place]]
+name = "leaf_deep_roof_2"
+kind = "footprint"
+slice = "3i"
+x = 1752
+y = 402
+width = 18
+height = 23
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "leaf_deep_cellar_2"
+kind = "footprint"
+slice = "3i"
+x = 1752
+y = 381
+width = 18
+height = 10
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["leaf_deep_cellar_2_shaft"]
+
+[[place]]
+name = "leaf_deep_cellar_2_shaft"
+kind = "approach"
+slice = "3i"
+for_place = "leaf_deep_cellar_2"
+connects_to = "leaf_deep_walk"
+x = 1759
+y = 381
+width = 4
+height = 16
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["leaf_deep_cellar_2", "leaf_deep_walk"]
+
+[[place]]
+name = "old_rustle"
+kind = "footprint"
+slice = "3q"
+x = 1698
+y = 397
+width = 48
+height = 44
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["leaf_deep_walk"]
+
+[[place]]
+name = "wrong_way_up"
+kind = "footprint"
+slice = "3r"
+x = 1786
+y = 421
+width = 54
+height = 30
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "house_oak_west"
+kind = "footprint"
+slice = "3h"
+x = 682
+y = 420
+width = 11
+height = 24
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "house_oak_east"
+kind = "footprint"
+slice = "3h"
+x = 1097
+y = 420
+width = 11
+height = 24
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "shared_water_1"
+kind = "footprint"
+slice = "3h"
+x = 1294
+y = 417
+width = 27
+height = 24
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["tucked_in_tomb_steps", "tucked_in_tomb_shaft"]
+
+[[place]]
+name = "shared_water_2"
+kind = "footprint"
+slice = "3h"
+x = 1321
+y = 417
+width = 27
+height = 24
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["tucked_in_tomb_steps"]
+
+[[place]]
+name = "tucked_in_tomb_steps"
+kind = "footprint"
+slice = "3h"
+x = 1313
+y = 421
+width = 16
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["shared_water_1", "shared_water_2", "tucked_in_tomb_shaft"]
+
+[[place]]
+name = "tucked_in_tomb_shaft"
+kind = "approach"
+slice = "3h"
+for_place = "tucked_in_tomb_stamp"
+connects_to = "surface"
+x = 1314
+y = 386
+width = 4
+height = 38
+approach_side = "top"
+mirrored = true
+never_overlap = ["later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["shared_water_1", "tucked_in_tomb_steps", "tucked_in_tomb_stamp", "upper_dunes_way"]
+
+[[place]]
+name = "upper_dunes_way"
+kind = "road"
+slice = "3a.1"
+x = 1108
+y = 386
+width = 236
+height = 4
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["tucked_in_tomb_stamp", "tucked_in_tomb_shaft", "tucked_in_tomb_way_down"]
+
+[[place]]
+name = "tucked_in_tomb_stamp"
+kind = "footprint"
+slice = "3h"
+x = 1302
+y = 385
+width = 40
+height = 16
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["tucked_in_tomb_shaft", "tucked_in_tomb_way_down", "upper_dunes_way"]
+
+[[place]]
+name = "tucked_in_tomb_way_down"
+kind = "approach"
+slice = "3h"
+for_place = "tucked_in_tomb_stamp"
+connects_to = "road_street"
+x = 1320
+y = 350
+width = 4
+height = 37
+approach_side = "bottom"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["tucked_in_tomb_stamp", "road_street"]
+
+[[place]]
+name = "stopped_shrine_1"
+kind = "footprint"
+slice = "3h"
+x = 422
+y = 248
+width = 28
+height = 16
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "stopped_shrine_2"
+kind = "footprint"
+slice = "3h"
+x = 1380
+y = 138
+width = 28
+height = 16
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "hanging_rain"
+kind = "footprint"
+slice = "3h"
+x = 1902
+y = 138
+width = 40
+height = 26
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "the_webs"
+kind = "footprint"
+slice = "3h"
+x = 620
+y = 248
+width = 40
+height = 20
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "dark_square"
+kind = "footprint"
+slice = "3c"
+x = 716
+y = 348
+width = 54
+height = 22
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street", "wick_1"]
+
+[[place]]
+name = "sunk_ballroom"
+kind = "footprint"
+slice = "3c"
+x = 1038
+y = 348
+width = 48
+height = 28
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "glass_cave"
+kind = "footprint"
+slice = "3c"
+x = 1150
+y = 248
+width = 40
+height = 20
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "great_pipe"
+kind = "footprint"
+slice = "3c"
+x = 816
+y = 140
+width = 20
+height = 117
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east", "road_lower_caverns"]
+
+# --- Trap footprints and side ways (3C.1-6) ---
+
+[[place]]
+name = "trap_pin_organ"
+kind = "footprint"
+slice = "3C.1-2"
+x = 746
+y = 306
+width = 28
+height = 11
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "trap_pin_organ_way_west"
+kind = "approach"
+slice = "3C.1-2"
+for_place = "trap_pin_organ"
+connects_to = "shaft_700"
+x = 700
+y = 306
+width = 46
+height = 4
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["shaft_700"]
+
+[[place]]
+name = "trap_pin_organ_way_east"
+kind = "approach"
+slice = "3C.1-2"
+for_place = "trap_pin_organ"
+connects_to = "shaft_900"
+x = 774
+y = 306
+width = 126
+height = 4
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["shaft_900"]
+
+[[place]]
+name = "trap_spring_plate"
+kind = "footprint"
+slice = "3C.3"
+x = 958
+y = 250
+width = 24
+height = 14
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "trap_hour_weight"
+kind = "footprint"
+slice = "3C.4"
+x = 1200
+y = 178
+width = 32
+height = 17
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "trap_hour_weight_way_west"
+kind = "approach"
+slice = "3C.4"
+for_place = "trap_hour_weight"
+connects_to = "shaft_1100"
+x = 1100
+y = 181
+width = 100
+height = 4
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["shaft_1100"]
+
+[[place]]
+name = "trap_hour_weight_way_east"
+kind = "approach"
+slice = "3C.4"
+for_place = "trap_hour_weight"
+connects_to = "shaft_1300"
+x = 1232
+y = 178
+width = 68
+height = 4
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["shaft_1300"]
+
+[[place]]
+name = "trap_steam_valve"
+kind = "footprint"
+slice = "3C.5"
+within = "wheelhouse"
+x = 946
+y = 350
+width = 20
+height = 8
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins", "nooks"]
+allow_overlap = ["wheelhouse", "road_street"]
+
+[[place]]
+name = "trap_popper_mine"
+kind = "footprint"
+slice = "3C.6"
+x = 1540
+y = 137
+width = 24
+height = 12
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+# --- Dry basins and shafts (3b.3) ---
+
+[[place]]
+name = "basin_1"
+kind = "basin"
+slice = "3b.3"
+x = 180
+y = 20
+width = 40
+height = 14
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "basin_1_landing"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_1"
+connects_to = "basin_1_shaft"
+x = 220
+y = 33
+width = 6
+height = 4
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["basin_1_shaft"]
+
+[[place]]
+name = "basin_1_shaft"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_1"
+connects_to = "road_low_fires"
+x = 222
+y = 33
+width = 4
+height = 24
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_low_fires", "basin_1_landing"]
+
+[[place]]
+name = "basin_2"
+kind = "basin"
+slice = "3b.3"
+x = 680
+y = 20
+width = 40
+height = 14
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "basin_2_landing"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_2"
+connects_to = "basin_2_shaft"
+x = 720
+y = 33
+width = 6
+height = 4
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["basin_2_shaft"]
+
+[[place]]
+name = "basin_2_shaft"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_2"
+connects_to = "road_low_fires"
+x = 722
+y = 33
+width = 4
+height = 24
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_low_fires", "basin_2_landing"]
+
+[[place]]
+name = "basin_3"
+kind = "basin"
+slice = "3b.3"
+x = 1180
+y = 20
+width = 40
+height = 14
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "basin_3_landing"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_3"
+connects_to = "basin_3_shaft"
+x = 1220
+y = 33
+width = 6
+height = 4
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["basin_3_shaft"]
+
+[[place]]
+name = "basin_3_shaft"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_3"
+connects_to = "road_low_fires"
+x = 1222
+y = 33
+width = 4
+height = 24
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_low_fires", "basin_3_landing"]
+
+[[place]]
+name = "basin_4"
+kind = "basin"
+slice = "3b.3"
+x = 1680
+y = 20
+width = 40
+height = 14
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "basin_4_landing"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_4"
+connects_to = "basin_4_shaft"
+x = 1720
+y = 33
+width = 6
+height = 4
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["basin_4_shaft"]
+
+[[place]]
+name = "basin_4_shaft"
+kind = "approach"
+slice = "3b.3"
+for_place = "basin_4"
+connects_to = "road_low_fires"
+x = 1722
+y = 33
+width = 4
+height = 24
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_low_fires", "basin_4_landing"]
+
+[[place]]
+name = "lampcap_lake"
+kind = "basin"
+slice = "3b.3"
+x = 1520
+y = 166
+width = 64
+height = 22
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["lampcap_lake_shaft_west", "lampcap_lake_shaft_east"]
+
+# --- Later halls kept clear (3a.3, 3b; 21 boxes from places-step-3.md) ---
+
+[[place]]
+name = "long_shore_sea"
+kind = "later_hall"
+slice = "step 4"
+x = 4
+y = 395
+width = 140
+height = 50
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "sea_gate"
+kind = "later_hall"
+slice = "step 8"
+x = 1930
+y = 400
+width = 34
+height = 46
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "library"
+kind = "later_hall"
+slice = "step 6"
+x = 160
+y = 238
+width = 80
+height = 230
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["reading_room", "front_steps"]
+
+[[place]]
+name = "reading_room"
+kind = "later_hall"
+slice = "step 6"
+within = "library"
+x = 180
+y = 270
+width = 28
+height = 46
+approach_side = "top"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["library"]
+
+[[place]]
+name = "front_steps"
+kind = "later_hall"
+slice = "step 6"
+within = "library"
+x = 188
+y = 419
+width = 44
+height = 24
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["library"]
+
+[[place]]
+name = "loading_ramp"
+kind = "later_hall"
+slice = "step 7"
+x = 248
+y = 420
+width = 24
+height = 10
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "fairground"
+kind = "later_hall"
+slice = "step 7"
+x = 1420
+y = 419
+width = 54
+height = 20
+approach_side = "surface"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "glass_hall"
+kind = "later_hall"
+slice = "step 7"
+x = 1520
+y = 360
+width = 54
+height = 48
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "glass_hall_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "glass_hall"
+connects_to = "road_street"
+x = 1516
+y = 350
+width = 4
+height = 16
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "exchange"
+kind = "later_hall"
+slice = "step 7"
+x = 542
+y = 270
+width = 40
+height = 26
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "exchange_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "exchange"
+connects_to = "road_upper_caverns_east"
+x = 538
+y = 250
+width = 4
+height = 26
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "stitch_hall"
+kind = "later_hall"
+slice = "step 7"
+x = 936
+y = 294
+width = 36
+height = 24
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "stitch_hall_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "stitch_hall"
+connects_to = "road_upper_caverns_east"
+x = 932
+y = 250
+width = 4
+height = 50
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "press_hall"
+kind = "later_hall"
+slice = "step 7"
+x = 1200
+y = 270
+width = 40
+height = 24
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "press_hall_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "press_hall"
+connects_to = "road_upper_caverns_east"
+x = 1196
+y = 250
+width = 4
+height = 26
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "heartworks_tower_room"
+kind = "later_hall"
+slice = "step 8"
+x = 996
+y = 274
+width = 40
+height = 26
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "heartworks_tower_room_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "heartworks_tower_room"
+connects_to = "road_upper_caverns_east"
+x = 992
+y = 250
+width = 4
+height = 30
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "cistern_tank"
+kind = "later_hall"
+slice = "step 4"
+x = 1330
+y = 194
+width = 39
+height = 20
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "cistern_tank_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "cistern_tank"
+connects_to = "road_upper_caverns_east"
+x = 1326
+y = 210
+width = 4
+height = 47
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_upper_caverns_east"]
+
+[[place]]
+name = "star_machine"
+kind = "later_hall"
+slice = "step 8"
+x = 1720
+y = 158
+width = 80
+height = 80
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "star_machine_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "star_machine"
+connects_to = "road_lower_caverns"
+x = 1716
+y = 140
+width = 4
+height = 24
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "windy_rods"
+kind = "later_hall"
+slice = "step 7"
+x = 460
+y = 490
+width = 44
+height = 26
+approach_side = "sky"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "first_tower"
+kind = "later_hall"
+slice = "step 8"
+x = 218
+y = 484
+width = 64
+height = 44
+approach_side = "sky"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "half_tower"
+kind = "later_hall"
+slice = "step 8"
+x = 718
+y = 484
+width = 64
+height = 44
+approach_side = "sky"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "third_tower"
+kind = "later_hall"
+slice = "step 8"
+x = 1218
+y = 484
+width = 64
+height = 44
+approach_side = "sky"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "hour_tower"
+kind = "later_hall"
+slice = "step 8"
+x = 1718
+y = 484
+width = 64
+height = 44
+approach_side = "sky"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "great_clock"
+kind = "later_hall"
+slice = "step 8"
+x = 978
+y = 554
+width = 44
+height = 28
+approach_side = "sky"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "all_about_me"
+kind = "later_hall"
+slice = "step 8"
+x = 1050
+y = 544
+width = 52
+height = 52
+approach_side = "sky"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+# --- Rare 1 and Rare 2 approaches (3A.2b, 3a.2) ---
+
+[[place]]
+name = "rare_1_shaft"
+kind = "approach"
+slice = "3A.2b"
+for_place = "rare_1"
+connects_to = "upper_ice_way"
+x = 584
+y = 386
+width = 4
+height = 17
+approach_side = "bottom"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["upper_ice_way"]
+
+[[place]]
+name = "rare_1_landing"
+kind = "approach"
+slice = "3A.2b"
+for_place = "rare_1"
+connects_to = "rare_1_shaft"
+x = 588
+y = 399
+width = 6
+height = 4
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "roads"]
+allow_overlap = ["rare_1"]
+
+[[place]]
+name = "big_green_rare_2_shaft"
+kind = "approach"
+slice = "3a.2"
+for_place = "rare_2"
+connects_to = "road_street"
+x = 1600
+y = 350
+width = 4
+height = 71
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "big_green_rare_2_landing"
+kind = "approach"
+slice = "3a.2"
+for_place = "rare_2"
+connects_to = "big_green_rare_2_shaft"
+x = 1604
+y = 399
+width = 20
+height = 4
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "roads"]
+allow_overlap = ["rare_2"]
+
+# --- 23 nook targets (4 x 3) and Wick 1 hook (3A.2a-c) ---
+
+[[place]]
+name = "wick_1"
+kind = "wick"
+slice = "3A.2a"
+within = "dark_square"
+x = 743
+y = 355
+width = 1
+height = 1
+approach_side = "both"
+mirrored = true
+never_overlap = ["later_halls", "basins"]
+allow_overlap = ["dark_square"]
+
+[[place]]
+name = "flame_1"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 700
+y = 400
+width = 4
+height = 3
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "flame_2"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 1150
+y = 400
+width = 4
+height = 3
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "flame_3"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 540
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "flame_4"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 854
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "flame_5"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 1310
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "flame_6"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 1470
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "flame_7"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 282
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "flame_8"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 480
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "flame_9"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 870
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "flame_10"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 1120
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "flame_11"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 1460
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "flame_12"
+kind = "nook"
+find_group = "flame"
+slice = "3A.2c"
+x = 1830
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "rare_1"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 590
+y = 400
+width = 4
+height = 3
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["rare_1_landing"]
+
+[[place]]
+name = "rare_2"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 1620
+y = 400
+width = 4
+height = 3
+approach_side = "west"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+allow_overlap = ["big_green_rare_2_landing"]
+
+[[place]]
+name = "rare_3"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 430
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "rare_4"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 1006
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "rare_5"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 1390
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "rare_6"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 1790
+y = 351
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_street"]
+
+[[place]]
+name = "rare_7"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 378
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "rare_8"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 954
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "rare_9"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 1260
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "rare_10"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 1620
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]
+
+[[place]]
+name = "wick_2"
+kind = "nook"
+find_group = "rare"
+slice = "3A.2b"
+x = 1970
+y = 141
+width = 4
+height = 3
+approach_side = "both"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
+allow_overlap = ["road_lower_caverns"]

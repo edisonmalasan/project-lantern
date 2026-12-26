@@ -507,7 +507,7 @@ The thread spans 3 vertically, resets after 1 s. Five pins fly right through 5�
     0  ########################
 ```
 
-Throw 8 up with 11–12 clear through row 11. A second test turns the plate to throw 10 right to 21. Leave the landing solid underfoot. Small Mob down for 1 s. Reset 2 s. Stand at 10 to lift the plate.
+Throw 8 up with 11–12 clear through row 11. A second test turns the plate to throw 10 right to 21. Leave the landing solid underfoot. Small Mob down for 1 s. Reset 1 s. Jump, dash or Tether ends the 0.5 s sideways flight early. Stand at 10 to lift the plate.
 
 **3 · Hour weight.** Lower Caverns at (1200,178). `H` spans 3 × 3, `|` the last links of the chain. Step back under the left shelf at the rattle. Jump onto the right shelf if coming uphill. A climb on each side leads to the high walk.
 
@@ -528,7 +528,7 @@ Throw 8 up with 11–12 clear through row 11. A second test turns the plate to t
     0  ################################
 ```
 
-On stepping under 11–13 the chain shakes 0.9 s. Drop at 20, roll right at 10. The wall at 27 stops it before the way out. Use the upper walk to pass the stopped weight and drop on the far side. Make the right door at floor 0 and left at 3. Pick it up once it lies still. No crushed wall or second fall.
+On stepping under 11–13 the chain shakes 0.9 s. Drop at 20, roll right at 8 (at most 20 Blocks past landing). The wall at 27 stops it before the way out. Use the upper walk to pass the stopped weight and drop on the far side. Make the right door at floor 0 and left at 3. Pick it up once it lies still. No crushed wall or second fall.
 
 **4 · Steam valve.** Wheelhouse, use the clear ground below the moving ledge. Origin (946,350). `v` brass nozzle, `:` the six cells of steam when live. The drawing is a detail of the ground and jet only.
 
@@ -552,17 +552,17 @@ Enter 6–11. Wisps and a whistle for 0.7 s. Jump back over the nozzle or run ou
 
 The fuse gives 0.9 s. Step back to 8 or on to 14, outside radius 2.5. Hold the three by three test square at 10–12, rows 0–2, centred on the mine. Only eligible natural cells go. Recheck with a placed Block, a hard Block and a frame instead. Cross the three-wide hole and climb back from it. Disarm from the side before triggering. Once fired the mine is gone.
 
-**Trigger tests.** For players, the owner’s PC sweeps its own walked, dashed or swung path and reports the crossing to the Host; a jump by lamp, door or load is no path and trips nothing. The Host sweeps Mobs, checks that the line or mark is armed, loaded and near the player’s last known positions, and sets it off once (see [3C · Six devices](step-3-numbers.md#3c--six-devices) for saved activation state and the Pin organ’s approved trial readings). Also trigger on a thrown thing or a Tether entering the mark. Ignore Ghosts and small animals. One start on entry, never again from staying inside; entering in the very step in which a device becomes ready does not count. Discard entries during warning, action or reset. Reset times start at the end of the action (for the Pin organ, when the last pin stops). Hammer from the listed quiet side while idle, from either side once spent or resetting. Mirror sides too.
+**Trigger tests.** For players, the owner’s PC sweeps its own walked, dashed or swung path and reports the crossing to the Host; a jump by lamp, door or load is no path and trips nothing. The Host sweeps Mobs, checks that the line or mark is armed, loaded and near the player’s last known positions, and sets it off once (see [3C · Six devices](step-3-numbers.md#3c--six-devices) for saved activation state and the Pin organ’s approved trial readings). Also trigger on a thrown thing; for Spring plate, Hour weight, Steam valve and Popper mine, only the **end** of a Tether within 0.5 of a Block of the mark sets them off, not a thread that only passes through (the Trip thread is the one that a swinging line sets off). Ignore Ghosts and small animals. One start on entry, never again from staying inside; entering in the very step in which a device becomes ready does not count. Discard entries during warning, action or reset. Reset times start at the end of the action (for the Pin organ, when the last pin stops). Hammer from the listed quiet side while idle, from either side once spent or resetting. Mirror sides too.
 
 | Drawing | Mark | Quiet hammer position |
 |---|---|---|
 | Organ alone | 5–6 on row 1. With a Trip thread only the thread starts it | 3 |
 | Thread | Cross x 11.5 at heights 1 through 4 inclusive | Either side of either end, off the line |
-| Plate or mine | Feet on 11 at height 1, or an object or Tether touching the mark at its base. Clear it by jumping | 10 for the plate, 10 or 12 for the mine |
+| Plate or mine | Feet on 11 at height 1, an object touching the mark, or the end of a Tether within 0.5 of its base (not a passing thread). Clear it by jumping | 10 for the plate, 10 or 12 for the mine |
 | Weight | Enter 11–13 above the solid steps and below row 8 | Beside the raised weight at 10 or 14 |
 | Valve | Enter 6–11 on row 1 | 4 |
 
-**First roll.** Ignore Platforms. From row 8 fall four to touch floor 3 in 0.2 s. Roll immediately right, following the highest solid support under the full width. Fall at 20 as the trailing edge clears each step, still going right at 10. Rest on floor 0 in columns 24–26. Stop sooner against a new wall. Never roll back.
+**First roll.** Ignore Platforms. From row 8 fall four to touch floor 3 in 0.2 s. Roll immediately right, following the highest solid support under the full width. Fall at 20 as the trailing edge clears each step, still going right at 8. Rest on floor 0 in columns 24–26. Stop sooner against a new wall. Never roll back.
 
 ### The two outdoor fights · 3k, 3l, 3m–p, 3R
 
