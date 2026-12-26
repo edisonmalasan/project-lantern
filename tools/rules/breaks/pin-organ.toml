@@ -127,19 +127,19 @@ name = "a busy organ takes a new entry"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
 old = """            if (phase == PinPhase.Idle)
             {
-                if (SetsOff(bodies))"""
+                if (!spent && SetsOff(bodies))"""
 new = """            if (SetsOff(bodies) || phase == PinPhase.Idle)
             {
-                if (SetsOff(bodies))"""
+                if (!spent && SetsOff(bodies))"""
 
 [[break]]
 name = "the key has turned a step in the step that set it off"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = """                    news.Add(new PinEvent(PinNews.Warns));
+old = """                    news.Add(new PinEvent(activation, PinNews.Warns));
                 }
                 return news;
             }"""
-new = """                    news.Add(new PinEvent(PinNews.Warns));
+new = """                    news.Add(new PinEvent(activation, PinNews.Warns));
                 }
                 else
                     return news;
@@ -185,9 +185,9 @@ new = ""
 [[break]]
 name = "the last burst's wounded are remembered"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = """                stopped = 0;
+old = """                activation = Guid.Empty;
                 hit.Clear();"""
-new = """                stopped = 0;"""
+new = """                activation = Guid.Empty;"""
 
 [[break]]
 name = "it rests as if the lane were clear"
@@ -285,3 +285,70 @@ name = "a load forgets who was hit"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
 old = "hit.UnionWith(saved.Hit);"
 new = ""
+
+[[break]]
+name = "every activation has the same id"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "activation = Guid.NewGuid();"
+new = "activation = new Guid(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);"
+
+[[break]]
+name = "an activation has no id"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "activation = Guid.NewGuid();"
+new = ""
+
+[[break]]
+name = "the id stays when it is ready"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "activation = Guid.Empty;"
+new = ""
+
+[[break]]
+name = "a fired pin does not say which activation"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "news.Add(new PinEvent(activation, PinNews.Fires,"
+new = "news.Add(new PinEvent(default, PinNews.Fires,"
+
+[[break]]
+name = "a hit does not say which activation"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "news.Add(new PinEvent(activation, PinNews.Hits,"
+new = "news.Add(new PinEvent(default, PinNews.Hits,"
+
+[[break]]
+name = "a load forgets which activation"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "activation = saved.Activation;"
+new = ""
+
+[[break]]
+name = "a spent trap goes off"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (!spent && SetsOff(bodies))"
+new = "if (SetsOff(bodies))"
+
+[[break]]
+name = "a load forgets that it is spent"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "spent = saved.Spent;"
+new = ""
+
+[[break]]
+name = "a save forgets that it is spent"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "characters, activation, spent);"
+new = "characters, activation);"
+
+[[break]]
+name = "a save keeps Mobs too"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "characters.ExceptWith(passing);"
+new = ""
+
+[[break]]
+name = "a save forgets characters like Mobs"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = """if (whom.Kind == TrapBodyKind.Mob)
+                    passing.Add(whom.Id);"""
+new = "passing.Add(whom.Id);"

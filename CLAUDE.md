@@ -328,7 +328,8 @@ The first trap of step 3 (#97; `docs/sandbox/step-3-numbers.md`, 3C), so far alo
 
 - Only on the Host: one `PinOrgan` for each, given its Spot and which way it faces. Call `Passes` in every step with a `TrapBody` for all that is near: where it was and where it is, for somebody new or put somewhere the same place twice. A player is told by their character's id.
 - A pin's `Hits` damage is final, with Armour and the cap of 60 hundredths in it: do not take Armour off again. The second in which nothing hurts stays the Host's.
-- `Save` gives all that a save keeps; give it to the constructor again. `PinAt` is for the picture.
+- Each time it goes off it has an `Activation` id, on every event too.
+- `Save` gives all that a save or somebody who joins needs; give it to the constructor again. It keeps characters that were hit, no Mobs. `PinAt` is for the picture.
 
 ### Rooms
 

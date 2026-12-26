@@ -33,8 +33,9 @@ namespace Lantern.Rules
         /// <summary>Which time the organ went off.</summary>
         public readonly Guid Activation;
 
-        public PinEvent(PinNews news, int pin = 0, float x = 0, Guid who = default, int damage = 0)
+        public PinEvent(Guid activation, PinNews news, int pin = 0, float x = 0, Guid who = default, int damage = 0)
         {
+            Activation = activation;
             News = news;
             Pin = pin;
             X = x;
@@ -43,7 +44,10 @@ namespace Lantern.Rules
         }
     }
 
-    /// <summary>All of a Pin organ that a save has to keep.</summary>
+    /// <summary>
+    /// All of a Pin organ that a save has to keep. Its seconds are of the Host's steps, never of a clock on the wall. Which
+    /// pin leaves next, and how far one in the air has got, follow from them.
+    /// </summary>
     public readonly struct PinOrganState
     {
         public readonly PinPhase Phase;
@@ -51,15 +55,17 @@ namespace Lantern.Rules
         public readonly double Elapsed, LastStop;
         /// <summary>One bit for each pin that flies no more.</summary>
         public readonly int Stopped;
-        private readonly Guid[] hit;
+        /// <summary>Which time it went off. Empty while it is idle.</summary>
         public readonly Guid Activation;
+        /// <summary>Used up for good. Nothing spends a machine such as this one.</summary>
         public readonly bool Spent;
+        private readonly Guid[] hit;
 
         public PinOrganState(PinPhase phase, double elapsed, double lastStop, int stopped, IEnumerable<Guid> hit,
             Guid activation = default, bool spent = false)
         {
-            Activation = default;
-            Spent = false;
+            Activation = activation;
+            Spent = spent;
             Phase = phase;
             Elapsed = elapsed;
             LastStop = lastStop;
@@ -67,7 +73,7 @@ namespace Lantern.Rules
             this.hit = hit == null ? null : new List<Guid>(hit).ToArray();
         }
 
-        /// <summary>Whom this burst has hurt already.</summary>
+        /// <summary>The characters that this activation has hurt already, by their ids.</summary>
         public IReadOnlyList<Guid> Hit => hit ?? Array.Empty<Guid>();
     }
 
@@ -100,7 +106,10 @@ namespace Lantern.Rules
         private double elapsed, lastStop;
         // One bit for each pin that flies no more.
         private int stopped;
-        private readonly HashSet<Guid> hit = new HashSet<Guid>();
+        private Guid activation;
+        private readonly bool spent;
+        // Whom this activation has hurt, and which of them no save keeps.
+        private readonly HashSet<Guid> hit = new HashSet<Guid>(), passing = new HashSet<Guid>();
 
         /// <summary>saved: what Save gave, for one that was at work. A launch that has happened does not happen again.</summary>
         public PinOrgan(Spot at, bool facesRight, PinOrganState saved = default)
@@ -111,14 +120,22 @@ namespace Lantern.Rules
             elapsed = saved.Elapsed;
             lastStop = saved.LastStop;
             stopped = saved.Stopped;
+            activation = saved.Activation;
+            spent = saved.Spent;
             hit.UnionWith(saved.Hit);
         }
 
-        public PinOrganState Save() => new PinOrganState(phase, elapsed, lastStop, stopped, hit);
+        public PinOrganState Save()
+        {
+            var characters = new HashSet<Guid>(hit);
+            characters.ExceptWith(passing);
+            return new PinOrganState(phase, elapsed, lastStop, stopped, characters, activation, spent);
+        }
 
         public PinPhase Phase => phase;
 
-        public Guid Activation => Guid.Empty;
+        /// <summary>Which time it has gone off, for as long as that lasts; else empty.</summary>
+        public Guid Activation => activation;
 
         /// <summary>Where the tip of this pin is across the World while it is in the air, else null.</summary>
         public float? PinAt(int pin) => pin >= 0 && pin < Pins && phase != PinPhase.Idle && Left(pin, elapsed)
@@ -145,10 +162,11 @@ namespace Lantern.Rules
             // Only what was idle as the step began takes an entry, so that none is saved up.
             if (phase == PinPhase.Idle)
             {
-                if (SetsOff(bodies))
+                if (!spent && SetsOff(bodies))
                 {
                     phase = PinPhase.Warning;
-                    news.Add(new PinEvent(PinNews.Warns));
+                    activation = Guid.NewGuid();
+                    news.Add(new PinEvent(activation, PinNews.Warns));
                 }
                 return news;
             }
@@ -160,7 +178,7 @@ namespace Lantern.Rules
                 if ((stopped & 1 << pin) != 0 || !Left(pin, elapsed))
                     continue;
                 if (!Left(pin, before))
-                    news.Add(new PinEvent(PinNews.Fires, pin, Muzzle));
+                    news.Add(new PinEvent(activation, PinNews.Fires, pin, Muzzle));
                 Fly(world, pin, before, seconds, bodies, news);
             }
 
@@ -173,7 +191,9 @@ namespace Lantern.Rules
                 phase = PinPhase.Idle;
                 elapsed = lastStop = 0;
                 stopped = 0;
+                activation = Guid.Empty;
                 hit.Clear();
+                passing.Clear();
             }
             return news;
         }
@@ -213,10 +233,14 @@ namespace Lantern.Rules
                 met = Far;
             }
             if (struck is TrapBody whom && hit.Add(whom.Id))
-                news.Add(new PinEvent(PinNews.Hits, pin, who: whom.Id, damage: Takes(whom)));
+            {
+                if (whom.Kind == TrapBodyKind.Mob)
+                    passing.Add(whom.Id);
+                news.Add(new PinEvent(activation, PinNews.Hits, pin, who: whom.Id, damage: Takes(whom)));
+            }
             stopped |= 1 << pin;
             lastStop = Math.Max(lastStop, fired + met / Speed);
-            news.Add(new PinEvent(PinNews.Stops, pin, Across(met)));
+            news.Add(new PinEvent(activation, PinNews.Stops, pin, Across(met)));
         }
 
         // How far from the muzzle a solid Block stands in the way, among the ones that the pin comes to now.
