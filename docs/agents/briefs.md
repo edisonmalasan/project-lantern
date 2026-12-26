@@ -47,6 +47,24 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Done when** `docs/sandbox/step-3.md` has every section above, every link resolves, no step-3 row of `roadmap.md` or `coverage-user-list.md` is missed, and the branch is pushed for the Lead Programmer and QA to review.
 
+### Then: mend the plan of step 3 after the Lead's FAIL
+
+**Branch:** `docs/step-3`, from its tip (3ec5fe36 or later: the Producer has changed section 2). **Reviewed by:** Lead Programmer (only the difference), then QA (whether every ticket can be tested). The line numbers are those of 3ec5fe36, `docs/sandbox/step-3.md`.
+
+**Blocks the merge:**
+
+1. **A circle** (lines 68, 71, 73, 93, 132–135): the Orchard, Lampcaps and Leaf Deep wait for all of 3D, and 3D.6 waits for those lands. Put 3D.1–5 first, then each land's weather with its land.
+2. **3H before its own need** (lines 90, 97, 132–134): 3H.1 stands apart; what depends on 3A.2 comes after it.
+3. **One chest given out twice** (lines 90, 106): 3A.5 and the 3Q that belongs to it are one branch, with one owner for each chest.
+4. **3A.2 is too large** (line 90): the Dark Square with its wick is one slice; the rare finds and the check that twelve flames can be reached are others.
+
+**In the same go:**
+
+5. The four first starts are right. Say with them: 3S.1 is a test only, with a Host and three Guests; 3f.1 is on marked stone, 3F.1 with the forge and materials there are, 3C.1 in a test cellar; 3f.1 and 3C.1 have rules files of their own, and calls in the Host are queued.
+6. Shared files (lines 142–146): add `Prices` and `PricesTests` beside `Item`; the common clock, `WorldHost.Tick`, and the tests of saves and messages.
+7. Branch names in words: `3f` and `3F` differ only in the case, and Windows takes them for one.
+8. What is measured (lines 154–157): 32 KB/s of Chunks for each Guest inside the 40 KB/s while loading (`technical-plan.md:56`); reversed digs side by side, and agreement one second after the last dig (`technical-plan.md:134`); a person's verdict on whether digging feels instant; both kinds of collider in the same run (`technical-plan.md:28`). Four separate 5 × 5 areas do not fit into 400 × 120: use made-up areas or a larger test World. Times for saving and loading are written down, with no limit made up.
+
 ## 3. Level Designer: the places of step 3
 
 **Branch:** `docs/places-step-3` (checked: no step-3 places sheet or branch exists). **Reviewed by:** Game Designer, Lead Programmer.
