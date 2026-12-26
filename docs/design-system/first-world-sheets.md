@@ -13,7 +13,7 @@ By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.
 | 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
 | **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 32 |
 | 2 | The painted Meadow, all of it at once: oak, moss stone, flowers, hazel, hills, Gulp, Crumb | 14 more |
-| 3 | Painted lamp, Workbench and Scrap heap. They wait until they are repainted flatter, as the Meadow was | 1 more |
+| 3 | Painted lamp, Workbench and Scrap heap. They wait for the flattening by script that [style.md](style.md) asks for | 1 more |
 
 ![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
 
