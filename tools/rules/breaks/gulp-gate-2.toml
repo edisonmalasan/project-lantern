@@ -1,0 +1,8 @@
+# The gate in a Gulp as the Host runs it, and MobHit, which tells everybody near of each blow. See tools/break_rules.py.
+
+[[break]]
+name = "a change of the side is told"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'GateGuardsRight == before.GateGuardsRight && '
+new = ''
+
