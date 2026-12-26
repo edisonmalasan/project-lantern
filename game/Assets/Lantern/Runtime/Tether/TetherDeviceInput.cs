@@ -16,6 +16,29 @@ namespace Lantern
         private readonly InputAction tether, aim, move;
         private bool pressed, usingMouse;
         private Vector2? lastMouse;
+        private InputAction worldTether, worldMove;
+        internal bool InWorld
+        {
+            get => worldTether != null;
+            set
+            {
+                if (value == InWorld)
+                    return;
+                pressed = false;
+                if (value)
+                {
+                    worldTether = WorldButtons.Without(tether, "<Gamepad>/leftShoulder");
+                    worldTether.performed += OnTether;
+                    worldMove = WorldButtons.Without(move, "<Gamepad>/dpad");
+                }
+                else
+                {
+                    worldTether.Dispose();
+                    worldMove.Dispose();
+                    worldTether = worldMove = null;
+                }
+            }
+        }
 
         public TetherDeviceInput(InputActionAsset actions)
         {
@@ -35,7 +58,8 @@ namespace Lantern
             }
 
             Vector2 stick = aim.ReadValue<Vector2>();
-            Vector2 steer = move.ReadValue<Vector2>();
+            InputAction steering = worldMove ?? move;
+            Vector2 steer = steering.ReadValue<Vector2>();
             bool stickAims = stick.magnitude > StickDeadZone;
             bool steers = steer.magnitude > StickDeadZone;
 
@@ -48,12 +72,12 @@ namespace Lantern
                     usingMouse = true;
                 lastMouse = now;
             }
-            if (stickAims || (steers && move.activeControl?.device is Gamepad))
+            if (stickAims || (steers && steering.activeControl?.device is Gamepad))
                 usingMouse = false;
 
             var input = new TetherInput
             {
-                Held = tether.IsPressed(),
+                Held = (worldTether ?? tether).IsPressed(),
                 Pressed = pressed,
                 Steer = steers ? steer.normalized : Vector2.zero,
                 Aim = stickAims ? stick.normalized : Vector2.zero,
@@ -70,10 +94,16 @@ namespace Lantern
             return input;
         }
 
-        public void Dispose() => tether.performed -= OnTether;
+        public void Dispose()
+        {
+            InWorld = false;
+            tether.performed -= OnTether;
+        }
 
         private void OnTether(InputAction.CallbackContext context)
         {
+            if (!tether.enabled || context.action != (worldTether ?? tether))
+                return;
             pressed = true;
             usingMouse = context.control.device is Mouse;
         }

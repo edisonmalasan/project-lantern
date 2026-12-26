@@ -13,6 +13,29 @@ namespace Lantern
         private readonly InputAction attack, heal;
         private bool jumpPressed, dashPressed;
         private bool attackPressed;
+        private InputAction worldDash, worldMove;
+        internal bool InWorld
+        {
+            get => worldDash != null;
+            set
+            {
+                if (value == InWorld)
+                    return;
+                dashPressed = false;
+                if (value)
+                {
+                    worldDash = WorldButtons.Without(dash, "<Gamepad>/rightTrigger");
+                    worldDash.performed += OnDash;
+                    worldMove = WorldButtons.Without(move, "<Gamepad>/dpad");
+                }
+                else
+                {
+                    worldDash.Dispose();
+                    worldMove.Dispose();
+                    worldDash = worldMove = null;
+                }
+            }
+        }
 
         public DeviceInput(InputActionAsset actions)
         {
@@ -30,7 +53,7 @@ namespace Lantern
 
         public MovementInput Read()
         {
-            UnityEngine.Vector2 direction = move.ReadValue<UnityEngine.Vector2>();
+            UnityEngine.Vector2 direction = move.enabled ? (worldMove ?? move).ReadValue<UnityEngine.Vector2>() : default;
             var input = new MovementInput
             {
                 Move = direction.x,
@@ -39,7 +62,7 @@ namespace Lantern
                 HealHeld = heal.IsPressed(),
                 JumpHeld = jump.IsPressed(),
                 JumpPressed = jumpPressed,
-                DashPressed = dashPressed,
+                DashPressed = dash.enabled && dashPressed,
             };
             jumpPressed = dashPressed = false;
             attackPressed = false;
@@ -48,6 +71,7 @@ namespace Lantern
 
         public void Dispose()
         {
+            InWorld = false;
             jump.performed -= OnJump;
             dash.performed -= OnDash;
             attack.performed -= OnAttack;
@@ -55,7 +79,11 @@ namespace Lantern
 
         private void OnJump(InputAction.CallbackContext context) => jumpPressed = true;
 
-        private void OnDash(InputAction.CallbackContext context) => dashPressed = true;
+        private void OnDash(InputAction.CallbackContext context)
+        {
+            if (dash.enabled && context.action == (worldDash ?? dash))
+                dashPressed = true;
+        }
 
         private void OnAttack(InputAction.CallbackContext context) => attackPressed = true;
     }
