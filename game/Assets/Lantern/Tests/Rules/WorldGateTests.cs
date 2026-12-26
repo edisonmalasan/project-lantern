@@ -187,6 +187,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GateStaysAsItIsWhenTheMoverSaysWhereTheGulpIsFromAnOlderPicture([Values] bool isStillTurning)
+        {
+            Pc reed = Joined(1, 161.8f);
+            int gulp = GateGulp();
+            // What whoever moves the Mobs took before anything happened to the gate.
+            MobState older = Mobs[gulp];
+            host.IsCross = mob => true;
+            Play(isStillTurning ? 0.5 : 1.2);
+            var gate = GateOf(gulp);
+            Assert.AreNotEqual((true, 0.0), gate);
+
+            Mobs.Set(gulp, older.At(163.2f, older.Y, true));
+            // At once, before the Host's next step: a hit may come in between.
+            Assert.AreEqual(gate, GateOf(gulp));
+            Assert.AreEqual(!isStillTurning, host.IsGuarded(gulp, reed.Body));
+            Play(0.15);
+            Assert.AreEqual(GateOf(gulp), (reed.Guest.Mobs[gulp].GateGuardsRight, reed.Guest.Mobs[gulp].GateTurnsSince));
+        }
+
+        [Test]
         public void GateIsAsTheHostHasItHoweverLateAPcHearsOfTheTurn()
         {
             Pc reed = Joined(1, 161.8f, Armed());
