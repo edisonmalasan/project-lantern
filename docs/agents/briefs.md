@@ -31,7 +31,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 2. Game Designer: the spec and tickets of step 3
 
-**Status (2026-12-26, 08:09):** **Done, unmerged** on `docs/step-3` (`9455eb2f` from `70fc1dc9`, only `docs/sandbox/step-3.md` — 39 tickets with separate slices, 139 links clean; independent first starts in §4: `3S.1`, `3f.1`, `3F.1`, `3C.1`). **Waiting for:** Producer decisions on Q1–Q12 (§2), **Lead Programmer** order review, and **QA** testability review. Missing fight, Mob and reward numbers will need follow-up sheets before the marked slices. Kept here until merged.
+**Status (2026-12-26, 08:09):** **Done, unmerged** on `docs/step-3` (`9455eb2f` from `70fc1dc9`, only `docs/sandbox/step-3.md` — 39 tickets with separate slices, 139 links clean; independent first starts in §4: `3S.1`, `3f.1`, `3F.1`, `3C.1`). Q1–Q12 are decided ([decision 75](../decisions.md), on `docs/step-3` `3ec5fe36`). **Waiting for:** **Lead Programmer** order review, and **QA** testability review. Missing fight, Mob and reward numbers will need follow-up sheets before the marked slices. Kept here until merged.
 
 **Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
 
@@ -107,9 +107,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Branch:** `docs/screens-step-3` (checked: no step-3 screens branch exists; `screens-two.md` covers step 2 and high-level future placeholders, not step 3's exact screens). **Reviewed by:** Game Designer (rules match), Writer Designer (wording when back).
 
-**Prerequisite for the Producer before sending:** move **UI/UX Designer** off empty `codex_3` to `codex`/`codex_2`, and settle Q3, Q4, Q6 and Q10 in `docs/step-3` (`9455eb2f`, §2).
+**Prerequisite for the Producer before sending:** none left. The thread is on `codex_2`, and Q3, Q4, Q6 and Q10 are decided as recommended (`docs/step-3` `3ec5fe36`, §2).
 
-**Read:** [screens-two.md](../sandbox/screens-two.md) (especially sections 1, 2, 3, 7 — build on it, do not repeat what is already settled), `docs/sandbox/step-3.md` (currently on `origin/docs/step-3` `9455eb2f`, once merged — especially §2 Q3/Q4/Q6/Q10 and the Accessories/map/potions/Quests tickets), [roadmap.md](../sandbox/roadmap.md) (step 3), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, potions, spare wicks), [living-world.md](../sandbox/living-world.md) (Dot, Quests, happiness, great lamps), [world.md](../sandbox/world.md) (map, moon dial), and [words-step-2.md](../sandbox/words-step-2.md).
+**Read:** [screens-two.md](../sandbox/screens-two.md) (especially sections 1, 2, 3, 7 — build on it, do not repeat what is already settled), `docs/sandbox/step-3.md` (currently on `origin/docs/step-3` `3ec5fe36`, once merged — especially §2 Q3/Q4/Q6/Q10 and the Accessories/map/potions/Quests tickets), [roadmap.md](../sandbox/roadmap.md) (step 3), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, potions, spare wicks), [living-world.md](../sandbox/living-world.md) (Dot, Quests, happiness, great lamps), [world.md](../sandbox/world.md) (map, moon dial), and [words-step-2.md](../sandbox/words-step-2.md).
 
 **What to make:** add the step 3 screen sketches and exact keyboard + controller rules to `docs/sandbox/screens-two.md` (or a linked `docs/sandbox/screens-three.md` if `screens-two.md` is getting long), keeping all rules of `screens-two.md` (≥ 27 px text, never colour alone, four-corner focus frame, `python tools/screens_check.py` = 0 faults):
 
