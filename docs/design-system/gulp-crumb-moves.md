@@ -108,7 +108,7 @@ For the Lead Programmer, who asked for nothing to be changed: nothing was. [thre
 | The free arm points at the hook | 13 | 21 |
 | **The same, and the thread is drawn behind the mask** | **0** | **0** |
 
-**I recommend the last.** While a player holds on to something, turn the upper arm to 10° before the direction of the hook and the forearm to 8° past it, instead of the fixed 96° and 120°, and draw the thread before the mask. The thread then also begins on its way to the hook. A drawn-behind thread alone would not do: it would seem to end at the edge of the mask. *Lead Programmer decides.*
+**I recommend the last.** While a player holds on to something, turn the upper arm to 10° before the direction of the hook and the forearm to 8° past it, instead of the fixed 96° and 120°, and draw the thread before the mask. The thread then also begins on its way to the hook. A drawn-behind thread alone would not do: it would seem to end at the edge of the mask. **Decided by the Lead Programmer: this one.** It gets a branch of its own.
 
 ## Still to be painted
 
@@ -120,8 +120,8 @@ In this order, once images can be made again:
 
 ## Open questions
 
-- **How does a Guest's PC know that the gate is turning?** `GardenGate` keeps the time to itself, and I found nobody else who reads it. The picture needs when the turn began, or that it was cancelled, and which side is guarded. *Lead Programmer.*
-- **Which side was hit, and was it blocked?** The three `hurt…` and `blocked` need it on every PC. If it is not told, `hurtAhead` for all is good enough, but `blocked` must be told apart. *Lead Programmer.*
+- **The gate, answered by the Lead Programmer, not built yet:** today no PC is told that it turns. Asked for: which side it guards, and the time it began to turn (0: it stands still; back to 0 with the same side: cancelled). For the picture, `turning` is the time now less that time, and `guards` the side.
+- **Hits, answered by the Lead Programmer, not built yet:** today only whoever swung hears of a block, and nobody hears a side. Asked for: a message `MobHit` with left, right, above or below, and whether it was blocked. Left and right become `hurtAhead` or `hurtBehind` by where the Gulp looks; for a hit from below take `hurtAbove`. Its health and most health are known on every PC that knows the Gulp, so `flatter` works everywhere.
 - **Is the Slam's red right for the leap?** *Decided below: yes, with an ink outline and thin pale inner line on `under`.*
 - **Does the grass grow over what is left behind,** and how long does it lie there? [The look](../sandbox/creatures-meadow.md#gulp) says "a while". *Decided below: hold 6 s, sink and fade over 2 s with 3–5 procedural turf blades; no new sprite needed.*
 
