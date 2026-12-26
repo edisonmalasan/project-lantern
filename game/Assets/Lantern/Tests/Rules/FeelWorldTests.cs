@@ -185,7 +185,7 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(BlockKind.None, world[new Spot(179, 34)].Kind);
         }
 
-        [TestCase("a mark nobody knows", "EE....S.....", "EE....Q.....")]
+        [TestCase("a mark nobody knows", "EE....S...L", "EE....S.Q.L")]
         [TestCase("half a table", "D.L.AA.C...D..D", "D.L.A..C...D..D")]
         [TestCase("a thread with no upper end", "#...........t................##EE", "#............................##EE")]
         [TestCase("a row cut short", "EE\n98", "E\n98")]
