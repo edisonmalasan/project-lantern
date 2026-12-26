@@ -55,7 +55,7 @@ namespace Lantern.Tests.Rules
         {
             var expected = new Dictionary<ObjectKind, int>
             {
-                { ObjectKind.Start, 1 }, { ObjectKind.Tree, 4 }, { ObjectKind.Lamp, 4 }, { ObjectKind.Hook, 6 },
+                { ObjectKind.Start, 1 }, { ObjectKind.Tree, 4 }, { ObjectKind.Lamp, 7 }, { ObjectKind.Hook, 20 },
                 { ObjectKind.Door, 4 }, { ObjectKind.Table, 2 }, { ObjectKind.Chair, 2 }, { ObjectKind.Chest, 1 },
                 { ObjectKind.Workbench, 1 }, { ObjectKind.Bed, 1 }
             };
@@ -183,6 +183,88 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(thread.Number, organ.TiedTo);
             Assert.AreNotEqual(BlockKind.None, world[new Spot(172, 34)].Kind);
             Assert.AreNotEqual(BlockKind.None, world[new Spot(179, 34)].Kind);
+        }
+
+        [Test]
+        public void TheLedgeAtStationTwoIsOutOfReachOfAJump()
+        {
+            const int ledgeTop = 58;
+            for (int x = 37; x <= 42; x++)
+                Assert.IsTrue(world[new Spot(x, 57)].CarriesFeet, $"ledge at ({x}, 57)");
+            Assert.AreEqual(ObjectKind.Lamp, objects[new Spot(39, 58)]?.Kind);
+            Assert.AreEqual(ObjectKind.Hook, objects[new Spot(39, 62)]?.Kind);
+
+            // Nowhere below on Station 2 or on Station 3's lowest platform can jump 3.5 up to feet 58.
+            for (int x = 26; x <= 46; x++)
+                for (int y = 51; y <= 55; y++)
+                    if (world[new Spot(x, y - 1)].CarriesFeet && !world[new Spot(x, y)].IsSolid && !world[new Spot(x, y + 1)].IsSolid)
+                        Assert.Greater(ledgeTop - y, 3.5f, $"reachable by jump from ({x}, {y})");
+
+            // A friend standing on (46, 54) is within Tether reach (6) from the ledge edge (42, 58), while (48, 59)'s
+            // top platform (feet 60 >= 58) lets the first player drop across onto (42, 58).
+            Assert.AreEqual(BlockShape.Platform, world[new Spot(46, 53)].Shape);
+            Assert.AreEqual(BlockShape.Platform, world[new Spot(48, 59)].Shape);
+            Assert.IsTrue(new Body(42.5f, 58.4f, 0.8f, 0.8f).IsWithin(6f, 46.5f, 54.4f));
+        }
+
+        [Test]
+        public void TheDeepPocketUnderTheCellarHasAWayOut()
+        {
+            Assert.AreEqual(BlockKind.ColdIronOre, world[new Spot(174, 23)].Kind);
+            Assert.AreEqual(BlockKind.HardStone, world[new Spot(172, 22)].Kind);
+            Assert.AreEqual(BlockKind.BrassOre, world[new Spot(178, 25)].Kind);
+            Assert.AreEqual(ObjectKind.Lamp, objects[new Spot(173, 28)]?.Kind);
+            Assert.AreEqual(ObjectKind.Hook, objects[new Spot(175, 29)]?.Kind);
+            Assert.AreEqual(ObjectKind.Lamp, objects[new Spot(189, 35)]?.Kind);
+
+            var light = new Light(world, world.SkyFrom);
+            var lamps = objects.All.Where(it => it.Type.Shines > 0).Select(it => LightSource.Lamp(it.Spot)).ToList();
+            light.Update(new Spot(165, 20), 32, 26, lamps, Light.DaylightInTheBright);
+            Assert.GreaterOrEqual(light[new Spot(174, 24)], Light.Full, "the pocket floor is lit");
+            Assert.Greater(light[new Spot(170, 35)], 0, "the pocket's light spills into the cellar");
+
+            // Jump-3 BFS from the deep floor (174, 24) reaches Cellar 10 (170, 35) and the surface (193, 51) without tools.
+            bool Standable(int x, int y) => x >= 2 && x < 198 && y >= 2 && y < 99
+                && world[new Spot(x, y - 1)].CarriesFeet && !world[new Spot(x, y)].IsSolid && !world[new Spot(x, y + 1)].IsSolid;
+            var start = new Spot(174, 24);
+            Assert.IsTrue(Standable(start.X, start.Y));
+            var seen = new HashSet<Spot> { start };
+            var queue = new Queue<Spot>(seen);
+            while (queue.Count > 0)
+            {
+                Spot at = queue.Dequeue();
+                if (world[new Spot(at.X, at.Y - 1)].Shape == BlockShape.Platform)
+                    for (int ry = at.Y - 1; ry >= 1; ry--)
+                    {
+                        var below = new Spot(at.X, ry);
+                        if (Standable(at.X, ry) && seen.Add(below))
+                            queue.Enqueue(below);
+                        if (world[new Spot(at.X, ry - 1)].IsSolid)
+                            break;
+                    }
+                for (int up = 0; up <= 3; up++)
+                {
+                    if (world[new Spot(at.X, at.Y + up)].IsSolid || world[new Spot(at.X, at.Y + up + 1)].IsSolid)
+                        break;
+                    for (int side = -1; side <= 1; side++)
+                    {
+                        int nx = at.X + side;
+                        if (world[new Spot(nx, at.Y + up)].IsSolid || world[new Spot(nx, at.Y + up + 1)].IsSolid)
+                            continue;
+                        for (int ry = at.Y + up; ry >= 1; ry--)
+                        {
+                            var land = new Spot(nx, ry);
+                            if (Standable(nx, ry) && seen.Add(land))
+                                queue.Enqueue(land);
+                            if (world[new Spot(nx, ry - 1)].IsSolid)
+                                break;
+                        }
+                    }
+                }
+            }
+
+            Assert.IsTrue(seen.Contains(new Spot(170, 35)), "climbs out of the pocket to Cellar 10");
+            Assert.IsTrue(seen.Contains(new Spot(193, 51)), "climbs out of Cellar 10 to the surface");
         }
 
         [TestCase("a mark nobody knows", "EE....S.....", "EE....Q.....")]

@@ -19,7 +19,7 @@ All names match `BlockKind`, `BlockShape`, `WallKind` and `ObjectKind` in `game/
 
 Run `node docs/design-system/tools/plain-blocks.mjs both` from the repo root. `check` verifies all **24/24** marks of [first-playtest-world.md](../sandbox/first-playtest-world.md), C# enum names, primitive kinds, all OKLab distances and greyscale / 1/3-light gaps.
 
-- [Whole 200 × 100 World](pictures/plain-blocks-world.png) (`1600 × 800`, 8 px/Block)
+- [Whole 200 × 100 World](pictures/plain-blocks-world.png) (`1600 × 800`, 8 px/Block; shows the drawing before the four pacing changes in [the feel World](../sandbox/first-playtest-world.md) — redrawn by the Art Director afterwards with [plain-blocks.mjs](tools/plain-blocks.mjs))
 - [Oaks and 14-Block gap by day](pictures/plain-blocks-oaks.png) (`1920 × 1080`, 14 Blocks high, Wick and Reed)
 - [Cave before and after the first lamp](pictures/plain-blocks-cave.png) (`1920 × 1080`, split unlit vs. lit chamber, Wick and Reed)
 - [The two rooms and the patio](pictures/plain-blocks-rooms.png) (`1920 × 1080`, Room 8a edge, Room 8b ceiling gap and Patio 9, Wick and Reed)
