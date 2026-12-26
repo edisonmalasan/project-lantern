@@ -113,16 +113,20 @@ namespace Lantern.Tests.Rules
         public void TheSecondRoomLacksOneBlockAndNothingElse()
         {
             var gap = new Spot(169, 56);
-            RoomReport report = RoomCheck.FromDoor(world, objects, new Spot(164, 51), 170f).Report;
+            // Asked at its right door. At its left one the way between the two rooms, open above, is the smaller side and is
+            // told instead (ticket-rooms.md, which side of a door), until the gap here is closed.
+            RoomReport report = RoomCheck.FromDoor(world, objects, new Spot(175, 51), 170f).Report;
 
             Assert.IsFalse(report.WallsClosed);
             Assert.AreEqual(gap, report.NearestGap);
 
             world[gap] = new Block(BlockKind.HouseTimber, wall: world[gap].Wall);
-            report = RoomCheck.FromDoor(world, objects, new Spot(164, 51), 170f).Report;
-
-            Assert.IsTrue(report.IsRoom, $"{report.PassedCount} of 8, gap {report.NearestGap}, wall {report.NearestMissingBack}");
-            Assert.AreEqual(50, report.Size);
+            foreach (int door in new[] { 164, 175 })
+            {
+                report = RoomCheck.FromDoor(world, objects, new Spot(door, 51), 170f).Report;
+                Assert.IsTrue(report.IsRoom, $"door {door}: {report.PassedCount} of 8, gap {report.NearestGap}, wall {report.NearestMissingBack}");
+                Assert.AreEqual(50, report.Size);
+            }
         }
 
         [Test]
