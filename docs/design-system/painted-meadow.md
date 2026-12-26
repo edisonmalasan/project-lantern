@@ -250,3 +250,72 @@ Try 2, 1254 × 1254. A filling for 16 × 16 Blocks. The first and third tries ha
 Try 1, 1536 × 1024. Four worn pebbles, four branching roots, three crumbs and one old boot. Set the roots just under the drawn turf. Try 12% scale at 77 pixels per Block, with smaller crumbs. Keep the boot still and partly buried in the same shade as the soil. The broken toe and folded top should reward a second look without promising an item to pick up. The narrowest gap is 70 pixels. The nearest danger is Slam at 9.49. No pixel is within 8.
 
 **Art Director PASS.** All twelve cut cleanly. At 77 pixels per Block on ground c, use 12% for the stones, roots and boot, and 7.5% for the crumbs. Replace the outlined details. Tuck the cut tops of the roots under the turf. Give everything the depth shading of the soil. The 39 × 21 pixel boot reads well at 85% opacity with about 4 pixels of sole buried unevenly. Keep it rare, still and fixed in the World.
+
+## The painted Meadow, put together
+
+By the Artist, 2026-12-26. Not judged yet. No painting was changed: every change is made to the cuts, by script. Haze and softness of the far layers come when the layers are put together, in [meadow-together.mjs](tools/meadow-together.mjs).
+
+![The whole Meadow by day](pictures/meadow-together-day.png)
+
+[By night](pictures/meadow-together-night.png), [the three oaks](pictures/meadow-oaks.png), [8 seconds of film](pictures/meadow-together.mp4): day to night and back, wind in grass and leaves, 600 pixels of camera there and back. All at the game's scale, 1920 × 1080 with 77 pixels for a Block. They are drawn by a script and not by Unity.
+
+### The parts
+
+Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by the same [cut.mjs](art/meadow-repaint-1/cut.mjs) as the three repaints. [recolour.mjs](art/meadow-repaint-1/recolour.mjs) holds the changes the verdicts asked for.
+
+| Sheet | Parts | Pivot | Changed by script |
+|---|---|---|---|
+| wood | roots, plain, knotted, fork; boughs left, right, hook | foot of each trunk piece, the thick end of a bough; `neck`, `crotch`, `hook` as extra points | Cooler bark, less grain, straight inked ends removed |
+| flowers | 6 flowers, 3 seed heads, 3 blades | foot | Petals as one mass, no shine; both yellow ones 15% duller |
+| hazel | 4 stems, 4 crowns | foot; the bottom centre of a crown | A crown is one dark and one lit shape, stems quiet |
+| buried | 4 stones, 4 roots, 3 crumbs, boot | middle; top of a root | Nothing; the scene puts them into the soil's shade |
+| clouds, far, middle, hedges | 5, 4, 4, 8 | clouds in the middle, hills at the lower left corner, trees and hedges at the foot | Paler and softer with distance; flat lower edges of clouds faded |
+| mill | house, sails | foot; hub, and `hub` on the house | As the middle hills |
+| earth, stone | one filling each for 16 × 16 Blocks | none, fixed in the World | Closed with 94 pixels of overlap; earth a little calmer, the stones clearer |
+
+### How it goes together
+
+- **Oaks:** [oak-trees.json](art/meadow-cuts/oak-trees.json) has three heights, about 6, 10 and 12 Blocks to the top of the crown. Each trunk piece stands on the neck of the one below. A neck must be clipped where the piece above leans away, or a small spur shows. The crown's shade darkens the wood under it, and front leaves cover the cut ends of the fork, also at both ends of the sway.
+- **Order, back to front:** sky, stars, clouds, far hills, middle hills with mill, hedges, oaks, hazel and high grass, ground, turf and flowers, then players. Nothing painted is in front of a player.
+- **Scrolling** for 100 pixels of camera: clouds 5, far hills 15, middle hills 30, hedges 55. A first setting, to be judged in play.
+- **Light** follows [How bright a picture is shown](../sandbox/look.md#how-bright-a-picture-is-shown). Plants away from a lamp are cooled a little more at night, as in [the approved trial](pictures/meadow-style-night.png).
+
+### Draw it again
+
+`node tools/meadow-together.mjs pictures`, `oaks`, `film` or `check`, from this folder. Until the four masks are merged, `MASKS` must name a folder with `mask-art.js`, `mask-motion.js`, `lantern-art.js` and `lantern-motion.js` of the branch `art/masks-parts`. The film packs its pictures with the Edge that is on the PC ([film.mjs](tools/film.mjs)), needs about 750 MB on the disk while it works, and stops if less than 700 MB of memory are free.
+
+### What `check` measures
+
+- **Height over the walking line:** grass 0.22 of a Block at most, flowers 0.27. The limit is 0.3.
+- **Oaks:** trunk pieces meet to a pixel, no join lets light through, and the ends of the fork stay covered in all three trees.
+- **Danger colours:** 12 pictures of the film, nearest 9.54 (Snare), also round the player. The limit is 8.
+
+### Memory, calculated and not measured
+
+4 bytes for a pixel and a third more for the smaller copies. "Needed" is twice the size on the screen for near things and once for the view, never more than the cut has. Compressed to one byte for a pixel, as Unity usually does, it is a quarter of this.
+
+| Sheet | Pixels | As cut | Needed |
+|---|---|---|---|
+| oak leaves | 1576 × 1107 | 8.9 MB | 8.9 MB |
+| wood | 1429 × 985 | 7.2 MB | 7.2 MB |
+| flowers | 1286 × 928 | 6.1 MB | 1.4 MB |
+| hazel | 1510 × 702 | 5.4 MB | 2.6 MB |
+| buried | 1471 × 551 | 4.1 MB | 0.5 MB |
+| clouds | 1518 × 834 | 6.4 MB | 6.4 MB |
+| far hills | 1445 × 690 | 5.1 MB | 5.1 MB |
+| middle hills | 1486 × 722 | 5.5 MB | 5.5 MB |
+| trees and hedges | 1493 × 767 | 5.8 MB | 4.1 MB |
+| mill | 1165 × 679 | 4.0 MB | 0.1 MB |
+| Gulp | 2904 × 1113 | 16.4 MB | 3.5 MB |
+| Crumb | 1677 × 1044 | 8.9 MB | 0.4 MB |
+| earth, stone | 1160 × 1160 each | 13.6 MB | 13.6 MB |
+| **Together** | | **97.5 MB** | **59.3 MB** |
+
+### Open questions
+
+- **Crumb's stall has no painting.** The one shown is a stand-in drawn by code, and so is its bread. *Producer: is it to be painted?*
+- **Flowers** are 0.27 of a Block high, for the limit of 0.3. The verdict above had them at 36 to 43 pixels, about half a Block. High grass, hazel and oaks do stand higher, but behind the walking line. *Art Director: are the small flowers enough?*
+- **Roots in the earth** are at 17% and not 12%: at 12% the turf hides them. *Art Director.*
+- **The light formula alone leaves plants too bright at night.** Is the extra cooling built into the shader or into the plants' own colour? *Lead Programmer.*
+- **Trunks:** does the game put them together itself, with the clipped neck, or should the script give it three finished trunks? I would take finished ones. *Lead Programmer.*
+- **The turf** is drawn in the script. How fast Unity draws it after each dug Block is still not measured. *Lead Programmer.*
