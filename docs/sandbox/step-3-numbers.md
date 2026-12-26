@@ -360,7 +360,11 @@ Return each exposed part harmlessly at end of exposure. On win or loss lower the
 
 ### 3I · Shelf
 
-**Kept** Workbench cost 6 glass, 4 lead pipes, 2 brass bars. Two glass per batch in addition to the pair below, two potions in 60 or spend 1 Light to finish once. First completion closes the batch. Q4 limits timed potions to two for 300 each. Refresh the same effect. Warn before replacing the oldest different one. Rest heals by the existing rule with a 60 wait, outside those two.
+**Kept** Workbench cost 6 glass, 4 lead pipes, 2 brass bars. Two glass per batch in addition to the pair below, two potions in 60 or spend 1 Light to finish once. Completion replaces the ingredients with the two finished potions. Q4 limits timed potions to two for 300 each. Refresh the same effect. Warn before replacing the oldest different one. Rest heals by the existing rule with a 60 wait, outside those two.
+
+**3I.1 · Shelf ownership.** The Shelf holds one batch. Save its exact ingredients and remaining play time with the World, or the finished doses still inside. Refuse new ingredients until empty. Leaving has no effect. Save after 20 s and reopen a day later with 40 s left. At zero finish once, even if a Light request arrives on the same tick. Charge nothing for an already finished batch.
+
+Any player in Use reach can collect finished doses. The Host handles requests in receipt order. Transfer only what fits and leave the rest on the Shelf. With two empty bags and simultaneous requests the first gets both and the second gets none. Test zero and one free dose of capacity, then reload and collect the remainder. Breaking a brewing Shelf drops the original ingredients including both glass. Breaking a finished one drops only the uncollected potions. Resolve a break and collection in Host order so nothing drops twice.
 
 | Batch | Pair | Comparison |
 |---|---|---|
