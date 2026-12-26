@@ -227,8 +227,8 @@ namespace Lantern.Tests.Rules
 
             Joins(reed);
             CollectionAssert.AreEqual(reedsBag, Holds(reed.Session.Character.Bag));
-            Assert.AreEqual(BlockKind.Air, reed.Session.Me.World[theirs].Kind);
-            Assert.AreEqual(BlockKind.Air, reed.Session.Me.World[mine].Kind);
+            Assert.AreEqual(BlockKind.None, reed.Session.Me.World[theirs].Kind);
+            Assert.AreEqual(BlockKind.None, reed.Session.Me.World[mine].Kind);
 
             HostCloses();
             Assert.AreEqual(WorldSessionState.Over, host.Session.State);
@@ -236,12 +236,12 @@ namespace Lantern.Tests.Rules
 
             OpensTheWorld();
             CollectionAssert.AreEqual(wicksBag, Holds(host.Session.Character.Bag));
-            Assert.AreEqual(BlockKind.Air, host.Session.Saved.World[theirs].Kind);
-            Assert.AreEqual(BlockKind.Air, host.Session.Saved.World[mine].Kind);
+            Assert.AreEqual(BlockKind.None, host.Session.Saved.World[theirs].Kind);
+            Assert.AreEqual(BlockKind.None, host.Session.Saved.World[mine].Kind);
             Joins(reed);
             CollectionAssert.AreEqual(reedsBag, Holds(reed.Session.Character.Bag));
             CollectionAssert.AreEqual(reedsBag, Holds(host.Session.Host.WhoIs(2).Bag));
-            Assert.AreEqual(BlockKind.Air, reed.Session.Me.World[theirs].Kind);
+            Assert.AreEqual(BlockKind.None, reed.Session.Me.World[theirs].Kind);
         }
 
         [Test]
@@ -309,7 +309,7 @@ namespace Lantern.Tests.Rules
                 reed.Session = Session(reed);
                 OpensTheWorld();
                 Joins(reed);
-                bool hasTheDig = host.Session.Saved.World[dug].Kind == BlockKind.Air;
+                bool hasTheDig = host.Session.Saved.World[dug].Kind == BlockKind.None;
                 // Bags and Blocks are of one moment: what the Guest saved later does not count here.
                 CollectionAssert.AreEqual(hasTheDig ? bag : Holds(Bag.ToStartWith()), Holds(reed.Session.Character.Bag));
                 HostCloses();
@@ -422,7 +422,7 @@ namespace Lantern.Tests.Rules
             Joins(reed);
             Assert.AreEqual(WorldSessionEnd.None, reed.Session.End);
             CollectionAssert.AreEqual(bag, Holds(reed.Session.Character.Bag));
-            Assert.AreEqual(BlockKind.Air, reed.Session.Me.World[dug].Kind);
+            Assert.AreEqual(BlockKind.None, reed.Session.Me.World[dug].Kind);
         }
 
         [Test]
