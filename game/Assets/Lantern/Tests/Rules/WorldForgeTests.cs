@@ -153,7 +153,7 @@ namespace Lantern.Tests.Rules
 
             AssertAForge(grows ? ObjectKind.Forge3 : ObjectKind.Forge2, ForgeAt);
             Assert.AreEqual(grows ? (0, 0, 0) : (5, inChest, 10), (HostsBag(reed).CountOf(ItemKind.BellBronze),
-                chest.CountOf(ItemKind.BellBronze), HostsBag(reed).CountOf(ItemKind.BrassBar)));
+                chest[0].Count, HostsBag(reed).CountOf(ItemKind.BrassBar)));
             AssertTheSame(reed);
             AssertTheSame(wick);
         }
