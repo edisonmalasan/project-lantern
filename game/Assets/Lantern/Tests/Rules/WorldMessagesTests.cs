@@ -34,11 +34,14 @@ namespace Lantern.Tests.Rules
         }
 
         [SetUp]
-        public void AWorldWithGroundBelowAndSkyAbove()
+        public void AWorldWithGroundBelowAndSkyAbove() => MakeWorld(320);
+
+        /// <summary>A new World of this width, with its own Host and nobody in it yet.</summary>
+        private void MakeWorld(int width)
         {
             pcs.Clear();
             now = 0;
-            truth = new World(320, 320) { SkyFrom = 200 };
+            truth = new World(width, 320) { SkyFrom = 200 };
             for (int y = 0; y < Ground; y++)
                 for (int x = 0; x < truth.Width; x++)
                     truth[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
