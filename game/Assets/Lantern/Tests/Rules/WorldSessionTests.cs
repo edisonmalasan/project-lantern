@@ -171,7 +171,7 @@ namespace Lantern.Tests.Rules
             PlayUntil(() => pc.Session.State == WorldSessionState.Playing, 5, "they stand in the World within 5 seconds");
             host.Session.Host.See(pc.Number, pc.Session.StartsAt.Value);
             // Their own file may be written from now on.
-            PlayUntil(() => pc.Session.Character.Visit != before && !pc.Session.IsSaving && !host.Session.IsSaving, 5,
+            PlayUntil(() => !pc.Session.IsSaving && !host.Session.IsSaving && OnDisk(pc).Visit != before, 5,
                 "their character is saved");
         }
 
@@ -334,9 +334,21 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { Own }, host.Session.Here);
             CollectionAssert.AreEqual(before, reed.Disk.Files.Single(file => file.Key.EndsWith(".character")).Value,
                 "the Host may not have saved the visit, so their file stays");
+            var kept = reed.KeepsBack;
             reed.KeepsBack = null;
             Joins(reed);
             CollectionAssert.AreEqual(Holds(Bag.ToStartWith()), Holds(reed.Session.Character.Bag));
+
+            // The next game begins over: what the Host had of the last visit says nothing about this one.
+            Leaves(reed);
+            byte[] after = reed.Disk.Files.Single(file => file.Key.EndsWith(".character")).Value;
+            reed.KeepsBack = kept;
+            reed.Session.Join(reed.Character);
+            OpensALine(reed);
+            PlayUntil(() => reed.Session.State == WorldSessionState.Loading, 5, "let in again");
+            Leaves(reed);
+            Assert.IsNull(reed.Session.SaveWrong, "nothing was even tried");
+            CollectionAssert.AreEqual(after, reed.Disk.Files.Single(file => file.Key.EndsWith(".character")).Value);
         }
 
         [Test]
