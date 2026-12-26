@@ -99,7 +99,7 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 
 [![Three players, inspecting the older potion and the separate healing wait, 1920 × 1080](look/step-3/effects-1920.png)](look/step-3/effects-1920.png)
 
-[![Four players, an unconfirmed third potion, 1280 × 720](look/step-3/third-1280.png)](look/step-3/third-1280.png)
+[![Earlier sketch only, superseded confirmation for a third potion, 1280 × 720](look/step-3/third-1280.png)](look/step-3/third-1280.png)
 
 ### One press for health
 
@@ -109,17 +109,17 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 
 ### Hold for the marked ones
 
-Select a timed potion in Bag, Q or Y, then Mark for drinking. The small bottle and tick by its name follow that kind through sorting, separate from the favourite star. Repeat to remove the tick. Allow two marked kinds at once. A third mark gives `drink.limit`. Show the same sign on every matching pile. Holding R or D-pad down past ¼ s takes one per marked kind in bag order, once until release. It never also heals. No usable marks gives `drink.none`. Offer Drink in the list for a single bottle. Both the hand and the list use the same replacement rule.
+Select a timed potion in Bag, Q or Y, then Mark for drinking. The small bottle and tick by its name follow that kind through sorting, separate from the favourite star. Repeat to remove the tick. Allow two marked kinds at once. A third mark gives `drink.limit`. Show the same sign on every matching pile. Holding R or D-pad down past ¼ s tries one per marked kind in bag order, once until release. It never also heals. No usable marks gives `drink.none`. Offer Drink in the list for a single bottle. Both the hand and the list use the same replacement rule.
 
 | Before | What a press does |
 |---|---|
 | Empty place | Start the effect for 5 minutes unless its recipe gives another time |
 | Same effect already running | Refresh to full duration, once. Never add the two amounts or durations. Move it to the newer end |
 | Two different effects running | Before spending, show the incoming name and `shelf.full` with the oldest name and live time left. Keep both running |
-| Question open | Start on Cancel. Left/right or stick/D-pad to Drink. Click or Enter, A to agree. Escape or B, a hit, falling or leaving cancels without spending the proposed bottle |
-| Same request twice or contents changed | The Host checks the named dose and the two effects again. Apply once. Discard an out-of-date choice and refresh the picture. Never replace a different effect by surprise |
+| Bag preview | Show the warning on selection. Drink uses one dose immediately. Back out before Drink to keep it. No confirmation prompt |
+| Same request twice or contents changed | The Host validates the dose and applies once against live effects, expiring effects first. Refresh the display |
 
-In a fight the shortcut or hand must leave the player able to move. If it would displace something, show the oldest effect’s sign with `drink.bag` in the help strip and leave that bottle alone. Choose Drink deliberately in Bag to see the question. No automatic replacement, even if the key stays down. A tap to heal remains a tap to heal. Apply safe marked doses first, then ask one at a time for replacements. Cancelling stops the rest. Never drink and displace a dose in the same hold.
+A hold or hand use may start or refresh effects without displacing one. For a replacement show the oldest effect with `drink.bag` and keep the dose. Open Bag to preview and Drink. Never queue a replacement.
 
 ### Reading and ending an effect
 
@@ -128,7 +128,7 @@ In a fight the shortcut or hand must leave the player able to move. If it would 
 - The Host supplies amount, source and expiry. On falling keep the effects ticking. On rejoining, reconstruct current times without replaying the drink. When an effect expires, clear it at once. Focus the remaining row or the heading, with no action until a fresh press. With none, show `drink.empty` on Strength and clear the strip.
 - At large type give the strip the unused space from x48 to 494 and show seconds alone if needed. In the warning, scroll the details above it, keeping the old effect, time and both choices together. Only show potions that can actually be made. No recipes waiting for water or later ingredients.
 
-**Try it.** Hold across ¼ s with only Rest, then tap with only Glow. Refresh A after B and try C. B must be named before it goes. Let B expire under the question, take a hit, and repeat while a friend drinks. Check the 60 s wait with a timed effect ending first, at 1 s and at zero.
+**Try it.** Hold across ¼ s with only Rest, then tap with only Glow. Refresh A after B and try C. B must be named before it goes. Let B expire during preview, take a hit, and repeat while a friend drinks. Check the 60 s wait with a timed effect ending first, at 1 s and at zero.
 
 ## 4. Dot, her last letter and the shop
 
@@ -206,7 +206,7 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 | 3B | Allow one pin per character per Spot, including unseen ground. Keep the owner id and last name shown while away. Never reveal ground. Refuse a ninth personal or 33rd World pin, counting absent owners. |
 | 3O | Standing only, no Ghosts. Use 3 Blocks inclusive centre to centre. Host departure settles the race. A later hit applies at arrival. |
 | 3H | Thumb Skates count as moving. Permit duplicate names subject to two per kind and no conflicting moves on one press. |
-| Game Designer, 3I | Count a refresh as newest, break ties by Host order. Mark up to two different timed kinds, matching the two places. On a third mark keep both ticks and explain. In combat defer a replacement to the bag. Check whether a Wrong potion's harmless minute uses one of the two places. Treat it separately meanwhile |
+| 3I | Refresh counts as newest, tie by Host order. Mark two different timed kinds at most. A third mark leaves both ticks. Wrong is cosmetic for 60 s, uses neither place and cannot be marked. Defer replacements to Bag. |
 | Game Designer, 3L | Keep Dot's last letter with the World as a shared address, without a bag item or a carrier who could disconnect. Update a replacement door automatically |
 | Game Designer, 3N–3O | Show the Great Lamp of the room's land at the door and shop. If the home serves a lamp across a boundary too, list that second lamp on the map |
 | Game Designer, 3M | Let any board mirror Dot's offer. Wait for the next Bright after her letter. If there are too few dead lamps for the first job, a source of new ones is needed |
