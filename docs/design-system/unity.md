@@ -75,6 +75,16 @@ What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and
 | The Bell, its attacks and their warnings | Drawn. **Written, not yet run in Unity** |
 | Health display, menus | Built by the UI/UX thread; their pictures come from here |
 
+## To measure on the first day Unity may run
+
+**The turf after a dug Block.** The painted meadow's ground has its edge drawn by code, so every dug or placed Block means new turf. Nobody has timed this, and nothing is built yet.
+
+- **Where:** a development build on the development PC (8 GB), window 1920 x 1080. Not the Editor, whose times are not the game's.
+- **Scene:** a screen full of turf, with level ground, a step and a ledge of 1 Block.
+- **Do:** dig 100 Blocks one by one, then take 9 Blocks in one picture 20 times.
+- **Time:** a `ProfilerMarker` round all that rebuilds turf after a change (working out the shape and giving the mesh to the graphics card), in the picture where the Block goes. Note the middle time, the worst time and the bytes of memory thrown away.
+- **Too slow:** more than **2 ms** for one Block (the worst of the 100), or more than 4 ms for 9. A picture has 16.7 ms at 60 a second, for everything.
+
 ## Keep
 
 - Hit boxes, times and numbers.
