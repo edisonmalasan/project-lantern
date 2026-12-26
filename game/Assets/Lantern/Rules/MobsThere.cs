@@ -105,6 +105,9 @@ namespace Lantern.Rules
         /// <summary>What goes on after a blow: Burning, and Stuck.</summary>
         public readonly Lasting Lasting;
         public double StuckUntil => Lasting.StuckUntil;
+        /// <summary>For a Gulp with a gate.</summary>
+        public readonly bool GateGuardsRight;
+        public readonly double GateTurnsSince;
 
         internal MobState(MobKind kind, float x, float y, bool facesRight, MobAct act, double since, float aimX, float aimY,
             int health, bool carries, Swallowed inside, MobForm form, float fromX, float fromY, Lasting lasting)
