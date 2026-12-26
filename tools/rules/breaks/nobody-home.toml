@@ -1,0 +1,917 @@
+# Nobody Home, slice 2L-1: the house, the shutters, what comes back, outside (#93, docs/sandbox/ticket-nobody-home.md).
+
+[[break]]
+name = "the cottages are searched"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'plan.Reserved.Where('
+new = 'plan.Houses.Where('
+
+[[break]]
+name = "one hook is enough"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '''
+
+            && hooks.Contains(new Spot(place.X + RightHook, place.Y + HookUp));'''
+new = ';'
+
+[[break]]
+name = "the frame is not asked for"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '(isTurned || HasItsFrame(world, place))'
+new = 'true'
+
+[[break]]
+name = "the frame is asked for after the house has turned"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '(isTurned || HasItsFrame(world, place))'
+new = 'HasItsFrame(world, place)'
+
+[[break]]
+name = "the gaps are compared to blank air"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "drawing[drawing.Length - 1 - up][i] == '=' && (!world.Contains(spot) || world[spot].Kind != BlockKind.Frame)"
+new = "world[spot].Kind != (drawing[drawing.Length - 1 - up][i] == '=' ? BlockKind.Frame : BlockKind.None)"
+
+[[break]]
+name = "of two places one is guessed"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'found.Length == 1 ?'
+new = 'found.Length > 0 ?'
+
+[[break]]
+name = "he wakes at column 3"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'WakesFrom = 4,'
+new = 'WakesFrom = 3,'
+
+[[break]]
+name = "he wakes up to column 17"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'WakesTo = 16;'
+new = 'WakesTo = 17;'
+
+[[break]]
+name = "a won house fights again"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'if (home == null || lasting.WasBeaten(NobodyHome.Number))'
+new = 'if (home == null)'
+
+[[break]]
+name = "he wakes by day though nobody has met him"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '(lasting.Clock.IsDim ||'
+new = '(true ||'
+
+[[break]]
+name = "he does not wake as the Dim begins"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '(lasting.Clock.IsDim ||'
+new = '(lasting.Clock.IsDim && lasting.Clock.IntoDay > WorldClock.BrightLasts + 5 ||'
+
+[[break]]
+name = "he forgets that he was met"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+            lasting.Met(NobodyHome.Number);
+'''
+new = ''
+
+[[break]]
+name = "a shutter fills over a body"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'if (isShut[side] || bodies.Any(body => NobodyHouse.IsInTheWayOf(body, gap)))'
+new = 'if (isShut[side])'
+
+[[break]]
+name = "the shutter is marked as placed"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);'
+new = 'world[spot] = world[spot].Placed(BlockKind.Frame);'
+
+[[break]]
+name = "the shutter has no wall behind it"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);'
+new = 'world[spot] = new Block(BlockKind.Frame);'
+
+[[break]]
+name = "the second doorway stays open"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+for (int side = 0; side < isShut.Length; side++)
+            {
+                Area gap'''
+new = '''
+for (int side = 0; side < 1; side++)
+            {
+                Area gap'''
+
+[[break]]
+name = "the shutters are not remembered as ground"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+                BossFightsOn(NobodyHome.Number, home.Gaps[side]);
+'''
+new = ''
+
+[[break]]
+name = "a platform goes up where a shutter is coming"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'home != null && home.Gaps.Any(gap => gap.Contains(spot))'
+new = 'home != null && home.Gaps.Any(gap => gap.Contains(spot)) && world[spot].Kind != BlockKind.None'
+
+[[break]]
+name = "a solid Block goes up inside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+            BossFills(NobodyHome.Number, home.Inside);
+'''
+new = ''
+
+[[break]]
+name = "a Mob comes inside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '=> IsHomeFighting && home.Holds(mob);'
+new = '=> false;'
+
+[[break]]
+name = "a friend who comes in does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'now.For(homeFight.Players).With('
+new = 'now.With('
+
+[[break]]
+name = "an empty house stays shut"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'news == BossNews.Healed || '
+new = ''
+
+[[break]]
+name = "it opens at once when nobody is inside"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'HealsAfter = 3;'
+new = 'HealsAfter = 0;'
+
+[[break]]
+name = "they wake at their own lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'homeFight.IsIn).ToList(), LampNearHome());'
+new = 'homeFight.IsIn).ToList());'
+
+[[break]]
+name = "they wake at the farthest lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '.OrderBy(it => Far(it.Spot))'
+new = '.OrderByDescending(it => Far(it.Spot))'
+
+[[break]]
+name = "nobody is moved out of the doorway"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'return ClearFloor(world, objects, own, fromTheLeft: side == 0, isUnknown);'
+new = 'return null;'
+
+[[break]]
+name = "they are moved into a Block"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = ' && footing.Fits(feet)'
+new = ''
+
+[[break]]
+name = "what was put in a doorway is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'if (block.IsPlaced)'
+new = 'if (block.IsPlaced && spot.X < 0)'
+
+[[break]]
+name = "the doorway loses its wall"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'world[spot] = block.Dug();'
+new = 'world[spot] = default;'
+
+[[break]]
+name = "what was in the chest is paid twice"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'it.Chest.Put(place, default);'
+new = 'loose.Add(it.Chest[place], spot);'
+
+[[break]]
+name = "only the touched Chunk hears that it went"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'TellObjects(Chunk.Of(it.Spot));'
+new = 'TellObjects(Chunk.Of(spot));'
+
+[[break]]
+name = "what stood there is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'loose.MoveTo(objects.Fall(it, loose).Id, inside);'
+new = 'objects.Remove(it);'
+
+[[break]]
+name = "what began outside the doorway lands outside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'loose.MoveTo(objects.Fall(it, loose).Id, inside);'
+new = 'objects.Fall(it, loose);'
+
+[[break]]
+name = "what comes back is buried"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+                MoveOutOfTheWay(side);
+'''
+new = ''
+
+[[break]]
+name = "whoever stands beside a shutter is let in"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'walks > 0 &&'
+new = 'walks >= 0 &&'
+
+[[break]]
+name = "the line shows while quiet"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'return now.Phase == BossPhase.Fighting && stands'
+new = 'return stands'
+
+[[break]]
+name = "the line stays inside"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '&& before > 0 && before <= HomeInShows'
+new = '&& before <= HomeInShows'
+
+[[break]]
+name = "the line shows from four Blocks"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'HomeInShows = 3,'
+new = 'HomeInShows = 4,'
+
+[[break]]
+name = "the line shows off the floor"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '''
+
+                && Math.Abs(own.Y - own.Height / 2f - Inside.Y) <= Against;'''
+new = ';'
+
+[[break]]
+name = "the view follows a jump"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '&& Holds(own) ? Whole :'
+new = '&& Holds(own) ? new Area(Whole.X, Whole.Y + (int)own.Y - Inside.Y, Whole.Width, Whole.Height) :'
+
+[[break]]
+name = "the view stands still without a fight"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'now.Phase == BossPhase.Fighting && Holds(own) ?'
+new = 'Holds(own) ?'
+
+[[break]]
+name = "the chimney smokes too early"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'SmokesBefore = 180;'
+new = 'SmokesBefore = 181;'
+
+[[break]]
+name = "the window stays lit when he is beaten"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'now.Phase != BossPhase.Beaten && clock.IsDim;'
+new = 'clock.IsDim;'
+
+[[break]]
+name = "a lamp inside the house wakes them"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = ' && !home.Whole.Contains(it.Spot)'
+new = ''
+
+[[break]]
+name = "a built up floor sends things to the corner of the World"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'row < home.Inside.Height'
+new = 'row < 1'
+
+[[break]]
+name = "a full house sends things to the corner of the World"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'return InColumn(0, 0);'
+new = 'return default;'
+
+[[break]]
+name = "an open doorway is built in before its ground is back"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'IsHomeFighting || lasting.Grounds.TryGetValue'
+new = 'IsHomeFighting && lasting.Grounds.TryGetValue'
+
+[[break]]
+name = "a Ghost is let in"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '|| !stands '
+new = ''
+
+[[break]]
+name = "a switched off Block is in the way inside"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'world[spot].IsSolid && body.IsIn'
+new = 'world[spot].Kind != BlockKind.None && body.IsIn'
+
+[[break]]
+name = "what belongs to the World is thrown out of a doorway"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = ' || it.IsOfTheWorld'
+new = ''
+
+[[break]]
+name = "the shut stove stays a part and can be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+openStove = 0;
+            TellHomeParts();'''
+new = 'openStove = 0;'
+
+[[break]]
+name = "two holders give four seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+isStoveHeld = true;
+'''
+new = ''
+
+[[break]]
+name = "a thread adds no time"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+stoveShuts += NobodyHome.HeldOpen;
+'''
+new = ''
+
+[[break]]
+name = "nobody need hold in the extra time"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '|| isStoveHeld && !isHeld)'
+new = ')'
+
+[[break]]
+name = "the stove holds no thread"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'holdsThread: true'
+new = 'holdsThread: false'
+
+[[break]]
+name = "every opening has the same number"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'last % byte.MaxValue + 1'
+new = '1'
+
+[[break]]
+name = "the stove opens in the warning"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+if (time < homeStrike.Length)
+                return;'''
+new = ''
+
+[[break]]
+name = "he attacks at once"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'homeNextAttack = clock + Boss.FirstAttack;'
+new = 'homeNextAttack = clock;'
+
+[[break]]
+name = "he does not rest less below half"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '? Boss.RestBelowHalf : Boss.Rest'
+new = '? Boss.Rest : Boss.Rest'
+
+[[break]]
+name = "he does not rest"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '? Boss.RestBelowHalf : Boss.Rest'
+new = '? 0 : 0'
+
+[[break]]
+name = "he attacks whoever is outside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'player => !player.IsDown && home.Holds(player.Body)'
+new = 'player => !player.IsDown'
+
+[[break]]
+name = "a placed Platform stays"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+Shatter(spot);
+'''
+new = '''
+{ }
+'''
+
+[[break]]
+name = "the broken Platform is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+loose.Add(Item.Dug(block), spot);
+'''
+new = ''
+
+[[break]]
+name = "a flame takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = '''
+HurtsHome(damage);
+'''
+new = '''
+{ }
+'''
+
+[[break]]
+name = "a blow takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HurtsHome(damage + drivenIn)'
+new = '0'
+
+[[break]]
+name = "he is never beaten"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+homeFight.Beat();
+'''
+new = ''
+
+[[break]]
+name = "the win is forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+lasting.IsBeaten(NobodyHome.Number);
+'''
+new = ''
+
+[[break]]
+name = "his Slam takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '_ => NobodyHome.SlamDamage'
+new = '_ => 0'
+
+[[break]]
+name = "joining gives no more health"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'Boss.HealthFor(NobodyHome.Health, homeFight.Players)), 0));'
+new = 'Boss.HealthFor(NobodyHome.Health, now.Players)), 0));'
+
+[[break]]
+name = "joining makes him whole"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'BossFight.Grown(now.Health, '
+new = 'BossFight.Grown(Boss.HealthFor(NobodyHome.Health, now.Players), '
+
+[[break]]
+name = "his health is for one"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'players, Boss.HealthFor(NobodyHome.Health, players), 0);'
+new = 'players, NobodyHome.Health, 0);'
+
+[[break]]
+name = "after he healed he is as hurt as before"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+SetBoss(Whole(BossPhase.Waiting, 1));
+            else'''
+new = '''
+SetBoss(now.In(BossPhase.Waiting, clock));
+            else'''
+
+[[break]]
+name = "a Slam after a Slam"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = '&& !(move == NobodyMove.Slam && last == move)'
+new = ''
+
+[[break]]
+name = "no Gust is due"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'sinceGust >= 3'
+new = 'sinceGust >= 9'
+
+[[break]]
+name = "no Fetch is due"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'sinceFetch >= 2'
+new = 'sinceFetch >= 9'
+
+[[break]]
+name = "a Fetch above half"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = '(belowHalf || move != NobodyMove.Fetch) && '
+new = ''
+
+[[break]]
+name = "what is not built is chosen"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'int[] allowed = built.Where'
+new = 'int[] allowed = new[] { NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough, NobodyMove.Fetch }.Where'
+
+[[break]]
+name = "the same three times"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = '''
+turns.Did((int)move);
+'''
+new = ''
+
+[[break]]
+name = "the Slam spares whoever stands on the set"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'strips.Add(Level(from, to, floor + NobodyHouse.SetHigh));'
+new = '{ }'
+
+[[break]]
+name = "the Slam catches whoever jumped"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'High = 0.5f - Boss.Margin'
+new = 'High = 0.5f'
+
+[[break]]
+name = "the Slam hurts into the doorways"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'Level(left, right, floor)'
+new = 'Level(left - 2, right + 2, floor)'
+
+[[break]]
+name = "the Slam goes on hurting"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'time >= Warning && time <= Length'
+new = 'time >= Warning'
+
+[[break]]
+name = "a part of the Slam hurts again"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'home != null => by.Part == 0 ? danger.Takes : 0,'
+new = 'home != null => danger.Takes,'
+
+[[break]]
+name = "the ground under a chest breaks"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+if (objects.IsProtected(spot))
+                return;'''
+new = ''
+
+[[break]]
+name = "a rider is hurt"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'bool hits = false;'
+new = 'bool hits = !isHit && house.SetCarries(from - house.Whole.X, own);'
+
+[[break]]
+name = "the carried body ends in the right wall"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Min(house.Inside.Right + 1 - body.Width / 2f, x)'
+new = 'x'
+
+[[break]]
+name = "the carried body ends in the left wall"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Max(house.Inside.X + body.Width / 2f, '
+new = '('
+
+[[break]]
+name = "the second Gust goes to the right again"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+isSetGoingRight = !gust.ToTheRight;
+'''
+new = ''
+
+[[break]]
+name = "the set comes back by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+setLeft = gust.ToTheRight ? NobodyHouse.SetFurthest : 0;
+'''
+new = ''
+
+[[break]]
+name = "the Slam looks for the set at the left"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'NobodyOrders.Slam(setLeft)'
+new = 'NobodyOrders.Slam(0)'
+
+[[break]]
+name = "a new fight finds the set where it was"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+setLeft = 0;
+            isSetGoingRight = true;'''
+new = 'isSetGoingRight = true;'
+
+[[break]]
+name = "a new fight goes the way of the old one"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+setLeft = 0;
+            isSetGoingRight = true;'''
+new = 'setLeft = 0;'
+
+[[break]]
+name = "he never Gusts"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough);'
+new = 'NobodyMove.Slam, NobodyMove.Cough);'
+
+[[break]]
+name = "the Gust takes as much as the Slam"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'NobodyMove.Gust => NobodyHome.GustDamage,'
+new = 'NobodyMove.Gust => NobodyHome.SlamDamage,'
+
+[[break]]
+name = "the stove stands as long after a Gust"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = '''
+open = NobodyHome.OpenAfterGust;
+'''
+new = ''
+
+[[break]]
+name = "the set is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'var parts = new List<BossPart> { new BossPart((byte)NobodyPart.Set, setPart, 0, set.X, set.Y) };'
+new = 'var parts = new List<BossPart>();'
+
+[[break]]
+name = "no warning before the Gust"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Warn = 0.8f'
+new = 'Warn = 0.1f'
+
+[[break]]
+name = "the set slides faster"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Speed = 10;'
+new = 'Speed = 12;'
+
+[[break]]
+name = "the Gust goes on hurting"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = ' && time <= Length'
+new = ''
+
+[[break]]
+name = "only the start is warned"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Warned = Across(left, right);'
+new = 'Warned = Across(start, start + NobodyHouse.SetWide);'
+
+[[break]]
+name = "the Gust breaks what is placed"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Breaking(float time) => Nothing;'
+new = 'Breaking(float time) => Hurting(time);'
+
+[[break]]
+name = "the Gust hurts the top of the set"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'top = floor + NobodyHouse.SetHigh - Boss.Margin'
+new = 'top = floor + NobodyHouse.SetHigh'
+
+[[break]]
+name = "the Gust hurts into the doorway"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Max(left + Boss.Margin, house.Inside.X)'
+new = 'left + Boss.Margin'
+
+[[break]]
+name = "a jump does not end the ride"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'if (jumps || !stands)'
+new = 'if (!stands)'
+
+[[break]]
+name = "a Ghost is hit"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'if (!stands || since'
+new = 'if (since'
+
+[[break]]
+name = "it hits twice"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'else if (!isHit)'
+new = 'else'
+
+[[break]]
+name = "who is hit is not carried"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'hits = isHit = isCarried = true;'
+new = 'hits = isHit = true;'
+
+[[break]]
+name = "the carried body stays when going left"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'Math.Min(own.X, left - own.Width / 2f)'
+new = 'own.X'
+
+[[break]]
+name = "the rider is left behind"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'own = At(own, BeforeABlock(own, InTheRoom(own, own.X + left - from)));'
+new = '{ }'
+
+[[break]]
+name = "the set holds nobody"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'Inside.Y + SetHigh)) <= Against'
+new = 'Inside.Y + 1)) <= Against'
+
+[[break]]
+name = "the set holds who is beside it"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '&& stands.X - stands.Width / 2f < to'
+new = ''
+
+[[break]]
+name = "the set holds under the shutter"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'Math.Max(Whole.X + left, Inside.X)'
+new = 'Whole.X + left'
+
+[[break]]
+name = "a carried body goes into a Block"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'float reached = BeforeABlock(own, ahead);'
+new = 'float reached = ahead;'
+
+[[break]]
+name = "a rider goes into a Block"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'BeforeABlock(own, InTheRoom(own, own.X + left - from))'
+new = 'InTheRoom(own, own.X + left - from)'
+
+[[break]]
+name = "who a Block stops stays carried"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'isCarried = reached == ahead;'
+new = ''
+
+[[break]]
+name = "unknown ground is open to the Gust"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = 'isUnknown?.Invoke(spot) != true'
+new = 'isUnknown == null || true'
+
+[[break]]
+name = "the stove takes the number of the set"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'while (last == taken);'
+new = 'while (false);'
+
+[[break]]
+name = "somebody is put over a hole"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = ' && footing.CarriesAt(feet)'
+new = ''
+
+[[break]]
+name = "somebody is put with their head above the room"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'there.Y + there.Height / 2f <= Inside.Top + 1 && '
+new = ''
+
+[[break]]
+name = "only the floor is looked at"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'row < Inside.Height;'
+new = 'row < 1;'
+
+[[break]]
+name = "ground that has not arrived is empty"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'own.Width, own.Height, isUnknown)'
+new = 'own.Width, own.Height)'
+
+[[break]]
+name = "what has not arrived holds feet"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'return !IsUnknown(below) && world[below].CarriesFeet;'
+new = 'return world[below].CarriesFeet;'
+
+[[break]]
+name = "with no safe place somebody is put into the floor"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'return null; // Nowhere is known to be safe: they wait.'
+new = 'return own;'
+
+[[break]]
+name = "somebody wakes inside the fighting house"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '!(IsHomeFighting && home.Whole.Contains(spot))'
+new = 'true'
+
+[[break]]
+name = "the lamps inside never count again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '(IsHomeFighting && home.Whole.Contains(spot))'
+new = '(home != null && home.Whole.Contains(spot))'
+
+[[break]]
+name = "the number of Nobody Home changes"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = 'public const int Number = 3;'
+new = 'public const int Number = 4;'
+
+[[break]]
+name = "the number of the stove door changes"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = 'Door = 1,'
+new = 'Door = 4,'
+
+[[break]]
+name = "a shut door is open to the Gust"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = ' && !objects.IsShutDoor(spot))'
+new = ')'
+
+[[break]]
+name = "a swarm stops soot"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'return by.Of == HurtOf.Mob && by.Part == 0'
+new = 'return by.Of == HurtOf.Boss || by.Of == HurtOf.Mob && by.Part == 0'
+
+[[break]]
+name = "a refused stop spends a moth"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = 'bool stops = !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player) && Weapons.Swarms.Stop(asked.Player, clock);'
+new = 'bool stops = Weapons.Swarms.Stop(asked.Player, clock) && !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player);'
+
+[[break]]
+name = "the balls of soot fly 9 far"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Far = 5,'
+new = 'Far = 9,'
+
+[[break]]
+name = "two balls of soot hurt one player"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'hurt.Add(player);'
+new = ''
+
+[[break]]
+name = "the stove opens in the warning of a Cough"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Length = Warn + Far / Speed;'
+new = 'Length = Warn;'
+
+[[break]]
+name = "no warning before the Cough"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Warning = Warn;'
+new = 'Warning = 0;'
+
+[[break]]
+name = "soot flies in its warning"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Math.Max(since, cough.Warning)'
+new = 'since'
+
+[[break]]
+name = "the Cough is aimed flat"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Aim = 30;'
+new = 'Aim = 0;'
+
+[[break]]
+name = "the Cough is narrower"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Degrees = 60,'
+new = 'Degrees = 40,'
+
+[[break]]
+name = "no Block stops soot"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Balls.Passes(world, flies);'
+new = 'Balls.Passes(new World(world.Width, world.Height), flies);'
+
+[[break]]
+name = "a Ghost is sooted"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'return stands && Balls.Hurts(0, own);'
+new = 'return Balls.Hurts(0, own);'
+
+[[break]]
+name = "only one way of soot is warned"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = 'Warned = ways;'
+new = 'Warned = new[] { ways[0] };'
+
+[[break]]
+name = "he never Coughs"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'NobodyMove.Gust, NobodyMove.Cough);'
+new = 'NobodyMove.Gust);'
+
+[[break]]
+name = "a Cough takes as much as a Slam"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'NobodyMove.Cough => NobodyHome.CoughDamage,'
+new = 'NobodyMove.Cough => NobodyHome.SlamDamage,'
+
+[[break]]
+name = "the stove stands as long after a Cough"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = 'homeStrike is NobodyCough ? NobodyHome.OpenAfterCough : '
+new = ''

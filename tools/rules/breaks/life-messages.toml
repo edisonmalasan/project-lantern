@@ -469,7 +469,7 @@ new = '{ }'
 name = "their own lamps do not count"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = '''
-            newest.AddRange(lamps.Of(guest.Who.Id));
+            newest.AddRange(lamps.Of(guest.Who.Id).Where(spot => !(IsHomeFighting && home.Whole.Contains(spot))));
 '''
 new = ''
 

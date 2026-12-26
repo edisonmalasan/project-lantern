@@ -217,6 +217,7 @@ namespace Lantern.Rules
             GroundGoesBackNow();
             if (plan != null)
                 HushLeavesHisLamp(new HushHall(plan.Belfry));
+            FindHome();
         }
 
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
@@ -399,6 +400,7 @@ namespace Lantern.Rules
                     guest.Still.Passes(passed, stands.X, stands.Y);
             // Before the Chunks: so whatever comes after one is newer than it.
             GroundGoesBack();
+            StepHome();
             Tell(falls.Step(clock));
             LetPlantsGrow(passed);
             RetryPocket();

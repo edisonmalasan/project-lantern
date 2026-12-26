@@ -165,7 +165,8 @@ namespace Lantern.Rules
             var newest = new List<Spot>();
             if (guest.WakesAt is Spot lamp)
                 newest.Add(lamp);
-            newest.AddRange(lamps.Of(guest.Who.Id));
+            // While a house fights, nobody wakes inside it: its lamps and beds count again afterwards.
+            newest.AddRange(lamps.Of(guest.Who.Id).Where(spot => !(IsHomeFighting && home.Whole.Contains(spot))));
             Body place = Waking.Place(world, objects, newest, body.Width, body.Height);
             guest.Life.Wakes(clock);
             Put(player, guest, place, MovedWhy.Woke);
