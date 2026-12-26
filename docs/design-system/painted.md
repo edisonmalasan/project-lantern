@@ -29,6 +29,24 @@ One picture of the whole creature is not enough: it cannot move. For each creatu
 - **Coats and bandages:** three to five overlapping strips that swing, as the players' coats do.
 - **Great-Uncle Gulp:** neither one painting that bends nor one for each shape. [How, and what we try first](#great-uncle-gulp-one-water-many-outlines).
 
+### Tint the part, keep the ink
+
+For a warning on any painted Mob, give the signal to the moving part that carries it. The [Hill Ram](hill-ram-parts.md) draws its horn twice. Both copies take the signal. Its face, fringe, grass and acorns keep their own paint and cover the horn wherever they are in front.
+
+Use the part's **unlit** colour to separate ink from the lighter planes. In this fragment calculation `tex` is the straight RGBA sample in linear light, `M` is [the World's multiplier](../sandbox/look.md#how-bright-a-picture-is-shown) including any shade on a far limb, and `danger` is the linear RGB of the signal from [tokens.json](tokens.json). Set `warning` to 1 on the signalling part during the warning and attack, otherwise 0.
+
+```hlsl
+float y = dot(tex.rgb, float3(0.2126, 0.7152, 0.0722));
+float paint = warning * smoothstep(0.015, 0.055, y);
+float glint = 0.42 * smoothstep(0.115, 0.175, y);
+float3 signal = lerp(danger, float3(1, 1, 1), glint);
+return float4(lerp(tex.rgb * M, signal, paint), tex.a);
+```
+
+The dark strokes stay in the World's light. The middle plane shows the exact signal, and only the painted highlight goes pale. Alpha never grows. Use ordinary sprite compositing, with no blur or extra silhouette. For premultiplied input, divide RGB by nonzero alpha first and multiply the result by alpha once. [The reference calculation](tools/painted-light.mjs) does this for the preview.
+
+Check each new part in its own light range. Compare the same pose with the signal off and on, at game size, by day and lamplight. Require identical coverage and no change outside the visible part. Test ordinary paint against all four dangers at distance 8 in OKLab × 100, including the unsignalled part. Check in grey that the motion still gives warning.
+
 ## (b) How it stays the same creature
 
 1. **The master is law.** It goes along with every request as a picture, not as words. No part is asked for without it.

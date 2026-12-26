@@ -107,6 +107,9 @@ function list() {
   boxes(CUTS + 'oak-wood', 'oak-wood-', 77, 'plants and trees', { key: 'T' }); boxes(CUTS + 'oak-swing-wood', 'oak-wood-', 77, 'plants and trees', { key: 'T' }); boxes(AGAIN + 'oak-cuts', 'oak-leaves-', 77, 'plants and trees', { key: 'T' });
   for (const [sheet, layer] of [['clouds', 'clouds'], ['far', 'far hills'], ['middle', 'middle hills'], ['mill', 'middle hills'], ['hedges', 'hedges'], ['flowers', 'plants and trees'], ['hazel', 'plants and trees'], ['buried', 'ground']]) boxes(CUTS + sheet + '-cuts', sheet + '-', 77, layer);
   for (const who of ['gulp', 'crumb']) from(MOVING, who, 'painted', [[every(MOVING, who), 'mobs']], who + '-');
+  const ram = 'docs/design-system/art/hill-ram/';
+  from(ram, 'hill-ram', 'painted', [[every(ram, 'hill-ram'), 'mobs']], 'hill-ram-',
+    { motion: ram + 'hill-ram-motion.json' });
   // Which leaves hang on which oak, and where. Places are from the foot of the tree, right and up, in Blocks.
   // hook: the middle of its hook, from the foot too. The low oak carries it in its crown. All others under the lowest bend of the long bough: the hook's drawing reaches 0.7 up, and 0.1 of that lies behind the wood.
   const { points: { hook: bend }, pivot: thick } = json(join(base, 'art/meadow-cuts/wood-cuts.json')).hook, hangs = o => { const b = o.boughs.find(q => q.piece === 'hook'); return b ? { right: round(b.at[0] + (bend[0] - thick[0]) * b.scale / 77), up: round(b.at[1] - (bend[1] - thick[1]) * b.scale / 77 - .6) } : { right: 0, up: 5.5 }; };
@@ -139,6 +142,14 @@ function check() {
   let bad = 0; const wrong = s => { bad++; say('WRONG:', s); }, file = join(to, 'first-world.json'), l = JSON.parse(readFileSync(file, 'utf8')); if (readFileSync(file, 'utf8').replaceAll('\r', '') !== text()) wrong('the list is older than the sheets: run it again with `list`'); if (plainText(PAGE) !== page1()) wrong('the tables of unity-pictures.md are old: run `list`'); if (l.orders.length !== l.layers.length || l.orders.some((o, i) => i && o <= l.orders[i - 1])) wrong('the sorting orders do not go from back to front');
   // The number by which Unity knows a file: no two alike, and none that a file of the game has already.
   { const assets = join(root, 'game/Assets'), taken = new Map(readdirSync(assets, { recursive: true }).filter(n => n.endsWith('.meta')).map(n => [readFileSync(join(assets, n), 'utf8').match(/guid: (\w+)/)?.[1], n.replaceAll('\\', '/')])), mine = [...l.files.filter(f => !f.inTheGame).flatMap(f => [f.sheet + '.png', f.sheet + '.json'].map((n, i) => [idOf(i ? n : f.sheet), n])), [idOf('World'), 'World'], [idOf('Drawn'), 'Drawn'], [idOf('World/first-world.json'), 'World/first-world.json']], seen = new Set();
+    for (const f of l.files.filter(f => f.motion)) {
+      const path = f.sheet + '-motion.json', motion = json(join(root, f.motion));
+      mine.push([idOf(path), path]);
+      const pictures = new Set(l.parts.filter(p => p.sheet === f.sheet).map(p => p.picture));
+      if (motion.sheet !== basename(f.sheet)) wrong(f.motion + ' belongs to a different sheet');
+      for (const m of motion.moves) for (const layer of m.layers)
+        if (!pictures.has(layer.name)) wrong(f.motion + ' needs ' + layer.name);
+    }
     for (const [id, name] of mine) { if (seen.has(id)) wrong(name + ' has the number of another file'); seen.add(id); const other = taken.get(id); if (other && other !== `Lantern/Resources/${name}.meta`) wrong(`${name} has the number of ${other}`); } const like = plainText(join(root, GAME, 'Drawn/signs.png.meta')); for (const f of l.files) metaOf(f, like); say(`${mine.length} numbers for Unity, ${taken.size} files in the game: none twice`); }
   const by = new Map(), names = new Set(); for (const f of l.files) { by.set(f.file, f); if (!existsSync(join(root, f.file))) { wrong(f.file + ' is missing'); continue; } const [w, h] = png(f.file); if (w !== f.width || h !== f.height) wrong(`${f.file} is ${w} x ${h}`); if (f.compressed && (w % 4 || h % 4)) wrong(`${f.file}: ${w} x ${h} does not divide by 4`); if (f.list && !existsSync(join(root, f.list))) wrong(f.list + ' is missing'); }
   const sheets = l.files.map(f => f.sheet), f0 = p => by.get(p.file)?.sheet !== p.sheet; sheets.forEach((n, i) => { if (sheets.indexOf(n) !== i) wrong(n + ' is the name of two sheets'); }); for (const f of l.files) if (Math.max(f.width, f.height) > 4096) wrong(f.file + ' is larger than 4096');
@@ -223,6 +234,10 @@ function toUnity(folder, pass = 2) {
   for (const dir of ['Drawn', 'World']) { mkdirSync(join(out, dir), { recursive: true }); meta(join(out, dir), id('fileFormatVersion: 2\nguid: 0\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n', dir)); }
   for (const f of l.files) {
     if (f.inTheGame || f.pass > pass) continue; const file = join(out, f.sheet); copyFileSync(join(root, f.file), file + '.png'); many++; meta(file + '.png', metaOf(f, like));
+    if (f.motion) {
+      copyFileSync(join(root, f.motion), file + '-motion.json');
+      meta(file + '-motion.json', id(plain, f.sheet + '-motion.json'));
+    }
     if (f.repeats || f.isMask) continue; const own = json(join(root, f.list)), parts = own.parts ?? l.parts.filter(p => p.sheet === f.sheet).map(p => ({ name: p.picture, x: p.x, y: p.y, width: p.width, height: p.height, hingeX: p.hingeX, hingeY: p.hingeY })); if (!Number.isInteger(f.pixelsPerUnit)) throw new Error(f.sheet + ': PictureSheet reads whole pixels for a Block only');
     writeFileSync(file + '.json', JSON.stringify({ name: basename(f.sheet), pixelsPerUnit: f.pixelsPerUnit, width: f.width, height: f.height, parts }) + '\n'); meta(file + '.json', id(plain, f.sheet + '.json')); lists++;
   }

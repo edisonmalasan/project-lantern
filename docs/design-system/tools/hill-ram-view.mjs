@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 import { Picture, lay, move } from './painted.mjs';
 import { draw } from './hill-ram.mjs';
 import { dangers, signal } from './painted-light.mjs';
+import { DAY, FULL, NONE, shown } from '../../sandbox/look/step-1/scene.mjs';
+
+export const mobLight = (day, d, l) => [0, 1, 2].map(i => shown(i, FULL.thing, NONE.brown, day, d, l));
+export const daylight = mobLight(DAY.bright, 1, 0), lamp = mobLight(DAY.dim, 0, 1);
 
 const file = ext => new URL('../art/hill-ram/hill-ram' + ext, import.meta.url);
 const list = JSON.parse(readFileSync(file('.json'))), sheet = Picture.open(file('.png'));

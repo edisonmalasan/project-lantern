@@ -35,15 +35,15 @@ export function signal(part, light, danger) {
 }
 
 // For each level, light and round the 256 values of each channel once.
-const lights = [];
+const levels = [];
 for (let d = 0; d <= 10; d++) for (let l = 0; l <= 5; l++) {
-  lights.push([1.12, .86, .52].map(k => {
-    const light = Math.min(1.2, d / 10 + l / 5 * k);
-    return Float64Array.from({ length: 256 }, (_, i) =>
-      toLinear(Math.round(fromLinear(Math.min(1, toLinear(i / 255) * light)) * 255) / 255));
-  }));
+  levels.push([1.12, .86, .52].map(k => Math.min(1.2, d / 10 + l / 5 * k)));
 }
-export function minDanger66(pic) {
+export const minDanger66 = pic => nearestDanger(pic, levels);
+export function nearestDanger(pic, multipliers) {
+  const lights = multipliers.map(rgb => rgb.map(light =>
+    Float64Array.from({ length: 256 }, (_, i) =>
+      toLinear(Math.round(fromLinear(Math.min(1, toLinear(i / 255) * light)) * 255) / 255))));
   const bytes = pic.bytes().data, seen = new Set();
   let best = 999, of = '', brightEdge = 0;
   for (let i = 0; i < bytes.length; i += 4) {

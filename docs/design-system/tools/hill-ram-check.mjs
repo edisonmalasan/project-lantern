@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readPng } from './sheet.mjs';
 import { Picture } from './painted.mjs';
-import { colours, draw } from './hill-ram.mjs';
-import { minDanger66, signal, dangers } from './painted-light.mjs';
-import { at, cuts, show } from './hill-ram-view.mjs';
+import { colours, draw, size } from './hill-ram.mjs';
+import { minDanger66, nearestDanger, signal, dangers } from './painted-light.mjs';
+import { at, cuts, show, mobLight, daylight, lamp } from './hill-ram-view.mjs';
+import { DAY } from '../../sandbox/look/step-1/scene.mjs';
 import { motions } from './hill-ram-motion.mjs';
 
 const file = ext => new URL('../art/hill-ram/hill-ram' + ext, import.meta.url);
@@ -40,6 +41,12 @@ const atlas = Picture.open(file('.png'));
 const raw = colours(atlas), warm = minDanger66(atlas);
 console.log('Source', raw.least.toFixed(2), raw.of, 'day + lamp', warm.best.toFixed(2), warm.of);
 assert(raw.bad === 0 && raw.pink >= 10 && warm.best >= 8 && warm.brightEdge === 0);
+const world = [];
+for (const day of [DAY.bright, DAY.dim]) for (let d = 0; d <= 10; d++) for (let l = 0; l <= 5; l++)
+  world.push(mobLight(day, d / 10, l / 5));
+const lit = nearestDanger(atlas, world);
+console.log('World light, Bright and Dim', lit.best.toFixed(2), lit.of);
+assert(lit.best >= 8);
 
 const motion = JSON.parse(readFileSync(file('-motion.json')));
 assert(JSON.stringify(motion) === JSON.stringify(motions()), 'Rebuild the motion file');
@@ -48,6 +55,20 @@ assert.equal(motion.warningPart, 'horn');
 assert.equal(motion.danger, 'slam');
 assert.deepEqual(Object.keys(dangers).sort(), ['slam', 'snare', 'sweep', 'toll']);
 const moves = Object.fromEntries(motion.moves.map(m => [m.name, m]));
+assert.equal(Object.keys(moves).length, 10);
+assert(moves.hurt);
+assert(motion.wings.every(name => names.has(name)));
+const still = at('stands', 0);
+const [left, top, right, foot] = size(cuts, still, ['body', 'collar', 'head', 'front-lower', 'back-lower', 'horn']);
+assert(left >= -1.4 && right <= 1.4 && Math.abs(top + 2) <= .1 && Math.abs(foot) <= .02);
+assert(Math.abs(size(cuts, still)[1] + 3.5) <= .101, 'oak height');
+assert(Math.abs(size(cuts, still, ['horn'])[2] - 1.2) <= .1, 'standing horn tip');
+const early = at('warns', .1);
+assert.equal(early.filter(p => p.name.startsWith('bird-wings-')).length, 2);
+assert(early.find(p => p.name === 'head').turn < 5);
+assert(at('warns', .4).find(p => p.name === 'head').turn >= 34);
+const hoof = t => at('stamps', t).findLast(p => p.name === 'front-lower').y;
+assert(hoof(.5) < hoof(.64) - .14, 'forefoot must lift before the stamp');
 // Mob.cs and MobsThere.cs. Stamping is not yet a warning. A rush has no timer on the PC.
 for (const [name, seconds] of Object.entries({ stamps: 1, warns: .7, rests: 1.2, stunned: 2.4 })) {
   assert.equal(moves[name].seconds, seconds);
@@ -99,12 +120,15 @@ for (const [i, m] of motion.moves.entries()) {
 }
 const scaled = minDanger66(proof);
 assert(scaled.best >= 8, JSON.stringify(scaled));
+const scaledWorld = nearestDanger(proof, world);
+assert(scaledWorld.best >= 8, JSON.stringify(scaledWorld));
+console.log('At game size under World light', scaledWorld.best.toFixed(2), scaledWorld.of);
 let fewest = Infinity, tested = 0;
 for (const m of [moves.warns, moves.rushes]) {
   for (const [i, k] of m.keys.entries()) {
     const frame = at(m.name, k.time), cold = frame.map(q => ({ ...q, hot: false }));
     assert.equal(frame.filter(q => q.hot).length, 2);
-    for (const light of [[1, 1, 1], [1.12, .86, .52], [1/3, 1/3, 1/3]]) {
+    for (const light of [daylight, lamp, [1/3, 1/3, 1/3]]) {
       const view = { x: 150.35, y: 326.7, per: 77, flip: !!(i % 2), light };
       const [off, on, exposed] = Array.from({ length: 3 }, () => new Picture(300, 340));
       show(off, cold, view);

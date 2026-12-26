@@ -104,7 +104,7 @@ export function motions() {
   return { sheet: 'hill-ram', warningPart: 'horn', danger: 'slam',
     wings: ['bird-sits', 'bird-wings-up', 'bird-wings-down'],
     moves: [
-      clip('lies', 2.4, true, times(2.4, 8), t => ({ ...breathe(t), folded: true, sink: .3 + .01 * sine(t / 2.4) })),
+      clip('lies', 2.4, true, times(2.4, 8), t => ({ ...breathe(t), folded: true, sink: .37 + .01 * sine(t / 2.4) })),
       clip('stands', 2.4, true, times(2.4, 8), breathe),
       gait('walks', WALK, walk), gait('trots', TROT, trot),
       clip('stamps', 1, false, [0, .2, .25, .4, .5, .56, .62, .64, .75, .9, 1], stamp),
