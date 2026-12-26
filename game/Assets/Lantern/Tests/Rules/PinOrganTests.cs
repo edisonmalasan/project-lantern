@@ -500,5 +500,69 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(PinPhase.Firing, later.Phase);
             Assert.AreEqual(0.9, later.Elapsed, 1e-6);
         }
+
+        [Test]
+        public void EachTimeItGoesOffItHasAnIdOfItsOwn()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            Assert.AreEqual(Guid.Empty, organ.Activation);
+            var news = new List<PinEvent>(SetOff(organ, world));
+            Guid first = organ.Activation;
+            Assert.AreNotEqual(Guid.Empty, first);
+            news.AddRange(Run(organ, world, 1.8, Player(Ada, 9.5f)));
+            foreach (PinEvent one in news)
+                Assert.AreEqual(first, one.Activation, one.News.ToString());
+            Run(organ, world, 2);
+            Assert.AreEqual(Guid.Empty, organ.Activation, "Ready, and it has none.");
+            SetOff(organ, world);
+            Assert.AreNotEqual(Guid.Empty, organ.Activation);
+            Assert.AreNotEqual(first, organ.Activation);
+        }
+
+        [Test]
+        public void ALoadKeepsWhichActivationItIs()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            Guid first = organ.Activation;
+            Run(organ, world, 0.65);
+            organ = Loaded(organ);
+            Assert.AreEqual(first, organ.Activation);
+            var news = Run(organ, world, 1.2);
+            Assert.IsNotEmpty(news);
+            foreach (PinEvent one in news)
+                Assert.AreEqual(first, one.Activation);
+        }
+
+        // Nothing spends a Pin organ, which is a machine: the value is for every trap's entry in a save.
+        [Test]
+        public void ASpentTrapDoesNotGoOffAndStaysSpent()
+        {
+            var organ = new PinOrgan(new Spot(4, 1), true,
+                new PinOrganState(PinPhase.Idle, 0, 0, 0, null, spent: true));
+            Assert.IsEmpty(SetOff(organ, Cellar()));
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+            Assert.IsTrue(organ.Save().Spent);
+            Assert.IsFalse(Organ().Save().Spent);
+        }
+
+        // Mobs are in no save, so after a load there is none of them to remember.
+        [Test]
+        public void OnlyCharactersAreRememberedInASave()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            var mob = new TrapBody(TrapBodyKind.Mob, Bo, Stands(9.5f), Stands(9.5f));
+            var news = Run(organ, world, 0.85, mob, Player(Ada, 12.5f));
+            // The Mob has gone, and the next pin reaches her.
+            news.AddRange(Run(organ, world, 0.35, Player(Ada, 12.5f)));
+            CollectionAssert.AreEquivalent(new[] { Bo, Ada }, Hits(news).Select(one => one.Who));
+            CollectionAssert.AreEqual(new[] { Ada }, organ.Save().Hit);
+            // Saving takes nothing from the one that goes on: the Mob is not hit again.
+            Assert.IsEmpty(Hits(Run(organ, world, 0.6, mob)));
+        }
     }
 }

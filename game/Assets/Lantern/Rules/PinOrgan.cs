@@ -30,6 +30,8 @@ namespace Lantern.Rules
         /// <summary>For Hits: whom, and what it takes, after Armour.</summary>
         public readonly Guid Who;
         public readonly int Damage;
+        /// <summary>Which time the organ went off.</summary>
+        public readonly Guid Activation;
 
         public PinEvent(PinNews news, int pin = 0, float x = 0, Guid who = default, int damage = 0)
         {
@@ -50,9 +52,14 @@ namespace Lantern.Rules
         /// <summary>One bit for each pin that flies no more.</summary>
         public readonly int Stopped;
         private readonly Guid[] hit;
+        public readonly Guid Activation;
+        public readonly bool Spent;
 
-        public PinOrganState(PinPhase phase, double elapsed, double lastStop, int stopped, IEnumerable<Guid> hit)
+        public PinOrganState(PinPhase phase, double elapsed, double lastStop, int stopped, IEnumerable<Guid> hit,
+            Guid activation = default, bool spent = false)
         {
+            Activation = default;
+            Spent = false;
             Phase = phase;
             Elapsed = elapsed;
             LastStop = lastStop;
@@ -110,6 +117,8 @@ namespace Lantern.Rules
         public PinOrganState Save() => new PinOrganState(phase, elapsed, lastStop, stopped, hit);
 
         public PinPhase Phase => phase;
+
+        public Guid Activation => Guid.Empty;
 
         /// <summary>Where the tip of this pin is across the World while it is in the air, else null.</summary>
         public float? PinAt(int pin) => pin >= 0 && pin < Pins && phase != PinPhase.Idle && Left(pin, elapsed)
