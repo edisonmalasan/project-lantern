@@ -69,7 +69,28 @@ namespace Lantern.Rules
         /// </summary>
         public static CraftPage Of(SavedCharacter character, IEnumerable<Chest> chests, IEnumerable<ItemKind> stations)
         {
-            return new CraftPage(new ItemKind[0], 0, new CraftRow[0]);
+            if (character == null)
+                throw new ArgumentNullException(nameof(character));
+            Chest[] near = Crafting.Usable(chests);
+            ItemKind[] here = stations.ToArray();
+            var held = new HashSet<ItemKind>(character.Known);
+
+            CraftRow Row(Recipe recipe)
+            {
+                CraftPart Part(ItemCount need)
+                {
+                    (int inBag, int inChests) = Crafting.Have(character.Bag, near, need.Kind);
+                    return new CraftPart(need.Kind, need.Count, inBag, inChests);
+                }
+
+                return new CraftRow(recipe, Crafting.Check(recipe.Number, character.Bag, near, here),
+                    recipe.Needs.Select(Part).ToArray(), recipe.UpgradesTo > 0 ? 0 : character.Bag.CountOf(recipe.Makes[0].Kind));
+            }
+
+            // Rows of one rank stay in the order of the recipes.
+            int Rank(CraftRow row) => row.Answer.Yes ? 0 : row.Answer.Station == ItemKind.None ? 1 : 2;
+            return new CraftPage(here, near.Length,
+                Recipe.All.Where(recipe => recipe.Needs.Any(need => held.Contains(need.Kind))).Select(Row).OrderBy(Rank).ToArray());
         }
     }
 }

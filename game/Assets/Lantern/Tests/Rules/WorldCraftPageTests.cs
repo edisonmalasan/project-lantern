@@ -99,6 +99,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TwoWhoNeedTheSameOreOfOneChestGetOneBarAndTheOtherIsOneShort()
+        {
+            Chest chest = ChestWith(new Stack(ItemKind.ColdIronOre, 1));
+            Stands(ItemKind.Forge3, 157);
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.ColdIronOre, 1))),
+                wick = Joined(2, 163.5f, With(new Stack(ItemKind.ColdIronOre, 1)));
+            int bar = RecipeFor(ItemKind.ColdIronBar);
+
+            Assert.AreEqual(Refusal.None, reed.Guest.Make(bar, reed.Body));
+            Assert.AreEqual(Refusal.None, wick.Guest.Make(bar, wick.Body));
+            Play(1);
+
+            Assert.AreEqual(Refusal.Changed, AnswerTo(wick));
+            Assert.AreEqual((1, 0, 0, 1, 0), (HostsBag(reed).CountOf(ItemKind.ColdIronBar), HostsBag(reed).CountOf(ItemKind.ColdIronOre),
+                HostsBag(wick).CountOf(ItemKind.ColdIronBar), HostsBag(wick).CountOf(ItemKind.ColdIronOre),
+                chest[0].Count));
+            CraftRow left = RowFor(wick.Guest.CraftingPage(wick.Body), ItemKind.ColdIronBar);
+            CollectionAssert.AreEqual(new[] { new ItemCount(ItemKind.ColdIronOre, 1) }, left.Answer.Missing);
+            AssertTheSame(reed);
+            AssertTheSame(wick);
+        }
+
+        [Test]
         public void TheTabsAreThoseOfTheBag()
         {
             Pc reed = Joined(1, character: With(new Stack(ItemKind.Timber, 1), new Stack(ItemKind.BrassBar, 1),
