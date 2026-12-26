@@ -455,7 +455,7 @@ Give each its [fixed rectangle](lands.md#which-land-a-place-is). Only the trunk 
   0-2  ########################################
 ```
 
-Check the [small land chest list](lands-table.md) once per source. Reserve the Rain hatbox and Webs bundle even before their cards are available. The hatbox uses **Night Light** from [step 6](gear-and-growing.md), never Drinking Straw, which stays in the Meadow. Until then roll ordinary contents only. Do not refill an already opened hatbox when the version changes. Keep the old Shrine tool condition.
+Check the [small land chest list](lands-table.md) once per source. Reserve the Rain hatbox and Webs bundle even before their cards are available. The hatbox uses **Night Light** from [step 6](gear-and-growing.md), never Drinking Straw, which stays in the Meadow. Until then roll ordinary contents only. Do not refill an already opened hatbox when the version changes. Use the [Shrine claim test](step-3-numbers.md#shared-checks).
 
 ### Four rooms along the way · 3c, 3A.2a
 
