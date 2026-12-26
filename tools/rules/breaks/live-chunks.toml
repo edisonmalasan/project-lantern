@@ -1,0 +1,72 @@
+# Only the Chunks near a Guest are theirs (#62, 3S.2 slice 1, docs/sandbox/ticket-four-places.md). How this works:
+# tools/break_rules.py
+
+[[break]]
+name = "a Chunk is never left"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'left.ForEach(chunk => sent.Remove(chunk));'
+new = 'left.Clear();'
+
+[[break]]
+name = "there is no margin"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'private const int Margin = 8;'
+new = 'private const int Margin = 0;'
+
+[[break]]
+name = "the margin is far too wide"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'private const int Margin = 8;'
+new = 'private const int Margin = 40;'
+
+[[break]]
+name = "a Chunk is only left to the side"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = '|| !IsKept(chunk.Y, guest.Y, world.Height)'
+new = ''
+
+[[break]]
+name = "what was left counts as sent still"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'left.ForEach(chunk => sent.Remove(chunk));'
+new = ''
+
+[[break]]
+name = "the Guest is not told what they left"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''                writer.Write((ushort)left.Count);
+                foreach (Chunk chunk in left)
+                    Messages.Write(writer, chunk);
+'''
+new = '''                writer.Write((ushort)0);
+'''
+
+[[break]]
+name = "what lay there is not taken back"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''                guest.Loose.Remove(id);
+                guest.Send(Gone(id));
+'''
+new = ''
+
+[[break]]
+name = "the Guest keeps what they are told they left"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''                    Ground.Forget(chunk);
+'''
+new = '''                    continue;
+'''
+
+[[break]]
+name = "a left Chunk still counts as arrived"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = 'if (arrived.Remove(chunk))'
+new = 'if (arrived.Contains(chunk))'
+
+[[break]]
+name = "what stood there stays on the Guest's PC"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '''                objects.Replace(chunk, new List<WorldObject>());
+'''
+new = '''                { }
+'''

@@ -6,7 +6,7 @@ Written 2026-12-26 by the Lead Programmer (AI). A plan; of it, U2 is built. It i
 
 ## 1. The thinnest slice worth playing
 
-One fixed World, two players, plain coloured Blocks:
+One fixed World, two players, plain coloured Blocks (colours and shapes as data: [plain-blocks.json](../design-system/plain-blocks.json), rules: [plain-blocks.md](../design-system/plain-blocks.md)):
 
 - The Host starts it from one new button on the start screen. The Guest joins by address, as today.
 - Run, jump and dash on Blocks. Drop through platforms.
