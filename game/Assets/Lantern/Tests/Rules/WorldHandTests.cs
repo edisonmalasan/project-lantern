@@ -49,7 +49,7 @@ namespace Lantern.Tests.Rules
 
         private void Set(int x, int y, BlockKind kind) => truth[new Spot(x, y)] = new Block(kind);
 
-        private BlockKind At(int x, int y) => truth[new Spot(x, y)].Kind;
+        private BlockKind KindAt(int x, int y) => truth[new Spot(x, y)].Kind;
 
         [Test]
         public void HoldingUseDigsAColumnTwoHighWhenTheSwingIsOver()
@@ -64,13 +64,13 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(162, 151), hand.Second);
             Assert.AreEqual(Refusal.None, hand.Why);
             Assert.AreEqual(0.75, hand.Progress, 0.05, "a scrap pick takes two thirds of a second in stone");
-            Assert.AreEqual(BlockKind.Stone, At(162, 150), "not yet");
+            Assert.AreEqual(BlockKind.Stone, KindAt(162, 150), "not yet");
 
             Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.25);
             Play(1);
 
-            Assert.AreEqual(BlockKind.None, At(162, 150));
-            Assert.AreEqual(BlockKind.None, At(162, 151));
+            Assert.AreEqual(BlockKind.None, KindAt(162, 150));
+            Assert.AreEqual(BlockKind.None, KindAt(162, 151));
         }
 
         [Test]
@@ -81,12 +81,12 @@ namespace Lantern.Tests.Rules
             (Pc reed, WorldHand hand) = Handed();
 
             Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.5);
-            Assert.AreEqual(BlockKind.Silt, At(162, 150), "silt alone would be through");
+            Assert.AreEqual(BlockKind.Silt, KindAt(162, 150), "silt alone would be through");
 
             Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.25);
             Play(1);
-            Assert.AreEqual(BlockKind.None, At(162, 150));
-            Assert.AreEqual(BlockKind.None, At(162, 151));
+            Assert.AreEqual(BlockKind.None, KindAt(162, 150));
+            Assert.AreEqual(BlockKind.None, KindAt(162, 151));
         }
 
         [Test]
@@ -103,8 +103,8 @@ namespace Lantern.Tests.Rules
             Use(hand, reed, Point(158.5f, 150.5f, use: true), 0.5);
             Play(1);
 
-            Assert.AreEqual(BlockKind.Stone, At(162, 150));
-            Assert.AreEqual(BlockKind.Stone, At(158, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(162, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(158, 150));
         }
 
         [Test]
@@ -119,7 +119,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(162, 150), hand.Target, "not the soft one behind it");
             Assert.AreEqual(Refusal.PickTooWeak, hand.Why);
             CollectionAssert.AreEqual(new[] { Refusal.PickTooWeak }, said, "once for the press");
-            Assert.AreEqual(BlockKind.Stone, At(163, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(163, 150));
         }
 
         [Test]
@@ -177,7 +177,7 @@ namespace Lantern.Tests.Rules
             List<Refusal> said = Use(hand, reed, new HandInput { Use = true }, 1);
             Assert.IsNull(hand.Target);
             CollectionAssert.IsEmpty(said);
-            Assert.AreEqual(BlockKind.Stone, At(162, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(162, 150));
         }
 
         [Test]
@@ -190,13 +190,13 @@ namespace Lantern.Tests.Rules
             Use(hand, reed, first, Tick);
             // Held on and moved: still the one.
             Use(hand, reed, Point(163.5f, 150.5f, use: true), 1);
-            Assert.AreEqual(BlockKind.Stone, At(162, 150));
-            Assert.AreEqual(BlockKind.None, At(163, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(162, 150));
+            Assert.AreEqual(BlockKind.None, KindAt(163, 150));
 
             Use(hand, reed, Point(163.5f, 150.5f), Tick);
             Press(hand, reed, Point(163.5f, 150.5f));
 
-            Assert.AreEqual(BlockKind.Stone, At(163, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(163, 150));
             Assert.AreEqual(3, reed.Character.Bag[1].Count);
         }
 
