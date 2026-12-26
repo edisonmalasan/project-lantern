@@ -127,10 +127,10 @@ name = "a busy organ takes a new entry"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
 old = """            if (phase == PinPhase.Idle)
             {
-                if (!spent && SetsOff(bodies))"""
+                if (!wired && !spent && SetsOff(bodies))"""
 new = """            if (SetsOff(bodies) || phase == PinPhase.Idle)
             {
-                if (!spent && SetsOff(bodies))"""
+                if (!wired && !spent && SetsOff(bodies))"""
 
 [[break]]
 name = "the key has turned a step in the step that set it off"
@@ -166,7 +166,7 @@ new = "if (!Left(pin, elapsed))"
 [[break]]
 name = "every pin that reaches them hurts"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "if (struck is TrapBody whom && hit.Add(whom.Id))"
+old = "if (struck is TrapBody whom && HurtElsewhere?.Invoke(whom.Id) != true && hit.Add(whom.Id))"
 new = "if (struck is TrapBody whom)"
 
 [[break]]
@@ -325,8 +325,8 @@ new = ""
 [[break]]
 name = "a spent trap goes off"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "if (!spent && SetsOff(bodies))"
-new = "if (SetsOff(bodies))"
+old = "if (!wired && !spent && SetsOff(bodies))"
+new = "if (!wired && SetsOff(bodies))"
 
 [[break]]
 name = "a load forgets that it is spent"

@@ -135,10 +135,17 @@ namespace Lantern.Rules
         private int stopped;
         private Guid activation;
         private readonly bool spent;
+        // A thread sets it off, or whoever steps the devices of a World: it does not look for itself.
+        private readonly bool wired;
+        /// <summary>Whom this activation has hurt somewhere else: by another organ of the same thread.</summary>
+        internal Func<Guid, bool> HurtElsewhere;
         // Whom this activation has hurt, and which of them no save keeps.
         private readonly HashSet<Guid> hit = new HashSet<Guid>(), passing = new HashSet<Guid>();
 
-        /// <summary>saved: what Save gave, for one that was at work. A launch that has happened does not happen again.</summary>
+        /// <summary>
+        /// saved: what Save gave, for one that was at work. A launch that has happened does not happen again. wired: it
+        /// goes off at a Signal and at nothing else.
+        /// </summary>
         public PinOrgan(Spot at, bool facesRight, PinOrganState saved = default, bool wired = false)
         {
             At = at;
@@ -150,9 +157,36 @@ namespace Lantern.Rules
             activation = saved.Activation;
             spent = saved.Spent;
             hit.UnionWith(saved.Hit);
+            this.wired = wired;
         }
 
-        public bool Signal(Guid id) => false;
+        /// <summary>Whether somebody comes into the two cells ahead in this step.</summary>
+        public bool Enters(IReadOnlyList<TrapBody> bodies) => SetsOff(bodies);
+
+        /// <summary>Its key turns from now on, under this activation. False if it is at work, resting or used up.</summary>
+        public bool Signal(Guid id)
+        {
+            if (phase != PinPhase.Idle || spent || id == Guid.Empty)
+                return false;
+            phase = PinPhase.Warning;
+            activation = id;
+            return true;
+        }
+
+        /// <summary>
+        /// A player's own PC says that this pin hit them, and the Host has found that it may: they are hurt for this
+        /// activation, and the pin flies no more. at: when, in seconds since the key began to turn.
+        /// </summary>
+        internal void Claim(int pin, Guid who, double at)
+        {
+            if (phase == PinPhase.Idle || !Left(pin, elapsed))
+                return;
+            hit.Add(who);
+            if ((stopped & 1 << pin) != 0)
+                return;
+            stopped |= 1 << pin;
+            lastStop = Math.Max(lastStop, Math.Min(elapsed, at));
+        }
 
         public PinOrganState Save()
         {
@@ -191,7 +225,7 @@ namespace Lantern.Rules
             // Only what was idle as the step began takes an entry, so that none is saved up.
             if (phase == PinPhase.Idle)
             {
-                if (!spent && SetsOff(bodies))
+                if (!wired && !spent && SetsOff(bodies))
                 {
                     phase = PinPhase.Warning;
                     activation = Guid.NewGuid();
@@ -261,7 +295,7 @@ namespace Lantern.Rules
                     return;
                 met = Far;
             }
-            if (struck is TrapBody whom && hit.Add(whom.Id))
+            if (struck is TrapBody whom && HurtElsewhere?.Invoke(whom.Id) != true && hit.Add(whom.Id))
             {
                 if (whom.Kind == TrapBodyKind.Mob)
                     passing.Add(whom.Id);
@@ -350,7 +384,7 @@ namespace Lantern.Rules
         }
 
         // Keeps of the way the part where a number that changes evenly, from the one to the other, is 0 or less.
-        private static void Narrow(double start, double end, ref double first, ref double last)
+        internal static void Narrow(double start, double end, ref double first, ref double last)
         {
             if (start > 0 && end > 0)
                 last = -1;

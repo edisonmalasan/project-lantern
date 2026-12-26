@@ -51,7 +51,7 @@ namespace Lantern.Tests.Rules
 
         [TestCase(10, 13, 1, true, "Walking through.")]
         [TestCase(13, 10, 1, true, "From the other side.")]
-        [TestCase(10, 11.2f, 1, true, "Up to it: its near side is on the line.")]
+        [TestCase(10, 11.2f, 1, true, "Up to it, and a little over.")]
         [TestCase(2, 20, 1, true, "A dash that is past it in one step.")]
         [TestCase(10, 13, 4, true, "Over the upper end, which counts.")]
         [TestCase(10, 13, 4.9f, true, "Still in the cell of the upper end.")]
