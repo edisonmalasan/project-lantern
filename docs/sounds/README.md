@@ -2,6 +2,24 @@
 
 For the user. **Nobody of the team can hear, so nothing here is called good.** What we could measure is below; the rest is for your ears.
 
+## What to listen to now
+
+About five minutes, two files, five questions. The most important comes first. Short answers are enough, such as "1 too sharp, 2 I knew four". There is no wrong answer: if you cannot hear something, that is our fault and what we need to know.
+
+Use headphones. Set the volume at the start of file 5 so that it is pleasant, and then leave it. Do not open the answers at the end of this page before you have written down yours.
+
+| # | File | Go to | What you hear | Question |
+|---|---|---|---|---|
+| 1 | [5-mobs.wav](5-mobs.wav) | 0:03 | The Wick Snipper, a Mob like a pair of shears, opens before it bites | **Is it too sharp?** Would you want it softer after hearing it a hundred times? |
+| 2 | [5-mobs.wav](5-mobs.wav) | 0:00, then 0:24 | First the six Mobs with their names (the table in section 5 says who comes when), then the six warnings without names | **Which Mob is which?** Write down six names |
+| 3 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:50 | Five pairs. In each pair you land twice, and one of the two landings costs you health | **Which one hurt you, the first or the second?** Write down five answers |
+| 4 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:19 | Your thread, with your eyes shut. It catches and lets go, twice | **When does it catch, and when does it let go?** |
+| 5 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:30 | Twelve seconds of running, jumping, dashing and swinging | **Would it tire you after an hour?** Which move would you turn down first? |
+
+Everything else can wait: files 1 to 4, and the other questions further down.
+
+## Good to know
+
 - Click a file, then the download button, and play it with headphones once and with your speakers once. Set the volume so that the first file is pleasant, then leave it.
 - Files 1 to 4 are 10 dB louder than planned for the game, so that you hear the small sounds well, and files 5 and 6 are 6 dB louder. Only the parts that say *as loud as in the game* are not raised, so they begin a little softer.
 - None of them is in the game yet. Each answer can still change everything.
@@ -334,7 +352,7 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 ## 6. The Mobs' blows, and your own moves
 
 <!-- made: moves -->
-`6-player-and-strikes.wav`: 49.7 s, peak -3.0 dB, -20.9 LUFS.
+`6-player-and-strikes.wav`: 72.5 s, peak -2.9 dB, -21.7 LUFS.
 
 | At second | You hear |
 |---|---|
@@ -348,6 +366,7 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 | 25.5 | **The Lost Postman:** you bat a letter back at him, twice; he bows; you open a map |
 | 29.7 | **Out for a run,** as loud as in the game: jumping, dashing, swinging, and in between a little stone is dug |
 | 42.0 | **In the fight,** as loud as in the game: the Bell's music and his four warnings, Slam, Sweep, Toll, Snare. Mobs strike all the time, and you jump, dash and swing |
+| 50.5 | **Which landing hurt you?** As loud as in the game: 5 pairs. In each pair you dig and land twice while a cloth Mob strikes, and only one of the two landings costs you health. The pairs begin at 50.5, 54.9, 59.3, 63.7, 68.1 |
 
 **Measured** (takes of one sound are averaged, the peak is the highest):
 
@@ -432,7 +451,7 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 - Jump, land and dash have three takes each that take turns, because you will hear them more than anything but digging.
 - Landing is near to a blow on cloth and to being hurt (4 to 5 dB), as all three are a dull thud. But it is about 13 dB softer than the blow and shorter.
 - The thread is a plucked string, D up to A when it holds and back down when you let go. The two are made of the same thing on purpose: only the direction tells them apart.
-- Healing grows for the 0.8 s it takes. If it is broken off, the game must stop the sound before its last note.
+- Healing grows for the 0.8 s it takes. If it is broken off, the game stops the rise at once and the last note never comes.
 - The lamp is one event with one tick at its start. It is not a row of ticks, so it cannot be taken for *Ticking* or the Stray Hand.
 - **The Lost Postman's three** are paper. The bow sinks, because paper that climbs is the Moth Lamp's warning. The bow and the map are the nearest of the new sounds to that warning (about 7 dB), so listen for it.
 - The Bell's Toll and Snare lose some moments when a Mob strikes or you swing all the time (Toll 92% to 81%, Snare 86% to 81% in the worst case). That is no more than digging already costs them.
@@ -440,12 +459,20 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 
 **Questions for your ears:**
 
-1. *Out for a run:* would jump, land and dash tire you after an hour? Which one first?
-2. *The thread:* do you hear, without looking, that it holds and that it lets go?
-3. *Each warning and then its blow:* does the blow feel like the end of the warning, and is it heavy enough?
+1. *Which landing hurt you?* In each pair, was it the first or the second? The answers are at the very end of this page.
+2. *The thread:* with your eyes shut, when does it catch and when does it let go?
+3. *Out for a run:* would this tire you after an hour? Which move would you turn down first?
 
 <details><summary>The right answers to <i>Guess</i> in file 5</summary>
 
 Wick Snipper, Downpipe, Moth Lamp, Silt Diver, Trundler, Button Thief.
+
+</details>
+
+<details><summary>The right answers to <i>Which landing hurt you?</i> in file 6</summary>
+
+<!-- made: answers -->
+1: the first, 2: the first, 3: the second, 4: the first, 5: the second.
+<!-- end: answers -->
 
 </details>

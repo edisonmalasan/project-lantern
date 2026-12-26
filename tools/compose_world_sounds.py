@@ -421,6 +421,7 @@ class Listening:
     def __init__(self):
         self.events, self.lines, self.now = [], [], 0.0
         self.as_in_game_from = None  # second from which nothing is raised
+        self.answers = None  # what the page tells only at its very end
 
     def part(self, what, names, step, rest=0.8, level=0.0):
         self.lines.append((self.now, what))
@@ -583,6 +584,26 @@ def bell_fight(hear, sounds, start):
     return sounds | {name: from_game("Effects", name) for name in WARNINGS}, from_game("Music", "bell-1-hanging") + from_game("Music", "bell-2-fighting")
 
 
+HURT_PAIRS = 5
+
+
+def which_landing_hurt(hear, sounds):
+    """Pairs of the same landing, pick and blow. In one of the two, drawn by the seed, you are hurt."""
+    first_hurts = np.random.default_rng(7200).permutation(np.arange(HURT_PAIRS) % 2 == 0)
+    hear.lines.append((hear.now, f"**Which landing hurt you?** As loud as in the game: {HURT_PAIRS} pairs. In each pair you dig and land twice while a cloth "
+                                 "Mob strikes, and only one of the two landings costs you health. The pairs begin at " + ", ".join(f"{hear.now + 4.4 * i:.1f}" for i in range(HURT_PAIRS))))
+    for i, first in enumerate(first_hurts):
+        for hurts in (first, not first):
+            pick = swings("stone")[i % 4:][:3]
+            hear.events += [(hear.now + k / 3, name, 0) for k, name in enumerate(pick)]
+            together = [f"land-{i % 3 + 1}", "mob-cloth-strike"] + (["hurt"] if hurts else [])
+            hear.events += [(hear.now + 0.72, name, 0) for name in together]
+            hear.now += 1.75
+        hear.now += 0.9  # a pair takes 4.4 s
+    hear.answers = ", ".join(f"{i + 1}: the {'first' if first else 'second'}" for i, first in enumerate(first_hurts)) + "."
+    return sounds | {"hurt": from_game("Effects", "hurt")}
+
+
 def hear_moves(sounds):
     sounds = sounds | mobs() | digging()
     hear = Listening()
@@ -617,9 +638,11 @@ def hear_moves(sounds):
     hear.events += [(start + 0.31 + 0.31 * i, name, 0) for i, name in enumerate(
         ("jump-1", "dash-1", "land-1", "jump-2", "tether-hold", None, "tether-let-go", "land-2") * 3) if name]
     sounds, music = bell_fight(hear, sounds, start)
+    first, last = int(start * RATE), int(hear.now * RATE)
+    hear.now += 0.8
+    sounds = which_landing_hurt(hear, sounds)
     out = hear.mix(sounds, hear.now)
-    first = int(start * RATE)
-    out[first:] += shape(music[:len(out) - first], 0.05, 0.5)
+    out[first:last] += shape(music[:last - first], 0.05, 0.5)
     return hear, out
 
 
@@ -884,7 +907,11 @@ def main():
     old = page.read_text(encoding="utf-8")
     marks = f"<!-- made: {kind} -->", f"<!-- end: {kind} -->"
     before, rest = old.split(marks[0])
-    page.write_text(before + marks[0] + "\n" + "\n".join(text) + "\n" + marks[1] + rest.split(marks[1])[1], encoding="utf-8", newline="\n")
+    page_text = before + marks[0] + "\n" + "\n".join(text) + "\n" + marks[1] + rest.split(marks[1])[1]
+    if hear.answers:
+        before, rest = page_text.split("<!-- made: answers -->")
+        page_text = before + "<!-- made: answers -->\n" + hear.answers + "\n<!-- end: answers -->" + rest.split("<!-- end: answers -->")[1]
+    page.write_text(page_text, encoding="utf-8", newline="\n")
     print("\n".join(text))
     print("\nFaults:", *(problems or ["none"]), sep="\n  ")
 

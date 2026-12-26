@@ -140,9 +140,9 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 
 If several things drop at once, only the rarest is heard.
 
-### Four rules for whoever builds this into the game
+### Six rules for whoever builds this into the game
 
-From [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds). Each needs a test in `GameSoundTests`.
+Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds), 5 and 6 from [the one on file 6](#the-game-directors-verdict-on-file-6). Each needs a test in `GameSoundTests`.
 
 | # | Rule | Why |
 |---|---|---|
@@ -150,6 +150,8 @@ From [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-
 | 2 | **At most 4 `pickup` sounds in any one second.** The rest are silent; the picture shows how many things came | 24 at once are 6 dB louder than one |
 | 3 | **In a boss fight only the first stroke of Rarities 4 to 6 plays.** The whole show comes when the fight is over | Midnight gets faster and faster, exactly as Snare does |
 | 4 | **After Old Hush the show waits 8 seconds** | His hour must die away first |
+| 5 | **While a friend's `hurt` sounds (it plays at half volume), Mob strikes play 6 dB softer** (half as large): down within 0.01 s, held until 0.2 s after `hurt` began, up again in 0.05 s. Strikes only, never the warnings | Under a full blow a friend's hurt can lose almost half of its moments |
+| 6 | **A healing that breaks off fades its rise within 0.01 s, and the last note plays only when the healing succeeds,** however late the break comes. So `heal` goes into the game as two files, the 0.8 s of rise and the note; the listening file has them in one | The note says that health came back |
 
 ### You and your friends
 
