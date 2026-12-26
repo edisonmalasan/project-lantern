@@ -432,7 +432,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 | **1** | One leaf without tabs: Tools |
 | With Rope, the first special shot ([version 2 of the Springbow](first-weapons.md)) | The Shots row. Not shown before |
 | **2** | The same leaf, with **Armour** above, the line of the set, and "Armour 7: a hit of 34 costs you 32" |
-| **3** | Three Accessories, and the tabs: Looks for brow plate, coat and boots, Strength takes the Armour line |
+| **3** | [Three Accessories, then four from The Last Bite](screens-three.md#2-gear-and-accessories). Looks for Armour and Accessory visibility. Strength takes the Armour line |
 | **4** | Pet, looks of the Accessories, two colours, the three sets |
 | **5a** | Light, ride, cart, Reel |
 | **6 and later** | More Accessories, all colours |

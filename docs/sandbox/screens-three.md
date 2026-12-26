@@ -58,16 +58,52 @@ Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a bur
 
 **Try it with four.** One digs, one fights, one shops and one follows a pin. Have two put pins on the last Spot together. Leave and return in reverse order. Each can remove just their own. A late fourth sees both flags on hatch until a fresh light reaches there. Compare 4.99 and 5 seconds and lose a room while a Guest tries to leave. Repeat on each device, with a hit over a bag under the map. The first picture after the hit must show play.
 
+## 2. Gear and Accessories
+
+3A, 3G, 3H, 3J, 3K and Q2/Q10. Keep just these rows of [Gear](screens-two.md#gear-in-three-leaves-step-3-grows-to-8b). No saved sets, Class Pins, dyes, vaults, followers or Accessory outfits. Old Hush's Reel works without a place.
+
+[![A third moving Accessory offers just the two legal swaps, 1920 × 1080](look/step-3/swap-1920.png)](look/step-3/swap-1920.png)
+
+[![After The Last Bite, hide the skates while keeping their grip, 1280 × 720](look/step-3/looks-1280.png)](look/step-3/looks-1280.png)
+
+### Picking a place
+
+Tab or tap View opens Bag. Page Down or RB takes you to Gear. Click a tab, press Z/X or LT/RT for Worn, Looks and Strength in a loop. Open on Worn at the last valid place, brow first. Use mouse or arrows, left stick or D-pad. Across stays in a row. Up or down takes the nearest column, left on a tie. Keep the same place between tabs where possible. From Tools go to the nearest Armour place. Return to the tool you left. Click, Enter or A chooses. Escape or B backs out one choice, then closes.
+
+| Tab | First row | Next row | Card |
+|---|---|---|---|
+| Worn | Brow, coat, boots, then pick, axe, hammer | Accessories 1–3, a flat line for 4 until earned | Name, kind sign, effect, conditions and controls. Only with Rope, insert four shot places above Accessories |
+| Looks | Brow, coat, boots in the same columns | Visible Accessories with a show or hide choice in their own columns | What friends see. Equals means as worn, a crossed eye means hidden. Name both what is seen and what works |
+| Strength | Armour and last hit, then set count and actual bonus | Each working Accessory by place, then the timed effects below | Select a row for source, amount or action, condition and time if any. No last hit yet means Armour alone |
+
+On Worn a press opens [what fits](screens-two.md#gear-in-three-leaves-step-3-grows-to-8b). Scroll further rows of eight into view as needed. Compare the incoming effect with the one you would lose. Press again to swap. Take off from the list, or Ctrl+Enter, Ctrl+click or tap X on a filled place. With no room show `refuse.bag_full` and leave it on. A place without candidates keeps its frame and says `gear.fits_none`. A step 2 Accessory now works only when worn. Retire `card.from_bag` here.
+
+### From the bag
+
+1. Choose the find, Q or Y, then Wear. Fill the first free legal place. If full, `gear.swap_one` offers just the possible exchanges. The outgoing item goes straight into the freed bag cell.
+2. **Refuse a third of one kind even with a free place.** Change nothing. `gear.swap_kind` offers just those two worn candidates. In the picture Lead Soles can replace Felt Soles or Thumb Skates. They cannot replace Second Knot. Select one and confirm, or back out to the original bag cell. If two moves need the same press, only a swap removing that clash is legal. If none is legal, say why. A stale choice never moves another item.
+3. Preview locally. The Host accepts one change, then everyone sees it. Friends see neither the bag nor the comparison. On joining, show each accepted appearance. Two friends can change independently.
+4. Show the actual bindings on Lead Soles. In the air hold down and dash (S or Down with Left Shift or K, left stick down with RB or B). Jump with Space or A within 0.3 s of landing. Show the extra quarter of the drop, capped at four Blocks. Running Start and Second Step stay in step 6.
+
+For Armour, Wear for looks is the second line, first for an Outfit. The three places hold actual pieces under 3K. Nothing hides the piece and leaves it there. What you wear returns it to the bag, or refuses if full. For visible Accessories the two choices simply toggle the drawing. No second item fits there yet. Never hide a mask, eyes, flame or the reason for a move. Neither hiding an Accessory nor showing a different coat changes Strength.
+
+### Earning the fourth place
+
+- The flat line gives `gear.closed` on inspection, then `gear.closed_boss` once **The Last Bite** is known. A credited character's first win opens place 4 and bag cells 41–48 together. Show the fourth square and sixth row. Eight quick places remain separate, giving 56 in all. A repeat pays neither again. Compare a returning winner with a friend who missed it, also in another World.
+- A spare wick used in hand (left mouse or H, RT) raises maximum Light by 3, from 9 to 12 to 15. Add three bead places. At 15 keep the wick. It never changes either grid.
+- Keep [Thrown away](screens-two.md#the-bag) below the new row. T in Bag or the list on Q/Y discards. Press the emptied cell immediately to restore, or choose the dashed place later. Full means it waits. Another discard replaces it, a favourite cannot, and T outside still throws to the ground. At large type scroll the comparison with wheel or right stick. Keep the chosen item, action and refusal visible.
+
 ## Decisions to check
 
 | Owner | Proposal used in the sketches |
 |---|---|
 | Game Designer, 3B | Allow a pin on unseen ground and one per owner per Spot. Keep an owner name for a pin whose owner is away. A pin never reveals the Spot |
 | Game Designer and Lead, 3O | Use the lamp's normal interaction reach to mean standing at it. Let the Host's departure decision settle a hit or close crossing the request. Refuse a Ghost the trip |
+| Game Designer, 3H | Use Thumb Skates as moving in the comparison. The sheets give no extra ban on a second identical name. Keep the kind limit and the rule against two moves on one press |
 
 ## Lines for the Writer
 
-Drafts only. Buttons come from bindings. Keep the [step 1](words-step-1.md), [step 2](words-step-2.md) and [later](words-later.md) keys wherever possible. For the map reuse `help.close`, `friend.arrow`, both forms of `friend.arrow.far`, `item.lamp`, `object.unlit_lamp`, `chest.title` and existing land and place names.
+Drafts only. Buttons come from bindings. Keep the [step 1](words-step-1.md), [step 2](words-step-2.md) and [later](words-later.md) keys wherever possible. For the map reuse `help.close`, `friend.arrow`, both forms of `friend.arrow.far`, `item.lamp`, `refuse.boss_awake`, `object.unlit_lamp`, `chest.title` and existing land and place names.
 
 | Proposed key | Text |
 |---|---|
@@ -95,8 +131,20 @@ Drafts only. Buttons come from bindings. Keep the [step 1](words-step-1.md), [st
 | `map.here` | Stand by a burning Great Lamp. |
 | `map.another` | Choose another Great Lamp. |
 | `map.out` | This Great Lamp is out. |
-| `map.boss` | A boss is awake. |
+| `map.pending` | Waiting for the lamp. |
 | `map.hit` | Travel in {number} s. |
 | `map.ghost` | Get up first. |
 | `map.wait` | Waiting for safe ground. |
 | `map.land_full` | This land has a Great Lamp already. |
+
+For Gear reuse [the bag and Gear keys](words-later.md#6-the-bag-and-the-gear-page-steps-1-to-5a), `item.felt_soles`, `item.thumb_skates` and its card, `shop.swap`, `menu.back`, `refuse.bag_full` and `refuse.favourite`. The number in `gear.accessories` is 4 here.
+
+| Proposed key | Text |
+|---|---|
+| `gear.press_taken` | Two moves need the same button. Take one off first. |
+| `item.lead_soles` | Lead Soles |
+| `item.lead_soles.card` | Hold down and dash in the air to drop fast. |
+| `item.lead_soles.jump` | Jump within 0.3 s to gain a quarter of the drop. |
+| `item.lead_soles.limit` | Up to 4 Blocks higher. Small Mobs nearby fall over. |
+| `gear.more_room` | Another Accessory and eight more places in your bag. |
+| `wick.full` | You already have 15 Light. |
