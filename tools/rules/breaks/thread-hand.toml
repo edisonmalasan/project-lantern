@@ -1,0 +1,186 @@
+# The owner's thread on Blocks (#40, U6). See tools/break_rules.py.
+
+[[break]]
+name = "a held button takes hold again after the Host refuses"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = '''if (IsTied)
+            {'''
+new = '''if (!IsTied && input.Held) pressedAt = step;
+            if (IsTied)
+            {'''
+
+[[break]]
+name = "a press has to find a hold in its first step"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'step - press > Steps(tuning.PressEarly)'
+new = 'step != press'
+
+[[break]]
+name = "Loose ground gives no reason"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'input.Pressed && Refusal != ThreadRefusal.None'
+new = 'false'
+
+[[break]]
+name = "a thread never asks the Host to take hold"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'guest.Hold(Aimed, player);'
+new = ''
+
+[[break]]
+name = "a refused thread stays tied on the player's PC"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = '!guest.Held.Equals(End) || !StillThere(friends)'
+new = '!StillThere(friends)'
+
+[[break]]
+name = "a dug Block still holds until the Host says so"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = '''if (!(ThreadAim.Holds(guest.World, End.Spot, End.Side) is ThreadHold hold))
+                    return false;'''
+new = '''if (!(ThreadAim.Holds(guest.World, End.Spot, End.Side) is ThreadHold hold))
+                    return true;'''
+
+[[break]]
+name = "a new wall cuts a thread already tied"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'if (!guest.Held.Equals(End) || !StillThere(friends)'
+new = 'if (CellCast.First(guest.World, player.X, player.Y, X, Y, 0, false) is CellHit hit && hit.Spot != End.Spot || !guest.Held.Equals(End) || !StillThere(friends)'
+
+[[break]]
+name = "a forgotten Block keeps the thread"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'guest.Ground != null && guest.Ground.IsUnknown(End.Spot)'
+new = 'false'
+
+[[break]]
+name = "a throw passes through a missing Chunk"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'ground != null && ground.IsUnknown(cell) ? new Block(BlockKind.Frame) : world[cell]'
+new = 'world[cell]'
+
+[[break]]
+name = "a thread breaks as soon as it stretches"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'tuning.Reach * tuning.BreakStretch'
+new = 'tuning.Reach'
+
+[[break]]
+name = "a short thread pulls the player right up to the end"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'tuning.MinLength, tuning.Reach'
+new = '0f, tuning.Reach'
+
+[[break]]
+name = "a hook never wins against a Block"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = '? ThreadAim.HookWins(best, Aimed.Equals(previous), block.Score, end.Equals(previous), tuning)'
+new = '? false'
+
+[[break]]
+name = "a hook takes the thread even behind a wall"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'if (CellCast.First(guest.World, player.X, player.Y, x, y, 0, platformsStop: false, guest.Ground) != null)'
+new = 'if (false)'
+
+[[break]]
+name = "the aim forgets the last Block"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'tuning, old, guest.Ground);'
+new = 'tuning, null, guest.Ground);'
+
+[[break]]
+name = "a friend's glow jumps at the smallest change of aim"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'end.Equals(previous) ? score - tuning.Stickiness : score'
+new = 'score'
+
+[[break]]
+name = "a friend who moves leaves the thread behind"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = '(X, Y) = (friend.Body.X, friend.Body.Y);'
+new = ''
+
+[[break]]
+name = "a thread swings from a Ghost"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'swing = !friend.IsGhost;'
+new = 'swing = true;'
+
+[[break]]
+name = "the thread stays on a Ghost who got up"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = ' || friend.IsGhost == Swings'
+new = ''
+
+[[break]]
+name = "two friends can hang from one another"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'guest.Threads.TryGetValue(Aimed.Id, out ThreadEnd theirs) && theirs.Equals(ThreadEnd.OnPlayer(guest.Player))'
+new = 'false'
+
+[[break]]
+name = "a jump never shakes off a friend"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'guest.ShakeOff(player);'
+new = ''
+
+[[break]]
+name = "a tap pulls nobody"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'guest.Pull(friend, player);'
+new = 'guest.LetGo(player);'
+
+[[break]]
+name = "holding for any time counts as a tap"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'step - tapAt <= Steps(tuning.TapTime)'
+new = 'true'
+
+[[break]]
+name = "a pulled friend can be taken again at once"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'step < until'
+new = 'false'
+
+[[break]]
+name = "the Host hears nothing when somebody lets go"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'else if (guest.Held.Equals(End))'
+new = 'else if (false)'
+
+[[break]]
+name = "a dash never stops the swing"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'input.Jump || input.Dash'
+new = 'input.Jump'
+
+[[break]]
+name = "the pause menu leaves the thread tied"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = '!guest.IsIn || input.Off || input.Unable'
+new = '!guest.IsIn || input.Unable'
+
+[[break]]
+name = "a fallen player still swings"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = '!guest.IsIn || input.Off || input.Unable'
+new = '!guest.IsIn || input.Off'
+
+[[break]]
+name = "a pull lets the player take hold"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'if (input.Controlled)'
+new = 'if (false)'
+
+[[break]]
+name = "a friend pointed at has no preference over a hook"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'pointed && degrees <= tuning.FriendPointDegrees'
+new = 'false'
+
+[[break]]
+name = "the Host swings for one step after its own refusal"
+file = "game/Assets/Lantern/Rules/ThreadHand.cs"
+old = 'if (!guest.Held.Equals(Aimed))'
+new = 'if (false)'

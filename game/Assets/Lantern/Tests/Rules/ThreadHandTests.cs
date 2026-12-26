@@ -449,6 +449,34 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void PointingAtAFriendBeatsEvenAHookExactlyOnTheAim()
+        {
+            AtTheRoom(162.5f);
+            beside.Add(new ThreadFriend(2, new Body(162.9f, Ground + 3, 0.8f, 0.8f), false));
+            Do(new ThreadInput { MoveY = 1 });
+            Assert.AreEqual(OnHook, tether.Aimed, "steering alone gives a friend no preference");
+            Do(Aim(0, 1));
+            Assert.AreEqual(OnFriend, tether.Aimed, "less than ten degrees away");
+        }
+
+        [Test]
+        public void ARefusalOnTheHostsOwnPcNeverStartsASwing()
+        {
+            ARoomToSwingIn();
+            var body = new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f);
+            WorldGuest here = host.JoinHere(1, NewCharacter("Wick"), body);
+            var hand = new ThreadHand(here, new ThreadTuning());
+            // The friend is still drawn on this PC but has already left the Host.
+            beside.Clear();
+            beside.Add(new ThreadFriend(2, new Body(163.5f, body.Y, 0.8f, 0.8f), false));
+            Assert.AreEqual(ThreadEvent.Lost, hand.Step(Press(1, 0), body, beside).Event);
+            Assert.IsFalse(hand.Swings);
+            Assert.IsTrue(here.Held.IsNothing);
+            Assert.AreEqual(ThreadEvent.None, hand.Step(Holding(1, 0), body, beside).Event);
+            Assert.AreEqual(ThreadEvent.None, hand.Step(Aim(1, 0), body, beside).Event, "no tap remains");
+        }
+
+        [Test]
         public void AGhostIsHeldWithoutASwingAndGettingUpEndsIt()
         {
             AtTheRoom();
