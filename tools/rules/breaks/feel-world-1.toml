@@ -1,0 +1,8 @@
+# U1: the fixed World from its sheet, and a refusal of the Host's said to the screen.
+
+[[break]]
+name = "feel world: a mark nobody knows is air"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "_ => throw new FormatException($\"Nobody knows the mark '{mark}' at {spot}.\")"
+new = "_ => BlockKind.None"
+
