@@ -49,3 +49,41 @@ Bell pick 3 takes cold iron ore, pick 2 fails. Smelt 2 for 1 at Forge 3 as for b
 **Trial.** Snapshot the World at each boundary. Use seed and saved tick number, roll in row then column order. From each success draw uniformly among still unclaimed eligible neighbours at max(|dx|,|dy|) 1–3, at most 48. Reserve one or skip if none. Apply together, then recount. A wall or empty gap two thick leaves the far bank at 3, three thick puts it at 4. Force all rolls with two sources sharing one neighbour, then with two choices. Expect one then two changes and no spread from either new Spot. Use centre distances for lamp protection, 12 inclusive, 13 outside.
 
 **Kept** Q9. Workbench, 4 green bronze from one Good Apple plus 4 brass bars per reusable Tuning bell. Clean within 3 of the ringer immediately. Two different players at most 6 apart ringing at most 0.5 apart clean within 6 of **each** strike. **Trial** use the Host’s time and body centres at strike, Euclidean to Spot centres, no line test. Match the oldest still unmatched other strike, tie by player number. Consume both matches. Apply the union once, clearing only sickness. No moving the first circle by walking. Test exactly 3, 6 and 0.5 and just beyond each, a solo double tap and a third friend. Process rings before a simultaneous spread snapshot. Keep the World tick and remainder on save, clear unpaired strikes when the Visit ends.
+
+## 3j and 3J · The Last Bite
+
+### Before the fall
+
+**Kept.** Six Good Apples in Small, first three reachable. Use the [fruit prizes](more-bosses-and-events.md#what-lies-in-a-stopped-hour-and-under-a-tired-chain) with Q11. **Trial** one ordinary Use at the fruit consumes it, never a stray hit. As at a pot, pay each standing player within 20 of its centre once, measured at acceptance. Two requests at the same fruit take it once. Order distinct requests by Host receipt, reject further bites while a wake or fight is pending. A bite advances the World once regardless of the number paid. Record each character’s first fruit in this World.
+
+| Which bite | Kept amount or weight | Trial under Q11 |
+|---|---|---|
+| Every | 4 green bronze, 2 patina, 10 M | 90 coins at stage 3. Three bites alone supply three bell shares |
+| Personal first | One early weapon | Equal draw among missing Conker, Nine Skips, Pocket Candle, Walking Kettle. With all four, equal draw from the same four so the first still gives one to share |
+| Later | Weights 25 weapon, 10 Loose Button, 20 shots, 20 oils, 15 Thin Smoke, 10 parts | Remove unavailable rows before drawing, equivalent to rolling again. For shots choose equally among available Chime, Splinter, Wax and give 20 of one. Oils give 3 lamp oil + 5 oil. Parts give 4 cogs + 2 springs. Smoke gives 2 potions |
+| Repeat substitute | Owned Button gives 10 M extra. All four weapons give two Tunings to choose from | Skip a row if even its substitute is unavailable. With only weapon and oils the odds are 25/45 and 20/45. Never substitute a boss drop |
+
+Use the Host’s existing owned check and personal loot handling, including overflow. With no eligible repeat row pay just the fixed amount. Refill one empty stump per Bright up to six, lowest row then unmirrored x, at least 40 from every build. If blocked, check again next Bright. Two bites tremble, third saves the wake. Before a first win, losing leaves two bites credited. After a win fruit still pays but only the memory lamp can wake the boss again.
+
+### In the apple at (340,361)
+
+**Trial** using the [stage 3 peer](balance.md) Neverback and [shared timing](boss-fights.md). Health 2,100 / 2,800 / 4,200 / 5,600 for one through four, using BossFight’s count and participation. Thirds like Neverback. First warning starts on entry at feet x [2,46), y [2,32), including the lower exit. First impact at 1.5. No attack during an empty hall. If all standing fighters leave, cancel the current damaging move and restart its warning on return before abandonment. Never reset health by stepping out.
+
+**Trial geometry.** Feet levels 22, 12, 2 in that order. At rest centre the worm at x 24 with belly on the current level. Use one damageable rectangle 8, 12, then 16 wide, always 4 high. Growth adds the width of one heavy strike per fall. Credit a hit once across all rings. No contact hit outside the marked attacks. Alternate Mouth, Pips, Plunge, repeat from Mouth on a new floor. Rest at centre 1 after each, 0.8 below half. Return to centre harmlessly at the start of rest. Start each warning facing the nearest standing fighter to the mouth’s starting centre, tie by player number, left on an exact vertical. Lock that choice and show the whole footprint.
+
+| Move | Trial | Comparison and escape |
+|---|---|---|
+| Mouth | First warning 1.5, later 0.6. Teeth extend 5 from the facing edge in the bottom 3 for 0.2. Hit 34 | Old Doors. Step behind it or drop. The two outer ledges stay out of reach |
+| Pips | Rattle 1.0, then three black pips one wide travel horizontally from that edge at heights 0.5, 2.5 and 4.5 over the belly, speed 16 for at most 12. Hit 17 once for the volley | Pin organ speed and reach, light hit. First solid stops each. Jump to the gap or change tier |
+| Plunge | Shadow 1.0. Mark four columns starting at floor(target x) − 2, clamped to start 7–37. Drop a four-high head at 20 from six above the level to belly height. Hit 68 on the descent only | Old Counterweight, 0.3 travel. Fixed five-wide side refuges stay clear |
+| Eat | On reaching 2/3 then 1/3, cancel the current move. Show crumbs across all remaining f cells of the current floor for 1.2, remove just that row together, lower the worm by 10 in 0.5. No hit from eating or that fall | Old Next Floor warning and Counterweight speed. Stand on a side ledge or catch a rib hook. Even the bottom floor survives |
+
+**Trial.** Cap a crossing hit at the next third, discard excess, allow no damage during Eat. Never queue two falls. At 1,401 solo, a hit of 100 leaves 1,400 and starts Eat once. After landing give the ordinary rest. A Tether held on the mouth for the last 0.5 of Mouth’s warning binds it shut. Cancel the hit, Open for 1.5 in place of rest, as long as the opening warning. One holder suffices, no stacking. A Ghost can help with the same hold under the usual Ghost rules. Break that tie on Eat, defeat or exit. Fixed rib hooks remain. A build can shorten a strike, never extend a warning. Ignore Platforms for strikes. No attack digs built ground.
+
+**Kept from the drawing.** Last fighter down cancels attacks and restores floors immediately, retry after 3. Empty for 10 abandons and restores. On interrupted combat restore both rows on load. A saved wake before entry waits indefinitely. On the last hit commit victory, stop damage, spin the cocoon and let the moth fly up the stalk over 2, then restore both Platforms. They catch the next downward crossing. A saved victory loads restored. Keep a memory lamp at the entrance, 5 lamp oil a retry even after a memory loss. No reversal of the World win.
+
+### What comes home
+
+**Kept.** Use [participation](weapons-and-rarity.md#6-drops), including a qualifying Ghost. By [the forge chain](crafting-and-home.md), each qualifying character gets 25 bitten iron on their first win, then 8. One solo win covers Forge 4’s 10, a pick’s 12 and three upgrades. The same first claim unlocks Accessory place 4 and bag places 41–48 together, quick bar 8 unchanged. Save the character’s claim with the loot and the World win. A spectator arriving afterwards gets neither, can qualify on a memory win and earns the same first claim. Carry all 56 places between Worlds. Never award place 5 here.
+
+**Trial for 3P.** Use BossGifts.Offer once per participant with the approved set. Two unowned cards without replacement, one if only one remains. Settle a previous choice by the existing rule. With all four owned use the merged MaterialInstead = 8 until Tunings exist, so a repeat worm win then pays 16 iron. An empty **unapproved** list never triggers that substitute. Keep incomplete fights out of ordinary play. Use the existing 1 in 10 trophy roll, guaranteed by win 20, separately from the choice.
