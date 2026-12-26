@@ -273,6 +273,8 @@ Use the Oiler’s walk 3, sight 10 and the Stilt Wheel’s rest 1.5 unless chang
 | Walking Larder L | Spit in order. Slippery patch 3 wide for 4, Stuck 1, harmless sweet restores 5 health once, Burning per ordinary fire. Harmful projectiles hit light. Pull to skip one spit during warning. After four walk at 6 and Bite | smoked honey, burr |
 | The Last Green Leaf | Harmless. Require one tree within 12. Drift there at 3, a held thread pauses it for at most 2. Hang one personal find for the written minute, then go | 2 copper leaves and 2 burrs per visitor once, like Star Nose |
 
+**Round 5 queue:** queue 3i.4’s drops (copper leaves, smoked honey and burrs) before the playable check of the Amber lamp and Leaf chair (3G.3) and the Leaf Deep crafted weapons (Two Burrs, Smoulder), as with the Leaf Deep chest.
+
 **Local weather trials** against [the weather rows](lands-table.md) and 3D. Ordinary Spray halves the soft wait from 1 to 0.5 by accumulated wear, doubles cap glow from radius 3 to 6 and halves leaf sink from 3 to 1.5. Use the separate gale column at absolute wind ≥25, rain or shine. Test ±24 and ±25 with and without Spray. Leaf storm supports at rest and limits sight to 8. Every 6 of an Orchard gale outdoors, one apple per exposed player. Mark the column under their centre for 1 then drop from 8 above at 20, hit 17 once, stop at first support. Roll the fruit with a tap at 4 for 2 then expire. No indoor rain, new liquid, Good Apple or repeat loot.
 
 ## 3h · Twelve neighbours
@@ -357,6 +359,8 @@ Return each exposed part harmlessly at end of exposure. On win or loss lower the
 | Stopped Shrine | Sun lamp, 3 glass + 2 stone | Sun chair, 1 glass |
 | Hanging Rain | Drop lamp, 3 glass + 2 silt | Drop chair, 1 silt |
 | Webs | Lace lamp, 3 lampcap threads + 2 thread wax | Lace chair, 1 thread wax |
+
+**Order:** Round 3 may build the recipe rules for all listed variants, including Amber lamp and Leaf chair. The playable check of the Amber lamp and Leaf chair moves to Round 5, after 3i.4 brings copper leaves, smoked honey and burrs (queue those drops before the recipes, as for the Leaf Deep chest).
 
 ### 3I · Shelf
 
