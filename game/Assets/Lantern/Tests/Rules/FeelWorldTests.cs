@@ -185,26 +185,39 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(BlockKind.None, world[new Spot(179, 34)].Kind);
         }
 
+        private bool CarriesFeet(int x, int y)
+        {
+            Block block = world[new Spot(x, y)];
+            return block.Kind != BlockKind.None && !block.IsOff;
+        }
+
+        private bool IsSolid(int x, int y)
+        {
+            Block block = world[new Spot(x, y)];
+            return block.Kind != BlockKind.None && !block.IsOff && block.Shape != BlockShape.Platform;
+        }
+
         [Test]
         public void TheLedgeAtStationTwoIsOutOfReachOfAJump()
         {
             const int ledgeTop = 58;
             for (int x = 37; x <= 42; x++)
-                Assert.IsTrue(world[new Spot(x, 57)].CarriesFeet, $"ledge at ({x}, 57)");
+                Assert.IsTrue(CarriesFeet(x, 57), $"ledge at ({x}, 57)");
             Assert.AreEqual(ObjectKind.Lamp, objects[new Spot(39, 58)]?.Kind);
             Assert.AreEqual(ObjectKind.Hook, objects[new Spot(39, 62)]?.Kind);
 
             // Nowhere below on Station 2 or on Station 3's lowest platform can jump 3.5 up to feet 58.
             for (int x = 26; x <= 46; x++)
                 for (int y = 51; y <= 55; y++)
-                    if (world[new Spot(x, y - 1)].CarriesFeet && !world[new Spot(x, y)].IsSolid && !world[new Spot(x, y + 1)].IsSolid)
+                    if (CarriesFeet(x, y - 1) && !IsSolid(x, y) && !IsSolid(x, y + 1))
                         Assert.Greater(ledgeTop - y, 3.5f, $"reachable by jump from ({x}, {y})");
 
             // A friend standing on (46, 54) is within Tether reach (6) from the ledge edge (42, 58), while (48, 59)'s
             // top platform (feet 60 >= 58) lets the first player drop across onto (42, 58).
             Assert.AreEqual(BlockShape.Platform, world[new Spot(46, 53)].Shape);
             Assert.AreEqual(BlockShape.Platform, world[new Spot(48, 59)].Shape);
-            Assert.IsTrue(new Body(42.5f, 58.4f, 0.8f, 0.8f).IsWithin(6f, 46.5f, 54.4f));
+            double dx = 46.5 - 42.5, dy = 58.4 - 54.4;
+            Assert.LessOrEqual(dx * dx + dy * dy, 6.0 * 6.0);
         }
 
         [Test]
@@ -225,7 +238,7 @@ namespace Lantern.Tests.Rules
 
             // Jump-3 BFS from the deep floor (174, 24) reaches Cellar 10 (170, 35) and the surface (193, 51) without tools.
             bool Standable(int x, int y) => x >= 2 && x < 198 && y >= 2 && y < 99
-                && world[new Spot(x, y - 1)].CarriesFeet && !world[new Spot(x, y)].IsSolid && !world[new Spot(x, y + 1)].IsSolid;
+                && CarriesFeet(x, y - 1) && !IsSolid(x, y) && !IsSolid(x, y + 1);
             var start = new Spot(174, 24);
             Assert.IsTrue(Standable(start.X, start.Y));
             var seen = new HashSet<Spot> { start };
@@ -239,24 +252,24 @@ namespace Lantern.Tests.Rules
                         var below = new Spot(at.X, ry);
                         if (Standable(at.X, ry) && seen.Add(below))
                             queue.Enqueue(below);
-                        if (world[new Spot(at.X, ry - 1)].IsSolid)
+                        if (IsSolid(at.X, ry - 1))
                             break;
                     }
                 for (int up = 0; up <= 3; up++)
                 {
-                    if (world[new Spot(at.X, at.Y + up)].IsSolid || world[new Spot(at.X, at.Y + up + 1)].IsSolid)
+                    if (IsSolid(at.X, at.Y + up) || IsSolid(at.X, at.Y + up + 1))
                         break;
                     for (int side = -1; side <= 1; side++)
                     {
                         int nx = at.X + side;
-                        if (world[new Spot(nx, at.Y + up)].IsSolid || world[new Spot(nx, at.Y + up + 1)].IsSolid)
+                        if (IsSolid(nx, at.Y + up) || IsSolid(nx, at.Y + up + 1))
                             continue;
                         for (int ry = at.Y + up; ry >= 1; ry--)
                         {
                             var land = new Spot(nx, ry);
                             if (Standable(nx, ry) && seen.Add(land))
                                 queue.Enqueue(land);
-                            if (world[new Spot(nx, ry - 1)].IsSolid)
+                            if (IsSolid(nx, ry - 1))
                                 break;
                         }
                     }
