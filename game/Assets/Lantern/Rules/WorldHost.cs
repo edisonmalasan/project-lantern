@@ -122,7 +122,7 @@ namespace Lantern.Rules
             // they are pulled at the longest.
             public double HoldsAgainFrom, HeldAgainFrom, PulledUntil;
 
-            /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
+            /// <summary>Whether this Chunk is theirs now: they have it, or will before anything sent from now on arrives.</summary>
             public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
 
             public bool Stands => Life?.State == LifeState.Stands;
@@ -418,6 +418,9 @@ namespace Lantern.Rules
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)
                     guest.Still.Passes(passed, stands.X, stands.Y);
+            // First of all, so that nothing more of what they have walked away from goes to them.
+            foreach (Guest guest in Everybody())
+                LeaveBehind(guest);
             // Before the Chunks: so whatever comes after one is newer than it.
             GroundGoesBack();
             StepHome();
@@ -487,6 +490,28 @@ namespace Lantern.Rules
                             guest.Send(About(id));
                         }
                     }
+            }
+        }
+
+        // The Chunks that are no longer near them, and what lies loose there, which comes again with its Chunk.
+        private void LeaveBehind(Guest guest)
+        {
+            // The Host's own player has the World itself.
+            if (guest.IsOfTheHost || !(guest.Seen is Body seen))
+                return;
+            IReadOnlyList<Chunk> left = guest.Chunks.Leave(seen);
+            if (left.Count == 0)
+                return;
+            guest.Send(Messages.Write(MessageKind.Left, writer =>
+            {
+                writer.Write((ushort)left.Count);
+                foreach (Chunk chunk in left)
+                    Messages.Write(writer, chunk);
+            }));
+            foreach (int id in guest.Loose.Where(id => !loose[id].IsNothing && !guest.Has(Chunk.Of(loose.At(id)))).ToList())
+            {
+                guest.Loose.Remove(id);
+                guest.Send(Gone(id));
             }
         }
 
