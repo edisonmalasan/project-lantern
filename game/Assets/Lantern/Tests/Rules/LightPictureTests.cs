@@ -169,6 +169,61 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void DarknessIsOneBytePerCellWithTheStrongerLightWinning()
+        {
+            Cave();
+            players.Add(Player(1, 100.5f, 20.5f));
+            Look(100, 22);
+            int at = (20 - picture.Corner.Y) * picture.Width + 100 - picture.Corner.X;
+            Assert.AreEqual(42, picture.Darkness[at]);
+            Assert.AreEqual(255, picture.Darkness[at + 5]);
+            lamps.Add(LightSource.Lamp(new Spot(100, 20)));
+            Look(100, 22);
+            Assert.AreEqual(0, picture.Darkness[at]);
+            Look(100, 50, Dim);
+            Assert.AreEqual(0, picture.Darkness[(51 - picture.Corner.Y) * picture.Width + 100 - picture.Corner.X]);
+        }
+
+        [Test]
+        public void EvenSolidUnlitGroundChangesWhenItsChunkComesAndGoes()
+        {
+            missing.Add(new Chunk(2, 0));
+            Look(95, 20);
+            Assert.AreEqual((0, 0, 255), At(95, 20));
+            missing.Clear();
+            Look(95, 20);
+            Assert.AreEqual((0, 0, 189), At(95, 20));
+            Assert.AreEqual(0, picture.WorkedOut);
+            missing.Add(new Chunk(2, 0));
+            Look(95, 20);
+            Assert.AreEqual((0, 0, 255), At(95, 20));
+        }
+
+        [Test]
+        public void AHiddenLampCannotLightTheChunkNextDoor()
+        {
+            Cave();
+            missing.Add(new Chunk(2, 0));
+            lamps.Add(LightSource.Lamp(new Spot(95, 20)));
+            Look(100, 20);
+            Assert.AreEqual(0, At(96, 20).Lamp);
+            missing.Clear();
+            Look(100, 20);
+            Assert.AreEqual(255, At(96, 20).Lamp);
+        }
+
+        [Test]
+        public void AFrameReplacesSolidGroundWithoutChangingTheLight()
+        {
+            Look(100, 20);
+            Set(100, 20, BlockKind.Frame, WallKind.Stone);
+            Look(100, 20);
+            Assert.AreEqual((0, 0, 0), At(100, 20));
+            Assert.AreEqual((new Spot(100, 20), 1, 1), changed);
+            Assert.AreEqual(0, picture.WorkedOut);
+        }
+
+        [Test]
         public void NoDayComesOutOfGroundThatHasNotCome()
         {
             // All has a back wall but the Chunk at (2, 1), which reads as open air while it has not come.

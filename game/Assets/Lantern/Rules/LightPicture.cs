@@ -72,6 +72,8 @@ namespace Lantern.Rules
         /// </summary>
         public byte[] Cells { get; private set; } = new byte[0];
 
+        public byte[] Darkness => Array.Empty<byte>();
+
         /// <summary>How many Spots the last Update had Light work out again.</summary>
         public int WorkedOut => light.WorkedOut;
 
