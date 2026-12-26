@@ -51,6 +51,8 @@ namespace Lantern.Tests.Rules
             var pc = new Pc { Player = 0, Body = new Body(x, Ground + 0.4f, 0.8f, 0.8f), Character = NewCharacter("Wren") };
             pc.Guest = host.JoinHere(0, pc.Character, pc.Body);
             pcs.Add(pc);
+            // So that where they came in is not forgotten with the first step.
+            Play(0.5);
             return pc;
         }
 
