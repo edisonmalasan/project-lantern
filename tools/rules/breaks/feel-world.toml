@@ -1,0 +1,109 @@
+# U1: the fixed World from its sheet, and a refusal of the Host's said to the screen.
+
+[[break]]
+name = "feel world: the text is not the sheet's"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.Text.cs"
+old = "54  EE....................................................."
+new = "54  EE..................................#.................."
+
+[[break]]
+name = "feel world: the sky begins above the floor of the gap"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "private const int Surface = 50, Sky = 41;"
+new = "private const int Surface = 50, Sky = 51;"
+
+[[break]]
+name = "feel world: the gap has a back wall too"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "spot.Y <= Surface && !gap.Contains(spot) ? WallKind.Stone"
+new = "spot.Y <= Surface ? WallKind.Stone"
+
+[[break]]
+name = "feel world: the rooms have no built wall"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "Array.Exists(rooms, room => room.Contains(spot)) ? WallKind.BuiltTimber"
+new = "Array.Exists(rooms, room => false) ? WallKind.BuiltTimber"
+
+[[break]]
+name = "feel world: the ground has no back wall"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "? WallKind.Stone : WallKind.None;"
+new = "? WallKind.None : WallKind.None;"
+
+[[break]]
+name = "feel world: a Platform is a whole Block"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "mark == '-' ? BlockShape.Platform : BlockShape.Full"
+new = "BlockShape.Full"
+
+[[break]]
+name = "feel world: silt is read as rubble"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "'s' => BlockKind.Silt,"
+new = "'s' => BlockKind.Rubble,"
+
+[[break]]
+name = "feel world: a mark nobody knows is air"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "_ => throw new FormatException($\"Nobody knows the mark '{mark}' at {spot}.\")"
+new = "_ => BlockKind.None"
+
+[[break]]
+name = "feel world: every tree is one high"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "for (height = 1; y + height < High && rows[y + height][x] == mark; height++) { }"
+new = "height = 1;"
+
+[[break]]
+name = "feel world: half an object will do"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "throw new FormatException($\"The {kind} at {corner} is not whole.\");"
+new = "break;"
+
+[[break]]
+name = "feel world: what a player puts down is the maker's"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "bool isOfTheWorld = kind == ObjectKind.Start || kind == ObjectKind.Lamp"
+new = "bool isOfTheWorld = kind != ObjectKind.None || kind == ObjectKind.Lamp"
+
+[[break]]
+name = "feel world: a row may be any length"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "if (line.Length != number.Length + Wide || !line.StartsWith"
+new = "if (!line.StartsWith"
+
+[[break]]
+name = "feel world: no organ is tied"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "traps.AddOrgan(organ, true, thread);"
+new = "traps.AddOrgan(organ, true, 0);"
+
+[[break]]
+name = "feel world: the organ faces left"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "traps.AddOrgan(organ, true, thread);"
+new = "traps.AddOrgan(organ, false, thread);"
+
+[[break]]
+name = "feel world: a thread with one end will do"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "if (top == y + 1 || top >= High || rows[top][x] != 't' || thread != 0)"
+new = "if (top == y + 1)"
+
+[[break]]
+name = "refused: a Block's no is not said"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "Said(answer.Refusal);"
+new = ""
+
+[[break]]
+name = "refused: any other no is not said"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "Said((Refusal)refusal);"
+new = ""
+
+[[break]]
+name = "refused: a yes is said too"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "if (refusal != Refusal.None)\n                HostRefused?.Invoke(refusal);"
+new = "HostRefused?.Invoke(refusal);"

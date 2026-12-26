@@ -426,6 +426,7 @@ namespace Lantern.Rules
                 BlockAnswer answer = Messages.ReadAll(reader, ReadAnswer);
                 moving.Remove(answer.Number);
                 guess?.Hear(answer);
+                Said(answer.Refusal);
             }
             else if (kind == MessageKind.Bag)
             {
@@ -442,6 +443,7 @@ namespace Lantern.Rules
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
                 HearDoorAnswer(number, (Refusal)refusal);
+                Said((Refusal)refusal);
             }
             else if (kind == MessageKind.Loose)
                 HearOfLoose(reader);
@@ -462,6 +464,13 @@ namespace Lantern.Rules
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
                 && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader))
                 HearOfBosses(kind, reader);
+        }
+
+        // After the answer has been taken in, so that the screen that asks now finds things as they are.
+        private void Said(Refusal refusal)
+        {
+            if (refusal != Refusal.None)
+                HostRefused?.Invoke(refusal);
         }
 
         private void ComeIn(BinaryReader reader)

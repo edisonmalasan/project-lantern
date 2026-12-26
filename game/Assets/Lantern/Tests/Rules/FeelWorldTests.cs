@@ -177,7 +177,7 @@ namespace Lantern.Tests.Rules
 
         [TestCase("a mark nobody knows", "EE....S.....", "EE....Q.....")]
         [TestCase("half a table", "D.L.AA.C...D..D", "D.L.A..C...D..D")]
-        [TestCase("a thread with one end", "....P......t................##EE", "....P.......................##EE")]
+        [TestCase("a thread with no upper end", "#...........t................##EE", "#............................##EE")]
         [TestCase("a row cut short", "EE\n98", "E\n98")]
         public void AWrongTextIsRefused(string what, string from, string to)
         {
