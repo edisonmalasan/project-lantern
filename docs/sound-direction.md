@@ -458,3 +458,36 @@ I measured two things that the page does not say:
 **Only the user's ears can decide:** the open list of the first verdict stays, and two are new. Is the giggle funny or tiresome after an evening? Does the silence make you jump away?
 
 **Next for the Sound Composer:** changes 1, 2, 4 and 5 in one new file 5, and 6 with it. Then `mob-<material>-strike`, so that a warning is followed by its blow, and after that you and your friends: `tether-hold`, `tether-let-go`, `heal`, `jump`, `land`, `dash` and `lamp-touched`, which you will hear more than anything but digging.
+
+### The Game Director's verdict on file 6
+
+2026-12-26, on `74da9d35`. **All 16 sounds PASS**, including all three takes of each move. I checked [the measurements](sounds/README.md#6-the-mobs-blows-and-your-own-moves) and tried overlaps. I cannot hear them. The 7 dB test compares the mix of pitches at equal volume. It misses the order of notes, how long they ring and how loud they play.
+
+| Sound | Verdict | What a player can go by |
+|---|---|---|
+| `jump` | **PASS** | One breath of 0.10 s. Toll strikes three times, 0.30 s apart. Keep all three takes at 6.3 to 7.5 dB from Toll. |
+| `land` | **PASS** | A foot dies away in 0.06 s. Cloth strikes for 0.13 s, 3.8 to 4.9 dB away. Even the nearest landing to `hurt` (4.7 dB) lacks the two clashing notes that ring on after the thud. See the test below. |
+| `dash` | **PASS** | One rush of air. The letter 6.0 dB away starts with a slap and flutters afterwards. |
+| `tether-hold`, `tether-let-go` | **PASS both** | Keep the same string (1.9 dB). D up to A rings for 0.24 s, A down to D for 0.14 s. Letting go is 4 LU quieter. |
+| `heal` | **PASS** | The rise lasts the full 0.8 s. Only the last note says health came back. |
+| `lamp-touched` | **PASS** | [One tick](design.md), a puff, then D and A together at 0.09 s. One light catching. Even the first 0.06 s alone is 9.8 dB from the Stray Hand's opening and 12.1 from *Ticking*'s. |
+| `mob-cloth-strike` | **PASS** | Keep the soft soil sound (4.2 dB). Even closer is cloth beaten (3.6), but that has a second thump at 0.22 s, after the strike has died away. |
+| `mob-wood-strike` | **PASS** | Timber should sound like timber (4.5 dB). The knock dies in 0.10 s, half the time of `hurt` (6.5 dB away). |
+| `mob-jelly-strike` | **PASS** | Three bubbles fall in quick steps. `hurt` holds its two notes together (5.8 dB away). |
+| `mob-metal-strike`, `mob-stone-strike`, `mob-ice-strike` | **PASS all three** | Each is at least 8 dB from every warning. Ice is close to a pick hitting ore (6.7), but its pieces rattle on for 0.25 s against the pick's 0.09 s. |
+| `letter-batted` | **PASS** | The slap marks the return straight away. Its flutter is at least 8.4 dB from a Mob warning. |
+| `postman-bow`, `map-read` | **PASS both** | The bow sinks, the map unfolds twice 0.20 s apart and is smoothed flat. The Moth Lamp climbs (6.8 and 6.9 dB away). Keep two folds, since the map is also 6.5 dB from Toll's three strokes. |
+
+**Can I tell I lost health when I land?** The three landings are 4.7, 5.7 and 5.5 dB from `hurt`. At play levels `hurt` is 19.5 LU louder (−22.5 against −42 LUFS) and rings for 0.20 s. I started both together with a pick hitting or breaking stone and added one blow. Three landings × six pick sounds × six blows × five starts (−100, −50, 0, +50, +100 ms) gave 540 mixes without music. In all 540, **your own hurt** led by 6 dB in at least one third of an octave in every active window of the [Composer's test](../tools/compose_world_sounds.py) (`stands_out`, silence excluded).
+
+**A friend's hurt** plays at half volume. Against a full blow it lost some windows in 24 mixes, keeping only 56% in the worst. Apply [rule 5](#what-had-to-be-settled-first) when a nearby friend's half-volume `hurt` plays. Turn Mob **strikes** down 6 dB in 0.01 s, hold until 0.20 s from the start of `hurt`, then restore over 0.05 s. Leave warnings alone. That kept every active window in all 540 mixes. Check this in `GameSoundTests` when wired.
+
+**If healing breaks off,** let the rise die in 0.01 s and never play the final note, even if the break comes just before 0.8 s. Start the note only on success.
+
+**Keep the levels.** Stone takes a hit at −39.7 LUFS and breaks at −34. Jump and land (−43, −42) can disappear under a pick. Dash (−38) and the thread (−35 up, −39 down) answer a deliberate move. Healing (−34) lasts longer but comes less often. Blows (−30.1 to −27) stand above a break and below your own hurt. The six Mob warnings led in every active window over repeated jumps and landings, dashes, swings or heals. Against blows the lowest was the Silt Diver's last bubble at 80%, followed by its full silence.
+
+**Three questions for the user's ears.** Keep the run and the thread. Replace the question about weight with a test of harm. File 6 has no `hurt` in it yet. Add one short blind comparison at game levels before asking the first question, with the answers hidden.
+
+1. With the pick going, which landings cost you health? Mix the same landing and cloth blow with and without `hurt`, in shuffled order.
+2. At 18.9 s, eyes shut, when does the thread catch and when does it let go?
+3. Replay the run at 29.7 s. Which move, if any, would you turn down first?
