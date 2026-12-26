@@ -312,11 +312,15 @@ namespace Lantern.Tests.Rules
         public void NoEdgeIsDrawnTowardsGroundThatHasNotCome()
         {
             Set(31, 4, BlockKind.Stone);
+            Set(31, 8, BlockKind.Timber, BlockShape.Platform);
             // A Guest reads air in the Chunk that has not come.
             has = chunk => chunk != new Chunk(1, 0);
             var shapes = Said(Paint().Blocks);
             CollectionAssert.DoesNotContain(shapes, Say(Ink, 31.9, 4, 32, 5));
             CollectionAssert.Contains(shapes, Say(Ink, 31, 4, 31.1, 5));
+            // Nor does the board end there, for all that this PC knows.
+            CollectionAssert.DoesNotContain(shapes, Say(0x400002FF, 31.8, 8.55, 32, 8.75));
+            CollectionAssert.Contains(shapes, Say(0x400001FF, 31, 8.55, 31.2, 8.75));
         }
 
         [Test]
@@ -326,6 +330,7 @@ namespace Lantern.Tests.Rules
             var shapes = Said(Paint().Blocks);
             CollectionAssert.DoesNotContain(shapes, Say(Ink, 0, 0, 0.1, 1));
             CollectionAssert.DoesNotContain(shapes, Say(Ink, 0, 0, 1, 0.1));
+            Assert.IsFalse(shapes.Any(one => one.StartsWith($"{Crack:x8}")), "and no crack");
         }
 
         [Test]

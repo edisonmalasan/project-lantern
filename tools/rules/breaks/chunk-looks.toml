@@ -1,0 +1,261 @@
+# What a Chunk looks like, and which Chunk views to make, draw again and free (#38).
+
+[[break]]
+name = "a wall is drawn behind a whole Block"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'block.Wall != WallKind.None && !IsWhole(block)'
+new = 'block.Wall != WallKind.None'
+
+[[break]]
+name = "a switched-off Block is drawn"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'block.Kind != BlockKind.None && !block.IsOff)'
+new = 'block.Kind != BlockKind.None)'
+
+[[break]]
+name = "a switched-off Block hides the wall behind it"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = '!block.IsOff && block.Shape == BlockShape.Full;'
+new = 'block.Shape == BlockShape.Full;'
+
+[[break]]
+name = "ground that has not come reads as air"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = ' || has != null && !has(Chunk.Of(spot))'
+new = ''
+
+[[break]]
+name = "the edge of the World is read as ground of another kind"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = '!world.Contains(spot) || has'
+new = 'has'
+
+[[break]]
+name = "a Block under a Platform is not in the open"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'openUp = above == Open || above == Board'
+new = 'openUp = above == Open'
+
+[[break]]
+name = "grass grows under a Block"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'openUp && its.BandHeight > 0'
+new = 'its.BandHeight > 0'
+
+[[break]]
+name = "loose ground has a whole top edge"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'if (its.IsBroken)'
+new = 'if (its.IsBroken && its.BandHeight < 0)'
+
+[[break]]
+name = "no darker edge below"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'into.Blocks.Add(LookShape.Box(x, y, right, y + look.BottomWidth, its.Bottom));'
+new = ';'
+
+[[break]]
+name = "a crack between two of one kind, one above the other"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'above > 0 && above != kind'
+new = 'above > 0'
+
+[[break]]
+name = "a crack between two of one kind, side by side"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'left > 0 && left != kind'
+new = 'left > 0'
+
+[[break]]
+name = "no line at a left side that meets air"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'openLeft = left == Open || left == Board'
+new = 'openLeft = left == Board'
+
+[[break]]
+name = "a bracket under every Spot of a board"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'endsLeft = left != Board && left != Unknown'
+new = 'endsLeft = left != Unknown'
+
+[[break]]
+name = "a board ends where the ground has not come"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'endsRight = right != Board && right != Unknown'
+new = 'endsRight = right != Board'
+
+[[break]]
+name = "a slope is turned the other way"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'BlockShape.RisesRight => LookShape.Three(lowerLeft, upperRight, lowerRight'
+new = 'BlockShape.RisesRight => LookShape.Three(lowerLeft, upperLeft, lowerRight'
+
+[[break]]
+name = "every tree is as high as it is drawn"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'it.Type.IsAsHighAsMade ? it.Height / its.Height : 1'
+new = '1'
+
+[[break]]
+name = "a tree stands in front"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = '(its.IsBehind ? into.Behind : into.Front)'
+new = 'into.Front'
+
+[[break]]
+name = "an object is drawn once for each Spot it has"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'it != null && it.Spot == spot'
+new = 'it != null'
+
+[[break]]
+name = "every object has an outline"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'Has(entry, "edgeLine") && Truth(entry, "edgeLine")'
+new = 'Has(entry, "edgeLine")'
+
+[[break]]
+name = "a triangle's outline is no larger than itself"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'if (isBacking)'
+new = 'if (isBacking && outline < 0)'
+
+[[break]]
+name = "a line's outline is no wider than itself"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'Number(entry, "w") / 2 + outline'
+new = 'Number(entry, "w") / 2'
+
+[[break]]
+name = "the outline glows with the flame"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'glows = !isBacking && '
+new = 'glows = '
+
+[[break]]
+name = "what the sheet does not know has no stand-in"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'out BlockLook look) ? look : otherBlock;'
+new = 'out BlockLook look) ? look : null;'
+
+[[break]]
+name = "the crack is not see-through"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = '(int)(Number(crack, "alpha") * 255)'
+new = '255'
+
+[[break]]
+name = "what stands behind a sheet is not read"
+file = "game/Assets/Lantern/Rules/Json.cs"
+old = 'if (at != text.Length)'
+new = 'if (at > text.Length)'
+
+[[break]]
+name = "shapes of four corners go either way round"
+file = "game/Assets/Lantern/Rules/ChunkShapes.cs"
+old = 'Turns(a, b, c) + Turns(a, c, d) <= 0'
+new = 'Turns(a, b, c) + Turns(a, c, d) >= 0'
+
+[[break]]
+name = "triangles go either way round"
+file = "game/Assets/Lantern/Rules/ChunkShapes.cs"
+old = 'Turns(a, b, c) <= 0'
+new = 'Turns(a, b, c) >= 0'
+
+[[break]]
+name = "a view is freed as near as it is made"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'IsNear(picture, chunk, KeptWithin)'
+new = 'IsNear(picture, chunk, MadeWithin)'
+
+[[break]]
+name = "the nearest do not come first"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'draw.OrderBy(chunk => Far(picture, chunk))'
+new = 'draw.OrderBy(chunk => 0)'
+
+[[break]]
+name = "there is no limit for a picture"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = '''.Take(most).ToList();'''
+new = '''.ToList();'''
+
+[[break]]
+name = "what was drawn is not remembered"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'Remember(chunk);'
+new = 'views.TryAdd(chunk, new View());'
+
+[[break]]
+name = "ground that has not come is drawn"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = '!views.ContainsKey(chunk) && IsThere(chunk) && '
+new = '!views.ContainsKey(chunk) && '
+
+[[break]]
+name = "a dig draws nothing again"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'world.VersionOf(chunk) != view.Blocks || '
+new = ''
+
+[[break]]
+name = "a change among the objects draws nothing again"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = ' || objects.VersionOf(chunk) != view.Objects'
+new = ''
+
+[[break]]
+name = "any change next door draws a Chunk again"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'if (!Border(chunk, side).SequenceEqual(view.Borders[side]))'
+new = 'if (side >= 0)'
+
+[[break]]
+name = "no change next door draws a Chunk again"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'if (!Border(chunk, side).SequenceEqual(view.Borders[side]))'
+new = 'if (side < 0)'
+
+[[break]]
+name = "the neighbours of ground that comes do not know"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'IsThere(chunk) ? world.VersionOf(chunk) : -1'
+new = 'world.VersionOf(chunk)'
+
+[[break]]
+name = "a border matters where nothing of one's own stands at it"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'mine != ChunkPainter.Open && mine != ChunkPainter.Unknown'
+new = 'mine != 12345'
+
+[[break]]
+name = "a change that is seen is not drawn"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'draw.Add(view.Key);'
+new = ';'
+
+[[break]]
+name = "a picture may draw nothing at all"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = 'most < 1'
+new = 'most < 0'
+
+[[break]]
+name = "an object that comes changes no picture"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''Changed(it);
+            Added?.Invoke(it);'''
+new = 'Added?.Invoke(it);'
+
+[[break]]
+name = "an object that goes changes no picture"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''Changed(it);
+            Removed?.Invoke(it, kept);'''
+new = 'Removed?.Invoke(it, kept);'
+
+[[break]]
+name = "a door that opens changes no picture"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'objects.Changed(it);'
+new = ''

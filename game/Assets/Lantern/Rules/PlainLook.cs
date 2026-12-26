@@ -37,8 +37,8 @@ namespace Lantern.Rules
         internal sealed class ObjectLook
         {
             public float Height;
-            public bool IsSeen, IsBehind;
-            // The outline first, if it has one, then the object.
+            public bool IsBehind;
+            // The outline first, if it has one, then the object. Empty for what nobody sees.
             public LookShape[] Shapes;
         }
 
@@ -156,7 +156,7 @@ namespace Lantern.Rules
             shapes.AddRange(parts.Select(Shape));
             return new ObjectLook
             {
-                Height = Number(entry, "height"), IsSeen = true, IsBehind = Has(entry, "behind") && Truth(entry, "behind"),
+                Height = Number(entry, "height"), IsBehind = Has(entry, "behind") && Truth(entry, "behind"),
                 Shapes = shapes.ToArray()
             };
         }

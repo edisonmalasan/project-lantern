@@ -158,7 +158,7 @@ namespace Lantern.Rules
         private void PaintObject(ChunkShapes into, WorldObject it, int x, int y)
         {
             PlainLook.ObjectLook its = look.Of(it.Kind);
-            if (its == null || !its.IsSeen)
+            if (its == null)
                 return;
             // A tree that is lower or higher than drawn is squashed or stretched.
             float stretch = it.Type.IsAsHighAsMade ? it.Height / its.Height : 1;
