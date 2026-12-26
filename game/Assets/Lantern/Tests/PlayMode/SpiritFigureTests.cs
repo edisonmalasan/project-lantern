@@ -58,6 +58,30 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheToolTurnsOverAboveTheShoulderAndGoesAwayAfterWork()
+        {
+            yield return Connect();
+            yield return new WaitForSeconds(0.4f);
+            foreach (LanternVitals spirit in new[] { guest, guestOnHost })
+            {
+                SpiritFigure figure = Figure(spirit);
+                Vector2 here = spirit.transform.position;
+                figure.UseHand(here + new Vector2(-1f, 3f), "hand-bell-pick", 0.66, 1);
+                yield return null;
+                Assert.AreEqual(-1f, figure.Facing);
+                var pick = Parts(spirit).Single(part => part.sprite.name == "hand-bell-pick");
+                Assert.Less(pick.transform.localScale.y, 0f);
+                figure.UseHand(here + Vector2.right * 3f, "hand-axe", 0.33, 0.5);
+                yield return null;
+                Assert.AreEqual(1f, figure.Facing);
+                var axe = Parts(spirit).Single(part => part.sprite.name == "hand-axe");
+                Assert.Greater(axe.transform.localScale.y, 0f);
+                yield return new WaitForSeconds(0.12f);
+                Assert.IsFalse(Parts(spirit).Any(part => part.sprite.name == "hand-axe"));
+            }
+        }
+
+        [UnityTest]
         public IEnumerator UnderALowRoofItCrouchesAndWaitsAndItsThreadBeginsOutsideTheRock()
         {
             yield return Connect();

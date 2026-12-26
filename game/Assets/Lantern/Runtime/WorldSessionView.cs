@@ -147,25 +147,21 @@ namespace Lantern
             if (owner != null && !bound)
             {
                 bound = true;
-                Bind("WorldView");
-                Bind("WorldControls");
-                Bind("WorldSound");
+                AddView<WorldView>().Bind(Session, owner, players);
+                AddView<WorldControls>().Bind(Session, owner, players);
+                // Sound subscribes to the owner's hand after the controls have created it.
+                AddView<WorldSound>().Bind(Session, owner, players);
             }
             return SessionEnd.None;
         }
 
         private bool bound;
 
-        // S3, S4 and S5 can arrive independently. Each lives on the owner and has the same Bind signature.
-        private void Bind(string name)
+        private T AddView<T>() where T : MonoBehaviour
         {
-            Type type = typeof(GameSession).Assembly.GetType("Lantern." + name);
-            if (type == null)
-                return;
-            var view = (MonoBehaviour)owner.gameObject.AddComponent(type);
+            T view = owner.gameObject.AddComponent<T>();
             views.Add(view);
-            type.GetMethod("Bind", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
-                System.Reflection.BindingFlags.NonPublic).Invoke(view, new object[] { Session, owner, players });
+            return view;
         }
 
         private void Moved(int player, Body body, MovedWhy why)

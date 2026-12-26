@@ -69,8 +69,15 @@ namespace Lantern.Tests
                     Assert.AreSame(copy.Network, spirit.NetworkManager);
                     Assert.AreEqual(pair.Key == copy.World.Session.Me.Player, spirit.Movement.enabled);
                     Assert.IsTrue(spirit.GetComponent<LanternTether>().enabled);
+                    int expected = spirit.IsOwner ? 1 : 0;
+                    Assert.AreEqual(expected, spirit.GetComponents<WorldView>().Length);
+                    Assert.AreEqual(expected, spirit.GetComponents<WorldControls>().Length);
+                    Assert.AreEqual(expected, spirit.GetComponents<WorldSound>().Length);
                     if (spirit.IsOwner)
+                    {
+                        Assert.NotNull(spirit.GetComponent<WorldControls>().Hand);
                         Assert.IsFalse(spirit.GetComponent<CombatControls>().enabled);
+                    }
                 }
             guest.Leave();
             yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle && host.World.Players.Count == 1, "Guest to leave");
