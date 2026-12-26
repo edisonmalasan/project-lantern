@@ -1,22 +1,20 @@
 // Makes the pictures of the display on screen for Unity: one file for each in Resources/Hud, where HudPictures finds it by name.
 //   node docs/design-system/tools/build-hud.mjs
-// Uses Microsoft Edge to draw, once for all of them.
+// Draws by itself, needs no browser.
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { draw, writePng, forGame, arrange } from './sheet.mjs';
+import { writePng, forGame } from './sheet.mjs';
+import { drawn } from './drawn.mjs';
 
 const home = join(dirname(fileURLToPath(import.meta.url)), '..'), load = createRequire(import.meta.url);
 const pictures = load(join(home, 'art/hud.js'))(), resources = join(home, '../../game/Assets/Lantern/Resources'), out = join(resources, 'Hud');
 mkdirSync(out, { recursive: true });
 
-const sheet = arrange(pictures.map(({ name, size: [w, h], scale, art }) => ({ name, box: [-w * scale / 2, -h * scale / 2, w * scale, h * scale], art: `<g transform="scale(${scale})">${art}</g>` })), 1, 1720);
-const all = draw(sheet.svg, sheet.width, sheet.height);
-for (const { name, x, y, width, height } of sheet.parts) {
-  const data = new Uint8Array(width * height * 4);
-  for (let row = 0; row < height; row++) data.set(all.data.subarray(((y + row) * all.width + x) * 4, ((y + row) * all.width + x + width) * 4), row * width * 4);
+for (const { name, size: [w, h], scale, art } of pictures) {
+  const width = w * scale, height = h * scale, { data } = drawn(art, width, height, { x: width / 2, y: height / 2, scale }).bytes();
   const file = join(out, name + '.png');
   // Behind the display is a dark plate.
   writePng(file, forGame({ width, height, data }, 0.16));

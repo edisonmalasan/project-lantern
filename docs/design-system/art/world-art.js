@@ -296,16 +296,19 @@
     return g(art, `translate(${n(x)} ${n(y)}) scale(${s || 1})`);
   }
 
-  // The face in a small pointed window, in a frame of thin iron.
-  function badge(x, y, who, s, fallen) {
-    const clip = uid('m'), window = lancet(0, 84, -14, 40), frame = lancet(0, 96, -14, 46);
-    return g(p(frame, C.ink) + `<clipPath id="${clip}"><path d="${window}"/></clipPath>` + p(window, C.abyss) + glow(0, 0, 70, WHO[who].colour, 0.26) + g(fallen ? A.ghost({ who, x: 0, y: 26, scale: 0.95 }) : A.spirit({ who, x: who === 'glim' ? -13 : 0, y: { tall: 118, wide: 84, round: 104, hook: 100 }[WHO[who].head], scale: 1.02, glow: 0.4, weapon: null }), '', `clip-path="url(#${clip})"`) +
-      line(window, WHO[who].colour, 1.3) + line(frame, C.edge, 1) + p('M-52 45H52V55H-52Z', C.ink, `stroke="${C.edge}" stroke-width="1"`) + [-44, -30, -15, 0, 15, 30, 44].map((q, i) => i % 3 ? line(`M${q} 48V52`, C.edge, 1.1) : dot(q, 50, 2, C.edge)).join('') + p('M0 -108C4 -100 4 -96 0 -90C-4 -96 -4 -100 0 -108Z', WHO[who].colour), `translate(${n(x)} ${n(y)}) scale(${s})`);
+  // The player's mask and fire, close by, on a quiet dark window. 84 by 112, round its middle. A Ghost's mask is empty, its fire is steam.
+  // Where each stands: the collar's place and the size, so that every fire has room and all masks look equally large.
+  const BUST = { wick: [4, 29, 0.66], reed: [2, 26, 0.55], tallow: [2, 31, 0.6], glim: [15.5, 27, 0.56] };
+  function portrait(who, lit) {
+    const M = root.LanternMask || require('./mask-art.js'), window = lancet(0, 78, 12, 56), [x, y, k] = BUST[who], w = WHO[who], half = w.cut.cowl * 1.5;
+    const coat = p(`M${n(-half * 0.8)} 8C${n(-half)} 18 ${n(-half * 1.1)} 30 ${n(-half * 1.12)} 46H${n(half * 1.12)}C${n(half * 1.1)} 30 ${n(half)} 18 ${n(half * 0.8)} 8Z`, C.ink);
+    const head = lit ? glow(-3, -34, 78, w.colour, 0.26) + M.fire(who, 1, { sparks: false }) + coat + M.cape(w) + M.neck() + M.mask(who) : M.ghost({ who });
+    return p(window, C.ink) + p(lancet(0, 73, 12, 56), lit ? '#142028' : C.abyss) + g(head, `translate(${x} ${y}) scale(${k})`) + p('M-42 50H42V56H-42Z', C.ink) + line('M-35 52.6H35', lit ? M.TONE[who].flame[1] : C.steelDark, 1.6);
   }
 
   function playerHud(x, y, who, health, light, s, name) {
-    const colour = WHO[who].colour;
-    let art = badge(58, 76, who, 0.8, health === 0);
+    const colour = (root.LanternMask || require('./mask-art.js')).TONE[who].flame[1];
+    let art = g(portrait(who, health > 0), 'translate(58 68) scale(1.02)');
     for (let i = 0; i < 5; i++) art += pane(134 + i * 38, 46, i < health, colour, 0.9);
     art += wick(116, 96, light, C.gold, 0.84);
     if (name) art += `<text x="126" y="122" class="ui" fill="${C.mist}" font-size="22">${name}</text>`;
@@ -324,6 +327,6 @@
   // A plain white arrow head, its tip at x, y. Large, with a dark edge, so that it is found at a glance.
   const marker = (x, y) => p(`M${x - 21} ${y - 34}L${x} ${y - 23}L${x + 21} ${y - 34}L${x} ${y}Z`, C.white, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"`);
 
-  root.WorldArt = { gear, chain, weed, tower, clockFace, column, hook, ledge, floor, wall, lancet, foil, turned, bay, statue, scroll, worn, moss, layers, backdrop, foreground, rail, trolley, pane, wick, badge, playerHud, bossBar, marker, chance };
+  root.WorldArt = { gear, chain, weed, tower, clockFace, column, hook, ledge, floor, wall, lancet, foil, turned, bay, statue, scroll, worn, moss, layers, backdrop, foreground, rail, trolley, pane, wick, portrait, playerHud, bossBar, marker, chance };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.WorldArt;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -225,6 +225,19 @@ Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.**
 2. When the C# can read the new files, please delete `wick`, `reed`, `motion.json`, `build-lamp-parts.mjs` and `art/lantern-rig.js`, or tell me to.
 3. The `.meta` files are written by the tool, in the form of the old ones, with numbers made from the names. Unity has not opened them yet.
 
+## Health and signs
+
+[hud.png](pictures/hud.png): the display as `PlayerDisplay.cs` lays it out, all badges at 84 x 112 on dark and on snow, and large. `node docs/design-system/tools/build-hud.mjs` makes the files, `hud-show.mjs` the picture. Neither needs a browser.
+
+- **Badges** keep their names: `lamp-<who>` and `lamp-out-<who>`, now for all four. Mask, fire and collar in a quiet dark window. The outer pale line and the row of rivets are gone; one line in the player's colour is left. A Ghost's mask is empty and its fire is steam.
+- **Health flames** keep the five cradles. `flame-<who>` has the colour of the player's fire, so Wick's is yellow and no longer orange.
+- **Boss bar:** every fifth mark only, and a thinner edge.
+- **New: `sign-<who>`,** mask and fire as one filled shape for the arrow to a friend, the map and the sign over a head. Tried inside `friend-arrow` at 24 pixels in [small-group.png](../sandbox/look/step-1/small-group.png), lit, dark and without colour: the four can be told apart by their shape alone.
+
+**The game shows these badges as soon as this branch is merged,** while its figures still have lamps for heads. It is best merged together with the C# that reads the new parts.
+
+**Question for the Lead Programmer:** over a bright day sky the plate behind the display (`HudParts.Backing`, 65% solid) lets so much light through that a name on it is hard to read, about 2.5 to 1. 85% would do.
+
 ## After that: everything that still shows a lamp head
 
 | What | Where |
@@ -233,8 +246,8 @@ Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.**
 | Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | Done: `art/mask-rig.js`, `tools/build-parts.mjs`, `Resources/Figures` |
 | Movement: four tongues that follow late, sparks, ducking | `art/lantern-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
 | Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | `heartOf`, `HEART`, `SpiritFigure`; tell the Lead Programmer when `Hand` exists, and `LanternTether` follows. `SpiritRig.Most` (26 pictures) must go up |
-| Health display: the badge with the head, lit and as a Ghost | `art/hud.js`, `art/world-art.js` (`playerHud`), `tools/build-hud.mjs`, `Resources/Hud`. The five flames in cradles stay |
-| Arrow to a friend, sign on the map, sign over the head | `friend-arrow` in step 1's small signs: the mask with its flame as one filled shape, clear at 24 pixels |
+| Health display: the badge with the head, lit and as a Ghost | Done |
+| Arrow to a friend, sign on the map, sign over the head | Drawn: `sign-<who>` |
 | Components and their texts | `components/`: Spirits, Moves, Ghost, PlayerDisplay, Fight, Tether, Weapons, Menu, Prompt, Cover, `bundle.js`, `index.html` |
 | Pictures | `pictures/`: `spirits`, `four`, `fight`, `ghost`, `snare`, `snare-mark`, `slam`, `sweep`, `sweep-warning`, `toll`, `weak-point`, `hud`, and all `game-*` with a player in them |
 | Contact sheets of step 1 with a player for size | Only when one is made again anyway |
