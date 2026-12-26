@@ -79,12 +79,12 @@ Only on the player's own PC, its middle on the middle of the Block. It shines by
 - Which picture and which colour: `kinds`. Speeds, fall and size: `crumbs`. `crumb()` in dig-motion.js is the whole sum. They are pictures only: chance may differ from PC to PC.
 - They lie **behind** the players, so no face is ever covered. Multiply the picture by the colour × 2.6.
 
-## Questions
+## Settled
 
-1. **Lead Programmer:** may the six moves go into `mask-motion.json` before `Gap`, so that `SpiritMove` grows by six? Until you say so, they stay in this folder. `PutOnTop` plays a move once by its own clock. A dig needs one that is told its time, and the rule for one arm.
-2. **Lead Programmer:** how does the friend's PC know? Smallest way: it is told `Target` and whether `Use` is held, at each change. Tool and time it can work out from its own World and `WornBy`, and lets `Progress` run by itself. The Block goes when the Host says so.
-3. **Item Programmer:** `WorldHand` does not say outside whether it digs or cuts, how long that `takes`, or that something was just put down (`Step` gives None in both cases). The picture needs these three. And where will the hammer come in?
-4. **Producer:** `WorldHand` puts down one for each press. The order said holding the button lays a row. The push fits both.
+- **A row:** holding the button keeps placing Blocks, at most one each 0.16 s. Objects are one for each press. `WorldHand` does so on `feat/world-hand`.
+- **What `WorldHand` tells the picture:** `Action`, `Duration`, `Progress` (1 on the last blow) and `Push` with its Spot.
+- **The six moves in C#, and what a friend's PC is told:** ticket U10 in [unity-side.md](../sandbox/unity-side.md).
+- **Open:** where the hammer comes in. It has its own ticket later.
 
 ## Make it again
 
