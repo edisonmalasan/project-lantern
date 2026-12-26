@@ -324,15 +324,16 @@ The rules are in `docs/sandbox/first-lands-mobs.md`. The game does not use them 
 - For a tap on `LooseEnd.Tip`, use `WorldGuest.Pull(ThreadEnd.OnLooseEnd(id), body)`. For a hold use the body as usual. The Host times `MobAct.Spins`. End the attack and let it fall if its ground goes.
 - At `MobAct.WoundPot` the same Mob has a new body. On the Host keep one `WoundPot`, pass its `Step` to `MobsThere.Set` and call `Put` after a pull or push. Draw the hop with `Hop.Of` while `AimX` is nonzero. On `WorldGuest.PotLanded` move a standing player on their own PC by `WoundPot.Push`, stopping at a wall.
 
-### The Pin organ
+### The traps: Pin organ and Trip thread
 
-The first trap of step 3 (#97; `docs/sandbox/step-3-numbers.md`, 3C), so far alone in `Lantern/Rules`: nothing calls it, and no World has one.
+The first traps of step 3 (#97; `docs/sandbox/step-3-numbers.md`, 3C), in `Lantern/Rules`. No World has one yet, and they have no picture.
 
-- Only on the Host: one `PinOrgan` for each, given its Spot and which way it faces. Call `Passes` in every step with a `TrapBody` for all that is near: where it was and where it is, for somebody new or put somewhere the same place twice. A player is told by their character's id.
-- A pin's `Hits` damage is final, with Armour and the cap of 60 hundredths in it: do not take Armour off again. The second in which nothing hurts stays the Host's.
-- Each time it goes off it has an `Activation` id, on every event too.
-- `Save` gives all that a save or somebody who joins needs; give it to the constructor again. It keeps characters that were hit, no Mobs. `PinAt` is for the picture.
-- `PinOrganState` refuses damaged values with an `ArgumentException`: whoever reads a file catches it and puts a new, idle organ there, so that the World still opens.
+- A World's traps are `SavedWorld.Traps` (`WorldTraps`): `AddOrgan` (tied to a thread or alone) and `AddThread`. They are saved with it, and everybody who is there or joins hears of each. `WorldHost` steps them; nothing else does.
+- A thread with its organs runs only while all of it is within 2 Chunks of some player, and its time with it. At most 12 organs turn or fire at once; the rest wait in a saved queue. A trap goes with the Block that it stands on.
+- **On a player's PC** call `WorldGuest.SweepTraps` in every step, with where they were and are and the Host's time then and now, and `BeHit` at once for each pin that it gives, unless nothing hurts them yet. It says a crossed thread by itself. Somebody who was put somewhere (a lamp, a door, a load) was there all along: give the same place twice.
+- The player's PC says that a pin hit; the Host checks that it can be, and takes Armour off once. A pin that one player claimed hits no other. Mobs cross threads and are hit on the Host alone; a trap counts as nobody's hit.
+- `WorldGuest.Traps` is for the picture: `PinAt` says where a pin is.
+- `PinOrgan` is the one organ: its `Passes` takes a `TrapBody` for all that is near. A pin's `Hits` damage is final, with Armour and the cap of 60 hundredths in it. `PinOrganState` refuses damaged values with an `ArgumentException`; `WorldTraps.Unpack` then puts a new, idle organ there, so that the World still opens.
 
 ### Rooms
 
