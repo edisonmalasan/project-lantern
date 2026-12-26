@@ -4,7 +4,7 @@ The first choice comes at the foot of the Meadow shaft. Follow the lamps sideway
 
 For the World maker. [Widths and depths](lands-fit.md) stand. Ticket names follow the Game Designer’s step 3 sheet at `1a67efde`, section 2 as settled by [decision 75](../decisions.md). Use these positions in Small in place of the old City-wide coordinates in [places-two](places-two.md). **LD** means a placement for tests, including every new coordinate below. The sizes still need the Lead’s #26 measurements. Nothing here has been tried in play.
 
-**How to read the drawings.** Both ends count. A floor at y is a Block, feet at y + 1. A room origin is its lower left. Each character is one Spot. Read highest row first, repeating a range on every row named. `.` air, `#` solid, `-` Platform, `o` hook, `c` chest foot at the left of two cells, with two rows clear. Other letters are local. A hook is never solid. A through door opens three rows above its floor through the whole wall. Keep three clear rows over each walk unless drawn otherwise. All ordinary ways work alone, without a thread, with a body 1 × 2, jumps up 3 and gaps at most 4. A shaft is four columns wide with Platforms across every third row from its lower floor, also at each road it crosses. Restart the spacing there. Climb either way. No falling ground over a way.
+**How to read the drawings.** Both ends count. A floor at y is a Block, feet at y + 1. A room origin is its lower left. Coordinates in a drawing start at (0,0). Each character is one Spot. Read highest row first, repeating a range on every row named. `.` air, `#` solid, `-` Platform, `o` hook, `c` chest foot at the left of two cells, with two rows clear. Other letters are local. A hook is never solid. A through door opens three rows above its floor through the whole wall. Keep three clear rows over each walk unless drawn otherwise. 3P and 3Q own the rewards. No new weapon before its approved card under Q5. All ordinary ways work alone, without a thread, with a body 1 × 2, jumps up 3 and gaps at most 4. A shaft is four columns wide with Platforms across every third row from its lower floor, also at each road it crosses. Restart the spacing there. Climb either way. No falling ground over a way.
 
 ## 1. Where the walk begins · 3a, 3b, 3c
 
@@ -55,7 +55,7 @@ Each join takes eight columns from each neighbour, never from an edge. Mix the p
 
 LD. Join all four with shafts beginning at **300, 500, 700, 900, 1100, 1300, 1500, 1700**. Extend the one at 900 to floor 2. On the upper road add a stair to each later door, using the closest clear side. In a gap between roads keep the [chamber kinds](ticket-chamber-kinds.md) and put a side passage to the nearest shaft. Try a chamber 20–40 × 8–14 in each 48-wide slot starting at 16 + 48s, s = 0…40, floors 190 and 304. Centre it. Leave three columns each side and skip a slot if its chamber or way cuts a named place. Give priority to the roads, then named places with their ways, then ordinary chambers. A road passes through a stamp only at its drawn doors. If a later reservation crosses a road, carry the same clear way below the reservation, with two four-wide stairs just outside, never through a future fight.
 
-Reuse the Great Cave at x 530–619, standing rows 141–194, the Old Mine at 710–805 with gallery feet 141 and its lift reaching feet 251, and the Mother Lode (3p) at 1010–1049, rows 82–105, shaft 1022–1025 to floor 140. Use [their own stamps](ticket-great-places.md), extend the lift and shaft at the ordinary pitch. Keep the Mine’s two doorways and the Great Cave’s low way through. One lamp stand at each stair foot outside the four named rooms of Q1. A lit stand marks a way home, never a required jump.
+Reuse the Great Cave at x 530–619, standing rows 141–194, the Old Mine at 710–799 with gallery feet 141 and its lift in 729–732 reaching feet 251, and the Mother Lode (3p) at 1010–1049, rows 82–105, shaft 1022–1025 to floor 140. Use [their own stamps](ticket-great-places.md), extend the lift and shaft at the ordinary pitch. Keep the Mine’s two doorways and the Great Cave’s low way through. One lamp stand at each stair foot outside the four named rooms of Q1. A lit stand marks a way home, never a required jump.
 
 ### Wheelhouse · 3c.1–2
 
@@ -133,12 +133,12 @@ Keep 272–461 level at 420 except for these cuts. Start with natural stone thro
 ### Six bites to find · 3j.1–2, 3A.5 with 3Q
 
 - Entrance from the grass at **368–371**, Platforms down to 400. Cut 312–395 × 401–411. Floor 400, Platform floor 406, stone ceiling 412–413 apart from the entrance. Ladders at 312–315 and 386–389 with steps at 403 and 409. In the entrance itself use steps at 403, 406, 409, 412, 415, 418 and 420.
-- Hang the six [Good Apples](bosses-and-their-weapons.md#how-the-evils-and-the-machines-are-woken) at x 326, 350, 380 on each of 402 and 408. Keep each fruit 1 × 1 on a painted stalk, low enough to use from the floor. The first three are in sight from the landing. No lever, pick or prize needed. The chamber’s first chest at (318,401) is the apple with a door, **Bad Apple** only with its card. No duplicated orbs, Chains or Stopped Hours. The Shrine is a separate visit under 3h.
+- Hang the six [Good Apples](bosses-and-their-weapons.md#how-the-evils-and-the-machines-are-woken) at x 326, 350, 380 on each of 402 and 408. Keep each fruit 1 × 1 on a painted stalk, low enough to use from the floor. The first three lie on the same gallery as the landing. No lever, pick or prize needed. The chamber’s first chest at (318,401) is the apple with a door, **Bad Apple** only with its card. No duplicated orbs, Chains or Stopped Hours. The Shrine is a separate visit under 3h.
 - Tremble after two. One third bite, one wake even across two Guests. Keep the four green bronze per fruit and Q11’s early finds. After a loss one more bite suffices. Each Bright refill one empty site up to six, lower row then increasing unmirrored x, at least 40 from every placed Block. Skip occupied or unsafe sites. If none qualify leave the refill due for the next Bright. Never overwrite a build.
 
 ### The apple that wears a worm · 3j.3–6
 
-Outer 48 × 34 at **(340,361)**. Inside 44 × 30. Leave its stalk open at 362–365 from the gallery floor 400 down through the roof. Platforms at 400, 397 and 394. The lowest one is the drawn top of the stalk. The first landing in the room is the middle of the high floor. The exit on the right runs over floor 362 to a shaft at 394–397 down to 350. Nobody has to cross the fight to use the road.
+Outer 48 × 34 at **(340,361)**. Inside 44 × 30. Leave its stalk open at 362–365 from the gallery floor 400 down through the roof. Platforms at 400, 397 and 394. The lowest one is the drawn top of the stalk. The first landing in the room is the middle of the high floor. Leave the stalk open between the three Platforms. The exit on the right runs over floor 362 to a shaft at 394–397 down to 350. Nobody has to cross the fight to use the road.
 
 ```text apple 48x34
    33  ######################----######################
@@ -207,7 +207,7 @@ Look down either of two shafts from the upper road. The low cap shines first. A 
 - `m` raw lampcap soil, 64 × 3 = 192 before any player changes. Leave all 192. `^` the six-wide top of a cap. Stems are picture only. Light comes from the growing cap. Spores brighten it without changing its reach or hurting a player. All other shelves are ordinary Platforms. Each chest is the overturned cap. Use **Spore Puffer** for the first opened under the land chest rule, never a separate grant from the cave.
 - **3g.2, LD test height.** Each top stands three higher and ten farther on. Launch from the last two columns, aim for the four-wide landing immediately ahead and three up. The next cap is level with that landing. Test an eight-Block rise of the feet. From the highest cap at 14 the feet start at 15, peak at 23, head cell 24. The first ceiling is at 30. Keep the entire six-wide launch clear through top + 10 inclusive. No need to launch across a ten-column gap. A miss lands on the same through walk. Keep the shaft climb to the chest even with every cap removed.
 - Low-roof test on a copy, across the cap at 20–25. Put stone at top + 10, then + 11. In the first case stop the rise at the underside without damage, sticking or a second launch while rising. In the second allow the full arc. A cap fires on landing from above. Keep the two-cell walk below every cap.
-- **3g.1, 3g.3–4.** Use real soil counts. No fixed rectangle to keep a dug-out cave glowing. Sample the floor, both end landings and the highest cap in both caves. The clear surface has no natural Lampcap patch. On ordinary Meadow grass outside a fixed place, plant a 30 × 3 bed. Remove one to get 89, restore to 90. Count the Host’s land immediately, let the picture follow its usual delay. A player’s patch brings the land, never a free chest or lake. Leave a 12 × 12 open flight above the first caps for Gill Bat. Keep Hearsay’s threads off the entrances.
+- **3g.1, 3g.3–4.** Use real soil counts. No fixed rectangle to keep a dug-out cave glowing. Sample the floor, both end landings and the highest cap in both caves. The clear surface has no natural Lampcap patch. On ordinary Meadow grass outside a fixed place, plant a 30 × 3 bed. Remove one to get 89, restore to 90. Count the Host’s land immediately, let the picture follow its usual delay. A player’s patch brings the land, never a free chest or lake. Leave a 12 × 12 open flight at local 20–31, rows 14–25 above the caps for Gill Bat. Keep Hearsay’s threads off the entrances.
 
 ### The lake below the second cave · 3b.3 now, Sixty of Us in 4a
 
@@ -335,3 +335,286 @@ Climb from either side. A player at 23 holds the door at 25 from the same shelf.
 Reach either Door by branches in 15–20 and 33–38 at 423 and 426. The lowest timber is six above the ground. The whole walk remains open underneath. End the boss reservation before 2F checks the room. Each Door encloses the same **50** Spots, ten wide and five high. Apply the usual safety check within 12. Save the change once, including a pending landing. Leave player edits alone after that. A repeat fight must never consume the home.
 
 **Open · Game Designer.** Set the running threshold, swimming speed, Old Rustle’s lift and the solo door time. LD test with full run versus stopped, 3 up and 2 s to use the stove. Confirm the repeat fight with a Resident upstairs. Until decided keep the occupied tree out of the repeat stamp and test repeat combat separately. The win, both doors and the through route can be checked now.
+
+## 5. What lies along the roads
+
+### Six small lands · 3h, 3A.3–4
+
+Give each its [fixed rectangle](lands.md#which-land-a-place-is). Only the trunk interior counts for a House Oak. Crossing the last Spot ends the local rule, including while carried. Turn the following stamps with the World. Each keeps a walk home even if nobody understands its trick.
+
+**House Oak × 2.** At (682,420) and (1097,420). Timber trunk with three-high through doors. The three middle columns carry sap, up in Bright and down in Dim. Keep the ladder of bracket fungi at the left wall even with the sap stopped. Put the light on the top landing. No collision in the crown. Reserve only x 1–9, rows 1–22 as the land. `+` sap, `L` light. Keep the sap clear of the chest.
+
+```text trunk 11x24
+   23  ###########
+   22  #.........#
+   21  #.L....c..#
+   20  #---------#
+   19  #...+++...#
+   18  #---+++...#
+16-17  #...+++...#
+   15  #---+++...#
+13-14  #...+++...#
+   12  #---+++...#
+10-11  #...+++...#
+    9  #---+++...#
+  7-8  #...+++...#
+    6  #---+++...#
+  4-5  #...+++...#
+    3  .---+++....
+  1-2  ....+++....
+    0  ###########
+```
+
+**Shared Water × 2.** In the 54 free Dunes columns at 1294–1347, one still spring per 27. The first begins at 1294, the second at 1321. In each leave a packed bed at 418 and sides at 11 and 15 through 420. Water at local 12–14, rows 419–420. Palms 7 high at 9 and 17. No moving liquid, fishing or sandstorm here. The 12 columns each side of each spring give two adjacent fixed places, 27 × 24, rows 417–440. The Bright truce holds through the join. Test approach from outside, breaking the peace and leaving at Dim. No chest in either. Keep [Old Sandglass’s dry hollow](ticket-side-drawings.md) dry, outside both. **Game Designer** to confirm the two small springs instead of imposing a truce on 3o.
+
+**Tucked-In Tomb × 1.** Between the pools let the pillow door show over the sand. From x 1313–1328 add one step at 421, then 1315–1326 at 422 and 1317–1324 at 423. These are packed, with the shaft through 1314–1317 covered by Platforms flush to each step. Keep the palms outside the steps. Go down from the pillow door to the [old burrow](ticket-great-places.md), its unflipped stamp at 1302, local floor 0 at 386. Reuse its one tomb, x 1318–1341, y 391–400, and its chest. Only the burial room is the fixed land. Join from below the steps into the old stair at local 12–15. Keep the through burrow at 386 and its way down at 1320–1323 to 350. No second tomb or chest.
+
+LD lever trial. The stamp’s interior is x 1320–1339. Add a Platform gallery across 1320–1339 at 395. Jump onto it from floor 392 at 1320–1323. A lever at (1323,396) swaps two 2 × 2 masses of packed sand between pockets above and below. In state A occupy x 1325–1326 on 396–397 and 1334–1335 on 393–394. In B exchange the two x ranges. Leave room to walk round on either tier. Leave the cut-stone dais on the floor, drop through the gallery onto it between the two pockets and jump back onto the gallery to pass a lower obstruction. Keep the lever reachable on both, the chest at 1338 clear and no loose sand above a route. Wait for clear pockets before moving. Keep the tomb’s old contents until **Second Step** is due in step 6 (Q10). **Game Designer** to confirm the angle of the lever and whether the open door should reveal an extra find. Assume none.
+
+**Stopped Shrine × 2.** Origins (422,248) and (1380,138), green hollows in the Caverns. `|` ray, `K` Kneeler. Through walk at local 2. A bow at 9 lets you pass on the floor. A ledge over the head lets you come back even if you woke the guard. Halve falling speed only in the ray. One figure’s hand at 17,3, one tool per eligible character, no extra orb roll. No second tool from the Shrine Guard.
+
+```text shrine 28x16
+14-15  ############################
+10-13  ..............||||..........
+    9  .........o....|o||..........
+  6-8  ..............||||..........
+    5  ........-------|||..........
+  3-4  ...........KK.||||..........
+  0-2  ############################
+```
+
+**Hanging Rain × 1.** (1902,138), 40 × 26. Walk straight over the painted bottomless pool on the arrows of rain `-`, one-way like Platforms. Light on the steps, no liquid or transmutation. Climb to the floating hatbox. No weather falls inside.
+
+```text rain 40x26
+24-25  ........................................
+   23  ....................o...................
+   22  ........................................
+   21  ..........................c.............
+   20  ........................------..........
+18-19  ........................................
+   17  ....................------..............
+15-16  ........................................
+   14  ................------..................
+12-13  ........................................
+   11  ............------......................
+ 9-10  ........................................
+    8  ........------..........................
+  6-7  ........................................
+    5  ....------..............................
+  3-4  ........................................
+    2  ######----------------------------######
+  0-1  ########################################
+```
+
+**The Webs × 1.** At (620,248), 40 × 20. Level floor 250, two side doors to the road. `W` a real thread anchor and web that holds the unwary. `c` wrapped bundle at the upper landing. The through walker stays below the strands. Test a thread from a step, a cut web and the first step beyond the last strand. Leave a safe return on the opposite side.
+
+```text webs 40x20
+18-19  ########################################
+16-17  ............W......W......W.............
+   15  ............W......W.c....W.............
+   14  ..------------------------------------..
+12-13  ............W......W......W.............
+   11  ..-------...W......W......W....-------..
+ 9-10  ............W......W......W.............
+    8  ..-------...W......W......W....-------..
+  6-7  ........................................
+    5  ..-------......................-------..
+  3-4  ........................................
+  0-2  ########################################
+```
+
+Check the [small land chest list](lands-table.md) once per source. Reserve the Rain hatbox and Webs bundle even before their cards are available. **Game Designer** to reconcile the Rain’s *Night Light* with the old hatbox’s *Drinking Straw*. Use the newer list and never pay both. Keep the old Shrine tool condition.
+
+### Four rooms along the way · 3c, 3A.2a
+
+These are rooms on the routes, with [their own finds](places-two.md). They do not create four more lands. The first three have shell 2, floor at local 2, three-high side doors with the named road as floor. Use the exact outer limits below. Across either door the road floor continues. Leave the central three rows over it clear of solid Blocks. A ceiling light is hung, never a Block in the way.
+
+| Room | x | y | Inside and find |
+|---|---|---|---|
+| Dark Square | 716–769 | 348–369 | City. 50 × 18. One bare hook at (743,355) over the street, wick 1 on it. Reach from a six-wide step at 740–745 on 353. No owl here |
+| Sunk Ballroom | 1038–1085 | 348–375 | City. 44 × 24. Chandeliers at 1046, 1058, 1070, 1080 on 357. Steps five wide centred under each at 353. Music box at 1060,351 and music chest at 1076,351. Keep Shadow Show. No Stand-in |
+| Glass Cave | 1150–1189 | 248–267 | Caverns. 36 × 16. Crystal hooks at 1156, 1162, 1168, 1174 and 1180 on 256. First test the quicker swing. Chime Mite overhead. Crystal case at 1184,251 gives the Gem Lamp by seed |
+| Great Pipe | 816–835 | 140–256 | Caverns. Hollow at 818–833. Walk on the upper road at 250 on Platforms. Drop at 818–825. Platforms 828–833 every 3 from 143 to 248 inclusive, hooks at 827 every 6 from 145 through 247. Keep the lower road across the bottom, grating box at 821,141 for Door Hook |
+
+A drawn Meadow shaft whose last run would strike the Square or Ballroom turns at floor 382. Cut to the nearer outside four columns as for the ice hall. The drift stays below Crumb’s pocket. Check entry to both doors and back before placing any furniture. For 3L put Dot’s heap above the City near the east way down, **six columns inside the start flat’s eastern end** (old 414 after the same translation), on 421. Give the first delivery an ordinary inhabited door 150 or more away in another land when available. Never move that door to satisfy the job.
+
+### Five families, six devices · 3C.1–6
+
+One of each trial below. No traps within 40 of either possible start, on a required landing, or in a prize nook. Use [the warnings and numbers](living-world.md#the-traps-in-numbers), the glint even in darkness and the hammer from the quiet side. Keep the sound but let a player who cannot hear see the whole warning. A Guest arriving mid-warning sees the time left. Two feet in one tick start one attack. Limit one activation to 60% of full health.
+
+LD. Each drawing uses the named origin. Join a side room from **both** ends by three-high ways along the floor to the two nearest shafts bracketing it. In the City take the cellar ways at 306 to 700 and 900. Route round any chamber. At the weight take the left way at 181, the right at 178, to 1100 and 1300. The plate and mine share the existing road. Keep a level alternative on the road above or below. A trap’s visible mark is its real position. `-` is always optional height, never a solid shield. Test both directions and turn the firing direction with the drawing.
+
+**1 and 2a · Pin organ and Trip thread.** City cellar at (746,306). `P` organ, `t` endpoints in a door frame seen edge on, `:` the thread. The floor remains walkable. Move from the dark end to the second rung before setting it off.
+
+```text pins 28x11
+ 7-10  ............................
+    6  .......---------............
+    5  ............................
+    4  ...........t................
+    3  .....------:-------.........
+    2  ...........:................
+    1  ....P......t................
+    0  ############################
+```
+
+The thread spans 3 vertically, resets after 1 s. Five pins fly right through 5–16 at row 1, speed 16, after the red key turns for 0.6 s. Organ resets in 2 s. Crossing high above the top endpoint avoids the trigger. From 11 jump onto the first Platforms at 10 or 12. Try the organ alone, then pull the thread twice during cooldown. No extra shot. Hammer it from 3.
+
+**2b · Spring plate.** Caverns at (958,250), off the upper road on a widened stretch. `p` raised brass. Leave a full jump over it. The click gives 0.5 s to step aside. If late, land on the side shelf. Test a small Mob too.
+
+```text spring 24x14
+ 7-13  ........................
+    6  .....-----...-----......
+  4-5  ........................
+    3  .-------........-------.
+    2  ........................
+    1  ...........p............
+    0  ########################
+```
+
+Throw 8 up with 11–12 clear through row 11. A second test turns the plate to throw 10 right to 21. Leave the landing solid underfoot. Small Mob down for 1 s. Reset 2 s. Stand at 10 to lift the plate.
+
+**3 · Hour weight.** Lower Caverns at (1200,178). `H` spans 3 × 3, `|` the last links of the chain. Step back under the left shelf at the rattle. Jump onto the right shelf if coming uphill. A climb on each side leads to the high walk.
+
+```text weight 32x17
+13-16  ................................
+   12  ...-----------------------......
+   11  ............|...................
+   10  ...........HHH..................
+    9  ...------..HHH.......------.....
+    8  ...........HHH..................
+    7  ................................
+    6  ...------............------.....
+    5  ................................
+    4  ...........................##...
+    3  #############........------##...
+    2  #################..........##-..
+    1  #####################......##...
+    0  ################################
+```
+
+On stepping under 11–13 the chain shakes 0.9 s. Drop at 20, roll right at 10. The wall at 27 stops it before the way out. Use the upper walk to pass the stopped weight and drop on the far side. Make the right door at floor 0 and left at 3. Pick it up once it lies still. No crushed wall or second fall.
+
+**4 · Steam valve.** Wheelhouse, use the clear ground below the moving ledge. Origin (946,350). `v` brass nozzle, `:` the six cells of steam when live. The drawing is a detail of the ground and jet only.
+
+```text steam 20x8
+  2-7  ....................
+    1  .....v::::::........
+    0  ####################
+```
+
+Enter 6–11. Wisps and a whistle for 0.7 s. Jump back over the nozzle or run out past 11. The belt of steam lasts 1.5 s, pushes six right, ends at worst at 17. Apply Wet now without liquid. Reset 4 s. Approach from 4 to take it. For a fixed upper escape use the wheel teeth or stop at 12 until it goes quiet.
+
+**5 · Popper mine.** Lower Caverns, (1540,140). `m` fuse above natural ground, hardness at most 2. The road uses floor 0. Keep three more solid rows below it. Reach the upper walk from either end. No prize inside the blast.
+
+```text mine 24x9
+  4-8  ........................
+    3  ....----------------....
+    2  ........................
+    1  ...........m............
+    0  ########################
+```
+
+The fuse gives 0.9 s. Step back to 8 or on to 14, outside radius 2.5. Hold the three by three test square at 10–12, rows 0–2, centred on the mine. Only eligible natural cells go. Recheck with a placed Block, a hard Block and a frame instead. Cross the three-wide hole and climb back from it. Disarm from the side before triggering. Once fired the mine is gone.
+
+**Open · Game Designer.** The placement trials use feet on the plate or mine, crossing the thread, stepping under the weight and entering the valve’s stripe. Confirm those triggers, pickup sides and the weight’s first roll. Keep each warning and cooldown from the table.
+
+### The two outdoor fights · 3k, 3l, 3m–p, 3R
+
+**Tall Goodnight, 3k.** In the enlarged dark wood put this at its first column, y 421. Three rows of soft floor at 418–420. Follow [the measured room](boss-rooms.md#tall-goodnight). `!` non-solid post, `#` stump. Apply after the dead tree wakes. Before that keep the dead tree in the middle ten, branches removable, and place the five posts already. Move the tree’s two temporary hooks aside if a post shares their Spot. No second owl in the Dark Square.
+
+```text owl 50x18
+ 6-17  ..................................................
+    5  .....o.........o.........o.........o.........o....
+  3-4  .....!.........!.........!.........!.........!....
+    2  .....!.........!.------..!......------.......!....
+  0-1  .....!...##....!.........!...##....!...##....!....
+```
+
+Every lamp reaches 5 when lit, so neighbouring circles just meet. Remove the middle light and test a dark gap. The stumps block Wingbeat, a lamp can be held, every stump can be jumped. Try pre-wake in daylight, the fifth light at night and the safe wood after victory. **Game Designer** to settle the boughs. The room table puts them at 2 although the prose puts them above Glide. Use the measured Platforms and let Glide pass through.
+
+**Neverback, 3l.** Reuse the [72-wide run](ticket-side-drawings.md) once, exactly as built, including both clefts. From the piece’s left take 6–65 for the 60 × 18 fight, open at 421–438. The 6 × 6 mouths stay clear. Four layers of packed sand 417–420, frame 415–416. Sign hook offsets **13, 28, 43, 58** from the piece start at 428 before its local flip. In addition to the World mirror respect the piece flip. Test a two-deep hole in 17–18, then 17–19, then the Firm wall two high. Never let a descending shaft pierce the frame. The rider alone follows the sign underneath for First 27. The return stroke needs no tunnel. First 32 can use the same fixed hook above ground for 5 s. Sign rides give no reading credit.
+
+**Other step 2 fights.** For the Hedgehog (3m) flatten the old 344–373 stretch at 420 before translation. Keep soft soil two deep, with the 12-column hedge at old 346–357, gate on the right, and ten rows clear above the hedge. Keep the near shaft passable on Platforms in the remaining columns. If a cottage occupies 344–359, choose a layout with that gap free before widening. Preserve all three cottages. Carry the fall’s 64 columns and clear, hookless ringing field (3n), the slope with the dry hollow and 20 overhead (3o), and the ordinary stone inside the Mother Lode (3p). The [Meadow](ticket-meadow.md), [side](ticket-side-drawings.md) and [great place](ticket-great-places.md) stamps supply their coordinates. Test that the two new border oaks, two pools and all new shafts miss their footprints.
+
+### Signs and the walk back · 3A.3, 3B, 3L, 3M
+
+A sign is a passable 1 × 2 at its foot, one permanent identity for the World, readable from either side. Keep its face and its arrow distinct from a hook. Mirror the arrow. **Writer** owns words. Keep the same sign on reread, save, late join and after a job. Reading the same one twice is one towards Dot’s two unread signs.
+
+| Feet | What it points to |
+|---|---|
+| (682,421), (1107,421) | Snow and sand at the two outer doorways of the House Oaks, the old two Meadow signs |
+| (471,421), (1346,421) | Orchard and Big Green |
+| (1654,421), (1864,421) | The buried town and the far Shore |
+| (414,251), (1372,141) | The two rays at the Shrines |
+| (332,191), (1510,191) | The two cap forests |
+| (907,351), (1105,351) | The Wheelhouse and the way back into the City |
+
+Map only what the player discovers under Q3. Keep sign identities distinct from pins. Leave five unlit street lamps at 790, 810, 830, 850, 870 on floor 350 for the first job. If a descent lands there move that lamp to the first clear column within 5, left first. No free quest credit from the owl lamps staying lit.
+
+### Keeping the next doors clear · 3a.3, 3b
+
+LD. Carry forward the [old reservations](places-two.md#the-reserved-rectangles) in these boxes. Give each underground box an approach from the closest road to its left side, feet at bottom + 3 unless a height is named. End a four-wide stair **outside** the wall. The door is a mark in the Plan until its step. Pass a surface box at 420, a street through its shell at 421–423 where needed. The High Islands and sky take their own later climbs. Check reach to their foot from the ground now, the [chime rope](places-two.md#how-the-awkward-ones-work) on a test copy.
+
+| Kept for later | Left | Bottom | Width | Height |
+|---|---|---|---|---|
+| Long Shore sea | 4 | 395 | 140 | 50 |
+| Sea Gate | 1930 | 400 | 34 | 46 |
+| Library | 160 | 238 | 80 | 230 |
+| Reading room inside it | 180 | 270 | 28 | 46 |
+| Front steps within the Library frontage | 188 | 419 | 44 | 24 |
+| Loading ramp | 248 | 420 | 24 | 10 |
+| Fairground | 1420 | 419 | 54 | 20 |
+| Glass hall | 1520 | 360 | 54 | 48 |
+| Exchange | 542 | 270 | 40 | 26 |
+| Stitch hall | 936 | 294 | 36 | 24 |
+| Press hall | 1200 | 270 | 40 | 24 |
+| Heartworks tower room | 996 | 274 | 40 | 26 |
+| Cistern tank | 1330 | 194 | 39 | 20 |
+| Star Machine | 1720 | 158 | 80 | 80 |
+| Windy rods | 460 | 490 | 44 | 26 |
+| First tower | 218 | 484 | 64 | 44 |
+| Half tower | 718 | 484 | 64 | 44 |
+| Third tower | 1218 | 484 | 64 | 44 |
+| Hour tower | 1718 | 484 | 64 | 44 |
+| Great Clock | 978 | 554 | 44 | 28 |
+| All About Me | 1050 | 544 | 52 | 52 |
+
+The sea and Sea Gate stand in dry ground. Keep a pier through each. Put the Library’s entrance on the street and the reading stair inside. Drop the Caverns road just here to floor 228 between shafts 152–155 and 244–247. For the LD trial the three Works halls are the Exchange, Stitch and Press spaces. The old Candle hall’s occupant moved to the Meadow. No duplicate Gulp, owl, Wick or Sun room. Keep the new [Black Above](lands-fit.md#depth) position for All About Me. **Producer** to confirm the nested frontage and which of the old Works spaces the later machine sheets still want. Leave all three free.
+
+For the Tank keep the outer two cells of each side and bottom solid. Leave the 35 × 16 inside clear. Record a dry fill at y 207 inclusive, steps along the inner five columns on each side at 198, 201, 204, 207 and 210. Approach above the line, feet 211 into the top of the stair. No door below water. As with the lake, fill only on a copy. Keep the future shell’s top two rows except for the four-column exit over the left stair.
+
+### Nooks and checks for the maker · 3A.2a–c, 3a, 3b
+
+One possible draw, **targets for the search**, in order. Keep [the horizontal windows and separations](places-two.md#the-rare-finds). Translate the old surface cellar rows by −30 to 395–415. The other ranges already fit. The first wick stays in the Dark Square.
+
+| What | Feet (x,y) |
+|---|---|
+| Flames 1–2 | (700,400) (1150,400) |
+| Flames 3–6 | (540,351) (854,351) (1310,351) (1470,351) |
+| Flames 7–12 | (282,141) (480,141) (870,141) (1120,141) (1460,141) (1830,141) |
+| Rare 1–2 | (620,400) (1620,400) |
+| Rare 3–6 | (460,351) (1006,351) (1390,351) (1790,351) |
+| Rare 7–10 | (378,141) (954,141) (1260,141) (1620,141) |
+| Wick 2 | (1970,141) |
+
+Each target is the left foot of a **four-wide, three-high nook** with firm floor. Leave its mouth open to the way. When on a road keep it at the back of an alcove three steps above the walk if a body would block passage. From an upper cellar use a short drift to a surface shaft, going around the pocket and avoiding loose ground. Reject a candidate if the way or nook would cut any stamp, shaft or reserved space, or anything could fall onto it. Try remaining Spots in that window by Manhattan distance from the target, then lower row, then smaller unmirrored x. Back up one choice if stuck. If the attempt fails, reject the attempt. Never shrink a clearance. Mirror after selection.
+
+| Check | What must hold after the last stamp |
+|---|---|
+| C26–27, C32 | Exact cover 0–1999. Reverse twice gives every Spot and door back. One of each named stamp except the stated repeats. No overlaps except written nesting, roads at doors and deliberate connections. At least eight clear columns or rows between unrelated later boxes. A return walk across the surface in both directions |
+| C28–29 | Start with one body, no thread. Reach each active door and its prize and return, also along the lower walk. Allow the stage pick to reach reserved doors and deep finds. Refuse one harder Block and try again. No other land needs Leaf Deep to finish. Keep both ways out of the City and at least one way below 70 |
+| C30, C31, C44, C56, C60 | No initial sickness within 60 or trap within 40 of start. At least 700 of each ordinary mined metal in its depth. Twelve silver root veins of three in the Big Green, each with 40 root soil, 8 apart. Ember in 8–55 or 63–69, 30 veins of 4–6, at least 8 apart and 8 from reservations, 8, 7, 7, 8 by quarter. Keep the [later materials](places-two.md#what-the-main-road-needs-from-an-old-world), including magnet iron under the short Shore. Check refused picks before any early reward |
+| C33–34 | Fill every dry outline on a copy. Walls hold at the recorded line. Open one side and ensure it fails. Any depth over 3 has an exit. Doors, street, Caverns roads and boss approaches stay dry |
+| C57, C59 | 12 flames only, ten rare finds, two wicks. Keep each nook over 20 from kept boxes. Any two flames differ by at least 150 columns **or** 80 rows. Two rare finds including wick 2 need 150 **or** 60. Between groups require 60 **or** 40. First six flames and first six rare finds without digging. Others with stage 3 tools at most |
+| C66–67 | Keep the old side-road margins wherever that land is meant to hold, including 330 snow or sand and 220 Meadow soil in its burrows. Test from the actual standing Spot. Check all five [great places](ticket-great-places.md) at their new heights. No extra room replaces an old find |
+| 3S, 3B | Run the same seed and attempt twice and compare by Spot. For seeds 1–100 also force each mirror. Join a Guest while four players stand in four different lands. Compare the actual ground and Plan on return, including changed floors, a dug vein, an open tomb and an occupied tree |
+
+The tests above belong to the maker. Paper checks cannot measure making time, movement, a network visit or whether a route feels good. **Lead Programmer** owns those measurements and **QA** the play verdict.
+
+### What I checked on paper
+
+Python read the 20 drawings back from this sheet, expanding the row ranges. All widths and heights passed. The eleven bands cover exactly 2,000 columns in both orders. I checked the 21 later boxes against one another and the named underground rooms, and the 23 nook targets against the distance rules and those boxes. These are candidate positions. A seed’s own shaft can still require a move.
+
+For local walks I tried adjacent columns and rises or drops up to 3, checking space above the body and treating Platforms as one-way. I repeated the walks on the reflected grids. That included all 16 soft patch states, the two edible floors disappearing one at a time, the chest with no cap launches, both ways up the fighting oak, the original tomb with each sand setting and the walk over a stopped weight. The finished room has 50 interior Spots. A flood held in the basin, Tank and both lake pools. The pools joined through the cut. Both deliberate holes in the basin leaked.
+
+These checks used the drawings, not a generated World. The clock ledge, bounce, falling leaves, timed dodges, multiplayer travel and the seed run above still need the game or its rules.
