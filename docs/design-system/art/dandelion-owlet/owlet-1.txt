@@ -1,0 +1,19 @@
+Hand-drawn 2D side-view game sprite parts sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024 pixels, eight completely separated pieces with at least 55 pixels of empty solid #ff00ff magenta between every piece and around all edges, facing right, no text, no labels, no ground, no cast shadow on the magenta background.
+
+Subject: multi-part creature sheet for a strange, charming, nocturnal meadow owl made from a living dandelion clock (the puff ball is large and round; the wings are broad saw-toothed dandelion leaves, NEVER bird feathers; the eyes are plain dark round eyes in a pale puff, NEVER white eyes in a dark mask):
+- Top left (about 430 x 430 px): THE FULL DANDELION SEED-PUFF HEAD ALONE — a large, nearly perfect round ball of soft pale warm-cream dandelion fluff with delicate uneven tufted seed-notches clustered subtly around the outer rim, a cool dusty pale-sage shadow crescent cupping its lower back half (so the pale puff holds cleanly against evening sky), and two simple expressive DARK round eyes set near the right-facing front with a tiny blunt dark-green seed-beak between them (plain dark eyes only, NEVER white eyes in a dark face).
+- Top centre (about 230 x 260 px): THE BALD SEEDLESS BODY ALONE — the tiny, shy, naked dark olive-green dandelion seed-head calyx left behind when all the fluff blows away, dotted with a few subtle pale seed-pits on its little round crown and two oversized plain dark round eyes looking sheepishly right.
+- Top right (about 240 x 320 px): THE CLOSED DAYTIME BUD ALONE — a closed green dandelion flower bud sitting upright on a short curved green stem with curled leafy bracts at its base (sleeps disguised among real meadow dandelions by day).
+- Middle/bottom left (about 440 x 290 px): RAISED LEAF WING (`wing-up`) — one broad, bold, deeply saw-toothed dark-meadow-green dandelion leaf shaped as an outstretched raised wing, broad dark underside shadow and one restrained lit upper midrib vein (heavy flat leaf silhouette like a broad oak leaf, NOT dainty bird feathers).
+- Middle/bottom centre (about 440 x 260 px): SWEPT-DOWN LEAF WING (`wing-down`) — one broad, deeply saw-toothed dark-meadow-green dandelion leaf swept downward and back for the dive/swoop stroke.
+- Bottom right, three separate small pieces (well spaced >= 55 px apart):
+  1. ROOT CLAWS (`claws`, about 190 x 190 px): one pair of crooked weathered dark-brown knotted root talons with only three gnarled uneven root toes reaching forward for the swoop.
+  2. SEED 1 (about 100 x 140 px): one single tiny floating pale-cream dandelion parachute seed (tiny dark brown seed-nut hanging on a thin stalk under a delicate pale tuft).
+  3. SEED 2 (about 95 x 135 px): a second tiny floating pale-cream dandelion parachute seed tilted slightly at a different angle.
+
+Visual style (strict — calm flat 2D hand-drawn art that needs no later flattening):
+- Crisp dark blue-black (#0b111b) hand-inked outlines around every piece (including around the pale dandelion puff so it holds clearly against bright dusk sky), heavier on undersides and tapering gently on lit turns.
+- Broad, quiet, flat matte local fills: at least two-thirds of the seed puff and leaf planes must stay smooth and unmarked.
+- One decisive shadow shape and one restrained upper-left light plane per form.
+- STRICTLY NO glossy bevels, NO shiny specular dots, NO busy stippling or fuzzy airbrush glow, NO painterly clutter.
+- Muted earthy colour restraint: pale warm-cream puff with cool pale-sage shadow, deep olive-meadow green dandelion leaves and calyx, dark weathered brown root claws. STRICTLY NO bright red, bright orange, bright pink, bright violet, or neon hues anywhere (apart from the pure #ff00ff magenta background).
