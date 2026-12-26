@@ -233,3 +233,105 @@ At **(1520,166)**. `s` three diggable stone columns. All else in the shell holds
 At equal fill heights the two pools stay separate. Cut a two-high passage at local 50–52 on rows 6–7 in the copy. They join without leaking out. No flowing water, One by One, sixtieth fish, fight or prize here in step 3. No road depends on swimming.
 
 **Open · Game Designer.** The height of 8 and the launch speed are for measuring. Confirm the arc with the Lead and test that the four-wide shelf can be hit with movement alone at normal speed. Keep the climbable way round even if the height changes.
+
+## 4. The roofs in the leaves · 3i, 3q, 3r
+
+Run from the Big Green towards the far Shore. First a roof breaks the surface, then a whole chimney. Stop at the next bench and sink. From below you see that the bench is on somebody’s back.
+
+**LD · 220 columns.** Use x from 1648 in this section. Rows are World rows except inside a drawing. Keep the layer from 397 through 420 deep leaves in the hollows, with leaf soil below down to 300, except the named cuts. Keep the eight-column joins clear of projections. The slope of the upper walk is zero apart from the two roof steps.
+
+| x | Width | What holds the feet |
+|---|---|---|
+| 0–11 | 12 | Firm bank, top 420 |
+| 12–49 | 38 | First hollow. Roof at 20–29, chimney at 26–27. Treetop at 40–45 |
+| 50–97 | 48 | Old Rustle. Level leaves, no tree, hook, roof or chimney in the lift |
+| 98–137 | 40 | Second hollow. Roof at 108–117, chimney at 110–111. Treetop at 126–131 |
+| 138–191 | 54 | Firm leaf soil at 420 under Wrong Way Up. No deep leaves on the fighting floor |
+| 192–211 | 20 | Last hollow. Treetop at 198–203 |
+| 212–219 | 8 | Firm bank to the Shore |
+
+Each roof is two solid timber rows 420–421, its chimney brick 422–423. Jump it from either side. No rise above 3. The crowns project to 426, twigs to 428. Only their centre-left hook at 426 is real. Trunks and roofs behind the ones drawn are picture only. The room on the oak replaces neither a roof nor a cellar.
+
+### Below the surface · 3i.1–4
+
+Repeat this section at **x 16 and 104**, y 402. `l` deep leaf, `w` timber, `b` brick. The first chimney is drawn. For the second reflect the drawing in its own 18 columns before the World mirror. Both open at the bottom to the same tunnel.
+
+```text roof 18x23
+   22  ..................
+20-21  ..........bb......
+   19  ....wwwwwwwwww....
+   18  llllwwwwwwwwwwllll
+16-17  llll..........llll
+   15  llll...----...llll
+13-14  llll..........llll
+   12  llll...----...llll
+10-11  llll..........llll
+    9  llll...----...llll
+  7-8  llll..........llll
+    6  llll...----...llll
+  4-5  lllllll....lllllll
+    3  lllllll----lllllll
+  1-2  lllllll....lllllll
+    0  lllllll----lllllll
+```
+
+- Make a walk at 396, x 8–215. Rows 397–401 are clear along it. At the ends and in the middle give it stairs back to 420 at 8–11, 132–135 and 212–215. Keep the bank stairs open, with a Platform top. At 132–135 the top three rows are leaves. Swim up or run across them. Continue the stairs down to the road at 350 at x 8–11 and 212–215. Add steps at 399 under both roof ladders. From either side of a roof one can swim round the eaves or drop through the leaves to the walk.
+- Under each roof open a cellar x 16–33 or 104–121, floor 381, air 382–390. Continue its middle four columns, 23–26 or 111–114, up through 396, Platforms every three. The first has a heap at (19,382). Put the leaf chest at (117,382) in the second, **Copper Edge** with 3Q. Let Walking Larder move the full 18. Light the stairs with amber windows in the back wall. No solid steps in front of a chest.
+- At the bottom of a hollow, after falling into air, stand on 396. No damage from breathing in leaves. Test a Mob above and a player submerged, then reverse them. Sight breaks both ways. A friend still sees the flame. Under [rain and the storm](lands-table.md), test half sink speed, then sight 8 and stationary support in the storm. Leave the two end stairs clear in either weather. When testing land counts use 299 then 300 real leaves or leaf soil, no fixed Leaf Deep rectangle over the whole strip.
+
+### The bench rises · 3q
+
+At **(1698,397)** reserve the whole 48 × 24 bed, and air 421–440 above it. The clear lower walk passes **under** the bed. Cut a viewing tunnel through the bottom five rows as above. The 19 rows of leaves left in place are the blanket. From the tunnel see the bench from underneath. In the drawing `l` is the top six rows of the bed, `a` antler, `r` rake and `b` bench. These last three are example warning positions, passable and absent at rest.
+
+```text rustle 48x12
+10-11  ................................................
+    9  ......aaa.......................................
+    8  ......aaa...........................rrrrr.......
+  6-7  ......aaa............bbbbbb.........rrrrr.......
+  0-5  llllllllllllllllllllllllllllllllllllllllllllllll
+```
+
+LD for a first test, raise the visible surface up to 3, taking riders with it. Leave the bottom of the bed in place. No dig or loss can turn an empty Spot into a permanent leaf. Drop the lift on loss, leaving the current holes. Test a friend below, one standing at the edge, and an empty column through the bed. No ceiling hit and no way home cut.
+
+### Wrong Way Up · 3r
+
+Inside **(1786,421)** through **(1839,450)**, 54 × 30, level ground immediately below. Leave this strip open to walk when asleep. The first two phases use the whole width. The following is the oak at rest for the **last** climb, centred on local 26–27. Branches and root hooks come with the oak, never with the ground. `d` cellar door handle, `s` stove to use, `-` one-way bough or landing. Keep the rest of the tree behind the walker. The bottom line is air above 420.
+
+```text oakfight 54x30
+   29  ......................................................
+   28  ..........................o...........................
+25-27  ......................................................
+   24  .........................d..s.........................
+   23  .................o------------------o.................
+21-22  ......................................................
+   20  ..................------......------..................
+18-19  ......................................................
+   17  .................o------......------o.................
+15-16  ......................................................
+   14  ..................------......------..................
+12-13  ......................................................
+   11  .................o------......------o.................
+ 9-10  ......................................................
+    8  ..................------......------..................
+  6-7  ......................................................
+    5  .................o------......------o.................
+  3-4  ......................................................
+    2  ..................------......------..................
+  0-1  ......................................................
+```
+
+Climb from either side. A player at 23 holds the door at 25 from the same shelf. A second uses the stove from 29. For a solo test release, move five columns to 28, use the stove. No jump, blind shot or second controller. Keep an unobstructed 18-wide shelf and six clear rows above. A fall from either flank ends on the walk. Never rotate a solid floor through the party.
+
+**When the tree turns over.** Wait until the landing is clear as for [the house](crooked-house.md). Release holds. Remove the fight-only oak. At x 21–32 in the arena place this 12 × 7 at World row **426**. Use timber for `w`, real Doors for `D`, Lamp, Table and Chair for `L TT C`. Built timber back wall over every inside Spot.
+
+```text treeroom 12x7
+    6  wwwwwwwwwwww
+  3-5  w..........w
+    2  D..........D
+    1  D..LTTC....D
+    0  wwwwwwwwwwww
+```
+
+Reach either Door by branches in 15–20 and 33–38 at 423 and 426. The lowest timber is six above the ground. The whole walk remains open underneath. End the boss reservation before 2F checks the room. Each Door encloses the same **50** Spots, ten wide and five high. Apply the usual safety check within 12. Save the change once, including a pending landing. Leave player edits alone after that. A repeat fight must never consume the home.
+
+**Open · Game Designer.** Set the running threshold, swimming speed, Old Rustle’s lift and the solo door time. LD test with full run versus stopped, 3 up and 2 s to use the stove. Confirm the repeat fight with a Resident upstairs. Until decided keep the occupied tree out of the repeat stamp and test repeat combat separately. The win, both doors and the through route can be checked now.
