@@ -114,7 +114,9 @@ namespace Lantern.Rules
                     // The maker of a World sets these. What only players put down is put down here as they do it, so that
                     // they can take it back, and so that the chest holds what they put in.
                     bool isOfTheWorld = kind == ObjectKind.Start || kind == ObjectKind.Lamp || kind == ObjectKind.Hook || kind == ObjectKind.Tree;
-                    objects.Put(isOfTheWorld ? new WorldObject(kind, corner, height) : new WorldObject(type.Item, corner));
+                    // Only a tree has a height of its own.
+                    objects.Put(!isOfTheWorld ? new WorldObject(type.Item, corner)
+                        : new WorldObject(kind, corner, kind == ObjectKind.Tree ? height : 1));
                 }
         }
 
