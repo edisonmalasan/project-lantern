@@ -88,13 +88,32 @@ namespace Lantern.Rules
         public double Duration { get; private set; }
 
         /// <summary>Where to start a push, only in the step this PC accepted the request. The Host has the last word.</summary>
-        public Spot? Push => Action is Deed.Place or Deed.Pick or Deed.TakeBack ? Target : null;
+        public Spot? Push => Picture.Push;
+
+        /// <summary>The same values the picture reads from a friend's hand.</summary>
+        public HandPicture Picture => new HandPicture(Action, Target, Second, Duration, Progress);
 
         /// <summary>
         /// Call it in every step. seconds: since the step before. others: all other players and Mobs near by, never null.
         /// It gives what this PC said no to at a press or at the end of a swing, for the line on the screen.
         /// </summary>
-        public Refusal Step(double seconds, HandInput input, Body player, IEnumerable<Body> others)
+        public Refusal Step(double seconds, HandInput input, Body player, IEnumerable<Body> others, double now)
+        {
+            HandPicture before = Picture;
+            Refusal answer = Act(seconds, input, player, others);
+            // now is network time at the end of this step. A push travels with the actual request.
+            if (Duration > 0)
+            {
+                if (before.Action != Action || before.Target != Target || before.Second != Second
+                    || before.Duration != Duration || before.Progress == 1)
+                    guest.ShowSwing(new HandMotion(Action, Target.Value, Second, now - Duration * Progress, Duration), player);
+            }
+            else if (before.Duration > 0)
+                guest.ShowSwing(null, player);
+            return answer;
+        }
+
+        private Refusal Act(double seconds, HandInput input, Body player, IEnumerable<Body> others)
         {
             bool pressed = input.Use && !wasDown;
             wasDown = input.Use;
@@ -245,14 +264,15 @@ namespace Lantern.Rules
 
         // ---- The tools
 
+        /// <summary>The numbers travel with the picture. Never change one.</summary>
         public enum Deed
         {
-            None,
-            Place,
-            Dig,
-            Cut,
-            Pick,
-            TakeBack
+            None = 0,
+            Place = 1,
+            Dig = 2,
+            Cut = 3,
+            Pick = 4,
+            TakeBack = 5
         }
 
         private Refusal Work(double seconds, bool pressed, HandInput input, Body player)

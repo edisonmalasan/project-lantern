@@ -74,6 +74,9 @@ namespace Lantern.Rules
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
+            public double HandChanges = SavedUp * PressesASecond;
+            public HandMotion Swing;
+            public readonly Dictionary<Guest, HandMotion> WatchingHand = new Dictionary<Guest, HandMotion>();
             // The Version of their bag that they were told of.
             public int BagTold;
             // The Mobs they know, as they were told of them last, and when they may hear again where those are.
@@ -171,6 +174,7 @@ namespace Lantern.Rules
             {
                 double passed = Math.Max(0, now - Counted);
                 Counted = now;
+                HandChanges = Math.Min(SavedUp * PressesASecond, HandChanges + passed * PressesASecond);
                 Digging = Math.Min(SavedUp, Digging + passed);
                 Quick = Math.Min(SavedUp * QuickASecond, Quick + passed * QuickASecond);
                 Presses = Math.Min(SavedUp * PressesASecond, Presses + passed * PressesASecond);
@@ -343,6 +347,8 @@ namespace Lantern.Rules
             if (!guests.TryGetValue(player, out Guest guest))
                 return;
             guests.Remove(player);
+            foreach (Guest owner in guests.Values)
+                owner.WatchingHand.Remove(guest);
             StopWatching(guest);
             LeaveCamels(player);
             blocks.Forget(player);
@@ -462,6 +468,7 @@ namespace Lantern.Rules
             TellBossesHealth();
             TellWorn();
             TellDoors();
+            TellHands();
             foreach ((int player, Guest guest) in Players())
             {
                 TellBag(guest);
@@ -633,6 +640,12 @@ namespace Lantern.Rules
                 return;
             guest.LastRequest = number;
             guest.SaveUp(clock);
+            Body seen = guest.SeenNear(x, y, clock);
+            if (kind == MessageKind.SwingHand)
+            {
+                does(new Asked(player, guest, number, seen, x, y, false));
+                return;
+            }
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind) || closes;
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
@@ -647,7 +660,7 @@ namespace Lantern.Rules
                 guest.Presses--;
             // Every request knows how to say no to one that comes too fast. Whoever has fallen gets the same no.
             isTooFast |= !guest.Stands && !MayBeAskedFallen(kind) && !closes;
-            var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
+            var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
             if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
@@ -698,6 +711,11 @@ namespace Lantern.Rules
         {
             switch (kind)
             {
+                case MessageKind.SwingHand:
+                {
+                    HandMotion motion = HandMotion.Read(r);
+                    return asked => SwingHand(asked, motion);
+                }
                 case MessageKind.Dig:
                 {
                     Spot spot = Messages.ReadSpot(r);
@@ -1066,6 +1084,8 @@ namespace Lantern.Rules
                 asked.Bag.Use(place, thing);
             TellBag(asked.Guest, answer.Refusal);
             Tell(asked.Guest, answer);
+            if (answer.Refusal == Refusal.None)
+                TellPush(asked, WorldHand.Deed.Place, spot);
         }
 
         /// <summary>Whether this lies in that place of the bag, and is a Block that can have this shape.</summary>
@@ -1104,6 +1124,8 @@ namespace Lantern.Rules
             // Of a door or a wide thing they may have named any Spot. It belongs to the Chunk of its lowest left one.
             Spot spot = objects[request.Spot]?.Spot ?? request.Spot;
             ObjectAnswer answer = things.Decide(asked.Player, request, asked.Seen, OthersThan(asked.Guest), asked.Bag, asked.Guest.Who.Id);
+            if (answer.Refusal == Refusal.None && request.What is ObjectRequest.Wish.Place or ObjectRequest.Wish.Take)
+                TellPush(asked, request.What == ObjectRequest.Wish.Place ? WorldHand.Deed.Place : WorldHand.Deed.TakeBack, request.Spot);
             if (answer.Refusal == Refusal.None)
                 TellObjects(Chunk.Of(spot));
             Finish(asked, answer.Refusal);

@@ -1,0 +1,151 @@
+# U10. The hand seen on a friend's PC.
+
+[[break]]
+name = "friend: a start goes every step"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (before.Action != Action || before.Target != Target || before.Second != Second"
+new = "if (Duration > 0 || before.Target != Target || before.Second != Second"
+
+[[break]]
+name = "friend: losing the second Spot goes unreported"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = " || before.Second != Second"
+new = ""
+
+[[break]]
+name = "friend: a release goes unsaid"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "else if (before.Duration > 0)"
+new = "else if (before.Duration < 0)"
+
+[[break]]
+name = "friend: the first step does not count"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "now - Duration * Progress, Duration"
+new = "now, Duration"
+
+[[break]]
+name = "friend: the Host never spends a change"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "guest.HandChanges--;"
+new = "guest.HandChanges += 0;"
+
+[[break]]
+name = "friend: the Host accepts a made-up length"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "if (takes == swing.Duration)"
+new = "if (takes.HasValue)"
+
+[[break]]
+name = "friend: the slower second Block counts for nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "takes = Math.Max(takes.Value, other);"
+new = "takes = Math.Min(takes.Value, other);"
+
+[[break]]
+name = "friend: a cut never starts"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "if (tree == null || Rules.Gather.Of(tree.Kind)?.By != GatherBy.Axe"
+new = "if (tree == null || Rules.Gather.Of(tree.Kind)?.By == GatherBy.Axe"
+
+[[break]]
+name = "friend: the sender sees an echo"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "watcher != owner && watcher.Seen"
+new = "watcher.Seen"
+
+[[break]]
+name = "friend: far players hear too"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "&& MobSpawning.IsNear(here, there);"
+new = ";"
+
+[[break]]
+name = "friend: no further news on leaving sight"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "if (shown == before)"
+new = "if (shown == before || shown == null)"
+
+[[break]]
+name = "friend: the same swing is told over and over"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "if (shown == before)"
+new = "if (shown == null && before == null)"
+
+[[break]]
+name = "friend: a missing second Block does not end the picture"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = " || (swing.Second is Spot other && world[other].Kind == BlockKind.None)"
+new = ""
+
+[[break]]
+name = "friend: a missing first Block does not end the picture"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "!StillThere(swing) || "
+new = ""
+
+[[break]]
+name = "friend: a new watcher never sees the cut already under way"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "HandMotion shown = SeesHand(watcher, owner) ? owner.Swing : null;"
+new = "HandMotion shown = SeesHand(watcher, owner) && owner.Swing?.Start >= clock - 0.2 ? owner.Swing : null;"
+
+[[break]]
+name = "friend: the Host tells a refused push too"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (answer.Refusal == Refusal.None)\n                TellPush(asked, WorldHand.Deed.Place, spot);"
+new = "TellPush(asked, WorldHand.Deed.Place, spot);"
+
+[[break]]
+name = "friend: a back wall has no push"
+file = "game/Assets/Lantern/Rules/WorldHost.Walls.cs"
+old = "TellPush(asked, WorldHand.Deed.Place, spot);"
+new = "{ }"
+
+[[break]]
+name = "friend: a thing taken back looks like one placed"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "WorldHand.Deed.Place : WorldHand.Deed.TakeBack, request.Spot"
+new = "WorldHand.Deed.Place : WorldHand.Deed.Place, request.Spot"
+
+[[break]]
+name = "friend: a cut ends with a push"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = "if (refusal == Refusal.None && Rules.Gather.Of(saw).By != GatherBy.Axe)"
+new = "if (refusal == Refusal.None)"
+
+[[break]]
+name = "friend: a pick reaches nowhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = "TellPush(asked, WorldHand.Deed.Pick, spot);"
+new = "{ }"
+
+[[break]]
+name = "friend: the last push replaces one still to show"
+file = "game/Assets/Lantern/Rules/WorldGuest.Hands.cs"
+old = "hand.Pushes.Enqueue(motion);"
+new = "{ hand.Pushes.Clear(); hand.Pushes.Enqueue(motion); }"
+
+[[break]]
+name = "friend: a push stays in the picture"
+file = "game/Assets/Lantern/Rules/WorldGuest.Hands.cs"
+old = "hand.Pushes.Dequeue().At(now)"
+new = "hand.Pushes.Peek().At(now)"
+
+[[break]]
+name = "friend: the second Spot is lost"
+file = "game/Assets/Lantern/Rules/HandPicture.cs"
+old = "Second = second;\n            Duration = duration;"
+new = "Second = null;\n            Duration = duration;"
+
+[[break]]
+name = "friend: a delayed swing begins at zero"
+file = "game/Assets/Lantern/Rules/HandPicture.cs"
+old = "(now - Start) / Duration"
+new = "0"
+
+[[break]]
+name = "friend: the owner is told as somebody else"
+file = "game/Assets/Lantern/Rules/WorldGuest.Hands.cs"
+old = "(r.ReadInt32(), HandMotion.Read(r))"
+new = "(r.ReadInt32() + 1, HandMotion.Read(r))"
