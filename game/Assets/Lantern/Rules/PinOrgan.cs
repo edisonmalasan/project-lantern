@@ -139,7 +139,7 @@ namespace Lantern.Rules
         private readonly HashSet<Guid> hit = new HashSet<Guid>(), passing = new HashSet<Guid>();
 
         /// <summary>saved: what Save gave, for one that was at work. A launch that has happened does not happen again.</summary>
-        public PinOrgan(Spot at, bool facesRight, PinOrganState saved = default)
+        public PinOrgan(Spot at, bool facesRight, PinOrganState saved = default, bool wired = false)
         {
             At = at;
             FacesRight = facesRight;
@@ -151,6 +151,8 @@ namespace Lantern.Rules
             spent = saved.Spent;
             hit.UnionWith(saved.Hit);
         }
+
+        public bool Signal(Guid id) => false;
 
         public PinOrganState Save()
         {
