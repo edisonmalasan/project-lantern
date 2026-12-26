@@ -1,6 +1,6 @@
 # What the player sees in step 3
 
-For [The long way down](roadmap.md), from the Game Designer's `step-3.md` at `1a67efde`, especially section 2. These are wireframes. The geography, figures and numbers in a particular picture stand in for a game in progress. Nothing here has been played.
+For [The long way down](roadmap.md), from the Game Designer's `step-3.md` at `df0698da`, especially section 2. These are wireframes. The geography, figures and numbers in a particular picture stand in for a game in progress. Nothing here has been played.
 
 Keep the [display and safe areas](screens-two.md#1-the-display), [one button table](screens-two.md#7-every-button-in-one-table) and [drawing rules](../design-system/style.md#light-movement-and-screens). The measurements below are at 1920 × 1080. Scale the whole picture by ⅔ at 1280 × 720, including the 27 px minimum (18 there). The drawings use Georgia and Segoe UI until the game's type is in place. At 125% and 150% grow the letters first, wrap and give rows more height. Never shrink a line to fit. A thin frame at all four corners always says what a press will do.
 
@@ -29,13 +29,13 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 - A tap on a heading or name never falls through to the ground. A drag pans only, even if released on a lamp. For a still pointer use the quarter-second tap rule. Moving by a Spot with an arrow or a nudge can reach both outermost cells. No wrap at the edge.
 - When choosing headings, move the four corners there and show the switch and restore prompts. Strike through a hidden sign. Return to the same Spot after a switch, on moving the stick or on pointing back into the World. Your white arrow and the row of people stay. Selecting a hidden friend shows that kind again. Hide the cycling hint when alone. With long names show faces alone above and the whole selected name below.
-- Fit 2000 × 600 into 1800 × 540, from (60,230), or 1200 × 360 from (40,153) at 720p. Use the same scale both ways for old Worlds. Double it at each stop through 2×, 4×, 8×, 16×. Keep the chosen Spot under the pointer or frame where the edges permit. At large type put the legend and controls in two lines each and fit the World again in the space between. Keep the reason and Close on screen.
-- Spots count from the lower left. At fit, the centre of (x,y) is at (60 + (x + ½) × 0.9, 770 − (y + ½) × 0.9). Undo pan, scale and the inverted height before taking the cell under the cursor. Only accept points inside the map. A precise nudge selects the Spot even when two centres round to the same pixel. Sample the **same Spot** for its ink and hit test. At fit one pixel may span two Spots. Never blend known ground into an unseen neighbour. Zoom or nudge to separate them.
+- Use 2, 1 (default), ½ or ¼ Blocks per reference pixel. At the widest view centre the 2000 × 600 World in the 1800 × 540 viewport as a 1000 × 300 rectangle starting at (460,350). Scale all coordinates by ⅔ at 720p. Keep the chosen Spot under the pointer where edges permit. At large type reduce the viewport and allow panning. The map pictures illustrate layout only.
+- At the widest view centre (x,y) at (460 + (x + ½)/2, 650 − (y + ½)/2). Undo display scaling, pan, zoom and inverted height. Ignore margins. Choose the nearest visible mark within 12 reference pixels inclusive, tie by stable id. Otherwise floor each World coordinate. A nudge reaches individual Spots. Aggregate only seen cells in each 2 × 2. Never reveal a hidden icon.
 - Marks keep their size. At an edge move a mark inward and join it to its Spot with a hairline. Where marks touch, fan them apart the same way. If there is no room, show the first with a count. Space or stick press steps through **all** under the frame, then the ground. Show that hint in place of the friend hint while stacked. Keep the chosen identity through movement and new arrivals. If it goes, return to the ground and require a fresh press.
 
 ### What to draw
 
-The hatch is unseen. Plain air, solid ground and the open cuts through it come only from Spots this character has seen lit in this World. From the start of a Visit, what **any** friend lights appears at once for everybody then present, even with the map shut or far away. Add it to each present character's record. On rejoining, keep your own record and get all current pins, then share new light. Never copy another player's earlier exploration or fill in the route to a friend.
+The hatch is unseen. Plain air, solid ground and the open cuts through it come only from Spots this character has seen lit in this World. From the start of a Visit, each lit Spot whose centre is within 12 Blocks of **any** standing player’s centre appears at once for everybody then present, even with the map shut or far away. Add it to each present character's record. On rejoining, keep your own record and get all current pins, then share new light. Never copy another player's earlier exploration or fill in the route to a friend.
 
 | Sign | When the frame reaches it |
 |---|---|
@@ -199,11 +199,11 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 - At large type a single reward line can take two rows in 336. Page the notice one part at a time in the same corner, name and coins first, then the item and any full-bag reason. Give each part 5 s. Keep the named item on the card if a long translation cannot fit even alone. Keep the waiting symbol until the bag has room.
 - The map's explanation may take a whole row of 1750, under the name and distance. The final type, translated copy, controller focus in motion and network behaviour still need a playtest.
 
-## Decisions to check
+## Game Designer decisions and Writer check
 
-| Owner | Proposal used in the sketches |
+| Owner | Decision or remaining check |
 |---|---|
-| Game Designer, 3B | Allow a pin on unseen ground and one per owner per Spot. Keep an owner name for a pin whose owner is away. A pin never reveals the Spot |
+| 3B | Allow one pin per character per Spot, including unseen ground. Keep the owner id and last name shown while away. Never reveal ground. Refuse a ninth personal or 33rd World pin, counting absent owners. |
 | Game Designer and Lead, 3O | Use the lamp's normal interaction reach to mean standing at it. Let the Host's departure decision settle a hit or close crossing the request. Refuse a Ghost the trip |
 | Game Designer, 3H | Use Thumb Skates as moving in the comparison. The sheets give no extra ban on a second identical name. Keep the kind limit and the rule against two moves on one press |
 | Game Designer, 3I | Count a refresh as newest, break ties by Host order. Mark up to two different timed kinds, matching the two places. On a third mark keep both ticks and explain. In combat defer a replacement to the bag. Check whether a Wrong potion's harmless minute uses one of the two places. Treat it separately meanwhile |
