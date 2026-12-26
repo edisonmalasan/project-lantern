@@ -2,8 +2,26 @@
 
 For the user. **Nobody of the team can hear, so nothing here is called good.** What we could measure is below; the rest is for your ears.
 
+## What to listen to now
+
+About five minutes, two files, five questions. The most important comes first. Short answers are enough, such as "1 too sharp, 2 I knew four". There is no wrong answer: if you cannot hear something, that is our fault and what we need to know.
+
+Use headphones. Set the volume at the start of file 5 so that it is pleasant, and then leave it. Do not open the answers at the end of this page before you have written down yours.
+
+| # | File | Go to | What you hear | Question |
+|---|---|---|---|---|
+| 1 | [5-mobs.wav](5-mobs.wav) | 0:03 | The Wick Snipper, a Mob like a pair of shears, opens before it bites | **Is it too sharp?** Would you want it softer after hearing it a hundred times? |
+| 2 | [5-mobs.wav](5-mobs.wav) | 0:00, then 0:24 | First the six Mobs with their names (the table in section 5 says who comes when), then the six warnings without names | **Which Mob is which?** Write down six names |
+| 3 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:50 | Five pairs. In each pair you land twice, and one of the two landings costs you health | **Which one hurt you, the first or the second?** Write down five answers |
+| 4 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:19 | Your thread, with your eyes shut. It catches and lets go, twice | **When does it catch, and when does it let go?** |
+| 5 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:30 | Twelve seconds of running, jumping, dashing and swinging | **Would it tire you after an hour?** Which move would you turn down first? |
+
+Everything else can wait: files 1 to 4, and the other questions further down.
+
+## Good to know
+
 - Click a file, then the download button, and play it with headphones once and with your speakers once. Set the volume so that the first file is pleasant, then leave it.
-- Files 1 to 4 are 10 dB louder than planned for the game, so that you hear the small sounds well, and file 5 is 6 dB louder. Only the parts that say *as loud as in the game* are not raised, so they begin a little softer.
+- Files 1 to 4 are 10 dB louder than planned for the game, so that you hear the small sounds well, and files 5 and 6 are 6 dB louder. Only the parts that say *as loud as in the game* are not raised, so they begin a little softer.
 - None of them is in the game yet. Each answer can still change everything.
 - Everything is made by our own code from plain waves and noise. No recordings, nothing from another game.
 
@@ -331,8 +349,130 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 4. *Stray Hand:* does the soft tick help you to find the beat, or does it disturb? Is the third swing clearly the strong one?
 5. *All at once:* can you still hear each warning? And did you take any of them for one of the Bell's (end of file 1)?
 
-<details><summary>The right answers to <i>Guess</i></summary>
+## 6. The Mobs' blows, and your own moves
+
+<!-- made: moves -->
+`6-player-and-strikes.wav`: 72.5 s, peak -2.9 dB, -21.7 LUFS.
+
+| At second | You hear |
+|---|---|
+| 0.3 | **The six blows** alone: cloth, wood, metal, jelly, stone, ice |
+| 5.1 | **Each warning and then its blow:** Trundler (wood), Wick Snipper (metal), Downpipe (metal), Silt Diver (metal), Moth Lamp (cloth), Button Thief (cloth) |
+| 13.9 | **Jump and land,** three times |
+| 17.0 | **Dash,** three times |
+| 18.9 | **The thread holds, and you let go,** twice |
+| 22.1 | **Healing:** it grows as long as it takes, then one note |
+| 24.0 | **A lamp catches:** you will wake here from now on |
+| 25.5 | **The Lost Postman:** you bat a letter back at him, twice; he bows; you open a map |
+| 29.7 | **Out for a run,** as loud as in the game: jumping, dashing, swinging, and in between a little stone is dug |
+| 42.0 | **In the fight,** as loud as in the game: the Bell's music and his four warnings, Slam, Sweep, Toll, Snare. Mobs strike all the time, and you jump, dash and swing |
+| 50.5 | **Which landing hurt you?** As loud as in the game: 5 pairs. In each pair you dig and land twice while a cloth Mob strikes, and only one of the two landings costs you health. The pairs begin at 50.5, 54.9, 59.3, 63.7, 68.1 |
+
+**Measured** (takes of one sound are averaged, the peak is the highest):
+
+| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| `mob-cloth-strike` | 0.30 | 0.13 | -9.0 | -28.7 | 370 | 55% | 39% | 5% | 0% |
+| `mob-wood-strike` | 0.26 | 0.10 | -9.0 | -29.9 | 365 | 79% | 20% | 0% | 0% |
+| `mob-metal-strike` | 0.32 | 0.12 | -9.0 | -29.3 | 522 | 21% | 75% | 4% | 0% |
+| `mob-jelly-strike` | 0.30 | 0.20 | -11.9 | -27.0 | 637 | 26% | 74% | 0% | 0% |
+| `mob-stone-strike` | 0.36 | 0.24 | -9.1 | -27.0 | 1178 | 25% | 50% | 22% | 4% |
+| `mob-ice-strike` | 0.34 | 0.25 | -9.0 | -30.1 | 1674 | 18% | 40% | 37% | 4% |
+| `jump` (×3) | 0.13 | 0.10 | -23.2 | -43.0 | 1238 | 7% | 81% | 12% | 0% |
+| `land` (×3) | 0.13 | 0.06 | -19.7 | -42.0 | 156 | 79% | 20% | 1% | 0% |
+| `dash` (×3) | 0.20 | 0.15 | -20.1 | -38.0 | 732 | 16% | 57% | 10% | 16% |
+| `tether-hold` | 0.42 | 0.24 | -18.9 | -35.0 | 883 | 0% | 79% | 16% | 5% |
+| `tether-let-go` | 0.26 | 0.14 | -20.7 | -39.0 | 885 | 0% | 81% | 15% | 4% |
+| `heal` | 1.35 | 1.11 | -18.5 | -34.0 | 442 | 53% | 46% | 1% | 0% |
+| `lamp-touched` | 0.95 | 0.51 | -12.3 | -32.0 | 880 | 14% | 72% | 7% | 7% |
+| `letter-batted` | 0.36 | 0.24 | -13.0 | -31.0 | 3411 | 24% | 15% | 28% | 33% |
+| `postman-bow` | 0.75 | 0.65 | -20.0 | -37.0 | 1293 | 2% | 75% | 14% | 9% |
+| `map-read` | 0.80 | 0.66 | -19.1 | -36.0 | 1091 | 16% | 70% | 13% | 2% |
+
+**The nearest neighbours, in dB** (we want 7 or more, or a clearly different rhythm):
+
+| File | a Mob's warning | the Bell's warnings | a Rarity | digging, placing | hits, and what the game has | the others here |
+|---|---|---|---|---|---|---|
+| `mob-cloth-strike` | 12.4 `moth-lamp-warning` | 9.0 `bell-slam-warning` | 15.7 `rarity-6-past-midnight` | 4.2 `place-soil-1` | 3.6 `mob-cloth-beaten` | 3.8 `land-2` |
+| `mob-wood-strike` | 8.2 `trundler-warning` | 9.5 `bell-slam-warning` | 16.6 `rarity-3-chiming` | 4.5 `place-timber-2` | 6.5 `hurt` | 6.8 `land-3` |
+| `mob-metal-strike` | 12.0 `button-thief-warning-3` | 10.7 `bell-sweep-warning` | 13.4 `rarity-6-past-midnight` | 8.9 `place-stone-3` | 9.3 `mob-cloth-beaten` | 8.6 `land-3` |
+| `mob-jelly-strike` | 9.2 `trundler-warning` | 10.4 `bell-toll-warning` | 15.4 `rarity-6-past-midnight` | 7.8 `dig-soil-break-3` | 5.8 `hurt` | 6.0 `land-1` |
+| `mob-stone-strike` | 8.6 `moth-lamp-warning` | 10.9 `bell-toll-warning` | 12.7 `rarity-6-past-midnight` | 7.4 `dig-stone-break-3` | 7.5 `mob-cloth-beaten` | 8.0 `postman-bow` |
+| `mob-ice-strike` | 10.1 `moth-lamp-warning` | 9.6 `bell-slam-warning` | 12.6 `rarity-2-ticking` | 6.7 `dig-ore-hit-2` | 9.0 `blade-hit-2` | 11.1 `mob-stone-strike` |
+| `jump-1` | 8.0 `button-thief-warning-3` | 6.9 `bell-toll-warning` | 12.1 `rarity-6-past-midnight` | 5.8 `dig-soil-break-1` | 6.5 `button-thief-runs` | 7.2 `map-read` |
+| `land-1` | 10.9 `trundler-warning` | 8.3 `bell-slam-warning` | 16.4 `rarity-6-past-midnight` | 5.3 `place-soil-3` | 4.7 `hurt` | 4.3 `mob-cloth-strike` |
+| `dash-1` | 10.5 `moth-lamp-warning` | 9.3 `bell-sweep-warning` | 15.5 `rarity-6-past-midnight` | 8.0 `place-stone-3` | 10.0 `mob-wood-hit-2` | 6.0 `letter-batted` |
+| `jump-2` | 7.3 `button-thief-warning-3` | 7.5 `bell-toll-warning` | 11.4 `rarity-6-past-midnight` | 6.4 `place-stone-1` | 6.0 `button-thief-runs` | 7.3 `postman-bow` |
+| `land-2` | 11.5 `trundler-warning` | 7.2 `bell-slam-warning` | 15.7 `rarity-6-past-midnight` | 4.8 `place-soil-1` | 4.0 `mob-cloth-hit-1` | 3.8 `mob-cloth-strike` |
+| `dash-2` | 10.7 `moth-lamp-warning` | 9.3 `bell-toll-warning` | 15.2 `rarity-6-past-midnight` | 8.0 `place-stone-1` | 10.2 `mob-wood-hit-2` | 6.2 `letter-batted` |
+| `jump-3` | 8.8 `moth-lamp-warning` | 6.3 `bell-toll-warning` | 12.8 `rarity-6-past-midnight` | 5.3 `dig-soil-break-1` | 6.3 `downpipe-runs` | 7.0 `map-read` |
+| `land-3` | 11.3 `trundler-warning` | 8.6 `bell-slam-warning` | 16.1 `rarity-6-past-midnight` | 6.5 `place-timber-2` | 5.5 `hurt` | 4.9 `mob-cloth-strike` |
+| `dash-3` | 10.1 `moth-lamp-warning` | 8.6 `bell-sweep-warning` | 15.3 `rarity-6-past-midnight` | 7.8 `place-stone-3` | 9.8 `mob-wood-hit-2` | 6.0 `letter-batted` |
+| `tether-hold` | 8.9 `moth-lamp-warning` | 11.5 `bell-toll-warning` | 9.6 `rarity-6-past-midnight` | 7.7 `place-stone-3` | 8.7 `mob-metal-hit-1` | 1.9 `tether-let-go` |
+| `tether-let-go` | 8.0 `moth-lamp-warning` | 10.4 `bell-toll-warning` | 9.8 `rarity-6-past-midnight` | 6.4 `place-stone-1` | 8.0 `mob-metal-hit-1` | 1.9 `tether-hold` |
+| `heal` | 8.2 `trundler-warning` | 11.1 `bell-sweep-warning` | 13.0 `rarity-6-past-midnight` | 7.1 `dig-refused` | 7.4 `mob-wood-hit-2` | 10.2 `jump-3` |
+| `lamp-touched` | 10.0 `moth-lamp-warning` | 9.3 `bell-toll-warning` | 11.9 `rarity-6-past-midnight` | 7.5 `place-stone-3` | 9.7 `mob-wood-hit-2` | 7.7 `dash-1` |
+| `letter-batted` | 8.4 `moth-lamp-warning` | 10.7 `bell-sweep-warning` | 14.9 `rarity-6-past-midnight` | 6.7 `place-loose-1` | 12.0 `mob-metal-hit-2` | 6.0 `dash-3` |
+| `postman-bow` | 6.8 `moth-lamp-warning` | 9.1 `bell-toll-warning` | 11.8 `rarity-6-past-midnight` | 5.9 `place-loose-1` | 8.1 `mob-metal-beaten` | 5.6 `map-read` |
+| `map-read` | 6.9 `moth-lamp-warning` | 6.5 `bell-toll-warning` | 13.9 `rarity-6-past-midnight` | 6.3 `place-stone-3` | 8.8 `button-thief-runs` | 5.6 `postman-bow` |
+
+**The Mobs' warnings over it,** in how much of its time each is clearly on top (6 dB, in some third of an octave), while the sounds on the left come again and again. The worst of six starts:
+
+| Over it | trundler | wick-snipper | downpipe | silt-diver | moth-lamp | button-thief |
+|---|---|---|---|---|---|---|
+| cloth strikes | 92% | 100% | 100% | 80% | 92% | 96% |
+| wood strikes | 96% | 100% | 97% | 80% | 100% | 100% |
+| metal strikes | 100% | 100% | 100% | 80% | 100% | 100% |
+| jelly strikes | 100% | 100% | 100% | 80% | 96% | 96% |
+| stone strikes | 100% | 90% | 100% | 100% | 92% | 96% |
+| ice strikes | 100% | 100% | 100% | 100% | 100% | 100% |
+| jump and land | 100% | 100% | 100% | 100% | 100% | 100% |
+| dash | 100% | 100% | 100% | 100% | 100% | 100% |
+| the thread | 100% | 100% | 100% | 100% | 100% | 100% |
+| heal | 100% | 100% | 100% | 100% | 100% | 100% |
+| lamp-touched | 100% | 100% | 100% | 80% | 100% | 100% |
+| letter-batted | 100% | 100% | 97% | 100% | 96% | 100% |
+
+**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
+
+| Warning | Over the fight's music alone | With this too, in the worst case |
+|---|---|---|
+| `bell-slam-warning` | 100% | 97% (lamp-touched) |
+| `bell-sweep-warning` | 100% | 96% (jelly strikes) |
+| `bell-toll-warning` | 92% | 81% (ice strikes) |
+| `bell-snare-warning` | 86% | 81% (the thread) |
+<!-- end: moves -->
+
+**What we saw in the numbers:**
+
+- **The six blows** are louder than your own hit on the same Mob (3 to 4 dB) and last longer, and each has died away in a quarter of a second. All are at least 8 dB from every warning. With a blow every 0.6 s each warning stays on top in at least 90% of its moments; only the Silt Diver's very short bubble falls to 80%.
+- A blow on cloth is near to soil, and one on wood to timber (4 dB). That is meant: a thing sounds like what it is made of.
+- **Your moves** are soft: jump and land are the quietest sounds of all six files. No Mob's warning ever disappears under jumping, landing, dashing, swinging or healing.
+- Jump, land and dash have three takes each that take turns, because you will hear them more than anything but digging.
+- Landing is near to a blow on cloth and to being hurt (4 to 5 dB), as all three are a dull thud. But it is about 13 dB softer than the blow and shorter.
+- The thread is a plucked string, D up to A when it holds and back down when you let go. The two are made of the same thing on purpose: only the direction tells them apart.
+- Healing grows for the 0.8 s it takes. If it is broken off, the game stops the rise at once and the last note never comes.
+- The lamp is one event with one tick at its start. It is not a row of ticks, so it cannot be taken for *Ticking* or the Stray Hand.
+- **The Lost Postman's three** are paper. The bow sinks, because paper that climbs is the Moth Lamp's warning. The bow and the map are the nearest of the new sounds to that warning (about 7 dB), so listen for it.
+- The Bell's Toll and Snare lose some moments when a Mob strikes or you swing all the time (Toll 92% to 81%, Snare 86% to 81% in the worst case). That is no more than digging already costs them.
+- The jelly, stone and ice blows have no Mob in these files yet, so you hear them only alone and in the fight.
+
+**Questions for your ears:**
+
+1. *Which landing hurt you?* In each pair, was it the first or the second? The answers are at the very end of this page.
+2. *The thread:* with your eyes shut, when does it catch and when does it let go?
+3. *Out for a run:* would this tire you after an hour? Which move would you turn down first?
+
+<details><summary>The right answers to <i>Guess</i> in file 5</summary>
 
 Wick Snipper, Downpipe, Moth Lamp, Silt Diver, Trundler, Button Thief.
+
+</details>
+
+<details><summary>The right answers to <i>Which landing hurt you?</i> in file 6</summary>
+
+<!-- made: answers -->
+1: the first, 2: the first, 3: the second, 4: the first, 5: the second.
+<!-- end: answers -->
 
 </details>

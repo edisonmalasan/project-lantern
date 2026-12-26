@@ -14,15 +14,15 @@ from pathlib import Path
 
 import numpy as np
 
-from compose_audio import (RATE, band, clock, drum, glass, layered, loudness, noise, peak_db, pitch, save, scale,
+from compose_audio import (RATE, air, band, clock, drum, glass, layered, loudness, noise, peak_db, pitch, save, scale,
                            shape)
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = ("stone", "ore", "timber", "brick", "soil", "loose", "glass")
 # dB. Everything in a listening file but its fight is raised by this, so small sounds need no volume knob. Warnings are loud already.
 LISTEN_LOUDER, LISTEN_LOUDER_MOBS = 10, 6
-# These two have very little above 10 kHz (the run prints how much), so they are written with half as many numbers: all five stay under 10 MB.
-HALF_RATE = ("3-rarities", "4-things")
+# These have very little above 10 kHz (the run prints how much), so they are written with half as many numbers: all together stay under 15 MB.
+HALF_RATE = ("3-rarities", "4-things", "6-player-and-strikes")
 HALF_RATE_HOLDS = 10000  # Hz
 MAX_PEAK = -1.5
 
@@ -334,12 +334,94 @@ def mobs():
     return out
 
 
+# --- The Mobs' blows, and the player's own moves ---
+
+def strikes():
+    """The blow that follows a warning: heavier and lower than your hit on the same Mob, and over at once."""
+    def blow(seconds, start, end, weight, seed, *parts):
+        return layered(seconds, (0, drum(start, end, 0.14, 0, seed), weight), *parts)
+
+    made = {
+        "cloth": blow(0.3, 170, 85, 0.45, 6000, (0, dust(0.26, 6001, 260, 1300, 17), 1.6)),
+        "wood": blow(0.26, 150, 80, 0.3, 6010, (0, modes(0.24, (228, .7, 22), (371, .8, 28), (640, .6, 38), (1050, .3, 52)), 0.9),
+                     (0, dust(0.04, 6011, 500, 2600, 100), 0.6)),
+        "metal": blow(0.32, 140, 80, 0.4, 6020, (0, modes(0.3, (520, .6, 17), (865, .55, 21), (1490, .4, 26), (2470, .25, 34)), 0.8),
+                      (0, dust(0.04, 6021, 1200, 5000, 110), 0.5)),
+        "jelly": blow(0.3, 190, 90, 0.35, 6030, *[(0.02 + 0.055 * i, bubble(f, 0.09, 0.6), 0.6 - 0.1 * i) for i, f in enumerate((900, 700, 540))],
+                      (0, dust(0.12, 6031, 500, 1100, 26), 0.8)),
+        "stone": blow(0.36, 120, 62, 0.35, 6040, (0, dust(0.1, 6041, 700, 2800, 42), 1.6), (0.05, crumbs(0.28, 6042, 9, 700, 2400, 0.02), 0.9)),
+        "ice": blow(0.34, 230, 150, 0.2, 6050, (0, modes(0.16, (1370, .5, 48), (2190, .45, 58), (3480, .25, 75)), 0.8),
+                    (0, dust(0.05, 6051, 1500, 6000, 90), 0.5), (0.05, crumbs(0.26, 6052, 14, 1500, 4200, 0.01), 0.6)),
+    }
+    return {f"mob-{kind}-strike": even(shape(band(sound, 60, RATE / 2, 2), 0.0012, 0.03), -27, -9) for kind, sound in made.items()}
+
+
+def plucked(name, seconds, die):
+    """Your thread: a string pulled once. Its high parts are what tells it from glass and from wood."""
+    f, t = pitch(name), clock(seconds)
+    out = sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * die * (1 + 0.2 * (k - 1))) / k ** 0.7 for k in range(1, 11))
+    return shape(out, 0.003, seconds * 0.35)
+
+
+HEAL_SECONDS = 0.8  # healSeconds in CombatSettings.asset
+
+
+def own_moves():
+    """Heard more than anything but digging: cloth and air, no clear note but where something good has happened."""
+    out = {}
+    for i, b in enumerate(BENDS):
+        leap = layered(0.13, (0, air(0.12, 7000 + i, 380 * b, 1900 * b, 0.35), 1.0))
+        out[f"jump-{i + 1}"] = even(leap, -43, -16)
+        feet = layered(0.13, (0, drum(165 * b, 95, 0.09, 0, 7010 + i), 0.35), (0.004, dust(0.11, 7020 + i, 240 * b, 1000 * b, 42), 1.0))
+        out[f"land-{i + 1}"] = even(shape(band(feet, 80, RATE / 2, 2), 0.0012, 0.02), -42, -16)
+        # Nothing between 1000 and 3000 Hz: that is where the Moth Lamp warns.
+        rush = air(0.2, 7030 + i, 350 * b, 900 * b, 0.25) + 0.25 * air(0.2, 7040 + i, 3500 * b, 7000 * b, 0.4)
+        out[f"dash-{i + 1}"] = even(shape(rush, 0.01, 0.06), -38, -16)
+    out["tether-hold"] = even(layered(0.42, (0, plucked("D5", 0.3, 14), 0.5), (0.055, plucked("A5", 0.36, 11), 0.6), (0, dust(0.02, 7050, 1500, 4500, 200), 0.3)), -35, -12)
+    out["tether-let-go"] = even(layered(0.26, (0, plucked("A5", 0.12, 26), 0.5), (0.05, plucked("D5", 0.2, 24), 0.55)), -39, -14)
+
+    # It grows for as long as healing takes, and the glass note at its end says that the Light has arrived.
+    t = clock(HEAL_SECONDS)
+    warm = sum(np.sin(2 * np.pi * pitch(name) * t * (1 + k * 0.0015)) * np.clip((t - at) / 0.25, 0, 1)
+               for name, at in (("D4", 0), ("F4", 0.25), ("A4", 0.5)) for k in (-1, 1)) * 0.2
+    breath = band(noise(len(t), 7060), 500, 1600, 2) * 0.12
+    out["heal"] = even(layered(1.35, (0, shape((warm + breath) * (0.15 + 0.85 * t / HEAL_SECONDS), 0.05, 0.12), 0.8),
+                               (HEAL_SECONDS, stroke("F5", 0.5, 8), 0.3), (HEAL_SECONDS, stroke("A5", 0.5, 7), 0.4)), -34, -12)
+    # A lamp that catches: one tick of iron and flint, a puff, and D and A together on glass. One event, no row of ticks.
+    out["lamp-touched"] = even(layered(0.95, (0, modes(0.06, (820, .5, 90), (1370, .4, 110)), 0.4),
+                                       (0, dust(0.04, 7071, 2500, 7000, 90), 1.6), (0.03, air(0.4, 7070, 180, 500, 0.2), 0.4),
+                                       (0.09, stroke("D4", 0.8, 5), 0.3), (0.09, stroke("D5", 0.8, 5), 0.3),
+                                       (0.09, stroke("A5", 0.8, 5), 0.6)), -32, -9)
+    return out
+
+
+def lost_postman():
+    """All paper, as he is. Never a crackle that climbs: that is a warning."""
+    flutter = clock(0.3)
+    flies = air(0.3, 7101, 3000, 7500, 0.15) * (0.5 + 0.5 * np.sin(2 * np.pi * 27 * flutter))
+    batted = layered(0.36, (0, dust(0.07, 7100, 600, 4500, 65), 1.0), (0, modes(0.06, (380, .6, 70), (690, .4, 90)), 0.9), (0.04, flies, 0.5))
+    # He bends, the paper gives way slowly and sinks; then he is up again with one small fold.
+    t = clock(0.5)
+    sinks = sum(band(noise(len(t), 7110 + i), f / 1.3, f * 1.3, 3) * np.clip(1 - np.abs(t / 0.5 * 3 - i - 0.3), 0, 1)
+                for i, f in enumerate((1500, 1000, 650, 430)))
+    bow = layered(0.75, (0, shape(sinks * (0.6 + 0.4 * noise(len(t), 7115)), 0.04, 0.15), 1.0), (0.56, crumbs(0.13, 7116, 7, 500, 1500, 0.01), 0.5))
+    # Two folds open and are smoothed flat with the hand.
+    fold = [layered(0.14, (0, crumbs(0.13, 7120 + i, 9, 900, 5000, 0.007), 1.0), (0, dust(0.05, 7122 + i, 700, 3500, 60), 0.6)) for i in range(2)]
+    read = layered(0.8, (0, fold[0], 0.7), (0.2, fold[1], 0.9), (0.38, air(0.36, 7125, 300, 1300, 0.3), 0.7))
+    return {"letter-batted": even(batted, -31, -9), "postman-bow": even(bow, -37, -14), "map-read": even(read, -36, -14)}
+
+
+def moves():
+    return strikes() | own_moves() | lost_postman()
+
+
 # --- What is heard, second by second ---
 
 class Listening:
     def __init__(self):
         self.events, self.lines, self.now = [], [], 0.0
         self.as_in_game_from = None  # second from which nothing is raised
+        self.answers = None  # what the page tells only at its very end
 
     def part(self, what, names, step, rest=0.8, level=0.0):
         self.lines.append((self.now, what))
@@ -495,6 +577,75 @@ def hear_mobs(sounds):
     return hear, hear.mix(sounds, hear.now)
 
 
+def bell_fight(hear, sounds, start):
+    """The Bell's music and his four warnings, as loud as in the game. Gives the sounds with his among them, and the music."""
+    for i, name in enumerate(WARNINGS):
+        hear.events.append((start + 0.7 + 1.7 * i, name, 0))
+    return sounds | {name: from_game("Effects", name) for name in WARNINGS}, from_game("Music", "bell-1-hanging") + from_game("Music", "bell-2-fighting")
+
+
+HURT_PAIRS = 5
+
+
+def which_landing_hurt(hear, sounds):
+    """Pairs of the same landing, pick and blow. In one of the two, drawn by the seed, you are hurt."""
+    first_hurts = np.random.default_rng(7200).permutation(np.arange(HURT_PAIRS) % 2 == 0)
+    hear.lines.append((hear.now, f"**Which landing hurt you?** As loud as in the game: {HURT_PAIRS} pairs. In each pair you dig and land twice while a cloth "
+                                 "Mob strikes, and only one of the two landings costs you health. The pairs begin at " + ", ".join(f"{hear.now + 4.4 * i:.1f}" for i in range(HURT_PAIRS))))
+    for i, first in enumerate(first_hurts):
+        for hurts in (first, not first):
+            pick = swings("stone")[i % 4:][:3]
+            hear.events += [(hear.now + k / 3, name, 0) for k, name in enumerate(pick)]
+            together = [f"land-{i % 3 + 1}", "mob-cloth-strike"] + (["hurt"] if hurts else [])
+            hear.events += [(hear.now + 0.72, name, 0) for name in together]
+            hear.now += 1.75
+        hear.now += 0.9  # a pair takes 4.4 s
+    hear.answers = ", ".join(f"{i + 1}: the {'first' if first else 'second'}" for i, first in enumerate(first_hurts)) + "."
+    return sounds | {"hurt": from_game("Effects", "hurt")}
+
+
+def hear_moves(sounds):
+    sounds = sounds | mobs() | digging()
+    hear = Listening()
+    hear.now = 0.3
+    kinds = [name[4:-7] for name in sounds if name.endswith("-strike")]
+    hear.part("**The six blows** alone: " + ", ".join(kinds), [f"mob-{kind}-strike" for kind in kinds], 0.7, 0.6)
+    hear.lines.append((hear.now, "**Each warning and then its blow:** " + ", ".join(f"{name.replace('-', ' ').title()} ({MADE_OF[name]})" for name in WARNS)))
+    for name, due in WARNS.items():
+        hear.events += [(hear.now, warning_of(name), 0), (hear.now + due, f"mob-{MADE_OF[name]}-strike", 0)]
+        hear.now += due + 0.75
+    hear.now += 0.3
+    def turns(name):
+        return [f"{name}-{take}" for take in (1, 2, 3)]
+    hear.part("**Jump and land,** three times", [name for pair in zip(turns("jump"), turns("land")) for name in pair], 0.45, 0.4)
+    hear.part("**Dash,** three times", turns("dash"), 0.5, 0.4)
+    hear.part("**The thread holds, and you let go,** twice", ["tether-hold", "tether-let-go"] * 2, 0.7, 0.4)
+    hear.part("**Healing:** it grows as long as it takes, then one note", ["heal"], 1.5, 0.4)
+    hear.part("**A lamp catches:** you will wake here from now on", ["lamp-touched"], 1.1, 0.4)
+    hear.part("**The Lost Postman:** you bat a letter back at him, twice; he bows; you open a map", ["letter-batted", "letter-batted", "postman-bow", "map-read"], 0.95, 0.4)
+    start = hear.as_in_game_from = hear.now
+    hear.part("**Out for a run,** as loud as in the game: jumping, dashing, swinging, and in between a little stone is dug", [None] * 12, 1.0, 0.3)
+    for i in range(4):
+        take = i % 3 + 1
+        hear.events += [(start + 3 * i + at, name, 0) for at, name in (
+            (0, f"jump-{take}"), (0.45, "tether-hold"), (1.15, "tether-let-go"), (1.3, f"dash-{take}"), (1.75, f"land-{take}"),
+            (2.0, f"jump-{take % 3 + 1}"), (2.55, f"land-{take % 3 + 1}"))]
+        hear.events += [(start + 3 * i + 1.95 + k / 3, name, 0) for k, name in enumerate(swings("stone")[2 * (i % 3):][:2])]
+    start = hear.now
+    fight = [f"mob-{kind}-strike" for kind in kinds] * 2
+    hear.part("**In the fight,** as loud as in the game: the Bell's music and his four warnings, Slam, Sweep, Toll, Snare. Mobs strike all the time, "
+              "and you jump, dash and swing", fight, 0.62, 0.3)
+    hear.events += [(start + 0.31 + 0.31 * i, name, 0) for i, name in enumerate(
+        ("jump-1", "dash-1", "land-1", "jump-2", "tether-hold", None, "tether-let-go", "land-2") * 3) if name]
+    sounds, music = bell_fight(hear, sounds, start)
+    first, last = int(start * RATE), int(hear.now * RATE)
+    hear.now += 0.8
+    sounds = which_landing_hurt(hear, sounds)
+    out = hear.mix(sounds, hear.now)
+    out[first:last] += shape(music[:last - first], 0.05, 0.5)
+    return hear, out
+
+
 # --- Measuring, because nobody of us hears ---
 
 BANDS = ((0, 500), (500, 2000), (2000, 5000), (5000, RATE / 2))
@@ -634,6 +785,53 @@ def mob_warnings(sounds):
     return text
 
 
+def around_moves(sounds):
+    """For each new sound the nearest of everything it could be taken for, and whether it covers a Mob's warning."""
+    other = mobs()
+    families = {
+        "a Mob's warning": {name: sound for name, sound in other.items() if "-warning" in name},
+        "the Bell's warnings": {name: from_game("Effects", name) for name in WARNINGS},
+        "a Rarity": rarities(),
+        "digging, placing": digging() | placing(),
+        "hits, and what the game has": {name: sound for name, sound in (other | things()).items() if "-warning" not in name}
+        | {name: from_game("Effects", name) for name in (*HITS, "hurt", "tether-friend", "ghost-revived")},
+        "the others here": sounds,
+    }
+    spectra = {title: {name: thirds(sound) for name, sound in family.items()} for title, family in families.items()}
+    text = ["", "**The nearest neighbours, in dB** (we want 7 or more, or a clearly different rhythm):", "",
+            "| File | " + " | ".join(families) + " |", "|---" * (len(families) + 1) + "|"]
+    for name, sound in sounds.items():
+        own, cells = thirds(sound), []
+        for family in spectra.values():
+            far, which = min((np.sqrt(np.mean((own - its) ** 2)), other_name) for other_name, its in family.items()
+                             if re.sub(r"-\d$", "", other_name) != re.sub(r"-\d$", "", name))
+            cells.append(f"{far:.1f} `{which}`")
+        text.append(f"| `{name}` | " + " | ".join(cells) + " |")
+    text += ["", "**The Mobs' warnings over it,** in how much of its time each is clearly on top (6 dB, in some third of an octave), while the sounds "
+             "on the left come again and again. The worst of six starts:", "", "| Over it | " + " | ".join(WARNS) + " |", "|---" * (len(WARNS) + 1) + "|"]
+    for what, (names, step) in moves_trains(sounds).items():
+        hear = Listening()
+        hear.part("", names * 12, step)
+        busy = hear.mix(sounds, 3)
+        shares = []
+        for name in WARNS:
+            warning = other[warning_of(name)]
+            starts = [int(0.1 * i * RATE) for i in range(6)]
+            shares.append(min(stands_out(warning, busy[at:at + len(warning)], True) for at in starts))
+        text.append(f"| {what} | " + " | ".join(f"{s:.0f}%" for s in shares) + " |")
+    return text
+
+
+def moves_trains(sounds):
+    """What can come again and again, and how fast."""
+    trains = {f"{name[4:-7]} strikes": ([name], 0.6) for name in sounds if name.endswith("-strike")}
+    takes = range(1, 4)
+    trains |= {"jump and land": ([f"{name}-{i}" for i in takes for name in ("jump", "land")], 0.3), "dash": ([f"dash-{i}" for i in takes], 0.51),
+               "the thread": (["tether-hold", "tether-let-go"], 0.35), "heal": (["heal"], 1.35), "lamp-touched": (["lamp-touched"], 1.0),
+               "letter-batted": (["letter-batted"], 0.5)}
+    return trains
+
+
 def measured(sounds):
     table = ["| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |",
              "|---|---|---|---|---|---|---|---|---|---|"]
@@ -657,7 +855,8 @@ KINDS = {"digging": ("1-digging", digging, hear_digging, {g: (swings(g), 1 / 3) 
                       {"ticking": (["rarity-2-ticking"], 0.7), "chiming": (["rarity-3-chiming"], 1.3)}),
          "things": ("4-things", things, hear_things, {"a heap": ([f"pickup-{i}" for i in (1, 2, 3, 4)], 0.09),
                                                        "crafting": (["craft-done"], 1.0), "refused": (["refused"], 0.5)}),
-         "mobs": ("5-mobs", mobs, hear_mobs, None)}
+         "mobs": ("5-mobs", mobs, hear_mobs, None),
+         "moves": ("6-player-and-strikes", moves, hear_moves, moves_trains)}
 
 
 def save_half(path, sound):
@@ -676,13 +875,14 @@ def main():
     kind = parser.parse_args().kind
     file, make, listen, trains = KINDS[kind]
     sounds = make()
+    trains = trains(sounds) if callable(trains) else trains
     problems = [line for name, sound in sounds.items() for line in faults(name, sound)]
     for name, sound in sounds.items():
         save(ROOT / "audio-drafts/world" / f"{name}.wav", sound)
 
     hear, mix = listen(sounds)
     raised = len(mix) if hear.as_in_game_from is None else int(hear.as_in_game_from * RATE)
-    mix[:raised] = scale(mix[:raised], LISTEN_LOUDER_MOBS if kind == "mobs" else LISTEN_LOUDER)
+    mix[:raised] = scale(mix[:raised], LISTEN_LOUDER_MOBS if kind in ("mobs", "moves") else LISTEN_LOUDER)
     if peak_db(mix) > MAX_PEAK:
         problems.append(f"{file}: too loud, {peak_db(mix):.1f} dB. Lower LISTEN_LOUDER, so that all files stay alike")
     mix = shape(mix, 0.005, 0.05)
@@ -697,7 +897,7 @@ def main():
     text = [f"`{file}.wav`: {len(mix) / RATE:.1f} s, peak {peak_db(mix):.1f} dB, {loudness(mix):.1f} LUFS.", "",
             "| At second | You hear |", "|---|---|", *(f"| {at:.1f} | {what} |" for at, what in hear.lines), "",
             "**Measured** (takes of one sound are averaged, the peak is the highest):", "", *measured(sounds), *likeness(sounds, LIKENESS.get(kind, ())),
-            *(mob_warnings(sounds) if kind == "mobs" else ())]
+            *(mob_warnings(sounds) if kind == "mobs" else around_moves(sounds) if kind == "moves" else ())]
     if trains:
         text += ["", "**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere "
                      "(6 dB, in some third of an octave).", "",
@@ -707,7 +907,11 @@ def main():
     old = page.read_text(encoding="utf-8")
     marks = f"<!-- made: {kind} -->", f"<!-- end: {kind} -->"
     before, rest = old.split(marks[0])
-    page.write_text(before + marks[0] + "\n" + "\n".join(text) + "\n" + marks[1] + rest.split(marks[1])[1], encoding="utf-8", newline="\n")
+    page_text = before + marks[0] + "\n" + "\n".join(text) + "\n" + marks[1] + rest.split(marks[1])[1]
+    if hear.answers:
+        before, rest = page_text.split("<!-- made: answers -->")
+        page_text = before + "<!-- made: answers -->\n" + hear.answers + "\n<!-- end: answers -->" + rest.split("<!-- end: answers -->")[1]
+    page.write_text(page_text, encoding="utf-8", newline="\n")
     print("\n".join(text))
     print("\nFaults:", *(problems or ["none"]), sep="\n  ")
 
