@@ -173,9 +173,11 @@ namespace Lantern.Tests.Rules
         {
             (Pc reed, WorldHand hand) = Handed();
 
-            Use(hand, reed, new HandInput { Swap = true }, 0.5);
-
-            Assert.AreEqual(1, hand.Held);
+            var held = new HandInput { Swap = true };
+            Use(hand, reed, held, Tick);
+            Assert.AreEqual(1, hand.Held, "swaps on the press");
+            Use(hand, reed, held, Tick);
+            Assert.AreEqual(1, hand.Held, "still there on the second step");
         }
     }
 }
