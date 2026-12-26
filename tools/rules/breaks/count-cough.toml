@@ -1,0 +1,108 @@
+[[break]]
+name = "his Slam takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "_ => NobodyHome.SlamDamage"
+new = "_ => 0"
+
+[[break]]
+name = "he never Gusts"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough);"
+new = "NobodyMove.Slam, NobodyMove.Cough);"
+
+[[break]]
+name = "the Gust takes as much as the Slam"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "NobodyMove.Gust => NobodyHome.GustDamage,"
+new = "NobodyMove.Gust => NobodyHome.SlamDamage,"
+
+[[break]]
+name = "a swarm stops soot"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = "return by.Of == HurtOf.Mob && by.Part == 0"
+new = "return by.Of == HurtOf.Boss || by.Of == HurtOf.Mob && by.Part == 0"
+
+[[break]]
+name = "a refused stop spends a moth"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = "bool stops = !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player) && Weapons.Swarms.Stop(asked.Player, clock);"
+new = "bool stops = Weapons.Swarms.Stop(asked.Player, clock) && !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player);"
+
+[[break]]
+name = "the balls of soot fly 9 far"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Far = 5,"
+new = "Far = 9,"
+
+[[break]]
+name = "two balls of soot hurt one player"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = "hurt.Add(player);"
+new = ""
+
+[[break]]
+name = "the stove opens in the warning of a Cough"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Length = Warn + Far / Speed;"
+new = "Length = Warn;"
+
+[[break]]
+name = "no warning before the Cough"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Warning = Warn;"
+new = "Warning = 0;"
+
+[[break]]
+name = "soot flies in its warning"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Math.Max(since, cough.Warning)"
+new = "since"
+
+[[break]]
+name = "the Cough is aimed flat"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Aim = 30;"
+new = "Aim = 0;"
+
+[[break]]
+name = "the Cough is narrower"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Degrees = 60,"
+new = "Degrees = 40,"
+
+[[break]]
+name = "no Block stops soot"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Balls.Passes(world, flies);"
+new = "Balls.Passes(new World(world.Width, world.Height), flies);"
+
+[[break]]
+name = "a Ghost is sooted"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "return stands && Balls.Hurts(0, own);"
+new = "return Balls.Hurts(0, own);"
+
+[[break]]
+name = "only one way of soot is warned"
+file = "game/Assets/Lantern/Rules/NobodyCough.cs"
+old = "Warned = ways;"
+new = "Warned = new[] { ways[0] };"
+
+[[break]]
+name = "he never Coughs"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "NobodyMove.Gust, NobodyMove.Cough);"
+new = "NobodyMove.Gust);"
+
+[[break]]
+name = "a Cough takes as much as a Slam"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "NobodyMove.Cough => NobodyHome.CoughDamage,"
+new = "NobodyMove.Cough => NobodyHome.SlamDamage,"
+
+[[break]]
+name = "the stove stands as long after a Cough"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "homeStrike is NobodyCough ? NobodyHome.OpenAfterCough : "
+new = ""
+
