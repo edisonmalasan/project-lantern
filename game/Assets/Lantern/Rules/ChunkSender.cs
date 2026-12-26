@@ -33,7 +33,7 @@ namespace Lantern.Rules
         private const int MostAgain = 3;
 
         /// <summary>How many Chunks each way round the Guest's own are sent: 5 x 5 in all.</summary>
-        private const int Around = 2;
+        internal const int Around = 2;
 
         private readonly World world;
         private readonly WorldObjects objects;

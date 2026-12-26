@@ -368,14 +368,15 @@ namespace Lantern.Rules
                     if (it.Kind == MobKind.FourHump)
                         return (0, false, false);
                     damage = it.DamageFrom(damage, from, fromY);
-                    if (it.Kind == MobKind.KindShade && target.Part == 0 && it.Act == MobAct.Rests)
+                    if (it.Kind == MobKind.KindShade && target.Part == 0 && it.Act == MobAct.Rests && player != NoPlayer)
                         damage *= 2;
                     if (damage > 0)
                         damage += drivenIn;
                     MobState struck = it.Taking(damage, clock);
                     MobState? apart = RunsApart(mob, struck, damage, from);
                     MobsThere.Change(mob, apart ?? struck);
-                    TakingPart.Hit(mob, player);
+                    if (player != NoPlayer)
+                        TakingPart.Hit(mob, player);
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
                     MobStruck?.Invoke(mob, player, damage);

@@ -161,6 +161,8 @@ namespace Lantern.Rules
 
         /// <summary>What has been bought today in its shops.</summary>
         public readonly WorldShop Shop = new WorldShop();
+        /// <summary>Its traps. No World maker sets any yet.</summary>
+        public readonly WorldTraps Traps = new WorldTraps();
 
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 

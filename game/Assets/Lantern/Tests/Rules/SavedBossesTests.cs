@@ -18,7 +18,8 @@ namespace Lantern.Tests.Rules
         private static readonly string Name = Harbour.ToString("N") + ".world";
         private const int Newer = 9;
 
-        private static readonly byte[] NothingBought = Part(new WorldShop().Pack()).ToArray();
+        // Nothing was bought, and there is no trap.
+        private static readonly byte[] NothingBought = Part(new WorldShop().Pack()).Concat(Part(new WorldTraps().Pack())).ToArray();
 
         // Nobody lives in a room, and the World has no Resident find.
         private static readonly byte[] NoRooms = Part(new SavedWorld(Harbour, "Old Harbour", new World(40, 35)).Rooms.Pack())

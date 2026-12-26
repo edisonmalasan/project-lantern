@@ -71,11 +71,18 @@ namespace Lantern.Rules
         {
             Vitals life = asked.Guest.Life;
             int damage = asked.IsTooFast ? 0 : AcceptHit(by, asked, struck);
-            damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
+            // A pin's damage has the Armour in it already.
+            damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Trap ? HurtFrom.NoArmourHelps
+                : by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
             {
+                if (by.Of == HurtOf.Trap)
+                {
+                    traps.Hits(by.Number, by.Which, by.Part, asked.Guest.Who.Id, struck);
+                    TellTraps();
+                }
                 if (letters.TryGetValue(by.Whole, out LetterThrow thrown) && thrown.Free(by.LetterShot))
                 {
                     thrown.Decide(by.LetterShot, LetterEnd.Hurt, clock, asked.Player);
@@ -132,6 +139,9 @@ namespace Lantern.Rules
         // 0 if there was no such attack a moment ago, or not on this player.
         private int AcceptHit(HurtBy by, Asked asked, double struck)
         {
+            // A trap keeps its own count of whom its pins have hit.
+            if (by.Of == HurtOf.Trap)
+                return PinTakes(by, asked, struck);
             KeepDangers();
             int player = asked.Player;
             if (!dangers.TryGetValue(by.Whole, out (Mob Mob, int? Only, double Last, int Takes) danger) || (danger.Only ?? player) != player)
