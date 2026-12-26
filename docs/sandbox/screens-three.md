@@ -176,10 +176,10 @@ A hold or hand use may start or refresh effects without displacing one. For a re
 | Right address | Three accepted Postman deliveries. No credit for a bat, Dot's own letter or opening a named chest |
 | Somebody complains | Name the Mob from a visited place and count to 15. A shared defeat adds one |
 | For the window box | Name the plant and count 10 handed in. Use the hand-in line at Dot. Show only what the Host took |
-| What does it say? | Two distinct unread signposts. Omit the offer if fewer remain |
+| What does it say? | Two distinct signposts nobody in this World has read. Omit the offer if fewer remain |
 | Lost and found | Five pairs in one Night of Lost Things. Offer only ahead of the saved Night. Use this job's own count. A missed Night resets its pair count, never the job |
 | Three lids | Three distinct chests in one land. Show the qualifying land with the first opening. Count each chest once even with four sets of contents |
-| Mind the floor | Entry door, chandeliers and far door of a Sunk Ballroom. Mark the next step. Touching the floor resets this crossing only |
+| Mind the floor | Entry door, chandeliers and far door of a Sunk Ballroom. Mark the next step. Touching the floor or leaving early resets only that player’s attempt |
 
 ### What each person receives
 
@@ -210,7 +210,7 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 | 3L | Save the address with the World. No carrier or bag item. Replace a lost door automatically under Q6, even if the person who accepted has left. |
 | 3N–3O | Count each lamp independently within 60 inclusive. Door and shop show the room land’s lamp. Show the other known lamp on the map too. |
 | 3M | Every board mirrors Dot from the next Bright after the letter. At five remaining offer the lamp job. At four or fewer skip ahead without adding lamps. |
-| Game Designer, 3M | Confirm the plant hand-in at Dot, the first chest choosing the land, the crossing reset, and who counts an unread sign. Count unread signs for the World and one crossing per player meanwhile. Keep the job through a missed Night and reset only that Night's pairs |
+| 3M | Hand 10 plants to Dot. First chest fixes the land. Count two signs unread in the World. Track each crossing separately per player. Floor contact or leaving resets only that attempt. Keep an unfinished job through a missed Night, clearing only that Night’s pairs. |
 | Writer | Check the drafts below, especially the healing wait now that other potions exist and the names shared with Firsts. Remeasure in the final type |
 
 ## Lines for the Writer
