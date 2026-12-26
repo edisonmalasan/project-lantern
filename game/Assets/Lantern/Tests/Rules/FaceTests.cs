@@ -103,10 +103,20 @@ namespace Lantern.Tests.Rules
         public void ANewCharacterHasTheFirstOfEach() =>
             Assert.AreEqual(new Face(MaskShape.Wick, FlameShape.Wick, FlameColour.Gold), new SavedCharacter(Id, "Reed", new Bag()).Face);
 
+        // Behind the face of a character who was never in a World: that they have held nothing.
+        private static byte[] NothingHeld
+        {
+            get
+            {
+                byte[] known = new SavedCharacter(Id, "Reed", new Bag()).PackKnown();
+                return BitConverter.GetBytes(known.Length).Concat(known).ToArray();
+            }
+        }
+
         [Test]
         public void AFileOfTheEighthVersionHasNoneAndOpensWithTheFirstOfEach()
         {
-            byte[] older = FileOf(Wearing(Mixed)).SkipLast(4 + 3 + 27).ToArray();
+            byte[] older = FileOf(Wearing(Mixed)).SkipLast(4 + 3 + 27 + NothingHeld.Length).ToArray();
             older[5] = 8;
             SavedCharacter opened = Open(Closed(older));
             Assert.AreEqual((default(Face), 3), (opened.Face, opened.Coins));
@@ -115,8 +125,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ANumberThatNobodyKnowsIsDamageAndSoIsOneTooFew()
         {
-            byte[] good = FileOf(Wearing(Last)).SkipLast(4).ToArray();
-            Assert.AreEqual(Last, Open(Closed(good)).Face, "This is how it is forged.");
+            byte[] good = FileOf(Wearing(Last)).SkipLast(4 + NothingHeld.Length).ToArray();
+            Assert.AreEqual(Last, Open(Closed(good.Concat(NothingHeld))).Face, "This is how it is forged.");
             for (int i = 1; i <= 3; i++)
             {
                 var wrong = (byte[])good.Clone();
@@ -127,7 +137,7 @@ namespace Lantern.Tests.Rules
             Damaged(good.Append((byte)0), "one too many");
 
             void Damaged(IEnumerable<byte> bytes, string what) =>
-                Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => Open(Closed(bytes)), what).Why, what);
+                Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => Open(Closed(bytes.Concat(NothingHeld))), what).Why, what);
         }
 
         // Written by version 9, by a GitHub run. Never make it again: it stands for what players already have.

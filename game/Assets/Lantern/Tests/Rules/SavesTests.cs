@@ -91,7 +91,8 @@ namespace Lantern.Tests.Rules
 
         /// <summary>What versions 4 to 10 added, with nothing in it: to a World, and to a character.</summary>
         private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray(),
-            NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 27 + 3]).ToArray();
+            NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 27 + 3])
+                .Concat(Part(new SavedCharacter(Guid.NewGuid(), "Wren", new Bag()).PackKnown())).ToArray();
 
         private static byte[] Closed(byte[] bytes)
         {
@@ -99,6 +100,33 @@ namespace Lantern.Tests.Rules
             foreach (byte one in bytes)
                 number = unchecked((number ^ one) * 16777619);
             return bytes.Concat(BitConverter.GetBytes(number)).ToArray();
+        }
+
+        // Written by version 11, by a GitHub run, before anything was bought or known. Never make them again.
+        private const string BeforeTheShopWorld = "TE5UTgELBQBODw4rXJ0+TZpXbx9qDCoRAQAAAAAAAAAAIHnER2PfCAtPbGQgSGFyYm91cgAAAAAAAAAADAAQAF8AAAABDAAQAAAAAABiQAKMWACSNAMWacZReUQIDMXwwebmUbGREwKI1DvKGg2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGy4hQAAs5oIVQAAAAAAAAAAAA4AAABGAQAAAAAAAAAAKMQDTAoAAABMAQAAAAB+IaoUCgAAAFcBAAAAAMVo/oAAAAAAAAAAAAAAAAgAAABWAQAAePAKZAAAAAAHAAAAUgEA1EU61wEAAAAAkArODg==",
+            BeforeTheShopCharacter = "TE5UTgILBQAdO4pcQnoLT48OPSybfkoiAQAAAAAAAAAAIHnER2PfCARXcmVuAAAAAAAAAAA+AAAAQgMDAQABAAcAAQAAAAIAAgAGAAEAAAAKAAMAFQABAAAAAwQAMgABAAAABQAzAAEAAAAGAFkAAQAAAOJt2s4AAAAAAAAAAAAAAAAAAAAAEwAAAEgBCAAAAE0BAABTofFvAEAIcxYKAAAARwEBTQAAKyPc/RYAAABTAQAAAAABAAAAAgAPAAEAAAB8DxZTKQAAAAAAAAHR+NE=";
+
+        [Test]
+        public void TheFilesFromBeforeTheShopStillOpen()
+        {
+            var world = new Guid("2b0e0f4e-9d5c-4d3e-9a57-6f1f6a0c2a11");
+            var who = new Guid("5c8a3b1d-7a42-4f0b-8f0e-3d2c9b7e4a22");
+            byte[] first = Convert.FromBase64String(BeforeTheShopWorld), second = Convert.FromBase64String(BeforeTheShopCharacter);
+            Assert.AreEqual((11, 11), (first[5], second[5]));
+            var saves = new Saves(new PretendDisk(new Dictionary<string, byte[]>
+            {
+                [world.ToString("N") + ".world"] = first,
+                [who.ToString("N") + ".character"] = second,
+            }));
+            Assert.AreEqual(0, saves.OpenWorld(world).It.Shop.Bought(who, ItemKind.RestPotion, 0));
+            SavedCharacter it = saves.OpenCharacter(who).It;
+            Assert.AreEqual(41, it.Coins);
+            // What is in the bag, on them, owed to them and what bosses gave.
+            CollectionAssert.AreEquivalent(new[]
+            {
+                ItemKind.StrayHand, ItemKind.Lamp, ItemKind.Felt, ItemKind.ScrapPick, ItemKind.Axe, ItemKind.Hammer,
+                ItemKind.Scrap, ItemKind.SoftLanding
+            }, it.Known);
         }
 
         // What is in the files
@@ -1133,8 +1161,8 @@ namespace Lantern.Tests.Rules
             }
             saves.Save(character, Evening);
             byte[] file = disk.Files[Main];
-            Assert.AreEqual(13, file[5]);
-            int first = file.Length - 4 - 3 - 27;
+            Assert.AreEqual(14, file[5]);
+            int first = file.Length - 4 - Part(character.PackKnown()).Count() - 3 - 27;
             Assert.AreEqual(57, BitConverter.ToInt32(file, first - 4));
             CollectionAssert.AreEqual(Enumerable.Range(3, 27).Select(i => (byte)i), file.Skip(first).Take(27));
             SavedCharacter again = new Saves(disk).OpenCharacter(Id).It;
@@ -1142,6 +1170,34 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(colour + 2, again.PaintPots[colour]);
             foreach (int index in new[] { 0, 12, 26 })
                 Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(AsNumber(file, 1, bytes => bytes[first + index] = 30)));
+        }
+
+        [Test]
+        public void ACharacterFromBeforeTheShopKeepsPotsAndFaceAndKnowsWhatTheyHave()
+        {
+            SavedCharacter before = Character();
+            before.Face = new Face(MaskShape.Tallow, FlameShape.Reed, FlameColour.Blue);
+            before.Coins = 57;
+            before.PaintPots[1] = 29;
+            before.PaintPots[27] = 3;
+            before.Bag.Put(10, new Stack(ItemKind.Felt, 2));
+            before.Owed.Add(new Stack(ItemKind.BedSpring, 1));
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            byte[] file = disk.Files[Main].SkipLast(4 + Part(before.PackKnown()).Count()).ToArray();
+            file[5] = 13;
+            disk.Files[Main] = Closed(file);
+
+            for (int turn = 0; turn < 2; turn++)
+            {
+                var saves = new Saves(disk);
+                SavedCharacter it = saves.OpenCharacter(Id).It;
+                Assert.AreEqual((before.Face, 57, 29, 0, 3), (it.Face, it.Coins, it.PaintPots[1], it.PaintPots[2], it.PaintPots[27]));
+                CollectionAssert.IsSubsetOf(new[] { ItemKind.Felt, ItemKind.BedSpring }, it.Known);
+                Assert.IsFalse(it.Known.Contains(ItemKind.Button));
+                saves.Save(it, Evening);
+                Assert.AreEqual(14, disk.Files[Main][5]);
+            }
         }
 
         [Test]
@@ -1181,7 +1237,7 @@ namespace Lantern.Tests.Rules
             else
                 saves.Save(world, Evening);
             byte[] file = disk.Files[name];
-            Assert.AreEqual(13, file[5]);
+            Assert.AreEqual(14, file[5]);
             int offset = NameAt + 1 + "Old Harbour".Length + 8 + 4;
             foreach (Chunk chunk in world.World.Chunks)
             {

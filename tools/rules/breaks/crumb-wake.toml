@@ -271,8 +271,8 @@ new = "wakeRefused && LightLeft == 0"
 [[break]]
 name = "the Guest reads a reason beyond the last one"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = "(int)Refusal.NoLight"
-new = "23"
+old = "(int)Refusal.NotForSale"
+new = "27"
 
 [[break]]
 name = "a missing Light hides the wall in the way"

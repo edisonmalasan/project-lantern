@@ -241,8 +241,8 @@ new = "int place = 2; place < Bag.Places; place++"
 [[break]]
 name = "the last place in the bag is skipped"
 file = "game/Assets/Lantern/Rules/Saved.cs"
-old = "place < Bag.Places; place++"
-new = "place < Bag.Places - 1; place++"
+old = "int place = 1; place < Bag.Places; place++"
+new = "int place = 1; place < Bag.Places - 1; place++"
 
 [[break]]
 name = "the whole pile is opened at once"

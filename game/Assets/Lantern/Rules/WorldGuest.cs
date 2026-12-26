@@ -422,12 +422,17 @@ namespace Lantern.Rules
                 guess?.Hear(answer);
             }
             else if (kind == MessageKind.Bag)
+            {
                 character.Bag.Unpack(Messages.ReadRest(reader));
+                character.LearnBag();
+            }
+            else if (kind == MessageKind.Counter)
+                Counter = Messages.ReadAll(reader, ShopNow.Read);
             else if (kind == MessageKind.Objects)
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
             {
-                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoLight)));
+                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NotForSale)));
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
                 HearDoorAnswer(number, (Refusal)refusal);
