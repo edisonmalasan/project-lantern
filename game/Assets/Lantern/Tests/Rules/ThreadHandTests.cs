@@ -289,7 +289,7 @@ namespace Lantern.Tests.Rules
             return glim;
         }
 
-        private static List<(ThreadEnd, int)> Pulls(Pc pc)
+        private static List<(ThreadEnd, int)> FriendPullsHeard(Pc pc)
         {
             var pulls = new List<(ThreadEnd, int)>();
             pc.Guest.Pulled += (end, by) => pulls.Add((end, by));
@@ -313,7 +313,7 @@ namespace Lantern.Tests.Rules
         {
             AtTheRoom();
             Pc glim = AFriend();
-            var pulls = Pulls(glim);
+            var pulls = FriendPullsHeard(glim);
 
             TakesHold(Press(1, 0), OnFriend);
             Play(Tick);
@@ -335,7 +335,7 @@ namespace Lantern.Tests.Rules
         {
             AtTheRoom();
             Pc glim = AFriend();
-            var pulls = Pulls(glim);
+            var pulls = FriendPullsHeard(glim);
 
             TakesHold(Press(1, 0), OnFriend);
             Assert.IsTrue(tether.Swings);
@@ -364,7 +364,7 @@ namespace Lantern.Tests.Rules
         {
             AtTheRoom();
             Pc glim = AFriend();
-            var pulls = Pulls(glim);
+            var pulls = FriendPullsHeard(glim);
             Assert.AreEqual(Refusal.None, glim.Guest.Hold(ThreadEnd.OnPlayer(1), glim.Body));
             Play(0.3);
 
@@ -460,7 +460,7 @@ namespace Lantern.Tests.Rules
         {
             AtTheRoom();
             Pc glim = AFriend();
-            var pulls = Pulls(glim);
+            var pulls = FriendPullsHeard(glim);
             TakesHold(Press(1, 0), OnFriend);
             ThreadInput jump = Holding(1, 0);
             jump.Jump = true;
