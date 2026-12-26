@@ -2,7 +2,7 @@
 // For each cut give the source rectangle (right & bottom excluded) and pivot, both from top left.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { Picture, cut, alone, lay, move } from '../../tools/painted.mjs';
+import { Picture, cut, alone, lay, move, smooth, thin } from '../../tools/painted.mjs';
 import { colours } from '../../tools/hill-ram.mjs';
 import { writePng } from '../../tools/sheet.mjs';
 
@@ -24,7 +24,16 @@ const sheets = {
 // Remove the remaining magenta along the sunlit leaf edges in linear light.
 function prepare(name, q) {
   const p = q.p;
+  // Thin the wash left between the small sunlit leaves. Keep solid twigs.
+  thin(q, (x, y, i) => smooth(.74, .98, p[4 * i + 3]));
   for (let i = 0; i < p.length; i += 4) {
+    if (!p[i + 3]) continue;
+    const green = p[i + 1];
+    const fringe = smooth(.05, .14, green) * smooth(.28, .65, p[i + 2] / (green || 1));
+    const coverage = Math.min(p[i + 3], p[i - 1], p[i + 7],
+      p[i + 3 - 4 * q.w], p[i + 3 + 4 * q.w]);
+    const ink = (1 - .92 * fringe) * (.12 + .88 * smooth(0, 1, coverage));
+    for (let k = 0; k < 3; k++) p[i + k] *= ink;
     p[i] = Math.min(p[i], .92 * p[i + 1]);
     p[i + 2] = Math.min(p[i + 2], 1.10 * p[i + 1]);
   }
@@ -44,7 +53,9 @@ for (const [sheet, { source, columns, pieces }] of Object.entries(sheets)) {
     const q = alone(src, box, 6);
     prepare(name, q);
     const x = i % columns * width + 24, y = Math.floor(i / columns) * height + 24;
-    lay(atlas, q, move(x - 6, y - 6));
+    // Tightening the edge can detach a few specks. Drop them before packing.
+    const clean = alone(q, [6, 6, q.w - 6, q.h - 6]);
+    lay(atlas, clean, move(x - 6, y - 6));
     cuts[name] = { box: [x, y, x + r - l, y + b - t], pivot: [x + u - l, y + v - t] };
   }
   const file = path(sheet + '-cuts.png');
