@@ -298,6 +298,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WithAWeaponInTheHandTheButtonNeitherDigsNorShowsAFrame()
+        {
+            Set(162, 150, BlockKind.Stone);
+            (Pc reed, WorldHand hand) = Handed();
+            Assert.AreEqual(ItemKind.StrayHand, reed.Character.Bag[1].Thing.Kind, "a new character's");
+            var at = Point(162.5f, 150.5f, use: true);
+            at.Choose = 1;
+
+            CollectionAssert.IsEmpty(Use(hand, reed, at, 2));
+
+            Assert.IsNull(hand.Target);
+            Assert.AreEqual(BlockKind.Stone, At(162, 150));
+        }
+
+        [Test]
         public void TheQuickBarIsChosenByNumberAndByStepsRound()
         {
             (Pc reed, WorldHand hand) = Handed();
