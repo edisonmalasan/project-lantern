@@ -97,6 +97,38 @@ namespace Lantern.Tests
             Assert.AreEqual(SessionState.Playing, host.State);
         }
 
+        [UnityTest]
+        public IEnumerator AFailedLastSaveKeepsTheHostInPlaceUntilTheyRetry()
+        {
+            GameSession host = Copy();
+            host.PlayWorld();
+            yield return HostGuestRig.WaitUntil(() => host.State == SessionState.Playing &&
+                !host.World.Session.IsSaving, "the first save");
+            WorldSession session = host.World.Session;
+            LanternSpirit owner = host.World.Players[session.Me.Player];
+            Vector3 position = owner.transform.position;
+            // A directory where the next temporary file belongs makes the write fail on either OS.
+            string obstacle = Path.Combine(host.WorldFolder, session.Saved.Id.ToString("N") + ".world.new");
+            Directory.CreateDirectory(obstacle);
+            try
+            {
+                host.Leave();
+                Assert.AreEqual(SessionState.Playing, host.State);
+                Assert.IsTrue(host.RetrySave);
+                Assert.AreEqual(UiText.RetrySave, host.Notice);
+                Assert.AreSame(session, host.World.Session);
+                Assert.AreSame(owner, host.World.Players[session.Me.Player]);
+                Assert.AreEqual(position, owner.transform.position);
+            }
+            finally
+            {
+                Directory.Delete(obstacle);
+            }
+            host.Leave();
+            yield return HostGuestRig.WaitUntil(() => host.State == SessionState.Idle, "retry to save and close");
+            Assert.AreEqual(SessionEnd.Left, host.LastEnd);
+        }
+
         [TestCase(SessionEnd.OtherVersion)]
         [TestCase(SessionEnd.ConnectionLost)]
         [TestCase(SessionEnd.GameFull)]

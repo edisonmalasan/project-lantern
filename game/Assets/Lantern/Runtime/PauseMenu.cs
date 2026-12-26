@@ -14,7 +14,7 @@ namespace Lantern
     {
         private GameSession session;
         private GameObject menu;
-        private Button resume, invite, controls, settings, leave;
+        private Button resume, invite, controls, settings, leave, leaveAnyway;
         private MenuPage controlsPage, settingsPage;
         private Text notice;
         private InputAction toggle, back;
@@ -39,6 +39,8 @@ namespace Lantern
             controls = MenuUi.Button(column, UiText.Controls, () => controlsPage.Open(menu, controls));
             settings = MenuUi.Button(column, UiText.Settings, () => settingsPage.Open(menu, settings));
             leave = MenuUi.Button(column, UiText.Leave, Leave);
+            leaveAnyway = MenuUi.Button(column, UiText.LeaveAnyway, () => session.Leave(true));
+            leaveAnyway.gameObject.SetActive(false);
             MenuUi.Label(column, UiText.PauseHint);
             notice = MenuUi.Message(column);
             menu.SetActive(false);
@@ -106,14 +108,23 @@ namespace Lantern
                 MenuUi.Chain(resume, invite, controls, settings, leave);
             else
                 MenuUi.Chain(resume, controls, settings, leave);
-            ShowNotice();
             menu.SetActive(true);
             IsOpen = true;
+            ShowNotice();
             IsCovering = true;
             MenuUi.Focus(resume);
         }
 
-        private void ShowNotice() => notice.text = session.Notice;
+        private void ShowNotice()
+        {
+            notice.text = session.Notice;
+            if (!session.RetrySave)
+                return;
+            if (!IsOpen)
+                Open();
+            leaveAnyway.gameObject.SetActive(true);
+            MenuUi.Chain(resume, controls, settings, leave, leaveAnyway);
+        }
 
         /// <summary>From a page to the menu, and from the menu to the game.</summary>
         private void GoBack()
@@ -146,8 +157,9 @@ namespace Lantern
 
         private void Leave()
         {
-            Close();
             session.Leave();
+            if (!session.RetrySave)
+                Close();
         }
     }
 }

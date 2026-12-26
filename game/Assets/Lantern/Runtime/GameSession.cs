@@ -30,7 +30,13 @@ namespace Lantern
         CouldNotHost,
         CouldNotJoinThroughSteam,
         CouldNotHostThroughSteam,
-        SteamClosed
+        SteamClosed,
+        OtherVersion,
+        AlreadyHere,
+        CharacterUnreadable,
+        SaveInUse,
+        CannotOpenWorld,
+        SaveFailed
     }
 
     /// <summary>
@@ -47,6 +53,7 @@ namespace Lantern
         public const string DefaultAddress = "127.0.0.1";
         public const string StartScene = "StartScreen";
         public const string GameScene = "Playable";
+        public const string WorldScene = "World";
 
         private const float GiveUpSeconds = 8f;
         // A first connection through Steam's relay takes longer than one over the local network.
@@ -78,6 +85,10 @@ namespace Lantern
         public SessionState State { get; private set; }
         public SessionEnd LastEnd { get; private set; }
         public bool IsHost { get; private set; }
+        internal bool IsWorld { get; private set; }
+        internal WorldSessionView World { get; private set; }
+        internal string WorldFolder { get; set; }
+        internal bool RetrySave { get; private set; }
 
         /// <summary>The address last passed to Join, so a screen can show it again.</summary>
         public string Address { get; private set; } = DefaultAddress;
@@ -118,14 +129,19 @@ namespace Lantern
         public void ListenForInvites() => SteamIsReady();
 
         /// <summary>Starts a game as Host. It works alone. Friends can be invited if Steam is running.</summary>
-        public void Play()
+        public void Play() => StartGame(false);
+
+        public void PlayWorld() => StartGame(true);
+
+        private void StartGame(bool world)
         {
             if (State != SessionState.Idle)
                 return;
 
             IsHost = true;
+            IsWorld = world;
             ForgetInvitations();
-            overSteam = SteamIsReady();
+            overSteam = !world && SteamIsReady();
             Enter(SessionState.Starting);
             StartCoroutine(GiveUpAfter(GiveUpSeconds, CouldNotHost));
             StartCoroutine(HostGame());
@@ -138,6 +154,7 @@ namespace Lantern
                 return;
 
             IsHost = false;
+            IsWorld = false;
             ForgetInvitations();
             overSteam = false;
             Address = address?.Trim() ?? "";
@@ -160,6 +177,7 @@ namespace Lantern
                 return;
 
             IsHost = false;
+            IsWorld = false;
             HostSteamId = hostSteamId;
             Notice = "";
             overSteam = SteamIsReady();
@@ -180,7 +198,7 @@ namespace Lantern
         /// Whether to offer Invite: a Host, in a copy that can use Steam. It is also true while Steam is closed,
         /// because Invite then says what to do about it.
         /// </summary>
-        public bool CanOfferInvite => IsHost && steam != null && !steam.Service.CanNeverStart;
+        public bool CanOfferInvite => IsHost && !IsWorld && steam != null && !steam.Service.CanNeverStart;
 
         /// <summary>
         /// Opens Steam's friend list so the Host can invite a friend. When that cannot be done,
@@ -204,11 +222,22 @@ namespace Lantern
         }
 
         /// <summary>Leaves the game, or stops trying to get into one. A Host first tells the Guests.</summary>
-        public void Leave()
+        public void Leave() => Leave(false);
+
+        internal void Leave(bool anyway)
         {
             if (State == SessionState.Idle || State == SessionState.Leaving)
                 return;
 
+            if (World != null && !World.Leave(anyway && RetrySave))
+            {
+                quitWhenIdle = false;
+                invitedBy = 0;
+                RetrySave = true;
+                Tell(UiText.RetrySave);
+                return;
+            }
+            RetrySave = false;
             if (IsHost && State == SessionState.Playing)
                 StartCoroutine(SayGoodbyeThenEnd());
             else
@@ -221,6 +250,14 @@ namespace Lantern
 
         private void Update()
         {
+            if (World != null && State != SessionState.Leaving)
+            {
+                SessionEnd why = World.Step();
+                if (why != SessionEnd.None)
+                    End(why);
+                else if (State != SessionState.Playing && World.Playing)
+                    Enter(SessionState.Playing);
+            }
             // Steam may be opened, or opened again, while the player waits. Without it no invitation is heard.
             if (wantsSteam && lobby == null && !steam.Service.CanNeverStart &&
                 Time.realtimeSinceStartup >= nextSteamTry)
@@ -233,6 +270,7 @@ namespace Lantern
         private void OnDestroy()
         {
             Application.wantsToQuit -= OnWantsToQuit;
+            World?.Dispose();
             if (steam == null)
                 return;
 
@@ -264,13 +302,18 @@ namespace Lantern
             Network.ClientManager.OnAuthenticated += OnEntered;
 
             var door = Network.GetComponent<RoomDoor>();
-            door.BeforeEntering = ready => StartCoroutine(ShowGameSceneThen(ready));
+            door.IsWorld = IsWorld;
+            door.BeforeEntering = ready =>
+            {
+                IsWorld = door.IsWorld;
+                StartCoroutine(ShowGameSceneThen(ready));
+            };
             door.TurnedAway += OnTurnedAway;
         }
 
         private IEnumerator HostGame()
         {
-            yield return ShowScene(GameScene);
+            yield return ShowScene(IsWorld ? WorldScene : GameScene);
             CreateNetwork();
             if (!Network.ServerManager.StartConnection())
                 End(CouldNotHost);
@@ -278,7 +321,7 @@ namespace Lantern
 
         private IEnumerator ShowGameSceneThen(Action ready)
         {
-            yield return ShowScene(GameScene);
+            yield return ShowScene(IsWorld ? WorldScene : GameScene);
             ready();
         }
 
@@ -330,8 +373,18 @@ namespace Lantern
 
         private void OnEntered()
         {
-            if (State == SessionState.Starting || State == SessionState.Joining)
+            if (State != SessionState.Starting && State != SessionState.Joining)
+                return;
+            if (!IsWorld)
+            {
                 Enter(SessionState.Playing);
+                return;
+            }
+            World = new WorldSessionView(Network, IsHost);
+            WorldFolder ??= System.IO.Path.Combine(Application.persistentDataPath, "FirstEvening");
+            SessionEnd why = World.Open(IsHost, WorldFolder);
+            if (why != SessionEnd.None)
+                End(why);
         }
 
         private void OnTurnedAway(SessionEnd why)
@@ -465,6 +518,16 @@ namespace Lantern
         private void End(SessionEnd why)
         {
             StopAllCoroutines();
+            if (World != null)
+            {
+                if (!IsHost && why != SessionEnd.Left)
+                    World.Lost(why == SessionEnd.HostLeft);
+                World.Dispose();
+                if (World.Session?.End == Rules.WorldSessionEnd.Left && World.Session.SaveWrong != null)
+                    why = SessionEnd.SaveFailed;
+                World = null;
+                RetrySave = false;
+            }
             // A hint about inviting belongs to the game that is ending. LastEnd says why it ended.
             Notice = "";
             // A game left for an invitation keeps the lobby, which has already moved to the new Host's.
