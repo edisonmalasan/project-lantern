@@ -2,7 +2,7 @@
   "schema": "plain-blocks-v1",
   "note": "Plain coloured Blocks, back walls and geometric object shapes for the first Unity World (docs/sandbox/unity-side.md, docs/sandbox/first-playtest-world.md). Names match BlockKind, BlockShape, WallKind and ObjectKind in game/Assets/Lantern/Rules/. Object coordinates are in Blocks from bottom-left (0, 0), y up. Primitives use rect, tri and line only.",
   "ink": "#0b111b",
-  "lines": { "ink": 0.034, "top": 0.06, "bottom": 0.055, "crack": 0.025, "outline": 0.03, "outlineTriangle": 1.35 },
+  "lines": { "ink": 0.034, "top": 0.06, "bottom": 0.055, "crack": 0.025, "outline": 0.03, "outlineTriangle": 1.35, "slopeScale": 1.414 },
   "crack": { "color": "#121820", "alpha": 0.55 },
   "broken": [[0.06, 0.34], [0.44, 0.68], [0.78, 0.94]],
   "standIn": { "block": "Stone", "wall": "Stone" },
@@ -54,6 +54,8 @@
       "fill": "#5c4635",
       "top": "#8da852",
       "topStyle": "grass",
+      "bareTop": "#8a6f56",
+      "bareTopStyle": "broken",
       "surfaceBand": { "color": "#5f823a", "height": 0.22 },
       "bottom": "#3f2f23",
       "edgeLine": true
@@ -210,6 +212,37 @@
       ],
       "leftBracket": { "kind": "tri", "points": [[0.04, 0.72], [0.24, 0.72], [0.04, 0.54]], "color": "#5e4430" },
       "rightBracket": { "kind": "tri", "points": [[0.96, 0.72], [0.76, 0.72], [0.96, 0.54]], "color": "#5e4430" }
+    },
+    "Half": {
+      "height": 0.5,
+      "marks": false,
+      "fill": { "kind": "rect", "x": 0.0, "y": 0.0, "w": 1.0, "h": 0.5 },
+      "topFace": { "kind": "line", "x1": 0.0, "y1": 0.5, "x2": 1.0, "y2": 0.5 },
+      "covers": { "bottom": [0.0, 1.0], "left": [0.0, 0.5], "right": [0.0, 0.5] }
+    },
+    "RisesRight": {
+      "marks": false,
+      "fill": { "kind": "tri", "points": [[0.0, 0.0], [1.0, 1.0], [1.0, 0.0]] },
+      "topFace": { "kind": "line", "x1": 0.0, "y1": 0.0, "x2": 1.0, "y2": 1.0 },
+      "covers": { "bottom": [0.0, 1.0], "right": [0.0, 1.0] }
+    },
+    "RisesLeft": {
+      "marks": false,
+      "fill": { "kind": "tri", "points": [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0]] },
+      "topFace": { "kind": "line", "x1": 0.0, "y1": 1.0, "x2": 1.0, "y2": 0.0 },
+      "covers": { "bottom": [0.0, 1.0], "left": [0.0, 1.0] }
+    },
+    "CeilingRisesRight": {
+      "marks": false,
+      "fill": { "kind": "tri", "points": [[0.0, 0.0], [0.0, 1.0], [1.0, 1.0]] },
+      "bottomFace": { "kind": "line", "x1": 0.0, "y1": 0.0, "x2": 1.0, "y2": 1.0 },
+      "covers": { "top": [0.0, 1.0], "left": [0.0, 1.0] }
+    },
+    "CeilingRisesLeft": {
+      "marks": false,
+      "fill": { "kind": "tri", "points": [[0.0, 1.0], [1.0, 1.0], [1.0, 0.0]] },
+      "bottomFace": { "kind": "line", "x1": 0.0, "y1": 1.0, "x2": 1.0, "y2": 0.0 },
+      "covers": { "top": [0.0, 1.0], "right": [0.0, 1.0] }
     }
   },
   "walls": {
@@ -224,9 +257,9 @@
     "Stone": {
       "isBuilt": false,
       "letsDaylightThrough": false,
-      "fill": "#1d252c",
+      "fill": "#272b2f",
       "top": null,
-      "bottom": "#151a22",
+      "bottom": "#1c2024",
       "edgeLine": false
     },
     "BuiltStone": {
@@ -353,6 +386,12 @@
         { "kind": "rect", "x": 0.24, "y": 1.10, "w": 0.52, "h": 0.74, "color": "#5c422c" },
         { "kind": "rect", "x": 0.24, "y": 0.18, "w": 0.52, "h": 0.74, "color": "#5c422c" },
         { "kind": "rect", "x": 0.66, "y": 0.94, "w": 0.14, "h": 0.12, "color": "#c2a35b" }
+      ],
+      "openShapes": [
+        { "kind": "rect", "x": 0.14, "y": 1.86, "w": 0.72, "h": 0.14, "color": "#5c422c" },
+        { "kind": "rect", "x": 0.14, "y": 0.00, "w": 0.20, "h": 1.88, "color": "#856242" },
+        { "kind": "rect", "x": 0.28, "y": 0.06, "w": 0.06, "h": 1.76, "color": "#9c7858" },
+        { "kind": "rect", "x": 0.34, "y": 0.94, "w": 0.10, "h": 0.12, "color": "#c2a35b" }
       ]
     },
     "Table": {
