@@ -148,7 +148,10 @@ namespace Lantern.Rules
         Scraper = 142,
         Stamp = 143,
         MapLetter = 144,
-        ReturnedPost = 145
+        ReturnedPost = 145,
+        // 146 is given out as well.
+        Forge3 = 147,
+        ColdIronBar = 148
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -322,7 +325,11 @@ namespace Lantern.Rules
             new Item(ItemKind.Scraper, "Scraper", ItemGroup.Other, 2, 1),
             new Item(ItemKind.Stamp, "Stamp", ItemGroup.Material, 3, Many),
             new Item(ItemKind.MapLetter, "Map letter", ItemGroup.Potion, 3, Some),
-            new Item(ItemKind.ReturnedPost, "Returned Post", ItemGroup.Weapon, 3, Some)
+            new Item(ItemKind.ReturnedPost, "Returned Post", ItemGroup.Weapon, 3, Some),
+            // Not here yet: 146.
+            null,
+            new Item(ItemKind.Forge3, "Forge 3", ItemGroup.Block, 3, Some, placesObject: true),
+            new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many)
         };
 
         public readonly ItemKind Kind;

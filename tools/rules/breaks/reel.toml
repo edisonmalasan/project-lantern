@@ -383,12 +383,8 @@ new = 'ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12, holdsThread: true'
 [[break]]
 name = "it is no shining head"
 file = "game/Assets/Lantern/Rules/ObjectType.cs"
-old = '''
-Hold.Ground, shines: 12) { Head = PondHead.Shining }
-        };'''
-new = '''
-Hold.Ground, shines: 12)
-        };'''
+old = 'ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining }'
+new = 'ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12)'
 
 [[break]]
 name = "while he fights too"

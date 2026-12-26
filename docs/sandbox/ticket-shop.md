@@ -62,6 +62,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | **18** | SecondKnot, SpareFuse, OneMoreCoat, HoldYourBreath, BucketAndSpade, ShoppingList |
 | **17** | WalkingKettle |
 | **14** | Springbow |
+| **15** | Forge3 (half of its Forge 2 and ten brass bars) |
 | **13** | SnipperAxe |
 | **12** | FeltSoles, BouncingBoots, HardHead, TurnipGrin, DirtyFingernails, RoundEyes, Bed, DinnerBell |
 | **11** | Forge2 |
@@ -71,7 +72,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | **6** | Chest, RestPotion |
 | **5** | Workbench, PracticeDummy, LampPost, Stamp, MapLetter |
 | **4** | Table, BellPick |
-| **3** | SnipperIron, LeadPipe, SiltPearl, PaperWing, Button, ThreadWax, Fur, WhiteHide, Claw, SummerGem, Bandage, ColdIronOre, FrostMint, Saltwort, Door, PaintPot (every colour) |
+| **3** | SnipperIron, LeadPipe, SiltPearl, PaperWing, Button, ThreadWax, Fur, WhiteHide, Claw, SummerGem, Bandage, ColdIronOre, FrostMint, Saltwort, Door, PaintPot (every colour), ColdIronBar |
 | **2** | FlatStone, CandleWax, BedSpring, LampOil, Scrap, Felt, Jelly, FlowerSeed, Honey, MossWool, RootHorn, PatchCloth, TurnipLantern, Velvet, Acorn, DandelionDown, Lampcap, Glowbud, BrassOre, BrassBar, FirCone, Cactus, Chair, PaperLantern |
 | **1** | Timber, Lamp |
 

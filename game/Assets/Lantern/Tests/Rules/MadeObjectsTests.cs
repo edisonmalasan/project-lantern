@@ -58,7 +58,7 @@ namespace Lantern.Tests.Rules
                 "None=0 Start=1 Tree=2 ScrapHeap=3 Glowbud=4 OldBed=5 Lampcap=6 FlatStone=7 Pot=8 SpareFlame=9 StreetLamp=10 PipeMouth=11 "
                 + "Chest=12 Lamp=13 Hook=14 Workbench=15 Forge2=16 Door=17 Table=18 Chair=19 Bed=20 PracticeDummy=21 LampPost=22 "
                 + "PaperLantern=23 PearlLamp=24 DinnerBell=25 Popper=26 Crumb=27 Boat=28 AppleTree=29 "
-                + "EmptyPlot=30 UnlitLamp=31 Signpost=32 Peg=33 Fir=34 Palm=35 Cactus=36 FrostMint=37 Saltwort=38 MemoryLamp=39",
+                + "EmptyPlot=30 UnlitLamp=31 Signpost=32 Peg=33 Fir=34 Palm=35 Cactus=36 FrostMint=37 Saltwort=38 MemoryLamp=39 Forge3=40",
                 string.Join(" ", Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Select(kind => $"{kind}={(int)kind}")));
         }
 

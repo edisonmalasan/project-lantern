@@ -1,0 +1,132 @@
+# 3F.1: a standing Forge 2 grows into a Forge 3, and cold iron. How this works: tools/break_rules.py
+
+[[break]]
+name = "a Forge 3 takes ten bell bronze"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = '(ItemKind.BellBronze, 10), (ItemKind.BrassBar, 10)),'
+new = '(ItemKind.BellBronze, 9), (ItemKind.BrassBar, 10)),'
+
+[[break]]
+name = "a Forge 3 takes ten brass bars"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = '(ItemKind.BellBronze, 10), (ItemKind.BrassBar, 10)),'
+new = '(ItemKind.BellBronze, 10), (ItemKind.BrassBar, 9)),'
+
+[[break]]
+name = "it is made at a Forge 2"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Forge, 3, ItemKind.Forge3'
+new = 'Make(Bench, 3, ItemKind.Forge3'
+
+[[break]]
+name = "cold iron takes two ore"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = '(ItemKind.ColdIronOre, 2)));'
+new = '(ItemKind.ColdIronOre, 1)));'
+
+[[break]]
+name = "cold iron is made at a Forge 3"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(GreatForge, 3, ItemKind.ColdIronBar'
+new = 'Make(Forge, 3, ItemKind.ColdIronBar'
+
+[[break]]
+name = "a Forge 3 is a Forge 2 grown"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'GrownFrom = ObjectKind.Forge2 }'
+new = 'GrownFrom = ObjectKind.None }'
+
+[[break]]
+name = "a grown station does the work of the one it was"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'stations.Any(near => ObjectType.DoesTheWorkOf(near, recipe.Station))'
+new = 'stations.Contains(recipe.Station)'
+
+[[break]]
+name = "but no other station's work"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'if (type.Item == needed)'
+new = 'if (type.Item == needed || type.IsStation)'
+
+[[break]]
+name = "only a Forge 2 itself grows"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '(grows ? stations.Contains(recipe.Station) : '
+new = '(false ? stations.Contains(recipe.Station) : '
+
+[[break]]
+name = "nothing of a grown station goes into the bag"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ': grows || AddResults(after, recipe);'
+new = ': AddResults(after, recipe);'
+
+[[break]]
+name = "one press grows one station"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'upgrades || grows ? (yes ? 1 : 0) : times;'
+new = 'upgrades ? (yes ? 1 : 0) : times;'
+
+[[break]]
+name = "the station grows when it is paid for"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (answer.Yes && Recipe.All[recipe].GrowsItsStation)'
+new = 'if (answer.Yes && !Recipe.All[recipe].GrowsItsStation && answer.Times < 0)'
+
+[[break]]
+name = "what grows is told to everybody"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''objects.Replace(new WorldObject(recipe.Makes[0].Kind, station.Spot));
+            TellObjects(Chunk.Of(station.Spot));'''
+new = '''objects.Replace(new WorldObject(recipe.Makes[0].Kind, station.Spot));'''
+
+[[break]]
+name = "the nearest station grows"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''Reaches(player, it, Near))
+                .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).FirstOrDefault();'''
+new = '''Reaches(player, it, Near))
+                .OrderByDescending(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).FirstOrDefault();'''
+
+[[break]]
+name = "how far a station is counts from its middle"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'float across = it.Spot.X + it.Type.Width / 2f - player.X'
+new = 'float across = it.Spot.X + 0.5f - player.X'
+
+[[break]]
+name = "a station of the very kind is looked for"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Type.IsStation && it.Type.Item == station && Reaches'
+new = 'it.Type.IsStation && ObjectType.DoesTheWorkOf(it.Type.Item, station) && Reaches'
+
+[[break]]
+name = "a Forge 3 is a station"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.Forge3, isStation: true)'
+new = 'ItemKind.Forge3, isStation: false)'
+
+[[break]]
+name = "a Forge 3 is as large as a Forge 2"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.Forge3, 2, 2,'
+new = 'ObjectKind.Forge3, 2, 1,'
+
+[[break]]
+name = "only the Bell pick digs cold iron ore"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "BlockKind.ColdIronOre, 'i', Ground.Firm, 3,"
+new = "BlockKind.ColdIronOre, 'i', Ground.Firm, 1,"
+
+[[break]]
+name = "Crumb pays for a Forge 3 by what went into it"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '(15, new[] { ItemKind.Forge3 }),'
+new = '(14, new[] { ItemKind.Forge3 }),'
+
+[[break]]
+name = "Crumb pays for cold iron as for a bar"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''ItemKind.PaintPot,
+                ItemKind.ColdIronBar }),'''
+new = '''ItemKind.PaintPot }),
+            (2, new[] { ItemKind.ColdIronBar }),'''

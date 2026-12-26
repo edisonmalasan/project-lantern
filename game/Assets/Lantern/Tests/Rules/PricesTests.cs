@@ -24,6 +24,7 @@ namespace Lantern.Tests.Rules
                 ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.ParasolHat, ItemKind.WoodenHead }),
             (17, new[] { ItemKind.WalkingKettle }),
             (14, new[] { ItemKind.Springbow }),
+            (15, new[] { ItemKind.Forge3 }),
             (13, new[] { ItemKind.SnipperAxe }),
             (12, new[] { ItemKind.FeltSoles, ItemKind.BouncingBoots, ItemKind.HardHead, ItemKind.TurnipGrin,
                 ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell }),
@@ -38,7 +39,8 @@ namespace Lantern.Tests.Rules
             (3, new[] { ItemKind.SnipperIron, ItemKind.LeadPipe, ItemKind.SiltPearl, ItemKind.PaperWing, ItemKind.Button,
                 ItemKind.ThreadWax, ItemKind.Fur, ItemKind.WhiteHide, ItemKind.Claw, ItemKind.SummerGem, ItemKind.Bandage,
                 ItemKind.ColdIronOre, ItemKind.FrostMint, ItemKind.Saltwort, ItemKind.Door, ItemKind.Bone, ItemKind.LongBone,
-                ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot }),
+                ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot,
+                ItemKind.ColdIronBar }),
             (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
@@ -100,6 +102,11 @@ namespace Lantern.Tests.Rules
         [TestCase(ItemKind.SecondKnot, 18)]
         [TestCase(ItemKind.Jelly, 2)]
         public void CrumbPays(ItemKind kind, int coins) => Assert.AreEqual(coins, Prices.Pays(kind).Coins);
+
+        // Half of all that went into it: the Forge 2 that grew, and the ten bars. A boss's piece brings nothing.
+        [Test]
+        public void AForge3PaysHalfOfItsForge2AndItsBars() => Assert.AreEqual(
+            (Prices.Pays(ItemKind.Forge2).Coins + 10 * Prices.Pays(ItemKind.BrassBar).Coins) / 2, Prices.Pays(ItemKind.Forge3).Coins);
 
         [Test]
         public void AStrayHandMadeStrongerPaysHalfOfTheStepOnTop()

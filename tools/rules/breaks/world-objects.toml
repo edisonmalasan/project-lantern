@@ -389,8 +389,8 @@ new = 'it.Chest != null'
 [[break]]
 name = "chests in any order"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = '.OrderBy(it => Distance(player, it)).ThenBy'
-new = '.OrderBy(it => 0).ThenBy'
+old = '.OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest)'
+new = '.OrderBy(it => 0).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest)'
 
 [[break]]
 name = "not quite so near"
