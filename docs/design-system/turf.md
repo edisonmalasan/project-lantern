@@ -24,7 +24,8 @@ Its pieces follow the quarters of the edge sheets. 0,0 is the middle of the Bloc
 
 - **Which look:** by the place of the Block, never by chance, so that all PCs show the same.
 - **How high:** 0.2 of a Block at most, on slopes 0.22. The rule allows 0.3. The line one walks on is the pale line in the middle.
-- **Where:** on Meadow soil with nothing over it up to the open sky. In caves the soil stays bare, with its own broken pale line.
+- **Where:** on a Block of Meadow soil if the Spot above it holds no Block **and has no back wall** (`WallKind.None`). The ground of a made World has a stone wall behind it, its top row too, and digging leaves that wall. So caves and dug holes stay bare, with the soil's own broken pale line. The Lead Programmer read this from the rules code; nobody has seen it on a screen.
+- **Two places where a dug hole still gets turf:** where somebody hammered the back wall away, which is fine, and where the ground never had one. In [the feel World](../sandbox/first-playtest-world.md) that is all above `y = 50`, so the hill at `112..125`.
 
 ## Make them again
 
@@ -32,4 +33,4 @@ Its pieces follow the quarters of the edge sheets. 0,0 is the middle of the Bloc
 
 ## Questions
 
-1. **Does turf grow back where somebody dug?** By the rule above it stands at once on the floor of any hole that is open to the sky. In the picture a dug place stays bare, which looks better, but the World does not remember what was dug. *For the Lead Programmer: can a player's PC tell? If not, the simple rule is good enough.*
+None open. Whether turf grows where somebody dug: no, by the back wall (Lead Programmer).

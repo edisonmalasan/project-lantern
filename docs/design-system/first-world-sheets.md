@@ -109,7 +109,6 @@ The number is the pass; 2 brings the painted Meadow too. It copies pictures, a l
 ## Questions
 
 1. **The oak in pass 1:** we have only painted oaks, so a plain one stands among drawn things. Is that right, or shall I draw one? *For the Art Director. Until then: plain.*
-2. **Does turf grow on ground that was dug free, and can a PC tell?** [The reason](turf.md). *For the Lead Programmer.*
-3. **How often does a Trip thread glint?** I took every 2 seconds ([traps.md](traps.md)). *For the Game Designer.*
+2. **How often does a Trip thread glint?** I took every 2 seconds ([traps.md](traps.md)). *For the Game Designer.*
 
-Answered: an oak's hook counts, and the trunk stands aside (Producer). The folders are named (Lead Programmer).
+Answered: an oak's hook counts, and the trunk stands aside (Producer). The folders are named, and dug ground gets no turf: a PC knows it by the back wall ([turf.md](turf.md)) (Lead Programmer).
