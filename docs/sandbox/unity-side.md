@@ -30,7 +30,8 @@ The left column is written now and tested on GitHub. The right is the shell, whi
 | What a Chunk looks like | A list of coloured squares with edge marks, from Blocks, back walls and objects | Fill a mesh |
 | Light | Which lamps and players shine, and one byte of darkness for each cell in view | Upload a texture and lay it over |
 | The hand | Aim (mouse, stick) to a cell, how long to hold, what is in hand, the request to `WorldGuest` | Read the buttons into a plain record, draw the aim frame |
-| Quick bar | Eight places: what, how many, which is chosen | Draw eight boxes |
+| Quick bar | Eight places: what, how many, which is chosen (`WorldHand.Bar`), and the swap to the weapon and back | Draw eight boxes |
+| Picking up | Each step, which loose things to ask the Host for (`PickingUp`): within reach, only what has room, once while the answer is on its way, nothing for somebody who has fallen | Call it in every step; show "Your bag is full." when it says `NoRoom`; let the things fly |
 | Thread on Blocks | Choose, tie, keep, let go when dug away | `LanternTether` swings from a point; `ThreadLook` draws it |
 
 **The grid mover is the main choice.** Today movement asks Unity about walls in one function only (`Clearance`, a box cast). Step 0 keeps that. In a World the same question is answered from the Blocks' numbers. Then a World needs no Block colliders: nothing to join into boxes, nothing to rebuild after a dig, nothing to catch on. Ten minutes of random running and dashing can be tested on GitHub. The technical plan names this as the fallback if colliders fail; I would start with it.
@@ -76,7 +77,7 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 | U6 | L | The thread on Blocks, the owner's side | #40 |
 | **Wave 3** | | | |
 | U7 | G | The light picture | #43 |
-| U8 | I | The quick bar | #44 |
+| U8 | I | The quick bar and picking up | #44 |
 | U9 | L | `LanternMovement` asks through the interface; Step 0 unchanged | #38 |
 | **Shell** | | | |
 | S1 | G | Bytes over FishNet, the button, the World's scene | #39, #42 |

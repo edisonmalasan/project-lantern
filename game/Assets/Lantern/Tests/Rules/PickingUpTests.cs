@@ -61,6 +61,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheHostsOwnPlayerIsAnsweredAtOnceAndPicksUpToo()
+        {
+            Lie(162, 150, ItemKind.Stone, 3);
+            Lie(158, 150, ItemKind.Silt, 1);
+            SavedCharacter wick = NewCharacter("Wick");
+            var body = new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f);
+            WorldGuest own = host.JoinHere(3, wick, body);
+            Play(1);
+
+            Assert.AreEqual(Refusal.None, new PickingUp(own, wick).Step(Tick, body));
+
+            Assert.AreEqual(3, wick.Bag.CountOf(ItemKind.Stone));
+            Assert.AreEqual(1, wick.Bag.CountOf(ItemKind.Silt));
+            Assert.AreEqual(0, own.Loose.Count);
+        }
+
+        [Test]
         public void ItReachesAsFarAsTheHostSays()
         {
             // 4.5 and just over 5 from the middle of the player.
