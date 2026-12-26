@@ -24,8 +24,8 @@ namespace Lantern.Rules
 
     /// <summary>
     /// The hand on Blocks, on the player's own PC: where it aims and what the button does with what is in it
-    /// (screens-and-controls.md, Aiming a single Block). A Block or an object in the hand is put down, one for each
-    /// press. A weapon in the hand is none of its business. With anything else the right tool is taken: holding digs a column 2 high or cuts a tree, and a press
+    /// (screens-and-controls.md, Aiming a single Block). Holding lays Blocks and back walls. Objects go down once
+    /// per press. A weapon hits elsewhere. With the tools, holding digs a column 2 high or cuts a tree, and a press
     /// picks what grows or takes back what a player put down. It asks WorldGuest; it changes nothing itself.
     /// </summary>
     public sealed class WorldHand
@@ -33,6 +33,9 @@ namespace Lantern.Rules
         private readonly WorldGuest guest;
         private readonly SavedCharacter character;
         private bool wasDown;
+        // The length of one push of the hand (dig-and-place.md).
+        private const double PushSeconds = 0.16;
+        private double sincePlacement;
         // For how long the button has been held on this Spot.
         private Spot? working;
         private double worked;
@@ -58,9 +61,14 @@ namespace Lantern.Rules
         /// <summary>How far the swing or the cut under way has come, 0 to 1.</summary>
         public double Progress { get; private set; }
 
-        public Deed Action => Deed.None;
-        public double Duration => 0;
-        public Spot? Push => null;
+        /// <summary>What the hand is doing this step, including the last blow at Progress 1.</summary>
+        public Deed Action { get; private set; }
+
+        /// <summary>Seconds for the whole dig or cut, zero otherwise.</summary>
+        public double Duration { get; private set; }
+
+        /// <summary>Where to start a push, only in the step this PC accepted the request. The Host has the last word.</summary>
+        public Spot? Push => Action is Deed.Place or Deed.Pick or Deed.TakeBack ? Target : null;
 
         /// <summary>
         /// Call it in every step. seconds: since the step before. others: all other players and Mobs near by, never null.
@@ -70,10 +78,12 @@ namespace Lantern.Rules
         {
             bool pressed = input.Use && !wasDown;
             wasDown = input.Use;
+            sincePlacement = pressed ? PushSeconds : sincePlacement + seconds;
             Choose(input);
             Target = Second = null;
             Why = Refusal.None;
-            Progress = 0;
+            Action = Deed.None;
+            Progress = Duration = 0;
             if (!guest.IsIn)
             {
                 Rest();
@@ -91,11 +101,16 @@ namespace Lantern.Rules
                     return Refusal.None;
                 }
                 if (item.Block != BlockKind.None)
-                    return Build(pressed, input, player,
+                    return Build(pressed, input, player, repeat: true,
                         spot => MayPlace(spot, item, player, others),
                         spot => guest.Place(Held, spot, item.Shape, player, others));
+                if (item.Wall != WallKind.None)
+                    return Build(pressed, input, player, repeat: true,
+                        spot => IsUnknown(spot) ? Refusal.Protected
+                            : WallPlacing.MayPlace(guest.World, spot, item.Wall, player, guest.Objects.IsWallProtected),
+                        spot => guest.PlaceWall(spot, item.Wall, player));
                 if (ObjectType.Of(thing.Kind) is ObjectType type)
-                    return Build(pressed, input, player,
+                    return Build(pressed, input, player, repeat: false,
                         spot => IsUnknown(spot) ? Refusal.Protected : guest.Objects.MayPlace(type.Kind, spot, player, others),
                         spot => guest.PutObject(Held, spot, player, others));
             }
@@ -121,16 +136,25 @@ namespace Lantern.Rules
 
         // ---- Putting down
 
-        private Refusal Build(bool pressed, HandInput input, Body player, Func<Spot, Refusal> may, Func<Spot, Refusal> put)
+        private Refusal Build(bool pressed, HandInput input, Body player, bool repeat, Func<Spot, Refusal> may, Func<Spot, Refusal> put)
         {
             Rest();
             if (!(FreeSpot(input, player, may) is Spot spot))
                 return Refusal.None;
             Target = spot;
             Why = may(spot);
-            if (!pressed)
+            if (!input.Use || (!pressed && !repeat) || sincePlacement < PushSeconds)
                 return Refusal.None;
-            return Why == Refusal.None ? put(spot) : Why;
+            if (Why == Refusal.None)
+            {
+                Why = put(spot);
+                if (Why == Refusal.None)
+                {
+                    Action = Deed.Place;
+                    sincePlacement = 0;
+                }
+            }
+            return pressed ? Why : Refusal.None;
         }
 
         private Refusal MayPlace(Spot spot, Item item, Body player, IEnumerable<Body> others) =>
@@ -193,7 +217,10 @@ namespace Lantern.Rules
                     return Refusal.None;
                 if (Why != Refusal.None)
                     return Why;
-                return deed == Deed.Pick ? guest.Gather(spot, player) : guest.TakeObject(spot, player);
+                Why = deed == Deed.Pick ? guest.Gather(spot, player) : guest.TakeObject(spot, player);
+                if (Why == Refusal.None)
+                    Action = deed;
+                return Why;
             }
             if (!input.Use)
             {
@@ -209,6 +236,8 @@ namespace Lantern.Rules
             worked += seconds;
             double takes = deed == Deed.Cut ? Gather.SecondsToCut(character.Bag.PowerOf(Tool.Axe)).Value
                 : Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);
+            Action = deed;
+            Duration = takes;
             Progress = Math.Min(1, worked / takes);
             if (worked < takes)
                 return Refusal.None;
