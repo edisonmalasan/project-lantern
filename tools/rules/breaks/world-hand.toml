@@ -143,3 +143,9 @@ name = "hand: any number is a place"
 file = "game/Assets/Lantern/Rules/WorldHand.cs"
 old = "chosen >= 0 && chosen < Bag.QuickPlaces"
 new = "chosen >= 0"
+
+[[break]]
+name = "hand: a weapon in the hand digs"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (item.Group == ItemGroup.Weapon)"
+new = "if (item.Group != item.Group)"

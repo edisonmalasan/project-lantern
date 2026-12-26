@@ -25,7 +25,7 @@ namespace Lantern.Rules
     /// <summary>
     /// The hand on Blocks, on the player's own PC: where it aims and what the button does with what is in it
     /// (screens-and-controls.md, Aiming a single Block). A Block or an object in the hand is put down, one for each
-    /// press. With anything else the right tool is taken: holding digs a column 2 high or cuts a tree, and a press
+    /// press. A weapon in the hand is none of its business. With anything else the right tool is taken: holding digs a column 2 high or cuts a tree, and a press
     /// picks what grows or takes back what a player put down. It asks WorldGuest; it changes nothing itself.
     /// </summary>
     public sealed class WorldHand
@@ -80,6 +80,12 @@ namespace Lantern.Rules
             if (thing != null)
             {
                 Item item = Item.Of(thing.Kind);
+                // A weapon hits, and that is not the hand on Blocks: nothing is aimed here.
+                if (item.Group == ItemGroup.Weapon)
+                {
+                    Rest();
+                    return Refusal.None;
+                }
                 if (item.Block != BlockKind.None)
                     return Build(pressed, input, player,
                         spot => MayPlace(spot, item, player, others),
