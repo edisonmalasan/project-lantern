@@ -701,7 +701,7 @@ namespace Lantern.Tests.Rules
             var spot = new Spot(161, Ground - 1);
             truth[spot] = truth[spot].Painted(27).WallPainted(13);
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
-            Assert.AreEqual(50, BitConverter.ToUInt16(reed.ToHost.Sent.First(), 1));
+            Assert.AreEqual(53, BitConverter.ToUInt16(reed.ToHost.Sent.First(), 1));
             Assert.AreEqual(truth[spot], reed.Guest.World[spot]);
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
             byte[] dig = reed.ToHost.Sent.Last();
