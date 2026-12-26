@@ -1,6 +1,6 @@
 # The painted Gulp and Crumb in motion
 
-By the Artist, 2026-12-26. Not yet judged by the Art Director, and nothing here has run in Unity. No painting was changed: the parts are cut by script from [the repaints](painted-first-minutes.md).
+By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for Crumb; PASS for Gulp with two small data/part adjustments (`flatter` by lost-health share, and an ink + pale line on `under`).** Nothing here has run in Unity. No painting was changed: the parts are cut by script from [the repaints](painted-first-minutes.md).
 
 **Films:** [the Gulp, 36 s](pictures/gulp-painted.mp4) and [Crumb, 25 s](pictures/crumb-painted.mp4). The name of each move stands below the picture. The plain stage, the grey player and Crumb's lamp and room are stand-ins.
 
@@ -119,5 +119,22 @@ In this order, once images can be made again:
 
 - **How does a Guest's PC know that the gate is turning?** `GardenGate` keeps the time to itself, and I found nobody else who reads it. The picture needs when the turn began, or that it was cancelled, and which side is guarded. *Lead Programmer.*
 - **Which side was hit, and was it blocked?** The three `hurt…` and `blocked` need it on every PC. If it is not told, `hurtAhead` for all is good enough, but `blocked` must be told apart. *Lead Programmer.*
-- **Is the Slam's red right for the leap?** *Art Director.*
-- **Does the grass grow over what is left behind,** and how long does it lie there? [The look](../sandbox/creatures-meadow.md#gulp) says "a while". No move is made for it. *Art Director.*
+- **Is the Slam's red right for the leap?** *Decided below: yes, with an ink outline and thin pale inner line on `under`.*
+- **Does the grass grow over what is left behind,** and how long does it lie there? [The look](../sandbox/creatures-meadow.md#gulp) says "a while". *Decided below: hold 6 s, sink and fade over 2 s with 3–5 procedural turf blades; no new sprite needed.*
+
+## Art Director verdict (2026-12-26)
+
+Judged on `art/gulp-crumb-moves` (`b2471158`) across both sheets ([gulp.png](art/gulp-crumb/gulp.png), [crumb.png](art/gulp-crumb/crumb.png)), both pose rows ([gulp-moves-painted.png](pictures/gulp-moves-painted.png), [crumb-moves-painted.png](pictures/crumb-moves-painted.png)) and both films ([gulp-painted.mp4](pictures/gulp-painted.mp4), [crumb-painted.mp4](pictures/crumb-painted.mp4)), including high-rate frame checks on the warning/leap, gate turn, cancelled turn, night lamp post and pocket knocks. **Not tested in Unity:** 60 Hz playback, multiple Gulps at once, real-time lighting and in-game collisions.
+
+- **Crumb in motion — PASS.** All 12 moves read cleanly and match the rules. The 6-part `512 × 332` sheet is BC7-ready (multiples of 4) and clears Snare by 13.44 (0 pixels below 8). Inside the 1-Block pocket, knocks hit on `0, 0.3, 0.6 s` without clipping (`−30°` to `44°`, max 38.0 of 38.5 px), `offerInPocket` stays cleanly inside, and `offer` levels out only once the side opens. Dark unlit wood wakes smoothly into lit wood; walk steps show zero foot slide; `climb`, `drop`, `arrive`, `turn` (0.16 s) and mouthless `talk` (head + hand) all read at a glance.
+- **Gulp in motion — PASS, subject to two small updates before C# export.** The 15-part `1024 × 712` sheet is BC7-ready and clears Snare by 11.29 (0 pixels below 8). All six swallowed objects stay unmistakable in every move and trail half a beat late on the spring. The three-part gate passes: the tall post's heavier outer edge marks the guarded side, rattles cleanly on `blocked`, holds the old side throughout the `0.8 s` turn while the leaf shuts, crosses only at `0.8 s`, and reopens cleanly on a cancelled turn; the beaten gate swings naturally on the grass. Eyes read clearly across calm, cross, dizzy rest, hurt, held and shy states, and the lamp post's 4-Block light moves cleanly at night.
+
+### Decisions on the Artist's three questions
+
+1. **Slam red with downward teeth on the leap underside:** **yes, keep it.** Keeping the way up completely clear of red and lighting the underside with Slam red and downward teeth only from the peak through landing matches [README.md](README.md#colours-and-what-they-mean) and [meadow-mobs.md](../sandbox/meadow-mobs.md#gulp). **One required polish on `under`:** add a thin dark `ink` outer outline around the teeth and a 1 px pale inner line along the red bar (matching `warning` and [README.md](README.md#red-pink-violet-and-orange-in-lands-and-creatures)) so the active hurt edge holds against bright meadow grass, snow and greyscale.
+2. **Permanent hit flattening (`10% lower, 6% wider` per hit):** **too much on the 50-HP stone wall, and unsafe without a clamp.** At 4 hits (`0.60` height), the stone-wall Gulp at rest already approaches the `0.52` warning pancake and collapses to `0.28` during warning; many smaller hits or chip ticks can drive height to zero or negative. **Required change in `motion.mjs` / `moves.json`:** drive permanent flattening from the **share of health lost** (`lost = clamp(1 - health / maxHealth, 0, 1)`), capped at **28% lower and 18% wider** (`flat = 1 - 0.28 * lost`, `broad = 1 + 0.18 * lost`). Ordinary 30-HP Gulps after 2 hits sit at 19% lower / 12% wider (nearly unchanged); 50-HP stone-wall Gulps after 4 hits sit at 22% lower / 14% wider and never flatten into a warning lookalike or invert.
+3. **Grass growing over what is left behind:** **hold for 6 seconds, then sink and grow over for 2 seconds** (8 s total from burst to gone; fade a beaten lamp post's light out over the first **1.5 s** so dead Gulps never act as lasting lamps). **Drawn by code/VFX on each PC, no new sprite frames needed:** sink the prop 0.25 Block clipped cleanly at the ground line, fade opacity over the last 1.2 s, and spring up 3–5 small procedural turf blades across its foot before settling back. Store `beatenHold: 6`, `beatenFade: 2`, `lampFade: 1.5` in `GULP.feel` / `moves.json`.
+
+No full re-render of the 36 s film is needed after those two small updates — rerun `check` and update the `gulp.png` / `gulp-moves-painted.png` strip so the `under` edge and 4-hit stone-wall height are recorded cleanly.
+
+*(On `thread-hand.png`: from an art standpoint, option 4 — pointing the free arm toward the hook with the thread drawn behind the mask, 0 overlap — is cleanest; leaving final choice to the Lead Programmer.)*
