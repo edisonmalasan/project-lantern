@@ -4,6 +4,8 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 
 Sizes are for a screen of 1920 by 1080. A wider screen shows the same picture with dark bars at its sides ([decision 66](../decisions.md)). "Step" is a step of [the roadmap](roadmap.md). Names follow [our words](words-and-story.md); new screen words are for the Writer to check.
 
+**[Step 3 in play](screens-three.md)** gives the exact screens for that step. Where the sketches here look further ahead, follow that sheet for step 3. Section 7 below still owns the buttons.
+
 **The short version**
 
 - **Letters grow.** Never smaller than 27, which is 18 on a screen of 1280 by 720. The first sheet said 24; that was too small.
@@ -1915,7 +1917,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Type a line | Enter | - from the four words | W T B V G X | 4 |
 | Type a line, from the four words | Enter | Y | N | 4 |
 | Bag, with Gear, Craft and Notebook | Tab | tap View | W T B V | 1 |
-| Map | M | hold View | W T B V G X S | 4 |
+| Map | M | hold View | W T B V G X S | 3 |
 | Menu, with Settings and Together | Escape | Start | W T B L V G C N X | 0 |
 | Full screen or window | Alt+Enter | - in the settings | W T B L V G C N S M O X | 0 |
 | Screen: walk, jump and dash meanwhile | A, D, Space, Left Shift | - B closes it first | S | 1 |
@@ -1932,14 +1934,15 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Screen: scroll | Wheel | RS | S | 1 |
 | Screen: saved sets | F1, F2, F3 | - on the Gear page | S | 4 |
 | Screen: close | Escape, Tab, E | B, tap View, Start | S | 1 |
-| Map: move it | W, A, S, D, Up, Down, Left, Right, hold Left mouse | LS | M | 4 |
-| Map: pin; on a great lamp: travel | tap Left mouse, Enter | A | M | 4 |
-| Map: larger, smaller | Wheel, Q, E | LT, RT | M | 4 |
-| Map: next friend | Page Up, Page Down | LB, RB | M | 4 |
+| Map: move it | W, A, S, D, Up, Down, Left, Right, hold Left mouse | LS | M | 3 |
+| Map: put in or take out your pin, travel at a Great Lamp | tap Left mouse, Enter | A | M | 3 |
+| Map: next mark at the same place | Space | press RS | M | 3 |
+| Map: smaller, larger | Wheel, Q, E | LT, RT | M | 3 |
+| Map: previous or next friend | Page Up, Page Down | LB, RB | M | 3 |
 | Map: throw a Long Thread to them | T | X | M | 4 |
 | Map: "always yes" for them | F | Y | M | 4 |
-| Map: what is shown | 1 to 8 | DP | M | 4 |
-| Map: close | M, Escape, Tab | B, tap View, Start | M | 4 |
+| Map: choose marks to show, restore all | 1, 2, 3, 4, 5, 6, 7 | DP | M | 3 |
+| Map: close | M, Escape, Tab | B, tap View, Start | M | 3 |
 | Typing | all letters | - Steam's keyboard | O | 4 |
 | Typing: done; leave | Enter, Escape | - Steam's keyboard | O | 4 |
 | Watching: another friend | A, D | LB, RB | X | 5a |
@@ -1957,7 +1960,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 3. two places on the display (section 1) overlap;
 4. a sketch is wider or longer than its screen has room for at letters of 27.
 
-**Result on 2026-12-25:** 81 jobs, 565 buttons in 12 situations, 15 places, 41 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
+**Result on 2026-12-26** with the full map in step 3. 82 jobs, 566 buttons in 12 situations, 15 places, 41 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
 
 `python tools/screens_check_test.py` breaks each of these in a copy, 16 ways, and checks that it is found.
 
@@ -2008,8 +2011,8 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 |---|---|
 | 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four masks, four flames, four colours; "nobody has two colours"; plain World chooser |
 | 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X, the bun with its ring, [the Postman's letters and addresses](#the-lost-postman-step-2-ticket-2t) |
-| 3 | Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
-| 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
+| 3 | [Full World map and pins](screens-three.md#1-world-map), Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
+| 4 | Small map, Long Thread, four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
 | 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
 | 5b | Set power and dial, Luck, five shelves, joining, *Quick Change* |
 | 6 | Medium Worlds, choice of sick ground, colours for all, two vaults |
