@@ -2,6 +2,7 @@
 //   node docs/design-system/tools/heads-moves.mjs film                    pictures/heads-moves.png, 8 seconds round and round
 //   node docs/design-system/tools/heads-moves.mjs strip                   pictures/heads-moves-strip.png: single pictures out of it, side by side, for reading without a player
 //   node docs/design-system/tools/heads-moves.mjs look <out.png> <n,n,…>  only these pictures of the film, in full
+//   node docs/design-system/tools/heads-moves.mjs room                    how near the fire comes to the upper edge of each panel; fails under 8 pixels
 //   node docs/design-system/tools/heads-moves.mjs measure [figures|colours]   hands, eyes and roofs in every second picture; colours in every fifth
 // 77 pixels for a Block, the figure at 0.8. The numbers of the movement are in art/mask-motion.js.
 import { createRequire } from 'node:module';
@@ -74,10 +75,10 @@ const TAUS = Math.PI * 2;
 const THIRD = 640, HALF = 960 / BLOCK, PANELS = [
   { name: 'Run, jump, swing, let go: to the right', at: 170, kind: 'meadow', box: [0, 0, 960, 450], under: 34, glow: DAY, show: () => [...swing('wick', false, HALF), ...swing('glim', false, HALF)] },
   { name: 'The same to the left', light: true, kind: 'meadow', box: [960, 0, 960, 450], under: 34, glow: DAY, show: () => [...swing('tallow', true, HALF), ...swing('reed', true, HALF)] },
-  { name: 'Roofs of 2, 1.5 and 1 Block: the fire ducks fast and comes up slowly', kind: 'cave', box: [0, 450, W, 250], under: 25, glow: DARK, roofs: ROOFS, show: roofs },
-  { name: 'Two hits, the last flame, two heals', kind: 'snow', box: [0, 700, THIRD, 380], under: 25, glow: DAY, show: hurt },
-  { name: 'Glim and the Toll', kind: 'city', box: [THIRD, 700, THIRD, 380], under: 25, glow: DARK, show: toll },
-  { name: 'A Ghost comes back, the eyes last', kind: 'cave', box: [THIRD * 2, 700, THIRD, 380], under: 25, glow: DARK, show: revive }
+  { name: 'Roofs of 2, 1.5 and 1 Block: the fire ducks fast and comes up slowly', kind: 'cave', box: [0, 450, W, 220], under: 25, glow: DARK, roofs: ROOFS, show: roofs },
+  { name: 'Two hits, the last flame, two heals', kind: 'snow', box: [0, 670, THIRD, 410], under: 25, glow: DAY, show: hurt },
+  { name: 'Glim and the Toll', kind: 'city', box: [THIRD, 670, THIRD, 410], under: 25, glow: DARK, show: toll },
+  { name: 'A Ghost comes back, the eyes last', kind: 'cave', box: [THIRD * 2, 670, THIRD, 410], under: 25, glow: DARK, show: revive }
 ];
 const rockAt = (x, y, w, h, x0, y0) => { const e = Math.min(x, y, w - 1 - x, h - 1 - y), c = mix([66, 60, 66], [34, 31, 40], noise((x0 + x) / 15, (y0 + y) / 9) * 0.8); return e < 2 ? colour(C.ink) : e < 3.5 ? [104, 96, 98] : c; };
 /** The painted distance of the Meadow trial with a plain strip of turf in front. */
@@ -112,7 +113,12 @@ function shoot(i) { still ??= ground(); scenes(); page.rgb.set(still); for (cons
 
 if (process.argv[2] === 'film') say(moving(join(here, '../pictures/heads-moves.png'), { wide: W, high: H, rate: RATE, many: MANY, shoot, still: true, rest: 1 }));
 else if (process.argv[2] === 'look') for (const v of process.argv[4].split(',').map(Number)) { const t = Date.now(); shoot(v); const out = process.argv[3].replace('.png', `-${v}.png`); writePng(out, page.picture(), 1); say(out, Date.now() - t + ' ms'); }
-else if (process.argv[2] === 'strip') strip(); else if (process.argv[2] === 'measure') measure(); else say('film, strip, look or measure');
+else if (process.argv[2] === 'strip') strip(); else if (process.argv[2] === 'measure') measure(); else if (process.argv[2] === 'room') room(); else say('film, strip, look, room or measure');
+
+/** Is a fire cut off by the upper edge of its panel? */
+function room() {
+  scenes(); for (const q of PANELS) { let least = [Infinity]; q.frames.forEach((things, i) => { for (const s of things) if (s.who) { const c = Mask.headAt(s.who, s.p), top = Mask.topOf(s.who, s.p.h, s.p.flow.map(f => [f[0], f[1] - s.p.head]), s.p.head, c[0], c[1], 4, s.p.own), left = q.box[3] - q.under - s.y * BLOCK - top * SIZE; if (left < least[0]) least = [left, i, s.who]; } }); say(`${q.name.padEnd(70)} ${least[0].toFixed(1)} pixels left (picture ${least[1]}, ${least[2]})`); if (least[0] < 8) process.exitCode = 1; }
+}
 
 /** Moments of the film side by side, cut out round one figure, at game size. */
 function strip() {
