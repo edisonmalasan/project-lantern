@@ -31,7 +31,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 2. Game Designer: the spec and tickets of step 3
 
-**Status (2026-12-26, 08:09):** **Done, unmerged** on `docs/step-3` (`9455eb2f` from `70fc1dc9`, only `docs/sandbox/step-3.md` — 39 tickets with separate slices, 139 links clean; independent first starts in §4: `3S.1`, `3f.1`, `3F.1`, `3C.1`). Q1–Q12 are decided ([decision 75](../decisions.md), on `docs/step-3` `3ec5fe36`). **Waiting for:** **Lead Programmer** order review, and **QA** testability review. Missing fight, Mob and reward numbers will need follow-up sheets before the marked slices. Kept here until merged.
+**Status (2026-12-26, 08:24):** **Revised and ready for re-review** on `docs/step-3` (`1a67efde`, 8 commits pushed `[skip ci]`, compare `3ec5fe36..1a67efde`, only `docs/sandbox/step-3.md`; decision 75 and §2 unchanged; doc checker 0 errors). All 8 Lead findings addressed (`3D.1–5` before each land's weather; `3H.1` early, `3H.2–5` after `3A.2a` Dark Square, `2b` rare finds + second wick, `2c` twelve reachable flames; each `3A.5` chest paired on one Gear branch with its `3Q` weapon, Leaf Deep after `3i`; first four starts, Host queue, prices/shared tests, Windows branch names and `#26` measurement details clarified). **Waiting for:** **Lead Programmer** diff review (`3ec5fe36..1a67efde`), then **QA** testability review. Missing fight, Mob and reward numbers and actual `#26` measurements remain. Kept here until merged.
 
 **Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
 
@@ -48,6 +48,8 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 **Done when** `docs/sandbox/step-3.md` has every section above, every link resolves, no step-3 row of `roadmap.md` or `coverage-user-list.md` is missed, and the branch is pushed for the Lead Programmer and QA to review.
 
 ### Then: mend the plan of step 3 after the Lead's FAIL
+
+**Status (2026-12-26, 08:24):** **Done at `1a67efde` (`3ec5fe36..1a67efde`)** — waiting for Lead Programmer diff review, then QA testability review.
 
 **Branch:** `docs/step-3`, from its tip (3ec5fe36 or later: the Producer has changed section 2). **Reviewed by:** Lead Programmer (only the difference), then QA (whether every ticket can be tested). The line numbers are those of 3ec5fe36, `docs/sandbox/step-3.md`.
 
@@ -127,7 +129,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Prerequisite for the Producer before sending:** none left. The thread is on `codex_2`, and Q3, Q4, Q6 and Q10 are decided as recommended (`docs/step-3` `3ec5fe36`, §2).
 
-**Read:** [screens-two.md](../sandbox/screens-two.md) (especially sections 1, 2, 3, 7 — build on it, do not repeat what is already settled), `docs/sandbox/step-3.md` (currently on `origin/docs/step-3` `3ec5fe36`, once merged — especially §2 Q3/Q4/Q6/Q10 and the Accessories/map/potions/Quests tickets), [roadmap.md](../sandbox/roadmap.md) (step 3), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, potions, spare wicks), [living-world.md](../sandbox/living-world.md) (Dot, Quests, happiness, great lamps), [world.md](../sandbox/world.md) (map, moon dial), and [words-step-2.md](../sandbox/words-step-2.md).
+**Read:** [screens-two.md](../sandbox/screens-two.md) (especially sections 1, 2, 3, 7 — build on it, do not repeat what is already settled), `docs/sandbox/step-3.md` (currently on `origin/docs/step-3` `1a67efde`, once merged — especially §2 Q3/Q4/Q6/Q10 and the Accessories/map/potions/Quests tickets), [roadmap.md](../sandbox/roadmap.md) (step 3), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, potions, spare wicks), [living-world.md](../sandbox/living-world.md) (Dot, Quests, happiness, great lamps), [world.md](../sandbox/world.md) (map, moon dial), and [words-step-2.md](../sandbox/words-step-2.md).
 
 **What to make:** add the step 3 screen sketches and exact keyboard + controller rules to `docs/sandbox/screens-two.md` (or a linked `docs/sandbox/screens-three.md` if `screens-two.md` is getting long), keeping all rules of `screens-two.md` (≥ 27 px text, never colour alone, four-corner focus frame, `python tools/screens_check.py` = 0 faults):
 
@@ -146,7 +148,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 - *The Other Boot*, *Returned Post*, *Nobody Home* and *Stamp* are already searched and cleared in [names-checked.md](../sandbox/names-checked.md).
 - *House nail*, *Latchkey* and *Map letter* are plain English nouns (explicitly noted as plain words in `words-step-2.md`).
 
-Wake Marketing only after **Brief 2 (`docs/step-3` `9455eb2f`, once settled/merged)** or **Brief 8 (Writer)** introduces new non-plain names not already in `names-checked.md`.
+Wake Marketing only after **Brief 2 (`docs/step-3` `1a67efde`, once merged)** or **Brief 8 (Writer)** introduces new non-plain names not already in `names-checked.md`.
 
 ## 8. Writer Designer: remaining step 2 words
 
