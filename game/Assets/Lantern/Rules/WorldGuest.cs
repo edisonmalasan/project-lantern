@@ -465,10 +465,13 @@ namespace Lantern.Rules
             else if (kind == MessageKind.Done)
             {
                 (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NotForSale)));
+                // Nobody pressed anything to pick a thing up: that it was gone, or had no room after all, is no news.
+                bool wasPickUp = moving.TryGetValue(number, out Moving asked) && asked.Loose != null;
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
                 HearDoorAnswer(number, (Refusal)refusal);
-                Said((Refusal)refusal);
+                if (!wasPickUp)
+                    Said((Refusal)refusal);
             }
             else if (kind == MessageKind.Loose)
                 HearOfLoose(reader);
