@@ -53,6 +53,7 @@ Keep each ore’s pick requirement. A refused dig leaves the readings unchanged.
 
 **QA additions** for the rest of [the tickets](step-3.md#3-the-tickets).
 - **3E.4 Event bar.** Project the Event’s World anchor into the current gameplay camera rectangle before HUD overlays. An anchor on any edge is in view. Outside by any amount shows the arrow while the full bar is visible. Measure straight from the local player’s centre to the anchor. At offsets (60,80) show the full bar. At (60,81) show the face alone, no arrow or words. Use the [ordinary countdown](screens-two.md#the-event-bar-step-3) before the Event.
+- **3I.4 Potion warning.** Display only. Show which effect the third would replace before Use, no second confirmation or Host round trip. The Host applies Q4 once against the live effects at acceptance. An effect expiring on that tick goes first. For equal start times replace the earlier Host acceptance. A repeated kind refreshes instead.
 
 ### City rooms
 
