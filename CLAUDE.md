@@ -436,6 +436,16 @@ Arrows to friends, pings, and the lists of characters and Worlds, so far without
 - A ping's ring in the picture is half as big in the place of a boss that is awake; that is the drawing's.
 - `Chooser.Rows` makes the rows of either list from what `Saves` lists. It gives numbers and reasons, never words. Make it once when the screen opens; pressing Play looks again.
 
+### A whole game (WorldSession)
+
+`WorldSession` (`Lantern/Rules`, U3 of `docs/sandbox/unity-side.md`) is one game of one PC, as Host or Guest. The game does not use it yet; `GameSession` stays the one that makes the lines. Who decides what is in its class comment.
+
+- Carry its bytes (`IPost`; a Guest sends to `WorldSession.TheHost`) and call `Step` in every picture, also between games. `Heard` takes what arrives at both ends.
+- Host: `Open`, or `OpenNew` for a World just made; for each line `Connected` (false: end it) and `Disconnected`. Say where each player is with `Host.See`.
+- Guest: `Join`, `LineIsUp` when the line is there, `Lost(hostSaidGoodbye)` when it ends. Hold the player still until `Playing`, then put them at `StartsAt`; later `Me.Moved` says where.
+- `Leave` returns false when the Host could not save: show `SaveWrong`, then call it again, with `anyway` to lose what is not saved.
+- It saves every 5 minutes (not mid-fight), when somebody comes or goes, and at `Save()`.
+
 ### Check without Unity
 
 **Not on the development PC for now** (decision 56, it crashes): push, and GitHub's `rules` run says whether it compiles and passes. This covers every command that starts `dotnet` or Unity, also `tools/check.py --only compile`.

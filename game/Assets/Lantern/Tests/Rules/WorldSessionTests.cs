@@ -224,6 +224,11 @@ namespace Lantern.Tests.Rules
             OpensTheWorld();
             Assert.IsTrue(host.Session.IsHost);
             Assert.AreEqual(Ground, host.Session.StartsAt.Value.Y - 0.4f, 0.01f, "they stand on the ground");
+            // Nobody joins under the Host's own number, no line of a Guest's can end their game, and one game is one game.
+            Assert.IsFalse(host.Session.Connected(Own));
+            host.Session.Lost(hostSaidGoodbye: false);
+            Assert.AreEqual(WorldSessionState.Playing, host.Session.State);
+            Assert.Throws<InvalidOperationException>(() => host.Session.Join(host.Character));
             Pc reed = NewGuest();
             Joins(reed);
             Assert.IsFalse(reed.Session.IsHost);
@@ -500,6 +505,66 @@ namespace Lantern.Tests.Rules
             bool wasSaving = false;
             PlayUntil(() => (wasSaving |= host.Session.IsSaving) && !host.Session.IsSaving, 10, "it saves");
             Assert.Greater(Writes(), before);
+        }
+
+        [Test]
+        public void AGuestsCharacterIsSavedEveryFiveMinutesToo()
+        {
+            OpensTheWorld();
+            Pc reed = NewGuest();
+            Joins(reed);
+            long played = OnDisk(reed).SecondsPlayed;
+            for (int second = 0; second < 320; second++)
+                PlayATick(1);
+            PlayUntil(() => !reed.Session.IsSaving, 5, "saved");
+            Assert.GreaterOrEqual(OnDisk(reed).SecondsPlayed, played + 250);
+        }
+
+        [Test]
+        public void TheWorldIsSavedWhenAGuestGoes()
+        {
+            OpensTheWorld();
+            Pc reed = NewGuest();
+            Joins(reed);
+            Spot dug = DigsAndTakes(reed, 1);
+            Leaves(reed);
+            PlayUntil(() => !host.Session.IsSaving, 5, "saved");
+            Assert.AreEqual(BlockKind.None, WorldOnDisk().World[dug].Kind);
+        }
+
+        [Test]
+        public void WhatIsInTheAirIsInTheFile([Values] bool isLeaving)
+        {
+            OpensTheWorld();
+            World blocks = host.Session.Saved.World;
+            Spot held = new Spot(70, Ground + 39), loose = new Spot(70, Ground + 40);
+            blocks[loose] = new Block(BlockKind.Rubble);
+            host.Session.Host.Changed(held);
+            // The dust is over and it has left, but it is not down yet.
+            Play(0.7);
+            Assert.AreNotEqual(BlockKind.Rubble, blocks[loose].Kind);
+            if (isLeaving)
+                HostCloses();
+            else
+            {
+                host.Session.Save();
+                PlayUntil(() => !host.Session.IsSaving, 5, "saved");
+            }
+            Assert.AreEqual(BlockKind.Rubble, WorldOnDisk().World[new Spot(70, Ground)].Kind);
+        }
+
+        [Test]
+        public void ANewWorldThatCannotBeWrittenSaysSo()
+        {
+            host.Session.OpenNew(Harbour(), host.Character, Own);
+            host.Disk.Before = step =>
+            {
+                if (step.StartsWith("write"))
+                    throw new IOException("The disk is full.");
+            };
+            Play(0.5);
+            Assert.AreEqual((WorldSessionState.Over, WorldSessionEnd.CannotOpen), (host.Session.State, host.Session.End));
+            Assert.IsInstanceOf<IOException>(host.Session.SaveWrong);
         }
 
         [Test]
