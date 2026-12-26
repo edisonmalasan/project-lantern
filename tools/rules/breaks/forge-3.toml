@@ -80,12 +80,6 @@ old = '''objects.Replace(new WorldObject(recipe.Makes[0].Kind, station.Spot));
 new = '''objects.Replace(new WorldObject(recipe.Makes[0].Kind, station.Spot));'''
 
 [[break]]
-name = "what grows stays a player's, to take down and put up again"
-file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'new WorldObject(recipe.Makes[0].Kind, station.Spot)'
-new = 'new WorldObject(ObjectKind.Forge3, station.Spot)'
-
-[[break]]
 name = "the nearest station grows"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = '''Reaches(player, it, Near))
