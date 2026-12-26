@@ -299,6 +299,11 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        /// <summary>The crafting page for this player where they stand, from what their PC knows. Make it when the page opens
+        /// and after each answer.</summary>
+        public CraftPage CraftingPage(Body player) =>
+            CraftPage.Of(character, Objects.ChestsNear(player), Objects.StationsNear(player));
+
         /// <summary>Makes something. What is missing for it says Crafting.Check, before this is pressed.</summary>
         public Refusal Make(int recipe, Body player)
         {

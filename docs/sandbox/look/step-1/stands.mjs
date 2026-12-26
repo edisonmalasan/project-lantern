@@ -50,7 +50,7 @@ function workbench(p) {
   p.lay(p.line([[0.65, -0.77], [0.65, -0.66]], 0.012), LINEN, 0.8); put(p, saw([[0.15, -0.6], [0.58, -0.62], ...teeth]), SLATE, { rim: 0.8 }); put(p, saw([[0.56, -0.645], [0.68, -0.665], [0.77, -0.64], [0.725, -0.56], [0.76, -0.46], [0.7, -0.42], [0.57, -0.44]]), WOOD, { skin: grain(9) }); p.lay(p.area(saw(oval(0.65, -0.54, 0.034, 0.055, 12))), INK, 0.9);
 }
 const MOUTH = [...arc(-0.24, -0.45, 0.33, 0.33, 0.5, 1, 16), [0.09, -0.16], [-0.57, -0.16]];
-function forge(p, h) { // A stone stove. The pot sits on it, the pipe goes up at the right.
+function stove(p, h) { // Of stone, with a pipe that goes up at the right.
   // The chimney: an iron pipe with two collars and a hat.
   put(p, box(0.5, -2.02, 0.76, -0.9), IRON, { skin: rough(1), deep: 0.5 }); for (const y of [-1.86, -1.4]) put(p, soft(0.46, y, 0.8, y + 0.075, 0.02), IRON); put(p, [[0.44, -2.05], [0.63, -2.17], [0.82, -2.05]], IRON); for (const x of [0.52, 0.74]) bar(p, [[x, -2.04], [x, -1.98]], 0.03, IRON, { rim: 0 });
   put(p, [[-0.96, 0], [-0.94, -0.86], [-0.88, -0.98], [0.82, -0.98], [0.9, -0.86], [0.93, 0]], times(CLAY, 0.62), { skin: rough(2) });
@@ -61,14 +61,37 @@ function forge(p, h) { // A stone stove. The pot sits on it, the pipe goes up at
   p.lay(p.area(MOUTH), INK); for (const x of [-0.42, -0.24, -0.06]) bar(p, [[x, -0.16], [x, -0.24]], 0.04, IRON, { rim: 0.2 }); bar(p, [[-0.56, -0.25], [0.08, -0.25]], 0.035, IRON, { rim: 0.2 }); for (let k = 0; k < 7; k++) p.lay(p.dot(-0.5 + k * 0.088, -0.3 - 0.03 * h(k + 60), 0.045), times(C.ink, 0.9));
   put(p, soft(-0.68, -0.14, 0.2, -0.05, 0.02), SLATE); // The sill.
   put(p, soft(-0.98, -1.06, 0.96, -0.96, 0.025), SLATE, { skin: rough(5), rim: 0.3 }); put(p, soft(0.42, -0.84, 0.7, -0.6, 0.03), IRON); for (const y of [-0.77, -0.72, -0.67]) seam(p, [[0.47, y], [0.65, y]], INK, 0.026, 0.85);
+}
+function forge(p, h) {
+  stove(p, h);
   // The melting pot in its ring, with a lip to pour and tongs beside it.
   put(p, [[-0.66, -1.3], ...curve([[-0.64, -1.27], [-0.6, -1.13], [-0.46, -1.06], [-0.14, -1.06], [0, -1.13], [0.04, -1.27]], 4), [0.06, -1.3]], IRON, { skin: rough(6), deep: 0.5 }); put(p, [[-0.76, -1.38], [0.1, -1.38], [0.08, -1.3], [-0.66, -1.3]], SLATE); bar(p, [[0.22, -1.08], [0.36, -1.46]], 0.035, IRON); bar(p, [[0.3, -1.08], [0.27, -1.47]], 0.035, IRON); p.lay(p.dot(0.3, -1.25, 0.03), INK).lay(p.dot(0.3, -1.25, 0.016), SLATE);
 }
-function forgeLight(p, h, k) { // The fire in the mouth and the metal in the pot. Pale gold.
+function fire(p, k) { // In the mouth. Pale gold.
   const inside = p.area(MOUTH), G = light('#e9b765'); p.lay(p.halo(-0.24, -0.32, 0.5), light('#ffdf9c'), 0.62, inside);
   for (const [n, x, tall, w] of [[0, -0.44, 0.24, 0.1], [1, -0.32, 0.36, 0.13], [2, -0.17, 0.42, 0.14], [3, -0.04, 0.26, 0.1]]) { const t = tall * (0.78 + 0.4 * hash(n, k, 745)), s = 0.09 * (hash(n, k, 746) - 0.5), fire = q => curve([[x - w * q, -0.26], [x - w * 0.75 * q, -0.3 - t * 0.35 * q], [x + s, -0.3 - t * q], [x + w * 0.8 * q, -0.3 - t * 0.3 * q], [x + w * q, -0.26]], 5); p.lay(p.area(fire(1)), blend(G, FLAME, 0.7), 0.9, inside).lay(p.area(fire(0.6)), CORE, 0.95, inside); }
   for (let n = 0; n < 7; n++) p.lay(p.dot(-0.5 + n * 0.088, -0.285, 0.026 + 0.012 * hash(n, k, 747)), n % 2 ? CORE : FLAME, 0.9, inside); for (const x of [-0.42, -0.24, -0.06]) p.cut(p.line([[x, -0.16], [x, -0.26]], 0.05));
+}
+function forgeLight(p, h, k) { // The fire, and the metal in the pot.
+  fire(p, k);
   p.lay(p.line([[-0.7, -1.385], [0.06, -1.385]], 0.04), FLAME, 0.9).lay(p.line([[-0.6 + 0.12 * k, -1.388], [-0.3 + 0.1 * k, -1.388]], 0.022), CORE); p.lay(p.halo(-0.32, -1.4, 0.3), light('#ffe6b8'), 0.22);
+}
+/** Forge 3 grows out of Forge 2: the same stove. A bell stands on its head as the pot, for its owner has beaten a bell to make it. */
+const BRONZE = blend(BRASS, light('#5d6f58'), 0.55), RIM = -1.66;
+function forge3(p, h) {
+  stove(p, h);
+  for (const y of [-1.87, -1.41]) put(p, soft(0.45, y, 0.81, y + 0.09, 0.02), BRASS, { rim: 0.7 }); // Brass collars on the pipe.
+  for (const [a, b] of [[0.52, 0.66], [0.84, 0.98]]) put(p, [...arc(-0.24, -0.45, 0.49, 0.49, a, b, 8), ...arc(-0.24, -0.45, 0.42, 0.42, b, a, 8)], BRASS, { o: 0.012, rim: 0.6 }); // Two clasps round the mouth.
+  // The yoke: a foot, two arms, and a cog at the right that tips the bell.
+  put(p, soft(-0.72, -1.1, 0.1, -1.03, 0.02), BRASS_DARK, { rim: 0.6 }); for (const s of [-1, 1]) put(p, [[-0.31 + s * 0.27, -1.08], [-0.31 + s * 0.4, -1.08], [-0.31 + s * 0.5, -1.4], [-0.31 + s * 0.45, -1.5], [-0.31 + s * 0.38, -1.42]], times(BRASS, 0.8), { rim: 0.6 });
+  // The bell, its mouth up: narrow at the crown, swinging out to a thick lip.
+  const half = [[0.075, -1.1], [0.17, -1.14], [0.235, -1.22], [0.27, -1.34], [0.32, -1.47], [0.43, -1.57], [0.47, RIM + 0.02]], bell = put(p, both(half, -0.31), BRONZE, { skin: rough(8), rim: 0.9, deep: 0.5 }); for (const [y, w, m] of [[-1.22, 0.24, 0.026], [-1.5, 0.35, 0.04]]) p.lay(p.line(curve([[-0.31 - w, y], [-0.31, y + 0.05], [-0.31 + w, y]], 8), m), BRASS_LIT, 0.55, bell);
+  put(p, soft(-0.81, RIM - 0.03, 0.19, RIM + 0.05, 0.025), times(BRONZE, 1.25), { rim: 0.9 }); for (const s of [-1, 1]) knob(p, -0.31 + s * 0.43, -1.44, 0.035);
+  const teeth = Array.from({ length: 10 }, (_, k) => [0, 0.26, 0.5, 0.76].map((t, n) => { const a = (k + t) / 10 * TAU, r = n === 1 || n === 2 ? 0.15 : 0.115; return [0.3 + Math.cos(a) * r, -1.25 + Math.sin(a) * r]; })).flat(); bar(p, [[0.12, -1.44], [0.3, -1.25]], 0.045, IRON); put(p, teeth, BRASS, { rim: 0.8 }); p.lay(p.dot(0.3, -1.25, 0.05), INK).lay(p.dot(0.3, -1.25, 0.03), SLATE);
+}
+function forge3Light(p, h, k) {
+  fire(p, k); const inside = p.area(MOUTH); p.lay(p.halo(-0.24, -0.3, 0.34), CORE, 0.5, inside);
+  p.lay(p.line([[-0.74, RIM - 0.035], [0.12, RIM - 0.035]], 0.045), FLAME, 0.95).lay(p.line([[-0.62 + 0.14 * k, RIM - 0.038], [-0.22 + 0.1 * k, RIM - 0.038]], 0.026), CORE); p.lay(p.halo(-0.31, RIM - 0.06, 0.36), light('#ffe6b8'), 0.26);
 }
 const turnedLeg = (p, x, t) => put(p, both([[0.065, t], [0.065, t + 0.1], [0.035, t + 0.13], [0.06, t + 0.2], [0.045, t + 0.42], [0.028, t + 0.52], [0.05, t + 0.55], [0.035, 0]], x), DARK_WOOD, { skin: grain(x + 2, true) });
 function table(p) {
@@ -189,7 +212,7 @@ function popperLight(p, h, k) { const n = [FUSE.length - 1, Math.round(FUSE.leng
 // ---------------------------------------------------------------- To the sheet
 /** Nothing that stands about is brighter than a Lantern Spirit before it, and a lamp that is out must look out. */
 const TONE = 0.7, DIMMER = { 'paper-lantern': 0.62, 'pearl-lamp': 0.68, 'door-open': 0.85, popper: 0.85 };
-const draw = { chest, 'chest-light': chestLight, workbench, 'forge-2': forge, 'forge-2-light': forgeLight, table, chair, bed, 'door-shut': doorShut, 'door-open': doorOpen, lamp: oilLamp, 'lamp-light': oilLight, 'lamp-mine': mine, 'lamp-post': post, 'lamp-post-light': postLight, 'paper-lantern': paper, 'paper-lantern-light': paperLight, 'pearl-lamp': pearl, 'pearl-lamp-light': pearlLight, 'hook-arm': arm, pot, shard, 'practice-dummy': dummy, 'dinner-bell': dinnerBell, popper, 'popper-light': popperLight, ...street };
+const draw = { chest, 'chest-light': chestLight, workbench, 'forge-2': forge, 'forge-2-light': forgeLight, 'forge-3': forge3, 'forge-3-light': forge3Light, table, chair, bed, 'door-shut': doorShut, 'door-open': doorOpen, lamp: oilLamp, 'lamp-light': oilLight, 'lamp-mine': mine, 'lamp-post': post, 'lamp-post-light': postLight, 'paper-lantern': paper, 'paper-lantern-light': paperLight, 'pearl-lamp': pearl, 'pearl-lamp-light': pearlLight, 'hook-arm': arm, pot, shard, 'practice-dummy': dummy, 'dinner-bell': dinnerBell, popper, 'popper-light': popperLight, ...street };
 const ORIGIN = { corner: () => [0, 0], middle: q => [q.w / 2, q.h / 2], foot: q => [q.w / 2, q.h], top: q => [q.w / 2, 0], wall: q => [0, q.h / 2] };
 const all = stands.filter(q => draw[q.name]).flatMap(q => Array.from({ length: q.frames }, (_, k) => {
   const [x, y] = ORIGIN[q.at](q), wide = Math.round(q.w * q.per / 4) * 4, high = Math.round(q.h * q.per / 4) * 4, canvas = new Canvas(wide, high, q.per, { x, y }), n = stands.indexOf(q); draw[q.name](canvas, v => hash(n * 20 + k, v, 749), k); if (!q.own) canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE * (DIMMER[q.name] ?? 1); }); if (!q.own && q.name !== 'buried-lamp') contour(canvas);

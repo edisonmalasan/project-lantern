@@ -15,7 +15,7 @@ One fixed World, two players, plain coloured Blocks (colours and shapes as data:
 - The cave is dark until a lamp lights it.
 - The Guest leaves and comes back. The Host closes the game and opens it again. World and bags are as they were.
 
-**Not in it:** Mobs, Old Hush (the next slice), crafting, chests, doors, the Bag screen, a new World from a seed, choosing a World or character (one of each per PC), Bright and Dim (always Bright), falling damage and Ghosts, traps, weapons, Residents, digging sounds, painted art.
+**Not in it:** Mobs, Old Hush (the next slice), crafting, chests, doors, the Bag screen, a new World from a seed, choosing a World or character (one of each per PC), Bright and Dim (always Bright), falling damage and Ghosts, traps, weapons, Residents, music, painted art. Sounds come in last (S5), and the evening does not wait for them.
 
 ## 2. Two halves of each part
 
@@ -79,14 +79,18 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 | U7 | G | The light picture | #43 |
 | U8 | I | The quick bar and picking up | #44 |
 | U9 | L | `LanternMovement` asks through the interface; Step 0 unchanged | #38 |
+| U10 | L or G | A friend sees you dig and place: the PC near by is told by the Host what the hand does, at each change; the six moves of the Artist go into the game ([dig-and-place.md](../design-system/dig-and-place.md), notes below). Two new numbers for messages, `Messages.Version` + 1 | #41 |
 | **Shell** | | | |
 | S1 | G | Bytes over FishNet, the button, the World's scene | #39, #42 |
 | S2 | L | Movement and Tether in a World | #38, #40 |
 | S3 | G | Meshes and the light texture | #38, #43 |
 | S4 | I | Buttons, aim frame, quick bar | #41, #44 |
+| S5 | I | Sounds of the first evening from `docs/sounds/first-world.json` (the Sound Composer's list); no music, and the Bell's fight music must stay silent in a World | #41 |
 | **Unity day** | | | |
 | D1 | L | Compile, mend, start one World | |
 | D2 | L, QA | Two builds play section 1; the measurements below | #26 |
+
+**U10, as the Lead Programmer settled it:** the friend's PC is told dig or cut, `Target`, the second Spot if there is one, when it began and how long it takes, and when it stops or begins again on the same Spot. Only `Target` and the button would show swings that the Host refused and miss the slower second Block. `WornBy` gives the tool. Each accepted push of a Block is told once. Nothing is sent each step, and none of it changes the World. The six moves come after `Hurt` and before `Gap` in `SpiritMove`; the 14 old numbers stay, and `mask-motion.json` is made together with the C#.
 
 U1 comes first in its wave, because U4 and the shell are tried on its World. Its key is the sheet's own: there `K` is a workbench, while `WorldText` uses `K` for a cactus. U9 changes Step 0's movement, so it waits for a Unity run to be proven and goes on the shell's branch.
 
