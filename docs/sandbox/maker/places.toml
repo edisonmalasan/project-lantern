@@ -33,7 +33,7 @@ approach_side = "both"
 mirrored = true
 never_overlap = ["later_halls", "basins"]
 allow_overlap = [
-    "wheelhouse", "trap_steam_valve", "dark_square", "sunk_ballroom",
+    "wheelhouse", "trap_steam_valve", "dark_square", "sunk_ballroom", "wick_1",
     "last_bite_exit", "big_green_rare_2_shaft", "tucked_in_tomb_way_down",
     "leaf_deep_stair_west", "leaf_deep_stair_east", "glass_hall_approach",
     "shaft_300", "shaft_500", "shaft_700", "shaft_900",
@@ -177,7 +177,7 @@ height = 355
 approach_side = "top"
 mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks"]
-allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires", "trap_pin_organ_way_east"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires"]
 
 [[place]]
 name = "shaft_1100"
@@ -203,7 +203,7 @@ height = 301
 approach_side = "top"
 mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks"]
-allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires", "trap_hour_weight_way_east"]
+allow_overlap = ["road_street", "road_upper_caverns_east", "road_lower_caverns", "road_low_fires"]
 
 [[place]]
 name = "shaft_1500"
@@ -752,6 +752,9 @@ mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
 allow_overlap = ["leaf_deep_cellar_2", "leaf_deep_walk"]
 
+# Intended overlap with leaf_deep_walk (places-step-3.md): leaf_deep_walk (y = 396..401)
+# cuts a clear 6-high viewing tunnel through the bottom 5 rows of old_rustle (y = 397..401)
+# under the bed, so the lower walk stays open end-to-end.
 [[place]]
 name = "old_rustle"
 kind = "footprint"
@@ -894,7 +897,7 @@ height = 37
 approach_side = "bottom"
 mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks"]
-allow_overlap = ["tucked_in_tomb_stamp", "road_street"]
+allow_overlap = ["tucked_in_tomb_stamp", "road_street", "upper_dunes_way"]
 
 [[place]]
 name = "stopped_shrine_1"
@@ -1029,6 +1032,7 @@ mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks"]
 allow_overlap = ["shaft_700"]
 
+# Stops at col 899, abutting shaft_900 (900..903) edge-to-edge so the way reaches the shaft without overlap.
 [[place]]
 name = "trap_pin_organ_way_east"
 kind = "approach"
@@ -1042,7 +1046,6 @@ height = 4
 approach_side = "east"
 mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks"]
-allow_overlap = ["shaft_900"]
 
 [[place]]
 name = "trap_spring_plate"
@@ -1084,6 +1087,7 @@ mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks"]
 allow_overlap = ["shaft_1100"]
 
+# Stops at col 1299, abutting shaft_1300 (1300..1303) edge-to-edge so the way reaches the shaft without overlap.
 [[place]]
 name = "trap_hour_weight_way_east"
 kind = "approach"
@@ -1097,7 +1101,6 @@ height = 4
 approach_side = "east"
 mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks"]
-allow_overlap = ["shaft_1300"]
 
 [[place]]
 name = "trap_steam_valve"
@@ -1343,7 +1346,7 @@ for_place = "ice_hollow"
 connects_to = "shaft_1100"
 x = 1076
 y = 324
-width = 25
+width = 24
 height = 4
 approach_side = "east"
 mirrored = true
@@ -1775,7 +1778,7 @@ height = 1
 approach_side = "both"
 mirrored = true
 never_overlap = ["later_halls", "basins"]
-allow_overlap = ["dark_square"]
+allow_overlap = ["dark_square", "road_street"]
 
 [[place]]
 name = "flame_1"

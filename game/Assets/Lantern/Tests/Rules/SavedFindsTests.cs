@@ -283,8 +283,9 @@ namespace Lantern.Tests.Rules
         {
             SavedCharacter rich = Rich();
             byte[] file = FileOf(rich), end = End(rich);
-            // The open pots and the face follow the coins.
-            byte[] rest = new byte[27 + 3], start = file.Take(file.Length - 4 - rest.Length - end.Length).ToArray();
+            // The open pots, the face and the kinds they have held follow the coins.
+            byte[] known = rich.PackKnown(), rest = new byte[27 + 3].Concat(BitConverter.GetBytes(known.Length)).Concat(known).ToArray(),
+                start = file.Take(file.Length - 4 - rest.Length - end.Length).ToArray();
             Assert.AreEqual(file, Closed(start.Concat(end).Concat(rest).ToArray()), "This is how it is written.");
 
             foreach (byte version in new byte[] { 2, 3 })

@@ -18,9 +18,11 @@ namespace Lantern.Tests.Rules
         private static readonly string Name = Harbour.ToString("N") + ".world";
         private const int Newer = 9;
 
+        private static readonly byte[] NothingBought = Part(new WorldShop().Pack()).ToArray();
+
         // Nobody lives in a room, and the World has no Resident find.
         private static readonly byte[] NoRooms = Part(new SavedWorld(Harbour, "Old Harbour", new World(40, 35)).Rooms.Pack())
-            .Concat(Part(new WorldResidents().Pack())).Concat(new byte[4]).ToArray(); // No personal chests.
+            .Concat(Part(new WorldResidents().Pack())).Concat(new byte[4]).Concat(NothingBought).ToArray(); // No personal chests.
 
         /// <summary>How a World's file ends in its first hour when no boss has lost, before the check number.</summary>
         internal static readonly byte[] NoneYet = new byte[8].Concat(Part(new WorldBosses(new WorldClock()).Pack())).Concat(new byte[4]).Concat(NoRooms).ToArray();
@@ -455,7 +457,7 @@ namespace Lantern.Tests.Rules
             start[5] = 12;
             byte[] rows = Ground(Uncle.Number, 2, Was(8, 9).Take(10).ToArray(),
                 Was(9, 9, (int)BlockKind.Glass, (int)WallKind.FrozenSoil).Take(10).ToArray());
-            SavedWorld opened = Open(Closed(start.Concat(Two(1)).Concat(rows).Concat(Two(0)).Concat(NoRooms)));
+            SavedWorld opened = Open(Closed(start.Concat(Two(1)).Concat(rows).Concat(Two(0)).Concat(NoRooms.SkipLast(NothingBought.Length))));
             HostOf(opened);
             Assert.AreEqual(new Block(BlockKind.Silt, wall: WallKind.Stone), opened.World[new Spot(8, 9)]);
             Assert.AreEqual(new Block(BlockKind.Glass, wall: WallKind.FrozenSoil), opened.World[new Spot(9, 9)]);

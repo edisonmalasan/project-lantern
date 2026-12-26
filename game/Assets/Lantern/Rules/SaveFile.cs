@@ -32,6 +32,8 @@ namespace Lantern.Rules
     /// ResidentVersion appends the Residents and their last completed steps. Older Worlds use the Plan and objects.
     /// Version 12 adds unexpired personal chests. Older Worlds have none.
     /// PaintVersion adds two colours to each Spot, including a boss's ground, and open pots after a character's coins.
+    /// ShopVersion appends, in a World, what was bought in its shops, and in a character the kinds they have held. An
+    /// older character knows what is in the bag, on them, owed to them and what bosses gave.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -40,7 +42,8 @@ namespace Lantern.Rules
         private const byte ResidentVersion = 11;
         private const byte PersonalVersion = 12;
         private const byte PaintVersion = 13;
-        private const byte Version = PaintVersion;
+        private const byte ShopVersion = 14;
+        private const byte Version = ShopVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -143,6 +146,7 @@ namespace Lantern.Rules
             writer.Write(character.Coins);
             character.PaintPots.Write(writer);
             Write(writer, character.Face);
+            WritePart(writer, character.PackKnown());
             return bytes.ToArray();
         }
 
@@ -189,6 +193,7 @@ namespace Lantern.Rules
             WritePart(writer, world.Rooms.Pack());
             WritePart(writer, world.Residents.Pack());
             world.Personal.Write(writer);
+            WritePart(writer, world.Shop.Pack());
             return bytes.ToArray();
         }
 
@@ -271,6 +276,16 @@ namespace Lantern.Rules
                 bag.PutOn(ItemKind.Hammer);
         }
 
+        // A file from before the kinds were kept.
+        private static void KnowWhatTheyHave(SavedCharacter character)
+        {
+            character.LearnBag();
+            foreach (Stack stack in character.Owed.Things)
+                character.Knows(stack.Kind);
+            foreach (ItemKind kind in character.Gifts.Given)
+                character.Knows(kind);
+        }
+
         private Saved ReadRest(BinaryReader reader)
         {
             string name = reader.ReadString();
@@ -292,8 +307,12 @@ namespace Lantern.Rules
                     character.PaintPots.Read(reader);
                 if (version >= 9)
                     character.Face = ReadFace(reader);
+                if (version >= ShopVersion)
+                    character.UnpackKnown(ReadPart(reader));
                 if (kinds < WithHammers)
                     GiveHammer(character);
+                if (version < ShopVersion)
+                    KnowWhatTheyHave(character);
                 return character;
             }
 
@@ -354,6 +373,8 @@ namespace Lantern.Rules
                 : WorldResidents.From(saved.Plan, world, saved.Objects, saved.Rooms);
             if (version >= PersonalVersion)
                 saved.Personal.Read(reader, world);
+            if (version >= ShopVersion)
+                saved.Shop.Unpack(ReadPart(reader));
             return saved;
         }
 

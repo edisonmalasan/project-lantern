@@ -46,6 +46,13 @@ namespace Lantern.Rules
         /// <summary>A back wall is there already: it has to be taken down first.</summary>
         WallThere = 21,
         /// <summary>Only the Light to wake the stopped baker is missing.</summary>
-        NoLight = 22
+        NoLight = 22,
+        /// <summary>No shop is open.</summary>
+        ShopShut = 23,
+        TooFewCoins = 24,
+        /// <summary>This character has had as many as there are for a day.</summary>
+        SoldOut = 25,
+        /// <summary>It is not sold, or not taken, or so many cannot be.</summary>
+        NotForSale = 26
     }
 }
