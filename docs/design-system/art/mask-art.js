@@ -77,7 +77,7 @@
   /** flow, the wind in the fire: [how much, 0 to 1; where to, in degrees: 180 is straight back, -90 up, 0 forward]. Fire that is blown back goes over the head, never under the chin. own: what this tongue does by itself: { turn, long }. */
   function leaning(t, i, h, flow, own = {}) {
     const { root, full, a } = axis(t); let turn = own.turn ?? 0; if (flow && flow[0]) { const up = d => ((d - 90) % 360 + 360) % 360; turn += (up(flow[1] + SPREAD[i]) - up(a)) * flow[0] * TURN; }
-    const long = (BEHIND + (full - BEHIND) * h) / full * (own.long ?? 1); return { root, a, turn, long, wide: 0.5 + 0.5 * Math.min(1, long) };
+    const long = (BEHIND + (full - BEHIND) * h) / full * (own.long ?? 1); return { root, a, turn, full, long, wide: 0.5 + 0.5 * Math.min(1, long) };
   }
   const setAs = q => `translate(${n(q.root[0])} ${n(q.root[1])}) rotate(${n(q.a + q.turn)}) scale(${n(q.long)} ${n(q.wide)}) rotate(${n(-q.a)}) translate(${n(-q.root[0])} ${n(-q.root[1])})`;
   const placed = (q, [x, y]) => { const R = d => { const f = d * Math.PI / 180; return [Math.cos(f), Math.sin(f)]; }, [c, s] = R(-q.a), [C, S] = R(q.a + q.turn), u = x - q.root[0], v = y - q.root[1], X = (u * c - v * s) * q.long, Y = (u * s + v * c) * q.wide; return [q.root[0] + X * C - Y * S, q.root[1] + X * S + Y * C]; };
@@ -297,7 +297,7 @@
   // How far the tip of a stretched hand is from the shoulder: the two parts of the arm and the hand.
   const REACH = 19 + 19 + 12;
 
-  const api = { ROOTS, REACH, TONE, FIRE, STIRS, MASK, HAND, POSE, EYES, LOOK, WIDTH, PALE, fire, tongue, tongueLine, tongueFill, core, sparkOf, leaning, setAs, placed, mask, plate, eyesOf, browPlate, hat, arm, upperArm, foreArm, loose, BEND, neck, panel, cape, blade, SPARK, smokeInk, smokePale, vapour, player, ghost, headAt, handAt, handsOf, knee, ducked, under, topOf };
+  const api = { ROOTS, REACH, TONE, FIRE, STIRS, SPREAD, MASK, HAND, POSE, EYES, LOOK, WIDTH, PALE, fire, tongue, tongueLine, tongueFill, core, sparkOf, leaning, setAs, placed, mask, plate, eyesOf, browPlate, hat, arm, upperArm, foreArm, loose, BEND, neck, panel, cape, blade, SPARK, smokeInk, smokePale, vapour, player, ghost, headAt, handAt, handsOf, knee, ducked, under, topOf };
   root.LanternMask = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

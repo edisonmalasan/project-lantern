@@ -78,7 +78,7 @@ A fallen player with a friend standing is a Ghost: Move floats it, attack shoves
 
 The figures are drawn in `docs/design-system`, and the game shows them with `SpiritFigure`. It is only a picture: it reads what each PC already knows, and nothing in the game reads it.
 
-- To change a drawing or a move, change `docs/design-system/art`, run `node docs/design-system/tools/build-parts.mjs`, then `node docs/design-system/tools/check-csharp.mjs`. Never edit `Assets/Lantern/Resources/Figures` by hand.
+- To change a drawing or a move, change `docs/design-system/art`, run `node docs/design-system/tools/build-lamp-parts.mjs`, then `node docs/design-system/tools/check-csharp.mjs`. The new players with masks have their own parts, which the game does not show yet: `build-parts.mjs`, then `masks-parts.mjs check` (`docs/design-system/new-heads.md`, "The parts"). Never edit `Assets/Lantern/Resources/Figures` by hand.
 - The Lantern Spirit's own SpriteRenderer is see-through but still in charge: switch it off and the figure hides, hold it still and the figure holds still.
 - How it is built, and what is still plain shapes: `docs/design-system/unity.md`.
 

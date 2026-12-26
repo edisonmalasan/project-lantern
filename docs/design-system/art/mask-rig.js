@@ -38,7 +38,7 @@
     for (const e of EYES) add('eyes-' + e, Mask.eyesOf(who, e, 0, hue), [-16, -29, 38, 30]);
     for (const h of HANDS) add('hand-' + h, HAND[h](TONE[hue]), h === 'pinch' ? [-9, -14, 42, 49] : [-12, -11, 28, 26]);
     add('ember', dot(0, 0, 5, WHO[hue].flame[1]), [-6, -6, 12, 12]);
-    [0, 1, 2].forEach(i => { const l = [64, 86, 58][i]; add('smoke-line' + i, Mask.smokeInk(i), [-18, -5, 36, l + 9]); add('smoke' + i, Mask.smokePale(i), [-12, -4, 24, l * 0.66 + 6]); }); return list;
+    [0, 1, 2].forEach(i => { const l = [64, 86, 58][i]; add('smoke-line' + i, Mask.smokeInk(i), [-18, -5, 36, l + 9]); add('smoke' + i, Mask.smokePale(i), [-12, -4, 24, l * 0.8 + 8]); }); return list;
   }
   /** Four tongues, each in STIRS drawings, line and fill apart: all lines lie behind all fills. Each lies flat to the right of its root, so that Unity's own turning and stretching is enough. */
   function fire(shape, hue = shape) {

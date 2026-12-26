@@ -182,12 +182,55 @@ Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Waits for the Art
 3. **The fire's three drawings** change 9 times a second. If that flickers too much, `stirs` is the number.
 4. **The blade** is my own answer to "not a carrot". The old one also stands in `lantern-art.js` until step 4.
 
+## The parts
+
+Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.** The game's own code still reads `wick`, `reed` and `motion.json`, so those are untouched and the new files lie beside them.
+
+- [masks-parts.png](pictures/masks-parts.png): the players put together again out of the finished files. Above, four tongues beside the cheaper three without sparks or glow; below, the Ghost with its ember, and where a thread begins.
+- `node docs/design-system/tools/build-parts.mjs wick reed tallow glim` makes the files in 4 seconds, without a browser. It stops if a drawing is cut off at the side of its box, or if a move is drawn more than 10 above the box that can be hit.
+- `node docs/design-system/tools/masks-parts.mjs check` puts 44 poses together out of the files and compares them with the drawings, and reads the moves back out of their file. `... picture` draws the picture.
+
+| File in `Resources/Figures` | Size | Parts |
+|---|---|---|
+| `body-<mask>-<colour>`: coat, legs, arms, blade, its swing | 512 x 488 to 576 | 15 |
+| `face-<mask>-<colour>`: mask, 5 pairs of eyes, 3 hands, the Ghost's mask, eyes, ember, smoke and haze | 512 x 632 to 664 | 19 |
+| `fire-<shape>-<colour>`: 4 tongues (Glim 3), each in 3 drawings, line and fill apart; core, spark, steam, glow | 1024 x 724 to 800 | 29 (Glim 23) |
+| `mask-motion.json`: 14 moves for all, `gaps` with one for each mask, `feel` (coat) and `fire` (every number of the fire) | | |
+
+**Why three files for one player:** mask, shape of the flame and colour are chosen freely (#88). `build-parts.mjs all` makes all 48. Only the 12 of the four players themselves are here until the game can use the others.
+
+| At once on the screen | Pictures |
+|---|---|
+| A player with everything | 34, and up to 3 sparks: 37 (Glim 35) |
+| On a weak PC: three tongues, no sparks, no glow | 30 |
+| A Ghost being revived | 22 (Glim 20) |
+
+`SpiritRig.Most` is 26 today. One player needs about 7.5 MB of picture memory, uncompressed and with the smaller copies.
+
+**How it goes together** is `place`, `placeGhost`, `points` and `threadFrom` in `art/mask-rig.js`, and `MaskPuppet` in `art/mask-motion.js`. What is not obvious:
+
+- A tongue lies flat to the right of its root, so Unity's own turning and stretching is enough. `outlines` in the fire's file are its corners, for finding out whether it fits under a roof (`topOf`).
+- `Hand` is where your own thread begins. `Heart` is where a friend's holds you. For a Ghost both are its ember. If something solid lies between the middle of the box and the hand, the thread begins where that line leaves the box.
+- The strengths of `glow` and `haze` in `place` are those of a web page. Unity needs `inUnity` of them (`build-parts.mjs`). Smoke, steam and the blade's swing are already right.
+
+| Checked | Result |
+|---|---|
+| Put together, against the drawings, 44 poses | No spot of 3 x 3 pixels differs by more than 60 of 255; the mean is at most 4.3, all of it at the edges |
+| 2460 poses out of `mask-motion.json` | At most 0.0005 away |
+| `check-colours.mjs` | Passes |
+
+**Questions for the Lead Programmer**
+
+1. Are three textures for one player all right, or should the game join them when a World is entered?
+2. When the C# can read the new files, please delete `wick`, `reed`, `motion.json`, `build-lamp-parts.mjs` and `art/lantern-rig.js`, or tell me to.
+3. The `.meta` files are written by the tool, in the form of the old ones, with numbers made from the names. Unity has not opened them yet.
+
 ## After that: everything that still shows a lamp head
 
 | What | Where |
 |---|---|
 | Heads, flame, hands, arms, Ghost | `art/lantern-art.js` (`HEAD`, `HEART`, `flame`, `head`, `ghost`, the arm in `spirit`) |
-| Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | `art/lantern-rig.js`, `tools/build-parts.mjs`; then `Resources/Figures`, all four players |
+| Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | Done: `art/mask-rig.js`, `tools/build-parts.mjs`, `Resources/Figures` |
 | Movement: four tongues that follow late, sparks, ducking | `art/lantern-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
 | Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | `heartOf`, `HEART`, `SpiritFigure`; tell the Lead Programmer when `Hand` exists, and `LanternTether` follows. `SpiritRig.Most` (26 pictures) must go up |
 | Health display: the badge with the head, lit and as a Ghost | `art/hud.js`, `art/world-art.js` (`playerHud`), `tools/build-hud.mjs`, `Resources/Hud`. The five flames in cradles stay |

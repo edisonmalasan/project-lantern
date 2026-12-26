@@ -84,6 +84,6 @@
     }
   }
 
-  const api = { clipsFor, FIRE_FEEL, HEIGHT, MaskPuppet, blend }; root.LanternMaskMotion = api;
+  const api = { POSES, clipsFor, FIRE_FEEL, HEIGHT, MaskPuppet, blend }; root.LanternMaskMotion = api;
   if (node) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
