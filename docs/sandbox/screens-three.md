@@ -205,7 +205,7 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 |---|---|
 | 3B | Allow one pin per character per Spot, including unseen ground. Keep the owner id and last name shown while away. Never reveal ground. Refuse a ninth personal or 33rd World pin, counting absent owners. |
 | 3O | Standing only, no Ghosts. Use 3 Blocks inclusive centre to centre. Host departure settles the race. A later hit applies at arrival. |
-| Game Designer, 3H | Use Thumb Skates as moving in the comparison. The sheets give no extra ban on a second identical name. Keep the kind limit and the rule against two moves on one press |
+| 3H | Thumb Skates count as moving. Permit duplicate names subject to two per kind and no conflicting moves on one press. |
 | Game Designer, 3I | Count a refresh as newest, break ties by Host order. Mark up to two different timed kinds, matching the two places. On a third mark keep both ticks and explain. In combat defer a replacement to the bag. Check whether a Wrong potion's harmless minute uses one of the two places. Treat it separately meanwhile |
 | Game Designer, 3L | Keep Dot's last letter with the World as a shared address, without a bag item or a carrier who could disconnect. Update a replacement door automatically |
 | Game Designer, 3N–3O | Show the Great Lamp of the room's land at the door and shop. If the home serves a lamp across a boundary too, list that second lamp on the map |
