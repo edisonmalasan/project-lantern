@@ -6,6 +6,7 @@ using FishNet.Managing;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using Rules = Lantern.Rules;
 
 namespace Lantern.Tests
 {
@@ -57,6 +58,51 @@ namespace Lantern.Tests
                 Object.Destroy(thing);
             scenery.Clear();
             yield return rig.Shutdown();
+        }
+
+        [UnityTest]
+        public IEnumerator WorldGroundAndTheThreadUseBlocksUntilLeaving()
+        {
+            yield return Play();
+            var world = new Rules.World(40, 40);
+            for (int x = 0; x < world.Width; x++)
+            {
+                world[new Rules.Spot(x, 8)] = new Rules.Block(Rules.BlockKind.Stone);
+                world[new Rules.Spot(x, 11)] = new Rules.Block(Rules.BlockKind.Timber, Rules.BlockShape.Platform);
+            }
+            var roof = new Rules.Spot(16, 16);
+            world[roof] = new Rules.Block(Rules.BlockKind.Stone);
+            var server = new Rules.WorldHost(new Rules.SavedWorld(System.Guid.NewGuid(), "Room", world));
+            LanternSpirit own = OwnSpirit(rig.Host);
+            host.Teleport(new Vector2(16.5f, 12.4f));
+            var wick = new Rules.SavedCharacter(System.Guid.NewGuid(), "Wick", Rules.Bag.ToStartWith());
+            Rules.WorldGuest me = server.JoinHere(1, wick, host.WorldBody);
+            own.EnterWorld(me, 1, new Dictionary<int, LanternSpirit> { [1] = own });
+            yield return Steps(3);
+            Assert.IsTrue(host.IsGrounded);
+            Assert.AreEqual(12.4f, host.Reachable(Vector2.down * 5f).y, 0.01f, "a pull stops on the Platform");
+            hostThread.Aim = Vector2.up;
+            hostThread.Press();
+            yield return Steps(3);
+            Assert.AreEqual(Rules.ThreadEnd.OnBlock(roof, Rules.CellSide.Bottom), server.ThreadOf(1));
+            Assert.IsTrue(hostTether.IsAttached);
+            yield return null;
+            Assert.IsTrue(hostTether.Line.enabled);
+            Assert.Less(Vector2.Distance(hostTether.Line.GetPosition(1), new Vector2(16.5f, 16f)), 0.01f);
+            world[roof] = world[roof].Dug();
+            server.Changed(roof);
+            yield return Steps(2);
+            Assert.IsFalse(hostTether.IsAttached);
+            Assert.IsFalse(host.IsControlled);
+            hostThread.LetGo();
+            hostInput.Vertical = -1;
+            yield return Steps(30);
+            Assert.AreEqual(9.4f, host.Position.y, 0.01f, "Down passes the Platform and stops on stone");
+            Assert.IsTrue(host.IsGrounded);
+            own.LeaveWorld();
+            host.Teleport(new Vector2(0f, RestingY));
+            yield return Steps(3);
+            Assert.IsTrue(host.IsGrounded, "the room's box cast is back");
         }
 
         [UnityTest]
