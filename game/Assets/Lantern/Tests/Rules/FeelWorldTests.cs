@@ -154,6 +154,12 @@ namespace Lantern.Tests.Rules
             Assert.Greater(light[new Spot(135, 36)], 0, "the mouth of the chamber");
             // One lamp there does not light the whole chamber: it shines 12 Blocks and the far side is farther.
             Assert.AreEqual(0, light[new Spot(148, 35)], "the far side");
+
+            // One in the middle of it does.
+            lamps[lamps.Count - 1] = LightSource.Lamp(new Spot(141, 35));
+            light.Update(corner, 40, 30, lamps, Light.DaylightInTheBright);
+            Assert.Greater(light[new Spot(135, 35)], 0, "the near end");
+            Assert.Greater(light[new Spot(148, 35)], 0, "the far end");
         }
 
         [Test]
