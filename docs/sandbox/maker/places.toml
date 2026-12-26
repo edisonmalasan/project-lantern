@@ -1,9 +1,8 @@
 # Reserved places for the Small World (2000 x 600) planning pass (3a, 3A.2)
 # Data extracted unchanged from docs/sandbox/places-step-3.md and docs/sandbox/places-two.md.
 #
-# Decided by the Producer (2026-12-26): Dab's Ice hollow (10 x 6, step 4) is left out of step 3. Its old
-# place (1290, 330) lay under the Sunk Streets, which moved to 682..1107, and now touches the shaft
-# 1300..1303. It gets a new place under the City when step 4 is planned.
+# Decided by the Producer (2026-12-26): Dab's Ice hollow (10 x 6, step 4) lies under the City at (1066, 324),
+# with its way in from shaft_1100. Its old place (1290, 330) touches a shaft since the City moved.
 #
 # Notes from checking places-step-3.md:
 # - Press hall (1200..1239) is 10 columns east of Glass Cave (1150..1189); its 4-wide left
@@ -1323,6 +1322,32 @@ height = 50
 approach_side = "surface"
 mirrored = true
 never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "ice_hollow"
+kind = "later_hall"
+slice = "step 4"
+x = 1066
+y = 324
+width = 10
+height = 6
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks", "roads"]
+
+[[place]]
+name = "ice_hollow_approach"
+kind = "approach"
+slice = "3a.3"
+for_place = "ice_hollow"
+connects_to = "shaft_1100"
+x = 1076
+y = 324
+width = 25
+height = 4
+approach_side = "east"
+mirrored = true
+never_overlap = ["footprints", "later_halls", "basins", "nooks"]
 
 [[place]]
 name = "sea_gate"

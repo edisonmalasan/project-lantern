@@ -4,6 +4,17 @@ Written 2026-12-26 by the Game Designer (AI) from `origin/next-playtest` (`43a1d
 
 **The evening step 4 makes possible.** One friend breaks into a flooded Cistern tank while another holds a thread from above to feed them air, then the two of you skim across the Two Shores, fish side by side on a pier you built, and dig the sixtieth fish free in the Lampcaps' lake. Back home you smelt blue copper at Forge 4, swing Light along a row of planted herbs so they jump up together, tune your favourite blade with Pling, and snap into a saved outfit and gear set before night falls. Even a newer friend playing with a Steady Hand (or in a Gentle World) can now march with the group through a second evil, the Throat, and ring the Locked Library's door to beat Put Together Wrong — finishing the smallest complete game that deserves the name.
 
+## Decided by the Producer (2026-12-26)
+
+**A for Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q10, Q12, Q13 and Q15.** The other four are kept smaller, because step 4 is late, large and unplayed:
+
+- **Q1: C.** The Lost Coat waits for `5b` and Medium Worlds. A Small World has one land of our own, and that is the Leaf Deep.
+- **Q9: B.** Eight Tunings first, through the one shared table. The other twelve follow in `5a` when somebody has played the eight.
+- **Q11: A, without the seven more pocket instruments and the sharing of their lines.** They go to `5a`.
+- **Q14: A, without the two Great Works.** They go to `5a`.
+
+Dab's Ice hollow lies at `(1066, 324)`, reserved from now on. All numbers stay trials. No tickets are written before step 3 has been played once in Unity: what we learn there will change them.
+
 ## 1. Open questions (decide with one letter each)
 
 Ordered by how much else depends on the answer. Any new Item, message or save version number will be requested from the Producer when slices are written.
