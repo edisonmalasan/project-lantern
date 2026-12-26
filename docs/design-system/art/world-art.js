@@ -308,7 +308,7 @@
 
   function playerHud(x, y, who, health, light, s, name) {
     const colour = (root.LanternMask || require('./mask-art.js')).TONE[who].flame[1];
-    let art = g(portrait(who, health > 0), 'translate(58 68) scale(1.02)');
+    let art = `<svg x="14" y="11" width="86" height="114" viewBox="-42 -56 84 112">${portrait(who, health > 0)}</svg>`; // Its own small window cuts off what is below.
     for (let i = 0; i < 5; i++) art += pane(134 + i * 38, 46, i < health, colour, 0.9);
     art += wick(116, 96, light, C.gold, 0.84);
     if (name) art += `<text x="126" y="122" class="ui" fill="${C.mist}" font-size="22">${name}</text>`;

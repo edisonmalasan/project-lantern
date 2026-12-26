@@ -1,6 +1,6 @@
 /** Which Lantern Spirit. */
 type Who = 'wick' | 'reed' | 'tallow' | 'glim';
-type Move = 'idle' | 'run' | 'turn' | 'jump' | 'fall' | 'land' | 'dash' | 'attack' | 'upswing' | 'downhit' | 'swing' | 'throw' | 'heal' | 'hurt';
+type Move = 'idle' | 'run' | 'turn' | 'jump' | 'fall' | 'land' | 'dash' | 'attack' | 'upswing' | 'downhit' | 'gap' | 'swing' | 'throw' | 'heal' | 'hurt';
 type Weapon = 'blade' | 'spear' | 'hammer';
 /** x, y, width, height of the picture in art units: 100 to one unit in Unity, feet at 0,0, up is negative. */
 type Box = [number, number, number, number];

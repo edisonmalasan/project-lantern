@@ -297,7 +297,18 @@
   // How far the tip of a stretched hand is from the shoulder: the two parts of the arm and the hand.
   const REACH = 19 + 19 + 12;
 
-  const api = { ROOTS, REACH, TONE, FIRE, STIRS, SPREAD, MASK, HAND, POSE, EYES, LOOK, WIDTH, PALE, fire, tongue, tongueLine, tongueFill, core, sparkOf, leaning, setAs, placed, mask, plate, eyesOf, browPlate, hat, arm, upperArm, foreArm, loose, BEND, neck, panel, cape, blade, SPARK, smokeInk, smokePale, vapour, player, ghost, headAt, handAt, handsOf, knee, ducked, under, topOf };
+  // ---------------------------------------------------------------- In a scene
+  const put = (o, art) => { const s = o.scale ?? 1; return g(art, `translate(${n(o.x ?? 0)} ${n(o.y ?? 0)}) scale(${o.flip ? -s : s} ${s})`); }, poseOf = o => typeof o.pose === 'object' ? o.pose : POSE[o.pose ?? 'idle'];
+  /** A player somewhere: what `player` takes, and x, y, scale, flip. With a named pose, time lets the fire burn. A pose of MaskPuppet brings its own fire. */
+  function spirit(o) {
+    const b = poseOf(o), t = o.time, own = t === undefined || b.own ? b.own : [0, 1, 2, 3].map(i => ({ stir: Math.floor(t * 9 + [0, 1.1, 2.2, 0.6][i]) % STIRS, turn: 4 * Math.sin(t * 6 + i * 1.7) })); return put(o, player({ ...o, pose: { ...b, own }, h: o.h ?? b.h }));
+  }
+  /** A Ghost somewhere: what `ghost` takes, and x, y, scale, flip. x, y is its collar. */
+  const floating = o => put(o, ghost(o));
+  /** Where your own thread begins, and where a friend's takes hold of you. */
+  const inScene = (o, [x, y]) => { const s = o.scale ?? 1; return [(o.x ?? 0) + x * s * (o.flip ? -1 : 1), (o.y ?? 0) + y * s]; }, handIn = o => inScene(o, handAt(o.who, poseOf(o))), heartIn = o => { const b = poseOf(o), w = WHO[o.who], c = b.crouch ?? 0; return inScene(o, at(0, -(w.hip + (b.lift ?? 0) - (c < 1 ? c * w.hip : c)), 180 - b.lean, w.body * 0.62)); };
+
+  const api = { spirit, floating, handIn, heartIn, ROOTS, REACH, TONE, FIRE, STIRS, SPREAD, MASK, HAND, POSE, EYES, LOOK, WIDTH, PALE, fire, tongue, tongueLine, tongueFill, core, sparkOf, leaning, setAs, placed, mask, plate, eyesOf, browPlate, hat, arm, upperArm, foreArm, loose, BEND, neck, panel, cape, blade, SPARK, smokeInk, smokePale, vapour, player, ghost, headAt, handAt, handsOf, knee, ducked, under, topOf };
   root.LanternMask = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

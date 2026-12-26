@@ -2,7 +2,7 @@
 
 For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](README.md#the-players-mask-flame-and-hands). The approved sketch is number 1 in [mask-or-hair.html](../concepts/heads/mask-or-hair.html), its code in `docs/concepts/heads/source/`.
 
-**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). [The motion is drawn](#the-four-in-motion). Next, the parts for Unity.
+**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). [The motion](#the-four-in-motion), [the parts for Unity](#the-parts), [the health display](#health-and-signs) and the design system's own pages are drawn and wait for the Art Director and the Lead Programmer.
 
 ## Sheet 1: the four, standing
 
@@ -240,16 +240,18 @@ Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.**
 
 ## After that: everything that still shows a lamp head
 
+Done on 2026-12-26 except for what only the game can show. In a scene use `Mask.spirit`, `floating` (a Ghost), `handIn` and `heartIn` of `art/mask-art.js`, and `MaskPuppet` for movement. `node docs/design-system/tools/build.mjs` makes the pages, `build-pictures.mjs` the pictures (one browser at a time, about a minute).
+
 | What | Where |
 |---|---|
-| Heads, flame, hands, arms, Ghost | `art/lantern-art.js` (`HEAD`, `HEART`, `flame`, `head`, `ghost`, the arm in `spirit`) |
+| Heads, flame, hands, arms, Ghost | Replaced by `art/mask-art.js`. The old ones stay in `art/lantern-art.js` only for `build-lamp-parts.mjs`, `look.mjs` and `check-csharp.mjs`, and go with them |
 | Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | Done: `art/mask-rig.js`, `tools/build-parts.mjs`, `Resources/Figures` |
-| Movement: four tongues that follow late, sparks, ducking | `art/lantern-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
-| Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | `heartOf`, `HEART`, `SpiritFigure`; tell the Lead Programmer when `Hand` exists, and `LanternTether` follows. `SpiritRig.Most` (26 pictures) must go up |
+| Movement: four tongues that follow late, sparks, ducking | Done: `art/mask-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
+| Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | Drawn: `points` in `art/mask-rig.js`. `SpiritFigure` and `LanternTether` follow, by the Lead Programmer. `SpiritRig.Most` (26 pictures) must go up |
 | Health display: the badge with the head, lit and as a Ghost | Done |
 | Arrow to a friend, sign on the map, sign over the head | Drawn: `sign-<who>` |
-| Components and their texts | `components/`: Spirits, Moves, Ghost, PlayerDisplay, Fight, Tether, Weapons, Menu, Prompt, Cover, `bundle.js`, `index.html` |
-| Pictures | `pictures/`: `spirits`, `four`, `fight`, `ghost`, `snare`, `snare-mark`, `slam`, `sweep`, `sweep-warning`, `toll`, `weak-point`, `hud`, and all `game-*` with a player in them |
+| Components and their texts | Done. Prompt had no player in it |
+| Pictures | `pictures/`: `spirits`, `four`, `fight`, `ghost`, `snare`, `snare-mark`, `slam`, `sweep`, `sweep-warning`, `toll`, `weak-point` and `hud` are done. All `game-*` with a player in them follow when the game shows the masks |
 | Contact sheets of step 1 with a player for size | Only when one is made again anyway |
 
 **Not yours, passed to others through the Producer:** the screen for making a character still offers 8 lamps, 3 kinds of glass and white enamel (`docs/sandbox/screens-two.md`); Armour still speaks of a *brow plate* by its old name (`weapons-and-rarity.md`); found lamps, glasses and metals (`filling-gaps.md`).
