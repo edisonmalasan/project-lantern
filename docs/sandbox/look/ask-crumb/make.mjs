@@ -20,7 +20,7 @@ const help = pad => pad
 
 // The tail is long, so that the open bag over a friend beside Crumb stays in view.
 // The upper edge grows, the lower one stays: so the rows never move under the finger.
-const balloon = (text, dots, of) => `<div class="balloon" style="left:850px;bottom:522px"><svg viewBox="0 0 684 340" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M10 5 Q340 -4 676 7 Q686 170 677 334 Q350 344 7 336 Q-3 170 10 5Z" fill="#111c28" fill-opacity=".96" stroke="#0b111b" stroke-width="3"/></svg>
+const balloon = (text, dots, of) => `<div class="balloon" style="left:850px;bottom:542px"><svg viewBox="0 0 684 340" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M10 5 Q340 -4 676 7 Q686 170 677 334 Q350 344 7 336 Q-3 170 10 5Z" fill="#111c28" fill-opacity=".96" stroke="#0b111b" stroke-width="3"/></svg>
 <svg style="inset:auto auto -72px 320px;width:44px;height:76px;z-index:0" viewBox="0 0 44 76"><path d="M4 2 Q18 30 22 73 Q26 30 40 2" fill="#111c28" stroke="#0b111b" stroke-width="3"/></svg>
 <div class="say">${text}</div><div class="rule"></div><div class="row">Shop</div><div class="row">What is this for?</div><div class="row on">What now?<span class="dots">${Array.from({ length: of }, (_, i) => `<i class="${i === dots - 1 ? 'f' : ''}"></i>`).join('')}</span></div><div class="row">Carry the bun to Peg</div></div>`;
 
