@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -47,6 +48,9 @@ namespace Lantern.Rules
     /// <summary>
     /// All of a Pin organ that a save has to keep. Its seconds are of the Host's steps, never of a clock on the wall. Which
     /// pin leaves next, and how far one in the air has got, follow from them.
+    /// It refuses, with an ArgumentException, what no organ saves: the one check for a state that is read from a file. A
+    /// damaged trap must not keep a World from opening, so whoever reads it catches that and puts a new, idle organ in its
+    /// place.
     /// </summary>
     public readonly struct PinOrganState
     {
@@ -64,13 +68,36 @@ namespace Lantern.Rules
         public PinOrganState(PinPhase phase, double elapsed, double lastStop, int stopped, IEnumerable<Guid> hit,
             Guid activation = default, bool spent = false)
         {
+            if (hit == null)
+                throw new ArgumentNullException(nameof(hit));
+            Guid[] hurt = hit.ToArray();
+            if (phase > PinPhase.Resetting)
+                throw new ArgumentOutOfRangeException(nameof(phase), phase, "There is no such phase.");
+            if (!(lastStop >= 0 && lastStop <= elapsed + PinOrgan.Soon && double.IsFinite(elapsed)))
+                throw new ArgumentOutOfRangeException(nameof(elapsed), elapsed, "No time runs like that.");
+            int left = 0;
+            while (left < PinOrgan.Pins && PinOrgan.Left(left, elapsed))
+                left++;
+            if ((stopped & ~((1 << left) - 1)) != 0)
+                throw new ArgumentOutOfRangeException(nameof(stopped), stopped, "No pin stops before it has left.");
+            if (stopped == 0 && (lastStop != 0 || hurt.Length > 0))
+                throw new ArgumentException("No pin has stopped, so there is no time of it and nobody is hurt.", nameof(stopped));
+            bool idle = phase == PinPhase.Idle;
+            if (idle != (activation == Guid.Empty) || idle && elapsed != 0)
+                throw new ArgumentException("An idle organ has nothing left over, and a busy one has its activation.", nameof(activation));
+            if (!idle && (phase == PinPhase.Warning) == left > 0)
+                throw new ArgumentException("The key turns until the first pin leaves.", nameof(phase));
+            if (phase == PinPhase.Resetting && stopped != PinOrgan.Every)
+                throw new ArgumentException("It rests only when every pin has stopped.", nameof(stopped));
+            if (hurt.Contains(Guid.Empty) || hurt.Distinct().Count() != hurt.Length)
+                throw new ArgumentException("Each of the hurt is somebody, and is there once.", nameof(hit));
             Activation = activation;
             Spent = spent;
             Phase = phase;
             Elapsed = elapsed;
             LastStop = lastStop;
             Stopped = stopped;
-            this.hit = hit == null ? null : new List<Guid>(hit).ToArray();
+            this.hit = hurt;
         }
 
         /// <summary>The characters that this activation has hurt already, by their ids.</summary>
@@ -97,8 +124,8 @@ namespace Lantern.Rules
         // So much over the edge of a cell or a body is not in it, as for a shot.
         private const double Hair = CellCast.Hair;
         // Times that are added up fall short by a hair.
-        private const double Soon = 1e-6;
-        private const int Every = (1 << Pins) - 1;
+        internal const double Soon = 1e-6;
+        internal const int Every = (1 << Pins) - 1;
 
         public readonly Spot At;
         public readonly bool FacesRight;
@@ -143,7 +170,7 @@ namespace Lantern.Rules
             ? Across(Math.Min(Far, Math.Max(0, elapsed - FiresAt(pin)) * Speed))
             : (float?)null;
 
-        private static bool Left(int pin, double time) => time >= FiresAt(pin) - Soon;
+        internal static bool Left(int pin, double time) => time >= FiresAt(pin) - Soon;
 
         private int Muzzle => At.X + (FacesRight ? 1 : 0);
 
@@ -157,7 +184,7 @@ namespace Lantern.Rules
         public IReadOnlyList<PinEvent> Passes(World world, double seconds, IReadOnlyList<TrapBody> bodies)
         {
             var news = new List<PinEvent>();
-            if (!(seconds > 0))
+            if (!(seconds > 0 && double.IsFinite(seconds)))
                 return news;
             // Only what was idle as the step began takes an entry, so that none is saved up.
             if (phase == PinPhase.Idle)
@@ -239,7 +266,8 @@ namespace Lantern.Rules
                 news.Add(new PinEvent(activation, PinNews.Hits, pin, who: whom.Id, damage: Takes(whom)));
             }
             stopped |= 1 << pin;
-            lastStop = Math.Max(lastStop, fired + met / Speed);
+            // Never later than now, though a wall right ahead is a hair further on than a pin that has only just left.
+            lastStop = Math.Max(lastStop, Math.Min(elapsed, fired + met / Speed));
             news.Add(new PinEvent(activation, PinNews.Stops, pin, Across(met)));
         }
 
@@ -287,6 +315,9 @@ namespace Lantern.Rules
                 Top = top;
             }
 
+            // False for a body that is nowhere, as a broken message could bring.
+            public bool IsSomewhere => double.IsFinite(Near + Far + Bottom + Top);
+
             public static InLane Between(InLane a, InLane b, double part) => new InLane(a.Near + (b.Near - a.Near) * part,
                 a.Far + (b.Far - a.Far) * part, a.Bottom + (b.Bottom - a.Bottom) * part, a.Top + (b.Top - a.Top) * part);
         }
@@ -304,6 +335,9 @@ namespace Lantern.Rules
         private bool Meets(InLane from, InLane to, double startLow, double endLow, double startHigh, double endHigh,
             double nearest, out double part)
         {
+            part = 0;
+            if (!from.IsSomewhere || !to.IsSomewhere)
+                return false;
             double first = 0, last = 1;
             Narrow(from.Near - startHigh - nearest, to.Near - endHigh - nearest, ref first, ref last);
             Narrow(startLow - from.Far + Hair, endLow - to.Far + Hair, ref first, ref last);

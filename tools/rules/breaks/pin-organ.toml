@@ -89,8 +89,8 @@ new = "? Math.Min(ToMobs, body.FullHealth * Most / 100)"
 [[break]]
 name = "times that fall short by a hair are late"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "private const double Soon = 1e-6;"
-new = "private const double Soon = 0;"
+old = "internal const double Soon = 1e-6;"
+new = "internal const double Soon = 0;"
 
 [[break]]
 name = "standing in the mark sets it off"
@@ -148,8 +148,8 @@ new = """                    news.Add(new PinEvent(activation, PinNews.Warns));
 [[break]]
 name = "a step of no time is taken"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "if (!(seconds > 0))"
-new = "if (seconds < 0)"
+old = "if (!(seconds > 0 && double.IsFinite(seconds)))"
+new = "if (!(seconds >= 0 && double.IsFinite(seconds)))"
 
 [[break]]
 name = "a pin fires again in every step"
@@ -192,7 +192,7 @@ new = """                activation = Guid.Empty;"""
 [[break]]
 name = "it rests as if the lane were clear"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "lastStop = Math.Max(lastStop, fired + met / Speed);"
+old = "lastStop = Math.Max(lastStop, Math.Min(elapsed, fired + met / Speed));"
 new = "lastStop = Math.Max(lastStop, lands);"
 
 [[break]]
@@ -352,3 +352,117 @@ file = "game/Assets/Lantern/Rules/PinOrgan.cs"
 old = """if (whom.Kind == TrapBodyKind.Mob)
                     passing.Add(whom.Id);"""
 new = "passing.Add(whom.Id);"
+
+[[break]]
+name = "a step without end is taken"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "seconds > 0 && double.IsFinite(seconds)"
+new = "seconds > 0"
+
+[[break]]
+name = "a body that is nowhere is everywhere"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (!from.IsSomewhere || !to.IsSomewhere)"
+new = "if (false)"
+
+[[break]]
+name = "only where a body was must be somewhere"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (!from.IsSomewhere || !to.IsSomewhere)"
+new = "if (!from.IsSomewhere)"
+
+[[break]]
+name = "a pin stops later than now"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "lastStop = Math.Max(lastStop, Math.Min(elapsed, fired + met / Speed));"
+new = "lastStop = Math.Max(lastStop, fired + met / Speed);"
+
+[[break]]
+name = "any phase is read"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (phase > PinPhase.Resetting)"
+new = "if ((int)phase > 100)"
+
+[[break]]
+name = "a time before the start is read"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "lastStop >= 0 && lastStop <="
+new = "lastStop <="
+
+[[break]]
+name = "a stop later than now is read"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "&& lastStop <= elapsed + PinOrgan.Soon &&"
+new = "&&"
+
+[[break]]
+name = "a time without end is read"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "PinOrgan.Soon && double.IsFinite(elapsed)))"
+new = "PinOrgan.Soon))"
+
+[[break]]
+name = "bits of pins that have not left are read"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if ((stopped & ~((1 << left) - 1)) != 0)"
+new = "if (stopped < 0 || stopped > 31)"
+
+[[break]]
+name = "a stop time is read with nothing stopped"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "(lastStop != 0 || hurt.Length > 0)"
+new = "(hurt.Length > 0)"
+
+[[break]]
+name = "somebody is hurt with nothing stopped"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "(lastStop != 0 || hurt.Length > 0)"
+new = "lastStop != 0"
+
+[[break]]
+name = "a busy organ is read without an activation"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "idle != (activation == Guid.Empty) || idle"
+new = "idle && activation != Guid.Empty || idle"
+
+[[break]]
+name = "an idle organ is read with an activation"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "idle != (activation == Guid.Empty) || idle"
+new = "!idle && activation == Guid.Empty || idle"
+
+[[break]]
+name = "an idle organ is read with time left over"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "|| idle && elapsed != 0)"
+new = ")"
+
+[[break]]
+name = "the key and the pins need not agree"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (!idle && (phase == PinPhase.Warning) == left > 0)"
+new = "if (!idle && left < 0)"
+
+[[break]]
+name = "it rests with a pin in the air"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (phase == PinPhase.Resetting && stopped != PinOrgan.Every)"
+new = "if (phase == PinPhase.Resetting && stopped < 0)"
+
+[[break]]
+name = "nobody is read as hurt"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "hurt.Contains(Guid.Empty) || "
+new = ""
+
+[[break]]
+name = "somebody is read as hurt twice"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = " || hurt.Distinct().Count() != hurt.Length"
+new = ""
+
+[[break]]
+name = "the last given of two is met"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (there < met || struck == null && there <= met)"
+new = "if (there <= met)"

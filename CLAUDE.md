@@ -330,6 +330,7 @@ The first trap of step 3 (#97; `docs/sandbox/step-3-numbers.md`, 3C), so far alo
 - A pin's `Hits` damage is final, with Armour and the cap of 60 hundredths in it: do not take Armour off again. The second in which nothing hurts stays the Host's.
 - Each time it goes off it has an `Activation` id, on every event too.
 - `Save` gives all that a save or somebody who joins needs; give it to the constructor again. It keeps characters that were hit, no Mobs. `PinAt` is for the picture.
+- `PinOrganState` refuses damaged values with an `ArgumentException`: whoever reads a file catches it and puts a new, idle organ there, so that the World still opens.
 
 ### Rooms
 

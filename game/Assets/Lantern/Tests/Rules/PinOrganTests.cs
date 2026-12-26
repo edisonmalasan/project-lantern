@@ -616,7 +616,7 @@ namespace Lantern.Tests.Rules
         // What it saves itself is never refused, at any step, also when a pin stops in the very step in which it left.
         [TestCase(5)]
         [TestCase(10)]
-        [TestCase(30)]
+        [TestCase(26)]
         public void EveryStateThatItSavesIsTakenBack(int column)
         {
             PinOrgan organ = Organ();
