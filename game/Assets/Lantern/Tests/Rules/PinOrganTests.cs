@@ -443,7 +443,7 @@ namespace Lantern.Tests.Rules
             Run(organ, world, 0.9, Player(Ada, 9.5f));
             organ = Loaded(organ);
             Assert.IsNull(organ.PinAt(0));
-            Assert.AreEqual(7.4f + 0.8f, organ.PinAt(2).Value + 3.2f, 0.01f, "The third is on its way.");
+            Assert.AreEqual(6.6f, organ.PinAt(2).Value, 0.01f, "The third is on its way.");
             // She has gone. The others find nobody at her place and reach Bo, whom she hid.
             var news = Run(organ, world, 1, Player(Bo, 12.5f));
             Assert.AreEqual(Bo, Hits(news).Single().Who);

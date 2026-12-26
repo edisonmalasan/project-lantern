@@ -95,13 +95,19 @@ namespace Lantern.Rules
         private int stopped;
         private readonly HashSet<Guid> hit = new HashSet<Guid>();
 
+        /// <summary>saved: what Save gave, for one that was at work. A launch that has happened does not happen again.</summary>
         public PinOrgan(Spot at, bool facesRight, PinOrganState saved = default)
         {
             At = at;
             FacesRight = facesRight;
+            phase = saved.Phase;
+            elapsed = saved.Elapsed;
+            lastStop = saved.LastStop;
+            stopped = saved.Stopped;
+            hit.UnionWith(saved.Hit);
         }
 
-        public PinOrganState Save() => default;
+        public PinOrganState Save() => new PinOrganState(phase, elapsed, lastStop, stopped, hit);
 
         public PinPhase Phase => phase;
 
