@@ -82,6 +82,12 @@ namespace Lantern.Rules
             }));
         }
 
+        /// <summary>
+        /// The Host said no to something that this PC had asked, for this reason: for the line on the screen. What this PC
+        /// refuses itself is what the call gives back, and is not said here.
+        /// </summary>
+        public event Action<Refusal> HostRefused;
+
         // ---- What the player does
 
         /// <summary>Digs with the pick that is worn. None if it may: then it is dug here at once, and the Host is asked.</summary>
