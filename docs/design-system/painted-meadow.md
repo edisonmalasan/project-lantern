@@ -250,3 +250,185 @@ Try 2, 1254 × 1254. A filling for 16 × 16 Blocks. The first and third tries ha
 Try 1, 1536 × 1024. Four worn pebbles, four branching roots, three crumbs and one old boot. Set the roots just under the drawn turf. Try 12% scale at 77 pixels per Block, with smaller crumbs. Keep the boot still and partly buried in the same shade as the soil. The broken toe and folded top should reward a second look without promising an item to pick up. The narrowest gap is 70 pixels. The nearest danger is Slam at 9.49. No pixel is within 8.
 
 **Art Director PASS.** All twelve cut cleanly. At 77 pixels per Block on ground c, use 12% for the stones, roots and boot, and 7.5% for the crumbs. Replace the outlined details. Tuck the cut tops of the roots under the turf. Give everything the depth shading of the soil. The 39 × 21 pixel boot reads well at 85% opacity with about 4 pixels of sole buried unevenly. Keep it rare, still and fixed in the World.
+
+## The painted Meadow, put together
+
+By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for all six parts** (oak, plants, far view and night at `5d989ea1`; ground and movement in the film on second look at `ea3dea85`). No painting was changed: every change is made to the cuts, by script. Haze and softness of the far layers come when the layers are put together, in [meadow-together.mjs](tools/meadow-together.mjs).
+
+![The whole Meadow by day](pictures/meadow-together-day.png)
+
+[By night](pictures/meadow-together-night.png), [the three oaks](pictures/meadow-oaks.png), [8 seconds of film](pictures/meadow-together.mp4): day to night and back, wind in grass and leaves, 600 pixels of camera there and back. All at the game's scale, 1920 × 1080 with 77 pixels for a Block. They are drawn by a script and not by Unity.
+
+### The parts
+
+Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by the same [cut.mjs](art/meadow-repaint-1/cut.mjs) as the three repaints. [recolour.mjs](art/meadow-repaint-1/recolour.mjs) holds the changes the verdicts asked for.
+
+| Sheet | Parts | Pivot | Changed by script |
+|---|---|---|---|
+| wood | roots, plain, knotted, fork; boughs left, right, hook | foot of each trunk piece, the thick end of a bough; `neck`, `crotch`, `hook` as extra points | Cooler bark, less grain, straight inked ends removed |
+| flowers | 6 flowers, 3 seed heads, 3 blades | foot | Petals as one mass, no shine; both yellow ones 15% duller |
+| hazel | 4 stems, 4 crowns | foot; the bottom centre of a crown | A crown is one dark and one lit shape, stems quiet |
+| buried | 4 stones, 4 roots, 3 crumbs, boot | middle; top of a root | Nothing; the scene puts them into the soil's shade |
+| clouds, far, middle, hedges | 5, 4, 4, 8 | clouds in the middle, hills at the lower left corner, trees and hedges at the foot | Paler and softer with distance; flat lower edges of clouds faded |
+| mill | house, sails | foot; hub, and `hub` on the house | As the middle hills |
+| earth, stone | one filling each for 16 × 16 Blocks | none, fixed in the World | Closed with 94 pixels of overlap; earth a little calmer. Stones are told from moss by hue: flat cool faces, a dark crevice round each, dark moss. Their join winds through the moss, so no stone is melted into another |
+
+### How it goes together
+
+- **Oaks:** [oak-trees.json](art/meadow-cuts/oak-trees.json) has three heights, about 6, 10 and 12 Blocks to the top of the crown. Each trunk piece stands on the neck of the one below. A neck must be clipped where the piece above leans away, or a small spur shows. The crown's shade darkens the wood under it, and front leaves cover the cut ends of the fork, also at both ends of the sway.
+- **Order, back to front:** sky, stars, clouds, far hills, middle hills with mill, hedges, oaks, hazel and high grass, ground, turf and flowers, then players. Nothing painted is in front of a player.
+- **Scrolling** for 100 pixels of camera: clouds 5, far hills 15, middle hills 30, hedges 55. A first setting, to be judged in play.
+- **Light** follows [How bright a picture is shown](../sandbox/look.md#how-bright-a-picture-is-shown). Plants away from a lamp are cooled a little more at night, as in [the approved trial](pictures/meadow-style-night.png).
+
+### Draw it again
+
+`node tools/meadow-together.mjs pictures`, `oaks`, `film` or `check`, from this folder. Until the four masks are merged, `MASKS` must name a folder with `mask-art.js`, `mask-motion.js`, `lantern-art.js` and `lantern-motion.js` of the branch `art/masks-parts`. The film packs its pictures with the Edge that is on the PC ([film.mjs](tools/film.mjs)), needs about 750 MB on the disk while it works, and stops if less than 700 MB of memory are free.
+
+### What `check` measures
+
+- **Height over the walking line:** grass 0.22 of a Block at most, flowers 0.27. The limit is 0.3.
+- **Oaks:** trunk pieces meet to a pixel, no join lets light through, and the ends of the fork stay covered in all three trees.
+- **Steps:** the turf reaches 6 pixels over the shoulder (limit 9), and no blade or vine is cut off flat.
+- **Film:** every far layer reaches past both ends of the view, with 15 pixels to spare at the tightest place, and the player's last picture leads into the first by 1.23 of the largest usual step (limit 1.3).
+- **Danger colours:** 12 pictures of the film, nearest 9.54 (Snare), also round the player. The limit is 8.
+
+### Memory, calculated and not measured
+
+4 bytes for a pixel and a third more for the smaller copies. "Needed" is twice the size on the screen for near things and once for the view, never more than the cut has. Compressed to one byte for a pixel, as Unity usually does, it is a quarter of this.
+
+| Sheet | Pixels | As cut | Needed |
+|---|---|---|---|
+| oak leaves | 1576 × 1107 | 8.9 MB | 8.9 MB |
+| wood | 1429 × 985 | 7.2 MB | 7.2 MB |
+| flowers | 1286 × 928 | 6.1 MB | 1.4 MB |
+| hazel | 1510 × 702 | 5.4 MB | 2.6 MB |
+| buried | 1471 × 551 | 4.1 MB | 0.5 MB |
+| clouds | 1518 × 834 | 6.4 MB | 6.4 MB |
+| far hills | 1445 × 690 | 5.1 MB | 5.1 MB |
+| middle hills | 1486 × 722 | 5.5 MB | 5.5 MB |
+| trees and hedges | 1493 × 767 | 5.8 MB | 4.1 MB |
+| mill | 1165 × 679 | 4.0 MB | 0.1 MB |
+| Gulp | 2904 × 1113 | 16.4 MB | 3.5 MB |
+| Crumb | 1677 × 1044 | 8.9 MB | 0.4 MB |
+| earth, stone | 1160 × 1160 each | 13.6 MB | 13.6 MB |
+| **Together** | | **97.5 MB** | **59.3 MB** |
+
+### Open questions
+
+- **Crumb's stall has no painting.** The one shown is a stand-in drawn by code, and so is its bread. *Decided: it is the first to be painted, once images can be made again.*
+- **Decided by the Art Director, below:** flowers stay at 0.27 of a Block, roots at 17%, and the extra cooling of plants at night belongs to the light of the night, not to the plants' own colours.
+- **Trunks:** does the game put them together itself, with the clipped neck, or should the script give it three finished trunks? I would take finished ones. *Lead Programmer.*
+- **The turf** is drawn in the script. How fast Unity draws it after each dug Block is still not measured. *Lead Programmer.*
+
+### Art Director verdict (2026-12-26)
+
+Judged on `art/meadow-together` (`5d989ea1`) at full 1920 × 1080, 1:1 zoomed crops, 480 × 270, greyscale, and single frames across [meadow-together.mp4](pictures/meadow-together.mp4) including the 8 s loop boundary, against [style.md](style.md), the earlier sheet verdicts above and [decision 74](../decisions.md). **Not tested in Unity:** real-time shader lighting, digging/building edges, all four players together, hooks and warnings over the land.
+
+| Part | Verdict | Summary |
+|---|---|---|
+| **Ground** | **FAIL** | Top walking line, quiet earth and buried pieces read well, but the bottom fade looks like dark smoke blots, field stone reads as a blurred pasted sticker and vertical steps chop grass and earth in a dead-straight cut. |
+| **Oak** | **PASS** | All three heights ([meadow-oaks.png](pictures/meadow-oaks.png)) join cleanly with fork ends covered through sway, broad dark crown, crisp lit leaf sprays, 2–3 unequal sky holes that survive at quarter size and in grey, zero pale fringe and clear air under the hook limb. |
+| **Plants** | **PASS** | Small flowers stay inside 0.3 Block and read in uneven clusters; muted high grass and two-fill hazel frame the background without faking ledges; roots emerge cleanly below the turf; both yellow flowers match and clear Snare. |
+| **Far view** | **PASS** | Luminous horizon opening behind Wick, softened clouds, three misted depth planes and the muted mill hold clean value separation in colour, quarter size and greyscale. (The left-edge hedge wrap during leftward scrolling is judged under Movement.) |
+| **Night** | **PASS** | Calm blue sky, muted stars, readable hill silhouettes and oak sky holes, natural warm lamp falloff, strong player and Gulp separation at every size, and effective plant cooling away from lamps. Nearest danger in the stills is Snare at 10.14 (limit 8). |
+| **Movement in the film** | **FAIL** | Parallax (5 / 15 / 30 / 55), day–night cycle, wind, sway and mill turn run smoothly, but leftward camera travel underflows the hedge strip into a green horizontal streak on the left edge, and Wick's flame and spark snap at the loop point. |
+
+#### Producer's five points
+
+- **(a) Smoky bottom blots — confirmed (FAIL under Ground).** In `soil()` of [meadow-together.mjs](tools/meadow-together.mjs), `wavy = 23 * Math.cos(x / 68) + 12 * Math.sin(x / 21)` pushes choppy soft clouds of cool blue-black (`#0b131c`) up into warm brown earth. Deep earth should sink calmly into deep warm earth-brown (`#1a1412`, L 16–22), as in [the approved trial](pictures/meadow-style-day.png) and [lands-look.md](../sandbox/lands-look.md#what-holds-for-all-five).
+- **(b) Field stone as a blurred sticker — confirmed (FAIL under Ground).** `stone()` in [recolour.mjs](art/meadow-repaint-1/recolour.mjs) multiplies the radius-5 blur by `2.1` while cutting local detail to `0.8`, turning soft painted pebbles into grey fog; `soil()` then outlines the stone cells with a uniform wavy rim and a 9 px bright top bevel (`1.16`), making the patch sit on top of the soil like an embossed decal.
+- **(c) Dead-straight vertical step cuts — confirmed (FAIL under Ground).** `turf()` wipes a rectangular box at `x = 738` and `1739`, guillotining hanging vines and grass blades mid-leaf against a bare vertical earth cut.
+- **(d) Code stand-in stall — confirmed (queued #1 to paint).** The straight uniform SVG lines, flat repeated awning stripes and geometric loaf arcs look flatter than the painted Crumb, Gulp and oak beside them. At night the stall also emits warm light (`PLACE.stall - 62, 640`) with no drawn lamp inside.
+- **(e) Gulp and player legibility — confirmed.** At full size, 480 × 270 and greyscale, day and night, Wick draws the eye first against the luminous opening and Gulp's gate reads clearly second. In the stills, Wick's flame stays at least 12.64 from Snare; note for `mask-art.js` that a few pixels on Wick's bronze hand and hilt reach 9.90 by day and 10.14 by night (still well above 8, worth watching against the stricter 12 rule for Wick).
+
+#### Answers to the Artist's open decisions
+
+1. **Small flowers at 0.27 Block:** **keep 0.27 Block** (~21 px) at the walking line so the 0.3 limit holds cleanly. **High grass, hazel and oaks may stand higher than 0.3 Block** (agreed with the Producer): they lie behind the walking line and players, darkened and cooled, with open grass left between clusters behind active poses.
+2. **Roots at 17%:** **approved.** At 17% the root tips clear the overhanging turf and fade naturally into the soil shade without reading as pickups.
+3. **Turned yellow flower 15% duller:** **approved.** Matches the front yellow flower and keeps both safely away from Snare.
+4. **Extra cooling on plants away from lamps at night:** **approved.** Matches the approved night trial; keep this in the night lighting/shader pass rather than darkening the daylight sprite colours.
+
+#### Second-look Art Director verdict on Ground and Movement (`ea3dea85`, 2026-12-26) — PASS
+
+All fixes below were checked at full 1920 × 1080, 1:1 zoomed crops, 480 × 270, greyscale, and single frames across [meadow-together.mp4](pictures/meadow-together.mp4) (`00:05.0`–`00:06.5` leftward pan and `00:07.6`–`00:00.4` loop boundary). **Ground: PASS. Movement in the film: PASS.** All six parts of the assembled Long Meadow now pass outside Unity.
+
+- **Ground:** The bottom depth fade sinks calmly and evenly into `#1a1412` with no smoke blots. Parting stone from moss by hue with a dark crevice round each cool-grey stone and a moss-routed 94 px seam works well — no longer blurred or sticker-like — and dropping the bright top bevel lets field stone sit inside the earth with a clean broken dark edge. Both steps (`x = 738`, `1739`) show zero guillotined blades or vines, a 6 px curling shoulder tuft (inside the 9 px limit), an uneven ink line and a narrow cast shadow down the face. The boot, pebbles and crumb sit cleanly in the earth. Danger check on the updated stills clears 8: nearest Snare is 9.90 by day and 10.14 by night (0 pixels below 8; Artist's `check` reports 9.54 across 12 film frames).
+- **Movement in the film:** With `LEFT = 180`, `STRIP = 1920 + 540`, clamped reads and the extra left hedge (15 px to spare), the green left-edge streak during leftward pan (`00:05.0`–`00:06.5`) is completely gone. Across `00:07.8`–`00:00.1`, Wick's flame flows smoothly over the loop seam with no spark jump (1.23 of the largest usual step vs 3.41 before).
+- **Artist's notes from the pass:** hue separation replaced radius 2–3 sharpening because stone and moss share nearly equal lightness; `check` now guards steps, hedge margins and the loop. Field stone repaint #2 below remains a worthwhile future polish upgrade (for tighter clustered masonry in place of evenly spaced pebbles), though no longer blocking.
+
+#### First-look required script fixes (all completed in `ea3dea85`)
+
+1. **Ground (`tools/meadow-together.mjs` and `art/meadow-repaint-1/recolour.mjs`):**
+   - Replace the short-wave `wavy` bottom fade in `soil()` with a calm, steady depth sink into deep warm earth-brown (`#1a1412`, L ~18) with no small sinusoidal smoke puffs.
+   - In `recolour.mjs` `stone()`, stop amplifying the radius-5 blur (`2.1×`); sharpen local contrast at radius 2–3 to separate flatter cool-grey stone faces from darker mossy crevices, and in `soil()` drop the wavy cookie-cutter border and 9 px bright `1.16` top bevel in favour of a tighter broken 1–2 px dark ink crevice along the Block edge so stone sits inside the earth.
+   - At vertical steps (`x = 738`, `1739`), stop spawning hanging vines and tall blades within 10 px of the drop instead of slicing them flat; curl one short overhanging turf tuft 4–6 px past the top shoulder (within the 0.12 Block side tolerance in [style.md](style.md#what-stays-legible)) and run a slightly varied 2–3 px dark ink edge with a narrow cast shadow down the step face.
+2. **Movement in the film (`tools/meadow-together.mjs`):**
+   - Raise `LEFT` from `120` to `180` (with `STRIP = 1920 + 540`, clamping `x + i0` to `[0, q.w - 2]` in `over()` and extending the leftmost hedge piece to `-180`). At `LEFT = 120`, leftward pans (`cam < 82`, around `00:05.0`–`00:06.5`) push `hedge`'s `shift` to `-45`, wrapping row 0's right edge onto the far left as a bright green 1 px horizontal streak at `y ≈ 500`.
+   - Close the loop seam on Wick (`frame 239 → 0`): `player()` currently runs 240 non-periodic `MaskPuppet` ticks so the flame and floating spark jump visibly at the 8 s wrap. Blend or phase-match Wick's idle pose over the final 8–10 frames back to frame 0 and suppress new sparks across frames 225–240.
+
+---
+
+### Paintings to order next (in order of use, once image generation resumes)
+
+Do not start these yet. All prompts below follow [style.md](style.md#what-stays-our-own): no outside game, studio or character names, and no outside images attached. Use flat pure magenta `#ff00ff` for cut sheets (at least 48 px between parts) and neutral light from upper left; keep every pixel at alpha ≥ 0.5 at least 8 from all four danger colours in OKLab × 100 (also under warm lamplight).
+
+#### 1. Crumb's bakery stall (new sheet — fixes the code stand-in in the Meadow)
+
+**Why first:** sits beside the repainted Crumb, Gulp and oak in the live Meadow view and currently supplies the stall's warm night light from no visible lamp. 1536 × 1024 on flat `#ff00ff`, 3 Blocks wide (~231 screen px at 77 px/Block, painted at ~3× scale). Three separate parts plus one small lantern: `back` (posts, shadowed back cloth, wooden shelves with uneven scored loaves), `front` (timber counter board and base apron with a deep shadow under the overhang), `roof` (hand-drawn striped oat-and-sage cloth awning with scalloped hem and wooden top rail), and `lamp` (small hanging brass-and-glass counter lantern, unlit frame + separate pale flame so the night light has a real source).
+
+> Hand-drawn 2D side-view game sprite sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024, four separate pieces with at least 60 pixels of empty magenta between them, no text, no ground, no cast shadow on the background. A small rustic wooden bakery stall for a countryside meadow, seen straight from the side so a small baker can stand behind the counter.
+> Top left: the back wall and shelves only — two weathered dark-brown timber corner posts, a muted sage-grey back cloth in soft shade, two short wooden shelves left and right holding five uneven crusted oat-brown loaves (leave the centre open where the baker stands).
+> Top right: the front counter only — a solid worn timber counter top overhanging a planked wooden base, with one decisive dark shadow tucked under the counter lip and two or three quiet vertical plank cuts.
+> Bottom left: the striped cloth awning roof only — seven alternating muted oat-cream and dusty sage-teal cloth stripes draping down to an uneven scalloped valance, topped by a thin wooden ridge bar, softly shadowed underneath.
+> Bottom right: a small compact hanging brass-and-glass bakery lantern (cold unlit metal frame) beside a tiny separate pale cream flame shape.
+> Pull a dark blue-black tapered ink outline around each silhouette, gaining weight under overhangs and tapering inside folds. Broad quiet local fills (at least two-thirds of each board and cloth stripe unmarked), one decisive shadow shape, one restrained light plane from the upper left. No glossy bevels, no shiny specular dots on wood or bread, no repeated outlines around every loaf, no bright red, pink, violet or orange (keep wood muted umber and crusts dull warm oat-ochre).
+
+#### 2. Field stone in moss (repaint of Meadow sheet 3 — seen under every foot from minute 0)
+
+**Why second:** field stone sits directly beneath the walking line across the whole Long Meadow; even after script sharpening, the pre-decision-74 soft-pebble tile remains vaguer than the crisp hand-inked turf and roots around it. Square 1254 × 1254 seamless edge-to-edge filling for 16 × 16 Blocks, no magenta.
+
+> Hand-drawn 2D side-view tileable underground rock texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Closely packed weathered meadow field stones embedded in dark damp moss and earth, seen straight from the side.
+> Draw broad, crisp, flat-faceted cool grey-slate stones of varied rounded-angular sizes grouped into calm clusters, separated by decisive dark blue-black ink crevices and pockets of deep muted olive-moss. Use two broad value planes per stone (one quiet mid-grey face, one cool shadowed underside) with minimal interior texture — leave most of each stone face clean and unmarked, clustering sharp ink cracks and tiny moss tufts only in the joints between stones.
+> Even overall brightness across the whole square (no directional gradient, no dark corners, no conspicuous landmark or diagonal stripes that would show when tiled). Soft neutral light from above-left. No airbrushed soft blurred blobs, no glossy highlights, no bright green, no red, pink, violet or orange.
+
+#### 3. Hill Ram — body and head parts (repaint of sheets A and B — met in minutes 0–4)
+
+**Why third:** the first large living Meadow creature after the Gulp ([first-two-hours.md](../sandbox/first-two-hours.md)), already marked **Repaint** in [style.md](style.md#figures-fights-icons-and-screens). Two 1536 × 1024 cutout sheets on flat `#ff00ff` matching the approved rig and sizes in [test-hill-ram.md](test-hill-ram.md#2-the-parts) (reuse sheets C and D by script, with miniature repainted oak leaves on D).
+
+- **Sheet B (head, horn, fringe, eye, acorn, tail — paint first):**
+
+> Hand-drawn 2D side-view game sprite parts on a flat pure magenta (#ff00ff) background, 1536 x 1024, six separate pieces spaced at least 50 pixels apart, all facing right, no text, no ground shadow. Parts for a gentle countryside hill-creature made of field stone, turf and roots.
+> Top left: one large heavy spiral horn of dark twisted old wood-roots curling forward, thick base at bottom, open see-through magenta hole in the curl; group the roots into one dark silhouette with a single decisive underside shadow and only two or three broken tapered ink lines inside (never many bright separate strands).
+> Top right: a blunt stone ram head facing right, carved in two broad faceted cool-grey stone planes with a cap of deep moss, a quiet dark recessed hollow for the eye (no eye inside), and a longer tapered neck stub on the left; no angry brow.
+> Bottom row, left to right: one small round pale-yellow calm eye with a dark round pupil; one dull ochre-brown acorn on a short stem (not orange, no shine); one broad hanging clump of dark meadow turf fringe with a few sharp cut tips at the bottom; one tufted grass tail with a tapered root stub.
+> Pull a dark blue-black tapered ink outline around each piece, heavier underneath and tapering at lit turns. Broad quiet fills, one cast shadow shape, one restrained upper-left light plane, no glossy spots, no scattered brush noise, no red, pink, violet or bright orange.
+
+- **Sheet A (body, collar, two sods — paint once sheet B passes):**
+
+> Hand-drawn 2D side-view game sprite parts on a flat pure magenta (#ff00ff) background, 1536 x 1024, four separate pieces spaced at least 60 pixels apart, facing right, no text, no ground shadow. Parts for a hill-shaped meadow creature at the same scale and ink weight as its head and horn.
+> Top left: the low broad hillock body alone (no head, legs, tree or tail) — thick layered masses of muted meadow turf hanging down the flanks in broad dark-backed clusters with a few crisp cut blade tips along the lit upper ridge, and a large clear patch of bare dark-brown torn earth with two or three broken roots at the rear left.
+> Top right: a broad overlapping ruff of hanging meadow grass for the neck collar, ragged uneven tips all round, broad quiet leaf masses rather than thin repeated streaks.
+> Bottom left and bottom right: two removable turf sods, curved grass caps on top with bare dark earth underneath.
+> Tapered dark blue-black outer ink line, heavier underneath; two broad fills and one restrained upper-left light plane per material, at least two-thirds of each mass quiet, no all-over gloss or evenly stippled blades, no red, pink, violet or bright orange.
+
+#### 4. Crowcoat (new multi-part sheet — first night Mob, Dim 1)
+
+**Why fourth:** the defining surface Mob of the Long Meadow's first Dim ([creatures-meadow.md](../sandbox/creatures-meadow.md#crowcoat), minute 15). 1536 × 1024 on flat `#ff00ff`, facing right, parts separated for empty hanging day state vs. crow-carried walking state and progressive crow drops: `coat` (long tattered slate-brown farmer's coat open at the front with clean cut ragged hem, no scarecrow pole or straw body), `head` (upturned woven dark willow basket with a small muted warm-yellow turnip glow inside the weave, clear of Snare orange), `arm-rake` (wooden garden rake extending from left sleeve), `arm-hayfork` (iron hayfork extending from right sleeve), `boots` (two clumsy left leather boots), and `crows` (three small separate black crows — peeking from sleeve/front with round bright-yellow bead eyes, never white oval player eyes, and one flying off).
+
+> Hand-drawn 2D side-view game sprite sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024, cleanly separated pieces at least 50 pixels apart, facing right, no text, no ground shadow. Parts for a countryside night creature: five ordinary crows secretly holding up an empty long farmer's coat (no straw body, no wooden scarecrow post, no human inside).
+> Top left: a long worn dark-umber and weathered charcoal wool farmer's coat hanging from broad square shoulders, front partly parted showing deep dark interior shadow, clean cut angled hem with a few broad cloth folds (leave most of the cloth quiet and unmarked).
+> Top centre: an upturned woven dark-brown wicker basket used as a head, slightly crooked, with a faint pale-straw turnip lantern glow peeking through two small gaps in the weave (muted pale yellow, never bright orange).
+> Top right: a weathered wooden garden rake for the far arm, and below it a dull iron three-tine hayfork for the near attacking arm, both drawn in crisp simple silhouettes with one light edge.
+> Bottom row: a pair of mismatched scuffed dark-brown boots (both left boots), and three small plump black crows in separate poses (one crouching with beak and small round pale-yellow bead eye, one peeking sideways, one taking flight with spread wings — round yellow bead eyes only, never white oval eyes).
+> Tapered dark blue-black outer ink outline, heavier on undersides and tapering inside folds; broad quiet fills, single decisive shadow shape, one restrained upper-left light plane, no glossy spots, no busy feather noise, no red, pink, violet or bright orange.
+
+#### 5. Dandelion Owlet (new multi-part sheet — second night Mob, Dim 1)
+
+**Why fifth:** pairs with Crowcoat in the Long Meadow's first night sky ([creatures-meadow.md](../sandbox/creatures-meadow.md#dandelion-owlet), minute 15). 1536 × 1024 on flat `#ff00ff`, facing right: `full-head` (round fluffy pale-cream dandelion-clock puff with two plain dark round eyes — never white eyes in a dark mask — and a cool blue-grey underside shadow so the pale puff holds against evening sky), `bald-body` (tiny shy dark-green seed-head body left when the fluff blows away, with two big dark round eyes), `wing-up` and `wing-down` (broad jagged saw-toothed dandelion leaves, same ink weight as the oak leaves), `claws` (short knotted root talons), `bud` (closed green daytime dandelion bud on a stalk), and `seed` (single floating pale parachute seed).
+
+> Hand-drawn 2D side-view game sprite sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024, seven cleanly separated pieces at least 50 pixels apart, facing right, no text, no ground shadow. Parts for a small nocturnal meadow owl made of a dandelion clock.
+> Top left: a large, nearly round, soft pale warm-cream dandelion seed-puff head with delicate tufted edge notches grouped unevenly around the rim, a cool pale-sage shadow crescent on its lower back half, and two simple dark round eyes set cleanly in the pale puff (never white eyes in a dark face).
+> Top centre: the tiny shy seedless owl body when blown bare — a small dark olive-green dandelion calyx body with two large plain dark round eyes.
+> Top right: a closed daytime green dandelion bud sitting upright on a short stem.
+> Middle and bottom rows: two broad deeply saw-toothed green dandelion leaves shaped as outstretched wings (one raised, one swept down, broad dark underside shadow and one lit upper vein edge), one pair of crooked brown root talons with three toes, and two tiny separate floating dandelion parachute seeds.
+> Tapered dark blue-black outer ink outline, heavier underneath and crisp around the pale seed head so it holds against bright dusk sky; broad quiet fills, one decisive shadow shape, no glossy spots, no busy stippling, no red, pink, violet or bright orange.
