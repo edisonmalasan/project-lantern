@@ -275,6 +275,7 @@ Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by 
 
 ### How it goes together
 
+- **Finished oak wood, for the game:** [oak-wood.png](art/meadow-cuts/oak-wood.png) with boxes and feet in [oak-wood.json](art/meadow-cuts/oak-wood.json), made with `node tools/meadow-together.mjs wood`. Trunk, boughs and the crown's shade are in it; the leaves and their places are in oak-trees.json. At 77 pixels for a Block it needs 10.4 MB, 2.6 compressed. `wood 2` makes it for larger screens, at four times that.
 - **Oaks:** [oak-trees.json](art/meadow-cuts/oak-trees.json) has three heights, about 6, 10 and 12 Blocks to the top of the crown. Each trunk piece stands on the neck of the one below. A neck must be clipped where the piece above leans away, or a small spur shows. The crown's shade darkens the wood under it, and front leaves cover the cut ends of the fork, also at both ends of the sway.
 - **Order, back to front:** sky, stars, clouds, far hills, middle hills with mill, hedges, oaks, hazel and high grass, ground, turf and flowers, then players. Nothing painted is in front of a player.
 - **Scrolling** for 100 pixels of camera: clouds 5, far hills 15, middle hills 30, hedges 55. A first setting, to be judged in play.
@@ -282,7 +283,7 @@ Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by 
 
 ### Draw it again
 
-`node tools/meadow-together.mjs pictures`, `oaks`, `film` or `check`, from this folder. Until the four masks are merged, `MASKS` must name a folder with `mask-art.js`, `mask-motion.js`, `lantern-art.js` and `lantern-motion.js` of the branch `art/masks-parts`. The film packs its pictures with the Edge that is on the PC ([film.mjs](tools/film.mjs)), needs about 750 MB on the disk while it works, and stops if less than 700 MB of memory are free.
+`node tools/meadow-together.mjs pictures`, `oaks`, `wood`, `film` or `check`, from this folder. The film packs its pictures with the Edge that is on the PC ([film.mjs](tools/film.mjs)), needs about 750 MB on the disk while it works, and stops if less than 700 MB of memory are free.
 
 ### What `check` measures
 
@@ -294,30 +295,30 @@ Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by 
 
 ### Memory, calculated and not measured
 
-4 bytes for a pixel and a third more for the smaller copies. "Needed" is twice the size on the screen for near things and once for the view, never more than the cut has. Compressed to one byte for a pixel, as Unity usually does, it is a quarter of this.
+4 bytes for a pixel and a third more for the smaller copies. "Needed" is twice the size on the screen for near things and once for the view, never more than the cut has. Compressed (BC7) it is a quarter of this. The finished oak wood takes the place of the loose pieces, and the moving parts of Gulp and Crumb that of their cuts.
 
 | Sheet | Pixels | As cut | Needed |
 |---|---|---|---|
-| oak leaves | 1576 × 1107 | 8.9 MB | 8.9 MB |
-| wood | 1429 × 985 | 7.2 MB | 7.2 MB |
-| flowers | 1286 × 928 | 6.1 MB | 1.4 MB |
-| hazel | 1510 × 702 | 5.4 MB | 2.6 MB |
-| buried | 1471 × 551 | 4.1 MB | 0.5 MB |
-| clouds | 1518 × 834 | 6.4 MB | 6.4 MB |
-| far hills | 1445 × 690 | 5.1 MB | 5.1 MB |
-| middle hills | 1486 × 722 | 5.5 MB | 5.5 MB |
-| trees and hedges | 1493 × 767 | 5.8 MB | 4.1 MB |
-| mill | 1165 × 679 | 4.0 MB | 0.1 MB |
-| Gulp | 2904 × 1113 | 16.4 MB | 3.5 MB |
-| Crumb | 1677 × 1044 | 8.9 MB | 0.4 MB |
+| oak leaves | 1576 × 1108 | 8.9 MB | 8.9 MB |
+| oak wood, finished | 2696 × 760 | 10.4 MB | 10.4 MB |
+| flowers | 1288 × 928 | 6.1 MB | 1.4 MB |
+| hazel | 1512 × 704 | 5.4 MB | 2.6 MB |
+| buried | 1472 × 552 | 4.1 MB | 0.5 MB |
+| clouds | 1520 × 836 | 6.4 MB | 6.4 MB |
+| far hills | 1448 × 692 | 5.1 MB | 5.1 MB |
+| middle hills | 1488 × 724 | 5.5 MB | 5.5 MB |
+| trees and hedges | 1496 × 768 | 5.8 MB | 4.1 MB |
+| mill | 1168 × 680 | 4.0 MB | 0.1 MB |
+| Gulp, its moving parts | 1024 × 704 | 3.7 MB | 3.7 MB |
+| Crumb, moving parts | 512 × 192 | 0.5 MB | 0.5 MB |
 | earth, stone | 1160 × 1160 each | 13.6 MB | 13.6 MB |
-| **Together** | | **97.5 MB** | **59.3 MB** |
+| **Together** | | **79.7 MB** | **62.8 MB**, about 16 compressed |
 
 ### Open questions
 
 - **Crumb's stall has no painting.** The one shown is a stand-in drawn by code, and so is its bread. *Decided: it is the first to be painted, once images can be made again.*
 - **Decided by the Art Director, below:** flowers stay at 0.27 of a Block, roots at 17%, and the extra cooling of plants at night belongs to the light of the night, not to the plants' own colours.
-- **Trunks:** does the game put them together itself, with the clipped neck, or should the script give it three finished trunks? I would take finished ones. *Lead Programmer.*
+- **Decided by the Lead Programmer:** the extra cooling at night belongs to the light of the night, so plants keep their daylight colours. The oaks come as finished pictures, one for each tree's whole wood; the leaves stay parts. Every side of a painted sheet is a multiple of 4, because these sheets are compressed with BC7. The players' figures are not compressed.
 - **The turf** is drawn in the script. How fast Unity draws it after each dug Block is still not measured. *Lead Programmer.*
 
 ### Art Director verdict (2026-12-26)

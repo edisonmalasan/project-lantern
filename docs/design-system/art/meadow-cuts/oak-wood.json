@@ -1,0 +1,40 @@
+{
+ "about": "Made by tools/meadow-together.mjs wood. Never edit by hand. pivot: the foot of the tree. Leaves and their places: oak-trees.json; a leaf with back lies behind this wood, the others in front.",
+ "pixelsPerUnit": 77,
+ "low": {
+  "box": [
+   8,
+   8,
+   448,
+   329
+  ],
+  "pivot": [
+   226,
+   315
+  ]
+ },
+ "middle": {
+  "box": [
+   456,
+   8,
+   1520,
+   554
+  ],
+  "pivot": [
+   1168,
+   538
+  ]
+ },
+ "high": {
+  "box": [
+   1528,
+   8,
+   2688,
+   752
+  ],
+  "pivot": [
+   2302,
+   734
+  ]
+ }
+}
