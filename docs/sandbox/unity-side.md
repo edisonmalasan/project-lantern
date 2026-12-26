@@ -28,7 +28,7 @@ The left column is written now and tested on GitHub. The right is the shell, whi
 | Host and Guest | **One state machine:** open, enter, hello, each step, save, leave, lost, come back | FishNet carries the bytes and numbers the connections |
 | Which ground is drawn | Which Chunk views to make, redraw and free (`Has`, `VersionOf`), with a limit per frame | Make and destroy the objects |
 | What a Chunk looks like | A list of coloured squares with edge marks, from Blocks, back walls and objects | Fill a mesh |
-| Light | Which lamps and players shine, and one byte of darkness for each cell in view | Upload a texture and lay it over |
+| Light | Which lamps and players shine, and for each cell in view: day, lamp light, and how deep in the ground | Upload a texture. The shader of every *lit* picture reads it by [the rule in look.md](look.md#how-bright-a-picture-is-shown). Nothing dark is laid over the screen: it would dim flames, players and icons, which shine by themselves |
 | The hand | Aim (mouse, stick) to a cell, how long to hold, what is in hand, the request to `WorldGuest` | Read the buttons into a plain record, draw the aim frame |
 | Quick bar | Eight places: what, how many, which is chosen (`WorldHand.Bar`), and the swap to the weapon and back | Draw eight boxes |
 | Picking up | Each step, which loose things to ask the Host for (`PickingUp`): within reach, only what has room, once while the answer is on its way, nothing for somebody who has fallen | Call it in every step; show "Your bag is full." when it says `NoRoom`; let the things fly |
@@ -149,6 +149,8 @@ Branch from `feat/unity-world` and return each part there. Keep it out of `next-
 | S5 | Item | `WorldSound.cs`, `GameSound.cs` and the first evening's sound clips |
 
 The Lead alone maintains scene and prefab assets and all new `.meta` files on this branch. Send the Lead each new path before integration. Use the existing Lantern Spirit prefab and add the World views from code. The Editor steps are in [the Unity list](../agents/waiting-for-unity.md).
+
+S3 uses the Artist's drawing order, from sky at -150 to Mobs at -30 in steps of 10. Keep the player's fire at -20, the thread and its ring at 4, and the player's body at 5. The S4 aim frame goes at 6. The light texture changes only pictures that take light from the World.
 
 The scene is `World`. The prefab's unit box at scale 0.8 makes a body 0.8 Blocks wide and 0.8 high. The owner's `LanternTether.WorldThread` exposes the `ThreadHand` that reads Tether once per movement step. Its choice lights up on that PC. The owner draws `Me.Held` and the other copies draw `Me.Threads`. A pull starts on the pulled player's next movement step, so a local Host can finish answering the tap first.
 
