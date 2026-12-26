@@ -164,7 +164,7 @@ for (const [sheet, { source, columns, rows, to = '', pieces }] of Object.entries
     wide = columns * width; high = Math.ceil(names.length / columns) * height;
   }
   if (Object.keys(places).length !== names.length) throw new Error(sheet + ': a piece has no place');
-  const atlas = new Picture(wide, high), cuts = {};
+  const up4 = v => Math.ceil(v / 4) * 4, atlas = new Picture(up4(wide), up4(high)), cuts = {}; // BC7 wants sides that are multiples of 4.
   for (const name of names) {
     const [box, how, points] = pieces[name], [l, t, r, b] = box, [x, y] = places[name];
     const q = alone(src, box, 6), [u, v] = pin(q, box, how);
