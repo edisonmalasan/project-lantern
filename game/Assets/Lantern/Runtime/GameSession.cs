@@ -523,7 +523,8 @@ namespace Lantern
                 if (!IsHost && why != SessionEnd.Left)
                     World.Lost(why == SessionEnd.HostLeft);
                 World.Dispose();
-                if (World.Session?.End == Rules.WorldSessionEnd.Left && World.Session.SaveWrong != null)
+                if (World.Session?.End is Rules.WorldSessionEnd.Left or Rules.WorldSessionEnd.HostLeft
+                    or Rules.WorldSessionEnd.LineLost && World.Session.SaveWrong != null)
                     why = SessionEnd.SaveFailed;
                 World = null;
                 RetrySave = false;

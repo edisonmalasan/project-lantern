@@ -129,6 +129,31 @@ namespace Lantern.Tests
             Assert.AreEqual(SessionEnd.Left, host.LastEnd);
         }
 
+        [UnityTest]
+        public IEnumerator AFailedCharacterSaveIsReportedEvenWhenTheHostSaysGoodbye()
+        {
+            GameSession host = Copy(), guest = Copy();
+            host.PlayWorld();
+            yield return HostGuestRig.WaitUntil(() => host.State == SessionState.Playing, "Host to enter");
+            guest.Join(GameSession.DefaultAddress);
+            yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Playing &&
+                guest.World.Session.Character.Visit != Guid.Empty && !guest.World.Session.IsSaving,
+                "Guest's first visit to reach disk");
+            string obstacle = Path.Combine(guest.WorldFolder, guest.World.Session.Character.Id.ToString("N") + ".character.new");
+            Directory.CreateDirectory(obstacle);
+            try
+            {
+                host.Leave();
+                yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle, "Host's goodbye");
+                Assert.AreEqual(SessionEnd.SaveFailed, guest.LastEnd);
+                Assert.IsNotEmpty(UiText.Message(guest.LastEnd));
+            }
+            finally
+            {
+                Directory.Delete(obstacle);
+            }
+        }
+
         [TestCase(SessionEnd.OtherVersion)]
         [TestCase(SessionEnd.ConnectionLost)]
         [TestCase(SessionEnd.GameFull)]
