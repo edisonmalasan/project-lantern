@@ -329,6 +329,17 @@ namespace Lantern.Tests.Rules
             world[new Spot(21, Floor)] = new Block(BlockKind.Stone);
             pushed = mover.PushedOut(At(20.7f));
             AssertAt(20.6f, Rest, pushed);
+
+            // In the open, with every way as short as the others, up comes first.
+            world[new Spot(50, 30)] = new Block(BlockKind.Stone);
+            AssertAt(50.5f, 31 + Half, mover.PushedOut(At(50.5f, 30.5f)));
+        }
+
+        [Test]
+        public void WhoIsInTheAirDoesNotSnapToTheGround()
+        {
+            Body body = mover.Across(At(20, Rest + 0.15f), 1, false, false, out _);
+            AssertAt(21, Rest + 0.15f, body);
         }
 
         [Test]
@@ -374,6 +385,18 @@ namespace Lantern.Tests.Rules
 
             Body there = At(40);
             Assert.AreEqual((there.X, there.Y), (guests.PushedOut(there).X, guests.PushedOut(there).Y), "held, not pushed");
+
+            // Who only touches it, on their right or over their head, is not in it: a Block put on them pushes them out.
+            mine[new Spot(31, Floor)] = new Block(BlockKind.Stone);
+            Assert.IsFalse(guests.IsFree(body));
+            Assert.IsTrue(guests.IsFree(guests.PushedOut(body)), "flush with it on the right");
+
+            Body under = guests.UpOrDown(At(20), 30, false, out blocked);
+            Assert.IsTrue(blocked);
+            AssertAt(20, 32 - Half, under);
+            mine[new Spot(20, 31)] = new Block(BlockKind.Stone);
+            Assert.IsFalse(guests.IsFree(under));
+            Assert.IsTrue(guests.IsFree(guests.PushedOut(under)), "flush with it overhead");
         }
 
         // ---- Ten minutes of anything

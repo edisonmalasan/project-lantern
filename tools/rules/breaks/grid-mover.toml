@@ -107,3 +107,9 @@ name = "nothing is solid under a box"
 file = "game/Assets/Lantern/Rules/GridMover.cs"
 old = 'Stops(body, -Math.Min(probe, Step), false, false, dropThrough, out _);'
 new = 'false;'
+
+[[break]]
+name = "who only touches ground that has not arrived is held in it"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'float left = body.X - body.Width / 2f + Body.Touch, right = body.X + body.Width / 2f - Body.Touch;'
+new = 'float left = body.X - body.Width / 2f, right = body.X + body.Width / 2f;'

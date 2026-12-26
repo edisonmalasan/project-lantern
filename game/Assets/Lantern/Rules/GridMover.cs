@@ -226,8 +226,11 @@ namespace Lantern.Rules
         {
             if (ground == null)
                 return false;
-            for (int y = Floor(body.Y - body.Height / 2f); y <= Floor(body.Y + body.Height / 2f); y++)
-                for (int x = Floor(body.X - body.Width / 2f); x <= Floor(body.X + body.Width / 2f); x++)
+            // Drawn in as in IsFree: somebody who was stopped at such ground touches it and is not in it.
+            float left = body.X - body.Width / 2f + Body.Touch, right = body.X + body.Width / 2f - Body.Touch;
+            float bottom = body.Y - body.Height / 2f + Body.Touch, above = body.Y + body.Height / 2f - Body.Touch;
+            for (int y = Floor(bottom); y <= Floor(above); y++)
+                for (int x = Floor(left); x <= Floor(right); x++)
                     if (ground.IsUnknown(new Spot(x, y)))
                         return true;
             return false;
