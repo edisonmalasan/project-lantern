@@ -291,6 +291,14 @@ Added on 2026-12-24 by the Game Designer (AI). First guesses, not played. `pytho
 - **At most 12** may be in motion within one screen. The next waits until one lies still.
 - **Good Eyes** shows them within 20 Blocks, those off the picture as a glint [on its edge](world.md#what-a-screen-is-in-blocks); without it the glint reaches 12.5.
 
+**Built trial rules (`3C.2`, Pin organ and Trip thread) — trial, to be judged by playing** (exact numbers in [step-3-numbers.md](step-3-numbers.md#3c--six-devices)):
+
+- **Tied circuits:** one Trip thread can fire one or more tied Pin organs as a single activation, so one crossing hurts any player or Mob at most once across the whole group; tied organs do not watch ahead of themselves. Digging away the Block beneath an organ, beneath the lower end of an upright thread, or beneath either end of a level thread removes the trap (without dropping an item yet); removing a thread unties its organs so they watch ahead of themselves again.
+- **Active only near players:** a thread with its tied organs (or an untied organ with its pin lane) runs and ticks only while all of it is within loaded ground near some player, freezing in place when nobody is near and resuming where it left off. The 12-moving limit currently counts loaded organs that are warning or firing across the World rather than per screen.
+- **Dodging and hits:** a player dodges pins on their own screen; their PC reports pin hits to the Host, and a pin claimed by one player stops for other players. Pins pass harmlessly through a player who cannot be hurt right now or who is inside Great-Uncle Gulp.
+- **Mob rewards:** a trap counts as nobody's hit, so a Mob beaten by a trap pays only those players who hit it themselves (and a resting Kind Shade takes no double wake-up hit). *(Trial reading; differs from the earlier drop line above.)*
+- **Later (`3C.2b`):** disarming with the hammer, thrown things and Tether ends setting off an untied organ, and quarter damage against bosses.
+
 **Test:** a player with 100 health and no Armour, in stage 1 things, walks into each of the seventeen at full health and is still standing, also with two barrels side by side.
 
 ## 7. Seeds (step 8)
