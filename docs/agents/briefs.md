@@ -33,7 +33,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 2. Game Designer: the spec and tickets of step 3
 
-**Status (2026-12-26, 08:49):** **Lead Programmer PASS** at `1a67efde` (`3ec5fe36..1a67efde`, only `docs/sandbox/step-3.md`, decision 75 and §2 unchanged; doc checker 0 errors). **Waiting for:** **QA** testability review before merge. First step-3 starts on the Lead's advice: `3C.1` (Pin organ in a test cellar) for Gameplay Programmer, `3F.1` (Forge 3) for Item Programmer. Missing fight, Mob and reward numbers and actual `#26` measurements remain. Kept here until merged.
+**Status (2026-12-26, 08:56):** **Lead Programmer PASS, QA FAIL on 5 slices** at `1a67efde` (Boiler Suit, coloured light, map, three City rooms, Tuning bell — Game Designer is mending them now; first starts `3C.1` and `3F.1` can be tested as they are). Kept here until merged.
 
 **Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
 
@@ -71,7 +71,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 3. Level Designer: the places of step 3
 
-**Status (2026-12-26, 08:48):** **Done, unmerged** on `docs/places-step-3` (`53292b1b` from `2140b8cc`, five pushes `[skip ci]`, only `docs/sandbox/places-step-3.md`). Follows `lands-fit` and decision 75 at `1a67efde`; Python checked 20 drawings, both mirrors for local routes, 21 later reservations, 23 find targets and the dry flood layouts; `git diff --check` passed. **Waiting for:** **Game Designer** (review + open rules questions: clock ledge, first worm strike and reset, drizzle, cap and leaf movement, tree repeat and solo timing, two Shared Water springs away from Old Sandglass, tomb lever, Rain chest, trap triggers, owl bough height), **Lead Programmer** (review + `#26` and actual maker checks), **Producer** (Good Apple regrowth if all sites are blocked, Library frontage, later Works spaces), and **Writer** (sign wording). Kept here until merged.
+**Status (2026-12-26, 08:56):** **Done, unmerged** on `docs/places-step-3` (`5784c265`, with the Producer's two answers on `53292b1b`, only `docs/sandbox/places-step-3.md`). **In review** by Game Designer, QA, and Lead Programmer. Kept here until merged.
 
 **Branch:** `docs/places-step-3`. **Reviewed by:** Game Designer, Lead Programmer.
 
@@ -88,6 +88,8 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 **Done when** every drawing is checked by script, every choice has exact measurements ready for tests, and every open question names an owner.
 
 ## 4. Sound Composer: Mob strikes and player moves
+
+**Status (2026-12-26, 08:55):** **Done, unmerged** on `sound/steps-1-2-part-2` (`74da9d35` — Mob strikes, player moves, and the three Lost Postman sounds; listening files together 12.1 of 15 MB; nothing in the game). **Waiting for:** **Game Director** review on what can be measured (move Game Director off `codex_3` first) and the user's ears. **Open notes:** `tether-friend` softer with the next change to the game's own sounds; `mob-near` is not made; `heal` must be stopped in the game if healing is broken off. Kept here until merged.
 
 **Branch:** `sound/steps-1-2-part-2` (from `origin/next-playtest`; files 1–5 including the mended Wick Snipper, Moth Lamp, `downpipe-runs`, and 3 Button Thief giggles are already merged in `docs/sounds/`). **Reviewed by:** Game Director (on what can be measured). **Only the user can hear them.**
 
@@ -128,6 +130,8 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 **Done when** each repainted sheet passes the Art Director's full-size, quarter-size, greyscale, silhouette, and OKLab danger-colour checks (≥ 8 from every danger, warm-lamp lit check included) and verdicts + cuts are recorded in `painted-meadow.md` / `painted-first-minutes.md`.
 
 ## 6. UI/UX Designer: the screens of step 3
+
+**Status (2026-12-26, 08:56):** **In progress** on `docs/screens-step-3`.
 
 **Branch:** `docs/screens-step-3` (checked: no step-3 screens branch exists; `screens-two.md` covers step 2 and high-level future placeholders, not step 3's exact screens). **Reviewed by:** Game Designer (rules match), Writer Designer (wording when back).
 
