@@ -151,7 +151,7 @@ Keep 272–461 level at 420 except for these cuts. Start with natural stone thro
 
 - Entrance from the grass at **368–371**, Platforms down to 400. Cut 312–395 × 401–411. Floor 400, Platform floor 406, stone ceiling 412–413 apart from the entrance. Ladders at 312–315 and 386–389 with steps at 403 and 409. In the entrance itself use steps at 403, 406, 409, 412, 415, 418 and 420.
 - Hang the six [Good Apples](bosses-and-their-weapons.md#how-the-evils-and-the-machines-are-woken) at x 326, 350, 380 on each of 402 and 408. Keep each fruit 1 × 1 on a painted stalk, low enough to use from the floor. The first three lie on the same gallery as the landing. No lever, pick or prize needed. The chamber’s first chest at (318,401) is the apple with a door, **Bad Apple** only with its card. No duplicated orbs, Chains or Stopped Hours. The Shrine is a separate visit under 3h.
-- Tremble after two. One third bite, one wake even across two Guests. Keep the four green bronze per fruit and Q11’s early finds. After a loss one more bite suffices. Each Bright refill one empty site up to six, lower row then increasing unmirrored x, at least 40 from every placed Block. Skip occupied or unsafe sites. If none qualify leave the refill due for the next Bright. Never overwrite a build.
+- Tremble after two. One third bite, one wake even across two Guests. Keep the four green bronze per fruit and Q11’s early finds. After a loss one more bite suffices. Use [Good Apple regrowth](#good-apple-regrowth).
 
 ### The apple that wears a worm · 3j.3–6
 
@@ -197,7 +197,9 @@ Outer 48 × 34 at **(340,361)**. Inside 44 × 30. Leave its stalk open at 362–
 
 **Reset.** Use BossFight. At the last fighter down restore floors 21 and 11 at once, cancel strikes, wait the usual 3 s and allow one new bite. With nobody standing inside for 10 s after leaving, abandon and restore, one bite to try again. Before entry the wake waits without a timeout. On a crash in combat restore on opening, one bite to retry. On victory the moth takes 2 s to leave, then restore both floors together. After a saved win reopen with both restored and no second gift. Restored Platforms catch only the next downward crossing. No player or build is moved. An oil rematch uses the same entrance and warning.
 
-**Decided by the Producer, 2026-12-26:** nothing a player built is ever taken away for an apple. If all six sites are built over, no apple grows, and the World looks again at every Bright: it takes the first site that is clear, in the order of the table. A stump marks each of the six, so that players can see what they have built on. Tests: one clear, none clear, and one that is cleared later.
+### Good Apple regrowth
+
+The Producer decided on 2026-12-26 that each Bright restores at most one Good Apple among the six marked stumps. Check empty sites in lower rows first, then by increasing x within a row before mirroring. Skip an empty site only if a player built on the site itself. A build one Spot away has no effect. Grow at the first clear site and stop. Never remove a build. If all empty sites are covered, grow nothing and check again next Bright. Test both mirrors, a covered first choice and clearing a stump after all six were covered.
 
 ## 3. The light below the road · 3g, 3b.3, 3A.5 with 3Q
 

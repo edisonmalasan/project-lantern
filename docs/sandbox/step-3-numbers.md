@@ -114,7 +114,7 @@ Bell pick 3 takes cold iron ore, pick 2 fails. Smelt 2 for 1 at Forge 3 as for b
 | Later | Weights 25 weapon, 10 Loose Button, 20 shots, 20 oils, 15 Thin Smoke, 10 parts | Remove unavailable rows before drawing, equivalent to rolling again. For shots choose equally among available Chime, Splinter, Wax and give 20 of one. Oils give 3 lamp oil + 5 oil. Parts give 4 cogs + 2 springs. Smoke gives 2 potions |
 | Repeat substitute | Owned Button gives 10 M extra. All four weapons give two Tunings to choose from | Skip a row if even its substitute is unavailable. With only weapon and oils the odds are 25/45 and 20/45. Never substitute a boss drop |
 
-Use the Host’s existing owned check and personal loot handling, including overflow. With no eligible repeat row pay just the fixed amount. Refill one empty stump per Bright up to six, lowest row then unmirrored x, at least 40 from every build. If blocked, check again next Bright. Two bites tremble, third saves the wake. Before a first win, losing leaves two bites credited. After a win fruit still pays but only the memory lamp can wake the boss again.
+Use the Host’s existing owned check and personal loot handling, including overflow. With no eligible repeat row pay just the fixed amount. Use [Good Apple regrowth](places-step-3.md#good-apple-regrowth). Two bites tremble, third saves the wake. Before a first win, losing leaves two bites credited. After a win fruit still pays but only the memory lamp can wake the boss again.
 
 ### In the apple at (340,361)
 
