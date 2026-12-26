@@ -64,7 +64,8 @@ namespace Lantern.Rules
     /// Making things, from the bag first and then from the chests near by. A recipe is asked for by its number. Which
     /// chests and stations are near is said by the Host, from where it sees the player, never by a request. Chests
     /// come in the order in which they are used. Favourites, chests marked "not for crafting" and chests that are gone
-    /// are left alone. All or nothing: if the answer is not yes, nothing has changed anywhere.
+    /// are left alone. All or nothing: if the answer is not yes, nothing has changed anywhere. For a recipe that grows
+    /// its station (Recipe.GrowsItsStation) only the price is taken here: the Host grows the station in the same step.
     /// </summary>
     public static class Crafting
     {
@@ -127,7 +128,11 @@ namespace Lantern.Rules
 
             // A chest that is named twice counts once, or its things would be counted twice.
             Chest[] near = chests.Where(chest => chest != null && !chest.IsGone && !chest.NotForCrafting).Distinct().ToArray();
-            ItemKind station = recipe.Station == ItemKind.None || stations.Contains(recipe.Station) ? ItemKind.None : recipe.Station;
+            // Only the station itself grows: a later one does its work, but is it no longer.
+            bool grows = recipe.GrowsItsStation;
+            ItemKind station = recipe.Station == ItemKind.None
+                || (grows ? stations.Contains(recipe.Station) : stations.Any(near => ObjectType.DoesTheWorkOf(near, recipe.Station)))
+                    ? ItemKind.None : recipe.Station;
             var missing = new List<ItemCount>();
             int times = int.MaxValue;
             foreach (ItemCount need in recipe.Needs)
@@ -137,7 +142,8 @@ namespace Lantern.Rules
                 if (have < need.Count)
                     missing.Add(new ItemCount(need.Kind, need.Count - have));
             }
-            int Often(bool yes) => upgrades ? (yes ? 1 : 0) : times;
+            // One press on one weapon or station, however much there is.
+            int Often(bool yes) => upgrades || grows ? (yes ? 1 : 0) : times;
             var answer = new CraftAnswer(station, missing, Often(station == ItemKind.None && missing.Count == 0));
             if (!answer.Yes)
                 return answer;
@@ -148,7 +154,8 @@ namespace Lantern.Rules
             foreach (ItemCount need in recipe.Needs)
                 fromChests.Add(new ItemCount(need.Kind, need.Count - UseFromBag(after, need.Kind, need.Count)));
             // Check asks about an upgrade without a weapon first: then nothing is added, and it fits.
-            bool fits = weapon is { } chosen ? Strengthen(after, chosen.Place, recipe.UpgradesTo) : AddResults(after, recipe);
+            bool fits = weapon is { } chosen ? Strengthen(after, chosen.Place, recipe.UpgradesTo)
+                : grows || AddResults(after, recipe);
             if (!fits)
                 return new CraftAnswer(station, missing, Often(false), noRoom: true);
             if (!forGood)

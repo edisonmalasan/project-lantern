@@ -51,8 +51,8 @@ new = 'if (favourite && pays[thing.Kind].Why != NoSale.Boss)'
 [[break]]
 name = "a new Item's line is missing"
 file = "game/Assets/Lantern/Rules/Prices.cs"
-old = 'ItemKind.Sacking, ItemKind.PaintPot }'
-new = 'ItemKind.Sacking }'
+old = 'ItemKind.Sacking, ItemKind.PaintPot,'
+new = 'ItemKind.Sacking,'
 
 [[break]]
 name = "a material pays a coin less"
