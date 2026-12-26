@@ -475,8 +475,8 @@ new = ''
 [[break]]
 name = 'a change of fire is told'
 file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = ' && Lasting.Equals(before.Lasting);'
-new = ';'
+old = ' && Lasting.Equals(before.Lasting)'
+new = ''
 
 [[break]]
 name = 'until when'

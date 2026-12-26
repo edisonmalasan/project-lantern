@@ -64,11 +64,6 @@ namespace Lantern.Rules
         public Func<int, int> CoinsBehind { get; set; } = mob => 0;
 
         /// <summary>
-        /// Whether something that this Mob carries stops a blow that began there, such as the gate in a Gulp (GardenGate).
-        /// </summary>
-        public Func<int, Body, bool> IsGuarded { get; set; } = (mob, from) => false;
-
-        /// <summary>
         /// This player hurt that Mob so much. Its health is less already; if it is 0, it is beaten right after this.
         /// </summary>
         public event Action<int, int, int> MobStruck;

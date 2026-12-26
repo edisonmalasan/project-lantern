@@ -52,7 +52,10 @@ namespace Lantern.Rules
                 if (what.News == PinNews.Hits && numbers.TryGetValue(what.Who, out int mob) && MobsThere.Has(mob))
                 {
                     Trap organ = traps.Find(number);
-                    Hurt(HitTarget.Mob(mob), NoPlayer, what.Damage, organ.At.X + (organ.FacesRight ? 1 : 0), byHelper: true);
+                    int muzzle = organ.At.X + (organ.FacesRight ? 1 : 0);
+                    // The pin has stopped at it all the same.
+                    if (!IsGuarded(mob, new Body(muzzle, organ.At.Y + 0.5f, 0, 0)))
+                        Hurt(HitTarget.Mob(mob), NoPlayer, what.Damage, muzzle, byHelper: true);
                 }
             crossed.Clear();
             TellTraps();

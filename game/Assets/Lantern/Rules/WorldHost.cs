@@ -430,6 +430,7 @@ namespace Lantern.Rules
             WalkHome();
             TakeOldCoins();
             FollowTargets();
+            StepGates(passed);
             TendWhatStands();
             TendJelly();
             TendSand();

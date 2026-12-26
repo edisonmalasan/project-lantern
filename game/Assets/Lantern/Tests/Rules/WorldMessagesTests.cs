@@ -222,7 +222,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.Join();
             byte[] hello = reed.ToHost.Sent.Single();
             reed.ToHost.Cut();
-            Assert.AreEqual(50, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
+            Assert.AreEqual(53, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
             // The kind, another version, and nothing this version could read.
             host.Hear(1, new byte[] { hello[0], (byte)(hello[1] + 1), hello[2], 9, 9 });
             Play(1);

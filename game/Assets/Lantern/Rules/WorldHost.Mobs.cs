@@ -184,6 +184,7 @@ namespace Lantern.Rules
             mobPulledAt.Remove(mob);
             spunAt.Remove(mob);
             oaks.Remove(mob);
+            gates.Remove(mob);
             rolled.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
             ForgetTarget(mob);
