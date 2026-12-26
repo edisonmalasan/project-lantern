@@ -126,7 +126,7 @@ Coming from Whitewood you see a wasp enter an apple the size of a house. The fir
 
 ### The ground · 3d.1–4, 3e
 
-Keep 272–461 level at 420 except for these cuts. Start with natural stone through 417, root soil 418–420. Turn eligible natural ground in **288–399 × 300–420** after carving. Use the saved Crumble mark. Never mark the arena frame, Platforms, air or fixed places. Leave a continuous marked stone bed in 310–389 × 332–339. It keeps the road evil even below the hall. No incidental ore in that bed. Check 150 marks on the road at (350,351) and in the orchard at (350,421), as a minimum.
+Keep 272–461 level at 420 except for these cuts. Start with natural stone through 417, root soil 418–420. Turn [eligible natural ground](step-3-numbers.md#3f--crumble) in **288–399 × 300–420** after carving. Use the saved Crumble mark. Never mark the arena frame, Platforms, air or fixed places. Leave a continuous marked stone bed in 310–389 × 332–339. It keeps the road evil even below the hall. No incidental ore in that bed. Check 150 marks on the road at (350,351) and in the orchard at (350,421), as a minimum.
 
 | Columns | What stands or opens there |
 |---|---|

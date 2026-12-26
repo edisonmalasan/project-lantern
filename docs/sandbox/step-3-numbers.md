@@ -95,7 +95,13 @@ Bell pick 3 takes cold iron ore, pick 2 fails. Smelt 2 for 1 at Forge 3 as for b
 
 ### 3f · Crumble
 
-**Kept** from [Creeping](living-world.md#3-spreading-and-cleaning). One independent 1 in 40 per sick Spot per 30 of World play. Test at 29.99 and 30, including an unloaded Chunk and a reload. No offline time, Luck or later stripe. Eligible natural ground is stone, cobble, silt, salt, salt crust, ice, frost stone, root soil, sand, shell sand, timber beams and brass ore. Exclude placed Blocks, back walls, furniture, water, vines, Base and Spots within 12 of a lit lamp. Neither a lamp nor a trench cures existing sickness.
+**Kept** from [Creeping](living-world.md#3-spreading-and-cleaning). One independent 1 in 40 per sick Spot per 30 of World play. Test at 29.99 and 30, including an unloaded Chunk and a reload. No offline time, Luck or later stripe.
+
+**Ground for 3d.1 and 3f.** For initial marks and spread use these natural `BlockKind` values from [Block.cs](../../game/Assets/Lantern/Rules/Block.cs) and [BlockType.cs](../../game/Assets/Lantern/Rules/BlockType.cs) at `d1dc4500`.
+
+- **Now** include `Stone`, `Rubble`, `Silt`, `BrassOre`, `HardStone`, `ColdIronOre`, `MeadowSoil`, `Snow`, `FrozenSoil`, `Ice`, `Sand`, `Sandstone` and `PackedSand`.
+- **When built** also include natural root soil, Lampcap soil, silver root ore and Ember ore. Count only solid ground, never a growing plant. Use the current kind wherever a drawing uses a different name for existing ground.
+- **Never** turn `None`, `Frame`, `Timber`, `HouseTimber`, `Brick`, `Glass`, `CutSandstone` or `ClearIce`. Exclude water, plants, back walls and furniture. Reject even eligible kinds if `IsPlaced`, in a Base or within 12 of a lit lamp. Test every kind on bare ground and with the placed mark. Neither a lamp nor a trench cures existing sickness.
 
 **Trial.** Snapshot the World at each boundary. Use seed and saved tick number, roll in row then column order. From each success draw uniformly among still unclaimed eligible neighbours at max(|dx|,|dy|) 1–3, at most 48. Reserve one or skip if none. Apply together, then recount. A wall or empty gap two thick leaves the far bank at 3, three thick puts it at 4. Force all rolls with two sources sharing one neighbour, then with two choices. Expect one then two changes and no spread from either new Spot. Use centre distances for lamp protection, 12 inclusive, 13 outside.
 
