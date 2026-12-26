@@ -465,7 +465,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Pocket, saved.Residents.Crumb.Value.Feet);
             byte[] rewritten = FileOf(saved);
             Assert.AreEqual(14, rewritten[5]);
-            Assert.AreEqual(0, BitConverter.ToInt32(rewritten, rewritten.Length - 8 - NothingBought.Length), "No personal chests before the empty shop and the check number");
+            Assert.AreEqual(NothingBought, rewritten.SkipLast(4).TakeLast(NothingBought.Length), "No personal chests and an empty shop before the check number");
             Assert.AreEqual(FileOf(Older(true)).Skip(40).SkipLast(4), FileOf(saved).Skip(40).SkipLast(4));
         }
     }
