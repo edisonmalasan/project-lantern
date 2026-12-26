@@ -4,6 +4,8 @@ Written 2026-12-26 by the Game Director. **Read on paper and in [the picture](..
 
 Source speeds: walk `9` Blocks/s, dash `22` for `0.16` s (`~13` Blocks/s paced), Tether `reach` `6` and `pullSpeed` `18`, Loose dig `3.0`/s, Firm dig `1.5`/s, `Lamp` `130` (`-10` per air step, `Full` `60`).
 
+> **Producer, 2026-12-26:** all four changes at the end are accepted, and so is the new question for the players. They go into the drawing and the game's copy of it together, after `U1` is merged.
+
 ## 1. The first ten minutes, minute by minute
 
 Counts assume two players trying things together, not sprinting straight right.
