@@ -64,4 +64,45 @@ function bagThird() {
     + rule(1000,430,880)+list+card+footer(true,'Drink');
 }
 
-draw([['effects',1920,inspect],['third',1280,bagThird()]]);
+const shelfObj = (finished) => group(830,773,
+  line('M-44 0V-78M44 0V-78M-52 -52H52M-52 -82H52',ink,10)
+  + box(-50,-84,100,10,'#866944',2) + box(-48,-54,96,9,'#866944',2)
+  + group(-18,-98,restBottle,.78)
+  + (finished ? group(18,-98,pick,.9) : box(6,-106,24,22,'#246170',3)));
+
+function shelfScreen(finished) {
+  const headerBox = box(1006,154,868,266,'#132430',6);
+  const state = finished
+    ? label(1032,204,'Miner’s potion',480,34,paper,'start',true)
+      + label(1848,204,'1 of 2 waiting',320,30,gold,'end',true)
+      + label(1032,254,'Anyone in reach can take what fits in their bag.',816,27,dim)
+      + row(1026,326,828,'Take',true)
+    : label(1032,204,'Miner’s potion × 2',480,34,paper,'start',true)
+      + label(1848,204,'40 s left',320,30,gold,'end',true)
+      + label(1032,250,'2 glass · 2 siltweed · 1 snipper iron',816,27,dim)
+      + line('M1032 280H1848',dim,3) + line('M1032 280H1304',thread,4)
+      + row(1026,326,828,'Finish now (1 Light)',true);
+  const ruleNote = label(1014,466,finished
+    ? 'Occupied until empty. Break drops 1 potion.'
+    : 'Saved with the World. Break drops ingredients.',850,27,dim);
+  const recipes = [
+    ['Rest potion','2 glass · 2 lampcaps · 1 glowbud'],
+    ['Glow potion','2 glass · 3 glowbuds · 1 lamp oil'],
+    ['Steady potion','2 glass · 2 saltwort · 1 magnet iron'],
+    ['Wrong mixture','2 glass · any unmatched pair']
+  ].map(([name,cost],i)=>group(1014,616+i*70,
+    label(0,0,name,300,27,dim)+label(854,0,cost,530,27,'#6e8c92','end'))).join('');
+  return play(4)+shelfObj(finished)+bar
+    + top('Brewing Shelf')+headerBox+state+ruleNote+rule(1000,502,880)
+    + label(1014,554,'Recipes',300,30,dim)
+    + label(1868,554,finished?'Take the last potion first.':'Shelf busy until done.',520,27,gold,'end')
+    + recipes
+    + footer(!finished,finished?'Take':'Finish', 'Close');
+}
+
+draw([
+  ['effects',1920,inspect],
+  ['third',1280,bagThird()],
+  ['shelf',1280,shelfScreen(false)],
+  ['shelf-take',1280,shelfScreen(true)]
+]);
