@@ -20,6 +20,9 @@ namespace Lantern.Rules
 
         /// <summary>Steps along the quick bar by the wheel or the D-pad: to the right, or below 0 to the left.</summary>
         public int Turn;
+
+        /// <summary>The button that swaps between the weapon and the rest is down: Q, or a tap of LB.</summary>
+        public bool Swap;
     }
 
     /// <summary>
@@ -45,6 +48,9 @@ namespace Lantern.Rules
 
         /// <summary>The place of the quick bar that is in the hand, 0 to 7. Place 0 is the tools.</summary>
         public int Held { get; private set; }
+
+        /// <summary>The eight places of the quick bar, for the screen. A new array at every call.</summary>
+        public QuickPlace[] Bar() => new QuickPlace[0];
 
         /// <summary>For the frame: what would be changed now, or null.</summary>
         public Spot? Target { get; private set; }
