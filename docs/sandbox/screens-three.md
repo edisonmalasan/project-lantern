@@ -207,7 +207,7 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 | 3O | Standing only, no Ghosts. Use 3 Blocks inclusive centre to centre. Host departure settles the race. A later hit applies at arrival. |
 | 3H | Thumb Skates count as moving. Permit duplicate names subject to two per kind and no conflicting moves on one press. |
 | 3I | Refresh counts as newest, tie by Host order. Mark two different timed kinds at most. A third mark leaves both ticks. Wrong is cosmetic for 60 s, uses neither place and cannot be marked. Defer replacements to Bag. |
-| Game Designer, 3L | Keep Dot's last letter with the World as a shared address, without a bag item or a carrier who could disconnect. Update a replacement door automatically |
+| 3L | Save the address with the World. No carrier or bag item. Replace a lost door automatically under Q6, even if the person who accepted has left. |
 | Game Designer, 3N–3O | Show the Great Lamp of the room's land at the door and shop. If the home serves a lamp across a boundary too, list that second lamp on the map |
 | Game Designer, 3M | Let any board mirror Dot's offer. Wait for the next Bright after her letter. If there are too few dead lamps for the first job, a source of new ones is needed |
 | Game Designer, 3M | Confirm the plant hand-in at Dot, the first chest choosing the land, the crossing reset, and who counts an unread sign. Count unread signs for the World and one crossing per player meanwhile. Keep the job through a missed Night and reset only that Night's pairs |
