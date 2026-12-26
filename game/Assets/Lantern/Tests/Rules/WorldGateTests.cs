@@ -216,6 +216,39 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(facesRight ? GateGulpHealth - PinOrgan.ToMobs : GateGulpHealth, Mobs[gulp].Health);
         }
 
+        // What the gate stopped is spent: it does not hit once it has got past the middle of the Gulp.
+        [Test]
+        public void GateStopsARolledBallThatThenRollsOn()
+        {
+            Pc wick = RollerPc(9, 160.5f, true);
+            Fight(0.5);
+            Swing(wick, ItemKind.SnowRoller);
+            Fight(2.1);
+            int number = host.Rollers.Single().Number;
+            // It lies at 176.5.
+            wick.Body = new Body(175.4f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(9, wick.Body);
+            int gulp = GateGulp(181.5f, facesRight: false);
+            Fight(0.3);
+            Knocks(wick, number);
+            Fight(1.2);
+            Assert.AreEqual(GateGulpHealth, Mobs[gulp].Health);
+        }
+
+        [Test]
+        public void GateStopsADraggedJarThatThenRunsOn()
+        {
+            Pc reed = Glazier(), wick = Glazier(161, 2);
+            int gulp = GateGulp(160), jar = Dummy(163);
+            Fight(0.5);
+            ThrowsAt(reed, jar);
+            StandsAt(wick, 156, Ground + 0.4f);
+            Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnMob(jar), wick.Body));
+            Ticks(60);
+            Assert.AreEqual(158, Mobs[jar].X, 0.01f);
+            Assert.AreEqual(GateGulpHealth, Mobs[gulp].Health);
+        }
+
         [Test]
         public void GateMobMessageThatIsDamagedChangesNothing()
         {
