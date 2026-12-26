@@ -1,8 +1,8 @@
 # The Unity half of the World
 
-Written 2026-12-26 by the Lead Programmer (AI). A plan; of it, U2 is built. It is for [the first evening](first-unity-playtest.md) in [the fixed World](first-playtest-world.md). The aim: on the day Unity may run, we wire things together and invent nothing.
+Written 2026-12-26 by the Lead Programmer (AI) for [the first evening](first-unity-playtest.md) in [the fixed World](first-playtest-world.md).
 
-**Where we stand:** no Runtime script uses `WorldHost`, `WorldGuest`, a Chunk or a Bag. The rules they need for this slice are almost all written.
+The first eight branches are together on `feat/unity-world`. U9 and S2 connect movement, the Tether and the figure to `WorldGuest` there. Unity has yet to compile them. The scene and the first checks in the Editor are on [the Unity list](../agents/waiting-for-unity.md).
 
 ## 1. The thinnest slice worth playing
 
@@ -34,18 +34,18 @@ The left column is written now and tested on GitHub. The right is the shell, whi
 | Picking up | Each step, which loose things to ask the Host for (`PickingUp`): within reach, only what has room, once while the answer is on its way, nothing for somebody who has fallen | Call it in every step; show "Your bag is full." when it says `NoRoom`; let the things fly |
 | Thread on Blocks | Choose, tie, keep, let go when dug away | `LanternTether` swings from a point; `ThreadLook` draws it |
 
-**The grid mover is the main choice.** Today movement asks Unity about walls in one function only (`Clearance`, a box cast). Step 0 keeps that. In a World the same question is answered from the Blocks' numbers. Then a World needs no Block colliders: nothing to join into boxes, nothing to rebuild after a dig, nothing to catch on. Ten minutes of random running and dashing can be tested on GitHub. The technical plan names this as the fallback if colliders fail; I would start with it.
+Decision 77 puts the ground under `IMovementGround`. The room keeps its box cast in `RoomGround`. A World reads the Blocks through `WorldGround` and `GridMover`. After a dig the next step sees the changed Block without rebuilding colliders.
 
 ## 3. What is out of date
 
 | Where | Today |
 |---|---|
 | [Technical plan](technical-plan.md), "Nothing here is built" | Steps 1 and 2 are built as rules, step 3 in part |
-| Its section 2, colliders in chunks | Not needed for walking, if the grid mover is accepted. A mesh for each Chunk still holds |
+| Its section 2, colliders in chunks | Walking uses the grid. A mesh for each Chunk still holds |
 | Its section 2, slopes need a change to movement | The grid mover does it |
 | Its section 6, `world.json` and `blocks.bin` | Replaced by `Saves`: one file for a World, one for a character |
-| Its section 7, the wall check reads 8 hits | Still so in `LanternMovement`; the grid mover replaces it in a World |
-| Its section 7, the Tether knows a hook by number | Still so in Runtime. The rules hold a Block by its cell (`ThreadAim`, `ThreadHost`) |
+| Its section 7, the wall check reads 8 hits | Still so in `RoomGround` |
+| Its section 7, the Tether knows a hook by number | Step 0 keeps that. A World names the object or Block by its cell and a friend by player number |
 | Its section 7, network tests need two physics scenes | Not for ground: each side asks its own World |
 | Its section 10, the trial #26 comes first | It never ran. Its measurements move to the first day of the shell (section 6) |
 | `GameSession.MaxPlayers` is 2 | Right for this evening. 4 afterwards, as settled |
@@ -116,26 +116,20 @@ In this order, because each can turn the plan over.
 | A Guest joins over real FishNet | Stands in the World within 5 seconds | Smaller messages |
 | Digging feels instant | A person says so | Tune; the Guest already shows the dig at once |
 
-## Open questions
-
-1. **Walking by the World's numbers, with no Block colliders?** Recommended: yes.
-2. **Ask the user to connect Unity Build Automation,** so the shell compiles before the day? Recommended: yes, ask once; nothing waits for the answer.
-3. **The shell on its own branch until it has compiled?** Recommended: yes.
-
 ## 7. What the grid mover does, and what still needs a collider
 
-`GridMover` (U2) is built. Walking, falling, dashing, a swing stopped by a wall and a friend's pull that ends at a wall all go through `Clearance` today, so U9 sends them to the mover. In a World:
+Walking, falling, dashing, a swing stopped by a wall and a friend's pull that ends at a wall all use the same ground. In a World the following rules apply.
 
 - Only a floor slope lifts a runner. A square step of one Block stops them; they jump.
 - Ground that has not arrived is solid.
 - U9 calls `PushedOut` in every step, for a Block placed where somebody stands. It moves them to the nearest free place, up first, and at most 2 Blocks.
-- U9 passes Down as `dropThrough`, so that a player drops through a Platform. `LanternMovement` has no such thing yet.
+- `LanternMovement` passes Down as `dropThrough` for the ground check and the move, so that a player drops through a Platform.
 
 | Who uses Unity's colliders | For what | In a World |
 |---|---|---|
 | The Lantern Spirit's own box | Its size, for movement and `LanternVitals.Body` | Stays |
-| `LanternTether`, a line cast | Whether ground hides a hook or a friend | Needs `CellCast.First`, or the thread goes through Blocks (S2) |
-| `SpiritFigure`, three questions | Rock at the hand, rock overhead for ducking, ground under a friend | Needs `GridMover.IsFree` and `StandsOn`, or a friend always looks airborne (S2) |
+| `LanternTether`, a line cast | Whether ground hides a hook or a friend | `ThreadHand` asks `CellCast.First` when choosing. A new Block across a tied thread leaves it tied. Digging away its end drops it |
+| `SpiritFigure`, three questions | Rock at the hand, rock overhead for ducking, ground under a friend | `GridMover.RockAbove` at the hand and over the head, and `StandsOn` under the friend's drawn body |
 | `LanternBlade`, `Damageable`, `HitFeedback` | The boxes of what can be hit, never ground | Nothing to hit in the first slice. For Mobs and Old Hush, use the rules' weapons (`Hand`, `WorldGuest.Hit`), not colliders |
 | Old Hush | Nothing: his body and attacks are numbers in the rules | |
 | `AttackSource` | Nothing itself: it tests the player's own box | |
@@ -148,13 +142,15 @@ Branch from `feat/unity-world` and return each part there. Keep it out of `next-
 
 | Part | Writer | Files |
 |---|---|---|
-| S1 | Gameplay | `GameSession.cs`, `GameSceneStart.cs`, menu and scene startup, `WorldSessionView.cs` and the FishNet transport in `WorldPost.cs` |
+| S1 | Gameplay | `GameSession.cs`, `GameSceneStart.cs`, `RoomDoor.cs`, menu and scene startup, `WorldSessionView.cs` and the FishNet transport in `WorldPost.cs` |
 | U9 and S2 | Lead | `LanternSpirit.cs`, `LanternMovement.cs`, `MovementGround.cs`, `Tether/LanternTether*.cs`, `Figure/SpiritFigure.cs` |
-| S3 | Gameplay | `WorldView.cs`, `ChunkMesh.cs`, `WorldLight.cs` and the ground shader |
+| S3 | Gameplay | `WorldView.cs`, `ChunkMesh.cs`, `WorldLight.cs` and `../Resources/WorldGround.shader` |
 | S4 | Item | `WorldControls.cs`, `Hud/WorldBarView.cs`, `Hud/WorldAimView.cs` and the World hand bindings |
 | S5 | Item | `WorldSound.cs`, `GameSound.cs` and the first evening's sound clips |
 
 The Lead alone maintains scene and prefab assets and all new `.meta` files on this branch. Send the Lead each new path before integration. Use the existing Lantern Spirit prefab and add the World views from code. The Editor steps are in [the Unity list](../agents/waiting-for-unity.md).
+
+The scene is `World`. The prefab's unit box at scale 0.8 makes a body 0.8 Blocks wide and 0.8 high. The owner's `LanternTether.WorldThread` exposes the `ThreadHand` that reads Tether once per movement step. Its choice lights up on that PC. The owner draws `Me.Held` and the other copies draw `Me.Threads`. A pull starts on the pulled player's next movement step, so a local Host can finish answering the tap first.
 
 S1 keeps a live `IReadOnlyDictionary<int, LanternSpirit>` on each PC, keyed by the player numbers in `WorldGuest`. Never mix two NetworkManagers. While joining or loading keep movement and Tether disabled. When playing, for **every** spawned copy call `spirit.EnterWorld(session.Me, player, players)` once after adding it to the dictionary. Teleport the owner to `StartsAt` and later on `Me.Moved`. Only the owner's movement runs. Enable Tether on both copies. Call `spirit.LeaveWorld()` before removing it or closing the session. S1 tells `Host.See` each player's current body. Read `spirit.Movement.WorldBody` for that body on either PC.
 

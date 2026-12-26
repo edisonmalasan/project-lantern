@@ -17,13 +17,19 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26**. Everything below is bu
 4. **Collider & Chunk load trial ([#26](https://github.com/edisonmalasan/project-lantern/issues/26)):** in plain shapes (400 × 120, two players, 150 ms / 2% loss), test `CustomCollider2D` vs `TilemapCollider2D` in turn on slopes/steps/joins, then Host alone with 100 Chunks and 28 walkers (< 16 ms worst frame), then real-seed 800 × 240 vs 2000 × 600 sizing, then four players apart (32 creatures within 40 KB/s per Guest and 120 KB/s total). See [step-3.md §5](../sandbox/step-3.md#5-what-could-be-wasted-work).
 5. **Real Steam 2-PC test ([steam-testing.md](../steam-testing.md)):** run `RealSteamTests` and one real two-PC Steam invitation (never run yet); fall back to home-network IP `Join` if Steam blocks the evening.
 
-## Unity half of the World (not begun yet)
+## Unity half of the World
 
-Checked in code on 2026-12-26: today's Unity project runs only Step 0 (`StartScreen.unity` and `Playable.unity`). Zero Runtime scripts reference `WorldHost`, `WorldGuest`, `WorldMaker`, `SavedWorld`, `Block`, `Chunk`, `Bag`, `Recipe`, `WorldRooms`, `WorldResidents` or `WorldTraps`. The Lead writes `docs/sandbox/unity-side.md` after `3S.2` slice 1 to split this into engine-free testable pieces and a thin Unity shell:
+The Lead does these steps on `feat/unity-world` when the Editor can run. Keep the shell off `next-playtest` until Unity has compiled it. The [shell plan](../sandbox/unity-side.md) lists the files and who writes them.
 
-- **World scene & StartScreen entry** (New/Load World, Character face picker, `#38`+).
-- **FishNet byte bridge** carrying `WorldHost`/`WorldGuest` messages (closes `#61` Unity criterion).
-- **World rendering & input:** Chunk/Block/back-wall/paint/light/turf drawing with 2D colliders; dig, place, hammer, Tether-on-Blocks, quick bar, Bag, craft, Use, and Bright/Dim sky (`#67`).
+1. Open `./game` on that branch. Compile Runtime and the PlayMode tests, including FishNet's generated code. Resolve import errors and check for missing references. Run the existing Step 0 movement, Tether, friend and figure tests with the same settings and tolerances.
+2. Run both new `TetherTests` in PlayMode. `WorldGroundAndTheThreadUseBlocksUntilLeaving` checks standing, swinging, digging away the anchor, Down through a Platform and returning to the room. `WorldFriendsSeeTheSameThreadAndCanShakeOffAPull` checks both views and the pulled player's jump. These use a World in memory. The transport still needs step 4.
+3. Once S1 is present, create `Assets/Lantern/Scenes/World.unity` in the Editor with a camera tagged MainCamera and `GameSceneStart`. Leave the room, Bell, fall trigger and Block colliders out. Add World to the build scene list, keeping StartScreen first and Playable available. Check the existing Lantern Spirit prefab and FishNet's DefaultPrefabObjects list. Save and commit the scene, its metadata and any required Editor changes together.
+4. Start the fixed World from StartScreen and join by address from a second copy. Check the FishNet byte bridge (#61), late join, leave, return and save. On both screens check a friend landing on a ramp and a Platform, ducking under a low ceiling and pulling against a wall. Aim by mouse and stick. Dig away a held Block, place one across the line and move up to ground still arriving. Check the hand and the lit end as the camera moves.
+5. With S3 and S4 present, check the plain Chunk meshes and lighting, quick bar, digging, pickups and placing a lamp. Take the measurements in section 6 of the shell plan. Decision 77 uses the grid for walking. The collider comparison in the earlier #26 trial is a fallback if the grid fails.
+
+### Later work
+
+- World and Character pickers, the Bag, crafting, hammer, painted ground and the Bright and Dim sky (#67).
 - **Runtime views & assets not yet in `Resources/`:**
   - Painted Meadow (`docs/design-system/pictures/meadow-*`, 59.3 MB uncompressed → ~15 MB BC7 with multiple-of-4 sides; load one land's sheets at a time; plant night-cooling via night light, not baked colours; oak wood as one finished picture, leaves as parts).
   - First repainting (`docs/design-system/art/meadow-repaint-1`: oak leaves, ordinary Gulp, Crumb) and painted Gulp/Crumb motion (`gulp-crumb-moves.md`, C# waits on Lead's Guest-data answers).
