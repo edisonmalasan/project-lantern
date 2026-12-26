@@ -113,3 +113,15 @@ name = "who only touches ground that has not arrived is held in it"
 file = "game/Assets/Lantern/Rules/GridMover.cs"
 old = 'float left = body.X - body.Width / 2f + Body.Touch, right = body.X + body.Width / 2f - Body.Touch;'
 new = 'float left = body.X - body.Width / 2f, right = body.X + body.Width / 2f;'
+
+[[break]]
+name = "a Platform makes a friend duck"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'if (!IsThere(new Spot(column, row), out BlockShape shape) || shape == BlockShape.Platform)'
+new = 'if (!IsThere(new Spot(column, row), out BlockShape shape))'
+
+[[break]]
+name = "a sloping roof is square to the hand"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'float bottom = row + LowestOf(shape, across, across);'
+new = 'float bottom = row;'

@@ -153,7 +153,13 @@ namespace Lantern
 
         private Vector3 At((float x, float y) place) => visual.TransformPoint(place.x / 100f, -place.y / 100f, 0f);
 
-        private bool InRock(float x, float y) => Physics2D.OverlapPoint(At((x, y)), solid) != null;
+        private bool InRock(float x, float y)
+        {
+            Vector2 point = At((x, y));
+            return movement.Grid is GridMover grid
+                ? grid.RockAbove(point.x, point.y, 0f).HasValue
+                : Physics2D.OverlapPoint(point, solid) != null;
+        }
 
         /// <summary>It was hurt, or hit: it flashes as this says, and flinches.</summary>
         public void Flinch(HitFlash how)
@@ -292,7 +298,7 @@ namespace Lantern
                 return;
             }
 
-            bool grounded = IsGrounded(), tethered = tether.Shown != null;
+            bool grounded = IsGrounded(), tethered = tether.ShowsThread;
             if (grounded && !wasGrounded)
             {
                 landedAt = Time.time;
@@ -342,7 +348,14 @@ namespace Lantern
             float lowest = float.MaxValue;
             foreach (float ahead in RoofAt)
             {
-                RaycastHit2D hit = Physics2D.Raycast(middle + new Vector2(ahead * facing, 0f), Vector2.up, RoofSight, solid);
+                Vector2 at = middle + new Vector2(ahead * facing, 0f);
+                if (movement.Grid is GridMover grid)
+                {
+                    if (grid.RockAbove(at.x, at.y, RoofSight) is float distance && distance > 0f)
+                        lowest = Mathf.Min(lowest, distance);
+                    continue;
+                }
+                RaycastHit2D hit = Physics2D.Raycast(at, Vector2.up, RoofSight, solid);
                 if (hit.collider != null && hit.distance > 0f)
                     lowest = Mathf.Min(lowest, hit.distance);
             }
@@ -385,6 +398,8 @@ namespace Lantern
         {
             if (movement.enabled)
                 return movement.IsGrounded;
+            if (movement.Grid is GridMover grid)
+                return speed.y < RunsFrom && grid.StandsOn(movement.WorldBody, 0.06f, false);
 
             Vector2 feet = (Vector2)transform.position + Vector2.down * Feet;
             return speed.y < RunsFrom && Physics2D.OverlapBox(feet, new Vector2(0.7f, 0.12f), 0f, solid) != null;
@@ -446,7 +461,7 @@ namespace Lantern
 
             // Nothing else moves a player this fast and this level, except a swing on a thread.
             float dash = movement.Settings.dashSpeed;
-            return tether.Shown == null && Mathf.Abs(speed.x) > dash * 0.7f && Mathf.Abs(speed.y) < dash * 0.1f;
+            return !tether.ShowsThread && Mathf.Abs(speed.x) > dash * 0.7f && Mathf.Abs(speed.y) < dash * 0.1f;
         }
 
         /// <summary>

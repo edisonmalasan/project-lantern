@@ -53,6 +53,24 @@ namespace Lantern.Rules
         /// <summary>Whether the box is in nothing solid. To touch is not to be in. Platforms do not count.</summary>
         public bool IsFree(Body body) => !Overlaps(body, Body.Touch);
 
+        /// <summary>Distance to solid rock above a point, zero inside it, or null for open air.
+        /// The figure asks with no reach at its hand, and with a little reach to duck under a roof.</summary>
+        public float? RockAbove(float x, float y, float reach)
+        {
+            int column = Floor(x);
+            float across = x - column;
+            for (int row = Floor(y); row <= Floor(y + reach); row++)
+            {
+                if (!IsThere(new Spot(column, row), out BlockShape shape) || shape == BlockShape.Platform)
+                    continue;
+                float bottom = row + LowestOf(shape, across, across);
+                float top = row + HighestOf(shape, across, across);
+                if (top > y && top > bottom && bottom <= y + reach)
+                    return Math.Max(0f, bottom - y);
+            }
+            return null;
+        }
+
         // Up first, then to a side, then down.
         private static readonly (float X, float Y)[] Ways = { (0, 1), (-1, 0), (1, 0), (0, -1), (-1, 1), (1, 1) };
         private const float PushStep = 0.05f, PushFarthest = 2f;
