@@ -114,9 +114,10 @@ namespace Lantern.Rules
                     continue;
                 (float x, float feet, _) = ball.PlaceAt(at);
                 float wide = ball.WideAt(at);
+                // Also what a gate stops: else it would hit once the ball has rolled past the middle.
+                one.Struck.Add(enemy);
                 if (target.On == HitOn.Mob && IsGuarded(target.Number, new Body(x, feet + wide / 2, wide, wide)))
                     continue;
-                one.Struck.Add(enemy);
                 Hurt(target, ball.Maker, Weapons.Doors.Raised(enemy, ball.DamageAt(at), clock), ball.FromX);
                 if (target.On == HitOn.Mob)
                     TakesAlong(one, target.Number, at);

@@ -145,10 +145,12 @@ namespace Lantern.Rules
             {
                 if (target.On != HitOn.Mob || target.Equals(jar.On) || !MobsThere.Has(target.Number)
                     || !body.Overlaps(room.X - room.Width / 2, room.Y - room.Height / 2, room.X + room.Width / 2, room.Y + room.Height / 2)
-                    || jar.Bumped.TryGetValue(target.Number, out double last) && clock < last + UnderGlass.BumpEvery
-                    || IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0)))
+                    || jar.Bumped.TryGetValue(target.Number, out double last) && clock < last + UnderGlass.BumpEvery)
                     continue;
+                // Also what a gate stops: it is not asked again while the jar runs on into it.
                 jar.Bumped[target.Number] = clock;
+                if (IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0)))
+                    continue;
                 var hit = HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null);
                 if (!hit.NewBody && !hit.RanApart && MobsThere.Has(target.Number) && !IsCaught(target.Number)
                     && WallJelly.OrdinaryPush(world, objects, MobsThere[target.Number], right, clock) is MobPush push)
