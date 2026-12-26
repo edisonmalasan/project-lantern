@@ -105,7 +105,7 @@ For 3m–3q finish **each** with its own wake, return, reward and Crumb tip at t
 | **3P** | [Weapons of the fights](lands.md#weapons) | Ride Great Shell and try all four Classes | 2j, Q5 and each source boss | One weapon per slice including source, card, thread, hit and release. [Great Shell, Lap Runner, One-Way Gate, Local Train](weapons-by-step.md) in that order. Then each of The Last Bite's four once renamed and approved. Hold Tall Goodnight and Wrong Way Up's sets for four approved Class cards per boss. Check one roll per participant, including a full bag | **Yes** for Great Shell's roll in a drawn fight. Sheet before each missing card |
 | **3Q** | [Weapons of the lands](lands.md#4-the-weapons) | Take home a weapon peculiar to the land | 2j, 3A.2, corresponding land | Each as in 3P. Marble Run in the Caverns. With 3A.5, Gear delivers each first chest and weapon together. Bad Orchard gives Bad Apple, Lampcaps give Spore Puffer, Leaf Deep gives Copper Edge. Then each remaining sourced weapon (Full of Worms, Cider Spray, Fruit Flies, Cap on Cap, Two Burrs, Smoulder). Check first chest, already owned and second chest separately | **Yes** for [Marble Run](weapons-by-step.md). Sheet for new sources, prices, moves and numbers |
 | **3R** | [Firsts 24–34](people-and-firsts.md#step-3-the-long-way-down) | Keep a record of what you did together | Each named action, Q7 | One per slice. In order 24 cross three chambers, 25 deliver, 26 light two homes, 27 ride, 28 win, 29 four traps unharmed, 30 whole Spray, 31 change land, 32 thread, 33 dress alike, 34 four lands at once. Join halfway through a timed one and try to earn it twice | **Part** 31 with existing land counts. Q7 for 27 and 32 |
-| **3S** | [Four places](technical-plan.md#four-players-in-four-places) | Explore apart and meet again with the right map, loot and boss health | #26, #62, 3a, 3B, 3d, 2H, one fight | 1 Four distant visits, change one Block each. 2 Overlap two views then separate. 3 One fights, one shops, one digs, one crosses the Orchard. 4 Leave during a change, rejoin and compare to a fresh load | **Free** 1 with four test clients on existing ground. Section 5 for real load |
+| **3S** | [Four places](technical-plan.md#four-players-in-four-places) | Explore apart and meet again with the right map, loot and boss health | #26, #62, 3a, 3B, 3d, 2H, one fight | 1 Test only, one Host and three Guests in separate places, change one Block each. 2 Overlap two views then separate. 3 One fights, one shops, one digs, one crosses the Orchard. 4 Leave during a change, rejoin and compare to a fresh load | **Free** 1 with a Host and three Guests on existing ground. Section 5 for real load |
 | **3T** | [Hem at the stall](crafting-and-home.md#who-sells-what-steps-2-to-4) | Get moth thread before the Moth Loft, finish a sleeve and choose an Outfit | 2R, 2G, 2H, 3K.3 for 4, Q2 | 1 Arrive once, wait for a room if needed. 2 Buy 5 moth thread for 30 before discounts. 3 Mirror and three daily Outfit choices, prices 90 and 315. 4 Bring 6 felt and 1 thread wax, one Outfit choice each. Test a full bag before the claim | **After** Q2 and first Night |
 | **3X** | QA plays the zip | Start together, split four ways, meet by great lamp and return the next day | All retained slices and earlier playtests | No rule test replaces the zip. Repeat solo, then Host and Guest, then all four. Verify the main road without the Leaf Deep, a win and retry, a lost connection and both old World sizes | **After** rows 1–3 of section 5. Test row 4 here |
 
@@ -130,16 +130,25 @@ For 3m–3q finish **each** with its own wake, return, reward and Crumb tip at t
 
 ## 4. The order, for two to four programmers
 
-**Start without any step 2 branch.** First picks are **3S.1** (four connections), **3f.1** (one tick on marked stone), **3F.1** (make Forge 3) and **3C.1** (dodge a Pin organ). Further independent starts are **3A.1, 3B projection, 3c.2, 3H.1, 3I.1 and 3K.1**. These use small test Worlds, [the step 1 rules](roadmap.md#step-1-in-tickets) and the existing Host and Guest. No scale promise and no change to step 2 in flight.
+**Start without any step 2 branch.** Use [step 1](roadmap.md#step-1-in-tickets) for these four starts.
+
+| Slice | First review |
+|---|---|
+| **3S.1** | Test only. One Host and three Guests each change a different Block. Compare all four views after rejoining. No new runtime code or load claim |
+| **3f.1** | In its own spread rules file, advance marked stone one tick. Queue the Host call |
+| **3F.1** | Make Forge 3 at the existing forge with the bell bronze and brass bars already available |
+| **3C.1** | In its own Pin organ rules file, trigger the warning and dodge the pins in a test cellar. Queue the Host call separately from 3f.1 |
+
+Further independent starts are **3A.1, 3B projection, 3c.2, 3H.1, 3I.1 and 3K.1**. These use small test Worlds, [the step 1 rules](roadmap.md#step-1-in-tickets) and the existing Host and Guest. No scale promise and no change to step 2 in flight.
 
 Read down a column, moving on when the **Needs** of the particular slice are met. Rows suggest what can run together, not a wait for the slowest person. With two, one takes World then friends, the other gear then fights. With three, give fights to the third. With four, separate friends from World. Skip blocked work. Do not open a second branch on a shared file.
 
 | Round | World | Friends and home | Gear | Fights |
 |---|---|---|---|---|
-| 1 | 3f.1 | 3S.1–2 | 3F | 3C.1–3 |
-| 2 | 3a then 3b | 3B then 3D.1–5 | 3A.1 then 3H.1 only | 3c.2 then 3m, 3n |
+| 1 | 3f.1 | 3S.1 | 3F.1 | 3C.1 |
+| 2 | 3a then 3b | 3S.2, 3B then 3D.1–5 | 3F.2–3 on test ground, 3A.1 then 3H.1 only | 3C.2–3, 3c.2 then 3m, 3n |
 | 3 | 3c places, 3d and 3g with their weather | 3L, 3T.1–2 then 3N | 3K.1–3, 3I then 3G | 3e, 3o, 3p and 3g Mobs |
-| 4 | 3A.2a → 3A.2b → 3A.2c, 3h, 3A.3–4, 3C places | 3T.3–4, 3E then 3M, 3O | 3K.4–5, then after 3A.2c take 3H.2–5, 3J.1 and 3Q including 3A.5 except Leaf Deep | 3j.1–5 then 3l, 3k |
+| 4 | 3A.2a → 3A.2b → 3A.2c, 3h, 3A.3–4, 3C.4–6 and trap placements | 3T.3–4, 3E then 3M, 3O | 3K.4–5, then after 3A.2c take 3H.2–5, 3J.1 and 3Q including 3A.5 except Leaf Deep | 3j.1–5 then 3l, 3k |
 | 5 | Finish 3f, then 3i with its weather | 3R with each action | 3j.6 and 3J together, then 3P and the remaining 3Q slices including the Leaf Deep chest after 3i | 3i Mobs, 3q then 3r |
 | Play | Real layouts and lighting | 3S.3–4 | Old bags, new prizes | Full fights, then 3X together |
 
