@@ -13,6 +13,10 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1, character: With(new Stack(ItemKind.Lamp, 2)));
             var said = new List<Refusal>();
             reed.Guest.HostRefused += said.Add;
+            // Somebody else is there, and it is none of their business.
+            Pc wren = Joined(2, 157.5f);
+            var overheard = new List<Refusal>();
+            wren.Guest.HostRefused += overheard.Add;
 
             Assert.AreEqual(Refusal.None, reed.Guest.PutObject(10, new Spot(162, Ground), reed.Body, Nobody));
             Play(1);
@@ -25,6 +29,7 @@ namespace Lantern.Tests.Rules
             Play(1);
 
             CollectionAssert.AreEqual(new[] { Refusal.Taken }, said);
+            CollectionAssert.IsEmpty(overheard, "only whoever asked hears it");
         }
 
         [Test]

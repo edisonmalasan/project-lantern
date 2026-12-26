@@ -1,0 +1,247 @@
+# U5: the hand on Blocks.
+
+[[break]]
+name = "hand: a swing cuts one Block"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "                guest.Dig(second, player);"
+new = "                { }"
+
+[[break]]
+name = "hand: a swing takes no time"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (worked < takes)"
+new = "if (worked < 0)"
+
+[[break]]
+name = "hand: the quickest of the column counts"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = ": Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);"
+new = ": SwingAt(spot);"
+
+[[break]]
+name = "hand: aiming elsewhere keeps the swing"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "working = spot;\n                worked = 0;"
+new = "working = spot;"
+
+[[break]]
+name = "hand: letting go keeps the swing"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (!input.Use)\n            {\n                Rest();\n                return Refusal.None;"
+new = "if (!input.Use)\n            {\n                return Refusal.None;"
+
+[[break]]
+name = "hand: a broken frame says nothing"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "                if (Why != Refusal.None)\n                    return Why;"
+new = "                if (Why != Refusal.None)\n                    return Refusal.None;"
+
+[[break]]
+name = "hand: a pick too weak is helped past"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (isSomething && why != Refusal.TooFar)"
+new = "if (isSomething && why == Refusal.None)"
+
+[[break]]
+name = "hand: the mouse gets no help"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "return First(player, x - player.X, y - player.Y) ?? (isSomething ? at : (Spot?)null);"
+new = "return isSomething ? at : (Spot?)null;"
+
+[[break]]
+name = "hand: out of reach nothing is shown"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "?? (isSomething ? at : (Spot?)null);"
+new = ";"
+
+[[break]]
+name = "hand: the other row is not looked at"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "                if (IsThing(other, player))\n                    return other;"
+new = ""
+
+[[break]]
+name = "hand: a column goes up even downwards"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = ": spot.Y > feet ? spot.Y + 1 : spot.Y - 1);"
+new = ": spot.Y + 1);"
+
+[[break]]
+name = "hand: the mouse counts before the stick"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "            if (IsPushed(input.Stick))\n                return First("
+new = "            if (IsPushed(input.Stick) && input.Pointer == null)\n                return First("
+
+[[break]]
+name = "hand: an object goes down over and over"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "repeat: false,"
+new = "repeat: true,"
+
+[[break]]
+name = "hand: placing takes the Spot nearest to the player"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "for (int i = way.Count - 1; i >= 0; i--)"
+new = "for (int i = 0; i < way.Count; i++)"
+
+[[break]]
+name = "hand: the stick places nothing"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "                        return spot;\n                return null;"
+new = "                        return null;\n                return null;"
+
+[[break]]
+name = "hand: a place that will not do is not said"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "return pressed ? Why : Refusal.None;"
+new = "return Refusal.None;"
+
+[[break]]
+name = "hand: a Platform is placed whole"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "spot => guest.Place(Held, spot, item.Shape, player, others));"
+new = "spot => guest.Place(Held, spot, BlockShape.Full, player, others));"
+
+[[break]]
+name = "hand: an object in the hand digs"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (ObjectType.Of(thing.Kind) is ObjectType type)"
+new = "if (ObjectType.Of(thing.Kind) is ObjectType type && type.Width > 9)"
+
+[[break]]
+name = "hand: the World's things are taken too"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (it.IsOfTheWorld)\n                return Deed.None;"
+new = ""
+
+[[break]]
+name = "hand: nothing is taken back"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Why = deed == Deed.Pick ? guest.Gather(spot, player) : guest.TakeObject(spot, player);"
+new = "Why = deed == Deed.Pick ? guest.Gather(spot, player) : Refusal.None;"
+
+[[break]]
+name = "hand: a tree is cut at a press"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "return line.By == GatherBy.Axe ? Deed.Cut : Deed.Pick;"
+new = "return Deed.Pick;"
+
+[[break]]
+name = "hand: nothing that grows is picked"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "return line.By == GatherBy.Axe ? Deed.Cut : Deed.Pick;"
+new = "return line.By == GatherBy.Axe ? Deed.Cut : Deed.None;"
+
+[[break]]
+name = "hand: the quick bar does not go round"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Held = ((Held + input.Turn) % Bag.QuickPlaces + Bag.QuickPlaces) % Bag.QuickPlaces;"
+new = "Held = Math.Max(0, Math.Min(Bag.QuickPlaces - 1, Held + input.Turn));"
+
+[[break]]
+name = "hand: any number is a place"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "chosen >= 0 && chosen < Bag.QuickPlaces"
+new = "chosen >= 0"
+
+[[break]]
+name = "hand: a weapon in the hand digs"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (item.Group == ItemGroup.Weapon)"
+new = "if (item.Group != item.Group)"
+
+[[break]]
+name = "hand: a hold stops at the first Block"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "(!pressed && !repeat)"
+new = "!pressed"
+
+[[break]]
+name = "hand: a push comes too soon"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "PushSeconds = 0.16"
+new = "PushSeconds = 0.14"
+
+[[break]]
+name = "hand: only the first push takes time"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "sincePlacement = 0;"
+new = "sincePlacement = PushSeconds;"
+
+[[break]]
+name = "hand: a new press waits for the last push"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "pressed ? PushSeconds : sincePlacement + seconds"
+new = "sincePlacement + seconds"
+
+[[break]]
+name = "hand: a loose wall does not go up"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (item.Wall != WallKind.None)"
+new = "if (item.Wall == WallKind.Stone)"
+
+[[break]]
+name = "hand: a refusal repeats while held"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "return pressed ? Why : Refusal.None;"
+new = "return Why;"
+
+[[break]]
+name = "hand: no push on placing"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Action = Deed.Place;"
+new = "Action = Deed.None;"
+
+[[break]]
+name = "hand: no push on taking back"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "or Deed.TakeBack ? Target : null;"
+new = "? Target : null;"
+
+[[break]]
+name = "hand: picking gives no push"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Deed.Place or Deed.Pick or Deed.TakeBack"
+new = "Deed.Place or Deed.TakeBack"
+
+[[break]]
+name = "hand: the hand always shows the pick"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Action = deed;\n            Duration = takes;"
+new = "Action = Deed.Dig;\n            Duration = takes;"
+
+[[break]]
+name = "hand: the picture times only the aimed Block"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Duration = takes;"
+new = "Duration = deed == Deed.Dig ? SwingAt(spot) : takes;"
+
+[[break]]
+name = "hand: the last blow is gone too soon"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Progress = Math.Min(1, worked / takes);"
+new = "Progress = worked >= takes ? 0 : worked / takes;"
+
+[[break]]
+name = "hand: the hand goes on past the last blow"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Action = Deed.None;\n            Progress = Duration = 0;"
+new = "Progress = 0;"
+
+[[break]]
+name = "hand: the empty hand digs the last Block back up"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (placing && thing == null && Held != Bag.ToolPlace)"
+new = "if (placing && thing == null && Held == Bag.ToolPlace)"
+
+[[break]]
+name = "hand: the same place is asked again after the Host said no"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Why = guest.RefusedAt(spot);"
+new = "Why = Refusal.None;"
+
+[[break]]
+name = "hand: a new press still remembers what was refused"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "guest.EndPlacing();"
+new = "{ }"
