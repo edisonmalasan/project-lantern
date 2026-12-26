@@ -43,7 +43,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(159, Ground), BlockShape.Full, reed.Body, Nobody), "their own PC sees room");
             Play(1);
 
-            CollectionAssert.AreEqual(new[] { Refusal.Taken }, said);
+            // Where something stands no Block goes: that is what the Host says.
+            CollectionAssert.AreEqual(new[] { Refusal.Protected }, said);
         }
     }
 }
