@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports, Motion = node ? require('./lantern-motion.js') : root.LanternMotion, Mask = node ? require('./mask-art.js') : root.LanternMask, { WHO } = node ? require('./lantern-art.js') : root.LanternArt;
-  const { POSE, knee, ducked, topOf, leaning, placed, FIRE, STIRS } = Mask, TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
+  const { BEND, POSE, knee, ducked, topOf, leaning, placed, FIRE, STIRS } = Mask, TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
 
   // ---------------------------------------------------------------- Moves
   /** The moves of one player. Heads are turned less than the lamps were: the face looks where it goes. */
@@ -72,7 +72,7 @@
       let need = this.struck < F.hitFor ? F.hit * (1 - this.struck / F.hitFor) : 0; if (roof) for (; need < 1; need += 0.1) { const q = at(need); if (topOf(this.shape, q.h, q.flow.map(f => [f[0], f[1] - body.head]), body.head, cx, cy, this.tongues, this.own) + 3 <= roof) break; }
       need = Math.min(1, need); this.low = need > this.low ? Math.min(need, this.low + dt / F.down) : Math.max(need, this.low - dt / F.up); const fire = at(this.low);
       this.shed(dt, fire, body.head);
-      const eyes = body.eyes ?? 'open'; this.pose = { ...body, strips, flat: true, eyes: eyes === 'open' && (this.burn + 1.3 * this.seed) % F.blinkEvery < F.blinkFor ? 'soft' : eyes };
+      const eyes = body.eyes ?? 'open'; this.pose = { ...body, strips, flat: true, bend: BEND, eyes: eyes === 'open' && (this.burn + 1.3 * this.seed) % F.blinkEvery < F.blinkFor ? 'soft' : eyes };
       return { ...this.pose, h: fire.h, flow: fire.flow, own: this.own, loose: this.sparks.map(s => [s.x, s.y, 4.6 * (1 - (s.age / F.sparkFor) ** 2), s.turn]) };
     }
 

@@ -154,18 +154,20 @@
   // The hole of an eye at its place in the mask, so that both holes look at the same ember.
   const moved = (x, k) => EYE.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, a, b) => `${n(x + a * k)} ${n(EYES.y + b * 1.15)}`);
   /** The plate alone. out: a Ghost's, with a pale thin edge. Two flat metals: the light one above and in front, the dark one below and round the eyes; one bright edge, broader where the light falls. */
-  function plate(who, out) {
-    const m = MASK[who], M = TONE[who].metal, rim = out ? PALE : M[0], hole = (x, s) => g(p(EYE, '#05070c'), `translate(${x} ${EYES.y}) scale(${s * 1.95} 1.62)`);
+  function plate(who, out, hue = who) {
+    const m = MASK[who], M = TONE[hue].metal, rim = out ? PALE : M[0], hole = (x, s) => g(p(EYE, '#05070c'), `translate(${x} ${EYES.y}) scale(${s * 1.95} 1.62)`);
     return (who === 'glim' ? inked(face, 1.6, 1) + p(face, '#0a0f1c') : '') + inked(m.d, 2, 1.7) + g(p(m.d, rim, `stroke="${rim}" stroke-width="0.4"`), '', out ? 'opacity="0.7"' : '') + g(p(m.d, blend(M[2], M[3], 0.45), `stroke="${M[3]}" stroke-width="${out ? 2.2 : 0.6}"`), inset(who)) + (out ? '' : p(BROW_LIGHT[who], blend(M[1], M[2], 0.35))) + (out ? g(m.marks(PALE), '', 'opacity="0.35"') : m.marks(M[0]) + EYES.x.map((x, i) => hole(x, i ? 1 : -1)).join(''));
   }
-  /** One pair of eyes, at its place in every mask: open, wide, fierce, soft, hurt, or out for a Ghost; then ember says how strongly the ember behind shines through, 0 to 1. */
-  function eyesOf(who, eyes = 'open', ember = 0) {
-    const w = WHO[who], pair = (d, paint, extra) => EYES.x.map((x, i) => g(p(d, paint, extra), `translate(${x} ${EYES.y}) scale(${i ? 1 : -1} 1)`)).join(''), shine = () => EYES.x.map(x => glow(x, EYES.y, 8, w.colour, 0.5)).join('');
-    if (eyes === 'out') { const id = uid('m'); return EYES.x.map((x, i) => g(p(EYE, '#05070c'), `translate(${x} ${EYES.y}) scale(${(i ? 1 : -1) * 1.75} 1.5)`)).join('') + `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="2.9" cy="-12" r="17"><stop offset="0" stop-color="${TONE[who].flame[1]}" stop-opacity="${n(0.5 + 0.5 * ember)}"/><stop offset="1" stop-color="${TONE[who].flame[3]}" stop-opacity="${n(0.3 + 0.5 * ember)}"/></radialGradient>` + EYES.x.map((x, i) => `<path d="${moved(x, i ? 1.2 : -1.2)}" fill="url(#${id})"/>`).join(''); }
+  /** One pair of eyes, at its place in every mask: open, wide, fierce, soft, hurt, or out for a Ghost, which is dark with a coal in it; then ember says how strongly the ember behind shines through, 0 to 1. hue: whose colour. */
+  function eyesOf(who, eyes = 'open', ember = 0, hue = who) {
+    const w = WHO[hue], pair = (d, paint, extra) => EYES.x.map((x, i) => g(p(d, paint, extra), `translate(${x} ${EYES.y}) scale(${i ? 1 : -1} 1)`)).join(''), shine = () => EYES.x.map(x => glow(x, EYES.y, 8, w.colour, 0.5)).join('');
+    if (eyes === 'out') return eyesOf(who, 'dark', 0, hue) + eyesOf(who, 'coal', ember, hue);
+    if (eyes === 'dark') return EYES.x.map((x, i) => g(p(EYE, '#05070c'), `translate(${x} ${EYES.y}) scale(${(i ? 1 : -1) * 1.75} 1.5)`)).join('');
+    if (eyes === 'coal') { const id = uid('m'); return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="2.9" cy="-12" r="17"><stop offset="0" stop-color="${TONE[hue].flame[1]}" stop-opacity="${n(0.5 + 0.5 * ember)}"/><stop offset="1" stop-color="${TONE[hue].flame[3]}" stop-opacity="${n(0.3 + 0.5 * ember)}"/></radialGradient>` + EYES.x.map((x, i) => `<path d="${moved(x, i ? 1.2 : -1.2)}" fill="url(#${id})"/>`).join(''); }
     if (eyes !== 'open') return pair(LOOK[eyes], '#05070c', 'stroke="#05070c" stroke-width="5.4" stroke-linejoin="round"') + shine() + pair(LOOK[eyes], w.flame[0]);
     return shine() + EYES.x.map((x, i) => g(p(EYE, w.flame[0]), `translate(${x} ${EYES.y}) scale(${n((i ? 1 : -1) * 1.16 * (i ? 0.95 : 1))} 1.12)`)).join('');
   }
-  const mask = (who, eyes = 'open', ember = 0) => plate(who, eyes === 'out') + eyesOf(who, eyes, ember);
+  const mask = (who, eyes = 'open', ember = 0, hue = who) => plate(who, eyes === 'out', hue) + eyesOf(who, eyes, ember, hue);
   // How much smaller the metal inside the bright edge is, so that the edge is about 2.4 wide all round.
   const inset = who => { const [cx, cy, sx, sy] = { wick: [1.7, -19, 0.862, 0.888], reed: [2.3, -21, 0.83, 0.905], tallow: [2.5, -18, 0.905, 0.87], glim: [0.4, -20.5, 0.905, 0.85] }[who]; return `translate(${n(cx - 0.5)} ${n(cy + 0.4)}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`; };
 
@@ -184,23 +186,25 @@
   }
 
   // ---------------------------------------------------------------- Hands
+  /** A loose end of thread: its dark edge first, or it is lost in front of snow. */
+  const loose = d => line(d, INK, 5) + line(d, C.thread, 2.9) + line(d, C.threadCore, 1.6);
   const PALM = 'M-4.8 -3.2C-1.8 -6.4 5.8 -6 12 0.8C6.8 5.2 -1 6.4 -4.8 3.2Z', THUMB = 'M-1.6 2C2.6 3 5.4 5.4 6.6 9.6C2 9.2 -2.4 6.4 -4 2.6Z';
   const HAND = {
     open: t => inked(THUMB, 1.2, 0.6) + inked(PALM, 1.3, 1) + p(THUMB, blend(t.skin, t.shade, 0.55)) + p(PALM, t.skin) + p('M-3 -3C0 -5 5.4 -4.4 10 -0.2C5.6 0 0.6 -1.4 -3 -3Z', t.hot),
-    pinch: t => { const under = 'M-2.6 2.4C-0.6 7.6 6.6 8 11 1.4C7 3 2.4 2 -1 -0.4Z'; return inked(under, 1.2, 0.6) + inked(PALM, 1.3, 1) + p(under, blend(t.skin, t.shade, 0.55)) + p(PALM, t.skin) + p('M-3 -3C0 -5 5.4 -4.4 10 -0.2C5.6 0 0.6 -1.4 -3 -3Z', t.hot); },
+    pinch: t => { const under = 'M-2.6 2.4C-0.6 7.6 6.6 8 11 1.4C7 3 2.4 2 -1 -0.4Z'; return inked(under, 1.2, 0.6) + inked(PALM, 1.3, 1) + p(under, blend(t.skin, t.shade, 0.55)) + p(PALM, t.skin) + p('M-3 -3C0 -5 5.4 -4.4 10 -0.2C5.6 0 0.6 -1.4 -3 -3Z', t.hot) + loose('M11 1C21 -9 27 5 19 9C10 13 7 24 16 29C22 32 26 27 24 23'); },
     grip: t => { const fist = 'M-6.4 -3.6C-3.8 -7.4 4 -7.4 6.4 -3.6C7.8 -0.4 7 4.7 3.6 6.4C0.6 7.4 -3.6 7 -5.8 4.7C-7.7 2.1 -7.7 -1.3 -6.4 -3.6Z'; return inked(fist, 1.4, 1) + p(fist, t.skin) + p('M-6.6 0.6C-3 3.4 2.6 3.6 6.8 0C7 3.4 5.6 5.6 3.6 6.4C0.6 7.4 -3.6 7 -5.8 4.7C-6.5 3.6 -6.8 2 -6.6 0.6Z', blend(t.skin, t.shade, 0.6)) + p('M-5 -3.6C-2.6 -6.4 3 -6.4 5.2 -3.4C2 -2.6 -2 -2.6 -5 -3.6Z', t.hot); }
   };
-  /** A loose end of thread: its dark edge first, or it is lost in front of snow. */
-  const loose = d => line(d, INK, 5) + line(d, C.thread, 2.9) + line(d, C.threadCore, 1.6);
   /** A slim dark arm that turns to fire towards the hand. */
   function arm(who, s, e, h, kind, turn, shine) {
-    const t = TONE[who], id = uid('a'), seg = (a, b, c, w) => line(`M${n(a[0])} ${n(a[1])}L${n(b[0])} ${n(b[1])}`, c, w);
-    return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n(e[0])}" y1="${n(e[1])}" x2="${n(h[0])}" y2="${n(h[1])}"><stop offset="0.1" stop-color="#10151f"/><stop offset="0.62" stop-color="${t.shade}"/><stop offset="1" stop-color="${t.skin}"/></linearGradient>` +
-      seg(s, e, INK, 7) + seg(e, h, INK, 7) + seg(s, e, '#10151f', 4.4) + seg(e, h, `url(#${id})`, 3.8) + line(`M${n(s[0] + 1)} ${n(s[1] - 1.4)}L${n(e[0] + 0.6)} ${n(e[1] - 1.4)}`, WHO[who].line, 0.9, 'opacity="0.5"') + glow(h[0], h[1], 19, WHO[who].colour, 0.75 * shine) +
-      g(HAND[kind](t) + (kind === 'pinch' ? loose('M11 1C21 -9 27 5 19 9C10 13 7 24 16 29C22 32 26 27 24 23') : ''), `translate(${n(h[0])} ${n(h[1])}) rotate(${n(turn)})`);
+    return upperArm(who, s, e) + foreArm(who, e, h) + glow(h[0], h[1], 19, WHO[who].colour, 0.75 * shine) + g(HAND[kind](TONE[who]), `translate(${n(h[0])} ${n(h[1])}) rotate(${n(turn)})`);
   }
+  const part = (a, b, c, w) => line(`M${n(a[0])} ${n(a[1])}L${n(b[0])} ${n(b[1])}`, c, w);
+  function upperArm(who, s, e) { return part(s, e, INK, 7) + part(s, e, '#10151f', 4.4); }
+  function foreArm(who, e, h) { const t = TONE[who], id = uid('a'); return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n(e[0])}" y1="${n(e[1])}" x2="${n(h[0])}" y2="${n(h[1])}"><stop offset="0.1" stop-color="#10151f"/><stop offset="0.62" stop-color="${t.shade}"/><stop offset="1" stop-color="${t.skin}"/></linearGradient>` + part(e, h, INK, 7) + part(e, h, `url(#${id})`, 3.8); }
 
   // ---------------------------------------------------------------- Coat and blade
+  const BEND = -4; // How much a panel is bent when it moves: always the same, because it is one picture.
+  const neck = () => p('M-7 -8H9L10 3H-9Z', INK);
   /**
    * One panel of a coat, hinged at the collar. Cut and size as in lantern-art.js. Two flat cloths and no line between them: the back half of each panel lies in a shadow nearly as dark as the ink,
    * so the shadows of neighbours run together into one dark. rank: 0 at the back, 1 in the middle, 2 in front.
@@ -257,15 +261,15 @@
   function under(shape, h, flow, turn, cx, cy, roof, tongues = 4) {
     for (let k = 0; ; k += 0.05) { const e = Math.min(1, k), { h: at, flow: wind } = ducked(h, flow ?? [0, 186], turn, e), top = topOf(shape, at, wind, turn, cx, cy, tongues); if (top + 2 <= roof || e >= 1) return { h: at, flow: wind, top, fits: top + 2 <= roof }; }
   }
-  /** who, pose, h: how high the flame is, from 0.45 to 1. roof: how high above the feet solid rock begins, in the units of the drawing. worn: 'plate' or 'hat'. weapon: its name, or null. flame, tongues, sparks: see fire. glow: how strong the soft light round it is: 0.3 in the dark, a quarter of that by day. only: 'flame', 'mask', or 'body' for one of the three. */
+  /** who, hue (whose colour, if not their own), pose, h: how high the flame is, from 0.45 to 1. roof: how high above the feet solid rock begins, in the units of the drawing. worn: 'plate' or 'hat'. weapon: its name, or null. flame, tongues, sparks: see fire. glow: how strong the soft light round it is: 0.3 in the dark, a quarter of that by day. only: 'flame', 'mask', or 'body' for one of the three. */
   function player(o) {
-    const who = o.who, w = WHO[who], b = typeof o.pose === 'object' ? o.pose : POSE[o.pose ?? 'idle'], shine = (o.glow ?? 0.3) / 0.3, hipY = -(w.hip + (b.lift ?? 0) - (b.crouch < 1 ? b.crouch * w.hip : b.crouch ?? 0)), [cx, cy] = at(0, hipY, 180 - b.lean, w.body), [sx, sy] = at(0, hipY, 180 - b.lean, w.body - 7);
-    const hand = (i, dx) => { const s = [sx + dx, sy], e = at(...s, b.arms[i][0], 19), h = at(...e, b.arms[i][1], 19), kind = b.hands[i]; return { h, art: arm(who, s, e, h, kind, b.turn?.[i] ?? (kind === 'grip' && i && b.weapon != null ? 90 - b.weapon : Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI), shine) }; }, back = hand(0, -4), front = hand(1, 5);
+    const who = o.who, hue = o.hue ?? who, w = { ...WHO[hue], cut: WHO[who].cut, hip: WHO[who].hip, body: WHO[who].body }, b = typeof o.pose === 'object' ? o.pose : POSE[o.pose ?? 'idle'], shine = (o.glow ?? 0.3) / 0.3, hipY = -(w.hip + (b.lift ?? 0) - (b.crouch < 1 ? b.crouch * w.hip : b.crouch ?? 0)), [cx, cy] = at(0, hipY, 180 - b.lean, w.body), [sx, sy] = at(0, hipY, 180 - b.lean, w.body - 7);
+    const hand = (i, dx) => { const s = [sx + dx, sy], e = at(...s, b.arms[i][0], 19), h = at(...e, b.arms[i][1], 19), kind = b.hands[i]; return { h, art: arm(hue, s, e, h, kind, b.turn?.[i] ?? (kind === 'grip' && i && b.weapon != null ? 90 - b.weapon : Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI), shine) }; }, back = hand(0, -4), front = hand(1, 5);
     const piece = (i, rank) => g(panel(b.strips[i] * (b.flat ? 1 : w.cut.spread), w.cut.lengths[i], b.bend, w, rank), `translate(${n(cx + (i - 2) * w.cut.gap)} ${n(cy + 4)})`), leg = (x, a) => { const k = at(x, hipY, a[0], w.hip * 0.48), f = at(...k, a[1], w.hip * 0.52); return limb(x, hipY, ...k, 4, 2.7, w) + limb(...k, ...f, 2.8, 1.5, w) + g(foot(w), `translate(${n(f[0])} ${n(f[1])}) rotate(${a[2] ?? 0})`); };
     const legs = b.legs || [-3, 4].map((x, i) => knee(x, -hipY, b.feet[i], w.hip * 0.48, w.hip * 0.52));
     let high = (o.h ?? 1) * (b.duck ?? 1), one = q => [q[0], q[1] - b.head], flow = b.flow && (Array.isArray(b.flow[0]) ? b.flow.map(one) : one(b.flow)); if (b.duck) high = Math.max(0.45, high); if (o.roof) ({ h: high, flow } = under(o.flame ?? who, high, flow, b.head, cx, cy, o.roof, o.tongues));
     const head = inner => g(inner, `translate(${n(cx)} ${n(cy)}) rotate(${b.head})`), weapon = o.weapon === null || b.weapon == null ? '' : g(o.weapon && o.weapon !== 'blade' ? WEAPON[o.weapon]() : blade(), `translate(${n(front.h[0])} ${n(front.h[1])}) rotate(${n(90 - b.weapon)})`);
-    const flame = (o.glow === 0 ? '' : head(glow(-4, -34, 92, w.colour, o.glow ?? 0.3))) + head(fire(who, high, { shape: o.flame, tongues: o.tongues, sparks: o.sparks, flow, own: b.own, loose: b.loose })), face = head(mask(who, o.eyes ?? b.eyes) + (o.worn === 'plate' ? browPlate(who) : o.worn === 'hat' ? hat(who) : '')), body = piece(0, 0) + piece(4, 0) + leg(-3, legs[0]) + leg(4, legs[1]) + taper(cx, cy + 2, 0, hipY, 7.5, 6, INK) + piece(1, 1) + piece(3, 1) + piece(2, 2) + back.art + weapon + front.art + g(cape(w), `translate(${n(cx)} ${n(cy)}) rotate(${n(b.lean * 0.92)})`) + head(p('M-7 -8H9L10 3H-9Z', INK));
+    const flame = (o.glow === 0 ? '' : head(glow(-4, -34, 92, w.colour, o.glow ?? 0.3))) + head(fire(hue, high, { shape: o.flame ?? who, tongues: o.tongues, sparks: o.sparks, flow, own: b.own, loose: b.loose })), face = head(mask(who, o.eyes ?? b.eyes, 0, hue) + (o.worn === 'plate' ? browPlate(who) : o.worn === 'hat' ? hat(who) : '')), body = piece(0, 0) + piece(4, 0) + leg(-3, legs[0]) + leg(4, legs[1]) + taper(cx, cy + 2, 0, hipY, 7.5, 6, INK) + piece(1, 1) + piece(3, 1) + piece(2, 2) + back.art + weapon + front.art + g(cape(w), `translate(${n(cx)} ${n(cy)}) rotate(${n(b.lean * 0.92)})`) + head(neck());
     return o.only === 'flame' ? flame : o.only === 'mask' ? face : o.only === 'body' ? body : flame + body + face;
   }
 
@@ -293,7 +297,7 @@
   // How far the tip of a stretched hand is from the shoulder: the two parts of the arm and the hand.
   const REACH = 19 + 19 + 12;
 
-  const api = { ROOTS, REACH, TONE, FIRE, STIRS, MASK, HAND, POSE, EYES, LOOK, WIDTH, PALE, fire, tongue, tongueLine, tongueFill, core, sparkOf, leaning, setAs, placed, mask, plate, eyesOf, browPlate, hat, arm, loose, panel, cape, blade, smokeInk, smokePale, vapour, player, ghost, headAt, handAt, handsOf, knee, ducked, under, topOf };
+  const api = { ROOTS, REACH, TONE, FIRE, STIRS, MASK, HAND, POSE, EYES, LOOK, WIDTH, PALE, fire, tongue, tongueLine, tongueFill, core, sparkOf, leaning, setAs, placed, mask, plate, eyesOf, browPlate, hat, arm, upperArm, foreArm, loose, BEND, neck, panel, cape, blade, SPARK, smokeInk, smokePale, vapour, player, ghost, headAt, handAt, handsOf, knee, ducked, under, topOf };
   root.LanternMask = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
