@@ -28,7 +28,7 @@ const LINE = [[-10, 675], [430, 675], [584, 829], [738, 829], [738, 752], [1739,
 export const surface = x => { for (let i = 0; i + 1 < LINE.length; i++) { const [a, b] = LINE[i], [c, d] = LINE[i + 1]; if (x >= a && x < c) return b + (d - b) * (x - a) / (c - a); } return 752; };
 const slope = x => x > 430 && x < 584 || x > 2278 && x < 2355 ? 45 : 0;
 const STEPS = [738, 1739]; // Here the ground goes straight up by one Block, to the right.
-const PLACE = { gulp: 915, player: 1140, lamp: 1330, stall: 1530, oak: 1990 };
+export const PLACE = { gulp: 915, player: 1140, lamp: 1330, stall: 1530, oak: 1990 };
 
 // ---------------------------------------------------------------- Parts
 const sheets = {};
@@ -222,7 +222,7 @@ function player() {
 // ---------------------------------------------------------------- Light (sandbox/look.md, "How bright a picture is shown"; the Meadow's daylight from lands-look.md)
 const SUN = [.86, .86, .80], DIM = [.27, .37, .50], BULB = [1.21, .97, .73], NONE = [.096, .102, .102], LAMPS = [[PLACE.lamp, 699, 480], [PLACE.stall - 62, 640, 400]];
 /** What falls on every second pixel of the screen. */
-function lighting(night, cam, into) {
+export function lighting(night, cam, into) {
   const day = mix3(SUN, DIM, night), w = W / 2, field = (c, m, k) => mix(NONE[k], 1.25 * c[k], m * m); into ??= new Float32Array(w * H / 2 * 3);
   for (let y = 0; y < H / 2; y++) for (let x = 0; x < w; x++) { const X = x * 2 + 1 + cam, Y = y * 2 + 1; let l = 0; for (const [a, b, far] of LAMPS) l = Math.max(l, 1 - Math.hypot(X - a, Y - b) / far); l = clamp(l * mix(.75, 1, night)); const d = (.95 - .16 * (1 - bell(X - PLACE.player, 0, 520)) + .05 * Math.cos((X - Y * .76) / 107)) * mix(1, .8, night), dg = field(day, d, 1) ** 4, lg = field(BULB, l, 1) ** 4, s = lg / (dg + lg), i = (y * w + x) * 3; for (let k = 0; k < 3; k++) into[i + k] = mix(field(day, d, k), field(BULB, l, k), s); }
   return into;

@@ -147,3 +147,17 @@ The first trial at a uniform 670 sheet pixels per Block drew about 161 × 87 px.
 The Art Director confirmed the cut, colours and even feet. The jaws and handle on one side and the saw grip and teeth on the other distinguish this from a Table in both lights. The independent scan at the original scale reached 8.41 from Snare with the warm lamp at full strength included.
 
 **Use the narrower placement everywhere.** At the original 670 px per Block on both axes, two adjacent benches share six screen columns of their top boards. At 700 horizontally and 670 vertically, both the review and my snapped pair showed zero shared columns at half alpha. This leaves a bench the same size when its neighbour appears. The Art Director measured a minimum of 8.37 at this scale. No colour change needed.
+
+## Flattened by script
+
+By the Artist, 2026-12-26. **The Art Director passed it the same day: pass 2, with the painted Meadow. Nothing here has run in Unity.** Lamp, Scrap heap and Workbench as [style.md](style.md#the-first-five-minutes) asks for them after decision 74: few large shapes, one shadow, one light, no grain and no bevels.
+
+![Before and now, and in the painted Meadow](pictures/flat-objects.png)
+
+- **[flat-objects.mjs](tools/flat-objects.mjs)** draws them at the places of the three paintings, in the paintings' own pixels. Size, foot, names and boxes stay as they were, so nothing changes for whoever uses [objects.png](art/first-world/objects.png).
+- **Lamp:** the painting's outline is the mask. Enamel, brass and glass have one shadow each, the glass one glint. The chips are gone. The flame is still the painted one.
+- **Scrap heap:** outlines of both metals from the painting. Both bends, the punched hole and the cog's hole are kept. The grass is the painted one in two greens of our [turf](turf.md), darker. The nail stays, and so does the taken state.
+- **Workbench:** built from simple shapes at the painting's anchors. One shadow under the board, one edge on the saw. The gap between the jaws is open, and two benches side by side still do not overlap.
+- **Colours of dangers,** by the pixels in the file: lamp 15.41, Scrap heap 14.60, Workbench 16.60 from Snare. The limit is 8. The two Meadow views in the picture, by day and in the Dim, come to 9.8.
+
+Again: `node docs/design-system/tools/first-world.mjs objects`, then `… flat` for the picture.
