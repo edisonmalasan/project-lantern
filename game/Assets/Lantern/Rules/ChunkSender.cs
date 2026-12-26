@@ -21,8 +21,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The most that is saved up while nothing is sent, so that no burst follows a pause. A quarter of a second of
-        /// sending: whoever asks four times a second gets the whole rate. The Blocks of a Chunk are at most about 6,200
-        /// bytes, but a room full of chests may be more than this. Such a Chunk goes as soon as all this is saved up, and
+        /// sending: whoever asks four times a second gets the whole rate. A painted Chunk may take about 8,200
+        /// bytes, and a room full of chests even more. Such a Chunk goes as soon as all this is saved up, and
         /// what it takes too much is paid back before the next one. But for those, no second has more than 40,192 bytes.
         /// </summary>
         private const int MostSaved = 8_192;

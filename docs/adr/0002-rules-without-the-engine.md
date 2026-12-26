@@ -32,7 +32,7 @@ A `World` is read and changed at a `Spot`. Outside it is Frame, which nobody can
 
 A `Block` is changed only through what can happen to it: `Dug`, `Placed`, `Turned` (by an evil) and `Switched` (by a machine). Each keeps what it does not name, so nobody forgets by accident that a player built it.
 
-A packed Chunk has six bytes for each Block: kind 2, wall 2, shape 1, marks 1. Four of the eight mark bits are free, and a new one needs no new format, only the next number in `Saves.KnownKinds` (below). Liquids will be version 2, with version 1 still read as "no liquid". How a Block lies in memory may change at any time without touching a saved World.
+A packed Chunk has eight bytes for each Spot in version 2. Kind and wall take two each. Shape, marks, Block paint and wall paint take one each. Version 1 has only the first six and opens without paint. Four of the eight mark bits are free, and a new one needs no new format, only the next number in `Saves.KnownKinds` (below). In a paint byte five bits are the colour, two are kept for coatings, one is free. Liquids will be version 3, with versions 1 and 2 still read as "no liquid". How a Block lies in memory may change at any time without touching a saved World.
 
 ## Saved files
 

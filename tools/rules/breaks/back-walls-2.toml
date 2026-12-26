@@ -364,7 +364,8 @@ new = ''
 name = "the ground comes back with the wall that is a thing by now"
 file = "game/Assets/Lantern/Rules/BossGround.cs"
 old = '''
-                    before[spot] = before[spot].Walled(hung);
+                    if (hung == WallKind.None)
+                        before[spot] = before[spot].Walled(hung);
 '''
 new = ''
 
@@ -372,7 +373,7 @@ new = ''
 name = "a natural wall stays away"
 file = "game/Assets/Lantern/Rules/BossGround.cs"
 old = '''
-                    world[spot] = world[spot].Walled(hung);
+                    world[spot] = world[spot].Walled(hung).WallPainted(before[spot].WallPaint);
 '''
 new = ''
 
@@ -380,11 +381,11 @@ new = ''
 name = "nobody hears that the wall is back"
 file = "game/Assets/Lantern/Rules/BossGround.cs"
 old = '''
-                    world[spot] = world[spot].Walled(hung);
+                    world[spot] = world[spot].Walled(hung).WallPainted(before[spot].WallPaint);
                     changed.Add(spot);
 '''
 new = '''
-                    world[spot] = world[spot].Walled(hung);
+                    world[spot] = world[spot].Walled(hung).WallPainted(before[spot].WallPaint);
 '''
 
 [[break]]

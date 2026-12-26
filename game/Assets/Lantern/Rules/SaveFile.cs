@@ -31,6 +31,7 @@ namespace Lantern.Rules
     /// Version 10 has, in a World, who lives in which room. Nobody does in older ones.
     /// ResidentVersion appends the Residents and their last completed steps. Older Worlds use the Plan and objects.
     /// Version 12 adds unexpired personal chests. Older Worlds have none.
+    /// PaintVersion adds two colours to each Spot, including a boss's ground, and open pots after a character's coins.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -38,7 +39,8 @@ namespace Lantern.Rules
         private const uint Mark = 0x4E544E4C; // "LNTN"
         private const byte ResidentVersion = 11;
         private const byte PersonalVersion = 12;
-        private const byte Version = PersonalVersion;
+        private const byte PaintVersion = 13;
+        private const byte Version = PaintVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -139,6 +141,7 @@ namespace Lantern.Rules
             WritePart(writer, character.Gifts.Pack());
             WritePart(writer, character.Owed.Pack());
             writer.Write(character.Coins);
+            character.PaintPots.Write(writer);
             Write(writer, character.Face);
             return bytes.ToArray();
         }
@@ -285,6 +288,8 @@ namespace Lantern.Rules
                     character.Owed.Unpack(ReadPart(reader));
                     character.Coins = reader.ReadInt32();
                 }
+                if (version >= PaintVersion)
+                    character.PaintPots.Read(reader);
                 if (version >= 9)
                     character.Face = ReadFace(reader);
                 if (kinds < WithHammers)
@@ -300,7 +305,9 @@ namespace Lantern.Rules
                 byte[] part = ReadPart(reader);
                 if (world.Unpack(part) != world.ChunkAt(i))
                     throw new InvalidDataException($"{world.ChunkAt(i)} is not where it should be.");
-                saved.Packed.Remember(i, world.VersionAt(i), part);
+                // A version 1 Chunk must be rewritten even when nobody changes it before the next save.
+                if (part[0] == PackedChunk.Version)
+                    saved.Packed.Remember(i, world.VersionAt(i), part);
             }
             if (version >= 2)
                 saved.Visits.Read(reader);
@@ -337,7 +344,7 @@ namespace Lantern.Rules
             {
                 saved.Clock.StartAt(reader.ReadDouble());
                 saved.Bosses.Unpack(ReadPart(reader));
-                saved.Bosses.ReadGrounds(reader, world, saved.Objects, saved.Loose);
+                saved.Bosses.ReadGrounds(reader, world, saved.Objects, saved.Loose, version >= PaintVersion);
             }
             if (version >= 8)
                 saved.Bosses.ReadToStand(reader, world, saved.Objects, saved.Loose);

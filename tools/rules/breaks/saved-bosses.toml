@@ -160,8 +160,8 @@ new = ''
 [[break]]
 name = "a Spot is there twice"
 file = "game/Assets/Lantern/Rules/WorldBosses.cs"
-old = '!before.TryAdd(spot, new Block(kind, shape, wall, marks))'
-new = 'before.TryAdd(spot, new Block(kind, shape, wall, marks)) && false'
+old = '!before.TryAdd(spot, new Block(kind, shape, wall, marks, paint, wallPaint))'
+new = 'before.TryAdd(spot, new Block(kind, shape, wall, marks, paint, wallPaint)) && false'
 
 [[break]]
 name = "the ground of a boss is there twice"

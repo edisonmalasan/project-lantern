@@ -88,7 +88,7 @@ namespace Lantern.Rules
         Hurry = 3
     }
 
-    /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
+    /// <summary>Eight bytes at one Spot, including the separate colours of the Block and the wall behind it.</summary>
     public readonly struct Block : IEquatable<Block>
     {
         internal const WallKind NewestWall = WallKind.BuiltGlass;
@@ -98,6 +98,8 @@ namespace Lantern.Rules
         public readonly BlockKind Kind;
         public readonly WallKind Wall;
         public readonly BlockShape Shape;
+        public readonly byte Paint, WallPaint;
+        public const byte LastColour = 27;
 
         /// <summary>1 and 2 are the sickness, 4 is switched off, 8 is placed. Saved like this.</summary>
         internal readonly byte Marks;
@@ -125,7 +127,7 @@ namespace Lantern.Rules
         public Block(BlockKind kind, BlockShape shape = BlockShape.Full, WallKind wall = WallKind.None)
             : this(kind, shape, wall, 0) { }
 
-        internal Block(BlockKind kind, BlockShape shape, WallKind wall, int marks)
+        internal Block(BlockKind kind, BlockShape shape, WallKind wall, int marks, byte paint = 0, byte wallPaint = 0)
         {
             // Air has a wall behind it and nothing else.
             bool air = kind == BlockKind.None;
@@ -133,33 +135,46 @@ namespace Lantern.Rules
             Shape = air ? BlockShape.Full : shape;
             Wall = wall;
             Marks = air ? (byte)0 : (byte)marks;
+            Paint = air ? (byte)0 : paint;
+            WallPaint = wall == WallKind.None ? (byte)0 : wallPaint;
         }
 
         // What can happen to a Block. Each gives the changed Block and keeps everything it does not name.
 
         /// <summary>Air, with the same wall behind it.</summary>
-        public Block Dug() => new Block(BlockKind.None, BlockShape.Full, Wall);
+        public Block Dug() => new Block(BlockKind.None, BlockShape.Full, Wall, 0, 0, WallPaint);
 
         /// <summary>A new Block that a player puts here, in front of the same wall.</summary>
-        public Block Placed(BlockKind kind, BlockShape shape = BlockShape.Full) => new Block(kind, shape, Wall, PlacedBit);
+        public Block Placed(BlockKind kind, BlockShape shape = BlockShape.Full) => new Block(kind, shape, Wall, PlacedBit, 0, WallPaint);
 
         /// <summary>The same Block turned by an evil, or healed with Sickness.None.</summary>
         public Block Turned(Sickness sickness) => sickness <= NewestSickness
-            ? new Block(Kind, Shape, Wall, Marks & ~SickBits | (int)sickness)
+            ? new Block(Kind, Shape, Wall, Marks & ~SickBits | (int)sickness, 0, WallPaint)
             : throw new ArgumentOutOfRangeException(nameof(sickness), sickness, "There is no such sickness.");
 
         /// <summary>The same Block switched off or on by a machine.</summary>
-        public Block Switched(bool off) => new Block(Kind, Shape, Wall, off ? Marks | OffBit : Marks & ~OffBit);
+        public Block Switched(bool off) => new Block(Kind, Shape, Wall, off ? Marks | OffBit : Marks & ~OffBit, Paint, WallPaint);
 
         /// <summary>The same Block in another shape. Air has none.</summary>
-        public Block Shaped(BlockShape shape) => new Block(Kind, shape, Wall, Marks);
+        public Block Shaped(BlockShape shape) => new Block(Kind, shape, Wall, Marks, Paint, WallPaint);
 
         /// <summary>The same Block or air with another wall behind it, or with none.</summary>
-        public Block Walled(WallKind wall) => new Block(Kind, Shape, wall, Marks);
+        public Block Walled(WallKind wall) => new Block(Kind, Shape, wall, Marks, Paint);
 
-        public bool Equals(Block other) => Kind == other.Kind && Wall == other.Wall && Shape == other.Shape && Marks == other.Marks;
+        internal Block InFrontOf(Block there) => new Block(Kind, Shape, there.Wall, Marks, Paint, there.WallPaint);
+
+        public Block Painted(byte colour) => colour <= LastColour
+            ? new Block(Kind, Shape, Wall, Marks, colour, WallPaint)
+            : throw new ArgumentOutOfRangeException(nameof(colour));
+
+        public Block WallPainted(byte colour) => colour <= LastColour
+            ? new Block(Kind, Shape, Wall, Marks, Paint, colour)
+            : throw new ArgumentOutOfRangeException(nameof(colour));
+
+        public bool Equals(Block other) => Kind == other.Kind && Wall == other.Wall && Shape == other.Shape && Marks == other.Marks
+            && Paint == other.Paint && WallPaint == other.WallPaint;
         public override bool Equals(object other) => other is Block block && Equals(block);
-        public override int GetHashCode() => HashCode.Combine(Kind, Wall, Shape, Marks);
+        public override int GetHashCode() => HashCode.Combine(Kind, Wall, Shape, Marks, Paint, WallPaint);
         public static bool operator ==(Block a, Block b) => a.Equals(b);
         public static bool operator !=(Block a, Block b) => !a.Equals(b);
         public override string ToString() => $"{Kind} {Shape}, wall {Wall}, sickness {Sickness}{(IsOff ? ", off" : "")}{(IsPlaced ? ", placed" : "")}";

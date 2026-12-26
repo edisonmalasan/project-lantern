@@ -31,7 +31,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 2. Game Designer: the spec and tickets of step 3
 
-**Branch:** `docs/step-3` (checked: no `step-3.md` or step-3 branch exists). **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
+**Status (2026-12-26, 08:24):** **Revised and ready for re-review** on `docs/step-3` (`1a67efde`, 8 commits pushed `[skip ci]`, compare `3ec5fe36..1a67efde`, only `docs/sandbox/step-3.md`; decision 75 and §2 unchanged; doc checker 0 errors). All 8 Lead findings addressed (`3D.1–5` before each land's weather; `3H.1` early, `3H.2–5` after `3A.2a` Dark Square, `2b` rare finds + second wick, `2c` twelve reachable flames; each `3A.5` chest paired on one Gear branch with its `3Q` weapon, Leaf Deep after `3i`; first four starts, Host queue, prices/shared tests, Windows branch names and `#26` measurement details clarified). **Waiting for:** **Lead Programmer** diff review (`3ec5fe36..1a67efde`), then **QA** testability review. Missing fight, Mob and reward numbers and actual `#26` measurements remain. Kept here until merged.
+
+**Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
 
 **Read:** [step-2.md](../sandbox/step-2.md) (match its exact structure), [roadmap.md](../sandbox/roadmap.md) (step 3: *"A full Small World, 2000 × 600, with a map, better metal and the first evil"*), [lands.md](../sandbox/lands.md) (Bad Orchard, Lampcaps, *Leaf Deep*, Wheelhouse), [bosses-and-their-weapons.md](../sandbox/bosses-and-their-weapons.md) (**The Last Bite**, Tall Goodnight, Neverback, Wrong Way Up, Old Rustle, plus the four step-2 mini bosses that get their fights from step 3), [living-world.md](../sandbox/living-world.md), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, cold iron, spare wicks, 4th slot, potions), [mob-numbers.md](../sandbox/mob-numbers.md), [coverage-user-list.md](../sandbox/coverage-user-list.md), and [terraria-features.md](../research/terraria-features.md) (present in the repo).
 
@@ -44,6 +46,26 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 5. **Checked against the user's list** — every line of `coverage-user-list.md` / `terraria-features.md` that belongs to step 3 mapped to a ticket, and any step-3 feature missing a line flagged for QA.
 
 **Done when** `docs/sandbox/step-3.md` has every section above, every link resolves, no step-3 row of `roadmap.md` or `coverage-user-list.md` is missed, and the branch is pushed for the Lead Programmer and QA to review.
+
+### Then: mend the plan of step 3 after the Lead's FAIL
+
+**Status (2026-12-26, 08:24):** **Done at `1a67efde` (`3ec5fe36..1a67efde`)** — waiting for Lead Programmer diff review, then QA testability review.
+
+**Branch:** `docs/step-3`, from its tip (3ec5fe36 or later: the Producer has changed section 2). **Reviewed by:** Lead Programmer (only the difference), then QA (whether every ticket can be tested). The line numbers are those of 3ec5fe36, `docs/sandbox/step-3.md`.
+
+**Blocks the merge:**
+
+1. **A circle** (lines 68, 71, 73, 93, 132–135): the Orchard, Lampcaps and Leaf Deep wait for all of 3D, and 3D.6 waits for those lands. Put 3D.1–5 first, then each land's weather with its land.
+2. **3H before its own need** (lines 90, 97, 132–134): 3H.1 stands apart; what depends on 3A.2 comes after it.
+3. **One chest given out twice** (lines 90, 106): 3A.5 and the 3Q that belongs to it are one branch, with one owner for each chest.
+4. **3A.2 is too large** (line 90): the Dark Square with its wick is one slice; the rare finds and the check that twelve flames can be reached are others.
+
+**In the same go:**
+
+5. The four first starts are right. Say with them: 3S.1 is a test only, with a Host and three Guests; 3f.1 is on marked stone, 3F.1 with the forge and materials there are, 3C.1 in a test cellar; 3f.1 and 3C.1 have rules files of their own, and calls in the Host are queued.
+6. Shared files (lines 142–146): add `Prices` and `PricesTests` beside `Item`; the common clock, `WorldHost.Tick`, and the tests of saves and messages.
+7. Branch names in words: `3f` and `3F` differ only in the case, and Windows takes them for one.
+8. What is measured (lines 154–157): 32 KB/s of Chunks for each Guest inside the 40 KB/s while loading (`technical-plan.md:56`); reversed digs side by side, and agreement one second after the last dig (`technical-plan.md:134`); a person's verdict on whether digging feels instant; both kinds of collider in the same run (`technical-plan.md:28`). Four separate 5 × 5 areas do not fit into 400 × 120: use made-up areas or a larger test World. Times for saving and loading are written down, with no limit made up.
 
 ## 3. Level Designer: the places of step 3
 
@@ -105,16 +127,16 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Branch:** `docs/screens-step-3` (checked: no step-3 screens branch exists; `screens-two.md` covers step 2 and high-level future placeholders, not step 3's exact screens). **Reviewed by:** Game Designer (rules match), Writer Designer (wording when back).
 
-**Prerequisite for the Producer before sending:** move **UI/UX Designer** off empty `codex_3` to `codex`/`codex_2`.
+**Prerequisite for the Producer before sending:** none left. The thread is on `codex_2`, and Q3, Q4, Q6 and Q10 are decided as recommended (`docs/step-3` `3ec5fe36`, §2).
 
-**Read:** [screens-two.md](../sandbox/screens-two.md) (especially sections 1, 2, 3, 7 — build on it, do not repeat what is already settled), [roadmap.md](../sandbox/roadmap.md) (step 3), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, potions, spare wicks), [living-world.md](../sandbox/living-world.md) (Dot, Quests, happiness, great lamps), [world.md](../sandbox/world.md) (map, moon dial), and [words-step-2.md](../sandbox/words-step-2.md).
+**Read:** [screens-two.md](../sandbox/screens-two.md) (especially sections 1, 2, 3, 7 — build on it, do not repeat what is already settled), `docs/sandbox/step-3.md` (currently on `origin/docs/step-3` `1a67efde`, once merged — especially §2 Q3/Q4/Q6/Q10 and the Accessories/map/potions/Quests tickets), [roadmap.md](../sandbox/roadmap.md) (step 3), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, potions, spare wicks), [living-world.md](../sandbox/living-world.md) (Dot, Quests, happiness, great lamps), [world.md](../sandbox/world.md) (map, moon dial), and [words-step-2.md](../sandbox/words-step-2.md).
 
 **What to make:** add the step 3 screen sketches and exact keyboard + controller rules to `docs/sandbox/screens-two.md` (or a linked `docs/sandbox/screens-three.md` if `screens-two.md` is getting long), keeping all rules of `screens-two.md` (≥ 27 px text, never colour alone, four-corner focus frame, `python tools/screens_check.py` = 0 faults):
 
-1. **The full-screen World map (step 3):** not sketched anywhere yet. Show fog of war (unexplored vs explored), zoom/pan on mouse + controller, player/friend/boss/lamp/shrine/chest marks, pinning or pinging on the map, and how it fits 1920 × 1080 and 1280 × 720 without hiding a hit that closes it.
-2. **Accessories as step 3 ships them:** trim the 3-leaf Gear view in `screens-two.md` to what exists in step 3 (3 Accessory slots growing to 4 with a spare wick, Armour, tools — without step 4–8b saved sets, dyes, vanity, or Class Pins), including swap, duplicate refusal, and reading effects.
-3. **Potions and active effects (step 3):** quick-drink / buff key, the up-to-8 active effects strip (icons, remaining time, cancel on keyboard and controller), potion-wait timer, and what shows when no potion is in the bag.
-4. **Dot and Quests (step 3):** Dot's daily/repeatable Quest offer screen, active Quest card/reminder (separate from Crumb and Peg's step 2 one-offs), completion/reward panel, and refusal when a Quest is already active or bag is full. Also note Resident happiness and great-lamp status where it appears on a Resident's shop/door screen.
+1. **The full-screen World map (step 3):** not sketched anywhere yet. Show fog of war (unexplored vs explored), zoom/pan on mouse + controller, player/friend/boss/lamp/shrine/chest marks, owner pins on the map (per `step-3.md` Q3: full map and owner pins in step 3, shared light during Visits, 5 s after a hit before lamp travel; minimap and Long Thread wait for step 4), and how it fits 1920 × 1080 and 1280 × 720 without hiding a hit that closes it.
+2. **Accessories as step 3 ships them:** trim the 3-leaf Gear view in `screens-two.md` to what exists in step 3 (**3 Accessory slots growing to 4 after *The Last Bite* — a spare wick gives Light only, flagged by the Game Designer**; Armour, tools — without step 4–8b saved sets, dyes, vanity, or Class Pins), including swap, duplicate refusal, and reading effects.
+3. **Potions and active effects (step 3):** quick-drink / buff key, the active effects strip (icons, remaining time, cancel on keyboard and controller; per `step-3.md` Q4: two 5-minute timed potions, refresh same, warn and replace oldest on third), potion-wait timer, and what shows when no potion is in the bag.
+4. **Dot and Quests (step 3):** Dot's daily/repeatable Quest offer screen (per `step-3.md` Q6: feasible jobs only, no expiry, next Night saved at Bright), active Quest card/reminder (separate from Crumb and Peg's step 2 one-offs), completion/reward panel, and refusal when a Quest is already active or bag is full. Also note Resident happiness and great-lamp status where it appears on a Resident's shop/door screen.
 
 **Check:** run `python tools/screens_check.py` — 0 faults, no clashing keys. List every new quoted UI string at the end for the Writer.
 
@@ -126,7 +148,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 - *The Other Boot*, *Returned Post*, *Nobody Home* and *Stamp* are already searched and cleared in [names-checked.md](../sandbox/names-checked.md).
 - *House nail*, *Latchkey* and *Map letter* are plain English nouns (explicitly noted as plain words in `words-step-2.md`).
 
-Wake Marketing only after **Brief 2 (Game Designer, `step-3.md`)** or **Brief 8 (Writer)** introduces new non-plain names not already in `names-checked.md`.
+Wake Marketing only after **Brief 2 (`docs/step-3` `1a67efde`, once merged)** or **Brief 8 (Writer)** introduces new non-plain names not already in `names-checked.md`.
 
 ## 8. Writer Designer: remaining step 2 words
 

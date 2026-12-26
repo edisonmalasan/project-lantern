@@ -7,12 +7,12 @@ namespace Lantern.Rules
 {
     /// <summary>
     /// How a Chunk is written down, for sending and for saving:
-    /// version 1, width and height of the World, X and Y of the Chunk, the Blocks squeezed, and a check number.
-    /// Worlds are saved this way. To change it, write version 2 and go on reading version 1.
+    /// version, World size, Chunk coordinates, compressed rows and check number.
+    /// Version 2 adds Block and wall paint after the six rows of version 1. Liquids will be version 3.
     /// </summary>
     internal static class PackedChunk
     {
-        private const byte Version = 1;
+        internal const byte Version = 2;
         private const int Spots = Chunk.Size * Chunk.Size;
         private const int CheckBytes = 4;
 
@@ -34,7 +34,7 @@ namespace Lantern.Rules
             }
 
             // One byte of every Block, then the next byte of every Block: long rows of one number squeeze well.
-            var plain = new byte[Spots * 6];
+            var plain = new byte[Spots * 8];
             for (int i = 0; i < Spots; i++)
             {
                 Block block = blocks[i];
@@ -44,6 +44,8 @@ namespace Lantern.Rules
                 plain[i + Spots * 3] = (byte)((ushort)block.Wall >> 8);
                 plain[i + Spots * 4] = (byte)block.Shape;
                 plain[i + Spots * 5] = block.Marks;
+                plain[i + Spots * 6] = block.Paint;
+                plain[i + Spots * 7] = block.WallPaint;
             }
             using (var squeezer = new DeflateStream(packed, CompressionLevel.Fastest, leaveOpen: true))
                 squeezer.Write(plain, 0, plain.Length);
@@ -62,8 +64,8 @@ namespace Lantern.Rules
 
             using var reader = new BinaryReader(new MemoryStream(packed, 0, length));
             byte version = reader.ReadByte();
-            if (version != Version)
-                throw new InvalidDataException($"This Chunk is written in version {version}. This game reads {Version}.");
+            if (version != 1 && version != Version)
+                throw new InvalidDataException($"Unknown Chunk version {version}.");
             int width = reader.ReadUInt16(), height = reader.ReadUInt16();
             if (width != world.Width || height != world.Height)
                 throw new InvalidDataException($"This Chunk is of a World of {width} x {height}, not {world.Width} x {world.Height}.");
@@ -74,16 +76,16 @@ namespace Lantern.Rules
                 throw new InvalidDataException($"This is {chunk}, not {wanted}.");
 
             // Everything is read and checked before the World is touched.
-            Block[] blocks = ReadBlocks(reader.BaseStream);
+            Block[] blocks = ReadBlocks(reader.BaseStream, version != 1);
             for (int i = 0; i < Spots; i++)
                 if (world.Contains(SpotAt(chunk, i)))
                     world[SpotAt(chunk, i)] = blocks[i];
             return chunk;
         }
 
-        private static Block[] ReadBlocks(Stream squeezed)
+        private static Block[] ReadBlocks(Stream squeezed, bool hasPaint)
         {
-            var plain = new byte[Spots * 6];
+            var plain = new byte[Spots * (hasPaint ? 8 : 6)];
             using (var opener = new DeflateStream(squeezed, CompressionMode.Decompress))
             {
                 int have = 0, more;
@@ -102,7 +104,11 @@ namespace Lantern.Rules
                 byte marks = plain[i + Spots * 5];
                 if (!BlockType.IsKnown(kind) || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
                     throw new InvalidDataException($"This Chunk has a Block this game does not know: {kind} {shape}, wall {wall}, marks {marks}.");
-                blocks[i] = new Block(kind, shape, wall, marks);
+                byte paint = hasPaint ? plain[i + Spots * 6] : (byte)0;
+                byte wallPaint = hasPaint ? plain[i + Spots * 7] : (byte)0;
+                if (paint > Block.LastColour || wallPaint > Block.LastColour)
+                    throw new InvalidDataException("Unknown paint in a Chunk.");
+                blocks[i] = new Block(kind, shape, wall, marks, paint, wallPaint);
             }
             return blocks;
         }
