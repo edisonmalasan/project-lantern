@@ -28,6 +28,8 @@ namespace Lantern.Tests.Rules
             CollectionAssert.DoesNotContain(shown, ItemKind.Glass);
             foreach (CraftRow row in wick.Guest.CraftingPage(wick.Body).Rows)
                 Assert.IsTrue(row.Uses(ItemKind.Timber), MadeBy(row).ToString());
+            Assert.IsFalse(RowFor(wick.Guest.CraftingPage(wick.Body), ItemKind.Workbench).Uses(ItemKind.Scrap),
+                "what a thing can become is only what takes it");
         }
 
         [Test]
@@ -57,8 +59,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ItemKind.Forge3, RowFor(page, ItemKind.ColdIronBar).Answer.Station);
 
             Stands(ItemKind.Forge3, 162);
-            Play(1);
-            page = reed.Guest.CraftingPage(reed.Body);
+            // One who comes now has the forge in the ground that is sent to them.
+            Pc wick = Joined(2, 163.5f, With(new Stack(ItemKind.Timber, 10), new Stack(ItemKind.BrassOre, 1),
+                new Stack(ItemKind.ColdIronOre, 1)));
+            page = wick.Guest.CraftingPage(wick.Body);
             CollectionAssert.AreEqual(new[] { ItemKind.Forge3 }, page.Stations);
             Assert.AreEqual(ItemKind.None, RowFor(page, ItemKind.BrassBar).Answer.Station, "it does a Forge 2's work");
             Assert.AreEqual(ItemKind.None, RowFor(page, ItemKind.ColdIronBar).Answer.Station);

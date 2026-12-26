@@ -216,6 +216,10 @@ namespace Lantern.Rules
             return false;
         }
 
+        private static int InBag(Bag bag, ItemKind kind) =>
+            Enumerable.Range(0, Bag.Places).Where(place => bag[place].Kind == kind && !bag.IsFavourite(place))
+                .Sum(place => bag[place].Count);
+
         // The chests from which things are taken. One that is named twice counts once, or its things would be counted twice.
         internal static Chest[] Usable(IEnumerable<Chest> chests) =>
             chests.Where(chest => chest != null && !chest.IsGone && !chest.NotForCrafting).Distinct().ToArray();
@@ -223,10 +227,6 @@ namespace Lantern.Rules
         // What crafting may use of a kind, in the bag and in those chests.
         internal static (int InBag, int InChests) Have(Bag bag, Chest[] near, ItemKind kind) =>
             (InBag(bag, kind), near.Sum(chest => chest.CountOf(kind)));
-
-        private static int InBag(Bag bag, ItemKind kind) =>
-            Enumerable.Range(0, Bag.Places).Where(place => bag[place].Kind == kind && !bag.IsFavourite(place))
-                .Sum(place => bag[place].Count);
 
         /// <summary>
         /// Uses up as many as are there, at most so many, from the last place backwards: the rows before the quick
