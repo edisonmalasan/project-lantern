@@ -96,9 +96,12 @@ namespace Lantern.Tests.Rules
         public void ADigInTheMiddleOfAChunkDrawsOnlyThatOne()
         {
             Set(48, 48, BlockKind.Stone);
-            Look(48, 48);
+            // Wide enough that the Chunks round it are made too: they are the ones that must be left alone.
+            var picture = new Picture(48, 48, 40, 40);
+            views.Look(picture, 1000, draw, free);
+            Assert.Greater(views.Made.Count, 1);
             Set(48, 48, BlockKind.None);
-            Look(48, 48);
+            views.Look(picture, 1000, draw, free);
             CollectionAssert.AreEqual(new[] { At(1, 1) }, draw);
         }
 
