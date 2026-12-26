@@ -13,7 +13,7 @@ namespace Lantern.Tests.Rules
     public sealed partial class WorldMessagesTests
     {
         // Numbers of MessageKind, as they stand first in what goes over a line.
-        private const int ChunkSent = 66, ChangedSent = 67, AnswerSent = 68, LooseSent = 72;
+        private const int ChunkSent = 66, ChangedSent = 67, AnswerSent = 68, LooseSent = 72, ObjectsSent = 70;
 
         // The middle of four neighbourhoods side by side, each of 5 Chunks of 32 Blocks.
         private static readonly float[] Places = { 80.5f, 240.5f, 400.5f, 560.5f };
@@ -143,10 +143,8 @@ namespace Lantern.Tests.Rules
             }
         }
 
-        // What 3S.2 is to change (docs/sandbox/step-3.md): having been sent a Chunk once shall give no right to later
-        // changes. Today it does, for as long as the Guest stays in the World. Then the second of these lists is empty.
         [Test]
-        public void InFourPlacesTodayWhoHadAChunkOnceStillHearsOfEveryChangeInIt()
+        public void InFourPlacesWhoHasLeftAPlaceHearsNothingOfItAnyLonger()
         {
             Pc[] four = FourPlayers();
             Pc walker = four[1], other = four[2], apart = four[3];
@@ -165,9 +163,11 @@ namespace Lantern.Tests.Rules
             WalkTo(walker, Places[1]);
             Play(5);
             before = walker.ToGuest.Sent.Count;
-            Digs(other, new Spot((int)Places[2] - 1, Ground - 1));
+            var unseen = new Spot((int)Places[2] - 1, Ground - 1);
+            Digs(other, unseen);
             Play(1);
-            CollectionAssert.AreEqual(new[] { ChangedSent, LooseSent }, Heard(walker, before), "far apart, and still told");
+            CollectionAssert.IsEmpty(Heard(walker, before), "far apart, and nothing is told");
+            Assert.IsTrue(walker.Guest.Ground.IsUnknown(unseen), "they know that they do not know it");
             AssertTheSame(walker);
 
             CollectionAssert.IsEmpty(Heard(apart, theirs[0]), "who never was there hears nothing");
