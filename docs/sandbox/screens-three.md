@@ -54,7 +54,7 @@ Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a bur
 
 1. Check the departure, another destination, both fires and whether a boss is awake. On an unlit lamp show which condition is missing. One happy Resident or two housed Residents within 60 Blocks lights it. A second Great Lamp in the same land is refused at placement.
 2. For 5 s after the most recent hit show whole seconds left, rounded up. At exactly 5 s clear the lock. No queued ride. Another hit closes the map and starts the wait afresh.
-3. While asking, leave the frame on that lamp. The Host checks both ends again at departure. If a room goes or a boss wakes, stay put and show why. Close or a hit before departure cancels the pending choice. Once accepted, wait for the destination ground and safe footing before giving control back. Never draw a player falling through missing ground. Each traveller gets only their own answer.
+3. While asking, leave the frame on that lamp. The Host checks both ends again at departure. If a room goes or a boss wakes, stay put and show why. Close or a hit before departure cancels the pending choice. Wait at origin for destination Chunks before committing. Recheck range and fires. At foot height choose the nearest supported clear safe unoccupied Spot within three columns, tie left. If none remains cancel without moving. A later close cannot undo travel. Never draw a player falling through missing ground. Each traveller gets only their own answer.
 
 **Try it with four.** One digs, one fights, one shops and one follows a pin. Have two put pins on the last Spot together. Leave and return in reverse order. Each can remove just their own. A late fourth sees both flags on hatch until a fresh light reaches there. Compare 4.99 and 5 seconds and lose a room while a Guest tries to leave. Repeat on each device, with a hit over a bag under the map. The first picture after the hit must show play.
 
@@ -204,7 +204,7 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 | Owner | Decision or remaining check |
 |---|---|
 | 3B | Allow one pin per character per Spot, including unseen ground. Keep the owner id and last name shown while away. Never reveal ground. Refuse a ninth personal or 33rd World pin, counting absent owners. |
-| Game Designer and Lead, 3O | Use the lamp's normal interaction reach to mean standing at it. Let the Host's departure decision settle a hit or close crossing the request. Refuse a Ghost the trip |
+| 3O | Standing only, no Ghosts. Use 3 Blocks inclusive centre to centre. Host departure settles the race. A later hit applies at arrival. |
 | Game Designer, 3H | Use Thumb Skates as moving in the comparison. The sheets give no extra ban on a second identical name. Keep the kind limit and the rule against two moves on one press |
 | Game Designer, 3I | Count a refresh as newest, break ties by Host order. Mark up to two different timed kinds, matching the two places. On a third mark keep both ticks and explain. In combat defer a replacement to the bag. Check whether a Wrong potion's harmless minute uses one of the two places. Treat it separately meanwhile |
 | Game Designer, 3L | Keep Dot's last letter with the World as a shared address, without a bag item or a carrier who could disconnect. Update a replacement door automatically |
