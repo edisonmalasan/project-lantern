@@ -85,13 +85,13 @@ new = 'if (isShut[side])'
 [[break]]
 name = "the shutter is marked as placed"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);'
+old = 'world[spot] = new Block(BlockKind.Frame).InFrontOf(world[spot]);'
 new = 'world[spot] = world[spot].Placed(BlockKind.Frame);'
 
 [[break]]
 name = "the shutter has no wall behind it"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);'
+old = 'world[spot] = new Block(BlockKind.Frame).InFrontOf(world[spot]);'
 new = 'world[spot] = new Block(BlockKind.Frame);'
 
 [[break]]
@@ -920,3 +920,29 @@ name = "the stove stands as long after a Cough"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
 old = 'homeStrike is NobodyCough ? NobodyHome.OpenAfterCough : '
 new = ''
+
+[[break]]
+name = "the shutter takes the paint off the wall"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = 'new Block(BlockKind.Frame).InFrontOf(world[spot])'
+new = 'new Block(BlockKind.Frame, wall: world[spot].Wall)'
+
+[[break]]
+name = "somebody may live in his house before the fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Rooms.cs"
+old = ' || IsStillHis(spot)'
+new = ''
+
+[[break]]
+name = "his house is free as soon as he is beaten"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '(!lasting.WasBeaten(NobodyHome.Number) || lasting.IsStillToLeave(NobodyHome.Number))'
+new = '!lasting.WasBeaten(NobodyHome.Number)'
+
+[[break]]
+name = "nobody ever lives in his house"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = '''
+home.Whole.Contains(spot)
+            && (!lasting.WasBeaten(NobodyHome.Number) || lasting.IsStillToLeave(NobodyHome.Number))'''
+new = 'home.Whole.Contains(spot)'
