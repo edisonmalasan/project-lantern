@@ -219,6 +219,52 @@ namespace Lantern.Tests.Rules
             AssertAForge(ObjectKind.Forge2, right);
         }
 
+        // ---- Among the traps. A trap stands on Blocks and knows no object, so a Forge neither holds one up nor is in its way.
+
+        [Test]
+        public void AForgeThatGrowsAmongTheTrapsChangesNothingOfThem()
+        {
+            (int thread, int organ) = TrapCellar();
+            // Around the thread's lower end, and on the way of the pins.
+            var forge = new Spot(157, Ground);
+            PutForge2(forge);
+            Pc reed = Joined(1, character: WithForgePrice());
+            TrapSeen threadSeen = reed.Guest.Traps[thread], organSeen = reed.Guest.Traps[organ];
+
+            reed.Guest.Make(RecipeFor(ItemKind.Forge3), reed.Body);
+            Play(1);
+
+            AssertAForge(ObjectKind.Forge3, forge);
+            CollectionAssert.AreEquivalent(new[] { thread, organ }, harbour.Traps.All.Select(one => one.Number));
+            Assert.AreEqual((thread, PinPhase.Idle), (harbour.Traps.Find(organ).TiedTo, TrapPhase(organ)));
+            Assert.AreSame(threadSeen, reed.Guest.Traps[thread], "nothing new was told of the thread");
+            Assert.AreSame(organSeen, reed.Guest.Traps[organ], "nor of the organ");
+        }
+
+        [Test]
+        public void AThreadThatIsCrossedAsAForgeGrowsStillFires([Values] bool isCrossedFirst)
+        {
+            (_, int organ) = TrapCellar();
+            PutForge2(ForgeAt);
+            Pc reed = Joined(1, character: WithForgePrice()), wick = Joined(2, 170.5f);
+            int grows = RecipeFor(ItemKind.Forge3);
+
+            // Both are said before the Host has heard either.
+            if (isCrossedFirst)
+                TrapWalk(reed, 156.5f);
+            reed.Guest.Make(grows, reed.Body);
+            if (!isCrossedFirst)
+                TrapWalk(reed, 156.5f);
+            Play(0.3);
+
+            AssertAForge(ObjectKind.Forge3, ForgeAt);
+            Assert.AreEqual(PinPhase.Warning, TrapPhase(organ));
+            Assert.AreEqual(PinPhase.Warning, wick.Guest.Traps[organ].Phase);
+            Assert.AreEqual(0, HostsBag(reed).CountOf(ItemKind.BellBronze));
+            AssertTheSame(reed);
+            AssertTheSame(wick);
+        }
+
         [Test]
         public void AForgeThatIsTooFarDoesNotGrow()
         {

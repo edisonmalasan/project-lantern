@@ -193,7 +193,7 @@ new = "ReadUpTo(reader, Block.LastColour), reader.ReadByte()"
 [[break]]
 name = "the Host still expects the old Block"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "Version = 50"
+old = "Version = 51"
 new = "Version = 43"
 
 [[break]]
