@@ -168,6 +168,33 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheRestOfAStackIsAskedForAsSoonAsAPlaceIsFree()
+        {
+            int largest = Item.Of(ItemKind.Stone).Largest;
+            Pc reed = Carrying(bag =>
+            {
+                Fill(bag, 10, 11);
+                bag.Put(10, new Stack(ItemKind.Stone, largest - 2));
+                bag.Put(11, new Stack(ItemKind.Silt, 1));
+            });
+            var picking = new PickingUp(reed.Guest, reed.Character);
+            int stone = Lie(162, 150, ItemKind.Stone, 5);
+            Play(1);
+            Stand(picking, reed, 0.3);
+            Assert.AreEqual(3, loose[stone].Count);
+            Assert.AreEqual(1, PickUpsAsked(reed));
+
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(11, new Spot(158, 150), BlockShape.Full, reed.Body, Nobody));
+            Play(0.3);
+            Assert.IsTrue(reed.Character.Bag[11].IsNothing);
+            Assert.AreEqual(Refusal.None, picking.Step(Tick, reed.Body));
+            Assert.AreEqual(2, PickUpsAsked(reed), "no wait for a stack that was not thrown");
+            Play(1);
+            Assert.IsTrue(loose[stone].IsNothing);
+            Assert.AreEqual(largest + 3, reed.Character.Bag.CountOf(ItemKind.Stone));
+        }
+
+        [Test]
         public void TwoThingsForOnePlaceAreNotBothAsked()
         {
             Pc reed = Carrying(bag => Fill(bag, 10));
