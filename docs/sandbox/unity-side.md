@@ -15,7 +15,7 @@ One fixed World, two players, plain coloured Blocks (colours and shapes as data:
 - The cave is dark until a lamp lights it.
 - The Guest leaves and comes back. The Host closes the game and opens it again. World and bags are as they were.
 
-**Not in it:** Mobs, Old Hush (the next slice), crafting, chests, doors, the Bag screen, a new World from a seed, choosing a World or character (one of each per PC), Bright and Dim (always Bright), falling damage and Ghosts, traps, weapons, Residents, digging sounds, painted art.
+**Not in it:** Mobs, Old Hush (the next slice), crafting, chests, doors, the Bag screen, a new World from a seed, choosing a World or character (one of each per PC), Bright and Dim (always Bright), falling damage and Ghosts, traps, weapons, Residents, music, painted art. Sounds come in last (S5), and the evening does not wait for them.
 
 ## 2. Two halves of each part
 
@@ -84,6 +84,7 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 | S2 | L | Movement and Tether in a World | #38, #40 |
 | S3 | G | Meshes and the light texture | #38, #43 |
 | S4 | I | Buttons, aim frame, quick bar | #41, #44 |
+| S5 | I | Sounds of the first evening from `docs/sounds/first-world.json` (the Sound Composer's list); no music, and the Bell's fight music must stay silent in a World | #41 |
 | **Unity day** | | | |
 | D1 | L | Compile, mend, start one World | |
 | D2 | L, QA | Two builds play section 1; the measurements below | #26 |
