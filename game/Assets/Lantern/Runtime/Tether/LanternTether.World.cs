@@ -17,6 +17,8 @@ namespace Lantern
         /// <summary>On the owner only. The point to light up, what refused and what was taken.</summary>
         public Rules.ThreadHand WorldThread => worldHand;
 
+        internal event System.Action<Rules.ThreadStep, Rules.ThreadRefusal> WorldThreadStepped;
+
         internal void EnterWorld(Rules.WorldGuest me, int player, IReadOnlyDictionary<int, LanternSpirit> playersHere)
         {
             LeaveWorld();
@@ -170,6 +172,8 @@ namespace Lantern
                     own.State == Rules.LifeState.Ghost || own.State == Rules.LifeState.Waits
             };
             Rules.ThreadStep result = worldHand.Step(buttons, movement.WorldBody, friends);
+            if (result.Event != Rules.ThreadEvent.None)
+                WorldThreadStepped?.Invoke(result, worldHand.Refusal);
             if (result.Event == Rules.ThreadEvent.TookHold)
             {
                 IsAttached = true;
