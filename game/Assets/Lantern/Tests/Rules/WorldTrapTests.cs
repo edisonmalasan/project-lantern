@@ -178,6 +178,7 @@ namespace Lantern.Tests.Rules
             host.See(1, reed.Body);
             TrapClaimsCrossing(reed, thread, 160.5f, 158);
             host.Hear(1, reed.ToHost.Sent.Last());
+            PlayATick();
             Assert.AreEqual(PinPhase.Idle, TrapPhase(organ));
         }
 
@@ -192,6 +193,26 @@ namespace Lantern.Tests.Rules
             TrapPlay(2.5, wren);
             Assert.AreEqual(100 - PinOrgan.ToPlayers, TrapHealth(wren.Guest, 0));
             CollectionAssert.AreEqual(new[] { (HurtOf.Trap, PinOrgan.ToPlayers) }, hurts);
+        }
+
+        [Test]
+        public void TrapThreadsCrossedInOneStepGoByRowAndNotByWhoIsHeardFirst()
+        {
+            int first = harbour.Traps.AddThread(new Spot(158, Ground), new Spot(158, Ground + 3));
+            int second = harbour.Traps.AddThread(new Spot(162, Ground), new Spot(162, Ground + 3));
+            int others = harbour.Traps.AddThread(new Spot(170, Ground), new Spot(170, Ground + 3));
+            for (int i = 0; i < WorldTraps.MostMoving - 1; i++)
+                harbour.Traps.AddOrgan(new Spot(150, Ground + 3 + i), true, others);
+            int high = harbour.Traps.AddOrgan(new Spot(150, Ground + 2), true, first);
+            int low = harbour.Traps.AddOrgan(new Spot(150, Ground + 1), true, second);
+            Pc reed = Joined(1);
+            Pc wick = Joined(2, 164.5f);
+            Assert.IsTrue(harbour.Traps.Cross(others, now, null));
+            // One place is left. The one for the higher organ is said, and heard, first.
+            TrapWalk(reed, 156.5f);
+            TrapWalk(wick, 160.5f);
+            Play(0.5);
+            Assert.AreEqual((PinPhase.Warning, PinPhase.Idle), (TrapPhase(low), TrapPhase(high)));
         }
 
         // ---- Who says that a pin hit
