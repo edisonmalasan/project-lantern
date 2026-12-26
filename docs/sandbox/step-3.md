@@ -152,6 +152,8 @@ Read down a column, moving on when the **Needs** of the particular slice are met
 | 5 | Finish 3f, then 3i with its weather | 3R with each action | 3j.6 and 3J together, then 3P and the remaining 3Q slices including the Leaf Deep chest after 3i | 3i Mobs, 3q then 3r |
 | Play | Real layouts and lighting | 3S.3–4 | Old bags, new prizes | Full fights, then 3X together |
 
+**Name branches in words.** Ticket codes stay on paper. Windows treats `3f` and `3F` as the same name. Use distinct lowercase names such as `feat/orchard-spread` and `feat/cold-iron-forge`. For the three finds reviews use `feat/dark-square`, `feat/rare-finds` and `feat/spare-flame-routes`. For a shared chest and weapon use one name such as `feat/bad-apple-chest`.
+
 **One writer at a time for the shared files.** As in [step 2](step-2.md#4-the-order-for-two-to-four-programmers), the Producer gives out the next numbers before a branch touches them. Recheck against the merged tip. A new number goes at the end. Never change an old meaning.
 
 | Shared files | Who queues and what to prove |
