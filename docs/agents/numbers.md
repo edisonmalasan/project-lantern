@@ -9,14 +9,14 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 | `ItemKind` | `Item.cs` | 145 (`ReturnedPost`) | 146 (`The Other Boot`, 2S res.), 147–148 (`Forge3`, `ColdIronBar` on `merge/forge-3`) | **149** |
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | — | **45** |
 | `ObjectKind` | `ObjectType.cs` | 39 (`MemoryLamp`) | 40 (`Forge3` on `merge/forge-3`) | **41** |
-| Request (`MessageKind`) | `Messages.cs` | 61 (`ReturnLetter`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`, so jump to 200 (`CrossLine` on `feat/trip-thread`+) | **201** |
-| Host message (`MessageKind`) | `Messages.cs` | 142 (`LetterTurned`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 146 (`Trap`, `trip-thread`+), 147 (`Left`, `live-chunks`), 148 (`MobHit`, res. `gulp-gate`) | **149** |
+| Request (`MessageKind`) | `Messages.cs` | 61 (`ReturnLetter`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`, so jump to 200 (`CrossLine` on `feat/trip-thread`+), 201 (`SwingHand`, U10) | **202** |
+| Host message (`MessageKind`) | `Messages.cs` | 142 (`LetterTurned`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 146 (`Trap`, `trip-thread`+), 147 (`Left`, `live-chunks`), 148 (`MobHit`, `gulp-gate`), 149 (`FriendHand`, U10) | **150** |
 | `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | — | **27** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | — | **10** |
 | `HurtOf` | `Life.cs` | 5 (`Ball`) | 6 (`Trap` on `feat/trip-thread`+) | **7** |
-| `Messages.Version` | `Messages.cs` | 49 | 50 (`trip-thread`), 51 (`merge/forge-3`), 52 (`live-chunks`), 53 (`gulp-gate`) | **54** |
+| `Messages.Version` | `Messages.cs` | 49 | 50 (`trip-thread`), 51 (`merge/forge-3`), 52 (`live-chunks`), 53 (`gulp-gate`), 54 (`friend-digs`) | **55** |
 | `SaveFile.Version` | `SaveFile.cs` | 14 (`ShopVersion`) | 15 (`TrapVersion` on `feat/trip-thread`+) | **16** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -25,7 +25,7 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 
 | Format | Current (`next-playtest`) | Open branches / history |
 |---|---|---|
-| `Messages.Version` | **49** (`merge/shop-counter` merged) | 50 `feat/trip-thread`, 51 `merge/forge-3`, 52 `feat/live-chunks`, 53 `feat/gulp-gate`. Bump by 1 on every merge that changes a message |
+| `Messages.Version` | **49** (`merge/shop-counter` merged) | 50 `feat/trip-thread`, 51 `merge/forge-3`, 52 `feat/live-chunks`, 53 `feat/gulp-gate`, 54 `feat/friend-digs`. Bump by 1 on every merge that changes a message |
 | `SaveFile.Version` (World & character) | **14** (`ShopVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), **15** `TrapVersion` (`feat/trip-thread`+) |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
@@ -93,6 +93,7 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 | 61 | Merged | `ReturnLetter` (61, 2T slice 2) |
 | 62–63 | Reserved (not in code) | 62 Postman (2T slice 3+), 63 `Sit` (2L slice 6) |
 | 200 | On `feat/trip-thread`+ | `CrossLine` (200, 3C.2) |
+| 201 | On `feat/friend-digs` | `SwingHand` (201, U10) |
 
 **Messages from the Host (64–199):**
 
@@ -108,7 +109,8 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 | 143–145 | Reserved (not in code) | 143–144 Postman (2T slice 3+), 145 `Boot` (2S) |
 | 146 | On `feat/trip-thread`+ | `Trap` (146, 3C.2) |
 | 147 | On `feat/live-chunks` | `Left` (147, 3S.2) |
-| 148 | Reserved (`feat/gulp-gate`) | `MobHit` (148; test pushed at `221a2312`, not in `Messages.cs` yet at `432d22b3`) |
+| 148 | On `merge/gulp-gate` | `MobHit` (148) |
+| 149 | On `feat/friend-digs` | `FriendHand` (149, U10) |
 
 ## `Refusal`, `ThreadTo`, `HurtOf` (`Refusal.cs`, `ThreadEnd.cs`, `Life.cs`)
 
