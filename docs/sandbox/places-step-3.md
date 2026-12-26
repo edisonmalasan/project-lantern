@@ -474,7 +474,7 @@ A drawn Meadow shaft whose last run would strike the Square or Ballroom turns at
 
 ### Five families, six devices · 3C.1–6
 
-One of each trial below. No traps within 40 of either possible start, on a required landing, or in a prize nook. Use [the warnings and numbers](living-world.md#the-traps-in-numbers), the glint even in darkness and the hammer from the quiet side. Keep the sound but let a player who cannot hear see the whole warning. A Guest arriving mid-warning sees the time left. Two feet in one tick start one attack. Limit one activation to 60% of full health.
+One of each trial below. No traps within 40 of either possible start, on a required landing, or in a prize nook. Use [the warnings and numbers](living-world.md#the-traps-in-numbers), the glint even in darkness and the hammer from the quiet side. Keep the sound but let a player who cannot hear see the whole warning. A Guest arriving mid-warning sees the time left without refiring any muzzle. Two feet in one tick start one attack. Limit one activation to 60% of full health for players only (Mobs take their table damage).
 
 LD. Each drawing uses the named origin. Join a side room from **both** ends by three-high ways along the floor to the two nearest shafts bracketing it. In the City take the cellar ways at 306 to 700 and 900. Route round any chamber. At the weight take the left way at 181, the right at 178, to 1100 and 1300. The plate and mine share the existing road. Keep a level alternative on the road above or below. A trap’s visible mark is its real position. `-` is always optional height, never a solid shield. Test both directions and turn the firing direction with the drawing.
 
@@ -550,7 +550,7 @@ Enter 6–11. Wisps and a whistle for 0.7 s. Jump back over the nozzle or run ou
 
 The fuse gives 0.9 s. Step back to 8 or on to 14, outside radius 2.5. Hold the three by three test square at 10–12, rows 0–2, centred on the mine. Only eligible natural cells go. Recheck with a placed Block, a hard Block and a frame instead. Cross the three-wide hole and climb back from it. Disarm from the side before triggering. Once fired the mine is gone.
 
-**Trigger tests.** Sweep each standing player’s or Mob’s path, also a thrown thing or a Tether entering the mark. Ignore Ghosts and small animals. One start on entry, never again from staying inside. Discard entries during warning, action or reset. Reset times start at the end of the action. Hammer from the listed quiet side while idle, from either side once spent or resetting. Mirror sides too.
+**Trigger tests.** For players, the owner’s PC sweeps its own walked, dashed or swung path and reports the crossing to the Host; a jump by lamp, door or load is no path and trips nothing. The Host sweeps Mobs, checks that the line or mark is armed, loaded and near the player’s last known positions, and sets it off once (see [3C · Six devices](step-3-numbers.md#3c--six-devices) for saved activation state and the Pin organ’s approved trial readings). Also trigger on a thrown thing or a Tether entering the mark. Ignore Ghosts and small animals. One start on entry, never again from staying inside; entering in the very step in which a device becomes ready does not count. Discard entries during warning, action or reset. Reset times start at the end of the action (for the Pin organ, when the last pin stops). Hammer from the listed quiet side while idle, from either side once spent or resetting. Mirror sides too.
 
 | Drawing | Mark | Quiet hammer position |
 |---|---|---|
