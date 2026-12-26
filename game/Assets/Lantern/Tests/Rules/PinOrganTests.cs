@@ -108,5 +108,304 @@ namespace Lantern.Tests.Rules
                 Assert.IsEmpty(Pass(organ, world, 0.5, Player(Ada, 6)));
             Assert.AreEqual(PinPhase.Idle, organ.Phase);
         }
+
+        // All that happens in so many seconds, a hundredth at a time.
+        private static List<PinEvent> Run(PinOrgan organ, World world, double seconds, params TrapBody[] bodies)
+        {
+            var news = new List<PinEvent>();
+            for (int i = (int)Math.Round(seconds * 100); i > 0; i--)
+                news.AddRange(organ.Passes(world, 0.01, bodies));
+            return news;
+        }
+
+        private static List<PinEvent> Burst(PinOrgan organ, World world, params TrapBody[] bodies)
+        {
+            SetOff(organ, world);
+            return Run(organ, world, 1.8, bodies);
+        }
+
+        private static List<PinEvent> Hits(IEnumerable<PinEvent> news) => news.Where(one => one.News == PinNews.Hits).ToList();
+
+        private static float[] Stops(IEnumerable<PinEvent> news) =>
+            news.Where(one => one.News == PinNews.Stops).OrderBy(one => one.Pin).Select(one => one.X).ToArray();
+
+        private static void StopAt(float x, IEnumerable<PinEvent> news, int pins = 5)
+        {
+            float[] stops = Stops(news);
+            Assert.AreEqual(pins, stops.Length);
+            foreach (float stop in stops)
+                Assert.AreEqual(x, stop, 0.01f);
+        }
+
+        [TestCase(0.60, 0)]
+        [TestCase(0.70, 1)]
+        [TestCase(0.80, 2)]
+        [TestCase(0.90, 3)]
+        [TestCase(1.00, 4)]
+        public void TheKeyTurnsAndThePinsFireOneAfterAnother(double at, int pin)
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            Assert.AreEqual(pin, Count(Pass(organ, world, at - 0.001), PinNews.Fires), "Not sooner.");
+            var news = Pass(organ, world, 0.001);
+            Assert.AreEqual(1, Count(news, PinNews.Fires));
+            PinEvent fired = news.First(one => one.News == PinNews.Fires);
+            Assert.AreEqual(pin, fired.Pin);
+            Assert.AreEqual(5f, fired.X, "From the edge of the muzzle.");
+        }
+
+        [Test]
+        public void APinFliesSixteenBlocksASecond()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            Assert.IsNull(organ.PinAt(0));
+            Pass(organ, world, 0.6);
+            Assert.AreEqual(PinPhase.Firing, organ.Phase);
+            Assert.AreEqual(5f, organ.PinAt(0).Value, 0.01f);
+            Assert.IsNull(organ.PinAt(1));
+            Pass(organ, world, 0.25);
+            Assert.AreEqual(9f, organ.PinAt(0).Value, 0.01f);
+            Assert.AreEqual(7.4f, organ.PinAt(1).Value, 0.01f, "1.6 behind it.");
+        }
+
+        [Test]
+        public void AClearLaneEndsAt175AndItIsReadyAt375()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            var news = new List<PinEvent>(Pass(organ, world, 1.74));
+            Assert.AreEqual(4, Stops(news).Length);
+            Assert.AreEqual(PinPhase.Firing, organ.Phase);
+            news.AddRange(Pass(organ, world, 0.01));
+            StopAt(17, news);
+            Assert.AreEqual(PinPhase.Resetting, organ.Phase);
+            Assert.IsNull(organ.PinAt(4));
+            Pass(organ, world, 1.99);
+            Assert.AreEqual(PinPhase.Resetting, organ.Phase);
+            Pass(organ, world, 0.01);
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+        }
+
+        [Test]
+        public void EntriesWhileItIsBusyAreNotSavedUp()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            // While the key turns, while it fires and while it resets.
+            foreach (double wait in new[] { 0.3, 1.0, 1.5 })
+            {
+                Pass(organ, world, wait);
+                Assert.IsEmpty(Pass(organ, world, 0.001, Moves(TrapBodyKind.Thing, 10, 6.5f))
+                    .Where(one => one.News == PinNews.Warns));
+            }
+            var news = Run(organ, world, 2, Player(Bo, 6, feet: 3));
+            news.AddRange(Run(organ, world, 0.5, Player(Ada, 6)));
+            Assert.AreEqual(0, Count(news, PinNews.Warns), "Still standing there is not coming in.");
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+            Assert.AreEqual(1, Count(SetOff(organ, world), PinNews.Warns), "A fresh entry.");
+        }
+
+        [Test]
+        public void AnEntryInTheStepThatMakesItReadyIsNotTaken()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            Pass(organ, world, 3.74);
+            var news = Pass(organ, world, 0.02, Moves(TrapBodyKind.Player, 10, 6.5f));
+            Assert.AreEqual(0, Count(news, PinNews.Warns));
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+        }
+
+        [TestCase(TrapBodyKind.Player, 26)]
+        [TestCase(TrapBodyKind.Mob, 21)]
+        public void APinStopsAtWhomItMeetsAndOneOfTheBurstHurtsThem(TrapBodyKind kind, int damage)
+        {
+            // Its near side is 4 Blocks from the muzzle, at 9.
+            var news = Burst(Organ(), Cellar(), new TrapBody(kind, Ada, Stands(9.5f), Stands(9.5f), 100));
+            PinEvent hit = Hits(news).Single();
+            Assert.AreEqual((Ada, damage, 0), (hit.Who, hit.Damage, hit.Pin));
+            StopAt(9, news);
+        }
+
+        [Test]
+        public void TheNextActivationHurtsThemAgain()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            Burst(organ, world, Player(Ada, 9.5f));
+            Run(organ, world, 2, Player(Ada, 9.5f));
+            Assert.AreEqual(1, Hits(Burst(organ, world, Player(Ada, 9.5f))).Count);
+        }
+
+        [Test]
+        public void WhoeverStandsBehindIsSafeUntilTheFirstIsGone()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            var news = Run(organ, world, 0.85, Player(Ada, 9.5f), Player(Bo, 12.5f));
+            Assert.AreEqual(Ada, Hits(news).Single().Who);
+            news = Run(organ, world, 1, Player(Bo, 12.5f));
+            Assert.AreEqual(Bo, Hits(news).Single().Who);
+        }
+
+        [Test]
+        public void TheNearerOfTwoIsMetInWhicheverOrderTheyAreGiven()
+        {
+            var news = Burst(Organ(), Cellar(), Player(Bo, 12.5f), Player(Ada, 9.5f));
+            Assert.AreEqual(Ada, Hits(news).Single().Who);
+        }
+
+        [TestCase(17.5f, 1, "12 Blocks from the muzzle.")]
+        [TestCase(17.51f, 0, "Just beyond.")]
+        public void ThePinsReachTwelveBlocks(float x, int hits, string why) =>
+            Assert.AreEqual(hits, Hits(Burst(Organ(), Cellar(), Player(Ada, x))).Count, why);
+
+        [TestCase(1, 1)]
+        [TestCase(1.9f, 1)]
+        [TestCase(2, 0)]
+        [TestCase(2.5f, 0)]
+        public void TheStripeIsOneRowHigh(float feet, int hits) =>
+            Assert.AreEqual(hits, Hits(Burst(Organ(), Cellar(), Player(Ada, 9.5f, feet))).Count);
+
+        [Test]
+        public void WhoLeansOnTheMuzzleIsHitAndWhoIsBehindItIsNot()
+        {
+            var news = Burst(Organ(), Cellar(), Player(Ada, 5.5f));
+            Assert.AreEqual(Ada, Hits(news).Single().Who);
+            StopAt(5, news);
+            Assert.IsEmpty(Hits(Burst(Organ(), Cellar(), Player(Bo, 3.5f))));
+        }
+
+        [TestCase(TrapBodyKind.Ghost)]
+        [TestCase(TrapBodyKind.Thing)]
+        [TestCase(TrapBodyKind.SmallAnimal)]
+        public void PinsFlyThroughWhatTheyCannotHurt(TrapBodyKind kind)
+        {
+            var news = Burst(Organ(), Cellar(), new TrapBody(kind, Bo, Stands(9.5f), Stands(9.5f)), Player(Ada, 12.5f));
+            Assert.AreEqual(Ada, Hits(news).Single().Who);
+        }
+
+        [Test]
+        public void ASolidBlockStopsThePins()
+        {
+            World world = Cellar();
+            world[new Spot(10, 1)] = new Block(BlockKind.Stone);
+            var news = Burst(Organ(), world, Player(Ada, 12.5f));
+            Assert.IsEmpty(Hits(news));
+            StopAt(10, news);
+        }
+
+        [Test]
+        public void ABlockRightAtTheMuzzleStopsThemThereAndTheOneBehindTheOrganDoesNot()
+        {
+            World world = Cellar();
+            world[new Spot(3, 1)] = new Block(BlockKind.Stone);
+            world[new Spot(4, 1)] = new Block(BlockKind.Stone);
+            StopAt(17, Burst(Organ(), world));
+            world[new Spot(5, 1)] = new Block(BlockKind.Stone);
+            StopAt(5, Burst(Organ(), world));
+        }
+
+        [Test]
+        public void ABlockPutBehindAPinInTheAirDoesNotStopIt()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            var news = new List<PinEvent>(Pass(organ, world, 0.65));
+            world[new Spot(5, 1)] = new Block(BlockKind.Stone);
+            news.AddRange(Run(organ, world, 1.2));
+            float[] stops = Stops(news);
+            Assert.AreEqual(17, stops[0], 0.01f, "The first is past it.");
+            Assert.AreEqual(5, stops[1], 0.01f);
+        }
+
+        [Test]
+        public void PlatformsStopNoPin()
+        {
+            World world = Cellar();
+            world[new Spot(10, 1)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            var news = Burst(Organ(), world, Player(Ada, 12.5f));
+            Assert.AreEqual(1, Hits(news).Count);
+        }
+
+        [Test]
+        public void ResetRunsFromWhenTheLastPinStops()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            // The last pin leaves at 1.0 and has 4 Blocks to go.
+            Run(organ, world, 1.25, Player(Ada, 9.5f));
+            Assert.AreEqual(PinPhase.Resetting, organ.Phase);
+            Pass(organ, world, 1.99);
+            Assert.AreEqual(PinPhase.Resetting, organ.Phase);
+            Pass(organ, world, 0.01);
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+        }
+
+        // The cap is 60 hundredths of full health, rounded down, of what Armour has left.
+        [TestCase(100, 0, 26)]
+        [TestCase(44, 0, 26)]
+        [TestCase(43, 0, 25)]
+        [TestCase(40, 0, 24)]
+        [TestCase(100, 30, 20)]
+        [TestCase(40, 30, 20)]
+        [TestCase(30, 30, 18)]
+        public void OneActivationTakesAtMostSixtyOfAHundred(int full, int armour, int damage)
+        {
+            var news = Burst(Organ(), Cellar(), Player(Ada, 9.5f, full: full, armour: armour));
+            Assert.AreEqual(damage, Hits(news).Single().Damage);
+        }
+
+        [Test]
+        public void APinCatchesWhoRushesPastItInOneStep()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            Pass(organ, world, 0.6);
+            // The pin goes from 0 to 4 Blocks while they go from 6 ahead of the muzzle to 2 behind it.
+            var news = Pass(organ, world, 0.25,
+                new TrapBody(TrapBodyKind.Player, Ada, Stands(11.5f), Stands(2.5f), 100));
+            Assert.AreEqual(Ada, Hits(news).First().Who);
+        }
+
+        [Test]
+        public void OneLongStepPlaysAllOfIt()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            var news = Pass(organ, world, 30, Player(Ada, 12.5f));
+            Assert.AreEqual(5, Count(news, PinNews.Fires));
+            Assert.AreEqual(1, Hits(news).Count);
+            Assert.AreEqual(5, Stops(news).Length);
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+        }
+
+        [Test]
+        public void TurnedTheOtherWayItDoesTheSame()
+        {
+            World world = Draw(cellar.Select(row => new string(row.Reverse().ToArray())).ToArray());
+            var organ = new PinOrgan(new Spot(23, 1), facesRight: false);
+            float Turned(float x) => 28 - x;
+            Assert.IsEmpty(Pass(organ, world, 0.02, Moves(TrapBodyKind.Player, Turned(1.5f), Turned(3.5f))), "Behind it.");
+            var news = new List<PinEvent>(Pass(organ, world, 0.02,
+                Moves(TrapBodyKind.Thing, Turned(10), Turned(6.5f))));
+            Assert.AreEqual(1, Count(news, PinNews.Warns));
+            news.AddRange(Run(organ, world, 0.6));
+            Assert.AreEqual(Turned(5), organ.PinAt(0).Value, 0.01f);
+            news.AddRange(Run(organ, world, 1.2, Player(Ada, Turned(9.5f))));
+            Assert.AreEqual(Ada, Hits(news).Single().Who);
+            Assert.AreEqual(Turned(9), Stops(news).Last(), 0.01f);
+        }
     }
 }

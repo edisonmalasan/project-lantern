@@ -19,15 +19,25 @@ namespace Lantern.Rules
         Stops
     }
 
+    /// <summary>Something that a Pin organ did in a step.</summary>
     public readonly struct PinEvent
     {
         public readonly PinNews News;
+        /// <summary>Which of its pins, from 0. Not for Warns.</summary>
         public readonly int Pin;
+        /// <summary>For Fires and Stops: where the pin's tip is then, across the World.</summary>
+        public readonly float X;
+        /// <summary>For Hits: whom, and what it takes, after Armour.</summary>
+        public readonly Guid Who;
+        public readonly int Damage;
 
-        public PinEvent(PinNews news, int pin = 0)
+        public PinEvent(PinNews news, int pin = 0, float x = 0, Guid who = default, int damage = 0)
         {
             News = news;
             Pin = pin;
+            X = x;
+            Who = who;
+            Damage = damage;
         }
     }
 
@@ -54,6 +64,9 @@ namespace Lantern.Rules
         }
 
         public PinPhase Phase => phase;
+
+        /// <summary>Where the tip of this pin is across the World while it is in the air, else null.</summary>
+        public float? PinAt(int pin) => null;
 
         /// <summary>
         /// Call it in every step with all that is near, with where each was at the step before. Somebody who has just
