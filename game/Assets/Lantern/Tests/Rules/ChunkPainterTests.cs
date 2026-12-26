@@ -411,7 +411,7 @@ namespace Lantern.Tests.Rules
                 foreach (List<LookShape> layer in new[] { into.Walls, into.Behind, into.Blocks, into.Front })
                     corners = Math.Max(corners, layer.Sum(one => one.Corners));
             }
-            Assert.AreEqual((0, 0), (shapes, corners));
+            Assert.AreEqual((1724, 6311), (shapes, corners));
         }
 
         [Test]

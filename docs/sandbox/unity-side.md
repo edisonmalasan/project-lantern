@@ -87,6 +87,8 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 | D1 | L | Compile, mend, start one World | |
 | D2 | L, QA | Two builds play section 1; the measurements below | #26 |
 
+**U4, as built** (2026-12-26): grass lies on Meadow soil only under an empty Spot with no back wall ([turf](../design-system/turf.md)). The sheet has no look yet for slopes, half Blocks and an open door, and no colour for the pale line of bare soil: they are drawn as their fill, shut, and without that line. Switched-off Blocks, paint and sickness are not drawn. Deep ground sinking into the dark is left to U7.
+
 U1 comes first in its wave, because U4 and the shell are tried on its World. Its key is the sheet's own: there `K` is a workbench, while `WorldText` uses `K` for a cactus. U9 changes Step 0's movement, so it waits for a Unity run to be proven and goes on the shell's branch.
 
 **Not filled:** #45 (crafting), #46 (new Worlds: the maker is written, the screen is not), #47 (falling: nothing hurts yet). Of #44 only picking up and the quick bar.
