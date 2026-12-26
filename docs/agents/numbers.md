@@ -1,6 +1,6 @@
 # Numbers given out: Items, Mobs, Objects, messages and versions
 
-Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly against the C# code on `origin/next-playtest` (`2c4914d5`), `origin/feat/trip-thread` (`cf971582`), `origin/merge/forge-3` (`71fdbae6`), `origin/feat/live-chunks` (`e0cf81da`), and `origin/feat/gulp-gate` (`432d22b3` / `221a2312`). **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
+Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly against the C# code on `origin/next-playtest` (`2c4914d5`), `origin/feat/trip-thread` (`cf971582`), `origin/merge/forge-3` (`71fdbae6`), `origin/feat/live-chunks` (`48b64f20`), and `origin/feat/gulp-gate` (`432d22b3` / `221a2312`). **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
 
 ## Next free numbers (take from here; ask the Producer before claiming)
 
