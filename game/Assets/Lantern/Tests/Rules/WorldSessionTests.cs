@@ -520,7 +520,7 @@ namespace Lantern.Tests.Rules
         public void LeavingThatCannotSaveKeepsTheWorld()
         {
             OpensTheWorld();
-            DigsAndTakes(host, -1);
+            DigsAndTakes(host, 2);
             host.Disk.Before = step =>
             {
                 if (step.StartsWith("write"))
