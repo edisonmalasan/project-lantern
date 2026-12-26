@@ -22,11 +22,16 @@ Written 2026-12-26 by the Game Designer (AI), from `next-playtest` at `70fc1dc9`
 
 **Not in step 3.** Water that flows, fishing, crops, Sixty of Us and Skim (4a), the Throat, choice of evil, blue copper and Forge 4 (4b), saved sets, Accessory looks, dyes and the full notebook (4), wiring, riding, towns, teams and the uninvited house (5), the Turning Point, mixed lands, the great stripe and bellows (6), undo water (8a). A reserved place or a material in the ground gives no early use of a later feature.
 
-## 2. Open questions
+## 2. The questions, and what was decided
 
-**Open for the Producer.** These are my recommendations, not new rules. Use them to plan the work. Settle each before building the affected slice.
+**Decided by the Producer on 2026-12-26 ([decision 75](../decisions.md)):** all twelve are taken as recommended in the right column. Four additions:
 
-| | Where the sheets leave two answers | Smallest default I recommend |
+- **Q3:** friends in the same World see at once what any of them lights. A friend who comes late gets all pins, and the light seen from then on. The first playtest says whether that is enough.
+- **Q5:** the Game Designer writes the missing cards. No boss drops a weapon before its card is approved.
+- **Q7:** for 32, both hold the same fixed hook at the same time for 5 s without a break, and the Host counts it.
+- **Q12:** a rule test goes through every ware and every wish: buying cheaper and selling again never makes a coin.
+
+| | Where the sheets left two answers | What we do |
 |---|---|---|
 | Q1 | The [old places](places-two.md) include City rooms missing from the new [small lands](lands.md). Two weapons, Dot and both wicks still need them | Keep the Glass Cave, Sunk Ballroom, Dark Square and Great Pipe as rooms on the City and Caverns routes. Keep their finds. Use the six new small lands in section 1, with no second set of old equivalents. Keep the Shared Water still until 4a |
 | Q2 | [Hem](people-and-firsts.md) comes in 3 but [waits for Lost Property](crafting-and-home.md#who-comes-and-when) in 4a | Bring Hem to the stall after the first Night of Lost Things. That keeps two Residents and [the only early source of moth thread](finds.md#what-an-old-world-lacks) in 3. Keep three Armour looks places and leave dyes for 4 |
