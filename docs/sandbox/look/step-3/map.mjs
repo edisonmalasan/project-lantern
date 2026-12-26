@@ -60,7 +60,7 @@ function map(close) {
     + mark(1453,388,icons.Pins,!close);
   const details = close
     ? group(88,872,great+label(58,0,'Great Lamp',240,34,paper,'start',true)
-      + label(310,0,'Long Meadow',380,30,dim) + label(1750,0,'Travel in 3 s.',650,30,gold,'end')
+      + label(310,0,'The Long Meadow',380,30,dim) + label(1750,0,'Travel in 3 s.',650,30,gold,'end')
       + line('M1550 -15v-8a8 8 0 0 1 16 0v8',gold,3) + box(1546,-17,24,18,gold,2))
     : group(88,872,face(1,0,-9)+label(54,0,'Pinned by Reed',465,34,paper,'start',true)
       + label(550,0,'702 Blocks',350,30,dim) + label(1750,0,'Only Reed can take this pin out.',740,30,dim,'end'));

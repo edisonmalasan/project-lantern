@@ -130,6 +130,29 @@ In a fight the shortcut or hand must leave the player able to move. If it would 
 
 **Try it.** Hold across ¼ s with only Rest, then tap with only Glow. Refresh A after B and try C. B must be named before it goes. Let B expire under the question, take a hit, and repeat while a friend drinks. Check the 60 s wait with a timed effect ending first, at 1 s and at zero.
 
+## 4. Dot, her last letter and the shop
+
+3L, 3N and 3O. Use [Crumb's knock and waking](ticket-crumb.md) for the heap of letters, then [the balloon](screens-two.md#ask-crumb-step-2-ticket-2i). Talk to Dot within 3 Blocks with E or a tap of D-pad up. Shop comes first, then the job. Point or press up/down on arrows, stick or D-pad, then click or Enter, A. Leave build mode first on a controller. A fresh press opens the chosen line. Never buy or accept with the press that opened it. Escape or B goes back from a question, then closes. A hit, leaving reach or Dot falling closes the conversation.
+
+[![Dot’s first offer to two players at World stage 3, 1920 × 1080](look/step-3/letter-1920.png)](look/step-3/letter-1920.png)
+
+### The last letter comes first
+
+- The Host names a door in **another land at least 150 Blocks from Dot**. Check 149 against 150. The offer gives the land and distance, a board and the actual coins per person, then Take the job. One click, Enter or A starts the World's Quest. Back leaves the offer. No eligible door means the reason replaces the action. Keep Shop available.
+- A stamped envelope on the map and over the door belongs to this job alone. Keep the hatch behind it. Reuse the [Postman's door arrow](screens-two.md#the-lost-postman-step-2-ticket-2t) for direction and changing distance, with Dot's stamp instead of the Postman's seal. Count it as a separate mark at the edge. No 45 s clock or private chest fold. Anybody can stand at that door to finish. Reaching it needs no press that might also open a room card.
+- If that door goes, erase both marks together. Show the nearest eligible replacement measured from Dot, breaking ties left then lower. Name the new land and distance. If none exists, keep the job and show `dot.no_door` without an arrow until one qualifies. No second acceptance, payout or lost progress.
+- Every player present at completion gets one notice board and 10 M in coins, including someone away from the door. The picture uses the [stage 3 rate](crafting-and-home.md#what-comes-in) of 9 coins per M. Never put M on screen. This delivery counts neither as a Postman delivery nor towards the five repeat jobs.
+
+### Wishes at the door and at the till
+
+[![Dot’s shop, three wishes met and a burning Great Lamp, 1280 × 720](look/step-3/shop-1280.png)](look/step-3/shop-1280.png)
+
+- At an occupied, sound [door](screens-two.md#what-the-door-tells-you-step-2), keep the Resident, date and 8 of 8. In the space freed by the eight room pictures put the same four marks as in the shop, in two rows. Each has a tick or open circle with a dash, and words. Keep the first two room faults instead if the room breaks. The live door card takes no focus. The shop still shows the current marks.
+- Read across in the same order everywhere. [Preferred land and neighbour](people-and-firsts.md), three extra furnishings beyond the four required, and a lit lamp outside the door. The neighbour counts at 25 Blocks, not at 26. Give the number of wishes met, then Happy at 3 or 4. Zero gives the usual price. At large type use a single column in the shop, and keep the four signs, count and lamp on the door with the full explanations in the shop.
+- Under the marks, show whether the land's Great Lamp exists and burns. If out, say what lights it. Count homes within 60 Blocks inclusive. One happy Resident or two housed Residents suffice. A happy shopkeeper can be too far away. The outside lamp for the fourth wish is an ordinary lamp. At the map's locked cup use the same reason. No pet count or universal lamp here.
+- At any Resident's shop show a purchase discount of 5% per met wish, at most 20%. Show full price, arrow and actual price. Round the discounted **total** up once. Three wishes turn 90 into 77. If a friend changes a wish while you hold Buy, stop repeating. Show the new quote and `shop.changed`. Require release and a fresh press before any changed price is charged. Sales, buyback, swaps and Quest rewards keep their terms.
+- Dot uses [Peg's single page](screens-two.md#peg-and-the-two-first-quests-step-2-ticket-2j). Buy a notice board or a map letter, each 90 coins before wishes. Move up/down, click or Enter, A buys. Too few coins shows `refuse.coins`. No room shows `refuse.bag_full`. Stay on that row, spend nothing. Place a board from the hand as furniture. Read the map letter by [2T](ticket-postman.md), including its existing refusals. Only the reader gets the chest.
+
 ## Decisions to check
 
 | Owner | Proposal used in the sketches |
@@ -138,6 +161,8 @@ In a fight the shortcut or hand must leave the player able to move. If it would 
 | Game Designer and Lead, 3O | Use the lamp's normal interaction reach to mean standing at it. Let the Host's departure decision settle a hit or close crossing the request. Refuse a Ghost the trip |
 | Game Designer, 3H | Use Thumb Skates as moving in the comparison. The sheets give no extra ban on a second identical name. Keep the kind limit and the rule against two moves on one press |
 | Game Designer, 3I | Count a refresh as newest, break ties by Host order. Mark up to two different timed kinds, matching the two places. On a third mark keep both ticks and explain. In combat defer a replacement to the bag. Check whether a Wrong potion's harmless minute uses one of the two places. Treat it separately meanwhile |
+| Game Designer, 3L | Keep Dot's last letter with the World as a shared address, without a bag item or a carrier who could disconnect. Update a replacement door automatically |
+| Game Designer, 3N–3O | Show the Great Lamp of the room's land at the door and shop. If the home serves a lamp across a boundary too, list that second lamp on the map |
 
 ## Lines for the Writer
 
@@ -206,3 +231,28 @@ For potions reuse `bag.potions`, `item.rest_potion`, `refuse.potion_none`, `refu
 | `item.miners_potion.card` | Dig a quarter faster. |
 | `item.glow_potion` | Glow potion |
 | `item.steady_potion` | Steady potion |
+
+For Dot reuse `help.talk`, `ask.shop`, `help.choose`, `help.close`, `shop.buy`, `shop.coins`, `shop.price` and the singular forms, `item.map_letter` and its card, `refuse.coins`, `refuse.coins.one`, `refuse.bag_full`, `room.lives`, `room.since`, `room.count`, `place.sunk_streets`, `place.long_meadow` and the distance keys. Keep the name Dot.
+
+| Proposed key | Text |
+|---|---|
+| `ask.job` | A job for us? |
+| `dot.letter` | Deliver the last letter |
+| `dot.door` | Take it to the marked door in another land. |
+| `dot.changed` | The letter has a new address. |
+| `dot.no_door` | We need a door in another land, 150 Blocks away or more. |
+| `dot.each` | For each of us |
+| `dot.shared` | Anyone here can finish it. Take your time. |
+| `dot.take` | Take the job |
+| `item.notice_board` | Notice board |
+| `shop.dot_only_sells` | Dot only sells. Crumb takes everything. |
+| `shop.changed` | The price changed. Check it before you buy. |
+| `wish.count` | {number} of 4 wishes |
+| `wish.happy` | Happy |
+| `wish.near` | {resident} nearby |
+| `wish.extra` | 3 extra furnishings |
+| `wish.outside` | Lamp outside |
+| `wish.off` | {number}% off |
+| `wish.lit` | Great Lamp lit |
+| `wish.absent` | No Great Lamp here yet. |
+| `wish.needs` | Within 60 Blocks, house one happy Resident or any two. |
