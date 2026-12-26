@@ -2,10 +2,19 @@ using System;
 
 namespace Lantern
 {
-    /// <summary>The moves of a Lantern Spirit's picture. The names are those in motion.json.</summary>
-    public enum SpiritMove { Idle, Run, Turn, Jump, Fall, Land, Dash, Attack, Upswing, Downhit, Swing, Throw, Heal, Hurt }
+    /// <summary>
+    /// The moves of a Lantern Spirit's picture. All but the last have the names in mask-motion.json; Gap is under
+    /// "gaps" there, one for each mask.
+    /// </summary>
+    public enum SpiritMove
+    {
+        Idle, Run, Turn, Jump, Fall, Land, Dash, Attack, Upswing, Downhit, Swing, Throw, Heal, Hurt, Gap,
+    }
 
-    /// <summary>How a Lantern Spirit is standing at one moment. Angles are degrees: 0 is down, 90 is ahead.</summary>
+    /// <summary>
+    /// How a Lantern Spirit is standing at one moment. Angles are degrees: 0 is down, 90 is ahead. The public fields
+    /// that are saved are what a key of a move sets; the rest follows by itself.
+    /// </summary>
     [Serializable]
     public sealed class SpiritPose
     {
@@ -17,11 +26,36 @@ namespace Lantern
         public float[] arms = new float[4];
         public bool armed;
         public float weapon;
-        public float flameHeight, flameTilt;
+        /// <summary>Of the back hand, then the front hand: which drawing, and whether it is turned by itself.</summary>
+        public int[] hands = new int[2];
+        public bool[] turned = new bool[2];
+        public float[] turn = new float[2];
         public int eyes;
-        // These follow by themselves; no key sets them.
+        /// <summary>How high the move wants the fire. Only a heal asks for anything but 1.</summary>
+        public float fire;
+
+        /// <summary>What one tongue of the fire is doing.</summary>
+        public struct Fire
+        {
+            /// <summary>The wind in it: how much, from 0 to 1, and where to, in degrees.</summary>
+            public float much, angle;
+            /// <summary>Which of its drawings shows, and what it does by itself.</summary>
+            public int stir;
+            public float turn, @long;
+        }
+
+        /// <summary>A bit that has torn off a tip, in the head's own places.</summary>
+        public struct Spark
+        {
+            public float x, y, size, turn;
+        }
+
         [NonSerialized] public readonly float[] strips = new float[5];
-        [NonSerialized] public float ring;
+        /// <summary>How high the fire burns, from 0.45 to 1 and more in a heal.</summary>
+        [NonSerialized] public float h;
+        [NonSerialized] public readonly Fire[] burning = new Fire[SpiritRig.MostTongues];
+        [NonSerialized] public readonly Spark[] sparks = new Spark[SpiritRig.MostSparks];
+        [NonSerialized] public int sparkCount;
 
         public void Blend(SpiritPose a, SpiritPose b, float share)
         {
@@ -35,16 +69,22 @@ namespace Lantern
                 arms[i] = Turn(a.arms[i], b.arms[i], share);
             armed = a.armed && b.armed;
             weapon = armed ? Turn(a.weapon, b.weapon, share) : 0f;
-            flameHeight = Mix(a.flameHeight, b.flameHeight, share);
-            flameTilt = Mix(a.flameTilt, b.flameTilt, share);
-            eyes = share < 0.5f ? a.eyes : b.eyes;
+            fire = Mix(a.fire, b.fire, share);
+            // Hands and eyes change at once, half way.
+            SpiritPose nearer = share < 0.5f ? a : b;
+            for (int i = 0; i < hands.Length; i++)
+            {
+                hands[i] = nearer.hands[i];
+                turned[i] = nearer.turned[i];
+                turn[i] = nearer.turn[i];
+            }
+            eyes = nearer.eyes;
         }
 
         public void CopyFrom(SpiritPose other)
         {
             Blend(other, other, 0f);
             Array.Copy(other.strips, strips, strips.Length);
-            ring = other.ring;
         }
 
         internal static float Mix(float a, float b, float share) => a + (b - a) * share;
@@ -75,32 +115,70 @@ namespace Lantern
         }
     }
 
-    /// <summary>How loosely the cloak, the lamp and the flame follow.</summary>
+    /// <summary>How loosely the coat follows.</summary>
     [Serializable]
     public sealed class SpiritFeel
     {
-        public float wind, loose, fan, lampBeats, lampLoose, flameBeats, flameLoose, blendSeconds;
+        public float wind, loose, fan, blendSeconds;
         public float[] beats;
     }
 
-    /// <summary>motion.json, made by docs/design-system/tools/build-parts.mjs.</summary>
+    /// <summary>Every number of how the fire moves. What each means: FIRE_FEEL in art/mask-motion.js.</summary>
+    [Serializable]
+    public sealed class SpiritBurn
+    {
+        public float calm, rise, risen, falls;
+        public float[] beats, loose;
+        public float down, up, hit, hitFor, health, stirs;
+        public float[] apart;
+        public float sway;
+        public float[] swayBeats;
+        public float breath;
+        public int sparks;
+        public float sparkEvery, sparkFor, sparkUp, sparkWind, blinkEvery, blinkFor;
+    }
+
+    /// <summary>The move in a gap 1 Block high, which differs from mask to mask because their legs do.</summary>
+    [Serializable]
+    public sealed class SpiritGap
+    {
+        public string mask;
+        public SpiritClip move;
+    }
+
+    /// <summary>mask-motion.json, made by docs/design-system/tools/build-parts.mjs.</summary>
     [Serializable]
     public sealed class SpiritMotion
     {
+        /// <summary>How the coat's strips lie in a gap.</summary>
+        public float[] gapStrips;
         public SpiritClip[] moves;
+        public SpiritGap[] gaps;
         public SpiritFeel feel;
+        public SpiritBurn fire;
 
-        public SpiritClip this[SpiritMove move] => moves[(int)move];
+        /// <summary>The move of this mask. The mask matters only in a gap.</summary>
+        public SpiritClip Clip(SpiritMove move, string mask)
+        {
+            if (move != SpiritMove.Gap)
+                return moves[(int)move];
+            foreach (SpiritGap gap in gaps)
+                if (gap.mask == mask)
+                    return gap.move;
+            throw new ArgumentException("No move in a gap for the mask " + mask);
+        }
     }
 
     /// <summary>
-    /// Moves one Lantern Spirit's picture. Limbs follow the keys of a move. The cloak, the lamp and the flame are
+    /// Moves one Lantern Spirit's picture. Limbs follow the keys of a move. The coat and the tongues of the fire are
     /// springs that react to speed. It is only for show and never touches movement.
-    /// It gives the same numbers as Puppet in docs/design-system/art/lantern-motion.js.
+    /// It gives the same numbers as MaskPuppet in docs/design-system/art/mask-motion.js.
     /// </summary>
     public sealed class SpiritPuppet
     {
         private const float LongestStep = 0.008f, FadeOutSeconds = 0.08f, StripsApart = 25f;
+        private const float CrawlSeconds = 0.09f;
+        private const int Heal = 4, Soft = 2;
 
         private struct Spring
         {
@@ -125,6 +203,11 @@ namespace Lantern
             }
         }
 
+        private struct Bit
+        {
+            public float X, Y, Across, Down, Turn, Age;
+        }
+
         // Wind from below never lifts the coat past the body: it opens like a bell instead. How far each strip may swing
         // out during a fast fall, in degrees, so that the body stays covered.
         private const float LeastDrop = 0.35f, FastFall = 6f;
@@ -134,16 +217,29 @@ namespace Lantern
         private static readonly int[] Outwards = { 2, 1, 0, 3, 4 }, Inner = { 1, 2, 2, 2, 3 };
 
         private readonly SpiritMotion motion;
+        private readonly SpiritRig rig;
+        private readonly string mask;
+        private readonly int seed;
         private readonly SpiritPose sampled = new(), from = new(), mixed = new(), top = new(), both = new();
         private readonly Spring[] cloth = new Spring[5];
-        private Spring lamp, flame;
+        private readonly Spring[] windAcross = new Spring[SpiritRig.MostTongues];
+        private readonly Spring[] windDown = new Spring[SpiritRig.MostTongues];
+        private readonly SpiritPose.Fire[] flow = new SpiritPose.Fire[SpiritRig.MostTongues];
+        private readonly SpiritPose.Fire[] tried = new SpiritPose.Fire[SpiritRig.MostTongues];
+        private readonly Bit[] bits = new Bit[SpiritRig.MostSparks];
+        private int bitCount, tipOf = -1;
         private bool blending;
-        private float time, since, clock, overTime;
+        private float time, since, clock, overTime, burn, high = 1f, low, struck = 9f, crawl, nextSpark;
         private SpiritMove? over;
 
-        public SpiritPuppet(SpiritMotion motion)
+        /// <summary>mask is the sheets' name of the mask. The seed keeps two players from burning alike.</summary>
+        public SpiritPuppet(SpiritMotion motion, SpiritRig rig, string mask, int seed)
         {
             this.motion = motion;
+            this.rig = rig;
+            this.mask = mask;
+            this.seed = seed;
+            burn = seed;
             float[] still = { -20f, -11f, -2f, 8f, 17f };
             for (int i = 0; i < cloth.Length; i++)
                 cloth[i].At = still[i];
@@ -152,11 +248,21 @@ namespace Lantern
         public SpiritPose Pose { get; } = new();
         public SpiritMove Move { get; private set; } = SpiritMove.Idle;
 
-        /// <summary>Share of full health, from 0 to 1. The flame burns lower as it falls.</summary>
-        public float Health { get; set; } = 1f;
+        /// <summary>Flames of health, from 0 to 5. The fire burns lower as they go.</summary>
+        public float Flames { get; set; } = 5f;
+
+        /// <summary>Holds the move where it is, for somebody who waits in a gap. The coat and the fire go on.</summary>
+        public bool Waits { get; set; }
 
         /// <summary>Whether a move that does not repeat has come to its end.</summary>
-        public bool IsDone => !motion[Move].loop && time >= motion[Move].seconds;
+        public bool IsDone
+        {
+            get
+            {
+                SpiritClip clip = motion.Clip(Move, mask);
+                return !clip.loop && time >= clip.seconds;
+            }
+        }
 
         public void Play(SpiritMove move, bool restart = false)
         {
@@ -177,25 +283,41 @@ namespace Lantern
             overTime = 0f;
         }
 
-        /// <summary>Call when it turns round: the cloak, the lamp and the flame stay where they were, then swing after it.</summary>
+        /// <summary>Being hit: the fire ducks for a moment.</summary>
+        public void Hit()
+        {
+            struck = 0f;
+            Play(SpiritMove.Hurt, restart: true);
+        }
+
+        /// <summary>Call when it turns round: the coat and the fire stay where they were, then swing after it.</summary>
         public void Turn()
         {
             Array.Reverse(cloth);
             for (int i = 0; i < cloth.Length; i++)
                 cloth[i].Mirror();
-            lamp.Mirror();
-            flame.Mirror();
+            for (int i = 0; i < windAcross.Length; i++)
+                windAcross[i].Mirror();
+            for (int i = 0; i < bitCount; i++)
+            {
+                bits[i].X = -bits[i].X;
+                bits[i].Across = -bits[i].Across;
+            }
         }
 
-        /// <summary>ahead is the speed towards where it faces, up the speed upwards, in units a second.</summary>
-        public void Update(float seconds, float ahead, float up)
+        /// <summary>
+        /// ahead is the speed towards where it faces, up the speed upwards, in units a second. roof is how high above
+        /// the feet solid rock begins, in the units of the drawing, or 0 for open air.
+        /// </summary>
+        public void Update(float seconds, float ahead, float up, float roof = 0f)
         {
-            time += seconds;
+            if (!Waits)
+                time += seconds;
             since += seconds;
             clock += seconds;
             SpiritFeel feel = motion.feel;
 
-            motion[Move].Sample(time, sampled);
+            motion.Clip(Move, mask).Sample(time, sampled);
             if (blending && since < feel.blendSeconds)
                 mixed.Blend(from, sampled, Ease(since / feel.blendSeconds));
             else
@@ -217,17 +339,122 @@ namespace Lantern
                 if (falls > 0f)
                     cloth[i].At = Math.Clamp(cloth[i].At, -most, most);
             }
-            lamp.Follow(-ahead * 3.2f, feel.lampBeats, feel.lampLoose, seconds);
-            flame.Follow(-ahead * 1.25f, feel.flameBeats, feel.flameLoose, seconds);
 
             Pose.CopyFrom(mixed);
+            float flicker = 1f + 0.045f * MathF.Sin(clock * 17f) + 0.03f * MathF.Sin(clock * 29.3f);
+            Pose.fire = mixed.fire * flicker * (1f - Math.Clamp(up * 0.012f, -0.22f, 0.22f));
+
             for (int i = 0; i < cloth.Length; i++)
                 Pose.strips[i] = cloth[i].At;
             KeepTogether(Pose.strips);
-            float flicker = 1f + 0.045f * MathF.Sin(clock * 17f) + 0.03f * MathF.Sin(clock * 29.3f);
-            Pose.flameHeight = mixed.flameHeight * (0.62f + 0.38f * Health) * flicker * (1f - Math.Clamp(up * 0.012f, -0.22f, 0.22f));
-            Pose.flameTilt = Math.Clamp(flame.At, -22f, 22f);
-            Pose.ring = Math.Clamp(-lamp.At, -70f, 70f) - mixed.lean * 0.4f;
+            crawl = Math.Clamp(crawl + (Move == SpiritMove.Gap ? seconds : -seconds) / CrawlSeconds, 0f, 1f);
+            for (int i = 0; i < cloth.Length; i++)
+                Pose.strips[i] = SpiritPose.Mix(Pose.strips[i] * rig.Body.stripSpread, motion.gapStrips[i], crawl);
+
+            burn += seconds;
+            struck += seconds;
+            Blow(seconds, ahead, up);
+            Duck(seconds, roof);
+            Shed(seconds);
+
+            SpiritBurn fire = motion.fire;
+            if (Pose.eyes == 0 && (burn + 1.3f * seed) % fire.blinkEvery < fire.blinkFor)
+                Pose.eyes = Soft;
+        }
+
+        /// <summary>The wind of each tongue, and what it does by itself.</summary>
+        private void Blow(float seconds, float ahead, float up)
+        {
+            SpiritBurn fire = motion.fire;
+            for (int i = 0; i < rig.Tongues; i++)
+            {
+                windAcross[i].Follow(-ahead - fire.risen * Math.Max(0f, up), fire.beats[i], fire.loose[i], seconds);
+                windDown[i].Follow(fire.falls * Math.Min(0f, up), fire.beats[i], fire.loose[i], seconds);
+                float x = windAcross[i].At, y = windDown[i].At, much = MathF.Sqrt(x * x + y * y);
+                flow[i].much = much / (much + fire.calm);
+                flow[i].angle = MathF.Atan2(y - fire.rise, x) * 180f / MathF.PI;
+                flow[i].stir = (int)MathF.Floor(burn * fire.stirs + fire.apart[i]) % SpiritRig.Stirs;
+                flow[i].turn = fire.sway * MathF.Sin(burn * 2f * MathF.PI * fire.swayBeats[i] + i * 1.7f);
+                flow[i].@long = 1f + fire.breath * MathF.Sin(burn * 13.1f + i * 2.1f)
+                    + fire.breath * 0.6f * MathF.Sin(burn * 22.7f + i);
+            }
+        }
+
+        /// <summary>Its height: health, a hit, a roof over it, and in a heal it draws in and then flares.</summary>
+        private void Duck(float seconds, float roof)
+        {
+            SpiritBurn fire = motion.fire;
+            float height = 0.45f + 0.55f * (Math.Clamp(Flames, 1f, 5f) - 1f) / Heal;
+            high += (height - high) * Math.Min(1f, seconds / fire.health * 2.5f);
+            float h = high * (Move == SpiritMove.Heal ? 1f + (Pose.fire - 1f) * 0.35f : 1f);
+
+            float hipY = rig.Body.hip + Pose.lift - Pose.crouch, lean = Pose.lean * MathF.PI / 180f;
+            float cx = MathF.Sin(lean) * rig.Body.body, cy = -hipY - MathF.Cos(lean) * rig.Body.body;
+
+            double need = struck < fire.hitFor ? fire.hit * (1f - struck / fire.hitFor) : 0f;
+            if (roof > 0f)
+                for (; need < 1d; need += 0.1d)
+                    if (rig.TopOf(Ducked(h, (float)need, tried), tried, Pose.head, cx, cy) + 3f <= roof)
+                        break;
+            float wanted = (float)Math.Min(1d, need);
+            low = wanted > low ? Math.Min(wanted, low + seconds / fire.down) : Math.Max(wanted, low - seconds / fire.up);
+            Pose.h = Ducked(h, low, Pose.burning);
+        }
+
+        // How far the fire has ducked, e from 0 to 1: writes its wind then into, and returns its height then.
+        private float Ducked(float h, float e, SpiritPose.Fire[] into)
+        {
+            for (int i = 0; i < rig.Tongues; i++)
+            {
+                SpiritPose.Fire fire = flow[i];
+                float to = ((fire.angle - 90f) % 360f + 360f) % 360f + 90f;
+                fire.much += e * Math.Max(0f, 0.8f - fire.much);
+                fire.angle = to + (186f - to) * e;
+                into[i] = fire;
+            }
+            return h - e * Math.Max(0f, h - 0.45f);
+        }
+
+        /// <summary>Bits that tear off the tips. None at the last flames, and none while the fire is ducked.</summary>
+        private void Shed(float seconds)
+        {
+            SpiritBurn fire = motion.fire;
+            int left = 0;
+            for (int i = 0; i < bitCount; i++)
+            {
+                Bit bit = bits[i];
+                bit.Age += seconds;
+                bit.X += bit.Across * seconds;
+                bit.Y += bit.Down * seconds;
+                if (bit.Age < fire.sparkFor)
+                    bits[left++] = bit;
+            }
+            bitCount = left;
+
+            nextSpark -= seconds;
+            if (nextSpark <= 0f && Pose.h >= 0.6f && low <= 0.3f && bitCount < Math.Min(fire.sparks, bits.Length))
+            {
+                nextSpark = fire.sparkEvery;
+                tipOf = (tipOf + 1) % Math.Min(3, rig.Tongues);
+                SpiritRig.Tongue tongue = rig[tipOf];
+                SpiritPose.Fire of = Pose.burning[tipOf];
+                SpiritRig.Lie lie = SpiritRig.Leaning(tongue, Pose.h, of.much, of.angle - Pose.head, of.turn, of.@long);
+                (float x, float y) = SpiritRig.Placed(lie, tongue, tongue.tip[0], tongue.tip[1]);
+                bits[bitCount++] = new Bit
+                {
+                    X = x, Y = y, Turn = tongue.turn + lie.Turn + 90f,
+                    Across = windAcross[tipOf].At * fire.sparkWind,
+                    Down = windDown[tipOf].At * fire.sparkWind - fire.sparkUp,
+                };
+            }
+
+            Pose.sparkCount = bitCount;
+            for (int i = 0; i < bitCount; i++)
+            {
+                float old = bits[i].Age / fire.sparkFor;
+                Pose.sparks[i] = new SpiritPose.Spark
+                    { x = bits[i].X, y = bits[i].Y, size = 4.6f * (1f - old * old), turn = bits[i].Turn };
+            }
         }
 
         /// <summary>The coat stays one coat: working outwards from the middle strip, each lies near its inner neighbour.</summary>
@@ -242,7 +469,7 @@ namespace Lantern
 
         private void PutOnTop(float seconds)
         {
-            SpiritClip clip = motion[over.Value];
+            SpiritClip clip = motion.Clip(over.Value, mask);
             float left = clip.seconds - overTime;
             clip.Sample(overTime, top);
             both.Blend(mixed, top, Math.Clamp(left / FadeOutSeconds, 0f, 1f));

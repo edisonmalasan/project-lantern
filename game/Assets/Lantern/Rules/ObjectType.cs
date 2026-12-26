@@ -63,7 +63,9 @@ namespace Lantern.Rules
         FrostMint = 37,
         Saltwort = 38,
         /// <summary>Old Hush's, in his hall once he was beaten there. It gives the Reel, and nobody wakes at it.</summary>
-        MemoryLamp = 39
+        MemoryLamp = 39,
+        /// <summary>A Forge 2 that was given Old Hush's bell bronze. It grew where it stood.</summary>
+        Forge3 = 40
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -128,7 +130,8 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Cactus, 1, 1, Hold.Ground, isUsedUp: true, isAsHighAsMade: true),
             new ObjectType(ObjectKind.FrostMint, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining }
+            new ObjectType(ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining },
+            new ObjectType(ObjectKind.Forge3, 2, 2, Hold.Ground, ItemKind.Forge3, isStation: true) { Head = PondHead.Heavy, GrownFrom = ObjectKind.Forge2 }
         };
 
         public readonly ObjectKind Kind;
@@ -161,6 +164,9 @@ namespace Lantern.Rules
         /// <summary>A thread can be tied to it.</summary>
         public readonly bool HoldsThread;
 
+        /// <summary>The station that was made into this one where it stood, or None.</summary>
+        public ObjectKind GrownFrom { get; private set; }
+
         /// <summary>What it makes of a Pond on a Stick that hits it.</summary>
         public PondHead Head { get; private set; }
 
@@ -192,6 +198,15 @@ namespace Lantern.Rules
         public static ObjectType Of(ObjectKind kind) => IsKnown(kind)
             ? all[(int)kind]
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such object.");
+
+        /// <summary>Whether this station does the work of that one: it is that one, or was grown from it.</summary>
+        public static bool DoesTheWorkOf(ItemKind station, ItemKind needed)
+        {
+            for (ObjectType type = Of(station); type != null; type = type.GrownFrom == ObjectKind.None ? null : Of(type.GrownFrom))
+                if (type.Item == needed)
+                    return true;
+            return false;
+        }
 
         /// <summary>What a player puts down with this Item in the hand, or null.</summary>
         public static ObjectType Of(ItemKind item) =>

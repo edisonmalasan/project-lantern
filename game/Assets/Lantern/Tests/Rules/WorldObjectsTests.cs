@@ -44,6 +44,7 @@ namespace Lantern.Tests.Rules
         [TestCase(ObjectKind.Table, 2, 1)]
         [TestCase(ObjectKind.Bed, 2, 1)]
         [TestCase(ObjectKind.Forge2, 2, 2)]
+        [TestCase(ObjectKind.Forge3, 2, 2)]
         [TestCase(ObjectKind.LampPost, 1, 3)]
         public void WhatStandsNeedsItsRoomAndGroundUnderItsWholeWidth(ObjectKind kind, int width, int height)
         {

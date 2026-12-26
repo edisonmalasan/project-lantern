@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Lantern.Rules;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -35,7 +36,31 @@ namespace Lantern.Tests
         {
             LogAssert.Expect(LogType.Error, new Regex("No pictures of \"nobody\""));
 
-            Assert.IsNull(SpiritPictures.For("nobody"));
+            Assert.IsFalse(SpiritPictures.Has("nobody"));
+        }
+
+        [Test]
+        public void EveryMaskWithEveryFireInEveryColourHasAllItsPictures()
+        {
+            var places = new SpiritRig.Place[SpiritRig.Most];
+            foreach (MaskShape mask in System.Enum.GetValues(typeof(MaskShape)))
+            foreach (FlameShape flame in System.Enum.GetValues(typeof(FlameShape)))
+            foreach (FlameColour colour in System.Enum.GetValues(typeof(FlameColour)))
+            {
+                SpiritPictures pictures = SpiritPictures.For(new Face(mask, flame, colour));
+                Assert.IsNotNull(pictures, $"{mask} {flame} {colour}");
+                var puppet = new SpiritPuppet(SpiritPictures.Motion, pictures.Rig, pictures.Mask, 0);
+                foreach (SpiritMove move in System.Enum.GetValues(typeof(SpiritMove)))
+                {
+                    puppet.Play(move);
+                    puppet.Update(0.1f, 3f, 0f);
+                    for (int i = pictures.Rig.Arrange(puppet.Pose, places) - 1; i >= 0; i--)
+                        Assert.IsNotNull(pictures[places[i].Part], places[i].Part);
+                }
+                foreach (float revive in new[] { 0f, 0.5f, 1f })
+                    for (int i = pictures.Rig.ArrangeGhost(puppet.Pose, revive, 0f, places) - 1; i >= 0; i--)
+                        Assert.IsNotNull(pictures[places[i].Part], places[i].Part);
+            }
         }
     }
 }

@@ -1,0 +1,202 @@
+{
+ "name": "face-wick-wick",
+ "pixelsPerUnit": 200,
+ "width": 512,
+ "height": 644,
+ "rig": {
+  "hip": 42,
+  "body": 38,
+  "arm": 19,
+  "thigh": 20.16,
+  "shin": 21.84,
+  "stripLength": [
+   56,
+   64,
+   67,
+   60,
+   50
+  ],
+  "stripWidth": 22,
+  "stripGap": 3.6,
+  "stripSpread": 0.92,
+  "chest": 23.56,
+  "ember": [
+   2.9,
+   -13
+  ],
+  "ghostHeight": 66
+ },
+ "parts": [
+  {
+   "name": "haze",
+   "x": 6,
+   "y": 6,
+   "width": 316,
+   "height": 316,
+   "hingeX": 158,
+   "hingeY": 158
+  },
+  {
+   "name": "smoke-line1",
+   "x": 328,
+   "y": 6,
+   "width": 72,
+   "height": 190,
+   "hingeX": 36,
+   "hingeY": 10
+  },
+  {
+   "name": "smoke1",
+   "x": 406,
+   "y": 6,
+   "width": 48,
+   "height": 154,
+   "hingeX": 24,
+   "hingeY": 8
+  },
+  {
+   "name": "smoke-line0",
+   "x": 6,
+   "y": 328,
+   "width": 72,
+   "height": 146,
+   "hingeX": 36,
+   "hingeY": 10
+  },
+  {
+   "name": "smoke-line2",
+   "x": 84,
+   "y": 328,
+   "width": 72,
+   "height": 134,
+   "hingeX": 36,
+   "hingeY": 10
+  },
+  {
+   "name": "smoke0",
+   "x": 162,
+   "y": 328,
+   "width": 48,
+   "height": 119,
+   "hingeX": 24,
+   "hingeY": 8
+  },
+  {
+   "name": "mask",
+   "x": 216,
+   "y": 328,
+   "width": 98,
+   "height": 114,
+   "hingeX": 46,
+   "hingeY": 94
+  },
+  {
+   "name": "ghost-mask",
+   "x": 320,
+   "y": 328,
+   "width": 98,
+   "height": 114,
+   "hingeX": 46,
+   "hingeY": 94
+  },
+  {
+   "name": "smoke2",
+   "x": 424,
+   "y": 328,
+   "width": 48,
+   "height": 109,
+   "hingeX": 24,
+   "hingeY": 8
+  },
+  {
+   "name": "hand-pinch",
+   "x": 6,
+   "y": 480,
+   "width": 84,
+   "height": 98,
+   "hingeX": 18,
+   "hingeY": 28
+  },
+  {
+   "name": "eyes-open",
+   "x": 96,
+   "y": 480,
+   "width": 76,
+   "height": 60,
+   "hingeX": 32,
+   "hingeY": 58
+  },
+  {
+   "name": "eyes-fierce",
+   "x": 178,
+   "y": 480,
+   "width": 76,
+   "height": 60,
+   "hingeX": 32,
+   "hingeY": 58
+  },
+  {
+   "name": "eyes-soft",
+   "x": 260,
+   "y": 480,
+   "width": 76,
+   "height": 60,
+   "hingeX": 32,
+   "hingeY": 58
+  },
+  {
+   "name": "eyes-hurt",
+   "x": 342,
+   "y": 480,
+   "width": 76,
+   "height": 60,
+   "hingeX": 32,
+   "hingeY": 58
+  },
+  {
+   "name": "eyes-wide",
+   "x": 424,
+   "y": 480,
+   "width": 76,
+   "height": 60,
+   "hingeX": 32,
+   "hingeY": 58
+  },
+  {
+   "name": "hand-open",
+   "x": 6,
+   "y": 584,
+   "width": 56,
+   "height": 52,
+   "hingeX": 24,
+   "hingeY": 22
+  },
+  {
+   "name": "hand-grip",
+   "x": 68,
+   "y": 584,
+   "width": 56,
+   "height": 52,
+   "hingeX": 24,
+   "hingeY": 22
+  },
+  {
+   "name": "ghost-eyes",
+   "x": 130,
+   "y": 584,
+   "width": 64,
+   "height": 48,
+   "hingeX": 26,
+   "hingeY": 56
+  },
+  {
+   "name": "ember",
+   "x": 200,
+   "y": 584,
+   "width": 24,
+   "height": 24,
+   "hingeX": 12,
+   "hingeY": 12
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   const need = (name, file) => root[name] || (typeof require !== 'undefined' ? require(file) : null);
-  const A = need('LanternArt', './lantern-art.js'), B = need('BellArt', './bell-art.js'), M = need('LanternMotion', './lantern-motion.js'), W = need('WorldArt', './world-art.js'), K = need('BellMotion', './bell-motion.js');
+  const A = need('LanternArt', './lantern-art.js'), B = need('BellArt', './bell-art.js'), P = need('LanternMask', './mask-art.js'), R = need('LanternMaskMotion', './mask-motion.js'), W = need('WorldArt', './world-art.js'), K = need('BellMotion', './bell-motion.js');
   const { C, WHO, glow, dot, line, n } = A;
   const G = 2 * 3.5 / (0.36 * 0.36), JUMP = G * 0.36, STEP = 1 / 120, SCALE = 0.8;
   const HOOKS = [[-8, 6], [0, 5.5], [8, 6]];
@@ -21,7 +21,7 @@
     reset() {
       const p = this.plan;
       Object.assign(this, { x: p.x, y: 0, vx: 0, vy: 0, face: p.face, target: p.x, next: 0, ground: true, dash: 0, busy: 0, clip: 'idle', hold: null, light: p.light, health: 5, slash: null, trail: [], landed: 9, flash: 0 });
-      this.puppet = new M.Puppet();
+      this.puppet = new R.MaskPuppet(this.who);
       for (let i = 0; i < 60; i++) this.puppet.update(1 / 60, 0, 0);
     }
     step(t, dt, fight) {
@@ -54,7 +54,7 @@
       else if (Math.abs(this.vx) > 1.2) clip = 'run';
       else if (this.landed < 0.14) clip = 'land';
       this.clip = clip;
-      this.puppet.health = this.health / 5;
+      this.puppet.flames = this.health;
       if (this.face !== faced) this.puppet.turn();
       this.puppet.play(clip);
       this.puppet.update(dt, this.vx * this.face, this.vy);
@@ -70,7 +70,7 @@
       if (o.hold === 'bell') { this.hold = 'bell'; this.puppet.act('throw'); this.held = 0; }
       else if (o.hold !== undefined) { const h = HOOKS[o.hold]; this.hold = h; this.rope = Math.hypot(this.x - h[0], this.y + 0.62 - h[1]); }
       if (o.free) { this.hold = null; }
-      if (o.hurt) { this.clip = 'hurt'; this.busy = 0.18; this.vx = -this.face * 7; this.vy = 6; this.health -= 1; this.flash = 0.6; this.target = this.x - this.face * 1.1; }
+      if (o.hurt) { this.puppet.hit(); this.clip = 'hurt'; this.busy = 0.18; this.vx = -this.face * 7; this.vy = 6; this.health -= 1; this.flash = 0.6; this.target = this.x - this.face * 1.1; }
       if (o.heal) { this.clip = 'heal'; this.busy = 0.8; this.healing = true; this.target = this.x; this.vx = 0; }
     }
     swing(dt) {
@@ -81,11 +81,11 @@
       if (d > this.rope) { dx *= this.rope / d; dy *= this.rope / d; this.vx = (hx + dx - this.x) / dt; this.vy = (hy + dy - 0.62 - this.y) / dt; }
       if (Math.abs(this.vx) > 2) this.face = Math.sign(this.vx);
     }
-    heart() { return A.heartOf({ who: this.who, pose: this.puppet.pose, x: this.x * 100, y: -this.y * 100, scale: SCALE, flip: this.face < 0 }); }
+    hand() { return P.handIn({ who: this.who, pose: this.puppet.pose, x: this.x * 100, y: -this.y * 100, scale: SCALE, flip: this.face < 0 }); }
     draw(time) {
       const at = q => ({ who: this.who, pose: q.pose, x: q.x * 100, y: -q.y * 100, scale: SCALE, flip: q.face < 0 });
-      let art = this.trail.map(q => `<g opacity="${n(0.34 * (1 - q.age / 0.2))}">${A.spirit({ ...at(q), glow: 0, time })}</g>`).join('');
-      art += A.spirit({ ...at({ pose: this.puppet.pose, x: this.x, y: this.y, face: this.face }), time });
+      let art = this.trail.map(q => `<g opacity="${n(0.34 * (1 - q.age / 0.2))}">${P.spirit({ ...at(q), glow: 0 })}</g>`).join('');
+      art += P.spirit({ ...at({ pose: this.puppet.pose, x: this.x, y: this.y, face: this.face }), glow: 0.3 });
       if (this.landed < 0.24 && this.ground) for (let i = 0; i < 4; i++) { const q = this.landed / 0.24; art += dot(this.x * 100 + (i % 2 ? 1 : -1) * (16 + i * 8 + 34 * q), -this.y * 100 - 5 - 9 * q, 8 * (1 - q) + 2, C.fog, `opacity="${n(0.5 * (1 - q))}"`); }
       if (this.slash) art += B.slash(this.x * 100 + this.face * 14, -this.y * 100 - 62, 0, WHO[this.who].colour, this.face, Math.max(0, 1 - Math.max(0, this.slash.age - 0.06) / 0.1));
       if (this.flash > 0.42) art += glow(this.x * 100, -this.y * 100 - 50, 120, C.white, 0.8 * (this.flash - 0.42) / 0.18);
@@ -122,10 +122,10 @@
       art += K.warning(s, l, r);
       const nudge = this.struck < 0.12 ? 5 * Math.sin(this.struck * 90) * (1 - this.struck / 0.12) : 0;
       art += `<g transform="translate(${n(nudge)} 0)">${K.draw(s, { broken: true, open })}</g>`;
-      for (const a of [this.wick, this.reed]) if (a.hold) { const h = a.heart(), to = a.hold === 'bell' ? [cx, -(s.rim + 0.8) * 100] : [a.hold[0] * 100, -a.hold[1] * 100]; art += B.thread(h[0], h[1], to[0], to[1], { time: this.t }); }
+      for (const a of [this.wick, this.reed]) if (a.hold) { const h = a.hand(), to = a.hold === 'bell' ? [cx, -(s.rim + 0.8) * 100] : [a.hold[0] * 100, -a.hold[1] * 100]; art += B.thread(h[0], h[1], to[0], to[1], { time: this.t }); }
       art += this.reed.draw(this.t) + this.wick.draw(this.t);
       if (this.struck < 0.12) art += B.spark(this.reed.x * 100 + this.reed.face * 128, -92, 46 * (1 - this.struck / 0.2), C.thread);
-      art += W.marker(this.wick.x * 100, -this.wick.y * 100 - 126);
+      art += W.marker(this.wick.x * 100, -this.wick.y * 100 - 160);
       const k = s.shake ? s.shake * 100 : 0;
       return { art, shake: [Math.sin(this.t * 97) * k * 0.4, Math.cos(this.t * 83) * k] };
     }

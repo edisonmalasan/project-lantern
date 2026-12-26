@@ -140,18 +140,48 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 
 If several things drop at once, only the rarest is heard.
 
-### Six rules for whoever builds this into the game
+### The first six traps, and the forge
 
-Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds), 5 and 6 from [the one on file 6](#the-game-directors-verdict-on-file-6). Each needs a test in `GameSoundTests`.
+All *made, file 7*. These are the names the game will call them by. A warning is as long as in [3C](sandbox/step-3-numbers.md#3c--six-devices), and it stops when the act begins. *Near* as always: you, and friends within a screen at half volume.
+
+| File | It tells you | Who | Loud | How long, s |
+|---|---|---|---|---|
+| `pin-organ-warning` | The key turns: five even clicks, one for each pin | near | 5 | 0.6 |
+| `pin-organ-pin-1..5` | A pin is shot. Five pipes going down to D, **always in this order,** never at random | near | 4 | 0.2, one every 0.1 |
+| `pin-organ-stone` | A pin has met stone | near | 2 | 0.14 |
+| `pin-organ-hits` | A pin has met somebody | near | 4 | 0.2 |
+| `pin-organ-rests` | The pins go back. The snap at its end: it can shoot again | near | 2 | 2.0, from the moment the last pin stops |
+| `trip-thread-touched` | The line has given way. No warning of its own | near | 4 | 0.1 |
+| `spring-plate-warning` | A click, and steel drawn tight | near | 5 | 0.5 |
+| `spring-plate-throws` | You fly | near | 4 | 0.42 |
+| `hour-weight-warning` | The chain rattles | near | 5 | 0.9 |
+| `hour-weight-falls` | It comes down. **Cut it off within 0.01 s when it lands** | near | 3 | 0.6 at most; 0.2 in the trial |
+| `hour-weight-lands` | It is on the ground, and rolls | near | 5 | 0.6 |
+| `hour-weight-rolls` (loop) | It is still rolling. **Fade it out in 0.01 s when it stops** | near | 4 | 1.0, runs on into itself |
+| `hour-weight-wall` | It has met a wall and lies still | near | 5 | 0.7 |
+| `steam-valve-warning` | It whistles, climbing and never wobbling: a wobble is the Walking Kettle's | near | 5 | 0.7 |
+| `steam-valve-jet` | While you hear it, it hurts | near | 4 | 1.5 |
+| `steam-valve-ends` | It is over | near | 2 | 0.6 |
+| `popper-mine-warning` | The fuse | near | 5 | 0.9 |
+| `popper-mine-bang` | The hole | near | 5 | 0.8 |
+| `forge-grows` | A Forge 2 is a Forge 3 now | near | 3 | 2.1 |
+| `iron-bar-done` | A bar of cold iron: into the water, and laid down | near | 3 | 0.95 |
+
+`popper-fuse` and `popper-bang` above belong to the Popper that is thrown and are not made. Whoever joins or loads in the middle of a warning or a jet hears it from the time already passed, so that it still ends at the right moment.
+
+### Seven rules for whoever builds this into the game
+
+Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds), 5 and 6 from [the one on file 6](#the-game-directors-verdict-on-file-6), 7 from the Producer. Each needs a test in `GameSoundTests`.
 
 | # | Rule | Why |
 |---|---|---|
-| 1 | **While a boss's warning sounds, digging, placing and picking up play 6 dB softer** (half as large), your own and your friends'. Down within 0.05 s, up again in 0.2 s. They never stop | At the worst moment digging covers half of one stroke of the Toll |
+| 1 | **While a boss's warning sounds, digging, placing, picking up and the acts of traps play 6 dB softer** (half as large), your own and your friends' (trap warnings stay full). Down within 0.05 s, up again in 0.2 s. They never stop | At the worst moment digging covers half of one stroke of the Toll, and a steady steam jet drops Toll to 68% and Snare to 76% |
 | 2 | **At most 4 `pickup` sounds in any one second.** The rest are silent; the picture shows how many things came | 24 at once are 6 dB louder than one |
 | 3 | **In a boss fight only the first stroke of Rarities 4 to 6 plays.** The whole show comes when the fight is over | Midnight gets faster and faster, exactly as Snare does |
 | 4 | **After Old Hush the show waits 8 seconds** | His hour must die away first |
 | 5 | **While a friend's `hurt` sounds (it plays at half volume), Mob strikes play 6 dB softer** (half as large): down within 0.01 s, held until 0.2 s after `hurt` began, up again in 0.05 s. Strikes only, never the warnings | Under a full blow a friend's hurt can lose almost half of its moments |
-| 6 | **A healing that breaks off fades its rise within 0.01 s, and the last note plays only when the healing succeeds,** however late the break comes. So `heal` goes into the game as two files, the 0.8 s of rise and the note; the listening file has them in one | The note says that health came back |
+| 6 | **A healing that breaks off fades its rise within 0.01 s, and the last note plays only when the healing succeeds,** however late the break comes. So it is two files: `heal-rise`, 0.8 s, and `heal-done`, the note | The note says that health came back |
+| 7 | **A Mob's strike on a friend plays 6 dB softer** (half as large) than one on you. When rule 5 holds too, it stays at 6 dB and does not become 12 | You hear at once whom it hit |
 
 ### You and your friends
 
@@ -165,7 +195,7 @@ Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verd
 | `tether-friend` | A friend has hold of you | the friend held | 5 | *Has* |
 | `reel-fly` | You fly to the hook. A string wound up fast | near | 3 | B |
 | `hurt` | You, or a friend, lost health | near | 6 | *Has* |
-| `heal`, `light-passed` | Healing, as long as it takes, then one note (*made, file 6*; stop it if healing is broken off); a friend's Light arrives | near | 3 | A |
+| `heal-rise`, `heal-done`, `light-passed` | Healing, as long as it takes; it has worked (both *made, file 6*, see rule 6); a friend's Light arrives | near | 3 | A |
 | `ghost-fall`, `ghost-revived` | A friend is down; is back | all | 5 | A *draft*; *has* |
 | `clean-hit` | You dodged well, and this hit was half as strong again. A clear *ting* on A | you | 4 | A |
 | `burning` (loop), `stuck`, `cactus` | What is happening to whoever you see it on | near | 2 | B |
@@ -493,3 +523,36 @@ I measured two things that the page does not say:
 1. With the pick going, which landings cost you health? Mix the same landing and cloth blow with and without `hurt`, in shuffled order.
 2. At 18.9 s, eyes shut, when does the thread catch and when does it let go?
 3. Replay the run at 29.7 s. Which move, if any, would you turn down first?
+
+### The Game Director's verdict on file 7
+
+2026-12-26, on `2891aac1` and [the measurements](sounds/README.md#7-the-first-six-traps-and-the-forge). **All 20 sound entries PASS** (including all five pin pitches) by the rules, names and measured numbers. I cannot hear them; the user's ears decide whether they work in play.
+
+| Sound | Verdict | What a player can go by |
+|---|---|---|
+| `pin-organ-warning` | **PASS** | Ends at 0.58 s (0.60 s in 3C), 95% mean / 92% worst on top, sharpness −28.8 dB, and 11.0 to 13.6 dB from other warnings in its first 0.2 s. |
+| `spring-plate-warning` | **PASS** | Ends at 0.49 s (0.50 s in 3C), 100% on top, sharpness −29.9 dB, and at least 10.8 dB from other warnings in its first 0.2 s. |
+| `hour-weight-warning` | **PASS** | Ends at 0.89 s (0.90 s in 3C), 99% mean / 97% worst on top, sharpness −28.5 dB, and 7.9 dB from `bell-toll-warning` in its first 0.2 s (34 continuous links under a hum vs three strokes 0.30 s apart). |
+| `steam-valve-warning` | **PASS** | Ends at 0.70 s (0.70 s in 3C), 96% mean / 93% worst on top, quietest sharpness (−33.4 dB), and at least 10.3 dB from other warnings in its first 0.2 s; steady pitch avoids the Walking Kettle's wobble. |
+| `popper-mine-warning` | **PASS** | Ends at 0.90 s (0.90 s in 3C), 99% mean / 97% worst on top, sharpness −26.6 dB (softer than the Wick Snipper's −26.3 dB), and at least 9.2 dB from other warnings in its first 0.2 s. |
+| `pin-organ-pin-1..5` | **PASS all five** | Five descending pipes to D, always in order; at least 7.8 dB from every warning, Rarity, Block and move. |
+| `pin-organ-stone` | **PASS** | 0.14 s at −36.0 LUFS. Closest to `place-ore-3` (5.0 dB), which answers your own press, and at least 7.3 dB from every warning. |
+| `pin-organ-hits` | **PASS** | 0.20 s at −29.2 LUFS (12.8 LU louder than `land-2`, 5.2 dB away); at least 7.4 dB from every warning. |
+| `pin-organ-rests` | **PASS** | Five soft clicks over 2.00 s ending in a lock snap at −40.3 LUFS; unmistakable rhythm and at least 7.3 dB from every warning. |
+| `trip-thread-touched` | **PASS** | Dry 0.10 s cord with no note, so it never mimics `tether-hold`; at least 8.4 dB from every other sound. |
+| `spring-plate-throws` | **PASS** | 0.42 s pitch drop right after the 0.50 s click; at least 8.0 dB from every warning. |
+| `hour-weight-falls` | **PASS** | Cut within 0.01 s on landing; at least 7.4 dB from every warning. |
+| `hour-weight-lands` | **PASS** | Heavy 0.60 s thud at −26.6 LUFS (15.4 LU louder than `land-3` at 4.7 dB); at least 8.1 dB from every warning. |
+| `hour-weight-rolls` | **PASS** | 1.00 s loop with a 4 Hz wobble at −28.0 LUFS (faded in 0.01 s on stop). 5.4 dB from `hurt`, which is 5.5 LU louder and holds two clashing notes for 0.20 s; at least 9.9 dB from every warning. |
+| `hour-weight-wall` | **PASS** | 0.70 s stop at −26.3 LUFS after the roll; at least 9.8 dB from every warning. |
+| `steam-valve-jet` | **PASS** | 1.50 s steady jet at −27.0 LUFS leaving 1500–2700 Hz open so Mob warnings stay 96–100% on top; rule 1 protects boss warnings while it runs. |
+| `steam-valve-ends` | **PASS** | 0.60 s tail at −37.0 LUFS; 4.2 dB from `bell-toll-warning` by spectrum, but over 14 LU softer than warnings and only two quiet drips after a 1.5 s hiss. |
+| `popper-mine-bang` | **PASS** | 0.80 s boom at −25.5 LUFS, at least 10.8 dB from every warning; `moth-lamp-warning` stays 88% on top over repeated bangs and all other Mob warnings 90–100%. |
+| `forge-grows` | **PASS** | 2.10 s of two iron hammer blows, bellows breath and a warm D4–A4–D5 chord with no bell ring; at least 7.5 dB from every warning. |
+| `iron-bar-done` | **PASS** | 0.95 s water quench then iron clink and D4–A4 at −34.0 LUFS; 6.7 dB from `bell-sweep-warning` only at equal loudness, against a Loud 6 falling sweep, and plays only when smelting finishes. |
+
+**Rule 1 now covers the acts of traps.** Trap warnings stay at full volume so a trap warning during a boss warning is never hidden, while all trap acts (`pin-organ-*`, `trip-thread-touched`, `spring-plate-throws`, `hour-weight-*`, `steam-valve-jet`, `steam-valve-ends`, `popper-mine-bang`) dip 6 dB on the same 0.05 s / 0.2 s envelope as digging, placing and picking up. To prove it, run `warnings_over` (`stands_out`) in [compose_world_sounds.py](../tools/compose_world_sounds.py) with each trap-act train in `trap_trains` scaled down by 6 dB over the Bell's music and confirm `bell-toll-warning` and `bell-snare-warning` over `steam-valve-jet` recover close to their music-alone marks (92% and 86%), then test trap acts under rule 1 in `GameSoundTests`.
+
+**Healing in two files and a friend's strike at −6 dB (rules 6 and 7) are both right.** Splitting healing into `heal-rise` (0.80 s, 7.0 dB from the nearest warning) and `heal-done` (0.55 s, 10.0 dB from the nearest Bell warning) enforces rule 6 cleanly so broken-off healing never plays the success note. Keeping a Mob's strike on a friend at −6 dB (never −12 dB when rule 5 also holds) matches the *near* rule, lets you hear at once whom the Mob struck without burying the sound, and keeps all 540 friend-`hurt` overlap checks clear.
+
+**The one new question for the user is worth their time.** Asking at 0:00 what each of the five warnings sounds like it is about to do tests the only thing numbers cannot prove—whether human ears read each 0.5–0.9 s warning as the right danger—and keeping it in section 7 preserves the short five-question focus at the top.

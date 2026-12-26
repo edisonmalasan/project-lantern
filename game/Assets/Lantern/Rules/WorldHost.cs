@@ -868,7 +868,14 @@ namespace Lantern.Rules
                 case MessageKind.Make:
                 {
                     int recipe = r.ReadUInt16();
-                    return asked => Craft(asked, chests => Crafting.Make(recipe, asked.Bag, chests, objects.StationsNear(asked.Seen)));
+                    return asked => Craft(asked, chests =>
+                    {
+                        CraftAnswer answer = Crafting.Make(recipe, asked.Bag, chests, objects.StationsNear(asked.Seen));
+                        // The price is taken: the station that stands there grows in the same step.
+                        if (answer.Yes && Recipe.All[recipe].GrowsItsStation)
+                            GrowStation(asked.Seen, Recipe.All[recipe]);
+                        return answer;
+                    });
                 }
                 case MessageKind.Upgrade:
                 {
@@ -1146,6 +1153,14 @@ namespace Lantern.Rules
         }
 
         private void UseBag(Asked asked, bool done) => Finish(asked, done ? Refusal.None : Refusal.Changed);
+
+        // Which of several stations it is says the Host: the nearest one to where it sees them.
+        private void GrowStation(Body seen, Recipe recipe)
+        {
+            WorldObject station = objects.StationNear(seen, recipe.Station);
+            objects.Replace(new WorldObject(recipe.Makes[0].Kind, station.Spot));
+            TellObjects(Chunk.Of(station.Spot));
+        }
 
         private void Craft(Asked asked, Func<IEnumerable<Chest>, CraftAnswer> craft)
         {

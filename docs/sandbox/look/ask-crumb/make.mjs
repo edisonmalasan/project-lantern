@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { crumb, done, edge, page, player, shot } from '../wire.mjs';
+import { crumb, done, edge, friendRow, page, player, shot } from '../wire.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
 const words = readFileSync(join(home, '../../words-step-2.md'), 'utf8');
@@ -13,14 +13,14 @@ const longest = lines.filter(q => /^(now|rumour)/.test(q.key)).sort((a, b) => b.
 
 const land = (shift = 0) => `<svg class="w" viewBox="0 0 1920 1080"><path d="M0 560 Q400 420 800 540 T1500 500 T1920 540 V1080 H0Z" fill="#b5c8c1"/><g transform="translate(${-shift} 0)"><path d="M-60 752 H2900 V1080 H-60Z" fill="#53615f"/><path d="M-60 752 H2900" stroke="#0b111b" stroke-width="4"/>
 ${player(1040, 752, '#ffcf5c')}${crumb(1192, 752)}${player(1300, 752, '#53c88f', true)}${player(1500, 752, '#f7f1d0')}${player(760, 752, '#4b78fc')}</g></svg>`;
-const friends = ['Reed', 'Tallow', 'Glim'].map((name, i) => `<div class="at friend" style="top:${240 + i * 70}px">${name}</div>`).join('');
+const friends = ['Reed', 'Tallow', 'Glim'].map((name, i) => friendRow(name, 240 + i * 70)).join('');
 const help = pad => pad
   ? '<div class="at help pad"><kbd>A</kbd>Choose<kbd>B</kbd>Close</div>'
   : '<div class="at help"><kbd>Enter</kbd>Choose<kbd>Esc</kbd>Close</div>';
 
 // The tail is long, so that the open bag over a friend beside Crumb stays in view.
 // The upper edge grows, the lower one stays: so the rows never move under the finger.
-const balloon = (text, dots, of) => `<div class="balloon" style="left:850px;bottom:522px"><svg viewBox="0 0 684 340" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M10 5 Q340 -4 676 7 Q686 170 677 334 Q350 344 7 336 Q-3 170 10 5Z" fill="#111c28" fill-opacity=".96" stroke="#0b111b" stroke-width="3"/></svg>
+const balloon = (text, dots, of) => `<div class="balloon" style="left:850px;bottom:542px"><svg viewBox="0 0 684 340" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M10 5 Q340 -4 676 7 Q686 170 677 334 Q350 344 7 336 Q-3 170 10 5Z" fill="#111c28" fill-opacity=".96" stroke="#0b111b" stroke-width="3"/></svg>
 <svg style="inset:auto auto -72px 320px;width:44px;height:76px;z-index:0" viewBox="0 0 44 76"><path d="M4 2 Q18 30 22 73 Q26 30 40 2" fill="#111c28" stroke="#0b111b" stroke-width="3"/></svg>
 <div class="say">${text}</div><div class="rule"></div><div class="row">Shop</div><div class="row">What is this for?</div><div class="row on">What now?<span class="dots">${Array.from({ length: of }, (_, i) => `<i class="${i === dots - 1 ? 'f' : ''}"></i>`).join('')}</span></div><div class="row">Carry the bun to Peg</div></div>`;
 

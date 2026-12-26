@@ -256,9 +256,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheNearerOfTwoIsMetInWhicheverOrderTheyAreGiven()
+        public void TheNearerOfTwoIsMetInWhicheverOrderTheyAreGiven([Values] bool isFartherFirst)
         {
-            var news = Burst(Organ(), Cellar(), Player(Bo, 12.5f), Player(Ada, 9.5f));
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            TrapBody nearer = Player(Ada, 9.5f), farther = Player(Bo, 12.5f);
+            // One step that takes each pin past both.
+            var news = Pass(organ, world, 30, isFartherFirst ? new[] { farther, nearer } : new[] { nearer, farther });
             Assert.AreEqual(Ada, Hits(news).Single().Who);
         }
 

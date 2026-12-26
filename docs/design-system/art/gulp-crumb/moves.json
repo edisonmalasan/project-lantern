@@ -1,0 +1,1346 @@
+{
+ "about": "Made by tools/gulp-crumb.mjs from art/gulp-crumb/motion.mjs. Never edit by hand. Blocks, degrees clockwise, seconds; for a figure that looks to the right. Between two keys: 3t²-2t³. share: time is the share of the flight, not seconds.",
+ "gulp": {
+  "places": {
+   "eyeA": [
+    0.4286,
+    0.3896
+   ],
+   "eyeB": [
+    0.5065,
+    0.2987
+   ],
+   "garden": {
+    "flowers": [
+     -0.0779,
+     0.1169
+    ],
+    "gate": [
+     -0.0649,
+     0.1558
+    ],
+    "wall": [
+     -0.0779,
+     0.1169
+    ],
+    "hive": [
+     -0.0779,
+     0.1169
+    ],
+    "lamp": [
+     -0.0779,
+     0.1169
+    ],
+    "bag": [
+     -0.0779,
+     0.1169
+    ]
+   },
+   "gatePost": 0.264,
+   "gateMiddles": {
+    "post": 0.344,
+    "short": -0.34,
+    "shut": 0.17
+   }
+  },
+  "moves": [
+   {
+    "name": "calm",
+    "loop": true,
+    "seconds": 1.8,
+    "eyes": "wander",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 1,
+      "high": 1,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.9,
+      "wide": 1.025,
+      "high": 0.965,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 1.8,
+      "wide": 1,
+      "high": 1,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "air",
+    "share": true,
+    "seconds": 1,
+    "eyes": "front",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 0.88,
+      "high": 1.14,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.5,
+      "wide": 1.02,
+      "high": 0.98,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 1,
+      "wide": 0.93,
+      "high": 1.09,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "ground",
+    "loop": false,
+    "seconds": 0.3,
+    "eyes": "front",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 1.2,
+      "high": 0.8,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.14,
+      "wide": 0.95,
+      "high": 1.06,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.22,
+      "wide": 1.06,
+      "high": 0.93,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.3,
+      "wide": 1.1,
+      "high": 0.88,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "warning",
+    "seconds": 0.6,
+    "eyes": "narrow",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 1.05,
+      "high": 0.95,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.06,
+      "wide": 1.12,
+      "high": 0.86,
+      "turn": 0,
+      "rim": 1,
+      "under": 0
+     },
+     {
+      "time": 0.3,
+      "wide": 1.34,
+      "high": 0.52,
+      "turn": 0,
+      "rim": 1,
+      "under": 0
+     },
+     {
+      "time": 0.38,
+      "wide": 1.31,
+      "high": 0.55,
+      "turn": 0,
+      "rim": 1,
+      "under": 0
+     },
+     {
+      "time": 0.46,
+      "wide": 1.35,
+      "high": 0.5,
+      "turn": 0,
+      "rim": 1,
+      "under": 0
+     },
+     {
+      "time": 0.54,
+      "wide": 1.32,
+      "high": 0.54,
+      "turn": 0,
+      "rim": 1,
+      "under": 0
+     },
+     {
+      "time": 0.6,
+      "wide": 1.38,
+      "high": 0.47,
+      "turn": 0,
+      "rim": 1,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "leap",
+    "share": true,
+    "seconds": 1,
+    "eyes": "narrow",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 0.8,
+      "high": 1.24,
+      "turn": 8,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.3,
+      "wide": 0.92,
+      "high": 1.1,
+      "turn": 5,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.499,
+      "wide": 1.02,
+      "high": 0.98,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.5,
+      "wide": 1.02,
+      "high": 0.98,
+      "turn": 0,
+      "rim": 0,
+      "under": 1
+     },
+     {
+      "time": 0.75,
+      "wide": 0.97,
+      "high": 1.05,
+      "turn": -3,
+      "rim": 0,
+      "under": 1
+     },
+     {
+      "time": 1,
+      "wide": 0.92,
+      "high": 1.1,
+      "turn": 0,
+      "rim": 0,
+      "under": 1
+     }
+    ]
+   },
+   {
+    "name": "rest",
+    "seconds": 1.2,
+    "eyes": "dizzy",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 1.36,
+      "high": 0.6,
+      "turn": 0,
+      "rim": 0,
+      "under": 1
+     },
+     {
+      "time": 0.05,
+      "wide": 1.34,
+      "high": 0.62,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.2,
+      "wide": 0.9,
+      "high": 1.13,
+      "turn": -4,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.36,
+      "wide": 1.14,
+      "high": 0.85,
+      "turn": 4,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.52,
+      "wide": 0.94,
+      "high": 1.07,
+      "turn": -3,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.68,
+      "wide": 1.08,
+      "high": 0.92,
+      "turn": 2.5,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.84,
+      "wide": 0.97,
+      "high": 1.03,
+      "turn": -1.5,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 1,
+      "wide": 1.03,
+      "high": 0.97,
+      "turn": 1,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 1.2,
+      "wide": 1,
+      "high": 1,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "hurtAhead",
+    "seconds": 0.4,
+    "eyes": "shut",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 0.8,
+      "high": 1.06,
+      "turn": -11,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.12,
+      "wide": 1.13,
+      "high": 0.88,
+      "turn": 7,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.24,
+      "wide": 0.95,
+      "high": 1.05,
+      "turn": -3,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.4,
+      "wide": 1,
+      "high": 1,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "hurtBehind",
+    "seconds": 0.4,
+    "eyes": "shut",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 0.8,
+      "high": 1.06,
+      "turn": 11,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.12,
+      "wide": 1.13,
+      "high": 0.88,
+      "turn": -7,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.24,
+      "wide": 0.95,
+      "high": 1.05,
+      "turn": 3,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.4,
+      "wide": 1,
+      "high": 1,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "hurtAbove",
+    "seconds": 0.4,
+    "eyes": "shut",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 1.26,
+      "high": 0.66,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.12,
+      "wide": 0.9,
+      "high": 1.12,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.24,
+      "wide": 1.06,
+      "high": 0.94,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.4,
+      "wide": 1,
+      "high": 1,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "blocked",
+    "seconds": 0.25,
+    "eyes": "narrow",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 0.97,
+      "high": 1.02,
+      "turn": -2,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.1,
+      "wide": 1.02,
+      "high": 0.98,
+      "turn": 1,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.25,
+      "wide": 1,
+      "high": 1,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "held",
+    "loop": true,
+    "seconds": 0.5,
+    "eyes": "wide",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 0.86,
+      "high": 1.15,
+      "turn": -5,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.25,
+      "wide": 0.9,
+      "high": 1.1,
+      "turn": 5,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.5,
+      "wide": 0.86,
+      "high": 1.15,
+      "turn": -5,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   },
+   {
+    "name": "beaten",
+    "seconds": 0.22,
+    "eyes": "wide",
+    "keys": [
+     {
+      "time": 0,
+      "wide": 0.85,
+      "high": 1.2,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.1,
+      "wide": 1.45,
+      "high": 0.5,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     },
+     {
+      "time": 0.22,
+      "wide": 1.9,
+      "high": 0.06,
+      "turn": 0,
+      "rim": 0,
+      "under": 0
+     }
+    ]
+   }
+  ],
+  "feel": {
+   "follow": {
+    "beats": 2.2,
+    "loose": 0.32
+   },
+   "wind": 1.6,
+   "most": 16,
+   "kick": {
+    "hurtAhead": -210,
+    "hurtBehind": 210,
+    "hurtAbove": 60,
+    "blocked": 0,
+    "ground": 40,
+    "rest": 120,
+    "beaten": 90
+   },
+   "eyes": {
+    "beats": 5,
+    "loose": 0.5
+   },
+   "flatter": {
+    "wide": 0.18,
+    "low": 0.28
+   },
+   "blend": 0.05,
+   "gate": {
+    "shuts": 0.35,
+    "goesOver": 0.12,
+    "high": 0.35,
+    "opens": 0.22,
+    "rattle": 9,
+    "rattles": 26,
+    "rattleFor": 0.25
+   },
+   "hive": {
+    "warning": 0.6,
+    "apart": 0.2,
+    "shakes": 14,
+    "shake": 4.5
+   },
+   "beaten": {
+    "falls": 0.22,
+    "swings": 34,
+    "drops": 7,
+    "sinks": 0.25,
+    "fades": 1.2,
+    "blades": 5
+   },
+   "beatenHold": 6,
+   "beatenFade": 2,
+   "lampFade": 1.5,
+   "lamp": {
+    "reach": 4
+   }
+  },
+  "eyes": {
+   "wander": {
+    "far": [
+     0.0584,
+     0.0455
+    ],
+    "beats": [
+     [
+      0.34,
+      0.23
+     ],
+     [
+      0.27,
+      0.41
+     ]
+    ],
+    "high": 1,
+    "wide": 1
+   },
+   "front": {
+    "at": [
+     0.0519,
+     0
+    ],
+    "high": 0.95,
+    "wide": 1
+   },
+   "narrow": {
+    "at": [
+     0.0519,
+     -0.013
+    ],
+    "high": 0.55,
+    "wide": 1.15
+   },
+   "dizzy": {
+    "far": [
+     0.0519,
+     0.0519
+    ],
+    "beats": [
+     [
+      1.7,
+      1.7
+     ],
+     [
+      -1.9,
+      -1.9
+     ]
+    ],
+    "high": 1.1,
+    "wide": 1.1
+   },
+   "shut": {
+    "at": [
+     -0.026,
+     0
+    ],
+    "high": 0.2,
+    "wide": 1.5
+   },
+   "wide": {
+    "at": [
+     0,
+     0.026
+    ],
+    "high": 1.3,
+    "wide": 1.3
+   },
+   "back": {
+    "at": [
+     -0.1169,
+     0.039
+    ],
+    "high": 1.25,
+    "wide": 1.2
+   }
+  }
+ },
+ "crumb": {
+  "rig": {
+   "neck": [
+    -0.0363,
+    0.7266
+   ],
+   "shoeA": [
+    -0.1974,
+    0
+   ],
+   "shoeB": [
+    0.0618,
+    0
+   ],
+   "elbow": [
+    0.1784,
+    0.4983
+   ],
+   "hand": [
+    -0.3277,
+    0.6124
+   ]
+  },
+  "moves": [
+   {
+    "name": "stopped",
+    "loop": true,
+    "seconds": 4,
+    "keys": [
+     {
+      "time": 0,
+      "arm": 40,
+      "head": 9,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 4,
+      "arm": 40,
+      "head": 9,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "knock",
+    "loop": true,
+    "seconds": 4,
+    "keys": [
+     {
+      "time": 0,
+      "arm": 0,
+      "head": 8,
+      "lean": 2,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 0.15,
+      "arm": -24,
+      "head": 9,
+      "lean": 0.5,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 0.3,
+      "arm": 0,
+      "head": 8,
+      "lean": 2,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 0.45,
+      "arm": -24,
+      "head": 9,
+      "lean": 0.5,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 0.6,
+      "arm": 0,
+      "head": 8,
+      "lean": 2,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 1.1,
+      "arm": 40,
+      "head": 9,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 3.75,
+      "arm": 40,
+      "head": 9,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 3.87,
+      "arm": -24,
+      "head": 9,
+      "lean": 0.5,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 4,
+      "arm": 0,
+      "head": 8,
+      "lean": 2,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "wake",
+    "seconds": 0.9,
+    "keys": [
+     {
+      "time": 0,
+      "arm": 40,
+      "head": 9,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 0,
+      "bun": 0
+     },
+     {
+      "time": 0.2,
+      "arm": 40,
+      "head": 11,
+      "lean": 0,
+      "up": -0.012,
+      "high": 0.985,
+      "awake": 0.4,
+      "bun": 0
+     },
+     {
+      "time": 0.42,
+      "arm": 14,
+      "head": -7,
+      "lean": 0,
+      "up": 0.01,
+      "high": 1.015,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.56,
+      "arm": 24,
+      "head": 5,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.7,
+      "arm": 20,
+      "head": -3,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.9,
+      "arm": 30,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "offerInPocket",
+    "seconds": 0.5,
+    "stays": true,
+    "bunAt": [
+     0.1558,
+     -0.1039
+    ],
+    "keys": [
+     {
+      "time": 0,
+      "arm": 30,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.15,
+      "arm": 38,
+      "head": 4,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0.4
+     },
+     {
+      "time": 0.32,
+      "arm": 44,
+      "head": 7,
+      "lean": 1,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 1
+     },
+     {
+      "time": 0.5,
+      "arm": 44,
+      "head": 5,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 1
+     }
+    ]
+   },
+   {
+    "name": "offer",
+    "seconds": 0.5,
+    "stays": true,
+    "bunAt": [
+     0.2338,
+     0.039
+    ],
+    "keys": [
+     {
+      "time": 0,
+      "arm": 44,
+      "head": 5,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 1
+     },
+     {
+      "time": 0.3,
+      "arm": -5,
+      "head": -2,
+      "lean": 4,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 1
+     },
+     {
+      "time": 0.5,
+      "arm": 0,
+      "head": 2,
+      "lean": 3,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 1
+     }
+    ]
+   },
+   {
+    "name": "stand",
+    "loop": true,
+    "seconds": 2.4,
+    "keys": [
+     {
+      "time": 0,
+      "arm": 38,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 1.2,
+      "arm": 35,
+      "head": 1.6,
+      "lean": 0,
+      "up": -0.006,
+      "high": 0.992,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 2.4,
+      "arm": 38,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "talk",
+    "loop": true,
+    "seconds": 1.6,
+    "keys": [
+     {
+      "time": 0,
+      "arm": 30,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.25,
+      "arm": -12,
+      "head": -4,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.5,
+      "arm": 4,
+      "head": 3,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.75,
+      "arm": -8,
+      "head": -2,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 1.05,
+      "arm": 26,
+      "head": 4,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 1.6,
+      "arm": 30,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "walk",
+    "loop": true,
+    "seconds": 0.25,
+    "feet": "run",
+    "keys": [
+     {
+      "time": 0,
+      "arm": 20,
+      "head": -1,
+      "lean": 6,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.0625,
+      "arm": 30,
+      "head": 1,
+      "lean": 7,
+      "up": 0.035,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.125,
+      "arm": 36,
+      "head": -1,
+      "lean": 6,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.1875,
+      "arm": 28,
+      "head": 1,
+      "lean": 7,
+      "up": 0.035,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.25,
+      "arm": 20,
+      "head": -1,
+      "lean": 6,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "climb",
+    "loop": true,
+    "seconds": 0.5,
+    "feet": "climb",
+    "keys": [
+     {
+      "time": 0,
+      "arm": -62,
+      "head": -9,
+      "lean": -2,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.25,
+      "arm": -20,
+      "head": -6,
+      "lean": 2,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.5,
+      "arm": -62,
+      "head": -9,
+      "lean": -2,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "drop",
+    "seconds": 0.25,
+    "stays": true,
+    "feet": "hang",
+    "keys": [
+     {
+      "time": 0,
+      "arm": 10,
+      "head": 4,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.12,
+      "arm": -38,
+      "head": -8,
+      "lean": 0,
+      "up": 0,
+      "high": 1.02,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.25,
+      "arm": -34,
+      "head": -6,
+      "lean": 0,
+      "up": 0,
+      "high": 1.02,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "arrive",
+    "seconds": 0.3,
+    "keys": [
+     {
+      "time": 0,
+      "arm": 30,
+      "head": 6,
+      "lean": -4,
+      "up": 0,
+      "high": 0.95,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.14,
+      "arm": 40,
+      "head": -3,
+      "lean": 1.5,
+      "up": 0,
+      "high": 1.02,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.3,
+      "arm": 38,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   },
+   {
+    "name": "turn",
+    "seconds": 0.16,
+    "narrow": 0.55,
+    "keys": [
+     {
+      "time": 0,
+      "arm": 38,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.08,
+      "arm": 44,
+      "head": 4,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     },
+     {
+      "time": 0.16,
+      "arm": 38,
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "high": 1,
+      "awake": 1,
+      "bun": 0
+     }
+    ]
+   }
+  ],
+  "feel": {
+   "bun": 0.3,
+   "hat": {
+    "beats": 3,
+    "loose": 0.34,
+    "wind": 1.1,
+    "most": 9
+   },
+   "blend": 0.08,
+   "darkWood": 0.5,
+   "stride": 0.14,
+   "contact": 0.07,
+   "lift": 0.07,
+   "together": 0.35,
+   "gather": 0.08,
+   "hang": 0.05,
+   "pocket": {
+    "arm": [
+     -30,
+     44
+    ],
+    "wide": 1,
+    "high": 2
+   },
+   "step": 0.25,
+   "knocks": [
+    0,
+    0.3,
+    0.6
+   ],
+   "every": 4
+  }
+ }
+}

@@ -3,16 +3,17 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// Who a Lantern Spirit is, the same on every screen: the Host's is drawn as Wick, small and gold with a round
-    /// lamp, and the Guest's as Reed, tall and green with a long lamp. On each screen a white arrow head hangs over
-    /// the one that is this player's own.
+    /// Who a Lantern Spirit is, the same on every screen: the Host's is drawn as Wick, small with a round mask and a
+    /// gold fire, and the Guest's as Reed, tall with a long mask and a green fire (SpiritIdentity). On each screen a
+    /// white arrow head hangs over the one that is this player's own.
     /// </summary>
     public sealed class SpiritLook : MonoBehaviour
     {
-        private const string HostFigure = "wick", GuestFigure = "reed";
         private static readonly Color GuestColour = new Color(0.45f, 0.88f, 0.5f);
-        // The tip of the arrow head, over the lamp of the tallest move.
+        // Where the tip of the arrow head is over a Ghost or a plain shape, under the bar of a revive.
         private const float MarkerAbove = 1.12f;
+        // And how far it stays above the top of a living player's fire.
+        private const float MarkerClear = 0.08f;
 
         private SpriteRenderer body, marker;
         private SpiritFigure figure;
@@ -28,9 +29,18 @@ namespace Lantern
 
             // The plain shape is see-through under the figure. It keeps its colour, which tells the two apart in code.
             Color colour = isHosts ? hostColour : GuestColour;
-            bool drawn = figure.Show(isHosts ? HostFigure : GuestFigure);
+            bool drawn = figure.Show(SpiritIdentity.FaceOf(isHosts));
             body.color = new Color(colour.r, colour.g, colour.b, drawn ? 0f : 1f);
             marker.enabled = isOwn;
+        }
+
+        // The arrow head stands still just above the full height of the fire, which differs from flame to flame.
+        private void LateUpdate()
+        {
+            if (marker == null || !marker.enabled)
+                return;
+            float above = figure.IsShown && !figure.IsGhost ? figure.Crown + MarkerClear : MarkerAbove;
+            marker.transform.localPosition = new Vector3(0f, above / transform.lossyScale.y, 0f);
         }
 
         private void Build()

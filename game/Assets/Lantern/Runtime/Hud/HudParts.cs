@@ -22,6 +22,8 @@ namespace Lantern
         public static readonly Color Light = new Color32(0xff, 0xcf, 0x5c, 0xff);
         /// <summary>Behind words and signs, so that they can be read over anything.</summary>
         public static readonly Color Backing = new Color32(0x08, 0x0c, 0x14, 0xa6);
+        /// <summary>Behind a player's health and name, nearly solid: a name in colour must be read on snow too.</summary>
+        public static readonly Color PlayerBacking = new Color32(0x08, 0x0c, 0x14, 0xe0);
 
         public static readonly Vector2 TopLeft = new(0f, 1f), Top = new(0.5f, 1f), Bottom = new(0.5f, 0f),
             Left = new(0f, 0.5f), Middle = new(0.5f, 0.5f);

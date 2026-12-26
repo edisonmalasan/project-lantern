@@ -243,7 +243,14 @@ namespace UnityEngine
     }
     public class Collider2D : Component { public bool enabled = true; }
     public sealed class BoxCollider2D : Collider2D { public Vector2 size = Vector2.one; }
-    public static class Physics2D { public static Collider2D OverlapBox(Vector2 at, Vector2 size, float turn, int mask) => null; }
+    public struct RaycastHit2D { public Collider2D collider; public float distance; }
+    /// <summary>The scenes have no rock: nothing is ever met.</summary>
+    public static class Physics2D
+    {
+        public static Collider2D OverlapBox(Vector2 at, Vector2 size, float turn, int mask) => null;
+        public static Collider2D OverlapPoint(Vector2 at, int mask) => null;
+        public static RaycastHit2D Raycast(Vector2 from, Vector2 way, float far, int mask) => default;
+    }
     public static class LayerMask { public static int GetMask(string name) => 1; public static int NameToLayer(string name) => 6; }
     public sealed class AudioSource : Behaviour { public void PlayOneShot(AudioClip clip, float volume) { } }
     public sealed class Camera : Behaviour { public static Camera main; public float orthographicSize = 7, aspect = 16 / 9f; }

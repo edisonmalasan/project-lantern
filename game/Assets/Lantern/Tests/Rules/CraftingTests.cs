@@ -282,7 +282,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ARecipeThatDoesNotExistIsRefused([Values(int.MinValue, -1, 36, int.MaxValue)] int recipe)
+        public void ARecipeThatDoesNotExistIsRefused([Values(int.MinValue, -1, 38, int.MaxValue)] int recipe)
         {
             Bag bag = BagWith((9, Timber, 50));
             bag.Put(1, Of(Hand, 1));

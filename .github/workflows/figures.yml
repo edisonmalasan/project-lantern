@@ -1,0 +1,47 @@
+# Checks the players' figures without Unity: the C# must put every part where the drawings put it.
+# It cannot show that the game draws them. See docs/design-system/unity.md.
+name: figures
+
+on:
+  push:
+    paths:
+      - "docs/design-system/art/**"
+      - "docs/design-system/tools/**"
+      - "game/Assets/Lantern/Runtime/Figure/**"
+      - "game/Assets/Lantern/Runtime/SpiritLook.cs"
+      - "game/Assets/Lantern/Rules/Face.cs"
+      - "game/Assets/Lantern/Resources/Figures/*.json"
+      - ".github/workflows/figures.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: figures-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: The C# gives the same numbers as the drawings
+        run: node docs/design-system/tools/check-csharp.mjs --breaks
+      - name: The drawing code compiles against a stand-in engine
+        run: node docs/design-system/tools/look.mjs --compile
+      # The game's own code puts the pictures together, without Unity: to look at, not a proof.
+      - name: Fetch the pictures
+        run: git lfs pull --include="game/Assets/Lantern/Resources/**"
+      - name: Paint the scenes
+        env:
+          EDGE: google-chrome
+        run: node docs/design-system/tools/look.mjs painted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: painted
+          path: painted
+          retention-days: 7

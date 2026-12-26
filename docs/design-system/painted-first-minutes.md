@@ -1,8 +1,8 @@
 # Paintings for the first minutes
 
-The [five choices](audition-verdict.md#paint-these-five-next) follow the [opening minutes](../sandbox/first-two-hours.md). The [words for the paintings](first-minutes-words.txt) include the references and revisions. Only the chosen PNG of each goes into Git LFS. The [Hill Ram](test-hill-ram.md) and [Meadow](painted-meadow.md) set the light, ink and brushwork.
+The [five choices](audition-verdict.md#paint-these-five-next) follow the [opening minutes](../sandbox/first-two-hours.md). The [words for the paintings](first-minutes-words.txt) include the references and revisions. The first run kept only the chosen PNGs. The [new direction](style.md) keeps every repaint, prompt, cut and pivot. The [Hill Ram](test-hill-ram.md) and [Meadow](painted-meadow.md) set the light, ink and brushwork.
 
-**All five paintings passed independent art review.** For assembly, see the [Gulp's guarding post](#1-ordinary-gulp), the [lamp frame](#2-lamp-at-the-start) and [Crumb](#4-crumb) under warm light, the [two Scrap states](#3-scrap-heap) and the [Workbench width](#5-workbench).
+**All five original paintings passed under the earlier direction.** Use the new [Gulp](#ordinary-gulp-repaint) and [Crumb](#crumb-repaint) cuts. For assembly, see the [Gulp's guarding post](#1-ordinary-gulp), the [lamp frame](#2-lamp-at-the-start) and [Crumb](#4-crumb) under warm light, the [two Scrap states](#3-scrap-heap) and the [Workbench width](#5-workbench).
 
 ## How to read the measurements
 
@@ -11,6 +11,30 @@ The World sizes come from the [Mob](../sandbox/meadow-mobs.md#gulp) and [object]
 The placement checks are stills outside Unity at 77 screen pixels per Block. Check movement, final light and warning shapes again in the game.
 
 ## 1. Ordinary Gulp
+
+### Ordinary Gulp repaint
+
+**Art Director PASS for the [nine cuts](art/meadow-repaint-1/gulp-cuts.png)** from [try 1](art/meadow-repaint-1/gulp-1.png), 1536 × 1024, built-in image generator with [these words](art/meadow-repaint-1/gulp-1.txt) and no picture. The [cut script](art/meadow-repaint-1/cut.mjs) writes the [exported boxes and pivots](art/meadow-repaint-1/gulp-cuts.json). All cuts here and below are in source pixels, end excluded. The body, two free eyes and six objects replace the old sheet. The [trial](pictures/meadow-style-day.png) supplies the example.
+
+| Part | Source box | Pivot | Size in the still |
+|---|---|---|---|
+| Jelly | 58,21–978,334 | 518,334 | 103 × 72 px |
+| Eye A | 1146,131–1210,223 | 1178,177 | 5.5 × 8 px |
+| Eye B | 1308,132–1376,224 | 1342,178 | 5 × 7 px |
+| Flowers | 38,379–452,646 | 245,646 | 0.96 × 0.89 Blocks |
+| Gate | 548,361–969,644 | 758.5,644 | 0.90 × 1.015 Blocks |
+| Wall | 1064,404–1486,647 | 1275,647 | 0.92 × 0.90 Blocks |
+| Hive | 81,687–437,1004 | 259,1004 | 0.93 × 0.94 Blocks |
+| Lamp post | 652,680–834,1003 | 743,1003 | 0.65 × 0.99 Blocks |
+| Bag | 1001,756–1455,1003 | 1228,1003 | 0.86 × 0.94 Blocks |
+
+At 77 px per Block put the jelly foot on the ground. Thin the pale middle before scaling with `thin` and a multiplier of `0.36 + 0.64 × smooth(0.65, 0.32, G)`, using the cut’s premultiplied linear green. Draw one object in front, 6 px left and 9 up from the foot. For the gate use 5 left and 12 up so both caps clear the skin. Put the eyes at (33,−30) and (39,−23). Mirror the whole placement for the left side. Keep the 1.2 × 1 Block hit box.
+
+All six break the top in silhouette. At full size and quarter size in colour and grey, the uneven caps and diagonal separate the gate from the wall. The tall thick post shows which side guards in both stills. Keep the snail on the short post. The old side must guard until the 0.8 s turn completes. Still to check in motion are cancelled turns, the gate swing, trailing contents, the lamp’s light and the warning on landing.
+
+The source cleared Snare by 9.40, but the warm hive reached 6.74. The script mixes warm pixels (R > G > B) towards their linear luminance by 30% on the hive and 12% on the flowers. The exported cuts clear 11.27 unlit. Using the [oak lighting test](painted-meadow.md#sheet-9-repaint--pass-for-the-cut-leaves), minima over the cuts and seven poses at 16 quarter-pixel offsets were Slam 15.12, Sweep 19.54, Toll 16.91 and Snare 8.86. The poses alone reached 9.20. No pale fringe on black, night sky or bark.
+
+### Original Gulp construction reference
 
 [Sheet, try 3](first-gulp-3.png) · [What it swallowed](../sandbox/creatures-meadow.md#gulp) · **Art Director PASS at `0034da80`.**
 
@@ -68,6 +92,24 @@ Of three arrangements on ground C this one leaves both bends and the whole hole 
 The Art Director confirmed the cuts, colour and placement beside Reed. The other two arrangements hid the lower bend. Leave the patch still and the nail dull. Both states stayed at least 10 from the danger colours in 16 subpixel positions under 66 simulated Meadow light combinations. No colour adjustment needed.
 
 ## 4. Crumb
+
+### Crumb repaint
+
+**Art Director PASS for the [three cuts](art/meadow-repaint-1/crumb-cuts.png)** from [try 1](art/meadow-repaint-1/crumb-1.png), 1536 × 1024, built-in image generator with [these words](art/meadow-repaint-1/crumb-1.txt) and no picture. [Exported boxes and pivots](art/meadow-repaint-1/crumb-cuts.json) come from the [same script](art/meadow-repaint-1/cut.mjs) as the oak and Gulp.
+
+| Part | Source box | Pivot on source | At 77 px per Block |
+|---|---|---|---|
+| Body and resting hand | 81,16–592,1012 | 420,1012 | 54 × 103 px. Centre this pivot on the pocket floor. |
+| Knocking arm | 876,299–1374,502 | 937,394 | Scale 0.053 on both axes. Put the pin behind the body at its socket (550,641), about 13.74 px right and 38.37 up from the floor pivot. |
+| Stale bun | 906,667–1278,905 | 1092,905 | 23 × 17 px. Keep it level in front of the hand. |
+
+The deep cap fold, wooden face with two inset eyes and broad apron read at game size. The lopsided cap and the hand stand out even in the quarter-size silhouette. The dark crescent under the bun separates bread from fingers in grey. No pale fringe on black, night sky or the oak trunk.
+
+**Inside the 77 × 154 px pocket** I turned the arm from −30° to 44° clockwise in one-degree steps. The elbow stayed joined at every angle. At half alpha the widest knock left 3 px on the left and 2 on the right. Show the bun on waking at 44°, its bottom centre 12 px right and 8 below the pin. This leaves 1 px on the right. **Only with the side open** use 0° and put the bun 18 right and 3 up. It reaches 5 px past the wall. Mirror all offsets together to face left.
+
+Nearest on the source was Snare at 10.25. Under the lamp the arm reached 7.49 and bun 7.30. The cut script mixes warm pixels 25% towards their own luminance on those two pieces, leaving the body alone. The export clears Snare by 12.23. Over the cuts, 75 knock angles and both offers under the [oak lighting test](painted-meadow.md#sheet-9-repaint--pass-for-the-cut-leaves) the minima were Slam 14.90, Sweep 19.23, Toll 18.15 and Snare 9.01. The poses sampled at 16 quarter-pixel offsets reached 10.72 at nearest. These are stills. Test the timing of the three knocks, moving light and the opening wall in play.
+
+### Original Crumb construction reference
 
 [Sheet, try 2](first-crumb-2.png) · [Baker](../sandbox/people-and-firsts.md) · [Pocket](../sandbox/first-world-maker.md) · **Art Director PASS at `edb5b35e`.**
 

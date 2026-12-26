@@ -78,7 +78,8 @@ A fallen player with a friend standing is a Ghost: Move floats it, attack shoves
 
 The figures are drawn in `docs/design-system`, and the game shows them with `SpiritFigure`. It is only a picture: it reads what each PC already knows, and nothing in the game reads it.
 
-- To change a drawing or a move, change `docs/design-system/art`, run `node docs/design-system/tools/build-parts.mjs`, then `node docs/design-system/tools/check-csharp.mjs`. Never edit `Assets/Lantern/Resources/Figures` by hand.
+- To change a drawing or a move, change `docs/design-system/art`, run `node docs/design-system/tools/build-parts.mjs all`, then `masks-parts.mjs check` and `check-csharp.mjs` (both in the same folder; `new-heads.md`, "The parts"). Never edit `Assets/Lantern/Resources/Figures` by hand.
+- `SpiritFigure.Show(face)` draws any mask, flame and colour. `SpiritIdentity.FaceOf` says who is whom today: the Host is Wick, the Guest Reed.
 - The Lantern Spirit's own SpriteRenderer is see-through but still in charge: switch it off and the figure hides, hold it still and the figure holds still.
 - How it is built, and what is still plain shapes: `docs/design-system/unity.md`.
 
@@ -205,6 +206,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 - Only the Host decides: `ObjectHost` for putting down, taking away and doors, `BlockHost` for digging. Give `BlockHost` the objects and the `LooseItems`, or nothing drops.
 - `new SavedWorld(id, name, made)` makes a new World with its objects and Plan.
+- **A station that grows** (a Forge 2 into a Forge 3): the later kind names the earlier one with `GrownFrom` in `ObjectType` and does all its recipes. Its recipe is asked with `WorldGuest.Make` like any other; it puts nothing into the bag, and the Host grows the nearest such station where it stands.
 - A Guest gets the objects with their Chunk. After any change among them, also in a chest, send `WorldObjects.Pack(chunk)` to those who have that Chunk; their PC calls `ArrivedChunks.ReceiveObjects`.
 - The numbers behind `ObjectKind` and the bytes of `PackedObjects` are in saved Worlds: add new kinds at the end.
 - **Taking from the World** (#83): what a tree, plant, pot, heap, old bed, flat stone or spare flame gives, and how it is taken, is one line for each kind in `Gather.All`. A new plant is a line there, one in `ObjectType` and, if it grows again, one in `Regrowth`. A land's row for its pots and chests is in `Finds.Lands`.
