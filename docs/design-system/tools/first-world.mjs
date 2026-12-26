@@ -4,7 +4,8 @@
 //   node docs/design-system/tools/first-world.mjs check       is every file there, does every side divide by 4, does every box lie in its sheet, is the list up to date
 //   node docs/design-system/tools/first-world.mjs picture     pictures/first-world-sheets.png: each part, taken from its file by the list alone
 //   node docs/design-system/tools/first-world.mjs new         pictures/first-world-new.png: what was drawn last, together in one place
-//   node docs/design-system/tools/first-world.mjs copy FOLDER 1 what pass 1 needs, or with 2 or 3 more, into FOLDER as Unity wants it: Drawn, World, a list for every sheet, and the .meta files. For game/Assets/Lantern/Resources, but only when the Lead Programmer says so
+//   node docs/design-system/tools/first-world.mjs flat        pictures/flat-objects.png: lamp, Scrap heap and Workbench before and now, and in the painted Meadow
+//   node docs/design-system/tools/first-world.mjs copy FOLDER 1 what pass 1 needs, or with 2 more, into FOLDER as Unity wants it: Drawn, World, a list for every sheet, and the .meta files. For game/Assets/Lantern/Resources, but only when the Lead Programmer says so
 //   node docs/design-system/tools/first-world.mjs oaks        pictures/oaks-with-hooks.png: a grove of a made World, each bough over its hook
 // Where the numbers for the cuts come from: painted-first-minutes.md. What is on the list and why: first-world-sheets.md.
 import { createHash } from 'node:crypto';
@@ -12,6 +13,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Picture, alone, cut } from './painted.mjs';
+import { lamp as flatLamp, scrap as flatScrap, workbench } from './flat-objects.mjs';
 import { colours } from './hill-ram.mjs';
 import { real } from './drawn.mjs';
 import { writePng } from './sheet.mjs';
@@ -31,8 +33,9 @@ function put(page, sheet, box, at, x, y, sx, sy = sx, turn = 0, change) {
 }
 /** Warm pixels a quarter of the way to their own grey, or lamplight brings the brass too near to the Snare's orange. */
 const calm = q => { for (let i = 0; i < q.p.length; i += 4) { const [r, g, b] = q.p.subarray(i, i + 3); if (r <= g || g <= b) continue; const y = .2126 * r + .7152 * g + .0722 * b; for (let k = 0; k < 3; k++) q.p[i + k] = .75 * q.p[i + k] + .25 * y; } };
-function objects() {
-  const open = name => cut(join(base, name)), lamp = open('first-lamp-2.png'), scrap = open('first-scrap-1.png'), bench = open('first-workbench-1.png'), z = PER / 77, L = PER / 800;
+/** before: the paintings as they were, only to compare. */
+function objects(before) {
+  const [lamp, scrap, bench] = before ? ['first-lamp-2.png', 'first-scrap-1.png', 'first-workbench-1.png'].map(n => cut(join(base, n))) : [flatLamp(join(base, 'first-lamp-2.png')), flatScrap(join(base, 'first-scrap-1.png')), workbench()], z = PER / 77, L = PER / 800;
   // Each cell stands on its foot: the middle of its lowest line. The same names and the same 0,0 as in look/step-1/stands.json, so that a painted one can take the place of a drawn one.
   const grass = (p, x, y) => put(p, scrap, [98, 741, 1441, 951], [769.5, 951], x, y + z, 100 * z / 1343, 16 * z / 210), cells = [
     ['lamp', 128, 184, (p, x, y) => put(p, lamp, [193, 84, 772, 948], [482.5, 948], x, y, L, L, 0, calm)],
@@ -45,7 +48,7 @@ function objects() {
     const p = new Picture(w, h); draw(p, w / 2, h - below); let edge = 0; for (let i = 0; i < w * h; i++) { const X = i % w, Y = (i - X) / w; if ((!X || !Y || X === w - 1 || Y === h - 1) && p.p[i * 4 + 3] > .02) edge++; } const c = colours(p); say(name.padEnd(14), `nearest to a danger ${c.least.toFixed(2)} (${c.of})`, edge ? `BAD: ${edge} pixels cut off at the rim` : 'whole'); if (edge || c.least < 8) process.exitCode = 1;
     for (let y = 0; y < h; y++) sheet.p.set(p.p.subarray(y * w * 4, (y + 1) * w * 4), ((y + gap) * wide + x) * 4); parts.push({ name, x, y: gap, width: w, height: h, hingeX: w / 2, hingeY: h - below }); x += w + gap;
   }
-  mkdirSync(to, { recursive: true }); writePng(join(to, 'objects.png'), sheet.bytes()); writeFileSync(join(to, 'objects.json'), JSON.stringify({ name: 'objects', pixelsPerUnit: PER, width: wide, height: high, parts }, null, 1) + '\n'); say('art/first-world/objects.png', wide, 'x', high);
+  if (before) return { sheet, parts }; mkdirSync(to, { recursive: true }); writePng(join(to, 'objects.png'), sheet.bytes()); writeFileSync(join(to, 'objects.json'), JSON.stringify({ name: 'objects', pixelsPerUnit: PER, width: wide, height: high, parts }, null, 1) + '\n'); say('art/first-world/objects.png', wide, 'x', high);
 }
 
 // ---------------------------------------------------------------- The list
@@ -53,7 +56,7 @@ function objects() {
 const LAYERS = ['sky', 'clouds', 'far hills', 'middle hills', 'hedges', 'back wall', 'back wall edge', 'plants and trees', 'objects', 'ground', 'ground edge', 'on the ground', 'mobs', 'thread', 'players', 'signs'];
 const STEP1 = 'docs/sandbox/look/step-1/', CUTS = 'docs/design-system/art/meadow-cuts/', AGAIN = 'docs/design-system/art/meadow-repaint-1/', OWN = 'docs/design-system/art/first-world/', MOVING = 'docs/design-system/art/gulp-crumb/', GAME = 'game/Assets/Lantern/Resources/';
 /** What the programmer takes first. A thing with two pictures has them in two passes, so nobody has to choose. */
-const PASSES = { 0: 'the first evening: plain Blocks, docs/design-system/plain-blocks.json', 1: 'the first pictures: all drawn. Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain', 2: 'the painted Meadow, all of it at once', 3: 'waits for its flattening: never beside drawn things' };
+const PASSES = { 0: 'the first evening: plain Blocks, docs/design-system/plain-blocks.json', 1: 'the first pictures: all drawn. Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain', 2: 'the painted Meadow, all of it at once' };
 /** Pictures that stand in for a painting. */
 const NOTES = Object.fromEntries(['forge-3', 'forge-3-light-1', 'forge-3-light-2', 'forge-3-light-3', 'cold-iron-bar', 'meadow-soil', 'hammer'].map(n => [n, 'drawn, to be painted']));
 const png = file => { const b = readFileSync(join(root, file)); if (b.toString('latin1', 1, 4) !== 'PNG') throw new Error(file + ' is no picture here (git lfs pull?)'); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
@@ -66,7 +69,7 @@ function list() {
   fill(CUTS + 'earth-cuts.png', 'painted-soil', 'painted', 72.5, 'ground', 'd'); fill(CUTS + 'stone-cuts.png', 'painted-stone', 'painted', 72.5, 'ground', '#');
   fill(STEP1 + 'ground-wall.png', 'back-wall-natural', 'drawn', 80, 'back wall', ''); fill(STEP1 + 'ground-wall-built.png', 'back-wall-timber', 'drawn', 80, 'back wall', '');
   // Sheets that already have a list in the form of PictureSheet: take from it what the first World needs.
-  const from = (dir, sheet, look, wanted, before = '', more) => { const s = json(join(root, dir, sheet + '.json')), f = file(`${dir}${sheet}.png`, look, s.pixelsPerUnit, { list: `${dir}${sheet}.json`, ...more }), left = new Set(wanted.flatMap(w => w[0])); for (const p of s.parts) for (const [names, layer, key = '', own = false] of wanted) if (names.includes(p.name)) { part(f, before + p.name, layer, p.x, p.y, p.width, p.height, p.hingeX, p.hingeY, { key, ownLight: own, picture: p.name, ...(before === 'painted-' ? { note: 'waits for its flattening: until then take the drawn one' } : NOTES[p.name] ? { note: NOTES[p.name] } : {}) }); left.delete(p.name); } if (left.size) throw new Error(`${sheet} has no ${[...left]}`); };
+  const from = (dir, sheet, look, wanted, before = '', more) => { const s = json(join(root, dir, sheet + '.json')), f = file(`${dir}${sheet}.png`, look, s.pixelsPerUnit, { list: `${dir}${sheet}.json`, ...more }), left = new Set(wanted.flatMap(w => w[0])); for (const p of s.parts) for (const [names, layer, key = '', own = false] of wanted) if (names.includes(p.name)) { part(f, before + p.name, layer, p.x, p.y, p.width, p.height, p.hingeX, p.hingeY, { key, ownLight: own, picture: p.name, ...(NOTES[p.name] && before !== 'painted-' ? { note: NOTES[p.name] } : {}) }); left.delete(p.name); } if (left.size) throw new Error(`${sheet} has no ${[...left]}`); };
   const many = (name, n) => Array.from({ length: n }, (_, i) => `${name}-${i + 1}`), every = (dir, sheet) => json(join(root, dir, sheet + '.json')).parts.map(p => p.name);
   from(STEP1, 'ground', 'drawn', [[many('built-timber', 3), 'ground', 'w'], [['cap-timber'], 'ground edge', 'w'], [['platform-left', 'platform-middle', 'platform-right', 'platform-single'], 'ground', '-'], [many('stone-large', 8), 'ground', 'r'], [[...many('crack-firm', 3), ...many('crack-loose', 3)], 'ground edge'], [many('grass', 4), 'ground edge', 'd']]);
   from(STEP1, 'marks', 'drawn', [[['aim', 'aim-far', 'aim-no'], 'signs', '', true], [['glint'], 'signs', '', true], [many('crumb', 9), 'on the ground']]);
@@ -91,7 +94,7 @@ function list() {
   const { about: _, ...oaks } = json(join(base, 'art/meadow-cuts/oak-trees.json')), trees = Object.entries(oaks).map(([name, o]) => ({ name: 'oak-' + name, wood: 'oak-wood-' + name, hook: hangs(o), leaves: o.leaves.map(l => ({ part: 'oak-leaves-' + l.piece, right: l.at[0], up: l.at[1], scale: l.scale, flip: !!l.flip, sway: l.sway, behindTheWood: !!l.back })) }));
   const about = 'Made by tools/first-world.mjs list. Never edit by hand. x, y, width, height: the box, in pixels from the upper left of the sheet. hingeX, hingeY: the point the picture is placed and turned by, from the upper left of the box. That is the form PictureSheet reads. blocksWide, blocksHigh: how large it is in the World at scale 1. layer: the place in layers, back to front. key: its letter in first-playtest-world.md. ownLight: darkness does not dim it. sheet: the name the game loads the file by, without its ending. picture: the name of the part in the list of its own sheet. note: what is not final. pass: when it is taken, see passes. Never show parts of pass 1 and pass 2 as things in one view. compressed: BC7 (High Quality). Players are not in this list: Resources/Figures stays uncompressed.';
   // Drawn and painted things never stand in one view (Art Director). So every part says when it is taken, and a file as soon as one of its parts is.
-  for (const p of parts) p.pass = p.name.startsWith('painted-') && p.layerName === 'objects' ? 3 : files.find(f => f.file === p.file).look === 'drawn' || p.name === 'painted-soil' ? 1 : 2; for (const f of files) f.pass = Math.min(...parts.filter(p => p.file === f.file).map(p => p.pass), f.look === 'drawn' ? 1 : 3);
+  for (const p of parts) p.pass = files.find(f => f.file === p.file).look === 'drawn' || p.name === 'painted-soil' ? 1 : 2; for (const f of files) f.pass = Math.min(...parts.filter(p => p.file === f.file).map(p => p.pass), f.look === 'drawn' ? 1 : 2);
   return { about, passes: PASSES, layers: LAYERS, files, parts, trees };
 }
 const text = () => { const { about, passes, layers, files, parts, trees } = list(), rows = a => '[\n' + a.map(v => '  ' + JSON.stringify(v)).join(',\n') + '\n ]'; return `{\n "about": ${JSON.stringify(about)},\n "passes": ${JSON.stringify(passes)},\n "layers": ${JSON.stringify(layers)},\n "files": ${rows(files)},\n "parts": ${rows(parts)},\n "trees": ${rows(trees)}\n}\n`; };
@@ -110,7 +113,7 @@ function check() {
   // Pass 1 has a picture for every letter of the first World but the oak, which stays plain, and no thing in it is painted.
   const first = l.parts.filter(p => p.pass === 1); for (const k of '#hsrwviE-doLDACcKBPt:') if (!first.some(p => p.key === k)) wrong(`pass 1 has nothing for ${k}`); for (const p of first) if (by.get(p.file).look === 'painted' && p.name !== 'painted-soil') wrong(p.name + ' is painted and in pass 1');
   for (const t of l.trees) for (const n of [t.wood, ...t.leaves.map(v => v.part)]) if (!names.has(n)) wrong(`${t.name} needs ${n}`);
-  const mb = (v, bytes) => (v * bytes * 4 / 3 / 1048576).toFixed(1), all = look => l.files.filter(f => !f.inTheGame && f.look === look).reduce((s, f) => s + f.width * f.height, 0); say(`${l.files.length} files, ${l.parts.length} parts, ${l.trees.length} trees. In graphics memory with BC7: drawn ${mb(all('drawn'), 1)} MB, painted ${mb(all('painted'), 1)} MB (as they are: ${mb(all('drawn'), 4)} and ${mb(all('painted'), 4)})`); for (const k of [1, 2, 3]) { const f = l.files.filter(q => q.pass === k && !q.inTheGame); say(`pass ${k}: ${f.length} files to copy, ${l.parts.filter(p => p.pass === k).length} parts, ${mb(f.reduce((s, q) => s + q.width * q.height, 0), 1)} MB`); } say(bad ? bad + ' wrong' : 'ok: every file is there, all sides divide by 4, every box lies in its sheet and is not empty'); if (bad) process.exitCode = 1;
+  const mb = (v, bytes) => (v * bytes * 4 / 3 / 1048576).toFixed(1), all = look => l.files.filter(f => !f.inTheGame && f.look === look).reduce((s, f) => s + f.width * f.height, 0); say(`${l.files.length} files, ${l.parts.length} parts, ${l.trees.length} trees. In graphics memory with BC7: drawn ${mb(all('drawn'), 1)} MB, painted ${mb(all('painted'), 1)} MB (as they are: ${mb(all('drawn'), 4)} and ${mb(all('painted'), 4)})`); for (const k of [1, 2]) { const f = l.files.filter(q => q.pass === k && !q.inTheGame); say(`pass ${k}: ${f.length} files to copy, ${l.parts.filter(p => p.pass === k).length} parts, ${mb(f.reduce((s, q) => s + q.width * q.height, 0), 1)} MB`); } say(bad ? bad + ' wrong' : 'ok: every file is there, all sides divide by 4, every box lies in its sheet and is not empty'); if (bad) process.exitCode = 1;
 }
 
 // ---------------------------------------------------------------- The proof: what stands in the World, by the list alone
@@ -150,9 +153,20 @@ async function fresh() {
   words.push([16, 14, 'Meadow soil with its edges and turf', 17, '#1b2a30'], [16, 862, 'Icons as large as in the file, and as in the bag', 17, '#f3ead2'], [16, 1046, 'True size, 77 pixels for a Block. Forge 3 and the new icons are drawn, to be painted. Made outside Unity.', 15, '#c8d4d6']); const out = join(base, 'pictures/first-world-new.png'); writePng(file, page.bytes()); write(file, out, words); say(out);
 }
 
+/** Lamp, Scrap heap and Workbench: before and now, large and at true size in the painted Meadow, by day and in the Dim. */
+async function flat() {
+  const { shoot, lighting } = await import('./meadow-together.mjs'), { write } = await import('../../sandbox/look/words.mjs'), S = 77, page = new Picture(1920, 1080), ground = real('#7f949d'), words = [], CAM = 300, now = { sheet: Picture.open(join(to, 'objects.png')), parts: json(join(to, 'objects.json')).parts }, old = objects(true);
+  for (let i = 0; i < page.p.length; i += 4) page.p.set([...ground, 1], i);
+  const lay = ({ sheet, parts }, name, x, foot, k, light) => { const p = parts.find(q => q.name === name), w = Math.ceil(p.width * k), h = Math.ceil(p.height * k), s = sheet.smaller(p.x, p.y, w, h, k), X = Math.round(x - p.hingeX * k), Y = Math.round(foot - p.hingeY * k), m = [1, 1, 1]; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const o = (j * w + i) * 4, t = ((Y + j) * 1920 + X + i) * 4, a = s.p[o + 3]; if (!a || X + i < 0 || X + i >= 1920) continue; if (light) light(X + i, Y + j, m); for (let c = 0; c < 3; c++) page.p[t + c] = s.p[o + c] * m[c] + page.p[t + c] * (1 - a); } };
+  [[old, 0, 'As painted'], [now, 960, 'Now']].forEach(([from, x, text]) => { for (const [name, at] of [['lamp', 75], ['lamp-light', 75], ['scrap-heap-1', 250], ['scrap-heap-2', 480], ['workbench', 762]]) lay(from, name, x + at, 262, 1.05); words.push([x + 16, 14, text, 17, '#10202a']); });
+  for (const [night, top] of [[0, 300], [1, 692]]) { const view = shoot(night, CAM, 0), grid = lighting(night, CAM), from = 524, high = 388; page.p.set(view.p.subarray(from * 1920 * 4, (from + high) * 1920 * 4), top * 1920 * 4); const light = (x, y, m) => { const o = ((y - top + from >> 1) * 960 + (x >> 1)) * 3; for (let k = 0; k < 3; k++) m[k] = grid[o + k]; }, y = 752 - from + top; lay(now, 'scrap-heap-1', 716, y, S / PER, light); lay(now, 'lamp', 960, y, S / PER, light); lay(now, 'lamp-light', 960, y, S / PER); lay(now, 'workbench', 356, 831 - from + top, S / PER, light); words.push([16, top + 12, night ? 'In the Dim' : 'By day, at true size. The right one of the two lamps is the one of the approved trial', 17, night ? '#f3ead2' : '#10202a']); }
+  const seen = new Picture(1920, 780); seen.p.set(page.p.subarray(300 * 1920 * 4)); const c = colours(seen); say(`the whole Meadow with them, by day and in the Dim: nearest to a danger ${c.least.toFixed(1)} (${c.of})`); if (c.least < 8) process.exitCode = 1;
+  const out = join(base, 'pictures/flat-objects.png'), raw = join(process.env.TEMP ?? '/tmp', 'flat-objects.png'); writePng(raw, page.bytes()); write(raw, out, words); say(out);
+}
+
 // ---------------------------------------------------------------- For Unity
 /** Copies every picture that is not in the game yet, with a list in the one form that PictureSheet reads, and with the settings that Unity must import it with. A .meta that is there already stays, for its id is used elsewhere. */
-function toUnity(folder, pass = 3) {
+function toUnity(folder, pass = 2) {
   if (!folder) throw new Error('Say where to: first-world.mjs copy FOLDER'); const l = json(join(to, 'first-world.json')), out = resolve(folder), like = readFileSync(join(root, GAME, 'Drawn/signs.png.meta'), 'utf8').replaceAll('\r', ''), plain = readFileSync(join(root, GAME, 'Drawn/signs.json.meta'), 'utf8').replaceAll('\r', ''), id = (text, name) => text.replace(/guid: \w+/, 'guid: ' + createHash('md5').update('lantern-world-' + name).digest('hex'));
   const set = (text, from, into) => { if (!text.includes(from)) throw new Error(`signs.png.meta has no "${from}" any more`); return text.replaceAll(from, into); }, meta = (file, text) => { if (!existsSync(file + '.meta')) writeFileSync(file + '.meta', text); }; let many = 0, lists = 0;
   for (const dir of ['Drawn', 'World']) { mkdirSync(join(out, dir), { recursive: true }); meta(join(out, dir), id('fileFormatVersion: 2\nguid: 0\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n', dir)); }
@@ -164,4 +178,4 @@ function toUnity(folder, pass = 3) {
   copyFileSync(join(to, 'first-world.json'), join(out, 'World/first-world.json')); meta(join(out, 'World/first-world.json'), id(plain, 'World/first-world.json')); say(`${many} pictures, ${lists} lists of parts and first-world.json, each with its .meta, in ${out}`);
 }
 
-const what = process.argv[2]; if (what === 'objects') objects(); else if (what === 'list') { writeFileSync(join(to, 'first-world.json'), text()); say('art/first-world/first-world.json'); } else if (what === 'check') check(); else if (what === 'picture') await picture(); else if (what === 'oaks') await grove(); else if (what === 'new') await fresh(); else if (what === 'copy') toUnity(process.argv[3], +(process.argv[4] ?? 3)); else say('objects, list, check, picture, oaks, new or copy FOLDER PASS');
+const what = process.argv[2]; if (what === 'objects') objects(); else if (what === 'list') { writeFileSync(join(to, 'first-world.json'), text()); say('art/first-world/first-world.json'); } else if (what === 'check') check(); else if (what === 'picture') await picture(); else if (what === 'oaks') await grove(); else if (what === 'new') await fresh(); else if (what === 'flat') await flat(); else if (what === 'copy') toUnity(process.argv[3], +(process.argv[4] ?? 2)); else say('objects, list, check, picture, oaks, new, flat or copy FOLDER PASS');

@@ -12,8 +12,7 @@ By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.
 |---|---|---|
 | 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
 | **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 32 |
-| 2 | The painted Meadow, all of it at once: oak, moss stone, flowers, hazel, hills, Gulp, Crumb | 14 more |
-| 3 | Painted lamp, Workbench and Scrap heap. They wait for the flattening by script that [style.md](style.md) asks for | 1 more |
+| 2 | The painted Meadow, all of it at once: oak, moss stone, flowers, hazel, hills, Gulp, Crumb, lamp, Workbench, Scrap heap | 15 more |
 
 ![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
 
@@ -55,12 +54,12 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 | – | Oak of a made World: its hook counts | the hook's Spot | **Painted**, pass 2: `swing-1`, `swing-2` in [oak-swing-wood.png](art/meadow-cuts/oak-swing-wood.png). [Placed by the hook](painted-meadow.md), [picture](pictures/oaks-with-hooks.png) | foot of the trunk 3.7 and 3.8 aside |
 | `o` | Hook alone | 1 × 1 | Drawn, **already in the game**: `hook` in `Drawn/signs` | 0.9 × 1.2 |
 | `S` | Start | 1 × 2 | None needed: it is never seen | – |
-| `L` | Lamp, and the lamp at the start | 1 × 1 | Drawn: `lamp`, `lamp-light`. Painted for pass 3, in [objects.png](art/first-world/objects.png) | 0.7 × 1.1 |
+| `L` | Lamp, and the lamp at the start | 1 × 1 | Drawn: `lamp`, `lamp-light`. Painted for pass 2, in [objects.png](art/first-world/objects.png) | 0.7 × 1.1 |
 | `D` | Door | 1 × 2 | Drawn: `door-shut`, `door-open` | 0.6 × 2, 1.1 × 2 |
 | `A` | Table | 2 × 1 | Drawn: `table` | 2 × 0.9 |
 | `C` | Chair | 1 × 1 | Drawn: `chair` | 0.8 × 1.2 |
 | `c` | Chest | 1 × 1 | Drawn: `chest-1` shut, `-2` open, `-3` open and empty | 1.1 × 1.1 |
-| `K` | Workbench | 2 × 1 | Drawn: `workbench`. Painted for pass 3 | 2 × 1.1 |
+| `K` | Workbench | 2 × 1 | Drawn: `workbench`. Painted for pass 2 | 2 × 1.1 |
 | `B` | Bed | 2 × 1 | Drawn: `bed` | 2.1 × 1.1 |
 | `P` | Pin organ and its pins | see [the numbers](../sandbox/step-3-numbers.md) | Drawn, with its warning: [traps.png](art/first-world/traps.png), [how the parts go together](traps.md) | 1.4 × 1.5, muzzles and air for the lid with it |
 | `t` `:` | Trip thread | see the numbers | Drawn: stake, nail and line in traps.png, level and upright | the line 1 to 16 long |
@@ -71,7 +70,7 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 |---|---|---|
 | Sky, clouds, hills, hedges, mill | **Painted** parts. The sky is only a run of colours | [meadow-cuts](art/meadow-cuts) |
 | Flowers, high grass, hazel, things in the earth | **Painted** parts | [meadow-cuts](art/meadow-cuts) |
-| Scrap heap, whole and taken | Drawn: whole `-1`, taken `-2`. Painted for pass 3 | `scrap-heap-1`, `-2` in `stands.png` |
+| Scrap heap, whole and taken | Drawn: whole `-1`, taken `-2`. Painted for pass 2 | `scrap-heap-1`, `-2` in `stands.png` |
 | Forge 2 and Forge 3 | Drawn. **Forge 3 is drawn, to be painted** | `forge-2`, `forge-3` and their `-light-1` to `-3` in `stands.png`, 2 × 2 Spots |
 | Gulp and Crumb | **Painted**, cut and moving, passed | [gulp-crumb](art/gulp-crumb), [their moves](gulp-crumb-moves.md) |
 | Players | Drawn, **already in the game** | `Resources/Figures` |
