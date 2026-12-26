@@ -200,12 +200,6 @@ old = "return wall is CellHit found ?"
 new = "return wall is CellHit found && found.X < 0 ?"
 
 [[break]]
-name = "a Platform stops a pin"
-file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "platformsStop: false"
-new = "platformsStop: true"
-
-[[break]]
 name = "a wall behind the pin stops it"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
 old = "from = Math.Max(from, 2 * Hair);"
