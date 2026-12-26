@@ -475,7 +475,7 @@ namespace Lantern.Tests.Rules
         [TestCase(1f, 0.5f, 1f, 46, 60, 69)]
         public void APixelIsAsBrightAsTheExampleSays(float day, float lamp, float dimness, int red, int green, int blue)
         {
-            var by = Brightness.Of(day, lamp, Brightness.Ground, false, dimness);
+            var by = Brightness.Of(day, lamp, Brightness.ForBlocks, false, dimness);
             Assert.AreEqual(red, Shown(75, by.Red), 1.01);
             Assert.AreEqual(green, Shown(90, by.Green), 1.01);
             Assert.AreEqual(blue, Shown(97, by.Blue), 1.01);
@@ -484,10 +484,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ABackWallIsDimmerAndBrownThingsAreLessBlueInTheDark()
         {
-            Assert.AreEqual(0.9f * 0.92f, Brightness.Of(1, 0, Brightness.BackWall, false, 0).Blue, 0.001f);
-            Assert.AreEqual(1.25f * 0.92f, Brightness.Of(1, 0, Brightness.Ground, false, 0).Blue, 0.001f);
-            Assert.AreEqual((0.066f, 0.116f, 0.143f), Brightness.Of(0, 0, Brightness.Ground, false, 0));
-            Assert.AreEqual((0.096f, 0.102f, 0.102f), Brightness.Of(0, 0, Brightness.Ground, true, 0));
+            Assert.AreEqual(0.9f * 0.92f, Brightness.Of(1, 0, Brightness.ForBackWalls, false, 0).Blue, 0.001f);
+            Assert.AreEqual(1.25f * 0.92f, Brightness.Of(1, 0, Brightness.ForBlocks, false, 0).Blue, 0.001f);
+            Assert.AreEqual((0.066f, 0.116f, 0.143f), Brightness.Of(0, 0, Brightness.ForBlocks, false, 0));
+            Assert.AreEqual((0.096f, 0.102f, 0.102f), Brightness.Of(0, 0, Brightness.ForBlocks, true, 0));
         }
 
         // A file's pixel shown so many times as bright, in amounts of light.
