@@ -71,7 +71,7 @@ namespace Lantern.Rules
         {
             HitTarget target = near.Find(one => one.Enemy == enemy).Target;
             // An earlier hit may have beaten it.
-            if (BodyOf(target, owner) == null || target.On == HitOn.Mob && IsGuarded(target.Number, from))
+            if (BodyOf(target, owner) == null || Stopped(target, from))
                 return;
             Stack unscrewed = default;
             Spot under = default;
@@ -80,7 +80,8 @@ namespace Lantern.Rules
                 unscrewed = UnscrewedBy(guests[owner], target.Number);
                 under = FeetOf(MobsThere[target.Number]);
             }
-            Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);
+            Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null,
+                origin: fromAbove ? (Body?)null : from);
             if (!unscrewed.IsNothing)
                 loose.AddFor(owner, unscrewed, under);
         }

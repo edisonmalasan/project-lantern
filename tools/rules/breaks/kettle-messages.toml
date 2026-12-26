@@ -15,20 +15,22 @@ new = ""
 [[break]]
 name = "a Helper's hit counts"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null);"
-new = ";"
+old = '''
+Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null,
+                origin: fromAbove ? (Body?)null : from);'''
+new = ';'
 
 [[break]]
 name = "a gate stops it"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = " || target.On == HitOn.Mob && IsGuarded(target.Number, from)"
-new = ""
+old = ' || Stopped(target, from)'
+new = ''
 
 [[break]]
 name = "it looks again before each hit"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = 'BodyOf(target, owner) == null || target'
-new = 'target'
+old = 'BodyOf(target, owner) == null || Stopped'
+new = 'Stopped'
 
 [[break]]
 name = "it goes with the bag"
@@ -45,8 +47,8 @@ new = "fromX, byHelper: false, fromAbove"
 [[break]]
 name = "a fist of the box is a Helper's"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true);"
-new = "Weapons.BoxHit(enemy, clock).Damage, from.X);"
+old = 'Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true, origin: from);'
+new = 'Weapons.BoxHit(enemy, clock).Damage, from.X, origin: from);'
 
 [[break]]
 name = "the Host knows who has stood still"

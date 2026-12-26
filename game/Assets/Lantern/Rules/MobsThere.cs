@@ -105,9 +105,17 @@ namespace Lantern.Rules
         /// <summary>What goes on after a blow: Burning, and Stuck.</summary>
         public readonly Lasting Lasting;
         public double StuckUntil => Lasting.StuckUntil;
+        /// <summary>For a Gulp with a gate: which side it guards.</summary>
+        public readonly bool GateGuardsRight;
+        /// <summary>
+        /// Since when it has been turning, by the Host's clock; 0 while it stands still. Back to 0 on the same side: the
+        /// turn was cancelled. It guards the old side until it has turned (GardenGate.TurnsIn).
+        /// </summary>
+        public readonly double GateTurnsSince;
 
         internal MobState(MobKind kind, float x, float y, bool facesRight, MobAct act, double since, float aimX, float aimY,
-            int health, bool carries, Swallowed inside, MobForm form, float fromX, float fromY, Lasting lasting)
+            int health, bool carries, Swallowed inside, MobForm form, float fromX, float fromY, Lasting lasting, bool gateGuardsRight,
+            double gateTurnsSince)
         {
             Kind = kind;
             Form = form;
@@ -124,22 +132,27 @@ namespace Lantern.Rules
             FromX = fromX;
             FromY = fromY;
             Lasting = lasting;
+            GateGuardsRight = gateGuardsRight;
+            GateTurnsSince = gateTurnsSince;
         }
 
         /// <summary>A new one, unhurt. inside is for a Gulp: see GulpInside.Draw.</summary>
         public MobState(MobKind kind, float x, float y, bool facesRight, Swallowed inside = Swallowed.Nothing)
-            : this(kind, x, y, facesRight, MobAct.Goes, 0, 0, 0, GulpInside.HealthOf(kind, inside), false, inside, MobForm.Whole, x, y, default)
+            : this(kind, x, y, facesRight, MobAct.Goes, 0, 0, 0, GulpInside.HealthOf(kind, inside), false, inside, MobForm.Whole, x, y, default,
+                inside == Swallowed.GardenGate && facesRight, 0)
         {
         }
 
         public MobState At(float x, float y, bool facesRight) =>
-            new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, Lasting);
+            new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, Lasting,
+                GateGuardsRight, GateTurnsSince);
 
         /// <summary>It begins this act where it is now. With the same act, since and aim it goes on with the one it is at.</summary>
         public MobState Doing(MobAct act, double since, float aimX = 0, float aimY = 0)
         {
             bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;
-            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, Form, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting);
+            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, Form, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting,
+                GateGuardsRight, GateTurnsSince);
         }
 
         /// <summary>
@@ -149,7 +162,8 @@ namespace Lantern.Rules
         public Mob Line => LineWith(Health);
 
         internal MobState InForm(MobForm form) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, form, FromX, FromY, Lasting);
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, form, FromX, FromY, Lasting,
+                GateGuardsRight, GateTurnsSince);
 
         private Mob LineWith(int health) => Form != MobForm.Whole ? Mob.Of(Kind).InForm(Form)
             : Kind == MobKind.LooseEnd && Act == MobAct.WoundPot ? Mob.WoundPot
@@ -192,7 +206,7 @@ namespace Lantern.Rules
 
         /// <summary>If that makes it lower, its feet stay where they are.</summary>
         public MobState With(int health) => new MobState(Kind, X, Y - (Line.Height - LineWith(health).Height) / 2,
-            FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, Form, FromX, FromY, Lasting);
+            FacesRight, Act, Since, AimX, AimY, health, Carries, Inside, Form, FromX, FromY, Lasting, GateGuardsRight, GateTurnsSince);
 
         /// <summary>
         /// Hurt by so much, whatever hurt it. If it has another attack from there on, what it was at is over: the general
@@ -205,10 +219,16 @@ namespace Lantern.Rules
         }
 
         internal MobState Holding(bool carries) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, Form, FromX, FromY, Lasting);
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, carries, Inside, Form, FromX, FromY, Lasting,
+                GateGuardsRight, GateTurnsSince);
 
         internal MobState Under(Lasting lasting) =>
-            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, lasting);
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, lasting,
+                GateGuardsRight, GateTurnsSince);
+
+        internal MobState Gated(bool guardsRight, double turnsSince) =>
+            new MobState(Kind, X, Y, FacesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, Lasting,
+                guardsRight, turnsSince);
 
         internal MobState Stuck(double until) => Under(Lasting.Stuck(until));
 
@@ -217,7 +237,8 @@ namespace Lantern.Rules
         /// <summary>Where it is, which way it looks and how it is hurt may be told a little later. All else at once.</summary>
         internal bool DoesAsBefore(MobState before) => Kind == before.Kind && Form == before.Form && Act == before.Act && Since == before.Since
             && AimX == before.AimX && AimY == before.AimY && Carries == before.Carries
-            && Inside == before.Inside && FromX == before.FromX && FromY == before.FromY && Lasting.Equals(before.Lasting);
+            && Inside == before.Inside && FromX == before.FromX && FromY == before.FromY && Lasting.Equals(before.Lasting)
+            && GateGuardsRight == before.GateGuardsRight && GateTurnsSince == before.GateTurnsSince;
 
         internal bool IsWhere(MobState before) =>
             X == before.X && Y == before.Y && FacesRight == before.FacesRight && Health == before.Health;
@@ -255,12 +276,12 @@ namespace Lantern.Rules
 
         /// <summary>
         /// As it is now. Call it as often as it moves: what it does is told at once, and where it is ten times a second.
-        /// Whether it carries something is Thefts' matter and stays as it is, and so do its lasting effects.
+        /// Whether it carries something is Thefts' matter and stays as it is, and so do its lasting effects and its gate.
         /// </summary>
         public void Set(int id, MobState mob)
         {
             Check(mob);
-            Change(id, mob.Holding(all[id].Carries).Under(all[id].Lasting));
+            Change(id, mob.Holding(all[id].Carries).Under(all[id].Lasting).Gated(all[id].GateGuardsRight, all[id].GateTurnsSince));
         }
 
         internal void Change(int id, MobState mob)

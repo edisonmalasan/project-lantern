@@ -17,6 +17,8 @@ namespace Lantern.Rules
                 // Nobody aimed it: like a Helper it passes over what those leave alone, and a boss that still waits.
                 // A boss and what is on him are one.
                 var struck = new HashSet<int>();
+                // Those whom only a gate kept it from, and from where. Said once, and not of whom another lamp or leg reached.
+                var stopped = new Dictionary<int, (int Mob, Body From)>();
                 foreach ((HitTarget target, int enemy, Body _) in WhatHelpersSee().SelectMany(WithLegs).ToList())
                 {
                     // A blow before this one may have beaten it.
@@ -26,11 +28,18 @@ namespace Lantern.Rules
                         ? lamps.Where(lamp => !IsGuarded(target.Number, new Body(lamp.X, lamp.Y, 0, 0)))
                         : lamps;
                     if (!(BellPull.Striking(world, open, body) is PullLamp by))
+                    {
+                        if (target.On == HitOn.Mob && BellPull.Striking(world, lamps, body) is PullLamp unopened)
+                            stopped[enemy] = (target.Number, new Body(unopened.X, unopened.Y, 0, 0));
                         continue;
+                    }
                     struck.Add(enemy);
                     owner.HitLast = (enemy, clock);
-                    Hurt(target, flash.Player, Weapons.Doors.Raised(enemy, BellPull.FlashDamage, clock), by.X, fromY: by.Y);
+                    Hurt(target, flash.Player, Weapons.Doors.Raised(enemy, BellPull.FlashDamage, clock), by.X, fromY: by.Y,
+                        origin: new Body(by.X, by.Y, 0, 0));
                 }
+                foreach (var one in stopped.Where(shut => !struck.Contains(shut.Key)))
+                    TellMobHit(one.Value.Mob, one.Value.From, blocked: true);
             }
         }
 

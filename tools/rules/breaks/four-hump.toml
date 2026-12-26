@@ -397,14 +397,26 @@ new = "BodyOf(mob) == null || mob.Kind == MobKind.SandGulp"
 [[break]]
 name = "a Stay There does not end the trip"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)\n            {\n                IntoADune"
-new = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump && Weapons.BlowOf(asked.Player, hit.Use)?.Weapon != ItemKind.StayThere)\n            {\n                IntoADune"
+old = '''
+target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)
+            {
+                TellMobHit'''
+new = '''
+target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump && Weapons.BlowOf(asked.Player, hit.Use)?.Weapon != ItemKind.StayThere)
+            {
+                TellMobHit'''
 
 [[break]]
 name = "an Under Glass leaves a jar on Four-Hump"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)\n            {\n                IntoADune"
-new = "target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump && Weapons.BlowOf(asked.Player, hit.Use)?.Weapon != ItemKind.UnderGlass)\n            {\n                IntoADune"
+old = '''
+target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)
+            {
+                TellMobHit'''
+new = '''
+target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump && Weapons.BlowOf(asked.Player, hit.Use)?.Weapon != ItemKind.UnderGlass)
+            {
+                TellMobHit'''
 
 [[break]]
 name = "a Helper goes for Four-Hump"

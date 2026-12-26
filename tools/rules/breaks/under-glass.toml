@@ -218,15 +218,13 @@ new = 'isWearer || !'
 [[break]]
 name = "a ring goes past a gate"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
-old = '!isWearer && target.On == HitOn.Mob && IsGuarded(target.Number, new Body(at.X, at.Y, 0, 0))'
+old = '!isWearer && Stopped(target, jarAt)'
 new = 'false'
 
 [[break]]
 name = "a ring hits the beaten"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
-old = '''
-BodyOf(target, player) == null
-                    || '''
+old = 'BodyOf(target, player) == null || '
 new = ''
 
 [[break]]
@@ -513,13 +511,15 @@ new = ''
 [[break]]
 name = "a gate does not stop a dragged jar"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
-old = 'IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0))'
+old = 'Stopped(target, runsFrom)'
 new = 'false'
 
 [[break]]
 name = "a dragged jar rings another"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
-old = 'HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null)'
+old = '''
+HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null,
+                    origin: runsFrom)'''
 new = 'Hurt(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X)'
 
 [[break]]

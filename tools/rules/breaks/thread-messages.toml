@@ -385,12 +385,12 @@ new = 'ThreadTo.Object => true'
 name = "a thread stays on a Mob that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
-            oaks.Remove(mob);
+            gates.Remove(mob);
             rolled.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
 '''
 new = '''
-            oaks.Remove(mob);
+            gates.Remove(mob);
             rolled.Remove(mob);
 '''
 
