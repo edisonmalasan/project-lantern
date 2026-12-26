@@ -19,12 +19,16 @@ namespace Lantern.Tests.Rules
         private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots",
             "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall" };
 
+        // And of step 3.
+        private static readonly string[] StepThree = { "Forge 3", "Cold iron" };
+
         [Test]
         public void TheRecipesOfTheGameAndOfTheSheetAreTheSame()
         {
             var sheet = new List<string>();
             foreach (Dictionary<string, object> recipe in ((List<object>)Sheet()["recipes"]).Cast<Dictionary<string, object>>())
-                if (recipe.TryGetValue("first_world", out object first) && (bool)first || StepTwo.Contains((string)recipe["make"]))
+                if (recipe.TryGetValue("first_world", out object first) && (bool)first || StepTwo.Contains((string)recipe["make"])
+                    || StepThree.Contains((string)recipe["make"]))
                     sheet.Add(Line((string)recipe["make"], Number(recipe["count"]), (string)recipe["at"], Number(recipe["stage"]),
                         ((Dictionary<string, object>)recipe["needs"]).Select(need => (need.Key, Number(need.Value)))));
 
@@ -91,7 +95,7 @@ namespace Lantern.Tests.Rules
                 "Workbench Lamp Platform StrayHand Springbow CandleWax PocketCandle WalkingKettle NineSkips Chest Door Table "
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
                 + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
-                + "StoneWall TimberWall BrickWall GlassWall",
+                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);
@@ -109,7 +113,7 @@ namespace Lantern.Tests.Rules
         {
             CollectionAssert.AreEquivalent(
                 new[] { "Lamp", "Workbench", "Chest", "Door", "Table", "Chair", "Bed", "Practice dummy", "Forge 2", "Hook",
-                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree" },
+                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree", "Forge 3" },
                 Items().Where(item => item.PlacesObject).Select(item => item.Name));
             foreach (Item item in Items())
             {

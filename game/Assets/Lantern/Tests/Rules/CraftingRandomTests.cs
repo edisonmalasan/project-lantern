@@ -406,8 +406,10 @@ namespace Lantern.Tests.Rules
             var change = new Dictionary<Thing, long>();
             foreach (ItemCount need in recipe.Needs)
                 Add(change, need.Kind, -need.Count);
-            foreach (ItemCount made in recipe.Makes)
-                Add(change, made.Kind, made.Count);
+            // A station that grows stands in the World: nothing of it comes into a bag.
+            if (!recipe.GrowsItsStation)
+                foreach (ItemCount made in recipe.Makes)
+                    Add(change, made.Kind, made.Count);
             if (upgrade)
             {
                 Add(change, weapon, -1);
