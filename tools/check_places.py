@@ -116,21 +116,20 @@ def check_all(world, places, label="west-first"):
                 or p["y"] + p["height"] > parent["y"] + parent["height"] - margin):
             faults.append(f"{label}: {p['name']} not wholly inside {parent_name}")
 
-    # 3. Overlaps against never_overlap / allow_overlap
+    # 3. Overlaps: every overlap needs BOTH places to list each other in allow_overlap
     for i, a in enumerate(places):
-        a_group = KIND_TO_GROUP.get(a["kind"], a["kind"])
-        a_never = set(a.get("never_overlap", []))
         a_allow = set(a.get("allow_overlap", []))
         for b in places[i + 1:]:
-            b_group = KIND_TO_GROUP.get(b["kind"], b["kind"])
-            b_never = set(b.get("never_overlap", []))
             b_allow = set(b.get("allow_overlap", []))
-            allowed = (b["name"] in a_allow) or (a["name"] in b_allow)
-            if allowed:
-                continue
-            forbidden = (b_group in a_never) or (a_group in b_never) or (a["kind"] == "approach" and b["kind"] == "approach")
-            if forbidden and rect_gap(a, b) < 0:
-                faults.append(f"{label}: {a['name']} overlaps {b['name']}")
+            b_in_a = b["name"] in a_allow
+            a_in_b = a["name"] in b_allow
+            if rect_gap(a, b) < 0 and not (b_in_a and a_in_b):
+                if b_in_a:
+                    faults.append(f"{label}: {a['name']} overlaps {b['name']} (only {a['name']} allows it)")
+                elif a_in_b:
+                    faults.append(f"{label}: {a['name']} overlaps {b['name']} (only {b['name']} allows it)")
+                else:
+                    faults.append(f"{label}: {a['name']} overlaps {b['name']}")
 
     # 4. Unrelated later_hall boxes at least later_gap (8) apart, and 4 towers in 4 quarters
     later = [p for p in places if p["kind"] == "later_hall"]
@@ -222,8 +221,25 @@ def check_all(world, places, label="west-first"):
     return faults
 
 
+def check_warnings(world, places, label="west-first"):
+    warnings = []
+    by_name = {p["name"]: p for p in places if p.get("name")}
+    for a in places:
+        for b_name in a.get("allow_overlap", []):
+            b = by_name.get(b_name)
+            if not b:
+                warnings.append(f"{label}: {a['name']} allow_overlap names missing '{b_name}'")
+            elif rect_gap(a, b) >= 0:
+                warnings.append(f"{label}: {a['name']} allows {b_name} without overlap")
+    return warnings
+
+
 def check_both_mirrors(world, places):
     return check_all(world, places, "west-first") + check_all(world, mirrored_world(world, places), "mirrored")
+
+
+def check_both_mirrors_warnings(world, places):
+    return check_warnings(world, places, "west-first") + check_warnings(world, mirrored_world(world, places), "mirrored")
 
 
 def run_broken_copy_tests(world, good_places):
@@ -235,29 +251,34 @@ def run_broken_copy_tests(world, good_places):
         return out
 
     cases = [
-        ("outside the 2000x600", mutate("long_shore_sea", x=0)),
-        ("outside the 2000x600", mutate("great_clock", y=580)),
-        ("overlaps", mutate("ice_hall", x=535, y=150)),
-        ("overlaps", mutate("fairground", x=1300)),
-        ("not wholly inside", mutate("reading_room", x=160)),
-        ("closer than 8", mutate("exchange", x=240)),
-        ("not one in each quarter", mutate("half_tower", x=300)),
-        ("does not reach any road", mutate("basin_1_shaft", y=25, height=12)),
-        ("disconnected", mutate("glass_hall_approach", x=1500)),
-        ("within 20", mutate("rare_2", x=1530, y=380)),
-        ("too close for C59", mutate("rare_3", x=460)),
-        ("mirrored: wheelhouse overlaps sunk_ballroom", mutate("sunk_ballroom", mirrored=False)),
-        ("not on east side", mutate("glass_hall_approach", approach_side="east")),
-        ("duplicate name", copy.deepcopy(good_places) + [copy.deepcopy(good_places[0])]),
+        ("fault", "outside the 2000x600", mutate("long_shore_sea", x=0)),
+        ("fault", "outside the 2000x600", mutate("great_clock", y=580)),
+        ("fault", "overlaps", mutate("ice_hall", x=535, y=150)),
+        ("fault", "overlaps", mutate("fairground", x=1300)),
+        ("fault", "overlaps", mutate("ice_hollow_approach", width=25)),
+        ("fault", "only upper_dunes_way allows it", mutate("tucked_in_tomb_way_down", allow_overlap=["tucked_in_tomb_stamp", "road_street"])),
+        ("warning", "allows shaft_900 without overlap", mutate("trap_pin_organ_way_east", allow_overlap=["shaft_900"])),
+        ("fault", "not wholly inside", mutate("reading_room", x=160)),
+        ("fault", "closer than 8", mutate("exchange", x=240)),
+        ("fault", "not one in each quarter", mutate("half_tower", x=300)),
+        ("fault", "does not reach any road", mutate("basin_1_shaft", y=25, height=12)),
+        ("fault", "disconnected", mutate("glass_hall_approach", x=1500)),
+        ("fault", "within 20", mutate("rare_2", x=1530, y=380)),
+        ("fault", "too close for C59", mutate("rare_3", x=460)),
+        ("fault", "mirrored: wheelhouse overlaps sunk_ballroom", mutate("sunk_ballroom", mirrored=False)),
+        ("fault", "not on east side", mutate("glass_hall_approach", approach_side="east")),
+        ("fault", "duplicate name", copy.deepcopy(good_places) + [copy.deepcopy(good_places[0])]),
     ]
 
     failed = []
     if check_both_mirrors(world, good_places):
         failed.append("good places.toml itself failed")
-    for expected, broken in cases:
-        faults = check_both_mirrors(world, broken)
-        if not any(expected in f for f in faults):
-            failed.append(f"missed '{expected}' (got: {faults[:3]})")
+    if check_both_mirrors_warnings(world, good_places):
+        failed.append("good places.toml itself emitted warnings")
+    for kind, expected, broken in cases:
+        items = check_both_mirrors_warnings(world, broken) if kind == "warning" else check_both_mirrors(world, broken)
+        if not any(expected in f for f in items):
+            failed.append(f"missed {kind} '{expected}' (got: {items[:3]})")
     for msg in failed:
         print("NOT CAUGHT:", msg)
     print(f"Broken-copy suite: {len(cases)} cases, {len(failed)} failed")
@@ -269,9 +290,12 @@ def main():
     if "--test" in sys.argv:
         return run_broken_copy_tests(world, places)
     faults = check_both_mirrors(world, places)
+    warnings = check_both_mirrors_warnings(world, places)
     for f in faults:
         print(f)
-    print(f"{len(places)} places checked (both mirrors), {len(faults)} faults")
+    for w in warnings:
+        print(f"WARNING: {w}")
+    print(f"{len(places)} places checked (both mirrors), {len(faults)} faults, {len(warnings)} warnings")
     return 1 if faults or not places else 0
 
 
