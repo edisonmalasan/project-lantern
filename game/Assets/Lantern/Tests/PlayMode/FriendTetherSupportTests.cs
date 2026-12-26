@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -174,6 +175,50 @@ namespace Lantern.Tests
             holderInput.HealHeld = true;
             yield return Until(() => Giver.Health == 4 && Giver.Light == 6, "an ordinary heal", 100);
         }
+
+        [UnityTest]
+        public IEnumerator TheThreadLeavesTheHoldersHandAndEndsAtTheFriendsChestOrAGhostsEmber()
+        {
+            yield return Play(hostHolds: false);
+            yield return Hold();
+            yield return Until(() => holderOnFriend.Line.enabled && holderOnFriend.Shown != null,
+                "the friend's screen to show the thread", 30);
+            // The arm has finished its throw.
+            yield return Steps(40);
+            yield return null;
+
+            foreach ((LanternTether from, LanternTether to) in
+                new[] { (holderTether, friendOnHolder), (holderOnFriend, friendTether) })
+            {
+                Assert.Less(Vector2.Distance(FreeHand(from), from.Line.GetPosition(0)), 0.05f, "It begins in the free hand.");
+                // The chest is this far up the spine, from the hip to the collar.
+                Vector2 chest = Vector2.Lerp(Drawn(to, "torso").position, Drawn(to, "mask").position, 0.62f);
+                Assert.Less(Vector2.Distance(chest, from.Line.GetPosition(1)), 0.05f, "It ends at the friend's chest.");
+            }
+
+            holderThread.LetGo();
+            yield return Steps(5);
+            yield return Fell();
+            yield return Hold();
+            yield return Until(() => holderOnFriend.Line.enabled && holderOnFriend.Shown != null,
+                "the Ghost's screen to show the thread", 30);
+            yield return Steps(40);
+            yield return null;
+
+            foreach ((LanternTether from, LanternTether to) in
+                new[] { (holderTether, friendOnHolder), (holderOnFriend, friendTether) })
+                Assert.Less(Vector2.Distance(Drawn(to, "ember").position, from.Line.GetPosition(1)), 0.05f,
+                    "It ends at the Ghost's ember.");
+        }
+
+        private static Transform Drawn(LanternTether player, string picture) =>
+            player.GetComponentsInChildren<SpriteRenderer>()
+                .Single(part => part.enabled && part.name == "Part" && part.sprite.name == picture).transform;
+
+        /// <summary>Of the two hands, the one drawn behind the body.</summary>
+        private static Vector2 FreeHand(LanternTether player) => player.GetComponentsInChildren<SpriteRenderer>()
+            .Where(part => part.enabled && part.name == "Part" && part.sprite.name.StartsWith("hand-"))
+            .OrderBy(part => part.sortingOrder).First().transform.position;
 
         [UnityTest]
         public IEnumerator AHeldGhostGivesNoSwingAndTheHolderRunsAndJumpsAsUsual([Values(false, true)] bool hostHolds)

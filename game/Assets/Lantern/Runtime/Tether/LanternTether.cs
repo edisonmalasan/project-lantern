@@ -221,7 +221,7 @@ namespace Lantern
 
         private void LateUpdate()
         {
-            if (!ThreadEnd(out Vector3 end))
+            if (!ThreadEnd(out Vector3 start, out Vector3 end))
             {
                 line.enabled = false;
                 return;
@@ -232,7 +232,7 @@ namespace Lantern
             bool gold = passingLight.Value;
             line.widthMultiplier = gold ? settings.lightPassWidth : settings.lineWidth;
             line.startColor = line.endColor = gold ? settings.lightPassColor : settings.lineColor;
-            line.SetPosition(0, Heart(transform));
+            line.SetPosition(0, start);
             line.SetPosition(1, end);
         }
 

@@ -58,41 +58,41 @@ play.onclick = () => f.run.play(!f.run.playing);
 slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', on); f.run.speed = on ? 0.25 : 1; };
 [['Slam', 0.9], ['Weak point', 2.4], ['Sweep', 5.1], ['Toll', 8.1]].forEach(([name, t]) => { const b = Lantern.el('button', 'ln-pick', name); b.type = 'button'; b.onclick = () => f.goTo(t); document.getElementById('Fight-jump').append(b); });
 }</script></section>
-<section id="Spirits"><h2>Lantern Spirits</h2><p class="lead">The four Lantern Spirits. Each head is a lantern, and the flame inside it is the face.</p>
+<section id="Spirits"><h2>Lantern Spirits</h2><p class="lead">The four Lantern Spirits. Each wears a dark metal mask with a living fire behind it.</p>
 <div class="ln-row" id="Spirits-four"></div>
 <div class="ln-haze" id="Spirits-small" style="margin-top:24px"></div>
 <p class="ln-cap">Above: about the size they have in the game, then as plain outlines, then with the box that can be hit. The box is the same for all four.</p>
 
 <script>{
-const L = Lantern, words = { wick: 'Round ship\'s lantern. The ring swings when they turn.', reed: 'Tall street lamp with a steep roof. The longest legs.', tallow: 'Squat storm lamp with a wide flat brim. The smallest.', glim: 'A hood that curls over and carries the lamp in front.' };
+const L = Lantern, words = { wick: 'A round mask with three hour marks. Wild fire, one tongue higher than the rest.', reed: 'A narrow mask with a point above and below. One tall spire of fire.', tallow: 'A wide mask cut like a cog. A ragged mane. The smallest.', glim: 'Half a mask that runs out in a tip. The fire streams straight back.' };
 const four = document.getElementById('Spirits-four');
 for (const who of Object.keys(L.Art.WHO)) {
   const card = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b style="color:${L.Art.WHO[who].colour}">${L.Art.WHO[who].name}</b>${words[who]}</p>`);
   four.append(card);
-  L.Spirit(card.firstChild, { who, move: 'idle', box: [-104, -186, 212, 206] });
+  L.Spirit(card.firstChild, { who, move: 'idle', box: [-130, -254, 260, 274] });
 }
 let art = '';
 Object.keys(L.Art.WHO).forEach((who, i) => {
-  const at = k => ({ who, y: -14, x: 44 + i * 88 + k * 356, scale: 0.62 });
-  art += L.Art.spirit(at(0));
-  art += `<g style="filter:brightness(0)">${L.Art.spirit({ ...at(1), glow: 0 })}</g>`;
-  art += L.Art.spirit(at(2)) + `<rect x="${at(2).x - 31}" y="-76" width="62" height="62" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  const at = k => ({ who, y: -14, x: 44 + i * 88 + k * 356, scale: 0.56 });
+  art += L.Mask.spirit(at(0));
+  art += `<g style="filter:brightness(0)">${L.Mask.spirit({ ...at(1), glow: 0 })}</g>`;
+  art += L.Mask.spirit(at(2)) + `<rect x="${at(2).x - 28}" y="-70" width="56" height="56" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4"/>`;
 });
-L.Picture(document.getElementById('Spirits-small'), [0, -140, 1080, 150], art);
+L.Picture(document.getElementById('Spirits-small'), [0, -168, 1080, 178], art);
 }</script></section>
 <section id="Moves"><h2>Moves</h2><p class="lead">Every move of a Lantern Spirit, at the speed of the game.</p>
 <div class="ln-tools"><span id="Moves-who" class="ln-tools" style="margin:0"></span><button class="ln-pick" id="Moves-slow" aria-pressed="false">Quarter speed</button><button class="ln-pick" id="Moves-play" aria-pressed="true">Playing</button></div>
 <div class="ln-row" id="Moves-all" style="grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))"></div>
 
 <script>{
-const L = Lantern, times = { idle: 'breathes, 2.4 s', run: '0.44 s for two steps', turn: '0.1 s', jump: '0.36 s to the top', fall: 'cloak turns up', land: '0.14 s', dash: '0.16 s', attack: 'hits from the first frame', upswing: 'hold up', downhit: 'bounces off a hit', swing: 'on the Tether', throw: 'sends the thread', heal: '0.8 s, flame climbs', hurt: '0.18 s, thrown back' };
-const names = { downhit: 'Down swing', upswing: 'Up swing', attack: 'Swing', swing: 'Tether swing', throw: 'Tether throw' };
-const room = { swing: [-120, -215, 240, 230], attack: [-116, -230, 300, 288], upswing: [-150, -250, 300, 288], downhit: [-150, -178, 300, 288] };
+const L = Lantern, times = { idle: 'breathes, 2.4 s', run: '0.44 s for two steps', turn: '0.1 s', jump: '0.36 s to the top', fall: 'cloak turns up', land: '0.14 s', dash: '0.16 s', attack: 'hits from the first frame', upswing: 'hold up', downhit: 'bounces off a hit', swing: 'on the Tether', throw: 'sends the thread', heal: '0.8 s, the fire flares at the end', gap: 'under a roof 1 Block high', hurt: '0.18 s, thrown back' };
+const names = { downhit: 'Down swing', upswing: 'Up swing', attack: 'Swing', swing: 'Tether swing', throw: 'Tether throw', gap: 'Low gap' };
+const room = { swing: [-130, -250, 260, 280], attack: [-116, -240, 300, 288], upswing: [-150, -250, 300, 288], downhit: [-150, -230, 300, 288] };
 const all = document.getElementById('Moves-all'), shown = [];
 for (const move of Object.keys(L.SHOW)) {
   const card = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${names[move] || move[0].toUpperCase() + move.slice(1)}</b>${times[move]}</p>`);
   all.append(card);
-  shown.push(L.Spirit(card.firstChild, { who: 'wick', move, box: room[move] || [-120, -178, 240, 230] }));
+  shown.push(L.Spirit(card.firstChild, { who: 'wick', move, box: room[move] || [-130, -230, 260, 260] }));
 }
 const pick = document.getElementById('Moves-who');
 for (const who of Object.keys(L.Art.WHO)) {
@@ -106,7 +106,7 @@ const label = on => { play.setAttribute('aria-pressed', on); play.textContent = 
 play.onclick = () => { const on = play.getAttribute('aria-pressed') !== 'true'; shown.forEach(s => s.run.play(on)); label(on); };
 label(shown[0].run.playing);
 }</script></section>
-<section id="Ghost"><h2>Ghost</h2><p class="lead">A fallen Lantern Spirit: the flame is out, an ember is left, and smoke trails where the body was.</p>
+<section id="Ghost"><h2>Ghost</h2><p class="lead">A fallen Lantern Spirit: the fire is out, an ember is left, and smoke trails where the body was.</p>
 <div class="ln-row" id="Ghost-four"></div>
 
 <script>{
@@ -117,7 +117,7 @@ for (const who of Object.keys(Lantern.Art.WHO)) { const c = Lantern.el('div', 'l
 
 <script>{
 const L = Lantern, words = { blade: ['Blade', 'An hour hand. Quick, short reach.'], spear: ['Spear', 'A second hand with its counterweight. Long and thin.'], hammer: ['Hammer', 'A pendulum with its bob. Slow and heavy.'] };
-for (const weapon of Object.keys(words)) { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${words[weapon][0]}</b>${words[weapon][1]}</p>`); document.getElementById('Weapons-all').append(c); L.Spirit(c.firstChild, { who: { blade: 'wick', spear: 'reed', hammer: 'tallow' }[weapon], move: 'attack', weapon, box: [-120, -170, 290, 190] }); }
+for (const weapon of Object.keys(words)) { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${words[weapon][0]}</b>${words[weapon][1]}</p>`); document.getElementById('Weapons-all').append(c); L.Spirit(c.firstChild, { who: { blade: 'wick', spear: 'reed', hammer: 'tallow' }[weapon], move: 'attack', weapon, box: [-125, -235, 300, 255] }); }
 }</script></section>
 <section id="Bell"><h2>The Bell</h2><p class="lead">The first boss: a cast bell with a mask in the metal.</p>
 <div class="ln-row" id="Bell-all" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))"></div>
@@ -153,11 +153,10 @@ show('Snare', '1 s of warning over one player. Three hits by a friend, or a tap 
 
 <script>{
 const L = Lantern; let t = 0; const host = document.getElementById('Tether-one');
-const heart = o => L.Art.heartOf(o);
 L.live(host, dt => { t += dt; }, () => {
-  const a = { who: 'wick', pose: 'idle', x: 690, y: 0, time: t }, b = { who: 'reed', pose: 'idle', x: 1010, y: 0, flip: 1, time: t }, c = { who: 'tallow', pose: 'heal', x: 1270, y: 0, time: t }, d = { who: 'glim', pose: 'idle', x: 1570, y: 0, flip: 1, time: t };
-  const join = (p, q, o) => { const m = heart(p), n = heart(q); return L.BellArt.thread(m[0], m[1], n[0], n[1], { time: t, ...o }); };
-  L.Picture(host, [0, -330, 1720, 380], L.World.floor(0, 1720, 0, 60) + L.World.hook(130, -180, { chain: -340 }) + L.World.hook(400, -180, { chain: -340, chosen: 1 }) + join(a, b, { sag: 14 }) + join(c, d, { light: 1, sag: 8 }) + [a, b, c, d].map(L.Art.spirit).join(''));
+  const hold = { ...L.Mask.POSE.idle, arms: [[62, 96], [30, 40]], hands: ['grip', 'grip'], turn: undefined }, mine = o => L.Mask.handIn(o), theirs = o => L.Mask.heartIn(o), a = { who: 'wick', pose: hold, x: 690, y: 0, time: t }, b = { who: 'reed', pose: 'idle', x: 1010, y: 0, flip: 1, time: t }, c = { who: 'tallow', pose: hold, x: 1270, y: 0, time: t }, d = { who: 'glim', pose: 'idle', x: 1570, y: 0, flip: 1, time: t };
+  const join = (p, q, o) => { const m = mine(p), n = theirs(q); return L.BellArt.thread(m[0], m[1], n[0], n[1], { time: t, ...o }); };
+  L.Picture(host, [0, -330, 1720, 380], L.World.floor(0, 1720, 0, 60) + L.World.hook(130, -180, { chain: -340 }) + L.World.hook(400, -180, { chain: -340, chosen: 1 }) + join(a, b, { sag: 14 }) + join(c, d, { light: 1, sag: 8 }) + [a, b, c, d].map(L.Mask.spirit).join(''));
 });
 }</script></section>
 <section id="PlayerDisplay"><h2>Health and Light</h2><p class="lead">Health and Light of one player: five flames and a string of nine beads.</p>
@@ -189,7 +188,7 @@ menu.innerHTML = [['Play', ''], ['Join a friend', ''], ['Settings', ''], ['Quit'
 menu.firstElementChild.classList.add('is-on');
 menu.addEventListener('pointerover', e => { const b = e.target.closest('.ln-item'); if (b) { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); b.classList.add('is-on'); } });
 menu.addEventListener('focusin', e => { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); e.target.closest('.ln-item').classList.add('is-on'); });
-L.Spirit(document.getElementById('Menu-pic'), { who: 'wick', move: 'idle', box: [-150, -190, 300, 220] });
+L.Spirit(document.getElementById('Menu-pic'), { who: 'wick', move: 'idle', box: [-150, -225, 300, 250] });
 }</script></section>
 <section id="Colours"><h2>Colours</h2><p class="lead">Checked with <code>tools/check-colours.mjs</code>, also for the three kinds of colour blindness.</p><div class="swatches"><div><i style="background:var(--wick)"></i><span><b>wick</b>Wick, the first Lantern Spirit: their flame, cloak, blade edge and health. Also Light, the resource. Text on abyss or deep.</span></div><div><i style="background:var(--reed)"></i><span><b>reed</b>Reed, the second Lantern Spirit: flame, cloak, blade edge and health. Never for "correct" or "go".</span></div><div><i style="background:var(--tallow)"></i><span><b>tallow</b>Tallow, the third Lantern Spirit: flame, cloak, blade edge and health.</span></div><div><i style="background:var(--glim)"></i><span><b>glim</b>Glim, the fourth Lantern Spirit: flame, cloak, blade edge and health. Bluer and darker than thread, so the two never mix.</span></div><div><i style="background:var(--danger-slam)"></i><span><b>danger-slam</b>Anything that falls or runs along the floor: Slam, its wave and its warning. Always with teeth. Also the boss health bar.</span></div><div><i style="background:var(--danger-sweep)"></i><span><b>danger-sweep</b>Anything that crosses the room: Sweep and its warning. Always with clock hands pointing the way it goes.</span></div><div><i style="background:var(--danger-toll)"></i><span><b>danger-toll</b>Anything that spreads from a point: Toll rings. Always with minute marks and a gap.</span></div><div><i style="background:var(--danger-snare)"></i><span><b>danger-snare</b>Anything that holds a player: the Snare and its mark. Always a diamond or a thorned band.</span></div><div><i style="background:var(--thread)"></i><span><b>thread</b>Cold light, which always means "you can use this": hooks, the Tether, an open weak point, the focus mark in menus.</span></div><div><i style="background:var(--thread-core)"></i><span><b>thread-core</b>The bright middle of cold light: the core of a thread, a hook or the weak point.</span></div><div><i style="background:var(--light)"></i><span><b>light</b>Light, the resource: beads in the display, and the Tether while Light is passed along it.</span></div><div><i style="background:var(--abyss)"></i><span><b>abyss</b>The darkest colour. Menu ground, the edges of the view, foreground shapes. Ground for paper and mist text.</span></div><div><i style="background:var(--ink)"></i><span><b>ink</b>Limbs, lamp frames, floors, ledges, chains and every outline. Anything solid enough to stand on.</span></div><div><i style="background:var(--deep)"></i><span><b>deep</b>Panels over the game and menu cards. Ground for paper and mist text.</span></div><div><i style="background:var(--cloth)"></i><span><b>cloth</b>Quiet detail cut into ink: floor joints and rivets. Never carries meaning.</span></div><div><i style="background:var(--haze)"></i><span><b>haze</b>The darkest haze a character may stand in front of. Every player and danger colour is at least 3 to 1 against it.</span></div><div><i style="background:var(--mid)"></i><span><b>mid</b>Gears and towers in the middle distance; inlays in the floor.</span></div><div><i style="background:var(--far)"></i><span><b>far</b>The far city and the great clock face.</span></div><div><i style="background:var(--fog)"></i><span><b>fog</b>Light shafts, dust and the mist between layers. Used at 10 to 45 per cent.</span></div><div><i style="background:var(--edge)"></i><span><b>edge</b>The thin lit top edge of everything you can stand on, and the frame lines of the display.</span></div><div><i style="background:var(--paper)"></i><span><b>paper</b>Main text on abyss or deep.</span></div><div><i style="background:var(--mist)"></i><span><b>mist</b>Second text on abyss or deep: hints, labels, numbers that matter less.</span></div><div><i style="background:var(--bronze-dark)"></i><span><b>bronze-dark</b>Shadow side of the Bell and of brass fittings.</span></div><div><i style="background:var(--bronze)"></i><span><b>bronze</b>The Bell's metal, the Clapper and weapon fittings.</span></div><div><i style="background:var(--bronze-light)"></i><span><b>bronze-light</b>Lit side of bronze. Duller than wick, so metal is never read as a player.</span></div><div><i style="background:var(--verdigris)"></i><span><b>verdigris</b>Old copper stains where water has run. Shows the Bell has hung here for a long time.</span></div><div><i style="background:var(--steel)"></i><span><b>steel</b>Blades and other weapons. The brightest hard thing in the picture.</span></div><div><i style="background:var(--steel-dark)"></i><span><b>steel-dark</b>Shadow side of steel, and the Bell's cracks while its weak point is shut.</span></div></div></section>
 </main></body></html>

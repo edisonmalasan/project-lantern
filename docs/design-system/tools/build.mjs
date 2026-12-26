@@ -10,7 +10,7 @@ const home = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(join(home, file), 'utf8');
 const write = (file, text) => writeFileSync(join(home, file), text);
 
-const PARTS = ['lantern-art', 'bell-art', 'lantern-motion', 'world-art', 'bell-motion', 'stage', 'ui'];
+const PARTS = ['lantern-art', 'bell-art', 'lantern-motion', 'mask-art', 'mask-motion', 'world-art', 'bell-motion', 'stage', 'ui'];
 const NAMES = ['Spirit', 'Ghost', 'Bell', 'Fight', 'PlayerDisplay', 'BossBar', 'Picture', 'prompt', 'menuItem'];
 const bundle = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Lantern', components: NAMES.map(name => ({ name })) })} */\n` +
   '/* Made by tools/build.mjs from art/*.js. Change those, not this. */\n' + PARTS.map(p => read(`art/${p}.js`)).join('\n');

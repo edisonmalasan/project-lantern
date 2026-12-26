@@ -10,7 +10,7 @@ namespace Lantern
     /// colours. Until there is one, a plain shape stands in, in the colour given. So a picture can be added or
     /// taken away without touching code. The names:
     ///
-    /// flame-wick, flame-out-wick, lamp-wick, lamp-out-wick and the same four for reed;
+    /// flame-wick, flame-out-wick, lamp-wick, lamp-out-wick and the same four for reed, tallow and glim;
     /// bead, bead-out, bead-third, bead-third-out; boss-frame, or boss-rivet alone.
     ///
     /// A flame is 28 by 44, a lamp 84 by 112, a small bead 14, a third bead 22 and the frame 840 by 48, on a

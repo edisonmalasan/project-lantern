@@ -1,17 +1,21 @@
+using Lantern.Rules;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace Lantern
 {
     /// <summary>
-    /// The drawn figure of a Lantern Spirit on this screen. It is only a picture: it reads what this PC already
-    /// knows, and nothing in the game reads it.
+    /// The drawn figure of a Lantern Spirit on this screen: a player with a mask and a fire behind it. It is only a
+    /// picture: it reads what this PC already knows, and nothing in the game reads it.
     ///
     /// It follows the Lantern Spirit's own SpriteRenderer, which stays but is see-through: when that is switched off
     /// the figure hides, and when that is held still by a hit the figure holds still too. A Ghost is drawn as the same
-    /// character with its flame out.
+    /// mask with its fire out.
+    ///
+    /// The fire is sorted apart from the body: behind Blocks, Mobs, bosses, their warnings, hooks, signs and every
+    /// player's mask, hands and weapon, so that it hides none of them.
     /// </summary>
-    // Before the thread of light is drawn, which starts at the flame.
+    // Before the thread of light is drawn, which starts at its hand.
     [DefaultExecutionOrder(-20)]
     public sealed class SpiritFigure : MonoBehaviour, IShowsHits
     {
@@ -33,14 +37,28 @@ namespace Lantern
         private const float StruckAt = 0.05f;
         // How quickly the speed read from a friend's place follows it. Their moves arrive a little unevenly.
         private const float SpeedSettles = 0.03f;
-        // A Ghost's lamp tilts the way it floats: degrees for each unit a second, and the most.
+        // In front of the back walls of a room and behind everything else in it.
+        private const int FireOrder = -20;
+        // Under a roof lower than this, in the units of the drawing, it goes bent: 1 Block is 125 of them.
+        private const float GapUnder = 150f;
+        // Slower than this it waits in a gap without scurrying.
+        private const float WaitsUnder = 0.5f;
+        // How far up to look for a roof, in Blocks from the middle of the body: the highest fire and a little more.
+        private const float RoofSight = 1.6f;
+        // Where to look for it: behind, in the middle, in front and ahead, in Blocks towards where it faces.
+        private static readonly float[] RoofAt = { -0.35f, 0f, 0.35f, 0.7f };
+        // A Ghost's mask tilts the way it floats: degrees for each unit a second, and the most.
         private const float GhostTilt = 1.4f, GhostTiltMost = 12f;
         // How much of a revive its ember can show or lose in a second. The Host tells of it in small steps.
         private const float EmberFollows = 4f;
 
+        private static int figures;
+
         private readonly SpiritRig.Place[] places = new SpiritRig.Place[SpiritRig.Most];
-        private readonly SpriteRenderer[] parts = new SpriteRenderer[SpiritRig.Most];
-        private readonly string[] shown = new string[SpiritRig.Most];
+        private readonly SpriteRenderer[] body = new SpriteRenderer[SpiritRig.Most - SpiritRig.MostFlame];
+        private readonly SpriteRenderer[] flame = new SpriteRenderer[SpiritRig.MostFlame];
+        private readonly string[] bodyShows = new string[SpiritRig.Most - SpiritRig.MostFlame];
+        private readonly string[] flameShows = new string[SpiritRig.MostFlame];
 
         private SpriteRenderer anchor, slash;
         private LanternMovement movement;
@@ -54,8 +72,10 @@ namespace Lantern
         private SpiritPictures pictures;
         private SpiritPuppet puppet;
         private Material material;
-        private Transform visual;
-        private int solid, heart;
+        private Transform visual, bodyGroup, flameGroup;
+        private System.Func<float, float, bool> inRock;
+        private int solid;
+        private float crown;
 
         private Vector2 speed, lastPlace;
         // The fastest it fell since it stood, rose or dashed. When it is seen to stand, its own speed is already zero,
@@ -65,8 +85,8 @@ namespace Lantern
         private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, rushesAt, slashAge, slashSize, slashSide, ember;
         private bool wasGrounded, wasTethered, wasHeld, wasDashing;
 
-        /// <summary>The name of the character it is drawn as.</summary>
-        public string Character { get; private set; }
+        /// <summary>The mask and the fire it is drawn with. Says nothing before the first Show.</summary>
+        public Face Face { get; private set; }
 
         /// <summary>The move it is showing now.</summary>
         public SpiritMove Move => puppet.Move;
@@ -77,40 +97,72 @@ namespace Lantern
         /// <summary>Whether it is drawn at all, alive or as a Ghost.</summary>
         public bool IsShown => visual != null && visual.gameObject.activeSelf;
 
-        /// <summary>Whether it is drawn as a Ghost: the lamp with its flame out, without a body.</summary>
+        /// <summary>Whether it is drawn as a Ghost: the mask with its fire out, without a body.</summary>
         public bool IsGhost { get; private set; }
 
         /// <summary>Whether this is one of the figure's own parts.</summary>
         public bool Draws(SpriteRenderer part) => visual != null && part.transform.IsChildOf(visual);
 
-        /// <summary>Where a thread of light leaves it: its flame or its ember, or its middle while no figure shows.</summary>
-        public Vector3 Heart => IsShown && parts[heart].enabled ? parts[heart].transform.position : transform.position;
-
-        /// <summary>Draws this Lantern Spirit as one of the characters in Resources/Figures. False if its pictures are missing.</summary>
-        internal bool Show(string character)
+        /// <summary>
+        /// Where its own thread of light begins: the free hand, unless that is in rock, or a Ghost's ember. Its middle
+        /// while no figure shows.
+        /// </summary>
+        public Vector3 Hand
         {
-            if (character == Character)
+            get
+            {
+                if (!IsShown)
+                    return transform.position;
+                if (IsGhost)
+                    return At(pictures.Rig.EmberAt(puppet.Pose));
+                return At(SpiritRig.ThreadFrom(pictures.Rig.HandAt(puppet.Pose), inRock));
+            }
+        }
+
+        /// <summary>Where a friend's thread takes hold of it: the chest, or a Ghost's ember. Its middle while no figure shows.</summary>
+        public Vector3 Heart => !IsShown ? transform.position
+            : At(IsGhost ? pictures.Rig.EmberAt(puppet.Pose) : pictures.Rig.HeartAt(puppet.Pose));
+
+        /// <summary>How high the fire stands above the middle of the Lantern Spirit at full health in calm air.</summary>
+        public float Crown => crown;
+
+        /// <summary>Draws this Lantern Spirit with this mask and fire. False if the pictures are missing.</summary>
+        internal bool Show(Face look)
+        {
+            if (puppet != null && look.Equals(Face))
                 return true;
 
-            SpiritPictures found = SpiritPictures.For(character);
+            SpiritPictures found = SpiritPictures.For(look);
             if (found == null)
                 return false;
             if (visual == null)
                 Build();
-            Character = character;
+            Face = look;
             pictures = found;
-            System.Array.Clear(shown, 0, shown.Length);
+            SpiritMotion motion = SpiritPictures.Motion;
+            puppet = new SpiritPuppet(motion, pictures.Rig, pictures.Mask, figures++ % 16);
+            System.Array.Clear(bodyShows, 0, bodyShows.Length);
+            System.Array.Clear(flameShows, 0, flameShows.Length);
             slash.sprite = pictures["slash"];
+
+            var standing = new SpiritPose();
+            motion.Clip(SpiritMove.Idle, pictures.Mask).Sample(0f, standing);
+            crown = pictures.Rig.FullHeight(standing) / 100f * transform.lossyScale.y - Feet;
             return true;
         }
+
+        private Vector3 At((float x, float y) place) => visual.TransformPoint(place.x / 100f, -place.y / 100f, 0f);
+
+        private bool InRock(float x, float y) => Physics2D.OverlapPoint(At((x, y)), solid) != null;
 
         /// <summary>It was hurt, or hit: it flashes as this says, and flinches.</summary>
         public void Flinch(HitFlash how)
         {
             flash = how;
-            if (puppet == null)
+            if (puppet == null || IsGhost)
                 return;
-            hurtUntil = Time.time + SpiritPictures.Motion[SpiritMove.Hurt].seconds;
+            hurtUntil = Time.time + Seconds(SpiritMove.Hurt);
+            puppet.Hit();
         }
 
         private void Build()
@@ -125,28 +177,39 @@ namespace Lantern
             ghost = GetComponent<LanternGhost>();
             ghostView = GetComponent<GhostView>();
             solid = LayerMask.GetMask("Ground");
+            inRock = InRock;
             lastPlace = transform.position;
 
-            puppet = new SpiritPuppet(SpiritPictures.Motion);
             material = SpiritPictures.NewMaterial(anchor.sharedMaterial);
 
             visual = new GameObject("Visual").transform;
             visual.SetParent(transform, false);
             // The picture is drawn at the size of its parent, and stands on its feet.
             visual.localPosition = new Vector3(0f, -Feet / transform.lossyScale.y, 0f);
-            // Keeps the parts of two figures from mixing.
-            visual.gameObject.AddComponent<SortingGroup>().sortingOrder = anchor.sortingOrder;
+            bodyGroup = Group("Body", anchor.sortingOrder);
+            flameGroup = Group("Fire", FireOrder);
 
-            for (int i = 0; i < parts.Length; i++)
-                parts[i] = Part("Part", i);
-            slash = Part("Slash", parts.Length);
+            for (int i = 0; i < body.Length; i++)
+                body[i] = Part("Part", i, bodyGroup);
+            for (int i = 0; i < flame.Length; i++)
+                flame[i] = Part("Part", i, flameGroup);
+            slash = Part("Slash", body.Length, bodyGroup);
             slash.transform.localPosition = -visual.localPosition;
         }
 
-        private SpriteRenderer Part(string called, int order)
+        // Keeps the parts of two figures from mixing.
+        private Transform Group(string called, int order)
+        {
+            var group = new GameObject(called);
+            group.transform.SetParent(visual, false);
+            group.AddComponent<SortingGroup>().sortingOrder = order;
+            return group.transform;
+        }
+
+        private SpriteRenderer Part(string called, int order, Transform group)
         {
             var part = new GameObject(called).AddComponent<SpriteRenderer>();
-            part.transform.SetParent(visual, false);
+            part.transform.SetParent(group, false);
             part.sharedMaterial = material;
             part.sortingOrder = order;
             part.enabled = false;
@@ -175,7 +238,7 @@ namespace Lantern
             if (direction == SwingDirection.Left || direction == SwingDirection.Right)
             {
                 swungTo = direction == SwingDirection.Right ? 1f : -1f;
-                swungUntil = Time.time + SpiritPictures.Motion[SpiritMove.Attack].seconds;
+                swungUntil = Time.time + Seconds(SpiritMove.Attack);
             }
             slash.transform.localRotation = Quaternion.Euler(0f, 0f, direction switch
             {
@@ -256,24 +319,46 @@ namespace Lantern
             wasGrounded = grounded;
             wasTethered = tethered;
 
-            Face(bySpeed: tethered && !grounded);
-            puppet.Health = (float)vitals.Health / CombatSettings.Current.maxHealth;
-            puppet.Play(Choose(grounded, tethered));
+            LookWhere(bySpeed: tethered && !grounded);
+            puppet.Flames = 5f * vitals.Health / CombatSettings.Current.maxHealth;
+            float roof = Roof(), ahead = speed.x * facing;
+            puppet.Play(Choose(grounded, tethered, roof));
+            puppet.Waits = puppet.Move == SpiritMove.Gap && Mathf.Abs(ahead) < WaitsUnder;
             float seconds = holdStarts ? Mathf.Max(Time.deltaTime, StruckAt - slashAge) : Time.deltaTime;
-            puppet.Update(seconds, speed.x * facing, speed.y);
+            puppet.Update(seconds, ahead, speed.y, roof);
             Draw();
         }
 
         private void Dust(float strength) =>
             Sparks.Of(gameObject).Puff((Vector2)transform.position + Vector2.down * Feet, strength);
 
-        /// <summary>A Ghost has one move: its lamp leans the way it floats and its smoke trails behind.</summary>
+        /// <summary>
+        /// How high above the feet solid rock begins over it or just ahead, in the units of the drawing, or 0 for open
+        /// air. What a ray starts inside does not count: that is the wall it stands against.
+        /// </summary>
+        private float Roof()
+        {
+            Vector2 middle = transform.position;
+            float lowest = float.MaxValue;
+            foreach (float ahead in RoofAt)
+            {
+                RaycastHit2D hit = Physics2D.Raycast(middle + new Vector2(ahead * facing, 0f), Vector2.up, RoofSight, solid);
+                if (hit.collider != null && hit.distance > 0f)
+                    lowest = Mathf.Min(lowest, hit.distance);
+            }
+            return lowest < float.MaxValue ? (lowest + Feet) * 100f / transform.lossyScale.y : 0f;
+        }
+
+        private float Seconds(SpiritMove move) => SpiritPictures.Motion.Clip(move, pictures.Mask).seconds;
+
+        /// <summary>A Ghost has one move: its mask leans the way it floats and its smoke trails behind.</summary>
         private void Float()
         {
             wasGrounded = wasTethered = wasDashing = false;
             fell = 0f;
-            Face(bySpeed: true);
+            LookWhere(bySpeed: true);
             float ahead = speed.x * facing;
+            puppet.Waits = false;
             puppet.Update(Time.deltaTime, ahead, speed.y);
             puppet.Pose.head += Mathf.Clamp(ahead * GhostTilt, -GhostTiltMost, GhostTiltMost);
             ember = Mathf.MoveTowards(ember, ghost.ReviveProgress, EmberFollows * Time.deltaTime);
@@ -305,7 +390,7 @@ namespace Lantern
             return speed.y < RunsFrom && Physics2D.OverlapBox(feet, new Vector2(0.7f, 0.12f), 0f, solid) != null;
         }
 
-        private void Face(bool bySpeed)
+        private void LookWhere(bool bySpeed)
         {
             float wanted = facing;
             // It looks where it swung, but a dash, or a run the other way once the blade has passed, comes first.
@@ -324,13 +409,13 @@ namespace Lantern
             {
                 puppet.Turn();
                 if (puppet.Move == SpiritMove.Run)
-                    turnsUntil = Time.time + SpiritPictures.Motion[SpiritMove.Turn].seconds;
+                    turnsUntil = Time.time + Seconds(SpiritMove.Turn);
             }
             facing = wanted;
             visual.localScale = new Vector3(facing, 1f, 1f);
         }
 
-        private SpiritMove Choose(bool grounded, bool tethered)
+        private SpiritMove Choose(bool grounded, bool tethered, float roof)
         {
             if (Time.time < hurtUntil)
                 return SpiritMove.Hurt;
@@ -342,6 +427,8 @@ namespace Lantern
                 return SpiritMove.Heal;
             if (!grounded)
                 return speed.y > 0f ? SpiritMove.Jump : SpiritMove.Fall;
+            if (roof > 0f && roof < GapUnder)
+                return SpiritMove.Gap;
             if (Mathf.Abs(speed.x) > RunsFrom)
                 ranAt = Time.time;
             // Its feet still slide the old way for a moment after it has turned.
@@ -378,26 +465,19 @@ namespace Lantern
             int count = IsGhost
                 ? pictures.Rig.ArrangeGhost(puppet.Pose, ember, Time.time, places)
                 : pictures.Rig.Arrange(puppet.Pose, places);
-            // The glow round the flame is the first part, and the ember is the last.
-            heart = IsGhost ? count - 1 : 0;
-            for (int i = 0; i < parts.Length; i++)
+            int bodies = 0, flames = 0;
+            for (int i = 0; i < count; i++)
             {
-                SpriteRenderer part = parts[i];
-                part.enabled = i < count;
-                if (i >= count)
-                    continue;
-
                 SpiritRig.Place place = places[i];
-                if (shown[i] != place.Part)
-                {
-                    shown[i] = place.Part;
-                    part.sprite = pictures[place.Part];
-                    part.color = new Color(1f, 1f, 1f, InUnity(place.Alpha));
-                }
-                part.transform.SetLocalPositionAndRotation(
-                    new Vector3(place.X / 100f, -place.Y / 100f, 0f), Quaternion.Euler(0f, 0f, -place.Turn));
-                part.transform.localScale = new Vector3(place.ScaleX, place.ScaleY, 1f);
+                if (place.Flame)
+                    Put(flame[flames], ref flameShows[flames++], place);
+                else
+                    Put(body[bodies], ref bodyShows[bodies++], place);
             }
+            for (; bodies < body.Length; bodies++)
+                body[bodies].enabled = false;
+            for (; flames < flame.Length; flames++)
+                flame[flames].enabled = false;
 
             material.SetFloat("_Flash", flash != null ? flash.Strength : 0f);
             if (slash.enabled)
@@ -410,6 +490,22 @@ namespace Lantern
                 Vector3 size = slash.transform.localScale;
                 slash.transform.localScale = new Vector3(slashSide == 0f ? slashSize : slashSize * slashSide * facing, size.y, 1f);
             }
+        }
+
+        private void Put(SpriteRenderer part, ref string shows, in SpiritRig.Place place)
+        {
+            if (shows != place.Part)
+            {
+                shows = place.Part;
+                part.sprite = pictures[place.Part];
+            }
+            part.enabled = true;
+            // Only the soft lights are mixed differently: the rest of the drawing comes out as it is.
+            bool light = place.Part == "glow" || place.Part == "haze";
+            part.color = new Color(1f, 1f, 1f, light ? InUnity(place.Alpha) : place.Alpha);
+            part.transform.SetLocalPositionAndRotation(
+                new Vector3(place.X / 100f, -place.Y / 100f, 0f), Quaternion.Euler(0f, 0f, -place.Turn));
+            part.transform.localScale = new Vector3(place.ScaleX, place.ScaleY, 1f);
         }
     }
 }

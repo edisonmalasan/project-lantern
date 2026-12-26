@@ -11,7 +11,7 @@ menu.innerHTML = [['Play', ''], ['Join a friend', ''], ['Settings', ''], ['Quit'
 menu.firstElementChild.classList.add('is-on');
 menu.addEventListener('pointerover', e => { const b = e.target.closest('.ln-item'); if (b) { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); b.classList.add('is-on'); } });
 menu.addEventListener('focusin', e => { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); e.target.closest('.ln-item').classList.add('is-on'); });
-L.Spirit(document.getElementById('pic'), { who: 'wick', move: 'idle', box: [-150, -190, 300, 220] });
+L.Spirit(document.getElementById('pic'), { who: 'wick', move: 'idle', box: [-150, -225, 300, 250] });
 </script>
 </body>
 </html>
