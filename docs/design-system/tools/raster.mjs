@@ -23,7 +23,7 @@ function transform(text) {
 function arc(x1, y1, rx, ry, turn, large, sweep, x2, y2) {
   if (!rx || !ry) return [[x2, y2]]; const f = turn * Math.PI / 180, c = Math.cos(f), s = Math.sin(f), dx = (x1 - x2) / 2, dy = (y1 - y2) / 2, u = c * dx + s * dy, v = -s * dx + c * dy, more = Math.sqrt(Math.max(1, u * u / rx / rx + v * v / ry / ry)); rx *= more; ry *= more;
   const k = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, (rx * rx * ry * ry - rx * rx * v * v - ry * ry * u * u) / (rx * rx * v * v + ry * ry * u * u || 1e-9))), cu = k * rx * v / ry, cv = -k * ry * u / rx, a = Math.atan2((v - cv) / ry, (u - cu) / rx); let d = Math.atan2((-v - cv) / ry, (-u - cu) / rx) - a;
-  if (sweep && d < 0) d += TAU; if (!sweep && d > 0) d -= TAU; const many = Math.max(2, Math.ceil(Math.abs(d) / 0.2));
+  if (sweep && d < 0) d += TAU; if (!sweep && d > 0) d -= TAU; const many = Math.max(2, Math.ceil(Math.abs(d) / (Math.max(rx, ry) > 120 ? 0.05 : Math.max(rx, ry) > 30 ? 0.07 : 0.2)));
   return Array.from({ length: many }, (_, i) => { const t = a + d * (i + 1) / many, p = rx * Math.cos(t), q = ry * Math.sin(t); return [c * p - s * q + cu * c - cv * s + (x1 + x2) / 2, s * p + c * q + cu * s + cv * c + (y1 + y2) / 2]; });
 }
 /** The outlines of a path as points. */

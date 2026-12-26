@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using System.Reflection;
+using Lantern.Rules;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -31,6 +32,52 @@ namespace Lantern.Tests
             Assert.AreEqual(onHost[0].Colour, onGuest[1].Colour, "Wick is one colour everywhere.");
             Assert.AreEqual(onHost[1].Colour, onGuest[0].Colour, "Reed is one colour everywhere.");
             Assert.AreNotEqual(onHost[0].Colour, onHost[1].Colour);
+        }
+
+        [UnityTest]
+        public IEnumerator OnlyAPlayersPanelIsNearlySolidBehind()
+        {
+            yield return Connect();
+            Hud(host).Refresh();
+
+            // 224 of 255 is behind the two displays and nothing else: what else has a backing stays see-through.
+            Image[] solid = Hud(host).Layer.GetComponentsInChildren<Image>(true)
+                .Where(image => ((Color32)image.color).a == 224).ToArray();
+            CollectionAssert.AreEquivalent(new[] { "Own display", "Friend's display" },
+                solid.Select(image => image.transform.parent.name));
+            Assert.IsTrue(solid.All(image => image.name == "Backing"));
+        }
+
+        [UnityTest]
+        public IEnumerator ThePanelHasTheBadgeAndFlamesOfTallowAndGlimToo()
+        {
+            yield return Connect();
+            Hud(host).Refresh();
+            PlayerDisplay own = Hud(host).Displays.First();
+            Transform panel = Hud(host).Layer.transform.Find("Own display");
+
+            void Shows(string lamp, string flame)
+            {
+                Hud(host).Refresh();
+                Sprite badge = HudPictures.Find(lamp), fire = HudPictures.Find(flame);
+                Assert.IsNotNull(badge, lamp);
+                Assert.IsNotNull(fire, flame);
+                Assert.AreSame(badge, panel.Find("Lamp").GetComponent<Image>().sprite, lamp);
+                Image[] flames = panel.GetComponentsInChildren<Image>(true).Where(image => image.name == "Flame").ToArray();
+                Assert.AreEqual(CombatSettings.Current.maxHealth, flames.Length);
+                Assert.IsTrue(flames.All(image => image.sprite == fire), flame);
+            }
+
+            var tallow = new Face(MaskShape.Tallow, FlameShape.Tallow, FlameColour.CandleWhite);
+            var glim = new Face(MaskShape.Glim, FlameShape.Glim, FlameColour.Blue);
+            own.Face = tallow;
+            Shows("lamp-tallow", "flame-tallow");
+            own.Face = glim;
+            Shows("lamp-glim", "flame-glim");
+
+            Assert.IsTrue(host.Hurt(99));
+            yield return HostGuestRig.WaitUntil(() => host.IsFallen, "the Host's player to fall");
+            Shows("lamp-out-glim", "flame-out-glim");
         }
 
         [UnityTest]

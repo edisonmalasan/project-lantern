@@ -43,19 +43,21 @@ namespace Lantern.Rules
         private void StopShot(Asked asked, HurtBy by, byte shot)
         {
             // Whether it flew at them is not looked at: whoever lies about that only helps a friend, 3 times for each swarm.
-            bool stops = !stoppedShots.Contains((by, shot)) && IsSmallAndThrown(by, shot, asked.Player) && Weapons.Swarms.Stop(asked.Player, clock);
+            LetterThrow thrown = null;
+            bool stops = IsSmallAndThrown(by, shot, asked.Player) &&
+                (letters.TryGetValue(by, out thrown) ? thrown.Free(shot) : !stoppedShots.Contains((by, shot)))
+                && Weapons.Swarms.Stop(asked.Player, clock);
             if (stops)
             {
-                stoppedShots.Add((by, shot));
+                if (thrown != null)
+                    thrown.Decide(shot, LetterEnd.Stopped, clock, asked.Player);
+                else
+                    stoppedShots.Add((by, shot));
                 if (by.Of == HurtOf.Bee)
                     BeeStung(by.Number);
                 else
                 {
-                    TellOthers(asked.Guest, Messages.Write(MessageKind.ShotStopped, writer =>
-                    {
-                        Messages.Write(writer, by);
-                        writer.Write(shot);
-                    }));
+                    TellOthers(asked.Guest, ShotRemoved(by, shot));
                     ShotStopped?.Invoke(by, shot);
                 }
                 // Before the answer, so that their PC never counts one that is stopped twice or not at all.

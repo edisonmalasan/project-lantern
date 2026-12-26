@@ -1,7 +1,7 @@
 /* Project Lantern: small pieces that put the drawings on a page. Loaded after every other art file. */
 (function (root) {
   'use strict';
-  const A = root.LanternArt, B = root.BellArt, M = root.LanternMotion, W = root.WorldArt, K = root.BellMotion, S = root.LanternStage;
+  const A = root.LanternArt, B = root.BellArt, P = root.LanternMask, R = root.LanternMaskMotion, W = root.WorldArt, K = root.BellMotion, S = root.LanternStage;
   const quiet = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false, addEventListener() {} };
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
   const svg = (box, inner, cls) => `<svg class="${cls || 'ln-art'}" viewBox="${box.join(' ')}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
@@ -32,41 +32,43 @@
     idle: { for: 2.4, v: () => [0, 0] }, run: { for: 1.76, v: () => [9, 0] }, turn: { for: 0.7, v: t => [t < 0.1 ? -9 + 180 * t : 9, 0], then: 'run', at: 0.1 },
     jump: { for: 0.8, v: t => [5, 19.4 - 54 * t], then: 'fall', at: 0.36 }, fall: { for: 0.7, v: t => [3, Math.max(-20, -54 * t)] }, land: { for: 0.7, v: t => [0, t < 0.02 ? -18 : 0], then: 'idle', at: 0.14 },
     dash: { for: 0.7, v: t => [t < 0.16 ? 22 : 0, 0], then: 'idle', at: 0.16 }, attack: { for: 0.8, v: () => [0, 0], then: 'idle', at: 0.33, slash: 0 }, upswing: { for: 0.8, v: () => [0, 0], then: 'idle', at: 0.33, slash: -90 }, downhit: { for: 0.7, v: t => [2, t < 0.1 ? -9 : 11 - 54 * (t - 0.1)], then: 'fall', at: 0.33, slash: 90 },
+    gap: { for: 1.2, v: () => [5, 0], roof: 125 },
     swing: { for: 2.4, v: t => [7 * Math.cos(t * 5.2), -4 * Math.sin(t * 10.4)] }, throw: { for: 0.8, v: () => [0, 0], then: 'idle', at: 0.18 }, heal: { for: 1.4, v: () => [0, 0], then: 'idle', at: 0.8 }, hurt: { for: 0.8, v: t => [t < 0.18 ? -8 : 0, t < 0.18 ? 5 : 0], then: 'idle', at: 0.18 }
   };
 
   /** One Lantern Spirit playing one move again and again. Options: who, move, scale, box. */
   function Spirit(host, o) {
-    o = Object.assign({ who: 'wick', move: 'idle', box: [-110, -165, 220, 190] }, o);
-    let puppet = new M.Puppet(), time = 0, all = 0;
+    o = Object.assign({ who: 'wick', move: 'idle', box: [-130, -250, 260, 270] }, o);
+    let puppet = new R.MaskPuppet(o.who), pose, time = 0;
     const show = () => SHOW[o.move];
     const begin = () => { time = 0; puppet.play(o.move, true); };
-    for (let i = 0; i < 50; i++) puppet.update(1 / 60, ...show().v(0));
-    begin();
+    const wake = () => { for (let i = 0; i < 50; i++) puppet.update(1 / 60, ...show().v(0), show().roof); begin(); };
+    wake();
     const step = dt => {
-      time += dt; all += dt;
-      if (time >= show().for) { if (M.CLIPS[o.move].loop) time -= show().for; else begin(); }
+      time += dt;
+      if (time >= show().for) { if (puppet.clips[o.move].loop) time -= show().for; else begin(); }
       if (show().then && time >= show().at) puppet.play(show().then);
-      puppet.update(dt, ...show().v(time));
+      pose = puppet.update(dt, ...show().v(time), show().roof);
     };
     const draw = () => {
-      let art = `<ellipse cx="0" cy="4" rx="40" ry="5" fill="#080c14" opacity=".35"/>` + A.spirit({ who: o.who, pose: puppet.pose, time: all, weapon: o.weapon });
+      let art = `<ellipse cx="0" cy="4" rx="40" ry="5" fill="#080c14" opacity=".35"/>` + P.spirit({ who: o.who, pose, weapon: o.weapon });
+      if (show().roof) art += `<path d="M-140 -${show().roof}H140V-260H-140Z" fill="${A.C.ink}"/>`;
       if (show().slash !== undefined && time < 0.16) art += B.slash(12, -68, show().slash, A.WHO[o.who].colour, 1, Math.max(0, 1 - Math.max(0, time - 0.06) / 0.1));
       host.innerHTML = svg(o.box, art);
     };
     const run = live(host, step, draw, { rest() { begin(); for (let t = 0; t < (show().rest ?? 0.09); t += 0.01) step(0.01); } });
-    return { set(change) { Object.assign(o, change); begin(); draw(); }, run };
+    return { set(change) { const other = change.who && change.who !== o.who; Object.assign(o, change); if (other) { puppet = new R.MaskPuppet(o.who); wake(); } begin(); step(0); draw(); }, run };
   }
 
   /** A fallen Lantern Spirit, floating about. Its smoke follows like the cloak did. `revive` shows a friend bringing it back. */
   function Ghost(host, o) {
     let time = 0;
-    const puppet = new M.Puppet(), at = t => [26 * Math.sin(t * 1.5), 9 * Math.sin(t * 3)];
+    const puppet = new R.MaskPuppet(o.who), at = t => [26 * Math.sin(t * 1.5), 9 * Math.sin(t * 3)];
     const step = dt => { time += dt; const v = [3.4 * Math.cos(time * 1.5), 1.6 * Math.cos(time * 3)]; puppet.update(dt, v[0], -v[1]); };
     for (let i = 0; i < 40; i++) step(1 / 60);
     const draw = () => {
       const [x, y] = at(time), q = puppet.pose;
-      host.innerHTML = svg([-112, -112, 224, 216], A.ghost({ who: o.who, x, y, time, strips: q.strips, head: 5 * Math.cos(time * 1.5), ring: q.flame.ring, revive: o.revive ? (time % 2.4) / 2.4 : 0 }));
+      host.innerHTML = svg([-112, -112, 224, 216], P.floating({ who: o.who, x, y, strips: q.strips.slice(1, 4), own: puppet.own, flow: puppet.flow, head: 5 * Math.cos(time * 1.5), revive: o.revive ? (time % 2.4) / 2.4 : 0 }));
     };
     return live(host, step, draw);
   }
@@ -84,7 +86,7 @@
       let art = o.room ? W.rail(l, r, -1200) + W.floor(l, r, 0, 100) : '';
       art += W.chain(cx, o.room ? -1165 : o.box[1] - 20, -(s.rim + 3.2) * 100 - 46, 13, A.C.ink) + (o.room ? W.trolley(cx, -1200) : '') + K.warning(s, l, r);
       art += K.draw(s, { broken: o.broken, open: o.open, awake: o.awake, swing });
-      if (o.move === 'snare') { if (s.marked !== null) art += B.mark(320, -190, s.marked); art += A.spirit({ who: 'glim', pose: s.holding && s.left ? 'hurt' : 'idle', x: 320, y: 0, scale: 0.8, time: t }); if (s.holding && s.left) art += B.snare(320, -50, s.left); }
+      if (o.move === 'snare') { if (s.marked !== null) art += B.mark(320, -190, s.marked); art += P.spirit({ who: 'glim', pose: s.holding && s.left ? 'hurt' : 'idle', x: 320, y: 0, scale: 0.8, time: t }); if (s.holding && s.left) art += B.snare(320, -50, s.left); }
       host.innerHTML = svg(o.box, art);
     };
     return live(host, step, draw, { rest() { t = o.still ?? 0.5; swing = 0; } });
@@ -119,5 +121,5 @@
   /** A menu line. The flame beside it lights when it has focus. */
   function menuItem(words, extra) { return `<button type="button" class="ln-item"${extra || ''}><svg viewBox="-20 -26 40 46" aria-hidden="true"><path class="ln-wick" d="M0 -22C9 -13 13 -4 11 6C9 14 -9 14 -11 6C-13 -4 -9 -13 0 -22Z"/><path class="ln-wick-heart" d="M0 -6C4 0 5 5 4 8C3 11 -3 11 -4 8C-5 5 -4 0 0 -6Z"/></svg><span>${words}</span></button>`; }
 
-  root.Lantern = { Art: A, BellArt: B, Motion: M, World: W, BellMotion: K, Stage: S, SHOW, live, svg, el, Spirit, Ghost, Bell, Fight, PlayerDisplay, BossBar, Picture, prompt, menuItem };
+  root.Lantern = { Art: A, BellArt: B, Mask: P, Motion: R, World: W, BellMotion: K, Stage: S, SHOW, live, svg, el, Spirit, Ghost, Bell, Fight, PlayerDisplay, BossBar, Picture, prompt, menuItem };
 })(typeof window !== 'undefined' ? window : globalThis);

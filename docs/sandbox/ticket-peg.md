@@ -197,7 +197,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 ### 11. New Items
 
-**Numbers from the Producer.** Bun **137**, Cold bun **138**, Pot of paint **139** (made once by slice 5 here or by [2K slice 2](ticket-paint.md#slices-and-proofs), whichever is first). Raise `Saves.KnownKinds` as the failing test says. A full pot has its colour in `Thing.Colour`. The 27 amounts in `SavedCharacter.PaintPots` are for open pots. Keep those amounts through visits when removing the bun from disk copies.
+**Numbers from the Producer.** Bun **137**, Cold bun **138**, Pot of paint **139** (made once by slice 5 here or by [2K slice 2](ticket-paint.md#slices-and-proofs), whichever is first). Add the Items to row 5 of `SavesTests`. As [STATE](../STATE.md) says, all additions since the last game with players share `Saves.KnownKinds` 5. A full pot has its colour in `Thing.Colour`. The 27 amounts in `SavedCharacter.PaintPots` are for open pots. Keep those amounts through visits when removing the bun from disk copies.
 
 | Item | Group | Pile | Crumb pays | "It comes from" (2I) |
 |---|---|---:|---|---|

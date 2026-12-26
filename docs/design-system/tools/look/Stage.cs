@@ -176,7 +176,7 @@ sealed class Stage
                     {
                         s.line.enabled = s.holds != null;
                         if (s.holds == null) continue;
-                        s.line.SetPosition(0, s.thing.GetComponent<SpiritFigure>().Heart); s.line.SetPosition(1, s.holds());
+                        s.line.SetPosition(0, s.thing.GetComponent<SpiritFigure>().Hand); s.line.SetPosition(1, s.holds());
                     }
             if (part.enabled) GameObject.Call(part, "LateUpdate");
         }

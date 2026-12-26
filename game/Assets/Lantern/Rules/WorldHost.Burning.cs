@@ -19,6 +19,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The same of a boss, or of a body of his that has its own health. His own code takes it off and says so with SetBoss.
+        /// Nobody Home is different: the Host has taken it off already, and this only tells.
         /// </summary>
         public event Action<HitTarget, int?, int> BossBurnt;
 
@@ -75,7 +76,11 @@ namespace Lantern.Rules
                 if (!CanBurn(body))
                     PutOut(body);
                 else if (body.IsBoss)
+                {
+                    if (IsHome(body))
+                        HurtsHome(damage);
                     BossBurnt?.Invoke(body, owner, damage);
+                }
                 else
                     Burns(body.Number, owner, damage);
             }

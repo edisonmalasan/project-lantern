@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Lantern.Rules;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.TestTools;
 
 namespace Lantern.Tests
@@ -11,6 +13,15 @@ namespace Lantern.Tests
     public sealed class SpiritFigureTests : CombatTestBase
     {
         private TrainingDummy dummyOnGuest;
+        private readonly List<GameObject> rocks = new List<GameObject>();
+
+        [TearDown]
+        public void RemoveRocks()
+        {
+            foreach (GameObject rock in rocks)
+                Object.Destroy(rock);
+            rocks.Clear();
+        }
 
         [UnityTest]
         public IEnumerator EveryLanternSpiritIsDrawnOnBothScreens()
@@ -23,19 +34,101 @@ namespace Lantern.Tests
                 SpiritFigure figure = Figure(spirit);
                 Assert.IsTrue(figure.IsShown);
                 bool isHosts = spirit == host || spirit == hostOnGuest;
-                Assert.AreEqual(isHosts ? "wick" : "reed", figure.Character, "The same on both screens.");
+                Assert.AreEqual(SpiritIdentity.FaceOf(isHosts), figure.Face, "The same on both screens.");
                 Assert.AreEqual(SpiritMove.Idle, figure.Move);
                 Assert.AreEqual(0f, spirit.GetComponent<SpriteRenderer>().color.a, "The plain shape does not show under it.");
                 SpriteRenderer[] parts = Parts(spirit);
                 Assert.Greater(parts.Length, 20);
                 Assert.IsTrue(parts.All(part => part.sprite != null));
 
-                Bounds drawn = parts.Where(part => part.sprite.name != "glow").Select(part => part.bounds)
-                    .Aggregate((a, b) => { a.Encapsulate(b); return a; });
                 float feet = spirit.transform.position.y - 0.4f;
-                Assert.AreEqual(feet, drawn.min.y, 0.12f, "It stands on the floor.");
-                Assert.That(drawn.max.y - feet, Is.InRange(1.1f, 1.7f), "How tall it is.");
+                Assert.AreEqual(feet, parts.Where(part => part.sprite.name == "foot").Min(part => part.bounds.min.y), 0.12f,
+                    "It stands on the floor.");
+                float Top(IEnumerable<SpriteRenderer> drawn) => drawn.Max(part => part.bounds.max.y) - feet;
+                Assert.That(Top(parts.Where(part => part.sprite.name != "glow" && !IsFire(part))), Is.InRange(0.85f, 1.45f),
+                    "How tall the player is.");
+                // The sparks that tear off the tips fly a little higher than the tongues.
+                Assert.That(Top(parts.Where(IsFire)), Is.InRange(1.4f, 2.5f), "How high the fire burns over them.");
+                // Behind everything that warns or hurts, and every player's mask and weapon.
+                int fire = SortingOrder(parts.First(IsFire)), own = SortingOrder(parts.First(part => part.sprite.name == "mask"));
+                Assert.Less(fire, -12, "Behind the hooks and their chains.");
+                Assert.Greater(fire, -30, "In front of the back walls.");
+                Assert.AreEqual(spirit.GetComponent<SpriteRenderer>().sortingOrder, own, "The body where the plain shape is.");
             }
+        }
+
+        [UnityTest]
+        public IEnumerator UnderALowRoofItCrouchesAndWaitsAndItsThreadBeginsOutsideTheRock()
+        {
+            yield return Connect();
+            yield return new WaitForSeconds(0.4f);
+            SpiritFigure figure = Figure(guest);
+            Assert.AreEqual(1f, figure.Facing);
+            Vector2 middle = guest.transform.position;
+            float feet = middle.y - 0.4f, ahead = middle.x + 0.45f;
+
+            // A wall it stands against is no roof.
+            GameObject wall = Rock(ahead, feet, ahead + 1f, feet + 3f);
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual(SpiritMove.Idle, figure.Move, "The wall that it stands against is over nothing.");
+            wall.SetActive(false);
+
+            GameObject roof = Rock(middle.x - 15f, feet + 1.3f, middle.x + 15f, feet + 2.3f);
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual(SpiritMove.Idle, figure.Move, "1.3 Blocks of room is enough to stand in.");
+            roof.transform.position += Vector3.down * 0.2f;
+            Physics2D.SyncTransforms();
+            yield return HostGuestRig.WaitUntil(
+                () => Figure(guest).Move == SpiritMove.Gap && Figure(guestOnHost).Move == SpiritMove.Gap,
+                "both screens to show it crouch under 1.1 Blocks of room");
+
+            // Standing still, its legs do not scurry.
+            yield return new WaitForSeconds(0.2f);
+            Vector3[] legs = Legs(guest);
+            yield return new WaitForSeconds(0.1f);
+            CollectionAssert.AreEqual(legs, Legs(guest), "It waits.");
+
+            // With rock where the free hand reaches to, the thread begins at the edge of the box that can be hit.
+            Assert.Greater(figure.Hand.x, ahead, "Crouching, the hand reaches out ahead.");
+            wall.transform.position += Vector3.down * 2f;
+            wall.SetActive(true);
+            Physics2D.SyncTransforms();
+            Vector2 from = (Vector2)figure.Hand - middle;
+            Assert.AreEqual(0.4f, Mathf.Max(Mathf.Abs(from.x), Mathf.Abs(from.y)), 0.02f);
+            wall.SetActive(false);
+
+            guestInput.Move = 1f;
+            yield return new WaitForSeconds(0.2f);
+            legs = Legs(guest);
+            yield return new WaitForSeconds(0.1f);
+            Assert.AreEqual(SpiritMove.Gap, figure.Move);
+            CollectionAssert.AreNotEqual(legs, Legs(guest), "On its way it scurries.");
+        }
+
+        [UnityTest]
+        public IEnumerator AnotherLookShownLaterReplacesEveryPicture()
+        {
+            yield return Connect();
+            yield return new WaitForSeconds(0.4f);
+            SpiritFigure figure = Figure(guest);
+            float crown = figure.Crown;
+            var look = new Face(MaskShape.Tallow, FlameShape.Wick, FlameColour.Blue);
+
+            Assert.IsTrue(figure.Show(look));
+            yield return null;
+            yield return null;
+
+            Assert.AreEqual(look, figure.Face);
+            SpiritPictures pictures = SpiritPictures.For(look);
+            SpriteRenderer[] parts = Parts(guest);
+            Assert.Greater(parts.Length, 20);
+            foreach (SpriteRenderer part in parts)
+                Assert.AreSame(pictures[part.sprite.name], part.sprite, part.sprite.name);
+            Assert.AreSame(pictures["slash"], Slash(guest).sprite);
+            Assert.Less(figure.Crown, crown - 0.2f, "A shorter mask and fire than Reed's, so the marker comes down.");
+            Assert.AreEqual(SpiritRig.Most,
+                guest.GetComponentsInChildren<SpriteRenderer>(true).Count(part => part.name == "Part"),
+                "It was not built a second time.");
         }
 
         [UnityTest]
@@ -219,7 +312,8 @@ namespace Lantern.Tests
         {
             // How far each strip may swing out in a fast fall, from the back to the front.
             float[] most = { 60f, 45f, 24f, 45f, 60f };
-            var puppet = new SpiritPuppet(SpiritPictures.Motion);
+            SpiritPictures pictures = SpiritPictures.For(SpiritIdentity.FaceOf(true));
+            var puppet = new SpiritPuppet(SpiritPictures.Motion, pictures.Rig, pictures.Mask, 0);
             puppet.Play(SpiritMove.Jump);
             for (int frame = 0; frame < 20; frame++)
                 puppet.Update(1f / 60f, ahead, 15f);
@@ -229,7 +323,8 @@ namespace Lantern.Tests
             {
                 puppet.Update(1f / 60f, ahead, -20f);
                 for (int strip = 0; strip < most.Length; strip++)
-                    Assert.LessOrEqual(Mathf.Abs(puppet.Pose.strips[strip]), most[strip] + 0.01f, $"Strip {strip} in frame {frame}.");
+                    Assert.LessOrEqual(Mathf.Abs(puppet.Pose.strips[strip]), most[strip] * pictures.Rig.Body.stripSpread + 0.01f,
+                        $"Strip {strip} in frame {frame}.");
             }
         }
 
@@ -246,12 +341,12 @@ namespace Lantern.Tests
             foreach (LanternVitals seen in new[] { guest, guestOnHost })
                 Assert.Less(Vector2.Distance(Figure(seen).Heart, seen.transform.position), 0.8f, "The ember, for a thread.");
 
-            // The sizes of SpiritRig.ArrangeGhost: it breathes, but at rest it is never over 2.
-            Assert.LessOrEqual(Ember(guestOnHost).x, 2.01f);
-            Assert.LessOrEqual(Ember(guest).x, 2.01f);
+            // The sizes of SpiritRig.ArrangeGhost: it breathes, but at rest it is never over 1.08.
+            Assert.LessOrEqual(Ember(guestOnHost).x, 1.09f);
+            Assert.LessOrEqual(Ember(guest).x, 1.09f);
             Place(host, GuestStart + Vector2.left);
             yield return HostGuestRig.WaitUntil(
-                () => Ember(guestOnHost).x > 2.15f && Ember(guest).x > 2.15f, "the ember to grow on both screens");
+                () => Ember(guestOnHost).x > 1.3f && Ember(guest).x > 1.3f, "the ember to grow on both screens");
 
             yield return HostGuestRig.WaitUntil(
                 () => !Figure(guest).IsGhost && !Figure(guestOnHost).IsGhost, "the living figure on both screens");
@@ -349,7 +444,29 @@ namespace Lantern.Tests
             .Where(part => part.enabled && part.name == "Part")
             .ToArray();
 
-        /// <summary>How big the ember in a Ghost's lamp is drawn.</summary>
+        private static bool IsFire(SpriteRenderer part) => part.sprite.name == "core" || part.sprite.name == "spark" ||
+            part.sprite.name.StartsWith("fire") || part.sprite.name.StartsWith("line");
+
+        /// <summary>A box of solid rock between these edges.</summary>
+        private GameObject Rock(float left, float bottom, float right, float top)
+        {
+            var rock = new GameObject("Rock") { layer = LayerMask.NameToLayer("Ground") };
+            rock.transform.position = new Vector2((left + right) / 2f, (bottom + top) / 2f);
+            rock.AddComponent<BoxCollider2D>().size = new Vector2(right - left, top - bottom);
+            Physics2D.SyncTransforms();
+            rocks.Add(rock);
+            return rock;
+        }
+
+        /// <summary>Where the parts of the legs lie in the figure.</summary>
+        private static Vector3[] Legs(LanternVitals spirit) => Parts(spirit)
+            .Where(part => part.sprite.name == "thigh" || part.sprite.name == "shin" || part.sprite.name == "foot")
+            .SelectMany(part => new[] { part.transform.localPosition, part.transform.localEulerAngles })
+            .ToArray();
+
+        private static int SortingOrder(SpriteRenderer part) => part.GetComponentInParent<SortingGroup>().sortingOrder;
+
+        /// <summary>How big the ember of a Ghost is drawn.</summary>
         private static Vector3 Ember(LanternVitals spirit) =>
             Parts(spirit).Single(part => part.sprite.name == "ember").transform.localScale;
 

@@ -1,5 +1,7 @@
 # Bringing it into Unity
 
+This page is about the figures the game shows today, with a lamp for a head. The players with masks lie ready beside them in the same folder: [new-heads.md](new-heads.md#the-parts), "The parts".
+
 Agreed with the lead on 2026-12-23. The drawings are code, so they are turned into pictures of parts, and the motion into C#.
 
 ## Order
@@ -17,19 +19,21 @@ It is built on a branch of its own. The first friends' playtest uses plain shape
 | Where | What |
 |---|---|
 | `art/` | The drawings and the motion, as code. Change them here. |
-| `game/Assets/Lantern/Resources/Figures` | Made by `node docs/design-system/tools/build-parts.mjs`: one picture of all parts for each character, a list of where each part lies and turns, and `motion.json` with every move. Never change these by hand. |
+| `game/Assets/Lantern/Resources/Figures` | Made by `node docs/design-system/tools/build-parts.mjs all`. Three sheets for one player, because mask, flame shape and colour are chosen apart: `body-<mask>-<colour>`, `face-<mask>-<colour>` and `fire-<shape>-<colour>`, each a picture and a list of its parts. `mask-motion.json` has every move and every number of the fire. Never change these by hand. The sheets and their sizes: [new-heads.md](new-heads.md), "The parts". |
 | `SpiritPictures` | Cuts the picture into parts. |
-| `SpiritPuppet` (in `SpiritMotion.cs`) | Plays the moves and swings the cloak, the lamp and the flame. |
+| `SpiritPuppet` (in `SpiritMotion.cs`) | Plays the moves, swings the coat and blows the fire. |
 | `SpiritRig` | Turns a pose into a place and an angle for each part. |
 | `SpiritFigure` | Chooses the move and shows it. |
 
-- `node docs/design-system/tools/check-csharp.mjs` proves that the game moves a figure exactly as the drawings do. Run it after changing `lantern-motion.js`, `lantern-rig.js`, `SpiritMotion.cs` or `SpiritRig.cs`. It needs no running Unity.
+- `node docs/design-system/tools/check-csharp.mjs` proves that the game moves a figure exactly as the drawings do, and `--breaks` that the comparison can fail. Run both after changing `mask-rig.js`, `mask-motion.js`, `lantern-motion.js`, `SpiritMotion.cs` or `SpiritRig.cs`. It needs no running Unity; GitHub runs it on every push that touches these (`figures.yml`), also compiles the drawing code against a stand-in engine and paints the scenes of `look.mjs` (the `painted` download of the run).
 - `SpiritFigure` works from what each PC already knows, so there are no network messages for it. A friend's speed is worked out from where they are shown.
 - The Lantern Spirit's own SpriteRenderer stays, see-through. When it is switched off the figure hides, unless `GhostView` says it is a Ghost, and when it is held (a hit) the figure holds still. The networking, the tests and other pictures still use it.
-- All parts sit under one child called `Visual`, with a sorting group so that two figures never mix. To turn round, `Visual` is flipped, never the root: the root has the collider and the networking.
+- All parts sit under one child called `Visual`. It has two sorting groups, so that two figures never mix: `Body`, at the Lantern Spirit's own order, and `Fire` far behind it (-20), so that a tall flame never covers a hook or a friend's mask. To turn round, `Visual` is flipped, never the root: the root has the collider and the networking.
+- `SpiritFigure.Show(face)` says whose sheets are drawn (`SpiritIdentity.FaceOf`: today the Host is Wick and the Guest Reed). `SpiritFigure.Crown` is how high the fire stands, for what goes above it.
 - The root is scaled by 0.8, and so is the figure. Its feet are 0.4 below the middle.
-- The game mixes light in linear colour, where a faint glow comes out much brighter than on a web page. `build-parts.mjs` turns the glow down to match.
-- `SpiritFigure` runs before `LanternTether` each frame, so the thread starts at the flame where it is drawn in that same frame.
+- The game mixes light in linear colour, where a faint glow comes out much brighter than on a web page. `SpiritFigure` turns the strength of `glow` and `haze` down to match.
+- `SpiritFigure` runs before `LanternTether` each frame, so the thread starts where the figure is drawn in that same frame: your own at the hand (`Hand`), a friend's takes hold at the chest (`Heart`). For a Ghost both are its ember.
+- Under a low roof the fire ducks, and in a gap the figure crouches: `SpiritFigure` looks 1.6 units up at four places for ground.
 - The drawn swing is as long and as wide as `bladeReach` and `bladeWidth` in `CombatSettings`.
 - When taking a picture from a test, draw into a finer picture first (`RGB111110Float`) and copy that, as the game does. Drawn straight into a plain one, faint glows get rings that the game does not have.
 - The figure must stay on the box that can be hit. `build-parts.mjs` stops if a move is drawn more than 10 above it.
@@ -70,6 +74,16 @@ What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and
 | Room and hooks | Drawn. The floor and walls are drawn over a Toll ring that leaves the room (order 4) and the ledges under it (order -4). **Written, not yet run in Unity** |
 | The Bell, its attacks and their warnings | Drawn. **Written, not yet run in Unity** |
 | Health display, menus | Built by the UI/UX thread; their pictures come from here |
+
+## To measure on the first day Unity may run
+
+**The turf after a dug Block.** The painted meadow's ground has its edge drawn by code, so every dug or placed Block means new turf. Nobody has timed this, and nothing is built yet.
+
+- **Where:** a development build on the development PC (8 GB), window 1920 x 1080. Not the Editor, whose times are not the game's.
+- **Scene:** a screen full of turf, with level ground, a step and a ledge of 1 Block.
+- **Do:** dig 100 Blocks one by one, then take 9 Blocks in one picture 20 times.
+- **Time:** a `ProfilerMarker` round all that rebuilds turf after a change (working out the shape and giving the mesh to the graphics card), in the picture where the Block goes. Note the middle time, the worst time and the bytes of memory thrown away.
+- **Too slow:** more than **2 ms** for one Block (the worst of the 100), or more than 4 ms for 9. A picture has 16.7 ms at 60 a second, for everything.
 
 ## Keep
 

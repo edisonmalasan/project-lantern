@@ -47,13 +47,13 @@ new = '''
 [[break]]
 name = "each thing is stopped once"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = '!stoppedShots.Contains((by, shot)) && '
-new = ''
+old = '!stoppedShots.Contains((by, shot))'
+new = 'true'
 
 [[break]]
 name = "only what is small and thrown"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = 'IsSmallAndThrown(by, shot, asked.Player) && '
+old = 'IsSmallAndThrown(by, shot, asked.Player) &&'
 new = ''
 
 [[break]]
@@ -69,8 +69,8 @@ new = '''
 [[break]]
 name = "the others hear what was stopped"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = 'TellOthers(asked.Guest, Messages.Write(MessageKind.ShotStopped'
-new = 'TellOthers(null, Messages.Write(MessageKind.ShotStopped'
+old = 'TellOthers(asked.Guest, ShotRemoved(by, shot))'
+new = 'TellOthers(null, ShotRemoved(by, shot))'
 
 [[break]]
 name = "the game hears what was stopped"

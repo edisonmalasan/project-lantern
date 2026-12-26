@@ -16,12 +16,12 @@ Use headphones. Set the volume at the start of file 5 so that it is pleasant, an
 | 4 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:19 | Your thread, with your eyes shut. It catches and lets go, twice | **When does it catch, and when does it let go?** |
 | 5 | [6-player-and-strikes.wav](6-player-and-strikes.wav) | 0:30 | Twelve seconds of running, jumping, dashing and swinging | **Would it tire you after an hour?** Which move would you turn down first? |
 
-Everything else can wait: files 1 to 4, and the other questions further down.
+Everything else can wait: files 1 to 4, file 7 with the traps (one question, in section 7), and the other questions further down.
 
 ## Good to know
 
 - Click a file, then the download button, and play it with headphones once and with your speakers once. Set the volume so that the first file is pleasant, then leave it.
-- Files 1 to 4 are 10 dB louder than planned for the game, so that you hear the small sounds well, and files 5 and 6 are 6 dB louder. Only the parts that say *as loud as in the game* are not raised, so they begin a little softer.
+- Files 1 to 4 are 10 dB louder than planned for the game, so that you hear the small sounds well, files 5 and 6 are 6 dB louder, and file 7 is 3 dB louder, because of its bang. Only the parts that say *as loud as in the game* are not raised, so they begin a little softer.
 - None of them is in the game yet. Each answer can still change everything.
 - Everything is made by our own code from plain waves and noise. No recordings, nothing from another game.
 
@@ -383,7 +383,8 @@ Everything else can wait: files 1 to 4, and the other questions further down.
 | `dash` (×3) | 0.20 | 0.15 | -20.1 | -38.0 | 732 | 16% | 57% | 10% | 16% |
 | `tether-hold` | 0.42 | 0.24 | -18.9 | -35.0 | 883 | 0% | 79% | 16% | 5% |
 | `tether-let-go` | 0.26 | 0.14 | -20.7 | -39.0 | 885 | 0% | 81% | 15% | 4% |
-| `heal` | 1.35 | 1.11 | -18.5 | -34.0 | 442 | 53% | 46% | 1% | 0% |
+| `heal-rise` | 0.80 | 0.78 | -20.4 | -36.7 | 350 | 99% | 1% | 0% | 0% |
+| `heal-done` | 0.55 | 0.32 | -18.5 | -35.0 | 880 | 0% | 97% | 3% | 0% |
 | `lamp-touched` | 0.95 | 0.51 | -12.3 | -32.0 | 880 | 14% | 72% | 7% | 7% |
 | `letter-batted` | 0.36 | 0.24 | -13.0 | -31.0 | 3411 | 24% | 15% | 28% | 33% |
 | `postman-bow` | 0.75 | 0.65 | -20.0 | -37.0 | 1293 | 2% | 75% | 14% | 9% |
@@ -410,7 +411,8 @@ Everything else can wait: files 1 to 4, and the other questions further down.
 | `dash-3` | 10.1 `moth-lamp-warning` | 8.6 `bell-sweep-warning` | 15.3 `rarity-6-past-midnight` | 7.8 `place-stone-3` | 9.8 `mob-wood-hit-2` | 6.0 `letter-batted` |
 | `tether-hold` | 8.9 `moth-lamp-warning` | 11.5 `bell-toll-warning` | 9.6 `rarity-6-past-midnight` | 7.7 `place-stone-3` | 8.7 `mob-metal-hit-1` | 1.9 `tether-let-go` |
 | `tether-let-go` | 8.0 `moth-lamp-warning` | 10.4 `bell-toll-warning` | 9.8 `rarity-6-past-midnight` | 6.4 `place-stone-1` | 8.0 `mob-metal-hit-1` | 1.9 `tether-hold` |
-| `heal` | 8.2 `trundler-warning` | 11.1 `bell-sweep-warning` | 13.0 `rarity-6-past-midnight` | 7.1 `dig-refused` | 7.4 `mob-wood-hit-2` | 10.2 `jump-3` |
+| `heal-rise` | 7.0 `downpipe-warning` | 12.1 `bell-snare-warning` | 15.1 `rarity-2-ticking` | 8.4 `dig-refused` | 4.4 `refused` | 13.3 `mob-wood-strike` |
+| `heal-done` | 11.8 `button-thief-warning-3` | 10.0 `bell-snare-warning` | 7.6 `rarity-6-past-midnight` | 7.5 `place-brick-3` | 6.5 `pickup-4` | 11.4 `jump-2` |
 | `lamp-touched` | 10.0 `moth-lamp-warning` | 9.3 `bell-toll-warning` | 11.9 `rarity-6-past-midnight` | 7.5 `place-stone-3` | 9.7 `mob-wood-hit-2` | 7.7 `dash-1` |
 | `letter-batted` | 8.4 `moth-lamp-warning` | 10.7 `bell-sweep-warning` | 14.9 `rarity-6-past-midnight` | 6.7 `place-loose-1` | 12.0 `mob-metal-hit-2` | 6.0 `dash-3` |
 | `postman-bow` | 6.8 `moth-lamp-warning` | 9.1 `bell-toll-warning` | 11.8 `rarity-6-past-midnight` | 5.9 `place-loose-1` | 8.1 `mob-metal-beaten` | 5.6 `map-read` |
@@ -463,6 +465,138 @@ Everything else can wait: files 1 to 4, and the other questions further down.
 2. *The thread:* with your eyes shut, when does it catch and when does it let go?
 3. *Out for a run:* would this tire you after an hour? Which move would you turn down first?
 
+## 7. The first six traps, and the forge
+
+<!-- made: traps -->
+`7-traps.wav`: 34.3 s, peak -2.0 dB, -22.5 LUFS.
+
+| At second | You hear |
+|---|---|
+| 0.3 | **Five warnings,** without their names. Something is about to happen: what? |
+| 7.8 | **Pin organ:** the key turns, five pins fly and hit stone, five go back, and it snaps shut: ready again |
+| 11.9 | **Trip thread:** touched, twice. **Then a pin that hits you** instead of stone |
+| 14.1 | **Spring plate:** a click, steel is drawn tight, and it throws you |
+| 15.5 | **Hour weight:** the chain rattles, it falls, rolls, and meets the wall |
+| 19.0 | **Steam valve:** it whistles, the jet for 1.5 s, and it is over |
+| 22.2 | **Popper mine:** the fuse, and the bang |
+| 24.3 | **The forge grows,** and a bar of cold iron is done |
+| 27.9 | **Two at once,** as loud as in the game, while stone is dug: pin organ and steam valve, then hour weight and popper mine |
+
+**Measured** (takes of one sound are averaged, the peak is the highest):
+
+| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| `pin-organ-warning` | 0.60 | 0.58 | -11.8 | -23.0 | 1122 | 0% | 93% | 7% | 0% |
+| `spring-plate-warning` | 0.50 | 0.49 | -12.5 | -23.0 | 846 | 0% | 86% | 13% | 1% |
+| `hour-weight-warning` | 0.90 | 0.90 | -9.8 | -23.0 | 968 | 25% | 67% | 8% | 0% |
+| `steam-valve-warning` | 0.70 | 0.70 | -18.2 | -23.0 | 1340 | 0% | 98% | 2% | 1% |
+| `popper-mine-warning` | 0.90 | 0.90 | -12.3 | -23.0 | 991 | 29% | 24% | 35% | 13% |
+| `pin-organ-pin` (×5) | 0.20 | 0.15 | -10.0 | -29.0 | 358 | 77% | 16% | 6% | 1% |
+| `pin-organ-stone` | 0.14 | 0.05 | -15.2 | -36.0 | 2143 | 0% | 19% | 75% | 5% |
+| `pin-organ-hits` | 0.20 | 0.08 | -9.0 | -29.2 | 160 | 82% | 15% | 3% | 0% |
+| `pin-organ-rests` | 2.00 | 1.95 | -12.0 | -40.3 | 963 | 5% | 93% | 1% | 0% |
+| `trip-thread-touched` | 0.10 | 0.05 | -9.0 | -32.6 | 480 | 50% | 44% | 1% | 4% |
+| `spring-plate-throws` | 0.42 | 0.30 | -13.8 | -28.0 | 393 | 87% | 10% | 2% | 0% |
+| `hour-weight-falls` | 0.60 | 0.59 | -24.2 | -31.0 | 253 | 97% | 3% | 0% | 0% |
+| `hour-weight-lands` | 0.60 | 0.21 | -6.0 | -26.6 | 92 | 96% | 3% | 1% | 0% |
+| `hour-weight-rolls` | 1.00 | 1.01 | -15.5 | -28.0 | 174 | 96% | 4% | 0% | 0% |
+| `hour-weight-wall` | 0.70 | 0.36 | -6.0 | -26.3 | 123 | 69% | 22% | 7% | 1% |
+| `steam-valve-jet` | 1.50 | 1.50 | -16.3 | -27.0 | 2476 | 11% | 37% | 33% | 20% |
+| `steam-valve-ends` | 0.60 | 0.51 | -20.0 | -37.0 | 765 | 12% | 85% | 3% | 0% |
+| `popper-mine-bang` | 0.80 | 0.35 | -5.0 | -25.5 | 116 | 64% | 14% | 16% | 6% |
+| `forge-grows` | 2.10 | 1.75 | -15.1 | -30.0 | 587 | 41% | 57% | 2% | 0% |
+| `iron-bar-done` | 0.95 | 0.72 | -17.6 | -34.0 | 440 | 62% | 34% | 3% | 1% |
+
+**The warnings.** *On top* is measured as for the Mobs, over stone being dug, the Stray Hand and Mobs' blows together, from twelve starts. The distances are those of the first 0.2 s alone. Sharpness is the loudest moment between 2000 and 9000 Hz; the Wick Snipper of file 5 has -26.3 dB there.
+
+| Warning | In the numbers, s | Sound ends, s | On top, mean | On top, worst | Sharpness, dB | Above 5000 Hz | Nearest of the other traps | Nearest of the six Mobs | Nearest of the Bell |
+|---|---|---|---|---|---|---|---|---|---|
+| `pin-organ-warning` | 0.60 | 0.58 | 95% | 92% | -28.8 | 0% | 12.4 `steam-valve` | 11.0 `button-thief-warning-3` | 13.6 `bell-toll-warning` |
+| `spring-plate-warning` | 0.50 | 0.49 | 100% | 100% | -29.9 | 1% | 14.2 `pin-organ` | 10.9 `button-thief-warning-2` | 10.8 `bell-snare-warning` |
+| `hour-weight-warning` | 0.90 | 0.89 | 99% | 97% | -28.5 | 0% | 12.1 `trip-thread` | 11.2 `moth-lamp-warning` | 7.9 `bell-toll-warning` |
+| `steam-valve-warning` | 0.70 | 0.70 | 96% | 93% | -33.4 | 1% | 12.4 `pin-organ` | 10.3 `button-thief-warning-1` | 12.4 `bell-snare-warning` |
+| `popper-mine-warning` | 0.90 | 0.90 | 99% | 97% | -26.6 | 13% | 10.2 `trip-thread` | 10.0 `moth-lamp-warning` | 9.2 `bell-toll-warning` |
+
+**Two at once:** in how much of its time the warning on the left is on top somewhere, while the other trap begins at the same moment and goes on (its warning and its act):
+
+| | pin-organ | spring-plate | hour-weight | steam-valve | popper-mine |
+|---|---|---|---|---|---|
+| **pin-organ** | – | 100% | 100% | 100% | 100% |
+| **spring-plate** | 100% | – | 100% | 100% | 100% |
+| **hour-weight** | 100% | 100% | – | 100% | 100% |
+| **steam-valve** | 100% | 100% | 100% | – | 100% |
+| **popper-mine** | 100% | 100% | 100% | 100% | – |
+
+**A warning that begins in the middle of another trap's act:**
+
+| Warning | five pins | the weight rolls | the jet | the bang |
+|---|---|---|---|---|
+| **pin-organ** | 100% | 100% | 96% | 96% |
+| **spring-plate** | 100% | 100% | 100% | 100% |
+| **hour-weight** | 100% | 100% | 100% | 100% |
+| **steam-valve** | 93% | 100% | 100% | 97% |
+| **popper-mine** | 100% | 100% | 100% | 100% |
+
+**The nearest neighbours, in dB** (we want 7 or more, or a clearly different rhythm):
+
+| File | a Mob's warning | the Bell's warnings | a Rarity | digging, placing | hits, and what the game has | your moves, Mobs' blows | the others here |
+|---|---|---|---|---|---|---|---|
+| `pin-organ-pin-1` | 8.7 `moth-lamp-warning` | 7.8 `bell-sweep-warning` | 13.6 `rarity-2-ticking` | 8.9 `dig-stone-hit-1` | 8.6 `mob-wood-beaten` | 9.1 `mob-ice-strike` | 8.9 `spring-plate-throws` |
+| `pin-organ-pin-2` | 9.9 `moth-lamp-warning` | 9.3 `bell-slam-warning` | 12.7 `rarity-5-midnight` | 9.1 `dig-timber-break-1` | 9.3 `mob-cloth-hit-2` | 10.0 `mob-ice-strike` | 8.9 `spring-plate-throws` |
+| `pin-organ-pin-3` | 9.6 `moth-lamp-warning` | 8.8 `bell-slam-warning` | 12.1 `rarity-5-midnight` | 8.6 `dig-timber-break-1` | 8.8 `mob-cloth-hit-2` | 9.5 `mob-ice-strike` | 8.8 `spring-plate-throws` |
+| `pin-organ-pin-4` | 10.8 `moth-lamp-warning` | 9.3 `bell-slam-warning` | 13.4 `rarity-6-past-midnight` | 8.7 `dig-stone-hit-2` | 8.8 `mob-wood-hit-1` | 8.9 `lamp-touched` | 9.6 `hour-weight-falls` |
+| `pin-organ-pin-5` | 10.3 `moth-lamp-warning` | 9.0 `bell-toll-warning` | 12.4 `rarity-6-past-midnight` | 8.1 `dig-stone-hit-2` | 8.2 `mob-wood-beaten` | 8.2 `lamp-touched` | 9.2 `hour-weight-falls` |
+| `pin-organ-stone` | 7.3 `moth-lamp-warning` | 11.2 `bell-sweep-warning` | 11.0 `rarity-6-past-midnight` | 5.0 `place-ore-3` | 7.7 `mob-metal-hit-2` | 8.2 `tether-let-go` | 10.3 `steam-valve-jet` |
+| `pin-organ-hits` | 12.7 `trundler-warning` | 7.4 `bell-slam-warning` | 15.0 `rarity-5-midnight` | 7.1 `place-soil-1` | 5.6 `mob-cloth-beaten` | 5.2 `land-2` | 5.5 `hour-weight-lands` |
+| `pin-organ-rests` | 8.3 `button-thief-warning-3` | 7.3 `bell-toll-warning` | 11.4 `rarity-5-midnight` | 4.0 `place-stone-3` | 4.5 `mob-metal-beaten` | 5.7 `jump-1` | 6.9 `steam-valve-ends` |
+| `trip-thread-touched` | 10.0 `trundler-warning` | 9.5 `bell-toll-warning` | 16.7 `rarity-6-past-midnight` | 8.4 `dig-timber-break-2` | 9.6 `mob-wood-beaten` | 8.9 `dash-3` | 9.8 `hour-weight-falls` |
+| `spring-plate-throws` | 8.8 `silt-diver-warning` | 8.0 `bell-sweep-warning` | 14.2 `rarity-5-midnight` | 5.7 `dig-refused` | 5.7 `mob-wood-hit-2` | 7.6 `jump-3` | 6.1 `iron-bar-done` |
+| `hour-weight-falls` | 7.4 `downpipe-warning` | 8.8 `bell-slam-warning` | 15.7 `rarity-5-midnight` | 5.7 `dig-timber-hit-1` | 7.6 `mob-wood-beaten` | 8.7 `mob-wood-strike` | 8.8 `hour-weight-rolls` |
+| `hour-weight-lands` | 12.0 `trundler-warning` | 8.1 `bell-slam-warning` | 15.6 `rarity-6-past-midnight` | 6.9 `place-soil-3` | 5.5 `mob-cloth-hit-1` | 4.7 `land-3` | 5.5 `pin-organ-hits` |
+| `hour-weight-rolls` | 10.8 `downpipe-warning` | 9.9 `bell-slam-warning` | 18.1 `rarity-3-chiming` | 5.5 `place-timber-2` | 5.4 `hurt` | 6.1 `mob-wood-strike` | 7.6 `hour-weight-lands` |
+| `hour-weight-wall` | 11.2 `moth-lamp-warning` | 9.8 `bell-toll-warning` | 15.7 `rarity-6-past-midnight` | 6.5 `dig-soil-hit-1` | 3.1 `mob-cloth-beaten` | 4.4 `mob-cloth-strike` | 5.5 `popper-mine-bang` |
+| `steam-valve-jet` | 8.8 `moth-lamp-warning` | 9.4 `bell-toll-warning` | 15.3 `rarity-6-past-midnight` | 5.6 `dig-stone-break-3` | 8.9 `mob-cloth-beaten` | 6.4 `dash-3` | 6.6 `popper-mine-bang` |
+| `steam-valve-ends` | 8.6 `trundler-warning` | 4.2 `bell-toll-warning` | 13.3 `rarity-6-past-midnight` | 2.7 `dig-soil-break-2` | 5.9 `mob-wood-beaten` | 5.1 `jump-3` | 5.7 `forge-grows` |
+| `popper-mine-bang` | 10.8 `moth-lamp-warning` | 11.7 `bell-sweep-warning` | 15.6 `rarity-6-past-midnight` | 7.1 `dig-stone-break-3` | 5.6 `mob-cloth-beaten` | 5.6 `mob-stone-strike` | 5.5 `hour-weight-wall` |
+| `forge-grows` | 9.0 `trundler-warning` | 7.5 `bell-toll-warning` | 14.7 `rarity-6-past-midnight` | 5.3 `dig-soil-break-1` | 5.6 `ghost-revived` | 5.5 `jump-3` | 5.7 `steam-valve-ends` |
+| `iron-bar-done` | 9.1 `moth-lamp-warning` | 6.7 `bell-sweep-warning` | 13.3 `rarity-5-midnight` | 7.3 `place-stone-3` | 7.8 `craft-done` | 8.2 `dash-3` | 6.1 `spring-plate-throws` |
+
+**The Mobs' warnings over it,** in how much of its time each is clearly on top (6 dB, in some third of an octave), while the sounds on the left come again and again. The worst of six starts:
+
+| Over it | trundler | wick-snipper | downpipe | silt-diver | moth-lamp | button-thief |
+|---|---|---|---|---|---|---|
+| five pins | 100% | 100% | 93% | 100% | 92% | 100% |
+| the weight rolls | 100% | 100% | 100% | 100% | 100% | 100% |
+| the jet | 100% | 100% | 100% | 100% | 96% | 96% |
+| a bang | 100% | 90% | 100% | 100% | 88% | 96% |
+| the weight lands | 100% | 100% | 97% | 100% | 96% | 96% |
+| a spring throws | 100% | 100% | 97% | 100% | 100% | 96% |
+
+**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
+
+| Warning | Over the fight's music alone | With this too, in the worst case |
+|---|---|---|
+| `bell-slam-warning` | 100% | 97% (a spring throws) |
+| `bell-sweep-warning` | 100% | 100% (a bang) |
+| `bell-toll-warning` | 92% | 68% (the jet) |
+| `bell-snare-warning` | 86% | 76% (the jet) |
+<!-- end: traps -->
+
+**What we saw in the numbers:**
+
+- **The five warnings** end when the trap acts, and in their first 0.2 s each is already at least 10 dB from the other traps' and the Mobs' warnings, and 7.9 dB from the Bell's (we wanted 7).
+- Over digging, the Stray Hand and Mobs' blows together each warning is on top in at least 92% of its moments, also at the worst start. None is sharper than the Wick Snipper.
+- Two traps that go off together cover nothing of each other's warnings.
+- **The trip thread** has no warning, because what it is tied to gives its own. Its tick is dry and has no note, so it is not your own thread.
+- **The five pins** are five pipes going down to D. Whoever hears three knows that two are still coming. After that five soft clicks say that the pins go back, and a snap says that it can shoot again.
+- **The jet** sounds the same from its first moment to its last. While you hear it, it hurts.
+- Over a jet that never stops the Bell's Toll would be on top in only 68% of its moments. No trap stands in his room today.
+- *The new forge* is hammer, breath and three warm notes. It has nothing of a bell in it: those are Old Hush's.
+
+**One question for your ears:**
+
+1. *Five warnings,* at 0:00, before you look at the times above: what do you think each of them is about to do? A guess such as "something falls" or "something bursts" is enough. The answers are at the end of this page.
+
 <details><summary>The right answers to <i>Guess</i> in file 5</summary>
 
 Wick Snipper, Downpipe, Moth Lamp, Silt Diver, Trundler, Button Thief.
@@ -474,5 +608,11 @@ Wick Snipper, Downpipe, Moth Lamp, Silt Diver, Trundler, Button Thief.
 <!-- made: answers -->
 1: the first, 2: the first, 3: the second, 4: the first, 5: the second.
 <!-- end: answers -->
+
+</details>
+
+<details><summary>The right answers to <i>Five warnings</i> in file 7</summary>
+
+A mine bursts, a plate throws you, steam shoots out, five pins fly, a weight falls.
 
 </details>

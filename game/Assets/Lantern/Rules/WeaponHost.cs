@@ -348,6 +348,36 @@ namespace Lantern.Rules
         /// <summary>The use as it was accepted; null if there is no such use.</summary>
         internal Blow? BlowOf(int player, int use) => Find(player, use)?.Blow;
 
+        // A letter has no health, hit allowance or Light. Check the accepted blow without spending a hit on it.
+        internal LetterAction MeetsLetter(int player, int use, Body letter, double touched, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep)
+                return LetterAction.Refused;
+            Blow blow = made.Blow;
+            double age = touched - blow.Time;
+            if (age < 0 || touched > now + Ahead)
+                return LetterAction.Refused;
+            Weapon weapon = find(blow.Weapon);
+            Power power = blow.IsBig ? weapon.Big.Power : weapon.Of(blow.Strength);
+            if (weapon.Shoots && !made.Stuck && !(blow.IsBig && weapon.Style == HandStyle.Hang))
+            {
+                if (age > power.Life || made.Struck.Any(one => one.Piece == 0) && !blow.IsBig)
+                    return LetterAction.Refused;
+                var (x, y) = new ShotPath(blow, power).At(age);
+                if (blow.IsBig)
+                    letter = new Body(letter.X, letter.Y, letter.Width + BigSpark.FlameWide, letter.Height + BigSpark.FlameHigh);
+                return Gap(letter, x, y) <= power.Round + Beyond ? LetterAction.Down : LetterAction.Refused;
+            }
+            bool bats = LostPostman.Bats(weapon);
+            if (!bats && weapon.Style != HandStyle.Once)
+                return LetterAction.Refused;
+            double hits = blow.IsBig ? weapon.Big.Hit : weapon.Hit;
+            if (age > hits || !(Gap(letter, blow.X, blow.Y) <= power.Reach * blow.Size + Beyond))
+                return LetterAction.Refused;
+            return bats ? LetterAction.Turned : LetterAction.Down;
+        }
+
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
 

@@ -44,7 +44,7 @@ Checked against `next-playtest` at cc152142 (Camel 42, Crumb 43, World file 11),
 | `MobAct` | 26, 27 | Follows, Bows |
 | `MobEnd` | 4 | Thanked |
 
-His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's `MobForm` in `Messages.ReadMob`. Raise its act limit from `Along` (25) as the acts come in, and the end limit in `WorldGuest.Mobs.cs` from `OutOfReach` (3) to `Thanked` (4). Test the numbers. Raise `Messages.Version` when the messages change and `Saves.KnownKinds` with each new set of Items as in `SavesTests`. The names in slice 4 change the World file.
+His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's `MobForm` in `Messages.ReadMob`. Raise its act limit from `Along` (25) as the acts come in, and the end limit in `WorldGuest.Mobs.cs` from `OutOfReach` (3) to `Thanked` (4). Test the numbers. Raise `Messages.Version` when the messages change. Add the Items to row 5 of `SavesTests`. As [STATE](../STATE.md) says, all additions since the last game with players share `Saves.KnownKinds` 5. The names in slice 4 change the World file.
 
 ## 1. Who he is
 

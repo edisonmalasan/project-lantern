@@ -1,9 +1,10 @@
 // Shows what the game's own code draws, without starting Unity: the real RoomLook, BellLook, SpiritFigure and SpiritLook place the
 // real pictures from Resources, and this paints them the way Unity mixes light. The scenes are in look/Scenes.cs.
 //   node docs/design-system/tools/look.mjs <folder> [scene…] [--boxes]
+//   node docs/design-system/tools/look.mjs --compile      only finds out whether the drawing code compiles
 // --boxes also draws the boxes that hurt. With or without it, it says how much of the edge of each is covered by a danger.
 // It is for looking, not proof: Unity's own effects, the camera and the network are not in it.
-import { writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -12,25 +13,30 @@ import { draw, readPng, writePng, toLinear, fromLinear } from './sheet.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), home = join(here, '..');
 const lantern = join(home, '../../game/Assets/Lantern'), code = join(lantern, 'Runtime'), resources = join(lantern, 'Resources');
-const sdk = join(process.env.UNITY_DATA || 'C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Data', 'DotNetSdk');
+// Unity's C# compiler, or the one of an installed .NET kit.
+const unity = join(process.env.UNITY_DATA || 'C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Data', 'DotNetSdk');
+const sdk = existsSync(unity) ? unity : process.env.DOTNET_ROOT || (process.platform === 'win32' ? 'C:/Program Files/dotnet' : '/usr/share/dotnet');
+const dotnet = join(sdk, process.platform === 'win32' ? 'dotnet.exe' : 'dotnet');
 const newest = (...path) => join(sdk, ...path, readdirSync(join(sdk, ...path)).filter(n => /^\d/.test(n)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).pop());
 if (!process.argv[2]) { console.log('Say where to write: node docs/design-system/tools/look.mjs <folder> [scene…]'); process.exit(1); }
-const out = resolve(process.argv[2]), scenes = process.argv.slice(3).filter(a => a !== '--boxes'), boxes = process.argv.includes('--boxes');
+const compileOnly = process.argv[2] === '--compile';
+const out = resolve(compileOnly ? tmpdir() : process.argv[2]), scenes = process.argv.slice(3).filter(a => a !== '--boxes'), boxes = process.argv.includes('--boxes');
 mkdirSync(out, { recursive: true });
 
 // The game's code that draws, and what it only calculates with.
 const real = ['Boss/BellLook.cs', 'Boss/BellLook.Attacks.cs', 'Boss/RoomLook.cs', 'Boss/BellPattern.cs', 'Boss/BellSettings.cs', 'Combat/CombatSettings.cs', 'Combat/HitFlash.cs', 'Combat/Sparks.cs', 'Tether/ThreadLook.cs', 'Tether/FriendTarget.cs',
-  'Figure/PictureSheet.cs', 'Figure/PlainShapes.cs', 'Figure/SpiritPictures.cs', 'Figure/SpiritRig.cs', 'Figure/SpiritMotion.cs', 'Figure/SpiritFigure.cs', 'SpiritLook.cs'].map(f => join(code, f));
+  'Figure/PictureSheet.cs', 'Figure/PlainShapes.cs', 'Figure/SpiritPictures.cs', 'Figure/SpiritRig.cs', 'Figure/SpiritMotion.cs', 'Figure/SpiritFigure.cs', 'SpiritLook.cs', 'Hud/SpiritIdentity.cs', '../Rules/Face.cs'].map(f => join(code, f));
 const work = mkdtempSync(join(tmpdir(), 'lantern-look-'));
 let shows;
 try {
   const refs = join(newest('packs', 'Microsoft.NETCore.App.Ref'), 'ref'), lib = join(refs, readdirSync(refs)[0]), dll = join(work, 'look.dll');
   const mine = readdirSync(join(here, 'look')).filter(f => f.endsWith('.cs')).map(f => join(here, 'look', f));
   try {
-    execFileSync(join(sdk, 'dotnet.exe'), [join(newest('sdk'), 'Roslyn/bincore/csc.dll'), '-nologo', '-langversion:10', '-optimize', '-nowarn:0067,0649,0414,0169,8632,0108,0660,0661', `-out:${dll}`, ...readdirSync(lib).filter(f => f.endsWith('.dll')).map(f => '-r:' + join(lib, f)), ...mine, ...real], { stdio: 'pipe' });
+    execFileSync(dotnet, [join(newest('sdk'), 'Roslyn/bincore/csc.dll'), '-nologo', '-langversion:10', '-optimize', '-nowarn:0067,0649,0414,0169,8632,0108,0660,0661', `-out:${dll}`, ...readdirSync(lib).filter(f => f.endsWith('.dll')).map(f => '-r:' + join(lib, f)), ...mine, ...real], { stdio: 'pipe' });
   } catch (e) { console.log(String(e.stdout)); process.exit(1); }
-  writeFileSync(join(work, 'look.runtimeconfig.json'), JSON.stringify({ runtimeOptions: { framework: { name: 'Microsoft.NETCore.App', version: readdirSync(join(sdk, 'shared/Microsoft.NETCore.App')).pop() } } }));
-  execFileSync(join(sdk, 'dotnet.exe'), [dll, resources, join(work, 'shows.json'), ...scenes], { stdio: ['ignore', 'inherit', 'inherit'] });
+  if (compileOnly) { console.log('The drawing code compiles against the stand-in engine.'); rmSync(work, { recursive: true, force: true }); process.exit(0); }
+  writeFileSync(join(work, 'look.runtimeconfig.json'), JSON.stringify({ runtimeOptions: { framework: { name: 'Microsoft.NETCore.App', version: newest('shared', 'Microsoft.NETCore.App').split(/[\\/]/).pop() } } }));
+  execFileSync(dotnet, [dll, resources, join(work, 'shows.json'), ...scenes], { stdio: ['ignore', 'inherit', 'inherit'] });
   shows = JSON.parse(readFileSync(join(work, 'shows.json')));
 } finally { rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
 

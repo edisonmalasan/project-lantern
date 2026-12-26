@@ -253,7 +253,7 @@ Try 1, 1536 × 1024. Four worn pebbles, four branching roots, three crumbs and o
 
 ## The painted Meadow, put together
 
-By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for oak, plants, far view and night; FAIL for ground and movement in the film.** No painting was changed: every change is made to the cuts, by script. Haze and softness of the far layers come when the layers are put together, in [meadow-together.mjs](tools/meadow-together.mjs).
+By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for all six parts** (oak, plants, far view and night at `5d989ea1`; ground and movement in the film on second look at `ea3dea85`). No painting was changed: every change is made to the cuts, by script. Haze and softness of the far layers come when the layers are put together, in [meadow-together.mjs](tools/meadow-together.mjs).
 
 ![The whole Meadow by day](pictures/meadow-together-day.png)
 
@@ -348,14 +348,15 @@ Judged on `art/meadow-together` (`5d989ea1`) at full 1920 × 1080, 1:1 zoomed cr
 3. **Turned yellow flower 15% duller:** **approved.** Matches the front yellow flower and keeps both safely away from Snare.
 4. **Extra cooling on plants away from lamps at night:** **approved.** Matches the approved night trial; keep this in the night lighting/shader pass rather than darkening the daylight sprite colours.
 
-#### The Artist's changes after this verdict (2026-12-26, not judged yet)
+#### Second-look Art Director verdict on Ground and Movement (`ea3dea85`, 2026-12-26) — PASS
 
-All fixes below are done, and `check` now measures the faults that numbers can show: before the change it failed for both steps, for the hedges (45 pixels short on the left) and for the loop (3.41 of the largest usual step).
+All fixes below were checked at full 1920 × 1080, 1:1 zoomed crops, 480 × 270, greyscale, and single frames across [meadow-together.mp4](pictures/meadow-together.mp4) (`00:05.0`–`00:06.5` leftward pan and `00:07.6`–`00:00.4` loop boundary). **Ground: PASS. Movement in the film: PASS.** All six parts of the assembled Long Meadow now pass outside Unity.
 
-- **One thing done differently:** blurring at a radius of 2 to 3 alone did not part stones from moss, for they are nearly equally light. Their hue does it cleanly.
-- **Moved:** the boot, five pebbles and a crumb, which lay on or against the field stone, now lie in the earth.
+- **Ground:** The bottom depth fade sinks calmly and evenly into `#1a1412` with no smoke blots. Parting stone from moss by hue with a dark crevice round each cool-grey stone and a moss-routed 94 px seam works well — no longer blurred or sticker-like — and dropping the bright top bevel lets field stone sit inside the earth with a clean broken dark edge. Both steps (`x = 738`, `1739`) show zero guillotined blades or vines, a 6 px curling shoulder tuft (inside the 9 px limit), an uneven ink line and a narrow cast shadow down the face. The boot, pebbles and crumb sit cleanly in the earth. Danger check on the updated stills clears 8: nearest Snare is 9.90 by day and 10.14 by night (0 pixels below 8; Artist's `check` reports 9.54 across 12 film frames).
+- **Movement in the film:** With `LEFT = 180`, `STRIP = 1920 + 540`, clamped reads and the extra left hedge (15 px to spare), the green left-edge streak during leftward pan (`00:05.0`–`00:06.5`) is completely gone. Across `00:07.8`–`00:00.1`, Wick's flame flows smoothly over the loop seam with no spark jump (1.23 of the largest usual step vs 3.41 before).
+- **Artist's notes from the pass:** hue separation replaced radius 2–3 sharpening because stone and moss share nearly equal lightness; `check` now guards steps, hedge margins and the loop. Field stone repaint #2 below remains a worthwhile future polish upgrade (for tighter clustered masonry in place of evenly spaced pebbles), though no longer blocking.
 
-#### Required script fixes before re-check (no new paintings needed)
+#### First-look required script fixes (all completed in `ea3dea85`)
 
 1. **Ground (`tools/meadow-together.mjs` and `art/meadow-repaint-1/recolour.mjs`):**
    - Replace the short-wave `wavy` bottom fade in `soil()` with a calm, steady depth sink into deep warm earth-brown (`#1a1412`, L ~18) with no small sinusoidal smoke puffs.

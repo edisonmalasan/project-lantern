@@ -1,4 +1,4 @@
-<!-- @dsCard group="Motion" height=1160 subtitle="Every move of a Lantern Spirit, at the speed of the game" -->
+<!-- @dsCard group="Motion" height=1200 subtitle="Every move of a Lantern Spirit, at the speed of the game" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Moves</title></head>
@@ -6,14 +6,14 @@
 <div class="ln-tools"><span id="who" class="ln-tools" style="margin:0"></span><button class="ln-pick" id="slow" aria-pressed="false">Quarter speed</button><button class="ln-pick" id="play" aria-pressed="true">Playing</button></div>
 <div class="ln-row" id="all" style="grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))"></div>
 <script>
-const L = Lantern, times = { idle: 'breathes, 2.4 s', run: '0.44 s for two steps', turn: '0.1 s', jump: '0.36 s to the top', fall: 'cloak turns up', land: '0.14 s', dash: '0.16 s', attack: 'hits from the first frame', upswing: 'hold up', downhit: 'bounces off a hit', swing: 'on the Tether', throw: 'sends the thread', heal: '0.8 s, flame climbs', hurt: '0.18 s, thrown back' };
-const names = { downhit: 'Down swing', upswing: 'Up swing', attack: 'Swing', swing: 'Tether swing', throw: 'Tether throw' };
-const room = { swing: [-120, -215, 240, 230], attack: [-116, -230, 300, 288], upswing: [-150, -250, 300, 288], downhit: [-150, -178, 300, 288] };
+const L = Lantern, times = { idle: 'breathes, 2.4 s', run: '0.44 s for two steps', turn: '0.1 s', jump: '0.36 s to the top', fall: 'cloak turns up', land: '0.14 s', dash: '0.16 s', attack: 'hits from the first frame', upswing: 'hold up', downhit: 'bounces off a hit', swing: 'on the Tether', throw: 'sends the thread', heal: '0.8 s, the fire flares at the end', gap: 'under a roof 1 Block high', hurt: '0.18 s, thrown back' };
+const names = { downhit: 'Down swing', upswing: 'Up swing', attack: 'Swing', swing: 'Tether swing', throw: 'Tether throw', gap: 'Low gap' };
+const room = { swing: [-130, -250, 260, 280], attack: [-116, -240, 300, 288], upswing: [-150, -250, 300, 288], downhit: [-150, -230, 300, 288] };
 const all = document.getElementById('all'), shown = [];
 for (const move of Object.keys(L.SHOW)) {
   const card = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${names[move] || move[0].toUpperCase() + move.slice(1)}</b>${times[move]}</p>`);
   all.append(card);
-  shown.push(L.Spirit(card.firstChild, { who: 'wick', move, box: room[move] || [-120, -178, 240, 230] }));
+  shown.push(L.Spirit(card.firstChild, { who: 'wick', move, box: room[move] || [-130, -230, 260, 260] }));
 }
 const pick = document.getElementById('who');
 for (const who of Object.keys(L.Art.WHO)) {
