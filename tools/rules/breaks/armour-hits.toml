@@ -3,7 +3,8 @@
 [[break]]
 name = "a Mob's hit goes through Armour"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '''            damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
+old = '''            damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Trap ? HurtFrom.NoArmourHelps
+                : by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
 '''
 new = ''
 

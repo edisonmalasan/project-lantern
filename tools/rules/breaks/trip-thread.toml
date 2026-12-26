@@ -1,0 +1,342 @@
+# The Trip thread, the traps of a World and who says that a pin hit (#97, 3C.2), docs/sandbox/step-3-numbers.md, 3C.
+
+[[break]]
+name = "a thread stretches further"
+file = "game/Assets/Lantern/Rules/TripThread.cs"
+old = 'public const int Longest = 16;'
+new = 'public const int Longest = 17;'
+
+[[break]]
+name = "the thread is ready sooner"
+file = "game/Assets/Lantern/Rules/TripThread.cs"
+old = 'ResetsFor = 1;'
+new = 'ResetsFor = 0.9;'
+
+[[break]]
+name = "a thread may slant"
+file = "game/Assets/Lantern/Rules/TripThread.cs"
+old = 'return (across == 0) != (up == 0) &&'
+new = 'return (across != 0 || up != 0) &&'
+
+[[break]]
+name = "being at the thread is crossing it"
+file = "game/Assets/Lantern/Rules/TripThread.cs"
+old = '!Meets(from, to, was, was) && Meets'
+new = 'Meets'
+
+[[break]]
+name = "the thread is along the edge of its cells"
+file = "game/Assets/Lantern/Rules/TripThread.cs"
+old = '(upright ? from.X : from.Y) + 0.5;'
+new = '(upright ? from.X : from.Y);'
+
+[[break]]
+name = "the cell of the upper end does not count"
+file = "game/Assets/Lantern/Rules/TripThread.cs"
+old = 'Math.Max(from.Y, to.Y) : Math.Max(from.X, to.X)) + 1;'
+new = 'Math.Max(from.Y, to.Y) : Math.Max(from.X, to.X));'
+
+[[break]]
+name = "a tied organ looks for itself"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = 'if (!wired && !spent && SetsOff(bodies))'
+new = 'if (!spent && SetsOff(bodies))'
+
+[[break]]
+name = "a signal restarts an organ at work"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = 'if (phase != PinPhase.Idle || spent || id == Guid.Empty)'
+new = 'if (spent || id == Guid.Empty)'
+
+[[break]]
+name = "tied organs hurt one target twice"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = 'HurtElsewhere?.Invoke(whom.Id) != true && hit.Add'
+new = 'hit.Add'
+
+[[break]]
+name = "whoever claims a pin is not remembered"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = '''                return;
+            hit.Add(who);'''
+new = '                return;'
+
+[[break]]
+name = "thirteen organs move at once"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'MostMoving = 12;'
+new = 'MostMoving = 13;'
+
+[[break]]
+name = "news may be later"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'Late = 3,'
+new = 'Late = 5,'
+
+[[break]]
+name = "a claim may be far ahead"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'Ahead = 0.1;'
+new = 'Ahead = 1;'
+
+[[break]]
+name = "a claim may be far along the way"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'SlackAlong = 1,'
+new = 'SlackAlong = 3,'
+
+[[break]]
+name = "a claim may be rows away"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'SlackAcross = 0.5f;'
+new = 'SlackAcross = 2.5f;'
+
+[[break]]
+name = "a removed thread keeps its organs"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = '''                trap.TiedTo = 0;
+            return true;'''
+new = '''                trap.TiedTo = trap.TiedTo;
+            return true;'''
+
+[[break]]
+name = "a level thread stands under one end only"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = ' || trap.End.Y == low && spot.X == trap.End.X);'
+new = ');'
+
+[[break]]
+name = "only the organ itself has to be near"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = ': new Spot(trap.At.X + (trap.FacesRight ? 1 : -1) * (int)PinOrgan.Far, trap.At.Y));'
+new = ': trap.At);'
+
+[[break]]
+name = "each device runs on its own"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'trap.TiedTo != 0 ? trap.TiedTo : trap.Number;'
+new = 'trap.Number;'
+
+[[break]]
+name = "a resting thread takes what crosses it"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'one.Kind == TrapKind.TripThread && one.Wait <= PinOrgan.Soon).ToList();'
+new = 'one.Kind == TrapKind.TripThread).ToList();'
+
+[[break]]
+name = "a small animal crosses a thread"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'mobs.Any(one => one.Kind == TrapBodyKind.Mob && '
+new = 'mobs.Any(one => '
+
+[[break]]
+name = "a tied organ of a World sees for itself"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'one.Organ?.Phase == PinPhase.Idle && one.TiedTo == 0).ToList();'
+new = 'one.Organ?.Phase == PinPhase.Idle).ToList();'
+
+[[break]]
+name = "the queue goes the other way round"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'set.OrderBy(one => one.Organ.At.Y).ThenBy(one => one.Organ.At.X)'
+new = 'set.OrderByDescending(one => one.Organ.At.Y).ThenByDescending(one => one.Organ.At.X)'
+
+[[break]]
+name = "a thread fires again at once"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'thread.Wait = TripThread.ResetsFor;'
+new = 'thread.Wait = 0;'
+
+[[break]]
+name = "a claim needs no thread that runs"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = '''if (!near.Contains(trap))
+                return false;'''
+new = '''if (near == null)
+                return false;'''
+
+[[break]]
+name = "one pin is claimed twice"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = '|| pin >= PinOrgan.Pins || shot.Taken[pin]'
+new = '|| pin >= PinOrgan.Pins'
+
+[[break]]
+name = "one activation claims a player twice"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = '|| hurt.TryGetValue(shot.Activation, out HashSet<Guid> them) && them.Contains(who))'
+new = ')'
+
+[[break]]
+name = "a pin is claimed before it left"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = ' && struck >= fired - PinOrgan.Soon))'
+new = '))'
+
+[[break]]
+name = "a wall does not stop a claim"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'gone <= shot.StoppedAt[pin] + 0.01)'
+new = 'gone >= 0)'
+
+[[break]]
+name = "a claimed pin flies on"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'shot.Of.Organ.Claim(pin, who, struck - began);'
+new = ';'
+
+[[break]]
+name = "a claim is not shared with tied organs"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = '''            HurtBy(shot.Activation).Add(who);
+'''
+new = ''
+
+[[break]]
+name = "a loaded going-off forgets what stopped"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'shot.StoppedAt[pin] = -1;'
+new = 'shot.StoppedAt[pin] = shot.StoppedAt[pin];'
+
+[[break]]
+name = "a loaded going-off forgets who was hit"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'HurtBy(before.Activation).UnionWith(before.Hit);'
+new = ';'
+
+[[break]]
+name = "standing still moves the pins"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = '''                shot.Began = began;
+'''
+new = '''                shot.Began = shot.Began;
+'''
+
+[[break]]
+name = "the queue is not saved"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = '''writer.Write(queue.Count);
+            foreach ((int number, Guid activation) in queue)'''
+new = '''writer.Write(0);
+            foreach ((int number, Guid activation) in queue.Take(0))'''
+
+[[break]]
+name = "a thread is saved as ready"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'writer.Write(trap.Wait);'
+new = 'writer.Write(0d);'
+
+[[break]]
+name = "a tie is not saved"
+file = "game/Assets/Lantern/Rules/WorldTraps.cs"
+old = 'writer.Write(trap.TiedTo);'
+new = 'writer.Write(0);'
+
+[[break]]
+name = "a trap hits for the player of number one"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'NoPlayer = -1;'
+new = 'NoPlayer = 1;'
+
+[[break]]
+name = "players are only seen where they are"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'guest.TrapFrom ?? now, now));'
+new = 'now, now));'
+
+[[break]]
+name = "Mobs are only seen where they are"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'mobsWere.TryGetValue(mob, out Body was) ? was : now, now));'
+new = 'now, now));'
+
+[[break]]
+name = "all land is near somebody"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'return Everybody().Any(guest'
+new = 'return true || Everybody().Any(guest'
+
+[[break]]
+name = "a crossing may begin anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = '''                || !guest.SeenNear(fromX, fromY, clock).IsWithin(BlockHost.Behind, fromX, fromY)
+'''
+new = ''
+
+[[break]]
+name = "a crossing need cross nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'if (TripThread.Crosses(thread.At, thread.End, from, to) && '
+new = 'if ('
+
+[[break]]
+name = "a crossing counts before the ground is there"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = ' && (guest.IsOfTheHost || guest.Has(Chunk.Of(thread.At)))'
+new = ''
+
+[[break]]
+name = "a pin ignores Armour"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'TakesFromPlayer(asked.Bag.ArmourPoints,'
+new = 'TakesFromPlayer(0,'
+
+[[break]]
+name = "a gone trap is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'TellEverybody(TrapSeen.Gone(gone));'
+new = ';'
+
+[[break]]
+name = "Armour counts twice against a pin"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Of == HurtOf.Trap ? HurtFrom.NoArmourHelps'
+new = 'by.Of == HurtOf.Trap ? HurtFrom.Mob'
+
+[[break]]
+name = "the Host does not stop a pin that hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'traps.Hits(by.Number, by.Which, by.Part, asked.Guest.Who.Id, struck);'
+new = ';'
+
+[[break]]
+name = "a player who joins hears of no trap"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'guest.Send(TrapSeen.Message(trap));'
+new = ';'
+
+[[break]]
+name = "the Host does not step the saved traps"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'traps = saved.Traps;'
+new = ';'
+
+[[break]]
+name = "digging leaves a trap in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'traps.GroundChanged(world, spot);'
+new = ';'
+
+[[break]]
+name = "a lamp carries a player through the mark"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'TrapFrom = null;'
+new = ';'
+
+[[break]]
+name = "a PC says each pin that meets it"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = 'struckBy.Add('
+new = '_ = ('
+
+[[break]]
+name = "a claim for a pin is not read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, (int)HurtOf.Trap)'
+new = 'ReadUpTo(reader, (int)HurtOf.Trap - 1)'
+
+[[break]]
+name = "the traps of a file are not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'saved.Traps.Unpack(ReadPart(reader));'
+new = 'ReadPart(reader);'

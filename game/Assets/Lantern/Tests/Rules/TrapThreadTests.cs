@@ -259,6 +259,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ATiedOrganOfAWorldWaitsForItsThread()
+        {
+            Set set = Tied(out _, out int organ);
+            set.Step(0.02, players: new[] { Player(10, 6) });
+            Assert.AreEqual(PinPhase.Idle, set.Phase(organ));
+        }
+
+        [Test]
         public void WithoutItsThreadAnOrganLooksForItselfAgain()
         {
             Set set = Tied(out int thread, out int organ);
@@ -384,6 +392,8 @@ namespace Lantern.Tests.Rules
         [TestCase(0, 8.5f, 0.5, 0.8, 1, "Another time that it went off.")]
         [TestCase(0, 8.5f, 0, 1.2, 1, "That is still to come.")]
         [TestCase(0, 8.5f, 0, double.NaN, 1, "No time.")]
+        [TestCase(0, 16, 0, 1.3, 1, "Where the pin will only be, further ahead than clocks differ.")]
+        [TestCase(4, 6, 0, 0.8, 1, "Right at the muzzle, before that pin had left.")]
         public void AClaimThatCannotBeIsRefused(int pin, float x, double began, double struck, float feet, string why)
         {
             Set set = InFlight(out int organ);
@@ -461,6 +471,18 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(set.Traps.Find(x == 4 ? organ : thread));
         }
 
+        [TestCase(5, true, "Under one end.")]
+        [TestCase(9, true, "Under the other.")]
+        [TestCase(7, false, "Under its middle, on which it does not stand.")]
+        public void ALevelThreadStandsUnderItsTwoEnds(int x, bool goes, string what)
+        {
+            var set = new Set();
+            set.Traps.AddThread(new Spot(5, 1), new Spot(9, 1));
+            set.World[new Spot(x, 0)] = default;
+            set.Traps.GroundChanged(set.World, new Spot(x, 0));
+            Assert.AreEqual(goes ? 0 : 1, set.Traps.All.Count, what);
+        }
+
         // ---- What a save keeps
 
         private static Set Reloaded(Set set, byte[] bytes = null)
@@ -483,6 +505,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(again.Now - 0.91, again.Traps.Began(organ).Value, 1e-6);
             Assert.IsFalse(again.Traps.MayHit(organ, again.Traps.Began(organ).Value, 1, Ada, Stands(8.5f),
                 again.Traps.Began(organ).Value + 0.9, again.Now), "Ada was hit already.");
+            Assert.IsFalse(again.Traps.MayHit(organ, again.Traps.Began(organ).Value, 0, Bo, Stands(8.5f),
+                again.Traps.Began(organ).Value + 0.8, again.Now), "That pin had hit before the save.");
             Assert.IsTrue(again.Traps.MayHit(organ, again.Traps.Began(organ).Value, 1, Bo, Stands(8.5f),
                 again.Traps.Began(organ).Value + 0.9, again.Now));
             int thread = again.Traps.Find(organ).TiedTo;
