@@ -328,6 +328,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void RunningAlongACellBoundaryDoesNotMoveTheLightFromSideToSide()
+        {
+            Cave();
+            players.Add(Player(1, 100.5f, 20.9f));
+            Look(100, 22);
+            for (int x = 101; x <= 108; x++)
+            {
+                players[0] = Player(1, x + 0.5f, x % 2 == 0 ? 20.9f : 21.1f);
+                Look(100, 22);
+                Assert.AreEqual(213, At(x, 20).Lamp);
+                Assert.AreEqual(170, At(x, 21).Lamp);
+            }
+        }
+
+        [Test]
+        public void AChangeJustOutsideThePictureReachesIntoItsDepth()
+        {
+            Look(100, 20);
+            int x = picture.Corner.X;
+            Assert.AreEqual(189, At(x, 20).Deep);
+            var beside = new Spot(x - 1, 20);
+            world[beside] = world[beside].Switched(true);
+            Look(100, 20);
+            Assert.AreEqual(0, At(x, 20).Deep);
+            Assert.AreEqual(135, At(x + 2, 20).Deep);
+            Assert.AreEqual(0, picture.WorkedOut);
+            Assert.AreEqual((new Spot(x, 17), 3, 7), changed);
+        }
+
+        [Test]
         public void AViewThatMovesALittleChangesNothingAndOneThatGoesFurtherShowsTheSame()
         {
             Cave();
