@@ -58,16 +58,17 @@ const cellsOf = {
   fire: (shape, hue) => [...Rig.fire(shape, hue), halo('glow', 92, Art.WHO[hue].colour, 0.34)]
 };
 
+const POSES = Moves.POSES, three = l => [l[0], l[1], l[2] || 0];
+/** One move with every key written out in full, as Unity reads it. */
+export const move = (name, clip) => ({
+  name, loop: !!clip.loop, steady: clip.steady ?? name === 'run', seconds: clip.length,
+  keys: clip.keys.map(key => {
+    const q = { ...POSES[clip.base], ...key }, armed = q.weapon !== null && q.weapon !== undefined;
+    return { time: key.t, lean: q.lean, head: q.head, lift: q.lift || 0, crouch: q.crouch || 0, legs: q.legs.flatMap(three), arms: q.arms.flatMap(l => [l[0], l[1]]), armed, weapon: armed ? q.weapon : 0, hands: q.hands.map(h => Rig.HANDS.indexOf(h)), turned: [0, 1].map(i => q.turn?.[i] != null), turn: [0, 1].map(i => q.turn?.[i] ?? 0), eyes: Rig.EYES.indexOf(q.eyes ?? 'open'), fire: { ...POSES[clip.base].flame, ...(key.flame || {}) }.h };
+  }).map(k => Object.fromEntries(Object.entries(k).map(([n, v]) => [n, n === 'time' ? v : typeof v === 'number' ? round(v) : Array.isArray(v) && typeof v[0] === 'number' ? v.map(round) : v])))
+});
 /** The moves with every key written out in full, so Unity only has to blend between two of them. */
 export function motion() {
-  const POSES = Moves.POSES, three = l => [l[0], l[1], l[2] || 0];
-  const move = (name, clip) => ({
-    name, loop: !!clip.loop, steady: name === 'run', seconds: clip.length,
-    keys: clip.keys.map(key => {
-      const q = { ...POSES[clip.base], ...key }, armed = q.weapon !== null && q.weapon !== undefined;
-      return { time: key.t, lean: q.lean, head: q.head, lift: q.lift || 0, crouch: q.crouch || 0, legs: q.legs.flatMap(three), arms: q.arms.flatMap(l => [l[0], l[1]]), armed, weapon: armed ? q.weapon : 0, hands: q.hands.map(h => Rig.HANDS.indexOf(h)), turned: [0, 1].map(i => q.turn?.[i] != null), turn: [0, 1].map(i => q.turn?.[i] ?? 0), eyes: Rig.EYES.indexOf(q.eyes ?? 'open'), fire: { ...POSES[clip.base].flame, ...(key.flame || {}) }.h };
-    }).map(k => Object.fromEntries(Object.entries(k).map(([n, v]) => [n, n === 'time' ? v : typeof v === 'number' ? round(v) : Array.isArray(v) && typeof v[0] === 'number' ? v.map(round) : v])))
-  });
   const each = Object.fromEntries(Rig.FOUR.map(who => [who, Moves.clipsFor(who)]));
   const moves = Object.entries(each.wick).filter(([n]) => n !== 'gap').map(([n, c]) => move(n, c));
   const high = moves.find(m => m.keys.some(k => k.lift > 10)); if (high) throw new Error(`${high.name} is drawn too far above the box that can be hit`);
