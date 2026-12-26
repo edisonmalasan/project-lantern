@@ -57,8 +57,21 @@ who.forEach(([mask, flame], w) => names.forEach((move, i) => {
   runs.push(run);
 }));
 
+// Sample the same hand at different rates of work, including the first and last blow.
+const Dig = load(join(home, 'art/dig-motion.js')), strokes = [];
+for (const [x, y] of [[1, 2], [-1, 1], [1, -1], [-1, -2]]) {
+  for (const seconds of [0, 0.08, 0.66, 1.5]) for (const progress of [0, 0.17, 0.5, 0.92, 1]) {
+    const name = (seconds ? 'dig' : 'place') + Dig.way(x, y), many = Dig.blows(seconds);
+    const t = seconds ? Dig.phase(progress, many) : progress * Dig.CLIPS[name].length;
+    const pose = Dig.sample(name, t, seconds ? Dig.reach(seconds, many) : 1);
+    strokes.push({ x, y, name, seconds, progress, angles: [pose.lean, pose.head, ...pose.arms.flat(), pose.weapon ?? 0] });
+  }
+}
+
 // One mistake each: the file, what is right and what takes its place.
 const BREAKS = [
+  ['motion', 'seconds / 0.33', 'seconds / 0.75'],
+  ['motion', 'seconds / blows / 0.2', 'seconds / blows / 0.04'],
   ['motion', 'Pose.strips[i] * rig.Body.stripSpread', 'Pose.strips[i]'],
   ['motion', 'CrawlSeconds = 0.09f', 'CrawlSeconds = 0.11f'],
   ['motion', 'fire.breath * 0.6f', 'fire.breath * 0.5f'],
@@ -76,9 +89,11 @@ const BREAKS = [
 const work = mkdtempSync(join(tmpdir(), 'lantern-check-'));
 try {
   writeFileSync(join(work, 'runs.json'), JSON.stringify(runs));
+  writeFileSync(join(work, 'strokes.json'), JSON.stringify(strokes));
   writeFileSync(join(work, 'Check.cs'), `
 using System; using System.IO; using System.Collections.Generic; using System.Text.Json; using Lantern;
 public class P { public string part; public float[] n; }
+public class Stroke { public string name; public float x, y; public double seconds, progress; public float[] angles; }
 public class F { public float dt, ahead, up, roof, revive, clock, at, full; public bool waits; public int solid; public P[] places, ghost; public float[] hand, heart, ember, thread; }
 public class R { public string mask, flame, move, next, act; public int seed; public bool hit; public float flames; public F[] frames; }
 static class Check {
@@ -95,6 +110,14 @@ static class Check {
     var motion = Read<SpiritMotion>(Path.Combine(a[0], "mask-motion.json")); var rigs = new Dictionary<string, SpiritRig>(); var places = new SpiritRig.Place[SpiritRig.Most];
     for (int i = 0; i < motion.moves.Length; i++) if (M(motion.moves[i].name) != (SpiritMove)i) { Console.WriteLine("The moves are in another order: " + motion.moves[i].name); return 1; }
     if (motion.moves.Length != (int)SpiritMove.Gap) { Console.WriteLine("Another number of moves: " + motion.moves.Length); return 1; }
+    foreach (var s in Read<Stroke[]>(Path.Combine(Path.GetDirectoryName(a[1]), "strokes.json"))) {
+      var move = SpiritMotion.HandMove(s.x, s.y, s.seconds > 0);
+      if (move != M(s.name)) { Console.WriteLine($"Wrong direction for {s.name}"); return 1; }
+      var p = new SpiritPose();
+      motion.SampleHand(move, s.seconds, s.progress, p);
+      float[] got = { p.lean, p.head, p.arms[0], p.arms[1], p.arms[2], p.arms[3], p.weapon };
+      for (int k = 0; k < got.Length; k++) Near(got[k], s.angles[k], 1f, true, $"{s.name} angle {k} at {s.progress}");
+    }
     foreach (R run in Read<R[]>(a[1])) {
       string key = run.mask + " " + run.flame;
       if (!rigs.TryGetValue(key, out SpiritRig rig)) {
