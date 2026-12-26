@@ -341,7 +341,7 @@ namespace Lantern.Tests.Rules
             float Thickness(uint colour) => parts.Where(one => one.Colour == colour)
                 .Select(one => Enumerable.Range(0, one.Corners).Select(one.Corner).Max(Depth)).Min();
             Assert.AreEqual(0.15, Thickness(Ink), 0.0001);
-            Assert.AreEqual(floor ? 0.3 : 0.225, Thickness(floor ? 0x100001FF : 0x100002FF), 0.0001);
+            Assert.AreEqual(floor ? 0.3 : 0.225, Thickness(floor ? 0x100001FFu : 0x100002FFu), 0.0001);
         }
 
         [Test]
