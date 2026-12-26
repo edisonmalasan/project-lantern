@@ -1,0 +1,8 @@
+# The gate in a Gulp as the Host runs it, and MobHit, which tells everybody near of each blow. See tools/break_rules.py.
+
+[[break]]
+name = "the gate stays as it was when the mover says where the Mob is"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '.Gated(all[id].GateGuardsRight, all[id].GateTurnsSince)'
+new = ''
+
