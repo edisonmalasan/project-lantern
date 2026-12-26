@@ -208,7 +208,7 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 | 3H | Thumb Skates count as moving. Permit duplicate names subject to two per kind and no conflicting moves on one press. |
 | 3I | Refresh counts as newest, tie by Host order. Mark two different timed kinds at most. A third mark leaves both ticks. Wrong is cosmetic for 60 s, uses neither place and cannot be marked. Defer replacements to Bag. |
 | 3L | Save the address with the World. No carrier or bag item. Replace a lost door automatically under Q6, even if the person who accepted has left. |
-| Game Designer, 3N–3O | Show the Great Lamp of the room's land at the door and shop. If the home serves a lamp across a boundary too, list that second lamp on the map |
+| 3N–3O | Count each lamp independently within 60 inclusive. Door and shop show the room land’s lamp. Show the other known lamp on the map too. |
 | Game Designer, 3M | Let any board mirror Dot's offer. Wait for the next Bright after her letter. If there are too few dead lamps for the first job, a source of new ones is needed |
 | Game Designer, 3M | Confirm the plant hand-in at Dot, the first chest choosing the land, the crossing reset, and who counts an unread sign. Count unread signs for the World and one crossing per player meanwhile. Keep the job through a missed Night and reset only that Night's pairs |
 | Writer | Check the drafts below, especially the healing wait now that other potions exist and the names shared with Firsts. Remeasure in the final type |
