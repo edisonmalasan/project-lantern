@@ -347,8 +347,8 @@ new = "Hurt(HitTarget.Mob(letter.Mob), -1, 35"
 [[break]]
 name = "a batted letter gives Light"
 file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
-old = "Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x);"
-new = "Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x); GiveLight(letter.Player, 1);"
+old = 'Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x, origin: new Body(x, y, 0, 0));'
+new = 'Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x, origin: new Body(x, y, 0, 0)); GiveLight(letter.Player, 1);'
 
 [[break]]
 name = "a joiner sees a letter that has hit"

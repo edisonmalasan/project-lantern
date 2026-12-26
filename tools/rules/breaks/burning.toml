@@ -383,14 +383,14 @@ new = ''
 [[break]]
 name = 'its gate'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0))'
+old = 'Stopped(target, leapsFrom)'
 new = 'false'
 
 [[break]]
 name = 'it hurts from where it was'
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = 'clock), leap.FromX).NewBody'
-new = 'clock), leap.X).NewBody'
+old = 'clock), leap.FromX, origin: leapsFrom).NewBody'
+new = 'clock), leap.X, origin: leapsFrom).NewBody'
 
 [[break]]
 name = 'its opening counts'

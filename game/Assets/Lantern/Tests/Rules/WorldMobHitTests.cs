@@ -29,6 +29,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(expected, seen[0]);
             CollectionAssert.AreEqual(expected, seen[1]);
             Assert.IsEmpty(seen[2]);
+            Assert.IsFalse(far.ToGuest.Sent.Any(message => message[0] == 148), "they are not even told");
         }
 
         [TestCase(161.8f, 0f, 0.5f, 1, 0, MobSide.Left)]
