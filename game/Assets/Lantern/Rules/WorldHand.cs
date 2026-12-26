@@ -58,6 +58,10 @@ namespace Lantern.Rules
         /// <summary>How far the swing or the cut under way has come, 0 to 1.</summary>
         public double Progress { get; private set; }
 
+        public Deed Action => Deed.None;
+        public double Duration => 0;
+        public Spot? Push => null;
+
         /// <summary>
         /// Call it in every step. seconds: since the step before. others: all other players and Mobs near by, never null.
         /// It gives what this PC said no to at a press or at the end of a swing, for the line on the screen.
@@ -159,9 +163,10 @@ namespace Lantern.Rules
 
         // ---- The tools
 
-        private enum Deed
+        public enum Deed
         {
             None,
+            Place,
             Dig,
             Cut,
             Pick,
