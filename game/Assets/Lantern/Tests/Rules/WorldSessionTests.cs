@@ -147,13 +147,14 @@ namespace Lantern.Tests.Rules
 
         private void Joins(Pc pc)
         {
+            Guid before = OnDisk(pc).Visit;
             pc.Session.Join(pc.Character);
             Assert.AreEqual(WorldSessionState.Connecting, pc.Session.State);
             OpensALine(pc);
             PlayUntil(() => pc.Session.State == WorldSessionState.Playing, 5, "they stand in the World within 5 seconds");
             host.Session.Host.See(pc.Number, pc.Session.StartsAt.Value);
             // Their own file may be written from now on.
-            PlayUntil(() => !pc.Session.IsSaving && !host.Session.IsSaving && pc.Disk.Names.Any(name => name.EndsWith(".bak")), 5,
+            PlayUntil(() => pc.Session.Character.Visit != before && !pc.Session.IsSaving && !host.Session.IsSaving, 5,
                 "their character is saved");
         }
 
@@ -309,9 +310,8 @@ namespace Lantern.Tests.Rules
                 OpensTheWorld();
                 Joins(reed);
                 bool hasTheDig = host.Session.Saved.World[dug].Kind == BlockKind.Air;
-                // Bags and Blocks are of one moment, or the bag is the Guest's own, which is newer.
-                if (hasTheDig)
-                    CollectionAssert.AreEqual(bag, Holds(reed.Session.Character.Bag));
+                // Bags and Blocks are of one moment: what the Guest saved later does not count here.
+                CollectionAssert.AreEqual(hasTheDig ? bag : Holds(Bag.ToStartWith()), Holds(reed.Session.Character.Bag));
                 HostCloses();
             }
         }
@@ -431,8 +431,8 @@ namespace Lantern.Tests.Rules
             SavedWorld made = Harbour();
             host.Session.OpenNew(made, host.Character, Own);
             world = made.Id;
-            Assert.AreEqual("Old Harbour", WorldOnDisk().Name);
             PlayUntil(() => host.Session.State == WorldSessionState.Playing, 1, "playing");
+            Assert.AreEqual("Old Harbour", WorldOnDisk().Name);
             Assert.AreSame(made, host.Session.Saved);
         }
 

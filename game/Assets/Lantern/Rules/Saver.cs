@@ -62,6 +62,9 @@ namespace Lantern.Rules
         /// <summary>How many Chunks the running save must still copy. At 0 the game's thread has done its part.</summary>
         public int ChunksLeft => blocks?.Left ?? 0;
 
+        // Whether the next Continue takes the moment that is saved.
+        internal bool WillBegin => writing == null && running == null && waiting != null;
+
         /// <summary>
         /// Asks for a save. It begins with the next Continue, or when the one that runs is over. If it goes well,
         /// everything up to now is on the disk. Whoever asks before it has begun gets the same one.
