@@ -202,6 +202,27 @@ Try 1, 1536 × 1024. Six separate clumps. Put the two in the bottom row under th
 
 **Art Director PASS.** The two lower shadows work under the lit crowns. Keep the ends of the boughs covered as the leaves sway. The spare pixel is at (1332, 581). Movement still needs a check.
 
+#### Sheet 9 repaint · PASS for the cut leaves
+
+Use the [transparent sheet](art/meadow-repaint-1/oak-cuts.png) and [its boxes and pivots](art/meadow-repaint-1/oak-cuts.json) for the [approved Meadow](pictures/meadow-style.md). The first painting above remains a construction reference. The order is leaves, ordinary Gulp, then Crumb. Carry the oak’s varied ink into both figures and deepen the shadow under the bun. The heavier shadow side on flames, clearer clock face and broad bronze blade belong to the player and lamp drawings. Leave them off these three sheets.
+
+Both new originals are 1536 × 1024, made with the built-in image generator from text alone. [First sheet](art/meadow-repaint-1/oak-1.png) and [words](art/meadow-repaint-1/oak-1.txt) — return. The scallops looked like waves. The six cuts had 35 px between them and reached 6.28 from Snare under the lamp. In reading order the unused boxes with provisional pins were (18,25–748,323) at (420,213), (785,61–1510,316) at (1184,222), (18,381–750,664) at (421,559), (785,364–1519,672) at (1189,558), (19,700–749,999) at (421,888), (785,725–1511,992) at (1184,893).
+
+[Second sheet](art/meadow-repaint-1/oak-2.png) and [words](art/meadow-repaint-1/oak-2.txt) — the ink breaks into sprays at the light. The large masses join in shade. Two unequal holes and the arch below still read in grey and in black at full and quarter size. **Use the cuts only.** The source had 23 pixels inside 8, nearest 5.82. After removing the backing, limit red to 0.92 × green and blue to 1.10 × green in linear light on these leaves only. The first cut left a pale fringe against black. The final cut thins the translucent wash, inks the exposed edge and drops disconnected flecks. The sprays now hold against pure black, night sky and dark bark.
+
+Run `node docs/design-system/art/meadow-repaint-1/cut.mjs` from the root. The [script](art/meadow-repaint-1/cut.mjs) holds the source cuts and pins. It uses `alone` with six pixels of air and packs the pieces at least 48 px apart. All boxes run from top left to just before bottom right. Both pins and boxes in the JSON use sheet coordinates.
+
+| Back to front | Source box | Sway pivot | Pivot on 1024 × 440 still | Scale |
+|---|---|---|---|---|
+| Fringe | 18,689–743,1000 | 417,845 | 356,287 | 0.54 |
+| Tip | 769,702–1502,989 | 1172,883 | 754,294 | 0.50 |
+| Fork | 16,352–749,670 | 419,604 | 540,288 | 0.68 |
+| Wing | 771,350–1510,671 | 1250,555 | 838,248 | 0.61 |
+| Shelf | 771,45–1511,312 | 1230,204 | 684,134 | 0.75 |
+| Arch | 27,18–734,318 | 564,193 | 395,196 | 0.71 |
+
+All six pivots sit in solid paint. The exported sheet clears Snare by 16.30. For this and the opening repaints I tested the cuts and still assemblies at half alpha or above, rounded to eight bits, in [linear light](../sandbox/look.md#how-bright-a-picture-is-shown). One daylight test at full day without a lamp and 65 Dim tests at daylight strength 0.94 with lamp strength 0 through 1 in steps of 1/64, using the [trial colours](tools/meadow-style.mjs). Across the cuts and crown the minimum distances in OKLab × 100 were Slam 20.07, Sweep 24.93, Toll 23.77 and Snare 14.23. Check sway, moving light and the hook against the assembled wood in play.
+
 ## Meadow plants, stone and buried details
 
 The [cutout checks above](#the-far-view-and-the-oak) apply to the plants and buried details. The stone fills a square and has no magenta backing.
