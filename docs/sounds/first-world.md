@@ -7,7 +7,7 @@ By the Sound Composer, 2026-12-26, for [the first World in Unity](../sandbox/uni
 - **Not a listening file.** The clips are as quiet as the game needs them. To listen, take the raised files in [README.md](README.md).
 
 <!-- made: table -->
-**36 sounds in 81 files, 839,918 bytes together.**
+**36 sounds in 81 files, 838,390 bytes together.**
 
 | Sound | Files | Seconds | Loud | Peak, dB | LUFS | Friend's too | Pitch | At once |
 |---|---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ By the Sound Composer, 2026-12-26, for [the first World in Unity](../sandbox/uni
 | `loose-trickle` | 1 | 0.47 | 4 | -17.4 | -35 | yes | ±4% | 2 |
 | `loose-lands` | 3 | 0.30 to 0.33 | 3 | -13.0 | -33 | yes | ±4% | 2 |
 | `lamp-on` | 1 | 0.32 | 2 | -18.3 | -37 | yes | as it is | 2 |
-| `lamp-off` | 1 | 0.23 | 2 | -20.2 | -39 | yes | as it is | 2 |
+| `lamp-off` | 1 | 0.19 | 2 | -17.5 | -39 | yes | as it is | 2 |
 | `pickup` | 4 | 0.09 | 2 | -21.2 | -41 | – | as it is | 4 |
 | `bar-choose` | 1 | 0.03 | 1 | -25.9 | -51 | – | ±4% | 1 |
 | `refused` | 1 | 0.24 | 3 | -17.6 | -34 | – | as it is | 1 |
@@ -94,12 +94,12 @@ By the Sound Composer, 2026-12-26, for [the first World in Unity](../sandbox/uni
 | `tree-falls` | 8.8 `dig-ore-hit` | 8.9 `dig-stone-hit` | 10.0 `moth-lamp-warning` |
 | `loose-trickle` | 9.1 `dig-loose-hit` | 9.6 `dig-loose-break` | 9.6 `wick-snipper-warning` |
 | `loose-lands` | 7.2 `dig-stone-break` | 8.2 `dig-soil-hit` | 10.1 `bell-toll-warning` |
-| `lamp-on` | 6.6 `lamp-off` | 8.2 `step-soft` | 7.4 `bell-toll-warning` |
-| `lamp-off` | 6.6 `lamp-on` | 7.3 `place-stone` | 6.4 `moth-lamp-warning` |
-| `bar-choose` | 9.7 `jump` | 9.8 `place-ore` | 8.8 `button-thief-warning-3` |
+| `lamp-on` | 8.2 `step-soft` | 8.4 `step-hard` | 7.4 `bell-toll-warning` |
+| `lamp-off` | 7.9 `jump` | 8.1 `dig-soil-break` | 9.1 `trundler-warning` |
+| `bar-choose` | 8.2 `lamp-off` | 9.7 `jump` | 8.8 `button-thief-warning-3` |
 | `tether-refused` | 6.1 `place-stone` | 6.5 `step-hard` | 6.9 `moth-lamp-warning` |
 | `room-counts` | 7.7 `dig-timber-hit` | 8.5 `dig-timber-break` | 8.1 `hurt` |
-| `room-draught` | 6.9 `pickup` | 9.2 `place-stone` | 7.4 `bell-snare-warning` |
+| `room-draught` | 6.9 `pickup` | 8.2 `lamp-off` | 7.4 `bell-snare-warning` |
 
 **Placing as fast as it goes,** one Block each 0.16 s, and **digging without a pause,** a blow each 0.33 s. *Left over* is how loud the one before still is when the next begins, against its loudest moment.
 

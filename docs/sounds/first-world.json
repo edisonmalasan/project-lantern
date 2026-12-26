@@ -1087,11 +1087,11 @@
    "files": [
     {
      "file": "lamp-off.wav",
-     "seconds": 0.227,
-     "peakDb": -20.2,
+     "seconds": 0.193,
+     "peakDb": -17.5,
      "lufs": -39.0,
-     "heardAfter": 0.121,
-     "bytes": 10066
+     "heardAfter": 0.001,
+     "bytes": 8538
     }
    ]
   },

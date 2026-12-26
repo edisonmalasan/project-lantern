@@ -59,10 +59,13 @@ def missing():
                     (0.015, dust(0.12, 9070, 2600, 7000, 34), 0.3))
     out["tether-refused"] = even(slips, -39, PEAKS[2])
     # A lamp set down: tin on the ground, and the flame takes. No note, for a note means that you will wake here.
-    def tin(b):
-        return modes(0.12, (2110 * b, .6, 45), (3460 * b, .45, 55), (5450 * b, .2, 75))
-    out["lamp-on"] = even(layered(0.36, (0, tin(1), 0.7), (0.06, air(0.28, 9080, 260, 900, 0.18), 0.5)), -37, PEAKS[2])
-    out["lamp-off"] = even(layered(0.26, (0, air(0.13, 9081, 300, 900, 0.7), 0.4), (0.12, tin(0.94), 0.7)), -39, PEAKS[2])
+    tin = modes(0.12, (2110, .6, 45), (3460, .45, 55), (5450, .2, 75))
+    out["lamp-on"] = even(layered(0.36, (0, tin, 0.7), (0.06, air(0.28, 9080, 260, 900, 0.18), 0.5)), -37, PEAKS[2])
+    # Snuffed at once: a hand on the latch, dull, and the last air sinks.
+    t = clock(0.2)
+    hiss = world.noise(len(t), 9081)
+    puff = shape((band(hiss, 250, 700, 3) * (1 - t / 0.2) + band(hiss, 125, 350, 3) * t / 0.2) * np.exp(-t * 16), 0.012, 0.08)
+    out["lamp-off"] = even(layered(0.24, (0, modes(0.1, (1050, .7, 60), (1596, .4, 80)), 0.7), (0.025, puff, 0.5)), -39, PEAKS[2])
     # Both threads at once, D and A, bowed low like a house that holds, over a latch that falls shut. An octave under a friend's thread.
     latch = modes(0.08, (410, .6, 60), (735, .4, 75), (1240, .2, 110))
     out["room-counts"] = even(layered(1.3, (0, latch, 0.5), (0.08, bowed(pitch("D3"), 1.15, 5, 0.09, 0.5), 0.5),
