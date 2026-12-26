@@ -141,7 +141,10 @@ namespace Lantern.Rules
         UnderGlass = 133,
         Sacking = 134,
         WoodenHead = 135,
-        CamelSpit = 136
+        CamelSpit = 136,
+        Stamp = 143,
+        MapLetter = 144,
+        ReturnedPost = 145
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -306,7 +309,11 @@ namespace Lantern.Rules
             new Item(ItemKind.UnderGlass, "Under Glass", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.Sacking, "Sacking", ItemGroup.Material, 2, Many),
             new Item(ItemKind.WoodenHead, "Wooden Head", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.CamelSpit, "Camel Spit", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.CamelSpit, "Camel Spit", ItemGroup.Weapon, 2, Some),
+            null, null, null, null, null, null, // 137 to 142 belong to Peg and paint.
+            new Item(ItemKind.Stamp, "Stamp", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.MapLetter, "Map letter", ItemGroup.Potion, 3, Some),
+            new Item(ItemKind.ReturnedPost, "Returned Post", ItemGroup.Weapon, 3, Some)
         };
 
         public readonly ItemKind Kind;
@@ -325,7 +332,7 @@ namespace Lantern.Rules
                 or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
                 or ItemKind.HoldYourBreath or ItemKind.Icicle or ItemKind.ThighBone
-                or ItemKind.UnderGlass or ItemKind.WoodenHead or ItemKind.CamelSpit => Rarity.Chiming,
+                or ItemKind.UnderGlass or ItemKind.WoodenHead or ItemKind.CamelSpit or ItemKind.ReturnedPost => Rarity.Chiming,
             ItemKind.BellPull => Rarity.Striking,
             _ => Rarity.Quiet
         };

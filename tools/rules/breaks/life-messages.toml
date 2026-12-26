@@ -54,14 +54,14 @@ new = '''
 [[break]]
 name = "one attack hurts twice"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) || IsInside(asked.Player, struck) ? 0'
-new = 'asked.IsTooFast || IsInside(asked.Player, struck) ? 0'
+old = '!asked.Guest.HurtBefore.Add(letter ? by.Whole : by) || IsInside(asked.Player, struck)'
+new = 'IsInside(asked.Player, struck)'
 
 [[break]]
 name = "hits may come as fast as they like"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'asked.IsTooFast || !asked.Guest.HurtBefore'
-new = '!asked.Guest.HurtBefore'
+old = 'asked.IsTooFast ? 0 : AcceptHit(by, asked, struck)'
+new = 'AcceptHit(by, asked, struck)'
 
 [[break]]
 name = "when it struck does not matter"
@@ -98,12 +98,10 @@ new = '                { }'
 [[break]]
 name = "what never struck hurts"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = '''
-                return 0;
-            return by.Of switch'''
-new = '''
-                danger = (Mob.Of(MobKind.Trundler), null, clock);
-            return by.Of switch'''
+old = '''|| (danger.Only ?? player) != player)
+                return 0;'''
+new = '''|| (danger.Only ?? player) != player)
+                danger = (Mob.Of(MobKind.Trundler), null, clock, 0);'''
 
 [[break]]
 name = "a heavy hit takes no more"
@@ -471,7 +469,7 @@ new = '{ }'
 name = "their own lamps do not count"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = '''
-            newest.AddRange(lamps.Of(guest.Who.Id));
+            newest.AddRange(lamps.Of(guest.Who.Id).Where(spot => !(IsHomeFighting && home.Whole.Contains(spot))));
 '''
 new = ''
 

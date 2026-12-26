@@ -14,7 +14,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 1. Artist and Animator: the four masks in motion and parts
 
-**Status (2026-12-26, 09:17):** **Done (all 4 steps), unmerged** on `art/masks-parts` (`cb906123`, pushed `[skip ci]`, clean trial merge against `next-playtest`; nothing run in Unity; details in `docs/design-system/new-heads.md`). **Waiting for:** **Art Director** look at the pictures; **Lead Programmer** review of the exported parts and the C# that reads them (**best merged together with that C#**, or the game shows mask badges beside lamp-headed figures); `check-csharp.mjs` (needs `dotnet`, not run); `game-*` pictures (wait for the game). Kept here until merged.
+**Status (2026-12-26, 09:28):** **Art Director PASS (drawn art) + Lead Programmer PASS (sheets & motion)** on `art/masks-parts` (`cb906123`, `[skip ci]`, clean trial merge). Artist is doing one small mend (Reed's hand under a ceiling) and Lead Programmer is building the C# reader (`feat/mask-figures`); **merge both together** so mask badges match figures. Open for in-game/Unity check: flame flicker, bright-sky HUD text, `check-csharp.mjs` (needs `dotnet`), `game-*` pictures. Kept here until merged.
 
 **Branch:** `art/masks-parts`. **Reviewed by:** Art Director (pictures), Lead Programmer (exported parts).
 
@@ -91,7 +91,11 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 5. Art Director and Designer: first repainting of the Long Meadow
 
-**Status (2026-12-26, 09:18):** **In progress** on `art/meadow-repaint-1` (Art Director + one delegated image worker).
+**Status (2026-12-26, 09:28):** **Done (all 3 `Repaint` sheets PASS as cut), unmerged** on `art/meadow-repaint-1` (`79e694d4`, pushed and clean):
+- 6 oak pieces after edge repair (`522e609a`, lowest danger distance 14.23)
+- 9 ordinary Gulp pieces (`f70dff6f`, 8.86)
+- 3 Crumb pieces (`79e694d4`, 9.01), all including simulated warm lamp.
+Source, exact prompts, transparent sheets and pivots in `docs/design-system/art/meadow-repaint-1`; notes in `painted-meadow.md` and `painted-first-minutes.md`. Still open for Unity/integration: Unity lighting, motion, hook clearance, turning guard, and open wall. Kept here until merged.
 
 **Branch:** `art/meadow-repaint-1` (from `origin/next-playtest`, where `pictures/meadow-style-day.png` and `-night.png` are merged). **Reviewed by:** Art Director (judges every sheet against `style.md`).
 

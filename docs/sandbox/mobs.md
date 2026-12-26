@@ -340,7 +340,7 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 4 | Silt Diver ★ | Silt pearl: Lamplighter brow plate, pearl lamps | Air potion: for water. Until there is any, a second silt pearl | Lamplighter brow plate, Ticking |
 | 5 | Moth Lamp ★ | Paper wing: paper lanterns, two coats | Lamp oil: lamps, waking a beaten boss again | Porch Light, Ticking |
 | 6 | Button Thief ★ | Button: beds, Toymaker brow plate | Its stolen coins | Button Mice, Ticking |
-| 7 | Lost Postman | Stamp: Kitemaker brow plate, notice boards, the Games Post | A letter: a map to a chest | Returned Post, Chiming |
+| 7 | Lost Postman | Stamp: Kitemaker brow plate, notice boards, the Games Post | Map letter: a map to a chest | Returned Post, Chiming |
 | 8 | Salvage Crane | Magnet iron: a magnet that pulls drops to you, Steady potion, the drill | Fishing bait | Ear Trumpet, Ticking |
 | 9 | Oiler | Oil: Boiler Suit boots, pumps | Slick shot | Boiler Suit boots, Chiming |
 | 10 | Stilt Wheel | Cog: machines, Boiler Suit brow plate | Spring: tickers, spring traps | Folding Wheel (something to ride), Striking |

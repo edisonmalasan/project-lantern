@@ -157,3 +157,9 @@ old = '''
 if (paid.Why != NoSale.None)
                 return paid;'''
 new = ''
+
+[[break]]
+name = "a Returned Post brings no more than a weapon of the stage before"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '(108, new[] { ItemKind.ReturnedPost })'
+new = '(72, new[] { ItemKind.ReturnedPost })'

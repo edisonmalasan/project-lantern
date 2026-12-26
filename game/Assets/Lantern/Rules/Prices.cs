@@ -67,6 +67,7 @@ namespace Lantern.Rules
         // rounded down, but candle wax and brass bars, which are materials; and never more than a fifth of its price,
         // rounded up, if somebody sells it: so the bed brings 12 and not 16.
         private static readonly Dictionary<ItemKind, Paid> pays = Table(
+            (108, new[] { ItemKind.ReturnedPost }),
             (72, new[] { ItemKind.StreetLamp, ItemKind.LowNote, ItemKind.GrumpyBox, ItemKind.PorchLight, ItemKind.ButtonMice,
                 ItemKind.SnowRoller, ItemKind.Icicle, ItemKind.ThighBone, ItemKind.CamelSpit }),
             (40, new[] { ItemKind.LamplighterCage }),
@@ -83,7 +84,8 @@ namespace Lantern.Rules
             (8, new[] { ItemKind.StrayHand }),
             (7, new[] { ItemKind.PearlLamp }),
             (6, new[] { ItemKind.Chest, ItemKind.RestPotion }),
-            (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost }),
+            (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost, ItemKind.Stamp,
+                ItemKind.MapLetter }),
             (4, new[] { ItemKind.Table, ItemKind.BellPick }),
             (3, new[] { ItemKind.SnipperIron, ItemKind.LeadPipe, ItemKind.SiltPearl, ItemKind.PaperWing, ItemKind.Button,
                 ItemKind.ThreadWax, ItemKind.Fur, ItemKind.WhiteHide, ItemKind.Claw, ItemKind.SummerGem, ItemKind.Bandage,

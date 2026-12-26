@@ -4,6 +4,8 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 
 Sizes are for a screen of 1920 by 1080. A wider screen shows the same picture with dark bars at its sides ([decision 66](../decisions.md)). "Step" is a step of [the roadmap](roadmap.md). Names follow [our words](words-and-story.md); new screen words are for the Writer to check.
 
+**[Step 3 in play](screens-three.md)** gives the exact screens for that step. Where the sketches here look further ahead, follow that sheet for step 3. Section 7 below still owns the buttons.
+
 **The short version**
 
 - **Letters grow.** Never smaller than 27, which is 18 on a screen of 1280 by 720. The first sheet said 24; that was too small.
@@ -220,7 +222,7 @@ The label shows who has written. Only the shot shows which address it chose. A s
 
 ### What runs on you: up to eight, and three
 
-**Two kinds, two places,** so nobody has to sort them in a fight.
+**Two kinds, two places,** so nobody has to sort them in a fight. [Step 3](screens-three.md#3-potions-and-effects) starts with two timed potions and no shelves.
 
 | | Harmful | Good |
 |---|---|---|
@@ -430,7 +432,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 | **1** | One leaf without tabs: Tools |
 | With Rope, the first special shot ([version 2 of the Springbow](first-weapons.md)) | The Shots row. Not shown before |
 | **2** | The same leaf, with **Armour** above, the line of the set, and "Armour 7: a hit of 34 costs you 32" |
-| **3** | Three Accessories, and the tabs: Looks for brow plate, coat and boots, Strength takes the Armour line |
+| **3** | [Three Accessories, then four from The Last Bite](screens-three.md#2-gear-and-accessories). Looks for Armour and Accessory visibility. Strength takes the Armour line |
 | **4** | Pet, looks of the Accessories, two colours, the three sets |
 | **5a** | Light, ride, cart, Reel |
 | **6 and later** | More Accessories, all colours |
@@ -515,7 +517,7 @@ A puts it on, B goes back. Nothing fits: *"Nothing in your bag fits here."* X on
 
 - **Armour is explained with a real hit**, the last one you took.
 - **Luck** opens to its list: *"Right lamp +5, while near. Beetle +10, 3:12 left. Together 15."* At the limits it says "50 is the most".
-- **Five shelves.** A third Fight potion asks before you drink it: *"This ends Thick Coat, 4:10 left. Drink it?"* **Not in a fight:** there it drinks at once and one line says what went. A question in a fight is a trap.
+- **Five shelves from step 5.** A third Fight potion asks before you drink it. In step 3 [the warning](screens-three.md#3-potions-and-effects) comes before losing **either** timed potion, even in a fight.
 - **Seven rings** appear with the first one you fill. Empty ones have a small hint of shape, no words, until you have touched undo water once.
 
 ### Saved sets (step 4)
@@ -615,7 +617,7 @@ One screen for all four: the chest's screen, with 40 places, its own picture at 
 - **The search needs no typing.** With a controller you go up to the field and press A: Steam's keyboard opens if there is one. The other way is to start from the thing: "What is this for?".
 - **What stands near counts for the page:** the bench, and water, wax, brass or mist beside it. A recipe that needs more says it in words: "needs water within 3 Blocks".
 - **From chests and vaults:** all within 16 Blocks (Cold Box for food: 40). Where each part would come from stands behind it. Your bag is used last if "Use my chests first" is on. A chest marked "not for crafting" and every favourite is left alone.
-- The Host takes everything and gives the result in one step. If a friend was faster: "Somebody took the wax. Nothing is lost."
+- The Host takes everything and gives the result in one step. For the **Brewing Shelf** (step 3), batches stay on the Shelf, save with the World and wait for whoever takes them: see [the third sheet](screens-three.md#brewing-on-the-shelf). If a friend was faster: "Somebody took the wax. Nothing is lost."
 - **Controller:** LT and RT turn tabs, left stick the recipes, right stick the text on the right, A makes, hold A makes more, Y the list.
 
 ### Joining in several steps (step 5b)
@@ -1895,7 +1897,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Open, talk, touch, get in, read | tap E | tap DP up | W T V | 1 |
 | What the thing before you asks to be held for; otherwise: into nearby chests | hold E | hold DP up | W T V | 1 |
 | Open, touch, into chests, in build mode | tap E, hold E | - leave build mode first | B | 1 |
-| Potion: tap the best healing one, hold all marked ones | tap R, hold R | tap DP down, hold DP down | W T V | 2 |
+| Potion: tap for healing, hold for marked timed potions from step 3 | tap R, hold R | tap DP down, hold DP down | W T V | 2 |
 | Potion in build mode | tap R, hold R | - leave build mode first | B | 2 |
 | **Next kind** of what is in your hand | tap Z | Ring+tap RB | W T B | 1 |
 | **Choice card** of all its kinds | hold Z | Ring+hold RB | W T B | 2 |
@@ -1915,7 +1917,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Type a line | Enter | - from the four words | W T B V G X | 4 |
 | Type a line, from the four words | Enter | Y | N | 4 |
 | Bag, with Gear, Craft and Notebook | Tab | tap View | W T B V | 1 |
-| Map | M | hold View | W T B V G X S | 4 |
+| Map | M | hold View | W T B V G X S | 3 |
 | Menu, with Settings and Together | Escape | Start | W T B L V G C N X | 0 |
 | Full screen or window | Alt+Enter | - in the settings | W T B L V G C N S M O X | 0 |
 | Screen: walk, jump and dash meanwhile | A, D, Space, Left Shift | - B closes it first | S | 1 |
@@ -1932,14 +1934,15 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Screen: scroll | Wheel | RS | S | 1 |
 | Screen: saved sets | F1, F2, F3 | - on the Gear page | S | 4 |
 | Screen: close | Escape, Tab, E | B, tap View, Start | S | 1 |
-| Map: move it | W, A, S, D, Up, Down, Left, Right, hold Left mouse | LS | M | 4 |
-| Map: pin; on a great lamp: travel | tap Left mouse, Enter | A | M | 4 |
-| Map: larger, smaller | Wheel, Q, E | LT, RT | M | 4 |
-| Map: next friend | Page Up, Page Down | LB, RB | M | 4 |
+| Map: move it | W, A, S, D, Up, Down, Left, Right, hold Left mouse | LS | M | 3 |
+| Map: put in or take out your pin, travel at a Great Lamp | tap Left mouse, Enter | A | M | 3 |
+| Map: next mark at the same place | Space | press RS | M | 3 |
+| Map: smaller, larger | Wheel, Q, E | LT, RT | M | 3 |
+| Map: previous or next friend | Page Up, Page Down | LB, RB | M | 3 |
 | Map: throw a Long Thread to them | T | X | M | 4 |
 | Map: "always yes" for them | F | Y | M | 4 |
-| Map: what is shown | 1 to 8 | DP | M | 4 |
-| Map: close | M, Escape, Tab | B, tap View, Start | M | 4 |
+| Map: choose marks to show, restore all | 1, 2, 3, 4, 5, 6, 7 | DP | M | 3 |
+| Map: close | M, Escape, Tab | B, tap View, Start | M | 3 |
 | Typing | all letters | - Steam's keyboard | O | 4 |
 | Typing: done; leave | Enter, Escape | - Steam's keyboard | O | 4 |
 | Watching: another friend | A, D | LB, RB | X | 5a |
@@ -1957,7 +1960,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 3. two places on the display (section 1) overlap;
 4. a sketch is wider or longer than its screen has room for at letters of 27.
 
-**Result on 2026-12-25:** 81 jobs, 565 buttons in 12 situations, 15 places, 41 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
+**Result on 2026-12-26** with the full map in step 3. 82 jobs, 566 buttons in 12 situations, 15 places, 41 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
 
 `python tools/screens_check_test.py` breaks each of these in a copy, 16 ways, and checks that it is found.
 
@@ -2008,8 +2011,8 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 |---|---|
 | 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four masks, four flames, four colours; "nobody has two colours"; plain World chooser |
 | 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X, the bun with its ring, [the Postman's letters and addresses](#the-lost-postman-step-2-ticket-2t) |
-| 3 | Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
-| 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
+| 3 | [Full World map and pins](screens-three.md#1-world-map), Event bar, Accessories, Looks and Strength, "Wear for looks", Thrown away, [potions and effects](screens-three.md#3-potions-and-effects), [Dot and the shared job](screens-three.md#4-dot-her-last-letter-and-the-shop), wishes and Great Lamps |
+| 4 | Small map, Long Thread, four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
 | 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
 | 5b | Set power and dial, Luck, five shelves, joining, *Quick Change* |
 | 6 | Medium Worlds, choice of sick ground, colours for all, two vaults |
