@@ -2,7 +2,8 @@
 // for every mask, move and the Ghost, how high the fire reaches and where a thread begins. It does not start Unity:
 // it only borrows a C# compiler, Unity's or the one of an installed .NET kit. GitHub runs it (.github/workflows/figures.yml).
 //   node docs/design-system/tools/check-csharp.mjs
-import { writeFileSync, mkdtempSync, rmSync, readdirSync, existsSync } from 'node:fs';
+// With --breaks it also puts one mistake at a time into the C# and fails unless each of them is noticed.
+import { writeFileSync, readFileSync, mkdtempSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -55,6 +56,22 @@ who.forEach(([mask, flame], w) => names.forEach((move, i) => {
   }
   runs.push(run);
 }));
+
+// One mistake each: the file, what is right and what takes its place.
+const BREAKS = [
+  ['motion', 'Pose.strips[i] * rig.Body.stripSpread', 'Pose.strips[i]'],
+  ['motion', 'CrawlSeconds = 0.09f', 'CrawlSeconds = 0.11f'],
+  ['motion', 'fire.breath * 0.6f', 'fire.breath * 0.5f'],
+  ['motion', 'fire.hit * (1f - struck / fire.hitFor)', 'fire.hit'],
+  ['motion', '+ 3f <= roof', '+ 30f <= roof'],
+  ['motion', 'low <= 0.3f', 'low <= 0.6f'],
+  ['motion', 'Soft = 2', 'Soft = 1'],
+  ['motion', 'bits[i].Across = -bits[i].Across;', ''],
+  ['rig', 'pose.lean * 0.92f', 'pose.lean * 0.9f'],
+  ['rig', 'BoxHalf = 50f', 'BoxHalf = 40f'],
+  ['rig', '-24f + 24f * size', '-20f + 20f * size'],
+  ['rig', 'bool cut = solid(hand.x, hand.y);', 'bool cut = false;'],
+];
 
 const work = mkdtempSync(join(tmpdir(), 'lantern-check-'));
 try {
@@ -129,10 +146,31 @@ static class Check {
 }`);
   const dotnet = join(sdk, process.platform === 'win32' ? 'dotnet.exe' : 'dotnet'), refs = join(newest('packs', 'Microsoft.NETCore.App.Ref'), 'ref');
   const lib = join(refs, readdirSync(refs)[0]), dll = join(work, 'check.dll'), runtime = newest('shared', 'Microsoft.NETCore.App').split(/[\\/]/).pop();
-  try {
-    // Unity compiles C# 9.
-    execFileSync(dotnet, [join(newest('sdk'), 'Roslyn/bincore/csc.dll'), '-nologo', '-langversion:9', '-optimize', `-out:${dll}`, ...readdirSync(lib).filter(f => f.endsWith('.dll')).map(f => '-r:' + join(lib, f)), join(code, 'SpiritMotion.cs'), join(code, 'SpiritRig.cs'), join(work, 'Check.cs')], { stdio: 'pipe' });
-  } catch (e) { console.log(String(e.stdout)); process.exit(1); }
   writeFileSync(join(work, 'check.runtimeconfig.json'), JSON.stringify({ runtimeOptions: { framework: { name: 'Microsoft.NETCore.App', version: runtime } } }));
-  try { console.log(String(execFileSync(dotnet, [dll, figures, join(work, 'runs.json')])).trim()); } catch (e) { console.log(String(e.stdout)); process.exitCode = 1; }
+  /** Compiles these two files and compares. */
+  const compare = (motion, rig) => {
+    try {
+      // Unity compiles C# 9.
+      execFileSync(dotnet, [join(newest('sdk'), 'Roslyn/bincore/csc.dll'), '-nologo', '-langversion:9', '-optimize', `-out:${dll}`, ...readdirSync(lib).filter(f => f.endsWith('.dll')).map(f => '-r:' + join(lib, f)), motion, rig, join(work, 'Check.cs')], { stdio: 'pipe' });
+    } catch (e) { return { built: false, same: false, said: String(e.stdout) }; }
+    try { return { built: true, same: true, said: String(execFileSync(dotnet, [dll, figures, join(work, 'runs.json')], { stdio: 'pipe' })).trim() }; } catch (e) { return { built: true, same: false, said: String(e.stdout).trim() || String(e.stderr).slice(0, 2000) }; }
+  };
+  const files = { motion: join(code, 'SpiritMotion.cs'), rig: join(code, 'SpiritRig.cs') };
+  const whole = compare(files.motion, files.rig);
+  console.log(whole.said);
+  if (!whole.same) process.exitCode = 1;
+  else if (process.argv.includes('--breaks')) {
+    let noticed = 0;
+    for (const [file, right, broken] of BREAKS) {
+      const source = readFileSync(files[file], 'utf8');
+      if (source.split(right).length !== 2) { console.log(`Not once in the code: ${right}`); process.exitCode = 1; continue; }
+      const copy = join(work, 'Broken.cs');
+      writeFileSync(copy, source.replace(right, broken));
+      const result = compare(file === 'motion' ? copy : files.motion, file === 'rig' ? copy : files.rig);
+      if (result.built && !result.same) noticed++;
+      else process.exitCode = 1;
+      console.log(`${!result.built ? 'DOES NOT COMPILE' : result.same ? 'NOT NOTICED' : 'noticed'}: ${right} -> ${broken}`);
+    }
+    console.log(`${noticed} of ${BREAKS.length} mistakes noticed.`);
+  }
 } finally { rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }

@@ -30,4 +30,4 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: The C# gives the same numbers as the drawings
-        run: node docs/design-system/tools/check-csharp.mjs
+        run: node docs/design-system/tools/check-csharp.mjs --breaks
