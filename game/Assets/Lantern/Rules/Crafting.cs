@@ -127,7 +127,8 @@ namespace Lantern.Rules
 
             // A chest that is named twice counts once, or its things would be counted twice.
             Chest[] near = chests.Where(chest => chest != null && !chest.IsGone && !chest.NotForCrafting).Distinct().ToArray();
-            ItemKind station = recipe.Station == ItemKind.None || stations.Contains(recipe.Station) ? ItemKind.None : recipe.Station;
+            ItemKind station = recipe.Station == ItemKind.None || stations.Any(near => ObjectType.DoesTheWorkOf(near, recipe.Station))
+                ? ItemKind.None : recipe.Station;
             var missing = new List<ItemCount>();
             int times = int.MaxValue;
             foreach (ItemCount need in recipe.Needs)

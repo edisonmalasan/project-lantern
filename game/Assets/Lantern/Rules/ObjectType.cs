@@ -199,6 +199,15 @@ namespace Lantern.Rules
             ? all[(int)kind]
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such object.");
 
+        /// <summary>Whether this station does the work of that one: it is that one, or was grown from it.</summary>
+        public static bool DoesTheWorkOf(ItemKind station, ItemKind needed)
+        {
+            for (ObjectType type = Of(station); type != null; type = type.GrownFrom == ObjectKind.None ? null : Of(type.GrownFrom))
+                if (type.Item == needed)
+                    return true;
+            return false;
+        }
+
         /// <summary>What a player puts down with this Item in the hand, or null.</summary>
         public static ObjectType Of(ItemKind item) =>
             item == ItemKind.None ? null : Array.Find(all, type => type != null && type.Item == item);
