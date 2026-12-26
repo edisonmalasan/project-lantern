@@ -33,7 +33,8 @@ export const drawings = [
 ];
 const EDGES = [['stone', 'cornered, chips, unbroken pale line on tops'], ['silt', 'round, crumbs, broken pale line'], ['rubble', 'round stones stick out, broken pale line'],
   ['hard', 'straight, long facets, unbroken pale line'], ['ore', 'the dark socket round any ore, unbroken pale line on tops'], ['frame', 'dead straight, unbroken pale line'], ['wall', 'torn edge of the back wall, no pale line'],
-  ['timber', 'straight, ends of beams stand back in steps, a splinter here and there, unbroken pale line']];
+  ['timber', 'straight, ends of beams stand back in steps, a splinter here and there, unbroken pale line'],
+  ['soil', 'of the painted Meadow: a little round, dark line, crumbs and a thin root here and there, broken pale line on tops. Turf lies over it: `art/first-world/turf`']];
 /** One edge sheet: 4 quarters of a Block x 4 cases x 3 looks, and 4 slopes. The rules of the Lead Programmer for them are in the README. */
 export const QUARTERS = ['tl', 'tr', 'bl', 'br'], CASES = ['outer', 'inner', 'side', 'level'], LOOKS = 3, SLOPES = ['slope-tl', 'slope-tr', 'slope-bl', 'slope-br'];
 export const edgeNames = [...QUARTERS.flatMap(q => CASES.flatMap(c => [1, 2, 3].map(k => `${q}-${c}-${k}`))), ...SLOPES], EDGE_PIECES = edgeNames.length;
@@ -102,15 +103,20 @@ export const stands = [
   s('dinner-bell', 'Dinner bell on its stand: at rest, ringing', '1 x 1', 0.8, 1.1, FOOT, '45, 59', { frames: 2, note: 'Flat triangle, so nobody takes it for the boss' }),
   s('popper', 'Popper, standing', '1 x 1', 0.6, 0.7, FOOT, '51, 59'),
   s('popper-light', 'Popper, lit: its fuse grows shorter', '1 x 1', 0.6, 0.9, FOOT, '51', { own: true, frames: 3 }),
-  s('sign-quiet', 'QUIET, PLEASE. The plate at the Belfry\'s door, without letters', '-', 1.6, 0.9, MIDDLE, '50', { note: 'The game writes the text, for other languages' })
+  s('sign-quiet', 'QUIET, PLEASE. The plate at the Belfry\'s door, without letters', '-', 1.6, 0.9, MIDDLE, '50', { note: 'The game writes the text, for other languages' }),
+  // Of later steps. New ones go to the end: the place in this list is the seed of a thing's chances.
+  s('forge-3', 'Forge 3: the same stove, grown. A bell of bronze stands on its head as the melting pot, in a yoke of brass', '2 x 2', 2.1, 2.2, FOOT, '95', { note: 'Drawn, to be painted' }),
+  s('forge-3-light', 'Its fire, paler and hotter', '2 x 2', 2.1, 2.2, FOOT, '95', { own: true, frames: 3, note: 'Drawn, to be painted' })
 ];
 
 // ---------------------------------------------------------------- (c) Icons. In the order of ItemKind, then what is found
 const ITEMS = `Stone, Rubble, Silt, Timber, BrassOre, Lamp, StrayHand, HardStone, ColdIronOre, FlatStone, CandleWax, BedSpring, LampOil, Lampcap, Scrap, SnipperIron, LeadPipe, SiltPearl, PaperWing, Button, Felt, ThreadWax, BellBronze,
 Workbench, Platform, Springbow, PocketCandle, WalkingKettle, NineSkips, Chest, Door, Table, Chair, Bed, PracticeDummy, Forge2, BrassBar, Glass, Brick, Hook, LampPost, PaperLantern, PearlLamp, SnipperAxe, SnipperHammer, RopeShot, BellPick, Popper, DinnerBell, ScrapPick, Axe`.split(/,\s*/);
+/** Later ones, with their number in ItemKind. */
+const LATER = { MeadowSoil: 67, Hammer: 89, Forge3: 147, ColdIronBar: 148 };
 const WEAPONS = { StreetLamp: '53', LowNote: '53', GrumpyBox: '54', Doorknocker: '54' };
 const dashed = name => name.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase();
-export const icons = [...ITEMS.map((n, i) => ({ name: dashed(n), code: `${n} = ${i + 1}`, tickets: '44' })), ...Object.entries(WEAPONS).map(([n, t]) => ({ name: dashed(n), code: `${n}, no number yet`, tickets: '44, ' + t }))];
+export const icons = [...ITEMS.map((n, i) => ({ name: dashed(n), code: `${n} = ${i + 1}`, tickets: '44' })), ...Object.entries(WEAPONS).map(([n, t]) => ({ name: dashed(n), code: `${n}, no number yet`, tickets: '44, ' + t })), ...Object.entries(LATER).map(([n, i]) => ({ name: dashed(n), code: `${n} = ${i}`, tickets: '95' }))];
 
 // ---------------------------------------------------------------- (d) Mobs: parts that the game turns, as it does for Lantern Spirits
 const m = (name, shows, w, h, tickets, { at = MIDDLE, ...more } = {}) => p(name, shows, w, h, at, tickets, more);

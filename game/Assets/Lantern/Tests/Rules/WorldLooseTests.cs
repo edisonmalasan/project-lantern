@@ -177,7 +177,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1 + 4 + 2, reed.ToGuest.Sent.Last(message => message[0] == 72).Length, "that it is gone, and not where to");
             AssertTheSame(reed);
 
-            host.See(1, new Body(10, 10, 0.8f, 0.8f));
+            reed.Body = new Body(10, 10, 0.8f, 0.8f);
+            host.See(1, reed.Body);
             Play(5);
             Assert.AreEqual(new Spot(10, 10), reed.Guest.Loose[id].Spot);
             AssertTheSame(reed);

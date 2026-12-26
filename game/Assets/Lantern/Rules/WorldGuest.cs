@@ -283,6 +283,11 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        /// <summary>The crafting page for this player where they stand, from what their PC knows. Make it when the page opens
+        /// and after each answer.</summary>
+        public CraftPage CraftingPage(Body player) =>
+            CraftPage.Of(character, Objects.ChestsNear(player), Objects.StationsNear(player));
+
         /// <summary>Makes something. What is missing for it says Crafting.Check, before this is pressed.</summary>
         public Refusal Make(int recipe, Body player)
         {
@@ -416,6 +421,8 @@ namespace Lantern.Rules
             }
             else if (kind == MessageKind.Chunk)
                 TakeChunk(reader);
+            else if (kind == MessageKind.Left)
+                HearLeft(reader);
             else if (kind == MessageKind.Changed)
             {
                 (Spot spot, Block truth) = Messages.ReadAll(reader, r => (Messages.ReadSpot(r), Messages.ReadBlock(r)));
@@ -519,6 +526,21 @@ namespace Lantern.Rules
             {
                 AskAgainFor(chunk);
             }
+        }
+
+        // Unknown ground again. They come back with what is true then.
+        private void HearLeft(BinaryReader reader)
+        {
+            Chunk[] left = Messages.ReadAll(reader, r =>
+            {
+                var chunks = new Chunk[r.ReadUInt16()];
+                for (int i = 0; i < chunks.Length; i++)
+                    chunks[i] = Messages.ReadChunk(r);
+                return chunks;
+            });
+            foreach (Chunk chunk in left)
+                if (World.Contains(chunk.Corner))
+                    Ground.Forget(chunk);
         }
 
         private void TakeObjects(BinaryReader reader)
