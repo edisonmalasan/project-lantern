@@ -1,0 +1,53 @@
+{
+ "name": "stall",
+ "pixelsPerUnit": 160,
+ "width": 1136,
+ "height": 352,
+ "parts": [
+  {
+   "name": "back",
+   "x": 8,
+   "y": 8,
+   "width": 480,
+   "height": 336,
+   "hingeX": 238,
+   "hingeY": 322
+  },
+  {
+   "name": "front",
+   "x": 496,
+   "y": 8,
+   "width": 488,
+   "height": 144,
+   "hingeX": 244,
+   "hingeY": 134
+  },
+  {
+   "name": "roof",
+   "x": 496,
+   "y": 160,
+   "width": 552,
+   "height": 184,
+   "hingeX": 276,
+   "hingeY": 170
+  },
+  {
+   "name": "lamp",
+   "x": 1056,
+   "y": 8,
+   "width": 72,
+   "height": 112,
+   "hingeX": 36,
+   "hingeY": 12
+  },
+  {
+   "name": "flame",
+   "x": 1056,
+   "y": 128,
+   "width": 32,
+   "height": 44,
+   "hingeX": 16,
+   "hingeY": 36
+  }
+ ]
+}

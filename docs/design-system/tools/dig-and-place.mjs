@@ -1,6 +1,7 @@
 // Digging and placing: the moves as data, a check, and the pictures. Plain Node: no Unity, no browser.
 //   node docs/design-system/tools/dig-and-place.mjs            art/dig-and-place.json: the six moves in the form of mask-motion.json, and all other numbers
-//   node docs/design-system/tools/dig-and-place.mjs check      the blow falls at Progress 1, both hands are on the tool, nothing is hidden or near a danger's colour, the game's 14 moves are as they were
+//   node docs/design-system/tools/dig-and-place.mjs check      the blow falls at Progress 1, both hands are on the tool, nothing is hidden or near a danger's colour, the game's 14 moves are as they were, also in mask-motion-next.json, byte for byte
+//   node docs/design-system/tools/dig-and-place.mjs motion     art/mask-motion-next.json: the game's mask-motion.json with the six moves in it, after Hurt. The Lead copies it over the game's own when the C# is written (ticket U10)
 //   node docs/design-system/tools/dig-and-place.mjs picture    pictures/dig-and-place.png: at game size, in full light and in a third of it
 //   node docs/design-system/tools/dig-and-place.mjs moments    pictures/dig-moments.png: each move step by step, and the cracks on every kind of Block
 //   node docs/design-system/tools/dig-and-place.mjs moving     pictures/dig-moving.png: two seconds that move (a PNG with frames, any browser plays it)
@@ -129,11 +130,29 @@ function film(frames, w, h, fps) {
   frames.forEach((d, n) => { const z = pack(d, n ? frames[n - 1] : null); out.push(chunk('fcTL', Buffer.concat([u32(seq++, w, h, 0, 0), Buffer.from([0, 1, 0, fps, 0, n ? 1 : 0])]))); out.push(n ? chunk('fdAT', Buffer.concat([u32(seq++), z])) : chunk('IDAT', z)); }); out.push(chunk('IEND', Buffer.alloc(0))); return Buffer.concat(out);
 }
 
+// ---------------------------------------------------------------- For the game
+const GAMES = join(root, 'game/Assets/Lantern/Resources/Figures/mask-motion.json'), NEXT = join(base, 'art/mask-motion-next.json'), plain = file => readFileSync(file, 'utf8').replaceAll('\r', '');
+/** The game's file as text, with the six moves put behind the last one. Nothing else is written anew, so nothing else can change. */
+async function next() {
+  const { move, motion, digs } = await import('./build-parts.mjs'); if (digs()) return JSON.stringify(motion(), null, 1) + '\n'; const old = plain(GAMES), end = '\n ],\n "gaps": ['; if (old.split(end).length !== 2) throw new Error('mask-motion.json has another form'); const [head, tail] = old.split(end);
+  return head + Object.entries(Dig.CLIPS).map(([n, c]) => ',\n' + JSON.stringify(move(n, c), null, 1).replace(/^/gm, '  ')).join('') + end + tail;
+}
+/** Compares the two files as they lie there, whoever wrote them. */
+async function sameButSix(wrong) {
+  const old = plain(GAMES), now = plain(NEXT); if (JSON.parse(old).moves.length === 20) return now === old ? say('mask-motion-next.json is what the game has now') : wrong('mask-motion-next.json and the game\'s own differ'); const a = JSON.parse(old), b = JSON.parse(now), names = b.moves.map(m => m.name), six = Object.keys(Dig.CLIPS); let from = 0, to = 0; while (from < old.length && old[from] === now[from]) from++; while (to < old.length - from && old.at(-1 - to) === now.at(-1 - to)) to++;
+  if (now !== await next()) wrong('mask-motion-next.json is old: run the script with `motion`'); if (from + to !== old.length) wrong(`mask-motion-next.json changes what the game has, from byte ${from} on`);
+  if (a.moves.length !== 14 || names.join() !== [...a.moves.map(m => m.name), ...six].join()) wrong('the moves are in another order: ' + names); if (JSON.stringify(a.gaps) !== JSON.stringify(b.gaps)) wrong('the move in a gap has changed');
+  // The old moves tell what a move and a key look like: the same names in the same order, lists as long.
+  const form = v => Array.isArray(v) ? v.map(q => typeof q) : typeof v, of = q => JSON.stringify(Object.entries(q).map(([k, v]) => [k, k === 'keys' ? 0 : form(v)])); for (const m of b.moves.slice(14)) { if (of(m) !== of(a.moves[0])) wrong(m.name + ' has another form than the game reads'); for (const k of m.keys) if (of(k) !== of(a.moves[0].keys[0])) wrong(m.name + ': a key has another form than the game reads'); }
+  say(`mask-motion-next.json: ${old.length} bytes as the game has them, ${now.length - old.length} new. ${names.map((n, i) => `${n} ${i}`).slice(13).join(', ')}, then gap ${names.length}`);
+}
+
 // ---------------------------------------------------------------- Check
 async function check() {
   const { motion } = await import('./build-parts.mjs'), bad = [], wrong = t => bad.push(t), rules = f => readFileSync(join(root, 'game/Assets/Lantern/Rules', f), 'utf8'), WHO = Rig.FOUR, DIGS = Object.keys(Dig.CLIPS).filter(n => n.startsWith('dig')), TRY = Array.from({ length: 21 }, (_, i) => i / 20);
   if (JSON.stringify(motion()) !== JSON.stringify(JSON.parse(readFileSync(join(root, 'game/Assets/Lantern/Resources/Figures/mask-motion.json'), 'utf8')))) wrong('the moves the game has would change');
   if (readFileSync(FILE, 'utf8').replaceAll('\r\n', '\n') !== text(await data())) wrong('dig-and-place.json is old: run the script without a word behind it');
+  await sameButSix(wrong);
   // The times, read out of the rules.
   const speeds = n => rules('Digging.cs').match(new RegExp(n + 'Speeds = \\{([^}]*)\\}'))[1].split(',').map(parseFloat), most = +rules('Digging.cs').match(/FastestDigging = ([\d.]+)/)[1], cut = +rules('Gather.cs').match(/axe > 0 \? ([\d.]+) \/ axe/)[1], takes = [];
   for (const kind of ['Loose', 'Firm']) speeds(kind).forEach((v, i) => takes.push([`${kind}, pick ${i + 1}`, 1 / Math.min(v, most)])); takes.push(['Hard, pick 3', 1.5 / speeds('Firm')[2]], ['axe 1', cut], ['axe 2', cut / 2], ['hammer 1', 1 / 3], ['hammer 2', 1 / 6]);
@@ -156,5 +175,5 @@ async function check() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const what = process.argv[2] ?? 'list'; if (what === 'list') { writeFileSync(FILE, text(await data())); say(FILE); } else if (what === 'check') await check(); else if (what === 'picture') picture(); else if (what === 'moments') moments(); else if (what === 'moving') moving(); else say('list, check, picture, moments or moving');
+  const what = process.argv[2] ?? 'list'; if (what === 'list') { writeFileSync(FILE, text(await data())); say(FILE); } else if (what === 'motion') { writeFileSync(NEXT, await next()); say(NEXT); } else if (what === 'check') await check(); else if (what === 'picture') picture(); else if (what === 'moments') moments(); else if (what === 'moving') moving(); else say('list, check, motion, picture, moments or moving');
 }
