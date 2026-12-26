@@ -319,7 +319,7 @@ namespace Lantern.Tests.Rules
             PinOrgan organ = Organ();
             World world = Cellar();
             SetOff(organ, world);
-            var news = new List<PinEvent>(Pass(organ, world, 0.65));
+            var news = new List<PinEvent>(Pass(organ, world, 0.7));
             world[new Spot(5, 1)] = new Block(BlockKind.Stone);
             news.AddRange(Run(organ, world, 1.2));
             float[] stops = Stops(news);

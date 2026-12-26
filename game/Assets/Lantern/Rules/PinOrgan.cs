@@ -47,15 +47,30 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class PinOrgan
     {
-        /// <summary>How far ahead of the muzzle it notices, in Blocks.</summary>
-        public const float Senses = 2;
+        /// <summary>How far ahead of the muzzle it notices, how far a pin flies, in Blocks, and how fast.</summary>
+        public const float Senses = 2, Far = 12, Speed = 16;
+        public const int Pins = 5;
+        /// <summary>How long the red key turns, the time between two pins, and the rest after the last one stopped.</summary>
+        public const double Turns = 0.6, Apart = 0.1, ResetsFor = 2;
+        /// <summary>What a pin takes. Of a player, after Armour, never more than so many hundredths of full health.</summary>
+        public const int ToPlayers = 26, ToMobs = 21, Most = 60;
+
+        /// <summary>When this pin leaves, in seconds after the key began to turn.</summary>
+        public static double FiresAt(int pin) => Turns + pin * Apart;
 
         // So much over the edge of a cell or a body is not in it, as for a shot.
         private const double Hair = CellCast.Hair;
+        // Times that are added up fall short by a hair.
+        private const double Soon = 1e-6;
+        private const int Every = (1 << Pins) - 1;
 
         public readonly Spot At;
         public readonly bool FacesRight;
         private PinPhase phase;
+        private double elapsed, lastStop;
+        // One bit for each pin that flies no more.
+        private int stopped;
+        private readonly HashSet<Guid> hit = new HashSet<Guid>();
 
         public PinOrgan(Spot at, bool facesRight)
         {
@@ -66,7 +81,17 @@ namespace Lantern.Rules
         public PinPhase Phase => phase;
 
         /// <summary>Where the tip of this pin is across the World while it is in the air, else null.</summary>
-        public float? PinAt(int pin) => null;
+        public float? PinAt(int pin) => pin >= 0 && pin < Pins && phase != PinPhase.Idle && Left(pin, elapsed)
+            && (stopped & 1 << pin) == 0
+            ? Across(Math.Min(Far, Math.Max(0, elapsed - FiresAt(pin)) * Speed))
+            : (float?)null;
+
+        private static bool Left(int pin, double time) => time >= FiresAt(pin) - Soon;
+
+        private int Muzzle => At.X + (FacesRight ? 1 : 0);
+
+        // A distance from the muzzle as a place across the World.
+        private float Across(double distance) => (float)(Muzzle + (FacesRight ? distance : -distance));
 
         /// <summary>
         /// Call it in every step with all that is near, with where each was at the step before. Somebody who has just
@@ -75,13 +100,100 @@ namespace Lantern.Rules
         public IReadOnlyList<PinEvent> Passes(World world, double seconds, IReadOnlyList<TrapBody> bodies)
         {
             var news = new List<PinEvent>();
-            if (phase == PinPhase.Idle && SetsOff(bodies))
+            if (!(seconds > 0))
+                return news;
+            // Only what was idle as the step began takes an entry, so that none is saved up.
+            if (phase == PinPhase.Idle)
             {
-                phase = PinPhase.Warning;
-                news.Add(new PinEvent(PinNews.Warns));
+                if (SetsOff(bodies))
+                {
+                    phase = PinPhase.Warning;
+                    news.Add(new PinEvent(PinNews.Warns));
+                }
+                return news;
+            }
+
+            double before = elapsed;
+            elapsed += seconds;
+            for (int pin = 0; pin < Pins; pin++)
+            {
+                if ((stopped & 1 << pin) != 0 || !Left(pin, elapsed))
+                    continue;
+                if (!Left(pin, before))
+                    news.Add(new PinEvent(PinNews.Fires, pin, Muzzle));
+                Fly(world, pin, before, seconds, bodies, news);
+            }
+
+            if (phase == PinPhase.Warning && Left(0, elapsed))
+                phase = PinPhase.Firing;
+            if (phase == PinPhase.Firing && stopped == Every)
+                phase = PinPhase.Resetting;
+            if (phase == PinPhase.Resetting && elapsed >= lastStop + ResetsFor - Soon)
+            {
+                phase = PinPhase.Idle;
+                elapsed = lastStop = 0;
+                stopped = 0;
+                hit.Clear();
             }
             return news;
         }
+
+        // The part of this step in which a pin is in the air, and what it meets on that way.
+        private void Fly(World world, int pin, double before, double seconds, IReadOnlyList<TrapBody> bodies,
+            List<PinEvent> news)
+        {
+            double fired = FiresAt(pin), lands = fired + Far / Speed;
+            double start = Math.Max(before, fired), end = Math.Max(start, Math.Min(elapsed, lands));
+            double from = Math.Min(Far, (start - fired) * Speed), to = Math.Min(Far, (end - fired) * Speed);
+            double startPart = Math.Min(1, Math.Max(0, (start - before) / seconds)),
+                endPart = Math.Min(1, Math.Max(0, (end - before) / seconds));
+
+            double wall = WallAt(world, from, to), met = wall;
+            TrapBody? struck = null;
+            foreach (TrapBody body in bodies)
+            {
+                if (body.Kind != TrapBodyKind.Player && body.Kind != TrapBodyKind.Mob)
+                    continue;
+                InLane was = Lane(body.From), now = Lane(body.To);
+                if (!Meets(InLane.Between(was, now, startPart), InLane.Between(was, now, endPart), from, to, from, to,
+                        Hair, out double part))
+                    continue;
+                double there = from + (to - from) * part;
+                if (there < met || struck == null && there <= met)
+                {
+                    struck = body;
+                    met = there;
+                }
+            }
+
+            if (struck == null && double.IsPositiveInfinity(wall))
+            {
+                if (elapsed < lands - Soon)
+                    return;
+                met = Far;
+            }
+            if (struck is TrapBody whom && hit.Add(whom.Id))
+                news.Add(new PinEvent(PinNews.Hits, pin, who: whom.Id, damage: Takes(whom)));
+            stopped |= 1 << pin;
+            lastStop = Math.Max(lastStop, fired + met / Speed);
+            news.Add(new PinEvent(PinNews.Stops, pin, Across(met)));
+        }
+
+        // How far from the muzzle a solid Block stands in the way, among the ones that the pin comes to now.
+        private double WallAt(World world, double from, double to)
+        {
+            // Not back into the cell of the organ, which may be a hole in a wall.
+            from = Math.Max(from, 2 * Hair);
+            to = Math.Max(from, to);
+            float height = At.Y + 0.5f;
+            CellHit? wall = CellCast.First(world, Across(from), height, Across(to), height, 0, platformsStop: false);
+            return wall is CellHit found ? Math.Abs(found.X - Muzzle) : double.PositiveInfinity;
+        }
+
+        private static int Takes(TrapBody body) => body.Kind == TrapBodyKind.Mob
+            ? ToMobs
+            : Math.Min(Armour.Leaves(ToPlayers, body.ArmourPoints, body.FullHealth, isBoss: false),
+                body.FullHealth * Most / 100);
 
         // Coming in counts, being there does not.
         private bool SetsOff(IReadOnlyList<TrapBody> bodies)
@@ -118,8 +230,7 @@ namespace Lantern.Rules
         private InLane Lane(Body body)
         {
             double left = body.X - body.Width / 2.0, right = body.X + body.Width / 2.0;
-            double muzzle = At.X + (FacesRight ? 1 : 0);
-            return new InLane(FacesRight ? left - muzzle : muzzle - right, FacesRight ? right - muzzle : muzzle - left,
+            return new InLane(FacesRight ? left - Muzzle : Muzzle - right, FacesRight ? right - Muzzle : Muzzle - left,
                 body.Y - body.Height / 2.0, body.Y + body.Height / 2.0);
         }
 
