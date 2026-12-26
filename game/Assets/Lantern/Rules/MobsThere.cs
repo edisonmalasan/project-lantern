@@ -127,6 +127,8 @@ namespace Lantern.Rules
             FromX = fromX;
             FromY = fromY;
             Lasting = lasting;
+            GateGuardsRight = false;
+            GateTurnsSince = 0;
         }
 
         /// <summary>A new one, unhurt. inside is for a Gulp: see GulpInside.Draw.</summary>
