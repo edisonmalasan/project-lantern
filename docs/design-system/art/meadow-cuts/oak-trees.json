@@ -1,5 +1,5 @@
 {
-  "about": "Places are from the foot of the tree, right and up, in Blocks. trunk: from the ground upwards, each piece stands with its pivot on the neck of the one below, moved sideways by shift. boughs lie behind the trunk. leaves: first to last is back to front; back lies behind the wood. sway: degrees to each side round the pivot.",
+  "about": "Places are from the foot of the tree, right and up, in Blocks. trunk: from the ground upwards, each piece stands with its pivot on the neck of the one below, moved sideways by shift. boughs lie behind the trunk; from: cut off at this column of the painting, tip: how large its twigs still are, so that the bough is shorter. leaves: first to last is back to front; back lies behind the wood. sway: degrees to each side round the pivot.",
   "low": {
     "trunk": [
       {"piece": "roots", "wide": 0.7, "high": 0.62},
@@ -54,6 +54,46 @@
       {"piece": "arch", "at": [-1.4, 9.55], "scale": 0.72, "sway": 0.5},
       {"piece": "tip", "at": [3.7, 9.65], "scale": 0.66, "sway": 0.6},
       {"piece": "shelf", "at": [1.1, 10.7], "scale": 0.8, "sway": 0.5}
+    ]
+  },
+  "swing-1": {
+    "trunk": [
+      {"piece": "roots", "wide": 1, "high": 0.8},
+      {"piece": "plain", "wide": 0.85, "high": 0.78, "shift": 0.0396},
+      {"piece": "knotted", "wide": 0.7067, "high": 0.78, "flip": true, "shift": 0.035},
+      {"piece": "fork", "wide": 0.6581, "high": 0.75, "shift": -0.0076}
+    ],
+    "boughs": [
+      {"piece": "hook", "at": [2.75, 6.92], "scale": 0.6, "from": 1140, "tip": 0.3},
+      {"piece": "right", "at": [0.7, 7.85], "scale": 0.6}
+    ],
+    "leaves": [
+      {"piece": "fringe", "at": [-1.9, 8.5], "scale": 0.62, "sway": 0.6, "back": true},
+      {"piece": "wing", "at": [3.9, 8.8], "scale": 0.66, "sway": 0.7, "back": true},
+      {"piece": "fork", "at": [0.8, 9], "scale": 0.72, "sway": 0.5, "back": true},
+      {"piece": "arch", "at": [-1.4, 9.55], "scale": 0.72, "sway": 0.5},
+      {"piece": "tip", "at": [3.7, 9.65], "scale": 0.66, "sway": 0.6},
+      {"piece": "shelf", "at": [1.1, 10.7], "scale": 0.8, "sway": 0.5}
+    ]
+  },
+  "swing-2": {
+    "trunk": [
+      {"piece": "roots", "wide": 0.92, "high": 0.75},
+      {"piece": "plain", "wide": 0.78, "high": 0.75, "shift": 0.0361},
+      {"piece": "knotted", "wide": 0.6553, "high": 0.75, "flip": true, "shift": 0.0334},
+      {"piece": "fork", "wide": 0.6114, "high": 0.75, "shift": -0.0011}
+    ],
+    "boughs": [
+      {"piece": "hook", "at": [2.2, 6.93], "scale": 0.56, "from": 1140, "tip": 0.3},
+      {"piece": "right", "at": [0.57, 7.65], "scale": 0.55}
+    ],
+    "leaves": [
+      {"piece": "fringe", "at": [-2.07, 8.42], "scale": 0.6, "sway": 0.7, "back": true},
+      {"piece": "wing", "at": [3.73, 8.77], "scale": 0.62, "sway": 0.8, "back": true},
+      {"piece": "fork", "at": [0.53, 9.07], "scale": 0.7, "sway": 0.6, "back": true},
+      {"piece": "arch", "at": [-1.47, 9.05], "scale": 0.68, "sway": 0.6},
+      {"piece": "tip", "at": [3.43, 9.25], "scale": 0.62, "sway": 0.7},
+      {"piece": "shelf", "at": [0.83, 10.52], "scale": 0.78, "sway": 0.6}
     ]
   }
 }

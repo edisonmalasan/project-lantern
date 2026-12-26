@@ -9,7 +9,7 @@ import { LIFT, open } from './canvas.mjs';
 import { GROUND as B, QUARTERS, here } from './list.mjs';
 
 /** Letters of the maps here, and which kind lies over which where two meet: the later one over the earlier. */
-export const KINDS = { d: 'rubble', s: 'silt', t: 'timber', '#': 'stone', b: 'brass', h: 'hard', i: 'cold-iron', f: 'frame' }, ORDER = Object.values(KINDS);
+export const KINDS = { d: 'rubble', s: 'silt', e: 'soil', t: 'timber', '#': 'stone', b: 'brass', h: 'hard', i: 'cold-iron', f: 'frame' }, ORDER = Object.values(KINDS);
 /** Letters of the back walls that somebody built. */
 const WALLS = { ',': 'wall-built', ';': 'wall-stone', ':': 'wall-brick', '"': 'wall-glass' }, GLASS = '"';
 const INK = C.ink.map(v => v * 0.8), ABYSS = C.abyss;
@@ -27,9 +27,11 @@ export function walk(wide, high, solid, from) {
 }
 
 /** Brown things would turn green in the blue-green dark, so for them it has no colour. */
-const BROWN = new Set(['silt', 'brass', 'timber']);
+const BROWN = new Set(['silt', 'soil', 'brass', 'timber']);
 const files = new Map();
-export const drawing = name => { if (!files.has(name)) files.set(name, open(join(here, `ground-${name}.png`))); return files.get(name); };
+export const drawing = name => { if (!files.has(name)) files.set(name, name === 'soil' ? earth() : open(join(here, `ground-${name}.png`))); return files.get(name); };
+/** The painted earth of the Meadow: 72.5 pixels for a Block instead of 80. It is seen as bright as its file is. */
+const earth = () => { const f = open(join(here, '../../../design-system/art/meadow-cuts/earth-cuts.png')), k = f.width / (16 * B); return { ...f, at: (x, y, out) => f.at(Math.floor(x * k), Math.floor(y * k), out) }; };
 const small = new Map(), pieceSheet = name => { if (!small.has(name)) { const list = JSON.parse(readFileSync(join(here, name + '.json'), 'utf8')); small.set(name, { picture: readPng(join(here, name + '.png')), per: list.pixelsPerUnit, parts: Object.fromEntries(list.parts.map(p => [p.name, p])) }); } return small.get(name); };
 const FAR = [light('#2d4d56'), light('#3a626b')]; // The far cave behind a hole, above and below: look.md, The view behind.
 const sheets = new Map(), edgeSheet = kind => { if (!sheets.has(kind)) { const file = join(here, 'edge-' + kind); sheets.set(kind, { lines: open(file + '.png'), mask: readPng(file + '-mask.png'), parts: Object.fromEntries(JSON.parse(readFileSync(file + '.json', 'utf8')).parts.map(p => [p.name, p])) }); } return sheets.get(kind); };
@@ -95,8 +97,9 @@ export class Scene {
     }); }));
     for (const [name, x, y] of wallLines) stampBlock('wall', name, x, y, (i, px, py, sx, sy, e) => { hole[i] = Math.max(hole[i], e.mask.data[(sy * e.mask.width + sx) * 4] / 255); });
     const trim = new Float32Array(wallLines.length ? wide * high * 4 : 0); for (const [name, x, y] of wallLines) stampBlock('wall', name, x, y, (i, px, py, sx, sy, e) => { e.lines.at(sx, sy, u); const a = u[3]; for (let k = 0; k < 3; k++) trim[i * 4 + k] += (u[k] - trim[i * 4 + k]) * a; trim[i * 4 + 3] += (1 - trim[i * 4 + 3]) * a; });
+    const open_ = new Map(this.slopes.map(([x, y, corner]) => [y * this.rows[0].length + x, this.at(x, y + (corner[0] === 'b' ? -1 : 1))])); // Behind a slope lies what is behind its open side.
     for (let y = 0; y < high; y++) for (let x = 0; x < wide; x++) {
-      const i = y * wide + x, p = (x + 0.5) / B, v = (y + 0.5) / B, behind = this.at(Math.floor(p), Math.floor(v)), body = much[i]; 
+      const i = y * wide + x, p = (x + 0.5) / B, v = (y + 0.5) / B, behind = open_.get(Math.floor(v) * this.rows[0].length + Math.floor(p)) ?? this.at(Math.floor(p), Math.floor(v)), body = much[i]; 
       if (behind === '~') { if (body < 1 && this.view) { this.view(p, v, c); for (let k = 0; k < 3; k++) rgb[i * 3 + k] = c[k] * (1 - body); } } else if (torn && body < 1 && this.view) { this.view(p, v, c); for (let k = 0; k < 3; k++) rgb[i * 3 + k] = c[k] * (1 - body); } else if (torn && body < 1) for (let k = 0; k < 3; k++) rgb[i * 3 + k] = mix(FAR[0][k], FAR[1][k], smooth(1, 7, v)) * (1 - body);
       if (behind !== '~' && hole[i] > 0 && body < 1) { drawing(WALLS[behind] ?? 'wall').at(x % side, y % side, c); const clear = c[3]; this.shown(p, v, FULL.wall, behind === ',' || behind === ':' ? NONE.brown : NONE.plain, l); const shade = mix(1, 0.26, smooth(0.02, 0.52, shadow(x, y))); const t = trim.length ? trim[i * 4 + 3] : 0; for (let k = 0; k < 3; k++) { if (t) c[k] = mix(c[k], trim[i * 4 + k] / t, t); rgb[i * 3 + k] = mix(rgb[i * 3 + k], c[k] * LIFT * shade * l[k] * (1 - body), hole[i] * clear); } }
       if (body > 0) { const deep = smooth(0.5, this.inside, this.far(p, v)), none = this.shown(p, v, FULL.ground, soft[i] ? NONE.brown : NONE.plain, l); for (let k = 0; k < 3; k++) rgb[i * 3 + k] += mix(paint[i * 3 + k] / body * LIFT * none[k], INK[k], deep) * body; }

@@ -126,8 +126,7 @@ namespace Lantern.Rules
                 || weapon is { } named && !CanUpgrade(recipe, bag, named.Place, named.Seen))
                 return CraftAnswer.Wrong;
 
-            // A chest that is named twice counts once, or its things would be counted twice.
-            Chest[] near = chests.Where(chest => chest != null && !chest.IsGone && !chest.NotForCrafting).Distinct().ToArray();
+            Chest[] near = Usable(chests);
             // Only the station itself grows: a later one does its work, but is it no longer.
             bool grows = recipe.GrowsItsStation;
             ItemKind station = recipe.Station == ItemKind.None
@@ -137,7 +136,8 @@ namespace Lantern.Rules
             int times = int.MaxValue;
             foreach (ItemCount need in recipe.Needs)
             {
-                int have = InBag(bag, need.Kind) + near.Sum(chest => chest.CountOf(need.Kind));
+                (int inBag, int inChests) = Have(bag, near, need.Kind);
+                int have = inBag + inChests;
                 times = Math.Min(times, have / need.Count);
                 if (have < need.Count)
                     missing.Add(new ItemCount(need.Kind, need.Count - have));
@@ -219,6 +219,14 @@ namespace Lantern.Rules
         private static int InBag(Bag bag, ItemKind kind) =>
             Enumerable.Range(0, Bag.Places).Where(place => bag[place].Kind == kind && !bag.IsFavourite(place))
                 .Sum(place => bag[place].Count);
+
+        // The chests from which things are taken. One that is named twice counts once, or its things would be counted twice.
+        internal static Chest[] Usable(IEnumerable<Chest> chests) =>
+            chests.Where(chest => chest != null && !chest.IsGone && !chest.NotForCrafting).Distinct().ToArray();
+
+        // What crafting may use of a kind, in the bag and in those chests.
+        internal static (int InBag, int InChests) Have(Bag bag, Chest[] near, ItemKind kind) =>
+            (InBag(bag, kind), near.Sum(chest => chest.CountOf(kind)));
 
         /// <summary>
         /// Uses up as many as are there, at most so many, from the last place backwards: the rows before the quick

@@ -8,14 +8,14 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | Group | Names | Pictures with all frames |
 |---|---|---|
 | (a) Large drawings | 13 | 13 |
-| (a) Edge sheets | 8 | 416 |
+| (a) Edge sheets | 9 | 468 |
 | (a) Single pieces of ground | 26 | 64 |
-| (b) What stands in the World | 46 | 78 |
-| (c) Icons | 55 | 55 |
+| (b) What stands in the World | 48 | 82 |
+| (c) Icons | 59 | 59 |
 | (d) Six Mobs | 30 | 54 |
 | (f) Weapons and tools in the hand | 32 | 49 |
 | (g) Small signs | 6 | 14 |
-| **All** | **216** | **743** |
+| **All** | **223** | **803** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -114,6 +114,7 @@ A proposal for the Lead Programmer; tried only in the sheet above. `ground-wall-
 | `edge-frame` | Edge of frame: dead straight, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #50 |  |
 | `edge-wall` | Edge of wall: torn edge of the back wall, no pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-timber` | Edge of timber: straight, ends of beams stand back in steps, a splinter here and there, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
+| `edge-soil` | Edge of soil: of the painted Meadow: a little round, dark line, crumbs and a thin root here and there, broken pale line on tops. Turf lies over it: `art/first-world/turf` | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 <!-- /edges -->
 
 ![Tops, slopes, steps and holes of each kind](edges.png)
@@ -127,7 +128,7 @@ A proposal for the Lead Programmer; tried only in the sheet above. `ground-wall-
 5. **The dark crack between two kinds is in the mask:** red (and green) says how much is ground, blue says the same without a dark rim. Where red is full and blue is not, darken the drawing by 0.8. Around ore the rim is broad: that is its socket. Whoever needs only the mask reads red.
 6. **Beside a slope there is no inner corner:** if the neighbour at the side, or above or below, is a slope, use nothing there.
 7. The torn edge of the back wall works the same way, where a wall Block meets one without a wall.
-8. All eight sheets have the same places, so one list serves them all. Keep it so.
+8. All nine sheets have the same places, so one list serves them all. Keep it so.
 9. All lines are drawn after all ground.
 10. The shadow on the back wall is how much ground lies round a place, blurred about a Block wide. Taking the distance to the nearest ground instead gives rays like a star.
 11. Which of the three looks: by the place of the Block, never by chance, so that all PCs show the same.
@@ -228,6 +229,8 @@ The far city behind holes is there already (`Resources/Room`).
 | `popper` | Popper, standing | 1 x 1 | 0.6 x 0.7 | 96 x 112 | foot | 1 | lit | #51 #59 |  |
 | `popper-light` | Popper, lit: its fuse grows shorter | 1 x 1 | 0.6 x 0.9 | 96 x 144 | foot | 3 | own light | #51 |  |
 | `sign-quiet` | QUIET, PLEASE. The plate at the Belfry's door, without letters | - | 1.6 x 0.9 | 256 x 144 | middle | 1 | lit | #50 | The game writes the text, for other languages |
+| `forge-3` | Forge 3: the same stove, grown. A bell of bronze stands on its head as the melting pot, in a yoke of brass | 2 x 2 | 2.1 x 2.2 | 336 x 352 | foot | 1 | lit | #95 | Drawn, to be painted |
+| `forge-3-light` | Its fire, paler and hotter | 2 x 2 | 2.1 x 2.2 | 336 x 352 | foot | 3 | own light | #95 | Drawn, to be painted |
 <!-- /stands -->
 
 `Start` is never seen. The Belfry itself is the arena we have, with the old wall round it.
@@ -239,34 +242,36 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 <!-- icons -->
 | Name | In the code | Ticket | Name | In the code | Ticket |
 |---|---|---|---|---|---|
-| `stone` | Stone = 1 | #44 | `nine-skips` | NineSkips = 29 | #44 |
-| `rubble` | Rubble = 2 | #44 | `chest` | Chest = 30 | #44 |
-| `silt` | Silt = 3 | #44 | `door` | Door = 31 | #44 |
-| `timber` | Timber = 4 | #44 | `table` | Table = 32 | #44 |
-| `brass-ore` | BrassOre = 5 | #44 | `chair` | Chair = 33 | #44 |
-| `lamp` | Lamp = 6 | #44 | `bed` | Bed = 34 | #44 |
-| `stray-hand` | StrayHand = 7 | #44 | `practice-dummy` | PracticeDummy = 35 | #44 |
-| `hard-stone` | HardStone = 8 | #44 | `forge-2` | Forge2 = 36 | #44 |
-| `cold-iron-ore` | ColdIronOre = 9 | #44 | `brass-bar` | BrassBar = 37 | #44 |
-| `flat-stone` | FlatStone = 10 | #44 | `glass` | Glass = 38 | #44 |
-| `candle-wax` | CandleWax = 11 | #44 | `brick` | Brick = 39 | #44 |
-| `bed-spring` | BedSpring = 12 | #44 | `hook` | Hook = 40 | #44 |
-| `lamp-oil` | LampOil = 13 | #44 | `lamp-post` | LampPost = 41 | #44 |
-| `lampcap` | Lampcap = 14 | #44 | `paper-lantern` | PaperLantern = 42 | #44 |
-| `scrap` | Scrap = 15 | #44 | `pearl-lamp` | PearlLamp = 43 | #44 |
-| `snipper-iron` | SnipperIron = 16 | #44 | `snipper-axe` | SnipperAxe = 44 | #44 |
-| `lead-pipe` | LeadPipe = 17 | #44 | `snipper-hammer` | SnipperHammer = 45 | #44 |
-| `silt-pearl` | SiltPearl = 18 | #44 | `rope-shot` | RopeShot = 46 | #44 |
-| `paper-wing` | PaperWing = 19 | #44 | `bell-pick` | BellPick = 47 | #44 |
-| `button` | Button = 20 | #44 | `popper` | Popper = 48 | #44 |
-| `felt` | Felt = 21 | #44 | `dinner-bell` | DinnerBell = 49 | #44 |
-| `thread-wax` | ThreadWax = 22 | #44 | `scrap-pick` | ScrapPick = 50 | #44 |
-| `bell-bronze` | BellBronze = 23 | #44 | `axe` | Axe = 51 | #44 |
-| `workbench` | Workbench = 24 | #44 | `street-lamp` | StreetLamp, no number yet | #44 #53 |
-| `platform` | Platform = 25 | #44 | `low-note` | LowNote, no number yet | #44 #53 |
-| `springbow` | Springbow = 26 | #44 | `grumpy-box` | GrumpyBox, no number yet | #44 #54 |
-| `pocket-candle` | PocketCandle = 27 | #44 | `doorknocker` | Doorknocker, no number yet | #44 #54 |
-| `walking-kettle` | WalkingKettle = 28 | #44 | | | |
+| `stone` | Stone = 1 | #44 | `door` | Door = 31 | #44 |
+| `rubble` | Rubble = 2 | #44 | `table` | Table = 32 | #44 |
+| `silt` | Silt = 3 | #44 | `chair` | Chair = 33 | #44 |
+| `timber` | Timber = 4 | #44 | `bed` | Bed = 34 | #44 |
+| `brass-ore` | BrassOre = 5 | #44 | `practice-dummy` | PracticeDummy = 35 | #44 |
+| `lamp` | Lamp = 6 | #44 | `forge-2` | Forge2 = 36 | #44 |
+| `stray-hand` | StrayHand = 7 | #44 | `brass-bar` | BrassBar = 37 | #44 |
+| `hard-stone` | HardStone = 8 | #44 | `glass` | Glass = 38 | #44 |
+| `cold-iron-ore` | ColdIronOre = 9 | #44 | `brick` | Brick = 39 | #44 |
+| `flat-stone` | FlatStone = 10 | #44 | `hook` | Hook = 40 | #44 |
+| `candle-wax` | CandleWax = 11 | #44 | `lamp-post` | LampPost = 41 | #44 |
+| `bed-spring` | BedSpring = 12 | #44 | `paper-lantern` | PaperLantern = 42 | #44 |
+| `lamp-oil` | LampOil = 13 | #44 | `pearl-lamp` | PearlLamp = 43 | #44 |
+| `lampcap` | Lampcap = 14 | #44 | `snipper-axe` | SnipperAxe = 44 | #44 |
+| `scrap` | Scrap = 15 | #44 | `snipper-hammer` | SnipperHammer = 45 | #44 |
+| `snipper-iron` | SnipperIron = 16 | #44 | `rope-shot` | RopeShot = 46 | #44 |
+| `lead-pipe` | LeadPipe = 17 | #44 | `bell-pick` | BellPick = 47 | #44 |
+| `silt-pearl` | SiltPearl = 18 | #44 | `popper` | Popper = 48 | #44 |
+| `paper-wing` | PaperWing = 19 | #44 | `dinner-bell` | DinnerBell = 49 | #44 |
+| `button` | Button = 20 | #44 | `scrap-pick` | ScrapPick = 50 | #44 |
+| `felt` | Felt = 21 | #44 | `axe` | Axe = 51 | #44 |
+| `thread-wax` | ThreadWax = 22 | #44 | `street-lamp` | StreetLamp, no number yet | #44 #53 |
+| `bell-bronze` | BellBronze = 23 | #44 | `low-note` | LowNote, no number yet | #44 #53 |
+| `workbench` | Workbench = 24 | #44 | `grumpy-box` | GrumpyBox, no number yet | #44 #54 |
+| `platform` | Platform = 25 | #44 | `doorknocker` | Doorknocker, no number yet | #44 #54 |
+| `springbow` | Springbow = 26 | #44 | `meadow-soil` | MeadowSoil = 67 | #95 |
+| `pocket-candle` | PocketCandle = 27 | #44 | `hammer` | Hammer = 89 | #95 |
+| `walking-kettle` | WalkingKettle = 28 | #44 | `forge-3` | Forge3 = 147 | #95 |
+| `nine-skips` | NineSkips = 29 | #44 | `cold-iron-bar` | ColdIronBar = 148 | #95 |
+| `chest` | Chest = 30 | #44 | | | |
 <!-- /icons -->
 
 **Named in [the words of step 1](../../words-step-1.md), but no Item yet,** so not drawn: Glowbud, Siltweed, Seed, Keepsake, Clapper leather, Hammer.
@@ -418,7 +423,7 @@ Made by [small.mjs](small.mjs), sheet `small`. All shine by themselves, so that 
 | `sign-open` | Open: a small open door | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #54 | White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game's, in the free rim |
 | `thread-on-mob` | Where the thread holds a Mob: a knot of it | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #48 | In the thread's own colour. It turns with the thread, which comes from the left |
 | `ping` | Ping: here (a short press), Come, Wait, Help, Look | 0.7 x 0.8 | 112 x 128 | foot | 5 | own light | #55 | 0,0 is its tip, on the thing meant. The game writes the word beside it, with the lamp of whoever pings |
-| `friend-arrow` | Arrow to a friend, at the edge of the screen | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #55 | Points to the right; the game turns it and lays the friend's mask with its fire, upright, in its middle: `sign-<who>` from `Resources/Hud`, 0.37 wide, which is 24 pixels of drawing |
+| `friend-arrow` | Arrow to a friend, at the edge of the screen | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #55 | Points to the right; the game turns it and lays the friend's lamp, upright, in its middle |
 | `rarity-mark` | On a dropped thing, where the frame is too small: Ticking, Chiming, Striking, Midnight, Thirteenth | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 | Still has none: it just lies there |
 <!-- /signs -->
 

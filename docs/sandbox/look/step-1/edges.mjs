@@ -11,7 +11,7 @@ import { Canvas, sheet } from './canvas.mjs';
 import { pebble } from './ground.mjs';
 import { CASES, GROUND as B, LOOKS, QUARTERS, SLOPES, edges, here } from './list.mjs';
 
-const OVER = 2 / B, INK = C.abyss.map(v => v * 0.8), EDGE = WHITE_EDGE.map(v => v * 0.62), SPLINTER = light('#605a4b');
+const OVER = 2 / B, INK = C.abyss.map(v => v * 0.8), EDGE = WHITE_EDGE.map(v => v * 0.62), SPLINTER = light('#605a4b'), EARTH_PALE = light('#b08a63').map(v => v * 0.5), EARTH = light('#4d3524').map(v => v * 0.5), ROOT = light('#93705a').map(v => v * 0.5);
 // top, side: how far the edge may wander inwards. rest: where it stands at its ends on a side. corner: how much of a corner is gone. fill: how much of an inner corner is filled. soft: round, not chipped.
 // line: how thick the pale line on tops is. crack: how broad the dark rim is where it lies on softer ground.
 const KIND = {
@@ -22,7 +22,8 @@ const KIND = {
   ore: { top: 0.03, side: 0.07, rest: 0.02, corner: 0.12, fill: 0.05, line: 0.058, crack: 0.085 },
   frame: { top: 0, side: 0, rest: 0, corner: 0.025, fill: 0, line: 0.05, crack: 0.04 },
   wall: { rest: 0.24, soft: true, crack: 0 }, // Nobody stands on it, so it need not be exact: see torn().
-  timber: { top: 0.022, side: 0.08, rest: 0.02, corner: 0.05, fill: 0, beam: true, line: 0.055, crack: 0.04 }
+  timber: { top: 0.022, side: 0.08, rest: 0.02, corner: 0.05, fill: 0, beam: true, line: 0.055, crack: 0.04 },
+  soil: { top: 0.03, side: 0.085, rest: 0.02, corner: 0.12, fill: 0.1, soft: true, crack: 0.03 } // New ones go to the end: the place in this list is the seed of a kind's chances.
 };
 /** An edge from 0 to long: how far inwards it lies along the way. It rests at both ends. */
 function wander(kind, long, rest, most, h) {
@@ -107,6 +108,14 @@ function piece(kind, name) {
     const level = what === 'outer' ? fine.slice(fine.findIndex(p => p[1] < 0.17)) : fine;
     if (high && what !== 'side' && what !== 'inner') for (let i = 0, at = 0.02 + 0.06 * h(1); at < 0.98 && i < 9; i++) { const long = (whole ? 0.06 : 0.14) + 0.16 * h(170 + i), part = level.slice(Math.floor(at * level.length), Math.ceil(Math.min(0.99, at + long) * level.length)); if (part.length > 1) lay(paper.line(all(part.map(p => inwards(p, 0.022))), t => 0.042 * Math.sin(Math.PI * clamp(t, 0.06, 0.94)) ** 0.4), UMBER_PALE, 0.9); at += long + 0.05 + 0.1 * h(180 + i); }
     else if (what !== 'inner') for (let i = 0; i < (whole ? 9 : 4); i++) { if (h(190 + i) < (what === 'side' ? 0.6 : 0.25)) continue; const p = inwards(hold(fine, 0.1 + 0.8 * h(200 + i)), -0.015 - 0.055 * h(210 + i)), r = 0.012 + 0.024 * h(220 + i) ** 2; paper.lay(paper.dot(...to(p), r + 0.008), INK, 0.6).lay(paper.dot(...to(p), r), blend(UMBER_DARK, UMBER_PALE, 0.2 + 0.7 * h(230 + i))); }
+  }
+  if (kind === 'soil') { // The painted earth has its own dark line outside and a pale one on what one stands on. Where turf lies, it covers both.
+    if (what !== 'inner') lay(paper.line(all(what === 'level' ? [[-0.1, line[0][1]], ...fine, [0.6, last[1]]] : fine), t => 0.04), INK, 0.85);
+    const level = what === 'outer' ? fine.slice(fine.findIndex(p => p[1] < 0.1)) : fine;
+    if (high && what !== 'side' && what !== 'inner') for (let i = 0, at = 0.02 + 0.05 * h(1); at < 0.98 && i < 9; i++) { const long = (whole ? 0.1 : 0.2) + 0.2 * h(170 + i), part = level.slice(Math.floor(at * level.length), Math.ceil(Math.min(0.99, at + long) * level.length)); if (part.length > 1) lay(paper.line(all(part.map(p => inwards(p, 0.036))), t => 0.034 * Math.sin(Math.PI * clamp(t, 0.06, 0.94)) ** 0.4), EARTH_PALE, 0.85); at += long + 0.04 + 0.08 * h(180 + i); }
+    // A few crumbs, and at one look in three a thin root that looks out of a side or a ceiling. Only one: a row of points is the sign of a Slam.
+    if (what !== 'inner' && (what === 'side' || !high)) { for (let i = 0; i < 2; i++) { if (h(190 + i) < 0.5) continue; const p = inwards(hold(fine, 0.15 + 0.7 * h(200 + i)), -0.01 - 0.03 * h(210 + i)), r = 0.012 + 0.016 * h(220 + i); paper.lay(paper.dot(...to(p), r + 0.009), INK, 0.7).lay(paper.dot(...to(p), r), EARTH); }
+      if (look === '2' && what !== 'outer') { const p = hold(fine, 0.4 + 0.2 * h(160)), out = 0.09 + 0.05 * h(161), a = inwards(p, 0.03), c = inwards(p, -out); c[what === 'side' ? 1 : 0] += (what === 'side' && flipY ? -1 : 1) * 0.05; const root = curve([a, inwards(p, -out * 0.4), c], 5); paper.lay(paper.line(all(root), t => 0.04 * (1 - 0.6 * t)), INK, 0.8).lay(paper.line(all(root), t => 0.02 * (1 - 0.7 * t) + 0.004), ROOT); } }
   }
   if (kind === 'rubble' && what !== 'inner') {
     // One or two large stones that belong to the body, and small ones between them. All reach the true top, so that nobody floats.
