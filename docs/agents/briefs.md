@@ -1,164 +1,86 @@
-# Briefs: what each idle role is sent when its line comes up
+# Briefs: ready to send in queue order
 
-Kept by the **Assistant Producer**, together with [the queue](roster.md). Each brief is ready to send as it stands, with the common part below. Listed in the order of "Who comes next" in [STATE.md](../STATE.md). When a brief's work is merged, it is deleted here.
+Kept by the **Assistant Producer** with [roster.md](roster.md). Finished/merged briefs are deleted. Each brief below stands alone and is at most 25 lines.
 
-## The common part, for everybody
+## a. Lead Programmer: 3S.1, four-connections test (round one)
 
-- Read `CLAUDE.md`, [STATE.md](../STATE.md) and the files your brief names. Use the words of `GLOSSARY.md`.
-- Work in your own worktree, on the named branch from `origin/next-playtest`. Never in somebody else's.
-- **Push after every small step.** Sheets and pictures only: `[skip ci]` in the message.
-- **No Unity, no `dotnet`, no helpers of your own.** One heavy script at a time: the PC has 8 GB, and others are working.
-- The repository is public: nothing private in it, no names of people, no keys.
-- `docs/design.md` and [the decisions](../decisions.md) stand. Something missing or in conflict: write it down as a question with an owner, take the smallest sensible way, and go on.
-- You do not merge. At the end tell the Producer and the Assistant Producer: branch, commit, what is left open. Then end your turn, so that the next role can start.
+- **Branch & base:** `feat/four-places-test` (lowercase words) from `origin/merge/shop-counter` (`f12662e7`).
+- **Sources:** [step-3.md](../sandbox/step-3.md) (§3 row `3S`, §4 "Start without any step 2 branch" & Round 1), [step-3-numbers.md](../sandbox/step-3-numbers.md) ("Which tests need numbers", "Shared checks" `3S.2–3`), [technical-plan.md](../sandbox/technical-plan.md#four-players-in-four-places), [STATE.md](../STATE.md).
+- **Build (test only):** add rule tests with one Host and three Guests in separate places on existing ground; each changes a different Block. Run at 150 ms round trip and 2% loss in both orders, leave/rejoin, and compare all four views after rejoining. Start with a failing test and confirm planted/broken assertions fail.
+- **Numbers:** keep `merge/shop-counter`'s `Messages.Version` 49 and World file 14; if any new Item, message or version number is needed, **ask the Producer**.
+- **Do not do:** no new runtime code, no `3S.2` live neighbourhood filter, no `#26` load/scale claim, no edits to shop/paint/Crumb files.
+- **Reviewed by:** QA Tester.
+- **Standing rules:** no Unity, no `dotnet` on this PC; run rule tests on GitHub (`gh workflow run rules.yml --ref <branch> -f only=<Filter>`); never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
 
-## 1. Artist and Animator: the four masks in motion and parts
+## b. Extra worker: 3f.1, Orchard spreading rules (round one)
 
-**Status (2026-12-26, 09:28):** **Art Director PASS (drawn art) + Lead Programmer PASS (sheets & motion)** on `art/masks-parts` (`cb906123`, `[skip ci]`, clean trial merge). Artist is doing one small mend (Reed's hand under a ceiling) and Lead Programmer is building the C# reader (`feat/mask-figures`); **merge both together** so mask badges match figures. Open for in-game/Unity check: flame flicker, bright-sky HUD text, `check-csharp.mjs` (needs `dotnet`), `game-*` pictures. Kept here until merged.
+- **Branch & base:** `feat/orchard-spread` (lowercase words — never `3f`, which clashes with `3F` on Windows) from `origin/next-playtest`.
+- **Sources:** [step-3.md](../sandbox/step-3.md) (§3 row `3f`, §4 Round 1 & "One writer at a time"), [step-3-numbers.md](../sandbox/step-3-numbers.md#3f--crumble), [living-world.md](../sandbox/living-world.md#3-spreading-and-cleaning), `game/Assets/Lantern/Rules/Block.cs`, `BlockType.cs`, [STATE.md](../STATE.md).
+- **Build:** put Crumble spreading in its own standalone rules file + tests (tests first). Advance marked natural ground one 30 s tick (29.99 vs 30.00): 1 in 40 per sick Spot using seed + saved tick number, snapshot in row-then-column order, pick one unclaimed eligible natural neighbour within Chebyshev 1–3 (no second generation same tick). Cover every eligible and never-turn `BlockKind` (bare and `IsPlaced`), Base, lit lamp 12 vs 13, and 2- vs 3-Block wall/gap. Add a breaks list for counting.
+- **Numbers:** no Item, message or save version changed in this standalone file; for any new number when wiring later, **ask the Producer**.
+- **Do not do:** do not touch `WorldHost.Tick`, `SaveFile`, `Messages`, `Block.cs` or `feat/forge-3`; no offline ticks, no Tuning bell (`3f.3–4`), no Luck or Turning Point stripe.
+- **Reviewed by:** QA Tester, Lead Programmer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
 
-**Branch:** `art/masks-parts`. **Reviewed by:** Art Director (pictures), Lead Programmer (exported parts).
+## c. Extra worker (Nobody Home): #93 slice 5, furnishing clocks
 
-**Read:** [style.md](../design-system/style.md) (especially [the reuse verdict](../design-system/style.md#verdict-on-existing-art)), [new-heads.md](../design-system/new-heads.md#sheet-2-verdict), [pictures/meadow-style.md](../design-system/pictures/meadow-style.md), and the art scripts in `docs/design-system/`.
+- **Branch & base:** `feat/nobody-furnish` from `origin/next-playtest` (`#93` slices 1–4 are merged there at Messages 48, World file 13).
+- **Sources:** [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md) (§5 "Furnishing: three clocks, one after another", "Host, Guests and saves"), [crooked-house.md](../sandbox/crooked-house.md#when-the-door-shuts), [STATE.md](../STATE.md) ("For later slices").
+- **Build:** tests first, then implement the three sequential 10 s furnishing clocks (`IsRoomLight`, `IsRoomTable`, `IsRoomChair` from `#90`), Gust tipping and resumed-slide checks, 2-Block floor guard light (`S1`), bar signs (`S2`), Boss Parts for glow/counted/tipped (no glow restart on repeated updates), and all §5 planted mistakes. Also fold in **QA's two Cough test notes from `STATE.md`**: `WorldNobodyCoughTests.cs:97` (let a moment pass before the repeated stop so it reaches the Host) and `:34` (wait until every PC has the Cough).
+- **Numbers:** reuse existing Boss Part messages; for any new `Messages.Version` or part kind number, **ask the Producer**.
+- **Do not do:** no Fetch or chair/Sit (slice 6), no house conversion/House furniture/Latchkey (slices 7–8), no Unity/screen code.
+- **Reviewed by:** QA Tester, Lead Programmer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
 
-**Visual direction is settled and merged:** [decision 74](../decisions.md) and the Long Meadow trial (`pictures/meadow-style-day.png`, `-night.png`) are the look for the whole game. Apply the **Script** rules of `style.md` and the trial verdict's refinements as you go: livelier varied outer ink on figures, a clearer clock mask for Wick, a broad bronze blade that does not read like a carrot, drop metal bevels, unite fire tongues around one core with a heavier dark side on the flame, give coat folds one joined dark and hands one light plane, simplify Ghost smoke, and quiet heavy HUD borders.
+## d. Extra worker (Shop): #94 slice 3, the swap
 
-**What to make** (paths start in `docs/design-system/`; push each step separately):
+- **Branch & base:** `feat/shop-swap` from `origin/merge/shop-counter` (`f12662e7`, Messages 49, World file 14).
+- **Sources:** [ticket-shop.md](../sandbox/ticket-shop.md) (§4 "The swap", §7 "Who decides", "Slice 3: the swap"), [STATE.md](../STATE.md) ("Joined and waiting", "For later slices").
+- **Build:** tests first, then implement the Swap action of `Shop` (3 of one non-boss, non-Quest `ItemGroup.Material` from one bag slot → 1 of another same-or-lower-stage material in `SavedCharacter.Known`; take 3 first so a full bag fits; no coins or "Just sold" row; cover Host's own player and Guest). Also apply **both slice-3 notes in `STATE.md`**: (1) a sale asks again who stands there (today only opening does), and (2) reuse `Bag.Holds`, do not write it a second time. Add planted mistakes to the shop list.
+- **Numbers:** `Messages.Version` 49, World file 14, `KnownKinds` 5 (`STATE.md`); reuse the existing shop message numbers already on `merge/shop-counter`, and if any new message, refusal or version number is needed, **ask the Producer**.
+- **Do not do:** no Take back / 60 s close timers (slice 4), no live Crumb seam (slice 5), no dish of the day (slice 6, step 4), no screen/Unity code.
+- **Reviewed by:** QA Tester, Lead Programmer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
 
-1. **Show motion first.** Use `art/mask-art.js`, `art/lantern-art.js`, `art/lantern-motion.js` and `tools/moving.mjs` for `pictures/heads-moves.png` at 77 px/Block, scale 0.8. Run into a swing and release, facing both ways. Keep the open hand clear of the blade and the raised fist clear of the mask. Show Reed passing under 2, 1.5 and 1 Block, fire ducking fast and rising slowly, Glim crossing a Toll, a hit, the last flame, and a Ghost reviving eyes last. Get the Art Director's look before cutting parts.
-2. **Export all four.** In `art/lantern-rig.js` and `tools/build-parts.mjs`, replace the lamp parts with separate tongues and outlines, mask, five eye pairs, three hand shapes, and the Ghost's smoke and ember. Run `node tools/build-parts.mjs wick reed tallow glim`. Check each PNG, JSON, `motion.json` and new `.meta` files in `game/Assets/Lantern/Resources/Figures`. Record sheet sizes and peak simultaneous parts for the Lead. Show four tongues and the cheaper three without sparks or glow; show `Hand`, `Heart` and the ember. Only if solid ground cuts the line from body centre to hand does the drawn thread start where that line leaves the box.
-3. **Health and signs.** Update `art/hud.js` and `playerHud` in `art/world-art.js`. Run `node tools/build-hud.mjs` for `Resources/Hud`. Keep the `lamp-*` and `lamp-out-*` names and the five cradles. Show all four badges alive and as Ghosts at 84 × 112 in `pictures/hud.png`. In `docs/sandbox/look/step-1/show.mjs` check the upright mask and flame as one shape at 24 px inside `friend-arrow`.
-4. **Replace the old drawings.** Follow [the component and picture list](../design-system/new-heads.md#after-that-everything-that-still-shows-a-lamp-head). Update `art/stage.js` and the affected `components/*/preview.html` and `README.md` files. Run `node tools/build.mjs` then `node tools/build-pictures.mjs` (including `four.png`). Leave `game-*`, `look.mjs`, `check-csharp.mjs` and C# to the Lead when Unity can read the new parts.
+## e. Extra worker (Crumb's room): #92, 2G-5 Return
 
-**Done when** the moving picture and rebuilt drawings pass at game size, `node tools/check-colours.mjs` passes, `new-heads.md` records the commands, counts, eye sizes (at least 5 × 3), roof clearances, hand visibility through the swing and nearest danger colours (Wick to Snare at least 12), and the branch is handed off to the Art Director and Lead Programmer.
+- **Branch & base:** `feat/crumb-return` from `origin/merge/crumb-room-2` (`a89a6bc7`, Messages 48, World file 13 — ask the Producer if basing on `merge/shop-counter` instead).
+- **Sources:** [ticket-crumb.md](../sandbox/ticket-crumb.md) ("A home for one" — Falling, What can make a Resident fall, When a boss wakes; "Across PCs and a save"; "Slices and proofs" row `2G-5 · Return`), [STATE.md](../STATE.md) ("For later slices").
+- **Build:** tests first, then implement attack immunity (empty attack list), ground-only falls (trapped in solid / below World), boss-wake *sent home* event (no fall, no Bright wait; Host and Guest hear *sent home* once, never on late join or delayed step), Bright return + persisted pending return/legacy restoration across saves, and a pretend-busy customer delaying moves. Also apply **`STATE.md`'s 2G-5 note**: a Resident walking in a doorway when shutters close must be sent home first. Add planted mistakes for `2G-5`.
+- **Numbers:** reuse `2G`'s Resident message and World save section; for any new message flag, version or Item number, **ask the Producer**.
+- **Do not do:** no dependency on the shop implementation (`2H` slice 5 connects `Shops.IsBusy`), no step-5 Resident combat, no Unity code.
+- **Reviewed by:** QA Tester, Lead Programmer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
 
-## 2. Game Designer: the spec and tickets of step 3
+## f. Game Designer: step 4 spec scope and open questions
 
-**Status (2026-12-26, 09:10):**
-- **`docs/step-3` (`1a67efde`):** **Lead Programmer PASS, QA FAIL on 5 slices** (Boiler Suit, coloured light, map, three City rooms, Tuning bell — Game Designer mends next; first starts `3C.1` and `3F.1` can be tested as they are).
-- **`docs/step-3-numbers` (`e6ef4cbd`, from `1a67efde`, 10 commits `[skip ci]`):** **Producer approved all trial values** (2026-12-26, including the 16 boss cards of Q5; stay marked as trial until played). Kept here until merged.
+- **Branch & base:** `docs/step-4-questions` from `origin/next-playtest` (docs only, `[skip ci]`).
+- **Sources:** [roadmap.md](../sandbox/roadmap.md) ("The steps" rows `4a Water` & `4b The other evil`, "What comes beside the lands", "Where each feature begins"), [liquids.md](../sandbox/liquids.md) (§1–§5), [step-3.md](../sandbox/step-3.md) (§1 "Not in step 3" & structure), [lands.md](../sandbox/lands.md), [bosses-and-their-weapons.md](../sandbox/bosses-and-their-weapons.md), [crafting-and-home.md](../sandbox/crafting-and-home.md), [gear-and-growing.md](../sandbox/gear-and-growing.md), [living-world.md](../sandbox/living-world.md).
+- **Build:** write `docs/sandbox/step-4-questions.md` stating what of step 4 (`4a` flowing water, Two Shores, Big Green, Cisterns, swimming/air/fishing/crops/Skim, Lost Property, Carried Queen, Sixty of Us; `4b` Throat, Locked Library, Lost Coat, blue copper, Forge 4, Tunings, saved sets, dyes, notebook, Gentle/Steady Hand) can already be written as a rules spec vs what waits for step 3 / `#26`. Put the **open questions first**, each with a concise recommendation for the Producer's decision.
+- **Numbers:** keep all proposed liquid/boss/item numbers marked as paper trials; for any new Item, message or version number, **ask the Producer**.
+- **Do not do:** do not write the full step 4 ticket tables or unapproved boss/weapon cards before the Producer decides the open questions; do not alter `design.md` or decision 75; run docs link check.
+- **Reviewed by:** Producer (decisions first), then Lead Programmer and QA Tester.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]` (no `-f only` needed); never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit and open questions to Producer and Assistant Producer, then end your turn.
 
-**Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
+## g. UI/UX Designer: masks in step 2 and 3 wireframes
 
-**Read:** [step-2.md](../sandbox/step-2.md) (match its exact structure), [roadmap.md](../sandbox/roadmap.md) (step 3: *"A full Small World, 2000 × 600, with a map, better metal and the first evil"*), [lands.md](../sandbox/lands.md) (Bad Orchard, Lampcaps, *Leaf Deep*, Wheelhouse), [bosses-and-their-weapons.md](../sandbox/bosses-and-their-weapons.md) (**The Last Bite**, Tall Goodnight, Neverback, Wrong Way Up, Old Rustle, plus the four step-2 mini bosses that get their fights from step 3), [living-world.md](../sandbox/living-world.md), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, cold iron, spare wicks, 4th slot, potions), [mob-numbers.md](../sandbox/mob-numbers.md), [coverage-user-list.md](../sandbox/coverage-user-list.md), and [terraria-features.md](../research/terraria-features.md) (present in the repo).
+- **Branch & base:** `docs/wireframes-masks` from `origin/next-playtest` (docs/pictures only, `[skip ci]`).
+- **Sources:** [screens-two.md](../sandbox/screens-two.md#the-face-how-the-game-shows-who-somebody-is), [screens-three.md](../sandbox/screens-three.md#checking-the-drawings), `docs/sandbox/look/wire.mjs` (line 32 `player`), `docs/sandbox/look/step-3/screen.mjs` (lines 25–33 `face`), `play.mjs` (`figure`), merged masks in `docs/design-system/art/mask-art.js` and `game/Assets/Lantern/Resources/Hud/` (`sign-*.png`, `lamp-*.png`).
+- **Pictures still showing lamp heads (35 referenced, 37 PNGs on disk):**
+  - Step 2 (`screens-two.md`, 20 via `wire.mjs`): `look/ask-crumb/` (`balloon-1280`, `balloon-1920`, `card-1920`), `look/home/` (`door-shuts-1920`, `fetch-1920`, `moving-in-1280`, `outside-1280`, `won-1920`), `look/peg/` (`bun-friend-1280`, `bun-given-1920`, `bun-taken-1920`, `door-1280`, `door-told-1920`, `shop-1920`; check extra `bun-taken-1280`, `shop-1280`), `look/postman/` (`address-1280`, `bat-1920`, `carried-1920`, `chest-1920`, `dropped-1280`, `friend-1280`).
+  - Step 3 (`screens-three.md`, all 15 via `step-3/screen.mjs` & `play.mjs`): `map-1920`, `lamp-1280`, `travel-1280`, `swap-1920`, `looks-1280`, `effects-1920`, `third-1280`, `shelf-1280`, `shelf-take-1280`, `letter-1920`, `shop-1280`, `offer-1280`, `active-1920`, `reminder-1280`, `reward-1280`.
+- **Build:** update the shared badge/face/figure helpers to the merged masks, regenerate all 35 wireframes, verify `python tools/screens_check.py` = 0 faults and OKLab × 100 ≥ 8 from danger (greyscale text).
+- **Numbers:** no Item, message or version numbers touched; if any text/key changes, **ask the Producer**.
+- **Do not do:** do not touch `game/Assets/`, `docs/design-system/pictures/game-*`, or screen rules/copy; leave no browser/server running.
+- **Reviewed by:** Art Director (mask match & danger distance), Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs/pictures only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit and checks to Producer and Assistant Producer, then end your turn.
 
-**What to make:** `docs/sandbox/step-3.md`, built just like `step-2.md`, holding no unapproved new design (every rule linked to its sheet):
+## h. Writer Designer: remaining words, 113 step-3 lines, and four traps
 
-1. **What you can do after step 3** — ending when *"four friends can each go their own way"* in a 2000 × 600 Small World, plus an explicit **Not in step 3** list.
-2. **Open questions** — anything the sheets leave ambiguous or in conflict, each with an owner and a smallest sensible default.
-3. **The tickets** — split into lands/bosses and World/life/gear, each with: what you can do afterwards, `Needs`, the rules-without-Unity part, whether rules can start now, and a clear cut order if step 3 runs long (noting our own land *Leaf Deep* is optional for the main road). Include: 2000 × 600 Small World, Bad Orchard + spreading, Lampcaps, *Leaf Deep*, Sunk City Wheelhouse, cold iron & Forge 3, **The Last Bite**, Tall Goodnight, Neverback, the map, Accessories, potions, Dot & Quests, happiness & great lamps, five traps, moon dial & full Event bar, spare wicks & 4th slot, four players in four places, and step 3 weapons/Armour/furniture.
-4. **The order** for two to four programmers (non-clashing rows and shared-file rules) and **what could be wasted work** if step 1/2 playtests or `#26` change movement or Host load.
-5. **Checked against the user's list** — every line of `coverage-user-list.md` / `terraria-features.md` that belongs to step 3 mapped to a ticket, and any step-3 feature missing a line flagged for QA.
-
-**Done when** `docs/sandbox/step-3.md` has every section above, every link resolves, no step-3 row of `roadmap.md` or `coverage-user-list.md` is missed, and the branch is pushed for the Lead Programmer and QA to review.
-
-### Then: mend the plan of step 3 after the Lead's FAIL
-
-**Status (2026-12-26, 08:49):** **Lead Programmer PASS** at `1a67efde` — waiting for QA testability review.
-
-**Branch:** `docs/step-3`, from its tip (3ec5fe36 or later: the Producer has changed section 2). **Reviewed by:** Lead Programmer (only the difference), then QA (whether every ticket can be tested). The line numbers are those of 3ec5fe36, `docs/sandbox/step-3.md`.
-
-**Blocks the merge:**
-
-1. **A circle** (lines 68, 71, 73, 93, 132–135): the Orchard, Lampcaps and Leaf Deep wait for all of 3D, and 3D.6 waits for those lands. Put 3D.1–5 first, then each land's weather with its land.
-2. **3H before its own need** (lines 90, 97, 132–134): 3H.1 stands apart; what depends on 3A.2 comes after it.
-3. **One chest given out twice** (lines 90, 106): 3A.5 and the 3Q that belongs to it are one branch, with one owner for each chest.
-4. **3A.2 is too large** (line 90): the Dark Square with its wick is one slice; the rare finds and the check that twelve flames can be reached are others.
-
-**In the same go:**
-
-5. The four first starts are right. Say with them: 3S.1 is a test only, with a Host and three Guests; 3f.1 is on marked stone, 3F.1 with the forge and materials there are, 3C.1 in a test cellar; 3f.1 and 3C.1 have rules files of their own, and calls in the Host are queued.
-6. Shared files (lines 142–146): add `Prices` and `PricesTests` beside `Item`; the common clock, `WorldHost.Tick`, and the tests of saves and messages.
-7. Branch names in words: `3f` and `3F` differ only in the case, and Windows takes them for one.
-8. What is measured (lines 154–157): 32 KB/s of Chunks for each Guest inside the 40 KB/s while loading (`technical-plan.md:56`); reversed digs side by side, and agreement one second after the last dig (`technical-plan.md:134`); a person's verdict on whether digging feels instant; both kinds of collider in the same run (`technical-plan.md:28`). Four separate 5 × 5 areas do not fit into 400 × 120: use made-up areas or a larger test World. Times for saving and loading are written down, with no limit made up.
-
-## 3. Level Designer: the places of step 3
-
-**Status (2026-12-26, 09:10):** **Game Designer paper review PASS + QA route fixes** on `docs/places-step-3` (`23327eee`, containing Game Designer's `9540b9f8..29a6f36c` closing all GD questions and Level Designer's mends for QA's FAIL on `53292b1b`). **Waiting for:** QA re-check, then Lead Programmer review (`#26` movement checks remain). Kept here until merged.
-
-**Branch:** `docs/places-step-3`. **Reviewed by:** Game Designer, Lead Programmer.
-
-**Read:** [lands-fit.md](../sandbox/lands-fit.md) (already settled the 2000 × 600 Small World layout: widths, depth bands, ground at row 420, dry basins for Low Fires — build on it, do not redo it), [lands.md](../sandbox/lands.md) (Bad Orchard, Lampcaps, *Leaf Deep*), [boss-rooms.md](../sandbox/boss-rooms.md), [boss-fights.md](../sandbox/boss-fights.md), [bosses-and-their-weapons.md](../sandbox/bosses-and-their-weapons.md), [ticket-lands-places.md](../sandbox/ticket-lands-places.md), [crooked-house.md](../sandbox/crooked-house.md), and [roadmap.md](../sandbox/roadmap.md) (step 3).
-
-**What to make:** `docs/sandbox/places-step-3.md` (with ASCII drawings, exact column/row tables, and World-maker checks exact enough to become rule tests, as in `ticket-lands-places.md` and `crooked-house.md`):
-
-1. **The 2000 × 600 Small World layout** — exact column bands (including mirroring), ground at row 420, underground/Caverns/Low Fires transitions, dry basins reserved for step 6 molten rock, and the Sunk City **Wheelhouse** placement under the Meadow.
-2. **Bad Orchard (190 columns, evil 1)** — surface orchard layout, soft ground pockets, wasp holes, **The Last Bite**'s apple hall (about 44 × 30, entry shaft, safe fighting ledges, hooks), spreading buffer distance from the Meadow and Whitewood, and shrines/orbs.
-3. **Lampcaps (in Caverns, rows 70–299)** — glowing mushroom caverns, bouncing cap spacing and ceiling clearances, natural caves vs player-planted surface caps, and connections to the Caverns road.
-4. **Leaf Deep (220 columns, our own land)** — deep-leaf surface hollows, protruding roofs/chimneys/treetops, underground leaf tunnels and cellars, **Old Rustle**'s open leaf floor (≥ 40 columns), and **Wrong Way Up**'s arena (about 54 × 30) plus the tree room left behind after the win.
-5. **Step 3 world places & checks** — five trap layouts (how each is spotted and avoided), shrines and signposts, **Tall Goodnight** and **Neverback**'s fighting spaces where not already fixed, and a Python-verified check of all drawings/clearances (no `dotnet`, no Unity).
-
-**Done when** every drawing is checked by script, every choice has exact measurements ready for tests, and every open question names an owner.
-
-## 5. Art Director and Designer: first repainting of the Long Meadow
-
-**Status (2026-12-26, 09:28):** **Done (all 3 `Repaint` sheets PASS as cut), unmerged** on `art/meadow-repaint-1` (`79e694d4`, pushed and clean):
-- 6 oak pieces after edge repair (`522e609a`, lowest danger distance 14.23)
-- 9 ordinary Gulp pieces (`f70dff6f`, 8.86)
-- 3 Crumb pieces (`79e694d4`, 9.01), all including simulated warm lamp.
-Source, exact prompts, transparent sheets and pivots in `docs/design-system/art/meadow-repaint-1`; notes in `painted-meadow.md` and `painted-first-minutes.md`. Still open for Unity/integration: Unity lighting, motion, hook clearance, turning guard, and open wall. Kept here until merged.
-
-**Branch:** `art/meadow-repaint-1` (from `origin/next-playtest`, where `pictures/meadow-style-day.png` and `-night.png` are merged). **Reviewed by:** Art Director (judges every sheet against `style.md`).
-
-**Decided by the Producer, 2026-12-26:** begin with the three **Repaint** sheets alone. The Art Director moves to `codex` when the turn comes. The old Designer thread is gone; the painting is a delegated task for the image role, one sheet at a time, with this brief in full.
-
-**Read:** [style.md](../design-system/style.md) (especially [Verdict on existing art](../design-system/style.md#verdict-on-existing-art) and [What stays our own](../design-system/style.md#what-stays-our-own)), [pictures/meadow-style.md](../design-system/pictures/meadow-style.md), [painted-meadow.md](../design-system/painted-meadow.md), and [painted-first-minutes.md](../design-system/painted-first-minutes.md).
-
-**Direction and refinements to carry in from the trial verdict (`STATE.md`):**
-- Follow the approved Long Meadow trial (`meadow-style-day.png`, `-night.png`) and the reusable painter direction in `style.md`.
-- Apply all five trial refinements: **more shadow under Crumb's bun**, **heavier dark side on flames**, **livelier varied ink lines on figures** (matching the oak's line energy), **clearer clock mask on Wick**, and **a broad bronze blade that does not look like a carrot**.
-- Never name the reference game or attach external pictures in prompts; keep every original file, cut coordinate, pivot and prompt in git (LFS for PNGs).
-
-**What to repaint first (the three Long Meadow / first-minutes sheets marked `Repaint` in `style.md`):**
-1. **Meadow sheet 9 — Oak leaves:** interlocking shadow masses, unequal cut sky holes, fine leaf edges grouped only where light enters (replaces the stacked glossy cushions).
-2. **Opening sheet 1 — Ordinary Gulp:** uneven jelly skin with pooled dark underside and one short reflection, two small wandering dark eyes, six separate contents breaking the top with the guarded side legible.
-3. **Opening sheet 4 — Crumb:** broad overlapping shapes with a deep fold under the oat cap, wooden head, pin, eyes, apron, shoes, separate knocking arm and bun (with stronger shadow under the bun). Repeat the pocket and warm-light danger-colour tests.
-
-*(The ten Meadow and three opening sheets marked **Script** stay for code/Artist work so no painter time is spent on scriptable colour/contrast passes; Art Director confirms the final order before painting begins.)*
-
-**Done when** each repainted sheet passes the Art Director's full-size, quarter-size, greyscale, silhouette, and OKLab danger-colour checks (≥ 8 from every danger, warm-lamp lit check included) and verdicts + cuts are recorded in `painted-meadow.md` / `painted-first-minutes.md`.
-
-## 6. UI/UX Designer: the screens of step 3
-
-**Status (2026-12-26, 09:10):** **Done, unmerged** on `docs/screens-step-3` (`150e9a5b`, 5 pushes `[skip ci]`, clean merge check against `origin/next-playtest` `bb6ddf7d`). Added `docs/sandbox/screens-three.md` (12 wireframes, keyboard/controller/multiplayer rules) and updated `screens-two.md`'s common button table (full map & owner pins in step 3; small map & Long Thread in step 4; Looks follows Q2 & 3K). Verified 0 faults across 82 jobs / 566 bindings, 16/16 bad copies caught, min OKLab × 100 distance 11.34 from danger (min 8), 92 unique draft keys (≤ 56 chars). **Waiting for:** **Game Designer** and **Lead Programmer** to check proposals at `screens-three.md:202` (notably how the compulsory first repeat supplies 5 dead lamps if players already lit them), and **Writer Designer** (92 draft keys at `screens-three.md:216`). Kept here until merged.
-
-**Branch:** `docs/screens-step-3`. **Reviewed by:** Game Designer (rules match), Lead Programmer (proposals), Writer Designer (wording when back).
-
-**Prerequisite for the Producer before sending:** none left. The thread is on `codex_2`, and Q3, Q4, Q6 and Q10 are decided as recommended (`docs/step-3` `3ec5fe36`, §2).
-
-**Read:** [screens-two.md](../sandbox/screens-two.md) (especially sections 1, 2, 3, 7 — build on it, do not repeat what is already settled), `docs/sandbox/step-3.md` (currently on `origin/docs/step-3` `1a67efde`, once merged — especially §2 Q3/Q4/Q6/Q10 and the Accessories/map/potions/Quests tickets), [roadmap.md](../sandbox/roadmap.md) (step 3), [gear-and-growing.md](../sandbox/gear-and-growing.md) (Accessories, potions, spare wicks), [living-world.md](../sandbox/living-world.md) (Dot, Quests, happiness, great lamps), [world.md](../sandbox/world.md) (map, moon dial), and [words-step-2.md](../sandbox/words-step-2.md).
-
-**What to make:** add the step 3 screen sketches and exact keyboard + controller rules to `docs/sandbox/screens-two.md` (or a linked `docs/sandbox/screens-three.md` if `screens-two.md` is getting long), keeping all rules of `screens-two.md` (≥ 27 px text, never colour alone, four-corner focus frame, `python tools/screens_check.py` = 0 faults):
-
-1. **The full-screen World map (step 3):** not sketched anywhere yet. Show fog of war (unexplored vs explored), zoom/pan on mouse + controller, player/friend/boss/lamp/shrine/chest marks, owner pins on the map (per `step-3.md` Q3: full map and owner pins in step 3, shared light during Visits, 5 s after a hit before lamp travel; minimap and Long Thread wait for step 4), and how it fits 1920 × 1080 and 1280 × 720 without hiding a hit that closes it.
-2. **Accessories as step 3 ships them:** trim the 3-leaf Gear view in `screens-two.md` to what exists in step 3 (**3 Accessory slots growing to 4 after *The Last Bite* — a spare wick gives Light only, flagged by the Game Designer**; Armour, tools — without step 4–8b saved sets, dyes, vanity, or Class Pins), including swap, duplicate refusal, and reading effects.
-3. **Potions and active effects (step 3):** quick-drink / buff key, the active effects strip (icons, remaining time, cancel on keyboard and controller; per `step-3.md` Q4: two 5-minute timed potions, refresh same, warn and replace oldest on third), potion-wait timer, and what shows when no potion is in the bag.
-4. **Dot and Quests (step 3):** Dot's daily/repeatable Quest offer screen (per `step-3.md` Q6: feasible jobs only, no expiry, next Night saved at Bright), active Quest card/reminder (separate from Crumb and Peg's step 2 one-offs), completion/reward panel, and refusal when a Quest is already active or bag is full. Also note Resident happiness and great-lamp status where it appears on a Resident's shop/door screen.
-
-**Check:** run `python tools/screens_check.py` — 0 faults, no clashing keys. List every new quoted UI string at the end for the Writer.
-
-**Done when** all four step 3 screen groups have sketches, controller + keyboard flows, edge/refusal states, 0 `screens_check.py` faults, and a clean list of new strings for the Writer.
-
-## 7. Marketing: step 3 name search (asleep for now)
-
-**Status:** **no real work right now — leave Marketing asleep.** Checked all sheets added or changed since [names-step-2.md](../research/names-step-2.md) (`ca16ac4e`):
-- *The Other Boot*, *Returned Post*, *Nobody Home* and *Stamp* are already searched and cleared in [names-checked.md](../sandbox/names-checked.md).
-- *House nail*, *Latchkey* and *Map letter* are plain English nouns (explicitly noted as plain words in `words-step-2.md`).
-
-Wake Marketing only after **Brief 2 (`docs/step-3` `1a67efde`, once merged)** or **Brief 8 (Writer)** introduces new non-plain names not already in `names-checked.md`.
-
-## 8. Writer Designer: remaining step 2 words
-
-**Available:** **2026-12-27, 13:00** (when `claudeAgent_2` resets). **Branch:** `docs/words-step-2-rest`. **Reviewed by:** Game Designer / Producer.
-
-**Read:** [words-step-2.md](../sandbox/words-step-2.md) (especially sections 4, 5, 7), [ticket-boot.md](../sandbox/ticket-boot.md) ("Before building and first play"), [ticket-postman.md](../sandbox/ticket-postman.md) ("Every line of text"), [night-stall.md](../sandbox/night-stall.md), and [ticket-land-weapons.md](../sandbox/ticket-land-weapons.md) (merged thread moves).
-
-**What to make** (update `docs/sandbox/words-step-2.md`, keeping the 60-character limit and no button names):
-
-1. **The Other Boot (2S, `ticket-boot.md`):** currently missing from `words-step-2.md`. Write `item.other_boot` (name, `.card`, `.trick`, `.more`), Crumb's "What is this for?" source lines (the stall for 10 tickets and the Cross Boot with luck), and any missing stall-purchase refusal lines.
-2. **Lost Postman review (2T, `ticket-postman.md`):** review and polish `help.letter_bat` (*"Hit a letter back"*) and `letter.friend` (*"Do not hit the Postman."*), which UI/UX supplied and the Producer took provisionally on 2026-12-26; verify all ten Postman help/notice/refusal lines fit the 676 / 560 px help-line width.
-3. **Night of Lost Things check (2R, `night-stall.md`):** check the blocked-stall lines already in `words-step-2.md` (`night.no_stall_left/right`, `night.wait_floor/air/built`, `refuse.protected.stall`) against final `night-stall.md`, and add any missing line for stall goods/tickets.
-4. **Seven land weapons' `.thread` lines (`#91`):** replace the temporary `.more` placeholder notes in section 5 of `words-step-2.md` with exact `.thread` lines matching the merged thread moves in `ticket-land-weapons.md`.
-5. **Step 3 sign wording (`docs/places-step-3` `23327eee`):** once `places-step-3.md` is merged, write the sign wording owned by the Writer there.
-6. **Step 3 UI strings (`docs/screens-step-3` `150e9a5b`):** review and polish the 92 draft keys at `docs/sandbox/screens-three.md:216` (including the shorter wait line that names healing).
-
-**Done when** `ticket-boot.md`, `ticket-postman.md`, `night-stall.md` and `#91` have zero missing or provisional keys in `words-step-2.md`, and any new non-plain names (if any) are flagged for Marketing.
+- **Available:** **2026-12-27, 13:00** (`claudeAgent_2` reset). **Branch & base:** `docs/words-step-2-3` from `origin/next-playtest` (`[skip ci]`).
+- **Sources:** [words-step-2.md](../sandbox/words-step-2.md) (§4, §5, §7), [ticket-boot.md](../sandbox/ticket-boot.md) ("Before building and first play"), [ticket-postman.md](../sandbox/ticket-postman.md) ("Every line of text"), [night-stall.md](../sandbox/night-stall.md), [ticket-land-weapons.md](../sandbox/ticket-land-weapons.md), [places-step-3.md](../sandbox/places-step-3.md) (sign wording), [screens-three.md](../sandbox/screens-three.md#lines-for-the-writer) (**113 draft keys**), and the **four changed traps** (`origin/docs/maker-inputs` `0d5602c6`, once merged into `living-world.md` & `step-3-numbers.md`: Hour weight rolls at 8 up to 20 Blocks; Spring plate 1 s reset & jump/dash/Tether ends sideways flight; Spring plate/Hour weight/Steam valve/Popper mine tripped only by a Tether end within 0.5 Block while Trip thread trips on a swinging line; trap glint 12.5 Blocks / 20 with Good Eyes).
+- **Build:** add `ticket-boot.md` (`item.other_boot` + Crumb source lines), polish `help.letter_bat` & `letter.friend`, verify `night-stall.md` lines, write `#91` `.thread` lines, write step-3 sign wording, review all **113** draft keys in `screens-three.md`, and update/add trap help & card wording for the four changed traps (≤ 60 chars, no button names; flag any new non-plain names for Marketing).
+- **Numbers:** no Item, message or version numbers touched; if any key needs one, **ask the Producer**.
+- **Do not do:** do not change rules, `screens-three.md` layouts, or code files.
+- **Reviewed by:** Game Designer, Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit and open items to Producer and Assistant Producer, then end your turn.
