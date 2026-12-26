@@ -174,12 +174,42 @@ namespace Lantern.Tests.Rules
         public void TheAimDoesNotFlickerBetweenTwoFriends()
         {
             AtTheRoom(171);
-            beside.Add(new ThreadFriend(7, new Body(170.5f, Ground + 3, 0.8f, 0.8f), false));
-            beside.Add(new ThreadFriend(8, new Body(171.5f, Ground + 3, 0.8f, 0.8f), false));
+            // Both stay inside the ten degrees for pointing at a friend, even after the aim moves.
+            beside.Add(new ThreadFriend(7, new Body(170.5f, Ground + 3.7f, 0.8f, 0.8f), false));
+            beside.Add(new ThreadFriend(8, new Body(171.5f, Ground + 3.7f, 0.8f, 0.8f), false));
             Do(Aim(-0.02f, 1));
             Assert.AreEqual(ThreadEnd.OnPlayer(7), tether.Aimed);
             Do(Aim(0.02f, 1));
             Assert.AreEqual(ThreadEnd.OnPlayer(7), tether.Aimed);
+        }
+
+        [Test]
+        public void APlatformLetsTheThreadThroughToAHookUntilTheHookGoes()
+        {
+            ARoomToSwingIn();
+            truth[new Spot(162, Ceiling - 2)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            InTheRoom(162.5f);
+            TakesHold(Press(), OnHook);
+            Play(0.3);
+            Assert.AreEqual(OnHook, host.ThreadOf(1));
+            Assert.AreEqual(ThreadEvent.None, Do(Holding()).Event);
+            swinger.Guest.Ground.Forget(Chunk.Of(OnHook.Spot));
+            Assert.AreEqual(ThreadEvent.Lost, Do(Holding()).Event);
+            HasNothing();
+        }
+
+        [Test]
+        public void AShortThreadLeavesRoomToSwingAndDoesNotFollowTheAim()
+        {
+            AtTheRoom(171.5f);
+            MoveTo(171.5f, Ceiling - 0.6f);
+            var above = ThreadEnd.OnBlock(new Spot(171, Ceiling), CellSide.Bottom);
+            TakesHold(Press(), above);
+            Assert.AreEqual(1.5f, tether.Length);
+            MoveTo(172.5f);
+            Assert.AreEqual(ThreadEvent.None, Do(Holding(1, 0)).Event);
+            Assert.AreEqual(above, tether.End);
+            Assert.AreEqual(1.5f, tether.Length);
         }
 
         [Test]
@@ -207,6 +237,37 @@ namespace Lantern.Tests.Rules
             beside[0] = new ThreadFriend(2, new Body(258, Ground + 0.4f, 0.8f, 0.8f), false);
             Do(Aim(1, 0));
             Assert.AreNotEqual(ThreadEnd.OnPlayer(2), tether.Aimed);
+        }
+
+        [Test]
+        public void AThreadCannotCrossAMissingChunkEvenIfBothEndsAreKnown()
+        {
+            var ahead = new Spot(162, 161);
+            var other = new Spot(159, 161);
+            truth[ahead] = truth[other] = new Block(BlockKind.Stone);
+            InTheRoom();
+            MoveTo(159, 157.5f);
+            Do(Aim(1, 1));
+            Assert.AreEqual(ahead, tether.Aimed.Spot);
+            // The line crosses x = 160 before y = 160. Only the intervening Chunk leaves.
+            swinger.Guest.Ground.Forget(new Chunk(5, 4));
+            Do(Aim(1, 1));
+            Assert.AreEqual(ThreadEnd.OnBlock(other, CellSide.Bottom), tether.Aimed);
+            beside.Add(new ThreadFriend(2, new Body(162, 160.5f, 0.8f, 0.8f), false));
+            Do(Aim(1, 1));
+            Assert.AreEqual(ThreadTo.Block, tether.Aimed.To);
+        }
+
+        [Test]
+        public void AForgottenBlockCannotKeepOrTakeAThread()
+        {
+            AtTheRoom(159.5f);
+            TakesHold(Press(1, Ceiling - swinger.Body.Y), OverHead);
+            swinger.Guest.Ground.Forget(Chunk.Of(OverHead.Spot));
+            Assert.AreEqual(ThreadEvent.Lost, Do(Holding()).Event);
+            Do(Aim(1, Ceiling - swinger.Body.Y));
+            Assert.AreNotEqual(OverHead, tether.Aimed, "the old stone is still in the World");
+            Assert.AreEqual(new Spot(159, Ceiling), tether.Aimed.Spot);
         }
 
         [Test]
@@ -453,6 +514,19 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(ThreadEvent.None, Do(one[0]).Event);
                 HasNothing();
             }
+        }
+
+        [Test]
+        public void JumpShakesOffTheFriendHangingFromThisPlayer()
+        {
+            AtTheRoom();
+            Pc glim = AFriend();
+            Assert.AreEqual(Refusal.None, glim.Guest.Hold(ThreadEnd.OnPlayer(1), glim.Body));
+            Play(0.3);
+            Assert.AreEqual(ThreadEnd.OnPlayer(1), host.ThreadOf(2));
+            Do(new ThreadInput { Jump = true });
+            Play(0.3);
+            Assert.IsTrue(glim.Guest.Held.IsNothing);
         }
 
         [Test]
