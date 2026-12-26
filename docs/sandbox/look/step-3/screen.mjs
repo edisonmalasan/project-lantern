@@ -1,7 +1,7 @@
 // Shared parts of the step 3 wireframes. See screens-three.md. No game assets.
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { done, edge, page, shot } from '../wire.mjs';
+import { done, edge, page } from '../wire.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
 export const ink = '#0b111b', paper = '#efe8d8', dim = '#a8c2c4', thread = '#63e2ff', gold = '#ffdc86';
@@ -50,7 +50,11 @@ export function draw(pictures) {
       </script>`);
       const result = edge(test,'--dump-dom').match(/<pre id="result">([^<]*)/)[1];
       if (result !== 'pass') throw Error(name + ' — ' + result);
-      shot(join(home, name + '-' + width + '.png'),width,width*9/16,page(body,width/1920));
+      // LCD subpixels put an orange fringe on gold type in a screenshot.
+      const file = name + '-' + width + '.png';
+      edge(page(body,width/1920),'--disable-lcd-text','--window-size='+width+','+width*9/16,
+        '--screenshot='+join(home,file));
+      console.log(file);
     }
   } finally { done(); }
 }

@@ -25,12 +25,12 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 | Next mark in the same place | Space | Press right stick |
 | Hide or show a kind of mark | Click its heading or use 1–6 in order. 7 restores all | D-pad left and right choose the heading, up switches it, down restores all |
 | Do what the bottom line says | Short left click on the map, or Enter | A |
-| Close | M, Escape or Tab | B, tap View or Start |
+| Return to play or the screen underneath, with its frame restored | M, Escape or Tab | B, tap View or Start |
 
 - A tap on a heading or name never falls through to the ground. A drag pans only, even if released on a lamp. For a still pointer use the quarter-second tap rule. Moving by a Spot with an arrow or a nudge can reach both outermost cells. No wrap at the edge.
 - When choosing headings, move the four corners there and show the switch and restore prompts. Strike through a hidden sign. Return to the same Spot after a switch, on moving the stick or on pointing back into the World. Your white arrow and the row of people stay. Selecting a hidden friend shows that kind again. Hide the cycling hint when alone. With long names show faces alone above and the whole selected name below.
 - Fit 2000 × 600 into 1800 × 540, from (60,230), or 1200 × 360 from (40,153) at 720p. Use the same scale both ways for old Worlds. Double it at each stop through 2×, 4×, 8×, 16×. Keep the chosen Spot under the pointer or frame where the edges permit. At large type put the legend and controls in two lines each and fit the World again in the space between. Keep the reason and Close on screen.
-- Spots count from the lower left. At fit, the centre of (x,y) is at (60 + (x + ½) × 0.9, 770 − (y + ½) × 0.9). Undo pan, scale and the inverted height before taking the cell under the cursor. Only accept points inside the map. Sample the **same Spot** for its ink and hit test. At fit one pixel may span two Spots. Never blend known ground into an unseen neighbour. Zoom or nudge to separate them.
+- Spots count from the lower left. At fit, the centre of (x,y) is at (60 + (x + ½) × 0.9, 770 − (y + ½) × 0.9). Undo pan, scale and the inverted height before taking the cell under the cursor. Only accept points inside the map. A precise nudge selects the Spot even when two centres round to the same pixel. Sample the **same Spot** for its ink and hit test. At fit one pixel may span two Spots. Never blend known ground into an unseen neighbour. Zoom or nudge to separate them.
 - Marks keep their size. At an edge move a mark inward and join it to its Spot with a hairline. Where marks touch, fan them apart the same way. If there is no room, show the first with a count. Space or stick press steps through **all** under the frame, then the ground. Show that hint in place of the friend hint while stacked. Keep the chosen identity through movement and new arrivals. If it goes, return to the ground and require a fresh press.
 
 ### What to draw
@@ -85,7 +85,7 @@ On Worn a press opens [what fits](screens-two.md#gear-in-three-leaves-step-3-gro
 3. Preview locally. The Host accepts one change, then everyone sees it. Friends see neither the bag nor the comparison. On joining, show each accepted appearance. Two friends can change independently.
 4. Show the actual bindings on Lead Soles. In the air hold down and dash (S or Down with Left Shift or K, left stick down with RB or B). Jump with Space or A within 0.3 s of landing. Show the extra quarter of the drop, capped at four Blocks. Running Start and Second Step stay in step 6.
 
-For Armour, Wear for looks is the second line, first for an Outfit. The three places hold actual pieces under 3K. Nothing hides the piece and leaves it there. What you wear returns it to the bag, or refuses if full. For visible Accessories the two choices simply toggle the drawing. No second item fits there yet. Never hide a mask, eyes, flame or the reason for a move. Neither hiding an Accessory nor showing a different coat changes Strength.
+For Armour, Wear for looks is the second line, first for an Outfit. The three places hold actual pieces under 3K. Choosing *Nothing* hides the piece and leaves it there. *What you wear* returns it to the bag, or refuses if full. For visible Accessories the two choices simply toggle the drawing. No second item fits there yet. Never hide a mask, eyes, flame or the reason for a move. Neither hiding an Accessory nor showing a different coat changes Strength.
 
 ### Earning the fourth place
 
@@ -105,7 +105,7 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 
 - Tap R or D-pad down, released within ¼ s. Use the best healing potion in the bag, first place on a tie. Rest restores 30% of full health at once, capped at full. In hand, use left mouse or H, RT. Either way the 60 s wait is shared by all healing potions. A tap never drinks a timed one. On a controller leave build mode first. No drinking while fallen, a Ghost or in the pause menu.
 - After the eight quick places, x486–598, y1014–1070, show a bottle with a cross and the number left. While waiting, replace the count with whole seconds rounded up and a shortening line. Keep the count on the bag card. At zero restore the count, a hollow bottle and 0 if none. Never put this timer among the good effects.
-- On a tap, a running wait shows `refuse.potion_wait` with the current seconds. Otherwise no bottle gives `refuse.potion_none`, then full health gives `refuse.health_full`. No payment on refusal. A long line wraps above the help line when free. A build strip takes priority, so let the message replace its description briefly and keep the tool and count. The wait survives falling, waking and rejoining that open World. Closing the World or restarting a lost boss fight clears the healing wait.
+- On a tap, a running wait shows `drink.wait` (the step 3 wording for `refuse.potion_wait`) with the current seconds. Otherwise no bottle gives `refuse.potion_none`, then full health gives `refuse.health_full`. No payment on refusal. A long line wraps above the help line when free. A build strip takes priority, so let the message replace its description briefly and keep the tool and count. The wait survives falling, waking and rejoining that open World. Closing the World or restarting a lost boss fight clears the healing wait.
 
 ### Hold for the marked ones
 
@@ -119,7 +119,7 @@ Select a timed potion in Bag, Q or Y, then Mark for drinking. The small bottle a
 | Question open | Start on Cancel. Left/right or stick/D-pad to Drink. Click or Enter, A to agree. Escape or B, a hit, falling or leaving cancels without spending the proposed bottle |
 | Same request twice or contents changed | The Host checks the named dose and the two effects again. Apply once. Discard an out-of-date choice and refresh the picture. Never replace a different effect by surprise |
 
-In a fight the shortcut or hand must leave the player able to move. If it would displace something, show `drink.bag` naming the oldest in the help strip and leave that bottle alone. Choose Drink deliberately in Bag to see the question. No automatic replacement, even if the key stays down. A tap to heal remains a tap to heal. Apply safe marked doses first, then ask one at a time for replacements. Cancelling stops the rest. Never drink and displace a dose in the same hold.
+In a fight the shortcut or hand must leave the player able to move. If it would displace something, show the oldest effect’s sign with `drink.bag` in the help strip and leave that bottle alone. Choose Drink deliberately in Bag to see the question. No automatic replacement, even if the key stays down. A tap to heal remains a tap to heal. Apply safe marked doses first, then ask one at a time for replacements. Cancelling stops the rest. Never drink and displace a dose in the same hold.
 
 ### Reading and ending an effect
 
@@ -153,6 +153,52 @@ In a fight the shortcut or hand must leave the player able to move. If it would 
 - At any Resident's shop show a purchase discount of 5% per met wish, at most 20%. Show full price, arrow and actual price. Round the discounted **total** up once. Three wishes turn 90 into 77. If a friend changes a wish while you hold Buy, stop repeating. Show the new quote and `shop.changed`. Require release and a fresh press before any changed price is charged. Sales, buyback, swaps and Quest rewards keep their terms.
 - Dot uses [Peg's single page](screens-two.md#peg-and-the-two-first-quests-step-2-ticket-2j). Buy a notice board or a map letter, each 90 coins before wishes. Move up/down, click or Enter, A buys. Too few coins shows `refuse.coins`. No room shows `refuse.bag_full`. Stay on that row, spend nothing. Place a board from the hand as furniture. Read the map letter by [2T](ticket-postman.md), including its existing refusals. Only the reader gets the chest.
 
+## 5. One job for the World
+
+3M and Q6. [Dot's eight repeat jobs](crafting-and-home.md#quests-steps-2-to-4) use one card. Crumb's bun and Peg's door keep [their own rules](screens-two.md#peg-and-the-two-first-quests-step-2-ticket-2j). Neither blocks Dot or fills a place on this card.
+
+| At the board | In play |
+|---|---|
+| [![First repeat offer at the board, 1280 × 720](look/step-3/offer-1280.png)](look/step-3/offer-1280.png) | [![Two-line reminder after a friend helps, 1280 × 720](look/step-3/reminder-1280.png)](look/step-3/reminder-1280.png) |
+| [![The same World has three lamps lit already, 1920 × 1080](look/step-3/active-1920.png)](look/step-3/active-1920.png) | [![Completing the last letter with a full bag, 1280 × 720](look/step-3/reward-1280.png)](look/step-3/reward-1280.png) |
+
+### Ask, help and finish
+
+1. Ask Dot for a job or read a notice board with E or tap D-pad up. Same offer on every board, including one you bought early. Read the goal, place or target, shared count and reward. Click, Enter or A on Take the job accepts for everyone. Escape or B leaves the offer alone. Hold never accepts again. At large type scroll the body with wheel or right stick. Keep the action and the reason at the foot.
+2. If two accept, the Host starts it once. Everyone looking sees the **same** progress. If a second request loses the race, show `dot.active` and the active card, never a second offer. Move the frame to Close. A click, Enter or A there, Escape or B closes. Coming late shows the live job on inspection, with no old acceptance or reward.
+3. At the next Bright after the last letter, start with **Light the street**. Every Bright the Host draws and saves the coming Dim once, including whether the Night of Lost Things will come. Reopening, saving, sleeping and joining do not reroll it. A [Blank moon](world.md#the-moon-dial) alone promises nothing. A job taken yesterday stays through Bright with its progress. No expiry, countdown, discard or second job. A completed job waits for the next Bright. No consecutive repeat.
+4. Show only a feasible offer. Recheck when taken. With no eligible job, show `dot.none` and Close. Keep the required first job first, even if it has to wait. Give a changed target or newly impossible offer a fresh read before acceptance. No player loses a spent ingredient on refusal.
+5. A progress change puts the title and count among picked-up things for 3 s. Replace the previous count in place. Never move health, the help line, a delivery timer or the Event bar. If busy, keep only the newest count. In a boss fight hide the reminder. The card stays available at the board and Dot. At 150% or with a long title use the job's sign and count in the corner, full words on the card.
+
+| Job | The card tracks |
+|---|---|
+| Light the street | Five different dead street lamps lit in the Lamp Streets. Each filled lamp has a flame and the number advances |
+| Right address | Three accepted Postman deliveries. No credit for a bat, Dot's own letter or opening a named chest |
+| Somebody complains | Name the Mob from a visited place and count to 15. A shared defeat adds one |
+| For the window box | Name the plant and count 10 handed in. Use the hand-in line at Dot. Show only what the Host took |
+| What does it say? | Two distinct unread signposts. Omit the offer if fewer remain |
+| Lost and found | Five pairs in one Night of Lost Things. Offer only ahead of the saved Night. Use this job's own count. A missed Night resets its pair count, never the job |
+| Three lids | Three distinct chests in one land. Show the qualifying land with the first opening. Count each chest once even with four sets of contents |
+| Mind the floor | Entry door, chandeliers and far door of a Sunk Ballroom. Mark the next step. Touching the floor resets this crossing only |
+
+### What each person receives
+
+The Host pays once at completion. No claim button. Everybody then in this World, even a Ghost or a friend in another land, gets the full reward. Use [the job table](crafting-and-home.md#quests-steps-2-to-4) times the value of one Mob at the furthest stage reached. Show coins. At stage 3, five lamps pay 180 coins each. **Every fifth completed repeat** also gives an Outfit piece to each. Show that extra on the offer and active card before accepting.
+
+Use [Peg's reward panel](screens-two.md#peg-and-the-two-first-quests-step-2-ticket-2j) for 5 s. From Dot, the item if any, the coins and, only for a player without room, `quest.reward_owed`. Coins arrive now. The Host holds the item for that character and gives it when there is room. Never undo the Quest. If a timer needs the bottom row or a long item needs two lines, wait for the space or show the item and its reason together after the coins. A hit closes an open card and never takes back an accepted reward. Someone arriving afterwards gets neither payment nor announcement.
+
+**Try it.** Two friends light the fifth lamp together while another reads the board and a fourth has a full bag. Repeat on the fifth job. Leave, reload and make room. Exactly one count changes, each present person is paid once and only the waiting item comes through later. Repeat with a missed Night, two doors tied for nearest and a World with just one unread sign.
+
+## Checking the drawings
+
+Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters. After that change the nearest pixel in the 12 pictures was 11.34 from a danger in OKLab × 100, above the required 8.
+
+The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the 92 drafts below was 56 characters with the example limits. I also tried Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
+
+- Reserve up to four lines of 60 for a long question on an 840-wide card. Move its top up and scroll the comparison above. Keep both choices fixed. The two short prompts for drinking on hold fit one line in 600, leaving room for a sign.
+- At large type a single reward line can take two rows in 336. Page the notice one part at a time in the same corner, name and coins first, then the item and any full-bag reason. Give each part 5 s. Keep the named item on the card if a long translation cannot fit even alone. Keep the waiting symbol until the bag has room.
+- The map's explanation may take a whole row of 1750, under the name and distance. The final type, translated copy, controller focus in motion and network behaviour still need a playtest.
+
 ## Decisions to check
 
 | Owner | Proposal used in the sketches |
@@ -163,6 +209,9 @@ In a fight the shortcut or hand must leave the player able to move. If it would 
 | Game Designer, 3I | Count a refresh as newest, break ties by Host order. Mark up to two different timed kinds, matching the two places. On a third mark keep both ticks and explain. In combat defer a replacement to the bag. Check whether a Wrong potion's harmless minute uses one of the two places. Treat it separately meanwhile |
 | Game Designer, 3L | Keep Dot's last letter with the World as a shared address, without a bag item or a carrier who could disconnect. Update a replacement door automatically |
 | Game Designer, 3N–3O | Show the Great Lamp of the room's land at the door and shop. If the home serves a lamp across a boundary too, list that second lamp on the map |
+| Game Designer, 3M | Let any board mirror Dot's offer. Wait for the next Bright after her letter. If there are too few dead lamps for the first job, a source of new ones is needed |
+| Game Designer, 3M | Confirm the plant hand-in at Dot, the first chest choosing the land, the crossing reset, and who counts an unread sign. Count unread signs for the World and one crossing per player meanwhile. Keep the job through a missed Night and reset only that Night's pairs |
+| Writer | Check the drafts below, especially the healing wait now that other potions exist and the names shared with Firsts. Remeasure in the final type |
 
 ## Lines for the Writer
 
@@ -221,10 +270,10 @@ For potions reuse `bag.potions`, `item.rest_potion`, `refuse.potion_none`, `refu
 | `drink.mark` | Mark for drinking |
 | `drink.unmark` | Stop drinking this on hold |
 | `drink.limit` | Two marked already. Take one mark off first. |
-| `drink.none` | No marked potions in your bag. |
+| `drink.none` | No marked potions. |
 | `drink.empty` | No potion is working now. |
 | `drink.use` | Drink |
-| `drink.bag` | Choose in your bag to replace {item}. |
+| `drink.bag` | Replace in Bag |
 | `drink.end` | End effect |
 | `drink.confirm` | End {item} with {time} left? |
 | `item.miners_potion` | Miner’s potion |
@@ -256,3 +305,29 @@ For Dot reuse `help.talk`, `ask.shop`, `help.choose`, `help.close`, `shop.buy`, 
 | `wish.lit` | Great Lamp lit |
 | `wish.absent` | No Great Lamp here yet. |
 | `wish.needs` | Within 60 Blocks, house one happy Resident or any two. |
+
+For jobs use `who.of` for counts, `quest.reward`, `pickup.line`, `quest.reward_coins`, `quest.reward_owed`, `help.choose`, `help.close` and `menu.back`. Use the named Mob, plant or land on its own line, so the goal fits with long names.
+
+| Proposed key | Text |
+|---|---|
+| `dot.active` | We have a job already. |
+| `dot.none` | No job today. Try again next Bright. |
+| `dot.done` | Job done. Come back next Bright. |
+| `dot.fifth` | An Outfit piece for each of us, too. |
+| `dot.lamps` | Light the street |
+| `dot.lamps.do` | Light 5 dead street lamps in the Lamp Streets. |
+| `dot.post` | Right address |
+| `dot.post.do` | Bring 3 of the Lost Postman's letters to their doors. |
+| `dot.mob` | Somebody complains |
+| `dot.mob.do` | Defeat 15 of these. |
+| `dot.plant` | For the window box |
+| `dot.plant.do` | Bring Dot 10 of these plants. |
+| `dot.give` | Hand over the plants |
+| `dot.signs` | What does it say? |
+| `dot.signs.do` | Read 2 signs nobody here has read. |
+| `dot.pairs` | Lost and found |
+| `dot.pairs.do` | Find 5 pairs in one Night of Lost Things. |
+| `dot.lids` | Three lids |
+| `dot.lids.do` | Open 3 different chests in one land. |
+| `dot.floor` | Mind the floor |
+| `dot.floor.do` | Cross the Sunk Ballroom on the chandeliers. |

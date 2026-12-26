@@ -2011,7 +2011,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 |---|---|
 | 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four masks, four flames, four colours; "nobody has two colours"; plain World chooser |
 | 2 | **Armour on the Gear page**, "Wear", the card of a door, Crumb's and Peg's shop, the plain Event bar, the four back walls, paint card with 15 colours, "What is this for?" with Crumb, back walls with X, the bun with its ring, [the Postman's letters and addresses](#the-lost-postman-step-2-ticket-2t) |
-| 3 | [Full World map and pins](screens-three.md#1-world-map), Event bar, Accessory slots, Looks and Strength, "Wear for looks", Thrown away, good and harmful effects apart |
+| 3 | [Full World map and pins](screens-three.md#1-world-map), Event bar, Accessories, Looks and Strength, "Wear for looks", Thrown away, [potions and effects](screens-three.md#3-potions-and-effects), [Dot and the shared job](screens-three.md#4-dot-her-last-letter-and-the-shop), wishes and Great Lamps |
 | 4 | Small map, Long Thread, four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
 | 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
 | 5b | Set power and dial, Luck, five shelves, joining, *Quick Change* |

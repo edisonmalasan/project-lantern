@@ -35,6 +35,19 @@ export function play(players=4) {
     +health+label(450,118,'100/100',106,27,paper,'end')+friends;
 }
 
+export const pick = line('M-10 11L6 -7',paper,4)+p('M-12 -11Q10 -16 12 10L3 -4Z');
+export function quick(count,wait=0) {
+  const belt = Array.from({length:8},(_,i)=>group(48+i*54,1014,
+    box(0,0,50,56,ink,3)+(i===0?group(25,29,pick,1.3):'')
+    +(i===1 ? line('M1 2H49',thread,4)+p('M9 41L35 7L40 8L38 19L14 45Z',gold)
+    +line('M8 28l16 13',dim,4) : ''))).join('');
+  const bottle = p('M-7 -19H7V-14H5V-9C22 4 14 18 8 18H-8C-14 18 -22 4 -5 -9V-14H-7Z',count?paper:'none',paper)
+    +line('M-1 -2V10 M-7 4H5',count?ink:paper,4);
+  return belt+group(486,1014,box(0,0,112,56,ink,5)+group(24,27,bottle,.89)
+    +(wait ? label(102,28,wait+' s',55,27,gold,'end')+line('M12 46H100',dim,3)+line('M12 46h'+88*wait/60,thread,4)
+      : label(98,38,count,53,27,paper,'end')));
+}
+
 export const top = (title) => box(960,0,960,1080,ink)+box(960,0,2,1080,'#527583')
   + flame(1025,73,gold,1.15)+label(1068,89,title,759,48)+rule(995,121,887);
 
