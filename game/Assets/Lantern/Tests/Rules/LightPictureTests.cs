@@ -440,16 +440,23 @@ namespace Lantern.Tests.Rules
                 var old = (byte[])picture.Cells.Clone();
                 Look(viewX, viewY, day);
                 if (picture.Corner == corner)
+                {
+                    int left = picture.Width, bottom = picture.Height, right = -1, top = -1;
                     for (int y = 0; y < picture.Height; y++)
                         for (int x = 0; x < picture.Width; x++)
                         {
                             int at = (y * picture.Width + x) * 3;
                             if (old[at] == picture.Cells[at] && old[at + 1] == picture.Cells[at + 1] && old[at + 2] == picture.Cells[at + 2])
                                 continue;
-                            Spot spot = new Spot(corner.X + x, corner.Y + y);
-                            Assert.IsTrue(spot.X >= changed.Corner.X && spot.X < changed.Corner.X + changed.Width
-                                && spot.Y >= changed.Corner.Y && spot.Y < changed.Corner.Y + changed.Height, $"step {step}: {spot}");
+                            left = Math.Min(left, x);
+                            bottom = Math.Min(bottom, y);
+                            right = Math.Max(right, x);
+                            top = Math.Max(top, y);
                         }
+                    (Spot, int, int) bounds = right < 0 ? default :
+                        (new Spot(corner.X + left, corner.Y + bottom), right - left + 1, top - bottom + 1);
+                    Assert.AreEqual(bounds, changed, $"smallest rectangle at step {step}");
+                }
                 var fresh = new LightPicture(world, one => !missing.Contains(one));
                 fresh.Update(View(viewX, viewY), players, lamps, day);
                 for (int y = fresh.Corner.Y; y < fresh.Corner.Y + fresh.Height; y++)
@@ -478,8 +485,9 @@ namespace Lantern.Tests.Rules
             Look(100, 50);
             int all = picture.WorkedOut;
             var dig = Dig(100, Surface);
-            Assert.AreEqual((0, 0), (all, 0));
-            Assert.AreEqual((0, 0), dig);
+            WorldMessagesTests.Measured($"Light by day, 24 x 14 view. First picture {all}, dig (worked, sent) {dig}");
+            Assert.AreEqual(8142, all);
+            Assert.AreEqual((441, 15), dig);
         }
 
         [Test]
@@ -488,10 +496,13 @@ namespace Lantern.Tests.Rules
             Cave();
             players.Add(Player(1, 100.5f, 14.5f, 9));
             Look(100, 22);
-            Assert.AreEqual((0, 0), Dig(101, 13));
+            var first = Dig(101, 13);
             lamps.Add(LightSource.Lamp(new Spot(104, 14)));
             Look(100, 22);
-            Assert.AreEqual((0, 0), Dig(102, 13));
+            var second = Dig(102, 13);
+            WorldMessagesTests.Measured($"Light in cave, dig (worked, sent) by player {first}, with lamp {second}");
+            Assert.AreEqual((289, 15), first);
+            Assert.AreEqual((529, 15), second);
         }
 
         [Test]
@@ -516,8 +527,9 @@ namespace Lantern.Tests.Rules
                 }
             }
             // How often the whole is redone, in how many pictures a part, and how much at most.
-            Assert.AreEqual((0, 0, 0), (anew, frames, most));
-            Assert.AreEqual(0, worked);
+            WorldMessagesTests.Measured($"Light over 100 Blocks, 9 per second. {anew} full, {frames} partial, {worked} cells in partial updates, peak {most}");
+            Assert.AreEqual((11, 100, 380), (anew, frames, most));
+            Assert.AreEqual(38000, worked);
         }
 
         // The example of look.md, "How bright a picture is shown": a pixel of 75, 90, 97 in the file.
