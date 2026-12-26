@@ -28,7 +28,7 @@ The left column is written now and tested on GitHub. The right is the shell, whi
 | Host and Guest | **One state machine:** open, enter, hello, each step, save, leave, lost, come back | FishNet carries the bytes and numbers the connections |
 | Which ground is drawn | Which Chunk views to make, redraw and free (`Has`, `VersionOf`), with a limit per frame | Make and destroy the objects |
 | What a Chunk looks like | A list of coloured squares with edge marks, from Blocks, back walls and objects | Fill a mesh |
-| Light | Which lamps and players shine, and one byte of darkness for each cell in view | Upload a texture and lay it over |
+| Light | Which lamps and players shine, and for each cell in view: day, lamp light, and how deep in the ground | Upload a texture. The shader of every *lit* picture reads it by [the rule in look.md](look.md#how-bright-a-picture-is-shown). Nothing dark is laid over the screen: it would dim flames, players and icons, which shine by themselves |
 | The hand | Aim (mouse, stick) to a cell, how long to hold, what is in hand, the request to `WorldGuest` | Read the buttons into a plain record, draw the aim frame |
 | Quick bar | Eight places: what, how many, which is chosen | Draw eight boxes |
 | Thread on Blocks | Choose, tie, keep, let go when dug away | `LanternTether` swings from a point; `ThreadLook` draws it |
