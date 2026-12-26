@@ -138,3 +138,25 @@ Read down a column, moving on when the **Needs** of the particular slice are met
 | `Bag`, `PackedBag`, `Item`, `Recipe`, `Finds`, `ObjectType` | Gear owns the shared changes for 3A, 3F–3Q and Mob drops. Merge 3H before expanding the bag with 3J. Exchange, wear and discard cannot copy an Item between two slots |
 | `WorldMaker`, `WorldRecipe`, `LandTable`, Block and light tables | World connects 3a–3i, 3A, 3C and 3D. One new maker step number per change. Keep older seed checks. Test both mirrors and the new count at threshold ±1 |
 | Boss, Mob and weapon tables | Fights owns 3c, 3e, 3g–3r actors. Gear owns 3P and 3Q. Use the existing boss orders and [thread moves](ticket-land-weapons.md). Agree one place for each drop before connecting them |
+
+## 5. What could be wasted work
+
+**Measure before filling 2000 × 600.** These are the Lead's [limits and trial](technical-plan.md#8-limits) and the extra load row on [#26](https://github.com/edisonmalasan/project-lantern/issues/26). They are targets. No result is assumed.
+
+| In this order | Pass and evidence to keep |
+|---|---|
+| 1. #26 in plain shapes, 400 × 120, two players, 150 ms and 2% loss | Ten minutes running, dashing at 22 and swinging across joins, no catch or pass through. Run, dash and land on a 1:1 slope and walk a single step without a jump, accidental lift or changed flat run. Dig under 2 ms, no frame over 16 ms from it, fewer than 1 in 100 digs reversed. Match every cell within 1 s, release a dug hook on both PCs, join standing within 5 s and match every cell after load. Record feel separately |
+| 2. #26, Host **alone** | Four separate 5 × 5 neighbourhoods, 100 Chunks of colliders and 28 walking boxes. Record worst frame, target under 16 ms. Time collider, picture and light together against 2 ms per changed Chunk. A pass here only earns the larger trial |
+| 3. 3a and 3S, built game on 8 GB | Compare 800 × 240 and 2000 × 600 with the same actions. Keep seed, hardware, peak memory and free memory, creation, save and load times. Small creation within 20 s, one game within 1 GB. Repeat the frame and edit tests on real ground during a spread tick and a save |
+| 4. 3S and 3X, Host plus three Guests | Measure together, then in four separate lands with up to 28 awake Mobs. Record worst frame, Chunks, per-Guest traffic and total upload, including a late join. At most 10 KB/s each in play, 40 while loading, 120 total. Repeat the step 1 agreement, join and save checks. Verify boss scaling for those actually fighting and one personal reward each. QA records the zip and verdict |
+
+**If a check fails**, keep the last passed build. Change one thing, run the same seed and load again. If steps 1 or 2 fail their playtests, repair that step first. The step 1 and 2 rules may still be tested separately.
+
+| At risk | Keep working on | Wait or change |
+|---|---|---|
+| Feet catch, slopes throw a dash or the Reel changes reach | Maps, recipes, saves, odds, timed warnings | Follow [the fallback order](roadmap.md#what-could-change-this-order). Keep steps on floors, slopes on ceilings. If both colliders fail, ask the ground directly. Measure again before fixing cap heights, leaf speed, ledges, trap escapes or swings in ink |
+| Four active areas alone break the frame limit | Three Guests in rule tests, message ordering, prizes | A narrower World can still need 100 Chunks. Measure moving bodies separately from rebuilding Chunks, fix the measured cost and repeat row 2. Hold the four-place claim until row 4 passes |
+| Only full size breaks creation, memory, save or join | Keep counts, placement checks and all features | Measure the maker, map, active Chunks and saved data separately. If still too large, the Lead and Level Designer try a smaller footprint for the Producer, preserving route and ore checks. Recheck mirrors and reserved halls. No shrinking a player's save or silently calling the smaller trial Small |
+| Upload or late arrival fails | Local rules and deterministic attacks | Compare overlapping and disjoint views. Check for distant updates and repeated map data before changing what a Guest receives. Recheck totals and agreement under loss |
+
+A failed four-place run leaves 3X open. Do not trade away a player, an evil, the map or the way home to pass.
