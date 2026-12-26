@@ -1,6 +1,7 @@
 // node docs/sandbox/look/step-3/map.mjs
-// One illustrative Small World, first fitted, then at twice the scale after a hit.
+// One illustrative Small World, first fitted, then at twice the scale after a hit, plus live waiting at a Great Lamp.
 import { box, dim, dot, draw, face, flame, focus, gold, group, hint, ink, label, line, p, paper, rule, thread } from './screen.mjs';
+import { play, quick } from './play.mjs';
 
 const lantern = p('M-14 6 L-10 16 H10 L14 6Z M-10 18H10V21H-10Z',paper)
   + line('M-11 3 Q-17 -6 -11 -13 M11 3 Q17 -6 11 -13',paper,3) + flame(0,-5,gold,.6);
@@ -79,4 +80,19 @@ function map(close) {
     + rule(60,216,1800)+rule(60,784,1800)+details+rule(60,920,1800)+controls;
 }
 
-draw([['map',1920,map(false)],['lamp',1280,map(true)]]);
+function travelWait() {
+  const originGreat = group(450,773,
+    dot(0,-57,206,'url(#pool)')
+    + line('M-22 -24Q-42 -58 -24 -84 M22 -24Q42 -58 24 -84 M-26 0H26',gold,4)
+    + p('M-26 0L-22 -31Q-20 -46 0 -46T22 -31L26 0Z','#246170',ink,3)
+    + box(-10,-56,20,22,ink)+flame(0,-71)+line('M-14 -20H14',gold,4));
+  const cue = group(1372,838,
+    box(0,0,500,168,ink,5)
+    + group(32,32,great,.72) + label(64,42,'To The Long Meadow',416,27,gold,'start',true)
+    + label(20,86,'Waiting for ground · 7 s',460,27,paper)
+    + line('M20 104H480',dim,3) + line('M20 104H356',thread,4)
+    + hint(20,148,'DP up','Cancel · stay in 3 Blocks',460));
+  return play(4,false) + originGreat + quick(2,0) + cue;
+}
+
+draw([['map',1920,map(false)],['lamp',1280,map(true)],['travel',1280,travelWait()]]);

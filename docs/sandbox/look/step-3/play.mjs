@@ -9,7 +9,7 @@ export function figure(x,y,s=1) {
     +dot(-21,-28,4,gold)+dot(22,-28,4,gold)+face(0,0,-69,1.5),s);
 }
 
-export function play(players=4) {
+export function play(players=4, lamp=true) {
   let hills = '', friends = '', health = '';
   for (const [x,y,w] of [[30,525,125],[163,589,80],[248,566,115],[397,480,95],[473,510,59],[564,598,90],[695,552,125],[866,424,95],[986,521,110],[1140,450,116],[1322,507,130],[1545,543,120],[1782,458,150]]) {
     hills+=group(x,y,p(`M0 300V0L${w*.54} -42L${w} 0V300`,'#4c757a')
@@ -19,8 +19,8 @@ export function play(players=4) {
     <radialGradient id="pool"><stop stop-color="#f7f1d0" stop-opacity=".56"/><stop offset="1" stop-color="#f7f1d0" stop-opacity="0"/></radialGradient></defs>`
     +box(0,0,1920,1080,'url(#sky)')+p('M0 421Q215 549 397 460T745 479T1202 421T1711 441L1920 375V899H0Z','#719698')
     +hills+p('M0 573Q180 643 280 613T664 631T1100 635T1610 601T1920 651V839H0Z','#395f6a')
-    +group(348,773,dot(0,-57,206,'url(#pool)')+p('M-28 0L-24 -31Q-22 -46 0 -46T24 -31L28 0Z','#246170',ink,3)
-      +box(-10,-56,20,22,ink)+flame(0,-71)+line('M-14 -20H14',gold,4))
+    +(lamp ? group(348,773,dot(0,-57,206,'url(#pool)')+p('M-28 0L-24 -31Q-22 -46 0 -46T24 -31L28 0Z','#246170',ink,3)
+      +box(-10,-56,20,22,ink)+flame(0,-71)+line('M-14 -20H14',gold,4)) : '')
     +p('M0 696H191V773H1415V850H1630V696H1920V1080H0Z','#112534',ink,4)
     +p('M0 699H188V776H1412V853H1633V699H1920V722L1730 711L1654 750L1640 875L1540 895L1410 866L1357 790L822 809L641 793L554 818L262 797L173 803L166 714L0 732Z','#264450')
     +figure(632,773,1.06)+p('M620 633H644L632 646Z','#fff',ink);
