@@ -127,7 +127,8 @@ namespace Lantern.Tests
                 here[id].EnterWorld(wick, id, here);
                 there[id].EnterWorld(reed, id, there);
             }
-            yield return Until(() => Mathf.Abs(friend.transform.position.x - 20.5f) < 0.1f, "Reed in the World");
+            yield return Until(() => Vector2.Distance(friend.transform.position, guest.Position) < 0.1f &&
+                Vector2.Distance(there[1].transform.position, host.Position) < 0.1f, "both friends in the World");
             hostThread.Aim = Vector2.right;
             hostThread.Press();
             yield return Steps(2);
@@ -136,6 +137,16 @@ namespace Lantern.Tests
             Assert.IsTrue(there[1].GetComponent<LanternTether>().Line.enabled);
             hostThread.LetGo();
             yield return Steps(2);
+            Assert.IsTrue(guestTether.IsPulled);
+            // A wall arrives during the pull. There are no colliders on it.
+            for (int y = 9; y <= 11; y++)
+            {
+                var spot = new GameRules.Spot(18, y);
+                world[spot] = new GameRules.Block(GameRules.BlockKind.Stone);
+                server.Changed(spot);
+            }
+            yield return Steps(7);
+            Assert.AreEqual(19.4f, guest.Position.x, 0.01f, "the pull stops at the new wall");
             Assert.IsTrue(guestTether.IsPulled);
             guestInput.PressJump();
             yield return Steps(2);
