@@ -102,3 +102,74 @@ Keep one basin in each quarter, at left x = 180, 680, 1180, 1680 and y = 20. Wid
 Join the lip at local 13 to the Low Fires road with a shaft at local 42–45 and a landing across 40–45. Keep the road continuous overhead. No water, vein, door or through route inside the bowl. Test a missing side at fill height and a hole under a step. Both must leak.
 
 **Open · Lead Programmer.** Measure making and walking this size under #26. Until then check a fixed seed twice, both mirrors separately, and compare the saved Plan, ground, door sides and ways. **Game Designer** to confirm the clock ledge’s travel. Neither route to the exit depends on its speed.
+
+## 2. Behind the snow · 3d, 3e, 3f, 3j
+
+Coming from Whitewood you see a wasp enter an apple the size of a house. The first patch gives way onto a shelf you can jump out of. The last hole shows six bright specks below, and the one apple the wasps leave alone.
+
+### The ground · 3d.1–4, 3e
+
+Keep 272–461 level at 420 except for these cuts. Start with natural stone through 417, root soil 418–420. Turn eligible natural ground in **288–399 × 300–420** after carving. Use the saved Crumble mark. Never mark the arena frame, Platforms, air or fixed places. Leave a continuous marked stone bed in 310–389 × 332–339. It keeps the road evil even below the hall. No incidental ore in that bed. Check 150 marks on the road at (350,351) and in the orchard at (350,421), as a minimum.
+
+| Columns | What stands or opens there |
+|---|---|
+| 272–287 | Clean verge towards the Library |
+| 288–399 | Rotten trees at 292, 304, 320, 337, 355, 375 and 396, picture trunks 8 high. Hooks at 320, 355, 375 on row 426 |
+| 306–317, 338–349, 380–391 | Three repeats of the soft patch below, origin at the left end, y 416. Keep the pockets separate |
+| 322–333, 356–367 | Two wasp holes. Cut a pocket 12 wide, rows 415–418. Open the middle four through 420 with Platforms at 417 and 420. A hollow fruit covers the mouth in the picture only. Leave a 4 × 4 clear loop below each lip for Cider Wasp |
+| 400–461 | Clean approach. Hollow windfalls at 408–419 and 436–447, from 421 through 429, picture behind play. A hole through each at feet height shows the way west |
+
+```text soft 12x7
+  5-6  ............
+    4  ####ssss####
+  2-3  ####....####
+  0-1  ############
+```
+
+`s` is soft natural ground. On the ordinary 1 s trigger it drops into the pocket. Check all four missing, then just one. The worst rise from the shelf is 3. Leave every cell of the upper walk free of hard obstacles. A player-built replacement stays. The [weather](lands-table.md) may hasten a fall. Leave the full 1 s shadow for a falling apple. No weather attack down a shaft.
+
+**3f, room to intervene.** There are 62 initially clean columns before the first snow column and 282 before the Meadow. Even a 120-wide count at 462 cannot include x 399. A marked Block must not begin in snow. This is breathing room, no permanent boundary. Demonstrate a cut at 400–402 through the whole affected depth with no path round either end. Two empty columns let a turn reach across, three stop it. Repeat with placed Blocks, a Base and a lamp at distance 12 then 13. Use [creeping](living-world.md#creeping), including unloaded ground. For Q9 put two bell users at (401,421) and (407,421). Test distance 6, then 7, delay 0.5 s, then one tick more. Clear radius 3 alone or 6 about **each** qualifying player, including the boundary. Count again at 149 and 150, also on snow. Keep the cut and bell setup in tests only.
+
+### Six bites to find · 3j.1–2, 3A.5 with 3Q
+
+- Entrance from the grass at **368–371**, Platforms down to 400. Cut 312–395 × 401–411. Floor 400, Platform floor 406, stone ceiling 412–413 apart from the entrance. Ladders at 312–315 and 386–389 with steps at 403 and 409. In the entrance itself use steps at 403, 406, 409, 412, 415, 418 and 420.
+- Hang the six [Good Apples](bosses-and-their-weapons.md#how-the-evils-and-the-machines-are-woken) at x 326, 350, 380 on each of 402 and 408. Keep each fruit 1 × 1 on a painted stalk, low enough to use from the floor. The first three are in sight from the landing. No lever, pick or prize needed. The chamber’s first chest at (318,401) is the apple with a door, **Bad Apple** only with its card. No duplicated orbs, Chains or Stopped Hours. The Shrine is a separate visit under 3h.
+- Tremble after two. One third bite, one wake even across two Guests. Keep the four green bronze per fruit and Q11’s early finds. After a loss one more bite suffices. Each Bright refill one empty site up to six, lower row then increasing unmirrored x, at least 40 from every placed Block. Skip occupied or unsafe sites. If none qualify leave the refill due for the next Bright. Never overwrite a build.
+
+### The apple that wears a worm · 3j.3–6
+
+Outer 48 × 34 at **(340,361)**. Inside 44 × 30. Leave its stalk open at 362–365 from the gallery floor 400 down through the roof. Platforms at 400, 397 and 394. The lowest one is the drawn top of the stalk. The first landing in the room is the middle of the high floor. The exit on the right runs over floor 362 to a shaft at 394–397 down to 350. Nobody has to cross the fight to use the road.
+
+```text apple 48x34
+   33  ######################----######################
+   32  ######################....######################
+29-31  ##............................................##
+   28  ##-----..................................-----##
+   27  ##...o.....o.....o.....o.....o.....o.....o....##
+   26  ##............................................##
+   25  ##-----..................................-----##
+23-24  ##............................................##
+   22  ##-----..................................-----##
+   21  ##ffffffffffffffffffffffffffffffffffffffffffff##
+   20  ##............................................##
+   19  ##-----..................................-----##
+   18  ##...o.....o.....o.....o.....o.....o.....o....##
+   17  ##............................................##
+   16  ##-----..................................-----##
+14-15  ##............................................##
+   13  ##-----..................................-----##
+   12  ##............................................##
+   11  ##ffffffffffffffffffffffffffffffffffffffffffff##
+   10  ##-----..................................-----##
+    9  ##............................................##
+    8  ##...o.....o.....o.....o.....o.....o.....o....##
+    7  ##-----..................................-----##
+  5-6  ##............................................##
+    4  ##-----..................................-----..
+  2-3  ##..............................................
+  0-1  ################################################
+```
+
+`#` uncuttable frame. `f` the two edible floors, drop-through Platforms until eaten, no building in their cells. Keep the five-wide side ledges even when both floors go. Each reaches the next by a rise of 3. Hook rows hang on the apple’s ribs, six apart horizontally. No hook or ledge moves when the centre falls. From the stalk the fall is straight onto the upper floor. Drop to the middle, then the bottom. Check at least one 5-wide refuge each side in each tier. Climb back from the exit even after both bites. On loss restore the two floors once, without trapping a body. On winning the moth leaves by the four-wide stalk. Never consume a player’s way home.
+
+**Open · Game Designer.** The third bite may be at any fruit. LD for tests, the worm wakes at once but holds its first strike until someone drops through the stalk. Give the party the same open entrance on retry. Confirm this start, how long the eaten floors stay away after victory, and the drizzle delay. Until decided, restore after the moth leaves and use 1 s in dry tests. **Producer** to settle regrowth if all six sites are built over. Tests leave at least one clear.
