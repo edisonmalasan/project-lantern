@@ -516,7 +516,7 @@ namespace Lantern.Tests.Rules
 
         // ---- LanternMovement's step, without Unity
 
-        private sealed class Runner
+        internal sealed class Runner
         {
             private const long Never = long.MinValue / 2;
             private readonly GridMover mover;
@@ -524,10 +524,11 @@ namespace Lantern.Tests.Rules
             private long step, jumpPressedAt = Never, groundedAt = Never, dashPressedAt = Never, dashStartedAt = Never;
             private int dashStepsLeft;
             private bool risingFromJump, airDashUsed;
-            private float facing = 1, dashFromHeight = float.NegativeInfinity, vy;
+            private float facing = 1, dashFromHeight = float.NegativeInfinity, keptDrag;
+            private Action control;
 
             public Body Body;
-            public float Vx, FastestFall;
+            public float Vx, Vy, FastestFall;
             public bool Grounded;
             /// <summary>-1 or 1 when the last step was stopped going that way, else 0.</summary>
             public int StoppedAcross;
@@ -540,6 +541,37 @@ namespace Lantern.Tests.Rules
             }
 
             public bool Dashing => dashStepsLeft > 0;
+            public float Facing => facing;
+
+            // As LanternMovement's TakeControl with RefreshAirDash, ReleaseControl, Face and KeepMomentum.
+            public void TakeControl(Action drive)
+            {
+                control = drive;
+                dashStepsLeft = 0;
+                risingFromJump = airDashUsed = false;
+            }
+
+            public void ReleaseControl() => control = null;
+
+            public void Face(float direction)
+            {
+                if (direction != 0f)
+                    facing = Math.Sign(direction);
+            }
+
+            public void KeepMomentum(float airDrag, float speedCap, float upSpeed = 0f)
+            {
+                if (upSpeed > 0f)
+                {
+                    Vy = Math.Max(Vy, 0f) + upSpeed;
+                    risingFromJump = false;
+                }
+                float speed = (float)Math.Sqrt(Vx * Vx + Vy * Vy);
+                if (speed > speedCap)
+                    (Vx, Vy) = (Vx * speedCap / speed, Vy * speedCap / speed);
+                keptDrag = airDrag;
+                Face(Vx);
+            }
             public float N(string name) => numbers[name];
             private int Steps(string name) => (int)Math.Round(N(name) / Dt);
             private bool JumpIsDue => step - jumpPressedAt <= Steps("jumpBufferTime") && step - groundedAt <= Steps("coyoteTime");
@@ -552,7 +584,7 @@ namespace Lantern.Tests.Rules
                 if (dashPressed)
                     dashPressedAt = step;
 
-                Grounded = vy <= 0f && mover.StandsOn(Body, 0.05f, drop);
+                Grounded = Vy <= 0f && mover.StandsOn(Body, 0.05f, drop);
                 if (Grounded)
                 {
                     groundedAt = step;
@@ -563,19 +595,28 @@ namespace Lantern.Tests.Rules
                 float direction = Math.Abs(move) > N("stickThreshold") ? Math.Sign(move) : 0f;
                 if (direction != 0f && !Dashing)
                     facing = direction;
-                if (step - dashPressedAt <= Steps("dashBufferTime"))
+                if (control == null && step - dashPressedAt <= Steps("dashBufferTime"))
                 {
-                    if (JumpIsDue || vy > 0f && Body.Y < dashFromHeight)
+                    if (JumpIsDue || Vy > 0f && Body.Y < dashFromHeight)
                         dashPressedAt++;
                     else
                         TryDash();
                 }
-                TryJump(jumpHeld);
+                if (control == null)
+                    TryJump(jumpHeld);
 
                 float vertical;
-                if (Dashing)
+                if (control != null)
                 {
-                    (Vx, vy, vertical) = (facing * N("dashSpeed"), 0f, 0f);
+                    keptDrag = 0f;
+                    dashPressedAt = Never;
+                    dashFromHeight = float.NegativeInfinity;
+                    control();
+                    vertical = Vy * Dt;
+                }
+                else if (Dashing)
+                {
+                    (Vx, Vy, vertical) = (facing * N("dashSpeed"), 0f, 0f);
                 }
                 else
                 {
@@ -591,7 +632,7 @@ namespace Lantern.Tests.Rules
                 Body = mover.UpOrDown(Body, vertical, drop, out blocked);
                 if (blocked)
                 {
-                    vy = 0f;
+                    Vy = 0f;
                     risingFromJump = false;
                 }
 
@@ -606,6 +647,7 @@ namespace Lantern.Tests.Rules
                 dashPressedAt = Never;
                 dashStartedAt = step;
                 dashStepsLeft = Math.Max(1, Steps("dashTime"));
+                keptDrag = 0f;
                 airDashUsed = !Grounded;
                 risingFromJump = false;
             }
@@ -615,22 +657,41 @@ namespace Lantern.Tests.Rules
                 float rise = 2f * N("jumpHeight") / (N("timeToApex") * N("timeToApex"));
                 if (JumpIsDue)
                 {
-                    vy = rise * N("timeToApex");
+                    Vy = rise * N("timeToApex");
                     jumpPressedAt = groundedAt = Never;
                     dashStepsLeft = 0;
                     Grounded = false;
                     risingFromJump = true;
                     dashFromHeight = Body.Y + N("dashLiftHeight");
                 }
-                if (risingFromJump && !jumpHeld && vy > 0f)
+                if (risingFromJump && !jumpHeld && Vy > 0f)
                 {
-                    vy *= N("jumpReleaseMultiplier");
+                    Vy *= N("jumpReleaseMultiplier");
                     risingFromJump = false;
                 }
             }
 
+            // Speed carried out of a swing goes slowly, until the ground or a push the other way.
+            private bool SlowKeptSpeed(float direction)
+            {
+                if (keptDrag <= 0f)
+                    return false;
+                if (Grounded || Vx == 0f)
+                {
+                    keptDrag = 0f;
+                    return false;
+                }
+                if (direction * Vx < 0f || direction != 0f && Math.Abs(Vx) <= N("runSpeed"))
+                    return false;
+                float wanted = direction * N("runSpeed");
+                Vx = Math.Abs(wanted - Vx) <= keptDrag * Dt ? wanted : Vx + Math.Sign(wanted - Vx) * keptDrag * Dt;
+                return true;
+            }
+
             private void Run(float direction)
             {
+                if (SlowKeptSpeed(direction))
+                    return;
                 bool turningOrStopping = direction == 0f || direction * Vx < 0f;
                 float speedingUp = Grounded ? N("groundAcceleration") : N("airAcceleration");
                 float slowing = Grounded ? N("groundDeceleration") : N("airDeceleration");
@@ -641,12 +702,12 @@ namespace Lantern.Tests.Rules
 
             private float Fall()
             {
-                float before = vy;
+                float before = Vy;
                 float gravity = 2f * N("jumpHeight") / (N("timeToApex") * N("timeToApex"))
                     * (before > 0f ? 1f : N("fallGravityMultiplier"));
-                vy = Math.Max(before - gravity * Dt, -N("maxFallSpeed"));
-                FastestFall = Math.Min(FastestFall, vy);
-                return (before + vy) * 0.5f * Dt;
+                Vy = Math.Max(before - gravity * Dt, -N("maxFallSpeed"));
+                FastestFall = Math.Min(FastestFall, Vy);
+                return (before + Vy) * 0.5f * Dt;
             }
 
             // The numbers of the Movement asset, so that tuning them reaches these tests.
