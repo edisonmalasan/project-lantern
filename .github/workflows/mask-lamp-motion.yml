@@ -23,6 +23,16 @@ jobs:
           # The checker looks for an SDK under the editor's Data folder.
           # Give it the runner's SDK in that layout. No editor is required.
           $env:UNITY_DATA = $env:RUNNER_TEMP
-          $sdk = Split-Path -Parent (Get-Command dotnet.exe).Source
-          New-Item -ItemType Junction -Path (Join-Path $env:UNITY_DATA 'DotNetSdk') -Target $sdk
+          $sdk = Join-Path $env:UNITY_DATA 'DotNetSdk'
+          New-Item -ItemType Directory -Path $sdk
+          Copy-Item -LiteralPath (Join-Path $env:DOTNET_ROOT 'dotnet.exe') -Destination $sdk
+          # The checker expects just one runtime. The runner has several.
+          foreach ($part in 'host/fxr', 'sdk', 'packs/Microsoft.NETCore.App.Ref', 'shared/Microsoft.NETCore.App') {
+            $source = Join-Path $env:DOTNET_ROOT $part
+            $latest = Get-ChildItem -LiteralPath $source -Directory -Filter '10.*' |
+              Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+            if (!$latest) { throw "Missing .NET 10 in $source" }
+            $parent = New-Item -ItemType Directory -Path (Join-Path $sdk $part)
+            New-Item -ItemType Junction -Path (Join-Path $parent.FullName $latest.Name) -Target $latest.FullName
+          }
           node docs/design-system/tools/check-csharp.mjs
