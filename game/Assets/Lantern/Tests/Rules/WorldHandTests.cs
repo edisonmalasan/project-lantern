@@ -19,7 +19,7 @@ namespace Lantern.Tests.Rules
             var said = new List<Refusal>();
             for (double end = now + seconds; now < end - Tick / 2;)
             {
-                Refusal refusal = hand.Step(Tick, input, pc.Body, Nobody);
+                Refusal refusal = hand.Step(Tick, input, pc.Body, Nobody, now + Tick);
                 if (refusal != Refusal.None)
                     said.Add(refusal);
                 PlayATick();
@@ -416,7 +416,7 @@ namespace Lantern.Tests.Rules
             SavedCharacter character = NewCharacter("Reed");
             var hand = new WorldHand(new WorldGuest(character, bytes => Assert.Fail("nothing is asked")), character);
 
-            Assert.AreEqual(Refusal.None, hand.Step(1, Point(1.5f, 1.5f, use: true), new Body(0.5f, 0.4f, 0.8f, 0.8f), Nobody));
+            Assert.AreEqual(Refusal.None, hand.Step(1, Point(1.5f, 1.5f, use: true), new Body(0.5f, 0.4f, 0.8f, 0.8f), Nobody, 1));
             Assert.IsNull(hand.Target);
         }
     }

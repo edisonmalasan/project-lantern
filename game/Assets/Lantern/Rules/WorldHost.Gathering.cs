@@ -36,6 +36,8 @@ namespace Lantern.Rules
                     UsesUp(asked, spot, line);
                 }
             }
+            if (refusal == Refusal.None && Rules.Gather.Of(saw).By != GatherBy.Axe)
+                TellPush(asked, WorldHand.Deed.Pick, spot);
             Finish(asked, refusal);
         }
 
