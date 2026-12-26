@@ -64,7 +64,9 @@ for (const [x, y] of [[1, 2], [-1, 1], [1, -1], [-1, -2]]) {
     const name = (seconds ? 'dig' : 'place') + Dig.way(x, y), many = Dig.blows(seconds);
     const t = seconds ? Dig.phase(progress, many) : progress * Dig.CLIPS[name].length;
     const pose = Dig.sample(name, t, seconds ? Dig.reach(seconds, many) : 1);
-    strokes.push({ x, y, name, seconds, progress, angles: [pose.lean, pose.head, ...pose.arms.flat(), pose.weapon ?? 0] });
+    // As in build-parts, keep the upper arm and forearm. The third entry is not a joint.
+    const arms = pose.arms.flatMap(([upper, lower]) => [upper, lower]);
+    strokes.push({ x, y, name, seconds, progress, angles: [pose.lean, pose.head, ...arms, pose.weapon ?? 0] });
   }
 }
 
@@ -72,6 +74,7 @@ for (const [x, y] of [[1, 2], [-1, 1], [1, -1], [-1, -2]]) {
 const BREAKS = [
   ['motion', 'seconds / 0.33', 'seconds / 0.75'],
   ['motion', 'seconds / blows / 0.2', 'seconds / blows / 0.04'],
+  ['motion', 'oneArm = tethered ||', 'oneArm ='],
   ['motion', 'Pose.strips[i] * rig.Body.stripSpread', 'Pose.strips[i]'],
   ['motion', 'CrawlSeconds = 0.09f', 'CrawlSeconds = 0.11f'],
   ['motion', 'fire.breath * 0.6f', 'fire.breath * 0.5f'],
@@ -124,6 +127,24 @@ static class Check {
         var body = Read<SpiritRig.Sheet>(Path.Combine(a[0], $"body-{run.mask}-{run.mask}.json"));
         var fire = Read<SpiritRig.Sheet>(Path.Combine(a[0], $"fire-{run.flame}-{run.flame}.json"));
         rigs[key] = rig = new SpiritRig(body.rig, fire.tongues);
+        var worker = new SpiritPuppet(motion, rig, run.mask, 0);
+        var runner = new SpiritPuppet(motion, rig, run.mask, 0);
+        worker.Play(SpiritMove.Run);
+        runner.Play(SpiritMove.Run);
+        worker.UseHand(SpiritMove.DigUp, "hand-bell-pick", 0.33, 1);
+        worker.Update(0.07f, 4, 0, tethered: true);
+        runner.Update(0.07f, 4, 0);
+        if (!worker.TurnsToolOver || !worker.Pose.armed || worker.Tool != "hand-bell-pick") return 1;
+        Near(worker.Pose.arms[2], 112, 1, true, "front arm digging");
+        Near(worker.Pose.arms[0], runner.Pose.arms[0], 1, true, "back arm on thread");
+        Near(worker.Pose.legs[0], runner.Pose.legs[0], 1, true, "running while digging");
+        worker.Update(0.09f, 4, 0);
+        if (worker.Tool != null || worker.TurnsToolOver) return 1;
+        worker.UseHand(SpiritMove.PlaceUp, null, 0, 0);
+        worker.Update(0.04f, 4, 0);
+        worker.Update(0.04f, 4, 0);
+        Near(worker.Pose.arms[2], 124, 1, true, "one push lasts beyond its first frame");
+        if (worker.Pose.armed) return 1;
       }
       var puppet = new SpiritPuppet(motion, rig, run.mask, run.seed);
       int mostFlame = 0;
