@@ -166,7 +166,8 @@ namespace Lantern
             Vector2 position = movement.Position;
             Vector2 pivot = tie;
             // Never the drawn friend itself: it moves once a frame, which physics steps read unevenly.
-            tie = Vector2.SmoothDamp(tie, target.Position, ref tieSpeed, settings.friendSmoothing,
+            Vector2 point = world == null ? target.Position : new Vector2(worldHand.X, worldHand.Y);
+            tie = Vector2.SmoothDamp(tie, point, ref tieSpeed, settings.friendSmoothing,
                 settings.maxSpeed, deltaTime);
             Vector2 pivotVelocity = (tie - pivot) / deltaTime;
             float radius = Mathf.Max(Length,
@@ -295,6 +296,13 @@ namespace Lantern
         // A thread to a Ghost drives nothing, so being moved or knocked back has to drop it here.
         private void OnTeleported()
         {
+            if (world != null)
+            {
+                Drop();
+                if (worldHand != null)
+                    world.ShakeOff(movement.WorldBody);
+                return;
+            }
             BreakFree();
             if (heldAsGhost)
                 Drop();
@@ -319,7 +327,9 @@ namespace Lantern
                 movement.KeepMomentum(settings.releaseAirDrag, settings.pullEndSpeed);
             ownFreeAt = Time.time + settings.reattachDelay;
             // Tells the Host when the free time starts.
-            if (IsSpawned && IsClientStarted)
+            if (world != null)
+                world.ShakeOff(movement.WorldBody);
+            else if (IsSpawned && IsClientStarted)
                 ShakeOff();
         }
 
@@ -328,15 +338,19 @@ namespace Lantern
         {
             if (holder == null)
                 return;
+            StartPull(holder.transform);
+        }
 
+        private void StartPull(Transform holder)
+        {
             if (IsOwner)
             {
                 // Ignored while dashing, paused or fading to a restart, and just after breaking free.
                 if (!CanBePulled || controlsOff || movement.IsDashing || Time.time < ownFreeAt - NetworkSlack)
                     return;
 
-                pullHolder = holder.transform;
-                var next = new FriendPull(movement, settings, holder.transform.position, over =>
+                pullHolder = holder;
+                var next = new FriendPull(movement, settings, holder.position, over =>
                 {
                     // Something else taking control ends it without touching the speed it gave.
                     if (pull != null)
@@ -348,11 +362,14 @@ namespace Lantern
                 pulledAsGhost = IsFallen;
                 PullsStarted++;
                 // At once, not at the next step: the Host must not finish the heal in flight. The Light is kept.
-                vitals.SetHealing(false);
+                if (world == null)
+                    vitals.SetHealing(false);
+                else if (world.Lives.TryGetValue(worldPlayer, out Rules.LifeNow life) && life.HealsAt.HasValue)
+                    world.StopHeal(movement.WorldBody);
                 Chime();
             }
 
-            pullThread = holder.transform;
+            pullThread = holder;
             pullThreadUntil = Time.time + settings.pullTime;
         }
 
@@ -374,6 +391,8 @@ namespace Lantern
                 start = Heart(transform);
                 end = Hand(pullThread);
             }
+            else if (world != null && WorldPoint(out end))
+                start = Hand(transform);
             else if (shown != null)
             {
                 start = Hand(transform);
@@ -502,7 +521,7 @@ namespace Lantern
 
         private void Update()
         {
-            if (!IsSpawned || !IsServerStarted)
+            if (world != null || !IsSpawned || !IsServerStarted)
                 return;
 
             HostPassLight();

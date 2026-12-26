@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using FishNet.Component.Transforming;
 using FishNet.Connection;
 using FishNet.Object;
@@ -16,6 +17,15 @@ namespace Lantern
         private DeviceInput devices;
 
         public LanternMovement Movement => GetComponent<LanternMovement>();
+
+        /// <summary>Called on each PC for every player in this World, after the session is ready.</summary>
+        public void EnterWorld(Rules.WorldGuest me, int player, IReadOnlyDictionary<int, LanternSpirit> players)
+        {
+            GetComponent<LanternTether>().EnterWorld(me, player, players);
+            Movement.UseGround(me);
+        }
+
+        public void LeaveWorld() => GetComponent<LanternTether>().LeaveWorld();
 
         public override void OnStartClient() => ApplyOwnership();
 

@@ -116,6 +116,7 @@ namespace Lantern
         public override void OnStopClient()
         {
             // Too late to tell the Host; it drops the link together with the Lantern Spirit.
+            LeaveWorld(disconnected: true);
             Release(keepSpeed: false, share: false);
             ShowAim(null);
             ReleaseDevices();
@@ -153,7 +154,8 @@ namespace Lantern
 
         private void FixedUpdate()
         {
-            if (!IsSpawned || !IsOwner)
+            // World input is read in OnInputFiltered so Jump and Dash arrive with the press.
+            if (world != null || !IsSpawned || !IsOwner)
                 return;
 
             step++;
@@ -221,6 +223,8 @@ namespace Lantern
 
         private void LateUpdate()
         {
+            if (worldHand != null)
+                ShowWorldAim();
             if (!ThreadEnd(out Vector3 start, out Vector3 end))
             {
                 line.enabled = false;
@@ -229,7 +233,8 @@ namespace Lantern
 
             line.enabled = true;
             // Wider as well as gold, so that colour is not the only sign.
-            bool gold = passingLight.Value;
+            bool gold = world == null ? passingLight.Value :
+                world.Lives.TryGetValue(worldPlayer, out Rules.LifeNow life) && life.PassesAt.HasValue;
             line.widthMultiplier = gold ? settings.lightPassWidth : settings.lineWidth;
             line.startColor = line.endColor = gold ? settings.lightPassColor : settings.lineColor;
             line.SetPosition(0, start);
@@ -316,6 +321,14 @@ namespace Lantern
         // Pushed or taken over: not a tap, whatever the button does next.
         private void Drop()
         {
+            if (world != null)
+            {
+                worldHand?.Drop(movement.WorldBody);
+                if (worldAim != null)
+                    worldAim.enabled = false;
+                Release(keepSpeed: false, share: false);
+                return;
+            }
             tapFriend = null;
             Drop(keepSpeed: false);
         }
@@ -344,6 +357,11 @@ namespace Lantern
         /// </summary>
         private void OnInputRead(ref MovementInput input)
         {
+            if (world != null)
+            {
+                ReadWorldLight(ref input);
+                return;
+            }
             if (input.JumpPressed || input.DashPressed)
             {
                 if (!HeldFast)
@@ -360,6 +378,11 @@ namespace Lantern
         /// </summary>
         private void OnInputFiltered(ref MovementInput input)
         {
+            if (world != null)
+            {
+                StepWorldThread(ref input);
+                return;
+            }
             if (!input.JumpPressed && !input.DashPressed)
                 return;
 
@@ -380,7 +403,7 @@ namespace Lantern
 
         bool IMovementControl.Step(ref Vector2 velocity, in MovementInput input, float deltaTime)
         {
-            if (!IsAttached || target == null)
+            if (!IsAttached || (world == null && target == null))
                 return false;
 
             if (heldFriend != null)
@@ -390,7 +413,7 @@ namespace Lantern
             }
 
             Vector2 position = movement.Position;
-            Vector2 anchor = target.Position;
+            Vector2 anchor = world == null ? target.Position : new Vector2(worldHand.X, worldHand.Y);
             float distance = Vector2.Distance(position, anchor);
             Vector2 next = Swing(ref velocity, input, deltaTime, anchor, Length, 0f, carriesSpeed: true, out _, out _);
 

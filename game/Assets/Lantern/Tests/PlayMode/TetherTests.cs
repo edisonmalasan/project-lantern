@@ -6,7 +6,7 @@ using FishNet.Managing;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
-using Rules = Lantern.Rules;
+using GameRules = Lantern.Rules;
 
 namespace Lantern.Tests
 {
@@ -64,19 +64,19 @@ namespace Lantern.Tests
         public IEnumerator WorldGroundAndTheThreadUseBlocksUntilLeaving()
         {
             yield return Play();
-            var world = new Rules.World(40, 40);
+            var world = new GameRules.World(40, 40);
             for (int x = 0; x < world.Width; x++)
             {
-                world[new Rules.Spot(x, 8)] = new Rules.Block(Rules.BlockKind.Stone);
-                world[new Rules.Spot(x, 11)] = new Rules.Block(Rules.BlockKind.Timber, Rules.BlockShape.Platform);
+                world[new GameRules.Spot(x, 8)] = new GameRules.Block(GameRules.BlockKind.Stone);
+                world[new GameRules.Spot(x, 11)] = new GameRules.Block(GameRules.BlockKind.Timber, GameRules.BlockShape.Platform);
             }
-            var roof = new Rules.Spot(16, 16);
-            world[roof] = new Rules.Block(Rules.BlockKind.Stone);
-            var server = new Rules.WorldHost(new Rules.SavedWorld(System.Guid.NewGuid(), "Room", world));
+            var roof = new GameRules.Spot(16, 16);
+            world[roof] = new GameRules.Block(GameRules.BlockKind.Stone);
+            var server = new GameRules.WorldHost(new GameRules.SavedWorld(System.Guid.NewGuid(), "Room", world));
             LanternSpirit own = OwnSpirit(rig.Host);
             host.Teleport(new Vector2(16.5f, 12.4f));
-            var wick = new Rules.SavedCharacter(System.Guid.NewGuid(), "Wick", Rules.Bag.ToStartWith());
-            Rules.WorldGuest me = server.JoinHere(1, wick, host.WorldBody);
+            var wick = new GameRules.SavedCharacter(System.Guid.NewGuid(), "Wick", GameRules.Bag.ToStartWith());
+            GameRules.WorldGuest me = server.JoinHere(1, wick, host.WorldBody);
             own.EnterWorld(me, 1, new Dictionary<int, LanternSpirit> { [1] = own });
             yield return Steps(3);
             Assert.IsTrue(host.IsGrounded);
@@ -84,7 +84,7 @@ namespace Lantern.Tests
             hostThread.Aim = Vector2.up;
             hostThread.Press();
             yield return Steps(3);
-            Assert.AreEqual(Rules.ThreadEnd.OnBlock(roof, Rules.CellSide.Bottom), server.ThreadOf(1));
+            Assert.AreEqual(GameRules.ThreadEnd.OnBlock(roof, GameRules.CellSide.Bottom), server.ThreadOf(1));
             Assert.IsTrue(hostTether.IsAttached);
             yield return null;
             Assert.IsTrue(hostTether.Line.enabled);
@@ -103,6 +103,49 @@ namespace Lantern.Tests
             host.Teleport(new Vector2(0f, RestingY));
             yield return Steps(3);
             Assert.IsTrue(host.IsGrounded, "the room's box cast is back");
+        }
+
+        [UnityTest]
+        public IEnumerator WorldFriendsSeeTheSameThreadAndCanShakeOffAPull()
+        {
+            yield return Play();
+            var world = new GameRules.World(40, 40);
+            for (int x = 0; x < world.Width; x++)
+                world[new GameRules.Spot(x, 8)] = new GameRules.Block(GameRules.BlockKind.Stone);
+            var server = new GameRules.WorldHost(new GameRules.SavedWorld(System.Guid.NewGuid(), "Room", world));
+            GameRules.SavedCharacter Character(string name) =>
+                new GameRules.SavedCharacter(System.Guid.NewGuid(), name, GameRules.Bag.ToStartWith());
+            LanternSpirit own = OwnSpirit(rig.Host), friend = FriendSeenBy(rig.Host);
+            host.Teleport(new Vector2(16.5f, 9.4f));
+            guest.Teleport(new Vector2(20.5f, 9.4f));
+            GameRules.WorldGuest wick = server.JoinHere(1, Character("Wick"), host.WorldBody);
+            GameRules.WorldGuest reed = server.JoinHere(2, Character("Reed"), guest.WorldBody);
+            var here = new Dictionary<int, LanternSpirit> { [1] = own, [2] = friend };
+            var there = new Dictionary<int, LanternSpirit> { [1] = FriendSeenBy(rig.Guest), [2] = OwnSpirit(rig.Guest) };
+            foreach (int id in here.Keys)
+            {
+                here[id].EnterWorld(wick, id, here);
+                there[id].EnterWorld(reed, id, there);
+            }
+            yield return Until(() => Mathf.Abs(friend.transform.position.x - 20.5f) < 0.1f, "Reed in the World");
+            hostThread.Aim = Vector2.right;
+            hostThread.Press();
+            yield return Steps(2);
+            Assert.AreEqual(GameRules.ThreadEnd.OnPlayer(2), server.ThreadOf(1));
+            yield return null;
+            Assert.IsTrue(there[1].GetComponent<LanternTether>().Line.enabled);
+            hostThread.LetGo();
+            yield return Steps(2);
+            Assert.IsTrue(guestTether.IsPulled);
+            guestInput.PressJump();
+            yield return Steps(2);
+            Assert.IsFalse(guestTether.IsPulled);
+            Assert.IsFalse(guest.IsControlled);
+            foreach (int id in here.Keys)
+            {
+                here[id].LeaveWorld();
+                there[id].LeaveWorld();
+            }
         }
 
         [UnityTest]
