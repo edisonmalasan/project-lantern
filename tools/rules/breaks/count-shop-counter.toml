@@ -1,0 +1,330 @@
+[[break]]
+name = "the Guest reads a reason beyond the last one"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "(int)Refusal.NotForSale"
+new = "27"
+
+[[break]]
+name = "the World has its own id"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "saved.Plan, saved.Id, saved.Rooms, saved.Residents, saved.Shop)"
+new = "saved.Plan, default, saved.Rooms, saved.Residents, saved.Shop)"
+
+[[break]]
+name = "a fallen one may ask for everything"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            isTooFast |= !guest.Stands && !MayBeAskedFallen(kind) && !closes;\n"
+new = ""
+
+[[break]]
+name = "a press too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)"
+new = "if (false)"
+
+[[break]]
+name = "a bag that changes by itself is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "                TellBag(guest);\n                TendCounter(guest);"
+new = "                TendCounter(guest);"
+
+[[break]]
+name = "files say version 3"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "Version = ShopVersion;"
+new = "Version = 3;"
+
+[[break]]
+name = "the last place in the bag is skipped"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "int place = 1; place < Bag.Places; place++"
+new = "int place = 1; place < Bag.Places - 1; place++"
+
+[[break]]
+name = "the Host still expects the old Block"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Version = 49"
+new = "Version = 43"
+
+[[break]]
+name = "the World's own rooms are not used"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "saved.Id, saved.Rooms, saved.Residents, saved.Shop)"
+new = "saved.Id, null, saved.Residents, saved.Shop)"
+
+[[break]]
+name = "the reach is longer"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "CounterReach = 3;"
+new = "CounterReach = 3.2f;"
+
+[[break]]
+name = "the reach is shorter"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "CounterReach = 3;"
+new = "CounterReach = 2.9f;"
+
+[[break]]
+name = "what a PC says of its place counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.IsFarFromThere || "
+new = ""
+
+[[break]]
+name = "a shop opens while they heal"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (asked.Guest.Life.HealsAt.HasValue)"
+new = "if (false)"
+
+[[break]]
+name = "a shut shop says nothing of why"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "ShopWhy = ShopClosed.Chose;"
+new = "ShopWhy = ShopClosed.None;"
+
+[[break]]
+name = "closing does not close"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.Guest.ShopIsOpen = false;"
+new = "asked.Guest.ShopIsOpen = true;"
+
+[[break]]
+name = "closing counts as a press"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "bool isFree = IsFree(kind) || closes;"
+new = "bool isFree = IsFree(kind);"
+
+[[break]]
+name = "a fallen player cannot close"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "!MayBeAskedFallen(kind) && !closes;"
+new = "!MayBeAskedFallen(kind);"
+
+[[break]]
+name = "a fast request is done"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.IsTooFast ? Refusal.TooFast : does(asked)"
+new = "does(asked)"
+
+[[break]]
+name = "nothing is told of the counter"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "            TellCounter(asked.Guest);\n"
+new = ""
+
+[[break]]
+name = "a new day is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopIsOpen && guest.CounterDay != rooms.Day"
+new = "guest.ShopIsOpen && guest.CounterDay > rooms.Day"
+
+[[break]]
+name = "a shut shop is told of a new day"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopIsOpen && guest.CounterDay != rooms.Day"
+new = "guest.CounterDay != rooms.Day"
+
+[[break]]
+name = "a shut shop sells"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (!guest.ShopIsOpen)\n                return Refusal.ShopShut;"
+new = "if (false)\n                return Refusal.ShopShut;"
+
+[[break]]
+name = "a shut shop buys"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (!asked.Guest.ShopIsOpen)\n                return Refusal.ShopShut;"
+new = "if (false)\n                return Refusal.ShopShut;"
+
+[[break]]
+name = "swapping says nothing of a shut shop"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "=> asked.Guest.ShopIsOpen ? Refusal.NotForSale : Refusal.ShopShut;"
+new = "=> Refusal.NotForSale;"
+
+[[break]]
+name = "any shop sells what Crumb sells"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "Prices.Asks(guest.ShopWith, thing)"
+new = "Prices.Asks(ResidentKind.Crumb, thing)"
+
+[[break]]
+name = "one more than the day allows"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = ">= offer.PerDay)"
+new = "> offer.PerDay)"
+
+[[break]]
+name = "the last coin is not enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "who.Coins < offer.Coins"
+new = "who.Coins <= offer.Coins"
+
+[[break]]
+name = "no room is not asked"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (!who.Bag.Add(new Stack(offer.Thing, 1)).IsNothing)"
+new = "if (!who.Bag.Add(new Stack(offer.Thing, 1)).IsNothing && false)"
+
+[[break]]
+name = "nothing is paid"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "who.Coins -= offer.Coins;"
+new = ""
+
+[[break]]
+name = "a bought potion is not counted"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "shop.Buys(who.Id, thing.Kind, rooms.Day);"
+new = ""
+
+[[break]]
+name = "another thing is sold"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "|| asked.Bag[place].Thing != seen)"
+new = ")"
+
+[[break]]
+name = "any number is sold"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (count != 1 && count != asked.Bag[place].Count)"
+new = "if (count < 1)"
+
+[[break]]
+name = "a favourite is sold"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.Bag.IsFavourite(place))"
+new = "false)"
+
+[[break]]
+name = "the things stay"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.Bag.Take(place, seen, count);"
+new = ""
+
+[[break]]
+name = "one is paid for"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "paid.Coins * count"
+new = "paid.Coins"
+
+[[break]]
+name = "the most coins run over"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "Owed.Sum(asked.Guest.Who.Coins, paid.Coins * count)"
+new = "asked.Guest.Who.Coins + paid.Coins * count"
+
+[[break]]
+name = "what is owed stays owed"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "            guest.Who.TakeOwed();\n"
+new = ""
+
+[[break]]
+name = "the character is not sent"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "            TellCharacter(guest);\n        }"
+new = "        }"
+
+[[break]]
+name = "the World gets no shop"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "saved.Residents, saved.Shop)"
+new = "saved.Residents)"
+
+[[break]]
+name = "a joining host learns nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            // Entering has settled what they were owed.\n            character.LearnBag();\n"
+new = ""
+
+[[break]]
+name = "the bag is not learnt as time goes"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "guest.Who.TakeOwed();\n            guest.Who.LearnBag();"
+new = "guest.Who.TakeOwed();"
+
+[[break]]
+name = "the PC learns nothing from the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "                character.LearnBag();\n"
+new = ""
+
+[[break]]
+name = "what is worn is not known"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "known.Add(worn.Value.Kind);"
+new = ";"
+
+[[break]]
+name = "the other copy is forgotten"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "known.UnionWith(other.known);"
+new = ""
+
+[[break]]
+name = "known kinds are not saved"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "WritePart(writer, character.PackKnown());"
+new = "WritePart(writer, new SavedCharacter(character.Id, character.Name, new Bag()).PackKnown());"
+
+[[break]]
+name = "the shop is not saved"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "WritePart(writer, world.Shop.Pack());"
+new = "WritePart(writer, new WorldShop().Pack());"
+
+[[break]]
+name = "old characters know only their bag"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "            foreach (Stack stack in character.Owed.Things)\n                character.Knows(stack.Kind);\n"
+new = ""
+
+[[break]]
+name = "old characters forget the gifts"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "            foreach (ItemKind kind in character.Gifts.Given)\n                character.Knows(kind);\n"
+new = ""
+
+[[break]]
+name = "another day counts"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "&& last.Day == day ? last.Count"
+new = "? last.Count"
+
+[[break]]
+name = "everybody shares one count"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "            bought.TryGetValue((character, kind), out (long Day, int Count) last) && last.Day == day ? last.Count : 0;\n\n        internal void Buys(Guid character, ItemKind kind, long day) =>\n            bought[(character, kind)]"
+new = "            bought.TryGetValue((Guid.Empty, kind), out (long Day, int Count) last) && last.Day == day ? last.Count : 0;\n\n        internal void Buys(Guid character, ItemKind kind, long day) =>\n            bought[(Guid.Empty, kind)]"
+
+[[break]]
+name = "any seconds are read"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "left < 0 || left > KeptSeconds"
+new = "left < 0"
+
+[[break]]
+name = "a character's file with paint is read as one with the shop"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "                if (version >= ShopVersion)\n                    character.UnpackKnown("
+new = "                if (version >= PaintVersion)\n                    character.UnpackKnown("
+
+[[break]]
+name = "a World's file with paint is read as one with the shop"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "            if (version >= ShopVersion)\n                saved.Shop"
+new = "            if (version >= PaintVersion)\n                saved.Shop"
+
+[[break]]
+name = "every reason is read"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "(int)Refusal.NotForSale"
+new = "(int)Refusal.HoldsNoThread"
+
+[[break]]
+name = "SaveFile: a new file says version 1"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "Version = ShopVersion;"
+new = "Version = 1;"
+
