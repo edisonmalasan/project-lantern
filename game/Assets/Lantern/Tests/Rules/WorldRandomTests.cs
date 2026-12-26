@@ -94,7 +94,7 @@ namespace Lantern.Tests.Rules
                 .Concat(Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).PlacesObject || Item.Of(kind).Worn != WearKind.None).Select(kind => new Thing(kind, colour: (byte)random.Next(3))))
                 .ToArray();
 
-            Thing[] special = { ItemKind.Door, ItemKind.Chest };
+            Thing[] special = { ItemKind.Door, ItemKind.Door, ItemKind.Door, ItemKind.Chest };
 
             for (int step = 0; step < Steps; step++)
             {
@@ -118,7 +118,7 @@ namespace Lantern.Tests.Rules
                         if (isCrowded)
                             break;
                         // Doors and chests more often: they do more than stand.
-                        Thing lucky = random.Next(5) == 0 ? AnyOf(special) : AnyOf(found);
+                        Thing lucky = random.Next(3) == 0 ? AnyOf(special) : AnyOf(found);
                         int many = random.Next(1, Item.Of(lucky.Kind).PlacesObject || Item.Of(lucky.Kind).Worn != WearKind.None ? 3 : 30);
                         loose.Add(new Stack(lucky, many), default);
                         Book(lucky, many);
@@ -220,8 +220,10 @@ namespace Lantern.Tests.Rules
                         Assert.IsTrue(Crafting.Make(chosen.Number, bag, near, stations).Yes);
                         foreach (ItemCount need in chosen.Needs)
                             Book(need.Kind, -need.Count);
-                        foreach (ItemCount one in chosen.Makes)
-                            Book(one.Kind, one.Count);
+                        // A grown station is not in the bag: only the Host grows the one that stands.
+                        if (!chosen.GrowsItsStation)
+                            foreach (ItemCount one in chosen.Makes)
+                                Book(one.Kind, one.Count);
                         Did("made", true);
                         break;
                     }
