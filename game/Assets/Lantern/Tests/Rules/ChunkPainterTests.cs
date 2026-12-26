@@ -16,7 +16,7 @@ namespace Lantern.Tests.Rules
     {
         private const string Small = @"{
  'ink': '#010101',
- 'lines': { 'ink': 0.1, 'top': 0.2, 'bottom': 0.15, 'crack': 0.05, 'outline': 0.25, 'outlineTriangle': 2 },
+ 'lines': { 'ink': 0.1, 'top': 0.2, 'bottom': 0.15, 'crack': 0.05, 'outline': 0.25, 'outlineTriangle': 2, 'slopeScale': 1.5 },
  'crack': { 'color': '#020202', 'alpha': 0.5 },
  'broken': [[0.1, 0.3], [0.6, 0.9]],
  'standIn': { 'block': 'Stone', 'wall': 'Stone' },
@@ -24,13 +24,19 @@ namespace Lantern.Tests.Rules
   'None': { 'fill': null, 'top': null, 'bottom': null, 'edgeLine': false },
   'Stone': { 'fill': '#100000', 'top': '#100001', 'topStyle': 'solid', 'bottom': '#100002', 'edgeLine': true },
   'MeadowSoil': { 'fill': '#200000', 'top': '#200001', 'topStyle': 'grass', 'bottom': '#200002', 'edgeLine': true,
-   'surfaceBand': { 'color': '#200003', 'height': 0.3 } },
+   'surfaceBand': { 'color': '#200003', 'height': 0.3 }, 'bareTop': '#200004', 'bareTopStyle': 'broken' },
   'Rubble': { 'fill': '#300000', 'top': '#300001', 'topStyle': 'broken', 'bottom': '#300002', 'edgeLine': true,
    'marks': [ { 'kind': 'rect', 'x': 0.1, 'y': 0.2, 'w': 0.3, 'h': 0.1, 'color': '#300004' },
      { 'kind': 'line', 'x1': 0.2, 'y1': 0.5, 'x2': 0.8, 'y2': 0.5, 'w': 0.1, 'color': '#300005' },
      { 'kind': 'tri', 'points': [[0.4, 0.6], [0.8, 0.6], [0.6, 0.9]], 'color': '#300006' } ] }
  },
- 'shapes': { 'Platform': { 'height': 0.25, 'edgeLine': true,
+ 'shapes': {
+  'Half': {'height':0.5,'marks':false,'fill':{'kind':'rect','x':0,'y':0,'w':1,'h':0.5},'topFace':{'kind':'line','x1':0,'y1':0.5,'x2':1,'y2':0.5},'covers':{'bottom':[0,1],'left':[0,0.5],'right':[0,0.5]}},
+  'RisesRight': {'marks':false,'fill':{'kind':'tri','points':[[0,0],[1,1],[1,0]]},'topFace':{'kind':'line','x1':0,'y1':0,'x2':1,'y2':1},'covers':{'bottom':[0,1],'right':[0,1]}},
+  'RisesLeft': {'marks':false,'fill':{'kind':'tri','points':[[0,0],[0,1],[1,0]]},'topFace':{'kind':'line','x1':0,'y1':1,'x2':1,'y2':0},'covers':{'bottom':[0,1],'left':[0,1]}},
+  'CeilingRisesRight': {'marks':false,'fill':{'kind':'tri','points':[[0,0],[0,1],[1,1]]},'bottomFace':{'kind':'line','x1':0,'y1':0,'x2':1,'y2':1},'covers':{'top':[0,1],'left':[0,1]}},
+  'CeilingRisesLeft': {'marks':false,'fill':{'kind':'tri','points':[[0,1],[1,1],[1,0]]},'bottomFace':{'kind':'line','x1':0,'y1':1,'x2':1,'y2':0},'covers':{'top':[0,1],'right':[0,1]}},
+  'Platform': { 'height': 0.25, 'edgeLine': true,
    'shapes': [ { 'kind': 'rect', 'x': 0, 'y': 0.75, 'w': 1, 'h': 0.25, 'color': '#400000' } ],
    'leftBracket': { 'kind': 'tri', 'points': [[0, 0.75], [0.2, 0.75], [0, 0.55]], 'color': '#400001' },
    'rightBracket': { 'kind': 'tri', 'points': [[1, 0.75], [0.8, 0.75], [1, 0.55]], 'color': '#400002' } } },
@@ -65,10 +71,10 @@ namespace Lantern.Tests.Rules
 
         private static PlainLook Look() => PlainLook.Read(Small.Replace('\'', '"'));
 
-        private ChunkShapes Paint(int x = 0, int y = 0)
+        private ChunkShapes Paint(int x = 0, int y = 0, PlainLook look = null)
         {
             var into = new ChunkShapes();
-            new ChunkPainter(Look(), world, objects, has).Paint(new Chunk(x, y), into);
+            new ChunkPainter(look ?? Look(), world, objects, has).Paint(new Chunk(x, y), into);
             return into;
         }
 
@@ -208,12 +214,12 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AHalfBlockAndASlopeAreTheirFillOnly()
+        public void AHalfBlockAndASlopeKeepTheirFill()
         {
             Set(3, 4, BlockKind.Stone, BlockShape.Half);
             Set(5, 4, BlockKind.Stone, BlockShape.RisesRight);
             Set(7, 4, BlockKind.Stone, BlockShape.CeilingRisesLeft);
-            var shapes = Paint().Blocks;
+            var shapes = Paint().Blocks.Where(one => one.Colour == 0x100000FF).ToList();
             Same(shapes, Say(0x100000FF, 3, 4, 4, 4.5), Say(0x100000FF, 5, 4, 6, 5), Say(0x100000FF, 7, 4, 8, 5));
             Assert.AreEqual(new[] { 4, 3, 3 }, shapes.Select(one => one.Corners).ToArray());
             // The slope that rises to the right is full at its right.
@@ -222,6 +228,135 @@ namespace Lantern.Tests.Rules
             // The ceiling that rises to the left is full above, and at its right down to the floor of the Spot.
             var ceiling = Enumerable.Range(0, 3).Select(shapes[2].Corner).ToList();
             CollectionAssert.DoesNotContain(ceiling, (7f, 4f));
+        }
+
+        [Test]
+        public void AnOpenDoorUsesItsOwnShapesWithTheSameOutlineOrFallsBackIfAbsent()
+        {
+            Set(3, 3, BlockKind.Stone);
+            var door = new WorldObject(ItemKind.Door, new Spot(3, 4));
+            objects.Put(door);
+            var look = PlainLook.Read(Sheets.Read(OfTheGame));
+            var shut = Paint(look: look).Objects;
+            Assert.AreEqual(8, shut.Count);
+            Assert.AreEqual(3.86f, shut[4].Corner(2).X, 0.001);
+            var body = new Body(1.5f, 5, 0.8f, 0.8f);
+            var host = new ObjectHost(objects, new LooseItems());
+            Assert.AreEqual(Refusal.None, host.Decide(1, ObjectRequest.UseDoor(1, door.Spot, body.X, body.Y, open: true),
+                body, Array.Empty<Body>(), Bag.ToStartWith(), Guid.NewGuid()).Refusal);
+            var open = Paint(look: look).Objects;
+            Assert.AreEqual(8, open.Count);
+            Assert.AreEqual(4, open.Take(4).Count(part => part.Colour == shut[0].Colour));
+            Assert.AreEqual(3.37f, open[1].Corner(2).X, 0.001, "outline around the narrow post");
+            Assert.AreEqual(3.34f, open[5].Corner(2).X, 0.001);
+            Assert.AreEqual(5.86f, open[4].Corner(0).Y, 0.001, "lintel");
+            Same(Paint().Objects, Say(0x600004FF, 3.1, 4, 3.9, 6));
+        }
+
+        [Test]
+        public void BareSoilHasADashedLineInAHoleOrUnderABoardButNoneUnderStone()
+        {
+            Set(3, 4, BlockKind.MeadowSoil);
+            string[] Bare() => Said(Paint().Blocks.Where(part => part.Colour == 0x200004FF));
+            Assert.IsEmpty(Bare());
+            foreach (Block above in new[] { new Block(BlockKind.None, wall: WallKind.Stone), new Block(BlockKind.Timber, BlockShape.Platform) })
+            {
+                world[new Spot(3, 5)] = above;
+                CollectionAssert.AreEqual(new[] { Say(0x200004FF, 3.1, 4.8, 3.3, 5), Say(0x200004FF, 3.6, 4.8, 3.9, 5) }, Bare());
+            }
+            Set(3, 5, BlockKind.Stone);
+            Assert.IsEmpty(Bare());
+        }
+
+        [Test]
+        public void HalfABlockHidesOnlyHalfTheOtherSideEvenAcrossChunks()
+        {
+            Set(31, 4, BlockKind.Stone, BlockShape.Half, WallKind.Stone);
+            Set(32, 4, BlockKind.Rubble);
+            var half = Paint();
+            Assert.AreEqual(1, half.Walls.Count);
+            Same(half.Blocks, Say(0x100000FF, 31, 4, 32, 4.5), Say(0x100001FF, 31, 4.3, 32, 4.5),
+                Say(0x100002FF, 31, 4, 32, 4.15), Say(Ink, 31, 4.4, 32, 4.5), Say(Ink, 31, 4, 32, 4.1),
+                Say(Ink, 31, 4, 31.1, 4.5));
+            var full = Paint(1).Blocks;
+            Same(full.Where(one => one.Colour == Crack), Say(Crack, 0, 4, 0.05, 4.5));
+            CollectionAssert.Contains(Said(full), Say(Ink, 0, 4.5, 0.1, 5));
+            CollectionAssert.DoesNotContain(Said(full), Say(Ink, 0, 4, 0.1, 5));
+            Set(31, 4, BlockKind.Rubble, BlockShape.Half);
+            Assert.IsFalse(Paint(1).Blocks.Any(part => part.Colour == Crack));
+        }
+
+        [Test]
+        public void TheSheetSetsTheHeightTheCoveredIntervalAndTheStyleOfBareSoil()
+        {
+            int first = Small.IndexOf("'Half':", StringComparison.Ordinal);
+            int last = Small.IndexOf("'RisesRight':", StringComparison.Ordinal);
+            string sheet = Small.Substring(0, first) + Small.Substring(first, last - first).Replace("0.5", "0.4") + Small.Substring(last);
+            var look = PlainLook.Read(sheet.Replace("'bareTopStyle': 'broken'", "'bareTopStyle': 'solid'").Replace('\'', '"'));
+            Set(3, 4, BlockKind.MeadowSoil, BlockShape.Half);
+            Set(3, 5, BlockKind.None, wall: WallKind.Stone);
+            Set(4, 4, BlockKind.Stone);
+            CollectionAssert.IsSubsetOf(new[]
+            {
+                Say(0x200000FF, 3, 4, 4, 4.4), Say(0x200004FF, 3, 4.2, 4, 4.4),
+                Say(Crack, 4, 4, 4.05, 4.4), Say(Ink, 4, 4.4, 4.1, 5)
+            }, Said(Paint(look: look).Blocks));
+        }
+
+        [Test]
+        public void CoveredFacesHaveNoShiningSeam()
+        {
+            Set(4, 4, BlockKind.Stone);
+            Set(4, 5, BlockKind.Stone, BlockShape.RisesRight);
+            Set(4, 3, BlockKind.Stone, BlockShape.CeilingRisesLeft);
+            Set(3, 4, BlockKind.Stone, BlockShape.RisesRight);
+            Set(5, 4, BlockKind.Stone, BlockShape.RisesLeft);
+            // Only the fill of the middle Block lies wholly in this Spot.
+            Same(Paint().Blocks.Where(part => Enumerable.Range(0, part.Corners).Select(part.Corner)
+                .All(p => p.X >= 4 && p.X <= 5 && p.Y >= 4 && p.Y <= 5)), Say(0x100000FF, 4, 4, 5, 5));
+            Set(4, 5, BlockKind.Rubble, BlockShape.Half);
+            Same(Paint().Blocks.Where(part => part.Colour == Crack), Say(Crack, 4, 4.95, 5, 5));
+            Set(4, 5, BlockKind.Stone, BlockShape.CeilingRisesLeft);
+            CollectionAssert.Contains(Said(Paint().Blocks), Say(0x100001FF, 4, 4.8, 5, 5));
+        }
+
+        [TestCase(BlockShape.RisesRight, true, true)]
+        [TestCase(BlockShape.RisesLeft, true, false)]
+        [TestCase(BlockShape.CeilingRisesRight, false, true)]
+        [TestCase(BlockShape.CeilingRisesLeft, false, false)]
+        public void SlopeEdgesAreScaledAndStayInsideTheTriangle(BlockShape shape, bool floor, bool rises)
+        {
+            Set(3, 4, BlockKind.Stone, shape);
+            var parts = Paint().Blocks;
+            Assert.AreEqual(3, parts[0].Corners);
+            float Depth((float X, float Y) p) => ((rises ? p.X - 3 : 4 - p.X) - (p.Y - 4)) * (floor ? 1 : -1);
+            foreach (var part in parts)
+                for (int i = 0; i < part.Corners; i++)
+                {
+                    var p = part.Corner(i);
+                    Assert.That(p.X, Is.InRange(3f, 4f));
+                    Assert.That(p.Y, Is.InRange(4f, 5f));
+                    Assert.GreaterOrEqual(Depth(p), -0.00001f, Say(part));
+                }
+            float Thickness(uint colour) => parts.Where(one => one.Colour == colour)
+                .Select(one => Enumerable.Range(0, one.Corners).Select(one.Corner).Max(Depth)).Min();
+            Assert.AreEqual(0.15, Thickness(Ink), 0.0001);
+            Assert.AreEqual(floor ? 0.3 : 0.225, Thickness(floor ? 0x100001FF : 0x100002FF), 0.0001);
+        }
+
+        [Test]
+        public void SlopingGrassHasTheSameHeightAndTheBareLineFollowsTheSlope()
+        {
+            Set(3, 4, BlockKind.MeadowSoil, BlockShape.RisesRight);
+            var band = Paint().Blocks.Single(one => one.Colour == 0x200003FF);
+            Assert.AreEqual(4.7f, Enumerable.Range(0, band.Corners).Select(band.Corner).Where(p => p.X == 4).Min(p => p.Y), 0.0001);
+            Set(3, 5, BlockKind.None, wall: WallKind.Stone);
+            var bare = Paint().Blocks;
+            Assert.IsFalse(bare.Any(one => one.Colour == 0x200003FF || one.Colour == 0x200001FF));
+            Same(bare.Where(one => one.Colour == 0x200004FF), Say(0x200004FF, 3.1, 4, 3.3, 4.3),
+                Say(0x200004FF, 3.6, 4.3, 3.9, 4.9));
+            Set(3, 4, BlockKind.Rubble, BlockShape.RisesRight);
+            Assert.IsFalse(Paint().Blocks.Any(one => one.Colour >= 0x300004FF && one.Colour <= 0x300006FF));
         }
 
         [Test]
