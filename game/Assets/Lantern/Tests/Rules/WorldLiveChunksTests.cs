@@ -71,6 +71,34 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void LiveChunksAreLeftAboveAndBelowAsToTheSide()
+        {
+            // They stand in row 4 of the Chunks, and have rows 2 to 6.
+            Pc reed = OneInAWideWorld();
+            Chunk low = new Chunk(7, 2), high = new Chunk(7, 6);
+            void IsAtHeight(float y)
+            {
+                reed.Body = new Body(reed.Body.X, y, 0.8f, 0.8f);
+                host.See(1, reed.Body);
+                Play(1);
+            }
+
+            // Up: 8 Blocks past where row 2 stopped being within 2 Chunks.
+            IsAtHeight(167.9f);
+            Assert.IsTrue(reed.Guest.Ground.Has(low), "kept below");
+            IsAtHeight(168.1f);
+            Assert.IsFalse(reed.Guest.Ground.Has(low), "left below");
+
+            // And down again, past where row 6 stopped.
+            IsAtHeight(120.1f);
+            Assert.IsTrue(reed.Guest.Ground.Has(low), "sent again");
+            Assert.IsTrue(reed.Guest.Ground.Has(high), "kept above");
+            IsAtHeight(119.9f);
+            Assert.IsFalse(reed.Guest.Ground.Has(high), "left above");
+            AssertTheSame(reed);
+        }
+
+        [Test]
         public void LiveChunksComeBackToWhoTurnsRoundWhileTheWordThatTheyWereLeftIsOnItsWay()
         {
             Pc reed = OneInAWideWorld();
