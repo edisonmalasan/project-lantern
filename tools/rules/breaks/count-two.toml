@@ -1,0 +1,19 @@
+[[break]]
+name = "a refused stop spends a moth"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = "            bool stops = IsSmallAndThrown(by, shot, asked.Player) &&\n                (letters.TryGetValue(by, out thrown) ? thrown.Free(shot) : !stoppedShots.Contains((by, shot)))\n                && Weapons.Swarms.Stop(asked.Player, clock);"
+new = "            bool stops = Weapons.Swarms.Stop(asked.Player, clock) && IsSmallAndThrown(by, shot, asked.Player) &&\n                (letters.TryGetValue(by, out thrown) ? thrown.Free(shot) : !stoppedShots.Contains((by, shot)));"
+
+[[break]]
+name = "nobody hears of somebody moving in"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = '''
+OutdateWatches();
+                Moved?.Invoke();
+            }
+            return Refusal.None;'''
+new = '''
+OutdateWatches();
+            }
+            return Refusal.None;'''
+
