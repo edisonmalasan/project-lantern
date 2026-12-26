@@ -49,6 +49,11 @@ Keep each ore’s pick requirement. A refused dig leaves the readings unchanged.
 | 3 Projection | Use one square per Spot, origin lower left, marker at centre. At default zoom one Block is one map pixel. Use a 1920 × 1080 reference surface as in [the HUD](screens-two.md). Scale pointer and drawing together. Unseen neighbours never reveal contents |
 | 4 Zoom and select | Four steps, 2, 1, ½, ¼ Blocks per reference pixel. Coarsest fits a 2000-wide World in 1000 pixels. At that step aggregate only seen cells in each 2 × 2, show no unseen icons. Zoom one step about cursor, clamp pan at World edges. Select the nearest visible marker within 12 reference pixels inclusive, tie by stable id. Otherwise use the Spot under the pointer, flooring each coordinate. Test 12 vs 13, a hit closing the map and the last valid Spot in either mirror |
 
+### Shared checks
+
+**QA additions** for the rest of [the tickets](step-3.md#3-the-tickets).
+- **3E.4 Event bar.** Project the Event’s World anchor into the current gameplay camera rectangle before HUD overlays. An anchor on any edge is in view. Outside by any amount shows the arrow while the full bar is visible. Measure straight from the local player’s centre to the anchor. At offsets (60,80) show the full bar. At (60,81) show the face alone, no arrow or words. Use the [ordinary countdown](screens-two.md#the-event-bar-step-3) before the Event.
+
 ### City rooms
 
 **3c · QA additions.** Use the [clock ledge](places-step-3.md#wheelhouse--3c12) for 3c.1 and the [four rooms](places-step-3.md#four-rooms-along-the-way--3c-3a2a) for all coordinates. Keep ordinary Use reach and chest ownership.
