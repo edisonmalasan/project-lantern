@@ -34,6 +34,7 @@ namespace Lantern.Rules
     /// PaintVersion adds two colours to each Spot, including a boss's ground, and open pots after a character's coins.
     /// ShopVersion appends, in a World, what was bought in its shops, and in a character the kinds they have held. An
     /// older character knows what is in the bag, on them, owed to them and what bosses gave.
+    /// TrapVersion appends, in a World, its traps. Older Worlds have none.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -43,7 +44,8 @@ namespace Lantern.Rules
         private const byte PersonalVersion = 12;
         private const byte PaintVersion = 13;
         private const byte ShopVersion = 14;
-        private const byte Version = ShopVersion;
+        private const byte TrapVersion = 15;
+        private const byte Version = TrapVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -194,6 +196,7 @@ namespace Lantern.Rules
             WritePart(writer, world.Residents.Pack());
             world.Personal.Write(writer);
             WritePart(writer, world.Shop.Pack());
+            WritePart(writer, world.Traps.Pack());
             return bytes.ToArray();
         }
 
@@ -375,6 +378,8 @@ namespace Lantern.Rules
                 saved.Personal.Read(reader, world);
             if (version >= ShopVersion)
                 saved.Shop.Unpack(ReadPart(reader));
+            if (version >= TrapVersion)
+                saved.Traps.Unpack(ReadPart(reader));
             return saved;
         }
 

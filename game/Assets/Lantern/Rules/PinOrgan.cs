@@ -320,8 +320,32 @@ namespace Lantern.Rules
 
         private static int Takes(TrapBody body) => body.Kind == TrapBodyKind.Mob
             ? ToMobs
-            : Math.Min(Armour.Leaves(ToPlayers, body.ArmourPoints, body.FullHealth, isBoss: false),
-                body.FullHealth * Most / 100);
+            : TakesFromPlayer(body.ArmourPoints, body.FullHealth);
+
+        // What a pin takes of a player who has so much Armour and full health.
+        internal static int TakesFromPlayer(int armourPoints, int fullHealth) =>
+            Math.Min(Armour.Leaves(ToPlayers, armourPoints, fullHealth, isBoss: false), fullHealth * Most / 100);
+
+        // For a player's own PC: whether this pin, flying by the clock alone, meets somebody who goes from the one place to
+        // the other while the time goes from before to now, both in seconds since the key began to turn. part: how far along
+        // that way it first does.
+        internal bool Reaches(World world, int pin, double before, double now, Body from, Body to, out double part)
+        {
+            part = 0;
+            double fired = FiresAt(pin), lands = fired + Far / Speed;
+            if (!(now > before && now >= fired && before < lands))
+                return false;
+            double start = Math.Max(before, fired), end = Math.Min(now, lands);
+            double near = (start - fired) * Speed, far = (end - fired) * Speed;
+            double startPart = (start - before) / (now - before), endPart = (end - before) / (now - before);
+            InLane was = Lane(from), at = Lane(to);
+            if (!Meets(InLane.Between(was, at, startPart), InLane.Between(was, at, endPart), near, far, near, far, Hair,
+                    out double first)
+                || near + (far - near) * first > WallAt(world, 0, far))
+                return false;
+            part = startPart + (endPart - startPart) * first;
+            return true;
+        }
 
         // Coming in counts, being there does not.
         private bool SetsOff(IReadOnlyList<TrapBody> bodies)

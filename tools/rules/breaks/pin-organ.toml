@@ -63,22 +63,20 @@ new = "Most = 61;"
 [[break]]
 name = "there is no cap"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "body.FullHealth * Most / 100);"
+old = "fullHealth * Most / 100);"
 new = "int.MaxValue);"
 
 [[break]]
 name = "Armour does not count"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = "ToPlayers, body.ArmourPoints,"
+old = "ToPlayers, armourPoints,"
 new = "ToPlayers, 0,"
 
 [[break]]
 name = "the cap comes before Armour"
 file = "game/Assets/Lantern/Rules/PinOrgan.cs"
-old = """Math.Min(Armour.Leaves(ToPlayers, body.ArmourPoints, body.FullHealth, isBoss: false),
-                body.FullHealth * Most / 100);"""
-new = """Armour.Leaves(Math.Min(ToPlayers, body.FullHealth * Most / 100), body.ArmourPoints, body.FullHealth,
-                isBoss: false);"""
+old = "Math.Min(Armour.Leaves(ToPlayers, armourPoints, fullHealth, isBoss: false), fullHealth * Most / 100);"
+new = "Armour.Leaves(Math.Min(ToPlayers, fullHealth * Most / 100), armourPoints, fullHealth, isBoss: false);"
 
 [[break]]
 name = "a Mob is capped like a player"

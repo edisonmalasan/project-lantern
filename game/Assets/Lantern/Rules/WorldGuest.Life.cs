@@ -42,6 +42,8 @@ namespace Lantern.Rules
         /// </summary>
         public void BeHit(HurtBy by, double struck, Body player)
         {
+            if (by.Of == HurtOf.Trap)
+                struckBy.Add((by.Number, by.Which));
             if (IsIn)
                 Ask(MessageKind.BeHit, player, writer =>
                 {

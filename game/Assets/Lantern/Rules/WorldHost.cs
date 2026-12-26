@@ -69,6 +69,8 @@ namespace Lantern.Rules
             public (int Enemy, double At)? HitLast;
             public int MothsTold;
             public double MothsNext;
+            /// <summary>Where the traps saw them at their step before, or null.</summary>
+            public Body? TrapFrom;
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
@@ -141,6 +143,8 @@ namespace Lantern.Rules
             {
                 seen.Clear();
                 See(body, now);
+                // They crossed nothing and came into nothing on the way.
+                TrapFrom = null;
                 SafeGround = body;
                 SentTo = number;
             }
@@ -232,7 +236,11 @@ namespace Lantern.Rules
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
         public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
             : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
-                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents, saved.Shop) => personal = saved.Personal;
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents, saved.Shop)
+        {
+            personal = saved.Personal;
+            traps = saved.Traps;
+        }
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
@@ -304,6 +312,7 @@ namespace Lantern.Rules
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellAllTraps(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -445,6 +454,7 @@ namespace Lantern.Rules
             LetThemGetUp();
             ExpirePersonal(passed);
             StepCaravans(passed);
+            StepTraps(passed);
             TellBossesHealth();
             TellWorn();
             TellDoors();
@@ -570,6 +580,7 @@ namespace Lantern.Rules
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellAllTraps(guest);
             CameIn?.Invoke(player);
         }
 
@@ -599,7 +610,7 @@ namespace Lantern.Rules
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind) || closes;
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
-                || kind == MessageKind.ReturnLetter
+                || kind == MessageKind.ReturnLetter || kind == MessageKind.CrossLine
                 || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
@@ -692,6 +703,12 @@ namespace Lantern.Rules
                     HurtBy by = Messages.ReadHurtBy(r);
                     double struck = Messages.ReadTime(r);
                     return asked => BeHit(asked, by, struck);
+                }
+                case MessageKind.CrossLine:
+                {
+                    int thread = r.ReadInt32();
+                    float fromX = r.ReadSingle(), fromY = r.ReadSingle(), toX = r.ReadSingle(), toY = r.ReadSingle();
+                    return asked => CrossLine(asked, thread, fromX, fromY, toX, toY);
                 }
                 case MessageKind.Heal:
                 {
@@ -1280,6 +1297,8 @@ namespace Lantern.Rules
         {
             falls.Changed(spot, clock);
             rooms.ChangedAt(spot);
+            // What stood on it goes, and everybody hears at the next step.
+            traps.GroundChanged(world, spot);
             checkPocket = true;
             checkWay = true;
             byte[] message = null;
