@@ -172,6 +172,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GateTurnFinishedInOneLongStepIsToldEvenThoughBothTimesAreZero()
+        {
+            Pc reed = Joined(1, 161.8f);
+            int gulp = GateGulp();
+            Play(1);
+            Assert.AreEqual((true, 0.0), (reed.Guest.Mobs[gulp].GateGuardsRight, reed.Guest.Mobs[gulp].GateTurnsSince));
+
+            // A long step can take the whole turn. Only the guarded side changes.
+            host.IsCross = mob => true;
+            host.Tick(now += 1);
+            Assert.AreEqual((false, 0.0), GateOf(gulp));
+            Play(0.5);
+            Assert.AreEqual((false, 0.0), (reed.Guest.Mobs[gulp].GateGuardsRight, reed.Guest.Mobs[gulp].GateTurnsSince));
+        }
+
+        [Test]
         public void GateIsSeenTurningByWhoJoinsInTheMiddleOfIt()
         {
             Joined(1, 161.8f);
