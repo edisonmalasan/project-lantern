@@ -33,14 +33,20 @@ new = 'has'
 [[break]]
 name = "a Block under a Platform is not in the open"
 file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
-old = 'openUp = above == Open || above == Board'
-new = 'openUp = above == Open'
+old = 'beside == Open || beside == Board || beside == Sky'
+new = 'beside == Open || beside == Sky'
 
 [[break]]
-name = "grass grows under a Block"
+name = "grass grows in a dug hole"
 file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
-old = 'openUp && its.BandHeight > 0'
-new = 'its.BandHeight > 0'
+old = 'isGrown = above == Sky'
+new = 'isGrown = IsOpen(above)'
+
+[[break]]
+name = "the grass line is there in a dug hole"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'its.IsGrass ? isGrown : openUp'
+new = 'openUp'
 
 [[break]]
 name = "loose ground has a whole top edge"
@@ -69,7 +75,7 @@ new = 'left > 0'
 [[break]]
 name = "no line at a left side that meets air"
 file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
-old = 'openLeft = left == Open || left == Board'
+old = 'openLeft = IsOpen(left)'
 new = 'openLeft = left == Board'
 
 [[break]]
@@ -223,10 +229,16 @@ old = 'IsThere(chunk) ? world.VersionOf(chunk) : -1'
 new = 'world.VersionOf(chunk)'
 
 [[break]]
-name = "a border matters where nothing of one's own stands at it"
+name = "the Chunks at the corners are not looked at"
 file = "game/Assets/Lantern/Rules/ChunkViews.cs"
-old = 'mine != ChunkPainter.Open && mine != ChunkPainter.Unknown'
-new = 'mine != 12345'
+old = ', (-1, -1), (1, -1), (-1, 1), (1, 1)'
+new = ''
+
+[[break]]
+name = "a view stays when its ground is left"
+file = "game/Assets/Lantern/Rules/ChunkViews.cs"
+old = ' || !IsThere(chunk))'
+new = ')'
 
 [[break]]
 name = "a change that is seen is not drawn"

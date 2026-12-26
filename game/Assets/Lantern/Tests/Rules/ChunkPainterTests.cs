@@ -128,9 +128,30 @@ namespace Lantern.Tests.Rules
         {
             Set(3, 4, BlockKind.MeadowSoil);
             string band = Say(0x200003FF, 3, 4.7, 4, 5);
-            CollectionAssert.Contains(Said(Paint().Blocks), band);
-            Set(3, 5, BlockKind.Stone);
-            CollectionAssert.DoesNotContain(Said(Paint().Blocks), band);
+            string blade = Say(0x200001FF, 3, 4.8, 4, 5);
+            CollectionAssert.IsSubsetOf(new[] { band, blade }, Said(Paint().Blocks));
+            // Under a Block of any shape, and in front of a back wall as in a dug hole, the soil is bare.
+            foreach (var above in new[]
+            {
+                new Block(BlockKind.Stone), new Block(BlockKind.Timber, BlockShape.Platform),
+                new Block(BlockKind.None, wall: WallKind.Stone)
+            })
+            {
+                world[new Spot(3, 5)] = above;
+                var bare = Said(Paint().Blocks);
+                CollectionAssert.DoesNotContain(bare, band, above.ToString());
+                CollectionAssert.DoesNotContain(bare, blade, above.ToString());
+            }
+            // The hole still has its ink line.
+            CollectionAssert.Contains(Said(Paint().Blocks), Say(Ink, 3, 4.9, 4, 5));
+        }
+
+        [Test]
+        public void TheTopEdgeOfOtherGroundIsThereInAHoleToo()
+        {
+            Set(3, 4, BlockKind.Stone);
+            Set(3, 5, BlockKind.None, wall: WallKind.Stone);
+            CollectionAssert.Contains(Said(Paint().Blocks), Say(0x100001FF, 3, 4.8, 4, 5));
         }
 
         [Test]

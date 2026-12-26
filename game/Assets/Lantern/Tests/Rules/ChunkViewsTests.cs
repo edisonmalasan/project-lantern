@@ -161,14 +161,42 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void GroundThatComesAndChangesNothingAtTheBorderLeavesTheNeighbourBe()
+        public void ADigAtACornerDrawsAllFourThatMeetThere()
         {
-            arrived = new HashSet<Chunk> { At(1, 1) };
+            Set(63, 63, BlockKind.Stone);
+            var picture = new Picture(56, 56, 40, 40);
+            views.Look(picture, 1000, draw, free);
+            Set(63, 63, BlockKind.None);
+            views.Look(picture, 1000, draw, free);
+            CollectionAssert.AreEquivalent(new[] { At(1, 1), At(2, 1), At(1, 2), At(2, 2) }, draw);
+        }
+
+        [Test]
+        public void AWallHammeredAwayAboveABorderDrawsTheGroundBelowAgain()
+        {
+            Set(48, 63, BlockKind.MeadowSoil);
+            world[new Spot(48, 64)] = new Block(BlockKind.None, wall: WallKind.Stone);
+            var picture = new Picture(48, 56, 16, 16);
+            views.Look(picture, 1000, draw, free);
+            world[new Spot(48, 64)] = new Block(BlockKind.None);
+            views.Look(picture, 1000, draw, free);
+            CollectionAssert.AreEquivalent(new[] { At(1, 1), At(1, 2) }, draw);
+        }
+
+        [Test]
+        public void GroundThatIsLeftLosesItsViewAndItsNeighboursKnow()
+        {
+            arrived = new HashSet<Chunk> { At(1, 1), At(2, 1) };
+            Set(63, 48, BlockKind.Stone);
             Look(52, 48);
-            // Air next to air: whether it has come changes no drawing of the first.
+            arrived.Remove(At(2, 1));
+            Look(52, 48);
+            CollectionAssert.AreEqual(new[] { At(2, 1) }, free);
+            CollectionAssert.AreEqual(new[] { At(1, 1) }, draw);
+            CollectionAssert.AreEqual(new[] { At(1, 1) }, views.Made);
             arrived.Add(At(2, 1));
             Look(52, 48);
-            CollectionAssert.AreEqual(new[] { At(2, 1) }, draw);
+            CollectionAssert.AreEquivalent(new[] { At(1, 1), At(2, 1) }, draw);
         }
 
         [Test]

@@ -16,7 +16,8 @@ namespace Lantern.Rules
         {
             public uint Fill, Top, Bottom, Band;
             public float BandHeight;
-            public bool IsBroken, HasEdgeLine;
+            // IsGrass: the top edge is grass, and is there only where grass grows.
+            public bool IsBroken, IsGrass, HasEdgeLine;
             public LookShape[] Marks;
         }
 
@@ -112,7 +113,7 @@ namespace Lantern.Rules
             var look = new BlockLook
             {
                 Fill = ColourOf(entry, "fill"), Top = ColourOf(entry, "top"), Bottom = ColourOf(entry, "bottom"),
-                IsBroken = Word(entry, "topStyle") == "broken", HasEdgeLine = Truth(entry, "edgeLine"),
+                IsBroken = Word(entry, "topStyle") == "broken", IsGrass = Word(entry, "topStyle") == "grass", HasEdgeLine = Truth(entry, "edgeLine"),
                 Marks = Has(entry, "marks") ? Items(entry, "marks").Select(Shape).ToArray() : Array.Empty<LookShape>()
             };
             if (Has(entry, "surfaceBand"))

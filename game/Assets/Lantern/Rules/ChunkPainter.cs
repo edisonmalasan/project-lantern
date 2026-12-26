@@ -9,8 +9,9 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class ChunkPainter
     {
-        // What a Spot is to the Block beside it: a kind of whole Block (above 0), or one of these.
-        internal const int Open = 0, Board = -1, Unknown = -2;
+        // What a Spot is to the Block beside it: a kind of whole Block (above 0), or one of these. Sky is air with no
+        // back wall.
+        private const int Open = 0, Board = -1, Unknown = -2, Sky = -3;
 
         private readonly PlainLook look;
         private readonly World world;
@@ -50,15 +51,19 @@ namespace Lantern.Rules
 
         private static bool IsWhole(Block block) => block.Kind != BlockKind.None && !block.IsOff && block.Shape == BlockShape.Full;
 
-        // The one truth about what a neighbour shows: the views compare it to know whether a border has changed.
-        internal static int At(World world, Func<Chunk, bool> has, Spot spot)
+        private int At(Spot spot)
         {
             if (!world.Contains(spot) || has != null && !has(Chunk.Of(spot)))
                 return Unknown;
             Block block = world[spot];
-            return IsWhole(block) ? (int)block.Kind
-                : block.Kind != BlockKind.None && !block.IsOff && block.Shape == BlockShape.Platform ? Board : Open;
+            if (IsWhole(block))
+                return (int)block.Kind;
+            if (block.Kind == BlockKind.None)
+                return block.Wall == WallKind.None ? Sky : Open;
+            return !block.IsOff && block.Shape == BlockShape.Platform ? Board : Open;
         }
+
+        private static bool IsOpen(int beside) => beside == Open || beside == Board || beside == Sky;
 
         private void PaintWall(ChunkShapes into, WallKind kind, int x, int y)
         {
@@ -93,17 +98,18 @@ namespace Lantern.Rules
             }
 
             int kind = (int)block.Kind;
-            int above = At(world, has, new Spot(spot.X, spot.Y + 1)), below = At(world, has, new Spot(spot.X, spot.Y - 1));
-            int left = At(world, has, new Spot(spot.X - 1, spot.Y)), beside = At(world, has, new Spot(spot.X + 1, spot.Y));
-            bool openUp = above == Open || above == Board, openDown = below == Open || below == Board;
-            bool openLeft = left == Open || left == Board, openRight = beside == Open || beside == Board;
+            int above = At(new Spot(spot.X, spot.Y + 1)), below = At(new Spot(spot.X, spot.Y - 1));
+            int left = At(new Spot(spot.X - 1, spot.Y)), beside = At(new Spot(spot.X + 1, spot.Y));
+            bool openUp = IsOpen(above), openDown = IsOpen(below), openLeft = IsOpen(left), openRight = IsOpen(beside);
+            // Grass grows under the sky only (docs/design-system/turf.md), so a dug hole stays bare.
+            bool isGrown = above == Sky;
 
             into.Blocks.Add(LookShape.Box(x, y, right, top, its.Fill));
-            if (openUp && its.BandHeight > 0)
+            if (isGrown && its.BandHeight > 0)
                 into.Blocks.Add(LookShape.Box(x, top - its.BandHeight, right, top, its.Band));
             foreach (LookShape mark in its.Marks)
                 into.Blocks.Add(mark.Moved(x, y));
-            if (openUp)
+            if (its.IsGrass ? isGrown : openUp)
             {
                 if (its.IsBroken)
                     foreach ((float from, float to) in look.Broken)
@@ -134,7 +140,7 @@ namespace Lantern.Rules
         private void PaintBoard(ChunkShapes into, Spot spot, int x, int y)
         {
             PlainLook.BoardLook board = look.Board;
-            int left = At(world, has, new Spot(spot.X - 1, spot.Y)), right = At(world, has, new Spot(spot.X + 1, spot.Y));
+            int left = At(new Spot(spot.X - 1, spot.Y)), right = At(new Spot(spot.X + 1, spot.Y));
             bool endsLeft = left != Board && left != Unknown, endsRight = right != Board && right != Unknown;
             foreach (LookShape part in board.Beam)
                 into.Blocks.Add(part.Moved(x, y));

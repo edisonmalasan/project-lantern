@@ -7,22 +7,23 @@ namespace Lantern.Rules
     /// <summary>
     /// Which Chunk views the game has on this PC, and which to make, draw again or free. Ask Look in every picture, and
     /// do as it says in the same one: draw each Chunk of the first list with ChunkPainter, in a view made now if there is
-    /// none, and free the views of the second. A new one for each World.
+    /// none, and free the views of the second. A new one for each World. When to draw again does not hang on the look.
     /// </summary>
     public sealed class ChunkViews
     {
         /// <summary>A view is made this near the picture, in Blocks, and freed only further off than KeptWithin.</summary>
         public const float MadeWithin = 8, KeptWithin = 16;
 
-        // The Chunk to the left, to the right, below and above.
-        private static readonly (int X, int Y)[] sides = { (-1, 0), (1, 0), (0, -1), (0, 1) };
+        // The Chunks beside, below and above, and those at the corners.
+        private static readonly (int X, int Y)[] sides = { (-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1) };
 
-        // What a view was drawn from.
+        // What a view was drawn from: its own versions, and of each Chunk round it the Blocks that touch it, null where
+        // the ground is not there.
         private sealed class View
         {
             public int Blocks, Objects;
-            public readonly int[] Versions = new int[4];
-            public readonly int[][] Borders = new int[4][];
+            public readonly int[] Versions = new int[sides.Length];
+            public readonly Block?[][] Borders = new Block?[sides.Length][];
         }
 
         private readonly World world;
@@ -42,7 +43,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// draw: at most so many Chunks, the nearest first; what does not fit comes at a later call. free: all that are
-        /// far now. Both lists are cleared first.
+        /// far now, or whose ground is not there any more. Both lists are cleared first.
         /// </summary>
         public void Look(Picture picture, int most, List<Chunk> draw, List<Chunk> free)
         {
@@ -50,8 +51,9 @@ namespace Lantern.Rules
                 throw new ArgumentOutOfRangeException(nameof(most), most, "Nothing would ever be drawn.");
             draw.Clear();
             free.Clear();
+            // Ground that a Guest has left is unknown again, and its view goes with it.
             foreach (Chunk chunk in views.Keys)
-                if (!IsNear(picture, chunk, KeptWithin))
+                if (!IsNear(picture, chunk, KeptWithin) || !IsThere(chunk))
                     free.Add(chunk);
             foreach (Chunk chunk in free)
                 views.Remove(chunk);
@@ -136,20 +138,17 @@ namespace Lantern.Rules
             }
         }
 
-        // What the Blocks of this Chunk see beyond that side of it. Where none of its own stands at the border, whatever
-        // is over there changes nothing.
-        private int[] Border(Chunk chunk, int side)
+        // All that lies beyond that side or corner and touches this Chunk, whole: whatever a look reads of it.
+        private Block?[] Border(Chunk chunk, int side)
         {
             (int x, int y) = sides[side];
             Spot corner = chunk.Corner;
-            var seen = new int[Chunk.Size];
-            for (int i = 0; i < Chunk.Size; i++)
+            var seen = new Block?[x != 0 && y != 0 ? 1 : Chunk.Size];
+            for (int i = 0; i < seen.Length; i++)
             {
-                var own = x != 0 ? new Spot(corner.X + (x < 0 ? 0 : Chunk.Size - 1), corner.Y + i)
-                    : new Spot(corner.X + i, corner.Y + (y < 0 ? 0 : Chunk.Size - 1));
-                int mine = ChunkPainter.At(world, has, own);
-                if (mine != ChunkPainter.Open && mine != ChunkPainter.Unknown)
-                    seen[i] = ChunkPainter.At(world, has, new Spot(own.X + x, own.Y + y));
+                var spot = new Spot(corner.X + (x < 0 ? -1 : x > 0 ? Chunk.Size : i), corner.Y + (y < 0 ? -1 : y > 0 ? Chunk.Size : i));
+                if (world.Contains(spot) && IsThere(Chunk.Of(spot)))
+                    seen[i] = world[spot];
             }
             return seen;
         }
