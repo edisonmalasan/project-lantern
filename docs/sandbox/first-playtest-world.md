@@ -216,6 +216,7 @@ Prepared mid-World save on the `800 × 240` step-2 recipe (`WorldRecipe.Larger`,
   1. Kept the feel World at exactly `200 × 100` (`y = 50` surface) so all 10 stations sit on one readable horizon with full room above for swings and below for the dark cave, deep strata, and `24 × 11` trap cellar.
   2. Put the swing-gap return Platforms on the **left wall only** (`x = 78..81`), so falling in never soft-locks anyone and also never lets a walker bypass the `14`-wide swing gap through the pit.
   3. Used `A` for `Table` and `K` for `Workbench` in the grid key so they do not collide with `T` (`Tree`) or `W` (`StreetLamp` in `WorldText.cs`).
-- **Open questions for the Producer:**
+- **Settled by the Producer, 2026-12-26:** 1. **Old Hush first,** since the Bell of step 0 already runs in Unity; Great-Uncle Gulp after it. 2. **Yes,** the check becomes a tool together with the loader for this World.
+- **The questions were:**
   1. **Which boss does Part D wire first — Great-Uncle Gulp or Old Hush?** *Recommendation:* **Old Hush** if reusing `BellBoss` from Step 0 speeds up the thin World slice (`#38`), or **Great-Uncle Gulp** if `UncleMould` is wired first; the Part D list supports both at `90` and `116` Blocks from Start.
   2. **Should the scratch check script (`~200` lines) become a `tools/feel_world_check.py` check later?** *Recommendation:* **Yes, once `#38` adds a loader for the fixed feel World**, so `WorldText` and `RoomCheck` edits never drift from this sheet.
