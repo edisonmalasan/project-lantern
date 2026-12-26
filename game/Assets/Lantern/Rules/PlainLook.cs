@@ -14,11 +14,20 @@ namespace Lantern.Rules
     {
         internal sealed class BlockLook
         {
-            public uint Fill, Top, Bottom, Band;
+            public uint Fill, Top, Bottom, Band, BareTop;
             public float BandHeight;
             // IsGrass: the top edge is grass, and is there only where grass grows.
-            public bool IsBroken, IsGrass, HasEdgeLine;
+            public bool IsBroken, IsGrass, HasEdgeLine, BareBroken;
             public LookShape[] Marks;
+        }
+
+        // A half Block or slope. The four intervals run left to right or bottom to top.
+        internal sealed class Profile
+        {
+            public LookShape Fill;
+            public bool Marks, IsTop;
+            public float LeftY, RightY;
+            public readonly (float From, float To)[] Covers = new (float, float)[4];
         }
 
         internal sealed class WallLook
@@ -40,7 +49,7 @@ namespace Lantern.Rules
             public float Height;
             public bool IsBehind;
             // The outline first, if it has one, then the object. Empty for what nobody sees.
-            public LookShape[] Shapes;
+            public LookShape[] Shapes, OpenShapes;
         }
 
         internal uint Ink { get; private set; }
@@ -49,9 +58,11 @@ namespace Lantern.Rules
         internal float TopWidth { get; private set; }
         internal float BottomWidth { get; private set; }
         internal float CrackWidth { get; private set; }
+        internal float SlopeScale { get; private set; }
         internal (float From, float To)[] Broken { get; private set; }
         internal BoardLook Board { get; private set; }
 
+        private readonly Dictionary<BlockShape, Profile> profiles = new Dictionary<BlockShape, Profile>();
         private readonly Dictionary<BlockKind, BlockLook> blocks = new Dictionary<BlockKind, BlockLook>();
         private readonly Dictionary<WallKind, WallLook> walls = new Dictionary<WallKind, WallLook>();
         private readonly Dictionary<ObjectKind, ObjectLook> objects = new Dictionary<ObjectKind, ObjectLook>();
@@ -67,6 +78,7 @@ namespace Lantern.Rules
         public bool Knows(ObjectKind kind) => objects.ContainsKey(kind);
 
         internal BlockLook Of(BlockKind kind) => blocks.TryGetValue(kind, out BlockLook look) ? look : otherBlock;
+        internal Profile Of(BlockShape shape) => shape == BlockShape.Full ? null : profiles[shape];
         internal WallLook Of(WallKind kind) => walls.TryGetValue(kind, out WallLook look) ? look : otherWall;
 
         /// <summary>Null: the sheet has no drawing of it, and nothing is shown.</summary>
@@ -83,6 +95,7 @@ namespace Lantern.Rules
             look.TopWidth = Number(lines, "top");
             look.BottomWidth = Number(lines, "bottom");
             look.CrackWidth = Number(lines, "crack");
+            look.SlopeScale = Number(lines, "slopeScale");
             float outline = Number(lines, "outline"), outlineTriangle = Number(lines, "outlineTriangle");
 
             Dictionary<string, object> crack = Members(sheet, "crack");
@@ -99,7 +112,11 @@ namespace Lantern.Rules
             foreach (KeyValuePair<string, object> entry in Members(sheet, "objects"))
                 if (Enum.TryParse(entry.Key, out ObjectKind kind) && kind != ObjectKind.None)
                     look.objects[kind] = ObjectOf(Members(entry.Value, entry.Key), look.Ink, outline, outlineTriangle);
-            look.Board = BoardOf(Members(Members(sheet, "shapes"), "Platform"));
+            Dictionary<string, object> shapes = Members(sheet, "shapes");
+            look.Board = BoardOf(Members(shapes, "Platform"));
+            foreach (BlockShape shape in Enum.GetValues(typeof(BlockShape)))
+                if (shape != BlockShape.Full && shape != BlockShape.Platform)
+                    look.profiles.Add(shape, ProfileOf(Members(shapes, shape.ToString())));
 
             Dictionary<string, object> standIn = Members(sheet, "standIn");
             if (!Enum.TryParse(Word(standIn, "block"), out BlockKind block) || !look.blocks.TryGetValue(block, out look.otherBlock)
@@ -116,6 +133,11 @@ namespace Lantern.Rules
                 IsBroken = Word(entry, "topStyle") == "broken", IsGrass = Word(entry, "topStyle") == "grass", HasEdgeLine = Truth(entry, "edgeLine"),
                 Marks = Has(entry, "marks") ? Items(entry, "marks").Select(Shape).ToArray() : Array.Empty<LookShape>()
             };
+            if (Has(entry, "bareTop"))
+            {
+                look.BareTop = ColourOf(entry, "bareTop");
+                look.BareBroken = Has(entry, "bareTopStyle") && Word(entry, "bareTopStyle") == "broken";
+            }
             if (Has(entry, "surfaceBand"))
             {
                 Dictionary<string, object> band = Members(entry, "surfaceBand");
@@ -123,6 +145,30 @@ namespace Lantern.Rules
                 look.BandHeight = Number(band, "height");
             }
             return look;
+        }
+
+        private static Profile ProfileOf(Dictionary<string, object> entry)
+        {
+            bool top = Has(entry, "topFace");
+            var face = Members(entry, top ? "topFace" : "bottomFace");
+            var fill = Members(entry, "fill");
+            if (Word(face, "kind") != "line" || Number(face, "x1") != 0 || Number(face, "x2") != 1
+                || Word(fill, "kind") is not ("tri" or "rect"))
+                throw new FormatException("A cut Block needs a fill and a face from left to right.");
+            var profile = new Profile
+            {
+                Fill = Shape(fill, 0, 0, 0, uncoloured: true), Marks = Truth(entry, "marks"),
+                IsTop = top, LeftY = Number(face, "y1"), RightY = Number(face, "y2")
+            };
+            foreach (var side in Members(entry, "covers"))
+            {
+                float[] span = Numbers(side.Value, 2);
+                if (!Enum.TryParse(side.Key, true, out CellSide name) || name >= CellSide.Slope
+                    || span[0] < 0 || span[0] >= span[1] || span[1] > 1)
+                    throw new FormatException("Invalid covered side of a Block.");
+                profile.Covers[(int)name] = (span[0], span[1]);
+            }
+            return profile;
         }
 
         private static WallLook WallOf(Dictionary<string, object> entry)
@@ -150,26 +196,30 @@ namespace Lantern.Rules
         {
             if (!Truth(entry, "visibleInPlay"))
                 return new ObjectLook { Shapes = Array.Empty<LookShape>() };
-            List<object> parts = Items(entry, "shapes");
-            var shapes = new List<LookShape>();
-            if (Has(entry, "edgeLine") && Truth(entry, "edgeLine"))
-                shapes.AddRange(parts.Select(part => Shape(part, ink, outline, outline * outlineTriangle)));
-            shapes.AddRange(parts.Select(Shape));
+            LookShape[] Drawing(string key)
+            {
+                List<object> parts = Items(entry, key);
+                var shapes = new List<LookShape>();
+                if (Has(entry, "edgeLine") && Truth(entry, "edgeLine"))
+                    shapes.AddRange(parts.Select(part => Shape(part, ink, outline, outline * outlineTriangle)));
+                shapes.AddRange(parts.Select(Shape));
+                return shapes.ToArray();
+            }
             return new ObjectLook
             {
                 Height = Number(entry, "height"), IsBehind = Has(entry, "behind") && Truth(entry, "behind"),
-                Shapes = shapes.ToArray()
+                Shapes = Drawing("shapes"), OpenShapes = Has(entry, "openShapes") ? Drawing("openShapes") : null
             };
         }
 
         private static LookShape Shape(object part) => Shape(part, 0, 0, 0);
 
         // A part of a drawing: a rect, a tri or a line. With an outline width, its backing in that ink instead.
-        private static LookShape Shape(object part, uint ink, float outline, float outlineTriangle)
+        private static LookShape Shape(object part, uint ink, float outline, float outlineTriangle, bool uncoloured = false)
         {
             Dictionary<string, object> entry = Members(part, "a shape");
             bool isBacking = outline > 0;
-            uint colour = isBacking ? ink : ColourOf(entry, "color");
+            uint colour = isBacking || uncoloured ? ink : ColourOf(entry, "color");
             bool glows = !isBacking && Has(entry, "selfLit") && Truth(entry, "selfLit");
             switch (Word(entry, "kind"))
             {
