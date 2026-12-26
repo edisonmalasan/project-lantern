@@ -131,7 +131,7 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.FrostMint, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining },
-            new ObjectType(ObjectKind.Forge3, 2, 2, Hold.Ground, ItemKind.Forge3, isStation: true) { Head = PondHead.Heavy }
+            new ObjectType(ObjectKind.Forge3, 2, 2, Hold.Ground, ItemKind.Forge3, isStation: true) { Head = PondHead.Heavy, GrownFrom = ObjectKind.Forge2 }
         };
 
         public readonly ObjectKind Kind;
@@ -163,6 +163,9 @@ namespace Lantern.Rules
 
         /// <summary>A thread can be tied to it.</summary>
         public readonly bool HoldsThread;
+
+        /// <summary>The station that was made into this one where it stood, or None.</summary>
+        public ObjectKind GrownFrom { get; private set; }
 
         /// <summary>What it makes of a Pond on a Stick that hits it.</summary>
         public PondHead Head { get; private set; }

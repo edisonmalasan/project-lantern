@@ -231,15 +231,20 @@ namespace Lantern.Rules
         public IEnumerable<ItemKind> StationsNear(Body player) =>
             All.Where(it => it.Type.IsStation && Reaches(player, it, Near)).Select(it => it.Type.Item).Distinct();
 
+        /// <summary>For Crafting: the station of this very kind nearest to this player, or null if none is near.</summary>
+        public WorldObject StationNear(Body player, ItemKind station) =>
+            All.Where(it => it.Type.IsStation && it.Type.Item == station && Reaches(player, it, Near))
+                .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).FirstOrDefault();
+
         /// <summary>For Crafting: the chests near this player, the nearest first.</summary>
         public IEnumerable<Chest> ChestsNear(Body player) =>
             All.Where(it => it.Chest != null && Reaches(player, it, Near))
                 .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest);
 
-        // Of a chest, which has one Spot. Squared.
+        // From the middle of a chest or a station. Squared.
         private static float Distance(Body player, WorldObject it)
         {
-            float across = it.Spot.X + 0.5f - player.X, up = it.Spot.Y + 0.5f - player.Y;
+            float across = it.Spot.X + it.Type.Width / 2f - player.X, up = it.Spot.Y + it.Height / 2f - player.Y;
             return across * across + up * up;
         }
 

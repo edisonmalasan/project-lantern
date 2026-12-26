@@ -148,7 +148,8 @@ namespace Lantern.Rules
             foreach (ItemCount need in recipe.Needs)
                 fromChests.Add(new ItemCount(need.Kind, need.Count - UseFromBag(after, need.Kind, need.Count)));
             // Check asks about an upgrade without a weapon first: then nothing is added, and it fits.
-            bool fits = weapon is { } chosen ? Strengthen(after, chosen.Place, recipe.UpgradesTo) : AddResults(after, recipe);
+            bool fits = weapon is { } chosen ? Strengthen(after, chosen.Place, recipe.UpgradesTo)
+                : recipe.GrowsItsStation || AddResults(after, recipe);
             if (!fits)
                 return new CraftAnswer(station, missing, Often(false), noRoom: true);
             if (!forGood)

@@ -50,6 +50,13 @@ namespace Lantern.Rules
             Needs = Array.AsReadOnly(needs);
         }
 
+        /// <summary>
+        /// What it makes is a station that the one it is made at grows into, where it stands: a Forge 2 into a Forge 3.
+        /// Nothing goes into the bag. The Host replaces the object.
+        /// </summary>
+        public bool GrowsItsStation => Makes.Count == 1 && ObjectType.Of(Makes[0].Kind) is ObjectType made
+            && made.GrownFrom != ObjectKind.None && ObjectType.Of(made.GrownFrom).Item == Station;
+
         private const ItemKind Hand = ItemKind.None, Bench = ItemKind.Workbench, Forge = ItemKind.Forge2;
 
         public static readonly IReadOnlyList<Recipe> All = Numbered(
@@ -91,7 +98,9 @@ namespace Lantern.Rules
             Make(Hand, 1, ItemKind.StoneWall, WallType.FromOneBlock, (ItemKind.Stone, 1)),
             Make(Hand, 1, ItemKind.TimberWall, WallType.FromOneBlock, (ItemKind.Timber, 1)),
             Make(Hand, 1, ItemKind.BrickWall, WallType.FromOneBlock, (ItemKind.Brick, 1)),
-            Make(Hand, 1, ItemKind.GlassWall, WallType.FromOneBlock, (ItemKind.Glass, 1)));
+            Make(Hand, 1, ItemKind.GlassWall, WallType.FromOneBlock, (ItemKind.Glass, 1)),
+            // Step 3. This one puts nothing into the bag: the Forge 2 it is made at grows into it.
+            Make(Forge, 3, ItemKind.Forge3, 1, (ItemKind.BellBronze, 10), (ItemKind.BrassBar, 10)));
 
         private static Recipe Make(ItemKind station, int stage, ItemKind made, int count, params (ItemKind, int)[] needs) =>
             new Recipe(station, stage, 0, new[] { new ItemCount(made, count) }, Counts(needs));
