@@ -232,3 +232,42 @@ Use the Oiler’s walk 3, sight 10 and the Stilt Wheel’s rest 1.5 unless chang
 | Webs. Entering a flower W holds for 1. Re-enter only after leaving. Plain mesh passes. Tether holds at W until cut with one strike | Lace Maker U, lampcap threads. Bite at reach 3. After rest spin one 4-wide line for 4 with flowers at both ends. Centre body weak. Cut either end to release all | Grey Parcel U. Tap to shake, Use to unwrap. Draw once on appearance, keep through saves. Equal weights for growl (Bite, drops thread wax), rattle (one ordinary pot roll), voice (release an actually waiting eligible Resident). Omit voice when none. Never clone a Resident or consume the fixed bundle |
 
 **Trial boundaries.** Compare 0.49 and 0.50 on bow, 0.99 and 1 on a moving step. A truce breaker’s Helper attributes the hit to its owner. Cancel a warning if peace returns before it lands. Movement clips at first solid as for the clock ledge. If a once-only parcel’s Resident is already free, show an empty wrapping and remove it without another reward.
+
+## 3k–r · What starts a fight and what stays
+
+**Kept.** Keep every attack in the regional sheets. Main fights scale like the worm, mini bosses have fixed health as in [the balance rules](weapons-and-rarity.md#5-numbers-from-start-to-end). Use existing loss and participation rules. **Trial** where silent, a first wake checks a standing player only, retries after loss cost nothing on that first fight. Use the usual 3 s after all fall, 10 s empty to abandon, 40 radius at an open landmark. Memory attempts on a beaten main boss cost 5 lamp oil each. A memory loss never takes a permanent win away.
+
+| Fight | Kept and trial wake boundary | Reward comparison and return |
+|---|---|---|
+| 3k [Tall Goodnight](boss-fights-meadow.md), 2,100 | Fifth lamp in Dim. All five in Bright wait until Dim. No second fight that night after a win | Night Cap once, halves dark Mob sight. Trial 1 snuff tin each win. Safe lit wood stays. On a later Dim use memory lamp, overlay the five lights only during combat |
+| 3l [Neverback](boss-fights-dunes.md), 2,100 | Trial step onto the last two columns of the 60-wide road opposite the entrance cleft. Mirror once | Keep the road. Trial 3 catch teeth per participant for one later Good Catch, no early Accessory. Put approved Great Shell in the first pair if missing, never a second free copy. Memory lamp by that end |
+| 3m [Hedgehog](creatures-meadow.md), 230 | Cross the white gate. Later close it on another day | Hedge Seed grows one 1 × 3 hedge in 2. Keep the flowering gate open on victory |
+| 3n [Ringing Wood](creatures-whitewood.md), 350 | Enter beneath the 12-wide wood. Later ring the hatch | First Frost, freeze a step for 3 when water exists. Keep the hut, protect its occupants on replay |
+| 3o [Old Sandglass](creatures-dunes.md), 350 | Enter within 12 of the waist as for Turns Over. Later Use the lower bowl | Turned Glass, radius 6 for 5, half the fight’s range. Trial use the same fall limit, only loose things and loose Blocks. Both bowls remain |
+| 3p [Mother Lode](creatures-caverns.md), 700 | Pick hits the marked vein. Later hit the pulse left on the frame | A Nose for It shows ore within 10 for 1 per pick strike. Trial first rich vein 12 cold iron ore, six bars as for one great lamp. Use up to 12 natural stone cells of the final trail. No second ore on reset, no replacement of builds |
+| 3q Old Rustle, 700 | Hold the bench with the thread for 1 within the drawn bed. Later repeat | Trial Bench Peg, a portable seat like Hedge Seed. One at a time, 3-wide Platform in clear air on the leaf surface, returns on pickup or support loss. No room credit |
+| 3r Wrong Way Up, 2,100 | Use the lit cellar handle on the ground at local 26 before the oak gets up. Later use the memory lamp outside the home | Keep the room. Trial 4 copper leaves, 4 burrs and 4 smoked honey per participant, one land craft’s worth in total. No required progression |
+
+**3m–q trial.** Use the [Hedge Seed](creatures-meadow.md) odds on each mini boss’s own special, independently per participant, 1 in 4 guaranteed on the eighth eligible win without one. Reset that counter only on award. Always pay 5 M (20 / 30 / 30 / 45 / 45 coins in order), half a fruit by stage. No main boss choice or oil fee. Retry a victory only from the next Bright, one wake per action. Keep the sleeping landmark and the win flag through repeats. Refuse before waking if restoration would overwrite a build or trap a body. No payout on abandonment. Crumb’s tip names the action in the middle column after Old Hush and only once that fight and reward are live.
+
+### 3q · The blanket
+
+**Trial.** Use the 48-wide bed and intact surface at 421. First warning after the ordinary 1.5 start delay. Cycle lift, antler, rake, bench, with ordinary boss rest. A move hurts each target once. All three exposed parts share one health bar and take ordinary damage only while up. No contact damage otherwise. A dig invalidating a column removes that column’s attack and support. Skip a wholly invalid footprint. If all three are lost, expose the bench at the viewing tunnel roof, x 21–26 for 3 each cycle, so the fight can still end.
+
+| Move | Trial compared with the drawing and the worm |
+|---|---|
+| Lift | Warn 1, rise 3 in 0.5, hold 0.5, lower in 0.5. At top shake riders sideways 2 away from centre over the hold, left on tie. No damage. Tether to firm ground resists. Clip at walls |
+| Antler | Mark x 6–8 for 1, thrust up 4 in 0.2 at Plunge speed, heavy 68. Remain exposed 2. Sidestep or dive |
+| Rake | Mark x 30–40 for 0.6. Hand five wide, three high. Start at 36–40 and sweep left 6 at 10, hit 34. Stay exposed 2. Jump or dive |
+| Bench | Mark x 21–26 for 1, rise 2 in 0.5. Exposed 3, no hit. Holding its thread continuously for the first 1 extends exposure to 4 once, like the oak latch |
+
+Return each exposed part harmlessly at end of exposure. On win or loss lower the bed as in the drawing, free Tethers, restore no dug leaves. Leave a visible grip at the tunnel roof if the seat above is gone.
+
+### 3r · Boots, points, cellar
+
+**Trial.** Two equal halves of the worm’s health, then the climb. Whole fight stays inside the 54 × 30 drawing. Attack only at floor level. Use ordinary first delay and rests. Each warning locks nearest standing fighter, ties by player number. One hit per player per attack. No hit through the protected room. No attack during the climb.
+
+1. Two boots each take a quarter of total health, width 4, height 3. Start at x 10–13 and 40–43. Alternate intact boots. Mark a four-wide patch centred on target feet, round left, clamp to 0–50. Warn 1, land from 4 up at 20 for 68 like Plunge. Stay exposed 2. A held thread during the final 0.5 extends that window by 1. Break each separately, no spill. Skip a broken boot.
+2. Bare points share the remaining half. Alternate left and right, starting left. Warn a 12-long stripe for 0.6, rush a two-wide point across it at 16, height 2 for 34. Centre stripe on the marked player, clamp left edge to 0–42. Jump the point. Expose it for 1.5 at the far end. A hook held on the trailing branch gives the same extra 1. If a home blocks either attack, clip before it and expose at the last clear position.
+3. At zero stop hits and stand the oak over local 26–27. No victory yet. Use the drawing’s outside climb and top shelf. Last thread release at the handle leaves 4. Use at 28 or 29 for 2 uninterrupted. Starting exactly 2 after release succeeds, later fails. A partner may hold throughout. Falling interrupts Use only. An abandoned climb resets combat.
+4. Commit the win once on completion. Turn over in 2 like the moth’s exit, with no rotating collider. Settle the drawn home once, renew rooms, test both exits and reopen. On repeat leave occupants, doors, builds and inventory untouched. Use the exterior ledges on both sides. If neither climb works, refuse the memory before taking oil.
