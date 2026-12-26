@@ -14,9 +14,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 1. Artist and Animator: the four masks in motion and parts
 
-**Status (2026-12-26, 08:49):** **In progress** on `art/masks-parts`.
+**Status (2026-12-26, 09:17):** **Done (all 4 steps), unmerged** on `art/masks-parts` (`cb906123`, pushed `[skip ci]`, clean trial merge against `next-playtest`; nothing run in Unity; details in `docs/design-system/new-heads.md`). **Waiting for:** **Art Director** look at the pictures; **Lead Programmer** review of the exported parts and the C# that reads them (**best merged together with that C#**, or the game shows mask badges beside lamp-headed figures); `check-csharp.mjs` (needs `dotnet`, not run); `game-*` pictures (wait for the game). Kept here until merged.
 
-**Branch:** `art/masks-parts` (rebase or reset from `origin/next-playtest`; the old branch at `1637b4b9` has no commits of its own). **Reviewed by:** Art Director (pictures), Lead Programmer (exported parts).
+**Branch:** `art/masks-parts`. **Reviewed by:** Art Director (pictures), Lead Programmer (exported parts).
 
 **Read:** [style.md](../design-system/style.md) (especially [the reuse verdict](../design-system/style.md#verdict-on-existing-art)), [new-heads.md](../design-system/new-heads.md#sheet-2-verdict), [pictures/meadow-style.md](../design-system/pictures/meadow-style.md), and the art scripts in `docs/design-system/`.
 
@@ -35,7 +35,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 **Status (2026-12-26, 09:10):**
 - **`docs/step-3` (`1a67efde`):** **Lead Programmer PASS, QA FAIL on 5 slices** (Boiler Suit, coloured light, map, three City rooms, Tuning bell — Game Designer mends next; first starts `3C.1` and `3F.1` can be tested as they are).
-- **`docs/step-3-numbers` (`e6ef4cbd`, from `1a67efde`, 10 commits `[skip ci]`):** **Done, unmerged** — slice index, traps/Forge 3/spread, worm & prizes, 10 land cards, 16 boss cards, 3 lands & City Mobs, 6 small lands, landmarks & Leaf Deep fights, recipes, gale/mixed-land thresholds and repeat gifts (doc checker 0 errors). Review tip `e6ef4cbd` (`3C.1–3`, `3F` and `3f` first, then `3j` with `3J`, then cards). Trial values await Producer approval (temporary substitutes before Tunings, spawn weights, prizes, prices; Q5 still blocks unapproved drops). Kept here until merged.
+- **`docs/step-3-numbers` (`e6ef4cbd`, from `1a67efde`, 10 commits `[skip ci]`):** **Producer approved all trial values** (2026-12-26, including the 16 boss cards of Q5; stay marked as trial until played). Kept here until merged.
 
 **Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
 
@@ -90,6 +90,8 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 **Done when** every drawing is checked by script, every choice has exact measurements ready for tests, and every open question names an owner.
 
 ## 5. Art Director and Designer: first repainting of the Long Meadow
+
+**Status (2026-12-26, 09:18):** **In progress** on `art/meadow-repaint-1` (Art Director + one delegated image worker).
 
 **Branch:** `art/meadow-repaint-1` (from `origin/next-playtest`, where `pictures/meadow-style-day.png` and `-night.png` are merged). **Reviewed by:** Art Director (judges every sheet against `style.md`).
 
