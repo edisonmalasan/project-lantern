@@ -209,11 +209,12 @@ namespace Lantern.Tests.Rules
         {
             // The organ is left of the Gulp.
             (int thread, _) = TrapCellar();
-            Joined(1, 170.5f);
+            var seen = MobHitsOf(Joined(1, 170.5f));
             int gulp = GateGulp(155, facesRight);
             Assert.IsTrue(harbour.Traps.Cross(thread, now, null));
             Play(3);
             Assert.AreEqual(facesRight ? GateGulpHealth - PinOrgan.ToMobs : GateGulpHealth, Mobs[gulp].Health);
+            Assert.AreEqual((gulp, MobSide.Left, !facesRight), seen.Single());
         }
 
         // What the gate stopped is spent: it does not hit once it has got past the middle of the Gulp.
@@ -230,15 +231,18 @@ namespace Lantern.Tests.Rules
             host.See(9, wick.Body);
             int gulp = GateGulp(181.5f, facesRight: false);
             Fight(0.3);
+            var seen = MobHitsOf(wick);
             Knocks(wick, number);
             Fight(1.2);
             Assert.AreEqual(GateGulpHealth, Mobs[gulp].Health);
+            Assert.AreEqual((gulp, MobSide.Left, true), seen.Single());
         }
 
         [Test]
         public void GateStopsADraggedJarThatThenRunsOn()
         {
             Pc reed = Glazier(), wick = Glazier(161, 2);
+            var seen = MobHitsOf(wick);
             int gulp = GateGulp(160), jar = Dummy(163);
             Fight(0.5);
             ThrowsAt(reed, jar);
@@ -247,6 +251,7 @@ namespace Lantern.Tests.Rules
             Ticks(60);
             Assert.AreEqual(158, Mobs[jar].X, 0.01f);
             Assert.AreEqual(GateGulpHealth, Mobs[gulp].Health);
+            Assert.AreEqual(1, seen.Count(one => one.Mob == gulp && one.Blocked), string.Join(" ", seen));
         }
 
         [Test]
