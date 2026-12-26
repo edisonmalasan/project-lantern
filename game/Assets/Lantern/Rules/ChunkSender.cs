@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -13,6 +14,8 @@ namespace Lantern.Rules
     /// a newer one.
     /// The same goes for objects. When one has come, gone or changed, or something in a chest, send
     /// WorldObjects.Pack(chunk) of the Chunk it belongs to, Chunk.Of(its Spot), if HasSent says so.
+    /// A Guest has only what is near them: ask Leave with where they are, and tell them on the same way, with
+    /// MessageKind.Left, which Chunks it gives. Having been sent one once gives nothing.
     /// </summary>
     public sealed class ChunkSender
     {
@@ -35,10 +38,15 @@ namespace Lantern.Rules
         /// <summary>How many Chunks each way round the Guest's own are sent: 5 x 5 in all.</summary>
         internal const int Around = 2;
 
+        /// <summary>
+        /// How many Blocks further than that a Chunk stays theirs, so that whoever paces over an edge is not sent the
+        /// same Chunks again each time.
+        /// </summary>
+        private const int Margin = 8;
+
         private readonly World world;
         private readonly WorldObjects objects;
-        // Never forgotten: the Guest's World is in memory whole anyway, and keeping a far Chunk true costs a few
-        // changed Spots, sending it again a few thousand bytes.
+        // Those that are theirs now.
         private readonly HashSet<Chunk> sent = new HashSet<Chunk>();
         private readonly Dictionary<Chunk, int> askedAgain = new Dictionary<Chunk, int>();
 
@@ -107,6 +115,25 @@ namespace Lantern.Rules
             askedAgain[chunk] = times + 1;
             return true;
         }
+
+        /// <summary>
+        /// The Guest is here: which of the Chunks that were theirs are no longer. They count as not sent, so that
+        /// Next gives them again, as they are then, when the Guest comes back.
+        /// </summary>
+        public IReadOnlyList<Chunk> Leave(Body guest)
+        {
+            // A place that is no number is nowhere, and nothing is left for it.
+            if (!float.IsFinite(guest.X) || !float.IsFinite(guest.Y))
+                return Array.Empty<Chunk>();
+            List<Chunk> left = sent
+                .Where(chunk => !IsKept(chunk.X, guest.X, world.Width) || !IsKept(chunk.Y, guest.Y, world.Height)).ToList();
+            left.ForEach(chunk => sent.Remove(chunk));
+            return left;
+        }
+
+        // Whether somebody there, or up to Margin Blocks from there, would be sent this column or row of Chunks.
+        private static bool IsKept(int chunk, float at, int spots) =>
+            Chunk.Along(at - Margin, spots) <= chunk + Around && Chunk.Along(at + Margin, spots) >= chunk - Around;
 
         /// <summary>Whether the Guest has this Chunk, or will have it before anything sent from now on arrives.</summary>
         public bool HasSent(Chunk chunk) => sent.Contains(chunk);
