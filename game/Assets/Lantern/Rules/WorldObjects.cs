@@ -14,6 +14,7 @@ namespace Lantern.Rules
     {
         private readonly World world;
         private readonly Dictionary<Spot, WorldObject> bySpot = new Dictionary<Spot, WorldObject>();
+        private readonly Dictionary<Chunk, int> versions = new Dictionary<Chunk, int>();
 
         /// <summary>The Street Lamps that stand. They are in no file and in no Chunk's bytes.</summary>
         public PlantedLamps Lamps { get; } = new PlantedLamps();
@@ -82,6 +83,14 @@ namespace Lantern.Rules
             _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
         };
 
+        /// <summary>
+        /// A number that changes whenever an object of this Chunk comes, goes or changes, as World.VersionOf does for
+        /// its Blocks: for the pictures.
+        /// </summary>
+        public int VersionOf(Chunk chunk) => versions.TryGetValue(chunk, out int version) ? version : 0;
+
+        internal void Changed(WorldObject it) => versions[Chunk.Of(it.Spot)] = VersionOf(Chunk.Of(it.Spot)) + 1;
+
         /// <summary>Each object once.</summary>
         public IEnumerable<WorldObject> All => bySpot.Where(pair => pair.Key == pair.Value.Spot).Select(pair => pair.Value);
 
@@ -100,6 +109,7 @@ namespace Lantern.Rules
                 throw new ArgumentException($"There is no room for {it}.", nameof(it));
             foreach (Spot spot in it.Spots)
                 bySpot.Add(spot, it);
+            Changed(it);
             Added?.Invoke(it);
         }
 
@@ -284,6 +294,7 @@ namespace Lantern.Rules
             Spot[] kept = it.Spots.SelectMany(spot => Around(spot).Append(spot)).Distinct().Where(Stays).ToArray();
             foreach (Spot spot in it.Spots)
                 bySpot.Remove(spot);
+            Changed(it);
             Removed?.Invoke(it, kept);
         }
 

@@ -15,6 +15,8 @@ All names match `BlockKind`, `BlockShape`, `WallKind` and `ObjectKind` in `game/
 - **Objects read without words:** `Door` (tall 1 × 2 panelled slab + brass knob), `Lamp` (bolted oil lantern + glowing flame), `Chest` (low teal box + overhanging lid + brass clasp), `Table` (clean 2 × 1 board + straight legs), `Chair` (tall backrest + low seat), `Workbench` (heavy 2 × 1 bench + stretcher + left vice + hanging steel saw), `Bed` (tall headboard + pale pillow + muted slate blanket), `Tree` (broad asymmetrical oak crown + bare hook limb).
 - **Signal safety (OKLab × 100 ≥ 8):** Every hex colour in [plain-blocks.json](plain-blocks.json) stays at least **8** from all four danger colours (`tokens.json`) **and** all four players' flames (`tokens.json` and `mask-art.js`), both at full light (**min 8.32**, Lamp flame `#cfc47a` vs. Wick) and at 1/3 linear light (**min 16.42**, Hook core `#b5efff` vs. Reed). Restraint in saturation keeps the plain look calm and grounded per [style.md](style.md), never toy-like.
 
+**Order, back to front,** as in [first-world.json](art/first-world/first-world.json): back walls, trees, other objects, Blocks, players. So the ground lies over the feet of what stands on it, and nothing jumps when the pictures come. The sheet's pictures below still draw objects over the ground.
+
 ## Pictures and self-check
 
 Run `node docs/design-system/tools/plain-blocks.mjs both` from the repo root. `check` verifies all **24/24** marks of [first-playtest-world.md](../sandbox/first-playtest-world.md), C# enum names, primitive kinds, all OKLab distances and greyscale / 1/3-light gaps.
