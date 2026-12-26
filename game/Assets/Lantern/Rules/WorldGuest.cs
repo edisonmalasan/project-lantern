@@ -82,6 +82,12 @@ namespace Lantern.Rules
             }));
         }
 
+        /// <summary>
+        /// The Host said no to something that this PC had asked, for this reason: for the line on the screen. What this PC
+        /// refuses itself is what the call gives back, and is not said here.
+        /// </summary>
+        public event Action<Refusal> HostRefused;
+
         // ---- What the player does
 
         /// <summary>Digs with the pick that is worn. None if it may: then it is dug here at once, and the Host is asked.</summary>
@@ -277,6 +283,11 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        /// <summary>The crafting page for this player where they stand, from what their PC knows. Make it when the page opens
+        /// and after each answer.</summary>
+        public CraftPage CraftingPage(Body player) =>
+            CraftPage.Of(character, Objects.ChestsNear(player), Objects.StationsNear(player));
+
         /// <summary>Makes something. What is missing for it says Crafting.Check, before this is pressed.</summary>
         public Refusal Make(int recipe, Body player)
         {
@@ -422,6 +433,7 @@ namespace Lantern.Rules
                 BlockAnswer answer = Messages.ReadAll(reader, ReadAnswer);
                 moving.Remove(answer.Number);
                 guess?.Hear(answer);
+                Said(answer.Refusal);
             }
             else if (kind == MessageKind.Bag)
             {
@@ -438,6 +450,7 @@ namespace Lantern.Rules
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
                 HearDoorAnswer(number, (Refusal)refusal);
+                Said((Refusal)refusal);
             }
             else if (kind == MessageKind.Loose)
                 HearOfLoose(reader);
@@ -458,6 +471,13 @@ namespace Lantern.Rules
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
                 && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader))
                 HearOfBosses(kind, reader);
+        }
+
+        // After the answer has been taken in, so that the screen that asks now finds things as they are.
+        private void Said(Refusal refusal)
+        {
+            if (refusal != Refusal.None)
+                HostRefused?.Invoke(refusal);
         }
 
         private void ComeIn(BinaryReader reader)

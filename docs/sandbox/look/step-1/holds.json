@@ -19,6 +19,10 @@
   "carry": 150,
   "run": 150
  },
+ "hand-hammer": {
+  "carry": 150,
+  "run": 150
+ },
  "hand-stray-hand": {
   "carry": 128,
   "run": -112

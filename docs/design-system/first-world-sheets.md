@@ -1,0 +1,113 @@
+# Pictures for the first evening in Unity
+
+By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.md#key-from-blocktypecs-worldtextcs-and-trap-test-worldsmd). **Nothing here has run in Unity.** Plain coloured Blocks are decided for that evening. These pictures come beside them, one at a time, whenever somebody has an hour.
+
+**In short:** the World's key with its two back walls names 24 things. **23 have a finished picture,** and the Start needs none. The Pin organ, the Trip thread, and the edges and turf of the soil are drawn since then.
+
+## Which pictures first
+
+**The rule (Art Director): never drawn and painted things in one view.** So [first-world.json](art/first-world/first-world.json) says for every file and part in which `pass` it is taken. Nobody has to choose.
+
+| Pass | What | Files to copy |
+|---|---|---|
+| 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
+| **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 33 |
+| 2 | The painted Meadow, all of it at once: oak, moss stone, flowers, hazel, hills, Gulp, Crumb, lamp, Workbench, Scrap heap | 15 more |
+
+![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
+
+![What was drawn last, at true size](pictures/first-world-new.png)
+
+**For the programmer:** [first-world.json](art/first-world/first-world.json) is the whole list. [How to read it](#the-list-for-the-programmer) is below.
+
+*Drawn* means made by our scripts, *painted* means cut out of a painting. Sizes are the picture's own, in Blocks. A picture may be a little larger than the Spots it stands on.
+
+## Blocks and back walls
+
+All drawn ones are in [look/step-1](../sandbox/look/step-1/README.md) at 80 pixels a Block. A large drawing covers 16 × 16 Blocks and repeats: a Block shows the part that belongs to its place.
+
+| Key | Thing | Picture we have | File | Pixels |
+|---|---|---|---|---|
+| `d` | Meadow soil | **Painted** earth, repeats. Edges and turf drawn: [how they go together](turf.md) | [earth-cuts.png](art/meadow-cuts/earth-cuts.png), 72.5 pixels a Block. `edge-soil.png`, [turf.png](art/first-world/turf.png) | 1160 × 1160 |
+| `#` | Stone | Drawn, with edges. A painted one with moss is there too | `ground-stone.png`, `edge-stone.png` · [stone-cuts.png](art/meadow-cuts/stone-cuts.png) | 1280 × 1280 · 1160 × 1160 |
+| `h` | Hard stone | Drawn, with edges | `ground-hard.png`, `edge-hard.png` | 1280 × 1280 |
+| `s` | Silt | Drawn, with edges | `ground-silt.png`, `edge-silt.png` | 1280 × 1280 |
+| `r` | Rubble | Drawn, with edges and 8 loose stones | `ground-rubble.png`, `edge-rubble.png`, `stone-large` in `ground.png` | 1280 × 1280 |
+| `w` | House timber | Drawn: one cut piece in 3 looks, and a cap for the top | `built-timber`, `cap-timber` in `ground.png` | 80 × 80 each |
+| `v` | Brass ore | Drawn, with edges | `ground-brass.png`, `edge-ore.png` | 1280 × 1280 |
+| `i` | Cold iron ore | Drawn, with edges | `ground-cold-iron.png`, `edge-ore.png` | 1280 × 1280 |
+| `E` | Frame | Drawn, with edges | `ground-frame.png`, `edge-frame.png` | 1280 × 1280 |
+| `-` | Platform | Drawn: left, middle, right, alone | `platform-…` in `ground.png` | 80 × 40 each |
+| – | Back wall, built timber | Drawn | `ground-wall-built.png` | 1280 × 1280 |
+| – | Back wall, natural | Drawn, with a torn edge. One for all grounds | `ground-wall.png`, `edge-wall.png` | 1280 × 1280 |
+| – | Dug cracks, aim frame, crumbs | Drawn | `crack-…` in `ground.png`, `aim-…` and `crumb-…` in `marks.png` | 80 × 80, 192 × 192, 40 × 40 |
+| – | Pick, axe and hammer in the hand | Drawn. [How they are swung](dig-and-place.md) | `hand-…` in `hand.png` in look/step-1 | 160 a Block |
+
+**Every edge sheet is 1024 × 452** and has its mask beside it (`edge-stone-mask.png`). Without edges, a large drawing simply stops at the Block's straight side. That is good enough for the first evening.
+
+## Things that stand there
+
+Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the middle of the foot.
+
+| Key | Thing | Spots | Picture we have | Blocks |
+|---|---|---|---|---|
+| `T` + `o` | Oak with its hook, one that can be felled | 1 × 5, hook in the 6th | **Painted**, pass 2, the low oak: [oak-wood.png](art/meadow-cuts/oak-wood.png) and 5 leaves from [oak-cuts.png](art/meadow-repaint-1/oak-cuts.png) | 8.2 × 6.1, roots 4.4 wide |
+| – | Oak of a made World: its hook counts | the hook's Spot | **Painted**, pass 2: `swing-1`, `swing-2` in [oak-swing-wood.png](art/meadow-cuts/oak-swing-wood.png). [Placed by the hook](painted-meadow.md), [picture](pictures/oaks-with-hooks.png) | foot of the trunk 3.7 and 3.8 aside |
+| `o` | Hook alone | 1 × 1 | Drawn, **already in the game**: `hook` in `Drawn/signs` | 0.9 × 1.2 |
+| `S` | Start | 1 × 2 | None needed: it is never seen | – |
+| `L` | Lamp, and the lamp at the start | 1 × 1 | Drawn: `lamp`, `lamp-light`. Painted for pass 2, in [objects.png](art/first-world/objects.png) | 0.7 × 1.1 |
+| `D` | Door | 1 × 2 | Drawn: `door-shut`, `door-open` | 0.6 × 2, 1.1 × 2 |
+| `A` | Table | 2 × 1 | Drawn: `table` | 2 × 0.9 |
+| `C` | Chair | 1 × 1 | Drawn: `chair` | 0.8 × 1.2 |
+| `c` | Chest | 1 × 1 | Drawn: `chest-1` shut, `-2` open, `-3` open and empty | 1.1 × 1.1 |
+| `K` | Workbench | 2 × 1 | Drawn: `workbench`. Painted for pass 2 | 2 × 1.1 |
+| `B` | Bed | 2 × 1 | Drawn: `bed` | 2.1 × 1.1 |
+| `P` | Pin organ and its pins | see [the numbers](../sandbox/step-3-numbers.md) | Drawn, with its warning: [traps.png](art/first-world/traps.png), [how the parts go together](traps.md) | 1.4 × 1.5, muzzles and air for the lid with it |
+| `t` `:` | Trip thread | see the numbers | Drawn: stake, nail and line in traps.png, level and upright | the line 1 to 16 long |
+
+## Not in the key, but asked for
+
+| Thing | Picture we have | File |
+|---|---|---|
+| Sky, clouds, hills, hedges, mill | **Painted** parts. The sky is only a run of colours | [meadow-cuts](art/meadow-cuts) |
+| Flowers, high grass, hazel, things in the earth | **Painted** parts | [meadow-cuts](art/meadow-cuts) |
+| Scrap heap, whole and taken | Drawn: whole `-1`, taken `-2`. Painted for pass 2 | `scrap-heap-1`, `-2` in `stands.png` |
+| Forge 2 and Forge 3 | Drawn. **Forge 3 is drawn, to be painted** | `forge-2`, `forge-3` and their `-light-1` to `-3` in `stands.png`, 2 × 2 Spots |
+| Gulp and Crumb | **Painted**, cut and moving, passed | [gulp-crumb](art/gulp-crumb), [their moves](gulp-crumb-moves.md) |
+| Players | Drawn, **already in the game** | `Resources/Figures` |
+| Old Hush, the first boss | Drawn, **already in the game** | `Resources/Drawn/bell` |
+| Icons for the quick bar | Drawn, 59 of them. **Meadow soil, Hammer, Forge 3 and the cold iron bar are drawn, to be painted** | `icons.png` in look/step-1, 72 × 72 each |
+
+## The gap that is left
+
+**The painted hills in a World 200 wide.** They were laid out for a view that moves 600 pixels. Further than that nobody has tried. Until then: plain sky colours, as in pass 0.
+
+## The list for the programmer
+
+[first-world.json](art/first-world/first-world.json) has 49 files, 250 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+
+- **A part:** `name`, `file`, its box (`x`, `y`, `width`, `height`), the point it is placed by (`hingeX`, `hingeY`), `blocksWide` and `blocksHigh`, `layer`, `ownLight`, `compressed`, and `key`, its letter in the World's text. Box and point have the form that `PictureSheet` reads today: from the upper left, the point counted inside the box.
+- **`pass`** says when a part or file is taken, `passes` what each means.
+- **`sheet`** is the name the game loads a file by (`Drawn/stands`), `picture` the part's name inside that sheet, `note` what is not final.
+- **A file:** its size, `pixelsPerUnit`, `repeats` for the large drawings, `inTheGame` for what is in `Resources` already, and `list`, the sheet's own list beside it.
+- **Edges:** their 52 pieces are not repeated here. All edge sheets have the same places, so any one of their lists serves all eight and their masks.
+- **An oak:** `hook` is the place of its hook, from the foot, in Blocks. Its wood is one picture, then each leaf with its place from the foot in Blocks, its scale, and whether it hangs behind the wood.
+- **Layers** go from back to front by number. `ownLight` means that darkness does not dim it: flames, aim frames, icons.
+- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. Calculated, not measured: 38 MB for pass 1 and 20 MB more for pass 2. Uncompressed it would be four times that.
+- **Not on the list:** the players. `Resources/Figures` stays uncompressed, as decided.
+
+**Into the game.** The Lead Programmer decided the folders: `Resources/Drawn` for sheets with a list, `Resources/World` for what repeats. One command puts them there, but only when the Lead says so. Nothing is in `game/Assets` yet:
+
+```
+node docs/design-system/tools/first-world.mjs copy game/Assets/Lantern/Resources 1
+```
+
+The number is the pass; 2 brings the painted Meadow too. It copies pictures, a list for each sheet in the form of `PictureSheet` (for the painted ones too), `first-world.json` into `World`, and writes each `.meta`: BC7, up to 4096 pixels where needed, repeating for what repeats, masks as plain numbers. A `.meta` that is there already stays. **I tried it into an empty folder only; Unity has not read any of it.**
+
+`node docs/design-system/tools/first-world.mjs check` says whether every file is there, every side divides by 4, every box lies in its sheet and is not empty, the list is up to date, and pass 1 has a picture for every letter but the oak's.
+
+## Questions
+
+None open.
+
+Answered: in pass 1 the soil is the painted earth and the oak stays plain (Producer). A Trip thread glints every 2 seconds until people have played it (Producer). an oak's hook counts, and the trunk stands aside (Producer). The folders are named, and dug ground gets no turf: a PC knows it by the back wall ([turf.md](turf.md)) (Lead Programmer).

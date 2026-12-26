@@ -107,9 +107,9 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `dig-<group>-break-1..3` | The Block is out | near | 3 | **1** |
 | `dig-refused` | Your pick is too weak, or this may not be dug. A dead clank that does not ring, the same for every group | you | 3 | **1** |
 | `place-<group>-1..3` | It stands | near | 2 | **2** |
-| `loose-trickle` | Ground above is about to come down: half a second of dust | near | 4 | A |
-| `loose-lands-1..3` | It has landed | near | 3 | A |
-| `tree-cut-1..2`, `tree-falls` | The axe works; the tree comes down | near | 2, 4 | A |
+| `loose-trickle` | Ground above is about to come down: half a second of dust | near | 4 | A, *made, [first World](sounds/first-world.md)* |
+| `loose-lands-1..3` | It has landed | near | 3 | A, *made, [first World](sounds/first-world.md)* |
+| `tree-cut-1..2`, `tree-falls` | The axe works (until `tree-cut` is made, `dig-timber-hit`); the tree comes down | near | 2, 4 | A; `tree-falls` *made, [first World](sounds/first-world.md)* |
 | `hammer-shape` | The Block has another shape now | near | 2 | B |
 | `paint-1..2` | Colour is on, or off | near | 1 | B |
 
@@ -131,7 +131,7 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `pot-breaks-1..3` | A pot is open | near | 3 | A |
 | `heap-search`, `plant-picked` | You took something from a heap, bed or plant | near | 2 | A |
 | `spare-flame` | You have more health for good | near | 5 | A |
-| `door-open`, `door-shut`, `lamp-on`, `lamp-off` | What it says | near | 2 | A |
+| `door-open`, `door-shut`, `lamp-on`, `lamp-off` | What it says | near | 2 | A; the lamps *made, [first World](sounds/first-world.md)* |
 | `lamp-touched` | You will wake here from now on. One tick of iron and flint, a puff, D and A together on glass | you | 4 | A, *made, file 6* |
 | `popper-fuse`, `popper-bang` | Get away; then the hole | near | 5 | A |
 | `dinner-bell` | Mobs are coming because somebody rang. A hand bell of tin, no bronze | all | 4 | A |
@@ -187,11 +187,11 @@ Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verd
 
 | File | It tells you | Who | Loud | When |
 |---|---|---|---|---|
-| `step-hard-1..3`, `step-soft-1..3`, `step-snow-1..3` | What you walk on, one step in three sounding: *hard* is stone, ore, brick, timber, glass and ice; *soft* is soil and all loose ground but snow | near | 1 | A |
+| `step-hard-1..3`, `step-soft-1..3`, `step-snow-1..3` | What you walk on, one step in three sounding: *hard* is stone, ore, brick, timber, glass and ice; *soft* is soil and all loose ground but snow | near | 1 | A; hard and soft *made, [first World](sounds/first-world.md)* |
 | `jump-1..3`, `land-1..3`, `dash-1..3` | Your own body answers. Cloth and air, no note | near | 2 | A, *made, file 6* |
 | `ice-slide` (loop) | You are sliding | you | 1 | B |
 | `tether-hold`, `tether-let-go` | The thread holds, or not. A plucked string, D up to A; back down | near | 3 | A, *made, file 6* |
-| `tether-refused` | Not a Firm Block | you | 2 | A |
+| `tether-refused` | Not a Firm Block | you | 2 | A, *made, [first World](sounds/first-world.md)* |
 | `tether-friend` | A friend has hold of you | the friend held | 5 | *Has* |
 | `reel-fly` | You fly to the hook. A string wound up fast | near | 3 | B |
 | `hurt` | You, or a friend, lost health | near | 6 | *Has* |
@@ -202,6 +202,7 @@ Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verd
 | `ping`, `ping-danger` | A friend points at something | all | 4 | A |
 | `friend-asks`, `friend-comes`, `friend-leaves` | Somebody wants in, is here, is gone. One soft sound each | all | 3 | A |
 | `mob-near` | A Mob is within 10 Blocks while your bag is open. A soft wooden tick, not the glass one of Ticking | you | 4 | A |
+| `bar-choose` | Another place of the quick bar is in your hand. One tiny wooden tick, for the wheel turns fast | you | 1 | *made, [first World](sounds/first-world.md)* |
 | `menu-move`, `menu-choose`, `menu-back` | Buttons | you | 1, 2 | A, *draft* |
 
 ### Weapons
@@ -314,7 +315,7 @@ Boss warnings must be told apart while Mobs and digging go on. I will check it b
 | `knock-crumb`, `knock-peg` | Dig here. Three soft knocks, a pause, louder when nearer, from the side where they are | you, by your place | 4 | B |
 | `resident-wakes` | They speak on from the middle of a word | near | 4 | B |
 | `crumb-talks-1..4`, `peg-talks-1..4` | Who is speaking. No words: a few notes, warm for Crumb, dry wood for Peg | you | 3 | B |
-| `room-counts`, `room-draught` | Somebody can live here; there is a gap | near | 4, 2 | B |
+| `room-counts`, `room-draught` | Somebody can live here; there is a gap | near | 4, 2 | B, *made, [first World](sounds/first-world.md)* |
 | `resident-moves-in` | Somebody lives with you. Both threads, four bars | all | 4 | B |
 | `shop-sold`, `shop-bought` | Done. Refusal is `refused` | you | 3 | B |
 | `quest-done` | A Resident's wish is fulfilled | near | 4 | B |

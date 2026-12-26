@@ -1,7 +1,7 @@
 // The painted Long Meadow put together out of its cut parts (art/meadow-cuts, art/meadow-repaint-1). Plain Node: no Unity; a browser only to pack the film.
 //   node docs/design-system/tools/meadow-together.mjs pictures            pictures/meadow-together-day.png and -night.png
 //   node docs/design-system/tools/meadow-together.mjs oaks                pictures/meadow-oaks.png: the oak at three heights, still and at both ends of its sway
-//   node docs/design-system/tools/meadow-together.mjs wood [2]            art/meadow-cuts/oak-wood.png and .json: the whole wood of each oak in one picture, for the game
+//   node docs/design-system/tools/meadow-together.mjs wood [2]            art/meadow-cuts/oak-wood and oak-swing-wood, .png and .json: the whole wood of each oak in one picture, for the game
 //   node docs/design-system/tools/meadow-together.mjs film [folder]       pictures/meadow-together.mp4: 8 seconds round and round. The folder keeps the single pictures
 //   node docs/design-system/tools/meadow-together.mjs look <out.png> <picture of the film>
 //   node docs/design-system/tools/meadow-together.mjs check               how high the plants stand over the walking line, how near everything comes to a danger's colour, what the parts weigh
@@ -28,7 +28,7 @@ const LINE = [[-10, 675], [430, 675], [584, 829], [738, 829], [738, 752], [1739,
 export const surface = x => { for (let i = 0; i + 1 < LINE.length; i++) { const [a, b] = LINE[i], [c, d] = LINE[i + 1]; if (x >= a && x < c) return b + (d - b) * (x - a) / (c - a); } return 752; };
 const slope = x => x > 430 && x < 584 || x > 2278 && x < 2355 ? 45 : 0;
 const STEPS = [738, 1739]; // Here the ground goes straight up by one Block, to the right.
-const PLACE = { gulp: 915, player: 1140, lamp: 1330, stall: 1530, oak: 1990 };
+export const PLACE = { gulp: 915, player: 1140, lamp: 1330, stall: 1530, oak: 1990 };
 
 // ---------------------------------------------------------------- Parts
 const sheets = {};
@@ -42,6 +42,18 @@ function sized(p, sx, sy = sx, flip = false, change) {
   const w = Math.ceil(p.w * sx) + 4, h = Math.ceil(p.h * sy) + 4, to = new Picture(w, h), nx = Math.max(1, Math.ceil(1.5 / sx)), ny = Math.max(1, Math.ceil(1.5 / sy)), c = [0, 0, 0, 0];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = (y * w + x) * 4; for (let v = 0; v < ny; v++) for (let u = 0; u < nx; u++) { let X = (x - 2 + (u + .5) / nx) / sx; if (flip) X = p.w - X; p.q.at(p.l + X, p.t + (y - 2 + (v + .5) / ny) / sy, c); for (let k = 0; k < 4; k++) to.p[o + k] += c[k] / nx / ny; } }
   if (change) change(to); return { q: to, px: (flip ? p.w - p.at[0] : p.at[0]) * sx + 2, py: p.at[1] * sy + 2 };
+}
+/**
+ * A long bough made shorter: cut off at the column `from` behind the trunk, and from its hook on it grows thinner and shorter, down to `tip` of its size at the twigs.
+ * The bark is not squeezed: width and height shrink together, along the middle of the wood. The pivot stays where it was, so the hook does too.
+ */
+function shorter(p, from, tip) {
+  const FULL = p.points.hook[0], THIN = FULL - 168, W = Math.min(p.w, from), middle = new Float64Array(W), size = x => mix(tip, 1, smooth(THIN, FULL, x)), c = [0, 0, 0, 0];
+  for (let x = THIN; x <= FULL; x++) { let a = 1e9, b = -1; for (let y = 0; y < p.h; y++) { p.q.at(p.l + x + .5, p.t + y + .5, c); if (c[3] > .5) { a = Math.min(a, y); b = y; } } middle[x] = (a + b) / 2; }
+  const calm = middle.slice(); for (let x = THIN; x <= FULL; x++) { let s = 0, n = 0; for (let k = -12; k <= 12; k++) { const v = middle[Math.max(THIN, Math.min(FULL, x + k))]; s += v; n++; } calm[x] = s / n; } for (let x = 0; x < THIN; x++) calm[x] = calm[THIN];
+  const back = [], high = []; let to = FULL, y = calm[FULL]; for (let x = FULL; x > 0; x -= .25) { const k = size(x); to -= .25 * k; const i = Math.floor(x), j = Math.floor(x - .25); y += (calm[Math.max(0, j)] - calm[i]) * k; const X = Math.floor(to); if (back[X] === undefined) { back[X] = x; high[X] = y; } }
+  const first = Math.floor(to), w = W - first, q = new Picture(w, p.h); for (let X = first; X < W; X++) { const thin = X < FULL; for (let Y = 0; Y < p.h; Y++) { const o = (Y * w + X - first) * 4, n = thin ? 4 : 1; for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) { let sx = X + .5, sy = Y + .5; if (thin) { const m = back[X] ?? back[X + 1], k = size(m); sx = m + ((u + .5) / n - .5) / k; sy = calm[Math.floor(m)] + (Y + (v + .5) / n - (high[X] ?? high[X + 1])) / k; } if (sx < 0 || sy < 0 || sy >= p.h) continue; p.q.at(p.l + sx, p.t + sy, c); const m = clamp((W - X) / 24) / n / n; for (let k = 0; k < 4; k++) q.p[o + k] += c[k] * m; } } }
+  return { q, l: 0, t: 0, w, h: p.h, at: [p.at[0] - first, p.at[1]], points: {} };
 }
 const forget = name => { delete sheets[name]; };
 
@@ -69,17 +81,17 @@ export function oak(kind, said, Z = 1) { // Z: how many times as large as on the
   const ends = (q, row) => { let a = 1e9, b = -1; for (let x = 0; x < q.w; x++) if (q.p[(row * q.w + x) * 4 + 3] > .5) { a = Math.min(a, x); b = x; } return [a, b]; }; // said: for `check`, how well each piece of the trunk meets the one below.
   const tree = OAKS[kind], w = 1640 * Z, h = 1000 * Z, foot = [960 * Z, 980 * Z], wood = new Picture(w, h), at = (x, y) => [foot[0] + x * PER * Z, foot[1] - y * PER * Z]; let neck = null;
   for (const t of tree.trunk) { const p = part('wood', t.piece), s = sized(p, t.wide * Z, t.high * Z, t.flip), x = (neck ? neck[0] : foot[0]) + (t.shift ?? 0) * PER * Z, y = neck ? neck[1] : foot[1]; if (neck && said) { const row = Math.round(y - 4), a = ends(wood, row), b = ends(s.q, Math.round(row - y + s.py)); said.push([t.piece, a[1] - a[0], b[1] - b[0], (a[0] + a[1]) / 2 - (b[0] + b[1]) / 2 - x + s.px]); } if (neck) for (let r = Math.round(y) - 24 * Z; r < Math.round(y) - 4 * Z; r++) for (let c = 0, Y = r - Math.round(y - s.py), full = Math.max(...Array.from({ length: s.q.w }, (_, X) => s.q.p[(Y * s.q.w + X) * 4 + 3])); c < w; c++) { const i = (r * w + c) * 4, X = c - Math.round(x - s.px), A = X < 0 || X >= s.q.w ? 0 : s.q.p[(Y * s.q.w + X) * 4 + 3] / full; if (wood.p[i + 3] > A) { const m = A / wood.p[i + 3]; for (let k = 0; k < 4; k++) wood.p[i + k] *= m; } } /* The neck ends where the piece above it leans away. */ put(wood, s, x, y); if (neck && said) { let thin = 1; for (let r = Math.round(y) - 30; r < Math.round(y) + 30; r++) { const [a, b] = ends(wood, r); for (let c = a + 3; c < b - 2; c++) thin = Math.min(thin, wood.p[(r * w + c) * 4 + 3]); } said.at(-1).push(thin); } const top = p.points.neck; if (top) neck = [x + (t.flip ? p.at[0] - top[0] : top[0] - p.at[0]) * t.wide * Z, y + (top[1] - p.at[1]) * t.high * Z]; }
-  if (!said) { const front = Float32Array.from(wood.p); wood.p.fill(0); for (const b of tree.boughs) put(wood, sized(part('wood', b.piece), b.scale * Z, b.scale * Z, b.flip), ...at(...b.at), { turn: b.turn ?? 0 }); for (let i = 0; i < front.length; i += 4) for (let k = 0, m = 1 - front[i + 3]; k < 4; k++) wood.p[i + k] = front[i + k] + wood.p[i + k] * m; }
+  if (!said) { const front = Float32Array.from(wood.p); wood.p.fill(0); for (const b of tree.boughs) put(wood, sized(b.from ? shorter(part('wood', b.piece), b.from, b.tip) : part('wood', b.piece), b.scale * Z, b.scale * Z, b.flip), ...at(...b.at), { turn: b.turn ?? 0 }); for (let i = 0; i < front.length; i += 4) for (let k = 0, m = 1 - front[i + 3]; k < 4; k++) wood.p[i + k] = front[i + k] + wood.p[i + k] * m; }
   // The crown's shade falls on whatever wood is under it. So wood and leaves are of one darkness where they meet, and no edge shows.
   const leaves = tree.leaves.map(l => ({ ...l, s: sized(part('oak', l.piece), l.scale * Z, l.scale * Z, l.flip) })), cover = new Picture(w, h); for (const l of leaves) put(cover, l.s, ...at(...l.at)); soft(cover, 16 * Z);
   for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) { const c = Math.max(cover.p[i + 3], y > 46 * Z ? cover.p[i + 3 - 4 * w * 46 * Z] * .8 : 0), m = 1 - .66 * smooth(.06, .8, c); wood.p[i] *= m * mix(.86, 1, m); wood.p[i + 1] *= m; wood.p[i + 2] *= m; }
   return { wood: { q: wood, px: foot[0], py: foot[1] }, leaves, tree };
 }
 /** The whole wood of each tree as one picture, Z times as large as on a screen of 1920 x 1080: boughs, trunk and the crown's shade. The leaves stay parts, because they sway. */
-function finished(Z) {
-  const air = 8, up4 = v => Math.ceil(v / 4) * 4, one = {}, list = {}; for (const kind in OAKS) { const { wood: { q, px, py } } = oak(kind, undefined, Z); let l = 1e9, t = 1e9, r = 0, b = 0; for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) if (q.p[(y * q.w + x) * 4 + 3] > .004) { l = Math.min(l, x); r = Math.max(r, x + 1); t = Math.min(t, y); b = Math.max(b, y + 1); } const c = new Picture(r - l, b - t); for (let y = 0; y < c.h; y++) c.p.set(q.p.subarray(((y + t) * q.w + l) * 4, ((y + t) * q.w + r) * 4), y * c.w * 4); one[kind] = { c, px: px - l, py: py - t }; }
+function finished(Z, kinds, name) {
+  const air = 8, up4 = v => Math.ceil(v / 4) * 4, one = {}, list = {}; for (const kind of kinds) { const { wood: { q, px, py } } = oak(kind, undefined, Z); let l = 1e9, t = 1e9, r = 0, b = 0; for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) if (q.p[(y * q.w + x) * 4 + 3] > .004) { l = Math.min(l, x); r = Math.max(r, x + 1); t = Math.min(t, y); b = Math.max(b, y + 1); } const c = new Picture(r - l, b - t); for (let y = 0; y < c.h; y++) c.p.set(q.p.subarray(((y + t) * q.w + l) * 4, ((y + t) * q.w + r) * 4), y * c.w * 4); one[kind] = { c, px: px - l, py: py - t }; }
   const all = Object.values(one), sheet = new Picture(up4(all.reduce((s, o) => s + o.c.w + air, air)), up4(Math.max(...all.map(o => o.c.h)) + 2 * air)); let x = air; for (const kind in one) { const { c, px, py } = one[kind]; for (let y = 0; y < c.h; y++) sheet.p.set(c.p.subarray(y * c.w * 4, (y + 1) * c.w * 4), ((y + air) * sheet.w + x) * 4); list[kind] = { box: [x, air, x + c.w, air + c.h], pivot: [+(x + px).toFixed(1), +(air + py).toFixed(1)] }; x += c.w + air; }
-  const file = join(base, 'art/meadow-cuts/oak-wood'); writePng(file + '.png', sheet.bytes()); writeFileSync(file + '.json', JSON.stringify({ about: 'Made by tools/meadow-together.mjs wood. Never edit by hand. pivot: the foot of the tree. Leaves and their places: oak-trees.json; a leaf with back lies behind this wood, the others in front.', pixelsPerUnit: PER * Z, ...list }, null, 1) + '\n'); say(file + '.png', sheet.w, 'x', sheet.h, (sheet.w * sheet.h * 16 / 3 / 1048576).toFixed(1) + ' MB as it is, ' + (sheet.w * sheet.h * 4 / 3 / 1048576).toFixed(1) + ' MB in BC7');
+  const file = join(base, 'art/meadow-cuts', name); writePng(file + '.png', sheet.bytes()); writeFileSync(file + '.json', JSON.stringify({ about: 'Made by tools/meadow-together.mjs wood. Never edit by hand. pivot: the foot of the tree. Leaves and their places: oak-trees.json; a leaf with back lies behind this wood, the others in front.', pixelsPerUnit: PER * Z, ...list }, null, 1) + '\n'); say(file + '.png', sheet.w, 'x', sheet.h, (sheet.w * sheet.h * 16 / 3 / 1048576).toFixed(1) + ' MB as it is, ' + (sheet.w * sheet.h * 4 / 3 / 1048576).toFixed(1) + ' MB in BC7');
   const back = Picture.open(file + '.png'); for (const kind in list) { const { wood } = oak(kind), [l, t, r, b] = list[kind].box, [px, py] = list[kind].pivot, c = back.smaller(px - 960 * Z, py - 980 * Z, 1640, 1000, 1 / Z); let sum = 0, n = 0, worst = 0; for (let y = 0; y < 1000; y++) for (let x = 0; x < 1640; x++) { const X = px + (x - 960) * Z, Y = py + (y - 980) * Z; if (X < l || Y < t || X >= r || Y >= b) continue; const i = (y * 1640 + x) * 4; if (wood.q.p[i + 3] < .02 && c.p[i + 3] < .02) continue; let d = 0; for (let k = 0; k < 4; k++) d += Math.abs(wood.q.p[i + k] - c.p[i + k]) / 4; sum += d; n++; worst = Math.max(worst, d); } const ok = n > 1000 && sum / n < .02; say(ok ? 'ok ' : 'BAD', kind, 'at the size of the screen the file differs from the passed tree by', (sum / n).toFixed(4), 'on the mean over', n, 'pixels'); if (!ok) process.exitCode = 1; }
 }
 function plant(page, o, x, y, t, light, leafy = light, wind = 1) {
@@ -210,7 +222,7 @@ function player() {
 // ---------------------------------------------------------------- Light (sandbox/look.md, "How bright a picture is shown"; the Meadow's daylight from lands-look.md)
 const SUN = [.86, .86, .80], DIM = [.27, .37, .50], BULB = [1.21, .97, .73], NONE = [.096, .102, .102], LAMPS = [[PLACE.lamp, 699, 480], [PLACE.stall - 62, 640, 400]];
 /** What falls on every second pixel of the screen. */
-function lighting(night, cam, into) {
+export function lighting(night, cam, into) {
   const day = mix3(SUN, DIM, night), w = W / 2, field = (c, m, k) => mix(NONE[k], 1.25 * c[k], m * m); into ??= new Float32Array(w * H / 2 * 3);
   for (let y = 0; y < H / 2; y++) for (let x = 0; x < w; x++) { const X = x * 2 + 1 + cam, Y = y * 2 + 1; let l = 0; for (const [a, b, far] of LAMPS) l = Math.max(l, 1 - Math.hypot(X - a, Y - b) / far); l = clamp(l * mix(.75, 1, night)); const d = (.95 - .16 * (1 - bell(X - PLACE.player, 0, 520)) + .05 * Math.cos((X - Y * .76) / 107)) * mix(1, .8, night), dg = field(day, d, 1) ** 4, lg = field(BULB, l, 1) ** 4, s = lg / (dg + lg), i = (y * w + x) * 3; for (let k = 0; k < 3; k++) into[i + k] = mix(field(day, d, k), field(BULB, l, k), s); }
   return into;
@@ -293,7 +305,7 @@ if (main) {
   if (what === 'pictures') for (const [name, night] of [['day', 0], ['night', 1]]) { if (one && one !== name) continue; const file = join(two ?? join(base, 'pictures'), `meadow-together-${name}.png`); writePng(file, shoot(night, CAM, 0).bytes()); say(file); }
   else if (what === 'look') { const t = Date.now(); writePng(one, film(+two).bytes()); say(one, Date.now() - t + ' ms', Math.round(process.memoryUsage().rss / 1048576) + ' MB'); }
   else if (what === 'oaks') oaks(one ?? join(base, 'pictures/meadow-oaks.png'));
-  else if (what === 'wood') finished(+(one ?? 1));
+  else if (what === 'wood') { const Z = +(one ?? 1), swing = Object.keys(OAKS).filter(k => k.startsWith('swing')); finished(Z, Object.keys(OAKS).filter(k => !swing.includes(k)), 'oak-wood'); finished(Z, swing, 'oak-swing-wood'); }
   else if (what === 'check') check(one);
   else if (what === 'film-part') { const [a, b] = process.argv.slice(4).map(Number); for (let i = a; i < b; i++) writeFileSync(join(one, `${i}.yuv`), yuv(film(i))); say(a, b, Math.round(process.memoryUsage().rss / 1048576) + ' MB'); }
   else if (what === 'film') await make(join(base, 'pictures/meadow-together.mp4'), one);
