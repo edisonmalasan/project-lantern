@@ -140,9 +140,38 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 
 If several things drop at once, only the rarest is heard.
 
-### Six rules for whoever builds this into the game
+### The first six traps, and the forge
 
-Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds), 5 and 6 from [the one on file 6](#the-game-directors-verdict-on-file-6). Each needs a test in `GameSoundTests`.
+All *made, file 7*. These are the names the game will call them by. A warning is as long as in [3C](sandbox/step-3-numbers.md#3c--six-devices), and it stops when the act begins. *Near* as always: you, and friends within a screen at half volume.
+
+| File | It tells you | Who | Loud | How long, s |
+|---|---|---|---|---|
+| `pin-organ-warning` | The key turns: five even clicks, one for each pin | near | 5 | 0.6 |
+| `pin-organ-pin-1..5` | A pin is shot. Five pipes going down to D, **always in this order,** never at random | near | 4 | 0.2, one every 0.1 |
+| `pin-organ-stone` | A pin has met stone | near | 2 | 0.14 |
+| `pin-organ-hits` | A pin has met somebody | near | 4 | 0.2 |
+| `pin-organ-rests` | The pins go back. The snap at its end: it can shoot again | near | 2 | 2.0, from the moment the last pin stops |
+| `trip-thread-touched` | The line has given way. No warning of its own | near | 4 | 0.1 |
+| `spring-plate-warning` | A click, and steel drawn tight | near | 5 | 0.5 |
+| `spring-plate-throws` | You fly | near | 4 | 0.42 |
+| `hour-weight-warning` | The chain rattles | near | 5 | 0.9 |
+| `hour-weight-falls` | It comes down. **Cut it off within 0.01 s when it lands** | near | 3 | 0.6 at most; 0.2 in the trial |
+| `hour-weight-lands` | It is on the ground, and rolls | near | 5 | 0.6 |
+| `hour-weight-rolls` (loop) | It is still rolling. **Fade it out in 0.01 s when it stops** | near | 4 | 1.0, runs on into itself |
+| `hour-weight-wall` | It has met a wall and lies still | near | 5 | 0.7 |
+| `steam-valve-warning` | It whistles, climbing and never wobbling: a wobble is the Walking Kettle's | near | 5 | 0.7 |
+| `steam-valve-jet` | While you hear it, it hurts | near | 4 | 1.5 |
+| `steam-valve-ends` | It is over | near | 2 | 0.6 |
+| `popper-mine-warning` | The fuse | near | 5 | 0.9 |
+| `popper-mine-bang` | The hole | near | 5 | 0.8 |
+| `forge-grows` | A Forge 2 is a Forge 3 now | near | 3 | 2.1 |
+| `iron-bar-done` | A bar of cold iron: into the water, and laid down | near | 3 | 0.95 |
+
+`popper-fuse` and `popper-bang` above belong to the Popper that is thrown and are not made. Whoever joins or loads in the middle of a warning or a jet hears it from the time already passed, so that it still ends at the right moment.
+
+### Seven rules for whoever builds this into the game
+
+Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds), 5 and 6 from [the one on file 6](#the-game-directors-verdict-on-file-6), 7 from the Producer. Each needs a test in `GameSoundTests`.
 
 | # | Rule | Why |
 |---|---|---|
@@ -151,7 +180,8 @@ Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verd
 | 3 | **In a boss fight only the first stroke of Rarities 4 to 6 plays.** The whole show comes when the fight is over | Midnight gets faster and faster, exactly as Snare does |
 | 4 | **After Old Hush the show waits 8 seconds** | His hour must die away first |
 | 5 | **While a friend's `hurt` sounds (it plays at half volume), Mob strikes play 6 dB softer** (half as large): down within 0.01 s, held until 0.2 s after `hurt` began, up again in 0.05 s. Strikes only, never the warnings | Under a full blow a friend's hurt can lose almost half of its moments |
-| 6 | **A healing that breaks off fades its rise within 0.01 s, and the last note plays only when the healing succeeds,** however late the break comes. So `heal` goes into the game as two files, the 0.8 s of rise and the note; the listening file has them in one | The note says that health came back |
+| 6 | **A healing that breaks off fades its rise within 0.01 s, and the last note plays only when the healing succeeds,** however late the break comes. So it is two files: `heal-rise`, 0.8 s, and `heal-done`, the note | The note says that health came back |
+| 7 | **A Mob's strike on a friend plays 6 dB softer** (half as large) than one on you. When rule 5 holds too, it stays at 6 dB and does not become 12 | You hear at once whom it hit |
 
 ### You and your friends
 
@@ -165,7 +195,7 @@ Rules 1 to 4 are from [the verdict on the first sounds](#the-game-directors-verd
 | `tether-friend` | A friend has hold of you | the friend held | 5 | *Has* |
 | `reel-fly` | You fly to the hook. A string wound up fast | near | 3 | B |
 | `hurt` | You, or a friend, lost health | near | 6 | *Has* |
-| `heal`, `light-passed` | Healing, as long as it takes, then one note (*made, file 6*; stop it if healing is broken off); a friend's Light arrives | near | 3 | A |
+| `heal-rise`, `heal-done`, `light-passed` | Healing, as long as it takes; it has worked (both *made, file 6*, see rule 6); a friend's Light arrives | near | 3 | A |
 | `ghost-fall`, `ghost-revived` | A friend is down; is back | all | 5 | A *draft*; *has* |
 | `clean-hit` | You dodged well, and this hit was half as strong again. A clear *ting* on A | you | 4 | A |
 | `burning` (loop), `stuck`, `cactus` | What is happening to whoever you see it on | near | 2 | B |
