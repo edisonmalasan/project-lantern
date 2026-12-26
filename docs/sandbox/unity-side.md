@@ -78,6 +78,7 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 | U7 | G | The light picture | #43 |
 | U8 | I | The quick bar | #44 |
 | U9 | L | `LanternMovement` asks through the interface; Step 0 unchanged | #38 |
+| U10 | L or G | A friend sees you dig and place: the PC near by is told the Spot and whether the button is held, at each change, and works out the rest itself; the six moves of the Artist go into `mask-motion.json` ([dig-and-place.md](../design-system/dig-and-place.md)). Two new numbers for messages, `Messages.Version` + 1 | #41 |
 | **Shell** | | | |
 | S1 | G | Bytes over FishNet, the button, the World's scene | #39, #42 |
 | S2 | L | Movement and Tether in a World | #38, #40 |
