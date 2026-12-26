@@ -110,6 +110,16 @@ For the Lead Programmer, who asked for nothing to be changed: nothing was. [thre
 
 **I recommend the last.** While a player holds on to something, turn the upper arm to 10° before the direction of the hook and the forearm to 8° past it, instead of the fixed 96° and 120°, and draw the thread before the mask. The thread then also begins on its way to the hook. A drawn-behind thread alone would not do: it would seem to end at the edge of the mask. **Decided by the Lead Programmer: this one.** It gets a branch of its own.
 
+**SwingOwn with the new arm** ([swing-own.mjs](tools/swing-own.mjs)). It is drawn from the drawings with the game's layers, not by the game's code.
+
+![The scene, the same moment close by with both arms, and one whole swing](pictures/swing-own.png)
+
+- **Only the arm has to change.** By the code the thread already lies behind the player: `ThreadLook` has order 4, the body with the mask 5, the fire -20. So no new layer is needed.
+- **The arm in one line:** upper arm at the hook's direction less 10°, forearm at the direction plus 8°. The direction is seen from the shoulder, in the figure's own way of counting: 0 down, 90 ahead, 180 up, 270 behind. The other arm and all else stay as in `swing`.
+- **How much of the thread the player hides,** in units of the drawing, worst of 13 directions, today and new: Wick 41 and 2, Reed 38 and 14, Glim 47 and 0, Tallow 54 and 11. 15 units are 0.12 of a Block. Reed's 14 are with the hook straight above, where the hand itself is behind the mask. `node docs/design-system/tools/swing-own.mjs check` counts it again.
+- **Still to see in the running game:** how the arm goes over to the other side when the player turns round in a swing, and the arm on a thread that pulls a friend.
+- The `game-swing-…` pictures still show the lamp heads. They need `dotnet` and wait.
+
 ## Still to be painted
 
 In this order, once images can be made again:
