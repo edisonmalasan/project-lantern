@@ -222,7 +222,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.Join();
             byte[] hello = reed.ToHost.Sent.Single();
             reed.ToHost.Cut();
-            Assert.AreEqual(44, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
+            Assert.AreEqual(45, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
             // The kind, another version, and nothing this version could read.
             host.Hear(1, new byte[] { hello[0], (byte)(hello[1] + 1), hello[2], 9, 9 });
             Play(1);
@@ -677,21 +677,76 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void PaintPotsComeWithTheCharacterFromBothPcs()
+        {
+            var player = NewCharacter("Reed");
+            for (int colour = 1; colour <= 27; colour++)
+                player.PaintPots[colour] = (byte)colour;
+            Pc reed = Joined(1, character: player);
+            SavedCharacter there = host.WhoIs(1);
+            for (int colour = 1; colour <= 27; colour++)
+            {
+                Assert.AreEqual(colour, there.PaintPots[colour]);
+                there.PaintPots[colour] = (byte)(30 - colour);
+            }
+            host.CharacterChanged(1);
+            Play(1);
+            for (int colour = 1; colour <= 27; colour++)
+                Assert.AreEqual(30 - colour, reed.Character.PaintPots[colour]);
+        }
+
+        [Test]
+        public void PaintedGroundTravelsInADigItsAnswerAndAChange()
+        {
+            var spot = new Spot(161, Ground - 1);
+            truth[spot] = truth[spot].Painted(27).WallPainted(13);
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            Assert.AreEqual(45, BitConverter.ToUInt16(reed.ToHost.Sent.First(), 1));
+            Assert.AreEqual(truth[spot], reed.Guest.World[spot]);
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
+            byte[] dig = reed.ToHost.Sent.Last();
+            Assert.AreEqual(27, dig.Length);
+            CollectionAssert.AreEqual(new byte[] { 27, 13 }, dig.TakeLast(2));
+            // Only the colour is wrong. The real request with the same number must still work.
+            int sent = reed.ToGuest.Sent.Count;
+            foreach (int at in new[] { 25, 26 })
+                foreach (byte colour in new byte[] { 28, 32, 64, 128, 255 })
+                {
+                    var wrong = (byte[])dig.Clone();
+                    wrong[at] = colour;
+                    host.Hear(1, wrong);
+                    Assert.AreEqual(sent, reed.ToGuest.Sent.Count, $"byte {at}, colour {colour}");
+                }
+            Play(1);
+            var air = default(Block).Walled(WallKind.Stone).WallPainted(13);
+            Assert.AreEqual(air, truth[spot]);
+            Assert.AreEqual(air, reed.Guest.World[spot]);
+            Assert.AreEqual(air, wick.Guest.World[spot]);
+            byte[] answer = reed.ToGuest.Sent.Last(m => m[0] == 68);
+            CollectionAssert.AreEqual(new byte[] { 0, 13 }, answer.Skip(16).Take(2));
+            truth[spot] = air.Placed(BlockKind.Glass).Painted(25);
+            host.Changed(spot);
+            Play(1);
+            Assert.AreEqual(truth[spot], wick.Guest.World[spot]);
+        }
+
+        [Test]
         public void BlocksAndAnswersThatThisGameDoesNotKnowChangeNothing()
         {
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
             byte[] answer = reed.ToGuest.Sent.Last(message => message[0] == 68), change = wick.ToGuest.Sent.Last(message => message[0] == 67);
-            Assert.AreEqual((21, 11), (answer.Length, change.Length));
-            // The Block: its kind, its wall, its shape and its marks. In an answer also why not, and what came out or down.
-            foreach ((byte[] message, int at) in new[] { (change, 5), (change, 7), (change, 9), (change, 10), (answer, 9), (answer, 16), (answer, 18), (answer, 19) })
+            Assert.AreEqual((23, 13), (answer.Length, change.Length));
+            // Kind, wall, shape, marks and the two colours. In an answer also why not and what came out or down.
+            foreach ((byte[] message, int at) in new[] { (change, 5), (change, 7), (change, 9), (change, 10),
+                (change, 11), (change, 12), (answer, 9), (answer, 16), (answer, 17), (answer, 18), (answer, 20), (answer, 21) })
             {
                 var wrong = (byte[])message.Clone();
                 // Otherwise it would be air, which has neither shape nor marks.
                 int block = message == change ? 5 : 10;
                 wrong[block] = (byte)BlockKind.Brick;
-                wrong[at] = 99;
+                wrong[at] = at == block + 6 || at == block + 7 ? (byte)28 : (byte)99;
                 reed.Guest.Hear(wrong);
                 Assert.AreEqual(truth[new Spot(161, Ground - 1)], reed.Guest.World[new Spot(161, Ground - 1)], $"byte {at} of {message[0]}");
             }

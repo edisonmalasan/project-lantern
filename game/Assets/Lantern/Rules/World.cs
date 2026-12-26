@@ -5,13 +5,13 @@ using System.IO;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// Every Block of one World, as plain numbers: six bytes each. The Host's World is the true one; a Guest has
+    /// Eight bytes per Spot, including Block and wall paint. The Host's World is the true one; a Guest has
     /// their own copy. It knows what is where, not who may change it.
     /// Use it from one thread.
     /// </summary>
     public sealed class World
     {
-        /// <summary>240 MB. The largest World we plan, 5000 x 1200, has 6 million.</summary>
+        /// <summary>320 MB. The largest World we plan, 5000 x 1200, has 6 million Spots (48 MB).</summary>
         private const int MostBlocks = 40_000_000;
 
         public readonly int Width, Height;
