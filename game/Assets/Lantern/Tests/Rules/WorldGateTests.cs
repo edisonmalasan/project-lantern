@@ -172,6 +172,34 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GateTurnIsToldOnlyTwiceEvenWithUnevenStepsEarlyInTheGame()
+        {
+            // At a small clock value subtracting the elapsed turn can round its start to a different number.
+            // Joined would already have advanced the clock five seconds.
+            Pc reed = Connect(1, 161.8f), wick = Connect(2, 161);
+            reed.Guest.Join();
+            wick.Guest.Join();
+            int gulp = GateGulp();
+            for (int step = 0; step < 12; step++)
+                PlayATick();
+            int Told(Pc pc) => pc.ToGuest.Sent.Count(message => message[0] == 75);
+            Assert.AreEqual((1, 1), (Told(reed), Told(wick)), "both know the Gulp");
+
+            host.IsCross = mob => true;
+            double began = now;
+            for (int step = 0; step < 12; step++)
+            {
+                host.Tick(now += step % 2 == 0 ? 0.1 : 1.0 / 60);
+                Assert.AreEqual((2, 2), (Told(reed), Told(wick)), $"step {step}");
+                Assert.AreEqual((true, began), GateOf(gulp));
+            }
+            Play(0.5);
+            Assert.AreEqual((3, 3), (Told(reed), Told(wick)));
+            foreach (Pc pc in pcs)
+                Assert.AreEqual((false, 0.0), (pc.Guest.Mobs[gulp].GateGuardsRight, pc.Guest.Mobs[gulp].GateTurnsSince));
+        }
+
+        [Test]
         public void GateTurnFinishedInOneLongStepIsToldEvenThoughBothTimesAreZero()
         {
             Pc reed = Joined(1, 161.8f);
