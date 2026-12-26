@@ -527,7 +527,17 @@ Enter 6–11. Wisps and a whistle for 0.7 s. Jump back over the nozzle or run ou
 
 The fuse gives 0.9 s. Step back to 8 or on to 14, outside radius 2.5. Hold the three by three test square at 10–12, rows 0–2, centred on the mine. Only eligible natural cells go. Recheck with a placed Block, a hard Block and a frame instead. Cross the three-wide hole and climb back from it. Disarm from the side before triggering. Once fired the mine is gone.
 
-**Open · Game Designer.** The placement trials use feet on the plate or mine, crossing the thread, stepping under the weight and entering the valve’s stripe. Confirm those triggers, pickup sides and the weight’s first roll. Keep each warning and cooldown from the table.
+**Trigger tests.** Sweep each standing player’s or Mob’s path, also a thrown thing or a Tether entering the mark. Ignore Ghosts and small animals. One start on entry, never again from staying inside. Discard entries during warning, action or reset. Reset times start at the end of the action. Hammer from the listed quiet side while idle, from either side once spent or resetting. Mirror sides too.
+
+| Drawing | Mark | Quiet hammer position |
+|---|---|---|
+| Organ alone | 5–6 on row 1. With a Trip thread only the thread starts it | 3 |
+| Thread | Cross x 11.5 at heights 1 through 4 inclusive | Either side of either end, off the line |
+| Plate or mine | Feet on 11 at height 1, or an object or Tether touching the mark at its base. Clear it by jumping | 10 for the plate, 10 or 12 for the mine |
+| Weight | Enter 11–13 above the solid steps and below row 8 | Beside the raised weight at 10 or 14 |
+| Valve | Enter 6–11 on row 1 | 4 |
+
+**First roll.** Ignore Platforms. From row 8 fall four to touch floor 3 in 0.2 s. Roll immediately right, following the highest solid support under the full width. Fall at 20 as the trailing edge clears each step, still going right at 10. Rest on floor 0 in columns 24–26. Stop sooner against a new wall. Never roll back.
 
 ### The two outdoor fights · 3k, 3l, 3m–p, 3R
 
@@ -541,7 +551,7 @@ The fuse gives 0.9 s. Step back to 8 or on to 14, outside radius 2.5. Hold the t
   0-1  .....!...##....!.........!...##....!...##....!....
 ```
 
-Every lamp reaches 5 when lit, so neighbouring circles just meet. Remove the middle light and test a dark gap. The stumps block Wingbeat, a lamp can be held, every stump can be jumped. Try pre-wake in daylight, the fifth light at night and the safe wood after victory. **Game Designer** to settle the boughs. The room table puts them at 2 although the prose puts them above Glide. Use the measured Platforms and let Glide pass through.
+Every lamp reaches 5 when lit, so neighbouring circles just meet. Remove the middle light and test a dark gap. The stumps block Wingbeat, a lamp can be held, every stump can be jumped. Try pre-wake in daylight, the fifth light at night and the safe wood after victory. Keep both six-wide Platform boughs on local row 2 (423), columns 17–22 and 32–37. A player lands with feet at 424. Glide passes through both, so standing there alone grants no safety. Test dropping through at either end.
 
 **Neverback, 3l.** Reuse the [72-wide run](ticket-side-drawings.md) once, exactly as built, including both clefts. From the piece’s left take 6–65 for the 60 × 18 fight, open at 421–438. The 6 × 6 mouths stay clear. Four layers of packed sand 417–420, frame 415–416. Sign hook offsets **13, 28, 43, 58** from the piece start at 428 before its local flip. In addition to the World mirror respect the piece flip. Test a two-deep hole in 17–18, then 17–19, then the Firm wall two high. Never let a descending shaft pierce the frame. The rider alone follows the sign underneath for First 27. The return stroke needs no tunnel. First 32 can use the same fixed hook above ground for 5 s. Sign rides give no reading credit.
 
