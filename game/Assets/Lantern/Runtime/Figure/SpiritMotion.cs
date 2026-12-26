@@ -265,6 +265,7 @@ namespace Lantern
         private float strokeAge, fading;
         public string Tool { get; private set; }
         public bool TurnsToolOver => hand == SpiritMove.DigUp;
+        public bool Pushing => hand is SpiritMove.PlaceUp or SpiritMove.PlaceLevel or SpiritMove.PlaceDown;
 
         /// <summary>mask is the sheets' name of the mask. The seed keeps two players from burning alike.</summary>
         public SpiritPuppet(SpiritMotion motion, SpiritRig rig, string mask, int seed)
@@ -522,7 +523,7 @@ namespace Lantern
         private void MoveHand(float seconds, bool tethered)
         {
             SpiritMove move = hand.Value;
-            bool placing = move is SpiritMove.PlaceUp or SpiritMove.PlaceLevel or SpiritMove.PlaceDown;
+            bool placing = Pushing;
             float share;
             if (placing)
             {

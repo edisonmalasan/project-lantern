@@ -78,6 +78,9 @@ namespace Lantern
         private float crown;
 
         private Vector2 speed, lastPlace;
+        private Vector2? handTarget;
+        private double handDuration, handProgress;
+        private string handTool;
         // The fastest it fell since it stood, rose or dashed. When it is seen to stand, its own speed is already zero,
         // and a friend whose last move was lost on the way glides slowly down the last bit.
         private float fell;
@@ -261,9 +264,20 @@ namespace Lantern
             slash.enabled = true;
         }
 
+        /// <summary>Set in Update, once for a push or every frame for a swing of a tool.</summary>
+        public void UseHand(Vector2 target, string tool, double duration, double progress)
+        {
+            handTarget = target;
+            handTool = tool;
+            handDuration = duration;
+            handProgress = progress;
+        }
+
         // After everything has moved for this frame.
         private void LateUpdate()
         {
+            Vector2? work = handTarget;
+            handTarget = null;
             if (puppet == null)
                 return;
 
@@ -325,13 +339,19 @@ namespace Lantern
             wasGrounded = grounded;
             wasTethered = tethered;
 
-            LookWhere(bySpeed: tethered && !grounded);
+            LookWhere(bySpeed: tethered && !grounded, work: work);
             puppet.Flames = 5f * vitals.Health / CombatSettings.Current.maxHealth;
             float roof = Roof(), ahead = speed.x * facing;
             puppet.Play(Choose(grounded, tethered, roof));
             puppet.Waits = puppet.Move == SpiritMove.Gap && Mathf.Abs(ahead) < WaitsUnder;
             float seconds = holdStarts ? Mathf.Max(Time.deltaTime, StruckAt - slashAge) : Time.deltaTime;
-            puppet.Update(seconds, ahead, speed.y, roof);
+            if (work is Vector2 target)
+            {
+                Vector2 shoulder = At(pictures.Rig.FrontShoulderAt(puppet.Pose));
+                var move = SpiritMotion.HandMove(target.x - shoulder.x, target.y - shoulder.y, handDuration > 0);
+                puppet.UseHand(move, handTool, handDuration, handProgress);
+            }
+            puppet.Update(seconds, ahead, speed.y, roof, tethered);
             Draw();
         }
 
@@ -405,7 +425,7 @@ namespace Lantern
             return speed.y < RunsFrom && Physics2D.OverlapBox(feet, new Vector2(0.7f, 0.12f), 0f, solid) != null;
         }
 
-        private void LookWhere(bool bySpeed)
+        private void LookWhere(bool bySpeed, Vector2? work = null)
         {
             float wanted = facing;
             // It looks where it swung, but a dash, or a run the other way once the blade has passed, comes first.
@@ -414,6 +434,10 @@ namespace Lantern
             if (Time.time < swungUntil)
                 wanted = swungTo;
             else if (Time.time < hurtUntil)
+                wanted = facing;
+            else if (work is Vector2 target)
+                wanted = target.x == transform.position.x ? facing : Mathf.Sign(target.x - transform.position.x);
+            else if (puppet.Pushing && !IsGhost)
                 wanted = facing;
             else if (movement.enabled && !bySpeed)
                 wanted = movement.Facing;
@@ -509,10 +533,12 @@ namespace Lantern
 
         private void Put(SpriteRenderer part, ref string shows, in SpiritRig.Place place)
         {
-            if (shows != place.Part)
+            string tool = place.Part == "weapon" ? puppet.Tool : null;
+            string picture = tool ?? place.Part;
+            if (shows != picture)
             {
-                shows = place.Part;
-                part.sprite = pictures[place.Part];
+                shows = picture;
+                part.sprite = tool == null ? pictures[place.Part] : PictureSheet.For("hand")[tool];
             }
             part.enabled = true;
             // Only the soft lights are mixed differently: the rest of the drawing comes out as it is.
@@ -520,7 +546,8 @@ namespace Lantern
             part.color = new Color(1f, 1f, 1f, light ? InUnity(place.Alpha) : place.Alpha);
             part.transform.SetLocalPositionAndRotation(
                 new Vector3(place.X / 100f, -place.Y / 100f, 0f), Quaternion.Euler(0f, 0f, -place.Turn));
-            part.transform.localScale = new Vector3(place.ScaleX, place.ScaleY, 1f);
+            bool flip = tool != null && puppet.TurnsToolOver;
+            part.transform.localScale = new Vector3(place.ScaleX, flip ? -place.ScaleY : place.ScaleY, 1f);
         }
     }
 }

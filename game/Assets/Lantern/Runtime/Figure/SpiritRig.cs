@@ -188,6 +188,8 @@ namespace Lantern
         /// <summary>The middle of the hand that holds no weapon: where this player's own thread begins.</summary>
         public (float x, float y) HandAt(SpiritPose pose) => Join(pose).back.End;
 
+        public (float x, float y) FrontShoulderAt(SpiritPose pose) => Join(pose).front.From;
+
         /// <summary>The chest: where a friend's thread takes hold.</summary>
         public (float x, float y) HeartAt(SpiritPose pose) => Join(pose).chest;
 

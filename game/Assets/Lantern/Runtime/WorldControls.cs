@@ -70,12 +70,35 @@ namespace Lantern
 
             HandInput input = buttons.Read();
             Say(Hand.Step(Time.deltaTime, Stands(me.Player) ? input : default, body, others, now));
+            foreach (var player in players)
+                ShowHand(player.Key, player.Value, player.Key == me.Player ? Hand.Picture : me.HandOf(player.Key));
             aim.Show(Hand.Target, Hand.Second, Hand.Why);
             PickUp(body);
             bar.Show(Hand.Bar());
         }
 
         private bool Stands(int player) => me.Lives.TryGetValue(player, out LifeNow life) && life.State == LifeState.Stands;
+
+        private void ShowHand(int player, LanternSpirit spirit, HandPicture hand)
+        {
+            if (!(hand.Target is Spot target) || hand.Duration <= 0 && hand.Push == null
+                || spirit == null || !Stands(player) || !spirit.TryGetComponent(out SpiritFigure figure))
+                return;
+            string tool = null;
+            if (hand.Duration > 0)
+            {
+                Tool kind = hand.Action == WorldHand.Deed.Cut ? Tool.Axe : Tool.Pick;
+                Thing worn;
+                if (player == me.Player)
+                    worn = session.Character.Bag.Worn(kind);
+                else
+                    me.WornBy(player).TryGetValue(WearPlace.Of(kind), out worn);
+                tool = kind == Tool.Axe
+                    ? (worn?.Kind == ItemKind.SnipperAxe ? "hand-snipper-axe" : "hand-axe")
+                    : (worn?.Kind == ItemKind.BellPick ? "hand-bell-pick" : "hand-scrap-pick");
+            }
+            figure.UseHand(new Vector2(target.X + 0.5f, target.Y + 0.5f), tool, hand.Duration, hand.Progress);
+        }
 
         // On the Host a pickup may be answered before Step returns. On a Guest keep the old count
         // until the answer, and show only what reached this bag, even in a race for the same thing.
