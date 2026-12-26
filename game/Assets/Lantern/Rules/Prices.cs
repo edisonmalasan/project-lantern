@@ -90,7 +90,7 @@ namespace Lantern.Rules
             (3, new[] { ItemKind.SnipperIron, ItemKind.LeadPipe, ItemKind.SiltPearl, ItemKind.PaperWing, ItemKind.Button,
                 ItemKind.ThreadWax, ItemKind.Fur, ItemKind.WhiteHide, ItemKind.Claw, ItemKind.SummerGem, ItemKind.Bandage,
                 ItemKind.ColdIronOre, ItemKind.FrostMint, ItemKind.Saltwort, ItemKind.Door, ItemKind.Bone, ItemKind.LongBone,
-                ItemKind.StripedSkin, ItemKind.Sacking }),
+                ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot }),
             (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
@@ -112,7 +112,8 @@ namespace Lantern.Rules
             // Every hammer, for whoever has none is given one.
             Refuse(NoSale.TooLittle, ItemKind.ScrapPick, ItemKind.Axe, ItemKind.Hammer, ItemKind.SnipperHammer,
                 ItemKind.Platform, ItemKind.Glass, ItemKind.Brick, ItemKind.Hook, ItemKind.RopeShot, ItemKind.Popper,
-                ItemKind.StoneWall, ItemKind.TimberWall, ItemKind.BrickWall, ItemKind.GlassWall);
+                ItemKind.StoneWall, ItemKind.TimberWall, ItemKind.BrickWall, ItemKind.GlassWall,
+                ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper);
             return table;
 
             void Refuse(NoSale why, params ItemKind[] items)
