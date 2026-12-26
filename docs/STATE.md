@@ -35,7 +35,7 @@ As of **2026-12-26, 15:35** on `next-playtest` (`1c2921e4`; full `rules` run `51
 **Wave 1–3 rules (U2–U8) are built; U4b and U10 are in work, and the Unity shell (`feat/unity-world`, U9 + S1–S5) stays off `next-playtest` until Unity compiles it.** Every Terraria line is mapped in [coverage-user-list.md](sandbox/coverage-user-list.md); open issues are audited in [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
-- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** rules, U1 fixed World, 48 BC7 cut sheets, plain colours, dig/place art and single sound clips merged; **U2–U10 & Unity shell in flight, nothing compiled in Unity yet**.
+- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** rules, U1 fixed World, 49 BC7 cut sheets, plain colours, dig/place art and single sound clips merged; **U2–U10 & Unity shell in flight, nothing compiled in Unity yet**.
 - **Step 2 (First lands & home):** nearly all rules merged (`Messages.Version` 52, World file 15), plus painted Meadow, Gulp/Crumb motion, flattened lamp/Workbench/Scrap heap, wireframes with masks and sounds 1–6.
 - **Step 3 (Small World, 2000 × 600):** spec, places, numbers, screens and trap sounds merged ([decision 75](decisions.md)); `3C.1–2` (traps), `3F.1`/`3F.3` (Forge 3 & crafting page) and `3S.1`+`3S.2` slice 1 (live Chunks) merged.
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.

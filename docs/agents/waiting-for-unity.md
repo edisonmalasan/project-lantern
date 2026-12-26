@@ -38,7 +38,7 @@ The engine-free half of evening 1 (`U1`–`U8`) is built (`U4b` & `U10` in work)
 - **Hand, quick bar, pickups & friend animations (`U5`, `U8`, `U10`, `S4` — `WorldHand`, `PickingUp`, `dig-and-place.md`):**
   - Human check that **digging feels instant**; verify quieter aim frame (`0.75` opacity, `0.5` second Block — quieter than player flames), cracks & crumbs, `"Your bag is full."` on `NoRoom`, flying drops, and the six new `SpiritMove` dig/cut/push animations on a friend with `WornBy` tool.
 - **First-World cut art, pacing & sounds (`first-world-sheets.md`, `first-world-pacing.md`, `docs/sounds/first-world.md`, `S5`):**
-  - Copy and import the 48 BC7 sheets (`first-world.json`, calculated **38 MB** pass 1 + **20 MB** pass 2, unmeasured in Unity; every side divides by 4).
+  - Copy and import the 49 BC7 sheets (`first-world.json`: 33 in pass 1, calculated **39 MB**, and 16 in pass 2, **21 MB**, unmeasured in Unity; every side divides by 4). `first-world.mjs copy` writes every `.meta`; what each must say is in [unity-pictures.md](../design-system/unity-pictures.md).
   - Ask the co-op pacing question during evening 1 (*"When did you need your friend—or wait for them—while digging, lighting the dark, or crossing a gap?"*).
   - Single sound clips in `docs/sounds/first-world/` have **never been heard** and are not in `Resources/Audio` yet; verify loudness, snuffed-lamp puff, and silence of Bell fight music in S5.
 
