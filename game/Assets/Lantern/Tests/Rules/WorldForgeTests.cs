@@ -144,14 +144,16 @@ namespace Lantern.Tests.Rules
         [TestCase(5, true)]
         public void TheForgesPriceComesFromTheBagAndThenTheChestNearBy(int inChest, bool grows)
         {
-            PutForge2(ForgeAt);
+            // The chest stands where the other tests have their forge.
+            var forge = new Spot(164, Ground);
+            PutForge2(forge);
             Chest chest = ChestWith(new Stack(ItemKind.BellBronze, inChest));
             Pc reed = Joined(1, character: WithForgePrice(5, 10)), wick = Joined(2, 163.5f);
 
             reed.Guest.Make(RecipeFor(ItemKind.Forge3), reed.Body);
             Play(1);
 
-            AssertAForge(grows ? ObjectKind.Forge3 : ObjectKind.Forge2, ForgeAt);
+            AssertAForge(grows ? ObjectKind.Forge3 : ObjectKind.Forge2, forge);
             Assert.AreEqual(grows ? (0, 0, 0) : (5, inChest, 10), (HostsBag(reed).CountOf(ItemKind.BellBronze),
                 chest[0].Count, HostsBag(reed).CountOf(ItemKind.BrassBar)));
             AssertTheSame(reed);
@@ -199,6 +201,22 @@ namespace Lantern.Tests.Rules
             AssertAForge(ObjectKind.Forge3, farther);
             Assert.AreEqual(0, HostsBag(reed).CountOf(ItemKind.BellBronze));
             AssertTheSame(reed);
+        }
+
+        // By their lower left Spots the right one would be nearer.
+        [Test]
+        public void HowFarAForgeIsCountsFromItsMiddle()
+        {
+            Spot left = new Spot(157, Ground), right = new Spot(162, Ground);
+            PutForge2(left);
+            PutForge2(right);
+            Pc reed = Joined(1, 160.25f, WithForgePrice());
+
+            reed.Guest.Make(RecipeFor(ItemKind.Forge3), reed.Body);
+            Play(1);
+
+            AssertAForge(ObjectKind.Forge3, left);
+            AssertAForge(ObjectKind.Forge2, right);
         }
 
         [Test]
