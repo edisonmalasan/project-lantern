@@ -13,7 +13,7 @@ const strip = box(108,188,298,36,ink,5)
   +group(277,206,icon(glow,94))+label(308,216,'4:41',81,27);
 const bar = quick(2,23);
 const effects = (replacing) => top('Gear') + tabs(2,!replacing)
-  +label(1014,278,'Armour 4: a hit of 34 costs you 33',848)
+  +label(1014,278,'Armour 10: a hit of 34 costs you 31',848)
   +label(1014,336,'Lamplighter 3 of 3',848,30,dim)
   +label(1014,385,'All three: near a lamp you placed, a heal costs 2 Light.',860,27,dim)
   +rule(1000,423,880)
