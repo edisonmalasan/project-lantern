@@ -81,7 +81,7 @@ Fixed within the City, 914–977 × 348–373. Origin (914,348). Pipe brick shel
   0-1  ################################################################
 ```
 
-`=` eight Platforms at left rest. LD for a test, move their left edge from 12 to 44 on row 11 in the Bright and back in the Dim, uniformly by the World clock. No second set at rest. Reach the middle shelf from the moving ledge. The side teeth and the ground work with the clock stopped. Keep the lower six rows over the street free of solids, with 48 clear columns between the teeth. Try a body 2 × 3 from both sides. The hooks hang from the roof on short links.
+`=` eight Platforms at left rest. Move their left edge from 12 to 44 on row 11 in the Bright and back in the Dim, uniformly by the World clock. At WorldClock.IntoDay t in seconds the left edge is 12 + 32t/900 through t = 900, then 44 − 32(t − 900)/540. Test x = 12, 28, 44, 28 at t = 0, 450, 900, 1170. Keep fractional positions. Carry a standing rider by that change in x until jumping, dropping or blocked. Stop the rider at a wall, never crush. On load or join draw at t without applying earlier travel. No second set at rest. Reach the middle shelf from the moving ledge. The side teeth and the ground work with the clock stopped. Keep the lower six rows over the street free of solids, with 48 clear columns between the teeth. Try a body 2 × 3 from both sides. The hooks hang from the roof on short links.
 
 ### Dry today · 3b.3, C33–34
 
@@ -101,7 +101,7 @@ Keep one basin in each quarter, at left x = 180, 680, 1180, 1680 and y = 20. Wid
 
 Join the lip at local 13 to the Low Fires road with a shaft at local 42–45 and a landing across 40–45. Keep the road continuous overhead. No water, vein, door or through route inside the bowl. Test a missing side at fill height and a hole under a step. Both must leak.
 
-**Open · Lead Programmer.** Measure making and walking this size under #26. Until then check a fixed seed twice, both mirrors separately, and compare the saved Plan, ground, door sides and ways. **Game Designer** to confirm the clock ledge’s travel. Neither route to the exit depends on its speed.
+**Open · Lead Programmer.** Measure making and walking this size under #26. Until then check a fixed seed twice, both mirrors separately, and compare the saved Plan, ground, door sides and ways. Neither route to the exit depends on its speed.
 
 ## 2. Behind the snow · 3d, 3e, 3f, 3j
 
@@ -126,7 +126,7 @@ Keep 272–461 level at 420 except for these cuts. Start with natural stone thro
   0-1  ############
 ```
 
-`s` is soft natural ground. On the ordinary 1 s trigger it drops into the pocket. Check all four missing, then just one. The worst rise from the shelf is 3. Leave every cell of the upper walk free of hard obstacles. A player-built replacement stays. The [weather](lands-table.md) may hasten a fall. Leave the full 1 s shadow for a falling apple. No weather attack down a shaft.
+`s` is soft natural ground. On the ordinary 1 s trigger it drops into the pocket. Check all four missing, then just one. The worst rise from the shelf is 3. Leave every cell of the upper walk free of hard obstacles. A player-built replacement stays. [Sour drizzle](lands-table.md) halves the wait to 0.5 s. Count continuous weight on each Spot once, even for two pairs of feet. Add 2 seconds of wear per second in drizzle, 1 otherwise. Clear wear when vacated. A quarter second wet and half a second dry suffice. Leave the full 1 s shadow for a falling apple. No weather attack down a shaft.
 
 **3f, room to intervene.** There are 62 initially clean columns before the first snow column and 282 before the Meadow. Even a 120-wide count at 462 cannot include x 399. A marked Block must not begin in snow. This is breathing room, no permanent boundary. Demonstrate a cut at 400–402 through the whole affected depth with no path round either end. Two empty columns let a turn reach across, three stop it. Repeat with placed Blocks, a Base and a lamp at distance 12 then 13. Use [creeping](living-world.md#creeping), including unloaded ground. For Q9 put two bell users at (401,421) and (407,421). Test distance 6, then 7, delay 0.5 s, then one tick more. Clear radius 3 alone or 6 about **each** qualifying player, including the boundary. Count again at 149 and 150, also on snow. Keep the cut and bell setup in tests only.
 
@@ -172,7 +172,11 @@ Outer 48 × 34 at **(340,361)**. Inside 44 × 30. Leave its stalk open at 362–
 
 `#` uncuttable frame. `f` the two edible floors, drop-through Platforms until eaten, no building in their cells. Keep the five-wide side ledges even when both floors go. Each reaches the next by a rise of 3. Hook rows hang on the apple’s ribs, six apart horizontally. No hook or ledge moves when the centre falls. From the stalk the fall is straight onto the upper floor. Drop to the middle, then the bottom. Check at least one 5-wide refuge each side in each tier. Climb back from the exit even after both bites. On loss restore the two floors once, without trapping a body. On winning the moth leaves by the four-wide stalk. Never consume a player’s way home.
 
-**Open · Game Designer.** The third bite may be at any fruit. LD for tests, the worm wakes at once but holds its first strike until someone drops through the stalk. Give the party the same open entrance on retry. Confirm this start, how long the eaten floors stay away after victory, and the drizzle delay. Until decided, restore after the moth leaves and use 1 s in dry tests. **Decided by the Producer, 2026-12-26:** nothing a player built is ever taken away for an apple. If all six sites are built over, no apple grows, and the World looks again at every Bright: it takes the first site that is clear, in the order of the table. A stump marks each of the six, so that players can see what they have built on. Tests: one clear, none clear, and one that is cleared later.
+**Woken at the third bite, fighting at entry.** Save the wake with the bite. Keep the stalk open and trembling. No strike, global boss lock or participant yet. Begin once a standing player's feet centre enters local x [2,46), y [2,32), including someone already there or entering from the lower exit. Falling through the stalk counts. Ignore Ghosts. Start the full first warning then. Count only players in the hall, never the biter by distance alone.
+
+**Reset.** Use BossFight. At the last fighter down restore floors 21 and 11 at once, cancel strikes, wait the usual 3 s and allow one new bite. With nobody standing inside for 10 s after leaving, abandon and restore, one bite to try again. Before entry the wake waits without a timeout. On a crash in combat restore on opening, one bite to retry. On victory the moth takes 2 s to leave, then restore both floors together. After a saved win reopen with both restored and no second gift. Restored Platforms catch only the next downward crossing. No player or build is moved. An oil rematch uses the same entrance and warning.
+
+**Decided by the Producer, 2026-12-26:** nothing a player built is ever taken away for an apple. If all six sites are built over, no apple grows, and the World looks again at every Bright: it takes the first site that is clear, in the order of the table. A stump marks each of the six, so that players can see what they have built on. Tests: one clear, none clear, and one that is cleared later.
 
 ## 3. The light below the road · 3g, 3b.3, 3A.5 with 3Q
 
