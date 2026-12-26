@@ -1,23 +1,23 @@
 # Numbers given out: Items, Mobs, Objects, messages and versions
 
-Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly against the C# code on `origin/next-playtest` (`2c4914d5`), `origin/feat/trip-thread` (`cf971582`), `origin/merge/forge-3` (`71fdbae6`), `origin/feat/live-chunks` (`48b64f20`), and `origin/feat/gulp-gate` (`432d22b3` / `221a2312`). **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
+Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-26, 15:35** across `origin/next-playtest` (`1c2921e4`), `origin/merge/gulp-gate` (`67938641`), `origin/feat/friend-digs` (`da80242c`), and `origin/feat/unity-world` (`2d1e1cc2`). U2–U8 and U4b (`feat/plain-looks`) add no new enum or message numbers. **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
 
 ## Next free numbers (take from here; ask the Producer before claiming)
 
 | Kind | File | Highest in `next-playtest` | Kept on open branches / reserved | **Next free** |
 |---|---|---|---|---|
-| `ItemKind` | `Item.cs` | 145 (`ReturnedPost`) | 146 (`The Other Boot`, 2S res.), 147–148 (`Forge3`, `ColdIronBar` on `merge/forge-3`) | **149** |
+| `ItemKind` | `Item.cs` | 148 (`ColdIronBar`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.) | **149** |
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | — | **45** |
-| `ObjectKind` | `ObjectType.cs` | 39 (`MemoryLamp`) | 40 (`Forge3` on `merge/forge-3`) | **41** |
-| Request (`MessageKind`) | `Messages.cs` | 61 (`ReturnLetter`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`, so jump to 200 (`CrossLine` on `feat/trip-thread`+) | **201** |
-| Host message (`MessageKind`) | `Messages.cs` | 142 (`LetterTurned`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 146 (`Trap`, `trip-thread`+), 147 (`Left`, `live-chunks`), 148 (`MobHit`, res. `gulp-gate`) | **149** |
+| `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
+| Request (`MessageKind`) | `Messages.cs` | 200 (`CrossLine`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; **201** reserved for `feat/friend-digs` (U10, not in code yet at `da80242c`) | **202** |
+| Host message (`MessageKind`) | `Messages.cs` | 147 (`Left`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); **148** (`MobHit`, in code on `merge/gulp-gate`); **149** reserved for `feat/friend-digs` (U10, not in code yet) | **150** |
 | `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | — | **27** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | — | **10** |
-| `HurtOf` | `Life.cs` | 5 (`Ball`) | 6 (`Trap` on `feat/trip-thread`+) | **7** |
-| `Messages.Version` | `Messages.cs` | 49 | 50 (`trip-thread`), 51 (`merge/forge-3`), 52 (`live-chunks`), 53 (`gulp-gate`) | **54** |
-| `SaveFile.Version` | `SaveFile.cs` | 14 (`ShopVersion`) | 15 (`TrapVersion` on `feat/trip-thread`+) | **16** |
+| `HurtOf` | `Life.cs` | 6 (`Trap`) | — | **7** |
+| `Messages.Version` | `Messages.cs` | **52** (`merge/live-chunks`) | **53** (`merge/gulp-gate`), **54** reserved for `feat/friend-digs` (U10; still 53 in code at `da80242c`) | **55** |
+| `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | — | **16** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 
@@ -25,8 +25,8 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 
 | Format | Current (`next-playtest`) | Open branches / history |
 |---|---|---|
-| `Messages.Version` | **49** (`merge/shop-counter` merged) | 50 `feat/trip-thread`, 51 `merge/forge-3`, 52 `feat/live-chunks`, 53 `feat/gulp-gate`. Bump by 1 on every merge that changes a message |
-| `SaveFile.Version` (World & character) | **14** (`ShopVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), **15** `TrapVersion` (`feat/trip-thread`+) |
+| `Messages.Version` | **52** (`merge/live-chunks` merged) | 50 traps (`3C.2`), 51 Forge 3 (`3F.1`), 52 live Chunks (`3S.2` slice 1); open: **53** `merge/gulp-gate`, **54** reserved for `feat/friend-digs` (U10). Bump by 1 on every merge that changes a message |
+| `SaveFile.Version` (World & character) | **15** (`TrapVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), 15 traps (`TrapVersion`) |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
 
@@ -54,7 +54,7 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 | 139–142 | Merged | Paint (2K): `PaintPot` (139), `Brush` (140), `PaintRoller` (141), `Scraper` (142) |
 | 143–145 | Merged | Lost Postman (2T): `Stamp` (143), `MapLetter` (144), `ReturnedPost` (145) |
 | 146 | Reserved (not in code) | 2S: `The Other Boot` |
-| 147–148 | On `merge/forge-3` | 3F.1: `Forge3` (147), `ColdIronBar` (148) |
+| 147–148 | Merged | 3F.1: `Forge3` (147), `ColdIronBar` (148) |
 
 ## `MobKind`, `MobAct`, `MobEnd` (`Mob.cs`, `MobsThere.cs`)
 
@@ -78,8 +78,7 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 | 28–29 | Merged | Great-Uncle Gulp: `Boat` (28), `AppleTree` (29) |
 | 30–33 | Merged | Meadow places & Peg: `EmptyPlot` (30), `UnlitLamp` (31), `Signpost` (32), `Peg` (33) |
 | 34–38 | Merged | Side-land plants: `Fir` (34), `Palm` (35), `Cactus` (36), `FrostMint` (37), `Saltwort` (38) |
-| 39 | Merged | `MemoryLamp` (39) |
-| 40 | On `merge/forge-3` | `Forge3` (40) |
+| 39–40 | Merged | `MemoryLamp` (39), `Forge3` (40) |
 
 ## `MessageKind` (`Messages.cs`)
 
@@ -92,7 +91,8 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 | 59–60 | Reserved (not in code) | 59 Peg (2J), 60 `Paint` (2K slice 3) |
 | 61 | Merged | `ReturnLetter` (61, 2T slice 2) |
 | 62–63 | Reserved (not in code) | 62 Postman (2T slice 3+), 63 `Sit` (2L slice 6) |
-| 200 | On `feat/trip-thread`+ | `CrossLine` (200, 3C.2) |
+| 200 | Merged | `CrossLine` (200, 3C.2) |
+| 201 | Reserved (`feat/friend-digs`) | U10 friend dig/place request (reserved; not in `Messages.cs` yet at `da80242c`) |
 
 **Messages from the Host (64–199):**
 
@@ -106,15 +106,15 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** and checked directly ag
 | 139–141 | Reserved (not in code) | 139 Peg (2J), 140 Paint answer, 141 `Painted` (2K slice 3) |
 | 142 | Merged | `LetterTurned` (142, 2T slice 2) |
 | 143–145 | Reserved (not in code) | 143–144 Postman (2T slice 3+), 145 `Boot` (2S) |
-| 146 | On `feat/trip-thread`+ | `Trap` (146, 3C.2) |
-| 147 | On `feat/live-chunks` | `Left` (147, 3S.2) |
-| 148 | Reserved (`feat/gulp-gate`) | `MobHit` (148; test pushed at `221a2312`, not in `Messages.cs` yet at `432d22b3`) |
+| 146–147 | Merged | `Trap` (146, 3C.2), `Left` (147, 3S.2 slice 1) |
+| 148 | On `merge/gulp-gate` | `MobHit` (148, `#69`; in code at `67938641`, also pulled into `feat/friend-digs` & `feat/unity-world`) |
+| 149 | Reserved (`feat/friend-digs`) | U10 friend dig/place broadcast (reserved; not in `Messages.cs` yet at `da80242c`) |
 
-## `Refusal`, `ThreadTo`, `HurtOf` (`Refusal.cs`, `ThreadEnd.cs`, `Life.cs`)
+## `Refusal`, `ThreadTo`, `HurtOf`, `SpiritMove`
 
 | Enum | Range | Status | Entries |
 |---|---|---|---|
-| `Refusal` | 0–26 | Merged | `None` (0)..`WallThere` (21), `NoLight` (22), `ShopShut` (23), `TooFewCoins` (24), `SoldOut` (25), `NotForSale` (26) |
-| `ThreadTo` | 0–9 | Merged | `Nothing` (0), `Block`, `Object`, `Player`, `Mob`, `Lamp`, `BossPart`, `LooseEnd` (7), `CamelHead` (8), `Helper` (9) |
-| `HurtOf` | 1–5 | Merged | `Mob` (1), `Boss` (2), `Bee` (3), `Host` (4), `Ball` (5) |
-| `HurtOf` | 6 | On `feat/trip-thread`+ | `Trap` (6, 3C.2) |
+| `Refusal` (`Refusal.cs`) | 0–26 | Merged | `None` (0)..`WallThere` (21), `NoLight` (22), `ShopShut` (23), `TooFewCoins` (24), `SoldOut` (25), `NotForSale` (26) |
+| `ThreadTo` (`ThreadEnd.cs`) | 0–9 | Merged | `Nothing` (0), `Block`, `Object`, `Player`, `Mob`, `Lamp`, `BossPart`, `LooseEnd` (7), `CamelHead` (8), `Helper` (9) |
+| `HurtOf` (`Life.cs`) | 1–6 | Merged | `Mob` (1), `Boss` (2), `Bee` (3), `Host` (4), `Ball` (5), `Trap` (6) |
+| `SpiritMove` (Runtime) | 14 + 6 planned | Planned (U10) | Keep the 14 existing numbers unchanged; U10 (`unity-side.md §5`) adds the 6 dig-and-place moves after `Hurt` and before `Gap` |
