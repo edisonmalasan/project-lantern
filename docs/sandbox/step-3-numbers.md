@@ -119,3 +119,47 @@ Use the Host’s existing owned check and personal loot handling, including over
 | Smoulder · Spark · Chiming | 8 smoked honey + 4 copper leaves | 0.04/–/0.42, 19, 7 like One-Way Gate | Hold for 2 Light to lay at the endpoint on natural ground. Follow its top in aim direction at 6 for 12, stop at a gap or wall. First enemy above within 3 triggers one rising hit of 38, twice tap. Test the same placement from a fixed thread end |
 
 **Trial crafts** use Mob drops below. A lampcap thread is a land material distinct from moth thread. A missing supply holds only its recipe. Keep House of Candles and Singing Tower in reserve under Q5.
+
+## 3P · The four sets
+
+Apply the 3Q key and the 3j gift test to each boss. **All names and additions are trials for approval.** The first eight keep the corresponding [timings and damage](weapons-by-step.md). The last eight use those as comparisons. Use the order printed within a set. Trial test values never add a weapon to a live prize table.
+
+### Neverback
+
+| Card | Kept numbers | Trial limits and friend test |
+|---|---|---|
+| Great Shell · Steel · Striking | Runaway Gear 0.2/0.2/0.6, 52 at 2.2, then roll 12 at 10. Contact 10 per 0.5. Ride at 14 for 4, return in 2 | One shell. First rider starts ride time. Carry up to two, tow by thread. Eat only natural loose ground two high, leave builds and frames. At a wall turn upward when ridden, otherwise end. Release on jump, blocked roof or return. Movement bonus on first blow only |
+| Lap Runner · Shot · Striking | 0.3/–/0.7, 24, 16 along floor, wall and ceiling, 60 maximum per lap. Two live | Follow the starting direction around the boundary, cross gaps ≤2. End on larger gap or range. Once per target per lap. Return past launch after a full circuit within 60 counts one lap. Catch within 1.5, nearest first, tie by number. Next throw by catcher retains laps, 24/30/36/42/48 capped. A miss ends the streak. Swing bonus on approach to ground only |
+| One-Way Gate · Spark · Chiming | 0.04/–/0.42, 19 at 7. Hold 2 Light, height ≤4, duration 20, two gates. Click 6 then +2 to 40, same target once per 1. Boss pays 40 once and breaks it | From clear endpoint draw upright to ceiling at most 4, minimum 1. Aim decides allowed crossing. Small Mobs bounce back on reverse contact, first allowed crossing clicks. Friends cross either way at 14. Third gate replaces oldest. Boss contact uses 40 alone |
+| Local Train · Flock · Chiming | 0.1/0.1/0.46, 12. Replay owner path 0.8 behind, carriage per key, +0.2 delay each. Idle loop width 2 | One friend per carriage, jump to leave. Pause riders at obstructions. No teleport across missing path on join, wait for history. At rest circle once per 2. Recall returns the whole train and releases riders |
+
+### The Last Bite
+
+| Trial name · Class · rarity | Kept body of the move | Trial limits and friend test |
+|---|---|---|
+| Paring Knife · Steel · Striking | Falling Short 0.04/0.08/0.22, 14 at 1.8. Eight chips, then 1.35. Dash recalls for 14 each, four per target maximum | One chip at first hit per swing, shrink only on eighth. Return to dash start at 22 along clear paths. After 4 per chip return harmlessly. A thread circle still loses one |
+| Black Pips · Shot · Striking | Rivet Gun 0.02/–/0.18, 5 at 14. Tenth pip on one foe adds 20 and Open for 2 | Count per shooter, consume ten together. A pip in the shooter’s placed Block gives a fixed hook for 4 like a chip’s life, one at a time. A friend can swing. Digging it ends the tie |
+| Soft Spot · Spark · Chiming | Weak Spot 0.04/–/0.42, 20 at 7. Hold 2 Light for a temporary hole 3 wide, up to 4 deep, within 10 for 2 | Centre on the touched top cell, descend each column through contiguous natural diggable ground within pick power. Stop before frame, builds, home or boss floor. Reject if no hole or no clear lift out. Reserve cells and exit, pay no drops, restore on expiry, owner loss or reload, lift trapped bodies to the lip. Friends can drop through a thread cast |
+| Inch Worm · Flock · Chiming | Lift Boy 0.1/0.2/0.7, 18, width 1.5, rise 8, round trip 1.6. Chirp 0.3 before leaving, carry two | Fix base at order point on ground within 12. Travel each leg at 10. One hit per target per leg subject to the 1 s attack cycle. Reverse early under a roof. Recall releases both riders |
+
+### Tall Goodnight
+
+Q5 adds these to the owl’s [existing prizes](boss-fights-meadow.md). Leave the lighthouse beam at the Shores.
+
+| Card | Trial numbers and comparison | What to try together |
+|---|---|---|
+| Quiet Wing · Steel · Chiming | 0.10/0.10/0.30, 20 at 2.5 like Copper Edge | First aerial hit holds downward speed to 3 for 1, once before landing. Drop to cancel. Hit while swinging to arm the glide on release, same expiry |
+| Mouse Bell · Shot · Striking | 0.12/–/0.88, 24 at 14 like Bad Apple | Ring on first impact for 2, revealing only that target through darkness. A friend’s next direct hit or your next airborne shot ends it for +12, one charge per target |
+| Wick Trimmer · Spark · Chiming | 0.04/–/0.42, 19 at 7 like Gate. Hold 2 Light | Leave a pale circle radius 5 like one owl lamp for 4. Each enemy entering takes 19 once. First friendly thread through it flashes for another 19 within it and ends it. No land protection |
+| Little Hood · Flock · Striking | 0.1/0.1/0.8, 18 at 1.5 like Inch Worm | Perch on owner. On order fly at 12 up to 12, then home. After 2 perched intercept the next small hostile projectile within 1 instead of attacking. Never erase a boss attack. Recall clears perch time |
+
+### Wrong Way Up
+
+| Card | Trial numbers and comparison | What to try together |
+|---|---|---|
+| Forked Root · Steel · Striking | 0.1/0.1/0.3, 20 at 2.5 like Copper Edge | Third downward hit in a row springs the wielder 4 up, half a cap jump. A missed or level swing clears the count. A swinging hit queues the spring only until that swing ends |
+| Acorn Stairs · Shot · Chiming | 0.12/–/0.88, 24 at 14 like Bad Apple | On hitting a wall grow a two-wide Platform beside the impact for 4. Three at once, oldest goes first. Need clear standing space. Friends can land. Swing trades aim for reach in time, never extra distance |
+| Stove Door · Spark · Striking | 0.04/–/0.42, 19 at 7 like Gate. Hold 2 Light | Leave a door facing aim for 4, as long as the cellar latch. First friendly crossing sends one puff 6 ahead at 16, 38 to each target once. The caster can cross too. A thread cast chooses the far end |
+| Boots and All · Flock · Chiming | 0.1/0.2/0.7, 18 at 1.5 like Inch Worm | Walk at 6. Every third landing blow leaves a leaf pad 3 wide for 4. Next downward landing launches one rider 4, then pad goes. Tie by player number. Recall folds it before the Helper moves |
+
+**Test for each set.** With a full bag and two friends, force the same pair for both. A choice changes only its owner’s claim. Rejoin with an open choice. Exhaust four distinct wins, then test the substitute. Check 108 resale and no boss stock or crafting shortcut.
