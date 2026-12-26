@@ -496,6 +496,46 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(whole, house.Whole);
         }
 
+        [Test]
+        public void HisHouseIsNoRoomBeforeItHasSatDownForGood()
+        {
+            OpenTheCrookedHouse();
+            var door = new WorldObject(ObjectKind.Door, At(1, 0));
+            objects.Put(door);
+            bool IsHis() => harbour.Rooms.ReportFor(door.Spot, door.Spot.X + 1.5f).InBossPlace;
+            Assert.IsTrue(IsHis(), "he waits");
+            Assert.IsTrue(harbour.Rooms.IsBossPlace(new Spot(house.Whole.X, house.Whole.Y)));
+            Assert.IsTrue(harbour.Rooms.IsBossPlace(new Spot(house.Whole.Right, house.Whole.Top)));
+            Assert.IsFalse(harbour.Rooms.IsBossPlace(At(-1, 0)) || harbour.Rooms.IsBossPlace(At(20, 0)), "beside it anybody may live");
+
+            harbour.Bosses.IsBeaten(NobodyHome.Number);
+            Assert.IsTrue(IsHis(), "beaten, and the house has not sat down yet");
+            harbour.Bosses.HasLeft(NobodyHome.Number);
+            Assert.IsFalse(IsHis());
+        }
+
+        [Test]
+        public void ThePaintOnTheWallOfADoorwayOutlastsTheFight()
+        {
+            OpenTheCrookedHouse();
+            Spot his = At(1, 1), built = At(18, 2);
+            truth[his] = truth[his].Walled(WallKind.Stone).WallPainted(5);
+            truth[built] = truth[built].Walled(WallKind.BuiltTimber).WallPainted(6);
+            Pc reed = Comes(1, 9);
+            Play(1);
+            AssertShut(0, true);
+            AssertShut(1, true);
+            Assert.AreEqual((5, 6), (truth[his].WallPaint, truth[built].WallPaint));
+            Assert.AreEqual(truth[his], reed.Guest.World[his]);
+
+            Stand(reed, -6);
+            Play(4);
+            AssertShut(0, false);
+            AssertShut(1, false);
+            Assert.AreEqual((WallKind.Stone, 5, WallKind.BuiltTimber, 6),
+                (truth[his].Wall, truth[his].WallPaint, truth[built].Wall, truth[built].WallPaint));
+        }
+
         private int Lies(ItemKind kind) => loose.Ids.Where(id => loose[id].Kind == kind).Sum(id => loose[id].Count);
 
         [Test]

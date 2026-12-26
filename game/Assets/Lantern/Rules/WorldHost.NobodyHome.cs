@@ -178,11 +178,16 @@ namespace Lantern.Rules
                 foreach (Spot spot in SpotsOf(gap))
                 {
                     // Ground for a while, so without the placed mark: it gives nothing when it goes again.
-                    world[spot] = new Block(BlockKind.Frame, wall: world[spot].Wall);
+                    world[spot] = new Block(BlockKind.Frame).InFrontOf(world[spot]);
                     Changed(spot);
                 }
             }
         }
+
+        // Nobody lives in his house before he is beaten and it has sat down for good. BossKeeps is not for that: until then players
+        // may furnish it. Whoever lets it sit down calls rooms.AllChanged and sets checkWay.
+        private bool IsStillHis(Spot spot) => home != null && home.Whole.Contains(spot)
+            && (!lasting.WasBeaten(NobodyHome.Number) || lasting.IsStillToLeave(NobodyHome.Number));
 
         // The doorways, from the closing step on, and after the fight until their ground is back: what was built there
         // before that would be torn down again, also in a doorway that never shut.

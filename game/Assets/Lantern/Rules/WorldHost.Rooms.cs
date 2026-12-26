@@ -9,7 +9,7 @@ namespace Lantern.Rules
         private readonly WorldRooms rooms;
 
         private bool IsBossPlace(Spot spot) => plan != null && plan.Belfry.Contains(spot) || objects[spot]?.Kind == ObjectKind.EmptyPlot
-            || bosses.Values.Any(there => there.Keeps.Any(place => place.Contains(spot)));
+            || bosses.Values.Any(there => there.Keeps.Any(place => place.Contains(spot))) || IsStillHis(spot);
 
         private void WatchDoor(Asked asked, Spot spot)
         {
