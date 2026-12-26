@@ -276,6 +276,12 @@ old = ' && (guest.IsOfTheHost || guest.Has(Chunk.Of(thread.At)))'
 new = ''
 
 [[break]]
+name = "whoever is heard first goes first"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = 'crossed.Add(number);'
+new = 'traps.Cross(number, clock, IsNearSomebody);'
+
+[[break]]
 name = "a pin ignores Armour"
 file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
 old = 'TakesFromPlayer(asked.Bag.ArmourPoints,'

@@ -150,10 +150,12 @@ namespace Lantern.Rules
         /// <summary>
         /// One step of the Host, which ends at now. players: who may set an organ off by coming before it; their pins are
         /// claimed, so no pin stops at them here. mobs: what pins stop at and what crosses threads. isNear: whether a Spot
-        /// is near some player; null: everywhere.
+        /// is near some player; null: everywhere. crossed: the threads that players have said they crossed since the step
+        /// before. They count with what happens in this one, so that who is heard first does not matter.
         /// </summary>
         public IReadOnlyList<(int Trap, PinEvent What)> Passes(World world, double now, double seconds,
-            IReadOnlyList<TrapBody> players, IReadOnlyList<TrapBody> mobs, Func<Spot, bool> isNear)
+            IReadOnlyList<TrapBody> players, IReadOnlyList<TrapBody> mobs, Func<Spot, bool> isNear,
+            IReadOnlyCollection<int> crossed = null)
         {
             var news = new List<(int, PinEvent)>();
             if (!(seconds > 0 && double.IsFinite(seconds) && double.IsFinite(now)))
@@ -170,7 +172,8 @@ namespace Lantern.Rules
 
             var set = new List<(Trap Organ, Guid Activation)>();
             foreach (Trap thread in threads)
-                if (mobs.Any(one => one.Kind == TrapBodyKind.Mob && TripThread.Crosses(thread.At, thread.End, one.From, one.To)))
+                if (crossed != null && crossed.Contains(thread.Number)
+                    || mobs.Any(one => one.Kind == TrapBodyKind.Mob && TripThread.Crosses(thread.At, thread.End, one.From, one.To)))
                     Fire(thread, set);
             if (idle.Count > 0)
             {
@@ -244,8 +247,8 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// A player crossed this thread; that they may say so has been looked at. False if it is no thread, is not ready or
-        /// does not run for want of somebody near.
+        /// This thread is crossed here and now, outside a step. False if it is no thread, is not ready or does not run for
+        /// want of somebody near.
         /// </summary>
         public bool Cross(int thread, double now, Func<Spot, bool> isNear)
         {

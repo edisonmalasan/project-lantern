@@ -15,6 +15,8 @@ namespace Lantern.Rules
         // Where each Mob was at the step before, and what everybody was last told of each trap.
         private Dictionary<int, Body> mobsWere = new Dictionary<int, Body>();
         private readonly Dictionary<int, byte[]> trapsTold = new Dictionary<int, byte[]>();
+        // The threads that players have said they crossed since the last step.
+        private readonly HashSet<int> crossed = new HashSet<int>();
 
         /// <summary>The traps of this World.</summary>
         public WorldTraps Traps => traps;
@@ -46,12 +48,13 @@ namespace Lantern.Rules
                 }
             mobsWere = are;
 
-            foreach ((int number, PinEvent what) in traps.Passes(world, clock, passed, players, mobs, IsNearSomebody))
+            foreach ((int number, PinEvent what) in traps.Passes(world, clock, passed, players, mobs, IsNearSomebody, crossed))
                 if (what.News == PinNews.Hits && numbers.TryGetValue(what.Who, out int mob) && MobsThere.Has(mob))
                 {
                     Trap organ = traps.Find(number);
                     Hurt(HitTarget.Mob(mob), NoPlayer, what.Damage, organ.At.X + (organ.FacesRight ? 1 : 0), byHelper: true);
                 }
+            crossed.Clear();
             TellTraps();
         }
 
@@ -75,9 +78,8 @@ namespace Lantern.Rules
                 return;
             Body from = new Body(fromX, fromY, asked.Seen.Width, asked.Seen.Height),
                 to = new Body(toX, toY, asked.Seen.Width, asked.Seen.Height);
-            if (TripThread.Crosses(thread.At, thread.End, from, to) && (guest.IsOfTheHost || guest.Has(Chunk.Of(thread.At)))
-                && traps.Cross(number, clock, IsNearSomebody))
-                TellTraps();
+            if (TripThread.Crosses(thread.At, thread.End, from, to) && (guest.IsOfTheHost || guest.Has(Chunk.Of(thread.At))))
+                crossed.Add(number);
         }
 
         // What a pin takes of them, if it can have hit them as their PC says; else 0.
