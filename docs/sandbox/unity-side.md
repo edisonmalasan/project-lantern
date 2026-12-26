@@ -1,0 +1,110 @@
+# The Unity half of the World
+
+Written 2026-12-26 by the Lead Programmer (AI). A plan, nothing built. It is for [the first evening](first-unity-playtest.md) in [the fixed World](first-playtest-world.md). The aim: on the day Unity may run, we wire things together and invent nothing.
+
+**Where we stand:** no Runtime script uses `WorldHost`, `WorldGuest`, a Chunk or a Bag. The rules they need for this slice are almost all written.
+
+## 1. The thinnest slice worth playing
+
+One fixed World, two players, plain coloured Blocks:
+
+- The Host starts it from one new button on the start screen. The Guest joins by address, as today.
+- Run, jump and dash on Blocks. Drop through platforms.
+- Hold to dig. What drops is picked up. Place a Block or a lamp from the quick bar.
+- Swing from Blocks. The friend's Tether works as today.
+- The cave is dark until a lamp lights it.
+- The Guest leaves and comes back. The Host closes the game and opens it again. World and bags are as they were.
+
+**Not in it:** Mobs, Old Hush (the next slice), crafting, chests, doors, the Bag screen, a new World from a seed, choosing a World or character (one of each per PC), Bright and Dim (always Bright), falling damage and Ghosts, traps, weapons, Residents, digging sounds, painted art.
+
+## 2. Two halves of each part
+
+The left column is written now and tested on GitHub. The right is the shell, which only Unity can compile.
+
+| Part | Without the engine, now | The shell |
+|---|---|---|
+| The fixed World | A loader for the sheet's text, with its checks as tests | None |
+| Walking on Blocks | **A grid mover:** how far a box gets among the Blocks. Platforms, drop through, floor slopes as ramps, unknown ground solid | `LanternMovement` asks through one small interface |
+| Host and Guest | **One state machine:** open, enter, hello, each step, save, leave, lost, come back | FishNet carries the bytes and numbers the connections |
+| Which ground is drawn | Which Chunk views to make, redraw and free (`Has`, `VersionOf`), with a limit per frame | Make and destroy the objects |
+| What a Chunk looks like | A list of coloured squares with edge marks, from Blocks, back walls and objects | Fill a mesh |
+| Light | Which lamps and players shine, and one byte of darkness for each cell in view | Upload a texture and lay it over |
+| The hand | Aim (mouse, stick) to a cell, how long to hold, what is in hand, the request to `WorldGuest` | Read the buttons into a plain record, draw the aim frame |
+| Quick bar | Eight places: what, how many, which is chosen | Draw eight boxes |
+| Thread on Blocks | Choose, tie, keep, let go when dug away | `LanternTether` swings from a point; `ThreadLook` draws it |
+
+**The grid mover is the main choice.** Today movement asks Unity about walls in one function only (`Clearance`, a box cast). Step 0 keeps that. In a World the same question is answered from the Blocks' numbers. Then a World needs no Block colliders: nothing to join into boxes, nothing to rebuild after a dig, nothing to catch on. Ten minutes of random running and dashing can be tested on GitHub. The technical plan names this as the fallback if colliders fail; I would start with it.
+
+## 3. What is out of date
+
+| Where | Today |
+|---|---|
+| [Technical plan](technical-plan.md), "Nothing here is built" | Steps 1 and 2 are built as rules, step 3 in part |
+| Its section 2, colliders in chunks | Not needed for walking, if the grid mover is accepted. A mesh for each Chunk still holds |
+| Its section 2, slopes need a change to movement | The grid mover does it |
+| Its section 6, `world.json` and `blocks.bin` | Replaced by `Saves`: one file for a World, one for a character |
+| Its section 7, the wall check reads 8 hits | Still so in `LanternMovement`; the grid mover replaces it in a World |
+| Its section 7, the Tether knows a hook by number | Still so in Runtime. The rules hold a Block by its cell (`ThreadAim`, `ThreadHost`) |
+| Its section 7, network tests need two physics scenes | Not for ground: each side asks its own World |
+| Its section 10, the trial #26 comes first | It never ran. Its measurements move to the first day of the shell (section 6) |
+| `GameSession.MaxPlayers` is 2 | Right for this evening. 4 afterwards, as settled |
+
+## 4. Can the shell be compiled without starting Unity here?
+
+**Not fully, by any way I would use today.**
+
+- **On this PC:** `tools/check.py` compiles with the .NET inside Unity, and `dotnet` is off here ([decision 56](../decisions.md)).
+- **On GitHub with Unity's own libraries:** no. Our repository is public, and I know of no permission to put them there.
+- **On GitHub against our own stand-in** (as the figure drawings do in `docs/design-system/tools/look`): possible. It finds our own typing mistakes and wrong calls into `Lantern.Rules`. It cannot find a wrong use of Unity or FishNet, and the stand-in is more code to keep. Not worth it for a shell this small.
+- **Unity Build Automation,** Unity's own cloud, compiles for real. A web search says every account gets free minutes each month (200 on Windows, 100 on Linux); I have not checked that on Unity's page. It needs the user to sign in and give it the repository.
+
+So the shell is written on a branch of its own, `feat/unity-world`, and merged only when Unity has compiled it. Unity will not play while any script has an error, so unfinished shell code must not sit in `next-playtest` and block the Step 0 run.
+
+## 5. Tickets in order
+
+Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gameplay, I: Item.
+
+| # | Who | Ticket | Fills |
+|---|---|---|---|
+| **Wave 1** | | | |
+| U1 | I | The fixed World from its sheet, with a rules test | #38 |
+| U2 | L | The grid mover, with a random test | #38 |
+| U3 | G | The session state machine, over a pretend line | #39, #42 |
+| **Wave 2** | | | |
+| U4 | G | Chunk views and what a Chunk looks like | #38 |
+| U5 | I | The hand: aim, hold to dig, place | #41 |
+| U6 | L | The thread on Blocks, the owner's side | #40 |
+| **Wave 3** | | | |
+| U7 | G | The light picture | #43 |
+| U8 | I | The quick bar | #44 |
+| U9 | L | `LanternMovement` asks through the interface; Step 0 unchanged | #38 |
+| **Shell** | | | |
+| S1 | G | Bytes over FishNet, the button, the World's scene | #39, #42 |
+| S2 | L | Movement and Tether in a World | #38, #40 |
+| S3 | G | Meshes and the light texture | #38, #43 |
+| S4 | I | Buttons, aim frame, quick bar | #41, #44 |
+| **Unity day** | | | |
+| D1 | L | Compile, mend, start one World | |
+| D2 | L, QA | Two builds play section 1; the measurements below | #26 |
+
+U1 comes first in its wave, because U4 and the shell are tried on its World. Its key is the sheet's own: there `K` is a workbench, while `WorldText` uses `K` for a cactus. U9 changes Step 0's movement, so it waits for a Unity run to be proven and goes on the shell's branch.
+
+**Not filled:** #45 (crafting), #46 (new Worlds: the maker is written, the screen is not), #47 (falling: nothing hurts yet). Of #44 only picking up and the quick bar.
+
+## 6. Measure first in Unity
+
+In this order, because each can turn the plan over.
+
+| Question | Good if | If not |
+|---|---|---|
+| Can the Editor run here at all ([#15](https://github.com/edisonmalasan/project-lantern/issues/15))? | It opens the project and plays | Build in Unity's cloud; nothing else starts before this |
+| Memory of a development build standing in the World | Under 1 GB | Fewer Chunk views, smaller textures |
+| One dug Block: its mesh and the light | Under 2 ms, no frame over 16 ms | Redraw a part of a Chunk; light a smaller rectangle. Unity runs our rules slower than the .NET on GitHub |
+| A Guest joins over real FishNet | Stands in the World within 5 seconds | Smaller messages |
+| Digging feels instant | A person says so | Tune; the Guest already shows the dig at once |
+
+## Open questions
+
+1. **Walking by the World's numbers, with no Block colliders?** Recommended: yes.
+2. **Ask the user to connect Unity Build Automation,** so the shell compiles before the day? Recommended: yes, ask once; nothing waits for the answer.
+3. **The shell on its own branch until it has compiled?** Recommended: yes.
