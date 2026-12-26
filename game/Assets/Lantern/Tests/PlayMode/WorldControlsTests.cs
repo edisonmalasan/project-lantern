@@ -45,13 +45,33 @@ namespace Lantern.Tests
                 Assert.AreEqual(1f, room.Read().Move);
                 Assert.IsFalse(walk.Read().DashPressed);
                 Assert.AreEqual(0f, walk.Read().Move);
+                TetherInput swap = thread.Read(Vector2.zero);
+                Assert.IsFalse(swap.Held);
+                Assert.IsFalse(swap.Pressed);
+                Send(pad, new GamepadState { rightTrigger = 1, leftTrigger = 1 }
+                    .WithButton(GamepadButton.LeftShoulder).WithButton(GamepadButton.RightShoulder));
+                Assert.IsTrue(walk.Read().DashPressed);
+                TetherInput pulling = thread.Read(Vector2.zero);
+                Assert.IsTrue(pulling.Pressed);
+                Assert.IsTrue(pulling.Held);
+                Send(pad, new GamepadState { rightTrigger = 1 }.WithButton(GamepadButton.LeftShoulder));
                 Assert.IsFalse(thread.Read(Vector2.zero).Held);
-                Assert.IsFalse(thread.Read(Vector2.zero).Pressed);
+                Send(pad, new GamepadState { rightTrigger = 1 }.WithButton(GamepadButton.East));
+                Assert.IsTrue(walk.Read().DashPressed);
                 Send(pad, new GamepadState());
                 Assert.IsTrue(buttons.Read().Swap);
-                Send(pad, new GamepadState { leftTrigger = 1 }.WithButton(GamepadButton.RightShoulder));
-                Assert.IsTrue(thread.Read(Vector2.zero).Held);
-                Assert.IsTrue(walk.Read().DashPressed);
+                var player = InputSystem.actions.FindActionMap("Player", true);
+                player.Disable();
+                try
+                {
+                    Send(pad, new GamepadState { leftTrigger = 1 }.WithButton(GamepadButton.RightShoulder));
+                    Assert.IsTrue(thread.Read(Vector2.zero).Off);
+                    Assert.IsFalse(walk.Read().DashPressed);
+                    Send(pad, new GamepadState());
+                }
+                finally { player.Enable(); }
+                Assert.IsFalse(thread.Read(Vector2.zero).Pressed);
+                Assert.IsFalse(walk.Read().DashPressed);
             }
             finally
             {

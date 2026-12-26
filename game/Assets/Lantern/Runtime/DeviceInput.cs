@@ -13,7 +13,29 @@ namespace Lantern
         private readonly InputAction attack, heal;
         private bool jumpPressed, dashPressed;
         private bool attackPressed;
-        internal bool InWorld { get; set; }
+        private InputAction worldDash, worldMove;
+        internal bool InWorld
+        {
+            get => worldDash != null;
+            set
+            {
+                if (value == InWorld)
+                    return;
+                dashPressed = false;
+                if (value)
+                {
+                    worldDash = WorldButtons.Without(dash, "<Gamepad>/rightTrigger");
+                    worldDash.performed += OnDash;
+                    worldMove = WorldButtons.Without(move, "<Gamepad>/dpad");
+                }
+                else
+                {
+                    worldDash.Dispose();
+                    worldMove.Dispose();
+                    worldDash = worldMove = null;
+                }
+            }
+        }
 
         public DeviceInput(InputActionAsset actions)
         {
@@ -31,9 +53,7 @@ namespace Lantern
 
         public MovementInput Read()
         {
-            UnityEngine.Vector2 direction = move.ReadValue<UnityEngine.Vector2>();
-            if (InWorld && move.activeControl?.device is Gamepad pad)
-                direction = pad.leftStick.ReadValue();
+            UnityEngine.Vector2 direction = move.enabled ? (worldMove ?? move).ReadValue<UnityEngine.Vector2>() : default;
             var input = new MovementInput
             {
                 Move = direction.x,
@@ -42,7 +62,7 @@ namespace Lantern
                 HealHeld = heal.IsPressed(),
                 JumpHeld = jump.IsPressed(),
                 JumpPressed = jumpPressed,
-                DashPressed = dashPressed,
+                DashPressed = dash.enabled && dashPressed,
             };
             jumpPressed = dashPressed = false;
             attackPressed = false;
@@ -51,6 +71,7 @@ namespace Lantern
 
         public void Dispose()
         {
+            InWorld = false;
             jump.performed -= OnJump;
             dash.performed -= OnDash;
             attack.performed -= OnAttack;
@@ -60,9 +81,8 @@ namespace Lantern
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            if (InWorld && context.control.device is Gamepad pad && context.control == pad.rightTrigger)
-                return;
-            dashPressed = true;
+            if (dash.enabled && context.action == (worldDash ?? dash))
+                dashPressed = true;
         }
 
         private void OnAttack(InputAction.CallbackContext context) => attackPressed = true;

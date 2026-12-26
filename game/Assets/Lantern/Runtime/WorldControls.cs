@@ -119,7 +119,8 @@ namespace Lantern
             if (why == Refusal.None || why == Refusal.NothingThere || why == Refusal.NotYet
                 || why == Refusal.AlreadyAnswered || why == Refusal.TooFast)
                 return;
-            int? power = Hand.Target is Spot spot ? Digging.HardnessOf(me.World[spot].Kind) : null;
+            int? power = why == Refusal.PickTooWeak && Hand.Target is Spot spot && me.World.Contains(spot)
+                ? Digging.HardnessOf(me.World[spot].Kind) : null;
             bar.Say(why, power);
             Refused?.Invoke(why);
         }
@@ -147,6 +148,18 @@ namespace Lantern
     // Keep the room's Player map intact. Short taps survive until the hand reads them.
     internal sealed class WorldButtons : IDisposable
     {
+        // Remove shared controls before the Input System chooses between equally strong presses.
+        // Only the copies are ours. Their readers still obey the pause menu's Player map.
+        internal static InputAction Without(InputAction original, string path)
+        {
+            InputAction copy = original.Clone();
+            for (int i = 0; i < copy.bindings.Count; i++)
+                if (copy.bindings[i].effectivePath == path)
+                    copy.ApplyBindingOverride(i, string.Empty);
+            copy.Enable();
+            return copy;
+        }
+
         private readonly InputAction aim, use;
         private readonly List<InputAction> owned = new();
         private HandInput pending;
