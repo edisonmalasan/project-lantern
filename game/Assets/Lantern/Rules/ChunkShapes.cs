@@ -19,9 +19,13 @@ namespace Lantern.Rules
         /// <summary>It shines by itself: the dark does not take it.</summary>
         public readonly bool Glows;
 
+        /// <summary>Use the warmer of the two unlit colours in Brightness.</summary>
+        public readonly bool IsBrown;
+
         private LookShape(int corners, uint colour, bool glows,
-            float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3)
+            float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3, bool brown = false)
         {
+            IsBrown = brown;
             Corners = corners;
             Colour = colour;
             Glows = glows;
@@ -63,10 +67,12 @@ namespace Lantern.Rules
         private static float Turns((float X, float Y) a, (float X, float Y) b, (float X, float Y) c) =>
             (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
 
+        internal LookShape Brown() => new LookShape(Corners, Colour, Glows, x0, y0, x1, y1, x2, y2, x3, y3, true);
+
         // Moved by so much, after its height is stretched from the ground line 0.
         internal LookShape Moved(float across, float up, float stretch = 1) => new LookShape(Corners, Colour, Glows,
             x0 + across, y0 * stretch + up, x1 + across, y1 * stretch + up, x2 + across, y2 * stretch + up,
-            x3 + across, y3 * stretch + up);
+            x3 + across, y3 * stretch + up, IsBrown);
     }
 
     /// <summary>

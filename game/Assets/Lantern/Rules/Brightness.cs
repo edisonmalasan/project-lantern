@@ -16,6 +16,12 @@ namespace Lantern.Rules
             bright = (0.79f, 0.86f, 0.92f), dim = (0.30f, 0.37f, 0.46f), lampLight = (1.21f, 0.97f, 0.73f),
             none = (0.066f, 0.116f, 0.143f), noneForBrown = (0.096f, 0.102f, 0.102f);
 
+        // The shader takes the same linear colours as Of.
+        public static (float R, float G, float B) Bright => bright;
+        public static (float R, float G, float B) Lamp => lampLight;
+        public static (float R, float G, float B) Unlit => none;
+        public static (float R, float G, float B) UnlitBrown => noneForBrown;
+
         /// <summary>
         /// day and lamp: how strong each is at the place, 0 to 1. isBrown: silt, brass, timber, platforms, the boards of
         /// a house, furniture, plants, Mobs and Items on the ground. dimness is WorldClock.Dimness.

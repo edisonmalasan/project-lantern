@@ -65,6 +65,34 @@ namespace Lantern.Tests.Rules
 
         private static PlainLook Look() => PlainLook.Read(Small.Replace('\'', '"'));
 
+        [TestCase(BlockKind.Silt, true)]
+        [TestCase(BlockKind.BrassOre, true)]
+        [TestCase(BlockKind.Timber, true)]
+        [TestCase(BlockKind.HouseTimber, true)]
+        [TestCase(BlockKind.Stone, false)]
+        [TestCase(BlockKind.MeadowSoil, false)]
+        public void TheFillAndEveryEdgeTakeTheSameLight(BlockKind kind, bool brown)
+        {
+            Set(4, 4, kind);
+            var blocks = Paint().Blocks;
+            Assert.Greater(blocks.Count, 1);
+            Assert.IsTrue(blocks.All(shape => shape.IsBrown == brown));
+        }
+
+        [Test]
+        public void BoardsAndThingsTakeBrownLightAndStoneKeepsItsOwn()
+        {
+            Set(4, 4, BlockKind.Stone, BlockShape.Platform, WallKind.BuiltTimber);
+            Set(6, 4, BlockKind.None, wall: WallKind.Stone);
+            objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(3, 4)));
+            objects.Put(new WorldObject(ObjectKind.Tree, new Spot(8, 4), 4));
+            ChunkShapes shapes = Paint();
+            CollectionAssert.AreEqual(new[] { true, true, false }, shapes.Walls.Select(shape => shape.IsBrown));
+            Assert.IsTrue(shapes.Blocks.Concat(shapes.Behind).Concat(shapes.Objects).All(shape => shape.IsBrown));
+            Assert.AreEqual(0x080c14ffu, PlainLook.Read(Sheets.Read(OfTheGame)).DeepInk);
+            Assert.AreEqual(Ink, Look().DeepInk);
+        }
+
         private ChunkShapes Paint(int x = 0, int y = 0)
         {
             var into = new ChunkShapes();

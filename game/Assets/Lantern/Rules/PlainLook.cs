@@ -44,6 +44,7 @@ namespace Lantern.Rules
         }
 
         internal uint Ink { get; private set; }
+        public uint DeepInk { get; private set; }
         internal uint Crack { get; private set; }
         internal float InkWidth { get; private set; }
         internal float TopWidth { get; private set; }
@@ -77,6 +78,7 @@ namespace Lantern.Rules
         {
             Dictionary<string, object> sheet = Members(Json.Read(text ?? throw new ArgumentNullException(nameof(text))), "the sheet");
             var look = new PlainLook { Ink = ColourOf(sheet, "ink") };
+            look.DeepInk = Has(sheet, "deepInk") ? ColourOf(sheet, "deepInk") : look.Ink;
 
             Dictionary<string, object> lines = Members(sheet, "lines");
             look.InkWidth = Number(lines, "ink");

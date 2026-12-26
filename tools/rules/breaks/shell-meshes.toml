@@ -1,0 +1,67 @@
+# Which colour of darkness each shape takes (#43).
+
+[[break]]
+name = "a platform of stone takes cold light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'block.Shape == BlockShape.Platform || block.Kind is'
+new = 'block.Kind is'
+
+[[break]]
+name = "silt takes cold light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'BlockKind.Silt or BlockKind.BrassOre'
+new = 'BlockKind.BrassOre'
+
+[[break]]
+name = "brass takes cold light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'BlockKind.Silt or BlockKind.BrassOre'
+new = 'BlockKind.Silt'
+
+[[break]]
+name = "timber takes cold light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'or BlockKind.Timber or BlockKind.HouseTimber'
+new = 'or BlockKind.HouseTimber'
+
+[[break]]
+name = "house boards take cold light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'or BlockKind.Timber or BlockKind.HouseTimber'
+new = 'or BlockKind.Timber'
+
+[[break]]
+name = "soil takes warm light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'or BlockKind.HouseTimber)'
+new = 'or BlockKind.HouseTimber or BlockKind.MeadowSoil)'
+
+[[break]]
+name = "all walls take warm light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'if (block.Wall == WallKind.BuiltTimber)'
+new = 'if (block.Wall != WallKind.None)'
+
+[[break]]
+name = "furniture takes cold light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Brown(into.Objects, front);'
+new = ''
+
+[[break]]
+name = "trees take cold light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Brown(into.Behind, behind);'
+new = ''
+
+[[break]]
+name = "only the fill takes warm light"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'i < shapes.Count; i++'
+new = 'i < start + 1 && i < shapes.Count; i++'
+
+[[break]]
+name = "ordinary ink deep underground"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'Has(sheet, "deepInk") ? ColourOf(sheet, "deepInk") : look.Ink'
+new = 'look.Ink'

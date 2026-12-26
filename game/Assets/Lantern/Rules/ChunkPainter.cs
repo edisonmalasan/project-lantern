@@ -40,13 +40,35 @@ namespace Lantern.Rules
                         continue;
                     Block block = world[spot];
                     if (block.Wall != WallKind.None && !IsWhole(block))
+                    {
+                        int start = into.Walls.Count;
                         PaintWall(into, block.Wall, x, y);
+                        if (block.Wall == WallKind.BuiltTimber)
+                            Brown(into.Walls, start);
+                    }
                     if (block.Kind != BlockKind.None && !block.IsOff)
+                    {
+                        int start = into.Blocks.Count;
                         PaintBlock(into, block, spot, x, y);
+                        if (block.Shape == BlockShape.Platform || block.Kind is BlockKind.Silt or BlockKind.BrassOre
+                            or BlockKind.Timber or BlockKind.HouseTimber)
+                            Brown(into.Blocks, start);
+                    }
                     WorldObject it = objects[spot];
                     if (it != null && it.Spot == spot)
+                    {
+                        int front = into.Objects.Count, behind = into.Behind.Count;
                         PaintObject(into, it, x, y);
+                        Brown(into.Objects, front);
+                        Brown(into.Behind, behind);
+                    }
                 }
+        }
+
+        private static void Brown(System.Collections.Generic.List<LookShape> shapes, int start)
+        {
+            for (int i = start; i < shapes.Count; i++)
+                shapes[i] = shapes[i].Brown();
         }
 
         private static bool IsWhole(Block block) => block.Kind != BlockKind.None && !block.IsOff && block.Shape == BlockShape.Full;
