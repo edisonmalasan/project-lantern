@@ -45,6 +45,14 @@ export function assemble(to, parts, list, { at: [X, Y], scale, mirror = false, t
 /** A player in the middle of a move, as the game has them there. */
 export function at(who, clip, seconds, ahead, up, more = {}) { const p = new Moves.MaskPuppet(who, more); p.flames = more.flames ?? 5; let q; for (let t = 0; t < 1.5; t += 1 / 60) { p.play(['idle', 'run', 'jump', 'fall', 'swing', 'gap'].includes(clip) ? clip : 'idle'); q = p.update(1 / 60, ahead, up); } p.play(clip, true); if (clip === 'hurt') p.hit(); for (let t = 0; t < seconds; t += 1 / 60) q = p.update(1 / 60, ahead, up); return q; }
 
+/** Where a thread begins when the hand is in rock. The first is the Lead Programmer's: only the last 4 units, the tip of the hand, are in it. */
+function threads() {
+  const p = new Moves.MaskPuppet('reed'); p.play('swing', true); const { Hand } = Rig.points('reed', p.update(1 / 60, 8, 2)), wrong = [], near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.001, exit = [Hand[0] * 50 / (-Hand[1] - 50), -100];
+  const expect = (what, solid, there) => { const got = Rig.threadFrom(Hand, solid); if (!near(got, there)) wrong.push(`${what}: begins at ${got}, not at ${there}`); };
+  expect('only the tip of the hand in rock', (x, y) => y <= -103, exit); expect('the hand just touches rock', (x, y) => y <= Hand[1], exit); expect('rock between middle and hand', (x, y) => y <= -80 && y >= -90, exit); expect('nothing in the way', () => false, Hand); expect('rock just beyond the hand', (x, y) => y < Hand[1] - 0.01, Hand);
+  console.log(wrong.length ? 'Thread, WRONG: ' + wrong.join('; ') : 'Thread: begins in the right place in 5 of 5 cases'); if (wrong.length) process.exitCode = 1;
+}
+
 const SCENES = [['idle', 0.4, 0, 0], ['run', 0.1, 9, 0], ['jump', 0.1, 6, 9], ['fall', 0.2, 3, -12], ['dash', 0.08, 22, 0], ['attack', 0.05, 3, 0], ['downhit', 0.06, 0, -6], ['swing', 0.3, 8, 2], ['heal', 0.5, 0, 0], ['hurt', 0.05, -6, 3], ['gap', 0.1, 4, 0]];
 function check() {
   const W = 420, H = 420, scale = 1.2, X = 210, Y = 330, ground = [148, 181, 166]; let worst = { much: 0 }; const rows = [];
@@ -88,4 +96,4 @@ function picture(out) {
   const over = svg => { const q = drawn(svg, W, H); for (let i = 0; i < W * H * 4; i += 4) { const a = q.p[i + 3]; if (a) for (let k = 0; k < 3; k++) to.p[i + k] = to.p[i + k] * (1 - a) + q.p[i + k]; } }; for (const [who, list, where] of todo) who === 'svg' ? over(list) : assemble(to, partsOf(who, who, who, false), list, where); over(strokes.join(''));
   const plain = out.replace('.png', '-plain.png'); writePng(plain, to.bytes()); write(plain, out, words); rmSync(plain); writePng(out, readPng(out)); console.log(out);
 }
-if (process.argv[2] === 'check') check(); else if (process.argv[2] === 'picture') picture(process.argv[3] ?? join(home, 'pictures/masks-parts.png'));
+if (process.argv[2] === 'check') { threads(); check(); } else if (process.argv[2] === 'picture') picture(process.argv[3] ?? join(home, 'pictures/masks-parts.png'));

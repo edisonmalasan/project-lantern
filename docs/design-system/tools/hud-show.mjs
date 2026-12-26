@@ -13,10 +13,10 @@ const pixel = (x, y, [r, g, b], a = 1) => { const i = (y * W + x) * 4; [r, g, b]
 const files = {}, file = name => files[name] ??= Picture.open(join(HUD, name + '.png'));
 /** A picture of the display, its upper left corner at x, y, w wide. */
 function put(name, x, y, w) { const q = file(name), k = w / q.w; x = Math.round(x); y = Math.round(y); const s = q.smaller(0, 0, Math.round(w), Math.round(q.h * k), k); for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) { const o = (j * s.w + i) * 4, a = s.p[o + 3], u = x + i, v = y + j; if (!a || u < 0 || v < 0 || u >= W || v >= H) continue; const t = (v * W + u) * 4; for (let c = 0; c < 3; c++) to.p[t + c] = to.p[t + c] * (1 - a) + s.p[o + c]; } }
-const mid = (name, x, y, w) => put(name, x - w / 2, y - file(name).h / file(name).w * w / 2, w), PLATE = [11, 17, 27];
-/** As PlayerDisplay.cs lays it out. */
+const mid = (name, x, y, w) => put(name, x - w / 2, y - file(name).h / file(name).w * w / 2, w), PLATE = [11, 17, 27], BACKING = [8, 12, 20];
+/** As PlayerDisplay.cs lays it out, with the darker plate the Lead Programmer chose (224 of 255). */
 function display(who, x, y, k, health, light, own) {
-  fill(x, y, 316 * k, 128 * k, PLATE, 0.6); put((health ? 'lamp-' : 'lamp-out-') + who, x + 8 * k, y + 8 * k, 84 * k); words.push([x + 104 * k, y + 5 * k, NAME[who] + (own ? ' (you)' : ''), own ? 20 : 19, LIGHT]);
+  fill(x, y, 316 * k, 128 * k, BACKING, 224 / 255); put((health ? 'lamp-' : 'lamp-out-') + who, x + 8 * k, y + 8 * k, 84 * k); words.push([x + 104 * k, y + 5 * k, NAME[who] + (own ? ' (you)' : ''), own ? 20 : 19, LIGHT]);
   for (let i = 0; i < 5; i++) mid((i < health ? 'flame-' : 'flame-out-') + who, x + (118 + i * 38) * k, y + 66 * k, 28 * k); for (let i = 0; i < 9; i++) { const third = i % 3 === 2; mid((third ? 'bead-third' : 'bead') + (i < light ? '' : '-out'), x + (115 + i * 20 + Math.floor(i / 3) * 8) * k, y + 107 * k, (third ? 22 : 14) * k); }
 }
 const view = readPng(join(home, 'pictures/meadow-style-day.png')); for (let y = 0; y < 480; y++) for (let x = 0; x < W; x++) pixel(x, y, view.data.subarray((y * view.width + x) * 4, (y * view.width + x) * 4 + 3));

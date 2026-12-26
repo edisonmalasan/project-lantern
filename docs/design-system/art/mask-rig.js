@@ -81,9 +81,9 @@
   /** Hand: where your own thread begins. Heart: where a friend's takes hold of you. For a Ghost both are its ember (k.ember in its head). */
   function points(who, pose) { const q = joints(who, pose); return { Hand: q.back.end, Heart: q.chest }; }
   const BOX = { half: 50, high: 100 }; // What can be hit, in these units: 0.8 Blocks wide and high.
-  /** Where the drawn thread starts: at the hand, unless something solid lies between the middle of the box and the hand; then where that line leaves the box. solid(x, y): is this place in rock? Places from the feet, up is negative. */
+  /** Where the drawn thread starts: at the hand, unless the hand is in something solid, or something solid lies between the middle of the box and the hand; then where that line leaves the box. solid(x, y): is this place in rock? Places from the feet, up is negative. */
   function threadFrom(hand, solid) {
-    const mid = [0, -BOX.high / 2], d = [hand[0] - mid[0], hand[1] - mid[1]], long = Math.hypot(...d); let cut = false; for (let s = 0; s <= long && !cut; s += 4) cut = solid(mid[0] + d[0] * s / long, mid[1] + d[1] * s / long); if (cut || !long) { const t = Math.min(1, BOX.half / Math.abs(d[0] || 1e-9), BOX.high / 2 / Math.abs(d[1] || 1e-9)); return [mid[0] + d[0] * t, mid[1] + d[1] * t]; } return hand;
+    const mid = [0, -BOX.high / 2], d = [hand[0] - mid[0], hand[1] - mid[1]], long = Math.hypot(...d); let cut = solid(hand[0], hand[1]); for (let s = 0; s <= long && !cut; s += 4) cut = solid(mid[0] + d[0] * s / long, mid[1] + d[1] * s / long); if (cut || !long) { const t = Math.min(1, BOX.half / Math.abs(d[0] || 1e-9), BOX.high / 2 / Math.abs(d[1] || 1e-9)); return [mid[0] + d[0] * t, mid[1] + d[1] * t]; } return hand;
   }
   const api = { FOUR, EYES, HANDS, rig, flames, body, face, fire, place, placeGhost, points, threadFrom, BOX, PALE }; root.LanternMaskRig = api;
   if (node) module.exports = api;

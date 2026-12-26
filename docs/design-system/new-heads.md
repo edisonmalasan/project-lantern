@@ -186,7 +186,7 @@ Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Passed by the Art
 
 1. Flicker in real time. The Art Director saw the strip, the file and its timing, not the film playing.
 2. Everything in Unity, and Glim beside a live Toll.
-3. The text of the display: names vanish on a bright sky. The Lead Programmer is asked for a plate that is 85% solid. Its contrast must be checked in the game.
+3. The text of the display: names vanish on a bright sky. The Lead Programmer makes the plate of the player panel 88% solid (see Health and signs). Its contrast must be checked in the game, on snow and on a bright sky.
 4. The old figure with a lamp at the left of step 1's `small-group.png` is replaced separately.
 
 ## The parts
@@ -208,28 +208,29 @@ Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.**
 
 | At once on the screen | Pictures |
 |---|---|
-| A player with everything | 34, and up to 3 sparks: 37 (Glim 35) |
+| A player with everything | 35 with the blade in hand, and 2 sparks: 37 (Glim 35). A new spark comes every 0.28 s and lives 0.5 s, so there are never 3 today |
 | On a weak PC: three tongues, no sparks, no glow | 30 |
 | A Ghost being revived | 22 (Glim 20) |
 
-`SpiritRig.Most` is 26 today. One player needs about 7.5 MB of picture memory, uncompressed and with the smaller copies.
+`SpiritRig.Most` is 26 today. The Lead Programmer allows 38, for all three places for sparks, and the blade's swing apart from that. The four players need 28.5 MB of picture memory together, uncompressed and with the smaller copies (worked out, not measured).
 
 **How it goes together** is `place`, `placeGhost`, `points` and `threadFrom` in `art/mask-rig.js`, and `MaskPuppet` in `art/mask-motion.js`. What is not obvious:
 
 - A tongue lies flat to the right of its root, so Unity's own turning and stretching is enough. `outlines` in the fire's file are its corners, for finding out whether it fits under a roof (`topOf`).
-- `Hand` is where your own thread begins. `Heart` is where a friend's holds you. For a Ghost both are its ember. If something solid lies between the middle of the box and the hand, the thread begins where that line leaves the box.
+- `Hand` is where your own thread begins. `Heart` is where a friend's holds you. For a Ghost both are its ember. If the hand is in something solid, or something solid lies between the middle of the box and the hand, the thread begins where that line leaves the box. Test the hand itself too: steps of 4 along the line can miss its tip.
 - The strengths of `glow` and `haze` in `place` are those of a web page. Unity needs `inUnity` of them (`build-parts.mjs`). Smoke, steam and the blade's swing are already right.
 
 | Checked | Result |
 |---|---|
 | Put together, against the drawings, 44 poses | No spot of 3 x 3 pixels differs by more than 60 of 255; the mean is at most 4.3, all of it at the edges |
 | 2460 poses out of `mask-motion.json` | At most 0.0005 away |
+| Where a thread begins, 5 cases | Right. The Lead Programmer found the one where only the tip of the hand is in rock |
 | `check-colours.mjs` | Passes |
 
-**Questions for the Lead Programmer**
+**PASS by the Lead Programmer, 2026-12-26,** for the files and the moves (cb906123), with that one fix. Unity's import and the live checks are open.
 
-1. Are three textures for one player all right, or should the game join them when a World is entered?
-2. When the C# can read the new files, please delete `wick`, `reed`, `motion.json`, `build-lamp-parts.mjs` and `art/lantern-rig.js`, or tell me to.
+1. Three textures for each player stay, kept by the name of the file, with the order of the parts as it is. Nothing is joined while the game runs.
+2. **Leave the old files and tools where they are:** `wick`, `reed`, `motion.json`, `build-lamp-parts.mjs`, `art/lantern-rig.js`. The Lead Programmer takes them away together with the new C#, once the comparison is replaced and everything that reads them is checked, also `docs/sandbox/look/living.mjs`. `art/lantern-motion.js` stays for good: `MaskPuppet` uses it.
 3. The `.meta` files are written by the tool, in the form of the old ones, with numbers made from the names. Unity has not opened them yet.
 
 ## Health and signs
@@ -241,9 +242,9 @@ Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.**
 - **Boss bar:** every fifth mark only, and a thinner edge.
 - **New: `sign-<who>`,** mask and fire as one filled shape for the arrow to a friend, the map and the sign over a head. Tried inside `friend-arrow` at 24 pixels in [small-group.png](../sandbox/look/step-1/small-group.png), lit, dark and without colour: the four can be told apart by their shape alone.
 
-**The game shows these badges as soon as this branch is merged,** while its figures still have lamps for heads. It is best merged together with the C# that reads the new parts.
+**The game shows these badges as soon as this branch is merged,** while its figures still have lamps for heads. It is merged together with the C# that reads the new parts (Lead Programmer).
 
-**Question for the Lead Programmer:** over a bright day sky the plate behind the display (`HudParts.Backing`, 65% solid) lets so much light through that a name on it is hard to read, about 2.5 to 1. 85% would do.
+**The plate behind the display** (`HudParts.Backing`, 65% solid) lets so much bright sky through that a name on it is hard to read. Decided by the Lead Programmer: 224 of 255 (88%) for the player panel only, everything else that uses `Backing` stays. Worked out for the name on white: 4.9 to 1; 85% would give only 4.25. To be checked in the game on snow and on a bright sky.
 
 ## After that: everything that still shows a lamp head
 
