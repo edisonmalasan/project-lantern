@@ -48,10 +48,11 @@ namespace Lantern.Rules
         /// <summary>
         /// The first solid cell that a circle of this radius comes within reach of, as its middle goes straight from
         /// the one place to the other; null if the whole way is free. platformsStop: a Platform stops it, from above
-        /// and from below. A place that is no number meets something at once.
+        /// and from below. A place that is no number meets something at once. With a Guest's ground, a missing
+        /// Chunk stops the cast even if the old copy of its cells says air.
         /// </summary>
         public static CellHit? First(World world, float fromX, float fromY, float toX, float toY, float radius,
-            bool platformsStop)
+            bool platformsStop, ArrivedChunks ground = null)
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
@@ -92,7 +93,8 @@ namespace Lantern.Rules
                 int high = Cell(Math.Max(here, there) + reach, world.Height);
                 for (int y = low; y <= high; y++)
                 {
-                    Block block = world[new Spot(x, y)];
+                    var cell = new Spot(x, y);
+                    Block block = ground != null && ground.IsUnknown(cell) ? new Block(BlockKind.Frame) : world[cell];
                     if (!block.CarriesFeet || block.Shape == BlockShape.Platform && !platformsStop)
                         continue;
                     if (Meets(CellShape.Of(block.Shape), ax - x, ay - y, dx, dy, reach, out double along, out CellSide at)
