@@ -353,8 +353,8 @@ new = '(spot.X'
 [[break]]
 name = "no moth of whoever has left does anything"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = 'if (!guests.TryGetValue(rush.Owner, out Guest owner) || target.On'
-new = 'guests.TryGetValue(rush.Owner, out Guest owner); if (target.On'
+old = 'if (!guests.TryGetValue(rush.Owner, out Guest owner) || Stopped'
+new = 'guests.TryGetValue(rush.Owner, out Guest owner); if (Stopped'
 
 [[break]]
 name = "only the weapon in the hand hangs it"
@@ -371,11 +371,11 @@ new = 'HandStyle.Shoot;'
 [[break]]
 name = "a moth of a rush in the back of a Hill Ram hurts more"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = 'Hurt(target, rush.Owner, answer.Damage, x);'
-new = 'Hurt(target, rush.Owner, answer.Damage, null);'
+old = 'Hurt(target, rush.Owner, answer.Damage, x, origin: mothAt);'
+new = 'Hurt(target, rush.Owner, answer.Damage, null, origin: mothAt);'
 
 [[break]]
 name = "it counts where the moth came from, not where its player is"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = 'Hurt(target, rush.Owner, answer.Damage, x);'
-new = 'Hurt(target, rush.Owner, answer.Damage, owner.Seen?.X);'
+old = 'Hurt(target, rush.Owner, answer.Damage, x, origin: mothAt);'
+new = 'Hurt(target, rush.Owner, answer.Damage, owner.Seen?.X, origin: mothAt);'

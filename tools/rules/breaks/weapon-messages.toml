@@ -81,7 +81,7 @@ new = 'if (true)'
 [[break]]
 name = "a gate stops nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))'
+old = 'if (origin is Body blowFrom && Stopped(target, blowFrom))'
 new = 'if (false)'
 
 [[break]]
@@ -418,7 +418,7 @@ new = ''
 [[break]]
 name = "a gate stops no fist"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = ' && !(target.On == HitOn.Mob && IsGuarded(target.Number, from))'
+old = ' && !Stopped(target, from)'
 new = ''
 
 [[break]]

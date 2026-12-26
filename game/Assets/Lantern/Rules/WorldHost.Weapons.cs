@@ -64,11 +64,6 @@ namespace Lantern.Rules
         public Func<int, int> CoinsBehind { get; set; } = mob => 0;
 
         /// <summary>
-        /// Whether something that this Mob carries stops a blow that began there, such as the gate in a Gulp (GardenGate).
-        /// </summary>
-        public Func<int, Body, bool> IsGuarded { get; set; } = (mob, from) => false;
-
-        /// <summary>
         /// This player hurt that Mob so much. Its health is less already; if it is 0, it is beaten right after this.
         /// </summary>
         public event Action<int, int, int> MobStruck;
@@ -255,7 +250,8 @@ namespace Lantern.Rules
             (float X, float Y)? from = target.On != HitOn.Mob ? ((float, float)?)null
                 : end is Body there && !ThreadSpark.IsTiedTo(Weapons.BlowOf(asked.Player, hit.Use).Value.Thread, target) ? (there.X, there.Y)
                 : Weapons.CameFrom(asked.Player, hit, world, objects);
-            if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))
+            Body? origin = from is (float x, float y) ? new Body(x, y, asked.Seen.Width, asked.Seen.Height) : (Body?)null;
+            if (origin is Body blowFrom && Stopped(target, blowFrom))
                 return new HitAnswer(HitRefusal.Guarded);
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
@@ -265,6 +261,7 @@ namespace Lantern.Rules
                 return answer;
             if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)
             {
+                TellMobHit(target.Number, origin, blocked: false);
                 IntoADune(target.Number);
                 return new HitAnswer(HitRefusal.None);
             }
@@ -279,7 +276,7 @@ namespace Lantern.Rules
             Splinter? splinter = target.On == HitOn.Snare ? null : Weapons.Marks.Oldest(body, clock);
             int before = own is Blow made ? Weapons.Marks.CountOf(body, asked.Player, made.Weapon) : 0;
             (int damage, bool ranApart, bool newBody) = Hurt(target, asked.Player, answer.Damage, from?.X, fromY: from?.Y, drivenIn: splinter is Splinter stuck
-                ? stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend : 0);
+                ? stuck.Maker == asked.Player ? Icicle.DrivenIn : Icicle.DrivenInByAFriend : 0, origin: origin);
             // First what it drove in, then what it leaves.
             if (damage > 0 && splinter is Splinter driven)
                 Weapons.Marks.Spend(body, driven);
@@ -358,7 +355,9 @@ namespace Lantern.Rules
         // Gives the damage that it did. from: the column it came from, for a Mob with a weak back,
         // and fromY how high, for one that is weak from above. byHelper: not a hit of
         // the player's own, which the drops care about. drivenIn: what a splinter adds if it does any damage.
-        private (int Damage, bool RanApart, bool NewBody) HurtAlone(HitTarget target, int player, int damage, float? from, bool byHelper, float? fromY, int drivenIn = 0)
+        // origin: where the blow began, for those who see it; null: it came from above.
+        private (int Damage, bool RanApart, bool NewBody) HurtAlone(HitTarget target, int player, int damage, float? from, bool byHelper, float? fromY,
+            int drivenIn = 0, Body? origin = null)
         {
             switch (target.On)
             {
@@ -372,6 +371,8 @@ namespace Lantern.Rules
                         damage *= 2;
                     if (damage > 0)
                         damage += drivenIn;
+                    // Before the blow is taken, for that may be the last of it.
+                    TellMobHit(mob, origin, blocked: false);
                     MobState struck = it.Taking(damage, clock);
                     MobState? apart = RunsApart(mob, struck, damage, from);
                     MobsThere.Change(mob, apart ?? struck);
@@ -571,8 +572,8 @@ namespace Lantern.Rules
                 {
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
-                    if (BodyOf(target, box.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
-                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true);
+                    if (BodyOf(target, box.Owner) != null && !Stopped(target, from))
+                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true, origin: from);
                 }
             }
         }

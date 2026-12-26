@@ -143,7 +143,7 @@ namespace Lantern.Rules
             letter.Y = y;
             if (distance > step)
                 return false;
-            Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x);
+            Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x, origin: new Body(x, y, 0, 0));
             return true;
         }
 
