@@ -143,10 +143,10 @@ namespace Lantern.Rules
             {
                 seen.Clear();
                 See(body, now);
-                // They crossed nothing and came into nothing on the way.
-                TrapFrom = null;
                 SafeGround = body;
                 SentTo = number;
+                // They crossed nothing and came into nothing on the way.
+                TrapFrom = null;
             }
 
             /// <summary>
@@ -1296,9 +1296,9 @@ namespace Lantern.Rules
         private void TellChanged(Spot spot, Guest knows)
         {
             falls.Changed(spot, clock);
-            rooms.ChangedAt(spot);
             // What stood on it goes, and everybody hears at the next step.
             traps.GroundChanged(world, spot);
+            rooms.ChangedAt(spot);
             checkPocket = true;
             checkWay = true;
             byte[] message = null;

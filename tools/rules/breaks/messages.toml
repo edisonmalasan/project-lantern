@@ -1154,6 +1154,7 @@ new = '''
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellAllTraps(guest);
 '''
 
 [[break]]

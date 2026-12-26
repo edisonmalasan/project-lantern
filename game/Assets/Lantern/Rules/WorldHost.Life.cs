@@ -72,8 +72,8 @@ namespace Lantern.Rules
             Vitals life = asked.Guest.Life;
             int damage = asked.IsTooFast ? 0 : AcceptHit(by, asked, struck);
             // A pin's damage has the Armour in it already.
-            damage = AfterArmour(asked.Guest, damage,
-                by.Of == HurtOf.Boss ? HurtFrom.Boss : by.Of == HurtOf.Trap ? HurtFrom.NoArmourHelps : HurtFrom.Mob);
+            damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Trap ? HurtFrom.NoArmourHelps
+                : by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
