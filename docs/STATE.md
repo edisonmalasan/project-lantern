@@ -71,7 +71,7 @@ Accounts and idle timestamps live in [roster.md](agents/roster.md); ready briefs
 1. **Give Unity a place to run:** either the Windows memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)) + 24 hours crash-free (say before starting so all work is pushed), or Unity's free cloud (`cloud.unity.com` Build Automation — free plan is on, create project *"Project Lantern"*; stop if asked for a card).
    **The thirteenth blue screen** came on 2026-12-26 at about 12:22 (code 0x0A, like the twelfth), with no Unity and no tests running. Nothing was lost. There is still no memory test.
 2. **Listen to the sounds:** answer the 5 short questions at the top of [docs/sounds/README.md](sounds/README.md) (files 1–7 merged; none in `Resources/Audio` yet).
-3. **Refill painting credits:** all three `codex` accounts are empty since 2026-12-26 09:28; only `codex` can paint new raster sheets ([painter's queue](agents/later-slices.md#painters-queue--artist-follow-ups)).
+3. **Painting credits:** nothing to do. The `codex` accounts answer again since 2026-12-26, about 15:00, and the painter works through [the queue](agents/later-slices.md#painters-queue--artist-follow-ups).
 4. **Approve deleting ~310 old branches:** merged and finished `count/*`/`check/*` branches on GitHub await your yes; nothing is deleted before then.
 5. **Story answers before step 5:** which boss changes the World (*Long Patience* in `design.md` vs recommended *Long Herd* in newer sheets), and great wave only far out at the Shores ([story-lands.md](sandbox/story-lands.md)).
 
