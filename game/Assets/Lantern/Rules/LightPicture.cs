@@ -22,7 +22,7 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// How the light falls on what one PC sees, for the picture: for each cell three bytes. Day and Lamp are how strong
+    /// How the light falls on what one PC sees. Darkness is one byte per cell. For colour, Day and Lamp are how strong
     /// each is there, 255 as strong as it gets; Brightness says what colour the two make. Deep is how much of the ink
     /// ground has sunk into, for Blocks only. The light itself is Light's: nothing here works it out a second time.
     ///
@@ -48,8 +48,9 @@ namespace Lantern.Rules
         // The cell each player shines from.
         private Dictionary<int, Spot> held = new Dictionary<int, Spot>(), before = new Dictionary<int, Spot>();
 
-        // For the cells of the rectangle and Reach round it: whether it hides the air's light, as a whole Block does.
-        private bool[] ground = new bool[0];
+        // Unknown ground hides the air like a whole Block but must be redrawn even if solid stone arrives.
+        private enum Ground : byte { Unknown, Air, Solid, Frame }
+        private Ground[] ground = Array.Empty<Ground>();
         private readonly List<(Chunk Chunk, int Version, bool There)> seen = new List<(Chunk, int, bool)>();
 
         /// <summary>has: ArrivedChunks.Has on a Guest's PC, null on the Host's.</summary>
@@ -72,7 +73,9 @@ namespace Lantern.Rules
         /// </summary>
         public byte[] Cells { get; private set; } = new byte[0];
 
-        public byte[] Darkness => Array.Empty<byte>();
+        /// <summary>One byte per cell in the same order. 255 in darkness, 0 in full day or lamp light.
+        /// The colour blend and the depth of solid ground need the separate channels in Cells.</summary>
+        public byte[] Darkness { get; private set; } = Array.Empty<byte>();
 
         /// <summary>How many Spots the last Update had Light work out again.</summary>
         public int WorkedOut => light.WorkedOut;
@@ -123,7 +126,11 @@ namespace Lantern.Rules
                 Width = (int)Math.Ceiling(view.Width) + 3 + 2 * Around;
                 Height = (int)Math.Ceiling(view.Height) + 3 + 2 * Around;
                 if (Cells.Length < Width * Height * 3)
+                {
                     Cells = new byte[Width * Height * 3];
+                    Darkness = new byte[Width * Height];
+                    Array.Fill(Darkness, byte.MaxValue);
+                }
             }
 
             Gather(players, lamps);
@@ -131,18 +138,19 @@ namespace Lantern.Rules
             (Spot Corner, int Width, int Height) sunk = ReadGround(moved);
 
             int fromX = int.MaxValue, fromY = int.MaxValue, toX = int.MinValue, toY = int.MinValue;
-            void Show((Spot Corner, int Width, int Height) part)
+            void Show((Spot Corner, int Width, int Height) part, bool depthChanged)
             {
                 for (int y = Math.Max(part.Corner.Y, Corner.Y); y < Math.Min(part.Corner.Y + part.Height, Corner.Y + Height); y++)
                     for (int x = Math.Max(part.Corner.X, Corner.X); x < Math.Min(part.Corner.X + part.Width, Corner.X + Width); x++)
                     {
-                        (byte day, byte lamp, byte deep) = Of(new Spot(x, y));
                         int at = ((y - Corner.Y) * Width + x - Corner.X) * 3;
+                        (byte day, byte lamp, byte deep) = Of(new Spot(x, y), depthChanged, Cells[at + 2]);
                         if (Cells[at] == day && Cells[at + 1] == lamp && Cells[at + 2] == deep)
                             continue;
                         Cells[at] = day;
                         Cells[at + 1] = lamp;
                         Cells[at + 2] = deep;
+                        Darkness[at / 3] = (byte)(255 - Math.Max(day, lamp));
                         fromX = Math.Min(fromX, x);
                         fromY = Math.Min(fromY, y);
                         toX = Math.Max(toX, x);
@@ -152,11 +160,11 @@ namespace Lantern.Rules
 
             if (moved)
             {
-                Show((Corner, Width, Height));
+                Show((Corner, Width, Height), true);
                 return (Corner, Width, Height);
             }
-            Show(lit);
-            Show(sunk);
+            Show(lit, false);
+            Show(sunk, true);
             return fromX > toX ? default : (new Spot(fromX, fromY), toX - fromX + 1, toY - fromY + 1);
         }
 
@@ -166,8 +174,9 @@ namespace Lantern.Rules
             shining.AddRange(lamps);
             (held, before) = (before, held);
             held.Clear();
-            foreach (ShiningPlayer player in players)
+            for (int i = 0; i < players.Count; i++)
             {
+                ShiningPlayer player = players[i];
                 // One who stands on the line between two cells would light the one and the other in turns.
                 if (!before.TryGetValue(player.Id, out Spot cell)
                     || Math.Abs(player.Body.X - (cell.X + 0.5f)) > 0.5f + Stick
@@ -178,74 +187,83 @@ namespace Lantern.Rules
             }
         }
 
-        private bool IsHere(Chunk chunk) => has == null || has(chunk);
-
-        private bool IsGround(Spot spot)
+        private static Ground KindOf(Block block)
         {
-            // What is not known hides the air, so that no lit edge shows where there may be none.
-            if (!world.Contains(spot) || !IsHere(Chunk.Of(spot)))
-                return true;
-            Block block = world[spot];
-            return block.Kind != BlockKind.None && !block.IsOff && block.Shape == BlockShape.Full;
+            if (block.Kind == BlockKind.None || block.IsOff || block.Shape != BlockShape.Full)
+                return Ground.Air;
+            return block.Kind == BlockKind.Frame ? Ground.Frame : Ground.Solid;
         }
 
         private int GroundAt(int x, int y) => (y - Corner.Y + Reach) * (Width + 2 * Reach) + x - Corner.X + Reach;
 
-        // Reads again which cells are ground, if anything may have changed. Returns the cells whose depth may have.
+        // Only read Chunks that came, went or changed. The rim matters when a hole just outside changes the depth inside.
         private (Spot Corner, int Width, int Height) ReadGround(bool moved)
         {
-            if (!moved && !seen.Exists(one => world.VersionOf(one.Chunk) != one.Version || IsHere(one.Chunk) != one.There))
-                return default;
-            if (moved && ground.Length < (Width + 2 * Reach) * (Height + 2 * Reach))
-                ground = new bool[(Width + 2 * Reach) * (Height + 2 * Reach)];
+            int left = Math.Max(Corner.X - Reach, 0), bottom = Math.Max(Corner.Y - Reach, 0);
+            int right = Math.Min(Corner.X + Width + Reach, world.Width), top = Math.Min(Corner.Y + Height + Reach, world.Height);
+            if (moved)
+            {
+                int size = (Width + 2 * Reach) * (Height + 2 * Reach);
+                if (ground.Length < size)
+                    ground = new Ground[size];
+                else
+                    Array.Clear(ground, 0, size);
+                seen.Clear();
+                Chunk first = Chunk.Of(new Spot(left, bottom)), last = Chunk.Of(new Spot(right - 1, top - 1));
+                for (int y = first.Y; y <= last.Y; y++)
+                    for (int x = first.X; x <= last.X; x++)
+                        seen.Add((new Chunk(x, y), 0, false));
+            }
+
             int fromX = int.MaxValue, fromY = int.MaxValue, toX = int.MinValue, toY = int.MinValue;
-            for (int y = Corner.Y - Reach; y < Corner.Y + Height + Reach; y++)
-                for (int x = Corner.X - Reach; x < Corner.X + Width + Reach; x++)
-                {
-                    bool now = IsGround(new Spot(x, y));
-                    int at = GroundAt(x, y);
-                    if (ground[at] == now)
-                        continue;
-                    ground[at] = now;
-                    fromX = Math.Min(fromX, x);
-                    fromY = Math.Min(fromY, y);
-                    toX = Math.Max(toX, x);
-                    toY = Math.Max(toY, y);
-                }
-
-            seen.Clear();
-            Chunk first = Chunk.Of(new Spot(Math.Max(Corner.X - Reach, 0), Math.Max(Corner.Y - Reach, 0)));
-            Chunk last = Chunk.Of(new Spot(Math.Min(Corner.X + Width + Reach, world.Width) - 1,
-                Math.Min(Corner.Y + Height + Reach, world.Height) - 1));
-            for (int y = first.Y; y <= last.Y; y++)
-                for (int x = first.X; x <= last.X; x++)
-                    seen.Add((new Chunk(x, y), world.VersionOf(new Chunk(x, y)), IsHere(new Chunk(x, y))));
-
+            for (int i = 0; i < seen.Count; i++)
+            {
+                (Chunk chunk, int version, bool there) = seen[i];
+                int current = world.VersionOf(chunk);
+                bool here = has == null || has(chunk);
+                if (!moved && current == version && here == there)
+                    continue;
+                seen[i] = (chunk, current, here);
+                Spot start = chunk.Corner;
+                for (int y = Math.Max(start.Y, bottom); y < Math.Min(start.Y + Chunk.Size, top); y++)
+                    for (int x = Math.Max(start.X, left); x < Math.Min(start.X + Chunk.Size, right); x++)
+                    {
+                        Ground now = here ? KindOf(world[new Spot(x, y)]) : Ground.Unknown;
+                        int at = GroundAt(x, y);
+                        if (ground[at] == now)
+                            continue;
+                        ground[at] = now;
+                        fromX = Math.Min(fromX, x);
+                        fromY = Math.Min(fromY, y);
+                        toX = Math.Max(toX, x);
+                        toY = Math.Max(toY, y);
+                    }
+            }
             return fromX > toX ? default
                 : (new Spot(fromX - Reach, fromY - Reach), toX - fromX + 1 + 2 * Reach, toY - fromY + 1 + 2 * Reach);
         }
 
-        private (byte Day, byte Lamp, byte Deep) Of(Spot spot)
+        private (byte Day, byte Lamp, byte Deep) Of(Spot spot, bool depthChanged, byte depth)
         {
-            if (!world.Contains(spot) || !IsHere(Chunk.Of(spot)))
+            if (ground[GroundAt(spot.X, spot.Y)] == Ground.Unknown)
                 return (0, 0, 255);
             int sky = light.OpenSky;
             int day = sky == 0 ? 0 : (light.DaylightAt(spot) * 255 + sky / 2) / sky;
             int lamp = (light.LampsAt(spot) * 255 + Light.Full / 2) / Light.Full;
-            return ((byte)day, (byte)lamp, Sunk(spot));
+            return ((byte)day, (byte)lamp, depthChanged ? Sunk(spot) : depth);
         }
 
         // How far ground has sunk into the ink, by how far the nearest cell is that is not ground.
         private byte Sunk(Spot spot)
         {
             // The World's frame is drawn as it is.
-            if (!ground[GroundAt(spot.X, spot.Y)] || world[spot].Kind == BlockKind.Frame)
+            if (ground[GroundAt(spot.X, spot.Y)] != Ground.Solid)
                 return 0;
             float nearest = float.MaxValue;
             for (int y = -Reach; y <= Reach; y++)
                 for (int x = -Reach; x <= Reach; x++)
                 {
-                    if (ground[GroundAt(spot.X + x, spot.Y + y)])
+                    if (ground[GroundAt(spot.X + x, spot.Y + y)] != Ground.Air)
                         continue;
                     int across = Math.Abs(x), up = Math.Abs(y);
                     // Straight steps, and slanting ones for what is left.

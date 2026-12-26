@@ -314,7 +314,7 @@ namespace Lantern.Rules
             lit.Clear();
             foreach (LightSource source in shining)
                 // One further off than the margin cannot reach the named rectangle.
-                if (Holds(source.At))
+                if (Holds(source.At) && IsHere(Chunk.Of(source.At)))
                 {
                     int i = IndexOf(source.At);
                     lit[i] = lit.TryGetValue(i, out int other) ? Math.Max(other, source.Strength) : source.Strength;
