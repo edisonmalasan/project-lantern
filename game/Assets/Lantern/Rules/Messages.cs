@@ -147,7 +147,8 @@ namespace Lantern.Rules
         Resident = 136,
         Personal = 138,
         LetterTurned = 142,
-        Trap = 146
+        Trap = 146,
+        MobHit = 148
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>

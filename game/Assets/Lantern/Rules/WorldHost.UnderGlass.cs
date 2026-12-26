@@ -59,14 +59,15 @@ namespace Lantern.Rules
         }
 
         // Each hit on whoever has a jar, by anybody, hurts it and rings. A ring rings nothing.
-        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false, float? fromY = null, int drivenIn = 0)
+        private (int Damage, bool RanApart, bool NewBody) Hurt(HitTarget target, int player, int damage, float? from, bool byHelper = false,
+            float? fromY = null, int drivenIn = 0, Body? origin = null)
         {
             HitTarget body = WhatBurns(target);
             GlassJar jar = jars.Ring(body, clock);
             // Before the blow, for that may beat it.
             Body? there = jar == null ? null : BodyOf(body, player) ?? BodyOf(target, player);
             int newest = MobsThere.Newest;
-            var done = HurtAlone(target, player, damage, from, byHelper, fromY, drivenIn);
+            var done = HurtAlone(target, player, damage, from, byHelper, fromY, drivenIn, origin);
             if (there is Body at)
                 RingOut(jar, at, player, byHelper, newest);
             if (jar?.HitsLeft == 0)
@@ -86,11 +87,11 @@ namespace Lantern.Rules
                 if (isWearer ? jar.Caught != null : !UnderGlass.Reaches(world, at, body))
                     continue;
                 // A blow before this one may have beaten it.
-                if (BodyOf(target, player) == null
-                    || !isWearer && target.On == HitOn.Mob && IsGuarded(target.Number, new Body(at.X, at.Y, 0, 0)))
+                var jarAt = new Body(at.X, at.Y, 0, 0);
+                if (BodyOf(target, player) == null || !isWearer && Stopped(target, jarAt))
                     continue;
                 HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.RingDamage, clock), isWearer ? (float?)null : at.X, byHelper,
-                    isWearer ? (float?)null : at.Y);
+                    isWearer ? (float?)null : at.Y, origin: isWearer ? (Body?)null : jarAt);
             }
         }
 
@@ -149,9 +150,11 @@ namespace Lantern.Rules
                     continue;
                 // Also what a gate stops: it is not asked again while the jar runs on into it.
                 jar.Bumped[target.Number] = clock;
-                if (IsGuarded(target.Number, new Body(room.X, room.Y, 0, 0)))
+                var runsFrom = new Body(room.X, room.Y, 0, 0);
+                if (Stopped(target, runsFrom))
                     continue;
-                var hit = HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null);
+                var hit = HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null,
+                    origin: runsFrom);
                 if (!hit.NewBody && !hit.RanApart && MobsThere.Has(target.Number) && !IsCaught(target.Number)
                     && WallJelly.OrdinaryPush(world, objects, MobsThere[target.Number], right, clock) is MobPush push)
                     MobPushed?.Invoke(target.Number, push);

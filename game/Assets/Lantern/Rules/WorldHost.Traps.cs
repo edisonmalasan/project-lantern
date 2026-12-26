@@ -54,8 +54,9 @@ namespace Lantern.Rules
                     Trap organ = traps.Find(number);
                     int muzzle = organ.At.X + (organ.FacesRight ? 1 : 0);
                     // The pin has stopped at it all the same.
-                    if (!IsGuarded(mob, new Body(muzzle, organ.At.Y + 0.5f, 0, 0)))
-                        Hurt(HitTarget.Mob(mob), NoPlayer, what.Damage, muzzle, byHelper: true);
+                    var pinFrom = new Body(muzzle, organ.At.Y + 0.5f, 0, 0);
+                    if (!Stopped(HitTarget.Mob(mob), pinFrom))
+                        Hurt(HitTarget.Mob(mob), NoPlayer, what.Damage, muzzle, byHelper: true, origin: pinFrom);
                 }
             crossed.Clear();
             TellTraps();
