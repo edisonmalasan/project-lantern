@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from compose_audio import (RATE, band, clock, drum, glass, layered, loudness, noise, peak_db, pitch, save, scale,
+from compose_audio import (RATE, air, band, clock, drum, glass, layered, loudness, noise, peak_db, pitch, save, scale,
                            shape)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -356,8 +356,47 @@ def strikes():
     return {f"mob-{kind}-strike": even(shape(band(sound, 60, RATE / 2, 2), 0.0012, 0.03), -27, -9) for kind, sound in made.items()}
 
 
+def plucked(name, seconds, die):
+    """Your thread: a string pulled once. Its high parts are what tells it from glass and from wood."""
+    f, t = pitch(name), clock(seconds)
+    out = sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * die * (1 + 0.2 * (k - 1))) / k ** 0.7 for k in range(1, 11))
+    return shape(out, 0.003, seconds * 0.35)
+
+
+HEAL_SECONDS = 0.8  # healSeconds in CombatSettings.asset
+
+
+def own_moves():
+    """Heard more than anything but digging: cloth and air, no clear note but where something good has happened."""
+    out = {}
+    for i, b in enumerate(BENDS):
+        leap = layered(0.13, (0, air(0.12, 7000 + i, 380 * b, 1900 * b, 0.35), 1.0))
+        out[f"jump-{i + 1}"] = even(leap, -43, -16)
+        feet = layered(0.13, (0, drum(165 * b, 95, 0.09, 0, 7010 + i), 0.35), (0.004, dust(0.11, 7020 + i, 240 * b, 1000 * b, 42), 1.0))
+        out[f"land-{i + 1}"] = even(shape(band(feet, 80, RATE / 2, 2), 0.0012, 0.02), -42, -16)
+        # Nothing between 1000 and 3000 Hz: that is where the Moth Lamp warns.
+        rush = air(0.2, 7030 + i, 350 * b, 900 * b, 0.25) + 0.25 * air(0.2, 7040 + i, 3500 * b, 7000 * b, 0.4)
+        out[f"dash-{i + 1}"] = even(shape(rush, 0.01, 0.06), -38, -16)
+    out["tether-hold"] = even(layered(0.42, (0, plucked("D5", 0.3, 14), 0.5), (0.055, plucked("A5", 0.36, 11), 0.6), (0, dust(0.02, 7050, 1500, 4500, 200), 0.3)), -35, -12)
+    out["tether-let-go"] = even(layered(0.26, (0, plucked("A5", 0.12, 26), 0.5), (0.05, plucked("D5", 0.2, 24), 0.55)), -39, -14)
+
+    # It grows for as long as healing takes, and the glass note at its end says that the Light has arrived.
+    t = clock(HEAL_SECONDS)
+    warm = sum(np.sin(2 * np.pi * pitch(name) * t * (1 + k * 0.0015)) * np.clip((t - at) / 0.25, 0, 1)
+               for name, at in (("D4", 0), ("F4", 0.25), ("A4", 0.5)) for k in (-1, 1)) * 0.2
+    breath = band(noise(len(t), 7060), 500, 1600, 2) * 0.12
+    out["heal"] = even(layered(1.35, (0, shape((warm + breath) * (0.15 + 0.85 * t / HEAL_SECONDS), 0.05, 0.12), 0.8),
+                               (HEAL_SECONDS, stroke("F5", 0.5, 8), 0.3), (HEAL_SECONDS, stroke("A5", 0.5, 7), 0.4)), -34, -12)
+    # A lamp that catches: one tick of iron and flint, a puff, and D and A together on glass. One event, no row of ticks.
+    out["lamp-touched"] = even(layered(0.95, (0, modes(0.06, (820, .5, 90), (1370, .4, 110)), 0.4),
+                                       (0, dust(0.04, 7071, 2500, 7000, 90), 1.6), (0.03, air(0.4, 7070, 180, 500, 0.2), 0.4),
+                                       (0.09, stroke("D4", 0.8, 5), 0.3), (0.09, stroke("D5", 0.8, 5), 0.3),
+                                       (0.09, stroke("A5", 0.8, 5), 0.6)), -32, -9)
+    return out
+
+
 def moves():
-    return strikes()
+    return strikes() | own_moves()
 
 
 # --- What is heard, second by second ---
@@ -539,10 +578,27 @@ def hear_moves(sounds):
         hear.events += [(hear.now, warning_of(name), 0), (hear.now + due, f"mob-{MADE_OF[name]}-strike", 0)]
         hear.now += due + 0.75
     hear.now += 0.3
+    def turns(name):
+        return [f"{name}-{take}" for take in (1, 2, 3)]
+    hear.part("**Jump and land,** three times", [name for pair in zip(turns("jump"), turns("land")) for name in pair], 0.45, 0.4)
+    hear.part("**Dash,** three times", turns("dash"), 0.5, 0.4)
+    hear.part("**The thread holds, and you let go,** twice", ["tether-hold", "tether-let-go"] * 2, 0.7, 0.4)
+    hear.part("**Healing:** it grows as long as it takes, then one note", ["heal"], 1.5, 0.4)
+    hear.part("**A lamp catches:** you will wake here from now on", ["lamp-touched"], 1.1, 0.4)
     start = hear.as_in_game_from = hear.now
+    hear.part("**Out for a run,** as loud as in the game: jumping, dashing, swinging, and in between a little stone is dug", [None] * 12, 1.0, 0.3)
+    for i in range(4):
+        take = i % 3 + 1
+        hear.events += [(start + 3 * i + at, name, 0) for at, name in (
+            (0, f"jump-{take}"), (0.45, "tether-hold"), (1.15, "tether-let-go"), (1.3, f"dash-{take}"), (1.75, f"land-{take}"),
+            (2.0, f"jump-{take % 3 + 1}"), (2.55, f"land-{take % 3 + 1}"))]
+        hear.events += [(start + 3 * i + 1.95 + k / 3, name, 0) for k, name in enumerate(swings("stone")[2 * (i % 3):][:2])]
+    start = hear.now
     fight = [f"mob-{kind}-strike" for kind in kinds] * 2
-    hear.part("**In the fight,** as loud as in the game: the Bell's music and his four warnings, Slam, Sweep, Toll, Snare, and Mobs strike all the time",
-              fight, 0.62, 0.3)
+    hear.part("**In the fight,** as loud as in the game: the Bell's music and his four warnings, Slam, Sweep, Toll, Snare. Mobs strike all the time, "
+              "and you jump, dash and swing", fight, 0.62, 0.3)
+    hear.events += [(start + 0.31 + 0.31 * i, name, 0) for i, name in enumerate(
+        ("jump-1", "dash-1", "land-1", "jump-2", "tether-hold", None, "tether-let-go", "land-2") * 3) if name]
     sounds, music = bell_fight(hear, sounds, start)
     out = hear.mix(sounds, hear.now)
     first = int(start * RATE)
@@ -729,6 +785,9 @@ def around_moves(sounds):
 def moves_trains(sounds):
     """What can come again and again, and how fast."""
     trains = {f"{name[4:-7]} strikes": ([name], 0.6) for name in sounds if name.endswith("-strike")}
+    takes = range(1, 4)
+    trains |= {"jump and land": ([f"{name}-{i}" for i in takes for name in ("jump", "land")], 0.3), "dash": ([f"dash-{i}" for i in takes], 0.51),
+               "the thread": (["tether-hold", "tether-let-go"], 0.35), "heal": (["heal"], 1.35), "lamp-touched": (["lamp-touched"], 1.0)}
     return trains
 
 
