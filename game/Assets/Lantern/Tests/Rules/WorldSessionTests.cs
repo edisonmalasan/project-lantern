@@ -32,12 +32,21 @@ namespace Lantern.Tests.Rules
             public PretendLine ToHost, ToGuest;
             /// <summary>What the line does to the bytes on their way to the Host.</summary>
             public Func<byte[], byte[]> Spoils = bytes => bytes;
+            /// <summary>Which kinds of message from the Host are still on the way, and those that were kept so.</summary>
+            public Func<byte, bool> KeepsBack;
+            public readonly List<byte[]> KeptBack = new List<byte[]>();
         }
 
         private readonly List<Pc> guests = new List<Pc>();
         private Pc host;
         private Guid world;
         private double now;
+
+        // The World maker's lamp, at which whoever never touched one comes in.
+        private const int FirstLampAt = 60;
+
+        // The numbers of two messages, as they are sent.
+        private const byte ChunkMessage = 66, VisitSavedMessage = 73;
 
         [SetUp]
         public void AHostWithAWorldAndACharacterOnItsDisk()
@@ -61,7 +70,9 @@ namespace Lantern.Tests.Rules
             for (int y = 0; y < Ground; y++)
                 for (int x = 0; x < ground.Width; x++)
                     ground[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
-            return new SavedWorld(Guid.NewGuid(), "Old Harbour", ground);
+            var made = new SavedWorld(Guid.NewGuid(), "Old Harbour", ground);
+            made.Objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(FirstLampAt, Ground)));
+            return made;
         }
 
         private Pc NewPc(string name, int number)
@@ -140,7 +151,13 @@ namespace Lantern.Tests.Rules
             if (!guests.Contains(pc))
                 guests.Add(pc);
             pc.ToHost = new PretendLine(pc.Number * 10, bytes => host.Session.Heard(pc.Number, bytes));
-            pc.ToGuest = new PretendLine(pc.Number * 10 + 5, bytes => pc.Session.Heard(WorldSession.TheHost, bytes));
+            pc.ToGuest = new PretendLine(pc.Number * 10 + 5, bytes =>
+            {
+                if (pc.KeepsBack != null && pc.KeepsBack(bytes[0]))
+                    pc.KeptBack.Add(bytes);
+                else
+                    pc.Session.Heard(WorldSession.TheHost, bytes);
+            });
             Assert.IsTrue(host.Session.Connected(pc.Number));
             pc.Session.LineIsUp();
         }
@@ -215,7 +232,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual("Reed", host.Session.NameOf(2));
             Assert.AreEqual(Ground, reed.Session.StartsAt.Value.Y - 0.4f, 0.01f);
 
-            Spot theirs = DigsAndTakes(reed, 1), mine = DigsAndTakes(host, -1);
+            Spot theirs = DigsAndTakes(reed, 1), mine = DigsAndTakes(host, 2);
             var reedsBag = Holds(reed.Session.Character.Bag);
             var wicksBag = Holds(host.Session.Character.Bag);
             CollectionAssert.AreNotEqual(Holds(Bag.ToStartWith()), reedsBag);
@@ -245,22 +262,54 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheyStandByTheirLastLampElseByTheWorldsFirst([Values("stands", "dug away", "filled")] string last,
+            [Values] bool isTheHost)
+        {
+            Pc reed = NewGuest();
+            Guid whose = isTheHost ? host.Character : reed.Character;
+            var saves = new Saves(host.Disk);
+            SavedWorld saved = saves.OpenWorld(world).It;
+            var spot = new Spot(120, Ground);
+            var lamp = new WorldObject(ItemKind.Lamp, spot);
+            // One that has been dug away is only remembered.
+            if (last != "dug away")
+                saved.Objects.Put(lamp);
+            Assert.IsTrue(saved.Lamps.Touch(whose, saved.World, lamp));
+            if (last == "filled")
+                for (int x = spot.X - 4; x <= spot.X + 4; x++)
+                    for (int y = Ground; y < Ground + 4; y++)
+                        saved.World[new Spot(x, y)] = new Block(BlockKind.Stone);
+            saves.Save(saved, Utc);
+            saves.Close(saved);
+
+            OpensTheWorld();
+            Pc pc = host;
+            if (!isTheHost)
+            {
+                Joins(reed);
+                pc = reed;
+            }
+            Assert.AreEqual(last == "stands" ? 120 : FirstLampAt, pc.Session.StartsAt.Value.X, 2);
+            Assert.AreEqual(Ground, pc.Session.StartsAt.Value.Y - 0.4f, 0.01f);
+        }
+
+        [Test]
         public void AGuestIsHeldUntilTheGroundUnderThemIsThere()
         {
             OpensTheWorld();
             Pc reed = NewGuest();
+            reed.KeepsBack = kind => kind == ChunkMessage;
             reed.Session.Join(reed.Character);
             OpensALine(reed);
-            var seen = new List<WorldSessionState> { reed.Session.State };
-            PlayUntil(() =>
-            {
-                if (seen[seen.Count - 1] != reed.Session.State)
-                    seen.Add(reed.Session.State);
-                if (reed.Session.State == WorldSessionState.Playing)
-                    Assert.IsTrue(reed.Session.Me.Ground.Has(reed.Session.StartsAt.Value));
-                return reed.Session.State == WorldSessionState.Playing;
-            }, 5, "they play");
-            CollectionAssert.AreEqual(new[] { WorldSessionState.Joining, WorldSessionState.Loading, WorldSessionState.Playing }, seen);
+            Assert.AreEqual(WorldSessionState.Joining, reed.Session.State);
+            Play(2);
+            Assert.AreEqual(WorldSessionState.Loading, reed.Session.State);
+            Assert.IsNotNull(reed.Session.StartsAt, "they know already where they will stand");
+
+            foreach (byte[] chunk in reed.KeptBack)
+                reed.Session.Heard(WorldSession.TheHost, chunk);
+            Assert.AreEqual(WorldSessionState.Playing, reed.Session.State);
+            Assert.IsTrue(reed.Session.Me.Ground.Has(reed.Session.StartsAt.Value));
         }
 
         [Test]
@@ -268,6 +317,8 @@ namespace Lantern.Tests.Rules
         {
             OpensTheWorld();
             Pc reed = NewGuest();
+            // Neither the ground nor the word that the visit is on the Host's disk has come.
+            reed.KeepsBack = kind => kind == ChunkMessage || kind == VisitSavedMessage;
             reed.Session.Join(reed.Character);
             OpensALine(reed);
             PlayUntil(() => reed.Session.State == WorldSessionState.Loading, 5, "let in");
@@ -278,6 +329,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { Own }, host.Session.Here);
             CollectionAssert.AreEqual(before, reed.Disk.Files.Single(file => file.Key.EndsWith(".character")).Value,
                 "the Host may not have saved the visit, so their file stays");
+            reed.KeepsBack = null;
             Joins(reed);
             CollectionAssert.AreEqual(Holds(Bag.ToStartWith()), Holds(reed.Session.Character.Bag));
         }
