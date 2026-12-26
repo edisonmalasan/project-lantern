@@ -1,0 +1,312 @@
+[[break]]
+name = "the baker never leaves a waiting place"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " || it.Act == ResidentAct.Waiting"
+new = ""
+
+[[break]]
+name = "nobody saves on arrival"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (now.Act != ResidentAct.ToLamp && now.Act != ResidentAct.ToRoom)"
+new = "if (now.Act == ResidentAct.Fallen || now.Act == ResidentAct.Housed)"
+
+[[break]]
+name = "nobody saves on a fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (now.Act != ResidentAct.ToLamp && now.Act != ResidentAct.ToRoom)"
+new = "if (now.Act == ResidentAct.Waiting || now.Act == ResidentAct.Housed)"
+
+[[break]]
+name = "a room that is not finished will do"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "found.Report.IsRoom && LivingIn(found).Count == 0"
+new = "LivingIn(found).Count == 0"
+
+[[break]]
+name = "a room somebody lives in will do"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "found.Report.IsRoom && LivingIn(found).Count == 0"
+new = "found.Report.IsRoom"
+
+[[break]]
+name = "the other side of the door will do"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "found = RoomCheck.OnSide(world, objects, door, isRight, IsBossPlace);"
+new = "found = RoomCheck.FromDoor(world, objects, door, door.X + (isRight ? 1.5f : -0.5f), IsBossPlace);"
+
+[[break]]
+name = "no floor is needed inside the door"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "ResidentWays.Stands(world, inside) && WallType"
+new = "WallType"
+
+[[break]]
+name = "a side is asked from the other side"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "door.X + (right ? 1.5f : -0.5f)"
+new = "door.X + (right ? -0.5f : 1.5f)"
+
+[[break]]
+name = "of two as far the later door wins"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "|| steps >= fewest"
+new = "|| steps > fewest"
+
+[[break]]
+name = "the first door found is taken, however far"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "|| steps >= fewest"
+new = "|| fewest != int.MaxValue"
+
+[[break]]
+name = "the higher column wins"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = ".OrderBy(it => it.Spot.X)"
+new = ".OrderByDescending(it => it.Spot.X)"
+
+[[break]]
+name = "the right side wins"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "new[] { false, true }"
+new = "new[] { true, false }"
+
+[[break]]
+name = "one room is promised to two"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "residents.All.Values.Any(other => other.Kind != who && IsComing(other, found))"
+new = "false"
+
+[[break]]
+name = "the higher number chooses first"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "residents.All.Values.ToArray()"
+new = "residents.All.Values.Reverse().ToArray()"
+
+[[break]]
+name = "nobody looks at the doors at the lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (SetsOut(Ways()))\n                    {"
+new = "if (false)\n                    {"
+
+[[break]]
+name = "a room is chosen before the lamp is reached"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Way = WayToLamp(Ways());"
+new = "if (act == ResidentAct.ToLamp && SetsOut(Ways()))\n                    return;\n                walk.Way = WayToLamp(Ways());"
+
+[[break]]
+name = "a lost room sends them to the lamp first"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "GiveUpTheRoom();\n                    if (SetsOut(Ways()))\n                        return;"
+new = "GiveUpTheRoom();"
+
+[[break]]
+name = "a room that failed stays chosen"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (FreeRoom(to, right) is FoundRoom kept\n                        && !residents.All.Values.Any(other => other.Kind < it.Kind && IsComing(other, kept))\n                        && Ways().Distance(JustInside(to, right)).HasValue)"
+new = "if (Ways().Distance(JustInside(to, right)).HasValue)"
+
+[[break]]
+name = "a way that is cut keeps the room"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "\n                        && Ways().Distance(JustInside(to, right)).HasValue)"
+new = ")"
+
+[[break]]
+name = "a fall in the way forgets the room"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Way = null;\n                if (dropping"
+new = "walk.Way = null;\n                if (dropping && door.HasValue)\n                    GiveUpTheRoom();\n                if (dropping"
+
+[[break]]
+name = "arriving moves nobody in"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "rooms.Assign(it.Kind, door.Value, Toward(door.Value, right)) == Refusal.None"
+new = "true"
+
+[[break]]
+name = "moving in is not saved"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (now.Act != ResidentAct.ToLamp && now.Act != ResidentAct.ToRoom)"
+new = "if (now.Act == ResidentAct.Waiting || now.Act == ResidentAct.Fallen)"
+
+[[break]]
+name = "setting out is saved"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " && now.Act != ResidentAct.ToRoom)"
+new = ")"
+
+[[break]]
+name = "a card does not hear who is coming"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "rooms.OutdateWatches();\n                // A promise"
+new = "\n                // A promise"
+
+[[break]]
+name = "a card never says who is coming"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "if (nearest.Value == null && Coming != null)"
+new = "if (false)"
+
+[[break]]
+name = "a card names nobody on the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "residents.All.Values.FirstOrDefault(it => IsComing(it, found)).Kind"
+new = "ResidentKind.None"
+
+[[break]]
+name = "nobody hears of somebody moving in"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "OutdateWatches();\n                Moved?.Invoke();\n            }\n            return Refusal.None;"
+new = "OutdateWatches();\n            }\n            return Refusal.None;"
+
+[[break]]
+name = "nobody hears of somebody moving out"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "Moved?.Invoke();\n            }\n            return did;"
+new = "}\n            return did;"
+
+[[break]]
+name = "the Host does not listen for who moves"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "this.rooms.Moved += () => checkWay = true;"
+new = "this.rooms.Moved += () => { };"
+
+[[break]]
+name = "a boss that gives up a place changes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "rooms.AllChanged();\n            checkWay = true;"
+new = "rooms.AllChanged();"
+
+[[break]]
+name = "moving in is silent"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "BakerMovedIn?.Invoke();"
+new = "_ = movedIn;"
+
+[[break]]
+name = "a later join hears of moving in"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "if (movedIn)"
+new = "if (it.Act == ResidentAct.Housed)"
+
+[[break]]
+name = "moving in at the lamp itself is silent"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "|| was.Act == ResidentAct.Waiting "
+new = ""
+
+[[break]]
+name = "moving in from the walk to the lamp is silent"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "was.Act == ResidentAct.ToLamp || was.Act == ResidentAct.Waiting"
+new = "was.Act == ResidentAct.Waiting"
+
+[[break]]
+name = "a side with no wall inside the door is looked at"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " && WallType.Of(world[inside].Wall).IsBuilt ?"
+new = " ?"
+
+[[break]]
+name = "a promise stays by a door that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " && objects[it.Door.Value]?.Kind == ObjectKind.Door"
+new = ""
+
+[[break]]
+name = "a promise stays in what is no room"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "&& found.Report.IsRoom && objects"
+new = "&& objects"
+
+[[break]]
+name = "two on their way into what has become one room both go on"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "other.Kind < it.Kind && IsComing(other, kept)"
+new = "false"
+
+[[break]]
+name = "whoever passed a room by sleeps on when it is given up"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (was.Act == ResidentAct.ToRoom && now.Act != ResidentAct.Housed)\n                    checkWay = true;"
+new = "if (was.Act == ResidentAct.ToRoom && now.Act != ResidentAct.Housed)\n                    _ = was;"
+
+[[break]]
+name = "nothing is kept of a look"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "if (!sides.TryGetValue((door, isRight), out FoundRoom found))"
+new = "sides.Remove((door, isRight));\n            if (!sides.TryGetValue((door, isRight), out FoundRoom found))"
+
+[[break]]
+name = "a room that failed is looked at every time"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "sides.Add((door, isRight), found);"
+new = "if (found.Report.IsRoom)\n                    sides.Add((door, isRight), found);"
+
+[[break]]
+name = "a change nearby leaves what was kept"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "sides.Remove(side);\n        }"
+new = "_ = side;\n        }"
+
+[[break]]
+name = "a change far away forgets everything"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "foreach ((Spot, bool) side in sides.Where"
+new = "sides.Clear();\n            foreach ((Spot, bool) side in sides.Where"
+
+[[break]]
+name = "a boss leaves what was kept"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "sides.Clear();\n            OutdateWatches();"
+new = "OutdateWatches();"
+
+[[break]]
+name = "the ground is searched again from the same Spot"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (searched == null || searchedFrom != at)"
+new = "if (true)"
+
+[[break]]
+name = "a refused room waits for the next step"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "refused = true;\n                            continue;"
+new = "return;"
+
+[[break]]
+name = "the arrival at the lamp is not saved"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "saveOwed |= it.Act != ResidentAct.Waiting;"
+new = ";"
+
+[[break]]
+name = "setting out from the lamp is saved"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "saveOwed |= it.Act != ResidentAct.Waiting;"
+new = "saveOwed = true;"
+
+[[break]]
+name = "one arrival is saved twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "saveOwed = false;\n            ResidentChanged"
+new = "ResidentChanged"
+
+[[break]]
+name = "of two doors in one column the upper row wins"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = ".ThenBy(it => it.Spot.Y)"
+new = ".ThenByDescending(it => it.Spot.Y)"
+
+[[break]]
+name = "a card does not hear who moves out"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "                OutdateWatches();\n                Moved?.Invoke();\n            }\n            return did;\n"
+new = "                Moved?.Invoke();\n            }\n            return did;\n"
+
+[[break]]
+name = "a card does not hear of bosses"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = "sides.Clear();\n            OutdateWatches();"
+new = ";"
+
