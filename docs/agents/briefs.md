@@ -62,24 +62,11 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Finished/merged 
 - **Reviewed by:** Producer (decisions first), then Lead Programmer and QA Tester.
 - **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]` (no `-f only` needed); never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit and open questions to Producer and Assistant Producer, then end your turn.
 
-## g. UI/UX Designer: masks in step 2 and 3 wireframes
-
-- **Branch & base:** `docs/wireframes-masks` from `origin/next-playtest` (docs/pictures only, `[skip ci]`).
-- **Sources:** [screens-two.md](../sandbox/screens-two.md#the-face-how-the-game-shows-who-somebody-is), [screens-three.md](../sandbox/screens-three.md#checking-the-drawings), `docs/sandbox/look/wire.mjs` (line 32 `player`), `docs/sandbox/look/step-3/screen.mjs` (lines 25–33 `face`), `play.mjs` (`figure`), merged masks in `docs/design-system/art/mask-art.js` and `game/Assets/Lantern/Resources/Hud/` (`sign-*.png`, `lamp-*.png`).
-- **Pictures still showing lamp heads (35 referenced, 37 PNGs on disk):**
-  - Step 2 (`screens-two.md`, 20 via `wire.mjs`): `look/ask-crumb/` (`balloon-1280`, `balloon-1920`, `card-1920`), `look/home/` (`door-shuts-1920`, `fetch-1920`, `moving-in-1280`, `outside-1280`, `won-1920`), `look/peg/` (`bun-friend-1280`, `bun-given-1920`, `bun-taken-1920`, `door-1280`, `door-told-1920`, `shop-1920`; check extra `bun-taken-1280`, `shop-1280`), `look/postman/` (`address-1280`, `bat-1920`, `carried-1920`, `chest-1920`, `dropped-1280`, `friend-1280`).
-  - Step 3 (`screens-three.md`, all 15 via `step-3/screen.mjs` & `play.mjs`): `map-1920`, `lamp-1280`, `travel-1280`, `swap-1920`, `looks-1280`, `effects-1920`, `third-1280`, `shelf-1280`, `shelf-take-1280`, `letter-1920`, `shop-1280`, `offer-1280`, `active-1920`, `reminder-1280`, `reward-1280`.
-- **Build:** update the shared badge/face/figure helpers to the merged masks, regenerate all 35 wireframes, verify `python tools/screens_check.py` = 0 faults and OKLab × 100 ≥ 8 from danger (greyscale text).
-- **Numbers:** no Item, message or version numbers touched; if any text/key changes, **ask the Producer**.
-- **Do not do:** do not touch `game/Assets/`, `docs/design-system/pictures/game-*`, or screen rules/copy; leave no browser/server running.
-- **Reviewed by:** Art Director (mask match & danger distance), Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs/pictures only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit and checks to Producer and Assistant Producer, then end your turn.
-
 ## h. Writer Designer: remaining words, 113 step-3 lines, and four traps
 
 - **Available:** **2026-12-27, 13:00** (`claudeAgent_2` reset). **Branch & base:** `docs/words-step-2-3` from `origin/next-playtest` (`[skip ci]`).
 - **Sources:** [words-step-2.md](../sandbox/words-step-2.md) (§4, §5, §7), [ticket-boot.md](../sandbox/ticket-boot.md) ("Before building and first play"), [ticket-postman.md](../sandbox/ticket-postman.md) ("Every line of text"), [night-stall.md](../sandbox/night-stall.md), [ticket-land-weapons.md](../sandbox/ticket-land-weapons.md), [places-step-3.md](../sandbox/places-step-3.md) (sign wording), [screens-three.md](../sandbox/screens-three.md#lines-for-the-writer) (**113 draft keys**), and the **four changed traps** (`origin/docs/maker-inputs` `0d5602c6`, once merged into `living-world.md` & `step-3-numbers.md`: Hour weight rolls at 8 up to 20 Blocks; Spring plate 1 s reset & jump/dash/Tether ends sideways flight; Spring plate/Hour weight/Steam valve/Popper mine tripped only by a Tether end within 0.5 Block while Trip thread trips on a swinging line; trap glint 12.5 Blocks / 20 with Good Eyes).
-- **Build:** add `ticket-boot.md` (`item.other_boot` + Crumb source lines), polish `help.letter_bat` & `letter.friend`, verify `night-stall.md` lines, write `#91` `.thread` lines, write step-3 sign wording, review all **113** draft keys in `screens-three.md`, and update/add trap help & card wording for the four changed traps (≤ 60 chars, no button names; flag any new non-plain names for Marketing).
+- **Build:** add `ticket-boot.md` (`item.other_boot` + Crumb source lines), polish `help.letter_bat` & `letter.friend`, verify `night-stall.md` lines, write `#91` `.thread` lines, write step-3 sign wording, review all **113** draft keys in `screens-three.md`, and update/add trap help & card wording for the four changed traps (≤ 60 chars, no button names; flag any new non-plain names for Marketing). **New:** replace "Waiting for ground · {number} s" (`map.wait_lamp`); the UI/UX Designer offers "Finding a safe spot", "Looking ahead" and "Lighting the way". Traps as built are now in `living-world.md` and `step-3-numbers.md` on `next-playtest`.
 - **Numbers:** no Item, message or version numbers touched; if any key needs one, **ask the Producer**.
 - **Do not do:** do not change rules, `screens-three.md` layouts, or code files.
 - **Reviewed by:** Game Designer, Producer.
