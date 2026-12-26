@@ -1,0 +1,143 @@
+{
+ "name": "gulp",
+ "pixelsPerUnit": 200,
+ "width": 1024,
+ "height": 712,
+ "parts": [
+  {
+   "name": "jelly",
+   "x": 6,
+   "y": 6,
+   "width": 270,
+   "height": 190,
+   "hingeX": 134.77,
+   "hingeY": 188.01
+  },
+  {
+   "name": "rim",
+   "x": 282,
+   "y": 6,
+   "width": 310,
+   "height": 240,
+   "hingeX": 154.77,
+   "hingeY": 208.01
+  },
+  {
+   "name": "pale",
+   "x": 598,
+   "y": 6,
+   "width": 310,
+   "height": 240,
+   "hingeX": 154.77,
+   "hingeY": 208.01
+  },
+  {
+   "name": "under",
+   "x": 6,
+   "y": 252,
+   "width": 310,
+   "height": 240,
+   "hingeX": 154.77,
+   "hingeY": 208.01
+  },
+  {
+   "name": "glow",
+   "x": 322,
+   "y": 252,
+   "width": 310,
+   "height": 240,
+   "hingeX": 154.77,
+   "hingeY": 208.01
+  },
+  {
+   "name": "eyeA",
+   "x": 638,
+   "y": 252,
+   "width": 17,
+   "height": 23,
+   "hingeX": 8.14,
+   "hingeY": 11.39
+  },
+  {
+   "name": "eyeB",
+   "x": 661,
+   "y": 252,
+   "width": 15,
+   "height": 21,
+   "hingeX": 7.49,
+   "hingeY": 10.09
+  },
+  {
+   "name": "flowers",
+   "x": 682,
+   "y": 252,
+   "width": 194,
+   "height": 180,
+   "hingeX": 97,
+   "hingeY": 179
+  },
+  {
+   "name": "wall",
+   "x": 6,
+   "y": 498,
+   "width": 186,
+   "height": 182,
+   "hingeX": 93,
+   "hingeY": 181
+  },
+  {
+   "name": "hive",
+   "x": 198,
+   "y": 498,
+   "width": 189,
+   "height": 190,
+   "hingeX": 94,
+   "hingeY": 189
+  },
+  {
+   "name": "lamp",
+   "x": 393,
+   "y": 498,
+   "width": 132,
+   "height": 200,
+   "hingeX": 66,
+   "hingeY": 199
+  },
+  {
+   "name": "bag",
+   "x": 531,
+   "y": 498,
+   "width": 174,
+   "height": 190,
+   "hingeX": 87,
+   "hingeY": 189
+  },
+  {
+   "name": "leaf",
+   "x": 711,
+   "y": 498,
+   "width": 118,
+   "height": 162,
+   "hingeX": 113.45,
+   "hingeY": 160.96
+  },
+  {
+   "name": "short",
+   "x": 835,
+   "y": 498,
+   "width": 41,
+   "height": 205,
+   "hingeX": 91,
+   "hingeY": 204
+  },
+  {
+   "name": "post",
+   "x": 882,
+   "y": 498,
+   "width": 51,
+   "height": 205,
+   "hingeX": 6.99,
+   "hingeY": 204
+  }
+ ]
+}
