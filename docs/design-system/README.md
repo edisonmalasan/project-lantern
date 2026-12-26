@@ -1,6 +1,6 @@
 > **For review, 23 December 2026.** The drawings here show a new look that the user has not approved yet. On the branch `chore/project-design` the game shows it too, so that it can be judged while playing. It must not reach `first-playable` or `main` before the user says yes.
 
-> **New heads and hands, 24 December 2026.** The user approved a dark metal mask with a living flame behind it, and simple glowing hands: [new heads](../concepts/heads/README.md), number 1. The drawings here still show the old lamp heads until the Art Director and the Artist have redrawn them.
+> **New heads and hands, 24 December 2026.** The user approved a dark metal mask with a living flame behind it, and simple glowing hands: [new heads](../concepts/heads/README.md), number 1. All drawings here show them since 26 December. The game itself still shows the old lamp heads (and so do the pictures `game-*`) until its code reads the new parts: [new heads](new-heads.md#the-parts).
 
 Lantern Spirits are small people in dark metal masks with a living flame burning behind them. They cross a World of many lands: some bright, funny or pretty, some dark. The picture is quick and precise, drawn by hand with clear dark outlines, and the players' flames are its warmest point.
 

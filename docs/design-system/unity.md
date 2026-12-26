@@ -1,5 +1,7 @@
 # Bringing it into Unity
 
+This page is about the figures the game shows today, with a lamp for a head. The players with masks lie ready beside them in the same folder: [new-heads.md](new-heads.md#the-parts), "The parts".
+
 Agreed with the lead on 2026-12-23. The drawings are code, so they are turned into pictures of parts, and the motion into C#.
 
 ## Order
@@ -17,7 +19,7 @@ It is built on a branch of its own. The first friends' playtest uses plain shape
 | Where | What |
 |---|---|
 | `art/` | The drawings and the motion, as code. Change them here. |
-| `game/Assets/Lantern/Resources/Figures` | Made by `node docs/design-system/tools/build-parts.mjs`: one picture of all parts for each character, a list of where each part lies and turns, and `motion.json` with every move. Never change these by hand. |
+| `game/Assets/Lantern/Resources/Figures` | `wick`, `reed` and `motion.json` are made by `node docs/design-system/tools/build-lamp-parts.mjs`: one picture of all parts for each character, a list of where each part lies and turns, and `motion.json` with every move. Never change these by hand. |
 | `SpiritPictures` | Cuts the picture into parts. |
 | `SpiritPuppet` (in `SpiritMotion.cs`) | Plays the moves and swings the cloak, the lamp and the flame. |
 | `SpiritRig` | Turns a pose into a place and an angle for each part. |
@@ -28,11 +30,11 @@ It is built on a branch of its own. The first friends' playtest uses plain shape
 - The Lantern Spirit's own SpriteRenderer stays, see-through. When it is switched off the figure hides, unless `GhostView` says it is a Ghost, and when it is held (a hit) the figure holds still. The networking, the tests and other pictures still use it.
 - All parts sit under one child called `Visual`, with a sorting group so that two figures never mix. To turn round, `Visual` is flipped, never the root: the root has the collider and the networking.
 - The root is scaled by 0.8, and so is the figure. Its feet are 0.4 below the middle.
-- The game mixes light in linear colour, where a faint glow comes out much brighter than on a web page. `build-parts.mjs` turns the glow down to match.
+- The game mixes light in linear colour, where a faint glow comes out much brighter than on a web page. `build-lamp-parts.mjs` turns the glow down to match.
 - `SpiritFigure` runs before `LanternTether` each frame, so the thread starts at the flame where it is drawn in that same frame.
 - The drawn swing is as long and as wide as `bladeReach` and `bladeWidth` in `CombatSettings`.
 - When taking a picture from a test, draw into a finer picture first (`RGB111110Float`) and copy that, as the game does. Drawn straight into a plain one, faint glows get rings that the game does not have.
-- The figure must stay on the box that can be hit. `build-parts.mjs` stops if a move is drawn more than 10 above it.
+- The figure must stay on the box that can be hit. `build-lamp-parts.mjs` stops if a move is drawn more than 10 above it.
 
 What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and SwingFriend): `pictures/game-moves.png`, and both screens at the same moment in `game-swing-*.png`.
 

@@ -2,7 +2,7 @@
 
 For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](README.md#the-players-mask-flame-and-hands). The approved sketch is number 1 in [mask-or-hair.html](../concepts/heads/mask-or-hair.html), its code in `docs/concepts/heads/source/`.
 
-**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). Next, show the hands and fire in motion before cutting the parts for Unity.
+**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). [The motion](#the-four-in-motion), [the parts for Unity](#the-parts), [the health display](#health-and-signs) and the design system's own pages are drawn and [passed by the Art Director](#the-four-in-motion). They wait for the Lead Programmer.
 
 ## Sheet 1: the four, standing
 
@@ -141,21 +141,128 @@ Tip of the back hand from the middle of the body, forward / up, in Blocks (behin
 
 Both stay within the 0.4 of the hit box to the side. In the swing the hand is above the box, which ends at 0.8 over the feet; the figure itself is lifted by 0.48 there. Wick's fire is 12.3 from a Snare in this picture.
 
+## The four in motion
+
+Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Passed by the Art Director as drawn; see the verdict below.** Nothing of it has run in Unity.
+
+- [heads-moves.png](pictures/heads-moves.png): the film, 8 seconds round and round, 1920 x 1080, at the size and the speeds of the game. A browser plays it; most picture viewers show only its first picture.
+- [heads-moves-strip.png](pictures/heads-moves-strip.png): 48 moments out of it, side by side.
+- `node docs/design-system/tools/heads-moves.mjs film` draws it again in about 3 minutes; `strip`, `look` and `measure` are explained at the top of the script.
+
+**What it shows:** Wick, Glim, Tallow and Reed run into a jump, a swing and the release, two to the right and two to the left. Reed runs under roofs of 2, 1.5 and 1 Block and back. All four take two hits, stand and jump at the last flame, and heal twice. Glim passes two Tolls close to the edge of the gap. Tallow, a Ghost, is brought back by Wick, the eyes last.
+
+**The new ink** ([style.md](style.md#verdict-on-existing-art), "Script")
+
+| | What changed in `art/mask-art.js` |
+|---|---|
+| Outer line | Thin above and in front, swelling below and behind (`inked`) |
+| Fire | Each tongue has a dark side below or behind and a light one; one pale core lies over all of them, so that nobody sees where they meet |
+| Masks | No bevel: one light plane on the brow, one dark round the eyes. The four outlines, eyes and colours are the same. Wick's three hour marks are broad wedges that grow out of the rim |
+| Coat | The back half of every panel lies in one joined dark. One light plane in front, one trim |
+| Hands | One light plane |
+| Blade | As long as before, 74.6 from the fist, but broad all the way, with a straight back and a tip cut aslant, in dull bronze |
+| Ghost | Two flat layers of smoke instead of soft ones. The ember is the same |
+
+**How the fire moves.** A tongue is a drawing on a hinge. It is turned and stretched but never bent, so Unity can do the same with one picture. Three drawings of each tongue take turns, 9 a second. Each tongue follows the wind at its own pace. All numbers stand in one place, `FIRE_FEEL` in `art/mask-motion.js`, and all poses in `clipsFor` there.
+
+| Measured in the film | Result |
+|---|---|
+| Eyes, high x wide in pixels, the smallest in any picture | At rest 7 x 3, fierce 5 x 5, wide 8 x 5, soft 5 x 5, hurt 5 x 4 |
+| Hands, pixels that are seen, without the first 0.08 seconds of a move | The hand that holds the thread at least 86 through the whole swing, the open hand at least 85 in the run. Least of all in a heal, 35, where both hands lie together |
+| Ducking | Down in 0.07 seconds at most, up again in 0.55 |
+| Room between fire and roof | 0.26 Blocks under 2, 0.02 under 1.5, just touching under 1 |
+| Nearest to a danger's colour | Wick 12.4 from a Snare. Glim 9.8 from a Toll. Reed 16.5 and Tallow 13.1 at the nearest |
+
+**One pose of sheet 2 changed:** in Hurt the open hand was behind the mask, seen with 0 to 12 pixels. It now flies out to the back (`arms[0] = [-64, -96]`).
+
+**Verdict of the Art Director, 2026-12-26: PASS** for the poses, parts, signs and badges as drawn, in cb906123.
+
+- **Keep:** the wide blade with its slanted cut, Wick's strong hour wedges, the simpler badges, every fifth mark on the boss bar. Three tongues still say who it is.
+- **Glim and the Toll:** the black edge and the ice-pale core keep the two apart, even where the ends overlap (pictures at 1.53 to 1.60 and 3.70 to 3.77 s).
+- **The thread** can be followed to the free hand across the fire (Reed, 5.13 s). It stays behind the mask.
+- **The fire** keeps its 9 changes a second for the playtest.
+
+**Still open, not passed:**
+
+1. Flicker in real time. The Art Director saw the strip, the file and its timing, not the film playing.
+2. Everything in Unity, and Glim beside a live Toll.
+3. The text of the display: names vanish on a bright sky. The Lead Programmer makes the plate of the player panel 88% solid (see Health and signs). Its contrast must be checked in the game, on snow and on a bright sky.
+4. The old figure with a lamp at the left of step 1's `small-group.png` is replaced separately.
+
+## The parts
+
+Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.** The game's own code still reads `wick`, `reed` and `motion.json`, so those are untouched and the new files lie beside them.
+
+- [masks-parts.png](pictures/masks-parts.png): the players put together again out of the finished files. Above, four tongues beside the cheaper three without sparks or glow; below, the Ghost with its ember, and where a thread begins.
+- `node docs/design-system/tools/build-parts.mjs wick reed tallow glim` makes the files in 4 seconds, without a browser. It stops if a drawing is cut off at the side of its box, or if a move is drawn more than 10 above the box that can be hit.
+- `node docs/design-system/tools/masks-parts.mjs check` puts 44 poses together out of the files and compares them with the drawings, and reads the moves back out of their file. `... picture` draws the picture.
+
+| File in `Resources/Figures` | Size | Parts |
+|---|---|---|
+| `body-<mask>-<colour>`: coat, legs, arms, blade, its swing | 512 x 488 to 576 | 15 |
+| `face-<mask>-<colour>`: mask, 5 pairs of eyes, 3 hands, the Ghost's mask, eyes, ember, smoke and haze | 512 x 632 to 664 | 19 |
+| `fire-<shape>-<colour>`: 4 tongues (Glim 3), each in 3 drawings, line and fill apart; core, spark, steam, glow | 1024 x 724 to 800 | 29 (Glim 23) |
+| `mask-motion.json`: 14 moves for all, `gaps` with one for each mask, `feel` (coat) and `fire` (every number of the fire) | | |
+
+**Why three files for one player:** mask, shape of the flame and colour are chosen freely (#88). `build-parts.mjs all` makes all 48. Only the 12 of the four players themselves are here until the game can use the others.
+
+| At once on the screen | Pictures |
+|---|---|
+| A player with everything | 35 with the blade in hand, and 2 sparks: 37 (Glim 35). A new spark comes every 0.28 s and lives 0.5 s, so there are never 3 today |
+| On a weak PC: three tongues, no sparks, no glow | 30 |
+| A Ghost being revived | 22 (Glim 20) |
+
+`SpiritRig.Most` is 26 today. The Lead Programmer allows 38, for all three places for sparks, and the blade's swing apart from that. The four players need 28.5 MB of picture memory together, uncompressed and with the smaller copies (worked out, not measured).
+
+**How it goes together** is `place`, `placeGhost`, `points` and `threadFrom` in `art/mask-rig.js`, and `MaskPuppet` in `art/mask-motion.js`. What is not obvious:
+
+- A tongue lies flat to the right of its root, so Unity's own turning and stretching is enough. `outlines` in the fire's file are its corners, for finding out whether it fits under a roof (`topOf`).
+- `Hand` is where your own thread begins. `Heart` is where a friend's holds you. For a Ghost both are its ember. If the hand is in something solid, or something solid lies between the middle of the box and the hand, the thread begins where that line leaves the box. Test the hand itself too: steps of 4 along the line can miss its tip.
+- The strengths of `glow` and `haze` in `place` are those of a web page. Unity needs `inUnity` of them (`build-parts.mjs`). Smoke, steam and the blade's swing are already right.
+
+| Checked | Result |
+|---|---|
+| Put together, against the drawings, 44 poses | No spot of 3 x 3 pixels differs by more than 60 of 255; the mean is at most 4.3, all of it at the edges |
+| 2460 poses out of `mask-motion.json` | At most 0.0005 away |
+| Where a thread begins, 5 cases | Right. The Lead Programmer found the one where only the tip of the hand is in rock |
+| `check-colours.mjs` | Passes |
+
+**PASS by the Lead Programmer, 2026-12-26,** for the files and the moves (cb906123), with that one fix. Unity's import and the live checks are open.
+
+1. Three textures for each player stay, kept by the name of the file, with the order of the parts as it is. Nothing is joined while the game runs.
+2. **Leave the old files and tools where they are:** `wick`, `reed`, `motion.json`, `build-lamp-parts.mjs`, `art/lantern-rig.js`. The Lead Programmer takes them away together with the new C#, once the comparison is replaced and everything that reads them is checked, also `docs/sandbox/look/living.mjs`. `art/lantern-motion.js` stays for good: `MaskPuppet` uses it.
+3. The `.meta` files are written by the tool, in the form of the old ones, with numbers made from the names. Unity has not opened them yet.
+
+## Health and signs
+
+[hud.png](pictures/hud.png): the display as `PlayerDisplay.cs` lays it out, all badges at 84 x 112 on dark and on snow, and large. `node docs/design-system/tools/build-hud.mjs` makes the files, `hud-show.mjs` the picture. Neither needs a browser.
+
+- **Badges** keep their names: `lamp-<who>` and `lamp-out-<who>`, now for all four. Mask, fire and collar in a quiet dark window. The outer pale line and the row of rivets are gone; one line in the player's colour is left. A Ghost's mask is empty and its fire is steam.
+- **Health flames** keep the five cradles. `flame-<who>` has the colour of the player's fire, so Wick's is yellow and no longer orange.
+- **Boss bar:** every fifth mark only, and a thinner edge.
+- **New: `sign-<who>`,** mask and fire as one filled shape for the arrow to a friend, the map and the sign over a head. Tried inside `friend-arrow` at 24 pixels in [small-group.png](../sandbox/look/step-1/small-group.png), lit, dark and without colour: the four can be told apart by their shape alone.
+
+**The game shows these badges as soon as this branch is merged,** while its figures still have lamps for heads. It is merged together with the C# that reads the new parts (Lead Programmer).
+
+**The plate behind the display** (`HudParts.Backing`, 65% solid) lets so much bright sky through that a name on it is hard to read. Decided by the Lead Programmer: 224 of 255 (88%) for the player panel only, everything else that uses `Backing` stays. Worked out for the name on white: 4.9 to 1; 85% would give only 4.25. To be checked in the game on snow and on a bright sky.
+
 ## After that: everything that still shows a lamp head
+
+Done on 2026-12-26 except for what only the game can show. In a scene use `Mask.spirit`, `floating` (a Ghost), `handIn` and `heartIn` of `art/mask-art.js`, and `MaskPuppet` for movement. `node docs/design-system/tools/build.mjs` makes the pages, `build-pictures.mjs` the pictures (one browser at a time, about a minute).
 
 | What | Where |
 |---|---|
-| Heads, flame, hands, arms, Ghost | `art/lantern-art.js` (`HEAD`, `HEART`, `flame`, `head`, `ghost`, the arm in `spirit`) |
-| Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | `art/lantern-rig.js`, `tools/build-parts.mjs`; then `Resources/Figures`, all four players |
-| Movement: four tongues that follow late, sparks, ducking | `art/lantern-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
-| Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | `heartOf`, `HEART`, `SpiritFigure`; tell the Lead Programmer when `Hand` exists, and `LanternTether` follows. `SpiritRig.Most` (26 pictures) must go up |
-| Health display: the badge with the head, lit and as a Ghost | `art/hud.js`, `art/world-art.js` (`playerHud`), `tools/build-hud.mjs`, `Resources/Hud`. The five flames in cradles stay |
-| Arrow to a friend, sign on the map, sign over the head | `friend-arrow` in step 1's small signs: the mask with its flame as one filled shape, clear at 24 pixels |
-| Components and their texts | `components/`: Spirits, Moves, Ghost, PlayerDisplay, Fight, Tether, Weapons, Menu, Prompt, Cover, `bundle.js`, `index.html` |
-| Pictures | `pictures/`: `spirits`, `four`, `fight`, `ghost`, `snare`, `snare-mark`, `slam`, `sweep`, `sweep-warning`, `toll`, `weak-point`, `hud`, and all `game-*` with a player in them |
+| Heads, flame, hands, arms, Ghost | Replaced by `art/mask-art.js`. The old ones stay in `art/lantern-art.js` only for `build-lamp-parts.mjs`, `look.mjs` and `check-csharp.mjs`, and go with them |
+| Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | Done: `art/mask-rig.js`, `tools/build-parts.mjs`, `Resources/Figures` |
+| Movement: four tongues that follow late, sparks, ducking | Done: `art/mask-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
+| Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | Drawn: `points` in `art/mask-rig.js`. `SpiritFigure` and `LanternTether` follow, by the Lead Programmer. `SpiritRig.Most` (26 pictures) must go up |
+| Health display: the badge with the head, lit and as a Ghost | Done |
+| Arrow to a friend, sign on the map, sign over the head | Drawn: `sign-<who>` |
+| Components and their texts | Done. Prompt had no player in it |
+| Pictures | `pictures/`: `spirits`, `four`, `fight`, `ghost`, `snare`, `snare-mark`, `slam`, `sweep`, `sweep-warning`, `toll`, `weak-point` and `hud` are done. All `game-*` with a player in them follow when the game shows the masks |
 | Contact sheets of step 1 with a player for size | Only when one is made again anyway |
 
-**Not yours, passed to others through the Producer:** the screen for making a character still offers 8 lamps, 3 kinds of glass and white enamel (`docs/sandbox/screens-two.md`); Armour still speaks of a *lamp cage* (`weapons-and-rarity.md`); found lamps, glasses and metals (`filling-gaps.md`).
+**Not yours, passed to others through the Producer:** the screen for making a character still offers 8 lamps, 3 kinds of glass and white enamel (`docs/sandbox/screens-two.md`); Armour still speaks of a *brow plate* by its old name (`weapons-and-rarity.md`); found lamps, glasses and metals (`filling-gaps.md`).
 
 ## Left over from step 1
 

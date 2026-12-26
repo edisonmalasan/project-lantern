@@ -40,8 +40,9 @@
   const angle = (a, b, t) => mix(a, nearest(a, b), t);
   const ease = t => t * t * (3 - 2 * t);
 
-  function sample(name, time) {
-    const clip = CLIPS[name], base = POSES[clip.base];
+  /** Reads a table of moves: which pose at which time. mask-motion.js has a table of its own. */
+  const sampler = (clips, poses, blended) => function (name, time) {
+    const clip = clips[name], base = poses[clip.base];
     const full = key => ({ ...base, ...key, flame: { ...base.flame, ...(key.flame || {}) } });
     const t = clip.loop ? ((time % clip.length) + clip.length) % clip.length : Math.min(clip.length, Math.max(0, time));
     let i = 0;
@@ -49,8 +50,9 @@
     const a = full(clip.keys[i]), b = full(clip.keys[i + 1]);
     const span = clip.keys[i + 1].t - clip.keys[i].t;
     const raw = span > 0 ? Math.min(1, Math.max(0, (t - clip.keys[i].t) / span)) : 1;
-    return blend(a, b, name === 'run' ? raw : ease(raw));
-  }
+    return blended(a, b, name === 'run' ? raw : ease(raw));
+  };
+  const sample = sampler(CLIPS, POSES, blend);
 
   function blend(a, b, k) {
     const limb = q => a[q].map((l, i) => [0, 1, 2].map(j => angle(l[j] || 0, b[q][i][j] || 0, k)));
@@ -79,7 +81,8 @@
   }
 
   class Puppet {
-    constructor() {
+    constructor(clips = CLIPS, read = sample, mixed = blend) {
+      Object.assign(this, { clips, read, blend: mixed });
       this.cloth = [-20, -11, -2, 8, 17].map(a => ({ at: a, speed: 0 }));
       this.lamp = { at: 0, speed: 0 };
       this.lean = { at: 0, speed: 0 };
@@ -101,7 +104,7 @@
       for (const s of [this.lamp, this.lean]) { s.at = -s.at; s.speed = -s.speed; }
     }
 
-    get done() { return !CLIPS[this.clip].loop && this.time >= CLIPS[this.clip].length; }
+    get done() { return !this.clips[this.clip].loop && this.time >= this.clips[this.clip].length; }
 
     static spring(s, target, beats, loose, dt) {
       const w = TAU * beats;
@@ -112,12 +115,12 @@
     /** ahead: speed towards where it faces. up: speed upwards. Both in world units a second. */
     update(dt, ahead, up) {
       this.time += dt; this.since += dt; this.clock += dt;
-      const pose = sample(this.clip, this.time);
-      let mixed = this.from && this.since < FEEL.blendSeconds ? blend(this.from, pose, ease(this.since / FEEL.blendSeconds)) : pose;
+      const pose = this.read(this.clip, this.time);
+      let mixed = this.from && this.since < FEEL.blendSeconds ? this.blend(this.from, pose, ease(this.since / FEEL.blendSeconds)) : pose;
       if (this.over) {
-        const over = CLIPS[this.over], left = over.length - this.overTime;
-        const top = sample(this.over, this.overTime), share = Math.min(1, Math.max(0, left / 0.08));
-        const both = blend(mixed, top, share);
+        const over = this.clips[this.over], left = over.length - this.overTime;
+        const top = this.read(this.over, this.overTime), share = Math.min(1, Math.max(0, left / 0.08));
+        const both = this.blend(mixed, top, share);
         mixed = { ...both, legs: this.clip === 'idle' ? both.legs : mixed.legs, lift: mixed.lift, crouch: mixed.crouch };
         this.overTime += dt;
         if (left <= 0) this.over = null;
@@ -146,6 +149,6 @@
     }
   }
 
-  root.LanternMotion = { CLIPS, FEEL, Puppet, sample, blend };
+  root.LanternMotion = { CLIPS, FEEL, Puppet, sample, sampler, blend };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.LanternMotion;
 })(typeof window !== 'undefined' ? window : globalThis);
