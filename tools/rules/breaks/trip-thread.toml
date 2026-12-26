@@ -346,3 +346,9 @@ name = "the traps of a file are not read"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = 'saved.Traps.Unpack(ReadPart(reader));'
 new = 'ReadPart(reader);'
+
+[[break]]
+name = "the first body given is the one met"
+file = "game/Assets/Lantern/Rules/PinOrgan.cs"
+old = "if (there < met || struck == null && there <= met)"
+new = "if (struck == null && there <= met)"
