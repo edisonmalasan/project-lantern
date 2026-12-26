@@ -2,18 +2,18 @@
 
 The first choice comes at the foot of the Meadow shaft. Follow the lamps sideways to snow or sand, follow the ticking to the Wheelhouse, or go down again until the caps shine. Four friends can take four roads and come home by another.
 
-For the World maker. [Widths and depths](lands-fit.md) stand. Ticket names follow the Game Designer’s step 3 sheet at `1a67efde`, section 2 as settled by [decision 75](../decisions.md). Use these positions in Small in place of the old City-wide coordinates in [places-two](places-two.md). **LD** means a placement for tests, including every new coordinate below. The sizes still need the Lead’s #26 measurements. Nothing here has been tried in play.
+For the World maker. [Widths and depths](lands-fit.md) stand. Ticket names follow [the step 3 tickets](step-3.md), section 2 as settled by [decision 75](../decisions.md). Use these positions in Small in place of the old City-wide coordinates in [places-two](places-two.md). **LD** means a placement for tests, including every new coordinate below. The sizes still need the Lead’s #26 measurements. Nothing here has been tried in play.
 
-## What still needs the Game Designer
+## Where the rules live
 
-All placement questions through `29a6f36c` are settled. These dependencies apply only to the named tests. Use the Game Designer’s step 3 numbers sheet as each rule is approved.
+The Producer approved the [numbers through e6ef4cbd](step-3-numbers.md) for trial, including the cards under Q5. Use this sheet for locations, entry and movement.
 
-| Slice held | What the Game Designer supplies |
+| Slice | What to test with the drawing |
 |---|---|
-| 3h, one trick at a time | Sap travel in the oak, the response to breaking the Bright truce, and how long a web holds. The spring limits, sand swap and ray are fixed here |
-| 3c.2–4, 3e, 3g.4, 3h, 3i.4 | Spawn and attack rows for the creatures in each place, including their bodies and drops. Only the affected creature waits |
-| 3j.3–6, 3q.1–3, 3r.1–4 | Fight numbers and prizes on the boss sheets. Use the worm’s entry below, the measured lift and the cellar latch as written |
-| 3A.5 with 3Q, 3P | An approved weapon card before its own chest or boss pays it out (Q5) |
+| 3h | [Sap travel, truce and web timing](step-3-numbers.md#3h--twelve-neighbours) alongside the spring limits, sand swap and ray here |
+| 3c.2–4, 3e, 3g.4, 3h, 3i.4 | [Spawn lists, bodies, attacks and drops](step-3-numbers.md#3c-3d-3e-3g-and-3i--creatures-and-weather) |
+| 3j.3–6, 3q.1–3, 3r.1–4 | [Worm](step-3-numbers.md#3j-and-3j--the-last-bite) and [Leaf Deep fights](step-3-numbers.md#3q--the-blanket). Use the entry, lift and latch here |
+| 3A.5 with 3Q, 3P | [Ten land cards](step-3-numbers.md#3q-and-3a5--land-cards) and [sixteen boss cards](step-3-numbers.md#3p--the-four-sets). Keep later finds at their own steps |
 
 The Lead Programmer owns #26 and QA owns the play verdict.
 
@@ -229,7 +229,7 @@ Look down either of two shafts from the upper road. The low cap shines first. A 
   0-2  mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 ```
 
-- `m` raw lampcap soil, 64 × 3 = 192 before any player changes. Leave all 192. `^` the six-wide top of a cap. Stems are picture only. Light comes from the growing cap. Spores brighten it without changing its reach or hurting a player. All other shelves are ordinary Platforms. Each chest is the overturned cap. Use **Spore Puffer** for the first opened under the land chest rule, never a separate grant from the cave.
+- `m` raw lampcap soil, 64 × 3 = 192 before any player changes. Leave all 192. `^` the six-wide top of a cap. Stems are picture only. Light comes from the growing cap. Spores extend its reach under the [local weather rule](step-3-numbers.md#3i--leaf-deep) and do no harm. All other shelves are ordinary Platforms. Each chest is the overturned cap. Use **Spore Puffer** for the first opened under the land chest rule, never a separate grant from the cave.
 - **3g.2, launch height.** Each top stands three higher and ten farther on. Launch from the last two columns, aim for the four-wide landing immediately ahead and three up. The next cap is level with that landing. Test an eight-Block rise of the feet. From the highest cap at 14 the feet start at 15, peak at 23, head cell 24. The first ceiling is at 30. Keep the entire six-wide launch clear through top + 10 inclusive. No need to launch across a ten-column gap. A miss lands on the same through walk. Keep the shaft climb to the chest even with every cap removed.
 - Low-roof test on a copy, across the cap at 20–25. Put stone at top + 10, then + 11. In the first case stop the rise at the underside without damage, sticking or a second launch while rising. In the second allow the full arc. A cap fires on landing from above. Keep the two-cell walk below every cap.
 - **3g.1, 3g.3–4.** Use real soil counts. No fixed rectangle to keep a dug-out cave glowing. Sample the floor, both end landings and the highest cap in both caves. The clear surface has no natural Lampcap patch. On ordinary Meadow grass outside a fixed place, plant a 30 × 3 bed. Remove one to get 89, restore to 90. Count the Host’s land immediately, let the picture follow its usual delay. A player’s patch brings the land, never a free chest or lake. Leave a 12 × 12 open flight at local 20–31, rows 14–25 above the caps for Gill Bat. Keep Hearsay’s threads off the entrances.
@@ -464,9 +464,9 @@ These are rooms on the routes, with [their own finds](places-two.md). They do no
 | Room | x | y | Inside and find |
 |---|---|---|---|
 | Dark Square | 716–769 | 348–369 | City. 50 × 18. One bare hook at (743,355) over the street, wick 1 on it. Reach from a six-wide step at 740–745 on 353. No owl here |
-| Sunk Ballroom | 1038–1085 | 348–375 | City. 44 × 24. Chandeliers at 1046, 1058, 1070, 1080 on 357. Steps five wide centred under each at 353. Music box at 1060,351 and music chest at 1076,351. Keep Shadow Show. No Stand-in |
-| Glass Cave | 1150–1189 | 248–267 | Caverns. 36 × 16. Crystal hooks at 1156, 1162, 1168, 1174 and 1180 on 256. First test the quicker swing. Chime Mite overhead. Crystal case at 1184,251 gives the Gem Lamp by seed |
-| Great Pipe | 816–835 | 140–256 | Caverns. Hollow at 818–833. Walk on the upper road at 250 on Platforms. Drop at 818–825. Platforms 828–833 every 3 from 143 to 248 inclusive, hooks at 827 every 6 from 145 through 247. Keep the lower road across the bottom, grating box at 821,141 for Door Hook |
+| Sunk Ballroom | 1038–1085 | 348–375 | City. 44 × 24. Chandeliers at 1046, 1058, 1070, 1080 on 357. Steps five wide centred under each at 353. Music box at 1060,351 and music chest at 1076,351. Reserve Shadow Show for step 4. No Stand-in |
+| Glass Cave | 1150–1189 | 248–267 | Caverns. 36 × 16. Crystal hooks at 1156, 1162, 1168, 1174 and 1180 on 256. First test the quicker swing. Chime Mite overhead. Crystal case at 1184,251 reserves the Gem Lamp by seed until its step |
+| Great Pipe | 816–835 | 140–256 | Caverns. Hollow at 818–833. Walk on the upper road at 250 on Platforms. Drop at 818–825. Platforms 828–833 every 3 from 143 to 248 inclusive, hooks at 827 every 6 from 145 through 247. Keep the lower road across the bottom, grating box at 821,141 for Door Hook in step 6 |
 
 A drawn Meadow shaft whose last run would strike the Square or Ballroom turns at floor 382. Cut to the nearer outside four columns as for the ice hall. The drift stays below Crumb’s pocket. Check entry to both doors and back before placing any furniture. For 3L put Dot’s heap above the City near the east way down, **six columns inside the start flat’s eastern end** (old 414 after the same translation), on 421. Give the first delivery an ordinary inhabited door 150 or more away in another land when available. Never move that door to satisfy the job.
 

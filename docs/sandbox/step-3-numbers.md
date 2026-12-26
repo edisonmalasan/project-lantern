@@ -11,6 +11,8 @@ Read with [the tickets](step-3.md) and [the drawings](places-step-3.md) and deci
 | 3C.1–3 | Sensor, pin spacing, hits per burst, reset, line ends, launch arc and small Mob landing | [Traps](living-world.md#the-traps-in-numbers) plus the trials below |
 | 3F.1–3 | Cost, station left behind, ore count, pick and yield | [Chain](crafting-and-home.md#1-the-chain-stage-by-stage) |
 | 3f.1–4 | Range metric, chance, collision of two choices, protection, bell cost, time and reach | [Creeping](living-world.md#3-spreading-and-cleaning), Q9 |
+| 3b.2, 3B.1–4, 3c.1/3–5 | Glow, discovery and pin limits, hook and box timings | [Ore light](#ore-light), [map](#map-tests), [City rooms](#city-rooms) |
+| 3A.4, 3E.4, 3G.4, 3I.4, 3O.3–4, 3S.2–3, 3k, 3r | Eligibility, distances, timing, visibility and repeat attempts | [Shared checks](#shared-checks) |
 | 3a–b, 3c.1, 3d.2–4, 3g.2–3, 3h, 3i.2–3, 3C.4–6 | Widths, clearances, clock, wear, weather, cap arc, six room tricks, leaf speeds, remaining trap marks | [Level Designer’s drawings](places-step-3.md). Use its local coordinates throughout. #26 still owns performance |
 | 3c.2–4, 3e, 3g.4, 3h, 3i.4 | Each spawn condition and weight, size, health, warning, hit, movement, recovery, thread and yield | [City](mob-numbers.md) and [land creatures](creatures-other-lands.md) |
 | 3G.1–4, 3K.5, 3I, 3O | Set hit and bounce, cloth and land costs, lamp radius, instruments, mixes and travel | [Recipes](crafting-and-home.md), Q3–4. Fill missing costs below |
@@ -40,7 +42,7 @@ Keep each ore’s pick requirement. A refused dig leaves the readings unchanged.
 
 ### Map tests
 
-**3B · QA additions.** Use the [full map](screens-and-controls.md) and Q3.
+**3B · QA additions.** Use the [full map](screens-and-controls.md) and Q3. Sharing discovered map cells does not subscribe a Guest to remote Chunks.
 
 | Slice | Boundary to try |
 |---|---|
@@ -52,6 +54,7 @@ Keep each ore’s pick requirement. A refused dig leaves the readings unchanged.
 ### Shared checks
 
 **QA additions** for the rest of [the tickets](step-3.md#3-the-tickets).
+
 - **3A.4 Shrine.** Use the [two hands](places-step-3.md#six-small-lands--3h-3a34) like personal chests. Eligible means a standing character who uses that intact figure’s hand in ordinary Use reach, wakes it and has no saved claim for that shrine in this World. No grant by proximity, bowing, watching or joining. One claim per character per shrine. Simultaneous distinct characters each get one. A full bag leaves the claim pending until delivery. Reopening after a save gives no second tool. If the [Shrine Guard](filling-gaps.md#three-mini-bosses-with-one-line-each) is active, require its defeat with the figure unharmed and share that same claim. No Guard fight required before its step.
 - **3E.4 Event bar.** Project the Event’s World anchor into the current gameplay camera rectangle before HUD overlays. An anchor on any edge is in view. Outside by any amount shows the arrow while the full bar is visible. Measure straight from the local player’s centre to the anchor. At offsets (60,80) show the full bar. At (60,81) show the face alone, no arrow or words. Use the [ordinary countdown](screens-two.md#the-event-bar-step-3) before the Event.
 - **3G.4 Instruments.** Include the pocket rule for these two only. Toggle each in the bag, one line per kind even with duplicates. No equipment place. Removing the last copy removes its line. Moon Glass shows the dial face, Small Vane the direction, magnitude and local weather, including calm at 0. Update with 3D. Hide both in a boss fight and restore afterwards. Keep them visible during Events. Joined instruments and sharing lines with friends wait for the later set.
@@ -88,7 +91,7 @@ Keep each ore’s pick requirement. A refused dig leaves the readings unchanged.
 
 **Kept** from [the metal chain and stations](crafting-and-home.md). At an existing Forge 2 spend exactly 10 Old Hush bell bronze and 10 brass bars to make that station Forge 3. Keep its footprint and every Forge 2 recipe. No loose station, green bronze or bitten iron. Two intents at level 2 give one change and one charge. Try 9 of either, even with 10 of the wrong bronze.
 
-Bell pick 3 takes cold iron ore, pick 2 fails. Smelt 2 for 1 at Forge 3 as for brass at Forge 2. One bar costs two mined Blocks, the suit’s 30 cost 60. Of about 700 ore in Small use **trial** 234 deep and 466 in the Whitewood, nearest even split to the chain’s one third and two thirds. Check station lookup on either side of the upgrade. Keep the next forge’s 10 bitten iron and 10 cold iron bars out of this payment.
+Bell pick 3 takes cold iron ore, pick 2 fails. Smelt 2 for 1 at Forge 3 as for brass at Forge 2. One bar costs two mined Blocks, the suit’s 30 cost 60. Of the [minimum 700 cold iron ore](places-step-3.md#nooks-and-checks-for-the-maker--3a2ac-3a-3b) in Small use **trial** 234 deep and 466 in the Whitewood, nearest even split to the chain’s one third and two thirds. Extra ore does not excuse a shortfall in either allocation. Check station lookup on either side of the upgrade. Keep the next forge’s 10 bitten iron and 10 cold iron bars out of this payment.
 
 ### 3f · Crumble
 
@@ -170,7 +173,7 @@ Use the Host’s existing owned check and personal loot handling, including over
 
 ## 3P · The four sets
 
-Apply the 3Q key and the 3j gift test to each boss. **All names and additions are approved for trial.** The first eight keep the corresponding [timings and damage](weapons-by-step.md). The last eight use those as comparisons. Use the order printed within a set. Trial test values never add a weapon to a live prize table.
+Apply the 3Q key and the 3j gift test to each boss. **All names and additions are approved for trial.** The first eight keep the corresponding [timings and damage](weapons-by-step.md). The last eight use those as comparisons. Use the order printed within a set. Add each approved set to live prizes only with its completed fight and playable cards.
 
 ### Neverback
 
