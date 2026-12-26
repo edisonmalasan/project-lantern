@@ -110,7 +110,7 @@ function panel(q, i, traces) {
 }
 function shoot(i) { still ??= ground(); scenes(); page.rgb.set(still); for (const q of PANELS) panel(q, i); const b = Buffer.alloc(W * H * 3); for (let k = 0; k < b.length; k++) { const v = page.rgb[k]; b[k] = v < 0 ? 0 : v > 255 ? 255 : v + 0.5; } return b; }
 
-if (process.argv[2] === 'film') say(moving(join(here, '../pictures/heads-moves.png'), { wide: W, high: H, rate: RATE, many: MANY, shoot, still: true }));
+if (process.argv[2] === 'film') say(moving(join(here, '../pictures/heads-moves.png'), { wide: W, high: H, rate: RATE, many: MANY, shoot, still: true, rest: 1 }));
 else if (process.argv[2] === 'look') for (const v of process.argv[4].split(',').map(Number)) { const t = Date.now(); shoot(v); const out = process.argv[3].replace('.png', `-${v}.png`); writePng(out, page.picture(), 1); say(out, Date.now() - t + ' ms'); }
 else if (process.argv[2] === 'strip') strip(); else if (process.argv[2] === 'measure') measure(); else say('film, strip, look or measure');
 

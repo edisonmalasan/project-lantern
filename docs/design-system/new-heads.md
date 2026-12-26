@@ -2,7 +2,7 @@
 
 For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](README.md#the-players-mask-flame-and-hands). The approved sketch is number 1 in [mask-or-hair.html](../concepts/heads/mask-or-hair.html), its code in `docs/concepts/heads/source/`.
 
-**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). [The motion](#the-four-in-motion), [the parts for Unity](#the-parts), [the health display](#health-and-signs) and the design system's own pages are drawn and wait for the Art Director and the Lead Programmer.
+**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). [The motion](#the-four-in-motion), [the parts for Unity](#the-parts), [the health display](#health-and-signs) and the design system's own pages are drawn and [passed by the Art Director](#the-four-in-motion). They wait for the Lead Programmer.
 
 ## Sheet 1: the four, standing
 
@@ -143,7 +143,7 @@ Both stay within the 0.4 of the hit box to the side. In the swing the hand is ab
 
 ## The four in motion
 
-Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Waits for the Art Director's look.** Nothing of it has run in Unity.
+Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Passed by the Art Director as drawn; see the verdict below.** Nothing of it has run in Unity.
 
 - [heads-moves.png](pictures/heads-moves.png): the film, 8 seconds round and round, 1920 x 1080, at the size and the speeds of the game. A browser plays it; most picture viewers show only its first picture.
 - [heads-moves-strip.png](pictures/heads-moves-strip.png): 48 moments out of it, side by side.
@@ -175,12 +175,19 @@ Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Waits for the Art
 
 **One pose of sheet 2 changed:** in Hurt the open hand was behind the mask, seen with 0 to 12 pixels. It now flies out to the back (`arms[0] = [-64, -96]`).
 
-**Where I am not sure, for the Art Director**
+**Verdict of the Art Director, 2026-12-26: PASS** for the poses, parts, signs and badges as drawn, in cb906123.
 
-1. **Glim and the Toll.** The colours are as near as before, 9.8. In motion the dark line and the pale fire keep the two apart for me, but I only judged single pictures.
-2. **Swinging back,** the thread runs across the player's own fire and behind the mask. The hand stays free. I left it.
-3. **The fire's three drawings** change 9 times a second. If that flickers too much, `stirs` is the number.
-4. **The blade** is my own answer to "not a carrot". The old one also stands in `lantern-art.js` until step 4.
+- **Keep:** the wide blade with its slanted cut, Wick's strong hour wedges, the simpler badges, every fifth mark on the boss bar. Three tongues still say who it is.
+- **Glim and the Toll:** the black edge and the ice-pale core keep the two apart, even where the ends overlap (pictures at 1.53 to 1.60 and 3.70 to 3.77 s).
+- **The thread** can be followed to the free hand across the fire (Reed, 5.13 s). It stays behind the mask.
+- **The fire** keeps its 9 changes a second for the playtest.
+
+**Still open, not passed:**
+
+1. Flicker in real time. The Art Director saw the strip, the file and its timing, not the film playing.
+2. Everything in Unity, and Glim beside a live Toll.
+3. The text of the display: names vanish on a bright sky. The Lead Programmer is asked for a plate that is 85% solid. Its contrast must be checked in the game.
+4. The old figure with a lamp at the left of step 1's `small-group.png` is replaced separately.
 
 ## The parts
 
