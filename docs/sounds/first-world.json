@@ -1,0 +1,1401 @@
+{
+ "about": "Made by tools/first_world_sounds.py make. Never edit by hand. Words with a dot are names in Lantern.Rules. files: they take turns, the next one each time, one counter for each sound on this PC. pitch: AudioSource.pitch is drawn anew between the two numbers. loud: the plan's step, 1 to 6. The files are as loud as they should be, so play all at volume 1 times GameOptions.EffectsVolume. friend: also heard when a friend does it, see friends. atOnce: of this sound at most so many together, yours and friends'; at one more the oldest fades within 0.01 s. notAgainWithin: seconds in which the same player does not start it again. heardAfter: seconds from the start of the file until it is at a quarter of its peak. groups: which Blocks, see blocks.",
+ "folder": "docs/sounds/first-world",
+ "rate": 22050,
+ "mostAtOnce": 24,
+ "blocks": {
+  "stone": [
+   "Stone",
+   "HardStone",
+   "Frame"
+  ],
+  "ore": [
+   "BrassOre",
+   "ColdIronOre"
+  ],
+  "timber": [
+   "Timber",
+   "HouseTimber"
+  ],
+  "soil": [
+   "MeadowSoil"
+  ],
+  "loose": [
+   "Silt",
+   "Rubble"
+  ]
+ },
+ "friends": {
+  "volume": 0.5,
+  "fullAcross": 12.5,
+  "fullUp": 7,
+  "fadesOverBlocks": 3.5,
+  "sideShare": 0.5,
+  "how": "far = max(across, up x 12.5 / 7), in Blocks from your middle. volume x clamp01((12.5 + 3.5 - far) / 3.5). That is one screen, then a short fade. panStereo = sideShare x across / 12.5, at most sideShare. Your own sounds stay in the middle."
+ },
+ "blow": {
+  "seconds": 0.33,
+  "how": "blows = max(1, round(takes / 0.33)), as the Artist's dig move counts. n = floor(Progress x blows). A hit when Progress leaves 0, and each time n grows while the Block stays. The blow that takes it out is the break. No hit within 0.1 s after a break or a hit of the same player: the blow that ends one Block begins the next. When two Blocks come out in one swing, only Target sounds, not Second."
+ },
+ "silentRefusals": [
+  "None",
+  "NothingThere",
+  "AlreadyAnswered",
+  "TooFast",
+  "NotYet"
+ ],
+ "sounds": [
+  {
+   "name": "step-hard",
+   "starts": "Every third time a foot comes down in the run (the run move is 0.44 s for two feet), by the Block under the feet: stone, ore, timber",
+   "given": [],
+   "loud": 1,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.3,
+   "groups": [
+    "stone",
+    "ore",
+    "timber"
+   ],
+   "files": [
+    {
+     "file": "step-hard-1.wav",
+     "seconds": 0.054,
+     "peakDb": -24.7,
+     "lufs": -48.0,
+     "heardAfter": 0.001,
+     "bytes": 2424
+    },
+    {
+     "file": "step-hard-2.wav",
+     "seconds": 0.054,
+     "peakDb": -25.4,
+     "lufs": -48.0,
+     "heardAfter": 0.001,
+     "bytes": 2422
+    },
+    {
+     "file": "step-hard-3.wav",
+     "seconds": 0.053,
+     "peakDb": -23.0,
+     "lufs": -48.0,
+     "heardAfter": 0.001,
+     "bytes": 2384
+    }
+   ]
+  },
+  {
+   "name": "step-soft",
+   "starts": "Every third time a foot comes down in the run (the run move is 0.44 s for two feet), by the Block under the feet: soil, loose",
+   "given": [],
+   "loud": 1,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.3,
+   "groups": [
+    "soil",
+    "loose"
+   ],
+   "files": [
+    {
+     "file": "step-soft-1.wav",
+     "seconds": 0.084,
+     "peakDb": -25.2,
+     "lufs": -48.0,
+     "heardAfter": 0.003,
+     "bytes": 3770
+    },
+    {
+     "file": "step-soft-2.wav",
+     "seconds": 0.086,
+     "peakDb": -28.4,
+     "lufs": -48.0,
+     "heardAfter": 0.003,
+     "bytes": 3856
+    },
+    {
+     "file": "step-soft-3.wav",
+     "seconds": 0.086,
+     "peakDb": -25.8,
+     "lufs": -48.0,
+     "heardAfter": 0.003,
+     "bytes": 3818
+    }
+   ]
+  },
+  {
+   "name": "jump",
+   "starts": "The feet leave the ground by a jump, or the thread ends by one",
+   "given": [
+    "ThreadEvent.Jumped"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "jump-1.wav",
+     "seconds": 0.116,
+     "peakDb": -24.5,
+     "lufs": -43.0,
+     "heardAfter": 0.02,
+     "bytes": 5164
+    },
+    {
+     "file": "jump-2.wav",
+     "seconds": 0.116,
+     "peakDb": -23.3,
+     "lufs": -43.0,
+     "heardAfter": 0.024,
+     "bytes": 5140
+    },
+    {
+     "file": "jump-3.wav",
+     "seconds": 0.115,
+     "peakDb": -23.4,
+     "lufs": -43.0,
+     "heardAfter": 0.02,
+     "bytes": 5118
+    }
+   ]
+  },
+  {
+   "name": "land",
+   "starts": "The feet meet ground after at least 0.2 s in the air. Not when walking down a step",
+   "given": [],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "land-1.wav",
+     "seconds": 0.104,
+     "peakDb": -19.7,
+     "lufs": -42.0,
+     "heardAfter": 0.001,
+     "bytes": 4616
+    },
+    {
+     "file": "land-2.wav",
+     "seconds": 0.103,
+     "peakDb": -20.4,
+     "lufs": -42.0,
+     "heardAfter": 0.001,
+     "bytes": 4578
+    },
+    {
+     "file": "land-3.wav",
+     "seconds": 0.105,
+     "peakDb": -22.0,
+     "lufs": -42.0,
+     "heardAfter": 0.001,
+     "bytes": 4660
+    }
+   ]
+  },
+  {
+   "name": "dash",
+   "starts": "A dash begins, also out of the thread",
+   "given": [
+    "ThreadEvent.Dashed"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "dash-1.wav",
+     "seconds": 0.185,
+     "peakDb": -21.0,
+     "lufs": -38.1,
+     "heardAfter": 0.037,
+     "bytes": 8216
+    },
+    {
+     "file": "dash-2.wav",
+     "seconds": 0.186,
+     "peakDb": -20.2,
+     "lufs": -38.1,
+     "heardAfter": 0.033,
+     "bytes": 8232
+    },
+    {
+     "file": "dash-3.wav",
+     "seconds": 0.185,
+     "peakDb": -21.8,
+     "lufs": -38.0,
+     "heardAfter": 0.028,
+     "bytes": 8186
+    }
+   ]
+  },
+  {
+   "name": "dig-stone-hit",
+   "starts": "A blow lands and the Block stays. See 'blow'",
+   "given": [
+    "WorldHand.Progress",
+    "WorldHand.Target"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "stone"
+   ],
+   "files": [
+    {
+     "file": "dig-stone-hit-1.wav",
+     "seconds": 0.084,
+     "peakDb": -16.0,
+     "lufs": -41.3,
+     "heardAfter": 0.001,
+     "bytes": 3766
+    },
+    {
+     "file": "dig-stone-hit-2.wav",
+     "seconds": 0.088,
+     "peakDb": -17.9,
+     "lufs": -40.3,
+     "heardAfter": 0.001,
+     "bytes": 3946
+    },
+    {
+     "file": "dig-stone-hit-3.wav",
+     "seconds": 0.09,
+     "peakDb": -18.6,
+     "lufs": -40.3,
+     "heardAfter": 0.001,
+     "bytes": 4032
+    }
+   ]
+  },
+  {
+   "name": "dig-stone-break",
+   "starts": "The blow that takes the Block out: WorldGuest.Dig gave None. In place of the hit, never with it",
+   "given": [
+    "WorldGuest.Dig",
+    "WorldHand.Target"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "stone"
+   ],
+   "files": [
+    {
+     "file": "dig-stone-break-1.wav",
+     "seconds": 0.286,
+     "peakDb": -14.5,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 12660
+    },
+    {
+     "file": "dig-stone-break-2.wav",
+     "seconds": 0.289,
+     "peakDb": -13.6,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 12798
+    },
+    {
+     "file": "dig-stone-break-3.wav",
+     "seconds": 0.291,
+     "peakDb": -16.6,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 12860
+    }
+   ]
+  },
+  {
+   "name": "dig-ore-hit",
+   "starts": "A blow lands and the Block stays. See 'blow'",
+   "given": [
+    "WorldHand.Progress",
+    "WorldHand.Target"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "ore"
+   ],
+   "files": [
+    {
+     "file": "dig-ore-hit-1.wav",
+     "seconds": 0.217,
+     "peakDb": -19.5,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 9606
+    },
+    {
+     "file": "dig-ore-hit-2.wav",
+     "seconds": 0.212,
+     "peakDb": -16.8,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 9414
+    },
+    {
+     "file": "dig-ore-hit-3.wav",
+     "seconds": 0.217,
+     "peakDb": -20.6,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 9630
+    }
+   ]
+  },
+  {
+   "name": "dig-ore-break",
+   "starts": "The blow that takes the Block out: WorldGuest.Dig gave None. In place of the hit, never with it",
+   "given": [
+    "WorldGuest.Dig",
+    "WorldHand.Target"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "ore"
+   ],
+   "files": [
+    {
+     "file": "dig-ore-break-1.wav",
+     "seconds": 0.343,
+     "peakDb": -13.7,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 15150
+    },
+    {
+     "file": "dig-ore-break-2.wav",
+     "seconds": 0.346,
+     "peakDb": -15.9,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 15298
+    },
+    {
+     "file": "dig-ore-break-3.wav",
+     "seconds": 0.353,
+     "peakDb": -17.7,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 15608
+    }
+   ]
+  },
+  {
+   "name": "dig-timber-hit",
+   "starts": "A blow lands and the Block stays. See 'blow'",
+   "given": [
+    "WorldHand.Progress",
+    "WorldHand.Target"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "timber"
+   ],
+   "files": [
+    {
+     "file": "dig-timber-hit-1.wav",
+     "seconds": 0.16,
+     "peakDb": -16.8,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 7120
+    },
+    {
+     "file": "dig-timber-hit-2.wav",
+     "seconds": 0.161,
+     "peakDb": -16.2,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 7138
+    },
+    {
+     "file": "dig-timber-hit-3.wav",
+     "seconds": 0.163,
+     "peakDb": -18.4,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 7224
+    }
+   ]
+  },
+  {
+   "name": "dig-timber-break",
+   "starts": "The blow that takes the Block out: WorldGuest.Dig gave None. In place of the hit, never with it",
+   "given": [
+    "WorldGuest.Dig",
+    "WorldHand.Target"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "timber"
+   ],
+   "files": [
+    {
+     "file": "dig-timber-break-1.wav",
+     "seconds": 0.256,
+     "peakDb": -16.9,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 11322
+    },
+    {
+     "file": "dig-timber-break-2.wav",
+     "seconds": 0.255,
+     "peakDb": -14.8,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 11272
+    },
+    {
+     "file": "dig-timber-break-3.wav",
+     "seconds": 0.252,
+     "peakDb": -14.5,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 11178
+    }
+   ]
+  },
+  {
+   "name": "dig-soil-hit",
+   "starts": "A blow lands and the Block stays. See 'blow'",
+   "given": [
+    "WorldHand.Progress",
+    "WorldHand.Target"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "soil"
+   ],
+   "files": [
+    {
+     "file": "dig-soil-hit-1.wav",
+     "seconds": 0.12,
+     "peakDb": -16.1,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 5346
+    },
+    {
+     "file": "dig-soil-hit-2.wav",
+     "seconds": 0.118,
+     "peakDb": -16.3,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 5252
+    },
+    {
+     "file": "dig-soil-hit-3.wav",
+     "seconds": 0.118,
+     "peakDb": -16.8,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 5266
+    }
+   ]
+  },
+  {
+   "name": "dig-soil-break",
+   "starts": "The blow that takes the Block out: WorldGuest.Dig gave None. In place of the hit, never with it",
+   "given": [
+    "WorldGuest.Dig",
+    "WorldHand.Target"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "soil"
+   ],
+   "files": [
+    {
+     "file": "dig-soil-break-1.wav",
+     "seconds": 0.278,
+     "peakDb": -17.3,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 12316
+    },
+    {
+     "file": "dig-soil-break-2.wav",
+     "seconds": 0.28,
+     "peakDb": -18.3,
+     "lufs": -34.0,
+     "heardAfter": 0.001,
+     "bytes": 12394
+    },
+    {
+     "file": "dig-soil-break-3.wav",
+     "seconds": 0.285,
+     "peakDb": -14.6,
+     "lufs": -34.0,
+     "heardAfter": 0.002,
+     "bytes": 12628
+    }
+   ]
+  },
+  {
+   "name": "dig-loose-hit",
+   "starts": "A blow lands and the Block stays. See 'blow'",
+   "given": [
+    "WorldHand.Progress",
+    "WorldHand.Target"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "loose"
+   ],
+   "files": [
+    {
+     "file": "dig-loose-hit-1.wav",
+     "seconds": 0.164,
+     "peakDb": -22.3,
+     "lufs": -39.7,
+     "heardAfter": 0.003,
+     "bytes": 7256
+    },
+    {
+     "file": "dig-loose-hit-2.wav",
+     "seconds": 0.165,
+     "peakDb": -24.2,
+     "lufs": -39.6,
+     "heardAfter": 0.001,
+     "bytes": 7318
+    },
+    {
+     "file": "dig-loose-hit-3.wav",
+     "seconds": 0.164,
+     "peakDb": -22.8,
+     "lufs": -39.6,
+     "heardAfter": 0.001,
+     "bytes": 7290
+    }
+   ]
+  },
+  {
+   "name": "dig-loose-break",
+   "starts": "The blow that takes the Block out: WorldGuest.Dig gave None. In place of the hit, never with it",
+   "given": [
+    "WorldGuest.Dig",
+    "WorldHand.Target"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "loose"
+   ],
+   "files": [
+    {
+     "file": "dig-loose-break-1.wav",
+     "seconds": 0.356,
+     "peakDb": -21.7,
+     "lufs": -34.5,
+     "heardAfter": 0.001,
+     "bytes": 15758
+    },
+    {
+     "file": "dig-loose-break-2.wav",
+     "seconds": 0.352,
+     "peakDb": -20.7,
+     "lufs": -34.5,
+     "heardAfter": 0.004,
+     "bytes": 15558
+    },
+    {
+     "file": "dig-loose-break-3.wav",
+     "seconds": 0.349,
+     "peakDb": -18.5,
+     "lufs": -34.5,
+     "heardAfter": 0.002,
+     "bytes": 15450
+    }
+   ]
+  },
+  {
+   "name": "dig-refused",
+   "starts": "A press with the tools in the hand, and WorldHand.Step gives one of these",
+   "given": [
+    "WorldHand.Step"
+   ],
+   "loud": 3,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 0.3,
+   "refusals": [
+    "PickTooWeak",
+    "Protected"
+   ],
+   "files": [
+    {
+     "file": "dig-refused.wav",
+     "seconds": 0.19,
+     "peakDb": -12.0,
+     "lufs": -34.6,
+     "heardAfter": 0.001,
+     "bytes": 8442
+    }
+   ]
+  },
+  {
+   "name": "place-stone",
+   "starts": "A Block was put down: WorldGuest.Place gave None",
+   "given": [
+    "WorldGuest.Place"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "stone"
+   ],
+   "files": [
+    {
+     "file": "place-stone-1.wav",
+     "seconds": 0.149,
+     "peakDb": -16.8,
+     "lufs": -39.0,
+     "heardAfter": 0.045,
+     "bytes": 6600
+    },
+    {
+     "file": "place-stone-2.wav",
+     "seconds": 0.15,
+     "peakDb": -17.5,
+     "lufs": -39.0,
+     "heardAfter": 0.045,
+     "bytes": 6668
+    },
+    {
+     "file": "place-stone-3.wav",
+     "seconds": 0.151,
+     "peakDb": -18.1,
+     "lufs": -39.0,
+     "heardAfter": 0.018,
+     "bytes": 6692
+    }
+   ]
+  },
+  {
+   "name": "place-ore",
+   "starts": "A Block was put down: WorldGuest.Place gave None",
+   "given": [
+    "WorldGuest.Place"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "ore"
+   ],
+   "files": [
+    {
+     "file": "place-ore-1.wav",
+     "seconds": 0.166,
+     "peakDb": -18.3,
+     "lufs": -39.0,
+     "heardAfter": 0.046,
+     "bytes": 7378
+    },
+    {
+     "file": "place-ore-2.wav",
+     "seconds": 0.165,
+     "peakDb": -18.0,
+     "lufs": -39.0,
+     "heardAfter": 0.046,
+     "bytes": 7330
+    },
+    {
+     "file": "place-ore-3.wav",
+     "seconds": 0.167,
+     "peakDb": -18.6,
+     "lufs": -39.0,
+     "heardAfter": 0.02,
+     "bytes": 7390
+    }
+   ]
+  },
+  {
+   "name": "place-timber",
+   "starts": "A Block was put down: WorldGuest.Place gave None. Also for table, chair, door, bed, chest and Workbench, and when one is taken back",
+   "given": [
+    "WorldGuest.Place",
+    "WorldGuest.PutObject",
+    "WorldGuest.TakeObject"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "timber"
+   ],
+   "files": [
+    {
+     "file": "place-timber-1.wav",
+     "seconds": 0.17,
+     "peakDb": -18.6,
+     "lufs": -39.0,
+     "heardAfter": 0.045,
+     "bytes": 7546
+    },
+    {
+     "file": "place-timber-2.wav",
+     "seconds": 0.169,
+     "peakDb": -17.5,
+     "lufs": -39.0,
+     "heardAfter": 0.046,
+     "bytes": 7498
+    },
+    {
+     "file": "place-timber-3.wav",
+     "seconds": 0.168,
+     "peakDb": -16.7,
+     "lufs": -39.0,
+     "heardAfter": 0.046,
+     "bytes": 7466
+    }
+   ]
+  },
+  {
+   "name": "place-soil",
+   "starts": "A Block was put down: WorldGuest.Place gave None",
+   "given": [
+    "WorldGuest.Place"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "soil"
+   ],
+   "files": [
+    {
+     "file": "place-soil-1.wav",
+     "seconds": 0.14,
+     "peakDb": -18.1,
+     "lufs": -39.0,
+     "heardAfter": 0.038,
+     "bytes": 6230
+    },
+    {
+     "file": "place-soil-2.wav",
+     "seconds": 0.137,
+     "peakDb": -17.0,
+     "lufs": -39.0,
+     "heardAfter": 0.041,
+     "bytes": 6104
+    },
+    {
+     "file": "place-soil-3.wav",
+     "seconds": 0.138,
+     "peakDb": -19.3,
+     "lufs": -39.0,
+     "heardAfter": 0.036,
+     "bytes": 6144
+    }
+   ]
+  },
+  {
+   "name": "place-loose",
+   "starts": "A Block was put down: WorldGuest.Place gave None",
+   "given": [
+    "WorldGuest.Place"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 3,
+   "notAgainWithin": 0.1,
+   "groups": [
+    "loose"
+   ],
+   "files": [
+    {
+     "file": "place-loose-1.wav",
+     "seconds": 0.16,
+     "peakDb": -21.1,
+     "lufs": -39.2,
+     "heardAfter": 0.015,
+     "bytes": 7108
+    },
+    {
+     "file": "place-loose-2.wav",
+     "seconds": 0.16,
+     "peakDb": -20.9,
+     "lufs": -39.1,
+     "heardAfter": 0.015,
+     "bytes": 7080
+    },
+    {
+     "file": "place-loose-3.wav",
+     "seconds": 0.16,
+     "peakDb": -21.2,
+     "lufs": -39.1,
+     "heardAfter": 0.014,
+     "bytes": 7086
+    }
+   ]
+  },
+  {
+   "name": "tree-falls",
+   "starts": "WorldGuest.Gather took a tree. The blows before it are dig-timber-hit",
+   "given": [
+    "WorldGuest.Gather"
+   ],
+   "loud": 4,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "tree-falls.wav",
+     "seconds": 1.029,
+     "peakDb": -17.2,
+     "lufs": -29.6,
+     "heardAfter": 0.004,
+     "bytes": 45428
+    }
+   ]
+  },
+  {
+   "name": "loose-trickle",
+   "starts": "Loose ground lost what held it: its half second of dust begins. Once for all that comes down together",
+   "given": [
+    "LooseFalls.Warning"
+   ],
+   "loud": 4,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.3,
+   "files": [
+    {
+     "file": "loose-trickle.wav",
+     "seconds": 0.474,
+     "peakDb": -17.4,
+     "lufs": -35.0,
+     "heardAfter": 0.211,
+     "bytes": 20958
+    }
+   ]
+  },
+  {
+   "name": "loose-lands",
+   "starts": "It has landed. Once for all that lands together",
+   "given": [
+    "LooseFalls.Step"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "loose-lands-1.wav",
+     "seconds": 0.325,
+     "peakDb": -15.3,
+     "lufs": -33.0,
+     "heardAfter": 0.001,
+     "bytes": 14378
+    },
+    {
+     "file": "loose-lands-2.wav",
+     "seconds": 0.296,
+     "peakDb": -14.4,
+     "lufs": -33.0,
+     "heardAfter": 0.001,
+     "bytes": 13080
+    },
+    {
+     "file": "loose-lands-3.wav",
+     "seconds": 0.325,
+     "peakDb": -13.0,
+     "lufs": -33.0,
+     "heardAfter": 0.001,
+     "bytes": 14370
+    }
+   ]
+  },
+  {
+   "name": "lamp-on",
+   "starts": "A lamp was put down, or one that was dark burns now",
+   "given": [
+    "WorldGuest.PutObject"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "lamp-on.wav",
+     "seconds": 0.322,
+     "peakDb": -18.3,
+     "lufs": -37.0,
+     "heardAfter": 0.001,
+     "bytes": 14232
+    }
+   ]
+  },
+  {
+   "name": "lamp-off",
+   "starts": "A lamp was taken back",
+   "given": [
+    "WorldGuest.TakeObject"
+   ],
+   "loud": 2,
+   "friend": true,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "lamp-off.wav",
+     "seconds": 0.227,
+     "peakDb": -20.2,
+     "lufs": -39.0,
+     "heardAfter": 0.121,
+     "bytes": 10066
+    }
+   ]
+  },
+  {
+   "name": "pickup",
+   "starts": "A thing left WorldGuest.Loose and is in your bag. At most 4 in any one second, the rest are silent",
+   "given": [
+    "WorldGuest.Loose"
+   ],
+   "loud": 2,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 4,
+   "notAgainWithin": 0.06,
+   "mostInASecond": 4,
+   "files": [
+    {
+     "file": "pickup-1.wav",
+     "seconds": 0.093,
+     "peakDb": -21.2,
+     "lufs": -41.0,
+     "heardAfter": 0.001,
+     "bytes": 4162
+    },
+    {
+     "file": "pickup-2.wav",
+     "seconds": 0.094,
+     "peakDb": -21.8,
+     "lufs": -41.0,
+     "heardAfter": 0.002,
+     "bytes": 4170
+    },
+    {
+     "file": "pickup-3.wav",
+     "seconds": 0.094,
+     "peakDb": -21.7,
+     "lufs": -41.0,
+     "heardAfter": 0.002,
+     "bytes": 4178
+    },
+    {
+     "file": "pickup-4.wav",
+     "seconds": 0.094,
+     "peakDb": -21.3,
+     "lufs": -41.0,
+     "heardAfter": 0.002,
+     "bytes": 4168
+    }
+   ]
+  },
+  {
+   "name": "bar-choose",
+   "starts": "WorldHand.Held changed",
+   "given": [
+    "WorldHand.Held"
+   ],
+   "loud": 1,
+   "friend": false,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 0.05,
+   "files": [
+    {
+     "file": "bar-choose.wav",
+     "seconds": 0.031,
+     "peakDb": -25.9,
+     "lufs": -51.0,
+     "heardAfter": 0.001,
+     "bytes": 1396
+    }
+   ]
+  },
+  {
+   "name": "refused",
+   "starts": "The line on the screen says no: WorldHand.Step or PickingUp.Step gives one of these, or WorldGuest.HostRefused says it. Not where dig-refused plays",
+   "given": [
+    "WorldHand.Step",
+    "PickingUp.Step",
+    "WorldGuest.HostRefused"
+   ],
+   "loud": 3,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 0.4,
+   "refusals": [
+    "TooFar",
+    "Protected",
+    "Taken",
+    "NothingToHoldOn",
+    "SomebodyThere",
+    "CannotBePlaced",
+    "Changed",
+    "NotEmpty",
+    "NotInTheBag",
+    "NoRoom",
+    "TakenAlready",
+    "WallThere"
+   ],
+   "files": [
+    {
+     "file": "refused.wav",
+     "seconds": 0.24,
+     "peakDb": -17.6,
+     "lufs": -34.0,
+     "heardAfter": 0.002,
+     "bytes": 10638
+    }
+   ]
+  },
+  {
+   "name": "tether-hold",
+   "starts": "ThreadHand.Step gives TookHold",
+   "given": [
+    "ThreadEvent.TookHold"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "tether-hold.wav",
+     "seconds": 0.386,
+     "peakDb": -18.9,
+     "lufs": -35.0,
+     "heardAfter": 0.002,
+     "bytes": 17048
+    }
+   ]
+  },
+  {
+   "name": "tether-let-go",
+   "starts": "ThreadHand.Step gives one of these. With Jumped and Dashed it plays together with jump or dash",
+   "given": [
+    "ThreadEvent.LetGo",
+    "ThreadEvent.Lost",
+    "ThreadEvent.Jumped",
+    "ThreadEvent.Dashed",
+    "ThreadEvent.Stopped",
+    "ThreadEvent.Tapped"
+   ],
+   "loud": 3,
+   "friend": true,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 2,
+   "notAgainWithin": 0.1,
+   "files": [
+    {
+     "file": "tether-let-go.wav",
+     "seconds": 0.227,
+     "peakDb": -20.7,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 10074
+    }
+   ]
+  },
+  {
+   "name": "tether-refused",
+   "starts": "ThreadHand.Step gives Refused and ThreadHand.Refusal is one of these. Silent at NothingThere: a press into the air is no mistake",
+   "given": [
+    "ThreadEvent.Refused"
+   ],
+   "loud": 2,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 0.2,
+   "threadRefusals": [
+    "DoesNotHold",
+    "Loose",
+    "TooFar",
+    "Covered"
+   ],
+   "files": [
+    {
+     "file": "tether-refused.wav",
+     "seconds": 0.124,
+     "peakDb": -17.5,
+     "lufs": -39.0,
+     "heardAfter": 0.001,
+     "bytes": 5516
+    }
+   ]
+  },
+  {
+   "name": "tether-friend",
+   "starts": "A friend's thread takes hold of you, as in the game today",
+   "given": [],
+   "loud": 5,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 0.3,
+   "files": [
+    {
+     "file": "tether-friend.wav",
+     "seconds": 0.848,
+     "peakDb": -11.9,
+     "lufs": -22.3,
+     "heardAfter": 0.002,
+     "bytes": 37424
+    }
+   ]
+  },
+  {
+   "name": "lamp-touched",
+   "starts": "You will wake here from now on: LastLamps.Touch gave true for you. Not again for the same lamp",
+   "given": [
+    "LastLamps.Touch"
+   ],
+   "loud": 4,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 1.0,
+   "files": [
+    {
+     "file": "lamp-touched.wav",
+     "seconds": 0.835,
+     "peakDb": -12.8,
+     "lufs": -32.1,
+     "heardAfter": 0.001,
+     "bytes": 36878
+    }
+   ]
+  },
+  {
+   "name": "room-counts",
+   "starts": "You look at a door's card, and RoomReport.IsRoom is true in the first answer or becomes true",
+   "given": [
+    "WorldGuest.DoorSays",
+    "RoomReport.IsRoom"
+   ],
+   "loud": 4,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 1.0,
+   "files": [
+    {
+     "file": "room-counts.wav",
+     "seconds": 1.232,
+     "peakDb": -20.5,
+     "lufs": -31.6,
+     "heardAfter": 0.001,
+     "bytes": 54362
+    }
+   ]
+  },
+  {
+   "name": "room-draught",
+   "starts": "The same, and IsRoom is false in the first answer or becomes false. Not at each change in between",
+   "given": [
+    "WorldGuest.DoorSays",
+    "RoomReport.IsRoom"
+   ],
+   "loud": 2,
+   "friend": false,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "atOnce": 1,
+   "notAgainWithin": 1.0,
+   "files": [
+    {
+     "file": "room-draught.wav",
+     "seconds": 0.684,
+     "peakDb": -28.7,
+     "lufs": -37.8,
+     "heardAfter": 0.099,
+     "bytes": 30192
+    }
+   ]
+  }
+ ]
+}
