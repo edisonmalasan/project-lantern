@@ -35,12 +35,12 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatIsInViewAndALittleRoundItIsMade()
         {
-            // The view reaches from 40 to 56 across and 44 to 52 up, and 8 Blocks further: 32 to 64, 36 to 60.
-            Look(48, 48);
+            // The view reaches from 44 to 60 across and 44 to 52 up, and 8 Blocks further: 36 to 68, 36 to 60.
+            Look(52, 48);
             CollectionAssert.AreEquivalent(new[] { At(1, 1), At(2, 1) }, draw);
             CollectionAssert.IsEmpty(free);
             CollectionAssert.AreEquivalent(draw, views.Made);
-            Look(48, 48);
+            Look(52, 48);
             CollectionAssert.IsEmpty(draw);
         }
 

@@ -389,16 +389,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void NoChunkOfBlocksOrWallsNeedsMoreCornersThanASmallMeshHas()
+        public void NoLayerOfAChunkNeedsMoreCornersThanASmallMeshHas()
         {
             var painter = new ChunkPainter(PlainLook.Read(Sheets.Read(OfTheGame)), world, objects);
             // The dearest Block is loose rubble with air all round it, and the dearest wall one of timber.
-            for (int y = 0; y < 32; y++)
-                for (int x = 0; x < 32; x++)
+            for (int y = 32; y < 64; y++)
+                for (int x = 32; x < 64; x++)
                     Set(x, y, (x + y) % 2 == 0 ? BlockKind.Rubble : BlockKind.None, wall: WallKind.BuiltTimber);
             var into = new ChunkShapes();
-            painter.Paint(new Chunk(0, 0), into);
-            Assert.AreEqual((0, 0), (into.Blocks.Sum(one => one.Corners), into.Walls.Sum(one => one.Corners)));
+            painter.Paint(new Chunk(1, 1), into);
+            // 512 Blocks of 12 shapes, and 512 walls of 3.
+            Assert.AreEqual((512 * 12 * 4, 512 * 3 * 4), (into.Blocks.Sum(one => one.Corners), into.Walls.Sum(one => one.Corners)));
+
+            // The dearest object for its room is a lamp.
+            for (int y = 32; y < 64; y++)
+                for (int x = 32; x < 64; x++)
+                {
+                    Set(x, y, BlockKind.None);
+                    objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(x, y)));
+                }
+            painter.Paint(new Chunk(1, 1), into);
+            Assert.AreEqual(1024 * 60, into.Front.Sum(one => one.Corners));
         }
     }
 }
