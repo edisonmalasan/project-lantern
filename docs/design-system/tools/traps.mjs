@@ -4,7 +4,7 @@
 //   node docs/design-system/tools/traps.mjs picture    pictures/traps.png: at true size, in time with their sounds, by day, in the dark and without colour
 // Numbers: docs/sandbox/step-3-numbers.md, 3C. How the parts go together: docs/design-system/traps.md.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blend, clamp, curve, hash, light, mix } from '../../sandbox/look/brush.mjs';
 import { PALE } from '../../sandbox/look/cave.mjs';
@@ -105,17 +105,25 @@ export function moment(t) {
   if (t < 0 || t >= 3.75 - 0.09) return { name: 'pin-organ-ready', turned: 0, hot: false, pins: [] }; if (t < 0.6) return { name: `pin-organ-warning-${clicks + 1}`, light: true, turned, hot: true, pins };
   const left = Math.min(5, 1 + Math.floor((t - 0.6) / 0.1 + 1e-6)), back = Math.floor((t - 1.75 - 0.15) / 0.34 + 1); if (t < 1.2) return { name: `pin-organ-fires-${left}`, light: left < 5, turned, hot: t < 1.05, pins }; return { name: `pin-organ-rests-${Math.max(0, Math.min(4, back))}`, turned: 0, hot: false, pins };
 }
+/** Puts both traps into a Scene of step 1, as the game will: by moment() and the places in traps.md. */
+export function onScene(s) {
+  const put = (name, x, y, o) => s.piece('../../../design-system/art/first-world/traps', name, x, y, o); return {
+    machine(x, foot, t) { const m = moment(t); put(m.name, x, foot); if (m.light) put(m.name + '-light', x, foot, { own: true }); put('pin-organ-key' + (m.hot ? '-turns' : ''), x + KEY[0], foot - KEY[1], { own: m.hot, turn: m.turned }); },
+    flying(x, foot, m, most = 99) { for (const q of m.pins) if (q.far < most) put('pin', x + 0.5 + q.far, foot - q.up, { own: true }); },
+    upright(x, foot, long) { put('trip-thread-stake', x, foot - 0.5); for (let k = 0; k < long; k++) put(`trip-thread-line-${k % 2 + 1}`, x, foot - 0.5 - k, { turn: -90 }); put('trip-thread-nail', x, foot - 0.5 - long); }
+  };
+}
 async function picture() {
   const { Scene, lamp } = await import('../../sandbox/look/step-1/scene.mjs'), { writePng, screen } = await import('../../sandbox/look/step-1/canvas.mjs'), { write } = await import('../../sandbox/look/words.mjs'), { drawn } = await import('./drawn.mjs'), { Picture } = await import('./painted.mjs'), { createRequire } = await import('node:module'), load = createRequire(import.meta.url), Mask = load(join(base, 'art/mask-art.js')), Bell = load(join(base, 'art/bell-art.js'));
   const B = 80, T = '../../../design-system/art/first-world/traps', n = 25, solid = '#'.repeat(n), air = '.'.repeat(n), rows = [solid, air, air, solid, air, air, solid, air, air, solid, air, air, air, air, solid];
   const s = new Scene(rows, { lamps: [...[1, 5, 9, 13, 17, 21, 24].map(x => lamp(x + 0.5, 1.2, 5)), ...[2, 8, 14, 20].map(x => lamp(x + 0.5, 11, 7))] }), put = (name, x, y, o) => s.piece(T, name, x, y, o), words = [];
-  const machine = (x, foot, t) => { const m = moment(t); put(m.name, x, foot); if (m.light) put(m.name + '-light', x, foot, { own: true }); put('pin-organ-key' + (m.hot ? '-turns' : ''), x + KEY[0], foot - KEY[1], { own: m.hot, turn: m.turned }); return m; }, flying = (x, foot, m, most = 99) => { for (const q of m.pins) if (q.far < most) put('pin', x + 0.5 + q.far, foot - q.up, { own: true }); };
+  const { machine, flying, upright } = onScene(s);
   const layer = (svg, x, y) => { const w = 12 * B, h = 4 * B, q = drawn(svg, w, h, { x: 0, y: 0, scale: B / 100 }); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const a = q.p[(j * w + i) * 4 + 3], X = i + Math.round(x * B), Y = j + Math.round(y * B); if (a > 0.003 && X < s.wide && Y < s.high) s.put(Y * s.wide + X, [0, 1, 2].map(k => q.p[(j * w + i) * 4 + k] / a), a); } };
   const TIMES = [[-1, 'at rest'], [0.01, '0.00 first click'], [0.14, '0.12'], [0.26, '0.24'], [0.4, '0.36'], [0.52, '0.48 last click'], [0.62, '0.60 first pin'], [0.82, '0.80'], [1.01, '1.00 last pin'], [2.7, 'three are back']];
   for (const [y, light] of [[3, 1], [6, 0]]) TIMES.forEach(([t, say], k) => { const x = 1.2 + k * 2.45; flying(x, y, moment(t), 1.2); machine(x, y, t); if (light) words.push([x * 77, 238, say, 14, '#f3ead2', true]); });
   // How it lies in the World: an upright thread between two Platforms' height and floor, set off 0.95 s ago, then a level one, one that was just touched, and a player's own thread.
-  const foot = 14; const upright = x => { put('trip-thread-stake', x, foot - 0.5); for (let k = 0; k < 2; k++) put(`trip-thread-line-${k % 2 + 1}`, x, foot - 0.5 - k, { turn: -90 }); put('trip-thread-nail', x, foot - 2.5); };
-  upright(8.5); put('trap-glint', 8.5, foot - 1.6, { own: true, turn: -90 }); flying(1.3, foot, moment(1.02)); machine(1.3, foot, 1.02);
+  const foot = 14;
+  upright(8.5, foot, 2); put('trap-glint', 8.5, foot - 1.6, { own: true, turn: -90 }); flying(1.3, foot, moment(1.02)); machine(1.3, foot, 1.02);
   for (const x of [11.5, 15.5]) put('trip-thread-stake', x, foot - 0.5); for (let k = 0; k < 4; k++) put(`trip-thread-line-${k % 2 + 1}`, 11.5 + k, foot - 0.5); put('trap-glint', 12.6, foot - 0.5, { own: true });
   for (const x of [16.6, 19.4]) { put('trip-thread-stake', x, foot - 0.5); put('trip-thread-loose', x, foot - 0.5); }
   const who = 'wick', pose = Mask.POSE.stand ?? Object.values(Mask.POSE)[0], man = (x, w) => Mask.spirit({ who: w, pose, x, y: 400, scale: 0.8, time: 0.3 }); layer(man(130, who), 9, 10); const S = { who: 'reed', pose, x: 270, y: 400, scale: 0.8, time: 0.3 }, [hx, hy] = Mask.handIn(S); layer(Mask.spirit(S) + Bell.thread(hx, hy, 480, 60, { time: 0.4 }), 19.7, 10);
@@ -126,4 +134,4 @@ async function picture() {
   words.push([16, 26, 'Pin organ, seconds after somebody set it off, by lamplight', 17, '#f3ead2'], [16, 257, 'The same in the dark: key and tips shine by themselves', 17, '#f3ead2'], [16, 488, 'The same without colour', 17, '#f3ead2'], [16, 719, 'In the World: the last pin has just left. All five are in the air, 1.6 Blocks apart', 17, '#f3ead2'], [8.5 * 77, 1092, 'Trip thread, upright, with its glint', 14, '#f3ead2', true], [13.5 * 77, 1092, 'level', 14, '#f3ead2', true], [18 * 77, 1092, 'just touched', 14, '#f3ead2', true], [23 * 77, 1092, "a player's thread", 14, '#f3ead2', true], [16, 1122, 'True size, 77 pixels for a Block. By a script, with the light rules of the game. Made outside Unity.', 15, '#c8d4d6']);
   const out = join(base, 'pictures/traps.png'); write(raw, out, words); say(out);
 }
-const what = process.argv[2]; if (!what) make(); else if (what === 'check') await check(); else if (what === 'picture') await picture(); else say('nothing, check or picture');
+const main = process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase(), what = process.argv[2]; if (!main); else if (!what) make(); else if (what === 'check') await check(); else if (what === 'picture') await picture(); else say('nothing, check or picture');

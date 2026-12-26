@@ -4,7 +4,7 @@
 //   node docs/design-system/tools/turf.mjs picture    pictures/soil-and-turf.png: put together from the sheets by the rules, on the painted earth
 // How they go together: docs/design-system/turf.md. The greens are those of the passed Meadow (meadow-together.mjs, turf).
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clamp, hash, light, mix } from '../../sandbox/look/brush.mjs';
 import { Canvas, LIFT, sheet } from '../../sandbox/look/step-1/canvas.mjs';
@@ -52,16 +52,23 @@ async function check() {
     const n = colours(p), wrong = rim || high > HIGHEST + 0.01 && !slope || open || n.least < 8; if (wrong) bad++; say(wrong ? 'BAD' : 'ok ', q.name.padEnd(18), `${q.width} x ${q.height}`, `highest ${high.toFixed(2)}`, `nearest to a danger ${n.least.toFixed(1)} (${n.of})`, rim ? rim + ' at the rim' : '', open ? open + ' open' : ''); }
   if (bad) process.exitCode = 1; say(bad ? bad + ' wrong' : `all ok: closed at every join, never more than ${HIGHEST} above the line one walks on`);
 }
+/** Lays the turf on the soil (letter e) of a Scene of step 1, by the rules in turf.md. bare: where somebody dug. */
+export function lay(s, text, slopes = [], bare = () => false) {
+  const wide = text[0].length, solid = (x, y) => /[a-z#]/.test(text[y]?.[Math.max(0, Math.min(wide - 1, x))] ?? '#'), put = (name, x, y) => s.piece('../../../design-system/art/first-world/turf', name, x + 0.5, y + 0.5, { brown: true });
+  text.forEach((r, y) => [...r].forEach((k, x) => {
+    if (k !== 'e' || bare(x, y) || Array.from({ length: y }, (_, j) => text[j][x]).some(q => q !== '~')) return; const cut = slopes.find(q => q[0] === x && q[1] === y), look = (n, most) => 1 + Math.floor(most * hash(x * 2 + n, y, 672)); if (cut) { put('turf-slope-' + cut[2], x, y); return; }
+    for (const [n, q, dx] of [[0, 'tl', -1], [1, 'tr', 1]]) { const beside = solid(x + dx, y); put(`turf-${q}-${beside ? 'level' : 'outer'}-${look(n, beside ? 4 : 3)}`, x, y); }
+  }));
+}
 /** Puts a piece of ground together from the sheets, by the rules in turf.md. */
 async function picture() {
-  const { Scene, lamp } = await import('../../sandbox/look/step-1/scene.mjs'), { writePng, screen } = await import('../../sandbox/look/step-1/canvas.mjs'), { write } = await import('../../sandbox/look/words.mjs'), { Picture } = await import('./painted.mjs'), T = '../../../design-system/art/first-world/turf', B = 80;
+  const { Scene, lamp } = await import('../../sandbox/look/step-1/scene.mjs'), { writePng, screen } = await import('../../sandbox/look/step-1/canvas.mjs'), { write } = await import('../../sandbox/look/words.mjs'), { Picture } = await import('./painted.mjs'), B = 80;
   const rows = ['~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~eeeee~~~~~~~~~', 'eee~~~~~e~eeeeeee~~e~~eee', 'eeee...eeeeeee...eee##eee', 'eeee.eeee..eee.eeee##eeee', 'eeeeeeeee.eeeeeeeeeeeeeee'], slopes = [[3, 3, 'bl'], [7, 3, 'br'], [10, 2, 'br'], [16, 2, 'bl']];
   // Slopes are ground too: the letter stands in the map.
-  const map = rows.map(r => [...r]); for (const [x, y] of slopes) map[y][x] = 'e'; map[4][4] = map[4][5] = map[4][6] = map[5][4] = '~'; const text = map.map(r => r.join('')), solid = (x, y) => /[a-z#]/.test(text[y]?.[Math.max(0, Math.min(24, x))] ?? '#');
-  const one = (day, lamps, view) => { const s = new Scene(text, { day, lamps, slopes, view }), put = (name, x, y) => s.piece(T, name, x + 0.5, y + 0.5, { brown: true });
-    text.forEach((r, y) => [...r].forEach((k, x) => { if (k !== 'e' || Array.from({ length: y }, (_, j) => text[j][x]).some(q => q !== '~')) return; if (x >= 4 && x <= 6 && y > 3) return; const cut = slopes.find(q => q[0] === x && q[1] === y), look = (n, most) => 1 + Math.floor(most * hash(x * 2 + n, y, 672)); if (cut) { put('turf-slope-' + cut[2], x, y); return; } for (const [n, q, dx] of [[0, 'tl', -1], [1, 'tr', 1]]) { const beside = solid(x + dx, y); put(`turf-${q}-${beside ? 'level' : 'outer'}-${look(n, beside ? 4 : 3)}`, x, y); } })); return s; };
+  const map = rows.map(r => [...r]); for (const [x, y] of slopes) map[y][x] = 'e'; map[4][4] = map[4][5] = map[4][6] = map[5][4] = '~'; const text = map.map(r => r.join(''));
+  const one = (day, lamps, view) => { const s = new Scene(text, { day, lamps, slopes, view }); lay(s, text, slopes, (x, y) => x >= 4 && x <= 6 && y > 3); return s; };
   const sky = (a, b) => { const [p, q] = [light(a), light(b)]; return (x, y, o) => { const t = clamp(y / 6); for (let k = 0; k < 3; k++) o[k] = mix(p[k], q[k], t); }; }, day = one('bright', [], sky('#8cc0d0', '#e6ecca')), dim = one('dim', [lamp(12.5, 1.5, 11)], sky('#1b3e5e', '#3d7490')), wide = day.wide, high = day.high * 2, all = new Float32Array(wide * high * 3); all.set(day.rgb, 0); all.set(dim.rgb, day.rgb.length);
   const raw = join(process.env.TEMP ?? '/tmp', 'soil.png'); writePng(raw, screen(all, wide, high), 1); const q = Picture.open(raw).smaller(0, 0, 1924, 1078, 77 / B), n = (await import('./hill-ram.mjs')).colours(q); say(`the whole picture, by day and by lamplight: nearest to a danger ${n.least.toFixed(1)} (${n.of})`); (await import('./sheet.mjs')).writePng(raw, q.bytes());
   const out = join(base, 'pictures/soil-and-turf.png'); write(raw, out, [[16, 14, 'Meadow soil by day: painted earth, cut by edge-soil, with turf over it. What was dug at the left stays bare.', 17, '#1b2a30'], [16, 553, 'In the Dim, with a lamp', 17, '#f3ead2'], [16, 1046, 'True size, 77 pixels for a Block. Put together from the sheets alone, by the rules of turf.md. Made outside Unity.', 15, '#f3ead2']]); say(out);
 }
-const what = process.argv[2]; if (!what) make(); else if (what === 'check') await check(); else if (what === 'picture') await picture(); else say('nothing, check or picture');
+const main = process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase(), what = process.argv[2]; if (!main); else if (!what) make(); else if (what === 'check') await check(); else if (what === 'picture') await picture(); else say('nothing, check or picture');
