@@ -37,6 +37,8 @@ jobs:
       - name: Fetch the pictures
         run: git lfs pull --include="game/Assets/Lantern/Resources/**"
       - name: Paint the scenes
+        env:
+          EDGE: google-chrome
         run: node docs/design-system/tools/look.mjs painted
       - uses: actions/upload-artifact@v4
         with:
