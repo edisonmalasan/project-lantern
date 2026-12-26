@@ -1,0 +1,543 @@
+# Lost Postman, 2T-1 (#96).
+
+[[break]]
+name = "he starts too near for a jump"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'keepsFrom: 9, keepsTo: 11'
+new = 'keepsFrom: 5, keepsTo: 11'
+
+[[break]]
+name = "he waits twelve Blocks away"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'keepsFrom: 9, keepsTo: 11'
+new = 'keepsFrom: 9, keepsTo: 12'
+
+[[break]]
+name = "he warns for too little time"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 4, warning: 0.6f, rest: 1.6f'
+new = 'speed: 4, warning: 0.4f, rest: 1.6f'
+
+[[break]]
+name = "he rests for only one second"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'warning: 0.6f, rest: 1.6f, restAfterWall: 1.6f'
+new = 'warning: 0.6f, rest: 1f, restAfterWall: 1.6f'
+
+[[break]]
+name = "a hit takes half as much"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'health: 70, hits: 4, hit: 34, width: 1,'
+new = 'health: 70, hits: 4, hit: 17, width: 1,'
+
+[[break]]
+name = "he sends two letters"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'shots: 3, degrees: 30, speed: 11'
+new = 'shots: 2, degrees: 30, speed: 11'
+
+[[break]]
+name = "the gap is too narrow at nine"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'degrees: 30, speed: 11, far: 12'
+new = 'degrees: 26, speed: 11, far: 12'
+
+[[break]]
+name = "the gap opens already at eight"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'degrees: 30, speed: 11, far: 12'
+new = 'degrees: 36, speed: 11, far: 12'
+
+[[break]]
+name = "the letters are too large for the Porch Light"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 11, far: 12, across: 0.4f'
+new = 'speed: 11, far: 12, across: 1f'
+
+[[break]]
+name = "the letters fly too slowly"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 11, far: 12, across: 0.4f'
+new = 'speed: 9, far: 12, across: 0.4f'
+
+[[break]]
+name = "a letter cannot reach eleven"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 11, far: 12, across: 0.4f'
+new = 'speed: 11, far: 10, across: 0.4f'
+
+[[break]]
+name = "one coin short"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'coins: 9, material: ItemKind.Stamp'
+new = 'coins: 8, material: ItemKind.Stamp'
+
+[[break]]
+name = "he leaves a button instead of a stamp"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'material: ItemKind.Stamp'
+new = 'material: ItemKind.Button'
+
+[[break]]
+name = "no map letter"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'second: ItemKind.MapLetter'
+new = 'second: ItemKind.None'
+
+[[break]]
+name = "the wrong bag drops"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'special: ItemKind.ReturnedPost'
+new = 'special: ItemKind.ButtonMice'
+
+[[break]]
+name = "Crumb can swap the map letter as a material"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Map letter", ItemGroup.Potion'
+new = '"Map letter", ItemGroup.Material'
+
+[[break]]
+name = "the map letters stack to 999"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Map letter", ItemGroup.Potion, 3, Some'
+new = '"Map letter", ItemGroup.Potion, 3, Many'
+
+[[break]]
+name = "Returned Post is Quiet"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = ' or ItemKind.ReturnedPost => Rarity.Chiming'
+new = ' => Rarity.Chiming'
+
+[[break]]
+name = "the fan names the middle letter for every hit"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shot = i;'
+new = 'shot = 1;'
+
+[[break]]
+name = "the first letter is a heavy blow"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'FirstLetter = 2'
+new = 'FirstLetter = 1'
+
+[[break]]
+name = "a Moth Lamp can name a letter"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'it.Kind != MobKind.LostPostman'
+new = 'it.Kind == MobKind.None'
+
+[[break]]
+name = "all three letters hurt the same player"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtBefore.Add(letter ? by.Whole : by)'
+new = 'HurtBefore.Add(by)'
+
+[[break]]
+name = "a letter hits as a heavy blow"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'when letter => danger.Mob.Hit'
+new = 'when letter => danger.Mob.HeavyHit'
+
+[[break]]
+name = "the Host forgets which letter hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'TellHurt(asked.Guest, by, hurts'
+new = 'TellHurt(asked.Guest, by.Whole, hurts'
+
+[[break]]
+name = "a fourth letter can be named"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'shot < Fan.Shots'
+new = 'shot <= Fan.Shots'
+
+[[break]]
+name = "a negative shot can be named"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'shot >= 0 && shot <'
+new = 'shot <'
+
+[[break]]
+name = "the whole throw can claim a hit without a letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'letter && !LostPostman.HasLetter(by.LetterShot)'
+new = 'letter && by.Part != 0 && !LostPostman.HasLetter(by.LetterShot)'
+
+[[break]]
+name = "the Host accepts a fourth letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'letter && !LostPostman.HasLetter(by.LetterShot)'
+new = 'letter && by.Part != 5 && !LostPostman.HasLetter(by.LetterShot)'
+
+[[break]]
+name = "he starts a throw five Blocks away"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'square >= Line.KeepsFrom * Line.KeepsFrom'
+new = 'square >= 25'
+
+[[break]]
+name = "he starts a throw beyond eleven"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'square <= Line.KeepsTo * Line.KeepsTo'
+new = 'square <= 144'
+
+[[break]]
+name = "the warning never begins"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = '&& attack.Start()'
+new = '&& attack.Phase == AttackPhase.Ready'
+
+[[break]]
+name = "letters leave where he has walked to"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'it.FromX, it.FromY'
+new = 'it.X, it.Y'
+
+[[break]]
+name = "he always throws level"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'it.AimX, it.AimY'
+new = 'it.AimX, it.FromY'
+
+[[break]]
+name = "letters come out before the throw"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = ' || it.Act != MobAct.Strikes'
+new = ''
+
+[[break]]
+name = "the Moth Lamp throws letters too"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = 'it.Kind != MobKind.LostPostman || '
+new = ''
+
+# 2T-2. Each letter of each throw, from the swing to the return and the end of the throw.
+
+[[break]]
+name = "two players can both bat the same letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "thrown != null && thrown.Free(shot)"
+new = "thrown != null && (thrown.Free(shot) || thrown.Decisions[shot].End == LetterEnd.Turned)"
+
+[[break]]
+name = "the wrong letter gets the decision"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "Decisions[shot] = (end, when, player);"
+new = "Decisions[0] = (end, when, player);"
+
+[[break]]
+name = "a blade takes a letter down without sending it back"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "if (action == LetterAction.Turned)"
+new = "if (action == LetterAction.Turned && use == -1)"
+
+[[break]]
+name = "a shot leaves a letter free"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "thrown.Decide(shot, LetterEnd.Down, clock, asked.Player);"
+new = "{ }"
+
+[[break]]
+name = "a turn is only told to its player"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "TellEverybody(message);"
+new = "asked.Guest.Send(message);"
+
+[[break]]
+name = "everybody hears the refusal"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "asked.Guest.Send(message);"
+new = "TellEverybody(message);"
+
+[[break]]
+name = "a late hit before a bat is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = " || struck < Decisions[shot].When"
+new = ""
+
+[[break]]
+name = "a hit after a bat still hurts"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "struck < Decisions[shot].When"
+new = "struck >= Decisions[shot].When"
+
+[[break]]
+name = "an unclaimed letter still hurts after closure"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "struck < Closes"
+new = "struck < Closes + 1"
+
+[[break]]
+name = "a closed throw still takes a swing"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "!Closed && Decisions[shot].End == LetterEnd.Free"
+new = "Decisions[shot].End == LetterEnd.Free"
+
+[[break]]
+name = "the throw closes a tenth early"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "by.Which + last + 0.5"
+new = "by.Which + last + 0.4"
+
+[[break]]
+name = "the throw closes a quarter second late"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "by.Which + last + 0.5"
+new = "by.Which + last + 0.75"
+
+[[break]]
+name = "the lowest letter is always on the left of the fan"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "fan.At(shot).Y < fan.At(lowest).Y"
+new = "shot < lowest"
+
+[[break]]
+name = "a wall does not bring closure forward"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "last = Math.Max(last, fan.FlewFor(shot));"
+new = "last = 12.0 / 11;"
+
+[[break]]
+name = "the lowest letter is laid each step"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "thrown.Closed = true;"
+new = "thrown.Closed = false;"
+
+[[break]]
+name = "no letter is laid"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "LetterLaid?.Invoke(by, lowest, x, y);"
+new = "_ = x + y;"
+
+[[break]]
+name = "a return is too slow"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "20 * passed"
+new = "16 * passed"
+
+[[break]]
+name = "a return is too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "20 * passed"
+new = "25 * passed"
+
+[[break]]
+name = "a returning letter goes through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "platformsStop: false) != null)"
+new = "platformsStop: false) != null && passed < 0)"
+
+[[break]]
+name = "the letter goes back only to his old place"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "sender.X - letter.X"
+new = "sender.FromX - letter.X"
+
+[[break]]
+name = "a batted letter takes only 34"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "letter.Player, 35, x"
+new = "letter.Player, 34, x"
+
+[[break]]
+name = "the batter does not take part"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35"
+new = "Hurt(HitTarget.Mob(letter.Mob), -1, 35"
+
+[[break]]
+name = "a batted letter gives Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x);"
+new = "Hurt(HitTarget.Mob(letter.Mob), letter.Player, 35, x); GiveLight(letter.Player, 1);"
+
+[[break]]
+name = "a joiner sees a letter that has hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = " || decision.End == LetterEnd.Hurt"
+new = ""
+
+[[break]]
+name = "a joiner hears the wrong batter"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "shot, decision.Player,"
+new = "shot, 0,"
+
+[[break]]
+name = "only the first letter of a swing counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "TellEverybody(message);"
+new = "{ TellEverybody(message); break; }"
+
+[[break]]
+name = "a letter that hit can be batted"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "thrown.Decide(by.LetterShot, LetterEnd.Hurt, clock, asked.Player);"
+new = "{ }"
+
+[[break]]
+name = "a refresh forgets who took the letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = " && !letters.ContainsKey(by))\n                    letters.Add(by, new LetterThrow(it));"
+new = ")\n                    letters[by] = new LetterThrow(it);"
+
+[[break]]
+name = "a new throw forgets the one before"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "letters.Add(by, new LetterThrow(it));"
+new = "{ letters.Clear(); letters.Add(by, new LetterThrow(it)); }"
+
+[[break]]
+name = "the swarm spends a stop on a turned letter"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = "? thrown.Free(shot) :"
+new = "? true :"
+
+[[break]]
+name = "the swarm leaves a stopped letter to bat"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = "thrown.Decide(shot, LetterEnd.Stopped, clock, asked.Player);"
+new = "{ }"
+
+[[break]]
+name = "a swarm without moths claims the letter"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = "&& Weapons.Swarms.Stop(asked.Player, clock);"
+new = "&& (thrown != null || Weapons.Swarms.Stop(asked.Player, clock));"
+
+[[break]]
+name = "a joiner hears nothing of the decisions"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "TellLetters(guest, mob);"
+new = "{ }"
+
+[[break]]
+name = "an interrupted use still bats"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep"
+new = "made.Refusal != HitRefusal.None || made.Arrived <= now - Keep"
+
+[[break]]
+name = "a refused use still bats"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep"
+new = "made.Stopped || made.Arrived <= now - Keep"
+
+[[break]]
+name = "a swing past its hit time bats"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "age > hits || "
+new = ""
+
+[[break]]
+name = "reach never matters for a bat"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "power.Reach * blow.Size + Beyond"
+new = "power.Reach * blow.Size + 50"
+
+[[break]]
+name = "a note never takes a letter down"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "!bats && weapon.Style != HandStyle.Once"
+new = "!bats"
+
+[[break]]
+name = "a shot turns the letter"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "power.Round + Beyond ? LetterAction.Down"
+new = "power.Round + Beyond ? LetterAction.Turned"
+
+[[break]]
+name = "the baton cannot bat"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = " || weapon.Style == HandStyle.Baton"
+new = ""
+
+[[break]]
+name = "Steel cannot bat"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = "weapon.Class == WeaponClass.Steel || "
+new = ""
+
+[[break]]
+name = "a Ghost sees the help"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = "state == LifeState.Stands && "
+new = ""
+
+[[break]]
+name = "no help before the throw"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = "warning || incoming"
+new = "incoming"
+
+[[break]]
+name = "no help after the warning"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = "warning || incoming"
+new = "warning"
+
+[[break]]
+name = "the help stays after the first bat"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = " && !battedThisNight"
+new = ""
+
+[[break]]
+name = "taking a letter does not come first"
+file = "game/Assets/Lantern/Rules/LostPostman.cs"
+old = " && !canTake"
+new = ""
+
+[[break]]
+name = "a blow clears only the last bit"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = "mask |= 1 << i;"
+new = "mask = 1 << i;"
+
+[[break]]
+name = "a letter already in the ground can be batted"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = " || !moth.Flies && age >= FlewFor(shot)"
+new = ""
+
+[[break]]
+name = "the player waits to see their bat"
+file = "game/Assets/Lantern/Rules/WorldGuest.Postman.cs"
+old = "PredictLetter?.Invoke"
+new = "LetterTurned?.Invoke"
+
+[[break]]
+name = "a swing names only the middle letter"
+file = "game/Assets/Lantern/Rules/WorldGuest.Postman.cs"
+old = "writer.Write((byte)mask);"
+new = "writer.Write((byte)2);"
+
+[[break]]
+name = "a bat uses request 62"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ReturnLetter = 61"
+new = "ReturnLetter = 62"
+
+[[break]]
+name = "the answer uses 143"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "LetterTurned = 142"
+new = "LetterTurned = 143"
+
+[[break]]
+name = "the hit window starts when he walks away"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = " && clock <= thrown.Closes + HurtsBehind"
+new = " && clock <= old.Which + HurtsBehind"
+
+[[break]]
+name = "a hit four seconds late still counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "clock - struck > HurtsBehind"
+new = "clock - struck > 4"
+
+[[break]]
+name = "a fast clock bats a letter past its range"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = " || age >= shape.Far / shape.Speed"
+new = ""

@@ -68,6 +68,7 @@ namespace Lantern.Rules
         StopWatching = 55,
         EscapeNoose = 56,
         UsePersonal = 58,
+        ReturnLetter = 61,
 
         // From the Host.
         Welcome = 64,
@@ -140,7 +141,8 @@ namespace Lantern.Rules
         Roller = 133,
         Jars = 134,
         Resident = 136,
-        Personal = 138
+        Personal = 138,
+        LetterTurned = 142
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -172,7 +174,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 45;
+        public const ushort Version = 48;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

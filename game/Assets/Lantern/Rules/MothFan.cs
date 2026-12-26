@@ -45,6 +45,19 @@ namespace Lantern.Rules
 
         public (float X, float Y) At(int moth) => (moths[moth].X, moths[moth].Y);
 
+        // The Host keeps the uninterrupted flight for delayed reports. A wall that changed since then
+        // must not change which part of the way this shot actually travelled.
+        internal double FlewFor(int shot) => moths[shot].Gone / shape.Speed;
+
+        internal Body? AtTime(int shot, double age)
+        {
+            Moth moth = moths[shot];
+            if (age < 0 || age >= shape.Far / shape.Speed || !moth.Flies && age >= FlewFor(shot))
+                return null;
+            float back = moth.Gone - (float)(age * shape.Speed);
+            return new Body(moth.X - back * moth.Right, moth.Y - back * moth.Up, shape.Across, shape.Across);
+        }
+
         public bool IsOver
         {
             get
@@ -68,8 +81,11 @@ namespace Lantern.Rules
                     continue;
                 float go = (float)Math.Min(shape.Speed * seconds, shape.Far - moth.Gone);
                 float x = moth.X + moth.Right * go, y = moth.Y + moth.Up * go;
-                if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false) != null)
+                if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false) is CellHit wall)
                 {
+                    moth.X = wall.X;
+                    moth.Y = wall.Y;
+                    moth.Gone += go * wall.Along;
                     moth.Flies = false;
                     continue;
                 }
@@ -84,8 +100,12 @@ namespace Lantern.Rules
         /// True when a moth hurts this player now: that moth is gone. One fan hurts a player once, so the others pass
         /// through them.
         /// </summary>
-        public bool Hurts(int player, Body body)
+        public bool Hurts(int player, Body body) => Hurts(player, body, out _);
+
+        /// <summary>Also gives the shot to name in HurtBy.Letter, or -1 if none hit.</summary>
+        public bool Hurts(int player, Body body, out int shot)
         {
+            shot = -1;
             if (hurt.Contains(player))
                 return false;
             for (int i = 0; i < moths.Length; i++)
@@ -93,6 +113,7 @@ namespace Lantern.Rules
                 {
                     moths[i].Flies = false;
                     hurt.Add(player);
+                    shot = i;
                     return true;
                 }
             return false;
@@ -122,13 +143,18 @@ namespace Lantern.Rules
         }
 
         /// <summary>A blow, a shot or a flame of a player: every moth it touches is gone. Gives how many.</summary>
-        public int Clear(Body area)
+        public int Clear(Body area) => Clear(area, out _);
+
+        /// <summary>Each bit names one shot taken out by this blow, for ReturnLetter.</summary>
+        public int Clear(Body area, out int mask)
         {
+            mask = 0;
             int cleared = 0;
             for (int i = 0; i < moths.Length; i++)
                 if (moths[i].Flies && area.Touches(moths[i].X, moths[i].Y, Radius))
                 {
                     moths[i].Flies = false;
+                    mask |= 1 << i;
                     cleared++;
                 }
             return cleared;

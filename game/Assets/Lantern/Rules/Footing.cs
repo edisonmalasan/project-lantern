@@ -58,6 +58,13 @@ namespace Lantern.Rules
         /// <summary>It fits, falls no deeper than that, and can go or dig on from there.</summary>
         public bool IsGood(Spot feet) => Fits(feet) && HasGround(feet) && CanGoOn(feet);
 
+        /// <summary>Whether what is right under these feet is known and holds them.</summary>
+        public bool CarriesAt(Spot feet)
+        {
+            var below = new Spot(feet.X, feet.Y - 1);
+            return !IsUnknown(below) && world[below].CarriesFeet;
+        }
+
         public bool HasGround(Spot feet)
         {
             for (int drop = 0; drop <= DeepestDrop; drop++)

@@ -304,8 +304,8 @@ new = 'Moth.Sight))'
 [[break]]
 name = "a moth ends at a solid Block"
 file = "game/Assets/Lantern/Rules/MothFan.cs"
-old = 'platformsStop: false) != null)'
-new = 'platformsStop: false) != null && world.Height < 0)'
+old = 'platformsStop: false) is CellHit wall)'
+new = 'platformsStop: false) is CellHit wall && world.Height < 0)'
 
 [[break]]
 name = "a Platform lets a moth through"

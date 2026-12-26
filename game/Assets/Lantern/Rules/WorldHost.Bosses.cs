@@ -235,7 +235,8 @@ namespace Lantern.Rules
                 TellObjects(chunk);
         }
 
-        private bool IsKept(Spot spot) => bosses.Values.Any(there => there.Now.Phase != BossPhase.Fighting && there.Keeps.Any(place => place.Contains(spot)));
+        private bool IsKept(Spot spot) => IsKeptByHome(spot)
+            || bosses.Values.Any(there => there.Now.Phase != BossPhase.Fighting && there.Keeps.Any(place => place.Contains(spot)));
 
         private bool IsLent(Spot spot) => lasting.Grounds.Values.Any(ground => ground.IsLent(spot));
 
