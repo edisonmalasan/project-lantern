@@ -271,7 +271,7 @@ Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by 
 | buried | 4 stones, 4 roots, 3 crumbs, boot | middle; top of a root | Nothing; the scene puts them into the soil's shade |
 | clouds, far, middle, hedges | 5, 4, 4, 8 | clouds in the middle, hills at the lower left corner, trees and hedges at the foot | Paler and softer with distance; flat lower edges of clouds faded |
 | mill | house, sails | foot; hub, and `hub` on the house | As the middle hills |
-| earth, stone | one filling each for 16 × 16 Blocks | none, fixed in the World | Closed with 94 pixels of overlap; earth a little calmer, the stones clearer |
+| earth, stone | one filling each for 16 × 16 Blocks | none, fixed in the World | Closed with 94 pixels of overlap; earth a little calmer. Stones are told from moss by hue: flat cool faces, a dark crevice round each, dark moss. Their join winds through the moss, so no stone is melted into another |
 
 ### How it goes together
 
@@ -288,6 +288,8 @@ Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by 
 
 - **Height over the walking line:** grass 0.22 of a Block at most, flowers 0.27. The limit is 0.3.
 - **Oaks:** trunk pieces meet to a pixel, no join lets light through, and the ends of the fork stay covered in all three trees.
+- **Steps:** the turf reaches 6 pixels over the shoulder (limit 9), and no blade or vine is cut off flat.
+- **Film:** every far layer reaches past both ends of the view, with 15 pixels to spare at the tightest place, and the player's last picture leads into the first by 1.23 of the largest usual step (limit 1.3).
 - **Danger colours:** 12 pictures of the film, nearest 9.54 (Snare), also round the player. The limit is 8.
 
 ### Memory, calculated and not measured
@@ -313,10 +315,8 @@ Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by 
 
 ### Open questions
 
-- **Crumb's stall has no painting.** The one shown is a stand-in drawn by code, and so is its bread. *Producer: is it to be painted?*
-- **Flowers** are 0.27 of a Block high, for the limit of 0.3. The verdict above had them at 36 to 43 pixels, about half a Block. High grass, hazel and oaks do stand higher, but behind the walking line. *Art Director: are the small flowers enough?*
-- **Roots in the earth** are at 17% and not 12%: at 12% the turf hides them. *Art Director.*
-- **The light formula alone leaves plants too bright at night.** Is the extra cooling built into the shader or into the plants' own colour? *Lead Programmer.*
+- **Crumb's stall has no painting.** The one shown is a stand-in drawn by code, and so is its bread. *Decided: it is the first to be painted, once images can be made again.*
+- **Decided by the Art Director, below:** flowers stay at 0.27 of a Block, roots at 17%, and the extra cooling of plants at night belongs to the light of the night, not to the plants' own colours.
 - **Trunks:** does the game put them together itself, with the clipped neck, or should the script give it three finished trunks? I would take finished ones. *Lead Programmer.*
 - **The turf** is drawn in the script. How fast Unity draws it after each dug Block is still not measured. *Lead Programmer.*
 
@@ -347,6 +347,13 @@ Judged on `art/meadow-together` (`5d989ea1`) at full 1920 × 1080, 1:1 zoomed cr
 2. **Roots at 17%:** **approved.** At 17% the root tips clear the overhanging turf and fade naturally into the soil shade without reading as pickups.
 3. **Turned yellow flower 15% duller:** **approved.** Matches the front yellow flower and keeps both safely away from Snare.
 4. **Extra cooling on plants away from lamps at night:** **approved.** Matches the approved night trial; keep this in the night lighting/shader pass rather than darkening the daylight sprite colours.
+
+#### The Artist's changes after this verdict (2026-12-26, not judged yet)
+
+All fixes below are done, and `check` now measures the faults that numbers can show: before the change it failed for both steps, for the hedges (45 pixels short on the left) and for the loop (3.41 of the largest usual step).
+
+- **One thing done differently:** blurring at a radius of 2 to 3 alone did not part stones from moss, for they are nearly equally light. Their hue does it cleanly.
+- **Moved:** the boot, five pebbles and a crumb, which lay on or against the field stone, now lie in the earth.
 
 #### Required script fixes before re-check (no new paintings needed)
 

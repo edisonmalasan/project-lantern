@@ -1,6 +1,6 @@
 // What style.md ("The 14 Meadow paintings") asks a script to change on each painted sheet, done to the cut pieces by cut.mjs. The paintings themselves stay as they are.
 // L is the lightness of OKLab, 0 to 1. at: where the upper left corner of the piece lies on the painting.
-import { clamp, copy, lab, smooth, unlab } from '../../tools/painted.mjs';
+import { Picture, clamp, copy, lab, smooth, unlab } from '../../tools/painted.mjs';
 import { soft } from '../../tools/drawn.mjs';
 
 /** Gives every pixel another colour. to(L, a, b, x, y, i) → [L, a, b], x and y on the painting. */
@@ -80,12 +80,34 @@ const clouds = (q, name, at) => {
 const calmer = (mean, left, a, b) => (q, name, at) => { let s = 0, m = 0; each(q, at, (L, A, B) => { s += L; m++; return [L, A, B]; }); s /= m; each(q, at, (L, A, B) => [mean + (L - s) * left, A * a, B * b]); };
 const mill = (q, name, at) => each(q, at, L => [.50 + (L - .85) * .34, -.034, .004]);
 
-/** After closing: broad joined shade over several stones, and less of the strokes that slant. It repeats with the filling. */
+const MOSS = [-.013, -.007], stony = (q, i) => smooth(...MOSS, lab(q.p[i], q.p[i + 1], q.p[i + 2])[1]); // Moss lies at -0.020 from green to red, stone at -0.001.
+/** Closes the stones at all four sides. Fading one end into the other would melt two stones into one, so the join winds through the moss between them. much: how many pixels the ends lie over each other. */
+export function joined(q, much) {
+  const turned = q => { const t = new Picture(q.h, q.w); for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) for (let k = 0; k < 4; k++) t.p[(x * q.h + y) * 4 + k] = q.p[(y * q.w + x) * 4 + k]; return t; };
+  /** Lays the right end over the left one. round: the join must end where it began. */
+  const side = (q, round) => {
+    const w = q.w - much, h = q.h, near = soft(copy(q), 5), cost = new Float32Array(much * h); for (let y = 0; y < h; y++) for (let x = 0; x < much; x++) { const a = (y * q.w + x) * 4, b = a + w * 4, A = stony(near, a), B = stony(near, b); cost[y * much + x] = .02 + A + B + 3 * Math.abs(near.p[a + 1] - near.p[b + 1]) + (x < 4 || x > much - 5 ? 9 : 0); }
+    let best = [1e9]; for (let from = round ? 4 : -1; from < (round ? much - 4 : 0); from += 3) {
+      let row = Float32Array.from({ length: much }, (_, x) => from < 0 || x === from ? cost[x] : 1e9); const way = new Int8Array(much * h);
+      for (let y = 1; y < h; y++) { const next = new Float32Array(much); for (let x = 0; x < much; x++) { let m = 1e9; for (let d = -1; d <= 1; d++) if (row[x + d] < m) { m = row[x + d]; way[y * much + x] = d; } next[x] = m + cost[y * much + x]; } row = next; }
+      let end = from; if (from < 0) for (let x = end = 0; x < much; x++) if (row[x] < row[end]) end = x; if (row[end] < best[0]) best = [row[end], end, way]; }
+    const to = new Picture(w, h); let [, x, way] = best; for (let y = h - 1; y >= 0; y--) { for (let u = 0; u < w; u++) { const m = u < much ? smooth(x - 3, x + 3, u) : 1, a = (y * q.w + u) * 4, o = (y * w + u) * 4; for (let k = 0; k < 4; k++) to.p[o + k] = m === 1 ? q.p[a + k] : q.p[a + k] * m + q.p[a + w * 4 + k] * (1 - m); } x += way[y * much + x]; }
+    return to;
+  };
+  return turned(side(turned(side(q, false)), true));
+}
+/** After closing: the stones are told from the moss by their hue. Each gets a flat cool face with its painted planes, and a dark crevice round it, heavier underneath. The moss lies dark between them. */
 export function stone(q) {
-  const wide = blurred(q, 5), T = Math.PI * 2; each(q, [0, 0], (L, a, b, x, y, i) => {
-    const u = x / q.w * T, v = y / q.h * T, patch = .5 + .22 * Math.sin(2 * u + 1.3 * Math.sin(v)) + .18 * Math.sin(3 * v + 1.1 * Math.sin(2 * u + 2)) + .1 * Math.sin(5 * u - 2 * v), s = wide(i);
-    return [.42 + (s - .5) * 2.1 + (L - s) * .8 - .09 * smooth(.35, .8, patch), a * .8, b * .72];
+  const pad = 16, W = q.w + 2 * pad, big = new Picture(W, q.h + 2 * pad); // It repeats, so it is worked on with its own other end round it.
+  for (let y = 0; y < big.h; y++) for (let x = 0; x < W; x++) { const o = ((y - pad + q.h) % q.h * q.w + (x - pad + q.w) % q.w) * 4; for (let k = 0; k < 4; k++) big.p[(y * W + x) * 4 + k] = q.p[o + k]; }
+  const near = soft(copy(big), 2), face = new Float32Array(W * big.h), at = (x, y) => face[clamp(y, 0, big.h - 1) * W + clamp(x, 0, W - 1)];
+  for (let i = 0; i < face.length; i++) { face[i] = stony(near, i * 4); }
+  const fine = blurred(big, 3); each(big, [0, 0], (L, a, b, x, y, i) => {
+    const s = face[i / 4], m = fine(i); let ring = 0; for (const [u, v, k] of [[0, -4, 1], [2, -3, 1], [-2, -3, 1], [2, 0, .9], [-2, 0, .8], [0, 2, .7], [0, -7, .55]]) ring = Math.max(ring, k * at(x + u, y + v)); ring *= 1 - s;
+    const grey = .45 + (m - .50) * 1.7 + (L - m) * 1.5, mossy = .315 + (m - .47) * 1.1 + (L - m) * 1.3, v = grey * s + (mossy + (.17 - mossy) * ring) * (1 - s);
+    return [clamp(v, .15, .56), -.006 * s + a * .62 * (1 - s) * (1 - .8 * ring), -.004 * s + (b * .55 * (1 - ring) - .012 * ring) * (1 - s)];
   });
+  for (let y = 0; y < q.h; y++) q.p.set(big.p.subarray(((y + pad) * W + pad) * 4, ((y + pad) * W + pad + q.w) * 4), y * q.w * 4);
 }
 /** After closing: quieter strokes. */
 export function earth(q) { const wide = blurred(q, 9); each(q, [0, 0], (L, a, b, x, y, i) => { const s = wide(i); return [.43 + (s - .458) * .7 + (L - s) * .5, a * .85, b * .85]; }); }

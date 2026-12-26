@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { Picture, cut, alone, lay, move, smooth, thin } from '../../tools/painted.mjs';
 import { colours } from '../../tools/hill-ram.mjs';
 import { closed } from '../../tools/meadow-ground.mjs';
-import { RECOLOUR, earth, stone } from './recolour.mjs';
+import { RECOLOUR, earth, joined, stone } from './recolour.mjs';
 import { writePng } from '../../tools/sheet.mjs';
 
 const path = name => fileURLToPath(new URL(name, import.meta.url));
@@ -184,5 +184,5 @@ function write(name, picture) {
 }
 // The two fillings repeat in all directions. Each stands for 16 x 16 Blocks.
 if (chosen('tiles')) for (const [name, source, change] of [['earth', '../../meadow-earth.png', earth], ['stone', '../../meadow-field-stone.png', stone]]) {
-  const q = closed(Picture.open(path(source)), 94); change(q); write('../meadow-cuts/' + name, q);
+  const q = (name === 'stone' ? joined : closed)(Picture.open(path(source)), 94); change(q); write('../meadow-cuts/' + name, q);
 }
