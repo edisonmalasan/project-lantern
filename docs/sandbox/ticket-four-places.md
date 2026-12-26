@@ -1,6 +1,6 @@
 # Four players in four places (3S.1 and 3S.2)
 
-[The ticket](step-3.md#3-the-tickets), [#26](https://github.com/edisonmalasan/project-lantern/issues/26) and [#62](https://github.com/edisonmalasan/project-lantern/issues/62). 3S.1 is built. **3S.2 is a plan: no code yet.**
+[The ticket](step-3.md#3-the-tickets), [#26](https://github.com/edisonmalasan/project-lantern/issues/26) and [#62](https://github.com/edisonmalasan/project-lantern/issues/62). 3S.1 and slice 1 of 3S.2 are built. **Slices 2 to 5 are a plan: no code yet.**
 
 ## 3S.1: what the Host does today
 
@@ -21,13 +21,13 @@ Nothing here says anything about load.
 
 A Chunk is **live** for a Guest while it is within 2 Chunks of theirs, as in `ChunkSender`. Only what is in a live Chunk is sent. Having been sent it once gives nothing. The Host's own player needs no line and hears everything, as now.
 
-One question for the whole Host, `IsLive(guest, place)`, in place of today's `Guest.Has`, which means "was ever sent".
+One question for the whole Host: `Guest.Has(chunk)`. Before slice 1 it meant "was ever sent"; now it means "is live".
 
 ### What goes to whom today
 
 Line numbers are those of `merge/shop-counter` at `f12662e7`, in `Rules/WorldHost*.cs`.
 
-**By the Chunk already, but for ever.** Changing `Has` mends these.
+**By the Chunk, live ones only since slice 1.**
 
 | Message | What | Where |
 |---|---|---|
@@ -56,6 +56,8 @@ Line numbers are those of `merge/shop-counter` at `f12662e7`, in `Rules/WorldHos
 | `Thread`, `Pulled`, `PullOver` | `Threads.cs:365, 228, 301` |
 
 **To everybody, and goes to those who fight it or have its place live.** `Boss` (state and health, `Bosses.cs:361`), `BossAttack` (89), `BossPartGone` (166), `Snared` (186), `SnareOver` (196), `BossLost` (211), `BossAttackOver` (313), `BossParts` (`BossParts.cs:121`).
+
+**Goes to whoever knows the Mob:** `MobHit` (148, `feat/gulp-gate`), as the Mob's other messages.
 
 **Stays for everybody**, for it is about the players and not about a place: `Life` and `LifeGone` (`Life.cs:279, 263`), `Face` (`Faces.cs:27`), `Worn` (`Worn.cs:48`), `StartsAgain` and `Moved` (`Falling.cs:55, 225`). The clock and Events have no message yet; when they get one it is for everybody.
 
@@ -95,19 +97,22 @@ Later, if measuring asks for it: keep `World.VersionOf` of each Chunk that was l
 
 | Place | What |
 |---|---|
-| `Messages.cs` | 3C.2 takes `Trap` 146, `CrossLine` 200 and version 50. `Left` needs a number and, after theirs, version 51 |
+| `Messages.cs` | 3C.2 takes `Trap` 146, `CrossLine` 200 and version 50. `Left` is 147 and version 52 (51 is kept free for another branch) |
 | `WorldHost.cs`, `JoinHere` and `LetIn` | Both add `TellAllTraps`. It becomes part of "tell what is in this Chunk" |
 | `WorldHost.cs`, `Tick` | They add `StepTraps`. The live Chunks are worked out before the Chunks are sent, elsewhere in `Tick` |
 | `WorldHost.Traps.cs` | `TellTraps` keeps one record of what **everybody** was told; it needs one for each Guest. `IsNearSomebody` can ask `IsLive`. `CrossLine` asks `guest.Has`, which then means live: that is right |
-| `ChunkSender.cs` | They make `Around` internal. Slice 1 adds "leave this Chunk" |
+| `ChunkSender.cs` | They make `Around` internal. Slice 1 added `Leave` |
 
 **Best order:** merge 3C.2, then build 3S.2 on it. Slice 1 alone could also run beside it: it touches few shared lines.
 
-### To decide before slice 1
+### Slice 1, built
 
-1. **The new message `Left`,** its number and the version.
-2. **A margin.** Somebody who paces over a Chunk's edge would have 5 Chunks sent again each time. Proposed: live within 2 Chunks, and left only when they are 8 Blocks further than that. The other way is the bare rule.
-3. **Threads and Residents local, `Life`, `Face` and `Worn` for everybody,** as above.
-4. **A boss's health** to those who fight it and to whoever has its place live.
+- The Host's message `Left` (147, `Messages.Version` 52). `ChunkSender.Leave` says which Chunks, `ArrivedChunks.Forget` drops them.
+- A Chunk is left only 8 Blocks further than it is sent, so pacing on an edge sends nothing.
+- What lies loose in a left Chunk is taken back, and comes again with it.
+- Always theirs, wherever they are: whatever happens to the player themselves, and what they owe or are owed (`Personal`).
+- Tests: `WorldLiveChunksTests` and `InFourPlacesWhoHasLeftAPlaceHearsNothingOfItAnyLonger`. Planted mistakes: `tools/rules/breaks/live-chunks.toml`.
 
-3B's map must not undo this: what a Guest has seen is kept as a picture, and never makes a Chunk live.
+SAVED
+
+3B's map must not undo this: what a Guest has seen is kept as a picture, and never makes a Chunk live. Nor may the clock.

@@ -123,7 +123,16 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.AreEqual(truth.Pack(chunk), pc.Guest.World.Pack(chunk), $"player {pc.Player}: Blocks of {chunk}");
                 CollectionAssert.AreEqual(objects.Pack(chunk), pc.Guest.Objects.Pack(chunk), $"player {pc.Player}: objects of {chunk}");
             }
-            Assert.GreaterOrEqual(arrived, 25, "Chunks that arrived");
+            Assert.GreaterOrEqual(arrived, ChunksRound(pc.Body), "Chunks that arrived");
+        }
+
+        // How many Chunks are within 2 of where somebody is: 25, and fewer at the World's edges.
+        private int ChunksRound(Body body) => ChunksAlong(body.X, truth.Width) * ChunksAlong(body.Y, truth.Height);
+
+        private static int ChunksAlong(float at, int spots)
+        {
+            int mine = (int)(at / Chunk.Size);
+            return Math.Min(mine + 2, (spots - 1) / Chunk.Size) - Math.Max(mine - 2, 0) + 1;
         }
 
         // ---- Joining
