@@ -317,6 +317,23 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(isThereASecondRoom ? OnGround(149) : OnGround(LampX), Walker.Feet);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MoveInTurnsBackHalfwayWhenSomebodyElseGetsTheRoom(bool isThereASecondRoom)
+        {
+            House(180);
+            if (isThereASecondRoom)
+                House(140, toTheRight: false);
+            AtTheLamp();
+            Play(1);
+            Assert.AreEqual((ResidentAct.ToRoom, (Spot?)OnGround(180), true), Intention(Walker));
+            Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(ResidentKind.Peg, OnGround(180), 182));
+            Play(0.3);
+            Assert.Less(Walker.Feet.X, 175, "still far from the door");
+            Assert.AreEqual(isThereASecondRoom ? (ResidentAct.ToRoom, (Spot?)OnGround(140), false) : (ResidentAct.ToLamp, (Spot?)null, false),
+                Intention(Walker));
+        }
+
         [Test]
         public void MoveInWaitsWhenTheRouteBreaksAndGoesAgainWhenItIsOpen()
         {
