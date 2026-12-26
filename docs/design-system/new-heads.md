@@ -2,7 +2,7 @@
 
 For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](README.md#the-players-mask-flame-and-hands). The approved sketch is number 1 in [mask-or-hair.html](../concepts/heads/mask-or-hair.html), its code in `docs/concepts/heads/source/`.
 
-**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). Next, show the hands and fire in motion before cutting the parts for Unity.
+**Order:** the Producer approved sheet 1 under [decision 73](../decisions.md). [Sheet 2 passed](#sheet-2-verdict). [The motion is drawn](#the-four-in-motion). Next, the parts for Unity.
 
 ## Sheet 1: the four, standing
 
@@ -141,6 +141,47 @@ Tip of the back hand from the middle of the body, forward / up, in Blocks (behin
 
 Both stay within the 0.4 of the hit box to the side. In the swing the hand is above the box, which ends at 0.8 over the feet; the figure itself is lifted by 0.48 there. Wick's fire is 12.3 from a Snare in this picture.
 
+## The four in motion
+
+Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Waits for the Art Director's look.** Nothing of it has run in Unity.
+
+- [heads-moves.png](pictures/heads-moves.png): the film, 8 seconds round and round, 1920 x 1080, at the size and the speeds of the game. A browser plays it; most picture viewers show only its first picture.
+- [heads-moves-strip.png](pictures/heads-moves-strip.png): 48 moments out of it, side by side.
+- `node docs/design-system/tools/heads-moves.mjs film` draws it again in about 3 minutes; `strip`, `look` and `measure` are explained at the top of the script.
+
+**What it shows:** Wick, Glim, Tallow and Reed run into a jump, a swing and the release, two to the right and two to the left. Reed runs under roofs of 2, 1.5 and 1 Block and back. All four take two hits, stand and jump at the last flame, and heal twice. Glim passes two Tolls close to the edge of the gap. Tallow, a Ghost, is brought back by Wick, the eyes last.
+
+**The new ink** ([style.md](style.md#verdict-on-existing-art), "Script")
+
+| | What changed in `art/mask-art.js` |
+|---|---|
+| Outer line | Thin above and in front, swelling below and behind (`inked`) |
+| Fire | Each tongue has a dark side below or behind and a light one; one pale core lies over all of them, so that nobody sees where they meet |
+| Masks | No bevel: one light plane on the brow, one dark round the eyes. The four outlines, eyes and colours are the same. Wick's three hour marks are broad wedges that grow out of the rim |
+| Coat | The back half of every panel lies in one joined dark. One light plane in front, one trim |
+| Hands | One light plane |
+| Blade | As long as before, 74.6 from the fist, but broad all the way, with a straight back and a tip cut aslant, in dull bronze |
+| Ghost | Two flat layers of smoke instead of soft ones. The ember is the same |
+
+**How the fire moves.** A tongue is a drawing on a hinge. It is turned and stretched but never bent, so Unity can do the same with one picture. Three drawings of each tongue take turns, 9 a second. Each tongue follows the wind at its own pace. All numbers stand in one place, `FIRE_FEEL` in `art/mask-motion.js`, and all poses in `clipsFor` there.
+
+| Measured in the film | Result |
+|---|---|
+| Eyes, high x wide in pixels, the smallest in any picture | At rest 7 x 3, fierce 5 x 5, wide 8 x 5, soft 5 x 5, hurt 5 x 4 |
+| Hands, pixels that are seen, without the first 0.08 seconds of a move | The hand that holds the thread at least 86 through the whole swing, the open hand at least 85 in the run. Least of all in a heal, 35, where both hands lie together |
+| Ducking | Down in 0.07 seconds at most, up again in 0.55 |
+| Room between fire and roof | 0.26 Blocks under 2, 0.02 under 1.5, just touching under 1 |
+| Nearest to a danger's colour | Wick 12.4 from a Snare. Glim 9.8 from a Toll. Reed 16.5 and Tallow 13.1 at the nearest |
+
+**One pose of sheet 2 changed:** in Hurt the open hand was behind the mask, seen with 0 to 12 pixels. It now flies out to the back (`arms[0] = [-64, -96]`).
+
+**Where I am not sure, for the Art Director**
+
+1. **Glim and the Toll.** The colours are as near as before, 9.8. In motion the dark line and the pale fire keep the two apart for me, but I only judged single pictures.
+2. **Swinging back,** the thread runs across the player's own fire and behind the mask. The hand stays free. I left it.
+3. **The fire's three drawings** change 9 times a second. If that flickers too much, `stirs` is the number.
+4. **The blade** is my own answer to "not a carrot". The old one also stands in `lantern-art.js` until step 4.
+
 ## After that: everything that still shows a lamp head
 
 | What | Where |
@@ -155,7 +196,7 @@ Both stay within the 0.4 of the hit box to the side. In the swing the hand is ab
 | Pictures | `pictures/`: `spirits`, `four`, `fight`, `ghost`, `snare`, `snare-mark`, `slam`, `sweep`, `sweep-warning`, `toll`, `weak-point`, `hud`, and all `game-*` with a player in them |
 | Contact sheets of step 1 with a player for size | Only when one is made again anyway |
 
-**Not yours, passed to others through the Producer:** the screen for making a character still offers 8 lamps, 3 kinds of glass and white enamel (`docs/sandbox/screens-two.md`); Armour still speaks of a *lamp cage* (`weapons-and-rarity.md`); found lamps, glasses and metals (`filling-gaps.md`).
+**Not yours, passed to others through the Producer:** the screen for making a character still offers 8 lamps, 3 kinds of glass and white enamel (`docs/sandbox/screens-two.md`); Armour still speaks of a *brow plate* by its old name (`weapons-and-rarity.md`); found lamps, glasses and metals (`filling-gaps.md`).
 
 ## Left over from step 1
 

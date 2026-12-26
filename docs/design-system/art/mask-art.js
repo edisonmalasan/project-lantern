@@ -242,7 +242,8 @@
     // The raised fist is beside the face, never behind it: the thread begins there.
     swing: pose('swing', { arms: [[96, 120], POSES.swing.arms[1]], head: -8, hands: ['grip', 'grip'], flow: [0.5, 186] }),
     heal: pose('heal', { head: 9, hands: ['open', 'open'], eyes: 'soft' }),
-    hurt: pose('hurt', { head: -16, hands: ['open', 'grip'], eyes: 'hurt', duck: 0.6, flow: [0.3, -30] }),
+    // The open hand flies out in front of the coat's back; forward it would be behind the mask.
+    hurt: pose('hurt', { arms: [[-64, -96], POSES.hurt.arms[1]], head: -16, hands: ['open', 'grip'], eyes: 'hurt', duck: 0.6, flow: [0.3, -30] }),
     // In a gap 1 Block high: bent forward, the face in front, coat, weapon and fire behind.
     bent: { lean: 66, head: 9, crouch: 0.3, legs: false, feet: [-19, 21], arms: [[58, 84], [-34, -70]], hands: ['open', 'grip'], weapon: -88, strips: [-82, -77, -72, -66, -60], flat: true, bend: -4, flow: [0.92, 184] }
   };
