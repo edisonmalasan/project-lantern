@@ -141,3 +141,21 @@ In this order, because each can turn the plan over.
 | `AttackSource` | Nothing itself: it tests the player's own box | |
 | `FallReturn` | A trigger under a gap | Not used: falls are rules (`Falling`, `Footing`) |
 | `BellBoss`, `TrainingDummy`, the Snare's drawing | Their own boxes | Step 0 only |
+
+## 8. Who writes each part of the shell
+
+Branch from `feat/unity-world` and return each part there. Keep it out of `next-playtest` until Unity compiles it. Paths below start at `game/Assets/Lantern/Runtime`. Each writer owns the corresponding PlayMode tests with the same names.
+
+| Part | Writer | Files |
+|---|---|---|
+| S1 | Gameplay | `GameSession.cs`, `GameSceneStart.cs`, menu and scene startup, `WorldSessionView.cs` and the FishNet transport in `WorldPost.cs` |
+| U9 and S2 | Lead | `LanternSpirit.cs`, `LanternMovement.cs`, `MovementGround.cs`, `Tether/LanternTether*.cs`, `Figure/SpiritFigure.cs` |
+| S3 | Gameplay | `WorldView.cs`, `ChunkMesh.cs`, `WorldLight.cs` and the ground shader |
+| S4 | Item | `WorldControls.cs`, `Hud/WorldBarView.cs`, `Hud/WorldAimView.cs` and the World hand bindings |
+| S5 | Item | `WorldSound.cs`, `GameSound.cs` and the first evening's sound clips |
+
+The Lead alone maintains scene and prefab assets and all new `.meta` files on this branch. Send the Lead each new path before integration. Use the existing Lantern Spirit prefab and add the World views from code. The Editor steps are in [the Unity list](../agents/waiting-for-unity.md).
+
+S1 keeps a live `IReadOnlyDictionary<int, LanternSpirit>` on each PC, keyed by the player numbers in `WorldGuest`. Never mix two NetworkManagers. While joining or loading keep movement and Tether disabled. When playing, for **every** spawned copy call `spirit.EnterWorld(session.Me, player, players)` once after adding it to the dictionary. Teleport the owner to `StartsAt` and later on `Me.Moved`. Only the owner's movement runs. Enable Tether on both copies. Call `spirit.LeaveWorld()` before removing it or closing the session. S1 tells `Host.See` each player's current body. Read `spirit.Movement.WorldBody` for that body on either PC.
+
+S1 starts the other views on the local player's object when playing and destroys them before leaving. Call `Bind(WorldSession session, LanternSpirit owner, IReadOnlyDictionary<int, LanternSpirit> players)` on each of `WorldView` (S3), `WorldControls` (S4) and `WorldSound` (S5). S4 owns the single `WorldHand` and exposes it as `WorldControls.Hand` for S5. S1 binds S4 before S5. Keep all three optional until their branches arrive. Leave Step 0's input map alone. S2 already reads Move, Jump, Dash, Aim and Tether. S4 reads Use and quick bar inputs. S1 keeps the room, Bell and combat input off in the World.
