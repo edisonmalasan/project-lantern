@@ -87,8 +87,14 @@ new = "if (!player.Reaches"
 [[break]]
 name = "pick up: asked again at once after a no"
 file = "game/Assets/Lantern/Rules/PickingUp.cs"
-old = "time - last < LooseItems.ThrowerWaits)"
-new = "time - last < 0)"
+old = "time - request.Value.At >= LooseItems.ThrowerWaits"
+new = "time - request.Value.At >= 0"
+
+[[break]]
+name = "pick up: the rest of a stack waits even when a place opens"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = " || left.Stack.Count < request.Value.Count"
+new = ""
 
 [[break]]
 name = "pick up: what is on its way takes no room"
@@ -115,10 +121,10 @@ old = "                saidFull = false;"
 new = "                { }"
 
 [[break]]
-name = "pick up: the list is not copied first"
+name = "pick up: only the first loose thing is considered"
 file = "game/Assets/Lantern/Rules/PickingUp.cs"
 old = "KeyValuePair<int, LooseThing>[] loose = guest.Loose.ToArray();"
-new = "IEnumerable<KeyValuePair<int, LooseThing>> loose = guest.Loose;"
+new = "KeyValuePair<int, LooseThing>[] loose = guest.Loose.Take(1).ToArray();"
 
 [[break]]
 name = "pick up: a no is said to the screen"

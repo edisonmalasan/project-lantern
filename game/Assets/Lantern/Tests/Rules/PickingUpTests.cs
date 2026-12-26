@@ -117,7 +117,11 @@ namespace Lantern.Tests.Rules
             Lie(162, 150, ItemKind.Stone, 5);
 
             // It takes the last room, and that is no full bag while it flies.
-            CollectionAssert.IsEmpty(Stand(new PickingUp(reed.Guest, reed.Character), reed, 2));
+            Play(1);
+            var picking = new PickingUp(reed.Guest, reed.Character);
+            Assert.AreEqual(Refusal.None, picking.Step(Tick, reed.Body));
+            Assert.AreEqual(Refusal.None, picking.Step(2, reed.Body), "the answer is still on the way");
+            CollectionAssert.IsEmpty(Stand(picking, reed, 2));
 
             Assert.AreEqual(largest, reed.Character.Bag.CountOf(ItemKind.Stone));
         }

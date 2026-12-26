@@ -12,8 +12,9 @@ namespace Lantern.Rules
     {
         private readonly WorldGuest guest;
         private readonly SavedCharacter character;
-        // When each was asked for last, by this clock. What the Host refuses is not asked again at once.
-        private readonly Dictionary<int, double> asked = new Dictionary<int, double>();
+        // Give a refused request time, but a smaller stack means somebody has taken some already.
+        private readonly Dictionary<int, (double At, int Count)> asked = new Dictionary<int, (double, int)>();
+        private readonly List<int> expired = new List<int>();
         private double time;
         private bool saidFull;
 
@@ -33,6 +34,14 @@ namespace Lantern.Rules
             if (!guest.IsIn || !guest.Lives.TryGetValue(guest.Player, out LifeNow life) || life.State != LifeState.Stands)
                 return Refusal.None;
 
+            expired.Clear();
+            foreach (var request in asked)
+                if (time - request.Value.At >= LooseItems.ThrowerWaits
+                    || !guest.Loose.TryGetValue(request.Key, out LooseThing left) || left.Stack.Count < request.Value.Count)
+                    expired.Add(request.Key);
+            foreach (int id in expired)
+                asked.Remove(id);
+
             // For the Host's own player an answer comes before asking is over, and takes a thing out of the list.
             KeyValuePair<int, LooseThing>[] loose = guest.Loose.ToArray();
             // The bag as it will be: what is on its way takes its room first.
@@ -48,14 +57,13 @@ namespace Lantern.Rules
             {
                 if (guest.IsPickingUp(one.Key) || !player.Reaches(one.Value.Spot))
                     continue;
-                // So long one does not get what one threw oneself, and no thing is asked for more often.
-                if (asked.TryGetValue(one.Key, out double last) && time - last < LooseItems.ThrowerWaits)
+                if (asked.ContainsKey(one.Key))
                     continue;
                 if (after.Add(one.Value.Stack) == one.Value.Stack)
                     isFull = true;
                 else
                 {
-                    asked[one.Key] = time;
+                    asked[one.Key] = (time, one.Value.Stack.Count);
                     guest.PickUp(one.Key, player);
                 }
             }
