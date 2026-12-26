@@ -226,6 +226,8 @@ Use `WorldGuest.WakeAim(body)` for the cell to point at and `help.wake_thread`. 
 
 Draw the walking baker at `ResidentState.FeetAt(now)`, the middle of the feet in Blocks at Host time. Hide a fallen baker. On `WorldGuest.BakerWaits`, show `resident.waits` and `resident.waits.do`. Use `crumb.no_room` here. A late join gets the position and step without the arrival lines.
 
+At the lamp the Host chooses a free room, nobody need have read its card. The card of that room says `WaitingResident`. On `WorldGuest.BakerMovedIn`, show `resident.moved_in`; a late join gets no line. The home and its day are in `SavedWorld.Rooms` alone.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.

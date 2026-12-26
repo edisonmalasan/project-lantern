@@ -223,7 +223,7 @@ new = ""
 [[break]]
 name = "the baker never leaves a waiting place"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = " && it.Act != ResidentAct.Waiting"
+old = " || it.Act == ResidentAct.Waiting"
 new = ""
 
 [[break]]
@@ -235,14 +235,14 @@ new = ""
 [[break]]
 name = "nobody saves on arrival"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "if (now.Act != ResidentAct.ToLamp)"
-new = "if (now.Act == ResidentAct.Fallen)"
+old = "if (now.Act != ResidentAct.ToLamp && now.Act != ResidentAct.ToRoom)"
+new = "if (now.Act == ResidentAct.Fallen || now.Act == ResidentAct.Housed)"
 
 [[break]]
 name = "nobody saves on a fall"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "if (now.Act != ResidentAct.ToLamp)"
-new = "if (now.Act == ResidentAct.Waiting)"
+old = "if (now.Act != ResidentAct.ToLamp && now.Act != ResidentAct.ToRoom)"
+new = "if (now.Act == ResidentAct.Waiting || now.Act == ResidentAct.Housed)"
 
 [[break]]
 name = "falling starts another walk"
