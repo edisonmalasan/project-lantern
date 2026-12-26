@@ -13,6 +13,7 @@ namespace Lantern
         private readonly InputAction attack, heal;
         private bool jumpPressed, dashPressed;
         private bool attackPressed;
+        internal bool InWorld { get; set; }
 
         public DeviceInput(InputActionAsset actions)
         {
@@ -31,6 +32,8 @@ namespace Lantern
         public MovementInput Read()
         {
             UnityEngine.Vector2 direction = move.ReadValue<UnityEngine.Vector2>();
+            if (InWorld && move.activeControl?.device is Gamepad pad)
+                direction = pad.leftStick.ReadValue();
             var input = new MovementInput
             {
                 Move = direction.x,
@@ -55,7 +58,12 @@ namespace Lantern
 
         private void OnJump(InputAction.CallbackContext context) => jumpPressed = true;
 
-        private void OnDash(InputAction.CallbackContext context) => dashPressed = true;
+        private void OnDash(InputAction.CallbackContext context)
+        {
+            if (InWorld && context.control.device is Gamepad pad && context.control == pad.rightTrigger)
+                return;
+            dashPressed = true;
+        }
 
         private void OnAttack(InputAction.CallbackContext context) => attackPressed = true;
     }

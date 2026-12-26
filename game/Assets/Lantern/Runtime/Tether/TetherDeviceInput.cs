@@ -16,6 +16,7 @@ namespace Lantern
         private readonly InputAction tether, aim, move;
         private bool pressed, usingMouse;
         private Vector2? lastMouse;
+        internal bool InWorld { get; set; }
 
         public TetherDeviceInput(InputActionAsset actions)
         {
@@ -36,6 +37,8 @@ namespace Lantern
 
             Vector2 stick = aim.ReadValue<Vector2>();
             Vector2 steer = move.ReadValue<Vector2>();
+            if (InWorld && move.activeControl?.device is Gamepad pad)
+                steer = pad.leftStick.ReadValue();
             bool stickAims = stick.magnitude > StickDeadZone;
             bool steers = steer.magnitude > StickDeadZone;
 
@@ -53,7 +56,8 @@ namespace Lantern
 
             var input = new TetherInput
             {
-                Held = tether.IsPressed(),
+                Held = InWorld && tether.activeControl?.device is Gamepad controller
+                    ? controller.leftTrigger.isPressed : tether.IsPressed(),
                 Pressed = pressed,
                 Steer = steers ? steer.normalized : Vector2.zero,
                 Aim = stickAims ? stick.normalized : Vector2.zero,
@@ -74,6 +78,8 @@ namespace Lantern
 
         private void OnTether(InputAction.CallbackContext context)
         {
+            if (InWorld && context.control.device is Gamepad pad && context.control == pad.leftShoulder)
+                return;
             pressed = true;
             usingMouse = context.control.device is Mouse;
         }
