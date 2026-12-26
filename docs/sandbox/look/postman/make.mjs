@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { done, edge, ink, page, player, shot } from '../wire.mjs';
+import { badge, done, edge, friendRow, ink, page, player, shot } from '../wire.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
 // Only these two lines are proposals. A line from the Writer always wins.
@@ -40,13 +40,13 @@ const sign = (left, size = 42) => { // the letter in its ring, as the bun
 const postman = (x, y, arm = 'M-15 -90 L-44 -112') => `<g transform="translate(${x} ${y})"><path d="M-20 -8 Q-28 -70 -6 -98 L16 -92 Q24 -50 18 -8Z" fill="#53647a" ${ink}/><circle cx="-10" cy="-112" r="18" fill="#c9a77d" ${ink}/><path d="M-36 -118 H8 V-132 H-22Z" fill="#26323d" ${ink}/><path d="M-13 -116v5M-6 -116v5" ${ink}/><path d="M4 -66 H44 V-22 H4Z" fill="#a98a5e" ${ink}/><path d="${arm}" ${ink} stroke-width="8"/><path d="M-10 -8V0M10 -8V0" ${ink}/></g>`;
 const lone = x => `<g transform="translate(${x} ${G})"><path d="M-77 0 V-180 Q0 -262 77 -180 V0Z" fill="#7b8b90" ${ink}/><path d="M-58 0 V-168 Q0 -232 58 -168 V0Z" fill="#a98a5e" ${ink}/><circle cx="38" cy="-90" r="6" fill="#0b111b"/>${seal(0, -130, 2.4).replace('#26323d', PALE).replace(`fill="${PALE}"/></g>`, 'fill="#a98a5e"/></g>')}</g>`;
 const land = (figures, dim = true) => `<svg class="w ${dim ? 'dim' : ''}" viewBox="0 0 1920 1080"><path class="hill" d="M0 560 Q400 420 800 540 T1500 500 T1920 540 V1080 H0Z" fill="#b5c8c1"/><path class="ground" d="M-9 ${G}H1929V1090H-9Z" fill="#53615f" stroke="#0b111b" stroke-width="4"/>${figures}</svg>`;
-const friends = (names, carrier) => names.map((name, i) => `<div class="at friend" style="top:${240 + i * 70}px">${name}</div>${name === carrier ? `<div class="at" style="left:370px;top:${250 + i * 70}px">${sign(41 / 45)}</div>` : ''}`).join('');
+const friends = (names, carrier) => names.map((name, i) => `${friendRow(name, 240 + i * 70)}${name === carrier ? `<div class="at" style="left:370px;top:${250 + i * 70}px">${sign(41 / 45)}</div>` : ''}`).join('');
 const help = (key, text, pad) => `<div class="at help ${pad ? 'pad' : ''}">${key ? `<kbd>${key}</kbd>` : ''}${text}</div>`;
 const night = players => `<div class="bar"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="28" fill="none" stroke="${PALE}" stroke-width="3"/><path d="M12 34 Q31 8 50 34Z M31 34V48" fill="none" stroke="${PALE}" stroke-width="3"/></svg>${line('night.lost_things').toUpperCase()}<br><span>${line('night.tickets').replace('{number}', 14)}</span>${line('night.pairs').replace('{number}', 12).replace('{need}', 10 + 10 * players)}</div>`;
 const said = text => `<div class="said">${text}</div>`;
 // What stands at the edge: a shape of its own for each kind, never the colour alone.
 const SHAPE = {
-  friend: `<circle cx="36" cy="36" r="33" fill="#26323d" ${ink}/><path d="M36 14 Q24 38 36 54 Q48 38 36 14Z" fill="${REED}"/>`,
+  friend: `<circle cx="36" cy="36" r="33" fill="#26323d" ${ink}/>${badge('reed', 36, 36, 48)}`,
   ping: `<circle cx="36" cy="36" r="33" fill="#26323d" ${ink}/><circle cx="36" cy="36" r="27" fill="none" stroke="${PALE}" stroke-width="3"/><circle cx="36" cy="36" r="17" fill="none" stroke="${PALE}" stroke-width="3"/>`,
   door: `<path d="M8 68 V26 Q36 -8 64 26 V68Z" fill="${PALE}" ${ink}/>${seal(36, 40, 2.2)}`,
   chest: `<path d="M5 8 L25 14 L47 8 L67 14 V64 L47 58 L25 64 L5 58Z" fill="${PALE}" ${ink}/><path d="M25 14V64M47 8V58" stroke="#9fa89f" stroke-width="2"/><path d="M20 34 Q36 22 52 34 V50 H20Z M20 38H52 M36 38v6" fill="none" stroke="#26323d" stroke-width="4"/>`,

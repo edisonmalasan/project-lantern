@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { crumb, done, edge, ink, page, player, shot } from '../wire.mjs';
+import { crumb, done, edge, friendRow, ink, page, player, shot } from '../wire.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
 const words = readFileSync(join(home, '../../words-step-2.md'), 'utf8');
@@ -30,7 +30,7 @@ const bun = (left, size = 36, cold) => { // left: how much of the ring is left, 
 const run = (inner, left = 1500, right = 1872, up = 0) => `<div class="run" style="right:${1920 - right}px;top:${966 - up * 40}px">${inner}</div>`;
 const peg = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-18 -8 L-15 -62 H15 L18 -8Z" fill="#a98a5e" ${ink}/><path d="M-14 -34H14M0 -62V-8" ${ink} stroke-width="2"/><rect x="-14" y="-96" width="28" height="32" rx="5" fill="#c9a77d" ${ink}/><path d="M-8 -82v4M3 -82v4" ${ink}/><path d="M18 -48 L36 -58 M30 -70 L44 -50" ${ink}/><path d="M-8 -8V0M8 -8V0" ${ink}/></g>`;
 const land = (figures, shift = 0) => `<svg class="w" viewBox="0 0 1920 1080"><path d="M0 560 Q400 420 800 540 T1500 500 T1920 540 V1080 H0Z" fill="#b5c8c1"/><g transform="translate(${-shift} 0)"><path d="M-60 752 H2900 V1080 H-60Z" fill="#53615f"/><path d="M-60 752 H2900" stroke="#0b111b" stroke-width="4"/>${figures}</g></svg>`;
-const friends = (names, carrier) => names.map((name, i) => `<div class="at friend" style="top:${240 + i * 70}px">${name}</div>${name === carrier ? `<div class="at" style="left:370px;top:${250 + i * 70}px">${bun(.4, 42)}</div>` : ''}`).join('');
+const friends = (names, carrier) => names.map((name, i) => `${friendRow(name, 240 + i * 70)}${name === carrier ? `<div class="at" style="left:370px;top:${250 + i * 70}px">${bun(.4, 42)}</div>` : ''}`).join('');
 const help = (key, text, pad, left = 610) => `<div class="at help ${pad ? 'pad' : ''}" style="left:${left}px"><kbd>${key}</kbd>${text}</div>`;
 
 // Words alone: nothing to choose, so nothing to close, and the player goes on playing.

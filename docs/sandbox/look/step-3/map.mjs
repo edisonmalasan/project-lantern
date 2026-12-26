@@ -1,6 +1,6 @@
 // node docs/sandbox/look/step-3/map.mjs
 // One illustrative Small World, first fitted, then at twice the scale after a hit, plus live waiting at a Great Lamp.
-import { box, dim, dot, draw, face, flame, focus, gold, group, hint, ink, label, line, p, paper, rule, thread } from './screen.mjs';
+import { LIGHT, box, dim, dot, draw, face, flame, focus, gold, group, hint, ink, label, line, p, paper, rule, thread } from './screen.mjs';
 import { play, quick } from './play.mjs';
 
 const lantern = p('M-14 6 L-10 16 H10 L14 6Z M-10 18H10V21H-10Z',paper)
@@ -60,8 +60,8 @@ function map(close) {
       : mark(862,164,face(0,0,0),false,true))
     + mark(967,434,icons.Chests) + mark(1128,350,face(1,0,0)) + mark(1265,190,great,close)
     + mark(1379,318,icons.Shrines) + mark(1547,170,icons.Lamps) + mark(1616,378,icons.Chests)
-    + mark(180,395,pin('#f7f1d0')) + mark(520,285,pin('#ffcf5c'))
-    + mark(1453,388,pin('#53c88f')) + mark(1288,452,pin('#ffcf5c'),!close);
+    + mark(180,395,pin(LIGHT.tallow)) + mark(520,285,pin(LIGHT.wick))
+    + mark(1453,388,pin(LIGHT.reed)) + mark(1288,452,pin(LIGHT.wick),!close);
   const details = close
     ? group(88,872,great+label(58,0,'Great Lamp',240,34,paper,'start',true)
       + label(310,0,'The Long Meadow',380,30,dim) + label(1750,0,'Travel in 3 s.',650,30,gold,'end')
