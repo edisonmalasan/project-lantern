@@ -163,3 +163,57 @@ Q5 adds these to the owl’s [existing prizes](boss-fights-meadow.md). Leave the
 | Boots and All · Flock · Chiming | 0.1/0.2/0.7, 18 at 1.5 like Inch Worm | Walk at 6. Every third landing blow leaves a leaf pad 3 wide for 4. Next downward landing launches one rider 4, then pad goes. Tie by player number. Recall folds it before the Helper moves |
 
 **Test for each set.** With a full bag and two friends, force the same pair for both. A choice changes only its owner’s claim. Rejoin with an open choice. Exhaust four distinct wins, then test the substitute. Check 108 resale and no boss stock or crafting shortcut.
+
+## 3c, 3d, 3e, 3g and 3i · Creatures and weather
+
+**Kept** from [land draws](lands.md#which-mobs-come-there), [Mob numbers](mob-numbers.md) and [the bodies](creatures-other-lands.md). Count at spawn, below first. Keep ordinary screen, lamp, darkness, sight and capacity checks. Rare replaces a draw at 1 in 100 with Luck, twice on Blank, one near each player. A bad fit loses the try. Next try after 1. No after-Turning Point creatures.
+
+**Trial shares** follow the City’s weighted lists. Each row sums to 100 before rare rolls. For underground Lampcaps let the surface creatures join the below list at half their surface pair’s combined weight. Otherwise a World with no planted patch would see only Hearsay.
+
+| Land | Bright surface | Dim surface | Below at either hour | Rare |
+|---|---|---|---|---|
+| Bad Orchard | Fit 40, Wasp 30, Hunter 30 | Wool 50, Gulp 50 | Sleeper 50, Hunter 25, Gulp 25 | Pumpkin by day |
+| Lampcaps | Boys 60, Cheeks 40 | Beetle 60, Bat 40 | Hearsay 50, current surface pair 30/20 | Star Nose below |
+| Leaf Deep | Carp 50, Burr 50 | Sweeper 50, Fox 50 | Larder 60, Carp 40 | Green Leaf on surface |
+
+**City.** Wheelhouse below 50 Oiler / 50 Stilt Wheel, Glass Cave 100 Chime Mite, Ballroom 50 Moth Lamp / 50 Button Thief, as the paired rooms above. Keep [moves, warnings and drops](mobs.md) and [Glass Cave stats](mob-numbers.md). Oiler and Stilt Wheel 70, 34, heavy stamp 68, rests 1.8 and 1.5, third stamp 4. Oil and cogs 1–3 each kill respectively. Oiler’s boots 1 in 25, Stilt Wheel’s spring 1 in 3. Glass group 4–8, each 18 health, 34 hit, ring radius 6, leap 5. Ballroom both 70 and 34. No Stand-in.
+
+**Trial key for all new Mob tables.** S = small, 35 health, 1 × 1, 5 coins and 1 material. U = usual, 70, 1 × 1.8, 9 coins and 1–3. L = large, 140, 2 × 2, 18 coins and 2–4. As in Mob numbers, roll amounts uniformly, second named material one piece at 1 in 3 for U, certain for L. Apply usual participation, trap and unattended rules. A rare guide has no kill payout. No additional special roll unless named.
+
+Use the Oiler’s walk 3, sight 10 and the Stilt Wheel’s rest 1.5 unless changed. Fly or swim at 6, twice walking. Follow the family’s ordinary collision, pull and hold. **Bite** means warn 0.6 like Chime Mite, then strike 2 forward across body height for 0.2 like Doors. **Rush** means warn 0.9 like the weight then travel at 10 for 6 or to a wall. **Spit** means warn 0.6 then one straight shot 12 at 16 like a pin. Face and lock nearest visible standing target on warning, tie by player number. Start within reach, count the first intersecting hit per target only. No touch damage otherwise. Hit 34, light 17, heavy 68 after at least 0.9. A weak part takes double as for rebuilding sand. Use the normal stop and release rules. Trial effects use the same limits for a Guest. No terrain or loot duplication from temporary objects.
+
+### 3e · Bad Orchard
+
+| Mob | Trial move, counter and thread | Drops |
+|---|---|---|
+| Fit to Burst L | Rush heavy, roll another 3 harmlessly. Count double ordinary wear on soft ground. On a fall of 2 or a pull during roll, belly weak for 2. Each damaging blow shrinks width by 0.1 to 1 and adds 0.5 walk speed to 6 | vinegar, pips |
+| Wool Gatherer U | Hang within 6 above a target. Warn 0.6, descend at 6 up to 6, light hit and detach a player’s Tether on contact. Tap its hanging line to drop it, Open 2. Touch fallen wool to hide from Orchard Mob targeting for 4 or until attacking | mould silk, pips |
+| Cider Wasp S | Fly a radius 2 circle every 2 until within Rush range. Rush. Lower half weak. Drip a 2-wide slippery strip at warning for 4 like Camel Spit. Below half fly directly. Pull interrupts circling | vinegar |
+| House Hunter U | Rush through natural soft cells only, one high, never builds or protected cells. Last unit opposite teeth weak. Pull that end to reverse before warning. After three hits leave the apple and walk at 6. Roll a loose fallen weather apple against it to restore the shell, no heal | pips, vinegar |
+| Rotten Gulp U | Use Sand Gulp’s leap with 34. At 35 or below split into two 1 × 1 halves 2 apart, one health pool and one drop. Worm starts left, swaps after each hit. Worm half weak. A hit there or a pull there cancels the other half’s next leap | pips, mould silk |
+| Hollow Sleeper U | Approach someone still within 0.5 for 1. Warn 1, lie across 2 for 2, hit once. A friend’s pull removes it. Burning or a lit lamp within 3 makes the whole body weak. Motion during warning lets the sleeper miss | mould silk, vinegar |
+| Prize Pumpkin | Like Four-Hump, harmless. Require an 8-long clear level approach with a root scale at its far end. Pull moves it 2 at 4. A damaging blow or wall bump ends the try. Deliver whole for 5 M each within 20, half a fruit’s money. Consume once | 45 coins on delivery only |
+
+### 3g · Lampcaps
+
+| Mob | Trial move, counter and thread | Drops |
+|---|---|---|
+| Button Boys U | One group for the limit. Ten caps share health, height 3. Bite with stick reaching 3. Lose one cap per hit and 0.2 height to minimum 1. Base 0.5 weak. A pull there scatters them for 2, no attack. Last lone cap flees at 6 | spores, lampcap threads |
+| Full Cheeks U | Rooted. Within 3 swell for the written 1.5, weak then. Puff radius 3 for 1, light hit, lift 4 as half a cap bounce, Slowed 2. Tether to an anchor to resist lift | spores, lampcap threads |
+| Garden Beetle U | Bite. Lower half weak. Three lit caps, lose one on hit or thread tap. A tap gives one lampcap and draws pursuit at 6 for 4. Empty, stand still 4, relight visually only. At most three harvests per beetle | lampcap threads, spores |
+| Gill Bat S | Rush, light hit and hold 1. Friend pull releases. Back half weak. Every 3 flown grow a temporary two-wide Platform after 1 for 6, every 2 below half. Three live like Acorn Stairs. No permanent collision on death | lampcap threads |
+| Hearsay U | Lay a 4-long wall strand. On contact warn 0.6 then trip the marked length, light hit and hold 1. Alert all within 12 to that contact for 3. Tap a far end to alert there instead. Cut its root with a blow to silence it for 4 | lampcap threads, spores |
+| Star Nose | Harmless like Summer Beetle. With a lit carried lamp and no attack within 6 for 3, run 6 at speed 6 along clear ground, dig in place 2 without removing Blocks. A hit ends it unpaid | 2 spores and 2 threads to each follower within 6 once |
+
+### 3i · Leaf Deep
+
+| Mob | Trial move, counter and thread | Drops |
+|---|---|---|
+| Leaf Carp U | In leaves only. Warn 0.6, leap 6 in 1, peak 3, hit once. Lose one of six folds per leap or hit. At zero retreat harmlessly for 2 then leave unpaid. A pull cancels a leap before takeoff | copper leaves, burr |
+| Peeping Burr U | Closed takes half. Within 3 opens for 1, weak, then Bite. Hold the thread on its lip to keep it open another 1, once per Bite | burr, copper leaf |
+| The Sweeper L | Warn 1, sweep 6 ahead, light hit. Suppress surface support there for 3, pile a three-wide step 2 high at the far end for 3. Pull the brush during warning to cancel. No Block edits | copper leaves, smoked honey |
+| Smoke Fox U | Rush. At absolute wind 30 or higher expose the ember for the written 3 after a Rush, weak and immobile. A pull on the ember exposes it even in calm. Once per Rush | smoked honey, copper leaf |
+| Walking Larder L | Spit in order. Slippery patch 3 wide for 4, Stuck 1, harmless sweet restores 5 health once, Burning per ordinary fire. Harmful projectiles hit light. Pull to skip one spit during warning. After four walk at 6 and Bite | smoked honey, burr |
+| The Last Green Leaf | Harmless. Require one tree within 12. Drift there at 3, a held thread pauses it for at most 2. Hang one personal find for the written minute, then go | 2 copper leaves and 2 burrs per visitor once, like Star Nose |
+
+**Local weather trials** against [the weather rows](lands-table.md) and 3D. Ordinary Spray halves the soft wait from 1 to 0.5 by accumulated wear, doubles cap glow from radius 3 to 6 and halves leaf sink from 3 to 1.5. For the stronger column use Spray with absolute wind ≥30, three quarters of the 40 limit. Leaf storm supports at rest and limits sight to 8. Every 6 of strong Orchard Spray outdoors, one apple per exposed player. Mark the column under their centre for 1 then drop from 8 above at 20, hit 17 once, stop at first support. Roll the fruit with a tap at 4 for 2 then expire. No indoor rain, new liquid, Good Apple or repeat loot.
