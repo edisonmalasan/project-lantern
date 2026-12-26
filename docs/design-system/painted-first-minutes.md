@@ -1,8 +1,8 @@
 # Paintings for the first minutes
 
-The [five choices](audition-verdict.md#paint-these-five-next) follow the [opening minutes](../sandbox/first-two-hours.md). The [words for the paintings](first-minutes-words.txt) include the references and revisions. Only the chosen PNG of each goes into Git LFS. The [Hill Ram](test-hill-ram.md) and [Meadow](painted-meadow.md) set the light, ink and brushwork.
+The [five choices](audition-verdict.md#paint-these-five-next) follow the [opening minutes](../sandbox/first-two-hours.md). The [words for the paintings](first-minutes-words.txt) include the references and revisions. The first run kept only the chosen PNGs. The [new direction](style.md) keeps every repaint, prompt, cut and pivot. The [Hill Ram](test-hill-ram.md) and [Meadow](painted-meadow.md) set the light, ink and brushwork.
 
-**All five paintings passed independent art review.** For assembly, see the [Gulp's guarding post](#1-ordinary-gulp), the [lamp frame](#2-lamp-at-the-start) and [Crumb](#4-crumb) under warm light, the [two Scrap states](#3-scrap-heap) and the [Workbench width](#5-workbench).
+**All five original paintings passed under the earlier direction.** For new Gulp parts use [the repaint](#ordinary-gulp-repaint). For assembly, see the [Gulp's guarding post](#1-ordinary-gulp), the [lamp frame](#2-lamp-at-the-start) and [Crumb](#4-crumb) under warm light, the [two Scrap states](#3-scrap-heap) and the [Workbench width](#5-workbench).
 
 ## How to read the measurements
 
@@ -11,6 +11,30 @@ The World sizes come from the [Mob](../sandbox/meadow-mobs.md#gulp) and [object]
 The placement checks are stills outside Unity at 77 screen pixels per Block. Check movement, final light and warning shapes again in the game.
 
 ## 1. Ordinary Gulp
+
+### Ordinary Gulp repaint
+
+**Art Director PASS for the [nine cuts](art/meadow-repaint-1/gulp-cuts.png)** from [try 1](art/meadow-repaint-1/gulp-1.png), 1536 × 1024, built-in image generator with [these words](art/meadow-repaint-1/gulp-1.txt) and no picture. The [cut script](art/meadow-repaint-1/cut.mjs) writes the [exported boxes and pivots](art/meadow-repaint-1/gulp-cuts.json). All cuts here and below are in source pixels, end excluded. The body, two free eyes and six objects replace the old sheet. The [trial](pictures/meadow-style-day.png) supplies the example.
+
+| Part | Source box | Pivot | Size in the still |
+|---|---|---|---|
+| Jelly | 58,21–978,334 | 518,334 | 103 × 72 px |
+| Eye A | 1146,131–1210,223 | 1178,177 | 5.5 × 8 px |
+| Eye B | 1308,132–1376,224 | 1342,178 | 5 × 7 px |
+| Flowers | 38,379–452,646 | 245,646 | 0.96 × 0.89 Blocks |
+| Gate | 548,361–969,644 | 758.5,644 | 0.90 × 1.015 Blocks |
+| Wall | 1064,404–1486,647 | 1275,647 | 0.92 × 0.90 Blocks |
+| Hive | 81,687–437,1004 | 259,1004 | 0.93 × 0.94 Blocks |
+| Lamp post | 652,680–834,1003 | 743,1003 | 0.65 × 0.99 Blocks |
+| Bag | 1001,756–1455,1003 | 1228,1003 | 0.86 × 0.94 Blocks |
+
+At 77 px per Block put the jelly foot on the ground. Thin the pale middle before scaling with `thin` and a multiplier of `0.36 + 0.64 × smooth(0.65, 0.32, G)`, using the cut’s premultiplied linear green. Draw one object in front, 6 px left and 9 up from the foot. For the gate use 5 left and 12 up so both caps clear the skin. Put the eyes at (33,−30) and (39,−23). Mirror the whole placement for the left side. Keep the 1.2 × 1 Block hit box.
+
+All six break the top in silhouette. At full size and quarter size in colour and grey, the uneven caps and diagonal separate the gate from the wall. The tall thick post shows which side guards in both stills. Keep the snail on the short post. The old side must guard until the 0.8 s turn completes. Still to check in motion are cancelled turns, the gate swing, trailing contents, the lamp’s light and the warning on landing.
+
+The source cleared Snare by 9.40, but the warm hive reached 6.74. The script mixes warm pixels (R > G > B) towards their linear luminance by 30% on the hive and 12% on the flowers. The exported cuts clear 11.27 unlit. Using the [oak lighting test](painted-meadow.md#sheet-9-repaint--pass-for-the-cut-leaves), minima over the cuts and seven poses at 16 quarter-pixel offsets were Slam 15.12, Sweep 19.54, Toll 16.91 and Snare 8.86. The poses alone reached 9.20. No pale fringe on black, night sky or bark.
+
+### Original Gulp construction reference
 
 [Sheet, try 3](first-gulp-3.png) · [What it swallowed](../sandbox/creatures-meadow.md#gulp) · **Art Director PASS at `0034da80`.**
 

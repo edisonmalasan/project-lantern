@@ -8,6 +8,20 @@ import { writePng } from '../../tools/sheet.mjs';
 
 const path = name => fileURLToPath(new URL(name, import.meta.url));
 const sheets = {
+  gulp: {
+    source: 'gulp-1.png', columns: 3,
+    pieces: {
+      jelly:   [[58, 21, 978, 334], [518, 334]],
+      eyeA:    [[1146, 131, 1210, 223], [1178, 177]],
+      eyeB:    [[1308, 132, 1376, 224], [1342, 178]],
+      flowers: [[38, 379, 452, 646], [245, 646]],
+      gate:    [[548, 361, 969, 644], [758.5, 644]],
+      wall:    [[1064, 404, 1486, 647], [1275, 647]],
+      hive:    [[81, 687, 437, 1004], [259, 1004]],
+      lamp:    [[652, 680, 834, 1003], [743, 1003]],
+      bag:     [[1001, 756, 1455, 1003], [1228, 1003]]
+    }
+  },
   oak: {
     source: 'oak-2.png', columns: 2,
     pieces: {
@@ -22,7 +36,18 @@ const sheets = {
 };
 
 // Remove the remaining magenta along the sunlit leaf edges in linear light.
-function prepare(name, q) {
+function prepare(sheet, name, q) {
+  if (sheet !== 'oak') {
+    const amount = { hive: .30, flowers: .12 }[name];
+    if (!amount) return;
+    for (let i = 0; i < q.p.length; i += 4) {
+      const r = q.p[i], g = q.p[i + 1], b = q.p[i + 2];
+      if (r <= g || g <= b) continue;
+      const y = .2126 * r + .7152 * g + .0722 * b;
+      for (let k = 0; k < 3; k++) q.p[i + k] += amount * (y - q.p[i + k]);
+    }
+    return;
+  }
   const p = q.p;
   // Thin the wash left between the small sunlit leaves. Keep solid twigs.
   thin(q, (x, y, i) => smooth(.74, .98, p[4 * i + 3]));
@@ -51,7 +76,7 @@ for (const [sheet, { source, columns, pieces }] of Object.entries(sheets)) {
     const [box, [u, v]] = pieces[name];
     const [l, t, r, b] = box;
     const q = alone(src, box, 6);
-    prepare(name, q);
+    prepare(sheet, name, q);
     const x = i % columns * width + 24, y = Math.floor(i / columns) * height + 24;
     // Tightening the edge can detach a few specks. Drop them before packing.
     const clean = alone(q, [6, 6, q.w - 6, q.h - 6]);
