@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.TestTools;
 
 namespace Lantern.Tests
@@ -23,18 +24,25 @@ namespace Lantern.Tests
                 SpiritFigure figure = Figure(spirit);
                 Assert.IsTrue(figure.IsShown);
                 bool isHosts = spirit == host || spirit == hostOnGuest;
-                Assert.AreEqual(isHosts ? "wick" : "reed", figure.Character, "The same on both screens.");
+                Assert.AreEqual(SpiritIdentity.FaceOf(isHosts), figure.Face, "The same on both screens.");
                 Assert.AreEqual(SpiritMove.Idle, figure.Move);
                 Assert.AreEqual(0f, spirit.GetComponent<SpriteRenderer>().color.a, "The plain shape does not show under it.");
                 SpriteRenderer[] parts = Parts(spirit);
                 Assert.Greater(parts.Length, 20);
                 Assert.IsTrue(parts.All(part => part.sprite != null));
 
-                Bounds drawn = parts.Where(part => part.sprite.name != "glow").Select(part => part.bounds)
-                    .Aggregate((a, b) => { a.Encapsulate(b); return a; });
                 float feet = spirit.transform.position.y - 0.4f;
-                Assert.AreEqual(feet, drawn.min.y, 0.12f, "It stands on the floor.");
-                Assert.That(drawn.max.y - feet, Is.InRange(1.1f, 1.7f), "How tall it is.");
+                Assert.AreEqual(feet, parts.Where(part => part.sprite.name == "foot").Min(part => part.bounds.min.y), 0.12f,
+                    "It stands on the floor.");
+                float Top(IEnumerable<SpriteRenderer> drawn) => drawn.Max(part => part.bounds.max.y) - feet;
+                Assert.That(Top(parts.Where(part => part.sprite.name != "glow" && !IsFire(part))), Is.InRange(0.85f, 1.45f),
+                    "How tall the player is.");
+                Assert.That(Top(parts.Where(IsFire)), Is.InRange(1.4f, 2.4f), "How high the fire burns over them.");
+                // Behind everything that warns or hurts, and every player's mask and weapon.
+                int fire = SortingOrder(parts.First(IsFire)), own = SortingOrder(parts.First(part => part.sprite.name == "mask"));
+                Assert.Less(fire, -12, "Behind the hooks and their chains.");
+                Assert.Greater(fire, -30, "In front of the back walls.");
+                Assert.AreEqual(spirit.GetComponent<SpriteRenderer>().sortingOrder, own, "The body where the plain shape is.");
             }
         }
 
@@ -219,7 +227,8 @@ namespace Lantern.Tests
         {
             // How far each strip may swing out in a fast fall, from the back to the front.
             float[] most = { 60f, 45f, 24f, 45f, 60f };
-            var puppet = new SpiritPuppet(SpiritPictures.Motion);
+            SpiritPictures pictures = SpiritPictures.For(SpiritIdentity.FaceOf(true));
+            var puppet = new SpiritPuppet(SpiritPictures.Motion, pictures.Rig, pictures.Mask, 0);
             puppet.Play(SpiritMove.Jump);
             for (int frame = 0; frame < 20; frame++)
                 puppet.Update(1f / 60f, ahead, 15f);
@@ -229,7 +238,8 @@ namespace Lantern.Tests
             {
                 puppet.Update(1f / 60f, ahead, -20f);
                 for (int strip = 0; strip < most.Length; strip++)
-                    Assert.LessOrEqual(Mathf.Abs(puppet.Pose.strips[strip]), most[strip] + 0.01f, $"Strip {strip} in frame {frame}.");
+                    Assert.LessOrEqual(Mathf.Abs(puppet.Pose.strips[strip]), most[strip] * pictures.Rig.Body.stripSpread + 0.01f,
+                        $"Strip {strip} in frame {frame}.");
             }
         }
 
@@ -246,12 +256,12 @@ namespace Lantern.Tests
             foreach (LanternVitals seen in new[] { guest, guestOnHost })
                 Assert.Less(Vector2.Distance(Figure(seen).Heart, seen.transform.position), 0.8f, "The ember, for a thread.");
 
-            // The sizes of SpiritRig.ArrangeGhost: it breathes, but at rest it is never over 2.
-            Assert.LessOrEqual(Ember(guestOnHost).x, 2.01f);
-            Assert.LessOrEqual(Ember(guest).x, 2.01f);
+            // The sizes of SpiritRig.ArrangeGhost: it breathes, but at rest it is never over 1.08.
+            Assert.LessOrEqual(Ember(guestOnHost).x, 1.09f);
+            Assert.LessOrEqual(Ember(guest).x, 1.09f);
             Place(host, GuestStart + Vector2.left);
             yield return HostGuestRig.WaitUntil(
-                () => Ember(guestOnHost).x > 2.15f && Ember(guest).x > 2.15f, "the ember to grow on both screens");
+                () => Ember(guestOnHost).x > 1.3f && Ember(guest).x > 1.3f, "the ember to grow on both screens");
 
             yield return HostGuestRig.WaitUntil(
                 () => !Figure(guest).IsGhost && !Figure(guestOnHost).IsGhost, "the living figure on both screens");
@@ -349,7 +359,12 @@ namespace Lantern.Tests
             .Where(part => part.enabled && part.name == "Part")
             .ToArray();
 
-        /// <summary>How big the ember in a Ghost's lamp is drawn.</summary>
+        private static bool IsFire(SpriteRenderer part) => part.sprite.name == "core" ||
+            part.sprite.name.StartsWith("fire") || part.sprite.name.StartsWith("line");
+
+        private static int SortingOrder(SpriteRenderer part) => part.GetComponentInParent<SortingGroup>().sortingOrder;
+
+        /// <summary>How big the ember of a Ghost is drawn.</summary>
         private static Vector3 Ember(LanternVitals spirit) =>
             Parts(spirit).Single(part => part.sprite.name == "ember").transform.localScale;
 

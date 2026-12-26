@@ -39,9 +39,9 @@ namespace Lantern.Tests
                 Assert.IsTrue(seen.GetComponent<SpiritFigure>().IsGhost);
                 string[] parts = seen.GetComponentsInChildren<SpriteRenderer>()
                     .Where(part => part.enabled && part.name == "Part").Select(part => part.sprite.name).ToArray();
-                CollectionAssert.IsSubsetOf(new[] { "ghost-lamp", "ember", "smoke0" }, parts);
-                CollectionAssert.IsEmpty(parts.Intersect(new[] { "flame", "torso", "thigh", "weapon" }),
-                    "No flame, body, legs or blade: another outline, not only another colour.");
+                CollectionAssert.IsSubsetOf(new[] { "ghost-mask", "ember", "smoke0" }, parts);
+                CollectionAssert.IsEmpty(parts.Intersect(new[] { "mask", "core", "torso", "thigh", "weapon" }),
+                    "No fire, body, legs or blade: another outline, not only another colour.");
                 Assert.IsTrue(seen.IsFallen, "A Ghost is not a living player.");
             }
             Assert.IsFalse(Ghost(host).IsGhost || Ghost(hostOnGuest).IsGhost, "The friend is still standing.");

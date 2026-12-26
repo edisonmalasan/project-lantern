@@ -361,27 +361,44 @@ namespace Lantern
 
         // ---- What is drawn ----
 
-        /// <summary>Where this player's thread ends on this screen, if one is drawn.</summary>
-        private bool ThreadEnd(out Vector3 end)
+        /// <summary>
+        /// Where this player's thread starts and ends on this screen, if one is drawn. It runs from the hand of whoever
+        /// holds it to the chest of whoever is held.
+        /// </summary>
+        private bool ThreadEnd(out Vector3 start, out Vector3 end)
         {
             TetherTarget shown = Shown;
             if (Time.time < pullThreadUntil && !Gone(pullThread))
-                end = Heart(pullThread);
+            {
+                // This is the player being pulled, and the other one holds the thread.
+                start = Heart(transform);
+                end = Hand(pullThread);
+            }
             else if (shown != null)
+            {
+                start = Hand(transform);
                 end = Heart(shown.transform);
+            }
             else if (Time.time < flyFrom + FlySeconds && !Gone(flyTo))
-                end = Vector3.Lerp(Heart(transform), Heart(flyTo), (Time.time - flyFrom) / FlyOutSeconds);
+            {
+                start = Hand(transform);
+                end = Vector3.Lerp(start, Heart(flyTo), (Time.time - flyFrom) / FlyOutSeconds);
+            }
             else
             {
-                end = default;
+                start = end = default;
                 return false;
             }
             return true;
         }
 
-        /// <summary>Where a thread joins something: at a player's flame, or in the middle of anything else.</summary>
+        /// <summary>Where a thread takes hold: a player's chest, or the middle of anything else.</summary>
         private static Vector3 Heart(Transform thing) =>
             thing.TryGetComponent(out SpiritFigure figure) ? figure.Heart : thing.position;
+
+        /// <summary>Where a player's thread begins: in the free hand.</summary>
+        private static Vector3 Hand(Transform player) =>
+            player.TryGetComponent(out SpiritFigure figure) ? figure.Hand : player.position;
 
         // A player who left may be kept, switched off, for reuse instead of destroyed.
         private static bool Gone(Transform player) => player == null || !player.gameObject.activeInHierarchy;

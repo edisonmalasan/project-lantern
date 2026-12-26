@@ -847,7 +847,7 @@ namespace Lantern.Tests
             yield return null;
             Assert.IsTrue(tether.Line.enabled, "no line is drawn");
             Assert.Less(Vector2.Distance(tether.Line.GetPosition(0), middle), 0.7f,
-                "where the line starts: at the flame, a little above the middle");
+                "where the line starts: at the hand, near the middle");
             Assert.Less(Vector2.Distance(tether.Line.GetPosition(1), end), 0.01f, "where the line ends");
         }
 

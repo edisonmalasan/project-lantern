@@ -31,3 +31,15 @@ jobs:
           dotnet-version: "10.0.x"
       - name: The C# gives the same numbers as the drawings
         run: node docs/design-system/tools/check-csharp.mjs --breaks
+      - name: The drawing code compiles against a stand-in engine
+        run: node docs/design-system/tools/look.mjs --compile
+      # The game's own code puts the pictures together, without Unity: to look at, not a proof.
+      - name: Fetch the pictures
+        run: git lfs pull --include="game/Assets/Lantern/Resources/**"
+      - name: Paint the scenes
+        run: node docs/design-system/tools/look.mjs painted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: painted
+          path: painted
+          retention-days: 7

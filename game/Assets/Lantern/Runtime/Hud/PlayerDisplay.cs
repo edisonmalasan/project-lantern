@@ -37,7 +37,7 @@ namespace Lantern
                 new Vector2(Width, Height));
             root.localScale = Vector3.one * Size;
             HudParts.Picture(root, "Backing", HudParts.TopLeft, Vector2.zero, new Vector2(Width, Height),
-                HudParts.Backing);
+                HudParts.PlayerBacking);
             lamp = HudParts.Picture(root, "Lamp", HudParts.TopLeft, new Vector2(Padding, -Padding), LampSize,
                 Color.white);
             label = HudParts.Words(root, "Name", HudParts.TopLeft, new Vector2(TextLeft, -6f), new Vector2(200f, 32f),
@@ -99,16 +99,18 @@ namespace Lantern
         private void ShowHealth(int now)
         {
             health = now;
-            string who = IsWick ? "wick" : "reed";
+            var look = SpiritIdentity.FaceOf(IsWick);
+            // The flames have the colour of this player's fire, and the badge the head of its mask.
+            string colour = SpiritPictures.Name(look.Colour), mask = SpiritPictures.Name(look.Mask);
             for (int i = 0; i < flames.Length; i++)
             {
                 if (i < now)
-                    HudPictures.Put(flames[i], "flame-" + who, HudPictures.Shape.Flame, Colour);
+                    HudPictures.Put(flames[i], "flame-" + colour, HudPictures.Shape.Flame, Colour);
                 else
-                    HudPictures.Put(flames[i], "flame-out-" + who, HudPictures.Shape.LostFlame, HudParts.Mist);
+                    HudPictures.Put(flames[i], "flame-out-" + colour, HudPictures.Shape.LostFlame, HudParts.Mist);
             }
             flames[0].rectTransform.localScale = Vector3.one;
-            HudPictures.Put(lamp, (IsDark ? "lamp-out-" : "lamp-") + who,
+            HudPictures.Put(lamp, (IsDark ? "lamp-out-" : "lamp-") + mask,
                 IsWick ? HudPictures.Shape.RoundLamp : HudPictures.Shape.TallLamp,
                 IsDark ? HudParts.Mist * new Color(1f, 1f, 1f, 0.4f) : Colour);
         }

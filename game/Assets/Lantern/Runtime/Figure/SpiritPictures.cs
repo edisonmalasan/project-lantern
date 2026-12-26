@@ -87,6 +87,9 @@ namespace Lantern
             return pictures;
         }
 
+        /// <summary>Whether this sheet is here. The first time it is asked for and missing, that is said as an error.</summary>
+        public static bool Has(string sheet) => Load(sheet) != null;
+
         private static Sheet Load(string name)
         {
             if (sheets.TryGetValue(name, out Sheet sheet))

@@ -3,7 +3,11 @@
 using System;
 using UnityEngine;
 
-namespace FishNet.Object { public class NetworkObject : MonoBehaviour { public bool IsOwner; } }
+namespace FishNet.Object
+{
+    public class NetworkManager { public bool IsServerStarted; }
+    public class NetworkObject : MonoBehaviour { public bool IsOwner; public NetworkManager NetworkManager = new(); }
+}
 
 namespace Lantern
 {
@@ -59,6 +63,7 @@ namespace Lantern
     }
 
     public sealed class BossArena : MonoBehaviour { public const float RailHeight = 12f; }
+    public static class HudText { public const string Wick = "Wick", Reed = "Reed"; }
     public static class PauseMenu { public static bool IsCovering => false; }
     public static class WinSound { public static AudioClip Clip => null; }
     public static class UiText { public const string HitTheClapper = "", BellSilenced = ""; }
