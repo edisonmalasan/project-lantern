@@ -11,7 +11,7 @@ By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.
 | Pass | What | Files to copy |
 |---|---|---|
 | 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
-| **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 32 |
+| **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 33 |
 | 2 | The painted Meadow, all of it at once: oak, moss stone, flowers, hazel, hills, Gulp, Crumb, lamp, Workbench, Scrap heap | 15 more |
 
 ![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
@@ -41,6 +41,7 @@ All drawn ones are in [look/step-1](../sandbox/look/step-1/README.md) at 80 pixe
 | – | Back wall, built timber | Drawn | `ground-wall-built.png` | 1280 × 1280 |
 | – | Back wall, natural | Drawn, with a torn edge. One for all grounds | `ground-wall.png`, `edge-wall.png` | 1280 × 1280 |
 | – | Dug cracks, aim frame, crumbs | Drawn | `crack-…` in `ground.png`, `aim-…` and `crumb-…` in `marks.png` | 80 × 80, 192 × 192, 40 × 40 |
+| – | Pick, axe and hammer in the hand | Drawn. [How they are swung](dig-and-place.md) | `hand-…` in `hand.png` in look/step-1 | 160 a Block |
 
 **Every edge sheet is 1024 × 452** and has its mask beside it (`edge-stone-mask.png`). Without edges, a large drawing simply stops at the Block's straight side. That is good enough for the first evening.
 
@@ -83,7 +84,7 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 
 ## The list for the programmer
 
-[first-world.json](art/first-world/first-world.json) has 48 files, 244 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+[first-world.json](art/first-world/first-world.json) has 49 files, 250 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
 
 - **A part:** `name`, `file`, its box (`x`, `y`, `width`, `height`), the point it is placed by (`hingeX`, `hingeY`), `blocksWide` and `blocksHigh`, `layer`, `ownLight`, `compressed`, and `key`, its letter in the World's text. Box and point have the form that `PictureSheet` reads today: from the upper left, the point counted inside the box.
 - **`pass`** says when a part or file is taken, `passes` what each means.
