@@ -306,10 +306,11 @@ namespace Lantern.Tests.Rules
             var at = Point(162.5f, 150.5f, use: true);
             at.Choose = 1;
 
+            Use(hand, reed, at, Tick);
+            Assert.IsNull(hand.Target, "no frame");
             CollectionAssert.IsEmpty(Use(hand, reed, at, 2));
 
-            Assert.IsNull(hand.Target);
-            Assert.AreEqual(BlockKind.Stone, At(162, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(162, 150));
         }
 
         [Test]
