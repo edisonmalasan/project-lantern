@@ -1,6 +1,6 @@
 # Digging and placing: how it looks
 
-By the Artist, 2026-12-26. **Waits for the Art Director. Nothing here has run in Unity.** For the Lead Programmer and the Item Programmer. The words are those of `WorldHand` on `feat/world-hand`.
+By the Artist, 2026-12-26. **Passed by the Art Director the same day, with one change: the quieter aim frame, now in. Nothing here has run in Unity.** For the Lead Programmer and the Item Programmer. The words are those of `WorldHand` on `feat/world-hand`.
 
 ![Digging in silt and stone, up, down, on the thread, with axe and hammer, and placing: full light above, a third below](pictures/dig-and-place.png)
 
@@ -63,13 +63,14 @@ pose    = from the blow's pose (time 0) to the move at `time`, by `far`
 
 ## Aim frame
 
-Only on the player's own PC, at full brightness also in the dark, its middle on the middle of the Block.
+Only on the player's own PC, its middle on the middle of the Block. It shines by itself, but quieter than the players: strengths are in `aim` in the JSON.
 
-| `Why` | Picture |
-|---|---|
-| None | `aim` on `Target` and on `Second` |
-| TooFar | `aim-far`, corners only. Its half strength is in the picture |
-| Anything else | `aim-no`, the frame broken in two |
+| `Why` | Picture | Strength |
+|---|---|---|
+| None | `aim` on `Target` | 0.75 |
+| None | `aim` on `Second` | 0.5 |
+| TooFar | `aim-far`, corners only | 1: its half strength is in the picture |
+| Anything else | `aim-no`, the frame broken in two | 0.75 |
 
 ## Crumbs
 

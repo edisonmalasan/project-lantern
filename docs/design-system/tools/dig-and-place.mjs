@@ -27,6 +27,8 @@ const PLAIN = JSON.parse(readFileSync(join(base, 'plain-blocks.json'), 'utf8')).
 // ---------------------------------------------------------------- What belongs to each kind of Block
 /** How solid a crack lies on its Block: the white ones on firm ground would shout louder than the players. */
 const STRENGTH = { 'crack-firm': 0.65, 'crack-loose': 1 }, CRUMB_LIGHT = 2.6;
+/** The frame shines by itself, so in the dark it must stay below the players' flames. far is half as strong in its picture already. */
+const AIM = { target: 0.75, second: 0.5, no: 0.75, far: 1 };
 const SOFT = ['MeadowSoil', 'Rubble', 'Silt'], WOOD = ['Timber', 'HouseTimber'];
 /** Cracks go by how a Block is dug (BlockType: Loose or Firm), crumbs by what it is made of. Their colour is the plain Block's lighter one, so both passes have the same. */
 const kinds = () => Object.fromEntries(Object.entries(PLAIN).filter(([, q]) => q.hardness).map(([name, q]) => [name, { cracks: q.ground === 'Loose' ? 'crack-loose' : 'crack-firm', crumbs: SOFT.includes(name) ? 'soft' : WOOD.includes(name) ? 'wood' : 'stone', tint: TINT[name] ?? q.top }]));
@@ -36,7 +38,7 @@ const TOOLS = { Pick: { 1: 'hand-scrap-pick', 3: 'hand-bell-pick' }, Axe: { 1: '
 
 async function data() {
   const { move } = await import('./build-parts.mjs'), { grip, ...feel } = Dig.FEEL;
-  return { about: 'Made by tools/dig-and-place.mjs. Never edit by hand: the moves are in art/dig-motion.js. moves: as in mask-motion.json. In a dig, time is the share of one blow, 0 and 1 are the blow. turnedOver: draw the tool with sy = -1.', feel, turnedOver: ['digUp'], tools: TOOLS, cracks: STRENGTH, crumbs: Dig.CRUMBS, kinds: kinds(), moves: Object.entries(Dig.CLIPS).map(([n, c]) => move(n, c)) };
+  return { about: 'Made by tools/dig-and-place.mjs. Never edit by hand: the moves are in art/dig-motion.js. moves: as in mask-motion.json. In a dig, time is the share of one blow, 0 and 1 are the blow. turnedOver: draw the tool with sy = -1.', feel, turnedOver: ['digUp'], tools: TOOLS, cracks: STRENGTH, aim: AIM, crumbs: Dig.CRUMBS, kinds: kinds(), moves: Object.entries(Dig.CLIPS).map(([n, c]) => move(n, c)) };
 }
 const FILE = join(base, 'art/dig-and-place.json'), text = d => `{\n${Object.entries(d).map(([k, v]) => ` "${k}": ${k === 'moves' ? `[\n${v.map(m => '  ' + JSON.stringify(m)).join(',\n')}\n ]` : JSON.stringify(v)}`).join(',\n')}\n}\n`;
 
@@ -71,17 +73,17 @@ function line(s, [ax, ay], [bx, by], r, c, a) { const L = Math.hypot(bx - ax, by
 // ---------------------------------------------------------------- Pictures
 const MAP = ['sss##############.........', 'sss....##..##.#..........', 'sss....##..##.#..........', 'sss....##.....#.....,,,,,', 'sss....##.....#.....,,,,,', 'sss########s#############', 'ssss#####################'].map(r => r.slice(0, 25));
 function show(dim) {
-  const F = 5, s = new Scene(MAP, { inside: 3, lamps: [lamp(5, 3, 12), lamp(11, 4, 12), lamp(17, 3, 12), lamp(22, 3, 12)] }), aims = [], aim = (x, y, n = 'aim') => aims.push([x + 0.5, y + 0.5, n]);
+  const F = 5, s = new Scene(MAP, { inside: 3, lamps: [lamp(5, 3, 12), lamp(11, 4, 12), lamp(17, 3, 12), lamp(22, 3, 12)] }), aims = [], aim = (x, y, how = 'target') => aims.push([x + 0.5, y + 0.5, how]);
   s.piece('stands', 'tree-foot', 18.9, F, { brown: true }); for (const k of [1, 2, 3]) s.piece('stands', 'tree-trunk-1', 18.9, F - k, { brown: true }); s.piece('ground', 'built-stone-1', 23, F, {}); 
   for (const y of [3, 4]) { crack(s, 'Stone', 7, y, 3); crack(s, 'Silt', 2, y, 1); } crack(s, 'Stone', 11, 2, 1); crack(s, 'Silt', 11, 5, 1); crack(s, 'Stone', 14, 3, 1); if (dim < 1) darken(s, dim);
-  crumbs(s, 'Silt', 3, 4, 1, 0.12, 5, 3, dim); person(s, 'reed', 4.1, F, -1, posed('reed', { move: 'digLevel', t: 0 }), { item: 'hand-scrap-pick', dim }); aim(2, 4); aim(2, 3);
-  crumbs(s, 'Stone', 7, 4, -1, 0.24, 2, 5, dim); person(s, 'wick', 5.9, F, 1, posed('wick', { move: 'digLevel', t: 0.72 }), { item: 'hand-scrap-pick', dim }); aim(7, 4); aim(7, 3);
+  crumbs(s, 'Silt', 3, 4, 1, 0.12, 5, 3, dim); person(s, 'reed', 4.1, F, -1, posed('reed', { move: 'digLevel', t: 0 }), { item: 'hand-scrap-pick', dim }); aim(2, 4); aim(2, 3, 'second');
+  crumbs(s, 'Stone', 7, 4, -1, 0.24, 2, 5, dim); person(s, 'wick', 5.9, F, 1, posed('wick', { move: 'digLevel', t: 0.72 }), { item: 'hand-scrap-pick', dim }); aim(7, 4); aim(7, 3, 'second');
   crumbs(s, 'Stone', 11.5, 3.1, 1, 0.2, 2, 8, dim); person(s, 'wick', 11, F, 1, posed('wick', { move: 'digUp', t: 1 }), { item: 'hand-bell-pick', over: true, dim }); aim(11, 2);
   crumbs(s, 'Silt', 11.7, 5, -1, 0.14, 2, 11, dim); person(s, 'reed', 12.6, F, -1, posed('reed', { move: 'digDown', t: 0 }), { item: 'hand-scrap-pick', dim }); aim(11, 5);
   const hang = body('reed', 'swing', { ahead: -1, time: 0.8 }).update(1 / 60, -1, 0); crumbs(s, 'Stone', 15, 3.4, 1, 0.16, 2, 14, dim); person(s, 'reed', 16, 3.9, -1, posed('reed', { below: hang, move: 'digLevel', t: 1, free: 'one' }), { item: 'hand-scrap-pick', dim, thread: rope(s, [15.6, 1]) }); aim(14, 3);
   crumbs(s, 'Timber', 18.6, 4.3, -1, 0.16, 2, 17, dim); person(s, 'wick', 17.7, F, 1, posed('wick', { move: 'digLevel', t: 0 }), { item: 'hand-axe', dim }); aim(18, 4);
-  person(s, 'reed', 20.5, F, 1, posed('reed', { move: 'digLevel', t: 0.95 }), { item: 'hand-hammer', dim }); person(s, 'wick', 22.8, F, 1, posed('wick', { move: 'placeLevel', t: 0.05 }), { held: 'stone', dim }); aim(24, 3); aim(16, 1, 'aim-far');
-  for (const [x, y, n] of aims) s.piece('marks', n, x, y, { own: true }); return whole(s);
+  person(s, 'reed', 20.5, F, 1, posed('reed', { move: 'digLevel', t: 0.95 }), { item: 'hand-hammer', dim }); person(s, 'wick', 22.8, F, 1, posed('wick', { move: 'placeLevel', t: 0.05 }), { held: 'stone', dim }); aim(24, 3); aim(16, 1, 'far');
+  for (const [x, y, how] of aims) s.piece('marks', how === 'far' || how === 'no' ? 'aim-' + how : 'aim', x, y, { own: true, much: AIM[how] }); return whole(s);
 }
 function picture() {
   const page = new Picture(1925, 1078), a = show(1), b = show(1 / 3); under(page, a, 0, 0); under(page, b, 0, 539); const at = (x, y, t) => [x * SCREEN, y, t, 14, '#f3ead2', true];

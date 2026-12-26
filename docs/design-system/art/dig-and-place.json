@@ -4,6 +4,7 @@
  "turnedOver": ["digUp"],
  "tools": {"Pick":{"1":"hand-scrap-pick","3":"hand-bell-pick"},"Axe":{"1":"hand-axe","2":"hand-snipper-axe"},"Hammer":{"1":"hand-hammer","2":"hand-snipper-hammer"}},
  "cracks": {"crack-firm":0.65,"crack-loose":1},
+ "aim": {"target":0.75,"second":0.5,"no":0.75,"far":1},
  "crumbs": {"hit":2,"broken":5,"lives":0.5,"falls":16,"out":[1.2,3.4],"up":[0.8,3.2],"turns":500,"size":[0.8,1.2],"kinds":{"stone":1,"wood":4,"soft":7}},
  "kinds": {"Stone":{"cracks":"crack-firm","crumbs":"stone","tint":"#79837f"},"MeadowSoil":{"cracks":"crack-firm","crumbs":"soft","tint":"#7d6552"},"Rubble":{"cracks":"crack-loose","crumbs":"soft","tint":"#a49b8d"},"Silt":{"cracks":"crack-loose","crumbs":"soft","tint":"#94866c"},"Timber":{"cracks":"crack-firm","crumbs":"wood","tint":"#8f7d69"},"HouseTimber":{"cracks":"crack-firm","crumbs":"wood","tint":"#84725f"},"Brick":{"cracks":"crack-firm","crumbs":"stone","tint":"#84675f"},"Glass":{"cracks":"crack-firm","crumbs":"stone","tint":"#c2dce2"},"HardStone":{"cracks":"crack-firm","crumbs":"stone","tint":"#596066"},"BrassOre":{"cracks":"crack-firm","crumbs":"stone","tint":"#a08a55"},"ColdIronOre":{"cracks":"crack-firm","crumbs":"stone","tint":"#8b999f"}},
  "moves": [
