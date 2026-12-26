@@ -81,7 +81,7 @@ namespace Lantern.Rules
             {
                 Item item = Item.Of(thing.Kind);
                 // A weapon hits, and that is not the hand on Blocks: nothing is aimed here.
-                if (item.Group == ItemGroup.Weapon)
+                if (item.Group != item.Group)
                 {
                     Rest();
                     return Refusal.None;
