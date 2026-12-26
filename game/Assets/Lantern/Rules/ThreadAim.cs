@@ -26,18 +26,19 @@ namespace Lantern.Rules
         }
 
         // Where the player is and aims.
-        private readonly struct Look
+        internal readonly struct Look
         {
             public readonly float X, Y, AlongX, AlongY, Widest;
             public readonly bool Rough;
 
-            public Look(float x, float y, float aimX, float aimY, bool pointed, int facing, ThreadTuning tuning)
+            public Look(float x, float y, float aimX, float aimY, bool pointed, int facing, ThreadTuning tuning,
+                bool forBlocks = true)
             {
                 X = x;
                 Y = y;
                 Rough = !pointed || aimX == 0 && aimY == 0;
-                // Steering flat, downwards or not at all counts as forwards and up.
-                if (Rough && !(aimY > 0))
+                // Flat or downward steering means forwards and up only for Blocks.
+                if (Rough && (forBlocks ? aimY <= 0 : aimX == 0 && aimY == 0))
                 {
                     aimX = aimX > 0 ? 1 : aimX < 0 ? -1 : facing < 0 ? -1 : 1;
                     aimY = 1;
@@ -47,6 +48,12 @@ namespace Lantern.Rules
                 AlongY = aimY / length;
                 Widest = Rough ? tuning.LooseDegrees : tuning.HelpDegrees;
             }
+
+            public float Degrees(float dx, float dy, float distance) => distance == 0 ? 0
+                : (float)(Math.Acos(Math.Clamp((dx * AlongX + dy * AlongY) / distance, -1, 1)) * 180 / Math.PI);
+
+            public float Score(float degrees, float distance, ThreadTuning tuning) =>
+                degrees / Widest + tuning.NearnessWeight * distance / tuning.Reach;
         }
 
         /// <summary>
@@ -55,7 +62,7 @@ namespace Lantern.Rules
         /// left. held is what is chosen or tied now, which only a clearly better one takes the place of.
         /// </summary>
         public static ThreadChoice Choose(World world, float x, float y, float aimX, float aimY, bool pointed,
-            int facing, ThreadTuning tuning, ThreadHold? held)
+            int facing, ThreadTuning tuning, ThreadHold? held, ArrivedChunks ground = null)
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
@@ -82,20 +89,20 @@ namespace Lantern.Rules
                     {
                         if (!Seen(world, look, spot, side, tuning.Reach, out Face face))
                             continue;
-                        float score = face.Degrees / look.Widest + tuning.NearnessWeight * face.Distance / tuning.Reach;
+                        float score = look.Score(face.Degrees, face.Distance, tuning);
                         bool isHeld = held is ThreadHold now && now.Spot == spot && now.Side == side.Name;
                         float rank = isHeld ? score - tuning.Stickiness : score;
                         if (best is ThreadHold other
                             && (rank > bestRank || rank == bestRank && Order(face.Hold, other) > 0))
                             continue;
-                        if (!IsInView(world, x, y, face.Hold))
+                        if (!IsInView(world, x, y, face.Hold, ground))
                             continue;
                         best = face.Hold;
                         bestScore = score;
                         bestRank = rank;
                     }
                 }
-            return best is ThreadHold taken ? new ThreadChoice(taken, bestScore) : WhyNot(world, look, tuning);
+            return best is ThreadHold taken ? new ThreadChoice(taken, bestScore) : WhyNot(world, look, tuning, ground);
         }
 
         /// <summary>
@@ -133,8 +140,7 @@ namespace Lantern.Rules
             ThreadHold hold = On(spot, side);
             float toX = hold.X - look.X, toY = hold.Y - look.Y;
             float distance = (float)Math.Sqrt(toX * toX + toY * toY);
-            float degrees = distance == 0 ? 0 : (float)(Math.Acos(Math.Max(-1,
-                Math.Min(1, (toX * look.AlongX + toY * look.AlongY) / distance))) * 180 / Math.PI);
+            float degrees = look.Degrees(toX, toY, distance);
             face = new Face(hold, distance, degrees);
             // The player must be out in front of the side, as it looks out of its cell.
             return toX * (side.ToY - side.Y) - toY * (side.ToX - side.X) < 0 && distance <= reach && degrees <= look.Widest
@@ -147,21 +153,25 @@ namespace Lantern.Rules
 
         // Whether the straight way to the end meets nothing before it. The Host asks the same, so that it grants what was
         // chosen. Meeting the cell itself by another of its sides means the side faces away.
-        internal static bool IsInView(World world, float x, float y, ThreadHold hold)
+        internal static bool IsInView(World world, float x, float y, ThreadHold hold, ArrivedChunks ground = null)
         {
-            CellHit? hit = CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: false);
+            if (ground != null && ground.IsUnknown(hold.Spot))
+                return false;
+            CellHit? hit = CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: false, ground);
             return !(hit is CellHit met) || met.Spot == hold.Spot && met.Side == hold.Side;
         }
 
         // Nothing that holds was to be had: the reason of the Block nearest to the aim, or none.
-        private static ThreadChoice WhyNot(World world, Look look, ThreadTuning tuning)
+        private static ThreadChoice WhyNot(World world, Look look, ThreadTuning tuning, ArrivedChunks ground)
         {
             float far = 2 * tuning.Reach;
             // What the aim itself runs into is the nearest there can be.
             CellHit? ahead = CellCast.First(world, look.X, look.Y, look.X + look.AlongX * far,
-                look.Y + look.AlongY * far, 0, platformsStop: false);
+                look.Y + look.AlongY * far, 0, platformsStop: false, ground);
             if (ahead is CellHit met && world.Contains(met.Spot))
             {
+                if (ground != null && ground.IsUnknown(met.Spot))
+                    return new ThreadChoice(ThreadRefusal.None, default);
                 foreach (CellShape.Side side in CellShape.Of(world[met.Spot].Shape).Sides)
                 {
                     if (side.Name != met.Side)
@@ -183,6 +193,8 @@ namespace Lantern.Rules
                     Block block = world[spot];
                     // A Platform is not in the thread's way, so it is no reason either.
                     if (!block.CarriesFeet || block.Shape == BlockShape.Platform)
+                        continue;
+                    if (ground != null && ground.IsUnknown(spot))
                         continue;
                     foreach (CellShape.Side side in CellShape.Of(block.Shape).Sides)
                     {
@@ -213,7 +225,7 @@ namespace Lantern.Rules
             spot.X + (float)(side.X + side.ToX) / 2, spot.Y + (float)(side.Y + side.ToY) / 2);
 
         // The Spots of the World that could have something within this far of the place.
-        private static Area Around(World world, float x, float y, float far)
+        internal static Area Around(World world, float x, float y, float far)
         {
             int left = Math.Max(0, (int)Math.Floor(x - far) - 1), right = Math.Min(world.Width - 1, (int)Math.Floor(x + far) + 1);
             int low = Math.Max(0, (int)Math.Floor(y - far) - 1), high = Math.Min(world.Height - 1, (int)Math.Floor(y + far) + 1);

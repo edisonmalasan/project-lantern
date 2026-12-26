@@ -561,9 +561,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheButtonsNumbersAreTheTetherAssets([CallerFilePath] string here = "")
+        public void TheButtonsNumbersAreTheTetherAssets()
         {
-            var folder = new FileInfo(Path.GetFullPath(here)).Directory;
+            static string Source([CallerFilePath] string here = "") => here;
+            var folder = new FileInfo(Path.GetFullPath(Source())).Directory;
             while (folder != null && !File.Exists(Path.Combine(folder.FullName, "game/Assets/Lantern/Settings/Tether.asset")))
                 folder = folder.Parent;
             if (folder == null)

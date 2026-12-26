@@ -114,14 +114,14 @@ new = '&& degrees <= look.Widest + 30'
 [[break]]
 name = "nearness counts in the score"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = 'float score = face.Degrees / look.Widest + tuning.NearnessWeight * face.Distance / tuning.Reach;'
-new = 'float score = face.Degrees / look.Widest;'
+old = 'degrees / Widest + tuning.NearnessWeight * distance / tuning.Reach;'
+new = 'degrees / Widest;'
 
 [[break]]
 name = "the aim counts in the score"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = 'float score = face.Degrees / look.Widest + tuning.NearnessWeight * face.Distance / tuning.Reach;'
-new = 'float score = tuning.NearnessWeight * face.Distance / tuning.Reach;'
+old = 'degrees / Widest + tuning.NearnessWeight * distance / tuning.Reach;'
+new = 'tuning.NearnessWeight * distance / tuning.Reach;'
 
 [[break]]
 name = "what is chosen sticks"
@@ -132,14 +132,14 @@ new = 'score'
 [[break]]
 name = "only what is in clear view is taken"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = 'if (!IsInView(world, x, y, face.Hold))'
+old = 'if (!IsInView(world, x, y, face.Hold, ground))'
 new = 'if (score < 0)'
 
 [[break]]
 name = "a Platform hides nothing"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = '''CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: false);'''
-new = '''CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: true);'''
+old = '''CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: false, ground);'''
+new = '''CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: true, ground);'''
 
 [[break]]
 name = "a side met from behind is not seen"
@@ -156,7 +156,7 @@ new = ''
 [[break]]
 name = "without the mouse, flat or downwards means forwards and up"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = 'if (Rough && !(aimY > 0))'
+old = 'if (Rough && (forBlocks ? aimY <= 0 : aimX == 0 && aimY == 0))'
 new = 'if (Rough && aimX == 0 && aimY == 0)'
 
 [[break]]
