@@ -22,6 +22,16 @@ namespace Lantern.Tests.Rules
         private static SavedWorld Open(byte[] bytes) =>
             new Saves(new PretendDisk(new Dictionary<string, byte[]> { [Name] = bytes })).OpenWorld(Id).It;
 
+        // How a World's file ends behind the Residents: no personal chests, and nothing was bought.
+        private static byte[] NothingBought
+        {
+            get
+            {
+                byte[] shop = new WorldShop().Pack();
+                return new byte[4].Concat(BitConverter.GetBytes(shop.Length)).Concat(shop).ToArray();
+            }
+        }
+
         private static byte[] Closed(byte[] bytes)
         {
             uint number = 2166136261;
@@ -52,7 +62,7 @@ namespace Lantern.Tests.Rules
                 saved.Rooms.Unpack(Closed(new byte[] { (byte)'R', 1, 1, (byte)ResidentKind.Crumb }
                     .Concat(BitConverter.GetBytes(at.X)).Concat(BitConverter.GetBytes(at.Y))
                     .Concat(BitConverter.GetBytes(0L)).ToArray()));
-            byte[] old = FileOf(saved).SkipLast(4 + 4 + 4 + saved.Residents.Pack().Length).ToArray();
+            byte[] old = FileOf(saved).SkipLast(4 + 4 + saved.Residents.Pack().Length + NothingBought.Length).ToArray();
             old[5] = 10;
             return Open(Closed(old));
         }
@@ -327,8 +337,7 @@ namespace Lantern.Tests.Rules
             byte[] awake = FileOf(saved);
             byte[] WithAct(int act)
             {
-                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(8).ToArray(); // Strip the check and empty personal chest count.
-                file[5] = 11;
+                byte[] file = (act == 0x81 ? stopped : awake).SkipLast(4 + NothingBought.Length).ToArray();
                 int start = file.Length - saved.Residents.Pack().Length;
                 file[start + 2] = (byte)act;
                 if (act == 0x84)
@@ -336,7 +345,7 @@ namespace Lantern.Tests.Rules
                 if (act == 0x86)
                     file = file.Concat(new byte[8]).ToArray();
                 BitConverter.GetBytes(file.Length - start).CopyTo(file, start - 4);
-                return Closed(file);
+                return Closed(file.Concat(NothingBought).ToArray());
             }
 
             foreach (int act in new[] { 0, 9, 127, 0x80, 0x81, 0x83, 0x85, 0x86, 0x87, 0x88, 0x89, 0xff })
@@ -383,18 +392,17 @@ namespace Lantern.Tests.Rules
         public void ASecondBakerOrARecordInTheWrongPlaceIsDamage()
         {
             SavedWorld saved = Older(true);
-            byte[] file = FileOf(saved).SkipLast(8).ToArray(); // Strip the check and empty personal chest count.
-            file[5] = 11;
+            byte[] file = FileOf(saved).SkipLast(4 + NothingBought.Length).ToArray();
             int start = file.Length - saved.Residents.Pack().Length;
             byte[] twice = file.Concat(file.Skip(start + 1)).ToArray();
             twice[start] = 2;
             BitConverter.GetBytes(twice.Length - start).CopyTo(twice, start - 4);
-            Assert.Throws<SaveRefusedException>(() => Open(Closed(twice)));
+            Assert.Throws<SaveRefusedException>(() => Open(Closed(twice.Concat(NothingBought).ToArray())));
             foreach (var change in new[] { (0, 2), (1, 99), (2, 0), (2, 99), (2, (int)ResidentAct.ToLamp), (3, 12), (5, 15) })
             {
                 byte[] bad = (byte[])file.Clone();
                 bad[start + change.Item1] = (byte)change.Item2;
-                Assert.Throws<SaveRefusedException>(() => Open(Closed(bad)), change.ToString());
+                Assert.Throws<SaveRefusedException>(() => Open(Closed(bad.Concat(NothingBought).ToArray())), change.ToString());
             }
             saved.Objects.Put(new WorldObject(ObjectKind.Crumb, new Spot(9, 2)));
             Assert.Throws<SaveRefusedException>(() => Open(FileOf(saved)));
@@ -404,9 +412,9 @@ namespace Lantern.Tests.Rules
         private const string FirstBaker = "TE5UTgELBQCSysVx8agsS4MQaZzP2SigAgAAAAAAAAAAYA+afmLfCAVDcnVtYgAAAAAAAAAADAAQAGIAAAABDAAQAAAAAABiQAKMWAATEsAizYiknWFUHjMEBnv4YLp4VGQkhQBy+hxlj4bAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIADa8QgAA0SYjNQAAAAABAAAAAAAAAA0AAABPAQEAGwUCAgD0V0jwAQAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAsAAAABAAAAAQAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAOBQAAAAIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAA4AAABGAQAAAAAAAAAAKMQDTAoAAABMAQAAAAB+IaoUCgAAAFcBAAAAAMVo/oAAAAAAAAAAAAAAAAgAAABWAQAAePAKZAAAAAAHAAAAUgEA1EU61wcAAAABAQEFAAIAUsI09g==";
 
         [Test]
-        public void FourHumpVersionTwelveKeepsAnUnopenedChestAndRejectsImpossibleRecords()
+        public void AnUnopenedChestOfAnOlderWorldIsKeptAndImpossibleRecordsAreRefused([Values(12, 13)] int version)
         {
-            // A fixed version 11 World followed by the version 12 count and one private chest.
+            // A fixed version 11 World followed by the count of version 12 and one private chest. Version 13 changed nothing here.
             var key = new Guid("4f4ad701-7208-4029-831f-c49019fdf221");
             var owner = new Guid("d479631b-1641-481c-93a4-c04d54416ab8");
             var chest = new Chest();
@@ -416,12 +424,13 @@ namespace Lantern.Tests.Rules
                 .Concat(BitConverter.GetBytes(2)).Concat(BitConverter.GetBytes(2.5)).Concat(BitConverter.GetBytes(18))
                 .Concat(BitConverter.GetBytes(packed.Length)).Concat(packed).ToArray();
             byte[] file = Convert.FromBase64String(FirstBaker).SkipLast(4).ToArray();
-            file[5] = 12;
+            file[5] = (byte)version;
             byte[] With(params byte[][] records) => Closed(file.Concat(BitConverter.GetBytes(records.Length))
                 .Concat(records.SelectMany(one => one)).ToArray());
 
             SavedWorld saved = Open(With(entry));
-            Assert.AreEqual(13, FileOf(saved)[5]);
+            Assert.AreEqual(0, saved.Shop.Bought(owner, ItemKind.RestPotion, 0), "There was no shop yet.");
+            Assert.AreEqual(14, FileOf(saved)[5]);
             var host = new WorldHost(Open(FileOf(saved)));
             var body = new Body(4.5f, 3, 1, 2);
             var wick = new SavedCharacter(owner, "Wick", Bag.ToStartWith());
@@ -455,8 +464,8 @@ namespace Lantern.Tests.Rules
             SavedWorld saved = Open(first);
             Assert.AreEqual(Pocket, saved.Residents.Crumb.Value.Feet);
             byte[] rewritten = FileOf(saved);
-            Assert.AreEqual(13, rewritten[5]);
-            Assert.AreEqual(0, BitConverter.ToInt32(rewritten, rewritten.Length - 8), "No personal chests before the check number");
+            Assert.AreEqual(14, rewritten[5]);
+            Assert.AreEqual(NothingBought, rewritten.SkipLast(4).TakeLast(NothingBought.Length), "No personal chests and an empty shop before the check number");
             Assert.AreEqual(FileOf(Older(true)).Skip(40).SkipLast(4), FileOf(saved).Skip(40).SkipLast(4));
         }
     }

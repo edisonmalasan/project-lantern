@@ -67,6 +67,7 @@ namespace Lantern.Rules
         WatchDoor = 54,
         StopWatching = 55,
         EscapeNoose = 56,
+        Shop = 57,
         UsePersonal = 58,
         ReturnLetter = 61,
 
@@ -140,6 +141,7 @@ namespace Lantern.Rules
         Marks = 132,
         Roller = 133,
         Jars = 134,
+        Counter = 135,
         Resident = 136,
         Personal = 138,
         LetterTurned = 142
@@ -174,7 +176,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 48;
+        public const ushort Version = 49;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

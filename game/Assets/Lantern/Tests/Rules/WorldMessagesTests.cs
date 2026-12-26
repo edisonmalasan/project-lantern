@@ -222,7 +222,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.Join();
             byte[] hello = reed.ToHost.Sent.Single();
             reed.ToHost.Cut();
-            Assert.AreEqual(48, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
+            Assert.AreEqual(49, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
             // The kind, another version, and nothing this version could read.
             host.Hear(1, new byte[] { hello[0], (byte)(hello[1] + 1), hello[2], 9, 9 });
             Play(1);
@@ -701,7 +701,7 @@ namespace Lantern.Tests.Rules
             var spot = new Spot(161, Ground - 1);
             truth[spot] = truth[spot].Painted(27).WallPainted(13);
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
-            Assert.AreEqual(48, BitConverter.ToUInt16(reed.ToHost.Sent.First(), 1));
+            Assert.AreEqual(49, BitConverter.ToUInt16(reed.ToHost.Sent.First(), 1));
             Assert.AreEqual(truth[spot], reed.Guest.World[spot]);
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
             byte[] dig = reed.ToHost.Sent.Last();
