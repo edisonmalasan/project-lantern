@@ -6,7 +6,7 @@ namespace Lantern
     /// <summary>
     /// Runs, jumps and dashes a Lantern Spirit. It only runs on the owning player's PC (ADR 0001),
     /// in fixed physics steps, so the result does not depend on frame rate.
-    /// It moves a kinematic body itself and stops at colliders on the Ground layer.
+    /// It moves a kinematic body itself and asks the room or the World where to stop.
     ///
     /// Other code changes movement in two ways, both on the owning player's PC only:
     /// AddVelocity for a one-off push, TakeControl to drive it for a while.
@@ -14,18 +14,33 @@ namespace Lantern
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
     public sealed class LanternMovement : MonoBehaviour
     {
-        private const string SolidLayer = "Ground";
-        // Casts use a box this much smaller on each side, so touching a floor does not snag running along it.
-        private const float Skin = 0.02f;
         private const float GroundProbe = 0.05f;
         private const long Never = long.MinValue / 2;
 
         [SerializeField] private MovementSettings settings;
 
-        private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
         private Rigidbody2D body;
         private BoxCollider2D box;
-        private ContactFilter2D solid;
+        private RoomGround room;
+        private IMovementGround ground;
+        private bool dropThrough;
+
+        internal Rules.GridMover Grid => (ground as WorldGround)?.Mover;
+
+        /// <summary>Physics position for the owner, drawn position for a friend.</summary>
+        public Rules.Body WorldBody => At(enabled ? Body.position : (Vector2)transform.position);
+
+        private Rules.Body At(Vector2 position)
+        {
+            Vector2 size = Vector2.Scale(box.size, transform.lossyScale);
+            return new Rules.Body(position.x, position.y, size.x, size.y);
+        }
+
+        internal void UseGround(Rules.WorldGuest me)
+        {
+            ground = me == null ? room : new WorldGround(me);
+            dropThrough = false;
+        }
 
         private IMovementControl control;
         private Vector2 velocity, pushed;
@@ -148,27 +163,13 @@ namespace Lantern
         }
 
         /// <summary>Where a move of this size would end, stopping at anything solid as movement does.</summary>
-        public Vector2 Reachable(Vector2 change)
-        {
-            Vector2 position = Body.position;
-            if (change.x != 0f)
-            {
-                var direction = new Vector2(Mathf.Sign(change.x), 0f);
-                position += direction * Clearance(position, direction, Mathf.Abs(change.x));
-            }
-            if (change.y != 0f)
-            {
-                var direction = new Vector2(0f, Mathf.Sign(change.y));
-                position += direction * Clearance(position, direction, Mathf.Abs(change.y));
-            }
-            return position;
-        }
+        public Vector2 Reachable(Vector2 change) =>
+            ground.Travel(At(Body.position), change, false, dropThrough, out _, out _);
 
         private void Awake()
         {
             box = GetComponent<BoxCollider2D>();
-            solid = new ContactFilter2D { useTriggers = false };
-            solid.SetLayerMask(LayerMask.GetMask(SolidLayer));
+            ground = room = new RoomGround();
         }
 
         private void OnEnable() => ResetMotion();
@@ -191,6 +192,14 @@ namespace Lantern
         {
             float deltaTime = Time.fixedDeltaTime;
             MovementInput input = InputSource?.Read() ?? default;
+            if (Grid is Rules.GridMover grid)
+            {
+                Rules.Body at = At(Body.position);
+                Rules.Body free = grid.PushedOut(at);
+                if (free.X != at.X || free.Y != at.Y)
+                    Body.position = new Vector2(free.X, free.Y);
+            }
+            dropThrough = input.Vertical < -settings.stickThreshold;
             InputRead?.Invoke(ref input);
             InputFiltered?.Invoke(ref input);
             step++;
@@ -200,7 +209,7 @@ namespace Lantern
                 dashPressedAt = step;
 
             Vector2 position = Body.position;
-            IsGrounded = velocity.y <= 0f && Clearance(position, Vector2.down, GroundProbe) < GroundProbe;
+            IsGrounded = velocity.y <= 0f && ground.StandsOn(At(position), GroundProbe, dropThrough);
             if (IsGrounded)
             {
                 groundedAt = step;
@@ -363,43 +372,15 @@ namespace Lantern
 
         private void Move(Vector2 position, Vector2 change)
         {
-            if (change.x != 0f)
+            position = ground.Travel(At(position), change, IsGrounded, dropThrough, out bool wall, out bool floorOrRoof);
+            if (wall)
+                velocity.x = 0f;
+            if (floorOrRoof)
             {
-                var direction = new Vector2(Mathf.Sign(change.x), 0f);
-                float wanted = Mathf.Abs(change.x);
-                float free = Clearance(position, direction, wanted);
-                position += direction * free;
-                if (free < wanted)
-                    velocity.x = 0f;
+                velocity.y = 0f;
+                risingFromJump = false;
             }
-
-            if (change.y != 0f)
-            {
-                var direction = new Vector2(0f, Mathf.Sign(change.y));
-                float wanted = Mathf.Abs(change.y);
-                float free = Clearance(position, direction, wanted);
-                position += direction * free;
-                if (free < wanted)
-                {
-                    velocity.y = 0f;
-                    risingFromJump = false;
-                }
-            }
-
             Body.MovePosition(position);
-        }
-
-        /// <summary>How far the box can travel that way before touching something solid, up to the distance.</summary>
-        private float Clearance(Vector2 position, Vector2 direction, float distance)
-        {
-            Vector2 size = Vector2.Scale(box.size, transform.lossyScale);
-            int count = Physics2D.BoxCast(position, size - Vector2.one * (2f * Skin), 0f, direction, solid,
-                hits, distance + Skin);
-
-            for (int i = 0; i < count; i++)
-                if (Vector2.Dot(hits[i].normal, direction) < -0.5f)
-                    distance = Mathf.Min(distance, Mathf.Max(0f, hits[i].distance - Skin));
-            return distance;
         }
 
         private static int Steps(float seconds) => Mathf.RoundToInt(seconds / Time.fixedDeltaTime);
