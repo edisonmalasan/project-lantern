@@ -8,14 +8,14 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | Group | Names | Pictures with all frames |
 |---|---|---|
 | (a) Large drawings | 13 | 13 |
-| (a) Edge sheets | 8 | 416 |
+| (a) Edge sheets | 9 | 468 |
 | (a) Single pieces of ground | 26 | 64 |
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
 | (d) Six Mobs | 30 | 54 |
 | (f) Weapons and tools in the hand | 32 | 49 |
 | (g) Small signs | 6 | 14 |
-| **All** | **216** | **743** |
+| **All** | **217** | **795** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -114,6 +114,7 @@ A proposal for the Lead Programmer; tried only in the sheet above. `ground-wall-
 | `edge-frame` | Edge of frame: dead straight, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #50 |  |
 | `edge-wall` | Edge of wall: torn edge of the back wall, no pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-timber` | Edge of timber: straight, ends of beams stand back in steps, a splinter here and there, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
+| `edge-soil` | Edge of soil: of the painted Meadow: a little round, dark line, crumbs and a thin root here and there, broken pale line on tops. Turf lies over it: `art/first-world/turf` | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 <!-- /edges -->
 
 ![Tops, slopes, steps and holes of each kind](edges.png)
@@ -127,7 +128,7 @@ A proposal for the Lead Programmer; tried only in the sheet above. `ground-wall-
 5. **The dark crack between two kinds is in the mask:** red (and green) says how much is ground, blue says the same without a dark rim. Where red is full and blue is not, darken the drawing by 0.8. Around ore the rim is broad: that is its socket. Whoever needs only the mask reads red.
 6. **Beside a slope there is no inner corner:** if the neighbour at the side, or above or below, is a slope, use nothing there.
 7. The torn edge of the back wall works the same way, where a wall Block meets one without a wall.
-8. All eight sheets have the same places, so one list serves them all. Keep it so.
+8. All nine sheets have the same places, so one list serves them all. Keep it so.
 9. All lines are drawn after all ground.
 10. The shadow on the back wall is how much ground lies round a place, blurred about a Block wide. Taking the distance to the nearest ground instead gives rays like a star.
 11. Which of the three looks: by the place of the Block, never by chance, so that all PCs show the same.
@@ -418,7 +419,7 @@ Made by [small.mjs](small.mjs), sheet `small`. All shine by themselves, so that 
 | `sign-open` | Open: a small open door | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #54 | White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game's, in the free rim |
 | `thread-on-mob` | Where the thread holds a Mob: a knot of it | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #48 | In the thread's own colour. It turns with the thread, which comes from the left |
 | `ping` | Ping: here (a short press), Come, Wait, Help, Look | 0.7 x 0.8 | 112 x 128 | foot | 5 | own light | #55 | 0,0 is its tip, on the thing meant. The game writes the word beside it, with the lamp of whoever pings |
-| `friend-arrow` | Arrow to a friend, at the edge of the screen | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #55 | Points to the right; the game turns it and lays the friend's mask with its fire, upright, in its middle: `sign-<who>` from `Resources/Hud`, 0.37 wide, which is 24 pixels of drawing |
+| `friend-arrow` | Arrow to a friend, at the edge of the screen | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #55 | Points to the right; the game turns it and lays the friend's lamp, upright, in its middle |
 | `rarity-mark` | On a dropped thing, where the frame is too small: Ticking, Chiming, Striking, Midnight, Thirteenth | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 | Still has none: it just lies there |
 <!-- /signs -->
 
