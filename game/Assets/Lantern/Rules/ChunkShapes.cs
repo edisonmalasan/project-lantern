@@ -70,7 +70,8 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// What one Chunk looks like, as four layers from the back to the front. Draw each layer of all Chunks before the
+    /// What one Chunk looks like, as four layers from the back to the front, in the order of the pictures' list
+    /// (first-world.json): the ground lies over the feet of what stands on it. Draw each layer of all Chunks before the
     /// next: a tree's crown reaches over the edge of its Chunk. In a layer, draw in the order of the list.
     /// </summary>
     public sealed class ChunkShapes
@@ -78,22 +79,22 @@ namespace Lantern.Rules
         /// <summary>Back walls.</summary>
         public readonly List<LookShape> Walls = new List<LookShape>();
 
-        /// <summary>What stands behind the ground, as a tree does.</summary>
+        /// <summary>What stands behind the other objects, as a tree does.</summary>
         public readonly List<LookShape> Behind = new List<LookShape>();
+
+        /// <summary>All other objects.</summary>
+        public readonly List<LookShape> Objects = new List<LookShape>();
 
         public readonly List<LookShape> Blocks = new List<LookShape>();
 
-        /// <summary>The other objects.</summary>
-        public readonly List<LookShape> Front = new List<LookShape>();
-
-        public IEnumerable<LookShape> All => Walls.Concat(Behind).Concat(Blocks).Concat(Front);
+        public IEnumerable<LookShape> All => Walls.Concat(Behind).Concat(Objects).Concat(Blocks);
 
         public void Clear()
         {
             Walls.Clear();
             Behind.Clear();
+            Objects.Clear();
             Blocks.Clear();
-            Front.Clear();
         }
     }
 }

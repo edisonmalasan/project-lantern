@@ -441,7 +441,7 @@ Arrows to friends, pings, and the lists of characters and Worlds, so far without
 U4 of `docs/sandbox/unity-side.md`, in `Lantern/Rules`. The game does not use it yet.
 
 - Each PC keeps one `ChunkViews` for its World (a Guest's with `ArrivedChunks.Has`). In every picture call `Look` and do as it says in the same one: draw each Chunk of `draw` with `ChunkPainter.Paint`, in a view made now if there is none, and destroy the views of `free`.
-- A painted Chunk is four lists of shapes, back to front: walls, what stands behind, Blocks, objects. Draw a list of all Chunks before the next list. Each list of one Chunk fits a mesh with 16-bit indices.
+- A painted Chunk is four lists of shapes, back to front: walls, trees, other objects, Blocks: the ground lies over the feet of what stands on it. Draw a list of all Chunks before the next list. Each list of one Chunk fits a mesh with 16-bit indices.
 - Colours and shapes are data: `Resources/PlainBlocks.json`, a copy of `docs/design-system/plain-blocks.json` that a test holds to it. Change the sheet, then copy it. `PlainLook.Read` reads it.
 - How dark anything is, and how deep ground sinks into the dark, is not painted here: that is the light picture's.
 

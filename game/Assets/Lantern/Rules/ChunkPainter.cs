@@ -169,7 +169,7 @@ namespace Lantern.Rules
             // A tree that is lower or higher than drawn is squashed or stretched.
             float stretch = it.Type.IsAsHighAsMade ? it.Height / its.Height : 1;
             foreach (LookShape part in its.Shapes)
-                (its.IsBehind ? into.Behind : into.Front).Add(part.Moved(x, y, stretch));
+                (its.IsBehind ? into.Behind : into.Objects).Add(part.Moved(x, y, stretch));
         }
     }
 }

@@ -270,7 +270,7 @@ namespace Lantern.Tests.Rules
         public void ALampIsDrawnOnceWithItsOutlineFirstAndItsFlameGlows()
         {
             objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(3, 4)));
-            var front = Paint().Front;
+            var front = Paint().Objects;
             Assert.AreEqual(4, front.Count);
             Assert.AreEqual(Say(Ink, 3, 3.75, 4, 4.75), Say(front[0]));
             // A triangle's outline: each corner twice as far as the outline is wide, away from the middle.
@@ -292,8 +292,8 @@ namespace Lantern.Tests.Rules
             objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(3, 4)));
             var into = new ChunkShapes();
             new ChunkPainter(look, world, objects).Paint(new Chunk(0, 0), into);
-            Assert.AreEqual(Say(Ink, 3.15, 4, 3.85, 5), Say(into.Front[0]));
-            Assert.AreEqual(Say(0x600001FF, 3.4, 4, 3.6, 5), Say(into.Front[2]));
+            Assert.AreEqual(Say(Ink, 3.15, 4, 3.85, 5), Say(into.Objects[0]));
+            Assert.AreEqual(Say(0x600001FF, 3.4, 4, 3.6, 5), Say(into.Objects[2]));
         }
 
         [Test]
@@ -303,15 +303,28 @@ namespace Lantern.Tests.Rules
             var shapes = Paint();
             // Twice as high as drawn, and it may reach over the edge of its Spot.
             Same(shapes.Behind, Say(0x600003FF, 2, 10, 5, 12));
-            Assert.IsEmpty(shapes.Front);
+            Assert.IsEmpty(shapes.Objects);
+        }
+
+        [Test]
+        public void TheGroundLiesOverWhatStandsOnItAndTreesLieUnderTheOtherThings()
+        {
+            Set(3, 3, BlockKind.Stone);
+            Set(5, 4, BlockKind.None, wall: WallKind.BuiltTimber);
+            objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(3, 4)));
+            objects.Put(new WorldObject(ObjectKind.Tree, new Spot(7, 4), 4));
+            var shapes = Paint();
+            var backToFront = new[] { shapes.Walls, shapes.Behind, shapes.Objects, shapes.Blocks };
+            CollectionAssert.DoesNotContain(backToFront.Select(one => one.Count).ToArray(), 0);
+            CollectionAssert.AreEqual(backToFront.SelectMany(one => one).Select(Say).ToArray(), shapes.All.Select(Say).ToArray());
         }
 
         [Test]
         public void AnObjectBelongsToTheChunkOfItsLowestLeftSpot()
         {
             objects.Put(new WorldObject(ObjectKind.Door, new Spot(3, 31), 1));
-            Same(Paint(0, 0).Front, Say(0x600004FF, 3.1, 31, 3.9, 33));
-            Assert.IsEmpty(Paint(0, 1).Front);
+            Same(Paint(0, 0).Objects, Say(0x600004FF, 3.1, 31, 3.9, 33));
+            Assert.IsEmpty(Paint(0, 1).Objects);
         }
 
         [Test]
@@ -408,7 +421,7 @@ namespace Lantern.Tests.Rules
             {
                 painter.Paint(chunk, into);
                 shapes = Math.Max(shapes, into.All.Count());
-                foreach (List<LookShape> layer in new[] { into.Walls, into.Behind, into.Blocks, into.Front })
+                foreach (List<LookShape> layer in new[] { into.Walls, into.Behind, into.Objects, into.Blocks })
                     corners = Math.Max(corners, layer.Sum(one => one.Corners));
             }
             Assert.AreEqual((1724, 6311), (shapes, corners));
@@ -435,7 +448,7 @@ namespace Lantern.Tests.Rules
                     objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(x, y)));
                 }
             painter.Paint(new Chunk(1, 1), into);
-            Assert.AreEqual(1024 * 60, into.Front.Sum(one => one.Corners));
+            Assert.AreEqual(1024 * 60, into.Objects.Sum(one => one.Corners));
         }
     }
 }

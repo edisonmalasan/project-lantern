@@ -105,8 +105,14 @@ new = '1'
 [[break]]
 name = "a tree stands in front"
 file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
-old = '(its.IsBehind ? into.Behind : into.Front)'
-new = 'into.Front'
+old = '(its.IsBehind ? into.Behind : into.Objects)'
+new = 'into.Objects'
+
+[[break]]
+name = "the objects lie over the ground"
+file = "game/Assets/Lantern/Rules/ChunkShapes.cs"
+old = 'Concat(Objects).Concat(Blocks)'
+new = 'Concat(Blocks).Concat(Objects)'
 
 [[break]]
 name = "an object is drawn once for each Spot it has"
