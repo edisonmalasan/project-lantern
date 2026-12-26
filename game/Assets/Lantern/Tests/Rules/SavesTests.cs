@@ -129,6 +129,34 @@ namespace Lantern.Tests.Rules
             }, it.Known);
         }
 
+        [Test]
+        public void TheTrapsOfAWorldAreKept()
+        {
+            SavedWorld before = SmallWorld();
+            int thread = before.Traps.AddThread(new Spot(8, 1), new Spot(8, 4));
+            int organ = before.Traps.AddOrgan(new Spot(2, 1), true, thread);
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            Assert.AreEqual(15, disk.Files[Id.ToString("N") + ".world"][5]);
+            SavedWorld after = new Saves(disk).OpenWorld(before.Id).It;
+            CollectionAssert.AreEqual(new[] { thread, organ }, after.Traps.All.Select(one => one.Number));
+            Assert.AreEqual(thread, after.Traps.Find(organ).TiedTo);
+        }
+
+        [Test]
+        public void AWorldFromBeforeTheTrapsHasNone()
+        {
+            SavedWorld before = SmallWorld();
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count()).ToArray();
+            file[5] = 14;
+            disk.Files[name] = Closed(file);
+
+            Assert.IsEmpty(new Saves(disk).OpenWorld(before.Id).It.Traps.All);
+        }
+
         // What is in the files
 
         [Test]
@@ -881,7 +909,7 @@ namespace Lantern.Tests.Rules
                 + "MaskShape Wick Reed Tallow Glim; "
                 + "FlameShape Wick Reed Tallow Glim; "
                 + "FlameColour Gold Green CandleWhite Blue; "
-                + "ResidentKind None Crumb Peg",
+                + "ResidentKind None Crumb Peg; TrapKind PinOrgan TripThread",
         };
 
         [Test]
@@ -899,7 +927,7 @@ namespace Lantern.Tests.Rules
                 "name " + Saved.LongestName,
                 "World " + Internal(typeof(World), "MostBlocks"),
                 Names<ObjectKind>(), Names<FindKind>(), Names<LandKind>(), Names<WearKind>(),
-                Names<MaskShape>(), Names<FlameShape>(), Names<FlameColour>(), Names<ResidentKind>());
+                Names<MaskShape>(), Names<FlameShape>(), Names<FlameColour>(), Names<ResidentKind>(), Names<TrapKind>());
 
             Assert.AreEqual(Known.Length - 1, Saves.KnownKinds);
             Assert.AreEqual(Known[Saves.KnownKinds], now);
