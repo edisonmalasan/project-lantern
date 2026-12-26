@@ -1,0 +1,91 @@
+# 3F.3: the crafting page as plain data (#97). How this works: tools/break_rules.py
+
+[[break]]
+name = "every recipe shows, held or not"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = ".Where(recipe => recipe.Needs.Any(need => held.Contains(need.Kind)))"
+new = ".Where(recipe => true)"
+
+[[break]]
+name = "one material held is enough"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "recipe.Needs.Any(need => held.Contains"
+new = "recipe.Needs.All(need => held.Contains"
+
+[[break]]
+name = "a recipe stays when the material is gone"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "new HashSet<ItemKind>(character.Known)"
+new = "new HashSet<ItemKind>(Enumerable.Range(0, Bag.Places).Select(place => character.Bag[place].Kind))"
+
+[[break]]
+name = "what can be made now stands first"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "row.Answer.Yes ? 0 :"
+new = "row.Answer.Yes ? 1 :"
+
+[[break]]
+name = "what is elsewhere stands last"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "row.Answer.Station == ItemKind.None ? 1 : 2"
+new = "row.Answer.Station == ItemKind.None ? 2 : 1"
+
+[[break]]
+name = "a favourite counts for nothing in a row"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "need.Count, inBag, inChests);"
+new = "need.Count, character.Bag.CountOf(need.Kind), inChests);"
+
+[[break]]
+name = "the chests' share is told apart"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "need.Count, inBag, inChests);"
+new = "need.Count, inBag + inChests, 0);"
+
+[[break]]
+name = "only the chests that crafting takes from are counted"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "new CraftPage(here, near.Length,"
+new = "new CraftPage(here, chests.Count(),"
+
+[[break]]
+name = "the stations near are said"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "new CraftPage(here,"
+new = "new CraftPage(new ItemKind[0],"
+
+[[break]]
+name = "a row says how many they have"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "recipe.UpgradesTo > 0 ? 0 : character.Bag.CountOf(recipe.Makes[0].Kind)"
+new = "0"
+
+[[break]]
+name = "an upgrade stands among the weapons"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "? ItemGroup.Weapon :"
+new = "? ItemGroup.Other :"
+
+[[break]]
+name = "the tab is that of what is made"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = ": Item.Of(Recipe.Makes[0].Kind).Group;"
+new = ": ItemGroup.Other;"
+
+[[break]]
+name = "what a thing can become is what takes it"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = "need => need.Kind == thing"
+new = "need => true"
+
+[[break]]
+name = "a Guest's page knows the chests near"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "CraftPage.Of(character, Objects.ChestsNear(player),"
+new = "CraftPage.Of(character, new Chest[0],"
+
+[[break]]
+name = "a Guest's page knows the stations near"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "Objects.ChestsNear(player), Objects.StationsNear(player));"
+new = "Objects.ChestsNear(player), new ItemKind[0]);"
