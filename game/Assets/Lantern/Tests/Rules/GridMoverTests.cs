@@ -52,6 +52,21 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(y, body.Y, 0.005f, what);
         }
 
+        [Test]
+        public void TheHandAndHeadSeeTheSameRockAsTheFeet()
+        {
+            Fill(8, 11, 8, 11, BlockShape.Platform, BlockKind.Timber);
+            Fill(8, 12, 8, 12, BlockShape.CeilingRisesRight);
+            Assert.IsNull(mover.RockAbove(8.25f, 10.25f, 1.99f));
+            Assert.AreEqual(2f, mover.RockAbove(8.25f, 10.25f, 2f));
+            Assert.AreEqual(0f, mover.RockAbove(8.25f, 12.5f, 0f));
+            Assert.IsNull(mover.RockAbove(8.75f, 12.5f, 0f));
+            Fill(9, 10, 9, 10, BlockShape.Half);
+            Assert.IsNull(mover.RockAbove(9.5f, 10.5f, 1f));
+            Assert.AreEqual(0f, mover.RockAbove(9.5f, 10.25f, 1f));
+            Assert.AreEqual(0.5f, mover.RockAbove(9.5f, world.Height - 0.5f, 1f));
+        }
+
         // ---- As today's movement, on flat ground
 
         [Test]
