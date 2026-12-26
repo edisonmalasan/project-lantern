@@ -82,8 +82,18 @@ namespace Lantern.Tests.Rules
 
             Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.5);
             Assert.AreEqual(BlockKind.Silt, KindAt(162, 150), "silt alone would be through");
+            Assert.AreEqual(WorldHand.Deed.Dig, hand.Action);
+            Assert.AreEqual(2.0 / 3, hand.Duration, 0.0001, "the slower Block");
+            Assert.IsNull(hand.Push);
 
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.25);
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.18);
+            Assert.AreEqual(1, hand.Progress, "the last blow");
+            Assert.AreEqual(WorldHand.Deed.Dig, hand.Action);
+            Assert.AreEqual(2.0 / 3, hand.Duration, 0.0001);
+            Use(hand, reed, new HandInput(), Tick);
+            Assert.AreEqual(WorldHand.Deed.None, hand.Action);
+            Assert.AreEqual(0, hand.Duration);
+            Assert.AreEqual(0, hand.Progress);
             Play(1);
             Assert.AreEqual(BlockKind.None, KindAt(162, 150));
             Assert.AreEqual(BlockKind.None, KindAt(162, 151));
@@ -118,6 +128,8 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(new Spot(162, 150), hand.Target, "not the soft one behind it");
             Assert.AreEqual(Refusal.PickTooWeak, hand.Why);
+            Assert.AreEqual(WorldHand.Deed.None, hand.Action);
+            Assert.AreEqual(0, hand.Duration);
             CollectionAssert.AreEqual(new[] { Refusal.PickTooWeak }, said, "once for the press");
             Assert.AreEqual(BlockKind.Stone, KindAt(163, 150));
         }
@@ -180,24 +192,75 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlockKind.Stone, KindAt(162, 150));
         }
 
-        [Test]
-        public void WithABlockInTheHandEachPressPlacesOne()
+        [TestCase(ItemKind.Stone)]
+        [TestCase(ItemKind.StoneWall)]
+        public void HoldingUsePlacesAtOnceThenOnceEachPush(ItemKind kind)
         {
-            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Stone, 5)));
-
+            (Pc reed, WorldHand hand) = Handed((1, new Stack(kind, 5)));
             var first = Point(162.5f, 150.5f, use: true);
             first.Choose = 1;
             Use(hand, reed, first, Tick);
-            // Held on and moved: still the one.
-            Use(hand, reed, Point(163.5f, 150.5f, use: true), 1);
+            Assert.AreEqual(WorldHand.Deed.Place, hand.Action);
+            Assert.AreEqual(new Spot(162, 150), hand.Push);
+            var next = Point(163.5f, 150.5f, use: true);
+            Use(hand, reed, next, 0.14);
+            Assert.IsNull(hand.Push);
+            Assert.IsFalse(IsBuilt(163), "too soon");
+            Use(hand, reed, next, Tick);
+            Assert.AreEqual(new Spot(163, 150), hand.Push, "0.16 seconds");
+            Use(hand, reed, Push(1, -0.1f, use: true), 0.14);
+            Assert.IsFalse(IsBuilt(161), "each push takes its time");
+            Use(hand, reed, Push(1, -0.1f, use: true), Tick);
+            Assert.AreEqual(new Spot(161, 150), hand.Push);
+
+            Use(hand, reed, new HandInput(), Tick);
+            Press(hand, reed, Point(164.5f, 150.5f));
+            for (int x = 161; x <= 164; x++)
+                Assert.IsTrue(IsBuilt(x), $"column {x}");
+            Assert.AreEqual(1, reed.Character.Bag[1].Count);
+            AssertTheSame(reed);
+
+            bool IsBuilt(int x)
+            {
+                Block block = reed.Guest.World[new Spot(x, 150)];
+                return kind == ItemKind.Stone ? block.Kind == BlockKind.Stone : block.Wall == WallKind.BuiltStone;
+            }
+        }
+
+        [Test]
+        public void HoldingUseAfterTheLastBlockDoesNotDigItBackUp()
+        {
+            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Stone, 1)));
+            var at = Point(162.5f, 150.5f, use: true);
+            at.Choose = 1;
+            CollectionAssert.IsEmpty(Use(hand, reed, at, 2));
+            Assert.IsTrue(reed.Character.Bag[1].IsNothing);
             Assert.AreEqual(BlockKind.Stone, KindAt(162, 150));
-            Assert.AreEqual(BlockKind.None, KindAt(163, 150));
+            Assert.AreEqual(WorldHand.Deed.None, hand.Action);
+            AssertTheSame(reed);
+        }
 
-            Use(hand, reed, Point(163.5f, 150.5f), Tick);
-            Press(hand, reed, Point(163.5f, 150.5f));
-
-            Assert.AreEqual(BlockKind.Stone, KindAt(163, 150));
-            Assert.AreEqual(3, reed.Character.Bag[1].Count);
+        [Test]
+        public void HoldingUseDoesNotKeepAskingWhereTheHostSaidNo()
+        {
+            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Stone, 5)));
+            var said = new List<Refusal>();
+            reed.Guest.HostRefused += said.Add;
+            // Only the Host knows there is a lamp here.
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(161, 150)));
+            var at = Point(161.5f, 150.5f, use: true);
+            at.Choose = 1;
+            CollectionAssert.IsEmpty(Use(hand, reed, at, 1));
+            Play(1);
+            CollectionAssert.AreEqual(new[] { Refusal.Protected }, said);
+            Assert.AreEqual(BlockKind.None, KindAt(161, 150));
+            Assert.IsNull(hand.Push);
+            Assert.AreEqual(Refusal.Protected, hand.Why);
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), Tick);
+            Assert.AreEqual(new Spot(162, 150), hand.Push, "a different Spot is free");
+            Use(hand, reed, new HandInput(), Tick);
+            Use(hand, reed, at, Tick);
+            Assert.AreEqual(new Spot(161, 150), hand.Push, "a new press tries again");
         }
 
         [Test]
@@ -224,12 +287,16 @@ namespace Lantern.Tests.Rules
             var up = Point(160.5f, 154.5f);
             up.Choose = 1;
 
-            List<Refusal> said = Press(hand, reed, up);
+            up.Use = true;
+            List<Refusal> said = Use(hand, reed, up, 1);
 
+            Assert.IsNull(hand.Push);
             Assert.AreEqual(new Spot(160, 154), hand.Target);
             Assert.AreEqual(Refusal.NothingToHoldOn, hand.Why);
             CollectionAssert.AreEqual(new[] { Refusal.NothingToHoldOn }, said);
             Assert.AreEqual(5, reed.Character.Bag[1].Count);
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), Tick);
+            Assert.AreEqual(new Spot(162, 150), hand.Push, "the frame is free now");
         }
 
         [Test]
@@ -245,15 +312,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ALampInTheHandIsPutDown()
+        public void HoldingUsePutsDownOnlyOneLamp()
         {
-            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Lamp, 1)));
-            var at = Point(162.5f, 150.5f);
+            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Lamp, 2)));
+            var at = Point(162.5f, 150.5f, use: true);
             at.Choose = 1;
 
-            CollectionAssert.IsEmpty(Press(hand, reed, at));
+            Use(hand, reed, at, Tick);
+            Assert.AreEqual(new Spot(162, 150), hand.Push);
+            CollectionAssert.IsEmpty(Use(hand, reed, Point(164.5f, 150.5f, use: true), 1));
 
+            Assert.IsNull(hand.Push);
             Assert.AreEqual(ObjectKind.Lamp, objects[new Spot(162, 150)]?.Kind);
+            Assert.IsNull(objects[new Spot(164, 150)]);
         }
 
         [Test]
@@ -265,7 +336,10 @@ namespace Lantern.Tests.Rules
 
             CollectionAssert.IsEmpty(Press(hand, reed, Point(158.5f, 150.5f)));
             Assert.IsNull(hand.Target, "nothing to be done with it");
-            CollectionAssert.IsEmpty(Press(hand, reed, Point(162.5f, 150.5f)));
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), Tick);
+            Assert.AreEqual(WorldHand.Deed.TakeBack, hand.Action);
+            Assert.AreEqual(new Spot(162, 150), hand.Push);
+            Play(1);
 
             Assert.IsNull(objects[new Spot(162, 150)]);
             Assert.IsNotNull(objects[new Spot(158, 150)]);
@@ -279,6 +353,8 @@ namespace Lantern.Tests.Rules
 
             Use(hand, reed, Point(163.5f, 150.5f, use: true), 1.2);
             Assert.AreEqual(0.8, hand.Progress, 0.05, "a second and a half");
+            Assert.AreEqual(WorldHand.Deed.Cut, hand.Action);
+            Assert.AreEqual(1.5, hand.Duration);
             Assert.IsNotNull(objects[new Spot(163, 150)]);
 
             Use(hand, reed, Point(163.5f, 150.5f, use: true), 0.4);
@@ -292,7 +368,12 @@ namespace Lantern.Tests.Rules
             objects.Put(new WorldObject(ObjectKind.Glowbud, new Spot(162, 150)));
             (Pc reed, WorldHand hand) = Handed();
 
-            CollectionAssert.IsEmpty(Press(hand, reed, Point(162.5f, 150.5f)));
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), Tick);
+            Assert.AreEqual(WorldHand.Deed.Pick, hand.Action);
+            Assert.AreEqual(new Spot(162, 150), hand.Push);
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), Tick);
+            Assert.IsNull(hand.Push);
+            Play(1);
 
             Assert.IsNull(objects[new Spot(162, 150)]);
         }
