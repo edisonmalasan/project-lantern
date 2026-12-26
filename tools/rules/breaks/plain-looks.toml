@@ -1,0 +1,181 @@
+# U4b. Open doors, bare soil and the edges of cut Blocks (#38).
+
+[[break]]
+name = "open doors lose their own drawing"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'Has(entry, "openShapes") ? Drawing("openShapes") : null'
+new = 'null'
+
+[[break]]
+name = "open doors lose their outline"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'if (Has(entry, "edgeLine") && Truth(entry, "edgeLine"))'
+new = 'if (key != "openShapes" && Has(entry, "edgeLine") && Truth(entry, "edgeLine"))'
+
+[[break]]
+name = "the bare line disappears"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'look.BareTop = ColourOf(entry, "bareTop");'
+new = ''
+
+[[break]]
+name = "the bare line is broken even when solid"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'Has(entry, "bareTopStyle") && Word(entry, "bareTopStyle") == "broken"'
+new = 'true'
+
+[[break]]
+name = "the sheet cannot set the thickness on a slope"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'Number(lines, "slopeScale")'
+new = '1f'
+
+[[break]]
+name = "marks poke out of slopes"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'Marks = Truth(entry, "marks")'
+new = 'Marks = true'
+
+[[break]]
+name = "only the first half of a covered edge counts"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = '(span[0], span[1]);'
+new = '(span[0], span[1] / 2);'
+
+[[break]]
+name = "a sloping face is level"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'RightY = Number(face, "y2")'
+new = 'RightY = Number(face, "y1")'
+
+[[break]]
+name = "a ceiling is treated as a floor"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = 'IsTop = top'
+new = 'IsTop = true'
+
+[[break]]
+name = "an open door appears shut"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'it.IsOpen ? its.OpenShapes ?? its.Shapes : its.Shapes'
+new = 'its.Shapes'
+
+[[break]]
+name = "an open door without a drawing disappears"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'its.OpenShapes ?? its.Shapes'
+new = 'its.OpenShapes ?? Array.Empty<LookShape>()'
+
+[[break]]
+name = "a shut door appears open"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'it.IsOpen ? its.OpenShapes'
+new = 'true ? its.OpenShapes'
+
+[[break]]
+name = "all partial neighbours count as open"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'cover = look.Of(block.Shape).Covers[(int)side];'
+new = ''
+
+[[break]]
+name = "a Block asks the wrong side of the one above"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'spot.Y + 1), CellSide.Bottom'
+new = 'spot.Y + 1), CellSide.Top'
+
+[[break]]
+name = "a Block asks the wrong side of the one below"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'spot.Y - 1), CellSide.Top'
+new = 'spot.Y - 1), CellSide.Bottom'
+
+[[break]]
+name = "a sloping neighbour to the left is turned around"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'spot.X - 1, spot.Y), CellSide.Right, out var west'
+new = 'spot.X - 1, spot.Y), CellSide.Left, out var west'
+
+[[break]]
+name = "a sloping neighbour to the right is turned around"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'spot.X + 1, spot.Y), CellSide.Left, out var east'
+new = 'spot.X + 1, spot.Y), CellSide.Right, out var east'
+
+[[break]]
+name = "the covered half still has an outline"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Exposed(Math.Max(own.From, cover.To), own.To);'
+new = 'Exposed(own.From, own.To);'
+
+[[break]]
+name = "the crack runs beyond the covered half"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Math.Min(own.To, cover.To), look.CrackWidth'
+new = 'own.To, look.CrackWidth'
+
+[[break]]
+name = "the grass band grows thicker on a slope"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'rise == 0 || band'
+new = 'rise == 0'
+
+[[break]]
+name = "bare soil is never dashed"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'bare ? its.BareBroken : its.IsBroken'
+new = 'its.IsBroken'
+
+[[break]]
+name = "a dash reaches back to the start"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Math.Max(from, dash.From)'
+new = 'from'
+
+[[break]]
+name = "the slope loses its ink"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Strip(CellSide.Slope, 0, 1, look.InkWidth, look.Ink);'
+new = ';'
+
+[[break]]
+name = "a ceiling has no shadow"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Strip(CellSide.Slope, 0, 1, look.BottomWidth, its.Bottom);'
+new = ';'
+
+[[break]]
+name = "sloping strips stick out at the tip"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Clip(into, part, profile.Fill, x, y);'
+new = 'into.Blocks.Add(part.Moved(x, y));'
+
+[[break]]
+name = "the cut face has the wrong direction"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'profile.IsTop ? -1 : 1'
+new = 'profile.IsTop ? 1 : -1'
+
+[[break]]
+name = "the right edge ignores a half Block"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'Edge(CellSide.Right, east, true);'
+new = 'Edge(CellSide.Right, default, true);'
+
+[[break]]
+name = "an edge can cover more than the whole side"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = ' || span[1] > 1'
+new = ''
+
+[[break]]
+name = "a slope ending before the far side is accepted"
+file = "game/Assets/Lantern/Rules/PlainLook.cs"
+old = ' || Number(face, "x2") != 1'
+new = ''
+
+[[break]]
+name = "the last triangle of a clipped dash is missing"
+file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
+old = 'for (int i = 2; i < count; i++)'
+new = 'for (int i = 2; i < count - 1; i++)'

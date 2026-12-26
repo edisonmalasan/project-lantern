@@ -360,6 +360,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AClippedDashAtTheTipKeepsAllOfItsArea()
+        {
+            // First dash from 0.1 to 0.3 on a right-going ramp. Its width of 0.2 reaches the
+            // bottom over the first 0.1. The strip loses a triangle of area 0.005 at that end.
+            var look = PlainLook.Read(Small.Replace("'slopeScale': 1.5", "'slopeScale': 1").Replace('\'', '"'));
+            Set(3, 4, BlockKind.Rubble, BlockShape.RisesRight);
+            var pieces = Paint(look: look).Blocks.Where(one => one.Colour == 0x300001FF && one.Corner(0).X < 3.5f);
+            double area = 0;
+            foreach (LookShape part in pieces)
+                for (int i = 0; i < part.Corners; i++)
+                {
+                    var p = part.Corner(i);
+                    var q = part.Corner((i + 1) % part.Corners);
+                    area += ((double)p.Y * q.X - (double)p.X * q.Y) / 2;
+                }
+            Assert.AreEqual(0.035, area, 0.00001);
+        }
+
+        [Test]
         public void ASwitchedOffBlockIsNotDrawnAndTheWallBehindItIs()
         {
             world[new Spot(3, 4)] = new Block(BlockKind.Stone, wall: WallKind.Stone).Switched(true);
@@ -508,6 +527,8 @@ namespace Lantern.Tests.Rules
             foreach (string wrong in new[]
             {
                 "", "{", "[]", "{}", Small.Replace('\'', '"') + "}",
+                Small.Replace("'right':[0,0.5]", "'right':[0,1.2]").Replace('\'', '"'),
+                Small.Replace("'x2':1,'y2':0.5", "'x2':0.75,'y2':0.5").Replace('\'', '"'),
                 Small.Replace('\'', '"').Replace("#100000", "#1000"),
                 Small.Replace('\'', '"').Replace("\"kind\": \"rect\"", "\"kind\": \"circle\""),
                 Small.Replace('\'', '"').Replace("'Stone', 'wall'", "'Stone', 'wall'").Replace("\"block\": \"Stone\"", "\"block\": \"Brick\"")
