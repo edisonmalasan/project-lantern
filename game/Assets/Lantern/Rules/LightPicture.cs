@@ -177,15 +177,17 @@ namespace Lantern.Rules
             for (int i = 0; i < players.Count; i++)
             {
                 ShiningPlayer player = players[i];
-                // One who stands on the line between two cells would light the one and the other in turns.
-                if (!before.TryGetValue(player.Id, out Spot cell)
-                    || Math.Abs(player.Body.X - (cell.X + 0.5f)) > 0.5f + Stick
-                    || Math.Abs(player.Body.Y - (cell.Y + 0.5f)) > 0.5f + Stick)
-                    cell = new Spot((int)Math.Floor(player.Body.X), (int)Math.Floor(player.Body.Y));
+                // Crossing a column must not shake the light between rows, or the other way round.
+                Spot cell = before.TryGetValue(player.Id, out Spot previous)
+                    ? new Spot(Follow(player.Body.X, previous.X), Follow(player.Body.Y, previous.Y))
+                    : new Spot((int)Math.Floor(player.Body.X), (int)Math.Floor(player.Body.Y));
                 held[player.Id] = cell;
                 shining.Add(LightSource.Spirit(cell, player.Light, player.MostLight));
             }
         }
+
+        private static int Follow(float place, int previous) =>
+            Math.Abs(place - (previous + 0.5f)) <= 0.5f + Stick ? previous : (int)Math.Floor(place);
 
         private static Ground KindOf(Block block)
         {

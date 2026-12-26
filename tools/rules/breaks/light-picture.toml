@@ -1,0 +1,301 @@
+# The light picture (#43). See docs/sandbox/look.md and docs/design-system/plain-blocks.md.
+
+[[break]]
+name = "Blocks take the light of back walls"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = 'ForBlocks = 1.25f'
+new = 'ForBlocks = 0.9f'
+
+[[break]]
+name = "walls are as bright as Blocks"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = 'ForBackWalls = 0.9f'
+new = 'ForBackWalls = 1.25f'
+
+[[break]]
+name = "the dark turns timber blue"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = 'isBrown ? noneForBrown : none'
+new = 'none'
+
+[[break]]
+name = "the day keeps its Bright colour in the Dim"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = '(inDim - inBright) * dimness'
+new = '(inDim - inBright) * 0'
+
+[[break]]
+name = "light falls off in a straight line"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = '* strength * strength'
+new = '* strength'
+
+[[break]]
+name = "the lamp takes half whatever the day"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = 'ofLamp / (ofDay + ofLamp)'
+new = '0.5f'
+
+[[break]]
+name = "the stronger light wins too slowly"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = 'Math.Pow(lampGreen, 4)'
+new = 'Math.Pow(lampGreen, 2)'
+
+[[break]]
+name = "the lamp is as blue as the sky"
+file = "game/Assets/Lantern/Rules/Brightness.cs"
+old = '1.21f, 0.97f, 0.73f'
+new = '1.21f, 0.97f, 0.92f'
+
+[[break]]
+name = "a lamp of the World is left out"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'all = objects.Lights;'
+new = 'all = Enumerable.Empty<LightSource>();'
+
+[[break]]
+name = "a stuck flame does not shine"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'if (flames != null)'
+new = 'if (false)'
+
+[[break]]
+name = "a hanging lamp does not shine"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'if (hung != null)'
+new = 'if (false)'
+
+[[break]]
+name = "the player keeps the light of an empty hand"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'Spirit(cell, player.Light, player.MostLight)'
+new = 'Spirit(cell, 0, player.MostLight)'
+
+[[break]]
+name = "the second player gives no light"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'held[player.Id] = cell;'
+new = 'if (player.Id == 2) continue; held[player.Id] = cell;'
+
+[[break]]
+name = "a lamp cannot reach in from outside"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'shining.AddRange(lamps);'
+new = 'shining.AddRange(lamps.Where(l => l.At.X < Corner.X + Width));'
+
+[[break]]
+name = "a view that shifts one Block loses its margin"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'const int Around = 8'
+new = 'const int Around = 0'
+
+[[break]]
+name = "the view has no room for smoothing at its right"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'view.Width / 2) + 1;'
+new = 'view.Width / 2);'
+
+[[break]]
+name = "a player on the line lights each side in turn"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'const float Stick = 0.25f'
+new = 'const float Stick = 0f'
+
+[[break]]
+name = "the light stays behind a running player"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'const float Stick = 0.25f'
+new = 'const float Stick = 0.5f'
+
+[[break]]
+name = "daylight in the Dim is counted twice"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'int sky = light.OpenSky;'
+new = 'int sky = Light.Full;'
+
+[[break]]
+name = "half a lamp rounds down"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = '255 + Light.Full / 2'
+new = '255 + 0'
+
+[[break]]
+name = "the top of ground sinks too"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'SinkFrom = 1f'
+new = 'SinkFrom = 0f'
+
+[[break]]
+name = "ground sinks too fast"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'SinkOver = 2.8f'
+new = 'SinkOver = 2f'
+
+[[break]]
+name = "the deepest ground turns all ink"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'MostSunk = 0.74f'
+new = 'MostSunk = 1f'
+
+[[break]]
+name = "a diagonal takes one step"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = '0.41421356f'
+new = '0f'
+
+[[break]]
+name = "a hole three Blocks away does not count"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'const int Reach = 3;'
+new = 'const int Reach = 2;'
+
+[[break]]
+name = "a source in missing ground shines into its neighbour"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Holds(source.At) && IsHere(Chunk.Of(source.At))'
+new = 'Holds(source.At)'
+
+[[break]]
+name = "air in missing ground gives daylight"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (!IsHere(Chunk.Of(spot)))'
+new = 'if (false)'
+
+[[break]]
+name = "light overlooks ground arriving without a change of version"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'now == version && here == there'
+new = 'now == version'
+
+[[break]]
+name = "the count carries on into the next picture"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'WorkedOut = 0;'
+new = ''
+
+[[break]]
+name = "the count leaves one row out"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'WorkedOut += (x1 - x0 + 1) * (y1 - y0 + 1);'
+new = 'WorkedOut += (x1 - x0 + 1) * (y1 - y0);'
+
+[[break]]
+name = "the lamps of a missing Chunk shine"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'world.SkyFrom, has: has'
+new = 'world.SkyFrom, has: null'
+
+[[break]]
+name = "darkness takes only daylight"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = '255 - Math.Max(day, lamp)'
+new = '255 - day'
+
+[[break]]
+name = "darkness takes only lamp light"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = '255 - Math.Max(day, lamp)'
+new = '255 - lamp'
+
+[[break]]
+name = "cells untouched in the first picture start bright"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'Array.Fill(Darkness, byte.MaxValue);'
+new = ''
+
+[[break]]
+name = "missing ground has the depth of solid stone"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'KindOf(world[new Spot(x, y)]) : Ground.Unknown'
+new = 'KindOf(world[new Spot(x, y)]) : Ground.Solid'
+
+[[break]]
+name = "the unlit ground stays missing after it comes"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'current == version && here == there'
+new = 'current == version'
+
+[[break]]
+name = "a change to solid ground waits for the view to move"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'if (!moved && current == version && here == there)'
+new = 'if (!moved && here == there)'
+
+[[break]]
+name = "the frame sinks into ink"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'Ground.Frame : Ground.Solid'
+new = 'Ground.Solid : Ground.Solid'
+
+[[break]]
+name = "a Platform is a whole Block"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = ' || block.Shape != BlockShape.Full'
+new = ''
+
+[[break]]
+name = "the ground shows an edge beside missing ground"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = '!= Ground.Air)'
+new = '== Ground.Solid)'
+
+[[break]]
+name = "dark ground keeps its depth after a dig"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'Show(sunk, true);'
+new = 'Show(sunk, false);'
+
+[[break]]
+name = "when the lamp moves its old light stays"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'Show(lit, false);'
+new = ''
+
+[[break]]
+name = "the view shifts but the shell is told no cells changed"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'return (Corner, Width, Height);'
+new = 'return default;'
+
+[[break]]
+name = "one too many columns is sent"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'toX - fromX + 1, toY - fromY + 1'
+new = 'toX - fromX + 2, toY - fromY + 1'
+
+[[break]]
+name = "unchanged cells are included in the rectangle"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'if (Cells[at] == day && Cells[at + 1] == lamp && Cells[at + 2] == deep)'
+new = 'if (false)'
+
+[[break]]
+name = "a missing cell looks like ordinary unlit air"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'return (0, 0, 255);'
+new = 'return (0, 0, 0);'
+
+[[break]]
+name = "day and lamp are swapped at the texture"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'Cells[at + 1] = lamp;'
+new = 'Cells[at + 1] = day;'
+
+[[break]]
+name = "a switched-off Block still hides the air"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = ' || block.IsOff'
+new = ''
+
+[[break]]
+name = "the ground just outside the left edge does not count"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'int left = Math.Max(Corner.X - Reach, 0)'
+new = 'int left = Math.Max(Corner.X, 0)'
+
+[[break]]
+name = "running across a column can shake the light into the next row"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = 'Follow(player.Body.Y, previous.Y)'
+new = '(int)Math.Floor(player.Body.Y)'
