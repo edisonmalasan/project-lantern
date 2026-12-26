@@ -30,7 +30,7 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-26, 14:15** on `next-playtest` (`913ec819`). **The Unity half of the World is not begun** (no World scene, menu entry, Block renderer or FishNet bridge — [first-unity-playtest.md](sandbox/first-unity-playtest.md)).
+As of **2026-12-26, 14:40** on `next-playtest` (code as in `913ec819`, documents and pictures newer). **The Unity half of the World is not begun** (no World scene, menu entry, Block renderer or FishNet bridge — [first-unity-playtest.md](sandbox/first-unity-playtest.md)).
 
 **After the tickets now in work, building the Unity half comes before more rules:** [the plan](sandbox/unity-side.md) is approved ([decision 77](decisions.md)); wave 1 is given out: U1 the fixed World (Item Programmer), U2 the grid mover (Lead), U3 the session (Gameplay Programmer). Every Terraria line is mapped in [coverage-user-list.md](sandbox/coverage-user-list.md); open issues `#61`–`#97` are audited in [tickets.md](agents/tickets.md).
 
@@ -49,15 +49,17 @@ As of **2026-12-26, 14:15** on `next-playtest` (`913ec819`). **The Unity half of
 | Branch | What | Versions | Tests and QA | What it still waits for |
 |---|---|---|---|---|
 | `next-playtest` (`913ec819`) | Merged today: Four-Hump, Postman 1–2, Nobody Home 1–4, paint 1–2, Crumb 2G-4, shop 2, masks, wireframes, Gulp/Crumb motion, playtest plan, first World and its screens, Pin organ, Trip thread, Forge 3 | **51**, World **15** | QA PASS, every planted mistake noticed (traps 75 and 57, Forge 3 29) | Nothing: the full rules run of `913ec819`, `51906664575`, is green |
-| `feat/live-chunks` (`48b64f20`) | `3S.1` (`test/four-places` `673e1120`, QA PASS) + `3S.2` slice 1 | **52**, World **15** | QA PASS (`97dcb81f`) | `merge/live-chunks` ae47f317 (joined with Forge 3): full run `51906926090`, count `51906930221` (10) |
-| `feat/gulp-gate` (`221a2312`) | Gulp's garden gate guards on Host + `MobHit` (`#69`) | **53**, World **15** | In work (Gameplay Programmer) | Finish, green run, QA PASS, count |
+| `merge/live-chunks` (`ae47f317`) | `3S.1` + `3S.2` slice 1: a player holds only the Chunks near them | **52**, World **15** | Full run `51906926090` green, QA PASS | Count `51906930221` (10) |
+| `feat/forge-3-recipes` (`28c976cc`) | `3F.3`: the crafting page as plain data for every station | no change | Full run `51906873702` green, QA PASS | Count `51908055443` (15) |
+| `merge/gulp-gate` (`a2a35161`) | The Gulp's garden gate guards on the Host + `MobHit` (`#69`), joined with `merge/live-chunks` | **53**, World **15** | Full run `51908796082` green, QA PASS | Count `51908799437` (44), and `merge/live-chunks` first; then close `#69` |
 
 ## 4. Working now, and next when a place is free
 
 Accounts and idle timestamps live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
 
-- **Working now:** Producer; Lead Programmer (U2, `feat/grid-mover`); Gameplay Programmer (`feat/gulp-gate`, then U3, `feat/world-session`); Item Programmer (`feat/forge-3-recipes`: the crafting page as plain data for every station; then U1, `feat/feel-world`); Artist (brief j, `art/first-world-sheets`); Art Director (colours for the plain Blocks, `art/plain-blocks`); QA (reading what is finished). The mask thread and slices 2 to 5 of `3S.2` wait until wave 1 is in.
-- **Next when a place and > 1 GB memory are free:** QA (whatever finishes next), Artist ([Brief j](agents/briefs.md#j-artist-and-animator-bc7-ready-first-evening-sheets-and-swingown-fix), BC7 sheets & `SwingOwn`), then Unity-half work from `unity-side.md`.
+- **Working now:** Producer; Lead Programmer (U2, `feat/grid-mover`); Gameplay Programmer (U3, `feat/world-session`); Item Programmer (U1, `feat/feel-world`, then U5, `feat/world-hand`); Artist (`art/first-world-sheets-2`); Game Director (pacing of the first World, `docs/first-world-pacing`). The mask thread and slices 2 to 5 of `3S.2` wait until wave 1 is in.
+- **Ready for the Unity half:** plain colours ([plain-blocks.json](design-system/plain-blocks.json)) and the list of cut pictures ([first-world-sheets.md](design-system/first-world-sheets.md)).
+- **Next when a place and > 1 GB memory are free:** QA (whatever finishes next); Sound Composer (the first evening's sounds as single clips with a list, like the pictures); Assistant Producer (roster and briefs true for the Unity half).
 - **First evening's gaps** ([first-world-ui.md §3](sandbox/first-world-ui.md)), settled: a loader for the small World and a public "the Host refused" event come first; friends' names are "Player 2" until a message carries them; Crumb's advice, sleeping in bed and the progress bar of waking come later.
 - **Waiting / later:** Rule briefs `b`–`e` wait until after the Unity half unless a place would stay empty. Writer returns **2026-12-27, 13:00** ([Brief h](agents/briefs.md#h-writer-designer-remaining-words-113-step-3-lines-and-four-traps)).
 

@@ -5,7 +5,8 @@ namespace Lantern.Rules
 {
     /// <summary>
     /// Only on a Guest's PC: which Chunks of the World have arrived from the Host, and with them their objects. The ground of the others is not
-    /// air but unknown, though this PC's World reads air there. A new one, with a new World, for each time of joining.
+    /// air but unknown, though this PC's World reads air there, or what was there when they left it (Forget). A new one,
+    /// with a new World, for each time of joining.
     /// </summary>
     public sealed class ArrivedChunks
     {
@@ -44,6 +45,15 @@ namespace Lantern.Rules
         {
             if (Has(chunk))
                 objects.Unpack(chunk, packed);
+        }
+
+        /// <summary>
+        /// This Chunk is theirs no longer (ChunkSender.Leave): it is unknown ground again, and nothing stands in it.
+        /// </summary>
+        public void Forget(Chunk chunk)
+        {
+            if (arrived.Remove(chunk))
+                objects.Replace(chunk, new List<WorldObject>());
         }
 
         public bool Has(Chunk chunk) => arrived.Contains(chunk);

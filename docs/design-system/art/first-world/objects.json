@@ -1,0 +1,53 @@
+{
+ "name": "objects",
+ "pixelsPerUnit": 160,
+ "width": 1088,
+ "height": 216,
+ "parts": [
+  {
+   "name": "lamp",
+   "x": 8,
+   "y": 8,
+   "width": 128,
+   "height": 184,
+   "hingeX": 64,
+   "hingeY": 180
+  },
+  {
+   "name": "lamp-light",
+   "x": 144,
+   "y": 8,
+   "width": 128,
+   "height": 184,
+   "hingeX": 64,
+   "hingeY": 180
+  },
+  {
+   "name": "scrap-heap-1",
+   "x": 280,
+   "y": 8,
+   "width": 224,
+   "height": 152,
+   "hingeX": 112,
+   "hingeY": 148
+  },
+  {
+   "name": "scrap-heap-2",
+   "x": 512,
+   "y": 8,
+   "width": 224,
+   "height": 152,
+   "hingeX": 112,
+   "hingeY": 148
+  },
+  {
+   "name": "workbench",
+   "x": 744,
+   "y": 8,
+   "width": 336,
+   "height": 200,
+   "hingeX": 168,
+   "hingeY": 196
+  }
+ ]
+}

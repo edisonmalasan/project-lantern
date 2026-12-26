@@ -229,6 +229,8 @@ namespace Lantern.Tests.Rules
             var spot = new Spot(161, Ground - 1);
             Assert.IsNull(hadGround);
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, old));
+            // What the Host says from here on is long on its way, so their PC still has the ground of the old place.
+            reed.ToGuest.StandStillUntil(now + 0.5);
             for (int i = 0; i < 5; i++)
             {
                 host.See(1, old);
