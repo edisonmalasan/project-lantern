@@ -35,7 +35,11 @@ namespace Lantern.Rules
     {
         private readonly WorldGuest guest;
         private readonly SavedCharacter character;
-        private bool wasDown;
+        private bool wasDown, wasSwapDown;
+        // What a swap goes back to: the weapon that was in the hand last, and the last place that held none.
+        private int lastWeapon, lastOther;
+        // The tool that comes out for what is aimed at. The first place of the bar shows it.
+        private Tool tool = Tool.Pick;
         // For how long the button has been held on this Spot.
         private Spot? working;
         private double worked;
@@ -50,7 +54,16 @@ namespace Lantern.Rules
         public int Held { get; private set; }
 
         /// <summary>The eight places of the quick bar, for the screen. A new array at every call.</summary>
-        public QuickPlace[] Bar() => new QuickPlace[0];
+        public QuickPlace[] Bar()
+        {
+            Bag bag = character.Bag;
+            var bar = new QuickPlace[Bag.QuickPlaces];
+            Thing worn = bag.Worn(tool);
+            bar[Bag.ToolPlace] = new QuickPlace(worn?.Kind ?? ItemKind.None, worn == null ? 0 : 1, Held == Bag.ToolPlace, false, false);
+            for (int place = Bag.ToolPlace + 1; place < bar.Length; place++)
+                bar[place] = new QuickPlace(bag[place].Kind, bag[place].Count, Held == place, bag.IsFavourite(place), guest.IsMoving(place));
+            return bar;
+        }
 
         /// <summary>For the frame: what would be changed now, or null.</summary>
         public Spot? Target { get; private set; }
@@ -76,6 +89,7 @@ namespace Lantern.Rules
             Target = Second = null;
             Why = Refusal.None;
             Progress = 0;
+            tool = Tool.Pick;
             if (!guest.IsIn)
             {
                 Rest();
@@ -111,8 +125,32 @@ namespace Lantern.Rules
                 Held = chosen;
             else
                 Held = ((Held + input.Turn) % Bag.QuickPlaces + Bag.QuickPlaces) % Bag.QuickPlaces;
+            if (input.Swap && !wasSwapDown)
+                Held = SwapsTo();
+            wasSwapDown = input.Swap;
+            // An empty place is not remembered: it is no tool and no Block.
+            if (IsWeapon(Held))
+                lastWeapon = Held;
+            else if (Held == Bag.ToolPlace || !character.Bag[Held].IsNothing)
+                lastOther = Held;
             if (Held != before)
                 Rest();
+        }
+
+        private bool IsWeapon(int place) =>
+            character.Bag[place].Thing is Thing thing && Item.Of(thing.Kind).Group == ItemGroup.Weapon;
+
+        // From a weapon to the last tool or Block, and from anything else to the last weapon.
+        private int SwapsTo()
+        {
+            if (IsWeapon(Held))
+                return character.Bag[lastOther].IsNothing || IsWeapon(lastOther) ? Bag.ToolPlace : lastOther;
+            if (IsWeapon(lastWeapon))
+                return lastWeapon;
+            for (int place = Bag.ToolPlace + 1; place < Bag.QuickPlaces; place++)
+                if (IsWeapon(place))
+                    return place;
+            return Held;
         }
 
         private void Rest()
@@ -183,6 +221,8 @@ namespace Lantern.Rules
             }
             Target = spot;
             Deed deed = DeedAt(spot, player, out Refusal why);
+            if (deed == Deed.Cut)
+                tool = Tool.Axe;
             Why = why;
             if (deed == Deed.Dig && Why == Refusal.None)
                 Second = Beside(spot, player);
