@@ -29,7 +29,7 @@ export function hint(x,y,key,title,room,pad=true) {
 export const face = (i, x, y, s = 1) => badge(i, x, y, 42 * s);
 
 // The renderer exits after every picture. Measure the actual SVG text, including key caps.
-export function draw(pictures) {
+export function draw(pictures, directory = home) {
   const svg = content => `<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="display:block;font-family:'Segoe UI',sans-serif">
   <defs><radialGradient id="wash" cy=".36" r=".82"><stop stop-color="#1d3642"/><stop offset="1" stop-color="${ink}"/></radialGradient></defs>
   ${box(0,0,1920,1080,'url(#wash)')}${content}</svg>`;
@@ -48,7 +48,7 @@ export function draw(pictures) {
       // LCD subpixels put an orange fringe on gold type in a screenshot.
       const file = name + '-' + width + '.png';
       edge(page(body,width/1920),'--disable-lcd-text','--window-size='+width+','+width*9/16,
-        '--screenshot='+join(home,file));
+        '--screenshot='+join(directory,file));
       console.log(file);
     }
   } finally { done(); }
