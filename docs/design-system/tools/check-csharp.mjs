@@ -1,7 +1,8 @@
-// Checks that the C# version of the motion gives the same numbers as the drawings do, for both characters, every move and the Ghost.
-// It does not start Unity: it only borrows the C# compiler that comes with it.
+// Checks that the C# version of the players with masks gives the same numbers as the drawings do: where every part goes,
+// for every mask, move and the Ghost, how high the fire reaches and where a thread begins. It does not start Unity:
+// it only borrows a C# compiler, Unity's or the one of an installed .NET kit. GitHub runs it (.github/workflows/figures.yml).
 //   node docs/design-system/tools/check-csharp.mjs
-import { writeFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -9,67 +10,125 @@ import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const home = join(dirname(fileURLToPath(import.meta.url)), '..'), load = createRequire(import.meta.url);
-const Art = load(join(home, 'art/lantern-art.js')), Motion = load(join(home, 'art/lantern-motion.js')), Rig = load(join(home, 'art/lantern-rig.js'));
+const Rig = load(join(home, 'art/mask-rig.js')), Moves = load(join(home, 'art/mask-motion.js')), Mask = load(join(home, 'art/mask-art.js'));
 const lantern = join(home, '../../game/Assets/Lantern'), code = join(lantern, 'Runtime/Figure'), figures = join(lantern, 'Resources/Figures');
-const sdk = join(process.env.UNITY_DATA || 'C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Data', 'DotNetSdk');
+const unity = join(process.env.UNITY_DATA || 'C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Data', 'DotNetSdk');
+const sdk = existsSync(unity) ? unity : process.env.DOTNET_ROOT || (process.platform === 'win32' ? 'C:/Program Files/dotnet' : '/usr/share/dotnet');
 const newest = (...path) => join(sdk, ...path, readdirSync(join(sdk, ...path)).filter(n => /^\d/.test(n)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).pop());
 
-// The same short performance for both: a move, a change of speed, then another move, with a swing laid over a run.
-const names = Object.keys(Motion.CLIPS), runs = [];
-for (const who of ['wick', 'reed']) names.forEach((move, i) => {
-  const next = names[(i * 5 + 3) % names.length], act = i % 3 === 0 ? 'attack' : i % 3 === 1 ? 'throw' : null;
-  const run = { who, move, next, act: act || '', health: 1 - (i % 5) / 5, frames: [] }, puppet = new Motion.Puppet();
-  puppet.health = run.health;
-  for (let f = 0; f < 90; f++) {
-    const dt = f % 7 === 3 ? 0.034 : 1 / 60, ahead = 9 * Math.sin(f / 9 + i), up = 16 * Math.cos(f / 13 + i);
+const round = v => Math.round(v * 1e4) / 1e4;
+const list = places => places.map(p => ({ part: p.part, n: [p.x, p.y, p.turn, p.sx, p.sy, p.alpha].map(round) }));
+
+// Each mask with its own fire, and four with another's, one of them the fire of three tongues.
+const who = [...Rig.FOUR.map(m => [m, m]), ['wick', 'reed'], ['reed', 'glim'], ['tallow', 'wick'], ['glim', 'tallow']];
+const names = Object.keys(Moves.clipsFor('wick')), runs = [];
+who.forEach(([mask, flame], w) => names.forEach((move, i) => {
+  const seed = (w + i) % 4, next = names[(i * 4 + 3 + w) % names.length], act = ['attack', 'throw', ''][(i + w) % 3];
+  const run = { mask, flame, seed, move, next, act, hit: (i + w) % 2 === 0, flames: [5, 3, 1, 0, 4][(i + w) % 5], frames: [] };
+  const puppet = new Moves.MaskPuppet(mask, { flame, seed }), roof = [150, 187, 100, 0, 250][(i + w * 2) % 5];
+  for (let f = 0; f < 110; f++) {
+    // Steps that both kinds of number hold exactly, so that the drawings of the fire change in the same frame.
+    const dt = f % 7 === 3 ? 1 / 32 : 1 / 64, ahead = f >= 85 && f < 95 ? 0 : 9 * Math.sin(f / 9 + i), up = 16 * Math.cos(f / 13 + i);
+    const waits = f >= 90 && f < 100, under = f >= 35 && f < 65 ? roof : 0;
     if (f === 10) puppet.play(move, true);
+    if (f === 20) puppet.flames = run.flames;
     if (f === 30 && act) puppet.act(act);
+    if (f === 45 && run.hit) puppet.hit();
     if (f === 55) puppet.play(next);
     if (f === 70) puppet.turn();
-    puppet.update(dt, ahead, up);
-    const revive = f / 90, clock = f * 0.05, list = places => places.map(p => ({ part: p.part, n: [p.x, p.y, p.turn, p.sx, p.sy, p.alpha] }));
-    run.frames.push({ dt, ahead, up, revive, clock, places: list(Rig.place(who, puppet.pose)), ghost: list(Rig.placeGhost(who, puppet.pose, revive, clock)) });
+    if (f === 75) puppet.flames = 5;
+    if (waits) puppet.time -= dt;
+    const q = puppet.update(dt, ahead, up, under || undefined);
+    const revive = f % 40 === 39 ? 1 : (f % 40) / 40, clock = f * 0.05;
+    const ghost = { strips: q.strips.slice(1, 4), head: q.head, flow: q.flow, own: q.own };
+    const points = Rig.points(mask, puppet.pose), k = Rig.rig(mask);
+    // Where a thread begins: in the open, under rock that comes down to the hand, beside a wall, and with only its tip in rock.
+    const hand = points.Hand, solid = f % 4, at = solid === 1 ? hand[1] + 10 : solid === 2 ? hand[0] - 2 : 0;
+    const rock = solid === 0 ? () => false : solid === 1 ? (x, y) => y <= at : solid === 2 ? (x, y) => x >= at : (x, y) => Math.hypot(x - hand[0], y - hand[1]) < 3;
+    // How high the fire reaches in this pose in calm air.
+    const hipY = -(k.hip + (puppet.pose.lift || 0) - (puppet.pose.crouch || 0)), lean = puppet.pose.lean * Math.PI / 180;
+    const full = Mask.topOf(flame, 1, undefined, puppet.pose.head, Math.sin(lean) * k.body, hipY - Math.cos(lean) * k.body, puppet.tongues);
+    const turn = puppet.pose.head * Math.PI / 180, ember = [k.ember[0] * Math.cos(turn) - k.ember[1] * Math.sin(turn), -k.ghostHeight + k.ember[0] * Math.sin(turn) + k.ember[1] * Math.cos(turn)];
+    run.frames.push({ dt, ahead, up, roof: under, waits, revive, clock, solid, at: round(at),
+      places: list(Rig.place(mask, q, { shape: flame })), ghost: list(Rig.placeGhost(mask, ghost, revive, clock, { shape: flame })),
+      hand: hand.map(round), heart: points.Heart.map(round), ember: ember.map(round), thread: Rig.threadFrom(hand, rock).map(round), full: round(full) });
   }
   runs.push(run);
-});
+}));
 
 const work = mkdtempSync(join(tmpdir(), 'lantern-check-'));
 try {
   writeFileSync(join(work, 'runs.json'), JSON.stringify(runs));
   writeFileSync(join(work, 'Check.cs'), `
 using System; using System.IO; using System.Collections.Generic; using System.Text.Json; using Lantern;
-public class P { public string part; public float[] n; } public class F { public float dt, ahead, up, revive, clock; public P[] places, ghost; } public class R { public string who, move, next, act; public float health; public F[] frames; }
+public class P { public string part; public float[] n; }
+public class F { public float dt, ahead, up, roof, revive, clock, at, full; public bool waits; public int solid; public P[] places, ghost; public float[] hand, heart, ember, thread; }
+public class R { public string mask, flame, move, next, act; public int seed; public bool hit; public float flames; public F[] frames; }
 static class Check {
   static readonly JsonSerializerOptions O = new() { IncludeFields = true };
   static T Read<T>(string f) => JsonSerializer.Deserialize<T>(File.ReadAllText(f), O);
   static SpiritMove M(string s) => Enum.Parse<SpiritMove>(s, true);
+  static float worst; static string where = ""; static int compared, wrong;
+  static void Near(float mine, float wanted, float scale, bool angle, string what) {
+    float off = Math.Abs(mine - wanted); if (angle) off = Math.Abs(((off + 180f) % 360f) - 180f); off *= scale; compared++;
+    if (!(off <= 0.1f)) wrong++; if (!(off <= worst)) { worst = off; where = what; }
+  }
+  static bool IsFire(string part) => part == "spark" || part == "core" || part.StartsWith("line") || part.StartsWith("fire");
   static int Main(string[] a) {
-    var motion = Read<SpiritMotion>(Path.Combine(a[0], "motion.json")); var rigs = new Dictionary<string, SpiritRig>(); var places = new SpiritRig.Place[SpiritRig.Most];
+    var motion = Read<SpiritMotion>(Path.Combine(a[0], "mask-motion.json")); var rigs = new Dictionary<string, SpiritRig>(); var places = new SpiritRig.Place[SpiritRig.Most];
     for (int i = 0; i < motion.moves.Length; i++) if (M(motion.moves[i].name) != (SpiritMove)i) { Console.WriteLine("The moves are in another order: " + motion.moves[i].name); return 1; }
-    float worst = 0; string where = ""; int compared = 0, wrong = 0;
+    if (motion.moves.Length != (int)SpiritMove.Gap) { Console.WriteLine("Another number of moves: " + motion.moves.Length); return 1; }
     foreach (R run in Read<R[]>(a[1])) {
-      if (!rigs.TryGetValue(run.who, out SpiritRig rig)) rigs[run.who] = rig = Read<SpiritRig>(Path.Combine(a[0], run.who + ".json"));
-      var puppet = new SpiritPuppet(motion) { Health = run.health };
-      for (int f = 0; f < run.frames.Length; f++) {
-        F frame = run.frames[f];
-        if (f == 10) puppet.Play(M(run.move), true); if (f == 30 && run.act != "") puppet.Act(M(run.act)); if (f == 55) puppet.Play(M(run.next)); if (f == 70) puppet.Turn();
-        puppet.Update(frame.dt, frame.ahead, frame.up);
-        foreach (P[] wanted in new[] { frame.places, frame.ghost }) {
-        int count = wanted == frame.ghost ? rig.ArrangeGhost(puppet.Pose, frame.revive, frame.clock, places) : rig.Arrange(puppet.Pose, places);
-        if (count != wanted.Length) { Console.WriteLine($"{run.who} {run.move} frame {f}: {count} parts, not {wanted.Length}"); return 1; }
-        for (int i = 0; i < count; i++) {
-          var p = places[i]; var q = wanted[i]; if (p.Part != q.part) { Console.WriteLine($"{run.who} {run.move} frame {f}: {p.Part}, not {q.part}"); return 1; }
-          float[] mine = { p.X, p.Y, p.Turn, p.ScaleX, p.ScaleY, p.Alpha };
-          for (int k = 0; k < 6; k++) { float off = Math.Abs(mine[k] - q.n[k]); if (k == 2) off = Math.Abs(((off + 180) % 360) - 180); if (k > 2) off *= 50; compared++; if (off > 0.1f) wrong++; if (off > worst) { worst = off; where = $"{run.who} {run.move} frame {f} {q.part} number {k}"; } }
-        } }
+      string key = run.mask + " " + run.flame;
+      if (!rigs.TryGetValue(key, out SpiritRig rig)) {
+        var body = Read<SpiritRig.Sheet>(Path.Combine(a[0], $"body-{run.mask}-{run.mask}.json"));
+        var fire = Read<SpiritRig.Sheet>(Path.Combine(a[0], $"fire-{run.flame}-{run.flame}.json"));
+        rigs[key] = rig = new SpiritRig(body.rig, fire.tongues);
       }
+      var puppet = new SpiritPuppet(motion, rig, run.mask, run.seed);
+      int mostFlame = 0;
+      for (int f = 0; f < run.frames.Length; f++) {
+        F frame = run.frames[f]; string at = $"{key} {run.move} frame {f}";
+        if (f == 10) puppet.Play(M(run.move), true); if (f == 20) puppet.Flames = run.flames; if (f == 30 && run.act != "") puppet.Act(M(run.act));
+        if (f == 45 && run.hit) puppet.Hit(); if (f == 55) puppet.Play(M(run.next)); if (f == 70) puppet.Turn(); if (f == 75) puppet.Flames = 5;
+        puppet.Waits = frame.waits;
+        puppet.Update(frame.dt, frame.ahead, frame.up, frame.roof);
+        foreach (P[] wanted in new[] { frame.places, frame.ghost }) {
+          bool ghost = wanted == frame.ghost;
+          int count = ghost ? rig.ArrangeGhost(puppet.Pose, frame.revive, frame.clock, places) : rig.Arrange(puppet.Pose, places);
+          if (count != wanted.Length) { Console.WriteLine($"{at}{(ghost ? " ghost" : "")}: {count} parts, not {wanted.Length}"); return 1; }
+          int core = -1, flames = 0; for (int i = 0; i < count; i++) if (places[i].Part == "core") core = i;
+          for (int i = 0; i < count; i++) {
+            var p = places[i]; var q = wanted[i]; if (p.Part != q.part) { Console.WriteLine($"{at}{(ghost ? " ghost" : "")}: {p.Part}, not {q.part}"); return 1; }
+            // The fire is drawn apart from the body: the light round the head and all from there to the core, and of a Ghost only the fire itself.
+            bool burns = ghost ? IsFire(p.Part) : i <= core;
+            if (p.Flame != burns) { Console.WriteLine($"{at}: {p.Part} is on the wrong side of the body"); return 1; }
+            if (p.Flame) flames++;
+            float[] mine = { p.X, p.Y, p.Turn, p.ScaleX, p.ScaleY, p.Alpha };
+            for (int k = 0; k < 6; k++) Near(mine[k], q.n[k], k > 2 ? 50f : 1f, k == 2, $"{at} {q.part} number {k}{(ghost ? " ghost" : "")}");
+          }
+          mostFlame = Math.Max(mostFlame, flames);
+          if (count - flames > SpiritRig.Most - SpiritRig.MostFlame) { Console.WriteLine($"{at}: {count - flames} parts of the body"); return 1; }
+        }
+        (float x, float y) hand = rig.HandAt(puppet.Pose), heart = rig.HeartAt(puppet.Pose), ember = rig.EmberAt(puppet.Pose);
+        Near(hand.x, frame.hand[0], 1f, false, at + " hand"); Near(hand.y, frame.hand[1], 1f, false, at + " hand");
+        Near(heart.x, frame.heart[0], 1f, false, at + " heart"); Near(heart.y, frame.heart[1], 1f, false, at + " heart");
+        Near(ember.x, frame.ember[0], 1f, false, at + " ember"); Near(ember.y, frame.ember[1], 1f, false, at + " ember");
+        float edge = frame.at; var tip = (x: frame.hand[0], y: frame.hand[1]);
+        Func<float, float, bool> solid = frame.solid == 0 ? (x, y) => false : frame.solid == 1 ? (x, y) => y <= edge : frame.solid == 2 ? (x, y) => x >= edge
+          : (x, y) => (x - tip.x) * (x - tip.x) + (y - tip.y) * (y - tip.y) < 9f;
+        (float x, float y) thread = SpiritRig.ThreadFrom((frame.hand[0], frame.hand[1]), solid);
+        Near(thread.x, frame.thread[0], 1f, false, at + " thread"); Near(thread.y, frame.thread[1], 1f, false, at + " thread");
+        Near(rig.FullHeight(puppet.Pose), frame.full, 1f, false, at + " full height");
+      }
+      if (mostFlame > SpiritRig.MostFlame) { Console.WriteLine($"{key}: {mostFlame} parts of fire"); return 1; }
     }
     Console.WriteLine($"Compared {compared} numbers. Largest difference {worst:0.0000} ({where}). {wrong} over 0.1.");
-    return wrong == 0 ? 0 : 1;
+    return compared > 0 && wrong == 0 ? 0 : 1;
   }
 }`);
-  const dotnet = join(sdk, 'dotnet.exe'), refs = join(newest('packs', 'Microsoft.NETCore.App.Ref'), 'ref');
-  const lib = join(refs, readdirSync(refs)[0]), dll = join(work, 'check.dll'), runtime = readdirSync(join(sdk, 'shared/Microsoft.NETCore.App')).pop();
+  const dotnet = join(sdk, process.platform === 'win32' ? 'dotnet.exe' : 'dotnet'), refs = join(newest('packs', 'Microsoft.NETCore.App.Ref'), 'ref');
+  const lib = join(refs, readdirSync(refs)[0]), dll = join(work, 'check.dll'), runtime = newest('shared', 'Microsoft.NETCore.App').split(/[\\/]/).pop();
   try {
     // Unity compiles C# 9.
     execFileSync(dotnet, [join(newest('sdk'), 'Roslyn/bincore/csc.dll'), '-nologo', '-langversion:9', '-optimize', `-out:${dll}`, ...readdirSync(lib).filter(f => f.endsWith('.dll')).map(f => '-r:' + join(lib, f)), join(code, 'SpiritMotion.cs'), join(code, 'SpiritRig.cs'), join(work, 'Check.cs')], { stdio: 'pipe' });
