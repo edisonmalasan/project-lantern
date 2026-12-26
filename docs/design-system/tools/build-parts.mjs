@@ -3,7 +3,7 @@
 //   node docs/design-system/tools/build-parts.mjs all                       every mask and every fire in every colour: 48 sheets
 // Writes body-<mask>-<colour>, face-<mask>-<colour> and fire-<shape>-<colour>, each a .png and a .json, and mask-motion.json, into the game's
 // Resources/Figures. Draws by itself, needs no browser. What the parts are and where each goes: art/mask-rig.js. How they move: art/mask-motion.js.
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ import { drawn } from './drawn.mjs';
 import { Picture } from './painted.mjs';
 
 const home = join(dirname(fileURLToPath(import.meta.url)), '..'), load = createRequire(import.meta.url);
-const Bell = load(join(home, 'art/bell-art.js')), Art = load(join(home, 'art/lantern-art.js')), Mask = load(join(home, 'art/mask-art.js')), Rig = load(join(home, 'art/mask-rig.js')), Motion = load(join(home, 'art/lantern-motion.js')), Moves = load(join(home, 'art/mask-motion.js'));
+const Bell = load(join(home, 'art/bell-art.js')), Art = load(join(home, 'art/lantern-art.js')), Mask = load(join(home, 'art/mask-art.js')), Rig = load(join(home, 'art/mask-rig.js')), Motion = load(join(home, 'art/lantern-motion.js')), Moves = load(join(home, 'art/mask-motion.js')), Dig = load(join(home, 'art/dig-motion.js'));
 export const SCALE = 2; // Pixels for one unit of the drawing: 200 for one unit in Unity.
 const GAP = 6;          // Clear pixels round each part, so neighbours never bleed into each other.
 const WIDTH = { body: 512, face: 512, fire: 1024 };
@@ -67,10 +67,12 @@ export const move = (name, clip) => ({
     return { time: key.t, lean: q.lean, head: q.head, lift: q.lift || 0, crouch: q.crouch || 0, legs: q.legs.flatMap(three), arms: q.arms.flatMap(l => [l[0], l[1]]), armed, weapon: armed ? q.weapon : 0, hands: q.hands.map(h => Rig.HANDS.indexOf(h)), turned: [0, 1].map(i => q.turn?.[i] != null), turn: [0, 1].map(i => q.turn?.[i] ?? 0), eyes: Rig.EYES.indexOf(q.eyes ?? 'open'), fire: { ...POSES[clip.base].flame, ...(key.flame || {}) }.h };
   }).map(k => Object.fromEntries(Object.entries(k).map(([n, v]) => [n, n === 'time' ? v : typeof v === 'number' ? round(v) : Array.isArray(v) && typeof v[0] === 'number' ? v.map(round) : v])))
 });
+/** Whether the game has the six moves for digging and placing yet. They come in by art/mask-motion-next.json (dig-and-place.md), and from then on they are written with the others. */
+export const digs = () => /"name": "digUp"/.test(readFileSync(join(FIGURES, 'mask-motion.json'), 'utf8'));
 /** The moves with every key written out in full, so Unity only has to blend between two of them. */
-export function motion() {
+export function motion(withDigs = digs()) {
   const each = Object.fromEntries(Rig.FOUR.map(who => [who, Moves.clipsFor(who)]));
-  const moves = Object.entries(each.wick).filter(([n]) => n !== 'gap').map(([n, c]) => move(n, c));
+  const moves = [...Object.entries(each.wick).filter(([n]) => n !== 'gap'), ...(withDigs ? Object.entries(Dig.CLIPS) : [])].map(([n, c]) => move(n, c));
   const high = moves.find(m => m.keys.some(k => k.lift > 10)); if (high) throw new Error(`${high.name} is drawn too far above the box that can be hit`);
   const wrong = [...moves].flatMap(m => m.keys.map(k => [m.name, k])).find(([, k]) => k.eyes < 0 || k.hands.some(h => h < 0)); if (wrong) throw new Error(`${wrong[0]} has eyes or a hand that is not on the sheet`);
   return { eyes: Rig.EYES, hands: Rig.HANDS, gapStrips: Mask.POSE.bent.strips, moves, gaps: Rig.FOUR.map(who => ({ mask: who, move: move('gap', each[who].gap) })), feel: Motion.FEEL, fire: Moves.FIRE_FEEL };

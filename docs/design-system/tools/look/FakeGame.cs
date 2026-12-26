@@ -3,6 +3,17 @@
 using System;
 using UnityEngine;
 
+namespace Lantern.Rules
+{
+    // These scenes all use room ground.
+    public readonly struct Body { }
+    public sealed class GridMover
+    {
+        public float? RockAbove(float x, float y, float reach) => null;
+        public bool StandsOn(Body body, float probe, bool drop) => false;
+    }
+}
+
 namespace FishNet.Object
 {
     public class NetworkManager { public bool IsServerStarted; }
@@ -40,6 +51,7 @@ namespace Lantern
     public sealed class LanternTether : MonoBehaviour
     {
         public TetherTarget Shown;
+        public bool ShowsThread => Shown != null;
         public bool IsSpawned = true, CanBeHeld = true, IsHeld, IsOwner;
         public readonly ThreadNumbers Settings = new();
     }
@@ -56,6 +68,8 @@ namespace Lantern
 
     public sealed class LanternMovement : MonoBehaviour
     {
+        public Rules.GridMover Grid => null;
+        public Rules.Body WorldBody => default;
         public Vector2 Velocity;
         public bool IsGrounded = true, IsDashing;
         public float Facing = 1;

@@ -8,7 +8,8 @@ namespace Lantern
     /// </summary>
     public enum SpiritMove
     {
-        Idle, Run, Turn, Jump, Fall, Land, Dash, Attack, Upswing, Downhit, Swing, Throw, Heal, Hurt, Gap,
+        Idle, Run, Turn, Jump, Fall, Land, Dash, Attack, Upswing, Downhit, Swing, Throw, Heal, Hurt,
+        DigUp, DigLevel, DigDown, PlaceUp, PlaceLevel, PlaceDown, Gap,
     }
 
     /// <summary>
@@ -157,6 +158,33 @@ namespace Lantern
         public SpiritFeel feel;
         public SpiritBurn fire;
 
+        public static SpiritMove HandMove(float across, float up, bool digging)
+        {
+            float level = Math.Abs(across);
+            if (up > level)
+                return digging ? SpiritMove.DigUp : SpiritMove.PlaceUp;
+            if (up < -level)
+                return digging ? SpiritMove.DigDown : SpiritMove.PlaceDown;
+            return digging ? SpiritMove.DigLevel : SpiritMove.PlaceLevel;
+        }
+
+        // dig-motion.js. The actual work sets the phase. A quick blow has a shorter backswing.
+        public void SampleHand(SpiritMove move, double seconds, double progress, SpiritPose into)
+        {
+            SpiritClip clip = moves[(int)move];
+            if (seconds <= 0)
+            {
+                clip.Sample((float)progress * clip.seconds, into);
+                return;
+            }
+            double blows = Math.Max(1, Math.Floor(seconds / 0.33 + 0.5));
+            double phase = Math.Clamp(progress, 0, 1) * blows;
+            clip.Sample(phase >= blows ? 1f : (float)(phase % 1), into);
+            float reach = (float)Math.Min(1, seconds / blows / 0.2);
+            if (reach < 1f)
+                into.Blend(clip.keys[0], into, reach);
+        }
+
         /// <summary>The move of this mask. The mask matters only in a gap.</summary>
         public SpiritClip Clip(SpiritMove move, string mask)
         {
@@ -231,6 +259,12 @@ namespace Lantern
         private bool blending;
         private float time, since, clock, overTime, burn, high = 1f, low, struck = 9f, crawl, nextSpark;
         private SpiritMove? over;
+        private readonly SpiritPose stroke = new(), previousStroke = new();
+        private SpiritMove? hand;
+        private bool working;
+        private float strokeAge, fading;
+        public string Tool { get; private set; }
+        public bool TurnsToolOver => hand == SpiritMove.DigUp;
 
         /// <summary>mask is the sheets' name of the mask. The seed keeps two players from burning alike.</summary>
         public SpiritPuppet(SpiritMotion motion, SpiritRig rig, string mask, int seed)
@@ -283,6 +317,22 @@ namespace Lantern
             overTime = 0f;
         }
 
+        /// <summary>Call for each picture of a dig or cut, and once for each accepted push.</summary>
+        public void UseHand(SpiritMove move, string tool, double duration, double progress)
+        {
+            if (move != hand || duration <= 0 || fading > 0f)
+            {
+                previousStroke.CopyFrom(Pose);
+                strokeAge = 0f;
+            }
+            hand = move;
+            Tool = tool;
+            working = true;
+            fading = 0f;
+            if (duration > 0)
+                motion.SampleHand(move, duration, progress, stroke);
+        }
+
         /// <summary>Being hit: the fire ducks for a moment.</summary>
         public void Hit()
         {
@@ -309,7 +359,7 @@ namespace Lantern
         /// ahead is the speed towards where it faces, up the speed upwards, in units a second. roof is how high above
         /// the feet solid rock begins, in the units of the drawing, or 0 for open air.
         /// </summary>
-        public void Update(float seconds, float ahead, float up, float roof = 0f)
+        public void Update(float seconds, float ahead, float up, float roof = 0f, bool tethered = false)
         {
             if (!Waits)
                 time += seconds;
@@ -324,6 +374,8 @@ namespace Lantern
                 mixed.CopyFrom(sampled);
             if (over.HasValue)
                 PutOnTop(seconds);
+            if (hand.HasValue)
+                MoveHand(seconds, tethered);
 
             float breeze = MathF.Sin(clock * 1.7f) * 0.05f;
             float drop = Math.Max(LeastDrop, 1f + up * feel.wind);
@@ -465,6 +517,57 @@ namespace Lantern
                 float inner = strips[Inner[i]];
                 strips[i] = inner + Math.Clamp(strips[i] - inner, -StripsApart, StripsApart);
             }
+        }
+
+        private void MoveHand(float seconds, bool tethered)
+        {
+            SpiritMove move = hand.Value;
+            bool placing = move is SpiritMove.PlaceUp or SpiritMove.PlaceLevel or SpiritMove.PlaceDown;
+            float share;
+            if (placing)
+            {
+                float length = motion.Clip(move, mask).seconds;
+                motion.SampleHand(move, 0, strokeAge / length, stroke);
+                share = Math.Clamp((length - strokeAge) / FadeOutSeconds, 0f, 1f);
+            }
+            else
+            {
+                if (!working)
+                    fading += seconds;
+                share = 1f - Math.Min(1f, fading / FadeOutSeconds);
+            }
+            working = false;
+            strokeAge += seconds;
+            if (share <= 0f || Move == SpiritMove.Hurt)
+            {
+                hand = null;
+                Tool = null;
+                return;
+            }
+            // The back arm still holds the thread, or braces the player in a gap.
+            bool oneArm = tethered || Move == SpiritMove.Gap || Move == SpiritMove.Swing;
+            if (!placing && strokeAge < motion.feel.blendSeconds)
+                top.Blend(previousStroke, stroke, Ease(strokeAge / motion.feel.blendSeconds));
+            else
+                top.CopyFrom(stroke);
+            both.Blend(mixed, top, share);
+            if (!oneArm)
+            {
+                mixed.lean = both.lean;
+                mixed.head = both.head;
+                if (Move == SpiritMove.Idle)
+                    Array.Copy(both.legs, mixed.legs, mixed.legs.Length);
+            }
+            for (int i = oneArm ? 1 : 0; i < 2; i++)
+            {
+                mixed.arms[i * 2] = both.arms[i * 2];
+                mixed.arms[i * 2 + 1] = both.arms[i * 2 + 1];
+                mixed.hands[i] = both.hands[i];
+                mixed.turned[i] = both.turned[i];
+                mixed.turn[i] = both.turn[i];
+            }
+            mixed.armed = !placing && share >= 0.5f;
+            mixed.weapon = top.armed ? top.weapon : stroke.weapon;
         }
 
         private void PutOnTop(float seconds)
