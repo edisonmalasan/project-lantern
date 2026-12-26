@@ -541,7 +541,7 @@ namespace Lantern.Tests.Rules
         public void ASpentTrapDoesNotGoOffAndStaysSpent()
         {
             var organ = new PinOrgan(new Spot(4, 1), true,
-                new PinOrganState(PinPhase.Idle, 0, 0, 0, null, spent: true));
+                new PinOrganState(PinPhase.Idle, 0, 0, 0, new Guid[0], spent: true));
             Assert.IsEmpty(SetOff(organ, Cellar()));
             Assert.AreEqual(PinPhase.Idle, organ.Phase);
             Assert.IsTrue(organ.Save().Spent);
@@ -563,6 +563,135 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { Ada }, organ.Save().Hit);
             // Saving takes nothing from the one that goes on: the Mob is not hit again.
             Assert.IsEmpty(Hits(Run(organ, world, 0.6, mob)));
+        }
+
+        private static readonly Guid Once = new Guid("33333333-3333-3333-3333-333333333333");
+
+        private static PinOrganState State(PinPhase phase, double elapsed, double lastStop, int stopped, bool active,
+            params Guid[] hit) =>
+            new PinOrganState(phase, elapsed, lastStop, stopped, hit, active ? Once : Guid.Empty);
+
+        [TestCase(PinPhase.Idle, 0, 0, 0, false)]
+        [TestCase(PinPhase.Warning, 0.3, 0, 0, true)]
+        [TestCase(PinPhase.Firing, 0.9, 0.85, 1, true)]
+        [TestCase(PinPhase.Resetting, 1.5, 1.4, 31, true)]
+        public void SoundStatesAreTaken(PinPhase phase, double elapsed, double lastStop, int stopped, bool active) =>
+            Assert.DoesNotThrow(() => State(phase, elapsed, lastStop, stopped, active));
+
+        // Each differs from a sound state in the one thing that is damaged.
+        [TestCase((PinPhase)4, 0.9, 0.85, 1, true, "No such phase.")]
+        [TestCase(PinPhase.Warning, double.NaN, 0, 0, true, "No time at all.")]
+        [TestCase(PinPhase.Warning, -1, 0, 0, true, "Before it began.")]
+        [TestCase(PinPhase.Firing, double.PositiveInfinity, 0.85, 1, true, "For ever.")]
+        [TestCase(PinPhase.Firing, 0.9, double.NaN, 1, true, "No time at all.")]
+        [TestCase(PinPhase.Firing, 0.9, double.PositiveInfinity, 1, true, "For ever.")]
+        [TestCase(PinPhase.Firing, 0.9, -1, 1, true, "Before it began.")]
+        [TestCase(PinPhase.Firing, 0.9, 0.95, 1, true, "It stopped later than now.")]
+        [TestCase(PinPhase.Firing, 1.2, 0.85, 33, true, "A sixth pin.")]
+        [TestCase(PinPhase.Firing, 1.2, 0.85, -1, true, "Every bit there is.")]
+        [TestCase(PinPhase.Firing, 0.65, 0.62, 2, true, "The second pin has not left.")]
+        [TestCase(PinPhase.Firing, 0.9, 0.5, 0, true, "A time, and nothing stopped.")]
+        [TestCase(PinPhase.Idle, 0.5, 0, 0, false, "Idle, with time left over.")]
+        [TestCase(PinPhase.Idle, 0, 0.5, 0, false, "Idle, with a stop left over.")]
+        [TestCase(PinPhase.Idle, 0, 0, 1, false, "Idle, with a stopped pin left over.")]
+        [TestCase(PinPhase.Idle, 0, 0, 0, true, "Idle, with an activation left over.")]
+        [TestCase(PinPhase.Firing, 0.9, 0.85, 1, false, "At work with no activation.")]
+        [TestCase(PinPhase.Warning, 0.9, 0, 0, true, "The key still turns after the first pin was due.")]
+        [TestCase(PinPhase.Firing, 0.3, 0, 0, true, "Firing before the key has turned.")]
+        [TestCase(PinPhase.Resetting, 1.5, 1.4, 15, true, "Resetting with a pin in the air.")]
+        public void ADamagedStateIsRefused(PinPhase phase, double elapsed, double lastStop, int stopped, bool active,
+            string why) => Assert.Catch<ArgumentException>(() => State(phase, elapsed, lastStop, stopped, active), why);
+
+        [Test]
+        public void ADamagedListOfTheHurtIsRefused()
+        {
+            Assert.DoesNotThrow(() => State(PinPhase.Firing, 0.9, 0.85, 1, true, Ada, Bo));
+            Assert.Catch<ArgumentException>(() => new PinOrganState(PinPhase.Firing, 0.9, 0.85, 1, null, Once), "No list.");
+            Assert.Catch<ArgumentException>(() => State(PinPhase.Firing, 0.9, 0.85, 1, true, Ada, Guid.Empty), "Nobody.");
+            Assert.Catch<ArgumentException>(() => State(PinPhase.Firing, 0.9, 0.85, 1, true, Ada, Ada), "Twice.");
+            Assert.Catch<ArgumentException>(() => State(PinPhase.Idle, 0, 0, 0, false, Ada), "Hurt while idle.");
+            Assert.Catch<ArgumentException>(() => State(PinPhase.Firing, 0.9, 0, 0, true, Ada), "Hurt, and no pin stopped.");
+        }
+
+        // What it saves itself is never refused, at any step, also when a pin stops in the very step in which it left.
+        [TestCase(5)]
+        [TestCase(10)]
+        [TestCase(30)]
+        public void EveryStateThatItSavesIsTakenBack(int column)
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            world[new Spot(column, 1)] = new Block(BlockKind.Stone);
+            SetOff(organ, world);
+            for (int step = 0; step < 200; step++)
+            {
+                Pass(organ, world, 0.02f);
+                Assert.DoesNotThrow(() => Loaded(organ), "Step " + step);
+            }
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+        }
+
+        [TestCase(double.PositiveInfinity)]
+        [TestCase(double.NegativeInfinity)]
+        [TestCase(double.NaN)]
+        public void AStepThatIsNoLengthOfTimeDoesNothing(double seconds)
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            Assert.IsEmpty(Pass(organ, world, seconds, Moves(TrapBodyKind.Player, 10, 6.5f)));
+            SetOff(organ, world);
+            Assert.IsEmpty(Pass(organ, world, seconds, Player(Ada, 9.5f)));
+            Assert.AreEqual((PinPhase.Warning, 0d), (organ.Phase, organ.Save().Elapsed));
+        }
+
+        [TestCase(float.NaN, 2, 1, 2)]
+        [TestCase(6.5f, float.NaN, 1, 2)]
+        [TestCase(float.PositiveInfinity, 2, 1, 2)]
+        [TestCase(6.5f, float.NegativeInfinity, 1, 2)]
+        [TestCase(6.5f, 2, float.PositiveInfinity, 2)]
+        [TestCase(6.5f, 2, 1, float.NaN)]
+        public void WhoeverIsNowhereSetsNothingOffAndIsNotHit(float x, float y, float width, float height)
+        {
+            var broken = new Body(x, y, width, height);
+            TrapBody Of(Body from, Body to) => new TrapBody(TrapBodyKind.Player, Bo, from, to, 100);
+            World world = Cellar();
+            foreach (TrapBody body in new[] { Of(broken, broken), Of(Stands(10), broken), Of(broken, Stands(6.5f)) })
+                Assert.IsEmpty(Pass(Organ(), world, 0.02, body));
+            foreach (TrapBody body in new[] { Of(broken, broken), Of(Stands(9.5f), broken), Of(broken, Stands(9.5f)) })
+            {
+                var news = Burst(Organ(), world, body);
+                Assert.IsEmpty(Hits(news));
+                StopAt(17, news);
+            }
+        }
+
+        [Test]
+        public void AWallThatIsDugAwayWhileThePinsFlyLetsTheOthersThrough()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            world[new Spot(10, 1)] = new Block(BlockKind.Stone);
+            SetOff(organ, world);
+            // The first has struck it, the second is on its way.
+            var news = new List<PinEvent>(Pass(organ, world, 0.93));
+            Assert.AreEqual(1, Stops(news).Length);
+            world[new Spot(10, 1)] = default;
+            news.AddRange(Run(organ, world, 1, Player(Ada, 12.5f)));
+            float[] stops = Stops(news);
+            Assert.AreEqual(10, stops[0], 0.01f);
+            Assert.AreEqual(12, stops[1], 0.01f, "Through where it stood, to her.");
+            Assert.AreEqual(Ada, Hits(news).Single().Who);
+        }
+
+        [Test]
+        public void OfTwoAtTheSameDistanceEveryPinMeetsTheFirstGiven()
+        {
+            foreach ((Guid first, Guid second) in new[] { (Ada, Bo), (Bo, Ada) })
+            {
+                var news = Burst(Organ(), Cellar(), Player(first, 9.5f), Player(second, 9.5f));
+                Assert.AreEqual(first, Hits(news).Single().Who);
+                StopAt(9, news);
+            }
         }
     }
 }
