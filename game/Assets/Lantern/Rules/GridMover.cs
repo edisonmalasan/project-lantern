@@ -146,10 +146,10 @@ namespace Lantern.Rules
                     }
                     else
                     {
-                        float from = Math.Max(left - x, 0f), until = Math.Min(right - x, 1f);
-                        if (until <= from)
+                        float near = Math.Max(left - x, 0f), until = Math.Min(right - x, 1f);
+                        if (until <= near)
                             continue;
-                        top = y + HighestOf(shape, from, until);
+                        top = y + HighestOf(shape, near, until);
                     }
                     if (top > bottom + reach)
                         continue;

@@ -1,0 +1,109 @@
+# Walking by the World's numbers (#38, U2, decision 77). How this works: tools/break_rules.py
+
+[[break]]
+name = "a step of a move may be longer than a Block"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'private const float Step = 0.25f;'
+new = 'private const float Step = 100f;'
+
+[[break]]
+name = "a box stops short of what is in the way"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = '''                    return nearest;'''
+new = '''                    return body;'''
+
+[[break]]
+name = "nobody is lifted onto a floor slope"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'return Moved(to, 0f, slope - bottom);'
+new = 'return to;'
+
+[[break]]
+name = "a square ledge gives a hand up"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'if (slope > bottom + Flush / 2f)'
+new = 'if (most > bottom + Flush / 2f && (slope = most) > bottom)'
+
+[[break]]
+name = "who stands does not follow a slope down"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'return sinks ? Moved(to, 0f, most - bottom) : to;'
+new = 'return to;'
+
+[[break]]
+name = "a box follows the ground down in the air too"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'bool sinks = stands && most'
+new = 'bool sinks = most'
+
+[[break]]
+name = "a slope to the left is a slope to the right"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'BlockShape.RisesLeft => 1f - from,'
+new = 'BlockShape.RisesLeft => to,'
+
+[[break]]
+name = "a Half Block is a whole one"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'BlockShape.Half => 0.5f,'
+new = 'BlockShape.Half => 1f,'
+
+[[break]]
+name = "a ceiling slope is a full Block"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'BlockShape.CeilingRisesRight => from,'
+new = 'BlockShape.CeilingRisesRight => 0f,'
+
+[[break]]
+name = "the other ceiling slope climbs the wrong way"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'BlockShape.CeilingRisesLeft => 1f - to,'
+new = 'BlockShape.CeilingRisesLeft => from,'
+
+[[break]]
+name = "a Platform is a wall"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = '!IsThere(new Spot(x, y), out BlockShape shape) || shape == BlockShape.Platform)'
+new = '!IsThere(new Spot(x, y), out BlockShape shape))'
+
+[[break]]
+name = "a Platform carries nobody"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'return Overlaps(there, Flush) || change < 0f && !dropThrough && LandsOnAPlatform(from, there);'
+new = 'return Overlaps(there, Flush);'
+
+[[break]]
+name = "nobody can drop through a Platform"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'change < 0f && !dropThrough && LandsOnAPlatform(from, there);'
+new = 'change < 0f && LandsOnAPlatform(from, there);'
+
+[[break]]
+name = "a shut door is walked through"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = ' || objects.IsShutDoor(spot))'
+new = ')'
+
+[[break]]
+name = "ground that has not arrived is air"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'if (!world.Contains(spot) || ground != null && ground.IsUnknown(spot) ||'
+new = 'if (!world.Contains(spot) ||'
+
+[[break]]
+name = "a box is pushed out of ground that has not arrived"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'if (IsFree(body) || IsInUnknown(body))'
+new = 'if (IsFree(body))'
+
+[[break]]
+name = "what is inside a Block is pushed down before up"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = '{ (0, 1), (-1, 0), (1, 0), (0, -1), (-1, 1), (1, 1) };'
+new = '{ (0, -1), (-1, 0), (1, 0), (0, 1), (-1, 1), (1, 1) };'
+
+[[break]]
+name = "nothing is solid under a box"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = 'Stops(body, -Math.Min(probe, Step), false, false, dropThrough, out _);'
+new = 'false;'
