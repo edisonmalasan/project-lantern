@@ -43,7 +43,7 @@ const { lay, figure, soft } = layOn(out);
 }
 soft(WICK[0], WICK[1] - 0.88, 1.5, light(token.wick), 0.12); figure('wick', ...WICK, 1);
 soft(REED[0], REED[1] - 0.95, 1, light(token.reed), 0.07); figure('reed', ...REED, 1, 'attack', 0.05);
-lay('Figures/reed', 'slash', { x: REED[0], y: REED[1] - 0.45, size: 0.92 }, 0.8);
+lay('Figures/body-reed-reed', 'slash', { x: REED[0], y: REED[1] - 0.45, size: 0.92 }, 0.8);
 lay('Drawn/signs', 'sliver', { x: REED[0] + 1.43, y: REED[1] - 0.72, turn: -150 }, 0.9); lay('Drawn/signs', 'sliver', { x: REED[0] + 1.38, y: REED[1] - 0.25, turn: 160 }, 0.9);
 
 /** The Block you aim at: the exact cell, square even where the drawn edge is round. Not thread blue, which means "hold here". */

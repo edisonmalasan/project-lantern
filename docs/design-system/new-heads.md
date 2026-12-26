@@ -191,7 +191,7 @@ Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Passed by the Art
 
 ## The parts
 
-Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.** The game's own code still reads `wick`, `reed` and `motion.json`, so those are untouched and the new files lie beside them.
+Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.** The game reads these files now; `wick`, `reed`, `motion.json`, `build-lamp-parts.mjs` and `art/lantern-rig.js` are gone.
 
 - [masks-parts.png](pictures/masks-parts.png): the players put together again out of the finished files. Above, four tongues beside the cheaper three without sparks or glow; below, the Ghost with its ember, and where a thread begins.
 - `node docs/design-system/tools/build-parts.mjs wick reed tallow glim` makes the files in 4 seconds, without a browser. It stops if a drawing is cut off at the side of its box, or if a move is drawn more than 10 above the box that can be hit.
@@ -212,7 +212,7 @@ Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.**
 | On a weak PC: three tongues, no sparks, no glow | 30 |
 | A Ghost being revived | 22 (Glim 20) |
 
-`SpiritRig.Most` is 26 today. The Lead Programmer allows 38, for all three places for sparks, and the blade's swing apart from that. The four players need 28.5 MB of picture memory together, uncompressed and with the smaller copies (worked out, not measured).
+`SpiritRig.Most` is 38: all three places for sparks, and the blade's swing apart from that. The four players need 28.5 MB of picture memory together, uncompressed and with the smaller copies (worked out, not measured).
 
 **How it goes together** is `place`, `placeGhost`, `points` and `threadFrom` in `art/mask-rig.js`, and `MaskPuppet` in `art/mask-motion.js`. What is not obvious:
 
@@ -230,7 +230,7 @@ Made on 2026-12-26, for the Lead Programmer. **Nothing of it has run in Unity.**
 **PASS by the Lead Programmer, 2026-12-26,** for the files and the moves (cb906123), with that one fix. Unity's import and the live checks are open.
 
 1. Three textures for each player stay, kept by the name of the file, with the order of the parts as it is. Nothing is joined while the game runs.
-2. **Leave the old files and tools where they are:** `wick`, `reed`, `motion.json`, `build-lamp-parts.mjs`, `art/lantern-rig.js`. The Lead Programmer takes them away together with the new C#, once the comparison is replaced and everything that reads them is checked, also `docs/sandbox/look/living.mjs`. `art/lantern-motion.js` stays for good: `MaskPuppet` uses it.
+2. The old files and tools (`wick`, `reed`, `motion.json`, `build-lamp-parts.mjs`, `art/lantern-rig.js`) were taken away with the new C#. `art/lantern-motion.js` stays for good: `MaskPuppet` uses it.
 3. The `.meta` files are written by the tool, in the form of the old ones, with numbers made from the names. Unity has not opened them yet.
 
 ## Health and signs
@@ -252,10 +252,10 @@ Done on 2026-12-26 except for what only the game can show. In a scene use `Mask.
 
 | What | Where |
 |---|---|
-| Heads, flame, hands, arms, Ghost | Replaced by `art/mask-art.js`. The old ones stay in `art/lantern-art.js` only for `build-lamp-parts.mjs`, `look.mjs` and `check-csharp.mjs`, and go with them |
+| Heads, flame, hands, arms, Ghost | Replaced by `art/mask-art.js`. The old drawing code stays in `art/lantern-art.js`: the sketches in `docs/concepts/heads` and `docs/sandbox/look/view-behind.mjs` still draw with it |
 | Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | Done: `art/mask-rig.js`, `tools/build-parts.mjs`, `Resources/Figures` |
 | Movement: four tongues that follow late, sparks, ducking | Done: `art/mask-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
-| Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | Drawn: `points` in `art/mask-rig.js`. `SpiritFigure` and `LanternTether` follow, by the Lead Programmer. `SpiritRig.Most` (26 pictures) must go up |
+| Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | Done: `points` in `art/mask-rig.js`, `SpiritFigure` and `LanternTether` |
 | Health display: the badge with the head, lit and as a Ghost | Done |
 | Arrow to a friend, sign on the map, sign over the head | Drawn: `sign-<who>` |
 | Components and their texts | Done. Prompt had no player in it |
