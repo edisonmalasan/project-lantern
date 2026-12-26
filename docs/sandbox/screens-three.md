@@ -10,7 +10,9 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 3B, 3O and Q3. [The first sketch](screens-and-controls.md#map) showed a later game. Only the full map opens now. The small map, Long Thread and permission to travel to friends wait for step 4.
 
-[![Four friends, far-away seen land, pins in the dark and full pin limits, controller, 1920 × 1080](look/step-3/map-1920.png)](look/step-3/map-1920.png)
+[![Reed’s pin over unseen ground, controller, 1920 × 1080](look/step-3/map-1920.png)](look/step-3/map-1920.png)
+
+[![Wick chooses a pin to remove when both limits are full, controller, 1280 × 720](look/step-3/pins-1280.png)](look/step-3/pins-1280.png)
 
 [![Wick has opened the map again two seconds after a hit, keyboard, 1280 × 720](look/step-3/lamp-1280.png)](look/step-3/lamp-1280.png)
 
@@ -31,11 +33,13 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 - A tap on a heading or name never falls through to the ground. A drag pans only, even if released on a lamp. For a still pointer use the quarter-second tap rule. Moving by a Spot with an arrow or a nudge can reach both outermost cells. No wrap at the edge.
 - When choosing headings, move the four corners there and show the switch and restore prompts. Strike through a hidden sign. Return to the same Spot after a switch, on moving the stick or on pointing back into the World. Your white arrow and the row of people stay. Selecting a hidden friend shows that kind again. Hide the cycling hint when alone. With long names show faces alone above and the whole selected name below.
-- Use 2, 1 (default), ½ or ¼ Blocks per reference pixel. At the widest view centre the 2000 × 600 World in the 1800 × 540 viewport as a 1000 × 300 rectangle starting at (460,350). Scale all coordinates by ⅔ at 720p. Keep the chosen Spot under the pointer where edges permit. At large type reduce the viewport and allow panning. The map pictures illustrate layout only.
-- At the widest view centre (x,y) at (460 + (x + ½)/2, 650 − (y + ½)/2). Undo display scaling, pan, zoom and inverted height. Ignore margins. Choose the nearest visible mark within 12 reference pixels inclusive, tie by stable id. Otherwise floor each World coordinate. A nudge reaches individual Spots. Aggregate only seen cells in each 2 × 2. Never reveal a hidden icon.
+- Use 2, 1 (default), ½ or ¼ Blocks per reference pixel. The legend sits below the terrain. The 1800 × 540 viewport starts at (60,152). At the widest view centre the 2000 × 600 World in it as a 1000 × 300 rectangle starting at (460,272). Scale all coordinates by ⅔ at 720p. Keep the chosen Spot under the pointer where edges permit. At large type reduce the viewport and allow panning. The map pictures illustrate layout only.
+- At the widest view centre (x,y) at (460 + (x + ½)/2, 572 − (y + ½)/2). Undo display scaling, pan, zoom and inverted height. Ignore margins. Choose the nearest visible mark within 12 reference pixels inclusive, tie by stable id. Otherwise floor each World coordinate. A nudge reaches individual Spots. Aggregate only seen cells in each 2 × 2. Never reveal a hidden icon.
 - Marks keep their size. At an edge move a mark inward and join it to its Spot with a hairline. Where marks touch, fan them apart the same way. If there is no room, show the first with a count. Space or stick press steps through **all** under the frame, then the ground. Show that hint in place of the friend hint while stacked. Keep the chosen identity through movement and new arrivals. If it goes, return to the ground and require a fresh press.
 
 ### What to draw
+
+Use round portraits for people, an arch for a landmark and a pennant for a pin. Keep the four bright corners on the selection. Read down from the terrain to the filters, the chosen mark and the buttons. The clock tower, mill and trees in these drawings illustrate known land. Never add an object to the map from the World seed or suggest a path through unseen ground.
 
 The hatch is unseen. Plain air, solid ground and the open cuts through it come only from Spots this character has seen lit in this World. From the start of a Visit, each lit Spot whose centre is within 12 Blocks of **any** standing player’s centre appears at once for everybody then present, even with the map shut or far away. Add it to each present character's record. Draw held Chunks directly, and draw unheld land seen earlier from the character's bounded seen-picture plus its changes (one byte per Spot, up to 1.2 MB before run packing). A discovered bit alone never draws unheld land. On rejoining, keep your own record and get all current pins, then share new light. Never copy another player's earlier exploration or fill in the route to a friend.
 
@@ -51,6 +55,8 @@ The hatch is unseen. Plain air, solid ground and the open cuts through it come o
 Use the same distance and singular as the [edge arrow](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1). In plain sight or on hatch, press to put down a pin. Each owner may keep at most **8 pins** in a World, and **32 in all** across all owners including absent ones. Re-pinning your own `(owner, Spot)` updates that pin in place even at either limit without changing either count. Trying to place a 9th personal or 33rd World pin on a new Spot is refused (`map.pins_full`, `map.world_full`) without replacing anything. On **your** pin press again to explicitly take it out (`map.remove`), freeing a place in both counts. On another person's the line explains whose it is. You can place your own there too. Your pin takes priority on that Spot next time. On a lamp use the ground in the stack to pin it. A successful pin shows its pennant to everyone, even if the owner goes, the World closes or the next player has never been here. The Host checks the owner by character, never by name, player number or colour. No deletion from a double click or from holding A. Wait for the answer before another change.
 
 ### Travelling
+
+Keep the two waits distinct. The lock on the map counts down until the player may ask to travel. After they ask, the line on the street shrinks from 10 seconds to zero. It shows how long the Host will keep trying. The player can arrive at any time before it runs out. Put the actual binding beside **Cancel** (`menu.cancel`) and keep the range visible.
 
 Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a burning one within 3 Blocks inclusive of your standing body centre. The line offers Travel, free. Use the same press as pinning. If locked, show the lock, the action and one reason. A press there **never** sets a pin. A Ghost can read the map but cannot travel.
 
@@ -207,7 +213,9 @@ Use [Peg's reward panel](screens-two.md#peg-and-the-two-first-quests-step-2-tick
 
 ## Checking the drawings
 
-Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters. After that change the nearest pixel across all 15 pictures was 11.34 from a danger in OKLab × 100, above the required 8.
+Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters.
+
+The [delivery](look/postman/carried-1920.png) and travel studies use [one street display](look/street-hud.mjs). Run `node docs/sandbox/look/postman/make.mjs` for delivery. Across the three map views and the two street views the nearest pixel to a danger measured 9.09 in OKLab × 100, above the required 8.
 
 The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the drafts below was measured across Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
 
@@ -256,7 +264,7 @@ Drafts only. Buttons come from bindings. Keep the [step 1](words-step-1.md), [st
 | `map.owner` | Pinned by {name} |
 | `map.other` | Only {name} can take this pin out. |
 | `map.pin_count` | Your pins {have} of {max} · World {world} of {world_max} |
-| `map.pins_full` | Places full: new spot refused. Re-pin here updates in place. |
+| `map.pins_full` | Take out a pin to mark a new spot. |
 | `map.pin_full_personal` | 8 of 8 pins used. Take one out first. |
 | `map.pin_full_world` | All 32 World pins used. |
 | `map.great` | Great Lamp |
@@ -265,8 +273,8 @@ Drafts only. Buttons come from bindings. Keep the [step 1](words-step-1.md), [st
 | `map.another` | Choose another Great Lamp. |
 | `map.out` | This Great Lamp is out. |
 | `map.wait_dest` | To {place} |
-| `map.wait_lamp` | Waiting for ground · {number} s |
-| `map.wait_range` | Cancel · stay in 3 Blocks |
+| `map.wait_lamp` | Finding a safe spot · {number} s left |
+| `map.wait_range` | Stay within 3 Blocks |
 | `map.travel_cancelled` | Travel cancelled. |
 | `map.travel_timeout` | Travel timed out. |
 | `map.travel_far` | Stepped too far from the lamp. |
