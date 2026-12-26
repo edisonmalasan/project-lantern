@@ -1,6 +1,6 @@
 # Meadow soil: its edges and its turf
 
-By the Artist, 2026-12-26. **Drawn by scripts, over the painted earth. Nothing here has run in Unity. Waits for the Art Director.** With these two sheets Unity needs no script for the Meadow's ground.
+By the Artist, 2026-12-26. **Drawn by scripts, over the painted earth. Nothing here has run in Unity. Art Director: PASS.** With these two sheets Unity needs no script for the Meadow's ground.
 
 ![Soil by day and in the Dim](pictures/soil-and-turf.png)
 
@@ -24,7 +24,8 @@ Its pieces follow the quarters of the edge sheets. 0,0 is the middle of the Bloc
 
 - **Which look:** by the place of the Block, never by chance, so that all PCs show the same.
 - **How high:** 0.2 of a Block at most, on slopes 0.22. The rule allows 0.3. The line one walks on is the pale line in the middle.
-- **Where:** on a Block of Meadow soil if the Spot above it holds no Block **and has no back wall** (`WallKind.None`). The ground of a made World has a stone wall behind it, its top row too, and digging leaves that wall. So caves and dug holes stay bare, with the soil's own broken pale line. The Lead Programmer read this from the rules code; nobody has seen it on a screen.
+- **Where, in one sentence:** turf lies on a Block of Meadow soil if the Spot above it holds no Block **and has no back wall** (`WallKind.None`).
+- **Nothing else is needed:** the Block, the Spot above, and its back wall. The ground of a made World has a stone wall behind it, its top row too, and digging leaves that wall. So caves and dug holes stay bare, with the soil's own broken pale line. The Lead Programmer read this from the rules code; nobody has seen it on a screen.
 - **Two places where a dug hole still gets turf:** where somebody hammered the back wall away, which is fine, and where the ground never had one. In [the feel World](../sandbox/first-playtest-world.md) that is all above `y = 50`, so the hill at `112..125`.
 
 ## Make them again

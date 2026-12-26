@@ -1,6 +1,6 @@
 # Pin organ and Trip thread: the pictures
 
-By the Artist, 2026-12-26. **Drawn by [a script](tools/traps.mjs), not painted. Nothing here has run in Unity. Waits for the Art Director.** Numbers come from [step 3, 3C](../sandbox/step-3-numbers.md), times also from [the sounds](../sounds/7-traps.wav).
+By the Artist, 2026-12-26. **Drawn by [a script](tools/traps.mjs), not painted. Nothing here has run in Unity. Art Director: PASS.** Numbers come from [step 3, 3C](../sandbox/step-3-numbers.md), times also from [the sounds](../sounds/7-traps.wav).
 
 ![Both traps at true size](pictures/traps.png)
 
@@ -57,4 +57,4 @@ Old twisted string between two little posts. **It is nothing like a player's thr
 
 ## Questions
 
-1. **Does the glint run too often?** Every 2 seconds is my guess. *For the Game Designer, after somebody has walked past one.*
+None open. The glint stays at every 2 seconds until people have played it (Producer).

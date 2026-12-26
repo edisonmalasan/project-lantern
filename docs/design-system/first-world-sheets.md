@@ -52,7 +52,7 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 | Key | Thing | Spots | Picture we have | Blocks |
 |---|---|---|---|---|
 | `T` + `o` | Oak with its hook, one that can be felled | 1 × 5, hook in the 6th | **Painted**, pass 2, the low oak: [oak-wood.png](art/meadow-cuts/oak-wood.png) and 5 leaves from [oak-cuts.png](art/meadow-repaint-1/oak-cuts.png) | 8.2 × 6.1, roots 4.4 wide |
-| – | Oak of a made World: its hook counts | the hook's Spot | **Painted**, pass 2: `swing-1`, `swing-2` in [oak-swing-wood.png](art/meadow-cuts/oak-swing-wood.png). [Placed by the hook](painted-meadow.md), [picture](pictures/oaks-with-hooks.png) | trunk 5.8 and 5.3 aside |
+| – | Oak of a made World: its hook counts | the hook's Spot | **Painted**, pass 2: `swing-1`, `swing-2` in [oak-swing-wood.png](art/meadow-cuts/oak-swing-wood.png). [Placed by the hook](painted-meadow.md), [picture](pictures/oaks-with-hooks.png) | foot of the trunk 3.7 and 3.8 aside |
 | `o` | Hook alone | 1 × 1 | Drawn, **already in the game**: `hook` in `Drawn/signs` | 0.9 × 1.2 |
 | `S` | Start | 1 × 2 | None needed: it is never seen | – |
 | `L` | Lamp, and the lamp at the start | 1 × 1 | Drawn: `lamp`, `lamp-light`. Painted for pass 3, in [objects.png](art/first-world/objects.png) | 0.7 × 1.1 |
@@ -108,7 +108,6 @@ The number is the pass; 2 brings the painted Meadow too. It copies pictures, a l
 
 ## Questions
 
-1. **The oak in pass 1:** we have only painted oaks, so a plain one stands among drawn things. Is that right, or shall I draw one? *For the Art Director. Until then: plain.*
-2. **How often does a Trip thread glint?** I took every 2 seconds ([traps.md](traps.md)). *For the Game Designer.*
+None open.
 
-Answered: an oak's hook counts, and the trunk stands aside (Producer). The folders are named, and dug ground gets no turf: a PC knows it by the back wall ([turf.md](turf.md)) (Lead Programmer).
+Answered: in pass 1 the soil is the painted earth and the oak stays plain (Producer). A Trip thread glints every 2 seconds until people have played it (Producer). an oak's hook counts, and the trunk stands aside (Producer). The folders are named, and dug ground gets no turf: a PC knows it by the back wall ([turf.md](turf.md)) (Lead Programmer).
