@@ -87,7 +87,7 @@ For 3m–3q finish **each** with its own wake, return, reward and Crumb tip at t
 
 | # | Ticket | What you can do afterwards | Needs | The part without Unity, in order | Rules now? |
 |---|---|---|---|---|---|
-| **3A** | [Finds](finds.md) and [their places](places-two.md) | Follow a sign to a shrine and increase your Light from 9 to 15 | 3a, 3c, 3h, Q1 | 1 One spare wick by hand for +3, refuse at 15 without spending. 2 Dark Square and the second wick, ten rare finds and twelve reachable flames (C57, C59). 3 Record each distinct sign read. 4 Shrine prize once per eligible character. 5 Each [land chest](lands-table.md#3-the-chests) is its matching 3Q slice. Gear owns both on one branch per chest. No separate 3A.5 assignment | **Free** 1. Older characters keep their Light |
+| **3A** | [Finds](finds.md) and [their places](places-two.md) | Follow a sign to a shrine and increase your Light from 9 to 15 | 3a, 3c, 3h, Q1 | 1 One spare wick by hand for +3, refuse at 15 without spending. 2 Three separate slices below. 3 Record each distinct sign read. 4 Shrine prize once per eligible character. 5 Each [land chest](lands-table.md#3-the-chests) is its matching 3Q slice. Gear owns both on one branch per chest. No separate 3A.5 assignment | **Free** 1. Older characters keep their Light |
 | **3B** | [Map and pins](screens-and-controls.md) | Find friends beyond your screen and leave them a mark | #55, #61, Q3 | 1 Keep lit Spots, test two Visits with different overlaps. 2 Place and remove a pin by owner, including at the edge. 3 Each mark for friends, known lamps, bosses, shrines and chests. 4 Zoom, pan, select and close on hit. Test one map pixel against an unexplored neighbour, no hidden contents | **Free** projection and hit test from given Spots. Q3 for saved discovery |
 | **3C** | [Five trap families](living-world.md#the-traps-in-numbers) | Read the warning, dodge and disarm a trap | 3a, 3c, Q8 | 1 Pin organ. 2 Trip thread across a door fires it once. 3 Spring plate alone, then a small Mob. 4 Hour weight falls and rolls to a wall. 5 Steam valve pushes and wets. 6 Popper mine clears only eligible natural ground. Test warning, reach, cooldown and one-use remains per row, including two feet together. One activation costs at most 60% of full health | **Free** 1 in a cellar. Place each with the Level Designer's escape route |
 | **3D** | [Moon dial](world.md#the-moon-dial) and [weather](living-world.md#5-weather-and-the-sky) | Read tomorrow's face and watch the same Spray turn to snow in the Whitewood | 2A, 2b | 1 Lamp, Drop, Gear, Blank, repeat through a save. 2 Spray 1 in 2 on Drop vs 1 in 6, warn 30 s, last 4–8 min. 3 Gear glints within 8. 4 Blank doubles rare Mobs. 5 Wind −40 to +40, aim every 5 min and one step per 2 s, no gale push. Apply the [local changes](lands-table.md) separately in 3d.4, 3g.3 and 3i.3 after 1–5. Test the common clock in the step 2 lands | **Yes** 1. No Puddle Jack or machine bonus yet |
@@ -108,6 +108,14 @@ For 3m–3q finish **each** with its own wake, return, reward and Crumb tip at t
 | **3S** | [Four places](technical-plan.md#four-players-in-four-places) | Explore apart and meet again with the right map, loot and boss health | #26, #62, 3a, 3B, 3d, 2H, one fight | 1 Four distant visits, change one Block each. 2 Overlap two views then separate. 3 One fights, one shops, one digs, one crosses the Orchard. 4 Leave during a change, rejoin and compare to a fresh load | **Free** 1 with four test clients on existing ground. Section 5 for real load |
 | **3T** | [Hem at the stall](crafting-and-home.md#who-sells-what-steps-2-to-4) | Get moth thread before the Moth Loft, finish a sleeve and choose an Outfit | 2R, 2G, 2H, 3K.3 for 4, Q2 | 1 Arrive once, wait for a room if needed. 2 Buy 5 moth thread for 30 before discounts. 3 Mirror and three daily Outfit choices, prices 90 and 315. 4 Bring 6 felt and 1 thread wax, one Outfit choice each. Test a full bag before the claim | **After** Q2 and first Night |
 | **3X** | QA plays the zip | Start together, split four ways, meet by great lamp and return the next day | All retained slices and earlier playtests | No rule test replaces the zip. Repeat solo, then Host and Guest, then all four. Verify the main road without the Leaf Deep, a win and retry, a lost connection and both old World sizes | **After** rows 1–3 of section 5. Test row 4 here |
+
+**3A.2 in building order.** World owns three separate branches. The [placement checks](places-two.md) use the mirrored plan. Finish all three before 3H.2–5 or the first 3Q chest.
+
+| Slice | Needs | What the Host and Guest check after saving and returning |
+|---|---|---|
+| **3A.2a** Dark Square | 3A.1, 3a, 3c places | Reach the bare hook and take the first wick. Its use adds 3 Light once |
+| **3A.2b** Rare finds | 3A.2a, 3b | Reach the other wick and all ten rare finds. Check the two surface, four underground and four deep finds and the distances between them (C59) |
+| **3A.2c** Spare flames | 3A.2b | Reach all twelve flames with step 3 tools and routes (C57). Recheck the distance of each find from the flames (C59). No route needs a later layer's life |
 
 ### How far it is
 
@@ -131,7 +139,7 @@ Read down a column, moving on when the **Needs** of the particular slice are met
 | 1 | 3f.1 | 3S.1–2 | 3F | 3C.1–3 |
 | 2 | 3a then 3b | 3B then 3D.1–5 | 3A.1 then 3H.1 only | 3c.2 then 3m, 3n |
 | 3 | 3c places, 3d and 3g with their weather | 3L, 3T.1–2 then 3N | 3K.1–3, 3I then 3G | 3e, 3o, 3p and 3g Mobs |
-| 4 | 3A.2, 3h, 3A.3–4, 3C places | 3T.3–4, 3E then 3M, 3O | 3K.4–5, then after 3A.2 take 3H.2–5, 3J.1 and 3Q including 3A.5 except Leaf Deep | 3j.1–5 then 3l, 3k |
+| 4 | 3A.2a → 3A.2b → 3A.2c, 3h, 3A.3–4, 3C places | 3T.3–4, 3E then 3M, 3O | 3K.4–5, then after 3A.2c take 3H.2–5, 3J.1 and 3Q including 3A.5 except Leaf Deep | 3j.1–5 then 3l, 3k |
 | 5 | Finish 3f, then 3i with its weather | 3R with each action | 3j.6 and 3J together, then 3P and the remaining 3Q slices including the Leaf Deep chest after 3i | 3i Mobs, 3q then 3r |
 | Play | Real layouts and lighting | 3S.3–4 | Old bags, new prizes | Full fights, then 3X together |
 
