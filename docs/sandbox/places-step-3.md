@@ -209,7 +209,7 @@ Look down either of two shafts from the upper road. The low cap shines first. A 
 ```
 
 - `m` raw lampcap soil, 64 × 3 = 192 before any player changes. Leave all 192. `^` the six-wide top of a cap. Stems are picture only. Light comes from the growing cap. Spores brighten it without changing its reach or hurting a player. All other shelves are ordinary Platforms. Each chest is the overturned cap. Use **Spore Puffer** for the first opened under the land chest rule, never a separate grant from the cave.
-- **3g.2, LD test height.** Each top stands three higher and ten farther on. Launch from the last two columns, aim for the four-wide landing immediately ahead and three up. The next cap is level with that landing. Test an eight-Block rise of the feet. From the highest cap at 14 the feet start at 15, peak at 23, head cell 24. The first ceiling is at 30. Keep the entire six-wide launch clear through top + 10 inclusive. No need to launch across a ten-column gap. A miss lands on the same through walk. Keep the shaft climb to the chest even with every cap removed.
+- **3g.2, launch height.** Each top stands three higher and ten farther on. Launch from the last two columns, aim for the four-wide landing immediately ahead and three up. The next cap is level with that landing. Test an eight-Block rise of the feet. From the highest cap at 14 the feet start at 15, peak at 23, head cell 24. The first ceiling is at 30. Keep the entire six-wide launch clear through top + 10 inclusive. No need to launch across a ten-column gap. A miss lands on the same through walk. Keep the shaft climb to the chest even with every cap removed.
 - Low-roof test on a copy, across the cap at 20–25. Put stone at top + 10, then + 11. In the first case stop the rise at the underside without damage, sticking or a second launch while rising. In the second allow the full arc. A cap fires on landing from above. Keep the two-cell walk below every cap.
 - **3g.1, 3g.3–4.** Use real soil counts. No fixed rectangle to keep a dug-out cave glowing. Sample the floor, both end landings and the highest cap in both caves. The clear surface has no natural Lampcap patch. On ordinary Meadow grass outside a fixed place, plant a 30 × 3 bed. Remove one to get 89, restore to 90. Count the Host’s land immediately, let the picture follow its usual delay. A player’s patch brings the land, never a free chest or lake. Leave a 12 × 12 open flight at local 20–31, rows 14–25 above the caps for Gill Bat. Keep Hearsay’s threads off the entrances.
 
@@ -236,7 +236,11 @@ At **(1520,166)**. `s` three diggable stone columns. All else in the shell holds
 
 At equal fill heights the two pools stay separate. Cut a two-high passage at local 50–52 on rows 6–7 in the copy. They join without leaking out. No flowing water, One by One, sixtieth fish, fight or prize here in step 3. No road depends on swimming.
 
-**Open · Game Designer.** The height of 8 and the launch speed are for measuring. Confirm the arc with the Lead and test that the four-wide shelf can be hit with movement alone at normal speed. Keep the climbable way round even if the height changes.
+**Cap flight.** Cross a cap top downwards with the centre of the feet over it. Keep horizontal speed and ordinary steering. Set upward speed to 32 Blocks/s, gravity 64 Blocks/s² through both halves, fall capped at 20. No jump cut. A held Down drops through instead. Once per downward crossing. At a ceiling clip to the clear height, cancel the rise and fall. Jumping from below never fires it.
+
+At 0.50 s the rise is 8. On the way down it crosses +3 at 0.90625 s (3.125 fallen before terminal speed, then 1.875 at 20). Start at local x 14.5 at speed 9, release Move at 0.40 s. At air deceleration 65 the centre stops near 18.72, on the 16–19 landing. Repeat from x 24.5, 34.5 and 44.5 and reflected. Holding full speed throughout skips the narrow landing. Test the real controller under #26.
+
+**Land check.** The 49-wide window at an end sees only 25 columns of the three rows, or 75 soil. At ground level the cave alone reaches 90 from local 5 through 58. Sample x 0, 4, 5, 58, 59 and 63 with ordinary stone around it. Expect the outer approaches to be Caverns, not two more fixed Lampcap patches.
 
 ## 4. The roofs in the leaves · 3i, 3q, 3r
 
@@ -281,6 +285,7 @@ Repeat this section at **x 16 and 104**, y 402. `l` deep leaf, `w` timber, `b` b
 
 - Make a walk at 396, x 8–215. Rows 397–401 are clear along it. At the ends and in the middle give it stairs back to 420 at 8–11, 132–135 and 212–215. Keep the bank stairs open, with a Platform top. At 132–135 the top three rows are leaves. Swim up or run across them. Continue the stairs down to the road at 350 at x 8–11 and 212–215. Add steps at 399 under both roof ladders. From either side of a roof one can swim round the eaves or drop through the leaves to the walk.
 - Under each roof open a cellar x 16–33 or 104–121, floor 381, air 382–390. Continue its middle four columns, 23–26 or 111–114, up through 396, Platforms every three. The first has a heap at (19,382). Put the leaf chest at (117,382) in the second, **Copper Edge** with 3Q. Let Walking Larder move the full 18. Light the stairs with amber windows in the back wall. No solid steps in front of a chest.
+- **Leaf motion.** At the top, absolute horizontal speed at least 6 Blocks/s carries you, also on landing. Below 6 sink at 3 Blocks/s, 1.5 in rain. Storm supports even at rest. Down always dives. Once inside, steer left or right at 4, up at 4, down at 6, each axis separately. With no vertical input sink as above. Up may surface even at rest. Never snap up from below by gaining speed. Test 5.99 vs 6 in both directions. Use the centre of the body in leaves for broken sight, feet for surface support. Solids and Platforms still stop you as usual.
 - At the bottom of a hollow, after falling into air, stand on 396. No damage from breathing in leaves. Test a Mob above and a player submerged, then reverse them. Sight breaks both ways. A friend still sees the flame. Under [rain and the storm](lands-table.md), test half sink speed, then sight 8 and stationary support in the storm. Leave the two end stairs clear in either weather. When testing land counts use 299 then 300 real leaves or leaf soil, no fixed Leaf Deep rectangle over the whole strip.
 
 ### The bench rises · 3q
@@ -295,7 +300,7 @@ At **(1698,397)** reserve the whole 48 × 24 bed, and air 421–440 above it. Th
   0-5  llllllllllllllllllllllllllllllllllllllllllllllll
 ```
 
-LD for a first test, raise the visible surface up to 3, taking riders with it. Leave the bottom of the bed in place. No dig or loss can turn an empty Spot into a permanent leaf. Drop the lift on loss, leaving the current holes. Test a friend below, one standing at the edge, and an empty column through the bed. No ceiling hit and no way home cut.
+**Lift.** Warn the intact surface for 1 s. Raise it linearly by 3 in 0.5 s, hold 0.5 s, lower in 0.5 s. Take riders by the same change until they jump, dive or walk off. A rider at rest stays aboard during the lift. Clip each column at a solid roof leaving room for a two-high body. A dug column loses support immediately. No lift below or over a hole. Leave the bottom of the bed in place. No dig or loss can turn an empty Spot into a permanent leaf. Drop the lift on loss, leaving the current holes. Test a friend below, one standing at the edge, and an empty column through the bed. No ceiling hit and no way home cut.
 
 ### Wrong Way Up · 3r
 
@@ -338,7 +343,9 @@ Climb from either side. A player at 23 holds the door at 25 from the same shelf.
 
 Reach either Door by branches in 15–20 and 33–38 at 423 and 426. The lowest timber is six above the ground. The whole walk remains open underneath. End the boss reservation before 2F checks the room. Each Door encloses the same **50** Spots, ten wide and five high. Apply the usual safety check within 12. Save the change once, including a pending landing. Leave player edits alone after that. A repeat fight must never consume the home.
 
-**Open · Game Designer.** Set the running threshold, swimming speed, Old Rustle’s lift and the solo door time. LD test with full run versus stopped, 3 up and 2 s to use the stove. Confirm the repeat fight with a Resident upstairs. Until decided keep the occupied tree out of the repeat stamp and test repeat combat separately. The win, both doors and the through route can be checked now.
+**Stove.** A held thread on the handle opens it immediately. On the last release it stays open 4 s for everyone. At local 28 or 29 on the top shelf hold Use continuously for 2 s. Finish before processing a simultaneous close. Walking away, falling, releasing Use early or closing cancels the attempt. One completion wins. Solo, the five columns at run speed take under 1 s even from rest. Test starting Use 2 s after release, then one tick later.
+
+**Memory fight.** Wait for the first landing to finish. Leave the home, its contents, occupants, assignment and later builds in the World. Exclude the room and its doors from attacks and boss placement. The oak’s climb uses the outside three columns 18–20 and 33–35 where boughs at 5, 8 and 11 would overlap the home. At row 5 use the existing side landings at 426. Leave the full climb above the roof. Do not trap a player in the room or count anyone inside it as a fighter. If edits block both climbs, refuse before spending the oil. A repeat win or loss removes only fight objects. Compare the room, its Resident and both exits before and after, including a reload.
 
 ## 5. What lies along the roads
 
