@@ -1,6 +1,6 @@
 # The Unity half of the World
 
-Written 2026-12-26 by the Lead Programmer (AI). A plan, nothing built. It is for [the first evening](first-unity-playtest.md) in [the fixed World](first-playtest-world.md). The aim: on the day Unity may run, we wire things together and invent nothing.
+Written 2026-12-26 by the Lead Programmer (AI). A plan; of it, U2 is built. It is for [the first evening](first-unity-playtest.md) in [the fixed World](first-playtest-world.md). The aim: on the day Unity may run, we wire things together and invent nothing.
 
 **Where we stand:** no Runtime script uses `WorldHost`, `WorldGuest`, a Chunk or a Bag. The rules they need for this slice are almost all written.
 
@@ -112,3 +112,23 @@ In this order, because each can turn the plan over.
 1. **Walking by the World's numbers, with no Block colliders?** Recommended: yes.
 2. **Ask the user to connect Unity Build Automation,** so the shell compiles before the day? Recommended: yes, ask once; nothing waits for the answer.
 3. **The shell on its own branch until it has compiled?** Recommended: yes.
+
+## 7. What the grid mover does, and what still needs a collider
+
+`GridMover` (U2) is built. Walking, falling, dashing, a swing stopped by a wall and a friend's pull that ends at a wall all go through `Clearance` today, so U9 sends them to the mover. In a World:
+
+- Only a floor slope lifts a runner. A square step of one Block stops them; they jump.
+- Ground that has not arrived is solid.
+- U9 calls `PushedOut` in every step, for a Block placed where somebody stands. It moves them to the nearest free place, up first, and at most 2 Blocks.
+- U9 passes Down as `dropThrough`, so that a player drops through a Platform. `LanternMovement` has no such thing yet.
+
+| Who uses Unity's colliders | For what | In a World |
+|---|---|---|
+| The Lantern Spirit's own box | Its size, for movement and `LanternVitals.Body` | Stays |
+| `LanternTether`, a line cast | Whether ground hides a hook or a friend | Needs `CellCast.First`, or the thread goes through Blocks (S2) |
+| `SpiritFigure`, three questions | Rock at the hand, rock overhead for ducking, ground under a friend | Needs `GridMover.IsFree` and `StandsOn`, or a friend always looks airborne (S2) |
+| `LanternBlade`, `Damageable`, `HitFeedback` | The boxes of what can be hit, never ground | Nothing to hit in the first slice. For Mobs and Old Hush, use the rules' weapons (`Hand`, `WorldGuest.Hit`), not colliders |
+| Old Hush | Nothing: his body and attacks are numbers in the rules | |
+| `AttackSource` | Nothing itself: it tests the player's own box | |
+| `FallReturn` | A trigger under a gap | Not used: falls are rules (`Falling`, `Footing`) |
+| `BellBoss`, `TrainingDummy`, the Snare's drawing | Their own boxes | Step 0 only |
