@@ -255,8 +255,12 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { Refusal.Protected }, said);
             Assert.AreEqual(BlockKind.None, KindAt(161, 150));
             Assert.IsNull(hand.Push);
+            Assert.AreEqual(Refusal.Protected, hand.Why);
             Use(hand, reed, Point(162.5f, 150.5f, use: true), Tick);
             Assert.AreEqual(new Spot(162, 150), hand.Push, "a different Spot is free");
+            Use(hand, reed, new HandInput(), Tick);
+            Use(hand, reed, at, Tick);
+            Assert.AreEqual(new Spot(161, 150), hand.Push, "a new press tries again");
         }
 
         [Test]

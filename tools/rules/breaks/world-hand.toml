@@ -227,3 +227,21 @@ name = "hand: the hand goes on past the last blow"
 file = "game/Assets/Lantern/Rules/WorldHand.cs"
 old = "Action = Deed.None;\n            Progress = Duration = 0;"
 new = "Progress = 0;"
+
+[[break]]
+name = "hand: the empty hand digs the last Block back up"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (placing && thing == null && Held != Bag.ToolPlace)"
+new = "if (placing && thing == null && Held == Bag.ToolPlace)"
+
+[[break]]
+name = "hand: the same place is asked again after the Host said no"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "Why = guest.RefusedAt(spot);"
+new = "Why = Refusal.None;"
+
+[[break]]
+name = "hand: a new press still remembers what was refused"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "guest.EndPlacing();"
+new = "{ }"

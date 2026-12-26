@@ -36,6 +36,7 @@ namespace Lantern.Rules
         // The length of one push of the hand (dig-and-place.md).
         private const double PushSeconds = 0.16;
         private double sincePlacement;
+        private bool placing;
         // For how long the button has been held on this Spot.
         private Spot? working;
         private double worked;
@@ -78,6 +79,11 @@ namespace Lantern.Rules
         {
             bool pressed = input.Use && !wasDown;
             wasDown = input.Use;
+            if (!input.Use && placing)
+            {
+                guest.EndPlacing();
+                placing = false;
+            }
             sincePlacement = pressed ? PushSeconds : sincePlacement + seconds;
             Choose(input);
             Target = Second = null;
@@ -114,6 +120,9 @@ namespace Lantern.Rules
                         spot => IsUnknown(spot) ? Refusal.Protected : guest.Objects.MayPlace(type.Kind, spot, player, others),
                         spot => guest.PutObject(Held, spot, player, others));
             }
+            // Do not take the pick to the last Block as soon as it leaves the bag.
+            if (placing && thing == null && Held != Bag.ToolPlace)
+                return Refusal.None;
             return Work(seconds, pressed, input, player);
         }
 
@@ -139,20 +148,25 @@ namespace Lantern.Rules
         private Refusal Build(bool pressed, HandInput input, Body player, bool repeat, Func<Spot, Refusal> may, Func<Spot, Refusal> put)
         {
             Rest();
+            if (input.Use && !placing)
+            {
+                placing = true;
+                guest.BeginPlacing();
+            }
             if (!(FreeSpot(input, player, may) is Spot spot))
                 return Refusal.None;
             Target = spot;
             Why = may(spot);
+            if (placing && Why == Refusal.None)
+                Why = guest.RefusedAt(spot);
             if (!input.Use || (!pressed && !repeat) || sincePlacement < PushSeconds)
                 return Refusal.None;
             if (Why == Refusal.None)
-            {
                 Why = put(spot);
-                if (Why == Refusal.None)
-                {
-                    Action = Deed.Place;
-                    sincePlacement = 0;
-                }
+            if (Why == Refusal.None)
+            {
+                Action = Deed.Place;
+                sincePlacement = 0;
             }
             return pressed ? Why : Refusal.None;
         }
