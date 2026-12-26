@@ -33,7 +33,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 2. Game Designer: the spec and tickets of step 3
 
-**Status (2026-12-26, 08:56):** **Lead Programmer PASS, QA FAIL on 5 slices** at `1a67efde` (Boiler Suit, coloured light, map, three City rooms, Tuning bell — Game Designer is mending them now; first starts `3C.1` and `3F.1` can be tested as they are). Kept here until merged.
+**Status (2026-12-26, 09:10):**
+- **`docs/step-3` (`1a67efde`):** **Lead Programmer PASS, QA FAIL on 5 slices** (Boiler Suit, coloured light, map, three City rooms, Tuning bell — Game Designer mends next; first starts `3C.1` and `3F.1` can be tested as they are).
+- **`docs/step-3-numbers` (`e6ef4cbd`, from `1a67efde`, 10 commits `[skip ci]`):** **Done, unmerged** — slice index, traps/Forge 3/spread, worm & prizes, 10 land cards, 16 boss cards, 3 lands & City Mobs, 6 small lands, landmarks & Leaf Deep fights, recipes, gale/mixed-land thresholds and repeat gifts (doc checker 0 errors). Review tip `e6ef4cbd` (`3C.1–3`, `3F` and `3f` first, then `3j` with `3J`, then cards). Trial values await Producer approval (temporary substitutes before Tunings, spawn weights, prizes, prices; Q5 still blocks unapproved drops). Kept here until merged.
 
 **Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
 
@@ -71,7 +73,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 3. Level Designer: the places of step 3
 
-**Status (2026-12-26, 08:56):** **Done, unmerged** on `docs/places-step-3` (`5784c265`, with the Producer's two answers on `53292b1b`, only `docs/sandbox/places-step-3.md`). **In review** by Game Designer, QA, and Lead Programmer. Kept here until merged.
+**Status (2026-12-26, 09:10):** **Game Designer paper review PASS + QA route fixes** on `docs/places-step-3` (`23327eee`, containing Game Designer's `9540b9f8..29a6f36c` closing all GD questions and Level Designer's mends for QA's FAIL on `53292b1b`). **Waiting for:** QA re-check, then Lead Programmer review (`#26` movement checks remain). Kept here until merged.
 
 **Branch:** `docs/places-step-3`. **Reviewed by:** Game Designer, Lead Programmer.
 
@@ -86,26 +88,6 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 5. **Step 3 world places & checks** — five trap layouts (how each is spotted and avoided), shrines and signposts, **Tall Goodnight** and **Neverback**'s fighting spaces where not already fixed, and a Python-verified check of all drawings/clearances (no `dotnet`, no Unity).
 
 **Done when** every drawing is checked by script, every choice has exact measurements ready for tests, and every open question names an owner.
-
-## 4. Sound Composer: Mob strikes and player moves
-
-**Status (2026-12-26, 09:00):** **Game Director PASS on all 16 sounds** on `sound/steps-1-2-part-2` (`fe054818` `[skip ci]`, `docs/sound-direction.md`, verdict on file 6; listening files 12.1 of 15 MB; nothing in the game). Keep levels, lamp and all takes. **Open for Sound Composer before the user listens:** pull `fe054818` first, then add a blind landing comparison with and without hurt at game levels (in place of the weight question); keep thread direction and run fatigue. **Game-audio implementation notes for later:** lower Mob strikes alone 6 dB over 10 ms, hold to 200 ms from a friend's half-volume hurt, restore over 50 ms (tested 540/540); on interrupted `heal`, fade the rise in 10 ms and play the final note only on success; make `tether-friend` softer with the next change to the game's own sounds; `mob-near` is not made yet. Kept here until merged.
-
-**Branch:** `sound/steps-1-2-part-2` (from `origin/next-playtest`; files 1–5 including the mended Wick Snipper, Moth Lamp, `downpipe-runs`, and 3 Button Thief giggles are already merged in `docs/sounds/`). **Reviewed by:** Game Director (on what can be measured). **Only the user can hear them.**
-
-**Read:** [sound-direction.md](../sound-direction.md) (especially the second verdict and "Next for the Sound Composer"), [docs/sounds/README.md](../sounds/README.md), [ticket-postman.md](../sandbox/ticket-postman.md) ("For the Sound Composer"), and `tools/compose_world_sounds.py`.
-
-**The 6th listening file (decided by the Producer, 2026-12-26):** the limit for `docs/sounds/` goes from 10 to 15 MB. Leave files 1–5 as they are; make `6-player-and-strikes.wav` at 22050 Hz, mono, like files 3 and 4.
-
-**What to make** (plain waves and noise by our own code, fixed seeds, dry files — room space is added by the game later; write drafts to `audio-drafts/`, **nothing** in `Resources/Audio` or `GameSound.cs` yet):
-
-1. **Shared Mob strikes (`mob-<material>-strike`):** `cloth`, `wood`, `metal`, `jelly`, `stone`, `ice`, so every warning is followed by its blow. Check that each pairs cleanly after its warning without masking boss warnings.
-2. **Player and friend core moves** (heard more than anything but digging — must never tire): `tether-hold`, `tether-let-go`, `heal`, `jump`, `land`, `dash`, `lamp-touched` (the single tick when lighting a dead street lamp, kept distinct from the other three ticks per mend 5).
-3. **Optional small add-ons while here:** `place-brick` slightly lower if it stays ≥ 7 dB from placed stone and ore (Director note 6), and the three Lost Postman sounds (`letter-batted`, `postman-bow`, `map-read`) if they fit cleanly in the listening file. Leave `tether-friend` loudness (-22 to -24 LUFS) as a note for the next `Resources/Audio` update.
-
-**Check yourself:** length, peak, loudness (LUFS), no clipping, no clicks at ends, dB separation matrix against warnings/digging/Rarities, and boss-warning clearance. Update `docs/sounds/README.md` with the second-by-second guide, numbers, and short questions for the user's ears.
-
-**Done when** the script reproduces identical files, all measurements pass the Director's aims, the listening file and `docs/sounds/README.md` are pushed, and the branch is handed to the Game Director.
 
 ## 5. Art Director and Designer: first repainting of the Long Meadow
 
@@ -131,9 +113,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 6. UI/UX Designer: the screens of step 3
 
-**Status (2026-12-26, 08:56):** **In progress** on `docs/screens-step-3`.
+**Status (2026-12-26, 09:10):** **Done, unmerged** on `docs/screens-step-3` (`150e9a5b`, 5 pushes `[skip ci]`, clean merge check against `origin/next-playtest` `bb6ddf7d`). Added `docs/sandbox/screens-three.md` (12 wireframes, keyboard/controller/multiplayer rules) and updated `screens-two.md`'s common button table (full map & owner pins in step 3; small map & Long Thread in step 4; Looks follows Q2 & 3K). Verified 0 faults across 82 jobs / 566 bindings, 16/16 bad copies caught, min OKLab × 100 distance 11.34 from danger (min 8), 92 unique draft keys (≤ 56 chars). **Waiting for:** **Game Designer** and **Lead Programmer** to check proposals at `screens-three.md:202` (notably how the compulsory first repeat supplies 5 dead lamps if players already lit them), and **Writer Designer** (92 draft keys at `screens-three.md:216`). Kept here until merged.
 
-**Branch:** `docs/screens-step-3` (checked: no step-3 screens branch exists; `screens-two.md` covers step 2 and high-level future placeholders, not step 3's exact screens). **Reviewed by:** Game Designer (rules match), Writer Designer (wording when back).
+**Branch:** `docs/screens-step-3`. **Reviewed by:** Game Designer (rules match), Lead Programmer (proposals), Writer Designer (wording when back).
 
 **Prerequisite for the Producer before sending:** none left. The thread is on `codex_2`, and Q3, Q4, Q6 and Q10 are decided as recommended (`docs/step-3` `3ec5fe36`, §2).
 
@@ -170,6 +152,7 @@ Wake Marketing only after **Brief 2 (`docs/step-3` `1a67efde`, once merged)** or
 2. **Lost Postman review (2T, `ticket-postman.md`):** review and polish `help.letter_bat` (*"Hit a letter back"*) and `letter.friend` (*"Do not hit the Postman."*), which UI/UX supplied and the Producer took provisionally on 2026-12-26; verify all ten Postman help/notice/refusal lines fit the 676 / 560 px help-line width.
 3. **Night of Lost Things check (2R, `night-stall.md`):** check the blocked-stall lines already in `words-step-2.md` (`night.no_stall_left/right`, `night.wait_floor/air/built`, `refuse.protected.stall`) against final `night-stall.md`, and add any missing line for stall goods/tickets.
 4. **Seven land weapons' `.thread` lines (`#91`):** replace the temporary `.more` placeholder notes in section 5 of `words-step-2.md` with exact `.thread` lines matching the merged thread moves in `ticket-land-weapons.md`.
-5. **Step 3 sign wording (`docs/places-step-3` `53292b1b`):** once `places-step-3.md` is merged, write the sign wording owned by the Writer there.
+5. **Step 3 sign wording (`docs/places-step-3` `23327eee`):** once `places-step-3.md` is merged, write the sign wording owned by the Writer there.
+6. **Step 3 UI strings (`docs/screens-step-3` `150e9a5b`):** review and polish the 92 draft keys at `docs/sandbox/screens-three.md:216` (including the shorter wait line that names healing).
 
 **Done when** `ticket-boot.md`, `ticket-postman.md`, `night-stall.md` and `#91` have zero missing or provisional keys in `words-step-2.md`, and any new non-plain names (if any) are flagged for Marketing.
