@@ -228,6 +228,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void HoldingUseAfterTheLastBlockDoesNotDigItBackUp()
+        {
+            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Stone, 1)));
+            var at = Point(162.5f, 150.5f, use: true);
+            at.Choose = 1;
+            CollectionAssert.IsEmpty(Use(hand, reed, at, 2));
+            Assert.IsTrue(reed.Character.Bag[1].IsNothing);
+            Assert.AreEqual(BlockKind.Stone, KindAt(162, 150));
+            Assert.AreEqual(WorldHand.Deed.None, hand.Action);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void HoldingUseDoesNotKeepAskingWhereTheHostSaidNo()
+        {
+            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Stone, 5)));
+            var said = new List<Refusal>();
+            reed.Guest.HostRefused += said.Add;
+            // Only the Host knows there is a lamp here.
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(161, 150)));
+            var at = Point(161.5f, 150.5f, use: true);
+            at.Choose = 1;
+            CollectionAssert.IsEmpty(Use(hand, reed, at, 1));
+            Play(1);
+            CollectionAssert.AreEqual(new[] { Refusal.Protected }, said);
+            Assert.AreEqual(BlockKind.None, KindAt(161, 150));
+            Assert.IsNull(hand.Push);
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), Tick);
+            Assert.AreEqual(new Spot(162, 150), hand.Push, "a different Spot is free");
+        }
+
+        [Test]
         public void APointerOnABlockPlacesBeforeItAndTheStickTakesTheFirstFreePlace()
         {
             Set(163, 150, BlockKind.Stone);
