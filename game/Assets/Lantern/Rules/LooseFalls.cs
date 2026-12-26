@@ -172,7 +172,7 @@ namespace Lantern.Rules
             for (; landed < piece.Blocks.Count && LooseGround.IsEmpty(world, spot, objects); landed++, spot = new Spot(spot.X, spot.Y + 1))
             {
                 Block block = piece.Blocks[landed];
-                world[spot] = isLent(spot) ? world[spot].Placed(block.Kind, block.Shape) : block.Walled(world[spot].Wall);
+                world[spot] = isLent(spot) ? world[spot].Placed(block.Kind, block.Shape).Painted(block.Paint) : block.InFrontOf(world[spot]);
                 filled.Add(spot);
             }
             changed.AddRange(filled);

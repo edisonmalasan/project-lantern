@@ -304,8 +304,11 @@ namespace Lantern.Tests.Rules
                 writer.Write((ushort)saw.Wall);
                 writer.Write((byte)saw.Shape);
                 writer.Write((byte)0); // No marks.
+                writer.Write(saw.Paint);
+                writer.Write(saw.WallPaint);
                 writer.Flush();
                 byte[] message = bytes.ToArray();
+                Assert.AreEqual(27, message.Length);
                 message[0] = 3;
                 host.Hear(1, message);
                 return truth[spot].Kind == BlockKind.None;

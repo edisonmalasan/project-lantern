@@ -138,16 +138,13 @@ namespace Lantern.Rules
                 {
                     writer.Write((ushort)spot.X);
                     writer.Write((ushort)spot.Y);
-                    writer.Write((ushort)was.Kind);
-                    writer.Write((ushort)was.Wall);
-                    writer.Write((byte)was.Shape);
-                    writer.Write(was.Marks);
+                    Messages.Write(writer, was);
                 }
             }
         }
 
         /// <summary>Into a World that was just opened. It changes no Block: WorldHost lets the ground go back as it begins.</summary>
-        internal void ReadGrounds(BinaryReader reader, World world, WorldObjects objects, LooseItems loose)
+        internal void ReadGrounds(BinaryReader reader, World world, WorldObjects objects, LooseItems loose, bool hasPaint)
         {
             var read = new Dictionary<int, BossGround>();
             for (int left = reader.ReadUInt16(); left > 0; left--)
@@ -161,8 +158,10 @@ namespace Lantern.Rules
                     var wall = (WallKind)reader.ReadUInt16();
                     var shape = (BlockShape)reader.ReadByte();
                     byte marks = reader.ReadByte();
+                    byte paint = hasPaint ? Messages.ReadUpTo(reader, Block.LastColour) : (byte)0;
+                    byte wallPaint = hasPaint ? Messages.ReadUpTo(reader, Block.LastColour) : (byte)0;
                     if (!world.Contains(spot) || !BlockType.IsKnown(kind) || wall > Block.NewestWall || shape > Block.NewestShape
-                        || marks > Block.EveryMark || !before.TryAdd(spot, new Block(kind, shape, wall, marks)))
+                        || marks > Block.EveryMark || !before.TryAdd(spot, new Block(kind, shape, wall, marks, paint, wallPaint)))
                         throw new InvalidDataException($"That cannot have been at {spot}, or it is there twice.");
                 }
                 if (!read.TryAdd(boss, new BossGround(world, objects, loose, before)))

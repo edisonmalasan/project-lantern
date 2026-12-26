@@ -25,7 +25,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[]
             {
                 "Trundler=1", "WickSnipper=2", "Downpipe=3", "SiltDiver=4", "MothLamp=5", "ButtonThief=6", "LostPostman=7", "Gulp=27", "LuckyGulp=28", "HillRam=29", "Crowcoat=30", "ChimneyMole=31", "DandelionOwlet=32",
-                "FrostGulp=33", "SevenCoats=34", "StillComing=35", "NineBreaths=36", "UmbrellaBat=37", "SummerBeetle=38", "SandGulp=39", "KindShade=40", "NobodysTracks=41", "PantomimeCamel=42", "LooseEnd=43"
+                "FrostGulp=33", "SevenCoats=34", "StillComing=35", "NineBreaths=36", "UmbrellaBat=37", "SummerBeetle=38", "SandGulp=39", "KindShade=40", "NobodysTracks=41", "PantomimeCamel=42", "LooseEnd=43", "FourHump=44"
             }, all.Select(kind => $"{kind}={(int)kind}"));
             foreach (MobKind kind in all)
                 Assert.AreEqual(kind, Mob.Of(kind).Kind);

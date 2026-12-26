@@ -160,7 +160,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | A Guest asks | With | The Host looks, in this order |
 |---|---|---|
 | Open | the Resident | too far, nobody there or asleep: `TooFar`. Healing: `NotYet` |
-| Buy | the `ItemKind` | shop shut · Crumb sells it now · sold out today · coins · room |
+| Buy | the whole `Thing` (a pot will have a colour) | shop shut · the Resident of the open shop sells it now · sold out today · coins · room |
 | Sell | place, Thing, how many | shop shut · the Thing is still there and there are so many · Crumb takes it |
 | Swap | place, Thing, wanted `ItemKind` | shop shut · the Thing is still there · both may be swapped · 3 are there · room |
 | Take back | the row's number, and how many are in it | shop shut · **in their own list** the row is there and as large as they saw, else `Changed` · coins · room |

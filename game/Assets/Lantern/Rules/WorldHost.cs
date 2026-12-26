@@ -222,7 +222,7 @@ namespace Lantern.Rules
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
         public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
             : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
-                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents) { }
+                saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents) => personal = saved.Personal;
 
         /// <summary>
         /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
@@ -290,6 +290,7 @@ namespace Lantern.Rules
             TellAllBalls(guest);
             TellAllRollers(guest);
             TellAllIce(guest);
+            TellAllPersonal(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
@@ -429,6 +430,8 @@ namespace Lantern.Rules
             PlayBoxes();
             LetThemLive();
             LetThemGetUp();
+            ExpirePersonal(passed);
+            StepCaravans(passed);
             TellBossesHealth();
             TellWorn();
             TellDoors();
@@ -550,6 +553,7 @@ namespace Lantern.Rules
             TellAllBalls(guest);
             TellAllRollers(guest);
             TellAllIce(guest);
+            TellAllPersonal(guest);
             ComesToLife(guest);
             CameIn?.Invoke(player);
         }
@@ -728,6 +732,13 @@ namespace Lantern.Rules
                     Spot spot = Messages.ReadSpot(r);
                     var saw = (ObjectKind)r.ReadByte();
                     return asked => Gather(asked, spot, saw);
+                }
+                case MessageKind.UsePersonal:
+                {
+                    Guid key = Messages.ReadId(r);
+                    byte slot = r.ReadByte();
+                    Thing saw = slot == byte.MaxValue ? null : Messages.ReadSeen(r);
+                    return asked => UsePersonal(asked, key, slot, saw);
                 }
                 case MessageKind.OpenChest:
                 {

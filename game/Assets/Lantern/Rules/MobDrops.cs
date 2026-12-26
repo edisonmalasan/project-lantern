@@ -22,6 +22,8 @@ namespace Lantern.Rules
         public static IReadOnlyList<LootLine> LinesOf(MobKind kind)
         {
             Mob mob = Mob.Of(kind);
+            if (kind == MobKind.FourHump)
+                return Array.Empty<LootLine>();
             // Nothing but what is in its case.
             if (kind == MobKind.SummerBeetle)
                 return new[] { new LootLine(mob.Material, 1, 1, Odds.Always) };
@@ -72,6 +74,8 @@ namespace Lantern.Rules
             if (trail < 0)
                 throw new ArgumentOutOfRangeException(nameof(trail), trail, "It cannot have left fewer than none.");
             IReadOnlyList<LootLine> lines = LinesOf(kind);
+            if (lines.Count == 0)
+                return new Loot();
             Loot loot = Loot.Roll(coinsOnly ? new[] { lines[0] } : lines, badLuck, rolls, luck);
             if (kind == MobKind.LuckyGulp)
                 loot.Coins = Math.Max(0, loot.Coins - trail);

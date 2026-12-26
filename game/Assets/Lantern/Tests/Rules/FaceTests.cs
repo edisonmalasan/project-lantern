@@ -106,7 +106,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AFileOfTheEighthVersionHasNoneAndOpensWithTheFirstOfEach()
         {
-            byte[] older = FileOf(Wearing(Mixed)).SkipLast(4 + 3).ToArray();
+            byte[] older = FileOf(Wearing(Mixed)).SkipLast(4 + 3 + 27).ToArray();
             older[5] = 8;
             SavedCharacter opened = Open(Closed(older));
             Assert.AreEqual((default(Face), 3), (opened.Face, opened.Coins));

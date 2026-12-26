@@ -40,6 +40,8 @@ python tools/compose_audio.py --game   # and the files the game uses, to Resourc
 
 It writes 48 WAV files to `audio-drafts/`, which Git ignores. Start with the three in `listen/`. Everything is made from plain waves and noise by code that Claude wrote: no samples and no bought assets. Steam asks for AI-made sound to be declared.
 
+**The first sounds of the World** (digging, placing, Rarities, picking up and crafting) come from a script of their own, one group at a time: `python tools/compose_world_sounds.py digging`, then `placing`, `rarities`, `things`. Each writes its sounds to `audio-drafts/world/` and one file for the user's ears to [docs/sounds](sounds/README.md), with what is heard when and all measurements. None is in the game yet.
+
 ## In the game
 
 `Runtime/GameSound.cs` plays everything. One sits in each scene: `StartScreen` and `GameSceneStart` add it. It only watches what this PC already knows, so nothing is sent online.
@@ -61,9 +63,10 @@ Planned on 2026-12-25 for [step 1](sandbox/roadmap.md#step-1-in-tickets) and [st
 2. **What it is made of tells you what it is.** A Mob sounds like its own body: wood, cloth, jelly, stone, shears. Cracked bronze is Old Hush's alone. Good news is a small clear glass note, and no Mob or Block has a clear note: digging glass only splinters. Your thread is a string, on D and A.
 3. **Every Mob warns in the same way:** its own voice, rising, and it stops the moment the attack begins. So you know *when* without knowing the Mob, and *which* once you do.
 4. **Never by ear alone.** Everything here also has something to see. What can only be heard is never needed.
-5. **When much happens at once, the warnings win.** Order: boss warning, Mob warning at you, you are hurt, a friend needs you, your own hits, all else. The lower ones get quieter for that moment. Of one kind at most 3 sound together, of all at most 24.
+5. **When much happens at once, the warnings win.** Order: boss warning, Mob warning at you, you are hurt, a friend needs you, your own hits, all else. The lower ones get quieter for that moment. Of one kind at most 3 sound together, of all at most 24. The four that warn by falling silent (below) are never turned down or cut off while they are near, or a louder sound would make a silence that is no warning.
 6. **Four knocks that must not be mixed up:** Crumb and Peg knock three times softly on wood, then pause. The Doorknocker is dry iron, twice. Stone Beard taps stone evenly and never pauses. The hanging Bell is one dull thud in cloth.
-7. **Small bells of ours stay small.** *Low Note, Bell Pull, Sleepy Bells* and *Under Glass* are fork, cord, sleepy tin and glass, all short. Only the winning hour rings out long and clean.
+7. **Four ticks that must not be mixed up:** the city's clock is far, low and slow. The Stray Hand is near, high and dry. *Ticking* is two of thin glass. `mob-near` is soft wood.
+8. **Small bells of ours stay small.** *Low Note, Bell Pull, Sleepy Bells* and *Under Glass* are fork, cord, sleepy tin and glass, all short. Only the winning hour rings out long and clean.
 
 ### How to read the table
 
@@ -104,13 +107,11 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `dig-<group>-break-1..3` | The Block is out | near | 3 | **1** |
 | `dig-refused` | Your pick is too weak, or this may not be dug. A dead clank that does not ring, the same for every group | you | 3 | **1** |
 | `place-<group>-1..3` | It stands | near | 2 | **2** |
-| `place-refused` | Not here. The softer brother of `dig-refused` | you | 3 | **2** |
 | `loose-trickle` | Ground above is about to come down: half a second of dust | near | 4 | A |
 | `loose-lands-1..3` | It has landed | near | 3 | A |
 | `tree-cut-1..2`, `tree-falls` | The axe works; the tree comes down | near | 2, 4 | A |
 | `hammer-shape` | The Block has another shape now | near | 2 | B |
-| `wall-down`, `wall-up` | A back wall is gone, or stands. As placing, but further away | near | 2 | B |
-| `paint-1..2`, `paint-scrape` | Colour is on, or off | near | 1 | B |
+| `paint-1..2` | Colour is on, or off | near | 1 | B |
 
 ### Things, bag and crafting
 
@@ -119,12 +120,12 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `rarity-2-ticking` | Tick, tick | you, and whoever sees it drop | 3 | **3** |
 | `rarity-3-chiming` | One glass chime | the same | 4 | **3** |
 | `rarity-4-striking` | Four quick strokes | all | 4 | **3** |
-| `rarity-5-midnight` | Twelve strokes, faster and faster | all | 5 | **3** |
-| `rarity-6-past-midnight` | Twelve strokes, silence, one more | all | 5 | **3** |
+| `rarity-5-midnight` | Twelve short, dry strokes, faster and faster | all | 5 | **3** |
+| `rarity-6-past-midnight` | Twelve short, dry strokes, silence, one more | all | 5 | **3** |
 | *none* for Quiet | Silence is right: it just lies there | – | – | – |
 | `pickup-1..4` | It is in your bag. Four pitches in turn, very short | you | 2 | **4** |
 | `craft-done` | It is made. Latch, then a small warm D and A | near | 3 | **4** |
-| `refused` | Not now: something is missing, the bag is full, "Already taken". Two felt taps going down | you | 3 | **4** |
+| `refused` | Not now: something is missing, the bag is full, this cannot stand here, "Already taken". Two felt taps going down | you | 3 | **4** |
 | `coin-1..3`, `coins-many` | Coins, and how many | you | 2 | B |
 | `chest-open`, `chest-shut` | A chest, by its lid | near | 3 | A |
 | `pot-breaks-1..3` | A pot is open | near | 3 | A |
@@ -137,13 +138,24 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `potion`, `eat` | It worked | near | 3 | A |
 | `gear-on`, `gear-off` | Something worn has changed | you | 2 | B |
 
-During a boss fight Rarities 4 to 6 play only their first stroke; the whole show comes after it. If several things drop at once, only the rarest is heard.
+If several things drop at once, only the rarest is heard.
+
+### Four rules for whoever builds this into the game
+
+From [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-sounds). Each needs a test in `GameSoundTests`.
+
+| # | Rule | Why |
+|---|---|---|
+| 1 | **While a boss's warning sounds, digging, placing and picking up play 6 dB softer** (half as large), your own and your friends'. Down within 0.05 s, up again in 0.2 s. They never stop | At the worst moment digging covers half of one stroke of the Toll |
+| 2 | **At most 4 `pickup` sounds in any one second.** The rest are silent; the picture shows how many things came | 24 at once are 6 dB louder than one |
+| 3 | **In a boss fight only the first stroke of Rarities 4 to 6 plays.** The whole show comes when the fight is over | Midnight gets faster and faster, exactly as Snare does |
+| 4 | **After Old Hush the show waits 8 seconds** | His hour must die away first |
 
 ### You and your friends
 
 | File | It tells you | Who | Loud | When |
 |---|---|---|---|---|
-| `step-<group>-1..3` | What you walk on, one step in three sounding | near | 1 | A |
+| `step-hard-1..3`, `step-soft-1..3`, `step-snow-1..3` | What you walk on, one step in three sounding: *hard* is stone, ore, brick, timber, glass and ice; *soft* is soil and all loose ground but snow | near | 1 | A |
 | `jump`, `land`, `dash` | Your own body answers | near | 2 | A, *draft* |
 | `ice-slide` (loop) | You are sliding | you | 1 | B |
 | `tether-hold`, `tether-let-go` | The thread holds, or not. D up to A; back down | near | 3 | A, *draft* |
@@ -199,7 +211,7 @@ All *near*, start 2, hit 4 unless it says otherwise. Every weapon's files begin 
 
 ### Mobs
 
-Four sounds for each: **warning** (*near*, 5, as long as its warning), **strike** (4), **hit** (3) and **beaten** (4). *Hit* and *beaten* are shared by what it is made of: `mob-<cloth, wood, metal, jelly, stone, ice>-hit-1..2` and `-beaten`. So only the first two are listed. File: `<name>-warning`, `<name>-strike`.
+Four sounds for each: **warning** (*near*, 5, as long as its warning), **strike** (4), **hit** (3) and **beaten** (4). *Strike, hit* and *beaten* are shared by what it is made of: `mob-<cloth, wood, metal, jelly, stone, ice>-strike`, `-hit-1..2` and `-beaten`. Only a strike that travels or changes something has a file of its own. So the table has the warnings, `<name>-warning`, and what is special.
 
 | Mob | The warning you hear | When |
 |---|---|---|
@@ -287,9 +299,9 @@ One piece for each land, 48 to 64 seconds, built like *The Bell*: layers that st
 |---|---|---|---|
 | `land-meadow` | Sunny, 3/4, plucked and light. The two threads tune is easiest to know here | Bright, Dim, below, friend | B, first piece |
 | `land-city` | Slow ticking, wet echo, far lamps humming | ground, friend | A |
-| `land-whitewood` | Few notes, much air, glass and a high bowed line | Bright, Dim, below, friend | B |
+| `land-whitewood` | Few notes and much air: breath, as over the neck of a bottle. No bowed line, which would be a friend who is not there, and no clear glass, which is good news | Bright, Dim, below, friend | B |
 | `land-dunes` | A wide low hum that slides, a drum far away | Bright, Dim, below, friend | B |
-| `land-caverns` | Hardly music: long low notes, one drop at a time | ground, friend | B |
+| `land-caverns` | Hardly music: long low notes, far apart. No falling drops: *Nine Hundred Years* warns by its drop stopping | ground, friend | B |
 | `boss-uncle` | Heavy, merry, a round dance that gets quicker as he shrinks | hill, shape, half health, friend | B |
 | `boss-home` | A waltz in a house that sways; calmer with each piece of furniture | angry, calmer, friend | B |
 | `night-lost-things` | A tune with holes. Each pair closes one | odd, filled, friend | B |
@@ -297,7 +309,7 @@ One piece for each land, 48 to 64 seconds, built like *The Bell*: layers that st
 | File | It tells you | Who | Loud | When |
 |---|---|---|---|---|
 | `dim-begins`, `bright-begins` | Go home; or come out. The clock is wound, once down, once up | all | 4 | B |
-| `air-meadow`, `-city`, `-whitewood`, `-dunes`, `-caverns` (loops) | Where you are, with the music off: wind in grass, pipes, silence that creaks, singing sand, drops | you | 1 | A for the city, B |
+| `air-meadow`, `-city`, `-whitewood`, `-dunes`, `-caverns` (loops) | Where you are, with the music off: wind in grass, pipes, silence that creaks, singing sand, a slow draught through the rock (no drops) | you | 1 | A for the city, B |
 | `weather-rain`, `-snowfall`, `-sandstorm` (loops) | The weather of your land. They grow over some seconds | you | 2 | B |
 
 - **Friend layer:** plays while a friend is within a screen of you, in every land. It is idea 1, the whole game long.
@@ -306,9 +318,9 @@ One piece for each land, 48 to 64 seconds, built like *The Bell*: layers that st
 
 ### How much that is, and what I would leave out first
 
-About 400 effect files (counted roughly), most under half a second, and 26 layers of music. The effects are small. The music is about 250 MB if every layer is stereo, or half of that in mono.
+About 350 effect files (counted roughly), most under half a second, and 26 layers of music. The effects are small. The music is about 250 MB if every layer is stereo, or half of that in mono.
 
-If it is too much: first the friend layers of the Whitewood and the Dunes, then `strike` sounds of Mobs, then footsteps by group. **Never:** a warning, digging, the five Rarities, Crumb's knock.
+If it is too much: first footsteps, then the Dim layers of the Whitewood and the Dunes. **Never:** a warning, digging, the five Rarities, Crumb's knock, the friend layers.
 
 ### Open questions
 
@@ -357,3 +369,92 @@ Not about sound; it stands here until the Producer takes it to the user. `design
 > **I recommend yes.** You reach the bottom of the World, you run for your life, and when the Herd stops, all the time it held back bursts out: you feel why the World changes. Long Patience stays in the game as a later boss, a giant you climb. If you say no, he has to move back to the middle, and the order of the bosses and metals after him must be planned again.
 
 **If the answer is yes, one thing is still open:** in the first plan the sea also dropped at that moment, because Long Patience let go of the sea gate. He now sits in the Toad Court, so nothing explains it. My proposal is to keep the falling water, because everybody sees it at once wherever they stand, and to give it a new reason: the Herd ran round the fires that drive the city's great pumps, and when it stops, the pumps start. The Game Designer and the Writer should check that before `design.md`, `words-and-story.md` and `events-and-places.md` are changed.
+
+### The Game Director's verdict on the first sounds
+
+2026-12-25, on 44ea5e00 and [its measurements](sounds/README.md). **Read and measured, not heard.** A PASS means: right by the rules and the numbers. It does not mean good; only the user can say that, so none of this goes into the game before they have answered.
+
+I measured two things that the page does not say:
+
+- **How alike two materials are:** how far apart two sounds are over all thirds of an octave from 100 Hz to 13 kHz, in dB (each sound's total made equal, nothing counted below -35, then the root of the mean square). Three takes of one sound are 2 to 3 dB apart, two materials mostly 12 to 14. **I ask for 7 dB between any two groups.** It hears no rhythm and no ringing, so it is a warning sign, not a verdict of its own.
+- **The Bell's warnings only while they sound.** Snare and Toll are beeps with silence between them, and the 76% and 81% count that silence too. Counted are the moments less than 20 dB below the warning's loudest, over six different starts of the digging.
+
+| Group | Verdict | What must change |
+|---|---|---|
+| **1 Digging** | **PASS for stone, ore, timber, glass and `dig-refused`. RETURN for brick, soil and loose** | Mends 1 and 2 |
+| **2 Placing** | **PASS, but for brick** | Mend 1 |
+| **3 Rarities** | **PASS, all five** | Nothing in the files; two rules for the game, below |
+| **4 Picking up, crafting, refused** | **PASS, all three** | Nothing in the files; one rule for a heap |
+
+**Mend 1: brick and loose ground.** Not soil and timber but these two are the closest: 4.5 dB apart when hit, 3.8 when they break, 5.9 when placed. Both are mostly hiss above 2000 Hz. Give brick more clay and less hiss, with fewer and larger pieces when it breaks. **Aim: 7 dB or more from loose ground, and no nearer than 7 to ore.**
+
+**Mend 2: soil and timber.** Their hits are 9.3 dB apart, which is enough, but when they break it is 6.4, and soil's hit has 76% below 500 Hz because of the drum inside it. Soil is a thud of earth, not a drum. **Aim: at most 50% below 500 Hz in `dig-soil-hit`, and 7 dB from timber in both.** That also helps the Bell: soil and timber cover him most.
+
+**Stone and ore may stay close** (5.9 dB dug, 7.9 placed). Ore is stone with metal in it, and the ring says so: 0.09 s against 0.04. If the user cannot hear ore, the ring gets longer, to 0.15 s. **Placed stone, ore and brick:** ore and brick are 8.8 dB apart, which is enough. You see what you place, so this matters less than in digging.
+
+**Rarities 5 and 6 are not like Old Hush.** They are 16 to 17 dB away from his Toll and his hour, further than most materials from each other, and no stroke rings for more than half a second, against almost 8 for his hour. Two rules for the game keep it so:
+
+1. **In a boss fight only the first stroke plays** (already in the plan). Now there is a second reason: Midnight's strokes come faster and faster, exactly as Snare's beeps do.
+2. **After Old Hush the show waits 8 seconds,** until his hour has died away.
+
+**The Bell's warnings: clear enough, and digging gives way all the same.** While they sound, all four are on top in 95 to 100% of the moments on average. The worst start gives Toll 84%, over timber; that is one of his three strokes half covered. **So while a boss's warning sounds, digging, placing and picking up, your own and your friends', play 6 dB softer:** down within 0.05 s, up again in 0.2 s. With that and the music's own dip the worst start is 95% or more. Digging does not stop: whoever digs in a fight still hears that they do.
+
+**Picking up is short and soft enough by its numbers:** 0.11 s, no sharp start, 7 dB softer than the Block that breaks before it. **But a heap is not:** 24 at once are 6 dB louder than one, and last over two seconds. **At most 4 pips sound in any one second;** the rest are silent, and the picture shows how many things came.
+
+**Only the user's ears can decide, and all of it stays open:**
+
+- Whether it is pleasant, above all stone and the pip for a whole evening.
+- Whether each Block sounds like what it is, and whether the rub before a placed Block feels late.
+- Whether each Rarity is more exciting than the last, and whether *Crafting* feels like a reward.
+- Whether the two refusals differ, and whether neither scolds. In sound alone `dig-refused` is the nearest of all to his Toll (9.3 dB); it is dead after 0.11 s, so I leave it.
+- Whether it all sounds like one game, beside its pictures.
+
+**Next for the Sound Composer, in this order:**
+
+1. The two mends, new files 1 and 2 for the user, and the likeness in dB as a table in the measurements.
+2. In the plan above: my five mends in the lines for the Whitewood and the Caverns, footsteps in three kinds, and the new order of what to leave out. They still stand there in the old form.
+3. **The next group: the first six Mobs,** Trundler, Wick Snipper, Downpipe, Silt Diver, Moth Lamp and Button Thief: their warnings, `downpipe-runs`, `button-thief-runs`, and the shared `hit` and `beaten` of what they are made of. With them the Stray Hand, because you will hear the two together. This comes first because a warning is the one kind of sound that can make a fight fair or unfair, and it does not hang on the user's taste as much as the others.
+
+**Aims for that group:** each warning ends within 0.02 s of the time in the Mob's sheet. While it sounds it is on top in 90% of its moments, over stone being dug and the Stray Hand. Any two of the six, and each of them and the Bell's four, are 7 dB apart or have a clearly different rhythm. No warning speeds up like Snare or strikes three times like Toll. The Silt Diver's silence begins with its short sign.
+
+### The Game Director's verdict on the second round
+
+2026-12-25, on d9bff4cb: [files 1 to 5](sounds/README.md). **I cannot hear.** Every line says what it rests on: *measured* (from the sounds themselves, with the script's own measures and some more) or *thought* (from the plan, the Mobs' sheet and the style sheet). The user's ear has the last word on all of it.
+
+**In short:** files 1 to 4 PASS. File 5 PASSES but for two warnings, the **Wick Snipper** and the **Moth Lamp**. Nothing else has to wait for those two.
+
+| What | Verdict | Rests on |
+|---|---|---|
+| Brick, loose ground and soil, dug and placed | **PASS. Mended as asked.** Brick is now 10 to 13 dB from loose ground (it was 4 to 6) and at least 8 from ore. `dig-soil-hit` has 37% below 500 Hz (asked: at most 50), and soil is 9.4 and 7.3 dB from timber | Measured |
+| Rarities, picking up, crafting, refused | **PASS,** as before. Only written in a smaller form | Measured |
+| Trundler, Downpipe, Button Thief, Silt Diver | **PASS.** Each says what its Mob does, grows until the attack, and ends in time | Measured, and the sheet |
+| **Wick Snipper** | **RETURN.** Change 1 | Measured |
+| **Moth Lamp** | **RETURN.** Change 2 | Measured |
+| Hits, beaten, runs, Stray Hand | **PASS.** Two small wishes, below | Measured |
+
+**The guessing part:** I named all six before opening the answers, from a picture of the sound (which pitches, when), not by ear. So the six are different in fact. Whether a person who hears them once can name them is still open.
+
+**What to change, most important first:**
+
+1. **Wick Snipper: lower and less hiss.** Two faults with one cause, 73% of it lies above 5000 Hz. First, it is made of the same stuff as breaking glass: 3.4 dB from `dig-glass-break` and 4.5 from `dig-glass-hit`, so a friend who digs glass sounds like a danger. Second, it is the harshest thing in all five files: between 2000 and 9000 Hz, where ears tire first, it is about 15 dB louder than a blow on glass. **Aim: middle at 3000 to 4000 Hz, at most 30% above 5000, with some low steel under it; 7 dB or more from all sounds of glass, from the Stray Hand's tick and from the Moth Lamp; still on top in 90% of its moments, now also at the worst start (85% today).**
+2. **Moth Lamp: let it rise.** All others climb towards their attack; this one stays where it is (middle 2250 Hz in its first quarter, 2310 in its last) and even gets softer at the end. That breaks rule 3: you would know *which*, but not *when*. **Aim: the middle of its last quarter at least a quarter higher than that of its first, and the last quarter the loudest.** Paper that is pulled tighter and tighter.
+3. **`tether-friend`, already in the game, is too loud.** At -16 LUFS it is louder than every one of the Bell's warnings and 7 dB louder than any Mob's. A friendly sound must not be the loudest thing you hear. **Aim: -22 to -24.** It keeps its notes. This one goes with the next change to the game's own sounds, not with file 5.
+4. **`downpipe-runs` is nearly the Trundler's creak** in what it is made of (3.4 dB). The rhythm is quite different, clangs against one long creak, so it may stay for now. Better: more pipe, less wood. **Aim: 7 dB.**
+5. **Button Thief: three takes of the giggle,** taking turns. A voice that laughs exactly alike a hundred times tires sooner than a creak does. *Thought, not measured.*
+6. **`place-brick` a little lower,** if it is easy: since the mend it is as near to `dig-brick-hit` (2.7 dB) as two takes of one sound. Keep it 7 dB from placed stone and ore.
+
+**Is a danger told apart from a friendly sound?** *Measured:* yes. No warning comes nearer than 8 dB to a Rarity, crafting, picking up, a friend's thread or a friend who gets up. The one near thing is `refused`, 5.1 from the Downpipe, 6.8 from the Trundler and 6.9 from the Silt Diver's last bubble; two taps in 0.3 s are another rhythm, and it answers your own button.
+
+**Two warnings at once,** *measured:* each of the six stays on top of any other of the six. Under the Bell's Toll and Sweep the Silt Diver's one bubble can lose almost half. That is the right order, a boss first, and its picture shows it too.
+
+**The Silt Diver's silence,** *measured:* it works only if you heard the bubbles before. You do: while stone is dug and the Stray Hand strikes, they are never covered for longer than 0.16 s, against 0.8 s of real silence.
+
+**The Stray Hand's tick,** *measured:* clear after your own blow, but mostly covered while a friend digs stone beside you. It may stay so soft: the beat can also be seen, and a louder tick would tire.
+
+**Not a fault, so that nobody mends it:** a blow on a wooden Mob is close to dug timber, and one on a cloth Mob to soil (4 to 5 dB). That is rule 2 at work.
+
+**Does it fit the look the user chose?** *Thought, not heard:* **yes, with one thing to add.** [The style sheet](design-system/style.md) asks for large quiet surfaces, few details, no shine on dry things, and one crisp accent where you should look. These sounds do the same: short, dry, each of one material, with the warning as the accent. The Wick Snipper is the exception, a bright sheet from edge to edge. What is missing is the *air* of the pictures: every sound is as close and dry as the next. **The files should stay dry. The game adds the space,** one setting for each land: wet and long in the Sunk City, nearly none in the Meadow, wide in the Caverns. Warnings get little or none of it, so that they still end sharply. Decision 74 is about pictures: nothing here may be made to sound like that game.
+
+**Only the user's ears can decide:** the open list of the first verdict stays, and two are new. Is the giggle funny or tiresome after an evening? Does the silence make you jump away?
+
+**Next for the Sound Composer:** changes 1, 2, 4 and 5 in one new file 5, and 6 with it. Then `mob-<material>-strike`, so that a warning is followed by its blow, and after that you and your friends: `tether-hold`, `tether-let-go`, `heal`, `jump`, `land`, `dash` and `lamp-touched`, which you will hear more than anything but digging.

@@ -1,6 +1,6 @@
 # Who has work, and what comes next for each role
 
-Kept by the **Assistant Producer**, read by the Producer in every round. [The team sheet](team.md) says what each role owns; [STATE.md](../STATE.md) says where the build is.
+Kept by the **Assistant Producer**, read by the Producer in every round. [The team sheet](team.md) says what each role owns; [STATE.md](../STATE.md) says where the build is. Done work is left out; the past is in git.
 
 ## The rules of a round
 
@@ -9,53 +9,45 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [The te
 3. When a role ends, the next line of the queue starts. A role with nothing real to do stays asleep: no busywork.
 4. Whoever ends a piece of work pushes it and tells the Assistant Producer and the Producer: branch, commit, what is left open. Somebody else reviews it.
 5. No Unity and no `dotnet` on this PC. Every push of sheets or pictures only carries `[skip ci]`.
+6. **Before a line goes out, its brief is read:** [briefs.md](briefs.md) holds a ready-to-send brief for every idle role in queue order.
 
-6. **Before a line goes out, its brief is read:** [briefs.md](briefs.md) has lines 2 to 8, each ready to be sent.
+## Working now (2026-12-26, 08:10)
 
-## Working now (2026-12-25, 21:48)
+Two roles are active right now (1 once the Assistant Producer ends this turn); the three extra workers and all programmers finished their current slices and are free. Memory hovers around 1 GB; nobody new starts below it.
 
-| Role | On | Then |
-|---|---|---|
-| Producer | Merging, routing, watching counts (`count/bat` `51787948864`, `check/walls-3-faces` `51787952430`, `check/kind-shade-all` `51782158965`). Counts prepared, not launched: `count/ice-player` (`ffeca99f`, 13) and `count/land-weapons` (`e0355d02`, 272; weapons follow `check/rooms-all`). Merged: `names-step-2.md` (`ca16ac4e`), trial approved as direction (`0a40f5d4`) | Review/merge `docs/places-step-2` (`147f48f4`, Lead PASS), 2H (`f46deb53`, Lead PASS) and 2I (`197c3c4d`); wake Sound Composer & Artist at 23:00 |
-| Lead Programmer (`codex_2`) | Done with `#81` `feat/ice-player` (`9eb9be8c`, green `51793781333`, sent to QA) and `#91` `feat/snow-roller` (`89c253d6`, green `51793863579`, sent to QA); **PASSED** 2G (`147f48f4`) and 2H (`f46deb53`) | Next `#91` slices, reading Pantomime Camel, S3 & S4 of sound plan |
-| Item Programmer (`codex_2`) | QA's six findings on *Under Glass* (`#80`), rooms count (`#90`) | Build 2G Crumb (from `docs/places-step-2` `147f48f4`), then 2H/2I |
-| Gameplay Programmer (`codex_2`) | Pantomime Camel (`feat/camel`, from `merge/kind-shade`, `#87`) | Four-Hump and rest of `#87` |
-| QA Tester | Reviewing `merge/whitewood`, `feat/ice-player` (`9eb9be8c`), `feat/icicle`, `feat/snow-roller` (`89c253d6`), 2H (`f46deb53`) and 2I (`197c3c4d`) | Next finished branches |
-
-**Merge note (ice + Icicle):** retain `Slippery.Ground` and `HasStrip`, with `Ice` or `ClearIce` slippery and `Snow` only for `IsInTheCold`; check `ice.toml` and `frost-gulp.toml` at merge.
-
-**Counts**
-- **Running:** `count/bat` (`51787948864`), `check/walls-3-faces` (`51787952430`), `check/kind-shade-all` (`51782158965`).
-- **Prepared (not launched):** `count/ice-player` (`ffeca99f`, 13), `count/land-weapons` (`e0355d02`, 272; follows `check/rooms-all`).
-- **Done:** Nobody's Tracks **57 of 57**, back walls 2 and 3 **57 of 57**, Frost Gulp **79 of 80** with the last one now tested on `merge/whitewood`.
-
-**Paused until 23:00 (5-hour limit; Producer wakes them):**
-- **Sound Composer:** a new file 5 (`docs/sounds/5-mobs.wav`).
-- **Artist and Animator:** reviewing the masks of `docs/screens-step-2` (`c1e2abf9`), then `art/masks-parts` and Long Meadow assembly under [style.md](../design-system/style.md) (trial approved as direction in `0a40f5d4`).
-
-**Account empty since 20:05 (credits; user decides whether to refill or move):**
-- **Game Designer**, **Art Director**, **Designer.**
-
-**Visual direction settled (`0a40f5d4`):** **[style.md](../design-system/style.md)** is the rule, and the **Long Meadow trial (`art/meadow-style-trial`, `873ee2f1`) is approved as the direction** by the Producer (with the Art Director's three tweaks; the user may still say otherwise). Paint one land at a time, the Long Meadow first.
-
-## The queue, first line first
-
-| # | Role | Work | Blocked by | Reviewed by |
+| Role | Account | State (T3) | On | Next |
 |---|---|---|---|---|
-| 1 | Assistant Producer | Keeps this sheet, the briefs and [old-branches.md](old-branches.md); reads finished counts | – | Producer |
-| 2 | Lead Programmer | **Working now (`codex_2`):** missing `feat/ice`, reads Pantomime Camel & 2H shop, Snow Roller (`#91`) | – | QA |
-| 3 | Item Programmer | **Working now (`codex_2`):** QA's six findings on *Under Glass* (`#80`), rooms count (`#90`), then 2G (`147f48f4`) → 2H/2I | – | QA |
-| 4 | Gameplay Programmer | **Working now (`codex_2`):** Pantomime Camel (`feat/camel`, `#87`); Sand Gulp & Loose End merged (`5f32ba76`), Nobody's Tracks counted (57 of 57), Kind Shade counting (`51782158965`) | – | Lead Programmer (Camel), QA |
-| 5 | QA Tester | **Working now:** reviewing `merge/whitewood`, Icicle (`feat/icicle`), Snow Roller, 2H (`a9b93926`) and 2I (`197c3c4d`) | – | – |
-| 6 | Sound Composer | **Paused until 23:00:** a new file 5 (`docs/sounds/5-mobs.wav`, after Game Director review of `d9bff4cb`). Files 1–4 + updated plan tables (`e9a5a6ba`, `af7b56de`) wait for user's ears | 23:00 limit (Producer wakes) | Game Director (measurable), user (by ear) |
-| 7 | Artist and Animator | **Paused until 23:00:** review the masks of `docs/screens-step-2` (`c1e2abf9`), then `art/masks-parts` and Long Meadow under [style.md](../design-system/style.md) (trial approved as direction `0a40f5d4`) | 23:00 limit (Producer wakes) | Art Director (pictures), Lead Programmer (parts) |
-| 8 | Level Designer | **Done (Brief 8 complete on `docs/places-step-2`, `147f48f4`):** `ticket-crumb.md` (2G, includes Lead's review — use `147f48f4` for implementation), `crooked-house.md` (2L, `311f97c9`), `night-stall.md` (2R, `f9dbcc53`), three yes answers in `ticket-lands-places.md` (`b1edfcd0`); Python checks passed (128 enclosed Spots, 5 twin pairs 12–28 apart, valid shafts across all 120 Whitewood & 42 Dunes layouts). Open: Game Designer (Resident fall triggers & LD review), Writer (blocked stall lines). Sleeps until next work | Review & merge | Game Designer, Lead Programmer (2G done) |
-| 9 | Writer Designer | **Done (2H & 2I):** `docs/ticket-shop` (`a9b93926`) and `docs/ticket-ask-crumb` (`197c3c4d`, with QA & Lead). Next small item when free: blocked stall lines for 2R (`night-stall.md`) and Tether lines for `#91` | QA / merge | QA, Lead Programmer |
-| 10 | UI/UX Designer | **Done with Writer's sentences** on `docs/screens-step-2` (`c1e2abf9`, 0 faults in `screens_check.py`). Wireframes got **Stays** in `style.md`. Waits for the Artist's mask review at 23:00 | Artist (23:00 review) | Artist |
-| 11 | Marketing | **Done and merged:** `docs/research/names-step-2.md` (`ca16ac4e`, all names stay; *Conker* never in advertising). Sleeps until next batch of names | – | – |
-| 12 | Game Director | Reviewed `sound/steps-1-2` (`d9bff4cb`); sleeps until the Sound Composer's new file 5 | Sound Composer (new file 5) | – |
-| 13 | Game Designer | **Account empty (since 20:05):** `ticket-land-weapons.md` (`#91`) merged (`f693df8f`). Waiting when back: review `docs/places-step-2` (`147f48f4`) and Resident fall triggers | Account credits (user) | – |
-| 14 | Art Director | **Account empty (since 20:05):** PASSED `art/meadow-style-trial` (`873ee2f1`, approved as direction `0a40f5d4`). Sleeps until credits return | Account credits (user) | – |
-| 15 | Designer | **Account empty (since 20:05):** `art/meadow-style-trial` (`873ee2f1`) approved as direction (`0a40f5d4`). Next when back: Long Meadow repaints under `style.md` | Account credits (user) | Art Director |
+| **Producer** | `claudeAgent` | `running` | Merging, routing, watching `feat/shop-counter` full run (`51868027702`) and the queued counts (`count/crumb-room`, `count/cough`, `paint-2`, `count/postman-2`). Q1–Q12 of `docs/step-3` are settled (decision 75, `3ec5fe36`) | Fill freed slots from **Who comes next** below once memory > 1 GB |
+| **Assistant Producer** | `antigravity_3` | `running` (ending now) | `docs/queue-2` (recording Game Designer's `docs/step-3` `9455eb2f`, QA's five passes, and the Brief 6 UI slot-4 fix) | Sleeps until next handoff / check |
 
-Level Designer finished Brief 8 (`docs/places-step-2` `147f48f4`) and Marketing merged `names-step-2.md` (`ca16ac4e`), bringing active roles back within the 6-role cap once the Assistant Producer ends this turn.
+*Note on extra workers:* the three active extra workers (`#93` Nobody Home, `#94` Shop, `#92` Crumb's room) are currently free; the two earlier extra workers (weapons, Mobs) remain out until 2026-12-30, 03:00.
+
+## Accounts and blockers
+
+- **Working accounts:** `claudeAgent` (Producer, Artist, Sound Composer, extra workers), `codex` (Lead Programmer, Item Programmer, Level Designer), `codex_2` (Gameplay Programmer, Game Designer), `antigravity_2` (QA), `antigravity_3` (Assistant Producer), `antigravity_4` (Marketing).
+- **Empty (`codex_2`, out of credits since 07:30):** **Art Director**, **Game Director**, **UI/UX Designer** — move each to `codex` or `codex_2` before starting.
+- **Paused (`claudeAgent_2`):** **Writer Designer** — back **2026-12-27, 13:00**.
+- **Designer thread removed:** per Producer's 2026-12-26 call, Brief 5 painting runs as a delegated task for the image role (one sheet at a time), not as a separate standing thread.
+
+## The queue — all 15 roles and the 3 extra workers
+
+A freed slot goes to **Who comes next** below first, not to more code. Timestamps are Asia/Manila (UTC+8) from T3's thread list.
+
+| # | Role | Account | Status & idle since | Next real work | Blocked by | Reviewed by |
+|---|---|---|---|---|---|---|
+| – | **Producer** | `claudeAgent` | Working (`running`) | Merges, approvals, routing | – | – |
+| – | **Assistant Producer** | `antigravity_3` | Ending turn now | Queue, briefs, independent run checks | – | Producer |
+| **1** | **Level Designer** | `codex` | **Idle since 2026-12-25 23:02** (needs less memory; first up at > 1 GB) | [Places of step 3: Bad Orchard, Lampcaps, Leaf Deep, World 2000 × 600 (`docs/places-step-3`)](briefs.md#3-level-designer-the-places-of-step-3) | Memory > 1 GB | Game Designer, Lead Programmer |
+| **2** | **Artist and Animator** | `claudeAgent` | **Idle since 2026-12-25 18:07** (no account block) | [Four masks in motion and exported parts (`art/masks-parts`)](briefs.md#1-artist-and-animator-the-four-masks-in-motion-and-parts) under [style.md](../design-system/style.md) (trial look is settled and merged) | Memory > 1 GB | Art Director (pictures), Lead Programmer (parts) |
+| **3** | **Sound Composer** | `claudeAgent` | **Idle since 2026-12-25 23:03** (no account block) | [`mob-<material>-strike` and core player/friend moves (`6-player-and-strikes.wav`, cap raised to 15 MB)](briefs.md#4-sound-composer-mob-strikes-and-player-moves) | Memory > 1 GB | Game Director (measurable), user (by ear) |
+| **4** | **Art Director (+ image worker)** | `codex` | Idle since 2026-12-25 19:10 | [First Long Meadow repainting: the 3 `Repaint` sheets (oak leaves, Ordinary Gulp, Crumb) + trial refinements](briefs.md#5-art-director-and-designer-first-repainting-of-the-long-meadow) | Move Art Director to `codex`; delegate image worker per sheet; memory > 1 GB | Art Director (judges each piece) |
+| **5** | **UI/UX Designer** | `codex_2` | Idle since 2026-12-26 07:27 | [Screens of step 3: full map, Accessories (slot 4 from *The Last Bite*, wick = Light only), potions, Dot & Quests](briefs.md#6-uiux-designer-the-screens-of-step-3) | Memory > 1 GB (moved to `codex_2`; the answers are in `docs/step-3` `3ec5fe36`, §2) | Game Designer, Writer (when back) |
+| **6** | **Writer Designer** | `claudeAgent_2` | Paused since 2026-12-25 22:40 | [Step 2 remaining words (`help.letter_bat`, `letter.friend`, `ticket-boot.md`, `night-stall.md` check, `#91` `.thread` lines)](briefs.md#8-writer-designer-remaining-step-2-words) | `claudeAgent_2` resets **2026-12-27, 13:00** | Game Designer / Producer |
+| – | **Game Designer** | `codex_2` | **Done Brief 2** at 2026-12-26 08:09 (`docs/step-3` `9455eb2f`, `docs/sandbox/step-3.md`) | Follow-up fight, Mob and reward number sheets for step 3 slices once Q1–Q12 and reviews return | Lead order review, QA testability review | Lead Programmer, QA |
+| – | **QA Tester** | `antigravity_2` | Free since 2026-12-26 08:07 (passed Crumb's room, Cough, paint slice 2, Postman slice 2, shop counter) | Testability review of `docs/step-3` (`9455eb2f`), plus any next code branch | Memory > 1 GB | – |
+| – | **Lead Programmer** | `codex` | Free since 2026-12-26 07:35 | Shape review of `feat/shop-counter` (`70c06079`, run `51868027702`), order review of `docs/step-3` (`9455eb2f`), merges (`merge/paint` + shop + postman) | Non-code queue first & memory > 1 GB | QA |
+| – | **Gameplay Programmer** | `codex_2` | Free since 2026-12-26 07:56 (`feat/postman-2` `4e72052f` passed QA, awaiting `count/postman-2`) | `#96` Lost Postman slices 3–5 (include QA's slice-3 note on batter disconnect/slot reuse) once non-code queue moves | Non-code queue first & memory > 1 GB | QA |
+| – | **Item Programmer** | `codex` | Free since 2026-12-26 07:36 (`feat/paint-2` `7d214ba0` passed QA, awaiting `paint-2` count) | `#95` paint slice 3, 2I Ask Crumb, 2J Peg, or 2S Other Boot once non-code queue moves | Non-code queue first & memory > 1 GB | QA, Lead Programmer |
+| – | **Extra worker 1–3** | `claudeAgent` | Free (`#93` Cough `75713616`, `#94` Shop `70c06079`, `#92` Crumb's room `88ce7fc4` all passed QA) | Next slices (`#93` slice 5 with QA's 2 test notes, `#94` slice 3, `#92` 2G-5) once non-code queue moves | Non-code queue first & counts | QA, Lead Programmer |
+| – | **Game Director** | `codex_3` | Idle since 2026-12-26 01:04 | Review Sound Composer's `6-player-and-strikes.wav` (Brief 4) or settle design questions | Move off `codex_3`; waits for Brief 4 | – |
+| – | **Marketing** | `antigravity_4` | **Asleep** since 2026-12-25 22:14 | [Nothing new to search since `names-step-2.md`](briefs.md#7-marketing-step-3-name-search-asleep-for-now); re-check once `docs/step-3` settles | No new unsearched names yet | – |

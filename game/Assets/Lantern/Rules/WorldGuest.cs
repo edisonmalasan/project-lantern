@@ -438,6 +438,8 @@ namespace Lantern.Rules
                 character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));
             else if (kind == MessageKind.Character)
                 Follow(Messages.ReadRest(reader));
+            else if (kind == MessageKind.Personal)
+                HearPersonal(reader);
             else if (kind == MessageKind.LetterTurned)
                 LetterTurned?.Invoke(Messages.ReadAll(reader, LetterTurn.Read));
             else if (kind == MessageKind.Resident)

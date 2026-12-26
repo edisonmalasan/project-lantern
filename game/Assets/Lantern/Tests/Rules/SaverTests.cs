@@ -208,6 +208,31 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void PaintTheBagAndTheOpenPotAreOfOneMoment()
+        {
+            var at = new Spot(99, 39);
+            world.World[at] = world.World[at].Painted(27);
+            character.PaintPots[27] = 17;
+            saver.Ask();
+            saver.Continue(Evening, 1);
+            Assert.Greater(saver.ChunksLeft, 0);
+            world.World[at] = world.World[at].WallPainted(27);
+            character.PaintPots[27]--;
+            character.Bag.Add(new Stack(ItemKind.Stone, 1));
+            saver.Finish(Evening);
+
+            var again = new Saves(new PretendDisk(disk.Files));
+            var ground = again.OpenWorld(Id).It;
+            var player = again.OpenCharacter(Id).It;
+            Assert.AreEqual(27, ground.World[at].Paint);
+            Assert.AreEqual(0, ground.World[at].WallPaint);
+            Assert.AreEqual(17, player.PaintPots[27]);
+            Assert.AreEqual(0, player.Bag.CountOf(ItemKind.Stone));
+            Assert.AreEqual(Entered.AsKept, ground.Visits.Enter(character: player, visit: Guid.NewGuid()));
+            Assert.AreEqual(17, player.PaintPots[27]);
+        }
+
+        [Test]
         public void OnlyWhatChangedIsCopiedAgain()
         {
             saver.Ask();

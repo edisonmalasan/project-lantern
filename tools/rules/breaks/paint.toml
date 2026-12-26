@@ -1,0 +1,239 @@
+[[break]]
+name = "the Block colour is ignored by equality"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "Paint == other.Paint && "
+new = ""
+
+[[break]]
+name = "the wall colour is ignored by equality"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = " && WallPaint == other.WallPaint"
+new = ""
+
+[[break]]
+name = "air keeps a front colour"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "Paint = air ? (byte)0 : paint;"
+new = "Paint = paint;"
+
+[[break]]
+name = "a missing wall keeps paint"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "WallPaint = wall == WallKind.None ? (byte)0 : wallPaint;"
+new = "WallPaint = wallPaint;"
+
+[[break]]
+name = "digging removes the wall colour"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "BlockShape.Full, Wall, 0, 0, WallPaint"
+new = "BlockShape.Full, Wall, 0"
+
+[[break]]
+name = "placing removes the wall colour"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "Wall, PlacedBit, 0, WallPaint"
+new = "Wall, PlacedBit"
+
+[[break]]
+name = "a new wall keeps the old colour"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "Shape, wall, Marks, Paint);"
+new = "Shape, wall, Marks, Paint, WallPaint);"
+
+[[break]]
+name = "putting up a wall washes the Block"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "Shape, wall, Marks, Paint);"
+new = "Shape, wall, Marks);"
+
+[[break]]
+name = "turning leaves the paint"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "(int)sickness, 0, WallPaint"
+new = "(int)sickness, Paint, WallPaint"
+
+[[break]]
+name = "turning strips the wall"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "(int)sickness, 0, WallPaint"
+new = "(int)sickness, 0, 0"
+
+[[break]]
+name = "switching takes off both colours"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "~OffBit, Paint, WallPaint"
+new = "~OffBit"
+
+[[break]]
+name = "a new shape is bare"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "shape, Wall, Marks, Paint, WallPaint"
+new = "shape, Wall, Marks"
+
+[[break]]
+name = "colour 28 is known"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "LastColour = 27"
+new = "LastColour = 28"
+
+[[break]]
+name = "the last colour is lost"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = "LastColour = 27"
+new = "LastColour = 26"
+
+[[break]]
+name = "falling sand starts bare"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = "WallKind.None, block.Marks, block.Paint"
+new = "WallKind.None, block.Marks"
+
+[[break]]
+name = "sand washes the wall where it lands"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "block.InFrontOf(world[spot])"
+new = "block.Walled(world[spot].Wall)"
+
+[[break]]
+name = "sand landing on lent ground loses its colour"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = ".Painted(block.Paint)"
+new = ""
+
+[[break]]
+name = "a Chunk is still written as version one"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = "writer.Write(Version);"
+new = "writer.Write((byte)1);"
+
+[[break]]
+name = "version one is no longer read"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = "version != 1 && version != Version"
+new = "version != Version"
+
+[[break]]
+name = "the last two rows trade places on reading"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = "new Block(kind, shape, wall, marks, paint, wallPaint)"
+new = "new Block(kind, shape, wall, marks, wallPaint, paint)"
+
+[[break]]
+name = "the wall colour is written twice"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = "* 6] = block.Paint;"
+new = "* 6] = block.WallPaint;"
+
+[[break]]
+name = "no wall paint in a Chunk"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = "* 7] = block.WallPaint;"
+new = "* 7] = 0;"
+
+[[break]]
+name = "a Block with unknown paint is read"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = "paint > Block.LastColour || "
+new = ""
+
+[[break]]
+name = "a wall with unknown paint is read"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = " || wallPaint > Block.LastColour"
+new = ""
+
+[[break]]
+name = "an old Chunk is remembered as already saved"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "if (part[0] == PackedChunk.Version)"
+new = "if (true)"
+
+[[break]]
+name = "a boss floor is read without paint"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "saved.Loose, version >= PaintVersion"
+new = "saved.Loose, false"
+
+[[break]]
+name = "an old floor takes two bytes of the next Spot"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "saved.Loose, version >= PaintVersion"
+new = "saved.Loose, true"
+
+[[break]]
+name = "a natural wall returns bare"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = "Walled(hung).WallPainted(before[spot].WallPaint)"
+new = "Walled(hung)"
+
+[[break]]
+name = "a dig says the wall colour twice"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(block.Paint);"
+new = "writer.Write(block.WallPaint);"
+
+[[break]]
+name = "an answer omits the wall colour"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(block.WallPaint);"
+new = ""
+
+[[break]]
+name = "unknown Block paint comes over the line"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ReadUpTo(reader, Block.LastColour), ReadUpTo(reader, Block.LastColour)"
+new = "reader.ReadByte(), ReadUpTo(reader, Block.LastColour)"
+
+[[break]]
+name = "unknown wall paint comes over the line"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ReadUpTo(reader, Block.LastColour), ReadUpTo(reader, Block.LastColour)"
+new = "ReadUpTo(reader, Block.LastColour), reader.ReadByte()"
+
+[[break]]
+name = "the Host still expects the old Block"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Version = 48"
+new = "Version = 43"
+
+[[break]]
+name = "open pots are missing from the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "character.PaintPots.Write(writer);"
+new = ""
+
+[[break]]
+name = "older characters are made to read the new pots"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "if (version >= PaintVersion)"
+new = "if (version >= 11)"
+
+[[break]]
+name = "the Host tells the bag but leaves the old pots"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "PaintPots.TakeOver(other.PaintPots);"
+new = ""
+
+[[break]]
+name = "a full pot can be open"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "value < Full ? value"
+new = "value <= Full ? value"
+
+[[break]]
+name = "the last open pot is not read"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "colour <= left.Length"
+new = "colour < left.Length"
+
+[[break]]
+name = "the first open pot takes the last amount"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "this[colour] = reader.ReadByte();"
+new = "this[left.Length + 1 - colour] = reader.ReadByte();"
+
+[[break]]
+name = "a Chunk of version three is accepted"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = "version != 1 && version != Version"
+new = "version != 1 && version > 3"

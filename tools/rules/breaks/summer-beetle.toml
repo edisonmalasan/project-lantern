@@ -460,8 +460,8 @@ new = 'MobsThere.Ids'
 [[break]]
 name = "no thread takes it"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'holdsThread: false, leftAlone: true'
-new = 'leftAlone: true'
+old = 'holdsThread: false, leftAlone: true),'
+new = 'leftAlone: true),'
 
 [[break]]
 name = "it gives one gem"

@@ -67,6 +67,7 @@ namespace Lantern.Rules
         WatchDoor = 54,
         StopWatching = 55,
         EscapeNoose = 56,
+        UsePersonal = 58,
         ReturnLetter = 61,
 
         // From the Host.
@@ -140,6 +141,7 @@ namespace Lantern.Rules
         Roller = 133,
         Jars = 134,
         Resident = 136,
+        Personal = 138,
         LetterTurned = 142
     }
 
@@ -325,6 +327,8 @@ namespace Lantern.Rules
             writer.Write((ushort)block.Wall);
             writer.Write((byte)block.Shape);
             writer.Write(block.Marks);
+            writer.Write(block.Paint);
+            writer.Write(block.WallPaint);
         }
 
         public static void Write(BinaryWriter writer, ThreadEnd end)
@@ -1084,7 +1088,7 @@ namespace Lantern.Rules
             byte marks = reader.ReadByte();
             if (!BlockType.IsKnown(kind) || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
                 throw new InvalidDataException("There is no such Block.");
-            return new Block(kind, shape, wall, marks);
+            return new Block(kind, shape, wall, marks, ReadUpTo(reader, Block.LastColour), ReadUpTo(reader, Block.LastColour));
         }
     }
 }

@@ -9,6 +9,8 @@ namespace Lantern.Tests.Rules
     /// <summary>Which Mob comes in which land: docs/sandbox/lands.md, "Which Mobs come there" (#66).</summary>
     public sealed class MobListsTests
     {
+        private static string Name(MobShare line) => $"{Mob.Of(line.Kind).Name} {line.Share}";
+
         private const LandKind Whitewood = (LandKind)101;
         private const MobKind Gulp = (MobKind)101, Ram = (MobKind)102, Mole = (MobKind)103, LuckyGulp = (MobKind)104, Frog = (MobKind)105,
             Ape = (MobKind)106, WhiteOne = (MobKind)107, Pumpkin = (MobKind)108, Prize = (MobKind)109;
@@ -58,12 +60,12 @@ namespace Lantern.Tests.Rules
         public void TheListsAreTheSheets()
         {
             string sheet = Sheets.Read("docs/sandbox/lands.md");
-            string Name(MobShare line) => $"{Mob.Of(line.Kind).Name} {line.Share}";
             var rows = Sheets.Table(sheet, "A share is a weight.");
             foreach (LandKind land in Enum.GetValues(typeof(LandKind)))
             {
                 MobList list = MobLists.Real.Of(land);
-                string name = land == LandKind.SunkCity ? "Sunk City" : land == LandKind.LongMeadow ? "Long Meadow" : land.ToString();
+                string name = land == LandKind.SunkCity ? "Sunk City" : land == LandKind.LongMeadow ? "Long Meadow"
+                    : land == LandKind.SingingDunes ? "Singing Dunes" : land.ToString();
                 // Those that are made: the Meadow has more on its sheet.
                 string[] made = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1).Select(kind => Mob.Of(kind).Name).ToArray();
                 string Said(string when) => string.Join(", ", (rows.SingleOrDefault(row => row[0] == name && row[1] == when)?[2] ?? "")
@@ -122,6 +124,26 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(gulps.Append(MobKind.HillRam), Come(meadow, MobTime.Day));
             CollectionAssert.AreEquivalent(gulps.Append(MobKind.Crowcoat).Append(MobKind.DandelionOwlet), Come(meadow, MobTime.Night));
             Assert.AreEqual(gulps.Append(MobKind.ChimneyMole), Come(meadow, MobTime.Below));
+        }
+
+        [Test]
+        public void FourHumpIsRareOnlyByDayAndTheDunesHaveAllTheirMobs()
+        {
+            var dunes = new LandHere(LandKind.SingingDunes);
+            MobList list = MobLists.Real.Of(dunes.Land);
+            Assert.AreEqual("Sand Gulp 70, Kind Shade 30", string.Join(", ", list.Day.Select(Name)));
+            Assert.AreEqual("Sand Gulp 25, Nobody's Tracks 40, Pantomime Camel 35", string.Join(", ", list.Night.Select(Name)));
+            Assert.AreEqual("Loose End 70, Sand Gulp 30", string.Join(", ", list.Below.Select(Name)));
+            Assert.AreEqual(("Sandstorm", "Nobody's Tracks 30"), list.InWeather.Select(one => (one.Weather.ToString(), Name(one.Joins))).Single());
+            MobKind caravan = (MobKind)44;
+            Assert.AreEqual(caravan, list.Rare.Single().Kind);
+            CollectionAssert.AreEqual(new[] { MobTime.Day }, list.Rare.Single().Times);
+            var line = Mob.Of(caravan);
+            Assert.AreEqual(("Four-Hump", 5f, 3.5f, 2f), (line.Name, line.Width, line.Height, line.Speed));
+            Assert.AreEqual((0, 0, 0, false, true), (line.Health, line.Hit, line.Coins, line.HoldsThread, line.IsLeftAlone));
+            Assert.IsEmpty(MobDrops.LinesOf(caravan));
+            Assert.AreEqual(caravan, MobLists.Real.Draw(dunes, MobTime.Day, Weather.None, 0, Nobody, new Rolls(n => 0), 0));
+            Assert.AreEqual(MobKind.SandGulp, MobLists.Real.Draw(dunes, MobTime.Day, Weather.None, 0, new[] { caravan }, new Rolls(n => 0), 0));
         }
 
         [Test]

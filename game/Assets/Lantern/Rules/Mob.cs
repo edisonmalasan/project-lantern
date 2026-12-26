@@ -34,7 +34,8 @@ namespace Lantern.Rules
         KindShade = 40,
         NobodysTracks = 41,
         PantomimeCamel = 42,
-        LooseEnd = 43
+        LooseEnd = 43,
+        FourHump = 44
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -400,7 +401,10 @@ namespace Lantern.Rules
                 speed: 3, warning: 0.7f, rest: 1.6f, restAfterWall: 1.6f, sight: 12, threadSight: 0, coins: 6,
                 material: ItemKind.Sacking, materialFrom: 2, materialTo: 4, second: ItemKind.Button, secondCount: 3,
                 special: ItemKind.WoodenHead, otherSpecial: ItemKind.CamelSpit),
-            LooseEndLine()
+            LooseEndLine(),
+            new Mob(MobKind.FourHump, "Four-Hump", stage: 2, health: 0, hits: 0, hit: 0, width: 5, height: 3.5f,
+                speed: 2, warning: 0, rest: 0, restAfterWall: 0, sight: 0, threadSight: 0, coins: 0,
+                material: ItemKind.None, second: ItemKind.None, special: ItemKind.None, holdsThread: false, leftAlone: true)
         };
 
         private static readonly Mob CamelFront = Half(front: true), CamelBack = Half(front: false);

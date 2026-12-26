@@ -87,7 +87,8 @@ new = '''                if (world.Packed.Chunks[0] == null) world.Packed.Renew(
 [[break]]
 name = "SaveFile: the Chunks of a file are remembered"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = '''                saved.Packed.Remember(i, world.VersionAt(i), part);
+old = '''                if (part[0] == PackedChunk.Version)
+                    saved.Packed.Remember(i, world.VersionAt(i), part);
 '''
 new = ''
 
