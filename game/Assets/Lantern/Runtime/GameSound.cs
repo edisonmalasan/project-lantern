@@ -152,9 +152,11 @@ namespace Lantern
             StartTogether();
         }
 
-        private AudioSource Speaker()
+        private AudioSource Speaker() => SpeakerOn(gameObject);
+
+        internal static AudioSource SpeakerOn(GameObject on)
         {
-            var speaker = gameObject.AddComponent<AudioSource>();
+            var speaker = on.AddComponent<AudioSource>();
             speaker.playOnAwake = false;
             speaker.spatialBlend = 0f;
             return speaker;
