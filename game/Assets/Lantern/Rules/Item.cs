@@ -142,6 +142,10 @@ namespace Lantern.Rules
         Sacking = 134,
         WoodenHead = 135,
         CamelSpit = 136,
+        PaintPot = 139,
+        Brush = 140,
+        PaintRoller = 141,
+        Scraper = 142,
         Stamp = 143,
         MapLetter = 144,
         ReturnedPost = 145
@@ -171,7 +175,7 @@ namespace Lantern.Rules
     public sealed class Item
     {
         // How many go to a place: Blocks, materials and special shots Many, for they are used up by the hundred. A lamp
-        // lies with the Blocks. Everything else that is the same in every way Some.
+        // lies with the Blocks. Paint tools go one to a place. Everything else that is the same in every way Some.
         private const int Many = 999, Some = 99;
 
         // In the order of the numbers in ItemKind.
@@ -310,7 +314,12 @@ namespace Lantern.Rules
             new Item(ItemKind.Sacking, "Sacking", ItemGroup.Material, 2, Many),
             new Item(ItemKind.WoodenHead, "Wooden Head", ItemGroup.Other, 2, Some),
             new Item(ItemKind.CamelSpit, "Camel Spit", ItemGroup.Weapon, 2, Some),
-            null, null, null, null, null, null, // 137 to 142 belong to Peg and paint.
+            // Peg's two buns, 137 and 138.
+            null, null,
+            new Item(ItemKind.PaintPot, "Pot of paint", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.Brush, "Paintbrush", ItemGroup.Other, 2, 1),
+            new Item(ItemKind.PaintRoller, "Paint roller", ItemGroup.Other, 2, 1),
+            new Item(ItemKind.Scraper, "Scraper", ItemGroup.Other, 2, 1),
             new Item(ItemKind.Stamp, "Stamp", ItemGroup.Material, 3, Many),
             new Item(ItemKind.MapLetter, "Map letter", ItemGroup.Potion, 3, Some),
             new Item(ItemKind.ReturnedPost, "Returned Post", ItemGroup.Weapon, 3, Some)

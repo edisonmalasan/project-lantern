@@ -11,8 +11,8 @@ namespace Lantern.Rules
         // In the order of the numbers in BlockKind.
         private static readonly BlockType[] all =
         {
-            new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true),
-            new BlockType(BlockKind.Frame, 'E', Ground.Shell, null) { Head = PondHead.Heavy },
+            new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true) { TakesPaint = false },
+            new BlockType(BlockKind.Frame, 'E', Ground.Shell, null) { Head = PondHead.Heavy, TakesPaint = false },
             new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true) { Head = PondHead.Heavy },
             new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true, falls: true) { Head = PondHead.Heavy },
             new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt, isNatural: true) { Head = PondHead.Sticky },
@@ -31,7 +31,7 @@ namespace Lantern.Rules
             new BlockType(BlockKind.Sandstone, 'u', Ground.Firm, 1, ItemKind.Sandstone, isNatural: true),
             new BlockType(BlockKind.PackedSand, 'A', Ground.Loose, 1, ItemKind.Sand, isNatural: true),
             new BlockType(BlockKind.CutSandstone, 'U', Ground.Firm, 1, ItemKind.CutSandstone),
-            new BlockType(BlockKind.ClearIce, 'j', Ground.Shell, null, letsLightThrough: true)
+            new BlockType(BlockKind.ClearIce, 'j', Ground.Shell, null, letsLightThrough: true) { TakesPaint = false }
         };
 
         public readonly BlockKind Kind;
@@ -53,6 +53,9 @@ namespace Lantern.Rules
 
         /// <summary>It takes no more light than air does.</summary>
         public readonly bool LetsLightThrough;
+
+        /// <summary>Whether a healthy Block of this kind takes paint on its face.</summary>
+        public bool TakesPaint { get; private set; } = true;
 
         /// <summary>It comes down when the Spot under it becomes empty (LooseGround).</summary>
         public readonly bool Falls;
