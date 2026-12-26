@@ -1,13 +1,8 @@
 // The open half of a menu, with the same view and display behind it each time.
 import { box, dim, dot, face, flame, focus, gold, group, hint, ink, label, line, p, paper, rule, thread } from './screen.mjs';
+import { figure as sharedFigure } from '../wire.mjs';
 
-export function figure(x,y,s=1) {
-  return group(x,y,p('M-11 -27L-14 0H-4L0 -18L6 0H15L10 -31',ink)
-    +p('M-13 -49L-23 -12Q0 -5 23 -12L13 -49Q0 -60 -13 -49','#396576',ink,3)
-    +p('M-13 -49L-23 -12L-8 -10L-2 -51','#1d3441')
-    +line('M-13 -44L-21 -30M13 -44L22 -29',ink,6)
-    +dot(-21,-28,4,gold)+dot(22,-28,4,gold)+face(0,0,-69,1.5),s);
-}
+export const figure = (x, y, s = 1) => sharedFigure('wick', x, y, s);
 
 export function play(players=4, lamp=true) {
   let hills = '', friends = '', health = '';
@@ -23,7 +18,7 @@ export function play(players=4, lamp=true) {
       +box(-10,-56,20,22,ink)+flame(0,-71)+line('M-14 -20H14',gold,4)) : '')
     +p('M0 696H191V773H1415V850H1630V696H1920V1080H0Z','#112534',ink,4)
     +p('M0 699H188V776H1412V853H1633V699H1920V722L1730 711L1654 750L1640 875L1540 895L1410 866L1357 790L822 809L641 793L554 818L262 797L173 803L166 714L0 732Z','#264450')
-    +figure(632,773,1.06)+p('M620 633H644L632 646Z','#fff',ink);
+    +figure(632,773,1.06)+p('M620 600H644L632 613Z','#fff',ink);
   for (let i=0;i<5;i++) health+=flame(164+i*40,107,gold,.8);
   for (let i=0;i<9;i++) health+=dot(164+i*22,148,7,paper);
   for (let i=1;i<players;i++) {

@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { done, edge, ink, page, player, shot } from '../wire.mjs';
+import { badgeSvg, done, edge, friendRow, ghost as sharedGhost, ink, page, player, shot } from '../wire.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
 const words = [1, 2].map(step => readFileSync(join(home, `../../words-step-${step}.md`), 'utf8')).join('\n');
@@ -25,7 +25,7 @@ const css = `<style>
 .bar .h{height:20px;border:2px solid #efe8d8;margin-top:4px} .bar .h i{display:block;height:100%;background:#efe8d8}
 .bar .s{position:absolute;right:12px;top:4px}
 .run{position:absolute;right:48px;height:36px;line-height:36px;font-size:27px;background:#0b111bb0;padding:0 12px}
-.you{position:absolute;left:48px;top:48px;width:446px;height:128px;background:#0b111bb0;font-size:27px;line-height:36px;padding:12px 20px}
+.you{position:absolute;left:48px;top:48px;width:446px;height:128px;background:#0b111bb0;font-size:27px;line-height:36px;padding:12px 20px;display:flex;align-items:center;gap:16px}
 .quick{position:absolute;left:48px;top:1014px;width:550px;height:56px;display:flex;gap:6px} .quick i{width:56px;height:56px;background:#0b111bcc;border:1px solid #4b7a82} .quick i.in{border:3px solid #efe8d8}
 </style>`;
 // The three signs of what the house likes: full when its kind has counted.
@@ -33,8 +33,8 @@ const SIGNS = ['M12 4 L20 14 L16 26 H8 L4 14Z', 'M2 10 H28 M6 10 V26 M24 10 V26'
 const signs = counted => `<svg class="s" width="126" height="34" viewBox="0 0 126 34">${SIGNS.map((d, i) => `<path transform="translate(${4 + i * 42} 2)" d="${d}" fill="${counted[i] && !i ? '#efe8d8' : 'none'}" stroke="${counted[i] ? '#efe8d8' : '#7fa9ae'}" stroke-width="${counted[i] ? 5 : 2}" ${counted[i] ? '' : 'stroke-dasharray="4 4"'}/>`).join('')}</svg>`;
 const bar = (share, counted) => `<div class="bar">${say('home.name')}${counted ? signs(counted) : ''}<div class="h"><i style="width:${share * 100}%"></i></div></div>`;
 const said = key => `<div class="said">${say(key)}</div>`;
-const friends = names => names.map((name, i) => `<div class="at friend" style="top:${240 + i * 70}px">${name}</div>`).join('');
-const always = names => `<div class="you">Wick (you)</div>${friends(names)}<div class="quick">${Array.from({ length: 8 }, (_, i) => `<i class="${i === 1 ? 'in' : ''}"></i>`).join('')}</div>`;
+const friends = names => names.map((name, i) => friendRow(name, 240 + i * 70)).join('');
+const always = names => `<div class="you">${badgeSvg('wick', 52)}<span>Wick (you)</span></div>${friends(names)}<div class="quick">${Array.from({ length: 8 }, (_, i) => `<i class="${i === 1 ? 'in' : ''}"></i>`).join('')}</div>`;
 const help = (key, text, pad) => `<div class="at help ${pad ? 'pad' : ''}"><kbd>${key}</kbd>${text}</div>`;
 const run = (text, up) => `<div class="run" style="top:${966 - up * 40}px">${text}</div>`;
 
@@ -51,7 +51,7 @@ const chair = c => `<path d="M${X(c + .2)} ${Y(1.1)}V${Y(0)}M${X(c + .2)} ${Y(.5
 // The light on the floor reaches as far as somebody guards: 2 Blocks to each side of the thing's middle.
 const glow = (middle, wide, high) => `<rect x="${X(middle - 2)}" y="${Y(.14)}" width="${4 * B}" height="${.14 * B}" fill="${PALE}"/><path d="M${X(middle - 2)} ${Y(0)}V${Y(.45)}M${X(middle + 2)} ${Y(0)}V${Y(.45)}" stroke="${PALE}" stroke-width="5"/><rect x="${X(middle - wide / 2) - 12}" y="${Y(high) - 12}" width="${wide * B + 24}" height="${high * B + 12}" rx="14" fill="${PALE}" fill-opacity=".5" stroke="${PALE}" stroke-width="4"/>`;
 const at = (c, r, colour) => player(X(c), Y(r), colour);
-const ghost = (c, r, colour) => `<g opacity=".5">${at(c, r, colour)}</g>`;
+const ghost = (c, r, colour) => sharedGhost(colour, X(c), Y(r));
 
 const three = ['Reed', 'Tallow', 'Glim'];
 const shuts = css + house(at(4.8, 0, WICK) + at(8, 0, REED)) + always(['Reed']) + bar(1) + said('home.start');

@@ -2,6 +2,8 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { done, edge, page } from '../wire.mjs';
+export { badge, LIGHT, whoOf } from '../wire.mjs';
+import { badge } from '../wire.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
 export const ink = '#0b111b', paper = '#efe8d8', dim = '#a8c2c4', thread = '#63e2ff', gold = '#ffdc86';
@@ -24,14 +26,7 @@ export function hint(x,y,key,title,room,pad=true) {
     + label(w/2,0,key,w-6,27,thread,'middle',true) + label(w+13,0,title,room-w-13,27));
 }
 
-const colours = ['#ffcf5c','#53c88f','#f7f1d0','#4b78fc'];
-const masks = [
-  'M-16 4 Q-23 -6 -12 -14 L-10 -8 Q0 -18 -3 -26 Q9 -22 10 -8 L16 -13 L15 1 A16 16 0 1 1 -16 4',
-  'M-11 0 Q-10 -10 2 -28 Q13 -9 11 0 L10 13 L0 23 L-10 13Z',
-  'M-16 -6 L-27 -17 L-11 -13 L-15 -24 L5 -15 L14 -20 L12 -7 L21 -1 L17 6 L19 15 L10 17 L5 23 L-3 20 L-12 22 L-15 14 L-22 10 L-18 2Z',
-  'M-19 0 Q-12 -16 25 -23 Q12 -16 11 -9 L21 -11 L16 0 Q24 21 1 21 Q-21 21 -19 0'];
-export const face = (i,x,y,s=1) => group(x,y,p(masks[i],colours[i],ink)
-  + line('M-6 4l1 5 M6 4l-1 5',ink,4),s);
+export const face = (i, x, y, s = 1) => badge(i, x, y, 42 * s);
 
 // The renderer exits after every picture. Measure the actual SVG text, including key caps.
 export function draw(pictures) {
