@@ -47,19 +47,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AFavouriteShowsAndSoDoesAPlaceThatTheHostWasAskedAbout()
+        public void AFavouriteShows()
         {
             (Pc reed, WorldHand hand) = Handed();
 
             Assert.AreEqual(Refusal.None, reed.Guest.Mark(2, true, reed.Body));
+            Play(1);
+
+            Assert.IsTrue(hand.Bar()[2].IsFavourite);
+            Assert.IsFalse(hand.Bar()[1].IsFavourite);
+        }
+
+        [Test]
+        public void APlaceThatTheHostWasAskedAboutShowsAsMoving()
+        {
+            (Pc reed, WorldHand hand) = Handed();
+
+            Assert.AreEqual(Refusal.None, reed.Guest.MoveInBag(2, 20, false, reed.Body));
             Assert.IsTrue(hand.Bar()[2].IsMoving);
             Assert.IsFalse(hand.Bar()[1].IsMoving);
 
             Play(1);
 
             Assert.IsFalse(hand.Bar()[2].IsMoving);
-            Assert.IsTrue(hand.Bar()[2].IsFavourite);
-            Assert.IsFalse(hand.Bar()[1].IsFavourite);
         }
 
         [Test]
