@@ -1,0 +1,127 @@
+# U8: the quick bar and picking up.
+
+[[break]]
+name = "bar: no place is marked as chosen"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "bar[place] = new QuickPlace(bag[place].Kind, bag[place].Count, Held == place,"
+new = "bar[place] = new QuickPlace(bag[place].Kind, bag[place].Count, false,"
+
+[[break]]
+name = "bar: how many is always one"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "bag[place].Kind, bag[place].Count, Held == place"
+new = "bag[place].Kind, bag[place].IsNothing ? 0 : 1, Held == place"
+
+[[break]]
+name = "bar: favourites do not show"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "bag.IsFavourite(place), guest.IsMoving(place));"
+new = "false, guest.IsMoving(place));"
+
+[[break]]
+name = "bar: a place that moves does not show it"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "bag.IsFavourite(place), guest.IsMoving(place));"
+new = "bag.IsFavourite(place), false);"
+
+[[break]]
+name = "bar: the first place always shows the pick"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "                tool = Tool.Axe;"
+new = "                tool = Tool.Pick;"
+
+[[break]]
+name = "bar: the axe stays out"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "            tool = Tool.Pick;\n"
+new = ""
+
+[[break]]
+name = "swap: the button swaps at every step"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (input.Swap && !wasSwapDown)"
+new = "if (input.Swap)"
+
+[[break]]
+name = "swap: always the first weapon"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "            if (IsWeapon(lastWeapon))\n                return lastWeapon;"
+new = "            if (IsWeapon(lastWeapon * 0))\n                return lastWeapon;"
+
+[[break]]
+name = "swap: always back to the tools"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "                lastOther = Held;"
+new = "                lastOther = Bag.ToolPlace;"
+
+[[break]]
+name = "swap: an empty place is remembered"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "else if (Held == Bag.ToolPlace || !character.Bag[Held].IsNothing)"
+new = "else if (Held >= Bag.ToolPlace)"
+
+[[break]]
+name = "swap: back to a place that is empty now"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "character.Bag[lastOther].IsNothing || IsWeapon(lastOther)"
+new = "IsWeapon(lastOther)"
+
+[[break]]
+name = "pick up: a fallen player picks up"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "out LifeNow life) || life.State != LifeState.Stands)"
+new = "out LifeNow life))"
+
+[[break]]
+name = "pick up: what is out of reach is asked for"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "|| !player.Reaches(one.Value.Spot))"
+new = ")"
+
+[[break]]
+name = "pick up: what is on its way is counted twice"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "if (guest.IsPickingUp(one.Key) || !player.Reaches"
+new = "if (!player.Reaches"
+
+[[break]]
+name = "pick up: asked again at once after a no"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "time - last < LooseItems.ThrowerWaits)"
+new = "time - last < 0)"
+
+[[break]]
+name = "pick up: what is on its way takes no room"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "                    after.Add(one.Value.Stack);"
+new = "                    { }"
+
+[[break]]
+name = "pick up: what has no room is asked for"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "if (after.Add(one.Value.Stack) == one.Value.Stack)"
+new = "if (after.Add(one.Value.Stack).Count < 0)"
+
+[[break]]
+name = "pick up: the full bag is said at every step"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "if (!isFull || saidFull)"
+new = "if (!isFull)"
+
+[[break]]
+name = "pick up: the full bag is said once for good"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "                saidFull = false;"
+new = "                { }"
+
+[[break]]
+name = "pick up: the list is not copied first"
+file = "game/Assets/Lantern/Rules/PickingUp.cs"
+old = "KeyValuePair<int, LooseThing>[] loose = guest.Loose.ToArray();"
+new = "IEnumerable<KeyValuePair<int, LooseThing>> loose = guest.Loose;"
+
+[[break]]
+name = "pick up: a no is said to the screen"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "if (!wasPickUp)"
+new = "if (wasPickUp || !wasPickUp)"

@@ -106,6 +106,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatIsOnItsWayIsNotCalledTooMuch()
+        {
+            int largest = Item.Of(ItemKind.Stone).Largest;
+            Pc reed = Carrying(bag =>
+            {
+                Fill(bag, 10);
+                bag.Put(10, new Stack(ItemKind.Stone, largest - 5));
+            });
+            Lie(162, 150, ItemKind.Stone, 5);
+
+            // It takes the last room, and that is no full bag while it flies.
+            CollectionAssert.IsEmpty(Stand(new PickingUp(reed.Guest, reed.Character), reed, 2));
+
+            Assert.AreEqual(largest, reed.Character.Bag.CountOf(ItemKind.Stone));
+        }
+
+        [Test]
         public void WhatDoesNotFitIsNotAskedAndTheFullBagIsSaidOnce()
         {
             Pc reed = Carrying(bag =>
