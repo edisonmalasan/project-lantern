@@ -1,15 +1,17 @@
 # Step 3 numbers for review
 
+**Approved for trial by the Producer, 2026-12-26.** This covers the values through e6ef4cbd, including substitutes before Tunings, all ten [land cards](#3q-and-3a5--land-cards) and all sixteen [boss cards](#3p--the-four-sets). Q5 is satisfied for those 26. Keep **Trial** until played. **QA additions** below identify new test boundaries supplied after that approval.
+
 ## Which tests need numbers
 
-Read with [the tickets](step-3.md) at 1a67efde and decision 75. **Kept** means already specified. **Trial** means my proposed value for the Producer, including any new tie or boundary rule. In a mixed table the source column is kept and the proposed column is trial. All distances in Blocks, speeds per second, times in seconds unless marked. These are rule tests. Play and #26 measurements still matter.
+Read with [the tickets](step-3.md) and [the drawings](places-step-3.md) and decision 75. **Kept** means already specified. **Trial** means a value to try in play, including any new tie or boundary rule. In a mixed table the source column is kept and the proposed column is trial. All distances in Blocks, speeds per second, times in seconds unless marked. These are rule tests. Play and #26 measurements still matter.
 
 | Slice | What to put in a test before it can pass | Where to start |
 |---|---|---|
 | 3C.1–3 | Sensor, pin spacing, hits per burst, reset, line ends, launch arc and small Mob landing | [Traps](living-world.md#the-traps-in-numbers) plus the trials below |
 | 3F.1–3 | Cost, station left behind, ore count, pick and yield | [Chain](crafting-and-home.md#1-the-chain-stage-by-stage) |
 | 3f.1–4 | Range metric, chance, collision of two choices, protection, bell cost, time and reach | [Creeping](living-world.md#3-spreading-and-cleaning), Q9 |
-| 3a–b, 3c.1, 3d.2–4, 3g.2–3, 3h, 3i.2–3, 3C.4–6 | Widths, clearances, clock, wear, weather, cap arc, six room tricks, leaf speeds, remaining trap marks | Level Designer’s places-step-3.md through 29a6f36c on docs/places-step-3. Use its local coordinates throughout. #26 still owns performance |
+| 3a–b, 3c.1, 3d.2–4, 3g.2–3, 3h, 3i.2–3, 3C.4–6 | Widths, clearances, clock, wear, weather, cap arc, six room tricks, leaf speeds, remaining trap marks | [Level Designer’s drawings](places-step-3.md). Use its local coordinates throughout. #26 still owns performance |
 | 3c.2–4, 3e, 3g.4, 3h, 3i.4 | Each spawn condition and weight, size, health, warning, hit, movement, recovery, thread and yield | [City](mob-numbers.md) and [land creatures](creatures-other-lands.md) |
 | 3G.1–4, 3K.5, 3I, 3O | Set hit and bounce, cloth and land costs, lamp radius, instruments, mixes and travel | [Recipes](crafting-and-home.md), Q3–4. Fill missing costs below |
 | 3j.1–6, 3J.1–3 | Fruit count and rolls, wake, arena, hit windows, floor loss, retry, iron and permanent gift | Q11 and the worm below |
@@ -17,9 +19,44 @@ Read with [the tickets](step-3.md) at 1a67efde and decision 75. **Kept** means a
 | 3q.1–3, 3r.1–4 | Wake, health per part, attacks, lift, latch, loss, replay and prizes | Leaf Deep drawing and trials below |
 | 3Q with 3A.5, 3P | Ten land sources and cards, sixteen boss cards, prices, duplicates and eligibility | Q5. **A boss cannot drop a weapon until its card is approved.** Test the move in isolation first |
 
-**Kept elsewhere.** No new balance number needed for 3S.1 (four connections), 3A.1–4 (C57, C59 and two +3 wicks, cap 15), 3B, 3D–E, 3H, 3K.1–4, 3L–N, 3R, 3S.2–4, 3T or 3X. Use each ticket’s own boundary pair and linked table, including Q7’s uninterrupted 5 and Q12’s round up once. All slices inherit section 3’s simultaneous requests, late join, full bag, loss, crash and older save checks. Never add a missing region to an old World.
+**Kept elsewhere.** Use the tickets’ own checks for 3S.1 (four connections), 3A.1–3 (C57, C59 and two +3 wicks, cap 15), 3D, 3H, 3K.1–4, 3L–N, 3R, 3T and 3X. All slices inherit section 3’s applicable network and save checks. Never add a missing region to an old World.
 
 ## First reviews and their follow-ups
+
+### Ore light
+
+**3b.2 · QA additions.** Use the existing Light constructor’s glowOf reach in Blocks. In open air a glowing Block of reach r starts at 10 × (r + 1) and loses 10 a cardinal step. Compare with LightSource.Lampcap at 3. Test each kind alone with zero daylight, no other source and an open horizontal row. Read Light[spot] on the next update.
+
+| Reach | At source, last lit, next | Kinds |
+|---|---|---|
+| 1 | 20, 10, 0 | Brass, cold iron |
+| 2 | 30, 10, 0 | Blue copper, singing nickel, clock silver, magnet iron |
+| 3 | 40, 10, 0 | Ember ore and silver roots |
+| 0 | 0 everywhere | Other ore, ordinary stone, dropped ore and bars |
+
+Keep each ore’s pick requirement. A refused dig leaves the readings unchanged. A successful dig leaves zero across that row. Where another source reaches it, compare with that source alone. A land boundary changes no ore strength. Retain the no-glow test for Light without a provider. Never send brightness over the network.
+
+**Art Director · 3b.2.** Assign ore and land colours under [the approved light rule](../design.md#the-world). Compare both sides of a boundary before and after mining in the picture. Colour belongs to drawing. Rules compare brightness only.
+
+### Map tests
+
+**3B · QA additions.** Use the [full map](screens-and-controls.md) and Q3.
+
+| Slice | Boundary to try |
+|---|---|
+| 1 Discovery | From a standing player’s body centre to each Spot centre within 12 inclusive, the reach of a lamp. Reveal only where Light[spot] > 0. Test lit at 12, lit beyond, dark inside. Use the union for everyone present at that instant. Save seen Spots per character and World. A late join gets their own history and all pins, then shared light from joining onwards |
+| 2 Pins | 8 per owner in a World, 32 total including absent owners, four full personal allowances. Keep the owner id. Refuse number 9 or 33 without replacing anything. Removing one frees both places. Host receipt order for the last place. Pins never uncover ground |
+| 3 Projection | Use one square per Spot, origin lower left, marker at centre. At default zoom one Block is one map pixel. Use a 1920 × 1080 reference surface as in [the HUD](screens-two.md). Scale pointer and drawing together. Unseen neighbours never reveal contents |
+| 4 Zoom and select | Four steps, 2, 1, ½, ¼ Blocks per reference pixel. Coarsest fits a 2000-wide World in 1000 pixels. At that step aggregate only seen cells in each 2 × 2, show no unseen icons. Zoom one step about cursor, clamp pan at World edges. Select the nearest visible marker within 12 reference pixels inclusive, tie by stable id. Otherwise use the Spot under the pointer, flooring each coordinate. Test 12 vs 13, a hit closing the map and the last valid Spot in either mirror |
+
+### City rooms
+
+**3c · QA additions.** Use the [clock ledge](places-step-3.md#wheelhouse--3c12) for 3c.1 and the [four rooms](places-step-3.md#four-rooms-along-the-way--3c-3a2a) for all coordinates. Keep ordinary Use reach and chest ownership.
+
+- **3c.3.** A crystal attachment chimes once. For the duration of that attachment multiply ordinary swing acceleration by 1.25, keeping the same speed cap. Compare equal input on a plain hook. Release restores ordinary acceleration. Keep the Gem Lamp reserved until its step.
+- **3c.4.** Each chandelier is a Tether hook. On first attachment move it horizontally from rest by 2 × sin(2πt/4) Blocks. In successive seconds test offsets 0, +2, 0, −2, 0, mirrored with the room. A second rider shares the phase. On last release return linearly to rest in 1. A new attachment during return completes that return before a fresh cycle. No hit or solid body. A late join sees the current offset.
+- **Music box.** Use toggles the shared Ballroom music on or off immediately, initially off. Two requests naming the same old state toggle once. Save state and elapsed playing time. Play only inside, resuming the World’s phase on entry. A second Use stops and resets elapsed to zero. Test the state with sound off. No prize from the switch.
+- **3c.5.** The grating box opens immediately on ordinary chest Use, once per character in this World. No cooldown, moving grate or refilling. Use ordinary contents for the [later finds](finds.md) until their steps, including Shadow Show in the separate music chest at 4 and Door Hook in the grating box at 6. Never grant a second roll on load.
 
 ### 3C · Six devices
 
@@ -122,7 +159,7 @@ Use the Host’s existing owned check and personal loot handling, including over
 
 ## 3P · The four sets
 
-Apply the 3Q key and the 3j gift test to each boss. **All names and additions are trials for approval.** The first eight keep the corresponding [timings and damage](weapons-by-step.md). The last eight use those as comparisons. Use the order printed within a set. Trial test values never add a weapon to a live prize table.
+Apply the 3Q key and the 3j gift test to each boss. **All names and additions are approved for trial.** The first eight keep the corresponding [timings and damage](weapons-by-step.md). The last eight use those as comparisons. Use the order printed within a set. Trial test values never add a weapon to a live prize table.
 
 ### Neverback
 
@@ -278,7 +315,7 @@ Return each exposed part harmlessly at end of exposure. On win or loss lower the
 
 | Slice and station | Ingredients | Test against the earlier rule |
 |---|---|---|
-| 3G.1 Forge 3 | Each piece 10 cold iron bars. Add 10 cogs for brow plate, 10 lead pipes for coat, 40 oil for boots | 30 bars total. Trial full worn Steel set gives down-hit speed 18 instead of 13, radius 2.5 steam once at impact, push free small Mobs 2 away, no second hit. Use the 5-wide Let Off Steam size only. A displayed coat has no effect. Alternate plates and the active move wait |
+| 3G.1 Forge 3 | Each piece 10 cold iron bars. Add 10 cogs for brow plate, 10 lead pipes for coat, 40 oil for boots | 30 bars total. Trial full worn Steel set gives down-hit speed 18 instead of 13, radius 2.5 steam once at impact, push free small Mobs 2 away, no second hit. **QA addition** every successful down-hit can trigger again at the weapon’s next legal attack, no extra cooldown. One ring per attack even on two targets. Test centres at 2.5 and just beyond. Push radially, clip at first solid. Use the 5-wide Let Off Steam size only. A displayed coat has no effect. Alternate plates and the active move wait |
 | 3G.2 Workbench | Sewing Table costs 10 timber, 4 snipper iron, 2 thread wax | No Hem stock needed for the table itself |
 | 3G.2 and 3K.5 Sewing Table | Rug, curtain or flag each 3 felt + 2 moth thread. Outfit piece 6 felt + 1 odd glove | The three decorations together take 6 thread, two 5-packs at 30 before wishes. Keep Hem’s separate second sleeve at 6 felt + 1 thread wax |
 | 3G.4 Workbench | Moon Glass 2 cold iron + 2 glass. Small Vane 2 cold iron + 1 paper wing + 1 spring | Read the saved dial and signed wind, no new rolls. Four bars together cost eight ore |
@@ -318,4 +355,4 @@ Return each exposed part harmlessly at end of exposure. On win or loss lower the
 
 ## Approval and play
 
-The Producer can approve a row independently with its comparison. Q5 still gates each weapon. Keep a blocked reward out of ordinary play with its fight. The first play checks are a solo worm fall and retry, a Guest at the latch, an occupied oak on repeat, collecting the six craft pairs without crossing into a later land, and prices under all four wishes. These numbers make no claim about frame time, memory or how a fight feels.
+Q5 still gates any future weapon outside these sets. Keep a blocked reward out of ordinary play with its fight. The first play checks are a solo worm fall and retry, a Guest at the latch, an occupied oak on repeat, collecting the six craft pairs without crossing into a later land, and prices under all four wishes. These numbers make no claim about frame time, memory or how a fight feels.
