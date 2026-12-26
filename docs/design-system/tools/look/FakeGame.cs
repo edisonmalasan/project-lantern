@@ -60,6 +60,7 @@ namespace Lantern
         public bool IsGrounded = true, IsDashing;
         public float Facing = 1;
         public readonly MovementNumbers Settings = new();
+        public event System.Action Teleported { add { } remove { } }
     }
 
     public sealed class BossArena : MonoBehaviour { public const float RailHeight = 12f; }
