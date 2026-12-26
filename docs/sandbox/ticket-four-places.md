@@ -113,6 +113,13 @@ Later, if measuring asks for it: keep `World.VersionOf` of each Chunk that was l
 - Always theirs, wherever they are: whatever happens to the player themselves, and what they owe or are owed (`Personal`).
 - Tests: `WorldLiveChunksTests` and `InFourPlacesWhoHasLeftAPlaceHearsNothingOfItAnyLonger`. Planted mistakes: `tools/rules/breaks/live-chunks.toml`.
 
-SAVED
+What it saves, counted by a test (a Guest 160 Blocks away who was there once; 20 Blocks, 5 lamps and 5 loose things change):
+
+| To that Guest | Before | Now |
+|---|---|---|
+| Messages | 30 | 0 |
+| Bytes | 575 | 0 |
+
+The price is paid on coming back: 25 Chunks, 3,166 bytes in a World of plain stone. A built-up Base packs larger.
 
 3B's map must not undo this: what a Guest has seen is kept as a picture, and never makes a Chunk live. Nor may the clock.
