@@ -271,3 +271,51 @@ Return each exposed part harmlessly at end of exposure. On win or loss lower the
 2. Bare points share the remaining half. Alternate left and right, starting left. Warn a 12-long stripe for 0.6, rush a two-wide point across it at 16, height 2 for 34. Centre stripe on the marked player, clamp left edge to 0–42. Jump the point. Expose it for 1.5 at the far end. A hook held on the trailing branch gives the same extra 1. If a home blocks either attack, clip before it and expose at the last clear position.
 3. At zero stop hits and stand the oak over local 26–27. No victory yet. Use the drawing’s outside climb and top shelf. Last thread release at the handle leaves 4. Use at 28 or 29 for 2 uninterrupted. Starting exactly 2 after release succeeds, later fails. A partner may hold throughout. Falling interrupts Use only. An abandoned climb resets combat.
 4. Commit the win once on completion. Turn over in 2 like the moth’s exit, with no rotating collider. Settle the drawn home once, renew rooms, test both exits and reopen. On repeat leave occupants, doors, builds and inventory untouched. Use the exterior ledges on both sides. If neither climb works, refuse the memory before taking oil.
+
+## 3G, 3I, 3K and 3O · What the materials buy
+
+**Kept** unless marked trial, from [the recipe book](crafting-and-home.md), [Armour](gear-and-growing.md#3-armour) and 2j. One output unless a row says otherwise. A refused craft spends nothing. Test one short, correct amount and two simultaneous crafts from one share. Use the shop’s half ingredient resale rule, round down per output.
+
+| Slice and station | Ingredients | Test against the earlier rule |
+|---|---|---|
+| 3G.1 Forge 3 | Each piece 10 cold iron bars. Add 10 cogs for brow plate, 10 lead pipes for coat, 40 oil for boots | 30 bars total. Trial full worn Steel set gives down-hit speed 18 instead of 13, radius 2.5 steam once at impact, push free small Mobs 2 away, no second hit. Use the 5-wide Let Off Steam size only. A displayed coat has no effect. Alternate plates and the active move wait |
+| 3G.2 Workbench | Sewing Table costs 10 timber, 4 snipper iron, 2 thread wax | No Hem stock needed for the table itself |
+| 3G.2 and 3K.5 Sewing Table | Rug, curtain or flag each 3 felt + 2 moth thread. Outfit piece 6 felt + 1 odd glove | The three decorations together take 6 thread, two 5-packs at 30 before wishes. Keep Hem’s separate second sleeve at 6 felt + 1 thread wax |
+| 3G.4 Workbench | Moon Glass 2 cold iron + 2 glass. Small Vane 2 cold iron + 1 paper wing + 1 spring | Read the saved dial and signed wind, no new rolls. Four bars together cost eight ore |
+| 3O Workbench | Great lamp 3 keepsakes, 10 glass, 6 cold iron | One per land. At each end one happy Resident or two housed within 60, test 61 too. Free travel, reject during a boss fight or less than 5 after damage. Test at exactly 5. Pets later |
+
+### 3G.3 · Workbench variants
+
+**Trial** one lamp and one chair per land below, including a variant for each small land. The City already has Lamp. Add one lamp oil to each light row as for Cave lamp. For a chair add 6 timber as for House furniture. One output. Use the ordinary Chair’s footprint, facing and room credit. Lamp stays a grounded one-Spot Quiet variant, radius 12 with the same warmth, spawn and sickness checks as 2j. These are looks, never new protection radii.
+
+| Land | Light and cost before oil | Chair and cost before timber |
+|---|---|---|
+| Wheelhouse | Dial lamp, 2 cogs + 3 glass | Wheel chair, 1 cog |
+| Bad Orchard | Pip lamp, 3 pips + 2 mould silk | Barrel chair, 1 mould silk |
+| Lampcaps | Gill lamp, 3 spores + 2 lampcap threads | Cap chair, 1 lampcap |
+| Leaf Deep | Amber lamp, 3 copper leaves + 2 smoked honey | Leaf chair, 1 burr |
+| House Oak | Bracket lamp, 3 timber + 2 glass | Ring chair, 1 extra timber |
+| Tucked-In Tomb | Bedside lamp, 3 sand + 2 glass | Stone chair, 1 rubble |
+| Shared Water | Palm lamp, 3 sand + 2 timber | Palm chair, 1 sand |
+| Stopped Shrine | Sun lamp, 3 glass + 2 stone | Sun chair, 1 glass |
+| Hanging Rain | Drop lamp, 3 glass + 2 silt | Drop chair, 1 silt |
+| Webs | Lace lamp, 3 lampcap threads + 2 thread wax | Lace chair, 1 thread wax |
+
+### 3I · Shelf
+
+**Kept** Workbench cost 6 glass, 4 lead pipes, 2 brass bars. Two glass per batch in addition to the pair below, two potions in 60 or spend 1 Light to finish once. First completion closes the batch. Q4 limits timed potions to two for 300 each. Refresh the same effect. Warn before replacing the oldest different one. Rest heals by the existing rule with a 60 wait, outside those two.
+
+| Batch | Pair | Comparison |
+|---|---|---|
+| Rest | 2 lampcaps + 1 glowbud | Same as bottled Rest |
+| Miner’s | 2 siltweed + 1 snipper iron | ×1.25 dig rate, same pick power |
+| Glow | 3 glowbuds + 1 lamp oil | ×2 personal light reach |
+| Calm / Loud | 1 siltweed + 1 glowbud / 1 snipper iron + 1 lampcap | ×0.5 / ×2 ordinary attempt rate. Trial multiply together to 1. Keep the cap |
+| Steady | 2 saltwort + 1 magnet iron | Half ordinary push distance |
+| Heat | 2 frost mint + 1 rootfruit | Half Burning damage. No early liquid |
+
+**Trial wrong mixture.** Two glass and two different valid brewing ingredients, one of each with no listed match, give two Wrong potions on the same timer. Roll equally among high voice, lamp hiccups and footprints per use for the existing 60. Cosmetic only. Refuse missing materials, a known but unavailable recipe or an occupied Shelf. Keep later ingredients, water and unsupported effects out of the list.
+
+## Approval and play
+
+The Producer can approve a row independently with its comparison. Q5 still gates each weapon. Keep a blocked reward out of ordinary play with its fight. The first play checks are a solo worm fall and retry, a Guest at the latch, an occupied oak on repeat, collecting the six craft pairs without crossing into a later land, and prices under all four wishes. These numbers make no claim about frame time, memory or how a fight feels.
