@@ -3,7 +3,7 @@
 For the user. **Nobody of the team can hear, so nothing here is called good.** What we could measure is below; the rest is for your ears.
 
 - Click a file, then the download button, and play it with headphones once and with your speakers once. Set the volume so that the first file is pleasant, then leave it.
-- Files 1 to 4 are 10 dB louder than planned for the game, so that you hear the small sounds well, and file 5 is 6 dB louder. Only the parts that say *as loud as in the game* are not raised, so they begin a little softer.
+- Files 1 to 4 are 10 dB louder than planned for the game, so that you hear the small sounds well, and files 5 and 6 are 6 dB louder. Only the parts that say *as loud as in the game* are not raised, so they begin a little softer.
 - None of them is in the game yet. Each answer can still change everything.
 - Everything is made by our own code from plain waves and noise. No recordings, nothing from another game.
 
@@ -330,6 +330,66 @@ For the user. **Nobody of the team can hear, so nothing here is called good.** W
 3. Is any of the six annoying? You will hear them hundreds of times. The Wick Snipper's rasp and the Button Thief's giggles are the ones to watch. Do three giggles help?
 4. *Stray Hand:* does the soft tick help you to find the beat, or does it disturb? Is the third swing clearly the strong one?
 5. *All at once:* can you still hear each warning? And did you take any of them for one of the Bell's (end of file 1)?
+
+## 6. The Mobs' blows, and your own moves
+
+<!-- made: moves -->
+`6-player-and-strikes.wav`: 21.6 s, peak -3.0 dB, -19.6 LUFS.
+
+| At second | You hear |
+|---|---|
+| 0.3 | **The six blows** alone: cloth, wood, metal, jelly, stone, ice |
+| 5.1 | **Each warning and then its blow:** Trundler (wood), Wick Snipper (metal), Downpipe (metal), Silt Diver (metal), Moth Lamp (cloth), Button Thief (cloth) |
+| 13.9 | **In the fight,** as loud as in the game: the Bell's music and his four warnings, Slam, Sweep, Toll, Snare, and Mobs strike all the time |
+
+**Measured** (takes of one sound are averaged, the peak is the highest):
+
+| File | Length, s | Rings, s | Peak, dB | Loudness, LUFS | Middle, Hz | Below 500 | 500 to 2000 | 2000 to 5000 | Above |
+|---|---|---|---|---|---|---|---|---|---|
+| `mob-cloth-strike` | 0.30 | 0.13 | -9.0 | -28.7 | 370 | 55% | 39% | 5% | 0% |
+| `mob-wood-strike` | 0.26 | 0.10 | -9.0 | -29.9 | 365 | 79% | 20% | 0% | 0% |
+| `mob-metal-strike` | 0.32 | 0.12 | -9.0 | -29.3 | 522 | 21% | 75% | 4% | 0% |
+| `mob-jelly-strike` | 0.30 | 0.20 | -11.9 | -27.0 | 637 | 26% | 74% | 0% | 0% |
+| `mob-stone-strike` | 0.36 | 0.24 | -9.1 | -27.0 | 1178 | 25% | 50% | 22% | 4% |
+| `mob-ice-strike` | 0.34 | 0.25 | -9.0 | -30.1 | 1674 | 18% | 40% | 37% | 4% |
+
+**The nearest neighbours, in dB** (we want 7 or more, or a clearly different rhythm):
+
+| File | a Mob's warning | the Bell's warnings | a Rarity | digging, placing | hits, and what the game has | the others here |
+|---|---|---|---|---|---|---|
+| `mob-cloth-strike` | 12.4 `moth-lamp-warning` | 9.0 `bell-slam-warning` | 15.7 `rarity-6-past-midnight` | 4.2 `place-soil-1` | 3.6 `mob-cloth-beaten` | 8.4 `mob-jelly-strike` |
+| `mob-wood-strike` | 8.2 `trundler-warning` | 9.5 `bell-slam-warning` | 16.6 `rarity-3-chiming` | 4.5 `place-timber-2` | 6.5 `hurt` | 7.2 `mob-jelly-strike` |
+| `mob-metal-strike` | 12.0 `button-thief-warning-3` | 10.7 `bell-sweep-warning` | 13.4 `rarity-6-past-midnight` | 8.9 `place-stone-3` | 9.3 `mob-cloth-beaten` | 8.9 `mob-jelly-strike` |
+| `mob-jelly-strike` | 9.2 `trundler-warning` | 10.4 `bell-toll-warning` | 15.4 `rarity-6-past-midnight` | 7.8 `dig-soil-break-3` | 5.8 `hurt` | 7.2 `mob-wood-strike` |
+| `mob-stone-strike` | 8.6 `moth-lamp-warning` | 10.9 `bell-toll-warning` | 12.7 `rarity-6-past-midnight` | 7.4 `dig-stone-break-3` | 7.5 `mob-cloth-beaten` | 9.3 `mob-cloth-strike` |
+| `mob-ice-strike` | 10.1 `moth-lamp-warning` | 9.6 `bell-slam-warning` | 12.6 `rarity-2-ticking` | 6.7 `dig-ore-hit-2` | 9.0 `blade-hit-2` | 11.1 `mob-stone-strike` |
+
+**The Mobs' warnings over it,** in how much of its time each is clearly on top (6 dB, in some third of an octave), while the sounds on the left come again and again. The worst of six starts:
+
+| Over it | trundler | wick-snipper | downpipe | silt-diver | moth-lamp | button-thief |
+|---|---|---|---|---|---|---|
+| cloth strikes | 92% | 100% | 100% | 80% | 92% | 96% |
+| wood strikes | 96% | 100% | 97% | 80% | 100% | 100% |
+| metal strikes | 100% | 100% | 100% | 80% | 100% | 100% |
+| jelly strikes | 100% | 100% | 100% | 80% | 96% | 96% |
+| stone strikes | 100% | 90% | 100% | 100% | 92% | 96% |
+| ice strikes | 100% | 100% | 100% | 100% | 100% | 100% |
+
+**The Bell's warnings over it:** in how much of its time each warning is clearly on top somewhere (6 dB, in some third of an octave).
+
+| Warning | Over the fight's music alone | With this too, in the worst case |
+|---|---|---|
+| `bell-slam-warning` | 100% | 100% (cloth strikes) |
+| `bell-sweep-warning` | 100% | 96% (jelly strikes) |
+| `bell-toll-warning` | 92% | 81% (ice strikes) |
+| `bell-snare-warning` | 86% | 83% (cloth strikes) |
+<!-- end: moves -->
+
+**What we saw in the numbers:**
+
+- **The six blows** are lower and heavier than your own hit on the same Mob, and each is over in a quarter of a second. All stay at least 8 dB from every warning, and they leave all warnings on top.
+- A blow on cloth is near to soil, and one on wood to timber (4 dB). That is meant: a thing sounds like what it is made of.
+- The jelly, stone and ice blows have no Mob in these files yet, so you hear them only alone and in the fight.
 
 <details><summary>The right answers to <i>Guess</i></summary>
 
