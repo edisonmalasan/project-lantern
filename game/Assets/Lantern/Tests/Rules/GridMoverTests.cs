@@ -381,7 +381,18 @@ namespace Lantern.Tests.Rules
         private static readonly WorldRecipe Recipe = WorldRecipe.First;
 
         [Test]
-        public void TenMinutesOfRandomMovesNeverEndInABlockAndNeverPassOne([Values(1, 2)] int seed)
+        public void TenMinutesOfRandomMovesInTheFixedWorld()
+        {
+            SavedWorld feel = FeelWorld.New(Guid.NewGuid(), "Feel");
+            (world, objects) = (feel.World, feel.Objects);
+            mover = new GridMover(world, objects);
+            Body start = Waking.Place(world, objects, new Spot[0], 2 * Half, 2 * Half);
+
+            TenMinutes("the fixed World", new Random(1), start);
+        }
+
+        [Test]
+        public void TenMinutesOfRandomMovesInAMadeWorld([Values(1, 2)] int seed)
         {
             MadeWorld made = WorldMaker.Make((ulong)seed, Recipe);
             world = made.World;
@@ -400,15 +411,31 @@ namespace Lantern.Tests.Rules
                         world[spot] = world[spot].Shaped(Slopes.ShapeAt(world, spot, cutFloors: true));
                 }
 
-            var runner = new Runner(mover, mover.PushedOut(At(start.X + 0.5f, start.Y + Half)));
-            Assert.IsTrue(mover.IsFree(runner.Body), "the start");
+            TenMinutes($"made World {seed}", random, mover.PushedOut(At(start.X + 0.5f, start.Y + Half)));
+        }
+
+        // Ten minutes of running, jumping, dashing and dropping as they come. Every half minute somewhere else, so that
+        // a hole that nobody jumps out of does not keep the rest of the World from being tried.
+        private void TenMinutes(string where, Random random, Body start)
+        {
+            var runner = new Runner(mover, start);
+            Assert.IsTrue(mover.IsFree(start), "the start");
+            var been = new HashSet<(int, int)>();
             float move = 0;
             bool held = false, drop = false;
-            float farthest = 0, worstSplit = 0;
-            long mostSpots = 0, before = mover.SpotsLooked, all = 0;
+            float worstSplit = 0;
+            long mostSpots = 0, all = 0;
             const int Steps = 30000;
             for (int i = 0; i < Steps; i++)
             {
+                if (i % 1500 == 1499)
+                {
+                    Body there;
+                    do
+                        there = At(random.Next(1, world.Width - 1) + 0.5f, random.Next(1, world.Height - 1) + Half);
+                    while (!mover.IsFree(there));
+                    runner = new Runner(mover, there);
+                }
                 if (random.Next(25) == 0)
                     move = random.Next(3) - 1;
                 bool jump = random.Next(30) == 0;
@@ -416,14 +443,14 @@ namespace Lantern.Tests.Rules
                     held = random.Next(4) > 0;
                 drop = random.Next(40) == 0 || drop && random.Next(5) > 0;
 
-                before = mover.SpotsLooked;
+                long before = mover.SpotsLooked;
                 runner.Step(move, jump, held, random.Next(50) == 0, drop);
                 long spots = mover.SpotsLooked - before;
                 all += spots;
                 mostSpots = Math.Max(mostSpots, spots);
 
                 Assert.IsTrue(mover.IsFree(runner.Body), $"step {i}: in a Block at {runner.Body.X}, {runner.Body.Y}");
-                farthest = Math.Max(farthest, Math.Abs(runner.Body.X - start.X));
+                been.Add(((int)runner.Body.X, (int)runner.Body.Y));
 
                 // One long move ends where eight short ones do, so that none goes through what a short one would meet.
                 Body from = runner.Body;
@@ -446,9 +473,9 @@ namespace Lantern.Tests.Rules
                 }
             }
 
-            WorldMessagesTests.Measured($"U2, seed {seed}: {Steps} random steps, {(double)all / Steps:0} Spots looked at in a step on "
-                + $"the whole, {mostSpots} at the most; went {farthest:0} Blocks from the start; long and short moves {worstSplit:0.000} apart at the most");
-            Assert.Greater(farthest, 20, "it got about");
+            WorldMessagesTests.Measured($"U2, {where}: {Steps} random steps, {(double)all / Steps:0} Spots looked at in a step on "
+                + $"the whole, {mostSpots} at the most; was in {been.Count} Spots; long and short moves {worstSplit:0.000} apart at the most");
+            Assert.Greater(been.Count, 300, "it got about");
             Assert.Less((double)all / Steps, 120, "Spots in a step");
         }
 
