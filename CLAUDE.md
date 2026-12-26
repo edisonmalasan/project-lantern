@@ -322,6 +322,14 @@ The rules are in `docs/sandbox/first-lands-mobs.md`. The game does not use them 
 - For a tap on `LooseEnd.Tip`, use `WorldGuest.Pull(ThreadEnd.OnLooseEnd(id), body)`. For a hold use the body as usual. The Host times `MobAct.Spins`. End the attack and let it fall if its ground goes.
 - At `MobAct.WoundPot` the same Mob has a new body. On the Host keep one `WoundPot`, pass its `Step` to `MobsThere.Set` and call `Put` after a pull or push. Draw the hop with `Hop.Of` while `AimX` is nonzero. On `WorldGuest.PotLanded` move a standing player on their own PC by `WoundPot.Push`, stopping at a wall.
 
+### The Pin organ
+
+The first trap of step 3 (#97; `docs/sandbox/step-3-numbers.md`, 3C), so far alone in `Lantern/Rules`: nothing calls it, and no World has one.
+
+- Only on the Host: one `PinOrgan` for each, given its Spot and which way it faces. Call `Passes` in every step with a `TrapBody` for all that is near: where it was and where it is, for somebody new or put somewhere the same place twice. A player is told by their character's id.
+- A pin's `Hits` damage is final, with Armour and the cap of 60 hundredths in it: do not take Armour off again. The second in which nothing hurts stays the Host's.
+- `Save` gives all that a save keeps; give it to the constructor again. `PinAt` is for the picture.
+
 ### Rooms
 
 `docs/sandbox/ticket-rooms.md`. In `Lantern/Rules`; the game does not use it yet.

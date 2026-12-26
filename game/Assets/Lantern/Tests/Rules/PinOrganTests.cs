@@ -267,6 +267,7 @@ namespace Lantern.Tests.Rules
         public void ThePinsReachTwelveBlocks(float x, int hits, string why) =>
             Assert.AreEqual(hits, Hits(Burst(Organ(), Cellar(), Player(Ada, x))).Count, why);
 
+        [TestCase(-1, 0)]
         [TestCase(1, 1)]
         [TestCase(1.9f, 1)]
         [TestCase(2, 0)]
@@ -363,6 +364,40 @@ namespace Lantern.Tests.Rules
         {
             var news = Burst(Organ(), Cellar(), Player(Ada, 9.5f, full: full, armour: armour));
             Assert.AreEqual(damage, Hits(news).Single().Damage);
+        }
+
+        [Test]
+        public void AFrailMobTakesAllOfItAndArmourPointsAreNotItsOwn()
+        {
+            var news = Burst(Organ(), Cellar(),
+                new TrapBody(TrapBodyKind.Mob, Ada, Stands(9.5f), Stands(9.5f), fullHealth: 30, armourPoints: 30));
+            Assert.AreEqual(21, Hits(news).Single().Damage);
+        }
+
+        [Test]
+        public void NothingHappensWhileNoTimePasses()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            Assert.IsEmpty(Pass(organ, world, 0, Moves(TrapBodyKind.Player, 10, 6.5f)));
+            SetOff(organ, world);
+            Pass(organ, world, 0.65);
+            Assert.IsEmpty(Pass(organ, world, 0, Player(Ada, 9.5f)));
+            Assert.AreEqual(5.8f, organ.PinAt(0).Value, 0.01f);
+        }
+
+        // The game gives its steps as floats, which add up to a hair less than the time.
+        [Test]
+        public void ShortStepsBringThePinsOnTime()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            var fired = new List<int>();
+            for (int step = 1; step <= 50; step++)
+                if (Count(Pass(organ, world, 0.02f), PinNews.Fires) == 1)
+                    fired.Add(step);
+            CollectionAssert.AreEqual(new[] { 30, 35, 40, 45, 50 }, fired);
         }
 
         [Test]
