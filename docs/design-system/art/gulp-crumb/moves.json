@@ -578,10 +578,10 @@
     "beats": 5,
     "loose": 0.5
    },
-   "flatter": [
-    0.06,
-    0.1
-   ],
+   "flatter": {
+    "wide": 0.18,
+    "low": 0.28
+   },
    "blend": 0.05,
    "gate": {
     "shuts": 0.35,
@@ -601,8 +601,14 @@
    "beaten": {
     "falls": 0.22,
     "swings": 34,
-    "drops": 7
+    "drops": 7,
+    "sinks": 0.25,
+    "fades": 1.2,
+    "blades": 5
    },
+   "beatenHold": 6,
+   "beatenFade": 2,
+   "lampFade": 1.5,
    "lamp": {
     "reach": 4
    }

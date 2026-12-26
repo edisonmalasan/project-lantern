@@ -2,7 +2,7 @@
  "name": "crumb",
  "pixelsPerUnit": 200,
  "width": 512,
- "height": 332,
+ "height": 192,
  "rig": {
   "neck": [
    -0.0363,
@@ -30,55 +30,55 @@
    "name": "head",
    "x": 6,
    "y": 6,
-   "width": 140,
-   "height": 142,
-   "hingeX": 84.81,
-   "hingeY": 123.22
+   "width": 141,
+   "height": 132,
+   "hingeX": 85.81,
+   "hingeY": 124.22
   },
   {
    "name": "body",
-   "x": 152,
+   "x": 153,
    "y": 6,
-   "width": 140,
-   "height": 270,
-   "hingeX": 92.06,
-   "hingeY": 268.53
+   "width": 120,
+   "height": 127,
+   "hingeX": 72.06,
+   "hingeY": 147.53
   },
   {
    "name": "shoeA",
-   "x": 298,
+   "x": 279,
    "y": 6,
-   "width": 54,
-   "height": 36,
-   "hingeX": 26.79,
-   "hingeY": 34.84
+   "width": 50,
+   "height": 37,
+   "hingeX": 25.79,
+   "hingeY": 35.84
   },
   {
    "name": "shoeB",
-   "x": 358,
+   "x": 335,
    "y": 6,
-   "width": 55,
-   "height": 36,
+   "width": 54,
+   "height": 37,
    "hingeX": 27.05,
-   "hingeY": 34.84
+   "hingeY": 35.84
   },
   {
    "name": "arm",
-   "x": 419,
+   "x": 395,
    "y": 6,
-   "width": 71,
+   "width": 72,
    "height": 30,
-   "hingeX": 9.4,
+   "hingeX": 10.4,
    "hingeY": 14.08
   },
   {
    "name": "bun",
    "x": 6,
-   "y": 282,
-   "width": 62,
-   "height": 41,
-   "hingeX": 30.87,
-   "hingeY": 39.22
+   "y": 144,
+   "width": 63,
+   "height": 42,
+   "hingeX": 31.87,
+   "hingeY": 40.22
   }
  ]
 }

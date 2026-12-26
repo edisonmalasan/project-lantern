@@ -19,8 +19,11 @@ function sized({ q, at }, sx, sy = sx) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = (y * w + x) * 4; for (let v = 0; v < ny; v++) for (let u = 0; u < nx; u++) { q.at((x - 1 + (u + .5) / nx) / sx, (y - 1 + (v + .5) / ny) / sy, c); for (let k = 0; k < 4; k++) to.p[o + k] += c[k] / nx / ny; } }
   return { q: to, at: [at[0] * sx + 1, at[1] * sy + 1] };
 }
+/** Without its empty edges; the hinge may then lie outside. */
+function trimmed({ q, at }) { let l = q.w, t = q.h, r = 0, b = 0; for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) if (q.p[(y * q.w + x) * 4 + 3] > .002) { l = Math.min(l, x); r = Math.max(r, x + 1); t = Math.min(t, y); b = Math.max(b, y + 1); } return piece({ q }, [l - 1, t - 1, r + 1, b + 1], at); }
 /** Rows of parts, 6 pixels of air round each, as in Resources/Figures. y is counted from the top. */
-function pack(name, parts, wide, more = {}) {
+function pack(name, all, wide, more = {}) {
+  const parts = Object.fromEntries(Object.entries(all).map(([n, p]) => [n, trimmed(p)]));
   let x = 6, y = 6, row = 0; const list = []; for (const [n, p] of Object.entries(parts)) { if (x + p.q.w + 6 > wide) { x = 6; y += row + 6; row = 0; } list.push({ name: n, x, y, width: p.q.w, height: p.q.h, hingeX: +p.at[0].toFixed(2), hingeY: +p.at[1].toFixed(2) }); x += p.q.w + 6; row = Math.max(row, p.q.h); }
   const sheet = new Picture(wide, Math.ceil((y + row + 6) / 4) * 4); for (const l of list) { const { q } = parts[l.name]; for (let v = 0; v < q.h; v++) sheet.p.set(q.p.subarray(v * q.w * 4, (v + 1) * q.w * 4), ((l.y + v) * wide + l.x) * 4); }
   mkdirSync(to, { recursive: true }); writePng(join(to, name + '.png'), sheet.bytes()); writeFileSync(join(to, name + '.json'), JSON.stringify({ name, pixelsPerUnit: PER, width: wide, height: sheet.h, ...more, parts: list }, null, 1) + '\n'); console.log(name, wide, 'x', sheet.h, (wide * sheet.h * 16 / 3 / 1048576).toFixed(1), 'MB in memory, uncompressed with the smaller copies;', list.length, 'parts');
@@ -35,10 +38,11 @@ const S = PER / 77;
     const j = out.jelly.q, w = j.w + 40, h = j.h + 50, X = 20, Y = 20, full = new Picture(w, h), raw = cut('jelly'), hard = sized(raw, 103 * S / 920, 72 * S / 313).q; for (let y = 0; y < j.h; y++) for (let x = 0; x < j.w; x++) { const A = hard.p[(y * j.w + x) * 4 + 3]; for (let k = 0; k < 4; k++) full.p[((y + Y) * w + x + X) * 4 + k] = A; }
     const D = new Float32Array(w * h).fill(1e6), near = (i, k, c) => { if (D[k] + c < D[i]) D[i] = D[k] + c; }; for (let i = 0; i < w * h; i++) if (full.p[i * 4 + 3] < .5) D[i] = 0;
     for (let y = 1; y < h; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; near(i, i - 1, 1); near(i, i - w, 1); near(i, i - w - 1, 1.414); near(i, i - w + 1, 1.414); } for (let y = h - 2; y >= 0; y--) for (let x = w - 2; x > 0; x--) { const i = y * w + x; near(i, i + 1, 1); near(i, i + w, 1); near(i, i + w + 1, 1.414); near(i, i + w - 1, 1.414); }
-    const rim = new Picture(w, h), pale = new Picture(w, h), under = new Picture(w, h), foot = Y + out.jelly.at[1], set = (q, i, a) => { for (let k = 0; k < 4; k++) q.p[i * 4 + k] = Math.max(q.p[i * 4 + k], a); };
+    const rim = new Picture(w, h), pale = new Picture(w, h), under = new Picture(w, h), underPale = new Picture(w, h), underInk = new Picture(w, h), foot = Y + out.jelly.at[1], set = (q, i, a) => { for (let k = 0; k < 4; k++) q.p[i * 4 + k] = Math.max(q.p[i * 4 + k], a); };
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, d = D[i], band = smooth(4, 6, d) * smooth(19, 16.5, d); if (band) set(rim, i, band); const line = smooth(17.5, 19, d) * smooth(23, 21.5, d); if (line) set(pale, i, line);
-      const low = smooth(foot - 46, foot - 34, y); if (band * low) set(under, i, band * low); const cx = x - X - out.jelly.at[0], t = Math.abs(cx) < 104 ? 17 * (1 - Math.abs(((cx + 1000 * 23) % 23) / 23 - .5) * 2) : 0, v = y - (foot - 5); if (v >= 0 && v < t + 1) set(under, i, clamp(t - v + .5)); }
-    const at = [X + out.jelly.at[0], foot]; out.rim = { q: rim, at }; out.pale = { q: pale, at }; out.under = { q: under, at };
+      const low = smooth(foot - 46, foot - 34, y); if (band * low) set(under, i, band * low); if (line * low) set(underPale, i, line * low); const cx = x - X - out.jelly.at[0], t = Math.abs(cx) < 104 ? 17 * (1 - Math.abs(((cx + 1000 * 23) % 23) / 23 - .5) * 2) : 0, v = y - (foot - 5); if (v >= 0 && v < t + 1) set(under, i, clamp(t - v + .5)); }
+    { const c = real('#0b111b'), R = 4; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let a = 0; for (let v = -R - 1; v <= R + 1; v++) for (let u = -R - 1; u <= R + 1; u++) { const X2 = x + u, Y2 = y + v; if (X2 < 0 || Y2 < 0 || X2 >= w || Y2 >= h) continue; a = Math.max(a, under.p[(Y2 * w + X2) * 4 + 3] * clamp(R + 1 - Math.hypot(u, v))); } const i = (y * w + x) * 4; for (let k = 0; k < 3; k++) underInk.p[i + k] = c[k] * a; underInk.p[i + 3] = a; } } // Dark round the red, so that it holds on bright grass, on snow and in grey.
+    const at = [X + out.jelly.at[0], foot]; out.rim = { q: rim, at }; out.pale = { q: pale, at }; out.underInk = { q: underInk, at }; out.under = { q: under, at }; out.underPale = { q: underPale, at };
     const glow = soft(copy(rim), 7); out.glow = { q: glow, at }; }
   out.eyeA = whole('eyeA', 5.5 / 77, 8 / 77); out.eyeB = whole('eyeB', 5 / 77, 7 / 77);
   out.flowers = whole('flowers', .96, .89); out.wall = whole('wall', .92, .90); out.hive = whole('hive', .93, .94); out.lamp = whole('lamp', .65, .99); out.bag = whole('bag', .86, .94);

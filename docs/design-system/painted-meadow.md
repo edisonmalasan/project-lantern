@@ -309,10 +309,10 @@ Sheets with boxes and pivots are in [art/meadow-cuts](art/meadow-cuts), made by 
 | middle hills | 1488 × 724 | 5.5 MB | 5.5 MB |
 | trees and hedges | 1496 × 768 | 5.8 MB | 4.1 MB |
 | mill | 1168 × 680 | 4.0 MB | 0.1 MB |
-| Gulp, its moving parts | 1024 × 712 | 3.7 MB | 3.7 MB |
-| Crumb, moving parts | 512 × 332 | 0.9 MB | 0.9 MB |
+| Gulp, its moving parts | 1024 × 704 | 3.7 MB | 3.7 MB |
+| Crumb, moving parts | 512 × 192 | 0.5 MB | 0.5 MB |
 | earth, stone | 1160 × 1160 each | 13.6 MB | 13.6 MB |
-| **Together** | | **80.1 MB** | **63.2 MB**, about 16 compressed |
+| **Together** | | **79.7 MB** | **62.8 MB**, about 16 compressed |
 
 ### Open questions
 

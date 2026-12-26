@@ -1,8 +1,8 @@
 # The painted Gulp and Crumb in motion
 
-By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for Crumb; PASS for Gulp with two small data/part adjustments (`flatter` by lost-health share, and an ink + pale line on `under`).** Nothing here has run in Unity. No painting was changed: the parts are cut by script from [the repaints](painted-first-minutes.md).
+By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for Crumb; PASS for Gulp with two small data/part adjustments (`flatter` by lost-health share, and an ink + pale line on `under`).** Both are in since then, and so is the end of what lies there. Nothing here has run in Unity. No painting was changed: the parts are cut by script from [the repaints](painted-first-minutes.md).
 
-**Films:** [the Gulp, 36 s](pictures/gulp-painted.mp4) and [Crumb, 25 s](pictures/crumb-painted.mp4). The name of each move stands below the picture. The plain stage, the grey player and Crumb's lamp and room are stand-ins.
+**Films:** [the Gulp, 45 s](pictures/gulp-painted.mp4) and [Crumb, 25 s](pictures/crumb-painted.mp4). The name of each move stands below the picture. The plain stage, the grey player and Crumb's lamp and room are stand-ins.
 
 ![Each move of the Gulp](pictures/gulp-moves-painted.png)
 
@@ -12,8 +12,8 @@ By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for C
 
 | File | What it is |
 |---|---|
-| [gulp.png](art/gulp-crumb/gulp.png), [gulp.json](art/gulp-crumb/gulp.json) | 15 parts, 1024 × 712, in the form of the players' parts: box, hinge, 200 pixels for a Block |
-| [crumb.png](art/gulp-crumb/crumb.png), [crumb.json](art/gulp-crumb/crumb.json) | 6 parts, 512 × 332, and in `rig` the places where they join |
+| [gulp.png](art/gulp-crumb/gulp.png), [gulp.json](art/gulp-crumb/gulp.json) | 17 parts, 1024 × 704, in the form of the players' parts: box, hinge, 200 pixels for a Block. A hinge may lie outside its box |
+| [crumb.png](art/gulp-crumb/crumb.png), [crumb.json](art/gulp-crumb/crumb.json) | 6 parts, 512 × 192, and in `rig` the places where they join |
 | [moves.json](art/gulp-crumb/moves.json) | All keys, times, places and feel numbers of both. Blocks, seconds, degrees clockwise, for a figure that looks to the right |
 | [motion.mjs](art/gulp-crumb/motion.mjs) | Where those numbers are written, and two small puppets that play them. To be carried over to C# |
 
@@ -25,7 +25,7 @@ Both sheets have sides that are multiples of 4, for BC7. A part is only moved, t
 
 ## The Gulp
 
-Order, back to front: `glow`, `jelly`, `rim`, `pale`, eyes, what it ate, `under`. `glow`, `rim`, `pale` and `under` are white: the game gives the first two and the last the danger's red.
+Order, back to front: `glow`, `jelly`, `rim`, `pale`, eyes, what it ate, `underInk`, `under`, `underPale`. `glow`, `rim` and `under` are white and get the danger's red from the game. `pale` and `underPale` are the light lines in the red, `underInk` is the dark round it and keeps its own colour.
 
 | Move | Seconds | When | From the rules |
 |---|---|---|---|
@@ -41,8 +41,9 @@ Order, back to front: `glow`, `jelly`, `rim`, `pale`, eyes, what it ate, `under`
 | `beaten` | 0.22 | Beaten. What it ate falls to the ground and stays | |
 
 - **The warning** shows the whole edge in red, with a pale line inside it that beats, and the Gulp goes flat. So colour is not the only sign.
-- **The leap** has no red on the way up. From the highest point on its underside is red with teeth, until it has landed: it hurts only then. I took the red of the Slam, because it comes from above.
-- **Hits stay visible:** each makes it 10% lower and 6% wider for good.
+- **The leap** has no red on the way up. From the highest point on its underside is red with teeth, until it has landed: it hurts only then. It is the red of the Slam, because it comes from above. A dark outline and a pale line inside hold it [on bright grass, dark grass, snow and at night, and in grey](pictures/gulp-red-edge.png).
+- **Hits stay visible:** it gets lower and wider for good with the share of its health that is lost, `1 - health / most`: at most 28% lower and 18% wider (`flatter`).
+- **What it leaves behind** lies there for 6 s (`beatenHold`), then sinks 0.25 of a Block in 2 s (`beatenFade`) and is clear over the last 1.2 s. Draw nothing of it below the line of the ground. Meanwhile five blades of grass spring up over its foot, drawn by code on each PC. A lamp post's light is out after 1.5 s (`lampFade`).
 - **What it ate** follows on a spring, half a beat late.
 - **Eyes** (`eyes` in the data): each wanders by itself when calm, both go to the front when it is cross, they circle in the rest, and the shy one looks back.
 
@@ -88,6 +89,8 @@ Order, back to front: `arm`, `shoeA`, `shoeB`, `body`, `head`, `bun`.
 - In the pocket Crumb stays within one Block: at most 37.0 pixels to the left and 38.0 to the right of 38.5, also while knocking.
 - A shoe on the ground slides 0 Blocks.
 - Every round closes. The edge glows only in the warning, the underside only on the way down.
+- With all its health lost the Gulp would still be 0.72 of its height. The stone one after 4 hits is at 0.78, far above its own warning.
+- What it leaves behind has no light after 1.5 s, lies still until 6 s and is gone at 8 s.
 - Nearest to a danger's colour: Gulp 11.3, Crumb 13.4. The limit is 8.
 
 **Not checked:** how it looks in Unity, with several at once, and at 60 pictures a second.

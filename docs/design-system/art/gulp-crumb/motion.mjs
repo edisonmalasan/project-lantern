@@ -32,11 +32,12 @@ export const GULP = {
     wind: 1.6, most: 16,                             // Degrees it leans back for each Block a second across, and never more.
     kick: { hurtAhead: -210, hurtBehind: 210, hurtAbove: 60, blocked: 0, ground: 40, rest: 120, beaten: 90 }, // A push on its turn, in degrees a second, when the move begins.
     eyes: { beats: 5, loose: .5 },
-    flatter: [.06, .10],                             // Each hit makes it this much wider and this much lower, for good: jelly runs out.
+    flatter: { wide: .18, low: .28 },                // With all its health lost it would be this much wider and lower; with half of it lost, half as much. For good: jelly runs out.
     blend: .05,                                      // Seconds from one move into the next.
     gate: { shuts: .35, goesOver: .12, high: .35, opens: .22, rattle: 9, rattles: 26, rattleFor: .25 },
     hive: { warning: .6, apart: .2, shakes: 14, shake: 4.5 },
-    beaten: { falls: .22, swings: 34, drops: 7 },
+    beaten: { falls: .22, swings: 34, drops: 7, sinks: .25, fades: 1.2, blades: 5 }, // What it ate falls, lies there, sinks this far into the ground while grass springs up over it, and is clear over the last seconds.
+    beatenHold: 6, beatenFade: 2, lampFade: 1.5,     // Seconds since it was beaten: until it sinks, how long that takes, and how long a lamp post's light still lasts.
     lamp: { reach: 4 }
   },
   // Offsets of the two eyes in Blocks, their height and their width. wander and dizzy go round by themselves, each eye at its own pace.
@@ -45,15 +46,16 @@ export const GULP = {
 const byName = list => Object.fromEntries(list.moves.map(m => [m.name, m]));
 export class GulpPuppet {
   /** ate: flowers, gate, wall, hive, lamp or bag. guards: the side of its gate, 1 is right. */
-  constructor(ate, { faces = 1, guards = faces } = {}) { Object.assign(this, { ate, faces, guards, hits: 0, time: 0, since: 0, turning: 0, shut: 0, over: null, rattled: 9, buzzed: 9, gone: false, look: null, now: byName(GULP).calm, seconds: 1.8, was: null, moves: byName(GULP) }); const [x, y] = GULP.places.garden[ate]; this.g = { y: { at: y, speed: 0 }, turn: { at: 0, speed: 0 } }; this.home = [x, y]; this.e = [0, 1].map(() => ({ x: { at: 0, speed: 0 }, y: { at: 0, speed: 0 }, high: 1, wide: 1 })); }
+  constructor(ate, { faces = 1, guards = faces } = {}) { Object.assign(this, { ate, faces, guards, lost: 0, time: 0, since: 0, turning: 0, shut: 0, over: null, rattled: 9, buzzed: 9, gone: false, look: null, now: byName(GULP).calm, seconds: 1.8, was: null, moves: byName(GULP) }); const [x, y] = GULP.places.garden[ate]; this.g = { y: { at: y, speed: 0 }, turn: { at: 0, speed: 0 } }; this.home = [x, y]; this.e = [0, 1].map(() => ({ x: { at: 0, speed: 0 }, y: { at: 0, speed: 0 }, high: 1, wide: 1 })); }
   /** seconds: how long the flight takes, for air and leap. look: other eyes than the move's own. */
   play(name, { seconds, look = null } = {}) { this.was = this.body(); this.now = this.moves[name]; this.since = 0; this.seconds = seconds ?? this.now.seconds; this.look = look; const k = GULP.feel.kick[name]; if (k) this.g.turn.speed += k * (name.startsWith('hurt') || name === 'rest' ? 1 : this.guards * this.faces); }
-  hurt(side) { this.hits++; this.play({ ahead: 'hurtAhead', behind: 'hurtBehind', above: 'hurtAbove' }[side]); if (this.ate === 'hive') this.buzzed = 0; }
+  /** lost: how much of its health is gone after this hit, from 0 to 1. */
+  hurt(side, lost) { this.lost = clamp(lost); this.play({ ahead: 'hurtAhead', behind: 'hurtBehind', above: 'hurtAbove' }[side]); if (this.ate === 'hive') this.buzzed = 0; }
   blocked() { this.play('blocked'); this.rattled = 0; }
   body() { const m = this.now, p = pose(m, m.share ? this.since / this.seconds : this.since), F = GULP.feel, k = this.was ? clamp(this.since / F.blend) : 1, q = k < 1 ? { ...between(this.was, p, ease(k)), rim: p.rim, under: p.under } : p; return q; }
   /** ahead: Blocks a second towards where it faces. up: upwards. turning: how long its gate has been turning (GardenGate), 0 if it is not. */
   update(dt, { ahead = 0, turning = 0, guards = this.guards } = {}) {
-    this.time += dt; this.since += dt; this.rattled += dt; this.buzzed += dt; const F = GULP.feel, b = this.body(), flat = 1 - F.flatter[1] * this.hits;
+    this.time += dt; this.since += dt; this.rattled += dt; this.buzzed += dt; const F = GULP.feel, b = this.body(), flat = 1 - F.flatter.low * this.lost;
     spring(this.g.y, this.home[1] * b.high * flat, F.follow.beats, F.follow.loose, dt); spring(this.g.turn, clamp(-ahead * F.wind, -F.most, F.most), F.follow.beats, F.follow.loose, dt);
     const L = GULP.eyes[this.look ?? this.now.eyes]; this.e.forEach((e, i) => { const [x, y] = L.at ?? L.far.map((far, k) => far * Math.sin(TAU * this.time * L.beats[i][k] + k * 1.6 + i)); spring(e.x, x, F.eyes.beats, F.eyes.loose, dt); spring(e.y, y, F.eyes.beats, F.eyes.loose, dt); e.high += (L.high - e.high) * Math.min(1, dt * 18); e.wide += (L.wide - e.wide) * Math.min(1, dt * 18); });
     // The gate: it shuts against its tall post, which stays on the old side as long as that side still guards. Then it goes over, and opens again.
@@ -62,16 +64,18 @@ export class GulpPuppet {
   }
   /** What is to be drawn, from back to front: part, place, turn, size, and how much of it. All of it turns round the foot by `turn`. */
   parts() {
-    const b = this.body(), F = GULP.feel, P = GULP.places, flat = 1 - F.flatter[1] * this.hits, broad = 1 + F.flatter[0] * this.hits, w = b.wide * broad, h = b.high * flat, list = [], add = (part, x, y, more = {}) => list.push({ part, x, y, turn: 0, wide: 1, high: 1, much: 1, ...more });
+    const b = this.body(), F = GULP.feel, P = GULP.places, flat = 1 - F.flatter.low * this.lost, broad = 1 + F.flatter.wide * this.lost, w = b.wide * broad, h = b.high * flat, list = [], add = (part, x, y, more = {}) => list.push({ part, x, y, turn: 0, wide: 1, high: 1, much: 1, ...more });
     if (this.now.name === 'beaten' && this.since >= this.now.seconds) this.gone = true;
     if (!this.gone) { if (b.rim) add('glow', 0, 0, { wide: w, high: h, much: b.rim * .8, danger: true }); add('jelly', 0, 0, { wide: w, high: h }); if (b.rim) { add('rim', 0, 0, { wide: w, high: h, much: b.rim, danger: true }); add('pale', 0, 0, { wide: w, high: h, much: b.rim * (.55 + .45 * Math.cos(TAU * this.since / .15)) }); } }
     if (!this.gone) for (const [i, n] of ['eyeA', 'eyeB'].entries()) { const e = this.e[i], [x, y] = P[n]; add(n, (x + e.x.at) * w, (y + e.y.at) * h, { high: e.high, wide: e.wide }); }
-    const left = this.gone || this.now.name === 'beaten', x = this.home[0] * (left ? 1 : w), y = left ? this.g.y.at * clamp(1 - this.since / F.beaten.falls) : this.g.y.at, buzz = this.buzzed < F.hive.warning + 2 * F.hive.apart ? F.hive.shake * Math.sin(TAU * F.hive.shakes * this.buzzed) : 0, turn = (left ? this.g.turn.at * clamp(1 - this.since / .3) : this.g.turn.at) + (this.ate === 'hive' ? buzz : 0);
+    const left = this.gone || this.now.name === 'beaten', end = left ? this.since - F.beatenHold : -1, sunk = F.beaten.sinks * ease(end / F.beatenFade), seen = left ? clamp((F.beatenFade - end) / F.beaten.fades) : 1, x = this.home[0] * (left ? 1 : w), y = left ? this.g.y.at * clamp(1 - this.since / F.beaten.falls) : this.g.y.at, buzz = this.buzzed < F.hive.warning + 2 * F.hive.apart ? F.hive.shake * Math.sin(TAU * F.hive.shakes * this.buzzed) : 0, turn = (left ? this.g.turn.at * clamp(1 - this.since / .3) : this.g.turn.at) + (this.ate === 'hive' ? buzz : 0);
     if (this.ate !== 'gate') add(this.ate, x, y, { turn });
     else { const s = this.guards * this.faces, r = this.rattled < F.gate.rattleFor ? F.gate.rattle * Math.sin(TAU * F.gate.rattles * this.rattled) * (1 - this.rattled / F.gate.rattleFor) : 0, k = this.over === null ? 1 : ease(this.over / F.gate.goesOver), across = 2 * k - 1, up = this.over === null ? 0 : F.gate.high * Math.sin(Math.PI * k), swing = left ? .5 + .5 * Math.cos(this.since * 5) * Math.exp(-this.since * .9) : 1 - ease(this.shut) * .92, t = turn * Math.PI / 180, at = X => [x + s * X * Math.cos(t) * 1, y + up - s * X * Math.sin(t)];
       const m = P.gateMiddles, post = m.post * across - (m.post - P.gatePost), end = left ? 0 : mix(0, (m.post - m.shut) * across - m.short, ease(this.shut)), [a, c] = at(end), [d, f] = at(post); add('short', a, c, { turn, wide: s }); add('leaf', d, f, { turn, wide: s * Math.max(.06, swing) }); add('post', d, f, { turn: turn + r, wide: s }); }
-    if (!this.gone) { if (b.under) add('under', 0, 0, { wide: w, high: h, much: b.under, danger: true }); }
-    return { turn: b.turn, faces: this.faces, list };
+    if (!this.gone) { if (b.under) for (const n of ['underInk', 'under', 'underPale']) add(n, 0, 0, { wide: w, high: h, much: b.under, danger: n === 'under' }); }
+    for (const l of list) if (['short', 'leaf', 'post', this.ate].includes(l.part)) { l.y -= sunk; l.much *= seen; }
+    // ground: nothing is drawn below it. grass: how far the blades over what it left behind have come up; they are drawn by code. light: what is left of a lamp post's.
+    return { turn: b.turn, faces: this.faces, list: seen > 0 ? list : [], ground: left, grass: end > 0 ? Math.sin(Math.PI * .5 * clamp(end / .5)) * (1 - ease((end - F.beatenFade + .7) / .7)) : 0, light: left ? clamp(1 - this.since / F.lampFade) : 1 };
   }
 }
 
