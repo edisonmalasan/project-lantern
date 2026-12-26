@@ -1,0 +1,224 @@
+{
+ "name": "hill-ram",
+ "pixelsPerUnit": 160,
+ "width": 1024,
+ "height": 420,
+ "parts": [
+  {
+   "name": "trunk",
+   "x": 8,
+   "y": 8,
+   "width": 175,
+   "height": 208,
+   "hingeX": 49.99,
+   "hingeY": 178.73
+  },
+  {
+   "name": "collar",
+   "x": 191,
+   "y": 8,
+   "width": 166,
+   "height": 180,
+   "hingeX": 83,
+   "hingeY": 76.92
+  },
+  {
+   "name": "body",
+   "x": 365,
+   "y": 8,
+   "width": 374,
+   "height": 179,
+   "hingeX": 187,
+   "hingeY": 121.13
+  },
+  {
+   "name": "horn",
+   "x": 747,
+   "y": 8,
+   "width": 165,
+   "height": 158,
+   "hingeX": 38.51,
+   "hingeY": 130.64
+  },
+  {
+   "name": "head",
+   "x": 8,
+   "y": 224,
+   "width": 205,
+   "height": 109,
+   "hingeX": 84.87,
+   "hingeY": 65.7
+  },
+  {
+   "name": "fringe",
+   "x": 221,
+   "y": 224,
+   "width": 102,
+   "height": 74,
+   "hingeX": 50.17,
+   "hingeY": 13.46
+  },
+  {
+   "name": "leaves-1",
+   "x": 331,
+   "y": 224,
+   "width": 158,
+   "height": 74,
+   "hingeX": 101.23,
+   "hingeY": 45.61
+  },
+  {
+   "name": "sod-2",
+   "x": 497,
+   "y": 224,
+   "width": 123,
+   "height": 73,
+   "hingeX": 61.5,
+   "hingeY": 36.46
+  },
+  {
+   "name": "sod-1",
+   "x": 628,
+   "y": 224,
+   "width": 113,
+   "height": 72,
+   "hingeX": 56.5,
+   "hingeY": 35.5
+  },
+  {
+   "name": "back-lower",
+   "x": 749,
+   "y": 224,
+   "width": 66,
+   "height": 70,
+   "hingeX": 33.08,
+   "hingeY": 19.24
+  },
+  {
+   "name": "front-lower",
+   "x": 823,
+   "y": 224,
+   "width": 66,
+   "height": 70,
+   "hingeX": 33.08,
+   "hingeY": 19.24
+  },
+  {
+   "name": "back-upper",
+   "x": 897,
+   "y": 224,
+   "width": 62,
+   "height": 69,
+   "hingeX": 31.54,
+   "hingeY": 18.72
+  },
+  {
+   "name": "front-upper",
+   "x": 8,
+   "y": 341,
+   "width": 61,
+   "height": 69,
+   "hingeX": 30.52,
+   "hingeY": 18.72
+  },
+  {
+   "name": "tail",
+   "x": 77,
+   "y": 341,
+   "width": 91,
+   "height": 68,
+   "hingeX": 78.72,
+   "hingeY": 50.52
+  },
+  {
+   "name": "bench",
+   "x": 176,
+   "y": 341,
+   "width": 70,
+   "height": 61,
+   "hingeX": 33.49,
+   "hingeY": 51.95
+  },
+  {
+   "name": "leaves-2",
+   "x": 254,
+   "y": 341,
+   "width": 142,
+   "height": 57,
+   "hingeX": 87.12,
+   "hingeY": 32.79
+  },
+  {
+   "name": "daisy",
+   "x": 404,
+   "y": 341,
+   "width": 34,
+   "height": 52,
+   "hingeX": 16.92,
+   "hingeY": 44.62
+  },
+  {
+   "name": "nest",
+   "x": 446,
+   "y": 341,
+   "width": 64,
+   "height": 50,
+   "hingeX": 31.04,
+   "hingeY": 39.73
+  },
+  {
+   "name": "acorn",
+   "x": 518,
+   "y": 341,
+   "width": 30,
+   "height": 49,
+   "hingeX": 17.89,
+   "hingeY": 6.81
+  },
+  {
+   "name": "leaves-3",
+   "x": 556,
+   "y": 341,
+   "width": 106,
+   "height": 47,
+   "hingeX": 57.88,
+   "hingeY": 28.2
+  },
+  {
+   "name": "bird-wings-up",
+   "x": 670,
+   "y": 341,
+   "width": 44,
+   "height": 40,
+   "hingeX": 24.1,
+   "hingeY": 25.64
+  },
+  {
+   "name": "bird-wings-down",
+   "x": 722,
+   "y": 341,
+   "width": 45,
+   "height": 39,
+   "hingeX": 22.56,
+   "hingeY": 18.97
+  },
+  {
+   "name": "bird-sits",
+   "x": 775,
+   "y": 341,
+   "width": 45,
+   "height": 31,
+   "hingeX": 23.1,
+   "hingeY": 24.67
+  },
+  {
+   "name": "eye",
+   "x": 828,
+   "y": 341,
+   "width": 25,
+   "height": 26,
+   "hingeX": 12.57,
+   "hingeY": 12.71
+  }
+ ]
+}

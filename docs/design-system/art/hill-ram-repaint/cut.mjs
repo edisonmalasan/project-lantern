@@ -6,7 +6,8 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Picture, cut, alone, lay, move } from '../../tools/painted.mjs';
 import { colours, brown } from '../../tools/hill-ram.mjs';
-import { writePng, toLinear, fromLinear } from '../../tools/sheet.mjs';
+import { coolWarm, minDanger66 } from '../../tools/painted-light.mjs';
+import { writePng } from '../../tools/sheet.mjs';
 
 const path = name => fileURLToPath(new URL(name, import.meta.url));
 
@@ -34,62 +35,6 @@ const SHEETS = {
     }
   }
 };
-
-function coolWarm(q, amount) {
-  if (!amount) return;
-  for (let i = 0; i < q.p.length; i += 4) {
-    if (q.p[i + 3] <= 0) continue;
-    const r = q.p[i], g = q.p[i + 1], b = q.p[i + 2];
-    if (r <= g || g <= b) continue;
-    const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    for (let k = 0; k < 3; k++) q.p[i + k] += amount * (y - q.p[i + k]);
-  }
-}
-
-function rgbToOklab(r, g, b) {
-  const R = toLinear(r / 255), G = toLinear(g / 255), B = toLinear(b / 255);
-  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
-  const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
-  const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
-  return [
-    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
-  ];
-}
-const DANGERS = {
-  slam: rgbToOklab(0xf3, 0x44, 0x3b),
-  sweep: rgbToOklab(0xe9, 0x50, 0xb1),
-  toll: rgbToOklab(0xc3, 0x90, 0xff),
-  snare: rgbToOklab(0xfe, 0x7d, 0x1d)
-};
-const lights = [];
-for (let d = 0; d <= 10; d++) for (let l = 0; l <= 5; l++) {
-  if (!d && !l) continue;
-  lights.push([Math.min(1.2, d / 10 + l / 5 * 1.12), Math.min(1.2, d / 10 + l / 5 * 0.86), Math.min(1.2, d / 10 + l / 5 * 0.52)]);
-}
-function minDanger66(pic) {
-  const bytes = pic.bytes().data;
-  let best = 999, of = '', brightEdge = 0;
-  for (let i = 0; i < bytes.length; i += 4) {
-    const a = bytes[i + 3];
-    if (a > 10 && a < 180 && (bytes[i] + bytes[i + 1] + bytes[i + 2]) / 3 > 180) brightEdge++;
-    if (a < 128) continue;
-    const rl = toLinear(bytes[i] / 255), gl = toLinear(bytes[i + 1] / 255), bl = toLinear(bytes[i + 2] / 255);
-    for (const [lr, lg, lb] of lights) {
-      const L = rgbToOklab(
-        Math.round(fromLinear(Math.min(1, rl * lr)) * 255),
-        Math.round(fromLinear(Math.min(1, gl * lg)) * 255),
-        Math.round(fromLinear(Math.min(1, bl * lb)) * 255)
-      );
-      for (const [k, q] of Object.entries(DANGERS)) {
-        const v = Math.hypot(L[0] - q[0], L[1] - q[1], L[2] - q[2]) * 100;
-        if (v < best) { best = v; of = k; }
-      }
-    }
-  }
-  return { best, of, brightEdge };
-}
 
 let failed = 0;
 for (const [sheetName, cfg] of Object.entries(SHEETS)) {
