@@ -8,6 +8,14 @@ import { writePng } from '../../tools/sheet.mjs';
 
 const path = name => fileURLToPath(new URL(name, import.meta.url));
 const sheets = {
+  crumb: {
+    source: 'crumb-1.png', columns: 3,
+    pieces: {
+      body: [[81, 16, 592, 1012], [420, 1012]],
+      arm:  [[876, 299, 1374, 502], [937, 394]],
+      bun:  [[906, 667, 1278, 905], [1092, 905]]
+    }
+  },
   gulp: {
     source: 'gulp-1.png', columns: 3,
     pieces: {
@@ -35,10 +43,11 @@ const sheets = {
   }
 };
 
-// Remove the remaining magenta along the sunlit leaf edges in linear light.
+// Work in premultiplied linear light. Cool only the warm fills that approach Snare.
+// The oak needs separate treatment for magenta spill along the sunlit edges.
 function prepare(sheet, name, q) {
   if (sheet !== 'oak') {
-    const amount = { hive: .30, flowers: .12 }[name];
+    const amount = { hive: .30, flowers: .12, arm: .25, bun: .25 }[name];
     if (!amount) return;
     for (let i = 0; i < q.p.length; i += 4) {
       const r = q.p[i], g = q.p[i + 1], b = q.p[i + 2];

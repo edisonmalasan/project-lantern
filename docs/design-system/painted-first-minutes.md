@@ -2,7 +2,7 @@
 
 The [five choices](audition-verdict.md#paint-these-five-next) follow the [opening minutes](../sandbox/first-two-hours.md). The [words for the paintings](first-minutes-words.txt) include the references and revisions. The first run kept only the chosen PNGs. The [new direction](style.md) keeps every repaint, prompt, cut and pivot. The [Hill Ram](test-hill-ram.md) and [Meadow](painted-meadow.md) set the light, ink and brushwork.
 
-**All five original paintings passed under the earlier direction.** For new Gulp parts use [the repaint](#ordinary-gulp-repaint). For assembly, see the [Gulp's guarding post](#1-ordinary-gulp), the [lamp frame](#2-lamp-at-the-start) and [Crumb](#4-crumb) under warm light, the [two Scrap states](#3-scrap-heap) and the [Workbench width](#5-workbench).
+**All five original paintings passed under the earlier direction.** Use the new [Gulp](#ordinary-gulp-repaint) and [Crumb](#crumb-repaint) cuts. For assembly, see the [Gulp's guarding post](#1-ordinary-gulp), the [lamp frame](#2-lamp-at-the-start) and [Crumb](#4-crumb) under warm light, the [two Scrap states](#3-scrap-heap) and the [Workbench width](#5-workbench).
 
 ## How to read the measurements
 
@@ -92,6 +92,24 @@ Of three arrangements on ground C this one leaves both bends and the whole hole 
 The Art Director confirmed the cuts, colour and placement beside Reed. The other two arrangements hid the lower bend. Leave the patch still and the nail dull. Both states stayed at least 10 from the danger colours in 16 subpixel positions under 66 simulated Meadow light combinations. No colour adjustment needed.
 
 ## 4. Crumb
+
+### Crumb repaint
+
+**Art Director PASS for the [three cuts](art/meadow-repaint-1/crumb-cuts.png)** from [try 1](art/meadow-repaint-1/crumb-1.png), 1536 × 1024, built-in image generator with [these words](art/meadow-repaint-1/crumb-1.txt) and no picture. [Exported boxes and pivots](art/meadow-repaint-1/crumb-cuts.json) come from the [same script](art/meadow-repaint-1/cut.mjs) as the oak and Gulp.
+
+| Part | Source box | Pivot on source | At 77 px per Block |
+|---|---|---|---|
+| Body and resting hand | 81,16–592,1012 | 420,1012 | 54 × 103 px. Centre this pivot on the pocket floor. |
+| Knocking arm | 876,299–1374,502 | 937,394 | Scale 0.053 on both axes. Put the pin behind the body at its socket (550,641), about 13.74 px right and 38.37 up from the floor pivot. |
+| Stale bun | 906,667–1278,905 | 1092,905 | 23 × 17 px. Keep it level in front of the hand. |
+
+The deep cap fold, wooden face with two inset eyes and broad apron read at game size. The lopsided cap and the hand stand out even in the quarter-size silhouette. The dark crescent under the bun separates bread from fingers in grey. No pale fringe on black, night sky or the oak trunk.
+
+**Inside the 77 × 154 px pocket** I turned the arm from −30° to 44° clockwise in one-degree steps. The elbow stayed joined at every angle. At half alpha the widest knock left 3 px on the left and 2 on the right. Show the bun on waking at 44°, its bottom centre 12 px right and 8 below the pin. This leaves 1 px on the right. **Only with the side open** use 0° and put the bun 18 right and 3 up. It reaches 5 px past the wall. Mirror all offsets together to face left.
+
+Nearest on the source was Snare at 10.25. Under the lamp the arm reached 7.49 and bun 7.30. The cut script mixes warm pixels 25% towards their own luminance on those two pieces, leaving the body alone. The export clears Snare by 12.23. Over the cuts, 75 knock angles and both offers under the [oak lighting test](painted-meadow.md#sheet-9-repaint--pass-for-the-cut-leaves) the minima were Slam 14.90, Sweep 19.23, Toll 18.15 and Snare 9.01. The poses sampled at 16 quarter-pixel offsets reached 10.72 at nearest. These are stills. Test the timing of the three knocks, moving light and the opening wall in play.
+
+### Original Crumb construction reference
 
 [Sheet, try 2](first-crumb-2.png) · [Baker](../sandbox/people-and-firsts.md) · [Pocket](../sandbox/first-world-maker.md) · **Art Director PASS at `edb5b35e`.**
 
