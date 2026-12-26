@@ -85,6 +85,6 @@
   function threadFrom(hand, solid) {
     const mid = [0, -BOX.high / 2], d = [hand[0] - mid[0], hand[1] - mid[1]], long = Math.hypot(...d); let cut = solid(hand[0], hand[1]); for (let s = 0; s <= long && !cut; s += 4) cut = solid(mid[0] + d[0] * s / long, mid[1] + d[1] * s / long); if (cut || !long) { const t = Math.min(1, BOX.half / Math.abs(d[0] || 1e-9), BOX.high / 2 / Math.abs(d[1] || 1e-9)); return [mid[0] + d[0] * t, mid[1] + d[1] * t]; } return hand;
   }
-  const api = { FOUR, EYES, HANDS, rig, flames, body, face, fire, place, placeGhost, points, threadFrom, BOX, PALE }; root.LanternMaskRig = api;
+  const api = { FOUR, EYES, HANDS, rig, flames, body, face, fire, place, placeGhost, joints, points, threadFrom, BOX, PALE }; root.LanternMaskRig = api;
   if (node) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
