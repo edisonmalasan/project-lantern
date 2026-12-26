@@ -1,0 +1,273 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>The fixed World of the first evening: docs/sandbox/first-playtest-world.md, section 1.</summary>
+    public sealed class FeelWorldTests
+    {
+        private SavedWorld feel;
+        private World world;
+        private WorldObjects objects;
+
+        [SetUp]
+        public void TheWorld()
+        {
+            feel = FeelWorld.New(Guid.NewGuid(), "Feel");
+            world = feel.World;
+            objects = feel.Objects;
+        }
+
+        [Test]
+        public void TheGamesTextIsTheSheets()
+        {
+            string[] sheet = SheetRows();
+            string[] game = FeelWorld.Text.Split('\n').Select(line => line.TrimEnd('\r')).ToArray();
+
+            Assert.AreEqual(100, sheet.Length, "rows in the sheet");
+            for (int i = 0; i < sheet.Length; i++)
+                Assert.AreEqual(sheet[i], i < game.Length ? game[i] : null, $"row {i + 1} from the top: paste the sheet's block into FeelWorld.Text.cs");
+            Assert.AreEqual(sheet.Length, game.Length);
+        }
+
+        [Test]
+        public void EveryMarkOfTheSheetIsInTheWorldAndNothingElse()
+        {
+            Assert.AreEqual(200, world.Width);
+            Assert.AreEqual(100, world.Height);
+            string[] sheet = SheetRows();
+            for (int y = 0; y < 100; y++)
+            {
+                var drawn = new char[200];
+                for (int x = 0; x < 200; x++)
+                    drawn[x] = MarkAt(new Spot(x, y));
+                Assert.AreEqual(sheet[99 - y], $"{y:00}  {new string(drawn)}", $"row {y}");
+            }
+        }
+
+        [Test]
+        public void WhatStandsThereIsWholeAndEachThingOnce()
+        {
+            var expected = new Dictionary<ObjectKind, int>
+            {
+                { ObjectKind.Start, 1 }, { ObjectKind.Tree, 4 }, { ObjectKind.Lamp, 4 }, { ObjectKind.Hook, 6 },
+                { ObjectKind.Door, 4 }, { ObjectKind.Table, 2 }, { ObjectKind.Chair, 2 }, { ObjectKind.Chest, 1 },
+                { ObjectKind.Workbench, 1 }, { ObjectKind.Bed, 1 }
+            };
+
+            CollectionAssert.AreEquivalent(expected, objects.All.GroupBy(it => it.Kind).ToDictionary(kind => kind.Key, kind => kind.Count()));
+            Assert.IsTrue(objects.All.Where(it => it.Kind == ObjectKind.Tree).All(tree => tree.Height == 5), "five high");
+        }
+
+        [Test]
+        public void WhatOnlyPlayersPutDownCanBeTakenBackAndTheRestIsTheWorlds()
+        {
+            var theWorlds = new[] { ObjectKind.Start, ObjectKind.Lamp, ObjectKind.Hook, ObjectKind.Tree };
+            foreach (WorldObject it in objects.All)
+                Assert.AreEqual(theWorlds.Contains(it.Kind), it.IsOfTheWorld, $"{it}");
+        }
+
+        [Test]
+        public void TheBackWallsAreAsTheSheetSays()
+        {
+            for (int x = 0; x < 200; x++)
+                for (int y = 0; y < 100; y++)
+                {
+                    bool isPit = x >= 78 && x <= 91 && y >= 41 && y <= 50;
+                    bool isRoom = (x >= 151 && x <= 160 || x >= 165 && x <= 174) && y >= 51 && y <= 55;
+                    WallKind wall = isRoom ? WallKind.BuiltTimber : y <= 50 && !isPit ? WallKind.Stone : WallKind.None;
+                    Assert.AreEqual(wall, world[new Spot(x, y)].Wall, $"at ({x}, {y})");
+                }
+            Assert.AreEqual(41, world.SkyFrom, "the pit's floor sees the sky");
+            Assert.AreEqual(41, world.LowestGround);
+        }
+
+        [Test]
+        public void WhoeverStartsStandsBesideTheFirstLamp()
+        {
+            Body body = Waking.Place(world, objects, new Spot[0], 0.8f, 0.8f);
+
+            Assert.AreEqual(ObjectKind.Start, objects[new Spot(6, 51)]?.Kind);
+            Assert.AreEqual(11.5f, body.X, 0.01f, "at the lamp's right");
+            Assert.AreEqual(51.4f, body.Y, 0.01f, "on the ground");
+            Assert.AreEqual(BlockKind.None, world[new Spot(11, 51)].Kind);
+            Assert.AreNotEqual(BlockKind.None, world[new Spot(11, 50)].Kind);
+        }
+
+        [Test]
+        public void TheFirstRoomIsARoom()
+        {
+            RoomReport report = RoomCheck.FromDoor(world, objects, new Spot(150, 51), 155f).Report;
+
+            Assert.IsTrue(report.IsRoom, $"{report.PassedCount} of 8, gap {report.NearestGap}, wall {report.NearestMissingBack}");
+            Assert.AreEqual(50, report.Size);
+            Assert.AreEqual(5, report.Height);
+        }
+
+        [Test]
+        public void TheSecondRoomLacksOneBlockAndNothingElse()
+        {
+            var gap = new Spot(169, 56);
+            RoomReport report = RoomCheck.FromDoor(world, objects, new Spot(164, 51), 170f).Report;
+
+            Assert.IsFalse(report.WallsClosed);
+            Assert.AreEqual(gap, report.NearestGap);
+
+            world[gap] = new Block(BlockKind.HouseTimber, wall: world[gap].Wall);
+            report = RoomCheck.FromDoor(world, objects, new Spot(164, 51), 170f).Report;
+
+            Assert.IsTrue(report.IsRoom, $"{report.PassedCount} of 8, gap {report.NearestGap}, wall {report.NearestMissingBack}");
+            Assert.AreEqual(50, report.Size);
+        }
+
+        [Test]
+        public void TheCaveIsDarkUntilALampStandsAtTheFootOfTheShaft()
+        {
+            var light = new Light(world, world.SkyFrom);
+            var lamps = objects.All.Where(it => it.Type.Shines > 0).Select(it => LightSource.Lamp(it.Spot)).ToList();
+            var corner = new Spot(120, 30);
+            light.Update(corner, 40, 30, lamps, Light.DaylightInTheBright);
+            var chamber = new List<Spot>();
+            for (int x = 135; x <= 148; x++)
+                for (int y = 35; y <= 43; y++)
+                    if (world[new Spot(x, y)].Kind == BlockKind.None)
+                        chamber.Add(new Spot(x, y));
+
+            Assert.AreEqual(14 * 9, chamber.Count, "the chamber is open");
+            foreach (Spot spot in chamber)
+                Assert.AreEqual(0, light[spot], $"dark at {spot}");
+
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(130, 35)));
+            lamps.Add(LightSource.Lamp(new Spot(130, 35)));
+            light.Update(corner, 40, 30, lamps, Light.DaylightInTheBright);
+
+            Assert.AreEqual(Light.Full, light[new Spot(130, 35)]);
+            Assert.Greater(light[new Spot(135, 36)], 0, "the mouth of the chamber");
+            // One lamp there does not light the whole chamber: it shines 12 Blocks and the far side is farther.
+            Assert.AreEqual(0, light[new Spot(148, 35)], "the far side");
+        }
+
+        [Test]
+        public void NoLooseGroundHangsInTheAir()
+        {
+            for (int x = 0; x < 200; x++)
+                for (int y = 0; y < 100; y++)
+                    Assert.IsEmpty(LooseGround.Above(world, new Spot(x, y), objects), $"over ({x}, {y})");
+        }
+
+        [Test]
+        public void TheOrganIsTiedToTheThreadAndBothStandOnGround()
+        {
+            Trap thread = feel.Traps.All.Single(trap => trap.Kind == TrapKind.TripThread);
+            Trap organ = feel.Traps.All.Single(trap => trap.Kind == TrapKind.PinOrgan);
+
+            Assert.AreEqual(2, feel.Traps.All.Count);
+            Assert.AreEqual((new Spot(179, 35), new Spot(179, 38)), (thread.At, thread.End));
+            Assert.AreEqual(new Spot(172, 35), organ.At);
+            Assert.IsTrue(organ.FacesRight);
+            Assert.AreEqual(thread.Number, organ.TiedTo);
+            Assert.AreNotEqual(BlockKind.None, world[new Spot(172, 34)].Kind);
+            Assert.AreNotEqual(BlockKind.None, world[new Spot(179, 34)].Kind);
+        }
+
+        [TestCase("a mark nobody knows", "EE....S.....", "EE....Q.....")]
+        [TestCase("half a table", "D.L.AA.C...D..D", "D.L.A..C...D..D")]
+        [TestCase("a thread with one end", "....P......t................##EE", "....P.......................##EE")]
+        [TestCase("a row cut short", "EE\n98", "E\n98")]
+        public void AWrongTextIsRefused(string what, string from, string to)
+        {
+            string text = FeelWorld.Text.Replace("\r\n", "\n");
+            string changed = text.Replace(from, to);
+
+            Assert.AreNotEqual(text, changed, "the change is in the text");
+            Assert.Throws<FormatException>(() => FeelWorld.Read(Guid.NewGuid(), "Feel", changed), what);
+        }
+
+        [Test]
+        public void ItIsSavedAndOpenedAsItWas()
+        {
+            var id = Guid.NewGuid();
+            SavedWorld made = FeelWorld.New(id, "Feel");
+            var disk = new PretendDisk();
+            new Saves(disk).Save(made, new DateTime(2026, 12, 26, 12, 0, 0, DateTimeKind.Utc));
+            SavedWorld opened = new Saves(disk).OpenWorld(id).It;
+
+            Assert.AreEqual(made.World.SkyFrom, opened.World.SkyFrom);
+            Assert.AreEqual(made.World.LowestGround, opened.World.LowestGround);
+            foreach (Chunk chunk in made.World.Chunks)
+            {
+                CollectionAssert.AreEqual(made.World.Pack(chunk), opened.World.Pack(chunk), $"Blocks of {chunk}");
+                CollectionAssert.AreEqual(made.Objects.Pack(chunk), opened.Objects.Pack(chunk), $"objects of {chunk}");
+            }
+            CollectionAssert.AreEqual(made.Traps.All.Select(trap => (trap.Number, trap.Kind, trap.At, trap.End, trap.TiedTo)),
+                opened.Traps.All.Select(trap => (trap.Number, trap.Kind, trap.At, trap.End, trap.TiedTo)));
+        }
+
+        // The sheet's own key. K is a workbench here, not the cactus of WorldText.
+        private char MarkAt(Spot spot)
+        {
+            foreach (Trap trap in feel.Traps.All)
+            {
+                if (trap.Kind == TrapKind.PinOrgan && trap.At.Equals(spot))
+                    return 'P';
+                if (trap.Kind == TrapKind.TripThread && spot.X == trap.At.X && spot.Y >= trap.At.Y && spot.Y <= trap.End.Y)
+                    return spot.Y == trap.At.Y || spot.Y == trap.End.Y ? 't' : ':';
+            }
+            switch (objects[spot]?.Kind)
+            {
+                case ObjectKind.Start: return 'S';
+                case ObjectKind.Lamp: return 'L';
+                case ObjectKind.Hook: return 'o';
+                case ObjectKind.Tree: return 'T';
+                case ObjectKind.Door: return 'D';
+                case ObjectKind.Table: return 'A';
+                case ObjectKind.Chair: return 'C';
+                case ObjectKind.Chest: return 'c';
+                case ObjectKind.Workbench: return 'K';
+                case ObjectKind.Bed: return 'B';
+                case null: break;
+                default: return '?';
+            }
+            Block block = world[spot];
+            if (block.Shape == BlockShape.Platform)
+                return block.Kind == BlockKind.Timber ? '-' : '?';
+            if (block.Shape != BlockShape.Full)
+                return '?';
+            switch (block.Kind)
+            {
+                case BlockKind.None: return '.';
+                case BlockKind.Frame: return 'E';
+                case BlockKind.Stone: return '#';
+                case BlockKind.MeadowSoil: return 'd';
+                case BlockKind.Rubble: return 'r';
+                case BlockKind.Silt: return 's';
+                case BlockKind.HardStone: return 'h';
+                case BlockKind.BrassOre: return 'v';
+                case BlockKind.ColdIronOre: return 'i';
+                case BlockKind.HouseTimber: return 'w';
+                default: return '?';
+            }
+        }
+
+        // The block marked feel_world, as it stands in the sheet.
+        private static string[] SheetRows([CallerFilePath] string here = "")
+        {
+            for (var folder = new FileInfo(Path.GetFullPath(here)).Directory; folder != null; folder = folder.Parent)
+            {
+                string file = Path.Combine(folder.FullName, "docs", "sandbox", "first-playtest-world.md");
+                if (File.Exists(file))
+                    return File.ReadAllLines(file).SkipWhile(line => !line.StartsWith("```text feel_world")).Skip(1)
+                        .TakeWhile(line => !line.StartsWith("```")).ToArray();
+                if (Directory.Exists(Path.Combine(folder.FullName, "game", "Assets")))
+                    Assert.Fail($"{file} is missing.");
+            }
+            Assert.Ignore("The sources are not here, so there is no sheet to compare with.");
+            return null;
+        }
+    }
+}
