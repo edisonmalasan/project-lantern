@@ -253,8 +253,11 @@ namespace Lantern.Tests.Rules
             int bites = 0;
             host.IsGuarded = (mob, from) => isShut;
             host.MobStruck += (mob, player, damage) => bites++;
+            var seen = MobHitsOf(reed);
             Fight(5);
             Assert.AreEqual((0, 0), (bites, InAll(Screw)));
+            Assert.IsNotEmpty(seen);
+            Assert.IsTrue(seen.All(one => one.Blocked), string.Join(" ", seen));
             isShut = false;
             Fight(5, () => Assert.AreEqual(bites >= 8 ? 1 : 0, InAll(Screw)));
             Assert.Greater(bites, 8);

@@ -189,9 +189,11 @@ namespace Lantern.Tests.Rules
             Pc reed = Keeper();
             int mob = Dummy(166);
             host.IsGuarded = (guarded, from) => guarded == mob && from.X < 166;
+            var seen = MobHitsOf(reed);
             HangsAndClicks(reed, 2);
             Fight(2);
             Assert.AreEqual(60_000, Mobs[mob].Health);
+            CollectionAssert.AreEqual(new[] { (mob, true), (mob, true) }, seen.Select(one => (one.Mob, one.Blocked)));
             Assert.IsEmpty(host.Weapons.Rushes);
         }
 

@@ -174,7 +174,12 @@ namespace Lantern.Tests.Rules
                 from.Add(body);
                 return isAbove == body.Y > Mobs[mob].Y;
             };
+            var seen = MobHitsOf(reed);
             Fight(1);
+            Assert.AreEqual((dummy, isAbove), (seen.Single().Mob, seen.Single().Blocked));
+            // What fell on it came from above, however far into it the bell has got.
+            if (!isAbove)
+                Assert.AreEqual(MobSide.Above, seen.Single().Side);
             Assert.AreEqual((160.5f, true), (from.Single().X, from[0].Y > Ground + 0.6f), "it looks from where the bell is");
             Assert.AreEqual(isAbove ? 0 : SleepyBells.Damage, 60_000 - Mobs[dummy].Health);
         }

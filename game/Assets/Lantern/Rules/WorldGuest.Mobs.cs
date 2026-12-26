@@ -61,6 +61,9 @@ namespace Lantern.Rules
                         MobGone?.Invoke(id, last, how);
                     return true;
                 }
+                case MessageKind.MobHit:
+                    HearMobHit(reader);
+                    return true;
                 case MessageKind.Got:
                 {
                     (int id, Loot loot) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadLoot(r)));
