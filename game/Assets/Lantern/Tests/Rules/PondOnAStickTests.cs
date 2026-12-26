@@ -77,7 +77,7 @@ namespace Lantern.Tests.Rules
             ["ore"] = new object[] { BlockKind.BrassOre, BlockKind.ColdIronOre },
             ["brick"] = new object[] { BlockKind.Brick },
             ["the frame of the world"] = new object[] { BlockKind.Frame },
-            ["forge"] = new object[] { ObjectKind.Forge2 },
+            ["forge"] = new object[] { ObjectKind.Forge2, ObjectKind.Forge3 },
             ["dinner bell"] = new object[] { ObjectKind.DinnerBell },
             ["timber"] = new object[] { BlockKind.Timber },
             ["house timber"] = new object[] { BlockKind.HouseTimber },
