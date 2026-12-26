@@ -14,6 +14,8 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 1. Artist and Animator: the four masks in motion and parts
 
+**Status (2026-12-26, 08:49):** **In progress** on `art/masks-parts`.
+
 **Branch:** `art/masks-parts` (rebase or reset from `origin/next-playtest`; the old branch at `1637b4b9` has no commits of its own). **Reviewed by:** Art Director (pictures), Lead Programmer (exported parts).
 
 **Read:** [style.md](../design-system/style.md) (especially [the reuse verdict](../design-system/style.md#verdict-on-existing-art)), [new-heads.md](../design-system/new-heads.md#sheet-2-verdict), [pictures/meadow-style.md](../design-system/pictures/meadow-style.md), and the art scripts in `docs/design-system/`.
@@ -31,7 +33,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 2. Game Designer: the spec and tickets of step 3
 
-**Status (2026-12-26, 08:24):** **Revised and ready for re-review** on `docs/step-3` (`1a67efde`, 8 commits pushed `[skip ci]`, compare `3ec5fe36..1a67efde`, only `docs/sandbox/step-3.md`; decision 75 and §2 unchanged; doc checker 0 errors). All 8 Lead findings addressed (`3D.1–5` before each land's weather; `3H.1` early, `3H.2–5` after `3A.2a` Dark Square, `2b` rare finds + second wick, `2c` twelve reachable flames; each `3A.5` chest paired on one Gear branch with its `3Q` weapon, Leaf Deep after `3i`; first four starts, Host queue, prices/shared tests, Windows branch names and `#26` measurement details clarified). **Waiting for:** **Lead Programmer** diff review (`3ec5fe36..1a67efde`), then **QA** testability review. Missing fight, Mob and reward numbers and actual `#26` measurements remain. Kept here until merged.
+**Status (2026-12-26, 08:49):** **Lead Programmer PASS** at `1a67efde` (`3ec5fe36..1a67efde`, only `docs/sandbox/step-3.md`, decision 75 and §2 unchanged; doc checker 0 errors). **Waiting for:** **QA** testability review before merge. First step-3 starts on the Lead's advice: `3C.1` (Pin organ in a test cellar) for Gameplay Programmer, `3F.1` (Forge 3) for Item Programmer. Missing fight, Mob and reward numbers and actual `#26` measurements remain. Kept here until merged.
 
 **Branch:** `docs/step-3`. **Reviewed by:** Lead Programmer (can each ticket be built, and in what order?), QA (can each line be tested?).
 
@@ -49,7 +51,7 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ### Then: mend the plan of step 3 after the Lead's FAIL
 
-**Status (2026-12-26, 08:24):** **Done at `1a67efde` (`3ec5fe36..1a67efde`)** — waiting for Lead Programmer diff review, then QA testability review.
+**Status (2026-12-26, 08:49):** **Lead Programmer PASS** at `1a67efde` — waiting for QA testability review.
 
 **Branch:** `docs/step-3`, from its tip (3ec5fe36 or later: the Producer has changed section 2). **Reviewed by:** Lead Programmer (only the difference), then QA (whether every ticket can be tested). The line numbers are those of 3ec5fe36, `docs/sandbox/step-3.md`.
 
@@ -69,7 +71,9 @@ Kept by the **Assistant Producer**, together with [the queue](roster.md). Each b
 
 ## 3. Level Designer: the places of step 3
 
-**Branch:** `docs/places-step-3` (checked: no step-3 places sheet or branch exists). **Reviewed by:** Game Designer, Lead Programmer.
+**Status (2026-12-26, 08:48):** **Done, unmerged** on `docs/places-step-3` (`53292b1b` from `2140b8cc`, five pushes `[skip ci]`, only `docs/sandbox/places-step-3.md`). Follows `lands-fit` and decision 75 at `1a67efde`; Python checked 20 drawings, both mirrors for local routes, 21 later reservations, 23 find targets and the dry flood layouts; `git diff --check` passed. **Waiting for:** **Game Designer** (review + open rules questions: clock ledge, first worm strike and reset, drizzle, cap and leaf movement, tree repeat and solo timing, two Shared Water springs away from Old Sandglass, tomb lever, Rain chest, trap triggers, owl bough height), **Lead Programmer** (review + `#26` and actual maker checks), **Producer** (Good Apple regrowth if all sites are blocked, Library frontage, later Works spaces), and **Writer** (sign wording). Kept here until merged.
+
+**Branch:** `docs/places-step-3`. **Reviewed by:** Game Designer, Lead Programmer.
 
 **Read:** [lands-fit.md](../sandbox/lands-fit.md) (already settled the 2000 × 600 Small World layout: widths, depth bands, ground at row 420, dry basins for Low Fires — build on it, do not redo it), [lands.md](../sandbox/lands.md) (Bad Orchard, Lampcaps, *Leaf Deep*), [boss-rooms.md](../sandbox/boss-rooms.md), [boss-fights.md](../sandbox/boss-fights.md), [bosses-and-their-weapons.md](../sandbox/bosses-and-their-weapons.md), [ticket-lands-places.md](../sandbox/ticket-lands-places.md), [crooked-house.md](../sandbox/crooked-house.md), and [roadmap.md](../sandbox/roadmap.md) (step 3).
 
@@ -162,5 +166,6 @@ Wake Marketing only after **Brief 2 (`docs/step-3` `1a67efde`, once merged)** or
 2. **Lost Postman review (2T, `ticket-postman.md`):** review and polish `help.letter_bat` (*"Hit a letter back"*) and `letter.friend` (*"Do not hit the Postman."*), which UI/UX supplied and the Producer took provisionally on 2026-12-26; verify all ten Postman help/notice/refusal lines fit the 676 / 560 px help-line width.
 3. **Night of Lost Things check (2R, `night-stall.md`):** check the blocked-stall lines already in `words-step-2.md` (`night.no_stall_left/right`, `night.wait_floor/air/built`, `refuse.protected.stall`) against final `night-stall.md`, and add any missing line for stall goods/tickets.
 4. **Seven land weapons' `.thread` lines (`#91`):** replace the temporary `.more` placeholder notes in section 5 of `words-step-2.md` with exact `.thread` lines matching the merged thread moves in `ticket-land-weapons.md`.
+5. **Step 3 sign wording (`docs/places-step-3` `53292b1b`):** once `places-step-3.md` is merged, write the sign wording owned by the Writer there.
 
 **Done when** `ticket-boot.md`, `ticket-postman.md`, `night-stall.md` and `#91` have zero missing or provisional keys in `words-step-2.md`, and any new non-plain names (if any) are flagged for Marketing.
