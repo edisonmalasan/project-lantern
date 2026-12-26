@@ -334,8 +334,8 @@ new = 'layer.Level[IndexOf(spot)]'
 [[break]]
 name = "a source outside what is read is left alone"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'if (Holds(source.At))'
-new = 'if (true)'
+old = 'if (Holds(source.At) && IsHere(Chunk.Of(source.At)))'
+new = 'if (IsHere(Chunk.Of(source.At)))'
 
 [[break]]
 name = "of two sources on one Spot the stronger shines"

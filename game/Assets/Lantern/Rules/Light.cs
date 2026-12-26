@@ -47,6 +47,8 @@ namespace Lantern.Rules
 
         private readonly World world;
         private readonly int skyFrom;
+        // Whether a Chunk is here, null when all are.
+        private readonly Func<Chunk, bool> has;
         // For each kind of Block, how strong it shines by itself, and the strongest of these.
         private readonly int[] glow;
         private readonly int mostGlow;
@@ -74,17 +76,19 @@ namespace Lantern.Rules
         private readonly List<LightSource> shining = new List<LightSource>();
         // What they shine, by Spot.
         private Dictionary<int, int> lit = new Dictionary<int, int>(), before = new Dictionary<int, int>();
-        // The versions of the World's Chunks under these Spots, when they were last read.
-        private readonly List<(Chunk Chunk, int Version)> seen = new List<(Chunk, int)>();
+        // The versions of the World's Chunks under these Spots, and whether they were here, when they were last read.
+        private readonly List<(Chunk Chunk, int Version, bool There)> seen = new List<(Chunk, int, bool)>();
         // Spots waiting to pass their light on, by how bright they are.
         private readonly List<int>[] buckets = new List<int>[MostStrength + 1];
 
         /// <summary>
         /// skyFrom is the lowest row that daylight is born in, so that a back wall missing deep down lets no sky in.
-        /// glowOf says how far each kind of Block shines by itself; none of the game's does yet.
+        /// glowOf says how far each kind of Block shines by itself; none of the game's does yet. has is
+        /// ArrivedChunks.Has on a Guest's PC: ground that has not come takes what a Block takes and no day is born in it.
         /// </summary>
-        public Light(World world, int skyFrom = 0, Func<BlockKind, int> glowOf = null)
+        public Light(World world, int skyFrom = 0, Func<BlockKind, int> glowOf = null, Func<Chunk, bool> has = null)
         {
+            this.has = has;
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.skyFrom = skyFrom;
             var kinds = (BlockKind[])Enum.GetValues(typeof(BlockKind));
@@ -105,6 +109,9 @@ namespace Lantern.Rules
                 buckets[i] = new List<int>();
         }
 
+        /// <summary>How many Spots the last Update worked out again, counting lamps and daylight each for itself.</summary>
+        public int WorkedOut { get; private set; }
+
         /// <summary>
         /// Brings the light up to date: what has been dug or placed since last time, the sources as they are now, and
         /// how far daylight reaches. corner is the lowest Spot on the left of the rectangle to know about. Name only
@@ -121,6 +128,7 @@ namespace Lantern.Rules
             if (daylight < 0 || daylight > MostReach)
                 throw new ArgumentOutOfRangeException(nameof(daylight), daylight, "Daylight reaches 0 to 32 Blocks.");
 
+            WorkedOut = 0;
             shining.Clear();
             shining.AddRange(sources); // Throws if there are none at all.
             // The one place where the named rectangle is cut to the World. Its far end can be more than an int holds,
@@ -243,12 +251,20 @@ namespace Lantern.Rules
             Chunk first = Chunk.Of(new Spot(left, bottom)), last = Chunk.Of(new Spot(left + across - 1, bottom + up - 1));
             for (int y = first.Y; y <= last.Y; y++)
                 for (int x = first.X; x <= last.X; x++)
-                    seen.Add((new Chunk(x, y), world.VersionOf(new Chunk(x, y))));
+                    seen.Add((new Chunk(x, y), world.VersionOf(new Chunk(x, y)), IsHere(new Chunk(x, y))));
         }
+
+        private bool IsHere(Chunk chunk) => has == null || has(chunk);
 
         // What light needs to know of one Spot.
         private void Read(Spot spot, out int takes, out int glows, out int daylight)
         {
+            if (!IsHere(Chunk.Of(spot)))
+            {
+                takes = Solid;
+                glows = daylight = 0;
+                return;
+            }
             Block block = world[spot];
             // A Block takes the same whatever its shape. A Platform or one that is switched off lets light through.
             bool open = !block.IsSolid;
@@ -262,11 +278,13 @@ namespace Lantern.Rules
         {
             for (int c = 0; c < seen.Count; c++)
             {
-                (Chunk chunk, int version) = seen[c];
+                (Chunk chunk, int version, bool there) = seen[c];
                 int now = world.VersionOf(chunk);
-                if (now == version)
+                bool here = IsHere(chunk);
+                // Ground that comes or goes need not change the World.
+                if (now == version && here == there)
                     continue;
-                seen[c] = (chunk, now);
+                seen[c] = (chunk, now, here);
                 Spot start = chunk.Corner;
                 for (int y = Math.Max(start.Y, bottom); y < Math.Min(start.Y + Chunk.Size, bottom + up); y++)
                     for (int x = Math.Max(start.X, left); x < Math.Min(start.X + Chunk.Size, left + across); x++)
@@ -296,7 +314,7 @@ namespace Lantern.Rules
             lit.Clear();
             foreach (LightSource source in shining)
                 // One further off than the margin cannot reach the named rectangle.
-                if (Holds(source.At))
+                if (Holds(source.At) && IsHere(Chunk.Of(source.At)))
                 {
                     int i = IndexOf(source.At);
                     lit[i] = lit.TryGetValue(i, out int other) ? Math.Max(other, source.Strength) : source.Strength;
@@ -342,6 +360,7 @@ namespace Lantern.Rules
         // Works out a part of the Spots again, from what shines in it and what stays as it is all round it.
         private void WorkOut(Layer layer, int x0, int y0, int x1, int y1)
         {
+            WorkedOut += (x1 - x0 + 1) * (y1 - y0 + 1);
             int[] level = layer.Level, own = layer.Own;
             for (int y = y0; y <= y1; y++)
                 for (int x = x0; x <= x1; x++)
