@@ -1,5 +1,7 @@
 // The pictures for the first evening in Unity: cuts the last passed paintings and writes one list of all of them. Plain Node: no Unity, no browser.
 //   node docs/design-system/tools/first-world.mjs objects     art/first-world/objects.png and .json: painted lamp, Scrap heap and Workbench
+//   node docs/design-system/tools/first-world.mjs stall       art/first-world/stall.png and .json: Crumb's stall out of art/crumbs-stall, in the sizes it was passed in
+//   node docs/design-system/tools/first-world.mjs stands      pictures/first-world-stall.png: the stall put together by the list alone, with Crumb in it
 //   node docs/design-system/tools/first-world.mjs list        art/first-world/first-world.json, the list for the programmer
 //   node docs/design-system/tools/first-world.mjs check       is every file there, does every side divide by 4, does every box lie in its sheet, is the list up to date
 //   node docs/design-system/tools/first-world.mjs picture     pictures/first-world-sheets.png: each part, taken from its file by the list alone
@@ -51,6 +53,17 @@ function objects(before) {
   if (before) return { sheet, parts }; mkdirSync(to, { recursive: true }); writePng(join(to, 'objects.png'), sheet.bytes()); writeFileSync(join(to, 'objects.json'), JSON.stringify({ name: 'objects', pixelsPerUnit: PER, width: wide, height: high, parts }, null, 1) + '\n'); say('art/first-world/objects.png', wide, 'x', high);
 }
 
+/** Crumb's stall as it was passed: painted-meadow.md, 1. Crumb's bakery stall. scale: wide and high, for a screen of 77 pixels a Block. at: right of the stall's foot and up from it, in those pixels. cell: place and size on the new sheet, and where the pivot lies in it. In the order of drawing. */
+const STALL = { back: { scale: [.308, .365], at: [0, 0], cell: [8, 8, 480, 336, 238, 322] }, crumb: { at: [-4, 12] }, bun: { part: 'crumb-bun', at: [-45, 60] }, front: { scale: [.316, .285], at: [0, 0], cell: [496, 8, 488, 144, 244, 134] }, roof: { scale: [.305, .295], at: [0, 134], cell: [496, 160, 552, 184, 276, 170] }, lamp: { scale: [.145, .145], at: [-88, 148], cell: [1056, 8, 72, 112, 36, 12] }, flame: { scale: [.175, .175], at: [-88, 114], cell: [1056, 128, 32, 44, 16, 36] } };
+function stall() {
+  const from = join(base, 'art/crumbs-stall/stall-cuts'), cuts = json(from + '.json'), whole = Picture.open(from + '.png'), sheet = new Picture(1136, 352), parts = [];
+  for (const [name, { scale, cell }] of Object.entries(STALL)) {
+    if (!cell) continue; const [x, y, w, h, hx, hy] = cell, p = new Picture(w, h); put(p, whole, cuts[name].box, cuts[name].pivot, hx, hy, scale[0] * PER / 77, scale[1] * PER / 77); let edge = 0; for (let i = 0; i < w * h; i++) { const X = i % w, Y = (i - X) / w; if ((!X || !Y || X === w - 1 || Y === h - 1) && p.p[i * 4 + 3] > .02) edge++; }
+    const c = colours(p); say(name.padEnd(6), `nearest to a danger ${c.least.toFixed(2)} (${c.of})`, edge ? `BAD: ${edge} pixels cut off at the rim` : 'whole'); if (edge || c.least < 8) process.exitCode = 1; for (let v = 0; v < h; v++) sheet.p.set(p.p.subarray(v * w * 4, (v + 1) * w * 4), ((v + y) * sheet.w + x) * 4); parts.push({ name, x, y, width: w, height: h, hingeX: hx, hingeY: hy });
+  }
+  writePng(join(to, 'stall.png'), sheet.bytes()); writeFileSync(join(to, 'stall.json'), JSON.stringify({ name: 'stall', pixelsPerUnit: PER, width: sheet.w, height: sheet.h, parts }, null, 1) + '\n'); say('art/first-world/stall.png', sheet.w, 'x', sheet.h);
+}
+
 // ---------------------------------------------------------------- The list
 /** What lies over what, back to front. The number in the list is the place here. */
 const LAYERS = ['sky', 'clouds', 'far hills', 'middle hills', 'hedges', 'back wall', 'back wall edge', 'plants and trees', 'objects', 'ground', 'ground edge', 'on the ground', 'mobs', 'thread', 'players', 'signs'];
@@ -78,6 +91,8 @@ function list() {
   from(STEP1, 'stands', 'drawn', [[['lamp'], 'objects', 'L'], [['lamp-light'], 'objects', 'L', true], [['lamp-mine'], 'signs', '', true], [['door-shut', 'door-open'], 'objects', 'D'], [['table'], 'objects', 'A'], [['chair'], 'objects', 'C'], [many('chest', 3), 'objects', 'c'], [['workbench'], 'objects', 'K'], [['bed'], 'objects', 'B'], [many('scrap-heap', 2), 'objects'], [['forge-2', 'forge-3'], 'objects'], [[...many('forge-2-light', 3), ...many('forge-3-light', 3)], 'objects', '', true]]);
   from(STEP1, 'icons', 'drawn', [[['stone', 'rubble', 'silt', 'timber', 'brass-ore', 'hard-stone', 'cold-iron-ore', 'lamp', 'platform', 'workbench', 'chest', 'door', 'table', 'chair', 'bed', 'hook', 'scrap', 'scrap-pick', 'axe', 'stray-hand', 'bell-pick', 'meadow-soil', 'hammer', 'forge-2', 'forge-3', 'brass-bar', 'cold-iron-bar'], 'signs', '', true]], 'icon-');
   from(OWN, 'objects', 'painted', [[['lamp'], 'objects', 'L'], [['lamp-light'], 'objects', 'L', true], [many('scrap-heap', 2), 'objects'], [['workbench'], 'objects', 'K']], 'painted-');
+  // Crumb's stall: how its parts go together is in `sets`. All of it is one thing that stands there, so a Mob or player walks past in front of it.
+  from(OWN, 'stall', 'painted', [[['back', 'front', 'roof', 'lamp'], 'objects'], [['flame'], 'objects', '', true]], 'stall-');
   // The traps. Pins lie behind their organ and over all other things: so the organ is with the Mobs, and a pin one layer below.
   const traps = every(OWN, 'traps'), organ = traps.filter(n => n.startsWith('pin-organ') && n !== 'pin-organ-key-turns' && !n.endsWith('-light'));
   from(OWN, 'traps', 'drawn', [[organ, 'mobs', 'P'], [[...traps.filter(n => n.startsWith('pin-organ') && n.endsWith('-light')), 'pin-organ-key-turns'], 'mobs', 'P', true], [['pin'], 'on the ground', 'P', true], [['trip-thread-stake', 'trip-thread-nail', 'trip-thread-loose'], 'objects', 't'], [many('trip-thread-line', 2), 'objects', ':'], [['trap-glint'], 'mobs', ':', true]]);
@@ -94,12 +109,13 @@ function list() {
   // hook: the middle of its hook, from the foot too. The low oak carries it in its crown. All others under the lowest bend of the long bough: the hook's drawing reaches 0.7 up, and 0.1 of that lies behind the wood.
   const { points: { hook: bend }, pivot: thick } = json(join(base, 'art/meadow-cuts/wood-cuts.json')).hook, hangs = o => { const b = o.boughs.find(q => q.piece === 'hook'); return b ? { right: round(b.at[0] + (bend[0] - thick[0]) * b.scale / 77), up: round(b.at[1] - (bend[1] - thick[1]) * b.scale / 77 - .6) } : { right: 0, up: 5.5 }; };
   const { about: _, ...oaks } = json(join(base, 'art/meadow-cuts/oak-trees.json')), trees = Object.entries(oaks).map(([name, o]) => ({ name: 'oak-' + name, wood: 'oak-wood-' + name, hook: hangs(o), leaves: o.leaves.map(l => ({ part: 'oak-leaves-' + l.piece, right: l.at[0], up: l.at[1], scale: l.scale, flip: !!l.flip, sway: l.sway, behindTheWood: !!l.back })) }));
-  const about = 'Made by tools/first-world.mjs list. Never edit by hand. x, y, width, height: the box, in pixels from the upper left of the sheet. hingeX, hingeY: the point the picture is placed and turned by, from the upper left of the box. That is the form PictureSheet reads. blocksWide, blocksHigh: how large it is in the World at scale 1. layer: the place in layers, back to front. key: its letter in first-playtest-world.md. ownLight: darkness does not dim it. sheet: the name the game loads the file by, without its ending. picture: the name of the part in the list of its own sheet. note: what is not final. pass: when it is taken, see passes. Never show parts of pass 1 and pass 2 as things in one view. compressed: BC7 (High Quality). Players are not in this list: Resources/Figures stays uncompressed.';
+  const sets = [{ name: 'crumbs-stall', pieces: Object.entries(STALL).map(([n, { at, cell, part }]) => ({ ...(cell || part ? { part: part ?? 'stall-' + n } : { who: n, move: 'stand' }), right: round(at[0] / 77), up: round(at[1] / 77) })) }];
+  const about = 'Made by tools/first-world.mjs list. Never edit by hand. x, y, width, height: the box, in pixels from the upper left of the sheet. hingeX, hingeY: the point the picture is placed and turned by, from the upper left of the box. That is the form PictureSheet reads. blocksWide, blocksHigh: how large it is in the World at scale 1. layer: the place in layers, back to front. key: its letter in first-playtest-world.md. ownLight: darkness does not dim it. sheet: the name the game loads the file by, without its ending. picture: the name of the part in the list of its own sheet. note: what is not final. pass: when it is taken, see passes. sets: things of several parts, in the order of drawing, each placed from the foot of the thing, right and up, in Blocks; who: not a part, but whoever stands there, in that move. Never show parts of pass 1 and pass 2 as things in one view. compressed: BC7 (High Quality). Players are not in this list: Resources/Figures stays uncompressed.';
   // Drawn and painted things never stand in one view (Art Director). So every part says when it is taken, and a file as soon as one of its parts is.
   for (const p of parts) p.pass = files.find(f => f.file === p.file).look === 'drawn' || p.name === 'painted-soil' ? 1 : 2; for (const f of files) f.pass = Math.min(...parts.filter(p => p.file === f.file).map(p => p.pass), f.look === 'drawn' ? 1 : 2);
-  return { about, passes: PASSES, layers: LAYERS, files, parts, trees };
+  return { about, passes: PASSES, layers: LAYERS, files, parts, trees, sets };
 }
-const text = () => { const { about, passes, layers, files, parts, trees } = list(), rows = a => '[\n' + a.map(v => '  ' + JSON.stringify(v)).join(',\n') + '\n ]'; return `{\n "about": ${JSON.stringify(about)},\n "passes": ${JSON.stringify(passes)},\n "layers": ${JSON.stringify(layers)},\n "files": ${rows(files)},\n "parts": ${rows(parts)},\n "trees": ${rows(trees)}\n}\n`; };
+const text = () => { const { about, passes, layers, files, parts, trees, sets } = list(), rows = a => '[\n' + a.map(v => '  ' + JSON.stringify(v)).join(',\n') + '\n ]'; return `{\n "about": ${JSON.stringify(about)},\n "passes": ${JSON.stringify(passes)},\n "layers": ${JSON.stringify(layers)},\n "files": ${rows(files)},\n "parts": ${rows(parts)},\n "trees": ${rows(trees)},\n "sets": ${rows(sets)}\n}\n`; };
 
 // ---------------------------------------------------------------- Does it hold?
 function check() {
@@ -115,6 +131,7 @@ function check() {
   // Pass 1 has a picture for every letter of the first World but the oak, which stays plain, and no thing in it is painted.
   const first = l.parts.filter(p => p.pass === 1); for (const k of '#hsrwviE-doLDACcKBPt:') if (!first.some(p => p.key === k)) wrong(`pass 1 has nothing for ${k}`); for (const p of first) if (by.get(p.file).look === 'painted' && p.name !== 'painted-soil') wrong(p.name + ' is painted and in pass 1');
   for (const t of l.trees) for (const n of [t.wood, ...t.leaves.map(v => v.part)]) if (!names.has(n)) wrong(`${t.name} needs ${n}`);
+  for (const t of l.sets) for (const n of t.pieces) if (n.part && l.parts.find(p => p.name === n.part)?.pass !== 2) wrong(`${t.name} needs ${n.part} in pass 2`);
   const mb = (v, bytes) => (v * bytes * 4 / 3 / 1048576).toFixed(1), all = look => l.files.filter(f => !f.inTheGame && f.look === look).reduce((s, f) => s + f.width * f.height, 0); say(`${l.files.length} files, ${l.parts.length} parts, ${l.trees.length} trees. In graphics memory with BC7: drawn ${mb(all('drawn'), 1)} MB, painted ${mb(all('painted'), 1)} MB (as they are: ${mb(all('drawn'), 4)} and ${mb(all('painted'), 4)})`); for (const k of [1, 2]) { const f = l.files.filter(q => q.pass === k && !q.inTheGame); say(`pass ${k}: ${f.length} files to copy, ${l.parts.filter(p => p.pass === k).length} parts, ${mb(f.reduce((s, q) => s + q.width * q.height, 0), 1)} MB`); } say(bad ? bad + ' wrong' : 'ok: every file is there, all sides divide by 4, every box lies in its sheet and is not empty'); if (bad) process.exitCode = 1;
 }
 
@@ -166,6 +183,18 @@ async function flat() {
   const out = join(base, 'pictures/flat-objects.png'), raw = join(process.env.TEMP ?? '/tmp', 'flat-objects.png'); writePng(raw, page.bytes()); write(raw, out, words); say(out);
 }
 
+/** The stall by day and in the Dim, by the list alone: two of its own size, and once twice as large. */
+async function stands() {
+  const { write } = await import('../../sandbox/look/words.mjs'), { figure, sheet: puppet } = await import('./gulp-crumb.mjs'), { CrumbPuppet } = await import('../art/gulp-crumb/motion.mjs'), l = json(join(to, 'first-world.json')), set = l.sets.find(s => s.name === 'crumbs-stall'), page = new Picture(1280, 560), words = [], crumb = puppet('crumb');
+  const at = (x0, wide, foot, S, night) => {
+    const sky = real(night ? '#1a2c40' : '#a9c4bf'), soil = real(night ? '#15110f' : '#463527'), shade = night ? [.62, .5, .34] : [1, 1, 1]; for (let y = 0; y < page.h; y++) for (let x = x0; x < x0 + wide; x++) page.p.set([...(y < foot ? sky : soil), 1], (y * page.w + x) * 4);
+    for (const n of set.pieces) { const x = x0 + wide / 2 + n.right * S, y = foot - n.up * S; if (n.who) { const c = new CrumbPuppet(crumb.rig); c.play(n.move); for (let i = 0; i < 240; i++) c.update(1 / 240); figure(page, crumb, { ...c.parts(), faces: -1 }, x, y, S, shade); continue; } const p = l.parts.find(q => q.name === n.part), k = S / l.files.find(f => f.file === p.file).pixelsPerUnit, q = Picture.open(join(root, p.file)); const m = p.ownLight ? [1, 1, 1] : shade, d = alone(q, [p.x, p.y, p.x + p.width, p.y + p.height], 0), u = new Picture(d.w, d.h); u.p.set(d.p); put(page, tinted(u, m), [0, 0, d.w, d.h], [p.hingeX, p.hingeY], x, y, k); }
+  };
+  const tinted = (q, m) => { for (let i = 0; i < q.p.length; i++) if (i % 4 < 3) q.p[i] *= m[i % 4]; return q; };
+  at(0, 330, 420, 77, false); at(330, 330, 420, 77, true); at(660, 620, 480, 160, false); words.push([165, 500, 'At game size, by day', 15, '#f3ead2', true], [495, 500, 'In lamplight', 15, '#f3ead2', true], [970, 520, 'As large as the file: 160 pixels a Block', 15, '#f3ead2', true]);
+  const out = join(base, 'pictures/first-world-stall.png'), raw = join(process.env.TEMP ?? '/tmp', 'first-world-stall.png'); writePng(raw, page.bytes()); write(raw, out, words); say(out);
+}
+
 // ---------------------------------------------------------------- For Unity
 /** Copies every picture that is not in the game yet, with a list in the one form that PictureSheet reads, and with the settings that Unity must import it with. A .meta that is there already stays, for its id is used elsewhere. */
 function toUnity(folder, pass = 2) {
@@ -180,4 +209,4 @@ function toUnity(folder, pass = 2) {
   copyFileSync(join(to, 'first-world.json'), join(out, 'World/first-world.json')); meta(join(out, 'World/first-world.json'), id(plain, 'World/first-world.json')); say(`${many} pictures, ${lists} lists of parts and first-world.json, each with its .meta, in ${out}`);
 }
 
-const what = process.argv[2]; if (what === 'objects') objects(); else if (what === 'list') { writeFileSync(join(to, 'first-world.json'), text()); say('art/first-world/first-world.json'); } else if (what === 'check') check(); else if (what === 'picture') await picture(); else if (what === 'oaks') await grove(); else if (what === 'new') await fresh(); else if (what === 'flat') await flat(); else if (what === 'copy') toUnity(process.argv[3], +(process.argv[4] ?? 2)); else say('objects, list, check, picture, oaks, new, flat or copy FOLDER PASS');
+const what = process.argv[2]; if (what === 'objects') objects(); else if (what === 'stall') stall(); else if (what === 'stands') await stands(); else if (what === 'list') { writeFileSync(join(to, 'first-world.json'), text()); say('art/first-world/first-world.json'); } else if (what === 'check') check(); else if (what === 'picture') await picture(); else if (what === 'oaks') await grove(); else if (what === 'new') await fresh(); else if (what === 'flat') await flat(); else if (what === 'copy') toUnity(process.argv[3], +(process.argv[4] ?? 2)); else say('objects, stall, stands, list, check, picture, oaks, new, flat or copy FOLDER PASS');
