@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Linq;
 using Lantern.Rules;
@@ -116,6 +115,62 @@ namespace Lantern.Tests
             Assert.Less(area.y, view.Y - view.Height / 2);
             CollectionAssert.AreEqual(picture.Cells.Take(picture.Width * picture.Height * 3),
                 light.Texture.GetRawTextureData());
+        }
+
+        [UnityTest]
+        public IEnumerator TheCentreOfAStoneUsesTheSameLightAsTheRules()
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                Assert.Ignore("This check needs a graphics device.");
+
+            var at = new Spot(48, 48);
+            var chunk = Chunk.Of(at);
+            world[at] = new Block(BlockKind.Stone);
+            var shapes = new ChunkShapes();
+            new ChunkPainter(look, world, objects).Paint(chunk, shapes);
+            mesh = new ChunkMesh(chunk, light);
+            mesh.Draw(shapes, new ChunkMesh.Buffer());
+            light.Update(new Picture(48.5f, 48.5f), System.Array.Empty<ShiningPlayer>(),
+                new[] { LightSource.Lamp(new Spot(51, 48)) });
+            var cell = light.Picture[at];
+            var multiplier = Brightness.Of(cell.Day / 255f, cell.Lamp / 255f, Brightness.ForBlocks, false, 0);
+            Color stone = ChunkMesh.Linear(shapes.Blocks[0].Colour);
+            var target = new RenderTexture(33, 33, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            var pixel = new Texture2D(1, 1, TextureFormat.RGBA32, false, true);
+            var eye = new GameObject("Stone check").AddComponent<Camera>();
+            try
+            {
+                eye.transform.position = new Vector3(48.5f, 48.5f, -10f);
+                eye.orthographic = true;
+                eye.orthographicSize = 0.5f;
+                eye.allowMSAA = false;
+                eye.clearFlags = CameraClearFlags.SolidColor;
+                eye.backgroundColor = Color.magenta;
+                eye.targetTexture = target;
+                yield return null;
+                yield return null;
+                RenderTexture before = RenderTexture.active;
+                try
+                {
+                    RenderTexture.active = target;
+                    pixel.ReadPixels(new Rect(16, 16, 1, 1), 0, 0, false);
+                }
+                finally
+                {
+                    RenderTexture.active = before;
+                }
+                Color seen = pixel.GetPixel(0, 0);
+                Assert.AreEqual(stone.r * multiplier.Red, seen.r, 2f / 255);
+                Assert.AreEqual(stone.g * multiplier.Green, seen.g, 2f / 255);
+                Assert.AreEqual(stone.b * multiplier.Blue, seen.b, 2f / 255);
+            }
+            finally
+            {
+                eye.targetTexture = null;
+                Object.Destroy(eye.gameObject);
+                Object.Destroy(pixel);
+                Object.Destroy(target);
+            }
         }
 
         [Test]
