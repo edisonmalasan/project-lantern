@@ -1,6 +1,6 @@
 # Pacing check: the first Unity World
 
-Written 2026-12-26 by the Game Director. **Read on paper and in [the picture](../design-system/pictures/plain-blocks-world.png); nothing has run in Unity yet.** Checks [the 200 × 100 World](first-playtest-world.md) for two players under [the first slice](unity-side.md), [its minimal UI](first-world-ui.md), and [the evening sheet](first-unity-playtest.md).
+Written 2026-12-26 by the Game Director. **Read on paper and in [the pre-change picture](../design-system/pictures/plain-blocks-world.png) (redrawn by the Art Director afterwards with `docs/design-system/tools/plain-blocks.mjs`); nothing has run in Unity yet.** Checks [the 200 × 100 World](first-playtest-world.md) for two players under [the first slice](unity-side.md), [its minimal UI](first-world-ui.md), and [the evening sheet](first-unity-playtest.md).
 
 Source speeds: walk `9` Blocks/s, dash `22` for `0.16` s (`~13` Blocks/s paced), Tether `reach` `6` and `pullSpeed` `18`, Loose dig `3.0`/s, Firm dig `1.5`/s, `Lamp` `130` (`-10` per air step, `Full` `60`).
 
@@ -48,15 +48,14 @@ Neither [the Step 0 sheet](../playtest-sheet.md) nor [the evening sheet](first-u
 
 > **"When did you need your friend—or wait for them—while digging, lighting the dark, or crossing a gap?"**
 
-## Proposed cell changes (for after the loader matches the current grid)
+## Applied cell changes (Level Designer pass on the accepted proposal)
 
-Do **not** edit [the drawing](first-playtest-world.md#1-the-feel-world-200--100-blocks) yet; keep `U1` aligned first. All four keep `walk_reachable` intact (`jumps <= 3`, zero tools) and use no new rules, numbers, or Mobs:
+All four accepted changes are now applied identically to [the drawing](first-playtest-world.md#1-the-feel-world-200--100-blocks) and `FeelWorld.Text.cs`. Level Designer adjustments for reach and spacing (`Tether reach = 6`, no aim flicker):
 
-1. **Sky-swing return line (`o` across `x = 95..183`):** change `.` to `o` at `(183, 56)`, `(162, 58)`, `(145, 58)`, `(137, 58)`, `(129, 58)`, `(110, 56)`, `(102, 56)`, and `(95, 56)` (`8` cells).
-   - *Reason:* Connects the east patio over both house roofs (`8b` hole at `(169, 56)` included) and the bare tree `T` `(110)` straight into Station 4's hooks (`88 -> 59`), turning the `25–30` s backtrack into a `~10` s aerial swing course.
-2. **Minute-1 friend pull & swing perch at Station 2 (`x = 39`):** change `(39, 58)` to `L` and `(39, 62)` to `o` (`2` cells).
-   - *Reason:* Gives a `5`-Block high lit perch above `(39, 53)` reachable via Station 3's `(45, 56)` where Player A pulls Player B straight up with Tether (`5 <= 6`) or acts as a living swing point within the first minute.
-3. **Deep ore-and-hook pocket under Cellar 10 (`169..180 × 22..34`):** cut `.` in `169..180 × 24..31` and `(169..170, 32..34)`, put `-` at `(169..170, 26/29/32/34)` and `(173, 27)`, `L` at `(173, 28)` (`30` glow at `(170, 35)`, `80` at `(174, 24)`), `o` at `(175, 30)`, `v` at `(178..180, 25..26)`, `h` at `(172..177, 22..23)`, and `i` at `(174..175, 23)`.
-   - *Reason:* Replaces the dead-end wall at `(168, 35)` with a glowing drop, brass seam, and unbreakable-for-now `ColdIronOre` that hooks players into going deeper.
-4. **Cellar 10 entry light (`x = 189, y = 35`):** change `(189, 35)` from `.` to `L` (`1` cell).
-   - *Reason:* Lights the foot of shaft `192..195` (`30` at `(179, 35)`) so players see the cellar and platforms on arrival in slice 1 (Station 7 remains the pure darkness test), while keeping `(173, 28)`'s spill visible at the west end.
+1. **Sky-swing return line (`12` `o` across `x = 95..183`):** `(183, 56)`, `(175, 60)`, `(167, 60)`, `(160, 60)`, `(152, 60)`, `(144, 56)`, `(136, 56)`, `(128, 56)`, `(119, 60)`, `(110, 56)`, `(102, 56)`, and `(95, 56)`.
+   - *LD adjustment & reason:* Keeps every step `7..9` Blocks apart (the original `183 -> 162 -> 145 -> 129 -> 110` proposal left `17`–`21` Block spans over `#8b`, `#8a`, and Hill `#6`; lowered `144, 136, 128` from `y = 58` to `y = 56` so every flat-ground hook is `5.1 <= 6` from ground, added `y = 60` hooks over roofs/hill clear of `#8b`'s `(169, 56)` fault, minimum spacing anywhere stays `6.08`).
+2. **Minute-1 friend pull & swing perch at Station 2 (`x = 39`):** `(39, 58)` `L` and `(39, 62)` `o` (`2` cells, as proposed).
+   - *Reason:* Gives a `y = 58` lit perch above `(39, 53)` unreachable by jump (`>= 4 > 3.5`) from Station 2 or `(46, 54)`, reachable by Player A from Station 3's upper `-` (`y = 56`/`59`), where Player A Tether-pulls Player B up from `(46, 54)` (`5.66 <= 6`).
+3. **Deep ore-and-hook pocket under Cellar 10 (`169..180 × 22..34`):** cut `.` in `169..180 × 24..31` and `(169..170, 32..34)`, `-` at `(169..170, 26/29/32/34)` and `(173, 27)`, `L` at `(173, 28)` (`Light.cs` 8-way: `48` glow at `(170, 35)`, `86` at `(174, 24)`), **`o` moved to `(175, 29)`**, `v` at `(178..180, 25..26)`, `h` at `(172..177, 22..23)`, and `i` at `(174..175, 23)`.
+   - *LD adjustment & reason:* Lowered `o` by 1 row from `(175, 30)` to `(175, 29)` so players standing on the pocket floor at `(175, 24)` can grab it directly (`5.1 <= 6`, vs `6.1 > 6` at `y = 30`).
+4. **Cellar 10 entry light (`x = 189, y = 35`):** `(189, 35)` `L` (`1` cell, as proposed; `30` at `(179, 35)`, `34` at `(172, 35)`).
