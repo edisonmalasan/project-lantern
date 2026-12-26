@@ -41,6 +41,29 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>All of a Pin organ that a save has to keep.</summary>
+    public readonly struct PinOrganState
+    {
+        public readonly PinPhase Phase;
+        /// <summary>Seconds of play since the key began to turn, and how many of them had passed when the last pin so far stopped.</summary>
+        public readonly double Elapsed, LastStop;
+        /// <summary>One bit for each pin that flies no more.</summary>
+        public readonly int Stopped;
+        private readonly Guid[] hit;
+
+        public PinOrganState(PinPhase phase, double elapsed, double lastStop, int stopped, IEnumerable<Guid> hit)
+        {
+            Phase = phase;
+            Elapsed = elapsed;
+            LastStop = lastStop;
+            Stopped = stopped;
+            this.hit = hit == null ? null : new List<Guid>(hit).ToArray();
+        }
+
+        /// <summary>Whom this burst has hurt already.</summary>
+        public IReadOnlyList<Guid> Hit => hit ?? Array.Empty<Guid>();
+    }
+
     /// <summary>
     /// The Pin organ (docs/sandbox/step-3-numbers.md, 3C), only on the Host. Whoever enters the two cells ahead of it turns
     /// its red key. It changes nothing in the World and takes no health itself: it says what happened.
@@ -72,11 +95,13 @@ namespace Lantern.Rules
         private int stopped;
         private readonly HashSet<Guid> hit = new HashSet<Guid>();
 
-        public PinOrgan(Spot at, bool facesRight)
+        public PinOrgan(Spot at, bool facesRight, PinOrganState saved = default)
         {
             At = at;
             FacesRight = facesRight;
         }
+
+        public PinOrganState Save() => default;
 
         public PinPhase Phase => phase;
 

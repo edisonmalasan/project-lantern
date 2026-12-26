@@ -407,5 +407,63 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Ada, Hits(news).Single().Who);
             Assert.AreEqual(Turned(9), Stops(news).Last(), 0.01f);
         }
+
+        private static PinOrgan Loaded(PinOrgan organ) => new PinOrgan(organ.At, organ.FacesRight, organ.Save());
+
+        [TestCase(0.3)]
+        [TestCase(0.6)]
+        [TestCase(0.75)]
+        [TestCase(1.0)]
+        [TestCase(1.3)]
+        [TestCase(2.5)]
+        public void ALoadInTheMiddleNeverPlaysALaunchTwice(double saved)
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            var news = new List<PinEvent>(SetOff(organ, world));
+            news.AddRange(Run(organ, world, saved, Player(Ada, 9.5f)));
+            organ = Loaded(organ);
+            // Ready 2 s after the last pin reached her, at 1.25.
+            news.AddRange(Run(organ, world, 3.24 - saved, Player(Ada, 9.5f)));
+            Assert.AreEqual(PinPhase.Resetting, organ.Phase);
+            news.AddRange(Run(organ, world, 0.01, Player(Ada, 9.5f)));
+            Assert.AreEqual(PinPhase.Idle, organ.Phase);
+            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4 },
+                news.Where(one => one.News == PinNews.Fires).Select(one => one.Pin));
+            Assert.AreEqual(5, Stops(news).Length);
+            Assert.AreEqual(1, Hits(news).Count);
+        }
+
+        [Test]
+        public void APinThatHasStoppedDoesNotFlyOnAfterALoad()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            Run(organ, world, 0.9, Player(Ada, 9.5f));
+            organ = Loaded(organ);
+            Assert.IsNull(organ.PinAt(0));
+            Assert.AreEqual(7.4f + 0.8f, organ.PinAt(2).Value + 3.2f, 0.01f, "The third is on its way.");
+            // She has gone. The others find nobody at her place and reach Bo, whom she hid.
+            var news = Run(organ, world, 1, Player(Bo, 12.5f));
+            Assert.AreEqual(Bo, Hits(news).Single().Who);
+            Assert.AreEqual(4, Stops(news).Length);
+        }
+
+        [Test]
+        public void AValueThatWasSavedStaysAsItWas()
+        {
+            PinOrgan organ = Organ();
+            World world = Cellar();
+            SetOff(organ, world);
+            PinOrganState early = organ.Save();
+            Run(organ, world, 0.9, Player(Ada, 9.5f));
+            PinOrganState later = organ.Save();
+            Run(organ, world, 3, Player(Ada, 9.5f));
+            Assert.IsEmpty(early.Hit);
+            CollectionAssert.AreEqual(new[] { Ada }, later.Hit);
+            Assert.AreEqual(PinPhase.Firing, later.Phase);
+            Assert.AreEqual(0.9, later.Elapsed, 1e-6);
+        }
     }
 }
