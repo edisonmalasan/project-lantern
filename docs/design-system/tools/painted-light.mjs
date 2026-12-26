@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { lab } from './painted.mjs';
 // The colour step and the daylight and lamp check for painted parts, shared by both Hill Ram sheets.
+import { readFileSync } from 'node:fs';
+import { copy, lab, smooth } from './painted.mjs';
 import { toLinear, fromLinear } from './sheet.mjs';
 
 export function coolWarm(q, amount) {
@@ -18,6 +18,21 @@ const tokens = JSON.parse(readFileSync(new URL('../tokens.json', import.meta.url
 export const dangers = Object.fromEntries(tokens.filter(t => t.name.startsWith('danger-'))
   .map(t => [t.name.slice(7), [1, 3, 5].map(i => toLinear(parseInt(t.value.game.slice(i, i + 2), 16) / 255))]));
 const targets = Object.entries(dangers).map(([name, rgb]) => [name, lab(...rgb)]);
+
+// Fragment rule in painted.md. Picture stores linear RGB already multiplied by alpha.
+// The mask comes from unlit paint. Only the coloured planes supply their own light.
+export function signal(part, light, danger) {
+  const q = copy(part), p = q.p;
+  for (let i = 0; i < p.length; i += 4) {
+    const a = p[i + 3];
+    if (!a) continue;
+    const y = (.2126 * p[i] + .7152 * p[i + 1] + .0722 * p[i + 2]) / a;
+    const paint = smooth(.015, .055, y), glint = .42 * smooth(.115, .175, y);
+    for (let c = 0; c < 3; c++)
+      p[i + c] = p[i + c] * light[c] * (1 - paint) + a * (danger[c] + (1 - danger[c]) * glint) * paint;
+  }
+  return q;
+}
 
 // For each level, light and round the 256 values of each channel once.
 const lights = [];

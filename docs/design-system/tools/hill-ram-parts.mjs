@@ -6,6 +6,7 @@ import { sheet } from '../../sandbox/look/step-1/canvas.mjs';
 import { Picture, lay, move } from './painted.mjs';
 import { coolWarm } from './painted-light.mjs';
 import { PER } from './hill-ram.mjs';
+import { motions } from './hill-ram-motion.mjs';
 
 const path = name => fileURLToPath(new URL('../' + name, import.meta.url));
 const json = name => JSON.parse(readFileSync(path(name + '.json')));
@@ -52,3 +53,8 @@ mkdirSync(path('art/hill-ram'), { recursive: true });
 const out = path('art/hill-ram/hill-ram');
 const list = sheet(out, 'hill-ram', PER, cuts, { gap: 8 });
 writeFileSync(out + '.json', JSON.stringify(list, null, 1) + '\n');
+const motion = motions();
+// One key per line so a small timing change is a small diff.
+const rows = motion.moves.map(m => JSON.stringify(m).replaceAll('{"time":', '\n   {"time":'));
+writeFileSync(out + '-motion.json', JSON.stringify({ ...motion, moves: undefined }).slice(0, -1)
+  + ',\n "moves": [\n  ' + rows.join(',\n  ') + '\n ]\n}\n');
