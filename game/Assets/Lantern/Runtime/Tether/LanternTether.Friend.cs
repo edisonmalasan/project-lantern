@@ -121,7 +121,9 @@ namespace Lantern
 
         private void ForgetThreads()
         {
-            HeldFast = heldAsGhost = lightPress = false;
+            HeldFast = heldAsGhost = false;
+            // A held Heal belongs only to the session in which it began.
+            lightPress = false;
             heldFriend = tapFriend = heldBy = null;
             flyTo = pullThread = pullHolder = null;
             pull = null;

@@ -75,6 +75,8 @@ namespace Lantern.Tests
             var server = new GameRules.WorldHost(new GameRules.SavedWorld(System.Guid.NewGuid(), "Room", world));
             LanternSpirit own = OwnSpirit(rig.Host);
             host.Teleport(new Vector2(16.5f, 12.4f));
+            Assert.AreEqual(0.8f, host.WorldBody.Width, 0.0001f, "prefab width used by WorldSession");
+            Assert.AreEqual(0.8f, host.WorldBody.Height, 0.0001f, "prefab height used by WorldSession");
             var wick = new GameRules.SavedCharacter(System.Guid.NewGuid(), "Wick", GameRules.Bag.ToStartWith());
             GameRules.WorldGuest me = server.JoinHere(1, wick, host.WorldBody);
             own.EnterWorld(me, 1, new Dictionary<int, LanternSpirit> { [1] = own });
