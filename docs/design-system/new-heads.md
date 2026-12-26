@@ -147,7 +147,7 @@ Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Passed by the Art
 
 - [heads-moves.png](pictures/heads-moves.png): the film, 8 seconds round and round, 1920 x 1080, at the size and the speeds of the game. A browser plays it; most picture viewers show only its first picture.
 - [heads-moves-strip.png](pictures/heads-moves-strip.png): 48 moments out of it, side by side.
-- `node docs/design-system/tools/heads-moves.mjs film` draws it again in about 3 minutes; `strip`, `look` and `measure` are explained at the top of the script.
+- `node docs/design-system/tools/heads-moves.mjs film` draws it again in about 2 minutes; `room` says in a second whether a fire is cut off by the edge of its panel; `strip`, `look` and `measure` are explained at the top of the script.
 
 **What it shows:** Wick, Glim, Tallow and Reed run into a jump, a swing and the release, two to the right and two to the left. Reed runs under roofs of 2, 1.5 and 1 Block and back. All four take two hits, stand and jump at the last flame, and heal twice. Glim passes two Tolls close to the edge of the gap. Tallow, a Ghost, is brought back by Wick, the eyes last.
 
@@ -184,7 +184,7 @@ Drawn on 2026-12-26 by the Artist, branch `art/masks-parts`. **Passed by the Art
 
 **Still open, not passed:**
 
-1. Flicker in real time. The Art Director saw the strip, the file and its timing, not the film playing.
+1. Flicker in real time. The Art Director saw the strip, single pictures out of the file and its timing, not the film playing. (Glim stays apart from the Toll at both passes: PASS, pictures 44 to 49 and 110 to 115. The panel that cut off the fire in the high jump is higher now.)
 2. Everything in Unity, and Glim beside a live Toll.
 3. The text of the display: names vanish on a bright sky. The Lead Programmer makes the plate of the player panel 88% solid (see Health and signs). Its contrast must be checked in the game, on snow and on a bright sky.
 4. The old figure with a lamp at the left of step 1's `small-group.png` is replaced separately.
