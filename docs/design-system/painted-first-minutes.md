@@ -150,7 +150,7 @@ The Art Director confirmed the cut, colours and even feet. The jaws and handle o
 
 ## Flattened by script
 
-By the Artist, 2026-12-26. **Waits for the Art Director. Nothing here has run in Unity.** Lamp, Scrap heap and Workbench as [style.md](style.md#the-first-five-minutes) asks for them after decision 74: few large shapes, one shadow, one light, no grain and no bevels.
+By the Artist, 2026-12-26. **The Art Director passed it the same day: pass 2, with the painted Meadow. Nothing here has run in Unity.** Lamp, Scrap heap and Workbench as [style.md](style.md#the-first-five-minutes) asks for them after decision 74: few large shapes, one shadow, one light, no grain and no bevels.
 
 ![Before and now, and in the painted Meadow](pictures/flat-objects.png)
 
