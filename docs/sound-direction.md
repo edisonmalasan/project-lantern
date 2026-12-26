@@ -132,7 +132,7 @@ The Blocks sort into seven groups by what they are made of. A new Block only nam
 | `heap-search`, `plant-picked` | You took something from a heap, bed or plant | near | 2 | A |
 | `spare-flame` | You have more health for good | near | 5 | A |
 | `door-open`, `door-shut`, `lamp-on`, `lamp-off` | What it says | near | 2 | A |
-| `lamp-touched` | You will wake here from now on. D and A on glass | you | 4 | A |
+| `lamp-touched` | You will wake here from now on. One tick of iron and flint, a puff, D and A together on glass | you | 4 | A, *made, file 6* |
 | `popper-fuse`, `popper-bang` | Get away; then the hole | near | 5 | A |
 | `dinner-bell` | Mobs are coming because somebody rang. A hand bell of tin, no bronze | all | 4 | A |
 | `potion`, `eat` | It worked | near | 3 | A |
@@ -156,14 +156,14 @@ From [the verdict on the first sounds](#the-game-directors-verdict-on-the-first-
 | File | It tells you | Who | Loud | When |
 |---|---|---|---|---|
 | `step-hard-1..3`, `step-soft-1..3`, `step-snow-1..3` | What you walk on, one step in three sounding: *hard* is stone, ore, brick, timber, glass and ice; *soft* is soil and all loose ground but snow | near | 1 | A |
-| `jump`, `land`, `dash` | Your own body answers | near | 2 | A, *draft* |
+| `jump-1..3`, `land-1..3`, `dash-1..3` | Your own body answers. Cloth and air, no note | near | 2 | A, *made, file 6* |
 | `ice-slide` (loop) | You are sliding | you | 1 | B |
-| `tether-hold`, `tether-let-go` | The thread holds, or not. D up to A; back down | near | 3 | A, *draft* |
+| `tether-hold`, `tether-let-go` | The thread holds, or not. A plucked string, D up to A; back down | near | 3 | A, *made, file 6* |
 | `tether-refused` | Not a Firm Block | you | 2 | A |
 | `tether-friend` | A friend has hold of you | the friend held | 5 | *Has* |
 | `reel-fly` | You fly to the hook. A string wound up fast | near | 3 | B |
 | `hurt` | You, or a friend, lost health | near | 6 | *Has* |
-| `heal`, `light-passed` | Healing; a friend's Light arrives | near | 3 | A, *draft* |
+| `heal`, `light-passed` | Healing, as long as it takes, then one note (*made, file 6*; stop it if healing is broken off); a friend's Light arrives | near | 3 | A |
 | `ghost-fall`, `ghost-revived` | A friend is down; is back | all | 5 | A *draft*; *has* |
 | `clean-hit` | You dodged well, and this hit was half as strong again. A clear *ting* on A | you | 4 | A |
 | `burning` (loop), `stuck`, `cactus` | What is happening to whoever you see it on | near | 2 | B |
@@ -244,7 +244,7 @@ Four sounds for each: **warning** (*near*, 5, as long as its warning), **strike*
 | Scatter Stone | Many small stones click open | B |
 | Geode Crab | Crystals creak apart | B |
 | Cross Boot, Cross Umbrella | Leather and lace; a snap | B |
-| Lost Postman | Paper crackles as the arm winds | B |
+| Lost Postman | Paper crackles as the arm winds. And `letter-batted`, `postman-bow`, `map-read` (*made, file 6*) | B |
 
 **Four warn by falling silent:** Silt Diver, Nine Breaths, Nine Hundred Years and Stone Beard. That is the strongest warning in the plan and the easiest to miss in a loud moment, so each also gets a short quiet sign when the silence begins.
 

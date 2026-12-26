@@ -395,8 +395,24 @@ def own_moves():
     return out
 
 
+def lost_postman():
+    """All paper, as he is. Never a crackle that climbs: that is a warning."""
+    flutter = clock(0.3)
+    flies = air(0.3, 7101, 3000, 7500, 0.15) * (0.5 + 0.5 * np.sin(2 * np.pi * 27 * flutter))
+    batted = layered(0.36, (0, dust(0.07, 7100, 600, 4500, 65), 1.0), (0, modes(0.06, (380, .6, 70), (690, .4, 90)), 0.9), (0.04, flies, 0.5))
+    # He bends, the paper gives way slowly and sinks; then he is up again with one small fold.
+    t = clock(0.5)
+    sinks = sum(band(noise(len(t), 7110 + i), f / 1.3, f * 1.3, 3) * np.clip(1 - np.abs(t / 0.5 * 3 - i - 0.3), 0, 1)
+                for i, f in enumerate((1500, 1000, 650, 430)))
+    bow = layered(0.75, (0, shape(sinks * (0.6 + 0.4 * noise(len(t), 7115)), 0.04, 0.15), 1.0), (0.56, crumbs(0.13, 7116, 7, 500, 1500, 0.01), 0.5))
+    # Two folds open and are smoothed flat with the hand.
+    fold = [layered(0.14, (0, crumbs(0.13, 7120 + i, 9, 900, 5000, 0.007), 1.0), (0, dust(0.05, 7122 + i, 700, 3500, 60), 0.6)) for i in range(2)]
+    read = layered(0.8, (0, fold[0], 0.7), (0.2, fold[1], 0.9), (0.38, air(0.36, 7125, 300, 1300, 0.3), 0.7))
+    return {"letter-batted": even(batted, -31, -9), "postman-bow": even(bow, -37, -14), "map-read": even(read, -36, -14)}
+
+
 def moves():
-    return strikes() | own_moves()
+    return strikes() | own_moves() | lost_postman()
 
 
 # --- What is heard, second by second ---
@@ -585,6 +601,7 @@ def hear_moves(sounds):
     hear.part("**The thread holds, and you let go,** twice", ["tether-hold", "tether-let-go"] * 2, 0.7, 0.4)
     hear.part("**Healing:** it grows as long as it takes, then one note", ["heal"], 1.5, 0.4)
     hear.part("**A lamp catches:** you will wake here from now on", ["lamp-touched"], 1.1, 0.4)
+    hear.part("**The Lost Postman:** you bat a letter back at him, twice; he bows; you open a map", ["letter-batted", "letter-batted", "postman-bow", "map-read"], 0.95, 0.4)
     start = hear.as_in_game_from = hear.now
     hear.part("**Out for a run,** as loud as in the game: jumping, dashing, swinging, and in between a little stone is dug", [None] * 12, 1.0, 0.3)
     for i in range(4):
@@ -787,7 +804,8 @@ def moves_trains(sounds):
     trains = {f"{name[4:-7]} strikes": ([name], 0.6) for name in sounds if name.endswith("-strike")}
     takes = range(1, 4)
     trains |= {"jump and land": ([f"{name}-{i}" for i in takes for name in ("jump", "land")], 0.3), "dash": ([f"dash-{i}" for i in takes], 0.51),
-               "the thread": (["tether-hold", "tether-let-go"], 0.35), "heal": (["heal"], 1.35), "lamp-touched": (["lamp-touched"], 1.0)}
+               "the thread": (["tether-hold", "tether-let-go"], 0.35), "heal": (["heal"], 1.35), "lamp-touched": (["lamp-touched"], 1.0),
+               "letter-batted": (["letter-batted"], 0.5)}
     return trains
 
 
