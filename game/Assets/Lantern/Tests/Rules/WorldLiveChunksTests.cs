@@ -152,13 +152,13 @@ namespace Lantern.Tests.Rules
         public void LiveChunksFollowWhoWakesAtAFarLamp()
         {
             MakeWorld(640);
-            WorldObject lamp = LampAt(600);
+            WorldObject lamp = LampAt(500);
             Pc reed = Joined(1, 240.5f);
             harbour.Lamps.Touch(reed.Character.Id, truth, lamp);
             host.Hurt(1, 100, HurtFrom.Boss);
             Play(10);
 
-            AssertAt(601.5f, reed.Body);
+            AssertAt(501.5f, reed.Body);
             Assert.IsTrue(reed.Guest.Ground.Has(reed.Body), "the ground there has arrived");
             Assert.IsTrue(reed.Guest.Ground.IsUnknown(new Spot(240, Ground - 1)), "and the old one is left");
             AssertTheSame(reed);
