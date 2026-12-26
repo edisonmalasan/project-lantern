@@ -1,6 +1,6 @@
 # What the player sees in step 3
 
-For [The long way down](roadmap.md), from the Game Designer's `step-3.md` at `df0698da`, especially section 2. These are wireframes. The geography, figures and numbers in a particular picture stand in for a game in progress. Nothing here has been played.
+For [The long way down](roadmap.md), from the Game Designer's `step-3.md` and `step-3-numbers.md` at `2df3d268`, especially section 2. These are wireframes. The geography, figures and numbers in a particular picture stand in for a game in progress. Nothing here has been played.
 
 Keep the [display and safe areas](screens-two.md#1-the-display), [one button table](screens-two.md#7-every-button-in-one-table) and [drawing rules](../design-system/style.md#light-movement-and-screens). The measurements below are at 1920 × 1080. Scale the whole picture by ⅔ at 1280 × 720, including the 27 px minimum (18 there). The drawings use Georgia and Segoe UI until the game's type is in place. At 125% and 150% grow the letters first, wrap and give rows more height. Never shrink a line to fit. A thin frame at all four corners always says what a press will do.
 
@@ -10,9 +10,11 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 3B, 3O and Q3. [The first sketch](screens-and-controls.md#map) showed a later game. Only the full map opens now. The small map, Long Thread and permission to travel to friends wait for step 4.
 
-[![Four friends and Reed’s pin in the dark, controller, 1920 × 1080](look/step-3/map-1920.png)](look/step-3/map-1920.png)
+[![Four friends, far-away seen land, pins in the dark and full pin limits, controller, 1920 × 1080](look/step-3/map-1920.png)](look/step-3/map-1920.png)
 
 [![Wick has opened the map again two seconds after a hit, keyboard, 1280 × 720](look/step-3/lamp-1280.png)](look/step-3/lamp-1280.png)
+
+[![Live waiting cue at the origin Great Lamp while destination ground loads, controller, 1280 × 720](look/step-3/travel-1280.png)](look/step-3/travel-1280.png)
 
 ### Finding a place
 
@@ -35,7 +37,7 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 ### What to draw
 
-The hatch is unseen. Plain air, solid ground and the open cuts through it come only from Spots this character has seen lit in this World. From the start of a Visit, each lit Spot whose centre is within 12 Blocks of **any** standing player’s centre appears at once for everybody then present, even with the map shut or far away. Add it to each present character's record. On rejoining, keep your own record and get all current pins, then share new light. Never copy another player's earlier exploration or fill in the route to a friend.
+The hatch is unseen. Plain air, solid ground and the open cuts through it come only from Spots this character has seen lit in this World. From the start of a Visit, each lit Spot whose centre is within 12 Blocks of **any** standing player’s centre appears at once for everybody then present, even with the map shut or far away. Add it to each present character's record. Draw held Chunks directly, and draw unheld land seen earlier from the character's bounded seen-picture plus its changes (one byte per Spot, up to 1.2 MB before run packing). A discovered bit alone never draws unheld land. On rejoining, keep your own record and get all current pins, then share new light. Never copy another player's earlier exploration or fill in the route to a friend.
 
 | Sign | When the frame reaches it |
 |---|---|
@@ -46,15 +48,16 @@ The hatch is unseen. Plain air, solid ground and the open cuts through it come o
 | Pennant | The owner's name and distance. Show their current face if here. Keep the name when they leave |
 | Tied bundle | Only when that rule is in play. Keep the day with each of yours |
 
-Use the same distance and singular as the [edge arrow](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1). In plain sight or on hatch, press to put down a pin. On **your** pin press again to take it out. On another person's the line explains whose it is. You can place your own there too. Your pin takes priority on that Spot next time. On a lamp use the ground in the stack to pin it. A successful pin shows its pennant to everyone, even if the owner goes, the World closes or the next player has never been here. The Host checks the owner by character, never by name, player number or colour. No deletion from a double click or from holding A. Wait for the answer before another change.
+Use the same distance and singular as the [edge arrow](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1). In plain sight or on hatch, press to put down a pin. Each owner may keep at most **8 pins** in a World, and **32 in all** across all owners including absent ones. Re-pinning your own `(owner, Spot)` updates that pin in place even at either limit without changing either count. Trying to place a 9th personal or 33rd World pin on a new Spot is refused (`map.pins_full`, `map.world_full`) without replacing anything. On **your** pin press again to explicitly take it out (`map.remove`), freeing a place in both counts. On another person's the line explains whose it is. You can place your own there too. Your pin takes priority on that Spot next time. On a lamp use the ground in the stack to pin it. A successful pin shows its pennant to everyone, even if the owner goes, the World closes or the next player has never been here. The Host checks the owner by character, never by name, player number or colour. No deletion from a double click or from holding A. Wait for the answer before another change.
 
 ### Travelling
 
-Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a burning one. The line offers Travel, free. Use the same press as pinning. If locked, show the lock, the action and one reason. A press there **never** sets a pin. A Ghost can read the map but cannot travel.
+Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a burning one within 3 Blocks inclusive of your standing body centre. The line offers Travel, free. Use the same press as pinning. If locked, show the lock, the action and one reason. A press there **never** sets a pin. A Ghost can read the map but cannot travel.
 
 1. Check the departure, another destination, both fires and whether a boss is awake. On an unlit lamp show which condition is missing. One happy Resident or two housed Residents within 60 Blocks lights it. A second Great Lamp in the same land is refused at placement.
 2. For 5 s after the most recent hit show whole seconds left, rounded up. At exactly 5 s clear the lock. No queued ride. Another hit closes the map and starts the wait afresh.
-3. While asking, leave the frame on that lamp. The Host checks both ends again at departure. If a room goes or a boss wakes, stay put and show why. Close or a hit before departure cancels the pending choice. Wait at origin for destination Chunks before committing. Recheck range and fires. At foot height choose the nearest supported clear safe unoccupied Spot within three columns, tie left. If none remains cancel without moving. A later close cannot undo travel. Never draw a player falling through missing ground. Each traveller gets only their own answer.
+3. On requesting travel, **close the map back to live play at the origin lamp** (never a black screen). Show a small non-blocking cue at the lower right naming the destination, the 10-second maximum wait and the Cancel key (`E` or `DP up`), while keeping health, friends and warnings clear. The traveller stays live and vulnerable and can move, jump, dash, attack, heal, press Cancel or walk past 3 Blocks of the origin lamp to call it off. Refuse a second pending transfer while one waits.
+4. Once destination Chunks arrive for that traveller, the PC sends `"ready"` tied to this Visit and transfer id. The Host waits at most **10 s**, then checks origin range, standing/not Ghost, both lamps, boss, damage wait and landing footing, reserving the nearest supported clear safe unoccupied Spot at foot height within three columns (tie left) in one atomic step. If called off (10 s timeout, Cancel, leaving 3 Blocks, a hit before departure, becoming a Ghost, boss wake, lamp gone/unlit, no safe footing or leaving), the Host clears the temporary preload, leaves the traveller at the origin lamp with no extra cooldown (a hit keeps its 5 s wait), clears the cue and shows a brief non-blocking reason (`map.travel_cancelled`, `map.travel_timeout`, `map.travel_far`, `map.travel_unsafe`). A later hit applies at arrival without reversing travel. Never draw a player falling through missing ground. Each traveller gets only their own answer.
 
 **Try it with four.** One digs, one fights, one shops and one follows a pin. Have two put pins on the last Spot together. Leave and return in reverse order. Each can remove just their own. A late fourth sees both flags on hatch until a fresh light reaches there. Compare 4.99 and 5 seconds and lose a room while a Guest tries to leave. Repeat on each device, with a hit over a bag under the map. The first picture after the hit must show play.
 
@@ -92,6 +95,7 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 - The flat line gives `gear.closed` on inspection, then `gear.closed_boss` once **The Last Bite** is known. A credited character's first win opens place 4 and bag cells 41–48 together. Show the fourth square and sixth row. Eight quick places remain separate, giving 56 in all. A repeat pays neither again. Compare a returning winner with a friend who missed it, also in another World.
 - A spare wick used in hand (left mouse or H, RT) raises maximum Light by 3, from 9 to 12 to 15. Add three bead places. At 15 keep the wick. It never changes either grid.
 - Keep [Thrown away](screens-two.md#the-bag) below the new row. T in Bag or the list on Q/Y discards. Press the emptied cell immediately to restore, or choose the dashed place later. Full means it waits. Another discard replaces it, a favourite cannot, and T outside still throws to the ground. At large type scroll the comparison with wheel or right stick. Keep the chosen item, action and refusal visible.
+- **Shrine gifts (`3A.4`):** waking an intact shrine's hand in Use reach grants one personal tool per character, saved by World, shrine and character. If the bag is full when claimed, write the gift to `Owed` in the same step and show `quest.reward_owed` in the lower-right pickup notice. It enters the bag automatically when room opens, with no second grant on reload.
 
 ## 3. Potions and effects
 
@@ -99,7 +103,19 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 
 [![Three players, inspecting the older potion and the separate healing wait, 1920 × 1080](look/step-3/effects-1920.png)](look/step-3/effects-1920.png)
 
-[![Earlier sketch only, superseded confirmation for a third potion, 1280 × 720](look/step-3/third-1280.png)](look/step-3/third-1280.png)
+[![Four friends, third potion preview before Drink in Bag with controller, 1280 × 720](look/step-3/third-1280.png)](look/step-3/third-1280.png)
+
+### Brewing on the Shelf
+
+[![A batch brewing on the Shelf, saved with 40 s left, controller, 1280 × 720](look/step-3/shelf-1280.png)](look/step-3/shelf-1280.png)
+
+[![One finished potion waiting on the Shelf for whoever takes it, keyboard, 1280 × 720](look/step-3/shelf-take-1280.png)](look/step-3/shelf-take-1280.png)
+
+- Press E or tap D-pad up at a Brewing Shelf (`3I.1`). The Shelf holds one batch and saves its exact ingredients and remaining play time with the World (e.g. saving after 20 s reopens with 40 s left), or any uncollected finished potions still on it.
+- Starting a batch takes 2 glass and a valid pair (60 s to brew), or any unmatched pair of valid brewing ingredients for two Wrong potions. Refuse missing materials, unavailable recipes or an occupied Shelf (`shelf.busy`, `shelf.take_first`). Leaving has no effect.
+- Spend 1 Light (`shelf.finish`) to complete a brewing batch at once. At zero it finishes once; never charge Light for an already finished batch.
+- Finished potions stay on the Shelf for any player in Use reach (`shelf.take`). The Host handles collection in receipt order, transfers only what fits and leaves any remainder on the Shelf.
+- Breaking a brewing Shelf drops the original ingredients including both glass. Breaking a finished Shelf drops only the uncollected potions.
 
 ### One press for health
 
@@ -115,7 +131,7 @@ Select a timed potion in Bag, Q or Y, then Mark for drinking. The small bottle a
 |---|---|
 | Empty place | Start the effect for 5 minutes unless its recipe gives another time |
 | Same effect already running | Refresh to full duration, once. Never add the two amounts or durations. Move it to the newer end |
-| Two different effects running | Before spending, show the incoming name and `shelf.full` with the oldest name and live time left. Keep both running |
+| Two different effects running | Before spending, show the incoming name and `drink.preview` (the `shelf.full` warning without *"Drink it?"*) with the oldest name and live time left. Keep both running |
 | Bag preview | Show the warning on selection. Drink uses one dose immediately. Back out before Drink to keep it. No confirmation prompt |
 | Same request twice or contents changed | The Host validates the dose and applies once against live effects, expiring effects first. Refresh the display |
 
@@ -191,11 +207,11 @@ Use [Peg's reward panel](screens-two.md#peg-and-the-two-first-quests-step-2-tick
 
 ## Checking the drawings
 
-Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters. After that change the nearest pixel in the 12 pictures was 11.34 from a danger in OKLab × 100, above the required 8.
+Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters. After that change the nearest pixel across all 15 pictures was 11.34 from a danger in OKLab × 100, above the required 8.
 
-The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the 92 drafts below was 56 characters with the example limits. I also tried Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
+The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the drafts below was measured across Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
 
-- Reserve up to four lines of 60 for a long question on an 840-wide card. Move its top up and scroll the comparison above. Keep both choices fixed. The two short prompts for drinking on hold fit one line in 600, leaving room for a sign.
+- Reserve up to four lines of 60 for a long preview on a 462-wide card, or above the footer in Bag. Keep the oldest effect, live time and `Drink` / `Back` clear. The two short prompts for drinking on hold fit one line in 600, leaving room for a sign.
 - At large type a single reward line can take two rows in 336. Page the notice one part at a time in the same corner, name and coins first, then the item and any full-bag reason. Give each part 5 s. Keep the named item on the card if a long translation cannot fit even alone. Keep the waiting symbol until the bag has room.
 - The map's explanation may take a whole row of 1750, under the name and distance. The final type, translated copy, controller focus in motion and network behaviour still need a playtest.
 
@@ -203,10 +219,11 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 
 | Owner | Decision or remaining check |
 |---|---|
-| 3B | Allow one pin per character per Spot, including unseen ground. Keep the owner id and last name shown while away. Never reveal ground. Refuse a ninth personal or 33rd World pin, counting absent owners. |
-| 3O | Standing only, no Ghosts. Use 3 Blocks inclusive centre to centre. Host departure settles the race. A later hit applies at arrival. |
+| 3B | Allow one pin per character per Spot, including unseen ground. Keep the owner id and last name shown while away. Never reveal ground. Refuse a ninth personal or 33rd World pin, counting absent owners. Re-pinning your own Spot updates it in place at either limit without changing counts. |
+| 3O | Standing only, no Ghosts. Use 3 Blocks inclusive centre to centre. Close map back to live play with destination cue, 10 s max wait and `E` / `DP up` Cancel. Host departure settles the race. A later hit applies at arrival. |
 | 3H | Thumb Skates count as moving. Permit duplicate names subject to two per kind and no conflicting moves on one press. |
-| 3I | Refresh counts as newest, tie by Host order. Mark two different timed kinds at most. A third mark leaves both ticks. Wrong is cosmetic for 60 s, uses neither place and cannot be marked. Defer replacements to Bag. |
+| 3I | Refresh counts as newest, tie by Host order. Mark two different timed kinds at most. A third mark leaves both ticks. Wrong is cosmetic for 60 s, uses neither place and cannot be marked. Defer replacements to Bag; show warning on `Drink` selection with no confirmation prompt. Batch ownership stays with the Brewing Shelf and World save. |
+| 3A.4 | Shrine hand gifts save by World, shrine and character; a full bag writes to `Owed` in the same step and reuses `quest.reward_owed`. |
 | 3L | Save the address with the World. No carrier or bag item. Replace a lost door automatically under Q6, even if the person who accepted has left. |
 | 3N–3O | Count each lamp independently within 60 inclusive. Door and shop show the room land’s lamp. Show the other known lamp on the map too. |
 | 3M | Every board mirrors Dot from the next Bright after the letter. At five remaining offer the lamp job. At four or fewer skip ahead without adding lamps. |
@@ -238,15 +255,24 @@ Drafts only. Buttons come from bindings. Keep the [step 1](words-step-1.md), [st
 | `map.remove` | Take out pin |
 | `map.owner` | Pinned by {name} |
 | `map.other` | Only {name} can take this pin out. |
+| `map.pin_count` | Your pins {have} of {max} · World {world} of {world_max} |
+| `map.pins_full` | Places full: new spot refused. Re-pin here updates in place. |
+| `map.pin_full_personal` | 8 of 8 pins used. Take one out first. |
+| `map.pin_full_world` | All 32 World pins used. |
 | `map.great` | Great Lamp |
 | `map.go` | Travel |
 | `map.here` | Stand by a burning Great Lamp. |
 | `map.another` | Choose another Great Lamp. |
 | `map.out` | This Great Lamp is out. |
-| `map.pending` | Waiting for the lamp. |
+| `map.wait_dest` | To {place} |
+| `map.wait_lamp` | Waiting for ground · {number} s |
+| `map.wait_range` | Cancel · stay in 3 Blocks |
+| `map.travel_cancelled` | Travel cancelled. |
+| `map.travel_timeout` | Travel timed out. |
+| `map.travel_far` | Stepped too far from the lamp. |
+| `map.travel_unsafe` | No safe ground there. |
 | `map.hit` | Travel in {number} s. |
 | `map.ghost` | Get up first. |
-| `map.wait` | Waiting for safe ground. |
 | `map.land_full` | This land has a Great Lamp already. |
 
 For Gear reuse [the bag and Gear keys](words-later.md#6-the-bag-and-the-gear-page-steps-1-to-5a), `item.felt_soles`, `item.thumb_skates` and its card, `shop.swap`, `menu.back`, `refuse.bag_full` and `refuse.favourite`. The number in `gear.accessories` is 4 here.
@@ -261,7 +287,7 @@ For Gear reuse [the bag and Gear keys](words-later.md#6-the-bag-and-the-gear-pag
 | `gear.more_room` | Another Accessory and eight more places in your bag. |
 | `wick.full` | You already have 15 Light. |
 
-For potions reuse `bag.potions`, `item.rest_potion`, `refuse.potion_none`, `refuse.health_full`, `shelf.full`, `gear.armour_hit`, `card.set`, `set.lamplighter`, `set.lamplighter.rule`, `menu.cancel` and `help.choose`. The old `refuse.potion_wait` now sounds as if it blocks timed potions too. The two proposed healing lines below would replace it in this step and handle one second.
+For potions reuse `bag.potions`, `item.rest_potion`, `refuse.potion_none`, `refuse.health_full`, `gear.armour_hit`, `card.set`, `set.lamplighter`, `set.lamplighter.rule`, `menu.cancel` and `help.choose`. The old `refuse.potion_wait` now sounds as if it blocks timed potions too, and `shelf.full` in [later words](words-later.md) ended with *"Drink it?"* for the retired confirmation prompt. The `drink.wait*` and `drink.preview` lines below replace them in step 3.
 
 | Proposed key | Text |
 |---|---|
@@ -273,9 +299,21 @@ For potions reuse `bag.potions`, `item.rest_potion`, `refuse.potion_none`, `refu
 | `drink.none` | No marked potions. |
 | `drink.empty` | No potion is working now. |
 | `drink.use` | Drink |
+| `drink.preview` | This ends {item}, {time} left. |
 | `drink.bag` | Replace in Bag |
 | `drink.end` | End effect |
 | `drink.confirm` | End {item} with {time} left? |
+| `shelf.title` | Brewing Shelf |
+| `shelf.left` | {number} s left |
+| `shelf.waiting` | {have} of {max} waiting |
+| `shelf.finish` | Finish now (1 Light) |
+| `shelf.take` | Take |
+| `shelf.busy` | Shelf busy until done. |
+| `shelf.take_first` | Take the last potion first. |
+| `shelf.wrong` | Wrong mixture |
+| `shelf.break_brew` | Saved with the World. Break drops ingredients. |
+| `shelf.break_done` | Occupied until empty. Break drops {number} potions. |
+| `shelf.break_done.one` | Occupied until empty. Break drops 1 potion. |
 | `item.miners_potion` | Miner’s potion |
 | `item.miners_potion.card` | Dig a quarter faster. |
 | `item.glow_potion` | Glow potion |

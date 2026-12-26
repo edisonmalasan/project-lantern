@@ -617,7 +617,7 @@ One screen for all four: the chest's screen, with 40 places, its own picture at 
 - **The search needs no typing.** With a controller you go up to the field and press A: Steam's keyboard opens if there is one. The other way is to start from the thing: "What is this for?".
 - **What stands near counts for the page:** the bench, and water, wax, brass or mist beside it. A recipe that needs more says it in words: "needs water within 3 Blocks".
 - **From chests and vaults:** all within 16 Blocks (Cold Box for food: 40). Where each part would come from stands behind it. Your bag is used last if "Use my chests first" is on. A chest marked "not for crafting" and every favourite is left alone.
-- The Host takes everything and gives the result in one step. If a friend was faster: "Somebody took the wax. Nothing is lost."
+- The Host takes everything and gives the result in one step. For the **Brewing Shelf** (step 3), batches stay on the Shelf, save with the World and wait for whoever takes them: see [the third sheet](screens-three.md#brewing-on-the-shelf). If a friend was faster: "Somebody took the wax. Nothing is lost."
 - **Controller:** LT and RT turn tabs, left stick the recipes, right stick the text on the right, A makes, hold A makes more, Y the list.
 
 ### Joining in several steps (step 5b)
