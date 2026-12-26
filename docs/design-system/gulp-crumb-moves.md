@@ -1,6 +1,6 @@
 # The painted Gulp and Crumb in motion
 
-By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for Crumb; PASS for Gulp with two small data/part adjustments (`flatter` by lost-health share, and an ink + pale line on `under`).** Both are in since then, and so is the end of what lies there. Nothing here has run in Unity. No painting was changed: the parts are cut by script from [the repaints](painted-first-minutes.md).
+By the Artist, 2026-12-26. **Art Director verdict below (2026-12-26): PASS for Crumb; PASS for Gulp with two small data/part adjustments (`flatter` by lost-health share, and an ink + pale line on `under`).** Both are in, and so is the end of what lies there; checked again at `bef34705`: **PASS for both, without conditions.** Nothing here has run in Unity. No painting was changed: the parts are cut by script from [the repaints](painted-first-minutes.md).
 
 **Films:** [the Gulp, 45 s](pictures/gulp-painted.mp4) and [Crumb, 25 s](pictures/crumb-painted.mp4). The name of each move stands below the picture. The plain stage, the grey player and Crumb's lamp and room are stand-ins.
 
