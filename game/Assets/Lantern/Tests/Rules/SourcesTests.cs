@@ -267,6 +267,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void LongMeadowFindsHaveMadeAndMobSources()
+        {
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, Sources.Of(ItemKind.TurnipLamp));
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench), Source.Chests, Source.MobRare(MobKind.HillRam) },
+                Sources.Of(ItemKind.HardHead));
+        }
+
+        [Test]
         public void SourceEqualityChecksEveryField()
         {
             Assert.IsTrue(Source.Sold(ResidentKind.Crumb, 4) == Source.Sold(ResidentKind.Crumb, 4));

@@ -230,6 +230,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void LongMeadowMaterialsAndTurnipLampSayWhatTheyAreFor()
+        {
+            WhatFor lantern = Card(ItemKind.TurnipLantern, Who(Kinds(ItemKind.TurnipLantern)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.TurnipLamp), lantern.Makes);
+            CollectionAssert.IsEmpty(lantern.From);
+            Assert.AreEqual(1, lantern.Unknown, "Crowcoat");
+
+            WhatFor horn = Card(ItemKind.RootHorn, Who(Kinds(ItemKind.RootHorn)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.HardHead), horn.Makes);
+
+            WhatFor lamp = Card(ItemKind.TurnipLamp, Who(Kinds()));
+            Assert.AreEqual(3, lamp.CrumbPays);
+            CollectionAssert.IsEmpty(lamp.From);
+            Assert.AreEqual(1, lamp.Unknown);
+
+            WhatFor knownLamp = Card(ItemKind.TurnipLamp, Who(Kinds(ItemKind.TurnipLantern)));
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, knownLamp.From);
+            Assert.AreEqual(0, knownLamp.Unknown);
+        }
+
+        [Test]
         public void ItIsMadeAnewWhenTheyKnowMore()
         {
             SavedCharacter who = new SavedCharacter(Id, "Wren", new Bag());
