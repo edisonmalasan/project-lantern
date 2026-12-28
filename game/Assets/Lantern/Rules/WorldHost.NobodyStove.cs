@@ -77,7 +77,6 @@ namespace Lantern.Rules
             float open = homeStrike is NobodyCough ? NobodyHome.OpenAfterCough : NobodyHome.OpenAfterSlam;
             if (homeStrike is NobodyGust gust)
             {
-                StandFurnitureUp(homeStrikeBegan + gust.Length);
                 // It rests at the other end, and goes back from there.
                 setLeft = gust.ToTheRight ? NobodyHouse.SetFurthest : 0;
                 isSetGoingRight = !gust.ToTheRight;

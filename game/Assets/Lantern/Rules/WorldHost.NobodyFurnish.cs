@@ -133,6 +133,15 @@ namespace Lantern.Rules
                 }
                 if (met != null)
                     TipUnguarded(met);
+                if (IsHomeFighting && through >= gust.Length)
+                {
+                    // A single step can span the end of the Gust and part or all of the fresh turn.
+                    double end = homeStrikeBegan + gust.Length;
+                    CountUntil(end);
+                    if (!IsHomeFighting)
+                        return;
+                    StandFurnitureUp(end);
+                }
             }
             if (IsHomeFighting)
                 CountUntil(clock);
