@@ -1,0 +1,12 @@
+# Small ground, 3a.2 slice 3.
+[[break]]
+name = "forget to turn the ceiling"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Turn.cs"
+old = "BlockShape.CeilingRisesLeft => block.Shaped(BlockShape.CeilingRisesRight)"
+new = "BlockShape.CeilingRisesLeft => block"
+
+[[break]]
+name = "turn the plot like one Spot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Turn.cs"
+old = "Foot(find.Spot, width)"
+new = "Foot(find.Spot)"
