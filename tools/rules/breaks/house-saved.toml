@@ -1,0 +1,8 @@
+# One-off: what nobody-house-won missed.
+
+[[break]]
+name = "forget to save the conversion"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "Host.HouseChanged += ResidentChanged;"
+new = ""
+
