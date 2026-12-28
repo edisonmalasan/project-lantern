@@ -405,6 +405,8 @@ Do not start these yet. All prompts below follow [style.md](style.md#what-stays-
 
 ![Repainted Hill Ram assembled with Sheet C legs, Sheet D oak and Wick — standing, charging at night, greyscale, quarter size and silhouette](pictures/hill-ram-repaint.png)
 
+**Game sheet, 2026-12-26.** [Hill Ram parts and moves](hill-ram-parts.md) uses these cuts, the trial's legs and oak wood, and three miniature clumps from the repainted Meadow oak. The [game-size picture](pictures/hill-ram-parts.png) replaces the flat red test above for judging the warning. [Tint the part, keep the ink](painted.md#tint-the-part-keep-the-ink) applies to every painted Mob.
+
 #### 4. Crowcoat (new multi-part sheet — first night Mob, Dim 1)
 
 **Why fourth:** the defining surface Mob of the Long Meadow's first Dim ([creatures-meadow.md](../sandbox/creatures-meadow.md#crowcoat), minute 15). 1536 × 1024 on flat `#ff00ff`, facing right, parts separated for empty hanging day state vs. crow-carried walking state and progressive crow drops: `coat` (long tattered slate-brown farmer's coat open at the front with clean cut ragged hem, no scarecrow pole or straw body), `head` (upturned woven dark willow basket with a small muted warm-yellow turnip glow inside the weave, clear of Snare orange), `arm-rake` (wooden garden rake extending from left sleeve), `arm-hayfork` (iron hayfork extending from right sleeve), `boots` (two clumsy left leather boots), and `crows` (three small separate black crows — peeking from sleeve/front with round bright-yellow bead eyes, never white oval player eyes, and one flying off).

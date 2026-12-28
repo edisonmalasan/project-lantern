@@ -12,7 +12,7 @@ By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.
 |---|---|---|
 | 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
 | **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 33 |
-| 2 | The painted Meadow, all of it at once: oak, moss stone, flowers, hazel, hills, Gulp, Crumb and Crumb's stall, lamp, Workbench, Scrap heap | 16 more |
+| 2 | The painted Meadow with oak, moss stone, flowers, hazel, hills, Gulp, Hill Ram, Crumb and Crumb's stall, lamp, Workbench, Scrap heap | 17 more |
 
 ![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
 
@@ -74,6 +74,7 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 | Scrap heap, whole and taken | Drawn: whole `-1`, taken `-2`. Painted for pass 2 | `scrap-heap-1`, `-2` in `stands.png` |
 | Forge 2 and Forge 3 | Drawn. **Forge 3 is drawn, to be painted** | `forge-2`, `forge-3` and their `-light-1` to `-3` in `stands.png`, 2 × 2 Spots |
 | Gulp and Crumb | **Painted**, cut and moving, passed | [gulp-crumb](art/gulp-crumb), [their moves](gulp-crumb-moves.md) |
+| Hill Ram | **Painted**, pass 2, 24 parts and ten moves | [sheet](art/hill-ram/hill-ram.png), [how it moves](hill-ram-parts.md) |
 | Crumb's stall | **Painted**, pass 2: back, front, roof, lamp and flame. [Put together by the list](pictures/first-world-stall.png) | [stall.png](art/first-world/stall.png), 2.9 wide, 3.3 with its roof |
 | Players | Drawn, **already in the game** | `Resources/Figures` |
 | Old Hush, the first boss | Drawn, **already in the game** | `Resources/Drawn/bell` |
@@ -85,7 +86,9 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 
 ## The list for the programmer
 
-[first-world.json](art/first-world/first-world.json) has 50 files, 255 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+[first-world.json](art/first-world/first-world.json) has 51 pictures, 279 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+
+When a sheet has a `motion` file the copy command includes it beside the sheet as `<sheet>-motion.json`, with its own `.meta`. The counts above cover PNGs only.
 
 - **A part:** `name`, `file`, its box (`x`, `y`, `width`, `height`), the point it is placed by (`hingeX`, `hingeY`), `blocksWide` and `blocksHigh`, `layer`, `ownLight`, `compressed`, and `key`, its letter in the World's text. Box and point have the form that `PictureSheet` reads today: from the upper left, the point counted inside the box.
 - **`pass`** says when a part or file is taken, `passes` what each means.
@@ -95,7 +98,7 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 - **An oak:** `hook` is the place of its hook, from the foot, in Blocks. Its wood is one picture, then each leaf with its place from the foot in Blocks, its scale, and whether it hangs behind the wood.
 - **A thing of several parts** is in `sets`: so far Crumb's stall. Its pieces are in the order of drawing, each with its place from the foot of the thing, in Blocks. `who` is not a part: there stands Crumb, with that move.
 - **Layers** go from back to front by number, and `orders` has the sorting order of each. `ownLight` means that darkness does not dim it: flames, aim frames, icons.
-- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. Calculated, not measured: 38 MB for pass 1 and 21 MB more for pass 2. Uncompressed it would be four times that.
+- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. The estimate is 39.4 MB for pass 1 and 21.1 MB more for pass 2. Uncompressed it would be four times that.
 - **Not on the list:** the players. `Resources/Figures` stays uncompressed, as decided.
 
 **Into the game.** The Lead Programmer decided the folders: `Resources/Drawn` for sheets with a list, `Resources/World` for what repeats. One command puts them there, but only when the Lead says so. Nothing is in `game/Assets` yet:

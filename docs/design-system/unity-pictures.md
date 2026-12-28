@@ -70,6 +70,7 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 | `Drawn/buried-cuts` | 1472 × 552 | 77 | by its list, 12 pictures | Clamp | sRGB | 2048 | ground -60 | lit |
 | `Drawn/gulp` | 1024 × 704 | 200 | by its list, 17 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 | `Drawn/crumb` | 512 × 192 | 200 | by its list, 6 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
+| `Drawn/hill-ram` | 1024 × 420 | 160 | by its list, 24 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 <!-- end -->
 
 ## The large grounds and their edges
@@ -94,6 +95,8 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 - **lit:** the picture takes the light of its place, by [the rule in look.md](../sandbox/look.md#how-bright-a-picture-is-shown). That is the World's shader, and one material for all of it. A dark picture laid over everything would dim the flames too.
 - **the day only:** clouds, hills and hedges are the view. They take the colour of the hour, but no lamp lights them and the dark of a cave is not laid over them.
 - **own light:** drawn as it is in the file, with the ordinary sprite material. `ownLight` says so for each part: flames, aim frame, icons.
+
+The [Hill Ram](hill-ram-parts.md) is lit as a Mob. When it warns or strikes, apply [tint the part, keep the ink](painted.md#tint-the-part-keep-the-ink) to both draws of `horn`. Leave `ownLight` false on the sheet. Pass 2 copies its `motion` file to `Drawn/hill-ram-motion.json` beside the cuts. The motion reader and warning shader still need wiring in Unity.
 
 ## Checked, and not checked
 
