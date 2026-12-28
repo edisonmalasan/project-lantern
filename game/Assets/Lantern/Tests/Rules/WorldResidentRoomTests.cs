@@ -91,6 +91,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ResidentWaitOnePromiseAtEitherDoorAndTwoDifferentStartTimes()
+        {
+            BothByTheLamp();
+            Reader(2, 207);
+            Reader(3, 213);
+            House(220, isDoorAtBothEnds: true);
+            host.Tick(100);
+            Assert.AreEqual(BakerKind, Card(231).WaitingResident);
+            StillReading(Carpenter, 211);
+            House(190, toTheRight: false);
+            host.Tick(104);
+            Assert.AreEqual(Carpenter, Card(190).WaitingResident);
+            host.Tick(110);
+            FirstStep(BakerKind, 110, 209);
+            host.Tick(113.9);
+            StillReading(Carpenter, 211);
+            host.Tick(114);
+            Assert.AreEqual((OnGround(190), 114d), (Peg.Door.Value, Peg.Since));
+        }
+
+        [Test]
         public void ResidentWaitPegsShopOnlyHoldsPeg()
         {
             BothByTheLamp();

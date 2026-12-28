@@ -1,0 +1,161 @@
+[[break]]
+name = "even a Ghost holds the Resident"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guest.Stands && guest.Seen is Body body"
+new = "guest.Seen is Body body"
+
+[[break]]
+name = "three Blocks are already too far"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "body.IsWithin(CounterReach, at.X"
+new = "body.IsWithin(CounterReach - 0.01f, at.X"
+
+[[break]]
+name = "a player beyond three holds the Resident"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "body.IsWithin(CounterReach, at.X"
+new = "body.IsWithin(CounterReach + 0.2f, at.X"
+
+[[break]]
+name = "the distance is from the feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "body.IsWithin(CounterReach, at.X + 0.5f, at.Y + 1)"
+new = "body.IsWithin(CounterReach, at.X + 0.5f, at.Y)"
+
+[[break]]
+name = "only the first player counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guests.Values.Any(guest => guest.Stands && guest.Seen is Body body"
+new = "guests.Values.Take(1).Any(guest => guest.Stands && guest.Seen is Body body"
+
+[[break]]
+name = "only the Host can read"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guest.Stands && guest.Seen is Body body"
+new = "guest.IsOfTheHost && guest.Stands && guest.Seen is Body body"
+
+[[break]]
+name = "Peg has no time to wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Way.Count > 0 && HasReader(at)"
+new = "it.Kind == ResidentKind.Crumb && walk.Way.Count > 0 && HasReader(at)"
+
+[[break]]
+name = "Crumb never waits"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Way.Count > 0 && HasReader(at)"
+new = "it.Kind == ResidentKind.Peg && walk.Way.Count > 0 && HasReader(at)"
+
+[[break]]
+name = "only arrival on an earlier tick allows a wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Way.Count > 0 && HasReader(at)"
+new = "it.Act == ResidentAct.Waiting && walk.Way.Count > 0 && HasReader(at)"
+
+[[break]]
+name = "nobody is told that the lamp was reached during a long step"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Promised = choice;\n                                if (it.Act != ResidentAct.Waiting || at != it.Feet)"
+new = "walk.Promised = choice;\n                                if (at.X < 0)"
+
+[[break]]
+name = "every tick searches again while a player reads"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (!walk.Check && clock < walk.ReadingSince + 10 && HasReader(it.Feet))"
+new = "if (clock < 0)"
+
+[[break]]
+name = "a changed room is ignored until the time is up"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (!walk.Check && clock < walk.ReadingSince + 10 && HasReader(it.Feet))"
+new = "if (clock < walk.ReadingSince + 10 && HasReader(it.Feet))"
+
+[[break]]
+name = "ten seconds are not quite enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "!walk.Check && clock < walk.ReadingSince + 10"
+new = "!walk.Check && clock <= walk.ReadingSince + 10"
+
+[[break]]
+name = "the last player leaving does not free the Resident"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " && HasReader(it.Feet)"
+new = ""
+
+[[break]]
+name = "the first step trusts an old room verdict"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "rooms.LookAgain(promised, side);"
+new = ""
+
+[[break]]
+name = "no departure is checked when the time is up"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "rooms.LookAgain(promised, side);\n                walk.Check = true;"
+new = "rooms.LookAgain(promised, side);\n                walk.Check = false;"
+
+[[break]]
+name = "each new look begins another ten seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (previous != choice || !walk.ReadingSince.HasValue)"
+new = "if (choice.Item1.X >= 0)"
+
+[[break]]
+name = "a different room inherits the first wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (previous != choice || !walk.ReadingSince.HasValue)"
+new = "if (!walk.ReadingSince.HasValue)"
+
+[[break]]
+name = "the Resident goes after nine seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.ReadingSince = clock;"
+new = "walk.ReadingSince = clock - 1;"
+
+[[break]]
+name = "a room is never promised to a reader"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Promised = choice;"
+new = "walk.Promised = null;"
+
+[[break]]
+name = "the door card stays silent during a wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (it.Act == ResidentAct.Waiting && walks.TryGetValue(it.Kind, out Walk walk)"
+new = "if (it.Act == ResidentAct.Stopped && walks.TryGetValue(it.Kind, out Walk walk)"
+
+[[break]]
+name = "the wrong side of a promised door is used"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "it = new ResidentState(it.Kind, ResidentAct.ToRoom, it.Feet, door, right);"
+new = "it = new ResidentState(it.Kind, ResidentAct.ToRoom, it.Feet, door, !right);"
+
+[[break]]
+name = "an open card misses the promise"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (previous != walk.Promised)\n            {\n                rooms.OutdateWatches();"
+new = "if (previous != walk.Promised)\n            {"
+
+[[break]]
+name = "a reader sends the same position each tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (!walk.Check && clock < walk.ReadingSince + 10 && HasReader(it.Feet))\n                    return;"
+new = "if (!walk.Check && clock < walk.ReadingSince + 10 && HasReader(it.Feet))\n                {\n                    TellEverybody(AboutResident(it));\n                    return;\n                }"
+
+[[break]]
+name = "a fall leaves a stale door card"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "ForgetPromise(WalkOf(it.Kind));"
+new = ""
+
+[[break]]
+name = "a boss leaves the room promised"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "ForgetPromise(walk);"
+new = ""
+
+[[break]]
+name = "a shop between ticks carries on the old wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "walk.ReadingSince = null;"
+new = "walk.ReadingSince = walk.ReadingSince.GetValueOrDefault();"

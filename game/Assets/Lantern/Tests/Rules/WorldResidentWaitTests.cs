@@ -105,7 +105,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ResidentWaitBeginsWithANewRoom([Values] bool sameTick)
         {
-            House(170);
+            House(170, isDoorAtBothEnds: true); // The second room is beyond this one.
             AtTheLamp();
             Reader();
             host.Tick(100);
@@ -162,6 +162,41 @@ namespace Lantern.Tests.Rules
                 Reopen();
                 Reader(2);
             }
+            host.Tick(107);
+            host.Tick(116.9);
+            StillReading(BakerKind);
+            host.Tick(117);
+            FirstStep(BakerKind, 117);
+        }
+
+        [Test]
+        public void ResidentWaitUpdatesAnAlreadyOpenCardAndReleasesItOnAFall()
+        {
+            House(170);
+            AtTheLamp();
+            Reader();
+            Pc other = Reader(2, 171.5f);
+            Assert.AreEqual(Refusal.None, other.Guest.WatchDoor(OnGround(170), other.Body));
+            Assert.AreEqual(ResidentKind.None, other.Guest.DoorSays.WaitingResident);
+            host.Tick(100);
+            Assert.AreEqual(BakerKind, other.Guest.DoorSays.WaitingResident);
+            Assert.IsTrue(host.ResidentFalls(BakerKind));
+            host.Tick(105);
+            Assert.AreEqual(ResidentKind.None, other.Guest.DoorSays.WaitingResident);
+        }
+
+        [Test]
+        public void ResidentWaitIsClearedWhenABossSendsTheResidentHome()
+        {
+            House(170);
+            AtTheLamp();
+            Reader();
+            host.Tick(100);
+            host.Tick(105);
+            BossState fight = NearBaker(LampX);
+            host.SetBoss(fight);
+            Assert.AreEqual(ResidentKind.None, Card(170).WaitingResident);
+            host.SetBoss(fight.In(BossPhase.Lost, 106));
             host.Tick(107);
             host.Tick(116.9);
             StillReading(BakerKind);

@@ -292,8 +292,9 @@ namespace Lantern.Tests.Rules
         {
             House(170);
             AtTheLamp();
-            Pc wick = JoinedHere(1, 163, With());
-            Pc reed = Joined(2);
+            Pc wick = JoinedHere(1, 171.5f, With());
+            Pc reed = Joined(2, 171.5f);
+            Assert.AreEqual(ResidentAct.Housed, Walker.Act);
             int here = 0, there = 0, moved = 0;
             wick.Guest.BakerSentHome += () => here++;
             reed.Guest.BakerSentHome += () => there++;
