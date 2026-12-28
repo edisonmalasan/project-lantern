@@ -1,0 +1,78 @@
+{
+  "name": "traps-step3",
+  "pixelsPerUnit": 160,
+  "width": 1024,
+  "height": 512,
+  "parts": [
+    {
+      "name": "spring-plate-ready",
+      "x": 0,
+      "y": 356,
+      "width": 172,
+      "height": 68,
+      "hingeX": 85,
+      "hingeY": 60,
+      "ownLight": false
+    },
+    {
+      "name": "spring-plate-warn-1",
+      "x": 0,
+      "y": 424,
+      "width": 172,
+      "height": 52,
+      "hingeX": 85,
+      "hingeY": 46,
+      "ownLight": false
+    },
+    {
+      "name": "spring-plate-warn-1-light",
+      "x": 172,
+      "y": 0,
+      "width": 96,
+      "height": 76,
+      "hingeX": 48,
+      "hingeY": 69,
+      "ownLight": true
+    },
+    {
+      "name": "spring-plate-warn-2",
+      "x": 172,
+      "y": 76,
+      "width": 180,
+      "height": 40,
+      "hingeX": 90,
+      "hingeY": 35,
+      "ownLight": false
+    },
+    {
+      "name": "spring-plate-warn-2-light",
+      "x": 268,
+      "y": 0,
+      "width": 96,
+      "height": 64,
+      "hingeX": 48,
+      "hingeY": 58,
+      "ownLight": true
+    },
+    {
+      "name": "spring-plate-fires",
+      "x": 0,
+      "y": 0,
+      "width": 172,
+      "height": 236,
+      "hingeX": 85,
+      "hingeY": 228,
+      "ownLight": false
+    },
+    {
+      "name": "spring-plate-rest",
+      "x": 0,
+      "y": 236,
+      "width": 172,
+      "height": 120,
+      "hingeX": 85,
+      "hingeY": 113,
+      "ownLight": false
+    }
+  ]
+}

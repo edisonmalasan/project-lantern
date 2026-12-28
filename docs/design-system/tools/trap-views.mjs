@@ -1,0 +1,93 @@
+// Proofs read back the packed PNG and its pivots, including for the sideways mounts.
+import { Picture, chain, lay, move, sized, turned } from './painted.mjs';
+import { drawn, real } from './drawn.mjs';
+import { stamp, spirit, save } from './side-ground-view.mjs';
+import { spring } from './trap-moves.mjs';
+
+const B=77, scale=B/160;
+const scenes={
+  'spring-plate':{
+    title:'03    Spring plate', note:'Contact    /    0.50 s to launch    /    1.00 s to reset',
+    blocks:17, floor:222, lamps:[5.16,12.31], players:[1.4,15.8],
+    show({pose,wall}) {
+      for (const [x,t,label] of [[2.9,-1,'Ready'],[4.3,0,'0.00   Click'],[6,.25,'0.25   Lock'],
+        [7.8,.5,'0.50   Throw'],[9.7,.8,'0.80   Return'],[11.4,1.5,'1.50   Ready']])
+        pose(x,0,spring(t),label);
+      wall(13,0,2.33);
+      pose(13,-1.77,spring(.3),'Across',90);
+      pose(13,-.53,spring(.5),'',90);
+    }
+  }
+};
+
+function background(w,h,floor,night,lamps) {
+  const page=new Picture(w,h);
+  const top=real(night?'#111d34':'#588099'), bottom=real(night?'#364255':'#c4d3cc');
+  const rock=real(night?'#192434':'#303e48'), lip=real(night?'#596170':'#8b9b9b');
+  const ink=real('#0b111b');
+  for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
+    const i=(y*w+x)*4, weight=Math.min(1,y/floor)**2;
+    const d=Math.min(...lamps.map(l=>Math.hypot(x-l*B,y-floor+63)));
+    const glow=(night?.34:.055)*(Math.exp(-d*d/1700)+.28*Math.exp(-d*d/19500));
+    for (let k=0;k<3;k++) {
+      const sky=top[k]+(bottom[k]-top[k])*weight+glow*[1,.76,.43][k];
+      page.p[i+k]= y<floor ? sky : y<floor+3 || y>floor+12 ? ink[k] :
+        y<floor+6 && x%B>3 ? lip[k] : rock[k];
+    }
+    page.p[i+3]=1;
+  }
+  return page;
+}
+
+function proof(name,scene,parts,worldLight) {
+  const {title,note,blocks,floor,players,lamps}=scene;
+  const w=B*blocks,h=floor+(scene.below??52),head=56;
+  const all=new Picture(w,h*3+head), labels=[];
+  for (let i=0;i<all.p.length;i+=4) all.p.set([.0035,.006,.011,1],i);
+  labels.push([19,11,title,24,'#f3ead2'],[w/2,18,note,16,'#c8d4d6',true],
+    [w-163,18,'77 px per Block',16,'#c8d4d6']);
+  for (let row=0;row<3;row++) {
+    const night=row===1, y0=head+row*h;
+    const page=background(w,h,floor,night,lamps);
+    const light=(x,y)=>worldLight(night,1,Math.max(0,1-Math.min(...lamps.map(l=>Math.hypot(x-l*B,y-floor+63)))/(8*B)));
+    if (night) for (const x of lamps) {
+      stamp(page,'painted-lamp',x*B,floor,light(x*B,floor));
+      stamp(page,'painted-lamp-light',x*B,floor);
+    }
+    function wall(x,base,height) {
+      const a=x*B,b=floor-base*B;
+      lay(page,drawn('<path fill="#344452" stroke="#0b111b" stroke-width="3" d="M'+(a-21)+' '+b+
+        'h20v-'+height*B+'h-20Z"/>',w,h),move(0,0));
+    }
+    function pose(left,offset,frame,label,angle=0) {
+      const x=left*B,y=floor+offset*B;
+      const parent=chain(move(x,y),chain(turned(angle),sized(scale)));
+      for (const {name,x:u,y:v,sx=1,sy=1,turn=0,much=1} of frame) {
+        const m=chain(parent,chain(move(u,v),chain(turned(turn),sized(sx,sy))));
+        if (name==='trap-glint') { stamp(page,name,m[4],m[5]); continue; }
+        const p=parts.get(name);
+        lay(page,p.q,chain(m,move(-p.hingeX,-p.hingeY)),{dark:p.ownLight?1:light(m[4],m[5]),much});
+      }
+      if (label) labels.push([x,y0+h-34,label,15,'#dedccf',true]);
+    }
+    scene.show({pose,wall,page,floor});
+    players.forEach((x,i)=>spirit(page,i?'reed':'wick',x*B,floor,'idle',night?.3:.075));
+    if (row===2) for (let i=0;i<page.p.length;i+=4) {
+      const l=(page.p[i]*.2126+page.p[i+1]*.7152+page.p[i+2]*.0722)/3;
+      page.p.fill(l,i,i+3);
+    }
+    all.p.set(page.p,y0*w*4);
+    labels.push([15,y0+9,['Bright','Dim with lamps','Grey at 1/3 light'][row],15,'#ffffff']);
+  }
+  save(all,name,labels);
+}
+
+export function proofs(file,list,family,worldLight) {
+  const sheet=Picture.open(file), parts=new Map();
+  for (const p of list) {
+    const q=new Picture(p.width,p.height);
+    lay(q,sheet,move(-p.x,-p.y));
+    parts.set(p.name,{...p,q});
+  }
+  for (const name of family?[family]:Object.keys(scenes)) proof(name,scenes[name],parts,worldLight);
+}

@@ -51,7 +51,19 @@ Old twisted string between two little posts. **It is nothing like a player's thr
 - **Tied again:** in the last 0.15 s before it is ready the string grows back from both ends.
 - The dot of dark red wax in each eye is the small warning colour that [every trap has](../sandbox/living-world.md#6-traps).
 
+## Step 3
+
+[Sheet](art/first-world/traps-step3.png) and [cuts](art/first-world/traps-step3.json), 160 px per Block. Use the full rectangles with their hinges from the top left, bilinear, BC7, no mipmaps. The four clear pixels inside each edge travel with the cut. Read by name as the packer can move a cut. The [drawing order and times](tools/trap-moves.mjs) use source pixels, right and down, degrees clockwise. Rotate the whole stack about the mount. Negative time means ready. The [rules](../sandbox/step-3-numbers.md) give the trigger, motion and hits.
+
+Ordinary cuts take the light of the World. Draw `ownLight` cuts once at their own light. They already have their ink. Each ready stack gives a position for the old `trap-glint` on the first sheet. Show it there only on the two-second flash, within 12.5 Blocks (20 with Good Eyes). The dark red wax stays visible between flashes. The pictures catch that flash.
+
+### 3C.3 Spring plate
+
+[Floor and wall at game size](pictures/spring-plate.png). Mount at the middle of the supporting face. Up is zero degrees. The two latches open at 0 and 0.25 s as the tread sinks. Put the matching lit chevron on top. At 0.50 s it disappears and the spring reaches 1.4 Blocks. Take only bodies still touching then, even if the plate would reach somebody else on the way out. Up 8 or across 10, no hit. Compress the fired spring to half height over 0.25 s, then the returning spring over 0.75 s. Ready at 1.50 even on a miss.
+
 ## Make them again
+
+`node docs/design-system/tools/traps-step3.mjs make` packs Step 3, checks it and draws the proofs. Use `picture` to read the saved sheet without writing it. The combined `traps.mjs check` also compares every Step 3 cut and hinge with a fresh drawing and checks the warning times, gutters and colours under full, third, lamp, 66 mixed and 132 World lights.
 
 `node docs/design-system/tools/traps.mjs` draws the sheet, `… check` looks at every part, `… picture` makes the picture above. `check` says: every part is whole, and none that is no warning comes nearer than 11.9 to the colour of a danger. The limit is 8.
 
