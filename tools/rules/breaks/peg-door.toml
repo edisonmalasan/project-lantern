@@ -51,8 +51,14 @@ new = "quests.DoorDone = true;"
 [[break]]
 name = "UseObject never finishes the door Quest when a door is hung"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = "if (answer.Refusal == Refusal.None && answer.Placed?.Kind == ObjectKind.Door)\n                DoorHung(asked.Player, answer.Placed.Spot);"
+old = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None\n                && answer.Truth?.Kind == ObjectKind.Door)\n                DoorHung(asked.Player, answer.Truth.Spot);"
 new = ""
+
+[[break]]
+name = "opening or shutting a marked door finishes the Quest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None"
+new = "if (answer.Refusal == Refusal.None"
 
 [[break]]
 name = "finishing the door Quest does not ask for a save"

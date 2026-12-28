@@ -1149,8 +1149,9 @@ namespace Lantern.Rules
             if (answer.Refusal == Refusal.None)
                 TellObjects(Chunk.Of(spot));
             Finish(asked, answer.Refusal);
-            if (answer.Refusal == Refusal.None && answer.Placed?.Kind == ObjectKind.Door)
-                DoorHung(asked.Player, answer.Placed.Spot);
+            if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None
+                && answer.Truth?.Kind == ObjectKind.Door)
+                DoorHung(asked.Player, answer.Truth.Spot);
         }
 
         private void UseChest(Asked asked, Spot spot, Func<Chest, bool> use)
