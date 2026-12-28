@@ -39,7 +39,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AKickHitsAllItTouchesAndPaysOneLight([Values] bool isTheHosts)
+        public void TheBootHitsAllItTouchesAndPaysOneLight([Values] bool isTheHosts)
         {
             Pc reed = Kicker(isTheHosts), friend = Joined(2, 158.5f);
             int first = Dummy(161.6f), second = Dummy(161.8f);
@@ -62,7 +62,7 @@ namespace Lantern.Tests.Rules
         [TestCase(-3, 2.9f)]
         [TestCase(0.2f, -3)]
         [TestCase(4, 4)]
-        public void ASlantingAimGoesTheSameWayOnEveryPc(float dirX, float dirY)
+        public void TheBootsSlantingAimGoesTheSameWayOnEveryPc(float dirX, float dirY)
         {
             Pc reed = Kicker(false), friend = Joined(2, 158.5f);
             Fight(0.5);
@@ -74,7 +74,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheHostBelievesNoKickThroughAWallOrAShutDoor([Values] bool isADoor)
+        public void TheHostBelievesNoBootThroughAWallOrAShutDoor([Values] bool isADoor)
         {
             var spot = new Spot(161, Ground);
             Pc reed = Kicker(false);
@@ -106,7 +106,7 @@ namespace Lantern.Tests.Rules
         [TestCase(11, false, 13)]
         [TestCase(22, false, 15)]
         [TestCase(22, true, 10)]
-        public void AThreadGivesItsSpeedToAKickAndNotAfterLettingGo(float speed, bool letsGo, int damage)
+        public void AThreadGivesItsSpeedToTheBootAndNotAfterLettingGo(float speed, bool letsGo, int damage)
         {
             foreach (bool isTheHosts in new[] { true, false })
             {
@@ -136,7 +136,7 @@ namespace Lantern.Tests.Rules
         [TestCase(159.4f, false, false)]
         [TestCase(160.5f, false, true)]
         [TestCase(160.5f, true, false)]
-        public void AKickPushesASmallMobAQuarterBlockAwayFromTheKicker(float x, bool facesLeft, bool right)
+        public void TheBootPushesASmallMobAQuarterBlockAwayFromTheKicker(float x, bool facesLeft, bool right)
         {
             Pc wick = Kicker(true);
             int mob = Dummy(x);
@@ -148,7 +148,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AWallShortensItAndOneThatMovesNothingCountsForNothing()
+        public void AWallShortensTheBootsPushAndOneThatMovesNothingCountsForNothing()
         {
             Wall(163);
             Pc wick = Kicker(true);
@@ -197,7 +197,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AJellyThatPushesItIntoNothingSetsNoClock()
+        public void AJellyThatPushesNowhereSetsNoClockForTheBoot()
         {
             Wall(163, Ground + 1);
             Pc wick = Kicker(true, 160.5f, ItemKind.StayThere);
@@ -218,7 +218,7 @@ namespace Lantern.Tests.Rules
         [TestCase(MobAct.Slides)]
         [TestCase(MobAct.Spins)]
         [TestCase(MobAct.BuildsUp)]
-        public void WhatItDoesKeepsItFromBeingPushedAndSetsNoClock(MobAct act)
+        public void WhatAMobDoesKeepsTheBootFromPushingItAndSetsNoClock(MobAct act)
         {
             Pc wick = Kicker(true);
             int mob = Dummy(162);
@@ -234,7 +234,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OneThatIsStuckOrInAJarOrOnAWallOrOnABallIsNotPushed([Values(0, 1, 2, 3)] int how)
+        public void TheBootPushesNobodyWhoIsStuckOrInAJarOrOnAWallOrOnABall([Values(0, 1, 2, 3)] int how)
         {
             Pc wick = Kicker(true, 161, ItemKind.UnderGlass, ItemKind.StayThere, ItemKind.PondOnAStick, ItemKind.SnowRoller);
             if (how == 2)
@@ -271,7 +271,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ALargeMobAndABossAreNotMovedAndABossPaysLight()
+        public void TheBootMovesNoLargeMobAndNoBossAndABossPaysLight()
         {
             Pc wick = Kicker(true);
             int ram = Ram(162, true);
@@ -295,7 +295,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AHitThatTakesNothingPaysNothingAndTheNextOneOfThatKickDoes()
+        public void ABootThatTakesNothingPaysNothingAndTheNextHitOfThatKickDoes()
         {
             Pc wick = Kicker(true);
             HushFights();
@@ -330,7 +330,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ANewMobWithAnOldNumberIsPushedAtOnce()
+        public void TheBootPushesANewMobWithAnOldNumberAtOnce()
         {
             Pc wick = Kicker(true);
             int old = Dummy(162);
@@ -344,7 +344,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheLastKickPushesNobodyAndNoReplacement()
+        public void TheLastBootPushesNobodyAndNoReplacement()
         {
             Pc wick = Kicker(true, 163);
             objects.Put(new WorldObject(ObjectKind.Pot, new Spot(164, Ground)));
@@ -359,7 +359,7 @@ namespace Lantern.Tests.Rules
         // ---- What others left
 
         [Test]
-        public void AKickDrivesInOneSplinter()
+        public void TheBootDrivesInOneSplinter()
         {
             Pc wick = Kicker(true);
             int mob = Dummy(162);
@@ -371,7 +371,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AKickSendsABallOnWithoutLightAndNotThroughAWall([Values] bool isBehindAWall)
+        public void TheBootSendsABallOnWithoutLightAndNotThroughAWall([Values] bool isBehindAWall)
         {
             Pc wick = Kicker(true, 160.5f, ItemKind.SnowRoller);
             Fight(0.1);
