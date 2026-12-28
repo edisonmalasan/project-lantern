@@ -18,7 +18,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `HitOn` | `WeaponHit.cs` | 5 (`Roller`) | 6 (`LostThing`, 2R-3) | **7** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
 | `Messages.Version` | `Messages.cs` | **65** (Thigh Bone, #91) | none is given out in advance: each merge that changes the wire takes the next one | **66** |
-| `SaveFile.Version` | `SaveFile.cs` | **17** (Peg, `#99`) | 18 Ask Crumb slice 2 (`#100`), 19 the Night 2R-1 (`#98`), 20 3H.1. **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **21** |
+| `SaveFile.Version` | `SaveFile.cs` | **18** (Ask Crumb slice 2, `#100`) | 19 the Night 2R-1 (`#98`), 20 3H.1. **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **21** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 

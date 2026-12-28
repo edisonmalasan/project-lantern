@@ -30,13 +30,13 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 17`; `rules` `52271923632` running for the last three merges). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
+As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the rules run on each merge). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
 
 **`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
 - **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md` Art Director PASS) merged; **shell (`3aed95f6`) uncompiled in Unity**.
-- **Step 2 (First lands & home):** rules (`Messages` **65**, World file **17**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone merged; `#93` s6 merged; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
+- **Step 2 (First lands & home):** rules (`Messages` **65**, World file **18**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone merged; `#93` s6 merged; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
 - **Step 3 (Small World, 2000 × 600):** spec, places, numbers, final-word screens (`a339562a`), `3H.1` spec (`546f9c0f`), trap names & sounds, `3C.1–2`, `3F.1`/`3F.3`, `3S.1`+`3S.2` s1 & `3f.1` (`517fdefe`, commits say `#86` by mistake) merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
@@ -49,10 +49,9 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 17`; `rules
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
 | `next-playtest` (`6a491fe7`) | Merged since: Paint strokes, Nobody's fetch and sit, Peg knocks and Peg's shop, Residents wait, where things come from (`#100` slice 1), Thigh Bone | **65**, World **17** | `rules` `52271923632` running | The merges below |
-| `feat/ask-met` (`81926566`) → `feat/ask-card` (`06d385e4`) → `feat/ask-advice` (`a9586a11`) → `feat/ask-places` (`684b41b0`) → `feat/ask-talk` (`039cdb53`) | `#100` slices 2 to 5, each on top of the one before; 4b is by the Producer, PASS from the Writer Designer | `Save 18` | Green, Producer PASS | `ask-met` counted clean, merges next; `ask-card` (`52270534132`) and `ask-advice` (`52271957454`) in count; then `ask-places`, `ask-talk` |
+| `feat/ask-card` (`06d385e4`) → `feat/ask-advice` (`a9586a11`) → `feat/ask-places` (`684b41b0`) → `feat/ask-talk` (`039cdb53`) | `#100` slices 3 to 5, each on top of the one before; 4b is by the Producer, PASS from the Writer Designer | — | Green, Producer PASS | `ask-met` is merged; `ask-card` (`52270534132`) and `ask-advice` (`52271957454`) in count; then `ask-places`, `ask-talk` |
 | `feat/peg-bun` (`5f882488`) | `#99` slice 4, first half: the two buns, chests, saving and leaving. **Left:** asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52256931451`), Producer PASS | Count running (`52269987933`); second half `feat/peg-bun-quest` in work |
 | `feat/night-schedule` (`598bc152`) → `feat/night-twins` (`369ae704`) → `feat/night-pairs` (`080cf243`) | `#98` `2R-1` the schedule, `2R-2` the twins, `2R-3` pairs and tickets | **61**, `Save 19` | All green; `2R-1` and `2R-3` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
-| `art/side-plants-cuts` (`6e5909ef`) | The fir, palm, cactus and the Dunes' small plants, cut and put together, by the Producer | — | Firs and palms PASS from the Writer Designer | Second look at the cactus |
 | `feat/nobody-house-won` (`534f62a7`) & `feat/camel-spit` (`751ee148`) | Paused WIP: `#93` `2L-7` conversion; `#91` Camel Spit (`65`) | —, **65** | `534f62a7` green (`52236691820`); `751ee148` red (`52240458417`) | Cold pickup (see [briefs.md](agents/briefs.md)) |
 | `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `9103a643` in, then real Unity compile (never merge uncompiled) |
 

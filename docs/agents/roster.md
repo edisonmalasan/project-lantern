@@ -19,9 +19,9 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | **Producer** | Working | Counts (`ask-card` `52270534132`, `ask-advice` `52271957454`, `peg-bun` `52269987933`; next `ask-places`, `ask-talk`, `night-schedule`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Paused | `#99` slice 4, first half pushed (`feat/peg-bun` `5f882488`, nothing uncommitted). Left of slice 4: Crumb gives the bun, its 300 seconds, handing it over, the reward | Resume or cold pickup |
 | **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
-| **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `81926566`), carried on by the Writer Designer | Producer review & count |
+| **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 is merged; carried on by the Writer Designer | — |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused until 2026-12-31, 19:00 | Look at the fir and Dunes plants, which the Producer cut (`art/side-plants-cuts`); then frost mint (W5) | Producer |
+| **Art Director** | Paused until 2026-12-31, 19:00 | Look at the fir and Dunes plants, which the Producer cut (merged); then frost mint (W5) | Producer |
 | **Writer Designer** | Working | `#98` `2R-4`: cross twins (`feat/night-cross` on `feat/night-pairs`) | Producer review & count |
 | **Lead Programmer** | Paused | Cold pickup: [`feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`/`2L-8`) & `feat/unity-world` sync](briefs.md#paused--lead-programmer) | Resume or cold pickup |
 | **Item Programmer** | Paused | Cold pickup: [`feat/camel-spit` (`751ee148`, `#91`, red `52240458417`)](briefs.md#paused--item-programmer) | Resume or cold pickup |

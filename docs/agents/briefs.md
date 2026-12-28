@@ -58,7 +58,7 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 
 ### Paused — Artist and Animator
 
-- **Branch & head:** none open (`art/bag-icons-2` `6cfa9a89` is merged). The fir, palm, cactus and saltwort are cut on `art/side-plants-cuts` by the Producer.
+- **Branch & head:** none open (`art/bag-icons-2` `6cfa9a89` is merged). The fir, palm, cactus and saltwort are cut by the Producer and merged.
 - **Left unfinished:** frost mint, snow boulders and the background birches (W5 in [painted-side-lands.md](../design-system/painted-side-lands.md)), then the drawn traps of `3C.3–6` ([painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md)). Start from `origin/next-playtest`. `[skip ci]`, **report to the Producer only.**
 
 ### Paused — UI/UX Designer

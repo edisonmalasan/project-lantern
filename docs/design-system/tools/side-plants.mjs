@@ -283,7 +283,7 @@ function check() {
   console.log('  pixels with pink left in them:', pink);
   if (land === 'dunes') {
     // The prick box is 0.6 wide and 2.5 high: the drawing must be wider, or it pricks from outside.
-    for (const name of ['cactus-foot', 'cactus-middle', 'cactus-top']) {
+    for (const name of ['cactus-foot', 'cactus-middle', 'cactus-top', 'cactus-one']) {
       const [l, t, r, b] = list.parts[name].box, q = new Picture(r - l, b - t);
       lay(q, sheet, move(-l, -t));
       const [x, y] = bodyOf(q, Math.round((b - t) * (name === 'cactus-top' ? .6 : .5)));
