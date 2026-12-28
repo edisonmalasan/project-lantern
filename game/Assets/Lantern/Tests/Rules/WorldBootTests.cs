@@ -459,7 +459,7 @@ namespace Lantern.Tests.Rules
             TickAt(start + 1.599);
             Blow second = Kicks(wick);
             Boots all = host.BootsOf(9);
-            Assert.AreEqual((second.Use, second.Use, 2, null), (all.LastUse, all.Waiting.Value.Use, all.Waiting.Value.Count, all.Falling));
+            Assert.AreEqual((second.Use, second.Use, 2, true), (all.LastUse, all.Waiting.Value.Use, all.Waiting.Value.Count, all.Falling == null));
             Assert.AreEqual(now + 0.6, all.Waiting.Value.Leaves, 1e-9);
             double leaves = start + 1.599 + 0.6;
             TickAt(leaves);
