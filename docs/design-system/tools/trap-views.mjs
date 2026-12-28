@@ -145,6 +145,10 @@ function checkPlayers(name,{floor,players}) {
   assert(nearest>=8 && snare>=12,'Player too near a danger in '+name);
 }
 
+export function checkProofs() {
+  for (const [name,scene] of Object.entries(scenes)) checkPlayers(name,scene);
+}
+
 function proof(name,scene,parts,worldLight) {
   const {title,note,blocks,floor,players,lamps}=scene;
   const w=B*blocks,h=floor+(scene.below??52),head=56;

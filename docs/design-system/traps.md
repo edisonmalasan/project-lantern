@@ -1,6 +1,6 @@
 # Pictures for the six Step 3 traps
 
-The Art Director passed the [Pin organ and Trip thread](tools/traps.mjs) on the first sheet. The [four later traps](#step-3) need [these changes](verdict-traps-step3.md). The pictures use the [Step 3 rules](../sandbox/step-3-numbers.md) and the first sheet also follows [the sounds](../sounds/7-traps.wav). All six are drawn by script outside Unity.
+The Art Director passed the [Pin organ and Trip thread](tools/traps.mjs) on the first sheet. The [four later traps](#step-3) are ready for another look after [the first review](verdict-traps-step3.md). The pictures use the [Step 3 rules](../sandbox/step-3-numbers.md) and the first sheet also follows [the sounds](../sounds/7-traps.wav). All six are drawn by script outside Unity.
 
 ![Both traps at true size](pictures/traps.png)
 
@@ -59,7 +59,9 @@ Ordinary cuts take the light of the World. Draw `ownLight` cuts once at their ow
 
 ### 3C.3 Spring plate
 
-[Floor and wall at game size](pictures/spring-plate.png). Mount at the middle of the supporting face. Up is zero degrees. The two latches open at 0 and 0.25 s as the tread sinks. Put the matching lit chevron on top. At 0.50 s it disappears and the spring reaches 1.4 Blocks. Take only bodies still touching then, even if the plate would reach somebody else on the way out. Up 8 or across 10, no hit. Compress the fired spring to half height over 0.25 s, then the returning spring over 0.75 s. Ready at 1.50 even on a miss.
+[Floor and wall at game size](pictures/spring-plate.png). Mount at the middle of the supporting face. Up is zero degrees. The two latches open at 0 and 0.25 s as the tread sinks. Put the matching lit chevron on top. Both chevrons use pale steel (`#94abb3`) and dark ink to show the launch direction. The plate causes no damage, so it carries no danger colour.
+
+At 0.50 s the chevron disappears and the spring reaches 1.4 Blocks. Take only bodies still touching then, even if the plate would reach somebody else on the way out. Up 8 or across 10, no hit. Compress the fired spring to half height over 0.25 s, then the returning spring over 0.75 s. Ready at 1.50 even on a miss.
 
 ### 3C.4 Hour weight
 
@@ -91,7 +93,7 @@ At 0.90 s remove the mine and **keep the full circle for the hit frame**, 192.5 
 
 The four Step 3 pictures cool the gold midtones on Wick's body in the proof only. The [shared hands and cape](art/mask-art.js) and [coat colours](art/lantern-art.js) are unchanged. The proof script measures Wick against Snare after scaling and saving each picture.
 
-`node docs/design-system/tools/traps-step3.mjs make` packs Step 3, checks it and draws the proofs. Use `picture` to read the saved sheet without writing it. The combined `traps.mjs check` also compares every Step 3 cut and hinge with a fresh drawing and checks the warning times, gutters and colours under full, third, lamp, 66 mixed and 132 World lights.
+`node docs/design-system/tools/traps-step3.mjs make` packs Step 3, checks it and draws the proofs. Use `picture` to read the saved sheet without writing it. The combined `traps.mjs check` compares every Step 3 cut and hinge with a fresh drawing. It checks the casting at game size, the release centre, the mine's hit frame, the nozzle clearance and both players in the four saved pictures. It also checks gutters and colours under full, third, lamp, 66 mixed and 132 World lights.
 
 `node docs/design-system/tools/traps.mjs` draws the sheet, `… check` looks at every part, `… picture` makes the picture above. `check` says: every part is whole, and none that is no warning comes nearer than 11.9 to the colour of a danger. The limit is 8.
 

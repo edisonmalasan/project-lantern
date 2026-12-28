@@ -7,6 +7,7 @@ import { readPng, writePng } from './sheet.mjs';
 import { minDanger66, nearestDanger } from './painted-light.mjs';
 import { cuts } from './trap-parts.mjs';
 import { checkMoves } from './trap-moves.mjs';
+import { checkProofs, proofs } from './trap-views.mjs';
 
 const file = ext => fileURLToPath(new URL('../art/first-world/traps-step3.'+ext, import.meta.url));
 const width=1024, height=512;
@@ -61,16 +62,15 @@ export function worldLight(dim,d,l) {
   return day.map((c,i)=>c+(bulb[i]-c)*k);
 }
 
-// Only these cuts can carry a danger colour. Pale lane guides also have their
-// own light but must clear the same colour checks as the unlit metal.
+// The spring arrows, lane guides and spent flash keep their own light but
+// must clear the same colour checks as the unlit metal.
 function warning(name) {
-  if (/^spring-plate-warn-[12]-light$/.test(name)) return 0xfe7d1d;
   if (/^hour-weight-(warn-rim|side)$/.test(name)) return 0xf3443b;
   if (/^steam-(jet-[123]|valve-warn-[123]-light)$/.test(name)) return 0xe950b1;
   if (/^popper-mine-(burst-1|warn-[123]-light)$/.test(name)) return 0xf3443b;
 }
 
-export function checkStep3() {
+export function checkStep3({savedPictures=true}={}) {
   const {png,list,parts}=build(), exported=readPng(file('png'));
   assert.deepEqual(JSON.parse(readFileSync(file('json'))),list);
   assert(exported.width===width && exported.height===height && exported.data.equals(png.data),
@@ -99,7 +99,8 @@ export function checkStep3() {
       painted++;
     }
     assert(painted>0,'Empty cut '+name);
-    if (name==='popper-mine-burst-2') assert(ownLight && steel>40,'Missing pale steel on '+name);
+    if (name==='popper-mine-burst-2' || /^spring-plate-warn-[12]-light$/.test(name))
+      assert(ownLight && steel>40,'Missing pale steel on '+name);
     if (name.startsWith('steam-jet-')) assert.equal(painted,160*80);
     if (['spring-plate-ready','hour-weight-shackle-ready','steam-valve-wheel','popper-mine-dome'].includes(name))
       assert(wax>40,'Missing seal on '+name);
@@ -112,6 +113,7 @@ export function checkStep3() {
     });
   }
   checkMoves(parts);
+  if (savedPictures) checkProofs();
   console.log(parts.length+' cuts, '+Math.round(100*parts.reduce((n,p)=>n+p.width*p.height,0)/(width*height))+
     '% packed. Nearest danger (full, third, lamp, 66, 132): '+low.map(v=>v.toFixed(2)).join(', '));
 }
@@ -124,9 +126,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])
     writeFileSync(file('json'),JSON.stringify(list,null,2)+'\n');
   }
   assert(['picture','make','check'].includes(action),'Use make, picture or check');
-  if (action!=='picture') checkStep3();
+  if (action!=='picture') checkStep3({savedPictures:action==='check'});
   if (action==='picture' || action==='make') {
-    const { proofs }=await import('./trap-views.mjs');
     proofs(file('png'),JSON.parse(readFileSync(file('json'))).parts,family,worldLight);
   }
 }

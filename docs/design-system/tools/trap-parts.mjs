@@ -5,7 +5,7 @@ import { light } from '../../sandbox/look/brush.mjs';
 
 const ink = '#0b111b', dark = '#222b33', iron = '#3a4650', steel = '#94abb3', mist = '#d2dde0';
 const brass = '#ab9b6c', bronze = '#76643d', edge = '#d5cba9', wax = '#6e2829', waxEdge = '#9f6869';
-const snare = '#fe7d1d', slam = '#f3443b', sweep = '#e950b1', white = '#f6f4e4';
+const slam = '#f3443b', sweep = '#e950b1', white = '#f6f4e4';
 
 class Pen extends Canvas {
   fill(colour, ...loops) { this.lay(this.area(...loops), light(colour)); }
@@ -65,7 +65,7 @@ function spring(add) {
   for (const i of [1,2]) {
     const name = 'spring-plate-warn-'+i;
     add(name,p=>plate(p,53-11*i,i));
-    add(name+'-light', p=>p.arrow(0,-64+11*i,32,20,snare),snare);
+    add(name+'-light', p=>p.arrow(0,-64+11*i,32,20,steel),steel);
   }
   add('spring-plate-fires',p=>plate(p,224));
   add('spring-plate-rest',p=>plate(p,109));
