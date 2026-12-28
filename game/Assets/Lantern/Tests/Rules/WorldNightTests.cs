@@ -527,7 +527,7 @@ namespace Lantern.Tests.Rules
 
                 Assert.AreEqual(Refusal.None, rogue.Guest.Dig(floorInside, rogue.Body));
                 Assert.AreEqual(Refusal.None, rogue.Guest.Place(3, airInside, BlockShape.Full, rogue.Body, Array.Empty<Body>()));
-                Assert.AreEqual(Refusal.None, rogue.Guest.PlaceWall(airInside, WallKind.BuiltStone, rogue.Body));
+                Assert.AreEqual(Refusal.None, rogue.Guest.PlaceWall(new Spot(plot.X + 5, plot.Y + 1), WallKind.BuiltStone, rogue.Body));
                 Assert.AreEqual(Refusal.None, rogue.Guest.BreakWall(floorInside, rogue.Body));
                 Assert.AreEqual(Refusal.None, rogue.Guest.PutObject(5, new Spot(plot.X + 3, plot.Y + 1), rogue.Body, Array.Empty<Body>()));
                 Play(0.5);
