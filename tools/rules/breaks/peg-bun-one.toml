@@ -1,0 +1,5 @@
+[[break]]
+name = "the bun arrives as a debt"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = "if (Item.IsBun(stack.Kind))\n                    throw new InvalidDataException(\"The bun cannot be owed.\");"
+new = ""
