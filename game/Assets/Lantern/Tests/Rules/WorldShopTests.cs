@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace Lantern.Tests.Rules
 {
-    // Crumb's shop, slice 2 of docs/sandbox/ticket-shop.md: open, buy, sell, close. A test says where Crumb stands.
+    // Crumb's shop, slices 2 and 3 of docs/sandbox/ticket-shop.md. A test says where Crumb stands.
     public sealed partial class WorldMessagesTests
     {
         private const byte AsksShop = 57, TellsCounter = 135, TellsCharacter = 74, TellsBag = 69, TellsAnswer = 71;
@@ -351,6 +351,143 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.Changed, reed.Guest.Swap(10, ItemKind.BedSpring, reed.Body));
         }
 
+        [TestCase(ItemKind.Felt, ItemKind.Button)]
+        [TestCase(ItemKind.Button, ItemKind.Button)]
+        [TestCase(ItemKind.BellBronze, ItemKind.Felt)]
+        [TestCase(ItemKind.Stamp, ItemKind.BellBronze)]
+        [TestCase(ItemKind.Timber, ItemKind.Felt)]
+        [TestCase(ItemKind.Button, ItemKind.Timber)]
+        public void CrumbRefusesTheWrongMaterialsEvenWhenBothAreKnown(ItemKind give, ItemKind want)
+        {
+            Pc reed = AtCrumb(Customer(41, new Stack(give, 3), new Stack(want, 1)));
+            byte[] before = HostsBag(reed).Pack();
+            Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Swap(10, want, reed.Body)));
+            CollectionAssert.AreEqual(before, HostsBag(reed).Pack());
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void CrumbNeedsThreeInTheChosenPlaceAndNeverTakesAFavourite()
+        {
+            var character = Customer(0, new Stack(ItemKind.Button, 2), new Stack(ItemKind.Button, 2),
+                new Stack(ItemKind.BedSpring, 1), new Stack(ItemKind.Button, 3));
+            character.Bag.Mark(13, ItemKind.Button, true);
+            Pc reed = AtCrumb(character);
+            byte[] before = HostsBag(reed).Pack();
+            foreach (int place in new[] { 10, 13 })
+                Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Swap(place, ItemKind.BedSpring, reed.Body)));
+            CollectionAssert.AreEqual(before, HostsBag(reed).Pack());
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void CrumbTakesOnlyTheChosenThreeEvenWithAnotherPile()
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 5), new Stack(ItemKind.Button, 4),
+                new Stack(ItemKind.PaperWing, 1)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Swap(11, ItemKind.PaperWing, reed.Body)));
+            Assert.AreEqual((5, 1, 2), (HostsBag(reed)[10].Count, HostsBag(reed)[11].Count, HostsBag(reed)[12].Count));
+            AssertAsTold(reed);
+        }
+
+        [TestCase(3, Refusal.None)]
+        [TestCase(4, Refusal.NoRoom)]
+        public void CrumbCanUseThePlaceJustEmptiedAndNeverOwesASwap(int buttons, Refusal answer)
+        {
+            Pc reed = AtCrumb(FullBag(41, new Stack(ItemKind.Button, buttons), new Stack(ItemKind.BedSpring, 1)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 11, 1));
+            Assert.AreEqual(Refusal.None, Buys(reed, ItemKind.LampOil));
+            Assert.AreEqual(ItemKind.LampOil, HostsBag(reed)[11].Kind);
+            int coins = Coins(reed);
+            byte[] before = HostsBag(reed).Pack();
+            Assert.AreEqual(answer, Asked(reed, reed.Guest.Swap(10, ItemKind.BedSpring, reed.Body)));
+            if (answer == Refusal.None)
+                Assert.AreEqual(new Stack(ItemKind.BedSpring, 1), HostsBag(reed)[10]);
+            else
+                CollectionAssert.AreEqual(before, HostsBag(reed).Pack());
+            Assert.IsTrue(host.WhoIs(1).Owed.IsNothing);
+            Assert.AreEqual(coins, Coins(reed));
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void CrumbCanAddToAStartedPileInAFullBag()
+        {
+            Pc reed = AtCrumb(FullBag(0, new Stack(ItemKind.Button, 4), new Stack(ItemKind.BedSpring, 10)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Swap(10, ItemKind.BedSpring, reed.Body)));
+            Assert.AreEqual(new Stack(ItemKind.Button, 1), HostsBag(reed)[10]);
+            Assert.AreEqual(new Stack(ItemKind.BedSpring, 11), HostsBag(reed)[11]);
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void CrumbChecksTheWholeThingAgainWhenTheSwapArrives()
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 3), new Stack(ItemKind.Felt, 1)));
+            byte[] swap = Held(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body));
+            foreach (byte place in new byte[] { 0, 9, 48, 255 })
+                Assert.AreEqual(Refusal.Changed, Forged(reed, swap, bytes => bytes[16] = place));
+            HostsBag(reed).Put(10, new Stack(new Thing(ItemKind.Button, colour: 1), 3));
+            int before = reed.ToGuest.Sent.Count;
+            Assert.AreEqual(Refusal.Changed, Forged(reed, swap));
+            Assert.AreEqual(1, Told(reed, TellsBag, before));
+            Assert.AreEqual(1, Told(reed, TellsCounter, before));
+            Assert.AreEqual((3, 1), (HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void EitherPlayerCanSwapForFeltAfterSellingTheirFirstFromATrundler([Values] bool isTheHosts)
+        {
+            CrumbStands();
+            SavedCharacter character = Customer(0, new Stack(ItemKind.Scrap, 2));
+            Pc reed = isTheHosts ? JoinedHere(1, 160.5f, character) : Joined(1, character: character);
+            Assert.IsFalse(character.Known.Contains(ItemKind.Felt));
+            host.MobBeaten(Trundler(165), new[] { 1 }, new Rolls(_ => 0), _ => 0);
+            Play(0.5);
+            Assert.AreEqual(3, character.Bag.CountOf(ItemKind.Scrap));
+            int felt = Enumerable.Range(1, Bag.Places - 1).Single(place => character.Bag[place].Kind == ItemKind.Felt);
+            void Request(Refusal sent)
+            {
+                Assert.AreEqual(Refusal.None, sent);
+                Play(0.5);
+            }
+            Request(reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body));
+            Request(reed.Guest.Sell(felt, character.Bag[felt].Count, reed.Body));
+            Assert.AreEqual(0, character.Bag.CountOf(ItemKind.Felt));
+            Request(reed.Guest.CloseShop(reed.Body));
+            Request(reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body));
+            Assert.IsTrue(character.Known.Contains(ItemKind.Felt));
+            int coins = character.Coins;
+            Request(reed.Guest.Swap(10, ItemKind.Felt, reed.Body));
+            Assert.AreEqual((0, 1, coins), (character.Bag.CountOf(ItemKind.Scrap), character.Bag.CountOf(ItemKind.Felt), character.Coins));
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void OnlyCrumbTakesThingsEvenIfPegIsAlsoThere()
+        {
+            host.Counters = _ => new Body(CrumbAt, Ground + 0.4f, 1, 2);
+            Pc reed = Joined(1, character: Customer(0, new Stack(ItemKind.Button, 3), new Stack(ItemKind.Felt, 1)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Peg, reed.Body)));
+            Assert.AreEqual(Refusal.NotForSale, Sells(reed, 10, 1));
+            Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
+            Assert.AreEqual((0, 3, 1), (Coins(reed), HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
+        }
+
+        [Test]
+        public void CrumbMustStillBeThereWhenTheRequestArrives()
+        {
+            Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 3), new Stack(ItemKind.Felt, 1)));
+            host.Counters = _ => null;
+            Assert.AreEqual(Refusal.TooFar, Sells(reed, 10, 1));
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
+            Assert.AreEqual(Refusal.TooFar, Buys(reed));
+            Assert.AreEqual((41, 3, 1), (Coins(reed), HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
+            AssertAsTold(reed);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.CloseShop(reed.Body)));
+        }
+
         // ---- Open and shut
 
         [Test]
@@ -412,7 +549,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void SwappingAndTakingBackAreNotBuiltYet()
+        public void UnknownMaterialAndTakingBackAreRefused()
         {
             Pc reed = AtCrumb(Customer(300, new Stack(ItemKind.Button, 12)));
             Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
