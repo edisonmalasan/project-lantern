@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -56,6 +57,9 @@ namespace Lantern.Rules
     /// </summary>
     public static class Prices
     {
+        // 12 plain colours (1..12) with Chalk (25), Ash (26) and Soot (27).
+        private static readonly byte[] StepTwoPaintColours = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 25, 26, 27 };
+
         public static readonly IReadOnlyList<Offer> Sold = Array.AsReadOnly(new[]
         {
             new Offer(ResidentKind.Crumb, ItemKind.LampOil, 4),
@@ -65,7 +69,8 @@ namespace Lantern.Rules
             new Offer(ResidentKind.Peg, ItemKind.Chair, 40),
             new Offer(ResidentKind.Peg, ItemKind.Chest, 40),
             new Offer(ResidentKind.Peg, ItemKind.Bed, 60)
-        });
+        }.Concat(StepTwoPaintColours.Select(colour =>
+            new Offer(ResidentKind.Peg, new Thing(ItemKind.PaintPot, colour: colour), 12))).ToArray());
 
         // Half of what the one step that makes a weapon stronger takes: 8 brass bars.
         private const int Stronger = 8;

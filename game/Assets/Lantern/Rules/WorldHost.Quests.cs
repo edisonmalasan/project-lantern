@@ -256,6 +256,8 @@ namespace Lantern.Rules
                         anyOwed = true;
                     }
                 }
+                if (GivePaintTools(guest.Who))
+                    anyOwed = true;
                 PayCoinsAndTell(guest, state, new QuestReward(by, door: true, owed: anyOwed, first, second, third));
             }
         }

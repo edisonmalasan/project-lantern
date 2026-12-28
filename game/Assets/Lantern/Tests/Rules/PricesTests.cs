@@ -211,15 +211,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void PegShopSellsFiveThingsWithoutADailyLimit()
+        public void PegShopSellsFiveThingsAndFifteenPaintPotsWithoutADailyLimit()
         {
-            var rows = Prices.Sold.Where(offer => offer.Seller == ResidentKind.Peg)
-                .Select(offer => (offer.Thing.Kind, offer.Coins, offer.PerDay));
+            byte[] expectedColours = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 25, 26, 27 };
+            var rows = Prices.Sold.Where(offer => offer.Seller == ResidentKind.Peg).ToArray();
             CollectionAssert.AreEqual(new[]
             {
                 (ItemKind.Door, 12, 0), (ItemKind.Table, 40, 0), (ItemKind.Chair, 40, 0),
                 (ItemKind.Chest, 40, 0), (ItemKind.Bed, 60, 0)
-            }, rows);
+            }, rows.Take(5).Select(offer => (offer.Thing.Kind, offer.Coins, offer.PerDay)));
+            CollectionAssert.AreEqual(expectedColours, rows.Skip(5).Select(offer => offer.Thing.Colour));
+            Assert.IsTrue(rows.Skip(5).All(offer => offer.Thing.Kind == ItemKind.PaintPot && offer.Coins == 12 && offer.PerDay == 0));
+            foreach (byte bad in new byte[] { 0, 13, 24, 28 })
+                Assert.IsNull(Prices.Asks(ResidentKind.Peg, new Thing(ItemKind.PaintPot, colour: bad)));
+            Assert.AreEqual(3, Prices.Pays(new Thing(ItemKind.PaintPot, colour: 1)).Coins);
+            foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                Assert.AreEqual(NoSale.TooLittle, Prices.Pays(tool).Why);
         }
 
         [TestCase(ItemKind.Door, 3, 6)]
@@ -257,6 +264,7 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(Prices.Asks(ResidentKind.Crumb, new Thing(ItemKind.RestPotion, 2)));
             // Somebody else sells only what has their name on it.
             Assert.IsNull(Prices.Asks(ResidentKind.Peg, ItemKind.LampOil));
+            Assert.IsNull(Prices.Asks(ResidentKind.Crumb, new Thing(ItemKind.PaintPot, colour: 1)));
         }
 
         [Test]

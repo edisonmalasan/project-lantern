@@ -299,5 +299,24 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ItemKind.ScrapPick, who.Bag.Worn(Tool.Pick).Kind);
             Assert.AreEqual(0, Card(ItemKind.ScrapPick, who).Have);
         }
+
+        [Test]
+        public void PaintPotAndPainterToolsHaveTheirSourcesAndCrumbPrice()
+        {
+            SavedCharacter nobody = Who(Kinds());
+            WhatFor pot = Card(new Thing(ItemKind.PaintPot, colour: 1), nobody);
+            Assert.AreEqual(3, pot.CrumbPays);
+            CollectionAssert.AreEqual(new[] { Source.Sold(ResidentKind.Peg, 12) }, pot.From);
+            Assert.AreEqual(0, pot.Unknown);
+
+            foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+            {
+                WhatFor card = Card(tool, nobody);
+                Assert.AreEqual(0, card.CrumbPays, tool.ToString());
+                CollectionAssert.AreEqual(new[] { Source.PaintPot }, card.From, tool.ToString());
+                Assert.AreEqual(0, card.Unknown, tool.ToString());
+                Assert.IsFalse(card.IsForNothing, tool.ToString());
+            }
+        }
     }
 }

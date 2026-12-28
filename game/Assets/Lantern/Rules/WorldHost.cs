@@ -1314,6 +1314,8 @@ namespace Lantern.Rules
                 refusal = Refusal.NoRoom;
             else if (Item.IsBun(kind))
                 SetBunCarrier(asked.Player);
+            else if (kind == ItemKind.PaintPot && GivePaintTools(asked.Guest.Who))
+                TellCharacter(asked.Guest);
             Finish(asked, refusal);
         }
 
