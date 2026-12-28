@@ -44,10 +44,15 @@ internal static class MeasureGround
         process.Refresh();
         long peak = process.PeakWorkingSet64;
         // Packing is separate from the creation limits. These are ground Chunks, not a save file.
+        // Independently walk the accepted ground outside the creation timing and memory window.
+        var walker = new Walker(world, made.Plan.Finds);
+        string walking = walker.From(made.Plan.Start, false).Trap?.ToString();
+        string digging = walker.From(made.Plan.Start, true).Trap?.ToString();
         long bytes = world.Chunks.Sum(chunk => (long)world.Pack(chunk).Length);
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             seed, mirrored, attempts = made.Plan.Attempt + 1, plans = made.WorldsBuilt,
+            walk_trap = walking, dig_trap = digging,
             baseline, peak, extra = peak - baseline, bytes,
             total_ms = watch.Elapsed.TotalMilliseconds
         }));

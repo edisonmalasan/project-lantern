@@ -52,7 +52,7 @@ def small(first, last, env):
             row = json.loads(text)
             print(text.strip(), flush=True)
             for field in ("walk_trap", "dig_trap"):
-                if row.get(field) is not None:
+                if row[field] is not None:
                     raise ValueError(f"seed {seed}, mirrored {mirrored}: {field} at {row[field]}")
             return row
 

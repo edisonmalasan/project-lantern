@@ -38,12 +38,21 @@ class Worlds(unittest.TestCase):
 
     def test_a_walker_who_cannot_return_fails_the_measurement(self):
         for which in ("walk_trap", "dig_trap"):
-            answer = json.dumps({"seed": 1, "mirrored": False, which: "(20, 34)", "attempts": 1,
+            answer = json.dumps({"seed": 1, "mirrored": False, "walk_trap": None, "dig_trap": None, which: "(20, 34)", "attempts": 1,
                                  "baseline": 1, "peak": 2, "extra": 1, "bytes": 1,
                                  "build_ms": 1, "walk_ms": 1, "dig_ms": 1, "total_ms": 3})
             with mock.patch.object(world.rules, "dotnet", return_value="fake"), mock.patch.object(subprocess, "run"), \
                     mock.patch.object(subprocess, "check_output", return_value=answer), contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaisesRegex(ValueError, which):
+                    world.small(1, 1, {})
+
+    def test_both_walks_must_report(self):
+        for missing in ("walk_trap", "dig_trap"):
+            row = dict(seed=1, mirrored=False, walk_trap=None, dig_trap=None)
+            del row[missing]
+            with mock.patch.object(world.rules, "dotnet", return_value="fake"), mock.patch.object(subprocess, "run"), \
+                    mock.patch.object(subprocess, "check_output", return_value=json.dumps(row)), contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(KeyError, missing):
                     world.small(1, 1, {})
 
     def test_both_sides_and_only_over_budget_worlds_again_alone(self):
@@ -57,7 +66,7 @@ class Worlds(unittest.TestCase):
                     first = pair not in calls
                     calls.append(pair)
                     row = dict(seed=seed, mirrored=mirrored, attempts=1, plans=1, baseline=1, peak=2, extra=1, bytes=1,
-                               build_ms=1, walk_ms=1, dig_ms=1, total_ms=3)
+                               walk_trap=None, dig_trap=None, build_ms=1, walk_ms=1, dig_ms=1, total_ms=3)
                     row[field] = limit + int(pair == (2, True) and (first or still_over))
                     return json.dumps(row)
 
@@ -74,7 +83,7 @@ class Worlds(unittest.TestCase):
                 seed, mirrored = int(command[-2]), command[-1] == "True"
                 plans = 1 + (extra if (seed, mirrored) == (1, True) else 0)
                 return json.dumps(dict(seed=seed, mirrored=mirrored, attempts=plans + 2, plans=plans,
-                                       baseline=1, peak=2, extra=1, bytes=1, build_ms=1, walk_ms=1, dig_ms=1, total_ms=3))
+                                       baseline=1, peak=2, extra=1, bytes=1, walk_trap=None, dig_trap=None, build_ms=1, walk_ms=1, dig_ms=1, total_ms=3))
 
             with mock.patch.object(world.rules, "dotnet", return_value="fake"), mock.patch.object(subprocess, "run"), \
                     mock.patch.object(subprocess, "check_output", side_effect=answer), \
