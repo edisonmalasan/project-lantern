@@ -99,6 +99,9 @@ For [potions](screens-three.md#3-potions-and-effects). Reused: `bag.potions`, `i
 | `drink.end` | End effect |  |
 | `drink.confirm` | End {item}? {time} left, and no bottle back. |  |
 | `shelf.title` | Brewing Shelf |  |
+| `shelf.recipes` | Recipes | Over the list |
+| `shelf.any_pair` | 2 glass · any other pair | The last row, under the pairs that make something: it gives `item.wrong_potion` |
+| `shelf.anyone` | Anyone in reach can take what fits in their bag. | Finished potions belong to nobody |
 | `shelf.left` | {number} s left |  |
 | `shelf.waiting` | {have} of {max} waiting |  |
 | `shelf.finish` | Finish now (1 Light) |  |
