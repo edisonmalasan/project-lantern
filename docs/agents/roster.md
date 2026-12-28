@@ -12,12 +12,12 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (your own bed, `#101` slice 7; falling sand, `#75` slice 3; the lamps of the lands, drawn). The others are paused.
+Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (the *Latchkey*, `#101` slice 8; falling sand, `#75` slice 3; the lamps of the lands, drawn). The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`accessory-places`, `boot-shadow`, `nobody-gifts`; next `peg-door`, the rest of the Boot, `camel-spit`, `cold-nose`, `cold-nose-fetch`), merges (`merge/night-whole`: Nobody Home and the whole Night), reviews | Counts finishing |
-| **Gameplay Programmer** | Paused | Going home: slices 1 to 5 passed (`feat/going-home-2` `ba33ae4a`), count to come; a helper builds slice 7, your own bed | Resume |
+| **Gameplay Programmer** | Paused | Going home: slices 1 to 5 passed (`feat/going-home-2` `ba33ae4a`) and slice 7, your own bed, too (`feat/own-bed` `9e929be0`), counts to come; a helper builds slice 8, the *Latchkey* (`feat/latchkey`) | Resume |
 | **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
 | **Game Designer** | Paused | Its review of The Other Boot was done by a helper: passed | Resume |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
