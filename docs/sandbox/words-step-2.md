@@ -12,7 +12,6 @@ Written 2026-12-25 by the Writer (AI) for [step 2](step-2.md). It goes on from [
 
 | Key | Name | `.card` | Code |
 |---|---|---|---|
-| `block.meadow_soil` | Meadow soil | Soft to dig, but firm. Your thread holds on it. | MeadowSoil |
 | `block.snow` | Snow | Loose. No thread holds on it. | Snow |
 | `block.frozen_soil` | Frozen soil | Cold and firm. Your thread holds on it. | FrozenSoil |
 | `block.ice` | Ice | Firm, but you slide on it and keep your speed. | Ice |
@@ -20,6 +19,8 @@ Written 2026-12-25 by the Writer (AI) for [step 2](step-2.md). It goes on from [
 | `block.sandstone` | Raw sandstone | Firm. It holds up all that sand. | Sandstone |
 | `block.cut_sandstone` | Cut sandstone | Somebody built with this, long ago. Now you can too. | CutSandstone |
 | `block.clear_ice` | Clear ice | You can see through it. No pick opens it. | ClearIce, never in a bag |
+
+`block.meadow_soil` stands with [the Blocks of step 1](words-step-1.md#1-blocks): you dig it on the first evening.
 
 | Key | Name | `.card` |
 |---|---|---|

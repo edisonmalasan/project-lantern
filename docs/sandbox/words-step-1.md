@@ -20,6 +20,7 @@ The name of the Block and of the item in the bag is the same. The word behind th
 | `block.stone` | Stone | Firm. Your thread holds on it. | Stone |
 | `block.rubble` | Rubble | Loose stones. No thread holds on them. | Rubble |
 | `block.silt` | Silt | Soft, dark mud. No thread holds on it. | Silt |
+| `block.meadow_soil` | Meadow soil | Earth from the meadow. Your thread holds on it. | MeadowSoil |
 | `block.timber` | Timber | Wood from beams and street trees. Your thread holds on it. | Timber |
 | `block.brass_ore` | Brass ore | Two of these make one brass bar at a forge. | BrassOre |
 | `block.hard_stone` | Hard stone | Too hard for your first pick. The Bell pick opens it. | HardStone |
@@ -27,7 +28,7 @@ The name of the Block and of the item in the bag is the same. The word behind th
 | `block.frame` | Old wall | Nobody can dig this. | Frame |
 | `block.brick` | Brick | A nicer wall. | – |
 | `block.glass` | Glass | For windows, bottles and lamps. | – |
-| `block.platform` | Platform | Stand on it. Hold down and jump to drop through. | – |
+| `block.platform` | Platform | Stand on it. Hold down to drop through. | – |
 
 ## 2. Things you place
 
@@ -73,7 +74,7 @@ The name of the Block and of the item in the bag is the same. The word behind th
 | `item.paper_wing` | Paper wing | From a Moth Lamp's paper moths. Light as air. |
 | `item.button` | Button | A Button Thief lost it. Fair is fair. |
 | `item.glowbud` | Glowbud | A flower that opens near lit lamps. For later. |
-| `item.siltweed` | Siltweed | A plant from the Sunk Streets. For later. |
+| `item.siltweed` | Siltweed | A plant from the Sunk City. For later. |
 | `item.seed` | Seed | Keep it. One day you will have a garden. |
 | `item.keepsake` | Keepsake | Somebody loved this once. Keep it for later. |
 | `item.bell_bronze` | Bell bronze | Metal from Old Hush. It still hums. |
@@ -433,7 +434,7 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 
 **Different versions:** the game knows only that they differ, not which is newer, so `join.version` does not say. `join.newer` and `join.older` wait until it knows. `join.already_here` comes mostly after a lost connection: the Host has not noticed yet that you are gone.
 
-The pause menu and the settings keep their words of today. Three of them, about Steam invitations, are longer than 60 and stand on several lines. I left them alone. The other messages in `UiText` are replaced by the lines above. New is only this:
+The pause menu and the settings keep their words of today, and so do *Host address*, *Settings* and *Quit* on the start screen. Three of them, about Steam invitations, are longer than 60 and stand on several lines. I left them alone. The other messages in `UiText` are replaced by the lines above. New is only this:
 
 | Key | Text |
 |---|---|
@@ -484,13 +485,13 @@ A place's name shows for two seconds when you come in, never in a fight.
 |---|---|
 | `place.roofline` | The Roofline |
 | `place.under_streets` | The Under-streets |
-| `place.lamp_streets` | Lamp Streets |
-| `place.sunk_streets` | Sunk Streets |
 | `place.lampcap_cellar` | Lampcap Cellar |
 | `place.lamplighters_room` | Lamplighter's Room |
 | `place.belfry` | The Belfry |
 | `place.first` | The clock is stopped. We are starting it. |
 | `place.edge` | The World ends here. |
+
+The city itself is `place.sunk_city`, *The Sunk City*, with the other lands in [step 2](words-step-2.md). Its two older names, for the streets above and below, are gone.
 
 `place.first` shows once, when a character stands in a World for the first time.
 
