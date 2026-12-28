@@ -532,5 +532,130 @@ namespace Lantern.Tests.Rules
                 Assert.IsNull(Knot(pc, now));
             }
         }
+
+        private static Body Aloft(Pc pc, float up) =>
+            new Body(pc.Body.X, pc.Body.Y + up, pc.Body.Width, pc.Body.Height);
+
+        [TestCase(4.99f, 0.12, 3.5f, true, true)]
+        [TestCase(4.99f, 0.12, 3.5f, true, false)]
+        [TestCase(4.99f, 0.12, 3.5f, false, true)]
+        [TestCase(4.99f, 0.12, 3.5f, false, false)]
+        [TestCase(5f, 0.12, 4f, true, true)]
+        [TestCase(5f, 0.12, 4f, true, false)]
+        [TestCase(5f, 0.12, 4f, false, true)]
+        [TestCase(5f, 0.12, 4f, false, false)]
+        [TestCase(5f, 0.121, 0f, true, true)]
+        [TestCase(5f, 0.121, 0f, true, false)]
+        [TestCase(5f, 0.121, 0f, false, true)]
+        [TestCase(5f, 0.121, 0f, false, false)]
+        public void BouncingBootsReadHeightAndOnePressAtTheLanding(float high, double early, float jump,
+            bool local, bool platform)
+        {
+            Pc pc = WearingFinds(local, ItemKind.BouncingBoots, ItemKind.ParasolHat);
+            Assert.AreEqual(10, ParasolHat.FallLimit(pc.Character.Bag, 20, up: true, dashing: false, forced: false));
+            if (platform)
+                pc.Guest.World[new Spot(160, Ground - 1)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            var mover = new GridMover(pc.Guest.World, pc.Guest.Objects, pc.Guest.Ground);
+            Assert.AreEqual(0, pc.Guest.LandingJump(Aloft(pc, high), now, false, false));
+            Assert.AreEqual(0, pc.Guest.LandingJump(Aloft(pc, 1), now + 1, false, true));
+            Body feet = mover.UpOrDown(Aloft(pc, 1), -1.2f, false, out bool landed);
+            Assert.IsTrue(landed);
+            Assert.AreEqual(jump, pc.Guest.LandingJump(feet, now + 1 + early, landed, false));
+            Assert.AreEqual(0, pc.Guest.LandingJump(feet, now + 1.13, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsDoNotSpendThePressPassingThroughAPlatform()
+        {
+            Pc pc = WearingFinds(true, ItemKind.BouncingBoots);
+            truth[new Spot(160, Ground + 1)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            var mover = new GridMover(truth, objects);
+            pc.Guest.LandingJump(Aloft(pc, 7), now, false, false);
+            Body to = mover.UpOrDown(Aloft(pc, 3), -1.4f, true, out bool landed);
+            Assert.IsFalse(landed);
+            Assert.AreEqual(0, pc.Guest.LandingJump(to, now + 1, landed, true));
+            Assert.AreEqual(4, pc.Guest.LandingJump(pc.Body, now + 1.1, true, false));
+        }
+
+        [TestCase(1, 3.5f)]
+        [TestCase(2, 4f)]
+        public void BouncingBootsNeedContinuousWearFromPressToLanding(int pairs, float height)
+        {
+            Pc pc = WearingFinds(true, Enumerable.Repeat(ItemKind.BouncingBoots, pairs).ToArray());
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 1), now + 1, false, true);
+            Assert.AreEqual(Refusal.None, pc.Guest.TakeOff(Accessory(0), pc.Body));
+            int slot = Enumerable.Range(0, Bag.Places).First(i => pc.Character.Bag[i].Kind == ItemKind.BouncingBoots);
+            Assert.AreEqual(Refusal.None, pc.Guest.Wear(slot, pc.Body));
+            Assert.AreEqual(height, pc.Guest.LandingJump(pc.Body, now + 1.1, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsOnlyUseConfirmedWear()
+        {
+            Pc pc = Joined(1, character: With(new Stack(ItemKind.BouncingBoots, 1)));
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            pc.ToGuest.StandStillUntil(now + 0.5);
+            Assert.AreEqual(Refusal.None, pc.Guest.Wear(10, pc.Body));
+            Play(0.3);
+            pc.Guest.LandingJump(Aloft(pc, 1), now, false, true);
+            Assert.AreEqual(3.5f, pc.Guest.LandingJump(pc.Body, now + 0.1, true, false));
+            Play(0.5);
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 1), now + 1, false, true);
+            Assert.AreEqual(4, pc.Guest.LandingJump(pc.Body, now + 1.1, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsLeaveTheCushionItsHigherJumpAndSpentLanding()
+        {
+            Pc pc = WearingFinds(true, ItemKind.BouncingBoots, ItemKind.SoftLanding);
+            float FromEight()
+            {
+                pc.Guest.LandingJump(Aloft(pc, 8), now, false, false);
+                Play(1);
+                pc.Guest.LandingJump(Aloft(pc, 1), now, false, true);
+                Play(0.08);
+                return pc.Guest.LandingJump(pc.Body, now, true, false);
+            }
+            Assert.AreEqual(6, FromEight());
+            Assert.IsTrue(pc.Guest.IsOnACushion(pc.Body));
+            Play(3.1);
+            Assert.AreEqual(4, FromEight());
+            Assert.IsFalse(pc.Guest.IsOnACushion(pc.Body));
+        }
+
+        [Test]
+        public void BouncingBootsRestartAtSupportAndSpendJumpOnTheKnot()
+        {
+            Pc pc = WearingFinds(true, ItemKind.SecondKnot, ItemKind.BouncingBoots);
+            var (id, bat) = StuckBat();
+            Holds(pc, ThreadEnd.OnMob(id));
+            RestBat(id, bat, 20);
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            Assert.IsNotNull(Knot(pc, now));
+            var hop = new ThreadInput { Jump = true, Held = true };
+            Assert.IsNull(pc.Guest.KnotSwing(now + 0.1, pc.Body, hop));
+            Assert.AreEqual(0, pc.Guest.LandingJump(Aloft(pc, 1), now + 0.1, false, true, supported: true));
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, now + 0.2, true, false));
+            pc.Guest.LandingJump(Aloft(pc, 9), now + 1, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 3), now + 1.5, false, false, supported: true);
+            pc.Guest.LandingJump(Aloft(pc, 1), now + 2, false, true);
+            Assert.AreEqual(3.5f, pc.Guest.LandingJump(pc.Body, now + 2.1, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsNeedANewPressAndAStandingPlayer()
+        {
+            Pc pc = WearingFinds(true, ItemKind.BouncingBoots);
+            pc.Guest.LandingJump(Aloft(pc, 6), 0, false, false);
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 1, true, false));
+            pc.Guest.LandingJump(Aloft(pc, 6), 2, false, false);
+            Assert.AreEqual(4, pc.Guest.LandingJump(pc.Body, 3, true, true));
+            pc.Guest.LandingJump(Aloft(pc, 6), 4, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 1), 5, false, true);
+            Assert.IsTrue(host.Hurt(1, 200, HurtFrom.Boss));
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 5.1, true, true));
+        }
     }
 }
