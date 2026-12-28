@@ -226,7 +226,7 @@ namespace Lantern.Tests.Rules
             var mover = new GridMover(world, objects);
             var runner = new GridMoverTests.Runner(mover, new Body(25.5f, 51.4f, 0.8f, 0.8f));
             float peakY = runner.Body.Y;
-            for (int step = 0; step < 90 && runner.Body.X < 35.5f; step++)
+            for (int step = 0; step < 90 && runner.Body.X < 36.5f; step++)
             {
                 runner.Step(move: 1f);
                 peakY = Math.Max(peakY, runner.Body.Y);
@@ -234,7 +234,7 @@ namespace Lantern.Tests.Rules
                 Assert.IsTrue(mover.IsFree(runner.Body), $"step {step}");
             }
 
-            Assert.GreaterOrEqual(runner.Body.X, 35.5f, "walked all the way over the grass steps");
+            Assert.GreaterOrEqual(runner.Body.X, 36.5f, "walked all the way over the grass steps");
             Assert.AreEqual(54.4f, peakY, 0.05f, "climbed three rows without jumping");
             Assert.AreEqual(51.4f, runner.Body.Y, 0.02f, "walked back down to ground");
 
@@ -374,6 +374,7 @@ namespace Lantern.Tests.Rules
                 new Body(11.5f, 51.4f, 0.8f, 0.8f));
             var tether = new ThreadHand(guest, tuning);
             var probeTether = new ThreadHand(probeGuest, tuning);
+            double now = 0;
 
             for (int idx = 0; idx < chain.Length - 1; idx++)
             {
@@ -383,6 +384,8 @@ namespace Lantern.Tests.Rules
 
                 foreach ((Body body0, float vx0, float vy0) in frontier)
                 {
+                    now += 1.0;
+                    host.Tick(now);
                     host.See(1, body0);
                     var runner = new GridMoverTests.Runner(mover, body0) { Vx = vx0, Vy = vy0 };
                     var swing = new ThreadSwingTests.Swinging(runner, mover, tether) { Move = steer };
@@ -414,14 +417,10 @@ namespace Lantern.Tests.Rules
                                 float dist = (float)Math.Sqrt(ddx * ddx + ddy * ddy);
                                 if (dist <= 5.95f)
                                 {
-                                    host.See(2, fly.Body);
-                                    ThreadStep testGrab = probeTether.Step(new ThreadInput
-                                    {
-                                        Pointed = true, AimX = ddx, AimY = ddy, Held = true, Pressed = true, Facing = steer
-                                    }, fly.Body, nobody);
-                                    bool caught = testGrab.Event == ThreadEvent.TookHold && probeTether.End.Equals(ThreadEnd.OnObject(to));
-                                    probeTether.Drop(fly.Body);
-                                    if (caught)
+                                    probeTether.Step(new ThreadInput { Off = true }, fly.Body, nobody);
+                                    probeTether.Step(new ThreadInput { Pointed = true, AimX = ddx, AimY = ddy, Facing = steer },
+                                        fly.Body, nobody);
+                                    if (probeTether.Aimed.Equals(ThreadEnd.OnObject(to)))
                                     {
                                         int bucket = (int)Math.Round(dist);
                                         float score = Math.Abs(fly.Vx) + (fly.Vy > 0f ? 4f : 0f) - Math.Abs(dist - 3.8f);
@@ -434,6 +433,8 @@ namespace Lantern.Tests.Rules
 
                         tether.Step(new ThreadInput { Held = true, Facing = steer, MoveX = steer }, runner.Body, nobody);
                         runner.Step(move: steer);
+                        now += 0.02;
+                        host.Tick(now);
                         host.See(1, runner.Body);
                         if (runner.Grounded || !mover.IsFree(runner.Body))
                             break;
