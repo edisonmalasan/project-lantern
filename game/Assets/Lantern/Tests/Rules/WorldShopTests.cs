@@ -507,6 +507,28 @@ namespace Lantern.Tests.Rules
             AssertAsTold(reed);
         }
 
+        // ---- Taking back
+
+        private Refusal TakesBack(Pc pc, SoldRow row) => Asked(pc, pc.Guest.TakeBack(row, pc.Body));
+
+        [Test]
+        public void CrumbReturnsTheWholeRowForWhatWasPaidOnlyOnce()
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 12));
+            Assert.AreEqual(1, reed.Guest.Counter.Rows.Count);
+            SoldRow row = reed.Guest.Counter.Rows.Single();
+            Assert.AreEqual((new Stack(ItemKind.Button, 12), 36), (row.Things, row.Coins));
+            int before = reed.ToGuest.Sent.Count;
+            Assert.AreEqual(Refusal.None, TakesBack(reed, row));
+            Assert.AreEqual((0, 12), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
+            CollectionAssert.IsEmpty(reed.Guest.Counter.Rows);
+            Assert.AreEqual((1, 0), (Told(reed, TellsCharacter, before), Told(reed, TellsBag, before)));
+            AssertAsTold(reed);
+            Assert.AreEqual(Refusal.Changed, TakesBack(reed, row));
+            Assert.AreEqual((0, 12), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
+        }
+
         // ---- Open and shut
 
         [Test]
