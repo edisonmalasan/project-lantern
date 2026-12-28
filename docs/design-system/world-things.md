@@ -57,3 +57,15 @@ In `crown` in [the drawing](tools/world-thing-parts.mjs), keep the silhouette an
 2. Gather the two lighter greens into three sprays on the upper left, around (180, 300), (260, 125) and (340, 90). Limit the palest tips to three per spray, 10–14 px long at game size. Leave the right side in half light. Keep the hook at (400, 200) with at least 64 source px clear of leaves all round. Current clearance is 0.46 Blocks.
 
 **Keep both signs.** Even facing the same way the low icicles and rounded snow cap differ from the sloping board and loose tail. In grey I can find the fir and the two dunes. Their 28.9% outline difference is sufficient. Keep the level 5-Block keel and the open passage between the oars. The abandoned boots, cold kettle and little Reel reward a closer look. The memory lamp's flame stays distinct from the older post light. Nearest paint to danger was 10.03. Repeat the check after the leaf change.
+
+## Art Director's verdict after the leaf change
+
+**PASS the apple crown** (`93594c06`). At 77 px per Block the three small sprays catch the light from the left. The dark mass over the fork gives all four pale apples a clean edge, even in one-third grey. In the Dim the hook is the first thing I see through the opening. The leaves clear its centre by 0.46 Blocks at the original height of 6.5 Blocks. The nearest paint to danger remains 10.03. Keep the rest of the sheet.
+
+## Next for the Artist
+
+**Field stone in moss, Long Meadow sheet 3.** Take the first job in [the painter's queue](../agents/later-slices.md#painters-queue--artist-follow-ups). A player sees this ground from the opening walk and exposes more with every dig. In [the current cut](art/meadow-cuts/stone-cuts.png) the stones are nearly all the same size and each has its own ring of moss. The spacing shows across a bank long before a player reaches the later forges.
+
+Use the [existing painting direction](painted-meadow.md#2-field-stone-in-moss-repaint-of-meadow-sheet-3--seen-under-every-foot-from-minute-0). Make one opaque 1254 × 1254 px square. Keep the [94 px overlap](art/meadow-repaint-1/cut.mjs) on both axes for a 1160 × 1160 px repeat covering 16 × 16 Blocks. Group two to four angular slate faces together, roughly 30–90 px across at 77 px per Block. Let them share a dark underside. Put olive moss in the joints and leave the faces quiet.
+
+Keep the old cut for comparison. Show a 3 × 3 repeat and the same bank before and after beside the existing turf, earth and roots in Bright, Dim and one-third grey. Check the joins, a single exposed Block, the walking edge and the usual minimum distance of 8 from danger after lighting.

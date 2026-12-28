@@ -1,6 +1,6 @@
 # Worn finds on the Lantern Spirit
 
-Drawn by script. The Art Director's verdict on Turnip Grin and Wooden Head is below. The Parasol Hat and Bucket and Spade await review. Nothing here has run in Unity.
+Drawn by script. All four finds passed the art review below. Nothing here has run in Unity.
 
 [Parasol Hat and Bucket and Spade at game size](pictures/worn-finds.png) · [Opening, letting go, digging and swinging at triple size](pictures/worn-finds-close.png) · [Drawings](tools/worn-finds.mjs)
 
@@ -114,3 +114,13 @@ Use [the bag drawings](tools/bag-icons-6.mjs) for the shapes and colours. Sizes 
 
 1. **Parasol Hat.** Use the first visible hat place, shared with Wooden Head. Pin a folded teal and ivory fan, 18 × 12 px including its brass button, to the middle of the brow. Turn it with the head. Only while the visible Parasol is slowing a feet-first free fall with Up held, spread the ribs from that pin over 0.10 s to a shallow 58 × 18 px scalloped canopy. The extra width is allowed only during that fall. Keep the centre behind the flame, with two lobes visible on each side. Keep eyes, rim and at least two thirds of the flame outline clear, including at low health. Fold immediately on release, landing, dash, forced travel or a Tether swing. A Ghost wears it folded.
 2. **Bucket and Spade.** Hang the handle from the back hip, under the arm, with half the pail outside the coat. A tapered teal pail 14 × 12 px, pale rim 2 px deep, with a wooden T grip rising 6 px above it and leaning back 20°. Keep both in one cut. Swing about the handle up to 12° behind a running step and settle on landing. Leave the digging hand, boots and thread clear. Show it on the trailing side of the Ghost at the same height below the collar, at three quarters strength.
+
+## Art Director's verdict after the changes
+
+**Turnip Grin — PASS** (`a6c5b3c9`). At 77 px per Block Reed's pale curve is continuous and Wick's clears the lower rim. Wick's tiny nick disappears first in grey, but I can still pick out the crescent and the tied leaf in the running and falling poses. Keep the eyes brighter. Wooden Head keeps its pass.
+
+**Parasol Hat — PASS** (`846bd34b`). Keep the middle behind the flame and the scallops in front. In [the four-player fall](pictures/worn-finds.png) the two ends read as one shallow canopy across the brow, even in the Dim with little fire left. The pin stays put through [all five drawings](pictures/worn-finds-close.png), 25 ms apart from folded to fully open at 100 ms. Tallow is the tightest fit with 69.1% of the flame outline clear in the worst sample. Keep the 58 × 18 px spread.
+
+**Bucket and Spade — PASS** (`846bd34b`). The pale rim and tapered pail carry the shape in grey. The little T grip rewards a closer look. Half the pail shows past the standing coat, the boots stay free and I can follow Glim's thread and Tallow's pick. The nearest pair of players wearing both finds is still 33.3% apart on the run. All 15 cuts clear the four danger colours by at least 8.17.
+
+These are stills. In play, check that a friend sees the same opening and immediate fold on release. Use the active slow fall signal described above. An ordinary descent at the same speed must leave the hat folded.

@@ -73,3 +73,9 @@ The mask check compares the opaque face pixels of all four players against the s
 3. **Long Sting, picture 2 and four players.** The haft comes out of Reed's brow and floats over Tallow at the wall. Pass the fist returned by `who` to `whip` for `spots[0]` in place of `at(.45)`. Lay the first joint 0.64 Blocks from that fist along the curve. Draw the grip under the hand. Keep the tip on the original 6-Block ray, or end at the wall. Show the start and middle on separate copies of Reed, one haft per hand.
 
 The four-player still keeps the pink letters and red arc visible through the friendly effects. In grey the turning cards have little tails and the hostile letters have square rims. Cold Nose's crouch, Camel Spit's trailing lobes, the bare Ten Drops stems and all seven Pond heads read in the Dim. The wheel and pond are closest at 25.4%, still clear by the bite out of the pond. Keep the quiet fills, dark joints and small pools of light. Ordinary paint cleared danger by at least 9.68. Four identical Helpers still need a play test before spending cuts on collars.
+
+## Art Director's verdict after the changes
+
+**PASS all three placements** (`dd70916d`). At 77 px per Block in the Dim I can see both of Wick's eyes through the kick and both of Tallow's above the bag. The envelopes still project past the coat. The check compared the four masks in both directions against the empty-handed poses.
+
+Long Sting leaves Reed's lit fist at the start and through the bend. At the wall, Tallow still holds the short length and the small burst marks its end. In [the four-player view](pictures/weapons-in-use-busy.png) I can follow that line from grip to tip in grey without losing the enemy kick underneath. Keep the 0.64 Block first joint, the dark breaks along the links and the warning order. The 64 cuts still clear danger by at least 9.68.
