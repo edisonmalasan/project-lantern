@@ -226,16 +226,26 @@ namespace Lantern.Tests.Rules
             var mover = new GridMover(world, objects);
             var runner = new GridMoverTests.Runner(mover, new Body(25.5f, 51.4f, 0.8f, 0.8f));
             float peakY = runner.Body.Y;
-            for (int step = 0; step < 90 && runner.Body.X < 36.5f; step++)
+            for (int step = 0; step < 80 && runner.Body.X < 35.4f; step++)
             {
                 runner.Step(move: 1f);
                 peakY = Math.Max(peakY, runner.Body.Y);
-                Assert.IsTrue(runner.Grounded, $"step {step} at ({runner.Body.X:0.00}, {runner.Body.Y:0.00})");
-                Assert.IsTrue(mover.IsFree(runner.Body), $"step {step}");
+                Assert.IsTrue(runner.Grounded, $"east step {step} at ({runner.Body.X:0.00}, {runner.Body.Y:0.00})");
+                Assert.IsTrue(mover.IsFree(runner.Body), $"east step {step}");
             }
 
-            Assert.GreaterOrEqual(runner.Body.X, 36.5f, "walked all the way over the grass steps");
-            Assert.AreEqual(54.4f, peakY, 0.05f, "climbed three rows without jumping");
+            Assert.GreaterOrEqual(runner.Body.X, 35.4f, "walked onto east base of the grass steps");
+            Assert.AreEqual(54.4f, peakY, 0.05f, "climbed three rows east without jumping");
+            Assert.AreEqual(52.4f, runner.Body.Y, 0.02f, "walked down both cut east slopes");
+
+            for (int step = 0; step < 80 && runner.Body.X > 25.5f; step++)
+            {
+                runner.Step(move: -1f);
+                Assert.IsTrue(runner.Grounded, $"west step {step} at ({runner.Body.X:0.00}, {runner.Body.Y:0.00})");
+                Assert.IsTrue(mover.IsFree(runner.Body), $"west step {step}");
+            }
+
+            Assert.LessOrEqual(runner.Body.X, 25.5f, "walked back west over the grass steps");
             Assert.AreEqual(51.4f, runner.Body.Y, 0.02f, "walked back down to ground");
 
             for (int x = 0; x < 200; x++)
