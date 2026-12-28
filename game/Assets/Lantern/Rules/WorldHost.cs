@@ -95,6 +95,7 @@ namespace Lantern.Rules
             public int? WornVersion;
             public (bool Silent, double Until)? FeetTold;
             public double FuseUntil;
+            public (Body At, double Since)? Breath;
             /// <summary>What they look like during this visit. Null until they were let in.</summary>
             public Face? Face;
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
@@ -151,6 +152,7 @@ namespace Lantern.Rules
             /// <summary>They are somewhere else at once, and were nowhere before: nobody asks from the old place.</summary>
             public void Put(Body body, double now, int number)
             {
+                Breath = null;
                 seen.Clear();
                 See(body, now);
                 SafeGround = body;
@@ -451,6 +453,7 @@ namespace Lantern.Rules
             if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
+            ObserveBreath(player, guest, jumped);
             if (guest.Trip != null && !HomeHold.Still(guest.Trip.Start, body))
                 StopHome(guest, HomeResult.Cancelled);
             Weapons.Helpers.Of(player)?.Nose?.Observe(body, clock, jumped);
@@ -498,6 +501,8 @@ namespace Lantern.Rules
             WalkHome();
             TakeOldCoins();
             FollowTargets();
+            foreach (var pair in guests)
+                ObserveBreath(pair.Key, pair.Value);
             StepGates(passed);
             TendWhatStands();
             TendJelly();

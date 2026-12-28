@@ -217,7 +217,7 @@ namespace Lantern.Rules
             return there.Act == Act ? there : there.Doing(Act, now, Body.X, Body.Y);
         }
 
-        private bool SetsItOff(World world, SeenPlayer player) => !player.HasFallen
+        private bool SetsItOff(World world, SeenPlayer player) => player.VisibleFrom(Body.X, Body.Y)
             && MobSpawning.IsOnScreen(world, player.Body, Body)
             && Plunge.MayBegin(world, (FallShape)Its.Attack, Body, player.Body);
 

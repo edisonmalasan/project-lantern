@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -14,22 +15,47 @@ namespace Lantern.Rules
             return (guest.Stands && guest.Who.Bag.IsWearing(ItemKind.FeltSoles), guest.FuseUntil);
         }
 
-        /// <summary>Light from standing players in front of them, ignoring lamps.</summary>
-        public bool ThiefIsLit(Body thief) => ButtonThief.IsLit(world, thief, ShiningHere());
+        private GridMover breathGround;
 
-        private IEnumerable<SeenPlayer> ShiningHere()
+        private void ObserveBreath(int player, Guest guest, bool jumped = false)
+        {
+            if (!guest.Stands || !(guest.Seen is Body body) || !guest.Who.Bag.IsWearing(ItemKind.HoldYourBreath)
+                || guest.PulledUntil > clock || IsSnared(player) || camels.Values.Any(turn => turn.Caught != null && turn.Player == player)
+                || !(breathGround ??= new GridMover(world, objects)).StandsOn(body, Body.Touch, false))
+            {
+                guest.Breath = null;
+                return;
+            }
+            if (jumped || guest.Breath == null || !body.IsWithin(0.05f, guest.Breath.Value.At.X, guest.Breath.Value.At.Y))
+                guest.Breath = (body, clock);
+        }
+
+        private bool HoldingBreath(Guest guest) => guest.Stands && guest.Breath.HasValue && clock >= guest.Breath.Value.Since + 0.5;
+
+        private bool VisibleFrom(Guest guest, Body body, float x, float y) =>
+            SeenPlayer.InSight(HoldingBreath(guest), body, x, y);
+
+        /// <summary>Host observations for Mob sight and Nine Breaths. Keep fallen players for existing attack rules.</summary>
+        public IReadOnlyList<SeenPlayer> PlayersForMobs() => SeenHere().ToArray();
+
+        /// <summary>Light from standing players in front of them, ignoring lamps.</summary>
+        public bool ThiefIsLit(Body thief) => ButtonThief.IsLit(world, thief, SeenHere());
+
+        private IEnumerable<SeenPlayer> SeenHere()
         {
             foreach (var pair in guests)
             {
                 Guest guest = pair.Value;
-                if (guest.Stands && guest.Seen is Body body)
+                if (guest.Life != null && guest.Seen is Body body)
                     yield return new SeenPlayer(pair.Key, body, guest.Life.Light, Vitals.MostLight,
-                        guest.Life.IsHealing, !guest.FacesLeft, false, guest.FuseUntil > clock);
+                        guest.Life.IsHealing, !guest.FacesLeft, !guest.Stands, guest.FuseUntil > clock, HoldingBreath(guest));
             }
         }
 
         private void TellFeet(int player, Guest guest)
         {
+            if (!guest.Stands)
+                guest.Breath = null;
             var state = FeetAndLightOf(guest);
             if (guest.FeetTold == state)
                 return;
@@ -50,6 +76,7 @@ namespace Lantern.Rules
         {
             foreach (Guest guest in guests.Values)
                 if (guest.Stands && guest.Seen is Body body && !(mind.IsAsleep && FeetAndLightOf(guest).Silent)
+                    && VisibleFrom(guest, body, owlet.X, owlet.Y)
                     && MobSight.Sees(world, owlet.X, owlet.Y, body, Mob.Of(MobKind.DandelionOwlet).Sight))
                     return true;
             return false;

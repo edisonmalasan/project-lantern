@@ -189,7 +189,7 @@ namespace Lantern.Rules
                 .OrderBy(p => WeaponHost.Gap(p.Value.Seen.Value, it.X, it.Y)).ThenBy(p => p.Key))
             {
                 Body body = pair.Value.Seen.Value;
-                if (!body.IsWithin(it.Line.Sight, it.X, it.Y))
+                if (!VisibleFrom(pair.Value, body, it.X, it.Y) || !body.IsWithin(it.Line.Sight, it.X, it.Y))
                     continue;
                 MobState facing = it.At(it.X, it.Y, body.X >= it.X);
                 var mouth = Camel.Mouth(facing);

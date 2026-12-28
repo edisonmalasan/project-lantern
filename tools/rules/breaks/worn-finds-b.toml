@@ -119,3 +119,51 @@ name = "outline the margin outside the picture"
 file = "game/Assets/Lantern/Rules/WornFinds.cs"
 old = "!view.Shows(it.X, it.Y) || "
 new = ""
+
+[[break]]
+name = "Breath hides a tick too early"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "guest.Breath.Value.Since + 0.5"
+new = "guest.Breath.Value.Since + 0.49"
+
+[[break]]
+name = "Breath tolerates a longer walk"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "!body.IsWithin(0.05f, guest.Breath"
+new = "!body.IsWithin(0.1f, guest.Breath"
+
+[[break]]
+name = "Breath follows small steps instead of measuring from the start"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "guest.Breath = (body, clock);"
+new = "guest.Breath = (body, clock);\n            else guest.Breath = (body, guest.Breath.Value.Since);"
+
+[[break]]
+name = "Breath keeps its time through a jump"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "if (jumped || guest.Breath == null"
+new = "if (guest.Breath == null"
+
+[[break]]
+name = "Breath ignores a Platform"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "StandsOn(body, Body.Touch, false)"
+new = "StandsOn(body, Body.Touch, true)"
+
+[[break]]
+name = "Breath hides even at six"
+file = "game/Assets/Lantern/Rules/SeenPlayer.cs"
+old = "!quiet || body.IsWithin(6,"
+new = "!quiet || body.IsWithin(5,"
+
+[[break]]
+name = "Breath leaves a nearer player for the Moth"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = "!player.VisibleFrom(moth.X, moth.Y)"
+new = "player.HasFallen"
+
+[[break]]
+name = "Breath is warm up close"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = "!player.HasFallen && !player.HoldingBreath"
+new = "!player.HasFallen"

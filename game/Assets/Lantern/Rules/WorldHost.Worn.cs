@@ -55,6 +55,7 @@ namespace Lantern.Rules
                     continue;
                 Bag bag = guest.Who.Bag;
                 guest.WornVersion = bag.Version;
+                ObserveBreath(one.Key, guest);
                 TellFeet(one.Key, guest);
                 foreach (WearPlace where in guest.WornTold.Keys.Union(bag.Gear.Select(piece => piece.Key)).ToList())
                 {

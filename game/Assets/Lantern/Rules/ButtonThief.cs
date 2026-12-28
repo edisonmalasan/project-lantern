@@ -22,7 +22,7 @@ namespace Lantern.Rules
         private static Mob Thief => Mob.Of(MobKind.ButtonThief);
 
         public static bool Sees(World world, Body thief, SeenPlayer player, bool inTheDark) =>
-            !player.HasFallen && MobSight.Sees(world, thief.X, thief.Y, player.Body, Thief.SightIn(inTheDark));
+            player.VisibleFrom(thief.X, thief.Y) && MobSight.Sees(world, thief.X, thief.Y, player.Body, Thief.SightIn(inTheDark));
 
         public static bool CanGrab(Body thief, Body player) => thief.IsWithin(Thief.AttackFar, player.X, player.Y);
 
