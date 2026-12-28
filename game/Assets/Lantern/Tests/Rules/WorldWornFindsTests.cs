@@ -138,13 +138,14 @@ namespace Lantern.Tests.Rules
             Assert.Less(hand.Progress, 0.4, "restarted when rate changed");
             Assert.AreEqual(BlockKind.MeadowSoil, KindAt(162, 151), "unfinished swing did not finish early");
 
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.5);
+            // Only the time since confirmation counts towards the new swing.
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), hand.Duration * (1 - hand.Progress) + Tick);
             Play(0.5);
             Assert.AreEqual(BlockKind.None, KindAt(162, 150));
             Assert.AreEqual(BlockKind.None, KindAt(162, 151));
 
             // Ordinary stone stays at 2/3 s even while wearing Dirty Fingernails.
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(Enumerable.Range(1, Bag.Places - 1).First(i => reed.Character.Bag[i].Kind == ItemKind.DirtyFingernails), reed.Body)));
             Use(hand, reed, Point(163.5f, 150.5f, use: true), 0.3);
             Assert.AreEqual(2.0 / 3, hand.Duration, 0.0001);
             Assert.AreEqual(2.0 / 3, WatchHand(wick).Duration, 0.0001);
@@ -289,18 +290,19 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Stone, 1) }, LooseAt(stoneSpot));
 
             // Natural lent Spot gives 0.
-            var lentSand = new Spot(166, Ground);
+            var lentSand = new Spot(157, Ground);
             truth[lentSand] = new Block(BlockKind.Sand);
             host.Changed(lentSand);
             Play(0.5);
             HushFights();
-            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 4, 4));
+            host.BossFightsOn(Hush.Number, new Area(lentSand.X, Ground, 1, 1));
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(lentSand, reed.Body));
             Play(0.5);
+            Assert.AreEqual(BlockKind.None, truth[lentSand].Kind);
             Assert.IsEmpty(LooseAt(lentSand));
 
             // Make room, remove Bucket before the winning dig -> 1.
-            Assert.AreEqual(Refusal.None, reed.Guest.Throw(2, 1, 160.5f, Ground + 0.5f, reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.Throw(10, 1, 160.5f, Ground + 0.5f, reed.Body));
             Play(0.5);
             Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
             Play(0.5);
@@ -332,7 +334,7 @@ namespace Lantern.Tests.Rules
             truth[new Spot(168, Ground + 12)] = new Block(BlockKind.Sand);
 
             HushFights();
-            host.BossFightsOn(Hush.Number, new Area(166, Ground - 2, 1, 2));
+            host.BossFightsOn(Hush.Number, new Area(166, Ground, 1, 1));
 
             Pc reed = Joined(1, 165.5f, With(new Stack(ItemKind.BucketAndSpade, 1)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
@@ -342,15 +344,22 @@ namespace Lantern.Tests.Rules
 
             foreach (int x in new[] { 163, 164, 166, 168 })
                 Undercut(x, x == 168 ? Ground + 10 : Ground + 1);
-            Play(0.6);
-            // In flight there is no Spot to dig, and a stale dig gives nothing.
+            // The Guest still sees sand as it leaves. The request arrives while the Spot is empty.
+            Play(LooseFalls.Warning);
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(163, Ground + 2), reed.Body));
+            Play(0.2);
             Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground + 2)].Kind);
             Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground)].Kind);
-            reed.Guest.Dig(new Spot(163, Ground + 2), reed.Body);
+            // Put Timber inside the falling column when only its lowest Block can still land.
+            LooseFall tall = reed.Guest.LooseFalls.Values.Single(fall => fall.From.X == 168);
+            while (tall.FootAt(now) >= Ground + 1)
+                PlayATick();
             truth[new Spot(168, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.Stone).Placed(BlockKind.Timber);
             host.Changed(new Spot(168, Ground + 1));
             Play(2.0);
             Assert.IsEmpty(LooseAt(new Spot(163, Ground + 2)));
+            Assert.IsTrue(truth[new Spot(166, Ground)].IsPlaced);
+            Assert.AreEqual(BlockKind.Sand, truth[new Spot(168, Ground)].Kind);
 
             // Settled natural sand -> 2; settled placed sand -> 1; natural sand settled onto lent -> marked Placed -> 1; blocked fall -> 1.
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(163, Ground), reed.Body));
@@ -511,7 +520,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
             Assert.AreEqual(Refusal.NoRoom, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 162.5f, Ground + 0.5f, reed.Body)));
-            int thirdCoat = loose.Add(new Stack(new Thing(ItemKind.OneMoreCoat, 1, colour: 1), 1), OnGround(160));
+            int thirdCoat = loose.Add(new Stack(new Thing(ItemKind.OneMoreCoat, colour: 1), 1), OnGround(160));
             Play(0.5);
             Assert.AreEqual(Refusal.None, reed.Guest.PickUp(thirdCoat, reed.Body));
             Play(0.5);
