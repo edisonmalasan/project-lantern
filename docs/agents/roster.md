@@ -22,7 +22,7 @@ Working now: Producer, Writer Designer, Level Designer and three helpers of the 
 | **Game Designer** | Paused | Its review of The Other Boot was done by a helper: passed | Resume |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | Next: a second look at the House furniture; weakest are the lamp when it is out and the door icon at 32 px | Resume |
-| **Writer Designer** | Working | `#96` slice 3, carrying a letter to its door (`feat/postman-carry`). The Other Boot is complete (`feat/boot-stall` `e740d00f`) | Producer review & count |
+| **Writer Designer** | Working | `#96` slice 5, Returned Post (`feat/returned-post`). Slices 3 and 4 passed their review (`feat/postman-carry` `e8e559e0`) | Producer review & count |
 | **Lead Programmer** | Paused | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: reviews | Resume |
 | **Item Programmer** | Paused | Helpers finished its work: Cold Nose (`feat/cold-nose-mend` `8f70d7eb`) and Long Sting (`feat/long-sting-2` `388d8e86`) passed their reviews and wait for their counts | Resume |
 | **Artist and Animator** | Paused | A helper brought Wick's new tones to the 21 pictures in `game/Assets` (merged). A helper drew the third set of [bag icons](../design-system/bag-icons-3.md) (merged) and draws the fourth | Resume |
