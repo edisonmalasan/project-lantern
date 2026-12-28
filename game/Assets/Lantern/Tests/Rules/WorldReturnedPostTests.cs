@@ -90,9 +90,11 @@ namespace Lantern.Tests.Rules
             Stabs(reed, mob, ItemKind.ReturnedPost);
             for (int tick = 0; tick < 20 && AddressesOn(mob).Length == 0; tick++)
                 Fight(Tick);
-            double wrote = now;
             Assert.AreEqual(1, AddressesOn(mob).Length);
-            Assert.AreEqual((reed.Player, wrote + 5), (AddressesOn(mob)[0].Player, AddressesOn(mob)[0].Until));
+            Assert.AreEqual(reed.Player, AddressesOn(mob)[0].Player);
+            double wrote = AddressesOn(mob)[0].Until - 5;
+            // What a Guest says is heard before the Host's clock goes on.
+            Assert.That(wrote, Is.InRange(now - Tick - 1e-6, now + 1e-6));
             Assert.AreEqual(60_000 - 14, Mobs[mob.Number].Health);
             Pc late = Joined(3, 157, Armed());
             Fight(0.3);
@@ -289,6 +291,27 @@ namespace Lantern.Tests.Rules
                 host.SeeBoss(7, new Body(163, Ground + 2, 2, 4), new Body(163, Ground + 1, 1, 1));
                 Fight(0.1);
             }
+        }
+
+        [Test]
+        public void ADamagedMessageAboutAnAddressChangesNothing()
+        {
+            Pc wick = Poster(true), reed = Joined(1, 158.5f, Armed());
+            HitTarget mob = HitTarget.Mob(Dummy(163));
+            Fight(0.1);
+            Stabs(wick, mob, ItemKind.ReturnedPost);
+            Fight(0.3);
+            byte[] sent = reed.ToGuest.Sent.Last(message => message[0] == AboutMarks);
+            // Nothing else on this body, and one address of 12 bytes.
+            Assert.AreEqual(8 + 3 * 2 + 2 + 12, sent.Length);
+            for (int length = 1; length <= sent.Length + 1; length++)
+                if (length != sent.Length)
+                    reed.Guest.Hear(sent.Concat(new byte[1]).Take(length).ToArray());
+            var wrong = (byte[])sent.Clone();
+            BitConverter.GetBytes(double.NaN).CopyTo(wrong, 20);
+            reed.Guest.Hear(wrong);
+            Assert.AreEqual(1, reed.Guest.Marks.AddressesOn(mob).Count);
+            AssertTheSameAddresses(mob);
         }
 
         // An ordinary shot takes it down: OnlyASwingSendsAPostmanLetterBack.
