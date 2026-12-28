@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 06:15, Asia/Manila)
 
-Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the two costumes, `art/worn-costumes`). That is six, the most at one time.
+Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Art Director and one helper of the Producer (joining what waits behind the letters, `merge/beds`). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -21,11 +21,11 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer and
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
 | **Game Designer** | Free | Read The Boot: one double Light found | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | — | Judges the two costumes, once drawn |
+| **Art Director** | Working | Judges Peg, the things in the World, the weapons in use and the two costumes together | The next finds seen on the body |
 | **Writer Designer** | Free | The ticket for the ground of the Small World is written (`docs/ticket-small-ground`) | What its reader asks |
 | **Lead Programmer** | Working | Reads the ticket `3a.2`, then reviews `feat/worn-finds-b` | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Working | Two faults: Long Sting's double Light (`merge/boot-2`), the rolling head on a slope (`feat/uncle-weapons-2`) | A look by the Producer |
-| **Artist and Animator** | Free | Checked Peg; a helper draws the two costumes (`art/worn-costumes`) | The painter's queue ([later-slices.md](later-slices.md)) |
+| **Artist and Animator** | Free | — | What the Art Director asks; then *Parasol Hat* and *Bucket and Spade* on the body |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
