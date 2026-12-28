@@ -320,13 +320,14 @@ namespace Lantern.Rules
             }
         }
 
-        private bool FirstInSpit(Blow blow, WeaponHit hit, Body room)
+        private bool FirstInSpit(Blow blow, WeaponHit hit, Body room, Trail trail)
         {
             if (ThreadSpark.Runs(blow))
                 return false;
             if (blow.IsBig)
                 return hit.Time >= blow.Time && hit.Time < blow.Time + Weapon.CamelSpit.Big.Hit
-                    && hit.Time <= clock + WeaponHost.Ahead && CamelSpit.InCone(world, objects, blow, room);
+                    && hit.Time <= clock + WeaponHost.Ahead
+                    && WeaponHost.BodiesForCover(room, trail?.Bodies).Any(body => CamelSpit.InCone(world, objects, blow, body));
             if (!(hit.Time >= blow.Time && hit.Time < blow.Time + CamelSpit.Life && hit.Time <= clock + 0.1))
                 return false;
             ThreadEnd tied = Weapons.SpitOn(blow);
@@ -334,7 +335,8 @@ namespace Lantern.Rules
                 return ThreadSpark.IsTiedTo(tied, hit.Target);
             var targets = WhatHelpersSee(new Body(blow.X, blow.Y, 0, 0))
                 .Where(one => !one.Target.Equals(hit.Target)).Select(one => (one.Target, one.Body)).ToList();
-            targets.Add((hit.Target, room));
+            foreach (Body body in WeaponHost.BodiesForCover(room, trail?.Bodies))
+                targets.Add((hit.Target, body));
             return CamelSpit.First(world, objects, blow, targets, hit.Time + 1e-6) is WeaponHit first
                 && first.Target.Equals(hit.Target);
         }
@@ -361,9 +363,9 @@ namespace Lantern.Rules
             if (origin is Body blowFrom && Stopped(target, blowFrom))
                 return new HitAnswer(HitRefusal.Guarded);
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
-            if (own is Blow spit && spit.Weapon == ItemKind.CamelSpit && !FirstInSpit(spit, hit, room))
+            if (own is Blow spit && spit.Weapon == ItemKind.CamelSpit && !FirstInSpit(spit, hit, room, trail))
                 return new HitAnswer(HitRefusal.TooFar);
-            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
+            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room, trail?.Bodies))
                 return new HitAnswer(HitRefusal.NothingThere);
             bool boot = own?.Weapon == ItemKind.OtherBoot;
             if (boot && !OtherBoot.IsInView(world, objects, own.Value, room, trail?.Bodies))
@@ -372,9 +374,10 @@ namespace Lantern.Rules
             bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
             bool conker = own?.Weapon == ItemKind.Conker;
             HitAnswer answer = own?.Weapon == ItemKind.LongSting ? LineHit(asked, hit, EnemyOf(target))
-                : bone ? BoneHit(asked, hit, room, EnemyOf(target))
+                : bone ? BoneHit(asked, hit, room, EnemyOf(target), trail)
                 : conker ? ConkerHit(asked, hit, room, EnemyOf(target))
-                : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
+                : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end,
+                    own?.Weapon == ItemKind.LowNote && target.IsBoss ? trail?.Bodies : null);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)

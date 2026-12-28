@@ -133,7 +133,7 @@ namespace Lantern.Rules
         private HitAnswer Shoves(Asked asked, WeaponHit hit, Body room, Trail trail)
         {
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
-            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
+            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room, trail?.Bodies))
                 return new HitAnswer(HitRefusal.NothingThere);
             if (own is Blow kick && kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, room, trail?.Bodies))
                 return new HitAnswer(HitRefusal.NothingThere);
