@@ -73,12 +73,21 @@ namespace Lantern.Tests.Rules
             double began = AttackOn(reed).Begins;
             Body riding = InHouse(3, 2);
             Assert.AreEqual(riding.X, reed.Guest.StepHouse(riding, began + 0.8, began + 0.9, false, true).X);
+            Pc late = Connect(2, house.Whole.X + 13);
+            Stand(late, 13);
+            late.Guest.Join();
+            Fight(0.7);
+            Assert.AreEqual(edge, SetLeft(late.Guest.PartsOf(NobodyHome.Number)), 0.01);
             Stand(reed, 10);
             BossAttack next = NextGust(reed, order.Number);
+            Fight(0.3);
+            CollectionAssert.AreEqual(next.Details, AttackOn(late).Details);
             Assert.AreEqual(edge, next.Details[0], 0.01);
             Assert.AreEqual(1, next.Details[1]);
             WaitForTheOpenStove();
+            Fight(0.3);
             Assert.AreEqual(16, SetLeft(Parts));
+            Assert.AreEqual(16, SetLeft(late.Guest.PartsOf(NobodyHome.Number)));
         }
 
         [Test]
@@ -306,6 +315,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.TooFar, Forged(reed, sit));
             Stand(reed, 10);
             Assert.AreEqual(Refusal.None, Forged(reed, sit));
+        }
+
+        [Test]
+        public void NobodySitWaitingToWakeDoesNotSpendAChair()
+        {
+            Pc reed = Chairs(), wick = pcs.Single(pc => pc.Player == 2);
+            host.Hurt(1, 500, HurtFrom.NoArmourHelps);
+            host.StartAgain(new[] { 1 });
+            Fight(0.4);
+            Assert.AreEqual(LifeState.Waits, Life(1).State);
+            Assert.IsFalse(reed.Guest.CanSit(At(10, 0), 0, reed.Body));
+            Assert.AreEqual(Refusal.NotYet, Asked(reed, reed.Guest.Sit(At(10, 0), 0, reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(wick, wick.Guest.Sit(At(10, 0), 0, wick.Body)));
+        }
+
+        [Test]
+        public void NobodySitClosesAStoveHeldPastItsTime()
+        {
+            Pc reed = ByHisStove();
+            Furniture(ItemKind.Chair, 8);
+            WaitForTheOpenStoveAfterASlam(reed);
+            ThreadEnd door = OnTheStove;
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(door, reed.Body));
+            Fight(1.4);
+            Assert.AreEqual(1, host.HoldersOf(door).Count);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Sit(At(8, 0), 0, reed.Body)));
+            Assert.IsFalse(IsStoveOpen());
+            Assert.IsEmpty(host.HoldersOf(door));
+            Assert.IsFalse(reed.Guest.Threads.ContainsKey(reed.Player));
         }
 
         [Test]

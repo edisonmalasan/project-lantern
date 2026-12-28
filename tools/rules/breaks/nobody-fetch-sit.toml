@@ -43,6 +43,18 @@ old = "if (!homeFight.IsIn(asked.Player))"
 new = "if (homeFight.IsIn(asked.Player) && !IsHomeFighting)"
 
 [[break]]
+name = "let somebody waiting to wake spend a chair"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = "state != LifeState.Stands && state != LifeState.Ghost"
+new = "state != LifeState.Stands && state != LifeState.Ghost && state != LifeState.Waits"
+
+[[break]]
+name = "keep the old stove open during calm"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "openStove = 0;"
+new = "stoveShuts = clock;"
+
+[[break]]
 name = "accept a door as a chair"
 file = "game/Assets/Lantern/Rules/NobodySeats.cs"
 old = " || !chair.Type.IsRoomChair"
