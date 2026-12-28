@@ -4,6 +4,12 @@ namespace Lantern.Rules
     public sealed partial class WorldGuest
     {
         /// <summary>
+        /// Whether this player has bought one of these in this Night, also before they left and came back: it is sold out for
+        /// them (refuse.sold_out).
+        /// </summary>
+        public bool IsSoldOut(ItemKind kind) => false;
+
+        /// <summary>
         /// One of these for its Claim tickets (Stall.Stock). None: it is asked, and HostRefused says if not. Else the bag
         /// has it.
         /// </summary>

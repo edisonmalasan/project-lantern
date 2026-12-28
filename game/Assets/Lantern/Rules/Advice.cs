@@ -10,7 +10,8 @@ namespace Lantern.Rules
     /// </summary>
     public enum Rumour : byte
     {
-        GreatUncleGulp = 1
+        GreatUncleGulp = 1,
+        NobodyHome = 2
     }
 
     /// <summary>
@@ -19,16 +20,18 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class AdvicePlaces
     {
-        public readonly bool HasBelfry, HasUncleGreen;
+        public readonly bool HasBelfry, HasUncleGreen, HasCrookedHouse;
         /// <summary>The ground to stand in once, or null: beside the frozen fall, and Old Sandglass's in the Dunes.</summary>
         public readonly Area? RingingWood, Sandglass;
 
-        public AdvicePlaces(bool hasBelfry = false, bool hasUncleGreen = false, Area? ringingWood = null, Area? sandglass = null)
+        public AdvicePlaces(bool hasBelfry = false, bool hasUncleGreen = false, Area? ringingWood = null, Area? sandglass = null,
+            bool hasCrookedHouse = false)
         {
             HasBelfry = hasBelfry;
             HasUncleGreen = hasUncleGreen;
             RingingWood = ringingWood;
             Sandglass = sandglass;
+            HasCrookedHouse = hasCrookedHouse;
         }
 
         /// <summary>

@@ -530,7 +530,7 @@ namespace Lantern.Tests.Rules
         private byte[] State(int twins, int slowed = 0, int id = 1, int pair = 1, byte kind = (byte)LostThingKind.Boot,
             byte stitch = 0, float x = 110, float y = 191, double crossAt = 7, NightPhase phase = NightPhase.Open,
             int pairs = 0, bool isHeld = false, double waits = 0, bool crossSeen = false, byte mood = 0, int mob = 0, double calmed = 0,
-            double? opened = null)
+            double? opened = null, int sold = 0, ItemKind what = ItemKind.OtherBoot)
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes);
@@ -566,6 +566,12 @@ namespace Lantern.Tests.Rules
             writer.Write((byte)slowed);
             for (int n = 0; n < slowed; n++)
                 writer.Write(n + 1);
+            writer.Write((byte)sold);
+            for (int n = 0; n < sold; n++)
+            {
+                writer.Write(n + 1);
+                writer.Write((ushort)what);
+            }
             return bytes.ToArray();
         }
 
@@ -576,9 +582,11 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(2, plot.X + 15f);
 
             // The most there can be is heard. So what is refused below is refused for the one thing that is wrong in it.
-            reed.Guest.Hear(State(10, slowed: 4, stitch: 4, pairs: 20, isHeld: true));
+            reed.Guest.Hear(State(10, slowed: 4, stitch: 4, pairs: 20, isHeld: true, sold: 12));
             NightState before = reed.Guest.Night;
-            Assert.AreEqual((10, 4, 4), (before.Twins.Count, before.SlowedPlayers.Count, (int)before.Twins[9].Stitch));
+            Assert.AreEqual((10, 4, 4, 12), (before.Twins.Count, before.SlowedPlayers.Count, (int)before.Twins[9].Stitch, before.Sold.Count));
+            Assert.AreNotEqual(before, new NightState(before.Phase, before.Plot, before.Goal, before.Twins, before.SlowedPlayers, before.PairsScored,
+                before.CrossSeen, before.OpenedAt, before.Sold.Skip(1).ToArray()));
 
             var forged = new (string Why, byte[] Bytes)[]
             {
@@ -612,6 +620,10 @@ namespace Lantern.Tests.Rules
                 ("opened and not open", State(0, phase: NightPhase.Warning, opened: 7)),
                 ("opened before the World", State(1, opened: -1)),
                 ("opened at no time", State(1, opened: double.NaN)),
+                ("thirteen sold", State(1, sold: 13)),
+                ("sold at the warning", State(0, phase: NightPhase.Warning, sold: 1)),
+                ("nothing was sold", State(1, sold: 1, what: ItemKind.None)),
+                ("no such thing", State(1, sold: 1, what: (ItemKind)65000)),
                 ("one byte too many", State(1).Append((byte)0).ToArray()),
                 ("one byte too few", State(1).SkipLast(1).ToArray())
             };

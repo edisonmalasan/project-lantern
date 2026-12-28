@@ -85,9 +85,11 @@ namespace Lantern.Tests.Rules
             return pc;
         }
 
-        private Pc Joined(int player, Bag bag)
+        private Pc Joined(int player, Bag bag) => Joined(player, new SavedCharacter(Guid.NewGuid(), $"Player{player}", bag));
+
+        private Pc Joined(int player, SavedCharacter who)
         {
-            var pc = new Pc { Player = player, Body = BodyAt(15), Character = new SavedCharacter(Guid.NewGuid(), $"Player{player}", bag) };
+            var pc = new Pc { Player = player, Body = BodyAt(15), Character = who };
             pc.ToHost = new PretendLine(100 + player, bytes => host.Hear(player, bytes));
             pc.ToGuest = new PretendLine(150 + player, bytes => pc.Guest.Hear(bytes));
             pc.Guest = new WorldGuest(pc.Character, bytes => pc.ToHost.Send(now, bytes));
@@ -207,7 +209,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheSameRequestTwiceIsPaidOnceAndANewOneAgain()
+        public void TheSameRequestTwiceIsPaidOnceAndANewOneIsSoldOut()
         {
             Pc reed = AtTheStall(With(30));
             Assert.AreEqual(Refusal.None, Buys(reed));
@@ -216,8 +218,98 @@ namespace Lantern.Tests.Rules
             host.Hear(2, asked);
             Play(0.6);
             Has(reed, 1, 20);
+            Assert.AreEqual(Refusal.SoldOut, reed.Guest.BuyStall(Sold, reed.Body), "their own PC knows it");
+            Play(0.6);
+            Has(reed, 1, 20);
+        }
+
+        // ---- One for each player in a Night. The Host has the last word: these two are on their way before anybody hears.
+
+        [Test]
+        public void TwoOfOnePlayerInOneStepAreOneAndItIsSaidBeforeTheirTickets()
+        {
+            Pc reed = AtTheStall(With(10));
+            Assert.AreEqual(Refusal.None, reed.Guest.BuyStall(Sold, reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.BuyStall(Sold, reed.Body));
+            Play(0.6);
+            Assert.AreEqual(new[] { Refusal.SoldOut }, reed.Refused.ToArray());
+            Has(reed, 1, 0);
+        }
+
+        [Test]
+        public void ItIsSoldOutForWhoeverBoughtAndOnAllPcsAtOnce()
+        {
+            Begins();
+            Pc wick = JoinedHere(1, With(20)), reed = Joined(2, With(20));
+            Opens();
+            Assert.IsFalse(reed.Guest.IsSoldOut(Sold));
             Assert.AreEqual(Refusal.None, Buys(reed));
-            Has(reed, 2, 10);
+            Assert.IsTrue(reed.Guest.IsSoldOut(Sold));
+            Assert.IsFalse(reed.Guest.IsSoldOut(ItemKind.LampOil));
+            Assert.IsFalse(wick.Guest.IsSoldOut(Sold), "a friend has their own");
+            CollectionAssert.AreEqual(new[] { (2, Sold) }, wick.Guest.Night.Sold);
+            Assert.AreEqual(Refusal.None, Buys(wick));
+            Has(wick, 1, 10);
+            Has(reed, 1, 10);
+        }
+
+        [Test]
+        public void GivingItAwayOrPuttingItInAChestGivesNoSecond()
+        {
+            Pc reed = AtTheStall(With(20));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            Bag bag = host.WhoIs(2).Bag;
+            bag.Put(Enumerable.Range(1, Bag.Places - 1).First(place => bag[place].Kind == Sold), default);
+            Assert.AreEqual(Refusal.SoldOut, reed.Guest.BuyStall(Sold, reed.Body));
+        }
+
+        // Whoever comes under the number of somebody who left is somebody else.
+        [Test]
+        public void LeavingAndComingBackGivesNoSecondAndTheNumberOfOneWhoLeftSaysNothing()
+        {
+            Pc reed = AtTheStall(With(30));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            host.Disconnect(2);
+            pcs.Remove(reed);
+            Pc other = Joined(2, With(10));
+            Assert.IsFalse(other.Guest.IsSoldOut(Sold));
+            Assert.AreEqual(Refusal.None, Buys(other));
+            Pc again = Joined(3, reed.Character);
+            Assert.IsTrue(again.Guest.IsSoldOut(Sold), "it comes with the welcome");
+            Assert.AreEqual(Refusal.SoldOut, again.Guest.BuyStall(Sold, again.Body));
+            Assert.AreEqual(20, host.WhoIs(3).Bag.CountOf(ItemKind.ClaimTicket));
+        }
+
+        // The World's clock is already in the next day, and the Host has not made a step since: it is still this Night.
+        [Test]
+        public void AtTheFirstMomentOfTheMorningItIsStillSoldOut()
+        {
+            Begins();
+            Pc wick = JoinedHere(1, With(30));
+            Opens();
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            saved.Clock.Passes(2 * WorldClock.DayLasts + 0.01 - saved.Clock.Time);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            Assert.AreEqual(new[] { Refusal.SoldOut }, wick.Refused.ToArray());
+        }
+
+        [Test]
+        public void TheNextNightHasOneForEachAgain()
+        {
+            Pc reed = AtTheStall(With(20));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            for (int day = 0; day < 100 && (day == 0 || host.Night.Phase != NightPhase.Open); day++)
+            {
+                Step((saved.Clock.Day + 1) * WorldClock.DayLasts + 100 - saved.Clock.Time);
+                Assert.AreEqual(NightPhase.None, host.Night.Phase);
+                Step(WorldClock.BrightLasts - saved.Clock.IntoDay);
+            }
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+            Play(0.5);
+            Assert.IsFalse(reed.Guest.IsSoldOut(Sold));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            Has(reed, 2, 0);
         }
 
         [Test]
@@ -355,9 +447,12 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void InAnOpenedWorldItBeganLongAgoAndTheStallIsOpen()
+        public void InAnOpenedWorldItBeganLongAgoAndTheStallIsOpenButSoldOutForWhoeverBought()
         {
-            Pc reed = AtTheStall(With(10));
+            Pc reed = AtTheStall(With(20));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            SavedCharacter bought = reed.Character;
+            host.Disconnect(2);
             var disk = new PretendDisk();
             new Saves(disk).Save(saved, Evening);
             saved = new Saves(disk).OpenWorld(saved.Id).It;
@@ -371,6 +466,9 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(reed.Guest.Night.ShowsStart(now), "the Host's clock begins anew");
             Assert.AreEqual(Refusal.None, Buys(reed));
             Has(reed, 1, 0);
+            Pc again = Joined(3, bought);
+            Assert.IsTrue(again.Guest.IsSoldOut(Sold));
+            Assert.AreEqual(Refusal.SoldOut, again.Guest.BuyStall(Sold, again.Body));
         }
     }
 }

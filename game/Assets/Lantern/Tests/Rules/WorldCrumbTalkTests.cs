@@ -167,6 +167,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TalkTellsTheRumoursOneAfterTheOther()
+        {
+            Pc wick = BesideCrumb();
+            NowTells(wick, AdviceLine.OldHush, Rumour.GreatUncleGulp, Rumour.NobodyHome);
+            CrumbTalk talk = OpensTalk(wick);
+            var told = new List<Rumour>();
+            for (int i = 0; i < 5; i++)
+            {
+                Assert.IsTrue(talk.Ask());
+                told.Add(talk.Heard.Rumour);
+            }
+            CollectionAssert.AreEqual(new[] { default, default, Rumour.GreatUncleGulp, Rumour.NobodyHome, default }, told);
+        }
+
+        [Test]
         public void TalkGoesOnToARumourThatOpens()
         {
             Pc wick = BesideCrumb();

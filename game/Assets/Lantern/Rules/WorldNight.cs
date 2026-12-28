@@ -156,6 +156,9 @@ namespace Lantern.Rules
         /// </summary>
         public readonly double? OpenedAt;
 
+        /// <summary>What the stall has no more of for whom in this Night: which player, and which thing they bought.</summary>
+        public readonly IReadOnlyList<(int Player, ItemKind Kind)> Sold;
+
         /// <summary>So long after it opened the line with the side of the stall is shown, also to whoever joins.</summary>
         public const double StartLineSeconds = 10;
 
@@ -164,7 +167,7 @@ namespace Lantern.Rules
 
         public NightState(NightPhase phase, Area plot, ushort goal,
             IReadOnlyList<NightTwin> twins = null, IReadOnlyList<int> slowedPlayers = null, ushort pairsScored = 0,
-            bool crossSeen = false, double? openedAt = null)
+            bool crossSeen = false, double? openedAt = null, IReadOnlyList<(int, ItemKind)> sold = null)
         {
             Phase = phase;
             Plot = plot;
@@ -174,6 +177,7 @@ namespace Lantern.Rules
             PairsScored = pairsScored;
             CrossSeen = crossSeen;
             OpenedAt = openedAt;
+            Sold = sold ?? Array.Empty<(int, ItemKind)>();
         }
 
         internal void Write(BinaryWriter writer)

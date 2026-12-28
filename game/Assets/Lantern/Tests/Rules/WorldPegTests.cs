@@ -151,7 +151,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(a.Guest.Held.IsWake && b.Guest.Held.IsNothing && c.Guest.Held.IsNothing);
             host.Tick(0.71);
             Assert.AreEqual(1, baker);
-            Assert.AreEqual(BunStage.Ready, c.Guest.Quests.Bun);
+            Assert.AreEqual(BunStage.NotYet, c.Guest.Quests.Bun, "Crumb has no room yet");
             host.Tick(30);
             Assert.AreEqual(OnGround(211), Walker.Feet);
             Assert.AreEqual(OnGround(209), Peg.Feet);

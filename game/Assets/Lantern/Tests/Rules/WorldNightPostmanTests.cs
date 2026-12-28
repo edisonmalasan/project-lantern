@@ -68,9 +68,28 @@ namespace Lantern.Tests.Rules
         // The stall opens in the first step of the Dim, and that is moment 0 of what the tests count.
         private double opened;
 
+        private void OpensTheFirst(params float[] players)
+        {
+            Evenings(players);
+            Opens();
+        }
+
+        // The Night of all other tests: a later one, for the first gives everybody more time.
         private void Opens(params float[] players)
         {
             Evenings(players);
+            FirstIsOver();
+            Opens();
+        }
+
+        private void FirstIsOver()
+        {
+            foreach (string what in new[] { nameof(WorldNight.FirstNightDone), nameof(WorldNight.NightPending) })
+                typeof(WorldNight).GetProperty(what).SetValue(saved.Night, true);
+        }
+
+        private void Opens()
+        {
             Step(WorldClock.DayLasts + WorldClock.BrightLasts - saved.Clock.Time);
             Assert.AreEqual(NightPhase.Open, host.Night.Phase);
             opened = now;
@@ -154,6 +173,21 @@ namespace Lantern.Tests.Rules
         // ---- When
 
         [Test]
+        public void InTheFirstNightOfAWorldHeComesAfterThreeMinutesAndTheNextFortyFiveSecondsAfterHeWasGone()
+        {
+            OpensTheFirst(114, 116);
+            Until(179.9);
+            Assert.IsEmpty(There);
+            Until(180.1);
+            Assert.AreEqual(1, There.Length);
+            Beats(1);
+            Play(44.9);
+            Assert.IsEmpty(There);
+            Play(0.3);
+            Assert.AreEqual(1, There.Length);
+        }
+
+        [Test]
         public void TheFirstPostmanComesSixtySecondsAfterTheStallHasOpenedAndTheNextFortyFiveAfterHeWasGone()
         {
             Opens(114, 116);
@@ -225,10 +259,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void InTheNextNightTheFirstPostmanAgainTakesSixtySeconds()
+        public void InTheNextNightTheFirstPostmanTakesOnlySixtySeconds()
         {
-            Opens(114);
-            Until(70);
+            OpensTheFirst(114);
+            Until(190);
             Beats(1);
             for (int day = 0; day < 100 && (day == 0 || !host.IsNightRunning); day++)
             {
@@ -435,10 +469,14 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ThePostmanIsNotSavedAndComesSixtySecondsAfterTheWorldWasOpenedAgain()
+        public void ThePostmanIsNotSavedAndComesAsLateAsBeforeAfterTheWorldWasOpenedAgain([Values] bool isFirstNight)
         {
-            Opens(114);
-            Until(70);
+            double after = isFirstNight ? 180 : 60;
+            if (isFirstNight)
+                OpensTheFirst(114);
+            else
+                Opens(114);
+            Until(after + 10);
             Assert.AreEqual(1, There.Length);
             var disk = new PretendDisk();
             new Saves(disk).Save(saved, Evening);
@@ -449,7 +487,7 @@ namespace Lantern.Tests.Rules
             Joined(1, 114);
             Step(Tick);
             Assert.IsTrue(host.IsNightRunning);
-            Play(59.8);
+            Play(after - 0.2);
             Assert.IsEmpty(There);
             Play(0.4);
             Assert.AreEqual(1, There.Length);
@@ -481,6 +519,7 @@ namespace Lantern.Tests.Rules
             foreach (int x in new[] { 48, 88 })
                 saved.Objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(x, Ground + 1)));
             Assert.AreEqual(2, host.WarmLamps.Count());
+            FirstIsOver();
             Step(WorldClock.DayLasts + WorldClock.BrightLasts - saved.Clock.Time);
             Play(60.2);
             Assert.That(Him.X, Is.InRange(135, 185));
@@ -507,6 +546,7 @@ namespace Lantern.Tests.Rules
             Evenings(114);
             isWaiting = true;
             Play(125);
+            FirstIsOver();
             Step(WorldClock.DayLasts + WorldClock.BrightLasts - saved.Clock.Time);
             Play(65);
             Assert.IsTrue(host.IsNightRunning);
@@ -537,6 +577,7 @@ namespace Lantern.Tests.Rules
                 isWaiting = true;
                 Play(125);
             }
+            FirstIsOver();
             Step(WorldClock.DayLasts + WorldClock.BrightLasts - saved.Clock.Time);
             opened = now;
             Until(59.5);

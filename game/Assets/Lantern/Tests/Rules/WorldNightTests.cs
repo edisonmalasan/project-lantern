@@ -230,7 +230,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void FirstNightComesOnTheSecondDimAfterOldHushForBrightAndDimWins([Values] bool beatenInDim)
+        public void FirstNightComesOnTheDayAfterOldHushAlsoWhenHeFellInTheDim([Values] bool beatenInDim)
         {
             SetupWorld();
             Pc reed = JoinedHere(1);
@@ -238,19 +238,18 @@ namespace Lantern.Tests.Rules
             JumpTo(0, beatenInDim ? WorldClock.BrightLasts + 100 : 100);
             Assert.IsTrue(saved.Bosses.IsBeaten(Hush.Number));
             Step(1);
-            Assert.AreEqual(beatenInDim ? 2 : 1, host.Night.FirstNightDay);
+            Assert.AreEqual(1, host.Night.FirstNightDay);
 
-            // First Dim after the win is always quiet.
-            long quietDay = beatenInDim ? 1 : 0;
-            JumpTo(quietDay, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+            // The Dim of the same day is always quiet.
+            JumpTo(0, WorldClock.BrightLasts - WorldNight.WarningSeconds);
             Step(1);
-            JumpTo(quietDay, WorldClock.BrightLasts + 10);
+            JumpTo(0, WorldClock.BrightLasts + 110);
             Step(1);
             Assert.AreEqual(NightPhase.None, host.Night.Phase);
             Assert.IsEmpty(reed.Notices);
 
-            // Second Dim after the win gives Warning, Opens, and finishes at Dawn.
-            long firstDay = beatenInDim ? 2 : 1;
+            // The next one gives Warning, Opens, and finishes at Dawn.
+            const long firstDay = 1;
             JumpTo(firstDay, 100);
             Assert.IsTrue(host.Night.WillRunTonight(saved.Clock));
 
@@ -820,7 +819,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void MeetingOldHushBeforeDimWinKeepsHasMetAndStartsFirstNightOnDayPlusTwo()
+        public void MeetingOldHushBeforeDimWinKeepsHasMetAndStartsFirstNightOnTheNextDay()
         {
             SetupWorld();
             JumpTo(2, WorldClock.BrightLasts + 120);
@@ -833,8 +832,30 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(reopened.Bosses.HasMet(Hush.Number));
             AttachHostFrom(reopened);
             host.Tick(0.1);
-            Assert.AreEqual(4, host.Night.FirstNightDay);
+            Assert.AreEqual(3, host.Night.FirstNightDay);
             Assert.IsTrue(reopened.Bosses.HasMet(Hush.Number));
+        }
+
+        // Until 2026-12-29 a win in the Dim put it two days on. A World that was saved with that plan keeps it.
+        [Test]
+        public void AFirstNightThatIsPlannedInAnOlderWorldStaysOnItsDay()
+        {
+            SetupWorld();
+            JumpTo(0, WorldClock.BrightLasts + 100);
+            saved.Bosses.IsBeaten(Hush.Number);
+            typeof(WorldNight).GetProperty(nameof(WorldNight.FirstNightDay)).SetValue(saved.Night, 2L);
+            AttachHostFrom(Reopen(saved, out _));
+            Step(1);
+            Assert.AreEqual(2, host.Night.FirstNightDay);
+            JumpTo(1, 100);
+            Assert.IsFalse(host.Night.WillRunTonight(saved.Clock));
+            JumpTo(1, WorldClock.BrightLasts + 10);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            JumpTo(2, 100);
+            Assert.IsTrue(host.Night.WillRunTonight(saved.Clock));
+            JumpTo(2, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+            JumpTo(2, WorldClock.BrightLasts);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
         }
 
         [Test]

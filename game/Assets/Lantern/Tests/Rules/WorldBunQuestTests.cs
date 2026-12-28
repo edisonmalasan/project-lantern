@@ -21,6 +21,13 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(ResidentAct.Stopped, harbour.Residents.All[who].Act);
         }
 
+        // Crumb stays where they are: whoever has a home and stands by the lamp does not set out. The door is at 20.
+        private void CrumbMovesInFarAway()
+        {
+            House(20);
+            Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(BakerKind, OnGround(20), 22));
+        }
+
         private void ClearPcs()
         {
             foreach (Pc pc in pcs.ToArray())
@@ -36,6 +43,7 @@ namespace Lantern.Tests.Rules
                 WakeResident(Carpenter, Cellar(side));
             WakeResident(BakerKind, Cellar(side, 105));
             Play(4);
+            CrumbMovesInFarAway();
         }
 
         private void FreshBothByTheLamp()
@@ -102,6 +110,7 @@ namespace Lantern.Tests.Rules
             CrumbOnlyWorld();
             WakeResident(BakerKind, OnGround(160));
             Play(1);
+            CrumbMovesInFarAway();
             float bakerX = host.Counters(BakerKind).Value.X;
             Pc alone = Joined(1, bakerX);
             Assert.IsNull(alone.Guest.Quests.PegRight);
@@ -159,6 +168,29 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(aQuests + 1, a.ToGuest.Sent.Count(bytes => bytes[0] == 139));
             Assert.AreEqual(bQuests + 1, b.ToGuest.Sent.Count(bytes => bytes[0] == 139));
             Assert.AreEqual(0, HostsBag(b).CountOf(ItemKind.Bun));
+        }
+
+        // Peg was found first: that is no reason to run down there, and nothing is lost by it.
+        [Test]
+        public void CrumbHasTheBunOnlyOnceCrumbHasARoom()
+        {
+            FreshBothByTheLamp();
+            Pc a = Joined(1, host.Counters(BakerKind).Value.X);
+            Assert.AreEqual(BunStage.NotYet, a.Guest.Quests.Bun);
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.TakeBun));
+            Assert.AreEqual(0, HostsBag(a).CountOf(ItemKind.Bun));
+
+            PutPlayerAt(a, 150f);
+            House(220);
+            PlayUntil(() => host.Crumb.Value.Act == ResidentAct.ToRoom, 5);
+            Play(0.3);
+            Assert.AreEqual(BunStage.NotYet, a.Guest.Quests.Bun, "on the way is not there");
+            PlayUntil(() => host.Crumb.Value.Act == ResidentAct.Housed, 20);
+            Play(0.3);
+            Assert.AreEqual(BunStage.Ready, a.Guest.Quests.Bun, "nobody has asked");
+            PutPlayerAt(a, host.Crumb.Value.Feet.X + 0.5f);
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
+            Assert.AreEqual(1, HostsBag(a).CountOf(ItemKind.Bun));
         }
 
         [Test]
@@ -648,6 +680,7 @@ namespace Lantern.Tests.Rules
 
             // 2. Peg waits at lamp with room ready and A standing within 3 -> sets out 14 s later (or 4 s if A leaves!).
             FreshBothByTheLamp();
+            CrumbMovesInFarAway();
             House(220);
             House(190, toTheRight: false);
             Pc giver = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
@@ -673,6 +706,7 @@ namespace Lantern.Tests.Rules
 
             // 3. Digging ground under Peg while thanking drops immediately; fall / boss wake do not wait.
             FreshBothByTheLamp();
+            CrumbMovesInFarAway();
             Pc digger = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(digger, QuestWish.TakeBun));
             PutPlayerAt(digger, Peg.Feet.X + 0.5f);
@@ -699,6 +733,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentAct.Waiting, Peg.Act, "boss wake puts walking Peg at lamp at once without waiting 4 s");
 
             FreshBothByTheLamp();
+            CrumbMovesInFarAway();
             Pc g3 = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(g3, QuestWish.TakeBun));
             PutPlayerAt(g3, Peg.Feet.X + 0.5f);
@@ -712,6 +747,7 @@ namespace Lantern.Tests.Rules
         {
             // 1. Three players (one Ghost), one full bag, one with 98 potions & rest full; D joins later -> nothing.
             FreshTwoCounters();
+            CrumbMovesInFarAway();
             float crumbX = host.Counters(BakerKind).Value.X;
             float pegX = host.Counters(Carpenter).Value.X;
 
@@ -776,6 +812,7 @@ namespace Lantern.Tests.Rules
             foreach (double sendAtOffset in new[] { 299.85, 299.99 })
             {
                 FreshTwoCounters();
+            CrumbMovesInFarAway();
                 float cx = host.Counters(BakerKind).Value.X;
                 float px = host.Counters(Carpenter).Value.X;
                 Pc slow = Joined(1, cx, Customer(0));
