@@ -13,6 +13,7 @@ namespace Lantern.Rules
         {
             public Body Body;
             public double Began, Height;
+            public float From;
             public bool Peaked;
         }
 
@@ -32,7 +33,7 @@ namespace Lantern.Rules
                 return;
             // Three seconds from the impulse, shared across players.
             MobStops.Stops(mob, clock);
-            sprung[mob] = new Jump { Body = it.Room, Began = clock };
+            sprung[mob] = new Jump { Body = it.Room, Began = clock, From = it.Y };
             MobsThere.Set(mob, it.Doing(MobAct.Rests, clock));
         }
 
@@ -51,6 +52,12 @@ namespace Lantern.Rules
             jump.Body = mover.UpOrDown(jump.Body, (float)(height - jump.Height), false, out bool stopped);
             jump.Height = height;
             MobState it = MobsThere[mob];
+            // What stays up by itself is back where it was, over the ground.
+            if (down && jump.Body.Y <= jump.From && it.Line.Moves is MobMoves.Floats or MobMoves.Flies)
+            {
+                jump.Body = new Body(jump.Body.X, jump.From, jump.Body.Width, jump.Body.Height);
+                stopped = true;
+            }
             MobsThere.Set(mob, it.At(jump.Body.X, jump.Body.Y, it.FacesRight));
             if (down && (stopped || mover.StandsOn(jump.Body, Body.Touch, false)))
                 LetGoOfSpring(mob);
