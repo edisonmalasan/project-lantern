@@ -31,10 +31,33 @@ namespace Lantern.Rules
             for (int y = 0; y < High; y++)
                 for (int x = 0; x < Wide; x++)
                     world[new Spot(x, y)] = BlockAt(rows[y][x], new Spot(x, y));
+            CutSlopes(world);
             var saved = new SavedWorld(id, name, world);
             PutObjects(saved.Objects, rows);
             SetTraps(saved.Traps, rows);
             return saved;
+        }
+
+        private static void CutSlopes(World world)
+        {
+            var shapes = new BlockShape[Wide, High];
+            for (int y = 0; y < High; y++)
+                for (int x = 0; x < Wide; x++)
+                {
+                    var spot = new Spot(x, y);
+                    Block block = world[spot];
+                    shapes[x, y] = Slopes.IsNatural(block.Kind)
+                        ? Slopes.ShapeAt(world, spot, cutFloors: true)
+                        : block.Shape;
+                }
+            for (int y = 0; y < High; y++)
+                for (int x = 0; x < Wide; x++)
+                {
+                    var spot = new Spot(x, y);
+                    Block block = world[spot];
+                    if (shapes[x, y] != block.Shape)
+                        world[spot] = block.Shaped(shapes[x, y]);
+                }
         }
 
         // The lowest row first, without its number.
