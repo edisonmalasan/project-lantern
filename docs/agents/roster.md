@@ -25,7 +25,7 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | **Writer Designer** | Working | `#98` `2R-5`: the stall's counter (`feat/night-stall` on `feat/night-cross`), with `OpenedAt` | Producer review & count |
 | **Lead Programmer** | Working | `#93` `2L-8`, the gifts (`feat/nobody-gifts` on `feat/nobody-house-won` `a4c304b5`, which passed review); later the `feat/unity-world` sync | Producer review & count |
 | **Item Programmer** | Working | `#91` Camel Spit (`feat/camel-spit`) | Producer review & count |
-| **Artist and Animator** | Working | The cactus cuts (`art/cactus-cuts`), then the `3C.3–6` traps (`art/traps-step3`) | Art Director |
+| **Artist and Animator** | Working | The cactus is mended and merged; now the `3C.3–6` traps (`art/traps-step3`) | Art Director |
 | **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
 | **Game Director** | Paused | [No unfinished branch](briefs.md#paused--game-director) (`review-night-pacing` `ec3ac943` merged) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
