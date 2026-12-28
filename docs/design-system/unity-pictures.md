@@ -74,6 +74,12 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 | `Drawn/hill-ram` | 1024 × 420 | 160 | by its list, 24 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 <!-- end -->
 
+### Bag and quick bar
+
+In pass 2, use `Drawn/icons-painted` for [these 14 Items](first-world-sheets.md#the-14-bag-icons). The World list uses the prefix `painted-icon-` and the sheet uses the same picture names as the saved Items, such as `stray-hand`. Leave other Items and the pictures in the hand and World as they are.
+
+Show the whole 56 × 56 cell at 1:1 on `deep` (`#111c28`). Its 44 × 44 picture already has six clear pixels on every side. The pivot is (28, 28). Keep it still and undimmed (`ownLight`, signs 6). The frame shows selection and Rarity.
+
 ## The large grounds and their edges
 
 - **Grounds and back walls** in `World` are no sprites. A Block shows the part that belongs to its place: `uv = place in the World / 16`. So the picture runs on over a Chunk's border.

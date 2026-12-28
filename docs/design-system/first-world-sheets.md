@@ -12,7 +12,7 @@ By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.
 |---|---|---|
 | 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
 | **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 33 |
-| 2 | The painted Meadow with oak, moss stone, flowers, hazel, hills, Gulp, Hill Ram, Crumb and Crumb's stall, lamp, Workbench, Scrap heap | 17 more |
+| 2 | The painted Meadow with oak, moss stone, flowers, hazel, hills, Gulp, Hill Ram, Crumb and Crumb's stall, lamp, Workbench, Scrap heap and 14 bag icons | 18 more |
 
 ![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
 
@@ -79,6 +79,32 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 | Players | Drawn, **already in the game** | `Resources/Figures` |
 | Old Hush, the first boss | Drawn, **already in the game** | `Resources/Drawn/bell` |
 | Icons for the quick bar | Drawn, 59 of them. **Meadow soil, Hammer, Forge 3 and the cold iron bar are drawn, to be painted** | `icons.png` in look/step-1, 72 × 72 each |
+| Bag and quick bar in pass 2 | 14 painted icons. [Full health and the last flame](pictures/audition-icons.png) | [icons-painted.png](art/first-world/icons-painted.png) and [its list](art/first-world/icons-painted.json), 56 × 56 each |
+
+### The 14 bag icons
+
+The two digits under each icon in the [proof](pictures/audition-icons.png) identify its [original](art/audition-icons/) in `Workshop-icons.zip` at `ab0d492b`. Use the saved `ItemKind` to find the picture. In the Meadow, switch the picture and the displayed name together for 01, 05 and 09. Keep every saved name and number.
+
+| Original | Saved number | ItemKind | Picture in `Drawn/icons-painted` | Meadow name |
+|---|---|---|---|---|
+| 01 | 7 | StrayHand | `stray-hand` | Hedge Blade |
+| 02 | 118 | Icicle | `icicle` | Icicle |
+| 05 | 26 | Springbow | `springbow` | Hazel Bow |
+| 07 | 112 | SnowRoller | `snow-roller` | Snow Roller |
+| 09 | 27 | PocketCandle | `pocket-candle` | Dandelion Clock |
+| 13 | 28 | WalkingKettle | `walking-kettle` | Walking Kettle |
+| 40 | 48 | Popper | `popper` | Popper |
+| 45 | 46 | RopeShot | `rope-shot` | Rope shot |
+| 49 | 47 | BellPick | `bell-pick` | Bell pick |
+| 57 | 66 | Glowbud | `glowbud` | Glowbud |
+| 58 | 14 | Lampcap | `lampcap` | Lampcap |
+| 59 | 98 | FrostMint | `frost-mint` | Frost mint |
+| 61 | 24 | Workbench | `workbench` | Workbench |
+| 62 | 36 | Forge2 | `forge-2` | Forge 2 |
+
+`node docs/design-system/tools/audition-icons.mjs` rebuilds the sheet, list and proof on Windows. It shrinks each whole 384 × 384 square to 44 × 44, applies the [approved mix](audition-verdict.md#1-usable-now) in linear RGB and keeps the resized alpha. Run `node docs/design-system/tools/first-world.mjs list` and then `node docs/design-system/tools/first-world.mjs check`.
+
+The check compares every pixel on `deep` with Slam, Sweep, Toll and Snare. It checks the audition first, then reads back the transparent PNG, which rounds colour and alpha once more. The closest is Forge 2 to Snare in both cases, 10.54 and 10.55 in OKLab × 100. The minimum allowed is 8. Check again after BC7 import or a change of scale or backing.
 
 ## The gap that is left
 
@@ -86,7 +112,7 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 
 ## The list for the programmer
 
-[first-world.json](art/first-world/first-world.json) has 51 pictures, 279 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+[first-world.json](art/first-world/first-world.json) has 52 pictures, 293 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
 
 When a sheet has a `motion` file the copy command includes it beside the sheet as `<sheet>-motion.json`, with its own `.meta`. The counts above cover PNGs only.
 
@@ -98,7 +124,7 @@ When a sheet has a `motion` file the copy command includes it beside the sheet a
 - **An oak:** `hook` is the place of its hook, from the foot, in Blocks. Its wood is one picture, then each leaf with its place from the foot in Blocks, its scale, and whether it hangs behind the wood.
 - **A thing of several parts** is in `sets`: so far Crumb's stall. Its pieces are in the order of drawing, each with its place from the foot of the thing, in Blocks. `who` is not a part: there stands Crumb, with that move.
 - **Layers** go from back to front by number, and `orders` has the sorting order of each. `ownLight` means that darkness does not dim it: flames, aim frames, icons.
-- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. The estimate is 39.4 MB for pass 1 and 21.1 MB more for pass 2. Uncompressed it would be four times that.
+- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. The estimate is 39.4 MB for pass 1 and 21.2 MB more for pass 2. Uncompressed it would be four times that.
 - **Not on the list:** the players. `Resources/Figures` stays uncompressed, as decided.
 
 **Into the game.** The Lead Programmer decided the folders: `Resources/Drawn` for sheets with a list, `Resources/World` for what repeats. One command puts them there, but only when the Lead says so. Nothing is in `game/Assets` yet:

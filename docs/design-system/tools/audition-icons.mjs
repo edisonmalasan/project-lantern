@@ -1,6 +1,7 @@
 // node docs/design-system/tools/audition-icons.mjs   (then first-world.mjs list and check)
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { lab, Picture } from './painted.mjs';
@@ -102,8 +103,44 @@ export function checkIcons(world) {
   }
 }
 
+// Use the same cave and player scale as heads-sheet.mjs. Read the published cells back at 1:1.
+async function proof() {
+  const { Page, colour } = await import('./raster.mjs');
+  const { real: scene, BLOCK, SIZE, FOUR, GROUND } = await import('./heads-grounds.mjs');
+  const { write } = await import('../../sandbox/look/words.mjs');
+  const Mask = createRequire(import.meta.url)('../art/mask-art.js');
+  const panel = onDeep(Picture.open(sheet + '.png')).bytes();
+  const { parts } = JSON.parse(readFileSync(sheet + '.json'));
+  const width = 944, high = 232, step = high + 100, top = 52;
+  const page = new Page(width, top + step * 2).cover(() => colour(deep));
+  const cave = scene('cave', width, high);
+  const words = [[22, 12, 'Bag and quick bar', 20, '#dae2dc'], [633, 16, '44 px in a 56 px place     /     77 px per Block', 14]];
+  for (const [row, h] of [1, .45].entries()) {
+    const y = top + row * step, box = [0, y, width, high];
+    page.cover(cave, box);
+    words.push([22, y + 10, row ? 'Last flame' : 'Full health', 15, '#c2cfd3']);
+    FOUR.forEach((who, i) => {
+      const x = (i + .5) * width / FOUR.length;
+      page.draw(Mask.player({ who, h, glow: .3 }), { x, y: y + high - GROUND * BLOCK, scale: SIZE, box });
+    });
+    parts.forEach((part, i) => {
+      const left = 28 + i * 64, down = y + high + 10;
+      page.cover((u, v) => {
+        const j = ((part.y + v) * panel.width + part.x + u) * 4;
+        return panel.data.subarray(j, j + 3);
+      }, [left, down, cell, cell]);
+      words.push([left + cell / 2, down + cell, items[i][0].slice(0, 2), 13, '#91aab6', true]);
+    });
+  }
+  const out = join(base, 'pictures/audition-icons.png'), plain = out + '.plain.png';
+  writePng(plain, page.picture());
+  try { write(plain, out, words); } finally { unlinkSync(plain); }
+  writePng(out, readPng(out));
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const { atlas, list } = pack();
   writePng(sheet + '.png', atlas.bytes());
   writeFileSync(sheet + '.json', JSON.stringify(list, null, 1) + '\n');
+  await proof();
 }
