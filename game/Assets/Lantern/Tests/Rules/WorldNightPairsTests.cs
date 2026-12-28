@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -165,7 +164,7 @@ namespace Lantern.Tests.Rules
 
         private object StateOf(int twin)
         {
-            var all = (IEnumerable)typeof(WorldNight).GetField("twins", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(host.Night);
+            var all = (System.Collections.IEnumerable)typeof(WorldNight).GetField("twins", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(host.Night);
             foreach (object one in all)
                 if ((int)one.GetType().GetField("Id").GetValue(one) == twin)
                     return one;
@@ -786,7 +785,7 @@ namespace Lantern.Tests.Rules
             Pc wick = JoinedHere(1);
             Step(Tick);
             Assert.AreEqual((1, 1, 0), (host.Night.PairsScored, wick.Guest.Night.PairsScored, wick.Bells));
-            Assert.AreEqual((null, 0d), ((int?)Now(held).HeldBy, Now(held).WaitingUntil));
+            Assert.AreEqual(((int?)null, 0d), (Now(held).HeldBy, Now(held).WaitingUntil));
 
             Step(2 * WorldClock.DayLasts - saved.Clock.Time);
             Assert.AreEqual((NightPhase.None, 0), (host.Night.Phase, host.Night.PairsScored));
