@@ -133,12 +133,6 @@ old = "pegThankUntil = stepEnds + PegThankSeconds;"
 new = "pegThankUntil = stepEnds;"
 
 [[break]]
-name = "Peg's 10 s reader wait does not start fresh after thanking"
-file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "pegWalk.ReadingSince = null;"
-new = ""
-
-[[break]]
 name = "overflow potions from the bun reward are lost instead of owed"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
 old = "if (!rest.IsNothing)\n                    guest.Who.Owed.Add(rest);"

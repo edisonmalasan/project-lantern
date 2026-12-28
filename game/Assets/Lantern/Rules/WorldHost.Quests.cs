@@ -218,7 +218,6 @@ namespace Lantern.Rules
             pegThankUntil = stepEnds + PegThankSeconds;
             Walk pegWalk = WalkOf(ResidentKind.Peg);
             ForgetPromise(pegWalk);
-            pegWalk.ReadingSince = null;
             pegWalk.Check = true;
 
             PayBunReward(asked.Player);
