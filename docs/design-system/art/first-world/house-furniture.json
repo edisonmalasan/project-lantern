@@ -1,0 +1,108 @@
+{
+  "name": "house-furniture",
+  "pixelsPerUnit": 160,
+  "width": 1024,
+  "height": 512,
+  "parts": [
+    {
+      "name": "house-door-shut",
+      "x": 8,
+      "y": 0,
+      "hingeX": 52,
+      "hingeY": 324,
+      "ownLight": false,
+      "width": 104,
+      "height": 328
+    },
+    {
+      "name": "house-door-open",
+      "x": 116,
+      "y": 0,
+      "hingeX": 92,
+      "hingeY": 324,
+      "ownLight": false,
+      "width": 184,
+      "height": 328
+    },
+    {
+      "name": "house-lamp",
+      "x": 20,
+      "y": 328,
+      "hingeX": 60,
+      "hingeY": 180,
+      "ownLight": false,
+      "width": 120,
+      "height": 184
+    },
+    {
+      "name": "house-lamp-light",
+      "x": 164,
+      "y": 328,
+      "hingeX": 60,
+      "hingeY": 180,
+      "ownLight": true,
+      "width": 120,
+      "height": 184
+    },
+    {
+      "name": "house-bed",
+      "x": 320,
+      "y": 20,
+      "hingeX": 172,
+      "hingeY": 180,
+      "ownLight": false,
+      "width": 344,
+      "height": 184
+    },
+    {
+      "name": "house-table",
+      "x": 680,
+      "y": 52,
+      "hingeX": 164,
+      "hingeY": 148,
+      "ownLight": false,
+      "width": 328,
+      "height": 152
+    },
+    {
+      "name": "house-chair",
+      "x": 312,
+      "y": 244,
+      "hingeX": 68,
+      "hingeY": 196,
+      "ownLight": false,
+      "width": 136,
+      "height": 200
+    },
+    {
+      "name": "house-chest-1",
+      "x": 456,
+      "y": 260,
+      "hingeX": 92,
+      "hingeY": 180,
+      "ownLight": false,
+      "width": 184,
+      "height": 184
+    },
+    {
+      "name": "house-chest-2",
+      "x": 648,
+      "y": 260,
+      "hingeX": 92,
+      "hingeY": 180,
+      "ownLight": false,
+      "width": 184,
+      "height": 184
+    },
+    {
+      "name": "house-chest-3",
+      "x": 840,
+      "y": 260,
+      "hingeX": 92,
+      "hingeY": 180,
+      "ownLight": false,
+      "width": 184,
+      "height": 184
+    }
+  ]
+}

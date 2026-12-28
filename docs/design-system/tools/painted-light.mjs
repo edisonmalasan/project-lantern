@@ -19,6 +19,19 @@ export const dangers = Object.fromEntries(tokens.filter(t => t.name.startsWith('
   .map(t => [t.name.slice(7), [1, 3, 5].map(i => toLinear(parseInt(t.value.game.slice(i, i + 2), 16) / 255))]));
 const targets = Object.entries(dangers).map(([name, rgb]) => [name, lab(...rgb)]);
 
+// Brown things in sandbox/look.md, including furniture and traps.
+export const lamp=[1.21,.97,.73];
+export function worldLight(dim,d,l) {
+  const none=[.096,.102,.102], sky=dim ? [.30,.37,.46] : [.79,.86,.92];
+  const at=(colour,v)=>colour.map((c,i)=>none[i]+(1.25*c-none[i])*v*v);
+  const day=at(sky,d), bulb=at(lamp,l);
+  const k=bulb[1]**4/(day[1]**4+bulb[1]**4);
+  return day.map((c,i)=>c+(bulb[i]-c)*k);
+}
+export const worldLevels=[];
+for (const dim of [false,true]) for (let d=0;d<=10;d++) for (let l=0;l<=5;l++)
+  worldLevels.push(worldLight(dim,d/10,l/5));
+
 // Fragment rule in painted.md. Picture stores linear RGB already multiplied by alpha.
 // The mask comes from unlit paint. Only the coloured planes supply their own light.
 export function signal(part, light, danger) {

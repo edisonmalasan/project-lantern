@@ -4,7 +4,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readPng, writePng } from './sheet.mjs';
-import { minDanger66, nearestDanger } from './painted-light.mjs';
+import { lamp, minDanger66, nearestDanger, worldLevels, worldLight } from './painted-light.mjs';
+export { worldLight };
 import { cuts } from './trap-parts.mjs';
 import { checkMoves } from './trap-moves.mjs';
 import { checkProofs, proofs } from './trap-views.mjs';
@@ -53,15 +54,6 @@ function build() {
   return {png:{width,height,data},list,parts};
 }
 
-const lamp=[1.21,.97,.73];
-export function worldLight(dim,d,l) {
-  const none=[.096,.102,.102], sky=dim ? [.30,.37,.46] : [.79,.86,.92];
-  const at=(colour,v)=>colour.map((c,i)=>none[i]+(1.25*c-none[i])*v*v);
-  const day=at(sky,d), bulb=at(lamp,l);
-  const k=bulb[1]**4/(day[1]**4+bulb[1]**4);
-  return day.map((c,i)=>c+(bulb[i]-c)*k);
-}
-
 // The spring arrows, lane guides and spent flash keep their own light but
 // must clear the same colour checks as the unlit metal.
 function warning(name) {
@@ -75,9 +67,7 @@ export function checkStep3({savedPictures=true}={}) {
   assert.deepEqual(JSON.parse(readFileSync(file('json'))),list);
   assert(exported.width===width && exported.height===height && exported.data.equals(png.data),
     'Sheet differs from drawn cuts, including their warning masks');
-  const world=[], low=[Infinity,Infinity,Infinity,Infinity,Infinity];
-  for (const dim of [false,true]) for (let d=0;d<=10;d++) for (let l=0;l<=5;l++)
-    world.push(worldLight(dim,d/10,l/5));
+  const low=[Infinity,Infinity,Infinity,Infinity,Infinity];
   const colours=new Set([0xfe7d1d,0xf3443b,0xe950b1]);
   for (const {name,width:w,height:h,data,hingeX,hingeY,ownLight} of parts) {
     const wanted=warning(name);
@@ -106,7 +96,7 @@ export function checkStep3({savedPictures=true}={}) {
       assert(wax>40,'Missing seal on '+name);
     if (wanted) { assert(ownLight && signal>40,'No warning in '+name); continue; }
     const q={bytes:()=>({data})}, test=rgb=>nearestDanger(q,[rgb]);
-    const results=[test([1,1,1]),test([1/3,1/3,1/3]),test(lamp),minDanger66(q),nearestDanger(q,world)];
+    const results=[test([1,1,1]),test([1/3,1/3,1/3]),test(lamp),minDanger66(q),nearestDanger(q,worldLevels)];
     results.forEach(({best,of},i)=>{
       low[i]=Math.min(best,low[i]);
       assert(best>=(i<3?11:8),name+' too near '+of+' at light test '+i+' ('+best+')');
