@@ -402,11 +402,12 @@ namespace Lantern.Rules
         /// Where the Host sees this player now, and which way they look. Their own movement says it, not these messages.
         /// Whoever was sent to a lamp or beside a friend is there already, until their PC has heard of it.
         /// </summary>
-        public void See(int player, Body body, bool facesLeft = false)
+        public void See(int player, Body body, bool facesLeft = false, bool jumped = false)
         {
             if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
+            Weapons.Helpers.Of(player)?.Nose?.Observe(body, clock, jumped);
             guest.FacesLeft = facesLeft;
         }
 

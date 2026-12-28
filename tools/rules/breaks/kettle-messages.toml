@@ -155,7 +155,7 @@ new = ""
 [[break]]
 name = "each butt has its own time"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = ": buttsFrom ?? 0;"
+old = ": buttsFrom ?? Nose?.HiddenSince ?? 0;"
 new = ": 0;"
 
 [[break]]

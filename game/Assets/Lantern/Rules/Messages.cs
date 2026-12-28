@@ -193,7 +193,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 65;
+        public const ushort Version = 67;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -801,10 +801,15 @@ namespace Lantern.Rules
                 throw new InvalidDataException("That weapon calls no Helper.");
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
-            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Comes);
+            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Hides);
+            if (mood == HelperMood.Hides && kind != HelperKind.ColdNose
+                || kind == HelperKind.ColdNose && mood is HelperMood.Sits or HelperMood.Whistles or HelperMood.Flies)
+                throw new InvalidDataException("This Helper cannot do that.");
             double since = ReadTime(reader);
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
+            if (mood == HelperMood.Hides && sentTo.HasValue)
+                throw new InvalidDataException("A hidden Helper has no order.");
             byte number = ReadUpTo(reader, kind.Many - 1);
             var carries = (ItemKind)reader.ReadUInt16();
             // Item.Of throws for what this game does not know.
