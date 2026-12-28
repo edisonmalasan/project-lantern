@@ -30,14 +30,14 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-26, 15:35** on `next-playtest` (`1c2921e4`; full `rules` run `51915750818` in progress). **The Unity half of the World is now underway** ([unity-side.md](sandbox/unity-side.md), [decision 77](decisions.md)): U1 (`feat/feel-world` + `-2`), plain Block colours, first-World sheets, dig-and-place art, pacing check and first-evening sound clips are merged.
+As of **2026-12-26, 15:55** on `next-playtest` (`71c58a3e`; last full `rules` run `51915750818` was at `1c2921e4`, before `gulp-gate`). **The Unity half is underway** ([unity-side.md](sandbox/unity-side.md), [decision 77](decisions.md)): U1, plain colours, 49 BC7 sheets + `unity-pictures.md`, dig/place art + `mask-motion-next.json`, Hill Ram, Crumb's stall, pacing & sound clips merged.
 
-**Wave 1–3 rules (U2–U8) are built; U4b and U10 are in work, and the Unity shell (`feat/unity-world`, U9 + S1–S5) stays off `next-playtest` until Unity compiles it.** Every Terraria line is mapped in [coverage-user-list.md](sandbox/coverage-user-list.md); open issues are audited in [tickets.md](agents/tickets.md).
+**U2–U10 & U4b are built as rules; `feat/unity-world` (`1eaa4b5b`) joins U1–U8 with U9 & S2 (uncompiled), and S1/S3/S4/S5 are in work.** Settled: lit pictures read light in their shader (no dark overlay, `#43`); players/Mobs pass in front of Crumb's stall. See [coverage-user-list.md](sandbox/coverage-user-list.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
-- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** rules, U1 fixed World, 49 BC7 cut sheets, plain colours, dig/place art and single sound clips merged; **U2–U10 & Unity shell in flight, nothing compiled in Unity yet**.
-- **Step 2 (First lands & home):** nearly all rules merged (`Messages.Version` 52, World file 15), plus painted Meadow, Gulp/Crumb motion, flattened lamp/Workbench/Scrap heap, wireframes with masks and sounds 1–6.
-- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, screens and trap sounds merged ([decision 75](decisions.md)); `3C.1–2` (traps), `3F.1`/`3F.3` (Forge 3 & crafting page) and `3S.1`+`3S.2` slice 1 (live Chunks) merged.
+- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** rules, U1 fixed World, 49 BC7 cut sheets, plain colours, dig/place art and single sound clips merged; **U2–U10 & Unity shell S1–S5 in flight, nothing compiled in Unity yet**.
+- **Step 2 (First lands & home):** nearly all rules merged (`Messages.Version` 53 with Gulp gate `#69` closed, World file 15), plus painted Meadow, Crumb's stall, Hill Ram body/head, Gulp/Crumb motion, flattened three, wireframes with masks and sounds 1–6.
+- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, screens (incl. redrawn map/delivery), trap sounds, `3C.1–2` (`#97` closed), `3F.1`/`3F.3` and `3S.1`+`3S.2` slice 1 merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
 - **Step 6 (The Turning Point):** designed on paper; World-changing boss question open for the user.
@@ -48,23 +48,21 @@ As of **2026-12-26, 15:35** on `next-playtest` (`1c2921e4`; full `rules` run `51
 
 | Branch | What | Versions | Tests and QA | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`1c2921e4`) | Merged since 14:40: live Chunks, `3F.3` crafting page, U1 (`feel-world` 1–2), plain Blocks, first-World sheets 1–2 & flattened three, dig-and-place art, first-evening sound clips, pacing | **52**, World **15** | Merged joins green, QA PASS | Full `rules` run `51915750818` (in progress) |
-| `merge/gulp-gate` (`67938641`) | Gulp's garden gate guards on Host + `MobHit` (`#69`) | **53**, World **15** | QA PASS; `rules` `51915846778` running | Recount `51915817141` (`count/gulp-gate-3`); then merge & close `#69` |
-| `feat/grid-mover` (`a439a5c1`), `feat/world-session` (`dc58ab7d`), `feat/chunk-looks` (`bea418c5`) | U2 grid mover, U3 session & saver, U4 Chunk views/looks | no change | Green, QA PASS | Queued `breaks`: `51915750791`, `51912714523`, `51915754501` |
-| `feat/world-hand` (`fd272f49`), `feat/thread-on-blocks` (`900cd8ab`), `feat/light-picture` (`0d381061`) | U5 hand, U6 thread on Blocks, U7 light picture | no change | QA PASS; U5 & U7 green, U6 `51915694739` running | U6 `rules` green, then counts (not started) |
-| `feat/world-bar` (`fdb5878a`) | U8 quick bar & picking up (`#44`) | no change | Mend pushed; `rules` `51915981913` running | Green run, QA re-check, count |
-| `feat/plain-looks` (`cde052c6`) | U4b open doors, slopes, half Blocks, bare soil (includes `art/plain-blocks-2` `a60439c6`) | no change | In work (Gameplay Programmer) | Finish, green run, QA PASS, count |
-| `feat/friend-digs` (`da80242c`) | U10 friend sees dig & place + 6 `SpiritMove`s (`#41`) | **53** (res. **54**) | In work (Item Programmer, TDD tests first) | Code (`Version 54`, req `201`, msg `149`), green run, QA PASS, count |
-| `feat/unity-world` (`2d1e1cc2`) | Join of U1–U8 + U9 & Unity shell S1–S5 (`unity-side.md §8`) | **53** | In work (Lead Programmer; shell files assigned) | S1–S5, U9, U4b/U10 join, real Unity compile (never merge uncompiled) |
-| `docs/map-and-delivery-redesign` (`3f0a0d96`) | Redrawn Sunk City delivery, World map & Great Lamp travel screens | docs only | Pushed by UI/UX (`screens-three.md` + 5 PNGs) | Review and merge |
+| `next-playtest` (`71c58a3e`) | Merged since 15:35: `gulp-gate` (`#69` closed), Crumb's stall, Hill Ram, `first-world-sheets-3` (49 sheets, `unity-pictures.md`), `map-and-delivery-redesign` | **53**, World **15** | `gulp-gate` green & counted (`51915817141`) | Full `rules` run after `f309c523`; design/art review of `map-and-delivery-redesign` |
+| `feat/grid-mover` (`a439a5c1`), `feat/world-session` (`dc58ab7d`), `feat/chunk-looks` (`bea418c5`) | U2 grid mover, U3 session & saver, U4 Chunk views/looks | no change | Green, QA PASS | Running/queued `breaks`: `51915750791`, `51912714523`, `51915754501` |
+| `feat/world-hand` (`fd272f49`), `feat/thread-on-blocks` (`900cd8ab`), `feat/light-picture` (`0d381061`), `feat/world-bar` (`fdb5878a`) | U5 hand (41), U6 thread (30), U7 light (50), U8 quick bar & pickup (22) | no change | All green (`U6` `51915694739`, `U8` `51915981913`), QA PASS | Counts in order: `world-hand`, `thread-hand`, `light-picture`, `world-bar` |
+| `feat/friend-digs` (`73a009e5`) | U10 friend sees dig & place + `SwingHand`/`FriendHand` (`#41`) | **54**, World **15** | Full run `51916888679` green, QA PASS | Count `friend-digs` (25) after U8 |
+| `feat/plain-looks` (`78067842`) | U4b open doors, slopes, half Blocks, bare soil (with `art/plain-blocks-2`) | no change | Full run `51917220896` green | QA verdict, then count (31 new mistakes) after U10 |
+| `feat/unity-world` (`1eaa4b5b`) & `feat/world-controls` (`acf0ebfe`) | Join of U1–U8 + U9 & S2 (`unity-world`, `51917258198` green at `9e8756e3`, QA PASS); S4 in work (`world-controls`) | **53** / **54** | `9e8756e3` green, QA PASS; S1/S3/S4/S5 in work | S1, S3, S4, S5, U4b/U10 join, real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
 
-Accounts and idle timestamps live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
+Accounts, idle timestamps and ranked next jobs live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (6 of 6; 5 once Assistant Producer ends):** Producer (`waiting` on GitHub); Lead Programmer (`feat/unity-world`: join, U9, S2); Gameplay Programmer (`feat/plain-looks` U4b, then S1 & S3); Item Programmer (`feat/friend-digs` U10, then S4 & S5); Art Director (Crumb's stall via `codex` painter); Assistant Producer (`docs/state-unity-half`).
-- **Next when a place and > 1 GB memory are free:** QA Tester (re-check U8 `feat/world-bar`, then U4b, U10 and shell reviews); Artist (cut Crumb's stall once Art Director passes it); Game Designer / Art Director (review `docs/map-and-delivery-redesign`).
-- **Waiting / later:** Rule briefs `b`–`e` wait until after the Unity half unless a slot would stay empty. Writer returns **2026-12-27, 13:00** ([Brief h](agents/briefs.md#h-writer-designer-remaining-words-113-step-3-lines-and-four-traps)).
+- **Working now (6 of 6; 5 once Assistant Producer ends):** Producer; Gameplay Programmer (S1, then S3); Item Programmer (S4 `feat/world-controls`, then S5); Art Director (Crowcoat, then Ram's red horn, then Dandelion Owlet); Artist and Animator (`running` per `t3_thread_list`); Assistant Producer (`docs/state-1555`).
+- **Free now (code/QA):** Lead Programmer (finished `1eaa4b5b`; ready to join S1/S3/S4/S5), QA Tester (finished `15:54`; ready for S4/S1/S3).
+- **Top 3 free-role briefs:** UI/UX ([Brief 1](agents/briefs.md#1-uiux-designer-evening-1-shell-ui-contract-for-s1-and-s4)), Game Designer ([Brief 2](agents/briefs.md#2-game-designer-rule-review-of-merged-docsmap-and-delivery-redesign)), Artist next ([Brief 3](agents/briefs.md#3-artist-and-animator-14-approved-audition-bag-and-quick-bar-icons)).
+- **Waiting / later:** Extra-worker briefs `b`–`e` wait after the Unity shell unless a slot stays empty. Writer returns **2026-12-27, 13:00** ([Brief h](agents/briefs.md#h-writer-designer-remaining-words-113-step-3-lines-and-four-traps)).
 
 ## 5. What only the user can do
 
