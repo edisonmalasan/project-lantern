@@ -371,7 +371,7 @@ namespace Lantern.Tests.Rules
         private WorldObjects ADoorway(bool hasAWayRound)
         {
             Wall(27, 0, 19);
-            Wall(27, 23, 59);
+            Wall(27, 22, 59);
             if (hasAWayRound)
                 world[new Spot(27, 24)] = world[new Spot(27, 25)] = default;
             return new WorldObjects(world);
