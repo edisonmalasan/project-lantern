@@ -17,7 +17,7 @@ namespace Lantern.Tests.Rules
 
         // What the game has already of step 2.
         private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots",
-            "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall" };
+            "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall", "Conker" };
 
         // And of step 3.
         private static readonly string[] StepThree = { "Forge 3", "Cold iron" };
@@ -95,7 +95,7 @@ namespace Lantern.Tests.Rules
                 "Workbench Lamp Platform StrayHand Springbow CandleWax PocketCandle WalkingKettle NineSkips Chest Door Table "
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
                 + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
-                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar",
+                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);

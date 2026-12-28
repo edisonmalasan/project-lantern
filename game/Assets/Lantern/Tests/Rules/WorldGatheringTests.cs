@@ -60,7 +60,7 @@ namespace Lantern.Tests.Rules
             Play(0.5);
 
             Assert.AreEqual(cut == 0 ? (int?)null : cut, objects[foot]?.Height);
-            int lies = loose.Ids.Single();
+            int lies = loose.Ids.Single(id => loose[id].Kind == ItemKind.Timber);
             Assert.AreEqual((new Stack(ItemKind.Timber, 5 - cut), Above(foot, cut)), (loose[lies], loose.At(lies)));
             AssertTheSame(reed);
             AssertTheSame(friend);
@@ -80,7 +80,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, reed.Guest.Gather(Above(foot, cut), reed.Body));
             Play(0.5);
             Assert.AreEqual(cut == 0 ? 1 : 0, draws);
-            Assert.AreEqual(expected, InAll((ItemKind)149));
+            Assert.AreEqual(expected, InAll(ItemKind.Chestnut));
             Assert.AreEqual(5 - cut, InAll(ItemKind.Timber));
             AssertTheSame(reed);
             AssertTheSame(wick);
@@ -747,7 +747,7 @@ namespace Lantern.Tests.Rules
             now = 0;
 
             Assert.AreEqual((2, true), (objects[foot].Height, objects[pot] == null));
-            Assert.AreEqual(new Stack(ItemKind.Timber, 3), loose[loose.Ids.Single()]);
+            Assert.AreEqual(new Stack(ItemKind.Timber, 3), loose[loose.Ids.Single(id => loose[id].Kind == ItemKind.Timber)]);
             Pc again = Joined(1, character: new SavedCharacter(reed.Character.Id, "Reed", Bag.ToStartWith()));
             Assert.IsTrue(again.Guest.HasTaken(heap));
             Assert.AreEqual(scrap, Owns(again, ItemKind.Scrap), "what the World kept for them");
