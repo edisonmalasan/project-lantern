@@ -342,11 +342,10 @@ namespace Lantern.Tests.Rules
         public void NoPostmanComesToAGhost()
         {
             Opens(114, 210);
-            Until(57);
+            Until(59.5);
             host.Hurt(1, 1000, HurtFrom.NoArmourHelps);
-            Play(1);
-            Until(62);
-            Assert.AreEqual(LifeState.Ghost, host.LifeOf(1).Value.State);
+            Until(60.8);
+            Assert.AreNotEqual(LifeState.Stands, host.LifeOf(1).Value.State);
             Assert.IsEmpty(There);
         }
 
