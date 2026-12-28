@@ -86,9 +86,20 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(pc.Quests.PegRight);
             keeper.See(1, new Body(lamp.X + 0.5f, lamp.Y + 1, 1, 2));
             keeper.Tick(300);
+            ResidentState stopped = pc.Residents[Carpenter];
+            int dx = stopped.Feet.X - lamp.X, dy = stopped.Feet.Y - lamp.Y;
+            Measured($"Seed {seed}: Peg at {stopped.Feet}, lamp at {lamp}, after 300 s.");
             keeper.Tick(311);
+            if (stopped.Act == ResidentAct.ToLamp && dx * dx + dy * dy <= 40 * 40)
+            {
+                // At this lamp the player can still see the last reachable footing.
+                Assert.AreEqual(stopped.Feet, pc.Residents[Carpenter].Feet);
+                keeper.See(1, new Body(lamp.X + 100.5f, lamp.Y + 1, 1, 2));
+                keeper.Tick(312);
+                keeper.Tick(323);
+            }
             ResidentState it = pc.Residents[Carpenter];
-            Assert.AreEqual(ResidentAct.Waiting, it.Act);
+            Assert.AreEqual(ResidentAct.Waiting, it.Act, $"Stopped at {stopped.Feet}, now {it.Feet}, next {it.Next}, lamp {lamp}");
             Assert.AreEqual(1, Math.Abs(it.Feet.X - lamp.X));
             Assert.AreEqual(lamp.Y, it.Feet.Y);
             Assert.AreEqual(ResidentAct.Stopped, pc.Residents[BakerKind].Act);

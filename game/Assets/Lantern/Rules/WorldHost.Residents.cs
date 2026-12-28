@@ -255,6 +255,14 @@ namespace Lantern.Rules
             void Decide()
             {
                 walk.ToStop = false;
+                // Already there. Look for a room from this place, even if another place has opened.
+                // If two were set down together, the first in Resident order has the first choice.
+                if (act == ResidentAct.Waiting && ResidentWays.Stands(world, at)
+                    && !residents.All.Values.Any(other => other.Kind < it.Kind && other.Act == ResidentAct.Waiting && other.Feet == at))
+                {
+                    walk.Way = Ways().To(at);
+                    return;
+                }
                 if (act == ResidentAct.Waiting || act == ResidentAct.Housed)
                     act = ResidentAct.ToLamp;
                 dropping = ResidentWays.Drops(world, at, dropping);
