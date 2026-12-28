@@ -33,9 +33,9 @@ namespace Lantern.Tests.Rules
             typeof(WorldHost).GetMethod("BunOut", BindingFlags.NonPublic | BindingFlags.Instance)
                 .Invoke(host, new object[] { 1, 123.0 });
             Pc friend = Joined(2);
-            var messages = friend.ToGuest.Sent.Select(bytes => (MessageKind)bytes[0]).ToList();
-            Assert.Less(messages.IndexOf(MessageKind.Life), messages.IndexOf(MessageKind.Quests));
-            Assert.AreEqual(1, messages.Count(kind => kind == MessageKind.Quests));
+            var messages = friend.ToGuest.Sent.Select(bytes => bytes[0]).ToList();
+            Assert.Less(messages.IndexOf(104), messages.IndexOf(139));
+            Assert.AreEqual(1, messages.Count(kind => kind == 139));
             QuestState read = friend.Guest.Quests;
             Assert.AreEqual(BunStage.Warm, read.Bun);
             Assert.AreEqual(1, read.Carrier);
@@ -47,7 +47,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void PegsQuestMessagesCheckWhoAndWhatBeforeShowingAReward()
         {
-            Assert.AreEqual((59, 139, 64), ((int)MessageKind.Quest, (int)MessageKind.Quests, (int)Messages.Version));
+            Assert.AreEqual(139, new QuestState(BunStage.NotYet).Pack()[0]);
             Pc reed = JoinedHere(1, 160, With());
             var pc = reed.Guest;
             var looseBun = new QuestState(BunStage.Cold, pegRight: false, depth: 50, mark: OnGround(120));

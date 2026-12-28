@@ -234,6 +234,12 @@ On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the tr
 
 Use `WorldHost.ResidentBusy` to say whether any customer still has the shop open. On `ResidentUnavailable`, end conversations and shopping with that Resident.
 
+### Peg the carpenter
+
+Rules only (#99, `docs/sandbox/ticket-peg.md`, slice 1). Use the same listener, aim, thread and `FeetAt(now)` for both Residents. Peg has separate `PegWoke` (`resident.awake` and `peg.wake`), `PegFollows`, `PegWaits`, `PegMovedIn`, `PegFell` and `PegSentHome` events. Draw one figure per kind. Only interpolate a step with a `Next`. On the first journey Peg can appear by the lamp after ten seconds out of sight. That arrival has no line.
+
+`WorldGuest.Quests` arrives after the players' lives. Count down the warm seconds locally. Only `QuestDone` carries a player's reward and who finished the Quest. The requests and fields are in place for the next slices. No bun, door action or reward is available yet. The marked Spot is the door Peg came in by and is saved with the World.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.

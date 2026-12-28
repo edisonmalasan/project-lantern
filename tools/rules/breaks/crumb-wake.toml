@@ -31,7 +31,7 @@ new = "false"
 [[break]]
 name = "a stray object is a baker"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "Crumb is not ResidentState it || it.Act != ResidentAct.Stopped || it.Feet != feet"
+old = "!residents.All.TryGetValue(FigureAt(feet), out ResidentState it) || it.Act != ResidentAct.Stopped || it.Feet != feet"
 new = "false"
 
 [[break]]
@@ -109,8 +109,8 @@ new = "AboutResident(awake)"
 [[break]]
 name = "the wake is not saved"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "SaveResidents();\n                return;"
-new = "return;"
+old = "TellQuests();\n                SaveResidents();"
+new = "TellQuests();"
 
 [[break]]
 name = "a short hold is enough"
@@ -139,7 +139,7 @@ new = "TellLives();"
 [[break]]
 name = "the rescuer hears no line"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
-old = "if (Player == winner)\n                    BakerFollows?.Invoke();"
+old = "if (Player == winner)\n                    (peg ? PegFollows : BakerFollows)?.Invoke();"
 new = ""
 
 [[break]]
@@ -163,7 +163,7 @@ new = "if (end.IsWake"
 [[break]]
 name = "the Guest can hold in unknown ground"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
-old = "if (end.IsWake && WakeAim(player) == null)"
+old = "if (end.IsWake && WakeThread.Aim(World, player, end.Spot, Ground == null ? null : Ground.Has) == null)"
 new = "if (false)"
 
 [[break]]

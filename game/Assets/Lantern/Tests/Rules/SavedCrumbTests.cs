@@ -470,6 +470,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void PegsQuestEndingsSurviveTogetherOrSeparately([Values] bool bun, [Values] bool door)
+        {
+            SavedWorld saved = Older(true, peg: true);
+            var quests = saved.Quests;
+            typeof(WorldQuests).GetProperty(nameof(WorldQuests.BunDone)).SetValue(quests, bun);
+            typeof(WorldQuests).GetProperty(nameof(WorldQuests.DoorDone)).SetValue(quests, door);
+            SavedWorld read = Open(FileOf(saved));
+            Assert.AreEqual((bun, door), (read.Quests.BunDone, read.Quests.DoorDone));
+            typeof(WorldQuests).GetProperty(nameof(WorldQuests.Mark)).SetValue(quests, new Spot(12, 3));
+            Assert.Throws<SaveRefusedException>(() => Open(FileOf(saved)));
+            if (door)
+            {
+                typeof(WorldQuests).GetProperty(nameof(WorldQuests.Mark)).SetValue(quests, Pocket);
+                Assert.Throws<SaveRefusedException>(() => Open(FileOf(saved)));
+            }
+        }
+
+        [Test]
         public void ANewListMustHaveExactlyOnePegAtTheRightPlace()
         {
             SavedWorld saved = Older(true, peg: true);

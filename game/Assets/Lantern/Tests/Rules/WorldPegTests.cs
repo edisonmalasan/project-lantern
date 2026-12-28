@@ -78,6 +78,7 @@ namespace Lantern.Tests.Rules
             truth[ice] = new Block(BlockKind.ClearIce);
             host.Melt(new[] { ice });
             Assert.AreEqual(BlockKind.ClearIce, truth[ice].Kind);
+            Assert.AreEqual(Refusal.Protected, reed.Guest.Dig(ice, reed.Body));
             for (int dy = -1; dy <= 1; dy++)
                 Assert.IsTrue(objects.IsProtected(OnGround(110, dy)));
             Pile(110, Ground + 4, 1);
@@ -228,6 +229,78 @@ namespace Lantern.Tests.Rules
                 host.Tick(21);
                 Assert.AreEqual(OnGround(209), Peg.Feet);
             }
+        }
+
+        [Test]
+        public void PegWakesThroughTheRoofAndWaitsForTheDoor()
+        {
+            PegWorld(closed: true);
+            Becomes(OnGround(110, 3), default);
+            var above = new Body(110.5f, Ground + 4, 1, 2);
+            WorldGuest pc = host.JoinHere(1, With(), above);
+            Assert.AreEqual(OnGround(110, 1), pc.WakeAim(above));
+            Assert.AreEqual(Refusal.None, pc.Hold(ThreadEnd.OnObject(OnGround(110, 1)), above));
+            host.Tick(0.5);
+            Assert.AreEqual(2, Life(1).Light);
+            Assert.IsNull(Peg.Next);
+            Becomes(OnGround(112), default);
+            Becomes(OnGround(112, 1), default);
+            host.Tick(1);
+            Assert.AreEqual(OnGround(111), Peg.Next);
+        }
+
+        [Test]
+        public void CrumbComesSecondAndTheBossCannotPutThemOnTopOfPeg()
+        {
+            PegWorld(crumb: true);
+            Pc reed = FreePeg();
+            int lines = 0;
+            reed.Guest.PegWaits += () => lines++;
+            host.Tick(30);
+            Assert.AreEqual(1, lines);
+            Pc wick = JoinedHere(2, 215, With());
+            wick.Guest.Hold(ThreadEnd.OnObject(OnGround(215)), wick.Body);
+            host.Tick(30.5);
+            host.Tick(34);
+            Assert.AreEqual(OnGround(211), Peg.Feet);
+            Assert.AreEqual(OnGround(209), Walker.Feet);
+            host.SetBoss(NearBaker(209));
+            Assert.AreEqual(OnGround(209), Walker.Feet);
+        }
+
+        [Test]
+        public void PegCannotTakeTheUnseenWayBackFromALostRoom()
+        {
+            PegWorld();
+            House(240);
+            FreePeg();
+            host.Tick(30);
+            Assert.AreEqual(ResidentAct.ToRoom, Peg.Act);
+            Plug(218);
+            TakeAway(240);
+            host.Tick(31);
+            Assert.AreEqual(ResidentAct.ToLamp, Peg.Act);
+            Spot at = Peg.Feet;
+            Assert.Greater(at.X, 218);
+            Reopen();
+            JoinedHere(2, 110, With());
+            host.Tick(32);
+            host.Tick(45);
+            host.Tick(60);
+            Assert.AreEqual((at, ResidentAct.ToLamp), (Peg.Feet, Peg.Act));
+        }
+
+        [Test]
+        public void PegCannotGoWhileTalking()
+        {
+            PegAtTheBank(1);
+            host.ResidentBusy = who => who == Carpenter;
+            host.Tick(12);
+            Assert.AreEqual(OnGround(115), Peg.Feet);
+            host.ResidentBusy = null;
+            host.Tick(13);
+            host.Tick(24);
+            Assert.AreEqual(OnGround(211), Peg.Feet);
         }
 
         [Test]
