@@ -1,4 +1,4 @@
-// node docs/design-system/tools/side-ground.mjs whitewood [make]
+// node docs/design-system/tools/side-ground.mjs whitewood|dunes [make|view]
 // make closes the paintings and writes the pictures. Without it, check the exported files in place.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
@@ -15,6 +15,15 @@ const lands = {
       ['snow', '#cad9e4'],
       ['frozen-soil', '#556573'],
       ['ice', '#578cad']
+    ]
+  },
+  dunes: {
+    day: [.92,.86,.74], dim: [.32,.37,.52], none: [.096,.102,.102],
+    tiles: [
+      ['sand', '#c4ab72'],
+      ['packed-sand', '#a88e5d'],
+      ['sandstone', '#80664a'],
+      ['cut-sandstone', '#947b5c']
     ]
   }
 };
@@ -55,6 +64,9 @@ function close(name, swatch) {
 
   // Register each field to the brief's swatch in OKLab. Keep the variation of the brush.
   const bias = hexLab(swatch);
+  // Leave a fraction of a lightness step for rounding the two gaps to eight-bit colour.
+  if (name === 'sand') bias[0] += .003;
+  if (name === 'sandstone') bias[0] -= .002;
   for (let i = 0; i < p.length; i += 4) {
     const colour = lab(p[i], p[i+1], p[i+2]);
     for (let k = 0; k < 3; k++) bias[k] -= colour[k] / (N*N);
@@ -64,6 +76,14 @@ function close(name, swatch) {
     for (let k = 0; k < 3; k++) c[k] += bias[k];
     // Roll snow highlights off below L 88, keeping the separate walking edge brighter.
     if (name === 'snow') c[0] = .877 - .03 * Math.log1p(Math.exp((.849 - c[0]) / .03));
+    if (land === 'dunes') {
+      // The warm lamp adds red. Hold back orange in the shadows and keep C below 8.
+      c[1] = Math.min(c[1], .021 - .014*smooth(.56,.72,c[0]));
+      const chroma = Math.hypot(c[1], c[2]);
+      const scale = Math.min(1, .076 / chroma);
+      c[1] *= scale;
+      c[2] *= scale;
+    }
     const rgb = unlab(c);
     for (let k = 0; k < 3; k++) p[i+k] = clamp(rgb[k]);
   }
@@ -92,12 +112,14 @@ function check(name, q) {
     chroma = Math.max(chroma, 100 * Math.hypot(a, b));
   }
   const mean = sum / (N*N);
-  const one = v => nearestDanger(q, [[v,v,v]]);
-  const results = [one(1), one(1/3), nearestDanger(q, [lamp]), minDanger66(q), nearestDanger(q, world)];
+  const data = q.bytes(), exported = { bytes: () => data };
+  const one = v => nearestDanger(exported, [[v,v,v]]);
+  const results = [one(1), one(1/3), nearestDanger(exported, [lamp]), minDanger66(exported), nearestDanger(exported, world)];
   console.log(name, 'L (mean, max), C max', ...[mean, brightest, chroma].map(v => v.toFixed(2)));
   console.log('  full, third, lamp, 66, 132:', results.map(r => r.best.toFixed(2) + ' ' + r.of).join(', '));
   for (const r of results) assert(r.best >= 8, name + ' too near ' + r.of);
   if (name === 'snow') assert(brightest <= 88);
+  if (land === 'dunes') assert(chroma <= 8);
   for (const [axis,step,stride] of [['x',1,N],['y',N,1]]) {
     let wrap = 0, inside = 0, rim = 0;
     for (let i = 0; i < N; i++) {
@@ -123,6 +145,12 @@ for (const [name, swatch] of spec.tiles) {
   tiles[name] = { q, L: action === 'view' ? null : check(name, q) };
 }
 
+if (land === 'dunes' && action !== 'view') {
+  const loose = tiles.sand.L, packed = tiles['packed-sand'].L, stone = tiles.sandstone.L;
+  assert(loose - packed >= 9.1 && loose - stone >= 22.1 && packed - stone >= 13);
+  // A common linear light multiplier scales OKLab lightness by its cube root.
+  console.log('  third-light L, falling / held / rock:', ...[loose,packed,stone].map(l => (l/Math.cbrt(3)).toFixed(2)));
+}
 if (action !== 'check') {
   const { proofs } = await import('./side-ground-view.mjs');
   proofs(land, tiles, (night, d, l) => light(night ? spec.dim : spec.day, d, l));

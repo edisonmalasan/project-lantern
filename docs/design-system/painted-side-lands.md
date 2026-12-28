@@ -185,9 +185,26 @@ All three used the [first painting](whitewood-words.txt). Snow tops out at L 87.
 | [W2 Frozen soil](whitewood-frozen-soil.png) | [Frozen soil](art/whitewood-cuts/frozen-soil-cuts.png) | 49.86 | 18.21 | 30.56 | 20.02 | 16.09 | 17.10 | 0.108 / 0.154 |
 | [W3 Ice](whitewood-ice.png) | [Ice](art/whitewood-cuts/ice-cuts.png) | 61.62 | 15.19 | 19.23 | 17.34 | 14.97 | 14.01 | 0.131 / 0.237 |
 
+### Singing Dunes
+
+[![Meadow turf, windblown sand, packed sand, bare beds and cut stone, 77 px per Block](pictures/dunes-ground.png)](pictures/dunes-ground.png)
+
+[![Each Dunes cut repeated three times across and down](pictures/dunes-repeat.png)](pictures/dunes-repeat.png)
+
+All four used the [first painting](dunes-words.txt). The wind lifts long ripples on loose sand. Packed sand has flatter, darker bands. The bedrock splits along sharp ledges. On the dressed stone, look for a sleeping lizard, a bird wearing a bucket and a mouse carrying a pot. The bird is on the step beneath Tallow.
+
+| Painting | Cut | Mean L | Full | ⅓ | Lamp | 66 | 132 | Wrap x / y |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [D1 Sand](dunes-sand.png) | [Sand](art/dunes-cuts/sand-cuts.png) | 75.29 | 12.77 | 18.82 | 10.31 | 10.02 | 9.98 | 0.120 / 0.142 |
+| [D2 Packed sand](dunes-packed-sand.png) | [Packed sand](art/dunes-cuts/packed-sand-cuts.png) | 65.89 | 12.77 | 23.12 | 10.31 | 10.04 | 9.57 | 0.152 / 0.259 |
+| [D3 Sandstone](dunes-sandstone.png) | [Sandstone](art/dunes-cuts/sandstone-cuts.png) | 52.68 | 12.99 | 21.94 | 10.55 | 10.16 | 9.97 | 0.253 / 0.412 |
+| [D4 Cut sandstone](dunes-cut-sandstone.png) | [Cut sandstone](art/dunes-cuts/cut-sandstone-cuts.png) | 59.85 | 12.81 | 18.18 | 10.45 | 10.06 | 10.03 | 0.361 / 0.372 |
+
+At one third of linear light, mean L falls to 52.20 for falling sand, 45.69 for packed sand and 36.53 for rock. The cuts limit red in the warm planes and keep C at or below 7.71. Packed sand came closest to Snare under World lighting, at 9.57.
+
 ### Reading the measurements
 
-Run `node docs/design-system/tools/side-ground.mjs whitewood` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) keeps the full painted period, distributes the colour difference over eight samples at each end and centres the field on its swatch. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.
+Run `node docs/design-system/tools/side-ground.mjs whitewood` and `node docs/design-system/tools/side-ground.mjs dunes` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) keeps the full painted period, distributes the colour difference over eight samples at each end and centres the field on its swatch. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.
 
 The five light columns give the closest pixel to any of the four dangers in OKLab × 100. The minimum allowed is 8. Full is the exported colour. The next two use a third of linear light and the warm lamp. The last two test the 66 daylight and lamp combinations and the 132 Bright and Dim combinations from [the World lighting rule](../sandbox/look.md) with the land colours above.
 

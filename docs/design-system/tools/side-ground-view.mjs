@@ -1,6 +1,6 @@
 // Reviews only. The cuts contain no light, outlines, turf or silhouettes.
 import { createRequire } from 'node:module';
-import { readFileSync, unlinkSync } from 'node:fs';
+import { unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { write } from '../../sandbox/look/words.mjs';
 import { writePng } from './sheet.mjs';
@@ -73,7 +73,8 @@ function spirit(page, who, x, y, pose, glow, hook) {
   lay(page, drawn(Mask.spirit({...o,x:130,y:212}), 260, 260), move(x-130,y-212));
 }
 
-const winter = {
+const views = { whitewood: {
+  origin: [104,34],
   sky: [['#94b7d4','#e5e2d5'],['#122042','#3a5e82']],
   // Left edge (Blocks), exposed material, lit lip, start and end height.
   ledges: [
@@ -86,13 +87,28 @@ const winter = {
   lamp: 11, hook: 11, under: 'frozen-soil',
   depth: { snow: 152, ice: 235 },
   gleam: P('M963 360L1075 237H1090Z M1001 335L1089 243L1094 244Z M1260 412L1395 237H1406Z','#d4ebf4')
-};
+}, dunes: {
+  origin: [420,81],
+  sky: [['#67adc0','#ede4c8'],['#1b2350','#57648c']],
+  ledges: [
+    [0, 'earth', '#bcd585', 304, 304],
+    [5, 'sand', '#e6dba9', 304, 304],
+    [12, 'packed-sand', '#cab382', 304, 304],
+    [16, 'sandstone', '#a38968', 304, 304],
+    [19, 'cut-sandstone', '#b89f7d', 227, 227]
+  ],
+  cast: [['glim',2,'idle'],['wick',8,'run'],['reed',12.7,'swing'],['tallow',21,'idle']],
+  lamp: 17, hook: 15.7, under: 'sandstone',
+  depth: { sand: 193, 'packed-sand': 145 }
+}};
 
 function scene(view, tiles, light, night, profile) {
   const page = new Picture(W,H), sky = view.sky[+night].map(real);
   const ledges = view.ledges.map(([start,name,lip,y,end],i) => {
     const stop = view.ledges[i+1]?.[0] ?? 25;
-    const top = x => y + (end-y)*smooth(start+.85,stop-.4,x/S);
+    const top = name === 'sand'
+      ? x => y - 102*smooth(5,10.2,x/S)*smooth(12,10.2,x/S)
+      : x => y + (end-y)*smooth(start+.85,stop-.4,x/S);
     return {start:start*S, stop:stop*S, name, lip:real(lip), top};
   });
   const ledge = x => ledges.find(s => x < s.stop);
@@ -105,20 +121,25 @@ function scene(view, tiles, light, night, profile) {
   // The same World coordinates feed every filling. No reset at a change of material.
   const f = S * 16, sample = [0,0,0,0];
   for (let x = 0; x < W; x++) {
-    const {name,top,lip,start,stop} = ledge(x), loose = name === 'snow';
+    const {name,top,lip,start,stop} = ledge(x), snow = name === 'snow';
     const y0 = top(x), depth = view.depth[name];
-    const roll = loose ? Math.sqrt(smooth(0, 2.6*S, stop-x)) : 1;
+    const roll = snow ? Math.sqrt(smooth(0, 2.6*S, stop-x)) : 1;
     const bottom = depth ? y0+roll*(depth+13*Math.sin(x/63)+6*Math.cos(x/21)) : H+10;
     const side = start && x-start < 4 ? ledge(start-1).top(start-1) : 0;
-    const u = (x+104)%f * 1160/f;
+    const u = (x+view.origin[0])%f * 1160/f;
+    const grain = Math.sin(.13*x) + .65*Math.sin(.43*x) + .46*Math.sin(.73*x);
+    const bevel = snow ? 7 + 3*Math.sin(x/23) + 2*Math.cos(x/8)
+      : name === 'sand' ? Math.max(0, 4 + 4*grain)
+      : name === 'packed-sand' ? Math.max(0, 3 + 3*grain) : 5;
     for (let y = Math.floor(y0); y < H; y++) {
       const d = y-y0, q = tiles[y > bottom ? view.under : name].q;
-      q.at(clamp(u,.5,q.w-.5), (y+34)*q.h/f, sample);
-      const bevel = loose ? 7 + 3*Math.sin(x/23) + 2*Math.cos(x/8) : 5;
+      q.at(clamp(u,.5,q.w-.5), (y+view.origin[1])*q.h/f, sample);
       const edge = d < 3 || y < side ? ink : d < bevel+3 ? lip : sample;
       const m = lit(x,y), i = (y*W+x)*4;
+      const lee = name === 'sand' ? .19*smooth(0,9,x-10.2*S+.64*d)*smooth(12,11.5,x/S) : 0;
       const shade = 1 - .45*smooth(105,365,d) - .29*smooth(24,0,y-bottom)*(y>bottom)
-        - (loose ? .14*smooth(25,0,bottom-y)*(y<=bottom) : 0);
+        - (snow ? .14*smooth(25,0,bottom-y)*(y<=bottom) : 0)
+        - lee*smooth(110,0,d);
       for (let k = 0; k < 3; k++) page.p[i+k] = edge[k]*m[k]*shade;
       page.p[i+3] = 1;
       if (profile) profile.p[i+3] = 1;
@@ -151,7 +172,7 @@ function scene(view, tiles, light, night, profile) {
 export function proofs(land, tiles, light) {
   repeats(land, tiles);
   tiles.earth = {q: Picture.open(path('art/meadow-cuts/earth-cuts.png'))};
-  const view = winter, strip = (H+50)*3, page = sheet(W,strip+240), labels = [];
+  const view = views[land], strip = (H+50)*3, page = sheet(W,strip+240), labels = [];
   const profile = new Picture(W,H);
   const day = scene(view,tiles,light,false,profile), night = scene(view,tiles,light,true);
   for (let i = 0; i < 3; i++) {
