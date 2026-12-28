@@ -41,3 +41,51 @@ name = "accept an infinite light clock"
 file = "game/Assets/Lantern/Rules/WornFinds.cs"
 old = "double.IsFinite(state.Until) && state.Until >= 0"
 new = "state.Until >= 0"
+
+[[break]]
+name = "start the Fuse at the beginning of the heal"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "guest.FuseUntil = clock + 5;"
+new = "guest.FuseUntil = clock + 5 - Vitals.HealTakes;"
+
+[[break]]
+name = "double a second time on refresh"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = "fused ? 2 * reach : reach"
+new = "fused ? 4 * reach : reach"
+
+[[break]]
+name = "only a visible Fuse lights on payment"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "if (guest.Who.Bag.IsWearing(ItemKind.SpareFuse))"
+new = "if (System.Linq.Enumerable.Any(guest.WornTold.Values, item => item.Kind == ItemKind.SpareFuse))"
+
+[[break]]
+name = "keep the Fuse clock without wearing it"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = " || !guest.Who.Bag.IsWearing(ItemKind.SpareFuse)"
+new = ""
+
+[[break]]
+name = "ignore the Fuse in the light picture"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = "player.MostLight, player.Fused"
+new = "player.MostLight, false"
+
+[[break]]
+name = "the thief ignores the Fuse"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = "player.MostLight, player.Fused"
+new = "player.MostLight, false"
+
+[[break]]
+name = "another copy of the clock buys another five seconds"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "(state.Silent, state.Until);"
+new = "(state.Silent, state.Until > 0 && feet.TryGetValue(state.Player, out var before) && before.Until == state.Until ? state.Until + 5 : state.Until);"
+
+[[break]]
+name = "keep the last instant of the Fuse"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "now < state.Until"
+new = "now <= state.Until"

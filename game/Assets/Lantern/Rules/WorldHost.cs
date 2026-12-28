@@ -94,6 +94,7 @@ namespace Lantern.Rules
             public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
             public int? WornVersion;
             public (bool Silent, double Until)? FeetTold;
+            public double FuseUntil;
             /// <summary>What they look like during this visit. Null until they were let in.</summary>
             public Face? Face;
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();

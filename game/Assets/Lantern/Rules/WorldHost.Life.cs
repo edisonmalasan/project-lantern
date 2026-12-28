@@ -285,6 +285,11 @@ namespace Lantern.Rules
             if (!lives.TryGetValue(guest.Who.Id, out Vitals life))
                 lives.Add(guest.Who.Id, life = new Vitals(guest.Who.Finds.Health));
             guest.Life = life;
+            life.PaidHeal = () =>
+            {
+                if (guest.Who.Bag.IsWearing(ItemKind.SpareFuse))
+                    guest.FuseUntil = clock + 5;
+            };
             ShowsFace(guest);
             foreach (KeyValuePair<int, Guest> one in guests)
                 if (one.Value != guest && one.Value.Life != null)
@@ -299,6 +304,7 @@ namespace Lantern.Rules
 
         private void LeavesLife(int player, Guest guest)
         {
+            guest.Life.PaidHeal = null;
             guest.Life.StopHeal(clock);
             // Nobody waits for them. When they come back they wake, but not sooner than if they had stayed.
             guest.Life.GoesToItsLamp(clock);

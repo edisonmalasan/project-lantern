@@ -6,8 +6,26 @@ namespace Lantern.Rules
     // Only what another player needs to hear and see. The finds themselves may be hidden.
     public sealed partial class WorldHost
     {
-        private static (bool Silent, double Until) FeetAndLightOf(Guest guest) =>
-            (guest.Stands && guest.Who.Bag.IsWearing(ItemKind.FeltSoles), 0);
+        private (bool Silent, double Until) FeetAndLightOf(Guest guest)
+        {
+            if (!guest.Stands || guest.FuseUntil <= clock || !guest.Who.Bag.IsWearing(ItemKind.SpareFuse))
+                guest.FuseUntil = 0;
+            return (guest.Stands && guest.Who.Bag.IsWearing(ItemKind.FeltSoles), guest.FuseUntil);
+        }
+
+        /// <summary>Light from standing players in front of them, ignoring lamps.</summary>
+        public bool ThiefIsLit(Body thief) => ButtonThief.IsLit(world, thief, ShiningHere());
+
+        private IEnumerable<SeenPlayer> ShiningHere()
+        {
+            foreach (var pair in guests)
+            {
+                Guest guest = pair.Value;
+                if (guest.Stands && guest.Seen is Body body)
+                    yield return new SeenPlayer(pair.Key, body, guest.Life.Light, Vitals.MostLight,
+                        guest.Life.IsHealing, !guest.FacesLeft, false, guest.FuseUntil > clock);
+            }
+        }
 
         private void TellFeet(int player, Guest guest)
         {
@@ -43,6 +61,15 @@ namespace Lantern.Rules
 
         /// <summary>Suppress this player's steps and landings only. Home, tools, dash and falling ground keep their sounds.</summary>
         public bool SilentFeet(int player) => feet.TryGetValue(player, out var state) && state.Silent;
+
+        /// <summary>The confirmed Spirit for LightPicture.Update, at the current Host time.</summary>
+        public ShiningPlayer? Shining(int player, Body body, double now)
+        {
+            if (!lives.TryGetValue(player, out LifeNow life) || life.State != LifeState.Stands)
+                return null;
+            bool fused = feet.TryGetValue(player, out var state) && now < state.Until;
+            return new ShiningPlayer(player, body, life.Light, Vitals.MostLight, fused);
+        }
 
         private void HearFeet(BinaryReader reader)
         {

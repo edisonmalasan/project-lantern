@@ -12,12 +12,16 @@ namespace Lantern.Rules
         /// <summary>The Light they hold, and the most they can: the more, the further they shine.</summary>
         public readonly int Light, MostLight;
 
-        public ShiningPlayer(int id, Body body, int light, int mostLight)
+        public readonly bool Fused;
+        public float Reach => LightSource.Spirit(default, Light, MostLight, Fused).Reach;
+
+        public ShiningPlayer(int id, Body body, int light, int mostLight, bool fused = false)
         {
             Id = id;
             Body = body;
             Light = light;
             MostLight = mostLight;
+            Fused = fused;
         }
     }
 
@@ -182,7 +186,7 @@ namespace Lantern.Rules
                     ? new Spot(Follow(player.Body.X, previous.X), Follow(player.Body.Y, previous.Y))
                     : new Spot((int)Math.Floor(player.Body.X), (int)Math.Floor(player.Body.Y));
                 held[player.Id] = cell;
-                shining.Add(LightSource.Spirit(cell, player.Light, player.MostLight));
+                shining.Add(LightSource.Spirit(cell, player.Light, player.MostLight, player.Fused));
             }
         }
 

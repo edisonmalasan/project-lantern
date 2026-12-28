@@ -9,9 +9,9 @@ namespace Lantern.Rules
         public readonly int Light, MostLight;
         public readonly bool IsHealing, FacesRight;
         /// <summary>A fallen player is no target, and their Light does not count.</summary>
-        public readonly bool HasFallen;
+        public readonly bool HasFallen, Fused;
 
-        public SeenPlayer(int id, Body body, int light, int mostLight, bool isHealing, bool facesRight, bool hasFallen)
+        public SeenPlayer(int id, Body body, int light, int mostLight, bool isHealing, bool facesRight, bool hasFallen, bool fused = false)
         {
             Id = id;
             Body = body;
@@ -20,6 +20,7 @@ namespace Lantern.Rules
             IsHealing = isHealing;
             FacesRight = facesRight;
             HasFallen = hasFallen;
+            Fused = fused;
         }
     }
 

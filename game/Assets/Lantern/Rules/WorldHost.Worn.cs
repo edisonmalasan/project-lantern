@@ -50,7 +50,8 @@ namespace Lantern.Rules
             foreach (KeyValuePair<int, Guest> one in guests.ToList())
             {
                 Guest guest = one.Value;
-                if (guest.Life == null || guest.WornVersion == guest.Who.Bag.Version)
+                if (guest.Life == null || guest.WornVersion == guest.Who.Bag.Version
+                    && !(guest.FuseUntil > 0 && clock >= guest.FuseUntil))
                     continue;
                 Bag bag = guest.Who.Bag;
                 guest.WornVersion = bag.Version;
