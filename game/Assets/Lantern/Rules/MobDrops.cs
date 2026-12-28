@@ -41,8 +41,11 @@ namespace Lantern.Rules
                 loot.Things.Add(new Stack(line.Special, 1));
         }
 
-        /// <summary>Coins, its material, its second thing if it has them, and its special thing, in this order.</summary>
-        public static IReadOnlyList<LootLine> LinesOf(MobKind kind)
+        /// <summary>
+        /// Coins, its material, its second thing if it has them, and its special thing, in this order. rareNight: its special
+        /// thing comes twice as often (Odds.OfSpecial).
+        /// </summary>
+        public static IReadOnlyList<LootLine> LinesOf(MobKind kind, bool rareNight = false)
         {
             Mob mob = Mob.Of(kind);
             if (kind == MobKind.FourHump || kind == MobKind.CrossBoot || kind == MobKind.CrossUmbrella)
