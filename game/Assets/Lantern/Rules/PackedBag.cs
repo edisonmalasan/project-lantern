@@ -6,14 +6,12 @@ using System.Linq;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// How a bag is written down, for sending and for saving: the letter B, version 3, how many places are used, those
-    /// places, how many things are worn, each with the kind and number of its place, and a check number. Characters are
-    /// saved this way. Version 2 has only tools worn, without their places. Version 1 has none: whoever had such a bag
-    /// gets the first ones. To change it, write version 4 and go on reading all.
+    /// B, version, used places, open Accessory count and hidden bits, worn things with their places, check number.
+    /// Versions 1–3 have no Accessory places. Version 2 has only tools and version 1 gets the first tools.
     /// </summary>
     internal static class PackedBag
     {
-        private const byte Mark = (byte)'B', Version = 3;
+        private const byte Mark = (byte)'B', Version = 4;
         private const int CheckBytes = 4;
 
         public static byte[] Write(Bag bag)
@@ -31,6 +29,8 @@ namespace Lantern.Rules
                 writer.Write((ushort)bag[place].Count);
                 Write(writer, bag[place].Thing);
             }
+            writer.Write((byte)bag.AccessoryPlaces);
+            writer.Write(bag.HiddenAccessories);
             writer.Write((byte)bag.Gear.Count);
             foreach (KeyValuePair<WearPlace, Thing> one in bag.Gear)
             {
@@ -82,14 +82,26 @@ namespace Lantern.Rules
                     bag.Put(place, new Stack(ReadThing(reader, ref partsLeft), count), favourite == 1);
                     last = place;
                 }
+                if (version >= 4)
+                {
+                    int count = reader.ReadByte(), hidden = reader.ReadByte();
+                    if (count < Bag.DefaultAccessoryPlaces || count > Bag.MostAccessoryPlaces || hidden >> count != 0)
+                        throw new InvalidDataException("Invalid Accessory places.");
+                    bag.OpenAccessoryPlaces(count);
+                    for (int i = 0; i < count; i++)
+                        if ((hidden & (1 << i)) != 0)
+                            bag.SetHidden(new WearPlace(WearKind.Accessory, i), true);
+                }
                 if (version == 1)
                     bag.PutOnTheFirstTools();
                 else if (version == 2)
                     ReadTools(reader, bag);
                 else
-                    ReadGear(reader, bag);
+                    ReadGear(reader, bag, version);
                 if (reader.BaseStream.Position != length)
                     throw new InvalidDataException("This bag has more in it than it says.");
+                if (version < 4)
+                    WearOldFinds(bag);
                 return bag;
             }
             // Stack, Thing and Bag refuse what cannot be. Here that means: made by another game.
@@ -115,14 +127,33 @@ namespace Lantern.Rules
             }
         }
 
-        private static void ReadGear(BinaryReader reader, Bag bag)
+        // The three finds with earlier effects get first choice, in bag order. One of each name.
+        private static void WearOldFinds(Bag bag)
+        {
+            void Fill(bool active)
+            {
+                for (int place = 1; place < Bag.Places; place++)
+                {
+                    Stack stack = bag[place];
+                    if (stack.IsNothing || Item.Of(stack.Kind).Worn != WearKind.Accessory)
+                        continue;
+                    bool first = stack.Kind is ItemKind.SoftLanding or ItemKind.ParasolHat or ItemKind.ThumbSkates;
+                    if (active == first && !bag.IsWearing(stack.Kind) && !bag.Wear(place, stack.Thing))
+                        return;
+                }
+            }
+            Fill(true);
+            Fill(false);
+        }
+
+        private static void ReadGear(BinaryReader reader, Bag bag, byte version)
         {
             var last = new WearPlace(WearKind.None);
             for (int left = reader.ReadByte(); left > 0; left--)
             {
                 var where = new WearPlace((WearKind)reader.ReadByte(), reader.ReadByte());
                 // Each place once, in order.
-                if (where.CompareTo(last) <= 0)
+                if (where.CompareTo(last) <= 0 || version < 4 && where.Kind == WearKind.Accessory)
                     throw new InvalidDataException($"This bag has {where} worn after {last}.");
                 int partsLeft = Thing.MostPartsInAll;
                 bag.PutOn(where, ReadThing(reader, ref partsLeft));

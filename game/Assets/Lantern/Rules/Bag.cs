@@ -28,6 +28,20 @@ namespace Lantern.Rules
 
         public const int DefaultAccessoryPlaces = 3, MostAccessoryPlaces = 7;
         public int AccessoryPlaces { get; private set; } = DefaultAccessoryPlaces;
+        private byte hiddenAccessories;
+        internal byte HiddenAccessories => hiddenAccessories;
+
+        public bool IsHidden(WearPlace where) => where.Kind == WearKind.Accessory && IsOpen(where)
+            && (hiddenAccessories & (1 << where.Number)) != 0;
+
+        public bool SetHidden(WearPlace where, bool hidden)
+        {
+            if (where.Kind != WearKind.Accessory || !IsOpen(where) || IsHidden(where) == hidden)
+                return false;
+            hiddenAccessories ^= (byte)(1 << where.Number);
+            Version++;
+            return true;
+        }
 
         public bool IsOpen(WearPlace where) => where.IsOpen
             && (where.Kind != WearKind.Accessory || where.Number < AccessoryPlaces);
@@ -171,7 +185,8 @@ namespace Lantern.Rules
         internal Bag Copy() => new Bag
         {
             stacks = (Stack[])stacks.Clone(), favourites = (bool[])favourites.Clone(),
-            AccessoryPlaces = AccessoryPlaces, gear = new SortedDictionary<WearPlace, Thing>(gear)
+            AccessoryPlaces = AccessoryPlaces, hiddenAccessories = hiddenAccessories,
+            gear = new SortedDictionary<WearPlace, Thing>(gear)
         };
 
         /// <summary>How many of a kind lie in it, whatever their stage, Tuning, colour and parts. A worn tool does not.</summary>
@@ -335,6 +350,8 @@ namespace Lantern.Rules
             stacks = read.stacks;
             favourites = read.favourites;
             gear = read.gear;
+            AccessoryPlaces = read.AccessoryPlaces;
+            hiddenAccessories = read.hiddenAccessories;
             Version++;
         }
 

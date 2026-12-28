@@ -326,7 +326,9 @@ namespace Lantern.Rules
         /// </summary>
         internal void TakeOver(SavedCharacter other)
         {
+            int opened = Bag.AccessoryPlaces;
             Bag.Unpack(other.Bag.Pack());
+            Bag.OpenAccessoryPlaces(opened);
             Owed.Unpack(other.Owed.Pack());
             Coins = other.Coins;
             PaintPots.TakeOver(other.PaintPots);
@@ -372,6 +374,7 @@ namespace Lantern.Rules
             SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);
             Finds.Join(other.Finds);
             known.UnionWith(other.known);
+            Bag.OpenAccessoryPlaces(other.Bag.AccessoryPlaces);
             Met.Join(other.Met);
         }
 

@@ -79,14 +79,14 @@ new = 'else if (version == 0)'
 [[break]]
 name = "each place once, in order"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (where.CompareTo(last) <= 0)'
-new = 'if (where.CompareTo(last) < 0)'
+old = 'where.CompareTo(last) <= 0'
+new = 'where.CompareTo(last) < 0'
 
 [[break]]
 name = "places in order"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (where.CompareTo(last) <= 0)'
-new = 'if (where.CompareTo(last) == 0)'
+old = 'where.CompareTo(last) <= 0'
+new = 'where.CompareTo(last) == 0'
 
 [[break]]
 name = "a coat has its own Armour"

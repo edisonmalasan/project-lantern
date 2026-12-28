@@ -136,5 +136,126 @@ namespace Lantern.Tests.Rules
                 ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ParasolHat, ItemKind.WoodenHead
             }, Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => At(0).Fits(kind)));
         }
+
+        [Test]
+        public void HiddenBelongsToAnOpenAccessoryPlace()
+        {
+            var bag = new Bag();
+            int before = bag.Version;
+            foreach (WearPlace wrong in new[] { At(-1), At(3), At(7), new WearPlace(WearKind.Coat), WearPlace.Of(Tool.Pick) })
+            {
+                Assert.IsFalse(bag.SetHidden(wrong, true));
+                Assert.IsFalse(bag.IsHidden(wrong));
+            }
+            Assert.IsFalse(bag.SetHidden(At(1), false));
+            Assert.AreEqual(before, bag.Version);
+            Assert.IsTrue(bag.SetHidden(At(1), true));
+            Assert.IsFalse(bag.SetHidden(At(1), true));
+            Assert.AreEqual(before + 1, bag.Version);
+            bag.Put(10, new Stack(Soles, 1));
+            bag.Wear(10, Soles, At(1));
+            Assert.IsTrue(bag.IsWearing(Soles));
+            bag.Put(10, new Stack(Boots, 1));
+            bag.Wear(10, Boots, At(1));
+            Assert.IsTrue(bag.IsHidden(At(1)));
+            Assert.IsFalse(bag.IsHidden(At(0)));
+            Assert.IsTrue(bag.TakeOff(At(1), Boots));
+            Assert.IsTrue(bag.IsHidden(At(1)));
+            Assert.IsTrue(bag.SetHidden(At(1), false));
+            Assert.IsFalse(bag.IsHidden(At(1)));
+        }
+
+        [Test]
+        public void TheFourthAndSeventhPlacesComeBackEvenWhenHidden()
+        {
+            var bag = new Bag();
+            Open(bag, 7);
+            bag.Put(10, new Stack(Soles, 2));
+            foreach (int i in new[] { 3, 6 })
+            {
+                bag.SetHidden(At(i), true);
+                bag.Wear(10, Soles, At(i));
+            }
+            bag.SetHidden(At(0), true);
+            bag.SetHidden(At(3), false);
+            byte[] bytes = bag.Pack();
+            CollectionAssert.AreEqual(new byte[] { 66, 4, 0, 7, 65, 2, 7, 3 }, bytes.Take(8));
+            var back = new Bag();
+            back.Unpack(bytes);
+            Assert.AreEqual(7, back.AccessoryPlaces);
+            Assert.IsTrue(back.IsHidden(At(6)));
+            Assert.IsFalse(back.IsHidden(At(3)));
+            CollectionAssert.AreEqual(bag.Gear, back.Gear);
+            CollectionAssert.AreEqual(bytes, back.Pack());
+        }
+
+        [TestCase(2, 0, 0)]
+        [TestCase(8, 0, 0)]
+        [TestCase(3, 8, 0)]
+        [TestCase(7, 128, 0)]
+        [TestCase(3, 0, 3)]
+        [TestCase(7, 0, 7)]
+        public void BadPlacesAndHiddenBitsAreRejected(int count, int hidden, int worn)
+        {
+            var bag = new Bag();
+            bag.SetHidden(At(2), true);
+            byte[] bytes = { 66, 4, 0, (byte)count, (byte)hidden, 1, 7, (byte)worn, 55, 0, 1, 0, 0, 0 };
+            Assert.Throws<InvalidDataException>(() => bag.Unpack(SavedBagTests.Closed(bytes)));
+            Assert.IsTrue(bag.IsHidden(At(2)));
+            Assert.IsEmpty(bag.Gear);
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        public void OldBagsKeepTheActiveFindsFirstInBagOrderAndSkipDuplicates(int version)
+        {
+            var bytes = new System.Collections.Generic.List<byte> { 66, (byte)version, 6 };
+            void Put(byte place, ItemKind kind, byte count = 1) =>
+                bytes.AddRange(new byte[] { place, 1, count, 0, (byte)kind, 0, (byte)Item.Of(kind).Stage, 0, 0, 0 });
+            Put(1, Soles);
+            Put(2, ItemKind.ThumbSkates);
+            Put(3, ItemKind.SoftLanding, 2);
+            Put(4, ItemKind.SoftLanding);
+            Put(7, ItemKind.SecondKnot);
+            Put(47, ItemKind.ParasolHat);
+            if (version > 1)
+                bytes.Add(0);
+            var bag = new Bag();
+            bag.Unpack(SavedBagTests.Closed(bytes.ToArray()));
+            Assert.AreEqual(3, bag.AccessoryPlaces);
+            CollectionAssert.AreEqual(new[] { ItemKind.ThumbSkates, ItemKind.SoftLanding, ItemKind.ParasolHat },
+                Enumerable.Range(0, 3).Select(i => bag.Worn(At(i)).Kind));
+            Assert.AreEqual((true, 1, 1), (bag.IsFavourite(3), bag[3].Count, bag[4].Count));
+            Assert.IsTrue(bag[2].IsNothing);
+            Assert.IsFalse(bag.IsFavourite(2));
+            Assert.IsFalse(bag.IsHidden(At(2)));
+            Assert.IsTrue(bag.TakeOff(At(1), ItemKind.SoftLanding));
+            bag.Unpack(bag.Pack());
+            Assert.IsNull(bag.Worn(At(1)));
+            Assert.AreEqual(3, bag.CountOf(ItemKind.SoftLanding));
+        }
+
+        [Test]
+        public void AVisitKeepsTheLargerNumberWhicheverBagWins([Values] bool keptHasMore, [Values] bool returning)
+        {
+            var visits = new Visits();
+            Guid id = Guid.NewGuid(), visit = Guid.NewGuid();
+            var kept = new SavedCharacter(id, "Pip", new Bag());
+            var brought = new SavedCharacter(id, "Pip", new Bag());
+            Open(keptHasMore ? kept.Bag : brought.Bag, 4);
+            visits.Enter(kept, visit);
+            kept.Bag.Put(8, new Stack(ItemKind.Felt, 1));
+            visits.Leave(id);
+            if (!returning)
+            {
+                Guid elsewhere = Guid.NewGuid();
+                brought.StartVisit(elsewhere, brought.Pack());
+                brought.VisitIsSaved(elsewhere);
+            }
+            Assert.AreEqual(returning ? Entered.AsKept : Entered.AsBrought, visits.Enter(brought, Guid.NewGuid()));
+            Assert.AreEqual(4, brought.Bag.AccessoryPlaces);
+            Assert.AreEqual(returning ? 1 : 0, brought.Bag.CountOf(ItemKind.Felt));
+        }
     }
 }

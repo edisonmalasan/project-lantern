@@ -167,7 +167,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ABagOfAnotherVersionIsRefusedThoughAllElseIsRight([Values(0, 4)] int version)
+        public void ABagOfAnotherVersionIsRefusedThoughAllElseIsRight([Values(0, 5)] int version)
         {
             // How versions 2 and 3 end: nothing worn.
             byte[] bag = OneStone.Append((byte)0).ToArray();

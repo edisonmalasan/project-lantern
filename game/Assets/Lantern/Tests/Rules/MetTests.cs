@@ -112,7 +112,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void MetAndBeenSaveAtVersion18AndSurviveReloadAndAnotherWorld()
+        public void MetAndBeenSurviveReloadAndAnotherWorld()
         {
             SavedCharacter before = NewCharacter();
             before.Met.Unpack(MetRecord(new[] { (byte)MobKind.Trundler, (byte)MobKind.Gulp }, new[] { (ushort)Hush.Number }));
@@ -126,8 +126,8 @@ namespace Lantern.Tests.Rules
             saves.Save(before, Evening);
             saves.Save(world, Evening);
 
-            Assert.AreEqual(18, disk.Files[CharacterName][5]);
-            Assert.AreEqual(18, disk.Files[WorldName][5]);
+            Assert.AreEqual(20, disk.Files[CharacterName][5]);
+            Assert.AreEqual(20, disk.Files[WorldName][5]);
 
             SavedCharacter reopened = new Saves(disk).OpenCharacter(CharacterId).It;
             CollectionAssert.AreEqual(new[] { MobKind.Trundler, MobKind.Gulp }, reopened.Met.Mobs);
@@ -263,7 +263,7 @@ namespace Lantern.Tests.Rules
         [TestCase((byte)15)]
         [TestCase((byte)16)]
         [TestCase((byte)17)]
-        public void OlderWorldHasBeenNowhereAndSavesAtVersion18(byte oldVersion)
+        public void OlderWorldHasBeenNowhereAndSavesAtVersion20(byte oldVersion)
         {
             SavedWorld before = SmallWorld();
             SavedWorld opened = OpenOlderWorld(before, oldVersion);
@@ -271,7 +271,7 @@ namespace Lantern.Tests.Rules
 
             var disk = new PretendDisk();
             new Saves(disk).Save(opened, Evening);
-            Assert.AreEqual(18, disk.Files[WorldName][5]);
+            Assert.AreEqual(20, disk.Files[WorldName][5]);
         }
 
         // ---- Numbers of a later game
