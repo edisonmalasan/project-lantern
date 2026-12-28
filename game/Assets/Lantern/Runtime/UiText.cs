@@ -1,3 +1,5 @@
+using Lantern.Rules;
+
 namespace Lantern
 {
     /// <summary>The menus' words, and the Bell's two hints. Words over the fight are in HudText.</summary>
@@ -114,6 +116,50 @@ namespace Lantern
         public const string NeedsNormalStart =
             "Invitations do not work in the Unity Editor or from a command-line start. " +
             "Start the built game the normal way, with Steam running.";
+
+        internal static string ThreadReason(ThreadRefusal why) => why switch
+        {
+            ThreadRefusal.Loose => "refuse.thread_loose",
+            ThreadRefusal.Covered => "refuse.thread_covered",
+            ThreadRefusal.DoesNotHold => "refuse.thread_hold",
+            ThreadRefusal.TooFar => "refuse.too_far",
+            _ => null
+        };
+
+        // Host replies have no reliable cursor or tool. Only the same local step supplies those.
+        internal static string Reason(Refusal why, WorldGuest me = null, Spot? target = null)
+        {
+            if (why == Refusal.Protected && me != null && target is Spot spot)
+            {
+                if (me.Ground?.IsUnknown(spot) == true)
+                    return "refuse.not_arrived";
+                if (me.World[spot].Kind == BlockKind.Frame)
+                    return "refuse.protected.wall";
+                if (Waking.IsFirstLamp(me.Objects, spot))
+                    return "refuse.first_lamp";
+                if (me.World[spot].Kind != BlockKind.None && me.Objects.IsProtected(spot))
+                    return "refuse.protected.under";
+            }
+            return why switch
+            {
+                Refusal.TooFar => "refuse.too_far",
+                Refusal.Protected => "refuse.protected",
+                Refusal.PickTooWeak => "refuse.tool_weak",
+                Refusal.Taken => "refuse.taken",
+                Refusal.NothingToHoldOn => "refuse.nothing_to_hold_on",
+                Refusal.SomebodyThere => "refuse.somebody_there",
+                Refusal.CannotBePlaced => "refuse.cannot_be_placed",
+                Refusal.Changed => "refuse.changed",
+                Refusal.NotEmpty => "refuse.chest_not_empty",
+                Refusal.NotInTheBag => "refuse.no_more",
+                Refusal.NoRoom => "refuse.bag_full",
+                Refusal.WallThere => "refuse.wall_there",
+                Refusal.HoldsNoThread => "refuse.thread_hold",
+                Refusal.TakenAlready => "refuse.taken_already",
+                Refusal.HasEnough => "refuse.flame_limit",
+                _ => null
+            };
+        }
 
         /// <summary>What to tell the player after a session ended. Empty when there is nothing to say.</summary>
         public static string Message(SessionEnd end, bool world = false, bool saved = false,

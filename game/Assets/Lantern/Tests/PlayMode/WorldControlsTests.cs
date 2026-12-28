@@ -94,6 +94,66 @@ namespace Lantern.Tests
         }
 
         [Test]
+        public void FullBagWaitsThroughPauseAndAnotherReasonAndOnlyVisibleTimeCounts()
+        {
+            var lines = new WorldFeedback();
+            lines.Say("refuse.bag_full");
+            Assert.IsNull(lines.Show(0, true));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(10, false));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(11, false));
+            Assert.AreEqual("Your bag is full.", lines.Show(12, false));
+            Assert.IsNull(lines.Show(14, false));
+            lines.Say("refuse.too_far");
+            Assert.IsNull(lines.Show(14, false));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(15, false));
+            lines.Say("refuse.changed");
+            Assert.AreEqual("A friend was faster.", lines.Show(15.1f, false));
+
+            lines.Say("refuse.bag_full");
+            Assert.AreEqual("Your bag is full.", lines.Show(18, false));
+            Assert.IsNull(lines.Show(18.1f, true));
+            Assert.AreEqual("Your bag is full.", lines.Show(30, false));
+            Assert.IsNull(lines.Show(32, false));
+        }
+
+        [Test]
+        public void ThreadAndToolReasonsNeverBlamePlacementOrGuessTheNewCursor()
+        {
+            Assert.IsNull(UiText.ThreadReason(ThreadRefusal.NothingThere));
+            Assert.IsNull(UiText.ThreadReason(ThreadRefusal.AlreadyAnswered));
+            Assert.AreEqual("refuse.thread_loose", UiText.ThreadReason(ThreadRefusal.Loose));
+            Assert.AreEqual("refuse.thread_covered", UiText.ThreadReason(ThreadRefusal.Covered));
+            Assert.AreEqual("refuse.thread_hold", UiText.Reason(Refusal.HoldsNoThread));
+            Assert.AreEqual("refuse.tool_weak", UiText.Reason(Refusal.PickTooWeak));
+            Assert.AreEqual("refuse.taken_already", UiText.Reason(Refusal.TakenAlready));
+            Assert.IsNull(UiText.Reason(Refusal.ShopShut));
+            Assert.IsNull(UiText.Reason(Refusal.TooFast));
+            Assert.IsNull(UiText.Reason(Refusal.NotYet));
+        }
+
+        [Test]
+        public void TheBarShowsTheReportedStackAndKeepsTheChosenEmptySlot()
+        {
+            var bag = Bag.ToStartWith();
+            bag.Put(3, new Lantern.Rules.Stack(ItemKind.Stone, 999), favourite: true);
+            var character = new SavedCharacter(System.Guid.NewGuid(), "Reed", bag);
+            var hand = new WorldHand(new WorldGuest(character, _ => Assert.Fail()), character);
+            using var view = new WorldBarView();
+            view.Show(hand.Bar());
+            var bar = GameObject.Find("World quick bar").transform;
+            var place = bar.Find("Place 4/Backing");
+            Assert.AreEqual("999", place.Find("Count").GetComponent<UnityEngine.UI.Text>().text);
+            Assert.IsTrue(place.Find("Favourite").gameObject.activeSelf);
+            Assert.IsTrue(bar.Find("Place 1/Corners").gameObject.activeSelf);
+            Assert.AreEqual("8", bar.Find("Place 8/Backing/Count").GetComponent<UnityEngine.UI.Text>().text);
+            foreach (var label in bar.GetComponentsInChildren<UnityEngine.UI.Text>())
+                Assert.GreaterOrEqual(label.fontSize, 27);
+        }
+
+        [Test]
         public void BothSpotsOfTheFrameCanBeHiddenAgain()
         {
             var aim = new WorldAimView();

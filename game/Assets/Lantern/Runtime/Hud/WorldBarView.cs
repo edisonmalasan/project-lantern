@@ -1,32 +1,24 @@
 using System;
+using System.Collections.Generic;
 using Lantern.Rules;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Lantern
 {
-    // The plain first-evening bar, at the bottom left of the same 1920 by 1080 layer as the rest of the HUD.
     internal sealed class WorldBarView : IDisposable
     {
         private readonly Canvas layer = HudParts.Layer("World quick bar");
-        private readonly Image[] borders = new Image[Bag.QuickPlaces];
-        private readonly Text[] labels = new Text[Bag.QuickPlaces];
+        private readonly Slot[] slots = new Slot[Bag.QuickPlaces];
         private readonly Text chosen, refusal, pickup;
+        private readonly WorldFeedback feedback = new();
         private QuickPlace[] last;
-        private float refuseUntil, foundUntil;
+        private float foundUntil;
 
         public WorldBarView()
         {
-            for (int i = 0; i < borders.Length; i++)
-            {
-                var frame = HudParts.Picture(layer.transform, $"Place {i + 1}", Vector2.zero,
-                    new Vector2(48 + 70 * i, 10), new Vector2(56, 56), HudParts.Mist);
-                borders[i] = frame;
-                var inside = HudParts.Picture(frame.transform, "Backing", HudParts.Middle, Vector2.zero,
-                    new Vector2(52, 52), HudParts.PlayerBacking);
-                labels[i] = HudParts.Words(inside.transform, "Item", HudParts.Middle, Vector2.zero,
-                    new Vector2(52, 52), 14, TextAnchor.MiddleCenter);
-            }
+            for (int i = 0; i < slots.Length; i++)
+                slots[i] = new Slot(layer.transform, i);
             chosen = Line("In hand", new Vector2(48, 74), 546);
             refusal = Line("Refusal", new Vector2(540, 930), 840);
             pickup = Line("Picked up", new Vector2(1500, 74), 372);
@@ -39,7 +31,63 @@ namespace Lantern
             var back = HudParts.Picture(layer.transform, name, Vector2.zero, position,
                 new Vector2(width, 40), HudParts.PlayerBacking);
             return HudParts.Words(back.transform, "Line", HudParts.Middle, Vector2.zero,
-                new Vector2(width, 40), 22, TextAnchor.MiddleCenter);
+                new Vector2(width, 40), 27, TextAnchor.MiddleCenter);
+        }
+
+        private sealed class Slot
+        {
+            private readonly Image frame;
+            private readonly Text mark, count;
+            private readonly RectTransform corners, pending, favourite;
+            private readonly string number;
+
+            internal Slot(Transform parent, int i)
+            {
+                number = (i + 1).ToString();
+                frame = HudParts.Picture(parent, "Place " + number, Vector2.zero,
+                    new Vector2(48 + 70 * i, 10), new Vector2(56, 56), HudParts.Mist);
+                var inside = HudParts.Picture(frame.transform, "Backing", HudParts.Middle, Vector2.zero,
+                    new Vector2(52, 52), HudParts.PlayerBacking).rectTransform;
+                corners = HudParts.Corners(frame.rectTransform);
+                mark = HudParts.Words(inside, "Mark", HudParts.Middle, Vector2.zero,
+                    new Vector2(52, 26), 27, TextAnchor.MiddleCenter);
+                count = HudParts.Words(inside, "Count", HudParts.Middle, Vector2.zero,
+                    new Vector2(52, 26), 27, TextAnchor.MiddleCenter);
+                favourite = HudParts.Part(inside, "Favourite", HudParts.Middle, new Vector2(17, 16), Vector2.zero);
+                for (int ray = 0; ray < 5; ray++)
+                {
+                    var arm = HudParts.Picture(favourite, "Ray", HudParts.Middle, Vector2.zero, new Vector2(3, 7), HudParts.Light);
+                    arm.rectTransform.pivot = HudParts.Bottom;
+                    arm.transform.localRotation = Quaternion.Euler(0, 0, ray * 72);
+                }
+                pending = HudParts.Part(inside, "Pending", HudParts.Middle, Vector2.zero, Vector2.zero);
+                for (int side = -1; side <= 1; side += 2)
+                    for (int d = -20; d <= 20; d += 10)
+                    {
+                        HudParts.Picture(pending, "Dash", HudParts.Middle, new Vector2(d, side * 25), new Vector2(6, 2), HudParts.Paper);
+                        HudParts.Picture(pending, "Dash", HudParts.Middle, new Vector2(side * 25, d), new Vector2(2, 6), HudParts.Paper);
+                    }
+            }
+
+            internal void Show(QuickPlace place, string name)
+            {
+                bool empty = place.Kind == ItemKind.None;
+                frame.color = place.IsChosen ? HudParts.Light : HudParts.Mist;
+                HudParts.Show(corners, place.IsChosen);
+                HudParts.Show(pending, place.IsMoving);
+                HudParts.Show(favourite, !empty && place.IsFavourite);
+                HudParts.Show(mark, !empty);
+                count.rectTransform.anchoredPosition = empty ? Vector2.zero : new Vector2(0, -12);
+                count.text = empty ? number : place.Count.ToString();
+                if (empty)
+                    return;
+                // Two letters until the item pictures arrive. Leave room for the star.
+                int space = name.LastIndexOf(' ');
+                mark.text = space > 0 ? name.Substring(0, 1) + name[space + 1] : name.Substring(0, Math.Min(2, name.Length));
+                mark.rectTransform.anchoredPosition = new Vector2(place.IsFavourite ? -7 : 0, 12);
+                if (mark.preferredWidth > (place.IsFavourite ? 34 : 48))
+                    mark.text = name.Substring(0, 1);
+            }
         }
 
         public void Show(QuickPlace[] bar)
@@ -53,49 +101,89 @@ namespace Lantern
                     continue;
                 bool empty = place.Kind == ItemKind.None;
                 string name = empty ? "" : Item.Of(place.Kind).Name;
-                string shortName = name.Length <= 6 ? name : name.Substring(0, 5) + "…";
-                string number = place.IsChosen ? $"[{i + 1}]" : (i + 1).ToString();
-                string mark = place.IsFavourite ? " *" : "";
-                labels[i].text = empty ? number : $"{number}{mark}\n{shortName}\n{place.Count}";
-                labels[i].color = place.IsMoving ? HudParts.Mist : HudParts.Paper;
-                borders[i].color = place.IsChosen ? HudParts.Light : HudParts.Mist;
+                slots[i].Show(place, name);
                 if (place.IsChosen)
                 {
-                    chosen.text = $"{name}  × {place.Count}";
+                    chosen.text = empty ? "" : $"{name} × {place.Count}";
                     HudParts.Show(chosen.transform.parent, !empty);
                 }
             }
             last = bar;
-            HudParts.Show(refusal.transform.parent, Time.time < refuseUntil);
+            layer.enabled = !PauseMenu.IsCovering;
+            string message = feedback.Show(Time.time, PauseMenu.IsCovering);
+            refusal.text = message ?? "";
+            HudParts.Show(refusal.transform.parent, message != null);
             HudParts.Show(pickup.transform.parent, Time.time < foundUntil);
         }
 
         public void Found(ItemKind kind, int count)
         {
-            pickup.text = $"+ {count} {Item.Of(kind).Name}";
+            string line = UiText.Words("pickup.line").Replace("{number}", count.ToString()).Replace("{item}", Item.Of(kind).Name);
+            pickup.text = line;
+            while (pickup.preferredWidth > pickup.rectTransform.sizeDelta.x && line.Length > 1)
+            {
+                line = line.Substring(0, line.Length - 1);
+                pickup.text = line + "…";
+            }
             foundUntil = Time.time + 2;
         }
 
-        public void Say(Refusal why, int? power)
-        {
-            refusal.text = why switch
-            {
-                Refusal.TooFar => "Too far away.",
-                Refusal.Protected => "This has to stay.",
-                Refusal.PickTooWeak when power.HasValue => $"Too hard. This needs a pick with power {power}.",
-                Refusal.Taken => "Something is there already.",
-                Refusal.NothingToHoldOn => "It needs a Block beside it, or a wall behind it.",
-                Refusal.SomebodyThere => "Somebody stands there.",
-                Refusal.NotInTheBag => "You have no more of these.",
-                Refusal.NoRoom => "Your bag is full.",
-                Refusal.WallThere => "Take the old wall down first.",
-                Refusal.NotEmpty => "This chest is not empty.",
-                Refusal.Changed or Refusal.TakenAlready => "A friend was faster.",
-                _ => "You cannot place this."
-            };
-            refuseUntil = Time.time + 2;
-        }
+        public void Say(string key, int? power = null) => feedback.Say(key, power);
 
         public void Dispose() => UnityEngine.Object.Destroy(layer.gameObject);
+    }
+
+    // The sound and frame still answer each attempt. Only the written line waits.
+    internal sealed class WorldFeedback
+    {
+        private const string Full = "refuse.bag_full";
+        private readonly Dictionary<string, float> shown = new();
+        private string pending, line;
+        private float until;
+        private bool fullWaiting;
+        private float? hiddenAt;
+
+        internal void Say(string key, int? power = null)
+        {
+            if (key == Full)
+                fullWaiting = true;
+            else
+                pending = UiText.Words(key).Replace("{number}", power.ToString());
+        }
+
+        internal string Show(float now, bool covered)
+        {
+            if (covered)
+            {
+                if (now < until)
+                    hiddenAt ??= now;
+                return null;
+            }
+            if (hiddenAt.HasValue)
+            {
+                until += now - hiddenAt.Value;
+                hiddenAt = null;
+            }
+            if (pending != null)
+            {
+                Display(pending, now);
+                pending = null;
+            }
+            if (now >= until && fullWaiting)
+            {
+                Display(UiText.Words(Full), now);
+                fullWaiting = false;
+            }
+            return now < until ? line : null;
+        }
+
+        private void Display(string text, float now)
+        {
+            if (shown.TryGetValue(text, out float before) && now - before < 5)
+                return;
+            shown[text] = now;
+            line = text;
+            until = now + 2;
+        }
     }
 }

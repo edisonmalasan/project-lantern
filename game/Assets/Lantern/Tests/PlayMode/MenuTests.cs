@@ -432,7 +432,8 @@ namespace Lantern.Tests
             AssertMenusFit(count: 2);
             session.Play();
             yield return InTheGame(session, spirits: 1);
-            AssertMenusFit(count: 3);
+            Assert.IsNull(GameObject.Find("Joining menu"), "Cancel disappears when play begins");
+            AssertMenusFit(count: 4); // The persistent, inactive joining menu plus the three game menus.
         }
 
         /// <summary>Each fits the size it was made for, and the whole of that size is always in the window.</summary>
