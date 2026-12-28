@@ -41,7 +41,7 @@ namespace Lantern.Tests.Rules
                 (item.Group, item.Stage, item.Largest, item.PlacesObject, item.Rarity));
             Assert.AreEqual((1, 1, Hold.Ground, kind, 12, true, PondHead.Shining),
                 (type.Width, type.Height, type.Hold, type.Item, type.Shines, type.IsRoomLight, type.Head));
-            Assert.AreEqual(kind == ItemKind.ConeLamp ? 3 : 8, Prices.Pays(new Thing(kind, 1)).Coins);
+            Assert.AreEqual(kind == ItemKind.ConeLamp ? 3 : 8, Prices.Pays(new Thing(kind, 2)).Coins);
 
             Pc reed = Joined(1, 160.5f, With(new Stack(new Thing(kind, 2), 1)));
             Assert.IsFalse(reed.Guest.Objects.Lights.Any());
@@ -201,27 +201,31 @@ namespace Lantern.Tests.Rules
             var clearIceSpot = new Spot(174, Ground - 1);
             truth[iceSpot] = new Block(BlockKind.Ice);
             truth[clearIceSpot] = new Block(BlockKind.ClearIce);
-            var onStrip = new Body(161.5f, Ground + 0.4f, 0.8f, 0.8f);
+            var onStrip = new Body(162.5f, Ground + 0.4f, 0.8f, 0.8f);
             var onIce = new Body(170.5f, Ground + 0.4f, 0.8f, 0.8f);
             var onClearIce = new Body(174.5f, Ground + 0.4f, 0.8f, 0.8f);
 
+            Pc worn = isTheHosts
+                ? JoinedHere(1, 162.5f, WearingAccessory(ItemKind.ThumbSkates, hidden))
+                : Joined(1, 162.5f, WearingAccessory(ItemKind.ThumbSkates, hidden));
+            SavedCharacter unwornBag = NewCharacter("Unworn");
+            unwornBag.Bag.Put(1, new Stack(ItemKind.ThumbSkates, 1), favourite: true);
+            unwornBag.Owed.Add(new Stack(ItemKind.ThumbSkates, 1));
+            Pc unworn = Joined(2, 162.5f, unwornBag);
+
             int frostGulp = Mobs.Add(new MobState(MobKind.FrostGulp, 160f, Ground + 0.5f, true));
-            host.LeavesIce(frostGulp, new Slide(new Body(161.4f, Ground + 0.5f, 1.2f, 1f), true));
+            var slide = new Slide(new Body(161.4f, Ground + 0.5f, 1.2f, 1f), true);
+            slide.Passes(truth, 1);
+            host.LeavesIce(frostGulp, slide);
             Play(0.3);
+            Assert.IsNotEmpty(unworn.Guest.Ice);
 
             // 1. Worn (normal and hidden): full grip everywhere.
-            Pc worn = isTheHosts
-                ? JoinedHere(1, 161.5f, WearingAccessory(ItemKind.ThumbSkates, hidden))
-                : Joined(1, 161.5f, WearingAccessory(ItemKind.ThumbSkates, hidden));
             Assert.IsFalse(worn.Guest.IsOnIce(onStrip));
             Assert.IsFalse(worn.Guest.IsOnIce(onIce));
             Assert.IsFalse(worn.Guest.IsOnIce(onClearIce));
 
             // 2. Unworn in bag (including favourite) and Owed: still slippery on all three.
-            SavedCharacter unwornBag = NewCharacter("Unworn");
-            unwornBag.Bag.Put(1, new Stack(ItemKind.ThumbSkates, 1), favourite: true);
-            unwornBag.Owed.Add(new Stack(ItemKind.ThumbSkates, 1));
-            Pc unworn = Joined(2, 161.5f, unwornBag);
             Assert.IsTrue(unworn.Guest.IsOnIce(onStrip));
             Assert.IsTrue(unworn.Guest.IsOnIce(onIce));
             Assert.IsTrue(unworn.Guest.IsOnIce(onClearIce));
