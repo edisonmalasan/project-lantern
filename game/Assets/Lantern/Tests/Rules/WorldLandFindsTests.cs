@@ -148,7 +148,7 @@ namespace Lantern.Tests.Rules
             host.Hurt(reed.Player, 100, HurtFrom.Boss);
             Play(3.3);
             AssertStands(reed.Player, 100, 3);
-            AssertAt(spot.X + 0.5f, reed.Body);
+            AssertAt(spot.X + 1.5f, reed.Body);
 
             // Save & reopen preserves TurnipLamp and late joiner sees it.
             SavedWorld saved = SavedAndOpened();
@@ -193,10 +193,12 @@ namespace Lantern.Tests.Rules
 
             // 2. Worn (including hidden) -> succeeds; replay dash number -> AlreadyAnswered; far place -> TooFar; rejoin resets dash number.
             Pc reed = HardHeadDasher(isTheHosts, hidden: hidden);
+            var refused = new List<Refusal>();
+            reed.Guest.HostRefused += refused.Add;
             Play(0.1);
             DashHead(reed, dash: 1);
             Play(0.3);
-            Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            Assert.IsEmpty(refused);
             Assert.AreEqual(1, pushes.Count);
 
             // Rejoin allows dash 1 again.
@@ -211,9 +213,10 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(2, pushes.Count);
                 Leave(back);
                 reed = Joined(1, 160.5f, WearingHead(hidden));
+                reed.Guest.HostRefused += refused.Add;
                 DashHead(reed, dash: 1);
                 Play(0.3);
-                Assert.AreEqual(Refusal.None, AnswerTo(reed));
+                Assert.IsEmpty(refused);
             }
             int expectedPushes = pushes.Count;
 
@@ -221,13 +224,13 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             DashHead(reed, dash: 1);
             Play(0.3);
-            Assert.AreEqual(Refusal.AlreadyAnswered, AnswerTo(reed));
+            CollectionAssert.AreEqual(new[] { Refusal.AlreadyAnswered }, refused);
             Assert.AreEqual(expectedPushes, pushes.Count);
 
             // Place beyond PlaceSlack (4f) refused.
             DashHead(reed, x: reed.Body.X + 4.5f, dash: 2);
             Play(0.3);
-            Assert.AreEqual(Refusal.TooFar, AnswerTo(reed));
+            CollectionAssert.AreEqual(new[] { Refusal.AlreadyAnswered, Refusal.TooFar }, refused);
             Assert.AreEqual(expectedPushes, pushes.Count);
 
             // Standing required: fallen player refused (TooFast).
@@ -235,7 +238,7 @@ namespace Lantern.Tests.Rules
             host.Hurt(reed.Player, 100, HurtFrom.Boss);
             DashHead(reed, dash: 3);
             Play(0.3);
-            Assert.AreEqual(Refusal.TooFast, AnswerTo(reed));
+            CollectionAssert.AreEqual(new[] { Refusal.AlreadyAnswered, Refusal.TooFar, Refusal.TooFast }, refused);
             Assert.AreEqual(expectedPushes, pushes.Count);
         }
 
@@ -243,6 +246,8 @@ namespace Lantern.Tests.Rules
         public void HardHeadChecksUseTimeAndThirdPointThreeFiveSecondsBetweenStarts([Values] bool isTheHosts)
         {
             Pc reed = HardHeadDasher(isTheHosts);
+            var refused = new List<Refusal>();
+            reed.Guest.HostRefused += refused.Add;
             int mob = Dummy(162.5f);
             Play(1.2);
 
@@ -250,28 +255,28 @@ namespace Lantern.Tests.Rules
             double firstStart = now - 0.9;
             DashHead(reed, start: firstStart, dash: 1);
             Play(0.3);
-            Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            Assert.IsEmpty(refused);
             Assert.AreEqual(1, pushes.Count);
 
             // Claim far ahead is clamped to clock + Ahead (0.1s), so a quick follow-up 0.2s later still falls inside 0.35s.
             Play(2.0);
             DashHead(reed, start: now + 5.0, dash: 2);
             Play(0.1);
-            Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            Assert.IsEmpty(refused);
             Assert.AreEqual(2, pushes.Count);
 
             // Now clock is (lastPushTime - 0.1) + 0.1 == lastStart; trying at +0.2s (even claiming +5s, clamped to +0.1s -> +0.3s total) fails < 0.35s.
             Play(0.2);
             DashHead(reed, start: now + 5.0, dash: 3);
             Play(0.3);
-            Assert.AreEqual(Refusal.TooFast, AnswerTo(reed));
+            CollectionAssert.AreEqual(new[] { Refusal.TooFast }, refused);
 
             // Wait so time is 0.35s after lastStart (lastDashAt was at (t2+0.1); 0.35 after that -> accepted).
             Play(2.0);
             double t0 = now;
             DashHead(reed, start: t0, dash: 4);
             Play(0.3);
-            Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            Assert.AreEqual(1, refused.Count);
             Assert.AreEqual(3, pushes.Count);
 
             // 0.34s after t0 -> refused; 0.35s after t0 -> accepted!
@@ -279,18 +284,18 @@ namespace Lantern.Tests.Rules
             double t3 = now;
             DashHead(reed, start: t3, dash: 5);
             Play(0.3);
-            Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            Assert.AreEqual(1, refused.Count);
             Assert.AreEqual(4, pushes.Count);
 
             DashHead(reed, start: t3 + 0.34, dash: 6);
             Play(0.3);
-            Assert.AreEqual(Refusal.TooFast, AnswerTo(reed));
+            CollectionAssert.AreEqual(new[] { Refusal.TooFast, Refusal.TooFast }, refused);
 
             Play(0.1);
             DashHead(reed, start: t3 + 0.35, dash: 7);
             Play(0.3);
-            // Mob cooldown is 2s, so even though dash 7 succeeded, mob won't be pushed again until 2s; check refusal is None!
-            Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            // Mob cooldown is 2s, so even though dash 7 succeeded, mob won't be pushed again until 2s; check no new refusal!
+            Assert.AreEqual(2, refused.Count);
         }
 
         [Test]
@@ -312,6 +317,8 @@ namespace Lantern.Tests.Rules
             Pc glazier = Joined(3, x, Armed(ItemKind.UnderGlass));
             Play(0.1);
             Shoot(glazier, inJar, weapon: ItemKind.UnderGlass);
+            Fight(0.5);
+            Assert.AreEqual(MobAct.InJar, Mobs[inJar].Act);
 
             int lightBefore = Life(reed.Player).Light;
             DashHead(reed, x: x, y: y, facesLeft: facesLeft);

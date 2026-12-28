@@ -20,7 +20,7 @@ namespace Lantern.Rules
         {
             float half = Square / 2f;
             float endX = x + (facesLeft ? -1f : 1f) * Speed * Lasts;
-            CellHit? hit = CellCast.First(world, x, y, endX, y, half, platformsStop: false, objects: objects);
+            CellHit? hit = CellCast.First(world, x, y, endX, y, half - Body.Touch, platformsStop: false, objects: objects);
             float stopX = hit?.X ?? endX;
             return (stopX, Math.Min(x, stopX) - half, y - half, Math.Max(x, stopX) + half, y + half);
         }

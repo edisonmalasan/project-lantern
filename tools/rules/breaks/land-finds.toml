@@ -75,7 +75,7 @@ new = 'Cooldown = 0.2'
 [[break]]
 name = "Hard Head dash ignores cover"
 file = "game/Assets/Lantern/Rules/HardHead.cs"
-old = 'CellCast.First(world, x, y, endX, y, half, platformsStop: false, objects: objects)'
+old = 'CellCast.First(world, x, y, endX, y, half - Body.Touch, platformsStop: false, objects: objects)'
 new = '(CellHit?)null'
 
 [[break]]
