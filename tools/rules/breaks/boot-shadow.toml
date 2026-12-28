@@ -1,0 +1,596 @@
+# The Other Boot, slices 2S-1 (the kick) and 2S-2 (the shadow), docs/sandbox/ticket-boot.md. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "it kicks further"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+Reach = 1.4f'''
+new = '''
+Reach = 1.6f'''
+
+[[break]]
+name = "it kicks wider"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+Wide = 1;'''
+new = '''
+Wide = 1.4f;'''
+
+[[break]]
+name = "it pushes further"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+Pushes = 0.25f'''
+new = '''
+Pushes = 0.5f'''
+
+[[break]]
+name = "a slanting aim that is a tie goes up or down"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+Math.Abs(y) > Math.Abs(x) ? (0f'''
+new = '''
+Math.Abs(y) >= Math.Abs(x) ? (0f'''
+
+[[break]]
+name = "the Host takes a slanting aim as it is said"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+weapon.Kind == ItemKind.OtherBoot ? OtherBoot.Way(said.DirX, said.DirY) : ShotPath.Way'''
+new = '''
+weapon.Kind == ItemKind.None ? OtherBoot.Way(said.DirX, said.DirY) : ShotPath.Way'''
+
+[[break]]
+name = "on a thread it goes one way only"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+if (!kick.Thread.IsNothing)'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "every hit of a kick downwards bounces"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+before == 0 && Way('''
+new = '''
+Way('''
+
+[[break]]
+name = "a kick to the side bounces"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+ && Way(kick.DirX, kick.DirY).Y < 0;'''
+new = '''
+;'''
+
+[[break]]
+name = "a shut door hides nobody from it"
+file = "game/Assets/Lantern/Rules/Icicle.cs"
+old = '''
+platformsStop: false, objects: objects) == null'''
+new = '''
+platformsStop: false) == null'''
+
+[[break]]
+name = "the Host believes a kick through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+if (boot && !OtherBoot.IsInView(world, objects, own.Value, room))'''
+new = '''
+if (false)'''
+
+[[break]]
+name = "a ball rolls on from a kick through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '''
+kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, room)'''
+new = '''
+false'''
+
+[[break]]
+name = "a thread gives its bonus after release"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+thread.IsLive(said.Thread, time), thread'''
+new = '''
+thread.IsLive(said.Thread, time) || !said.Thread.IsNothing, thread'''
+
+[[break]]
+name = "each enemy pays Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+            made.Paid = true;
+            return 1;'''
+new = '''
+            return 1;'''
+
+[[break]]
+name = "a hit that took nothing pays Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+damage <= 0 || made.Paid'''
+new = '''
+made.Paid'''
+
+[[break]]
+name = "a kick pushes a warning"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+MobAct.OnWall or MobAct.Warns or MobAct.Strikes'''
+new = '''
+MobAct.OnWall or MobAct.Strikes'''
+
+[[break]]
+name = "the Boot heeds no push before it"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+ || !jelly.MayPush(mob, clock))'''
+new = '''
+)'''
+
+[[break]]
+name = "Stay There does not hear of the Boot's push"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+            jelly.Pushed(mob, clock);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the Boot does not hear of Stay There's push"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+            if (push.Moves)
+                Pushed(mob, now);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a push that moves nothing sets the clock"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+            if (push.Moves)
+                Pushed(mob, now);
+'''
+new = '''
+            Pushed(mob, now);
+'''
+
+[[break]]
+name = "the Boot's push that moves nothing sets the clock"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+ || !push.Moves)'''
+new = '''
+)'''
+
+[[break]]
+name = "the push puts jelly on"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+jelly.Pushed(mob, clock);'''
+new = '''
+{
+                jelly.Pushed(mob, clock);
+                jelly.Hit(world, mob, it, clock);
+            }'''
+
+[[break]]
+name = "it pushes as far as Stay There"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+?.AtMost(OtherBoot.Pushes)'''
+new = '''
+'''
+
+[[break]]
+name = "over the middle it pushes always to the right"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+? !kick.FacesLeft :'''
+new = '''
+? true :'''
+
+[[break]]
+name = "it pushes one in a jar"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+IsCaught(mob) || taken'''
+new = '''
+taken'''
+
+[[break]]
+name = "it pushes one that is Stuck"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+ || it.IsStuck(clock)'''
+new = '''
+'''
+
+[[break]]
+name = "it pushes one that spins"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+it.Act == MobAct.Spins || '''
+new = '''
+'''
+
+[[break]]
+name = "it pushes one that builds itself up"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+|| it.Act == MobAct.BuildsUp '''
+new = '''
+'''
+
+[[break]]
+name = "nine kicks make it larger still"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+Most = 8'''
+new = '''
+Most = 9'''
+
+[[break]]
+name = "it waits longer"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+Quiet = 0.60'''
+new = '''
+Quiet = 0.65'''
+
+[[break]]
+name = "it falls longer"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+Falls = 0.20'''
+new = '''
+Falls = 0.25'''
+
+[[break]]
+name = "it starts higher"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+High = 4'''
+new = '''
+High = 5'''
+
+[[break]]
+name = "the first kick makes it wider"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+WidthOf(int count) => 2 +'''
+new = '''
+WidthOf(int count) => 2.5f +'''
+
+[[break]]
+name = "another weapon casts it too"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+kick.Held == ItemKind.OtherBoot && kick.Weapon == ItemKind.OtherBoot;'''
+new = '''
+true;'''
+
+[[break]]
+name = "the toe goes into a Block"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+met is CellHit hit ? Math.Max(0, hit.Along * Reach - Short) : Reach'''
+new = '''
+Reach'''
+
+[[break]]
+name = "a Platform stops the toe on its way up"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+platformsStop: y < 0'''
+new = '''
+platformsStop: y != 0'''
+
+[[break]]
+name = "no Platform stops the toe"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+platformsStop: y < 0'''
+new = '''
+platformsStop: false'''
+
+[[break]]
+name = "a shadow hangs in a Block"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+            if (cells.IsInside(toeX, toeY))
+                return null;
+'''
+new = '''
+'''
+
+[[break]]
+name = "the sole goes through a wall to its left"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+left = cells.Side(toeX, toeY, -half)'''
+new = '''
+left = toeX - half'''
+
+[[break]]
+name = "the sole goes through a wall to its right"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+right = cells.Side(toeX, toeY, half)'''
+new = '''
+right = toeX + half'''
+
+[[break]]
+name = "it lands on the lowest floor"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+landing = Math.Max(landing, cells.Floor(column, from, to, toeY));'''
+new = '''
+landing = Math.Max(toeY - High, cells.Floor(column, from, to, toeY));'''
+
+[[break]]
+name = "no ceiling shortens it"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+top = Math.Min(top, cells.Ceiling(column, from, to, toeY, top));'''
+new = '''
+top = Math.Min(top, float.PositiveInfinity);'''
+
+[[break]]
+name = "a Platform is a ceiling"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+shape != BlockShape.Platform
+                        && row'''
+new = '''
+row >= 0
+                        && row'''
+
+[[break]]
+name = "a shut door is air for the shadow"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+ || objects.IsShutDoor(spot))'''
+new = '''
+)'''
+
+[[break]]
+name = "a half Block is a whole one"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+BlockShape.Half => 0.5f,'''
+new = '''
+BlockShape.Half => 1,'''
+
+[[break]]
+name = "of a slope the lowest part counts"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+row + Math.Max(Upper(shape, from), Upper(shape, to))'''
+new = '''
+row + Math.Min(Upper(shape, from), Upper(shape, to))'''
+
+[[break]]
+name = "hits count too"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            if (boot)
+                answer ='''
+new = '''
+            if (boot)
+                CastsShadow(own.Value);
+            if (boot)
+                answer ='''
+
+[[break]]
+name = "the ninth kick leaves the place unchanged"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+            (one.ToeX, one.ToeY) = OtherBoot.Toe(world, objects, kick);'''
+new = '''
+            if (!(one.Boots.Waiting is BootShadow full && full.Count == OtherBoot.Most))
+                (one.ToeX, one.ToeY) = OtherBoot.Toe(world, objects, kick);'''
+
+[[break]]
+name = "a kick at exactly 0.60 s still counts for the old one"
+file = "game/Assets/Lantern/Rules/Boots.cs"
+old = '''
+now >= leaves.Leaves - Same'''
+new = '''
+now > leaves.Leaves + Same'''
+
+[[break]]
+name = "it counts from the time that the PC says"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+kick.Use, count, clock + OtherBoot.Quiet)'''
+new = '''
+kick.Use, count, kick.Time + OtherBoot.Quiet)'''
+
+[[break]]
+name = "the fall begins at the tick"
+file = "game/Assets/Lantern/Rules/Boots.cs"
+old = '''
+                falling = waiting;'''
+new = '''
+                falling = new BootShadow(leaves.Use, leaves.Count, leaves.Left, leaves.Right, leaves.Top, leaves.Landing, now);'''
+
+[[break]]
+name = "a boot that is down stays"
+file = "game/Assets/Lantern/Rules/Boots.cs"
+old = '''
+            if (falling is BootShadow falls && now >= falls.Leaves + OtherBoot.Falls - Same)
+                falling = null;
+'''
+new = '''
+'''
+
+[[break]]
+name = "a new shadow takes the falling boot away"
+file = "game/Assets/Lantern/Rules/Boots.cs"
+old = '''
+shadow(count), before.Falling)'''
+new = '''
+shadow(count), null)'''
+
+[[break]]
+name = "a shadow does not heed what is built under it"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+OtherBoot.Shadow(world, objects, one.ToeX, one.ToeY, waits.Use, waits.Count, waits.Leaves)'''
+new = '''
+waits'''
+
+[[break]]
+name = "the last kick is left out of an empty message"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+writer.Write(boots.LastUse);'''
+new = '''
+writer.Write(boots.AreNone ? 0 : boots.LastUse);'''
+
+[[break]]
+name = "it is told in every tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+one.IsNews |= !one.Boots.Equals(before);'''
+new = '''
+one.IsNews = true;'''
+
+[[break]]
+name = "it is told only at a kick"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+one.IsNews |= !one.Boots.Equals(before);'''
+new = '''
+one.IsNews |= false;'''
+
+[[break]]
+name = "whoever comes later sees none"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            TellAllBoots(guest);
+'''
+new = '''
+'''
+
+[[break]]
+name = "it stays after a fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            EndBoots(player);
+'''
+new = '''
+'''
+
+[[break]]
+name = "the end by a fall is told to nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+            one.Boots = new Boots(one.Boots.LastUse, null, null);
+            one.IsNews = true;'''
+new = '''
+            one.Boots = new Boots(one.Boots.LastUse, null, null);'''
+
+[[break]]
+name = "it stays after its player has left"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            kickers.Remove(player);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a PC keeps the boots of whoever left"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = '''
+                    boots.Remove(gone);
+'''
+new = '''
+'''
+
+[[break]]
+name = "its own PC waits for the Host"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = '''
+            GuessBoot(blow);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a refused kick stays on its own PC"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = '''
+bootGuesses.RemoveAll(kick => kick.Use == number);'''
+new = '''
+bootGuesses.RemoveAll(kick => false);'''
+
+[[break]]
+name = "a refused kick takes the newer ones along"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = '''
+bootGuesses.RemoveAll(kick => kick.Use == number);'''
+new = '''
+bootGuesses.Clear();'''
+
+[[break]]
+name = "an answered kick counts twice on its own PC"
+file = "game/Assets/Lantern/Rules/WorldGuest.Boot.cs"
+old = '''
+kick.Use <= all.LastUse'''
+new = '''
+kick.Use < all.LastUse'''
+
+[[break]]
+name = "an answer takes the newer kicks along"
+file = "game/Assets/Lantern/Rules/WorldGuest.Boot.cs"
+old = '''
+bootGuesses.RemoveAll(kick => kick.Use <= all.LastUse);'''
+new = '''
+bootGuesses.Clear();'''
+
+[[break]]
+name = "a boot of no kicks is believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+count == 0 || !(left'''
+new = '''
+!(left'''
+
+[[break]]
+name = "a boot with its sides the wrong way round is believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+left <= right && right - left <='''
+new = '''
+right - left <='''
+
+[[break]]
+name = "a boot that is too wide is believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+left <= right && right - left <= OtherBoot.WidthOf(count) + More'''
+new = '''
+left <= right'''
+
+[[break]]
+name = "a boot that falls upwards is believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+landing <= top && top - landing'''
+new = '''
+top - landing'''
+
+[[break]]
+name = "a boot that falls too far is believed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '''
+landing <= top && top - landing <= OtherBoot.High + More'''
+new = '''
+landing <= top'''

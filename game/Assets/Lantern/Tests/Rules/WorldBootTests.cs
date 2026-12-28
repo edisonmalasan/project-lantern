@@ -507,7 +507,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ARefusedKickAndAHitDoNothingForTheBootsShadow()
         {
-            Pc reed = Kicker(false), friend = Joined(2, 158.5f);
+            Pc reed = Kicker(false), friend = Joined(2, 158.5f, Armed());
             int mob = Dummy(162), other = Dummy(162.2f);
             Fight(0.5);
             var refused = RefusedOf(reed);
@@ -540,6 +540,22 @@ namespace Lantern.Tests.Rules
             Fight(0.3);
             Assert.IsTrue(host.BootsOf(2).AreNone);
             Assert.IsTrue(friend.Guest.BootsOf(2, now).AreNone);
+        }
+
+        [Test]
+        public void ARefusedKickTakesOnlyItsOwnGuessOfTheBootAway()
+        {
+            Pc reed = Kicker(false);
+            Fight(0.5);
+            var refused = RefusedOf(reed);
+            var far = new Blow(1, ++lastUse, Boot, Boot, reed.Body.X + 20, reed.Body.Y, 1, 0, now);
+            reed.Guest.Use(far, reed.Body);
+            Fight(0.04);
+            Blow good = Kicks(reed);
+            var seen = new List<(int, int)>();
+            Fight(0.4, () => seen.Add((reed.Guest.BootsOf(1, now).Waiting.Value.Use, reed.Guest.BootsOf(1, now).Waiting.Value.Count)));
+            CollectionAssert.AreEqual(new[] { (good.Use, 2), (good.Use, 1) }, seen.Distinct());
+            Assert.AreEqual(far.Use, refused.Single().Item2);
         }
 
         [Test]
