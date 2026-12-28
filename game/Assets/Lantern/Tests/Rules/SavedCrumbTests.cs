@@ -27,9 +27,10 @@ namespace Lantern.Tests.Rules
         {
             get
             {
-                byte[] shop = new WorldShop().Pack(), traps = new WorldTraps().Pack();
+                byte[] shop = new WorldShop().Pack(), traps = new WorldTraps().Pack(), quests = new WorldQuests().Pack();
                 return new byte[4].Concat(BitConverter.GetBytes(shop.Length)).Concat(shop)
-                    .Concat(BitConverter.GetBytes(traps.Length)).Concat(traps).ToArray();
+                    .Concat(BitConverter.GetBytes(traps.Length)).Concat(traps)
+                    .Concat(BitConverter.GetBytes(quests.Length)).Concat(quests).ToArray();
             }
         }
 
@@ -42,7 +43,7 @@ namespace Lantern.Tests.Rules
         }
 
         // Before the new section. Only the Plan knows where the pocket was.
-        private static SavedWorld Older(bool figure = false, bool ground = true, bool find = true, Spot? home = null, bool twice = false)
+        private static SavedWorld Older(bool figure = false, bool ground = true, bool find = true, Spot? home = null, bool twice = false, bool peg = false)
         {
             var saved = new SavedWorld(Id, "Crumb", new World(12, 16));
             var plan = new WorldPlan { Surface = new int[12], LayerBorder = new int[12],
@@ -53,6 +54,11 @@ namespace Lantern.Tests.Rules
             if (ground)
                 for (int x = 0; x < 12; x++)
                     saved.World[new Spot(x, 1)] = new Block(BlockKind.Stone);
+            if (peg)
+            {
+                plan.Finds.Add(new Find(FindKind.Peg, new Spot(8, 2)));
+                saved.Objects.Put(new WorldObject(ObjectKind.Peg, new Spot(8, 2)));
+            }
             if (figure)
                 saved.Objects.Put(new WorldObject(ObjectKind.Crumb, Pocket));
             else
@@ -409,6 +415,82 @@ namespace Lantern.Tests.Rules
             Assert.Throws<SaveRefusedException>(() => Open(FileOf(saved)));
         }
 
+        [Test]
+        public void PegIsAddedToOlderListsWithoutLosingCrumbOrAChest([Values(10, 11, 12, 15, 16)] int version)
+        {
+            var home = new Spot(3, 2);
+            SavedWorld saved = Older(figure: true, peg: true, home: version >= 15 ? home : (Spot?)null);
+            var peg = new Spot(8, 2);
+            void Stopped(SavedWorld it)
+            {
+                ResidentState state = it.Residents.All[ResidentKind.Peg];
+                Assert.AreEqual((ResidentAct.Stopped, peg), (state.Act, state.Feet));
+                Assert.AreEqual((false, false, (Spot?)null), (it.Quests.BunDone, it.Quests.DoorDone, it.Quests.Mark));
+            }
+            Stopped(saved);
+            if (version == 10)
+                return;
+            var host = new WorldHost(saved);
+            if (version < 15)
+            {
+                var body = new Body(5, 3, 1, 2);
+                WorldGuest pc = host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Reed", Bag.ToStartWith()), body);
+                pc.Hold(ThreadEnd.OnObject(Pocket), body);
+                host.Tick(0.5);
+                host.Disconnect(1);
+            }
+            byte[] file = FileOf(saved).SkipLast(4 + NothingBought.Length + saved.Residents.Pack().Length + 4).ToArray();
+            file[5] = (byte)version;
+            byte[] baker = saved.Residents.Pack().Take(7).ToArray();
+            baker[0] = 1;
+            baker[2] = version >= 15 ? (byte)ResidentAct.Housed : (byte)(0x80 | (int)ResidentAct.ToLamp);
+            var list = file.Concat(BitConverter.GetBytes(baker.Length)).Concat(baker);
+            var owner = Guid.NewGuid();
+            var key = Guid.NewGuid();
+            if (version == 12)
+            {
+                byte[] chest = new Chest().Pack();
+                list = list.Concat(BitConverter.GetBytes(1)).Concat(key.ToByteArray()).Concat(owner.ToByteArray())
+                    .Concat(BitConverter.GetBytes(4)).Concat(BitConverter.GetBytes(2)).Concat(BitConverter.GetBytes(2.5))
+                    .Concat(BitConverter.GetBytes(18)).Concat(BitConverter.GetBytes(chest.Length)).Concat(chest);
+            }
+            if (version >= 15)
+                list = list.Concat(NothingBought.SkipLast(4 + saved.Quests.Pack().Length));
+            SavedWorld read = Open(Closed(list.ToArray()));
+            Stopped(read);
+            CollectionAssert.AreEqual(baker.Skip(1), read.Residents.Pack().Skip(1).Take(6));
+            if (version >= 15)
+                Assert.AreEqual(home, read.Rooms.HomeOf(ResidentKind.Crumb));
+            if (version == 12)
+            {
+                WorldGuest pc = new WorldHost(read).JoinHere(2, new SavedCharacter(owner, "Wick", Bag.ToStartWith()),
+                    new Body(4.5f, 3, 1, 2));
+                Assert.AreEqual(new Spot(4, 2), pc.PersonalChests[key]);
+            }
+        }
+
+        [Test]
+        public void ANewListMustHaveExactlyOnePegAtTheRightPlace()
+        {
+            SavedWorld saved = Older(true, peg: true);
+            byte[] file = FileOf(saved).SkipLast(4 + NothingBought.Length + saved.Residents.Pack().Length + 4).ToArray();
+            byte[] both = saved.Residents.Pack();
+            byte[] With(byte[] records) => Closed(file.Concat(BitConverter.GetBytes(records.Length)).Concat(records)
+                .Concat(NothingBought).ToArray());
+            Assert.AreEqual(2, Open(With(both)).Residents.All.Count);
+            byte[] twice = both.Concat(both.Skip(7)).ToArray();
+            twice[0] = 3;
+            byte[] missing = both.Take(7).ToArray();
+            missing[0] = 1;
+            Assert.Throws<SaveRefusedException>(() => Open(With(twice)));
+            Assert.Throws<SaveRefusedException>(() => Open(With(missing)));
+            foreach (int x in new[] { 9, 12 })
+            {
+                both[9] = (byte)x;
+                Assert.Throws<SaveRefusedException>(() => Open(With(both)));
+            }
+        }
+
         // GitHub run 51795277107, with the final version byte (11) and its check number.
         private const string FirstBaker = "TE5UTgELBQCSysVx8agsS4MQaZzP2SigAgAAAAAAAAAAYA+afmLfCAVDcnVtYgAAAAAAAAAADAAQAGIAAAABDAAQAAAAAABiQAKMWAATEsAizYiknWFUHjMEBnv4YLp4VGQkhQBy+hxlj4bAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIADa8QgAA0SYjNQAAAAABAAAAAAAAAA0AAABPAQEAGwUCAgD0V0jwAQAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAsAAAABAAAAAQAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAOBQAAAAIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAA4AAABGAQAAAAAAAAAAKMQDTAoAAABMAQAAAAB+IaoUCgAAAFcBAAAAAMVo/oAAAAAAAAAAAAAAAAgAAABWAQAAePAKZAAAAAAHAAAAUgEA1EU61wcAAAABAQEFAAIAUsI09g==";
 
@@ -431,7 +513,7 @@ namespace Lantern.Tests.Rules
 
             SavedWorld saved = Open(With(entry));
             Assert.AreEqual(0, saved.Shop.Bought(owner, ItemKind.RestPotion, 0), "There was no shop yet.");
-            Assert.AreEqual(15, FileOf(saved)[5]);
+            Assert.AreEqual(17, FileOf(saved)[5]);
             var host = new WorldHost(Open(FileOf(saved)));
             var body = new Body(4.5f, 3, 1, 2);
             var wick = new SavedCharacter(owner, "Wick", Bag.ToStartWith());
@@ -465,7 +547,7 @@ namespace Lantern.Tests.Rules
             SavedWorld saved = Open(first);
             Assert.AreEqual(Pocket, saved.Residents.Crumb.Value.Feet);
             byte[] rewritten = FileOf(saved);
-            Assert.AreEqual(15, rewritten[5]);
+            Assert.AreEqual(17, rewritten[5]);
             Assert.AreEqual(NothingBought, rewritten.SkipLast(4).TakeLast(NothingBought.Length), "No personal chests and an empty shop before the check number");
             Assert.AreEqual(FileOf(Older(true)).Skip(40).SkipLast(4), FileOf(saved).Skip(40).SkipLast(4));
         }
