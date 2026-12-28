@@ -169,7 +169,9 @@ namespace Lantern.Rules
         HouseLamp = 161,
         TurnipLamp = 162,
         ConeLamp = 163,
-        ShadeLamp = 164
+        ShadeLamp = 164,
+        // 165 and 166 are given out as well.
+        BrewingShelf = 167
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>

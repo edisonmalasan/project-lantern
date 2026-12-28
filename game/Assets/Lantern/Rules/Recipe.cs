@@ -57,6 +57,12 @@ namespace Lantern.Rules
         public bool GrowsItsStation => Makes.Count == 1 && ObjectType.Of(Makes[0].Kind) is ObjectType made
             && made.GrownFrom != ObjectKind.None && ObjectType.Of(made.GrownFrom).Item == Station;
 
+        /// <summary>
+        /// Brewed on a Brewing Shelf: it takes time, and what it makes waits on the Shelf. Ordinary crafting never does
+        /// it, and it is not on that page.
+        /// </summary>
+        public bool IsBatch => false;
+
         private const ItemKind Hand = ItemKind.None, Bench = ItemKind.Workbench, Forge = ItemKind.Forge2,
             GreatForge = ItemKind.Forge3;
 

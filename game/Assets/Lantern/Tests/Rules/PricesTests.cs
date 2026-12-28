@@ -30,7 +30,7 @@ namespace Lantern.Tests.Rules
                 ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell, ItemKind.ParasolHat }),
             (11, new[] { ItemKind.Forge2 }),
             (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
-            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),
+            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp, ItemKind.BrewingShelf }),
             (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),
             (6, new[] { ItemKind.Chest, ItemKind.RestPotion }),
             (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost, ItemKind.Stamp,
@@ -180,7 +180,15 @@ namespace Lantern.Tests.Rules
         [Test]
         public void MakingNeverEarnsMoreThanSellingWhatItIsMadeOf()
         {
-            foreach (Recipe recipe in Recipe.All.Where(recipe => recipe.UpgradesTo == 0))
+            // The Producer's one named exception (3I.1): Rest at the Brewing Shelf. It takes a minute or a Light, and
+            // BrewingShelfTests holds that nobody can buy what goes into it for less. No other brewing is excused.
+            Recipe rest = Recipe.All.Single(recipe => recipe.Station == ItemKind.BrewingShelf && recipe.Makes.Any(made => made.Kind == ItemKind.RestPotion));
+            Assert.AreEqual("1 x Glowbud, 2 x Glass, 2 x Lampcap", string.Join(", ", rest.Needs.Select(need => need.ToString()).OrderBy(need => need, StringComparer.Ordinal)));
+            Assert.AreEqual("2 x RestPotion", string.Join(", ", rest.Makes));
+            Assert.AreEqual((6, 12), (Brings(rest.Needs), Brings(rest.Makes)));
+            Assert.AreEqual((true, 60.0, 1), (rest.IsBatch, Brewing.Seconds, Brewing.LightToFinish));
+
+            foreach (Recipe recipe in Recipe.All.Where(recipe => recipe.UpgradesTo == 0 && recipe != rest))
                 Assert.LessOrEqual(Brings(recipe.Makes), Brings(recipe.Needs), recipe.Makes[0].ToString());
             foreach (Recipe recipe in Recipe.All.Where(recipe => recipe.UpgradesTo > 0))
                 foreach (ItemKind weapon in Kinds.Where(kind => Item.Of(kind).Group == ItemGroup.Weapon
@@ -188,6 +196,11 @@ namespace Lantern.Tests.Rules
                     Assert.LessOrEqual(Prices.Pays(new Thing(weapon, recipe.UpgradesTo)).Coins,
                         Prices.Pays(weapon).Coins + Brings(recipe.Needs), weapon.ToString());
         }
+
+        [Test]
+        public void ABrewingShelfPaysHalfOfWhatWentIntoIt() => Assert.AreEqual(
+            Brings(Recipe.All.Single(recipe => recipe.Makes.Any(made => made.Kind == ItemKind.BrewingShelf)).Needs) / 2,
+            Prices.Pays(ItemKind.BrewingShelf).Coins);
 
         [Test]
         public void LampsBringLessThanWhatTheyAreMadeOf()

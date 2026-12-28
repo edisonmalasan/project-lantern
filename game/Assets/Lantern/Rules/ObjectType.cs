@@ -68,7 +68,10 @@ namespace Lantern.Rules
         Forge3 = 40,
         TurnipLamp = 41,
         ConeLamp = 42,
-        ShadeLamp = 43
+        ShadeLamp = 43,
+        // 44 is given out as well.
+        /// <summary>One batch for the whole World is brewed on it.</summary>
+        BrewingShelf = 45
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>

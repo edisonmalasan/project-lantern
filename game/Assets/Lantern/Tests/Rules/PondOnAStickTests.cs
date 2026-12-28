@@ -86,7 +86,7 @@ namespace Lantern.Tests.Rules
             ["table"] = new object[] { ObjectKind.Table },
             ["chair"] = new object[] { ObjectKind.Chair },
             ["chest"] = new object[] { ObjectKind.Chest },
-            ["workbench"] = new object[] { ObjectKind.Workbench },
+            ["workbench"] = new object[] { ObjectKind.Workbench, ObjectKind.BrewingShelf },
             ["bed"] = new object[] { ObjectKind.Bed },
             ["old bed"] = new object[] { ObjectKind.OldBed },
             ["a tree"] = new object[] { ObjectKind.Tree, ObjectKind.AppleTree, ObjectKind.Fir, ObjectKind.Palm },

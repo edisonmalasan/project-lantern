@@ -97,7 +97,7 @@ namespace Lantern.Tests.Rules
         {
             ItemKind[] all = Kinds(ItemKind.Hook, ItemKind.LampPost, ItemKind.PearlLamp, ItemKind.SnipperAxe, ItemKind.SnipperHammer,
                 WhatFor.Stronger, ItemKind.BellPick, ItemKind.DinnerBell, ItemKind.LamplighterCage, ItemKind.LamplighterCoat,
-                ItemKind.LamplighterBoots, ItemKind.Forge3, ItemKind.Conker);
+                ItemKind.LamplighterBoots, ItemKind.Forge3, ItemKind.Conker, ItemKind.BrewingShelf);
 
             WhatFor card = Card(ItemKind.BrassBar, Who(Kinds(ItemKind.BrassBar)));
             CollectionAssert.AreEqual(all, card.Makes);
@@ -167,10 +167,10 @@ namespace Lantern.Tests.Rules
         {
             WhatFor card = Card(ItemKind.LeadPipe, Who(Kinds()));
             CollectionAssert.IsEmpty(card.Makes);
-            Assert.AreEqual(3, card.Unknown, "lamp post, Popper and the Downpipe");
+            Assert.AreEqual(4, card.Unknown, "lamp post, Popper, Brewing Shelf and the Downpipe");
 
             card = Card(ItemKind.LeadPipe, Who(Kinds(ItemKind.BrassBar)));
-            CollectionAssert.AreEqual(Kinds(ItemKind.LampPost), card.Makes);
+            CollectionAssert.AreEqual(Kinds(ItemKind.LampPost, ItemKind.BrewingShelf), card.Makes);
             Assert.AreEqual(2, card.Unknown, "the Popper and the Downpipe");
         }
 
@@ -304,6 +304,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatGoesIntoABatchSaysSoAndRestSaysThatItIsBrewed()
+        {
+            foreach (ItemKind plant in Kinds(ItemKind.Lampcap, ItemKind.Glowbud))
+                CollectionAssert.AreEqual(Kinds(ItemKind.RestPotion), Card(plant, Who(Kinds(plant))).Makes, plant.ToString());
+            CollectionAssert.AreEqual(Kinds(ItemKind.PearlLamp, ItemKind.GlassWall, ItemKind.BrewingShelf, ItemKind.RestPotion),
+                Card(ItemKind.Glass, Who(Kinds(ItemKind.Glass))).Makes);
+
+            WhatFor rest = Card(ItemKind.RestPotion, Who(Kinds(ItemKind.Glowbud)));
+            CollectionAssert.AreEqual(new[] { Source.Sold(ResidentKind.Crumb, 30), Source.Made(ItemKind.BrewingShelf) }, rest.From);
+            Assert.AreEqual((6, 0), (rest.CrumbPays, rest.Unknown));
+            Assert.AreEqual(1, Card(ItemKind.RestPotion, Who(Kinds())).Unknown, "that it can be brewed");
+        }
+
+        [Test]
         public void ItIsMadeAnewWhenTheyKnowMore()
         {
             SavedCharacter who = new SavedCharacter(Id, "Wren", new Bag());
@@ -311,8 +325,8 @@ namespace Lantern.Tests.Rules
             who.Follow(Who(Kinds(ItemKind.LeadPipe), new[] { MobKind.Downpipe }).Pack());
             WhatFor after = Card(ItemKind.LeadPipe, who);
 
-            Assert.AreEqual((0, 3), (before.Makes.Count, before.Unknown));
-            Assert.AreEqual((2, 0), (after.Makes.Count, after.Unknown));
+            Assert.AreEqual((0, 4), (before.Makes.Count, before.Unknown));
+            Assert.AreEqual((3, 0), (after.Makes.Count, after.Unknown));
         }
 
         [Test]

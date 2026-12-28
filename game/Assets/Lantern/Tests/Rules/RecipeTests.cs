@@ -18,7 +18,7 @@ namespace Lantern.Tests.Rules
         // What the game has already of step 2.
         private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots",
             "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall", "Conker", "Cold Nose", "Long Sting",
-            "Turnip lamp", "Hard Head", "Cone lamp", "Shade lamp", "Thumb Skates", "Parasol Hat" };
+            "Turnip lamp", "Hard Head", "Cone lamp", "Shade lamp", "Thumb Skates", "Parasol Hat", "Brewing Shelf", "Rest potion" };
 
         // The sheet gives one recipe for every piece of House furniture.
         private static readonly string[] House = { "House door", "House table", "House chair", "House bed", "House chest", "House lamp" };
@@ -93,7 +93,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatARecipeMakesHasItsStage()
         {
-            foreach (Recipe recipe in Recipe.All)
+            // The only exception: Crumb sells the Rest potion from the beginning, and brewing it comes later.
+            Recipe rest = Recipe.All.Single(recipe => recipe.Station == ItemKind.BrewingShelf && recipe.Makes.Any(made => made.Kind == ItemKind.RestPotion));
+            Assert.AreEqual((2, 1), (rest.Stage, Item.Of(ItemKind.RestPotion).Stage));
+            foreach (Recipe recipe in Recipe.All.Where(recipe => recipe != rest))
                 foreach (ItemCount made in recipe.Makes)
                     Assert.AreEqual(recipe.Stage, Item.Of(made.Kind).Stage, made.Kind.ToString());
         }
@@ -106,7 +109,7 @@ namespace Lantern.Tests.Rules
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
                 + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
                 + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker HouseDoor HouseTable HouseChair HouseBed HouseChest HouseLamp "
-                + "ColdNose LongSting TurnipLamp HardHead ConeLamp ShadeLamp ThumbSkates ParasolHat",
+                + "ColdNose LongSting TurnipLamp HardHead ConeLamp ShadeLamp ThumbSkates ParasolHat BrewingShelf RestPotion",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);
@@ -124,7 +127,7 @@ namespace Lantern.Tests.Rules
         {
             CollectionAssert.AreEquivalent(
                 new[] { "Lamp", "Workbench", "Chest", "Door", "Table", "Chair", "Bed", "Practice dummy", "Forge 2", "Hook",
-                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree", "Forge 3", "Turnip lamp", "Cone lamp", "Shade lamp" }.Concat(House),
+                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree", "Forge 3", "Turnip lamp", "Cone lamp", "Shade lamp", "Brewing Shelf" }.Concat(House),
                 Items().Where(item => item.PlacesObject).Select(item => item.Name));
             foreach (Item item in Items())
             {

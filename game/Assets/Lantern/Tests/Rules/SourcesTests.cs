@@ -148,8 +148,13 @@ namespace Lantern.Tests.Rules
 
         [Test]
         public void RestPotionHasNoStepThreeChestRowYet() => CollectionAssert.AreEqual(
-            new[] { Source.Sold(ResidentKind.Crumb, 30) },
+            new[] { Source.Sold(ResidentKind.Crumb, 30), Source.Made(ItemKind.BrewingShelf) },
             Sources.Of(ItemKind.RestPotion));
+
+        [Test]
+        public void ABrewingShelfIsMadeAtTheWorkbench() => CollectionAssert.AreEqual(
+            new[] { Source.Made(ItemKind.Workbench) },
+            Sources.Of(ItemKind.BrewingShelf));
 
         [Test]
         public void Stone() => CollectionAssert.AreEqual(
