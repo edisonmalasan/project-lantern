@@ -1,0 +1,141 @@
+using System;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    public sealed class SmallRoadTests
+    {
+        private MadeWorld made, turned;
+
+        private static MadeWorld Make(bool mirror)
+        {
+            WorldRecipe recipe = WorldRecipe.Small;
+            recipe.MirrorSmall = mirror;
+            MadeWorld result = WorldMaker.Make(1, recipe);
+            Assert.IsEmpty(result.Faults, string.Join("\n", result.Faults));
+            Assert.NotNull(result.World, string.Join("\n", result.Failures.Take(3)));
+            return result;
+        }
+
+        [OneTimeSetUp]
+        public void BothSides()
+        {
+            made = Make(false);
+            turned = Make(true);
+        }
+
+        [Test]
+        public void ARejectedPlanCostsNoWorld()
+        {
+            Assert.IsNull(SmallPlan.Draw(1, 0, false, out string why));
+            Assert.That(made.Failures[0], Does.Contain(why));
+            Assert.AreEqual(1, made.Plan.Attempt);
+            Assert.AreEqual(1, made.WorldsBuilt);
+            Assert.AreEqual(1, turned.WorldsBuilt);
+            Assert.AreEqual(made.Plan.Small.Start, made.Plan.Start);
+            Assert.AreEqual(turned.Plan.Small.Start, turned.Plan.Start);
+            Assert.IsFalse(made.Plan.Small.Mirrored);
+            Assert.IsTrue(turned.Plan.Small.Mirrored);
+        }
+
+        [TestCase(350, 351, 356, 357)]
+        [TestCase(250, 251, 256, 257)]
+        [TestCase(140, 141, 146, 147)]
+        [TestCase(56, 57, 62, 63)]
+        [TestCase(228, 229, 234, 235)]
+        public void FeetAreOneAboveTheFloor(int floor, int feet, int last, int ceiling)
+        {
+            int centre = floor == 228 ? 184 : 460;
+            for (int x = centre; x < centre + 3; x++)
+            {
+                Assert.AreEqual(BlockKind.Stone, made.World[new Spot(x, floor)].Kind);
+                for (int y = feet; y <= last; y++)
+                    Assert.AreEqual(BlockKind.None, made.World[new Spot(x, y)].Kind);
+                Assert.AreEqual(BlockKind.Stone, made.World[new Spot(x, ceiling)].Kind);
+            }
+        }
+
+        [Test]
+        public void FromTheFrameToTheLanding()
+        {
+            for (int x = 0; x < 2000; x++)
+                for (int y = 0; y < 2; y++)
+                    Assert.AreEqual(BlockKind.Frame, made.World[new Spot(x, y)].Kind);
+            Assert.AreEqual(BlockKind.HardStone, made.World[new Spot(901, 2)].Kind);
+            Assert.AreEqual(BlockKind.None, made.World[new Spot(901, 3)].Kind);
+            Assert.AreEqual(BlockShape.Platform, made.World[new Spot(901, 5)].Shape);
+            Assert.AreEqual(BlockKind.Stone, made.World[new Spot(1610, 399)].Kind);
+            Assert.AreEqual(BlockKind.None, made.World[new Spot(1610, 400)].Kind);
+            Assert.AreEqual(BlockShape.Platform, made.World[new Spot(1601, 399)].Shape);
+            Assert.AreEqual(420, made.World.LowestGround);
+            Assert.AreEqual(421, made.World.SkyFrom);
+        }
+
+        [Test]
+        public void TheOtherWorldIsTheFirstOneTurned()
+        {
+            Assert.AreEqual(made.Plan.Attempt, turned.Plan.Attempt);
+            CollectionAssert.AreEqual(made.Plan.LayerBorder.Reverse(), turned.Plan.LayerBorder);
+            CollectionAssert.AreEqual(made.Plan.Small.Places.Select(place => place.Mirrored().ToString()),
+                turned.Plan.Small.Places.Select(place => place.ToString()));
+            for (int y = 0; y < 600; y++)
+                for (int x = 0; x < 2000; x++)
+                    if (!made.World[new Spot(x, y)].Equals(turned.World[new Spot(1999 - x, y)]))
+                        Assert.Fail($"The Block at {x}, {y} did not turn.");
+        }
+
+        [Test]
+        public void EveryWayComesHomeOnBothSides()
+        {
+            foreach (MadeWorld side in new[] { made, turned })
+                Assert.IsEmpty(WorldCheck.Failures(side.World, side.Plan, WorldRecipe.Small));
+        }
+
+        [TestCase(1100, 280, 4, BlockKind.None, "S1", "shaft_1100")]
+        [TestCase(1100, 252, 1, BlockKind.Stone, "S1", "road_upper_caverns_east")]
+        [TestCase(1863, 351, 1, BlockKind.Stone, "S1", "road_street")]
+        [TestCase(1612, 400, 1, BlockKind.Stone, "S1", "big_green_rare_2_landing")]
+        [TestCase(942, 302, 1, BlockKind.None, "S3", "stitch_hall")]
+        [TestCase(186, 27, 1, BlockKind.None, "S3", "basin_1")]
+        [TestCase(635, 357, 1, BlockKind.Silt, "S4", "road_street")]
+        [TestCase(640, 356, 1, BlockKind.Stone, "S4", "road_street")]
+        public void TheCheckNamesTheBrokenPlace(int x, int y, int width, BlockKind kind, string check, string name)
+        {
+            var spots = Enumerable.Range(x, width).Select(i => new Spot(i, y)).ToArray();
+            var old = spots.Select(spot => made.World[spot]).ToArray();
+            try
+            {
+                foreach (Spot spot in spots)
+                    made.World[spot] = new Block(kind, wall: WallKind.Stone);
+                var errors = WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Small);
+                Assert.IsTrue(errors.Any(error => error.StartsWith(check) && error.Contains(name)), string.Join("\n", errors));
+            }
+            finally
+            {
+                for (int i = 0; i < spots.Length; i++)
+                    made.World[spots[i]] = old[i];
+            }
+        }
+
+        [Test]
+        public void WalkingNeedsAReturnAndCannotUseADash()
+        {
+            var world = new World(20, 12);
+            var area = new Area(2, 2, 16, 9);
+            for (int x = 2; x < 18; x++)
+                if (x < 6 || x > 11)
+                    world[new Spot(x, 2)] = new Block(BlockKind.Stone);
+            var from = new Spot(5, 3);
+            var to = new Spot(12, 3);
+            Assert.IsTrue(new Walker(world, Array.Empty<Find>()).From(from, false).ReachesAndReturns(to));
+            Assert.IsFalse(WorldCheck.OnFoot(world, area, from, to));
+            world[new Spot(6, 2)] = new Block(BlockKind.Stone);
+            world[new Spot(7, 2)] = new Block(BlockKind.Stone);
+            Assert.IsTrue(WorldCheck.OnFoot(world, area, from, to));
+            world[new Spot(12, 7)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            Assert.IsFalse(WorldCheck.OnFoot(world, area, new Spot(12, 8), to), "A fall of five is one-way.");
+        }
+    }
+}
