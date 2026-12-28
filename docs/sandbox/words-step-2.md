@@ -384,7 +384,7 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 | `for.pots` | Pots | |
 | `for.chests` | Chests you find | |
 | `for.rare` | {mob}, with luck | Rarer than 1 in 3 |
-| `for.stall` | The stall, Night of Lost Things: {number} tickets | After `for.crumb_sells`: The Other Boot, 10, and *Returned Post*, 15 from step 3 on |
+| `for.stall` | The stall, Night of Lost Things: {number} tickets | After `for.crumb_sells` and `for.peg_sells`: The Other Boot, 10, and *Returned Post*, 15 from step 3 on |
 | `for.start` | You had it from the start. | First tools, the first lamps |
 | `for.crumb_pays` | Crumb: {number} coins each | Row 3 |
 | `for.crumb_pays.one` | Crumb: 1 coin each | |
@@ -616,7 +616,7 @@ For [ticket 2R](ticket-night-of-lost-things.md). Checked against it on 2026-12-2
 | Key | Text | When |
 |---|---|---|
 | `for.stall_takes` | The stall, Night of Lost Things | Row 3, somebody wants it |
-| `for.pairs` | Night of Lost Things: bring twins together | Row 4, it comes from |
+| `for.pairs` | Night of Lost Things: bring twins together | Row 4, it comes from. The only line there |
 
 **Why the stall cannot open.** Under `night.no_stall_left`, `_right` or `_here`, for 10 seconds: the first of these that is true, with its second line. They come **with the warning, 60 seconds before the Dim**, while it can still be mended, and once more if it is still not free when the Dim begins. Then the night comes in a later Dim. So no line says "tonight", and none promises that it opens the very next time: there may be a second reason.
 

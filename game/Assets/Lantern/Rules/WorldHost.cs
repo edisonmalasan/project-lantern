@@ -389,6 +389,7 @@ namespace Lantern.Rules
             helperTrails.Remove(player);
             ForgetLoads(player);
             LetGoOfTakenBy(player);
+            kickers.Remove(player);
             RemoveBonesOf(player);
             RemoveRollersOf(player);
             RemoveConker(player);
@@ -449,6 +450,7 @@ namespace Lantern.Rules
             if (now > clock)
                 clock = now;
             LetGoOfTheLost();
+            StepBoots();
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)
                     guest.Still.Passes(passed, stands.X, stands.Y);
@@ -498,6 +500,7 @@ namespace Lantern.Rules
             StepTraps(passed);
             TendAdvice();
             StepNight(passed);
+            TellBoots();
             TellBossesHealth();
             TellWorn();
             TellDoors();

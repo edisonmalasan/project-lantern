@@ -8,14 +8,14 @@ namespace Lantern.Tests.Rules
 {
     /// <summary>
     /// The counter of the Night's stall, and when the Night opened (#98, slice 2R-5;
-    /// docs/sandbox/ticket-night-of-lost-things.md, sections 5 and 6). The stall sells something else than it will in play.
+    /// docs/sandbox/ticket-night-of-lost-things.md, sections 5 and 6), with The Other Boot on it
+    /// (2S-5, docs/sandbox/ticket-boot.md, section 6).
     /// </summary>
     public sealed class WorldStallTests
     {
         private const double Tick = 0.05;
-        private const int Ground = 190, Price = 10;
-        // It has a count of bad luck, as The Other Boot will.
-        private const ItemKind Sold = ItemKind.ReturnedPost;
+        private const int Ground = 190;
+        private const ItemKind Sold = ItemKind.OtherBoot;
         private static readonly DateTime Evening = new DateTime(2026, 12, 28, 21, 0, 0, DateTimeKind.Utc);
         private static readonly Area Plot = new Area(100, Ground, WorldNight.PlotWidth, WorldNight.PlotHeight);
 
@@ -49,10 +49,7 @@ namespace Lantern.Tests.Rules
             saved.Bosses.IsBeaten(Hush.Number);
         }
 
-        private void Hosts() => host = new WorldHost(saved, stallPlot: Plot)
-        {
-            StallStock = new[] { new StallGood(ItemKind.None, 5), new StallGood(Sold, Price), new StallGood(ItemKind.None, 15) }
-        };
+        private void Hosts() => host = new WorldHost(saved, stallPlot: Plot);
 
         private void Opens()
         {
@@ -244,9 +241,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.NotForSale, reed.Guest.BuyStall(ItemKind.None, reed.Body));
             Assert.AreEqual(Refusal.NotForSale, Buys(reed, ItemKind.LampOil));
             Has(reed, 0, 30);
-            // As it is until 2S: three places, and all are soon.
+            // The Outfit piece and the Odd Glove are soon.
             Assert.AreEqual(new[] { 5, 10, 15 }, Stall.Stock.Select(one => one.Tickets).ToArray());
-            Assert.IsFalse(Stall.Stock.Any(one => one.IsOnSale));
+            Assert.AreEqual(new[] { ItemKind.None, Sold, ItemKind.None }, Stall.Stock.Select(one => one.Kind).ToArray());
             Assert.AreSame(Stall.Stock, new WorldHost(saved, stallPlot: Plot).StallStock);
         }
 
@@ -255,7 +252,7 @@ namespace Lantern.Tests.Rules
         {
             Begins();
             Pc wick = JoinedHere(1, With(9)), reed = Joined(2, With(10));
-            Counter count = Counter.Mob(Sold), other = Counter.Mob(ItemKind.FeltSoles);
+            Counter count = Counter.Mob(Sold), other = Counter.Mob(ItemKind.ReturnedPost);
             foreach (Pc pc in pcs)
                 foreach (Counter one in new[] { count, count, other })
                     host.WhoIs(pc.Player).Finds.BadLuck.Happens(new Odds(0, 1), one, new Rolls(new Random(1).Next), 0);

@@ -74,7 +74,7 @@ namespace Lantern.Rules
         // rounded down, but candle wax and brass bars, which are materials; and never more than a fifth of its price,
         // rounded up, if somebody sells it: so the bed brings 12 and not 16.
         private static readonly Dictionary<ItemKind, Paid> pays = Table(
-            (108, new[] { ItemKind.ReturnedPost }),
+            (108, new[] { ItemKind.ReturnedPost, ItemKind.OtherBoot }),
             (72, new[] { ItemKind.StreetLamp, ItemKind.LowNote, ItemKind.GrumpyBox, ItemKind.PorchLight, ItemKind.ButtonMice,
                 ItemKind.SnowRoller, ItemKind.Icicle, ItemKind.ThighBone, ItemKind.CamelSpit }),
             (40, new[] { ItemKind.LamplighterCage }),

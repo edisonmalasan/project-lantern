@@ -151,7 +151,7 @@ namespace Lantern.Rules
         Stamp = 143,
         MapLetter = 144,
         ReturnedPost = 145,
-        // 146 is given out as well.
+        OtherBoot = 146,
         Forge3 = 147,
         ColdIronBar = 148,
         Chestnut = 149,
@@ -340,8 +340,7 @@ namespace Lantern.Rules
             new Item(ItemKind.Stamp, "Stamp", ItemGroup.Material, 3, Many),
             new Item(ItemKind.MapLetter, "Map letter", ItemGroup.Potion, 3, Some),
             new Item(ItemKind.ReturnedPost, "Returned Post", ItemGroup.Weapon, 3, Some),
-            // Not here yet: 146.
-            null,
+            new Item(ItemKind.OtherBoot, "The Other Boot", ItemGroup.Weapon, 3, Some),
             new Item(ItemKind.Forge3, "Forge 3", ItemGroup.Block, 3, Some, placesObject: true),
             new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many),
             new Item(ItemKind.Chestnut, "Chestnut", ItemGroup.Material, 1, Many),
@@ -375,7 +374,7 @@ namespace Lantern.Rules
                 or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
                 or ItemKind.HoldYourBreath or ItemKind.Icicle or ItemKind.ThighBone
-                or ItemKind.UnderGlass or ItemKind.WoodenHead or ItemKind.CamelSpit or ItemKind.ReturnedPost => Rarity.Chiming,
+                or ItemKind.UnderGlass or ItemKind.WoodenHead or ItemKind.CamelSpit or ItemKind.OtherBoot or ItemKind.ReturnedPost => Rarity.Chiming,
             ItemKind.BellPull => Rarity.Striking,
             _ => Rarity.Quiet
         };

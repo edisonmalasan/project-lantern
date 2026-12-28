@@ -11,7 +11,7 @@ namespace Lantern.Tests.Rules
     /// Boots and umbrellas that turn cross, what they do then, and calming them
     /// (#98, slice 2R-4; docs/sandbox/ticket-night-of-lost-things.md, section 4).
     /// </summary>
-    public sealed class WorldNightCrossTests
+    public sealed partial class WorldNightCrossTests
     {
         private const double Tick = 0.05;
         private const int Ground = 190;
@@ -93,7 +93,8 @@ namespace Lantern.Tests.Rules
 
         private void Hosts()
         {
-            host = new WorldHost(saved, stallPlot: Plot);
+            // No chance comes up unless a test says so.
+            host = new WorldHost(saved, stallPlot: Plot) { Rolls = Never };
             turns = new AttackTurns();
             host.PairScored += (pairs, goal, movers) => scored.Add((pairs, goal, movers.OrderBy(one => one).ToArray()));
         }
@@ -107,9 +108,9 @@ namespace Lantern.Tests.Rules
             return pc;
         }
 
-        private Pc Joined(int player, float at = 15)
+        private Pc Joined(int player, float at = 15, SavedCharacter character = null)
         {
-            var pc = new Pc { Player = player, Body = BodyAt(at), Character = new SavedCharacter(Guid.NewGuid(), $"Player{player}", Pockets()) };
+            var pc = new Pc { Player = player, Body = BodyAt(at), Character = character ?? new SavedCharacter(Guid.NewGuid(), $"Player{player}", Pockets()) };
             pc.ToHost = new PretendLine(100 + player, bytes => host.Hear(player, bytes));
             pc.ToGuest = new PretendLine(150 + player, bytes => pc.Guest.Hear(bytes));
             pc.Guest = new WorldGuest(pc.Character, bytes => pc.ToHost.Send(now, bytes));
