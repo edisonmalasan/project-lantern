@@ -120,8 +120,15 @@ namespace Lantern.Rules
             return best;
         }
 
-        private bool LampFree(ResidentKind who, Spot at) =>
-            !residents.All.Values.Any(other => other.Kind != who && other.Act == ResidentAct.Waiting && other.Feet == at);
+        private bool LampFree(ResidentKind who, Spot at)
+        {
+            // If two were set down together, the lower number keeps the place. A new arrival
+            // always yields to whoever is already waiting, regardless of their number.
+            ResidentState it = residents.All[who];
+            bool alreadyHere = it.Act == ResidentAct.Waiting && it.Feet == at;
+            return !residents.All.Values.Any(other => other.Kind != who && other.Act == ResidentAct.Waiting
+                && other.Feet == at && (!alreadyHere || other.Kind < who));
+        }
 
         private Stack<Spot> WayToLamp(ResidentKind who, ResidentWays ways)
         {
@@ -255,14 +262,6 @@ namespace Lantern.Rules
             void Decide()
             {
                 walk.ToStop = false;
-                // Already there. Look for a room from this place, even if another place has opened.
-                // If two were set down together, the first in Resident order has the first choice.
-                if (act == ResidentAct.Waiting && ResidentWays.Stands(world, at)
-                    && !residents.All.Values.Any(other => other.Kind < it.Kind && other.Act == ResidentAct.Waiting && other.Feet == at))
-                {
-                    walk.Way = Ways().To(at);
-                    return;
-                }
                 if (act == ResidentAct.Waiting || act == ResidentAct.Housed)
                     act = ResidentAct.ToLamp;
                 dropping = ResidentWays.Drops(world, at, dropping);
