@@ -29,6 +29,33 @@ namespace Lantern.Rules
         // What Held was before.
         private ThreadEnd heldBefore;
 
+        internal const double KnotSeconds = 0.5;
+        private (float X, float Y, double Until)? knot;
+        private double? batOpenedAt;
+
+        /// <summary>
+        /// For the owner's movement step at Host time. Continue the swing with its existing length and speed
+        /// about this point while it lasts. It is no hold, step or refill. Keep the release speed when it ends.
+        /// </summary>
+        public (float X, float Y)? KnotSwing(double now, Body player, in ThreadInput input)
+        {
+            if (knot is not { } point)
+                return null;
+            if (now >= point.Until - KnotSeconds && now < point.Until && input.Held && !input.Pressed
+                && !input.Jump && !input.Dash && !input.Off && !input.Unable && !input.Controlled
+                && character.Bag.IsWearing(ItemKind.SecondKnot)
+                && CellCast.First(World, player.X, player.Y, point.X, point.Y, 0, false, Ground, Objects) == null)
+                return (point.X, point.Y);
+            knot = null;
+            return null;
+        }
+
+        private void CheckKnot()
+        {
+            if (!character.Bag.IsWearing(ItemKind.SecondKnot))
+                knot = null;
+        }
+
         /// <summary>
         /// This blow with what the player's thread adds to it (ThreadMoves), as the Host will most likely have it. Show that
         /// one, and give it to Use. The speed is in Blocks a second; sinceLetGo: how long ago they let go, 0 while they hang.
@@ -39,9 +66,12 @@ namespace Lantern.Rules
             if (end.IsWake)
                 return blow;
             bool isLive = !Held.IsNothing;
+            // A late ending must not extend the Shot allowance. Blow.Time is on the Host's clock.
+            bool recent = batOpenedAt is double opened
+                ? blow.Time <= opened + ThreadMoves.Lately + 1e-6 : sinceLetGo <= ThreadMoves.Lately;
             return Weapon.Find(blow.Weapon) is Weapon weapon && weapon.Class != WeaponClass.Spark
                 ? ThreadMoves.Allowed(blow.On(end, movesX, movesY), weapon.Class, isLive,
-                    isLive || !end.IsNothing && sinceLetGo <= ThreadMoves.Lately)
+                    isLive || !end.IsNothing && recent)
                 : blow;
         }
 
@@ -79,6 +109,8 @@ namespace Lantern.Rules
             if (end.IsWake && WakeThread.Aim(World, player, end.Spot, Ground == null ? null : Ground.Has) == null)
                 return Refusal.HoldsNoThread;
             // First, for the Host's own player has the answer before Ask is over.
+            knot = null;
+            batOpenedAt = null;
             Held = end;
             heldNumber = NextNumber();
             if (end.IsWake)
@@ -90,6 +122,7 @@ namespace Lantern.Rules
         /// <summary>Lets go, whatever the reason: the button, a jump, a knockback. Nothing is sent if nothing is held.</summary>
         public void LetGo(Body player)
         {
+            knot = null;
             if (Held.IsNothing)
                 return;
             HoldNothing();
@@ -142,6 +175,7 @@ namespace Lantern.Rules
 
         private void HoldNothing()
         {
+            knot = null;
             if (!Held.IsNothing)
                 heldBefore = Held;
             Held = default;
@@ -177,8 +211,22 @@ namespace Lantern.Rules
             {
                 case MessageKind.Thread:
                 {
+                    (float X, float Y, double Until)? grant = null;
                     (int player, int number, ThreadEnd end, bool isCut) = Messages.ReadAll(reader, r =>
-                        (r.ReadInt32(), r.ReadInt32(), Messages.ReadThreadEnd(r), PackedRecord.ReadYesOrNo(r)));
+                    {
+                        int who = r.ReadInt32(), hold = r.ReadInt32();
+                        ThreadEnd tied = Messages.ReadThreadEnd(r);
+                        bool cut = PackedRecord.ReadYesOrNo(r);
+                        if (tied.IsNothing && PackedRecord.ReadYesOrNo(r))
+                        {
+                            float x = Messages.ReadNumber(r), y = Messages.ReadNumber(r);
+                            double until = Messages.ReadTime(r);
+                            if (cut || who != Player || x < 0 || x >= World.Width || y < 0 || y > World.Height || until < KnotSeconds)
+                                throw new InvalidDataException("Bad Second Knot.");
+                            grant = (x, y, until);
+                        }
+                        return (who, hold, tied, cut);
+                    });
                     bool isHeld = player == Player && IsHeld(number);
                     if (!end.IsNothing)
                     {
@@ -194,7 +242,17 @@ namespace Lantern.Rules
                         if (player == Player)
                             wakeAnswers.Remove(number);
                         if (isHeld)
-                            Lose(isCut ? ThreadLoss.Cut : ThreadLoss.Ended);
+                        {
+                            bool bat = Held.To == ThreadTo.Mob;
+                            HoldNothing();
+                            if (bat && grant is { } point && lives.TryGetValue(Player, out LifeNow life)
+                                && life.State == LifeState.Stands && character.Bag.IsWearing(ItemKind.SecondKnot))
+                            {
+                                batOpenedAt = point.Until - KnotSeconds;
+                                knot = point;
+                            }
+                            ThreadLost?.Invoke(isCut ? ThreadLoss.Cut : ThreadLoss.Ended);
+                        }
                         else if (player == Player && isCut)
                             wasCut = !Held.IsNothing;
                     }

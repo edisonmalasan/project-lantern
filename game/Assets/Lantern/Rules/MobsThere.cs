@@ -277,10 +277,10 @@ namespace Lantern.Rules
     public sealed class MobsThere
     {
         private readonly SortedDictionary<int, MobState> all = new SortedDictionary<int, MobState>();
-        private readonly Action<int> acted;
+        private readonly Action<int, (float X, float Y)?> acted;
         private int last;
 
-        internal MobsThere(Action<int> acted) => this.acted = acted;
+        internal MobsThere(Action<int, (float X, float Y)?> acted) => this.acted = acted;
 
         public IEnumerable<int> Ids => all.Keys;
 
@@ -304,18 +304,20 @@ namespace Lantern.Rules
         /// As it is now. Call it as often as it moves: what it does is told at once, and where it is ten times a second.
         /// Whether it carries something is Thefts' matter and stays as it is, and so do its lasting effects and its gate.
         /// </summary>
-        public void Set(int id, MobState mob)
+        public void Set(int id, MobState mob) => Set(id, mob, null);
+
+        internal void Set(int id, MobState mob, (float X, float Y)? oldTop)
         {
             Check(mob);
-            Change(id, mob.Holding(all[id].Carries).Under(all[id].Lasting).Gated(all[id].GateGuardsRight, all[id].GateTurnsSince));
+            Change(id, mob.Holding(all[id].Carries).Under(all[id].Lasting).Gated(all[id].GateGuardsRight, all[id].GateTurnsSince), oldTop);
         }
 
-        internal void Change(int id, MobState mob)
+        internal void Change(int id, MobState mob, (float X, float Y)? oldTop = null)
         {
             bool isNew = !mob.DoesAsBefore(all[id]);
             all[id] = mob;
             if (isNew)
-                acted(id);
+                acted(id, oldTop);
         }
 
         internal void Remove(int id) => all.Remove(id);

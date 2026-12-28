@@ -383,6 +383,12 @@ namespace Lantern.Tests.Rules
             Play(0.2);
             Assert.IsTrue(reed.Guest.Held.IsNothing && wick.Guest.Held.IsNothing);
             Assert.IsNull(Knot(wick, now));
+            Assert.AreEqual(12, wick.ToGuest.Sent.Last(b => b[0] == 79 && BitConverter.ToInt32(b, 1) == 1).Length);
+            Assert.IsTrue(reed.Guest.OnThread(Plain(reed, ItemKind.StrayHand), 9, 0).Thread.IsNothing);
+            TickAt(opened + 0.3);
+            Assert.AreEqual(9f, reed.Guest.OnThread(Plain(reed, ItemKind.Springbow), 9, 0).MovesX);
+            TickAt(opened + 0.31);
+            Assert.IsTrue(reed.Guest.OnThread(Plain(reed, ItemKind.Springbow), 9, 0).Thread.IsNothing);
             Assert.AreEqual(top, Knot(reed, opened + 0.499));
             Assert.IsNull(Knot(reed, opened + 0.5));
             Assert.IsFalse(reed.Guest.Threads.ContainsKey(1));
@@ -464,6 +470,41 @@ namespace Lantern.Tests.Rules
             reed.Guest.LetGo(reed.Body);
             reed.Guest.Hear(grant);
             Assert.IsNull(Knot(reed, now));
+        }
+
+        [Test]
+        public void SecondKnotGivesNoSwingFromEitherEndOfTheCloth()
+        {
+            Pc reed = WearingFinds(true, ItemKind.SecondKnot);
+            int mob = Mummy();
+            Holds(reed, ThreadEnd.OnMob(mob));
+            reed.Guest.LetGo(reed.Body);
+            Assert.IsNull(Knot(reed, now));
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Warns, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnLooseEnd(mob), reed.Body));
+            Assert.AreEqual(MobAct.Spins, Mobs[mob].Act);
+            Assert.IsNull(Knot(reed, now));
+            double since = Mobs[mob].Since;
+            TickAt(since + 1.49);
+            Assert.AreEqual(MobAct.Spins, Mobs[mob].Act);
+            TickAt(since + 1.51);
+            Assert.AreEqual(MobAct.Goes, Mobs[mob].Act);
+        }
+
+        [Test]
+        public void SecondKnotCannotAimANewLongSting()
+        {
+            SavedCharacter who = Armed(ItemKind.SecondKnot, ItemKind.LongSting);
+            Assert.IsTrue(who.Bag.Wear(10, ItemKind.SecondKnot, Accessory(0)));
+            Pc reed = JoinedHere(1, 160.5f, who);
+            var (id, bat) = StuckBat();
+            ThreadEnd end = ThreadEnd.OnMob(id);
+            Holds(reed, end);
+            RestBat(id, bat, 20);
+            Assert.IsNotNull(Knot(reed, now));
+            reed.Guest.Use(new Blow(1, ++lastUse, ItemKind.LongSting, ItemKind.LongSting,
+                reed.Body.X, reed.Body.Y, 0, 0, now, thread: end), reed.Body);
+            Assert.IsEmpty(reed.Guest.Lines);
         }
     }
 }

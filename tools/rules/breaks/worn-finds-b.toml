@@ -185,3 +185,75 @@ name = "Breath keeps running without the last copy"
 file = "game/Assets/Lantern/Rules/WornFinds.cs"
 old = " || !guest.Who.Bag.IsWearing(ItemKind.HoldYourBreath)"
 new = ""
+
+[[break]]
+name = "Knot follows a dug floor"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "OpenedNaturally = !isLoose;"
+new = "OpenedNaturally = true;"
+
+[[break]]
+name = "Knot is lost if the Bat had to wait for room"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "OpenedNaturally = !isLoose;"
+new = "OpenedNaturally = !isLoose && since < Its.Rest + 0.05;"
+
+[[break]]
+name = "Knot swings from the open body"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "UmbrellaBat.HookOf(before)"
+new = "UmbrellaBat.HookOf(bat.Shown(before, clock))"
+
+[[break]]
+name = "Knot goes to every listener"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "guest.Send(guest == whose ? owner : message);"
+new = "guest.Send(owner);"
+
+[[break]]
+name = "Knot ends a moment early"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "whose.ThreadEnded + WorldGuest.KnotSeconds"
+new = "whose.ThreadEnded + 0.49"
+
+[[break]]
+name = "Knot keeps its last instant"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "now < point.Until && input.Held"
+new = "now <= point.Until && input.Held"
+
+[[break]]
+name = "Knot follows the wrong hold"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "bool isHeld = player == Player && IsHeld(number);"
+new = "bool isHeld = player == Player && !Held.IsNothing;"
+
+[[break]]
+name = "Knot returns when the button is held again"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "knot = null;\n            return null;"
+new = "return null;"
+
+[[break]]
+name = "Knot stays across a blocked line"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "&& CellCast.First(World, player.X, player.Y, point.X, point.Y, 0, false, Ground, Objects) == null"
+new = ""
+
+[[break]]
+name = "Knot extends the Shot allowance"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "opened + ThreadMoves.Lately"
+new = "opened + KnotSeconds"
+
+[[break]]
+name = "Knot accepts a cut with a grant"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (cut || who != Player"
+new = "if (who != Player"
+
+[[break]]
+name = "Knot stays through a dash"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "!input.Jump && !input.Dash && !input.Off"
+new = "!input.Jump && !input.Off"

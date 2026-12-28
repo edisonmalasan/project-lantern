@@ -79,7 +79,11 @@ namespace Lantern.Rules
                     (int player, LifeNow life) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadLife(r)));
                     lives[player] = life;
                     if (life.State != LifeState.Stands)
+                    {
                         hands.Remove(player);
+                        if (player == Player)
+                            knot = null;
+                    }
                     if (player == Player)
                         casts.RemoveAll(one => one.Use <= life.LastCast);
                     return true;

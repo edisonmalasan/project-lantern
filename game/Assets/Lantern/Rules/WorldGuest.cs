@@ -479,6 +479,7 @@ namespace Lantern.Rules
             {
                 character.Bag.Unpack(Messages.ReadRest(reader));
                 character.LearnBag();
+                CheckKnot();
             }
             else if (kind == MessageKind.Counter)
                 Counter = Messages.ReadAll(reader, ShopNow.Read);
@@ -628,6 +629,7 @@ namespace Lantern.Rules
             try
             {
                 character.Follow(asTheHostHasIt);
+                CheckKnot();
             }
             catch (Exception wrong) when (wrong is ArgumentException or SaveRefusedException)
             {
