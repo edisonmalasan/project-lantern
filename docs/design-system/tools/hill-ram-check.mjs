@@ -42,7 +42,19 @@ console.log(names.size, 'parts,', list.width, 'x', list.height);
 const atlas = Picture.open(file('.png'));
 const raw = colours(atlas), warm = minDanger66(atlas);
 console.log('Source', raw.least.toFixed(2), raw.of, 'day + lamp', warm.best.toFixed(2), warm.of);
-assert(raw.bad === 0 && raw.pink >= 10 && warm.best >= 8 && warm.brightEdge === 0);
+assert(raw.bad === 0 && raw.pink >= 10 && warm.best >= 8);
+// Only the two parachutes have pale, translucent filaments without an ink outline.
+// Keep the fringe check on the stalks and every other cut. Reject pink spill even on fluff.
+let filaments = 0;
+if (id === 'dandelion-owlet') for (const name of ['seed-1', 'seed-2']) {
+  const { data, width, height } = cuts[name].picture.bytes();
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] <= 10 || data[i + 3] >= 180 || data[i] + data[i+1] + data[i+2] <= 540) continue;
+    assert(i / 4 / width < height / 2 && data[i+2] <= data[i+1], name + ' fringe');
+    filaments++;
+  }
+}
+assert.equal(warm.brightEdge, filaments, 'pale edge outside seed fluff');
 const world = [];
 for (const day of [DAY.bright, DAY.dim]) for (let d = 0; d <= 10; d++) for (let l = 0; l <= 5; l++)
   world.push(mobLight(day, d / 10, l / 5));
@@ -93,6 +105,21 @@ if (id === 'hill-ram') {
   assert(fork(0)[1] < -2 && fork(.08)[2] >= 2.44 && fork(.2)[3] > -.22, 'fork must swing through the reach');
   for (const [hp, count] of [[30, 5], [20, 3], [10, 1]])
     assert.equal(at('walks', .1, hp).filter(p => p.name === 'crow-peek').length, count);
+} else if (id === 'dandelion-owlet') {
+  assert.deepEqual([motion.warningPart, motion.alsoWarns, motion.danger], ['claws', 'eye', 'slam']);
+  assert.deepEqual([moves.warns.seconds, moves.rests.seconds, moves.bumped.seconds, moves.bare.seconds],
+    [.7, 1.5, 2.5, 2.5]);
+  assert(moves.sleeps && moves.circles.loop && moves.strikes.loop && moves.flees.loop && moves.beaten);
+  for (const name of ['bare', 'flees']) {
+    const frame = at(name, .1);
+    assert(frame.some(q => q.name === 'bald-body'));
+    assert(!frame.some(q => q.hot || q.name.startsWith('seed-') || q.name === 'full-head'));
+  }
+  const eye = t => at('warns', t).find(p => p.name === 'eye').sx;
+  assert(eye(.7) > eye(0) * 1.2 && eye(.3) > eye(.1));
+  assert.deepEqual(at('warns', .7), at('strikes', 0));
+  assert(size(cuts, at('warns', 0), ['wing-up'])[1] > size(cuts, at('warns', .5), ['wing-up'])[1] + .3);
+  assert(Math.abs(size(cuts, at('strikes', 0), ['claws'])[3]) < .045);
 }
 const used = new Set(motion.moves.flatMap(m => m.layers.map(q => q.name)).concat(motion.wings ?? []));
 assert.deepEqual(names, used, 'unused cut or missing picture');
@@ -132,6 +159,7 @@ for (const [name, cut] of Object.entries(cuts)) {
   for (let i = 0; i < p.length; i += 4) {
     p[i + 3] = cut.picture.p[i + 3];
     if (name === motion.warningPart) p[i] = p[i + 3];
+    if (name === motion.alsoWarns) p[i + 1] = p[i + 3];
   }
   mask[name] = { ...cut, picture };
 }
@@ -150,21 +178,24 @@ let fewest = Infinity, tested = 0;
 for (const m of [moves.warns, moves[strike]]) {
   for (const [i, k] of m.keys.entries()) {
     const frame = at(m.name, k.time), cold = frame.map(q => ({ ...q, hot: false }));
-    assert.equal(frame.filter(q => q.hot).length, id === 'hill-ram' ? 2 : 1);
+    assert.equal(frame.filter(q => q.hot).length, id === 'hill-ram' ? 2 : motion.alsoWarns ? 3 : 1);
     for (const light of [daylight, lamp, [1/3, 1/3, 1/3]]) {
       const view = { x: wide / 2 + .35, y: id === 'hill-ram' ? 326.7 : 299.7, per: 77, flip: !!(i % 2), light };
       const [off, on, exposed] = Array.from({ length: 3 }, () => new Picture(wide, high));
       show(off, cold, view);
       show(on, frame, view);
       draw(exposed, mask, frame.map(q => ({ ...q, light: 1 })), { ...view, light: 1 });
-      let solidSignal = 0;
+      let solidSignal = 0, secondary = 0;
       for (let j = 0; j < on.p.length; j += 4) {
         assert.equal(on.p[j + 3], off.p[j + 3]);
-        if (!exposed.p[j]) {
+        if (exposed.p[j + 1]) {
+          if (on.p[j] - off.p[j] > .1 || off.p[j + 1] - on.p[j + 1] > .1) secondary++;
+        } else if (!exposed.p[j]) {
           for (let c = j; c < j + 3; c++) assert.equal(on.p[c], off.p[c], 'warning outside part');
         } else if (dangers[motion.danger].every((v, c) => Math.abs(on.p[j + c] - v) < .01)) solidSignal++;
       }
-      assert(solidSignal > (id === 'hill-ram' ? 140 : 30), m.name + ' warning lost at ' + k.time);
+      if (motion.alsoWarns) assert(secondary > 8, 'eye warning lost');
+      assert(solidSignal > (id === 'hill-ram' ? 140 : 30), m.name + ' warning lost at ' + k.time + ', only ' + solidSignal);
       fewest = Math.min(fewest, solidSignal);
       tested++;
     }

@@ -29,8 +29,10 @@ export function readMob(id) {
     return m.layers.map((l, i) => {
       let part = l.name;
       if (part === 'bird-sits' && a.wings) part = motion.wings[bird++ ? 3 - a.wings : a.wings];
-      return { ...l, name: part, x: v(3 * i), y: v(3 * i + 1), turn: v(3 * i + 2),
-        hot: !!a.warning && part === motion.warningPart };
+      const scale = l.grows ? a.growth + u * (b.growth - a.growth) : 1;
+      return { ...l, name: part, sx: l.sx * scale, sy: l.sy * scale,
+        x: v(3 * i), y: v(3 * i + 1), turn: v(3 * i + 2),
+        hot: !!a.warning && (part === motion.warningPart || part === motion.alsoWarns) };
     }).filter(q => health >= (q.minHealth ?? 0));
   }
 

@@ -109,7 +109,7 @@ function list() {
   boxes(CUTS + 'oak-wood', 'oak-wood-', 77, 'plants and trees', { key: 'T' }); boxes(CUTS + 'oak-swing-wood', 'oak-wood-', 77, 'plants and trees', { key: 'T' }); boxes(AGAIN + 'oak-cuts', 'oak-leaves-', 77, 'plants and trees', { key: 'T' });
   for (const [sheet, layer] of [['clouds', 'clouds'], ['far', 'far hills'], ['middle', 'middle hills'], ['mill', 'middle hills'], ['hedges', 'hedges'], ['flowers', 'plants and trees'], ['hazel', 'plants and trees'], ['buried', 'ground']]) boxes(CUTS + sheet + '-cuts', sheet + '-', 77, layer);
   for (const who of ['gulp', 'crumb']) from(MOVING, who, 'painted', [[every(MOVING, who), 'mobs']], who + '-');
-  for (const mob of ['hill-ram', 'crowcoat']) {
+  for (const mob of ['hill-ram', 'crowcoat', 'dandelion-owlet']) {
     const dir = 'docs/design-system/art/' + mob + '/';
     from(dir, mob, 'painted', [[every(dir, mob), 'mobs']], mob + '-',
       { motion: dir + mob + '-motion.json' });

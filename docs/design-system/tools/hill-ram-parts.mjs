@@ -23,10 +23,11 @@ function pack(name, picture, x, y) {
 
 function reduce(source, sizes) {
   const atlas = Picture.open(path(source + '.png')), pieces = json(source);
-  for (const [name, [wide, from = name]] of Object.entries(sizes)) {
+  for (const [name, [wide, from = name, trim]] of Object.entries(sizes)) {
     const { box: [l, t, r, b], pivot } = typeof from === 'string' ? pieces[from] : from;
     const scale = wide / (r - l);
     const part = atlas.smaller(l, t, wide, Math.ceil((b - t) * scale), scale);
+    if (trim) trim(part);
     pack(name, part, (pivot[0] - l) * scale, (pivot[1] - t) * scale);
   }
 }

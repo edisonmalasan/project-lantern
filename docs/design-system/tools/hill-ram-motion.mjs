@@ -56,10 +56,11 @@ export function clip(name, seconds, loop, times, sample) {
   let layers;
   const keys = times.map(time => {
     const p = sample(loop && time === seconds ? 0 : time), parts = p.parts ?? pose(p);
-    layers ??= parts.map(({ name, sx = 1, sy = 1, light = 1, minHealth }) => ({ name, sx, sy, light, minHealth }));
+    layers ??= parts.map(({ name, sx = 1, sy = 1, light = 1, minHealth, grows }) =>
+      ({ name, sx, sy, light, minHealth, grows }));
     if (parts.length !== layers.length || parts.some((q, i) => q.name !== layers[i].name))
       throw Error('A part changed order in ' + name);
-    return { time: round(time), warning: p.glow ? 1 : 0,
+    return { time: round(time), warning: p.glow ? 1 : 0, growth: p.growth && round(p.growth),
       wings: p.flight === undefined ? 0 : 1 + Math.floor(time * 12) % 2,
       pose: parts.flatMap(q => [round(q.x), round(q.y), round(q.turn)]) };
   });
