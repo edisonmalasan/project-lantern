@@ -393,3 +393,57 @@ name = "A beaten Mob still threatens"
 file = "game/Assets/Lantern/Rules/HomeHold.cs"
 old = "mob.Health > 0\n            && "
 new = ""
+
+[[break]]
+name = "A traveller escapes with the warm bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (false)"
+
+[[break]]
+name = "The bun is looked for only when they begin"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (trip == null && CarriesWarmBun(player))"
+
+[[break]]
+name = "The bun is looked for only at the last moment"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (trip != null && CarriesWarmBun(player))"
+
+[[break]]
+name = "A thread is named before the bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (ThreadOf(player).IsNothing && HoldersOf(ThreadEnd.OnPlayer(player)).Count == 0 && CarriesWarmBun(player))"
+
+[[break]]
+name = "A boss is named before the bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (!IsAnyFight && CarriesWarmBun(player))"
+
+[[break]]
+name = "A cold bun keeps them here too"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "bunCarrier == player"
+
+[[break]]
+name = "At exactly 300 seconds the bun lets them go"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "bunCarrier == player && clock < bunUntil"
+
+[[break]]
+name = "Somebody else's bun keeps them here"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "bunCarrier != null && clock <= bunUntil"
+
+[[break]]
+name = "The bun on their mouse is forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "FindBunPlace(guests[player].Who.Bag, ItemKind.Bun) > 0"
