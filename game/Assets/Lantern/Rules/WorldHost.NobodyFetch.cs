@@ -16,10 +16,11 @@ namespace Lantern.Rules
             float Column(int id) => guests[id].Seen.Value.X - home.Whole.X;
             int next = inside.OrderBy(id => id <= target).ThenBy(id => id).First();
             int[] columns = NobodyFetch.Columns(Column(target), pair ? Column(next) : (float?)null, ClearForFetch);
+            NobodyPart[] kinds = FetchKinds().Take(columns.Length).ToArray();
             float[] details = new float[columns.Length * 2];
             for (int i = 0; i < columns.Length; i++)
             {
-                details[2 * i] = (byte)FetchKind(i);
+                details[2 * i] = (byte)kinds[i];
                 details[2 * i + 1] = columns[i];
             }
             return details;
@@ -38,23 +39,24 @@ namespace Lantern.Rules
             return !fetched.Any(piece => Math.Abs(piece.Prop.X - left) < 2);
         }
 
-        // Advance only on landing. A seat or table already supplied by a player can be skipped.
-        private NobodyPart FetchKind(int index)
+        // Advance the hen house and letter box sequence only on landing. Offer missing furniture in between.
+        private IEnumerable<NobodyPart> FetchKinds()
         {
-            if (fetchStep == 0 && index-- == 0)
-                return NobodyPart.HenHouse;
-            if (!Counted(2) && !fetched.Any(piece => piece.Slot == 2) && index-- == 0)
-                return NobodyPart.Bench;
-            if (!Counted(1) && !fetched.Any(piece => piece.Slot == 1) && index-- == 0)
-                return NobodyPart.Barrel;
-            return (Math.Max(0, fetchStep - 1) + index) % 2 == 0 ? NobodyPart.LetterBox : NobodyPart.HenHouse;
+            if (fetchStep == 0)
+                yield return NobodyPart.HenHouse;
+            if (!Counted(2) && !fetched.Any(piece => piece.Slot == 2))
+                yield return NobodyPart.Bench;
+            if (!Counted(1) && !fetched.Any(piece => piece.Slot == 1))
+                yield return NobodyPart.Barrel;
+            for (int step = Math.Max(1, fetchStep); ; step++)
+                yield return step % 2 == 1 ? NobodyPart.LetterBox : NobodyPart.HenHouse;
         }
 
         private void Land(NobodyFetch fetch)
         {
             foreach ((NobodyPart kind, int column) in fetch.Drops)
             {
-                if (fetchStep == 0 || kind == NobodyPart.LetterBox || kind == NobodyPart.HenHouse)
+                if (kind == NobodyPart.LetterBox || kind == NobodyPart.HenHouse)
                     fetchStep++;
                 if (fetched.Count == 2)
                     RemoveFetched(fetched.First(piece => !HasTurn(piece)));

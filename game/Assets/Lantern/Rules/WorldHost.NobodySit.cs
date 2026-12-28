@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -12,7 +11,7 @@ namespace Lantern.Rules
         {
             if (!IsHomeFighting || bosses[NobodyHome.Number].Now.Since != since)
                 return Refusal.Changed;
-            if (asked.IsFarFromThere || !(asked.Guest.Seen is Body here) || !home.Holds(here))
+            if (asked.IsFarFromThere || asked.Guest.Seen is not Body here || !home.Holds(here))
                 return Refusal.TooFar;
             if (!homeFight.IsIn(asked.Player))
                 return Refusal.NotYet;

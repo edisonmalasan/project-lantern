@@ -252,8 +252,9 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Parts.Any(p => p.Kind == (byte)NobodyPart.Bench));
         }
 
-        [Test]
-        public void NobodyFetchHittingTheHenHouseTiltsOnceAndCancelsACalm()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void NobodyFetchHittingTheHenHouseTiltsOnceAndCancelsACalm(bool hold)
         {
             Pc reed = BeforeFetch();
             FetchOn(reed);
@@ -283,7 +284,15 @@ namespace Lantern.Tests.Rules
             Fight(0.6);
             Assert.AreEqual(100, Life(1).Health);
             Assert.AreEqual(1, tilts);
-            Assert.AreEqual(3, WhenTrue(() => !IsStoveOpen()) - tilt.Begins, 0.04);
+            if (hold)
+            {
+                Stand(reed, ByTheStove);
+                Assert.AreEqual(Refusal.None, reed.Guest.Hold(OnTheStove, reed.Body));
+                Fight(2);
+                Assert.AreEqual(1, host.HoldersOf(OnTheStove).Count);
+                Assert.AreEqual(own.X, reed.Guest.StepHouse(own, now, now + Tick, false, true).X);
+            }
+            Assert.AreEqual(hold ? 5 : 3, WhenTrue(() => !IsStoveOpen()) - tilt.Begins, 0.04);
         }
     }
 }
