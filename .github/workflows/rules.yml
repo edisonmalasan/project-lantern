@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
       compare_larger:
-        description: "Compare 100 Larger Worlds with the maker before Small ground"
+        description: "Compare 100 First and 100 Larger Worlds with the maker before Small ground"
         type: boolean
         default: false
 
@@ -32,7 +32,7 @@ permissions:
 
 # A newer push to the same branch stops the older run. A few tests started by hand stop nothing and are not stopped.
 concurrency:
-  group: rules-${{ github.ref }}${{ (inputs.only || inputs.remaining_small) && github.run_id }}
+  group: rules-${{ github.ref }}${{ (inputs.only || inputs.remaining_small || inputs.compare_larger) && github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -52,7 +52,7 @@ jobs:
 
   # 100 seeds took over five minutes (52400179350). Run the second half by hand before merge.
   small:
-    if: ${{ !inputs.only || inputs.remaining_small }}
+    if: ${{ !inputs.only && !inputs.compare_larger || inputs.remaining_small }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -77,26 +77,22 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-      # The slice 2 measuring tool builds on both revisions. The current one needs WorldPlan.Small.
-      - uses: actions/checkout@v4
-        with:
-          ref: 83f4e49cfbc2755553a9716194c15085f309b232
-          path: measure
-          sparse-checkout: tools
-      - name: Compare every Block and the Plans in seed order
+      - name: Compare every Block and both Plans in seed order
         run: |
+          # Build the identical standalone entry point with each revision's Rules.
+          cp baseline/tools/rules/draw/DrawWorld.csproj tools/rules/draw/
           for tree in baseline .; do
-            cp measure/tools/world.py "$tree/tools/"
-            cp measure/tools/rules/draw/{DrawWorld.csproj,Program.cs,MeasureGround.cs} "$tree/tools/rules/draw/"
+            cp tools/rules/draw/CompareGround.cs "$tree/tools/rules/draw/Program.cs"
+            dotnet build "$tree/tools/rules/draw/DrawWorld.csproj" -c Release -o "$tree/compare"
           done
-          before=$(python3 baseline/tools/world.py --larger 1 100)
-          after=$(python3 tools/world.py --larger 1 100)
+          before=$(dotnet baseline/compare/DrawWorld.dll)
+          after=$(dotnet compare/DrawWorld.dll)
           echo "a3929b46 $before"
           echo "$GITHUB_SHA $after"
           test -n "$before" && test "$before" = "$after"
 
   rules:
-    if: ${{ !inputs.only && !inputs.remaining_small }}
+    if: ${{ !inputs.only && !inputs.remaining_small && !inputs.compare_larger }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -133,7 +129,7 @@ jobs:
 
   # Players have Windows, and some tests of real files run only there.
   windows:
-    if: ${{ !inputs.only && !inputs.remaining_small }}
+    if: ${{ !inputs.only && !inputs.remaining_small && !inputs.compare_larger }}
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
