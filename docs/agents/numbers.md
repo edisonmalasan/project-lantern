@@ -6,7 +6,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Kind | File | Highest in `next-playtest` | Kept on open branches / reserved | **Next free** |
 |---|---|---|---|---|
-| `ItemKind` | `Item.cs` | 148 (`ColdIronBar`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.), 149–150 (Chestnut, Conker, #91), 151 (Cold Nose), 152 (Long Sting), 153 (`ClaimTicket`, 2R) | **154** |
+| `ItemKind` | `Item.cs` | 148 (`ColdIronBar`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.), 149–150 (Chestnut, Conker, #91), 151 (Cold Nose), 152 (Long Sting), 153 (`ClaimTicket`, 2R), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8) | **162** |
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | 45–46 (Cross Boot, Cross Umbrella, 2R) | **47** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
 | Request (`MessageKind`) | `Messages.cs` | 201 (`SwingHand`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 202 (`BuyStall`, 2R), 203 (Conker, #91) | **204** |
@@ -16,7 +16,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
 | `HurtOf` | `Life.cs` | 6 (`Trap`) | 7 (`Cactus`, #81) | **8** |
-| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | 57 (`feat/cactus-pricks`, #81), 58 (#93 slice 6), 59 (Conker, #91), 60 (paint strokes, #95), 61 (2R-1, #98) | **62** |
+| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | 57 (`feat/cactus-pricks`, #81), 58 (#93 slice 6), 59 (Conker, #91), 60 (paint strokes, #95), 61 (2R-1, #98), 62 (#93 slice 8) | **63** |
 | `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | 16 (`NightVersion`, 2R-1) | **17** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
