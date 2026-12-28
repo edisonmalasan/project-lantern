@@ -21,11 +21,11 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
 | **Game Designer** | Back; waits for a free place | `#100` slice 2 is merged; no unfinished branch | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Back; waits for a free place | The 77 px comparison of the side lands' plants (`docs/verdict-side-plants`), then the verdict on the frost mint (W5) | The Artist's frost mint |
+| **Art Director** | Working | Verdict on the frost mint and the 77 px comparison (`docs/verdict-side-plants`) | Producer |
 | **Writer Designer** | Working | `#98` `2R-5`: the stall's counter (`feat/night-stall` on `feat/night-cross`), with `OpenedAt` | Producer review & count |
 | **Lead Programmer** | Working | `#93` `2L-7`, then `2L-8` (`feat/nobody-house-won`); later the `feat/unity-world` sync | Producer review & count |
 | **Item Programmer** | Working | `#91` Camel Spit (`feat/camel-spit`) | Producer review & count |
-| **Artist and Animator** | Working | Frost mint (W5, `art/frost-mint`); then the `3C.3–6` traps | A reviewer |
+| **Artist and Animator** | Waits for the verdict | Frost mint done (`art/frost-mint` `5370739f`); then the `3C.3–6` traps | Art Director |
 | **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
 | **Game Director** | Paused | [No unfinished branch](briefs.md#paused--game-director) (`review-night-pacing` `ec3ac943` merged) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
