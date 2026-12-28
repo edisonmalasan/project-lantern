@@ -349,6 +349,15 @@ namespace Lantern.Rules
 
             while (true)
             {
+                if (IsThankingPeg(it.Kind) && (!it.Next.HasValue || !first) && ResidentWays.Stands(world, at))
+                {
+                    walk.ReadingSince = null;
+                    walk.Check = true;
+                    if (at != it.Feet || it.Next.HasValue || dropping != it.Dropping
+                        || act != it.Act || door != it.Door || right != it.Right)
+                        TellBaker(new ResidentState(it.Kind, act, at, door, right, dropping: dropping));
+                    return;
+                }
                 if (walk.Check || walk.Way != null && walk.Way.Count > 0 && !ResidentWays.CanStep(world, at, walk.Way.Peek()))
                 {
                     walk.Check = false;

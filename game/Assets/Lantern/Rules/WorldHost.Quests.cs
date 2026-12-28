@@ -6,12 +6,15 @@ namespace Lantern.Rules
 {
     public sealed partial class WorldHost
     {
-        private const double BunWarmSeconds = 300;
+        private const double BunWarmSeconds = 300, PegThankSeconds = 4;
 
         private readonly WorldQuests quests = new WorldQuests();
-        private double? bunUntil;
+        private double? bunUntil, pegThankUntil;
         private int? bunCarrier;
         private bool bunConvertedCold;
+
+        private bool IsThankingPeg(ResidentKind kind) =>
+            kind == ResidentKind.Peg && pegThankUntil is double until && clock < until;
 
         internal void BunOut(int? carrier, double warmUntil)
         {
@@ -156,6 +159,8 @@ namespace Lantern.Rules
                     Finish(asked, Refusal.TooFar);
                 else if (wish == QuestWish.TakeBun)
                     Finish(asked, TakeBun(asked));
+                else if (wish == QuestWish.GiveBun)
+                    Finish(asked, GiveBun(asked));
                 else
                     Finish(asked, ChangedQuest(asked));
             };
@@ -186,6 +191,53 @@ namespace Lantern.Rules
             bunConvertedCold = false;
             TellQuests();
             return Refusal.None;
+        }
+
+        private Refusal GiveBun(Asked asked)
+        {
+            if (quests.BunDone || !(bunUntil is double until))
+                return ChangedQuest(asked);
+            if (clock > until)
+            {
+                if (!bunConvertedCold)
+                    TurnBunCold();
+                return ChangedQuest(asked);
+            }
+            int place = FindBunPlace(asked.Bag, ItemKind.Bun);
+            if (place == 0)
+                return ChangedQuest(asked);
+
+            asked.Bag.Put(place, default);
+            bunUntil = null;
+            bunCarrier = null;
+            bunConvertedCold = false;
+            quests.BunDone = true;
+
+            ResidentState peg = residents.All[ResidentKind.Peg];
+            double stepEnds = peg.Next.HasValue ? Math.Max(clock, peg.Since + ResidentState.StepSeconds) : clock;
+            pegThankUntil = stepEnds + PegThankSeconds;
+            Walk pegWalk = WalkOf(ResidentKind.Peg);
+            ForgetPromise(pegWalk);
+            pegWalk.ReadingSince = null;
+            pegWalk.Check = true;
+
+            PayBunReward(asked.Player);
+            SaveResidents();
+            return Refusal.None;
+        }
+
+        private void PayBunReward(int by)
+        {
+            QuestState state = QuestsNow();
+            foreach ((int _, Guest guest) in Players())
+            {
+                Stack rest = guest.Who.Bag.Add(new Stack(ItemKind.RestPotion, 2));
+                if (!rest.IsNothing)
+                    guest.Who.Owed.Add(rest);
+                guest.Who.Coins = Owed.Sum(guest.Who.Coins, 60);
+                TellCharacter(guest);
+                guest.Send(state.Pack(new QuestReward(by, door: false, owed: !rest.IsNothing)));
+            }
         }
 
         private bool CanAsk(ResidentState it, Body here)

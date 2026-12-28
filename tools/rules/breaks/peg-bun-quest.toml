@@ -1,0 +1,157 @@
+# Peg's bun quest, second half (#99, slice 4): asking Crumb, 300 s cold timer, carrier sync, handing over, Peg's 4 s pause and rewards.
+
+[[break]]
+name = "Crumb gives a bun even in a World without Peg"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (!residents.All.ContainsKey(ResidentKind.Peg) || quests.BunDone)"
+new = "if (quests.BunDone)"
+
+[[break]]
+name = "Crumb gives a second warm bun while someone carries it"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (warm && bunCarrier.HasValue)"
+new = "if (false && warm && bunCarrier.HasValue)"
+
+[[break]]
+name = "player with a cold bun in an otherwise full bag gets NoRoom"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bool replacesOwn = !warm && FindBunPlace(asked.Bag) > 0;"
+new = "bool replacesOwn = false;"
+
+[[break]]
+name = "full-bag player requesting Crumb clears the old warm ground bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (!replacesOwn && !asked.Bag.HasRoomFor(new Stack(ItemKind.Bun, 1)))\n                    return Refusal.NoRoom;\n                ClearAllBuns(asked.Guest);"
+new = "ClearAllBuns(asked.Guest);\n                if (!replacesOwn && !asked.Bag.HasRoomFor(new Stack(ItemKind.Bun, 1)))\n                    return Refusal.NoRoom;"
+
+[[break]]
+name = "another player's PC still sees their removed cold bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (changed && guest != exceptForTell)\n                    TellBag(guest);"
+new = ""
+
+[[break]]
+name = "replacing a cold bun leaves it on a mouse"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (Item.IsBun(loose[loads[mouse].Id].Kind))\n                    LayDown(mouse, SpotOf(mouse), null);"
+new = ""
+
+[[break]]
+name = "replacing a bun leaves the old one on the ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (Item.IsBun(loose[id].Kind))\n                    loose.UseUpOne(id);"
+new = ""
+
+[[break]]
+name = "the warm bun turns cold at exactly 300.0 seconds instead of after"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (quests.BunDone || bunConvertedCold || !(bunUntil is double until) || clock <= until)"
+new = "if (quests.BunDone || bunConvertedCold || !(bunUntil is double until) || clock < until)"
+
+[[break]]
+name = "turning cold drops favourite on the bun slot"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bag.Put(place, new Stack(ItemKind.ColdBun, 1), bag.IsFavourite(place));"
+new = "bag.Put(place, new Stack(ItemKind.ColdBun, 1));"
+
+[[break]]
+name = "a loose bun on the ground never turns cold"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "loose.ReplaceKind(id, ItemKind.ColdBun);"
+new = ""
+
+[[break]]
+name = "a mouse still carries a warm bun after 300 seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (mouse.Carries == ItemKind.Bun)\n                    mouse.Carries = ItemKind.ColdBun;"
+new = ""
+
+[[break]]
+name = "throwing the bun to the ground keeps the thrower as carrier"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "else if (id != 0 && Item.IsBun(loose[id].Kind))\n                SetBunCarrier(null);"
+new = ""
+
+[[break]]
+name = "picking up the bun leaves no carrier"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "else if (Item.IsBun(kind))\n                SetBunCarrier(asked.Player);"
+new = ""
+
+[[break]]
+name = "a mouse picking up the bun leaves no carrier"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = "if (Item.IsBun(mouse.Carries))\n                SetBunCarrier(mouse.Owner);"
+new = ""
+
+[[break]]
+name = "a mouse delivering the bun to a friend keeps the sender as carrier"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = "if (wasBun)\n                    SetBunCarrier(load.To ?? owner.Player);"
+new = ""
+
+[[break]]
+name = "when a carrier disconnects Crumb still withholds a new bun"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (carriedBun)\n                DropBunOnDisconnect();"
+new = ""
+
+[[break]]
+name = "Peg accepts a cold bun after 300.0 seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (clock > until)"
+new = "if (false)"
+
+[[break]]
+name = "Peg refuses a warm bun at exactly 300.0 seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (clock > until)"
+new = "if (clock >= until)"
+
+[[break]]
+name = "handing over finishes the bun Quest twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (quests.BunDone || !(bunUntil is double until))"
+new = "if (!(bunUntil is double until))"
+
+[[break]]
+name = "Peg freezes mid-step instead of finishing the step before thanking"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (IsThankingPeg(it.Kind) && (!it.Next.HasValue || !first) && ResidentWays.Stands(world, at))"
+new = "if (IsThankingPeg(it.Kind) && ResidentWays.Stands(world, at))"
+
+[[break]]
+name = "Peg hovers during the 4 s thank pause when ground under them is dug"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (IsThankingPeg(it.Kind) && (!it.Next.HasValue || !first) && ResidentWays.Stands(world, at))"
+new = "if (IsThankingPeg(it.Kind) && (!it.Next.HasValue || !first))"
+
+[[break]]
+name = "Peg does not stand still for 4 s after taking the bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "pegThankUntil = stepEnds + PegThankSeconds;"
+new = "pegThankUntil = stepEnds;"
+
+[[break]]
+name = "Peg's 10 s reader wait does not start fresh after thanking"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "pegWalk.ReadingSince = null;"
+new = ""
+
+[[break]]
+name = "overflow potions from the bun reward are lost instead of owed"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (!rest.IsNothing)\n                    guest.Who.Owed.Add(rest);"
+new = ""
+
+[[break]]
+name = "the bun reward omits the 60 coins"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "guest.Who.Coins = Owed.Sum(guest.Who.Coins, 60);"
+new = ""
+
+[[break]]
+name = "remote PCs do not hear the reward coins and potions right away"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "TellCharacter(guest);"
+new = ""
