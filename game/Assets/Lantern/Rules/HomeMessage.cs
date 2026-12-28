@@ -2,7 +2,7 @@ using System.IO;
 
 namespace Lantern.Rules
 {
-    internal enum HomeAction : byte { Begin = 1, Cancel = 2, Held = 3 }
+    internal enum HomeAction : byte { Begin = 1, Cancel = 2, Held = 3, Rest = 4 }
     public enum HomeSign : byte { Clear = 0, Lamp = 1 }
 
     // One private answer or one sign for friends. Read the whole packet before changing either.

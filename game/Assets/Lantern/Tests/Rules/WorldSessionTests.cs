@@ -291,6 +291,56 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((ResidentAct.Waiting, new Spot(FirstLampAt + 1, Ground)), (baker.Act, baker.Feet));
         }
 
+        private (Spot Bed, Body Body) OpensAtABed()
+        {
+            var bed = new Spot(FirstLampAt + 1, Ground);
+            var saves = new Saves(host.Disk);
+            SavedWorld saved = saves.OpenWorld(world).It;
+            saved.Objects.Put(new WorldObject(ObjectKind.Bed, bed));
+            saves.Save(saved, Utc);
+            saves.Close(saved);
+            OpensTheWorld();
+            var body = new Body(bed.X + 1, Ground + 0.4f, 0.8f, 0.8f);
+            host.Session.Host.See(Own, body);
+            return (bed, body);
+        }
+
+        [Test]
+        public void OwnBedOfAGameThatIsOverSavesNothingInTheNext()
+        {
+            (_, Body body) = OpensAtABed();
+            WorldGuest old = host.Session.Me;
+            HostCloses();
+            OpensTheWorld();
+            int before = host.Disk.Steps.Count;
+            Assert.IsTrue(old.Rest(body));
+            Play(0.5);
+            Assert.AreEqual(before, host.Disk.Steps.Count);
+            Assert.IsNull(WorldOnDisk().Beds.Of(host.Character));
+        }
+
+        [Test]
+        public void OwnBedIsOnTheDiskSoonButNotInTheMiddleOfAFight([Values] bool inAFight)
+        {
+            (Spot bed, Body body) = OpensAtABed();
+            WorldHost here = host.Session.Host;
+            if (inAFight)
+                here.SetBoss(WakesBesideCrumb());
+            Assert.IsTrue(host.Session.Me.Rest(body));
+            Play(0.5);
+            if (inAFight)
+            {
+                Assert.IsNull(WorldOnDisk().Beds.Of(host.Character));
+                here.SetBoss(WakesBesideCrumb().In(BossPhase.Lost, now));
+                PlayATick();
+            }
+            PlayUntil(() => !host.Session.IsSaving, 5, "it is saved");
+            Assert.AreEqual(bed, WorldOnDisk().Beds.Of(host.Character));
+            HostCloses();
+            OpensTheWorld();
+            Assert.AreEqual(bed, host.Session.Saved.Beds.Of(host.Character));
+        }
+
         private BossState WakesBesideCrumb() =>
             new BossState(7, new Area(FirstLampAt, Ground, 6, 3), BossPhase.Fighting, now, 1, 500, 0);
 
