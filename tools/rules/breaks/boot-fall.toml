@@ -1,0 +1,358 @@
+# The Other Boot, slice 2S-3 (the fall), docs/sandbox/ticket-boot.md. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "only where the sole is now counts"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+UnderTheSole(sole.Is, high, low)'''
+new = '''
+UnderTheSole(sole.Is, low, low)'''
+
+[[break]]
+name = "a body and what is linked to it are hit both"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+Enemy: EnemyOf(one.Target)'''
+new = '''
+Enemy: one.Target.Enemy'''
+
+[[break]]
+name = "whose a part was is asked after the blow"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+!sole.Met.Add(enemy)'''
+new = '''
+!sole.Met.Add(EnemyOf(target)) || !sole.Met.Add(target.Enemy) && enemy != target.Enemy'''
+
+[[break]]
+name = "the sole spends a splinter"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+                Hurt(target, player, Weapons.Doors.Raised(enemy, damage, clock), from.X, fromY: from.Y, origin: from);'''
+new = '''
+                if (Weapons.Marks.Oldest(target, clock) is Splinter stuck)
+                    Weapons.Marks.Spend(target, stuck);
+                Hurt(target, player, Weapons.Doors.Raised(enemy, damage, clock), from.X, fromY: from.Y, origin: from);'''
+
+[[break]]
+name = "the sole pays Light"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+                guest.HitLast = (enemy, clock);'''
+new = '''
+                guest.HitLast = (enemy, clock);
+                GiveLight(player, 1);'''
+
+[[break]]
+name = "nobody remembers whom it hit last"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+                guest.HitLast = (enemy, clock);
+'''
+new = '''
+'''
+
+[[break]]
+name = "it hits everybody in every tick"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+!IsUnderSole(target) || !sole.Met.Add(enemy) ||'''
+new = '''
+!IsUnderSole(target) ||'''
+
+[[break]]
+name = "a size counts for nothing"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+EachKick * count'''
+new = '''
+EachKick'''
+
+[[break]]
+name = "each kick adds less"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+EachKick = 16'''
+new = '''
+EachKick = 15'''
+
+[[break]]
+name = "a fall that is over within one tick hits nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+one.ToeY, falls.Top));
+                    Falls(there.Key, one);'''
+new = '''
+one.ToeY, falls.Top));'''
+
+[[break]]
+name = "the one that falls gets no further"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+                if (one.Sole != null)
+                    Falls(there.Key, one);
+'''
+new = '''
+'''
+
+[[break]]
+name = "nothing that is built stops it"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+bool stops = cover > sole.Ground && cover >= low;'''
+new = '''
+bool stops = false;'''
+
+[[break]]
+name = "it stops at once at what is far below"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+cover > sole.Ground && cover >= low;'''
+new = '''
+cover > sole.Ground;'''
+
+[[break]]
+name = "what stopped it does not end it"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+            if (stops && one.Sole == sole)
+                one.Boots = new Boots(one.Boots.LastUse, one.Boots.Waiting, null);
+'''
+new = '''
+'''
+
+[[break]]
+name = "a Platform far up hides what is built under it"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+top <= Math.Min(toeY, platformsUpTo) :'''
+new = '''
+top <= toeY :'''
+
+[[break]]
+name = "it goes on under its landing"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+float low = isDown ? sole.Is.Landing :'''
+new = '''
+float low = isDown ? sole.Is.Landing - 1 :'''
+
+[[break]]
+name = "it hits what is beside it on the right"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+body.X - body.Width / 2 < sole.Right - Body.Touch'''
+new = '''
+sole.Right > sole.Left'''
+
+[[break]]
+name = "it hits what is beside it on the left"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+body.X + body.Width / 2 > sole.Left + Body.Touch'''
+new = '''
+sole.Right > sole.Left'''
+
+[[break]]
+name = "it hits what is still under it"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+&& top >= low && body.Y'''
+new = '''
+&& body.Y'''
+
+[[break]]
+name = "it hits what is over it"
+file = "game/Assets/Lantern/Rules/OtherBoot.cs"
+old = '''
+top >= low && body.Y - body.Height / 2 <= high ?'''
+new = '''
+top >= low ?'''
+
+[[break]]
+name = "the lowest is hit first"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+.OrderByDescending(one => one.At.Value)'''
+new = '''
+.OrderBy(one => one.At.Value)'''
+
+[[break]]
+name = "a body goes before its weak part"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+.ThenBy(one => IsWholeBody(one.Target))'''
+new = '''
+'''
+
+[[break]]
+name = "of two weak parts any may be hit"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+.ThenBy(one => one.Target.Part)'''
+new = '''
+'''
+
+[[break]]
+name = "it wakes who sleeps"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+(!target.IsBoss || BossNow(target.Number)?.Phase == BossPhase.Fighting) && BodyOf'''
+new = '''
+BodyOf'''
+
+[[break]]
+name = "what is gone since is hit all the same"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+if (!IsUnderSole(target) || !sole'''
+new = '''
+if (!sole'''
+
+[[break]]
+name = "what a blow makes of somebody is hit again"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+                foreach (int made in MobsThere.Ids.Where(mob => mob > newest))
+                    sole.Met.Add(made);
+'''
+new = '''
+'''
+
+[[break]]
+name = "it goes on after its player has fallen"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+if (!goesOn() || !guests'''
+new = '''
+if (!guests'''
+
+[[break]]
+name = "a fall leaves the sole on its way"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+            one.Sole = null;
+        }
+
+        private void TellBoots'''
+new = '''
+        }
+
+        private void TellBoots'''
+
+[[break]]
+name = "no gate stops it"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+ || Stopped(target, from))'''
+new = '''
+)'''
+
+[[break]]
+name = "a gate is asked in every tick"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+!sole.Met.Add(enemy) || Stopped(target, from)'''
+new = '''
+Stopped(target, from) || !sole.Met.Add(enemy)'''
+
+[[break]]
+name = "a gate thinks that it comes from where it is"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+sole.Is.Top, 0, 0);'''
+new = '''
+sole.Is.Landing, 0, 0);'''
+
+[[break]]
+name = "Open does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+Weapons.Doors.Raised(enemy, damage, clock), from.X, fromY'''
+new = '''
+damage, from.X, fromY'''
+
+[[break]]
+name = "a weak back does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+from.X, fromY: from.Y, origin'''
+new = '''
+null, fromY: from.Y, origin'''
+
+[[break]]
+name = "a weak top does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+from.X, fromY: from.Y, origin'''
+new = '''
+from.X, fromY: null, origin'''
+
+[[break]]
+name = "a Four-Hump walks on"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+Kind == MobKind.FourHump'''
+new = '''
+Kind == MobKind.None'''
+
+[[break]]
+name = "the buttons of a Camel do nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+                    StopCamel(target.Number);
+'''
+new = '''
+                    TellMobHit(target.Number, from, blocked: false);
+'''
+
+[[break]]
+name = "it passes over the buttons of a Camel"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+ || MobsThere[mob].Kind == MobKind.PantomimeCamel)'''
+new = '''
+)'''
+
+[[break]]
+name = "it passes over the legs of a Kind Shade"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+MobsThere[mob].Kind == MobKind.KindShade || '''
+new = '''
+'''
+
+[[break]]
+name = "it passes over the part that a boss has himself"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+                yield return HitTarget.BossPart(one.Key);
+'''
+new = '''
+'''
+
+[[break]]
+name = "it passes over the parts of a boss"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+                foreach (int part in one.Value.PartBodies.Keys)
+                    yield return HitTarget.BossPart(one.Key, (byte)part);
+'''
+new = '''
+'''
+
+[[break]]
+name = "played again it is small"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+0, OtherBoot.Most, clock)'''
+new = '''
+0, 1, clock)'''
+
+[[break]]
+name = "played again it does its own damage"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+it.Landing), it.Landing, damage,'''
+new = '''
+it.Landing), it.Landing, OtherBoot.DamageOf(it.Count),'''

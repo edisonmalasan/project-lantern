@@ -65,8 +65,8 @@ namespace Lantern.Tests.Rules
         public void TheFallingBootHitsAThinTargetOnceHoweverTheTicksFall([Values(1, 8)] int kicks, [Values] bool inOneTick)
         {
             Pc wick = Kicker(true);
-            // The second is beside the sole of one kick.
-            var struck = ThinUnderTheBoot(Thin(BootToe, 2), Thin(BootToe + 2.2f, 1));
+            // The others are beside the sole of one kick.
+            var struck = ThinUnderTheBoot(Thin(BootToe, 2), Thin(BootToe + 2.2f, 1), Thin(BootToe - 2.2f, 1));
             double kicked = KicksTheAir(wick, kicks);
             var when = new List<double>();
             BootComesDown(kicked, inOneTick, () =>
@@ -76,7 +76,7 @@ namespace Lantern.Tests.Rules
             });
             var expected = new List<(HitTarget, int, int)> { (OnPart(1), 9, 16 * kicks) };
             if (kicks == 8)
-                expected.Add((OnPart(2), 9, 128));
+                expected.AddRange(new[] { (OnPart(2), 9, 128), (OnPart(3), 9, 128) });
             CollectionAssert.AreEqual(expected, struck);
             if (!inOneTick)
                 Assert.AreEqual(0.7, when[0], 0.02, "halfway down, and not before");
@@ -142,6 +142,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatIsBuiltUnderAFallingBootStopsItThere([Values] bool isADoor)
         {
+            // It goes through this, and still ends on what comes under it.
+            truth[new Spot(161, Ground + 2)] = new Block(BlockKind.Stone, BlockShape.Platform);
             Pc wick = Kicker(true), friend = JoinedHere(2, 158.5f, Armed());
             var struck = ThinUnderTheBoot(Thin(161.3f, 2.3f), Thin(161.3f, 0.5f));
             double kicked = KicksTheAir(wick);
@@ -264,21 +266,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheBootHitsAKindShadeOnceAndPrefersItsHead()
+        public void TheBootHitsAKindShadeOnceOnWhatItMeetsFirst([Values] bool inOneTick)
         {
             Pc wick = Kicker(true);
             int bird = Bird(BootToe);
             // Its head is down: it counts double, and its legs are higher.
             Mobs.Set(bird, Mobs[bird].With(60_000).Doing(MobAct.Rests, now));
-            double kicked = KicksTheAir(wick);
-            TickAt(kicked + 0.59);
-            Mobs.Set(bird, Mobs[bird].Doing(MobAct.Rests, now));
-            TickAt(kicked + 0.85);
-            Assert.AreEqual(60_000 - 16, Mobs[bird].Health, "a leg is met first");
-            Mobs.Set(bird, Mobs[bird].With(60_000).Doing(MobAct.Goes, now));
-            kicked = KicksTheAir(wick);
-            BootComesDown(kicked);
-            Assert.AreEqual(60_000 - 16, Mobs[bird].Health);
+            var struck = new List<int>();
+            host.MobStruck += (mob, player, damage) => struck.Add(damage);
+            BootComesDown(KicksTheAir(wick), inOneTick);
+            CollectionAssert.AreEqual(new[] { 16 }, struck);
         }
 
         // ---- How much
@@ -378,9 +375,40 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlowThatTakesTheNextOneAwayLetsTheBootGoOn()
+        {
+            Pc wick = Kicker(true);
+            int high = Dummy(BootToe, up: 1.6f), gone = Dummy(BootToe, up: 1), low = Dummy(BootToe);
+            host.MobStruck += (mob, player, damage) =>
+            {
+                if (mob == high)
+                    host.MobTakenAway(gone);
+            };
+            BootComesDown(KicksTheAir(wick), inOneTick: true);
+            Assert.AreEqual((60_000 - 16, false, 60_000 - 16), (Mobs[high].Health, Mobs.Has(gone), Mobs[low].Health));
+        }
+
+        [Test]
+        public void MothsFlyToWhomTheBootHitLast()
+        {
+            Pc reed = Attacker(false, 160.5f, ItemKind.PorchLight, Boot);
+            // The right side of the sole just reaches the far one.
+            int near = Dummy(158.5f), far = Dummy(163.6f);
+            HoldsLamp(reed);
+            Fight(1);
+            Kicks(reed);
+            Fight(1.2);
+            Assert.AreEqual(60_000 - 16, Mobs[far].Health);
+            HoldsLamp(reed);
+            Fight(2);
+            Assert.AreEqual(60_000, Mobs[near].Health);
+            Assert.Less(Mobs[far].Health, 60_000 - 16);
+        }
+
+        [Test]
         public void OnlyTheBootOfWhoStillPlaysLands()
         {
-            Pc reed = Kicker(false), wick = JoinedHere(9, 160.5f, Armed(Boot)), third = Joined(3, 160.5f, Armed(Boot));
+            Pc reed = Kicker(false), wick = Joined(9, 160.5f, Armed(Boot)), third = JoinedHere(3, 160.5f, Armed(Boot));
             int mob = Dummy(BootToe);
             Fight(0.5);
             var by = new List<(int, int)>();
