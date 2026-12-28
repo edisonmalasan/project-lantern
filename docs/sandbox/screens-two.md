@@ -1870,7 +1870,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | Move; float; lean; up and down for swings and a kite's string | W, A, S, D, Up, Down, Left, Right | LS | W T B L V G C N | 1 |
 | Jump; a stroke in water; a ride's jump or climb | Space | A | W T B L V C N | 1 |
 | Paper step; go on holding: wings, glider; with Fly on: rise | air Space | air A | W T B | 6 |
-| Drop through a platform | platform down+Space | platform down+A | W T B V | 1 |
+| Drop through a platform | platform hold down | platform hold stick down | W T B V | 1 |
 | Turn round while *Upside* works | ground down+Space | ground down+A | W T B | 8b |
 | *Midair Pause*: hang still | air down+Space | air down+A | W T B | 7b |
 | Slip through Blocks, 1 second | undo water hold down | undo water hold down | W T | 8a |
