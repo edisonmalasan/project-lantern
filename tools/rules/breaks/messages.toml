@@ -1142,6 +1142,7 @@ old = '''
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
@@ -1157,6 +1158,7 @@ new = '''
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
 '''
 
 [[break]]

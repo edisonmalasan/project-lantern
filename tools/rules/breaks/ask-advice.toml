@@ -1,0 +1,196 @@
+# Crumb's "What now?": which line, and saying it (#100, slice 4). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "Peg's room is taken for Crumb's"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = 'rooms.HomeOf(ResidentKind.Crumb) != null'
+new = '(rooms.HomeOf(ResidentKind.Crumb) ?? rooms.HomeOf(ResidentKind.Peg)) != null'
+
+[[break]]
+name = "a Forge 2 makes up for the room"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '!hasCrumbARoom ? AdviceLine.Room'
+new = '!hasCrumbARoom && !isThereAForge2 ? AdviceLine.Room'
+
+[[break]]
+name = "a Forge 3 is no Forge 2"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = 'ObjectType.DoesTheWorkOf(it.Type.Item, ItemKind.Forge2)'
+new = 'it.Type.Item == ItemKind.Forge2'
+
+[[break]]
+name = "any station is a Forge 2"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = ' && ObjectType.DoesTheWorkOf(it.Type.Item, ItemKind.Forge2)'
+new = ''
+
+[[break]]
+name = "the Forge is passed over"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '!isThereAForge2 ? AdviceLine.Forge'
+new = 'false ? AdviceLine.Forge'
+
+[[break]]
+name = "Crumb sends them to a Belfry that is not there"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = 'places.HasBelfry && !bosses'
+new = '!bosses'
+
+[[break]]
+name = "Old Hush is never beaten"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' && !bosses.WasBeaten(Hush.Number) ? AdviceLine.OldHush'
+new = ' ? AdviceLine.OldHush'
+
+[[break]]
+name = "Crumb sends them to a wood that is not there"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = 'places.RingingWood.HasValue && '
+new = ''
+
+[[break]]
+name = "Crumb sends them to a hill that is not there"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = 'places.Sandglass.HasValue && '
+new = ''
+
+[[break]]
+name = "the wood is never found"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' && !been.Has(AdviceLine.RingingWood)'
+new = ''
+
+[[break]]
+name = "the hill is never found"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' && !been.Has(AdviceLine.Sandglass)'
+new = ''
+
+[[break]]
+name = "the hill comes before the wood"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '''                : places.RingingWood.HasValue && !been.Has(AdviceLine.RingingWood) ? AdviceLine.RingingWood
+                : places.Sandglass.HasValue && !been.Has(AdviceLine.Sandglass) ? AdviceLine.Sandglass'''
+new = '''                : places.Sandglass.HasValue && !been.Has(AdviceLine.Sandglass) ? AdviceLine.Sandglass
+                : places.RingingWood.HasValue && !been.Has(AdviceLine.RingingWood) ? AdviceLine.RingingWood'''
+
+[[break]]
+name = "Great-Uncle Gulp is told of without his green"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = 'places.HasUncleGreen && '
+new = ''
+
+[[break]]
+name = "Great-Uncle Gulp is told of before there is a Forge 2"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' && isThereAForge2 && !bosses'
+new = ' && !bosses'
+
+[[break]]
+name = "Great-Uncle Gulp is told of after he was beaten"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' && !bosses.WasBeaten(Uncle.Number)'
+new = ''
+
+[[break]]
+name = "a rumour told twice is let through"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' || rumours.Distinct().Count() != rumours.Length'
+new = ''
+
+[[break]]
+name = "an unknown rumour is let through"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = 'rumours.Any(one => one != Rumour.GreatUncleGulp) || '
+new = ''
+
+[[break]]
+name = "line 0 is let through"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = 'line < AdviceLine.Room || '
+new = ''
+
+[[break]]
+name = "a line after the last is let through"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' || line > AdviceLine.AllTold'
+new = ''
+
+[[break]]
+name = "two answers with other rumours are the same"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ' && Rumours.SequenceEqual(other.Rumours)'
+new = ''
+
+[[break]]
+name = "a Ghost finds a place"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = 'guest.Stands && guest.Seen'
+new = 'guest.Seen'
+
+[[break]]
+name = "places are looked at only once a second"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = '''            // At every step, for whoever is quick may be through in less than a second.
+'''
+new = '''            if (clock < adviceNext)
+                return;
+'''
+
+[[break]]
+name = "the wood is found from anywhere in its columns"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = 'wood.Contains(at)'
+new = 'wood.HasColumn(at.X)'
+
+[[break]]
+name = "the hill is found from the wood"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = 'hill.Contains(at)'
+new = '(hill.Contains(at) || advicePlaces.RingingWood?.Contains(at) == true)'
+
+[[break]]
+name = "where they have been is not the World's, so it is not saved"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            been = saved.Been;
+'''
+new = '''            been = new WorldBeen();
+'''
+
+[[break]]
+name = "the Host never looks again"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = '            adviceNext = clock + LooksForAdvice;'
+new = '            adviceNext = double.PositiveInfinity;'
+
+[[break]]
+name = "the Host looks only every five seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = 'LooksForAdvice = 1;'
+new = 'LooksForAdvice = 5;'
+
+[[break]]
+name = "it is said at every look"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = 'if (now.Equals(advice))'
+new = 'if (now == advice)'
+
+[[break]]
+name = "a change is not said"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = '            TellEverybody(AboutAdvice());'
+new = '            AboutAdvice();'
+
+[[break]]
+name = "nothing is said to whoever comes in"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = '            guest.Send(AboutAdvice());'
+new = '            AboutAdvice();'
+
+[[break]]
+name = "the rumours are not sent"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = '''writer.Write((byte)advice.Rumours.Count);
+            foreach (Rumour rumour in advice.Rumours)'''
+new = '''writer.Write((byte)0);
+            foreach (Rumour rumour in advice.Rumours.Take(0))'''

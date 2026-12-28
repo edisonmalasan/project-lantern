@@ -227,6 +227,12 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - It names only what this character knows; the rest is `Unknown`. `WhatFor.Stronger` in `Makes` is `for.stronger`. `IsForNothing`: Crumb says `crumb.for_nothing`.
 - Where a thing comes from is `Sources.Of`, read from the tables. A new recipe, Mob or find is on the cards by itself.
 
+**"What now?"** (the same sheet, sections 6 and 8) is `WorldGuest.Advice`: one `AdviceLine` for the whole World and the open `Rumours`, numbers and never words. The Host works it out once a second and sends it with the welcome and at each change; nobody asks for it.
+
+- **Give the Host its places:** set `WorldHost.AdvicePlaces` before anybody comes in: whether the Belfry and Great-Uncle Gulp's green are in this World, and the areas of the Ringing Wood's and Old Sandglass's ground. What is not given is passed over: with nothing given, Crumb tells only of the room and the Forge.
+- Who stood in one of the two areas once has found it for all: `SavedWorld.Been`, saved.
+- A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
+
 ### Crumb the baker
 
 Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. `WorldSession` collects `WorldHost.ResidentChanged` requests and saves them together on the first step when all fights have ended and the Saver is free.
