@@ -312,5 +312,22 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
             Assert.IsFalse(Hidden());
         }
+
+        [Test]
+        public void HoldYourBreathHidesThePlayerButKeepsTheirLight()
+        {
+            Pc reed = WearingFinds(true, ItemKind.HoldYourBreath);
+            host.GiveLight(1, 9);
+            var there = new Body(167.5f, reed.Body.Y, 1, 1);
+            bool Seen() => ButtonThief.Sees(truth, there, host.PlayersForMobs().Single(), false);
+            Assert.IsTrue(Seen());
+            TickAt(0.5);
+            Assert.IsFalse(Seen());
+            Assert.IsFalse(host.OwletSees(new OwletMind(), there));
+            Assert.IsTrue(host.ThiefIsLit(there));
+            Move(reed, 160.56f);
+            Assert.IsTrue(host.OwletSees(new OwletMind(), there));
+            Assert.IsTrue(Seen());
+        }
     }
 }

@@ -167,3 +167,21 @@ name = "Breath is warm up close"
 file = "game/Assets/Lantern/Rules/NineBreaths.cs"
 old = "!player.HasFallen && !player.HoldingBreath"
 new = "!player.HasFallen"
+
+[[break]]
+name = "The Thief can still see a hidden player"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = "player.VisibleFrom(thief.X, thief.Y)"
+new = "!player.HasFallen"
+
+[[break]]
+name = "The Owlet wakes for a hidden player"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "&& VisibleFrom(guest, body, owlet.X, owlet.Y)"
+new = "&& guest.Stands"
+
+[[break]]
+name = "Breath keeps running without the last copy"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = " || !guest.Who.Bag.IsWearing(ItemKind.HoldYourBreath)"
+new = ""
