@@ -12,20 +12,20 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 16:00, Asia/Manila)
 
-Six roles work right now, the most we allow: Producer, Lead Programmer, Gameplay Programmer, Writer Designer, Level Designer and Artist. The others wait for a place or are paused.
+Six roles work right now, the most we allow: Producer, Lead Programmer, Gameplay Programmer, Writer Designer, Level Designer and Art Director. The others wait for a place or are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`ask-advice` `52271957454`, `ask-places` `52276701831`, `ask-talk` `52278815618`; next `night-schedule`, `night-twins`, `night-pairs`, `night-cross`, `night-stall`, `nobody-house-won`, `camel-spit`), merges, reviews | Counts finishing |
+| **Producer** | Working | Counts (`ask-places` `52276701831`, `ask-talk` `52278815618`, `night-schedule` `52280587473`; next `night-twins`, `night-pairs`, `night-cross`, `night-stall`, `nobody-house-won`, `camel-spit`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Working | `3H.1`, the Accessory places (`feat/accessory-places`) | Producer review & count |
 | **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
 | **Game Designer** | Back; waits for a free place | `#100` slice 2 is merged; no unfinished branch | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Waits for a free place | Frost mint, fir, palm and small plants PASS (merged); next: the cactus cuts and the traps | The Artist |
+| **Art Director** | Working | Judges the four step-3 traps (`art/traps-step3` `df53f028`) | Producer |
 | **Writer Designer** | Working | `#98` `2R-6`: the whole Night together (`feat/night-whole` on `feat/night-stall`) | Producer review & count |
 | **Lead Programmer** | Working | `#93` `2L-8`, the gifts (`feat/nobody-gifts` on `feat/nobody-house-won` `a4c304b5`, which passed review); later the `feat/unity-world` sync | Producer review & count |
 | **Item Programmer** | Waits for a free place | Camel Spit (`e2356d0d`) is done and passed review. Next: `#91` Cold Nose, then Long Sting | Next free place |
-| **Artist and Animator** | Working | The cactus is mended and merged; now the `3C.3–6` traps (`art/traps-step3`) | Art Director |
+| **Artist and Animator** | Waits for a free place | The four step-3 traps are painted (`art/traps-step3` `df53f028`) | The Art Director's verdict |
 | **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
 | **Game Director** | Paused | [No unfinished branch](briefs.md#paused--game-director) (`review-night-pacing` `ec3ac943` merged) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
