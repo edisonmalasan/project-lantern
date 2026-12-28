@@ -48,7 +48,7 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`c5c6dfbc`) | Merged since: Thigh Bone, whom you have met (`Save 18`), the ask card, Peg's bun to carry, "What now?" and its places (`#100` slices 4 and 4b) | **66**, World **17**, `Save 18` | `rules` `52280584520` running for the bun; "What now?" runs after it | The merges below |
+| `next-playtest` (`c5c6dfbc`) | Merged since: Thigh Bone, whom you have met (`Save 18`), the ask card, Peg's bun to carry, "What now?" and its places (`#100` slices 4 and 4b) | **66**, World **17**, `Save 18` | `rules` `52281828155` green | The merges below |
 | `feat/ask-talk` (`039cdb53`) | `#100` slice 5 | — | Green, PASS | In count (`52278815618`) |
 | `feat/peg-bun-quest` (`9fb988d9`) | `#99` slice 4, second half, by the Level Designer: asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52280939661`), Producer PASS | Its count (26 mistakes) |
 | `feat/night-schedule` (`598bc152`) → `feat/night-twins` (`369ae704`) → `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) → `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-1` the schedule, `2R-2` the twins, `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop, `2R-6` the whole Night together | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4`, `2R-5` and `2R-6` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
