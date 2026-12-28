@@ -18,7 +18,10 @@ namespace Lantern.Rules
 
         private readonly Dictionary<int, Jump> sprung = new Dictionary<int, Jump>();
 
-        /// <summary>While the spring moves this Mob, leave its movement to the Host.</summary>
+        /// <summary>
+        /// While the spring moves this Mob, leave its movement to the Host: end its hop and begin no attack. MobLetGo says when
+        /// it is over, also when a thread's pull ends it in the air.
+        /// </summary>
         public bool IsSprung(int mob) => sprung.ContainsKey(mob);
 
         private void Spring(int mob)
@@ -50,10 +53,14 @@ namespace Lantern.Rules
             MobState it = MobsThere[mob];
             MobsThere.Set(mob, it.At(jump.Body.X, jump.Body.Y, it.FacesRight));
             if (down && (stopped || mover.StandsOn(jump.Body, Body.Touch, false)))
-            {
-                sprung.Remove(mob);
+                LetGoOfSpring(mob);
+        }
+
+        // Nothing if no spring moves it.
+        private void LetGoOfSpring(int mob)
+        {
+            if (sprung.Remove(mob))
                 MobLetGo?.Invoke(mob);
-            }
         }
 
         private const float HeadSpeed = 8, HeadFar = 6;

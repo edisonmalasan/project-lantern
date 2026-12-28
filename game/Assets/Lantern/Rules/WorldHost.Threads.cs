@@ -232,6 +232,7 @@ namespace Lantern.Rules
                 else if (end.To == ThreadTo.Mob)
                 {
                     mobPulledAt[end.Id] = clock;
+                    LetGoOfSpring(end.Id);
                     LetGoOfWall(end.Id);
                     LetGoOfTaken(end.Id);
                     ComeLoose(end.Id);

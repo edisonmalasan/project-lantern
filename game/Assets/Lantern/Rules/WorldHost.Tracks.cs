@@ -87,7 +87,7 @@ namespace Lantern.Rules
                 }
                 if (MobsThere[id].Act == MobAct.Hidden)
                     SettlePrints(id);
-                else if (MobsThere[id].Act is MobAct.Warns or MobAct.Rests)
+                else if (MobsThere[id].Act is MobAct.Warns or MobAct.Rests && !IsSprung(id))
                     FallsAsABody(id, elapsed);
             }
             if (pack.Attacker != 0)
