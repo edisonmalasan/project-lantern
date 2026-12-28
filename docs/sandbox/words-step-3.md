@@ -246,6 +246,7 @@ Tying has its own line because `refuse.cannot_be_placed`, *You cannot place this
 |---|---|---|
 | `item.cold_iron_bar` | Cold iron | Melted from hard ore, deep down or under the snow. |
 | `station.forge_3` | Forge 3 | It also melts cold iron, and makes weapons stronger still. |
+| `station.brewing_shelf` | Brewing Shelf | Brews potions, two bottles at a time. |
 
 ## 9. What is measured, and what is open
 
