@@ -12,19 +12,19 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 16:00, Asia/Manila)
 
-Six roles work right now, the most we allow: Producer, Lead Programmer, Gameplay Programmer, Writer Designer, Level Designer and Artist. The others wait for a place or are paused.
+Six roles work right now, the most we allow: Producer, Lead Programmer, Gameplay Programmer, Item Programmer, Level Designer and Artist. The others wait for a place or are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`ask-places` `52276701831`, `ask-talk` `52278815618`, `night-schedule` `52280587473`; next `night-twins`, `night-pairs`, `night-cross`, `night-stall`, `nobody-house-won`, `camel-spit`), merges, reviews | Counts finishing |
+| **Producer** | Working | Counts (`ask-talk` `52278815618`, `night-schedule` `52280587473`, `night-twins` `52281285289`; next `night-pairs`, `night-cross`, `night-stall`, `night-whole`, `nobody-house-won`, `camel-spit`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Working | `3H.1`, the Accessory places (`feat/accessory-places`) | Producer review & count |
 | **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
 | **Game Designer** | Back; waits for a free place | `#100` slice 2 is merged; no unfinished branch | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Waits for a free place | Step-3 traps judged: four small mends (`verdict/traps-step3` `4be3ef93`); next: looks again | The Artist |
-| **Writer Designer** | Working | `#98` `2R-6`: the whole Night together (`feat/night-whole` on `feat/night-stall`) | Producer review & count |
+| **Writer Designer** | Waits for a free place | `#98` `2R-6` is done and passed review (`feat/night-whole` `c7a4fc4c`). Next: `2S` The Other Boot | Next free place |
 | **Lead Programmer** | Working | `#93` `2L-8`, the gifts (`feat/nobody-gifts` on `feat/nobody-house-won` `a4c304b5`, which passed review); later the `feat/unity-world` sync | Producer review & count |
-| **Item Programmer** | Waits for a free place | Camel Spit (`e2356d0d`) is done and passed review. Next: `#91` Cold Nose, then Long Sting | Next free place |
+| **Item Programmer** | Working | `#91` Cold Nose, first slice (`feat/cold-nose`); then its second slice and Long Sting | Producer review & count |
 | **Artist and Animator** | Working | Mends the four step-3 traps (`art/traps-step3`) | Art Director |
 | **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
 | **Game Director** | Paused | [No unfinished branch](briefs.md#paused--game-director) (`review-night-pacing` `ec3ac943` merged) | Resume |
@@ -37,4 +37,4 @@ Six roles work right now, the most we allow: Producer, Lead Programmer, Gameplay
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
 
-*Next code pickup for a free programmer:* `#91` Cold Nose ([ticket](../sandbox/ticket-land-weapons.md), section 5), promised to the Item Programmer.
+*Next code pickup for a free programmer:* `#96` slices 3–5, `#95` slice 4, `#75` slice 3.
