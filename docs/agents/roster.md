@@ -10,22 +10,22 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 4. **Merged since 14:18 (`9103a643`):** `#94` Crumb's live stall (`5adb0730`, closed), `#81` cactus pricks (`42ccffca`, `HurtOf 7`, closed), `#91` Conker (`9103a643`, `Messages 59`), `3H.1` accessory-places spec (`546f9c0f`), `2I` review (`e0d9c812`, `#100` opened), `screens-two-night` (`6ba2daea`), `art-bag2-and-npcs` (`2516d6b5`), Night pacing & five cures (`ec3ac943`, `fb427527`), Hammer shape words (`6161da50`) & Peg words (`22977346`).
 
-## All roles — one line each (2026-12-29, 02:55, Asia/Manila)
+## All roles — one line each (2026-12-29, 06:15, Asia/Manila)
 
-Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the two costumes, `art/worn-costumes`). That is six, the most at one time.
+Working now: Producer, Item Programmer, Gameplay Programmer, Writer Designer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the two costumes, `art/worn-costumes`). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`going-home`, `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/sand`, `merge/home`, `merge/weapons`), reviews | Counts finishing |
-| **Gameplay Programmer** | Paused | The Boot is whole and joined (`merge/boot-2` `4f511503`) | — |
-| **Level Designer** | Working | Builds the worn finds, slices 1 to 5 (`feat/worn-finds`); the ticket is READY | Reviews the Small World's plan (`feat/small-plan`) |
-| **Game Designer** | Paused | The ticket `3H.2` is written | What its review asks |
+| **Producer** | Working | Merges the sand, going home and the three weapons; the counts of The Boot | The test run |
+| **Gameplay Programmer** | Working | Finishes the worn finds, slices 1 to 5, and joins them with 6 to 11 (`feat/worn-finds`) | Review |
+| **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
+| **Game Designer** | Free | Read The Boot: one double Light found | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused | The Lost Postman PASS, merged | The two costumes, once drawn (Peg, the things in the World and the weapons in use are merged, judged by the Producer) |
+| **Art Director** | Free | — | Judges the two costumes, once drawn |
 | **Writer Designer** | Working | The ticket for the ground of the Small World, `3a.2` (`docs/ticket-small-ground`) | A reader, before it is built |
-| **Lead Programmer** | Paused | Three reviews waiting were given to others | `feat/unity-world` up to date after the merges |
-| **Item Programmer** | Working | Builds the worn finds, slices 6 to 11 (`feat/worn-finds-b`) | What the counts find |
-| **Artist and Animator** | Paused | Peg is drawn by a helper and merged (#99) | The two costumes, and other worn finds that show |
+| **Lead Programmer** | Free | Read `3H.2`, `3a.1` and `#74`: one fault in the rolling head | Reviews `feat/worn-finds-b` and `feat/small-plan` at the next free place; `feat/unity-world` up to date after the merges |
+| **Item Programmer** | Working | Two faults: Long Sting's double Light (`merge/boot-2`), the rolling head on a slope (`feat/uncle-weapons-2`) | A look by the Producer |
+| **Artist and Animator** | Free | Checked Peg; a helper draws the two costumes (`art/worn-costumes`) | The painter's queue ([later-slices.md](later-slices.md)) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
