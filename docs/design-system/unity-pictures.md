@@ -41,6 +41,7 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 | `Drawn/hand` | 1024 × 1148 | 160 | by its list, 50 pictures | Clamp | sRGB | 2048 | players 5 | own light |
 | `Drawn/stands` | 1600 × 2520 | 160 | by its list, 82 pictures | Clamp | sRGB | 4096 | objects -70, signs 6 | both, see `ownLight` |
 | `Drawn/icons` | 600 × 596 | 72 | by its list, 59 pictures | Clamp | sRGB | 2048 | signs 6 | own light |
+| `Drawn/step-2-ui` | 896 × 576 | 112 | by its list, 36 pictures | Clamp | sRGB | 2048 | signs 6 | own light |
 | `Drawn/traps` | 1100 × 1120 | 160 | by its list, 34 pictures | Clamp | sRGB | 2048 | objects -70, on the ground -40, mobs -30 | both, see `ownLight` |
 | `Drawn/turf` | 512 × 312 | 80 | by its list, 16 pictures | Clamp | sRGB | 2048 | ground edge -50 | lit |
 | `Drawn/edge-stone`, `Drawn/edge-hard`, `Drawn/edge-silt`, `Drawn/edge-rubble`, `Drawn/edge-ore`, `Drawn/edge-frame`, `Drawn/edge-soil` | 1024 × 452 | 80 | by its list, 52 pictures | Clamp | sRGB | 2048 | ground edge -50 | lit |
@@ -48,6 +49,10 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 | `Drawn/edge-wall` | 1024 × 452 | 80 | by its list, 52 pictures | Clamp | sRGB | 2048 | back wall edge -90 | lit |
 | `Drawn/edge-wall-mask` | 1024 × 452 | 80 | at the places of its edge sheet | Clamp | plain numbers | 2048 | back wall edge -90 | lit |
 <!-- end -->
+
+### Step 2 screen pictures
+
+The [door card, umbrella, paints and walls](first-world-sheets.md#step-2-screens) use the drawn sheet `Drawn/step-2-ui` in pass 1. Keep it for step 2 on the canvas. Each box has a centre pivot and two source pixels per reference screen pixel. Set the canvas sizes to 48, 78, 56 and 56 respectively before applying the screen scale. Every part has `ownLight` and sorts with signs at 6.
 
 ## Pass 2
 
