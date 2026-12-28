@@ -73,7 +73,9 @@ On landing remove the lane, reflect the teeth across the top and light both side
 
 [Whistle, live jet and cooling wisp](pictures/steam-valve.png). Mount at the middle of the back face, one Block behind the mouth. Rotate the whole stack for a wall or ceiling. The picture shows the full reach sideways and three views of the wheel as the whistle builds.
 
-At the whistle, draw the lane immediately. Turn the wheel 90° at each third of the 0.70 s warning. Lift the little side cap with the bell and grow the pale cone to one Block. At 0.70 s replace the guides and cone with twelve half-Block repeats of the same jet frame, starting at the mouth. Cycle 1, 2, 3 at 12 frames/s. Each rib moves a third of its spacing. The outer ink edges mark a single Block across. A first touch anywhere in the six cells during the live 1.50 s pushes 6 and gives Wet for 8 s.
+At the whistle, draw the lane immediately. Turn the wheel 90° at each third of the 0.70 s warning. Lift the little side cap with the bell and grow the pale cone to one Block. For all three turns place the metal at local y = −160 px and the matching `-light` at −186 px before rotation. This keeps the pink inside the lane and the nozzle clear.
+
+At 0.70 s replace the guides and cone with twelve half-Block repeats of the same jet frame, starting at the mouth (−160 px). Cycle 1, 2, 3 at 12 frames/s. Each rib moves a third of its spacing. The outer ink edges mark a single Block across. A first touch anywhere in the six cells during the live 1.50 s pushes 6 and gives Wet for 8 s.
 
 At 2.20 s remove the entire jet and the lit mouth. Hold the wheel still as the cooling wisp fades for 4 s. Ready at 6.20 s.
 

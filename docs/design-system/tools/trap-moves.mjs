@@ -67,7 +67,7 @@ export function steam(t) {
       for (let i=0;i<12;i++) frame.push(cut('steam-jet-'+phase,0,-160-80*i));
     }
     const name='steam-valve-warn-'+stage;
-    frame.push(cut(name,0,-160),cut(name+'-light',0,-160));
+    frame.push(cut(name,0,-160),cut(name+'-light',0,-186));
   } else {
     const much=ready ? .44 : .68*(6.2-t)/4;
     frame.push(cut('steam-wisp',-4,-158,{much,sy:ready ? .78 : 1.35}));
@@ -160,6 +160,16 @@ export function checkMoves(parts) {
   assert.deepEqual(weight(.6,{gap:4}).filter(v=>v.name.endsWith('lane')).map(v=>v.x),[-240,240]);
   for (const t of [-1,0,.24,.48,.699,.7,.8,.9,2.199,2.2,6.199,6.2])
     expect(steam(t),t>=0 && t<2.2,t<0 || t>=6.2);
+  for (const t of [0,.24,.48,.7,2.199]) {
+    const frame=steam(t), light=frame.find(v=>v.name.endsWith('-light'));
+    const metal=frame.find(v=>v.name+'-light'===light.name);
+    assert.equal(metal.y,-160);
+    const {data,width,hingeY}=names.get(light.name);
+    for (let i=0;i<data.length;i+=4) if (data[i+3]) {
+      const y=light.y+Math.floor(i/(4*width))-hingeY;
+      assert(y<metal.y,'Steam warning on the safe nozzle at y = '+y);
+    }
+  }
   for (const t of [.7,.8,.9]) {
     const jet=steam(t).filter(p=>p.name.startsWith('steam-jet'));
     assert.equal(jet.length,12);
