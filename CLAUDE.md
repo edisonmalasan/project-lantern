@@ -449,12 +449,13 @@ Arrows to friends, pings, and the lists of characters and Worlds, so far without
 
 ### What the World looks like
 
-U4 of `docs/sandbox/unity-side.md`, in `Lantern/Rules`. The game does not use it yet.
+U4 and U7 of `docs/sandbox/unity-side.md`, in `Lantern/Rules`. The game does not use them yet.
 
 - Each PC keeps one `ChunkViews` for its World (a Guest's with `ArrivedChunks.Has`). In every picture call `Look` and do as it says in the same one: draw each Chunk of `draw` with `ChunkPainter.Paint`, in a view made now if there is none, and destroy the views of `free`.
 - A painted Chunk is four lists of shapes, back to front: walls, trees, other objects, Blocks: the ground lies over the feet of what stands on it. Draw a list of all Chunks before the next list. Each list of one Chunk fits a mesh with 16-bit indices.
 - Colours and shapes are data: `Resources/PlainBlocks.json`, a copy of `docs/design-system/plain-blocks.json` that a test holds to it. Change the sheet, then copy it. `PlainLook.Read` reads it.
-- How dark anything is, and how deep ground sinks into the dark, is not painted here: that is the light picture's.
+- For U7 (#43), keep a `LightPicture` for the World, with `ArrivedChunks.Has` on a Guest. In each picture call `Update` with the view, all `ShiningPlayer`s (yourself and friends, by player number), `LightPicture.Lamps(world, objects, flames, hung)` and `WorldClock.Daylight`. Include sources outside the view. The first evening uses `Light.DaylightInTheBright`.
+- Upload only the rectangle it returns, in World coordinates relative to the texture's `Corner`. Width zero means nothing changed. Rows run upwards. `Darkness` is one byte per cell (255 dark). For the colour picture use `Cells` instead, three bytes per cell in order of day, lamp and depth. Smooth day and lamp before applying `Brightness.Of` with the clock's dimness. Use depth only to blend ground towards ink afterwards. See `docs/sandbox/look.md`, "How bright a picture is shown". The shader and texture belong to S3.
 
 ### Check without Unity
 

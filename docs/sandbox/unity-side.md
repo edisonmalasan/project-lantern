@@ -95,6 +95,10 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 
 **U4, as built** (2026-12-26): grass lies on Meadow soil only under an empty Spot with no back wall ([turf](../design-system/turf.md)). The sheet has no look yet for slopes, half Blocks and an open door, and no colour for the pale line of bare soil: they are drawn as their fill, shut, and without that line. Switched-off Blocks, paint and sickness are not drawn. Deep ground sinking into the dark is left to U7.
 
+**U7, as built** (2026-12-26). `LightPicture` gives one byte of darkness per cell. The [colour blend](look.md#how-bright-a-picture-is-shown) also needs day, lamp and ground depth separately, so `Cells` gives those three bytes to S3. The shell smooths them. The light follows a player's middle a quarter of a Block past a cell boundary on each axis independently.
+
+In the 24 × 14 test view, the first picture costs 8,142 cell calculations in `Light`, counting day and lamp separately including the margin. One dig costs 441 by day, 289 in the cave beside the player, and 529 beside a lamp. Each needs a rectangle of 15 cells for the texture. Running 100 Blocks at 9 per second in 667 frames gives 11 full updates and 100 partial updates of 380 cells each. These counts leave the Unity timings below to D2.
+
 U1 comes first in its wave, because U4 and the shell are tried on its World. Its key is the sheet's own: there `K` is a workbench, while `WorldText` uses `K` for a cactus. U9 changes Step 0's movement, so it waits for a Unity run to be proven and goes on the shell's branch.
 
 **Not filled:** #45 (crafting), #46 (new Worlds: the maker is written, the screen is not), #47 (falling: nothing hurts yet). Of #44 only picking up and the quick bar.
