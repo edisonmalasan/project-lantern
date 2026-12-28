@@ -160,7 +160,7 @@ namespace Lantern.Rules
 
             // Test the leading foot, including when the split left it between columns.
             int row = (int)Math.Round(it.Y - it.Line.Height / 2);
-            float left = (float)elapsed * it.Line.Speed;
+            float left = (float)elapsed * TravelSpeed(id);
             while (left > 0)
             {
                 float step = Math.Min(left, 0.25f);
@@ -203,7 +203,7 @@ namespace Lantern.Rules
             }
             if (!(nearest is Body target) || it.IsStuck(clock))
                 return;
-            turn.Steps += elapsed * it.Line.Speed;
+            turn.Steps += elapsed * TravelSpeed(id);
             while (turn.Steps + CamelEpsilon >= 1)
             {
                 turn.Steps--;

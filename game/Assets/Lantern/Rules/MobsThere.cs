@@ -102,7 +102,7 @@ namespace Lantern.Rules
         /// also for whoever comes near in the middle of it.
         /// </summary>
         public readonly float FromX, FromY;
-        /// <summary>What goes on after a blow: Burning, and Stuck.</summary>
+        /// <summary>Effects kept when the Mob moves or changes its act.</summary>
         public readonly Lasting Lasting;
         public double StuckUntil => Lasting.StuckUntil;
         /// <summary>For a Gulp with a gate: which side it guards.</summary>
@@ -233,6 +233,10 @@ namespace Lantern.Rules
         internal MobState Stuck(double until) => Under(Lasting.Stuck(until));
 
         public bool IsStuck(double now) => Lasting.IsStuck(now);
+
+        /// <summary>Walk, fly or climb this many Blocks a second.</summary>
+        public float TravelSpeed(double now, bool held = false) =>
+            IsStuck(now) ? 0 : Line.Speed * Lasting.TravelFactor(now, held);
 
         /// <summary>Where it is, which way it looks and how it is hurt may be told a little later. All else at once.</summary>
         internal bool DoesAsBefore(MobState before) => Kind == before.Kind && Form == before.Form && Act == before.Act && Since == before.Since

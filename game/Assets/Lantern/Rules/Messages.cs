@@ -184,7 +184,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 56;
+        public const ushort Version = 65;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -546,9 +546,10 @@ namespace Lantern.Rules
             writer.Write(lasting.BurnsUntil);
             writer.Write(lasting.BurnsBy);
             writer.Write(lasting.StuckUntil);
+            writer.Write(lasting.SlowedUntil);
         }
 
-        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32(), ReadTime(reader));
+        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32(), ReadTime(reader), ReadTime(reader));
 
         public static void Write(BinaryWriter writer, BossFire fire)
         {

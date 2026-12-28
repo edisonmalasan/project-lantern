@@ -13,7 +13,7 @@ namespace Lantern.Rules
         public const float Radius = 0.1f;
 
         // The longest piece of its curve that is flown as a straight line.
-        private const double Piece = 0.02;
+        internal const double Piece = 0.02;
 
         /// <summary>A shot of the weapon whose blow this is, as strong as the blow.</summary>
         public Shot(Blow blow) : this(blow, PowerOf(blow))
@@ -48,14 +48,15 @@ namespace Lantern.Rules
             : target.Touches(X, Y, Power.Round);
 
         /// <summary>Takes it on until it has flown this long; never back.</summary>
-        public void FlyTo(World world, double age)
+        public void FlyTo(World world, double age, WorldObjects objects = null)
         {
             double end = Math.Min(age, Power.Life);
             while (!Gone && Age < end)
             {
                 double next = Math.Min(Age + Piece, end);
                 (float x, float y) = Path.At(next);
-                Stuck = CellCast.First(world, X, Y, x, y, Radius, false);
+                float radius = Blow.Weapon == ItemKind.CamelSpit ? Power.Round : Radius;
+                Stuck = CellCast.First(world, X, Y, x, y, radius, false, objects: objects);
                 if (Stuck is CellHit hit)
                 {
                     Age += (next - Age) * hit.Along;
@@ -108,13 +109,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>Flies every shot up to now, and gives back those that have ended: stuck or spent.</summary>
-        public IReadOnlyList<Shot> Advance(World world, double now)
+        public IReadOnlyList<Shot> Advance(World world, double now, WorldObjects objects = null)
         {
             // No list until one has ended, which in most steps none has.
             List<Shot> ended = null;
             foreach (Shot shot in flying)
             {
-                shot.FlyTo(world, now - shot.Blow.Time);
+                shot.FlyTo(world, now - shot.Blow.Time, objects);
                 if (shot.Gone)
                     (ended ?? (ended = new List<Shot>())).Add(shot);
             }

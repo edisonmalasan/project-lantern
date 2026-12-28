@@ -420,5 +420,5 @@ new = '.Lasting.Stuck(0).Burning(0, 0)'
 [[break]]
 name = "wax puts the fire out"
 file = "game/Assets/Lantern/Rules/Lasting.cs"
-old = 'new Lasting(BurnsUntil, BurnsBy, until)'
-new = 'new Lasting(0, 0, until)'
+old = 'new Lasting(BurnsUntil, BurnsBy, until, SlowedUntil)'
+new = 'new Lasting(0, 0, until, SlowedUntil)'

@@ -234,6 +234,17 @@ namespace Lantern.Rules
 
         // ---- Hits
 
+        private bool FirstInSpit(Blow blow, WeaponHit hit, Body room)
+        {
+            if (!(hit.Time >= blow.Time && hit.Time < blow.Time + CamelSpit.Life && hit.Time <= clock + 0.1))
+                return false;
+            var targets = WhatHelpersSee(new Body(blow.X, blow.Y, 0, 0))
+                .Where(one => !one.Target.Equals(hit.Target)).Select(one => (one.Target, one.Body)).ToList();
+            targets.Add((hit.Target, room));
+            return CamelSpit.First(world, objects, blow, targets, hit.Time + 1e-6) is WeaponHit first
+                && first.Target.Equals(hit.Target);
+        }
+
         private HitAnswer Strike(Asked asked, WeaponHit hit)
         {
             HitTarget target = hit.Target;
@@ -254,6 +265,8 @@ namespace Lantern.Rules
             if (origin is Body blowFrom && Stopped(target, blowFrom))
                 return new HitAnswer(HitRefusal.Guarded);
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
+            if (own is Blow spit && spit.Weapon == ItemKind.CamelSpit && !FirstInSpit(spit, hit, room))
+                return new HitAnswer(HitRefusal.TooFar);
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
                 return new HitAnswer(HitRefusal.NothingThere);
             HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
@@ -290,6 +303,8 @@ namespace Lantern.Rules
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
+            if (damage > 0 && !newBody && target.On == HitOn.Mob && own?.Weapon == ItemKind.CamelSpit)
+                Slow(target.Number, CamelSpit.Slows);
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
                 LandsJar(body, asked.Player);
             if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)

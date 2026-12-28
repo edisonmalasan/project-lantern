@@ -155,6 +155,7 @@ namespace Lantern.Rules
 
         public WeaponClass Class => Style switch
         {
+            HandStyle.Shoot when Kind == ItemKind.CamelSpit => WeaponClass.Spark,
             HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
             HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark,
             HandStyle.Baton => WeaponClass.Flock,
@@ -293,6 +294,9 @@ namespace Lantern.Rules
         public static readonly Weapon SnowRoller = new Weapon(ItemKind.SnowRoller, HandStyle.Roll, 0.12, 0, 0.88,
             new Power(14, 16f, 8f, 2f, 0f, fastest: 30f));
 
+        public static readonly Weapon CamelSpit = new Weapon(ItemKind.CamelSpit, HandStyle.Shoot, 0.04, 0, 0.36,
+            new Power(11, 9f, 15f, 0.6f, 10f, round: 0.2f));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -318,6 +322,7 @@ namespace Lantern.Rules
             ItemKind.UnderGlass => UnderGlass,
             ItemKind.Icicle => Icicle,
             ItemKind.SnowRoller => SnowRoller,
+            ItemKind.CamelSpit => CamelSpit,
             _ => null
         };
 
