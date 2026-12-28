@@ -24,16 +24,16 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | **2 The first lands, and a home** | You walk from the meadow into the snow and into the sand, and somebody moves in with you | Long Meadow, Whitewood, Singing Dunes, Caverns; the World is 800 × 240 | Great-Uncle Gulp, Nobody Home | A Resident lives in a room you built, and you have been in all five lands |
 | **3 The long way down** | A full Small World, 2000 × 600, with a map, better metal and the first evil | Bad Orchard, Lampcaps, *Leaf Deep* | **The Last Bite,** Tall Goodnight, Neverback | Four friends can each go their own way |
 | **4a Water** | Water flows, and two lands are full of it | Two Shores, Big Green | Lost Property, The Carried Queen, Sixty of Us | You swim, dive and fish |
-| **4b The other evil** | Everything the smallest version promises | Throat, Locked Library, *Lost Coat* | **The Raw Nerve, Put Together Wrong** | Gate 3: **the smallest version that deserves the name** |
+| **4b The other evil** | Everything the smallest version promises | Throat, Locked Library | **The Raw Nerve, Put Together Wrong** | Gate 3: **the smallest version that deserves the name** |
 | **5a Our city** | Machines, carts, towns, games against each other, building without limits | A town of ours | none | People show each other what they built |
-| **5b Wild nights** | Many more ways to fight, and five new nights to use them in | High Islands, *Picnic* | none new; the nights have their own | You choose your evening |
+| **5b Wild nights** | Many more ways to fight, and five new nights to use them in | High Islands, *Picnic*, *Lost Coat* (Medium Worlds, [decision 76](../decisions.md)) | none new; the nights have their own | You choose your evening |
 | **6 The Turning Point** | The first half of the story ends, and the World changes for good | Low Fires, then the Hurry and the mixed lands, *Lightning Fields* | **The Long Herd,** Slow Winter, Gone Already | The held-back minutes burst out |
 | **7a The machines** | The second half: harder, faster, stranger | *Loud Range* | **Stop Press, Wrong Number, Follow the Pattern,** Crosswind | Forge 7 |
 | **7b The green and the stone** | Something grows towards your lamp | Toad Court | **Late Bloomer, Long Patience,** The One That Got Away | Spreading slows down for good; Forge 8 |
 | **8a Midnight** | The best weapons and the ending | Black Above | All About Me, The Other Two, **House Rules, The Quarters, The Keeper** | The ending |
 | **8b After midnight** | Everything for those who stay | *Loose Fen* | Shall We?, All Hands | Large Worlds, special seeds, the great nights |
 
-- **Our own six:** one in each of 3, 4b, 5b, 6, 7a and 8b, with its mini boss and its boss. Nothing on the way to the ending needs them, so whichever is late can wait. A Small World holds one, a Medium three, a Large all six ([decision 70](../decisions.md)).
+- **Our own six:** in 3 (*Leaf Deep*), 5b (*Picnic* and *Lost Coat*, [decision 76](../decisions.md)), 6, 7a and 8b, each with its mini boss and its boss. Nothing on the way to the ending needs them, so whichever is late can wait. A Small World holds one (*Leaf Deep*), a Medium three, a Large all six ([decisions 70 and 76](../decisions.md)).
 - **The small lands** come with the step in [their table](lands.md#the-small-lands-inside-the-others), never before the land they lie in.
 - **The Sunk City grows too:** the Wheelhouse with 3, the Cisterns with 4a, the Heartworks with 8a. It is one land with many halls, no longer the whole World.
 - **Every step brings** the weapons of its lands and bosses, for all four Classes and never fewer than four, and the Armour, light and furniture of its lands.
@@ -47,8 +47,8 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | 1 | Luck in every roll; marks for sick, off and placed; half Blocks in the saved format |
 | 2 | Bright and Dim, rooms, coins, paint, the hammer, the Reel, the Night of Lost Things, one weather for each new land |
 | 3 | The map, Accessories, potions, Quests, five traps, the full bar for Events, spreading |
-| 4a, 4b | Liquids, growing, fishing, Tunings, Skim, saved sets, dyes and lamp colours, the notebook, Gentle and the Steady Hand |
-| 5a | Threads and levers, pumps, coatings, decorating, towns, tools, Poppers, carts, riding, pets, Free Build, duels. **Furniture themes: two first, the rest only when these have worked.** The Movers, The Parade |
+| 4a, 4b | Liquids, growing, fishing, the first eight Tunings ([decision 76](../decisions.md)), Skim, saved sets, dyes and lamp colours, the notebook, Gentle and the Steady Hand |
+| 5a | Threads and levers, pumps, coatings, decorating, towns, tools, Poppers, carts, riding, pets, Free Build, duels, the other twelve Tunings, seven more pocket instruments and the first two Great Works ([decision 76](../decisions.md)). **Furniture themes: two first, the rest only when these have worked.** The Movers, The Parade |
 | 5b | Sets, flasks, Lines, new kinds of weapons, an uninvited house. Drip Night, The Long Dim, Toy March, One Lamp Too Many, Opening Night |
 | 6 | Class Pins, vaults, storms, chalk and bellows, liquids that meet, moods, All Aboard |
 | 7a, 7b | Trees of joining, wings, Tailwind, gales, statues, golf, Hard for every boss, A Tragedy, Visiting Day |
@@ -86,11 +86,11 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 3.2 Ores | 1 brass | 3 cold iron, 4b blue copper, 6 singing nickel, then thunder tin, 7a clock silver, 8a dawn metal |
 | 3.3 Stations | 1 workbench, Forge 2 | [One forge step with each stage](crafting-and-home.md#1-the-chain-stage-by-stage) |
 | 3.4 Recipes | 1: 29 of them | 471 so far, and those of the new lands |
-| 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and three dishes |
+| 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4a growing (6 herbs) and five dishes ([decision 76](../decisions.md)) |
 | 3.6 Fishing | 4 | 5 more liquids and pets |
 | 4.1 Classes | 1: all four | |
 | 4.2 Armour, Accessories, looks | 2 first Armour | 3 Accessories, 4 saved sets and dyes, 6 joining two |
-| 4.3 Tunings | 4 | |
+| 4.3 Tunings | 4b (first eight, [decision 76](../decisions.md)) | 5a (the other twelve) |
 | 4.4 Movement gear | 1 hooks you place | 2 the Reel, which Old Hush gives from then on, 4a Skim (Sixty of Us), 5a carts and riding, 7a Tailwind (Crosswind). Moving Accessories 3, 5, 6 and 7 |
 | 4.5 Growing for good | 1 a spare flame | 3 spare wicks and the 4th slot, 6 the 5th, 7b the 6th, 8a the 7th |
 | 4.6 Boss progress and own loot | 1 | Every step |
@@ -111,8 +111,8 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | Damage numbers, Clean Hits, safe time after a hit | 1 | |
 | Lasting effects | 1 Burning only | 4 Wet, Stuck, Open; the others with their places |
 | Special shots, Poppers, practice dummy, dinner bell | 1 Rope shot and the other three | 4 more shots, 7 the Street Cannon |
-| Beating many of one Mob | 1 counting only | 4 the signs and the visitor |
-| Pocket instruments | 4, if there is time | |
+| Beating many of one Mob | 1 counting only | 4b the wall signs; 5a the visitor ([decision 76](../decisions.md)) |
+| Pocket instruments | 3 Moon Glass and Small Vane | 5a the other seven and friend sharing ([decision 76](../decisions.md)) |
 
 **Weapons, 62 in all,** [each with its step](weapons-by-step.md): 9, 8, 6, 6, 6, 6, 8 and 13. After that each step brings those of its bosses, its Mobs and its places, for all four Classes. No step brings fewer than four new ones, because they are what the user asked for most.
 
