@@ -311,6 +311,174 @@ old = "if (Health == 0 || damage"
 new = "HurtAt = now;\n            if (Health == 0 || damage"
 
 [[break]]
+name = "The seconds left are rounded down"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Math.Ceiling("
+new = "Math.Floor("
+
+[[break]]
+name = "They vanish while a Mob attacks"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "MobsThere.Ids.Any(id => HomeHold.Threatens(world, MobsThere[id], here))"
+new = "false"
+
+[[break]]
+name = "A Postman eleven Blocks away does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Math.Max(ThreatWithin, mob.Line.AttackFar)"
+new = "ThreatWithin"
+
+[[break]]
+name = "A short attack counts only within its reach"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Math.Max(ThreatWithin, mob.Line.AttackFar)"
+new = "mob.Line.AttackFar"
+
+[[break]]
+name = "A Mob threatens through stone"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobSight.Sees(world, mob.X, mob.Y, player, Math.Max(ThreatWithin, mob.Line.AttackFar))"
+new = "player.IsWithin(Math.Max(ThreatWithin, mob.Line.AttackFar), mob.X, mob.Y)"
+
+[[break]]
+name = "A Mob that only follows them counts"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Warns or"
+new = "MobAct.Goes or MobAct.Warns or"
+
+[[break]]
+name = "A warning does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Warns or "
+new = ""
+
+[[break]]
+name = "A thrown attack under way does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Strikes or "
+new = ""
+
+[[break]]
+name = "A slide does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Slides or "
+new = ""
+
+[[break]]
+name = "A hop does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = " or MobAct.Hops"
+new = ""
+
+[[break]]
+name = "A Mob that hurts nobody counts"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "mob.Line.Hit > 0 && "
+new = ""
+
+[[break]]
+name = "A camel's noose does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Camel.IsAttack(mob.Act)"
+new = "false"
+
+[[break]]
+name = "A beaten Mob still threatens"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "mob.Health > 0\n            && "
+new = ""
+
+[[break]]
+name = "A traveller escapes with the warm bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (false)"
+
+[[break]]
+name = "The bun is looked for only when they begin"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (trip == null && CarriesWarmBun(player))"
+
+[[break]]
+name = "The bun is looked for only at the last moment"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (trip != null && CarriesWarmBun(player))"
+
+[[break]]
+name = "A thread is named before the bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (ThreadOf(player).IsNothing && HoldersOf(ThreadEnd.OnPlayer(player)).Count == 0 && CarriesWarmBun(player))"
+
+[[break]]
+name = "A boss is named before the bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesWarmBun(player))"
+new = "if (!IsAnyFight && CarriesWarmBun(player))"
+
+[[break]]
+name = "A cold bun keeps them here too"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "bunCarrier == player"
+
+[[break]]
+name = "At exactly 300 seconds the bun lets them go"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "bunCarrier == player && clock < bunUntil"
+
+[[break]]
+name = "Somebody else's bun keeps them here"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "bunCarrier != null && clock <= bunUntil"
+
+[[break]]
+name = "The bun on their mouse is forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bunCarrier == player && clock <= bunUntil"
+new = "FindBunPlace(guests[player].Who.Bag, ItemKind.Bun) > 0"
+
+[[break]]
+name = "Nothing that they ask for ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "InterruptsHome(MessageKind kind) => !(kind is"
+new = "InterruptsHome(MessageKind kind) => false && !(kind is"
+
+[[break]]
+name = "Whatever their PC says ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "InterruptsHome(MessageKind kind) => !(kind is"
+new = "InterruptsHome(MessageKind kind) => true || !(kind is"
+
+[[break]]
+name = "A shot from before that hits ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "or MessageKind.Hits or"
+new = "or"
+
+[[break]]
+name = "What they touch ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "or MessageKind.PickUp or"
+new = "or"
+
+[[break]]
+name = "Putting a lamp or a box there lets them go home"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (what != LeftThing.Flame)\n                StopHome"
+new = "if (what == default)\n                StopHome"
+
+[[break]]
+name = "A flame that sticks ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (what != LeftThing.Flame)\n                StopHome"
+new = "if (what != default)\n                StopHome"
+
+[[break]]
 name = "A thread that the Host refuses lets them go home"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = "StopHome(asked.Guest, HomeResult.Thread);\n            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end);"
