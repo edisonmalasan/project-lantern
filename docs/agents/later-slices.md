@@ -4,6 +4,7 @@ Only what is still open. Checked against the code on **2026-12-29**. Settled not
 
 ## Notes for later code slices
 
+- **Sand Gulp and the spring (`WorldHost.Sand.cs`, `RunsApart`):** add `|| IsSprung(mob)` beside `taken.ContainsKey(mob)`, with a test on a Gulp of 60,000 health. Today no second blow is weak enough to reach it.
 - **Traps (`3C.2b`):** disarming with the hammer, thrown things or thread ends that set off an untied organ, damage to Mobs that grows with the World, and quarter damage against bosses.
 - **A beaten Gulp, for its picture ([gulp-crumb-moves.md](../design-system/gulp-crumb-moves.md)):** its garden lies for 6 s and then sinks for 2 s. All that the page asked of the rules is merged.
 - **Little Uncle as a ball (`#74`):** a hole for a ball gives a little hill until [the other three shapes have been played](../sandbox/uncle-weapons.md).
