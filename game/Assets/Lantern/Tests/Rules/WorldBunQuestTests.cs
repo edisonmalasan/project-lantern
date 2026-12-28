@@ -678,8 +678,12 @@ namespace Lantern.Tests.Rules
             PutPlayerAt(digger, Peg.Feet.X + 0.5f);
             Assert.AreEqual(Refusal.None, AskQuestSync(digger, QuestWish.GiveBun));
             Spot underPeg = new Spot(Peg.Feet.X, Peg.Feet.Y - 1);
-            truth[underPeg] = default;
-            host.Changed(underPeg);
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                Spot hole = new Spot(Peg.Feet.X + dx, Peg.Feet.Y - 1);
+                truth[hole] = default;
+                host.Changed(hole);
+            }
             host.Tick(now + 0.3);
             Assert.AreEqual(underPeg, Peg.Next, "starts dropping at once without waiting 4 s");
             host.Tick(now + 0.3 + ResidentState.StepSeconds);
