@@ -99,7 +99,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheFrameAndTheSurfaceStillHaveTheirUsualChecks()
         {
-            var spots = new[] { new Spot(0, 77), new Spot(75, 419), new Spot(60, 426), new Spot(made.Plan.Start.X - 10, 432) };
+            var spots = new[] { new Spot(0, 77), new Spot(900, 419), new Spot(900, 426), new Spot(made.Plan.Start.X - 10, 432) };
             var old = spots.Select(spot => made.World[spot]).ToArray();
             try
             {

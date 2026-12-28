@@ -64,7 +64,7 @@ def small(first, last, env):
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             rows = list(pool.map(measure, pairs))
         print("Small 2000 x 600, both sides, one worker per processor. Maxima before rechecks:")
-        for field in ("baseline", "peak", "extra", "bytes", "build_ms", "walk_ms", "dig_ms", "total_ms"):
+        for field in ("baseline", "peak", "extra", "bytes", "total_ms"):
             worst = max(rows, key=lambda row: row[field])
             print(f'{field} {worst[field]} (seed {worst["seed"]}, mirrored {worst["mirrored"]})')
         plans = sum(row["plans"] for row in rows)

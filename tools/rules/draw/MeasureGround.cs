@@ -40,14 +40,6 @@ internal static class MeasureGround
             throw new InvalidDataException($"seed {seed}, mirrored {mirrored}: {string.Join(", ", made.Faults)}");
 
         World world = made.World;
-        Spot start = made.Plan.Start;
-        var walker = new Walker(world, made.Plan.Finds);
-        double built = watch.Elapsed.TotalMilliseconds;
-        Walk walking = walker.From(start, false);
-        double walked = watch.Elapsed.TotalMilliseconds;
-        Walk digging = walker.From(start, true);
-        double dug = watch.Elapsed.TotalMilliseconds;
-        Spot? walkTrap = walking.Trap, digTrap = digging.Trap;
         watch.Stop();
         process.Refresh();
         long peak = process.PeakWorkingSet64;
@@ -57,8 +49,7 @@ internal static class MeasureGround
         {
             seed, mirrored, attempts = made.Plan.Attempt + 1, plans = made.WorldsBuilt,
             baseline, peak, extra = peak - baseline, bytes,
-            build_ms = built, walk_ms = walked - built, dig_ms = dug - walked, total_ms = watch.Elapsed.TotalMilliseconds,
-            walk_trap = walkTrap?.ToString(), dig_trap = digTrap?.ToString()
+            total_ms = watch.Elapsed.TotalMilliseconds
         }));
         return 0;
     }

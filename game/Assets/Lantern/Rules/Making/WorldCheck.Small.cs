@@ -146,7 +146,25 @@ namespace Lantern.Rules
                         }
                     }
             }
-            return errors;
+            if (errors.Count != 0)
+                return errors;
+
+            var check = new WorldCheck(world, plan, WorldRecipe.SmallFor(small));
+            check.AskSmall(small);
+            return check.failures;
+        }
+
+        // Only the checks whose subjects already exist on the level stone surface.
+        private void AskSmall(SmallPlan small)
+        {
+            Ask("C01", Edge());
+            Ask("C02", Walker.IsStanding(world, plan.Start) && plan.Start == small.Start
+                && FindsOf(FindKind.Start).Select(find => find.Spot).SequenceEqual(new[] { plan.Start }) ? null : "nobody can stand at the start");
+            Ask("C08", RubbleOnGround());
+            Ask("C09", (walking.Trap ?? digging.Trap) is Spot trap ? $"no way back from {trap}" : null);
+            Ask("C10", SurfaceLine());
+            Ask("C11", FlatStart());
+            Ask("C13", HardGroundOnlyBelow());
         }
     }
 }

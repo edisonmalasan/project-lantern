@@ -39,7 +39,7 @@ namespace Lantern.Rules
             var walker = new Walker(world, plan.Finds);
             walking = walker.From(plan.Start, digs: false);
             digging = walker.From(plan.Start, digs: true);
-            if (IsLarger)
+            if (IsLarger && !recipe.IsSmall)
             {
                 stallPlot = WorldMaker.StallPlotIn(PartOf(MeadowKind.StallPlot), recipe.FlatRow);
                 crookedHouse = WorldMaker.CrookedHouseIn(PartOf(MeadowKind.CrookedHouse), recipe.FlatRow);
