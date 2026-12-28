@@ -9,19 +9,19 @@ new = "System.Linq.Enumerable.Any(guest.WornTold.Values, thing => thing.Kind == 
 [[break]]
 name = "a sleeping Owlet sees quiet feet"
 file = "game/Assets/Lantern/Rules/WornFinds.cs"
-old = "!(mind.IsAsleep && FeetOf(guest).Silent)"
+old = "!(mind.IsAsleep && FeetAndLightOf(guest).Silent)"
 new = "true"
 
 [[break]]
 name = "an awake Owlet overlooks quiet feet"
 file = "game/Assets/Lantern/Rules/WornFinds.cs"
-old = "mind.IsAsleep && FeetOf(guest).Silent"
-new = "FeetOf(guest).Silent"
+old = "mind.IsAsleep && FeetAndLightOf(guest).Silent"
+new = "FeetAndLightOf(guest).Silent"
 
 [[break]]
 name = "a new friend misses quiet feet"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = "guest.Send(AboutFeet(one.Key, FeetOf(one.Value)));"
+old = "guest.Send(AboutFeet(one.Key, FeetAndLightOf(one.Value)));"
 new = "_ = one.Key;"
 
 [[break]]

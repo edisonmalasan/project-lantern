@@ -6,12 +6,12 @@ namespace Lantern.Rules
     // Only what another player needs to hear and see. The finds themselves may be hidden.
     public sealed partial class WorldHost
     {
-        private static (bool Silent, double Until) FeetOf(Guest guest) =>
+        private static (bool Silent, double Until) FeetAndLightOf(Guest guest) =>
             (guest.Stands && guest.Who.Bag.IsWearing(ItemKind.FeltSoles), 0);
 
         private void TellFeet(int player, Guest guest)
         {
-            var state = FeetOf(guest);
+            var state = FeetAndLightOf(guest);
             if (guest.FeetTold == state)
                 return;
             guest.FeetTold = state;
@@ -30,7 +30,7 @@ namespace Lantern.Rules
         public bool OwletSees(OwletMind mind, Body owlet)
         {
             foreach (Guest guest in guests.Values)
-                if (guest.Stands && guest.Seen is Body body && !(mind.IsAsleep && FeetOf(guest).Silent)
+                if (guest.Stands && guest.Seen is Body body && !(mind.IsAsleep && FeetAndLightOf(guest).Silent)
                     && MobSight.Sees(world, owlet.X, owlet.Y, body, Mob.Of(MobKind.DandelionOwlet).Sight))
                     return true;
             return false;

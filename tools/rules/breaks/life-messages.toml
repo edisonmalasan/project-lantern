@@ -297,11 +297,9 @@ Vitals life;
 name = "whoever comes in hears of nobody"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = '''
-                    guest.Send(AboutLife(one.Key, one.Value));
-            TellLives();'''
+                    guest.Send(AboutLife(one.Key, one.Value));'''
 new = '''
-                    { }
-            TellLives();'''
+                    { }'''
 
 [[break]]
 name = "a heal goes on without them"
