@@ -18,10 +18,10 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | **Producer** | Working | The counts of The Boot, then its merge | Counts finishing |
 | **Gameplay Programmer** | Working | The ground of the Small World, `3a.2` from slice 3 (`feat/small-ground`) | Review |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
-| **Game Designer** | Free | The Brewing Shelf's ticket is written, read and merged | Review of `feat/worn-finds` |
+| **Game Designer** | Working | *The first two hours* against what has been built since (`docs/first-two-hours-2`) | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Working | Paints the field stone in moss, Long Meadow sheet 3 (`art/field-stone-in-moss`), as the Artist is paused | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
-| **Writer Designer** | Working | The page of the two worn finds on the screen (`docs/screens-worn-finds`) | What its reader asks |
+| **Writer Designer** | Free | The page of the two worn finds is written (`docs/screens-worn-finds`), the Art Director judges it | What its reader asks |
 | **Lead Programmer** | Paused | Everything is pushed: the reviews of `merge/beds` and `feat/worn-finds`, the Brewing Shelf's ticket | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Paused | `3a.2` slices 1 and 2 done, slice 3 begun (`feat/small-ground`); the Gameplay Programmer goes on | Its time and memory, then a review |
 | **Artist and Animator** | Paused | Three mends, *Parasol Hat* and *Bucket and Spade* are drawn and passed | Art Director |
@@ -35,7 +35,6 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
-| **Game Director** | Read *The first two hours* against what has been built since: it says nothing of the Lost Postman, going home, the bed of one's own or the worn finds. Our first playtest is measured against that page. A review with cures; the Game Designer mends | [first-two-hours.md](../sandbox/first-two-hours.md) (of 2026-12-25), [ticket-postman.md](../sandbox/ticket-postman.md), [ticket-going-home.md](../sandbox/ticket-going-home.md) |
 | **Level Designer** (from 2027-01-03) | Look at the Sunk City's third row of chambers at 386, and where Peg's cellar fits under it: only slots 14 and 15 do. Best before `3a.2` slice 7 is built | [Ticket 3a.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-small-ground/docs/sandbox/ticket-small-ground.md), sections 8 and 9 |
 
 *Next code pickup for a free programmer:* `3a.1` slice 3, the plan of the Small World is saved, once slices 1 and 2 are merged.
