@@ -1,0 +1,25 @@
+# Part 8, which was not counted.
+
+[[break]]
+name = "a sweep reaches too little"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Sweep = 1.5f"
+new = "Sweep = 0.7f"
+
+[[break]]
+name = "the runner walks"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Run = 8"
+new = "Run = 4"
+
+[[break]]
+name = "every enemy counts"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "if (small)"
+new = "if (damage > 0)"
+
+[[break]]
+name = "a delivery ignores the last opening"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = "now >= door.Opened + Again - Same"
+new = "now >= door.Opened + duration - Same"
