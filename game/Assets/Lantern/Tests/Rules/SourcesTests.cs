@@ -12,16 +12,12 @@ namespace Lantern.Tests.Rules
         private static IEnumerable<ItemKind> KnownItems => ((ItemKind[])Enum.GetValues(typeof(ItemKind)))
             .Where(kind => kind != ItemKind.None);
 
-        // Temporary allowlist for items whose source tickets (#99 Peg, #95 s4 paint tools, #98 the Night) are not merged yet.
+        // Temporary allowlist for items whose source tickets (#99 Bun, #98 the Night) are not merged yet.
         // Items 143 to 145 (Stamp, MapLetter, ReturnedPost) already have LostPostman in Mob.cs.
         private static readonly HashSet<ItemKind> WaitingForSourceTicket = new HashSet<ItemKind>
         {
             ItemKind.Bun,
             ItemKind.ColdBun,
-            ItemKind.PaintPot,
-            ItemKind.Brush,
-            ItemKind.PaintRoller,
-            ItemKind.Scraper,
             ItemKind.ClaimTicket
         };
 
@@ -251,6 +247,14 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(Source.Beaten(Hush.Number) != Source.Beaten(Uncle.Number));
             Assert.AreEqual(Source.Sold(ResidentKind.Crumb, 4).GetHashCode(), Source.Sold(ResidentKind.Crumb, 4).GetHashCode());
             Assert.IsFalse(Source.Pots.Equals("Pots"));
+        }
+
+        [Test]
+        public void PaintPotComesFromPegsShopOnceAndToolsComeFromAPot()
+        {
+            CollectionAssert.AreEqual(new[] { Source.Sold(ResidentKind.Peg, 12) }, Sources.Of(ItemKind.PaintPot));
+            foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                CollectionAssert.AreEqual(new[] { Source.PaintPot }, Sources.Of(tool), tool.ToString());
         }
     }
 }

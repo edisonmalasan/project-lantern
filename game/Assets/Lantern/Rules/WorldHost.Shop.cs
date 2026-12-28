@@ -194,6 +194,8 @@ namespace Lantern.Rules
             if (!who.Bag.Add(new Stack(offer.Thing, 1)).IsNothing)
                 return Refusal.NoRoom;
             who.Coins -= offer.Coins;
+            if (offer.Thing.Kind == ItemKind.PaintPot)
+                GivePaintTools(who);
             if (offer.PerDay > 0)
                 shop.Buys(who.Id, thing.Kind, rooms.Day);
             Paid(guest);

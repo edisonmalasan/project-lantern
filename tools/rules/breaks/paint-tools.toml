@@ -1,0 +1,118 @@
+# Paint tools with the first pot (#95, slice 4) and 15 paint pots in Peg's shop (#99, slice 6).
+
+[[break]]
+name = "a pot of colour 13 is sold"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'private static readonly byte[] StepTwoPaintColours = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 25, 26, 27 };'
+new = 'private static readonly byte[] StepTwoPaintColours = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 25, 26, 27 };'
+
+[[break]]
+name = "Peg sells no Chalk, Ash or Soot pots"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '10, 11, 12, 25, 26, 27'
+new = '10, 11, 12'
+
+[[break]]
+name = "Peg sells paint pots for eleven coins instead of twelve"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = 'new Thing(ItemKind.PaintPot, colour: colour), 12'
+new = 'new Thing(ItemKind.PaintPot, colour: colour), 11'
+
+[[break]]
+name = "Peg sells no paint pots at all"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''.Concat(StepTwoPaintColours.Select(colour =>
+            new Offer(ResidentKind.Peg, new Thing(ItemKind.PaintPot, colour: colour), 12)))'''
+new = ''
+
+[[break]]
+name = "The tools at every pot"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = '''if (who.Bag.CountOf(tool) > 0 || who.Owed.Things.Any(stack => stack.Kind == tool))
+                    continue;'''
+new = '''if (who.Owed.Things.Any(stack => stack.Kind == tool))
+                    continue;'''
+
+[[break]]
+name = "a tool already in Owed is added again at the next pot"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = '''if (who.Bag.CountOf(tool) > 0 || who.Owed.Things.Any(stack => stack.Kind == tool))
+                    continue;'''
+new = '''if (who.Bag.CountOf(tool) > 0)
+                    continue;'''
+
+[[break]]
+name = "no room, and the tools are gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = '''                if (!left.IsNothing)
+                {
+                    who.Owed.Add(left);
+                    anyOwed = true;
+                }'''
+new = ''
+
+[[break]]
+name = "buying a pot at Peg's shop gives no painter's tools"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = '''            if (offer.Thing.Kind == ItemKind.PaintPot)
+                GivePaintTools(who);'''
+new = ''
+
+[[break]]
+name = "the door reward gives no painter's tools"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = '''                if (GivePaintTools(guest.Who))
+                    anyOwed = true;'''
+new = ''
+
+[[break]]
+name = "door reward tools in Owed do not set QuestReward.Owed"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = '''                if (GivePaintTools(guest.Who))
+                    anyOwed = true;'''
+new = '                GivePaintTools(guest.Who);'
+
+[[break]]
+name = "picking up a pot from the ground gives no painter's tools"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            else if (kind == ItemKind.PaintPot && GivePaintTools(asked.Guest.Who))
+                TellCharacter(asked.Guest);'''
+new = ''
+
+[[break]]
+name = "picking up a pot when tools go into Owed never tells the Guest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            else if (kind == ItemKind.PaintPot && GivePaintTools(asked.Guest.Who))
+                TellCharacter(asked.Guest);'''
+new = '''            else if (kind == ItemKind.PaintPot)
+                GivePaintTools(asked.Guest.Who);'''
+
+[[break]]
+name = "a Button Mouse bringing a pot gives no painter's tools"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemKind.PaintPot && GivePaintTools(whom.Who))
+                TellCharacter(whom);'''
+new = '            loose.Bring(load.Id, whom.Who.Bag);'
+
+[[break]]
+name = "a Button Mouse bringing a pot when tools go into Owed never tells the Guest"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemKind.PaintPot && GivePaintTools(whom.Who))
+                TellCharacter(whom);'''
+new = '''            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemKind.PaintPot)
+                GivePaintTools(whom.Who);'''
+
+[[break]]
+name = "Crumb buys a painter's tool instead of refusing it"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''ItemKind.GlassWall,
+                ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper);'''
+new = 'ItemKind.GlassWall); table.Add(ItemKind.Brush, new Paid(1)); Refuse(NoSale.TooLittle, ItemKind.PaintRoller, ItemKind.Scraper);'
+
+[[break]]
+name = "painter's tools have no source line in Ask Crumb"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            // Own line: the three painter's tools come free with a pot of paint when missing (2K-4).
+            if (kind is ItemKind.Brush or ItemKind.PaintRoller or ItemKind.Scraper)
+                Add(Source.PaintPot);'''
+new = ''

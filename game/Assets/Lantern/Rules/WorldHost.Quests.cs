@@ -162,7 +162,7 @@ namespace Lantern.Rules
                 else if (wish == QuestWish.GiveBun)
                     Finish(asked, GiveBun(asked));
                 else
-                    Finish(asked, ChangedQuest(asked));
+                    Finish(asked, AskDoor(asked));
             };
         }
 
@@ -218,6 +218,62 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        private Refusal AskDoor(Asked asked)
+        {
+            if (!(quests.Mark is Spot mark) || residents.All[ResidentKind.Peg].Act != ResidentAct.Housed)
+                return ChangedQuest(asked);
+            if (objects[mark] is WorldObject door && door.Kind == ObjectKind.Door)
+            {
+                objects.Fall(door, loose);
+                TellObjects(Chunk.Of(mark));
+            }
+            return Refusal.None;
+        }
+
+        private void DoorHung(int by, Spot spot)
+        {
+            if (quests.Mark != spot)
+                return;
+            quests.DoorDone = true;
+            quests.Mark = null;
+            PayDoorReward(by);
+            SaveResidents();
+        }
+
+        private void PayDoorReward(int by)
+        {
+            QuestState state = QuestsNow();
+            foreach ((int _, Guest guest) in Players())
+            {
+                (byte first, byte second, byte third) = DrawPlainColours();
+                bool anyOwed = false;
+                foreach (byte colour in new[] { first, second, third })
+                {
+                    Stack left = guest.Who.Bag.Add(new Stack(new Thing(ItemKind.PaintPot, colour: colour), 1));
+                    if (!left.IsNothing)
+                    {
+                        guest.Who.Owed.Add(left);
+                        anyOwed = true;
+                    }
+                }
+                if (GivePaintTools(guest.Who))
+                    anyOwed = true;
+                PayCoinsAndTell(guest, state, new QuestReward(by, door: true, owed: anyOwed, first, second, third));
+            }
+        }
+
+        private (byte First, byte Second, byte Third) DrawPlainColours()
+        {
+            const int plainCount = 12;
+            byte[] pool = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+            for (int i = 0; i < 3; i++)
+            {
+                int pick = i + Rolls.Pick(plainCount - i);
+                (pool[i], pool[pick]) = (pool[pick], pool[i]);
+            }
+            return (pool[0], pool[1], pool[2]);
+        }
+
         private void PayBunReward(int by)
         {
             QuestState state = QuestsNow();
@@ -226,10 +282,15 @@ namespace Lantern.Rules
                 Stack rest = guest.Who.Bag.Add(new Stack(ItemKind.RestPotion, 2));
                 if (!rest.IsNothing)
                     guest.Who.Owed.Add(rest);
-                guest.Who.Coins = Owed.Sum(guest.Who.Coins, 60);
-                TellCharacter(guest);
-                guest.Send(state.Pack(new QuestReward(by, door: false, owed: !rest.IsNothing)));
+                PayCoinsAndTell(guest, state, new QuestReward(by, door: false, owed: !rest.IsNothing));
             }
+        }
+
+        private void PayCoinsAndTell(Guest guest, QuestState state, QuestReward reward)
+        {
+            guest.Who.Coins = Owed.Sum(guest.Who.Coins, 60);
+            TellCharacter(guest);
+            guest.Send(state.Pack(reward));
         }
 
         private bool CanAsk(ResidentState it, Body here)

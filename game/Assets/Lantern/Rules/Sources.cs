@@ -17,7 +17,8 @@ namespace Lantern.Rules
         Pots,
         Chests,
         MobRare,
-        Start
+        Start,
+        PaintPot
     }
 
     /// <summary>One entry in the "It comes from" row of Ask Crumb (#100).</summary>
@@ -55,6 +56,7 @@ namespace Lantern.Rules
         public static readonly Source Chests = new Source(SourceKind.Chests);
         public static Source MobRare(MobKind mob) => new Source(SourceKind.MobRare, mob: mob);
         public static readonly Source Start = new Source(SourceKind.Start);
+        public static readonly Source PaintPot = new Source(SourceKind.PaintPot);
 
         public bool Equals(Source other) => Kind == other.Kind && Seller == other.Seller && Coins == other.Coins
             && Station == other.Station && Object == other.Object && Mob == other.Mob && Boss == other.Boss;
@@ -156,6 +158,10 @@ namespace Lantern.Rules
             // 11. From the start.
             if (IsFromStart(kind))
                 Add(Source.Start);
+
+            // Own line: the three painter's tools come free with a pot of paint when missing (2K-4).
+            if (kind is ItemKind.Brush or ItemKind.PaintRoller or ItemKind.Scraper)
+                Add(Source.PaintPot);
 
             // Non-natural ground counts only if nothing else gives the thing (cut sandstone).
             if (sources.Count == 0 && AllBlocks.Any(block => !block.IsNatural && Gives(block, kind)))

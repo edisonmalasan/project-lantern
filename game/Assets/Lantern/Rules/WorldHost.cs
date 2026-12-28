@@ -1205,6 +1205,9 @@ namespace Lantern.Rules
             if (answer.Refusal == Refusal.None)
                 TellObjects(Chunk.Of(spot));
             Finish(asked, answer.Refusal);
+            if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None
+                && answer.Truth?.Kind == ObjectKind.Door)
+                DoorHung(asked.Player, answer.Truth.Spot);
         }
 
         private void UseChest(Asked asked, Spot spot, Func<Chest, bool> use)
@@ -1311,6 +1314,8 @@ namespace Lantern.Rules
                 refusal = Refusal.NoRoom;
             else if (Item.IsBun(kind))
                 SetBunCarrier(asked.Player);
+            else if (kind == ItemKind.PaintPot && GivePaintTools(asked.Guest.Who))
+                TellCharacter(asked.Guest);
             Finish(asked, refusal);
         }
 
