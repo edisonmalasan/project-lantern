@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace Lantern.Rules
 {
     // What the Host says of Crumb's "What now?".
@@ -8,5 +10,22 @@ namespace Lantern.Rules
         /// then.
         /// </summary>
         public Advice Advice { get; private set; }
+
+        // Whether it was about this.
+        private bool HearOfAdvice(MessageKind kind, BinaryReader reader)
+        {
+            if (kind != MessageKind.Advice)
+                return false;
+            Advice = Messages.ReadAll(reader, r =>
+            {
+                var line = (AdviceLine)r.ReadByte();
+                var rumours = new Rumour[r.ReadByte()];
+                for (int i = 0; i < rumours.Length; i++)
+                    rumours[i] = (Rumour)r.ReadByte();
+                // It says no to what this game does not know.
+                return new Advice(line, rumours);
+            });
+            return true;
+        }
     }
 }

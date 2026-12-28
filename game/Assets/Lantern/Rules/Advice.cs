@@ -57,8 +57,18 @@ namespace Lantern.Rules
         /// The first that is not done, in the order of the ticket's table and not of the numbers. All but been looks at what
         /// is so now.
         /// </summary>
-        public static Advice Of(bool hasCrumbARoom, bool isThereAForge2, WorldBosses bosses, WorldBeen been, AdvicePlaces places) =>
-            new Advice(AdviceLine.AllTold);
+        public static Advice Of(bool hasCrumbARoom, bool isThereAForge2, WorldBosses bosses, WorldBeen been, AdvicePlaces places)
+        {
+            AdviceLine line = !hasCrumbARoom ? AdviceLine.Room
+                : !isThereAForge2 ? AdviceLine.Forge
+                : places.HasBelfry && !bosses.WasBeaten(Hush.Number) ? AdviceLine.OldHush
+                : places.RingingWood.HasValue && !been.Has(AdviceLine.RingingWood) ? AdviceLine.RingingWood
+                : places.Sandglass.HasValue && !been.Has(AdviceLine.Sandglass) ? AdviceLine.Sandglass
+                : AdviceLine.AllTold;
+            return places.HasUncleGreen && isThereAForge2 && !bosses.WasBeaten(Uncle.Number)
+                ? new Advice(line, Rumour.GreatUncleGulp)
+                : new Advice(line);
+        }
 
         public bool Equals(Advice other) => other != null && Line == other.Line && Rumours.SequenceEqual(other.Rumours);
         public override bool Equals(object other) => Equals(other as Advice);

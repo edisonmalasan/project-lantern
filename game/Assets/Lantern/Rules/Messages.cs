@@ -147,6 +147,7 @@ namespace Lantern.Rules
         Jars = 134,
         Counter = 135,
         Resident = 136,
+        Advice = 137,
         Personal = 138,
         LetterTurned = 142,
         Trap = 146,
