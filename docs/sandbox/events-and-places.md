@@ -20,7 +20,7 @@ Six, each with one idea of its own. They begin after Old Hush.
 
 | | |
 |---|---|
-| **When** | The second Dim after Old Hush; later, now and then. Or leave one odd glove on a lit lamp |
+| **When** | The Dim of the day after Old Hush fell (Trial (Producer, 2026-12-29)); later, now and then. Or leave one odd glove on a lit lamp |
 | **Warning** | A single glove walks past. A ticket drifts down to each player. The clock face shows an umbrella. If the stall has no room, you hear why now, and can still mend it |
 | **Where** | A lost-property stall appears on open ground, with nothing placed within 10 blocks. How near a Base is does not matter. [Its plot](night-stall.md) is reserved while the Night runs |
 | **What changes** | Gloves, boots, hats, umbrellas and odd keys wander in from both sides. Each has one twin |

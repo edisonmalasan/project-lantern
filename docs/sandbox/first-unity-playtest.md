@@ -168,7 +168,7 @@ Keep this second part for **later evenings** once Mobs, crafting, Bag/Chest/Door
 
 Always the World of step 2, `800 × 240`: the `400 × 120` World has no Crumb and no crooked house. Parts A to D take 50 to 60 minutes. **Part E is an evening of its own.** Best of all is one whole evening of two hours from minute 0, nobody helping: then only the sheet below counts.
 
-- **Part A — Alone: Dig, swing and set up camp (`15` min; Bright 1):** Start a new World, break Scrap heaps, fell a tree, craft a Workbench, dig down when Crumb knocks (minute 4), swing across oaks, and begin a room before Dim 1 (minute 15). *Watch:* whether they ask Crumb for the bun and run into the City with it before it is dark, and whether anybody sees the smoke from minute 12 on.
+- **Part A — Alone: Dig, swing and set up camp (`15` min; Bright 1):** Start a new World, break Scrap heaps, fell a tree, craft a Workbench, dig down when Crumb knocks (minute 4), swing across oaks, and begin a room before Dim 1 (minute 15). *Watch:* whether anybody runs into the City before it is dark, and whether anybody sees the smoke from minute 12 on or hears of the house from Crumb.
 - **Part B — Alone: First Dim, a bed, and going down (`15` min; Dim 1 → Bright 2):** Survive Dim 1 (Crowcoats, Owlets, Moles), visit the crooked house (`Nobody Home`), watch Crumb move in, make a House bed and rest in it, dig into the Sunk City for brass and lampcaps, **and come home by holding Heal**. *Watch:* whether they find out by themselves that holding Heal brings them home.
 - **Part C — With a friend: Connect, roam, dig and swing together (`12–15` min):** Invite over Steam ([steam-testing.md](../steam-testing.md)), dig side by side toward Whitewood or Dunes, Tether/pass Light, and look for Peg. The `3C.2` Pin organ + Trip thread cellar is step 3; try it here once it is wired.
 - **Part D — With a friend: One real fight and coming home (`12–15` min):** Keep [a prepared save](first-playtest-world.md#2-the-prepared-world-for-part-d-one-real-fight-and-coming-home) ready (`Forge 2`, `Bright 3`); upgrade a stage-2 weapon, wake and fight **Old Hush** (`Bell` at `490`, `90` Blocks east) or **Great-Uncle Gulp** (`284`, `116` Blocks west), revive a Ghost, bring drops home, and reload.
@@ -195,7 +195,7 @@ WHAT TO WATCH (tick or tally; record minute of each First)
     Below       City ___ (not before 15 with all, 40) | Peg free ___ (not before 15, 60)
                 Took the bun ___  it was warm / cold / forgotten   Said it was too far or too hard? [ ]
     Bosses      Weapon of stage 2 ___ (55) | Great-Uncle Gulp ___ (75)
-                Old Hush ___ (95)  in the Bright / in the Dim   (after 63 the Night comes at 111)
+                Old Hush ___ (95)  in the Bright / in the Dim   (after 72 the Night comes at 111)
     Lands       Whitewood ___ | Dunes ___
   The Night:    Opened ___  or waited, because ____________   First pair ___ s after it opened
                 Pairs ___  Tickets ___  The Other Boot after ___ s: bought / dropped   Then they: ________
@@ -232,13 +232,13 @@ VERDICT FOR THIS EVENING
 
 ### What an answer changes
 
-[The seven changes](first-two-hours.md#what-i-recommend) are not made yet. If one is made before the evening, strike its line.
+[Changes 1 to 5](first-two-hours.md#what-i-recommend) are made as Trial (Producer, 2026-12-29). So the evening tests them: the first five rows say what we do if it still goes wrong.
 
 | We see | Then |
 |---|---|
-| Two or more run into the City with the bun before Dim 1, and fall or give up | Crumb has the bun only once Crumb has a room |
-| Old Hush falls in the Dim, and the next 24 minutes are the longest dull time | The first Night always comes on the next day |
-| Somebody falls to the Lost Postman before their third pair | In the first Night he comes after 180 s |
-| *The Other Boot* within 2 minutes, and nobody brings pairs any more; or somebody buys a second to sell it | One for each player, and the stall needs a second thing |
-| Nobody goes to the crooked house in the first two Dims | Crumb's rumour of it |
+| Two or more run into the City with the bun before Dim 2, and fall or give up | Crumb has it only once a Forge 2 stands. Nobody asks Crumb for it at all: back to "as soon as Crumb is awake" |
+| Old Hush falls after minute 72, and the time until 111 is the longest dull time | The first Night comes in the same Dim, if he falls in the Bright |
+| Somebody falls to the Lost Postman before their third pair | He comes after 180 s already. Next step: in the first Night he throws one letter at a time, not three |
+| *The Other Boot* within 2 minutes, and nobody brings pairs any more | The stall needs a second thing |
+| Nobody goes to the crooked house in the first two Dims, though Crumb tells of it | Crumb says it unasked, once, in the first Dim |
 | Coins are only counted, never spent, after minute 48 | A thing for coins in step 2; ask the Game Designer |

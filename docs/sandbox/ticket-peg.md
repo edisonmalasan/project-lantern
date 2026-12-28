@@ -110,7 +110,7 @@ One M is 4 coins at stage 1 and 6 at stage 2. A thing with a stage goes by its o
 
 | Step | Rule |
 |---|---|
-| It is there to ask for | From the moment Crumb is awake until Peg has it, **also while Peg still sleeps:** `ask.bun` in Crumb's list. Only in a World with a Peg |
+| It is there to ask for | **Trial (Producer, 2026-12-29): once Crumb has a room** (`SavedWorld.Rooms.HomeOf`), until Peg has it, **also while Peg still sleeps:** `ask.bun` in Crumb's list. Before that the stage is `NotYet` and the request gets `Changed`. Whoever wakes Peg first has lost nothing. Only in a World with a Peg. [Why](first-two-hours.md#2-the-bun-sent-you-into-the-city-before-the-first-dim) |
 | Where to | While Peg has not been woken, Crumb adds on which side of the first lamp Peg is and that it is far down, behind a door that fell. Left or right by Peg's column, in a mirrored World too: `quest.bun.left`, `quest.bun.right`. The number is how far Peg's feet are below the first lamp, rounded to tens: 47 is said as 50. The Host says both, in the Quests' state: a Guest's PC does not know the first lamp. As long as Peg sleeps, the line comes each time you ask, also with a new bun |
 | You take it | Within 3 Blocks of Crumb, as for the shop. One Item, **Bun**, comes into **the first free place of the quick bar** (places 1 to 7), so that you can throw it. Only if all are taken, into the bag. The same for whoever picks it up. (`Bag.Lay` puts only weapons and Blocks into the quick bar today, so the bun needs a line there.) No room at all: `NoRoom`, and nothing begins |
 | Peg still sleeps | Wake them first (2G). The press after that hands it over, if it is still warm |
@@ -341,12 +341,13 @@ Use `ResidentWays` and `ResidentWays.ByLamp` from Peg's feet for that test. `Wor
 
 | Before | What happens | Then |
 |---|---|---|
-| Crumb awake, Peg sleeps | A asks | A has the bun, and Crumb says the side and 50 Blocks; the same on a Guest's PC and in a mirrored World |
+| Crumb awake, at the lamp or on the way to a room, Peg asleep or awake | A asks | `Changed`, no bun. When Crumb has moved in, all PCs hear that it is there |
+| Crumb awake with a room, Peg sleeps | A asks | A has the bun, and Crumb says the side and 50 Blocks; the same on a Guest's PC and in a mirrored World |
 | A has it, taken 200 s ago, Peg sleeps | A wakes Peg and hands it over | done, 1 Light less; Peg walks after 4 s |
 | the same, 300.1 s ago | | Peg is awake, the bun is cold |
 | a World without a Peg | look at Crumb's list | no `ask.bun`; the request: `Changed` |
 | Peg awake, Crumb sleeps | | no bun |
-| both awake | A asks | A has the bun; all PCs: 300 s left |
+| both awake, Crumb with a room | A asks | A has the bun; all PCs: 300 s left |
 | the same, A's bag is full | A asks | `NoRoom`, Crumb still has it |
 | A has it | A and B ask | `Changed`: A hears `quest.bun.where`, B `quest.bun.out` |
 | A and B ask in the same `Tick` | | one of them has it |
@@ -433,7 +434,7 @@ Painting (2K) · the Washing Line (later) · the list of great works and the Que
 |---|---|---|---|
 | **Q1** | Who gets the reward? | **Everybody who is in the World,** the fallen too, all of it | The Glossary says "every player present". Nobody has to stand in the right place while a friend runs |
 | **Q2** | One bun or several? | **One, as suggested:** it may be thrown, goes into no chest, never leaves the World | Throwing it from friend to friend is the fun of it with four |
-| **Q3** | The clock, and is it too easy? | The Host's clock and 5 minutes: yes. **But the bun is there from the moment Crumb is awake, also while Peg still sleeps.** Crumb says on which side Peg is | See below. This is the one real change |
+| **Q3** | The clock, and is it too easy? | The Host's clock and 5 minutes: yes. **But the bun is there also while Peg still sleeps,** at first from the moment Crumb was awake; **Trial (Producer, 2026-12-29): once Crumb has a room.** Crumb says on which side Peg is. | See below. This is the one real change |
 | **Q4** | Which pots? | **As suggested:** three different ones of the 12 plain, by lot, for each player their own. Luck changes nothing | Friends have something to swap |
 | **Q5** | Which frame? | **The door they came in by. When you ask Peg about the door, Peg takes it down,** and it lies there for you. Then the frame is empty | See below |
 | **Q6** | Which furniture? | **As suggested:** table, chair and chest 40, bed 60 | It follows the price sheet; more pieces come later |

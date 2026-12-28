@@ -346,8 +346,8 @@ The screens are [the UI/UX Designer's](screens-two.md). Where a sentence there d
 |---|---|---|
 | `refuse.coins` | {number} coins short | In place of the price's button |
 | `refuse.coins.one` | 1 coin short | |
-| `refuse.sold_out` | No more for you today. | Five Rest potions |
-| `refuse.sold_out.do` | There are new ones in the next Bright. | Under it |
+| `refuse.sold_out` | No more for you today. | Five Rest potions. At the Night's stall: one of each thing for each player |
+| `refuse.sold_out.do` | There are new ones in the next Bright. | Under it, at Crumb's only |
 | `refuse.sell_ground` | Crumb has enough ground already. | Stone, soil, snow, sand |
 | `refuse.sell_boss` | This is a piece of a boss. Keep it. | |
 | `refuse.no_room_all` | No room for all {number}. | Taking back: only some of it would fit |
@@ -415,6 +415,7 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 | `now.all_told` | *"I've told you all I know. Now you tell me something."* | The next step is built |
 | `now.all_told.plain` | *"Go where you have not been yet. Most of it is below."* | |
 | `rumour.great_uncle_gulp` | *"The village pond likes being fed. Three courses a day, all different."* | He is beaten. Told once a Forge 2 stands |
+| `rumour.nobody_home` | *"The crooked house has a light on. The sign says EMPTY. Hm."* | Nobody Home is beaten. Told from the first smoke on |
 
 ### What the door tells you
 

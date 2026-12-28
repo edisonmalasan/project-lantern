@@ -141,7 +141,7 @@ In this order, the surest first:
 
 - **It looks at what is so now.** If somebody takes the only Forge 2 away, Crumb speaks of brass again. Nothing has to be remembered for lines 1 to 3.
 - **"Somebody has been there" (kept):** a player who stands, not a Ghost, was inside the place's area once, also long before Crumb spoke of it. These two have no fight before step 3, so finding them is all there is to do. It is saved with the World: `SavedWorld.Been`.
-- **Never send anybody after what is not there.** A line or a rumour whose place this World lacks is passed over. All four places (Belfry, green, wood, hill) are given from outside, and may be missing. An older World has no Uncle.
+- **Never send anybody after what is not there.** A line or a rumour whose place this World lacks is passed over. All five places (Belfry, green, wood, hill, crooked house) are given from outside, and may be missing. An older World has no Uncle.
 - The two areas to be found: the Ringing Wood's ground beside the frozen fall, 40 × 16, and Old Sandglass's ground in the Dunes, 50 × 20 ([where they lie](ticket-lands-places.md)).
 - **The later lines of the sheet are not in the table.** Each comes with its boss. When step 3 is built, lines 4 and 5 go.
 - **A Workbench changes nothing.** The crafting page says already that a door, a table and a chair need one.
@@ -151,7 +151,8 @@ In this order, the surest first:
 | Rumour | It is told while |
 |---|---|
 | `GreatUncleGulp` | His green is in this World, a Forge 2 stands, and he was never beaten here |
-| Nobody Home | Comes with ticket 2L, together with his fight. **Never tell of a fight that is not built** |
+| `NobodyHome` | **Trial (Producer, 2026-12-29):** the crooked house is in this World, its chimney has smoked once (from 3 minutes before the first Dim on, and then at any hour), and Nobody Home was never beaten here. After Great-Uncle Gulp's |
+| All others | Come with their fights. **Never tell of a fight that is not built** |
 | Night of Lost Things | Dot tells it, from step 4a on |
 
 ### 7. In which order Crumb speaks
@@ -170,7 +171,7 @@ One conversation is from opening Crumb's list to closing it. The player's own PC
 
 **Every answer says which one it is, and how many there are.** `CrumbTalk` gives three things: the key, `Number` from 1, and `Count`. The screen draws a small ring for each and fills the one you hear. Otherwise nobody would know that asking again brings something else.
 
-- **`Count` is 2,** the hint and the plain words, and 1 more for the help, if it is due, and 1 for each open rumour. So it is never below 2, and in step 2 never above 4.
+- **`Count` is 2,** the hint and the plain words, and 1 more for the help, if it is due, and 1 for each open rumour. So it is never below 2, and in step 2 never above 5.
 - **`Number` is the place in the order of that moment,** without those that are not there: without the help the first rumour is number 3.
 - Both are worked out when you ask, and stay as they are until you ask again, also if a rumour ends meanwhile.
 - Before the first question `Number` is 0, and `Count` says what there is now.
@@ -235,7 +236,7 @@ All stand in [the words of step 2](words-step-2.md#what-is-this-for).
 | In a row | `for.crumb_pays`, `for.crumb_pays.one`, `for.stronger`, `for.crumb_sells`, `for.made` with `station.*`, `for.wild`, `for.dig`, `for.often`, `for.beaten`, `for.pots`, `for.chests`, `for.rare`, `for.start` |
 | At the bottom | `for.unknown`, `for.unknown.one` |
 | Crumb, if nothing is named | `crumb.for_nothing` |
-| "What now?" | `now.room`, `now.forge_2`, `now.old_hush`, `now.ringing_wood`, `now.sandglass`, `now.all_told`, each with `.plain`; `now.old_hush.help`; `rumour.great_uncle_gulp` |
+| "What now?" | `now.room`, `now.forge_2`, `now.old_hush`, `now.ringing_wood`, `now.sandglass`, `now.all_told`, each with `.plain`; `now.old_hush.help`; `rumour.great_uncle_gulp`, `rumour.nobody_home` |
 
 `for.wakes` waits for its row.
 
@@ -327,7 +328,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of `merg
 
 ### Slice 4: which line, and saying it
 
-`Advice` on the Host, the message, and what fills `SavedWorld.Been`. The four places are given by the test; if nothing else is said, all are there.
+`Advice` on the Host, the message, and what fills `SavedWorld.Been`. The five places are given by the test; if nothing else is said, all are there.
 
 | The World | Line | Rumours |
 |---|---|---|
@@ -365,6 +366,7 @@ On the player's own PC: `CrumbTalk`, which gives the next answer with its number
 | `OldHush`, Great-Uncle Gulp, 3 lost | hint, plain, help, rumour, hint |
 | `RingingWood`, none, 3 lost | hint, plain, hint, plain, hint: no help |
 | `AllTold`, Great-Uncle Gulp | hint, plain, rumour, hint, plain |
+| `OldHush`, Great-Uncle Gulp and Nobody Home, 2 lost | hint, plain, the pond, the house, hint |
 
 | What happens | Then |
 |---|---|
