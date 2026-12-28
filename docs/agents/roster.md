@@ -21,7 +21,7 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | **Game Designer** | Working | *The first two hours* against what has been built since (`docs/first-two-hours-2`) | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Working | Paints the field stone in moss, Long Meadow sheet 3 (`art/field-stone-in-moss`), as the Artist is paused | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
-| **Writer Designer** | Free | The page of the two worn finds is written (`docs/screens-worn-finds`), the Art Director judges it | What its reader asks |
+| **Writer Designer** | Working | Joins the worn finds and the uncle's last weapons on top of the beds (`merge/finds`) | What its reader asks |
 | **Lead Programmer** | Paused | Everything is pushed: the reviews of `merge/beds` and `feat/worn-finds`, the Brewing Shelf's ticket | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Paused | `3a.2` slices 1 and 2 done, slice 3 begun (`feat/small-ground`); the Gameplay Programmer goes on | Its time and memory, then a review |
 | **Artist and Animator** | Paused | Three mends, *Parasol Hat* and *Bucket and Spade* are drawn and passed | Art Director |
