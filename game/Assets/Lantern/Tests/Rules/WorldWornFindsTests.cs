@@ -837,19 +837,80 @@ namespace Lantern.Tests.Rules
         public void SecondKnotOldEndingCannotRemoveANewerConfirmedHold()
         {
             Pc reed = WearingFinds(false, ItemKind.SecondKnot);
+            Pc wick = Joined(2, 161.5f);
             var (id, bat) = StuckBat();
             Holds(reed, ThreadEnd.OnMob(id));
             RestBat(id, bat, 20);
             Play(0.3);
             byte[] ending = reed.ToGuest.Sent.Last(b => b[0] == 79);
+            byte[] ordinary = wick.ToGuest.Sent.Last(b => b[0] == 79);
+            Assert.AreEqual(12, ordinary.Length);
             Assert.IsNotNull(Knot(reed, now));
             ThreadEnd next = ThreadEnd.OnMob(Mummy());
             Holds(reed, next);
             Assert.AreEqual(next, reed.Guest.Threads[1]);
+            AssertTheSameThreads(wick);
+            wick.Guest.Hear(ordinary);
             reed.Guest.Hear(ending);
             Assert.AreEqual(next, reed.Guest.Held);
             Assert.IsNull(Knot(reed, now));
             AssertTheSameThreads(reed);
+            AssertTheSameThreads(wick);
+        }
+
+        [Test]
+        public void SecondKnotAnEndedHoldCannotReturnOnEitherPc()
+        {
+            Pc reed = WearingFinds(false, ItemKind.SecondKnot);
+            Pc wick = Joined(2, 161.5f);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            byte[] live = wick.ToGuest.Sent.Last(b => b[0] == 79);
+            RestBat(id, bat, 20);
+            Play(0.3);
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                AssertTheSameThreads(pc);
+                pc.Guest.Hear(live);
+                AssertTheSameThreads(pc);
+            }
+            Assert.IsNotNull(Knot(reed, now));
+        }
+
+        [Test]
+        public void SecondKnotAReusedPlayerNumberCanHoldAgain()
+        {
+            ARoomToSwingIn();
+            Pc reed = Joined(1), wick = Joined(2, 161.5f);
+            Holds(reed, OnLampPost);
+            Holds(reed, OnHook);
+            Leave(reed);
+            Play(0.3);
+            AssertTheSameThreads(wick);
+            Pc next = Joined(1);
+            Holds(next, OnCeiling);
+            AssertTheSameThreads(wick);
+        }
+
+        [Test]
+        public void SpareFuseLightsWhenASecondStartPaysEarlyThenRefreshesOnTheNextPayment()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.SpareFuse);
+            double start = now;
+            reed.Guest.Heal(reed.Body);
+            TickAt(start + 0.72);
+            Assert.AreEqual(9, Life(1).Light);
+            reed.Guest.Heal(reed.Body);
+            Assert.AreEqual(6, Life(1).Light);
+            Assert.AreEqual(13.2f, ReachOf(reed, reed, now));
+            double first = now;
+            Assert.AreEqual(6.6f, ReachOf(reed, reed, first + 5));
+            double second = Life(1).HealsAt.Value;
+            TickAt(second);
+            Assert.AreEqual(3, Life(1).Light);
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, first + 5));
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, second + 4.99));
+            Assert.AreEqual(5.3f, ReachOf(reed, reed, second + 5));
         }
     }
 }

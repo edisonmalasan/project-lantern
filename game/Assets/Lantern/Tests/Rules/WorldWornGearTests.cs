@@ -247,6 +247,78 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0, hand.Progress);
         }
 
+        [Test]
+        public void DirtyFingernailsOffAndOnBetweenHandStepsRestartsTheSwing([Values] bool local)
+        {
+            Set(162, Ground, BlockKind.Silt);
+            Pc reed = WearingFinds(local, ItemKind.DirtyFingernails);
+            Pc wick = Joined(2, 158.5f);
+            var hand = new WorldHand(reed.Guest, reed.Character);
+            HandInput dig = Point(162.5f, Ground + 0.5f, use: true);
+            Use(hand, reed, dig, 0.18);
+            Assert.AreEqual(0.18 * 3.75, hand.Progress, 0.0001);
+
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            if (!local)
+                Play(0.3);
+            int place = Enumerable.Range(1, Bag.Places - 1).Single(i => reed.Character.Bag[i].Kind == ItemKind.DirtyFingernails);
+            Assert.AreEqual(Refusal.None, reed.Guest.Wear(place, reed.Body));
+            if (!local)
+                Play(0.3);
+            Assert.IsTrue(reed.Character.Bag.IsWearing(ItemKind.DirtyFingernails));
+
+            Use(hand, reed, dig, 0.12);
+            for (int i = 0; i < 5; i++)
+                PlayATick();
+            Assert.AreEqual(BlockKind.Silt, KindAt(162, Ground));
+            Assert.AreEqual(0.12 * 3.75, hand.Progress, 0.0001);
+            Assert.AreEqual(0.22 * 3.75, WatchHand(wick).Progress, 0.0001);
+            Use(hand, reed, dig, 0.16);
+            Play(0.3);
+            Assert.AreEqual(BlockKind.None, KindAt(162, Ground));
+        }
+
+        [TestCase("hide")]
+        [TestCase("spare")]
+        [TestCase("swap")]
+        [TestCase("slower stone")]
+        public void DirtyFingernailsKeepTheSwingWhenItsRateNeverChanged(string change)
+        {
+            Set(162, Ground, BlockKind.Silt);
+            if (change == "slower stone")
+                Set(162, Ground + 1, BlockKind.Stone);
+            var who = With(new Stack(ItemKind.DirtyFingernails, 1),
+                new Stack(new Thing(ItemKind.DirtyFingernails, colour: 1), 1));
+            Assert.IsTrue(who.Bag.Wear(10, ItemKind.DirtyFingernails));
+            if (change == "spare")
+                Assert.IsTrue(who.Bag.Wear(11, who.Bag[11].Thing));
+            Pc reed = JoinedHere(1, 160.5f, who);
+            var hand = new WorldHand(reed.Guest, who);
+            HandInput dig = Point(162.5f, Ground + 0.5f, use: true);
+            Use(hand, reed, dig, 0.18);
+            if (change == "hide")
+                Assert.AreEqual(Refusal.None, reed.Guest.HideWear(Accessory(0), true, reed.Body));
+            else if (change == "swap")
+                Assert.AreEqual(Refusal.None, reed.Guest.Wear(11, reed.Body, Accessory(0)));
+            else
+                Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Use(hand, reed, dig, change == "slower stone" ? 0.5 : 0.12);
+            Assert.AreEqual(BlockKind.None, KindAt(162, Ground));
+        }
+
+        [Test]
+        public void DirtyFingernailsRestartWhenTheColumnGetsASlowerSecondSpot()
+        {
+            Set(162, Ground, BlockKind.Silt);
+            Pc reed = WearingFinds(true, ItemKind.DirtyFingernails);
+            var hand = new WorldHand(reed.Guest, reed.Character);
+            HandInput dig = Point(162.5f, Ground + 0.5f, use: true);
+            Use(hand, reed, dig, 0.18);
+            Set(162, Ground + 1, BlockKind.MeadowSoil);
+            Use(hand, reed, dig, 0.12);
+            Assert.AreEqual(0.12 * 1.875, hand.Progress, 0.0001);
+        }
+
         // Slice 4: Bucket and Spade (#3H.2).
 
         [Test]
