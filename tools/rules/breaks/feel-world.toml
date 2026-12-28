@@ -100,10 +100,24 @@ new = ""
 name = "refused: any other no is not said"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = "Said((Refusal)refusal);"
-new = ""
+new = "{ }"
 
 [[break]]
 name = "refused: a yes is said too"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = "if (refusal != Refusal.None)\n                HostRefused?.Invoke(refusal);"
 new = "HostRefused?.Invoke(refusal);"
+
+
+[[break]]
+name = "feel world: natural blocks are not cut as slopes"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "CutSlopes(world);"
+new = ""
+
+[[break]]
+name = "feel world: natural floor steps are left uncut"
+file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
+old = "cutFloors: true"
+new = "cutFloors: false"
+

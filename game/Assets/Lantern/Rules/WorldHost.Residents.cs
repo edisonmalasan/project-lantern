@@ -149,7 +149,7 @@ namespace Lantern.Rules
                     walk.Check = false;
                     return;
                 }
-                if (ResidentBusy?.Invoke(it.Kind) == true)
+                if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == true)
                 {
                     walk.Check = true;
                     if (it.Next.HasValue)
@@ -316,7 +316,10 @@ namespace Lantern.Rules
             ResidentState was = residents.All[now.Kind];
             residents.Set(now);
             if (sentHome || now.Act == ResidentAct.Fallen)
+            {
+                CloseShops(now.Kind, sentHome ? ShopClosed.SentHome : ShopClosed.ResidentHit);
                 ResidentUnavailable?.Invoke(now.Kind);
+            }
             TellEverybody(AboutResident(now, sentHome: sentHome));
             // The cards say who is on the way, also where nothing about the room has changed.
             if (was.Door != now.Door || was.Right != now.Right)
