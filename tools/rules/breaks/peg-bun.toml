@@ -1,6 +1,12 @@
 # The bun (#99, slice 4). Items, carrying and saving.
 
 [[break]]
+name = "when the player leaves their mouse drops the bun for everybody"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = "if (Item.IsBun(loose[id].Kind))\n                    loose.UseUpOne(id);"
+new = ""
+
+[[break]]
 name = "a warm bun stacks"
 file = "game/Assets/Lantern/Rules/Item.cs"
 old = "\"Bun\", ItemGroup.Other, 2, 1"
@@ -135,11 +141,11 @@ new = "stay.Left = visitor.PackAsItIs();"
 [[break]]
 name = "a mouse keeps the bun through a crash"
 file = "game/Assets/Lantern/Rules/LooseItems.cs"
-old = "writer.Write(all.Values.Count(loose => !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (Item.IsBun(loose.Stack.Kind))"
-new = "writer.Write(all.Values.Count(loose => loose.IsCarried || !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (!loose.IsCarried && Item.IsBun(loose.Stack.Kind))"
+old = "loose => !Item.IsBun(loose.Stack.Kind)"
+new = "loose => loose.IsCarried || !Item.IsBun(loose.Stack.Kind)"
 
 [[break]]
 name = "a bun on the ground goes into the file"
 file = "game/Assets/Lantern/Rules/LooseItems.cs"
-old = "writer.Write(all.Values.Count(loose => !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (Item.IsBun(loose.Stack.Kind))"
-new = "writer.Write(all.Values.Count(loose => !loose.IsCarried || !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (loose.IsCarried && Item.IsBun(loose.Stack.Kind))"
+old = "loose => !Item.IsBun(loose.Stack.Kind)"
+new = "loose => !loose.IsCarried || !Item.IsBun(loose.Stack.Kind)"

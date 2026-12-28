@@ -1,9 +1,39 @@
 using System;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
 namespace Lantern.Tests.Rules
 {
+    public sealed partial class WorldMessagesTests
+    {
+        [TestCase(ItemKind.Bun)]
+        [TestCase(ItemKind.ColdBun)]
+        public void BunStaysWithItsCarrierAcrossChestAndShopRequestsUntilTheLineBreaks(ItemKind kind)
+        {
+            Chest chest = ChestWith(new Stack(ItemKind.Felt, 3));
+            int id = loose.Add(new Stack(kind, 1), OnGround(160));
+            Pc reed = AtCrumb(Customer(4));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.PickUp(id, reed.Body)));
+            int place = Enumerable.Range(1, Bag.Places - 1).Single(i => reed.Character.Bag[i].Kind == kind);
+            Assert.That(place, Is.InRange(1, 7));
+            Assert.AreEqual(Refusal.Changed, Asked(reed, reed.Guest.SendToOtherSide(Box, Place.InBag(place), reed.Body)));
+            Assert.AreEqual(Refusal.Changed, Asked(reed,
+                reed.Guest.MoveInChest(Box, Place.InChest(0), Place.InBag(place), false, reed.Body)));
+            Assert.AreEqual(new Stack(ItemKind.Felt, 3), chest[0]);
+            Assert.AreEqual(Refusal.NotForSale, Sells(reed, place, 1));
+            Assert.AreEqual(Refusal.NotForSale, Asked(reed, reed.Guest.Swap(place, ItemKind.Scrap, reed.Body)));
+            // Buying sends the whole character, including the bun.
+            Assert.AreEqual(Refusal.None, Buys(reed, ItemKind.LampOil));
+            Assert.AreEqual(kind, reed.Character.Bag[place].Kind);
+            AssertAsTold(reed);
+            Bag bag = HostsBag(reed);
+            Leave(reed);
+            Assert.IsTrue(bag[place].IsNothing);
+            Assert.AreEqual(1, bag.CountOf(ItemKind.LampOil));
+        }
+    }
+
     // #99. The two Items have the same rules wherever they are carried.
     public sealed class BunTests
     {

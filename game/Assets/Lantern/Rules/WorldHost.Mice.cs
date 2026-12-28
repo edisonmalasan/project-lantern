@@ -52,7 +52,13 @@ namespace Lantern.Rules
         private void ForgetLoads(int player)
         {
             foreach (Helper mouse in loads.Keys.Where(mouse => mouse.Owner == player).ToArray())
+            {
+                // A mouse carries the bun for its player. It leaves with them.
+                int id = loads[mouse].Id;
                 LayDown(mouse, SpotOf(mouse), null);
+                if (Item.IsBun(loose[id].Kind))
+                    loose.UseUpOne(id);
+            }
             foreach (Helper mouse in fetches.Keys.Where(mouse => mouse.Owner == player).ToArray())
                 fetches.Remove(mouse);
             foreach ((int, int) one in notFetched.Keys.Where(one => one.Owner == player).ToArray())

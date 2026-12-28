@@ -340,8 +340,6 @@ namespace Lantern.Rules
 
         public readonly ItemKind Kind;
         public readonly string Name;
-
-        public static bool IsBun(ItemKind kind) => kind == ItemKind.Bun || kind == ItemKind.ColdBun;
         public readonly ItemGroup Group;
         public readonly int Stage;
 
@@ -407,6 +405,8 @@ namespace Lantern.Rules
             Power = power;
             Wall = wall;
         }
+
+        public static bool IsBun(ItemKind kind) => kind == ItemKind.Bun || kind == ItemKind.ColdBun;
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>
         public static Item Of(ItemKind kind) => (int)kind < all.Length && all[(int)kind] != null
