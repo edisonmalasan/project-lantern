@@ -22,16 +22,16 @@ const sign = (x, y, w, h, t = -6) => L(`M${x - w * .3} ${y + 5}L${x} ${y}L${x + 
 const foot = (x, y, w = 4.5) => shape(`M${x - 2.4} ${y - 7}C${x - 2.6} ${y - 4} ${x - w} ${y - 4} ${x - w} ${y}H${x + w}C${x + w} ${y - 4} ${x + 2.6} ${y - 4} ${x + 2.4} ${y - 7}Z`, wood, 1.7) + L(`M${x} ${y - .6}V${y - 2.6}`, ink, 1.3);
 
 export const art = {
+  // Its frame says door, before the straw says House. The blank sign stays on the piece itself: here it hid the boards.
   'house-door': [
-    shape('M12 7L33 5C31 16 35 28 33 41L12 39.5C14 28 10 18 12 7Z', wood),
-    P('M27 5H32.4C30.6 16 34.2 28 32.2 40L26 39.6C28 28 25 16 27 5Z', woodDk),
-    L('M19.5 14L19.8 39', woodDk, 1.6),
-    shape('M10.5 33L22 34.2L25 36L22 37.4L10.5 36.6Z', iron, 1.5),
-    shape('M10.6 16.6L23 15.6L26 17.4L23 19.4L10.6 20Z', iron, 1.5),
-    sign(20, 22, 13, 7),
-    E(30, 26, 1.7, 1.7, brassLt, out(1.4)),
-    shape('M8.5 5.5L35 2.8L36 11L33.5 14.5L30.5 9.5L27.5 16L24 10.5L20.5 17L17 11L13.5 16L11.5 11.5L9.5 14Z', straw),
-    P('M9.6 9.6L35 7.4L35 11L33.5 13L30.5 8.6L27.5 14.4L24 9.4L20.5 15.4L17 9.8L13.5 14.4L11.5 10.4L9.9 12Z', strawDk),
+    shape('M8.6 6H35.4V41H8.6Z', woodDk), P('M12.6 10H31.4V41H12.6Z', ink),
+    shape('M13.6 9H30.4C29 20 31.8 30 30.4 40.4H13.6C12.2 30 15 20 13.6 9Z', '#ad9271', 1.6),
+    P('M26 9H29.6C28.2 20 31 30 29.6 39.6H25.6C26.8 30 24.6 20 26 9Z', '#84694f'), L('M19.4 27.6L19.2 39.4M24.8 27.6L25 39.4', ink, 1.3),
+    E(22, 19.6, 5, 5, light, out(1.9)), P('M17 19.6A5 5 0 0 1 27 19.6Q22 21.6 17 19.6Z', woodDk, out(1.5)),
+    E(27, 30.4, 1.9, 1.9, brassLt, out(1.5)),
+    shape('M6.6 41.6V38.8H37.4V41.6Z', woodLt, 1.6),
+    shape('M6.4 4.6L37.4 2.6L38.4 8.4L35 11.6L31.4 8L27.4 12L23.4 8.4L19.4 12.4L15.6 8.8L11.6 12.6L6.6 9.6Z', straw, 1.9),
+    P('M7.4 7.4L37.2 5.4L37.4 8L35 10.2L31.4 6.6L27.4 10.6L23.4 7L19.4 11L15.6 7.4L11.6 11.2L7.6 9Z', strawDk),
   ].join(''),
 
   'house-table': [
