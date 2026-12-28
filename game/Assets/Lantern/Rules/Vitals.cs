@@ -64,7 +64,7 @@ namespace Lantern.Rules
         /// </summary>
         public double? DrinksAgainAt { get; private set; }
 
-        private bool CanHeal(int costs) => State == LifeState.Stands && Light >= costs && Health < Most;
+        internal bool CanHeal(int costs) => State == LifeState.Stands && Light >= costs && Health < Most;
 
         /// <summary>
         /// Something hit them. A heal under way ends, also if the hit does nothing: their own PC has ended it already.

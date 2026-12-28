@@ -39,3 +39,117 @@ name = "The nearest room need not be free"
 file = "game/Assets/Lantern/Rules/Footing.cs"
 old = " || free != null && !free(new Spot(x, y))"
 new = ""
+
+[[break]]
+name = "Healing becomes home when health fills"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "bool fresh = held && !down;"
+new = "bool fresh = held && (!down || active == HealUse.Heal);"
+
+[[break]]
+name = "Losing a friend thread starts the ring"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "bool fresh = held && !down;"
+new = "bool fresh = held && (!down || active == HealUse.Give && !holdsFriend);"
+
+[[break]]
+name = "A Spark leaves the press available"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "bool fresh = held && !down;"
+new = "bool fresh = held && (!down || active == HealUse.Spark);"
+
+[[break]]
+name = "The discount is ignored"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "lightLeft >= healCosts"
+new = "lightLeft >= Vitals.HealCosts"
+
+[[break]]
+name = "Two short holds share the first start"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "began = now;"
+new = "began = 0;"
+
+[[break]]
+name = "An interruption at the finish goes unnoticed"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = " || stop != HomeStop.None || spark"
+new = " || spark"
+
+[[break]]
+name = "A Ghost waits for three seconds"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "now >= began + 1"
+new = "now >= began + HomeHold.Seconds"
+
+[[break]]
+name = "Only the last step counts as movement"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "if (now < began + HomeHold.Seconds)"
+new = "start = body;\n            if (now < began + HomeHold.Seconds)"
+
+[[break]]
+name = "A refusal starts another try"
+file = "game/Assets/Lantern/Rules/HealPress.cs"
+old = "active = HealUse.None;\n            ghost = false;"
+new = "active = HealUse.None;\n            down = false;\n            ghost = false;"
+
+[[break]]
+name = "An old Held finishes a fresh press"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "if (number == Number)"
+new = "if (number > 0)"
+
+[[break]]
+name = "The Guest can skip Host time"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "held && now >= began + Seconds"
+new = "held"
+
+[[break]]
+name = "The Host goes without Held"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "held && now >= began + Seconds"
+new = "now >= began + Seconds"
+
+[[break]]
+name = "Ten seconds is still in time"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "now >= began + Timeout"
+new = "now > began + Timeout"
+
+[[break]]
+name = "A helper at exactly sixty is too far"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Falling.FriendWithin, ghost.X"
+new = "Falling.FriendWithin - 0.001f, ghost.X"
+
+[[break]]
+name = "Another helper is ignored"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = " && !otherFriends.Any(Near)"
+new = ""
+
+[[break]]
+name = "A different lamp takes over"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = " && origin == lamp.Spot"
+new = ""
+
+[[break]]
+name = "A bed replaces a lamp on the same press"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "kind == lamp.Kind && "
+new = ""
+
+[[break]]
+name = "The Host overlooks a possible heal"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "life.CanHeal(cost)"
+new = "false"
+
+[[break]]
+name = "A thread permits travel"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "if (tied)"
+new = "if (false)"
