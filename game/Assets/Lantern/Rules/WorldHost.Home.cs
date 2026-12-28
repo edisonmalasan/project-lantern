@@ -6,11 +6,12 @@ namespace Lantern.Rules
 {
     public sealed partial class WorldHost
     {
-        private static bool InterruptsHome(MessageKind kind) => kind is MessageKind.Dig or MessageKind.Place
-            or MessageKind.PutObject or MessageKind.TakeObject or MessageKind.UseDoor or MessageKind.Make
-            or MessageKind.Use or MessageKind.Heal or MessageKind.PassLight or MessageKind.UseUp or MessageKind.Gather
-            or MessageKind.OpenChest or MessageKind.Shop or MessageKind.Paint or MessageKind.PlaceWall
-            or MessageKind.BreakWall or MessageKind.CastConker or MessageKind.Kick or MessageKind.Order;
+        // Whatever a player does ends their hold, so a request that is added later does too. Not here: what a PC says by
+        // itself, such as what a shot from before still hits. A hit, a thread and what is left there name their own reason.
+        private static bool InterruptsHome(MessageKind kind) => !(kind is MessageKind.Home or MessageKind.Here
+            or MessageKind.PickUp or MessageKind.BeHit or MessageKind.Hits or MessageKind.HitFlame or MessageKind.Leave
+            or MessageKind.StopShot or MessageKind.CrossLine or MessageKind.Cushion or MessageKind.StartTune
+            or MessageKind.Ring or MessageKind.StopWatching or MessageKind.Hold or MessageKind.Pull);
 
         // The second field means free of the press rate limit, as for closing a shop.
         private (Action<Asked>, bool) ReadHome(BinaryReader reader)

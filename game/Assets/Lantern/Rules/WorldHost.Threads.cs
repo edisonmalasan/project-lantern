@@ -68,12 +68,12 @@ namespace Lantern.Rules
         {
             // One thread each. On their PC the old one has ended already, whatever is said to the new one.
             EndThread(asked.Player, asked.Guest);
+            StopHome(asked.Guest, HomeResult.Thread);
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end);
             if (refusal == Refusal.None)
             {
                 asked.Guest.Thread = AsItIsNamed(end);
                 asked.Guest.ThreadNumber = asked.Number;
-                StopHome(asked.Guest, HomeResult.Thread);
                 if (end.To == ThreadTo.Player)
                     StopHome(guests[end.Id], HomeResult.Thread);
                 if (end.To == ThreadTo.LostThing)

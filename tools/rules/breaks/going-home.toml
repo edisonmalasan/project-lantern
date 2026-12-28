@@ -447,3 +447,45 @@ name = "The bun on their mouse is forgotten"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
 old = "bunCarrier == player && clock <= bunUntil"
 new = "FindBunPlace(guests[player].Who.Bag, ItemKind.Bun) > 0"
+
+[[break]]
+name = "Nothing that they ask for ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "InterruptsHome(MessageKind kind) => !(kind is"
+new = "InterruptsHome(MessageKind kind) => false && !(kind is"
+
+[[break]]
+name = "Whatever their PC says ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "InterruptsHome(MessageKind kind) => !(kind is"
+new = "InterruptsHome(MessageKind kind) => true || !(kind is"
+
+[[break]]
+name = "A shot from before that hits ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "or MessageKind.Hits or"
+new = "or"
+
+[[break]]
+name = "What they touch ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "or MessageKind.PickUp or"
+new = "or"
+
+[[break]]
+name = "Putting a lamp or a box there lets them go home"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (what != LeftThing.Flame)\n                StopHome"
+new = "if (what == default)\n                StopHome"
+
+[[break]]
+name = "A flame that sticks ends the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (what != LeftThing.Flame)\n                StopHome"
+new = "if (what != default)\n                StopHome"
+
+[[break]]
+name = "A thread that the Host refuses lets them go home"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "StopHome(asked.Guest, HomeResult.Thread);\n            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end);"
+new = "Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end);\n            if (refusal == Refusal.None)\n                StopHome(asked.Guest, HomeResult.Thread);"
