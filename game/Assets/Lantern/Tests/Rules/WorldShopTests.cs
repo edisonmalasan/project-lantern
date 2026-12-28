@@ -706,6 +706,146 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // ---- When the shop closes. The local player can ask at an exact Host time.
+
+        private Pc SoldHere()
+        {
+            CrumbStands();
+            Pc wick = JoinedHere(1, 160.5f, Customer(0, new Stack(ItemKind.Button, 12)));
+            host.Tick(100);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            wick.Guest.Sell(10, 12, wick.Body);
+            Assert.AreEqual(1, wick.Guest.Counter.Rows.Count);
+            return wick;
+        }
+
+        [TestCase(false, 160, 1)]
+        [TestCase(false, 160.1, 0)]
+        [TestCase(true, 160, 1)]
+        [TestCase(true, 160.1, 0)]
+        public void CrumbKeepsTheRowThroughExactlySixtyHostSeconds(bool hit, double at, int rows)
+        {
+            Pc wick = SoldHere();
+            if (hit)
+                host.Hurt(1, 10, HurtFrom.NoArmourHelps);
+            else
+                wick.Guest.CloseShop(wick.Body);
+            ShopNow shut = wick.Guest.Counter;
+            Assert.AreEqual((false, hit ? ShopClosed.Hit : ShopClosed.Chose, 60f), (shut.IsOpen, shut.Why, shut.SecondsLeft));
+            host.Tick(110);
+            Assert.AreSame(shut, wick.Guest.Counter, "the passing seconds send nothing");
+            var refused = new List<Refusal>();
+            wick.Guest.HostRefused += refused.Add;
+            wick.Guest.TakeBack(shut.Rows.Single(), wick.Body);
+            CollectionAssert.AreEqual(new[] { Refusal.ShopShut }, refused);
+            Assert.AreEqual(50, wick.Guest.Counter.SecondsLeft);
+            Assert.AreEqual(36, Coins(wick));
+            host.Tick(at);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            Assert.AreEqual(0, wick.Guest.Counter.SecondsLeft);
+            Assert.AreEqual(rows, wick.Guest.Counter.Rows.Count);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CrumbStartsANewMinuteOnlyWhenTheShopClosesAgain(bool reopen)
+        {
+            Pc wick = SoldHere();
+            host.Hurt(1, 5, HurtFrom.NoArmourHelps);
+            host.Tick(120);
+            if (reopen)
+                wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            host.Tick(130);
+            host.Hurt(1, 5, HurtFrom.NoArmourHelps);
+            wick.Guest.CloseShop(wick.Body);
+            Assert.AreEqual(ShopClosed.Hit, wick.Guest.Counter.Why);
+            host.Tick(185);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.AreEqual(reopen ? 1 : 0, wick.Guest.Counter.Rows.Count);
+        }
+
+        [Test]
+        public void CrumbWaitsWhileThePlayerIsBackAndForAMinuteAfterTheyChooseToLeave()
+        {
+            Pc wick = SoldHere();
+            host.Hurt(1, 5, HurtFrom.NoArmourHelps);
+            host.Tick(120);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            host.Tick(200);
+            wick.Guest.CloseShop(wick.Body);
+            host.Tick(260);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.AreEqual(1, wick.Guest.Counter.Rows.Count);
+            Assert.AreEqual(ShopClosed.None, wick.Guest.Counter.Why);
+        }
+
+        [Test]
+        public void CrumbClosesOnlyForThePlayerActuallyHurt()
+        {
+            Pc reed = AtCrumb(Customer(0)), wick = AtCrumb(Customer(0), 2);
+            int mob = Dummy(162);
+            Play(1);
+            reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual((false, ShopClosed.Hit), (reed.Guest.Counter.IsOpen, reed.Guest.Counter.Why));
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
+            reed.Guest.BeHit(HurtBy.Host, now, reed.Body);
+            Play(0.5);
+            Assert.IsTrue(reed.Guest.Counter.IsOpen, "a refused hit");
+        }
+
+        [Test]
+        public void CrumbDoesNotCloseForAHitThatTakesNothingOrForHealthGained()
+        {
+            Pc wick = SoldHere();
+            Assert.IsTrue(host.Hurt(1, 5, HurtFrom.Mob));
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.IsFalse(host.Hurt(1, 5, HurtFrom.Mob), "safe after the hit");
+            Assert.Greater(host.GiveHealth(1, 10), 0);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            host.Tick(102);
+            Assert.IsFalse(host.Hurt(1, 0, HurtFrom.Mob));
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+        }
+
+        [Test]
+        public void CrumbKeepsTheSaleWhileAFriendGetsTheFallenCustomerUp()
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 3)));
+            Joined(2, 161.5f);
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 3));
+            host.Hurt(1, 500, HurtFrom.NoArmourHelps);
+            Play(0.5);
+            Assert.AreEqual((false, ShopClosed.Fell), (reed.Guest.Counter.IsOpen, reed.Guest.Counter.Why));
+            Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            Play(4);
+            Assert.AreEqual(LifeState.Stands, Life(1).State);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
+            Assert.AreEqual(Refusal.None, TakesBack(reed, reed.Guest.Counter.Rows.Single()));
+        }
+
+        [Test]
+        public void CrumbClosesBeyondFiveEvenBeforeTheNextTrade()
+        {
+            Pc wick = SoldHere();
+            host.See(1, new Body(CrumbAt + 5, Ground + 0.4f, 0.8f, 0.8f));
+            host.Tick(101);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            host.See(1, new Body(CrumbAt + 5.1f, Ground + 0.4f, 0.8f, 0.8f));
+            wick.Guest.TakeBack(wick.Guest.Counter.Rows.Single(), wick.Body);
+            Assert.AreEqual((false, ShopClosed.Away, 60f), (wick.Guest.Counter.IsOpen, wick.Guest.Counter.Why, wick.Guest.Counter.SecondsLeft));
+            Assert.AreEqual(36, Coins(wick));
+            host.See(1, wick.Body);
+            host.Tick(161);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.AreEqual(1, wick.Guest.Counter.Rows.Count);
+            host.See(1, new Body(CrumbAt, Ground + 5.5f, 0.8f, 0.8f));
+            host.Tick(162);
+            Assert.IsFalse(wick.Guest.Counter.IsOpen, "also without another request");
+        }
+
         // ---- Open and shut
 
         [Test]
