@@ -175,7 +175,7 @@ namespace Lantern.Tests.Rules
         // ---- What a Guest's PC asks for meanwhile
 
         // What follows the first fifteen bytes of a request. Numbers and Spots at which there is nothing: asking is enough.
-        private static byte[] Holding(params object[] parts)
+        private static byte[] Payload(params object[] parts)
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes);
@@ -196,13 +196,13 @@ namespace Lantern.Tests.Rules
         }
 
         private static TestCaseData Asks(string name, byte kind, params object[] parts) =>
-            new TestCaseData(kind, Holding(parts)).SetArgDisplayNames(name);
+            new TestCaseData(kind, Payload(parts)).SetArgDisplayNames(name);
 
         private const byte No = 0, One = 1;
         private const int NoSuch = 999;
-        private static readonly byte[] Somewhere = Holding((ushort)150, (ushort)120);
-        private static readonly byte[] ABrick = Holding((ushort)ItemKind.Brick, One, No, No, No);
-        private static readonly byte[] ABlow = Holding(1, (ushort)ItemKind.StrayHand, (ushort)ItemKind.StrayHand,
+        private static readonly byte[] Somewhere = Payload((ushort)150, (ushort)120);
+        private static readonly byte[] ABrick = Payload((ushort)ItemKind.Brick, One, No, No, No);
+        private static readonly byte[] ABlow = Payload(1, (ushort)ItemKind.StrayHand, (ushort)ItemKind.StrayHand,
             160.5f, 150.4f, 1f, 0f, 0d, One, 1f, false, false, No, No);
 
         private static IEnumerable<TestCaseData> WhatThePlayerDoes()
@@ -333,7 +333,7 @@ namespace Lantern.Tests.Rules
             LampAt(170);
             Pc a = Joined(1);
             var moves = MovesOn(a);
-            HoldsAndSaysNoMore(a, kind, Holding((byte)ThreadTo.Mob, NoSuch), out _);
+            HoldsAndSaysNoMore(a, kind, Payload((byte)ThreadTo.Mob, NoSuch), out _);
             Assert.AreEqual(HomeResult.Thread, LastHomeAnswer(a));
             Play(3.5);
             Assert.IsEmpty(moves);
