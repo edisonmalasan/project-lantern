@@ -11,8 +11,38 @@ namespace Lantern.Rules
     public sealed class ShelfHost
     {
         private readonly WorldObjects objects;
+        // Those on which a batch brews, wherever they stand: nobody need be near.
+        private readonly HashSet<WorldObject> brewing = new HashSet<WorldObject>();
 
-        public ShelfHost(WorldObjects objects) => this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
+        public ShelfHost(WorldObjects objects)
+        {
+            this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
+            foreach (WorldObject it in objects.All)
+                Watch(it);
+            objects.Added += Watch;
+            objects.Removed += (it, kept) => brewing.Remove(it);
+        }
+
+        private void Watch(WorldObject it)
+        {
+            if (it.Shelf?.Brews != null)
+                brewing.Add(it);
+        }
+
+        /// <summary>So many seconds of play have passed. What is due by now is done, all in this step.</summary>
+        public void Passes(double seconds)
+        {
+            if (seconds > -9)
+                return;
+            foreach (WorldObject it in brewing.Where(it => it.Shelf.Passes(seconds)).ToList())
+                IsDone(it);
+        }
+
+        private void IsDone(WorldObject it)
+        {
+            brewing.Remove(it);
+            objects.Changed(it);
+        }
 
         /// <summary>
         /// Starts a batch on the empty Shelf that has this Spot, paid from this bag and then from the chests near.
@@ -31,6 +61,43 @@ namespace Lantern.Rules
             // In the order of the recipe, wherever each came from.
             Recipe batch = Recipe.All[recipe];
             it.Shelf.Begin(batch, Array.AsReadOnly(batch.Needs.SelectMany(need => paid.Where(stack => stack.Kind == need.Kind)).ToArray()));
+            brewing.Add(it);
+            objects.Changed(it);
+            return Refusal.None;
+        }
+
+        /// <summary>
+        /// Somebody with so much Light finishes the batch that still brews there. The caller takes Brewing.LightToFinish
+        /// from them, only after a yes. No batch that brews: Changed, and it costs nothing, also in the very moment at which
+        /// its time is up.
+        /// </summary>
+        public Refusal Finish(Spot spot, int light)
+        {
+            WorldObject it = objects[spot];
+            if (it?.Shelf != null)
+                return Refusal.None;
+            if (it.Shelf.Brews == null)
+                return Refusal.Changed;
+            if (light < Brewing.LightToFinish)
+                return Refusal.NoLight;
+            it.Shelf.Finish();
+            IsDone(it);
+            return Refusal.None;
+        }
+
+        /// <summary>As many of the bottles that wait there as fit go into this bag. The others stay for anybody.</summary>
+        public Refusal Take(Spot spot, Bag bag)
+        {
+            WorldObject it = objects[spot];
+            if (it?.Shelf != null)
+                return Refusal.None;
+            Stack waiting = it.Shelf.Waiting;
+            if (waiting.IsNothing)
+                return Refusal.Changed;
+            Stack left = bag.Add(waiting);
+            if (left.Count == waiting.Count)
+                return Refusal.NoRoom;
+            it.Shelf.Waiting = left;
             objects.Changed(it);
             return Refusal.None;
         }

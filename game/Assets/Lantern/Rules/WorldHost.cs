@@ -245,6 +245,7 @@ namespace Lantern.Rules
             regrowth = new Regrowth(objects, plan);
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
+            shelves = new ShelfHost(objects);
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             falls.Trickle += at => TellCue(WorldCue.Trickle, at);
             falls.Lands += at => TellCue(WorldCue.Lands, at);
@@ -394,6 +395,8 @@ namespace Lantern.Rules
                 return;
             bool carriedBun = bunCarrier == player;
             guests.Remove(player);
+            if (Players().Count == 0)
+                brewedUntil = null;
             guest.Trip = null;
             TellHomeSigns(player, guest);
             foreach (Guest owner in guests.Values)
@@ -483,6 +486,8 @@ namespace Lantern.Rules
             double passed = Math.Max(0, now - clock);
             if (now > clock)
                 clock = now;
+            // Before anything else of this step can take a Shelf away.
+            Brew();
             LetGoOfTheLost();
             NightPostmanLeaves();
             StepBoots();
