@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Writer Designer, Level Designer and one helper of the Producer (going home). The others are paused.
+Working now: Producer, Writer Designer, Level Designer and two helpers of the Producer (going home; falling sand, `#75` slice 3). The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -37,4 +37,4 @@ Working now: Producer, Writer Designer, Level Designer and one helper of the Pro
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
 
-*Next code pickup for a free programmer:* `#96` slices 3–5, `#95` slice 4, `#75` slice 3.
+*Next code pickup for a free programmer:* `#96` slices 5 and 6.
