@@ -48,17 +48,16 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` | Merged since: the ask card, Peg's bun to carry, "What now?" and its places, the conversation with Crumb (`#100` is closed), the Night's schedule and twins (`#98` `2R-1`, `2R-2`), four painted step-3 traps | **67**, World **17**, `Save 19` | `rules` `52289837344` running for the Night | The merges below |
-| `feat/peg-bun-quest` (`9fb988d9`) | `#99` slice 4, second half, by the Level Designer: asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52280939661`), Producer PASS | Its count (26 mistakes, `52288423325` running) |
-| `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) → `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop, `2R-6` the whole Night together | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4`, `2R-5` and `2R-6` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
+| `next-playtest` | Merged last: the Night's pairs, cross twins and stall (`#98`), Peg's bun Quest (`#99` slice 4), the ticket and screens for going home (`#101`) | **68**, World **17**, `Save 19` | `rules` `52307353804` running | The merges below |
+| `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-6`, the whole Night together. `2R-1` to `2R-5` are merged | — | Green, PASS | Its count (`52304652134` running); keep `WorldStallTests` as on `feat/boot-stall` if that is in first |
+| `feat/boot-stall` (`e740d00f`) | The Other Boot, `2S-1` to `2S-5` in one branch | next | Green (`52306172853`), PASS | Its four counts (`boot-shadow` `52307381462` running, then `boot-fall`, `boot-twin`, `boot-stall`) |
 | `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` (`81b3bbe1`) | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer. They land together | —, then **66** or later | Both green (`52276195692`, `52280335804`), Producer PASS | Their counts (39 and 34 mistakes) |
-| `feat/cold-nose` (`1ba2b2bc`) | `#91` Cold Nose, first slice, by the Item Programmer | next number | Green (`52288429659`), Producer PASS | Its count (30 mistakes) |
-| `feat/boot-shadow` | `2S-1` and `2S-2`, The Other Boot, by the Writer Designer | next number | In work | Rules, review, count |
+| `feat/cold-nose` (`1ba2b2bc`) → `feat/cold-nose-mend` | `#91` Cold Nose, by the Item Programmer: help in a fight, then carrying and fetching | next number | First half green, PASS. Second half (`8be46e69`) green, review: mend | The mend, then two counts |
 | `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
 | `feat/accessory-places` (`18fa1801`) | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | Green (`52282383473`), Producer PASS | Its count (51 mistakes) |
 | `feat/peg-door` | `#99` slice 5, the door in Peg's room, by the Level Designer | — | In work | Rules, review, count |
-| `docs/ticket-going-home` (`9c5c10ed`) | The ticket for going home and the Latchkey, by the Game Designer. Numbers: request 205, answer 155, `MovedWhy` 3, `Save 21` | — | The Game Director reads it | Their word, then the Producer's |
-| `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `9103a643` in, then real Unity compile (never merge uncompiled) |
+| `feat/going-home` → `feat/going-home-2` | `#101` going home, slices 1 to 5b and 4. Request 205, answer 155, `MovedWhy` 3 | next number | Slices 1 and 2+3 green (`5425579e`), 5a+5b in work | Rules, review, count |
+| `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
 
