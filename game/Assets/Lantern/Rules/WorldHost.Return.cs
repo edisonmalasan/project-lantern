@@ -50,6 +50,8 @@ namespace Lantern.Rules
         private void Fall(ResidentState it, Spot at)
         {
             ForgetPromise(WalkOf(it.Kind));
+            if (it.Kind == ResidentKind.Peg)
+                pegThankUntil = null;
             walks.Remove(it.Kind);
             TellBaker(new ResidentState(it.Kind, ResidentAct.Fallen, at, fellOn: rooms.Day));
         }
@@ -68,6 +70,8 @@ namespace Lantern.Rules
             walk.Way = null;
             walk.StopWaiting();
             ForgetPromise(walk);
+            if (it.Kind == ResidentKind.Peg)
+                pegThankUntil = null;
             Spot? homeSpot = rooms.ReturnSpot(it.Kind);
             Spot? feet = homeSpot ?? ResidentWays.ByLamp(plan, objects, at => ResidentWays.Stands(world, at) && LampFree(it.Kind, at));
             walk.Check = feet.HasValue;
