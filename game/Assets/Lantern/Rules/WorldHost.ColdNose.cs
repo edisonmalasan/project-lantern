@@ -57,8 +57,9 @@ namespace Lantern.Rules
             int feet = (int)Math.Floor(owner.Y - owner.Height / 2 + Body.Touch);
             if (bottom.Y >= feet || feet - bottom.Y > 20 || Math.Abs(bottom.X + 0.5f - owner.X) > helper.Kind.Sight)
                 return null;
-            // A shaft has a lip to climb from. In a wide dip there is only air at the owner's feet: walk in, as the Mice do.
-            if (!world[new Spot(bottom.X - 1, feet - 1)].CarriesFeet && !world[new Spot(bottom.X + 1, feet - 1)].CarriesFeet)
+            // It climbs from the lip on its owner's side. Without one, as in a wide dip, it walks in as the Mice do.
+            int lip = owner.X < bottom.X + 0.5f ? bottom.X - 1 : bottom.X + 1;
+            if (!world[new Spot(lip, feet - 1)].CarriesFeet)
                 return null;
             var mouth = new Spot(bottom.X, feet);
             return OpenShaft(mouth, bottom.Y) ? mouth : (Spot?)null;
