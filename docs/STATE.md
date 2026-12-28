@@ -52,7 +52,7 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 | `feat/ask-talk` (`039cdb53`) | `#100` slice 5 | — | Green, PASS | In count (`52278815618`) |
 | `feat/peg-bun-quest` | `#99` slice 4, second half, by the Level Designer: asking Crumb, the 300 seconds, handing over, the reward | — | In work | Rules, review, count |
 | `feat/night-schedule` (`598bc152`) → `feat/night-twins` (`369ae704`) → `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) → `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-1` the schedule, `2R-2` the twins, `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop, `2R-6` the whole Night together | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4`, `2R-5` and `2R-6` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
-| `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer | —, then **66** or later | `2L-7` green (`52276195692`), Producer PASS; `2L-8` in work | `2L-7` needs its count |
+| `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` (`81b3bbe1`) | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer. They land together | —, then **66** or later | Both green (`52276195692`, `52280335804`), Producer PASS | Their counts (39 and 34 mistakes) |
 | `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
 | `feat/accessory-places` | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | In work | Rules, review, count |
 | `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `9103a643` in, then real Unity compile (never merge uncompiled) |
@@ -61,8 +61,8 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (6 of 6):** Producer; Lead Programmer (`#93` `2L-8`); Gameplay Programmer (`3H.1`); Item Programmer (`#91` Cold Nose, first slice); Level Designer (`#99` slice 4, second half); Artist and Animator (mends `art/traps-step3`).
-- **Waiting for a free place:** Writer Designer, Art Director, Game Designer, UI/UX Designer, Game Director.
+- **Working now (6 of 6):** Producer; Game Designer (the going-home ticket); Gameplay Programmer (`3H.1`); Item Programmer (`#91` Cold Nose, first slice); Level Designer (`#99` slice 4, second half); Artist and Animator (mends `art/traps-step3`).
+- **Waiting for a free place:** Lead Programmer, Writer Designer, Art Director, UI/UX Designer, Game Director.
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
 - **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
