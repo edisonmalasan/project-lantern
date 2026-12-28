@@ -234,7 +234,7 @@ W4 and D5 are cut from [the fir](whitewood-fir.png) and [the Dunes' plants](dune
 
 - **Fir, 6 to 12 Blocks:** a trunk, skirts of boughs and the tip. The skirts come again, mirrored and in other sizes. From 7 Blocks on a second trunk without roots stands behind the boughs.
 - **Palm, 6 to 9 Blocks:** the trunk is cut along the ragged lips of its rings. From 8 Blocks on its middle comes twice.
-- **Cactus, 1 to 3 Blocks:** pieces of one Block, for it grows back Spot by Spot. Three high it is foot, middle and top, two high foot and top. One high has a drawing of its own. Each piece fades out over the one below, and the foot is cut flat, so that it stands in the sand. The painting was 0.35 Blocks wide at that height, thinner than its prick box of 0.6. So the pieces are taken larger from its foot, its middle and its top. Two or three high it is 0.7 wide, one high a little over 0.6.
+- **Cactus, 1 to 3 Blocks.** Only the mature plant has a flower. It uses foot, middle and top. The blunt ribbed end (`cactus-one`) stands alone or on the foot at two Blocks. All three keep the full width into the sand. The cutter checks the packed pivots at 77 and 160 px per Block. Every row that can prick covers all 46 or 96 central pixels at half opacity or more, up to 1, 2 or 2.5 Blocks respectively.
 - **Saltwort, the thornbush and both stumps** are single parts.
 
 | Sheet | Full | ⅓ | Lamp | 66 | 132 |

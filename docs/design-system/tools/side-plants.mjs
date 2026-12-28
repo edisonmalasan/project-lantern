@@ -43,9 +43,9 @@ const lands = {
       // Painted six Blocks high and too thin for its prick box. So three pieces of one Block each, 1.2 times the painting.
       'cactus-top': { box: [1352, 125, 1471, 983], at: [8, 560], k: 1.2, to: 258, foot: 258, rim: [0, 1] },
       'cactus-middle': { box: [1352, 125, 1471, 983], at: [196, 560], k: 1.2, from: 540, to: 673, foot: 673, rim: [1, 1] },
-      'cactus-foot': { box: [1352, 125, 1471, 983], at: [384, 560], k: 1.2, from: 835, to: 968, foot: 968, rim: [1, 0] },
-      // One Block alone: the head and the foot of the painting, faded into each other.
-      'cactus-one': { box: [1352, 125, 1471, 983], at: [8, 756], k: 1.2, to: 258, foot: 258, rim: [0, 0], foot2: 968 },
+      'cactus-foot': { box: [1352, 125, 1471, 983], at: [384, 560], k: 1.2, from: 403, to: 540, foot: 536, rim: [1, 0] },
+      // Two pairs of needles from the straight ribs. The cut end serves both shorter plants.
+      'cactus-one': { box: [1352, 125, 1471, 983], at: [8, 756], k: 1.2, from: 268, to: 405, foot: 403, rim: [0, 0], blunt: true },
       saltwort: { box: [42, 732, 439, 983], at: [572, 560], k: .42, foot: 976 },
       thornbush: { box: [503, 727, 975, 977], at: [572, 680], k: .52, foot: 970 }
     }
@@ -130,7 +130,6 @@ function usual(q, from) {
 
 const LAP = 14; // Pixels of the sheet.
 const FADE = 22;
-const mid = ([a, b]) => (a + b) / 2;
 const RIB = 98; // How wide the cactus is where two pieces meet, in pixels of the painting.
 function part(sheet, name, p) {
   const [l, t, r, b] = p.box, k = p.k ?? spec.k, whole = alone(sheet, p.box);
@@ -149,25 +148,32 @@ function part(sheet, name, p) {
   // The upper piece goes on for some rows and fades out, so that the ribs run into each other.
   const fade = p.rim[1] ? FADE : 0, q = new Picture(wide + 20, high + fade), c = [0, 0, 0, 0], N = 4;
   const ends = [];
-  if (p.rim[0]) ends[0] = usual(whole, Math.round(from + 5));
-  if (p.rim[1]) ends[1] = usual(whole, Math.round(to - 29));
-  const headMiddle = p.foot2 && mid(usual(whole, Math.round(to - 60))), footShift = p.foot2 && mid(usual(whole, Math.round(p.foot2 - t + 6 - 85))) - headMiddle;
+  if (p.rim[0] || p.blunt) ends[0] = usual(whole, Math.round(from + 5));
+  ends[1] = usual(whole, Math.round(to - 29));
   const middles = ends.map(([a, b]) => (a + b) / 2), wides = ends.map(([a, b]) => RIB / (b - a));
   for (let y = 0; y < q.h; y++) {
     const Y = top + (y + .5) / k, f = clamp((Y - from) / (to - from)), left = clamp(1 - (y + .5 - high) / FADE);
     // It has the common width where it meets another piece, and the painted one at a free end.
     const between = (list, free) => (list[0] ?? free ?? list[1] ?? 1) * (1 - f) + (list[1] ?? free ?? list[0] ?? 1) * f;
-    const middle = p.foot2 ? headMiddle : between(middles), width = between(wides, 1);
+    const middle = between(middles), width = between(wides, 1);
     for (let x = 0; x < q.w; x++) for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
       // Rows outside the slice are clamped, or the flat end would be half clear.
       const X = middle + (x + (u + .5) / N - q.w / 2) / k / width, row = top + (y + (v + .5) / N) / k;
       whole.at(X, clamp(row, .5, whole.h - .5), c);
-      // The lower half of the small cactus comes from the foot of the painting.
-      const low = p.foot2 ? smooth(-FADE / 2 / k, FADE / 2 / k, row - (top + to) / 2) : 0;
-      for (let z = 0; z < 4; z++) q.p[at(q, x, y) + z] += c[z] * (1 - low) * left / N / N;
-      if (!low) continue;
-      whole.at(X + footShift, row + p.foot2 - p.foot, c);
-      for (let z = 0; z < 4; z++) q.p[at(q, x, y) + z] += c[z] * low / N / N;
+      for (let z = 0; z < 4; z++) q.p[at(q, x, y) + z] += c[z] * left / N / N;
+    }
+  }
+  if (p.blunt) {
+    // Fold the side ink over the cut, easing only the two outer corners.
+    const [a,b] = bodyOf(q,10), sample = at(q,a+1,10), ink = q.p.slice(sample,sample+3);
+    for (let x=a-1; x<=b; x++) {
+      const edge = 11 * smooth(11,0,Math.min(x-a,b-1-x));
+      for (let y=0; y<17; y++) {
+        const i = at(q,x,y), cover = smooth(edge-1,edge+1,y+.5);
+        const fill = smooth(edge+3,edge+5,y+.5);
+        for (let z=0; z<3; z++) q.p[i+z] = cover*(q.p[i+z]*fill + ink[z]*q.p[i+3]*(1-fill));
+        q.p[i+3] *= cover;
+      }
     }
   }
   return { q, x: q.w / 2, y: (stands - top) * k };
@@ -302,7 +308,7 @@ function trees(parts) {
       all['palm-' + tall] = build(tall / top(build(1))).map(p => p.map((v, i) => i ? round(v) : v));
     }
     all['cactus-1'] = [['cactus-one', 0, 0, 1, 0]];
-    all['cactus-2'] = [['cactus-foot', 0, 0, 1, 0], ['cactus-top', 0, 1, 1, 0]];
+    all['cactus-2'] = [['cactus-foot', 0, 0, 1, 0], ['cactus-one', 0, 1, 1, 0]];
     all['cactus-3'] = [['cactus-foot', 0, 0, 1, 0], ['cactus-middle', 0, 1, 1, 0], ['cactus-top', 0, 2, 1, 0]];
   }
   return all;
@@ -351,6 +357,21 @@ function checkMint(sheet, parts, pic) {
     const n = nearestDanger(pic, lights);
     console.log('  ' + label, n.best.toFixed(2), n.of);
     assert(n.best >= 8, label + ' too near ' + n.of);
+  }
+}
+
+// Cactus.Overlaps. Inspect the assembled sprites at their packed pivots,
+// including the joins and the first and last rows that can hurt a player.
+async function checkCactus() {
+  const { atlas } = await import('./frost-mint-view.mjs');
+  const draw = atlas(out);
+  for (const per of [77, PER]) for (const h of [1,2,3]) {
+    const centre = Math.ceil(per/2), q = new Picture(2*centre,h*per);
+    draw(q,'cactus-'+h,centre,q.h,1,1,per);
+    const top = Math.ceil((h-Math.min(h,2.5))*per-.5), half = Math.floor(.3*per+.5);
+    for (let y=top; y<q.h; y++) for (let x=centre-half; x<centre+half; x++)
+      assert(q.p[at(q,x,y)+3] >= .5, 'Clear prick pixel on cactus-'+h+' at '+per+' px, column '+x+', row '+y);
+    console.log('  cactus-'+h, per+' px, solid prick box', 2*half, 'x', q.h-top);
   }
 }
 
@@ -429,6 +450,7 @@ function view() {
 }
 
 if (action === 'make') make();
+if (land === 'dunes') await checkCactus();
 check();
 if (action === 'compare') {
   const { compare } = await import('./side-plants-view.mjs');
