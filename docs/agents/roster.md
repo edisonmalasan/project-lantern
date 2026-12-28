@@ -12,18 +12,18 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
+Working now: Producer, Gameplay Programmer, Item Programmer, Lead Programmer, Writer Designer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
 | **Gameplay Programmer** | Working | That gap (`feat/boot-mend`), then joins The Boot onto the weapons (`merge/boot-2`, Messages 77) | Review, then its counts |
-| **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
+| **Level Designer** | Free | The finds of Whitewood and the Singing Dunes are done, rules green (`feat/land-finds`) | Mends from that review; the Caverns' finds wait for their creatures (`2i`) |
 | **Game Designer** | Free | Third look at The Boot: one gap left, whoever bats must hear of the correction | A ticket for what the worn finds do (`3H.2`) |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | The lost things passed and are merged | The Lost Postman, once drawn |
 | **Writer Designer** | Working | Two mends and a missing test for the Lost Postman's Night (`feat/postman-night`, [brief](briefs.md)) | Lead Programmer |
-| **Lead Programmer** | Free | The joined weapons (`11d5bed5`) PASS | A second look at the Lost Postman's mends; `feat/unity-world` up to date after the merges |
+| **Lead Programmer** | Working | Review of the finds of the lands, slice B (`feat/land-finds` `923e5f24`, #91) | A second look at the Lost Postman's mends; `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | `#74`: Ten Drops on a thread and its Big Spark, the Springy and Round heads (`feat/uncle-weapons-2`). Both mends on `merge/weapons` (`11d5bed5`) are done | Mends from the second look |
 | **Artist and Animator** | Working | The Lost Postman (`art/lost-postman`, #96) | Peg |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
