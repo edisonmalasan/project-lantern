@@ -59,3 +59,33 @@ name = "night twins: begins the 30 s countdown anew when a player comes back"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
 old = "twin.TimerLeft = Math.Min(twin.TimerLeft, CrossSeconds);"
 new = "twin.TimerLeft = CrossSeconds;"
+
+[[break]]
+name = "night twins: hears of eleven twins"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "byte twinCount = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs * 2);"
+new = "byte twinCount = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs * 2 + 1);"
+
+[[break]]
+name = "night twins: hears of a sixth stitching mark"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "byte stitch = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs - 1);"
+new = "byte stitch = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs);"
+
+[[break]]
+name = "night twins: hears of five slowed players"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "byte slowedCount = Messages.ReadUpTo(reader, 4);"
+new = "byte slowedCount = Messages.ReadUpTo(reader, 5);"
+
+[[break]]
+name = "night twins: hears of twins at the warning"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (phase != NightPhase.Open && twinCount > 0)"
+new = "if (false)"
+
+[[break]]
+name = "night twins: hears of a Glove that turns cross"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (crossAt < 0 || (!canCross && crossAt != 0))"
+new = "if (crossAt < 0)"

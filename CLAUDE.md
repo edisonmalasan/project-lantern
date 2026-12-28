@@ -237,6 +237,10 @@ On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the tr
 
 Report actual damage without a fall through `WorldHost.ResidentHurt`. No step 2 attack hurts Crumb. A fall or a boss sending Crumb home closes every customer's shop before `ResidentUnavailable` tells conversations to end. If the counter disappears, the next check closes all its shops.
 
+### The Night of Lost Things
+
+Rules only (#98, `docs/sandbox/ticket-night-of-lost-things.md`, slices 1 and 2). `WorldGuest.Night` holds the phase, the plot, the goal and the live twins, `NightNoticed` the lines that are said once. Twins come ten times a second while you are within 100 Blocks, so draw between two places. Both of a pair have the same `Stitch` (0 to 4). `CrossAt` is a time on the Host's clock, 0 while it stands still. A Glove that touches you sets `IsGloveSlowed`: multiply the walking speed by `MoveSpeedScale`. `ClearNightPair` is for slice 3 and the tests.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.

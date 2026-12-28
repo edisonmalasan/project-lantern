@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -523,23 +524,74 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.None, host.Night.Phase);
             Assert.IsEmpty(host.Night.Twins);
             Assert.IsEmpty(late.Guest.Night.Twins);
+        }
 
-            // Reject invalid >10 twins, Stitch 5, NaN coord, >4 slowed players without mutating Guest state.
-            NightState before = late.Guest.Night;
-            using (var ms = new System.IO.MemoryStream())
-            using (var w = new System.IO.BinaryWriter(ms))
+        /// <summary>A whole NightState as it comes over the line: so many twins, all like this one, and so many slowed.</summary>
+        private byte[] State(int twins, int slowed = 0, int id = 1, int pair = 1, byte kind = (byte)LostThingKind.Boot,
+            byte stitch = 0, float x = 110, float y = 191, double crossAt = 7, NightPhase phase = NightPhase.Open)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes);
+            writer.Write((byte)151);
+            writer.Write((byte)phase);
+            foreach (int side in new[] { plot.X, plot.Y, plot.Width, plot.Height })
+                writer.Write(side);
+            writer.Write((ushort)(phase == NightPhase.Open ? 20 : 0));
+            writer.Write((byte)twins);
+            for (int n = 0; n < twins; n++)
             {
-                w.Write((byte)151);
-                w.Write((byte)NightPhase.Open);
-                w.Write(plot.X);
-                w.Write(plot.Y);
-                w.Write(plot.Width);
-                w.Write(plot.Height);
-                w.Write((ushort)20);
-                w.Write((byte)11); // > 10 twins!
-                late.Guest.Hear(ms.ToArray());
+                writer.Write(id);
+                writer.Write(pair);
+                writer.Write(kind);
+                writer.Write(stitch);
+                writer.Write(x);
+                writer.Write(y);
+                writer.Write(true);
+                writer.Write(crossAt);
             }
-            Assert.AreEqual(before, late.Guest.Night);
+            writer.Write((byte)slowed);
+            for (int n = 0; n < slowed; n++)
+                writer.Write(n + 1);
+            return bytes.ToArray();
+        }
+
+        [Test]
+        public void AForgedNightStateChangesNothing()
+        {
+            SetupOpenNight();
+            Pc reed = Joined(2, plot.X + 15f);
+
+            // The most there can be is heard. So what is refused below is refused for the one thing that is wrong in it.
+            reed.Guest.Hear(State(10, slowed: 4, stitch: 4));
+            NightState before = reed.Guest.Night;
+            Assert.AreEqual((10, 4, 4), (before.Twins.Count, before.SlowedPlayers.Count, (int)before.Twins[9].Stitch));
+
+            var forged = new (string Why, byte[] Bytes)[]
+            {
+                ("eleven twins", State(11)),
+                ("five slowed", State(1, slowed: 5)),
+                ("a sixth stitching", State(1, stitch: 5)),
+                ("no kind", State(1, kind: 0)),
+                ("a sixth kind", State(1, kind: 6)),
+                ("no number", State(1, id: 0)),
+                ("no pair", State(1, pair: 0)),
+                ("X is no number", State(1, x: float.NaN)),
+                ("Y without an end", State(1, y: float.PositiveInfinity)),
+                ("a time before the World", State(1, crossAt: -1)),
+                ("a Glove that turns cross", State(1, kind: (byte)LostThingKind.Glove)),
+                ("twins at the warning", State(1, phase: NightPhase.Warning)),
+                ("slowed at the warning", State(0, slowed: 1, phase: NightPhase.Warning)),
+                ("one byte too many", State(1).Append((byte)0).ToArray()),
+                ("one byte too few", State(1).SkipLast(1).ToArray())
+            };
+            foreach ((string why, byte[] bytes) in forged)
+            {
+                reed.Guest.Hear(bytes);
+                Assert.AreEqual(before, reed.Guest.Night, why);
+            }
+
+            reed.Guest.Hear(State(0, phase: NightPhase.Warning));
+            Assert.AreEqual((NightPhase.Warning, 0), (reed.Guest.Night.Phase, reed.Guest.Night.Twins.Count));
         }
 
         [Test]
