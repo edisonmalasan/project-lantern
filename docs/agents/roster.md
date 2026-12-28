@@ -22,7 +22,7 @@ Working now: Producer, Item Programmer, Level Designer, Writer Designer and two 
 | **Game Designer** | Paused | The ticket `3H.2` is written | What its review asks |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | The Lost Postman PASS, merged | The two costumes, once drawn (Peg, the things in the World and the weapons in use are merged, judged by the Producer) |
-| **Writer Designer** | Working | One small guard for the letters, then the missing words (`docs/words-gaps-2`) | Producer |
+| **Writer Designer** | Working | The ticket for the ground of the Small World, `3a.2` (`docs/ticket-small-ground`) | A reader, before it is built |
 | **Lead Programmer** | Paused | Three reviews waiting were given to others | `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | Builds the worn finds, slices 6 to 11 (`feat/worn-finds-b`) | What the counts find |
 | **Artist and Animator** | Paused | Peg is drawn by a helper and merged (#99) | The two costumes, and other worn finds that show |
