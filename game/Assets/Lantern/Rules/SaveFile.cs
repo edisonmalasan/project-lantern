@@ -36,7 +36,8 @@ namespace Lantern.Rules
     /// older character knows what is in the bag, on them, owed to them and what bosses gave.
     /// TrapVersion appends, in a World, its traps. Older Worlds have none.
     /// AskVersion (18) appends, in a character, whom they have met, and in a World which places somebody has found.
-    /// Versions 16 and 17 are reserved for open branches and read here as bringing nothing new.
+    /// No game that was given to anybody wrote 16 or 17; read here, they bring nothing new. A file of version 18 has nothing
+    /// of theirs, so a part that comes after this one needs a number above 18.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile

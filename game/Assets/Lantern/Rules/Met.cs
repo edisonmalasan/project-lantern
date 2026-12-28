@@ -22,31 +22,35 @@ namespace Lantern.Rules
     /// <summary>
     /// Which Mobs and bosses one character has met (taken part in beating, or got a prize from):
     /// docs/sandbox/ticket-ask-crumb.md, section 2 (#100, slice 2). Saved with the character and never taken back.
+    /// A number that this game does not know is kept and passed over: a new Mob must not make a character unreadable.
     /// </summary>
     public sealed class Met
     {
         private const char Mark = 'E';
 
-        private SortedSet<MobKind> mobs = new SortedSet<MobKind>();
-        private SortedSet<int> bosses = new SortedSet<int>();
+        // Their numbers, also those that this game does not know.
+        private SortedSet<byte> mobs = new SortedSet<byte>();
+        private SortedSet<ushort> bosses = new SortedSet<ushort>();
 
-        public IReadOnlyCollection<MobKind> Mobs => mobs;
-        public IReadOnlyCollection<int> Bosses => bosses;
+        /// <summary>Those that this game knows.</summary>
+        public IReadOnlyCollection<MobKind> Mobs => mobs.Select(number => (MobKind)number).Where(Mob.IsKnown).ToArray();
+        /// <summary>Those that this game knows.</summary>
+        public IReadOnlyCollection<int> Bosses => bosses.Select(number => (int)number).Where(IsKnownBoss).ToArray();
 
-        public bool Has(MobKind mob) => mobs.Contains(mob);
-        public bool HasBoss(int boss) => bosses.Contains(boss);
+        public bool Has(MobKind mob) => mobs.Contains((byte)mob);
+        public bool HasBoss(int boss) => IsKnownBoss(boss) && bosses.Contains((ushort)boss);
 
         internal bool Add(MobKind mob)
         {
             Mob.Of(mob);
-            return mobs.Add(mob);
+            return mobs.Add((byte)mob);
         }
 
         internal bool AddBoss(int boss)
         {
             if (!IsKnownBoss(boss))
                 throw new ArgumentOutOfRangeException(nameof(boss), boss, "This game does not know such a boss.");
-            return bosses.Add(boss);
+            return bosses.Add((ushort)boss);
         }
 
         internal void Join(Met other)
@@ -59,36 +63,33 @@ namespace Lantern.Rules
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {
             writer.Write(mobs.Count);
-            foreach (MobKind mob in mobs)
-                writer.Write((byte)mob);
+            foreach (byte mob in mobs)
+                writer.Write(mob);
             writer.Write(bosses.Count);
-            foreach (int boss in bosses)
-                writer.Write((ushort)boss);
+            foreach (ushort boss in bosses)
+                writer.Write(boss);
         });
 
         /// <summary>Throws InvalidDataException, and changes nothing, if the bytes are not what Pack writes.</summary>
         public void Unpack(byte[] packed) => (mobs, bosses) = PackedRecord.Read(packed, Mark, reader =>
         {
-            var readMobs = new SortedSet<MobKind>();
+            var readMobs = new SortedSet<byte>();
             int lastMob = 0;
             for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 byte number = reader.ReadByte();
                 if (number <= lastMob)
                     throw new InvalidDataException($"Mob {number} is there twice or not in order.");
-                Mob.Of((MobKind)number);
-                readMobs.Add((MobKind)number);
+                readMobs.Add(number);
                 lastMob = number;
             }
-            var readBosses = new SortedSet<int>();
+            var readBosses = new SortedSet<ushort>();
             int lastBoss = 0;
             for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
-                int number = reader.ReadUInt16();
+                ushort number = reader.ReadUInt16();
                 if (number <= lastBoss)
                     throw new InvalidDataException($"Boss {number} is there twice or not in order.");
-                if (!IsKnownBoss(number))
-                    throw new InvalidDataException($"This game does not know boss {number}.");
                 readBosses.Add(number);
                 lastBoss = number;
             }

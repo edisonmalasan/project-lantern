@@ -274,22 +274,48 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(18, disk.Files[WorldName][5]);
         }
 
-        // ---- Damaged records and unknown numbers are refused
+        // ---- Numbers of a later game
 
         [Test]
-        public void DamagedMetAndUnknownMobOrBossNumbersAreRefusedWithoutChangingIt()
+        public void NumbersThisGameDoesNotKnowAreKeptAndPassedOver()
+        {
+            // 8 is no Mob's either.
+            byte[] later = MetRecord(new byte[] { (byte)MobKind.Trundler, 8, 200 }, new ushort[] { (ushort)Hush.Number, 60_000 });
+            SavedCharacter before = NewCharacter();
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            byte[] stripped = disk.Files[CharacterName].SkipLast(4 + 4 + before.Met.Pack().Length).ToArray();
+            disk.Files[CharacterName] = Closed(stripped.Concat(BitConverter.GetBytes(later.Length)).Concat(later));
+
+            var saves = new Saves(disk);
+            SavedCharacter opened = saves.OpenCharacter(CharacterId).It;
+            CollectionAssert.AreEqual(new[] { MobKind.Trundler }, opened.Met.Mobs);
+            CollectionAssert.AreEqual(new[] { Hush.Number }, opened.Met.Bosses);
+            Assert.IsFalse(opened.Met.HasBoss(60_000));
+            saves.Save(opened, Evening);
+            saves.Close(opened);
+
+            Assert.AreEqual(later, new Saves(disk).OpenCharacter(CharacterId).It.Met.Pack(), "still in it");
+
+            // And they go along when two copies meet.
+            SavedCharacter other = NewCharacter();
+            other.Follow(opened.Pack());
+            Assert.AreEqual(later, other.Met.Pack());
+        }
+
+        // ---- Damaged records are refused
+
+        [Test]
+        public void DamagedMetIsRefusedWithoutChangingIt()
         {
             var met = new Met();
             met.Unpack(MetRecord(new[] { (byte)MobKind.Trundler }, new[] { (ushort)Hush.Number }));
 
             byte[][] bad =
             {
-                MetRecord(new byte[] { 200 }, Array.Empty<ushort>()), // unknown Mob
                 MetRecord(new byte[] { 0 }, Array.Empty<ushort>()), // MobKind.None
-                MetRecord(new byte[] { 8 }, Array.Empty<ushort>()), // unused Mob number
                 MetRecord(new[] { (byte)MobKind.Trundler, (byte)MobKind.Trundler }, Array.Empty<ushort>()), // duplicate Mob
                 MetRecord(new[] { (byte)MobKind.Gulp, (byte)MobKind.Trundler }, Array.Empty<ushort>()), // Mob out of order
-                MetRecord(Array.Empty<byte>(), new ushort[] { 200 }), // unknown boss
                 MetRecord(Array.Empty<byte>(), new ushort[] { 0 }), // boss 0
                 MetRecord(Array.Empty<byte>(), new[] { (ushort)Hush.Number, (ushort)Hush.Number }), // duplicate boss
                 MetRecord(Array.Empty<byte>(), new[] { (ushort)Uncle.Number, (ushort)Hush.Number }), // boss out of order
@@ -307,11 +333,11 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { MobKind.Trundler }, met.Mobs);
             CollectionAssert.AreEqual(new[] { Hush.Number }, met.Bosses);
 
-            // In a character file, an unknown Mob number is SaveRefusal.Damaged.
+            // In a character file, that is SaveRefusal.Damaged.
             SavedCharacter saved = NewCharacter();
             var disk = new PretendDisk();
             new Saves(disk).Save(saved, Evening);
-            byte[] badMet = MetRecord(new byte[] { 200 }, Array.Empty<ushort>());
+            byte[] badMet = MetRecord(new byte[] { 0 }, Array.Empty<ushort>());
             byte[] stripped = disk.Files[CharacterName].SkipLast(4 + 4 + saved.Met.Pack().Length).ToArray();
             disk.Files[CharacterName] = Closed(stripped.Concat(BitConverter.GetBytes(badMet.Length)).Concat(badMet));
             Assert.AreEqual(SaveRefusal.Damaged,

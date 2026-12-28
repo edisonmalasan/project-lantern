@@ -49,10 +49,22 @@ old = 'mobs.UnionWith(other.mobs);'
 new = '{ }'
 
 [[break]]
-name = "Met.Unpack allows an unknown Mob number"
+name = "a Mob number of a later game makes the character unreadable"
 file = "game/Assets/Lantern/Rules/Met.cs"
-old = 'Mob.Of((MobKind)number);'
-new = '{ }'
+old = 'readMobs.Add(number);'
+new = 'readMobs.Add((byte)Mob.Of((MobKind)number).Kind);'
+
+[[break]]
+name = "a Mob number of a later game is lost"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = 'readMobs.Add(number);'
+new = 'if (Mob.IsKnown((MobKind)number)) readMobs.Add(number);'
+
+[[break]]
+name = "Met names a Mob this game does not know"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = '.Where(Mob.IsKnown)'
+new = ''
 
 [[break]]
 name = "Met.Unpack allows duplicate or unsorted Mobs"
@@ -62,11 +74,16 @@ old = '''                if (number <= lastMob)
 new = '{ }'
 
 [[break]]
-name = "Met.Unpack allows an unknown boss number"
+name = "a boss number of a later game is lost"
 file = "game/Assets/Lantern/Rules/Met.cs"
-old = '''                if (!IsKnownBoss(number))
-                    throw new InvalidDataException($"This game does not know boss {number}.");'''
-new = '{ }'
+old = 'readBosses.Add(number);'
+new = 'if (IsKnownBoss(number)) readBosses.Add(number);'
+
+[[break]]
+name = "Met names a boss this game does not know"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = '.Where(IsKnownBoss)'
+new = ''
 
 [[break]]
 name = "Met.Unpack allows duplicate or unsorted bosses"
