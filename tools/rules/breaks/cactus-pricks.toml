@@ -1,0 +1,67 @@
+# Cactus pricks (#81).
+
+[[break]]
+name = "cactus: prick box is as wide as the whole Block"
+file = "game/Assets/Lantern/Rules/Cactus.cs"
+old = "public const float PrickWidth = 0.6f, PrickHeight = 2.5f;"
+new = "public const float PrickWidth = 1f, PrickHeight = 2.5f;"
+
+[[break]]
+name = "cactus: prick box reaches the full three high"
+file = "game/Assets/Lantern/Rules/Cactus.cs"
+old = "public const float PrickWidth = 0.6f, PrickHeight = 2.5f;"
+new = "public const float PrickWidth = 0.6f, PrickHeight = 3f;"
+
+[[break]]
+name = "cactus: cutting it shorter still pricks to full height"
+file = "game/Assets/Lantern/Rules/Cactus.cs"
+old = "Math.Min(height, PrickHeight)"
+new = "PrickHeight"
+
+[[break]]
+name = "cactus: any standing object pricks"
+file = "game/Assets/Lantern/Rules/Cactus.cs"
+old = "it.Kind == ObjectKind.Cactus"
+new = "it.Kind != ObjectKind.None"
+
+[[break]]
+name = "cactus: takes the last of your health too"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "damage = life.Health > 1 ? Math.Min(damage, life.Health - 1) : 0;"
+new = ""
+
+[[break]]
+name = "cactus: Ghost is pricked too"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "!asked.Guest.Stands || asked.IsFarFromThere"
+new = "asked.IsFarFromThere"
+
+[[break]]
+name = "cactus: forged claim from far away is accepted"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "!asked.Guest.Stands || asked.IsFarFromThere || !(struck <= clock + HurtsAhead"
+new = "!asked.Guest.Stands || false || !(struck <= clock + HurtsAhead"
+
+[[break]]
+name = "cactus: Host accepts a non-cactus object as a cactus"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "objects[spot] is WorldObject it && it.Kind == ObjectKind.Cactus"
+new = "objects[spot] is WorldObject it && it.Kind != ObjectKind.None"
+
+[[break]]
+name = "cactus: Host skips checking whether the body overlaps the prick box"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "&& Cactus.Overlaps(asked.There, it.Spot, it.Height)"
+new = ""
+
+[[break]]
+name = "cactus: ReadHurtBy stops at Trap"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)HurtOf.Cactus"
+new = "(int)HurtOf.Trap"
+
+[[break]]
+name = "cactus: Messages.Version stays 56"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "public const ushort Version = 57;"
+new = "public const ushort Version = 56;"
