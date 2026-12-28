@@ -68,11 +68,14 @@ namespace Lantern.Rules
         {
             // One thread each. On their PC the old one has ended already, whatever is said to the new one.
             EndThread(asked.Player, asked.Guest);
+            StopHome(asked.Guest, HomeResult.Thread);
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end);
             if (refusal == Refusal.None)
             {
                 asked.Guest.Thread = AsItIsNamed(end);
                 asked.Guest.ThreadNumber = asked.Number;
+                if (end.To == ThreadTo.Player)
+                    StopHome(guests[end.Id], HomeResult.Thread);
                 if (end.To == ThreadTo.LostThing)
                 {
                     night.Hold(end.Id, asked.Player);
@@ -199,9 +202,16 @@ namespace Lantern.Rules
                 Finish(asked, JumpsOut(asked.Player) ? Refusal.None : Refusal.NothingThere);
                 return;
             }
+            StopHome(asked.Guest, HomeResult.Thread);
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayPull(asked, end);
-            if (refusal == Refusal.None && end.To == ThreadTo.Helper && !HelperAt(end).Call(clock))
-                refusal = Refusal.NotYet;
+            if (refusal == Refusal.None && end.To == ThreadTo.Helper)
+            {
+                Helper helper = HelperAt(end);
+                if (!helper.Call(clock))
+                    refusal = Refusal.NotYet;
+                else if (helper.Nose != null)
+                    DropNose(helper);
+            }
             Guest friend = end.To == ThreadTo.Player && refusal == Refusal.None ? guests[end.Id] : null;
             // It also is their letting go, whatever is said to the pull.
             EndThread(asked.Player, asked.Guest);
@@ -215,6 +225,7 @@ namespace Lantern.Rules
                 {
                     if (friend.Thread.Equals(ThreadEnd.OnPlayer(asked.Player)))
                         EndThread(end.Id, friend);
+                    StopHome(friend, HomeResult.Thread);
                     friend.PulledUntil = friend.HeldAgainFrom = clock + PullSeconds + FreeSeconds;
                 }
                 else if (end.To == ThreadTo.Mob)
@@ -347,6 +358,7 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            StepSpits();
             if (was.IsWake)
                 waking.RemoveAll(hold => hold.Player == player);
             if (was.To == ThreadTo.LostThing && night.LetGo(was.Id, player, clock))

@@ -26,6 +26,9 @@ namespace Lantern.Rules
             TellQuests();
         }
 
+        // In their bag, or on a Button Mouse of theirs. At exactly 300 seconds it is still warm.
+        private bool CarriesWarmBun(int player) => bunCarrier == player && clock <= bunUntil;
+
         private void SetBunCarrier(int? carrier)
         {
             if (bunCarrier == carrier)

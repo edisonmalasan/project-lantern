@@ -90,21 +90,27 @@ namespace Lantern.Rules
 
         // ---- What they ask for
 
+        /// <summary>Light taken off the normal price by this player's equipment, before the minimum.</summary>
+        public Func<int, int> SparkDiscount { get; set; }
+
         private void Use(Asked asked, Blow said, bool cast)
         {
+            int discount = said.IsBig ? Math.Max(0, SparkDiscount?.Invoke(asked.Player) ?? 0) : 0;
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
-                : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, out accepted);
+                : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, discount, out accepted);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
+            if (accepted.Weapon == ItemKind.LongSting)
+                StartLine(accepted);
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
             {
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
             }));
             if (accepted.IsBig)
-                ThrowLight(asked, accepted);
+                ThrowLight(asked, accepted, discount);
             if (accepted.Weapon == ItemKind.ThighBone)
                 SendBone(accepted);
             if (accepted.Weapon == ItemKind.Conker)
@@ -115,15 +121,22 @@ namespace Lantern.Rules
                 SendsRoller(accepted);
             // A hook is kept with the use from now on.
             Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
+            if (accepted.Weapon == ItemKind.CamelSpit && ThreadSpark.Runs(accepted))
+            {
+                runningSpits.Add(accepted);
+                StepSpits();
+            }
         }
 
         // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
-        private void ThrowLight(Asked asked, Blow blow)
+        private void ThrowLight(Asked asked, Blow blow, int discount)
         {
-            asked.Guest.Life.Throw(BigSpark.Price());
+            asked.Guest.Life.Throw(BigSpark.Price(discount));
             asked.Guest.PassesAt = null;
             asked.Guest.LastCast = blow.Use;
             TellLives();
+            if (blow.Weapon == ItemKind.CamelSpit && !ThreadSpark.Runs(blow))
+                FreezeSpit(blow);
             if (blow.Weapon == ItemKind.BellPull)
                 Weapons.Pulls(blow, world, objects, clock);
             if (blow.Weapon == ItemKind.PorchLight)
@@ -138,6 +151,7 @@ namespace Lantern.Rules
                     return;
                 RemoveConker(asked.Player);
             }
+            RemoveLine((asked.Player, use));
             if (!Weapons.Stopped(asked.Player, use))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
@@ -185,6 +199,9 @@ namespace Lantern.Rules
 
         private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)
         {
+            // A flame sticks by itself, where it flew. All else is put there.
+            if (what != LeftThing.Flame)
+                StopHome(asked.Guest, HomeResult.Cancelled);
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
                 : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere
@@ -247,6 +264,49 @@ namespace Lantern.Rules
 
         // ---- Hits
 
+        private readonly List<Blow> runningSpits = new List<Blow>();
+
+        // Follow moving ends up to arrival. Only the travel is cancelled by a cut.
+        private void StepSpits()
+        {
+            for (int i = runningSpits.Count - 1; i >= 0; i--)
+            {
+                Blow cast = runningSpits[i];
+                if (!guests.TryGetValue(cast.Player, out Guest guest) || !cast.Thread.Equals(guest.Thread)
+                    || !(WhereIs(cast.Thread) is Body end))
+                {
+                    runningSpits.RemoveAt(i);
+                    Weapons.Stopped(cast.Player, cast.Use);
+                    continue;
+                }
+                Blow arrived = CamelSpit.AtEnd(cast, end.X, end.Y);
+                if (clock < arrived.Time)
+                    continue;
+                runningSpits.RemoveAt(i);
+                if (Weapons.ReleaseSpit(arrived) && arrived.IsBig)
+                    FreezeSpit(arrived);
+            }
+        }
+
+        private bool FirstInSpit(Blow blow, WeaponHit hit, Body room)
+        {
+            if (ThreadSpark.Runs(blow))
+                return false;
+            if (blow.IsBig)
+                return hit.Time >= blow.Time && hit.Time < blow.Time + Weapon.CamelSpit.Big.Hit
+                    && hit.Time <= clock + WeaponHost.Ahead && CamelSpit.InCone(world, objects, blow, room);
+            if (!(hit.Time >= blow.Time && hit.Time < blow.Time + CamelSpit.Life && hit.Time <= clock + 0.1))
+                return false;
+            ThreadEnd tied = Weapons.SpitOn(blow);
+            if (!tied.IsNothing)
+                return ThreadSpark.IsTiedTo(tied, hit.Target);
+            var targets = WhatHelpersSee(new Body(blow.X, blow.Y, 0, 0))
+                .Where(one => !one.Target.Equals(hit.Target)).Select(one => (one.Target, one.Body)).ToList();
+            targets.Add((hit.Target, room));
+            return CamelSpit.First(world, objects, blow, targets, hit.Time + 1e-6) is WeaponHit first
+                && first.Target.Equals(hit.Target);
+        }
+
         private HitAnswer Strike(Asked asked, WeaponHit hit)
         {
             HitTarget target = hit.Target;
@@ -269,12 +329,15 @@ namespace Lantern.Rules
             if (origin is Body blowFrom && Stopped(target, blowFrom))
                 return new HitAnswer(HitRefusal.Guarded);
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
+            if (own is Blow spit && spit.Weapon == ItemKind.CamelSpit && !FirstInSpit(spit, hit, room))
+                return new HitAnswer(HitRefusal.TooFar);
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
                 return new HitAnswer(HitRefusal.NothingThere);
             bool bone = own?.Weapon == ItemKind.ThighBone;
             bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
             bool conker = own?.Weapon == ItemKind.Conker;
-            HitAnswer answer = bone ? BoneHit(asked, hit, room, EnemyOf(target))
+            HitAnswer answer = own?.Weapon == ItemKind.LongSting ? LineHit(asked, hit, EnemyOf(target))
+                : bone ? BoneHit(asked, hit, room, EnemyOf(target))
                 : conker ? ConkerHit(asked, hit, room, EnemyOf(target))
                 : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
             if (answer.Refusal != HitRefusal.None)
@@ -301,7 +364,7 @@ namespace Lantern.Rules
             if (damage > 0 && splinter is Splinter driven)
                 Weapons.Marks.Spend(body, driven);
             if (damage > 0 && own is Blow counts)
-                CountHit(asked, counts, body, before, newBody);
+                CountHit(asked, counts, body, before, newBody, hit.Time);
             if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
@@ -310,6 +373,8 @@ namespace Lantern.Rules
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
+            if (damage > 0 && !newBody && target.On == HitOn.Mob && own is { Weapon: ItemKind.CamelSpit, IsBig: false })
+                Slow(target.Number, CamelSpit.Slows);
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
                 LandsJar(body, asked.Player);
             if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
@@ -320,6 +385,18 @@ namespace Lantern.Rules
             {
                 nut.Paid = true;
                 answer = new HitAnswer(HitRefusal.None, damage, 1);
+            }
+            if (lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
+            {
+                if (damage > 0 && !line.Paid)
+                {
+                    line.Paid = true;
+                    answer = new HitAnswer(HitRefusal.None, damage, 1);
+                }
+                // Asked before the blow, as above: a bulge that burst was on a body that is still there.
+                if (!newBody && CanBeMarked(body))
+                    line.Bodies[body.Enemy] = body;
+                MarkTip(line);
             }
             if (answer.Light > 0)
             {
@@ -561,6 +638,9 @@ namespace Lantern.Rules
             guest.Send(AboutBossFires());
             guest.Send(AboutJars());
             TellAllBones(guest);
+            TellAllLines(guest);
+            if (Weapons.Stings.All.Count > 0)
+                guest.Send(AboutLineMarks());
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
@@ -598,7 +678,7 @@ namespace Lantern.Rules
                 if (!box.FiresBy(clock))
                     continue;
                 Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => guest.Seen.Value),
-                    near.Select(one => (one.Enemy, one.Body)).ToList());
+                    near.Select(one => (one.Enemy, one.Body)).ToList(), Weapons.Stings.Enemy(box.Owner));
                 TellEverybody(Messages.Write(MessageKind.Punch, writer =>
                 {
                     writer.Write(box.Owner);
@@ -611,7 +691,7 @@ namespace Lantern.Rules
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !Stopped(target, from))
-                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true, origin: from);
+                        Hurt(target, box.Owner, Weapons.BoxHit(box.Owner, enemy, clock).Damage, from.X, byHelper: true, origin: from);
                 }
             }
         }

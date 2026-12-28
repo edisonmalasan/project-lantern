@@ -1,0 +1,441 @@
+# What everybody hears of loose ground in the air, and who is in its way (#75, slice 3).
+
+[[break]]
+name = "the picture rises before it falls"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "FallenAfter(Math.Max(0, now - Since))"
+new = "FallenAfter(now - Since)"
+
+[[break]]
+name = "the picture falls through the floor"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "(float)Math.Max(Landing, From.Y - LooseFalls.FallenAfter(Math.Max(0, now - Since)))"
+new = "(float)(From.Y - LooseFalls.FallenAfter(Math.Max(0, now - Since)))"
+
+[[break]]
+name = "all pieces have one number"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "Number = ++last"
+new = "Number = last"
+
+[[break]]
+name = "it lands in one that is still falling"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = ".Sum(other => other.Blocks.Count)"
+new = ".Sum(other => 0)"
+
+[[break]]
+name = "one below the floor holds it up"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "other.Row >= floor && other.Row < piece.Row"
+new = "other.Row < piece.Row"
+
+[[break]]
+name = "one above it holds it up"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "other.Row >= floor && other.Row < piece.Row"
+new = "other.Row >= floor && other != piece"
+
+[[break]]
+name = "one in another column holds it up"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = "other.From.X == piece.From.X && other.Row >= floor"
+new = "other.Row >= floor"
+
+[[break]]
+name = "nobody is told that it lands elsewhere"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseGround.cs"
+old = " || landing != one.Value.Landing"
+new = ""
+
+[[break]]
+name = "the hole is there before the piece"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseGround.cs"
+old = """
+            foreach (KeyValuePair<int, LooseFall> one in pieces)
+                if (!fallsTold.TryGetValue(one.Key, out int landing) || landing != one.Value.Landing)
+                {
+                    fallsTold[one.Key] = one.Value.Landing;
+                    TellEverybody(AboutFall(one.Key, one.Value));
+                }
+            foreach (Spot spot in changed.Blocks)
+                TellChanged(spot, null);
+"""
+new = """
+            foreach (Spot spot in changed.Blocks)
+                TellChanged(spot, null);
+            foreach (KeyValuePair<int, LooseFall> one in pieces)
+                if (!fallsTold.TryGetValue(one.Key, out int landing) || landing != one.Value.Landing)
+                {
+                    fallsTold[one.Key] = one.Value.Landing;
+                    TellEverybody(AboutFall(one.Key, one.Value));
+                }
+"""
+
+[[break]]
+name = "nobody is told that it is over"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseGround.cs"
+old = """
+                fallsTold.Remove(number);
+                TellEverybody(AboutFall(number, null));
+"""
+new = """
+                fallsTold.Remove(number);
+"""
+
+[[break]]
+name = "it is over again and again"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseGround.cs"
+old = """
+                fallsTold.Remove(number);
+                TellEverybody(AboutFall(number, null));
+"""
+new = """
+                TellEverybody(AboutFall(number, null));
+"""
+
+[[break]]
+name = "a Host's own player does not see what falls already"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = """
+            TellAllFalls(guest);
+            TellAllPersonal(guest);
+            ComesToLife(guest);
+            TellQuests(guest);
+            TellAllTraps(guest);
+            TellAdvice(guest);
+            TellAllNight(guest);
+            CameIn?.Invoke(player);
+            return end;
+"""
+new = """
+            TellAllPersonal(guest);
+            ComesToLife(guest);
+            TellQuests(guest);
+            TellAllTraps(guest);
+            TellAdvice(guest);
+            TellAllNight(guest);
+            CameIn?.Invoke(player);
+            return end;
+"""
+
+[[break]]
+name = "a Guest does not see what falls already"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = """
+            TellAllFalls(guest);
+            TellAllPersonal(guest);
+            ComesToLife(guest);
+            TellQuests(guest);
+            TellAllTraps(guest);
+            TellAdvice(guest);
+            TellAllNight(guest);
+            CameIn?.Invoke(player);
+        }
+"""
+new = """
+            TellAllPersonal(guest);
+            ComesToLife(guest);
+            TellQuests(guest);
+            TellAllTraps(guest);
+            TellAdvice(guest);
+            TellAllNight(guest);
+            CameIn?.Invoke(player);
+        }
+"""
+
+[[break]]
+name = "stone falls"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "!BlockType.Of(block.Kind).Falls || block.IsOff"
+new = "block.IsOff"
+
+[[break]]
+name = "one that is switched off falls"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = ".Falls || block.IsOff ||"
+new = ".Falls ||"
+
+[[break]]
+name = "a wall falls along"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = """
+ || block.Wall != WallKind.None)
+                    throw new InvalidDataException("That does not fall.")"""
+new = """
+)
+                    throw new InvalidDataException("That does not fall.")"""
+
+[[break]]
+name = "nothing falls"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "blocks.Length == 0 || landing > from.Y"
+new = "landing > from.Y"
+
+[[break]]
+name = "it falls upwards"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "blocks.Length == 0 || landing > from.Y"
+new = "blocks.Length == 0"
+
+[[break]]
+name = "it must fall at least one row"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "blocks.Length == 0 || landing > from.Y"
+new = "blocks.Length == 0 || landing >= from.Y"
+
+[[break]]
+name = "seventeen in one piece"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "new Block[ReadUpTo(reader, LooseGround.Largest)]"
+new = "new Block[ReadUpTo(reader, 255)]"
+
+[[break]]
+name = "one in another column stops the picture"
+file = "game/Assets/Lantern/Rules/WorldGuest.LooseGround.cs"
+old = "one.Value.From.X == piece.From.X && one.Value.Landing"
+new = "one.Value.Landing"
+
+[[break]]
+name = "the picture sinks into the piece under it"
+file = "game/Assets/Lantern/Rules/WorldGuest.LooseGround.cs"
+old = "FootOf(one.Key, now) + one.Value.Blocks.Count"
+new = "FootOf(one.Key, now)"
+
+[[break]]
+name = "a piece out of the top of the World"
+file = "game/Assets/Lantern/Rules/WorldGuest.LooseGround.cs"
+old = "World.Contains(new Spot(fall.From.X, fall.From.Y + fall.Blocks.Count - 1))"
+new = "World.Contains(fall.From)"
+
+[[break]]
+name = "it never goes from the picture"
+file = "game/Assets/Lantern/Rules/WorldGuest.LooseGround.cs"
+old = "looseFalls.Remove(number);"
+new = ";"
+
+[[break]]
+name = "it hurts less"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "LooseGroundHurts = 10"
+new = "LooseGroundHurts = 9"
+
+[[break]]
+name = "room is not looked for far enough"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "RoomWithin = LooseGround.Largest + 4"
+new = "RoomWithin = 6"
+
+[[break]]
+name = "it hits whoever is beside it"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "|| !IsIn(guest.Seen.Value, rows))"
+new = "|| Math.Abs(guest.Seen.Value.X - rows.X - 0.5f) > 2)"
+
+[[break]]
+name = "one piece hurts again and again"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (struck.Add(player))"
+new = "if (struck.Add(player) || true)"
+
+[[break]]
+name = "it hurts nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (struck.Add(player))"
+new = "if (struck.Add(player) && false)"
+
+[[break]]
+name = "Armour does not help"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "AfterArmour(guest, LooseGroundHurts, HurtFrom.Mob)"
+new = "LooseGroundHurts"
+
+[[break]]
+name = "it takes the last health"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "guest.Life.Health - 1)"
+new = "guest.Life.Health)"
+
+[[break]]
+name = "a Mob is buried in a pocket"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "many = FirstIn(MobsThere[mob].Room);"
+new = "many = 0;"
+
+[[break]]
+name = "whoever fell along with it is buried"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (CanBeInTheWay(player, guest) && FirstIn(guest.Seen.Value) < many"
+new = "if (false && FirstIn(guest.Seen.Value) < many"
+
+[[break]]
+name = "a Mob that was taken away meanwhile"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (MobsThere.Has(mob) && CanBeInTheWay"
+new = "if (CanBeInTheWay"
+
+[[break]]
+name = "a Mob beside it is lifted"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = """
+&& FirstIn(MobsThere[mob].Room) < many)
+                    Lift"""
+new = """
+&& Math.Abs(MobsThere[mob].X - foot.X - 0.5f) < 3)
+                    Lift"""
+
+[[break]]
+name = "a Ghost is pushed"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "=> guest.Stands && guest.Seen != null"
+new = "=> guest.Seen != null"
+
+[[break]]
+name = "somebody inside Great-Uncle Gulp is hit"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = " && !IsInside(player, clock);"
+new = ";"
+
+[[break]]
+name = "a thing of the landscape is lifted"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "mob.Act != MobAct.Thing && "
+new = ""
+
+[[break]]
+name = "one hidden in its pipe is in the way"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = " && !(mob.Act == MobAct.Hidden && mob.Line.Moves == MobMoves.Pipes)"
+new = ""
+
+[[break]]
+name = "one that digs is not lifted"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "mob.Act == MobAct.Hidden && mob.Line.Moves == MobMoves.Pipes"
+new = "mob.Act == MobAct.Hidden"
+
+[[break]]
+name = "one leaves its pipe"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (mob.Line.Moves == MobMoves.Pipes)"
+new = "if (false)"
+
+[[break]]
+name = "a Mob is lifted into a roof"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (!HasRoomFor(higher))"
+new = "if (false)"
+
+[[break]]
+name = "a Mob is lifted too high"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (feet > column.Top)"
+new = "if (feet > column.Top + 1)"
+
+[[break]]
+name = "a Mob stays in the top Block"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (feet > column.Top)"
+new = "if (feet >= column.Top)"
+
+[[break]]
+name = "the right side of two"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "there.X >= best.Value.X"
+new = "there.X <= best.Value.X"
+
+[[break]]
+name = "the farthest room"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "away > bestAway + CellCast.Hair || "
+new = "best != null && away < bestAway - CellCast.Hair || "
+
+[[break]]
+name = "they are pushed to where it falls"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "if (IsIn(there, column))"
+new = "if (false)"
+
+[[break]]
+name = "through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = """
+|| !HasRoomFor(there))
+                        continue;
+                    next.Enqueue(spot);
+                    if (IsIn(there, column))"""
+new = """
+|| false)
+                        continue;
+                    next.Enqueue(spot);
+                    if (!HasRoomFor(there) || IsIn(there, column))"""
+
+[[break]]
+name = "it still hangs on its wall"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = """
+            LetGoOfWall(mob);
+"""
+new = ""
+
+[[break]]
+name = "its taker still has it"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = """
+            LetGoOfTaken(mob);
+"""
+new = ""
+
+[[break]]
+name = "a flag stays under the ground"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "bool builds = it.Act == MobAct.Flag &&"
+new = "bool builds = false &&"
+
+[[break]]
+name = "its hop goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "it.Act is MobAct.Hops or MobAct.Strikes"
+new = "it.Act is MobAct.Strikes"
+
+[[break]]
+name = "its strike goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "MobAct.Hops or MobAct.Strikes or"
+new = "MobAct.Hops or"
+
+[[break]]
+name = "its slide goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "MobAct.Strikes or MobAct.Slides or"
+new = "MobAct.Strikes or"
+
+[[break]]
+name = "its drop goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = " or MobAct.Drops)"
+new = ")"
+
+[[break]]
+name = "a pot's hop goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "it = it.Doing(MobAct.WoundPot, clock);"
+new = ";"
+
+[[break]]
+name = "a jar falls back"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "jar.Caught = it;"
+new = ";"
+
+[[break]]
+name = "nobody hears that it was lifted"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "MobLifted?.Invoke(mob);"
+new = ";"
+
+[[break]]
+name = "nobody hears that it builds up"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "MobBuildsUp?.Invoke(mob);"
+new = ";"

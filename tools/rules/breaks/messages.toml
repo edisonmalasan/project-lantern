@@ -999,7 +999,7 @@ new = '''
 [[break]]
 name = "a press too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = """if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Paint
+old = """if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Home && kind != MessageKind.Paint
                 && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)"""
 new = 'if (false)'
 
@@ -1142,6 +1142,7 @@ old = '''
             TellAllRollers(guest);
             TellAllConkers(guest);
             TellAllIce(guest);
+            TellAllFalls(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellQuests(guest);
@@ -1160,6 +1161,7 @@ new = '''
             TellAllRollers(guest);
             TellAllConkers(guest);
             TellAllIce(guest);
+            TellAllFalls(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellQuests(guest);

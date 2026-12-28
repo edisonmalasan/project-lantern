@@ -97,11 +97,18 @@ namespace Lantern.Rules
             start: 0.20, hit: 0.10, rest: 0.70, damage: 4, reach: 0.5f,
             many: 3, apart: 0.6f, fetches: true);
 
+        public static readonly HelperKind ColdNose = new HelperKind(ItemKind.ColdNose,
+            width: 0.8f, height: 0.8f, speed: 9f, jumpHeight: 4f,
+            sight: 12f, leash: 15f, stuckAfter: 1, leftAlone: 3, trotsBehind: 1.5f, standsWithin: 2.5f,
+            orderFar: 10f, guards: 4f, orderLasts: 10,
+            start: 0.20, hit: 0.10, rest: 0.70, damage: 13, reach: 1f);
+
         /// <summary>The Helper that walks which this weapon calls, or null if it calls none.</summary>
         public static HelperKind Find(ItemKind weapon) => weapon switch
         {
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.ButtonMice => ButtonMice,
+            ItemKind.ColdNose => ColdNose,
             _ => null
         };
     }
@@ -119,7 +126,12 @@ namespace Lantern.Rules
         /// <summary>It was kicked.</summary>
         Flies = 4,
         /// <summary>A tap of the thread called it: it flies to its player.</summary>
-        Comes = 5
+        Comes = 5,
+        /// <summary>Only the nose shows.</summary>
+        Hides = 6,
+        Hauls = 7,
+        Holds = 8,
+        Climbs = 9
     }
 
     /// <summary>All that a PC needs to draw one Helper. The Host says it.</summary>
@@ -144,9 +156,11 @@ namespace Lantern.Rules
         public readonly byte Number;
         /// <summary>What it has in its mouth; None if nothing.</summary>
         public readonly ItemKind Carries;
+        /// <summary>The Mob in its mouth, or zero.</summary>
+        public readonly int TakenMob;
 
         public HelperState(int owner, ItemKind weapon, float x, float y, bool facesLeft, HelperMood mood, double since,
-            byte steams, Spot? sentTo, byte number = 0, ItemKind carries = ItemKind.None)
+            byte steams, Spot? sentTo, byte number = 0, ItemKind carries = ItemKind.None, int takenMob = 0)
         {
             Owner = owner;
             Weapon = weapon;
@@ -159,14 +173,16 @@ namespace Lantern.Rules
             SentTo = sentTo;
             Number = number;
             Carries = carries;
+            TakenMob = takenMob;
         }
 
         public static HelperState Of(Helper helper) => new HelperState(helper.Owner, helper.Kind.Weapon, helper.X, helper.Y,
-            helper.FacesLeft, helper.Mood, helper.Since, helper.Steams, helper.SentTo, (byte)helper.Number, helper.Carries);
+            helper.FacesLeft, helper.Mood, helper.Since, helper.Steams, helper.SentTo, (byte)helper.Number, helper.Carries, helper.Nose?.Mob ?? 0);
 
         /// <summary>Whether nothing but its place and the way it faces is different.</summary>
         public bool DiffersOnlyInPlace(HelperState other) => Owner == other.Owner && Weapon == other.Weapon && Mood == other.Mood
             && Since == other.Since && Steams == other.Steams && SentTo.Equals(other.SentTo) && Number == other.Number
+            && TakenMob == other.TakenMob
             && Carries == other.Carries;
     }
 
@@ -258,6 +274,21 @@ namespace Lantern.Rules
         private double? buttsFrom;
         private int butting, hitCount;
         private bool hasButted;
+        private int biteDamage;
+        internal ColdNose Nose { get; }
+
+        internal void NoseAt(Body there, double now)
+        {
+            if (there.X != X)
+                FacesLeft = there.X < X;
+            X = there.X;
+            Y = there.Y;
+            upSpeed = 0;
+            grounded = false;
+            Target = null;
+            // Keep the bite's rest time even if it lets go on the very next step.
+            GotOn(now);
+        }
 
         private double? whistlesUntil, fliesUntil, comesFrom;
         private double whistleEnded = double.NegativeInfinity, satFrom;
@@ -271,6 +302,8 @@ namespace Lantern.Rules
             Owner = owner;
             Kind = kind;
             Number = number;
+            if (kind == HelperKind.ColdNose)
+                Nose = new ColdNose();
         }
 
         public int Owner { get; }
@@ -294,8 +327,10 @@ namespace Lantern.Rules
             : whistlesUntil != null ? HelperMood.Whistles
             : sits ? HelperMood.Sits
             : comesFrom != null ? HelperMood.Comes
+            : Nose?.Mouth != null ? HelperMood.Climbs
+            : Nose?.Mob > 0 ? (Nose.Holding ? HelperMood.Holds : HelperMood.Hauls)
             : buttsFrom != null ? HelperMood.Butts
-            : HelperMood.Walks;
+            : Nose?.HiddenSince != null ? HelperMood.Hides : HelperMood.Walks;
 
         /// <summary>As HelperState has it.</summary>
         public double Since =>
@@ -303,7 +338,8 @@ namespace Lantern.Rules
             : whistlesUntil != null ? whistlesUntil.Value - Kind.Whistle
             : sits ? satFrom
             : comesFrom != null ? comesFrom.Value
-            : buttsFrom ?? 0;
+            : Nose?.Mouth != null || Nose?.Mob > 0 ? Nose.Since
+            : buttsFrom ?? Nose?.HiddenSince ?? 0;
 
         public byte Steams { get; private set; }
 
@@ -314,9 +350,13 @@ namespace Lantern.Rules
         /// </summary>
         public bool HasJustWhistled(double now) => now - whistleEnded <= NewsTakes;
 
-        /// <summary>Its player hit this Mob with the baton: that is what it goes for now.</summary>
+        /// <summary>The sting it followed is over, or an order took its place: it picks a Mob by itself again.</summary>
+        internal void Unmark() => marked = null;
+
+        /// <summary>Its player hit this Mob with the baton, or marked it with a Line: that is what it goes for now.</summary>
         internal void Mark(int mob)
         {
+            Nose?.Reset();
             marked = mob;
             order = null;
             leftAlone.Remove(mob);
@@ -325,6 +365,7 @@ namespace Lantern.Rules
         /// <summary>Sent to this Spot. The newest wish wins: a Mob that was marked is forgotten.</summary>
         public void Order(Spot spot, double now)
         {
+            Nose?.Reset();
             order = (spot.X + 0.5f, spot.Y + 0.5f, now + Kind.OrderLasts);
             marked = null;
         }
@@ -353,8 +394,10 @@ namespace Lantern.Rules
         /// </summary>
         public bool Call(double now)
         {
-            if (!placed || Mood != HelperMood.Walks && Mood != HelperMood.Butts)
+            if (!placed || Mood != HelperMood.Walks && Mood != HelperMood.Butts && Mood != HelperMood.Hides
+                && Mood != HelperMood.Hauls && Mood != HelperMood.Holds && Mood != HelperMood.Climbs)
                 return false;
+            Nose?.Reset();
             comesFrom = now;
             buttsFrom = null;
             order = null;
@@ -369,8 +412,9 @@ namespace Lantern.Rules
         /// there are enough. isShut: where a shut door is, which stops it on its way to a call.
         /// </summary>
         public HelperStep Step(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
-            HelperErrand? errand = null, IReadOnlyList<Helper> others = null, Func<Spot, bool> isShut = null)
+            HelperErrand? errand = null, IReadOnlyList<Helper> others = null, Func<Spot, bool> isShut = null, WorldObjects objects = null)
         {
+            Nose?.Observe(owner.Body, now - dt);
             arrived = stuckOnErrand = false;
             var hits = new List<(int, int)>();
             bool steamed = false;
@@ -421,13 +465,13 @@ namespace Lantern.Rules
                 return new HelperStep(steamed, hits, comes: true);
             }
             else
-                steamed |= Act(world, owner, mobs, now, dt, hits, errand, others);
+                steamed |= Act(world, owner, mobs, now, dt, hits, errand, others, objects);
             return new HelperStep(steamed, hits, arrived, stuckOnErrand);
         }
 
         // Fights, goes where it was sent, or trots along. True if it turned to steam.
         private bool Act(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
-            List<(int, int)> hits, HelperErrand? errand, IReadOnlyList<Helper> others)
+            List<(int, int)> hits, HelperErrand? errand, IReadOnlyList<Helper> others, WorldObjects objects)
         {
             if (marked is int gone && !(Find(mobs, gone) is Body still && Away(owner.Body, still.X, still.Y) <= Kind.Leash))
                 marked = null;
@@ -437,7 +481,7 @@ namespace Lantern.Rules
             if (buttsFrom is double from)
             {
                 if (!hasButted && now >= from + Kind.Start - Same)
-                    Butt(world, mobs, now, hits);
+                    Butt(world, mobs, now, hits, objects);
                 if (now < from + Kind.Start + Kind.Hit + Kind.Rest - Same)
                 {
                     Walk(world, X, dt);
@@ -447,8 +491,10 @@ namespace Lantern.Rules
                 buttsFrom = null;
             }
 
+            if (order == null && marked == null && errand == null && Carries == ItemKind.None)
+                Nose?.Hide(now);
             (int Mob, Body Body)? target = whistlesUntil == null && errand?.First != true
-                ? Choose(world, owner.Body, mobs, now, others)
+                ? Choose(world, owner.Body, mobs, now, others, objects)
                 : null;
             Target = target?.Mob;
             // What is in its mouth goes before all else, and what lies about after it.
@@ -458,8 +504,11 @@ namespace Lantern.Rules
             if (target is { } one)
             {
                 FacesLeft = one.Body.X < X;
-                if (InReach(world, one.Body))
+                if (InReach(world, one.Body, objects))
                 {
+                    biteDamage = Nose?.HiddenSince != null ? 2 * Kind.Damage : Kind.Damage;
+                    Nose?.Reset();
+                    Nose?.Observe(owner.Body, now);
                     buttsFrom = now;
                     butting = one.Mob;
                     hasButted = false;
@@ -469,6 +518,12 @@ namespace Lantern.Rules
                 }
                 goal = one.Body.X;
                 wants = true;
+            }
+            else if (Nose?.HiddenSince != null)
+            {
+                Walk(world, X, dt);
+                GotOn(now);
+                return false;
             }
             else if (isOnErrand)
             {
@@ -523,7 +578,7 @@ namespace Lantern.Rules
         // Where it was sent, the Mob nearest to that Spot; else the marked one, or the nearest to you that you can see. One
         // that no other of the same player has comes before all that are taken; the marked one is for all of them.
         private (int Mob, Body Body)? Choose(World world, Body owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now,
-            IReadOnlyList<Helper> others)
+            IReadOnlyList<Helper> others, WorldObjects objects)
         {
             bool Leaves(int mob) => leftAlone.TryGetValue(mob, out double until) && now < until - Same;
 
@@ -534,12 +589,15 @@ namespace Lantern.Rules
             bool nearestIsTaken = true;
             foreach ((int Mob, Body Body) mob in mobs)
             {
+                if (Nose?.HiddenSince != null && !InReach(world, mob.Body, objects))
+                    continue;
                 bool isTaken = others != null && others.Any(one => one != this && one.Target == mob.Mob);
                 float away = order is { } sent
                     ? Away(mob.Body, sent.X, sent.Y)
                     : Away(owner, mob.Body.X, mob.Body.Y);
-                if ((away < best && isTaken == nearestIsTaken || nearestIsTaken && !isTaken) && away <= (order != null ? Kind.Guards : Kind.Sight) && !Leaves(mob.Mob)
-                    && (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false) == null))
+                bool closer = away < best || away == best && nearest.HasValue && mob.Mob < nearest.Value.Mob;
+                if ((closer && isTaken == nearestIsTaken || nearestIsTaken && !isTaken) && away <= (order != null ? Kind.Guards : Kind.Sight) && !Leaves(mob.Mob)
+                    && (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false, objects: objects) == null))
                 {
                     best = away;
                     nearest = mob;
@@ -562,15 +620,15 @@ namespace Lantern.Rules
         private static float Away(Body from, float x, float y) =>
             (float)Math.Sqrt((x - from.X) * (x - from.X) + (y - from.Y) * (y - from.Y));
 
-        private bool InReach(World world, Body mob) =>
-            WeaponHost.Gap(mob, X, Y) <= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false) == null;
+        private bool InReach(World world, Body mob, WorldObjects objects) =>
+            WeaponHost.Gap(mob, X, Y) <= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false, objects: objects) == null;
 
-        private void Butt(World world, IReadOnlyList<(int Mob, Body Body)> mobs, double now, List<(int, int)> hits)
+        private void Butt(World world, IReadOnlyList<(int Mob, Body Body)> mobs, double now, List<(int, int)> hits, WorldObjects objects)
         {
             hasButted = true;
-            if (!(Find(mobs, butting) is Body mob && InReach(world, mob)))
+            if (!(Find(mobs, butting) is Body mob && InReach(world, mob, objects)))
                 return;
-            hits.Add((butting, Kind.Damage));
+            hits.Add((butting, biteDamage));
             if (Kind.HitsToBoil > 0 && ++hitCount >= Kind.HitsToBoil)
                 whistlesUntil = now + Kind.Whistle;
         }
@@ -798,6 +856,7 @@ namespace Lantern.Rules
         /// <summary>This player's Sleepy Bells. If they were not out, they take the place of what was.</summary>
         public SleepyBells CallBells(int owner)
         {
+            RemovingNose(Of(owner));
             all.RemoveAll(one => one.Owner == owner);
             return Bells.Call(owner);
         }
@@ -810,12 +869,25 @@ namespace Lantern.Rules
             Bells.Of(owner)?.Mark(mob);
         }
 
+        internal event Action<Helper> NoseRemoved;
+
+        private void RemovingNose(Helper helper)
+        {
+            if (helper?.Nose != null)
+                NoseRemoved?.Invoke(helper);
+        }
+
         /// <summary>It is gone. False if none was out.</summary>
-        public bool Remove(int owner) => all.RemoveAll(one => one.Owner == owner) > 0 | Bells.Remove(owner);
+        public bool Remove(int owner)
+        {
+            RemovingNose(Of(owner));
+            return all.RemoveAll(one => one.Owner == owner) > 0 | Bells.Remove(owner);
+        }
 
         /// <summary>A restart, and the World closing.</summary>
         public void Clear()
         {
+            all.ForEach(RemovingNose);
             all.Clear();
             Bells.Clear();
         }

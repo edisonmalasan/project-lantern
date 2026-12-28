@@ -1,0 +1,147 @@
+using System;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    public sealed partial class WorldHost
+    {
+        // Whatever a player does ends their hold, so a request that is added later does too. Not here: what a PC says by
+        // itself, such as what a shot from before still hits. A hit, a thread and what is left there name their own reason.
+        private static bool InterruptsHome(MessageKind kind) => !(kind is MessageKind.Home or MessageKind.Here
+            or MessageKind.PickUp or MessageKind.BeHit or MessageKind.Hits or MessageKind.HitFlame or MessageKind.Leave
+            or MessageKind.StopShot or MessageKind.CrossLine or MessageKind.Cushion or MessageKind.StartTune
+            or MessageKind.Ring or MessageKind.StopWatching or MessageKind.Hold or MessageKind.Pull);
+
+        // The second field means free of the press rate limit, as for closing a shop.
+        private (Action<Asked>, bool) ReadHome(BinaryReader reader)
+        {
+            var action = (HomeAction)reader.ReadByte();
+            if (action == HomeAction.Begin)
+                return (BeginHome, false);
+            int number = reader.ReadInt32();
+            if (number <= 0 || action != HomeAction.Cancel && action != HomeAction.Held)
+                throw new InvalidDataException("Unknown home request.");
+            return (asked =>
+            {
+                Guest guest = asked.Guest;
+                if (action == HomeAction.Held)
+                    guest.Trip?.Held(number);
+                else if (guest.Trip?.Number == number)
+                    StopHome(guest, HomeResult.Cancelled);
+            }, true);
+        }
+
+        private void BeginHome(Asked asked)
+        {
+            Guest guest = asked.Guest;
+            HomeResult answer = HomeResult.Retry;
+            if (!asked.IsTooFast && guest.Trip == null && guest.Seen is Body start)
+            {
+                answer = CheckHome(asked.Player, guest, start, out var landing);
+                if (answer == HomeResult.None)
+                {
+                    guest.Trip = new HomeHold(asked.Number, clock, start, landing.Lamp);
+                    answer = HomeResult.Lamp;
+                }
+            }
+            AnswerHome(guest, asked.Number, answer);
+        }
+
+        private void AnswerHome(Guest guest, int number, HomeResult result) =>
+            guest.Send(HomeMessage.Answer(guest.Stay, number, result, HomeHold.HitWait(guest.Life.HurtAt, clock)));
+
+        private void StopHome(Guest guest, HomeResult result)
+        {
+            if (guest.Trip == null)
+                return;
+            int number = guest.Trip.Number;
+            guest.Trip = null;
+            AnswerHome(guest, number, result);
+        }
+
+        private HomeResult CheckHome(int player, Guest guest, Body here, out (WorldObject Lamp, Body Body) landing)
+        {
+            landing = default;
+            HomeHold trip = guest.Trip;
+            if (trip != null && trip.Expired(clock))
+                return HomeResult.Retry;
+            // The load is named before anything else that keeps them here.
+            if (CarriesWarmBun(player))
+                return HomeResult.Bun;
+            bool tied = !ThreadOf(player).IsNothing || HoldersOf(ThreadEnd.OnPlayer(player)).Count != 0;
+            bool busy = guest.SentTo != 0 || guest.PassesAt != null || clock < guest.PulledUntil || IsSnared(player);
+            HomeResult reason = HomeHold.CanBegin(guest.Life, Armour.HealCosts(guest.Who.Bag, objects, here), tied, busy);
+            if (reason != HomeResult.None)
+                return reason;
+            if (IsAnyFight)
+                return HomeResult.Boss;
+            if (IsNightRunning)
+                return HomeResult.Night;
+            if (HomeHold.HitWait(guest.Life.HurtAt, clock) > 0)
+                return HomeResult.Hit;
+            if (MobsThere.Ids.Any(id => HomeHold.Threatens(world, MobsThere[id], here)))
+                return HomeResult.Fight;
+
+            var found = Waking.Home(world, objects, lamps.Of(guest.Who.Id), trip?.Start ?? here,
+                body => OccupiedAtHome(guest, body));
+            if (!found.HasValue)
+                return trip == null ? HomeResult.Blocked : HomeResult.Changed;
+            landing = found.Value;
+            if (trip != null && !trip.SameLamp(landing.Lamp))
+                return HomeResult.Changed;
+            foreach (Guest other in guests.Values)
+                if (other.Life?.State == LifeState.Ghost && other.Seen is Body ghost &&
+                    HomeHold.Strands(ghost, here, landing.Body, guests.Values
+                        .Where(g => g != guest && g.Stands && g.Seen.HasValue).Select(g => g.Seen.Value)))
+                    return HomeResult.Ghost;
+            return HomeResult.None;
+        }
+
+        private bool OccupiedAtHome(Guest guest, Body body)
+        {
+            bool Overlaps(Body other) => other.Overlaps(body.X - body.Width / 2, body.Y - body.Height / 2,
+                body.X + body.Width / 2, body.Y + body.Height / 2);
+            foreach (Guest other in guests.Values)
+                if (other != guest && other.Stands && other.Seen is Body friend && Overlaps(friend))
+                    return true;
+            foreach (int id in MobsThere.Ids)
+                if (MobsThere[id].Health > 0 && Overlaps(MobsThere[id].Room))
+                    return true;
+            return Mobs.Any(Overlaps);
+        }
+
+        // Run after the sources of interruptions. Each Put changes the next check, including support for Ghosts.
+        private void StepGoingHome()
+        {
+            if (!guests.Values.Any(g => g.Trip != null || g.HomeWatchers.Count != 0))
+                return;
+            foreach (var pair in guests.OrderBy(one => one.Key).ToArray())
+            {
+                Guest guest = pair.Value;
+                if (guest.Trip != null && guest.Seen is Body here)
+                {
+                    HomeResult reason = CheckHome(pair.Key, guest, here, out var landing);
+                    if (reason != HomeResult.None)
+                        StopHome(guest, reason);
+                    else if (guest.Trip.Ready(clock))
+                    {
+                        StopHome(guest, HomeResult.Arrived);
+                        Put(pair.Key, guest, landing.Body, MovedWhy.Home);
+                    }
+                }
+                TellHomeSigns(pair.Key, guest);
+            }
+        }
+
+        private void TellHomeSigns(int player, Guest owner)
+        {
+            foreach (Guest watcher in Everybody())
+            {
+                bool show = owner.Trip != null && SeesHand(watcher, owner);
+                if (show ? owner.HomeWatchers.Add(watcher) : owner.HomeWatchers.Remove(watcher))
+                    watcher.Send(HomeMessage.Picture(player, show ? HomeSign.Lamp : HomeSign.Clear));
+            }
+        }
+    }
+}

@@ -290,14 +290,14 @@ new = 'double end = age;'
 [[break]]
 name = "Blocks stop a shot"
 file = "game/Assets/Lantern/Rules/Shot.cs"
-old = 'Stuck = CellCast.First(world, X, Y, x, y, Radius, false);'
+old = 'Stuck = CellCast.First(world, X, Y, x, y, radius, false, objects: objects);'
 new = 'Stuck = null;'
 
 [[break]]
 name = "a shot flies through a Platform"
 file = "game/Assets/Lantern/Rules/Shot.cs"
-old = 'x, y, Radius, false);'
-new = 'x, y, Radius, true);'
+old = 'x, y, radius, false, objects: objects);'
+new = 'x, y, radius, true, objects: objects);'
 
 [[break]]
 name = "a swing is no shot"

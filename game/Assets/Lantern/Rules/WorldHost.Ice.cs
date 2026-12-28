@@ -31,6 +31,21 @@ namespace Lantern.Rules
             TellEverybody(AboutIce(lastIce));
         }
 
+        private void FreezeSpit(Blow cast)
+        {
+            if (CamelSpit.Frost(world, objects, cast) is IceStrip strip)
+            {
+                ice.Add(++lastIce, (0, strip));
+                TellEverybody(AboutIce(lastIce));
+            }
+        }
+
+        private void ForgetFrost(int player)
+        {
+            foreach (int id in ice.Where(pair => pair.Value.Strip.Maker == player).Select(pair => pair.Key).ToList())
+                RemoveIce(id);
+        }
+
         private void StepIce()
         {
             foreach (int number in ice.Keys.ToList())

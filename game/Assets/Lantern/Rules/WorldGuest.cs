@@ -451,6 +451,8 @@ namespace Lantern.Rules
                 TakeChunk(reader);
             else if (kind == MessageKind.Left)
                 HearLeft(reader);
+            else if (kind == MessageKind.HomeAnswer)
+                HearHome(reader);
             else if (kind == MessageKind.FriendHand)
                 HearHand(reader);
             else if (kind == MessageKind.WorldCue)
@@ -512,8 +514,9 @@ namespace Lantern.Rules
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
                 && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader)
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
-                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader)
-                && !HearOfAdvice(kind, reader) && !HearOfNight(kind, reader))
+                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfLines(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader)
+                && !HearOfAdvice(kind, reader) && !HearOfNight(kind, reader)
+                && !HearOfLooseGround(kind, reader))
                 HearOfBosses(kind, reader);
         }
 

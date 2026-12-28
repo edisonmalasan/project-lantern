@@ -79,6 +79,7 @@ namespace Lantern.Rules
         BuyStall = 202,
         CastConker = 203,
         HideWear = 204,
+        Home = 205,
 
         // From the Host.
         Welcome = 64,
@@ -166,7 +167,11 @@ namespace Lantern.Rules
         NightState = 151,
         NightNotice = 152,
         Conker = 153,
-        ThighBone = 154
+        ThighBone = 154,
+        HomeAnswer = 155,
+        Line = 156,
+        LineMarks = 157,
+        LooseFall = 158
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -198,7 +203,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 71;
+        public const ushort Version = 76;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -498,6 +503,8 @@ namespace Lantern.Rules
             writer.Write(strip.Right);
             writer.Write(strip.At);
             writer.Write(strip.Lost);
+            writer.Write(strip.Maker);
+            writer.Write(strip.Duration);
         }
 
         public static IceStrip ReadIce(BinaryReader reader)
@@ -506,7 +513,40 @@ namespace Lantern.Rules
             float left = ReadNumber(reader), right = ReadNumber(reader);
             if (!(right > left && right - left <= Slide.Far + CellCast.Hair))
                 throw new InvalidDataException("No strip of ice is so long.");
-            return new IceStrip(row, left, right, ReadTime(reader), reader.ReadByte());
+            double at = ReadTime(reader);
+            byte lost = reader.ReadByte();
+            int maker = reader.ReadInt32();
+            double duration = ReadTime(reader);
+            if (duration <= 0)
+                throw new InvalidDataException("Ice must last for a positive time.");
+            return new IceStrip(row, left, right, at, lost, maker, duration);
+        }
+
+        public static void Write(BinaryWriter writer, LooseFall fall)
+        {
+            Write(writer, fall.From);
+            writer.Write((ushort)fall.Landing);
+            writer.Write(fall.Since);
+            writer.Write((byte)fall.Blocks.Count);
+            foreach (Block block in fall.Blocks)
+                Write(writer, block);
+        }
+
+        public static LooseFall ReadLooseFall(BinaryReader reader)
+        {
+            Spot from = ReadSpot(reader);
+            int landing = reader.ReadUInt16();
+            double since = ReadTime(reader);
+            var blocks = new Block[ReadUpTo(reader, LooseGround.Largest)];
+            for (int i = 0; i < blocks.Length; i++)
+            {
+                Block block = blocks[i] = ReadBlock(reader);
+                if (!BlockType.Of(block.Kind).Falls || block.IsOff || block.Wall != WallKind.None)
+                    throw new InvalidDataException("That does not fall.");
+            }
+            if (blocks.Length == 0 || landing > from.Y)
+                throw new InvalidDataException("Nothing falls like that.");
+            return new LooseFall(from, landing, blocks, since);
         }
 
         public static void Write(BinaryWriter writer, MobState mob)
@@ -561,9 +601,25 @@ namespace Lantern.Rules
             writer.Write(lasting.BurnsUntil);
             writer.Write(lasting.BurnsBy);
             writer.Write(lasting.StuckUntil);
+            writer.Write(lasting.SlowedUntil);
+            writer.Write(lasting.MisledUntil);
+            if (lasting.MisledUntil > 0)
+            {
+                writer.Write(lasting.Decoy.From);
+                writer.Write(lasting.Decoy.Again);
+                writer.Write(lasting.Decoy.X);
+                writer.Write(lasting.Decoy.Y);
+            }
         }
 
-        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32(), ReadTime(reader));
+        public static Lasting ReadLasting(BinaryReader reader)
+        {
+            double fire = ReadTime(reader);
+            int by = reader.ReadInt32();
+            double stuck = ReadTime(reader), slow = ReadTime(reader), until = ReadTime(reader);
+            return new Lasting(fire, by, stuck, slow, until > 0
+                ? (ReadTime(reader), until, ReadTime(reader), ReadNumber(reader), ReadNumber(reader)) : default);
+        }
 
         public static void Write(BinaryWriter writer, BossFire fire)
         {
@@ -719,7 +775,7 @@ namespace Lantern.Rules
             // Throws for what this game does not know.
             ItemKind held = Item.Of((ItemKind)reader.ReadUInt16()).Kind, weapon = Item.Of((ItemKind)reader.ReadUInt16()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
-            (float dirX, float dirY) = ReadWay(reader);
+            (float dirX, float dirY) = weapon == ItemKind.LongSting ? (ReadNumber(reader), ReadNumber(reader)) : ReadWay(reader);
             double time = ReadTime(reader);
             int strength = reader.ReadByte();
             float size = ReadNumber(reader);
@@ -756,6 +812,8 @@ namespace Lantern.Rules
                 Write(writer, spot);
             writer.Write(helper.Number);
             writer.Write((ushort)helper.Carries);
+            if (helper.Mood is HelperMood.Hauls or HelperMood.Holds)
+                writer.Write(helper.TakenMob);
         }
 
         public static void Write(BinaryWriter writer, SleepyBell bell)
@@ -807,16 +865,26 @@ namespace Lantern.Rules
                 throw new InvalidDataException("That weapon calls no Helper.");
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
-            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Comes);
+            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Climbs);
+            bool hasMob = mood is HelperMood.Hauls or HelperMood.Holds;
+            if ((mood is HelperMood.Hides or HelperMood.Climbs || hasMob) && kind != HelperKind.ColdNose
+                || kind == HelperKind.ColdNose && mood is HelperMood.Sits or HelperMood.Whistles or HelperMood.Flies)
+                throw new InvalidDataException("This Helper cannot do that.");
             double since = ReadTime(reader);
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
+            if (mood == HelperMood.Hides && sentTo.HasValue)
+                throw new InvalidDataException("A hidden Helper has no order.");
             byte number = ReadUpTo(reader, kind.Many - 1);
             var carries = (ItemKind)reader.ReadUInt16();
             // Item.Of throws for what this game does not know.
-            if (carries != ItemKind.None && (!kind.Fetches || Item.Of(carries) == null))
+            bool canFetch = kind.Fetches || kind == HelperKind.ColdNose && mood is HelperMood.Walks or HelperMood.Climbs;
+            if (carries != ItemKind.None && (!canFetch || Item.Of(carries) == null))
                 throw new InvalidDataException("It carries nothing like that.");
-            return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo, number, carries);
+            int mob = hasMob ? reader.ReadInt32() : 0;
+            if (hasMob && mob <= 0)
+                throw new InvalidDataException("It has no such Mob.");
+            return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo, number, carries, mob);
         }
 
         public static void Write(BinaryWriter writer, LittleState uncle)
