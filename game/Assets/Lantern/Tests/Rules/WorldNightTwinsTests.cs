@@ -257,7 +257,7 @@ namespace Lantern.Tests.Rules
             double? lastPairAt = null;
             while (now - openedAt < 320 && lastPairAt == null)
             {
-                while (host.Night.Twins.Count / 2 >= 4)
+                while (host.Night.Twins.Count / 2 >= 3)
                     host.ClearNightPair(host.Night.Twins[0].PairId);
                 if (host.Night.PairsSpawned >= host.Night.Goal && lastPairAt == null)
                 {
@@ -426,13 +426,13 @@ namespace Lantern.Tests.Rules
                     if (!sawHatHop && host.Night.Twins.FirstOrDefault(t => t.Kind == LostThingKind.Hat) is NightTwin hat && hat.Id > 0)
                     {
                         float startX = hat.X;
-                        // Stand 1.5 Blocks to the left of Hat (within 3): Hat hops right at 6 Blocks/s!
+                        // Stand 0.5 Blocks to the left of Hat (within 3): Hat stays within 3 for 0.25 s and hops right at 6 Blocks/s!
                         if (startX > plot.X + 3f && startX < plot.X + 26f)
                         {
-                            MovePlayer(pcs[0], startX - 1.5f);
-                            Play(0.5);
+                            MovePlayer(pcs[0], startX - 0.5f);
+                            Play(0.25);
                             NightTwin after = host.Night.Twins.Single(t => t.Id == hat.Id);
-                            Assert.Greater(after.X - startX, 2.2f, "Hat hops away at 6 Blocks/s");
+                            Assert.Greater(after.X - startX, 1.3f, "Hat hops away at 6 Blocks/s");
                             MovePlayer(pcs[0], plot.X + 15f);
                             sawHatHop = true;
                         }
