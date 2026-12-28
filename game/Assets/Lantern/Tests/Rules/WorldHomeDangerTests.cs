@@ -156,13 +156,13 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HomeResult.Lamp, HomeAnswers(a), "one without health threatens nobody");
         }
 
-        [TestCase(BlockKind.Stone, HomeResult.Lamp)]
-        [TestCase(BlockKind.Platform, HomeResult.Fight)]
-        public void GoingHomeIsSafeBehindStoneButNotBehindAPlatform(BlockKind between, HomeResult answer)
+        [TestCase(BlockShape.Full, HomeResult.Lamp)]
+        [TestCase(BlockShape.Platform, HomeResult.Fight)]
+        public void GoingHomeIsSafeBehindStoneButNotBehindAPlatform(BlockShape between, HomeResult answer)
         {
             LampAt(140);
             Pc a = JoinedHere(1, 160.5f, With()), b = Joined(2, 190.5f);
-            truth[new Spot(163, Ground)] = new Block(between);
+            truth[new Spot(163, Ground)] = new Block(BlockKind.Timber, between);
             Mobs.Add(new MobState(MobKind.MothLamp, 165.5f, a.Body.Y, false).Doing(MobAct.Warns, now, a.Body.X, a.Body.Y));
             Assert.AreEqual(answer, HomeAnswers(a));
             Assert.AreEqual(HomeResult.Lamp, HomeAnswers(b), "it is too far from this one");

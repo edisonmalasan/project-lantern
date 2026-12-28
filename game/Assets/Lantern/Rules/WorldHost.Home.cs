@@ -48,7 +48,7 @@ namespace Lantern.Rules
         }
 
         private void AnswerHome(Guest guest, int number, HomeResult result) =>
-            guest.Send(HomeMessage.Answer(guest.Stay, number, result, 0));
+            guest.Send(HomeMessage.Answer(guest.Stay, number, result, HomeHold.HitWait(guest.Life.HurtAt, clock)));
 
         private void StopHome(Guest guest, HomeResult result)
         {
@@ -70,6 +70,14 @@ namespace Lantern.Rules
             HomeResult reason = HomeHold.CanBegin(guest.Life, Armour.HealCosts(guest.Who.Bag, objects, here), tied, busy);
             if (reason != HomeResult.None)
                 return reason;
+            if (IsAnyFight)
+                return HomeResult.Boss;
+            if (IsNightRunning)
+                return HomeResult.Night;
+            if (HomeHold.HitWait(guest.Life.HurtAt, clock) > 0)
+                return HomeResult.Hit;
+            if (MobsThere.Ids.Any(id => HomeHold.Threatens(world, MobsThere[id], here)))
+                return HomeResult.Fight;
 
             var found = Waking.Home(world, objects, lamps.Of(guest.Who.Id), trip?.Start ?? here,
                 body => OccupiedAtHome(guest, body));

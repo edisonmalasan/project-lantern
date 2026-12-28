@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -13,7 +14,9 @@ namespace Lantern.Rules
     /// <summary>One accepted press on the Host. Discard it on any interruption, including leave.</summary>
     public sealed class HomeHold
     {
-        public const double Seconds = 3, Timeout = 10;
+        public const double Seconds = 3, Timeout = 10, WaitsAfterHit = 5;
+        /// <summary>A Mob with a shorter attack threatens from this near, in Blocks.</summary>
+        private const float ThreatWithin = 8;
         public readonly int Number;
         public readonly Body Start;
         private readonly ObjectKind kind;
@@ -50,6 +53,18 @@ namespace Lantern.Rules
                 return HomeResult.Thread;
             return life.CanHeal(cost) ? HomeResult.Heal : HomeResult.None;
         }
+
+        /// <summary>Whole seconds that a hit still keeps them here. 0 from exactly five seconds on.</summary>
+        public static int HitWait(double? hurtAt, double now) => now < hurtAt + WaitsAfterHit
+            ? (int)Math.Min(WaitsAfterHit, Math.Ceiling(hurtAt.Value + WaitsAfterHit - now))
+            : 0;
+
+        /// <summary>Whether this Mob warns or attacks with a clear line to them. A thrower threatens as far as it throws.</summary>
+        internal static bool Threatens(World world, MobState mob, Body player) =>
+            mob.Health > 0
+            && (Camel.IsAttack(mob.Act)
+                || mob.Line.Hit > 0 && mob.Act is MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Hops)
+            && MobSight.Sees(world, mob.X, mob.Y, player, Math.Max(ThreatWithin, mob.Line.AttackFar));
 
         /// <summary>Only a Ghost who currently depends on this traveller could lose their last friend.</summary>
         public static bool Strands(Body ghost, Body here, Body landing, IEnumerable<Body> otherFriends)
