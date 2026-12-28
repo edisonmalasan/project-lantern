@@ -100,7 +100,7 @@ See [Waiting for a running Unity](../agents/waiting-for-unity.md) for the full c
 
 1. **Unity builds cleanly on a PC or in Unity Cloud** (`#15`): `./game` on `feat/unity-world` compiles with zero errors, `Assets/Lantern/Scenes/World.unity` exists in Build Settings alongside `StartScreen` and `Playable`, and the PlayMode suites (`TetherTests`, `WorldSessionViewTests`, `WorldViewTests`, `WorldControlsTests`, `WorldSoundTests`, `SpiritFigureTests`) pass.
 2. **Budgets hold in a built game** (not just in the Editor): development build stays **under 1 GB** memory, 1 dug Block updates mesh + light in **under 2 ms**, no frame exceeds **16 ms**, and the 51/52 BC7 cut art sheets import cleanly (`PlainLook` includes open doors, floor/ceiling slopes, half Blocks, and bare soil's broken pale line).
-3. **Two PCs on the same home network:** **Steam invitations are disabled for `Play your World`** (`overSteam = !world` in `GameSession.cs`). Write down the Host PC's local IPv4 address for `Host address` (do not run two copies on one PC — both open the same save and the second is refused).
+3. **Two PCs on the same home network:** **Steam invitations are disabled for `Play your World`** (`overSteam = !world` in `GameSession.cs`). Write down the Host PC's local IPv4 address for `Host address` (to try it alone, start the game twice on one PC and join `127.0.0.1`: the second window keeps its own character in the folder `FirstEvening-second`).
 
 #### Real controls and screen (`Controls.txt` `# World:`, `DeviceInput.cs`, `WorldControls.cs`, `LanternTether.World.cs`)
 
