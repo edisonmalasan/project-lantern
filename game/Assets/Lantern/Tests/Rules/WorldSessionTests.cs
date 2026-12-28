@@ -219,6 +219,34 @@ namespace Lantern.Tests.Rules
         private SavedWorld WorldOnDisk() => new Saves(new PretendDisk(host.Disk.Files)).OpenWorld(world).It;
 
         [Test]
+        public void CrumbReturnTheSessionSavesTheFallAndTheNextBrightWithoutWaitingFiveMinutes()
+        {
+            var saves = new Saves(host.Disk);
+            SavedWorld saved = saves.OpenWorld(world).It;
+            var start = new Spot(FirstLampAt + 4, Ground);
+            var plan = new WorldPlan
+            {
+                Start = start, Surface = new int[160], LayerBorder = new int[160], Belfry = new Area(1, 1, 3, 3)
+            };
+            plan.Finds.Add(new Find(FindKind.Crumb, start));
+            plan.Finds.Add(new Find(FindKind.Lamp, new Spot(FirstLampAt, Ground)));
+            typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(saved, plan);
+            typeof(WorldResidents).GetMethod("Set", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(saved.Residents, new object[] { new ResidentState(ResidentKind.Crumb, ResidentAct.Waiting, start) });
+            saves.Save(saved, Utc);
+            saves.Close(saved);
+            OpensTheWorld();
+            Assert.IsTrue(host.Session.Host.ResidentFalls(ResidentKind.Crumb));
+            PlayUntil(() => !host.Session.IsSaving, 5, "the fall is saved");
+            Assert.AreEqual(ResidentAct.Fallen, WorldOnDisk().Residents.Crumb.Value.Act);
+            host.Session.Saved.Clock.Passes(WorldClock.DayLasts);
+            PlayATick();
+            PlayUntil(() => !host.Session.IsSaving, 5, "the return is saved");
+            ResidentState baker = WorldOnDisk().Residents.Crumb.Value;
+            Assert.AreEqual((ResidentAct.Waiting, new Spot(FirstLampAt + 1, Ground)), (baker.Act, baker.Feet));
+        }
+
+        [Test]
         public void AWholeEveningOfTwo()
         {
             OpensTheWorld();

@@ -17,6 +17,7 @@ namespace Lantern.Tests.Rules
         {
             StoppedBaker();
             Assert.IsFalse(host.ResidentFalls(BakerKind));
+            MakeWorld(320);
             AtTheLamp();
             Pc wick = JoinedHere(1, LampX, With());
             int falls = 0, closed = 0, saves = 0;
@@ -33,6 +34,11 @@ namespace Lantern.Tests.Rules
             host.Tick(1);
             Assert.IsFalse(host.ResidentFalls(BakerKind));
             Assert.AreEqual((ResidentAct.Fallen, 1, 1, 1), (Walker.Act, falls, closed, saves));
+            Pc late = Connect(2);
+            late.Guest.BakerFell += () => falls++;
+            late.Guest.Join();
+            Play(2);
+            Assert.AreEqual((ResidentAct.Fallen, 1), (late.Guest.Residents[BakerKind].Act, falls));
         }
 
         [Test]
@@ -52,7 +58,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentAct.Fallen, Walker.Act);
             harbour.Clock.Passes(0.2);
             if (openAfterBright)
+            {
                 Reopen();
+                Assert.AreEqual(ResidentAct.Waiting, Walker.Act, "before the first join");
+            }
             int saves = 0;
             host.ResidentChanged += () => saves++;
             host.Tick(51);
@@ -66,7 +75,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void CrumbReturnKeepsTheDateAndFindsTheNearestClearFloor()
         {
-            House(170);
+            House(170, isDoorAtBothEnds: true);
             AtTheLamp();
             host.Tick(1);
             host.Tick(5);
@@ -78,9 +87,33 @@ namespace Lantern.Tests.Rules
             harbour.Clock.Passes(WorldClock.DayLasts);
             host.Tick(6);
             Assert.AreEqual((ResidentAct.Housed, OnGround(173)), (Walker.Act, Walker.Feet));
-            Assert.AreEqual(1, Card(170).MovedInBright);
+            Assert.AreEqual(1, Card(181).MovedInBright);
             Reopen();
             Assert.AreEqual((ResidentAct.Housed, OnGround(173)), (Walker.Act, Walker.Feet));
+        }
+
+        [Test]
+        public void CrumbReturnTiesGoToTheLowerRowThenLowerColumn([Values] bool sameRow)
+        {
+            House(170);
+            AtTheLamp();
+            host.Tick(1);
+            host.Tick(5);
+            host.ResidentFalls(BakerKind);
+            // The old anchor stays at 171. A standing place one step right ties with one below or to the left.
+            if (sameRow)
+            {
+                TakeAway(170);
+                for (int y = 0; y < 2; y++)
+                    Becomes(OnGround(169, y), new Block(BlockKind.Stone));
+                Becomes(OnGround(171, 1), new Block(BlockKind.Stone));
+            }
+            else
+                Becomes(OnGround(171, -1), default);
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            host.Tick(6);
+            Assert.AreEqual(OnGround(171), harbour.Rooms.HomeOf(BakerKind));
+            Assert.AreEqual(sameRow ? OnGround(170) : OnGround(171, -1), Walker.Feet);
         }
 
         [Test]
@@ -129,12 +162,34 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentAct.ReturnPending, Walker.Act);
             saves = 0;
             host.ResidentChanged += () => saves++;
+            host.Changed(OnGround(159, -1));
             host.Tick(3);
             Assert.AreEqual(0, saves);
             Becomes(OnGround(169, -1), new Block(BlockKind.Stone));
             host.Tick(4);
             host.Tick(5);
             Assert.AreEqual((ResidentAct.Waiting, OnGround(169), 1, 1), (Walker.Act, Walker.Feet, saves, harbour.Residents.All.Count));
+        }
+
+        [Test]
+        public void CrumbReturnPendingOnOpeningTakesTheOtherSideOfTheLamp()
+        {
+            AtTheLamp();
+            var lamp = OnGround(LampX - 4);
+            harbour.Plan.Finds.Add(new Find(FindKind.Lamp, lamp));
+            objects.Put(new WorldObject(ObjectKind.Lamp, lamp));
+            Becomes(OnGround(LampX - 3, 1), new Block(BlockKind.Stone));
+            host.ResidentFalls(BakerKind);
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            for (int x = LampX - 9; x <= LampX + 3; x++)
+                Becomes(OnGround(x, -1), default);
+            host.Tick(1);
+            Assert.AreEqual(ResidentAct.ReturnPending, Walker.Act);
+            Becomes(OnGround(LampX - 5, -1), new Block(BlockKind.Stone));
+            Becomes(OnGround(LampX - 3, -1), new Block(BlockKind.Stone));
+            Becomes(OnGround(LampX, -1), new Block(BlockKind.Stone));
+            Reopen();
+            Assert.AreEqual((ResidentAct.Waiting, OnGround(LampX - 5)), (Walker.Act, Walker.Feet));
         }
 
         [Test]
@@ -184,6 +239,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(OnGround(165), Walker.Feet);
             host.SetBoss(NearBaker(159));
             Assert.AreEqual(ResidentAct.ToRoom, Walker.Act);
+            host.SetBoss(NearBaker(159).In(BossPhase.Lost, now));
             BossState fight = NearBaker(165, 1);
             host.SetBoss(fight);
             Assert.AreEqual((ResidentAct.Waiting, Baker, 1), (Walker.Act, Walker.Feet, here));
