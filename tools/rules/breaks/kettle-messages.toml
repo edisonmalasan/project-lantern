@@ -155,7 +155,7 @@ new = ""
 [[break]]
 name = "each butt has its own time"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = ": buttsFrom ?? 0;"
+old = ": buttsFrom ?? Nose?.HiddenSince ?? 0;"
 new = ": 0;"
 
 [[break]]
@@ -179,7 +179,7 @@ new = ""
 [[break]]
 name = "an order reaches it"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock));"
+old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock, objects));"
 new = "asked.IsTooFast ? HitRefusal.TooOften : HitRefusal.None);"
 
 [[break]]

@@ -250,6 +250,7 @@ namespace Lantern.Rules
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
             Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
+            Weapons.Helpers.NoseRemoved += DropNose;
             // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
             // first save.
             GroundGoesBackNow();
@@ -440,13 +441,14 @@ namespace Lantern.Rules
         /// Where the Host sees this player now, and which way they look. Their own movement says it, not these messages.
         /// Whoever was sent to a lamp or beside a friend is there already, until their PC has heard of it.
         /// </summary>
-        public void See(int player, Body body, bool facesLeft = false)
+        public void See(int player, Body body, bool facesLeft = false, bool jumped = false)
         {
             if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
             if (guest.Trip != null && !HomeHold.Still(guest.Trip.Start, body))
                 StopHome(guest, HomeResult.Cancelled);
+            Weapons.Helpers.Of(player)?.Nose?.Observe(body, clock, jumped);
             guest.FacesLeft = facesLeft;
         }
 

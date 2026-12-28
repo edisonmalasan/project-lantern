@@ -156,7 +156,8 @@ namespace Lantern.Rules
         ColdIronBar = 148,
         Chestnut = 149,
         Conker = 150,
-        // 151 and 152 are given out as well.
+        ColdNose = 151,
+        // 152 is given out as well.
         ClaimTicket = 153,
         HouseNail = 154,
         Latchkey = 155,
@@ -346,8 +347,8 @@ namespace Lantern.Rules
             new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many),
             new Item(ItemKind.Chestnut, "Chestnut", ItemGroup.Material, 1, Many),
             new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some),
-            // Not here yet: 151 and 152.
-            null, null,
+            new Item(ItemKind.ColdNose, "Cold Nose", ItemGroup.Weapon, 2, Some),
+            null, // 152
             new Item(ItemKind.ClaimTicket, "Claim ticket", ItemGroup.Material, 3, Many),
             new Item(ItemKind.HouseNail, "House nail", ItemGroup.Material, 2, Many),
             new Item(ItemKind.Latchkey, "Latchkey", ItemGroup.Other, 2, Some),

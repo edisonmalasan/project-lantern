@@ -1,0 +1,181 @@
+# Cold Nose, ticket 2j (#91), first slice.
+
+[[break]]
+name = "a different saved number"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "ColdNose = 151"
+new = "ColdNose = 161"
+
+[[break]]
+name = "one hide short"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.WhiteHide, 10)"
+new = "(ItemKind.WhiteHide, 9)"
+
+[[break]]
+name = "one claw short"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.Claw, 2)"
+new = "(ItemKind.Claw, 1)"
+
+[[break]]
+name = "an ordinary weapon instead of a baton"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.ColdNose, HandStyle.Baton"
+new = "ItemKind.ColdNose, HandStyle.Swing"
+
+[[break]]
+name = "use the weaker baton"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ButtonMice.Rest, ButtonMice.Of(1)"
+new = "ButtonMice.Rest, WalkingKettle.Of(1)"
+
+[[break]]
+name = "make it run like a mouse"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "speed: 9f, jumpHeight: 4f"
+new = "speed: 8f, jumpHeight: 4f"
+
+[[break]]
+name = "a smaller white animal"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "width: 0.8f, height: 0.8f, speed: 9f"
+new = "width: 0.5f, height: 0.5f, speed: 9f"
+
+[[break]]
+name = "a shorter sight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "sight: 12f, leash: 15f"
+new = "sight: 10f, leash: 15f"
+
+[[break]]
+name = "one extra nose"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "damage: 13, reach: 1f);"
+new = "damage: 13, reach: 1f, many: 2);"
+
+[[break]]
+name = "take mouse errands"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "damage: 13, reach: 1f);"
+new = "damage: 13, reach: 1f, fetches: true);"
+
+[[break]]
+name = "boil after five bites"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "damage: 13, reach: 1f);"
+new = "damage: 13, reach: 1f, hitsToBoil: 5, whistle: 8);"
+
+[[break]]
+name = "the bite comes early"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "rest: 0.70, damage: 13"
+new = "rest: 0.60, damage: 13"
+
+[[break]]
+name = "hide too early"
+file = "game/Assets/Lantern/Rules/ColdNose.cs"
+old = "Wait = 2"
+new = "Wait = 1"
+
+[[break]]
+name = "wait one step too long"
+file = "game/Assets/Lantern/Rules/ColdNose.cs"
+old = "now >= since + Wait"
+new = "now > since + Wait"
+
+[[break]]
+name = "moving half a block breaks cover"
+file = "game/Assets/Lantern/Rules/ColdNose.cs"
+old = "Still = 0.5f"
+new = "Still = 0.49f"
+
+[[break]]
+name = "an extra step is still standing"
+file = "game/Assets/Lantern/Rules/ColdNose.cs"
+old = "Still = 0.5f"
+new = "Still = 0.6f"
+
+[[break]]
+name = "ignore jumping"
+file = "game/Assets/Lantern/Rules/ColdNose.cs"
+old = "!jumped && start is Body at"
+new = "start is Body at"
+
+[[break]]
+name = "from hiding the first bite is ordinary"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "2 * Kind.Damage : Kind.Damage"
+new = "Kind.Damage : Kind.Damage"
+
+[[break]]
+name = "each bite is doubled"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "2 * Kind.Damage : Kind.Damage"
+new = "2 * Kind.Damage : 2 * Kind.Damage"
+
+[[break]]
+name = "leave hiding for a distant Mob"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "Nose?.HiddenSince != null && !InReach(world, mob.Body, objects)"
+new = "Nose?.HiddenSince != null && mob.Mob == int.MaxValue"
+
+[[break]]
+name = "the baton leaves the nose hidden"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "Nose?.Reset();\n            marked = mob;"
+new = "marked = mob;"
+
+[[break]]
+name = "a new order leaves the nose hidden"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "Nose?.Reset();\n            order = (spot.X"
+new = "order = (spot.X"
+
+[[break]]
+name = "a tap keeps the old hiding wait"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "Nose?.Reset();\n            comesFrom = now;"
+new = "comesFrom = now;"
+
+[[break]]
+name = "prefer the higher number at the same distance"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "mob.Mob < nearest.Value.Mob"
+new = "mob.Mob > nearest.Value.Mob"
+
+[[break]]
+name = "no tap while it hides"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " && helper.Mood != HelperMood.Hides"
+new = ""
+
+[[break]]
+name = "keep the nose beside a fallen player"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "if (Weapons.Helpers.Of(player)?.Nose != null)"
+new = "if (Weapons.Helpers.Of(player)?.Nose == null)"
+
+[[break]]
+name = "forget the hidden picture"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)HelperMood.Climbs);"
+new = "(int)HelperMood.Comes);"
+
+[[break]]
+name = "a nose may pretend it boils"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "HelperMood.Sits or HelperMood.Whistles or HelperMood.Flies"
+new = "HelperMood.Sits or HelperMood.Flies"
+
+[[break]]
+name = "orders see through doors"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "use, world, spot, asked.Seen, clock, objects"
+new = "use, world, spot, asked.Seen, clock, null"
+
+[[break]]
+name = "bite through a closed door"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false, objects: objects)"
+new = "CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false)"

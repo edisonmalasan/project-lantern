@@ -201,7 +201,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 74;
+        public const ushort Version = 75;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -810,6 +810,8 @@ namespace Lantern.Rules
                 Write(writer, spot);
             writer.Write(helper.Number);
             writer.Write((ushort)helper.Carries);
+            if (helper.Mood is HelperMood.Hauls or HelperMood.Holds)
+                writer.Write(helper.TakenMob);
         }
 
         public static void Write(BinaryWriter writer, SleepyBell bell)
@@ -861,16 +863,26 @@ namespace Lantern.Rules
                 throw new InvalidDataException("That weapon calls no Helper.");
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
-            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Comes);
+            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Climbs);
+            bool hasMob = mood is HelperMood.Hauls or HelperMood.Holds;
+            if ((mood is HelperMood.Hides or HelperMood.Climbs || hasMob) && kind != HelperKind.ColdNose
+                || kind == HelperKind.ColdNose && mood is HelperMood.Sits or HelperMood.Whistles or HelperMood.Flies)
+                throw new InvalidDataException("This Helper cannot do that.");
             double since = ReadTime(reader);
             byte steams = reader.ReadByte();
             Spot? sentTo = PackedRecord.ReadYesOrNo(reader) ? ReadSpot(reader) : (Spot?)null;
+            if (mood == HelperMood.Hides && sentTo.HasValue)
+                throw new InvalidDataException("A hidden Helper has no order.");
             byte number = ReadUpTo(reader, kind.Many - 1);
             var carries = (ItemKind)reader.ReadUInt16();
             // Item.Of throws for what this game does not know.
-            if (carries != ItemKind.None && (!kind.Fetches || Item.Of(carries) == null))
+            bool canFetch = kind.Fetches || kind == HelperKind.ColdNose && mood is HelperMood.Walks or HelperMood.Climbs;
+            if (carries != ItemKind.None && (!canFetch || Item.Of(carries) == null))
                 throw new InvalidDataException("It carries nothing like that.");
-            return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo, number, carries);
+            int mob = hasMob ? reader.ReadInt32() : 0;
+            if (hasMob && mob <= 0)
+                throw new InvalidDataException("It has no such Mob.");
+            return new HelperState(owner, weapon, x, y, facesLeft, mood, since, steams, sentTo, number, carries, mob);
         }
 
         public static void Write(BinaryWriter writer, LittleState uncle)

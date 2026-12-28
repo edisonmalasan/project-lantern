@@ -26,7 +26,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>A player's PC says that the baton of this use was held: their Helper is sent to this Spot.</summary>
-        public HitRefusal Order(int player, int use, World world, Spot spot, Body seen, double now)
+        public HitRefusal Order(int player, int use, World world, Spot spot, Body seen, double now, WorldObjects objects = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -41,7 +41,7 @@ namespace Lantern.Rules
             float x = spot.X + 0.5f, y = spot.Y + 0.5f;
             if (!seen.IsWithin(helper.Kind.OrderFar + OrderSlack, x, y))
                 return HitRefusal.TooFar;
-            if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false) != null)
+            if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false, objects: objects) != null)
                 return HitRefusal.NothingThere;
             foreach (Helper one in Helpers.AllOf(player))
                 one.Order(spot, now);

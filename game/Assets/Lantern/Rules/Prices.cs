@@ -85,7 +85,7 @@ namespace Lantern.Rules
             (40, new[] { ItemKind.LamplighterCage }),
             (25, new[] { ItemKind.LamplighterCoat, ItemKind.LamplighterBoots }),
             (18, new[] { ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath,
-                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.ParasolHat, ItemKind.WoodenHead }),
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.ParasolHat, ItemKind.WoodenHead, ItemKind.ColdNose }),
             (17, new[] { ItemKind.WalkingKettle }),
             (14, new[] { ItemKind.Springbow }),
             (15, new[] { ItemKind.Forge3 }),
