@@ -100,7 +100,7 @@ Only this. Everything else is the same in every Small World.
 
 | File | How `3a.1` uses it |
 |---|---|
-| `WorldPlan.cs` | One new field, `Small`. `Write` and `Read` stay as they are: their bytes are in saved Worlds and in the check numbers |
+| `WorldPlan.cs` | One new field, `Small`. Keep the named places in it separate from `WorldPlan.Reserved`. In 3a.2 mark the areas that the old carvers must leave alone in `Reserved` before they run. Check any intended crossings against the named places. `Write` and `Read` stay as they are: their bytes are in saved Worlds and in the check numbers |
 | `MeadowLayout.cs`, `SideLayout.cs` | Read only. Steps 40 and 47 stay theirs |
 | `Area`, `Spot`, `Chance` | As they are |
 | `WorldMaker.cs`, `WorldRecipe.cs` | Not touched, but for one line in `MadeWorld.CheckNumber` (slice 3) |
@@ -148,9 +148,9 @@ Then `SmallPlaces.cs`, `Mirrored` for a place, and the two lines in `rules.yml`.
 **Why it is saved and not made again from the seed:** the table and the search will change after the first Small Worlds exist, and steps 4 to 8 still ask an old World where its halls, basins and ways are. Drawn again they could lie in somebody's house. It is about 200 places, some 10 kB before squeezing.
 
 1. **There and back:** the Plans of three seeds, both sides, through `Write` and `Read`: every field the same.
-2. **Through `Saves`:** one empty World of 2000 × 600 with a Plan (its rows of `Surface` and `LayerBorder` filled by the test), saved, opened, saved again: the same. Its check number is another one without `Small`.
+2. **Through `Saves`:** one empty World of 2000 × 600 with a Plan (its rows of `Surface` and `LayerBorder` filled by the test), saved, opened, saved again: the same. Its check number is another one without `Small`. Repeat with one chamber of kind `None`, then one with a named kind. Format 3 writes and reads a kind for each chamber even when `WorldPlan.HasKinds` is false. An empty list alone cannot catch a missing byte here.
 3. **Worlds of today:** `First` and `Larger` still write format 1 and 2 and have `Small == null` when opened. The files kept in `SavesTests` open. One of version 22 is added to them before the version goes up.
-4. **Damaged:** cut off; a kind, side or basin kind that there is not; a place out of the World or 0 wide; a fill outside its basin; more than 1000 places (asked before the memory is taken); fewer or more than 23 nooks; format 3 in a file of version 22; `Small` in a World of another size. Each is `SaveRefusal.Damaged`.
+4. **Damaged:** cut off; a kind, side or basin kind that there is not; a place out of the World or 0 wide; a fill outside its basin; more than 1000 places (asked before the memory is taken); fewer or more than 23 nooks; format 3 in a file of version 22; `Small` in a World of another size. Each is `SaveRefusal.Damaged`. Change one field at a time in an otherwise readable file and remake the outer check number as in `SavesTests.AsNumber`. Keep no spare good copy. Check `SaveFile.IsWhole` before opening so that the test reaches the Plan reader. Test a cut file separately.
 
 *Planted mistakes:* the side is not saved; a basin's second fill is lost; format 3 is taken from version 22; each of the questions of test 4 left out, one by one; the check number leaves the Plan out; the check number of today's Worlds gets a byte more (the pins must notice: **no** `does_not_count` for that one, so it goes into a list of its own).
 
