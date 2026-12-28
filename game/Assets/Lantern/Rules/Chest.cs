@@ -189,6 +189,9 @@ namespace Lantern.Rules
             Stack source = At(bag, from), target = At(bag, to);
             if (source.IsNothing || source.Thing != seen || target.Thing != seenThere)
                 return false;
+            // A swap can put either end in the chest.
+            if (to.IsInChest && Item.IsBun(source.Kind) || from.IsInChest && Item.IsBun(target.Kind))
+                return false;
             if (to.IsInChest && !from.IsInChest && bag.IsFavourite(from.Number))
                 return false;
 
@@ -225,6 +228,8 @@ namespace Lantern.Rules
         private int Give(Bag bag, int place)
         {
             Stack stack = bag[place];
+            if (Item.IsBun(stack.Kind))
+                return 0;
             if (bag.IsFavourite(place))
                 return 0;
             Stack rest = Add(stack);

@@ -27,7 +27,7 @@ namespace Lantern.Rules
     {
         None,
         Favourite,
-        /// <summary>A thing of a Quest. There is none yet: the first is the bun.</summary>
+        /// <summary>A thing of a Quest, warm or cold.</summary>
         Quest,
         Boss,
         Ground,
@@ -111,6 +111,7 @@ namespace Lantern.Rules
             foreach (var (coins, items) in lines)
                 foreach (ItemKind kind in items)
                     table.Add(kind, new Paid(coins));
+            Refuse(NoSale.Quest, ItemKind.Bun, ItemKind.ColdBun);
             Refuse(NoSale.Boss, ItemKind.BellBronze, ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.PondOnAStick,
                 ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle, ItemKind.SoftLanding, ItemKind.Boat,
                 ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass);
@@ -159,6 +160,6 @@ namespace Lantern.Rules
             !favourite && IsSwapped(give.Kind) && IsSwapped(get.Kind) && give.Kind != get.Kind && get.Stage <= give.Stage;
 
         private static bool IsSwapped(ItemKind kind) =>
-            Item.Of(kind).Group == ItemGroup.Material && pays[kind].Why != NoSale.Boss && pays[kind].Why != NoSale.Quest;
+            Item.Of(kind).Group == ItemGroup.Material && pays[kind].Why == NoSale.None;
     }
 }

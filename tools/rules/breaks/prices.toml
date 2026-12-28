@@ -141,7 +141,7 @@ new = 'get.Stage < give.Stage'
 [[break]]
 name = "a boss's piece is swapped"
 file = "game/Assets/Lantern/Rules/Prices.cs"
-old = ' && pays[kind].Why != NoSale.Boss'
+old = ' && pays[kind].Why == NoSale.None'
 new = ''
 
 [[break]]
