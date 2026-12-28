@@ -104,7 +104,8 @@ namespace Lantern.Tests.Rules
                 "Workbench Lamp Platform StrayHand Springbow CandleWax PocketCandle WalkingKettle NineSkips Chest Door Table "
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
                 + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
-                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker ColdNose LongSting HouseDoor HouseTable HouseChair HouseBed HouseChest HouseLamp",
+                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker HouseDoor HouseTable HouseChair HouseBed HouseChest HouseLamp "
+                + "ColdNose LongSting",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);

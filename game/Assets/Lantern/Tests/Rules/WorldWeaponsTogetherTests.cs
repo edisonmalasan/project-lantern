@@ -102,11 +102,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void WeaponsTogetherRubbleOnTheCarrierAloneEndsTheCarry()
+        public void WeaponsTogetherRubbleOnTheCarrierAloneEndsTheCarry([Values] bool holding)
         {
-            KeeperOfNose();
+            Pc reed = KeeperOfNose();
             int mob = SnipperForNose();
             PlayUntil(() => host.TakerOf(mob).HasValue, 2);
+            if (holding)
+            {
+                // Stop with the Snipper clear of the column that hits the Nose.
+                Move(reed, 160.85f);
+                PlayUntil(() => Nose.Mood == HelperMood.Holds, 2);
+                Move(reed, 158.5f);
+            }
+            Assert.AreEqual(holding ? HelperMood.Holds : HelperMood.Hauls, Nose.Mood);
             var was = WhereIs(Mobs[mob]);
             int column = (int)Nose.X;
             Assert.LessOrEqual(column + 1, Mobs[mob].X - Mobs[mob].Room.Width / 2);
@@ -118,6 +126,34 @@ namespace Lantern.Tests.Rules
             byte before = Nose.Steams;
             Fight(Tick);
             Assert.AreEqual(before + 1, Nose.Steams);
+        }
+
+        [Test]
+        public void WeaponsTogetherRubbleOnTheWalkHomeLeavesOneStackOnTopEvenIfTheOwnerLeavesAtOnce()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.ColdNose)), wick = Joined(2);
+            var bricks = new Stack(ItemKind.Brick, 7);
+            int id = loose.Add(bricks, OnGround(171));
+            Swing(reed, ItemKind.ColdNose);
+            PlayUntil(() => loose.IsCarried(id), 2);
+            Assert.AreEqual(HelperMood.Walks, host.Weapons.Helpers.Of(1).Mood);
+            int column = loose.At(id).X;
+            var above = new Spot(column, Ground + 2);
+            Drops(column, Ground + 4, 2);
+            host.LooseGroundLandsNow();
+            var beforeLeaving = (loose.At(id), loose.IsThereFor(id, 1), loose.IsThereFor(id, 2));
+            Leave(reed); // No Tick between settling the ground for a save and disconnecting.
+            Assert.AreEqual(id, loose.Ids.Single());
+            Assert.AreEqual((above, bricks), (loose.At(id), loose[id]));
+            Assert.AreEqual((above, true, false), beforeLeaving);
+            Assert.IsTrue(loose.IsThereFor(id, 2));
+            LooseItems opened = SavedAndOpened().Loose;
+            int saved = opened.Ids.Single();
+            Assert.AreEqual((above, bricks), (opened.At(saved), opened[saved]));
+            Assert.IsTrue(opened.IsThereFor(saved, 2));
+            Fight(0.5);
+            Assert.AreEqual(above, wick.Guest.Loose[id].Spot);
+            AssertTheSameThings();
         }
 
         [Test]
