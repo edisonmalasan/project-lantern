@@ -244,25 +244,25 @@ new = '''.ToArray();
 
 [[break]]
 name = "a land drawn on the other side is turned round"
-file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
-old = '(side.IsEast == isEast ? x'
-new = '(side.IsEast || !side.IsEast ? x'
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = 'if (side.IsEast != east)'
+new = 'if (side.IsEast == east)'
 
 [[break]]
 name = "what is behind the dark wood moves further"
-file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
 old = 'BehindTheWood = 505'
 new = 'BehindTheWood = 485'
 
 [[break]]
 name = "the Whitewood lies at its place"
-file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
 old = 'ToTheWhitewood = 482'
 new = 'ToTheWhitewood = 483'
 
 [[break]]
 name = "the Dunes lie at their place"
-file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
 old = 'ToTheDunes = 508'
 new = 'ToTheDunes = 507'
 

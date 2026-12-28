@@ -121,7 +121,13 @@ namespace Lantern.Rules
 
         public IReadOnlyList<MeadowPart> Parts { get; }
 
-        private MeadowLayout(IReadOnlyList<MeadowPart> parts) => Parts = parts;
+        private readonly int worldWidth;
+
+        internal MeadowLayout(IReadOnlyList<MeadowPart> parts, int width = WorldWidth)
+        {
+            Parts = parts;
+            worldWidth = width;
+        }
 
         /// <summary>The same seed and attempt give the same Meadow on every PC.</summary>
         public static MeadowLayout Draw(ulong seed, int attempt = 0)
@@ -136,9 +142,9 @@ namespace Lantern.Rules
 
         /// <summary>The whole Meadow the other way round, for a World with its Belfry to the left.</summary>
         public MeadowLayout Mirrored() => new MeadowLayout(Parts.Reverse()
-            .Select(part => new MeadowPart(part.Kind, WorldWidth - part.X - part.Width, part.Width, part.Form,
-                WorldWidth - part.ShaftX - ShaftWidth, !part.Flipped))
-            .ToArray());
+            .Select(part => new MeadowPart(part.Kind, worldWidth - part.X - part.Width, part.Width, part.Form,
+                worldWidth - part.ShaftX - ShaftWidth, !part.Flipped))
+            .ToArray(), worldWidth);
 
         private static IEnumerable<Arrangement> Arrangements()
         {

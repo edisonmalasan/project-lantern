@@ -11,7 +11,7 @@ namespace Lantern.Rules
             PlotFrom = 1, LampAt = 9;
         private const int WallHigh = 2, NearLime = 6, FarLime = 42, HookUp = 6;
         private const int StallFrom = 2, StallWide = 30, StallHigh = 14;
-        private const int MillFrom = 8, CrookedFrom = 4, DeadTreeFrom = 10;
+        private const int MillFrom = 8, CrookedFrom = 4;
 
         // Where no Mob has room: what is built, and what is no flat ground.
         private readonly List<Area> built = new List<Area>();
@@ -43,10 +43,7 @@ namespace Lantern.Rules
                     // Its lowest rows are open on both sides, and the back wall is there too.
                     Stamp(part, MillFrom, recipe.FlatRow + recipe.MillHigh + 1, MeadowDrawings.Mill, new Amount(2, 11));
                 else if (part.Kind == MeadowKind.DarkWood)
-                {
-                    Stamp(part, DeadTreeFrom, StandingRow, MeadowDrawings.DeadTree, null);
                     PlantDarkWood(chance, part);
-                }
             // The outermost column of the Meadow is always level and empty.
             foreach (int border in new[] { Meadow.Columns.Least, Meadow.Columns.Most })
                 Add(FindKind.Signpost, OnTheGround(border));
@@ -117,7 +114,9 @@ namespace Lantern.Rules
         // Three trees on each side of the dead one, never two side by side.
         private void PlantDarkWood(Chance chance, MeadowPart part)
         {
-            foreach (int from in new[] { 1, 22 })
+            int middle = (part.Width - MeadowDrawings.DeadTree[0].Length) / 2;
+            Stamp(part, middle, StandingRow, MeadowDrawings.DeadTree, null);
+            foreach (int from in new[] { middle - 9, middle + 12 })
             {
                 int first = chance.Range(0, 2), second = chance.Range(first + 2, 4), third = chance.Range(second + 2, 6);
                 foreach (int tree in new[] { first, second, third })

@@ -12,7 +12,7 @@ new = 'bool isWhitewood = !side.IsEast;'
 [[break]]
 name = "each side has its own columns"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
-old = 'recipe.Areas[side.IsEast ? recipe.Areas.Length - 1 : 0]'
+old = 'Array.Find(recipe.Areas, land => land.Columns.Contains(side.Parts[0].X))'
 new = 'recipe.Areas[0]'
 
 [[break]]

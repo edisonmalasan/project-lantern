@@ -87,11 +87,6 @@ namespace Lantern.Rules
         // The number of its row of random numbers, as a step of the World maker has one.
         private const int Step = 56;
 
-        // From the columns of the 800 x 240 World to these. The Small World's dark wood is 20 columns wider.
-        private const int ToTheMeadow = 485, BehindTheWood = 505, ToTheWhitewood = 482, ToTheDunes = 508;
-        private const int LayoutWidth = 800;
-        private const int StartAt = 400;
-
         /// <summary>The Belfry is to the west of the start.</summary>
         public bool Mirrored { get; private set; }
         public Spot Start { get; private set; }
@@ -117,11 +112,9 @@ namespace Lantern.Rules
         /// <summary>The same with the side as asked for, for tests.</summary>
         public static SmallPlan Draw(ulong seed, int attempt, bool isMirrored, out string why)
         {
-            MeadowLayout meadow = MeadowLayout.Draw(seed, attempt);
-            int wood = meadow.Parts.Single(part => part.Kind == MeadowKind.DarkWood).X;
-            int Moved(int x) => x + (x <= wood ? ToTheMeadow : BehindTheWood);
-
-            int start = Moved(StartAt);
+            SmallLayouts layouts = SmallLayouts.Draw(seed, attempt);
+            MeadowPart green = layouts.Meadow.Parts.Single(part => part.Kind == MeadowKind.Start);
+            int start = green.X + green.Width / 2;
             var plan = new SmallPlan
             {
                 Start = new Spot(start, SmallPlaces.FlatRow + 1),
@@ -132,7 +125,7 @@ namespace Lantern.Rules
             };
             // No window and no shaft comes near the Belfry or the pocket, so nobody asks for them. A test does.
             var shafts = new List<SmallShaft>();
-            foreach ((string name, int x) in ShaftsOf(seed, attempt, meadow.Parts.Where(part => part.ShaftX != null).Select(part => Moved(part.ShaftX.Value))))
+            foreach ((string name, int x) in ShaftsOf(layouts))
             {
                 SmallShaft shaft = SmallShaft.Among(SmallPlaces.All, name, x, start, out why);
                 if (shaft == null)
@@ -151,20 +144,13 @@ namespace Lantern.Rules
             return plan;
         }
 
-        // From west to east. The side lands are drawn on either side; here the Whitewood is always to the west.
-        private static IEnumerable<(string, int)> ShaftsOf(ulong seed, int attempt, IEnumerable<int> meadow)
+        private static IEnumerable<(string, int)> ShaftsOf(SmallLayouts layouts)
         {
-            IReadOnlyList<SideLayout> sides = SideLayout.Draw(seed, attempt);
-            IEnumerable<int> Of(SideLand land, bool isEast, int moved)
-            {
-                SideLayout side = sides.Single(one => one.Land == land);
-                return side.Shafts.Select(x => (side.IsEast == isEast ? x : LayoutWidth - x - SmallShaft.Width) + moved);
-            }
             IEnumerable<(string, int)> Named(string land, IEnumerable<int> columns) =>
-                columns.OrderBy(x => x).Select((x, i) => ($"{land}_shaft_{i + 1}", x));
+                columns.Select((x, i) => ($"{land}_shaft_{i + 1}", x));
 
-            return Named("whitewood", Of(SideLand.Whitewood, false, ToTheWhitewood)).Concat(Named("meadow", meadow))
-                .Concat(Named("dunes", Of(SideLand.SingingDunes, true, ToTheDunes)));
+            var meadow = layouts.Meadow.Parts.Where(part => part.ShaftX.HasValue).Select(part => part.ShaftX.Value);
+            return Named("whitewood", layouts.Sides[0].Shafts).Concat(Named("meadow", meadow)).Concat(Named("dunes", layouts.Sides[1].Shafts));
         }
 
         private void TurnRound()

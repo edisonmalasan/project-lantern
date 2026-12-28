@@ -1,0 +1,37 @@
+# Small ground, 3a.2 slice 2.
+
+[[break]]
+name = "a part beyond the dark wood moves only 485 columns"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "part.X + move, wood ?"
+new = "part.X + ToTheMeadow, wood ?"
+
+[[break]]
+name = "a Whitewood drawn in the east stays that way"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "if (side.IsEast != east)"
+new = "if (east && !side.IsEast)"
+
+[[break]]
+name = "the dark wood stays thirty columns wide"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "wood ? 50 : part.Width"
+new = "wood ? 30 : part.Width"
+
+[[break]]
+name = "the dead tree stays at ten in the wider wood"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = "(part.Width - MeadowDrawings.DeadTree[0].Length) / 2"
+new = "10"
+
+[[break]]
+name = "a shaft turns like one Spot"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = "worldWidth - part.ShaftX - ShaftWidth"
+new = "worldWidth - part.ShaftX - 1"
+
+[[break]]
+name = "the recipe always starts at 885"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = "recipe.StartColumn = plan.Start.X;"
+new = "recipe.StartColumn = 885;"

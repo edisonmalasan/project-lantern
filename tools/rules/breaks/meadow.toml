@@ -162,13 +162,13 @@ new = 'bool Flip() => false;'
 [[break]]
 name = "mirrored, the columns turn round"
 file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
-old = 'WorldWidth - part.X - part.Width'
+old = 'worldWidth - part.X - part.Width'
 new = 'part.X'
 
 [[break]]
 name = "mirrored, so does the shaft"
 file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
-old = 'WorldWidth - part.ShaftX - ShaftWidth'
+old = 'worldWidth - part.ShaftX - ShaftWidth'
 new = 'part.ShaftX'
 
 [[break]]

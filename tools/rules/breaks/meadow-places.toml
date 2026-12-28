@@ -42,14 +42,14 @@ new = 'MillFrom = 7,'
 [[break]]
 name = "the crooked house has four columns beside it"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
-old = 'CrookedFrom = 4,'
-new = 'CrookedFrom = 3,'
+old = 'CrookedFrom = 4;'
+new = 'CrookedFrom = 3;'
 
 [[break]]
 name = "the dead tree stands in the middle of its wood"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
-old = 'DeadTreeFrom = 10;'
-new = 'DeadTreeFrom = 11;'
+old = 'Stamp(part, middle, StandingRow,'
+new = 'Stamp(part, middle + 1, StandingRow,'
 
 [[break]]
 name = "the mill stands on its hill, not in it"
@@ -258,8 +258,8 @@ new = 'StallHigh = 13;'
 [[break]]
 name = "trees stand on both sides of the dead one"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
-old = 'new[] { 1, 22 })'
-new = 'new[] { 1 })'
+old = 'new[] { middle - 9, middle + 12 })'
+new = 'new[] { middle - 9 })'
 
 [[break]]
 name = "trees of the dark wood are not side by side"

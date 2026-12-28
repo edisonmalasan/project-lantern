@@ -18,8 +18,8 @@ new = 'new[] { whitewood, dunes }'
 [[break]]
 name = "the shafts are mirrored too"
 file = "game/Assets/Lantern/Rules/Making/SideLayout.cs"
-old = 'WorldWidth - shaft - ShaftWidth'
-new = 'WorldWidth - shaft'
+old = 'width - shaft - ShaftWidth'
+new = 'width - shaft'
 
 [[break]]
 name = "every order of the Whitewood"

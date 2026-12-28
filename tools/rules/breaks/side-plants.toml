@@ -175,9 +175,9 @@ new = ''
 
 [[break]]
 name = 'the east land from its edge too'
-file = 'game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs'
-old = 'side.IsEast ? recipe.Width - 1 - i : i'
-new = 'side.IsEast ? recipe.Width - i : i'
+file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'
+old = 'side.IsEast ? outer - i : outer + i'
+new = 'side.IsEast ? outer + 1 - i : outer + i'
 
 [[break]]
 name = 'a picture is not free for a tree'

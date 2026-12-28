@@ -27,9 +27,7 @@ namespace Lantern.Rules
                 var drawn = new DrawnColumn[recipe.Width];
                 foreach ((_, SidePart part, SideDrawing drawing, int x, int i) in DrawnColumns(new[] { side }))
                     drawn[x] = new DrawnColumn { Part = part, Drawing = drawing, I = i };
-                // From the World's edge to the Meadow. Whatever is chosen from left to right in the one land is so in the other.
-                int[] columns = Enumerable.Range(recipe.SideGrows.Least, recipe.SideGrows.Most - recipe.SideGrows.Least + 1)
-                    .Select(i => side.IsEast ? recipe.Width - 1 - i : i).ToArray();
+                int[] columns = recipe.PlantingColumns(side).ToArray();
 
                 PlantTrees(chance, isWhitewood ? FindKind.Fir : FindKind.Cactus, columns, drawn);
                 PlantHerbs(chance, isWhitewood ? FindKind.FrostMint : FindKind.Saltwort, columns, drawn);

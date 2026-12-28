@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -55,8 +56,54 @@ namespace Lantern.Rules
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 
+        /// <summary>The ground and layouts for this Plan, in its orientation. No Small maker yet.</summary>
+        public static WorldRecipe SmallFor(SmallPlan plan)
+        {
+            WorldRecipe recipe = Larger;
+            recipe.Width = SmallPlaces.Width;
+            recipe.Height = SmallPlaces.Height;
+            recipe.Edge = SmallPlaces.Edge;
+            recipe.FlatRow = SmallPlaces.FlatRow;
+            recipe.SurfaceRows = new Amount(416, 426);
+            recipe.LayerBorderRows = recipe.SideLandsUnder = new Amount(293, 300);
+            recipe.BurrowRows = new Amount(411, 419);
+            recipe.StartColumn = plan.Start.X;
+            // Of the 40 level columns the start is the 21st, or the 20th when turned round.
+            int first = plan.Start.X - (plan.Mirrored ? 19 : 20);
+            recipe.StartFlat = new Amount(first, first + 39);
+            recipe.Crumb = plan.Crumb;
+            recipe.CrumbPocket = plan.CrumbPocket;
+            recipe.SunkCity = plan.Mirrored ? SmallPlaces.Mirrored(SmallPlaces.City) : SmallPlaces.City;
+            recipe.Areas = SmallPlaces.Bands.Where(band => band.Name != "Edge")
+                .Select(band => SmallArea(band, plan.Mirrored)).OrderBy(area => area.Columns.Least).ToArray();
+            // In Small the drawings end at the Meadow. There are no eight level columns after them.
+            recipe.SideGrows = new Amount(0, 185);
+            recipe.SideNearer = 91;
+            return recipe;
+        }
+
+        private static LandArea SmallArea(SmallBand band, bool mirrored)
+        {
+            Amount columns = mirrored ? new Amount(SmallPlaces.Width - 1 - band.To, SmallPlaces.Width - 1 - band.From)
+                : new Amount(band.From, band.To);
+            if (band.Name == "Long Meadow")
+                return new LandArea(columns, BlockKind.MeadowSoil, 407);
+            // The side lands start as stone, until their own ground is laid over it.
+            return new LandArea(columns, BlockKind.Stone, band.Name == "Whitewood" || band.Name == "Singing Dunes" ? 293 : 0);
+        }
+
+        /// <summary>From the outer end of this side towards the Meadow, in the order of planting.</summary>
+        public IEnumerable<int> PlantingColumns(SideLayout side)
+        {
+            int outer = side.IsEast ? Width - 1 : 0;
+            if (Width == SmallPlaces.Width)
+                outer = side.IsEast ? side.Parts.Last().Right : side.Parts.First().X;
+            for (int i = SideGrows.Least; i <= SideGrows.Most; i++)
+                yield return side.IsEast ? outer - i : outer + i;
+        }
+
         /// <summary>
-        /// The lands from west to east, as for a World with its Belfry to the right. None in the first World, which has
+        /// The lands from west to east. None in the first World, which has
         /// its own steps and its own checks.
         /// </summary>
         public LandArea[] Areas = System.Array.Empty<LandArea>();
@@ -194,7 +241,7 @@ namespace Lantern.Rules
         public Amount MeadowTreeHeight = new Amount(5, 8), MeadowTreesApart = new Amount(3, 4), OaksApart = new Amount(7, 9);
         public int TreeCells = 177;
         /// <summary>
-        /// Of a side land, counted from the World's edge: where something may grow, from which column on it is the half nearer
+        /// Counted from the World's edge (in Small, from the outermost drawn column): where something may grow, from which column on it is the half nearer
         /// to the Meadow, and how many columns from one to the next.
         /// </summary>
         public Amount SideGrows = new Amount(14, 207), FirHeight = new Amount(6, 12), PalmHeight = new Amount(6, 9);

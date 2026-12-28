@@ -82,7 +82,7 @@ namespace Lantern.Rules
         /// <summary>The leftmost column of the shaft of each of its two ways down.</summary>
         public IReadOnlyList<int> Shafts { get; }
 
-        private SideLayout(SideLand land, bool isEast, IReadOnlyList<SidePart> parts, IReadOnlyList<int> shafts)
+        internal SideLayout(SideLand land, bool isEast, IReadOnlyList<SidePart> parts, IReadOnlyList<int> shafts)
         {
             Land = land;
             IsEast = isEast;
@@ -102,9 +102,9 @@ namespace Lantern.Rules
 
         public override string ToString() => $"{Land}: {string.Join(", ", Parts)}, shafts {string.Join(" ", Shafts)}";
 
-        private SideLayout Mirrored() => new SideLayout(Land, !IsEast,
-            Parts.Reverse().Select(part => new SidePart(part.Kind, WorldWidth - part.X - part.Width, part.Width, part.Form, !part.Flipped)).ToArray(),
-            Shafts.Reverse().Select(shaft => WorldWidth - shaft - ShaftWidth).ToArray());
+        internal SideLayout Mirrored(int width = WorldWidth) => new SideLayout(Land, !IsEast,
+            Parts.Reverse().Select(part => new SidePart(part.Kind, width - part.X - part.Width, part.Width, part.Form, !part.Flipped)).ToArray(),
+            Shafts.Reverse().Select(shaft => width - shaft - ShaftWidth).ToArray());
 
         private static int WidthOf(SideKind kind) => kind switch
         {

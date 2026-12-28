@@ -17,7 +17,7 @@ namespace Lantern.Rules
             foreach (SideLayout side in sides)
             {
                 bool isWhitewood = side.Land == SideLand.Whitewood;
-                LandArea area = recipe.Areas[side.IsEast ? recipe.Areas.Length - 1 : 0];
+                LandArea area = Array.Find(recipe.Areas, land => land.Columns.Contains(side.Parts[0].X));
                 BlockKind ground = isWhitewood ? BlockKind.FrozenSoil : BlockKind.Sandstone;
                 LayGround(lines, side.IsEast, area, under, ground, isWhitewood ? BlockKind.Snow : BlockKind.Sand,
                     isWhitewood ? recipe.SnowDeep : recipe.SandDeep, isWhitewood ? WallKind.FrozenSoil : WallKind.Sandstone);
