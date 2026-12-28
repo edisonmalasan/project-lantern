@@ -7,8 +7,6 @@ namespace Lantern.Tests.Rules
     // Slice 2 of docs/sandbox/ticket-ask-crumb.md (#100): Host and Guests recording whom each player has met.
     public sealed partial class WorldMessagesTests
     {
-        private const byte TellsCharacter = 74;
-
         [Test]
         public void OnlyThoseWhoTookPartMeetAMobAndNotWhoStoodNearOrJoinedLate([Values] bool hostPlays)
         {
