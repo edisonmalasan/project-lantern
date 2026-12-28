@@ -36,7 +36,7 @@ namespace Lantern.Rules
         /// For WorldHost.GivePrize, at each win. A new weapon of his is one more in this list: two that a character does not
         /// have are drawn from it.
         /// </summary>
-        public static readonly BossPrize Prize = new BossPrize(new Stack(ItemKind.BellBronze, 24),
+        public static readonly BossPrize Prize = new BossPrize(Number, new Stack(ItemKind.BellBronze, 24),
             new[] { ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.BellPull, ItemKind.UnderGlass }, remembered: ItemKind.Reel);
 
         public static int HealthFor(int players) => Boss.HealthFor(Health, players);
