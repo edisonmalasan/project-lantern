@@ -128,7 +128,7 @@ namespace Lantern.Rules
                     {
                         bossParts.Remove(state.Boss);
                         if (state.Boss == NobodyHome.Number)
-                            StandUp();
+                            EndHouseOrder();
                     }
                     return true;
                 }
@@ -145,12 +145,14 @@ namespace Lantern.Rules
                     if (boss == NobodyHome.Number && attack.Move > (int)NobodyMove.Tilt)
                         throw new InvalidDataException("Unknown house order.");
                     attacks.Remove(boss);
+                    if (boss == NobodyHome.Number)
+                        EndHouseOrder();
                     // The Host's own player has no Ground to wait for.
                     if (!bosses.TryGetValue(boss, out BossState there) || Ground?.Has(there.Place) == false)
                         return true;
                     attacks[boss] = attack;
                     if (boss == NobodyHome.Number)
-                        IsSitting = attack.Move == (int)NobodyMove.Calm && attack.Target == Player;
+                        BeginHouseOrder(there, attack);
                     BossAttacks?.Invoke(boss, attack);
                     return true;
                 }
@@ -161,7 +163,7 @@ namespace Lantern.Rules
                     {
                         attacks.Remove(boss);
                         if (boss == NobodyHome.Number)
-                            StandUp();
+                            EndHouseOrder();
                         BossAttackOver?.Invoke(boss, attack);
                     }
                     return true;

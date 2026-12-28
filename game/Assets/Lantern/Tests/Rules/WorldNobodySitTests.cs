@@ -80,7 +80,11 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Chairs(), wick = pcs.Single(p => p.Player == 2);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Sit(At(10, 0), 0, reed.Body)));
-            objects.Remove(objects[At(10, 0)]);
+            Spot floor = At(10, -1);
+            Block was = truth[floor];
+            truth[floor] = default;
+            objects.LetGo(floor, loose);
+            truth[floor] = was;
             Furniture(ItemKind.Chair, 10);
             Fight(2);
             Assert.AreEqual(Refusal.NotYet, Asked(wick, wick.Guest.Sit(At(10, 0), 0, wick.Body)));
