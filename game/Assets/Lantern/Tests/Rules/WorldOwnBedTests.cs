@@ -12,7 +12,8 @@ namespace Lantern.Tests.Rules
         private Spot BedAt(int x, ObjectKind kind = ObjectKind.Bed)
         {
             var spot = new Spot(x, Ground);
-            objects.Put(new WorldObject(kind, spot));
+            // A player's own: it falls when its ground goes, as one of the World's does not.
+            objects.Put(kind == ObjectKind.Bed ? new WorldObject(new Thing(ItemKind.Bed), spot) : new WorldObject(kind, spot));
             return spot;
         }
 
