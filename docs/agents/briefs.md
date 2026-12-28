@@ -1,56 +1,56 @@
 # Briefs: ready to send in queue order
 
-Kept by the **Assistant Producer** with [roster.md](roster.md). Finished briefs `2a` (`docs/art-side-lands`) and `m` (`docs/names-step-3`) are removed; `1a` (`feat/shop-live-crumb`) stays until merged. Every brief stands alone, is at most 25 lines, uses **0 extra helpers**, and follows the Producer's rule: **report to the Producer only**.
+Kept by the **Assistant Producer** with [roster.md](roster.md). Finished/queued briefs (`1a`, `1b`, `2R`, `U1`, `2b`) are removed. Holds one ready, unblocked Step-1–3 brief for each of the five idle roles (no Unity, 0 helpers, decision 76: no step-4 tickets), plus Sound Composer's two briefs for `2026-12-30`. Every brief stands alone, is at most 25 lines, and follows the Producer's rule: **report to the Producer only**.
 
-## 1a. Gameplay Programmer (in work — remove once merged): `#94` slice 5, live Crumb shop seam
+## U2. UI/UX Designer: sync `screens-two.md` with `2R` Night of Lost Things
 
-- **Priority:** In work on `feat/shop-live-crumb` (`3fa0e981`) — **closes whole ticket `#94`**. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `feat/shop-live-crumb` from `origin/next-playtest` (`503415a4`).
-- **Sources:** [ticket-shop.md](../sandbox/ticket-shop.md) (§7 "Who decides", "Slice 5: live Crumb"), [night-stall.md](../sandbox/night-stall.md), `game/Assets/Lantern/Rules/Shops.cs`, `Residents.cs`, [numbers.md](numbers.md).
-- **Build:** connect `Shop` to live Crumb (`Resident` room or night-stall position and presence; `TooFar`/`ShopShut` when Crumb walks away, is sent home, or night stall closes; close open counters cleanly when Crumb moves out of reach). Cover Host, Guest, reload and simultaneous move/trade. Add planted mistakes to `shop.toml`.
-- **Numbers:** reuse `Shop = 57`, `Counter = 135`, `Resident = 136`, `Messages.Version` 56; for any new number **ask the Producer** (next free `Messages.Version` is **60**).
-- **Do not do:** no dish of the day (slice 6, step 4), no Unity/screen code, no changes to `feat/unity-world`.
-- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run id and open items), then end your turn.
-
-## 1b. Gameplay or Item Programmer: `#93` slice 6, Nobody Home Fetch and Sit
-
-- **Priority:** Ready once `feat/nobody-furnish` (`8a2da6c1`, count `52225564239`) merges (~30 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `feat/nobody-fetch-sit` from `origin/next-playtest` (after `feat/nobody-furnish` merges).
-- **Sources:** [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md) (§6 "Fetch and the chair", "Host, Guests and saves"), [crooked-house.md](../sandbox/crooked-house.md#when-the-door-shuts), [numbers.md](numbers.md).
-- **Build:** tests first, then implement Nobody Home's Fetch cycle and chair `Sit` action (Host-authoritative seat claim, Guest `Sit` request, simultaneous two-player Sit race, knock-off on hit/Gust/leave, Boss Part updates and save/load safety). Add all §6 planted mistakes to the Nobody Home list.
-- **Numbers:** use reserved request **`Sit = 63`**, `NobodyPart` **15+**, and `Messages.Version` **58** (after `57` `feat/cactus-pricks`, [numbers.md](numbers.md)).
-- **Do not do:** no house conversion / House furniture / Latchkey (slices 7–8), no Unity/screen code.
-- **Reviewed by:** Lead Programmer or Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run id and open items), then end your turn.
-
-## 2R. Game Designer: ticket spec for `2R` The Night of Lost Things
-
-- **Priority:** Unblocked now (Game Designer is free) — fills the only missing Step-2 rules spec (`2R` has no ticket file or GitHub issue and blocks `2S`, `3T`, `3M`, `3E`), ~25 min. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/ticket-night-of-lost-things` from `origin/next-playtest` (docs only, `[skip ci]`).
-- **Sources:** [step-2.md](../sandbox/step-2.md) (row `2R`), [events-and-places.md](../sandbox/events-and-places.md), [night-stall.md](../sandbox/night-stall.md), [ticket-boot.md](../sandbox/ticket-boot.md), [words-step-2.md](../sandbox/words-step-2.md), [screens-two.md](../sandbox/screens-two.md), [numbers.md](numbers.md).
-- **Build:** write `docs/sandbox/ticket-night-of-lost-things.md` matching `ticket-shop.md` / `ticket-postman.md`: exact rules for starting/ending the Night, twin pair spawning & pairing, calm vs cross transitions, Cross Boot & ticket rewards (matching `ticket-boot.md` §`2S-4`), Host/Guest wire & save fields (propose any needed numbers without claiming them), slice-by-slice build plan, and planted-mistake list.
-- **Do not do:** do not edit `docs/design.md`, `docs/STATE.md` or C# code; no step-4 features.
-- **Reviewed by:** Producer (and Lead Programmer for Host/wire checks).
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit, open questions), then end your turn.
-
-## U1. UI/UX Designer: finish `wip/screens-three-final-words`
-
-- **Priority:** Unblocked now (resumed at `13:20`) — finishes the saved Step-3 wireframe wording sync & PNG re-renders (~20 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/screens-three-final-words` from `origin/wip/screens-three-final-words` (`b83a0569`), updated with `origin/next-playtest` (`503415a4`) (docs/pictures only, `[skip ci]`).
-- **Sources:** [words-step-3.md](../sandbox/words-step-3.md) (including merged Brewing Shelf keys `925b946f`), [screens-three.md](../sandbox/screens-three.md), `docs/sandbox/look/step-3/*.mjs`, `tools/screens_check.py`.
-- **Build:** finish replacing remaining draft strings in `docs/sandbox/screens-three.md` and `docs/sandbox/look/step-3/*.mjs` with final `words-step-3.md` strings, re-render only the affected Step-3 PNGs, confirm box fit at 1280 × 720 and 1920 × 1080, OKLab ≥ 8 vs danger colours, and `tools/screens_check.py` 0 faults.
-- **Do not do:** no layout redesigns, no rule changes, no Step-4 screens, no edits to `docs/design.md`.
-- **Reviewed by:** Producer (and Game Designer / Writer if needed).
+- **Priority:** Unblocked now (free `14:17`), ~20 min. **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `docs/screens-two-night` from `origin/next-playtest` (`6cfa9a89`, docs/pictures only, `[skip ci]`).
+- **Sources:** [screens-two.md](../sandbox/screens-two.md#the-plain-event-bar-the-night-of-lost-things-step-2) (`L141–169`), [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md) (`L294–307`), [words-step-2.md](../sandbox/words-step-2.md) (16 new `2R` keys merged in `e52ecc89`), [night-stall.md](../sandbox/night-stall.md).
+- **Build:** update `docs/sandbox/screens-two.md` (`L141–169`) so the Step-2 plain Event bar & Night Stall layout binds every settled `2R` (`#98`) notice and refusal — including `WaitBoss` (`night.wait_boss`), `night.start_here`/`night.start_left`, `night.pairs_reached`/`night.pairs_all`, `shop.tickets_own(.one)`, `refuse.tickets`, `refuse.stall_gone`, `refuse.sell_ticket`, `refuse.twin_held`, `shop.soon`, `item.claim_ticket`, `for.stall_takes`, `for.pairs`, `night.wait_floor`/`night.wait_built`, `refuse.protected.stall`. Verify line lengths at 1280 × 720 & 1920 × 1080 and `tools/screens_check.py` (if applicable) passes.
+- **Do not do:** no Step-3/4 screens, no edits to `docs/design.md` or `words-step-2.md`.
+- **Reviewed by:** Producer.
 - **Standing rules:** no Unity, no `dotnet` on this PC; docs/pictures only with `[skip ci]`; never `git fetch --depth`; no subagents; no background server left running; push every small step; do not merge; **report to the Producer only** (branch, commit and check results), then end your turn.
 
-## 2b. Art Director (in work): Step-2 bosses and Step-3 traps art brief
+## A1. Art Director: review `bag-icons-2.md` and write Step-2 NPC/Event art brief
 
-- **Priority:** In work — gives Artist & painter approved part-cut & warning specs for `#93`, `#74` and `3C.3–6`. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/art-bosses-traps` from `origin/next-playtest` (docs only, `[skip ci]`).
-- **Sources:** [traps.md](../design-system/traps.md), [living-world.md](../sandbox/living-world.md#6-traps), [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md), [creatures-meadow.md](../sandbox/creatures-meadow.md), [painted.md](../design-system/painted.md), [style.md](../design-system/style.md).
-- **Build:** write `docs/design-system/painted-bosses-and-traps.md` specifying silhouettes, warning-colour rules (OKLab ≥ 8 vs Slam/Sweep/Toll/Snare), pivots and BC7 part-cut lists for Nobody Home (`#93`), Great-Uncle Gulp (`#74`), and the 4 remaining Step-3 trap families (`Spring plate`, `Hour weight`, `Steam valve`, `Popper mine`).
-- **Do not do:** no copying into `game/Assets/Lantern/Resources/`, no edits to `docs/design.md`.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and open questions), then end your turn.
+- **Priority:** Unblocked now (free `14:02`), ~25 min. **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `docs/art-bag2-and-npcs` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
+- **Sources:** [bag-icons-2.md](../design-system/bag-icons-2.md) (`L1–23`, `pictures/bag-icons-2-compare.png`, `art/first-world/bag-icons-2.png`), [step-2.md](../sandbox/step-2.md) (`L104, 111, 113`), [ticket-postman.md](../sandbox/ticket-postman.md), [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md), [ticket-peg.md](../sandbox/ticket-peg.md), [style.md](../design-system/style.md), [painted.md](../design-system/painted.md).
+- **Build:** (1) inspect `bag-icons-2-compare.png` & `bag-icons-2.png` (14 icons for `#95`, `#91`, `#74`) at 44 px, 32 px & greyscale against `style.md` (OKLab ≥ 8 vs danger tokens) and append an Art Director verdict (PASS or ranked mends) to `docs/design-system/bag-icons-2.md`; (2) write `docs/design-system/painted-step-2-npcs.md` giving silhouettes, palettes, warning-colour rules & BC7 cut lists for `#96` Lost Postman (Postman + flying letter), `#98` Night of Lost Things (Cross Boot, Cross Umbrella, calm twin pairs, Night Stall) and `#99` Peg (character + Timber furniture).
+- **Do not do:** no raster painting, no copying into `game/Assets/Lantern/Resources/`, no edits to `docs/design.md`.
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and verdict), then end your turn.
+
+## G1. Game Designer: review `2I` Ask Crumb ticket
+
+- **Priority:** Unblocked now (free `13:30`) — clears the last unreviewed Step-2 ticket spec so `2I` can open as a GitHub issue (~20 min). **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `docs/review-ask-crumb` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
+- **Sources:** [ticket-ask-crumb.md](../sandbox/ticket-ask-crumb.md) (`L3, 7, 13`, 14 `(W)` Writer choices), [step-2.md](../sandbox/step-2.md), [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md), [ticket-peg.md](../sandbox/ticket-peg.md), [lands-table.md](../sandbox/lands-table.md) (`#81` birch cut), [numbers.md](numbers.md) (`Advice = 137`, `Messages.Version` next free `65`).
+- **Build:** review all 14 `(W)` rules and the UI/UX additions in `docs/sandbox/ticket-ask-crumb.md`, decide each (keep or change), update stale "Needs" table rows (slices of `2F`/`2G`/`2H` are now merged, `2R` is `#98`, `2J` is `#99`, birch is cut from `#81`), confirm `Advice = 137` fits cleanly, and remove *"Not reviewed yet"* once settled.
+- **Do not do:** do not edit `docs/design.md`, `docs/STATE.md` or start Step-4 tickets (decision 76).
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and decisions), then end your turn.
+
+## W1. Writer Designer: Hammer shape words for `2D`
+
+- **Priority:** Unblocked now (free `13:37`) — closes the last open Step-2 wording row (`words-step-2.md:830`) now that `2D` (`BlockShape`) is merged (~10 min). **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `docs/words-hammer-shapes` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
+- **Sources:** [words-step-2.md](../sandbox/words-step-2.md) (`L32, 830`), [words-step-1.md](../sandbox/words-step-1.md) (`L545`), `game/Assets/Lantern/Rules/Block.cs` (`L65–95`, `BlockShape` values).
+- **Build:** add the final Step-2 `item.hammer.card` text and concise player-facing shape names/help lines for every `BlockShape` in `Block.cs:65–95` (Full, Half, floor slopes, ceiling slopes, Platform) in `docs/sandbox/words-step-2.md`, check width fit, and remove `Hammer shapes | 2D` from `## 7. What is still open`.
+- **Do not do:** no Step-4 words, no edits to `docs/design.md` or C# code.
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and keys added), then end your turn.
+
+## D1. Game Director: review `2R` Night of Lost Things
+
+- **Priority:** Unblocked now (free `13:27`) — `2J` (`ticket-peg.md:413`) and `2I` (`ticket-ask-crumb.md:11`) had Game Director reviews; newly merged `2R` (`#98`) has not (~20 min). **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `docs/review-night-pacing` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
+- **Sources:** [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md) (`L5–9, 122, 294–307`), [events-and-places.md](../sandbox/events-and-places.md), [night-stall.md](../sandbox/night-stall.md), [words-step-2.md](../sandbox/words-step-2.md) (`2R` keys).
+- **Build:** review `docs/sandbox/ticket-night-of-lost-things.md` for pacing, readability and multiplayer feel: calm-vs-cross warning clarity, 1-player vs 4-player pair targets & ticket fairness, dead air or sudden overwhelm, and boss-vs-Night handoff (`WaitBoss`). Append a short PASS or ranked MEND section to the ticket (do not reopen settled Producer decisions at `L294–307` unless you find a real player-facing fault).
+- **Do not do:** no Step-4 features, no edits to `docs/design.md` or C# code.
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and verdict), then end your turn.
 
 ## 3a. Sound Composer (Next 1, `2026-12-30`): cut Step-3 trap and Forge-3 clips
 
@@ -59,7 +59,7 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Finished briefs 
 - **Sources:** [sounds/first-world.md](../sounds/first-world.md) (format & JSON schema), [sound-direction.md](../sound-direction.md) (file 7 PASS & rule-1 6 dB trap-act dip proof), `tools/compose_world_sounds.py`, `docs/sounds/first-world.json`.
 - **Build:** cut all 20 approved file-7 sounds (`pin-organ-*`, `trip-thread-touched`, `spring-plate-*`, `hour-weight-*`, `steam-valve-*`, `popper-mine-*`, `forge-grows`, `iron-bar-done`) into game-level mono 16-bit 22,050 Hz `.wav` clips in `docs/sounds/step-3-traps/` with a machine-checked `docs/sounds/step-3-traps.json` & `docs/sounds/step-3-traps.md`. Also run the `warnings_over` 6 dB trap-act dip proof over Bell music requested at `sound-direction.md:555` and record the measured numbers.
 - **Do not do:** do not copy into `game/Assets/Lantern/Resources/Audio/` before the user listens; do not exceed Git LFS/listening budget; no C# edits.
-- **Reviewed by:** Producer (or Game Director once resumed).
+- **Reviewed by:** Producer (or Game Director).
 - **Standing rules:** no Unity, no `dotnet` on this PC; sound/docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, byte total and measured marks), then end your turn.
 
 ## 3b. Sound Composer (Next 2, `2026-12-30`): Step-2 home, shop and boss sounds
@@ -69,5 +69,5 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Finished briefs 
 - **Sources:** [sounds/first-world.md](../sounds/first-world.md#not-here), [sound-direction.md](../sound-direction.md), [sounds/README.md](../sounds/README.md), [ticket-shop.md](../sandbox/ticket-shop.md), [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md), `tools/compose_world_sounds.py`.
 - **Build:** synthesize & measure `docs/sounds/8-step-2-home.wav` (and add §8 to `docs/sounds/README.md`, keeping the 5 top questions unchanged): doors (open/shut), chest (open/shut), potions (drink), Crumb's buried knock & shop (buy/sell/swap/coin), paint stroke, Nobody Home (shutter slam, Cough, Gust), and `mob-near`. Verify ≥ 7 dB separation from warnings/hurt/Rarity and zero clipping in dense mixes.
 - **Do not do:** do not copy into `game/Assets/Lantern/Resources/Audio/` before the user listens; no C# edits; no music yet.
-- **Reviewed by:** Producer (or Game Director once resumed).
+- **Reviewed by:** Producer (or Game Director).
 - **Standing rules:** no Unity, no `dotnet` on this PC; sound/docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, listening file size and measurements), then end your turn.
