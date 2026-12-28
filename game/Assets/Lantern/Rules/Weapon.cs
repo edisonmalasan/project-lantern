@@ -155,6 +155,7 @@ namespace Lantern.Rules
 
         public WeaponClass Class => Style switch
         {
+            HandStyle.Throw when Kind == ItemKind.ThighBone => WeaponClass.Steel,
             HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
             HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark,
             HandStyle.Baton => WeaponClass.Flock,
@@ -293,6 +294,9 @@ namespace Lantern.Rules
         public static readonly Weapon SnowRoller = new Weapon(ItemKind.SnowRoller, HandStyle.Roll, 0.12, 0, 0.88,
             new Power(14, 16f, 8f, 2f, 0f, fastest: 30f));
 
+        public static readonly Weapon ThighBone = new Weapon(ItemKind.ThighBone, HandStyle.Throw, 0.1, 0, 0.56,
+            new Power(23, 9f, 16f, 2f));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -318,6 +322,7 @@ namespace Lantern.Rules
             ItemKind.UnderGlass => UnderGlass,
             ItemKind.Icicle => Icicle,
             ItemKind.SnowRoller => SnowRoller,
+            ItemKind.ThighBone => ThighBone,
             _ => null
         };
 

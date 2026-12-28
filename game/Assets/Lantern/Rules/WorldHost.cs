@@ -370,6 +370,7 @@ namespace Lantern.Rules
             helperTrails.Remove(player);
             ForgetLoads(player);
             LetGoOfTakenBy(player);
+            RemoveBonesOf(player);
             RemoveRollersOf(player);
             if (guest.Who == null)
                 return;
@@ -450,6 +451,7 @@ namespace Lantern.Rules
             TendSand();
             TendSpins();
             TendTaken();
+            StepBones();
             TendJars(passed);
             StepHelpers(passed);
             StepUncles();

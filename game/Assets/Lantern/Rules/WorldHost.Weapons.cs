@@ -106,6 +106,8 @@ namespace Lantern.Rules
             }));
             if (accepted.IsBig)
                 ThrowLight(asked, accepted);
+            if (accepted.Weapon == ItemKind.ThighBone)
+                SendBone(accepted);
             if (accepted.Weapon == ItemKind.SnowRoller)
                 SendsRoller(accepted);
             // A hook is kept with the use from now on.
@@ -134,12 +136,14 @@ namespace Lantern.Rules
                 writer.Write(asked.Player);
                 writer.Write(use);
             }));
+            RemoveBone((asked.Player, use));
             RemoveRollerOf(asked.Player, use);
         }
 
         private void Hits(Asked asked, WeaponHit[] hits)
         {
             // One after the other, for the first may beat what the second is on.
+            OrderBoneHits(asked, hits);
             var answers = new HitAnswer[hits.Length];
             for (int i = 0; i < hits.Length; i++)
                 answers[i] = asked.IsTooFast ? new HitAnswer(HitRefusal.TooOften) : Strike(asked, hits[i]);
@@ -256,7 +260,10 @@ namespace Lantern.Rules
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
                 return new HitAnswer(HitRefusal.NothingThere);
-            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
+            bool bone = own?.Weapon == ItemKind.ThighBone;
+            bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
+            HitAnswer answer = bone ? BoneHit(asked, hit, room, EnemyOf(target))
+                : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)
@@ -294,6 +301,8 @@ namespace Lantern.Rules
                 LandsJar(body, asked.Player);
             if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
+            if (bone && damage > 0 && asked.Guest.Stands)
+                answer = AfterBoneHit(asked, hit, damage, small, newBody || ranApart);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -523,6 +532,7 @@ namespace Lantern.Rules
             guest.Send(AboutPorchLights());
             guest.Send(AboutBossFires());
             guest.Send(AboutJars());
+            TellAllBones(guest);
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
@@ -584,10 +594,10 @@ namespace Lantern.Rules
             writer.Write(box.TuneFrom.Value);
         });
 
-        private void TellOpened(HitTarget target) => TellEverybody(Messages.Write(MessageKind.Opened, writer =>
+        private void TellOpened(HitTarget target, double? duration = null) => TellEverybody(Messages.Write(MessageKind.Opened, writer =>
         {
             Messages.Write(writer, target);
-            writer.Write(clock + (target.IsBoss ? OpenDoors.BossOpen : OpenDoors.Open));
+            writer.Write(clock + (duration ?? (target.IsBoss ? OpenDoors.BossOpen : OpenDoors.Open)));
         }));
 
         private void TellOthers(Guest than, byte[] message)

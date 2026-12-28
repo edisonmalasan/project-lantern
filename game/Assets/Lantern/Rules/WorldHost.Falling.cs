@@ -47,6 +47,7 @@ namespace Lantern.Rules
                 Weapons.StartAgain(player);
                 jars.Forget(player);
                 RemoveRollersOf(player);
+                RemoveBonesOf(player);
                 // Their uses may be counted from the start again.
                 guests[player].LastCast = LifeNow.NoCast;
             }
