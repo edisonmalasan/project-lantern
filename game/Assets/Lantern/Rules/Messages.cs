@@ -76,6 +76,7 @@ namespace Lantern.Rules
         // With 63 the row is full: 64 is the Host's Welcome.
         CrossLine = 200,
         SwingHand = 201,
+        BuyStall = 202,
         CastConker = 203,
 
         // From the Host.

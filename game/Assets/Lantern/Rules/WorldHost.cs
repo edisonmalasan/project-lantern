@@ -841,6 +841,11 @@ namespace Lantern.Rules
                     bool open = PackedRecord.ReadYesOrNo(r);
                     return asked => UseObject(asked, ObjectRequest.UseDoor(asked.Number, spot, asked.There.X, asked.There.Y, open));
                 }
+                case MessageKind.BuyStall:
+                {
+                    ItemKind wanted = Item.Of((ItemKind)r.ReadUInt16()).Kind;
+                    return asked => BuyStall(asked, wanted);
+                }
                 case MessageKind.WatchDoor:
                 {
                     Spot spot = Messages.ReadSpot(r);
