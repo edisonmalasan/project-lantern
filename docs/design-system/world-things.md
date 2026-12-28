@@ -45,7 +45,9 @@ Not drawn again. The dummy, the bell and the lamp post stand at the right end of
 
 `node docs/design-system/tools/world-things.mjs check` (about 20 s, no Unity) says whether sheet, list and picture are up to date, whether everything stands on the floor and nothing is cut off, whether the boat is level at 3 Blocks with room below, and whether the hook is where the rules have it with 0.4 Blocks of air round it. It keeps all paint at least 8 from the four danger colours in Bright, Dim, lamplight and one-third light (nearest: 10.03) and the outlines of the small things at least 25% apart (nearest: the two signposts, 28.9%).
 
-## Art Director's verdict
+The apple crown shares a single lower shadow. Only three upper-left sprays catch the two lightest greens, with three pale tips apiece. The leaf changes preserve the original silhouette and 0.46 Blocks of clearance around the hook.
+
+## Art Director's verdict before the leaf change
 
 **MEND the apple crown only.** In Bright and lamplight every clump gets its own spray of yellow leaves. The band across the fork catches my eye before the apples. Beside [the Meadow oak](pictures/meadow-together-day.png) it looks like a wreath. Use [the near oak's light](style.md) here too.
 

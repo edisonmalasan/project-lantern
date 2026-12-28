@@ -35,7 +35,7 @@ export class Thing extends Cell {
     };
     for (const d of this.back) over(box(d, 8), { svg: L(d, INK, 7) + G(L(d, INK, 6), 'translate(1 1.6)') });
     for (const p of this.front) {
-      if (p.list) { const all = p.list.map(v => v[0]).join(''); over(box(all, 8), { svg: p.list.map(([d]) => L(d, INK, p.ink)).join('') }, { svg: p.list.map(([d, c]) => P(d, c)).join('') }); continue; }
+      if (p.list) { const all = p.list.map(v => v[0]).join(''); over(box(all, 8), { svg: p.list.map(([d,,ink = INK]) => L(d, ink, p.ink)).join('') }, { svg: p.list.map(([d, c]) => P(d, c)).join('') }); continue; }
       if (p.svg) { const d = [...p.svg.matchAll(/ d="([^"]+)"/g)].map(m => m[1]).join(''); over(d && !p.svg.includes('transform') ? box(d, 12) : [0, 0, W, H], { svg: p.svg }); continue; }
       const base = P(p.d, p.mid);
       over(box(p.edge, 8), { svg: L(p.edge, INK, p.ink) }, { svg: base }, ...p.marks.length ? [{ svg: p.marks.map(([m, c]) => P(m, c)).join(''), only: base }] : []);
@@ -89,24 +89,38 @@ function boat() {
 // ---------------------------------------------------------------- The apple tree
 // The hook hangs in the open fork between its two halves: its middle is 6.5 Blocks above the ground, right over the trunk.
 const TW = 800, TH = 1240, TX = 400, HOOK = TH - 6.5 * 160;
-/** Broad round leaves. All heaps of a crown share their dark, then their middle, then their light, so that they are one crown and no row of balls. */
+/** Keep all four layers of the original silhouette. The inner leaves share
+ * one shadow across the fork. Only the outside edge needs ink down there. */
 function crown(c, heaps) {
   for (const [tone, n, out, dx, dy] of [[0, .3, 1, 6, 14], [1, .24, .84, -2, -4], [2, .11, .66, -14, -20], [3, .04, .5, -26, -34]]) {
     const list = [];
     for (const [x, y, a, b] of heaps) {
       const A = a * out, B = b * out, X = x + dx, Y = y + dy, many = Math.round((a + b) / 2 * n);
       // The heart of a heap is full; only its rim shows single leaves.
-      if (tone < 2) list.push([`M${f(X - A * .88)} ${f(Y)}A${f(A * .88)} ${f(B * .88)} 0 1 1 ${f(X + A * .88)} ${f(Y)}A${f(A * .88)} ${f(B * .88)} 0 1 1 ${f(X - A * .88)} ${f(Y)}Z`, LEAF[tone]]);
+      const paint = (d, u, v) => {
+        const shadow = v > 420 + 24 * Math.sin(u / 48) - .055 * (u - 400);
+        list.push([d, LEAF[tone && !shadow ? 1 : 0], tone && shadow ? LEAF[0] : INK]);
+      };
+      if (tone < 2) paint(`M${f(X - A * .88)} ${f(Y)}A${f(A * .88)} ${f(B * .88)} 0 1 1 ${f(X + A * .88)} ${f(Y)}A${f(A * .88)} ${f(B * .88)} 0 1 1 ${f(X - A * .88)} ${f(Y)}Z`, X, Y);
       for (let i = 0; i < many; i++) {
         const t = (i + r(-.4, .4)) / many * Math.PI * 2, q = tone < 2 ? r(.82, 1.06) : Math.sqrt(rnd()), px = X + Math.cos(t) * A * q, py = Y + Math.sin(t) * B * q;
         // They point outwards and hang a little.
         const turn = Math.atan2(Math.sin(t) * .8 + .5, Math.cos(t)) + r(-.6, .6), l = r(30, 42), w = r(10, 14), u = Math.cos(turn), v = Math.sin(turn), at = (g, h) => `${f(px + g * u - h * v)} ${f(py + g * v + h * u)}`;
-        list.push([`M${at(-l * .5, 0)}Q${at(-l * .3, -w)} ${at(l * .12, -w * .9)}Q${at(l * .45, -w * .6)} ${at(l * .62, 0)}Q${at(l * .4, w * .7)} ${at(l * .1, w * .95)}Q${at(-l * .3, w)} ${at(-l * .5, 0)}Z`, LEAF[tone]]);
+        paint(`M${at(-l * .5, 0)}Q${at(-l * .3, -w)} ${at(l * .12, -w * .9)}Q${at(l * .45, -w * .6)} ${at(l * .62, 0)}Q${at(l * .4, w * .7)} ${at(l * .1, w * .95)}Q${at(-l * .3, w)} ${at(-l * .5, 0)}Z`, px, py);
       }
     }
     c.many(list, [8, 3.4, .01, .01][tone]);
   }
   return c;
+}
+// One spray lit from above left. Lengths are measured tip to tip in the sheet.
+function spray(c, x, y, leaves, tips) {
+  const leaf = ([dx,dy,angle,length], colour) => {
+    const a = angle * Math.PI / 180, u = Math.cos(a), v = Math.sin(a);
+    const pt = (l,w) => `${f(x+dx+length*(l*u-w*v))} ${f(y+dy+length*(l*v+w*u))}`;
+    return [`M${pt(-.5,0)}Q${pt(-.12,-.52)} ${pt(.5,0)}Q${pt(.08,.46)} ${pt(-.5,0)}Z`, colour];
+  };
+  c.many([...leaves.map(p=>leaf(p,LEAF[2])), ...tips.map(p=>leaf(p,LEAF[3]))], .01);
 }
 function tree() {
   const c = new Thing(TW, TH), up = v => TH - v * 160; seed = 4711;
@@ -132,6 +146,15 @@ function tree() {
   // One crown, wider on its left, with a window of sky for the hook.
   crown(c, [[132, 520, 84, 46], [250, 572, 82, 46], [560, 580, 90, 48], [672, 500, 84, 52], [112, 400, 72, 60], [226, 470, 112, 76], [330, 440, 100, 82], [462, 452, 104, 82], [590, 440, 104, 72], [178, 310, 96, 76], [250, 380, 78, 74], [566, 330, 76, 70], [652, 370, 78, 60], [226, 220, 74, 64], [580, 236, 72, 58]]);
   crown(c, [[262, 126, 84, 48], [524, 126, 78, 44], [340, 88, 66, 38]]);
+  spray(c, 180, 300,
+    [[-46,5,-27,40],[-26,18,-54,40],[-22,-11,38,45],[0,13,80,42],[14,-5,-33,34],[31,12,30,42],[52,-13,-25,30]],
+    [[-36,-13,20,27],[-10,-23,59,24],[-3,-2,-21,25]]);
+  spray(c, 260, 125,
+    [[-48,-6,-39,35],[-27,5,94,40],[-18,-20,39,39],[0,10,57,42],[19,-9,13,40],[41,1,50,30]],
+    [[-35,-21,-17,27],[-8,-9,62,25],[8,-25,25,23]]);
+  spray(c, 340, 90,
+    [[-42,-3,-36,34],[-19,-16,-19,37],[-4,0,43,38],[18,-15,61,39],[32,6,24,28]],
+    [[-33,-16,-28,23],[-11,-29,9,28],[8,-21,58,26]]);
   c.cord('M400 158V176', 5, PALE[1]).cord('M388 160Q400 152 412 160', 4, PALE[0]);
   // The marks where its apples were: short stalks, nothing to take.
   for (const [x, y] of APPLES) c.line(`M${x} ${y - 34}Q${x + 3} ${y - 28} ${x} ${y - 21}`, 5).line(`M${x} ${y - 34}Q${x + 3} ${y - 28} ${x} ${y - 21}`, 2, BARK[2]);
