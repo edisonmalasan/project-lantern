@@ -40,7 +40,8 @@ namespace Lantern.Tests.Rules
                 ItemKind.ThreadWax, ItemKind.Fur, ItemKind.WhiteHide, ItemKind.Claw, ItemKind.SummerGem, ItemKind.Bandage,
                 ItemKind.ColdIronOre, ItemKind.FrostMint, ItemKind.Saltwort, ItemKind.Door, ItemKind.Bone, ItemKind.LongBone,
                 ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot,
-                ItemKind.ColdIronBar }),
+                ItemKind.ColdIronBar, ItemKind.HouseDoor, ItemKind.HouseTable, ItemKind.HouseChair,
+                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp }),
             (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
@@ -53,7 +54,7 @@ namespace Lantern.Tests.Rules
         {
             (NoSale.Boss, new[] { ItemKind.BellBronze, ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.PondOnAStick,
                 ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle, ItemKind.SoftLanding, ItemKind.Boat,
-                ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass }),
+                ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass, ItemKind.HouseNail, ItemKind.Latchkey }),
             (NoSale.Ground, new[] { ItemKind.Stone, ItemKind.Rubble, ItemKind.Silt, ItemKind.HardStone, ItemKind.MeadowSoil,
                 ItemKind.Snow, ItemKind.FrozenSoil, ItemKind.Ice, ItemKind.Sand, ItemKind.Sandstone, ItemKind.CutSandstone }),
             (NoSale.TooLittle, new[] { ItemKind.ScrapPick, ItemKind.Axe, ItemKind.Hammer, ItemKind.SnipperHammer,
@@ -165,7 +166,7 @@ namespace Lantern.Tests.Rules
         public void EverythingABossGivesButJellyIsABossPiece()
         {
             var given = new List<ItemKind>(Uncle.Swallows);
-            foreach (BossPrize prize in new[] { Hush.Prize, Uncle.Prize })
+            foreach (BossPrize prize in BossPrize.All)
             {
                 given.AddRange(prize.Weapons);
                 given.AddRange(new[] { prize.Material.Kind, prize.First, prize.Remembered });

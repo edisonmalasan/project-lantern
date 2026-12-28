@@ -9,6 +9,9 @@ namespace Lantern.Rules
     {
         public const int Number = 3;
 
+        public static readonly BossPrize Prize = new BossPrize(Number, new Stack(ItemKind.HouseNail, 12),
+            Array.Empty<ItemKind>(), ItemKind.Latchkey);
+
         /// <summary>So long it waits with nobody inside until it is whole again.</summary>
         public const float HealsAfter = 3;
 

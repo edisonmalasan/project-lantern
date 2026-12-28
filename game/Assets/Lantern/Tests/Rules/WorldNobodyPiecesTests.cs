@@ -14,6 +14,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void NobodyPrizeCraftAllSixPiecesAtAWorkbench()
         {
+            Assert.IsFalse(UnclePond.Likes(Nail));
             Bag bag = Bag.ToStartWith();
             bag.Add(new Stack(Nail, 6));
             bag.Add(new Stack(ItemKind.Timber, 36));

@@ -9,6 +9,61 @@ namespace Lantern.Tests.Rules
     {
         private static readonly ItemKind Nail = (ItemKind)154, KeyOfHome = (ItemKind)155;
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void NobodyPrizeOnlyThePlayerWithANewDebtGetsOneNotice(bool localFull)
+        {
+            OpenTheCrookedHouse(false);
+            Pc reed = Comes(1, 10, localFull ? With() : FullBag(0));
+            Pc wick = JoinedHere(2, house.Whole.X + 10, localFull ? FullBag(0) : With());
+            Stand(wick, 10);
+            Pc full = localFull ? wick : reed, free = localFull ? reed : wick;
+            int notices = 0, wrong = 0;
+            full.Guest.HomePrizeOwed += () => notices++;
+            free.Guest.HomePrizeOwed += () => wrong++;
+            WinByFurnishing();
+            Assert.AreEqual((1, 0), (notices, wrong));
+            CollectionAssert.AreEqual(new[] { new Stack(KeyOfHome, 1), new Stack(Nail, 12) }, full.Character.Owed.Things);
+            Assert.AreEqual(12, free.Character.Bag.CountOf(Nail));
+            Assert.AreEqual(1, free.Character.Bag.CountOf(KeyOfHome));
+            Assert.IsTrue(free.Character.Owed.IsNothing);
+            Assert.IsTrue(full.Character.Met.HasBoss(NobodyHome.Number));
+            HostsBag(full).Put(10, default);
+            HostsBag(full).Put(11, default);
+            host.CharacterChanged(full.Player);
+            Fight(1);
+            Assert.IsTrue(full.Character.Owed.IsNothing);
+            Assert.AreEqual((1, 0), (notices, wrong));
+        }
+
+        [Test]
+        public void NobodyPrizeJustTheExcessNailsAreOwedAndAnOldDebtIsSilent()
+        {
+            OpenTheCrookedHouse(false);
+            Pc reed = Comes(1, 10, FullBag(0, new Stack(Nail, 995), default(Stack)));
+            Pc wick = Comes(2, 10, FullBag(0, new Stack(Nail, 1), new Stack(KeyOfHome, 1)));
+            host.WhoIs(2).Owed.Add(new Stack(ItemKind.Felt, 1));
+            int notices = 0, wrong = 0;
+            reed.Guest.HomePrizeOwed += () => notices++;
+            wick.Guest.HomePrizeOwed += () => wrong++;
+            WinByFurnishing();
+            Assert.AreEqual((1, 0), (notices, wrong));
+            Assert.AreEqual(1, reed.Character.Bag.CountOf(KeyOfHome));
+            Assert.AreEqual(999, reed.Character.Bag.CountOf(Nail));
+            CollectionAssert.AreEqual(new[] { new Stack(Nail, 8) }, reed.Character.Owed.Things);
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Felt, 1) }, wick.Character.Owed.Things);
+        }
+
+        private void WinByFurnishing()
+        {
+            Furniture(ItemKind.Lamp, 8);
+            Furniture(ItemKind.Table, 9);
+            Furniture(ItemKind.Chair, 11);
+            TheDimBegins();
+            Fight(32);
+            Assert.AreEqual(BossPhase.Beaten, Home.Phase);
+        }
+
         [Test]
         public void NobodyPrizeAWinLeavesBothCardsInOrderAndPaysEachParticipant()
         {
@@ -50,12 +105,7 @@ namespace Lantern.Tests.Rules
                 OpenTheCrookedHouse(false);
                 Pc reed = JoinedHere(1, house.Whole.X + 10, character);
                 Stand(reed, 10);
-                Furniture(ItemKind.Lamp, 8);
-                Furniture(ItemKind.Table, 9);
-                Furniture(ItemKind.Chair, 11);
-                TheDimBegins();
-                Fight(32);
-                Assert.AreEqual(BossPhase.Beaten, Home.Phase);
+                WinByFurnishing();
                 Assert.AreEqual(n * 12, character.Bag.CountOf(Nail));
                 Assert.AreEqual(1, character.Bag.CountOf(KeyOfHome));
                 CollectionAssert.Contains(character.Gifts.Given, KeyOfHome);

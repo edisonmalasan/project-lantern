@@ -11,6 +11,9 @@ namespace Lantern.Rules
         /// <summary>Once when the pending house finishes on this PC. A first snapshot is silent.</summary>
         public event Action HomeIsYours;
 
+        /// <summary>quest.reward_owed for this PC, once when the house is won.</summary>
+        public event Action HomePrizeOwed;
+
         public bool IsSitting { get; private set; }
         public void StandUp() => IsSitting = false;
 

@@ -66,7 +66,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Not what nobody should lose: weapons, tools, what is worn, pieces of bosses, and his own boat and tree.</summary>
-        public static bool Likes(ItemKind kind) => kind != ItemKind.BellBronze
+        public static bool Likes(ItemKind kind) => kind != ItemKind.BellBronze && kind != ItemKind.HouseNail
             && !Uncle.Swallows.Contains(kind)
             && Item.Of(kind).Group is ItemGroup.Block or ItemGroup.Material or ItemGroup.Potion;
 

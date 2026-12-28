@@ -19,6 +19,9 @@ namespace Lantern.Tests.Rules
         private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots",
             "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall", "Conker" };
 
+        // The sheet gives one recipe for every piece of House furniture.
+        private static readonly string[] House = { "House door", "House table", "House chair", "House bed", "House chest", "House lamp" };
+
         // And of step 3.
         private static readonly string[] StepThree = { "Forge 3", "Cold iron" };
 
@@ -27,7 +30,13 @@ namespace Lantern.Tests.Rules
         {
             var sheet = new List<string>();
             foreach (Dictionary<string, object> recipe in ((List<object>)Sheet()["recipes"]).Cast<Dictionary<string, object>>())
-                if (recipe.TryGetValue("first_world", out object first) && (bool)first || StepTwo.Contains((string)recipe["make"])
+                if ((string)recipe["make"] == "House furniture")
+                {
+                    foreach (string piece in House)
+                        sheet.Add(Line(piece, Number(recipe["count"]), (string)recipe["at"], Number(recipe["stage"]),
+                            ((Dictionary<string, object>)recipe["needs"]).Select(need => (need.Key, Number(need.Value)))));
+                }
+                else if (recipe.TryGetValue("first_world", out object first) && (bool)first || StepTwo.Contains((string)recipe["make"])
                     || StepThree.Contains((string)recipe["make"]))
                     sheet.Add(Line((string)recipe["make"], Number(recipe["count"]), (string)recipe["at"], Number(recipe["stage"]),
                         ((Dictionary<string, object>)recipe["needs"]).Select(need => (need.Key, Number(need.Value)))));
@@ -95,7 +104,7 @@ namespace Lantern.Tests.Rules
                 "Workbench Lamp Platform StrayHand Springbow CandleWax PocketCandle WalkingKettle NineSkips Chest Door Table "
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
                 + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
-                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker",
+                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker HouseDoor HouseTable HouseChair HouseBed HouseChest HouseLamp",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);
@@ -131,7 +140,7 @@ namespace Lantern.Tests.Rules
                     "Pond on a Stick", "Stay There", "Ten Drops", "Little Uncle", "Sleepy Bells", "Snow Roller", "Icicle", "Thigh Bone", "Bell Pull", "Under Glass", "Camel Spit", "Returned Post", "Conker" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
-                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing", "Round Eyes", "One More Coat", "Hold Your Breath", "Reel", "Bucket and Spade", "Shopping List", "Thumb Skates", "Hammer", "Parasol Hat", "Wooden Head", "Pot of paint", "Paintbrush", "Paint roller", "Scraper" },
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing", "Round Eyes", "One More Coat", "Hold Your Breath", "Reel", "Bucket and Spade", "Shopping List", "Thumb Skates", "Hammer", "Parasol Hat", "Wooden Head", "Pot of paint", "Paintbrush", "Paint roller", "Scraper", "Latchkey" },
                 Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
             foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
                 foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))
