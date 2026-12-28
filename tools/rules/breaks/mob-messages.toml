@@ -177,8 +177,8 @@ new = 'new BadLuck()'
 [[break]]
 name = "the player's Luck does not count"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'rolls, luck(player), coinsOnly)'
-new = 'rolls, 0, coinsOnly)'
+old = 'rolls, luck(player), coinsOnly,'
+new = 'rolls, 0, coinsOnly,'
 
 [[break]]
 name = "a beaten thief keeps it"
@@ -384,7 +384,7 @@ new = '(MobKind)reader.ReadByte()'
 [[break]]
 name = "a Guest takes an act that is none"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.Along)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Bows)'
 new = '(MobAct)reader.ReadByte()'
 
 [[break]]

@@ -59,8 +59,8 @@ new = ";"
 [[break]]
 name = "coins only is told to the drops"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = "luck(player), coinsOnly);"
-new = "luck(player));"
+old = "luck(player), coinsOnly,"
+new = "luck(player), false,"
 
 [[break]]
 name = "coins only leaves out what was swallowed"

@@ -103,7 +103,7 @@ namespace Lantern.Rules
             {
                 var from = (shot.X, shot.Y);
                 double start = shot.Age;
-                shot.FlyTo(world, Math.Min(start + Shot.Piece, end), objects);
+                shot.FlyTo(world, Math.Min(start + Shot.Piece, end), objects: objects);
                 float best = float.PositiveInfinity;
                 HitTarget target = default;
                 foreach (var one in targets)

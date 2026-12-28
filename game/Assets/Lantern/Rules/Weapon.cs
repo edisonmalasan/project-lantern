@@ -170,6 +170,9 @@ namespace Lantern.Rules
         /// <summary>Whether its blow is a Shot. What is thrown, such as the stone, flies by its own rules.</summary>
         public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;
 
+        /// <summary>Whether its shot turns to whoever has an address of a Returned Post: the straight ones of the class Shot.</summary>
+        public bool Turns => Kind is ItemKind.ReturnedPost or ItemKind.Springbow or ItemKind.StayThere;
+
         /// <summary>How many strengths it has: the beat of the Stray Hand, the clicks of the bow.</summary>
         public int Strengths => powers.Length;
 
@@ -277,6 +280,10 @@ namespace Lantern.Rules
         public static readonly Weapon StayThere = new Weapon(ItemKind.StayThere, HandStyle.Shoot, 0.08, 0, 0.42,
             new Power(12, 12f, 20f, 12f / 20f));
 
+        /// <summary>An ordinary shot. The address that its hit writes is HitMarks', and the way to it ShotWays'.</summary>
+        public static readonly Weapon ReturnedPost = new Weapon(ItemKind.ReturnedPost, HandStyle.Shoot, 0.06, 0, 0.34,
+            new Power(14, 18f, 20f, 18f / 20f));
+
         /// <summary>Each piece is one drop: how they are shared out is TenDrops' to say.</summary>
         public static readonly Weapon TenDrops = new Weapon(ItemKind.TenDrops, HandStyle.Scatter, 0.2, 0, 1.46, OneDrop)
             .And(Enumerable.Repeat(new AttackPiece(AttackKind.Follows, OneDrop), Rules.TenDrops.Count - 1).ToArray());
@@ -337,6 +344,7 @@ namespace Lantern.Rules
             ItemKind.PorchLight => PorchLight,
             ItemKind.SleepyBells => SleepyBells,
             ItemKind.StayThere => StayThere,
+            ItemKind.ReturnedPost => ReturnedPost,
             ItemKind.TenDrops => TenDrops,
             ItemKind.PondOnAStick => PondOnAStick,
             ItemKind.LittleUncle => LittleUncle,

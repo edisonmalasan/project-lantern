@@ -56,7 +56,8 @@ namespace Lantern.Rules
                     continue;
                 BadLuck misses = guest.Who.Finds.BadLuck;
                 Loot loot = earlier.Contains(player) ? new Loot()
-                    : MobDrops.Roll(it.Kind, it.Inside, trail, misses, rolls, luck(player), coinsOnly);
+                    : MobDrops.Roll(it.Kind, it.Inside, trail, misses, rolls, luck(player), coinsOnly,
+                        rareNight: it.Kind == MobKind.LostPostman && IsNightRunning);
                 if (last && !coinsOnly)
                     MobDrops.AddPackReward(loot, misses, rolls, luck(player));
                 guest.Who.Met.Add(it.Kind);
@@ -188,6 +189,8 @@ namespace Lantern.Rules
             if (tracks.Remove(mob, out TrackPack pack))
                 pack.Gone(mob, clock);
             ShadeGone(mob);
+            PostmanGone(mob, how);
+            NightPostmanGone(mob);
             CrossGone(mob);
             mobPulledAt.Remove(mob);
             spunAt.Remove(mob);

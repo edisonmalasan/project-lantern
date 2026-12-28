@@ -454,7 +454,7 @@ new = 'if (false)'
 [[break]]
 name = "what fights by itself leaves it alone"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = 'MobsThere.Ids.Where(mob => !MobsThere[mob].Line.IsLeftAlone)'
+old = 'MobsThere.Ids.Where(mob => !IsLeftAlone(mob))'
 new = 'MobsThere.Ids'
 
 [[break]]

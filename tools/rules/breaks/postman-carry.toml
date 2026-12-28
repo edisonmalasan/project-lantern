@@ -1,0 +1,433 @@
+# Lost Postman, 2T-3 (#96): a letter is carried to its door.
+
+[[break]]
+name = "the door is eleven Blocks away"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "DoorFrom = 12"
+new = "DoorFrom = 11"
+
+[[break]]
+name = "the door is twenty-one Blocks away"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "DoorTo = 20"
+new = "DoorTo = 21"
+
+[[break]]
+name = "the door is two high"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "DoorHigh = 3"
+new = "DoorHigh = 2"
+
+[[break]]
+name = "it lies there for 25 seconds"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "LiesFor = 20"
+new = "LiesFor = 25"
+
+[[break]]
+name = "one may carry it for 40 seconds"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "CarriedFor = 45"
+new = "CarriedFor = 40"
+
+[[break]]
+name = "one takes it from three Blocks away"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "TakeReach = 2"
+new = "TakeReach = 3"
+
+[[break]]
+name = "he loses four"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "AtMost = 3"
+new = "AtMost = 4"
+
+[[break]]
+name = "it lies where he has no room"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "at.Y > 0 && MobWalking.CanStand(world, Rules.Mob.Of(MobKind.LostPostman), at) ? at"
+new = "at.Y > 0 ? at"
+
+[[break]]
+name = "the door stands behind a wall that nobody can pass"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "MobWalking.PlacesFrom(world, Rules.Mob.Of(MobKind.LostPostman), letter)"
+new = "new HashSet<Spot>(WorldObject.SpotsOf(new Spot(0, 0), world.Width, world.Height))"
+
+[[break]]
+name = "the door hangs in the air or in a wall"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "IsFarEnough(letter, at) && DoorStands(world, objects, at)"
+new = "IsFarEnough(letter, at)"
+
+[[break]]
+name = "the door stands in the stall's plot"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "\n                    && !(keptFree is Area plot && IsIn(plot, at))"
+new = ""
+
+[[break]]
+name = "only its left Spot keeps off the plot"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "door.X + DoorWide > plot.X"
+new = "door.X >= plot.X"
+
+[[break]]
+name = "it may stand in the last column of the plot"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "door.X <= plot.Right"
+new = "door.X < plot.Right"
+
+[[break]]
+name = "the row under the plot counts as the plot"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "door.Y + DoorHigh > plot.Y"
+new = "door.Y + DoorHigh >= plot.Y"
+
+[[break]]
+name = "the door is always the first"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "doors[rolls.Pick(doors.Count)]"
+new = "doors[0]"
+
+[[break]]
+name = "the door stands on loose ground"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "!world[under].HoldsThread"
+new = "!world[under].CarriesFeet"
+
+[[break]]
+name = "the door stands on half a Block"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = " || world[under].Shape != BlockShape.Full"
+new = ""
+
+[[break]]
+name = "the door stands in a Platform"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "world[spot].Kind != BlockKind.None"
+new = "world[spot].IsSolid"
+
+[[break]]
+name = "the door stands where an object stands"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = " || !objects.IsFree(spot)"
+new = ""
+
+[[break]]
+name = "a Guest hears of an end that is none"
+file = "game/Assets/Lantern/Rules/LostLetter.cs"
+old = "(LetterPlace)Messages.ReadUpTo(reader, (int)LetterPlace.Lost)"
+new = "(LetterPlace)reader.ReadByte()"
+
+[[break]]
+name = "E offers a second letter"
+file = "game/Assets/Lantern/Rules/WorldGuest.LostLetter.cs"
+old = "letter.Is == LetterPlace.Carried && letter.Carrier == Player"
+new = "letter.Is == LetterPlace.HandedIn"
+
+[[break]]
+name = "E offers it to a Ghost"
+file = "game/Assets/Lantern/Rules/WorldGuest.LostLetter.cs"
+old = " || life.State != LifeState.Stands"
+new = ""
+
+[[break]]
+name = "the carrier is told not to hit him"
+file = "game/Assets/Lantern/Rules/WorldGuest.LostLetter.cs"
+old = "letter.Carrier != Player && mobs"
+new = "mobs"
+
+[[break]]
+name = "a friend is told again and again"
+file = "game/Assets/Lantern/Rules/WorldGuest.LostLetter.cs"
+old = " && followed.Add(mob)"
+new = ""
+
+[[break]]
+name = "a friend is told of the first letter only"
+file = "game/Assets/Lantern/Rules/WorldGuest.LostLetter.cs"
+old = "                followed.Remove(mob);"
+new = "                { }"
+
+[[break]]
+name = "he follows too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "FollowSpeed = 8"
+new = "FollowSpeed = 9"
+
+[[break]]
+name = "he comes too near"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "FollowNear = 2"
+new = "FollowNear = 1"
+
+[[break]]
+name = "he bows for a moment only"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "BowsFor = 1.5"
+new = "BowsFor = 0.9"
+
+[[break]]
+name = "whoever has the carrier's number carries it"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "&& lostLetters.Values.Any(one => one.Carrier == guest)"
+new = "&& guest != null && lostLetters.Values.Any(one => one.Letter.Carrier == player)"
+
+[[break]]
+name = "whoever gets the carrier's number carries on"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = " || carrier != lost.Carrier"
+new = ""
+
+[[break]]
+name = "a throw that ends while he bows leaves a letter"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = " || bows.ContainsKey(mob)"
+new = ""
+
+[[break]]
+name = "the Host forgets the plot"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "PlaceDoor(world, objects, stallPlot, at, Rolls)"
+new = "PlaceDoor(world, objects, null, at, Rolls)"
+
+[[break]]
+name = "one takes it from wherever they say they are"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "asked.IsFarFromThere || !lost"
+new = "!lost"
+
+[[break]]
+name = "the Host does not ask how far away it is"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "asked.IsFarFromThere || !lost.Letter.IsInReach(asked.There, Hair)"
+new = "asked.IsFarFromThere"
+
+[[break]]
+name = "one player carries two"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "            if (CarriesLetter(asked.Player))\n                return Refusal.NotNeeded;\n"
+new = ""
+
+[[break]]
+name = "a letter hangs where its ground was"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "            else if (at != it.At)\n                lost.Letter = new LostLetter(it.Mob, it.Is, at.Value, 0, it.Door, it.Until);\n"
+new = ""
+
+[[break]]
+name = "one lies there for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "clock >= it.Until || at == null"
+new = "at == null"
+
+[[break]]
+name = "one lies there without a door"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "at == null || !LostLetter.DoorStands(world, objects, it.Door)"
+new = "at == null"
+
+[[break]]
+name = "a carrier who falls keeps it"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = " || !carrier.Stands\n                ||"
+new = "\n                ||"
+
+[[break]]
+name = "one carries it to a door that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "\n                || !LostLetter.DoorStands(world, objects, it.Door))\n                Ends"
+new = ")\n                Ends"
+
+[[break]]
+name = "one carries it for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "            else if (clock >= it.Until)\n                Ends(lost, LetterPlace.Lost);\n"
+new = ""
+
+[[break]]
+name = "whoever only got the gift does not hear why"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = " || also != null && also.Contains(guest)"
+new = ""
+
+[[break]]
+name = "he goes on following without a letter"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "MobsThere.Has(it.Mob) && MobsThere[it.Mob].Act == MobAct.Follows"
+new = "false"
+
+[[break]]
+name = "he loses another after a blow"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "            lettersLost[mob] = LostLetter.AtMost;\n"
+new = ""
+
+[[break]]
+name = "at dawn the carried letter goes with him"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "(how == MobEnd.Beaten || lost.Letter.Is == LetterPlace.Lies)"
+new = "true"
+
+[[break]]
+name = "at dawn one that nobody carries stays"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "how == MobEnd.Beaten || lost.Letter.Is == LetterPlace.Lies"
+new = "how == MobEnd.Beaten"
+
+[[break]]
+name = "one can thank a beaten Postman"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "how == MobEnd.Beaten || lost.Letter.Is == LetterPlace.Lies"
+new = "lost.Letter.Is == LetterPlace.Lies"
+
+[[break]]
+name = "friends near the door get nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "seen.IsWithin(Finds.PotReach, door.X, door.Y)"
+new = "seen.IsWithin(5, door.X, door.Y)"
+
+[[break]]
+name = "friends far away get something"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "seen.IsWithin(Finds.PotReach, door.X, door.Y)"
+new = "seen.IsWithin(Finds.PotReach + 1.5f, door.X, door.Y)"
+
+[[break]]
+name = "a Ghost gets nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "|| one.Guest.Seen is Body seen"
+new = "|| one.Guest.Stands && one.Guest.Seen is Body seen"
+
+[[break]]
+name = "the gift has the odds of the hour when it comes"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "Luck(player), lost.IsOfTheNight)"
+new = "Luck(player), IsNightRunning)"
+
+[[break]]
+name = "the gift always has the odds of the Night"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "Luck(player), lost.IsOfTheNight)"
+new = "Luck(player), true)"
+
+[[break]]
+name = "nobody has met him by a gift"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "                guest.Who.Met.Add(MobKind.LostPostman);\n"
+new = ""
+
+[[break]]
+name = "what burns on him beats him while he bows"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "                PutOut(HitTarget.Mob(it.Mob));\n"
+new = ""
+
+[[break]]
+name = "a lost letter is thanked for"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "            if (clock >= it.Until || at == null || !LostLetter.DoorStands(world, objects, it.Door))\n                Ends(lost, LetterPlace.Lost);"
+new = "            if (clock >= it.Until || at == null || !LostLetter.DoorStands(world, objects, it.Door))\n                Ends(lost, LetterPlace.HandedIn);"
+
+[[break]]
+name = "he leaves as if he was taken away"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "Remove(mob, MobEnd.Thanked)"
+new = "Remove(mob, MobEnd.TakenAway)"
+
+[[break]]
+name = "whoever moves the Mobs ends his bow"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "else if (MobsThere[mob].Act != MobAct.Bows)"
+new = "else if (MobsThere[mob].Act == MobAct.Follows)"
+
+[[break]]
+name = "he attacks while his letter is carried"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "if (it.Act != MobAct.Follows)\n"
+new = "if (it.Act == MobAct.Goes)\n"
+
+[[break]]
+name = "he walks out of a jar"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "MobAct.OnWall or MobAct.InJar or MobAct.Along"
+new = "MobAct.OnWall or MobAct.Along"
+
+[[break]]
+name = "he goes back to where something took him from"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "            if (lost.LeftAt != (it.X, it.Y))\n                lost.Next = null;\n"
+new = ""
+
+[[break]]
+name = "whoever comes to the door later hears nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "\n                    && !(guest.Seen is Body seen && IsNear(seen, door.X, door.Y, 0))"
+new = ""
+
+[[break]]
+name = "the Kettle bites him while he follows"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "MobsThere[mob].Line.IsLeftAlone || IsAtPeace(mob)"
+new = "MobsThere[mob].Line.IsLeftAlone"
+
+[[break]]
+name = "a blow does not end the peace"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "                    if (player != NoPlayer && !byHelper)\n                        SnatchesLetter(mob);\n"
+new = ""
+
+[[break]]
+name = "one can hit him while he bows"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "mob.Act == MobAct.Thing || mob.Act == MobAct.Bows\n"
+new = "mob.Act == MobAct.Thing\n"
+
+[[break]]
+name = "one can hold him while he bows"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = " && it.Act != MobAct.Bows"
+new = ""
+
+[[break]]
+name = "the gift has no stamp more"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "loot.Things[stamps].Count + 1"
+new = "loot.Things[stamps].Count"
+
+[[break]]
+name = "taking one has another number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "TakeLetter = 62"
+new = "TakeLetter = 250"
+
+[[break]]
+name = "the message of a letter has another number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "LostLetter = 143"
+new = "LostLetter = 250"
+
+[[break]]
+name = "a Guest cannot read that he bows"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "(int)MobAct.Bows)"
+new = "(int)MobAct.Follows)"
+
+[[break]]
+name = "a Guest cannot read that he left as a friend"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = "(int)MobEnd.Thanked"
+new = "(int)MobEnd.OutOfReach"
+
+[[break]]
+name = "his thanks have another number"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "Thanked = 4"
+new = "Thanked = 5"
+
+[[break]]
+name = "a letter hits for whoever has the batter's number now"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = " || owner != letter.Owner"
+new = ""

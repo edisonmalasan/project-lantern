@@ -8,7 +8,9 @@ namespace Lantern.Rules
     public enum HomeResult : byte
     {
         None = 0, Lamp = 1, Arrived = 2, Cancelled = 3, Retry = 4, Heal = 5, Thread = 6,
-        Ghost = 7, Changed = 8, Blocked = 9, Boss = 10, Night = 11, Hit = 12, Fight = 13, Bun = 14
+        Ghost = 7, Changed = 8, Blocked = 9, Boss = 10, Night = 11, Hit = 12, Fight = 13, Bun = 14,
+        // 15 to 18 belong to the bed of one's own: docs/agents/numbers.md.
+        Letter = 19
     }
 
     /// <summary>One accepted press on the Host. Discard it on any interruption, including leave.</summary>

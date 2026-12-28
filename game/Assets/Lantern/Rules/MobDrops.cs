@@ -17,6 +17,20 @@ namespace Lantern.Rules
         public static readonly LootLine CalmedBoot = new LootLine(ItemKind.OtherBoot, 1, 1,
             Odds.OfSpecial(Item.Of(ItemKind.OtherBoot).Rarity, rareNight: true), Counter.Mob(ItemKind.OtherBoot));
 
+        /// <summary>
+        /// What the Lost Postman gives to each who has part in a letter that came to its door: his drops, with one stamp more.
+        /// ofTheNight: whether he threw it in the Night of Lost Things, for then his bag comes twice as often. It counts for
+        /// their bad luck as a win does.
+        /// </summary>
+        public static Loot Thanks(BadLuck badLuck, Rolls rolls, int luck, bool ofTheNight)
+        {
+            Mob line = Mob.Of(MobKind.LostPostman);
+            Loot loot = Loot.Roll(LinesOf(MobKind.LostPostman, ofTheNight), badLuck, rolls, luck);
+            int stamps = loot.Things.FindIndex(one => one.Kind == line.Material);
+            loot.Things[stamps] = new Stack(line.Material, loot.Things[stamps].Count + 1);
+            return loot;
+        }
+
         internal static void AddPackReward(Loot loot, BadLuck badLuck, Rolls rolls, int luck)
         {
             Mob line = Mob.Of(MobKind.NobodysTracks);
@@ -25,8 +39,11 @@ namespace Lantern.Rules
                 loot.Things.Add(new Stack(line.Special, 1));
         }
 
-        /// <summary>Coins, its material, its second thing if it has them, and its special thing, in this order.</summary>
-        public static IReadOnlyList<LootLine> LinesOf(MobKind kind)
+        /// <summary>
+        /// Coins, its material, its second thing if it has them, and its special thing, in this order. rareNight: its special
+        /// thing comes twice as often (Odds.OfSpecial).
+        /// </summary>
+        public static IReadOnlyList<LootLine> LinesOf(MobKind kind, bool rareNight = false)
         {
             Mob mob = Mob.Of(kind);
             if (kind == MobKind.FourHump || kind == MobKind.CrossBoot || kind == MobKind.CrossUmbrella)
@@ -49,7 +66,7 @@ namespace Lantern.Rules
             if (kind == MobKind.LuckyGulp)
                 lines.Add(new LootLine(mob.Special, 1, 1, Odds.Always));
             else
-                lines.Add(new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity), Counter.Mob(mob.Special)));
+                lines.Add(new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity, rareNight), Counter.Mob(mob.Special)));
             if (mob.OtherSpecial != ItemKind.None)
                 lines.Add(new LootLine(mob.OtherSpecial, 1, 1, Odds.OfSpecial(Item.Of(mob.OtherSpecial).Rarity), Counter.Mob(mob.OtherSpecial)));
             return lines;
@@ -73,14 +90,14 @@ namespace Lantern.Rules
 
         /// <summary>
         /// All that one character gets from this Mob: inside is what a Gulp has swallowed, trail how many coins a Lucky one
-        /// has left behind. A pot's Light comes as lamp oil. coinsOnly as LeavesCoinsOnly says.
+        /// has left behind. A pot's Light comes as lamp oil. coinsOnly as LeavesCoinsOnly says, rareNight as LinesOf.
         /// </summary>
         public static Loot Roll(MobKind kind, Swallowed inside, int trail, BadLuck badLuck, Rolls rolls, int luck,
-            bool coinsOnly = false)
+            bool coinsOnly = false, bool rareNight = false)
         {
             if (trail < 0)
                 throw new ArgumentOutOfRangeException(nameof(trail), trail, "It cannot have left fewer than none.");
-            IReadOnlyList<LootLine> lines = LinesOf(kind);
+            IReadOnlyList<LootLine> lines = LinesOf(kind, rareNight);
             if (lines.Count == 0)
                 return new Loot();
             Loot loot = Loot.Roll(coinsOnly ? new[] { lines[0] } : lines, badLuck, rolls, luck);

@@ -146,7 +146,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(world.Residents.All.ContainsKey(ResidentKind.Peg));
             Assert.IsNull(world.Quests.Mark);
             saves.Save(world, Evening);
-            Assert.AreEqual(20, disk.Files[name][5]);
+            Assert.AreEqual(21, disk.Files[name][5]);
             Assert.AreEqual(1, saves.OpenWorld(id).It.Residents.All.Count);
         }
 
@@ -158,7 +158,7 @@ namespace Lantern.Tests.Rules
             int organ = before.Traps.AddOrgan(new Spot(2, 1), true, thread);
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
-            Assert.AreEqual(20, disk.Files[Id.ToString("N") + ".world"][5]);
+            Assert.AreEqual(21, disk.Files[Id.ToString("N") + ".world"][5]);
             SavedWorld after = new Saves(disk).OpenWorld(before.Id).It;
             CollectionAssert.AreEqual(new[] { thread, organ }, after.Traps.All.Select(one => one.Number));
             Assert.AreEqual(thread, after.Traps.Find(organ).TiedTo);
@@ -171,11 +171,82 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
             string name = Id.ToString("N") + ".world";
-            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count() + Part(before.Been.Pack()).Count() + Part(before.Night.Pack()).Count()).ToArray();
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count() + Part(before.Been.Pack()).Count() + Part(before.Night.Pack()).Count() + Part(before.Named.Pack()).Count()).ToArray();
             file[5] = 14;
             disk.Files[name] = Closed(file);
 
             Assert.IsEmpty(new Saves(disk).OpenWorld(before.Id).It.Traps.All);
+        }
+
+        private static readonly Spot AChest = new Spot(5, 1), APlayersChest = new Spot(7, 1);
+
+        // Version 21 ends with this part.
+        private static SavedWorld WithNamed(params Spot[] chests)
+        {
+            SavedWorld world = SmallWorld();
+            world.Objects.Put(new WorldObject(ObjectKind.Chest, AChest));
+            world.Objects.Put(new WorldObject(ObjectKind.Pot, new Spot(9, 1)));
+            world.Objects.Put(new WorldObject(ItemKind.Chest, APlayersChest, Other));
+            world.Named.Unpack(NamesOf(chests));
+            return world;
+        }
+
+        private static byte[] NamesOf(params Spot[] chests) => Closed(new byte[] { (byte)'C', 1 }.Concat(BitConverter.GetBytes(chests.Length))
+            .Concat(chests.SelectMany((spot, i) => new Guid(i + 1, 0, 0, new byte[8]).ToByteArray()
+                .Concat(BitConverter.GetBytes(spot.X)).Concat(BitConverter.GetBytes(spot.Y)))).ToArray());
+
+        [Test]
+        public void TheChestsThatMapLettersNamedAreKept()
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(WithNamed(AChest, AChest), Evening);
+            string name = Id.ToString("N") + ".world";
+            Assert.AreEqual(21, disk.Files[name][5]);
+            CollectionAssert.AreEqual(Part(NamesOf(AChest, AChest)), disk.Files[name].SkipLast(4).TakeLast(4 + 6 + 2 * 24 + 4));
+            NamedChests after = new Saves(disk).OpenWorld(Id).It.Named;
+            Assert.AreEqual(((Spot?)AChest, (Spot?)AChest, (Spot?)null),
+                (after.Of(new Guid(1, 0, 0, new byte[8])), after.Of(new Guid(2, 0, 0, new byte[8])), after.Of(new Guid(3, 0, 0, new byte[8]))));
+        }
+
+        [TestCase((byte)19)]
+        [TestCase((byte)20)]
+        public void AWorldFromBeforeTheMapLettersNamesNoChest(byte older)
+        {
+            SavedWorld before = WithNamed(AChest);
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Named.Pack()).Count()).ToArray();
+            file[5] = older;
+            disk.Files[name] = Closed(file);
+            SavedWorld after = new Saves(disk).OpenWorld(Id).It;
+            Assert.IsNull(after.Named.Of(new Guid(1, 0, 0, new byte[8])));
+            CollectionAssert.AreEqual(before.Night.Pack(), after.Night.Pack());
+        }
+
+        [Test]
+        public void ANameWithoutAChestOfTheWorldIsDamage()
+        {
+            foreach (Spot wrong in new[] { new Spot(6, 1), APlayersChest, new Spot(9, 1), new Spot(400, 1), new Spot(-1, 1) })
+            {
+                var disk = new PretendDisk();
+                new Saves(disk).Save(WithNamed(AChest, wrong), Evening);
+                Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id), wrong.ToString());
+            }
+        }
+
+        [Test]
+        public void ADamagedListOfNamesChangesNothing()
+        {
+            SavedWorld world = WithNamed(AChest);
+            byte[] good = NamesOf(AChest, AChest), twice = good.SkipLast(4).ToArray(), fewer = good.SkipLast(4).ToArray(), other = good.SkipLast(4).ToArray();
+            twice[6 + 24] = 1;
+            fewer[2] = 1;
+            other[0] = (byte)'W';
+            foreach (byte[] bad in new[] { good.SkipLast(1).ToArray(), Closed(twice), Closed(fewer), Closed(other) })
+                Assert.Throws<InvalidDataException>(() => world.Named.Unpack(bad));
+            Assert.AreEqual((Spot?)AChest, world.Named.Of(new Guid(1, 0, 0, new byte[8])));
+            Assert.IsNull(world.Named.Of(new Guid(2, 0, 0, new byte[8])));
         }
 
         // What is in the files
@@ -1210,7 +1281,7 @@ namespace Lantern.Tests.Rules
             }
             saves.Save(character, Evening);
             byte[] file = disk.Files[Main];
-            Assert.AreEqual(20, file[5]);
+            Assert.AreEqual(21, file[5]);
             int first = file.Length - 4 - Part(character.Met.Pack()).Count() - Part(character.PackKnown()).Count() - 3 - 27;
             Assert.AreEqual(57, BitConverter.ToInt32(file, first - 4));
             CollectionAssert.AreEqual(Enumerable.Range(3, 27).Select(i => (byte)i), file.Skip(first).Take(27));
@@ -1245,7 +1316,7 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.IsSubsetOf(new[] { ItemKind.Felt, ItemKind.BedSpring }, it.Known);
                 Assert.IsFalse(it.Known.Contains(ItemKind.Button));
                 saves.Save(it, Evening);
-                Assert.AreEqual(20, disk.Files[Main][5]);
+                Assert.AreEqual(21, disk.Files[Main][5]);
             }
         }
 
@@ -1399,7 +1470,7 @@ namespace Lantern.Tests.Rules
             else
                 saves.Save(world, Evening);
             byte[] file = disk.Files[name];
-            Assert.AreEqual(20, file[5]);
+            Assert.AreEqual(21, file[5]);
             int offset = NameAt + 1 + "Old Harbour".Length + 8 + 4;
             foreach (Chunk chunk in world.World.Chunks)
             {
