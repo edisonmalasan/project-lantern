@@ -1,10 +1,10 @@
-# Pin organ and Trip thread: the pictures
+# Pictures for the six Step 3 traps
 
-By the Artist, 2026-12-26. **Drawn by [a script](tools/traps.mjs), not painted. Nothing here has run in Unity. Art Director: PASS.** Numbers come from [step 3, 3C](../sandbox/step-3-numbers.md), times also from [the sounds](../sounds/7-traps.wav).
+The Art Director passed the [Pin organ and Trip thread](tools/traps.mjs) on the first sheet. The [four later traps](#step-3) are ready for review. The pictures use the [Step 3 rules](../sandbox/step-3-numbers.md) and the first sheet also follows [the sounds](../sounds/7-traps.wav). All six are drawn by script outside Unity.
 
 ![Both traps at true size](pictures/traps.png)
 
-All parts are in [traps.png](art/first-world/traps.png) at 160 pixels a Block, with their list in [traps.json](art/first-world/traps.json) in the form `PictureSheet` reads.
+The first two traps are in [traps.png](art/first-world/traps.png) at 160 pixels a Block, with their list in [traps.json](art/first-world/traps.json) in the form `PictureSheet` reads.
 
 ## Pin organ
 
@@ -74,6 +74,14 @@ At 0.90 s leave the open shackle on the upper chain. Follow the actual body cent
 At the whistle, draw the lane immediately. Turn the wheel 90° at each third of the 0.70 s warning. Lift the little side cap with the bell and grow the pale cone to one Block. At 0.70 s replace the guides and cone with twelve half-Block repeats of the same jet frame, starting at the mouth. Cycle 1, 2, 3 at 12 frames/s. Each rib moves a third of its spacing. The outer ink edges mark a single Block across. A first touch anywhere in the six cells during the live 1.50 s pushes 6 and gives Wet for 8 s.
 
 At 2.20 s remove the entire jet and the lit mouth. Hold the wheel still as the cooling wisp fades for 4 s. Ready at 6.20 s.
+
+### 3C.6 Popper mine
+
+[The fuse, hit circle, burst and hole](pictures/popper-mine.png). Mount at floor centre. Draw the dome with its bolted flange and put the ready fuse on the collar. On contact, use the three shortening fuses with their matching lit spark and collar at 0, 0.30 and 0.60 s. As the dome swells twice, move the fuse and spark together with the collar.
+
+Keep the warning circle fixed throughout the fuse. Its centre is the **centre of the fuse cell**, 80 source pixels above the floor. Draw the outer ink edge at 400 px (2.5 Blocks), the pale and Slam lines inside it and 24 inward ticks. Draw over the ground too. The hit includes the boundary, measured to the nearest point of a body. The separate 3 × 3 dig only removes natural Blocks of hardness 2 or less. In the picture that takes a single course out of the floor.
+
+At 0.90 s remove the circle and mine together. Fan seven copies of each burst cut around the centre in turn, one frame each at 60 Hz. This is one flash. Throw five chips and fade the smoke over 0.60 s. Nothing remains to pick up.
 
 ## Make them again
 

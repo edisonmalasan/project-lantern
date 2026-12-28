@@ -4,7 +4,7 @@ import { arc, both, box, oval, soft, turned } from '../../sandbox/look/step-1/th
 import { light } from '../../sandbox/look/brush.mjs';
 
 const ink = '#0b111b', dark = '#222b33', iron = '#3a4650', steel = '#94abb3', mist = '#d2dde0';
-const brass = '#ad9b69', bronze = '#786238', edge = '#d6c799', wax = '#6e2829';
+const brass = '#ab9b6c', bronze = '#76643d', edge = '#d5cba9', wax = '#6e2829', waxEdge = '#9f6869';
 const snare = '#fe7d1d', slam = '#f3443b', sweep = '#e950b1', white = '#f6f4e4';
 
 class Pen extends Canvas {
@@ -17,7 +17,7 @@ class Pen extends Canvas {
   bolt(x, y, r, colour = steel) {
     this.fill(ink, oval(x,y,r+3));
     this.fill(colour, oval(x,y,r));
-    this.lineOf(colour === wax ? '#b67c73' : mist, 2, arc(x,y,r-2,r-2,.54,.77));
+    this.lineOf(colour === wax ? waxEdge : mist, 2, arc(x,y,r-2,r-2,.54,.77));
   }
   arrow(x, y, w, h, colour) {
     const v = [[x-w,y+h],[x,y],[x+w,y+h]];
@@ -233,9 +233,60 @@ function steam(add) {
   }
 }
 
+function mine(add) {
+  add('popper-mine-dome',p=>{
+    p.rim([...arc(0,-18,60,70,.5,1,44),[60,-8],[-60,-8]],iron,7);
+    p.fill(dark,[[27,-77],...arc(0,-18,56,65,.91,1),[48,-15],[-52,-15],[-55,-26],[12,-41]]);
+    p.lineOf(steel,4,arc(0,-18,52,62,.56,.68));
+    p.lineOf(ink,5,arc(0,-89,32,74,.24,.45));
+    p.lineOf(ink,5,arc(0,-89,32,74,.05,.26));
+    p.rim(soft(-69,-28,69,-3,12),iron,6);
+    p.lineOf(steel,3,[[-59,-23],[27,-23]]);
+    for (const x of [-49,-17,17,49]) p.bolt(x,-14,5,brass);
+    p.rim(soft(-25,-101,25,-78,8),wax,5);
+    p.lineOf(waxEdge,3,[[-18,-96],[7,-96]]);
+  });
+  for (let i=0;i<=3;i++) {
+    const name='popper-mine-'+(i?'warn-'+i:'ready'), h=59-16*i;
+    add(name,p=>{
+      const rope=[[0,1],[0,-h]];
+      p.lineOf(ink,19,rope);
+      p.lineOf(brass,11,rope);
+      for (let y=1;y<h;y+=11) p.lineOf(edge,4,[[-5,-y],[4,-y-5]]);
+      if (!i) p.rim(soft(-13,-h-6,13,6-h,5),steel,4);
+    });
+    if (!i) continue;
+    add(name+'-light',p=>{
+      p.rim(soft(-24,-1,24,20,6),slam,4);
+      p.lineOf(white,3,[[-15,4],[14,4]]);
+      const spark=Array.from({length:12},(_,k)=>{
+        const a=Math.PI*(k/6+i*.24), r=k%2?10:k%4?18:25;
+        return [r*Math.cos(a),-h+r*Math.sin(a)];
+      });
+      p.rim(spark,white,4);
+      p.fill(slam,oval(0,-h,8));
+    },slam);
+  }
+  // Seven splayed tongues share one cut per phase. No second pulse of light.
+  for (const i of [1,2]) add('popper-mine-burst-'+i,p=>{
+    const r=i===1?99:132;
+    p.fill(slam,[[0,-r],[16,-51],[28,-41],[19,-4],[0,9],[-25,-4],[-29,-47],[-13,-57]]);
+    p.fill(white,[[0,6],[-21,-11],[-16,-38],[-6,-34],[1,21-r],[8,-34],[18,-40],[18,-7]]);
+  },slam);
+  add('popper-mine-chip',p=>{
+    p.rim([[0,-13],[13,-8],[10,11],[-9,8],[-11,-7]],iron,4);
+    p.lineOf(steel,4,[[-7,-7],[0,-10],[9,-7]]);
+  });
+  add('popper-mine-smoke',p=>{
+    for (const [x,y,r] of [[-17,0,20],[-8,-16,19],[14,-8,21],[8,12,21]])
+      p.fill(iron,oval(x,y,r));
+    p.fill('#66727b',[...arc(-8,-16,18,17,.49,.95),[6,-22],[-12,-20],[-22,-7]]);
+  });
+}
+
 export function cuts() {
   const parts = [];
-  function add(name, draw, danger) {
+  function add(name, draw, litColour) {
     // Trim the cut around both the painting and its pivot. Leave a full BC7 block on all sides.
     const pen = new Pen(560,560,1,{x:280,y:280});
     draw(pen);
@@ -252,11 +303,12 @@ export function cuts() {
       crop.a.set(pen.a.subarray(i,i+r-l+1),j);
       crop.rgb.set(pen.rgb.subarray(3*i,3*(i+r-l+1)),3*j);
     }
-    parts.push({name,width,height,hingeX:284-l,hingeY:284-t,ownLight:!!danger,
-      danger, data:crop.picture(1).data});
+    parts.push({name,width,height,hingeX:284-l,hingeY:284-t,ownLight:!!litColour,
+      data:crop.picture(1).data});
   }
   spring(add);
   weight(add);
   steam(add);
+  mine(add);
   return parts;
 }

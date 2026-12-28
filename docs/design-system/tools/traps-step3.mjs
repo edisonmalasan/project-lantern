@@ -13,9 +13,9 @@ const width=1024, height=512;
 function pack(parts) {
   // Keep maximal empty rectangles. A placement can split several at once.
   let free=[[0,0,width,height]];
-  for (const p of [...parts].sort((a,b)=>b.width*b.height-a.width*a.height)) {
+  for (const p of [...parts].sort((a,b)=>(b.width+b.height)-(a.width+a.height))) {
     const w=p.width, h=p.height;
-    const score=([l,t,r,b])=>Math.min(r-l-w,b-t-h)*width*height+(r-l)*(b-t);
+    const score=([l,t,r,b])=>(r-l)*(b-t);
     const fits=free.filter(([l,t,r,b])=>r-l>=w && b-t>=h).sort((a,b)=>score(a)-score(b));
     assert(fits.length,'No room for '+p.name);
     const [x,y]=fits[0];
@@ -61,6 +61,15 @@ export function worldLight(dim,d,l) {
   return day.map((c,i)=>c+(bulb[i]-c)*k);
 }
 
+// Only these cuts can carry a danger colour. Pale lane guides also have their
+// own light but must clear the same colour checks as the unlit metal.
+function warning(name) {
+  if (/^spring-plate-warn-[12]-light$/.test(name)) return 0xfe7d1d;
+  if (/^hour-weight-(warn-rim|side)$/.test(name)) return 0xf3443b;
+  if (/^steam-(jet-[123]|valve-warn-[123]-light)$/.test(name)) return 0xe950b1;
+  if (/^popper-mine-(burst-[12]|warn-[123]-light)$/.test(name)) return 0xf3443b;
+}
+
 export function checkStep3() {
   const {png,list,parts}=build(), exported=readPng(file('png'));
   assert.deepEqual(JSON.parse(readFileSync(file('json'))),list);
@@ -69,14 +78,30 @@ export function checkStep3() {
   const world=[], low=[Infinity,Infinity,Infinity,Infinity,Infinity];
   for (const dim of [false,true]) for (let d=0;d<=10;d++) for (let l=0;l<=5;l++)
     world.push(worldLight(dim,d/10,l/5));
-  for (const {name,width:w,height:h,data,danger} of parts) {
-    let signal=0;
+  const colours=new Set([0xfe7d1d,0xf3443b,0xe950b1]);
+  for (const {name,width:w,height:h,data,hingeX,hingeY,ownLight} of parts) {
+    const wanted=warning(name);
+    let signal=0, wax=0, painted=0;
     for (let i=0;i<w*h;i++) if (data[4*i+3]) {
       const x=i%w, y=Math.floor(i/w);
       assert(x>=4 && y>=4 && x<w-4 && y<h-4,'Missing gutter on '+name);
-      if (danger && data.readUIntBE(i*4,3)===parseInt(danger.slice(1),16)) signal++;
+      const rgb=data.readUIntBE(i*4,3);
+      if (colours.has(rgb)) {
+        assert.equal(rgb,wanted,'Warning spill on '+name);
+        signal++;
+      }
+      if (rgb===0x6e2829) wax++;
+      if (name.startsWith('steam-jet-')) {
+        assert(x-hingeX>=-80 && x-hingeX<80 && y-hingeY>=-80 && y-hingeY<0,'Jet outside lane');
+        assert.equal(data[4*i+3],255,'Crack in the jet');
+      }
+      painted++;
     }
-    if (danger) { assert(signal>40,'No warning in '+name); continue; }
+    assert(painted>0,'Empty cut '+name);
+    if (name.startsWith('steam-jet-')) assert.equal(painted,160*80);
+    if (['spring-plate-ready','hour-weight-shackle-ready','steam-valve-wheel','popper-mine-dome'].includes(name))
+      assert(wax>40,'Missing seal on '+name);
+    if (wanted) { assert(ownLight && signal>40,'No warning in '+name); continue; }
     const q={bytes:()=>({data})}, test=rgb=>nearestDanger(q,[rgb]);
     const results=[test([1,1,1]),test([1/3,1/3,1/3]),test(lamp),minDanger66(q),nearestDanger(q,world)];
     results.forEach(({best,of},i)=>{
@@ -96,6 +121,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])
     writePng(file('png'),png);
     writeFileSync(file('json'),JSON.stringify(list,null,2)+'\n');
   }
+  assert(['picture','make','check'].includes(action),'Use make, picture or check');
   if (action!=='picture') checkStep3();
   if (action==='picture' || action==='make') {
     const { proofs }=await import('./trap-views.mjs');

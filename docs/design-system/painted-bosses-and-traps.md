@@ -101,6 +101,8 @@ Drawn in the exact flat two-fill dark-ink style of `hand.png`, `step-2-ui.png` a
 
 ## 3. Four remaining Step-3 trap families (`3C.3–6`)
 
+See [the four assembled mechanisms, their game-size pictures and timing](traps.md#step-3). The two pale lane guides and the steam arrow have their own light. They carry no danger colour. The small wax highlight and the brass are muted to keep their distance from Snare under a strong lamp.
+
 **Drawn by script at `160 px/Block`** into a BC7-aligned sheet (`traps-step3.png`, `1024 × 512` max, matching [traps.md](traps.md) and `docs/design-system/tools/traps.mjs`). `Pin organ` and `Trip thread` are already finished and passed in `art/first-world/traps.png`.
 
 **Shared Step-3 trap rules (from [traps.md](traps.md) & [living-world.md](../sandbox/living-world.md#6-traps)):**

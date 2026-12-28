@@ -2,10 +2,20 @@
 import { Picture, chain, lay, move, sized, turned } from './painted.mjs';
 import { drawn, real } from './drawn.mjs';
 import { stamp, spirit, save } from './side-ground-view.mjs';
-import { spring, weight, steam } from './trap-moves.mjs';
+import { spring, weight, steam, mine } from './trap-moves.mjs';
 
 const B=77, scale=B/160;
 const scenes={
+  'popper-mine':{
+    title:'06    Popper mine', note:'0.90 s of fuse    /    Hit radius 2.5 Blocks from the centre of the cell',
+    blocks:29, floor:280, below:216, lamps:[3.05,8.65,14.35,19.95], players:[1.04,27.98],
+    pits:[22,26],
+    show({pose}) {
+      for (const [x,t,label] of [[2.32,-1,'Ready'],[5.8,.1,'0.10   First spark'],[11.5,.4,'0.40   Short fuse'],
+        [17.2,.79,'0.79   Last spark'],[22,.92,'0.92   Burst'],[26,1.12,'1.12   Spent']])
+        pose(x,0,mine(t),label);
+    }
+  },
   'steam-valve':{
     title:'05    Steam valve', note:'0.70 s of whistle    /    1.50 s of steam    /    4.00 s to cool',
     blocks:21, floor:358, lamps:[3.65,10.35,17.32], players:[1.25,19.55],
@@ -48,23 +58,46 @@ const scenes={
   }
 };
 
-function background(w,h,floor,night,lamps) {
+function background(w,h,floor,night,lamps,pits=[]) {
   const page=new Picture(w,h);
   const top=real(night?'#111d34':'#588099'), bottom=real(night?'#364255':'#c4d3cc');
   const rock=real(night?'#192434':'#303e48'), lip=real(night?'#596170':'#8b9b9b');
   const ink=real('#0b111b');
   for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
     const i=(y*w+x)*4, weight=Math.min(1,y/floor)**2;
+    const hole=pits.some(c=>Math.abs(x+.5-c*B)<1.5*B);
+    const ground=floor+(hole?B:0);
     const d=Math.min(...lamps.map(l=>Math.hypot(x-l*B,y-floor+63)));
-    const glow=(night?.34:.055)*(Math.exp(-d*d/1700)+.28*Math.exp(-d*d/19500));
+    const glow=(night ? .34 : .055)*(Math.exp(-d*d/1700)+.28*Math.exp(-d*d/19500));
     for (let k=0;k<3;k++) {
       const sky=top[k]+(bottom[k]-top[k])*weight+glow*[1,.76,.43][k];
-      page.p[i+k]= y<floor ? sky : y<floor+3 || y>floor+12 ? ink[k] :
-        y<floor+6 && x%B>3 ? lip[k] : rock[k];
+      page.p[i+k]= y<floor ? sky : y<ground ? rock[k]*(1-.5*(y-floor)/B) :
+        y<ground+3 || y>ground+12 ? ink[k] : y<ground+6 && x%B>3 ? lip[k] : rock[k];
     }
     page.p[i+3]=1;
   }
   return page;
+}
+
+// Code circle at the exact fuse-cell radius. All the ink, ticks and red sit inside it.
+function ring(page,x,y,radius) {
+  const ink=real('#0b111b'), pale=real('#f6f4e4'), red=real('#f3443b');
+  for (let j=Math.floor(y-radius);j<y+radius;j++) for (let i=Math.floor(x-radius);i<x+radius;i++) {
+    const u=i+.5-x,v=j+.5-y, r=Math.hypot(u,v);
+    const depth=(radius-r)/scale;
+    if (depth < -1 || depth > 45) continue;
+    const angle=Math.atan2(v,u)*12/Math.PI, tick=Math.round(angle);
+    const side=Math.abs(angle-tick)*r*Math.PI/(12*scale), tip=tick%3?28:42;
+    const bands=[[0,20,ink],[4,16,pale],[8,16,red]];
+    if (side<6) bands.push([14,tip,ink]);
+    if (side<2.5) bands.push([18,tip-3,pale]);
+    for (const [a,b,c] of bands) {
+      const k=Math.min(1,.5+Math.min(depth-a,b-depth)*scale);
+      if (k<=0) continue;
+      const n=(j*page.w+i)*4;
+      for (let z=0;z<3;z++) page.p[n+z]+=(c[z]-page.p[n+z])*k;
+    }
+  }
 }
 
 function proof(name,scene,parts,worldLight) {
@@ -76,7 +109,7 @@ function proof(name,scene,parts,worldLight) {
     [w-163,18,'77 px per Block',16,'#c8d4d6']);
   for (let row=0;row<3;row++) {
     const night=row===1, y0=head+row*h;
-    const page=background(w,h,floor,night,lamps);
+    const page=background(w,h,floor,night,lamps,scene.pits);
     const light=(x,y)=>worldLight(night,1,Math.max(0,1-Math.min(...lamps.map(l=>Math.hypot(x-l*B,y-floor+63)))/(8*B)));
     if (night) for (const x of lamps) {
       stamp(page,'painted-lamp',x*B,floor,light(x*B,floor));
@@ -91,16 +124,17 @@ function proof(name,scene,parts,worldLight) {
     function pose(left,offset,frame,label,angle=0) {
       const x=left*B,y=floor+offset*B;
       const parent=chain(move(x,y),chain(turned(angle),sized(scale)));
-      for (const {name,x:u,y:v,sx=1,sy=1,turn=0,much=1} of frame) {
+      for (const {name,x:u,y:v,sx=1,sy=1,turn=0,much=1,radius} of frame) {
         const m=chain(parent,chain(move(u,v),chain(turned(turn),sized(sx,sy))));
         if (name==='trap-glint') { stamp(page,name,m[4],m[5]); continue; }
+        if (name==='circle') { ring(page,m[4],m[5],radius*scale); continue; }
         const p=parts.get(name);
         lay(page,p.q,chain(m,move(-p.hingeX,-p.hingeY)),{dark:p.ownLight?1:light(m[4],m[5]),much});
       }
       if (label) caption(left,label);
     }
     scene.show({pose,wall,page,floor,caption});
-    players.forEach((x,i)=>spirit(page,i?'reed':'wick',x*B,floor,'idle',night?.3:.075));
+    players.forEach((x,i)=>spirit(page,i?'reed':'wick',x*B,floor,'idle',night ? .3 : .075));
     if (row===2) for (let i=0;i<page.p.length;i+=4) {
       const l=(page.p[i]*.2126+page.p[i+1]*.7152+page.p[i+2]*.0722)/3;
       page.p.fill(l,i,i+3);

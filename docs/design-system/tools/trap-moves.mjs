@@ -68,11 +68,41 @@ export function steam(t) {
     const name='steam-valve-warn-'+stage;
     frame.push(cut(name,0,-160),cut(name+'-light',0,-160));
   } else {
-    const much=ready?.44:.68*(6.2-t)/4;
-    frame.push(cut('steam-wisp',-4,-158,{much,sy:ready?.78:1.35}));
+    const much=ready ? .44 : .68*(6.2-t)/4;
+    frame.push(cut('steam-wisp',-4,-158,{much,sy:ready ? .78 : 1.35}));
     if (ready) frame.push(glint(-24,-157));
   }
   frame.push(cut('steam-valve-wheel',-4,-57,{turn:ready?0:stage*90}));
+  return frame;
+}
+
+export function mine(t) {
+  const centre=-80;
+  if (t<0) return [cut('popper-mine-dome'),cut('popper-mine-ready',0,-101),glint(0,-166)];
+  if (t<.9) {
+    const name='popper-mine-warn-'+(1+Math.floor(t/.3));
+    const swell=1+.10*Math.sin(2*Math.PI*t/.9)**2;
+    return [
+      {name:'circle',x:0,y:centre,radius:400},
+      cut('popper-mine-dome',0,0,{sx:swell,sy:swell}),
+      cut(name,0,-101*swell),cut(name+'-light',0,-101*swell,{sx:swell})
+    ];
+  }
+  const age=t-.9, frame=[];
+  if (age>=.6) return frame;
+  for (let i=0;i<5;i++) {
+    const d=age*(i-2)*95;
+    frame.push(cut('popper-mine-smoke',d,centre-age*(i%2?265:124),
+      {sx:1+age*1.4,sy:1+age,turn:i*55,much:1-age/.6}));
+  }
+  for (let i=-2;i<=2;i++) {
+    const x=(18+age*251)*i, y=centre+age*(1800*age-1010+Math.abs(i)*214);
+    if (y<0) frame.push(cut('popper-mine-chip',x,y,{turn:i*83+age*750}));
+  }
+  if (age<2/60) for (let i=0;i<7;i++) {
+    frame.push(cut('popper-mine-burst-'+(age<1/60?1:2),0,centre,
+      {turn:i*360/7,sy:i%2?1:.78,much:age<1/60?1:.86}));
+  }
   return frame;
 }
 
@@ -84,6 +114,7 @@ export function checkMoves(parts) {
     let lit=false;
     for (const v of frame) {
       if (v.name==='trap-glint') continue;
+      if (v.name==='circle') continue;
       const part=names.get(v.name);
       assert(part,'Missing '+v.name);
       used.add(v.name);
@@ -107,5 +138,10 @@ export function checkMoves(parts) {
     assert.equal(jet[0].y,-160);
     assert.equal(jet.at(-1).y-80,-7*160);
   }
+  for (const t of [-1,0,.299,.3,.599,.6,.899,.9,.92,.94,1.5])
+    expect(mine(t),t>=0 && t<.9+2/60,t<0);
+  assert.deepEqual(mine(0)[0],{name:'circle',x:0,y:-80,radius:400});
+  assert.equal(mine(.9).filter(v=>v.name.endsWith('chip')).length,5);
+  assert.deepEqual(mine(1.5),[]);
   assert.equal(used.size,parts.length,'Unreachable cuts');
 }
