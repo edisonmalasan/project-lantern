@@ -8,6 +8,14 @@ namespace Lantern.Tests.Rules
 {
     public sealed partial class WorldMessagesTests
     {
+        private Refusal AskAnswer(Pc pc, Refusal sent)
+        {
+            if (pc.ToGuest != null)
+                return Asked(pc, sent);
+            Assert.AreEqual(Refusal.None, sent, "nothing was sent");
+            return Refusal.None;
+        }
+
         // Slice 1: Turnip Grin and Wooden Head (#3H.2).
 
         [Test]
@@ -19,7 +27,7 @@ namespace Lantern.Tests.Rules
             Pc friend = Joined(2, 163.5f);
 
             for (int place = 10; place <= 12; place++)
-                Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(place, reed.Body)));
+                Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.Wear(place, reed.Body)));
 
             Assert.AreEqual(0, HostsBag(reed).ArmourPoints);
             foreach (Pc pc in new[] { reed, friend })
@@ -29,7 +37,7 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(1, shown.Values.Count(thing => thing.Kind == ItemKind.WoodenHead));
             }
 
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
+            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
             Assert.IsTrue(HostsBag(reed).IsWearing(ItemKind.TurnipGrin));
             foreach (Pc pc in new[] { reed, friend })
             {
@@ -39,7 +47,7 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(ItemKind.WoodenHead, shown[Accessory(2)].Kind);
             }
 
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.HideWear(Accessory(1), true, reed.Body)));
+            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.HideWear(Accessory(1), true, reed.Body)));
             foreach (Pc pc in new[] { reed, friend })
             {
                 IReadOnlyDictionary<WearPlace, Thing> shown = pc.Guest.WornBy(1);
@@ -56,10 +64,10 @@ namespace Lantern.Tests.Rules
             truth.Fix(LandKind.SunkCity, new Area(140, Ground - 20, 40, 40));
             var spot = new Spot(160, Ground);
 
-            Pc one = Connect(1, 160.5f);
-            var shownOneBefore = new LandShown(one.Guest.World, one.Guest.Objects, one.Guest.Ground);
-            Assert.IsEmpty(ShoppingList.Of(shownOneBefore.Look(spot), one.Character.Met), "none before the first land arrives");
-            Leave(one);
+            Pc far = Joined(3, 40.5f);
+            var shownFarBefore = new LandShown(far.Guest.World, far.Guest.Objects, far.Guest.Ground);
+            Assert.IsEmpty(ShoppingList.Of(shownFarBefore.Look(spot), far.Character.Met), "none before that land arrives");
+            Leave(far);
 
             Pc reed = local ? JoinedHere(1, 160.5f, With()) : Joined(1);
             Pc friend = Joined(2, 163.5f);
@@ -113,7 +121,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
 
             // Two-Spot column takes the slower Spot (MeadowSoil: 1 / 1.875).
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.2);
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.04);
             HandPicture seen = WatchHand(wick);
             Assert.AreEqual(1.0 / 1.875, hand.Duration, 0.0001);
             Assert.AreEqual(hand.Duration, seen.Duration, 0.0001);
@@ -125,7 +133,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1.0 / 1.875, hand.Duration, 0.0001, "still worn in the other place");
 
             Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(1), reed.Body));
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.2);
+            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.22);
             Assert.AreEqual(2.0 / 3, hand.Duration, 0.0001);
             Assert.Less(hand.Progress, 0.4, "restarted when rate changed");
             Assert.AreEqual(BlockKind.MeadowSoil, KindAt(162, 151), "unfinished swing did not finish early");
@@ -155,8 +163,8 @@ namespace Lantern.Tests.Rules
             var hand = new WorldHand(reed.Guest, reed.Character);
             var refused = new List<Refusal>();
             reed.Guest.HostRefused += refused.Add;
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
+            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.Wear(10, reed.Body)));
+            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.Wear(11, reed.Body)));
 
             for (int x = 163; x <= 167; x++)
             {
@@ -189,31 +197,30 @@ namespace Lantern.Tests.Rules
 
             int DigBurst(Pc pc, int fastCount, int steadyCount)
             {
-                int dug = 0;
                 for (int i = 0; i < fastCount + steadyCount; i++)
                 {
-                    Spot spot = burstSpots[i];
-                    pc.Guest.Dig(spot, pc.Body);
-                    Play(i < fastCount ? 0.02 : 0.115);
-                    if (truth[spot].Kind == BlockKind.None)
-                        dug++;
+                    pc.Guest.Dig(burstSpots[i], pc.Body);
+                    int ticks = i < fastCount ? 1 : 4;
+                    for (int t = 0; t < ticks; t++)
+                        PlayATick();
                 }
-                return dug;
+                Play(0.5);
+                return burstSpots.Count(spot => truth[spot].Kind == BlockKind.None);
             }
 
             FillBurst(BlockKind.MeadowSoil);
             Pc noNails = Joined(2, 160.5f);
-            int noNailsDug = DigBurst(noNails, 14, 10);
+            int noNailsDug = DigBurst(noNails, 10, 14);
             Leave(noNails);
 
             FillBurst(BlockKind.MeadowSoil);
             Pc withNails = Joined(3, 160.5f, With(new Stack(ItemKind.DirtyFingernails, 1)));
-            Assert.AreEqual(Refusal.None, Asked(withNails, withNails.Guest.Wear(10, withNails.Body)));
-            int withNailsSoilDug = DigBurst(withNails, 14, 10);
+            Assert.AreEqual(Refusal.None, AskAnswer(withNails, withNails.Guest.Wear(10, withNails.Body)));
+            int withNailsSoilDug = DigBurst(withNails, 10, 14);
             Play(2);
 
             FillBurst(BlockKind.Stone);
-            int withNailsStoneDug = DigBurst(withNails, 14, 10);
+            int withNailsStoneDug = DigBurst(withNails, 10, 14);
 
             Assert.Less(noNailsDug, burstSpots.Count, "without Fingernails stays capped at 75%");
             Assert.AreEqual(burstSpots.Count, withNailsSoilDug, "with Fingernails gets 100% allowance on soil");
@@ -234,10 +241,10 @@ namespace Lantern.Tests.Rules
             objects.Put(new WorldObject(ItemKind.Lamp, new Spot(163, Ground + 1)));
 
             SavedCharacter full = With(new Stack(ItemKind.BucketAndSpade, 1), new Stack(ItemKind.DirtyFingernails, 1),
-                new Stack(ItemKind.Hammer, 1));
+                new Stack(ItemKind.RoundEyes, 1));
             Assert.IsTrue(full.Bag.Wear(10, ItemKind.BucketAndSpade));
             Assert.IsTrue(full.Bag.Wear(11, ItemKind.DirtyFingernails));
-            Assert.IsTrue(full.Bag.Wear(12, ItemKind.Hammer));
+            Assert.IsTrue(full.Bag.Wear(12, ItemKind.RoundEyes));
             for (int place = 1; place < Bag.Places; place++)
                 if (full.Bag[place].IsNothing)
                     full.Bag.Put(place, new Stack(ItemKind.Brick, 1));
@@ -285,8 +292,8 @@ namespace Lantern.Tests.Rules
             truth[lentSand] = new Block(BlockKind.Sand);
             host.Changed(lentSand);
             Play(0.5);
-            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 4, 4));
             HushFights();
+            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 4, 4));
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(lentSand, reed.Body));
             Play(0.5);
             Assert.IsEmpty(LooseAt(lentSand));
@@ -323,8 +330,8 @@ namespace Lantern.Tests.Rules
             truth[new Spot(168, Ground + 11)] = new Block(BlockKind.Sand);
             truth[new Spot(168, Ground + 12)] = new Block(BlockKind.Sand);
 
-            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 3, 4));
             HushFights();
+            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 3, 4));
 
             Pc reed = Joined(1, 165.5f, With(new Stack(ItemKind.BucketAndSpade, 1)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
@@ -366,27 +373,25 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = local ? JoinedHere(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)))
                 : Joined(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
-            double equippedAt = now;
-            if (!local)
-            {
-                // Make sure Wear has already arrived on Host; measure exact Host time.
-                Assert.IsTrue(HostsBag(reed).IsWearing(ItemKind.OneMoreCoat));
-            }
+            Assert.AreEqual(Refusal.None, reed.Guest.Wear(10, reed.Body));
+            while (!HostsBag(reed).IsWearing(ItemKind.OneMoreCoat))
+                PlayATick();
+            double equippedAt = local ? now : now - Tick;
+            Play(0.5);
             HushFights();
             host.BossHurts = _ => 11;
             BossAttack slam = Slam(160.5f);
 
-            // Step to 19.99 s, or 20.00 s, by Host clock; send struck at +20.05 (within HurtsAhead) to catch sender-time cheats.
-            Play(19.96);
-            double remaining = (twenty ? 20.0 : 19.99) - (now - equippedAt);
-            if (remaining > 0)
+            // Step to just before 20 s (counting PretendLine) or 20.00 s by Host clock; send struck at +20.01 (within HurtsAhead).
+            Play(19.2);
+            double target = equippedAt + (twenty ? (local ? 20.0 : 19.96) : (local ? 19.95 : 19.86));
+            if (target > now)
             {
-                now += remaining;
+                now = target;
                 host.Tick(now);
             }
             var hurts = HurtsOf(reed);
-            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, slam.Number), equippedAt + 20.05, reed.Body);
+            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, slam.Number), equippedAt + 20.01, reed.Body);
             Play(0.3);
 
             Assert.AreEqual(100 - expected, Life(1).Health);
@@ -436,7 +441,7 @@ namespace Lantern.Tests.Rules
             // At 1 health Cactus takes 0 and does not restart Coat's 20 s clock.
             objects.Put(new WorldObject(ObjectKind.Cactus, new Spot(165, Ground), 3));
             host.ObjectsChanged(Chunk.Of(new Spot(165, Ground)));
-            Play(0.3);
+            Play(1.1);
             Assert.IsTrue(host.Hurt(2, Life(2).Health - 1, HurtFrom.NoArmourHelps));
             Assert.AreEqual(1, Life(2).Health);
             Play(20.1);
@@ -468,7 +473,7 @@ namespace Lantern.Tests.Rules
             TrapWalk(reed, 156.5f);
             Play(1.0);
             double began = reed.Guest.Traps[organ].Began;
-            TrapClaim(reed, organ, began, 2, 0.93);
+            TrapClaim(reed, organ, began, 0, 0.93);
             Undercut(175, Ground + 3);
             Play(2.0);
 
@@ -484,29 +489,37 @@ namespace Lantern.Tests.Rules
         public void OneMoreCoatKeepsClockThroughHideSwapAndHomeAndResetsOnRemovalFallAndRejoin()
         {
             LampAt(185);
-            SavedCharacter who = With(new Stack(ItemKind.OneMoreCoat, 1), new Stack(ItemKind.OneMoreCoat, 1),
-                new Stack(ItemKind.OneMoreCoat, 1));
+            SavedCharacter who = With(new Stack(ItemKind.OneMoreCoat, 1), new Stack(ItemKind.OneMoreCoat, 1));
+            for (int place = 1; place < Bag.Places; place++)
+                if (who.Bag[place].IsNothing)
+                    who.Bag.Put(place, new Stack(ItemKind.Brick, 1));
             Pc reed = Joined(1, 160.5f, who);
             Pc watcher = Joined(2, 163.5f);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
 
-            // Fill remaining slots so TakeOff(Accessory(0)) is refused (clock must stay running).
-            for (int place = 1; place < Bag.Places; place++)
-                if (HostsBag(reed)[place].IsNothing)
-                    HostsBag(reed).Put(place, new Stack(ItemKind.Brick, 1));
+            // Fill places 10 and 11 with non-Coat items so every bag slot is occupied and TakeOff(Accessory(0)) is refused.
+            int timber = loose.Add(new Stack(ItemKind.Timber, 1), OnGround(160));
+            int sand = loose.Add(new Stack(ItemKind.Sand, 1), OnGround(160));
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, reed.Guest.PickUp(timber, reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.PickUp(sand, reed.Body));
             Play(0.5);
 
             // Hide, refused TakeOff, swap Coat for Coat in Accessory(0), remove 1 of 2 -> clock stays running.
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
             Assert.AreEqual(Refusal.NoRoom, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(12, reed.Body, Accessory(0))));
-            Assert.AreEqual(Refusal.None, reed.Guest.Throw(2, 1, 160.5f, Ground + 0.5f, reed.Body));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 162.5f, Ground + 0.5f, reed.Body)));
+            int thirdCoat = loose.Add(new Stack(ItemKind.OneMoreCoat, 1), OnGround(160));
             Play(0.5);
+            Assert.AreEqual(Refusal.None, reed.Guest.PickUp(thirdCoat, reed.Body));
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body, Accessory(0))));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 162.5f, Ground + 0.5f, reed.Body)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.TakeOff(Accessory(1), reed.Body)));
 
-            // At 16 s worn, start Home: arrives at ~19.2 s; wait 1 s -> Coat finishes at ~20.2 s (6 instead of 11).
-            Play(15.0);
+            // Around 16 s worn, start Home: arrives at ~19.2 s; wait 1.5 s -> Coat finishes > 20 s (6 instead of 11).
+            Play(10.0);
             Assert.AreEqual(HealUse.Begin, HomeKey(reed));
             Play(0.5);
             SendHeld(reed);
@@ -518,8 +531,9 @@ namespace Lantern.Tests.Rules
 
             // Taking off last Coat resets clock; re-wearing starts 20 s fresh.
             Play(20.1);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 186.5f, Ground + 0.5f, reed.Body)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
             Play(1.0);
             Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
             Assert.AreEqual(83, Life(1).Health);

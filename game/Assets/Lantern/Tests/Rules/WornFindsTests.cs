@@ -19,7 +19,8 @@ namespace Lantern.Tests.Rules
             host.JoinHere(1, who, new Body(20.5f, 10.4f, 0.8f, 0.8f));
             foreach (MobKind kind in kinds)
             {
-                int mob = host.MobsThere.Add(new MobState(kind, 21.5f, 10.5f, true));
+                int mob = host.MobsThere.Add(new MobState(kind, 21.5f, 10.5f, true,
+                    kind == MobKind.Gulp ? Swallowed.FlowerBed : Swallowed.Nothing));
                 host.MobBeaten(mob, new[] { 1 }, new Rolls(_ => 0), _ => 0);
             }
             return who.Met;
