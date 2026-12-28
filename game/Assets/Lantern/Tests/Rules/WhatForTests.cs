@@ -296,7 +296,7 @@ namespace Lantern.Tests.Rules
         public void WhatIsWornIsNotCounted()
         {
             SavedCharacter who = Who(Kinds(), bag: Bag.ToStartWith());
-            Assert.AreEqual(ItemKind.ScrapPick, who.Bag.Worn(Tool.Pick));
+            Assert.AreEqual(ItemKind.ScrapPick, who.Bag.Worn(Tool.Pick).Kind);
             Assert.AreEqual(0, Card(ItemKind.ScrapPick, who).Have);
         }
     }

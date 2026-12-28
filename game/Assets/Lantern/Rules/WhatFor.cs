@@ -58,7 +58,44 @@ namespace Lantern.Rules
         /// </summary>
         public static WhatFor Of(Thing about, SavedCharacter character, IEnumerable<Chest> chests)
         {
-            return new WhatFor(about, 0, 0, false, new ItemKind[0], new ItemKind[0], 0, new Source[0], 0);
+            if (about == null)
+                throw new ArgumentNullException(nameof(about));
+            if (character == null)
+                throw new ArgumentNullException(nameof(character));
+            if (chests == null)
+                throw new ArgumentNullException(nameof(chests));
+            Chest[] near = Crafting.Usable(chests);
+
+            // As on the crafting page: a recipe is known once one of its materials was held.
+            bool IsKnown(Recipe recipe) => recipe.Needs.Any(need => character.Known.Contains(need.Kind));
+
+            var makes = new List<ItemKind>();
+            var hidden = new HashSet<ItemKind>();
+            foreach (Recipe recipe in Recipe.All.Where(one => one.Needs.Any(need => need.Kind == about.Kind)))
+                foreach (ItemKind made in recipe.UpgradesTo > 0 ? new[] { Stronger } : recipe.Makes.Select(one => one.Kind))
+                    if (!IsKnown(recipe))
+                        hidden.Add(made);
+                    else if (!makes.Contains(made))
+                        makes.Add(made);
+            hidden.ExceptWith(makes);
+
+            // Trees, pots, chests and the ground are no secret: everybody walks past them.
+            bool IsNamed(Source source) => source.Kind switch
+            {
+                SourceKind.Made => Recipe.All.Any(recipe => recipe.Station == source.Station
+                    && recipe.Makes.Any(one => one.Kind == about.Kind) && IsKnown(recipe)),
+                SourceKind.MobOften or SourceKind.MobRare => character.Met.Has(source.Mob),
+                SourceKind.Boss => character.Met.HasBoss(source.Boss),
+                _ => true
+            };
+            IReadOnlyList<Source> all = Sources.Of(about.Kind);
+            Source[] from = all.Where(IsNamed).ToArray();
+
+            return new WhatFor(about, character.Bag.CountOf(about.Kind), near.Sum(chest => chest.CountOf(about.Kind)), near.Length > 0,
+                makes,
+                character.Known.Where(kind => Prices.MaySwap(about, kind))
+                    .OrderByDescending(kind => Item.Of(kind).Stage).ThenBy(kind => kind).ToArray(),
+                Prices.Pays(about).Coins, from, hidden.Count + all.Count - from.Length);
         }
     }
 }
