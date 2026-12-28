@@ -1,0 +1,224 @@
+# WorldSession: one class that plays a whole game for the program around it (#39, #42).
+
+[[break]]
+name = "a Guest who is let in stays where they were"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'Host.StandsAtItsLamp(player, width, height);'
+new = ''
+
+[[break]]
+name = "a Guest comes in by the World's first lamp, whatever they touched last"
+file = "game/Assets/Lantern/Rules/WorldHost.Arrivals.cs"
+old = 'lamps.Of(guest.Who.Id)'
+new = 'lamps.Of(System.Guid.Empty)'
+
+[[break]]
+name = "the Host comes in by the World's first lamp, whatever they touched last"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'Saved.Lamps.Of(Character.Id)'
+new = 'Saved.Lamps.Of(Guid.Empty)'
+
+[[break]]
+name = "a visit is not saved when somebody comes in"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = '''before this visit is on the disk.
+            Ask();'''
+new = '''before this visit is on the disk.'''
+
+[[break]]
+name = "the World is not saved when a Guest goes"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = '''Host.Disconnect(player);
+            Ask();'''
+new = 'Host.Disconnect(player);'
+
+[[break]]
+name = "a Guest may join under the Host's number"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'player == me || '
+new = ''
+
+[[break]]
+name = "a new World that cannot be written is played all the same"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'saves.Save(Saved, utc);'
+new = ''
+
+[[break]]
+name = "the hour of the World stands still"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'Saved.Clock.Passes(passed);'
+new = ''
+
+[[break]]
+name = "it saves by the clock in the middle of a fight"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'now >= nextSave && !Host.IsAnyFight'
+new = 'now >= nextSave'
+
+[[break]]
+name = "a boss's fight is no fight to the saving"
+file = "game/Assets/Lantern/Rules/WorldHost.Arrivals.cs"
+old = 'one.Now.Phase == BossPhase.Fighting'
+new = 'false'
+
+[[break]]
+name = "a Host who cannot save is gone all the same"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'SaveWrong != null && !anyway'
+new = 'false'
+
+[[break]]
+name = "a Host who will not keep it cannot leave"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'SaveWrong != null && !anyway'
+new = 'SaveWrong != null'
+
+[[break]]
+name = "what is in the air is lost at leaving"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = '''Host.LooseGroundLandsNow();
+            // Before anybody'''
+new = '''// Before anybody'''
+
+[[break]]
+name = "what is in the air is lost at a save"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = '''saver.WillBegin)
+                Host.LooseGroundLandsNow();'''
+new = '''saver.WillBegin)
+                ;'''
+
+[[break]]
+name = "the saver never says that it takes the moment"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'WillBegin => writing == null && running == null && waiting != null;'
+new = 'WillBegin => false;'
+
+[[break]]
+name = "it saves by the clock only every ten minutes"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'SavesEvery = 300;'
+new = 'SavesEvery = 600;'
+
+[[break]]
+name = "a Guest's character is not saved by the clock"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = 'else if (maySave && now >= nextSave)'
+new = 'else if (false)'
+
+[[break]]
+name = "a Guest saves before the Host has the visit on its disk"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = 'Me.IsIn && Character.Coming == Guid.Empty'
+new = 'Me.IsIn'
+
+[[break]]
+name = "a Guest who goes does not save"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = 'if (maySave)'
+new = 'if (false)'
+
+[[break]]
+name = "a Guest plays before the ground under them is there"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = ' && Me.Ground.Has(start))'
+new = ')'
+
+[[break]]
+name = "a Guest who is refused is not told why"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = 'Refused = Me.Refused;'
+new = ''
+
+[[break]]
+name = "a lost line reads as a goodbye"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = 'hostSaidGoodbye ? WorldSessionEnd.HostLeft : WorldSessionEnd.LineLost'
+new = 'WorldSessionEnd.HostLeft'
+
+[[break]]
+name = "a lost line ends the Host's own game"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = 'IsHost || State == WorldSessionState.Idle'
+new = 'State == WorldSessionState.Idle'
+
+[[break]]
+name = "a line that comes up unasked starts a game"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = '''State != WorldSessionState.Connecting)
+                return;'''
+new = '''State == WorldSessionState.Over)
+                return;'''
+
+[[break]]
+name = "a Guest's time is not counted"
+file = "game/Assets/Lantern/Rules/WorldSession.Guest.cs"
+old = 'CountPlay(passed);'
+new = ';'
+
+[[break]]
+name = "a second game is begun over a running one"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'State != WorldSessionState.Idle && State != WorldSessionState.Over'
+new = 'false'
+
+[[break]]
+name = "why the last game ended stays in the next"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'End = WorldSessionEnd.None;'
+new = ''
+
+[[break]]
+name = "why a file was not opened stays in the next game"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'SaveRefused = null;'
+new = ''
+
+[[break]]
+name = "the next game believes that the Host has the visit already"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'maySave = false;'
+new = ''
+
+[[break]]
+name = "nobody hears why a file was not opened"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'SaveRefused = (wrong as SaveRefusedException)?.Why;'
+new = ''
+
+[[break]]
+name = "nobody hears that an older copy is played"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = 'WorldOpenedAs = opened.As;'
+new = ''
+
+[[break]]
+name = "nobody hears that a save went wrong"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'SaveWrong = over.Wrong;'
+new = ''
+
+[[break]]
+name = "the World stays locked after the game"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'saves.Close(Saved);'
+new = ';'
+
+[[break]]
+name = "the character stays locked after the game"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'saves.Close(Character);'
+new = ';'
+
+[[break]]
+name = "the Host's time is not counted for the character"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'Character.SecondsPlayed += whole;'
+new = ''
+
+[[break]]
+name = "the World's time is not counted"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = 'Saved.SecondsPlayed += whole;'
+new = ';'

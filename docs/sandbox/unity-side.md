@@ -91,6 +91,8 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 
 **U10, as the Lead Programmer settled it:** the friend's PC is told dig or cut, `Target`, the second Spot if there is one, when it began and how long it takes, and when it stops or begins again on the same Spot. Only `Target` and the button would show swings that the Host refused and miss the slower second Block. `WornBy` gives the tool. Each accepted push of a Block is told once. Nothing is sent each step, and none of it changes the World. The six moves come after `Hurt` and before `Gap` in `SpiritMove`; the 14 old numbers stay, and `mask-motion.json` is made together with the C#.
 
+**U3, settled on 2026-12-26** (Producer): whoever comes in stands by their last lamp, else by the World's first, and the Host tells a Guest so with the existing `Moved` message. What `WorldSession` decides and what `GameSession` keeps is in the class comment of `WorldSession`.
+
 U1 comes first in its wave, because U4 and the shell are tried on its World. Its key is the sheet's own: there `K` is a workbench, while `WorldText` uses `K` for a cactus. U9 changes Step 0's movement, so it waits for a Unity run to be proven and goes on the shell's branch.
 
 **Not filled:** #45 (crafting), #46 (new Worlds: the maker is written, the screen is not), #47 (falling: nothing hurts yet). Of #44 only picking up and the quick bar.
