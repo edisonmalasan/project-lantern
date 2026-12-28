@@ -103,7 +103,7 @@ namespace Lantern.Tests.Rules
             int mob = Dummy(165);
             Blow blow = Swing(reed, ItemKind.LongSting);
             var line = new LongSting(blow);
-            Assert.AreEqual(163, line.EndOf(60, truth, objects).X, 0.001);
+            Assert.AreEqual(163f - CellCast.Hair, line.EndOf(60, truth, objects).X, 0.00001);
             Assert.IsEmpty(line.Step(truth, objects, new[] { (HitTarget.Mob(mob), mob, Mobs[mob].Room) }, now + 0.1));
             host.Tick(now = blow.Time + 0.1);
             Hit(reed, blow, HitTarget.Mob(mob));
