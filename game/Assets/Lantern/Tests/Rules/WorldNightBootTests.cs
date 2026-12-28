@@ -288,6 +288,16 @@ namespace Lantern.Tests.Rules
             return got;
         }
 
+        // The Host saves its World, then the Guest's PC its character. This is the character when its file is opened later.
+        private SavedCharacter FileOf(Pc guest)
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(saved, Evening);
+            Play(0.4, Apart);
+            new Saves(disk).Save(guest.Character, Evening);
+            return new Saves(disk).OpenCharacter(guest.Character.Id).It;
+        }
+
         [Test]
         public void OnItsFirstDefeatEachWhoTookPartHasOneChance()
         {
@@ -371,6 +381,7 @@ namespace Lantern.Tests.Rules
             Beats(reed, a);
             Play(0.4);
             Assert.AreEqual((24, 24, 0), (MissesOf(2), who.Finds.BadLuck.Misses(Counter.Mob(Boot)), BootsOf(who).InTheBag));
+            who = FileOf(reed);
             if (elsewhere)
             {
                 pcs.Remove(reed);
@@ -421,6 +432,7 @@ namespace Lantern.Tests.Rules
             if (withAFullBag)
                 Fill(who.Bag);
             Pc reed = Joined(2, 15, who);
+            who = FileOf(reed);
             Turns(a);
             reed.ToGuest = new PretendLine(999, _ => { });
             Beats(reed, a);
@@ -462,15 +474,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AnUmbrellaGivesNoneAndIsNoMiss()
+        public void AnUmbrellaGivesNoneAndIsNoMiss([Values] bool ofAGuest)
         {
-            Opens(LostThingKind.Umbrella);
+            Opens(LostThingKind.Umbrella, players: 2);
+            Pc pc = pcs[ofAGuest ? 1 : 0];
             host.Rolls = Always;
-            Misses(1, 24);
+            Misses(pc.Player, 24);
             Turns(a);
-            Beats(pcs[0], a);
-            Assert.AreEqual((24, (0, 0)), (MissesOf(1), BootsOf(pcs[0].Character)));
-            Assert.IsTrue(pcs[0].Character.Met.Has(MobKind.CrossUmbrella));
+            Beats(pc, a);
+            Play(0.3);
+            Assert.AreEqual((24, (0, 0)), (MissesOf(pc.Player), BootsOf(pc.Character)));
+            Assert.IsTrue(pc.Character.Met.Has(MobKind.CrossUmbrella));
         }
 
         [Test]

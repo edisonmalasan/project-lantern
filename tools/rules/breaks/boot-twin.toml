@@ -1,0 +1,201 @@
+# The Other Boot, slice 2S-4 (lost things under it, and winning one), docs/sandbox/ticket-boot.md. How: the top of
+# tools/break_rules.py.
+
+[[break]]
+name = "the sole passes over calm lost things"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+            foreach (int twin in night.TwinIds)
+                yield return HitTarget.LostThing(twin);
+'''
+new = '''
+'''
+
+[[break]]
+name = "it moves away from its player, not from the sole"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+Shoves(target.Number, player, from.X,'''
+new = '''
+Shoves(target.Number, player, guest.Seen.Value.X,'''
+
+[[break]]
+name = "nobody brought what the sole moved"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+Shoves(target.Number, player, from.X,'''
+new = '''
+Shoves(target.Number, NoPlayer, from.X,'''
+
+[[break]]
+name = "right under the middle it always goes to the right"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = '''
+one.FacesLeft = kick.FacesLeft;'''
+new = '''
+one.FacesLeft = false;'''
+
+[[break]]
+name = "the one blow does not ask which way"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+it.Landing, facesLeft)'''
+new = '''
+it.Landing, false)'''
+
+[[break]]
+name = "one that turns cross under the sole is hit as well"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = '''
+AsALostThing(target) ?? enemy'''
+new = '''
+enemy'''
+
+[[break]]
+name = "a kick moves one behind a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''
+kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView'''
+new = '''
+kick.Weapon == ItemKind.None && !OtherBoot.IsInView'''
+
+[[break]]
+name = "getting cross again renews the chance"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+isChance = isFirst && gives &&'''
+new = '''
+isChance = gives &&'''
+
+[[break]]
+name = "one that a Helper beat while all stood still has a chance"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+isChance = isFirst && gives &&'''
+new = '''
+isChance = isFirst &&'''
+
+[[break]]
+name = "an umbrella gives one too"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+gives && it.Kind == MobKind.CrossBoot;'''
+new = '''
+gives;'''
+
+[[break]]
+name = "whoever is in the World has a chance"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+takingPart.Distinct().Where('''
+new = '''
+guests.Keys.Where('''
+
+[[break]]
+name = "one chance for all together"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+foreach (int player in players)
+            {
+                Guest guest'''
+new = '''
+foreach (int player in players.Take(1))
+            {
+                Guest guest'''
+
+[[break]]
+name = "Luck has no say"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+MayWinABoot(mob, guest, rolls, luck(player))'''
+new = '''
+MayWinABoot(mob, guest, rolls, 0)'''
+
+[[break]]
+name = "the odds of an ordinary night"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = '''
+Rarity, rareNight: true)'''
+new = '''
+Rarity)'''
+
+[[break]]
+name = "misses are shared with Returned Post"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = '''
+Counter.Mob(ItemKind.OtherBoot)'''
+new = '''
+Counter.Mob(ItemKind.ReturnedPost)'''
+
+[[break]]
+name = "a full bag loses it"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                    guest.Who.Owed.Add(rest);'''
+new = '''
+                    continue;'''
+
+[[break]]
+name = "a miss is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+            Takes(guest, loot);
+            if (loot.Things.Count > 0)
+'''
+new = '''
+            if (loot.Things.Count > 0)
+                Takes(guest, loot);
+            if (loot.Things.Count > 0)
+'''
+
+[[break]]
+name = "a miss is shown as a find"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+if (loot.Things.Count > 0)'''
+new = '''
+if (loot.Things.Count >= 0)'''
+
+[[break]]
+name = "the find does not say from whom"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+writer.Write(mob);'''
+new = '''
+writer.Write(0);'''
+
+[[break]]
+name = "nobody remembers a cross one"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+guest.Who.Met.Add(it.Kind)'''
+new = '''
+false'''
+
+[[break]]
+name = "their PC never hears that they met an umbrella"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''
+                else if (isNew)
+                    TellCharacter(guest);
+'''
+new = '''
+'''
+
+[[break]]
+name = "nobody knows where The Other Boot comes from"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+mob == MobKind.CrossBoot && kind'''
+new = '''
+mob == MobKind.CrossUmbrella && kind'''
+
+[[break]]
+name = "a Cross Boot gives one often"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+MobDrops.CalmedBoot.Item)
+                rank = 1;'''
+new = '''
+MobDrops.CalmedBoot.Item)
+                rank = 2;'''
