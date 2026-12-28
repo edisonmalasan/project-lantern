@@ -10,7 +10,7 @@ Written 2026-12-29 by the Level Designer (AI), for the Producer and Lead Program
 
 ---
 
-## 1. Numbers asked for before building
+## 1. Numbers asked for before building (all granted)
 
 | Kind | File | Ask for | Why |
 |---|---|---|---|
@@ -92,7 +92,7 @@ Only this. Everything else is the same in every Small World.
    - **One step back:** if nook *i* has no legal candidate, nook *i − 1* goes on through **all** its remaining candidates until *i* has one. Never further back. Then the attempt is over.
 4. **Mirror last:** `Chance(seed, attempt, 56).Range(0, 1) == 0`. Then an area starts at `2000 - x - w`, a Spot at `1999 - x`, west and east change sides, and nothing is drawn or searched afterwards. For tests an internal overload forces either side.
 
-**Does it always fit?** Counted on paper over every pair of side shafts and every Meadow shaft ([the reader's count](#7-what-the-reader-found)): the only thing that can end an attempt is a Whitewood shaft across Rare 1's way, 26 attempts in 100 (question 1). Then the next attempt draws another Whitewood. Twenty such in a row come less than once in 10¹¹ seeds, and then the player is asked for another seed, as today. Else at most Flames 2, 4 and 5 move, by 14 columns or fewer. **So the step back never happens in a real World.** It is in the approved sheet, and cheap; it is tested on a small made-up table.
+**Does it always fit?** Counted on paper over every pair of side shafts and every Meadow shaft ([the reader's count](#7-what-the-reader-found)): the only thing that can end an attempt is a Whitewood shaft across Rare 1's way, 26 attempts in 100. That attempt is thrown away, and the next attempt draws another Whitewood. Twenty such in a row come less than once in 10¹¹ seeds, and then the player is asked for another seed, as today. Else at most Flames 2, 4 and 5 move, by 14 columns or fewer. **So the step back never happens in a real World.** It is in the approved sheet, and cheap; it is tested on a small made-up table.
 
 ---
 
@@ -192,7 +192,8 @@ Then two or three lines in CLAUDE.md at `WorldMaker`: what `SmallPlan.Draw` give
 
 **How it was counted:** a small script outside the repository, over all 120 orders of the Whitewood and all 42 of the Dunes with every pair of shafts `SideLayout` allows, and every column of the Meadow's shafts with the dark wood on either side. With four columns of floor before Flames 1 and 2: Flame 2 moves 12 to 14 columns, Flame 5 2 to 4, Flame 4 at most 4. The drift to Flame 1 is 38 to 104 columns long. No drift meets a reserved place. It is a count on paper; test 7 of slice 2 asks the real code.
 
-**For the Producer, before slice 2** (slice 1 does not wait):
+**Answered by the Producer, 2026-12-29:**
 
-1. **A Whitewood shaft across Rare 1's way** (columns 580, 586, 588 or 594, 26 attempts in 100). The sheet says: share its landing. **Advice: throw the attempt away.** The player then never meets a way down just there; nothing else changes. Sharing needs three more shapes of that landing, and a shaft at 588 comes down on the find itself.
-2. **The long drift to Flame 1,** up to 104 columns, where the sheet says "a short drift". **Advice: leave it.** It is a tunnel of some ten seconds with a light at its end. Shorter means another target for Flame 1, nearer to the Meadow's west shaft, and then Flame 4 moves too.
+1. **A Whitewood shaft across Rare 1's way** (columns 580, 586, 588 or 594, 26 attempts in 100): that attempt is thrown away. No shared landing. The player then never meets a way down just there; nothing else changes.
+2. **The drift to Flame 1** may be up to 104 columns long.
+3. **Granted:** `SaveFile.Version` 23, plan format 3, maker step 56.
