@@ -32,14 +32,20 @@ namespace Lantern
 
         private void Awake()
         {
+            session = GameSession.Current;
             RectTransform column = MenuUi.Column(transform, "Pause menu", new Color(0f, 0f, 0f, 0.7f));
             menu = column.parent.gameObject;
             resume = MenuUi.Button(column, UiText.Resume, Close);
             invite = MenuUi.Button(column, UiText.Invite, () => session.Invite());
             controls = MenuUi.Button(column, UiText.Controls, () => controlsPage.Open(menu, controls));
             settings = MenuUi.Button(column, UiText.Settings, () => settingsPage.Open(menu, settings));
-            leave = MenuUi.Button(column, UiText.Leave, Leave);
-            leaveAnyway = MenuUi.Button(column, UiText.LeaveAnyway, () => session.Leave(true));
+            leave = MenuUi.Button(column, session.IsWorld && session.IsHost ? UiText.SaveAndLeave : UiText.Leave, Leave);
+            // The fifth row stays in the layout even while its button is hidden. A second click retries.
+            var slot = new GameObject("Reserved leave row", typeof(RectTransform));
+            slot.transform.SetParent(column, false);
+            ((RectTransform)slot.transform).sizeDelta = ((RectTransform)leave.transform).sizeDelta;
+            slot.SetActive(session.IsWorld);
+            leaveAnyway = MenuUi.Button(slot.transform, UiText.LeaveAnyway, () => session.Leave(true));
             leaveAnyway.gameObject.SetActive(false);
             MenuUi.Label(column, UiText.PauseHint);
             notice = MenuUi.Message(column);
@@ -47,7 +53,6 @@ namespace Lantern
             controlsPage = MenuPage.Controls(transform);
             settingsPage = MenuPage.Settings(transform);
 
-            session = GameSession.Current;
             session.Changed += ShowNotice;
 
             toggle = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
@@ -86,7 +91,7 @@ namespace Lantern
             else if (settingsPage.IsOpen)
                 settingsPage.Focus();
             else
-                MenuUi.Focus(resume);
+                MenuUi.Focus(session.RetrySave ? leave : resume);
         }
 
         private void Open()
@@ -110,20 +115,33 @@ namespace Lantern
                 MenuUi.Chain(resume, controls, settings, leave);
             menu.SetActive(true);
             IsOpen = true;
-            ShowNotice();
             IsCovering = true;
             MenuUi.Focus(resume);
+            ShowNotice();
         }
 
         private void ShowNotice()
         {
             notice.text = session.Notice;
             if (!session.RetrySave)
+            {
+                if (leaveAnyway.gameObject.activeSelf)
+                {
+                    leaveAnyway.gameObject.SetActive(false);
+                    MenuUi.Chain(resume, controls, settings, leave);
+                }
                 return;
+            }
             if (!IsOpen)
+            {
                 Open();
+                return;
+            }
+            controlsPage.Close();
+            settingsPage.Close();
             leaveAnyway.gameObject.SetActive(true);
             MenuUi.Chain(resume, controls, settings, leave, leaveAnyway);
+            MenuUi.Focus(leave);
         }
 
         /// <summary>From a page to the menu, and from the menu to the game.</summary>

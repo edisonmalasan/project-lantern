@@ -234,7 +234,8 @@ namespace Lantern
                 quitWhenIdle = false;
                 invitedBy = 0;
                 RetrySave = true;
-                Tell(UiText.RetrySave);
+                Notice = UiText.RetrySave;
+                Changed?.Invoke(); // Even the same error must bring retry back from a subpage.
                 return;
             }
             RetrySave = false;
@@ -257,6 +258,11 @@ namespace Lantern
                     End(why);
                 else if (State != SessionState.Playing && World.Playing)
                     Enter(SessionState.Playing);
+                else if (RetrySave && World.Session.SaveWrong == null)
+                {
+                    RetrySave = false;
+                    Tell("");
+                }
             }
             // Steam may be opened, or opened again, while the player waits. Without it no invitation is heard.
             if (wantsSteam && lobby == null && !steam.Service.CanNeverStart &&
@@ -529,6 +535,11 @@ namespace Lantern
                 World = null;
                 RetrySave = false;
             }
+            if (why == SessionEnd.SaveFailed)
+            {
+                quitWhenIdle = false;
+                invitedBy = 0;
+            }
             // A hint about inviting belongs to the game that is ending. LastEnd says why it ended.
             Notice = "";
             // A game left for an invitation keeps the lobby, which has already moved to the new Host's.
@@ -566,9 +577,11 @@ namespace Lantern
             }
         }
 
-        private bool OnWantsToQuit()
+        internal bool OnWantsToQuit()
         {
-            if (quitWhenIdle || !IsHost || State != SessionState.Playing)
+            if (State == SessionState.Leaving)
+                return false;
+            if (World == null && (!IsHost || State != SessionState.Playing))
                 return true;
 
             quitWhenIdle = true;

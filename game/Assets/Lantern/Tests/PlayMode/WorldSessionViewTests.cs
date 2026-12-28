@@ -137,7 +137,7 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator AFailedCharacterSaveIsReportedEvenWhenTheHostSaysGoodbye()
+        public IEnumerator AFailedCharacterSaveIsReportedEvenWhenTheHostSaysGoodbye([Values] bool closeWindow)
         {
             GameSession host = Copy(), guest = Copy();
             host.PlayWorld();
@@ -150,8 +150,11 @@ namespace Lantern.Tests
             Directory.CreateDirectory(obstacle);
             try
             {
-                host.Leave();
-                yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle, "Host's goodbye");
+                if (closeWindow)
+                    Assert.IsFalse(guest.OnWantsToQuit());
+                else
+                    host.Leave();
+                yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle, "Guest to finish saving");
                 Assert.AreEqual(SessionEnd.SaveFailed, guest.LastEnd);
                 Assert.IsNotEmpty(UiText.Message(guest.LastEnd));
             }

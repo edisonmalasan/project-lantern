@@ -5,15 +5,31 @@ namespace Lantern
     {
         public const string Title = "Project Lantern";
         public const string Play = "Play";
-        public const string World = "Play World";
-        public const string RetrySave = "Could not save the World. Check your disk space and choose Leave to try again.";
-        public const string LeaveAnyway = "Leave without saving";
+        // Draft keys from first-world-shell-ui. Keep the Writer's replacements together.
+        private static readonly System.Collections.Generic.Dictionary<string, string> words = new()
+        {
+            ["menu.play_world"] = "Play World",
+            ["pause.leave_anyway"] = "Leave without saving",
+            ["save.retry_leave.do"] = "Check your disk space and try saving again.",
+            ["save.ended.do"] = "Some changes may be lost.",
+
+            ["save.failed"] = "This could not be saved. Is your disk full?",
+            ["pause.leave"] = "Save and leave",
+            ["pause.leave_guest"] = "Leave",
+        };
+
+        public static string Words(string key) => words[key];
+        private static string Pair(string cause, string action) => Words(cause) + "\n" + Words(action);
+        public static string World => Words("menu.play_world");
+        public static string RetrySave => Pair("save.failed", "save.retry_leave.do");
+        public static string LeaveAnyway => Words("pause.leave_anyway");
+        public static string SaveAndLeave => Words("pause.leave");
         public const string Join = "Join";
         public const string Address = "Host address";
         public const string Cancel = "Cancel";
         public const string Quit = "Quit";
         public const string Resume = "Resume";
-        public const string Leave = "Leave";
+        public static string Leave => Words("pause.leave_guest");
         public const string PauseHint = "The game keeps running.";
         public const string Starting = "Starting...";
         public const string Joining = "Joining...";
@@ -49,7 +65,7 @@ namespace Lantern
             SessionEnd.CharacterUnreadable => "The Host could not read this character. Check your game version.",
             SessionEnd.SaveInUse => "Another copy of the game has this save open. Close it and try again.",
             SessionEnd.CannotOpenWorld => "Could not open the World or character. Check your saves and disk space.",
-            SessionEnd.SaveFailed => "Could not save before leaving. Some changes may be lost.",
+            SessionEnd.SaveFailed => Pair("save.failed", "save.ended.do"),
             SessionEnd.ConnectionLost => "Lost the connection to the Host.",
             SessionEnd.CouldNotJoin => "No game answered. Check the address and that the Host is playing.",
             SessionEnd.BadAddress => "That address does not work. Check how it is written.",
