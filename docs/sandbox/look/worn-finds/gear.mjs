@@ -1,8 +1,9 @@
 // The Shopping List uses the selected place's card. One camera, one character's Met.
 import { readFileSync } from 'node:fs';
 import { figure, player } from '../wire.mjs';
-import { fade, glow, star } from '../city.mjs';
+import { fade, glow, halo, star } from '../city.mjs';
 import { scene } from '../street-hud.mjs';
+import { mob } from './mobs.mjs';
 import { box, dim, dot, focus, gold, group, ink, label, line, p, paper, rule, thread } from '../step-3/screen.mjs';
 
 const words = new Map();
@@ -80,7 +81,13 @@ export function friend({s}) {
     +figure(1,960,752,1,{flip:true,glow:.4})+group(960,540,arrow);
 }
 
-export function list({s,night,pad,met}) {
+function threat() {
+  return '<defs>'+halo('slam','#f3443b')+'</defs>'+glow(243,671,97,.39,'slam')
+    +mob('trundler',185,752,{pose:'warning',eyes:false,lighting:'lit'})
+    +line('M960 4V1076',gold,3)+fade(.2,line('M956 4V1076',gold,9));
+}
+
+export function list({s,night,pad,met,danger}) {
   const face = scene(2,night,{type:s})
     +figure(0,560,752,1,{glow:.4})+group(560,581,arrow)
     +figure(1,787,752,1,{flip:true,glow:.4});
@@ -94,8 +101,9 @@ export function list({s,night,pad,met}) {
   const keys = rule(1000,966,880)+key(1079,1018,pad?'A':'Enter',s,pad)
     +label(1174,1029,say('help.choose'),242,28*s)
     +key(1624,1018,pad?'B':'Esc',s,pad)+label(1693,1029,say('menu.back'),181,28*s);
+  const names=danger?['button_thief','silt_diver']:met?['wick_snipper','downpipe','moth_lamp']:['trundler','wick_snipper','downpipe'];
   return face+box(960,0,960,1080,'url(#wash)')+box(960,0,2,1080,'#51717b')+header(s,pad)
-    +places+rule(1000,542,880)+group(1000,542,card(met?['wick_snipper','downpipe','moth_lamp']:['trundler','wick_snipper','downpipe'],s))+keys;
+    +places+rule(1000,542,880)+group(1000,542,card(names,s))+keys+(danger?threat():'');
 }
 
 // Four independent crops, including the longest pair that can occur together in the Dunes.
