@@ -91,6 +91,7 @@ namespace Lantern.Rules
                     homeSigns.Remove(gone);
                     worn.Remove(gone);
                     faces.Remove(gone);
+                    boots.Remove(gone);
                     return true;
                 case MessageKind.Face:
                     HearOfFace(reader);

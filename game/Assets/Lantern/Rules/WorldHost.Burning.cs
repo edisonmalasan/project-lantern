@@ -104,7 +104,7 @@ namespace Lantern.Rules
 
         private void HitFlame(Asked asked, int use, Spot spot, CellSide side)
         {
-            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.HitFlame(asked.Player, use, world, spot, side, clock);
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.HitFlame(asked.Player, use, world, spot, side, clock, objects);
             if (IsRefused(asked, WeaponAsk.HitFlame, use, refusal))
                 return;
             StuckFlame flame = Weapons.Flames.Of(world, spot, side, clock).Value;

@@ -1,0 +1,155 @@
+[[break]]
+name = "a made-up piece of the Boot sends the ball on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "(hit.Piece != 0 || hit.Flight != 0)"
+new = "hit.Flight != 0"
+
+[[break]]
+name = "a made-up flight of the Boot sends the ball on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "(hit.Piece != 0 || hit.Flight != 0)"
+new = "hit.Piece != 0"
+
+[[break]]
+name = "a short push leaves the clock free"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "Right ? ToX > FromX : ToX < FromX"
+new = "(Right ? ToX - FromX : FromX - ToX) > Body.Touch"
+
+[[break]]
+name = "the Boot cuts a hidden knot"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, knot)"
+new = "false"
+
+[[break]]
+name = "one hidden knot hides the whole rope"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "kick, knot))\n                    continue;"
+new = "kick, knot))\n                    return new HitAnswer(HitRefusal.TooFar);"
+
+[[break]]
+name = "a kick reaches the Kettle through a door"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "trail?.Room(), objects, trail?.Bodies"
+new = "trail?.Room(), null, trail?.Bodies"
+
+[[break]]
+name = "a kick reaches the flame through a door"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "spot, side, clock, objects"
+new = "spot, side, clock, null"
+
+[[break]]
+name = "a kick bats a hidden stone"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "made.Blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, made.Blow, there)"
+new = "false"
+
+[[break]]
+name = "a kick turns a hidden letter"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, blow, letter)"
+new = "false"
+
+[[break]]
+name = "the Boot strikes from the toe even after the sole was clipped"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = "(sole.Is.Left + sole.Is.Right) / 2"
+new = "sole.Is.Left + OtherBoot.WidthOf(sole.Is.Count) / 2"
+
+[[break]]
+name = "one player grows the other player's boot"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = "kickers.Add(kick.Player, one = new Kicker());"
+new = "kickers.Add(kick.Player, one = kickers.Values.FirstOrDefault() ?? new Kicker());"
+
+[[break]]
+name = "a refusal loses the other player's accepted shadow"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = "bootGuesses.RemoveAll(kick => kick.Use == number);"
+new = "bootGuesses.RemoveAll(kick => kick.Use == number);\n                        foreach (int owner in new List<int>(boots.Keys))\n                            if (owner != Player) boots.Remove(owner);"
+
+[[break]]
+name = "the Boot looks for cover at the reported place instead of the stone"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "!OtherBoot.IsInView(world, objects, made.Blow, there)"
+new = "!OtherBoot.IsInView(world, objects, made.Blow, new Body(x, y, there.Width, there.Height))"
+
+[[break]]
+name = "only the height of a blocked bat is corrected"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "(x, y) = (state.X, state.Y);"
+new = "y = state.Y;"
+
+[[break]]
+name = "a closed door lets a batted stone jump through"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "x, y, 0f, platformsStop: false, objects: objects)"
+new = "x, y, 0f, platformsStop: false)"
+
+[[break]]
+name = "the batter's place is ignored even in the clear"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "if (CellCast.First(world, state.X, state.Y, x, y, 0f, platformsStop: false, objects: objects) != null)"
+new = "if (true)"
+
+[[break]]
+name = "the Host corrects the bat but tells the old place"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "accepted = new StoneBat(player, x, y, wayX, wayY, facesLeft, touched + SkipStone.Held, counted);"
+new = "accepted = new StoneBat(player, state.X + across, state.Y + upwards, wayX, wayY, facesLeft, touched + SkipStone.Held, counted);"
+
+[[break]]
+name = "a second kick sends a blocked ball on at the same instant"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "one.Ball.Run > 0 && one.Ball.At == clock"
+new = "one.Ball.Run > 0 && one.Ball.At > clock"
+
+[[break]]
+name = "a blocked ball has to wait a tenth of a second"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "one.Ball.Run > 0 && one.Ball.At == clock"
+new = "one.Ball.Run > 0 && clock - one.Ball.At < 0.1"
+
+[[break]]
+name = "the Boot sees a corner between two places of a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own.Value, room, trail?.Bodies"
+new = "own.Value, room, null"
+
+[[break]]
+name = "the Boot only looks for the Mob at its last place"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own.Value, room, trail?.Bodies"
+new = "own.Value, room, trail?.Bodies.Take(1)"
+
+[[break]]
+name = "the Boot only looks where the Mob started"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own.Value, room, trail?.Bodies"
+new = "own.Value, room, trail?.Bodies.Reverse().Take(1)"
+
+[[break]]
+name = "the Boot sees the empty corner of a Kettle's jump"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "trail?.Room(), objects, trail?.Bodies"
+new = "trail?.Room(), objects, null"
+
+[[break]]
+name = "a kick cannot reach the Kettle where it was visible"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "trail?.Room(), objects, trail?.Bodies"
+new = "trail?.Room(), objects, trail?.Bodies.Take(1)"
+
+[[break]]
+name = "only the others hear of a corrected bat"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "asked.Guest.Send(Turned(true));"
+new = "return;"
+
+[[break]]
+name = "the batter hears a second message even in the clear"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (said.X != accepted.X || said.Y != accepted.Y)"
+new = "if (true)"
