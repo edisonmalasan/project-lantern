@@ -23,7 +23,7 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Waits for a free place | Frost mint, fir, palm and small plants PASS (merged); next: the cactus cuts and the traps | The Artist |
 | **Writer Designer** | Working | `#98` `2R-5`: the stall's counter (`feat/night-stall` on `feat/night-cross`), with `OpenedAt` | Producer review & count |
-| **Lead Programmer** | Working | `#93` `2L-7`, then `2L-8` (`feat/nobody-house-won`); later the `feat/unity-world` sync | Producer review & count |
+| **Lead Programmer** | Working | `#93` `2L-8`, the gifts (`feat/nobody-gifts` on `feat/nobody-house-won` `a4c304b5`, which passed review); later the `feat/unity-world` sync | Producer review & count |
 | **Item Programmer** | Working | `#91` Camel Spit (`feat/camel-spit`) | Producer review & count |
 | **Artist and Animator** | Working | The cactus cuts (`art/cactus-cuts`), then the `3C.3–6` traps (`art/traps-step3`) | Art Director |
 | **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
@@ -37,4 +37,4 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
 
-*Next code pickups when an active programmer finishes (ready in [briefs.md](briefs.md)):* (1) finish paused `feat/camel-spit` (`751ee148`, `#91` — [Brief P1](briefs.md#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit)); (2) finish paused `feat/nobody-house-won` (`534f62a7`, `#93` `2L-7` + `2L-8` — [Brief P2](briefs.md#p2-next-free-programmer-finish-nobody-home-2l-7-and-2l-8-93-featnobody-house-won)); (3) standalone Step-3 `3H.1` accessory places (`HideWear = 204` — [Brief P3](briefs.md#p3-next-free-programmer-accessory-places-3h1-hidewear-204)).
+*Next code pickup for a free programmer:* `3H.1`, the Accessory places ([Brief P3](briefs.md#p3-next-free-programmer-accessory-places-3h1-hidewear-204)), promised to the Gameplay Programmer.
