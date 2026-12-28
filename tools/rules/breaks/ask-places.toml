@@ -1,0 +1,67 @@
+# Its places, read from the Plan (slice 4b).
+
+[[break]]
+name = "the Host does not read its places from the Plan"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);\n"
+new = ""
+
+[[break]]
+name = "every made World has Great-Uncle Gulp's green"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "bool hasGreen = plan.Finds.Exists(find => find.Kind == FindKind.EmptyPlot);"
+new = "bool hasGreen = true;"
+
+[[break]]
+name = "no made World has a Belfry"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "new AdvicePlaces(true, hasGreen,"
+new = "new AdvicePlaces(false, hasGreen,"
+
+[[break]]
+name = "the first World has no Belfry"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "return new AdvicePlaces(true, hasGreen);"
+new = "return new AdvicePlaces(false, hasGreen);"
+
+[[break]]
+name = "the wood is always to the right of the fall"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "fall.Flipped ? fall.X : fall.X + WorldMaker.RingingField"
+new = "fall.X + WorldMaker.RingingField"
+
+[[break]]
+name = "the wood is always to the left of the fall"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "fall.Flipped ? fall.X : fall.X + WorldMaker.RingingField"
+new = "fall.X"
+
+[[break]]
+name = "the fall belongs to the wood"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "fall.Width - WorldMaker.RingingField, 16"
+new = "fall.Width, 16"
+
+[[break]]
+name = "the places are those of another seed"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "SideLayout.Draw(plan.Seed, plan.Attempt)"
+new = "SideLayout.Draw(plan.Seed + 1, plan.Attempt)"
+
+[[break]]
+name = "the places begin a row too high"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "WorldRecipe.Larger.FlatRow + 1;"
+new = "WorldRecipe.Larger.FlatRow + 2;"
+
+[[break]]
+name = "the wood is as high as the hill"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "WorldMaker.RingingField, 16)"
+new = "WorldMaker.RingingField, 20)"
+
+[[break]]
+name = "the hill is as low as the wood"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "sand.Width, 20)"
+new = "sand.Width, 16)"

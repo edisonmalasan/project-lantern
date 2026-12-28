@@ -27,7 +27,7 @@ namespace Lantern.Rules
     {
         None,
         Favourite,
-        /// <summary>A thing of a Quest. There is none yet: the first is the bun.</summary>
+        /// <summary>A thing of a Quest, warm or cold.</summary>
         Quest,
         Boss,
         Ground,
@@ -57,7 +57,12 @@ namespace Lantern.Rules
         public static readonly IReadOnlyList<Offer> Sold = Array.AsReadOnly(new[]
         {
             new Offer(ResidentKind.Crumb, ItemKind.LampOil, 4),
-            new Offer(ResidentKind.Crumb, ItemKind.RestPotion, 30, perDay: 5)
+            new Offer(ResidentKind.Crumb, ItemKind.RestPotion, 30, perDay: 5),
+            new Offer(ResidentKind.Peg, ItemKind.Door, 12),
+            new Offer(ResidentKind.Peg, ItemKind.Table, 40),
+            new Offer(ResidentKind.Peg, ItemKind.Chair, 40),
+            new Offer(ResidentKind.Peg, ItemKind.Chest, 40),
+            new Offer(ResidentKind.Peg, ItemKind.Bed, 60)
         });
 
         // Half of what the one step that makes a weapon stronger takes: 8 brass bars.
@@ -82,7 +87,7 @@ namespace Lantern.Rules
                 ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell }),
             (11, new[] { ItemKind.Forge2 }),
             (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
-            (8, new[] { ItemKind.StrayHand }),
+            (8, new[] { ItemKind.StrayHand, ItemKind.Conker }),
             (7, new[] { ItemKind.PearlLamp }),
             (6, new[] { ItemKind.Chest, ItemKind.RestPotion }),
             (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost, ItemKind.Stamp,
@@ -97,7 +102,7 @@ namespace Lantern.Rules
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
                 ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
-                ItemKind.Chair, ItemKind.PaperLantern }),
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
             (1, new[] { ItemKind.Timber, ItemKind.Lamp }));
 
         private static Dictionary<ItemKind, Paid> Table(params (int Coins, ItemKind[] Items)[] lines)
@@ -106,6 +111,7 @@ namespace Lantern.Rules
             foreach (var (coins, items) in lines)
                 foreach (ItemKind kind in items)
                     table.Add(kind, new Paid(coins));
+            Refuse(NoSale.Quest, ItemKind.Bun, ItemKind.ColdBun);
             Refuse(NoSale.Boss, ItemKind.BellBronze, ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.PondOnAStick,
                 ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle, ItemKind.SoftLanding, ItemKind.Boat,
                 ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass);
@@ -154,6 +160,6 @@ namespace Lantern.Rules
             !favourite && IsSwapped(give.Kind) && IsSwapped(get.Kind) && give.Kind != get.Kind && get.Stage <= give.Stage;
 
         private static bool IsSwapped(ItemKind kind) =>
-            Item.Of(kind).Group == ItemGroup.Material && pays[kind].Why != NoSale.Boss;
+            Item.Of(kind).Group == ItemGroup.Material && pays[kind].Why == NoSale.None;
     }
 }

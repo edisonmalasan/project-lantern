@@ -123,14 +123,14 @@ new = "Messages.Write(writer, new Spot(Feet.X, Feet.Y - 1));"
 [[break]]
 name = "the Plan is ignored"
 file = "game/Assets/Lantern/Rules/WorldResidents.cs"
-old = "find.Kind == FindKind.Crumb"
+old = "find.Kind == kind"
 new = "find.Kind == FindKind.Peg"
 
 [[break]]
 name = "an older baker has no place"
 file = "game/Assets/Lantern/Rules/WorldResidents.cs"
-old = "ResidentAct.Stopped, figure.Spot"
-new = "ResidentAct.Stopped, default"
+old = "ResidentKind.Crumb, ResidentAct.Stopped, figure.Spot"
+new = "ResidentKind.Crumb, ResidentAct.Stopped, default"
 
 [[break]]
 name = "two bakers in one World"
@@ -261,7 +261,7 @@ new = ""
 [[break]]
 name = "clear ice melts under the stopped baker"
 file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
-old = "if (objects[new Spot(spot.X, spot.Y + 1)]?.Kind == ObjectKind.Crumb)\n                    continue;"
+old = "if (objects[new Spot(spot.X, spot.Y + 1)]?.Kind is ObjectKind.Crumb or ObjectKind.Peg)\n                    continue;"
 new = ""
 
 [[break]]

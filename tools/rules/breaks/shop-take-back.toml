@@ -1,0 +1,307 @@
+# Crumb's shop (#94, slice 4). Whole receipts, one visit and a minute after the counter shuts.
+
+[[break]]
+name = "different colours of one kind share a receipt"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "row.Things.Thing == sold.Thing"
+new = "row.Things.Kind == sold.Kind"
+
+[[break]]
+name = "each sale always adds a new row"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "if (index >= 0)"
+new = "if (index > 100)"
+
+[[break]]
+name = "a topped up row gets a new identity"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "new SoldRow(row.Number, row.Things.With"
+new = "new SoldRow(++lastNumber, row.Things.With"
+
+[[break]]
+name = "split piles leave a space"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "Math.Min(largest - row.Things.Count, count)"
+new = "Math.Min(largest - row.Things.Count - 1, count)"
+
+[[break]]
+name = "the first row claims the whole split payment"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "Math.Min(received, added * each)"
+new = "received"
+
+[[break]]
+name = "an almost full purse still pays full price for the first row"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "Math.Min(received, added * each)"
+new = "added * each"
+
+[[break]]
+name = "a split payment is counted twice"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "received -= paid;"
+new = ""
+
+[[break]]
+name = "a topped up row keeps its earlier receipt"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "row.Coins + paid"
+new = "row.Coins"
+
+[[break]]
+name = "the sold pile is copied in full to the next row"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "sold.With(count), received"
+new = "sold, received"
+
+[[break]]
+name = "new sales reuse old numbers"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "++lastNumber, sold.With(count)"
+new = "Rows.Count + 1, sold.With(count)"
+
+[[break]]
+name = "only the newest thirty-nine sales are kept"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "MostRows = 40;"
+new = "MostRows = 39;"
+
+[[break]]
+name = "the newest sale is the first to go"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "Rows.RemoveAt(ShopNow.MostRows)"
+new = "Rows.RemoveAt(0)"
+
+[[break]]
+name = "the newest receipt goes last"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "Rows.Insert(0, new SoldRow(++lastNumber"
+new = "Rows.Insert(Rows.Count, new SoldRow(++lastNumber"
+
+[[break]]
+name = "the grace period ends one second early"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "KeptSeconds = 60;"
+new = "KeptSeconds = 59;"
+
+[[break]]
+name = "a refused hit closes the shop too"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "if (damage > 0 && Shut(guest,"
+new = "if (Shut(guest,"
+
+[[break]]
+name = "falling is called an ordinary hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "guest.Life.Health == 0 ? ShopClosed.Fell : ShopClosed.Hit"
+new = "ShopClosed.Hit"
+
+[[break]]
+name = "customers never hear why a hit shut their shop"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "TellCounter(guest);"
+new = "TellLives();"
+
+[[break]]
+name = "full price even if the purse could not take the coins"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.Guest.Who.Coins - before"
+new = "paid.Coins * count"
+
+[[break]]
+name = "a sale has no receipt"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.Guest.Sold.Add(sold, paid.Coins, asked.Guest.Who.Coins - before);"
+new = ""
+
+[[break]]
+name = "a take-back is allowed at a shut counter"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "Refusal why = CanTrade(guest);\n            if (why != Refusal.None)\n                return why;\n            var rows = guest.Sold.Rows;"
+new = "var rows = guest.Sold.Rows;"
+
+[[break]]
+name = "another counter honours Crumb's receipts"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (guest.ShopWith != ResidentKind.Crumb)\n                return Refusal.NotForSale;"
+new = ""
+
+[[break]]
+name = "the Host tells the Guest when time alone emptied the list"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.KeepSalesUntil = null;"
+new = "guest.KeepSalesUntil = null;\n                return true;"
+
+[[break]]
+name = "the first row answers to any number"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "rows.FindIndex(row => row.Number == number)"
+new = "rows.FindIndex(row => true)"
+
+[[break]]
+name = "a row can grow while the request travels"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = " || rows[index].Things.Count != count"
+new = ""
+
+[[break]]
+name = "a customer with the exact coins is refused"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (who.Coins < row.Coins)"
+new = "if (who.Coins <= row.Coins)"
+
+[[break]]
+name = "lack of coins is ignored"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (who.Coins < row.Coins)"
+new = "if (who.Coins < 0)"
+
+[[break]]
+name = "room for one is enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "!who.Bag.Copy().Add(row.Things).IsNothing"
+new = "!who.Bag.HasRoomFor(row.Things)"
+
+[[break]]
+name = "the bag takes a part before refusing the rest"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "!who.Bag.Copy().Add(row.Things).IsNothing"
+new = "!who.Bag.Add(row.Things).IsNothing"
+
+[[break]]
+name = "the row never reaches the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "who.Bag.Add(row.Things);"
+new = ""
+
+[[break]]
+name = "returned things lose their stage and tuning"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "who.Bag.Add(row.Things);"
+new = "who.Bag.Add(new Stack(row.Things.Kind, row.Things.Count));"
+
+[[break]]
+name = "the customer keeps the coins too"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "who.Coins -= row.Coins;"
+new = ""
+
+[[break]]
+name = "a zero coin row costs its full price"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "who.Coins -= row.Coins;"
+new = "who.Coins -= Prices.Pays(row.Things.Thing).Coins * row.Things.Count;"
+
+[[break]]
+name = "a customer can take the same row twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "rows.RemoveAt(index);"
+new = ""
+
+[[break]]
+name = "taking a row removes the newest instead"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "rows.RemoveAt(index);"
+new = "rows.RemoveAt(0);"
+
+[[break]]
+name = "the customer only hears of the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "rows.RemoveAt(index);\n            Paid(guest);"
+new = "rows.RemoveAt(index);"
+
+[[break]]
+name = "a pull only counts after the next tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "CheckCounter(asked.Guest);"
+new = ""
+
+[[break]]
+name = "a late Open undoes a pull"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = " || HasLeftCounter(asked.Guest, there)"
+new = ""
+
+[[break]]
+name = "five Blocks is too far"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "LeaveCounter = 5;"
+new = "LeaveCounter = 4.99f;"
+
+[[break]]
+name = "five and a tenth is close enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "LeaveCounter = 5;"
+new = "LeaveCounter = 5.2f;"
+
+[[break]]
+name = "only another request can close for distance"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (CheckCounter(guest) || guest.ShopIsOpen"
+new = "if (guest.ShopIsOpen"
+
+[[break]]
+name = "a second hit renews the wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (!guest.ShopIsOpen)\n                return false;"
+new = "if (!guest.ShopIsOpen && guest.ShopWhy == ShopClosed.None)\n                return false;"
+
+[[break]]
+name = "the minute is measured from the start of the game"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "clock + ShopNow.KeptSeconds"
+new = "ShopNow.KeptSeconds"
+
+[[break]]
+name = "the last instant of the minute is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "clock > until"
+new = "clock >= until"
+
+[[break]]
+name = "the oldest receipts never expire"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.Sold.Rows.Clear();"
+new = ""
+
+[[break]]
+name = "reopening leaves the old timer ticking"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "asked.Guest.KeepSalesUntil = null;"
+new = ""
+
+[[break]]
+name = "the time left is always a minute"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "(float)(until - clock)"
+new = "ShopNow.KeptSeconds"
+
+[[break]]
+name = "time passing sends a fresh counter every tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (CheckCounter(guest) || guest.ShopIsOpen"
+new = "if (CheckCounter(guest) || guest.KeepSalesUntil.HasValue || guest.ShopIsOpen"
+
+[[break]]
+name = "a Resident shuts every counter"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopWith == with && Shut(guest, why)"
+new = "Shut(guest, why)"
+
+[[break]]
+name = "a Resident shuts only the first customer's shop"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "foreach (Guest guest in Everybody())"
+new = "foreach (Guest guest in Everybody().Take(1))"
+
+[[break]]
+name = "being sent home sounds like a hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopWith == with && Shut(guest, why)"
+new = "guest.ShopWith == with && Shut(guest, ShopClosed.ResidentHit)"
+
+[[break]]
+name = "closing discards the receipts at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopWhy = why;"
+new = "guest.ShopWhy = why;\n            guest.Sold.Rows.Clear();"

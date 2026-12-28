@@ -58,9 +58,11 @@ namespace Lantern.Rules
         {
             if (!bosses.TryGetValue(now.Boss, out BossThere there))
                 bosses.Add(now.Boss, there = new BossThere());
+            bool wakes = now.Phase == BossPhase.Fighting && there.Now.Phase != BossPhase.Fighting;
             there.Now = now;
             if (now.Phase != BossPhase.Fighting)
             {
+                ReleaseResidents(now.Boss);
                 there.Fills = new Body[0];
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
@@ -72,6 +74,8 @@ namespace Lantern.Rules
             }
             if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there);
+            if (wakes)
+                SendResidentsHome(now.Boss, now.Place);
         }
 
         /// <summary>
@@ -251,6 +255,7 @@ namespace Lantern.Rules
             foreach (int player in players.Distinct())
                 if (guests.TryGetValue(player, out Guest guest) && guest.Who != null)
                 {
+                    guest.Who.Met.AddBoss(prize.Boss);
                     prize.GiveTo(guest.Who, rolls);
                     TellCharacter(guest);
                 }

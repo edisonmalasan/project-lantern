@@ -127,7 +127,7 @@ namespace Lantern.Rules
             }
 
             // The exposed face of a cut Block need not lie on the boundary of its Spot.
-            void Strip(CellSide side, float from, float to, float width, uint colour, bool band = false)
+            void Strip(CellSide side, float from, float to, float width, uint colour)
             {
                 if (from >= to || width <= 0 || colour == 0)
                     return;
@@ -140,7 +140,7 @@ namespace Lantern.Rules
                     default:
                         float rise = profile.RightY - profile.LeftY;
                         float a = profile.LeftY + from * rise, b = profile.LeftY + to * rise;
-                        float dy = width * (rise == 0 || band ? 1 : look.SlopeScale) * (profile.IsTop ? -1 : 1);
+                        float dy = width * (rise == 0 ? 1 : look.SlopeScale) * (profile.IsTop ? -1 : 1);
                         Add(LookShape.Four((from, a), (to, b), (to, b + dy), (from, a + dy), colour));
                         break;
                 }
@@ -149,7 +149,7 @@ namespace Lantern.Rules
             void Top(CellSide side, float from, float to)
             {
                 if (isGrown && its.BandHeight > 0)
-                    Strip(side, from, to, its.BandHeight, its.Band, band: true);
+                    Strip(side, from, to, its.BandHeight, its.Band);
                 uint colour = bare ? its.BareTop : its.Top;
                 if (bare ? its.BareBroken : its.IsBroken)
                 {

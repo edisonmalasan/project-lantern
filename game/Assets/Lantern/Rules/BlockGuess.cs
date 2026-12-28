@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -14,7 +15,20 @@ namespace Lantern.Rules
         private readonly Predicate<Spot> isProtected;
         private readonly WorldObjects objects;
         // Asked and not answered yet, oldest first.
-        private readonly List<BlockRequest> waiting = new List<BlockRequest>();
+        private sealed class Pending
+        {
+            public int Number;
+            public BlockRequest Block;
+            public PaintStroke Stroke;
+            public Body Player;
+            public int Spent;
+        }
+
+        internal SavedCharacter Painter { get; set; }
+        private readonly List<Pending> waiting = new List<Pending>();
+        // Only Spots with an unanswered request need a second copy.
+        private readonly Dictionary<Spot, Block> known = new Dictionary<Spot, Block>();
+        private int latestBlockAnswer;
         private readonly Func<int> nextNumber;
         private int lastNumber;
 
@@ -39,7 +53,7 @@ namespace Lantern.Rules
                 return refusal;
 
             request = BlockRequest.Dig(nextNumber(), spot, player.X, player.Y, pick, world[spot]);
-            waiting.Add(request);
+            Wait(request);
             world[spot] = world[spot].Dug();
             return Refusal.None;
         }
@@ -53,7 +67,7 @@ namespace Lantern.Rules
                 return refusal;
 
             request = BlockRequest.Place(nextNumber(), spot, player.X, player.Y, kind, shape);
-            waiting.Add(request);
+            Wait(request);
             world[spot] = world[spot].Placed(kind, shape);
             return Refusal.None;
         }
@@ -70,7 +84,7 @@ namespace Lantern.Rules
                 return refusal;
 
             request = BlockRequest.BreakWall(nextNumber(), spot, player.X, player.Y, hammer, world[spot].Wall);
-            waiting.Add(request);
+            Wait(request);
             world[spot] = world[spot].Walled(WallKind.None);
             return Refusal.None;
         }
@@ -84,14 +98,75 @@ namespace Lantern.Rules
                 return refusal;
 
             request = BlockRequest.PlaceWall(nextNumber(), spot, player.X, player.Y, wall);
-            waiting.Add(request);
+            Wait(request);
             world[spot] = world[spot].Walled(wall);
             return Refusal.None;
+        }
+
+        private void Wait(BlockRequest request)
+        {
+            known.TryAdd(request.Spot, world[request.Spot]);
+            waiting.Add(new Pending { Number = request.Number, Block = request });
+        }
+
+        internal int Spent(byte colour) => waiting.Where(one => one.Stroke?.Colour == colour).Sum(one => one.Spent);
+
+        internal Refusal Paint(int number, PaintStroke stroke, Body player)
+        {
+            foreach (Spot at in stroke.Spots)
+                known.TryAdd(at, world[at]);
+            waiting.Add(new Pending { Number = number, Stroke = stroke, Player = player });
+            Refusal why = Replay();
+            if (why != Refusal.None)
+                AnswerPaint(number, stroke, null);
+            return why;
+        }
+
+        internal void AnswerPaint(int number, PaintStroke stroke, Block?[] result)
+        {
+            waiting.RemoveAll(one => one.Number == number);
+            if (result != null)
+                for (int i = 0; i < stroke.Spots.Length; i++)
+                {
+                    Spot at = stroke.Spots[i];
+                    known[at] = result[i] ?? stroke.Over(known[at]);
+                }
+            Replay();
+        }
+
+        internal void Painted(PaintStroke stroke, ArrivedChunks ground)
+        {
+            bool redraw = false;
+            foreach (Spot at in stroke.Spots)
+            {
+                // One of the Chunks sent may have arrived damaged and be on its way again.
+                if (ground.IsUnknown(at))
+                    continue;
+                if (known.TryGetValue(at, out Block before))
+                {
+                    known[at] = stroke.Over(before);
+                    redraw = true;
+                }
+                else
+                    world[at] = stroke.Over(world[at]);
+            }
+            if (redraw)
+                Replay();
+        }
+
+        internal void Refresh(Chunk chunk)
+        {
+            if (known.Count == 0)
+                return;
+            foreach (Spot at in known.Keys.Where(at => Chunk.Of(at) == chunk).ToArray())
+                known[at] = world[at];
+            Replay();
         }
 
         /// <summary>The Host's answer to a request of this PC.</summary>
         public void Hear(BlockAnswer answer)
         {
+            latestBlockAnswer = Math.Max(latestBlockAnswer, answer.Number);
             waiting.RemoveAll(request => request.Number == answer.Number);
             Hear(answer.Spot, answer.Truth);
         }
@@ -99,9 +174,78 @@ namespace Lantern.Rules
         /// <summary>The Host says what is at a Spot now, because somebody else or the World itself changed it.</summary>
         public void Hear(Spot spot, Block truth)
         {
-            // While a request for this Spot is on its way, its answer will bring a newer truth than this one.
-            if (world.Contains(spot) && !waiting.Exists(request => request.Spot == spot))
+            if (known.ContainsKey(spot))
+            {
+                known[spot] = truth;
+                Replay();
+            }
+            else if (world.Contains(spot))
+            {
                 world[spot] = truth;
+                // This Spot may have held up a neighbouring placement.
+                if (waiting.Any(one => one.Stroke == null && !one.Block.IsDig))
+                    Replay();
+            }
+        }
+
+        // Replay against the latest ground, never the picture of a previous guess. Publish only the
+        // final Blocks so an older reply cannot make a Chunk flicker or change its version twice.
+        private Refusal Replay()
+        {
+            var shown = new Dictionary<Spot, Block>(known);
+            Block Read(Spot at) => shown.TryGetValue(at, out Block value) ? value : world[at];
+            var stillWaiting = new HashSet<Spot>();
+            Painting paint = null;
+            Bag bag = null;
+            PaintPots pots = null;
+            Refusal last = Refusal.None;
+            foreach (Pending one in waiting)
+            {
+                if (one.Stroke is PaintStroke stroke)
+                {
+                    if (paint == null)
+                    {
+                        paint = new Painting(world, objects);
+                        bag = Painter.Bag.Copy();
+                        pots = new PaintPots();
+                        pots.TakeOver(Painter.PaintPots);
+                    }
+                    stillWaiting.UnionWith(stroke.Spots);
+                    var result = paint.Apply((bag, pots), one.Player, stroke.Spots, stroke.Side, stroke.Colour,
+                        at => shown[at], (at, block) => shown[at] = block);
+                    last = result.Refusal;
+                    one.Spent = result.Changed.Count;
+                    continue;
+                }
+
+                BlockRequest request = one.Block;
+                Spot spot = request.Spot;
+                stillWaiting.Add(spot);
+                Block block = shown[spot];
+                // A later dig may already have removed the support. It says nothing about
+                // what held this earlier placement when the player asked for it.
+                bool overtaken = request.Number < latestBlockAnswer;
+                if (request.IsWall)
+                {
+                    if (block.Wall == request.Seen.Wall && (request.Wall == WallKind.None
+                        || block.Kind == BlockKind.None && (overtaken || WallPlacing.HasHold(Read, spot))))
+                        shown[spot] = block.Walled(request.Wall);
+                }
+                else if (request.IsDig)
+                {
+                    if (block.Kind == request.Seen.Kind && block.Shape == request.Seen.Shape && block.IsPlaced == request.Seen.IsPlaced)
+                        shown[spot] = block.Dug();
+                }
+                else if (block.Kind == BlockKind.None && (overtaken || Placing.HasHold(Read, spot)))
+                    shown[spot] = block.Placed(request.Kind, request.Shape);
+            }
+            foreach (var pair in shown)
+            {
+                world[pair.Key] = pair.Value;
+                if (!stillWaiting.Contains(pair.Key))
+                    known.Remove(pair.Key);
+            }
+            return last;
         }
     }
 }

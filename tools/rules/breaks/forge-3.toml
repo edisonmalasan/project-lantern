@@ -21,8 +21,8 @@ new = 'Make(Bench, 3, ItemKind.Forge3'
 [[break]]
 name = "cold iron takes two ore"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = '(ItemKind.ColdIronOre, 2)));'
-new = '(ItemKind.ColdIronOre, 1)));'
+old = '(ItemKind.ColdIronOre, 2)),'
+new = '(ItemKind.ColdIronOre, 1)),'
 
 [[break]]
 name = "cold iron is made at a Forge 3"

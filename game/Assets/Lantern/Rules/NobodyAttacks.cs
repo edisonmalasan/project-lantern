@@ -10,7 +10,9 @@ namespace Lantern.Rules
         Slam = 0,
         Gust = 1,
         Cough = 2,
-        Fetch = 3
+        Fetch = 3,
+        Calm = 4,
+        Tilt = 5
     }
 
     /// <summary>The kinds of his Boss Parts. The numbers are sent: never change one.</summary>
@@ -18,7 +20,14 @@ namespace Lantern.Rules
     {
         /// <summary>The little door of his stove, a part only while it is open.</summary>
         Door = 1,
-        Set = 2
+        Set = 2,
+        // One sign per kind of furniture. Its position is the middle of the lower edge.
+        GlowLight = 3, GlowTable = 4, GlowChair = 5,
+        CountedLight = 6, CountedTable = 7, CountedChair = 8,
+        TippedLight = 9, TippedTable = 10, TippedChair = 11,
+        TippedTurnLight = 12, TippedTurnTable = 13, TippedTurnChair = 14,
+        HenHouse = 15, Bench = 16, Barrel = 17, LetterBox = 18,
+        Calm = 19, Spent = 20
     }
 
     /// <summary>
@@ -36,7 +45,7 @@ namespace Lantern.Rules
         /// <summary>Given n, draw gives a whole number from 0 to n - 1. built: the moves that there are so far.</summary>
         public NobodyChooser(Func<int, int> draw, params NobodyMove[] built)
         {
-            this.built = built;
+            this.built = built.Where(move => (int)move <= (int)NobodyMove.Fetch).ToArray();
             turns = new BossTurns(draw);
         }
 
@@ -95,6 +104,7 @@ namespace Lantern.Rules
             (NobodyMove.Slam, 1) => new NobodySlam(house, attack.Details[0]),
             (NobodyMove.Gust, 2) => new NobodyGust(house, attack.Details[0], attack.Details[1] != 0),
             (NobodyMove.Cough, 0) => new NobodyCough(house),
+            (NobodyMove.Fetch, 2 or 4) => new NobodyFetch(house, attack.Details),
             _ => null
         };
     }

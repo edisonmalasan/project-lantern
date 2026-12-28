@@ -163,6 +163,10 @@ namespace Lantern.Rules
         public readonly WorldShop Shop = new WorldShop();
         /// <summary>Its traps. No World maker sets any yet.</summary>
         public readonly WorldTraps Traps = new WorldTraps();
+        public readonly WorldQuests Quests = new WorldQuests();
+
+        /// <summary>Which of the places to be found somebody has stood in at least once (#100).</summary>
+        public readonly WorldBeen Been = new WorldBeen();
 
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 
@@ -195,6 +199,9 @@ namespace Lantern.Rules
 
         /// <summary>The weapons that bosses gave them, and the cards that lie open.</summary>
         public readonly BossGifts Gifts = new BossGifts();
+
+        /// <summary>Which Mobs and bosses they have taken part in beating (#100).</summary>
+        public readonly Met Met = new Met();
 
         /// <summary>A tap of the Tether flies them to a hook: Reel. Theirs for good.</summary>
         public bool HasReel => Gifts.Given.Contains(ItemKind.Reel);
@@ -358,13 +365,14 @@ namespace Lantern.Rules
         /// </summary>
         public bool TakeOwed() => Stolen == null && !Owed.IsNothing && Owed.GiveTo(Bag, ref coins);
 
-        /// <summary>What a player has learned is never taken back, whichever bag counts: the longer time played, and the
-        /// spare flames of both, and what either had held.</summary>
+        /// <summary>What a player has learned is never taken back, whichever bag counts: the longer time played, the
+        /// spare flames of both, what either had held, and whom either has met.</summary>
         internal void Learn(SavedCharacter other)
         {
             SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);
             Finds.Join(other.Finds);
             known.UnionWith(other.known);
+            Met.Join(other.Met);
         }
 
         /// <summary>The character as bytes, for the Host of the World they are going to.</summary>
@@ -375,7 +383,7 @@ namespace Lantern.Rules
         /// <summary>
         /// Without the number of the save. Nobody needs it away from its own file, and the thread that writes counts it up.
         /// </summary>
-        internal byte[] PackAsItIs() => SaveFile.Write(this, SaveFile.BodyOf(this), 0, default);
+        internal byte[] PackAsItIs(bool forDisk = false) => SaveFile.Write(this, SaveFile.BodyOf(this, forDisk), 0, default);
 
         /// <summary>
         /// A Guest's character, from what their PC sent. Throws SaveRefusedException if the bytes are damaged or from

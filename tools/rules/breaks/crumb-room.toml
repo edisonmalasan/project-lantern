@@ -77,11 +77,11 @@ if (false)
 [[break]]
 name = "a room is chosen before the lamp is reached"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = '''walk.Way = WayToLamp(Ways());'''
+old = '''walk.Way = WayToLamp(it.Kind, Ways());'''
 new = '''
 if (act == ResidentAct.ToLamp && SetsOut(Ways()))
                     return;
-                walk.Way = WayToLamp(Ways());'''
+                walk.Way = WayToLamp(it.Kind, Ways());'''
 
 [[break]]
 name = "a lost room sends them to the lamp first"
@@ -202,7 +202,7 @@ new = '''rooms.AllChanged();'''
 [[break]]
 name = "moving in is silent"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
-old = '''BakerMovedIn?.Invoke();'''
+old = '''(peg ? PegMovedIn : BakerMovedIn)?.Invoke();'''
 new = '''_ = movedIn;'''
 
 [[break]]

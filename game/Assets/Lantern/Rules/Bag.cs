@@ -152,7 +152,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// Fills started stacks first, then free places: weapons and Blocks look in the quick bar first, everything
+        /// Fills started stacks first, then free places: weapons, Blocks and buns look in the quick bar first, everything
         /// else in the rows. Gives back what did not fit, which must stay where it came from.
         /// A tool that is better than the worn one is put on, if there is room for the old one.
         /// </summary>
@@ -189,7 +189,7 @@ namespace Lantern.Rules
 
             if (!stack.IsNothing)
             {
-                bool forTheHand = Item.Of(stack.Kind).Group is ItemGroup.Weapon or ItemGroup.Block;
+                bool forTheHand = Item.Of(stack.Kind).Group is ItemGroup.Weapon or ItemGroup.Block || Item.IsBun(stack.Kind);
                 int free = forTheHand ? FreePlace(1, Places) : FreePlace(QuickPlaces, Places);
                 if (free < 0)
                     free = FreePlace(1, Places);
@@ -316,7 +316,7 @@ namespace Lantern.Rules
 
         internal static bool CanHold(int place) => place > ToolPlace && place < Places;
 
-        private bool Holds(int place, Thing seen) => CanHold(place) && !stacks[place].IsNothing && stacks[place].Thing == seen;
+        internal bool Holds(int place, Thing seen) => CanHold(place) && !stacks[place].IsNothing && stacks[place].Thing == seen;
 
         private int FreePlace(int first, int end)
         {

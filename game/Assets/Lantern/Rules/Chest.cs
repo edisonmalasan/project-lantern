@@ -59,6 +59,8 @@ namespace Lantern.Rules
         /// <summary>Says what is in a place, whatever was there: for loading and filling. Never for moving.</summary>
         public void Put(int place, Stack stack)
         {
+            if (Item.IsBun(stack.Kind))
+                throw new ArgumentException("A chest cannot hold Peg's bun.", nameof(stack));
             stacks[place >= 0 && place < Places
                 ? place
                 : throw new ArgumentOutOfRangeException(nameof(place), place, $"Things are in places 0 to {Places - 1}.")] = stack;
@@ -189,6 +191,9 @@ namespace Lantern.Rules
             Stack source = At(bag, from), target = At(bag, to);
             if (source.IsNothing || source.Thing != seen || target.Thing != seenThere)
                 return false;
+            // A swap can put either end in the chest.
+            if (to.IsInChest && Item.IsBun(source.Kind) || from.IsInChest && Item.IsBun(target.Kind))
+                return false;
             if (to.IsInChest && !from.IsInChest && bag.IsFavourite(from.Number))
                 return false;
 
@@ -225,6 +230,8 @@ namespace Lantern.Rules
         private int Give(Bag bag, int place)
         {
             Stack stack = bag[place];
+            if (Item.IsBun(stack.Kind))
+                return 0;
             if (bag.IsFavourite(place))
                 return 0;
             Stack rest = Add(stack);

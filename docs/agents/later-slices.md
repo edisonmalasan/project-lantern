@@ -4,7 +4,6 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** so `STATE.md` stays sho
 
 ## Notes for later code slices
 
-- **Nobody Home (`#93`, slice 5):** fix QA's two Cough test notes — `WorldNobodyCoughTests.cs:97` (let a moment pass before the repeated stop so it reaches the Host) and `:34` (wait until every PC has the Cough).
 - **Nobody Home (`#93`, slice 7):** whoever lets the house sit down calls `rooms.AllChanged` and sets `checkWay`.
 - **Lost Postman (`#96`, slice 3):** add a test and planted mistake for a batter who leaves while the letter flies back and whose player number somebody else gets.
 - **Traps (`3C.2b` — left for later):** disarming with the hammer, thrown things or thread ends that set off an untied organ, and quarter damage against bosses.
@@ -25,10 +24,12 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** so `STATE.md` stays sho
 
 ## Painter's queue & Artist follow-ups
 
-- **Raster painting is paused again since 2026-12-28, 09:32** (`codex` out of credits — user decides refill or another account, `STATE.md` §5 #6). Done and merged earlier: Crumb's bakery stall (`art/crumbs-stall`), Hill Ram body/head & 24-cut motion (`art/hill-ram-repaint`, `art/hill-ram-parts`), Crowcoat & Dandelion Owlet painted cuts and pass-2 motion (`art/crowcoat`, `art/dandelion-owlet`, `art/meadow-mob-moves`).
-- **Next for the painter, in order once `codex` is back** (prompts in [painted-meadow.md](../design-system/painted-meadow.md#paintings-to-order-next-in-order-of-use-once-image-generation-resumes)):
+- **Raster painting queue:** done and merged so far: Crumb's bakery stall (`art/crumbs-stall`), Hill Ram body/head & 24-cut motion (`art/hill-ram-repaint`, `art/hill-ram-parts`), Crowcoat & Dandelion Owlet painted cuts and pass-2 motion (`art/crowcoat`, `art/dandelion-owlet`, `art/meadow-mob-moves`), and Whitewood & Singing Dunes painted ground (`art/side-lands-ground` `4a484638`).
+- **Next for the painter, in order** (prompts in [painted-meadow.md](../design-system/painted-meadow.md#paintings-to-order-next-in-order-of-use-once-image-generation-resumes), [painted-side-lands.md](../design-system/painted-side-lands.md), [painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md), and [painted-step-2-npcs.md](../design-system/painted-step-2-npcs.md)):
   1. Field stone in moss (Meadow sheet 3 repaint — seen under every foot from minute 0)
   2. Standing Forge 3 (`2 × 2` Blocks), its bag icon, and cold iron bar icon
-  3. Later: Lucky Gulp and the three bees
-- **Workshop audition (`art/audition-inventory` `ab0d492b`, [audition-verdict.md](../design-system/audition-verdict.md)):** 14 usable bag icons merged (`3b711ef4`, waiting on Art Director check in [Brief 2](briefs.md#2-art-director-visual-review-of-merged-bag-and-step-2-ui-icons)); 25 are models only, 25 are left.
-- **Artist follow-ups:** Step-2 UI icons/swatches merged (`8b5a7f59`, waiting on Art Director check in [Brief 2](briefs.md#2-art-director-visual-review-of-merged-bag-and-step-2-ui-icons)); badges for freely mixed mask/flame looks; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs. (`SwingOwn` was fixed and merged in `art/first-world-sheets`.)
+  3. Side-land plants (`art/side-lands-plants`) & first side-land Mobs (`FrostGulp`, `SandGulp`); later Lucky Gulp and the three bees
+- **Bag icons (`audition-verdict.md`, [bag-icons-2.md](../design-system/bag-icons-2.md)):** first 14 flat bag icons (`art/bag-icons-flat` `7bdb8ce9`) and second 14 flat bag icons (`art/bag-icons-2` `6cfa9a89` — `#95`, `#91`, `#74`; Art Director **PASS** `2516d6b5`) are merged; 25 audition models & 25 later items remain.
+- **Artist follow-ups:** Step-2 UI icons/swatches (`8b5a7f59`, Art Director **Keep** `7c337c09`), plain-Blocks door/oak (`d26d9e47`), slope grass (`7d390a80`), and Step-3 wireframe wording (`a339562a`) are all merged; next: side-land plants (`art/side-lands-plants`), `3C.3–6` drawn traps (`painted-bosses-and-traps.md`), badges for freely mixed mask/flame looks; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs. (`art/warning-tint-rule` `8a1edfd7` closed without merge.)
+
+- **At the merge of `feat/night-cross`:** decide whether a cross twin counts as met (`Met`, `#100`): it is calmed, not beaten, so `MobBeaten` stops before it. Also `Met.Has` says yes to a kept number that this game does not know, while `Met.Mobs` leaves it out: make them agree.

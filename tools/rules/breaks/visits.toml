@@ -120,8 +120,8 @@ new = 'Before = new Guid(reader.ReadBytes(16)) == Guid.Empty ? Guid.Empty : new 
 [[break]]
 name = "Visits: nobody is in a file twice"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = 'stays.Add(SavedCharacter.Visitor(stay.Left).Id, stay);'
-new = 'stays[SavedCharacter.Visitor(stay.Left).Id] = stay;'
+old = 'stays.Add(visitor.Id, stay);'
+new = 'stays[visitor.Id] = stay;'
 
 [[break]]
 name = "Saved: one visit at a time"
@@ -208,7 +208,7 @@ new = '''true
 [[break]]
 name = "SaveFile: a new file says version 1"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = TrapVersion;'
+old = 'Version = AskVersion;'
 new = 'Version = 1;'
 
 [[break]]
@@ -387,8 +387,8 @@ new = ''
 [[break]]
 name = "Saved: a packed character has no save number"
 file = "game/Assets/Lantern/Rules/Saved.cs"
-old = 'SaveFile.BodyOf(this), 0, default)'
-new = 'SaveFile.BodyOf(this), Number, default)'
+old = 'SaveFile.BodyOf(this, forDisk), 0, default)'
+new = 'SaveFile.BodyOf(this, forDisk), Number, default)'
 
 [[break]]
 name = "Visits: who has gone to another World is not saved with this one"

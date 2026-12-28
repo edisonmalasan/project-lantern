@@ -235,20 +235,26 @@ old = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
             return end;'''
 new = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
             return end;'''
 
@@ -260,20 +266,26 @@ old = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
         }'''
 new = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
         }'''
 

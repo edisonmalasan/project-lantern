@@ -16,11 +16,12 @@ namespace Lantern.Rules
         private const byte Mark = (byte)'B', Version = 3;
         private const int CheckBytes = 4;
 
-        public static byte[] Write(Bag bag)
+        public static byte[] Write(Bag bag, bool forDisk = false)
         {
             using var packed = new MemoryStream();
             using var writer = new BinaryWriter(packed);
-            int[] used = Enumerable.Range(0, Bag.Places).Where(place => !bag[place].IsNothing).ToArray();
+            int[] used = Enumerable.Range(0, Bag.Places).Where(place => !bag[place].IsNothing
+                && (!forDisk || !Item.IsBun(bag[place].Kind))).ToArray();
             writer.Write(Mark);
             writer.Write(Version);
             writer.Write((byte)used.Length);

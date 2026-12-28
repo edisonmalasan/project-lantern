@@ -116,7 +116,9 @@ namespace Lantern.Rules
             public bool ShopIsOpen;
             public ResidentKind ShopWith;
             public ShopClosed ShopWhy;
+            public double? KeepSalesUntil;
             public long CounterDay;
+            public readonly JustSold Sold = new JustSold();
             // The last that ended, and when.
             public ThreadEnd ThreadBefore;
             public double ThreadEnded;
@@ -218,6 +220,7 @@ namespace Lantern.Rules
             this.rooms.Moved += () => checkWay = true;
             this.residents = residents ?? WorldResidents.From(plan, world, objects, this.rooms);
             this.shop = shop ?? new WorldShop();
+            Counters = ResidentCounter;
             objects.Removed += (it, kept) => checkPocket = true;
             objects.Added += it => checkWay = true;
             objects.Removed += (it, kept) => checkWay = true;
@@ -237,6 +240,7 @@ namespace Lantern.Rules
             if (plan != null)
                 HushLeavesHisLamp(new HushHall(plan.Belfry));
             FindHome();
+            ReturnOnOpening();
         }
 
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
@@ -246,6 +250,9 @@ namespace Lantern.Rules
         {
             personal = saved.Personal;
             traps = saved.Traps;
+            quests = saved.Quests;
+            been = saved.Been;
+            advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
         }
 
         /// <summary>
@@ -315,10 +322,13 @@ namespace Lantern.Rules
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -367,7 +377,9 @@ namespace Lantern.Rules
             helperTrails.Remove(player);
             ForgetLoads(player);
             LetGoOfTakenBy(player);
+            RemoveBonesOf(player);
             RemoveRollersOf(player);
+            RemoveConker(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -447,6 +459,7 @@ namespace Lantern.Rules
             TendSand();
             TendSpins();
             TendTaken();
+            StepBones();
             TendJars(passed);
             StepHelpers(passed);
             StepUncles();
@@ -457,6 +470,7 @@ namespace Lantern.Rules
             StepLeaps();
             StepBalls();
             StepRollers();
+            StepConkers();
             StepIce();
             StepFires();
             TellMarks();
@@ -467,6 +481,7 @@ namespace Lantern.Rules
             ExpirePersonal(passed);
             StepCaravans(passed);
             StepTraps(passed);
+            TendAdvice();
             TellBossesHealth();
             TellWorn();
             TellDoors();
@@ -612,10 +627,13 @@ namespace Lantern.Rules
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
         }
 
@@ -651,7 +669,7 @@ namespace Lantern.Rules
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind) || closes;
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
-                || kind == MessageKind.ReturnLetter || kind == MessageKind.CrossLine
+                || kind == MessageKind.ReturnLetter || kind == MessageKind.CrossLine || kind == MessageKind.CastConker
                 || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
@@ -665,7 +683,8 @@ namespace Lantern.Rules
             var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
-            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
+            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Paint
+                && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
@@ -682,7 +701,7 @@ namespace Lantern.Rules
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
             || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
             || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.TakeOff
-            || kind == MessageKind.SortBag;
+            || kind == MessageKind.SortBag || kind == MessageKind.Sit;
 
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
@@ -713,6 +732,8 @@ namespace Lantern.Rules
         {
             switch (kind)
             {
+                case MessageKind.Paint:
+                    return ReadPaint(r);
                 case MessageKind.SwingHand:
                 {
                     HandMotion motion = HandMotion.Read(r);
@@ -789,6 +810,13 @@ namespace Lantern.Rules
                     var saw = (ObjectKind)r.ReadByte();
                     return asked => UseObject(asked, ObjectRequest.Take(asked.Number, spot, asked.There.X, asked.There.Y, saw));
                 }
+                case MessageKind.Sit:
+                {
+                    double since = Messages.ReadTime(r);
+                    Spot seat = Messages.ReadSpot(r);
+                    byte bench = r.ReadByte();
+                    return asked => Finish(asked, Sit(asked, since, seat, bench));
+                }
                 case MessageKind.UseDoor:
                 {
                     Spot spot = Messages.ReadSpot(r);
@@ -812,6 +840,8 @@ namespace Lantern.Rules
                     var saw = (ObjectKind)r.ReadByte();
                     return asked => Gather(asked, spot, saw);
                 }
+                case MessageKind.Quest:
+                    return ReadQuest(r);
                 case MessageKind.UsePersonal:
                 {
                     Guid key = Messages.ReadId(r);
@@ -948,11 +978,12 @@ namespace Lantern.Rules
                     ItemKind card = Item.Of((ItemKind)r.ReadUInt16()).Kind;
                     return asked => ChooseCard(asked, card);
                 }
+                case MessageKind.CastConker:
                 case MessageKind.Use:
                 {
                     // Whose it is says who asks.
                     Blow blow = Messages.ReadBlow(r, 0);
-                    return asked => Use(asked, blow.By(asked.Player));
+                    return asked => Use(asked, blow.By(asked.Player), kind == MessageKind.CastConker);
                 }
                 case MessageKind.BreakOff:
                 {

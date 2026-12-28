@@ -132,6 +132,10 @@ namespace Lantern.Rules
         {
             writer.Write((ushort)there.Now.Boss);
             Messages.Write(writer, there.Parts);
+            if (there.Now.Boss == NobodyHome.Number)
+                foreach (BossPart part in there.Parts)
+                    if (NobodySeats.Marker(part.Kind))
+                        writer.Write(part.Sitter.Value);
         });
     }
 }

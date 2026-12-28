@@ -457,6 +457,29 @@ namespace Lantern.Tests.Rules
         // ---- Nothing is lost or doubled
 
         [Test]
+        public void BunOnAMouseSurvivesSavingOnlyInTheLiveWorld(
+            [Values(ItemKind.Bun, ItemKind.ColdBun)] ItemKind kind, [Values] bool leaves)
+        {
+            Pc reed = MouseKeeper();
+            CallMice(reed);
+            int id = loose.Add(new Stack(kind, 1), OnGround(167));
+            PlayUntil(() => loose.IsCarried(id));
+            Assert.IsTrue(host.Weapons.Helpers.All.Any(mouse => mouse.Carries == kind));
+            Assert.IsEmpty(SavedAndOpened().Loose.Ids);
+            Assert.IsTrue(loose.IsCarried(id));
+            if (leaves)
+            {
+                Leave(reed);
+                Assert.IsTrue(loose[id].IsNothing);
+                return;
+            }
+            PlayUntil(() => HostsBag(reed).CountOf(kind) == 1);
+            Fight(0.5);
+            Assert.AreEqual(1, reed.Character.Bag.CountOf(kind));
+            Assert.IsTrue(loose[id].IsNothing);
+        }
+
+        [Test]
         public void WhateverHappensWithAFullMouthTheThingIsThereOnce([Range(1, 6)] int end, [Values] bool isSent)
         {
             Pc reed = Joined(1, character: With(new Stack(ItemKind.ButtonMice, 1), new Stack(ItemKind.GrumpyBox, 1), new Stack(ItemKind.WalkingKettle, 1),

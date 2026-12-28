@@ -16,6 +16,9 @@ namespace Lantern.Rules
         public const double StepSeconds = 0.25;
         // Only in a World file. Beside the same wall the baker can be clinging or dropping past it.
         private const byte DropBit = 0x80;
+        // Peg may take the unseen way only on the first trip, even across a save.
+        private const byte ReturnBit = 0x40;
+        internal readonly bool Returning;
         internal readonly bool Dropping;
         public readonly ResidentKind Kind;
         public readonly ResidentAct Act;
@@ -26,7 +29,7 @@ namespace Lantern.Rules
         public readonly double Since;
 
         public ResidentState(ResidentKind kind, ResidentAct act, Spot feet, Spot? door = null,
-            bool right = false, long fellOn = 0, Spot? next = null, double since = 0, bool dropping = false)
+            bool right = false, long fellOn = 0, Spot? next = null, double since = 0, bool dropping = false, bool returning = false)
         {
             Kind = kind;
             Act = act;
@@ -37,7 +40,10 @@ namespace Lantern.Rules
             Next = next;
             Since = since;
             Dropping = dropping;
+            Returning = returning;
         }
+
+        internal ResidentState OnReturn() => new ResidentState(Kind, Act, Feet, Door, Right, FellOn, Next, Since, Dropping, true);
 
         /// <summary>Middle of the feet in Blocks at Host time. A diagonal goes round its high corner.</summary>
         public (float X, float Y) FeetAt(double now)
@@ -58,7 +64,7 @@ namespace Lantern.Rules
         internal void Write(BinaryWriter writer, bool step)
         {
             writer.Write((byte)Kind);
-            writer.Write((byte)((byte)Act | (!step && Dropping ? DropBit : 0)));
+            writer.Write((byte)((byte)Act | (!step && Dropping ? DropBit : 0) | (!step && Returning ? ReturnBit : 0)));
             Messages.Write(writer, Feet);
             if (Act == ResidentAct.ToRoom)
             {
@@ -79,15 +85,20 @@ namespace Lantern.Rules
 
         internal static ResidentState Read(BinaryReader reader, World world, bool step)
         {
-            if ((ResidentKind)reader.ReadByte() != ResidentKind.Crumb)
+            var kind = (ResidentKind)reader.ReadByte();
+            if (kind != ResidentKind.Crumb && kind != ResidentKind.Peg)
                 throw new InvalidDataException("Unknown Resident.");
             byte saved = reader.ReadByte();
             bool dropping = (saved & DropBit) != 0;
-            var act = (ResidentAct)(saved & ~DropBit);
+            bool returning = (saved & ReturnBit) != 0;
+            var act = (ResidentAct)(saved & ~(DropBit | ReturnBit));
+            if (returning && (step || kind != ResidentKind.Peg || act != ResidentAct.ToLamp))
+                throw new InvalidDataException("Invalid return to the lamp.");
             if (dropping && (step || act != ResidentAct.ToLamp && act != ResidentAct.ToRoom))
                 throw new InvalidDataException("Invalid Resident drop.");
             Spot feet = Messages.ReadSpot(reader);
-            if (act == 0 || act > ResidentAct.RestorePending || !world.Contains(feet) || feet.Y + 1 >= world.Height)
+            if (act == 0 || act > ResidentAct.RestorePending || kind == ResidentKind.Peg && act == ResidentAct.RestorePending
+                || !world.Contains(feet) || feet.Y + 1 >= world.Height)
                 throw new InvalidDataException("Invalid Resident.");
             Spot? door = null, next = null;
             bool right = false;
@@ -111,7 +122,7 @@ namespace Lantern.Rules
                 next = to;
                 since = Messages.ReadTime(reader);
             }
-            return new ResidentState(ResidentKind.Crumb, act, feet, door, right, fellOn, next, since, dropping);
+            return new ResidentState(kind, act, feet, door, right, fellOn, next, since, dropping, returning);
         }
     }
 

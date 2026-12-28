@@ -25,7 +25,7 @@ const letter = play(2)+stamp+top('Dot')+group(1042,225,envelope)
 
 const check = (x,y,yes) => group(x,y,
   dot(0,0,14,yes?gold:'none',yes?gold:dim)+line(yes?'M-7 0L-2 6L8 -6':'M-6 0H6',yes?ink:dim,3));
-const wishes = [['Sunk Streets',true],['Crumb nearby',true],['3 extra furnishings',false],['Lamp outside',true]]
+const wishes = [['The Sunk City',true],['Crumb lives near',true],['3 more furnishings',false],['Lamp outside',true]]
   .map(([name,yes],i)=>group(1042+(i%2)*425,535+Math.floor(i/2)*73,check(0,-10,yes)+label(34,0,name,370,27,yes?paper:dim))).join('');
 const shop = play()+stamp+top('Dot')+label(1830,84,'You have 215 coins',532,30,paper,'end')
   +row(1010,172,840,'Notice board')+label(1820,215,'77',133,30,dim,'end')

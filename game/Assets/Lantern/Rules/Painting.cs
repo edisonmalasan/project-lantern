@@ -63,7 +63,12 @@ namespace Lantern.Rules
         /// A stroke may run dry halfway through. Only Spots that really changed are returned.
         /// </summary>
         public (Refusal Refusal, IReadOnlyList<Spot> Changed) Apply(SavedCharacter who, Body player, IEnumerable<Spot> spots,
-            PaintSide side, byte colour)
+            PaintSide side, byte colour) => Apply((who.Bag, who.PaintPots), player, spots, side, colour,
+                at => world[at], (at, block) => world[at] = block);
+
+        // A Guest predicts on a copy of the supplies and the Spots still waiting for an answer.
+        internal (Refusal Refusal, IReadOnlyList<Spot> Changed) Apply((Bag Bag, PaintPots PaintPots) who, Body player,
+            IEnumerable<Spot> spots, PaintSide side, byte colour, Func<Spot, Block> read, Action<Spot, Block> put)
         {
             if (colour > Block.LastColour)
                 throw new ArgumentOutOfRangeException(nameof(colour));
@@ -85,7 +90,7 @@ namespace Lantern.Rules
                     continue;
                 }
                 anyOpen = true;
-                Block block = world[spot];
+                Block block = read(spot);
                 if (!Takes(block, side))
                     continue;
                 byte was = side == PaintSide.Block ? block.Paint : block.WallPaint;
@@ -93,7 +98,7 @@ namespace Lantern.Rules
                     continue;
                 if (colour != 0 && !who.PaintPots.Spend(who.Bag, colour))
                     return (changed.Count == 0 ? Refusal.NotInTheBag : Refusal.None, changed);
-                world[spot] = side == PaintSide.Block ? block.Painted(colour) : block.WallPainted(colour);
+                put(spot, side == PaintSide.Block ? block.Painted(colour) : block.WallPainted(colour));
                 changed.Add(spot);
             }
             return (anyProtected && !anyOpen ? Refusal.Protected : Refusal.None, changed);

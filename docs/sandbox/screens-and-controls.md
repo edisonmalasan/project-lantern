@@ -21,7 +21,7 @@ Ticket [#24](https://github.com/edisonmalasan/project-lantern/issues/24), map #1
 | What | Keyboard and mouse | Controller (Xbox names) |
 |---|---|---|
 | Move | A and D, or arrows | Left stick |
-| Jump; drop through a platform | Space; S and Space | A; stick down and A |
+| Jump; drop through a platform | Space; hold S or the down arrow | A; hold the stick down |
 | Dash | Left Shift, K | RB, B |
 | Tether | Right mouse, L | LT |
 | Aim | Mouse | Right stick |

@@ -36,6 +36,19 @@ namespace Lantern.Rules
         /// <summary>Where the set's left edge is in the World so long after the warning began.</summary>
         public float LeftAt(float time) => start + way * Math.Min(Math.Max(time - Warning, 0) * Speed, far);
 
+        /// <summary>
+        /// When the front met this World's x between two steps, in seconds since the warning began.
+        /// At a stop include the instant of contact. Only on leaving an end can it tip what is already under it.
+        /// </summary>
+        public float? Contact(float middle, float from, float through)
+        {
+            float distance = ToTheRight ? middle - start - NobodyHouse.SetWide : start - middle;
+            if (distance <= 0)
+                return far == NobodyHouse.SetFurthest && from <= Warning && through > Warning ? Warning : (float?)null;
+            float at = Warning + distance / Speed;
+            return distance <= far && from < at && at <= through ? at : (float?)null;
+        }
+
         public override IEnumerable<DangerStrip> Hurting(float time) =>
             time >= Warning && time <= Length ? Across(LeftAt(time), LeftAt(time) + NobodyHouse.SetWide) : Nothing;
 

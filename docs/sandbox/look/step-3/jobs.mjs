@@ -15,7 +15,7 @@ const lamp = (x,lit) => group(x,465,
   +(lit?flame(0,-3,gold,.65):line('M-7 3H7',dim,3)));
 const job = active => play(active?4:2)+board+top('Notice board')
   +label(1012,231,'Light the street',836,46)
-  +label(1012,322,'Light 5 dead street lamps in the Lamp Streets.',846)
+  +label(1012,322,'Light 5 dead street lamps in the Sunk City.',846)
   +Array.from({length:5},(_,i)=>lamp(1092+i*114,active && i<3)).join('')
   +label(1820,484,active?'3 of 5':'0 of 5',203,36,gold,'end')
   +rule(1000,579,880)+label(1012,655,'For each of us',428,30,dim)

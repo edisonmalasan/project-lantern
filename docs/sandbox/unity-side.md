@@ -2,7 +2,7 @@
 
 Written 2026-12-26 by the Lead Programmer (AI) for [the first evening](first-unity-playtest.md) in [the fixed World](first-playtest-world.md).
 
-The first eight branches are together on `feat/unity-world`. U9 and S2 connect movement, the Tether and the figure to `WorldGuest` there. Unity has yet to compile them. The scene and the first checks in the Editor are on [the Unity list](../agents/waiting-for-unity.md).
+On `next-playtest`, U1 through U8 (including U4b) and the Rules parts of U10 and S5 run on GitHub. On `feat/unity-world`, U9 and S1 through S5 connect movement, the Tether, the figure, the view and sound to the World. The shell now includes the rules through `45eccc78` (Messages 66, Save 18). Unity has yet to compile it. The scene and first checks are on [the Unity list](../agents/waiting-for-unity.md).
 
 ## 1. The thinnest slice worth playing
 
@@ -19,7 +19,7 @@ One fixed World, two players, plain coloured Blocks (colours and shapes as data:
 
 ## 2. Two halves of each part
 
-The left column is written now and tested on GitHub. The right is the shell, which only Unity can compile.
+The left column (U1–U8, plus the rules halves of U10 and S5) is merged in `next-playtest` and tested in `Lantern.Rules` on GitHub; none of it has been compiled in Unity. The right is the shell, which only Unity can compile and which is not in `next-playtest` yet.
 
 | Part | Without the engine, now | The shell |
 |---|---|---|
@@ -34,14 +34,14 @@ The left column is written now and tested on GitHub. The right is the shell, whi
 | Picking up | Each step, which loose things to ask the Host for (`PickingUp`): within reach, only what has room, once while the answer is on its way, nothing for somebody who has fallen | Call it in every step; show "Your bag is full." when it says `NoRoom`; let the things fly |
 | Thread on Blocks | Choose, tie, keep, let go when dug away | `LanternTether` swings from a point; `ThreadLook` draws it |
 
-Decision 77 puts the ground under `IMovementGround`. The room keeps its box cast in `RoomGround`. A World reads the Blocks through `WorldGround` and `GridMover`. After a dig the next step sees the changed Block without rebuilding colliders.
+[Decision 77](../decisions.md) puts the ground under `IMovementGround`. The room keeps its box cast in `RoomGround`. A World reads the Blocks through `WorldGround` and `GridMover` (U2). After a dig the next step sees the changed Block without rebuilding colliders. GitHub can test ten minutes of random running and dashing this way.
 
 ## 3. What is out of date
 
 | Where | Today |
 |---|---|
 | [Technical plan](technical-plan.md), "Nothing here is built" | Steps 1 and 2 are built as rules, step 3 in part |
-| Its section 2, colliders in chunks | Walking uses the grid. A mesh for each Chunk still holds |
+| Its section 2, colliders in chunks | Walking uses the grid ([decision 77](../decisions.md)). A mesh for each Chunk still holds |
 | Its section 2, slopes need a change to movement | The grid mover does it |
 | Its section 6, `world.json` and `blocks.bin` | Replaced by `Saves`: one file for a World, one for a character |
 | Its section 7, the wall check reads 8 hits | Still so in `RoomGround` |
@@ -63,36 +63,36 @@ So the shell is written on a branch of its own, `feat/unity-world`, and merged o
 
 ## 5. Tickets in order
 
-Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gameplay, I: Item.
+Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gameplay, I: Item. Status below is read from `next-playtest` (`08024676`); **none of the merged code has been compiled in Unity**.
 
-| # | Who | Ticket | Fills |
-|---|---|---|---|
-| **Wave 1** | | | |
-| U1 | I | The fixed World from its sheet, with a rules test | #38 |
-| U2 | L | The grid mover, with a random test | #38 |
-| U3 | G | The session state machine, over a pretend line | #39, #42 |
-| **Wave 2** | | | |
-| U4 | G | Chunk views and what a Chunk looks like | #38 |
-| U5 | I | The hand: aim, hold to dig, place | #41 |
-| U6 | L | The thread on Blocks, the owner's side | #40 |
-| **Wave 3** | | | |
-| U7 | G | The light picture | #43 |
-| U8 | I | The quick bar and picking up | #44 |
-| U9 | L | `LanternMovement` asks through the interface; Step 0 unchanged | #38 |
-| U10 | L or G | A friend sees you dig and place: the PC near by is told by the Host what the hand does, at each change; the six moves of the Artist go into the game ([dig-and-place.md](../design-system/dig-and-place.md), notes below). Two new numbers for messages, `Messages.Version` + 1 | #41 |
-| **Shell** | | | |
-| S1 | G | Bytes over FishNet, the button, the World's scene | #39, #42 |
-| S2 | L | Movement and Tether in a World | #38, #40 |
-| S3 | G | Meshes and the light texture | #38, #43 |
-| S4 | I | Buttons, aim frame, quick bar | #41, #44 |
-| S5 | I | Sounds of the first evening from `docs/sounds/first-world.json` (the Sound Composer's list); no music, and the Bell's fight music must stay silent in a World | #41 |
-| **Unity day** | | | |
-| D1 | L | Compile, mend, start one World | |
-| D2 | L, QA | Two builds play section 1; the measurements below | #26 |
+| # | Who | Ticket | Fills | On `next-playtest` |
+|---|---|---|---|---|
+| **Wave 1** | | | | |
+| U1 | I | The fixed World from its sheet, with a rules test | #38 | **Merged** (`Making/FeelWorld*.cs`, `WorldGuest.cs`) |
+| U2 | L | The grid mover, with a random test | #38 | **Merged** (`GridMover.cs`) |
+| U3 | G | The session state machine, over a pretend line | #39, #42 | **Merged** (`WorldSession*.cs`, `WorldHost.Arrivals.cs`, `IPost.cs`, `Saver.cs`) |
+| **Wave 2** | | | | |
+| U4, U4b | G | Chunk views and what a Chunk looks like (including open doors, slopes, half Blocks and bare soil) | #38 | **Merged** (`ChunkViews.cs`, `ChunkPainter.cs`, `ChunkShapes.cs`, `PlainLook.cs`, `Json.cs`, `Resources/PlainBlocks.json`) |
+| U5 | I | The hand: aim, hold to dig, place | #41 | **Merged** (`WorldHand.cs`, `WorldGuest.cs`) |
+| U6 | L | The thread on Blocks, the owner's side | #40 | **Merged** (`ThreadHand.cs`, `ThreadAim.cs`, `ThreadHold.cs`, `CellCast.cs`) |
+| **Wave 3** | | | | |
+| U7 | G | The light picture | #43 | **Merged** (`LightPicture.cs`, `Brightness.cs`, `Light.cs`) |
+| U8 | I | The quick bar and picking up | #44 | **Merged** (`QuickPlace.cs`, `PickingUp.cs`, `WorldHand.cs`, `WorldGuest.cs`) |
+| U9 | L | `LanternMovement` asks through the interface; Step 0 unchanged | #38 | **Not merged** (Unity shell branch) |
+| U10 | L or G | A friend sees you dig and place: the PC near by is told by the Host what the hand does, at each change; the six moves of the Artist go into the game ([dig-and-place.md](../design-system/dig-and-place.md), notes below). Two new numbers for messages, `Messages.Version` + 1 | #41 | **Rules merged** (`HandPicture.cs`, `WorldHost.Hands.cs`, `WorldGuest.Hands.cs`, `Messages.Version 54`); **Runtime/motion not merged** (`SpiritMove` in `Runtime/Figure/SpiritMotion.cs` and `Resources/Figures/mask-motion.json` still have only the 15 old moves; the six new moves wait in `docs/design-system/art/mask-motion-next.json` for the shell) |
+| **Shell** | | | | |
+| S1 | G | Bytes over FishNet, the button, the World's scene | #39, #42 | **Not merged** (Unity shell branch) |
+| S2 | L | Movement and Tether in a World | #38, #40 | **Not merged** (Unity shell branch) |
+| S3 | G | Meshes and the light texture | #38, #43 | **Not merged** (Unity shell branch) |
+| S4 | I | Buttons, aim frame, quick bar | #41, #44 | **Not merged** (Unity shell branch) |
+| S5 | I | Sounds of the first evening from `docs/sounds/first-world.json` (the Sound Composer's list); no music, and the Bell's fight music must stay silent in a World | #41 | **Rules cues and clips merged** (`WorldCues.cs`, `LooseFalls.cs`, `WorldHost.Falling.cs`, `Messages.Version 55`, `docs/sounds/first-world.json`, `docs/sounds/first-world/`); **Unity audio playback and silencing the Bell's music not merged** (Unity shell branch) |
+| **Unity day** | | | | |
+| D1 | L | Compile, mend, start one World | | **Waiting for Unity** |
+| D2 | L, QA | Two builds play section 1; the measurements below | #26 | **Waiting for Unity** |
 
-**U10, as the Lead Programmer settled it:** the friend's PC is told dig or cut, `Target`, the second Spot if there is one, when it began and how long it takes, and when it stops or begins again on the same Spot. Only `Target` and the button would show swings that the Host refused and miss the slower second Block. `WornBy` gives the tool. Each accepted push of a Block is told once. Nothing is sent each step, and none of it changes the World. The six moves come after `Hurt` and before `Gap` in `SpiritMove`; the 14 old numbers stay, and `mask-motion.json` is made together with the C#.
+**U10, as the Lead Programmer settled it (rules half merged, `Messages.Version 54`):** the friend's PC is told dig or cut, `Target`, the second Spot if there is one, when it began and how long it takes, and when it stops or begins again on the same Spot. Only `Target` and the button would show swings that the Host refused and miss the slower second Block. `WornBy` gives the tool. Each accepted push of a Block is told once. Nothing is sent each step, and none of it changes the World. The six moves come after `Hurt` and before `Gap` in `SpiritMove`; the 14 old numbers stay, and `mask-motion.json` is updated together with `SpiritMotion.cs` in the Unity shell (not yet in `next-playtest`).
 
-**U3, settled on 2026-12-26** (Producer): whoever comes in stands by their last lamp, else by the World's first, and the Host tells a Guest so with the existing `Moved` message. What `WorldSession` decides and what `GameSession` keeps is in the class comment of `WorldSession`.
+**U3, settled on 2026-12-26 and merged** (Producer): whoever comes in stands by their last lamp, else by the World's first, and the Host tells a Guest so with the existing `Moved` message. What `WorldSession` decides and what `GameSession` keeps is in the class comment of `WorldSession`.
 
 **U4 and U4b, as built** (2026-12-26). Grass lies on Meadow soil only under an empty Spot with no back wall ([turf](../design-system/turf.md)). Bare soil takes the sheet's pale line. Open doors, half Blocks and slopes use the [plain drawings](../design-system/plain-blocks.md#for-the-programmer). Where two Blocks meet, only the exposed part of a face gets an outline. Different kinds get one crack along the shared part. Switched-off Blocks, paint and sickness are not drawn. Deep ground sinking into the dark is left to U7.
 
@@ -115,6 +115,10 @@ In this order, because each can turn the plan over.
 | One dug Block: its mesh and the light | Under 2 ms, no frame over 16 ms | Redraw a part of a Chunk; light a smaller rectangle. Unity runs our rules slower than the .NET on GitHub |
 | A Guest joins over real FishNet | Stands in the World within 5 seconds | Smaller messages |
 | Digging feels instant | A person says so | Tune; the Guest already shows the dig at once |
+
+## Decisions for the first compile
+
+[Decision 77](../decisions.md) settled the grid mover, asking once about Unity Build Automation without holding up work, and keeping `feat/unity-world` separate until Unity compiles it.
 
 ## 7. What the grid mover does, and what still needs a collider
 

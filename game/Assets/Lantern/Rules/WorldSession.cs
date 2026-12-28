@@ -265,6 +265,12 @@ namespace Lantern.Rules
         // Lets the files go, after the last save.
         private void Close(WorldSessionEnd end)
         {
+            if (Host != null)
+            {
+                Host.ResidentChanged -= ResidentChanged;
+                Host.CameIn -= Arrived;
+            }
+            residentSaveDue = false;
             if (Saved != null)
                 saves.Close(Saved);
             if (Character != null)

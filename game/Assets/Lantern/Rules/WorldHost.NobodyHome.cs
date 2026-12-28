@@ -27,7 +27,9 @@ namespace Lantern.Rules
             if (home == null)
                 return;
             homeFight = new BossFight(home.Holds, NobodyHome.HealsAfter);
-            homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough);
+            objects.Added += FurnitureAdded;
+            objects.Removed += (it, kept) => FurnitureRemoved(it);
+            homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough, NobodyMove.Fetch);
             SetBoss(isWon ? new BossState(NobodyHome.Number, home.Whole, BossPhase.Beaten, clock, 1, 0, 0) : Whole(BossPhase.Waiting, 1));
         }
 
@@ -49,7 +51,9 @@ namespace Lantern.Rules
             if (IsHomeFighting)
             {
                 ShutWhatIsClear();
-                StepStove(players);
+                StepFurniture();
+                if (IsHomeFighting)
+                    StepStove(players);
             }
         }
 
@@ -173,6 +177,7 @@ namespace Lantern.Rules
                 Area gap = home.Gaps[side];
                 if (isShut[side] || bodies.Any(body => NobodyHouse.IsInTheWayOf(body, gap)))
                     continue;
+                SendResidentsHome(NobodyHome.Number, gap);
                 isShut[side] = true;
                 MoveOutOfTheWay(side);
                 foreach (Spot spot in SpotsOf(gap))

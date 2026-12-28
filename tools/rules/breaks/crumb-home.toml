@@ -109,8 +109,8 @@ new = "spot => ResidentWays.Stands(world, spot)"
 [[break]]
 name = "the baker aims beyond the first lamp"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = "aim = Beside(find.Spot, Math.Sign(away));"
-new = "aim = Beside(find.Spot, -Math.Sign(away));"
+old = "aim = Beside(lamp, side);"
+new = "aim = Beside(lamp, -side);"
 
 [[break]]
 name = "the far side of the lamp never comes second"
@@ -229,7 +229,7 @@ new = ""
 [[break]]
 name = "no Guest sees the walk"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "TellEverybody(AboutResident(now));"
+old = "TellEverybody(AboutResident(now, sentHome: sentHome, unseen: unseen));"
 new = ""
 
 [[break]]
@@ -246,7 +246,7 @@ new = "if (now.Act == ResidentAct.Waiting || now.Act == ResidentAct.Housed)"
 
 [[break]]
 name = "falling starts another walk"
-file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
 old = "new ResidentState(it.Kind, ResidentAct.Fallen, at"
 new = "new ResidentState(it.Kind, ResidentAct.ToLamp, at"
 
@@ -289,7 +289,7 @@ new = "((now - Since) / StepSeconds)"
 [[break]]
 name = "the arrival is silent"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
-old = "BakerWaits?.Invoke();"
+old = "(peg ? PegWaits : BakerWaits)?.Invoke();"
 new = "_ = arrived;"
 
 [[break]]
@@ -300,7 +300,7 @@ new = "if (it.Act == ResidentAct.Waiting)"
 
 [[break]]
 name = "a fall always dates from the first day"
-file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
 old = "fellOn: rooms.Day"
 new = "fellOn: 0"
 
@@ -313,8 +313,8 @@ new = "0"
 [[break]]
 name = "a saved drop is read as a climb"
 file = "game/Assets/Lantern/Rules/ResidentState.cs"
-old = "next, since, dropping);"
-new = "next, since, false);"
+old = "next, since, dropping, returning);"
+new = "next, since, false, returning);"
 
 [[break]]
 name = "the Host forgets the drop at the next tick"

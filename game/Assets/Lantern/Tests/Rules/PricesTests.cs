@@ -30,7 +30,7 @@ namespace Lantern.Tests.Rules
                 ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell }),
             (11, new[] { ItemKind.Forge2 }),
             (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
-            (8, new[] { ItemKind.StrayHand }),
+            (8, new[] { ItemKind.StrayHand, ItemKind.Conker }),
             (7, new[] { ItemKind.PearlLamp }),
             (6, new[] { ItemKind.Chest, ItemKind.RestPotion }),
             (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost, ItemKind.Stamp,
@@ -45,12 +45,13 @@ namespace Lantern.Tests.Rules
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
                 ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
-                ItemKind.Chair, ItemKind.PaperLantern }),
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
             (1, new[] { ItemKind.Timber, ItemKind.Lamp })
         };
 
         private static readonly (NoSale Why, ItemKind[] Items)[] NotTaken =
         {
+            (NoSale.Quest, new[] { ItemKind.Bun, ItemKind.ColdBun }),
             (NoSale.Boss, new[] { ItemKind.BellBronze, ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.PondOnAStick,
                 ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle, ItemKind.SoftLanding, ItemKind.Boat,
                 ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass }),
@@ -205,6 +206,46 @@ namespace Lantern.Tests.Rules
             Offer potion = Prices.Asks(ResidentKind.Crumb, ItemKind.RestPotion);
             Assert.AreEqual((4, 0), (oil.Coins, oil.PerDay));
             Assert.AreEqual((30, 5), (potion.Coins, potion.PerDay));
+        }
+
+        [Test]
+        public void PegShopSellsFiveThingsWithoutADailyLimit()
+        {
+            var rows = Prices.Sold.Where(offer => offer.Seller == ResidentKind.Peg)
+                .Select(offer => (offer.Thing.Kind, offer.Coins, offer.PerDay));
+            CollectionAssert.AreEqual(new[]
+            {
+                (ItemKind.Door, 12, 0), (ItemKind.Table, 40, 0), (ItemKind.Chair, 40, 0),
+                (ItemKind.Chest, 40, 0), (ItemKind.Bed, 60, 0)
+            }, rows);
+        }
+
+        [TestCase(ItemKind.Door, 3, 6)]
+        [TestCase(ItemKind.Table, 4, 8)]
+        [TestCase(ItemKind.Chair, 2, 4)]
+        [TestCase(ItemKind.Chest, 6, 12)]
+        [TestCase(ItemKind.Bed, 12, 32)]
+        public void PegShopCostsMoreThanCrumbPaysWholeOrInParts(ItemKind kind, int whole, int parts)
+        {
+            Offer offer = Prices.Asks(ResidentKind.Peg, kind);
+            Assert.NotNull(offer);
+            Assert.IsNull(Prices.Asks(ResidentKind.Crumb, kind));
+            Assert.AreEqual(whole, Prices.Pays(offer.Thing).Coins);
+            Assert.Less(whole, offer.Coins);
+            // Even returning every ingredient of any Workbench recipe cannot earn the price back.
+            var recipes = Recipe.All.Where(recipe => recipe.Makes.Any(one => one.Kind == kind)).ToArray();
+            Assert.IsNotEmpty(recipes);
+            foreach (Recipe recipe in recipes)
+            {
+                Assert.AreEqual(ItemKind.Workbench, recipe.Station);
+                Assert.AreEqual(1, recipe.Makes.Single().Count);
+                Assert.AreEqual(recipe.Stage, offer.Thing.Stage);
+                Assert.AreEqual(parts, Brings(recipe.Needs));
+                Assert.Less(Brings(recipe.Needs), offer.Coins);
+                foreach (ItemCount ingredient in recipe.Needs)
+                    Assert.IsFalse(Recipe.All.Any(r => r.Makes.Any(one => one.Kind == ingredient.Kind)),
+                        $"Check further ways to take apart {ingredient.Kind}.");
+            }
         }
 
         [Test]

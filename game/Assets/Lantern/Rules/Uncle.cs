@@ -120,7 +120,7 @@ namespace Lantern.Rules
         public static readonly ItemKind[] Swallows = { ItemKind.Boat, ItemKind.AppleTree };
 
         /// <summary>For WorldHost.GivePrize, at each win.</summary>
-        public static readonly BossPrize Prize = new BossPrize(new Stack(ItemKind.Jelly, 20),
+        public static readonly BossPrize Prize = new BossPrize(Number, new Stack(ItemKind.Jelly, 20),
             new[] { ItemKind.PondOnAStick, ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle }, ItemKind.SoftLanding);
     }
 

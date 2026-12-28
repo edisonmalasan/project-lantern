@@ -1,0 +1,299 @@
+[[break]]
+name = "a Mob can hurt a Resident"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "harmful.Contains(attack)"
+new = "(attack == ResidentAttack.Mob || harmful.Contains(attack))"
+
+[[break]]
+name = "a blade hurts the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "harmful.Contains(attack)"
+new = "(attack == ResidentAttack.Blade || harmful.Contains(attack))"
+
+[[break]]
+name = "a boss can hurt the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "harmful.Contains(attack)"
+new = "(attack == ResidentAttack.Boss || harmful.Contains(attack))"
+
+[[break]]
+name = "a cross boot can hurt a Resident"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "harmful.Contains(attack)"
+new = "(attack == ResidentAttack.CrossBoot || harmful.Contains(attack))"
+
+[[break]]
+name = "even the stopped figure can fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = " || !IsAwake(it))"
+new = ")"
+
+[[break]]
+name = "a reported fall is forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "Fall(it, it.Feet);"
+new = ""
+
+[[break]]
+name = "the first join sees yesterday's fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "it.Act == ResidentAct.Fallen && rooms.Day > it.FellOn"
+new = "it.Act == ResidentAct.Fallen && rooms.Day < it.FellOn"
+
+[[break]]
+name = "only a change after loading retries a pending return"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "it.Act == ResidentAct.ReturnPending || "
+new = ""
+
+[[break]]
+name = "a safe lamp takes precedence over a room"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "Spot? homeSpot = rooms.ReturnSpot(it.Kind);"
+new = "Spot? homeSpot = null;"
+
+[[break]]
+name = "a return always goes to the start"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "ResidentWays.ByLamp(plan, objects, at => ResidentWays.Stands(world, at) && LampFree(it.Kind, at))"
+new = "(Spot?)plan.Start"
+
+[[break]]
+name = "pending is entered and saved again every time it is checked"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "if (!feet.HasValue && it.Act == ResidentAct.ReturnPending)"
+new = "if (feet.HasValue && it.Act == ResidentAct.ReturnPending)"
+
+[[break]]
+name = "no footing makes a second fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = ": ResidentAct.ReturnPending;"
+new = ": ResidentAct.Fallen;"
+
+[[break]]
+name = "a boss only sees feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = " || place.Contains(new Spot(feet.X, feet.Y + 1))"
+new = ""
+
+[[break]]
+name = "a step entering a shutter does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = " && !(it.Next is Spot next && InPlace(next))"
+new = ""
+
+[[break]]
+name = "the boss calls a fallen baker back before Bright"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "if (!IsAwake(it) || !InPlace(it.Feet)"
+new = "if (!InPlace(it.Feet)"
+
+[[break]]
+name = "the boss gets a second greeting at the lamp"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "(peg ? PegSentHome : BakerSentHome)?.Invoke();\n                return;"
+new = "(peg ? PegSentHome : BakerSentHome)?.Invoke();"
+
+[[break]]
+name = "the boss sends home even those outside"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = " || !InPlace(it.Feet) && !(it.Next is Spot next && InPlace(next))"
+new = " || InPlace(it.Feet) && !(it.Next is Spot next && InPlace(next))"
+
+[[break]]
+name = "a fight does not hold the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "walk.HeldBy = boss;"
+new = "walk.HeldBy = null;"
+
+[[break]]
+name = "after the fight nobody can leave"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "walk.HeldBy = null;"
+new = "walk.HeldBy = boss;"
+
+[[break]]
+name = "the boss sends them home in silence"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "BringBack(it, walk, sentHome: true);"
+new = "BringBack(it, walk);"
+
+[[break]]
+name = "the day of the fall already counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "rooms.Day > it.FellOn"
+new = "rooms.Day >= it.FellOn"
+
+[[break]]
+name = "no retry on a new floor"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "it.Act == ResidentAct.ReturnPending && walk.Check"
+new = "it.Act == ResidentAct.ReturnPending && !walk.Check"
+
+[[break]]
+name = "a housed baker ignores burial"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "else if (IsAwake(it) && !walk.HeldBy.HasValue)"
+new = "else if (IsAwake(it) && it.Act != ResidentAct.Housed && !walk.HeldBy.HasValue)"
+
+[[break]]
+name = "the lamp fallback takes a second room"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " || it.Act == ResidentAct.Waiting && rooms.HomeOf(it.Kind).HasValue"
+new = ""
+
+[[break]]
+name = "the baker walks away from a customer"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == true"
+new = "if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == false"
+
+[[break]]
+name = "after the last customer there is no recheck"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Check = true;\n                    if (it.Next.HasValue)"
+new = "walk.Check = false;\n                    if (it.Next.HasValue)"
+
+[[break]]
+name = "the step runs on during a conversation"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (it.Next.HasValue)\n                        TellBaker"
+new = "if (!it.Next.HasValue)\n                        TellBaker"
+
+[[break]]
+name = "a fall leaves the shop open"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (sentHome || now.Act == ResidentAct.Fallen)"
+new = "if (sentHome)"
+
+[[break]]
+name = "the boss leaves the shop open"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (sentHome || now.Act == ResidentAct.Fallen)"
+new = "if (now.Act == ResidentAct.Fallen)"
+
+[[break]]
+name = "a join gets the last trip home"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "guest.Send(AboutResident(it));"
+new = "guest.Send(AboutResident(it, sentHome: it.Act == ResidentAct.Waiting));"
+
+[[break]]
+name = "the trip home is marked with zero"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "writer.Write((byte)1);"
+new = "writer.Write((byte)0);"
+
+[[break]]
+name = "the boss wakes but the baker stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "SendResidentsHome(now.Boss, now.Place);"
+new = "ReleaseResidents(now.Boss);"
+
+[[break]]
+name = "a late shutter buries the walker"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "SendResidentsHome(NobodyHome.Number, gap);"
+new = ""
+
+[[break]]
+name = "the Guest accepts any mark"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "mark != 1"
+new = "mark == 17"
+
+[[break]]
+name = "a stopped figure may be sent home"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "state.Act != ResidentAct.Waiting && state.Act != ResidentAct.Housed"
+new = "state.Act != ResidentAct.Waiting && state.Act != ResidentAct.Stopped && state.Act != ResidentAct.Housed"
+
+[[break]]
+name = "a repeated mark rings twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "knew && sentHome.Add(it.Kind)"
+new = "knew"
+
+[[break]]
+name = "newcomers see an old fall"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "knew && it.Act == ResidentAct.Fallen && was.Act != ResidentAct.Fallen"
+new = "it.Act == ResidentAct.Fallen && was.Act != ResidentAct.Fallen"
+
+[[break]]
+name = "no line when the baker falls"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "(peg ? PegFell : BakerFell)?.Invoke();"
+new = "if (!knew) (peg ? PegFell : BakerFell)?.Invoke();"
+
+[[break]]
+name = "a second wake never rings"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "sentHome.Clear();"
+new = "sentHome.Remove(ResidentKind.None);"
+
+[[break]]
+name = "the session waits five minutes to save a fall"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "Host.ResidentChanged += ResidentChanged;"
+new = ""
+
+[[break]]
+name = "a Resident can start a save in the middle of a fight"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "(now >= nextSave || residentSaveDue) && !IsSaving && !Host.IsAnyFight"
+new = "now >= nextSave && !Host.IsAnyFight || residentSaveDue && !IsSaving"
+
+[[break]]
+name = "a Resident change queues a save just before the boss wakes"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "private void ResidentChanged() => residentSaveDue = true;"
+new = "private void ResidentChanged() { if (Host.IsAnyFight) residentSaveDue = true; else Ask(); }"
+
+[[break]]
+name = "a Resident save waits in the Saver where a fight cannot stop it"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "residentSaveDue) && !IsSaving"
+new = "residentSaveDue)"
+
+[[break]]
+name = "the timer queues a deferred Resident save behind a running one"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "(now >= nextSave || residentSaveDue) && !IsSaving"
+new = "(now >= nextSave || residentSaveDue && !IsSaving)"
+
+[[break]]
+name = "the Resident save is repeated on every safe step"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "residentSaveDue = false;"
+new = ""
+
+[[break]]
+name = "a closed Host still asks the next session to save"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = "Host.ResidentChanged -= ResidentChanged;"
+new = ""
+
+[[break]]
+name = "a deferred save survives leaving the World"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = "residentSaveDue = false;"
+new = ""
+
+[[break]]
+name = "the far end of the room comes first"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = ".OrderBy(at => Math.Abs(at.X - anchor.X)"
+new = ".OrderByDescending(at => Math.Abs(at.X - anchor.X)"
+
+[[break]]
+name = "ties go to the higher row"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = ".ThenBy(at => at.Y).ThenBy(at => at.X)"
+new = ".ThenByDescending(at => at.Y).ThenBy(at => at.X)"
+
+[[break]]
+name = "ties go to the higher column"
+file = "game/Assets/Lantern/Rules/WorldRooms.cs"
+old = ".ThenBy(at => at.Y).ThenBy(at => at.X)"
+new = ".ThenBy(at => at.Y).ThenByDescending(at => at.X)"

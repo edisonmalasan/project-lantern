@@ -28,23 +28,43 @@ export function hint(x,y,key,title,room,pad=true) {
 
 export const face = (i, x, y, s = 1) => badge(i, x, y, 42 * s);
 
-// The renderer exits after every picture. Measure the actual SVG text, including key caps.
+// --only=offer,active leaves the other pictures alone. --check measures without writing PNGs.
 export function draw(pictures, directory = home) {
   const svg = content => `<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="display:block;font-family:'Segoe UI',sans-serif">
   <defs><radialGradient id="wash" cy=".36" r=".82"><stop stop-color="#1d3642"/><stop offset="1" stop-color="${ink}"/></radialGradient></defs>
   ${box(0,0,1920,1080,'url(#wash)')}${content}</svg>`;
   try {
+    const only = process.argv.find(arg => arg.startsWith('--only='))?.slice(7).split(',');
+    for (const name of only ?? []) {
+      if (!pictures.some(([id]) => id === name)) throw Error('Unknown picture: ' + name);
+    }
     for (const [name,width,content] of pictures) {
+      if (only && !only.includes(name)) continue;
       const body = svg(content);
       const test = page(body + `<pre id="result"></pre><script>
+        const svg = document.querySelector('svg');
         const nodes = [...document.querySelectorAll('text')];
-        const errors = nodes.filter(t=>t.getComputedTextLength() > Number(t.dataset.room) + 1 ||
-          Number(t.getAttribute('font-size')) < 27);
-        document.getElementById('result').textContent = errors.map(t=>t.textContent + ' ' +
-          Math.ceil(t.getComputedTextLength()) + '/' + t.dataset.room).join(', ') || 'pass';
+        const errors = [];
+        for (const width of [1280, 1920]) {
+          document.body.style.zoom = width / 1920;
+          const frame = svg.getBoundingClientRect();
+          for (const t of nodes) {
+            const bounds = t.getBoundingClientRect();
+            const length = t.getComputedTextLength();
+            if (length > Number(t.dataset.room) + 1 || Number(t.getAttribute('font-size')) < 27 ||
+                [...t.textContent].length > 60 || bounds.left < frame.left || bounds.right > frame.right ||
+                bounds.top < frame.top || bounds.bottom > frame.bottom)
+              errors.push(width + ': ' + t.textContent + ' ' + Math.ceil(length) + '/' + t.dataset.room);
+          }
+        }
+        document.getElementById('result').textContent = errors.join(', ') || 'pass';
       </script>`);
       const result = edge(test,'--dump-dom').match(/<pre id="result">([^<]*)/)[1];
       if (result !== 'pass') throw Error(name + ' — ' + result);
+      if (process.argv.includes('--check')) {
+        console.log(name, 'fits at 1280 and 1920');
+        continue;
+      }
       // LCD subpixels put an orange fringe on gold type in a screenshot.
       const file = name + '-' + width + '.png';
       edge(page(body,width/1920),'--disable-lcd-text','--window-size='+width+','+width*9/16,

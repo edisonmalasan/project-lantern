@@ -267,7 +267,7 @@ namespace Lantern.Tests.Rules
             var look = PlainLook.Read(Sheets.Read(OfTheGame));
             var shut = Paint(look: look).Objects;
             Assert.AreEqual(8, shut.Count);
-            Assert.AreEqual(3.86f, shut[4].Corner(2).X, 0.001);
+            Assert.AreEqual(3.97f, shut[4].Corner(2).X, 0.001);
             Assert.AreEqual(4f, shut[4].Corner(0).Y, 0.001, "a shut door reaches the floor");
             var body = new Body(1.5f, 5, 0.8f, 0.8f);
             var host = new ObjectHost(objects, new LooseItems());
@@ -378,7 +378,12 @@ namespace Lantern.Tests.Rules
         {
             Set(3, 4, BlockKind.MeadowSoil, BlockShape.RisesRight);
             var band = Paint().Blocks.Single(one => one.Colour == 0x200003FF);
-            Assert.AreEqual(4.7f, Enumerable.Range(0, band.Corners).Select(band.Corner).Where(p => p.X == 4).Min(p => p.Y), 0.0001);
+            // Diagonal drop scales by slopeScale (1.5 * 0.3 = 0.45) so thickness matches flat ground at x = 4.
+            Assert.AreEqual(4.55f, Enumerable.Range(0, band.Corners).Select(band.Corner).Where(p => p.X == 4).Min(p => p.Y), 0.0001);
+            Set(4, 4, BlockKind.MeadowSoil, BlockShape.Half);
+            var halfBand = Paint().Blocks.Single(one => one.Colour == 0x200003FF && Enumerable.Range(0, one.Corners).Any(i => one.Corner(i).X > 4.5f));
+            Assert.AreEqual(4.2f, Enumerable.Range(0, halfBand.Corners).Select(halfBand.Corner).Min(p => p.Y), 0.0001);
+            Set(4, 4, BlockKind.None);
             Set(3, 5, BlockKind.None, wall: WallKind.Stone);
             var bare = Paint().Blocks;
             Assert.IsFalse(bare.Any(one => one.Colour == 0x200003FF || one.Colour == 0x200001FF));

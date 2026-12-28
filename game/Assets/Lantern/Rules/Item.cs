@@ -142,6 +142,8 @@ namespace Lantern.Rules
         Sacking = 134,
         WoodenHead = 135,
         CamelSpit = 136,
+        Bun = 137,
+        ColdBun = 138,
         PaintPot = 139,
         Brush = 140,
         PaintRoller = 141,
@@ -151,7 +153,9 @@ namespace Lantern.Rules
         ReturnedPost = 145,
         // 146 is given out as well.
         Forge3 = 147,
-        ColdIronBar = 148
+        ColdIronBar = 148,
+        Chestnut = 149,
+        Conker = 150
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -178,7 +182,7 @@ namespace Lantern.Rules
     public sealed class Item
     {
         // How many go to a place: Blocks, materials and special shots Many, for they are used up by the hundred. A lamp
-        // lies with the Blocks. Paint tools go one to a place. Everything else that is the same in every way Some.
+        // lies with the Blocks. Buns and paint tools go one to a place. Everything else that is the same in every way Some.
         private const int Many = 999, Some = 99;
 
         // In the order of the numbers in ItemKind.
@@ -317,8 +321,8 @@ namespace Lantern.Rules
             new Item(ItemKind.Sacking, "Sacking", ItemGroup.Material, 2, Many),
             new Item(ItemKind.WoodenHead, "Wooden Head", ItemGroup.Other, 2, Some),
             new Item(ItemKind.CamelSpit, "Camel Spit", ItemGroup.Weapon, 2, Some),
-            // Peg's two buns, 137 and 138.
-            null, null,
+            new Item(ItemKind.Bun, "Bun", ItemGroup.Other, 2, 1),
+            new Item(ItemKind.ColdBun, "Cold bun", ItemGroup.Other, 2, 1),
             new Item(ItemKind.PaintPot, "Pot of paint", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Brush, "Paintbrush", ItemGroup.Other, 2, 1),
             new Item(ItemKind.PaintRoller, "Paint roller", ItemGroup.Other, 2, 1),
@@ -329,7 +333,9 @@ namespace Lantern.Rules
             // Not here yet: 146.
             null,
             new Item(ItemKind.Forge3, "Forge 3", ItemGroup.Block, 3, Some, placesObject: true),
-            new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many)
+            new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.Chestnut, "Chestnut", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -399,6 +405,8 @@ namespace Lantern.Rules
             Power = power;
             Wall = wall;
         }
+
+        public static bool IsBun(ItemKind kind) => kind == ItemKind.Bun || kind == ItemKind.ColdBun;
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>
         public static Item Of(ItemKind kind) => (int)kind < all.Length && all[(int)kind] != null

@@ -74,7 +74,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 | # | Ticket | What you can do afterwards | Needs | The part without Unity | Rules now? |
 |---|---|---|---|---|---|
-| **2a** | Ground of the lands | Stand on grass, sand, sandstone, snow and ice, each with its wall, trees and plants. **Ice: you slide and keep your speed** | #65 | A line for each Block and object, what they give, what counts for which land; the slide as numbers | **Yes** |
+| **2a** | Ground of the lands | Stand on grass, sand, sandstone, snow and ice, each with its wall, trees and plants ([plants & #81 birch ruling](lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly)). **Ice: you slide and keep your speed** | #65 | A line for each Block and object, what they give, what counts for which land; the slide as numbers | **Yes** |
 | **2b** | Lands side by side | Start in 800 × 240 with five lands, the Belfry, the cottages, the mill, Crumb, Peg, the crooked house and the open place. **Takes the place of 2V** | 2a, #66 | Areas with their own ground, the ragged line between them, landmarks, tomb and ice hall, checks of each land's 400 Blocks | **Yes** for [its five slices](ticket-lands-maker.md) |
 | **2c** | The Gulp ([#69](https://github.com/edisonmalasan/project-lantern/issues/69)) | Meet the first creature, and look at what it ate | #68 | **Hopping** | In work |
 | **2d** | Falling sand and rubble | Dig under a dune, and it comes down | 2a | [What falls, when, how much at once](ticket-lands-maker.md#ticket-2d-rules-sand-and-rubble-fall-q21). Sand is never the floor, wall or ceiling of a way you need | **Yes** |
@@ -108,7 +108,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2N** | The Reel | Tap a hook and fly to it. Beat Old Hush once to have it, or touch his memory lamp | #40, #50 | Tap or hold; who has it, saved with the character. The flight itself is Unity | **Yes** |
 | **2O** | Porch Light | Send moths, hang the lamp, light up a friend | #49, #52 | The weapon, its lamp as a light, 1 in 10 from a Moth Lamp in the Dim | **Yes** |
 | **2P** | Button Mice | Three mice bite, fetch and run along your thread | #54, #52 | Three on one helper key, every 8th bite, fetching | After `feat/weapon-rules-3` |
-| **2R** | The Night of Lost Things | Bring twins together before they turn cross. The plain bar shows a face, a name and a count | 2A, #40, #50 | When it comes (the second Dim after Old Hush, then [about 1 Dim in 6](world.md#the-moon-dial)), pairs and tickets, what turns cross and calms down, the stall and what it sells. The flat place is given from outside until 2b | **Yes** |
+| **2R** | [The Night of Lost Things](ticket-night-of-lost-things.md) | Bring twins together before they turn cross. The plain bar shows a face, a name and a count | 2A, #40, #50 | When it comes (the second Dim after Old Hush, then [about 1 Dim in 6](world.md#the-moon-dial)), pairs and tickets, what turns cross and calms down, the stall and what it sells. The flat place is given from outside until 2b | **Yes** |
 | **2S** | [The Other Boot](ticket-boot.md) | Kick eight times and wait for the boot. From a Cross Boot or for 10 tickets | 2R, #49 | The weapon with its late blow | **Yes** |
 | **2T** | [The Lost Postman](ticket-postman.md) | Bat its letters back, or carry a dropped one to its door for a gift. Another is a map to a chest. *Returned Post* follows whom it hit | 2R | The Mob; which door or chest a letter names; a shot that turns by a flying Mob's way | **Yes** |
 | **2X** | QA plays step 2 | The zip, two copies of the game, the questions of this step's gate | All | – | – |
@@ -123,16 +123,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 ### How far it is
 
-2026-12-25, 20:00. "Merged" means the rules without Unity; nothing has run in the game.
-
-| State | Tickets |
-|---|---|
-| **Merged** | 2a (#81), 2b (#73 closed, #72), 2A ([#67](https://github.com/edisonmalasan/project-lantern/issues/67)), 2c (#69), 2e (#70), 2f (#71), 2k (#74: fight, gifts and all four weapons; 3 small pieces open), 2E (#76), 2N (#86 closed, `b8567501`), 2O (#78), 2P (#84); besides, the Rest potion (#77), the Big Spark (#79), Burning (#82) and taking from the World (#83) |
-| **Merged in part** | 2d (#75: all but the message for the picture) · 2g (#85: Seven Coats, Still Coming, Nine Breaths and Summer Beetle merged; clear-ice thawing counted 9 of 9; Frost Gulp counting, Umbrella Bat rules green) · **2M (#80): *Sleepy Bells* merged, *Bell Pull* in work (`feat/bell-pull`);** *Under Glass* and the new cards wait · 2B: finds, Mobs and the Button Thief give, hold and take coins, and they are saved; nobody has checked it against this line, and it has no ticket |
-| **In work** | 2C ([#89](https://github.com/edisonmalasan/project-lantern/issues/89): `feat/back-walls` **29 of 29**, `check/walls-older` **7 of 7**, `feat/back-walls-2` counting) · 2F ([#90](https://github.com/edisonmalasan/project-lantern/issues/90): `feat/rooms-2` **QA PASS**, `feat/rooms-3` green) · 2h (#87, Singing Dunes: Loose End counting, `check/tracks-two` **2 of 2**, `feat/kind-shade` **QA PASS**, Pantomime Camel in work) · 2j ([#91](https://github.com/edisonmalasan/project-lantern/issues/91), [spec](ticket-land-weapons.md): `feat/thread-moves` fix running, `feat/icicle` in work) |
-| **No ticket yet** | 2D, 2G, 2K, 2L, 2R, 2S, 2T, 2i, 2X |
-
-**Row 1 is nearly ready for merge:** 2C (`#89`) has 29 of 29 + 7 of 7 noticed and 2F (`#90`) slice 2 passed QA with slice 3 green, which unblocks Crumb, the shop, Peg and paint.
+Live status of every step-2 ticket (and what is merged on `next-playtest` vs waiting for Unity) is tracked in [STATE.md](../STATE.md). Nothing of the World has been compiled or run in Unity yet.
 
 ## 4. The order, for two to four programmers
 

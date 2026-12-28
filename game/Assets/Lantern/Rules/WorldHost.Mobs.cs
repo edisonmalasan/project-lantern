@@ -59,6 +59,7 @@ namespace Lantern.Rules
                     : MobDrops.Roll(it.Kind, it.Inside, trail, misses, rolls, luck(player), coinsOnly);
                 if (last && !coinsOnly)
                     MobDrops.AddPackReward(loot, misses, rolls, luck(player));
+                guest.Who.Met.Add(it.Kind);
                 Takes(guest, loot);
                 guest.Send(Messages.Write(MessageKind.Got, writer =>
                 {

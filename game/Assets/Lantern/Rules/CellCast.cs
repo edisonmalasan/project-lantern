@@ -52,7 +52,7 @@ namespace Lantern.Rules
         /// Chunk stops the cast even if the old copy of its cells says air.
         /// </summary>
         public static CellHit? First(World world, float fromX, float fromY, float toX, float toY, float radius,
-            bool platformsStop, ArrivedChunks ground = null)
+            bool platformsStop, ArrivedChunks ground = null, WorldObjects objects = null)
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
@@ -94,7 +94,8 @@ namespace Lantern.Rules
                 for (int y = low; y <= high; y++)
                 {
                     var cell = new Spot(x, y);
-                    Block block = ground != null && ground.IsUnknown(cell) ? new Block(BlockKind.Frame) : world[cell];
+                    Block block = ground != null && ground.IsUnknown(cell) || objects?.IsShutDoor(cell) == true
+                        ? new Block(BlockKind.Frame) : world[cell];
                     if (!block.CarriesFeet || block.Shape == BlockShape.Platform && !platformsStop)
                         continue;
                     if (Meets(CellShape.Of(block.Shape), ax - x, ay - y, dx, dy, reach, out double along, out CellSide at)

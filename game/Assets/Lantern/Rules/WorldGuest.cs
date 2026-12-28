@@ -304,6 +304,10 @@ namespace Lantern.Rules
         public CraftPage CraftingPage(Body player) =>
             CraftPage.Of(character, Objects.ChestsNear(player), Objects.StationsNear(player));
 
+        /// <summary>The card of "What is this for?" for this player where they stand. Nothing is asked. Make it when it opens
+        /// and when something changed (WhatFor).</summary>
+        public WhatFor WhatIsFor(Thing thing, Body player) => WhatFor.Of(thing, character, Objects.PlacedChestsNear(player));
+
         /// <summary>Makes something. What is missing for it says Crafting.Check, before this is pressed.</summary>
         public Refusal Make(int recipe, Body player)
         {
@@ -443,6 +447,10 @@ namespace Lantern.Rules
                 HearHand(reader);
             else if (kind == MessageKind.WorldCue)
                 HearCue(reader);
+            else if (kind == MessageKind.PaintAnswer)
+                HearPaintAnswer(reader);
+            else if (kind == MessageKind.Painted)
+                HearPainted(reader);
             else if (kind == MessageKind.Changed)
             {
                 (Spot spot, Block truth) = Messages.ReadAll(reader, r => (Messages.ReadSpot(r), Messages.ReadBlock(r)));
@@ -491,10 +499,13 @@ namespace Lantern.Rules
                 LetterTurned?.Invoke(Messages.ReadAll(reader, LetterTurn.Read));
             else if (kind == MessageKind.Resident)
                 HearResident(reader);
+            else if (kind == MessageKind.Quests)
+                HearQuests(reader);
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
                 && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader)
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
-                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader))
+                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader)
+                && !HearOfAdvice(kind, reader))
                 HearOfBosses(kind, reader);
         }
 
@@ -525,6 +536,7 @@ namespace Lantern.Rules
             Objects = new WorldObjects(there);
             Ground = new ArrivedChunks(there, Objects);
             guess = new BlockGuess(there, spot => Ground.IsUnknown(spot) || Objects.IsProtected(spot), NextNumber, Objects);
+            guess.Painter = character;
         }
 
         // What another version of the game may say behind this is not looked at. A reason that this one does not know
@@ -545,6 +557,7 @@ namespace Lantern.Rules
             try
             {
                 Ground.Receive(chunk, packed);
+                guess.Refresh(chunk);
                 GatherAgain(chunk);
             }
             catch (InvalidDataException)

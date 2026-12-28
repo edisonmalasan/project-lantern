@@ -251,6 +251,10 @@ namespace Lantern.Rules
             All.Where(it => it.Chest != null && Reaches(player, it, Near))
                 .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest);
 
+        /// <summary>For the card of "What is this for?": the chests near that a player put down. None of the World maker's.</summary>
+        public IEnumerable<Chest> PlacedChestsNear(Body player) =>
+            All.Where(it => it.Chest != null && !it.IsOfTheWorld && Reaches(player, it, Near)).Select(it => it.Chest);
+
         // From the middle of a chest or a station. Squared.
         private static float Distance(Body player, WorldObject it)
         {
