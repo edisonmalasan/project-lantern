@@ -330,6 +330,27 @@ namespace Lantern.Tests.Rules
             AssertAsTold(reed);
         }
 
+        // ---- Swapping
+
+        [Test]
+        public void CrumbSwapsThreeFromTheChosenPileWithoutPayingOrRecordingASale()
+        {
+            Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 12), new Stack(ItemKind.BedSpring, 1)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 11, 1));
+            int coins = Coins(reed);
+            var rows = reed.Guest.Counter.Rows.ToArray();
+            for (int i = 1; i <= 4; i++)
+            {
+                Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Swap(10, ItemKind.BedSpring, reed.Body)));
+                Assert.AreEqual(12 - 3 * i, HostsBag(reed).CountOf(ItemKind.Button));
+                Assert.AreEqual(i, HostsBag(reed).CountOf(ItemKind.BedSpring));
+                Assert.AreEqual(coins, Coins(reed));
+                CollectionAssert.AreEqual(rows, reed.Guest.Counter.Rows);
+                AssertAsTold(reed);
+            }
+            Assert.AreEqual(Refusal.Changed, reed.Guest.Swap(10, ItemKind.BedSpring, reed.Body));
+        }
+
         // ---- Open and shut
 
         [Test]
