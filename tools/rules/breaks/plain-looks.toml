@@ -115,10 +115,10 @@ old = 'Math.Min(own.To, cover.To), look.CrackWidth'
 new = 'own.To, look.CrackWidth'
 
 [[break]]
-name = "the grass band grows thicker on a slope"
+name = "the grass band stays unscaled on a slope"
 file = "game/Assets/Lantern/Rules/ChunkPainter.cs"
-old = 'rise == 0 || band'
-new = 'rise == 0'
+old = 'rise == 0 ? 1 : look.SlopeScale'
+new = 'rise == 0 || colour == its.Band ? 1 : look.SlopeScale'
 
 [[break]]
 name = "bare soil is never dashed"
