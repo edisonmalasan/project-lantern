@@ -65,7 +65,7 @@ Four more come from step 5 on, for new kinds of things: [gear and growing](gear-
 |---|---|
 | **Workbench** | Things of timber and Scrap, special shots, furniture, buckets |
 | **Forge** | Metal, glass, picks, Armour, upgrades. The same forge grows from step 2 to step 8, and you see it grow. A later Forge does all that an earlier one does, but never replaces another station |
-| **Sewing Table** | Outfits, dyes, rugs and flags |
+| **Sewing Table** | Outfits, rugs and flags (step 3); dyes from step 4 ([decision 75](../decisions.md)) |
 | **Stove** | Food |
 | **Brewing Shelf** | Potions |
 | **Clock Bench** | Machines, Accessories from Boss Parts, and joining two Accessories into one for 4 bars, without coins. (Tam does it for coins, without bars) |
@@ -207,7 +207,7 @@ Names, jobs and what each was in the middle of are the Writer's. Finishing that 
 | **3** | **Dot**, post | Roofline, under a heap of letters | **Quests**, first "light five street lamps", later the Night Watchman. The notice board | Sunk Streets | Crumb |
 | 4 | **Pling**, tuner | In the Belfry, once Old Hush is quiet | Shows three Tunings. Sells Chime shots and the tuning bell. Swaps the two buttons | Wheelhouse | Nobody: likes to be alone |
 | 5 | **Dab**, mender | In a block of ice, in the cold ground under the Sunk Streets | Heals for coins, ends lasting effects, sells potions | Cisterns | Crumb |
-| 6 | **Hem**, tailor | The stall, after the first Lost Property | Dyes, Outfits, mirrors | Sunk Ballroom | Thumb |
+| 6 | **Hem**, tailor | The stall, after the first Night of Lost Things (step 3, [decision 75](../decisions.md)) | 5 moth thread, Outfits, mirrors; plain dyes from step 4 | Sunk Ballroom | Thumb |
 | 7 | **Click**, switch-maker | Wheelhouse, after Neverback | Machines, brass pins, carts, rails, the drill's plans | Wheelhouse | Peg |
 | 8 | **Bob**, fisher | Cisterns, on the end of a pier | Bait, asks for one odd fish a day | Wave's Foot | Crumb |
 | 9 | **Thumb**, gardener | Wild Glasshouse | Seeds, planters, living wood | Wild Glasshouse | Hem |
@@ -302,7 +302,7 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 | | **Washing Line** | 60 | 360 |
 | **Dot**, 3 | Notice board | 10 | 90 |
 | | A letter: a map to a chest nobody has opened. *Sill's costs 190: 10 M at both, each by their own step, on purpose* | 10 | 90 |
-| **Hem**, 3 | A plain dye (from step 4); from step 6 by its stage | 5 | 30; 30, 45 or 65 |
+| **Hem**, 3 | A plain dye (from step 4, [decision 75](../decisions.md)); from step 6 by its stage | 5 | 30; 30, 45 or 65 |
 | | 5 moth thread | 5 | 30 |
 | | Mirror | 10 | 90 |
 | | One Outfit piece, three on show, others every day | 35 | 315 |
@@ -581,7 +581,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 |---|---|
 | 2 | The four back walls, House furniture, the Lamplighter set, the Big Spoon |
 | 3 | Sewing Table; rug, curtain or flag; Brewing Shelf and with it the Rest potion you brew yourself; Tuning bell |
-| 4 | Stove, planter, jar, Chime shot, Water shot, the first two dyes, Spool, Hour hand, Plumb line, Compass Pin |
+| 4 | Stove, planter, jar, Chime shot, Water shot, the first two dyes ([decision 75](../decisions.md)), Spool, Hour hand, Plumb line, Compass Pin |
 | 5 | Bucket |
 | 6 | Trapdoor, shell and sea glass lamp |
 
@@ -598,7 +598,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 - *Forge 2:* **Lamplighter brow plate** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
 - *Workbench:* **Big Spoon** (6 cactus, 8 raw sandstone, 2 timber); **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
-- *Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Rug, curtain or flag** (3 felt, 2 moth thread); **Dark green dye** → 2 (1 patina, 1 thread wax).
+- *Sewing Table:* **Rug, curtain or flag** (3 felt, 2 moth thread).
+- *Later, step 4, Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Dark green dye** → 2 (1 patina, 1 thread wax).
 - *By hand:* **Spool (one Long Thread from anywhere)** (1 thread wax, 1 lamp oil).
 
 - *Later, step 5, Workbench:* **Cap cushion** → 4 (2 cap skins, 2 timber): a Block that bounces you 8 Blocks up, 4 if you hold down; **Spore lamp** (3 spray spores, 1 glass): let go of it, and it hangs in the air; **Glowing coating** → 30 (2 spray spores, 1 thread wax).
