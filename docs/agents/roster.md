@@ -22,7 +22,7 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | **Game Designer** | Back; waits for a free place | `#100` slice 2 is merged; no unfinished branch | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Waits for a free place | Frost mint, fir, palm and small plants PASS (merged); next: the cactus cuts and the traps | The Artist |
-| **Writer Designer** | Working | `#98` `2R-5`: the stall's counter (`feat/night-stall` on `feat/night-cross`), with `OpenedAt` | Producer review & count |
+| **Writer Designer** | Working | `#98` `2R-6`: the whole Night together (`feat/night-whole` on `feat/night-stall`) | Producer review & count |
 | **Lead Programmer** | Working | `#93` `2L-8`, the gifts (`feat/nobody-gifts` on `feat/nobody-house-won` `a4c304b5`, which passed review); later the `feat/unity-world` sync | Producer review & count |
 | **Item Programmer** | Working | `#91` Camel Spit (`feat/camel-spit`) | Producer review & count |
 | **Artist and Animator** | Working | The cactus is mended and merged; now the `3C.3–6` traps (`art/traps-step3`) | Art Director |
