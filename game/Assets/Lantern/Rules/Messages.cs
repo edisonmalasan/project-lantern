@@ -941,6 +941,12 @@ namespace Lantern.Rules
             writer.Write((ushort)marks.Growing.Count);
             foreach (GrowingBack one in marks.Growing)
                 WriteLasting(writer, one.Player, one.Weapon, one.From, one.Until);
+            writer.Write((ushort)marks.Addresses.Count);
+            foreach (Address one in marks.Addresses)
+            {
+                writer.Write(one.Player);
+                writer.Write(one.Until);
+            }
         }
 
         public static (HitTarget Body, MarksOn Marks) ReadMarks(BinaryReader reader)
@@ -964,6 +970,8 @@ namespace Lantern.Rules
                 (int player, ItemKind weapon, double from, double until) = ReadLastingOf(reader);
                 marks.Growing.Add(new GrowingBack(player, weapon, from, until));
             }
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+                marks.Addresses.Add(new Address(reader.ReadInt32(), ReadTime(reader)));
             return (body, marks);
         }
 

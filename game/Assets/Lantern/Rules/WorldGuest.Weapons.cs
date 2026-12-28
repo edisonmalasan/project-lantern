@@ -43,6 +43,13 @@ namespace Lantern.Rules
         /// <summary>Another player used a weapon: show it, and let what flies fly.</summary>
         public event Action<Blow> WeaponUsed;
 
+        /// <summary>
+        /// The Host took the address off this use of the player's own: its shot follows nobody. Give a new Shot of it to
+        /// ShotsInTheAir.Add, which flies it from the throw on. Put a shot into the air before Use, for the Host's own player
+        /// hears this at once.
+        /// </summary>
+        public event Action<Blow> ShotFliesStraight;
+
         /// <summary>That use of that player was broken off before its blow.</summary>
         public event Action<int, int> UseBrokenOff;
 
@@ -231,7 +238,7 @@ namespace Lantern.Rules
             {
                 case MessageKind.Used:
                     Blow blow = Messages.ReadAll(reader, r => Messages.ReadBlow(r, r.ReadInt32()));
-                    WeaponUsed?.Invoke(blow);
+                    (blow.Player == Player ? ShotFliesStraight : WeaponUsed)?.Invoke(blow);
                     return true;
                 case MessageKind.BrokenOff:
                 {

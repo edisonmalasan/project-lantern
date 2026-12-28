@@ -72,6 +72,9 @@ namespace Lantern.Rules
                 fires.Out(HitTarget.Boss(now.Boss));
                 ForgetParts(there);
             }
+            // The part that belongs to him: an address stands on it alone.
+            if (now.Phase != BossPhase.Fighting || now.PartHealth == 0)
+                Weapons.Marks.Gone(HitTarget.BossPart(now.Boss));
             if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there);
             if (wakes)

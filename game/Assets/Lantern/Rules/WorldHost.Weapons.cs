@@ -104,6 +104,13 @@ namespace Lantern.Rules
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
             }));
+            // Theirs would go on following, and be judged as a straight one.
+            if (accepted.Aims.Count < said.Aims.Count)
+                asked.Guest.Send(Messages.Write(MessageKind.Used, writer =>
+                {
+                    writer.Write(asked.Player);
+                    Messages.Write(writer, accepted);
+                }));
             if (accepted.IsBig)
                 ThrowLight(asked, accepted);
             if (accepted.Weapon == ItemKind.ThighBone)
@@ -307,6 +314,9 @@ namespace Lantern.Rules
                 Weapons.Marks.Spend(body, driven);
             if (damage > 0 && own is Blow counts)
                 CountHit(asked, counts, body, before, newBody);
+            // A Boss Part that this blow broke has none.
+            if (own?.Weapon == ItemKind.ReturnedPost && !newBody && CanBurn(body) && (!target.IsBoss || BodyOf(target, asked.Player) != null))
+                Weapons.Marks.Write(TenDrops.CountAs(target), asked.Player, clock + Address.Stays);
             if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
