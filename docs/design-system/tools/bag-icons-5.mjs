@@ -67,12 +67,13 @@ const art = {
     shape('M-20 36Q-21 28.8 -15.6 27.2Q-11.8 30 -12 36Z', brass, 1.7), shape('M-20.6 35.6H-1.4V40.4H-20.6Z', leather, 1.8), shape('M-16 4H-1V10H-16Z', brass, 1.8), badge(-8.4, 17, 4.2),
   ].join(''), `translate(${x} .8) scale(${m * .96} .97)`)).join(''),
 
-  // Torn from the Crowcoat, with other coats' pieces on it and one feather still in it.
+  // Torn from the Crowcoat. Leave two pixels of cloth between patches at 32 px.
   'patch-cloth': [
     shape('M5 7L17 9.4L27 4.4L39.4 8L37.6 19L41 30L35 27.4L34.4 37L28.4 31L24.6 41.4L19.4 32.6L12.6 37L13 28L4 29L8.4 18.4Z', '#75655a'),
     P('M38 9.6L36.2 19L38.8 27.4L33.4 25L33 33.4L28 28.4L24.6 37.6L20 30.4L31 23Z', '#51453f'),
-    shape('M12 13L22.6 11.6L24 23.4L13 24.6Z', slate, 1.6), shape('M26 18L34 12.4L38.4 20L30 25.6Z', '#a3936f', 1.6),
-    L('M10 17L14.4 16.6M16.8 10.6L17.4 14.4M21.4 18.8L25.6 18.4M17.6 22.4L18 26.4M28.4 13.4L30.8 17M32.8 21.4L35.2 25', ivory, 1.5),
+    shape('M10 13L20 11.8L21.2 21.8L11.2 23Z', paper, 1.8),
+    shape('M25.9 22.6L31.6 16.2L37.4 22L31.6 28.6Z', slateDk, 1.8),
+    L('M15.6 20L16.2 25.4M26.6 17L30.6 20.4', ivory, 2),
   ].join(''),
 
   // Hung over a nail, so soft that it falls in folds; the pale lines are its shine.
@@ -98,7 +99,8 @@ const art = {
     E(12, 11.4, 7, 7, 'none', `stroke="${ink}" stroke-width="7.4"`), E(12, 11.4, 7, 7, 'none', `stroke="${steel}" stroke-width="3.8"`),
     rim('M16 16.4Q24 21 32 23Q40.6 26 39 33.6Q36.6 40.4 29.4 38.4Q22.6 35 26.4 28', light, 3.2), rim('M26.4 28Q29 23.4 33.4 19.6Q36 16.4 35 11.4', light, 3.2),
     rim('M26.6 32.6Q22 33.6 19.4 38.4', light, 3.2),
-    G(shape('M-5.6 -2.4Q-5.4 -6 -1.6 -5.4Q4.6 -4 5.6 2.4Q5.4 6 1.6 5.4Q-4.6 4 -5.6 -2.4Z', light, 1.9) + P('M-2 3Q3 5.4 4.6 2.6Q4 0 2.6 -1.6Q2.6 2 -2 3Z', paperSh) + L('M-4.4 .8Q-.8 0 0 -4.4', ink, 1.5), 'translate(20.4 18.8) rotate(-10)'),
+    // 4.7 drawing units along the cord become three pixels in the small bag.
+    G(shape('M-5.6 -2.4Q-5.4 -6 -1.6 -5.4Q4.6 -4 5.6 2.4Q5.4 6 1.6 5.4Q-4.6 4 -5.6 -2.4Z', light, 1.9) + P('M-2 3Q3 5.4 4.6 2.6Q4 0 2.6 -1.6Q2.6 2 -2 3Z', paperSh) + L('M-3.5 2.8Q.8 1.6 2.4 -4.4', ink, 2.3), 'translate(24.7 20.7) rotate(-10)'),
   ].join(''),
 
   // A coil of it, its end already looking for something to light.

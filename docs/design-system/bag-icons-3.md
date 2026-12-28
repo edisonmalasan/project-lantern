@@ -33,7 +33,7 @@ The Conker's materials were drawn before (Chestnut, Brass bar, Thread wax). The 
 
 The older icons get 20% because they come as near as 13% to each other (Stone and Button). Such pairs share a rough round or square and differ inside it.
 
-White hide and Sacking were the weakest and were drawn again: the hide looked like a beetle, the sacking like a jar. Weakest now is **Sacking**, which can pass for a scroll at 32 px in grey. After BC7 in Unity look again at the steam, the string of the ticket and the Long bone, the thinnest lines here.
+Compare **Sacking** in grey with the [Shopping List](pictures/bag-icons-6.png). The folded corner and three deep tears in the wide fringe distinguish the cloth from the narrow scroll. At 32 px their outlines differ across 44.3% of the combined area. After BC7 in Unity look again at the fringe, the steam, the ticket string and the Long bone.
 
 ## What still has no icon
 

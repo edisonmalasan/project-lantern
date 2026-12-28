@@ -12,22 +12,22 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (the *Latchkey*, `#101` slice 8; falling sand, `#75` slice 3; the lamps of the lands, drawn). The others are paused.
+Working now: Producer, Gameplay Programmer, Item Programmer, Lead Programmer, Game Designer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`accessory-places`, `boot-shadow`, `nobody-gifts`; next `peg-door`, the rest of the Boot, `camel-spit`, `cold-nose`, `cold-nose-fetch`), merges (`merge/night-whole`: Nobody Home and the whole Night), reviews | Counts finishing |
-| **Gameplay Programmer** | Paused | Going home: slices 1 to 5 passed (`feat/going-home-2` `ba33ae4a`) and slice 7, your own bed, too (`feat/own-bed` `9e929be0`), counts to come; a helper builds slice 8, the *Latchkey* (`feat/latchkey`) | Resume |
-| **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
-| **Game Designer** | Paused | Its review of The Other Boot was done by a helper: passed | Resume |
+| **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
+| **Gameplay Programmer** | Working | That gap (`feat/boot-mend`), then joins The Boot onto the weapons (`merge/boot-2`, Messages 77) | Review, then its counts |
+| **Level Designer** | Free | The finds of Whitewood and the Singing Dunes are done, rules green (`feat/land-finds`) | Mends from that review; the Caverns' finds wait for their creatures (`2i`) |
+| **Game Designer** | Working | The ticket for what the worn finds do, `3H.2` (`docs/ticket-worn-finds`) | Reviews |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused | Next: a second look at the House furniture; weakest are the lamp when it is out and the door icon at 32 px | Resume |
-| **Writer Designer** | Working | `#96` slice 5, Returned Post (`feat/returned-post`). Slices 3 and 4 passed their review (`feat/postman-carry` `e8e559e0`) | Producer review & count |
-| **Lead Programmer** | Paused | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: reviews | Resume |
-| **Item Programmer** | Paused | Helpers finished its work: Cold Nose (`feat/cold-nose-mend` `8f70d7eb`) and Long Sting (`feat/long-sting-2` `388d8e86`) passed their reviews and wait for their counts | Resume |
-| **Artist and Animator** | Paused | A helper brought Wick's new tones to the 21 pictures in `game/Assets` (merged). A helper drew four more sets of [bag icons](../design-system/bag-icons-6.md) (merged): every Item has one now. It draws the lamps of the lands (`art/land-lamps`) | Resume |
-| **UI/UX Designer** | Paused | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | Resume |
-| **Game Director** | Paused | Review of going home is written: mend, then build (`docs/review-going-home`) | Resume |
+| **Art Director** | Free | The lost things passed and are merged | The Lost Postman, once drawn |
+| **Writer Designer** | Free | The Postman's Night is mended, rules green (`feat/postman-night` `923127ad`, #96) | What the second look asks |
+| **Lead Programmer** | Working | Review of the finds of the lands, slice B (`feat/land-finds` `923e5f24`, #91) | A second look at the Lost Postman's mends; `feat/unity-world` up to date after the merges |
+| **Item Programmer** | Working | `#74`: Ten Drops on a thread and its Big Spark, the Springy and Round heads (`feat/uncle-weapons-2`). Both mends on `merge/weapons` (`11d5bed5`) are done | Mends from the second look |
+| **Artist and Animator** | Working | The Lost Postman (`art/lost-postman`, #96) | Peg |
+| **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
+| **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
 | **QA Tester** | Paused | [No unfinished branch](briefs.md#paused--qa-tester) (independent code reviews & Unity `D1–D2` playtests) | Resume |
 | **Marketing** | Paused | [No unfinished branch](briefs.md#paused--marketing) (`names-step-3` merged `7be5a42e`) | Resume |

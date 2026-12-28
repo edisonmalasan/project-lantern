@@ -30,13 +30,13 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the rules run on each merge). **Merged since 18:25:** the Night of Lost Things up to its stall (`#98` 2R-1 to 2R-5), Peg up to the bun Quest (`#99` slices 1 to 4), the House furniture and its icons, Wick's new tones in the Unity pictures, the ticket and screens for going home (`#101`).
+As of **2026-12-29, 01:55** on `next-playtest` (`Messages 71`, `Save 20`; the rules run on each merge). **Merged since 28 December, 18:25:** all of Peg but the talk (`#99`), painting whole (`#95`), Nobody Home's won house, the accessory places, the whole Night of Lost Things (`#98`), the House furniture and its icons, Wick's new tones in the Unity pictures, the ticket and screens for going home (`#101`).
 
 **`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
 - **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md` Art Director PASS) merged; **shell (`3aed95f6`) uncompiled in Unity**.
-- **Step 2 (First lands & home):** rules (`Messages` **68**, World file **19**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone merged; `#93` s6 merged; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
+- **Step 2 (First lands & home):** rules (`Messages` **70**, World file **20**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone merged; `#93` s6 merged; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
 - **Step 3 (Small World, 2000 × 600):** spec, places, numbers, final-word screens (`a339562a`), `3H.1` spec (`546f9c0f`), trap names & sounds, `3C.1–2`, `3F.1`/`3F.3`, `3S.1`+`3S.2` s1 & `3f.1` (`517fdefe`, commits say `#86` by mistake) merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
@@ -48,19 +48,17 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` | Merged last: Wick's tones in the Unity pictures; before that the Night's pairs, cross twins and stall, and Peg's bun Quest | **68**, `Save 19` | `rules` `52307353804` green | The merges below |
-| `merge/night-whole` | Nobody Home's won house and gifts (`#93` `2L-7`, `2L-8`) and the whole Night (`#98` `2R-6`), already joined with `next-playtest` | **69** | `rules` `52310410427` green; `nobody-house-won` 39 of 39 noticed; `night-whole` 12 of 12 | The count `nobody-gifts` (`52309675359` running) |
-| `merge/accessory` | The same with the Accessory places (`3H.1`) joined | **70**, `Save 20` | `rules` `52313792950` green | The count `accessory-places` (`52304657903` running) |
-| `merge/boot` | The same with The Other Boot joined | **71** | `rules` `52315666501` running | The Boot's four counts |
-| `merge/peg-door` | The same with the door in Peg's room joined | 71 | `rules` `52316151975` running | Its count and the ones above |
-| `feat/boot-stall` (`e740d00f`) | The Other Boot, `2S-1` to `2S-5` in one branch | next | Green (`52306172853`), PASS | Its four counts (`boot-shadow` `52307381462` running, then `boot-fall`, `boot-twin`, `boot-stall`) |
-| `feat/cold-nose-mend` (`8f70d7eb`) → `feat/long-sting-2` (`388d8e86`) | `#91` Cold Nose, both halves; Long Sting, the first Line. By the Item Programmer and helpers. The second was made from the first before its mend | next numbers | Green (`52309002539`, `52310020615`), PASS | The counts `cold-nose`, `cold-nose-fetch`, `long-sting` |
-| `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
+| `next-playtest` | Merged last: the door in Peg's room, the painter's tools and Peg's pots (`#95` slice 4, `#99` slices 5 and 6) | **71**, `Save 20` | `rules` `52351599242` green; all planted mistakes noticed | The merges below, in this order |
+| `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` green; PASS | Its count (`falling-news`, `52351616780` running) |
+| `merge/home` | The same with going home, slices 1 to 5 (`#101`) | **73** | `rules` `52345383407` green; PASS | Its count (`going-home`, `52345011382` running) |
+| `merge/weapons` | The same with Camel Spit, Cold Nose and Long Sting (`#91`). The Item Programmer joins them | 74, 75, 76 | `rules` `52350279101` green at `11d5bed5`; PASS | `cold-nose` all noticed. The counts `camel-spit` (`52345023757`) and `cold-nose-fetch` (`52354645300`) running, then `long-sting`, `weapons-together` |
+| `merge/boot` (`d17fa6b0`) → `feat/boot-mend` | The Other Boot, `2S-1` to `2S-5`. The Game Designer found places where a kick goes through a wall; the Gameplay Programmer mends them | next | `rules` `52315666501` green; `boot-shadow` all noticed | The mend, its review, then the counts `boot-fall`, `boot-twin`, `boot-stall` |
 | `feat/postman-carry` (`e8e559e0`) | `#96` slice 3, a letter is carried to its door, and slice 4, the letter that is a map. By the Writer Designer, on top of `feat/boot-stall`. Request 62, messages 143 and 144 | next number, `Save 21` (after the Accessory places' 20) | Green (`52313001801`), Producer PASS for both | The counts `postman-carry` (72) and `postman-map` (32) |
+| `feat/land-finds` (`923e5f24`) | `#91` the finds of the lands: slice A, the Turnip lamp and *Hard Head*; slice B, the Cone and Shade lamps, *Thumb Skates* and *Parasol Hat*. By the Level Designer, on top of The Other Boot | next | Green (`52352976461`); slice A PASS, slice B in review | That review, The Other Boot, then its count (`land-finds`, 38 mistakes) |
+| `feat/returned-post` (`0cb23b13`) | `#96` slice 5, *Returned Post*: shots that find an address. By the Writer Designer, on top of `feat/postman-carry`. The Marks message (132) is longer | next | Green (`52345910187`), PASS. `merge/postman-boot` (`201007c8`, `rules` `52349499756` green) is the same joined with The Other Boot: take that one, with the Boot's mend on top | The letters first, then its count (58 mistakes) |
+| `feat/postman-night` (`923127ad`) | `#96` slice 6, the last: the Lost Postman comes in the Night. On top of `merge/postman-boot` | none of its own | Green (`52353284495`); both findings of the review mended | A second look, the letters, then its count (36 mistakes) |
 | `feat/own-bed` (`9e929be0`) | `#101` slice 7, a bed of one's own; on top of `feat/going-home-2` | next (Save 22) | Green (`52315192734`), PASS | Going home and the map letter first, then its count (24 mistakes) |
-| `feat/paint-tools` (`f872cb6b`) | `#95` slice 4 and `#99` slice 6: the painter's tools and Peg's pots, by the Level Designer | — | Green (`52314867100`), PASS | One more test, then its count (15 mistakes) |
-| `feat/peg-door` (`6e1b3dac`) | `#99` slice 5, the door in Peg's room, by the Level Designer | — | Green (`52307114739`), PASS | Its count (19 mistakes, `52313503526` running) |
-| `feat/going-home-2` (`ba33ae4a`) | `#101` going home, slices 1 to 5b and 4. Request 205, answer 155, `MovedWhy` 3 | next number | Green (`52311978590`), PASS | Its count |
+| `feat/latchkey` (`a912954e`) | `#101` slice 8, the *Latchkey* takes you to your own bed. `merge/peg-door-own-bed` (`3167bc59`) is the same without it, joined with all up to The Other Boot | next | Green (`52345982713`), PASS | Your own bed first, then its count (27 mistakes) |
 | `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
@@ -68,16 +66,17 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
 - **Working now:** see [roster.md](agents/roster.md).
-- **In work, not in the table yet:** `#96` slice 5 (`feat/returned-post`), `#95` slice 4 with `#99` slice 6 (`feat/paint-tools`), `#75` slice 3 (`feat/falling-news`), `#101` slice 7, your own bed (`feat/own-bed`).
+- **In work, not in the table yet:** `#96` slice 6, he comes in the Night (`feat/postman-night`), `#91` the finds of the lands (`feat/land-finds`).
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
-- **Paused:** Lead Programmer, Gameplay Programmer, Item Programmer, Artist, Art Director, Game Director, Game Designer, UI/UX Designer, QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
+- **Free, waiting for a place:** Lead Programmer, Artist, Game Director, Game Designer, UI/UX Designer.
+- **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do
 
 1. **Give Unity a place to run:** either the Windows memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)) + 24 hours crash-free (say before starting so all work is pushed), or Unity's free cloud (`cloud.unity.com` Build Automation — free plan is on, create project *"Project Lantern"*; stop if asked for a card).
    **The thirteenth blue screen** came on 2026-12-26 at about 12:22 (code 0x0A, like the twelfth), with no Unity and no tests running. Nothing was lost. There is still no memory test.
 2. **Listen to the sounds:** answer the 5 short questions at the top of [docs/sounds/README.md](sounds/README.md) (files 1–7 merged; none in `Resources/Audio` yet).
-3. **Paused roles:** Lead Programmer, Gameplay Programmer, Item Programmer, Artist, Art Director, Game Director, Game Designer, UI/UX Designer, QA Tester and Marketing ([roster.md](agents/roster.md)).
+3. **Paused roles:** QA Tester and Marketing ([roster.md](agents/roster.md)).
 4. **Approve deleting ~310 old branches:** merged and finished `count/*`/`check/*` branches on GitHub await your yes; nothing is deleted before then.
 5. **Story answers before step 5:** which boss changes the World (*Long Patience* in `design.md` vs recommended *Long Herd* in newer sheets), and great wave only far out at the Shores ([story-lands.md](sandbox/story-lands.md)).
 
