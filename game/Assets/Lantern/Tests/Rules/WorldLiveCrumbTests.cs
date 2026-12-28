@@ -135,5 +135,123 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentAct.Waiting, Walker.Act);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
         }
+
+        [Test]
+        public void LiveCrumbTheRoomCanLoseAWallAndTheShopStillTradesAfterReload()
+        {
+            House(170);
+            AtTheLamp();
+            Pc reed = Joined(1, 171.5f, Customer(90, new Stack(ItemKind.Button, 6), new Stack(ItemKind.Felt, 1)));
+            Assert.AreEqual(ResidentAct.Housed, Walker.Act);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
+            Becomes(OnGround(174, 1), default);
+            Assert.IsFalse(Card(170).IsRoom);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 3));
+            Assert.AreEqual(1, reed.Guest.Counter.Rows.Count);
+            Leave(reed);
+            Reopen();
+            reed = Joined(1, 171.5f, reed.Character);
+            Assert.AreEqual(Refusal.ShopShut, Buys(reed));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
+            Assert.IsEmpty(reed.Guest.Counter.Rows);
+            Assert.AreEqual(1, reed.Guest.Counter.PotionsToday);
+            Assert.AreEqual(Refusal.None, Buys(reed));
+        }
+
+        [Test]
+        public void LiveCrumbAnOpenDuringAStepStopsTheWalkUntilTheHostLeaves()
+        {
+            House(170);
+            AtTheLamp();
+            Pc wick = JoinedHere(1, CrumbAt, Customer(30));
+            PlayATick();
+            Assert.AreEqual(OnGround(164), Walker.Next);
+            wick.Guest.OpenShop(BakerKind, wick.Body);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            Play(2);
+            Assert.IsNull(Walker.Next);
+            Assert.AreEqual(Baker, Walker.Feet);
+            host.Disconnect(wick.Player);
+            pcs.Remove(wick);
+            PlayATick();
+            Assert.AreEqual((Baker, OnGround(164), now), (Walker.Feet, Walker.Next.Value, Walker.Since));
+            Play(3);
+            Assert.AreEqual(ResidentAct.Housed, Walker.Act);
+        }
+
+        [Test]
+        public void LiveCrumbTheGroundCanStillCauseAFallDuringASale()
+        {
+            (Pc wick, Pc reed) = BothAtTheBaker();
+            byte[] sale = Held(reed, reed.Guest.Sell(10, 5, reed.Body));
+            for (int x = LampX - 1; x <= LampX + 1; x++)
+                Becomes(OnGround(x, 1), new Block(BlockKind.Stone));
+            PlayATick();
+            Assert.AreEqual(ResidentAct.Fallen, Walker.Act);
+            Assert.AreEqual(ShopClosed.ResidentHit, wick.Guest.Counter.Why);
+            host.Hear(reed.Player, sale);
+            Play(0.5);
+            Assert.AreEqual(ShopClosed.ResidentHit, reed.Guest.Counter.Why);
+            Assert.AreEqual(Refusal.ShopShut, (Refusal)reed.ToGuest.Sent.Last(bytes => bytes[0] == TellsAnswer)[5]);
+            Assert.AreEqual((100, 5), (Coins(reed), HostsBag(reed)[10].Count));
+        }
+
+        [Test]
+        public void LiveCrumbNoFootingShutsForBothEvenBetweenTicks()
+        {
+            (Pc wick, Pc reed) = BothAtTheBaker();
+            int before = reed.ToGuest.Sent.Count;
+            Becomes(OnGround(LampX, -1), default);
+            wick.Guest.Sell(10, 12, wick.Body);
+            Assert.AreEqual(100, Coins(wick));
+            Assert.AreEqual(ShopClosed.Away, wick.Guest.Counter.Why);
+            Assert.AreEqual(1, Told(reed, TellsCounter, before));
+            Play(0.4);
+            Assert.AreEqual(ShopClosed.Away, reed.Guest.Counter.Why);
+        }
+
+        [Test]
+        public void LiveCrumbVanishingWithoutANoticeClosesBothOnce()
+        {
+            (Pc wick, Pc reed) = BothAtTheBaker();
+            int before = reed.ToGuest.Sent.Count;
+            host.Counters = _ => null;
+            Play(0.5);
+            Assert.AreEqual(ShopClosed.Away, wick.Guest.Counter.Why);
+            Assert.AreEqual(ShopClosed.Away, reed.Guest.Counter.Why);
+            Assert.AreEqual(1, Told(reed, TellsCounter, before));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        public void LiveCrumbAllFourTradesRecheckTheGroundBeforeTheNextTick(int trade)
+        {
+            AtTheLamp();
+            Pc reed = Joined(1, CrumbAt, Customer(100, new Stack(ItemKind.Button, 6), new Stack(ItemKind.Felt, 1)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 1));
+            SoldRow sold = reed.Guest.Counter.Rows.Single();
+            byte[] request = Held(reed, trade switch
+            {
+                0 => reed.Guest.Buy(ItemKind.RestPotion, reed.Body),
+                1 => reed.Guest.Sell(10, 1, reed.Body),
+                2 => reed.Guest.Swap(10, ItemKind.Felt, reed.Body),
+                _ => reed.Guest.TakeBack(sold, reed.Body)
+            });
+            int before = reed.ToGuest.Sent.Count;
+            Becomes(OnGround(LampX, -1), default);
+            host.Hear(reed.Player, request);
+            Assert.AreEqual(Refusal.ShopShut, (Refusal)reed.ToGuest.Sent.Last(bytes => bytes[0] == TellsAnswer)[5]);
+            Assert.AreEqual(1, Told(reed, TellsCounter, before));
+            Assert.AreEqual((103, 5, 1), (Coins(reed), HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
+            Play(0.4);
+            Assert.AreEqual(sold, reed.Guest.Counter.Rows.Single());
+            Assert.AreEqual(ShopClosed.Away, reed.Guest.Counter.Why);
+            AssertAsTold(reed);
+        }
     }
 }
