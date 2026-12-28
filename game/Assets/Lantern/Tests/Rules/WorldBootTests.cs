@@ -196,17 +196,20 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(bootFirst ? 2 : 0.25f, pushes.Last().Push.ToX - 162, 1e-4);
         }
 
-        [Test]
-        public void AJellyThatPushesNowhereSetsNoClockForTheBoot()
+        [TestCase(162.2f, 0)]
+        [TestCase(162.19f, 1)]
+        public void EvenAShortJellyPushSetsTheClockForTheBoot(float x, int moved)
         {
             Wall(163, Ground + 1);
             Pc wick = Kicker(true, 160.5f, ItemKind.StayThere);
             // Its middle is under the wall, so that this does not hold it.
-            int mob = Dummy(162.2f);
+            int mob = Dummy(x);
             Fight(0.1);
             Shoot(wick, mob);
             Assert.AreNotEqual(MobAct.OnWall, Mobs[mob].Act);
-            Assert.IsEmpty(pushes);
+            Assert.AreEqual(moved, pushes.Count);
+            if (moved == 1)
+                Assert.AreEqual(0.01f, pushes.Single().Push.ToX - x, 0.0001f);
             for (int y = Ground; y < Ground + 10; y++)
                 truth[new Spot(163, y)] = default;
             Kicks(wick, mob);
@@ -390,6 +393,29 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(isBehindAWall ? 0 : 1, host.Rollers.Single().Run);
             Fight(0.1);
             Assert.AreEqual(0, Life(9).Light);
+        }
+
+        [TestCase(1, 0)]
+        [TestCase(0, 1)]
+        public void OnlyTheRealBootHitSendsARestingBallOn(int piece, int flight)
+        {
+            Pc wick = Kicker(true, 160.5f, ItemKind.SnowRoller);
+            Fight(0.1);
+            Swing(wick, ItemKind.SnowRoller);
+            Fight(2.1);
+            MoveKicker(wick, 175.4f);
+            Fight(0.1);
+            HitTarget ball = HitTarget.Roller(host.Rollers.Single().Number);
+            var answers = AnswersOf(wick);
+            Blow kick = Kicks(wick);
+            wick.Guest.Hit(new WeaponHit(wick.Player, kick.Use, ball, now, piece, flight), now, wick.Body);
+            wick.Guest.SendHits(now, wick.Body);
+            Assert.AreEqual(HitRefusal.UnknownUse, answers.Single().Answer.Refusal);
+            Assert.AreEqual(0, host.Rollers.Single().Run);
+            Hit(wick, kick, ball);
+            wick.Guest.SendHits(now, wick.Body);
+            Assert.AreEqual(HitRefusal.None, answers.Last().Answer.Refusal);
+            Assert.AreEqual(1, host.Rollers.Single().Run);
         }
 
         // ---- The shadow and the boot that falls
