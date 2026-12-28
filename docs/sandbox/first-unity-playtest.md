@@ -4,6 +4,8 @@
 
 **Before you start.** On Windows, open Command Prompt, type `ipconfig`, and read the IPv4 Address line under your Wi-Fi or Ethernet adapter. Your friend types that address into **`Host address`**.
 
+**Trying it alone first.** Start the game twice on your PC. In the first window press **`Play your World`**. In the second, type `127.0.0.1` into **`Host address`** and press **`Join a friend`**. The second window has its own character.
+
 ### Buttons (the only time you need this list)
 
 | What | Keyboard and mouse | Controller |
