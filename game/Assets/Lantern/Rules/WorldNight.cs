@@ -480,6 +480,9 @@ namespace Lantern.Rules
         // By the Host's clock, which begins anew in an opened World: so it is not saved.
         private double? openedAt;
 
+        /// <summary>When it opened, by the Host's clock. Null while none is open, and in a World that was opened since.</summary>
+        public double? OpenedAt => null;
+
         internal NightState Snapshot(Area? stallPlot) =>
             new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray(), PairsScored, CrossSeen,
                 openedAt);
