@@ -1,26 +1,26 @@
 # First World · Start, Pause and the quick bar
 
-**Inspection only. Nothing has run in Unity.** [1907edf7](https://github.com/edisonmalasan/project-lantern/tree/1907edf7c3be3424ded38e36d86dc94f4274958c/game/Assets/Lantern) · [Fixed World, two players](unity-side.md) · #39, #42, #41, #44. Paths start in `Runtime/` unless marked otherwise. **Before** = **before the first Unity evening**. **Later** can wait. † = missing from [the words, §§8, 11–12](words-step-1.md), proposed for Producer and Writer review.
+**Inspection only. Nothing has run in Unity.** [1907edf7](https://github.com/edisonmalasan/project-lantern/tree/1907edf7c3be3424ded38e36d86dc94f4274958c/game/Assets/Lantern) · [Fixed World, two players](unity-side.md) · #39, #42, #41, #44. Paths start in `Runtime/` unless marked otherwise. **Before** = **before the first Unity evening**. **Later** can wait. Every text is in [the words, §§8, 11–12](words-step-1.md).
 
 ## S1 · Enter, get an answer, leave safely
 
 [1920 × 1080](first-world-ui.md), top left origin. Buttons 440 × 64, x 740, gap 20, type 32. Arrows, stick or D-pad wrap vertically. Four corners mark focus. Enter/A or click chooses. Esc/B backs out.
 
-- **Start** · Play (`menu.play`, first) → Host address → Join a friend (`menu.join`) → **Play World** († `menu.play_world`, y 582.4–646.4) → Settings → Quit. Enter in address joins. Keep Play for the fight.
+- **Start** · Play (`menu.play`, first) → Host address → Join a friend (`menu.join`) → **Play your World** (`menu.play_world`, y 582.4–646.4) → Settings → Quit. Enter in address joins. Keep Play for the fight.
 - **Busy** · Disable the first three. Replace the last three with Cancel (`menu.cancel`, y 666.4–730.4), sole focus. Cancel or Esc/B calls `Leave(false)`. Status at x 360–1560, y 750.4–878.4. Host `load.loading`. Guest `join.joining` until admitted, then `join.arriving` from `WorldSessionState.Loading` until `WorldSessionView.Playing` (ground and own player ready).
-- **Return** · Keep the address. Focus it for bad input, Join for other join failures, Play World for failed World start. Cause + action on separate lines at x 360–1560, y 834.4–962.4 until next attempt.
+- **Return** · Keep the address. Focus it for bad input, Join for other join failures, Play your World for failed World start. Cause + action on separate lines at x 360–1560, y 834.4–962.4 until next attempt.
 
 | Result from `GameSession.LastEnd` | Words |
 |---|---|
 | `BadAddress`, `CouldNotJoin`, `GameFull` | `join.bad_address`, `join.no_answer`, `join.full`, each + its `.do`. `{number}` = `GameSession.MaxPlayers` (2 including Host). |
-| `OtherVersion`, `AlreadyHere`, `CharacterUnreadable` | † `join.version` + † `join.version.do` (check both versions), † `join.already_here` + † `join.already_here.do` (close duplicate visit), † `join.unreadable` + † `join.unreadable.do` (check character file). No evidence for `join.newer` versus `join.older`. |
-| `CouldNotHost`, `SaveInUse`, `CannotOpenWorld` | `host.failed` + `host.failed.do`. Locked file `load.in_use` or `load.character_in_use` + `load.in_use.do`. Newer file `load.world_newer` or `load.character_newer` + `load.newer.do`. All copies damaged `load.none_good` + `load.none_good.do`. Unknown file or I/O error † `load.failed` + † `load.failed.do`. |
-| `HostLeft`, `ConnectionLost`, `SaveFailed` | `end.host_left` with known name (Guest lacks it, use † `end.host_closed`), `end.lost`. Use `end.host_left.do` or `end.lost.do` only for a confirmed save. Final failure wins, `save.failed` + † `save.ended.do` “Some changes may be lost.” No retry after close. |
+| `OtherVersion`, `AlreadyHere`, `CharacterUnreadable` | `join.version` + `join.version.do` (update both games), `join.already_here` + `join.already_here.do` (wait, or leave on the other PC), `join.unreadable` + `join.unreadable.do` (update both games). No evidence for `join.newer` versus `join.older`. |
+| `CouldNotHost`, `SaveInUse`, `CannotOpenWorld` | `host.failed` + `host.failed.do`. Locked file `load.in_use` or `load.character_in_use` + `load.in_use.do`. Newer file `load.world_newer` or `load.character_newer` + `load.newer.do`. All copies damaged `load.none_good` + `load.none_good.do`. Unknown file or I/O error `load.failed` + `load.failed.do`. |
+| `HostLeft`, `ConnectionLost`, `SaveFailed` | `end.host_left` with known name (Guest lacks it, use `end.host_closed`), `end.lost`. Use `end.host_left.do` or `end.lost.do` only for a confirmed save. Final failure wins, `save.failed` + `save.ended.do` “What you did since the last save may be lost.” No retry after close. |
 | `None`, `Left` | Clear. Steam belongs to the fight. |
 
 **World Pause** · Esc/Start → Resume (first) → Controls → Settings → Save and leave (`pause.leave`, Host) or Leave (`pause.leave_guest`, Guest). Reserve five rows from y 227.2, step 84. Hide and skip row five normally. Keep the live-game hint above the notice (x 360–1560, y 724.8–852.8).
 
-**If the Host cannot save** · `WorldSession.Leave(false)` returns false with `SaveWrong`. Stay connected. Show `save.failed` + † `save.retry_leave.do` “Check your disk space and try saving again.” Focus Save and leave at y 479.2. Enter/A retries `Leave(false)`. Only a fresh choice of **Leave without saving** († `pause.leave_anyway`, y 563.2) calls `Leave(true)`. It tries again and may close on failure (`Rules/WorldSession.Host.cs:115–126`). Esc/B resumes. Reserve `save.failed.do` for automatic retries.
+**If the Host cannot save** · `WorldSession.Leave(false)` returns false with `SaveWrong`. Stay connected. Show `save.failed` + `save.retry_leave.do` “Nothing is lost yet. Free some space, then try again.” Focus Save and leave at y 479.2. Enter/A retries `Leave(false)`. Only a fresh choice of **Leave without saving** (`pause.leave_anyway`, y 563.2) calls `Leave(true)`. It tries again and may close on failure (`Rules/WorldSession.Host.cs:115–126`). Esc/B resumes. Reserve `save.failed.do` for automatic retries.
 
 ## S4 · What the player holds and why an action failed
 
@@ -32,13 +32,13 @@
 |---|---|
 | `None`, `NothingThere`, `AlreadyAnswered`, `NotYet`, `TooFast` | Silent. The last two are timing guards. |
 | `TooFar`, `Protected` | `refuse.too_far`, `refuse.protected`. Prefer `refuse.protected.wall` for Frame, `refuse.protected.under` for support, `refuse.first_lamp` for that lamp, `refuse.not_arrived` for missing ground. |
-| `PickTooWeak`, `Taken`, `NothingToHoldOn` | `refuse.pick_too_weak` with required `{number}`, `refuse.taken`, `refuse.nothing_to_hold_on`. If tool or power is uncertain use † `refuse.tool_weak` “You need a stronger tool.” |
+| `PickTooWeak`, `Taken`, `NothingToHoldOn` | `refuse.pick_too_weak` with required `{number}`, `refuse.taken`, `refuse.nothing_to_hold_on`. If tool or power is uncertain use `refuse.tool_weak` “You need a stronger tool.” |
 | `SomebodyThere`, `CannotBePlaced`, `Changed` | `refuse.somebody_there`, `refuse.cannot_be_placed`, `refuse.changed` |
 | `NotEmpty`, `NotInTheBag`, `NoRoom`, `WallThere` | `refuse.chest_not_empty`, `refuse.no_more`, `refuse.bag_full`, [step 2](words-step-2.md) `refuse.wall_there` |
-| `HoldsNoThread`, `TakenAlready`, `HasEnough` | † `refuse.thread_hold` “Your thread cannot hold here.”, † `refuse.taken_already` “You already took yours.”, † `refuse.flame_limit` “You have all the spare flames you can use.” |
+| `HoldsNoThread`, `TakenAlready`, `HasEnough` | `refuse.thread_hold` “Your thread cannot hold here.”, `refuse.taken_already` “You already took yours.”, `refuse.flame_limit` “You have all the spare flames you can use.” |
 | `NoLight`, `NotNeeded`, `CannotBeUsedUp` | Outside this slice. `refuse.no_light` with required `{number}`, `refuse.health_full` only for healing at full health. No generic step 1 use-up line. |
 | `ShopShut`, `TooFewCoins`, `SoldOut`, `NotForSale` | Outside S4. No bar text. |
-| **`ThreadRefusal`** in `Rules/ThreadHold.cs:4–39` | `ThreadHold` itself gives Spot, side and position on success. `None`, `NothingThere`, `AlreadyAnswered` silent. `Loose` → `refuse.thread_loose`, `TooFar` → `refuse.too_far`, `DoesNotHold` → † `refuse.thread_hold`, `Covered` → † `refuse.thread_covered` “Something blocks your thread.” |
+| **`ThreadRefusal`** in `Rules/ThreadHold.cs:4–39` | `ThreadHold` itself gives Spot, side and position on success. `None`, `NothingThere`, `AlreadyAnswered` silent. `Loose` → `refuse.thread_loose`, `TooFar` → `refuse.too_far`, `DoesNotHold` → `refuse.thread_hold`, `Covered` → `refuse.thread_covered` “Something is in your thread's way.” |
 
 ## Where the build differs
 
