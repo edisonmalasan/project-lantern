@@ -12,17 +12,17 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 16:00, Asia/Manila)
 
-Three roles work right now: Producer, Gameplay Programmer and Level Designer. The Writer Designer waits for free memory. The others are paused.
+Three roles work right now: Producer, Level Designer and Writer Designer. The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`peg-knocks` `52251552961`, `ask-sources` `52253968022`; next `thigh-bone`), merges, reviews | Counts finishing |
-| **Gameplay Programmer** | Working | `#99` slice 4, the bun (`feat/peg-bun`, on `2a90c737`) | Producer review & count |
+| **Producer** | Working | Counts (`peg-knocks` `52251552961`, `ask-sources` `52253968022`, `residents-wait` `52255782115`; next `thigh-bone`), merges, reviews | Counts finishing |
+| **Gameplay Programmer** | Paused | `#99` slice 4, first half pushed (`feat/peg-bun` `5f882488`, nothing uncommitted). Left of slice 4: Crumb gives the bun, its 300 seconds, handing it over, the reward | Resume or cold pickup |
 | **Level Designer** | Working | `#98` `2R-2`, the twins (`feat/night-twins`, on `598bc152`) | Producer review & count |
 | **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `81926566`), carried on by the Writer Designer | Producer review & count |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused until 2026-12-31, 19:00 | Cutting the painted fir and Dunes plants: `art/side-lands-plants`, both sheets saved, nothing cut yet | Producer |
-| **Writer Designer** | Next to start | `#100` slice 3 passed review (`feat/ask-card` `06d385e4`). Next: read `b620db8b` on `feat/thigh-bone`, then `#100` slice 4 (`Advice` 137) on a branch on top of `feat/ask-card` | 1 GB of free memory |
+| **Writer Designer** | Working | Reads `b620db8b` (`feat/thigh-bone`), then `#100` slice 4 (`feat/ask-advice`, on `06d385e4`) | Producer review & count |
 | **Lead Programmer** | Paused | Cold pickup: [`feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`/`2L-8`) & `feat/unity-world` sync](briefs.md#paused--lead-programmer) | Resume or cold pickup |
 | **Item Programmer** | Paused | Cold pickup: [`feat/camel-spit` (`751ee148`, `#91`, red `52240458417`)](briefs.md#paused--item-programmer) | Resume or cold pickup |
 | **Artist and Animator** | Paused | Cold pickup: [`art/side-lands-plants` (not pushed — start from `9103a643`)](briefs.md#paused--artist-and-animator) | Resume or cold pickup |
@@ -36,6 +36,6 @@ Three roles work right now: Producer, Gameplay Programmer and Level Designer. Th
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
-| **Writer Designer** | `#100` slice 4, then slice 5: what Crumb tells, and the conversation | `docs/sandbox/ticket-ask-crumb.md`, "Slice 4" and "Slice 5" |
+| **Next free code writer** | `#99` slice 4, second half: Crumb gives the bun, its 300 seconds, handing it over, the reward | `docs/sandbox/ticket-peg.md`, sections 6 and 8, and "Slice 4" |
 
 *Next code pickups when an active programmer finishes (ready in [briefs.md](briefs.md)):* (1) finish paused `feat/camel-spit` (`751ee148`, `#91` — [Brief P1](briefs.md#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit)); (2) finish paused `feat/nobody-house-won` (`534f62a7`, `#93` `2L-7` + `2L-8` — [Brief P2](briefs.md#p2-next-free-programmer-finish-nobody-home-2l-7-and-2l-8-93-featnobody-house-won)); (3) standalone Step-3 `3H.1` accessory places (`HideWear = 204` — [Brief P3](briefs.md#p3-next-free-programmer-accessory-places-3h1-hidewear-204)).
