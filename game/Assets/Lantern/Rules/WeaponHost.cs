@@ -108,7 +108,11 @@ namespace Lantern.Rules
         /// that player has. If a Big Spark is accepted, the caller takes BigSpark.Price of it. thread: what they hang and hung from.
         /// </summary>
         public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light = 0,
-            ThreadHistory thread = default, int discount = 0)
+            ThreadHistory thread = default, int discount = 0) =>
+            UseWithDrops(said, bag, seen, now, out accepted, light, thread, discount, 0);
+
+        internal HitRefusal UseWithDrops(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light,
+            ThreadHistory thread, int discount, int lit)
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
@@ -125,6 +129,8 @@ namespace Lantern.Rules
             attacker.LastUse = said.Use;
 
             HitRefusal refusal = Judge(attacker, said, bag, seen, now, light, discount: discount);
+            if (said.Weapon == ItemKind.TenDrops && said.Aims.Count > TenDrops.Count + lit)
+                refusal = HitRefusal.UnknownUse;
             if (refusal == HitRefusal.None && said.Weapon == ItemKind.StreetLamp)
                 refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)
@@ -236,11 +242,13 @@ namespace Lantern.Rules
             // may strike far away, HitPull.
             // The moths of a Big Spark hit by the Host's word alone.
             bool big = made.Blow.IsBig;
-            if (piece < 0 || piece >= (big ? 1 : weapon.Pieces) || big && weapon.Style == HandStyle.Hang
+            bool scatter = weapon.Style == HandStyle.Scatter;
+            int pieces = scatter ? TenDrops.Many(made.Blow) : big ? 1 : weapon.Pieces;
+            if (piece < 0 || piece >= pieces || big && weapon.Style == HandStyle.Hang
                 || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull or HandStyle.Roll or HandStyle.Orbit or HandStyle.Line))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
-            AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
+            AttackPiece attack = scatter ? weapon.Piece(0, made.Blow.Strength) : weapon.Piece(piece, made.Blow.Strength);
             bool shot = attack.Kind == AttackKind.Flies && !(big && made.Blow.Weapon == ItemKind.CamelSpit);
             bool follows = attack.Kind == AttackKind.Follows;
             if (made.Struck.Contains((piece, enemy)) || follows && made.Struck.Any(one => one.Piece == piece)

@@ -93,6 +93,33 @@ namespace Lantern.Rules
         /// <summary>Light taken off the normal price by this player's equipment, before the minimum.</summary>
         public Func<int, int> SparkDiscount { get; set; }
 
+        // Only uninterrupted intervals earn a drop. Leaving the thread keeps whole drops.
+        private void TendDrops(Guest guest, bool clear = false)
+        {
+            bool ready = guest.DropHand && guest.Stands && guest.Who.Bag.CountOf(ItemKind.TenDrops) != 0;
+            int lit = clear || !ready ? 0 : guest.LitDrops;
+            if (!ready || guest.Thread.IsNothing || guest.Thread.IsWake)
+                guest.LightingFrom = null;
+            else
+            {
+                if (clear || guest.LightingFrom == null)
+                    guest.LightingFrom = clock;
+                while (lit < TenDrops.Extra && clock + 1e-6 >= guest.LightingFrom.Value + TenDrops.Every)
+                {
+                    lit++;
+                    guest.LightingFrom += TenDrops.Every;
+                }
+            }
+            if (guest.LitDrops == lit)
+                return;
+            guest.LitDrops = lit;
+            guest.Send(Messages.Write(MessageKind.LitDrops, writer =>
+            {
+                writer.Write(guest.LastRequest);
+                writer.Write((byte)lit);
+            }));
+        }
+
         private void Use(Asked asked, Blow said, bool cast)
         {
             int discount = said.IsBig ? Math.Max(0, SparkDiscount?.Invoke(asked.Player) ?? 0) : 0;
@@ -102,6 +129,9 @@ namespace Lantern.Rules
                 : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, discount, out accepted);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
+            if (accepted.Held != ItemKind.TenDrops)
+                asked.Guest.DropHand = false;
+            TendDrops(asked.Guest, clear: true);
             if (accepted.Weapon == ItemKind.LongSting)
                 StartLine(accepted);
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>

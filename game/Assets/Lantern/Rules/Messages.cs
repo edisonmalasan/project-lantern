@@ -80,6 +80,7 @@ namespace Lantern.Rules
         CastConker = 203,
         HideWear = 204,
         Home = 205,
+        DropHand = 206,
 
         // From the Host.
         Welcome = 64,
@@ -171,7 +172,8 @@ namespace Lantern.Rules
         HomeAnswer = 155,
         Line = 156,
         LineMarks = 157,
-        LooseFall = 158
+        LooseFall = 158,
+        LitDrops = 159
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -784,7 +786,7 @@ namespace Lantern.Rules
             ThreadEnd thread = ReadThreadEnd(reader);
             // Whatever numbers these are: with a wrong one it is an ordinary use (ThreadMoves).
             float movesX = thread.IsNothing ? 0 : reader.ReadSingle(), movesY = thread.IsNothing ? 0 : reader.ReadSingle();
-            var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count)];
+            var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count + TenDrops.Extra)];
             for (int i = 0; i < aims.Length; i++)
                 aims[i] = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
             return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims, thread, movesX, movesY);

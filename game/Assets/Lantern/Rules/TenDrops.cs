@@ -8,6 +8,11 @@ namespace Lantern.Rules
     public static class TenDrops
     {
         public const int Count = 10;
+        public const int Extra = 5;
+        public const double Every = 0.3;
+
+        // A short list leaves the remaining plain drops without targets.
+        internal static int Many(Blow blow) => Math.Max(Count, blow.Aims.Count);
         /// <summary>No more of one throw for the same target.</summary>
         public const int MostOnOne = 6;
         // A Mob has one allowance shared by every hit box. A boss and a Boss Part have one each.
@@ -20,15 +25,17 @@ namespace Lantern.Rules
         /// Whom each drop is to follow, for the Aims of the Blow: the nearest first, then round again. seen is all that can
         /// be hit, where this PC has it. Only who is within reach, in the half that is aimed at, with a clear way.
         /// </summary>
-        public static HitTarget[] Aim(World world, float x, float y, float dirX, float dirY, IEnumerable<(HitTarget Target, Body Body)> seen)
+        public static HitTarget[] Aim(World world, float x, float y, float dirX, float dirY, IEnumerable<(HitTarget Target, Body Body)> seen, int lit = 0)
         {
+            if (lit < 0 || lit > Extra)
+                throw new ArgumentOutOfRangeException(nameof(lit));
             HitTarget[] near = seen.Select(one => (one.Target, one.Body, Away: WeaponHost.Gap(one.Body, x, y)))
                 .Where(one => one.Away <= Weapon.TenDrops.Of(1).Reach
                     && (one.Body.X - x) * dirX + (one.Body.Y - y) * dirY >= 0
                     && CellCast.First(world, x, y, one.Body.X, one.Body.Y, Shot.Radius, false) == null)
                 .OrderBy(one => one.Away).GroupBy(one => CountAs(one.Target)).Select(group => group.First().Target).ToArray();
-            var aims = new HitTarget[Count];
-            for (int drop = 0; drop < Count && drop < near.Length * MostOnOne; drop++)
+            var aims = new HitTarget[Count + lit];
+            for (int drop = 0; drop < aims.Length && drop < near.Length * MostOnOne; drop++)
                 aims[drop] = near[drop % near.Length];
             return aims;
         }
@@ -70,7 +77,7 @@ namespace Lantern.Rules
                 throw new ArgumentException($"{blow.Weapon} throws no drops.");
             Blow = blow;
             power = weapon.Of(blow.Strength);
-            drops = new FlyingDrop[weapon.Pieces];
+            drops = new FlyingDrop[TenDrops.Many(blow)];
             for (int i = 0; i < drops.Length; i++)
             {
                 HitTarget follows = i < blow.Aims.Count ? blow.Aims[i] : default;

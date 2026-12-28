@@ -86,6 +86,7 @@ namespace Lantern.Rules
                     asked.Guest.Thread = ThreadEnd.Waking(objects[end.Spot].Spot);
                     waking.Add((asked.Player, asked.Number, clock + 0.5));
                 }
+                TendDrops(asked.Guest);
                 TellThread(asked.Player, asked.Guest);
             }
             Finish(asked, refusal);
@@ -358,6 +359,7 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            TendDrops(guest);
             StepSpits();
             if (was.IsWake)
                 waking.RemoveAll(hold => hold.Player == player);

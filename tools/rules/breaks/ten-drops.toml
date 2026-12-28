@@ -222,9 +222,9 @@ old = 'weapon.Style == HandStyle.Scatter ? said.Aims : null'
 new = 'said.Aims'
 
 [[break]]
-name = "a throw may name more than ten"
+name = "a throw may name more than fifteen"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, TenDrops.Count)'
+old = 'ReadUpTo(reader, TenDrops.Count + TenDrops.Extra)'
 new = 'reader.ReadByte()'
 
 [[break]]

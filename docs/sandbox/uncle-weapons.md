@@ -135,3 +135,13 @@ If there is no room for his shape above the mouth, he is a little hill in the ho
 - **The guard** is our first Helper that draws Mobs away. If players only ever hide behind him, he gets 60 health.
 - **Six drops on one target** make the crowd weapon almost good enough against one. If nobody ever has a crowd, the number is wrong and not the idea.
 - **Taking a shape costs a swing.** If people do not bother, 45 becomes 50.
+
+## As built
+
+### Ten Drops on a thread
+
+Choose Ten Drops in the quick bar to start lighting drops on a held thread. The Host checks the bag, the thread and its own clock. Only complete 0.3 s intervals count. Letting go keeps whole drops and ends the unfinished interval. A wake, a tap on Loose End and the line left by Long Sting are not holds. Returned Post leaves this fan to its own aim.
+
+Changing away, a successful hit on the player (the knockback signal here) or a fall puts the lights out. A throw spends them all and starts a fresh interval if still hanging. The thrower uses the last confirmed count, so a light still on its way over a slow connection can miss that throw. Friends fly exactly the fan the Host accepted. A refused throw spends nothing.
+
+For the merge, Messages stays at 76 here. DropHand (206) says whether Ten Drops is in hand. LitDrops (159) gives its owner the last request number and the extra count. Use and Used take up to 15 aims.

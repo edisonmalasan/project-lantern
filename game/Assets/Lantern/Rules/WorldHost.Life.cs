@@ -36,6 +36,7 @@ namespace Lantern.Rules
             if (!guest.Life.Hurt(damage, clock))
                 return false;
             // A heal that they began before they heard of it does not count.
+            TendDrops(guest, clear: true);
             guest.HurtsByHost++;
             StopsHelping(player);
             StopWaking(player, guest);
@@ -90,6 +91,7 @@ namespace Lantern.Rules
                     thrown.Decide(by.LetterShot, LetterEnd.Hurt, clock, asked.Player);
                     TellOthers(asked.Guest, ShotRemoved(by.Whole, by.LetterShot));
                 }
+                TendDrops(asked.Guest, clear: true);
                 StopsHelping(asked.Player);
                 StopWaking(asked.Player, asked.Guest);
             }

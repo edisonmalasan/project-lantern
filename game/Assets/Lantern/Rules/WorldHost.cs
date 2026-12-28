@@ -113,6 +113,9 @@ namespace Lantern.Rules
             public int SentTo;
             // What their thread is tied to, and by which request.
             public ThreadEnd Thread;
+            public bool DropHand;
+            public int LitDrops;
+            public double? LightingFrom;
             // The door whose card they have open.
             public RoomWatch Watch;
             // Their shop: never saved, and gone with them. CounterDay: of which day they were told last.
@@ -534,6 +537,7 @@ namespace Lantern.Rules
             StepGoingHome();
             foreach ((int player, Guest guest) in Players())
             {
+                TendDrops(guest);
                 TellBag(guest);
                 TendCounter(guest);
                 TellMobs(guest);
@@ -709,7 +713,7 @@ namespace Lantern.Rules
             guest.LastRequest = number;
             guest.SaveUp(clock);
             Body seen = guest.SeenNear(x, y, clock);
-            if (kind == MessageKind.SwingHand)
+            if (kind == MessageKind.SwingHand || kind == MessageKind.DropHand)
             {
                 does(new Asked(player, guest, number, seen, x, y, false));
                 return;
@@ -784,6 +788,15 @@ namespace Lantern.Rules
             {
                 case MessageKind.Paint:
                     return ReadPaint(r);
+                case MessageKind.DropHand:
+                {
+                    bool ready = PackedRecord.ReadYesOrNo(r);
+                    return asked =>
+                    {
+                        asked.Guest.DropHand = ready;
+                        TendDrops(asked.Guest, clear: !ready);
+                    };
+                }
                 case MessageKind.SwingHand:
                 {
                     HandMotion motion = HandMotion.Read(r);

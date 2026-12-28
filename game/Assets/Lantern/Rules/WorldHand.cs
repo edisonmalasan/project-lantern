@@ -136,6 +136,7 @@ namespace Lantern.Rules
             }
 
             Thing thing = Held == Bag.ToolPlace ? null : character.Bag[Held].Thing;
+            guest.ReadyDrops(thing?.Kind == ItemKind.TenDrops, player);
             if (thing != null)
             {
                 Item item = Item.Of(thing.Kind);
