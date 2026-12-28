@@ -156,6 +156,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((0.4f, 9f, 11f), (fan.Across, mob.KeepsFrom, mob.KeepsTo));
         }
 
+        [TestCase(MobKind.CrossBoot, "The heel lifts and the lace whips; kicks 2 far and pushes you 4")]
+        [TestCase(MobKind.CrossUmbrella, "Shuts with a snap and dives at 12, 9 far")]
+        public void TheCrossLostThingsLinesOfTheTable(MobKind kind, string attack)
+        {
+            Mob mob = Mob.Of(kind);
+            string[] row = Row("sandbox/mob-numbers.md", "### Step 2: the Night of Lost Things", $@"^\| \*\*{mob.Name}\*\*");
+            Assert.AreEqual((Number(row[2]), "small", Number(row[4]), Number(row[5]), Number(row[6])),
+                ((float)mob.Stage, mob.IsSmall ? "small" : "", (float)mob.Health, (float)mob.Hit, mob.Warning));
+            Assert.AreEqual((Number(Found(row[7], @"^([\d.]+)")), Number(Found(row[8], @"^([\d.]+)")), attack), (mob.Rest, mob.Speed, row[9]));
+            Assert.AreEqual(kind == MobKind.CrossBoot ? (2f, 4f) : (12f, 9f),
+                kind == MobKind.CrossBoot ? (mob.AttackFar, CrossBoot.Pushes) : (mob.AttackSpeed, mob.AttackFar));
+        }
+
         private static string[] Line(Mob mob)
         {
             string[] row = Row("sandbox/mob-numbers.md", "## 2. ", $@"^\| {(int)mob.Kind} \|");

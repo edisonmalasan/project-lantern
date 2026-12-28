@@ -187,10 +187,6 @@ namespace Lantern.Tests.Rules
             Set(twin, "FacesRight", facesRight);
         }
 
-        private void Found(int pairs) => typeof(WorldNight).GetProperty("PairsScored").SetValue(host.Night, (ushort)pairs);
-
-        private bool IsThere(int twin) => host.Night.Twins.Any(one => one.Id == twin);
-
         // As the Host has it at this moment, also between two steps.
         private NightTwin Now(int twin) => (NightTwin)StateOf(twin).GetType().GetMethod("Snapshot").Invoke(StateOf(twin), null);
 
@@ -215,24 +211,6 @@ namespace Lantern.Tests.Rules
         }
 
         private void Holds(Pc pc, int twin) => Assert.AreEqual(Refusal.None, pc.Guest.Hold(ThreadEnd.OnLostThing(twin), pc.Body));
-
-        private void Taps(Pc pc, int twin)
-        {
-            Holds(pc, twin);
-            Assert.AreEqual(Refusal.None, pc.Guest.Pull(ThreadEnd.OnLostThing(twin), pc.Body));
-        }
-
-        // It lies where this player let go of it.
-        private void CarriedAndLeft(Pc pc, int twin, float at)
-        {
-            Goes(pc, at);
-            Put(twin, at, true);
-            Holds(pc, twin);
-            Play(0.3);
-            Assert.AreEqual(pc.Player, Now(twin).HeldBy);
-            pc.Guest.LetGo(pc.Body);
-            Play(0.1);
-        }
 
         // ---- Cross ones
 

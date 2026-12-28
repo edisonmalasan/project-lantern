@@ -662,8 +662,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0.45, host.Night.TimerLeftOf(a), 0.16);
             Assert.AreEqual(now + host.Night.TimerLeftOf(a), Now(a).CrossAt, 0.001);
             Play(0.7, Away);
-            Assert.AreEqual(0, host.Night.TimerLeftOf(a));
+            Assert.AreEqual((0d, TwinMood.Cross), (host.Night.TimerLeftOf(a), Now(a).Mood));
 
+            Set(a, "Mood", TwinMood.Calm);
             Set(a, "TimerLeft", 1.0);
             CarriedAndLeft(wick, a, 10);
             Goes(wick, 9);
