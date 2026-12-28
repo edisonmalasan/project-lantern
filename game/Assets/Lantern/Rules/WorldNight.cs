@@ -132,7 +132,7 @@ namespace Lantern.Rules
     public sealed class WorldNight
     {
         public const int PlotWidth = 30, PlotHeight = 15, StallWidth = 6, StallHeight = 6, StallOffsetX = 12, StallOffsetY = 1;
-        public const double WarningSeconds = 60, BuiltKeepClear = 10;
+        public const double WarningSeconds = 60, BossWaitSeconds = 3 * 60, BuiltKeepClear = 10;
         private const int CooldownDays = 3, BrightOdds = 6, ChanceStep = 70;
         private const char Mark = 'N';
 
@@ -145,7 +145,7 @@ namespace Lantern.Rules
         public NightPhase Phase { get; private set; }
         public byte PeakPlayers { get; private set; }
 
-        private long warningLookedDay = -1, dimLookedDay = -1;
+        private long warningLookedDay = -1, dimLookedDay = -1, bossWaitedDay = -1;
 
         public static ushort GoalFor(int players) => (ushort)(10 + 10 * Math.Max(1, Math.Min(4, players)));
 
@@ -263,13 +263,13 @@ namespace Lantern.Rules
                 if (IsScheduledOn(clock.Day) && warningLookedDay != clock.Day)
                 {
                     warningLookedDay = clock.Day;
-                    NightWaitReason reason = PlotProblem(world, objects, plot, isBossFighting);
-                    if (reason == NightWaitReason.None)
+                    NightWaitReason why = PlotProblem(world, objects, plot, isBossFighting);
+                    if (why == NightWaitReason.None)
                     {
                         Phase = NightPhase.Warning;
                         return (true, new NightNotice(NightNoticeKind.Warning));
                     }
-                    return (false, new NightNotice(NightNoticeKind.BlockedAtWarning, reason));
+                    return (false, new NightNotice(NightNoticeKind.BlockedAtWarning, why));
                 }
                 return (false, null);
             }
@@ -279,10 +279,21 @@ namespace Lantern.Rules
                 bool due = Phase == NightPhase.Warning || IsScheduledOn(clock.Day);
                 if (due && dimLookedDay != clock.Day)
                 {
-                    dimLookedDay = clock.Day;
+                    double dimSeconds = clock.IntoDay - WorldClock.BrightLasts;
+                    if (bossWaitedDay == clock.Day)
+                    {
+                        if (dimSeconds > BossWaitSeconds)
+                        {
+                            dimLookedDay = clock.Day;
+                            return (false, new NightNotice(NightNoticeKind.BlockedAtDim, NightWaitReason.WaitBoss));
+                        }
+                        if (isBossFighting)
+                            return (false, null);
+                    }
                     NightWaitReason reason = PlotProblem(world, objects, plot, isBossFighting);
                     if (reason == NightWaitReason.None)
                     {
+                        dimLookedDay = clock.Day;
                         Phase = NightPhase.Open;
                         LastNightDay = clock.Day;
                         NightPending = false;
@@ -290,11 +301,21 @@ namespace Lantern.Rules
                         PeakPlayers = (byte)Math.Max(1, Math.Min(4, standingPlayers));
                         return (true, new NightNotice(NightNoticeKind.Opened));
                     }
-                    bool wasNotNone = Phase != NightPhase.None;
+                    if (reason == NightWaitReason.WaitBoss && dimSeconds <= BossWaitSeconds)
+                    {
+                        bool wasNotNone = Phase != NightPhase.None;
+                        bossWaitedDay = clock.Day;
+                        Phase = NightPhase.None;
+                        NightPending = true;
+                        TonightHasNight = false;
+                        return (wasNotNone, null);
+                    }
+                    dimLookedDay = clock.Day;
+                    bool cleared = Phase != NightPhase.None;
                     Phase = NightPhase.None;
                     NightPending = true;
                     TonightHasNight = false;
-                    return (wasNotNone, new NightNotice(NightNoticeKind.BlockedAtDim, reason));
+                    return (cleared, new NightNotice(NightNoticeKind.BlockedAtDim, reason));
                 }
             }
 

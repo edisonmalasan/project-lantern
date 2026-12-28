@@ -415,23 +415,23 @@ namespace Lantern.Tests.Rules
             world[new Spot(plot.X + 5, plot.Y + 5)] = world[new Spot(plot.X + 5, plot.Y + 5)].Walled(WallKind.BuiltStone);
             world[new Spot(StallRect.X, StallRect.Top + 10)] = new Block(BlockKind.Stone).Placed(BlockKind.Stone);
             host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
-            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(plot.X + 10, plot.Y + 1))); // WaitAir!
+            saved.Objects.Put(new WorldObject(ItemKind.Lamp, new Spot(plot.X + 10, plot.Y + 1))); // WaitAir!
             JumpTo(1, WorldClock.BrightLasts - WorldNight.WarningSeconds);
             Assert.AreEqual(new NightNotice(NightNoticeKind.BlockedAtWarning, NightWaitReason.WaitAir), reed.Notices.Last());
-            objects.Remove(new Spot(plot.X + 10, plot.Y + 1));
+            saved.Objects.Remove(new Spot(plot.X + 10, plot.Y + 1));
 
             // 3. WaitBuilt beats WaitBoss; check exact 10 vs 11 up & down, east/west outside plot, and World-maker tree.
             JumpTo(1, WorldClock.BrightLasts);
             Assert.AreEqual(new NightNotice(NightNoticeKind.BlockedAtDim, NightWaitReason.WaitBuilt), reed.Notices.Last());
 
             world[new Spot(StallRect.X, StallRect.Top + 10)] = default;
-            // Clear WaitBuilt at 11 up and 11 down, built right/left outside plot, and World-maker OakTree inside 10!
+            // Clear WaitBuilt at 11 up and 11 down, built right/left outside plot, and World-maker Tree inside 10!
             world[new Spot(StallRect.X, StallRect.Top + 11)] = new Block(BlockKind.Stone).Placed(BlockKind.Stone);
             world[new Spot(StallRect.X, StallRect.Y - 11)] = world[new Spot(StallRect.X, StallRect.Y - 11)].Placed(BlockKind.Stone);
             world[new Spot(plot.X - 1, plot.Y + 1)] = new Block(BlockKind.Stone).Placed(BlockKind.Stone);
             world[new Spot(plot.Right + 1, plot.Y + 1)] = new Block(BlockKind.Stone).Placed(BlockKind.Stone);
             world[new Spot(StallRect.X, StallRect.Y - 1)] = new Block(BlockKind.MeadowSoil); // floor already solid
-            objects.Put(new WorldObject(ObjectKind.OakTree, new Spot(StallRect.X, plot.Top + 1), height: 5)); // natural tree!
+            saved.Objects.Put(new WorldObject(ObjectKind.Tree, new Spot(StallRect.X, plot.Top + 1), height: 5)); // natural tree!
 
             // 4. Now WaitBoss is hit because floor, air, and built all pass!
             JumpTo(2, WorldClock.BrightLasts - WorldNight.WarningSeconds);
@@ -443,6 +443,9 @@ namespace Lantern.Tests.Rules
             JumpTo(2, WorldClock.BrightLasts);
             Assert.AreEqual(new NightNotice(NightNoticeKind.BlockedAtDim, NightWaitReason.WaitBuilt), reed.Notices.Last());
             world[new Spot(StallRect.X, StallRect.Y - 10)] = world[new Spot(StallRect.X, StallRect.Y - 10)].Walled(WallKind.Stone);
+            // Plot reason (WaitBuilt) stays at one look even if mended right away at 0:10 into the Dim!
+            JumpTo(2, WorldClock.BrightLasts + 10);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
 
             // Clean Warning, then break between Warning and Dim -> BlockedAtDim + NightPending; boss woken during Open doesn't stop Dawn.
             JumpTo(3, WorldClock.BrightLasts - WorldNight.WarningSeconds);
@@ -706,6 +709,106 @@ namespace Lantern.Tests.Rules
             p1.Guest.Hear(new byte[] { 152, (byte)NightNoticeKind.Warning, (byte)NightWaitReason.None, 1, 0 });
             Assert.AreEqual(beforeState, p1.Guest.Night);
             Assert.AreEqual(1, p1.Notices.Count);
+        }
+
+        [Test]
+        public void WaitBossKeepsLookingUntilThreeMinutesIntoDimAndRechecksPlot()
+        {
+            // 1. Boss falls at 0:10 into the Dim -> opens late and still ends at Dawn.
+            SetupWorld();
+            Pc reed = JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            JumpTo(1, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+            Assert.AreEqual(new NightNotice(NightNoticeKind.BlockedAtWarning, NightWaitReason.WaitBoss), reed.Notices.Last());
+            int noticesBeforeDim = reed.Notices.Count;
+
+            JumpTo(1, WorldClock.BrightLasts); // 0:00 Dim: WaitBoss keeps looking, no notice yet!
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            Assert.AreEqual(noticesBeforeDim, reed.Notices.Count);
+
+            JumpTo(1, WorldClock.BrightLasts + 10); // 0:10 Dim: boss falls -> opens!
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Beaten, now, 1, 0, 0));
+            Step(0.05);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+            Assert.AreEqual(NightNoticeKind.Opened, reed.Notices.Last().Kind);
+            JumpTo(2, 0);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            Assert.AreEqual(NightNoticeKind.Dawn, reed.Notices.Last().Kind);
+
+            // 2. Boss falls at 2:59.9 into the Dim -> opens and still ends at Dawn.
+            SetupWorld();
+            reed = JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            JumpTo(1, WorldClock.BrightLasts);
+            JumpTo(1, WorldClock.BrightLasts + 179.85);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Beaten, now, 1, 0, 0));
+            JumpTo(1, WorldClock.BrightLasts + 179.9);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+            JumpTo(2, 0);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            Assert.AreEqual(NightNoticeKind.Dawn, reed.Notices.Last().Kind);
+
+            // 3. Boss falls at 3:00.1 into the Dim -> BlockedAtDim(WaitBoss) after 3:00, stays closed!
+            SetupWorld();
+            reed = JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            JumpTo(1, WorldClock.BrightLasts);
+            JumpTo(1, WorldClock.BrightLasts + 180.0);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            Assert.IsEmpty(reed.Notices, "no WaitBoss Dim notice before 3:00 has passed");
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Beaten, now, 1, 0, 0));
+            JumpTo(1, WorldClock.BrightLasts + 180.1);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            Assert.AreEqual(new NightNotice(NightNoticeKind.BlockedAtDim, NightWaitReason.WaitBoss), reed.Notices.Single());
+
+            // 4. Plot spoilt in the meantime is looked at again at the moment the boss falls!
+            SetupWorld();
+            reed = JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            JumpTo(1, WorldClock.BrightLasts);
+            world[new Spot(plot.X + 1, plot.Y)] = default;
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Beaten, now, 1, 0, 0));
+            JumpTo(1, WorldClock.BrightLasts + 10);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            Assert.AreEqual(new NightNotice(NightNoticeKind.BlockedAtDim, NightWaitReason.WaitFloor), reed.Notices.Single());
+
+            // 5. Two bosses fighting: first falls at 0:10 -> stays waiting; second falls at 0:20 -> opens!
+            SetupWorld();
+            reed = JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            host.SetBoss(new BossState(Hush.Number, new Area(20, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            JumpTo(1, WorldClock.BrightLasts);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Beaten, now, 1, 0, 0));
+            JumpTo(1, WorldClock.BrightLasts + 10);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            host.SetBoss(new BossState(Hush.Number, new Area(20, 1, 10, 10), BossPhase.Beaten, now, 1, 0, 0));
+            JumpTo(1, WorldClock.BrightLasts + 20);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+
+            // 6. Save & reopen inside those 3 minutes -> Host decides again from the clock and the bosses.
+            SetupWorld();
+            JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            JumpTo(1, WorldClock.BrightLasts + 60); // 1:00 Dim while WaitBoss holds it
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+
+            SavedWorld midWait = Reopen(saved, out byte[] waitFile);
+            Assert.AreEqual(16, waitFile[5]);
+            AttachHostFrom(midWait);
+            // Boss still fights after reopen -> keeps waiting; falls before 3:00 -> opens!
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
+            host.Tick(0.1);
+            Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Beaten, 0.2, 1, 0, 0));
+            JumpTo(1, WorldClock.BrightLasts + 80);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
         }
     }
 }

@@ -37,6 +37,24 @@ old = "return isBossFighting ? NightWaitReason.WaitBoss : NightWaitReason.None;"
 new = "return NightWaitReason.None;"
 
 [[break]]
+name = "night: stops waiting for a boss immediately at Dim start"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "public const double WarningSeconds = 60, BossWaitSeconds = 3 * 60, BuiltKeepClear = 10;"
+new = "public const double WarningSeconds = 60, BossWaitSeconds = -1, BuiltKeepClear = 10;"
+
+[[break]]
+name = "night: still opens when a boss falls after 3:00 into the Dim"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (dimSeconds > BossWaitSeconds)"
+new = "if (false)"
+
+[[break]]
+name = "night: opens when a boss falls without rechecking a spoilt plot"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "NightWaitReason reason = PlotProblem(world, objects, plot, isBossFighting);"
+new = "NightWaitReason reason = bossWaitedDay == clock.Day ? NightWaitReason.None : PlotProblem(world, objects, plot, isBossFighting);"
+
+[[break]]
 name = "night: allows Nights every two days instead of three"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
 old = "private const int CooldownDays = 3,"
