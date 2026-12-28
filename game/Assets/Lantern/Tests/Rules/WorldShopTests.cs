@@ -827,6 +827,51 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void CrumbRefusesAnOpenFromBeforeAPullWithoutRenewingTheMinute()
+        {
+            Pc wick = SoldHere();
+            host.Tick(101);
+            host.See(1, new Body(CrumbAt + 5.1f, Ground + 0.4f, 0.8f, 0.8f));
+            // The old request was made in reach. The Host still knows both positions.
+            var refused = new List<Refusal>();
+            wick.Guest.HostRefused += refused.Add;
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            CollectionAssert.AreEqual(new[] { Refusal.TooFar }, refused);
+            Assert.AreEqual((false, ShopClosed.Away, 60f),
+                (wick.Guest.Counter.IsOpen, wick.Guest.Counter.Why, wick.Guest.Counter.SecondsLeft));
+            host.Tick(101.2);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.AreEqual(59.8f, wick.Guest.Counter.SecondsLeft, 0.001);
+            host.See(1, wick.Body);
+            host.Tick(161.1);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            Assert.IsEmpty(wick.Guest.Counter.Rows);
+        }
+
+        [Test]
+        public void CrumbDoesNotReuseAnExpiredNumberForAnIdenticalSale()
+        {
+            Pc wick = SoldHere();
+            SoldRow first = wick.Guest.Counter.Rows.Single();
+            wick.Guest.CloseShop(wick.Body);
+            host.Tick(161);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.IsTrue(HostsBag(wick).Add(first.Things).IsNothing);
+            host.Tick(162);
+            int place = Enumerable.Range(0, Bag.Places).Single(i => HostsBag(wick)[i].Kind == ItemKind.Button);
+            wick.Guest.Sell(place, 12, wick.Body);
+            SoldRow next = wick.Guest.Counter.Rows.Single();
+            Assert.AreNotEqual(first.Number, next.Number);
+            var refused = new List<Refusal>();
+            wick.Guest.HostRefused += refused.Add;
+            wick.Guest.TakeBack(first, wick.Body);
+            CollectionAssert.AreEqual(new[] { Refusal.Changed }, refused);
+            Assert.AreEqual(next, wick.Guest.Counter.Rows.Single());
+            Assert.AreEqual((72, 0), (Coins(wick), HostsBag(wick).CountOf(ItemKind.Button)));
+        }
+
+        [Test]
         public void CrumbClosesBeyondFiveEvenBeforeTheNextTrade()
         {
             Pc wick = SoldHere();
@@ -913,6 +958,104 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(hitFirst ? 1 : 0, reed.Guest.Counter.Rows.Count);
             Assert.AreEqual(hitFirst ? (36, 0) : (0, 12), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
             AssertAsTold(reed);
+        }
+
+        [Test]
+        public void CrumbBalancesTwoThousandRequestsOnTwoSlowLines()
+        {
+            var lot = new Random(9404);
+            var players = new[] { 1, 2 }.Select(id => AtCrumb(Customer(2000,
+                new Stack(ItemKind.Button, 999), new Stack(ItemKind.BedSpring, 1)), id)).ToArray();
+            var buttons = new[] { 999, 999 };
+            var springs = new[] { 1, 1 };
+            var coins = new[] { 2000, 2000 };
+            var oil = new int[2];
+            var sold = new int[2];
+            var open = new[] { true, true };
+            int[] done = new int[6];
+            int hits = 0;
+            for (int step = 0; step < 2000; step++)
+            {
+                int i = lot.Next(2);
+                Pc pc = players[i];
+                if (lot.Next(20) == 0 && host.Hurt(pc.Player, 1, HurtFrom.NoArmourHelps))
+                {
+                    hits++;
+                    open[i] = false;
+                    host.GiveHealth(pc.Player, 1);
+                    Play(0.5);
+                }
+                int wish = !open[i] && lot.Next(2) == 0 ? 0 : lot.Next(6);
+                bool trades = open[i] && wish != 0 && wish != 5;
+                Refusal expected = !open[i] && wish != 0 && wish != 5 ? Refusal.ShopShut : Refusal.None;
+                Refusal sent;
+                switch (wish)
+                {
+                    case 0:
+                        sent = pc.Guest.OpenShop(ResidentKind.Crumb, pc.Body);
+                        open[i] = true;
+                        break;
+                    case 1:
+                        sent = pc.Guest.Buy(ItemKind.LampOil, pc.Body);
+                        if (trades)
+                        {
+                            coins[i] -= 4;
+                            oil[i]++;
+                        }
+                        break;
+                    case 2:
+                        sent = pc.Guest.Sell(10, 1, pc.Body);
+                        if (trades)
+                        {
+                            buttons[i]--;
+                            coins[i] += 3;
+                            sold[i]++;
+                        }
+                        break;
+                    case 3:
+                        sent = pc.Guest.Swap(10, ItemKind.BedSpring, pc.Body);
+                        if (trades)
+                        {
+                            buttons[i] -= 3;
+                            springs[i]++;
+                        }
+                        break;
+                    case 4:
+                        SoldRow row = pc.Guest.Counter.Rows.SingleOrDefault();
+                        sent = pc.Guest.TakeBack(row, pc.Body);
+                        if (trades && sold[i] == 0)
+                            expected = Refusal.Changed;
+                        else if (trades)
+                        {
+                            buttons[i] += sold[i];
+                            coins[i] -= 3 * sold[i];
+                            sold[i] = 0;
+                        }
+                        break;
+                    default:
+                        sent = pc.Guest.CloseShop(pc.Body);
+                        open[i] = false;
+                        break;
+                }
+                Assert.AreEqual(expected, Asked(pc, sent), $"request {step}, wish {wish}");
+                if (expected == Refusal.None)
+                    done[wish]++;
+                for (int j = 0; j < players.Length; j++)
+                {
+                    Pc one = players[j];
+                    Bag bag = HostsBag(one);
+                    ShopNow counter = one.Guest.Counter;
+                    Assert.AreEqual((coins[j], buttons[j], springs[j], oil[j]),
+                        (Coins(one), bag.CountOf(ItemKind.Button), bag.CountOf(ItemKind.BedSpring), bag.CountOf(ItemKind.LampOil)));
+                    Assert.GreaterOrEqual(Coins(one), 0);
+                    Assert.AreEqual((open[j], sold[j] == 0 ? 0 : 1), (counter.IsOpen, counter.Rows.Count));
+                    if (sold[j] > 0)
+                        Assert.AreEqual((new Stack(ItemKind.Button, sold[j]), 3 * sold[j]), (counter.Rows[0].Things, counter.Rows[0].Coins));
+                    AssertAsTold(one);
+                }
+            }
+            Assert.IsTrue(done.All(count => count > 0));
+            Assert.Greater(hits, 0);
         }
 
         // ---- Open and shut
