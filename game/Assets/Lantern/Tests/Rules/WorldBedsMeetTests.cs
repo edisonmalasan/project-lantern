@@ -159,7 +159,8 @@ namespace Lantern.Tests.Rules
         {
             Spot bed = HouseBedAt(165);
             LampAt(175);
-            truth[new Spot(bed.X, Ground - 1)] = new Block(BlockKind.Sand);
+            foreach (int x in new[] { bed.X, bed.X + 1 })
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Sand);
             Pc reed = JoinedHere(1, 160.5f, WithKey());
             SleepsIn(reed, bed);
             var moves = MovesOn(reed);
@@ -168,7 +169,11 @@ namespace Lantern.Tests.Rules
             Undercut(bed.X, Ground - 2);
             Play(0.3);
             Assert.AreEqual((HomeResult.Bed, true), (reed.Guest.HomeAnswer, reed.Guest.HomeRing), "first there is only dust");
-            Play(1.2);
+            Play(0.7);
+            Assert.AreEqual(BlockKind.None, truth[new Spot(bed.X, Ground - 1)].Kind);
+            Assert.AreEqual((ObjectKind.Bed, HomeResult.Bed, true), (objects[bed]?.Kind, reed.Guest.HomeAnswer, reed.Guest.HomeRing), "its other half holds it");
+            Undercut(bed.X + 1, Ground - 2);
+            Play(0.9);
             Assert.IsNull(objects[bed]);
             Assert.AreEqual((HomeResult.Changed, false), (reed.Guest.HomeAnswer, reed.Guest.HomeRing));
             Play(2.5);
@@ -177,8 +182,11 @@ namespace Lantern.Tests.Rules
 
             HomeKey(reed, false);
             Assert.AreEqual(HomeResult.MissedBed, Preview(reed));
-            truth[new Spot(bed.X, Ground - 1)] = new Block(BlockKind.Stone);
-            host.Changed(new Spot(bed.X, Ground - 1));
+            foreach (int x in new[] { bed.X, bed.X + 1 })
+            {
+                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Stone);
+                host.Changed(new Spot(x, Ground - 1));
+            }
             HouseBedAt(bed.X);
             Assert.AreEqual(HomeResult.Bed, Preview(reed));
         }
