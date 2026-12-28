@@ -134,7 +134,7 @@ Each is a small playable piece. **Every one is done only when** Host and Guest s
 | F | Dark below, lamps above ([#43](https://github.com/edisonmalasan/project-lantern/issues/43)) | Light from lamps and from you | C1 |
 | G1 | Drops and the bag ([#44](https://github.com/edisonmalasan/project-lantern/issues/44)) | Pick up what you dig. Nothing is copied or lost on a bad connection | D, E |
 | G2 | Craft and store ([#45](https://github.com/edisonmalasan/project-lantern/issues/45)) | Chest, workbench, crafting from chests, quick places | G1 |
-| H | A new World from a seed ([#46](https://github.com/edisonmalasan/project-lantern/issues/46)) | Lamp Streets and Sunk Streets, checked so that nothing you need is out of reach | D, F |
+| H | A new World from a seed ([#46](https://github.com/edisonmalasan/project-lantern/issues/46)) | Sunk City (step 1), checked so that nothing you need is out of reach | D, F |
 | I | Falling in a dug World ([#47](https://github.com/edisonmalasan/project-lantern/issues/47)) | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C2, F |
 | J | Old Hush among Blocks ([#50](https://github.com/edisonmalasan/project-lantern/issues/50)) | The Belfry in the World. Walls and trenches do not beat him. Each player chooses one of two: the Doorknocker (P) or a Low Note (O). Until both are built, any two weapons stand on the cards | H, I, L |
 | K | The first three Mobs ([#48](https://github.com/edisonmalasan/project-lantern/issues/48)) | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe (no Water shot before step 4). The thread holds a Mob | G1, H, C3 |
@@ -151,7 +151,7 @@ The Lead Programmer checked this list and split the tickets that were too big; t
 
 **Beside them, not after them:** the Artist draws Blocks, Mobs and weapons, and the Sound Designer makes digging sounds. Each picture starts when its ticket has shown in plain shapes that it is fun.
 
-**If step 1 takes too long, cut in this order:** the Walking Kettle (the Grumpy Box stays, so all Classes stay), the Button Thief and Moth Lamp, the Low Note (then Old Hush offers a Street Lamp as his second card), the Sunk Streets. **Never cut:** saving, comfort in building, the thread on Blocks, one weapon of each Class.
+**If step 1 takes too long, cut in this order:** the Walking Kettle (the Grumpy Box stays, so all Classes stay), the Button Thief and Moth Lamp, the Low Note (then Old Hush offers a Street Lamp as his second card), the deeper chambers of the Sunk City. **Never cut:** saving, comfort in building, the thread on Blocks, one weapon of each Class.
 
 ## No wait for friends
 

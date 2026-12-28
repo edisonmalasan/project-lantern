@@ -26,7 +26,7 @@ Stone takes 2 swings at first. Better picks cut faster and 3 high. Digging must 
 
 By the Game Designer, 2026-12-24. **25 wide and 14 high:** from your own middle 12.5 to each side, 7 up and 7 down (`cameraSize` 7 on a 16 : 9 picture).
 
-- **"Within a screen" in any rule** means this rectangle round the player, not what a monitor shows. So a wider monitor gives nobody more, and the camera standing still at the edge of a room changes nothing. It counts for the drill's noise, the *Ore Whistle*, the 12 Mobs and the 12 traps on one screen.
+- **"Within a screen" in any rule** means this rectangle round the player, not what a monitor shows. So a wider monitor gives nobody more, and the camera standing still at the edge of a room changes nothing. It counts for the drill's noise, the *Ore Whistle* and the 12 Mobs on one screen. (The limit of 12 traps in motion counts across all loaded circuits in the World, not one screen: [the traps in numbers](living-world.md#the-traps-in-numbers).)
 - **What is shown through walls further out than the picture reaches** (*Finder's potion* and *Good Eyes*, 20 Blocks) shows as a small glint on the edge of the screen, in its direction. The 8 nearest at most.
 - **A weapon's flight or a Mob's eyes** may reach further than 12.5: those are not sight. But no Mob attacks from outside the screen ([rules for every Mob](mobs.md#the-warning)).
 - **How far you see in a storm** is always less than this: [the storms](living-world.md#how-far-you-see-in-a-storm).
@@ -81,13 +81,15 @@ You travel far in two ways only: between burning [great lamps](crafting-and-home
 
 | Layer, top down (Small) | Deep | What it is |
 |---|---|---|
-| The High Spray | 100 | Open sky and the standing wave's spray. You fall more slowly: 12 Blocks a second at most in place of 20 ([where](#falling-in-the-high-spray)) |
-| The Roofline | 80 | The surface: streets, roofs, the clock in the distance |
-| Under-streets | 140 | Cellars, silt, the first caves |
-| The Deep Halls | 180 | Great caverns, old works, the best swinging |
-| The Low Fires | 100 | Heat, molten brass, the oldest machines |
+| High Islands & Black Above (old High Spray) | 100 | Open sky and cloud islands. You fall more slowly: 12 Blocks a second at most in place of 20 ([where](#falling-in-the-high-spray)) |
+| Surface (old Roofline) | 80 | The surface: Long Meadow and its neighbouring lands |
+| Underground & Sunk City (old Under-streets) | 140 | Cellars, burrows and the Sunk City under the Meadow |
+| The Caverns (old Deep Halls) | 180 | Great caverns, old works, the best swinging |
+| The Low Fires | 100 | Heat, molten rock, the oldest machines |
 
 ## 3. Biomes
+
+**Replaced by [the 25 lands](lands.md) and [Small World places](places-step-3.md#1-where-the-walk-begins--3a-3b-3c) (decisions 68–71).** The old city Biome tables below are kept for their history; current land names are used in all active rules.
 
 Danger runs from 0 (safe) to 4.
 
@@ -152,7 +154,7 @@ By the Game Designer, 2026-12-24. Worked out from today's movement, not played. 
 - **No gap may need the 5.25** but one inside the Hanging Rain.
 - **The secret seed:** the whole World, but **not in a boss's place, nor within 40 Blocks of a boss that is awake:** the answers to its attacks are timed with an ordinary jump. The same rule as in [Wax Works](seeds.md#wax-works).
 
-**Undo water** (step 8) uses the same two numbers, not those of the High Spray:
+**Undo water** (step 8) uses the same two numbers, not those of the High Islands and Black Above (old High Spray):
 
 - **While you are in it, and for 3 s after you have left it:** gravity two thirds, fastest fall 8.
 - **Touching it again** starts the 3 s again; they never add up.
@@ -162,7 +164,7 @@ By the Game Designer, 2026-12-24. Worked out from today's movement, not played. 
 
 By the Game Designer, 2026-12-24. Not the Hanging Rain's numbers: there you should float, here you should have time to throw a thread.
 
-| | Ordinary | High Spray |
+| | Ordinary | High Islands & Black Above |
 |---|---|---|
 | **Gravity, and so every jump** | 1; 3.5 Blocks high | the same |
 | **Fastest fall** | 20 Blocks a second | **12** |
@@ -199,7 +201,7 @@ It never gives way within 12 blocks of a lit lamp, never takes the frame of a bo
 
 The World starts with one patch of its evil. The Hurry appears after the great turning point (a mid-game boss), and the two push each other back where they meet.
 
-**Friends stop it** three ways: a **lit lamp** keeps a circle of about 12 blocks clean; a **trench** 4 blocks wide or a brass wall blocks it; a **tuning bell**, carried and struck, cleans a patch. Two friends who strike two bells at once clean far more. **It spreads only while somebody is playing**, and never into a Base.
+**Friends stop it** three ways: a **lit lamp** keeps a circle of 12 Blocks clean; a **trench** 3 Blocks wide or a wall of placed Blocks 3 thick blocks it ([Creeping](living-world.md#creeping)); a **tuning bell**, carried and struck, cleans a patch. Two friends who strike two bells at once clean far more. **It spreads only while somebody is playing**, and never into a Base.
 
 ## 5. Time, weather and traps
 
@@ -281,7 +283,7 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 
 1. **Lay the ground line.** Gentle hills, never a step over 3 blocks, a flat stretch of 40 at the middle.
 2. **Band the layers**, with wavy borders.
-3. **Place biomes** left to right: Wave's Foot at both edges, the Locked Library near one, Wild Glasshouse and Frost Yard on opposite sides, Lamp Streets in the middle, Heartworks below them.
+3. **Place lands** left to right ([exact bands](places-step-3.md#1-where-the-walk-begins--3a-3b-3c)): Two Shores (Long Shore and Short Shore) at both edges, the Locked Library near one, Whitewood and Singing Dunes on opposite sides of the Long Meadow in the middle, Sunk City and Heartworks below the Meadow, Big Green beyond the Dunes.
 4. **Cut chambers for swinging**, not noise alone: 20 to 40 wide, 8 to 14 high, with a ceiling of firm stone. Inside: floors and ledges at most 3 apart upwards, gaps of 4 (jump), 8 (dash) or 16 with hooks (thread).
 5. **Join them** with tunnels at least 3 high and shafts with a ledge every 3 or a sound overhang every 5.
 6. **Roughen** walls with noise, never into the space steps 4 and 5 cleared.
@@ -289,7 +291,7 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 8. **Lay ores** by depth: deeper is better. Where each one lies is below.
 9. **Fill water** as still pools. How they flow: [liquids](liquids.md).
 10. **Scatter finds** to the quota in section 8. Then **cut slopes** (below).
-11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other. **Dab** lies in a block of ice in the cold ground under the Sunk Streets (step 4). The first playable step leaves the Residents out.
+11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other. **Dab** lies in a block of ice in the cold ground under the Sunk City (step 4). The first playable step leaves the Residents out.
 12. **Check** (below). A failed check repairs the spot; a failed repair makes that region again.
 
 ### Slopes
@@ -307,13 +309,13 @@ From [the crafting sheet](crafting-and-home.md), which says what each one makes.
 
 | Ore | Where |
 |---|---|
-| Brass | Firm ground of the Roofline and the Under-streets |
-| Cold iron | Hard ground at the bottom of the Under-streets, below the Sunk Streets. Most of it in the hard ground of the Frost Yard, once that is built |
-| Blue copper | Hard ground of the Wheelhouse and the Cisterns |
-| Singing nickel | Deep ground, at the bottom of the Deep Halls |
-| Clock silver | The hardest ground of the Heartworks and the Foundry |
+| Brass | Firm ground of the surface and the Sunk City |
+| Cold iron | Hard ground deep under the Sunk City (Caverns). Most of it in the hard ground of the Whitewood |
+| Blue copper | Hard ground of the Wheelhouse, Cisterns and under the Big Green |
+| Singing nickel | Deep ground, at the bottom of the Caverns |
+| Clock silver | The hardest ground of the Heartworks and the Low Fires |
 
-Scrap lies in heaps in the Lamp Streets. Thunder tin and dawn metal are not dug: they are melted from tight springs and star gears.
+Scrap lies in heaps in the Long Meadow and Sunk City. Thunder tin and dawn metal are not dug: they are melted from tight springs and star gears.
 
 ### The checks
 
@@ -359,7 +361,7 @@ The rule: **never a screen with nothing that glints.** An explorer passes about 
 | Screen | A pot, plant or ore glint | 2 per 350 blocks |
 | 1 minute | An ore vein, 6 to 15 blocks | 1 per 3000 |
 | 3 minutes | A chest | 1 per 10,000 (about 120 in a Small World) |
-| 5 minutes | A small biome or handmade room | 1 per 15,000 |
+| 5 minutes | A small land or handmade room | 1 per 15,000 |
 | 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square. [How many of each](finds.md#the-rare-find-how-many) |
 | 30 to 60 minutes | A boss place | By hand |
 
@@ -377,17 +379,17 @@ Preparing the ground is part of the fun. Hiding in it must not win.
 6. **Leave, and it resets:** the fight ends and the boss heals. In a place with walls: when nobody has stood in its frame for 3 seconds. In the open: 40 Blocks away.
 7. **A boss woken elsewhere** needs open space of 40 by 20, or the summon refuses and says why.
 
-**The Bell:** it hangs in a Belfry on the Roofline, about 28 wide and 13 high inside, like today's arena. Platforms built before the fight help you reach its Clapper: that is allowed. A wall in front of the Sweep shatters. A Slam breaks the floor you laid, down to the hall's own. The Toll passes through everything, so you dash through its gap. A trench does not save you: nobody can dig the hall's floor, and it heals if nobody stands in its frame. [All of it in numbers](bosses-and-their-weapons.md#old-hush-among-blocks).
+**The Bell:** it hangs in a Belfry on the surface, about 28 wide and 13 high inside, like today's arena. Platforms built before the fight help you reach its Clapper: that is allowed. A wall in front of the Sweep shatters. A Slam breaks the floor you laid, down to the hall's own. The Toll passes through everything, so you dash through its gap. A trench does not save you: nobody can dig the hall's floor, and it heals if nobody stands in its frame. [All of it in numbers](bosses-and-their-weapons.md#old-hush-among-blocks).
 
 ## 10. The first playable step
 
 | Thing | Value |
 |---|---|
 | Size | 400 × 120 blocks (45 seconds across) |
-| Layers | Roofline (top 50), Under-streets (bottom 70). **Unlit caves and cellars count as dark,** so dark-only Mobs live there |
-| Biomes | Lamp Streets, Sunk Streets |
+| Layers | Surface (top 50), underground cellars (bottom 70). **Unlit caves and cellars count as dark,** so dark-only Mobs live there |
+| Land | Sunk City (older sheets split it into Lamp Streets above and Sunk Streets below) |
 | One of each find | Brass ore, pot, chest, spare flame, Lampcap Cellar, Lamplighter's Room |
-| Also | A few old drain pipes in cellar walls, for the Downpipe. Bed springs in old beds in empty houses, and flat stones in dry stream beds in the Sunk Streets |
+| Also | A few old drain pipes in cellar walls, for the Downpipe. Bed springs in old beds in empty houses, and flat stones in dry stream beds in the Sunk City |
 | Boss place | One Belfry with the Bell (built) |
 
 It leaves out spreading, time, weather, traps, water and Residents. Crumb's knock under the start comes in the step after it. Spare wicks belong to stage 3, so there is none here. Until there is water, the Silt Diver drops a second silt pearl instead of an air potion.
@@ -427,6 +429,6 @@ It is a sketch of what step 4 should cut: two chambers with ceilings to swing fr
 
 - **Game Designer (#19):** pick speeds, block hardness, what the thread holds.
 - **Lead Programmer:** block data, sending it to Guests, and whether 400 × 120 and then 2000 × 600 fit 8 GB.
-- **Art Director:** 1-unit blocks, and each biome's look. Ground you can hold must look different from loose ground.
+- **Art Director:** 1-unit blocks, and each land's look. Ground you can hold must look different from loose ground.
 - **Writer:** every name here, done on 2026-12-23 ([our words](words-and-story.md)).
 - **Level Designer next (#29):** the creatures.

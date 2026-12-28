@@ -74,7 +74,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 | # | Ticket | What you can do afterwards | Needs | The part without Unity | Rules now? |
 |---|---|---|---|---|---|
-| **2a** | Ground of the lands | Stand on grass, sand, sandstone, snow and ice, each with its wall, trees and plants. **Ice: you slide and keep your speed** | #65 | A line for each Block and object, what they give, what counts for which land; the slide as numbers | **Yes** |
+| **2a** | Ground of the lands | Stand on grass, sand, sandstone, snow and ice, each with its wall, trees and plants ([plants & #81 birch ruling](lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly)). **Ice: you slide and keep your speed** | #65 | A line for each Block and object, what they give, what counts for which land; the slide as numbers | **Yes** |
 | **2b** | Lands side by side | Start in 800 × 240 with five lands, the Belfry, the cottages, the mill, Crumb, Peg, the crooked house and the open place. **Takes the place of 2V** | 2a, #66 | Areas with their own ground, the ragged line between them, landmarks, tomb and ice hall, checks of each land's 400 Blocks | **Yes** for [its five slices](ticket-lands-maker.md) |
 | **2c** | The Gulp ([#69](https://github.com/edisonmalasan/project-lantern/issues/69)) | Meet the first creature, and look at what it ate | #68 | **Hopping** | In work |
 | **2d** | Falling sand and rubble | Dig under a dune, and it comes down | 2a | [What falls, when, how much at once](ticket-lands-maker.md#ticket-2d-rules-sand-and-rubble-fall-q21). Sand is never the floor, wall or ceiling of a way you need | **Yes** |
