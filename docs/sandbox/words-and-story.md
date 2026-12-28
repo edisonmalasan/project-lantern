@@ -135,6 +135,8 @@ Every text of step 1, ready to build, is in [the words of step 1](words-step-1.m
 
 ### Biomes
 
+> **Replaced on 2026-12-25 by [the lands](lands.md); this list is history.** We now say *land*, not *Biome*. Lamp Streets and Sunk Streets → **the Sunk City** · Windy Roofs → **the High Islands** · Wave's Foot → **the Two Shores** · Wild Glasshouse → **the Big Green** · Frost Yard → **the Whitewood** · Salt Flats → **the Singing Dunes** · Star Machine → **the Toad Court** · The Foundry → **the Low Fires**. The Wheelhouse, the Cisterns and the Heartworks are parts under the ground, and the Locked Library is a land.
+
 | Name | Meaning |
 |---|---|
 | Lamp Streets | Narrow houses and bent lamps. Home |
@@ -153,6 +155,8 @@ Every text of step 1, ready to build, is in [the words of step 1](words-step-1.m
 
 ### Small biomes
 
+> **Now [the small lands and places](lands.md#the-small-lands-inside-the-others).** Where a name here differs from that sheet, that sheet counts.
+
 | Name | Meaning | Name | Meaning |
 |---|---|---|---|
 | Lampcap Cellar | Glowing mushrooms you bounce on | **Dark Square** | Rows of dead lamps |
@@ -166,7 +170,7 @@ Every text of step 1, ready to build, is in [the words of step 1](words-step-1.m
 | **Buried Pavilion** | A bandstand under the salt | **Courtyard Fountain** | A walled yard with washing lines |
 | **Dial Paint Caves** | Spilled clock paint that shines | | |
 
-**Two larger places:** the **Salt Galleries**, under the Salt Flats, and the **Lampcap Green**, on the surface beside the Sunk Streets. Where they lie, and the name of each small Biome's chest, is in [the second places sheet](places-two.md).
+**Two larger places, in the old names** (the Salt Flats are now the Singing Dunes, the Sunk Streets the Sunk City)**:** the **Salt Galleries**, under the Salt Flats, and the **Lampcap Green**, on the surface beside the Sunk Streets. Where they lie, and the name of each small Biome's chest, is in [the second places sheet](places-two.md).
 
 ### Sick ground, day and weather
 
@@ -301,7 +305,7 @@ Clock figures, small and stiff, a little proud of their job. **Each one was inte
 | The Parade | Clockwork floats march down your road |
 | **Almost Midnight** | The big one: the wave begins to lean |
 
-Small ones that belong to one Biome: **Cart Race** (Lamp Streets), **Silt Rises**, **Night Shift**, Flood, Skipped Tick, Low Tide, **Big Bloom**, **Hard Frost**, Salt Storm, **Late Fees** (Locked Library), **Stars in Line**, Boil-Over.
+Small ones that belong to one land (what [the lands](lands.md) replaced: Lamp Streets is now the Sunk City): **Cart Race** (Lamp Streets), **Silt Rises**, **Night Shift**, Flood, Skipped Tick, Low Tide, **Big Bloom**, **Hard Frost**, Salt Storm, **Late Fees** (Locked Library), **Stars in Line**, Boil-Over.
 
 **Events of the seasons:** **Big Airing** (spring), **Kite Weeks** (summer), **Wrong Faces** (autumn), **Warm Windows** (winter). What happens in each is in [the events sheet](events-and-places.md#events-of-the-seasons).
 
@@ -537,6 +541,8 @@ The first ones stay, except **To Let**, now **Nobody Home**. "To let" is mostly 
 ## 5. Old name to new name
 
 For anybody who reads an old issue or note. Anything not here kept its name.
+
+> **The row of Biomes is the first renaming only.** On 2026-12-25 [the lands](lands.md) replaced most of its new names too: [which became what](#biomes).
 
 | Kind | Old → new |
 |---|---|
