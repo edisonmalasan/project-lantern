@@ -28,6 +28,7 @@ namespace Lantern.Tests
                 Send(keyboard, new KeyboardState(Key.Digit8, Key.H));
                 Send(keyboard, new KeyboardState());
                 HandInput tap = buttons.Read();
+                Assert.AreEqual(DeviceKind.Keyboard, buttons.Device);
                 Assert.AreEqual(7, tap.Choose);
                 Assert.IsTrue(tap.Use);
                 Assert.IsFalse(buttons.Read().Use);
@@ -38,6 +39,7 @@ namespace Lantern.Tests
                 Send(pad, new GamepadState { rightTrigger = 1, rightStick = Vector2.right }
                     .WithButton(GamepadButton.LeftShoulder).WithButton(GamepadButton.DpadRight));
                 HandInput use = buttons.Read();
+                Assert.AreEqual(DeviceKind.Xbox, buttons.Device);
                 Assert.IsTrue(use.Use);
                 Assert.AreEqual(1, use.Turn);
                 Assert.Greater(use.Stick.X, 0.9f);
@@ -100,6 +102,7 @@ namespace Lantern.Tests
                 Send(mouse, new MouseState());
                 Send(mouse, new MouseState().WithButton(MouseButton.Left));
                 Assert.IsTrue(buttons.Read().Use);
+                Assert.AreEqual(DeviceKind.Keyboard, buttons.Device);
                 Send(mouse, new MouseState());
                 Assert.IsFalse(thread.Read(Vector2.zero).Pressed);
                 Assert.IsFalse(walk.Read().DashPressed);

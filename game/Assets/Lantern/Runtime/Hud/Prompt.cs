@@ -3,8 +3,8 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// One line of help over the game: what to press and what it does. All is the list, the most important first,
-    /// and only one shows at a time. PromptChooser decides when.
+    /// A line of help over the game. PromptChooser chooses from All in the Bell room.
+    /// FirstEvening chooses the World line.
     /// </summary>
     internal sealed class Prompt
     {

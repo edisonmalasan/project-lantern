@@ -131,5 +131,41 @@ namespace Lantern.Tests.Rules
             bag.Put(4, new Stack(ItemKind.Stone, 1));
             Assert.AreEqual(WorldHint.QuickBar, help.Show(hand, Tick, false));
         }
+
+        [Test]
+        public void FirstEveningPuttingDownAWallDoesNotTeachPlacingABlock()
+        {
+            (Pc pc, WorldHand hand) = Handed((3, new Stack(ItemKind.StoneWall, 2)), (4, new Stack(ItemKind.Stone, 2)));
+            var wall = Point(162.5f, 150.5f, true);
+            wall.Choose = 3;
+            var help = new FirstEvening(pc.Character.Bag);
+            Use(hand, pc, wall, Tick);
+            Assert.AreEqual(WorldHand.Deed.Place, hand.Action);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false));
+            Use(hand, pc, new HandInput { Choose = 4 }, Tick);
+            Assert.AreEqual(WorldHint.Place, help.Show(hand, Tick, false));
+            Use(hand, pc, new HandInput { Choose = 2 }, Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false), "the lamp is not a Block");
+            Use(hand, pc, new HandInput { Choose = 4 }, Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false), "already shown");
+        }
+
+        [Test]
+        public void FirstEveningARefusalDoesNotSaveAnOldTargetOrDelayACompletedAction()
+        {
+            (Pc pc, WorldHand hand) = Handed((3, new Stack(ItemKind.Stone, 2)));
+            var help = new FirstEvening(pc.Character.Bag);
+            Use(hand, pc, Push(0, -1), Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, true));
+            Use(hand, pc, default, Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false));
+            var place = Point(162.5f, 150.5f, true);
+            place.Choose = 3;
+            Use(hand, pc, place, Tick);
+            Assert.AreEqual(WorldHand.Deed.Place, hand.Action);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, true));
+            Use(hand, pc, default, Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false));
+        }
     }
 }

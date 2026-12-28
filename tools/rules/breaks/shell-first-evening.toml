@@ -1,0 +1,217 @@
+# First evening. Local saves and one line at a time.
+
+[[break]]
+name = "a Host with a local address takes the visitor's character"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "!host && (address"
+new = "(address"
+
+[[break]]
+name = "IPv4 guests still open the Host's character"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "address == \"127.0.0.1\" || "
+new = ""
+
+[[break]]
+name = "IPv6 guests still open the Host's character"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = " || address == \"::1\""
+new = ""
+
+[[break]]
+name = "a name starting with localhost is treated as local"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "string.Equals(address, \"localhost\", StringComparison.OrdinalIgnoreCase)"
+new = "address.StartsWith(\"localhost\", StringComparison.OrdinalIgnoreCase)"
+
+[[break]]
+name = "localhost is case sensitive"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "StringComparison.OrdinalIgnoreCase"
+new = "StringComparison.Ordinal"
+
+[[break]]
+name = "every Guest takes the local visitor's character"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "!host && (address"
+new = "!host || (address"
+
+[[break]]
+name = "an ordinary join gets a new folder"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = ": \"FirstEvening\";"
+new = ": \"NewWorld\";"
+
+[[break]]
+name = "the starting bag looks new"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "before = Contents();"
+new = "before = new Dictionary<ItemKind, int>();"
+
+[[break]]
+name = "the last place cannot trigger the bar"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "i < Bag.Places"
+new = "i < Bag.Places - 1"
+
+[[break]]
+name = "only a new kind teaches the bar"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = " || pair.Value > count"
+new = ""
+
+[[break]]
+name = "a loss teaches the bar"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "pair.Value > count"
+new = "pair.Value != count"
+
+[[break]]
+name = "an unchanged count teaches the bar"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "pair.Value > count"
+new = "pair.Value >= count"
+
+[[break]]
+name = "a stack returning to its old size is missed"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "before = now;"
+new = ""
+
+[[break]]
+name = "the bar hint goes on after choosing"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (gained)\n                    Finish(WorldHint.QuickBar);"
+new = ""
+
+[[break]]
+name = "an unfinished swing ends the digging hint"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = " && hand.Progress >= 1"
+new = ""
+
+[[break]]
+name = "the final blow cannot end the digging hint"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "hand.Progress >= 1"
+new = "hand.Progress > 1"
+
+[[break]]
+name = "the placement hint stays after the Block goes down"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "hand.Action == WorldHand.Deed.Place"
+new = "hand.Action == WorldHand.Deed.Cut"
+
+[[break]]
+name = "the digging prompt follows a weapon"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (current == WorldHint.Dig)\n                    Finish(WorldHint.Dig);"
+new = ""
+
+[[break]]
+name = "a refusal leaves the line showing"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (covered)\n                return WorldHint.None;"
+new = ""
+
+[[break]]
+name = "a refusal spends reading time"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (covered)\n                return WorldHint.None;"
+new = "if (covered) { left -= seconds; return WorldHint.None; }"
+
+[[break]]
+name = "three seconds to read"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "Seconds = 4"
+new = "Seconds = 3"
+
+[[break]]
+name = "one frame more than four seconds"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "(left -= seconds) <= 0"
+new = "(left -= seconds) < 0"
+
+[[break]]
+name = "restart the timer each picture"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "(left -= seconds)"
+new = "(left = Seconds - seconds)"
+
+[[break]]
+name = "the new thing cuts short the dig hint"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (current == WorldHint.None)"
+new = "if (current == WorldHint.None || gained)"
+
+[[break]]
+name = "digging help can repeat"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "hand.CanDig && !dug"
+new = "hand.CanDig"
+
+[[break]]
+name = "placing help can repeat"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "hand.HoldsBlock && !placed"
+new = "hand.HoldsBlock"
+
+[[break]]
+name = "choosing help can repeat"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "gained && !chose"
+new = "gained"
+
+[[break]]
+name = "timeout never clears the current line"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (current == hint)"
+new = "if (current != hint)"
+
+[[break]]
+name = "a tree can offer digging"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "CanDig = deed == Deed.Dig && Why == Refusal.None;"
+new = "CanDig = Why == Refusal.None;"
+
+[[break]]
+name = "an unusable pick offers digging"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "CanDig = deed == Deed.Dig && Why == Refusal.None;"
+new = "CanDig = deed == Deed.Dig;"
+
+[[break]]
+name = "a Block only offers placing once aimed"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "HoldsBlock = true;"
+new = "HoldsBlock = input.Pointer.HasValue;"
+
+[[break]]
+name = "keeping an old Block in hand"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "CanDig = HoldsBlock = false;"
+new = "CanDig = false;"
+
+[[break]]
+name = "the last aim survives pointing at air"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "CanDig = HoldsBlock = false;"
+new = "HoldsBlock = false;"
+
+[[break]]
+name = "building a wall teaches Block placement"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "hand.HoldsBlock && hand.Action == WorldHand.Deed.Place"
+new = "hand.Action == WorldHand.Deed.Place"
+
+[[break]]
+name = "placing during a refusal does not count"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (hand.HoldsBlock && hand.Action"
+new = "if (!covered && hand.HoldsBlock && hand.Action"
+
+[[break]]
+name = "the line asks for placement after switching to a lamp"
+file = "game/Assets/Lantern/Rules/FirstEvening.cs"
+old = "if (current == WorldHint.Place && !hand.HoldsBlock)\n                Finish(current);"
+new = ""
