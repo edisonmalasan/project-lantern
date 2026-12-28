@@ -45,7 +45,7 @@ Written 2026-12-29 by the Writer Designer (AI), for the Producer, the Level Desi
 
 `WorldMaker.Make(seed, WorldRecipe.Small)` is the same loop as today, up to 20 attempts.
 
-1. **The Plan first.** Inside the attempt’s `try`, before constructing `WorldMaker`, ask for `SmallPlan.Draw(seed, attempt, isMirrored: false, out why)` once. Null is `NoRoom` with that reason. Today the constructor makes the World at once. A rejected Plan should cost no World.
+1. **The Plan first.** Inside the attempt's `try`, before constructing `WorldMaker`, ask for `SmallPlan.Draw(seed, attempt, isMirrored: false, out why)` once. Null is `NoRoom` with that reason. Today the constructor makes the World at once. A rejected Plan should cost no World.
 2. **West to east,** as if the Belfry were always to the right. Share the decision from step 56 with `SmallPlan.Draw` and keep the answer for step 4. A forced side overrides only this decision. Use the same attempt for the layouts, the ground and the Plan.
 3. **The steps** of 3.3.
 4. **Turn the World and its Plan round,** if the seed says so (3.4).
@@ -65,7 +65,7 @@ I read every step. Most need nothing but other columns and rows.
 | `MeadowLayout.Mirrored` and the side layouts turn round in a World 800 wide | Not used here: the whole World is turned (3.4) |
 | `StartColumn`, `StartFlat`, `CrumbPocket`, `Crumb` are fixed in the recipe | In Small the start is at 885 or 905. **The recipe is made for this Plan:** `WorldRecipe.SmallFor(plan)`, and `WorldCheck` gets the same one |
 | `ChooseFixedPlaces` draws the Belfry's side | Small takes start, Belfry, pocket and Crumb from the Plan, and draws only the lamp's 3 to 6 columns, with the same step 3 |
-| Chambers fill 16 × 4 places and are joined to their neighbours, row to row | **New code,** the only larger piece: 3.3, step 9. It uses `Cut`, `CutTunnel`, `CutShaft`, `LayPlatform`, `ChooseKinds`, `AddLedgesOf`, `AddHook` and `FitOutChambers` with Small’s rows and missing slots. `KindsAt` needs the land at the chamber centre. `ChamberAt` can return null where a slot was skipped |
+| Chambers fill 16 × 4 places and are joined to their neighbours, row to row | **New code,** the only larger piece: 3.3, step 9. It uses `Cut`, `CutTunnel`, `CutShaft`, `LayPlatform`, `ChooseKinds`, `AddLedgesOf`, `AddHook` and `FitOutChambers` with Small's rows and missing slots. `KindsAt` needs the land at the chamber centre. `ChamberAt` can return null where a slot was skipped |
 | `ChooseGreatPlaces` looks for a place | Small says where: `new GreatPlace(kind, left, floor, …)`; use `AddGreatPlace` for the insides and ledges. Stamp after laying the side lands, as in `RunLargerSteps`. For Small only, read `v` as stone in both stamping and C67 until 3b, following answer 6 |
 | `IsReserved` asks every place for every Spot | A mask, one bit for each Spot, filled when something is reserved. The answers are the same. With 151 places and 1.2 million Spots it would otherwise be up to 180 million questions a pass |
 | `LayPlatform` looks through all finds for each Spot | A set of the hooks' Spots |
@@ -76,17 +76,17 @@ The two last rows also make today's Worlds a little faster and may not change th
 
 Numbers in brackets are the steps' rows of random numbers.
 
-1. Reserve the named places, Belfry, start and pocket in the mask against incidental cuts. Let each step build its own place and the crossings the Plan allows. Keep the named rectangles in `Small` separate from the list used to find Peg’s cellar. Keep mask and list in step on later reservations.
+1. Reserve the named places, Belfry, start and pocket in the mask against incidental cuts. Let each step build its own place and the crossings the Plan allows. Keep the named rectangles in `Small` separate from the list used to find Peg's cellar. Keep mask and list in step on later reservations.
 2. The surface: 420 everywhere, then the Meadow's hills (42) and the side pieces' own ground.
 3. Fill the ground (2): stone, the edge, back walls. Then the Meadow's soil from 407 up (today's 177 + 230).
-4. The Meadow: Belfry, green, house, cottages, mill, pond (43), stone patches (41), burrows in 411–419 (45), Crumb, start and lamp (3), plants (44).
+4. The Meadow: Belfry, green, house, cottages, mill, pond (43), stone patches (41), burrows with feet in 411–413 (45), leaving at least two Blocks over every tunnel and den up to the actual surface in each column, Crumb, start and lamp (3), plants (44).
 5. **The four roads,** from the Plan: floor at 350, 250, 140 and 56, six clear above. The upper Caverns road dips to 228 between 152 and 247.
 6. **The shafts:** the eight from road to road, the one at 900 on down to floor 2, the two of the dip, the Big Green's with its landing at 399, and the seed's seven with their drifts. Read the named bounds, including both parts of any turn. Reserve the two Flame approaches until 3A.2 at the actual floor of each nook, one row below its foot. Flame 1 at 399 has its floor at 398. All shafts are 4 wide with `CutShaft`, a Platform every third row counted from the lower floor, beginning anew at each road.
-7. The ways at 386 under the side lands, then the great places at their fixed columns: ice hall 520, tomb 1302, Great Cave 530, Old Mine 710 with its lift to 250, Mother Lode 1010 with its shaft to 140 (54, 55 only for what they draw besides their place). The `GreatPlace` constructor takes feet at 387 for both side stamps, 141 for Cave and Mine, 89 for Lode. Check `Whole` against each reservation, including the Lode drawing’s low row of −6. Check the lift and shaft against the drawings before stamping.
+7. The ways at 386 under the side lands, then the great places at their fixed columns: ice hall 520, tomb 1302, Great Cave 530, Old Mine 710 with its lift to 250, Mother Lode 1010 with its shaft to 140 (54, 55 only for what they draw besides their place). The `GreatPlace` constructor takes feet at 387 for both side stamps, 141 for Cave and Mine, 89 for Lode. Check `Whole` against each reservation, including the Lode drawing's low row of −6. Check the lift and shaft against the drawings before stamping.
 8. An unlit lamp stand (`FindKind.UnlitLamp`) at each stair foot outside the four named rooms.
 9. **Ordinary chambers** (57): for each of the floors 190 and 304, slot by slot from the west: 20 to 40 wide, 8 to 14 high, centred in 48 columns beginning at 16 + 48 s. Passage to the nearest shaft along its floor, three high; if a chamber of the same floor lies on the way, the passage ends there, for that one goes on. **Skipped,** without a new draw, if chamber or passage would cut anything reserved that is no road, or leaves less than one column to it. A chamber crossed by a shaft needs no passage. Check that a chain of chambers really reaches its shaft. A skipped neighbour cannot carry anyone there. One free slot at 190 is the Lamplighter's Room (46).
 
-   **The City’s row at 386** comes after them. Draw slots 14 to 22 from the same step 57. Leave a clear Spot beside each non-road reservation, including the actual Flame approaches. Join successive surviving chambers across the gaps, first and last to the side ways at 386. Keep a way through at every Meadow shaft. Fewer than 6 surviving chambers is `NoRoom` even if all their ways work. Six still need the following checks.
+   **The City's row at 386** comes after them. Draw slots 14 to 22 from the same step 57. Leave a clear Spot beside each non-road reservation, including the actual Flame approaches. Join successive surviving chambers across the gaps, first and last to the side ways at 386. Keep a way through at every Meadow shaft. Fewer than 6 surviving chambers is `NoRoom` even if all their ways work. Six still need the following checks.
 
    Choose Peg first (13) from the chambers actually present in 14 and 15. Check the 12 × 8 cellar at 373–380, its connecting shaft, the reserved places and the 100 columns from the start before choosing. Use the sole legal candidate if there is one. With neither, give `NoRoom` for Peg. `DigPegsCellar` today dereferences a missing chamber. Three other slots get Lampcap Cellars (46). Check the actual special room sizes with their walls before cutting. Then kinds (51), ledges (4), what is in them (52). A chamber has the kinds of the land that its middle is in.
 10. Rough walls (6), loose ground (8). None over a road, a shaft or a way of the Plan: nothing may fall into the way home.
@@ -156,12 +156,12 @@ Measured in the green run 52366181655 on GitHub: a World of 400 × 120 takes 21 
 | Question | GitHub | Only Unity on the 8 GB PC |
 |---|---|---|
 | Time to make one World in a Release build | **5 s** from the first attempt to the checked World, including retries. Report save and open separately | 20 s for creation |
-| Peak memory while making one | **300 MB** above the warmed worker’s baseline, including the World and checks | 1 GB for the whole game |
+| Peak memory while making one | **300 MB** above the warmed worker's baseline, including the World and checks | 1 GB for the whole game |
 | Bytes in a file and for a Guest | Yes, exactly | |
 | How many attempts | Yes, exactly | |
 | Frames, light, drawing, how the walk feels | No | Yes |
 
-Measure in an isolated Release process on GitHub, one World at a time per worker. Warm the code before measuring. Record the baseline, peak resident bytes, elapsed time and attempts per seed and side. Use the largest result, not the mean. Recheck any breach alone to separate machine contention from a slow seed. In slice 1 report the plain walker’s numbers separately. Those are a baseline, not proof that a finished World fits. If digging dominates, try the Chunk walk in [places-two](places-two.md), retaining the return and trap checks.
+Measure in an isolated Release process on GitHub, one World at a time per worker. Warm the code before measuring. Record the baseline, peak resident bytes, elapsed time and attempts per seed and side. Use the largest result, not the mean. Recheck any breach alone to separate machine contention from a slow seed. In slice 1 report the plain walker's numbers separately. Those are a baseline, not proof that a finished World fits. If digging dominates, try the Chunk walk in [places-two](places-two.md), retaining the return and trap checks.
 
 ---
 
@@ -339,13 +339,13 @@ With a small script over the 151 places, outside the repository.
 - **Ordinary chambers.** Check the rectangle of open air from the first row of feet. Leave one clear Spot to a non-road reservation, also at the corners. These are the candidates **before** testing passages, for the fixed table with no special rooms. They are upper bounds, not counts to require after cutting.
 
 | Floor | Fits at 40 × 14 | Also fits at 20 × 8 |
-  |---|---|---|
+|---|---|---|
 | 190 | 0–5, 9, 13, 15, 18–23, 26, 29, 30, 33, 34, 38–40 | 6, 8, 14, 17, 28, 37 |
 | 304 | 0–2, 5–13, 20–40 | none |
 
 At 190, even a 20-wide room at slot 10 ends at 529 against the Great Cave at 530. A 40-wide one at 8 begins at 404 against Lampcap Cave 1 ending at 403. At 17 it begins at 836 against the Great Pipe ending at 835. For passages, try 15 at 190 across the Mine lift, 38 at 190 across the Star Machine and 0 at 304 across the Library. All must be skipped.
 
-- **Without a row of its own the Sunk City would lose nearly all of its chambers.** Its columns are slots 14 to 22. At 304, slots 14 to 19 are obstructed by the pin organ’s ways and Stitch Hall. Slot 20 fits but its passage to shaft 900 runs into Stitch Hall. Slots 21 and 22 remain, and 22 can reach into the Dunes. Today the City has 24.
+- **Without a row of its own the Sunk City would lose nearly all of its chambers.** Its columns are slots 14 to 22. At 304, slots 14 to 19 are obstructed by the pin organ's ways and Stitch Hall. Slot 20 fits but its passage to shaft 900 runs into Stitch Hall. Slots 21 and 22 remain, and 22 can reach into the Dunes. Today the City has 24.
 - **Peg's cellar is in none of the sheets of step 3:** not in `places.toml`, not in `places-step-3.md`. [places-two](places-two.md) says that it hangs under a chamber that the seed picks, as today, and at 304 there are hardly any left.
 - **The City row at 386.** Test all nine against the actual Plan, including the drifts. A chamber in slot 22 centred at 1096 can reach into the Dunes. Peg at 373–380 needs a chamber in 14 or 15, at least 100 columns from the start, clear of the Wheelhouse and the Ballroom. Count surviving chambers and legal Peg sites separately.
 
