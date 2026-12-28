@@ -40,6 +40,8 @@ namespace Lantern.Tests.Rules
             Stands(ObjectKind.Pot, 163);
             // 9.2 Blocks away in a straight line, 13 along the rows and columns; the one on the ground is 12 away.
             Spot nearest = Buried(166, 7);
+            // Right under the reader, but 20 Blocks deep.
+            Buried(160, 20);
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, WithLetters()) : Joined(1, character: WithLetters()), friend = Joined(2, 163.5f);
             Assert.IsNull(reed.Guest.NamedChest);
             var told = new List<Spot>();

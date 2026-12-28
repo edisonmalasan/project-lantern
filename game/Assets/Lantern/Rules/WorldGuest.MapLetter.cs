@@ -22,7 +22,14 @@ namespace Lantern.Rules
         {
             if (kind != MessageKind.ChestNamed)
                 return false;
-            NamedChest = Messages.ReadAll(reader, r => PackedRecord.ReadYesOrNo(r) ? Messages.ReadSpot(r) : (Spot?)null);
+            (int news, Spot? chest) = Messages.ReadAll(reader, r =>
+            {
+                int said = Messages.ReadUpTo(r, 2);
+                return (said, said > 0 ? Messages.ReadSpot(r) : (Spot?)null);
+            });
+            NamedChest = chest;
+            if (news == 2)
+                ChestNamed?.Invoke(chest.Value);
             return true;
         }
     }

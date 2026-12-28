@@ -339,12 +339,13 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 
 ### The Lost Postman
 
-Rules only (#96, `docs/sandbox/ticket-postman.md`, slices 1 to 3). Whoever moves the Mobs starts his throw with `LostPostman.StartThrow`. On a player's PC draw the three with `LostPostman.Letters`, say a hit with `HurtBy.Letter` and a letter that a swing or shot met with `WorldGuest.ReturnLetter`.
+Rules only (#96, `docs/sandbox/ticket-postman.md`, slices 1 to 4). Whoever moves the Mobs starts his throw with `LostPostman.StartThrow`. On a player's PC draw the three with `LostPostman.Letters`, say a hit with `HurtBy.Letter` and a letter that a swing or shot met with `WorldGuest.ReturnLetter`.
 
 - **A letter with a door** is `WorldGuest.LostLetters`, by his number: `At` while it `Lies`, `Carrier`, `Door` (its lower left Spot; 2 wide, 3 high) and `Until` by the Host's clock. He may be gone while it is still carried. Show `help.letter_take` while `LetterToTake(body)` gives one, and take it with `TakeLetter`; E first hands Peg the bun, then takes the letter. No button hands it in: the Host sees the body in the door.
 - `LetterEnded` says how it ended, `HandedIn` (`letter.thanks` for whoever got something) or `Lost` (`letter.back` for whoever carried it: that is still in the last `LostLetters`, so keep it). Never guess it from the clock. The things come as `Got` with his number. At `PostmanFollows` show `letter.friend` for 5 seconds, and take it away when he no longer follows.
 - **The Host moves him** while his act is `Follows` or `Bows`: whoever moves the Mobs ends his attack and leaves him alone. What fights by itself asks `WhatHelpersSee`, which leaves him out. A player's blow ends the peace. He goes with `MobEnd.Thanked`.
 - At dawn say `MobTakenAway`: a carried letter counts on, one that lies there is lost. The Host's game hears `LetterHandedIn` (his number, then the carrier). `CarriesLetter(player)` is for going home. Nothing of it is saved.
+- **The map letter** is read with `UseUp`. `WorldGuest.NamedChest` is the chest to mark, for this player alone, null for none; it is saved with the World. At `ChestNamed` show `letter.named`; whoever comes back gets no line. At `NotNeeded` show `refuse.letter_named` if one is named, else `refuse.letter_none`.
 - His pictures are still to be written.
 
 ### Four-Hump

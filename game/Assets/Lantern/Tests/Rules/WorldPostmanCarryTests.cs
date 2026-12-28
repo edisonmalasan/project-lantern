@@ -510,6 +510,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void APinThatHitsAPostmanWhoFollowsDoesNotEndThePeace()
+        {
+            Pc reed = Joined(1);
+            int id = Carried(reed);
+            (int thread, _) = TrapCellar();
+            List<LetterPlace> ends = EndsOf(reed);
+            Move(reed, 157);
+            Mobs.Set(id, Mobs[id].At(155.5f, Ground + 0.9f, false));
+            Assert.IsTrue(harbour.Traps.Cross(thread, now, null));
+            Play(4);
+            Assert.Less(Mobs[id].Health, 70, "it hit him");
+            Assert.AreEqual((MobAct.Follows, true), (Mobs[id].Act, host.CarriesLetter(1)));
+            Assert.IsEmpty(ends);
+        }
+
+        [Test]
         public void WhoeverStrikesThePostmanGetsNoOtherLetterFromHim()
         {
             Pc reed = Joined(1), friend = Joined(2, 160.5f, Armed());

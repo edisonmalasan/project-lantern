@@ -149,6 +149,8 @@ Clear that character's name on a successful `OpenChest` in `WorldHost.Gathering.
 
 **Where it is saved.** Keep the character and Spot in `SavedWorld`. Leave the shared `PackedRecord` version of `WorldFinds.Pack` alone. Append a part for the names at the end of `SaveFile.RestOf`, under the version given at the merge. Keep Residents (11) before personal chests (12). Paint (13) changes the Chunks and bosses' ground. Its branch alone lacks the personal chests. Older files have no names. A Spot without a chest of the World is damage.
 
+**As built (slice 4):** SaveFile version 21, the last part of a World. The distance counts from where the Host sees the reader to the middle of the chest; of two as far away it is the lower one, then the left one. `ChestNamed` also says whether the letter was read just now, so that `letter.named` shows only then.
+
 **Worth (worked out from [the finds](finds.md)):** a chest is about 10 Mobs. One letter in 3, so he is worth about 3 Mobs more to somebody who goes and looks. The World of step 2 has 20 chests, so letters run dry. Then they are for selling, and for the next World.
 
 **Plant:** a second letter takes the place of the first name · the name points at a friend's chest that a player put down · the chest was opened and the arrow stays.
