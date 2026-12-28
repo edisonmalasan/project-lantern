@@ -162,19 +162,25 @@ Start on **Host PC** with **`Play your World`** (`"Opening your World..."` — o
 
 ## Part 2 — Later evenings (Steps 2 and 3, after the shell & Boss slices land)
 
-Keep this second part for **later evenings** once Mobs, crafting, Bag/Chest/Door UI, Crumb, Bright/Dim, and Old Hush / Great-Uncle Gulp are wired in Unity (`#45`–`#60`, [the first two hours](first-two-hours.md)). Nothing below runs in `feat/unity-world` yet.
+Keep this second part for **later evenings** once Mobs, crafting, Bag/Chest/Door UI, Crumb, Bright/Dim, and Old Hush / Great-Uncle Gulp are wired in Unity (`#45`–`#60`). Nothing below runs in `feat/unity-world` yet. **It is measured against [the first two hours](first-two-hours.md)**, whose minutes are the World's clock with nobody asleep: write down that clock, not the one on the wall.
 
-### Later Parts A–D (`50–60` minutes in a new Small World)
+### Later Parts A–E
 
-- **Part A — Alone: Dig, swing and set up camp (`12–15` min; Bright 1):** Start a new Small World (`400 × 120` or `800 × 240`), break Scrap heaps, fell a tree, craft a Workbench, dig down when Crumb knocks (minute 4), swing across oaks and Firm Blocks, and build a valid `RoomCheck` shelter before Dim 1 (minute 15).
-- **Part B — Alone: First Dim, coming home and going down (`12–15` min; Dim 1 → Bright 2):** Survive Dim 1 (Crowcoats, Owlets, Moles), watch Crumb walk home, visit the crooked house (`Nobody Home`), then dig into the Sunk City for brass and lampcaps.
-- **Part C — With a friend: Connect, roam, dig and swing together (`12–15` min):** Invite over Steam ([steam-testing.md](../steam-testing.md)), dig side by side toward Whitewood or Dunes, Tether/pass Light, and test the active `3C.2` Pin organ + Trip thread cellar once wired.
-- **Part D — With a friend: One real fight and coming home (`12–15` min):** Keep a prepared mid-World save ready (`Forge 2`, `Bright 3`); upgrade a stage-2 weapon, wake and fight **Old Hush** (`Bell` at `490`, `90` Blocks east) or **Great-Uncle Gulp** (`284`, `116` Blocks west), revive a Ghost, bring drops home, and reload.
+Always the World of step 2, `800 × 240`: the `400 × 120` World has no Crumb and no crooked house. Parts A to D take 50 to 60 minutes. **Part E is an evening of its own.** Best of all is one whole evening of two hours from minute 0, nobody helping: then only the sheet below counts.
+
+- **Part A — Alone: Dig, swing and set up camp (`15` min; Bright 1):** Start a new World, break Scrap heaps, fell a tree, craft a Workbench, dig down when Crumb knocks (minute 4), swing across oaks, and begin a room before Dim 1 (minute 15). *Watch:* whether they ask Crumb for the bun and run into the City with it before it is dark, and whether anybody sees the smoke from minute 12 on.
+- **Part B — Alone: First Dim, a bed, and going down (`15` min; Dim 1 → Bright 2):** Survive Dim 1 (Crowcoats, Owlets, Moles), visit the crooked house (`Nobody Home`), watch Crumb move in, make a House bed and rest in it, dig into the Sunk City for brass and lampcaps, **and come home by holding Heal**. *Watch:* whether they find out by themselves that holding Heal brings them home.
+- **Part C — With a friend: Connect, roam, dig and swing together (`12–15` min):** Invite over Steam ([steam-testing.md](../steam-testing.md)), dig side by side toward Whitewood or Dunes, Tether/pass Light, and look for Peg. The `3C.2` Pin organ + Trip thread cellar is step 3; try it here once it is wired.
+- **Part D — With a friend: One real fight and coming home (`12–15` min):** Keep [a prepared save](first-playtest-world.md#2-the-prepared-world-for-part-d-one-real-fight-and-coming-home) ready (`Forge 2`, `Bright 3`); upgrade a stage-2 weapon, wake and fight **Old Hush** (`Bell` at `490`, `90` Blocks east) or **Great-Uncle Gulp** (`284`, `116` Blocks west), revive a Ghost, bring drops home, and reload.
+- **Part E — The first Night of Lost Things (`15` min; once alone, once with a friend):** Another prepared save, **minute 85, 2 minutes before Dim 4**: as in Part D, but Old Hush fell in Bright 3, both have the Reel, a weapon of stage 2 and 2 Rest potions, and nothing is built within 10 Blocks of the stall. Say nothing about twins, tickets or the Lost Postman. Stop a few minutes after dawn. *Watch:* the first pair, the first thing that turns cross, the first throw of letters, and what they do once they have *The Other Boot*.
 
 ### Later observation sheet (for Steps 2–3 Worlds)
 
+One for each player. Worry beyond the number in brackets.
+
 ```text
-Players: ____________  Date: ________  Build zip: __________________  Steam / LAN: ______
+Player: _____________  Date: ________  Build zip: __________________  Steam / LAN: ______
+Part(s) or whole evening: ____________  Alone / with ____ friends
 [ ] ASKED TO KEEP PLAYING OR NAMED WHAT THEY WANT TO DO TOMORROW (UNPROMPTED)
     Quote: _____________________________________________________________________________
 
@@ -182,9 +188,24 @@ WHAT TO WATCH (tick or tally; record minute of each First)
   Dig & build:  [ ] Dug smoothly   [ ] Placed Blocks/walls without fighting controls   [ ] Built a valid room
   Tether:       [ ] Swung on oaks/Blocks unprompted   [ ] Snagged floor by mistake (tally: ___)
                 [ ] Tethered friend / revived Ghost unprompted   [ ] Laughed when Tether went wrong
-  Firsts clock (min): Workbench ___ (<=6) | Crumb ___ (<=14) | Tree swing ___ (<=25)
-                      Crooked house ___ (Dim 1-2) | City ___ (<=40) | Dim 1 falls: ___ (<=4)
-  Longest dull stretch (min): ___ (worry >12)   First "what now?" (min): ___
+  Firsts clock (World's minute):
+    Bright 1    Workbench ___ (6) | Crumb ___ (14) | Tree swing ___ (25) | Wears a find ___ (25)
+    Dim 1       Crooked house: went in ___ (Dim 2), beaten ___  tries ___ | falls in Dim 1 ___ (4)
+    Home        Own bed ___ (50) | Holds Heal to go home ___ (never)   by mistake (tally: ___)
+    Below       City ___ (not before 15 with all, 40) | Peg free ___ (not before 15, 60)
+                Took the bun ___  it was warm / cold / forgotten   Said it was too far or too hard? [ ]
+    Bosses      Weapon of stage 2 ___ (55) | Great-Uncle Gulp ___ (75)
+                Old Hush ___ (95)  in the Bright / in the Dim   (after 63 the Night comes at 111)
+    Lands       Whitewood ___ | Dunes ___
+  The Night:    Opened ___  or waited, because ____________   First pair ___ s after it opened
+                Pairs ___  Tickets ___  The Other Boot after ___ s: bought / dropped   Then they: ________
+                Lost Postman: batted a letter [ ]  carried one to its door [ ]  fell to him (tally: ___)
+                Read a map letter [ ]  and went to the chest [ ]
+  Count (first 10 minutes, then any 10 in the City):  Mobs beaten ___ / ___   Hits taken ___ / ___
+  Wanted to heal with too little Light (tally): ___   Friend passed Light (tally): ___
+  Coins at minute 24 ___ (about 80)  48 ___ (about 500)  96 ___ (about 800)   Last thing bought: ________
+  Longest time without anything new (min): ___ (12)  from minute ___   First "what now?" (min): ___
+  Slept in a bed to skip a Dim? [ ]  which: ___
   Connection / Steam: Invite worked? [ ] Y [ ] N   Visible lag / wrong Block? _______________
 
 SIX QUESTIONS AFTERWARDS (ask one, wait; never ask "did you like it?" or "was X fun?")
@@ -195,8 +216,29 @@ SIX QUESTIONS AFTERWARDS (ask one, wait; never ask "did you like it?" or "was X 
   5. If we opened this same World again tomorrow, what would you go do first?
   6. When did you need your friend—or wait for them—while digging, lighting the dark, or crossing a gap?
 
+ONE MORE, only about what they played (choose the one where you saw something odd)
+  Bun:          What did Crumb want from you, and when did you go?
+  Going home:   How did you get back up from the City?
+  House:        What made the house give up?
+  Night:        What was going on that night? What did you do with your tickets?
+  Lost Postman: What did he want?
+  Coins:        What are you saving for?
+
 VERDICT FOR THIS EVENING
   [ ] CONTINUE: unprompted pull to keep playing or come back tomorrow.
   [ ] CHANGE:   ran cleanly, but flat. Fix first: ______________________________________
   [ ] STOP:     game, save or connection broke. Fix and rerun; do not count this sheet.
 ```
+
+### What an answer changes
+
+[The seven changes](first-two-hours.md#what-i-recommend) are not made yet. If one is made before the evening, strike its line.
+
+| We see | Then |
+|---|---|
+| Two or more run into the City with the bun before Dim 1, and fall or give up | Crumb has the bun only once Crumb has a room |
+| Old Hush falls in the Dim, and the next 24 minutes are the longest dull time | The first Night always comes on the next day |
+| Somebody falls to the Lost Postman before their third pair | In the first Night he comes after 180 s |
+| *The Other Boot* within 2 minutes, and nobody brings pairs any more; or somebody buys a second to sell it | One for each player, and the stall needs a second thing |
+| Nobody goes to the crooked house in the first two Dims | Crumb's rumour of it |
+| Coins are only counted, never spent, after minute 48 | A thing for coins in step 2; ask the Game Designer |
