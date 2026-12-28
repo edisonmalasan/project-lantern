@@ -97,12 +97,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees. A tap on this player's own
+        /// In place of LetGo after a tap on a friend, a Mob or a lost thing: they are pulled, if the Host agrees. A tap on this player's own
         /// Helper calls it.
         /// </summary>
         public Refusal Pull(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.CamelHead && end.To != ThreadTo.Helper)
+            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.CamelHead && end.To != ThreadTo.Helper
+                && end.To != ThreadTo.LostThing)
                 return Refusal.NothingThere;
             if (end.To == ThreadTo.Helper && MayCall(end, player) is Refusal why && why != Refusal.None)
                 return why;

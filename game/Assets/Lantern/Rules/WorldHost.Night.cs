@@ -15,6 +15,12 @@ namespace Lantern.Rules
         public bool IsNightRunning => night.Phase == NightPhase.Open;
         public bool IsEventOrBoss => IsAnyFight || night.HoldsClock(lasting.Clock, stallPlot != null);
 
+        /// <summary>
+        /// Two mates have found each other: so many pairs by now, this Night's goal, and which players brought them, one or
+        /// two. Everybody has their Claim tickets already.
+        /// </summary>
+        public event Action<int, int, IReadOnlyList<int>> PairScored;
+
         public bool ClearNightPair(int pairId)
         {
             if (!night.ClearPair(pairId))

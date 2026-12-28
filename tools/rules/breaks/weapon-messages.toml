@@ -664,7 +664,7 @@ new = ''
 [[break]]
 name = "a hit is on what has no name"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)HitOn.Roller)'
+old = 'ReadUpTo(reader, (int)HitOn.LostThing)'
 new = 'reader.ReadByte()'
 
 [[break]]

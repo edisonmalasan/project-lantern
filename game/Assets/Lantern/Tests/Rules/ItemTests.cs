@@ -23,7 +23,7 @@ namespace Lantern.Tests.Rules
                     "BellPull=132", "UnderGlass=133", "Sacking=134", "WoodenHead=135", "CamelSpit=136",
                     "PaintPot=139", "Brush=140", "PaintRoller=141", "Scraper=142",
                     "Stamp=143", "MapLetter=144", "ReturnedPost=145",
-                    "Forge3=147", "ColdIronBar=148", "Chestnut=149", "Conker=150" },
+                    "Forge3=147", "ColdIronBar=148", "Chestnut=149", "Conker=150", "ClaimTicket=153" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 

@@ -59,7 +59,8 @@ namespace Lantern.Tests.Rules
             (NoSale.TooLittle, new[] { ItemKind.ScrapPick, ItemKind.Axe, ItemKind.Hammer, ItemKind.SnipperHammer,
                 ItemKind.Platform, ItemKind.Glass, ItemKind.Brick, ItemKind.Hook, ItemKind.RopeShot, ItemKind.Popper,
                 ItemKind.StoneWall, ItemKind.TimberWall, ItemKind.BrickWall, ItemKind.GlassWall,
-                ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper }),
+            (NoSale.Ticket, new[] { ItemKind.ClaimTicket })
         };
 
         [Test]

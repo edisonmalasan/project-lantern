@@ -385,8 +385,8 @@ new = ''
 [[break]]
 name = "a jar may sit on a Snare"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
-new = 'if (on.On == HitOn.Roller)'
+old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller || on.On == HitOn.LostThing)'
+new = 'if (on.On == HitOn.Roller || on.On == HitOn.LostThing)'
 
 [[break]]
 name = "a jar may have any number of hits"
@@ -625,8 +625,8 @@ new = 'MobAct.Rests or'
 [[break]]
 name = "a jar may sit on a ball"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
-new = 'if (on.On == HitOn.Snare)'
+old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller || on.On == HitOn.LostThing)'
+new = 'if (on.On == HitOn.Snare || on.On == HitOn.LostThing)'
 
 [[break]]
 name = "the Bell Pull is Steel"

@@ -9,6 +9,8 @@ namespace Lantern.Rules
     {
         public NightState Night { get; private set; }
         public event Action<NightNotice> NightNoticed;
+        /// <summary>The pairs found have just reached the goal: the stall's bell rings once, and the lost things bow.</summary>
+        public event Action NightGoalReached;
 
         public bool IsGloveSlowed => Night.SlowedPlayers.Contains(Player);
         public float MoveSpeedScale => IsGloveSlowed ? WorldNight.GloveSlowScale : 1f;
