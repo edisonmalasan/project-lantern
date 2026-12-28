@@ -2,7 +2,7 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    // What hits leave behind for later ones: HitMarks. The Icicle counts on a body and the Thigh Bone on the thrower.
+    // What hits leave behind for later ones: HitMarks. The Icicle and Camel Spit count on a body and the Thigh Bone on the thrower.
     public sealed partial class WorldHost
     {
         /// <summary>
@@ -14,6 +14,15 @@ namespace Lantern.Rules
         // It did damage. body, and how many counted: both from before the blow, which may have beaten it. newBody: another stands in its place, and has nothing on it. The fallen gain nothing.
         private void CountHit(Asked asked, Blow blow, HitTarget body, int before, bool newBody)
         {
+            if (blow.Weapon == ItemKind.CamelSpit && !blow.IsBig && body.On == HitOn.Mob && asked.Guest.Stands
+                && !newBody && CanBurn(body))
+            {
+                int count = (before + 1) % CamelSpit.Every;
+                Weapons.Marks.Count(body, asked.Player, blow.Weapon, count);
+                if (count == 0)
+                    Mislead(body.Number, asked.Seen, CamelSpit.Misleads, CamelSpit.Wait);
+                return;
+            }
             if (blow.Weapon != ItemKind.Icicle || !asked.Guest.Stands)
                 return;
             HitMarks marks = Weapons.Marks;

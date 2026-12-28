@@ -147,11 +147,33 @@ namespace Lantern.Rules
             new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, Lasting,
                 GateGuardsRight, GateTurnsSince);
 
+        /// <summary>Choose a target and check range as usual. Only the aim of a new attack can change.
+        /// A warning already on screen keeps the choice it made, even at the instant of impact.</summary>
+        public (float X, float Y)? AttackAim(double now)
+        {
+            if (Act == MobAct.Warns)
+                return Lasting.IsMisled(Since) && AimX == Lasting.Decoy.X && AimY == Lasting.Decoy.Y
+                    ? (AimX, AimY) : null;
+            return Lasting.IsMisled(now) ? (Lasting.Decoy.X, Lasting.Decoy.Y) : null;
+        }
+
         /// <summary>It begins this act where it is now. With the same act, since and aim it goes on with the one it is at.</summary>
         public MobState Doing(MobAct act, double since, float aimX = 0, float aimY = 0)
         {
+            bool right = FacesRight;
+            // Leaps resolve their own ground below the point. Frost Gulp encodes its lean in the warning.
+            if ((act == MobAct.Warns && Kind != MobKind.FrostGulp
+                || act == MobAct.Strikes && Act != MobAct.Strikes && !(Line.Attack is LeapShape))
+                && AttackAim(since) is (float x, float y))
+            {
+                (aimX, aimY) = (x, y);
+                if (act == MobAct.Strikes && Line.Attack is SwoopShape swoop)
+                    (aimX, aimY) = Swoop.Aim(swoop, Room, new Body(x, y, 0, 0));
+                if (x != X)
+                    right = x > X;
+            }
             bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;
-            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, Form, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting,
+            return new MobState(Kind, X, Y, right, act, since, aimX, aimY, Health, Carries, Inside, Form, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting,
                 GateGuardsRight, GateTurnsSince);
         }
 

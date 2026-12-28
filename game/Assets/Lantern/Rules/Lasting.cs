@@ -16,19 +16,29 @@ namespace Lantern.Rules
 
         public readonly double SlowedUntil;
 
-        internal Lasting(double burnsUntil, int burnsBy, double stuckUntil = 0, double slowedUntil = 0)
+        // The point outlives its player. Keep it past the end for attacks already warned.
+        internal readonly (double From, double Until, double Again, float X, float Y) Decoy;
+        public double MisledUntil => Decoy.Until;
+        public bool IsMisled(double now) => now >= Decoy.From && now < MisledUntil;
+
+        internal Lasting(double burnsUntil, int burnsBy, double stuckUntil = 0, double slowedUntil = 0,
+            (double From, double Until, double Again, float X, float Y) decoy = default)
         {
             BurnsUntil = burnsUntil;
             BurnsBy = burnsBy;
             StuckUntil = stuckUntil;
             SlowedUntil = slowedUntil;
+            Decoy = decoy;
         }
 
-        internal Lasting Burning(double until, int by) => new Lasting(until, by, StuckUntil, SlowedUntil);
+        internal Lasting Burning(double until, int by) => new Lasting(until, by, StuckUntil, SlowedUntil, Decoy);
 
-        internal Lasting Stuck(double until) => new Lasting(BurnsUntil, BurnsBy, until, SlowedUntil);
+        internal Lasting Stuck(double until) => new Lasting(BurnsUntil, BurnsBy, until, SlowedUntil, Decoy);
 
-        public Lasting Slowed(double until) => new Lasting(BurnsUntil, BurnsBy, StuckUntil, Math.Max(until, SlowedUntil));
+        public Lasting Slowed(double until) => new Lasting(BurnsUntil, BurnsBy, StuckUntil, Math.Max(until, SlowedUntil), Decoy);
+
+        internal Lasting Misled(Body point, double now, double seconds, double wait) =>
+            new Lasting(BurnsUntil, BurnsBy, StuckUntil, SlowedUntil, (now, now + seconds, now + wait, point.X, point.Y));
 
         public bool IsSlowed(double now) => now < SlowedUntil;
 
@@ -40,9 +50,9 @@ namespace Lantern.Rules
 
         public bool IsStuck(double now) => now < StuckUntil;
 
-        public bool Equals(Lasting other) => BurnsUntil == other.BurnsUntil && BurnsBy == other.BurnsBy && StuckUntil == other.StuckUntil && SlowedUntil == other.SlowedUntil;
+        public bool Equals(Lasting other) => BurnsUntil == other.BurnsUntil && BurnsBy == other.BurnsBy && StuckUntil == other.StuckUntil && SlowedUntil == other.SlowedUntil && Decoy == other.Decoy;
         public override bool Equals(object other) => other is Lasting lasting && Equals(lasting);
-        public override int GetHashCode() => (BurnsUntil, BurnsBy, StuckUntil, SlowedUntil).GetHashCode();
+        public override int GetHashCode() => (BurnsUntil, BurnsBy, StuckUntil, SlowedUntil, Decoy).GetHashCode();
     }
 
     /// <summary>A boss, or a body of one, that burns. A Mob's is in MobState.Lasting. Whether it is Stuck is not said here: WorldHost.BossSticks.</summary>

@@ -6,7 +6,8 @@ namespace Lantern.Rules
     /// <summary>Keep one while this weapon is in hand. The idle spit is only a picture, never a use.</summary>
     public sealed class CamelSpit
     {
-        public const double Slows = 2, Idle = 20, Life = 0.6;
+        public const int Every = 3;
+        public const double Slows = 2, Misleads = 2, Wait = 8, Idle = 20, Life = 0.6;
         private double next;
 
         public CamelSpit(double equipped) => Used(equipped);

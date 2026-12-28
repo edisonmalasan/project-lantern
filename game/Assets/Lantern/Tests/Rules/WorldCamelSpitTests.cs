@@ -206,5 +206,86 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((2, 0), (Count(mob, 9), Count(nearer, 9)));
             Assert.AreEqual(60000 - 33, Mobs[nearer].Health);
         }
+
+        [TestCase(7.99, false)]
+        [TestCase(8, true)]
+        public void CamelSpitFriendsShareTheWaitButAlwaysSpendTheirThird(double gap, bool again)
+        {
+            Pc reed = Spitter(9), wick = Spitter(2, 160.25f);
+            int mob = Dummy(164);
+            HitTarget target = HitTarget.Mob(mob);
+            SpitOnTheClock(reed, mob, 1);
+            SpitOnTheClock(wick, mob, 1.5);
+            SpitOnTheClock(reed, mob, 2);
+            SpitOnTheClock(wick, mob, 2.5);
+            Assert.IsFalse(Mobs[mob].Lasting.IsMisled(now));
+            var impact = new Body(159.5f, Ground + 1.4f, 0.8f, 0.8f);
+            SpitOnTheClock(reed, mob, 3, impact);
+            Pc late = JoinedHere(4, 163, With());
+            Fight(0.25);
+            Assert.AreEqual(2, late.Guest.Marks.CountOf(target, 2, ItemKind.CamelSpit));
+            foreach (MobState it in new[] { Mobs[mob], late.Guest.Mobs[mob] })
+            {
+                Assert.AreEqual(5, it.Lasting.MisledUntil);
+                Assert.IsTrue(it.Lasting.IsMisled(4.99));
+                Assert.IsFalse(it.Lasting.IsMisled(5));
+                Assert.IsTrue(it.Lasting.IsSlowed(4.99));
+                MobState warns = it.Doing(MobAct.Warns, now, 168, Ground);
+                Assert.AreEqual((impact.X, impact.Y), (warns.AimX, warns.AimY));
+            }
+            SpitOnTheClock(wick, mob, 3 + gap);
+            Assert.AreEqual(60000 - 66, Mobs[mob].Health);
+            Assert.AreEqual(0, host.Weapons.Marks.CountOf(target, 2, ItemKind.CamelSpit));
+            Assert.AreEqual(again, Mobs[mob].Lasting.IsMisled(now));
+            MobState next = Mobs[mob].Doing(MobAct.Warns, now, 168, Ground);
+            Assert.AreEqual(again ? wick.Body.X : 168, next.AimX);
+            Assert.IsTrue(host.MobStops.MayStop(mob, now));
+        }
+
+        [TestCase("leave")]
+        [TestCase("fall")]
+        [TestCase("ghost")]
+        public void CamelSpitRemembersThePointWhenItsMakerIsGone(string how)
+        {
+            Pc reed = Spitter(9);
+            if (how == "ghost")
+                JoinedHere(2, 162, With());
+            int mob = Dummy(164);
+            for (int i = 1; i <= 3; i++)
+                SpitOnTheClock(reed, mob, i);
+            if (how == "leave")
+            {
+                host.Disconnect(9);
+                pcs.Remove(reed);
+            }
+            else
+            {
+                host.Hurt(9, 200, HurtFrom.Boss);
+                Assert.AreEqual(how == "ghost" ? LifeState.Ghost : LifeState.Waits, Life(9).State);
+            }
+            Fight(0.3);
+            MobState warning = Mobs[mob].Doing(MobAct.Warns, now, 168, Ground);
+            Assert.AreEqual((160f, Ground + 1.2f), (warning.AimX, warning.AimY));
+            Assert.IsFalse(warning.FacesRight);
+            Assert.AreEqual(168, Mobs[mob].Doing(MobAct.Warns, 5, 168, Ground).AimX);
+        }
+
+        [Test]
+        public void MisledKeepsAWarnedAttackEvenAcrossTheTwoEnds()
+        {
+            int id = Dummy(164);
+            Mobs.Set(id, Mobs[id].Doing(MobAct.Warns, now, 166, Ground + 1));
+            host.Mislead(id, new Body(161, Ground + 1, 1, 1), 2, 8);
+            MobState old = Mobs[id];
+            Assert.AreEqual(166, old.AimX);
+            Assert.AreEqual(166, old.Doing(MobAct.Strikes, now + 0.6, 166, Ground + 1).AimX);
+            MobState warns = old.Doing(MobAct.Goes, now + 1).Doing(MobAct.Warns, now + 1.9, 166, Ground);
+            MobState rush = warns.Doing(MobAct.Strikes, now + 2.5, 166, Ground);
+            Assert.IsFalse(rush.FacesRight);
+            var rolling = new Rush(rush.Line, rush.Room, rush.FacesRight);
+            rolling.Passes(truth, 0.1);
+            Assert.Less(rolling.Body.X, rush.X);
+            Assert.AreEqual(now + 2.5, rush.Since);
+        }
     }
 }

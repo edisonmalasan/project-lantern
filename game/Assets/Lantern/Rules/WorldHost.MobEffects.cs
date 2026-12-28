@@ -14,6 +14,19 @@ namespace Lantern.Rules
             MobsThere.Change(mob, it.Under(it.Lasting.Slowed(clock + seconds)));
         }
 
+        /// <summary>One wait for this body, whoever next tries to lead it astray.</summary>
+        public bool Mislead(int mob, Body point, double seconds, double wait)
+        {
+            if (!MobsThere.Has(mob) || !(seconds > 0) || !double.IsFinite(seconds) || wait < 0 || !double.IsFinite(wait)
+                || !float.IsFinite(point.X) || !float.IsFinite(point.Y))
+                return false;
+            MobState it = MobsThere[mob];
+            if (clock < it.Lasting.Decoy.Again)
+                return false;
+            MobsThere.Change(mob, it.Under(it.Lasting.Misled(point, clock, seconds, wait)));
+            return true;
+        }
+
         private bool HeldOnThread(int mob) =>
             guests.Values.Any(guest => guest.Thread.Id == mob && guest.Thread.To is ThreadTo.Mob or ThreadTo.CamelHead);
 

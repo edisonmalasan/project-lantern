@@ -556,9 +556,24 @@ namespace Lantern.Rules
             writer.Write(lasting.BurnsBy);
             writer.Write(lasting.StuckUntil);
             writer.Write(lasting.SlowedUntil);
+            writer.Write(lasting.MisledUntil);
+            if (lasting.MisledUntil > 0)
+            {
+                writer.Write(lasting.Decoy.From);
+                writer.Write(lasting.Decoy.Again);
+                writer.Write(lasting.Decoy.X);
+                writer.Write(lasting.Decoy.Y);
+            }
         }
 
-        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32(), ReadTime(reader), ReadTime(reader));
+        public static Lasting ReadLasting(BinaryReader reader)
+        {
+            double fire = ReadTime(reader);
+            int by = reader.ReadInt32();
+            double stuck = ReadTime(reader), slow = ReadTime(reader), until = ReadTime(reader);
+            return new Lasting(fire, by, stuck, slow, until > 0
+                ? (ReadTime(reader), until, ReadTime(reader), ReadNumber(reader), ReadNumber(reader)) : default);
+        }
 
         public static void Write(BinaryWriter writer, BossFire fire)
         {
