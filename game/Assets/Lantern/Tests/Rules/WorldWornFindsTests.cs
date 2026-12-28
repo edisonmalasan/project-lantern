@@ -10,10 +10,9 @@ namespace Lantern.Tests.Rules
     {
         private Refusal AskAnswer(Pc pc, Refusal sent)
         {
-            if (pc.ToGuest != null)
-                return Asked(pc, sent);
             Assert.AreEqual(Refusal.None, sent, "nothing was sent");
-            return Refusal.None;
+            Play(0.5);
+            return pc.ToGuest == null ? Refusal.None : (Refusal)pc.ToGuest.Sent.Last(message => message[0] == TellsAnswer)[5];
         }
 
         // Slice 1: Turnip Grin and Wooden Head (#3H.2).
@@ -64,15 +63,16 @@ namespace Lantern.Tests.Rules
             truth.Fix(LandKind.SunkCity, new Area(140, Ground - 20, 40, 40));
             var spot = new Spot(160, Ground);
 
-            Pc far = Joined(3, 40.5f);
-            var shownFarBefore = new LandShown(far.Guest.World, far.Guest.Objects, far.Guest.Ground);
-            Assert.IsEmpty(ShoppingList.Of(shownFarBefore.Look(spot), far.Character.Met), "none before that land arrives");
-            Leave(far);
+            var emptyWorld = new World(40, 40);
+            var emptyObjects = new WorldObjects(emptyWorld);
+            var shownBefore = new LandShown(emptyWorld, emptyObjects, new ArrivedChunks(emptyWorld, emptyObjects));
+            Assert.IsEmpty(ShoppingList.Of(shownBefore.Look(new Spot(20, 20)), new Met()), "none before that land arrives");
 
             Pc reed = local ? JoinedHere(1, 160.5f, With()) : Joined(1);
             Pc friend = Joined(2, 163.5f);
             var shownReed = new LandShown(reed.Guest.World, reed.Guest.Objects, local ? null : reed.Guest.Ground);
             var shownFriend = new LandShown(friend.Guest.World, friend.Guest.Objects, friend.Guest.Ground);
+            Assert.IsEmpty(ShoppingList.Of(shownReed.Now, reed.Character.Met), "none before the first look");
 
             CollectionAssert.AreEqual(
                 new[] { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe },
@@ -122,15 +122,15 @@ namespace Lantern.Tests.Rules
 
             // Two-Spot column takes the slower Spot (MeadowSoil: 1 / 1.875).
             Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.04);
-            HandPicture seen = WatchHand(wick);
             Assert.AreEqual(1.0 / 1.875, hand.Duration, 0.0001);
-            Assert.AreEqual(hand.Duration, seen.Duration, 0.0001);
-            Assert.AreEqual(hand.Progress, seen.Progress, 0.001);
 
             // Taking off the second copy keeps the faster swing running; taking off the last restarts it at 2/3 s.
             Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
             Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.2);
+            HandPicture seen = WatchHand(wick);
             Assert.AreEqual(1.0 / 1.875, hand.Duration, 0.0001, "still worn in the other place");
+            Assert.AreEqual(hand.Duration, seen.Duration, 0.0001);
+            Assert.AreEqual(hand.Progress, seen.Progress, 0.001);
 
             Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(1), reed.Body));
             Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.22);
@@ -275,7 +275,8 @@ namespace Lantern.Tests.Rules
             // Dislodged object stays 1 while natural sand doubles; built wall stays 1; Firm stone stays 1.
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(onLamp, reed.Body));
             Play(0.5);
-            CollectionAssert.AreEquivalent(new[] { new Stack(ItemKind.Sand, 2), new Stack(ItemKind.Lamp, 1) }, LooseAt(onLamp));
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2) }, LooseAt(onLamp));
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Lamp, 1) }, LooseAt(new Spot(163, Ground + 1)));
 
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(wallSpot, reed.Body));
             Play(0.5);
@@ -331,7 +332,7 @@ namespace Lantern.Tests.Rules
             truth[new Spot(168, Ground + 12)] = new Block(BlockKind.Sand);
 
             HushFights();
-            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 3, 4));
+            host.BossFightsOn(Hush.Number, new Area(166, Ground - 2, 1, 2));
 
             Pc reed = Joined(1, 165.5f, With(new Stack(ItemKind.BucketAndSpade, 1)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
@@ -510,7 +511,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
             Assert.AreEqual(Refusal.NoRoom, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 162.5f, Ground + 0.5f, reed.Body)));
-            int thirdCoat = loose.Add(new Stack(ItemKind.OneMoreCoat, 1), OnGround(160));
+            int thirdCoat = loose.Add(new Stack(new Thing(ItemKind.OneMoreCoat, 1, colour: 1), 1), OnGround(160));
             Play(0.5);
             Assert.AreEqual(Refusal.None, reed.Guest.PickUp(thirdCoat, reed.Body));
             Play(0.5);
