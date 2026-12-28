@@ -49,8 +49,21 @@ namespace Lantern.Rules
         public const int LostBeforeHelp = 3;
 
         private readonly WorldGuest guest;
+        private int lost, countWhenAsked;
 
-        internal CrumbTalk(WorldGuest guest) => this.guest = guest;
+        internal CrumbTalk(WorldGuest guest)
+        {
+            this.guest = guest;
+            guest.BossLost += (boss, _) => lost += boss == Hush.Number ? 1 : 0;
+            guest.WasHurt += (_, damage) =>
+            {
+                if (damage > 0)
+                    Close();
+            };
+            // Never from the feet: after a late message they jump too, and then the talk goes on.
+            guest.BakerFell += Close;
+            guest.BakerSentHome += Close;
+        }
 
         /// <summary>Crumb's list, an answer or a card is on the screen.</summary>
         public bool IsOpen { get; private set; }
@@ -65,25 +78,64 @@ namespace Lantern.Rules
         /// How many answers there were when they asked last; it stays until they ask again. Before the first question, how many
         /// there are now.
         /// </summary>
-        public int Count => 0;
+        public int Count => Number > 0 ? countWhenAsked : guest.Advice == null ? 0 : Today().Count;
 
         /// <summary>Whether the list would open for this body now. Show help.talk exactly while this is so.</summary>
-        public bool MayOpen(Body player) => false;
+        public bool MayOpen(Body player) =>
+            !IsOpen && guest.Advice != null && Stands(out LifeNow life) && !life.HealsAt.HasValue
+            && guest.Residents.TryGetValue(ResidentKind.Crumb, out ResidentState crumb) && StandsStill(crumb)
+            && player.IsWithin(Reach, crumb.Feet.X + 0.5f, crumb.Feet.Y + 1);
 
         /// <summary>Opens the list: a new conversation. False if it may not.</summary>
-        public bool Open(Body player) => false;
+        public bool Open(Body player) => MayOpen(player) && (IsOpen = true);
 
         /// <summary>The player shuts it. Nothing if it is shut.</summary>
         public void Close()
         {
+            IsOpen = false;
+            Heard = default;
+            Number = 0;
         }
 
         /// <summary>In every picture while it is open, with the Host's time. It shuts by itself when they are too far away or have fallen.</summary>
         public void Step(Body player, double now)
         {
+            if (!IsOpen)
+                return;
+            // Crumb may have set out meanwhile: then it is about where they are drawn.
+            (float x, float feet) = guest.Residents[ResidentKind.Crumb].FeetAt(now);
+            if (!Stands(out _) || !player.IsWithin(Leaves, x, feet + 1))
+                Close();
         }
 
         /// <summary>They ask "What now?". Heard, Number and Count then say the answer. False if no list is open.</summary>
-        public bool Ask() => false;
+        public bool Ask()
+        {
+            if (!IsOpen)
+                return false;
+            List<CrumbAnswer> today = Today();
+            // The first that stands after the one heard last. If there is none, or the line is another, the hint.
+            int next = Heard.Line == guest.Advice.Line ? Math.Max(0, today.FindIndex(one => one.Place > Heard.Place)) : 0;
+            Heard = today[next];
+            Number = next + 1;
+            countWhenAsked = today.Count;
+            return true;
+        }
+
+        private List<CrumbAnswer> Today()
+        {
+            AdviceLine line = guest.Advice.Line;
+            var today = new List<CrumbAnswer> { new CrumbAnswer(CrumbSays.Hint, line), new CrumbAnswer(CrumbSays.Plain, line) };
+            if (line == AdviceLine.OldHush && lost >= LostBeforeHelp)
+                today.Add(new CrumbAnswer(CrumbSays.Help, line));
+            today.AddRange(guest.Advice.Rumours.Select(rumour => new CrumbAnswer(CrumbSays.Rumour, line, rumour)));
+            return today;
+        }
+
+        private bool Stands(out LifeNow life) => guest.Lives.TryGetValue(guest.Player, out life) && life.State == LifeState.Stands;
+
+        private static bool StandsStill(ResidentState it) =>
+            it.Act != ResidentAct.Stopped && it.Act != ResidentAct.Fallen && it.Act != ResidentAct.ReturnPending
+            && it.Act != ResidentAct.RestorePending && !it.Next.HasValue;
     }
 }

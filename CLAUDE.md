@@ -232,6 +232,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - **Its places:** a Host that has the whole `SavedWorld` reads from the Plan whether the Belfry and Great-Uncle Gulp's green are in this World, and where the Ringing Wood's and Old Sandglass's ground lie (`AdvicePlaces.Of`). In a World without a Plan, set `WorldHost.AdvicePlaces` before anybody comes in. What is not there is passed over.
 - Who stood in one of the two areas once has found it for all: `SavedWorld.Been`, saved.
 - A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
+- **The conversation** is `WorldGuest.CrumbTalk`, on each PC alone. Show `help.talk` exactly while `MayOpen(body)`; then `Open`, and `Ask` at each "What now?". `Heard` says which answer (kinds, never words), `Number` and `Count` are for the rings. Call `Step(body, Host time)` in every picture while `IsOpen`: it shuts by itself when they are too far away, hit or fallen, and when Crumb falls or is sent home. Then shut list, balloon and card together, without a line.
 
 ### Crumb the baker
 
