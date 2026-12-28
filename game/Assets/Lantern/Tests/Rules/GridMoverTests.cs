@@ -383,6 +383,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABoxAcrossAChunkEdgeWaitsUntilTheBlockInsideItArrives()
+        {
+            var mine = new World(200, 60);
+            var myObjects = new WorldObjects(mine);
+            var arrived = new ArrivedChunks(mine, myObjects);
+            var sender = new ChunkSender(world, objects);
+            var guests = new GridMover(mine, myObjects, arrived);
+            world[new Spot(32, Floor)] = new Block(BlockKind.Stone);
+            arrived.Receive(new Chunk(0, 0), sender.Next(At(20), 100, out _));
+
+            // Half a body to the left is free, but the right half is still in unknown ground.
+            Body across = At(32);
+            Assert.IsFalse(guests.IsFree(across));
+            Assert.IsTrue(guests.IsFree(At(32 - Half)));
+            AssertAt(32, Rest, guests.PushedOut(across), "held while the next Chunk is missing");
+
+            arrived.Receive(new Chunk(1, 0), sender.Next(across, 101, out _));
+            AssertAt(32 - Half, Rest, guests.PushedOut(across), "pushed left by the Block that arrived");
+        }
+
+        [Test]
         public void GroundThatHasNotArrivedIsSolidAndNobodyIsPushedOutOfIt()
         {
             var mine = new World(200, 60);
