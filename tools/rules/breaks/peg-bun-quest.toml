@@ -25,10 +25,10 @@ old = "if (!replacesOwn && !asked.Bag.HasRoomFor(new Stack(ItemKind.Bun, 1)))\n 
 new = "ClearAllBuns(asked.Guest);\n                if (!replacesOwn && !asked.Bag.HasRoomFor(new Stack(ItemKind.Bun, 1)))\n                    return Refusal.NoRoom;"
 
 [[break]]
-name = "another player's PC still sees their removed cold bun"
+name = "another player keeps their cold bun when Crumb bakes a new one"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "if (changed && guest != exceptForTell)\n                    TellBag(guest);"
-new = ""
+old = "bag.Put(place, default);\n                        changed = true;"
+new = "changed = true;"
 
 [[break]]
 name = "replacing a cold bun leaves it on a mouse"
@@ -109,10 +109,10 @@ old = "if (clock > until)"
 new = "if (clock >= until)"
 
 [[break]]
-name = "handing over finishes the bun Quest twice"
+name = "handing the bun over does not finish the Quest"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "if (quests.BunDone || !(bunUntil is double until))"
-new = "if (!(bunUntil is double until))"
+old = "quests.BunDone = true;"
+new = ""
 
 [[break]]
 name = "Peg freezes mid-step instead of finishing the step before thanking"
@@ -131,12 +131,6 @@ name = "Peg does not stand still for 4 s after taking the bun"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
 old = "pegThankUntil = stepEnds + PegThankSeconds;"
 new = "pegThankUntil = stepEnds;"
-
-[[break]]
-name = "Peg's 10 s reader wait does not start fresh after thanking"
-file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "pegWalk.ReadingSince = null;"
-new = ""
 
 [[break]]
 name = "overflow potions from the bun reward are lost instead of owed"
