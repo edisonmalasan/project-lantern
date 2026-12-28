@@ -81,8 +81,15 @@ namespace Lantern.Tests.Rules
             Pc wick = Joined(2);
             byte[] state = wick.ToGuest.Sent.Last(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 1);
             Assert.AreEqual(14, state.Length);
+            Assert.IsFalse(wick.ToGuest.Sent.Any(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 2),
+                "Ordinary footsteps and an unlit Fuse are the default on joining.");
             byte[] loud = (byte[])state.Clone();
             loud[5] = 0;
+            for (int length = 0; length < loud.Length; length++)
+            {
+                wick.Guest.Hear(loud.Take(length).ToArray());
+                Assert.IsTrue(wick.Guest.SilentFeet(1));
+            }
             wick.Guest.Hear(loud.Append((byte)0).ToArray());
             foreach (double bad in new[] { double.NaN, double.PositiveInfinity, -1 })
             {

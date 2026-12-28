@@ -295,7 +295,9 @@ namespace Lantern.Rules
                 if (one.Value != guest && one.Value.Life != null)
                 {
                     guest.Send(AboutLife(one.Key, one.Value));
-                    guest.Send(AboutFeet(one.Key, FeetAndLightOf(one.Value)));
+                    var state = FeetAndLightOf(one.Value);
+                    if (state.Silent || state.Until > 0)
+                        guest.Send(AboutFeet(one.Key, state));
                 }
             TellLives();
             TellWornTo(guest);

@@ -93,7 +93,8 @@ namespace Lantern.Rules
             // What everybody was told that they wear, and the Version of their bag at that time.
             public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
             public int? WornVersion;
-            public (bool Silent, double Until)? FeetTold;
+            // A new listener already has ordinary footsteps and an unlit Fuse.
+            public (bool Silent, double Until) FeetTold;
             public double FuseUntil;
             public (Body At, double Since)? Breath;
             /// <summary>What they look like during this visit. Null until they were let in.</summary>

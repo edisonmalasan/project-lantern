@@ -21,7 +21,7 @@ new = "FeetAndLightOf(guest).Silent"
 [[break]]
 name = "a new friend misses quiet feet"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = "guest.Send(AboutFeet(one.Key, FeetAndLightOf(one.Value)));"
+old = "guest.Send(AboutFeet(one.Key, state));"
 new = "_ = one.Key;"
 
 [[break]]
@@ -341,3 +341,9 @@ name = "Boots count the fall before a ledge"
 file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
 old = "fall.Lands(player, stands, supported, out float drop)"
 new = "fall.Lands(player, stands, false, out float drop)"
+
+[[break]]
+name = "Players without gear send a redundant join update"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "(bool Silent, double Until) FeetTold;"
+new = "(bool Silent, double Until)? FeetTold;"
