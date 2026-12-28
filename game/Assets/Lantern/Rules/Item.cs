@@ -151,7 +151,9 @@ namespace Lantern.Rules
         ReturnedPost = 145,
         // 146 is given out as well.
         Forge3 = 147,
-        ColdIronBar = 148
+        ColdIronBar = 148,
+        Chestnut = 149,
+        Conker = 150
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -329,7 +331,9 @@ namespace Lantern.Rules
             // Not here yet: 146.
             null,
             new Item(ItemKind.Forge3, "Forge 3", ItemGroup.Block, 3, Some, placesObject: true),
-            new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many)
+            new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.Chestnut, "Chestnut", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;

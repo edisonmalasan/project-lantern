@@ -90,13 +90,12 @@ namespace Lantern.Rules
 
         // ---- What they ask for
 
-        private void Use(Asked asked, Blow said)
+        private void Use(Asked asked, Blow said, bool cast)
         {
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
-                : Weapons.Use(said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), asked.Bag, asked.Seen, clock, out accepted,
-                    asked.Guest.Life.Light, new ThreadHistory(asked.Guest.Thread, asked.Guest.ThreadBefore, asked.Guest.ThreadEnded));
+                : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, out accepted);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
@@ -108,6 +107,10 @@ namespace Lantern.Rules
                 ThrowLight(asked, accepted);
             if (accepted.Weapon == ItemKind.ThighBone)
                 SendBone(accepted);
+            if (accepted.Weapon == ItemKind.Conker)
+                StartConker(accepted, cast);
+            else if (conkers.TryGetValue(asked.Player, out Turning current) && current.Held)
+                RemoveConker(asked.Player);
             if (accepted.Weapon == ItemKind.SnowRoller)
                 SendsRoller(accepted);
             // A hook is kept with the use from now on.
@@ -129,6 +132,12 @@ namespace Lantern.Rules
 
         private void BreakOff(Asked asked, int use)
         {
+            if (conkers.TryGetValue(asked.Player, out Turning nut) && nut.Now.Blow.Use == use)
+            {
+                if (!nut.Held)
+                    return;
+                RemoveConker(asked.Player);
+            }
             if (!Weapons.Stopped(asked.Player, use))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
@@ -262,7 +271,9 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.NothingThere);
             bool bone = own?.Weapon == ItemKind.ThighBone;
             bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
+            bool conker = own?.Weapon == ItemKind.Conker;
             HitAnswer answer = bone ? BoneHit(asked, hit, room, EnemyOf(target))
+                : conker ? ConkerHit(asked, hit, room, EnemyOf(target))
                 : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
@@ -303,6 +314,11 @@ namespace Lantern.Rules
                 SetAlight(body, asked.Player, burn);
             if (bone && damage > 0 && asked.Guest.Stands)
                 answer = AfterBoneHit(asked, hit, damage, small, newBody || ranApart);
+            if (conker && damage > 0 && conkers.TryGetValue(asked.Player, out Turning nut) && !nut.Paid)
+            {
+                nut.Paid = true;
+                answer = new HitAnswer(HitRefusal.None, damage, 1);
+            }
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);

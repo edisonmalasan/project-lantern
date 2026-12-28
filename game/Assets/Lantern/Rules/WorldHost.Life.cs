@@ -7,8 +7,8 @@ namespace Lantern.Rules
     // How the players are: health, Light and healing. Each PC says itself when its own player was hit.
     public sealed partial class WorldHost
     {
-        // News of a hit may be so late, in seconds, after the attack is over: a Downpipe's water flies on for 2.
-        private const double HurtsBehind = 3;
+        // News of a hit may be so late, or so far ahead, in seconds, after the attack is over: a Downpipe's water flies on for 2.
+        private const double HurtsBehind = 3, HurtsAhead = 0.1;
 
         // Of each character that was here since the World was opened: leaving is no way to heal. In no file.
         private readonly Dictionary<Guid, Vitals> lives = new Dictionary<Guid, Vitals>();
@@ -71,9 +71,11 @@ namespace Lantern.Rules
         {
             Vitals life = asked.Guest.Life;
             int damage = asked.IsTooFast ? 0 : AcceptHit(by, asked, struck);
-            // A pin's damage has the Armour in it already.
+            // A pin's damage has the Armour in it already. A cactus never takes the last of your health.
             damage = AfterArmour(asked.Guest, damage, by.Of == HurtOf.Trap ? HurtFrom.NoArmourHelps
                 : by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
+            if (by.Of == HurtOf.Cactus)
+                damage = life.Health > 1 ? Math.Min(damage, life.Health - 1) : 0;
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
@@ -115,6 +117,7 @@ namespace Lantern.Rules
             guest.Fight = guest.Seen is Body there ? FightAt(there) : null;
             guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
             Weapons.Marks.Falls(player);
+            RemoveConker(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
             LeaveCamels(player);
@@ -140,9 +143,11 @@ namespace Lantern.Rules
         // 0 if there was no such attack a moment ago, or not on this player.
         private int AcceptHit(HurtBy by, Asked asked, double struck)
         {
-            // A trap keeps its own count of whom its pins have hit.
+            // A trap keeps its own count of whom its pins have hit; a cactus checks where it stands and where they are.
             if (by.Of == HurtOf.Trap)
                 return PinTakes(by, asked, struck);
+            if (by.Of == HurtOf.Cactus)
+                return CactusTakes(by, asked, struck);
             KeepDangers();
             int player = asked.Player;
             if (!dangers.TryGetValue(by.Whole, out (Mob Mob, int? Only, double Last, int Takes) danger) || (danger.Only ?? player) != player)
@@ -157,6 +162,22 @@ namespace Lantern.Rules
             if (!asked.Guest.HurtBefore.Add(letter ? by.Whole : by) || IsInside(asked.Player, struck))
                 return 0;
             return DamageOf(by, danger, letter);
+        }
+
+        private int CactusTakes(HurtBy by, Asked asked, double struck)
+        {
+            if (IsInside(asked.Player, struck))
+                return 0;
+            // Whether they still stand is asked by Vitals.Hurt.
+            if (asked.IsFarFromThere || !(struck <= clock + HurtsAhead && clock - struck <= HurtsBehind))
+                return 0;
+            if (by.Part != 0 || !(by.Which >= 0 && by.Which <= int.MaxValue) || Math.Floor(by.Which) != by.Which)
+                return 0;
+            var spot = new Spot(by.Number, (int)by.Which);
+            return world.Contains(spot) && objects[spot] is WorldObject it && it.Kind == ObjectKind.Cactus
+                && it.Spot == spot && Cactus.Overlaps(asked.There, it.Spot, it.Height)
+                ? Cactus.Damage
+                : 0;
         }
 
         private int DamageOf(HurtBy by, (Mob Mob, int? Only, double Last, int Takes) danger, bool letter)

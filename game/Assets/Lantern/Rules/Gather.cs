@@ -24,7 +24,7 @@ namespace Lantern.Rules
     {
         public static readonly IReadOnlyList<Gather> All = new[]
         {
-            new Gather(ObjectKind.Tree, GatherBy.Axe, new Stack(ItemKind.Timber, 1)),
+            new Gather(ObjectKind.Tree, GatherBy.Axe, new Stack(ItemKind.Timber, 1), new LootLine(ItemKind.Chestnut, 1, 1, new Odds(1, 5, 0))),
             new Gather(ObjectKind.Lampcap, GatherBy.Press, new Stack(ItemKind.Lampcap, 1)),
             new Gather(ObjectKind.Glowbud, GatherBy.Press, new Stack(ItemKind.Glowbud, 1)),
             // Rolled for whoever breaks it and for each friend near it: Finds.Pot.

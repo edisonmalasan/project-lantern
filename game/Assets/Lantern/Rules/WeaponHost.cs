@@ -236,7 +236,7 @@ namespace Lantern.Rules
             // The moths of a Big Spark hit by the Host's word alone.
             bool big = made.Blow.IsBig;
             if (piece < 0 || piece >= (big ? 1 : weapon.Pieces) || big && weapon.Style == HandStyle.Hang
-                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull or HandStyle.Roll))
+                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull or HandStyle.Roll or HandStyle.Orbit))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
             AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
@@ -382,7 +382,7 @@ namespace Lantern.Rules
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
 
-        private HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now, int light)
+        private HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now, int light, bool continuing = false)
         {
             Weapon held = find(said.Held);
             if (held == null || find(said.Weapon) == null || ShotPath.Way(said.DirX, said.DirY) == (0f, 0f))
@@ -395,12 +395,31 @@ namespace Lantern.Rules
 
             // The pace goes by the weapon in the hand, whoever's blow it is.
             int most = (int)Math.Ceiling(PaceWindow / held.Shortest - 1e-6) + LateUses;
-            if (attacker.Uses.Count(one => one.Refusal == HitRefusal.None && one.Blow.Held == said.Held
+            if (!continuing && attacker.Uses.Count(one => one.Refusal == HitRefusal.None && one.Blow.Held == said.Held
                 && one.Arrived > now - PaceWindow) >= most)
                 return HitRefusal.TooOften;
             if (!seen.IsWithin(PlaceSlack, said.X, said.Y))
                 return HitRefusal.TooFar;
             return said.IsBig && light < BigSpark.Price() ? HitRefusal.NoLight : HitRefusal.None;
+        }
+
+        // Same numbered use, but a fresh position and thread sample. Recheck the bag even on release.
+        internal HitRefusal ContinueConker(Blow said, Bag bag, Body seen, double now, ThreadHistory thread, out Blow accepted)
+        {
+            accepted = said;
+            Made made = Find(said.Player, said.Use);
+            if (made == null || made.Stopped || made.Refusal != HitRefusal.None || made.Blow.Held != said.Held
+                || said.IsBig)
+                return HitRefusal.UnknownUse;
+            Attacker attacker = attackers[said.Player];
+            HitRefusal reason = Judge(attacker, said, bag, seen, now, 0, continuing: true);
+            if (reason != HitRefusal.None)
+                return reason;
+            accepted = AsFarAsPossible(attacker, said, now, thread);
+            attacker.Time = accepted.Time;
+            made.Blow = accepted;
+            made.Arrived = now;
+            return HitRefusal.None;
         }
 
         // The weapon itself, or one that has the other among its parts.

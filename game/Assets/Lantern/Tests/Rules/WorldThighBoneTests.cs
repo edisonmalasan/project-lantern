@@ -165,6 +165,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AThighBoneThrownJustAfterLettingGoTakesNoSpeedAlong()
+        {
+            ARoomToSwingIn();
+            Pc reed = Thrower(9, 160.5f);
+            int mob = Dummy(164);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(OnLampPost, reed.Body));
+            Fight(0.1);
+            reed.Guest.LetGo(reed.Body);
+            // A shot still would, for 0.3 s. The Thigh Bone is Steel: only a live thread counts.
+            Blow cast = reed.Guest.OnThread(Plain(reed, ItemKind.ThighBone), 22, 0);
+            Assert.IsTrue(cast.Thread.IsNothing);
+            // Nor does the Host believe a PC that says otherwise.
+            reed.Guest.Use(Forged(cast, OnLampPost, 22), reed.Body);
+            Fight(0.2);
+            Hit(reed, cast, HitTarget.Mob(mob));
+            Assert.AreEqual(60000 - 23, Mobs[mob].Health);
+        }
+
+        [Test]
         public void AThighBoneTurnsAtCoverAndIsLostAtReturnCoverOrAfterTwoSeconds()
         {
             Pc reed = Thrower(9);

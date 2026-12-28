@@ -64,6 +64,7 @@
   {"what": "Snowed Under", "stage": 6, "first": "comes by itself in the season of Warm Windows", "again": {"Ice Block": 10, "Felt": 2}}
  ],
  "materials": {
+  "Chestnut": {"stage": 1, "step": 2, "from": "ground", "where": "Long Meadow round trees", "pick": 0},
   "Timber": {"stage": 1, "step": 1, "from": "ground", "where": "beams and street trees", "pick": 1, "first_world": true},
   "Stone": {"stage": 1, "step": 1, "from": "ground", "where": "everywhere", "pick": 1, "first_world": true},
   "Rubble": {"stage": 1, "step": 1, "from": "ground", "where": "everywhere", "pick": 1, "first_world": true},
@@ -195,6 +196,7 @@
   {"make": "Brick back wall", "count": 4, "at": "By hand", "stage": 1, "needs": {"Brick": 1}},
   {"make": "Glass back wall", "count": 4, "at": "By hand", "stage": 1, "needs": {"Glass": 1}},
   {"make": "Stray Hand", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Scrap": 8}, "first_world": true},
+  {"make": "Conker", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Chestnut": 1, "Brass bar": 6, "Thread wax": 1}},
   {"make": "Springbow", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Scrap": 10, "Bed spring": 2, "Timber": 4}, "first_world": true},
   {"make": "Candle wax", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Lampcap": 3}, "first_world": true},
   {"make": "Pocket Candle", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Candle wax": 3, "Lampcap": 4, "Scrap": 2}, "first_world": true},

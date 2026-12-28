@@ -480,9 +480,11 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 3), new Stack(ItemKind.Felt, 1)));
             host.Counters = _ => null;
-            Assert.AreEqual(Refusal.TooFar, Sells(reed, 10, 1));
-            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
-            Assert.AreEqual(Refusal.TooFar, Buys(reed));
+            // The Host notices the empty counter before the first request crosses the line.
+            Assert.AreEqual(Refusal.ShopShut, Sells(reed, 10, 1));
+            Assert.AreEqual(ShopClosed.Away, reed.Guest.Counter.Why);
+            Assert.AreEqual(Refusal.ShopShut, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
+            Assert.AreEqual(Refusal.ShopShut, Buys(reed));
             Assert.AreEqual((41, 3, 1), (Coins(reed), HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
             AssertAsTold(reed);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.CloseShop(reed.Body)));

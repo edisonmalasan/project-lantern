@@ -185,7 +185,7 @@ namespace Lantern.Tests.Rules
             // All that can ever exist here.
             Thing[] plain = spawned.Concat(Recipe.All.SelectMany(recipe => recipe.Makes).Select(made => (Thing)made.Kind))
                 .Distinct().ToArray();
-            Thing[] things = plain.Concat(plain.Where(thing => Item.Of(thing.Kind).Group == ItemGroup.Weapon)
+            Thing[] things = plain.Concat(plain.Where(thing => Item.Of(thing.Kind).Group == ItemGroup.Weapon && thing.Stage < 2)
                 .Select(weapon => new Thing(weapon.Kind, 2, weapon.Tuning))).ToArray();
             Dictionary<Thing, long> there = things.ToDictionary(thing => thing, thing => 0L);
 

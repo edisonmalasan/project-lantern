@@ -29,7 +29,7 @@ Written 2026-12-25 by the Writer (AI) for [step 2](step-2.md). It goes on from [
 | `wall.brick` | Brick back wall | Neat, and it stays neat. |
 | `wall.glass` | Glass back wall | A window. Daylight comes in, and you look out. |
 
-**The hammer** gets another card now. The key stays: `item.hammer.card`, *Takes down back walls, and what you built.* When it shapes Blocks too (2D): *Shapes Blocks, and takes down back walls.*
+**The hammer** gets another card now. The key stays: `item.hammer.card`, *Takes down back walls, and what you built.* From the slice on in which it shapes Blocks (2D), and for good: *Shapes Blocks, and takes down back walls.* The names of the shapes: [below](#the-shapes-of-a-block).
 
 ### Materials of the Long Meadow
 
@@ -505,6 +505,28 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 
 The names of the colours are `colour.` and [their names](machines-and-building.md#the-27-colours). At a boss's place or the World's edge it is `refuse.protected`, *This has to stay.*
 
+### The shapes of a Block
+
+For the hammer (2D) and for placing, in the order in which the button for the next kind goes through them. The name stands on the build strip, name and `.card` under the seven pictures.
+
+| Key | Name | `.card` | Code (`BlockShape`) |
+|---|---|---|---|
+| `shape.full` | Full Block | It fills its whole place. | Full, 0 |
+| `shape.half` | Half Block | Only the bottom half. Jump to get onto it. | Half, 5 |
+| `shape.rises_right` | Slope, up to the right | Under your feet. Walk right, and you go up. | RisesRight, 1 |
+| `shape.rises_left` | Slope, up to the left | Under your feet. Walk left, and you go up. | RisesLeft, 2 |
+| `shape.ceiling_right` | Ceiling, up to the right | Over your head. Walk right, and you get more room. | CeilingRisesRight, 3 |
+| `shape.ceiling_left` | Ceiling, up to the left | Over your head. Walk left, and you get more room. | CeilingRisesLeft, 4 |
+| – | `block.platform`, from [step 1](words-step-1.md#1-blocks) | `block.platform.card` | Platform, 6 |
+
+| Key | Text | When |
+|---|---|---|
+| `build.reach` | Reach {number} | On the build strip, between `build.front` and `build.more` |
+| `help.shape` | Next shape | In build mode, with the button for the next kind |
+| `help.hammer` | Strike a Block to shape it | First time the hammer works on the front |
+
+**"Up to the right"** is the way you walk to go up, and the same way a ceiling gets higher. **Measured** at 27 high: the longest strip, *Ceiling, up to the right · Front · Reach 5 · 9999 more*, takes 627 of 676 in Segoe UI and Arial. "Ceiling slope" would be too wide. In Verdana (721), or a third longer in another language, the strip needs two lines.
+
 ### The two first Quests
 
 **Hand on the bun** (Crumb) and **Hang the door** (Peg). No list, no counter: they say it, and `{place}` is never needed.
@@ -512,7 +534,7 @@ The names of the colours are `colour.` and [their names](machines-and-building.m
 | Key | Text | When |
 |---|---|---|
 | `quest.bun` | Hand on the bun | Its name |
-| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then `quest.bun.left` or `.right` follows, [below](#peg-moves-in) |
+| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then the line follows that says where Peg is, [below](#peg-moves-in) |
 | `quest.bun.where` | *"It's for Peg. Quick, while it's hot."* | Asked again |
 | `item.bun` | Bun | |
 | `item.bun.card` | For Peg. It stays warm for 5 minutes. | |
@@ -539,6 +561,9 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 |---|---|---|
 | `quest.bun.left` | *"Far to the left, {number} Blocks down. A door fell on Peg."* | Crumb, after `quest.bun.ask`, `quest.bun.where` and `quest.bun.cold`, as long as Peg sleeps |
 | `quest.bun.right` | *"Far to the right, {number} Blocks down. A door fell on Peg."* | The same, if Peg is on the other side |
+| `quest.bun.lamp` | *"Peg is by the first lamp, telling it it's crooked."* | In the same place, while Peg waits by the first lamp |
+| `quest.bun.home` | *"Peg left the lamp for a room. It has walls."* | In the same place, once Peg lives in a room. On the way there Crumb adds nothing |
+| `peg.own_way` | *"I came my own way. No, it isn't on any plan."* | Peg, instead of the greeting, at the first talk after coming to the lamp [by a way of their own](ticket-peg.md#2-the-way-home). Once in a World, to whoever talks first. Never if Peg walked all the way |
 | `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend or a friend's mouse carries the warm bun. If it lies on the ground, you get a new one with `quest.bun.where` |
 | `quest.bun.all` | {name} brought Peg the bun. | For all others |
 | `quest.door.all` | {name} hung Peg's door. | For all others |
@@ -555,6 +580,8 @@ For [ticket 2R](ticket-night-of-lost-things.md). Checked against it on 2026-12-2
 | Key | Text | When |
 |---|---|---|
 | `night.lost_things` | The Night of Lost Things | Its name |
+| `night.warn_left` | A stall wants to open to the left when the Dim begins. | With the warning, 60 seconds before the Dim, for 10 seconds. Within 3 Blocks of the counter no line |
+| `night.warn_right` | A stall wants to open to the right when the Dim begins. | |
 | `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds, also for whoever joins later: from then on |
 | `night.start_right` | Bring twins together. The stall stands to the right. | |
 | `night.start_here` | Bring twins together. The stall is right here. | You stand at the counter |
@@ -827,7 +854,6 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | What | Waits for |
 |---|---|
 | The two things that hang pale at the stall: the Outfit piece and the *Odd Glove* | Their steps. Until then only `shop.soon` stands there |
-| Hammer shapes | 2D |
 | What a Mob's card in the notebook shows beside its line | Step 4 |
 | Making a character: eyes, brow, metal, coat | Step 4 |
 
