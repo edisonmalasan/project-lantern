@@ -199,5 +199,22 @@ namespace Lantern.Tests.Rules
             wick.Guest.Kick(Kicks(wick).Use, reed.Player, wick.Body);
             Assert.AreEqual(HelperMood.Flies, kettle.Mood);
         }
+
+        [Test]
+        public void TheBootBatterHearsOnlyOfACorrectedPlace([Values] bool wall)
+        {
+            Pc wick = Kicker(false), reed = JoinedHere(2, 160.5f, Armed(ItemKind.NineSkips));
+            if (wall)
+                Wall(161);
+            var heard = new List<StoneBat>();
+            reed.Guest.Turned += (_, _, bat) => heard.Add(bat);
+            Blow thrown = Swing(reed, ItemKind.NineSkips);
+            Blow kick = Kicks(wick, -1f, 0, true);
+            var said = new StoneBat(wick.Player, 162.5f, thrown.Y, -1, 0, true, now + SkipStone.Held, 0);
+            wick.Guest.Bat(kick.Use, reed.Player, thrown.Use, 0, said, wick.Body);
+            Fight(0.3);
+            Assert.AreEqual(wall ? thrown.X : said.X, heard.Single().X);
+            Assert.AreEqual(wall ? 1 : 0, wick.ToGuest.Sent.Count(message => message[0] == 95));
+        }
     }
 }
