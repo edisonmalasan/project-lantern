@@ -1,6 +1,6 @@
 # Pictures for the six Step 3 traps
 
-The Art Director passed the [Pin organ and Trip thread](tools/traps.mjs) on the first sheet. The [four later traps](#step-3) are ready for review. The pictures use the [Step 3 rules](../sandbox/step-3-numbers.md) and the first sheet also follows [the sounds](../sounds/7-traps.wav). All six are drawn by script outside Unity.
+The Art Director passed the [Pin organ and Trip thread](tools/traps.mjs) on the first sheet. The [four later traps](#step-3) need [these changes](verdict-traps-step3.md). The pictures use the [Step 3 rules](../sandbox/step-3-numbers.md) and the first sheet also follows [the sounds](../sounds/7-traps.wav). All six are drawn by script outside Unity.
 
 ![Both traps at true size](pictures/traps.png)
 
