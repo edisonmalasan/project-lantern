@@ -51,7 +51,7 @@ new = 'door.Opened = now - 5;'
 [[break]]
 name = "a boss is open shorter"
 file = "game/Assets/Lantern/Rules/OpenDoors.cs"
-old = '(boss ? BossOpen : Open)'
+old = 'boss ? BossOpen : Open'
 new = 'Open'
 
 [[break]]

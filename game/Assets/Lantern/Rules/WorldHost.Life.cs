@@ -119,6 +119,7 @@ namespace Lantern.Rules
             Weapons.Marks.Falls(player);
             RemoveConker(player);
             LetGoOfTakenBy(player);
+            RemoveBonesOf(player);
             LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);
