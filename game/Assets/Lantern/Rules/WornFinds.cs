@@ -26,7 +26,9 @@ namespace Lantern.Rules
                 guest.Breath = null;
                 return;
             }
-            if (jumped || guest.Breath == null || !body.IsWithin(0.05f, guest.Breath.Value.At.X, guest.Breath.Value.At.Y))
+            // Adding 0.05 to a 24-bit float centre can round away from the starting point.
+            float rounding = (Math.Abs(body.X) + Math.Abs(body.Y)) / (1 << 24);
+            if (jumped || guest.Breath == null || !body.IsWithin(0.05f + rounding, guest.Breath.Value.At.X, guest.Breath.Value.At.Y))
                 guest.Breath = (body, clock);
         }
 

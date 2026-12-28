@@ -49,10 +49,16 @@ old = "guest.FuseUntil = clock + 5;"
 new = "guest.FuseUntil = clock + 5 - Vitals.HealTakes;"
 
 [[break]]
-name = "double a second time on refresh"
+name = "quadruple the reach on the first payment"
 file = "game/Assets/Lantern/Rules/LightSource.cs"
 old = "fused ? 2 * reach : reach"
 new = "fused ? 4 * reach : reach"
+
+[[break]]
+name = "a payment while the Fuse still burns keeps its old expiry"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "guest.FuseUntil = clock + 5;"
+new = "if (guest.FuseUntil <= clock) guest.FuseUntil = clock + 5;"
 
 [[break]]
 name = "only a visible Fuse lights on payment"
@@ -129,8 +135,14 @@ new = "guest.Breath.Value.Since + 0.49"
 [[break]]
 name = "Breath tolerates a longer walk"
 file = "game/Assets/Lantern/Rules/WornFinds.cs"
-old = "!body.IsWithin(0.05f, guest.Breath"
+old = "!body.IsWithin(0.05f + rounding, guest.Breath"
 new = "!body.IsWithin(0.1f, guest.Breath"
+
+[[break]]
+name = "Breath loses the boundary when a centre rounds up"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "0.05f + rounding"
+new = "0.05f"
 
 [[break]]
 name = "Breath follows small steps instead of measuring from the start"
@@ -221,6 +233,30 @@ name = "Knot keeps its last instant"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
 old = "now < point.Until && input.Held"
 new = "now <= point.Until && input.Held"
+
+[[break]]
+name = "Knot can come from a resting mummy"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "bat.Kind == MobKind.UmbrellaBat && bat.Act == MobAct.Rests"
+new = "bat.Act == MobAct.Rests"
+
+[[break]]
+name = "Knot can come from a flying bat"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "bat.Kind == MobKind.UmbrellaBat && bat.Act == MobAct.Rests"
+new = "bat.Kind == MobKind.UmbrellaBat"
+
+[[break]]
+name = "Knot can swing from any clear point"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "UmbrellaBat.HookOf(bat) == (x, y)"
+new = "true"
+
+[[break]]
+name = "a repeated ending removes a newer confirmed thread"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (player == Player && number < confirmedHold)"
+new = "if (player == Player && number < 0)"
 
 [[break]]
 name = "Knot follows the wrong hold"

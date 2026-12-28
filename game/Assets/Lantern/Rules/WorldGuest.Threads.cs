@@ -11,6 +11,8 @@ namespace Lantern.Rules
         private readonly Dictionary<int, ThreadEnd> threads = new Dictionary<int, ThreadEnd>();
         // The number of the request by which Held was asked for.
         private int heldNumber;
+        // A local replacement may still be awaiting its answer when the previous hold ends.
+        private int confirmedHold;
         // Until refusal or the Host's ending, even after letting go. An accepted hold can still run out of Light.
         private readonly HashSet<int> wakeAnswers = new HashSet<int>();
         private bool isPulled;
@@ -199,6 +201,12 @@ namespace Lantern.Rules
                 WakeNeedsLight?.Invoke();
         }
 
+        // The Host ends the thread before telling us the bat has opened. Its old pose is still here.
+        private bool IsStuckBatTop(float x, float y) =>
+            Held.To == ThreadTo.Mob && mobs.TryGetValue(Held.Id, out MobState bat)
+            && bat.Kind == MobKind.UmbrellaBat && bat.Act == MobAct.Rests
+            && UmbrellaBat.HookOf(bat) == (x, y);
+
         // Whether it was about threads.
         private bool HearOfThreads(MessageKind kind, BinaryReader reader)
         {
@@ -222,9 +230,15 @@ namespace Lantern.Rules
                         }
                         return (who, hold, tied, cut);
                     });
+                    if (player == Player && number < confirmedHold)
+                        return true;
                     bool isHeld = player == Player && IsHeld(number);
+                    if (isHeld && grant is { } offered && !IsStuckBatTop(offered.X, offered.Y))
+                        return true;
                     if (!end.IsNothing)
                     {
+                        if (player == Player)
+                            confirmedHold = number;
                         end = WakeEnd(end);
                         threads[player] = end;
                         // The Host names an object by its lowest Spot, whichever they named.
@@ -238,9 +252,8 @@ namespace Lantern.Rules
                             wakeAnswers.Remove(number);
                         if (isHeld)
                         {
-                            bool bat = Held.To == ThreadTo.Mob;
                             HoldNothing();
-                            if (bat && grant is { } point && lives.TryGetValue(Player, out LifeNow life)
+                            if (grant is { } point && lives.TryGetValue(Player, out LifeNow life)
                                 && life.State == LifeState.Stands && character.Bag.IsWearing(ItemKind.SecondKnot))
                             {
                                 batOpenedAt = point.Until - KnotSeconds;

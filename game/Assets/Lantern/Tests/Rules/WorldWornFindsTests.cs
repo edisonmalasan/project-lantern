@@ -703,7 +703,8 @@ namespace Lantern.Tests.Rules
             reed.Guest.Heal(reed.Body);
             Play(0.4);
             double paid = Life(1).HealsAt.Value;
-            Play(2);
+            TickAt(paid);
+            Play(1.7);
             int healed = Life(1).Health;
             Assert.Greater(healed, 50);
             Assert.AreEqual(13.2f, ReachOf(wick, reed, now));
