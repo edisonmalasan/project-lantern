@@ -244,6 +244,7 @@ namespace Lantern.Tests.Rules
             IsDamaged("a kind of basin", plan => plan.Basins[0] = (plan.Basins[0].Name, 2, plan.Basins[0].Fills));
             // Whoever looks for a place by its name wants the only one.
             IsDamaged("a name that is there twice", plan => plan.Places.Add(plan.Places[plan.IndexOf("big_green_rare_2_landing")]));
+            IsDamaged("a basin that is there twice", plan => plan.Basins.Add(plan.Basins[1]));
             IsDamaged("a basin that is no place", plan => plan.Basins[0] = ("basin_9", plan.Basins[0].Kind, plan.Basins[0].Fills));
         }
 

@@ -192,3 +192,9 @@ name = "two places with one name"
 file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
 old = 'if (!names.Add(name))'
 new = 'if (false)'
+
+[[break]]
+name = "two basins with one name"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'if (basins.Exists(basin => basin.Name == name))'
+new = 'if (false)'
